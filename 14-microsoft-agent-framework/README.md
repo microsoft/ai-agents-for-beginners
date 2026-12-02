@@ -50,6 +50,8 @@ Microsoft Agent Framework is also focused on being interoperable by:
 
 Let's look at how these features are applied to some of the core concepts of Microsoft Agent Framework.
 
+Run your Microsoft Agent Framework code locally, deploy it to Microsoft Foundry as a hosted agent, or connect it to a Foundry prompt agent. Using a prompt agent means Foundry runs that agent's orchestration; deploying a hosted agent means your code owns the orchestration while Foundry manages hosting. Review [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) to separate your framework choice from your runtime and hosting choices.
+
 ## Key Concepts of Microsoft Agent Framework
 
 ### Agents

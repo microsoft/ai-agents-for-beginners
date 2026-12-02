@@ -63,6 +63,8 @@ Keep this table in mind. Every section below maps to one of these rows.
 
 There are three patterns you will use, often in combination.
 
+Before choosing a production runtime, compare [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Choose a Foundry prompt agent when model, instructions, and tools are enough, or a hosted agent when you need your own framework, state, middleware, or multi-agent orchestration. A prompt agent with the Microsoft Copilot harness (preview) adds managed multi-step file, tool, and skill work, but Microsoft doesn't recommend this preview for production workloads. The harness is a runtime choice for a prompt agent, not a separate agent type.
+
 ### 1. Client-Hosted Agents
 
 The agent object lives inside *your* application process. Your code calls the model provider directly; the reasoning loop runs in your service. This is what every previous lesson has done.
@@ -72,10 +74,10 @@ The agent object lives inside *your* application process. Your code calls the mo
 
 ### 2. Hosted Agents (Foundry Agent Service)
 
-The agent is *registered as a resource* in Microsoft Foundry. Foundry hosts the reasoning loop, stores threads, enforces content safety and RBAC, and makes the agent visible in the Foundry portal. Your app becomes a thin client that creates threads and reads responses.
+Package your own agent code and framework in a container. Your code owns the reasoning loop and orchestration; Foundry runs the container and provides the endpoint, identity, scaling, and observability. This is different from a prompt agent, where Foundry also owns orchestration.
 
-- **Use it when** you want durability, built-in observability, governance, and less operational surface area.
-- **Trade-off**: less low-level control in exchange for a managed runtime.
+- **Use it when** you need your own framework, state, middleware, or multi-agent orchestration with Foundry-managed hosting.
+- **Trade-off**: you still maintain your agent logic and dependencies, even though Foundry manages hosting.
 
 ### 3. Agent Workflows
 
@@ -91,7 +93,7 @@ flowchart TB
     end
     subgraph P2[Hosted Agent]
         A2[Thin Client] --> F2[Foundry Agent Service]
-        F2 --> M2[Model + Tools + Thread Store]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
     subgraph P3[Agent Workflow]
         A3[Orchestrator] --> S1[Triage Agent]
@@ -300,7 +302,7 @@ The model is a minority of the system — often cited as around 20%. The rest is
 <details>
 <summary>Answer</summary>
 
-When you want a managed runtime with built-in durability (threads that persist and can resume), observability, content safety, and RBAC, and you are willing to trade some low-level control of the reasoning loop for less operational surface area. Client-hosted is preferable when you need full control over the loop or are embedding the agent in an existing backend.
+Choose a hosted agent when you want to keep your own framework and reasoning loop while Foundry manages container hosting, the endpoint, scaling, identity, and observability. You still maintain your code and dependencies. Choose client-hosted when that code needs to stay in your own application process; choose a prompt agent when you want Foundry to own orchestration too.
 </details>
 
 **3. Why must a scalable agent be stateless in its own process memory?**
