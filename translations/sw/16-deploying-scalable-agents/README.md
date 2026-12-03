@@ -1,88 +1,90 @@
-# Kupeleka Wakaaji Wanaoweza Kukua kwa Microsoft Foundry
+# Kupeleka Wakala Zinazoweza Kupima Kazi kwa Microsoft Foundry
 
-![Kupeleka Wakaaji Wanaoweza Kukua](../../../translated_images/sw/lesson-16-thumbnail.d78cace536bc5d50.webp)
+![Kupeleka Wakala Zinazoweza Kupima Kazi](../../../translated_images/sw/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Hadi sasa katika kozi umejenga wakaaji wanaoendesha kwenye kompyuta yako ndogo, ndani ya daftari, wakiongozwa na `az login` na mfululizo mdogo wa vigezo vya mazingira. Hiyo ni njia sahihi kabisa ya kujifunza. Sio njia sahihi ya kuendesha mxaaji ambaye maelfu ya wateja wanategemea saa 3 asubuhi.
+Mpaka hatua hii katika kozi umejenga mawakala wanaokwenda kwenye kompyuta yako ya mkononi, ndani ya daftari, yanayoendeshwa na `az login` na baadhi ya vigezo vya mazingira. Hiyo ndio njia sahihi kabisa ya kujifunza. Si njia sahihi ya kuendesha wakala ambao maelfu ya wateja wanategemea saa 3 alfajiri.
 
-Somo hili ni kuhusu pengo kati ya "inafanya kazi kwenye mashine yangu" na "inafanya kazi, kwa uhakika na kwa bei rahisi, katika uzalishaji." Tunafunga pengo hilo kutumia **Microsoft Foundry** na **Huduma ya Wakaaji ya Microsoft Foundry**, na tunafanya hivyo kwa kujenga mxaaji halisi wa msaada kwa wateja ambaye ana zana, urejeshaji, kumbukumbu, tathmini, na ufuatiliaji.
+Somo hili linaelezea pengo kati ya "inafanya kazi kwenye mashine yangu" na "inafanya kazi, kwa uhakika na kwa gharama nafuu, katika uzalishaji." Tunafunga pengo hilo kwa kutumia **Microsoft Foundry** na **Huduma ya Wakala wa Microsoft Foundry**, na tunafanya hivyo kwa kujenga wakala halisi wa msaada wa mteja ambaye ana zana, urejeshaji, kumbukumbu, tathmini, na ufuatiliaji.
 
 ## Utangulizi
 
-Somo hili litashughulikia:
+Somo hili litatayarisha:
 
-- Tofauti kati ya **mxaaji wa kielelezo** na **mxaaji aliyepelekwa**, na kwa nini mabadiliko ni kuhusu kila kitu kinachoizunguka *mwelekeo*.
-- **Mifumo ya upelelezaji** ya wakaaji: inayohudumiwa na mteja, inayohudumiwa na huduma (Wakaaji Waliotumiwa), na iliyoratibiwa kwa mtiririko wa kazi.
-- **Mzunguko wa maisha ya mxaaji** kwenye Microsoft Foundry — tengeneza, toleo, peleka, tathmini, angalia, pokwa.
-- **Mikakati ya upanuzi**: upitishaji wa mwelekeo, uhifadhi, mara kwa mara, na muundo usio na hali.
+- Tofauti kati ya **wakala mfano** na **wakala aliyepelekwa**, na kwa nini mabadiliko ni hasa kuhusu kila kitu kinachozunguka *mfanano*.
+- **Mifumo ya upelelezi** kwa mawakala: yanayoshikiliwa na mteja, yanayoshikiliwa na huduma (Mawakala Wenyeji), na yanayoendeshwa na mtiririko wa kazi.
+- **Mzunguko wa maisha wa wakala** kwenye Microsoft Foundry — tengeneza, toleo, peleka, tathmini, angalia, staafu.
+- **Mikakati ya kupanua**: usambazaji wa mfano, uhifadhi wa data, usindikaji wa wakati mmoja, na muundo usio na hali.
 - **Ufuatiliaji** kwa OpenTelemetry na ufuatiliaji wa Foundry.
-- **Kuboresha gharama** kupitia uteuzi wa mwelekeo, upitishaji, na vizingiti vya tathmini.
-- **Mambo ya kampuni**: utawala, idhini ya binadamu, na kuendesha seva za MCP kwa usalama katika uzalishaji.
+- **Uboreshaji wa gharama** kupitia uteuzi wa mfano, usambazaji, na lango za tathmini.
+- **Mazingira ya biashara**: usimamizi, idhini ya binadamu, na kuendesha seva za MCP salama katika uzalishaji.
 
 ## Malengo ya Kujifunza
 
 Baada ya kumaliza somo hili, utajua jinsi ya:
 
-- Kuchagua mfumo sahihi wa upelelezaji kwa mzigo wa mxaaji fulani.
-- Kuweka mxaaji kwenye Huduma ya Wakaaji ya Microsoft Foundry ili uwe na toleo, utawala, na ufuatiliaji.
-- Kufunga mxaaji kwa ufuatiliaji na kuunganisha mchakato wa tathmini unaoendesha kabla ya kila uzinduzi.
-- Kutumia upitishaji wa modeli na uhifadhi ili kudhibiti ucheleweshaji na gharama kwa kiwango kikubwa.
-- Kuongeza mlango wa idhini ya binadamu kwa vitendo vyenye hatari kubwa na kuunganisha seva ya MCP kwa njia salama ya uzalishaji.
+- Kuchagua mfumo sahihi wa upelelezi kwa mzigo fulani wa wakala.
+- Kuweka wakala kwenye Huduma ya Wakala ya Microsoft Foundry ili ipatikane na toleo, uendeshaji, na ufuatiliaji.
+- Kuweka alama wakala kwa ufuatiliaji na kuunganisha mtiririko wa tathmini unaoendeshwa kabla ya kila utolewaji.
+- Kutumia usambazaji wa mfano na uhifadhi wa data kudhibiti ucheleweshaji na gharama kwa kiwango kikubwa.
+- Kuongeza lango la idhini ya binadamu kwa vitendo vyenye hatari kubwa na kuunganisha seva ya MCP kwa njia salama kwa uzalishaji.
 
-## Msingi wa Kujifunza
+## Masharti ya Msingi
 
-Somo hili linadai kuwa umekamilisha masomo ya awali na uko vizuri na:
+Somo hili linadhani umetimiza masomo ya awali na uko tayari na:
 
-- Kujenga wakaaji kwa kutumia [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Somo la 14).
-- [Matumizi ya Zana](../04-tool-use/README.md) (Somo la 4) na [Agentic RAG](../05-agentic-rag/README.md) (Somo la 5).
-- [Kumbukumbu ya Mxaaji](../13-agent-memory/README.md) (Somo la 13) na [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (Somo la 11).
-- [Ufuatiliaji na Tathmini](../10-ai-agents-production/README.md) (Somo la 10) — somo hili linaendelea moja kwa moja.
+- Kujenga mawakala kwa kutumia [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Somo 14).
+- [Matumizi ya Zana](../04-tool-use/README.md) (Somo 4) na [Agentic RAG](../05-agentic-rag/README.md) (Somo 5).
+- [Kumbukumbu ya Wakala](../13-agent-memory/README.md) (Somo 13) na [Protokoli za Agentic / MCP](../11-agentic-protocols/README.md) (Somo 11).
+- [Ufuatiliaji na Tathmini](../10-ai-agents-production/README.md) (Somo 10) — somo hili linajenga moja kwa moja juu yake.
 
 Pia utahitaji:
 
-- **Usajili wa Azure** na **mradi wa Microsoft Foundry** ulioweka toleo moja la mfano wa mazungumzo.
-- Kifaa cha **Azure CLI** kilichoidhinishwa (`az login`).
-- Python 3.12+ na vifurushi katika hifadhidata [`requirements.txt`](../../../requirements.txt).
+- **Usajili wa Azure** na **mradi wa Microsoft Foundry** ulio na angalau mfano mmoja wa mazungumzo uliowekwa.
+- **Azure CLI** iliyothibitishwa (`az login`).
+- Python 3.12+ na vifurushi vyo kwenye hifadhidata [`requirements.txt`](../../../requirements.txt).
 
-## Kutoka kwa Kielelezo hadi Uzalishaji: Nini Kinabadilika Kweli
+## Kutoka Mfano hadi Uzalishaji: Nini Kinabadilika Kweli
 
-Mxaaji wa kielelezo na mxaaji wa uzalishaji wanashiriki mzunguko wa msingi — kufikiri, kuitisha zana, kujibu. Kinachobadilika ni kila kitu kinachoizunguka mzunguko huo. Mfano ni labda asilimia 20% ya mxaaji wa uzalishaji; asilimia 80% iliyobaki ni miili ya uendeshaji.
+Wakala mfano na wakala wa uzalishaji wanashiriki mzunguko huo wa msingi — hoja, ita zana, jibu. Kinachobadilika ni kila kitu kilichozungukwa na mzunguko huo. Mfano ni takriban 20% ya wakala wa uzalishaji; 80% nyingine ni miundo ya uendeshaji.
 
-| Kuhusu | Kielelezo | Uzalishaji |
+| Mambo | Mfano | Uzalishaji |
 | --- | --- | --- |
-| **Huduma** | Inaendesha ndani ya daftari lako | Inaendesha kama huduma iliyo hifadhiwa, ina toleo na inasambazwa |
-| **Utambulisho** | Tokeni yako ya `az login` | Utambulisho ulioendeshwa na RBAC ya eneo lililopangwa |
-| **Hali** | Katika kumbukumbu za ndani, hupotea wakati wa kuanzisha upya | Imewekwa nje (hifadhi za nyuzi, huduma ya kumbukumbu) |
-| **Kushindwa** | Unaona taarifa za makosa | Jaribu tena, mbadala, barua ya ujumbe mbaya, tahadhari |
-| **Gharama** | "Ni senti chache" | Inafuatiliwa kwa kila ombi, inapitishwa, kuhifadhiwa, bajeti |
-| **Ubora** | Unaangaliza matokeo mwenyewe | Inathaminiwa kiotomatiki kabla ya kila uzinduzi |
-| **Imani** | Unakubali kila kitendo | Sera + binadamu ndani ya mzunguko kwa vitendo vyenye hatari |
+| **Uwekaji mwenyeji** | Inaendesha ndani ya daftari lako | Inaendesha kama huduma iliyoshikiliwa, na toleo limewekwa na kueneza |
+| **Utambulisho** | Tokeni yako ya `az login` | Utambulisho ulioendeshwa na RBAC iliyopangwa |
+| **Hali** | Kumbukumbu ya ndani, hupotea ukianza tena | Iliyotolewa nje (hifadhidata ya thread, huduma ya kumbukumbu) |
+| **Kukosekana** | Unaona taarifa za kosa | Jaribu tena, njia mbadala, barua za makosa, arifu |
+| **Gharama** | "Ni senti chache" | Inafuatiliwa kwa kila ombi, inasambazwa, huhifadhiwa, hufuatilia bajeti |
+| **Ubora** | Unatazama matokeo mwenyewe | Inatathminiwa moja kwa moja kabla ya kila utolewaji |
+| **Imani** | Unakubali kila hatua | Sera + binadamu katika mzunguko kwa vitendo hatarishi |
 
-Kumbuka jedwali hili. Kila sehemu hapa chini inaongoza moja ya safu hizi.
+Kumbuka jedwali hili. Kila sehemu hapa chini inalingana na safu moja ya hizi.
 
-## Mifumo ya Upelelezaji wa Wakaaji
+## Mifumo ya Uwekaji Wakala
 
-Kuna mifumo mitatu utatumia, mara nyingi kwa pamoja.
+Kuna mifumo mitatu utakayotumia, mara nyingi kwa pamoja.
 
-### 1. Wakaaji Wanaohudumiwa na Mteja
+Kabla ya kuchagua runtime ya uzalishaji, linganisha [aina za mawakala wa Microsoft kwa haraka katika Somo 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Chagua wakala wa Foundry wa prompt wakati mfano, maagizo, na zana ni za kutosha, au wakala mwenyeji wakati unahitaji mfumo wako mwenyewe, hali, middleware, au uendeshaji wa mawakala wengi. Wakala wa prompt na mhasibu wa Microsoft Copilot (preview) huongeza kazi za faili, zana, na ujuzi zilizoendeshwa, lakini Microsoft haishauri preview hii kwa mzigo wa uzalishaji. Mhasibu ni chaguo la runtime la wakala wa prompt, si aina tofauti ya wakala.
 
-Kitu cha mxaaji kinaishi ndani ya *mchakato wa programu yako*. Msimbo wako unaitisha mtoaji wa mfano moja kwa moja; mzunguko wa kufikiri unaendesha kwenye huduma yako. Hii ndiyo kila somo lililopita lilifanya.
+### 1. Mawakala Wenyeji wa Mteja
 
-- **Tumia wakati** unahitaji udhibiti kamili wa mzunguko, kati ya kati maalum, au unaingiza mxaaji ndani ya backend iliyopo.
-- **Kushindwa**: wewe unamiliki upanuzi, hali, na uimara binafsi.
+Kitu cha wakala kinaishi ndani ya mchakato wa programu *yako*. Kodi yako inaita mtoa mfano moja kwa moja; mzunguko wa hoja unafanya kazi katika huduma yako. Hii ndiyo iliyofanyika katika masomo yote ya awali.
 
-### 2. Wakaaji Waliohudumiwa (Huduma ya Wakaaji ya Foundry)
+- **Tumia wakati** unahitaji udhibiti kamili wa mzunguko, middleware maalum, au unachanganya wakala ndani ya backend inayopo.
+- **Tofauti**: wewe ndiye mwenye kuendesha upanuzi, hali, na uimara yenyewe.
 
-Mxaaji ni *sajiliwa kama rasilimali* katika Microsoft Foundry. Foundry hudhamini mzunguko wa kufikiri, huhifadhi nyuzi, hutekeleza usalama wa yaliyomo na RBAC, na hufanya mxaaji aonekane katika portal ya Foundry. Programu yako inakuwa mteja mwembamba anayetengeneza nyuzi na kusoma majibu.
+### 2. Mawakala Wenyeji (Huduma ya Wakala wa Foundry)
 
-- **Tumia wakati** unataka uimara, ufuatiliaji uliowekwa ndani, utawala, na eneo dogo la uendeshaji.
-- **Kushindwa**: udhibiti mdogo wa kina kwa kubadilishana na mazingira yaliyo thibitika.
+Pakua msimbo wako wa wakala na mfumo katika kontena. Kodi yako ndiye mwenye mzunguko wa hoja na uandaaji; Foundry inaendesha kontena na hutoa kiungo, utambulisho, upanuzi, na ufuatiliaji. Hii ni tofauti na wakala wa prompt, ambapo Foundry pia ni mmiliki wa uandaaji.
 
-### 3. Mtiririko wa Kazi wa Wakaaji
+- **Tumia wakati** unahitaji mfumo wako mwenyewe, hali, middleware, au uandaaji wa mawakala wengi na uwekaji wenyeji unaodhibitiwa na Foundry.
+- **Tofauti**: bado unasimamia mantiki na utegemezi wa wakala wako, ingawa Foundry inasimamia uwekaji mwenyeji.
 
-Wakaaji wengi (na zana) wameunganishwa katika mchoro wa mwelekeo wa udhibiti wazi — hatua za mfuatano, kupita matawi, nodi za idhini ya binadamu, na vituo vya kudumu ambavyo vinaweza kusimamisha na kuendelea. Hii ni uwezo wa Microsoft Agent Framework **Workflows** unaotumika kwa kiwango cha upelelezaji.
+### 3. Mitiririko ya Kazi ya Wakala
 
-- **Tumia wakati** kazi moja inavuja kupitia wakaaji maalum kadhaa au inahitaji hatua ya idhini katikati.
-- **Kushindwa**: sehemu nyingi zinazohamisha; inahitaji ufuatiliaji wa ngazi ya uelekezaji.
+Mawakala wengi (na zana) huunganishwa katika grafu yenye mtiririko wa udhibiti wazi — hatua za mfululizo, matawi, nodi za idhini ya binadamu, na alama za kudumu zinazoweza kusimama na kuendelea. Hii ni uwezo wa Microsoft Agent Framework **Workflows** unaotumika kwa kiwango cha upelelezi.
+
+- **Tumia wakati** kazi moja inagusa mawakala maalum kadhaa au inahitaji hatua ya idhini katikati.
+- **Tofauti**: sehemu nyingi zinazoendelea; inahitaji ufuatiliaji wa ngazi ya uandaaji.
 
 ```mermaid
 flowchart TB
@@ -91,7 +93,7 @@ flowchart TB
     end
     subgraph P2[Hosted Agent]
         A2[Thin Client] --> F2[Foundry Agent Service]
-        F2 --> M2[Model + Tools + Thread Store]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
     subgraph P3[Agent Workflow]
         A3[Orchestrator] --> S1[Triage Agent]
@@ -101,9 +103,9 @@ flowchart TB
     end
 ```
 
-## Mzunguko wa Maisha wa Mxaaji katika Microsoft Foundry
+## Mzunguko wa Maisha wa Wakala kwenye Microsoft Foundry
 
-Kuweka mxaaji sio tukio la mara moja `push`. Ni mzunguko, na unaonekana kama mzunguko wa uzinduzi wa programu kwa sababu ndio hasa unavyokuwa.
+Kuweka wakala si tukio la Mara Moja `push`. Ni mzunguko, na inaonekana kama mzunguko wa utoaji wa programu kwa sababu hiyo ndio ilivyo.
 
 ```mermaid
 flowchart LR
@@ -117,19 +119,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Wazo kuu, lililoletwa kutoka [Somo la 10](../10-ai-agents-production/README.md): **tathmini ya nje ni mlango, sio mawazo baadae.** Toa toleo jipya la mxaaji halitapelekwa isipokuwa litakapovuka viwango vyako vya tathmini. Ufuatiliaji mtandaoni kisha hurejesha makosa halisi katika seti yako ya majaribio ya nje. Hilo ndilo mzunguko mzima.
+Wazo kuu, lililozuliwa kutoka [Somo 10](../10-ai-agents-production/README.md): **tathmini isiyo mtandaoni ni lango, si wazo la baada.** Toleo jipya la wakala halitoi hadi lifikishe vizingiti vyako vya tathmini. Ufuatiliaji mtandaoni utasababisha makosa halisi kurudishwa kwenye seti yako ya majaribio isiyo mtandaoni. Hilo ndilo mzunguko mzima.
 
-## Mikakati ya Upanuzi
+## Mikakati ya Kupanua
 
-Kupanua mxaaji ni tofauti na kupanua API ya wavuti isiyo na hali, kwa sababu kila ombi linaweza kusababisha maombi mengi ya mfano na zana ghali. Mbinu nne zinabeba mzigo mkubwa.
+Kupanua wakala ni tofauti na kupanua API ya mtandao isiyo na hali, kwa sababu kila ombi linaweza kusababisha miito mingi ya mfano na zana ghali. Mbinu nne huchukua mzigo mkubwa.
 
-**Kushughulikia ombi bila hali.** Usihifadhi hali yoyote ya mtumiaji ndani ya kumbukumbu ya mchakato wako. Hifadhi nyuzi za mazungumzo katika hifadhi ya nyuzi ya Foundry au huduma ya kumbukumbu ili kificho chochote kiweze kushughulikia ombi lolote. Hii ndio inayokuwezesha kupanua kwa wima — ongeza vificho, hakuna vikao vya kubana.
+**Usimamizi wa maombi usio na hali.** Usihifadhi hali kwa kila mtumiaji kwenye kumbukumbu ya mchakato wako. Hifadhi mihadhala ya mazungumzo katika hifadhidata ya Foundry au huduma ya kumbukumbu ili mfano wowote uweze kushughulikia ombi lolote. Hii ndiyo inayoifanya uene katika wima — ongeza mifano, hakuna vikao vinatwama.
 
-**Upitishaji wa mfano.** Siyo kila ombi linahitaji mfano wako mwenye uwezo mkubwa (na ghali zaidi). Pitia maombi rahisi — utambuzi wa nia, majibu mafupi ya ukweli — kwa mfano mdogo, haraka, na uhifadhi mfano mkubwa kwa kufikiri halisi. **Model Router** ya Foundry inaweza kufanya hivyo kwa niaba yako, au unaweza kutekeleza kipeperushi mwenyewe. Utaunda toleo la DIY maabara.
+**Usambazaji wa mfano.** Siyo kila ombi linahitaji mfano wako wenye uwezo mkubwa (na gharama kubwa zaidi). Elekeza maombi rahisi — uainishaji wa nia, majibu mafupi ya ukweli — kwa mfano mdogo, haraka, na hifadhi mfano mkubwa kwa hoja halisi. **Model Router** ya Foundry inaweza kufanya hivi kwa niaba yako, au unaweza kutekeleza mchujo mwepesi mwenyewe. Utajenga toleo la DIY katika maabara.
 
-**Uhifadhi wa majibu.** Maswali mengi ya msaada ni karibu nakala ("ninawezaje kuweka upya nenosiri langu?"). Hifadhi majibu kwa maswali ya kawaida na uyatoa bila kugonga mfano kabisa. Hata kiwango kidogo cha mafanikio ya cache hunyakua gharama na ucheleweshaji kwa maana.
+**Uhifadhi majibu.** Maswali mengi ya msaada ni ya karibu-kurudia ("ninawezaje kuweka upya nenosiri langu?"). Hifadhi majibu kwa maswali ya kawaida na uyatumie bila kuhitaji kugonga mfano kabisa. Hata kiwango kidogo cha mafanikio ya uhifadhi kinapunguza gharama na ucheleweshaji kwa maana.
 
-**Mara kwa mara na shinikizo la nyuma.** Watoaji wa mfano wana viwango vya kasi. Tenga kiwango chako cha mara kwa mara, tumia jaribio tena na kurudi nyuma kwa eksponenti, na shindwa kwa neema (jibu la "tunaendelea na hilo" lililosimamiwa linaimiza 500).
+**Mchakato wa wakati mmoja na shinikizo la nyuma.** Watoa mfano wana mipaka ya viwango. Tandaza vuguvugu lako, tumia jaribu tena kwa usanidi wa kupanda, na tofautisha kwa heshima (majibu ya "tunaendelea" yaliyowekwa kwenye foleni yanapita kosa la 500).
 
 ```mermaid
 flowchart LR
@@ -143,13 +145,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## Ufuatiliaji Katika Uzalishaji
+## Ufuatiliaji katika Uzalishaji
 
-Huwezi kuendesha kile usichoweza kuona. Kama ilivyoripotiwa katika Somo la 10, Microsoft Agent Framework hutuma vituo vya **OpenTelemetry** moja kwa moja — kila wito wa mfano, kuitishwa kwa zana, na hatua ya uelekezaji zinakuwa sehemu. Katika uzalishaji unatoa sehemu hizo kwa Microsoft Foundry (au backend yoyote inayoungwa mkono na OTel) ili uweze:
+Huwezi kuendesha usipoona. Kama ilivyoelezwa katika Somo 10, Microsoft Agent Framework hutolea **OpenTelemetry** alama kikaboni — kila mwito wa mfano, utumaji wa zana, na hatua ya uandaaji hubadilika kuwa kipande. Katika uzalishaji unahifadhi vipande hivyo kwa Microsoft Foundry (au backend yoyote inayoungwa mkono na OTel) ili uweze:
 
-- Fuata kero moja ya mteja kutoka mwanzo hadi mwisho katika kila wito wa mfano na zana.
-- Tazama ucheleweshaji wa p50/p95 na gharama kwa kila ombi kwa muda.
-- Toa tahadhari juu ya miongezeko ya kiwango cha makosa na mabadiliko ya gharama kabla ya watumiaji wako (au timu yako ya fedha) kutambua.
+- Fuatilia malalamiko moja la mteja kutoka mwanzo hadi mwisho kupitia kila mwito wa mfano na zana.
+- Tazama ucheleweshaji p50/p95 na gharama kwa kila ombi kwa muda.
+- Arifu juu ya kuongezeka kwa makosa na upungufu wa gharama kabla ya watumiaji wako (au timu yako ya fedha) kugundua.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -162,25 +164,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Sifa kama `customer.tier` na `routed.model` ndizo zinazoibadilisha ukuta wa vituo kuwa maswali yanayojibiwa ("je, wateja wa kampuni wanapelekwa mara nyingi kwa mfano mdogo?").
+Sifa kama `customer.tier` na `routed.model` ndizo zinazobadilisha ukuta wa alama kuwa maswali yanayojibiwa ("je, wateja wa biashara wanapelekwa kwa mfano mdogo sana mara nyingi?").
 
-## Kuboresha Gharama
+## Uboreshaji wa Gharama
 
-Gharama katika wakaaji wa uzalishaji zinadhibitiwa na tokeni. Kuna vifungo vitatu, kwa mpangilio wa athari:
+Gharama katika mawakala wa uzalishaji hutawaliwa na tokeni. Kifaa/viungo vitatu, kwa mtiririko wa athari:
 
-1. **Kukidhi mfano kwa saizi sawa.** Mfano mdogo unaopita mlango wako wa tathmini kawaida huwa rahisi zaidi kuliko mkubwa anayepita pia. Tumia tathmini kuthibitisha kwamba mfano mdogo ni mzuri badala ya kugusa mfano mkubwa kwa tahadhari.
-2. **Pitia kwa ugumu.** Kama hapo juu — lipa bei ya mfano mkubwa tu kwa maombi yanayohitaji fikra ya mfano mkubwa.
-3. **Hifadhi kwa nguvu.** Wito wa mfano wa bei rahisi ni ule usiofanya.
+1. **Kipimo sahihi cha mfano.** Mfano mdogo unaopita lango lako la tathmini karibu kila wakati ni nafuu kuliko mkubwa pia anayeenda. Tumia tathmini kuthibitisha mfano mdogo ni mzuri badala ya kuchagua mfano mkubwa zaidi kwa tahadhari.
+2. **Tumia usambazaji wa msingi wa ugumu.** Kama ilivyo hapo juu — lipa bei ya mfano mkubwa kwa maombi yanayohitaji hoja ya mfano mkubwa.
+3. **Hifadhi majibu kwa nguvu.** Mwito wa bei rahisi zaidi wa mfano ni ule usioufanya kamwe.
 
-Milango ya tathmini na udhibiti wa gharama ni nidhamu moja kuangaliwa kwa pembe mbili: tathmini inakuambia *sehemu ya ubora*, na upitishaji na uhifadhi vinakuduma karibu zaidi na *gharama* ya sehemu hiyo.
+Malango ya tathmini na udhibiti wa gharama ni nidhamu zile zile zinazoangaliwa kutoka pembe mbili: tathmini inakuambia *gadi ya ubora*, usambazaji na uhifadhi unakuweka karibu na *gharama* ya gadi hiyo iwezekanavyo.
 
-## Mambo ya Kuzingatia kwa Upelekaji wa Kampuni
+## Mazingira ya Uwekaji Biashara
 
-**Utawala.** Wakaaji Waliohudumiwa wanaleta RBAC, usalama wa yaliyomo, na kumbukumbu za ukaguzi za Foundry. Mpa kila mxaaji utambulisho ulioendeshwa na ruhusa ndogo zaidi unazohitaji — ufikiaji wa kusoma tu kwa hifadhidata ya maarifa, ufikiaji uliopangwa kwa API ya tiketi, kitu kingine.
+**Usimamizi.** Mawakala Wenyeji wanarithi RBAC, usalama wa maudhui, na kumbukumbu za ukaguzi za Foundry. Mpa kila wakala utambulisho ulioendeshwa na dhamana ndogo inayohitajika — ufikiaji wa kusoma pekee kwenye hifadhidata ya maarifa, ufikiaji wa eneo la API ya tiketi, hakuna zaidi.
 
-**Binadamu katikati ya mzunguko.** Vitendo vingine ni vya nguvu mno kuendeshwa moja kwa moja — kutoa marejesho, kufuta akaunti, kupeleka kwa timu ya sheria. Microsoft Agent Framework inasaidia zana za **zinazohitaji idhini**: mxaaji anapendekeza kitendo, utekelezaji unasimamishwa, binadamu anakubali au anakataa, na mtiririko wa kazi unaendelea. Umeona mtangulizi katika [Somo la 6](../06-building-trustworthy-agents/README.md); hapa unalielekeza.
+**Binadamu katika mzunguko.** Vitendo vingine ni muhimu sana kutiwa moja kwa moja — kutoa marejesho fedha, kufuta akaunti, kuwasilisha kwa timu ya sheria. Microsoft Agent Framework inaunga mkono zana za **idhamu inahitajika**: wakala hupendekeza kitendo, utekelezaji unasimama, binadamu anakubali au anakataa, na mtiririko wa kazi unaendelea. Umeona primitive hii katika [Somo 6](../06-building-trustworthy-agents/README.md); hapa unaweka.
 
-**MCP katika uzalishaji.** [MCP](../11-agentic-protocols/README.md) huruhusu mxaaji wako kutumia zana za nje kupitia kiolesura cha kawaida. Katika uzalishaji, chukulia kila seva ya MCP kama mpaka usiojaliwa: ganga toleo la seva, uendeshe kwa utambulisho ulio na mipaka, hakikisha matokeo yake, na usiweze kufichua siri kwako. Seva ya MCP ni tegemezi, na tegemezi hupatiwa maboresho, ukaguzi, na mipaka ya kasi.
+**MCP katika uzalishaji.** [MCP](../11-agentic-protocols/README.md) huruhusu wakala wako kutumia zana za nje kupitia interface ya kawaida. Katika uzalishaji, chukulia kila seva ya MCP kama kikomo kisichotegemewa: weka toleo la seva, iendeshe kwa utambulisho uliodhibitiwa, hakiki matokeo yake, na usimwonyeshe siri kamwe. Seva ya MCP ni utegemezi, na utegemezi hupata maboresho, ukaguzi, na mipaka ya asilimia.
 
 ```mermaid
 flowchart TB
@@ -205,24 +207,24 @@ flowchart TB
     end
 ```
 
-Mchoro huo mitatu — maendelezo, upelelezaji, wakati wa utekelezaji — ni mxaaji mmoja katika hatua tatu za maisha yake. Maabara inayofuata itakuongoza kujenga.
+Mchoro ule ule tatu — maendeleo, upelelezi, runtime — ni wakala mmoja katika hatua tatu za maisha yake. Maabara inayofuata inakuandaa kujijenga mwenyewe.
 
-## Maabara ya Vitendo: Mxaaji wa Msaada kwa Wateja Tayari kwa Uzalishaji
+## Maabara ya Vitendo: Wakala wa Msaada wa Wateja Tayari kwa Uzalishaji
 
-Fungua [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) na fanyia kazi hadi mwisho. Utaunganisha **mxaaji wa msaada wa wateja wa Contoso** na kila jambo la uzalishaji limeunganishwa:
+Fungua [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) na fanyia kazi kutoka mwanzo hadi mwisho. Utafanya wakala wa msaada wa mteja **Contoso** na kila jambo la uzalishaji limeunganishwa:
 
-1. **Kuitisha zana** — angalia hali ya agizo na fungua tiketi za msaada.
-2. **RAG** — jibu maswali ya sera kutoka hifadhidata ya maarifa (Azure AI Search, kwa kushindwa kumbukumbu ili daftari liondolee bila rasilimali za Search).
-3. **Kumbukumbu** — kumbuka mteja kati ya mizunguko ya mazungumzo.
-4. **Upitishaji wa mfano** — kipeperushi cha ugumu hupitisha kila ombi kwa mfano mdogo au mkubwa.
-5. **Uhifadhi wa majibu** — maswali yanayojirudia hutolewa kutoka kwa cache.
-6. **Idhini ya binadamu** — marejesho zaidi ya kikomo hukatazwa kusubiri sahihi za binadamu.
-7. **Mchakato wa tathmini** — seti ndogo ya majaribio isiyokuwa mtandaoni inatoa alama kwa mxaaji na hutumika kama mlango wa uzinduzi.
-8. **Ufuatiliaji** — ufuatiliaji wa OpenTelemetry kwa kila ombi.
+1. **Kuitia zana** — angalia hali ya agizo na fungua tiketi za msaada.
+2. **RAG** — jibu maswali ya sera kutoka kwenye hifadhidata ya maarifa (Azure AI Search, na upendeleo wa kumbukumbu ndani ili daftari lifanye kazi bila rasilimali ya Search).
+3. **Kumbukumbu** — kumbuka mteja kupitia mizunguko ya mazungumzo.
+4. **Usambazaji wa mfano** — kielekezi cha ugumu huelekeza kila ombi kwa mfano mdogo au mkubwa.
+5. **Uhifadhi majibu** — maswali yaliyoulizwa mara kwa mara yanapelekwa kutoka hifadhi.
+6. **Idhini ya binadamu** — marejesho ya pesa juu ya kikomo husimamishwa kwa kusainiwa na binadamu.
+7. **Mtiririko wa tathmini** — seti ndogo ya majaribio ya nje inapatia alama wakala na hutumika kama lango la utolewaji.
+8. **Ufuatiliaji** — ufuatiliaji wa OpenTelemetry juu ya kila ombi.
 
 ### Mwongozo
 
-Daftari limepangwa kila jambo la uzalishaji liwe sehemu huru, inayoweza kuendeshwa. Msingi wake ni mshughuliki wa ombi wa upitishaji-na-uhifadhi:
+Daftari limeandaliwa ili kila jambo la uzalishaji liwe sehemu inayoweza kutekelezwa peke yake. Msingi wake ni mtekelezaji wa ombi unaoambatana na usambazaji na uhifadhi:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -245,7 +247,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Mlango wa tathmini unaolinda uzinduzi unaonekana hivi:
+Lango la tathmini linalolinda utolewaji linaonekana hivi:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -259,18 +261,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Soma kila mstari — daftari linahifadhi vitu vidogo kwa makusudi ili hakuna kinacho fichika nyuma ya wito wa mfumo.
+Soma kila mstari — daftari linahifadhi primitives kwa makusudi kwa saizi ndogo ili hakuna kitu kilichofichwa nyuma ya mwito wa mfumo.
 
-## Kuhakiki Mxaaji Aliyewekwa kwa Majaribio ya Mvuke
+## Kuhakiki Wakala Aliyewekwa kwa Mtihani wa Moshi
 
-Mlango wa tathmini ulio juu unafanya kazi *nje ya mtandao* dhidi ya kitu cha mxaaji wako. Mara mxaaji apokelewa kama Mxaaji Aliyehudumiwa, unahitaji ukaguzi mmoja zaidi, hata wa bei rahisi zaidi: **je, sehemu iliyopelekwa inajibu kweli?**
+Lango la tathmini lililoko juu linaendesha *offiline* dhidi ya kitu cha wakala wako. Mara wakala anapowekwa kama Mwakala Mwenyeji, unahitaji ukaguzi mmoja zaidi, hata wa gharama nafuu zaidi: **je, kiungo kilichopelekwa kina jibu kweli?**
 
-Kupelekwa "kwa mafanikio" kunathibitisha tu ndege ya udhibiti ilikubaliana na ufafanuzi — hauthibitishi mxaaji anajibu. Kutokuwepo kwa tegemezi, upitishaji mbaya wa mfano, au muunganisho uliyokamilika kunaweza kuachia upelelezaji kijani usiorejea chochote. **Jaribio la mvuke** linagundua hilo ndani ya sekunde, kila upelelezaji, bila gharama ya tathmini kamili.
+Kupelekwa "kwa mafanikio" kunaonyesha tu kuwa usimamizi umekubali ufafanuzi — hakiwezi kuthibitisha wakala anajibu. Ukosefu wa utegemezi, usambazaji mbaya wa mfano, au muunganisho uliotumiwa unaweza kuacha uwekaji mzuri usiolipatia chochote. **Mtihani wa moshi** unachukua hiyo kwa sekunde, kila unapoweka, bila gharama ya tathmini kamili.
 
-Hifadhidata hii inaleta mchakato wa jaribio la mvuke tayari kutumia uliotengenezwa kwa [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
+Hifadhidata hii inaleta mtiririko wa mtihani wa moshi tayari wa matumizi uliojengwa kwa kutumia Kitendo cha GitHub cha [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test):
 
-- **Katalogi** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) ina maelekezo na matangazo ya mxaaji wa msaada wa Contoso (majibu ya sera yaliyothibitishwa, utafutaji wa agizo, kubaki kwenye mada, na uendelevu wa nyuzi nyingi). Katalogi za wakaaji wa masomo mengine ziko kando yake — ona [`tests/README.md`](../tests/README.md).
-- **Mtiririko wa Kazi** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) inaingia na Azure OIDC na POSTs maelekezo kila mmoja kwenye sehemu ya Majibu ya mxaaji, ikikosea kazi hupigwa chapa.
+- **Katalogi** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) ina prompts na madai kwa wakala wa msaada wa Contoso (majibu ya sera zilizo msingi, utafutaji wa agizo, kubaki kwenye mada, na uendelevu wa mzunguko wa mazungumzo wa mizunguko mingi). Katalogi za mawakala wa masomo mengine huishi pamoja nayo — ona [`tests/README.md`](../tests/README.md).
+- **Mtiririko wa Kazi** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) hutiwa saini kwa Azure OIDC na hutuma kila prompt kwa kiungo cha Majibu cha wakala, kushindwa kwa kazi yoyote pale masharti yanapokosekana.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -281,120 +283,120 @@ Hifadhidata hii inaleta mchakato wa jaribio la mvuke tayari kutumia uliotengenez
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Endesha kutoka kichupo cha **Actions** mara wakala wako atakapowekwa, ukiipa kiungo cha mradi wako wa Foundry na jina la wakala. Utambulisho wa muungano unahitaji nafasi ya **Azure AI User** katika kiwango cha mradi wa Foundry. Fikiria tabaka kama piramidi: majaribio ya moshi (yanapatikana na yanajibu?) yanaendeshwa kila mara unapoweka, tathmini ya nje ya mtandao (inatosha kusafirisha?) inaendeshwa kabla ya kukuza, na tathmini ya mtandaoni (inafanya aje porini?) inaendeshwa kila mara.
+Iendeshe kutoka kwenye kichupo cha **Actions** mara wakala wako anapoanzishwa, ukitoa kiungo cha mradi wa Foundry na jina la wakala wako. Utambulisho uliounganishwa unahitaji cheo cha **Azure AI User** katika upeo wa mradi wa Foundry. Fikiria tabaka kama piramidi: vipimo vya moshi (inafikiwa na inajibu?) hufanywa kila kuanzisha, tathmini ya nje ya mtandao (ni ya kutosha kusafirisha?) hufanywa kabla ya kuhamishwa, na tathmini ya mtandao (inafanya vipi kwa mazingira halisi?) hufanywa kwa mfululizo.
 
-## Jaribio la Maarifa
+## Kagua Maarifa
 
-Jaribu uelewa wako kabla ya kuendelea na kazi.
+Jaribu uelewa wako kabla ya kuendelea kwenye kazi.
 
-**1. Takriban wakala wa tija ni kiasi gani "mfano," na sehemu iliyonayo ni nini?**
+**1. Kwa takriban kiasi gani wakala wa uzalishaji ni "mfano," na sehemu nyingine ni nini?**
 
 <details>
 <summary>Jibu</summary>
 
-Mfano ni sehemu ndogo ya mfumo — mara nyingi inatajwa kuwa takriban 20%. Sehemu iliyobaki ni mifupa ya uendeshaji: mwenyeji na toleo, utambulisho na RBAC, hali iliyotolewa nje, kusimamia makosa, kufuatilia gharama, tathmini, na udhibiti wa binadamu katika mzunguko. Kuhamia uzalishaji ni zaidi kuhusu kujenga kila kitu *karibu* na mzunguko wa fikra.
+Mfano ni sehemu ndogo ya mfumo — mara nyingi husemwa kuwa takriban 20%. Sehemu nyingine ni mfupa wa uendeshaji: kuendesha na kuweka matoleo, utambulisho na RBAC, hali iliyotolewa nje, usimamizi wa kushindwa, ufuatiliaji wa gharama, tathmini, na udhibiti wa binadamu katika mzunguko. Kuingia uzalishaji ni zaidi kuhusu kujenga kila kitu *kuzunguka* mzunguko wa hoja.
 </details>
 
-**2. Utachagua wakala aliye Kwenye Hosting au wakala aliye kwenye mteja lini?**
+**2. Unapochagua Wakala Aliyoandaliwa (Hosted Agent) badala ya wakala aliyeandaliwa na mteja (client-hosted agent)?**
 
 <details>
 <summary>Jibu</summary>
 
-Unapotaka runtime iliyosimamiwa yenye uimara uliyojengwa ndani (mishale inayodumu na inaweza kuendelea), uwezo wa kuchunguza, usalama wa maudhui, na RBAC, na uko tayari kubadili udhibiti wa kiwango cha chini wa mzunguko wa fikra kwa eneo dogo la uendeshaji. Mteja aliye mhudumu ni bora unapohitaji udhibiti kamili juu ya mzunguko au unapojumlisha wakala katika backend iliyopo.
+Chagua wakala aliyeandaliwa unapotaka kudumisha mfumo wako na mzunguko wa hoja wakati Foundry inasimamia kuendesha kontena, kiungo, kuongeza kiwango, utambulisho, na uangalizi. Bado unadumisha msimbo wako na tegemezi zako. Chagua client-hosted unapohitaji msimbo huo kubaki ndani ya mchakato wa programu yako; chagua wakala wa prompt unapotaka Foundry pia imiliki usimamizi wa mchakato.
 </details>
 
-**3. Kwa nini wakala anayeweza kuongezeka anapaswa kuwa isiyo na hali katika kumbukumbu yake ya mchakato?**
+**3. Kwa nini wakala anayeweza kupanuka anapaswa kuwa asiye na hali (stateless) katika kumbukumbu ya mchakato wake?**
 
 <details>
 <summary>Jibu</summary>
 
-Ili mfano wowote uweze kushughulikia ombi lolote, jambo ambalo linawezesha kuongeza usambazaji bila vikao fijo. Hali ya mazungumzo kwa mtumiaji hutolewa nje kwa kuhifadhi kwa mfululizo au huduma ya kumbukumbu. Ikiwa hali ingekuwa katika kumbukumbu ya mchakato, ungeipoteza wakati wa kuanzisha upya na usingeweza kugawanya mzigo huru.
+Kwa hivyo mfano wowote unaweza kushughulikia ombi lolote, ambalo ndilo linaloruhusu kupanuka kwa wima bila vikao vilivyo imara (sticky sessions). Hali ya mazungumzo kwa mtumiaji huwekwa nje kwenye duka la mizunguko au huduma ya kumbukumbu. Ikiwa hali ingeishi kwenye kumbukumbu ya mchakato, ungeipoteza baada ya kuanzisha upya na usingeweza kusambaza mzigo huru.
 </details>
 
-**4. Suluhisho gani hufanikishwa na urejeleaji wa mfano, na inahusiana vipi na tathmini?**
+**4. Tatizo gani routing ya mfano hutasuluhisha, na inahusiana vipi na tathmini?**
 
 <details>
 <summary>Jibu</summary>
 
-Urejeleaji hupeleka maombi rahisi kwa mfano mdogo, wa bei nafuu, na wa haraka na kuhifadhi mfano mkubwa kwa kuelewa kweli, kudhibiti ucheleweshaji na gharama. Inahusiana na tathmini kwa sababu tathmini ndio *inathibitisha* kuwa mfano mdogo unatosha kwa daraja fulani la maombi — urejeleaji bila tathmini ni kubahatisha.
+Routing hutuma maombi rahisi kwa mfano mdogo, wa bei nafuu, na haraka na huhifadhi mfano mkubwa kwa hoja halisi, kudhibiti uchelewa na gharama. Inahusiana na tathmini kwa sababu tathmini ndiyo *inathibitisha* mfano mdogo kuwa wa kutosha kwa darasa la maombi — routing bila tathmini ni kubahatisha.
 </details>
 
-**5. Ni nini "lango la tathmini" na lina wapi katika mzunguko wa maisha?**
+**5. Nini maana ya "mlango wa tathmini" na uko wapi katika mzunguko wa maisha?**
 
 <details>
 <summary>Jibu</summary>
 
-Lango la tathmini linaendesha seti ya mtihani wa nje ya mtandao dhidi ya toleo jipya la wakala na linazuia kuweka ikiwa kiwango cha kupita hakifanyi vizingiti. Lina kati ya "toleo" na "uwekaji" katika mzunguko wa maisha, likifanya ubora kuwa sharti la kutolewa badala ya kitu unachokagua baada ya kusafirisha.
+Mlango wa tathmini hufanya seti ya vipimo vya nje ya mtandao dhidi ya toleo jipya la wakala na kuzuiwa kuanzishwa isipokuwa kiwango cha kupitisha kimefikia kikomo. Upande kati ya "toleo" na "kuanzisha" katika mzunguko wa maisha, ukiufanya ubora kuwa sharti la kutolewa badala ya kitu unachokagua baada ya kusafirisha.
 </details>
 
-**6. Kwa nini seva ya MCP inapaswa kushughulikiwa kama mpaka usioaminika katika uzalishaji?**
+**6. Kwa nini seva ya MCP inapaswa kuheshimiwa kama mpaka usioaminika katika uzalishaji?**
 
 <details>
 <summary>Jibu</summary>
 
-Kwa sababu ni utegemezi wa nje ambao wakala wako hunakili. Unapaswa kuweka toleo lake, kuendesha kwa utambulisho wa eneo, kuthibitisha matokeo yake, kuweka kikomo cha kiwango, na kamwe usifichue siri kwake — nidhamu sawa unayotumia kwa utegemezi wowote wa mtu wa tatu. Matokeo yake husogea kwenye fikra za wakala wako, hivyo kuamini bila kuthibitisha ni hatari ya usalama.
+Kwa sababu ni tegemezi ya nje ambayo wakala wako huipigia simu. Unapaswa kufunga toleo lake, kuendesha na utambulisho wa upeo, kuthibitisha matokeo yake, kuzuia kwa kiwango, na kamwe usifunue siri kwa seva hii — nidhamu sawa unayotumia kwa tegemezi yoyote ya mtu wa tatu. Matokeo yake huingizwa katika hoja za wakala wako, kwa hivyo kuamini bila kuthibitisha ni hatari ya usalama.
 </details>
 
-**7. Mabadiliko gani moja mara nyingi huathiri gharama kubwa zaidi ya wakala wa tija, na kwa nini?**
+**7. Mabadiliko gani moja kawaida huathiri gharama za wakala wa uzalishaji zaidi, na kwa nini?**
 
 <details>
 <summary>Jibu</summary>
 
-Kupima ukubwa sahihi wa mfano — kutumia mfano mdogo zaidi ambao bado unapita lango la tathmini. Gharama inaongozwa na tokeni, na mfano mdogo unaokidhi kiwango cha ubora karibu kila mara ni wa bei nafuu zaidi kuliko mkubwa. Kuweka akiba na urejeleaji kisha hupunguza gharama zaidi, lakini kuchagua mfano msingi sahihi kuna athari kubwa ya awali.
+Kuweka mfano kwa ukubwa sahihi — kutumia mfano mdogo zaidi ambao bado hupita mlango wako wa tathmini. Gharama inaongozwa na tokeni, na mfano mdogo zaidi unaokidhi kiwango cha ubora karibu kila wakati ni wa bei nafuu kuliko mkubwa. Kuweka kumbukumbu na routing hupunguza gharama zaidi, lakini kuchagua mfano wa msingi sahihi kuna athari kubwa ya daraja la kwanza.
 </details>
 
-**8. Ni nafasi gani mali za span kama `customer.tier` na `routed.model` huchukua katika uchunguzi?**
+**8. Ni jukumu gani sifa za span kama `customer.tier` na `routed.model` zina katika uangalizi?**
 
 <details>
 <summary>Jibu</summary>
 
-Hubadilisha rekodi ghafi kuwa maswali ya kibiashara yanayoweza kujibiwa. Bila mali una ukuta wa spans; nazo unaweza kuuliza "je, wateja wa kampuni wanarejelewa kwa mfano mdogo mara nyingi?" au "ni mfano gani hushughulikia maombi yetu polepole zaidi?" Mali ni jinsi unavyogawanya telemetry kwa vipimo vinavyohitajika kwa uendeshaji wako.
+Zinageuza fujo mbichi kuwa maswali ya biashara yanayoweza kujibiwa. Bila sifa una ukuta wa spans; nazo unaweza kuuliza "je, wateja wa mashirika wanapelekwa kwa mfano mdogo mara nyingi sana?" au "mfano gani hushughulikia maombi yetu polepole zaidi?" Sifa ndizo unavyogawanya telemetry kwa vipimo vinavyohusiana na operesheni yako.
 </details>
 
 ## Kazi
 
-Chukua wakala wa msaada wa wateja kutoka maabara na uthibitishe kwa hali maalum: **wakala wa msaada wa bili wa usajili kwa kampuni ya SaaS.**
+Chukua wakala wa huduma kwa wateja kutoka maabara na uboreshe kwa hali maalum: **wakala wa msaada wa bili ya usajili kwa kampuni ya SaaS.**
 
-Kutoa kwako kunapaswa:
+Kiwanda chako kinapaswa:
 
-1. **Badilisha zana** kwa zile zinazohusiana na bili: `get_subscription_status`, `get_invoice`, na `issue_credit` (kredit zaidi ya $50 zinahitaji idhini ya binadamu).
-2. **Ongeza hati tatu za RAG** zikiwemo sera ya marejesho ya kampuni, mzunguko wa bili, na sera ya kufuta.
-3. **Panua seti ya tathmini** hadi angalau kesi nane, ikiwa ni pamoja na angalau mbili *zinazotakiwa* kusababisha njia ya idhini ya binadamu, na thibitisha lango lako la tathmini linapita au kushindwa vyema.
-4. **Ongeza ripoti moja ya gharama**: baada ya kuendesha maombi kumi mchanganyiko kupitia wakala, chapisha ni ngapi zilitumwa kwa mfano mdogo, ngapi kwa mfano mkubwa, na ngapi zilitolewa kutoka kwa akiba.
+1. **Badilisha zana** kwa zile zinazohusiana na bili: `get_subscription_status`, `get_invoice`, na `issue_credit` (mikopo zaidi ya $50 inahitaji idhini ya binadamu).
+2. **Ongeza hati tatu za RAG** zinazohusu sera ya kurejeshwa fedha, mzunguko wa bili, na sera ya kusitisha.
+3. **Panua seti ya tathmini** hadi kesi nane au zaidi, zikiwemo angalau mbili *zinazopaswa* kusababisha njia ya idhini ya binadamu, na thibitisha mlango wako wa tathmini unapitisha au kushindwa ipasavyo.
+4. **Ongeza ripoti moja ya gharama**: baada ya kuendesha maswali kumi mchanganyiko kupitia wakala, chapa ni mangapi yalienda kwa mfano mdogo, mangapi kwa mfano mkubwa, na mangapi yalitimizwa kwa kutoka kwenye kumbukumbu.
 
-Andika aya fupi (katika seli ya markdown) ikielezea sheria gani ya urejeleaji wa mfano uliyochagua na jinsi unavyothibitisha na trafiki halisi. Hakuna jibu moja sahihi — unakaguliwa kama wasiwasi wa uzalishaji umeunganishwa kwa usahihi.
+Andika aya fupi (katika seli ya markdown) ikielezea kanuni ya routing ya mfano uliyoiambia na jinsi ungeithibitisha kwa trafiki halisi. Hakuna jibu moja sahihi — unakaguliwa kama masuala ya uzalishaji yameunganishwa kwa usahihi.
 
 ## Muhtasari
 
 Katika somo hili ulihamisha wakala kutoka mfano hadi uzalishaji na Microsoft Foundry:
 
-- Kuingia uzalishaji ni zaidi kuhusu **mifupa ya uendeshaji** karibu na mfano — mwenyeji, utambulisho, hali, usimamizi wa makosa, gharama, ubora, na kuaminika.
-- Ulijifunza **mifumo mitatu ya kuweka** — client-hosted, Hosted Agents, na Agent Workflows — na wakati kila moja inafaa.
-- Ulisafiri katika **mzunguko wa maisha wa wakala**, ambapo tathmini ya nje ya mtandao **inakaa kama lango la kutolewa** na uchunguzi wa mtandaoni hurudisha makosa kwenye seti ya mtihani.
-- Ulitumia **mbinu za kuongeza kiwango** — muundo usio na hali, urejeleaji wa mfano, kuweka akiba, na usawa mdogo wa concurrency — na kuziunganisha na **kupunguza gharama**.
-- Uliunganisha **dhibiti za kampuni**: RBAC, idhini ya binadamu katika mzunguko, na usalama wa uzalishaji MCP.
-- Ulimjenga **wakala wa msaada wa wateja tayari kwa uzalishaji** anayehusisha wasiwasi wote hawa katika msimbo unaoweza kuendeshwa.
+- Kupiga hatua kuelekea uzalishaji ni zaidi kuhusu **mfupa wa uendeshaji** kuzunguka mfano — kuendesha, utambulisho, hali, usimamizi wa kushindwa, gharama, ubora, na imani.
+- Ulijifunza **mifumo mitatu ya uanzishaji** — client-hosted, Hosted Agents, na Agent Workflows — na lini kila moja inafaa.
+- Ulitembea katika **mzunguko wa maisha wa wakala**, ambapo tathmini ya nje ya mtandao **inutumika kama mlango wa utoaji** na uangalizi wa mtandao huleta kushindwa kurudi kwa seti ya majaribio.
+- Ulitumia **mbinu za kupanua** — muundo usio na hali, routing ya mfano, kuweka kumbukumbu, na kusimamia mfululizo wenye mipaka — na kuziunganisha na **kuhusika kwa gharama**.
+- Ulijiunga na **udhibiti wa mashirika**: RBAC, idhini ya binadamu katika mzunguko, na usalama wa uzalishaji MCP muunganisho.
+- Ulijenga **wakala wa msaada kwa wateja tayari kwa uzalishaji** anayejumuisha kila suala hili kwa msimbo unaotumika.
 
-Somo lijalo linakuchukua safari kinyume: badala ya kuinua mawakala hadi wingu, utaweka chini kwenye mashine moja ya mendelevu na kuendesha kikamilifu ndani.
+Somo linalofuata linaelekea kinyume: badala ya kupanua mawakala kwenda wingu, utaibanua *chini* kwenye kifaa cha mtaalam kimoja na kuendesha kikamilifu ndani yake.
 
 ## Rasilimali Zaidi
 
 - <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Nyaraka za Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Muhtasari wa Huduma ya Wakala wa Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Mifumo ya Wakala wa Microsoft</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Model Router katika Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Utafutaji wa Azure AI</a>
+- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Muhtasari wa Huduma ya Wakala ya Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Mfumo wa Wakala wa Microsoft</a>
+- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Router ya Mfano katika Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
-- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">Hatua ya Mtihani wa Moshi wa AI katika GitHub</a>
-- <a href="https://modelcontextprotocol.io/" target="_blank">Mkataba wa Muktadha wa Mfano (MCP)</a>
+- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
+- <a href="https://modelcontextprotocol.io/" target="_blank">Itifaki ya Muktadha wa Mfano (MCP)</a>
 
-## Somo lililopita
+## Somo Lililotangulia
 
-[Kujenga Mawakala wa Matumizi ya Kompyuta (CUA)](../15-browser-use/README.md)
+[Kujenga Wakala wa Matumizi ya Kompyuta (CUA)](../15-browser-use/README.md)
 
-## Somo lijalo
+## Somo Linalofuata
 
-[Kuumba Mawakala wa AI wa Kienyeji](../17-creating-local-ai-agents/README.md)
+[Kuunda Mawakala wa AI wa Ndani](../17-creating-local-ai-agents/README.md)
 
 ---
 
