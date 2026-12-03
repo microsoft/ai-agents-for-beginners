@@ -5,81 +5,87 @@ license: MIT
 # Ustvarjanje lokalnih AI agentov s Foundry Local in Qwen
 
 > Spremljevalna veščina za [Lekcija 17 – Ustvarjanje lokalnih AI agentov](../../../17-creating-local-ai-agents/README.md).
-> Uporabi jo, da pomaga učencu zgraditi agenta, ki samostojno razmišlja, kliče orodja in išče
-> dokumentacijo povsem na lastnem računalniku — brez oblačnega sklepanja. Vsako
-> priporočilo poveži z vsebino lekcije in izvedljivim zvezkom.
+> Uporabite jo za pomoč učencu pri ustvarjanju agenta, ki samostojno sklepa, kliče orodja in išče
+> dokumentacijo povsem na svojem računalniku — brez oblačnega sklepanja. Vsak
+> nasvet temelji na vsebini lekcije in na zagonljivem zvezku.
 
 ## Sprožilci
 
-Aktiviraj to veščino, ko učenec želi:
-- Zagnati agenta **popolnoma na napravi** zaradi zasebnosti, stroškov ali brez povezave.
-- Postreči model lokalno z **Foundry Local** in se povezati prek OpenAI združljivega konektorja.
-- Uporabiti model **Qwen za klicanje funkcij** za zanesljive lokalne klice orodij.
+Aktivirajte to veščino, ko učenec želi:
+- Zažene agenta **popolnoma na napravi** zaradi zasebnosti, stroškov ali delovanja brez povezave.
+- Storiti model lokalno z **Foundry Local** in se povezati prek OpenAI združljivega vmesnika.
+- Uporabiti model **Qwen za klic funkcij**, ki omogoča zanesljive lokalne klice orodij.
 - Dodati **lokalni RAG** (Chroma) ali **lokalni MCP strežnik**.
-- Oblikovati **hibridno** usmerjevalno strategijo lokalno/oblak.
+- Oblikovati **hibridno** strategijo usmerjanja med lokalnim in oblačnim delom.
 
-## Osnovni mentalni model
+## Osnovni miselni model
 
-SLM zamenja širino za zasebnost, stroške in delovanje brez povezave. Zmagovalna
-strategija: **dovoli, da SLM usmerja in naj orodja opravijo težko delo.** Model
-ne potrebuje, da *pozna* kodo — mora vedeti, kdaj poklicati
-`read_file` in `search_docs`. To izkorišča prednosti SLM (omejene odločitve,
-kot je izbira orodij) in se izogiba njegovim slabostim (široko znanje, dolgoročno večstopenjsko
-sklepanje).
+SLM žrtvuje širino za zasebnost, stroške in delovanje brez povezave. Uspešna
+strategija: **naj SLM usmerja in naj orodja opravijo težko delo.** Model
+ne potrebuje, da *pozna* kodo — potrebuje, da ve, kdaj kliče
+`read_file` in `search_docs`. To ustreza moči SLM (omejene odločitve
+kot je izbira orodja) in ne ustreza njegovim slabostim (splošno znanje, dolgi večstopenjski
+sklepi).
 
-## Zakaj prav ti deli
+## Zakaj ravno ti sestavni deli
 
-- **Foundry Local** izpostavlja **OpenAI združljiv HTTP konektor**, tako se koda oblaka prenese samo z zamenjavo `base_url` (in uporabo lokalnega nadomestnega API ključa). Prav tako samodejno izbere najboljšo gradnjo (CPU/GPU/NPU) za napravo.
-- Modeli **Qwen** so usposobljeni za klic funkcij in dosledno ustvarjajo dobro oblikovane klice orodij — to spremeni lokalni *klepetalni* model v lokalnega *agenta*.
-- **Chroma** deluje znotraj procesa in shranjuje vektorje na disku, tako celoten RAG cevovod (vstavljanje → shranjevanje → pridobivanje → sklepanje) ostane lokalni.
-- **MCP** je prenos, ne oblačna storitev: MCP strežnik lahko teče lokalno preko `stdio`.
+- **Foundry Local** izpostavlja **OpenAI združljiv HTTP vmesnik**, zato se koda agenta iz oblaka prenese z le spremembo `base_url` (in uporabo lokalnega začasnega API ključa). Prav tako samodejno izbere najboljšo gradnjo (CPU/GPU/NPU) za napravo.
+- **Qwen** modeli so usposobljeni za klicanje funkcij in dosledno pošiljajo dobro oblikovane klice orodij — to je tisto, kar spremeni lokalni *pogovor* model v lokalnega *agenta*.
+- **Chroma** deluje v procesu in shranjuje vektorje na disku, tako da celotna RAG veriga (vstavljanje → shranjevanje → iskanje → sklepanje) ostane lokalna.
+- **MCP** je transport, ne oblačna storitev: MCP strežnik lahko teče lokalno prek `stdio`.
 
-## Osnove nastavitve
+## Osnovna nastavitev
 
 ```bash
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager  # foundry-local-sdk 2.x
 from openai import OpenAI
 
-manager = FoundryLocalManager("qwen2.5-7b-instruct")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # lokalni rezervni prostor
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM je realna minimum; GPU/NPU pomaga, vendar ni nujen.
+~8 GB RAM je realističen minimum; GPU/NPU pomaga, vendar ni obvezno.
 
 ## Ključni vzorci za ponovitev
 
-Usmeri učenca na zvezek
+Usmerite učenca na zvezek
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Orodja v peskovniku**: vsako orodje za datoteke rešuje poti in zavrne vse zunaj enega projekta — tudi lokalno orodje teče z uporabnikovimi dovoljenji.
-- **Zanka za klic orodij**: registriraj orodja po OpenAI shemi orodij, lokalno izvedi zahtevana orodja, vrni rezultate in ponovi, dokler ni končnega odgovora.
-- **Lokalni RAG**: vstavi dokumente v Chroma zbirko; `search_docs` vrne najboljše kose.
-- **Lokalni MCP**: poveži se na lokalni strežnik preko `stdio`; omeji na projektno mapo in preveri njegove izhode.
+- **Orodja v peskovniku**: vsako datotečno orodje razrešuje poti in zavrača karkoli zunaj enega samega korenskega projekta — tudi lokalno orodje deluje z dovoljenji uporabnika.
+- **Zanka klicev orodij**: registrirajte orodja v skladu z OpenAI shemo orodij, izvajajte zahtevana orodja lokalno, pošljite rezultate nazaj, ponavljajte do končnega odgovora.
+- **Lokalni RAG**: vnesite dokumente v Chroma zbirko; `search_docs` vrne najpomembnejše kose.
+- **Lokalni MCP**: povežite se na lokalni strežnik prek `stdio`; omejite ga na projektno mapo in preverite njegove izhode.
 
 ## Hibridno usmerjanje (lokalno kot en izmed modelov)
 
 | Situacija | Kje teče |
 |-----------|---------------|
 | Zaupni podatki / brez povezave | Lokalni SLM |
-| Enostavna, omejena naloga | Lokalni SLM (ceneje, hitreje) |
-| Zahtevno večstopenjsko sklepanje na nezaupnih podatkih | Model v oblaku |
-| Izpad oblaka | Lokalni SLM (vljudno degradiranje) |
+| Preprosto, omejeno opravilo | Lokalni SLM (ceneje, hitreje) |
+| Zahtevni večstopenjski sklepi z nezaupni podatki | Oblačni model |
+| Izpad oblaka | Lokalni SLM (variantno upadanje kakovosti) |
 
-To zrcali idejo usmerjanja modela iz Lekcije 16, kjer je delovna postaja ena
-od poti. Prednost daj zasnovam, ki se priklenejo nazaj na lokalno, da agent upada v
-kakovosti namesto da popolnoma odpove.
+To odseva idejo usmerjanja modelov iz Lekcije 16, s tem da je delovna postaja ena
+od poti. Prednost dajte oblikam, ki se vračajo na lokalno, tako da agent zaostaja v
+kakovosti namesto da bi popolnoma odpovedal.
 
-## Zaščitne ograje za asistenta
+## Zaščitne meje za asistenta
 
-- Večino operacij z datotekami/orodji omeji na peskovniško projektno mapo.
-- Ne pošiljaj kode ali podatkov v oblak, ko je cilj učenca zasebnost/brez povezave — naj celoten cevovod ostane lokalni.
-- Nastavi realna pričakovanja za kakovost SLM; opiraj se na orodja in RAG namesto na modelovo zapomnjeno znanje.
-- Upoštevaj, da Lekcija 17 nima **Foundry Responses** konektorja, zato oblačni test ni uporaben — preveri z zagonom zvezka lokalno.
+- Vsako operacijo s datotekami/orodji naj omejuje projektna mapa v peskovniku.
+- Ne pošiljajte kode ali podatkov v oblak, kadar je učencu cilj zasebnost/brez povezave — ohranite celotno verigo lokalno.
+- Postavite realna pričakovanja glede kakovosti SLM; zanašajte se na orodja in RAG, ne na zapomnjeno znanje modela.
+- Upoštevajte, da Lekcija 17 nima **Foundry Responses** vmesnika, zato testiranje v oblaku ne velja — preverite z zagonom zvezka lokalno.
 
 ---
 
