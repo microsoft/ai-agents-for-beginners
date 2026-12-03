@@ -4,29 +4,29 @@
 
 # Įvadas į DI agentus ir agentų naudojimo atvejus
 
-Sveiki atvykę į kursą **DI agentai pradedantiesiems**! Šis kursas suteikia jums pagrindines žinias — ir veikiantį kodą — kad pradėtumėte kurti DI agentus nuo nulio.
+Sveiki atvykę į **DI agentų pradedantiesiems** kursą! Šis kursas suteiks jums pagrindines žinias — ir realiojo veikiantį kodą — kad galėtumėte pradėti kurti DI agentus nuo nulio.
 
-Ateikite pasisveikinti į <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure DI Discord bendruomenę</a> — joje daug besimokančių ir DI kūrėjų, kurie mielai atsako į klausimus.
+Prisijunkite pasisveikinti <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure DI Discord bendruomenėje</a> — joje gausu besimokančiųjų ir DI kūrėjų, kurie mielai atsakys į jūsų klausimus.
 
-Prieš pradėdami kurti, įsitikinkime, kad iš tikrųjų suprantame, kas yra DI agentas ir kada verta jį naudoti.
+Prieš pradėdami kurti, įsitikinkime, kad iš tikrųjų suprantame, kas yra DI agentas *ir* kada verta jį naudoti.
 
 ---
 
 ## Įvadas
 
-Ši pamoka apima:
+Šioje pamokoje aptarsime:
 
 - Kas yra DI agentai ir kokie skirtingi jų tipai egzistuoja
-- Kokie uždaviniai geriausiai tinka DI agentams
-- Pagrindiniai komponentai, kuriuos naudosite projektuodami agentinį sprendimą
+- Kokiems uždaviniams DI agentai tinka geriausiai
+- Pagrindines sudedamąsias dalis, kurias naudosite projektuodami agentinį sprendimą
 
 ## Mokymosi tikslai
 
-Šios pamokos pabaigoje turėtumėte sugebėti:
+Šios pamokos pabaigoje turėtumėte gebėti:
 
 - Paaiškinti, kas yra DI agentas ir kuo jis skiriasi nuo įprasto DI sprendimo
 - Žinoti, kada verta naudoti DI agentą (ir kada ne)
-- Apibrėžti pagrindinį agentinio sprendimo projektą realiam pasaulio problemos sprendimui
+- Nubrėžti bazinį agentinio sprendimo dizainą realaus pasaulio problemai
 
 ---
 
@@ -34,56 +34,58 @@ Prieš pradėdami kurti, įsitikinkime, kad iš tikrųjų suprantame, kas yra DI
 
 ### Kas yra DI agentai?
 
-Čia pateikiamas paprastas paaiškinimas:
+Štai paprastas būdas tai suprasti:
 
-> **DI agentai yra sistemos, kurios leidžia dideliems kalbų modeliams (LLM) iš tiesų *daryti veiksmus* — suteikdamos jiems įrankius ir žinias veikti pasaulyje, o ne tik atsakyti į užklausas.**
+> **DI agentai yra sistemos, leidžiančios Didiesiems Kalbos Modeliams (DKM) iš tikrųjų *ką nors daryti* — suteikiant jiems įrankius ir žinias veikti pasaulyje, o ne tik atsakyti į užklausas.**
 
-Paaiškinkime tai plačiau:
+Paaiškinkime šiek tiek plačiau:
 
-- **Sistema** — DI agentas nėra tik viena dalis. Tai kelių dalių rinkinys, dirbantis kartu. Kiekvienas agentas turi tris pagrindines dalis:
-  - **Aplinka** — erdvė, kurioje agentas veikia. Pavyzdžiui, kelionių užsakymų agentas veikia užsakymų platformoje.
-  - **Jutikliai** — kaip agentas skaito savo aplinkos būseną. Mūsų kelionių agentas gali tikrinti viešbučių užimtumą ar skrydžių kainas.
-  - **Veikimo įtaisai** — kaip agentas imasi veiksmų. Kelionių agentas gali užsakyti kambarį, siųsti patvirtinimą arba atšaukti rezervaciją.
+- **Sistema** — DI agentas nėra vienas dalykas. Tai yra dalių visuma, veikiančių kartu. Kiekvienas agentas turi tris pagrindines dalis:
+  - **Aplinka** — Erdvė, kurioje veikia agentas. Kelionių užsakymo agentui tai būtų pats užsakymo platformos veiksmas.
+  - **Jutikliai** — Kaip agentas stebi savo aplinkos būseną. Mūsų kelionių agentas gali tikrinti viešbučių prieinamumą ar skrydžių kainas.
+  - **Veikėjai** — Kaip agentas atlieka veiksmus. Kelionių agentas gali užsakyti kambarį, siųsti patvirtinimą arba atšaukti rezervaciją.
 
 ![Kas yra DI agentai?](../../../translated_images/lt/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-- **Dideli kalbų modeliai** — agentai egzistavo ir prieš LLM, bet būtent LLM suteikia šiuolaikiniams agentams didelę galią. Jie supranta natūralią kalbą, sugeba kontekstualiai mąstyti ir paversti neaiškų vartotojo prašymą į konkretų veiksmų planą.
+- **Didieji Kalbos Modeliai** — Agentai egzistavo dar prieš DKM, bet šie modeliai suteikia šiuolaikiniams agentams didžiulę galią. Jie supranta natūralią kalbą, įvertina kontekstą ir paverčia neaiškią vartotojo užklausą konkrečiu veiksmų planu.
 
-- **Atlikti veiksmus** — be agentų sistemos, LLM tik generuoja tekstą. Agentų sistemoje LLM iš tiesų gali *vykdyti* veiksmų žingsnius — ieškoti duomenų bazėje, kviesti API, siųsti žinutę.
+- **Atlieka veiksmus** — Be agentų sistemos, DKM tik generuoja tekstą. Agentų sistemoje DKM gali iš tikrųjų *įgyvendinti* žingsnius — ieškoti duomenų bazėje, kviesti API, siųsti žinutę.
 
-- **Priėjimas prie įrankių** — kokius įrankius agentas gali naudoti, priklauso nuo (1) aplinkos, kurioje veikia, ir (2) ką kūrėjas jam suteikė. Kelionių agentas gali ieškoti skrydžių, bet negali redaguoti klientų įrašų — tai priklauso nuo sujungtos sistemos.
+- **Prieiga prie įrankių** — Kokius įrankius agentas gali naudoti, priklauso nuo (1) aplinkos, kurioje jis veikia, ir (2) ką kūrėjas jam suteikė. Kelionių agentas gali ieškoti skrydžių, bet negalėti redaguoti klientų įrašų — visa tai priklauso nuo to, ką jį sujungiate.
 
-- **Atmintis + žinios** — agentai gali turėti trumpalaikę atmintį (dabartinę pokalbio eigą) ir ilgalaikę atmintį (klientų duomenų bazę, ankstesnius sąveikus). Kelionių agentas „prisimena“, kad jums labiau patinka vietos prie lango.
+- **Atmintis + Žinios** — Agentai gali turėti trumpalaikę atmintį (dabartinį pokalbį) ir ilgalaikę atmintį (klientų duomenų bazę, praeities sąveikas). Kelionių agentas gali "prisiminti", kad jūs mėgstate sėdėti prie lango.
 
 ---
 
 ### Skirtingi DI agentų tipai
 
-Ne visi agentai yra sukurti vienodai. Štai pagrindinių tipų apžvalga, naudojant kelionių užsakymų agentą kaip pavyzdį:
+Ne visi agentai sukurti vienodai. Štai pagrindinių tipų apžvalga, naudojant kelionių užsakymo agentą kaip pavyzdį:
 
-| **Agento tipas** | **Ką jis daro** | **Kelionių agento pavyzdys** |
+| **Agentų tipas** | **Ką jis daro** | **Kelionių agento pavyzdys** |
 |---|---|---|
-| **Paprasti refleksiniai agentai** | Laikosi griežtai nustatytų taisyklių — nėra atminties, nėra planavimo. | Pastebi skundo laišką → persiunčia klientų aptarnavimui. Viskas. |
-| **Modeliu pagrįsti refleksiniai agentai** | Turi vidinį pasaulio modelį ir jį atnaujina, kai kas keičiasi. | Stebi istorinį skrydžių kainų pokytį ir pažymi maršrutus, kurių kainos smarkiai pakilo. |
-| **Tikslo siekiantys agentai** | Turi tikslą ir žingsnis po žingsnio randa, kaip jį pasiekti. | Užsako visą kelionę (skrydžius, automobilį, viešbutį) nuo jūsų buvimo vietos iki kelionės tikslo. |
-| **Naudingumo pagrindu agentai** | Ne tik randa *sprendimą*, bet *geriausią* sprendimą, vertindami kompromisus. | Derina kainos ir patogumo santykį, kad rastų kelionę, labiausiai atitinkančią jūsų pageidavimus. |
-| **Mokymosi agentai** | Tobulėja bėgant laikui mokydamiesi iš grįžtamojo ryšio. | Pritaiko būsimus užsakymų pasiūlymus pagal po kelionės apklausos rezultatus. |
-| **Hierarchiniai agentai** | Aukšto lygio agentas darbus suskaido į potaskis ir deleguoja žemesnio lygio agentams. | Paskyra „atšaukti kelionę“ suskaidoma į: atšaukti skrydį, viešbutį, automobilio nuomą — kiekvieną užduotį atlieka sub-agentas. |
-| **Daugiagentinės sistemos (MAS)** | Kelni nepriklausomi agentai dirba kartu (arba konkuruoja). | Bendradarbiavimas: atskiri agentai rūpinasi viešbučiais, skrydžiais ir pramogomis. Konkurencija: keli agentai konkuruoja užpildyti viešbučių kambarius geriausia kaina. |
+| **Paprastieji refleksiniai agentai** | Laikosi griežtai užprogramuotų taisyklių — be atminties, be planavimo. | Pamato skundą el. paštu → perduoda klientų aptarnavimui. Viskas. |
+| **Modeliu pagrįsti refleksiniai agentai** | Turi vidinį pasaulio modelį ir atnaujina jį, kai kas nors keičiasi. | Sekioja istorines skrydžių kainas ir įspėja apie staigų maršrutų brangimą. |
+| **Tikslo pagrindu veikiantys agentai** | Turi tikslą ir žingsnis po žingsnio aiškinasi, kaip jo pasiekti. | Rezervuoja visą kelionę (skrydžius, automobilį, viešbutį) nuo dabartinės vietos, kad nuvestų jus į paskirties vietą. |
+| **Naudingumo pagrindu veikiantys agentai** | Nepaieško tiesiog *sprendimo*, o randa *geriausią* sprendimą, įvertindami kompromisus. | Subalansuoja kainą ir patogumą, kad rastų kelionę, geriausiai atitinkančią jūsų pageidavimus. |
+| **Mokymosi agentai** | Tobulėja laikui bėgant, mokydamiesi iš atsiliepimų. | Koreguoja būsimus užsakymų pasiūlymus pagal po kelionės apklausų rezultatus. |
+| **Hierarchiniai agentai** | Aukšto lygio agentas darbus skirsto į potikslus ir perduoda žemesnio lygio agentams. | Užklausa "atšaukti kelionę" padalijama į: atšaukti skrydį, atšaukti viešbutį, atšaukti automobilių nuomą — kiekvieną aptarnauja subagentas. |
+| **Daugiagentinės sistemos (MAS)** | Keli nepriklausomi agentai dirba kartu (arba konkuruoja). | Bendradarbiaujantys: atskiri agentai rūpinasi viešbučiais, skrydžiais ir pramogomis. Konkurencingi: keli agentai varžosi, kas geriausią kainą pasiūlys už viešbučio kambarius. |
+
+„Microsoft“ platformos taip pat skirsto agentus pagal tai, kas valdo orkestraciją — logiką, nusprendžiančią, koks žingsnis bus vykdomas toliau. Šie platformos pasirinkimai yra atskiri nuo aukščiau aprašytų elgesio tipų: jūsų kelionių asistentas gali naudotis „Microsoft“ orkestracija arba jūsų pačių kodu. Palyginkite galimybes [Microsoft agentų tipų apžvalgoje 02 pamokoje](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 
 ## Kada naudoti DI agentus
 
-Tik todėl, kad *galite* naudoti DI agentą, nereiškia, kad visada *reikia*. Štai situacijos, kai agentai iš tiesų atsiskleidžia:
+Tai, kad galite naudoti DI agentą, nereiškia, kad visada turėtumėte. Štai situacijos, kuriose agentai tikrai puikiai pasitarnauja:
 
 ![Kada naudoti DI agentus?](../../../translated_images/lt/when-to-use-ai-agents.54becb3bed74a479.webp)
 
-- **Atviri sprendimai** — kai žingsniai problemai išspręsti negali būti iš anksto užprogramuoti. Reikia, kad LLM dinamiškai rastų sprendimo kelią.
-- **Daug žingsnių turinčios procedūros** — užduotys, kurios reikalauja naudotis įrankiais keliais etapais, o ne vienu paieškos ar teksto generavimo žingsniu.
-- **Tobulėjimas laikui bėgant** — kai norite, kad sistema taptų protingesnė remdamasi vartotojų grįžtamuoju ryšiu arba aplinkos signalais.
+- **Atviri uždaviniai** — Kai sprendimo žingsnių negalima iš anksto užprogramuoti. Reikia, kad DKM dinamiškai rastų kelią.
+- **Daugiapakopiai procesai** — Užduotys, kurios reikalauja naudoti įrankius per kelis žingsnius, ne tik vieną paiešką ar generavimą.
+- **Tobulėjimas laikui bėgant** — Kai norite, kad sistema taptų išmanesnė, remdamasi naudotojų atsiliepimais ar aplinkos signalais.
 
-Vėliau šiame kurse pamokoje **Patikimų DI agentų kūrimas** išsamiau panagrinėsime, kada naudoti (ir kada *neverta*) DI agentus.
+Daugiau gilinsimės į tai, kada (ir kada *ne*) naudoti DI agentus vėlesnėje kurso pamokoje **Patikimų DI agentų kūrimas**.
 
 ---
 
@@ -91,35 +93,35 @@ Vėliau šiame kurse pamokoje **Patikimų DI agentų kūrimas** išsamiau panagr
 
 ### Agentų kūrimas
 
-Pirmasis žingsnis kuriant agentą yra apibrėžti *ką jis gali daryti* — jo įrankius, veiksmus ir elgesį.
+Pirmas žingsnis kuriant agentą yra apibrėžti, *ką jis gali daryti* — kokie yra jo įrankiai, veiksmai ir elgesys.
 
-Šiame kurse pagrindinė platforma yra **Microsoft Foundry Agent Service**. Ji palaiko:
+Šiame kurse mes naudojame **Microsoft Foundry Agent Service** kaip pagrindinę platformą. Ji palaiko:
 
-- Modelius iš tiekėjų, tokių kaip OpenAI, Mistral ir Meta (Llama)
-- Licencijuotus duomenis iš tiekėjų, tokių kaip Tripadvisor
-- Standartizuotas OpenAPI 3.0 įrankių apibrėžtis
+- Modelius iš tiekėjų kaip OpenAI, Mistral ir Meta (Llama)
+- Licencijuotus duomenis iš tiekėjų kaip Tripadvisor
+- Standartizuotus OpenAPI 3.0 įrankių aprašymus
 
-### Agentinės schemos
+### Agentiniai modeliai
 
-Su LLM bendraujate per užklausas. Su agentais ne visada galima rankomis kurti kiekvieną užklausą — agentas turi imtis veiksmų keliais žingsniais. Čia į pagalbą ateina **agentinės schemos**. Tai pakartotinai naudojamos strategijos, kaip efektyviau ir patikimiau pasitelkti ir koordinuoti LLM.
+Komunikuojate su DKM per užklausas. Su agentais ne visada galima rankiniu būdu kuri kiekvieną užklausą — agentas turi veikti daug žingsnių iš eilės. Čia prisideda **Agentiniai modeliai**. Tai pakartotinai naudojamos strategijos, skirtos LKM užklausoms ir orkestracijai valdyti patikimesniu bei mastomu būdu.
 
-Šis kursas pagrįstas pačiomis dažniausiomis ir naudingiausiomis agentinėmis schemomis.
+Šis kursas struktūrizuotas pagal dažniausiai naudojamus ir naudingiausius agentinius modelius.
 
 ### Agentinės sistemos karkasai
 
-Agentiniai karkasai suteikia kūrėjams paruoštas šablonus, įrankius ir infrastruktūrą agentams kurti. Jie palengvina:
+Agentinės sistemos karkasai suteikia kūrėjams paruoštus šablonus, įrankius ir infrastruktūrą agentams kurti. Tai palengvina:
 
-- Įrankių ir galimybių sujungimą
-- Stebėjimą, ką agentas daro (ir klaidų taisymą, jei kas nepasiseka)
-- Bendradarbiavimą tarp kelių agentų
+- Įrankių ir gebėjimų prijungimą
+- Stebėti, ką agentas veikia (ir taisyti klaidas, kai jos atsiranda)
+- Bendradarbiauti tarp kelių agentų
 
-Šiame kurse daugiausia dėmesio skiriame **Microsoft Agent Framework (MAF)**, skirtam profesionaliems agentams kurti.
+Šiame kurse dėmesys skiriamas **Microsoft Agent Framework (MAF)**, skirtam gamybai paruoštų agentų kūrimui.
 
 ---
 
 ## Kodo pavyzdžiai
 
-Pasiruošę pamatyti veikimą? Štai šios pamokos kodo pavyzdžiai:
+Norite pamatyti veikimo pavyzdį? Štai šios pamokos kodo pavyzdžiai:
 
 - 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
 - 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
@@ -128,24 +130,24 @@ Pasiruošę pamatyti veikimą? Štai šios pamokos kodo pavyzdžiai:
 
 ## Turite klausimų?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kad susisiektumėte su kitais besimokančiais, dalyvautumėte konsultacijose ir gautumėte atsakymus į savo DI agentų klausimus bendruomenės pagalba.
+Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kad susisiektumėte su kitais besimokančiais, dalyvautumėte konsultacijose ir gautumėte atsakymus į savo DI agentų klausimus iš bendruomenės.
 
 
 ---
 
-## Šio agente dūmų testas (pasirinktinai)
+## Paprastas šio agento testavimas (pasirinktinai)
 
-Kai išmoksite diegti agentus [16 pamokoje](../16-deploying-scalable-agents/README.md), galėsite pridėti greitą po diegimo sveikatos patikrinimą šiam pamokos `TravelAgent` agentui su paruoštu katalogu [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Žr. [`tests/README.md`](../tests/README.md) kaip jį paleisti.
+Kai išmoksite diegti agentus [16 pamokoje](../16-deploying-scalable-agents/README.md), galėsite pridėti greitą po diegimo sveikatos patikrinimą šios pamokos `TravelAgent` naudodami paruoštą katalogą [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Pažiūrėkite [`tests/README.md`](../tests/README.md), kaip jį paleisti.
 
 ---
 
 ## Ankstesnė pamoka
 
-[Kurso paruošimas](../00-course-setup/README.md)
+[Kurso nustatymai](../00-course-setup/README.md)
 
-## Kitoji pamoka
+## Kita pamoka
 
-[Agentinės sistemos karkasų tyrimas](../02-explore-agentic-frameworks/README.md)
+[Agentinių karkasų tyrinėjimas](../02-explore-agentic-frameworks/README.md)
 
 ---
 
