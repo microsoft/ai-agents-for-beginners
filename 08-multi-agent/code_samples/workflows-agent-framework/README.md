@@ -224,22 +224,23 @@ A user asks to plan a trip to Seattle.
 
 #### Python Implementation Analysis
 
-The `ConcurrentBuilder` simplifies the creation of this pattern. You simply list the participating agents, and the builder automatically creates the necessary fan-out and fan-in logic.
+The [Python notebook](./python/03.python-agent-framework-workflow-ghmodel-concurrent.ipynb) uses an `InputDispatcher` to send the same travel request to both agents. The researcher suggests attractions and the planner drafts an itinerary. Each works from the traveler's original request.
 
 ```python
-# 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_from=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
-
-# ConcurrentBuilder handles the fan-out/fan-in logic
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Run the workflow
 events = await workflow.run("Plan a trip to Seattle in December")
+for event in events:
+    if event.type == "output":
+        print(f"{event.executor_id}:\n{event.data.text}\n")
 ```
 
-The framework ensures that the `research_agent` and `plan_agent` execute in parallel, and their final outputs are collected into a list.
+Each output event carries the ID of the executor that produced it. This lets you label the two answers even if the planner's response arrives first. If the planner needs the researcher's findings as input, connect the agents in sequence as in Case 2.
 
 #### .NET (C\#) Implementation Analysis
 
