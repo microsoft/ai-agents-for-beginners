@@ -1,7 +1,7 @@
 name:  Welcome to the AI Agents for Beginners 
 on:
   # Trigger the workflow on pull request
-  pull_request:
+  pull_request_target:
     types: [opened]
 permissions:
   contents: read
@@ -16,13 +16,13 @@ jobs:
         with:
           script: |
             const issueAuthor = context.payload.sender.login
-            github.rest.issues.addLabels({
+            await github.rest.issues.addLabels({
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
               labels: ['needs-review']
             })
-            github.rest.issues.createComment({
+            await github.rest.issues.createComment({
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
