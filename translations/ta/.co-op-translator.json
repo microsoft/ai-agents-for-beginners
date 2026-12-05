@@ -102,8 +102,8 @@
     "language_code": "ta"
   },
   "01-intro-to-ai-agents/README.md": {
-    "original_hash": "4fecfa6a0d9f2d4bd0e88075907a1974",
-    "translation_date": "2026-07-14T05:14:36+00:00",
+    "original_hash": "75408ba9f1df48674aa9611d78ea02f2",
+    "translation_date": "2026-12-05T02:41:47+00:00",
     "source_file": "01-intro-to-ai-agents/README.md",
     "language_code": "ta"
   },
@@ -120,8 +120,8 @@
     "language_code": "ta"
   },
   "02-explore-agentic-frameworks/README.md": {
-    "original_hash": "6e21c147ae72e0cb94ddab259755a3f7",
-    "translation_date": "2026-07-17T20:58:33+00:00",
+    "original_hash": "354fbea32303659517dd2cea6072a7b1",
+    "translation_date": "2026-12-05T02:38:09+00:00",
     "source_file": "02-explore-agentic-frameworks/README.md",
     "language_code": "ta"
   },
@@ -366,8 +366,8 @@
     "language_code": "ta"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb": {
-    "original_hash": "f7c663cac03a6013084f020e05fd09c2",
-    "translation_date": "2026-07-17T20:16:29+00:00",
+    "original_hash": "9be78c5fc2d2cbbf00ff238fa396b0ce",
+    "translation_date": "2026-12-05T02:31:07+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb",
     "language_code": "ta"
   },
@@ -576,14 +576,14 @@
     "language_code": "ta"
   },
   "17-creating-local-ai-agents/README.md": {
-    "original_hash": "d2938934489b5d05e815be7e5b403676",
-    "translation_date": "2026-09-10T03:15:07+00:00",
+    "original_hash": "4509b0852b771eaa516f3a240b444629",
+    "translation_date": "2026-12-05T03:13:16+00:00",
     "source_file": "17-creating-local-ai-agents/README.md",
     "language_code": "ta"
   },
   "17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb": {
-    "original_hash": "522aebf6110419a23b20d95ce0010342",
-    "translation_date": "2026-07-14T07:20:09+00:00",
+    "original_hash": "31814708f4635ade2b1952135acd1791",
+    "translation_date": "2026-12-05T02:30:48+00:00",
     "source_file": "17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb",
     "language_code": "ta"
   },
@@ -661,36 +661,91 @@
   },
   "__translation_failures__": {
     "00-course-setup/README.md": {
-      "original_hash": "d6dd3ec99f8322633addb627c51a39bf",
+      "original_hash": "372b9810a007e6201f4a3161f56c4722",
       "source_file": "00-course-setup/README.md",
       "language_code": "ta",
-      "failure_date": "2026-11-17T08:38:12+00:00",
+      "failure_date": "2026-12-05T02:51:33+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.0",
+      "translator_version": "0.24.1",
       "failure_policy_version": 1
     },
     "18-securing-ai-agents/README.md": {
       "original_hash": "82276c0b3a7e81b20dc464bc0b55b67b",
       "source_file": "18-securing-ai-agents/README.md",
       "language_code": "ta",
-      "failure_date": "2026-11-17T08:48:14+00:00",
+      "failure_date": "2026-12-05T03:00:51+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 2.3.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.0",
+      "translator_version": "0.24.1",
       "failure_policy_version": 1
     },
     "README.md": {
       "original_hash": "84088c2aab0af70c92add6e45d19941d",
       "source_file": "README.md",
       "language_code": "ta",
-      "failure_date": "2026-11-17T08:33:55+00:00",
+      "failure_date": "2026-12-05T02:34:18+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.0",
+      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1 of 'README.md', and the chunk could not be split further.",
+      "translator_version": "0.24.1",
+      "failure_policy_version": 1
+    },
+    "CHANGELOG.md": {
+      "original_hash": "6689747be4ad2d50feb060f25ede3e0d",
+      "source_file": "CHANGELOG.md",
+      "language_code": "ta",
+      "failure_date": "2026-12-05T02:37:09+00:00",
+      "status": "failed",
+      "error_type": "TranslationIncompleteError",
+      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'CHANGELOG.md', and the chunk could not be split further.",
+      "translator_version": "0.24.1",
+      "failure_policy_version": 1
+    },
+    "14-microsoft-agent-framework/README.md": {
+      "original_hash": "01b6e489d643a704790d31767487af53",
+      "source_file": "14-microsoft-agent-framework/README.md",
+      "language_code": "ta",
+      "failure_date": "2026-12-05T02:45:03+00:00",
+      "status": "failed",
+      "error_type": "TranslationIncompleteError",
+      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
+      "translator_version": "0.24.1",
+      "failure_policy_version": 1
+    },
+    "16-deploying-scalable-agents/README.md": {
+      "original_hash": "36ac34ffa8db45c78440dba174aad2af",
+      "source_file": "16-deploying-scalable-agents/README.md",
+      "language_code": "ta",
+      "failure_date": "2026-12-05T02:48:19+00:00",
+      "status": "failed",
+      "error_type": "TranslationIncompleteError",
+      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
+      "translator_version": "0.24.1",
+      "failure_policy_version": 1
+    },
+    "04-tool-use/README.md": {
+      "original_hash": "5db18a4938c84d50f1571aa734dfb2dd",
+      "source_file": "04-tool-use/README.md",
+      "language_code": "ta",
+      "failure_date": "2026-12-05T03:06:04+00:00",
+      "status": "failed",
+      "error_type": "TranslationIncompleteError",
+      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.2.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
+      "translator_version": "0.24.1",
+      "failure_policy_version": 1
+    },
+    ".agents/skills/local-ai-agents/SKILL.md": {
+      "original_hash": "ffcaf7f95a015c33bf874bde40a5e201",
+      "source_file": ".agents/skills/local-ai-agents/SKILL.md",
+      "language_code": "ta",
+      "failure_date": "2026-12-05T03:15:09+00:00",
+      "status": "failed",
+      "error_type": "TranslationIncompleteError",
+      "error_message": "Markdown translation remained incomplete for chunk 1.1.2.1.1.1.1.1.1 of 'SKILL.md', and the chunk could not be split further.",
+      "translator_version": "0.24.1",
       "failure_policy_version": 1
     }
   },
