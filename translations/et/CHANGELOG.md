@@ -2,6 +2,24 @@
 
 Kõik olulised muudatused **AI Agents for Beginners** kursusel on dokumenteeritud selles failis.
 
+## [Välja antud] — 2026-12-02
+
+### Lisatud
+
+- **Microsofti agendi tüüpide ülevaade** [Õppetükk 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)-s: võrdlustabelid Microsoft 365 Copilot deklaratiivsete/kohandatud mootoragentide ja Microsoft Foundry kiirviipade, häälviipade ning majutatud agentide kohta; Microsoft Copilot harness (eelvaade) jooksutamisjuhised; valiku juhend ja kolm teadmistestiküsimust.
+- **Ristviited** pärit [Õppetükk 01](./01-intro-to-ai-agents/README.md), [Õppetükk 14](./14-microsoft-agent-framework/README.md) ja [Õppetükk 16](./16-deploying-scalable-agents/README.md) pluss lingid konteksti inseneriteadusele ja mälule õppetükkides 12 ja 13.
+
+### Muudetud
+
+- **Õppetükk 02 teenuse juhend** kasutab nüüd Microsoft Foundry Agent Service (endine Azure AI Agent Service), eemaldab üldist avaliku eelvaate väljendit, eristab kursuse V2 virna pärandSDK thread/run näidetest ning lisab viited kehtivale dokumentatsioonile.
+- **Õppetükk 16 majutamise juhend** eristab nüüd majutatud agendi omaniku orkestreerimist Foundry hallatud orkestreerimisest kiirviipagendis. Microsoft Copilot harness eelvaadet ei soovitata tootmiskoormusteks.
+- **Praeguse lähte parandused** sisaldavad Work IQ Dev Tools kui soovitatud profikoodi rada toetatud Microsoft 365 deklaratiivagentide stsenaariumide jaoks ja Copilot Studio võimalust luua rakendusevankriga agent tavalise vankriga agendist.
+
+### Märkused ja teadaolevad piirangud
+
+- Foundry deklaratiivsed töövood (eelvaade) pensionile jäetud kuupäeval **1. detsember 2026**; ülevaade suunab Microsoft Agent Framework koodipõhise orkestreerimise ja migratsiooni juhiste juurde.
+- Allikad kontrollitud kuupäeval **2. detsember 2026**. Koodinäited, sülearvutid, sõltuvused ja CI on muutumatud. Tõlked ja tõlgitud pildid jätatakse pärast ühendamist Co-op Translator kanda.
+
 ## [Avaldatud] — 2026-07-14
 
 See versioon toob kursuse üle kahel uuel kasutusest kõrvaldatud mudelil, migreerib ülejäänud õppetükkide märkmikud stabiilsele Microsoft Agent Framework API-le ning valideerib Python-märkmikud reaalajas Microsoft Foundry juurutuse vastu.

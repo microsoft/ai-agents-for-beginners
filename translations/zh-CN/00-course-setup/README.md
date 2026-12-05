@@ -146,12 +146,11 @@ pip install -r requirements.txt
 
 ### 步骤 1：创建 Microsoft Foundry 项目
 
-你需要一个 Microsoft Foundry **hub** 和 <strong>项目</strong>，项目中部署了模型以运行笔记本。
+您需要一个带有已部署模型的 Microsoft Foundry **项目** 才能运行笔记本。请直接在当前 Microsoft Foundry 体验中创建项目。无需创建中心（Hub）。
 
 1. 访问 [ai.azure.com](https://ai.azure.com) 并使用你的 Azure 账号登录。
-2. 创建一个 **hub**（或使用现有的）。参见：[集线器资源概述](https://learn.microsoft.com/azure/ai-foundry/concepts/ai-resources)。
-3. 在 hub 内创建一个 <strong>项目</strong>。
-4. 从 **Models + Endpoints** → **Deploy model** 部署一个模型（例如 `gpt-5-mini`）。
+2. 选择 **创建项目** 并按照提示创建您的项目。
+3. 在项目中，从 **模型 + 端点** → **部署模型** 部署一个模型（例如 `gpt-5-mini`）。
 
 ### 步骤 2：获取你的项目端点和模型部署名称
 
@@ -325,25 +324,32 @@ foundry model list          # 查看可用模型
 foundry model run phi-4-mini
 ```
 
-**3. 安装用于发现本地端点的 Python SDK：**
+**3. 安装用于加载模型和启动本地端点的 Python SDK**：
 
 ```bash
-pip install foundry-local-sdk
+pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
 **4. 指向 Microsoft Agent Framework 使用您的本地模型：**
 
 ```python
-from foundry_local import FoundryLocalManager
-from agent_framework.openai import OpenAIChatClient
+from foundry_local_sdk import Configuration, FoundryLocalManager
+from agent_framework.openai import OpenAIChatCompletionClient
 
-# 下载（如果需要）并在本地提供模型，然后发现端点/端口。
-manager = FoundryLocalManager("phi-4-mini")
+# Downloads (if needed) and loads the model, then starts the local OpenAI-compatible web service.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("phi-4-mini")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
 
-chat_client = OpenAIChatClient(
-    base_url=manager.endpoint,      # 例如 http://localhost:<port>/v1
-    api_key=manager.api_key,        # Foundry Local始终为“not-required”
-    model_id=manager.get_model_info("phi-4-mini").id,
+# Foundry Local serves the Chat Completions API, so use the Chat Completions client.
+chat_client = OpenAIChatCompletionClient(
+    base_url=manager.urls[0].rstrip("/") + "/v1",   # e.g. http://127.0.0.1:<port>/v1
+    api_key="not-required",                          # Foundry Local does not check the key
+    model=model.id,
 )
 
 agent = chat_client.as_agent(

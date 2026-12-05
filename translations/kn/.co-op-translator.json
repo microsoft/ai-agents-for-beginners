@@ -96,8 +96,8 @@
     "language_code": "kn"
   },
   "00-course-setup/README.md": {
-    "original_hash": "133e1ccb18b42be22355bd608593e86c",
-    "translation_date": "2026-09-10T07:08:09+00:00",
+    "original_hash": "372b9810a007e6201f4a3161f56c4722",
+    "translation_date": "2026-12-05T08:42:03.621888+00:00",
     "source_file": "00-course-setup/README.md",
     "language_code": "kn"
   },
@@ -546,8 +546,8 @@
     "language_code": "kn"
   },
   "17-creating-local-ai-agents/README.md": {
-    "original_hash": "d2938934489b5d05e815be7e5b403676",
-    "translation_date": "2026-09-10T07:01:53+00:00",
+    "original_hash": "4509b0852b771eaa516f3a240b444629",
+    "translation_date": "2026-12-05T08:43:33+00:00",
     "source_file": "17-creating-local-ai-agents/README.md",
     "language_code": "kn"
   },
@@ -588,8 +588,8 @@
     "language_code": "kn"
   },
   "CHANGELOG.md": {
-    "original_hash": "ef9184008e30cb4168882e65ab6df294",
-    "translation_date": "2026-07-17T23:23:19+00:00",
+    "original_hash": "6689747be4ad2d50feb060f25ede3e0d",
+    "translation_date": "2026-12-05T08:43:07+00:00",
     "source_file": "CHANGELOG.md",
     "language_code": "kn"
   },
@@ -630,17 +630,6 @@
     "language_code": "kn"
   },
   "__translation_failures__": {
-    "00-course-setup/README.md": {
-      "original_hash": "372b9810a007e6201f4a3161f56c4722",
-      "source_file": "00-course-setup/README.md",
-      "language_code": "kn",
-      "failure_date": "2026-12-03T09:07:53+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
     "18-securing-ai-agents/README.md": {
       "original_hash": "82276c0b3a7e81b20dc464bc0b55b67b",
       "source_file": "18-securing-ai-agents/README.md",
@@ -652,17 +641,6 @@
       "translator_version": "0.24.1",
       "failure_policy_version": 1
     },
-    "CHANGELOG.md": {
-      "original_hash": "6689747be4ad2d50feb060f25ede3e0d",
-      "source_file": "CHANGELOG.md",
-      "language_code": "kn",
-      "failure_date": "2026-12-03T08:43:11+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'CHANGELOG.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
     "14-microsoft-agent-framework/README.md": {
       "original_hash": "01b6e489d643a704790d31767487af53",
       "source_file": "14-microsoft-agent-framework/README.md",
@@ -671,17 +649,6 @@
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "17-creating-local-ai-agents/README.md": {
-      "original_hash": "4509b0852b771eaa516f3a240b444629",
-      "source_file": "17-creating-local-ai-agents/README.md",
-      "language_code": "kn",
-      "failure_date": "2026-12-03T09:47:16+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.2.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
       "translator_version": "0.24.1",
       "failure_policy_version": 1
     }

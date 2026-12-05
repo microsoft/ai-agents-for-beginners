@@ -2,6 +2,24 @@
 
 所有對 **初學者的 AI 代理** 課程的重要變更都記錄在此檔案中。
 
+## [已發布] — 2026-12-02
+
+### 已新增
+
+- **Microsoft 智能代理類型概覽** 於 [課程 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)：比較表涵蓋 Microsoft 365 Copilot 聲明式/自訂引擎代理及 Microsoft Foundry 提示、語音提示和託管代理；Microsoft Copilot harness（預覽）運行時指導；選擇指南及三個知識檢核題。
+- **交叉連結** 來自 [課程 01](./01-intro-to-ai-agents/README.md)、[課程 14](./14-microsoft-agent-framework/README.md) 和 [課程 16](./16-deploying-scalable-agents/README.md)，以及第 12 及 13 課對上下文工程與記憶的連結。
+
+### 已變更
+
+- **課程 02 服務指導** 現採用 Microsoft Foundry Agent Service（前稱 Azure AI Agent Service），移除全面公開預覽聲明，區分課程的 V2 堆疊與舊版 thread/run SDK 範例，並連結最新文件。
+- **課程 16 托管指導** 現區分擁有托管代理中的編排與提示代理中 Foundry 管理的編排。Microsoft Copilot harness 預覽不建議用於生產工作負載。
+- **目前來源修正** 包含推薦使用 Work IQ Dev Tools 作為支援 Microsoft 365 聲明式代理場景的專業程式碼路徑，以及 Copilot Studio 提供由標準 harness 代理建立利用 harness 的代理選項。
+
+### 備註和已知限制
+
+- Foundry 聲明式工作流程（預覽）於 **2026 年 12 月 1 日**退役；概覽指向 Microsoft Agent Framework 代碼式編排及遷移指南。
+- 來源於 **2026 年 12 月 2 日** 已檢核。程式碼範例、筆記本、相依項及 CI 均維持不變。合併後由 Co-op Translator 處理翻譯和翻譯圖像。
+
 ## [已發佈] — 2026-07-14
 
 此版本將課程從兩個新棄用的模型轉移，將剩餘課程手冊遷移到穩定的 Microsoft Agent Framework API，並針對實時 Microsoft Foundry 部署驗證 Python 筆記本。

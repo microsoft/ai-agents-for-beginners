@@ -96,8 +96,8 @@
     "language_code": "tl"
   },
   "00-course-setup/README.md": {
-    "original_hash": "133e1ccb18b42be22355bd608593e86c",
-    "translation_date": "2026-09-10T15:01:01+00:00",
+    "original_hash": "372b9810a007e6201f4a3161f56c4722",
+    "translation_date": "2026-12-05T08:42:03.629605+00:00",
     "source_file": "00-course-setup/README.md",
     "language_code": "tl"
   },
@@ -576,8 +576,8 @@
     "language_code": "tl"
   },
   "17-creating-local-ai-agents/README.md": {
-    "original_hash": "d2938934489b5d05e815be7e5b403676",
-    "translation_date": "2026-09-10T14:56:18+00:00",
+    "original_hash": "4509b0852b771eaa516f3a240b444629",
+    "translation_date": "2026-12-05T08:43:33+00:00",
     "source_file": "17-creating-local-ai-agents/README.md",
     "language_code": "tl"
   },
@@ -658,30 +658,6 @@
     "translation_date": "2025-07-12T07:31:14+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "tl"
-  },
-  "__translation_failures__": {
-    "00-course-setup/README.md": {
-      "original_hash": "372b9810a007e6201f4a3161f56c4722",
-      "source_file": "00-course-setup/README.md",
-      "language_code": "tl",
-      "failure_date": "2026-12-03T12:32:49+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.2.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "17-creating-local-ai-agents/README.md": {
-      "original_hash": "4509b0852b771eaa516f3a240b444629",
-      "source_file": "17-creating-local-ai-agents/README.md",
-      "language_code": "tl",
-      "failure_date": "2026-12-03T12:37:09+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    }
   },
   "tests/README.md": {
     "original_hash": "77b62539af9ac18820506113aee355f5",

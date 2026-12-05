@@ -2,6 +2,24 @@
 
 Todos los cambios notables en el curso **Agentes de IA para Principiantes** están documentados en este archivo.
 
+## [Publicado] — 2026-12-02
+
+### Añadido
+
+- **Resumen de tipos de agentes de Microsoft** en [Lección 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): tablas comparativas para agentes de motor declarativo/personalizado Microsoft 365 Copilot y agentes de aviso, aviso por voz y hospedados Microsoft Foundry; guía de ejecución Microsoft Copilot harness (avance); una guía de elección y tres preguntas para verificar conocimientos.
+- **Enlaces cruzados** desde [Lección 01](./01-intro-to-ai-agents/README.md), [Lección 14](./14-microsoft-agent-framework/README.md) y [Lección 16](./16-deploying-scalable-agents/README.md), además de enlaces a ingeniería de contexto y memoria en las Lecciones 12 y 13.
+
+### Cambiante
+
+- **Guía del servicio de la Lección 02** ahora usa Microsoft Foundry Agent Service (anteriormente Azure AI Agent Service), elimina la declaración general de vista previa pública, distingue el stack V2 del curso de ejemplos heredados del SDK thread/run y vincula la documentación actual.
+- **Guía de hospedaje de la Lección 16** ahora distingue la orquestación propia en un agente hospedado de la orquestación gestionada por Foundry en un agente de aviso. La vista previa de Microsoft Copilot harness no se recomienda para cargas de trabajo en producción.
+- **Correcciones en fuente actual** incluyen Work IQ Dev Tools como ruta recomendada para código profesional en escenarios soportados de agente declarativo Microsoft 365 y la opción de Copilot Studio para crear un agente potenciado por armazón desde un agente con armazón estándar.
+
+### Notas y limitaciones conocidas
+
+- Los flujos de trabajo declarativos de Foundry (vista previa) se retiraron el **1 de diciembre de 2026**; el resumen apunta a la orquestación basada en código Microsoft Agent Framework y a la guía de migración.
+- Fuentes verificadas el **2 de diciembre de 2026**. Ejemplos de código, cuadernos, dependencias y CI se mantienen sin cambios. Traducciones e imágenes traducidas quedan a cargo de Co-op Translator tras la fusión.
+
 ## [Publicado] — 2026-07-14
 
 Esta versión transfiere el curso de dos modelos recién obsoletos, migra los cuadernos restantes de la Lección al API estable de Microsoft Agent Framework, y valida los cuadernos de Python contra un despliegue activo de Microsoft Foundry.

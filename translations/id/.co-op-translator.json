@@ -96,8 +96,8 @@
     "language_code": "id"
   },
   "00-course-setup/README.md": {
-    "original_hash": "133e1ccb18b42be22355bd608593e86c",
-    "translation_date": "2026-09-10T14:31:12+00:00",
+    "original_hash": "372b9810a007e6201f4a3161f56c4722",
+    "translation_date": "2026-12-05T08:42:03.619827+00:00",
     "source_file": "00-course-setup/README.md",
     "language_code": "id"
   },
@@ -618,8 +618,8 @@
     "language_code": "id"
   },
   "CHANGELOG.md": {
-    "original_hash": "ef9184008e30cb4168882e65ab6df294",
-    "translation_date": "2026-07-18T02:01:06+00:00",
+    "original_hash": "6689747be4ad2d50feb060f25ede3e0d",
+    "translation_date": "2026-12-05T08:43:07+00:00",
     "source_file": "CHANGELOG.md",
     "language_code": "id"
   },
@@ -658,30 +658,6 @@
     "translation_date": "2025-07-12T07:31:02+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "id"
-  },
-  "__translation_failures__": {
-    "00-course-setup/README.md": {
-      "original_hash": "372b9810a007e6201f4a3161f56c4722",
-      "source_file": "00-course-setup/README.md",
-      "language_code": "id",
-      "failure_date": "2026-12-03T12:01:15+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "CHANGELOG.md": {
-      "original_hash": "6689747be4ad2d50feb060f25ede3e0d",
-      "source_file": "CHANGELOG.md",
-      "language_code": "id",
-      "failure_date": "2026-12-03T11:54:31+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.2.1.2.1.1.1 of 'CHANGELOG.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    }
   },
   "tests/README.md": {
     "original_hash": "77b62539af9ac18820506113aee355f5",

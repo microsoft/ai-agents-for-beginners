@@ -2,6 +2,24 @@
 
 Alla betydande ändringar i kursen **AI Agents for Beginners** dokumenteras i denna fil.
 
+## [Släppt] — 2026-12-02
+
+### Tillagt
+
+- **Översikt över Microsoft-agenttyper** i [Lektion 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): jämförelsetabeller för Microsoft 365 Copilot deklarativa/anpassade motor-agenter och Microsoft Foundry uppmanings-, röstbaserade uppmanings- och hostade agenter; Microsoft Copilot harness (förhandsgranskning) runtime-vägledning; en valguide och tre kunskapskontrollfrågor.
+- **Korslänkar** från [Lektion 01](./01-intro-to-ai-agents/README.md), [Lektion 14](./14-microsoft-agent-framework/README.md) och [Lektion 16](./16-deploying-scalable-agents/README.md), plus länkar till kontextteknik och minne i Lektionerna 12 och 13.
+
+### Ändrat
+
+- **Lektion 02 servicevägledning** använder nu Microsoft Foundry Agent Service (tidigare Azure AI Agent Service), tar bort det generella uttalandet om offentlig förhandsgranskning, skiljer kursens V2 stack från äldre thread/run SDK-exempel och länkar till aktuell dokumentation.
+- **Lektion 16 hostingvägledning** skiljer nu mellan att äga orkestrering i en hostad agent och Foundry-hanterad orkestrering i en uppmaningsagent. Microsoft Copilot harness förhandsgranskningen rekommenderas inte för produktionsarbetsbelastningar.
+- **Aktuella källkorrigeringar** inkluderar Work IQ Dev Tools som den rekommenderade professionella kodvägen för stödjade Microsoft 365 deklarativa-agent-scenarier och Copilot Studio's möjlighet att skapa en harness-driven agent från en standard-harness-agent.
+
+### Anteckningar och kända begränsningar
+
+- Foundry deklarativa arbetsflöden (förhandsgranskning) pensioneras den **1 december 2026**; översikten hänvisar till Microsoft Agent Framework kodbaserad orkestrering och migrationsvägledning.
+- Källor kontrollerade den **2 december 2026**. Kodexempel, anteckningsböcker, beroenden och CI är oförändrade. Översättningar och översatta bilder lämnas till Co-op Translator efter sammanslagning.
+
 ## [Släppt] — 2026-07-14
 
 Denna version flyttar kursen bort från två nyligen föråldrade modeller, migrerar de återstående Lektionerna till stabila Microsoft Agent Framework API och validerar Python-notebooks mot en live Microsoft Foundry-distribution.

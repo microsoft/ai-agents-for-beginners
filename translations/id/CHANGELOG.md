@@ -2,6 +2,24 @@
 
 Semua perubahan penting pada kursus **AI Agents untuk Pemula** didokumentasikan dalam file ini.
 
+## [Dirilis] — 2026-12-02
+
+### Ditambahkan
+
+- **Ikhtisar jenis agen Microsoft** dalam [Pelajaran 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): tabel perbandingan untuk agen mesin deklaratif/kustom Microsoft 365 Copilot dan agen prompt, prompt berbasis suara, serta agen yang dihosting Microsoft Foundry; panduan runtime Microsoft Copilot harness (pratinjau); panduan pilihan dan tiga pertanyaan cek pengetahuan.
+- **Tautan silang** dari [Pelajaran 01](./01-intro-to-ai-agents/README.md), [Pelajaran 14](./14-microsoft-agent-framework/README.md), dan [Pelajaran 16](./16-deploying-scalable-agents/README.md), serta tautan ke rekayasa konteks dan memori di Pelajaran 12 dan 13.
+
+### Diubah
+
+- **Panduan layanan Pelajaran 02** kini menggunakan Microsoft Foundry Agent Service (sebelumnya Azure AI Agent Service), menghapus pernyataan pratinjau publik menyeluruh, membedakan tumpukan V2 kursus dari contoh SDK thread/run lama, dan menautkan dokumentasi saat ini.
+- **Panduan hosting Pelajaran 16** sekarang membedakan kepemilikan orkestrasi dalam agen yang dihosting dari orkestrasi yang dikelola Foundry dalam agen prompt. Pratinjau Microsoft Copilot harness tidak disarankan untuk beban kerja produksi.
+- **Koreksi sumber saat ini** mencakup Work IQ Dev Tools sebagai jalur pro-code yang direkomendasikan untuk skenario agen deklaratif Microsoft 365 yang didukung dan opsi Copilot Studio untuk membuat agen bertenaga harness dari agen standard-harness.
+
+### Catatan dan batasan yang diketahui
+
+- Alur kerja deklaratif Foundry (pratinjau) dihentikan pada **1 Desember 2026**; ikhtisar menunjuk ke orkestrasi berbasis kode Microsoft Agent Framework dan panduan migrasi.
+- Sumber telah diperiksa pada **2 Desember 2026**. Contoh kode, notebook, ketergantungan, dan CI tidak berubah. Terjemahan dan gambar terjemahan diserahkan kepada Co-op Translator setelah penggabungan.
+
 ## [Dirilis] — 2026-07-14
 
 Rilis ini memindahkan kursus dari dua model yang baru saja tidak digunakan lagi, memigrasi notebook Lesson yang tersisa ke API Microsoft Agent Framework yang stabil, dan memvalidasi notebook Python terhadap deployment Microsoft Foundry yang hidup.

@@ -44,7 +44,7 @@
 
 - एक डेवलपर कार्यस्थान मशीन। **8 GB RAM यथार्थवादी न्यूनतम है**; 16 GB+ आरामदायक है। GPU या NPU मदद करता है लेकिन आवश्यक नहीं है।
 - **Microsoft Foundry Local** इंस्टॉल किया हो (नीचे सेटअप अनुभाग देखें)।
-- Python 3.12+ और रिपॉजिटरी में पैकेजेज़ [`requirements.txt`](../../../requirements.txt), साथ ही इस पाठ के लिए `foundry-local-sdk`, `openai`, और `chromadb`।
+- Python 3.12+ और रिपॉजिटरी में पैकेजेज़ [`requirements.txt`](../../../requirements.txt), साथ ही इस पाठ के लिए `foundry-local-sdk` (2.x), `openai`, और `chromadb`।
 
 ## स्मॉल लैंग्वेज मॉडल्स: स्थानीय कार्यों के लिए सही टूल
 
@@ -91,11 +91,11 @@ winget install Microsoft.FoundryLocal      # विंडोज
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
 # एक Qwen मॉडल डाउनलोड करें और चलाएं, फिर स्थानीय सेवा शुरू करें
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-सेवा चालू होने के बाद आपके पास एक स्थानीय, OpenAI-संगत एंडपॉइंट होता है (आमतौर पर `http://localhost:PORT/v1`)। नोटबुक `foundry-local-sdk` का उपयोग करके एंडपॉइंट को अपने आप खोजती है, इसलिए आपको पोर्ट हार्ड-कोड करने की जरूरत नहीं है।
+एक बार सेवा चालू हो जाने पर आपके पास एक स्थानीय, OpenAI-संगत एंडपॉइंट होता है (आमतौर पर `http://localhost:PORT/v1`)। नोटबुक `foundry-local-sdk` का उपयोग मॉडल को डाउनलोड और लोड करने के लिए करता है और स्वयं एंडपॉइंट शुरू करता है, फिर SDK से URL पढ़ता है, ताकि आपको पोर्ट को हार्ड-कोड करने की आवश्यकता न पड़े।
 
 ## Qwen फंक्शन कॉलिंग: क्यों यह जरूरी है
 
@@ -181,23 +181,31 @@ flowchart LR
 सहायक OpenAI-संगत एंडपॉइंट के माध्यम से Foundry Local से जुड़ता है, इसलिए एजेंट कोड लगभग क्लाउड पाठों के समान दिखता है — केवल क्लाइंट बदलता है:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Foundry Local मॉडल को खोजता/डाउनलोड करता है और हमें एक स्थानीय एंडपॉइंट देता है।
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # api_key एक स्थानीय प्लेसहोल्डर है।
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
 टूल सामान्य पायथन फंक्शन हैं जो प्रोजेक्ट डायरेक्टरी तक सीमित हैं:
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
 सैंडबॉक्स चेक पर ध्यान दें — यहां तक कि स्थानीय भी, एक ऐसा टूल जो मनमाने पथ पढ़ता है वह जोखिम भरा है। नोटबुक हर टूल को एक प्रोजेक्ट रूट तक सीमित रखता है।

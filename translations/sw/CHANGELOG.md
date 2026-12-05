@@ -2,6 +2,24 @@
 
 Mabadiliko yote muhimu kwa kozi ya **Wakala wa AI kwa Waanzilishi** yameandikwa katika faili hii.
 
+## [Imetolewa] — 2026-12-02
+
+### Imeongezwa
+
+- **Muhtasari wa aina za mawakala wa Microsoft** katika [Kifundo 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): meza za kulinganisha kwa mawakala wa injini ya Microsoft 365 Copilot ya tamko/binafsi na mawakala wa Microsoft Foundry wa maelekezo, maelekezo ya sauti, na mawakala wanaohudumiwa; mwongozo wa kutumia wakati wa Microsoft Copilot harness (tathmini); mwongozo wa uchaguzi na maswali matatu ya kuangalia ujuzi.
+- **Viungo vya mzunguko** kutoka [Kifundo 01](./01-intro-to-ai-agents/README.md), [Kifundo 14](./14-microsoft-agent-framework/README.md), na [Kifundo 16](./16-deploying-scalable-agents/README.md), pamoja na viungo kwa uhandisi wa muktadha na kumbukumbu katika Mafunzo 12 na 13.
+
+### Imebadilishwa
+
+- **Mwongozo wa huduma wa Kifundo 02** sasa unatumia Microsoft Foundry Agent Service (awali Azure AI Agent Service), unaondoa tamko la awali la majaribio ya umma, unatofautisha stack ya V2 ya kozi na mifano ya zamani ya SDK ya thread/run, na unaunganisha nyaraka za sasa.
+- **Mwongozo wa upangaji mwenyeji wa Kifundo 16** sasa unatofautisha uendeshaji wa umiliki katika wakala mwenyeji kutoka uendeshaji unaosimamiwa na Foundry katika wakala anayepewa maelekezo. Tathmini ya Microsoft Copilot harness haipendekezwi kwa mzigo wa kazi wa uzalishaji.
+- **Masahihisho ya chanzo cha sasa** yanajumuisha Work IQ Dev Tools kama njia inayopendekezwa ya pro-code kwa matukio yaliyoainishwa ya mawakala ya Microsoft 365 yanayoungwa mkono na chaguo la Copilot Studio la kuunda wakala aliyeendeshwa na harness kutoka kwa wakala wa harness wa kawaida.
+
+### Maelezo na vizingiti vinavyojulikana
+
+- Mchakato wa kazi wa kimtindo cha Foundry (tathmini) umefutwa tarehe **1 Desemba 2026**; muhtasari unaelekeza kwa msimbo wa Microsoft Agent Framework na mwongozo wa uhamishaji.
+- Vyanzo vimehakikiwa tarehe **2 Desemba 2026**. Sampuli za msimbo, daftari, utegemezi, na CI havijabadilika. Tafsiri na picha zilizotafsiriwa zimeachwa kwa Co-op Translator baada ya muungano.
+
 ## [Imetolewa] — 2026-07-14
 
 Toleo hili linaondoa kozi kwenye mifano miwili iliyopigwa marufuku hivi karibuni, linahamisha daftari za Masomo zilizobaki kwa API thabiti ya Microsoft Agent Framework, na linathibitisha daftari za Python dhidi ya utekelezaji wa moja kwa moja wa Microsoft Foundry.
