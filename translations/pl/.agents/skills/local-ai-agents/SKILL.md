@@ -5,81 +5,87 @@ license: MIT
 # Tworzenie lokalnych agentów AI za pomocą Foundry Local i Qwen
 
 > Umiejętność towarzysząca do [Lekcji 17 – Tworzenie lokalnych agentów AI](../../../17-creating-local-ai-agents/README.md).
-> Użyj jej, aby pomóc uczniowi zbudować agenta, który samodzielnie rozumuje, wywołuje narzędzia i przeszukuje
-> dokumentację w całości na własnym komputerze — bez inferencji w chmurze. Każdą
-> rekomendację oprzyj na treści lekcji i działającym notatniku.
+> Używaj jej, aby pomóc uczącemu się zbudować agenta, który rozumuje, wywołuje narzędzia i wyszukuje
+> dokumentację całkowicie na własnym komputerze — bez inferencji w chmurze. Opieraj każdą
+> rekomendację na treści lekcji i wykonalnym notatniku.
 
 ## Wyzwalacze
 
 Aktywuj tę umiejętność, gdy uczeń chce:
-- Uruchomić agenta **w pełni na urządzeniu** ze względów prywatności, kosztów lub pracy offline.
-- Udostępnić model lokalnie za pomocą **Foundry Local** i połączyć się przez zgodny z OpenAI punkt końcowy.
-- Użyć modelu **Qwen z wywoływaniem funkcji** do niezawodnego lokalnego wywoływania narzędzi.
-- Dodać **lokalne RAG** (Chroma) lub **lokalny serwer MCP**.
-- Zaprojektować **hybrydową** strategię trasowania lokalnego/chmurowego.
+- Uruchomić agenta **całkowicie na urządzeniu** z powodów prywatności, kosztów lub pracy offline.
+- Serwować model lokalnie za pomocą **Foundry Local** i łączyć się przez zgodny z OpenAI punkt końcowy.
+- Użyć modelu **Qwen do wywoływania funkcji**, aby obsługiwać niezawodne lokalne wywołania narzędzi.
+- Dodać **lokalny RAG** (Chroma) lub **lokalny serwer MCP**.
+- Zaprojektować **hybrydową** strategię trasowania lokalnego/chmury.
 
 ## Podstawowy model mentalny
 
-SLM wymienia rozległość na prywatność, koszt i działanie offline. Zwycięska
-strategia: **pozwól SLM orkiestrze, a narzędziom na ciężką pracę.** Model
-nie musi *znać* kodu — musi wiedzieć, kiedy wywołać `read_file` i `search_docs`. To gra do siły SLM (ograniczone decyzje
-jak wybór narzędzi) i unika jego słabości (szeroka wiedza, długie wnioskowanie wieloetapowe).
+SLM wymienia szerokość na prywatność, koszty i działanie offline. Zwycięska
+strategia: **pozwól SLM-owi orkiestrację, a narzędziom wykonanie ciężkiej pracy.** Model
+nie musi *znać* bazy kodu — musi wiedzieć, kiedy wywołać
+`read_file` i `search_docs`. To gra na mocnych stronach SLM (ograniczone decyzje
+jak wybór narzędzia) i unika jego słabości (szeroka wiedza, długie rozumowanie wieloetapowe).
 
 
+## Dlaczego właśnie te elementy
 
-## Dlaczego te konkretne elementy
-
-- **Foundry Local** udostępnia **zgodny z OpenAI punkt końcowy HTTP**, więc kod agenta w chmurze przenosi się przez zmianę tylko `base_url` (i używanie lokalnego zastępczego klucza API). Automatycznie wybiera najlepszą wersję (CPU/GPU/NPU) dla maszyny.
-- Modele **Qwen** są trenowane do wywoływania funkcji i konsekwentnie generują dobrze uformowane wywołania narzędzi — to właśnie zmienia lokalny model *chat* w lokalnego *agenta*.
-- **Chroma** działa w procesie i przechowuje wektory na dysku, więc cały pipeline RAG (osadź → zapisz → wyszukaj → rozumuj) pozostaje lokalny.
-- **MCP** to transport, a nie usługa chmurowa: serwer MCP może działać lokalnie przez `stdio`.
+- **Foundry Local** udostępnia **zgodny z OpenAI punkt końcowy HTTP**, więc kod agenta chmurowego przenosi się przez zmianę tylko `base_url` (i użycie lokalnego placeholdera klucza API). Automatycznie wybiera też najlepszą wersję (CPU/GPU/NPU) dla maszyny.
+- Modele **Qwen** są trenowane do wywoływania funkcji i konsekwentnie generują poprawne wywołania narzędzi — to właśnie zmienia lokalny model *czatu* w lokalnego *agenta*.
+- **Chroma** działa w procesie i przechowuje wektory na dysku, więc cały pipeline RAG (osadzanie → przechowywanie → wyszukiwanie → rozumowanie) pozostaje lokalny.
+- **MCP** jest transportem, a nie usługą chmurową: serwer MCP może działać lokalnie przez `stdio`.
 
 ## Podstawy konfiguracji
 
 ```bash
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager  # foundry-local-sdk 2.x
 from openai import OpenAI
 
-manager = FoundryLocalManager("qwen2.5-7b-instruct")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # lokalny zastępczy znak
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM to realistyczne minimum; GPU/NPU pomaga, ale nie jest wymagane.
+Realistyczne minimum to ~8 GB RAM; GPU/NPU pomaga, ale nie jest wymagane.
 
 ## Kluczowe wzorce do odtworzenia
 
 Wskaż uczniowi notatnik
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Narzędzia w piaskownicy**: każde narzędzie plikowe rozwiązuje ścieżki i odrzuca wszystko poza pojedynczym katalogiem projektu — nawet lokalnie narzędzie działa z uprawnieniami użytkownika.
-- **Pętla wywoływania narzędzi**: rejestruj narzędzia według schematu narzędzi OpenAI, wykonuj żądane narzędzia lokalnie, podawaj wyniki z powrotem, powtarzaj aż do uzyskania ostatecznej odpowiedzi.
-- **Lokalne RAG**: dodawaj dokumenty do kolekcji Chroma; `search_docs` zwraca najlepsze fragmenty.
-- **Lokalny MCP**: łącz się z lokalnym serwerem przez `stdio`; ogranicz go do katalogu projektu i waliduj jego wyniki.
+- **Narzędzia w piaskownicy**: każde narzędzie plikowe rozwiązuje ścieżki i odrzuca wszystko poza jednym katalogiem projektu — nawet lokalnie narzędzie działa z uprawnieniami użytkownika.
+- **Pętla wywołań narzędzi**: rejestruj narzędzia w schemacie OpenAI tools, wykonuj lokalnie żądane narzędzia, podawaj wyniki z powrotem, powtarzaj aż do uzyskania ostatecznej odpowiedzi.
+- **Lokalny RAG**: zapisuj dokumenty do kolekcji Chroma; `search_docs` zwraca top-k fragmentów.
+- **Lokalny MCP**: łącz się z lokalnym serwerem przez `stdio`; ogranicz do katalogu projektu i weryfikuj wyniki.
 
 ## Hybrydowe trasowanie (lokalne jako jeden z modeli)
 
 | Sytuacja | Gdzie działa |
 |-----------|---------------|
-| Wrażliwe dane / offline | Lokalny SLM |
+| Dane wrażliwe / offline | Lokalny SLM |
 | Proste, ograniczone zadanie | Lokalny SLM (tani, szybki) |
 | Trudne wieloetapowe rozumowanie na danych niewrażliwych | Model w chmurze |
-| Przerwa w działaniu chmury | Lokalny SLM (łagodne pogorszenie) |
+| Awaria chmury | Lokalny SLM (łagodne pogorszenie) |
 
-To odzwierciedla pomysł trasowania modeli z Lekcji 16, gdzie stacja robocza jest jednym
-z tras. Preferuj projekty, które przełączają się na lokalne, aby agent obniżał jakość
-zamiast całkowicie zawieść.
+To odzwierciedla pomysł trasowania modelu z Lekcji 16, z stacją roboczą jako jedną
+z tras. Preferuj projekty, które przełączają się na lokalne, aby agent
+pogarszał się w jakości, zamiast całkowicie zawieść.
 
-## Ograniczenia dla asystenta
+## Zabezpieczenia dla asystenta
 
-- Każda operacja na pliku/narzędziu musi być ograniczona do katalogu projektu w piaskownicy.
-- Nie wysyłaj kodu ani danych do chmury, gdy celem ucznia jest prywatność/offline — trzymaj cały pipeline lokalnie.
-- Ustal realistyczne oczekiwania co do jakości SLM; polegaj na narzędziach i RAG zamiast na zapamiętanej wiedzy modelu.
-- Zauważ, że Lekcja 17 nie ma punktu końcowego Foundry Responses, więc test dymny w chmurze nie ma zastosowania — weryfikuj przez uruchomienie notatnika lokalnie.
+- Utrzymuj każdą operację plikową/narzędziową ograniczoną do katalogu projektu w piaskownicy.
+- Nie wysyłaj kodu ani danych do chmury, gdy celem ucznia jest prywatność/offline — zachowaj cały pipeline lokalny.
+- Ustal realistyczne oczekiwania co do jakości SLM; opieraj się na narzędziach i RAG zamiast na zapamiętanej wiedzy modelu.
+- Zauważ, że Lekcja 17 **nie ma** punktu końcowego Foundry Responses, więc test dymny chmury nie ma zastosowania — weryfikuj działanie przez lokalne uruchomienie notatnika.
 
 ---
 
