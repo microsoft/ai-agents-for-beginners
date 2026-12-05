@@ -156,33 +156,51 @@ receipt = {
 
 การยืนยันคือการทำงานตรงกันข้าม:
 
+ก่อนตรวจสอบใบเสร็จ ให้รับกุญแจสาธารณะของผู้ออกใบเสร็จจากแหล่งที่เชื่อถือได้แยกจากตัวใบเสร็จ เช่น ไดเรกทอรีที่เชื่อถือได้ของผู้ออกใบเสร็จ หรือใช้กุญแจที่กำหนดไว้ล่วงหน้าในการตั้งค่าตัวตรวจสอบ ใช้กุญแจนั้นตรวจสอบลายเซ็น ดู [คำแนะนำการยืนยันภาษาอังกฤษ](../../../18-securing-ai-agents/README.md) สำหรับข้อมูลล่าสุด
+
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # ลายเซ็นเป็นวัตถุที่มีโครงสร้าง: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # สร้าง payload ที่ถูกลงนามจริงขึ้นมาใหม่ (ทุกอย่างยกเว้นลายเซ็น).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
@@ -215,7 +233,7 @@ flowchart LR
 - แก้ไขช่อง `previous_receipt_hash` ของใบเสร็จที่ 3 (ทำให้ลายเซ็นของใบเสร็จ 3 ไม่ถูกต้อง) หรือ
 - ปลอมแปลงลายเซ็นใหม่ในใบเสร็จที่ 3 ที่ถูกแก้ไข (ต้องใช้กุญแจส่วนตัวของเอเจนต์)
 
-หากกุญแจส่วนตัวอยู่ในฮาร์ดแวร์คีย์วอลต์ และคุณเผยแพร่กุญแจสาธารณะพร้อมกับใบเสร็จแต่ละใบ การโจมตีทั้งสองนี้จะทำไม่ได้โดยไม่ถูกตรวจจับ
+เผยแพร่กุญแจสำหรับตรวจสอบของผู้ออกใบเสร็จผ่านช่องทางที่ยืนยันตัวตนแล้วและแยกจากใบเสร็จ ก่อนตรวจสอบใบเสร็จ ผู้ตรวจสอบต้องรับกุญแจที่กำหนดไว้สำหรับผู้ออกใบเสร็จจากช่องทางที่เชื่อถือได้นี้
 
 โน้ตบุ๊คจะพาคุณผ่าน:
 

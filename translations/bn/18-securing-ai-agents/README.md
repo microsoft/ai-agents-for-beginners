@@ -156,33 +156,51 @@ receipt = {
 
 যাচাই হল বিপরীত প্রক্রিয়া:
 
+রশিদ যাচাইয়ের আগে, রশিদের বাইরে একটি নির্ভরযোগ্য উৎস থেকে ইস্যুকারীর পাবলিক কী সংগ্রহ করুন। যেমন, ইস্যুকারীর বিশ্বস্ত ডিরেক্টরি থেকে কী নিন বা যাচাইকরণ ব্যবস্থার কনফিগারেশনে আগে থেকে নির্দিষ্ট করা কী ব্যবহার করুন। এই কী দিয়ে স্বাক্ষর যাচাই করুন। হালনাগাদ তথ্যের জন্য [ইংরেজি যাচাই নির্দেশিকা](../../../18-securing-ai-agents/README.md) দেখুন।
+
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # স্বাক্ষর একটি সংগঠিত অবজেক্ট: {"alg", "sig", "public_key"}।
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # যে পে-লোডটি আসলেই স্বাক্ষরিত হয়েছিল তা পুনর্গঠন করুন (স্বাক্ষর ব্যতীত সবকিছু)।
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
@@ -215,7 +233,7 @@ flowchart LR
 - রসিদ ৩-এর `previous_receipt_hash` ক্ষেত্র পরিবর্তন (রসিদ ৩-এর স্বাক্ষর ভঙ্গ), অথবা
 - পরিবর্তিত রসিদ ৩-এর উপর নতুন স্বাক্ষর তৈরি (এজেন্টের প্রাইভেট কী প্রয়োজন)।
 
-যদি প্রাইভেট কী হার্ডওয়্যার কী ভল্টে থাকে এবং আপনি প্রতিটি রসিদ সহ পাবলিক কী প্রকাশ করেন, তবে কোন আক্রমণ সনাক্ত হওয়ার ছাড়া সম্ভব নয়।
+রশিদ থেকে আলাদা একটি প্রমাণীকৃত চ্যানেলে ইস্যুকারীর যাচাইকরণ কী প্রকাশ করুন। রশিদ যাচাইয়ের আগে যাচাইকারীরা সেই বিশ্বস্ত চ্যানেল থেকে ইস্যুকারীর নির্ধারিত কী সংগ্রহ করবেন।
 
 নোটবুকে করণীয়:
 
