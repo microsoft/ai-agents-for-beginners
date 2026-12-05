@@ -72,8 +72,8 @@
     "language_code": "my"
   },
   ".agents/skills/local-ai-agents/SKILL.md": {
-    "original_hash": "6327b3d9b2950f26053dd4640a299ca4",
-    "translation_date": "2026-10-21T11:03:51+00:00",
+    "original_hash": "ffcaf7f95a015c33bf874bde40a5e201",
+    "translation_date": "2026-12-05T08:37:06+00:00",
     "source_file": ".agents/skills/local-ai-agents/SKILL.md",
     "language_code": "my"
   },
@@ -564,8 +564,8 @@
     "language_code": "my"
   },
   "16-deploying-scalable-agents/README.md": {
-    "original_hash": "b2d4dfb0bd4b4b1d98dc3669cafbeab0",
-    "translation_date": "2026-10-21T10:38:32+00:00",
+    "original_hash": "36ac34ffa8db45c78440dba174aad2af",
+    "translation_date": "2026-12-05T08:36:38+00:00",
     "source_file": "16-deploying-scalable-agents/README.md",
     "language_code": "my"
   },
@@ -701,28 +701,6 @@
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "16-deploying-scalable-agents/README.md": {
-      "original_hash": "36ac34ffa8db45c78440dba174aad2af",
-      "source_file": "16-deploying-scalable-agents/README.md",
-      "language_code": "my",
-      "failure_date": "2026-12-03T10:28:39+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    ".agents/skills/local-ai-agents/SKILL.md": {
-      "original_hash": "ffcaf7f95a015c33bf874bde40a5e201",
-      "source_file": ".agents/skills/local-ai-agents/SKILL.md",
-      "language_code": "my",
-      "failure_date": "2026-12-03T11:08:49+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1 of 'SKILL.md', and the chunk could not be split further.",
       "translator_version": "0.24.1",
       "failure_policy_version": 1
     }

@@ -63,6 +63,8 @@ Prototype agent တစ်ခုနှင့် production agent တစ်ခု�
 
 သင် အများအားဖြင့် သုံးမည့် မော်ဒယ် သုံးမျိုးရှိသည်။
 
+ထုတ်လုပ်မှု runtime ကိုရွေးချိန်မပြုမီ၊ [Lesson 02 တွင် Microsoft agent အမျိုးအစားများကို တစ်နေရာတည်းမှာ ကြည့်ရှုခြင်း](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) ကို နှိုင်းယှဉ်ကြည့်ပါ။ မော်ဒယ်၊ အညွှန်းများနှင့် ကိရိယာများ ပြည့်စုံသောအခါ Foundry prompt agent ကိုရွေးချယ်ပါ၊ သင်၏ကိုယ်ပိုင် framework၊ state၊ middleware သို့မဟုတ် multi-agent orchestration လိုအပ်ပါက hosted agent ကိုရွေးချယ်ပါ။ Microsoft Copilot harness (ကြိုတင်မြင်ကွင်း) ပါရှိသော prompt agent သည် စီမံခန့်ခွဲထားသော multi-step ဖိုင်၊ ကိရိယာ၊ နှင့် ကျွမ်းကျင်မှုအလုပ်များ ပေါင်းစပ်ပေးသော်လည်း Microsoft သည် ထုတ်လုပ်မှုအလုပ်များအတွက်ဤကြိုတင်မြင်ကွင်းကို အကြံပြုခြင်းမပြုပါ။ harness သည် prompt agent အတွက် runtime ရွေးချယ်မှုဖြစ်ပြီး၊ အခြား agent အမျိုးအစား မဟုတ်ပါ။
+
 ### ၁။ Client-Hosted Agents
 
 Agent object သည် သင်၏ application process အတွင်းရှိသည်။ သင်၏ ကုဒ်သည် Model ပေးသွင်းသူကို တိုက်ရိုက် call လုပ်သည်; reasoning loop သည် သင့်ဝန်ဆောင်မှုတွင် run ဖြစ်သည်။ များသော ယခင် သင်ခန်းစာတစ်ခုချင်းစီသည် အဖြစ် ဒီပုံစံဖြင့် ရှိနေသည်။
@@ -72,10 +74,10 @@ Agent object သည် သင်၏ application process အတွင်းရှ
 
 ### ၂။ Hosted Agents (Foundry Agent Service)
 
-Agent သည် Microsoft Foundry တွင် resource အဖြစ် *မှတ်ပုံတင်* လုပ်ထားသည်။ Foundry မှ reasoning loop ကို host လုပ်၊ thread များသိမ်းဆည်း၊ content safety နှင့် RBAC ကို ပေါ်တင်၊ agent ကို Foundry portal တွင် မြင်သာစေသည်။ သင့် app သည် thin client တစ်ခုဖြစ်ပြီး thread များ ဖန်တီးခြင်းနှင့် တုံ့ပြန်ချက်များ ဖတ်ရှုခြင်း ပြုလုပ်သည်။
+သင်၏ကိုယ်ပိုင် agent ကုဒ်နှင့် framework ကို container ထဲတွင် ထုပ်ပိုးပါ။ သင်၏ကုဒ်သည် အကြောင်းပြချက် လည်ပတ်မှု နှင့် အုပ်ချုပ်မှုကို ကိုင်တွယ်သည်။ Foundry သည် container ကို လည်ပတ်စေပြီး endpoint၊ identity၊ scaling နှင့် observability ကို ပံ့ပိုးပေးသည်။ ဤသည်မှာ Foundry သည် ဤအုပ်ချုပ်မှုကို ရရှိသော prompt agent နှင့် မတူပါ၊ prompt agent တွင် Foundry သည် အုပ်ချုပ်မှုကိုလည်း ကိုင်တွယ်သည်။
 
-- **အသုံးပြုရန် ရက်တန့်** durability, တည်ဆောက်ထားသော observability, အုပ်ချုပ်မှုနှင့် သာမန် operation ကိုလျော့ချချင်ပါက။
-- **Trade-off**: managed runtime ဖြင့် မူလ control အနည်းငယ် ပေးသွားရသည်။
+- **အသုံးပြုရန် ရက်တန့်** သင့်ကိုယ်ပိုင် framework၊ state၊ middleware သို့မဟုတ် Foundry အုပ်ချုပ်မှုဖြင့် multi-agent orchestration လိုအပ်သောအခါ।
+- **Trade-off**: Foundry မှ hosting ကို စီမံခန့်ခွဲပေးသော်လည်း သင်၏ agent လိုင်ဂျစ်နှင့် အခြေခံပစ္စည်းများကို သင်သည် ဆက်လက်ထိန်းသိမ်းထားရမည်။
 
 ### ၃။ Agent Workflows
 
@@ -91,7 +93,7 @@ flowchart TB
     end
     subgraph P2[Hosted Agent]
         A2[Thin Client] --> F2[Foundry Agent Service]
-        F2 --> M2[Model + Tools + Thread Store]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
     subgraph P3[Agent Workflow]
         A3[Orchestrator] --> S1[Triage Agent]
@@ -300,7 +302,7 @@ model သည်စနစ်၏အသေးစားတစ်ပိုင်း�
 <details>
 <summary>ဖြေချက်</summary>
 
-built-in durability (threads persist လုပ်၍ပြန်လည်စတင်နိုင်မှု), observability, content safety, RBAC ကိုထည့်သွင်းထားသော managed runtime လိုချင်ပြီး reasoning loop ကိုအနည်းငယ်လည်းကောင်းစေ operational surface area မှနည်းငယ်နားလည်ဖို့အဆင်ပြေတယ်ဆိုရင် Hosted Agent ကိုရွေးပါ။ client-hosted သည် loop ကိုပြည့်စုံထိန်းချုပ်ဖို့လိုအပ်တဲ့အခါ သို့မဟုတ် existing backend မှာ agent ထည့်သွင်းသုံးရန်ဖြစ်လျှင်ပိုကောင်းသည်။
+Foundry သည် container hosting၊ endpoint၊ scaling၊ identity နှင့် observability ကို စီမံခန့်ခွဲသည့်အခါ သင်၏ကိုယ်ပိုင် framework နှင့် reasoning loop ကို ထိန်းသိမ်းလိုပါက hosted agent ကို ရွေးချယ်ပါ။ သင်၏ကုဒ်နှင့် အခြေခံပစ္စည်းများကို ဆက်လက်ထိန်းသိမ်းထားရမည်။ ထိုကုဒ်များအား ကိုယ်ပိုင် application process တွင် ထားရန်လိုအပ်ပါက client-hosted ကို ရွေးချယ်ပါ။ Foundry သည် အုပ်ချုပ်မှုကိုလည်း ကိုင်တွယ်ရန်လိုပါက prompt agent ကို ရွေးချယ်ပါ။
 </details>
 
 **3. scalable agent ကိုသဘာဝရဲ့ process memory ထဲမှာ stateless ဖြစ်ရခြင်းနောက်ခံအကြောင်းဘာလဲ?**

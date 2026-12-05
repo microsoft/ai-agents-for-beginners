@@ -63,6 +63,8 @@ Pidä tämä taulukko mielessä. Jokainen alla olevista osioista liittyy yhteen 
 
 On kolme mallia, joita käytät usein yhdessä.
 
+Ennen tuotantoympäristön suoritusajan valintaa vertaile [Microsoft-agenttityypit katsauksena oppitunnissa 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Valitse Foundry-kehotteeseen perustuva agentti, kun malli, ohjeet ja työkalut riittävät, tai isännöity agentti, kun tarvitset oman kehysrakenteen, tilan, välikerrokset tai monen agentin orkestroinnin. Kehotteeseen perustuva agentti, jossa on Microsoft Copilot harness (esikatselu), lisää hallitun monivaiheisen tiedostojen, työkalujen ja taitojen käsittelyn, mutta Microsoft ei suosittele tätä esikatselua tuotantokuormituksiin. Harness on ajonaikainen valinta kehotteeseen perustuvalla agentilla, ei erillinen agenttityyppi.
+
 ### 1. Asiakas-isännöidyt agentit
 
 Agentti-objekti sijaitsee *sovelluksessasi*. Koodisi kutsuu mallin tarjoajaa suoraan; päättelysilmukka pyörii palvelussasi. Tätä on kaikki aiemmat oppitunnit tehneet.
@@ -72,10 +74,10 @@ Agentti-objekti sijaitsee *sovelluksessasi*. Koodisi kutsuu mallin tarjoajaa suo
 
 ### 2. Isännöidyt agentit (Foundry Agent Service)
 
-Agentti on *rekisteröity resurssiksi* Microsoft Foundryssä. Foundry isännöi päättelysilmukkaa, tallentaa keskustelulankoja, valvoo sisällön turvallisuutta ja RBAC:ta, ja tekee agentin näkyväksi Foundryn portaalissa. Sovelluksesi muuttuu kevyeksi klientiksi, joka luo lankoja ja lukee vastauksia.
+Pakkaa oma agenttikoodisi ja kehysrakenteesi konttiin. Koodisi hallitsee päättelysilmukkaa ja orkestrointia; Foundry suorittaa kontin ja tarjoaa päätepisteen, tunnistautumisen, skaalauksen ja havaittavuuden. Tämä eroaa kehotteeseen perustuvasta agentista, jossa Foundry myös hallitsee orkestroinnin.
 
-- **Käytä sitä, kun** haluat kestävämmän ratkaisun, sisäänrakennetun havaittavuuden, hallinnan ja vähemmän operatiivista pinta-alaa.
-- **Kompromissi**: vähemmän matalan tason kontrollia vastineeksi hallitusta suoritusaikaympäristöstä.
+- **Käytä sitä, kun** tarvitset oman kehyksen, tilan, välikerrokset tai monen agentin orkestroinnin Foundryn hallinnoidulla isännöinnillä.
+- **Kompromissi**: pidät kuitenkin yllä agenttilogiikkaasi ja riippuvuuksiasi, vaikka Foundry hallinnoi isännöintiä.
 
 ### 3. Agenttien työnkulut
 
@@ -91,7 +93,7 @@ flowchart TB
     end
     subgraph P2[Hosted Agent]
         A2[Thin Client] --> F2[Foundry Agent Service]
-        F2 --> M2[Model + Tools + Thread Store]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
     subgraph P3[Agent Workflow]
         A3[Orchestrator] --> S1[Triage Agent]
@@ -300,7 +302,7 @@ Malli on vähemmistönä järjestelmässä — usein mainitaan noin 20 %. Muuta 
 <details>
 <summary>Vastaus</summary>
 
-Kun haluat hallitun suoritusaikaympäristön, jossa on sisäänrakennettu kestävyys (säikeet säilyvät ja voivat jatkua), näkyvyys, sisällön turvallisuus ja RBAC, ja olet valmis luopumaan jonkin verran matalan tason kontrollista järkisyklin suhteen saadaksesi vähemmän operatiivista pinta-alaa. Asiakasisännöity on parempi, kun tarvitset täyden kontrollin syklin yli tai upotat agentin olemassa olevaan backend-järjestelmään.
+Valitse isännöity agentti, kun haluat säilyttää oman kehyksen ja päättelysilmukan, kun Foundry hallinnoi kontin isännöintiä, päätepistettä, skaalausta, tunnistautumista ja havaittavuutta. Pidät silti hallinnassasi koodisi ja riippuvuutesi. Valitse asiakas-isännöity, kun tuo koodi täytyy pysyä omassa sovellusprosessissasi; valitse kehotteeseen perustuva agentti, kun haluat, että Foundry hallitsee myös orkestroinnin.
 </details>
 
 **3. Miksi skaalautuvan agentin tulee olla tilaton omassa prosessin muistissaan?**
