@@ -2,17 +2,17 @@
 
 ## 📋 Tujuan Pembelajaran
 
-Buku catatan ini mendemonstrasikan pola perencanaan dan desain tingkat perusahaan untuk membangun agen cerdas menggunakan Microsoft Agent Framework dalam .NET dengan Azure OpenAI (Responses API). Anda akan belajar membuat agen yang dapat memecah masalah kompleks, merencanakan solusi multi-langkah, dan menjalankan alur kerja canggih dengan fitur perusahaan .NET.
+Notebook ini menunjukkan pola perencanaan dan desain tingkat perusahaan untuk membangun agen cerdas menggunakan Microsoft Agent Framework di .NET dengan Azure OpenAI (Responses API). Anda akan belajar membuat agen yang dapat menguraikan masalah kompleks, merencanakan solusi multi-langkah, dan mengeksekusi alur kerja canggih dengan fitur enterprise .NET.
 
 ## ⚙️ Prasyarat & Pengaturan
 
 **Lingkungan Pengembangan:**
-- .NET 9.0 SDK atau lebih tinggi
+- .NET 9.0 SDK atau versi lebih tinggi
 - Visual Studio 2022 atau VS Code dengan ekstensi C#
-- Langganan Azure dengan sumber daya Azure OpenAI dan penempatan model
+- Langganan Azure dengan resource Azure OpenAI dan deployment model
 - Azure CLI — masuk dengan `az login`
 
-**Dependensi yang Diperlukan:**
+**Dependensi yang Dibutuhkan:**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -22,7 +22,7 @@ Buku catatan ini mendemonstrasikan pola perencanaan dan desain tingkat perusahaa
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**Konfigurasi Lingkungan (file .env):**
+**Konfigurasi Lingkungan (.env file):**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## Menjalankan Kode
 
-Pelajaran ini mencakup implementasi .NET Single File App. Untuk menjalankannya:
+Pelajaran ini menyertakan implementasi Aplikasi File Tunggal .NET. Untuk menjalankannya:
 
 ```bash
-# Buat file dapat dijalankan (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Jalankan aplikasi
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -48,19 +48,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementasi Kode
 
-Implementasi lengkap tersedia di `07-dotnet-agent-framework.cs`, yang mendemonstrasikan:
+Implementasi lengkap tersedia di `07-dotnet-agent-framework.cs`, yang menunjukkan:
 
 - Memuat konfigurasi lingkungan dengan DotNetEnv
-- Mengonfigurasi klien Azure OpenAI dan membuat agen AI menggunakan `GetChatClient().AsAIAgent()`
+- Mengonfigurasi client Azure OpenAI dan membuat agen AI menggunakan `GetChatClient().AsAIAgent()`
 - Mendefinisikan model data terstruktur (Plan dan TravelPlan) dengan serialisasi JSON
-- Membuat agen AI dengan keluaran terstruktur menggunakan skema JSON
-- Menjalankan permintaan perencanaan dengan respons tipe-aman
+- Membuat agen AI dengan output terstruktur menggunakan skema JSON
+- Menjalankan permintaan perencanaan dengan respons type-safe
 
 ## Konsep Kunci
 
-### Perencanaan Terstruktur dengan Model Tipe-Aman
+### Perencanaan Terstruktur dengan Model Type-Safe
 
-Agen menggunakan kelas C# untuk mendefinisikan struktur keluaran perencanaan:
+Agen menggunakan kelas C# untuk mendefinisikan struktur output perencanaan:
 
 ```csharp
 public class Plan
@@ -82,7 +82,7 @@ public class TravelPlan
 }
 ```
 
-### Skema JSON untuk Keluaran Terstruktur
+### Skema JSON untuk Output Terstruktur
 
 Agen dikonfigurasi untuk mengembalikan respons yang sesuai dengan skema TravelPlan:
 
@@ -90,9 +90,9 @@ Agen dikonfigurasi untuk mengembalikan respons yang sesuai dengan skema TravelPl
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Instruksi Agen Perencanaan
+### Instruksi Agen Perencana
 
-Agen bertindak sebagai koordinator, mendelegasikan tugas ke sub-agen khusus:
+Perencana menerima instruksi routing melalui `ChatOptions.Instructions` dan menggunakannya untuk menetapkan subtugas ke agen-agen yang tercantum di bawah.
 
-- FlightBooking: Untuk memesan penerbangan dan memberikan informasi penerbangan
-- HotelBooking: Untuk memesan hotel dan memberikan informasi hotel
-- CarRental: Untuk memesan mobil dan memberikan informasi penyewaan mobil
-- ActivitiesBooking: Untuk memesan aktivitas dan memberikan informasi aktivitas
-- DestinationInfo: Untuk memberikan informasi tentang destinasi
+- FlightBooking: Untuk pemesanan penerbangan dan menyediakan informasi penerbangan
+- HotelBooking: Untuk pemesanan hotel dan menyediakan informasi hotel
+- CarRental: Untuk pemesanan mobil dan menyediakan informasi penyewaan mobil
+- ActivitiesBooking: Untuk pemesanan aktivitas dan menyediakan informasi aktivitas
+- DestinationInfo: Untuk menyediakan informasi tentang tujuan wisata
 - DefaultAgent: Untuk menangani permintaan umum
 
-## Keluaran yang Diharapkan
+## Output yang Diharapkan
 
-Saat Anda menjalankan agen dengan permintaan perencanaan perjalanan, ia akan menganalisis permintaan dan menghasilkan rencana terstruktur dengan penugasan tugas yang sesuai ke agen khusus, diformat sebagai JSON yang sesuai dengan skema TravelPlan.
+Saat Anda menjalankan agen dengan permintaan perencanaan perjalanan, agen akan menganalisis permintaan tersebut dan menghasilkan rencana terstruktur dengan penugasan tugas yang sesuai ke agen khusus, diformat sebagai JSON yang sesuai dengan skema TravelPlan.
 
 ---
 

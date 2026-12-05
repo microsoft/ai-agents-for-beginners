@@ -2,17 +2,17 @@
 
 ## 📋 Mga Layunin sa Pagkatuto
 
-Ipinapakita ng notebook na ito ang mga enterprise-grade na pattern sa pagpaplano at disenyo para sa paggawa ng mga intelligent agents gamit ang Microsoft Agent Framework sa .NET kasama ang Azure OpenAI (Responses API). Matututuhan mong gumawa ng mga agent na kayang hatiin ang mga komplikadong problema, magplano ng multi-step na mga solusyon, at magpatupad ng sopistikadong mga workflows gamit ang mga enterprise na tampok ng .NET.
+Ipinapakita ng notebook na ito ang mga enterprise-grade na pattern sa pagpaplano at disenyo para sa paggawa ng matatalinong mga ahente gamit ang Microsoft Agent Framework sa .NET kasama ang Azure OpenAI (Responses API). Matututuhan mong gumawa ng mga ahente na kayang hatiin ang komplikadong mga problema, magplano ng mga multi-step na solusyon, at magsagawa ng masalimuot na mga workflow gamit ang mga enterprise na tampok ng .NET.
 
-## ⚙️ Mga Kinakailangan at Pagsisimula
+## ⚙️ Mga Kinakailangan at Setup
 
-**Development Environment:**
+**Kapaligid sa Pag-develop:**
 - .NET 9.0 SDK o mas mataas pa
 - Visual Studio 2022 o VS Code na may C# extension
-- Isang Azure subscription na may Azure OpenAI resource at deployment ng modelo
+- Isang Azure subscription na may Azure OpenAI resource at model deployment
 - Ang Azure CLI — mag-sign in gamit ang `az login`
 
-**Mga Kinakailangang Dependency:**
+**Mga Kailangan na Dependencies:**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -22,25 +22,25 @@ Ipinapakita ng notebook na ito ang mga enterprise-grade na pattern sa pagpaplano
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**Kumpigurasyon ng Kapaligiran (.env file):**
+**Konfigurasyon ng Kapaligiran (file na .env):**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 ```
 
-## Pagpatakbo ng Code
+## Pagpapatakbo ng Code
 
-Kasama sa araling ito ang implementasyon ng .NET Single File App. Para patakbuhin ito:
+Kasama sa leksyong ito ang isang .NET Single File App na implementasyon. Para patakbuhin ito:
 
 ```bash
-# Gawing executable ang file (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Patakbuhin ang aplikasyon
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
-O gamitin ang dotnet run command:
+O gamitin ang dotnet run na utos:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -48,19 +48,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementasyon ng Code
 
-Ang kompletong implementasyon ay makikita sa `07-dotnet-agent-framework.cs`, na nagpapakita ng:
+Ang buong implementasyon ay makikita sa `07-dotnet-agent-framework.cs`, na nagpapakita ng:
 
-- Pag-load ng configuration ng kapaligiran gamit ang DotNetEnv
+- Paglo-load ng konfigurasyon ng kapaligiran gamit ang DotNetEnv
 - Pag-configure ng Azure OpenAI client at paggawa ng AI agent gamit ang `GetChatClient().AsAIAgent()`
-- Pagdeklara ng mga structured data model (Plan at TravelPlan) gamit ang JSON serialization
-- Paglikha ng AI agent na may structured output gamit ang JSON schema
-- Pagpapatupad ng mga plano ng request na may type-safe na mga sagot
+- Pagde-define ng mga istrukturadong data models (Plan at TravelPlan) gamit ang JSON serialization
+- Paglikha ng AI agent na may istrukturadong output gamit ang JSON schema
+- Pagsasagawa ng mga kahilingan sa pagpaplano na may type-safe na mga tugon
 
 ## Mga Pangunahing Konsepto
 
-### Structured na Pagpaplano gamit ang Type-Safe na Mga Models
+### Istrukturadong Pagpaplano gamit ang Type-Safe na mga Modelo
 
-Ginagamit ng agent ang mga klase sa C# upang tukuyin ang istruktura ng output ng pagpaplano:
+Ginagamit ng ahente ang mga klase ng C# para tukuyin ang istruktura ng mga output ng pagpaplano:
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema para sa Structured Outputs
+### JSON Schema para sa Istrukturadong mga Output
 
-Ang agent ay naka-configure upang magbalik ng mga tugon na tugma sa TravelPlan schema:
+Nakakonfigura ang ahente para magbalik ng mga tugon na tumutugma sa TravelPlan schema:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Mga Tagubilin para sa Planning Agent
+### Mga Instruksyon para sa Planning Agent
 
-Gumaganap ang agent bilang coordinator, na nagdedelegate ng mga gawain sa mga specialized sub-agent:
+Tinatanggap ng planner ang mga ruta nitong instruksyon sa pamamagitan ng `ChatOptions.Instructions` at ginagamit ito para magtalaga ng mga subtasks sa mga nakalistang ahente sa ibaba.
 
-- FlightBooking: Para sa pag-book ng mga flight at pagbibigay ng impormasyon tungkol sa mga flight
-- HotelBooking: Para sa pag-book ng mga hotel at pagbibigay ng impormasyon tungkol sa mga hotel
-- CarRental: Para sa pag-book ng mga kotse at pagbibigay ng impormasyon tungkol sa car rental
-- ActivitiesBooking: Para sa pag-book ng mga aktibidad at pagbibigay ng impormasyon tungkol sa mga aktibidad
+- FlightBooking: Para sa pag-book ng mga flight at pagbibigay ng impormasyon tungkol sa flight
+- HotelBooking: Para sa pag-book ng mga hotel at pagbibigay ng impormasyon tungkol sa hotel
+- CarRental: Para sa pag-book ng mga sasakyan at pagbibigay ng impormasyon tungkol sa pag-upa ng sasakyan
+- ActivitiesBooking: Para sa pag-book ng mga aktibidad at pagbibigay ng impormasyon tungkol sa aktibidad
 - DestinationInfo: Para sa pagbibigay ng impormasyon tungkol sa mga destinasyon
-- DefaultAgent: Para sa paghawak ng mga pangkalahatang request
+- DefaultAgent: Para sa paghawak ng pangkalahatang mga kahilingan
 
 ## Inaasahang Output
 
-Kapag pinatakbo mo ang agent gamit ang request sa pagpaplano ng paglalakbay, susuriin nito ang kahilingan at gagawa ng isang structured na plano na may angkop na pagtatalaga ng mga gawain sa mga specialized agents, at naka-format bilang JSON na sumusunod sa TravelPlan schema.
+Kapag pinatakbo mo ang ahente gamit ang isang kahilingan sa pagpaplano ng paglalakbay, ito ay susuriin ang kahilingan at gagawa ng istrukturadong plano na may angkop na pagtatalaga ng mga gawain sa mga espesyalisadong ahente, na nakasaayos bilang JSON na sumusunod sa TravelPlan schema.
 
 ---
 

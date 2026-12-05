@@ -1,15 +1,15 @@
 # 🎯 Plánování a návrhové vzory s Azure OpenAI (Responses API) (.NET)
 
-## 📋 Cíle učení
+## 📋 Výukové cíle
 
-Tento notebook ukazuje podnikové plánovací a návrhové vzory pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s Azure OpenAI (Responses API). Naučíte se vytvářet agenty, kteří dokážou rozložit složité problémy, plánovat více kroková řešení a provádět sofistikované pracovní postupy s podnikových funkcemi .NET.
+Tento notebook ukazuje podnikové postupy plánování a návrhové vzory pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s Azure OpenAI (Responses API). Naučíte se vytvářet agenty, kteří umí rozložit složité problémy, plánovat vícekroková řešení a vykonávat sofistikované pracovní postupy s podnikových funkcí .NET.
 
 ## ⚙️ Požadavky a nastavení
 
 **Vývojové prostředí:**
 - .NET 9.0 SDK nebo vyšší
 - Visual Studio 2022 nebo VS Code s rozšířením C#
-- Předplatné Azure s Azure OpenAI zdrojem a nasazením modelu
+- Předplatné Azure s prostředkem Azure OpenAI a nasazeným modelem
 - Azure CLI — přihlaste se pomocí `az login`
 
 **Požadované závislosti:**
@@ -22,7 +22,7 @@ Tento notebook ukazuje podnikové plánovací a návrhové vzory pro vytvářen�
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**Konfigurace prostředí (soubor .env):**
+**Konfigurace prostředí (.env soubor):**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## Spuštění kódu
 
-Tato lekce obsahuje implementaci .NET Single File App. Pro její spuštění:
+Tato lekce obsahuje implementaci .NET Single File aplikace. Pro její spuštění:
 
 ```bash
-# Udělejte soubor spustitelným (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Spusťte aplikaci
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -48,19 +48,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementace kódu
 
-Kompletní implementace je dostupná v `07-dotnet-agent-framework.cs`, která demonstruje:
+Kompletní implementace je k dispozici v `07-dotnet-agent-framework.cs`, která demonstruje:
 
 - Načítání konfigurace prostředí pomocí DotNetEnv
 - Konfiguraci Azure OpenAI klienta a vytvoření AI agenta pomocí `GetChatClient().AsAIAgent()`
-- Definování strukturovaných datových modelů (Plan a TravelPlan) s JSON serializací
+- Definování strukturovaných datových modelů (Plan a TravelPlan) se serializací do JSON
 - Vytvoření AI agenta se strukturovaným výstupem pomocí JSON schématu
-- Vykonávání plánovacích požadavků s typově bezpečnými odpověďmi
+- Provádění požadavků na plánování s typově bezpečnými odpověďmi
 
 ## Klíčové koncepty
 
 ### Strukturované plánování s typově bezpečnými modely
 
-Agent používá C# třídy k definování struktury výsledků plánování:
+Agent používá C# třídy k definování struktury výstupů plánování:
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### JSON Schéma pro strukturované výstupy
+### JSON schéma pro strukturované výstupy
 
-Agent je nakonfigurován tak, aby vracel odpovědi odpovídající schématu TravelPlan:
+Agent je nastaven tak, aby vracel odpovědi odpovídající schématu TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Instrukce plánovacího agenta
+### Instrukce pro plánovacího agenta
 
-Agent vystupuje jako koordinátor, delegující úkoly specializovaným pod-agentům:
+Plánovač dostává své pokyny k řízení přes `ChatOptions.Instructions` a používá je k přiřazování podúkolů níže uvedeným agentům.
 
 - FlightBooking: Pro rezervaci letů a poskytování informací o letech
-- HotelBooking: Pro rezervaci hotelů a poskytování informací o hotelích
-- CarRental: Pro rezervaci aut a poskytování informací o půjčení aut
+- HotelBooking: Pro rezervaci hotelů a poskytování informací o hotelech
+- CarRental: Pro rezervaci aut a poskytování informací o půjčovnách aut
 - ActivitiesBooking: Pro rezervaci aktivit a poskytování informací o aktivitách
 - DestinationInfo: Pro poskytování informací o destinacích
 - DefaultAgent: Pro zpracování obecných požadavků
 
 ## Očekávaný výstup
 
-Když spustíte agenta s požadavkem na plánování cesty, analyzuje požadavek a vygeneruje strukturovaný plán s odpovídajícím přidělením úkolů specializovaným agentům, formátovaný jako JSON splňující schéma TravelPlan.
+Po spuštění agenta s požadavkem na cestovní plánování analyzuje požadavek a vygeneruje strukturovaný plán s vhodným přiřazením úkolů specializovaným agentům, formátovaný jako JSON odpovídající schématu TravelPlan.
 
 ---
 

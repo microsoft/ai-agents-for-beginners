@@ -90,9 +90,9 @@ The agent is configured to return responses matching the TravelPlan schema:
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -103,7 +103,7 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Planning Agent Instructions
 
-The agent acts as a coordinator, delegating tasks to specialized sub-agents:
+The planner receives its routing instructions through `ChatOptions.Instructions` and uses them to assign subtasks to the agents listed below.
 
 - FlightBooking: For booking flights and providing flight information
 - HotelBooking: For booking hotels and providing hotel information

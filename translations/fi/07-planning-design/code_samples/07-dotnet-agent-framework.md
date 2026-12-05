@@ -1,16 +1,16 @@
-# 🎯 Suunnittelu ja suunnittelumallit Azure OpenAI:n kanssa (Vastaus-API) (.NET)
+# 🎯 Suunnittelumallit ja suunnittelu Azure OpenAI:n (Responses API) kanssa (.NET)
 
 ## 📋 Oppimistavoitteet
 
-Tämä muistikirja esittelee yritystason suunnittelu- ja suunnittelumalleja älykkäiden agenttien rakentamiseen Microsoft Agent Frameworkin avulla .NET:llä ja Azure OpenAI:lla (Vastaus-API). Opit luomaan agenteja, jotka osaavat hajottaa monimutkaisia ongelmia, suunnitella monivaiheisia ratkaisuja ja suorittaa kehittyneitä työnkulkuja .NET:n yritysominaisuuksilla.
+Tämä muistikirja esittelee yritystason suunnittelu- ja arkkitehtuurimallit älykkäiden agenttien rakentamiseen Microsoft Agent Frameworkilla .NET:ssä ja Azure OpenAI:lla (Responses API). Opit luomaan agentteja, jotka pystyvät hajottamaan monimutkaisia ongelmia, suunnittelemaan monivaiheisia ratkaisuja ja suorittamaan kehittyneitä työnkulkuja .NET:n yritysominaisuuksilla.
 
-## ⚙️ Edellytykset ja asennus
+## ⚙️ Vaatimukset ja käyttöönotto
 
 **Kehitysympäristö:**
 - .NET 9.0 SDK tai uudempi
 - Visual Studio 2022 tai VS Code C#-laajennuksella
 - Azure-tilaus, jossa on Azure OpenAI -resurssi ja mallin käyttöönotto
-- Azure CLI — kirjaudu sisään komennolla `az login`
+- Azure CLI — kirjaudu sisään `az login` avulla
 
 **Vaaditut riippuvuudet:**
 ```xml
@@ -28,15 +28,15 @@ AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 ```
 
-## Koodin suorittaminen
+## Koodin suoritus
 
-Tämä oppitunti sisältää .NET Single File App -toteutuksen. Suorita se näin:
+Tässä oppitunnissa on .NET Single File App -toteutus. Suorita se näin:
 
 ```bash
-# Tee tiedostosta suoritettava (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Suorita sovellus
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -48,19 +48,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Koodin toteutus
 
-Täydellinen toteutus on saatavilla tiedostossa `07-dotnet-agent-framework.cs`, jossa näytetään:
+Täydellinen toteutus löytyy tiedostosta `07-dotnet-agent-framework.cs`, jossa demonstroidaan:
 
-- Ympäristöasetusten lataaminen DotNetEnv:llä
-- Azure OpenAI -asiakkaan konfigurointi ja AI-agentin luominen `GetChatClient().AsAIAgent()` avulla
-- Rakenteellisten tietomallien (Plan ja TravelPlan) määrittely JSON-serialisoinnilla
-- AI-agentin luominen rakenteellisella tuotoksella JSON-skeemalla
+- Ympäristöasetusten lataaminen DotNetEnvillä
+- Azure OpenAI -asiakasohjelman konfigurointi ja tekoälyagentin luominen käyttäen `GetChatClient().AsAIAgent()`
+- Rakenteellisten tietomallien määrittely (Plan ja TravelPlan) JSON-serialisoinnilla
+- Rakenteellisen ulostulon tekoälyagentin luominen JSON-skeeman avulla
 - Suunnittelupyyntöjen suorittaminen tyyppiturvallisilla vastauksilla
 
 ## Keskeiset käsitteet
 
 ### Rakenteellinen suunnittelu tyyppiturvallisilla malleilla
 
-Agentti käyttää C#-luokkia määrittämään suunnittelutuotosten rakenteen:
+Agentti käyttää C#-luokkia määrittelemään suunnittelun ulostulon rakenteen:
 
 ```csharp
 public class Plan
@@ -82,7 +82,7 @@ public class TravelPlan
 }
 ```
 
-### JSON-skeema rakenteellisille tuotoksille
+### JSON-skeema rakenteellisille ulostuloille
 
 Agentti on konfiguroitu palauttamaan vastauksia, jotka vastaavat TravelPlan-skeemaa:
 
@@ -90,9 +90,9 @@ Agentti on konfiguroitu palauttamaan vastauksia, jotka vastaavat TravelPlan-skee
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -103,18 +103,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Suunnitteluagentin ohjeet
 
-Agentti toimii koordinaattorina ja delegoi tehtäviä erikoistuneille aliagenteille:
+Suunnittelija saa reititysohjeensa `ChatOptions.Instructions` kautta ja käyttää niitä määrittäessään alitehtäviä alla listatuille agenteille.
 
-- FlightBooking: Lennon varaamiseen ja lentotietojen tarjoamiseen
+- FlightBooking: Lentojen varaamiseen ja lentotietojen tarjoamiseen
 - HotelBooking: Hotellien varaamiseen ja hotellitietojen tarjoamiseen
-- CarRental: Auton vuokraamiseen ja autovuokratietojen tarjoamiseen
+- CarRental: Autonvuokraukseen ja autonvuokraustietojen tarjoamiseen
 - ActivitiesBooking: Aktiviteettien varaamiseen ja aktiviteettitietojen tarjoamiseen
-- DestinationInfo: Matkakohteiden tietojen tarjoamiseen
+- DestinationInfo: Kohdetietojen tarjoamiseen
 - DefaultAgent: Yleisten pyyntöjen käsittelyyn
 
 ## Odotettu tulos
 
-Kun suoritat agentin matkasuunnittelupyynnöllä, se analysoi pyynnön ja luo rakenteellisen suunnitelman sopivilla tehtäväjaoilla erikoistuneille agenteille, muotoiltuna JSONiksi, joka noudattaa TravelPlan-skeemaa.
+Kun suoritat agentin matkasuunnitelmapyyntöjen kanssa, se analysoi pyynnön ja luo rakenteellisen suunnitelman asianmukaisine tehtävänjakoineen erikoistuneille agenteille, JSON-muodossa ja TravelPlan-skeeman mukaisesti.
 
 ---
 

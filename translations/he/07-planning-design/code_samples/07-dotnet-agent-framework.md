@@ -1,18 +1,18 @@
-# 🎯 תכנון ודפוסי עיצוב עם Azure OpenAI (Responses API) (.NET)
+# 🎯 דפוסי תכנון ועיצוב עם Azure OpenAI (Responses API) (.NET)
 
-## 📋 מטרות הלמידה
+## 📋 יעדי הלמידה
 
-המחברת הזו מדגימה דפוסי תכנון ועיצוב ברמת ארגונית לבניית סוכנים אינטליגנטיים באמצעות Microsoft Agent Framework ב-.NET עם Azure OpenAI (Responses API). תלמד כיצד ליצור סוכנים היכולים לפרק בעיות מורכבות, לתכנן פתרונות מרובי שלבים, ולבצע זרימות עבודה מתוחכמות עם תכונות ארגוניות של .NET.
+מחברת זו מציגה דפוסי תכנון ועיצוב ברמת ארגונית לבניית סוכנים אינטליגנטים באמצעות Microsoft Agent Framework ב-.NET עם Azure OpenAI (Responses API). תלמד כיצד ליצור סוכנים שיכולים לפרק בעיות מורכבות, לתכנן פתרונות רב-שלביים, ולבצע זרימות עבודה מתוחכמות עם תכונות ארגוניות של .NET.
 
-## ⚙️ דרישות מוקדמות והתקנה
+## ⚙️ דרישות קדם והגדרות
 
 **סביבת פיתוח:**
-- .NET 9.0 SDK או גבוה יותר
+- .NET 9.0 SDK או גרסה גבוהה יותר
 - Visual Studio 2022 או VS Code עם תוסף C#
-- מנוי Azure עם משאב Azure OpenAI והטמעת מודל
+- מנוי Azure עם משאב Azure OpenAI ופריסת מודל
 - Azure CLI — התחבר עם `az login`
 
-**תלויות נדרשות:**
+**תלויות נחוצות:**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -22,7 +22,7 @@
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**קונפיגורציית סביבה (קובץ .env):**
+**הגדרת סביבה (קובץ .env):**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## הרצת הקוד
 
-שיעור זה כולל מימוש אפליקציית קובץ יחיד ב-.NET. כדי להריץ אותה:
+השיעור כולל יישום אפליקציית קובץ יחיד ב-.NET. להפעלה:
 
 ```bash
-# הפוך את הקובץ לניתן להרצה (לינוקס/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# הפעל את היישום
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -46,21 +46,21 @@ chmod +x 07-dotnet-agent-framework.cs
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## מימוש הקוד
+## יישום קוד
 
-המימוש המלא זמין בקובץ `07-dotnet-agent-framework.cs`, ומדגים:
+היישום המלא זמין ב-`07-dotnet-agent-framework.cs`, המציג:
 
-- טעינת הגדרות סביבה עם DotNetEnv
-- הגדרת לקוח Azure OpenAI ויצירת סוכן בינה מלאכותית באמצעות `GetChatClient().AsAIAgent()`
-- הגדרת מודלים מובנים (Plan ו-TravelPlan) עם סיריאליזציה ב-JSON
-- יצירת סוכן בינה מלאכותית עם פלט מובנה באמצעות סכמת JSON
-- ביצוע בקשות תכנון עם תגובות בטוחות מבחינה טיפוסית
+- טעינת הגדרת סביבה עם DotNetEnv
+- הגדרת לקוח Azure OpenAI ויצירת סוכן AI באמצעות `GetChatClient().AsAIAgent()`
+- הגדרת מודלים מובנים (Plan ו-TravelPlan) עם סריאליזציה ב-JJSON
+- יצירת סוכן AI עם פלט מובנה בעזרת סכמת JSON
+- ביצוע בקשות תכנון עם תגובות בטוחות-סוג
 
-## מושגים מרכזיים
+## מושגי מפתח
 
-### תכנון מובנה עם מודלים בטוחים טיפוסית
+### תכנון מובנה עם מודלים בטוחים-סוג
 
-הסוכן משתמש במחלקות C# להגדרת מבנה הפלט של התכנון:
+הסוכן משתמש במחלקות C# כדי להגדיר את מבנה פלטי התכנון:
 
 ```csharp
 public class Plan
@@ -82,7 +82,7 @@ public class TravelPlan
 }
 ```
 
-### סכמת JSON לפלטים מובנים
+### סכמת JSON עבור פלטים מובנים
 
 הסוכן מוגדר להחזיר תגובות התואמות לסכמת TravelPlan:
 
@@ -90,9 +90,9 @@ public class TravelPlan
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### הוראות סוכן התכנון
+### הנחיות עבור סוכן תכנון
 
-הסוכן פועל כרכז, שמאציל משימות לסוכנים מיוחדים:
+המתכנן מקבל את הנחיות הנתיב דרך `ChatOptions.Instructions` ומשתמש בהן להקצאת משימות משנה לסוכנים המפורטים מעלה.
 
-- FlightBooking: להזמנת טיסות ומתן מידע על טיסות
-- HotelBooking: להזמנת מלונות ומתן מידע על מלונות
-- CarRental: להזמנת רכב ומתן מידע על השכרת רכב
-- ActivitiesBooking: להזמנת פעילויות ומתן מידע על פעילויות
-- DestinationInfo: למתן מידע על יעדים
-- DefaultAgent: לטיפול בבקשות כלליות
+- FlightBooking: עבור הזמנת טיסות ומתן מידע על טיסות
+- HotelBooking: עבור הזמנת מלונות ומתן מידע על מלונות
+- CarRental: עבור השכרת רכבים ומתן מידע על השכרת רכבים
+- ActivitiesBooking: עבור הזמנת פעילויות ומתן מידע על פעילויות
+- DestinationInfo: עבור מתן מידע על יעדים
+- DefaultAgent: עבור טיפול בבקשות כלליות
 
 ## פלט צפוי
 
-כשאתה מפעיל את הסוכן עם בקשת תכנון טיול, הוא ינתח את הבקשה ויצור תוכנית מובנית עם הקצאת משימות מתאימה לסוכנים מיוחדים, המעוצבת כ-JSON התואם לסכמת TravelPlan.
+כשאתה מפעיל את הסוכן עם בקשת תכנון טיול, הוא ינתח את הבקשה וייצר תכנית מובנית עם הקצאות משימות מתאימות לסוכנים המתמחים, בפורמט JSON התואם לסכמת TravelPlan.
 
 ---
 

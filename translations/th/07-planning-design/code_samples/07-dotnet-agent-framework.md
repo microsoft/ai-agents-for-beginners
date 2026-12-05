@@ -1,18 +1,18 @@
-# 🎯 การวางแผน & แบบแผนการออกแบบด้วย Azure OpenAI (Responses API) (.NET)
+# 🎯 การวางแผน & รูปแบบการออกแบบกับ Azure OpenAI (Responses API) (.NET)
 
 ## 📋 วัตถุประสงค์การเรียนรู้
 
-โน้ตบุ๊กนี้แสดงแบบแผนการวางแผนและการออกแบบระดับองค์กรสำหรับการสร้างเอเจนต์อัจฉริยะโดยใช้ Microsoft Agent Framework ใน .NET กับ Azure OpenAI (Responses API) คุณจะได้เรียนรู้วิธีสร้างเอเจนต์ที่สามารถแยกย่อยปัญหาซับซ้อน วางแผนโซลูชันหลายขั้นตอน และดำเนินเวิร์กโฟลว์ที่ซับซ้อนได้ด้วยคุณสมบัติระดับองค์กรของ .NET
+โน้ตบุ๊คนี้แสดงตัวอย่างรูปแบบการวางแผนและออกแบบระดับองค์กรสำหรับการสร้างเอเยนต์อัจฉริยะโดยใช้ Microsoft Agent Framework ใน .NET กับ Azure OpenAI (Responses API) คุณจะได้เรียนรู้วิธีสร้างเอเยนต์ที่สามารถแยกปัญหาที่ซับซ้อน วางแผนวิธีแก้ไขแบบหลายขั้นตอน และดำเนินการเวิร์กโฟลว์ชั้นสูงด้วยคุณสมบัติระดับองค์กรของ .NET
 
 ## ⚙️ ข้อกำหนดเบื้องต้น & การตั้งค่า
 
 **สภาพแวดล้อมการพัฒนา:**
-- .NET 9.0 SDK หรือสูงกว่า
+- .NET 9.0 SDK หรือเวอร์ชันที่สูงกว่า
 - Visual Studio 2022 หรือ VS Code พร้อมส่วนขยาย C#
-- การสมัครใช้งาน Azure พร้อมทรัพยากร Azure OpenAI และการปรับใช้โมเดล
-- Azure CLI — ลงชื่อเข้าใช้ด้วยคำสั่ง `az login`
+- บัญชี Azure ที่มีทรัพยากร Azure OpenAI และการปรับใช้โมเดล
+- Azure CLI — ลงชื่อเข้าใช้ด้วย `az login`
 
-**การติดตั้งไลบรารีที่จำเป็น:**
+**ไลบรารีที่ต้องติดตั้ง:**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -22,7 +22,7 @@
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**การกำหนดค่าสภาพแวดล้อม (.env file):**
+**การกำหนดค่าสภาพแวดล้อม (.env ไฟล์):**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## การรันโค้ด
 
-บทเรียนนี้รวมการใช้งานแอป .NET แบบ Single File การใช้งานโค้ดเรียกใช้ได้ดังนี้:
+บทเรียนนี้รวมตัวอย่างการใช้งาน .NET Single File App วิธีรัน:
 
 ```bash
-# ทำให้ไฟล์นี้เป็นไฟล์ที่สามารถรันได้ (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# รันแอปพลิเคชัน
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -46,21 +46,21 @@ chmod +x 07-dotnet-agent-framework.cs
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## การใช้งานโค้ด
+## การเขียนโค้ด
 
-การใช้งานครบถ้วนอยู่ในไฟล์ `07-dotnet-agent-framework.cs` ซึ่งสาธิต:
+รหัสโค้ดที่สมบูรณ์สามารถดูได้ที่ `07-dotnet-agent-framework.cs` ซึ่งแสดงตัวอย่าง:
 
 - การโหลดการกำหนดค่าสภาพแวดล้อมด้วย DotNetEnv
-- การตั้งค่าไคลเอนต์ Azure OpenAI และสร้างเอเจนต์ AI ด้วย `GetChatClient().AsAIAgent()`
-- การกำหนดโมเดลข้อมูลแบบมีโครงสร้าง (Plan และ TravelPlan) ด้วยการทำ JSON serialization
-- การสร้างเอเจนต์ AI ที่มีผลลัพธ์แบบมีโครงสร้างด้วย JSON schema
-- การดำเนินการร้องขอการวางแผนด้วยการตอบกลับที่ปลอดภัยตามประเภทข้อมูล
+- การกำหนดค่า Azure OpenAI client และการสร้างเอเยนต์ AI ด้วย `GetChatClient().AsAIAgent()`
+- การกำหนดแบบจำลองข้อมูล (Plan และ TravelPlan) ด้วยการแปลงข้อมูล JSON
+- การสร้างเอเยนต์ AI ที่มีผลลัพธ์แบบมีโครงสร้างโดยใช้ JSON schema
+- การดำเนินการคำขอวางแผนที่มีการตอบกลับแบบ type-safe
 
-## แนวคิดสำคัญ
+## แนวคิดหลัก
 
-### การวางแผนแบบมีโครงสร้างด้วยโมเดลที่ปลอดภัยตามประเภทข้อมูล
+### การวางแผนแบบมีโครงสร้างด้วยแบบจำลองแบบ type-safe
 
-เอเจนต์ใช้คลาส C# ในการกำหนดโครงสร้างของผลลัพธ์การวางแผน:
+เอเยนต์ใช้คลาส C# เพื่อกำหนดโครงสร้างของผลลัพธ์การวางแผน:
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema สำหรับผลลัพธ์ที่มีโครงสร้าง
+### JSON Schema สำหรับผลลัพธ์แบบมีโครงสร้าง
 
-เอเจนต์ถูกตั้งค่าให้ส่งกลับการตอบสนองที่ตรงกับสคีมา TravelPlan:
+เอเยนต์ถูกกำหนดค่าให้ส่งคืนคำตอบที่ตรงตาม schema TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### คำสั่งสำหรับเอเจนต์การวางแผน
+### คำแนะนำสำหรับเอเยนต์วางแผน
 
-เอเจนต์ทำหน้าที่เป็นผู้ประสานงาน โดยมอบหมายงานให้แก่เอเจนต์ย่อยเฉพาะทาง:
+ตัววางแผนได้รับคำแนะนำการทำงานผ่าน `ChatOptions.Instructions` และใช้คำแนะนำเหล่านั้นในการมอบหมายงานย่อยให้กับเอเยนต์ในรายการด้านล่าง
 
-- FlightBooking: สำหรับการจองเที่ยวบินและให้ข้อมูลเที่ยวบิน
-- HotelBooking: สำหรับการจองโรงแรมและให้ข้อมูลโรงแรม
-- CarRental: สำหรับการจองรถยนต์และให้ข้อมูลรถเช่า
-- ActivitiesBooking: สำหรับการจองกิจกรรมและให้ข้อมูลกิจกรรม
+- FlightBooking: สำหรับจองเที่ยวบินและให้ข้อมูลเที่ยวบิน
+- HotelBooking: สำหรับจองโรงแรมและให้ข้อมูลโรงแรม
+- CarRental: สำหรับจองรถและให้ข้อมูลการเช่ารถ
+- ActivitiesBooking: สำหรับจองกิจกรรมและให้ข้อมูลกิจกรรม
 - DestinationInfo: สำหรับให้ข้อมูลเกี่ยวกับจุดหมายปลายทาง
 - DefaultAgent: สำหรับจัดการคำขอทั่วไป
 
 ## ผลลัพธ์ที่คาดหวัง
 
-เมื่อคุณรันเอเจนต์ด้วยคำขอวางแผนการเดินทาง เอเจนต์จะวิเคราะห์คำขอและสร้างแผนการที่มีโครงสร้างพร้อมทั้งมอบหมายงานที่เหมาะสมให้กับเอเจนต์เฉพาะทาง โดยจัดรูปแบบเป็น JSON ตามสคีมา TravelPlan
+เมื่อคุณรันเอเยนต์พร้อมคำขอวางแผนการเดินทาง มันจะวิเคราะห์คำขอและสร้างแผนแบบมีโครงสร้างพร้อมมอบหมายงานที่เหมาะสมให้กับเอเยนต์เฉพาะทาง ในรูปแบบ JSON ที่เป็นไปตาม schema TravelPlan
 
 ---
 
