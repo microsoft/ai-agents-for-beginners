@@ -510,8 +510,8 @@
     "language_code": "hu"
   },
   "14-microsoft-agent-framework/README.md": {
-    "original_hash": "612912c433803772619b52d7ec52577e",
-    "translation_date": "2026-09-10T02:45:10+00:00",
+    "original_hash": "01b6e489d643a704790d31767487af53",
+    "translation_date": "2026-12-05T08:46:24.883656+00:00",
     "source_file": "14-microsoft-agent-framework/README.md",
     "language_code": "hu"
   },
@@ -658,19 +658,6 @@
     "translation_date": "2025-07-12T07:31:26+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "hu"
-  },
-  "__translation_failures__": {
-    "14-microsoft-agent-framework/README.md": {
-      "original_hash": "01b6e489d643a704790d31767487af53",
-      "source_file": "14-microsoft-agent-framework/README.md",
-      "language_code": "hu",
-      "failure_date": "2026-12-03T15:34:53+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    }
   },
   "tests/README.md": {
     "original_hash": "77b62539af9ac18820506113aee355f5",

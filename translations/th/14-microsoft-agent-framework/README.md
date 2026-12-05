@@ -50,6 +50,8 @@ Microsoft Agent Framework ยังเน้นการทำงานร่ว
 
 มาดูวิธีการที่คุณสมบัติเหล่านี้ถูกนำไปใช้กับแนวคิดหลักของ Microsoft Agent Framework
 
+เรียกใช้โค้ด Microsoft Agent Framework ของคุณในเครื่อง ติดตั้งลงใน Microsoft Foundry ในฐานะตัวแทนที่โฮสต์ หรือเชื่อมต่อกับตัวแทน Foundry prompt ด้วยตัวแทน prompt, Foundry จะจัดการ orchestration ของตัวแทนนั้น ในขณะที่ตัวแทนที่โฮสต์ โค้ดของคุณจะควบคุม orchestration ในขณะที่ Foundry จัดการโฮสติ้ง ทบทวน [ประเภทตัวแทน Microsoft ในภาพรวมในบทเรียนที่ 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) เพื่อแยกความแตกต่างระหว่างการเลือกเฟรมเวิร์กจากตัวเลือก runtime และโฮสติ้งของคุณ
+
 ## แนวคิดหลักของ Microsoft Agent Framework
 
 ### ตัวแทน (Agents)
@@ -59,43 +61,57 @@ Microsoft Agent Framework ยังเน้นการทำงานร่ว
 **การสร้างตัวแทน**
 
 การสร้างตัวแทนทำได้โดยการกำหนดบริการการอนุมาน (LLM Provider),  
-ชุดคำสั่งให้งานที่ตัวแทน AI ต้องทำตาม และกำหนด `name`:
+ชุดคำสั่งให้งานที่ตัวแทน AI ต้องทำตาม และกำหนด `name`
+ติดตั้ง dependencies ของหลักสูตรและกำหนดค่าโครงการ Microsoft Foundry ของคุณโดยใช้ [คู่มือการตั้งค่าหลักสูตร](../00-course-setup/README.md) ก่อนเรียกใช้ตัวอย่างเหล่านี้
 
 ```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-ตัวอย่างข้างต้นใช้ `Azure OpenAI` แต่ตัวแทนสามารถสร้างได้โดยใช้หลากหลายบริการรวมถึง `Microsoft Foundry Agent Service`:
+สำหรับจุดปลาย Azure OpenAI แบบสแตนด์อโลน โปรดดู [ตัวอย่าง Azure OpenAI บทเรียนที่ 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) หากคุณใช้ OpenAI ด้วย ให้ตั้งค่า `OPENAI_API_KEY` ในสภาพแวดล้อมของคุณ `OpenAIChatClient` ใช้ Responses API และ `OpenAIChatCompletionClient` ใช้ Chat Completions API
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` APIs
+สำหรับจุดปลาย Chat Completions ที่เข้ากันได้กับ OpenAI ให้ระบุ URL พื้นฐานและโมเดล ตัวอย่าง [MiniMax](https://platform.minimaxi.com/) นี้ยังต้องใช้ `MINIMAX_API_KEY`
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-หรือ [MiniMax](https://platform.minimaxi.com/) ที่ให้ API เข้ากันกับ OpenAI โดยมีหน้าต่างบริบทขนาดใหญ่ (สูงสุด 204K tokens):
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-หรือตัวแทนระยะไกลโดยใช้โปรโตคอล A2A:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+สำหรับตัวแทนระยะไกลที่ใช้โปรโตคอล A2A โปรดดู [ตัวอย่าง A2A บทเรียนที่ 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb)
 
 **การรันตัวแทน**
 
-ตัวแทนจะรันโดยใช้เมธอด `.run` หรือ `.run_stream` สำหรับคำตอบแบบไม่มีการสตรีมหรือแบบสตรีมมิ่ง
+ใช้ `agent.run()` เพื่อรับการตอบกลับที่ครบถ้วน ในการรับการอัปเดตทันทีที่มี ให้วนลูปผ่าน `agent.run(..., stream=True)`
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,10 +119,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 การรันแต่ละครั้งของตัวแทนยังสามารถตั้งค่าตัวเลือกเพื่อกำหนดพารามิเตอร์ เช่น `max_tokens` ที่ตัวแทนใช้, `tools` ที่ตัวแทนสามารถเรียกใช้ และแม้แต่ `model` ที่ตัวแทนใช้
@@ -118,55 +133,52 @@ async for update in agent.run_stream("What are the good places to visit in Amste
 เครื่องมือสามารถกำหนดได้ทั้งตอนสร้างตัวแทน:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# เมื่อสร้าง ChatAgent โดยตรง
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 และยังสามารถกำหนดได้ตอนรันตัวแทน:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # เครื่องมือที่จัดเตรียมไว้สำหรับการรันนี้เท่านั้น )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**เธรดของตัวแทน**
+**เซสชันของตัวแทน**
 
-เธรดของตัวแทนถูกใช้เพื่อจัดการบทสนทนาหลายรอบ เธรดสามารถสร้างได้โดย:
-
-- ใช้ `get_new_thread()` ที่ช่วยให้เธรดสามารถบันทึกและเก็บรักษาไว้ได้ตามเวลา
-- สร้างเธรดอัตโนมัติเมื่อรันตัวแทน โดยที่เธรดนั้นจะคงอยู่เฉพาะในระหว่างการรันครั้งนั้นเท่านั้น
-
-โค้ดการสร้างเธรดมีลักษณะดังนี้:
+ใช้ `agent.create_session()` และส่งต่อ session เดียวกันในแต่ละการเรียก run เพื่อรักษาสถานะการสนทนาในแต่ละรอบ การ run ที่ไม่มี session จะไม่แชร์บริบทกับการ run ในภายหลัง
 
 ```python
-# สร้างเธรดใหม่
-thread = agent.get_new_thread() # รันเอเย่นต์ด้วยเธรดนั้น
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-จากนั้นคุณสามารถแปลงเธรดเป็นข้อมูลซีเรียลไลซ์เพื่อเก็บไว้ใช้ในภายหลัง:
+หลังจากนั้นคุณสามารถทำการ serialization เซสชันเพื่อเก็บไว้ใช้ในภายหลังได้:
 
 ```python
-# สร้างเธรดใหม่
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# รันเอเจนต์พร้อมกับเธรด
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# แปลงเธรดเป็นสตริงสำหรับการจัดเก็บ
-
-serialized_thread = await thread.serialize() 
-
-# แปลงสถานะเธรดกลับหลังจากโหลดจากการจัดเก็บ
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **มิดเดิลแวร์ของตัวแทน**
@@ -224,12 +236,11 @@ async def logging_chat_middleware(
 
 *หน่วยความจำในแอป*
 
-หน่วยความจำนี้เก็บไว้ในเธรดในขณะรันแอปพลิเคชัน
+นี่คือหน่วยความจำที่เก็บในเซสชันระหว่างการทำงานของแอปพลิเคชัน
 
 ```python
-# สร้างเธรดใหม่
-thread = agent.get_new_thread() # เรียกใช้งานตัวแทนพร้อมกับเธรดนั้น
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *ข้อความที่เก็บถาวร*

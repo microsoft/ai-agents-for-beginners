@@ -50,6 +50,8 @@
 
 अब माइक्रोसफ्ट एजेन्ट फ्रेमवर्कका केही मुख्य अवधारणाहरूमा यी सुविधाहरू कसरी लागू हुन्छन् हेर्छौं।
 
+Microsoft Agent Framework कोड स्थानीय रूपमा चलाउनुहोस्, यसलाई Microsoft Foundry मा होस्ट गरिएको एजेन्टको रूपमा परिनियोजन गर्नुहोस्, वा Foundry प्रॉम्प्ट एजेन्टसँग जडान गर्नुहोस्। प्रॉम्प्ट एजेन्टको साथ, Foundry ले उक्त एजेन्टको ओरकेस्ट्रेशन चलाउँछ। होस्ट गरिएको एजेन्टको साथ, तपाईंको कोडले ओरकेस्ट्रेशनको नियन्त्रण गर्छ भने Foundry होस्टिङ व्यवस्थापन गर्दछ। तपाईंको फ्रेमवर्क छनोटलाई रनटाइम र होस्टिङ विकल्पहरूबाट अलग गर्न [पाठ ०२ मा Microsoft एजेन्ट प्रकारहरू एक नजरमा](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) हेर्नुहोस्।
+
 ## माइक्रोसफ्ट एजेन्ट फ्रेमवर्कका मुख्य अवधारणाहरू
 
 ### एजेन्टहरू
@@ -59,44 +61,57 @@
 
 **एजेन्टहरू सिर्जना गर्दै**
 
-एजेन्ट सिर्जना इन्फरेन्स सेवा (LLM प्रदायक), एआई एजेन्टले पछ्याउनुपर्ने निर्देशनहरूको सेट, र निर्दिष्ट गरिएको `name` द्वारा गरिन्छ:
-
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-माथि `Azure OpenAI` प्रयोग गरिएको छ तर एजेन्टहरू विभिन्न सेवाहरू प्रयोग गरेर सिर्जना गर्न सकिन्छ जसमा `Microsoft Foundry Agent Service` पनि समावेश छ:
+एजेन्ट सिर्जना इन्फरेन्स सेवा (LLM प्रदायक), एआई एजेन्टले पछ्याउनुपर्ने निर्देशनहरूको सेट, र निर्दिष्ट गरिएको `name` द्वारा गरिन्छ।
+यी उदाहरणहरू चलाउनु अघि कोर्स निर्भरताहरू स्थापना गर्नुहोस् र [कोर्स सेटअप मार्गदर्शक](../00-course-setup/README.md) प्रयोग गरी तपाईंको Microsoft Foundry प्रोजेक्ट कन्फिगर गर्नुहोस्।
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` API हरू
+स्वतन्त्र Azure OpenAI अन्त बिन्दुको लागि, [पाठ २ Azure OpenAI नमूना](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) हेर्नुहोस्। यदि तपाईं OpenAI पनि प्रयोग गर्दै हुनुहुन्छ भने, आफ्नो वातावरणमा `OPENAI_API_KEY` सेट गर्नुहोस्। `OpenAIChatClient` Responses API प्रयोग गर्दछ भने `OpenAIChatCompletionClient` Chat Completions API प्रयोग गर्दछ।
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+OpenAI-समर्थित Chat Completions अन्त बिन्दुका लागि, यसको आधार URL र मोडेल निर्दिष्ट गर्नुहोस्। यो [MiniMax](https://platform.minimaxi.com/) उदाहरणले `MINIMAX_API_KEY` पनि आवश्यक पर्छ।
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-वा [MiniMax](https://platform.minimaxi.com/), जसले ठूलो सन्दर्भ विन्डोहरू (२०४K टोकन सम्म) को साथ OpenAI-संगत API उपलब्ध गराउँछ:
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-वा A2A प्रोटोकल प्रयोग गरी रिमोट एजेन्टहरू:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+A2A प्रोटोकल प्रयोग गर्ने रिमोट एजेन्टहरूको लागि, [पाठ ११ A2A नमूना](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) हेर्नुहोस्।
 
 **एजेन्टहरू सञ्चालन गर्दै**
 
-एजेन्टहरू `.run` या `.run_stream` विधिहरू प्रयोग गरेर वा त नन-स्ट्रीमिंग वा स्ट्रिमिंग प्रतिक्रियाहरूका लागि सञ्चालन गरिन्छ।
+पूर्ण प्रतिक्रिया पाउन `agent.run()` प्रयोग गर्नुहोस्। अपडेटहरू आउने बित्तिकै प्राप्त गर्न, `agent.run(..., stream=True)` मा पुनरावृत्ति गर्नुहोस्।
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -104,10 +119,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 हरेक एजेन्ट सञ्चालनमा एजेण्टले प्रयोग गर्ने `max_tokens`, एजेन्टले कल गर्न सक्ने `tools`, र यहाँसम्म कि एजेन्टको लागि प्रयोग हुने `model` जस्ता प्यारामिटरहरू पनि अनुकूलित गर्न विकल्पहरू हुनसक्छन्।
@@ -119,55 +133,52 @@ async for update in agent.run_stream("What are the good places to visit in Amste
 उपकरणहरू एजेन्टलाई परिभाषित गर्दा दुवै सेट गर्न सकिन्छ:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# च्याटएजेन्ट सिधै सिर्जना गर्दा
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 र एजेन्ट सञ्चालन गर्दा पनि:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # यो रनको लागि मात्र प्रदान गरिएको उपकरण )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**एजेन्ट थ्रेडहरू**
+**एजेन्ट सेसनहरू**
 
-एजेन्ट थ्रेडहरू बहु-मोठा कुराकानीहरू सम्हाल्न प्रयोग गरिन्छ। थ्रेडहरू यसरी सिर्जना गर्न सकिन्छ:
-
-- `get_new_thread()` प्रयोग गरी जसले थ्रेडलाई समयसँगै सुरक्षित गर्न सक्षम बनाउँछ
-- एजेन्ट चलाउँदा स्वतः एक थ्रेड सिर्जना गर्ने र त्यहि रन अवधि भित्र मात्र थ्रेडको अस्तित्व रहने।
-
-थ्रेड सिर्जना गर्न कोड यसरी देखिन्छ:
+संवादको अवस्था टर्नहरू बीच राख्न `agent.create_session()` प्रयोग गरी एउटै सेसनलाई प्रत्येक रनमा पास गर्नुहोस्। सेसन बिना रन पछि चल्ने रनसँग सन्दर्भ साझा गर्दैन।
 
 ```python
-# नयाँ थ्रेड बनाउनुहोस्।
-thread = agent.get_new_thread() # थ्रेडसँग एजेन्ट चलाउनुहोस्।
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-त्यसपछि थ्रेडलाई भण्डारणका लागि सिरियालाइज गर्न सकिन्छ:
+पछि प्रयोगका लागि सेसनलाई तपाईं त्यसपछि सिरियलाइज गर्न सक्नुहुन्छ:
 
 ```python
-# नयाँ थ्रेड सिर्जना गर्नुहोस्।
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# थ्रेडसँग एजेन्ट चलाउनुहोस्।
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# भण्डारणको लागि थ्रेडलाई सिरियलाइज गर्नुहोस्।
-
-serialized_thread = await thread.serialize() 
-
-# भण्डारणबाट लोड गरेपछि थ्रेडको अवस्था डीसिरियलाइज गर्नुहोस्।
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **एजेन्ट मिडलवेयर**
@@ -225,12 +236,11 @@ async def logging_chat_middleware(
 
 *इन-मेमोरी भण्डारण*
 
-यो एप्लिकेसन रनटाइमको क्रममा थ्रेडहरूमा भण्डारण गरिएको मेमोरी हो।
+यो एप्लिकेशन रनटाइमको क्रममा सेसनहरूमा भण्डारण गरिएको मेमोरी हो।
 
 ```python
-# नयाँ थ्रेड सिर्जना गर्नुहोस्।
-thread = agent.get_new_thread() # थ्रेडसँग एजेन्ट चलाउनुहोस्।
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *पर्सिस्टेन्ट सन्देशहरू*
