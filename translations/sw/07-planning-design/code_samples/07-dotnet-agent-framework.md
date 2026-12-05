@@ -52,13 +52,13 @@ Utekelezaji kamili upo ndani ya `07-dotnet-agent-framework.cs`, unaoonyesha:
 
 - Kupakia usanidi wa mazingira kwa kutumia DotNetEnv
 - Kusanidi mteja wa Azure OpenAI na kuunda wakala wa AI kwa kutumia `GetChatClient().AsAIAgent()`
-- Kutaifisha mifano ya data iliyopangwa (Mpango na MpangoWaSafari) kwa serialization ya JSON
+- Kufafanua modeli za data zenye muundo (`Plan` na `TravelPlan`) kwa ajili ya kubadilisha data kuwa JSON
 - Kuunda wakala wa AI mwenye matokeo yaliyopangwa kwa kutumia schema ya JSON
 - Kutekeleza maombi ya mipango kwa majibu salama kwa aina
 
 ## Misingi Muhimu
 
-### Mipango Iliyo Binafsi kwa Mifano Salama kwa Aina
+### Upangaji wenye muundo kwa kutumia modeli zenye uhakika wa aina za data
 
 Wakala hutumia darasa za C# kufafanua muundo wa matokeo ya mipango:
 
