@@ -180,8 +180,8 @@
     "language_code": "hi"
   },
   "04-tool-use/README.md": {
-    "original_hash": "d387aff3be246694e94501e980c982bc",
-    "translation_date": "2026-10-21T05:58:20+00:00",
+    "original_hash": "5db18a4938c84d50f1571aa734dfb2dd",
+    "translation_date": "2026-12-05T07:55:25+00:00",
     "source_file": "04-tool-use/README.md",
     "language_code": "hi"
   },
@@ -636,8 +636,8 @@
     "language_code": "hi"
   },
   "README.md": {
-    "original_hash": "fafa05dd38dcb6fb5ee5827fde5f3236",
-    "translation_date": "2026-10-21T05:55:35+00:00",
+    "original_hash": "84088c2aab0af70c92add6e45d19941d",
+    "translation_date": "2026-12-05T07:55:25+00:00",
     "source_file": "README.md",
     "language_code": "hi"
   },
@@ -671,17 +671,6 @@
       "translator_version": "0.24.1",
       "failure_policy_version": 1
     },
-    "README.md": {
-      "original_hash": "84088c2aab0af70c92add6e45d19941d",
-      "source_file": "README.md",
-      "language_code": "hi",
-      "failure_date": "2026-12-02T23:57:09+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
     "CHANGELOG.md": {
       "original_hash": "6689747be4ad2d50feb060f25ede3e0d",
       "source_file": "CHANGELOG.md",
@@ -709,17 +698,6 @@
       "source_file": "16-deploying-scalable-agents/README.md",
       "language_code": "hi",
       "failure_date": "2026-12-03T00:11:28+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "04-tool-use/README.md": {
-      "original_hash": "5db18a4938c84d50f1571aa734dfb2dd",
-      "source_file": "04-tool-use/README.md",
-      "language_code": "hi",
-      "failure_date": "2026-12-03T00:19:34+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 1.2.2.1.1.1.1 of 'README.md', and the chunk could not be split further.",
