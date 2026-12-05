@@ -1,4 +1,4 @@
-# Εξερεύνηση του Microsoft Agent Framework
+# Εξερεύνηση του Πλαισίου Microsoft Agent
 
 ![Agent Framework](../../../translated_images/el/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
@@ -6,96 +6,118 @@
 
 Αυτό το μάθημα θα καλύψει:
 
-- Κατανόηση του Microsoft Agent Framework: Βασικά Χαρακτηριστικά και Αξία  
-- Εξερεύνηση των βασικών εννοιών του Microsoft Agent Framework
-- Προηγμένα MAF μοτίβα: Ροές εργασιών, Middleware και Μνήμη
+- Κατανόηση του Πλαισίου Microsoft Agent: Κύρια Χαρακτηριστικά και Αξία  
+- Εξερεύνηση των Βασικών Εννοιών του Πλαισίου Microsoft Agent
+- Προηγμένα Πρότυπα MAF: Ροές εργασίας, Middleware, και Μνήμη
 
-## Στόχοι Μάθησης
+## Μαθησιακοί Στόχοι
 
 Μετά την ολοκλήρωση αυτού του μαθήματος, θα γνωρίζετε πώς να:
 
-- Δημιουργείτε παραγωγικούς AI Agents χρησιμοποιώντας το Microsoft Agent Framework
-- Εφαρμόζετε τα βασικά χαρακτηριστικά του Microsoft Agent Framework στις χρήσεις των πρακτικών περιπτώσεων Agents
-- Χρησιμοποιείτε προηγμένα μοτίβα όπως ροές εργασιών, middleware, και παρατηρησιμότητα
+- Δημιουργήσετε Παραγωγικούς Πράκτορες AI χρησιμοποιώντας το Πλαίσιο Microsoft Agent
+- Εφαρμόσετε τα βασικά χαρακτηριστικά του Πλαισίου Microsoft Agent στις Περιστάσεις Χρήσης Πρακτόρων σας
+- Χρησιμοποιήσετε προηγμένα πρότυπα περιλαμβάνοντας ροές εργασίας, middleware και παρατηρησιμότητα
 
 ## Παραδείγματα Κώδικα 
 
-Παραδείγματα κώδικα για το [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) μπορείτε να βρείτε σε αυτό το αποθετήριο κάτω από τα αρχεία `xx-python-agent-framework` και `xx-dotnet-agent-framework`.
+Παραδείγματα κώδικα για [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) μπορείτε να βρείτε σε αυτό το αποθετήριο στα αρχεία `xx-python-agent-framework` και `xx-dotnet-agent-framework`.
 
-## Κατανόηση του Microsoft Agent Framework
+## Κατανόηση του Πλαισίου Microsoft Agent
 
 ![Framework Intro](../../../translated_images/el/framework-intro.077af16617cf130c.webp)
 
-Το [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) είναι το ενοποιημένο πλαίσιο της Microsoft για τη δημιουργία AI agents. Προσφέρει την ευελιξία να καλύψει τη μεγάλη ποικιλία πρακτικών περιπτώσεων χρήσης agents που παρατηρούνται σε περιβάλλοντα παραγωγής και έρευνας, όπως:
+[Το Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) είναι το ενοποιημένο πλαίσιο της Microsoft για τη δημιουργία πρακτόρων τεχνητής νοημοσύνης. Προσφέρει ευελιξία για να ανταποκριθεί στη μεγάλη ποικιλία των πρακτόρων χρήσεων που παρατηρούνται τόσο σε παραγωγικά όσο και σε ερευνητικά περιβάλλοντα, συμπεριλαμβανομένων:
 
-- **Διαδοχικός συντονισμός Agents** σε σενάρια που χρειάζονται ροές εργασιών βήμα-βήμα.
-- **Ταυτόχρονος συντονισμός** σε σενάρια όπου οι agents πρέπει να ολοκληρώσουν εργασίες ταυτόχρονα.
-- **Συντονισμός ομαδικής συνομιλίας** σε σενάρια όπου οι agents μπορούν να συνεργαστούν σε μία εργασία.
-- **Συντονισμός μεταβίβασης** σε σενάρια όπου οι agents παραδίδουν την εργασία ο ένας στον άλλον καθώς ολοκληρώνονται τα υποκαθήκοντα.
-- **Μαγνητικός συντονισμός** σε σενάρια όπου ένας διαχειριστής agent δημιουργεί και τροποποιεί λίστα εργασιών και χειρίζεται το συντονισμό των υποagents για την ολοκλήρωση της εργασίας.
+- **Σειριακή ορχήστρωση πρακτόρων** σε σενάρια όπου απαιτούνται εργασίες βήμα προς βήμα.
+- **Παράλληλη ορχήστρωση** σε σενάρια όπου οι πράκτορες πρέπει να ολοκληρώνουν εργασίες ταυτόχρονα.
+- **Ορχήστρωση ομαδικής συνομιλίας** σε σενάρια όπου οι πράκτορες μπορούν να συνεργαστούν σε μια εργασία.
+- **Ορχήστρωση παράδοσης** σε σενάρια όπου οι πράκτορες μεταβιβάζουν την εργασία ο ένας στον άλλον καθώς ολοκληρώνονται οι υπο-εργασίες.
+- **Μαγνητική ορχήστρωση** σε σενάρια όπου ένας διαχειριστής πράκτορας δημιουργεί και τροποποιεί μια λίστα εργασιών και χειρίζεται το συντονισμό των υπο-πρακτόρων για την ολοκλήρωση της εργασίας.
 
-Για την παράδοση AI Agents σε παραγωγή, το MAF περιλαμβάνει επίσης χαρακτηριστικά για:
+Για την παράδοση Πρακτόρων Τ.Ν. σε Παραγωγή, το MAF περιλαμβάνει επίσης δυνατότητες για:
 
-- **Παρατηρησιμότητα** μέσω της χρήσης του OpenTelemetry όπου κάθε ενέργεια του AI Agent, συμπεριλαμβανομένης της κλήσης εργαλείων, των βημάτων συντονισμού, των ροών σκέψης και της παρακολούθησης απόδοσης μέσω των ταμπλό του Microsoft Foundry.
-- **Ασφάλεια** με τη φιλοξενία agents εγγενώς στο Microsoft Foundry που περιλαμβάνει ελέγχους ασφαλείας όπως πρόσβαση βασισμένη σε ρόλους, διαχείριση ιδιωτικών δεδομένων και ενσωματωμένη ασφάλεια περιεχομένου.
-- **Αντοχή** καθώς τα νήματα agents και οι ροές εργασιών μπορούν να σταματούν, να συνεχίζουν και να ανακτούνται από σφάλματα, επιτρέποντας μεγαλύτερης διάρκειας διαδικασίες.
-- **Έλεγχος** καθώς υποστηρίζονται ροές εργασιών που περιλαμβάνουν ανθρώπινη παρέμβαση όπου οι εργασίες σημειώνονται ως απαιτούμενες ανθρώπινη έγκριση.
+- **Παρατηρησιμότητα** μέσω της χρήσης του OpenTelemetry όπου κάθε ενέργεια του Πράκτορα Τ.Ν., συμπεριλαμβανομένης της κλήσης εργαλείων, των βημάτων ορχήστρωσης, της ροής συλλογισμών και της παρακολούθησης απόδοσης μέσω των πινάκων ελέγχου του Microsoft Foundry.
+- **Ασφάλεια** με τη φιλοξενία των πρακτόρων εγγενώς στο Microsoft Foundry, το οποίο περιλαμβάνει ελέγχους ασφαλείας όπως πρόσβαση βάσει ρόλου, χειρισμό ιδιωτικών δεδομένων και ενσωματωμένη ασφάλεια περιεχομένου.
+- **Ανθεκτικότητα** καθώς τα νήματα και οι ροές εργασίας των πρακτόρων μπορούν να παύσουν, να επανεκκινηθούν και να ανακάμψουν από σφάλματα, επιτρέποντας μεγαλύτερης διάρκειας διαδικασίες.
+- **Έλεγχος** καθώς υποστηρίζονται ροές εργασίας με ανθρώπινη παρέμβαση, όπου οι εργασίες επισημαίνονται ως απαιτούμενες έγκριση από άνθρωπο.
 
-Το Microsoft Agent Framework εστιάζει επίσης στο να είναι διαλειτουργικό με:
+Το Microsoft Agent Framework εστιάζει επίσης στη διαλειτουργικότητα:
 
-- **Ανεξαρτησία από το cloud** - Οι agents μπορούν να τρέξουν σε containers, στο τοπικό περιβάλλον και σε πολλά διαφορετικά cloud.
-- **Ανεξαρτησία από παρόχους** - Οι agents μπορούν να δημιουργηθούν μέσω του προτιμώμενου SDK σας, συμπεριλαμβανομένων Azure OpenAI και OpenAI
-- **Ενσωμάτωση Ανοικτών Προτύπων** - Οι agents μπορούν να χρησιμοποιούν πρωτόκολλα όπως Agent-to-Agent(A2A) και Model Context Protocol (MCP) για να ανακαλύπτουν και να χρησιμοποιούν άλλους agents και εργαλεία.
-- **Plugins και Συνδέσμοι** - Υπάρχουν σύνδεσμοι με υπηρεσίες δεδομένων και μνήμης όπως Microsoft Fabric, SharePoint, Pinecone και Qdrant.
+- **Να είναι ανεξάρτητο από σύννεφο** - Οι πράκτορες μπορούν να τρέχουν σε κοντέινερ, εντός επιχείρησης και σε πολλαπλά διαφορετικά σύννεφα.
+- **Να είναι ανεξάρτητο από πάροχο** - Οι πράκτορες μπορούν να δημιουργούνται μέσω του προτιμώμενου SDK σας, συμπεριλαμβανομένων των Azure OpenAI και OpenAI.
+- **Ενσωμάτωση ανοιχτών προτύπων** - Οι πράκτορες μπορούν να χρησιμοποιούν πρωτόκολλα όπως Agent-to-Agent (A2A) και Model Context Protocol (MCP) για την εύρεση και χρήση άλλων πρακτόρων και εργαλείων.
+- **Πρόσθετα και Συνδέσεις** - Μπορούν να γίνουν συνδέσεις με υπηρεσίες δεδομένων και μνήμης όπως Microsoft Fabric, SharePoint, Pinecone και Qdrant.
 
-Ας δούμε πώς αυτά τα χαρακτηριστικά εφαρμόζονται σε μερικές από τις βασικές έννοιες του Microsoft Agent Framework.
+Ας δούμε πως αυτές οι δυνατότητες εφαρμόζονται σε μερικές από τις βασικές έννοιες του Microsoft Agent Framework.
+
+Εκτελέστε τον κώδικά σας Microsoft Agent Framework τοπικά, αναπτύξτε τον στο Microsoft Foundry ως φιλοξενούμενο πράκτορα, ή συνδέστε τον με έναν πράκτορα με prompt Foundry. Η χρήση ενός πράκτορα με prompt σημαίνει ότι το Foundry τρέχει την ορχήστρωση αυτού του πράκτορα· η ανάπτυξη φιλοξενούμενου πράκτορα σημαίνει ότι ο κώδικάς σας κατέχει την ορχήστρωση ενώ το Foundry διαχειρίζεται τη φιλοξενία. Εξετάστε [τους τύπους πρακτόρων Microsoft συνοπτικά στο Μάθημα 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) για να διαχωρίσετε την επιλογή πλαισίου σας από τις επιλογές χρόνου εκτέλεσης και φιλοξενίας.
 
 ## Βασικές Έννοιες του Microsoft Agent Framework
 
-### Agents
+### Πράκτορες
 
-![Agent Framework](../../../translated_images/el/agent-components.410a06daf87b4fef.webp)
+![Πλαίσιο Πρακτόρων](../../../translated_images/el/agent-components.410a06daf87b4fef.webp)
 
-**Δημιουργία Agents**
+**Δημιουργία Πρακτόρων**
 
-Η δημιουργία agent γίνεται ορίζοντας την υπηρεσία συμπερασμού (Πάροχος LLM), ένα
-σύνολο οδηγιών για τον AI Agent να ακολουθήσει, και ένα ανατεθειμένο `όνομα`:
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-Το παραπάνω χρησιμοποιεί `Azure OpenAI` αλλά οι agents μπορούν να δημιουργηθούν χρησιμοποιώντας διάφορες υπηρεσίες, συμπεριλαμβανομένου του `Microsoft Foundry Agent Service`:
+Η δημιουργία πρακτόρων γίνεται ορίζοντας την υπηρεσία συμπερασμού (Πάροχος LLM), ένα
+σύνολο οδηγιών που ο Πράκτορας Τ.Ν. πρέπει να ακολουθήσει, και ένα ανατεθειμένο `name`.
+Εγκαταστήστε τις εξαρτήσεις του μαθήματος και διαμορφώστε το έργο σας στο Microsoft Foundry
+χρησιμοποιώντας τον [οδηγό ρύθμισης μαθήματος](../00-course-setup/README.md) πριν εκτελέσετε
+αυτά τα παραδείγματα.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` APIs
+Για ένα αυτόνομο σημείο Azure OpenAI, δείτε το [παράδειγμα Azure OpenAI στο Μάθημα 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+Αν χρησιμοποιείτε επίσης OpenAI, ορίστε `OPENAI_API_KEY` στο περιβάλλον σας. `OpenAIChatClient`
+χρησιμοποιεί το API Απαντήσεων ενώ το `OpenAIChatCompletionClient` χρησιμοποιεί το API Συμπληρώσεων συνομιλίας.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+Για ένα συμβατό με OpenAI σημείο Συμπληρώσεων συνομιλίας, καθορίστε το βασικό URL και το μοντέλο.
+Αυτό το παράδειγμα [MiniMax](https://platform.minimaxi.com/) απαιτεί επίσης `MINIMAX_API_KEY`.
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-ή [MiniMax](https://platform.minimaxi.com/), που παρέχει API συμβατό με OpenAI με μεγάλα παράθυρα context (έως 204K tokens):
+Για απομακρυσμένους πράκτορες που χρησιμοποιούν το πρωτόκολλο A2A, δείτε το [παράδειγμα A2A στο Μάθημα 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
+**Εκτέλεση Πρακτόρων**
 
-ή απομακρυσμένους agents χρησιμοποιώντας το πρωτόκολλο A2A:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
-
-**Εκτέλεση Agents**
-
-Οι agents εκτελούνται χρησιμοποιώντας τις μεθόδους `.run` ή `.run_stream` για είτε μη ροή απάντησης είτε ροή.
+Χρησιμοποιήστε `agent.run()` για μια πλήρη απάντηση. Για να λαμβάνετε ενημερώσεις καθώς φτάνουν,
+επαναλάβετε πάνω από `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,81 +125,79 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
-Κάθε εκτέλεση agent μπορεί επίσης να έχει επιλογές για να προσαρμόσει παραμέτρους όπως `max_tokens` που χρησιμοποιεί ο agent, `εργαλεία` που ο agent μπορεί να καλέσει, και ακόμη και το `μοντέλο` που χρησιμοποιείται για τον agent.
+Κάθε εκτέλεση πράκτορα μπορεί επίσης να έχει επιλογές για προσαρμογή παραμέτρων όπως `max_tokens` που χρησιμοποιεί ο πράκτορας, `tools` που μπορεί να καλέσει ο πράκτορας, ακόμα και το ίδιο `model` που χρησιμοποιείται για τον πράκτορα.
 
-Αυτό είναι χρήσιμο σε περιπτώσεις όπου απαιτούνται συγκεκριμένα μοντέλα ή εργαλεία για την ολοκλήρωση της εργασίας χρήστη.
+Αυτό είναι χρήσιμο σε περιπτώσεις όπου απαιτούνται συγκεκριμένα μοντέλα ή εργαλεία για την ολοκλήρωση της εργασίας ενός χρήστη.
 
 **Εργαλεία**
 
-Τα εργαλεία μπορούν να οριστούν τόσο κατά τον ορισμό του agent:
+Τα εργαλεία μπορούν να οριστούν τόσο κατά τον ορισμό του πράκτορα:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# Όταν δημιουργείτε έναν ChatAgent απευθείας
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
-και επίσης κατά την εκτέλεση του agent:
+όσο και κατά την εκτέλεση του πράκτορα:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # Εργαλείο που παρέχεται μόνο για αυτήν την εκτέλεση )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**Νήματα Agent**
+**Συνεδρίες Πρακτόρων**
 
-Τα Νήματα Agent χρησιμοποιούνται για τη διαχείριση συνομιλιών πολλαπλών γύρων. Τα νήματα μπορούν να δημιουργηθούν είτε:
-
-- Χρησιμοποιώντας `get_new_thread()` που επιτρέπει στο νήμα να αποθηκευτεί με το χρόνο
-- Δημιουργώντας αυτόματα ένα νήμα όταν εκτελείται ένας agent και το νήμα να διαρκεί μόνο κατά την τρέχουσα εκτέλεση.
-
-Για να δημιουργήσετε ένα νήμα, ο κώδικας είναι ως εξής:
+Χρησιμοποιήστε `agent.create_session()` και περάστε την ίδια συνεδρία σε κάθε εκτέλεση για να διατηρήσετε
+την κατάσταση της συνομιλίας κατά τις εναλλαγές. Μια εκτέλεση χωρίς συνεδρία δεν μοιράζεται το πλαίσιο
+με μια μεταγενέστερη εκτέλεση.
 
 ```python
-# Δημιουργήστε ένα νέο νήμα.
-thread = agent.get_new_thread() # Εκτελέστε τον πράκτορα με το νήμα.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-Μπορείτε στη συνέχεια να σειριοποιήσετε το νήμα για να αποθηκευτεί για μελλοντική χρήση:
+Μπορείτε στη συνέχεια να σειριοποιήσετε τη συνεδρία για να την αποθηκεύσετε για μελλοντική χρήση:
 
 ```python
-# Δημιουργήστε ένα νέο νήμα.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# Εκτελέστε τον πράκτορα με το νήμα.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# Σειριοποιήστε το νήμα για αποθήκευση.
-
-serialized_thread = await thread.serialize() 
-
-# Αποσειριοποιήστε την κατάσταση του νήματος μετά τη φόρτωση από την αποθήκευση.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**Middleware Agent**
+**Middleware Πρακτόρων**
 
-Οι agents αλληλεπιδρούν με εργαλεία και LLMs για να ολοκληρώσουν εργασίες χρηστών. Σε ορισμένα σενάρια, θέλουμε να εκτελέσουμε ή να παρακολουθήσουμε ενδιάμεσες αλληλεπιδράσεις. Το middleware των agents μας επιτρέπει να το κάνουμε αυτό μέσω:
+Οι πράκτορες αλληλεπιδρούν με εργαλεία και LLM για να ολοκληρώσουν εργασίες του χρήστη. Σε ορισμένα σενάρια, θέλουμε να εκτελούμε ή να παρακολουθούμε τις ενδιάμεσες αλληλεπιδράσεις. Το middleware πρακτόρων μας επιτρέπει να το κάνουμε αυτό μέσω:
 
-*Middleware Συνάρτησης*
+*Function Middleware*
 
-Αυτό το middleware μας επιτρέπει να εκτελέσουμε μια ενέργεια μεταξύ του agent και μιας συνάρτησης/εργαλείου που θα καλέσει. Ένα παράδειγμα χρήσης είναι όταν θέλουμε να κάνουμε καταγραφή κατά την κλήση της συνάρτησης.
+Αυτό το middleware μας επιτρέπει να εκτελέσουμε μια ενέργεια μεταξύ του πράκτορα και μιας λειτουργίας/εργαλείου που θα καλεί. Ένα παράδειγμα χρήσης είναι όταν θέλετε να κάνετε καταγραφή κλήσης της λειτουργίας.
 
-Στον παρακάτω κώδικα, το `next` ορίζει αν το επόμενο middleware ή η πραγματική συνάρτηση πρέπει να καλεστεί.
+Στον παρακάτω κώδικα, το `next` ορίζει εάν πρέπει να καλεστεί το επόμενο middleware ή η ίδια η λειτουργία.
 
 ```python
 async def logging_function_middleware(
@@ -185,21 +205,21 @@ async def logging_function_middleware(
     next: Callable[[FunctionInvocationContext], Awaitable[None]],
 ) -> None:
     """Function middleware that logs function execution."""
-    # Προεπεξεργασία: Καταγραφή πριν από την εκτέλεση της συνάρτησης
+    # Pre-processing: Log before function execution
     print(f"[Function] Calling {context.function.name}")
 
-    # Συνέχεια στον επόμενο ενδιάμεσο ή εκτέλεση της συνάρτησης
+    # Continue to next middleware or function execution
     await next(context)
 
-    # Μετα-επεξεργασία: Καταγραφή μετά την εκτέλεση της συνάρτησης
+    # Post-processing: Log after function execution
     print(f"[Function] {context.function.name} completed")
 ```
 
-*Middleware Συνομιλίας*
+*Chat Middleware*
 
-Αυτό το middleware μας επιτρέπει να εκτελέσουμε ή να καταγράψουμε μια ενέργεια μεταξύ του agent και των αιτημάτων προς το LLM.
+Αυτό το middleware μας επιτρέπει να εκτελούμε ή να καταγράφουμε ενέργειες μεταξύ του πράκτορα και των αιτημάτων μεταξύ του LLM.
 
-Περιέχει σημαντικές πληροφορίες όπως τα `μήνυματα` που αποστέλλονται στην υπηρεσία AI.
+Αυτό περιέχει σημαντικές πληροφορίες όπως τα `messages` που αποστέλλονται στην υπηρεσία Τ.Ν.
 
 ```python
 async def logging_chat_middleware(
@@ -207,39 +227,38 @@ async def logging_chat_middleware(
     next: Callable[[ChatContext], Awaitable[None]],
 ) -> None:
     """Chat middleware that logs AI interactions."""
-    # Προεπεξεργασία: Καταγραφή πριν την κλήση AI
+    # Pre-processing: Log before AI call
     print(f"[Chat] Sending {len(context.messages)} messages to AI")
 
-    # Συνεχίστε στο επόμενο middleware ή υπηρεσία AI
+    # Continue to next middleware or AI service
     await next(context)
 
-    # Μεταεπεξεργασία: Καταγραφή μετά την απόκριση AI
+    # Post-processing: Log after AI response
     print("[Chat] AI response received")
 
 ```
 
-**Μνήμη Agent**
+**Μνήμη Πρακτόρων**
 
-Όπως καλύφθηκε στο μάθημα `Agentic Memory`, η μνήμη είναι σημαντικό στοιχείο για να λειτουργεί ο agent σε διαφορετικά συμφραζόμενα. Το MAF προσφέρει διάφορους τύπους μνημών:
+Όπως καλύφθηκε στο μάθημα `Agentic Memory`, η μνήμη είναι ένα σημαντικό στοιχείο για την ικανότητα του πράκτορα να λειτουργεί σε διαφορετικά πλαίσια. Το MAF προσφέρει διάφορους τύπους μνήμης:
 
-*Μνήμη Εντός Μνήμης*
+*Αποθήκευση εντός μνήμης*
 
-Αυτή είναι η μνήμη που αποθηκεύεται στα νήματα κατά τη διάρκεια της εκτέλεσης της εφαρμογής.
+Αυτή είναι η μνήμη που αποθηκεύεται σε συνεδρίες κατά τη διάρκεια του χρόνου εκτέλεσης της εφαρμογής.
 
 ```python
-# Δημιουργήστε ένα νέο νήμα.
-thread = agent.get_new_thread() # Εκτελέστε τον πράκτορα με το νήμα.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
-*Επίμονες Μηνύματα*
+*Μόνιμα Μηνύματα*
 
-Αυτή η μνήμη χρησιμοποιείται για τη διατήρηση ιστορικού συνομιλιών μεταξύ διαφορετικών συνεδριών. Ορίζεται με τη χρήση του `chat_message_store_factory`:
+Αυτή η μνήμη χρησιμοποιείται όταν αποθηκεύεται το ιστορικό συνομιλίας μεταξύ διαφορετικών συνεδριών. Ορίζεται με τη χρήση του `chat_message_store_factory` :
 
 ```python
 from agent_framework import ChatMessageStore
 
-# Δημιουργήστε ένα προσαρμοσμένο κατάστημα μηνυμάτων
+# Create a custom message store
 def create_message_store():
     return ChatMessageStore()
 
@@ -253,12 +272,12 @@ agent = ChatAgent(
 
 *Δυναμική Μνήμη*
 
-Αυτή η μνήμη προστίθεται στο συμφραζόμενο πριν από την εκτέλεση των agents. Μπορεί να αποθηκεύεται σε εξωτερικές υπηρεσίες όπως το mem0:
+Αυτή η μνήμη προστίθεται στο πλαίσιο πριν από την εκκίνηση των πρακτόρων. Αυτές οι μνήμες μπορούν να αποθηκευτούν σε εξωτερικές υπηρεσίες όπως το mem0:
 
 ```python
 from agent_framework.mem0 import Mem0Provider
 
-# Χρήση του Mem0 για προηγμένες δυνατότητες μνήμης
+# Using Mem0 for advanced memory capabilities
 memory_provider = Mem0Provider(
     api_key="your-mem0-api-key",
     user_id="user_123",
@@ -273,9 +292,9 @@ agent = ChatAgent(
 
 ```
 
-**Παρατηρησιμότητα Agent**
+**Παρατηρησιμότητα Πρακτόρων**
 
-Η παρατηρησιμότητα είναι σημαντική για την κατασκευή αξιόπιστων και συντηρήσιμων συστημάτων agent. Το MAF ενσωματώνεται με το OpenTelemetry για να παρέχει ιχνηλάτηση και μετρητές για καλύτερη παρατηρησιμότητα.
+Η παρατηρησιμότητα είναι σημαντική για την κατασκευή αξιόπιστων και συντηρήσιμων πρακτορικών συστημάτων. Το MAF ενσωματώνεται με το OpenTelemetry για να παρέχει ιχνηλάτηση και μετρητές για καλύτερη παρατηρησιμότητα.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -283,27 +302,27 @@ from agent_framework.observability import get_tracer, get_meter
 tracer = get_tracer()
 meter = get_meter()
 with tracer.start_as_current_span("my_custom_span"):
-    # κάνε κάτι
+    # do something
     pass
 counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
 ```
 
-### Ροές Εργασιών
+### Ροές Εργασίας
 
-Το MAF προσφέρει ροές εργασιών που είναι προκαθορισμένα βήματα για την ολοκλήρωση μιας εργασίας και περιλαμβάνουν AI agents ως συνιστώσες σε αυτά τα βήματα.
+Το MAF προσφέρει ροές εργασίας που είναι προκαθορισμένα βήματα για την ολοκλήρωση μιας εργασίας και περιλαμβάνουν πράκτορες τεχνητής νοημοσύνης ως συστατικά στα βήματα αυτά.
 
-Οι ροές εργασιών αποτελούνται από διάφορα στοιχεία που επιτρέπουν καλύτερο έλεγχο ροής. Επιτρέπουν επίσης **πολυ-agent συντονισμό** και **αποθηκεύσεις σημείων ελέγχου** για την αποθήκευση καταστάσεων ροών εργασιών.
+Οι ροές εργασίας αποτελούνται από διάφορα συστατικά που επιτρέπουν καλύτερο έλεγχο της ροής. Επιτρέπουν επίσης **πολλαπλή ορχήστρωση πρακτόρων** και **σημεία επαναφοράς** για την αποθήκευση καταστάσεων ροής εργασίας.
 
-Τα βασικά στοιχεία μιας ροής εργασιών είναι:
+Τα βασικά συστατικά μιας ροής εργασίας είναι:
 
 **Εκτελεστές**
 
-Οι εκτελεστές λαμβάνουν εισερχόμενα μηνύματα, εκτελούν τις ανατεθειμένες εργασίες τους και παράγουν ένα εξερχόμενο μήνυμα. Αυτό μετακινεί τη ροή εργασίας προχωρώντας προς την ολοκλήρωση της μεγαλύτερης εργασίας. Οι εκτελεστές μπορεί να είναι είτε AI agents είτε προσαρμοσμένη λογική.
+Οι εκτελεστές λαμβάνουν εισερχόμενα μηνύματα, εκτελούν τις ανατιθέμενες εργασίες, και παράγουν ένα εξαγόμενο μήνυμα. Αυτό προωθεί τη ροή εργασίας προς την ολοκλήρωση της μεγαλύτερης εργασίας. Οι εκτελεστές μπορεί να είναι είτε πράκτορες Τ.Ν. είτε προσαρμοσμένη λογική.
 
 **Ακμές**
 
-Οι ακμές χρησιμοποιούνται για τον ορισμό της ροής των μηνυμάτων σε μια ροή εργασίας. Αυτές μπορούν να είναι:
+Οι ακμές χρησιμοποιούνται για τον ορισμό της ροής των μηνυμάτων σε μια ροή εργασίας. Αυτές μπορεί να είναι:
 
 *Άμεσες Ακμές* - Απλές συνδέσεις ένα προς ένα μεταξύ εκτελεστών:
 
@@ -316,67 +335,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Υπό όρους Ακμές* - Ενεργοποιούνται αφού ικανοποιηθεί κάποια συνθήκη. Για παράδειγμα, όταν τα δωμάτια ξενοδοχείων δεν είναι διαθέσιμα, ένας εκτελεστής μπορεί να προτείνει άλλες επιλογές.
+*Υπό Όρους Ακμές* - Ενεργοποιούνται μετά την εκπλήρωση μιας συγκεκριμένης προϋπόθεσης. Για παράδειγμα, όταν τα δωμάτια ξενοδοχείου δεν είναι διαθέσιμα, ένας εκτελεστής μπορεί να προτείνει άλλες επιλογές.
 
-*Ακμές διακοπής περιπτώσεων* - Δρομολογούν μηνύματα σε διαφορετικούς εκτελεστές με βάση ορισμένες συνθήκες. Για παράδειγμα, αν ένας πελάτης ταξιδιών έχει προτεραιότητα πρόσβασης, οι εργασίες του θα αντιμετωπιστούν μέσω άλλης ροής εργασίας.
+*Διακόπτης-περίπτωση Ακμές* - Κατευθύνουν μηνύματα σε διαφορετικούς εκτελεστές βάσει ορισμένων συνθηκών. Για παράδειγμα, αν ένας πελάτης ταξιδιού έχει προτεραιότητα πρόσβασης, οι εργασίες του θα χειριστούν μέσω άλλης ροής εργασίας.
 
-*Ακμές εκπομπής* - Στέλνουν ένα μήνυμα σε πολλαπλούς στόχους.
+*Ακμές διακλάδωσης προς τα έξω* - Στέλνουν ένα μήνυμα σε πολλαπλούς προορισμούς.
 
-*Ακμές συλλογής* - Συγκεντρώνουν πολλαπλά μηνύματα από διαφορετικούς εκτελεστές και τα στέλνουν σε έναν στόχο.
+*Ακμές διακλάδωσης προς τα μέσα* - Συγκεντρώνουν πολλαπλά μηνύματα από διαφορετικούς εκτελεστές και τα στέλνουν σε έναν προορισμό.
 
 **Γεγονότα**
 
-Για να παρέχει καλύτερη παρατηρησιμότητα στις ροές εργασιών, το MAF προσφέρει ενσωματωμένα γεγονότα για την εκτέλεση, όπως:
+Για να παρέχει καλύτερη παρατηρησιμότητα στις ροές εργασίας, το MAF προσφέρει ενσωματωμένα γεγονότα για την εκτέλεση, συμπεριλαμβανομένων:
 
-- `WorkflowStartedEvent`  - Έναρξη εκτέλεσης ροής εργασίας
+- `WorkflowStartedEvent`  - Η εκτέλεση της ροής εργασίας ξεκινά
 - `WorkflowOutputEvent` - Η ροή εργασίας παράγει ένα αποτέλεσμα
-- `WorkflowErrorEvent` - Η ροή εργασίας αντιμετωπίζει ένα σφάλμα
+- `WorkflowErrorEvent` - Η ροή εργασίας αντιμετωπίζει σφάλμα
 - `ExecutorInvokeEvent`  - Ο εκτελεστής ξεκινά την επεξεργασία
-- `ExecutorCompleteEvent`  -  Ο εκτελεστής ολοκληρώνει την επεξεργασία
-- `RequestInfoEvent` - Εκδίδεται ένα αίτημα
+- `ExecutorCompleteEvent`  - Ο εκτελεστής ολοκληρώνει την επεξεργασία
+- `RequestInfoEvent` - Ένα αίτημα εκδίδεται
 
-## Προηγμένα Μοτίβα MAF
+## Προχωρημένα Πρότυπα MAF
 
-Οι παραπάνω ενότητες καλύπτουν τις βασικές έννοιες του Microsoft Agent Framework. Καθώς δημιουργείτε πιο πολύπλοκους agents, εδώ είναι μερικά προηγμένα μοτίβα που πρέπει να λάβετε υπόψη:
+Τα παραπάνω τμήματα καλύπτουν τις βασικές έννοιες του Microsoft Agent Framework. Καθώς δημιουργείτε πιο πολύπλοκους πράκτορες, εδώ είναι μερικά προχωρημένα πρότυπα προς εξέταση:
 
-- **Σύνθεση Middleware**: Αλυσίδα πολλαπλών χειριστών middleware (καταγραφή, εξουσιοδότηση, περιορισμός ρυθμού) χρησιμοποιώντας middleware συνάρτησης και συνομιλίας για λεπτομερή έλεγχο της συμπεριφοράς του agent.
-- **Αποθήκευση σημείων ελέγχου ροής εργασίας**: Χρησιμοποιήστε γεγονότα ροής εργασιών και σειριοποίηση για την αποθήκευση και επανεκκίνηση μακροχρόνιων διεργασιών agent.
-- **Δυναμική Επιλογή Εργαλείου**: Συνδυάστε RAG πάνω σε περιγραφές εργαλείων με την καταχώρηση εργαλείων του MAF για να παρουσιάσετε μόνο σχετικά εργαλεία ανά ερώτημα.
-- **Μεταβίβαση μεταξύ πολλαπλών agents**: Χρησιμοποιήστε ακμές ροής εργασίας και διαδρομή υπό όρους για να συντονίσετε μεταβιβάσεις μεταξύ εξειδικευμένων agents.
+- **Σύνθεση Middleware**: Αλυσίδωση πολλών χειριστών middleware (καταγραφή, έλεγχος ταυτότητας, περιορισμός ρυθμού) χρησιμοποιώντας function και chat middleware για λεπτομερή έλεγχο της συμπεριφοράς των πρακτόρων.
+- **Σημεία Επαναφοράς Ροής Εργασίας**: Χρησιμοποιήστε γεγονότα ροής εργασίας και σειριοποίηση για την αποθήκευση και επανάληψη μακροχρόνιων διαδικασιών πρακτόρων.
+- **Δυναμική Επιλογή Εργαλείων**: Συνδυάστε RAG πάνω σε περιγραφές εργαλείων με την καταχώρηση εργαλείων του MAF για να παρουσιάσετε μόνο σχετικά εργαλεία ανά ερώτημα.
+- **Πολυ-πρακτορική Παράδοση**: Χρησιμοποιήστε τις ακμές ροής εργασίας και την υπό όρους δρομολόγηση για να οργανώσετε παραδόσεις μεταξύ εξειδικευμένων πρακτόρων.
 
-## Φιλοξενία LangChain / LangGraph Agents στο Microsoft Foundry
+## Φιλοξενία Πρακτόρων LangChain / LangGraph στο Microsoft Foundry
 
-Το Microsoft Agent Framework είναι **διαλειτουργικό πλαίσιο** — δεν περιορίζεστε σε agents γραμμένους με MAF. Αν ήδη έχετε έναν agent κατασκευασμένο με **LangChain** ή **LangGraph**, μπορείτε να τον τρέξετε ως **agent φιλοξενούμενο από το Microsoft Foundry** ώστε το Foundry να διαχειρίζεται το runtime, τις συνεδρίες, την κλιμάκωση, την ταυτότητα και τα σημεία πρωτοκόλλου για εσάς, ενώ η λογική του agent σας παραμένει στο LangGraph.
+Το Microsoft Agent Framework είναι **διαλειτουργικό ως πλαίσιο** — δεν είστε περιορισμένοι μόνο σε πράκτορες γραμμένους με το MAF. Αν έχετε ήδη έναν πράκτορα δημιουργημένο με **LangChain** ή **LangGraph**, μπορείτε να τον τρέξετε ως **φιλοξενούμενο πράκτορα Microsoft Foundry**, ώστε το Foundry να διαχειρίζεται το runtime, τις συνεδρίες, την κλιμάκωση, την ταυτότητα και τα τελικά σημεία πρωτοκόλλου, ενώ η λογική του πράκτορα παραμένει στο LangGraph.
 
-Αυτό γίνεται με το πακέτο `langchain_azure_ai.agents.hosting`, που εκθέτει ένα συνταγμένο γράφο LangGraph πάνω στα ίδια πρωτόκολλα που χρησιμοποιούν οι agents φιλοξενούμενοι από Foundry.
+Αυτό επιτυγχάνεται με το πακέτο `langchain_azure_ai.agents.hosting`, το οποίο εκθέτει ένα μεταγλωττισμένο γράφο LangGraph μέσω των ίδιων πρωτοκόλλων που χρησιμοποιούν οι φιλοξενούμενοι πράκτορες του Foundry.
 
-**1. Εγκαταστήστε το hosting extra:**
+**1. Εγκατάσταση της επιπλέον φιλοξενίας:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-Το `hosting` extra εγκαθιστά τις βιβλιοθήκες πρωτοκόλλου Foundry: `azure-ai-agentserver-responses` (το συμβατό με OpenAI endpoint `/responses`) και `azure-ai-agentserver-invocations` (το γενικό endpoint `/invocations`).
+Η επιπλέον εγκατάσταση `hosting` εγκαθιστά τις βιβλιοθήκες πρωτοκόλλου Foundry: `azure-ai-agentserver-responses` (το συμβατό με OpenAI `/responses` endpoint) και `azure-ai-agentserver-invocations` (το γενικό `/invocations` endpoint).
 
-**2. Επιλέξτε ένα πρωτόκολλο φιλοξενίας:**
+**2. Επιλογή πρωτοκόλλου φιλοξενίας:**
 
 | Πρωτόκολλο | Κλάση Υποδοχής | Τελικό Σημείο | Χρήση |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Θέλετε συνομιλία συμβατή με OpenAI, μετάδοση, ιστορικό απαντήσεων και νηματοποίηση συνομιλιών — η συνιστώμενη προεπιλογή για συνομιλιακούς agents. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Χρειάζεστε προσαρμοσμένο σχήμα JSON, ένα webhook-style endpoint ή μη συνομιλιακή επεξεργασία. |
+| **Απαντήσεις** | `ResponsesHostServer` | `/responses` | Θέλετε συνομιλία συμβατή με OpenAI, ροή δεδομένων, ιστορικό απαντήσεων και νηματοποίηση συνομιλίας — η προτεινόμενη προκαθορισμένη για συνομιλιακούς πράκτορες. |
+| **Κλήσεις** | `InvocationsHostServer` | `/invocations` | Χρειάζεστε προσαρμοσμένο σχήμα JSON, ένα τελικό σημείο τύπου webhook, ή μη συνομιλιακή επεξεργασία. |
 
-Επειδή το **Responses API είναι το κύριο API για ανάπτυξη στυλ agent στο Foundry**, ξεκινήστε με το `ResponsesHostServer` για τους περισσότερους agents.
+Επειδή **το API Απαντήσεων είναι το πρωτεύον API για την ανάπτυξη πρακτόρων στο Foundry**, ξεκινήστε με `ResponsesHostServer` για τους περισσότερους πράκτορες.
 
-**3. Ρυθμίστε μεταβλητές περιβάλλοντος** (`az login` πρώτα ώστε το `DefaultAzureCredential` να μπορεί να εγγραφεί):
+**3. Διαμόρφωση μεταβλητών περιβάλλοντος** (`az login` πρώτα ώστε το `DefaultAzureCredential` να μπορεί να ελέγξει ταυτότητα):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Όταν ο agent τρέχει αργότερα ως φιλοξενούμενος agent στο Foundry, η πλατφόρμα εγχέει αυτόματα το `FOUNDRY_PROJECT_ENDPOINT`.
+Όταν ο πράκτορας τρέξει αργότερα ως φιλοξενούμενος πράκτορας στο Foundry, η πλατφόρμα εισάγει το `FOUNDRY_PROJECT_ENDPOINT` αυτόματα.
 
-**4. Εκθέστε έναν LangGraph agent μέσω του πρωτοκόλλου Responses:**
+**4. Έκθεση πράκτορα LangGraph μέσω του πρωτοκόλλου Απαντήσεων:**
 
 ```python
 import os
@@ -398,7 +417,7 @@ def build_chat_model() -> ChatOpenAI:
     openai_client = project.get_openai_client()
     token_provider = get_bearer_token_provider(credential, _AZURE_AI_SCOPE)
 
-    # Το ChatOpenAI εδώ στοχεύει στο συμβατό με OpenAI σημείο πρόσβασης (Responses) του έργου Foundry.
+    # ChatOpenAI here targets the Foundry project's OpenAI-compatible (Responses) endpoint.
     return ChatOpenAI(
         model=deployment,
         base_url=str(openai_client.base_url),
@@ -416,30 +435,30 @@ if __name__ == "__main__":
     main()
 ```
 
-Τρέξτε το τοπικά με `python main.py`, στη συνέχεια στείλτε ένα αίτημα Responses στο `http://localhost:8088/responses`.
+Τρέξτε το τοπικά με `python main.py`, και μετά στείλτε ένα αίτημα Απαντήσεων στο `http://localhost:8088/responses`.
 
 **Κύριες συμπεριφορές:**
 
-- **Συνομιλίες**: Οι πελάτες συνεχίζουν μια συνομιλία περνώντας το `previous_response_id` ή ένα ID `conversation`. Αν ο γράφος σας είναι συνταγμένος με έναν LangGraph checkpointer, το Foundry συνδέει την κατάσταση της συνομιλίας με το σημείο ελέγχου (χρησιμοποιήστε έναν ανθεκτικό checkpointer σε παραγωγή· το `MemorySaver` είναι καλό για τοπικές δοκιμές).
-- **Ανθρώπινη παρέμβαση**: Αν ο γράφος σας χρησιμοποιεί το LangGraph `interrupt()`, το `ResponsesHostServer` προβάλλει την εκκρεμή διακοπή ως ένα στοιχείο Responses `function_call` / `mcp_approval_request`, και οι πελάτες συνεχίζουν με αντίστοιχη `function_call_output` / `mcp_approval_response`.
-- **Ανάπτυξη στο Foundry**: Χρησιμοποιήστε το Azure Developer CLI — `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (τοπικό, απαιτεί Docker), μετά `azd provision` και `azd deploy`. Για ανάπτυξη φιλοξενούμενου agent απαιτείται ο ρόλος **Foundry Project Manager**.
+- **Συνομιλίες**: Οι πελάτες συνεχίζουν μια συνομιλία περνώντας `previous_response_id` ή ταυτότητα `conversation`. Αν ο γράφος σας είναι μεταγλωττισμένος με LangGraph checkpointer, το Foundry συνδέει την κατάσταση συνομιλίας στον σημείο επαναφοράς (χρησιμοποιήστε ανθεκτικό σημείο επαναφοράς σε παραγωγή· το `MemorySaver` είναι κατάλληλο για τοπικές δοκιμές).
+- **Ανθρώπινη παρεμβολή**: Αν ο γράφος σας χρησιμοποιεί LangGraph `interrupt()`, το `ResponsesHostServer` εμφανίζει την εκκρεμή διακοπή ως αντικείμενο `function_call` / `mcp_approval_request` στο API Απαντήσεων, και οι πελάτες συνεχίζουν με το αντίστοιχο `function_call_output` / `mcp_approval_response`.
+- **Ανάπτυξη σε Foundry**: Χρησιμοποιήστε το Azure Developer CLI — `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (τοπικά, απαιτεί Docker), μετά `azd provision` και `azd deploy`. Η ανάπτυξη φιλοξενούμενου πράκτορα απαιτεί το ρόλο **Foundry Project Manager**.
 
-Μια εκτελέσιμη έκδοση αυτού του παραδείγματος υπάρχει στο [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Για πλήρη αναλυτική παρουσίαση (πρωτόκολλο Invocations, προσαρμοσμένα σχήματα αιτημάτων και αντιμετώπιση προβλημάτων), δείτε [Host LangGraph agents as Foundry hosted agents](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+Μία εκτελέσιμη έκδοση αυτού του παραδείγματος βρίσκεται στο [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Για την πλήρη παρουσίαση (πρωτόκολλο Κλήσεων, προσαρμοσμένα σχήματα αιτημάτων, και αντιμετώπιση προβλημάτων), δείτε [Φιλοξενία πρακτόρων LangGraph ως φιλοξενούμενων πρακτόρων Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## Παραδείγματα Κώδικα 
 
-Παραδείγματα κώδικα για το Microsoft Agent Framework μπορείτε να βρείτε σε αυτό το αποθετήριο κάτω από τα αρχεία `xx-python-agent-framework` και `xx-dotnet-agent-framework`.
+Παραδείγματα κώδικα για το Microsoft Agent Framework μπορούν να βρεθούν σε αυτό το αποθετήριο στα αρχεία `xx-python-agent-framework` και `xx-dotnet-agent-framework`.
 
 ## Έχετε Περισσότερες Ερωτήσεις για το Microsoft Agent Framework;
 
-Ελάτε στο [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) για να συναντήσετε άλλους μαθητές, να παρακολουθήσετε ώρες γραφείου και να λύσετε τις ερωτήσεις σας για τους AI Agents.
+Συμμετάσχετε στο [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) για να συναντήσετε άλλους μαθητές, να παρακολουθήσετε ώρες γραφείου και να λάβετε απαντήσεις στις ερωτήσεις σας για τους AI Agents.
 ## Προηγούμενο Μάθημα
 
 [Μνήμη για AI Agents](../13-agent-memory/README.md)
 
 ## Επόμενο Μάθημα
 
-[Δημιουργία Agents Χρήσης Υπολογιστών (CUA)](../15-browser-use/README.md)
+[Κατασκευή Πρακτόρων Χρήσης Υπολογιστή (CUA)](../15-browser-use/README.md)
 
 ---
 
