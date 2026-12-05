@@ -1,18 +1,18 @@
-# 🎯 الگوهای برنامه‌ریزی و طراحی با Azure OpenAI (Responses API) (.NET)
+# 🎯 الگوهای برنامه‌ریزی و طراحی با Azure OpenAI (API پاسخ‌ها) (.NET)
 
 ## 📋 اهداف یادگیری
 
-این دفترچه‌کار الگوهای برنامه‌ریزی و طراحی در سطح سازمانی را برای ساخت عوامل هوشمند با استفاده از Microsoft Agent Framework در .NET با Azure OpenAI (Responses API) نشان می‌دهد. شما می‌آموزید که چگونه عواملی بسازید که می‌توانند مسائل پیچیده را تجزیه کنند، راه‌حل‌های چند مرحله‌ای برنامه‌ریزی کنند، و فرایندهای پیچیده را با ویژگی‌های سازمانی .NET اجرا کنند.
+این دفترچه یادداشت الگوهای برنامه‌ریزی و طراحی در سطح سازمانی برای ساخت عوامل هوشمند با استفاده از چارچوب Agent مایکروسافت در .NET با Azure OpenAI (API پاسخ‌ها) را نشان می‌دهد. شما یاد خواهید گرفت چگونه عواملی بسازید که بتوانند مسائل پیچیده را تجزیه‌ و تحلیل کنند، راه‌حل‌های چندمرحله‌ای برنامه‌ریزی کنند و گردش‌کارهای پیشرفته را با ویژگی‌های سازمانی .NET اجرا کنند.
 
-## ⚙️ پیش‌نیازها و راه‌اندازی
+## ⚙️ پیش‌نیازها و تنظیمات
 
 **محیط توسعه:**
-- .NET 9.0 SDK یا بالاتر
-- Visual Studio 2022 یا VS Code همراه با افزونه C#
-- یک اشتراک Azure با منبع Azure OpenAI و استقرار مدل
-- Azure CLI — ورود با فرمان `az login`
+- SDK نسخه 9.0 یا بالاتر برای .NET
+- Visual Studio 2022 یا VS Code با افزونه C#
+- یک اشتراک Azure با یک منبع Azure OpenAI و یک استقرار مدل
+- Azure CLI — وارد شوید با `az login`
 
-**وابستگی‌های مورد نیاز:**
+**وابستگی‌های موردنیاز:**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -22,7 +22,7 @@
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**پیکربندی محیط (.env file):**
+**تنظیمات محیط (.env):**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,17 +30,17 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## اجرای کد
 
-این درس شامل پیاده‌سازی برنامه تک‌فایلی .NET است. برای اجرای آن:
+این درس شامل پیاده‌سازی برنامه تک فایلی .NET است. برای اجرای آن:
 
 ```bash
-# فایل را اجرایی کنید (لینوکس/مک‌اواس)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# برنامه را اجرا کنید
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
-یا از فرمان dotnet run استفاده کنید:
+یا از دستور dotnet run استفاده کنید:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -50,17 +50,17 @@ dotnet run 07-dotnet-agent-framework.cs
 
 پیاده‌سازی کامل در `07-dotnet-agent-framework.cs` موجود است که نشان می‌دهد:
 
-- بارگذاری پیکربندی محیط با DotNetEnv
-- پیکربندی کلاینت Azure OpenAI و ایجاد عامل هوش مصنوعی با استفاده از `GetChatClient().AsAIAgent()`
-- تعریف مدل‌های داده ساخت‌یافته (Plan و TravelPlan) با سریال‌سازی JSON
-- ایجاد عامل هوش مصنوعی با خروجی ساخت‌یافته با استفاده از JSON schema
-- اجرای درخواست‌های برنامه‌ریزی با پاسخ‌های نوع-ایمن
+- بارگذاری تنظیمات محیطی با DotNetEnv
+- پیکربندی کلاینت Azure OpenAI و ساخت یک عامل هوش مصنوعی با `GetChatClient().AsAIAgent()`
+- تعریف مدل‌های داده ساختاریافته (Plan و TravelPlan) با سریال‌سازی JSON
+- ساخت عامل هوش مصنوعی با خروجی ساختاریافته با استفاده از طرح JSON
+- اجرای درخواست‌های برنامه‌ریزی با پاسخ‌های نوع‌امن
 
 ## مفاهیم کلیدی
 
-### برنامه‌ریزی ساختاریافته با مدل‌های نوع-ایمن
+### برنامه‌ریزی ساختاریافته با مدل‌های نوع‌امن
 
-عامل از کلاس‌های C# برای تعریف ساختار خروجی‌های برنامه‌ریزی استفاده می‌کند:
+عامل از کلاس‌های C# برای تعریف ساختار خروجی برنامه‌ریزی استفاده می‌کند:
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema برای خروجی‌های ساخت‌یافته
+### طرح JSON برای خروجی‌های ساختاریافته
 
-عامل به گونه‌ای پیکربندی شده است که پاسخ‌هایی مطابق با طرح TravelPlan بازگرداند:
+عامل برای بازگشت پاسخ‌هایی مطابق با طرح TravelPlan پیکربندی شده است:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### دستورالعمل‌های عامل برنامه‌ریزی
+### دستورالعمل‌های عامل برنامه‌ریز
 
-عامل به عنوان هماهنگ‌کننده عمل می‌کند و وظایف را به زیرعامل‌های تخصصی واگذار می‌کند:
+برنامه‌ریز دستورالعمل‌های تعیین مسیر خود را از طریق `ChatOptions.Instructions` دریافت می‌کند و از آنها برای تخصیص زیرکارها به عوامل فهرست‌شده زیر استفاده می‌کند.
 
 - FlightBooking: برای رزرو پروازها و ارائه اطلاعات پرواز
 - HotelBooking: برای رزرو هتل‌ها و ارائه اطلاعات هتل
 - CarRental: برای رزرو خودرو و ارائه اطلاعات اجاره خودرو
-- ActivitiesBooking: برای رزرو فعالیت‌ها و ارائه اطلاعات مربوط به فعالیت‌ها
+- ActivitiesBooking: برای رزرو فعالیت‌ها و ارائه اطلاعات فعالیت‌ها
 - DestinationInfo: برای ارائه اطلاعات درباره مقاصد
 - DefaultAgent: برای رسیدگی به درخواست‌های عمومی
 
 ## خروجی مورد انتظار
 
-زمانی که عامل را با یک درخواست برنامه‌ریزی سفر اجرا کنید، درخواست را تحلیل کرده و یک برنامه ساختاریافته با تخصیص مناسب وظایف به عامل‌های تخصصی تولید می‌کند، قالب‌بندی شده به صورت JSON که با طرح TravelPlan مطابقت دارد.
+وقتی عامل را با درخواست برنامه‌ریزی سفر اجرا کنید، درخواست را تحلیل می‌کند و یک برنامه ساختاریافته با تخصیص وظایف مناسب به عوامل تخصصی تولید می‌کند، که به فرمت JSON مطابق با طرح TravelPlan است.
 
 ---
 

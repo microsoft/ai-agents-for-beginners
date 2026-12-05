@@ -2,316 +2,323 @@
 
 ![Kuunda Maajenti wa AI wa Ndani](../../../translated_images/sw/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Somo lililopita lilipanua maajenti hadi *wingu*. Hili linawaweka *chini* kwenye mashine moja. Mwisho utakuwa na msaidizi wa uhandisi anayefanya kazi anayefikiria, anaita zana, husoma faili zako, na kutafuta nyaraka zako — **bila wito hata mmoja wa inference kwenye wingu.**
+Somo lililopita liliweza kuongeza maajenti *juu* katika wingu. Hili linaweka maajenti *chini* kwenye mashine moja. Mwishoni utakuwa na msaidizi wa uhandisi anayeweza kufikiria, kuitisha zana, kusoma faili zako, na kutafuta nyaraka zako — **bila kuita chochote cha matumizi ya wingu.**
 
-Kwa nini ungependa hilo? Sababu tatu zinazoibuka mara kwa mara katika kazi halisi za uhandisi:
+Kwa nini ungependa hilo? Sababu tatu zinazoibuka mara kwa mara katika kazi halisi ya uhandisi:
 
-- **Faragha.** Msimbo na nyaraka hazitoki kabisa kwenye mashine. Hakuna ombi, hakuna kipande, hakuna data ya mteja inayovuka mpaka wa mtandao.
-- **Gharama.** Inference ya ndani haina gharama kwa kila tokeni. Unaweza kurudia kazi siku nzima kwa bei ya umeme tu.
-- **Kutokuwa mtandaoni.** Katika ndege, katika kituo salama, au wakati wa hitilafu, ajenti bado hufanya kazi.
+- **Faragha.** Msimbo na nyaraka hazitoki kamwe kwenye mashine. Hakuna maelekezo, kipande kidogo, au data ya mteja kinachovuka hifadhi ya mtandao.
+- **Gharama.** Mafanikio ya ndani hayana bili kwa kila alama. Unaweza kufanya marekebisho siku nzima kwa gharama ya umeme.
+- **Bila Mtandao.** Ndani ya ndege, katika sehemu salama, au wakati wa kukatika huduma, maajenti bado yanafanya kazi.
 
-Jambo la kuchukua ni kwamba unabadilisha mfano wa wingu wa kiwango cha juu kwa **Mfano Mdogo wa Lugha (SLM)** unaoendesha kwenye CPU, GPU, au NPU yako. Somo hili linaangazia kujenga maajenti ambao ni *wazuri* ndani ya kikomo hicho badala ya kudanganya kuwa kikomo hakipo.
+Jambo la kubeba ni kuwa unabadili modeli bora ya wingu kwa **Modeli Ndogo ya Lugha (SLM)** inayotumia CPU, GPU, au NPU yako. Somo hili ni kuhusu kujenga maajenti walio *wazuri* ndani ya kikomo hicho badala ya kup pretending kwamba kikomo hakipo.
 
 ## Utangulizi
 
-Somo hili litashughulikia:
+Somo hili litajumuisha:
 
-- **Mifano Midogo ya Lugha (SLMs)** — ni nini, wanapong’ara wapi, na wapi hawafanyi vizuri.
-- **Microsoft Foundry Local** — runtime inayopakua na kuhudumia mifano kifaa ndani kupitia **API inayolingana na OpenAI**.
-- **Mifano ya kuitwa kazi ya Qwen** — SLMs zinazotoa wito wa zana kwa uhakika, jambo linalorahisisha maajenti wa ndani (si tu mazungumzo ya ndani).
-- **Zana za ndani, RAG ya ndani, na MCP ya ndani** — kutoa uwezo kwa ajenti bila wingu.
-- **Mifumo mchanganyiko** — wakati wa kuweka mambo ndani na wakati wa kufikia wingu.
+- **Modeli Ndogo za Lugha (SLMs)** — ni nini, wanapopendelewa, na wanaposhindwa.
+- **Microsoft Foundry Local** — jukwaa linalopakua na kuendesha modeli kwenye kifaa kupitia **API inayoungwa mkono na OpenAI**.
+- **Modeli za kuitisha kazi za Qwen** — SLMs zinazotoa kwa uhakika mwito wa zana, na ndio kinachowezesha *maajenti wa ndani* (si chat tu wa ndani).
+- **Zana za ndani, RAG ya ndani, na MCP ya ndani** — kutoa uwezo wa maajenti bila wingu.
+- **Mifumo mchanganyiko** — lini kuweka vitu ndani na lini kufikia wingu.
 
 ## Malengo ya Kujifunza
 
 Baada ya kumaliza somo hili, utajua jinsi ya:
 
-- Eleza faida na hasara za SLM na chagua matumizi yanayofaa ya maajenti wa ndani.
-- Hudumia mfano wa Qwen kwa ndani kwa kutumia Foundry Local na uunganishwe kupitia kiunganishi kinacholingana na OpenAI.
-- Jenga ajenti wa kuitwa zana anayefanya kazi kabisa kwenye eneo lako la kazi.
-- Ongeza RAG ya ndani juu ya nyaraka zako mwenyewe kwa kutumia hifadhidata ya vector za ndani (Chroma).
-- Unganisha ajenti na seva ya MCP ya ndani na fanya mantiki juu ya miundo mchanganyiko ya ndani/wingu.
+- Eleza faida na hasara za SLMs na chagua matukio yanayofaa ya matumizi ya maajenti wa ndani.
+- Hudumia modeli ya Qwen ndani kwa Foundry Local na ungana nayo kupitia mtandao unaoendana na OpenAI.
+- Jenga maajenti wa kuitisha zana anayefanya kazi kabisa kwenye kompyuta yako.
+- Ongeza RAG ya ndani juu ya nyaraka zako binafsi kwa kutumia hifadhidata ya vekta ya ndani (Chroma).
+- Unganisha maajenti na seva ya MCP ya ndani na fikiri kuhusu miundo ya mchanganyiko ya ndani/wingu.
 
-## Masharti ya Awali
+## Mahitaji ya awali
 
-Somo hili linadhani umemaliza masomo ya awali na unajua:
+Somo hili linadhani umefanya masomo ya awali na uko mzuri na:
 
-- [Matumizi ya Zana](../04-tool-use/README.md) (Somo 4) na [Agentic RAG](../05-agentic-rag/README.md) (Somo 5).
-- [Itifaki za Agentic / MCP](../11-agentic-protocols/README.md) (Somo 11).
-- [Mfumo wa Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Somo 14).
+- [Matumizi ya Zana](../04-tool-use/README.md) (Somo la 4) na [Agentic RAG](../05-agentic-rag/README.md) (Somo la 5).
+- [Itifaki za Agentic / MCP](../11-agentic-protocols/README.md) (Somo la 11).
+- [Mfumo wa Agent wa Microsoft](../14-microsoft-agent-framework/README.md) (Somo la 14).
 
 Pia utahitaji:
 
-- Kituo cha mtaalamu wa maendeleo. **RAM ya GB 8 ni chini kabisa inayowezekana**; GB 16+ ni ya starehe. GPU au NPU ni msaada lakini si lazima.
-- **Microsoft Foundry Local** imewekwa (angalia sehemu ya usaidizi hapa chini).
-- Python 3.12+ na vifurushi vilivyomo kwenye hifadhidata [`requirements.txt`](../../../requirements.txt), pamoja na `foundry-local-sdk`, `openai`, na `chromadb` kwa somo hili.
+- Kituo cha wafanyabiashara. **8 GB RAM ni kiwango cha chini cha kweli**; 16 GB+ ni starehe. GPU au NPU husaidia lakini si lazima.
+- **Microsoft Foundry Local** imewekwa (angalia sehemu ya usanidi hapa chini).
+- Python 3.12+ na vifurushi vilivyoko kwenye hifadhidata [`requirements.txt`](../../../requirements.txt), pamoja na `foundry-local-sdk` (2.x), `openai`, na `chromadb` kwa somo hili.
 
-## Mifano Midogo ya Lugha: Zana Sahihi kwa Kazi ya Ndani
+## Modeli Ndogo za Lugha: Zana Sahihi kwa Kazi za Ndani
 
-Mfano mkubwa wa wingu una parameta mamia ya bilioni na kituo cha data nyuma yake. SLM ina parameta chache bilioni na inapaswa kuendeshwa kwenye RAM ya kompyuta yako ya kubebeka. Tofauti hiyo huweka matarajio wazi.
+Modeli bora ya wingu ina mabilioni ya vigezo na kituo cha data nyuma yake. SLM ina mabilioni machache ya vigezo na lazima iendane na RAM ya kompyuta yako ya mkononi. Tofauti hiyo inaweka matarajio wazi.
 
 **SLMs ni nzuri kwa:**
 
-- Kazi zilizo wazi na zilizopangwa — ushy分類i, uchukuzi, muhtasari wa hati inayojulikana.
-- **Kuitwa kwa zana** — kuamua ni kazi gani kuitwa na kwa hoja gani.
-- Kurudia haraka, kwa gharama ndogo, kwa faragha kwenye data yako mwenyewe.
+- Miradi iliyo na muundo na mipaka — upangaji, uchukaji, muhtasari wa hati inayojulikana.
+- **Kuitisha zana** — kuamua ni kazi gani kuitishwa na na vigezo gani.
+- Marudio ya haraka, nafuu, na ya faragha juu ya data yako mwenyewe.
 
 **SLMs ni dhaifu kwa:**
 
-- Mantiki isiyo na kikomo, hatua nyingi mbili au zaidi katika muktadha mkubwa.
-- Maarifa mapana ya dunia (wameona kidogo na kusahau zaidi).
+- Ufafanuzi wa masuala yasiyo na mwisho, msururu wa hatua nyingi katika muktadha mkubwa.
+- Maarifa mapana ya dunia (wameona kidogo, na hukumbuka kidogo).
 
-Mkakati wa kushinda kwa maajenti wa ndani ni: **uwaache SLM kuratibu, na ziache zana zikamilishe kazi kubwa.** Mfano hauhitaji *kujua* msimbo wako — unahitaji kujua wakati wa kuita `read_file` na `search_docs`. Hii inalingana na nguvu za SLM.
+Mkakati wa kushinda kwa maajenti wa ndani ni: **acha SLM iangalie mchakato, na zana ziite mzigo mkubwa.** Modeli haina haja ya *kujua* msimbo wako — inahitaji kujua lini kuitisha `read_file` na `search_docs`. Hii inaendana moja kwa moja na nguvu za SLM.
 
 ```mermaid
 flowchart LR
-    U[Mtaalamu wa Maendeleo] --> A[Wakala wa SLM wa Mitaa]
-    A -->|anaamua chombo gani| T1[soma_faili]
-    A -->|anaamua chombo gani| T2[tafuta_hati RAG]
-    A -->|anaamua chombo gani| T3[chambua_msimbo]
+    U[Developer] --> A[Local SLM Agent]
+    A -->|decides which tool| T1[read_file]
+    A -->|decides which tool| T2[search_docs RAG]
+    A -->|decides which tool| T3[analyze_code]
     T1 --> A
     T2 --> A
     T3 --> A
-    A --> R[Jibu, kikamilifu kwenye kifaa]
+    A --> R[Answer, fully on-device]
 ```
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** ni runtime nyepesi inayopakua, kusimamia, na kuhudumia mifano kabisa kwenye mashine yako. Kipengele chake muhimu kwetu ni kwamba huweka wazi **kiunganishi cha HTTP kinacholingana na OpenAI** — maana yake ni SDK ya OpenAI na wateja wa Microsoft Agent Framework wanaweza kuifanya kazi kwa kubadilisha tu `base_url`. Kila kitu ulichojifunza kuhusu kujenga maajenti kinaelekezwa moja kwa moja; kiunganishi tu ndicho kinachobadilika kutoka wingu hadi `localhost`.
+**Microsoft Foundry Local** ni runtime nyepesi inayopakua, kusimamia, na kuhudumia modeli kabisa kwenye mashine yako. Sifa muhimu kwetu ni kwamba inaonyesha **kiolesura cha HTTP kinachoendana na OpenAI** — maana yake SDK ya OpenAI na mteja wa Microsoft Agent Framework wa OpenAI hufanya kazi nayo kwa kubadilisha tu `base_url`. Kila kitu ulichochunguza kuhusu kujenga maajenti kinahamia moja kwa moja; tofauti ni kiolesura kinachohamishwa kutoka wingu kwenda `localhost`.
 
-Foundry Local pia huchagua ujenzi bora wa mfano kwa vifaa vyako moja kwa moja — ujenzi wa CPU, ujenzi wa CUDA/GPU, au ujenzi wa NPU — kwa hiyo huna haja ya kuboresha kila mashine kwa mkono.
+Foundry Local pia huchagua jengo bora zaidi la modeli kwa vifaa vyako moja kwa moja — jengo la CPU, jengo la CUDA/GPU, au jengo la NPU — hivyo hauhitaji kuboresha kwa mkono kila mashine.
 
-### Mipangilio
+### Usanidi
 
-Sakinisha Foundry Local (angaliza [nyaraka](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) kwa OS yako), kisha thibitisha inafanya kazi:
+Sakinisha Foundry Local (angalia [nakala](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) kwa OS yako), kisha thibitisha inafanya kazi:
 
 ```bash
-# Sakinisha (mfano; fuata nyaraka za jukwaa lako)
+# Install (example; follow the docs for your platform)
 winget install Microsoft.FoundryLocal      # Windows
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
-# Pakua na endesha mfano wa Qwen, kisha anza huduma ya hapa hapa
-foundry model run qwen2.5-7b-instruct
+# Download and run a Qwen model, then start the local service
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Mara huduma inaendesha unapata kiunganishi cha ndani kinacholingana na OpenAI (kawaida `http://localhost:PORT/v1`). Daftari la maelezo linatumia `foundry-local-sdk` kugundua kiunganishi moja kwa moja, kwa hiyo hutalazimika kuandika nambari ya bandari kikaboni.
+Mara huduma inapoanzishwa utakuwa na kiolesura cha ndani kinachoendana na OpenAI (kawaida `http://localhost:PORT/v1`). Daftari hutumia `foundry-local-sdk` kupakua na kupakia modeli na kuanzisha kiolesura, kisha husoma URL kutoka SDK, hivyo hauhitaji kuweka nambari ya bandari wazi.
 
-## Qwen Kuitwa kwa Kazi: Kwa Nini Ni Muhimu
+## Kuitisha Kazi kwa Qwen: Kwa Nini Ni Muhimu
 
-Ajenti ni ajenti tu ikiwa anaweza kuitwa zana. SLM nyingi zinaweza kuzungumza lakini kutoa wito wa zana usioaminika na wenye muundo mbaya. Mifano ya **Qwen** imetengenezwa kwa kuitwa kazi na kutoa muundo mzuri wa wito wa zana mara kwa mara — ndiyo hasa inavyoifanya mfano wa mazungumzo wa ndani kuwa *ajenti* wa ndani.
+Mwakilishi ni wakilishi tu ikiwa anaweza kuitisha zana. SLM nyingi zinaweza kuzungumza lakini hutunga miito ya zana isiyo sahihi au isiyo simama. Modeli za **Qwen** zimefundishwa kuitisha kazi na zimetengeneza muundo wa miito ya zana yenye usahihi mara kwa mara — na ndiyo kinachofanya modeli ya mazungumzo ya ndani kuwa *mwakilishi wa ndani*.
 
-Mzunguko ni wa kawaida wa kuweka wito wa zana unayojua, tu ukifanyika kifaa ndani:
+Mtiririko ni mzunguko wa kawaida wa kuitisha zana unaojulikana, ukifanya kazi ndani ya kifaa:
 
 ```mermaid
 sequenceDiagram
-    participant U as Mtumiaji
-    participant A as Wakala wa Qwen (mitaa)
-    participant T as Zana ya Mtaa
-    U->>A: "auth.py hufanya nini?"
-    A->>A: Amua: piga read_file
+    participant U as User
+    participant A as Qwen Agent (local)
+    participant T as Local Tool
+    U->>A: "What does auth.py do?"
+    A->>A: Decide: call read_file
     A->>T: read_file("auth.py")
-    T-->>A: maudhui ya faili
-    A->>A: Fikiria juu ya maudhui
-    A-->>U: Maelezo
+    T-->>A: file contents
+    A->>A: Reason over contents
+    A-->>U: Explanation
 ```
 
 ## RAG ya Ndani
 
-Utafutaji nyaraka ndio sehemu maajenti wa ndani hupata thamani yao. Badala ya kutegemea SLM kukumbuka nyaraka za mfumo wako, unaweka nyaraka hizo kwenye **hifadhidata ya vector ya ndani** na kumruhusu ajenti kurudisha sehemu husika anapohitaji.
+Utafutaji wa nyaraka ndio sehemu maajenti wa ndani hukusanya thamani yao. Badala ya kutegemea SLM kuzirai hati za mfumo wako, unaweka hati hizo ndani ya **hifadhidata ya vekta ya ndani** na ukamruhusu maajenti kurejea vipande vinavyohitajika kwa mahitaji.
 
-Tunatumia **Chroma**, duka la vector lililo ndani linaloendesha kwa pamoja bila seva ya kusimamia. Mchoro mzima ni wa ndani kabisa: mfano wa embedding wa ndani → vector za ndani → upataji wa ndani → SLM ya ndani.
+Tunatumia **Chroma**, hifadhi ya vekta iliyojumuishwa inayotumika ndani ya mchakato bila seva ya kusimamia. Mkutano ni wa ndani kabisa: modeli ya kuingiza ndani → vekta za ndani → upatikanaji wa ndani → SLM ya ndani.
 
 ```mermaid
 flowchart TB
-    D[Nyaraka / msimbo wako] --> E[Mfano wa ufungaji wa ndani]
-    E --> V[(Chroma vector DB - kwenye diski)]
-    Q[Swali la wakala] --> QE[Weka swali ndani ya mfumo]
+    D[Your docs / code] --> E[Local embedding model]
+    E --> V[(Chroma vector DB - on disk)]
+    Q[Agent query] --> QE[Embed query locally]
     QE --> V
-    V -->|vipande bora-k| A[Wakala wa Qwen]
-    A --> Ans[Jibu lililo thibitishwa]
+    V -->|top-k chunks| A[Qwen agent]
+    A --> Ans[Grounded answer]
 ```
 
-Hii ni mfano sawa wa Agentic RAG kutoka Somo 5 — mabadiliko pekee ni kwamba kila kipengele kinaendesha kwenye mashine yako.
+Hii ni mfano wa Agentic RAG kutoka Somo la 5 — mabadiliko pekee ni kwamba kila sehemu inakimbia kwenye mashine yako.
 
 ## Seva za MCP za Ndani
 
-[MCP](../11-agentic-protocols/README.md) ni usafirishaji, si huduma ya wingu. Seva ya MCP inaweza kuendesha kama mchakato wa ndani kwenye `stdio`, ikionyesha zana kwa ajenti yako kupitia itifaki ya kawaida. Hii inakuwezesha kutumia mifumo inayokua ya seva za MCP — upatikanaji wa mfumo wa faili, operesheni za git, kuulizia hifadhidata — kabisa bila mtandao.
+[MCP](../11-agentic-protocols/README.md) ni njia ya usafirishaji, si huduma ya wingu. Seva ya MCP inaweza kuendeshwa kama mchakato wa ndani kwenye `stdio`, ikitoa zana kwa maajenti wako kupitia itifaki ya kawaida. Hii inakuwezesha kutumia upya ekosistimu inayokua ya seva za MCP — ufikiaji wa faili, shughuli za git, maswali ya hifadhidata — zote bila mtandao.
 
-Hali ya usalama ni tofauti na wingu, lakini haiko mbali: seva ya MCP ya ndani bado inaendesha na ruhusa za mtumiaji wako, kwa hiyo fikia kile inaweza kugusa (direktori ya mradi, sio folda yako yote nyumbani) na chukua mazao yake kama ingizo la kuangalia kabla ya kutenda.
+Hali ya usalama ni tofauti na wingu, lakini si haina: seva ya MCP ya ndani bado inaendesha kwa ruhusa za mtumiaji wako, kwa hiyo pima ni nini inaweza kugusa (direktori ya mradi, si folda yako yote ya nyumbani) na tumia matokeo yake kama ingizo la kuthibitisha.
 
-## Mifumo Mchanganyiko ya Wingu na Ndani
+## Mifumo Mchanganyiko wa Wingu-na-Ndani
 
-Kwanza ni kwa ndani si kwamba ni kwa ndani tu. Mifumo imara huandaa kulingana na hali na ugumu:
+Kwanza ndani si lazima maana yake ni ndani tu. Mifumo iliyokomaa hutoa njia kulingana na ugumu na usiri:
 
-| Hali | Wapi inaendesha |
+| Hali | Huko inafanyika |
 | --- | --- |
-| Msimbo / data nyeti, au kutokuwa mtandaoni | **SLM ya Ndani** |
-| Kazi rahisi na iliyojumlishwa | **SLM ya Ndani** (gharama nafuu, haraka) |
-| Mantiki ngumu ya hatua nyingi kwenye data isiyo nyeti | **Mfano wa Wingu** |
-| Kila kitu, wakati hitilafu | **SLM ya Ndani** (kuharibika kwa heshima) |
+| Msimbo/data wa siri, au bila mtandao | **SLM ya ndani** |
+| Kazi rahisi, iliyo na mipaka | **SLM ya ndani** (nafuu, haraka) |
+| Ufafanuzi mgumu wa hatua nyingi juu ya data isiyo ya siri | **Modeli ya wingu** |
+| Kila kitu, wakati wa kukatika huduma | **SLM ya ndani** (upungufu mzuri) |
 
-Hii inafanana na wazo la **uuratibu wa mfano** kutoka Somo 16 — isipokuwa mmoja wa "mifano" sasa ni mashine yako. Muundo thabiti huhama ndani inaposhindwa wingu, kwa hiyo ajenti hupungua ubora badala ya kushindwa kabisa.
+Hii inafanana na wazo la **kupangilia modeli** kutoka Somo la 16 — isipokuwa moja ya "modeli" ni mashine yako mwenyewe. Muundo imara hurudi kwenye ndani wakati wingu haupatikani, hivyo maajenti hupungua ubora badala ya kushindwa kabisa.
 
 ```mermaid
 flowchart LR
-    Q[Ombi] --> S{Nyeti au nje ya mtandao?}
-    S -->|ndiyo| L[SLM ya Mtaa]
-    S -->|hapana| C{Inahitaji mantiki ya kina?}
-    C -->|hapana| L
-    C -->|ndiyo| Cloud[Mfano wa Wingu]
-    L --> Out[Jibu]
+    Q[Request] --> S{Sensitive or offline?}
+    S -->|yes| L[Local SLM]
+    S -->|no| C{Needs deep reasoning?}
+    C -->|no| L
+    C -->|yes| Cloud[Cloud model]
+    L --> Out[Response]
     Cloud --> Out
 ```
 
 ## Maabara ya Vitendo: Msaidizi wa Uhandisi wa Ndani
 
-Fungua [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) na ifanyie kazi. Utajenga **msaidizi wa uhandisi wa ndani** anayefanya kazi kabisa kwenye eneo lako la kazi na anaweza:
+Fungua [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) na fanya kazi nayo. Utajenga **msaidizi wa uhandisi wa ndani** anayeendesha kabisa kwenye kompyuta yako na anaweza:
 
-1. **Kuita zana** — kupitia kuitwa kwa kazi ya Qwen kupitia Foundry Local.
-2. **Kuendesha operesheni za faili za ndani** — orodha na usome faili katika direktori ya mradi.
-3. **Chambua msimbo** — ripoti vipimo vya msingi kwenye faili ya chanzo.
-4. **Tafuta nyaraka** — RAG ya ndani juu ya folda ya nyaraka na Chroma.
-5. **Tumia MCP** — ungana na seva ya MCP ya ndani (na kuruka kwa heshima ikiwa hakuna iliyosanidiwa).
+1. **Kuitisha zana** — kupitia kuitisha kazi ya Qwen kupitia Foundry Local.
+2. **Kufanya kazi za faili za ndani** — orodhesha na soma faili katika directory ya mradi.
+3. **Chambua msimbo** — ripoti takwimu za msingi juu ya faili la chanzo.
+4. **Tafuta nyaraka** — RAG ya ndani juu ya folda ya nyaraka pamoja na Chroma.
+5. **Tumia MCP** — ungana na seva ya MCP ya ndani (kwa kuruka kwa hifadhi kama hakuna akaunti imewekwa).
 
-Hakuna inference ya wingu inayotumika wakati wowote.
+Hakuna matokeo ya wingu yanayotumika mahali popote.
 
-### Mwongozo
+### Maelekezo ya Hatua kwa Hatua
 
-Msaidizi huungana na Foundry Local kupitia kiunganishi kinacholingana na OpenAI, kwa hiyo msimbo wa ajenti unaonekana karibu sawa na somo la wingu — mteja tu anabadilika:
+Msaidizi anakutana na Foundry Local kupitia kiolesura kinachoendana na OpenAI, hivyo msimbo wa maajenti unaonekana karibu sawa na masomo ya wingu — tofauti ni mteja tu:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Foundry Local hugundua/hupakua mfano na hutupa nukta ya mwisho ya ndani.
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # api_key ni nafasi ya msingi ya ndani
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-Zana ni kazi za kawaida za Python zilizo na wigo wa direktori ya mradi:
+Zana ni kazi za kawaida za Python zenye mipaka kwenye folda ya mradi:
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
-Kumbuka ukaguzi wa sandbox — hata ndani, zana inayosoma njia za faili yoyote ni hatari. Daftari linahakikisha kila zana ina wigo wa mzizi wa mradi mmoja.
+Kumbuka ukaguzi wa sandbox — hata ndani, zana inayosoma njia yoyote ni hatari. Daftari linahifadhi kila zana ndani ya mizizi ya mradi mmoja.
 
-## Mtihani wa Maarifa
+## Ukaguzi wa Maarifa
 
-Jaribu kuelewa kabla ya kuendelea na kazi.
+Jaribu ufahamu wako kabla ya kuingia kwenye kazi.
 
-**1. Toa sababu mbili halisi za kuendesha ajenti kwa ndani badala ya wingu.**
-
-<details>
-<summary>Jibu</summary>
-
-Yoyote mbili kati ya: **faragha** (msimbo na data hazitoki kwenye mashine), **gharama** (hakuna bili kwa kila tokeni ya inference), na **uwezo wa kutokuwa mtandaoni** (hufanya kazi bila mtandao — ndani ya ndege, kituo salama, au wakati wa hitilafu). Vizingiti vya udhibiti/viongozaji vinavyozuia kutuma data nje ya kifaa ni sababu ya kawaida ya faragha.
-</details>
-
-**2. Mgawanyo wa kazi unaopendekezwa kati ya SLM na zana zake katika ajenti wa ndani ni ule gani, na kwa nini?**
+**1. Toa sababu mbili halisi za kuendesha wakala ndani badala ya wingu.**
 
 <details>
 <summary>Jibu</summary>
 
-Acha SLM **iratibu** (amua zana gani kuitwa na na hoja gani) na acha **zana zitendee kazi ngumu** (kusoma faili, kupata nyaraka, kuhesabu matokeo). SLM ni imara katika maamuzi yaliyofungwa kama uteuzi wa zana lakini dhaifu katika maarifa mapana na mantiki kwa hatua nyingi, kwa hiyo kutegemea zana ni kutumia nguvu zao.
+Mbali yoyote kati ya: **faragha** (msimbo na data hazitoki kamwe kwenye mashine), **gharama** (hakuna bili kwa kila alama), na **uwezo wa kufanya kazi bila mtandao** (inafanya kazi bila mtandao — ndani ya ndege, sehemu salama, au wakati wa kukatika huduma). Vizuizi vya sheria/vya utimilifu vinavyozuia kutuma data nje ya kifaa ni sababu ya kawaida kwa faragha.
 </details>
 
-**3. Nini kinachowezesha kutumia upya msimbo wa ajenti wa wingu na Foundry Local?**
+**2. Je, mgawanyiko uliopendekezwa wa kazi kati ya SLM na zana zake katika wakala wa ndani ni upi, na kwa nini?**
 
 <details>
 <summary>Jibu</summary>
 
-Foundry Local inaweka wazi **kiunganishi cha HTTP kinacholingana na OpenAI**. SDK ya OpenAI na mteja wa Agent Framework wa OpenAI hufanya kazi kwa kubadilisha `base_url` tu (na kutumia API key ya ndani ya kielekezi). Kila kitu kingine kuhusu msimbo wa ajenti hubaki sawa.
+Acha SLM **iandae mkakati** (amua ni zana gani kuita na na vigezo gani) na acha **zana zitende kazi nzito** (kusoma faili, kupata nyaraka, kuhesabu matokeo). SLM ni imara katika maamuzi yaliyo na mipaka kama kuchagua zana lakini dhaifu katika maarifa mapana na ufahamu wa hatua nyingi, hivyo kutegemea zana ni rahisi kwao.
 </details>
 
-**4. Kwa nini tunatumia mfano wa kuitwa kazi wa Qwen badala ya SLM yoyote?**
+**3. Nini kinachowezesha kutumia upya msimbo wa wakala wa wingu kwa Foundry Local?**
 
 <details>
 <summary>Jibu</summary>
 
-Kwa sababu ajenti lazima azalishaji wito wa zana unaoaminika na ulio na muundo mzuri. SLM nyingi zinaweza kuzungumza lakini hutoa wito za zana zisizo sahihi au zenye mpangilio mbaya. Mifano ya Qwen imetengenezwa kwa kuitwa kazi na hutoa wito vya zana vinavyolingana, jambo linaloifanya mfano wa mazungumzo wa ndani kuwa ajenti wa ndani anayefanya kazi.
+Foundry Local inaonyesha **kiolesura cha HTTP kinachoendana na OpenAI**. SDK ya OpenAI na mteja wa Agent Framework wa OpenAI hufanya kazi nayo kwa kubadilisha tu `base_url` (na kutumia funguo ya API ya ndani). Kile kingine kuhusu msimbo wa wakala kinabaki sawa.
 </details>
 
-**5. Katika pipeline ya RAG ya ndani, ni vipengele gani vinaendesha kwenye mashine?**
+**4. Kwa nini tuna tumia hasa modeli ya kuitisha kazi ya Qwen badala ya SLM yoyote?**
 
 <details>
 <summary>Jibu</summary>
 
-Vyote: mfano wa embedding, hifadhidata ya vector (Chroma, kwenye diski), hatua ya upataji, na SLM. Nyaraka zimewekwa ndani, kuhifadhiwa ndani, kupatikana ndani, na kufikiriwa na mfano wa ndani — hakuna kipengele kinachogusa wingu.
+Kwa sababu wakala lazima achapishe **miito ya zana** yenye uhakika na iliyo sawa. SLM nyingi zinaweza kuzungumza lakini kutoa miundo isiyo sahihi au isiyo thabiti ya miito ya zana. Modeli za Qwen zimefundishwa kuitisha kazi na kutoa miito ya zana iliyopangwa, na hilo ndilo linayofanya modeli ya mazungumzo ya ndani kuwa wakala wa ndani anayeweza kufanya kazi.
 </details>
 
-**6. Seva ya MCP ya ndani inaendesha kwenye mashine yako. Je, hiyo inafanya ipatikane salama kiotomatiki? Ni tahadhari gani bado unapaswa kuchukua?**
+**5. Katika mchakato wa RAG ya ndani, ni vipengele gani vinavyotumia mashine?**
 
 <details>
 <summary>Jibu</summary>
 
-Hapana. Seva ya MCP ya ndani inaendesha kwa ruhusa za mtumiaji wako, kwa hiyo inaweza kugusa chochote unachoweza. Iweke katika wigo wa kile inachohitaji (kwa mfano, direktori moja ya mradi badala ya folda yako yote nyumbani) na chukulia mazao yake kama ingizo za kuangalia kabla ya kuchukua hatua.
+Vyote: modeli ya kuingiza ndani, hifadhidata ya vekta (Chroma, disk), hatua ya upatikanaji, na SLM. Nyaraka zimeingizwa ndani, kuhifadhiwa ndani, kupatikana ndani, na kufikiriwa na modeli ya ndani — hakuna sehemu inayogusa wingu.
 </details>
 
-**7. Eleza kanuni ya usafirishaji mchanganyiko inayojumuisha mfano wa ndani.**
+**6. Seva ya MCP ya ndani inaendesha kwenye mashine yako. Je, hiyo inafanya kuwa salama moja kwa moja? Ni tahadhari gani bado unapaswa kuchukua?**
 
 <details>
 <summary>Jibu</summary>
 
-Peleka maombi nyeti au yasiyo mtandaoni kwa SLM ya ndani; peleka kazi rahisi zilizopangwa kwa SLM ya ndani kwa kasi na gharama; peleka mantiki ngumu ya hatua nyingi juu ya data isiyo nyeti kwa mfano wa wingu; na rudi kwa SLM ya ndani ikiwa wingu halipatikani kwa hiyo ajenti hupungua kwa heshima badala ya kushindwa. Hii ni uuratibu wa mfano (Somo 16) na mashine ya ndani kama moja ya mifano.
+Hapana. Seva ya MCP ya ndani inaendesha kwa ruhusa za mtumiaji wako, hivyo inaweza kugusa chochote unachoweza. Itenganishe na kile kinachohitajika (kwa mfano, folda moja ya mradi badala ya folda yako yote ya nyumbani) na tumia matokeo yake kama ingizo la kuthibitisha kabla ya kuyatumia.
 </details>
 
-**8. Ni kiasi gani cha chini cha RAM kinachofaa kwa kuendesha ajenti wa ndani katika somo hili, na RAM zaidi inakupa nini?**
+**7. Eleza kanuni ya kupangilia mchanganyiko yenye mantiki inayojumuisha modeli ya ndani.**
 
 <details>
 <summary>Jibu</summary>
 
-Karibu **GB 8** ni chini kabisa inayowezekana; GB 16+ ni ya starehe. RAM zaidi inakuwezesha kuendesha mifano mikubwa, yenye uwezo zaidi na kuhifadhi muktadha zaidi kwa kumbukumbu. GPU au NPU huchochea inference lakini si lazima — Foundry Local huchagua ujenzi wa CPU wakati hakuna kiimarishaji.
+Panga maombi yasiyo ya siri au yasiyo ya mtandao kwenda kwa SLM ya ndani; panga kazi rahisi zilizo na mipaka kwenda SLM ya ndani kwa kasi na gharama; panga mafanikio magumu ya mizunguko mingi juu ya data isiyo ya siri kwenda modeli ya wingu; na rudi kwa SLM ya ndani wakati wingu haupatikani ili wakala apunguze ubora kwa hila badala ya kushindwa kabisa. Hii ni upangaji wa modeli (Somo la 16) na mashine ya ndani kama mojawapo ya modeli.
 </details>
 
-## Kazi
+**8. Ni kiasi gani cha chini cha RAM kinachoweza kukubalika kwa kuendesha wakala wa ndani katika somo hili, na RAM zaidi inakupatia nini?**
 
-Panua msaidizi wa uhandisi wa ndani kuwa **mkaguzi wa nyaraka za ndani** kwa mradi mdogo wa chaguo lako (tumia moja ya folda za somo za repo hii kama unataka).
+<details>
+<summary>Jibu</summary>
+
+Takriban **8 GB** ni kiwango cha chini cha halisi; 16 GB+ ni starehe. RAM zaidi inakuwezesha kuendesha modeli kubwa na zenye uwezo zaidi na kuhifadhi muktadha zaidi akilini. GPU au NPU huongeza kasi ya ufafanuzi lakini si muhimu — Foundry Local huchagua jengo la CPU wakati hakuna kiimarishaji kinapatikana.
+</details>
+
+## Kazi ya Nyuma
+
+Panua msaidizi wa uhandisi wa ndani kuwa **mtathmini wa nyaraka wa ndani** kwa mradi mdogo wa chaguo lako (tumia moja ya folda za somo za hifadhidata hii kama unataka).
 
 Uwasilishaji wako unapaswa:
 
-1. **Orodha muhtasari wa hakiki / codex** halisi katika Chroma (angalau faili tano).
-2. **Ongeza zana ya `find_todos`** inayosaka maelezo ya `TODO`/`FIXME` katika mradi na kuyarudisha pamoja na safu ya faili na nambari ya mstari — ukihifadhi ukaguzi huo wa sandbox kama ilivyo `read_file`.
+1. **Weka faharasa ya folda halisi ya nyaraka/msimbo** katika Chroma (angalau faili tano).
+2. **Ongeza chombo cha `find_todos`** kinachochambua mradi kwa maoni ya `TODO`/`FIXME` na kurudisha nazo pamoja na faili na nambari ya mstari — huku ukihifadhi ukaguzi sawa wa sandbox kama `read_file`.
+3. **Muulize wakala maswali matatu** yanayomlazimisha kuunganisha zana: swali moja la RAG halisi, moja linalohitaji kusoma faili fulani, na moja linalohitaji kupata TODOs.
+4. **Ipendae**: pima muda wa kila jibu kati ya tatu na uandika ni kwa seli ya markdown. Ongea kama ucheleweshaji ni wa kupokelewa kwa mtiririko wako wa kazi uliokusudiwa.
 
-3. **Muulize wakala maswali matatu** yanayomlazimisha kuunganisha zana: swali moja safi la RAG, moja linalohitaji kusoma faili maalum, na moja linalohitaji kutafuta TODOs.
-4. **Pima**: pima kila jibu kati ya matatu na uandike kwenye seli ya markdown. Toa maoni kama ucheleweshaji ni wa kuvumilika kwa mtiririko wako wa kazi uliokusudiwa.
-
-Kisha andika aya fupi kuhusu **nini ungehamisha kwenda wingu na nini ungebaki eneo la karibu** kwa mkaguzi huyu, na kwanini. Utapimwa kama vipengele vya eneo la karibu vimeunganishwa vizuri na kama uamuzi wako mchanganyiko ni mzuri — si ubora wa mfano.
+Kisha andika aya fupi juu ya **ungebeba nini kwenda wingu na ungebaki na nini ndani ya kompyuta yako** kwa mtathmini huyu, na kwanini. Utatathminiwa kama vipengele vya ndani vimeunganishwa vizuri na kama ufikiraji wako wa mseto ni thabiti — si ubora wa modeli.
 
 ## Muhtasari
 
-Katika somo hili ulijenga wakala anayeendesha kikamilifu kwenye mashine yako mwenyewe:
+Katika somo hili uliunda wakala anayefanya kazi kikamilifu kwenye mashine yako mwenyewe:
 
-- **SLMs** hubadilisha upana kwa faragha, gharama, na utendaji wa offline — na hutoa ubora wanapokuwa **wakisambaza zana** badala ya kubeba maarifa yote wenyewe.
-- **Foundry Local** huhudumia mifano kwenye kifaa nyuma ya **sehemu ya mwisho inayolingana na OpenAI**, hivyo msimbo wako wa wakala wa wingu hubadilika kwa mabadiliko ya mstari mmoja.
-- **Mifano ya kupiga simu ya kazi ya Qwen** hufanya kazi ya kumuita zana eneo la karibu kuwa ya kuaminika — na hivyo kuwezesha *makala* ya eneo la karibu.
-- **RAG ya eneo la karibu** (Chroma) na **MCP ya eneo la karibu** hutoa uwezo kwa wakala bila kuondoka kwenye mashine.
-- **Mifumo mchanganyiko** hukuruhusu kupitisha kwa hisia na ugumu, na eneo la karibu kama mbadala mzuri.
+- **SLMs** hubadilisha upana kwa faragha, gharama, na uendeshaji wa mbali — na huchanua wakati wanapounda **zana** badala ya kubeba maarifa yote wenyewe.
+- **Foundry Local** huhudumia modeli kwenye kifaa nyuma ya **mwangalizi wa OpenAI unaolingana**, hivyo msimbo wako wa wakala wa wingu unahamia kwa mabadiliko ya mstari mmoja.
+- **Modeli za kuuita kazi za Qwen** hufanya simu za zana za ndani kuwa za kuaminika — na hivyo kuwezesha *wala wakala* wa ndani.
+- **Local RAG** (Chroma) na **MCP ya ndani** hutoa uwezo kwa wakala bila kutoka kwenye mashine.
+- **Mifumo mseto** hukuruhusu kupita njia kwa hisia na ugumu, ukiwa na ndani kama mbadala mzuri.
 
-Hii inakamilisha mzunguko wa utekelezaji: Somo la 16 liliinua wakala hadi Microsoft Foundry, na somo hili liliwapunguzia kwenye workstation moja. Somo lifuatalo linahusu jinsi ya kuzuia wakala waliotekelezwa.
+Hii inakamilisha mzunguko wa usambazaji: Somo la 16 liliinua wakala hadi Microsoft Foundry, na somo hili lilipunguza wakala hadi kwa workstation moja. Somo lijalo linaangazia jinsi ya kuweka wakala waliosambazwa salama.
 
-## Rasilimali Zaidi
+## Vyanzo Zaidi
 
 - <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Nyaraka za Microsoft Foundry Local</a>
 - <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Nyaraka za Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Mfumo wa Wakala wa Microsoft</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Nyaraka za kupiga simu ya kazi za Qwen</a>
-- <a href="https://modelcontextprotocol.io/" target="_blank">Itifaki ya Muktadha wa Mfano (MCP)</a>
+- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Muktadha wa Wakala wa Microsoft</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Nyaraka za kuita kazi za Qwen</a>
+- <a href="https://modelcontextprotocol.io/" target="_blank">Udhibiti wa Muktadha wa Modeli (MCP)</a>
 - <a href="https://docs.trychroma.com/" target="_blank">Hifadhidata ya vekta ya Chroma</a>
 
 ## Somo lililopita
 
-[Kuweka Wakala Wanaoweza Kupandishwa](../16-deploying-scalable-agents/README.md)
+[Kusambaza Wakala Wanaoweza Kupandishwa](../16-deploying-scalable-agents/README.md)
 
 ## Somo lijalo
 
-[Kuhifadhi Wakala wa AI](../18-securing-ai-agents/README.md)
+[Kuweka Wakala wa AI Salama](../18-securing-ai-agents/README.md)
 
 ---
 

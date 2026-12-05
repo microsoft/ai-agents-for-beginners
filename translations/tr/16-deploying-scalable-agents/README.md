@@ -63,6 +63,8 @@ Bu tabloyu aklınızda tutun. Aşağıdaki her bölüm bunlardan birine karşıl
 
 Sık sık birlikte kullanacağınız üç desen vardır.
 
+Üretim çalışma zamanı seçmeden önce [Ders 02'de Microsoft ajan türlerine genel bakış](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) karşılaştırın. Model, talimatlar ve araçlar yeterliyse Foundry prompt aracını seçin, kendi çerçevenize, duruma, ara yazılıma veya çoklu ajan orkestrasyonuna ihtiyacınız varsa barındırılan bir ajan seçin. Microsoft Copilot harness (önizleme) ile bir prompt ajanı, yönetilen çok adımlı dosya, araç ve beceri işleri ekler, ancak Microsoft bu önizlemeyi üretim iş yükleri için önermemektedir. Harness, ayrı bir ajan türü değil, bir prompt ajanı çalışma zamanı seçimidir.
+
 ### 1. İstemci Barındırmalı Ajanlar
 
 Ajan nesnesi *kendi* uygulama sürecinizin içindedir. Kodunuz model sağlayıcıyı doğrudan çağırır; mantık döngüsü servisinizde çalışır. Önceki tüm derslerde bu yöntem kullanıldı.
@@ -72,10 +74,10 @@ Ajan nesnesi *kendi* uygulama sürecinizin içindedir. Kodunuz model sağlayıc�
 
 ### 2. Barındırılan Ajanlar (Foundry Agent Service)
 
-Ajan, Microsoft Foundry'de *bir kaynak olarak kayıtlıdır*. Foundry mantık döngüsünü barındırır, threadleri saklar, içerik güvenliğini ve RBAC'yi uygular, ajanı Foundry portalında görünür hale getirir. Uygulamanız, thread oluşturup yanıtları okuyan ince bir istemci olur.
+Kendi ajan kodunuzu ve çerçevenizi bir konteyner içine paketleyin. Kodunuz muhakeme döngüsüne ve orkestrasyona sahiptir; Foundry konteynerı çalıştırır ve uç nokta, kimlik, ölçeklendirme ve gözlemlenebilirlik sağlar. Bu, Foundry'nin orkestrasyona da sahip olduğu prompt ajanından farklıdır.
 
-- **Ne zaman kullanılır**: Dayanıklılık, yerleşik gözlemlenebilirlik, yönetişim ve daha az operasyonel yüzey istendiğinde.
-- **Dezavantajı**: Yönetilen çalışma zamanı karşılığında daha az düşük seviyeli kontrol.
+- **Ne zaman kullanılır**: Foundry tarafından yönetilen barındırma ile kendi çerçevenize, duruma, ara yazılıma veya çoklu ajan orkestrasyonuna ihtiyacınız olduğunda.
+- **Dezavantajı**: Foundry barındırmayı yönetiyor olsa da, yine de ajan mantığınızı ve bağımlılıklarınızı koruyorsunuz.
 
 ### 3. Ajan İş Akışları
 
@@ -91,7 +93,7 @@ flowchart TB
     end
     subgraph P2[Hosted Agent]
         A2[Thin Client] --> F2[Foundry Agent Service]
-        F2 --> M2[Model + Tools + Thread Store]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
     subgraph P3[Agent Workflow]
         A3[Orchestrator] --> S1[Triage Agent]
@@ -300,7 +302,7 @@ Model, sistemin azınlığıdır — genellikle yaklaşık %20 olarak belirtilir
 <details>
 <summary>Cevap</summary>
 
-Yerleşik dayanıklılığa (kalıcı ve devam edebilen iş parçacıkları), gözlemlenebilirliğe, içerik güvenirliğine ve RBAC’a sahip yönetilen bir çalışma zamanı istiyorsanız ve akıl yürütme döngüsünün bazı düşük seviyeli kontrollerinden feragat edip daha az operasyonel yüzey alanı istiyorsanız Hosted Agent uygundur. Döngü üzerinde tam kontrole ihtiyacınız varsa veya ajanı mevcut bir backend'in içine gömüyorsanız istemci barındırılan tercih edilir.
+Kendi çerçevenizi ve muhakeme döngünüzü korumak, Foundry'nin konteyner barındırmayı, uç noktayı, ölçeklendirmeyi, kimliği ve gözlemlenebilirliği yönetmesini istiyorsanız barındırılan bir ajan seçin. Yine de kodunuzu ve bağımlılıklarınızı muhafaza edersiniz. O kodun kendi uygulama sürecinizde kalması gerekiyorsa istemci tarafından barındırılanı seçin; Foundry'nin orkestrasyona da sahip olmasını istiyorsanız prompt ajanı seçin.
 </details>
 
 **3. Ölçeklenebilir bir ajanın kendi işlem belleğinde durumsuz olması neden zorunludur?**

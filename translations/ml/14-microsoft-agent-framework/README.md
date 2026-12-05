@@ -50,6 +50,8 @@
 
 മൈക്രോസോഫ്റ്റ് ഏജന്റ് ഫ്രെയിംവർക്കിന്റെ പ്രധാന ആശയങ്ങളിൽ ഈ സവിശേഷതകൾ എങ്ങനെ പ്രയോഗിക്കപ്പെടുന്നതാണെന്ന് നോക്കാം.
 
+നിങ്ങളുടെ Microsoft Agent Framework കോഡ് ലൊക്കലായി പ്രവർത്തിപ്പിക്കുക, അതിനെ Microsoft Foundry-യിലേക്ക് ഹോസ്റ്റുചെയ്ത ഏജന്റായി വിന്യസിക്കുക, അല്ലെങ്കിൽ അത് Foundry പ്രൊംപ്റ്റ് ഏജന്റുമായി ബന്ധിപ്പിക്കുക. പ്രൊംപ്റ്റ് ഏജന്റിനൊപ്പം, Foundry ആ ഏജന്റിന്റെ ഓർക്കസ്ട്രേഷൻ നടത്തുന്നു. ഹോസ്റ്റുചെയ്ത ഏജന്റിനൊപ്പം, നിങ്ങളുടെ കോഡ് ഓർക്കസ്ട്രേഷൻ നിയന്ത്രിക്കുകയും Foundry ഹോസ്റ്റിംഗ് കൈകാര്യം ചെയ്യുകയും ചെയ്യുന്നു. നിങ്ങളുടെ ഫ്രെയിംവർക്ക് തിരഞ്ഞെടുപ്പ് റൺടൈം, ഹോസ്റ്റിംഗ് തിരഞ്ഞെടുപ്പുകളിൽ നിന്നു വേർതിരിക്കുന്നതിന് [പാഠം 02 ൽ മൈക്രോസോഫ്റ്റ് ഏജന്റ് തരങ്ങൾ ഒരു നോക്കിൽ](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) പരിശോധിക്കുക.
+
 ## മൈക്രോസോഫ്റ്റ് ഏജന്റ് ഫ്രെയിംവർക്കിന്റെ പ്രധാന ആശയങ്ങൾ
 
 ### ഏജന്റുമാർ
@@ -59,43 +61,56 @@
 **ഏജന്റുമാർ സൃഷ്ടിക്കൽ**
 
 ഏജന്റ് സൃഷ്ടിക്കൽ ചെയ്യുന്നത് ഇൻഫെറെൻസ് സർവീസ് (LLM പ്രൊവൈഡർ), AI ഏജന്റിന് പാലിക്കവുന്ന നിർദ്ദേശങ്ങളുടെ സമുച്ചയം, ഒപ്പം ```name``` എന്നു നാമനിർദ്ദേശം നൽകി.
-
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-മുകളിൽ `Azure OpenAI` ഉപയോഗിച്ചിരിക്കുന്നു, എന്നാൽ ഒന്നിലധികം സർവീസുകൾ ഉപയോഗിച്ചും ഏജന്റുമാർ സൃഷ്ടിക്കാം, `Microsoft Foundry Agent Service` ഉൾപ്പെടെ:
+ഈ ഉദാഹരണങ്ങൾ പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് പാഠപുസ്തക ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്ത് നിങ്ങളുടെ Microsoft Foundry പ്രോജക്ട് [പാഠപുസ്തക സജ്ജീകരണ ഗൈഡ്](../00-course-setup/README.md) ഉപയോഗിച്ച് കോൺഫിഗർ ചെയ്യുക.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` API-കൾ
+തനതായ ഒരു Azure OpenAI എൻഡ്പോയിന്റിനായി [പാഠം 2 Azure OpenAI ഉദാഹരണം](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) കാണുക. നിങ്ങൾ OpenAI ഉപയോഗിക്കുന്നുവെങ്കിൽ, നിങ്ങളുടെ പാരിസ്ഥിതി വ്യവസ്ഥയിൽ `OPENAI_API_KEY` ക്രമീകരിക്കുക. `OpenAIChatClient` Responses API ഉപയോഗിച്ചും `OpenAIChatCompletionClient` Chat Completions API ഉപയോഗിച്ചുമാണ് പ്രവർത്തിക്കുന്നത്.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+OpenAI-യുമായി പൊരുത്തപ്പെടുന്ന Chat Completions എൻഡ്പോയിന്റിനായി അതിന്റെ അടിസ്ഥാന URLയും മോഡലും വ്യക്തമാക്കുക. ഈ [MiniMax](https://platform.minimaxi.com/) ഉദാഹരണം `MINIMAX_API_KEY`-ഉം ആവശ്യമാണ്.
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-അല്ലെങ്കിൽ [MiniMax](https://platform.minimaxi.com/), വലിയ കോൺ‌ടെക്സ്റ്റ് വിൻഡോകൾ (204K ടോകൺ വരെ) ഉള്ള OpenAI-സമാന API പ്രദാനം ചെയ്യുന്നു:
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-അല്ലെങ്കിൽ A2A പ്രോട്ടോക്കോൾ ഉപയോഗിച്ച് ദൂരസ്ഥ എൻസാനുകൾ:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+A2A പ്രോട്ടോക്കോൾ ഉപയോഗിക്കുന്ന ദൂര ഏജന്റുകൾക്കായി [പാഠം 11 A2A ഉദാഹരണം](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) കാണുക.
 
 **ഏജന്റുമാർ ഓടിക്കൽ**
 
-ഏജന്റുമാർ `.run` അല്ലെങ്കിൽ `.run_stream` മാർഗ്ഗങ്ങൾ ഉപയോഗിച്ച് സ്റ്റ്രീമിംഗ് ഉള്ളടക്കം അല്ലെങ്കിൽ ഇല്ലാത്ത സ്റ്റ്രീമിംഗ് റൺ ലഭ്യമാക്കുന്നു.
+പൂർണ്ണ പ്രതികരണത്തിനായി `agent.run()` ഉപയോഗിക്കുക. അപ്ഡേറ്റുകൾ വരുമ്പോൾ സ്വീകരിക്കാൻ, `agent.run(..., stream=True)` ഇറ്ററേറ്റ് ചെയ്യുക.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,10 +118,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 ഏജന്റ് ഓടിക്കുമ്പോൾ `max_tokens`, `tools` ഉപയോഗിക്കൽ, ഏജന്റിന്റെ ഉപയോഗം, `model` എന്നിവ ഉൾപ്പെടെ പാരാമീറ്ററുകൾ ക്രമീകരിക്കാൻ ഓപ്ഷനുകൾ ഉണ്ടാകാം.
@@ -118,55 +132,52 @@ async for update in agent.run_stream("What are the good places to visit in Amste
 ടൂളുകൾ ഏജന്റ് നിർവചിക്കുമ്പോഴും:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# ഒരു ChatAgent നേരGrassമായി സൃഷ്ടിക്കുമ്പോൾ
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 ഏജന്റ് ഓടിക്കുമ്പോഴും:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # ഈ റൺക്ക് മാത്രമായുള്ള ടൂൾ നൽകുന്നു )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**ഏജന്റ് ത്രെഡുകൾ**
+**ഏജന്റ് സെഷനുകൾ**
 
-മള്‍ട്ടി-ടേൺ സംഭാഷണങ്ങൾ കൈകാര്യം ചെയ്യാൻ ഏജന്റ് ത്രെഡുകൾ ഉപയോഗിക്കുന്നു. ത്രെഡ് സൃഷ്ടിക്കുന്നത് ഇങ്ങനെ:
-
-- `get_new_thread()` ഉപയോഗിച്ച്, ഇത് ത്രെഡ് കാലാനുസൃതമായി സേവ് ചെയ്യാൻ അനുവദിക്കുന്നു
-- ഏജന്റ് ഓടിക്കുമ്പോൾ സ്വയം ത്രെഡ് സൃഷ്ടിച്ച്, തുടരുന്ന ഓട്ടത്താണ് ത്രെഡ് ഉണ്ടായിരുന്നത്.
-
-ത്രെഡ് സൃഷ്ടിക്കാൻ കോഡ് ഇപ്രകാരമാണ്:
+സന്ദർശനാവർത്തനങ്ങൾക്കിടയിലെ സംഭാഷണ അവസ്ഥ നിലനിർത്താൻ `agent.create_session()` ഉപയോഗിച്ച് ഓരോ റൺസിലും അതേ സെഷൻ നൽകുക. സെഷൻ ഇല്ലാതെ ഒരു റൺ പിന്നീട് നടക്കുന്ന റൺസുമായി സംദർഭം പങ്കിടാറില്ല.
 
 ```python
-# ഒരു പുതിയ ത്രെഡ് സൃഷ്ടിക്കുക.
-thread = agent.get_new_thread() # ത്രെഡുമായി ഏജന്റ് പ്രവർത്തിപ്പിക്കുക.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-പിന്നീട് ത്രെഡ് സീരിയലൈസ് ചെയ്ത് പിന്നീട് ഉപയോഗത്തിനായി സൂക്ഷിക്കാം:
+ആപ് പിന്തുടരാനുള്ള വിധത്തിൽ സെഷൻ സീരിയലൈസ് ചെയ്യാവുന്നതാണ്:
 
 ```python
-# പുതിയ ത്രെഡ് സൃഷ്ടിക്കുക.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# ത്രെഡിൽ ഏജന്റെ ഓടിക്കുക.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# സംഭരണത്തിനായി ത്രെഡ് സീരിയലൈസ് ചെയ്യുക.
-
-serialized_thread = await thread.serialize() 
-
-# സംഭരണത്തിൽ നിന്ന് ലോഡ് ചെയ്തത് ശേഷം ത്രെഡ് സ്റ്റേറ്റ് ഡിസീരിയലൈസ് ചെയ്യുക.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **ഏജന്റ് മിഡിൽവെയർ**
@@ -224,12 +235,11 @@ async def logging_chat_middleware(
 
 *ഇൻ-മെമ്മറി സംഭരണം*
 
-അപ്ലിക്കേഷൻ റൺടൈമിൽ ത്രെഡുകളിൽ സൂക്ഷിക്കുന്ന മെമ്മറി.
+ആപ്പ് റൺടൈമിനിടെ സെഷനുകളിൽ സൂക്ഷിച്ചിരിക്കുന്ന മെമ്മറി ഇതാണ്.
 
 ```python
-# പുതിയ ത്രെഡ് സൃഷ്ടിക്കുക.
-thread = agent.get_new_thread() # ത്രെഡോടുകൂടി ഏജენტი ഓടിക്കുക.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *പെർസിസ്റ്റന്റ് മെസ്സേജുകൾ*

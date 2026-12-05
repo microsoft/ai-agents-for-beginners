@@ -50,6 +50,8 @@ Microsoft Agent Framework keskittyy myös yhteentoimivuuteen esimerkiksi:
 
 Tarkastellaanpa, miten näitä ominaisuuksia sovelletaan Microsoft Agent Frameworkin keskeisiin käsitteisiin.
 
+Suorita Microsoft Agent Framework -koodisi paikallisesti, ota se käyttöön Microsoft Foundryssa isännöitynä agenttina tai yhdistä se Foundryn kehotteisiin agenttiin. Kehotteiden agentin kanssa Foundry hallinnoi agentin orkestrointia. Isännöidyn agentin kanssa koodisi vastaa orkestroinnista, kun taas Foundry hallinnoi isännöintiä. Tutustu [Microsoft-agenttityypit yhdellä silmäyksellä Oppitunnissa 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) erottamaan viitekehyksesi valinta ajonaikaisista ja isännöintivaihtoehdoistasi.
+
 ## Microsoft Agent Frameworkin keskeiset käsitteet
 
 ### Agentit
@@ -58,44 +60,57 @@ Tarkastellaanpa, miten näitä ominaisuuksia sovelletaan Microsoft Agent Framewo
 
 **Agenttien luominen**
 
-Agentin luominen tehdään määrittelemällä päättelypalvelu (LLM-toimittaja), joukko ohjeita tekoälyagentille noudatettavaksi ja nimetty `name`:
-
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-Yllä käytetään `Azure OpenAI`-palvelua, mutta agentteja voi luoda monilla eri palveluilla, mukaan lukien `Microsoft Foundry Agent Service`:
+Agentin luominen tehdään määrittelemällä päättelypalvelu (LLM-toimittaja), joukko ohjeita tekoälyagentille noudatettavaksi ja nimetty `name`.
+Asenna kurssin riippuvuudet ja määritä Microsoft Foundry -projektisi käyttämällä [kurssin asennusohje](../00-course-setup/README.md) ennen näiden esimerkkien suorittamista.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI:n `Responses`, `ChatCompletion` -rajapinnat
+Itsenäisen Azure OpenAI -päätepisteen osalta katso [Oppitunti 2 Azure OpenAI -esimerkki](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb). Jos käytät myös OpenAI:ta, aseta ympäristössäsi `OPENAI_API_KEY`. `OpenAIChatClient` käyttää Responses API:ta ja `OpenAIChatCompletionClient` Chat Completions API:ta.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+OpenAI-yhteensopiva Chat Completions -päätepiste edellyttää perus-URL-osoitteen ja mallin määrittämistä. Tämä [MiniMax](https://platform.minimaxi.com/) esimerkki vaatii myös `MINIMAX_API_KEY`:n.
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-tai [MiniMax](https://platform.minimaxi.com/), joka tarjoaa OpenAI-yhteensopivan API:n suurilla konteksti-ikkunoilla (jopa 204 000 tokenia):
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-tai etäagentit A2A-protokollaa käyttäen:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+Etäagenttien A2A-protokollaa käyttäessä katso [Oppitunti 11 A2A-esimerkki](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **Agenttien suorittaminen**
 
-Agentteja ajetaan `.run` tai `.run_stream` -menetelmillä, joko ei-suoratoistona tai suoratoistona vastauksia varten.
+Käytä `agent.run()` saadaksesi täydellisen vastauksen. Päivitysten vastaanottamiseksi sitä mukaa kun ne saapuvat, iteroi `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,10 +118,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 Jokaisessa agentin suorituksessa voi olla myös asetuksia parametrien, kuten agentin käyttämien `max_tokens`-, agentin kutsumien `tools`-työkalujen ja jopa käytetyn `model`-mallin mukauttamiseksi.
@@ -118,55 +132,52 @@ Tämä on hyödyllistä tapauksissa, joissa tehtävän suorittamiseen tarvitaan 
 Työkaluja voidaan määritellä sekä agenttia luotaessa:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# Kun luodaan ChatAgent suoraan
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 että agenttia ajettaessa:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # Työkalu, joka on saatavilla vain tätä ajoa varten )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**Agenttilangat**
+**Agenttien istunnot**
 
-Agenttilankoja käytetään monisäikeisten keskustelujen käsittelemiseen. Langat voidaan luoda joko:
-
-- Käyttämällä `get_new_thread()`, jolloin lanka voidaan tallentaa ajan myötä
-- Luomalla lanka automaattisesti agenttia ajettaessa, jolloin lanka toimii vain kulloisenkin suorituksen ajan.
-
-Langat luodaan seuraavasti:
+Käytä `agent.create_session()` ja välitä sama istunto jokaiselle ajokerralle säilyttääksesi keskustelutilan vuorojen välillä. Ajokerta ilman istuntoa ei jaa kontekstia myöhemmän ajokerran kanssa.
 
 ```python
-# Luo uusi säie.
-thread = agent.get_new_thread() # Suorita agentti säikeen kanssa.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-Langat voi sitten sarjoittaa tallennettavaksi myöhempää käyttöä varten:
+Voit sen jälkeen sarjoittaa istunnon tallentaaksesi sen myöhempää käyttöä varten:
 
 ```python
-# Luo uusi säie.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# Suorita agentti säikeellä.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# Sarjoita säie tallennusta varten.
-
-serialized_thread = await thread.serialize() 
-
-# Purka säikeen tila lataamisen jälkeen tallennuksesta.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **Agentin middleware**
@@ -224,12 +235,11 @@ Kuten `Agentic Memory` -oppitunnissa käsiteltiin, muisti on olennainen osa agen
 
 *Muisti sovelluksen ajon aikana*
 
-Tämä on muisti, joka tallennetaan langoissa sovelluksen ajon aikana.
+Tämä on sovelluksen ajon aikana istunnoissa tallennettu muisti.
 
 ```python
-# Luo uusi säie.
-thread = agent.get_new_thread() # Suorita agentti säikeen kanssa.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *Pysyvät viestit*

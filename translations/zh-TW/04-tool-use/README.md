@@ -237,6 +237,33 @@ provider = FoundryChatClient(
 agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
+
+#### 來自 MCP 伺服器的工具
+
+工具不必是您自己程式碼中的函式。支援 Model Context Protocol (MCP，詳見 [第 11 課](../11-agentic-protocols/README.md)) 的伺服器會發佈其工具及其結構描述，框架可以像序列化已加上裝飾器的函式一樣載入它們。`MCPStreamableHTTPTool` 透過 HTTP 連接此類伺服器，讀取工具結構描述，並將它們與任何本地工具一起提供給模型。
+
+以下範例使用由 <a href="https://keenable.ai" target="_blank">Keenable</a> 託管的網路搜尋伺服器。它可免費使用，不需帳號或 API 金鑰（每個 IP 的請求有速率限制），因此您唯一需要的憑證是模型的憑證。與任何遠端工具一樣，模型撰寫的查詢會被送到該伺服器。
+
+```python
+from agent_framework import MCPStreamableHTTPTool
+
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
+)
+
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
+```
+
+該伺服器發佈兩個工具，分別是 `search_web_pages` 與 `fetch_page_content`。當問題需要即時資訊時，模型會呼叫 `search_web_pages`，取得標題、網址和文字摘要，然後根據它們撰寫答案，這與上面 `get_current_time` 範例中的流程相同。
   
 ### 微軟 Foundry 代理服務
 
@@ -291,7 +318,8 @@ fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
 toolset.add(fetch_data_function)
 
 # 初始化程式碼直譯工具並將其加入工具集。
-code_interpreter = CodeInterpreterTool()toolset.add(code_interpreter)
+code_interpreter = CodeInterpreterTool()
+toolset.add(code_interpreter)
 
 agent = project_client.agents.create_agent(
     model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 

@@ -50,6 +50,8 @@ Microsoft Agent Framework 也聚焦於互通性，具備：
 
 現在讓我們看看這些功能如何應用於 Microsoft Agent Framework 的核心概念。
 
+在本地執行您的 Microsoft Agent Framework 代碼，將其部署為 Microsoft Foundry 的託管代理，或將其連接到 Foundry 的提示代理。使用提示代理時，Foundry 負責該代理的協調。使用託管代理時，您的代碼負責協調，而 Foundry 管理託管。請參閱 [第 02 課中 Microsoft 代理類型一覽](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)，以區分您的框架選擇與運行時和託管選擇。
+
 ## Microsoft Agent Framework 的核心概念
 
 ### 代理
@@ -60,43 +62,57 @@ Microsoft Agent Framework 也聚焦於互通性，具備：
 <strong>建立代理</strong>
 
 代理的建立是透過定義推理服務（LLM 提供者）、
-供 AI 代理遵循的一組指令，及指定的 `name`：
+供 AI 代理遵循的一組指令，及指定的 `name`。
+在執行這些範例之前，請使用 [課程設定指南](../00-course-setup/README.md) 安裝課程依賴並配置 Microsoft Foundry 專案。
 
 ```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-上述範例使用 `Azure OpenAI`，但代理亦可透過多種服務建立，包括 `Microsoft Foundry Agent Service`：
+如需獨立的 Azure OpenAI 端點，請參閱 [第 2 課 Azure OpenAI 範例](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb)。如果您也使用 OpenAI，請在您的環境中設定 `OPENAI_API_KEY`。`OpenAIChatClient` 使用 Responses API，而 `OpenAIChatCompletionClient` 使用 Chat Completions API。
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
 
-OpenAI 的 `Responses`、`ChatCompletion` API
+如需 OpenAI 相容的 Chat Completions 端點，請指定其基本 URL 和模型。此 [MiniMax](https://platform.minimaxi.com/) 範例還需要 `MINIMAX_API_KEY`。
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-或 [MiniMax](https://platform.minimaxi.com/)，它提供具有大型上下文窗口（最多 204K 令牌）的 OpenAI 相容 API：
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-或使用 A2A 協定的遠端代理：
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+如需使用 A2A 協議的遠端代理，請參閱 [第 11 課 A2A 範例](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb)。
 
 <strong>執行代理</strong>
 
-代理透過 `.run` 或 `.run_stream` 方法執行，分別用於非串流或串流回應。
+使用 `agent.run()` 以獲得完整回應。若要在回應即時到達時接收更新，請對 `agent.run(..., stream=True)` 進行迭代。
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -104,10 +120,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 每次代理執行也可以帶有選項，自訂例如代理所用的 `max_tokens`、代理可呼叫的 `tools`，甚至用於代理的 `model`。
@@ -119,55 +134,52 @@ async for update in agent.run_stream("What are the good places to visit in Amste
 工具可以在定義代理時設定：
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# 直接創建一個ChatAgent時
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 也可以在執行代理時設定：
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # 僅供此運行使用的工具 )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-<strong>代理執行緒</strong>
+<strong>代理會話</strong>
 
-代理執行緒用於處理多輪對話。執行緒可通過以下方式建立：
-
-- 使用 `get_new_thread()`，使執行緒可隨時間儲存
-- 在執行代理時自動建立執行緒，且該執行緒只持續當前執行期間
-
-建立執行緒的程式碼如下：
+使用 `agent.create_session()`，並將相同會話傳遞給每次執行，以在交互中維持對話狀態。未帶會話的執行不會與後續執行共享上下文。
 
 ```python
-# 建立一個新執行緒。
-thread = agent.get_new_thread() # 使用該執行緒運行代理人。
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-隨後您可以序列化該執行緒以便日後使用：
+接著您可以序列化該會話以便日後使用：
 
 ```python
-# 建立一個新執行緒。
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# 用該執行緒執行代理。
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# 將執行緒序列化以作儲存。
-
-serialized_thread = await thread.serialize() 
-
-# 從儲存中載入後反序列化執行緒狀態。
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 <strong>代理中介軟體</strong>
@@ -225,12 +237,11 @@ async def logging_chat_middleware(
 
 <em>記憶體內儲存</em>
 
-這是應用程式執行期間執行緒中儲存的記憶。
+這是在應用程式執行期間儲存在會話中的記憶。
 
 ```python
-# 建立一個新執行緒。
-thread = agent.get_new_thread() # 用該執行緒執行代理。
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 <em>持久訊息</em>

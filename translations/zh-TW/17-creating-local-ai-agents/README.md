@@ -44,7 +44,7 @@
 
 - 一台開發工作站。**8 GB RAM 是實際最低標準**；16 GB以上更為舒適。有 GPU 或 NPU 會有幫助，但非必須。
 - 安裝好 **Microsoft Foundry Local**（見下方安裝部分）。
-- Python 3.12+ 與本倉庫中的 [`requirements.txt`](../../../requirements.txt) 裡的套件，另加本課用的 `foundry-local-sdk`、`openai` 與 `chromadb`。
+- Python 3.12+ 與本倉庫中的 [`requirements.txt`](../../../requirements.txt) 裡的套件，另加本課用的 `foundry-local-sdk` (2.x)、`openai` 與 `chromadb`。
 
 ## 小型語言模型：本地工作的合適工具
 
@@ -91,11 +91,11 @@ winget install Microsoft.FoundryLocal      # Windows
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
 # 下載並運行 Qwen 模型，然後啟動本地服務
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-服務啟動後，你就擁有了一個本地的 OpenAI 相容端點（通常是 `http://localhost:PORT/v1`）。筆記本使用 `foundry-local-sdk` 自動發現端點，故不需硬編碼埠號。
+服務一旦在運行中，您就擁有一個本地的、相容於 OpenAI 的端點（通常是 `http://localhost:PORT/v1`）。筆記本使用 `foundry-local-sdk` 來下載並載入模型，並啟動端點本身，然後從 SDK 讀取 URL，因此您不必對埠號進行硬編碼。
 
 ## Qwen 函數呼叫：為何重要
 
@@ -181,23 +181,31 @@ flowchart LR
 助理透過 OpenAI 相容端點連接 Foundry Local，因此代理人程式碼與雲端課程幾乎相同 — 唯一不同是用戶端：
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Foundry Local 會發現/下載模型並提供給我們一個本地端點。
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # api_key 是本地佔位符
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
 工具是普通的 Python 函數，作用範圍限縮在專案目錄：
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
 注意沙箱檢查 — 即使是本地，讀取任意路徑的工具仍是不安全的。筆記本將每個工具限定在單一專案根目錄。

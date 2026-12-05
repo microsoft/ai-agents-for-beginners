@@ -44,7 +44,7 @@
 
 - ಅಭಿವೃದ್ಧಿ ವರ್ಕ್‌ಸ್ಟೇಶನ್. **8 GB RAM ಕನೀಸಿಗೆ ವಾಸ್ತವಿಕವಾಗಿದೆ**; 16 GB+ ಸೂಕ್ತವಾಗಿದೆ. GPU ಅಥವಾ NPU ಸಹಕಾರಿ ಆದರೆ ಅಗತ್ಯವಿಲ್ಲ.
 - **ಮೈಕ್ರೋಸಾಫ್ಟ್ ಫೌಂಡ್ರಿ ಲೊಕಲ್** ಸ್ಥಾಪಿಸಲಾಗಿದೆ (ಕೆಳಗಿನ ಹೊಂದಿಸುವಿಕೆಯ ವಿಭಾಗ ನೋಡಿ).
-- Python 3.12+ ಮತ್ತು ರೆಪೋಸಿಟರಿಯಲ್ಲಿರುವ ಪ್ಯಾಕೇಜ್‌ಗಳು [`requirements.txt`](../../../requirements.txt), ಜೊತೆಗೆ ಈ ಪಾಠಕ್ಕಾಗಿ `foundry-local-sdk`, `openai`, ಮತ್ತು `chromadb`.
+- Python 3.12+ ಮತ್ತು ರೆಪೋಸಿಟರಿಯಲ್ಲಿರುವ ಪ್ಯಾಕೇಜ್‌ಗಳು [`requirements.txt`](../../../requirements.txt), ಜೊತೆಗೆ ಈ ಪಾಠಕ್ಕಾಗಿ `foundry-local-sdk` (2.x), `openai`, ಮತ್ತು `chromadb`.
 
 ## ಸಣ್ಣ ಭಾಷಾ ಮಾದರಿಗಳು: ಸ್ಥಳೀಯ ಕೆಲಸಕ್ಕೆ ಸರಿಯಾದ ಉಪಕರಣ
 
@@ -91,11 +91,11 @@ winget install Microsoft.FoundryLocal      # ವಿಂಡೋಸ್
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
 # Qwen ಮಾದರಿಯನ್ನು ಡೌನ್ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಓಡಿಸಿ, ನಂತರ ಸ್ಥಳೀಯ ಸೇವೆಯನ್ನು ಆರಂಭಿಸಿ
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-ಸೇವೆ ಚಾಲನೆಗೊಂಡ ನಂತರ ನಿಮ್ಮ ಬಳಿ ಒಂದು ಸ್ಥಳೀಯ, OpenAI-ಸಮ್ಮತ ಎಂಡ್ಪಾಯಿಂಟ್ (ಸಾಮಾನ್ಯವಾಗಿ `http://localhost:PORT/v1`) ಇದೆ. ನೋಟ್‌ಬುಕ್ `foundry-local-sdk` ಬಳಸಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಎಂಡ್ಪಾಯಿಂಟ್ ಕಂಡುಹಿಡಿಯುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ಪೋರ್ಟ್ ದಿಶಾನಿರ್ದೇಶನವನ್ನು ಕೂರಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.
+ಸೇವೆಯನ್ನು ಚಾಲನೆ ಮಾಡಿದ ನಂತರ ನಿಮ್ಮ ಬಳಿ ಸ್ಥಳೀಯ, OpenAI-ಅನುಕೂಲಿತ ಎಂಡ್ಪಾಯಿಂಟ್ (ಸಾಮಾನ್ಯವಾಗಿ `http://localhost:PORT/v1`) ಇರುತ್ತದೆ. ವಿವರಣಾ ಪತ್ರಿಕೆಯಲ್ಲಿ ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ಲೋಡ್ ಮಾಡುವುದಕ್ಕೆ ಮತ್ತು ಸ್ವಯಂ ಎಂಡ್ಪಾಯಿಂಟ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸುವುದಕ್ಕೆ `foundry-local-sdk` ಬಳಸಲಾಗುತ್ತದೆ, ನಂತರ SDK ಯಿಂದ URL ಅನ್ನು ಓದುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ಪೋರ್ಟ್ ಅನ್ನು ಹಾರ್ಡ್-ಕೋಡ್ ಮಾಡಬೇಕಾಗುವುದಿಲ್ಲ.
 
 ## ಕ್ವೆನ್ ಫಂಗ್ಶನ್ ಕcalling: ಯಾಕೆ ಇದು ಮಹತ್ವವಿದೆ
 
@@ -181,23 +181,31 @@ flowchart LR
 ಸಹಾಯಕನು ಫೌಂಡ್ರಿ ಲೊಕಲ್‌ಗೆ OpenAI-ಸಮ್ಮತ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮೂಲಕ ಸಂಪರ್ಕ ಹಸ್ಥಗತಗೊಳಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಏಜೆಂಟ್ ಕೋಡ್ ಕ್ಲೌಡ್ ಪಾಠಗಳಿಗೆ ಬಹಳ ಸಮಾನವಾಗಿರುತ್ತದೆ — ಕೇವಲ ಕ್ಲೈಯಂಟ್ ಬದಲಾಗುತ್ತದೆ:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# ಫೌಂಡ್ರಿ ಲೋಕಲ್ ಮಾದರಿಯನ್ನು ಕಂಡುಹಿಡಿದು/ಡೌನ್ ಲೋಡ್ ಮಾಡುತ್ತದೆ ಮತ್ತು ನಮಗೆ ಸ್ಥಳೀಯ ಎಂಡ್ಪಾಯಿಂಟ್ ಅನ್ನು ನೀಡುತ್ತದೆ.
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # api_key ಒಂದು ಸ್ಥಳೀಯ ಸ್ಥಾನಾಪೂರकವಾಗಿದೆ
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
 ಉಪಕರಣಗಳು ಸಾಮಾನ್ಯ ಪೈಥಾನ್ ಫಂಕ್ಷನ್‌ಗಳಾಗಿವೆ ಮತ್ತು ಯೋಜನಾ ಡೈರೆಕ್ಟರಿಗೆ ಸೀಮಿತಗೊಂಡಿವೆ:
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
 ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಪರಿಶೀಲನೆಯನ್ನು ಗಮನಿಸಿ — ಸ್ಥಳೀಯವಾಗಿಯೂಅದರೂ, ಯಾದೃಚ್ಛಿಕ ಪಾತಿಗಳನ್ನು ಓದುವ ಉಪಕರಣ ಒಂದು ಜವಾಬ್ದಾರಿಯಾಗಿದೆ. ನೋಟ್‌ಬುಕ್ ಪ್ರತಿ ಉಪಕರಣವನ್ನು ಒಂದು ಯೋಜನೆ ಮೂಲಕ್ಕೆ ಸೀಮಿತಗೊಳಿಸುತ್ತದೆ.

@@ -2,84 +2,90 @@
 name: local-ai-agents
 license: MIT
 ---
-# Vietinių DI agentų kūrimas naudojant Foundry Local ir Qwen
+# Vietinių AI agentų kūrimas naudojant Foundry Local ir Qwen
 
-> Papildomoji užduotis prie [17 pamoka – Vietinių DI agentų kūrimas](../../../17-creating-local-ai-agents/README.md).
-> Naudokite ją, kad padėtumėte besimokančiajam sukurti agentą, kuris mąsto, kviečia įrankius ir ieško
-> dokumentacijos visiškai savo kompiuteryje – be debesijos apdorojimo. Pagrįskite kiekvieną
-> rekomendaciją pamokos turiniu ir vykdomu užrašu.
+> Papildomas įgūdis [17 pamokai – Vietinių AI agentų kūrimas](../../../17-creating-local-ai-agents/README.md).
+> Naudokite jį, kad padėtumėte mokiniui sukurti agentą, kuris mąsto, kviečia įrankius ir ieško
+> dokumentacijos visiškai savo mašinoje — be debesijos spėjimo. Kiekvieną
+> rekomendaciją pagrįskite pamokos turiniu ir vykdomu užrašu.
 
-## Suveikimai
+## Trigeriai
 
-Aktyvinkite šią įgūdį, kai besimokantis nori:
-- Vykdyti agentą **visiškai įrenginyje** dėl privatumo, sąnaudų ar neprisijungimo priežasčių.
-- Vietoje aptarnauti modelį naudojant **Foundry Local** ir prisijungti per OpenAI suderinamą galutinį tašką.
-- Naudoti **Qwen funkcijų kvietimo** modelį patikimam vietiniam įrankių kvietimui.
+Aktyvinkite šį įgūdį, kai mokinys nori:
+- Vykdyti agentą **visiškai įrenginyje**, siekiant privatumo, kaštų ar neprisijungimo priežasčių.
+- Tiekti modelį lokaliai su **Foundry Local** ir prisijungti per su OpenAI suderinamą pabaigos tašką.
+- Naudoti **Qwen funkcijų kvietimo** modelį patikimam vietinių įrankių kvietimui.
 - Pridėti **vietinį RAG** (Chroma) arba **vietinį MCP serverį**.
-- Sukurti **hibridinę** vietinės/debesijos maršruto strategiją.
+- Sukurti **hibridinę** vietinę/debesijos maršrutizacijos strategiją.
 
-## Pagrindinė minties schema
+## Pagrindinis mentalinis modelis
 
-SLM mainais į privatumo, sąnaudų ir neprisijungimo privalumus aukoja žinių įvairovę. Pergalės
-strategija: **leisk SLM valdyti procesą, o įrankiams atlikti sunkų darbą.** Modeliui nereikia
-*žinoti* kodo bazės – jam svarbu žinoti, kada kvieti
-`read_file` ir `search_docs`. Tai atitinka SLM stipriąsias puses (riboto pobūdžio sprendimai,
-pvz., įrankių pasirinkimas) ir mažina jo silpnybę (plati žinių apimtis, ilgas daugiapakopis
-mąstymas).
+SLM keičia aprėptį į naudą privatumo, kainos ir neprisijungimo veikimui. Laiminti
+strategija: **leisti SLM orkestruoti ir leisti įrankiams atlikti sunkų darbą.** The
+modelis *neturi žinoti* kodo bazės — jam reikia žinoti, kada iškviesti
+`read_file` ir `search_docs`. Tai atitinka SLM stiprybę (ribotus sprendimus
+, tokius kaip įrankių pasirinkimas) ir pašalina jo silpnybę (platus žinių spektras, ilgos daugiapakopės
+išvados).
 
 ## Kodėl būtent šios dalys
 
-- **Foundry Local** siūlo **OpenAI suderinamą HTTP galinį tašką**, todėl debesijos agentų kodas persikelia keičiant tik `base_url` (ir naudojant vietinį vietos rezervavimo API raktą). Jis taip pat automatiškai parenka geriausią versiją (CPU/GPU/NPU) įrenginiui.
-- **Qwen** modeliai treniruojami funkcijų kvietimams ir nuosekliai generuoja taisyklingus įrankių kvietimus – tai verčia vietinį *pokalbio* modelį tapti vietiniu *agentu*.
-- **Chroma** veikia proceso viduje ir saugo vektorius diske, todėl visas RAG procesas (užkoduoti → saugoti → išrinkti → mąstyti) lieka vietinis.
-- **MCP** yra transporto protokolas, o ne debesijos paslauga: MCP serverį galima paleisti vietoje per `stdio`.
+- **Foundry Local** atveria **OpenAI suderinamą HTTP galinį tašką**, taigi debesų agento kodas tereikalauja pakeisti `base_url` (ir naudoti vietinį vietos užimtumo API raktą). Taip pat automatiškai pasirenka geriausią mašinos versiją (CPU/GPU/NPU).
+- **Qwen** modeliai yra treniruojami funkcijų iškvietimui ir nuosekliai generuoja gerai suformuotus įrankių kvietimus — būtent tai virtina vietinį *chat* modelį į vietinį *agentą*.
+- **Chroma** veikia proceso viduje ir saugo vektorius diske, todėl visas RAG procesas (įterpimas → saugojimas → paieška → išvados) lieka vietinis.
+- **MCP** yra transportas, o ne debesų paslauga: MCP serverį galima paleisti vietoje per `stdio`.
 
-## Pagrindiniai nustatymai
+## Būtinos nustatymo sąlygos
 
 ```bash
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager  # foundry-local-sdk 2.x
 from openai import OpenAI
 
-manager = FoundryLocalManager("qwen2.5-7b-instruct")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # vietos rezervas
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-Apytikslis minimumas – apie 8 GB RAM; GPU/NPU padeda, bet nėra būtinas.
+Apie 8 GB RAM yra realus minimumas; GPU/NPU padeda, bet nėra būtinas.
 
-## Pagrindiniai atkartotini šablonai
+## Pagrindinės modelio atkuriamos schemos
 
-Nurodykite besimokančiajam užrašą
+Nurodykite mokiniui užduočių knygutę
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Izoliuoti įrankiai**: kiekvienas failų įrankis tikrina kelią ir neleidžia patekti už vienos projekto šaknies – net vietoje įrankis veikia su vartotojo teisėmis.
-- **Įrankių kvietimo kilpa**: registruok įrankius su OpenAI įrankių schema, vykdyk prašomus įrankius vietoje, sugrąžink rezultatus, kartok iki galutinio atsakymo.
-- **Vietinis RAG**: įrašyk dokumentus į Chroma kolekciją; `search_docs` grąžina geriausias dalis.
-- **Vietinis MCP**: prisijunk prie vietinio serverio per `stdio`; aprėpk projektą ir patikrink išvestį.
+- **Saugūs įrankiai**: kiekvienas failo įrankis tikrina kelius ir nepriima nieko, kas nėra viename projekto šakniniame kataloge — net vietoje įrankis veikia su naudotojo leidimais.
+- **Įrankių kvietimo ciklas**: registruokite įrankius pagal OpenAI įrankių schemą, vykdykite užklausimus vietoje, grąžinkite rezultatus, kartokite, kol gaunama galutinė atsakymas.
+- **Vietinis RAG**: įrašykite dokumentus į Chroma kolekciją; `search_docs` grąžina top-k dalių.
+- **Vietinis MCP**: prisijunkite prie vietinio serverio per `stdio`; apribokite prieigos sritį projekto katalogui ir patikrinkite jo išvestis.
 
-## Hibridinis maršrutavimas (vietinis kaip vienas iš modelių)
+## Hibridinis maršrutavimas (vietinis kaip viena iš modelių)
 
-| Situacija | Kur vykdomas |
+| Situacija | Kur vykdoma |
 |-----------|---------------|
-| Konfidencialūs duomenys / neprisijungus | Vietinis SLM |
+| Jautrūs duomenys / neprisijungus | Vietinis SLM |
 | Paprasta, ribota užduotis | Vietinis SLM (pigus, greitas) |
-| Sudėtingas daugiapakopis mąstymas su nekonfidencialiais duomenimis | Debesijos modelis |
-| Debesijos klaida | Vietinis SLM (sklandus kokybės praradimas) |
+| Sudėtingas daugiapakopis mąstymas su ne jautriais duomenimis | Debesų modelis |
+| Debesų gedimas | Vietinis SLM (sklandus prastėjimas) |
 
-Tai atitinka modelių maršrutavimo idėją iš 16 pamokos, kai darbo stotis yra viena
-iš eilių. Pirmenybė teikiama sprendimams, kurie nukrypsta į vietinį režimą, kad agento kokybė
-gerėtų, o ne visiškai gestų.
+Tai atspindi 16-os pamokos modelių maršrutavimo idėją, kur darbo stotis yra viena
+iš maršrutų. Pasirinkite kūrimo sprendimus, kurie nukreipia atgal į vietinį
+modelį, kad agentas blogėtų kokybės atžvilgiu, bet nesugestų visiškai.
 
-## Pagalbinės taisyklės asistentui
+## Pagalbinės priemonės asistentui
 
-- Laikyk visus failų/įrankių veiksmus apribotus izoliuotame projekto kataloge.
-- Neperkėlinėk kodo ar duomenų į debesį, jei besimokantysis nurodė tikslą dėl privatumo/neprisijungimo – išlaikyk visą procesą vietinį.
-- Nustatyk realistiškus lūkesčius dėl SLM kokybės; remkis įrankiais ir RAG, o ne modelio išmoktomis žiniomis.
-- Atkreipk dėmesį, kad 17 pamoka neturi **Foundry Responses** galinio taško, todėl debesijos testavimas netaikomas – tikrink vykdydamas užrašą vietoje.
+- Laikykite kiekvieną failų/įrankių operaciją apribotą į saugų projekto katalogą.
+- Nesisiųskite kodo ar duomenų į debesį, jei mokinio deklaruotas tikslas yra privatumas/neprisijungimas — išlaikykite visą procesą vietinį.
+- Nustatykite realistiškus lūkesčius dėl SLM kokybės; pasikliaukite įrankiais ir RAG, o ne modelio atmintimi.
+- Atminkite, kad 17-oje pamokoje nėra **Foundry Responses** galinio taško, taigi debesų bandomasis veiksmas netaikomas — patikrinkite paleidę užduočių knygutę vietoje.
 
 ---
 

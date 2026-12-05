@@ -71,6 +71,8 @@ Bütün ajanlar aynı şekilde inşa edilmez. İşte temel türlerin seyahat rez
 | **Hiyerarşik Ajanlar** | Yüksek seviyeli ajan işleri alt görevlere ayırır ve alt ajanlara devreder. | "Seyahati iptal et" talebi: uçuş iptali, otel iptali, araç kiralama iptali alt ajanlar tarafından ayrı ayrı ele alınır. |
 | **Çoklu Ajan Sistemleri (MAS)** | Birden çok bağımsız ajan birlikte (veya rekabet ederek) çalışır. | İş birliği: ayrı ajanlar otelleri, uçuşları ve eğlenceyi yönetir. Rekabet: birden çok ajan otel odalarını en iyi fiyatla doldurmak için yarışır. |
 
+Microsoft platformları ayrıca ajanları orkestrasyonu kimin yürüttüğüne göre sınıflandırır — hangi adımın sonraki olacağına karar veren mantık. Bu platform seçimleri, yukarıdaki davranışa dayalı türlerden ayrıdır: seyahat asistanınız Microsoft'un orkestrasyonunu veya kendi kodunuzu kullanabilir. Seçenekleri [Ders 02'de Microsoft ajan türlerine genel bakış](../02-explore-agentic-frameworks/README.md#microsoft-ajan-türlerine-genel-bakış) bölümünde karşılaştırın.
+
 ---
 
 ## Yapay Zeka Ajanlarını Ne Zaman Kullanmalı

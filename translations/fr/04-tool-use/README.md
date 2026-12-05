@@ -318,7 +318,8 @@ fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
 toolset.add(fetch_data_function)
 
 # Initialiser l'outil d'interprète de code et l'ajouter à l'ensemble d'outils.
-code_interpreter = CodeInterpreterTool()toolset.add(code_interpreter)
+code_interpreter = CodeInterpreterTool()
+toolset.add(code_interpreter)
 
 agent = project_client.agents.create_agent(
     model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 

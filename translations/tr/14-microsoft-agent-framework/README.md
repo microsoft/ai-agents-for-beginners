@@ -50,6 +50,8 @@ Microsoft Agent Framework ayrıca birlikte çalışabilirliğe odaklanmıştır:
 
 Şimdi Microsoft Agent Framework'ün bazı temel kavramlarına bu özelliklerin nasıl uygulandığına bakalım.
 
+Microsoft Agent Framework kodunuzu yerel olarak çalıştırın, Microsoft Foundry'e barındırılan bir ajan olarak dağıtın veya Foundry istemcisi ajanına bağlayın. Bir istemcisi ajanında, Foundry o ajanın orkestrasyonunu yönetir. Barındırılan bir ajan ile, orkestrasyon kodunuza ait olurken Foundry barındırmayı yönetir. [Ders 02'de Microsoft ajan türlerine genel bakış](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) adresindeki içeriği inceleyerek framework seçiminizi çalışma zamanı ve barındırma seçeneklerinizden ayırabilirsiniz.
+
 ## Microsoft Agent Framework'ün Temel Kavramları
 
 ### Ajanlar
@@ -59,43 +61,57 @@ Microsoft Agent Framework ayrıca birlikte çalışabilirliğe odaklanmıştır:
 **Ajan Oluşturma**
 
 Ajan oluşturma, çıkarım servisi (LLM Sağlayıcısı), AI Ajan'ın izleyeceği
-talimatlar seti ve atanmış bir `name` tanımlanarak yapılır:
+talimatlar seti ve atanmış bir `name` tanımlanarak yapılır.
+Bu örnekleri çalıştırmadan önce kurs bağımlılıklarını yükleyin ve Microsoft Foundry projenizi [kurs kurulum kılavuzu](../00-course-setup/README.md) kullanarak yapılandırın.
 
 ```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-Yukarıdaki örnek `Azure OpenAI` kullanmakta ama ajanlar `Microsoft Foundry Agent Service` dahil çeşitli servislerle oluşturulabilir:
+Bağımsız bir Azure OpenAI uç noktası için, bkz. [Ders 2 Azure OpenAI örneği](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb). Ayrıca OpenAI kullanıyorsanız, ortamınızda `OPENAI_API_KEY` ayarlayın. `OpenAIChatClient` Responses API'sini, `OpenAIChatCompletionClient` ise Chat Completions API'sini kullanır.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` API'ları
+OpenAI uyumlu bir Chat Completions uç noktası için temek URL'si ve modeli belirtin. Bu [MiniMax](https://platform.minimaxi.com/) örneği ayrıca `MINIMAX_API_KEY` gerektirir.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-veya büyük bağlam pencereleri (204K token'a kadar) sunan OpenAI uyumlu API sağlayan [MiniMax](https://platform.minimaxi.com/) ile:
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-veya A2A protokolü kullanarak uzaktaki ajanlar ile:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+A2A protokolünü kullanan uzak ajanlar için bkz. [Ders 11 A2A örneği](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **Ajanları Çalıştırma**
 
-Ajanlar, yayın veya yayın akışı yanıtları için `.run` veya `.run_stream` metodlarıyla çalıştırılır.
+Tam bir yanıt için `agent.run()` kullanın. Yanıtlar geldikçe almak için `agent.run(..., stream=True)` üzerinde yineleyin.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,10 +119,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 Her ajan çalıştırma, ajan tarafından kullanılan `max_tokens`, çağrılabilecek `tools` ve hatta kullanılan `model` gibi parametreleri özelleştirmek için seçeneklere sahip olabilir.
@@ -118,55 +133,52 @@ Bu, kullanıcının görevinin tamamlanması için belirli model veya araçları
 Araçlar ajan tanımı yapılırken de tanımlanabilir:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# Bir ChatAgent doğrudan oluşturulurken
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 ve ajan çalıştırılırken de:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # Sadece bu çalışma için sağlanan araç )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**Ajan İş Parçacıkları**
+**Ajan Oturumları**
 
-Ajan İş Parçacıkları çoklu tur konuşmaları yönetmek için kullanılır. İş parçacıkları şu şekilde oluşturulabilir:
-
-- Zaman içinde iş parçacığını kaydetmeyi sağlayan `get_new_thread()` kullanarak
-- Bir ajan çalıştırılırken otomatik olarak oluşturulan ve sadece mevcut çalışma süresince devam eden iş parçacığı oluşturarak.
-
-İş parçacığı oluşturma kodu aşağıdaki gibidir:
+Konuşma durumunu dönüşler boyunca korumak için `agent.create_session()` kullanın ve her çalıştırmada aynı oturumu iletin. Oturum olmadan yapılan bir çalıştırma, sonraki çalıştırmayla bağlam paylaşmaz.
 
 ```python
-# Yeni bir iş parçacığı oluşturun.
-thread = agent.get_new_thread() # İş parçacığı ile ajanı çalıştırın.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-Ardından iş parçacığını daha sonra kullanmak üzere serileştirebilirsiniz:
+Oturumu daha sonra kullanmak için serileştirebilirsiniz:
 
 ```python
-# Yeni bir iş parçacığı oluştur.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# İş parçacığı ile ajanı çalıştır.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# Depolama için iş parçacığını serileştir.
-
-serialized_thread = await thread.serialize() 
-
-# Depolamadan yükledikten sonra iş parçacığı durumunu deserialize et.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **Ajan Middleware**
@@ -224,12 +236,11 @@ async def logging_chat_middleware(
 
 *Anlık Bellek Depolaması*
 
-Bu, uygulama çalışma zamanında iş parçacıklarında saklanan bellektir.
+Bu, uygulama çalışma zamanı sırasında oturumlardaki hafızadır.
 
 ```python
-# Yeni bir iş parçacığı oluşturun.
-thread = agent.get_new_thread() # İş parçacığı ile ajanı çalıştırın.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *Kalıcı Mesajlar*

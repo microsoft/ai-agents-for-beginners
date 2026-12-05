@@ -44,7 +44,7 @@
 
 - 개발자 워크스테이션. **8 GB RAM이 현실적 최소한의 용량이고**, 16 GB 이상이 쾌적합니다. GPU 또는 NPU가 있으면 좋지만 필수는 아닙니다.
 - **Microsoft Foundry Local** 설치 (아래 설정 섹션 참조).
-- Python 3.12 이상 및 저장소 [`requirements.txt`](../../../requirements.txt)에 명시된 패키지와 이번 수업용으로 `foundry-local-sdk`, `openai`, `chromadb`.
+- Python 3.12 이상 및 저장소 [`requirements.txt`](../../../requirements.txt)에 명시된 패키지와 이번 수업용으로 `foundry-local-sdk` (2.x), `openai`, `chromadb`.
 
 ## 소형 언어 모델: 로컬 작업에 적합한 도구
 
@@ -91,11 +91,11 @@ winget install Microsoft.FoundryLocal      # 윈도우
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
 # Qwen 모델을 다운로드하고 실행한 후 로컬 서비스를 시작하세요
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-서비스가 실행되면 로컬, OpenAI 호환 엔드포인트(`http://localhost:PORT/v1` 보통)를 가지게 됩니다. 노트북은 `foundry-local-sdk`를 사용하여 엔드포인트를 자동으로 찾아 포트를 하드코딩할 필요가 없습니다.
+서비스가 실행되면 로컬 OpenAI 호환 엔드포인트(일반적으로 `http://localhost:PORT/v1`)가 생성됩니다. 노트북은 `foundry-local-sdk`를 사용해 모델을 다운로드하고 로드하며 엔드포인트를 시작한 다음 SDK에서 URL을 읽기 때문에 포트를 하드코딩할 필요가 없습니다.
 
 ## Qwen 함수 호출: 왜 중요한가
 
@@ -181,23 +181,31 @@ flowchart LR
 어시스턴트는 OpenAI 호환 엔드포인트를 통해 Foundry Local에 연결하므로 에이전트 코드는 클라우드 수업과 거의 같으며, 클라이언트만 다릅니다:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Foundry Local은 모델을 발견/다운로드하고 로컬 엔드포인트를 제공합니다.
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # api_key는 로컬 자리 표시자입니다.
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
 도구는 프로젝트 디렉터리에 한정된 일반 Python 함수입니다:
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
 샌드박스 검사를 주목하세요 — 심지어 로컬이라도 임의 경로를 읽는 도구는 위험합니다. 노트북은 모든 도구를 단일 프로젝트 루트에 한정합니다.

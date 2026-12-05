@@ -1,76 +1,76 @@
-[![Kaip sukurti gerus DI agentus](../../../translated_images/lt/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Kaip sukurti gerus dirbtinio intelekto agentus](../../../translated_images/lt/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte šio pamokos vaizdo įrašą)_
+> _(Spustelėkite paveikslėlį aukščiau, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
 
 # Įrankių naudojimo dizaino šablonas
 
-Įrankiai yra įdomūs, nes jie leidžia DI agentams turėti platesnį galimybių spektrą. Vietoj to, kad agentas turėtų ribotą veiksmų rinkinį, jis gali atlikti daug platesnį veiksmų spektrą pridėjus įrankį. Šiame skyriuje apžvelgsime įrankių naudojimo dizaino šabloną, kuris aprašo, kaip DI agentai gali naudoti specifinius įrankius siekdami savo tikslų.
+Įrankiai yra įdomūs, nes jie leidžia DI agentams turėti platesnį gebėjimų spektrą. Vietoj to, kad agentas turėtų ribotą veiksmų rinkinį, pridėjus įrankį, agentas dabar gali atlikti įvairius veiksmus. Šiame skyriuje aptarsime Įrankių naudojimo dizaino šabloną, kuris aprašo, kaip DI agentai gali naudoti konkrečius įrankius savo tikslams pasiekti.
 
 ## Įvadas
 
-Šioje pamokoje bandysime atsakyti į šiuos klausimus:
+Šioje pamokoje sieksime atsakyti į šiuos klausimus:
 
 - Kas yra įrankių naudojimo dizaino šablonas?
-- Kokiuose naudojimo atvejuose jis gali būti taikomas?
-- Kokie elementai/statybiniai blokai reikalingi šiam dizaino šablonui įgyvendinti?
-- Kokie yra ypatingi aspektai kuriant patikimus DI agentus naudojant įrankių naudojimo dizaino šabloną?
+- Kokios yra taikymo sritys?
+- Kokie yra elementai/statybiniai blokai, reikalingi šiam dizaino šablonui įgyvendinti?
+- Kokie ypatumai svarbūs naudojant Įrankių naudojimo dizaino šabloną, kad būtų sukurti patikimi DI agentai?
 
 ## Mokymosi tikslai
 
-Baigę šią pamoką, jūs galėsite:
+Baigę šią pamoką, gebėsite:
 
-- Apibrėžti įrankių naudojimo dizaino šabloną ir jo paskirtį.
-- Identifikuoti naudojimo atvejus, kuriose tinka šis dizaino šablonas.
-- Suprasti pagrindinius elementus reikalingus dizaino šablonui įgyvendinti.
-- Atpažinti aspektus, svarbius užtikrinant pasitikėjimą DI agentais naudojant šį dizaino šabloną.
+- Apibrėžti Įrankių naudojimo dizaino šabloną ir jo paskirtį.
+- Nustatyti atvejus, kuriose srityse tinka taikyti Įrankių naudojimo dizaino šabloną.
+- Suprasti pagrindinius elementus, reikalingus dizaino šablono įgyvendinimui.
+- Atpažinti svarbius aspektus, užtikrinančius patikimumą naudojant šį dizaino šabloną DI agentuose.
 
-## Kas yra įrankių naudojimo dizaino šablonas?
+## Kas yra Įrankių naudojimo dizaino šablonas?
 
-**Įrankių naudojimo dizaino šablonas** orientuojasi į tai, kaip suteikti didelių kalbos modelių (LLM) galimybę sąveikauti su išoriniais įrankiais, siekiant konkrečių tikslų. Įrankiai yra kodas, kurį agentas gali vykdyti atlikti veiksmus. Įrankis gali būti paprasta funkcija, pavyzdžiui, skaičiuoklė, arba API kvietimas trečiosios šalies paslaugai, kaip akcijų kainų paieška ar orų prognozė. DI agentų kontekste įrankiai sukurti taip, kad agentai juos vykdytų reaguodami į **modello sukurtus funkcijų kvietimus**.
+**Įrankių naudojimo dizaino šablonas** orientuotas į tai, kad LLM galėtų sąveikauti su išoriniais įrankiais tam, kad pasiektų konkrečius tikslus. Įrankiai yra kodas, kurį agentas gali vykdyti, kad atliktų veiksmus. Įrankis gali būti paprasta funkcija, pavyzdžiui, skaičiuoklė, arba API iškvietimas į trečiosios šalies paslaugą, pvz., akcijų kainų paieškai ar orų prognozei. DI agentų kontekste įrankiai sukurti taip, kad agentai galėtų juos vykdyti kaip atsakymą į **modeliu sugeneruotus funkcijų kvietimus**.
 
-## Kokiuose naudojimo atvejuose jis gali būti taikomas?
+## Kokiems atvejams šis dizaino šablonas gali būti taikomas?
 
-DI agentai gali pasinaudoti įrankiais, kad įvykdytų sudėtingas užduotis, surinktų informaciją ar priimtų sprendimus. Įrankių naudojimo dizaino šablonas dažnai taikomas scenarijuose, reikalaujančiuose dinaminės sąveikos su išorinėmis sistemomis, tokiomis kaip duomenų bazės, internetinės paslaugos ar kodų interpretuotojai. Tai naudinga įvairiems naudojimo atvejams, pavyzdžiui:
+DI agentai gali pasitelkti įrankius sudėtingoms užduotims atlikti, informacijai gauti arba sprendimams priimti. Įrankių naudojimo dizaino šablonas dažnai naudojamas scenarijuose, kuriuose reikia dinamiškai sąveikauti su išorinėmis sistemomis, tokiomis kaip duomenų bazės, žiniatinklio paslaugos ar kodo interpretuokliai. Šis gebėjimas naudingas daugeliui atvejų, įskaitant:
 
-- **Dinaminis informacijos gavimas:** Agentai gali užklausinėti išorines API ar duomenų bazes, kad gautų naujausius duomenis (pvz., užklausinėti SQLite duomenų bazę duomenų analizei, gauti akcijų kainas ar orų informaciją).
-- **Kodo vykdymas ir interpretacija:** Agentai gali vykdyti kodą ar scenarijus spręsti matematines užduotis, generuoti ataskaitas ar atlikti simuliacijas.
-- **Darbo srautų automatizavimas:** Automatizuoti pasikartojančias ar daugiasluoksnes darbo procesos integruojant įrankius, kaip užduočių planuotojai, el. pašto paslaugos ar duomenų srautai.
-- **Klientų aptarnavimas:** Agentai gali sąveikauti su CRM sistemomis, bilietų platformomis ar žinių bazėmis, kad išspręstų vartotojo užklausas.
-- **Turinio kūrimas ir redagavimas:** Agentai gali naudotis įrankiais, kaip gramatikos tikrintuvai, tekstų santraukos ar turinio saugos vertintojai, padedančiais kuriant turinį.
+- **Dinaminis informacijos gavimas:** Agentai gali užklausti išorines API ar duomenų bazes, kad gautų naujausius duomenis (pvz., klausimai SQLite duomenų bazei analizei, akcijų kainų ar orų informacijos gavimui).
+- **Kodo vykdymas ir interpretacija:** Agentai gali vykdyti kodą ar scenarijus matematinių problemų sprendimui, ataskaitų generavimui ar simuliacijoms.
+- **Darbo eigų automatizavimas:** Pasikartojančių ar kelių žingsnių darbo srautų automatizavimas integruojant įrankius, tokius kaip užduočių planuokliai, el. pašto paslaugos ar duomenų vamzdynai.
+- **Klientų aptarnavimas:** Agentai gali sąveikauti su CRM sistemomis, bilietų platformomis ar žinių bazėmis, kad spręstų vartotojų užklausas.
+- **Turinio generavimas ir redagavimas:** Agentai gali naudoti įrankius, tokius kaip gramatikos tikrinimo, teksto santraukų ar turinio saugumo vertintojai, kad padėtų kuriant turinį.
 
-## Kokie elementai/statybiniai blokai reikalingi įrankių naudojimo dizaino šablonui įgyvendinti?
+## Kokie yra elementai/statybiniai blokai, reikalingi įrankių naudojimo dizaino šablonui įgyvendinti?
 
-Šie elementai leidžia DI agentui atlikti įvairias užduotis. Pažvelkime į pagrindinius elementus, reikalingus įrankių naudojimo dizaino šablonui įgyvendinti:
+Šie statybiniai blokai leidžia DI agentui atlikti įvairias užduotis. Pažvelkime į pagrindinius elementus, reikalingus Įrankių naudojimo dizaino šablonui įgyvendinti:
 
-- **Funkcijų/įrankių schemos**: Išsamūs aprašymai apie galimus įrankius, įskaitant funkcijos pavadinimą, paskirtį, reikalingus parametrus ir tikėtinus rezultatus. Šios schemos leidžia LLM suprasti, kokie įrankiai yra prieinami ir kaip sukurti galiojančias užklausas.
+- **Funkcijų/įrankių schemos**: Išsamūs galimų įrankių aprašymai, įskaitant funkcijos pavadinimą, paskirtį, reikalingus parametrus ir laukiamus rezultatus. Šios schemos leidžia LLM suprasti, kokie įrankiai yra prieinami ir kaip sudaryti galiojančias užklausas.
 
-- **Funkcijų vykdymo logika**: Nustato, kaip ir kada įrankiai kviečiami, remiantis vartotojo ketinimu ir pokalbio kontekstu. Tai gali apimti planavimo modulius, maršrutizavimo mechanizmus ar sąlyginę eigą, leidžiančią dinamiškai nustatyti įrankių naudojimą.
+- **Funkcijos vykdymo logika**: Nustato, kaip ir kada įrankiai kviečiami, atsižvelgiant į vartotojo ketinimą ir pokalbio kontekstą. Tai gali apimti planavimo modulius, maršruto nustatymo mechanizmus ar sąlyginį srautų valdymą, kurie dinamiškai nustato įrankių naudojimą.
 
-- **Pranešimų tvarkymo sistema**: Komponentai, valdančios pokalbio eigą tarp vartotojo įvesties, LLM atsakymų, įrankių kvietimų ir jų rezultatų.
+- **Pranešimų tvarkymo sistema**: Komponentai, valdantys pokalbio eigą tarp vartotojo įvesties, LLM atsakymų, įrankių kvietimų ir įrankių rezultatų.
 
-- **Įrankių integravimo sistema**: Infrastruktūra, jungianti agentą su įvairiais įrankiais, nesvarbu, ar tai paprastos funkcijos, ar sudėtingos išorinės paslaugos.
+- **Įrankių integracijos sistema**: Infrastruktūra, jungianti agentą su įvairiais įrankiais, nesvarbu, ar tai paprastos funkcijos, ar sudėtingos išorinės paslaugos.
 
-- **Klaidų valdymas ir validacija**: Mechanizmai, apdorojantys įrankių vykdymo klaidas, tikrinantys parametrus ir valdantys netikėtas reakcijas.
+- **Klaidų valdymas ir patikra**: Mechanizmai, kurie tvarko klaidas įrankių vykdyme, tikrina parametrus ir valdo netikėtas atsakymų situacijas.
 
-- **Būsenos valdymas**: Stebi pokalbio kontekstą, ankstesnius įrankių veiksmus ir nuolatinę informaciją, kad užtikrintų nuoseklumą kelių turų sąveikose.
+- **Būsenos valdymas**: Sekamas pokalbio kontekstas, ankstesni įrankių sąveikos ir nuolatiniai duomenys, užtikrinantys nuoseklumą daugiažingsniuose pokalbiuose.
 
-Dabar pažvelkime į funkcijų/įrankių kvietimą detaliau.
+Dabar pažvelkime išsamiau į funkcijų/įrankių kvietimą.
  
 ### Funkcijų/įrankių kvietimas
 
-Funkcijų kvietimas yra pagrindinis būdas, leidžiantis didelių kalbos modeliams (LLM) sąveikauti su įrankiais. Dažnai matysite, kad žodžiai „funkcija“ ir „įrankis“ vartojami sinonimiškai, nes „funkcijos“ (pakartotinai naudojamo kodo blokai) yra įrankiai, kuriuos agentai naudoja užduotims atlikti. Tam, kad funkcinis kodas būtų iškviestas, LLM turi palyginti vartotojo užklausą su funkcijos aprašymu. Tam yra siunčiama schema, kurioje yra visų galimų funkcijų aprašymai. LLM tuomet parenka tinkamiausią funkciją užduočiai ir grąžina jos pavadinimą bei argumentus. Pasirinkta funkcija vykdoma, jos atsakymas siunčiamas atgal LLM, kuris panaudoja informaciją atsakymui į vartotojo užklausą sukurti.
+Funkcijų kvietimas yra pagrindinis būdas, kuriuo leidžiame Didžiųjų kalbos modelių (LLM) sąveikauti su įrankiais. Dažnai „Funkcija“ ir „Įrankis“ vartojami kaip sinonimai, nes „funkcijos“ (pakartotinai naudojamo kodo blokai) yra tie „įrankiai“, kuriuos agentai naudoja užduotims atlikti. Tam, kad būtų iškviestas funkcijos kodas, LLM turi palyginti vartotojo užklausą su funkcijos aprašymu. Tam LLM siunčiama schema, kurioje yra visų galimų funkcijų aprašymai. LLM tada pasirenka tinkamiausią funkciją užduočiai ir grąžina jos pavadinimą bei argumentus. Pasirinkta funkcija iškviečiama, jos atsakymas siunčiamas atgal LLM, kuris naudoja tas žinias atsakydamas į vartotojo užklausą.
 
-Kūrėjams, norintiems įdiegti funkcijų kvietimą agentams, reikės:
+Kūrėjams, norintiems įgyvendinti funkcijų kvietimą agentams, reikės:
 
 1. LLM modelio, palaikančio funkcijų kvietimą
-2. Schemos, kurioje aprašytos funkcijos
+2. Schemos su funkcijų aprašymais
 3. Kodo kiekvienai aprašytai funkcijai
 
-Iliustruokime tai pavyzdžiu, kaip gauti dabartinį laiką mieste:
+Pažvelkime į pavyzdį, kaip gauti esamą laiką mieste:
 
-1. **Inicijuoti LLM, palaikantį funkcijų kvietimą:**
+1. **Inicijuokite LLM, palaikantį funkcijų kvietimą:**
 
-    Ne visi modeliai palaiko funkcijų kvietimą, todėl svarbu patikrinti, ar jūsų naudojamas LLM tai palaiko.    <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> palaiko funkcijų kvietimą. Galime pradėti inicijuodami OpenAI klientą naudodami Azure OpenAI **Responses API** (stabilus `/openai/v1/` galinis taškas – nereikia `api_version`). 
+    Ne visi modeliai palaiko funkcijų kvietimą, todėl svarbu patikrinti, ar jūsų naudojamas LLM tai daro. <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> palaiko funkcijų kvietimą. Galime pradėti nuo OpenAI kliento paleidimo aplinkoje Azure OpenAI **Responses API** (stabilus `/openai/v1/` galinis taškas – `api_version` nereikia).
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -81,10 +81,10 @@ Iliustruokime tai pavyzdžiu, kaip gauti dabartinį laiką mieste:
     deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Sukurti funkcijos schemą**:
+1. **Sukurkite funkcijos schemą**:
 
-    Toliau apibrėšime JSON schemą, kurioje bus funkcijos pavadinimas, aprašymas, ką funkcija atlieka, ir parametrai su jų aprašymais.
-    Tada perduosime šią schemą anksčiau sukurtam klientui kartu su vartotojo užklausa sužinoti laiką San Franciske. Svarbu paminėti, kad **įrankio kvietimas** yra tai, kas gražinama, **o ne** galutinis atsakymas į klausimą. Kaip minėta anksčiau, LLM grąžina funkcijos pavadinimą, kurią jis pasirinko užduočiai, bei argumentus, kurie bus perduoti funkcijai.
+    Toliau apibrėšime JSON schemą, kuriame bus funkcijos pavadinimas, aprašymas, ką funkcija atlieka, bei funkcijos parametrų pavadinimai ir aprašymai.
+    Tada perduosime šią schemą anksčiau sukurtam klientui kartu su vartotojo užklausa gauti laiką San Franciske. Svarbu pažymėti, kad grąžinamas ne galutinis atsakymas, o **įrankio kvietimas**. Kaip minėta anksčiau, LLM grąžina funkcijos, skirtos užduočiai, pavadinimą ir argumentus, kurie bus perduodami.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -137,8 +137,8 @@ Iliustruokime tai pavyzdžiu, kaip gauti dabartinį laiką mieste:
   
 1. **Funkcijos kodas, reikalingas užduočiai atlikti:**
 
-    Dabar, kai LLM pasirinko, kuri funkcija turi būti paleista, reikia įgyvendinti ir vykdyti tą kodo dalį.
-    Galime įgyvendinti laikrodžio gavimo kodą Python kalba. Taip pat reikės parašyti kodą, kuris iš atsakymo žinutės ištrauks funkcijos pavadinimą ir argumentus, kad gautume galutinį rezultatą.
+    Dabar, kai LLM pasirinko funkciją, kurios reikia paleisti, reikia įgyvendinti ir vykdyti kodo bloką, kuris atlieka užduotį.
+    Galime įgyvendinti laiką gaviančią funkciją Python kalba. Taip pat reikės parašyti kodą, kuris ištrauktų pavadinimą ir argumentus iš atsakymo pranešimo, kad gautume galutinį rezultatą.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Iliustruokime tai pavyzdžiu, kaip gauti dabartinį laiką mieste:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Funkcijų kvietimas yra daugumos, jei ne visų agentų įrankių naudojimo dizaino šablonų pagrindas, tačiau jį įgyvendinti nuo nulio gali būti sudėtinga.
-Kaip sužinojome [2 pamokoje](../../../02-explore-agentic-frameworks), agentinės sistemos suteikia mums paruoštus statybinius blokus įrankių naudojimui įgyvendinti.
+Funkcijų kvietimas yra daugumos, jei ne visų, agentų įrankių naudojimo dizaino pagrindas, tačiau jį įgyvendinti nuo nulio kartais gali būti sudėtinga.
+Kaip sužinojome [2 pamokoje](../../../02-explore-agentic-frameworks), agentiniai karkasai suteikia mums paruoštus statybinius blokus įrankių naudojimui įgyvendinti.
  
-## Įrankių naudojimo pavyzdžiai su agentinėmis sistemomis
+## Įrankių naudojimo pavyzdžiai su agentiniais karkasais
 
-Štai keli pavyzdžiai, kaip galite įgyvendinti įrankių naudojimo dizaino šabloną su skirtingomis agentinėmis sistemomis:
+Štai keli pavyzdžiai, kaip galite įgyvendinti Įrankių naudojimo dizaino šabloną, naudodami skirtingus agentinius karkasus:
 
-### Microsoft agentų sistema
+### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft agentų sistema</a> yra atviro kodo DI sistema DI agentams kurti. Ji supaprastina funkcijų kvietimo naudojimą, leidžiant apibrėžti įrankius kaip Python funkcijas su `@tool` dekoratoriumi. Sistema valdo komunikaciją tarp modelio ir jūsų kodo. Taip pat suteikia prieigą prie paruoštų įrankių, tokių kaip bylos paieška ir kodo interpretuotojas per `FoundryChatClient`.
+<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> yra atvirojo kodo DI karkasas DI agentams kurti. Jis supaprastina funkcijų kvietimo naudojimą, leidžiant apibrėžti įrankius kaip Python funkcijas su `@tool` dekoratoriumi. Karkasas valdo komunikaciją tarp modelio ir jūsų kodo. Taip pat suteikia prieigą prie paruoštų įrankių, tokių kaip failų paieška ir kodo interpretuoklis per `FoundryChatClient`.
 
-Šis diagrama iliustruoja funkcijų kvietimo procesą naudojant Microsoft agentų sistemą:
+Žemiau pateiktas schema iliustruoja funkcijų kvietimo procesą su Microsoft Agent Framework:
 
-![funkcijų kvietimas](../../../translated_images/lt/functioncalling-diagram.a84006fc287f6014.webp)
+![function calling](../../../translated_images/lt/functioncalling-diagram.a84006fc287f6014.webp)
 
-Microsoft agentų sistemoje įrankiai apibrėžiami kaip dekoruotos funkcijos. Galime paversti anksčiau matytą `get_current_time` funkciją į įrankį, naudodami `@tool` dekoratorių. Sistema automatiškai serializuos funkciją ir jos parametrus, sukuriant schemą siuntimui LLM.
+Microsoft Agent Framework įrankiai yra apibrėžti kaip dekoruotos funkcijos. Galime paversti anksčiau matytą `get_current_time` funkciją į įrankį, naudojant `@tool` dekoratorių. Karkasas automatiškai serializuos funkciją ir jos parametrus, kurdamas schemą, kuri bus nusiųsta LLM.
 
 ```python
 import os
@@ -240,9 +240,9 @@ response = await agent.run("What time is it?")
 
 #### Įrankiai iš MCP serverio
 
-Įrankiai nebūtinai turi būti funkcijos jūsų pačių kode. Serveris, palaikantis Model Context Protocol (MCP, aprašytą [11 pamokoje](../11-agentic-protocols/README.md)), pateikia savo įrankius kartu su jų schemomis, ir sistema gali juos įkelti taip pat, kaip serializuoja dekoruotas funkcijas. `MCPStreamableHTTPTool` jungiasi prie tokio serverio per HTTP, nuskaito įrankių schemas ir siūlo jas modeliui kartu su vietiniais įrankiais.
+Įrankiai nebūtinai turi būti funkcijos jūsų koduose. Serveris, palaikantis Model Context Protocol (MCP, aptartas [11 pamokoje](../11-agentic-protocols/README.md)), skelbia savo įrankius kartu su jų schemomis, o karkasas juos gali įkelti taip pat, kaip serializuoja dekoruotą funkciją. `MCPStreamableHTTPTool` jungiasi prie tokio serverio per HTTP, skaito įrankių schemas ir pateikia jas modeliui kartu su bet kokiais vietiniais įrankiais.
 
-Žemiau pateiktas pavyzdys naudoja interneto paieškos serverį, kurį teikia <a href="https://keenable.ai" target="_blank">Keenable</a>. Jį galima naudoti nemokamai be paskyros ar API rakto (užklausos ribojamos pagal IP), todėl vieninteliai paskyros duomenys yra jūsų modelio kredencialai. Kaip ir su bet kokiu išoriniu įrankiu, modelio rašomos užklausos siunčiamos į tą serverį.
+Toliau pateiktame pavyzdyje naudojamas <a href="https://keenable.ai" target="_blank">Keenable</a> teikiamas žiniatinklio paieškos serveris. Jis nemokamas ir nereikia paskyros ar API raktų (užklausos ribojamos pagal IP), todėl jums reikia tik savo modelio kredencialų. Kaip ir bet kokiam nuotoliniam įrankiui, užklausos, kurias rašo modelis, siunčiamos į tą serverį.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,40 +263,40 @@ async with web_search:
     print(response.text)
 ```
 
-Serveris publikuoja du įrankius, `search_web_pages` ir `fetch_page_content`. Kai reikia gauti naujausią informaciją, modelis kviečia `search_web_pages`, gauna atgal pavadinimus, URL ir tekstų ištraukas, ir iš jų rašo atsakymą, ta pati kilpa kaip ir aukščiau pateiktame `get_current_time` pavyzdyje.
+Serveris skelbia du įrankius, `search_web_pages` ir `fetch_page_content`. Kai reikia dabartinės informacijos, modelis kviečia `search_web_pages`, gauna atgal pavadinimus, URL ir tekstų fragmentus, ir iš jų rašo atsakymą – tas pats ciklas, kaip anksčiau matytame `get_current_time` pavyzdyje.
   
-### Microsoft Foundry agentų paslauga
+### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry agentų paslauga</a> yra naujesnė agentinė sistema, skirta padėti kūrėjams saugiai kurti, diegti ir išplėsti aukštos kokybės DI agentus, nereikalaujant valdyti pagrindinių skaičiavimo ir duomenų saugojimo išteklių. Ji ypač naudinga verslo programoms, nes tai visiškai valdoma paslauga su verslo lygio saugumu.
+<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> yra naujesnis agentinis karkasas, sukurtas padėti kūrėjams saugiai kurti, diegti ir plėsti kokybiškus, praplėstinius DI agentus, nereikalaujant valdyti pagrindinių skaičiavimo ir saugojimo išteklių. Jis ypač naudingas įmonių programoms, nes yra visiškai valdomas servisas su įmonių lygio saugumu.
 
-Lyginant su tiesioginiu darbų su LLM API kūrimu, Microsoft Foundry agentų paslauga suteikia kai kurias privalumas, įskaitant:
+Palyginti su tiesioginiu LLM API naudojimu, Microsoft Foundry Agent Service suteikia keletą privalumų:
 
-- Automatinis įrankių kvietimas – nereikia analizuoti įrankio kvietimo, kvietimo vykdymo ir atsakymo valdymo; visa tai dabar vykdoma serverio pusėje
-- Saugiai valdomi duomenys – vietoj to, kad valdytumėte pokalbio būseną patys, galite pasikliauti gijų saugojimu visos reikalingos informacijos
-- Iš karto pasiruošę įrankiai – įrankiai, kuriais galite sąveikauti su savo duomenų šaltiniais, pvz., Bing, Azure AI Search ir Azure Functions.
+- Automatinis įrankių kvietimas – nereikia atskirai analizuoti įrankio kvietimo, jį vykdyti ir tvarkyti atsakymą; visa tai atliekama serverio pusėje
+- Saugiai valdomi duomenys – vietoj savo pokalbio būsenos valdymo galite pasikliauti pokalbių temomis, kuriose saugoma visa reikalinga informacija
+- Prieš paruošti įrankiai – Įrankiai, leidžiantys sąveikauti su duomenų šaltiniais, tokiais kaip Bing, Azure AI Search ir Azure Functions.
 
-Microsoft Foundry agentų paslaugos įrankius galima suskirstyti į dvi kategorijas:
+Microsoft Foundry Agent Service įrankius galima suskirstyti į dvi kategorijas:
 
 1. Žinių įrankiai:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Pagrindimas su Bing paieška</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Bylos paieška</a>
+    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Pagrindimas su Bing Search</a>
+    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Failų paieška</a>
     - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
 
 2. Veiksmų įrankiai:
     - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Funkcijų kvietimas</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Kodo interpretuotojas</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI apibrėžti įrankiai</a>
+    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Kodo interpretuoklis</a>
+    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">Įrankiai, apibrėžti OpenAPI</a>
     - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
 
-Agentų paslauga leidžia naudoti šiuos įrankius kartu kaip `toolset`. Ji taip pat naudoja `threads`, kurie seka pranešimų istoriją konkrečiame pokalbyje.
+Agentų servisas leidžia naudoti šiuos įrankius kartu kaip `toolset`. Taip pat naudojami `threads`, kurie seka konkretaus pokalbio žinučių istoriją.
 
-Įsivaizduokite, kad esate pardavimų agentas įmonėje Contoso. Norite sukurti pokalbių agentą, galintį atsakyti į klausimus apie jūsų pardavimų duomenis.
+Įsivaizduokite, kad esate pardavimų agentas kompanijoje Contoso. Norite sukurti pokalbių agentą, kuris galėtų atsakyti į klausimus apie jūsų pardavimų duomenis.
 
-Žemiau pateikta iliustracija, kaip galėtumėte naudoti Microsoft Foundry agentų paslaugą analizuoti savo pardavimų duomenis:
+Šis paveikslėlis iliustruoja, kaip galėtumėte naudoti Microsoft Foundry Agent Service savo pardavimų duomenų analizei:
 
-![Agentų paslauga veiksme](../../../translated_images/lt/agent-service-in-action.34fb465c9a84659e.webp)
+![Agentų servisas veiksme](../../../translated_images/lt/agent-service-in-action.34fb465c9a84659e.webp)
 
-Norėdami naudoti bet kurį iš šių įrankių su paslauga, galime sukurti klientą ir apibrėžti įrankį ar įrankių rinkinį. Praktiniam įgyvendinimui galime naudoti šį Python kodą. LLM galės pažvelgti į įrankių rinkinį ir nuspręsti, ar naudoti vartotojo sukurtą funkciją `fetch_sales_data_using_sqlite_query`, ar iš anksto paruoštą kodo interpretuotoją, priklausomai nuo vartotojo užklausos.
+Norėdami naudoti bet kurį iš šių įrankių su servisu, galime sukurti klientą ir apibrėžti įrankį arba įrankių rinkinį. Praktiniam įgyvendinimui galime naudoti šį Python kodą. LLM galės pažvelgti į įrankių rinkinį ir nuspręsti, ar naudoti vartotojo sukurtą funkciją `fetch_sales_data_using_sqlite_query`, ar iš anksto paruoštą Kodo interpretuoklį, atsižvelgiant į vartotojo užklausą.
 
 ```python 
 import os
@@ -318,7 +318,8 @@ fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
 toolset.add(fetch_data_function)
 
 # Initialize Code Interpreter tool and adding it to the toolset. 
-code_interpreter = CodeInterpreterTool()toolset.add(code_interpreter)
+code_interpreter = CodeInterpreterTool()
+toolset.add(code_interpreter)
 
 agent = project_client.agents.create_agent(
     model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
@@ -326,38 +327,38 @@ agent = project_client.agents.create_agent(
 )
 ```
 
-## Kokie yra ypatingi aspektai naudojant įrankių naudojimo dizaino šabloną kuriant patikimus DI agentus?
+## Kokie ypatumai svarbūs naudojant Įrankių naudojimo dizaino šabloną, kad būtų sukurti patikimi DI agentai?
 
-Dažna problema su SQL, dinamiškai sukuriamais LLM, yra saugumas, ypač SQL injekcijos ar piktybinių veiksmų rizika, pvz., duomenų bazės ištrynimas ar klastojimas. Nors šie rūpesčiai yra pagrįsti, juos galima veiksmingai sumažinti tinkamai sukonfigūruojant duomenų bazės prieigos teises. Daugumai duomenų bazių tai reiškia duomenų bazės sukonfigūravimą kaip tik skaitymo (read-only). Duomenų bazių paslaugoms, kaip PostgreSQL ar Azure SQL, programai turi būti priskirtos tik skaitymo (SELECT) teisės.
+Dažnas rūpestis dėl LLM dinamiškai generuojamo SQL yra saugumas, ypač SQL injekcijos ar kenkėjiškų veiksmų, tokių kaip duomenų bazės naikinimas ar klastojimas, rizika. Nors šie rūpesčiai yra pateisinami, juos galima veiksmingai sumažinti tinkamai sukonfigūravus duomenų bazės prieigos teises. Daugumai duomenų bazių tai reiškia konfigūraciją kaip tik skaitymui. Tokios duomenų bazių paslaugos kaip PostgreSQL ar Azure SQL aplikacijai turėtų būti priskirta tik skaitymo (SELECT) rolė.
 
-Programos paleidimas saugioje aplinkoje dar labiau sustiprina apsaugą. Verslo scenarijuose duomenys paprastai yra išgaunami ir transformuojami iš operacinių sistemų į tik skaitymui skirtą duomenų bazę arba duomenų sandėlį su vartotojui patogia schema. Šis požiūris užtikrina, kad duomenys yra saugūs, optimizuoti našumui ir prieinamumui, o programa turi apribotą, tik skaitymo prieigą.
+Programėlės paleidimas saugioje aplinkoje dar labiau sustiprina apsaugą. Įmonių scenarijuose duomenys dažniausiai išskiriami ir transformuojami iš operacinių sistemų į tik skaitomą duomenų bazę ar duomenų sandėlį su draugiška schema. Šis metodas užtikrina, kad duomenys yra saugūs, optimizuoti našumui ir prieinamumui, o programėlė turi ribotą, tik skaitymui skirtą prieigą.
 
 ## Pavyzdiniai kodai
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Turite daugiau klausimų apie įrankių naudojimo dizaino šablonus?
+## Turite daugiau klausimų apie Įrankių naudojimo dizaino šablonus?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kur galite susitikti su kitais mokiniais, dalyvauti konsulterijos valandose ir gauti atsakymus į klausimus apie DI agentus.
+Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kad susitikti su kitais besimokančiais, dalyvauti konsultacijose ir gauti atsakymus į klausimus apie DI agentus.
 
 ## Papildomi ištekliai
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI agentų paslaugos dirbtuvės</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso kūrybinio rašytojo multi-agento dirbtuvės</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">„Microsoft Agent Framework“ apžvalga</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agentų paslaugų dirbtuvės</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Kūrybinio Rašytojo Daugiaprogramių Dirbtuvės</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agentų Sistema Apžvalga</a>
 
-## Šio agento pirminis testavimas (pasirinktinai)
+## Šio agento greitas testavimas (pasirinktinai)
 
-Išmokę diegti agentus [16 pamokoje](../16-deploying-scalable-agents/README.md), galite šios pamokos `TravelToolAgent` (ar jis vis dar kviečia savo įrankius ir atsako?) išbandyti su [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Peržiūrėkite [`tests/README.md`](../tests/README.md), kaip jį paleisti.
+Išmokę diegti agentus [16 pamokoje](../16-deploying-scalable-agents/README.md), galite greitai patikrinti šios pamokos `TravelToolAgent` (ar jis vis dar naudoja savo įrankius ir atsako?) naudodami [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Žr. [`tests/README.md`](../tests/README.md), kaip jį vykdyti.
 
 ## Ankstesnė pamoka
 
-[Agentinių dizaino šablonų supratimas](../03-agentic-design-patterns/README.md)
+[Agentinių Dizaino Šablonų Suvokimas](../03-agentic-design-patterns/README.md)
 
-## Kitoji pamoka
+## Sekanti pamoka
 
-[Agentinis RAG](../05-agentic-rag/README.md)
+[Agentinė RAG](../05-agentic-rag/README.md)
 
 ---
 

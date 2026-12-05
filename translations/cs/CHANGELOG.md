@@ -2,6 +2,24 @@
 
 Veškeré významné změny kurzu **AI Agents for Beginners** jsou zdokumentovány v tomto souboru.
 
+## [Vydáno] — 2026-12-02
+
+### Přidáno
+
+- **Přehled typů agentů Microsoft** v [Lekci 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): srovnávací tabulky agentů Microsoft 365 Copilot deklarativního/vlastního enginu a agentů Microsoft Foundry založených na promptu, hlasovém promptu a hostovaných agentů; průvodce během Microsoft Copilot harness (ukázka); průvodce výběrem a tři otázky pro ověření znalostí.
+- **Křížové odkazy** z [Lekce 01](./01-intro-to-ai-agents/README.md), [Lekce 14](./14-microsoft-agent-framework/README.md) a [Lekce 16](./16-deploying-scalable-agents/README.md), plus odkazy na kontextové inženýrství a paměť v lekcích 12 a 13.
+
+### Změněno
+
+- **Průvodce službou Lekce 02** nyní využívá Microsoft Foundry Agent Service (dříve Azure AI Agent Service), odstraňuje obecné tvrzení o veřejné ukázce, rozlišuje zásobník V2 kurzu od starších příkladů SDK thread/run a propojuje aktuální dokumentaci.
+- **Průvodce hostováním Lekce 16** nyní rozlišuje vlastnictví orchestrace v hostovaném agentu od orchestrace spravované Foundry v agentu s promptem. Náhled Microsoft Copilot harness se nedoporučuje pro produkční zátěže.
+- **Opravy aktuálního zdroje** zahrnují Work IQ Dev Tools jako doporučenou profesionální kódovou cestu pro podporované scénáře deklarativních agentů Microsoft 365 a možnost Copilot Studio vytvořit agenta poháněného harness z běžného harness agenta.
+
+### Poznámky a známá omezení
+
+- Deklarativní workflow Foundry (ukázka) ukončeny dne **1. prosince 2026**; přehled odkazuje na kódově založenou orchestraci Microsoft Agent Framework a průvodce migrací.
+- Zdrojové materiály ověřeny dne **2. prosince 2026**. Kódové ukázky, sešity, závislosti a CI zůstávají nezměněny. Překlady a přeložené obrázky jsou po sloučení předány Co-op Translator.
+
 ## [Vydáno] — 2026-07-14
 
 Toto vydání přesunulo kurz z dvou nově zastaralých modelů, migrovalo zbylé Lekce sešity na stabilní Microsoft Agent Framework API a ověřilo Python sešity proti nasazení Microsoft Foundry v reálném čase.

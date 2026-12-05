@@ -1,18 +1,18 @@
-# 🎯 使用 Azure OpenAI（Responses API）與 .NET 的規劃與設計模式
+# 🎯 使用 Azure OpenAI (Responses API) (.NET) 進行規劃與設計模式
 
 ## 📋 學習目標
 
-本筆記本示範了使用 .NET 中的 Microsoft Agent Framework 與 Azure OpenAI（Responses API）構建智能代理的企業級規劃與設計模式。您將學會創建能分解複雜問題、規劃多步解決方案並利用 .NET 的企業功能執行複雜工作流程的代理。
+本筆記展示如何使用 Microsoft Agent Framework 搭配 .NET 及 Azure OpenAI (Responses API) 建立企業級的智慧代理的規劃與設計模式。您將學習如何創建能夠分解複雜問題、規劃多步驟解決方案並使用 .NET 企業功能執行複雜工作流程的代理。
 
-## ⚙️ 前置條件與環境設置
+## ⚙️ 前置條件與設定
 
 **開發環境：**
 - .NET 9.0 SDK 或更高版本
-- Visual Studio 2022 或帶有 C# 擴充功能的 VS Code
-- 擁有 Azure 訂閱與 Azure OpenAI 資源及模型部署
+- Visual Studio 2022 或安裝 C# 擴充功能的 VS Code
+- 具備 Azure OpenAI 資源與模型部署的 Azure 訂閱
 - Azure CLI — 使用 `az login` 登入
 
-**必要依賴項：**
+**所需依賴：**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -22,7 +22,7 @@
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**環境配置（.env 檔案）：**
+**環境配置 (.env 檔案)：**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## 執行程式碼
 
-本課程包含一個 .NET 單文件應用程式的實作。執行方法如下：
+本課程包含一個 .NET 單一檔案應用程式實作。執行方式：
 
 ```bash
-# 令檔案可執行（Linux/macOS）
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# 執行應用程式
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -46,21 +46,21 @@ chmod +x 07-dotnet-agent-framework.cs
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## 程式碼實作說明
+## 程式碼實作
 
-完整實作位於 `07-dotnet-agent-framework.cs`，示範了：
+完整實作位於 `07-dotnet-agent-framework.cs`，示範：
 
 - 使用 DotNetEnv 載入環境配置
-- 配置 Azure OpenAI 用戶端並透過 `GetChatClient().AsAIAgent()` 創建 AI 代理
-- 使用 JSON 序列化定義結構化資料模型（Plan 與 TravelPlan）
-- 使用 JSON schema 創建具結構化輸出的 AI 代理
-- 以型別安全的回應執行規劃請求
+- 配置 Azure OpenAI 用戶端並使用 `GetChatClient().AsAIAgent()` 建立 AI 代理
+- 使用 JSON 序列化定義結構化資料模型 (Plan 與 TravelPlan)
+- 使用 JSON 架構建立具結構化輸出的 AI 代理
+- 執行具型別安全回應的規劃請求
 
 ## 主要概念
 
-### 利用型別安全模型進行結構化規劃
+### 使用型別安全模型的結構化規劃
 
-代理採用 C# 類別定義規劃輸出的結構：
+代理使用 C# 類別定義規劃輸出的結構：
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### 用於結構化輸出的 JSON Schema
+### 結構化輸出的 JSON 架構
 
-代理配置為回傳符合 TravelPlan schema 的回應：
+代理配置為回傳符合 TravelPlan 架構的回應：
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -103,18 +103,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### 規劃代理指令
 
-代理作為協調者，將任務委派給專門子代理：
+規劃者透過 `ChatOptions.Instructions` 接收其路由指令，並用以指派以下代理的子任務。
 
-- FlightBooking：負責訂機票及提供航班資訊
-- HotelBooking：負責訂旅館及提供旅館資訊
-- CarRental：負責訂租車及提供租車資訊
-- ActivitiesBooking：負責訂活動及提供活動資訊
-- DestinationInfo：負責提供旅遊目的地資訊
+- FlightBooking：負責訂機票與提供航班資訊
+- HotelBooking：負責訂酒店與提供酒店資訊
+- CarRental：負責租車與提供租車資訊
+- ActivitiesBooking：負責預訂活動與提供活動資訊
+- DestinationInfo：負責提供目的地資訊
 - DefaultAgent：負責處理一般請求
 
 ## 預期輸出
 
-當您執行代理處理旅遊規劃請求時，代理會分析請求並產生一份結構化計劃，將任務適當指派至專門代理，並以符合 TravelPlan schema 的 JSON 格式回傳。
+當您使用旅遊規劃請求執行代理時，代理會分析請求並產生符合 TravelPlan 架構的 JSON 格式結構化計畫，且將適當任務指派至各專門代理。
 
 ---
 
