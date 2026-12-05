@@ -102,8 +102,8 @@
     "language_code": "ko"
   },
   "01-intro-to-ai-agents/README.md": {
-    "original_hash": "4fecfa6a0d9f2d4bd0e88075907a1974",
-    "translation_date": "2026-07-16T14:03:34+00:00",
+    "original_hash": "75408ba9f1df48674aa9611d78ea02f2",
+    "translation_date": "2026-12-05T07:59:09+00:00",
     "source_file": "01-intro-to-ai-agents/README.md",
     "language_code": "ko"
   },
@@ -690,17 +690,6 @@
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'CHANGELOG.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "01-intro-to-ai-agents/README.md": {
-      "original_hash": "75408ba9f1df48674aa9611d78ea02f2",
-      "source_file": "01-intro-to-ai-agents/README.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-02T23:24:16+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.2.1.1.1 of 'README.md', and the chunk could not be split further.",
       "translator_version": "0.24.1",
       "failure_policy_version": 1
     },
