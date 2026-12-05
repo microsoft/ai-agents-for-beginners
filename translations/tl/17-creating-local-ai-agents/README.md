@@ -44,7 +44,7 @@ Kailangan mo rin ng:
 
 - Isang developer workstation. **8 GB RAM ang realistic na minimum**; mas kumportable ang 16 GB pataas. Nakakatulong ang GPU o NPU ngunit hindi kinakailangan.
 - **Microsoft Foundry Local** na naka-install (tingnan ang seksyon ng setup sa ibaba).
-- Python 3.12+ at mga pakete sa repository [`requirements.txt`](../../../requirements.txt), pati ang `foundry-local-sdk`, `openai`, at `chromadb` para sa araling ito.
+- Python 3.12+ at mga pakete sa repository [`requirements.txt`](../../../requirements.txt), pati ang `foundry-local-sdk` (2.x), `openai`, at `chromadb` para sa araling ito.
 
 ## Small Language Models: Ang Tamang Kasangkapan para sa Lokal na Trabaho
 
@@ -91,11 +91,11 @@ winget install Microsoft.FoundryLocal      # Windows
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
 # I-download at patakbuhin ang isang Qwen na modelo, pagkatapos simulan ang lokal na serbisyo
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Kapag tumatakbo na ang serbisyo, mayroon kang lokal na OpenAI-compatible endpoint (karaniwan ay `http://localhost:PORT/v1`). Ginagamit ng notebook ang `foundry-local-sdk` para awtomatikong mahanap ang endpoint, kaya hindi mo na kailangang i-hardcode ang port.
+Kapag tumatakbo na ang serbisyo, mayroon kang lokal na endpoint na compatible sa OpenAI (karaniwan ay `http://localhost:PORT/v1`). Ginagamit ng notebook ang `foundry-local-sdk` upang i-download at i-load ang modelo at upang simulan mismo ang endpoint, pagkatapos ay binabasa ang URL mula sa SDK, kaya hindi mo na kailangang i-hard-code ang port.
 
 ## Qwen Function Calling: Bakit Ito Mahalaga
 
@@ -181,23 +181,31 @@ Walang ulap na inference ang ginagamit sa kahit anong punto.
 Kumokonekta ang assistant sa Foundry Local sa pamamagitan ng OpenAI-compatible endpoint, kaya halos pareho lang ang code ng agent sa mga aralin sa ulap — ang nagbabago lang ay ang client:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Natuklasan/nida-download ng Foundry Local ang modelo at nagbibigay sa atin ng lokal na endpoint.
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # Ang api_key ay isang lokal na placeholder
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
 Ang mga tool ay mga ordinaryong Python function na naka-scope sa isang project directory:
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
 Pansinin ang sandbox check — kahit sa lokal, ang tool na nagbabasa ng mga arbitrary path ay isang panganib. Pinananatili ng notebook na naka-scope ang bawat tool sa iisang project root.

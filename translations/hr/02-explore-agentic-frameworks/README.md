@@ -1,73 +1,75 @@
-[![Istraživanje AI Agent Frameworka](../../../translated_images/hr/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![Istraživanje okvira za AI agente](../../../translated_images/hr/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(Kliknite na gornju sliku za pregled videa ove lekcije)_
+> _(Kliknite na gornju sliku za pregled video lekcije)_
 
-# Istražite AI Agent Frameworke
+# Istražite okvire za AI agente
 
-AI agent frameworki su softverske platforme dizajnirane za pojednostavljivanje stvaranja, implementacije i upravljanja AI agentima. Ovi frameworki pružaju programerima unaprijed izrađene komponente, apstrakcije i alate koji olakšavaju razvoj složenih AI sustava.
+Okviri za AI agente su softverske platforme osmišljene da olakšaju izradu, implementaciju i upravljanje AI agentima. Ti okviri pružaju programerima unaprijed izgrađene komponente, apstrakcije i alate koji pojednostavljuju razvoj složenih AI sustava.
 
-Ovi frameworki pomažu programerima da se fokusiraju na jedinstvene aspekte svojih aplikacija pružajući standardizirane pristupe uobičajenim izazovima u razvoju AI agenata. Povećavaju skalabilnost, pristupačnost i učinkovitost u izgradnji AI sustava.
+Ti okviri pomažu programerima da se usredotoče na jedinstvene aspekte svojih aplikacija pružajući standardizirane pristupe uobičajenim izazovima u razvoju AI agenata. Poboljšavaju skalabilnost, pristupačnost i učinkovitost u izgradnji AI sustava.
 
 ## Uvod
 
 Ova lekcija će obuhvatiti:
 
-- Što su AI Agent Frameworki i što omogućuju programerima postići?
-- Kako timovi mogu koristiti te frameworke za brzo prototipiranje, iteraciju i poboljšanje sposobnosti svojih agenata?
-- Koje su razlike između frameworka i alata koje je stvorio Microsoft (<a href="https://aka.ms/ai-agents-beginners/ai-agent-service" target="_blank">Microsoft Foundry Agent Service</a> i <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework</a>)?
-- Mogu li integrirati alate mog postojećeg Azure ekosustava izravno ili trebam samostalna rješenja?
-- Što je Microsoft Foundry Agent Service i kako mi pomaže?
+- Što su okviri za AI agente i što omogućuju programerima da postignu?
+- Kako timovi mogu koristiti ove okvire za brzo prototipiranje, iteraciju i poboljšanje sposobnosti svojih agenata?
+- Koje su razlike između okvira i alata koje je kreirao Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> i <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- Mogu li integrirati postojeće alate iz svoje Azure okoline izravno ili trebam zasebna rješenja?
+- Što je Microsoft Foundry Agent Service i kako mi to pomaže?
+- Koje vrste Microsoft agenata odgovaraju vašim potrebama i kako Microsoft Copilot harness (preview) mijenja runtime?
 
 ## Ciljevi učenja
 
 Ciljevi ove lekcije su vam pomoći razumjeti:
 
-- Ulogu AI Agent Frameworka u razvoju AI-ja.
-- Kako iskoristiti AI Agent Frameworke za izgradnju inteligentnih agenata.
-- Ključne mogućnosti koje omogućuju AI Agent Frameworki.
-- Razlike između Microsoft Agent Frameworka i Microsoft Foundry Agent Servicea.
+- Ulogu okvira za AI agente u razvoju AI.
+- Kako iskoristiti okvire za AI agente za izgradnju inteligentnih agenata.
+- Ključne sposobnosti koje omogućuju okviri za AI agente.
+- Razlike između Microsoft Agent Frameworka i Microsoft Foundry Agent Service.
+- Kako odabrati vrste Microsoft agenata na temelju tko upravlja orkestracijom i runtimeom, te razlikovati agent tip od Microsoft Copilot harnessa (preview).
 
-## Što su AI Agent Frameworki i što omogućuju programerima?
+## Što su okviri za AI agente i što omogućuju programerima?
 
-Tradicionalni AI Frameworki vam mogu pomoći integrirati AI u vaše aplikacije i učiniti ih boljima na sljedeće načine:
+Tradicionalni AI okviri mogu vam pomoći integrirati AI u vaše aplikacije i učiniti ih boljima na sljedeće načine:
 
-- **Personalizacija**: AI može analizirati ponašanje i preferencije korisnika kako bi pružio personalizirane preporuke, sadržaj i iskustva.
-Primjer: Streaming servisi poput Netflixa koriste AI za predlaganje filmova i emisija temeljenih na povijesti gledanja, povećavajući angažman i zadovoljstvo korisnika.
-- **Automatizacija i učinkovitost**: AI može automatizirati ponavljajuće zadatke, pojednostaviti radne tokove i poboljšati operativnu učinkovitost.
-Primjer: Aplikacije za korisničku podršku koriste AI chatbotove za rješavanje čestih upita, skraćujući vrijeme odgovora i oslobađajući ljudske agente za složenije probleme.
-- **Poboljšano korisničko iskustvo**: AI može unaprijediti ukupno korisničko iskustvo pružajući inteligentne značajke poput prepoznavanja glasa, obrade prirodnog jezika i prediktivnog teksta.
-Primjer: Virtualni asistenti poput Siri i Google Assistant koriste AI za razumijevanje i reagiranje na glasovne naredbe, olakšavajući korisnicima interakciju s uređajima.
+- **Personalizacija**: AI može analizirati ponašanje korisnika i preference za pružanje personaliziranih preporuka, sadržaja i iskustava.
+Primjer: Streaming usluge poput Netflixa koriste AI za sugeriranje filmova i emisija na temelju povijesti gledanja, čime se povećava angažman i zadovoljstvo korisnika.
+- **Automatizacija i učinkovitost**: AI može automatizirati repetitivne zadatke, pojednostaviti radne procese i poboljšati operativnu učinkovitost.
+Primjer: Aplikacije za korisničku službu koriste AI chatbote za obradu uobičajenih upita, smanjujući vrijeme odgovora i oslobađajući ljudske agente za složenija pitanja.
+- **Poboljšano korisničko iskustvo**: AI može unaprijediti cjelokupno korisničko iskustvo pružajući inteligentne značajke poput prepoznavanja glasa, obrade prirodnog jezika i prediktivnog teksta.
+Primjer: Virtualni asistenti poput Siri i Google Assistanta koriste AI za razumijevanje i odgovaranje na glasovne naredbe, olakšavajući korisnicima interakciju s uređajima.
 
-### Sve to zvuči sjajno, ali zašto nam treba AI Agent Framework?
+### Sve to zvuči odlično, zar ne? Zašto onda trebamo okvir za AI agente?
 
-AI Agent frameworki predstavljaju nešto više od samih AI frameworka. Dizajnirani su za omogućavanje stvaranja inteligentnih agenata koji mogu komunicirati s korisnicima, drugim agentima i okolinom kako bi postigli određene ciljeve. Ti agenti mogu pokazivati autonomno ponašanje, donositi odluke i prilagođavati se promjenama u uvjetima. Pogledajmo neke ključne mogućnosti koje omogućuju AI Agent Frameworki:
+Okviri za AI agente predstavljaju nešto više od običnih AI okvira. Dizajnirani su za omogućavanje stvaranja inteligentnih agenata koji mogu komunicirati s korisnicima, drugim agentima i okolinom kako bi postigli specifične ciljeve. Ti agenti mogu pokazivati autonomno ponašanje, donositi odluke i prilagođavati se promjenjivim uvjetima. Pogledajmo neke ključne sposobnosti koje omogućuju okviri za AI agente:
 
-- **Suradnja i koordinacija agenata**: Omogućuju stvaranje više AI agenata koji mogu surađivati, komunicirati i koordinirati se za rješavanje složenih zadataka.
-- **Automatizacija i upravljanje zadacima**: Pružaju mehanizme za automatizaciju višekorakih radnih tokova, delegaciju zadataka i dinamičko upravljanje zadacima među agentima.
-- **Kontekstualno razumijevanje i prilagodba**: Opremaju agente sposobnošću razumijevanja konteksta, prilagodbe promjenjivim okolnostima i donošenja odluka na temelju trenutnih informacija.
+- **Suradnja i koordinacija agenata**: Omogućuju stvaranje više AI agenata koji mogu zajedno raditi, komunicirati i koordinirati se za rješavanje složenih zadataka.
+- **Automatizacija i upravljanje zadacima**: Pružaju mehanizme za automatizaciju višestepenih radnih tokova, delegiranje zadataka i dinamičko upravljanje zadacima među agentima.
+- **Kontekstualno razumijevanje i prilagodba**: Opremiti agente sposobnošću razumijevanja konteksta, prilagodbe na promjenjive uvjete i donošenja odluka temeljenih na informacijama u stvarnom vremenu.
 
-Ukratko, agenti vam omogućuju više: podizanje automatizacije na višu razinu i stvaranje inteligentnijih sustava koji se mogu prilagođavati i učiti iz svoje okoline.
+Ukratko, agenti vam omogućuju više, podižu automatizaciju na višu razinu, stvaraju inteligentnije sustave koji se mogu prilagođavati i učiti iz svoje okoline.
 
-## Kako brzo prototipirati, iterirati i poboljšavati sposobnosti agenata?
+## Kako brzo prototipirati, iterirati i poboljšavati sposobnosti agenta?
 
-Ovo je brzo dinamično područje, no postoje neke zajedničke značajke u većini AI Agent Frameworka koje vam mogu pomoći da brzo prototipirate i iterirate, kao što su modularne komponente, suradnički alati i učenje u stvarnom vremenu. Pogledajmo ih detaljnije:
+Ovo je brzo mijenjajuće područje, ali postoje neke stvari koje su zajedničke većini AI okvira za agente koje vam mogu pomoći brzo prototipirati i iterirati, konkretnije modularni dijelovi, alati za suradnju i učenje u stvarnom vremenu. Pogledajmo ih:
 
-- **Koristite modularne komponente**: AI SDK-ovi nude unaprijed izrađene komponente poput AI i Memory konektora, poziva funkcija pomoću prirodnog jezika ili dodataka koda, predložaka prompta i drugih.
-- **Iskoristite suradničke alate**: Dizajnirajte agente s određenim ulogama i zadacima, što im omogućuje testiranje i usavršavanje suradničkih radnih tokova.
-- **Učite u stvarnom vremenu**: Implementirajte petlje povratnih informacija gdje agenti uče iz interakcija i dinamički prilagođavaju svoje ponašanje.
+- **Koristite modularne komponente**: AI SDK-ovi nude unaprijed izgrađene komponente poput AI i memorijskih konektora, poziva funkcija putem prirodnog jezika ili dodataka za kod, predložaka upita i drugo.
+- **Iskoristite alate za suradnju**: Dizajnirajte agente s određenim ulogama i zadacima, omogućujući im testiranje i usavršavanje suradničkih radnih procesa.
+- **Učite u stvarnom vremenu**: Implementirajte povratne petlje gdje agenti uče iz interakcija i dinamički prilagođavaju svoje ponašanje.
 
 ### Koristite modularne komponente
 
-SDK-ovi poput Microsoft Agent Frameworka nude unaprijed izrađene komponente poput AI konektora, definicija alata i upravljanja agentima.
+SDK-ovi poput Microsoft Agent Frameworka nude unaprijed izgrađene komponente poput AI konektora, definicija alata i upravljanje agentima.
 
-**Kako timovi to mogu koristiti**: Timovi mogu brzo sastaviti ove komponente da bi stvorili funkcionalni prototip bez potrebe za početkom od nule, što omogućuje brzo eksperimentiranje i iteraciju.
+**Kako timovi mogu koristiti ovo**: Timovi mogu brzo sastaviti te komponente za izradu funkcionalnog prototipa bez početka od nule, što omogućava brzo eksperimentiranje i iteraciju.
 
-**Kako to funkcionira u praksi**: Možete koristiti unaprijed izrađeni parser za izdvajanje informacija iz korisničkog unosa, memorijski modul za pohranu i dohvat podataka te generator prompta za interakciju s korisnicima, sve bez potrebe za izgradnjom tih komponenti od nule.
+**Kako to funkcionira u praksi**: Možete koristiti unaprijed izrađen parser za izvlačenje informacija iz korisničkog unosa, memorijsku modul za pohranu i dohvat podataka i generator prompta za interakciju s korisnicima, sve bez potrebe za izgradnjom tih komponenti od početka.
 
-**Primjer koda**. Pogledajmo primjer kako možete koristiti Microsoft Agent Framework s `FoundryChatClient` da model odgovara na korisnički unos pozivanjem alata:
+**Primjer koda**. Pogledajmo primjer kako koristiti Microsoft Agent Framework s `FoundryChatClient` da model odgovori na korisnički unos pozivajući alat:
 
 ``` python
-# Microsoft Agent Framework Python primjer
+# Microsoft Agent Framework Python Example
 
 import asyncio
 import os
@@ -77,7 +79,7 @@ from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 
-# Definirajte primjer funkcije alata za rezervaciju putovanja
+# Define a sample tool function to book travel
 @tool(approval_mode="never_require")
 def book_flight(date: str, location: str) -> str:
     """Book travel given location and date."""
@@ -98,27 +100,27 @@ async def main():
 
     response = await agent.run("I'd like to go to New York on January 1, 2025")
     print(response)
-    # Primjer izlaza: Vaš let za New York 1. siječnja 2025. uspješno je rezerviran. Sigurno putovanje! ✈️🗽
+    # Example output: Your flight to New York on January 1, 2025, has been successfully booked. Safe travels! ✈️🗽
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Iz ovog primjera vidite kako možete iskoristiti unaprijed izrađeni parser za izdvajanje ključnih informacija iz korisničkog unosa, poput početka, odredišta i datuma zahtjeva za rezervaciju leta. Ovaj modularni pristup omogućuje vam da se fokusirate na logiku na višoj razini.
+Iz ovog primjera možete vidjeti kako iskoristiti unaprijed izrađen parser za izvlačenje ključnih informacija iz korisničkog unosa, poput polazišta, odredišta i datuma zahtjeva za rezervaciju leta. Ovaj modularni pristup omogućava vam fokus na visokorazinski logiku.
 
-### Iskoristite suradničke alate
+### Iskoristite alate za suradnju
 
-Frameworki poput Microsoft Agent Frameworka olakšavaju stvaranje više agenata koji mogu surađivati.
+Okviri poput Microsoft Agent Frameworka olakšavaju stvaranje više agenata koji mogu surađivati.
 
-**Kako timovi to mogu koristiti**: Timovi mogu dizajnirati agente s posebnim ulogama i zadacima, omogućujući im testiranje i usavršavanje suradničkih radnih tokova te povećanje ukupne učinkovitosti sustava.
+**Kako timovi mogu koristiti ovo**: Timovi mogu dizajnirati agente s određenim ulogama i zadacima, omogućujući im testirati i usavršavati suradničke radne procese i poboljšati ukupnu učinkovitost sustava.
 
-**Kako to funkcionira u praksi**: Možete stvoriti tim agenata gdje svaki agent ima specijaliziranu funkciju, poput dohvaćanja podataka, analize ili donošenja odluka. Ti agenti mogu komunicirati i dijeliti informacije kako bi postigli zajednički cilj, poput odgovora na korisnički upit ili izvršenja zadatka.
+**Kako to funkcionira u praksi**: Možete stvoriti tim agenata gdje svaki agent ima specijaliziranu funkciju, poput dohvaćanja podataka, analize ili donošenja odluka. Ti agenti mogu komunicirati i dijeliti informacije za postizanje zajedničkog cilja, poput odgovaranja na korisnički upit ili izvršavanja zadatka.
 
 **Primjer koda (Microsoft Agent Framework)**:
 
 ```python
-# Kreiranje više agenata koji rade zajedno koristeći Microsoft Agent Framework
+# Creating multiple agents that work together using the Microsoft Agent Framework
 
 import os
 from agent_framework.foundry import FoundryChatClient
@@ -130,54 +132,54 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# Agent za dohvat podataka
+# Data Retrieval Agent
 agent_retrieve = provider.as_agent(
     name="dataretrieval",
     instructions="Retrieve relevant data using available tools.",
     tools=[retrieve_tool],
 )
 
-# Agent za analizu podataka
+# Data Analysis Agent
 agent_analyze = provider.as_agent(
     name="dataanalysis",
     instructions="Analyze the retrieved data and provide insights.",
     tools=[analyze_tool],
 )
 
-# Pokretanje agenata jedan za drugim na zadatku
+# Run agents in sequence on a task
 retrieval_result = await agent_retrieve.run("Retrieve sales data for Q4")
 analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result}")
 print(analysis_result)
 ```
 
-U prethodnom kodu vidite kako stvoriti zadatak koji uključuje više agenata koji surađuju na analizi podataka. Svaki agent obavlja određenu funkciju, a zadatak se izvršava koordiniranjem agenata kako bi se postigao željeni ishod. Stvaranjem posvećenih agenata sa specijaliziranim ulogama možete poboljšati učinkovitost i performanse zadataka.
+U prethodnom kodu vidite kako možete stvoriti zadatak koji uključuje više agenata koji zajedno analiziraju podatke. Svaki agent izvršava specifičnu funkciju, a zadatak se provodi koordinacijom agenata za postizanje željenog rezultata. Stvaranjem posvećenih agenata s specijaliziranim ulogama možete poboljšati učinkovitost i izvedbu zadatka.
 
 ### Učite u stvarnom vremenu
 
-Napredni frameworki pružaju mogućnosti za razumijevanje konteksta i prilagodbu u stvarnom vremenu.
+Napredni okviri pružaju mogućnosti za razumijevanje konteksta i prilagodbu u stvarnom vremenu.
 
-**Kako timovi to mogu koristiti**: Timovi mogu implementirati petlje povratnih informacija gdje agenti uče iz interakcija i dinamički prilagođavaju svoje ponašanje, što vodi kontinuiranom poboljšanju i usavršavanju sposobnosti.
+**Kako timovi mogu koristiti ovo**: Timovi mogu implementirati povratne petlje gdje agenti uče iz interakcija i dinamički prilagođavaju svoje ponašanje, što dovodi do kontinuiranog poboljšanja i usavršavanja sposobnosti.
 
-**Kako to funkcionira u praksi**: Agenti mogu analizirati povratne informacije korisnika, podatke o okolišu i ishode zadataka kako bi ažurirali svoju bazu znanja, prilagodili algoritme donošenja odluka i poboljšali izvedbu tijekom vremena. Ovaj iterativni proces učenja omogućuje agentima da se prilagođavaju promjenjivim uvjetima i preferencijama korisnika, čime se poboljšava ukupna učinkovitost sustava.
+**Kako to funkcionira u praksi**: Agenti mogu analizirati povratne informacije korisnika, podatke o okolišu i rezultate zadataka za ažuriranje svoje baze znanja, prilagodbu algoritama donošenja odluka i poboljšanje performansi tijekom vremena. Ovaj iterativni proces učenja omogućava agentima prilagodbu promjenjivim uvjetima i korisničkim preferencijama, povećavajući ukupnu učinkovitost sustava.
 
-## Koje su razlike između Microsoft Agent Frameworka i Microsoft Foundry Agent Servicea?
+## Koje su razlike između Microsoft Agent Frameworka i Microsoft Foundry Agent Service?
 
-Postoji mnogo načina za usporedbu ovih pristupa, ali pogledajmo neke ključne razlike u pogledu njihovog dizajna, mogućnosti i ciljnih slučajeva uporabe:
+Postoji mnogo načina za usporedbu ovih pristupa, ali pogledajmo ključne razlike u pogledu dizajna, sposobnosti i ciljnih slučajeva upotrebe:
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Framework pruža pojednostavljeni SDK za izgradnju AI agenata koristeći `FoundryChatClient`. Omogućuje programerima stvaranje agenata koji koriste Azure OpenAI modele s ugrađenim pozivanjem alata, upravljanjem razgovorom i sigurnošću na razini poduzeća putem Azure identiteta.
+Microsoft Agent Framework pruža pojednostavljeni SDK za izgradnju AI agenata koristeći `FoundryChatClient`. Omogućuje programerima stvaranje agenata koji koriste Azure OpenAI modele s ugrađenim pozivima alata, upravljanjem razgovorima i sigurnošću razine poduzeća putem Azure identiteta.
 
-**Slučajevi upotrebe**: Izgradnja AI agenata spremnih za proizvodnju s korištenjem alata, višekoraka radnih tokova i scenarija integracije poduzeća.
+**Slučajevi upotrebe**: Izgradnja AI agenata spremnih za proizvodnju s upotrebom alata, višestepenim radnim tokovima i scenarijima integracije poduzeća.
 
-Evo nekoliko važnih osnovnih pojmova Microsoft Agent Frameworka:
+Evo nekoliko važnih osnovnih koncepata Microsoft Agent Frameworka:
 
-- **Agenti**. Agent se stvara pomoću `FoundryChatClient` i konfigurira s imenom, uputama i alatima. Agent može:
-  - **Obrađivati poruke korisnika** i generirati odgovore koristeći Azure OpenAI modele.
+- **Agenti**. Agent se kreira putem `FoundryChatClient` i konfigurira s imenom, uputama i alatima. Agent može:
+  - **Obrađivati korisničke poruke** i generirati odgovore koristeći Azure OpenAI modele.
   - **Automatski pozivati alate** na temelju konteksta razgovora.
   - **Održavati stanje razgovora** kroz više interakcija.
 
-  Evo primjera koda koji pokazuje kako stvoriti agenta:
+  Evo isječak koda koji pokazuje kako stvoriti agenta:
 
     ```python
     import os
@@ -198,7 +200,7 @@ Evo nekoliko važnih osnovnih pojmova Microsoft Agent Frameworka:
     print(response)
     ```
 
-- **Alati**. Framework podržava definiciju alata kao Python funkcija koje agent može automatski pozivati. Alati se registriraju prilikom stvaranja agenta:
+- **Alati**. Okvir podržava definiranje alata kao Python funkcija koje agent može automatski pozivati. Alati se registriraju pri stvaranju agenta:
 
     ```python
     def get_weather(location: str) -> str:
@@ -212,7 +214,7 @@ Evo nekoliko važnih osnovnih pojmova Microsoft Agent Frameworka:
     )
     ```
 
-- **Koordinacija više agenata**. Možete stvoriti više agenata s različitim specijalizacijama i koordinirati njihov rad:
+- **Koordinacija više agenata**. Možete kreirati više agenata sa različitim specijalizacijama i koordinirati njihov rad:
 
     ```python
     planner = provider.as_agent(
@@ -230,26 +232,26 @@ Evo nekoliko važnih osnovnih pojmova Microsoft Agent Frameworka:
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Integracija Azure identiteta**. Framework koristi `AzureCliCredential` (ili `DefaultAzureCredential`) za sigurnu autentifikaciju bez ključeva, čime se uklanja potreba za izravnim upravljanjem API ključevima.
+- **Integracija Azure identiteta**. Okvir koristi `AzureCliCredential` (ili `DefaultAzureCredential`) za sigurnu, bezključnu autentifikaciju, eliminirajući potrebu upravljanja API ključevima izravno.
 
 ## Microsoft Foundry Agent Service
 
-Microsoft Foundry Agent Service je noviji dodatak, predstavljen na Microsoft Ignite 2024. Omogućuje razvoj i implementaciju AI agenata s fleksibilnijim modelima, kao što je izravno pozivanje open-source LLM-ova poput Llama 3, Mistral i Cohere.
+Microsoft Foundry Agent Service (prije Azure AI Agent Service) je upravljana platforma za izgradnju, implementaciju i skaliranje agenata. Podržava prompt agente, glasovne prompt agente i hostane agente, s podrškom za modele i alate iz Microsoft Foundry.
 
-Microsoft Foundry Agent Service pruža snažnije sigurnosne mehanizme za poduzeća i metode pohrane podataka, što ga čini prikladnim za poduzećne aplikacije.
+Foundry pruža identitet, skaliranje i vidljivost. Izbor vrste agenta određuje hoće li Foundry upravljati orkestracijom ili ćete pokretati vlastiti kod agenta.
 
-On radi odmah s Microsoft Agent Frameworkom za izgradnju i implementaciju agenata.
+Ovaj tečaj koristi Microsoft Agent Framework s Foundry Agent Service V2. Implementirajte svoj kod okvira kao hostanog agenta kada želite hosting kojim upravlja Foundry.
 
-Ova usluga je trenutno u javnoj pretpregledu i podržava Python i C# za izgradnju agenata.
+Status pregleda ovisi o sposobnosti. Microsoft Copilot harness (preview) je opcionalni runtime, a ne status cijele usluge.
 
-Korištenjem Microsoft Foundry Agent Service Python SDK-a možemo stvoriti agenta s korisnički definiranim alatom:
+Isječci iz SDK-a i koncepti thread/run ispod ilustriraju stariji Agent Service API, a ne V2 Responses API sloj tečaja. Koristite povezanu [trenutnu dokumentaciju za prompt-agente](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents) za taj model. Stariji primjer stvara agenta s alatima koje definira korisnik:
 
 ```python
 import asyncio
 from azure.identity import DefaultAzureCredential
 from azure.ai.projects import AIProjectClient
 
-# Definirajte funkcije alata
+# Define tool functions
 def get_specials() -> str:
     """Provides a list of specials from the menu."""
     return """
@@ -304,11 +306,11 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-### Osnovni pojmovi
+### Osnovni koncepti
 
-Microsoft Foundry Agent Service ima sljedeće osnovne pojmove:
+Microsoft Foundry Agent Service ima sljedeće osnovne koncepte:
 
-- **Agent**. Microsoft Foundry Agent Service integrira se s Microsoft Foundryjem. Unutar Microsoft Foundryja, AI agent djeluje kao "pametna" mikrousluga koja se može koristiti za odgovaranje na pitanja (RAG), izvršavanje akcija ili potpuno automatiziranje radnih tokova. To postiže kombiniranjem moći generativnih AI modela s alatima koji mu omogućuju pristup i interakciju s stvarnim izvorima podataka. Evo primjera agenta:
+- **Agent**. Microsoft Foundry Agent Service integrira se s Microsoft Foundry. Unutar Microsoft Foundry, AI agent djeluje kao "pametan" mikroservis koji se može koristiti za odgovore na pitanja (RAG), izvršavanje radnji ili potpunu automatizaciju radnih tokova. To postiže kombiniranjem moći generativnih AI modela s alatima koji mu omogućuju pristup i interakciju sa stvarnim izvorima podataka. Evo primjera agenta:
 
     ```python
     agent = project_client.agents.create_agent(
@@ -320,9 +322,9 @@ Microsoft Foundry Agent Service ima sljedeće osnovne pojmove:
     )
     ```
 
-    U ovom primjeru agent je stvoren s modelom `gpt-5-mini`, imenom `my-agent` i uputama `You are helpful agent`. Agent je opremljen alatima i resursima za izvršavanje zadataka interpretacije koda.
+    U ovom primjeru, agent je kreiran s modelom `gpt-5-mini`, imenom `my-agent` i uputama `You are helpful agent`. Agent je opremljen alatima i resursima za izvršavanje zadataka tumačenja koda.
 
-- **Tema i poruke**. Tema je još jedan važan pojam. Predstavlja razgovor ili interakciju između agenta i korisnika. Temama se može pratiti napredak razgovora, pohranjivati kontekstualne informacije i upravljati stanjem interakcije. Evo primjera teme:
+- **Thread i poruke**. Thread je još jedan važan koncept. Predstavlja razgovor ili interakciju između agenta i korisnika. Threadovi se koriste za praćenje napretka razgovora, pohranu kontekstualnih informacija i upravljanje stanjem interakcije. Evo primjera threada:
 
     ```python
     thread = project_client.agents.create_thread()
@@ -332,83 +334,180 @@ Microsoft Foundry Agent Service ima sljedeće osnovne pojmove:
         content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
     )
     
-    # Zamolite agenta da izvrši rad na niti
+    # Ask the agent to perform work on the thread
     run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
     
-    # Dohvatite i zabilježite sve poruke kako biste vidjeli odgovor agenta
+    # Fetch and log all messages to see the agent's response
     messages = project_client.agents.list_messages(thread_id=thread.id)
     print(f"Messages: {messages}")
     ```
 
-    U prethodnom kodu tema je stvorena. Zatim se šalje poruka temi. Pozivom `create_and_process_run`, agent se traži da izvedbe rad na temi. Na kraju se poruke dohvaćaju i zapisuju kako bi se vidio odgovor agenta. Poruke pokazuju napredak razgovora između korisnika i agenta. Također je važno razumjeti da poruke mogu biti različitih vrsta, poput teksta, slike ili datoteke, što znači da je rad agenta rezultirao, na primjer, slikom ili tekstualnim odgovorom. Kao programer, možete koristiti te informacije za daljnju obradu odgovora ili njegovo prikazivanje korisniku.
+    U prethodnom kodu stvara se thread. Zatim se šalje poruka u thread. Pozivanjem `create_and_process_run` agentu se traži da izvrši rad na threadu. Na kraju, poruke se dohvaćaju i bilježe kako bi se vidio odgovor agenta. Poruke ukazuju na napredak razgovora između korisnika i agenta. Također je važno razumjeti da poruke mogu biti različitih tipova poput teksta, slike ili datoteke, što znači da je rad agenta rezultirao na primjer slikom ili tekstualnim odgovorom. Kao programer tada možete koristiti ove informacije za daljnju obradu odgovora ili njegovo prikazivanje korisniku.
 
-- **Integracija s Microsoft Agent Frameworkom**. Microsoft Foundry Agent Service radi besprijekorno s Microsoft Agent Frameworkom, što znači da možete graditi agente koristeći `FoundryChatClient` i implementirati ih putem Agent Servicea za produkcijske scenarije.
+- **Integrira se s Microsoft Agent Frameworkom**. Microsoft Foundry Agent Service radi besprijekorno s Microsoft Agent Frameworkom, što znači da možete graditi agente koristeći `FoundryChatClient` i implementirati ih preko Agent Service za produkcijske scenarije.
 
-**Slučajevi upotrebe**: Microsoft Foundry Agent Service je dizajniran za poduzećne aplikacije koje zahtijevaju sigurnu, skalabilnu i fleksibilnu implementaciju AI agenata.
+**Slučajevi upotrebe**: Microsoft Foundry Agent Service dizajniran je za enterprise aplikacije koje zahtijevaju sigurnu, skalabilnu i fleksibilnu implementaciju AI agenata.
 
 ## Koja je razlika između ovih pristupa?
- 
-Zvuči kao da postoji preklapanje, ali postoje neke ključne razlike u pogledu njihovog dizajna, mogućnosti i ciljnih slučajeva uporabe:
- 
-- **Microsoft Agent Framework (MAF)**: Je SDK spreman za produkciju za izgradnju AI agenata. Pruža pojednostavljeni API za stvaranje agenata s pozivanjem alata, upravljanjem razgovorom i integracijom Azure identiteta.
-- **Microsoft Foundry Agent Service**: Je platforma i servis za implementaciju u Microsoft Foundryju za agente. Nudi ugrađenu povezanost s uslugama poput Azure OpenAI, Azure AI Search, Bing Search i izvršavanjem koda.
- 
-Još niste sigurni koju odabrati?
+
+Zvuči kao da postoji preklapanje, ali postoje važne razlike u dizajnu, sposobnostima i ciljanim slučajevima upotrebe:
+
+- **Microsoft Agent Framework (MAF)**: Je SDK spreman za proizvodnju za izgradnju AI agenata. Pruža pojednostavljeni API za stvaranje agenata s pozivom alata, upravljanjem razgovorima i integracijom Azure identiteta.
+- **Microsoft Foundry Agent Service**: Je platforma i usluga za implementaciju u Microsoft Foundry za agente. Nudi ugrađenu povezivost sa servisima poput Azure OpenAI, Azure AI Search, Bing Search i izvršavanjem koda.
+
+Još niste sigurni koji odabrati?
 
 ### Slučajevi upotrebe
- 
-Pogledajmo možemo li vam pomoći kroz neke uobičajene slučajeve:
- 
-> P: Gradim produkcijske AI agent aplikacije i želim brzo početi
+
+Pogledajmo možemo li vam pomoći kroz neke uobičajene slučajeve upotrebe:
+
+> P: Izrađujem proizvodne AI agenta aplikacije i želim brzo započeti
 >
 
->O: Microsoft Agent Framework je izvrstan izbor. Pruža jednostavan, pythonovski API putem `FoundryChatClient` koji vam omogućuje definiranje agenata s alatima i uputama u samo nekoliko linija koda.
+>O: Microsoft Agent Framework je izvrstan izbor. Pruža jednostavan, Pythonic API putem `FoundryChatClient` koji vam omogućava definiranje agenata s alatima i uputama u samo nekoliko redaka koda.
 
->P: Trebam implementaciju na razini poduzeća s Azure integracijama poput Searcha i izvršavanja koda
+>P: Trebam enterprise implementaciju s Azure integracijama poput Search i izvršavanjem koda
 >
-> O: Microsoft Foundry Agent Service je najbolji izbor. To je platforma koja nudi ugrađene mogućnosti za više modela, Azure AI Search, Bing Search i Azure Functions. Omogućuje jednostavno izgradnju vaših agenata u Foundry portalu i široku implementaciju.
- 
+> O: Microsoft Foundry Agent Service je najbolji izbor. To je platforma koja pruža ugrađene mogućnosti za više modela, Azure AI Search, Bing Search i Azure Functions. Olakšava vam izradu agenata u Foundry portalu i njihovu implementaciju u velikom opsegu.
+
 > P: Još sam zbunjen, dajte mi samo jednu opciju
 >
-> O: Započnite s Microsoft Agent Frameworkom za izgradnju svojih agenata, a zatim koristite Microsoft Foundry Agent Service kad ih trebate implementirati i skalirati u produkciji. Ovaj pristup omogućava vam brzu iteraciju logike agenta, a pritom imate jasan put prema implementaciji u poduzeću.
- 
+> O: Počnite s Microsoft Agent Frameworkom za izradu svojih agenata, a zatim koristite Microsoft Foundry Agent Service kada trebate implementirati i skalirati ih u produkciji. Ovaj pristup omogućava brzu iteraciju na logici agenata uz jasan put prema implementaciji u poduzeću.
+
 Sažmimo ključne razlike u tablici:
 
-| Framework | Fokus | Osnovni pojmovi | Slučajevi upotrebe |
+| Okvir | Fokus | Osnovni koncepti | Slučajevi upotrebe |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | Pojednostavljeni agent SDK s pozivanjem alata | Agenti, Alati, Azure identitet | Izgradnja AI agenata, korištenje alata, višekorak radni tokovi |
-| Microsoft Foundry Agent Service | Fleksibilni modeli, sigurnost za poduzeća, generiranje koda, pozivanje alata | Modularnost, Suradnja, Orkestracija procesa | Sigurna, skalabilna i fleksibilna implementacija AI agenata |
+| Microsoft Agent Framework | Pojednostavljeni SDK za agente s pozivanjem alata | Agenti, Alati, Azure identitet | Izgradnja AI agenata, korištenje alata, višestupanjski radni tokovi |
+| Microsoft Foundry Agent Service | Fleksibilni modeli, sigurnost za poduzeća, generiranje koda, pozivanje alata | Modularnost, Suradnja, Orkestracija procesa | Sigurno, skalabilno i fleksibilno implementiranje AI agenata |
 
-## Mogu li integrirati moje postojeće Azure ekosustavne alate izravno ili trebam samostalna rješenja?
+## Microsoft tipovi agenata na prvi pogled
 
+Microsoft klasificira agente prema platformi, tako da ista riječ može opisivati različite opcije. Počnite jednim pitanjem: **tko kontrolira orkestraciju i runtime — Microsoft ili vi?** Orkestracija znači odlučivanje što slijedi: pozvati model, koristiti alat ili delegirati posao. Runtime je okruženje koje izvršava te korake.
 
-Odgovor je da, možete integrirati svoje postojeće alate unutar Azure ekosustava izravno s Microsoft Foundry Agent Servisom posebno, jer je izgrađen za besprijekoran rad s drugim Azure uslugama. Na primjer, mogli biste integrirati Bing, Azure AI Search i Azure Functions. Postoji i duboka integracija s Microsoft Foundry.
+Ostavite to pitanje odvojeno od tipova agenata temeljenih na ponašanju iz Lekcije 01. Putni asistent temeljen na cilju može koristiti nekoliko različitih Microsoft platformi. Ovdje birate kako ga izgraditi i pokrenuti, ne mijenjate njegov cilj. Najprije odlučite koliko treba preuzeti izvršenje agenta, zatim usporedite opcije platforme.
 
-Microsoft Agent Framework također se integrira s Azure uslugama putem `FoundryChatClient` i Azure identiteta, omogućujući vam da pozivate Azure usluge izravno iz vaših alata za agente.
+### Microsoft 365 Copilot
 
-## Primjeri Koda
+Ako vaši korisnici rade u Microsoft 365 Copilotu, birajte između proširenja Copilotovog vlastitog motora i povezivanja agenta s vlastitim motorom. Oba pristupa mogu postaviti agenta tamo gdje ljudi rade; važna razlika je tko upravlja njegovim modelima i orkestracijom.
+
+| Tip | Što je | Tko ga pokreće | Izgrađeno s |
+| --- | --- | --- | --- |
+| Deklarativni agent | Dodaje vaše upute, znanje i radnje orkestratoru i modelima Copilota. Nasljeđuje sigurnost, usklađenost i zahtjeve Responsible AI iz Microsoft 365. | Microsoft pokreće motor u Microsoft 365. Nema dodatnog hostinga agenta. | Agent Builder ili Copilot Studio; Work IQ Dev Tools su trenutačno preporuka za podržane pro-code scenarije. |
+| Agent s prilagođenim motorom | Omogućava vam izbor modela, orkestracije, znanja i vještina za složene, autonomne ili agent-agent scenarije. | Vaš odabrani motor radi izvan Copilotove ugrađene orkestracije. Prilagođena rješenja zahtijevaju hosting izvan Microsoft 365; Copilot Studio nudi upravljanu opciju. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+
+Nemojte birati samo prema aplikaciji u kojoj agent pojavljuje se. Iskustvo u Teams ili Outlook ne znači automatski deklarativnog agenta. Ako vam trebaju vlastiti modeli i orkestracija iza tog iskustva, razmotrite umjesto toga agenta s prilagođenim motorom. S prilagođenim motorom ste također odgovorni za osiguranje da vaše rješenje zadovoljava sigurnosne, usklađenosne i Responsible AI zahtjeve.
+
+### Microsoft Foundry Agent Service
+
+U Azureu, Foundry Agent Service nudi sličan izbor između konfiguracije i koda. Odaberite prompt agenta kad upute, model i alati opisuju što trebate. Odaberite hostiranog agenta kad vaša aplikacija treba isporučiti okvir i orkestraciju.
+
+| Tip | Što je | Tko ga pokreće | Odaberite kad |
+| --- | --- | --- | --- |
+| Prompt agent | Verzija konfiguracije modela, uputa i alata, pozvana preko Responses API-ja. | Foundry upravlja orkestracijom i runtimeom. | Želite najbrži put bez implementacije koda orkestracije. |
+| Voice-based prompt agent | Agent za glasovno upravljanje u stvarnom vremenu povezan preko Voice Live. | Foundry upravlja glasovnom orkestracijom. | Trebate govorne interakcije bez hostinga glasovne orkestracije. |
+| Hostirani agent | Vaš kod i okvir, npr. Microsoft Agent Framework ili LangGraph, koji rade u kontejneru. | Vi posjedujete logiku agenta; Foundry osigurava endpoint, identitet, skaliranje i promatranje. | Trebate vlastiti okvir, stanje, middleware ili višestruku orkestraciju agenata. Ovo je put implementacije za kod Agent Framework tečaja. |
+
+Pozivanje Foundryja ne zahtijeva spremljenog agenta. Pozovite Responses API izravno ako vaša aplikacija na svakom zahtjevu isporučuje model, upute i alate. Ovu opciju razlikujte od spremljenog prompt agenta: definicija agenta živi u vašoj aplikaciji, a ne u verzioniranom Foundry agent resursu.
+
+> [!NOTE]
+> Foundry deklarativni radni tokovi (pregled) ukinuti su 1. prosinca 2026. Koristite orkestraciju temeljenu na kodu s Microsoft Agent Frameworkom umjesto toga. Ovo ukidanje ne utječe na orkestraciju temeljenu na kodu u hostiranim agentima. Pogledajte [upute za migraciju radnog toka](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+
+### Microsoft Copilot harness — runtime, a ne novi tip agenta
+
+Harness je motor oko modela koji pokreće agentsku petlju. **Microsoft Copilot harness (pregled)** odlučuje koji je sljedeći korak u runtimeu, poziva alate, primjenjuje vještine, radi s datotekama u sandboxu i delegira zadatke podagentima. Microsoft pokreće tu petlju i sandbox; vi isporučujete znanje, vještine i alate.
+
+**U Foundryju (javni pregled)**, najavljenom 28. listopada 2026., harness je opcijski runtime za prompt agente. Vaš resurs ostaje prompt agent i dalje ga pozivate preko Responses API-ja. Odabir ovog runtimea ne pretvara vašeg agenta u hostiranog agenta.
+
+Dodaje ugrađene alate za datotečni sustav, shell, web-fetch i podagente, uz podržane MCP alate i višekratne vještine zapakirane kao mape s `SKILL.md`. Svaki razgovor dobiva zaseban sandboxirani radni prostor. Povežite ovu ideju s [inženjerstvom konteksta u Lekciji 12](../12-context-engineering/README.md): vještine agentu daju višekratne procedure i podršku kontekstu za rad.
+
+**U Copilot Studiju (pregled)**, harness je alternativa standardnom harnessu. Opisujete agenta u prirodnom jeziku umjesto da izrađujete eksplicitne teme razgovora. Vještine zamjenjuju prompt alate, hooks zamjenjuju teme, a ugrađen je interpretator koda. Memory (pregled) dodaje kontekst iz prethodnih interakcija; pogledajte [Lekciju 13](../13-agent-memory/README.md) za temeljne koncepte memorije. Izgradnja, testiranje, evaluacija i korištenje ovih agenata može trošiti Copilot kredite putem naplate prema upotrebi.
+
+Prije odabira provjerite granice pregleda. U Foundryju odaberite harness samo pri stvaranju agenta; ne možete promijeniti postojeći agent, a opcija donosite-svoj-model nije podržana. U Copilot Studiju također birate prilikom stvaranja, ali trenutna dokumentacija podržava stvaranje harness-pokretanog agenta iz standardnog harness agenta; povratak nije podržan. Nemojte pretpostaviti da dvije platforme imaju identične opcije migracije. Microsoft ne preporučuje Foundry harness pregled za produkcijske radne opterećenja.
+
+### Koji da odaberem?
+
+> P: Moj agent živi u Teamsu ili Outlooku, i želim da Microsoft pokreće sve.
+>
+> O: Odaberite deklarativnog agenta koristeći motor Microsoft 365 Copilota.
+
+> P: Želim najbržeg upravljanog agenta u Azureu.
+>
+> O: Počnite s Foundry prompt agentom.
+
+> P: Moj prompt agent treba višestupanjski rad s datotekama, alatima i vještinama, i pregled je OK.
+>
+> O: Razmotrite prompt agenta s Microsoft Copilot harnessom (pregled).
+
+> P: Trebam vlastiti okvir, stanje, middleware ili višestruku orkestraciju agenata.
+>
+> O: Odaberite Foundry hostiranog agenta.
+
+> P: Trebam vlastite modele i orkestraciju, ali korisnici susreću agenta u Microsoft 365 Copilotu.
+>
+> O: Odaberite agenta s prilagođenim motorom.
+
+Pravilo: **Želite da Microsoft pokreće mozak? Deklarativni ili prompt agent. Trebate imati mozak? Agent s prilagođenim motorom ili hostirani agent.** Tu "mozak" znači orkestraciju, ne samo izbor modela.
+
+### Provjera znanja
+
+**1. Je li Microsoft Copilot harness novi tip agenta?**
+
+<details>
+<summary>Odgovor</summary>
+
+Ne. To je izbor runtimea; Foundry prompt agent ostaje prompt agent.
+</details>
+
+**2. Koji Foundry tip agenta implementira Microsoft Agent Framework kod?**
+
+<details>
+<summary>Odgovor</summary>
+
+Hostirani agent.
+</details>
+
+**3. Koji Microsoft 365 tip agenta koristi Copilotov vlastiti orkestrator?**
+
+<details>
+<summary>Odgovor</summary>
+
+Deklarativni agent.
+</details>
+
+## Mogu li izravno integrirati svoje postojeće Azure ekosustavne alate ili trebam samostalna rješenja?
+
+Odgovor je da, možete izravno integrirati svoje postojeće Azure ekosustavne alate, posebno s Microsoft Foundry Agent Service, jer je izgrađen za besprijekoran rad s drugim Azure uslugama. Na primjer, možete integrirati Bing, Azure AI Search i Azure Functions. Postoji i duboka integracija s Microsoft Foundryjem.
+
+Microsoft Agent Framework također se integrira s Azure uslugama putem `FoundryChatClient` i Azure identiteta, omogućujući vam direktno pozivanje Azure usluga iz vaših alatnih skupova agenta.
+
+## Primjeri koda
 
 - Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
 - Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Imate li Više Pitanja o AI Agent Framework-ovima?
+## Imate li dodatna pitanja o AI agent framework-ovima?
 
-Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kako biste se susreli s drugim učenicima, prisustvovali uredskim satima i dobili odgovore na svoja pitanja o AI Agentima.
+Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kako biste upoznali druge učenike, sudjelovali na radnim satima i dobili odgovore na vaša pitanja o AI agentima.
 
 ## Reference
 
-- <a href="https://techcommunity.microsoft.com/blog/azure-ai-services-blog/introducing-azure-ai-agent-service/4298357" target="_blank">Azure Agent Service</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework - Azure OpenAI Odgovori</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Pregled Microsoft Agent Frameworka</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Usporedba deklarativnih i agenata s prilagođenim motorom u Microsoft 365 Copilotu</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Pregled Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Prompt agenti u Microsoft Foundryju</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Korištenje Microsoft Copilot harnessa s prompt agentima (pregled)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Najava Microsoft Copilot harnessa u Foundryju (28. listopada 2026.)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness u Copilot Studiju (pregled)</a>
 
-## Prethodna Lekcija
+## Prethodna lekcija
 
-[Uvod u AI Agente i Upotrebu Agenata](../01-intro-to-ai-agents/README.md)
+[Uvod u AI agente i primjere upotrebe agenata](../01-intro-to-ai-agents/README.md)
 
-## Sljedeća Lekcija
+## Sljedeća lekcija
 
-[Razumijevanje Agentnih Dizajn Obrasca](../03-agentic-design-patterns/README.md)
+[Razumijevanje agentnih dizajnerskih obrazaca](../03-agentic-design-patterns/README.md)
 
 ---
 

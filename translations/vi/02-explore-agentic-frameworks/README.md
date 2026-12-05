@@ -1,73 +1,75 @@
-[![Khám phá các khung tác nhân AI](../../../translated_images/vi/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![Khám Phá Các Khung Công Tác AI Agent](../../../translated_images/vi/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
 > _(Nhấp vào hình ảnh trên để xem video bài học này)_
 
-# Khám phá các khung tác nhân AI
+# Khám Phá Các Khung Công Tác AI Agent
 
-Các khung tác nhân AI là các nền tảng phần mềm được thiết kế để đơn giản hóa việc tạo, triển khai và quản lý các tác nhân AI. Các khung này cung cấp cho nhà phát triển các thành phần dựng sẵn, các trừu tượng hóa và các công cụ giúp tinh giản việc phát triển các hệ thống AI phức tạp.
+Các khung công tác AI agent là các nền tảng phần mềm được thiết kế để đơn giản hóa việc tạo, triển khai và quản lý các AI agent. Các khung này cung cấp cho nhà phát triển các thành phần được xây dựng sẵn, các trừu tượng và công cụ giúp đơn giản hóa việc phát triển các hệ thống AI phức tạp.
 
-Các khung này giúp nhà phát triển tập trung vào các khía cạnh độc đáo của ứng dụng bằng cách cung cấp các phương pháp chuẩn hóa cho các thách thức phổ biến trong phát triển tác nhân AI. Chúng nâng cao khả năng mở rộng, tính dễ tiếp cận và hiệu quả trong việc xây dựng các hệ thống AI.
+Những khung công tác này giúp nhà phát triển tập trung vào các khía cạnh đặc thù của ứng dụng bằng cách cung cấp các phương pháp tiêu chuẩn cho các thách thức phổ biến trong phát triển AI agent. Chúng nâng cao khả năng mở rộng, tính truy cập và hiệu quả trong xây dựng các hệ thống AI.
 
 ## Giới thiệu
 
-Bài học này sẽ đề cập đến:
+Bài học này sẽ bao gồm:
 
-- Khung tác nhân AI là gì và chúng cho phép nhà phát triển đạt được những gì?
-- Các nhóm có thể sử dụng chúng để nhanh chóng tạo mẫu, lặp lại và cải thiện khả năng của tác nhân như thế nào?
-- Sự khác biệt giữa các khung và công cụ do Microsoft tạo ra (<a href="https://aka.ms/ai-agents-beginners/ai-agent-service" target="_blank">Microsoft Foundry Agent Service</a> và <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework</a>) là gì?
-- Tôi có thể tích hợp các công cụ hệ sinh thái Azure hiện tại của mình trực tiếp không, hay cần các giải pháp độc lập?
-- Microsoft Foundry Agent Service là gì và nó giúp tôi như thế nào?
+- Ai là AI Agent Framework và chúng cho phép nhà phát triển làm gì?
+- Các nhóm có thể sử dụng chúng để nhanh chóng tạo mẫu, lặp và cải thiện khả năng của agent như thế nào?
+- Sự khác biệt giữa các khung và công cụ được Microsoft tạo ra (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> và <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>) là gì?
+- Tôi có thể tích hợp trực tiếp công cụ trong hệ sinh thái Azure hiện có của mình, hay tôi cần các giải pháp độc lập?
+- Microsoft Foundry Agent Service là gì và nó giúp ích gì cho tôi?
+- Các loại agent Microsoft phù hợp với nhu cầu của bạn là gì, và Microsoft Copilot harness (xem trước) thay đổi runtime như thế nào?
 
 ## Mục tiêu học tập
 
-Mục tiêu của bài học này là giúp bạn hiểu:
+Mục tiêu của bài học này nhằm giúp bạn hiểu:
 
-- Vai trò của các khung tác nhân AI trong phát triển AI.
-- Cách tận dụng các khung tác nhân AI để xây dựng các tác nhân thông minh.
-- Các khả năng chính được kích hoạt bởi các khung tác nhân AI.
+- Vai trò của AI Agent Framework trong phát triển AI.
+- Cách tận dụng AI Agent Framework để xây dựng các agent thông minh.
+- Các khả năng chính được cho phép bởi AI Agent Framework.
 - Sự khác biệt giữa Microsoft Agent Framework và Microsoft Foundry Agent Service.
+- Cách chọn loại agent Microsoft dựa trên người sở hữu orchestration và runtime, và phân biệt loại agent với Microsoft Copilot harness (xem trước).
 
-## Khung tác nhân AI là gì và chúng cho phép nhà phát triển làm gì?
+## AI Agent Framework là gì và chúng cho phép nhà phát triển làm gì?
 
-Các khung AI truyền thống có thể giúp bạn tích hợp AI vào các ứng dụng của mình và làm cho các ứng dụng này tốt hơn theo các cách sau:
+Các khung công tác AI truyền thống có thể giúp bạn tích hợp AI vào ứng dụng của mình và làm cho các ứng dụng tốt hơn theo các cách sau:
 
-- **Cá nhân hóa**: AI có thể phân tích hành vi và sở thích của người dùng để cung cấp các đề xuất, nội dung và trải nghiệm được cá nhân hóa.
-Ví dụ: Các dịch vụ phát trực tuyến như Netflix sử dụng AI để đề xuất phim và chương trình dựa trên lịch sử xem, nâng cao sự tương tác và hài lòng của người dùng.
-- **Tự động hóa và hiệu quả**: AI có thể tự động hóa các tác vụ lặp lại, tối ưu hóa quy trình làm việc và cải thiện hiệu quả vận hành.
-Ví dụ: Ứng dụng dịch vụ khách hàng sử dụng chatbot được hỗ trợ AI để xử lý các câu hỏi thường gặp, giảm thời gian phản hồi và giải phóng nhân viên cho các vấn đề phức tạp hơn.
-- **Cải thiện trải nghiệm người dùng**: AI có thể nâng cao trải nghiệm tổng thể bằng cách cung cấp các tính năng thông minh như nhận dạng giọng nói, xử lý ngôn ngữ tự nhiên và dự đoán văn bản.
-Ví dụ: Trợ lý ảo như Siri và Google Assistant sử dụng AI để hiểu và đáp ứng các lệnh thoại, giúp người dùng dễ dàng tương tác với thiết bị của họ hơn.
+- **Cá nhân hóa**: AI có thể phân tích hành vi và sở thích người dùng để cung cấp các đề xuất, nội dung và trải nghiệm cá nhân hóa.
+Ví dụ: Các dịch vụ streaming như Netflix sử dụng AI để đề xuất phim và chương trình dựa trên lịch sử xem, tăng cường sự tương tác và sự hài lòng của người dùng.
+- **Tự động hóa và Hiệu quả**: AI có thể tự động hóa các công việc lặp đi lặp lại, tối ưu hóa quy trình làm việc và cải thiện hiệu quả hoạt động.
+Ví dụ: Các ứng dụng dịch vụ khách hàng sử dụng chatbot AI để xử lý các câu hỏi phổ biến, giảm thời gian phản hồi và giải phóng nhân viên cho các vấn đề phức tạp hơn.
+- **Trải nghiệm người dùng nâng cao**: AI có thể cải thiện trải nghiệm người dùng tổng thể bằng cách cung cấp các tính năng thông minh như nhận dạng giọng nói, xử lý ngôn ngữ tự nhiên và dự đoán văn bản.
+Ví dụ: Các trợ lý ảo như Siri và Google Assistant sử dụng AI để hiểu và phản hồi các lệnh giọng nói, giúp người dùng dễ dàng tương tác với thiết bị của họ.
 
-### Nghe có vẻ tuyệt vời, vậy tại sao chúng ta cần Khung tác nhân AI?
+### Nghe có vẻ tuyệt phải không, vậy tại sao chúng ta cần AI Agent Framework?
 
-Khung tác nhân AI đại diện cho một điều gì đó nhiều hơn chỉ là các khung AI thông thường. Chúng được thiết kế để tạo ra các tác nhân thông minh có thể tương tác với người dùng, các tác nhân khác và môi trường để đạt được các mục tiêu cụ thể. Những tác nhân này có thể thể hiện hành vi tự động, đưa ra quyết định và thích ứng với các điều kiện thay đổi. Hãy cùng xem một số khả năng chính được các khung tác nhân AI hỗ trợ:
+AI Agent Framework thể hiện nhiều hơn chỉ các khung công tác AI bình thường. Chúng được thiết kế để tạo ra các agent thông minh có thể tương tác với người dùng, các agent khác và môi trường nhằm đạt được các mục tiêu cụ thể. Các agent này có thể biểu hiện hành vi tự chủ, ra quyết định và thích ứng với các điều kiện thay đổi. Hãy xem một số khả năng chính được AI Agent Framework kích hoạt:
 
-- **Hợp tác và phối hợp tác nhân**: Cho phép tạo ra nhiều tác nhân AI có thể làm việc cùng nhau, giao tiếp và phối hợp để giải quyết các nhiệm vụ phức tạp.
-- **Tự động hóa và quản lý nhiệm vụ**: Cung cấp các cơ chế để tự động hóa các quy trình làm việc đa bước, ủy thác nhiệm vụ và quản lý nhiệm vụ động giữa các tác nhân.
-- **Hiểu và thích ứng theo ngữ cảnh**: Trang bị cho các tác nhân khả năng hiểu bối cảnh, thích ứng với môi trường thay đổi và đưa ra quyết định dựa trên thông tin thời gian thực.
+- **Cộng tác và Phối hợp Agent**: Cho phép tạo nhiều AI agent có thể làm việc cùng nhau, giao tiếp và phối hợp để giải quyết các nhiệm vụ phức tạp.
+- **Tự động hóa và Quản lý Nhiệm vụ**: Cung cấp cơ chế tự động hóa quy trình làm việc đa bước, phân công nhiệm vụ và quản lý nhiệm vụ động giữa các agent.
+- **Hiểu bối cảnh và Thích ứng**: Trang bị cho các agent khả năng hiểu bối cảnh, thích ứng với môi trường thay đổi và ra quyết định dựa trên thông tin thời gian thực.
 
-Tóm lại, các tác nhân cho phép bạn làm được nhiều hơn, nâng tầm tự động hóa, tạo ra các hệ thống thông minh có thể thích nghi và học hỏi từ môi trường của chúng.
+Tóm lại, agent cho phép bạn làm được nhiều hơn, đưa tự động hóa lên tầm cao mới, tạo ra các hệ thống thông minh hơn có khả năng thích nghi và học hỏi từ môi trường.
 
-## Cách nhanh chóng tạo mẫu, lặp lại và cải thiện khả năng của tác nhân?
+## Cách nhanh chóng tạo mẫu, lặp và cải thiện khả năng của agent?
 
-Đây là một lĩnh vực phát triển nhanh, nhưng có những yếu tố chung trong hầu hết các khung tác nhân AI có thể giúp bạn nhanh chóng tạo mẫu và lặp lại, đó là các thành phần mô-đun, công cụ hợp tác và học theo thời gian thực. Hãy cùng tìm hiểu những điều này:
+Đây là một lĩnh vực biến động nhanh, nhưng có một số điểm chung giữa hầu hết các AI Agent Framework giúp bạn nhanh chóng tạo mẫu và lặp lại, gồm các thành phần mô-đun, công cụ cộng tác và học tập thời gian thực. Hãy cùng tìm hiểu:
 
-- **Sử dụng các thành phần mô-đun**: SDK AI cung cấp các thành phần dựng sẵn như bộ kết nối AI và bộ nhớ, gọi chức năng bằng ngôn ngữ tự nhiên hoặc plugin mã, mẫu lời nhắc, và nhiều hơn nữa.
-- **Tận dụng công cụ hợp tác**: Thiết kế các tác nhân với các vai trò và nhiệm vụ cụ thể, cho phép họ thử nghiệm và tinh chỉnh quy trình làm việc hợp tác.
-- **Học theo thời gian thực**: Triển khai các vòng phản hồi nơi các tác nhân học hỏi từ các tương tác và điều chỉnh hành vi một cách động.
+- **Sử dụng Thành Phần Mô-đun**: SDK AI cung cấp các thành phần xây dựng sẵn như kết nối AI và bộ nhớ, gọi hàm bằng ngôn ngữ tự nhiên hoặc plugin code, mẫu prompt, và nhiều hơn nữa.
+- **Tận dụng Công Cụ Hợp Tác**: Thiết kế các agent với vai trò và nhiệm vụ cụ thể, cho phép họ thử nghiệm và hoàn thiện các quy trình làm việc phối hợp.
+- **Học Tập Thời Gian Thực**: Triển khai các vòng phản hồi nơi agent học hỏi từ các tương tác và điều chỉnh hành vi một cách linh động.
 
-### Sử dụng các thành phần mô-đun
+### Sử dụng Thành Phần Mô-đun
 
-SDK như Microsoft Agent Framework cung cấp các thành phần dựng sẵn như bộ kết nối AI, định nghĩa công cụ và quản lý tác nhân.
+Các SDK như Microsoft Agent Framework cung cấp các thành phần xây dựng sẵn như kết nối AI, định nghĩa công cụ và quản lý agent.
 
-**Cách các nhóm có thể sử dụng**: Các nhóm có thể nhanh chóng lắp ráp các thành phần này để tạo bản mẫu chức năng mà không cần bắt đầu từ con số không, cho phép thử nghiệm và lặp lại nhanh.
+**Cách các nhóm có thể sử dụng**: Các nhóm có thể nhanh chóng kết hợp các thành phần này để tạo một mẫu chức năng mà không phải bắt đầu từ đầu, giúp thử nghiệm và lặp lại nhanh chóng.
 
-**Cách thức hoạt động trong thực tế**: Bạn có thể sử dụng bộ phân tích dựng sẵn để trích xuất thông tin từ đầu vào người dùng, mô-đun bộ nhớ để lưu trữ và truy xuất dữ liệu, và bộ tạo lời nhắc để tương tác với người dùng, tất cả mà không cần xây dựng các thành phần này từ đầu.
+**Thực tế hoạt động**: Bạn có thể sử dụng bộ phân tích cú pháp xây dựng sẵn để trích xuất thông tin từ đầu vào người dùng, mô-đun bộ nhớ để lưu trữ và truy xuất dữ liệu, và bộ tạo prompt để tương tác với người dùng, tất cả mà không cần xây dựng các thành phần này từ đầu.
 
-**Mã ví dụ**. Hãy xem ví dụ về cách bạn có thể sử dụng Microsoft Agent Framework với `FoundryChatClient` để mô hình phản hồi đầu vào người dùng với gọi công cụ:
+**Ví dụ mã**. Hãy xem ví dụ về cách sử dụng Microsoft Agent Framework với `FoundryChatClient` để mô hình phản hồi đầu vào người dùng kèm gọi công cụ:
 
 ``` python
-# Ví dụ Python về Khung làm việc Microsoft Agent
+# Microsoft Agent Framework Python Example
 
 import asyncio
 import os
@@ -77,7 +79,7 @@ from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 
-# Định nghĩa một hàm công cụ mẫu để đặt chuyến đi
+# Define a sample tool function to book travel
 @tool(approval_mode="never_require")
 def book_flight(date: str, location: str) -> str:
     """Book travel given location and date."""
@@ -98,27 +100,27 @@ async def main():
 
     response = await agent.run("I'd like to go to New York on January 1, 2025")
     print(response)
-    # Ví dụ kết quả: Chuyến bay của bạn đến New York vào ngày 1 tháng 1 năm 2025 đã được đặt thành công. Chúc bạn có chuyến đi an toàn! ✈️🗽
+    # Example output: Your flight to New York on January 1, 2025, has been successfully booked. Safe travels! ✈️🗽
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Bạn có thể thấy từ ví dụ này cách tận dụng bộ phân tích dựng sẵn để trích xuất các thông tin chính từ đầu vào người dùng, chẳng hạn như điểm xuất phát, điểm đến và ngày tháng của yêu cầu đặt vé máy bay. Cách tiếp cận mô-đun này cho phép bạn tập trung vào logic ở cấp cao hơn.
+Bạn có thể thấy từ ví dụ này cách tận dụng bộ phân tích cú pháp sẵn có để trích xuất thông tin chính từ đầu vào người dùng, chẳng hạn như nguồn gốc, điểm đến và ngày đặt chuyến bay. Cách tiếp cận mô-đun này giúp bạn tập trung vào logic cấp cao.
 
-### Tận dụng công cụ hợp tác
+### Tận dụng Công Cụ Hợp Tác
 
-Các khung như Microsoft Agent Framework hỗ trợ việc tạo nhiều tác nhân có thể làm việc chung với nhau.
+Các khung công tác như Microsoft Agent Framework tạo điều kiện cho việc tạo ra nhiều agent có thể làm việc cùng nhau.
 
-**Cách các nhóm có thể sử dụng**: Các nhóm có thể thiết kế các tác nhân với vai trò và nhiệm vụ cụ thể, cho phép thử nghiệm và cải thiện quy trình làm việc hợp tác và nâng cao hiệu quả hệ thống tổng thể.
+**Cách các nhóm có thể sử dụng**: Các nhóm có thể thiết kế các agent với vai trò và nhiệm vụ cụ thể, cho phép họ thử nghiệm và cải thiện quy trình làm việc hợp tác và nâng cao hiệu quả hệ thống tổng thể.
 
-**Cách thức hoạt động trong thực tế**: Bạn có thể tạo một nhóm các tác nhân mà mỗi tác nhân đảm nhận một chức năng chuyên biệt, chẳng hạn như lấy dữ liệu, phân tích hoặc ra quyết định. Các tác nhân này có thể giao tiếp và chia sẻ thông tin để đạt được mục tiêu chung, ví dụ trả lời câu hỏi người dùng hoặc hoàn thành một nhiệm vụ.
+**Thực tế hoạt động**: Bạn có thể tạo một nhóm các agent, mỗi agent có chức năng chuyên biệt, như truy xuất dữ liệu, phân tích hoặc ra quyết định. Các agent này có thể giao tiếp và chia sẻ thông tin để đạt được mục tiêu chung, như trả lời câu hỏi người dùng hoặc hoàn thành nhiệm vụ.
 
-**Mã ví dụ (Microsoft Agent Framework)**:
+**Ví dụ mã (Microsoft Agent Framework)**:
 
 ```python
-# Tạo nhiều agent làm việc cùng nhau sử dụng Microsoft Agent Framework
+# Creating multiple agents that work together using the Microsoft Agent Framework
 
 import os
 from agent_framework.foundry import FoundryChatClient
@@ -130,54 +132,54 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# Agent Thu Thập Dữ Liệu
+# Data Retrieval Agent
 agent_retrieve = provider.as_agent(
     name="dataretrieval",
     instructions="Retrieve relevant data using available tools.",
     tools=[retrieve_tool],
 )
 
-# Agent Phân Tích Dữ Liệu
+# Data Analysis Agent
 agent_analyze = provider.as_agent(
     name="dataanalysis",
     instructions="Analyze the retrieved data and provide insights.",
     tools=[analyze_tool],
 )
 
-# Chạy các agent theo tuần tự trên một nhiệm vụ
+# Run agents in sequence on a task
 retrieval_result = await agent_retrieve.run("Retrieve sales data for Q4")
 analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result}")
 print(analysis_result)
 ```
 
-Bạn sẽ thấy trong đoạn mã trên cách tạo nhiệm vụ liên quan đến nhiều tác nhân làm việc cùng nhau để phân tích dữ liệu. Mỗi tác nhân thực hiện một chức năng cụ thể, và nhiệm vụ được thực hiện bằng cách phối hợp các tác nhân để đạt kết quả mong muốn. Việc tạo các tác nhân chuyên biệt với vai trò riêng giúp cải thiện hiệu quả và hiệu suất công việc.
+Bạn thấy trong đoạn mã trước cách tạo một nhiệm vụ liên quan nhiều agent làm việc cùng để phân tích dữ liệu. Mỗi agent thực hiện một chức năng cụ thể, và nhiệm vụ được thi hành bằng cách phối hợp các agent để đạt kết quả mong muốn. Bằng cách tạo các agent chuyên dụng với vai trò chuyên biệt, bạn có thể cải thiện hiệu quả và hiệu năng nhiệm vụ.
 
-### Học theo thời gian thực
+### Học Tập Thời Gian Thực
 
-Các khung nâng cao cung cấp khả năng hiểu bối cảnh và thích ứng theo thời gian thực.
+Các khung nâng cao cung cấp khả năng hiểu và thích ứng ngữ cảnh thời gian thực.
 
-**Cách các nhóm có thể sử dụng**: Các nhóm có thể triển khai các vòng phản hồi, nơi các tác nhân học từ các tương tác và điều chỉnh hành vi một cách linh hoạt, dẫn đến việc cải tiến và tinh chỉnh liên tục các khả năng.
+**Cách các nhóm có thể sử dụng**: Các nhóm có thể triển khai các vòng phản hồi nơi agent học hỏi từ các tương tác và điều chỉnh hành vi linh hoạt, dẫn đến cải tiến liên tục và hoàn thiện khả năng.
 
-**Cách thức hoạt động trong thực tế**: Các tác nhân có thể phân tích phản hồi người dùng, dữ liệu môi trường và kết quả nhiệm vụ để cập nhật cơ sở kiến thức, điều chỉnh thuật toán ra quyết định và nâng cao hiệu suất theo thời gian. Quá trình học lặp này giúp các tác nhân thích nghi với các điều kiện và sở thích người dùng thay đổi, nâng cao hiệu quả hệ thống tổng thể.
+**Thực tế hoạt động**: Các agent có thể phân tích phản hồi người dùng, dữ liệu môi trường và kết quả nhiệm vụ để cập nhật kiến thức, điều chỉnh thuật toán ra quyết định và nâng cao hiệu năng theo thời gian. Quá trình học lặp này giúp agent thích ứng với điều kiện thay đổi và sở thích người dùng, tăng hiệu quả tổng thể của hệ thống.
 
-## Sự khác biệt giữa Microsoft Agent Framework và Microsoft Foundry Agent Service?
+## Sự khác biệt giữa Microsoft Agent Framework và Microsoft Foundry Agent Service là gì?
 
-Có nhiều cách so sánh hai phương pháp này, nhưng hãy cùng xem một số khác biệt chính về thiết kế, khả năng và mục tiêu sử dụng:
+Có nhiều cách so sánh các phương pháp này, nhưng hãy xem một vài điểm khác biệt lớn về thiết kế, khả năng và mục đích sử dụng:
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Framework cung cấp một SDK tinh giản để xây dựng các tác nhân AI sử dụng `FoundryChatClient`. Nó cho phép nhà phát triển tạo tác nhân tận dụng mô hình Azure OpenAI với chức năng gọi công cụ tích hợp, quản lý cuộc trò chuyện và bảo mật cấp doanh nghiệp qua Azure Identity.
+Microsoft Agent Framework cung cấp một SDK tinh gọn để xây dựng AI agent sử dụng `FoundryChatClient`. Nó cho phép nhà phát triển tạo agent tận dụng các mô hình Azure OpenAI với gọi công cụ tích hợp, quản lý hội thoại và bảo mật cấp doanh nghiệp thông qua định danh Azure.
 
-**Trường hợp sử dụng**: Xây dựng các tác nhân AI sẵn sàng triển khai với sử dụng công cụ, quy trình làm việc đa bước và tích hợp doanh nghiệp.
+**Trường hợp sử dụng**: Xây dựng agent AI sẵn sàng sản xuất với sử dụng công cụ, quy trình đa bước và tích hợp doanh nghiệp.
 
 Dưới đây là một số khái niệm cốt lõi quan trọng của Microsoft Agent Framework:
 
-- **Tác nhân**. Một tác nhân được tạo bởi `FoundryChatClient` và cấu hình với tên, hướng dẫn và công cụ. Tác nhân có thể:
-  - **Xử lý tin nhắn người dùng** và tạo phản hồi sử dụng mô hình Azure OpenAI.
-  - **Tự động gọi công cụ** dựa trên ngữ cảnh cuộc trò chuyện.
-  - **Duy trì trạng thái cuộc trò chuyện** qua nhiều tương tác.
+- **Agent**. Một agent được tạo qua `FoundryChatClient` và cấu hình tên, hướng dẫn và công cụ. Agent có thể:
+  - **Xử lý tin nhắn người dùng** và tạo phản hồi dùng mô hình Azure OpenAI.
+  - **Gọi công cụ** tự động dựa trên ngữ cảnh hội thoại.
+  - **Duy trì trạng thái hội thoại** qua nhiều tương tác.
 
-  Dưới đây là đoạn mã minh họa cách tạo tác nhân:
+  Đây là đoạn mã minh họa tạo agent:
 
     ```python
     import os
@@ -198,7 +200,7 @@ Dưới đây là một số khái niệm cốt lõi quan trọng của Microsof
     print(response)
     ```
 
-- **Công cụ**. Khung hỗ trợ định nghĩa công cụ dưới dạng hàm Python mà tác nhân có thể tự động gọi. Công cụ được đăng ký khi tạo tác nhân:
+- **Công cụ**. Framework hỗ trợ định nghĩa công cụ dưới dạng hàm Python mà agent có thể gọi tự động. Công cụ được đăng ký khi tạo agent:
 
     ```python
     def get_weather(location: str) -> str:
@@ -212,7 +214,7 @@ Dưới đây là một số khái niệm cốt lõi quan trọng của Microsof
     )
     ```
 
-- **Phối hợp đa tác nhân**. Bạn có thể tạo nhiều tác nhân với các chuyên môn khác nhau và phối hợp công việc của họ:
+- **Phối hợp đa Agent**. Bạn có thể tạo nhiều agent với chuyên môn khác nhau và phối hợp công việc của chúng:
 
     ```python
     planner = provider.as_agent(
@@ -230,26 +232,26 @@ Dưới đây là một số khái niệm cốt lõi quan trọng của Microsof
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Tích hợp Azure Identity**. Khung sử dụng `AzureCliCredential` (hoặc `DefaultAzureCredential`) cho xác thực an toàn không cần khóa, loại bỏ nhu cầu quản lý khóa API trực tiếp.
+- **Tích hợp Định danh Azure**. Framework sử dụng `AzureCliCredential` (hoặc `DefaultAzureCredential`) để xác thực an toàn không cần khóa khóa API.
 
 ## Microsoft Foundry Agent Service
 
-Microsoft Foundry Agent Service là một bổ sung mới hơn, được giới thiệu tại Microsoft Ignite 2024. Nó cho phép phát triển và triển khai các tác nhân AI với các mô hình linh hoạt hơn, chẳng hạn gọi trực tiếp các LLM mã nguồn mở như Llama 3, Mistral và Cohere.
+Microsoft Foundry Agent Service (trước đây là Azure AI Agent Service) là nền tảng được quản lý để xây dựng, triển khai và mở rộng agent. Nó hỗ trợ agent prompt, agent prompt dựa trên giọng nói và agent được lưu trữ, với mô hình và công cụ hỗ trợ từ Microsoft Foundry.
 
-Microsoft Foundry Agent Service cung cấp cơ chế bảo mật doanh nghiệp mạnh mẽ và phương pháp lưu trữ dữ liệu, phù hợp cho các ứng dụng doanh nghiệp.
+Foundry cung cấp định danh, khả năng mở rộng và quan sát. Lựa chọn loại agent quyết định liệu Foundry quản lý orchestration hay bạn tự chạy mã agent.
 
-Nó hoạt động sẵn sàng cùng Microsoft Agent Framework để xây dựng và triển khai tác nhân.
+Khóa học này sử dụng Microsoft Agent Framework với Foundry Agent Service V2. Triển khai mã framework của bạn dưới dạng agent được lưu trữ khi bạn muốn hosting do Foundry quản lý.
 
-Dịch vụ này hiện đang trong giai đoạn Public Preview và hỗ trợ Python và C# để xây dựng tác nhân.
+Tình trạng xem trước phụ thuộc vào khả năng. Microsoft Copilot harness (xem trước) là runtime tùy chọn, không phải tình trạng toàn bộ dịch vụ.
 
-Sử dụng Python SDK của Microsoft Foundry Agent Service, chúng ta có thể tạo một tác nhân với công cụ do người dùng định nghĩa:
+Các đoạn mã SDK và khái niệm thread/run dưới đây minh họa API Agent Service cũ hơn, không phải ngăn xếp API Responses V2 của khóa học. Sử dụng tài liệu [current prompt-agent documentation](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents) cho mô hình đó. Ví dụ cũ tạo agent với công cụ do người dùng định nghĩa:
 
 ```python
 import asyncio
 from azure.identity import DefaultAzureCredential
 from azure.ai.projects import AIProjectClient
 
-# Định nghĩa các chức năng công cụ
+# Define tool functions
 def get_specials() -> str:
     """Provides a list of specials from the menu."""
     return """
@@ -308,7 +310,7 @@ if __name__ == "__main__":
 
 Microsoft Foundry Agent Service có các khái niệm cốt lõi sau:
 
-- **Tác nhân**. Microsoft Foundry Agent Service tích hợp với Microsoft Foundry. Trong Microsoft Foundry, một tác nhân AI hoạt động như một "microservice" thông minh có thể dùng để trả lời câu hỏi (RAG), thực hiện hành động hoặc tự động hoàn toàn các quy trình làm việc. Nó đạt được điều này bằng cách kết hợp sức mạnh của các mô hình AI sinh tạo với các công cụ cho phép truy cập và tương tác với nguồn dữ liệu thế giới thực. Dưới đây là ví dụ về một tác nhân:
+- **Agent**. Microsoft Foundry Agent Service tích hợp với Microsoft Foundry. Trong Microsoft Foundry, một AI Agent hoạt động như một microservice "thông minh" có thể trả lời câu hỏi (RAG), thực hiện hành động hoặc hoàn toàn tự động quy trình làm việc. Agent đạt được điều này bằng cách kết hợp sức mạnh các mô hình generative AI với công cụ cho phép truy cập và tương tác với nguồn dữ liệu thực tế. Dưới đây là ví dụ về một agent:
 
     ```python
     agent = project_client.agents.create_agent(
@@ -320,9 +322,9 @@ Microsoft Foundry Agent Service có các khái niệm cốt lõi sau:
     )
     ```
 
-    Trong ví dụ này, một tác nhân được tạo với mô hình `gpt-5-mini`, tên `my-agent`, và hướng dẫn `You are helpful agent`. Tác nhân được trang bị công cụ và tài nguyên để thực hiện nhiệm vụ giải thích mã.
+    Trong ví dụ này, một agent được tạo với mô hình `gpt-5-mini`, tên `my-agent`, và hướng dẫn `You are helpful agent`. Agent được trang bị công cụ và tài nguyên để thực hiện các nhiệm vụ giải thích code.
 
-- **Chuỗi và tin nhắn**. Chuỗi là một khái niệm quan trọng khác. Nó đại diện cho cuộc trò chuyện hoặc tương tác giữa tác nhân và người dùng. Chuỗi có thể được sử dụng để theo dõi tiến trình trò chuyện, lưu trữ thông tin ngữ cảnh và quản lý trạng thái tương tác. Dưới đây là ví dụ về một chuỗi:
+- **Thread và tin nhắn**. Thread là khái niệm quan trọng khác. Nó đại diện cho một cuộc hội thoại hoặc tương tác giữa agent và người dùng. Thread có thể dùng để theo dõi tiến trình hội thoại, lưu trữ thông tin bối cảnh, và quản lý trạng thái tương tác. Dưới đây là ví dụ về một thread:
 
     ```python
     thread = project_client.agents.create_thread()
@@ -332,83 +334,180 @@ Microsoft Foundry Agent Service có các khái niệm cốt lõi sau:
         content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
     )
     
-    # Yêu cầu tác nhân thực hiện công việc trên chuỗi
+    # Ask the agent to perform work on the thread
     run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
     
-    # Lấy và ghi lại tất cả các tin nhắn để xem phản hồi của tác nhân
+    # Fetch and log all messages to see the agent's response
     messages = project_client.agents.list_messages(thread_id=thread.id)
     print(f"Messages: {messages}")
     ```
 
-    Trong đoạn mã trên, một chuỗi được tạo. Sau đó, một tin nhắn được gửi vào chuỗi. Bằng cách gọi `create_and_process_run`, tác nhân được yêu cầu thực hiện công việc trên chuỗi. Cuối cùng, các tin nhắn được lấy và ghi lại để xem phản hồi của tác nhân. Các tin nhắn cho thấy tiến trình cuộc trò chuyện giữa người dùng và tác nhân. Cũng quan trọng để hiểu rằng các tin nhắn có thể thuộc các loại khác nhau như văn bản, hình ảnh hoặc tập tin, nghĩa là công việc của tác nhân có thể tạo ra ví dụ như hình ảnh hoặc phản hồi văn bản. Là nhà phát triển, bạn có thể dùng những thông tin này để xử lý thêm phản hồi hoặc trình bày cho người dùng.
+    Trong đoạn mã trước, một thread được tạo. Sau đó, tin nhắn được gửi đến thread. Bằng cách gọi `create_and_process_run`, agent được yêu cầu thực hiện công việc trên thread. Cuối cùng, các tin nhắn được lấy và ghi lại để xem phản hồi của agent. Các tin nhắn biểu thị tiến trình hội thoại giữa người dùng và agent. Cũng quan trọng là hiểu rằng tin nhắn có thể có các loại khác nhau như văn bản, hình ảnh hoặc tập tin, đó là kết quả công việc của agent ví dụ như một bức ảnh hay phản hồi văn bản. Là nhà phát triển, bạn có thể dùng thông tin này để xử lý thêm phản hồi hoặc hiển thị cho người dùng.
 
-- **Tích hợp với Microsoft Agent Framework**. Microsoft Foundry Agent Service hoạt động liền mạch với Microsoft Agent Framework, nghĩa là bạn có thể xây dựng tác nhân sử dụng `FoundryChatClient` và triển khai qua Agent Service cho kịch bản sản xuất.
+- **Tích hợp với Microsoft Agent Framework**. Microsoft Foundry Agent Service hoạt động liền mạch với Microsoft Agent Framework, nghĩa là bạn có thể xây dựng agent bằng `FoundryChatClient` và triển khai chúng qua Agent Service cho kịch bản sản xuất.
 
-**Trường hợp sử dụng**: Microsoft Foundry Agent Service được thiết kế cho các ứng dụng doanh nghiệp yêu cầu triển khai tác nhân AI bảo mật, có khả năng mở rộng và linh hoạt.
+**Trường hợp sử dụng**: Microsoft Foundry Agent Service được thiết kế cho ứng dụng doanh nghiệp cần triển khai AI agent an toàn, có khả năng mở rộng và linh hoạt.
 
-## Sự khác biệt giữa các phương pháp này là gì?
+## Khác biệt giữa các phương pháp này là gì?
  
-Nghe có vẻ hơi trùng lặp, nhưng có một số khác biệt chính về thiết kế, khả năng và mục tiêu sử dụng:
+Có vẻ có sự trùng lặp, nhưng có một số khác biệt chính về thiết kế, khả năng và mục đích sử dụng:
  
-- **Microsoft Agent Framework (MAF)**: Là SDK sẵn sàng sản xuất để xây dựng tác nhân AI. Nó cung cấp API tinh giản để tạo tác nhân với gọi công cụ, quản lý cuộc trò chuyện và tích hợp Azure Identity.
-- **Microsoft Foundry Agent Service**: Là nền tảng và dịch vụ triển khai trong Microsoft Foundry cho tác nhân. Nó cung cấp kết nối tích hợp với các dịch vụ như Azure OpenAI, Azure AI Search, Bing Search và thực thi mã.
+- **Microsoft Agent Framework (MAF)**: Là SDK sẵn sàng sản xuất để xây dựng AI agent. Nó cung cấp API tinh gọn để tạo agent với gọi công cụ, quản lý hội thoại và tích hợp định danh Azure.
+- **Microsoft Foundry Agent Service**: Là nền tảng và dịch vụ triển khai trong Microsoft Foundry dành cho agent. Nó cung cấp kết nối tích hợp sẵn với dịch vụ như Azure OpenAI, Azure AI Search, Bing Search và thực thi code.
  
 Vẫn chưa chắc chọn cái nào?
 
 ### Trường hợp sử dụng
  
-Hãy xem liệu chúng tôi có thể giúp bạn thông qua một số trường hợp sử dụng phổ biến:
+Hãy xem nếu chúng tôi có thể giúp bạn qua một số trường hợp sử dụng phổ biến:
  
-> Q: Tôi đang xây dựng ứng dụng tác nhân AI sản xuất và muốn bắt đầu nhanh chóng
+> Hỏi: Tôi đang xây dựng ứng dụng AI agent sản xuất và muốn bắt đầu nhanh
 >
 
->A: Microsoft Agent Framework là lựa chọn tuyệt vời. Nó cung cấp API đơn giản, phong cách Python qua `FoundryChatClient` cho phép bạn định nghĩa tác nhân với công cụ và hướng dẫn chỉ trong vài dòng mã.
+>Trả lời: Microsoft Agent Framework là lựa chọn tuyệt vời. Nó cung cấp API Pythonic đơn giản qua `FoundryChatClient` cho phép bạn định nghĩa agent với công cụ và hướng dẫn chỉ với vài dòng mã.
 
->Q: Tôi cần triển khai cấp doanh nghiệp với tích hợp Azure như Tìm kiếm và thực thi mã
+>Hỏi: Tôi cần triển khai cấp doanh nghiệp với tích hợp Azure như Search và thực thi code
 >
-> A: Microsoft Foundry Agent Service phù hợp nhất. Đây là dịch vụ nền tảng cung cấp khả năng tích hợp sẵn cho nhiều mô hình, Azure AI Search, Bing Search và Azure Functions. Nó giúp bạn dễ dàng xây dựng tác nhân trong Foundry Portal và triển khai quy mô lớn.
+> Trả lời: Microsoft Foundry Agent Service là lựa chọn phù hợp nhất. Đây là dịch vụ nền tảng cung cấp khả năng tích hợp nhiều mô hình, Azure AI Search, Bing Search và Azure Functions. Nó giúp bạn dễ dàng xây dựng agent trên Portal Foundry và triển khai quy mô.
  
-> Q: Tôi vẫn còn bối rối, chỉ cho tôi một lựa chọn thôi
+> Hỏi: Tôi vẫn bối rối, cho tôi một lựa chọn thôi
 >
-> A: Bắt đầu với Microsoft Agent Framework để xây dựng tác nhân của bạn, sau đó dùng Microsoft Foundry Agent Service khi cần triển khai và mở rộng trong sản xuất. Cách tiếp cận này giúp bạn nhanh chóng lặp lại logic tác nhân trong khi có con đường rõ ràng để triển khai doanh nghiệp.
+> Trả lời: Bắt đầu với Microsoft Agent Framework để xây dựng agent, rồi dùng Microsoft Foundry Agent Service khi cần triển khai và mở rộng chúng trong sản xuất. Cách làm này giúp bạn lặp nhanh logic agent trong khi có lộ trình rõ ràng cho triển khai doanh nghiệp.
  
-Hãy tóm tắt các khác biệt chính trong bảng sau:
+Hãy tóm tắt các khác biệt chính trong bảng:
 
-| Khung | Trọng tâm | Khái niệm cốt lõi | Trường hợp sử dụng |
+| Framework | Trọng tâm | Khái niệm cốt lõi | Trường hợp sử dụng |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | SDK tác nhân tinh giản với gọi công cụ | Tác nhân, Công cụ, Azure Identity | Xây dựng tác nhân AI, sử dụng công cụ, quy trình làm việc đa bước |
-| Microsoft Foundry Agent Service | Mô hình linh hoạt, bảo mật doanh nghiệp, tạo mã, gọi công cụ | Tính mô-đun, Hợp tác, Điều phối quy trình | Triển khai tác nhân AI bảo mật, mở rộng và linh hoạt |
+| Microsoft Agent Framework | Bộ SDK đại lý tinh gọn với khả năng gọi công cụ | Đại lý, Công cụ, Azure Identity | Xây dựng đại lý AI, sử dụng công cụ, quy trình công việc đa bước |
+| Microsoft Foundry Agent Service | Mô hình linh hoạt, bảo mật doanh nghiệp, Sinh mã, Gọi công cụ | Tính mô đun, Hợp tác, Điều phối quy trình | Triển khai đại lý AI an toàn, có thể mở rộng và linh hoạt |
 
-## Tôi có thể tích hợp các công cụ hệ sinh thái Azure hiện tại của mình trực tiếp không, hay tôi cần các giải pháp độc lập?
+## Các loại đại lý Microsoft trong nháy mắt
 
+Microsoft phân loại đại lý theo nền tảng, vì vậy cùng một từ có thể mô tả các lựa chọn khác nhau. Bắt đầu với một câu hỏi: **ai là người sở hữu điều phối và runtime — Microsoft hay bạn?** Điều phối là quyết định bước tiếp theo sẽ làm gì: gọi mô hình, sử dụng công cụ hoặc ủy quyền công việc. Runtime là môi trường thực thi các bước đó.
 
-Câu trả lời là có, bạn có thể tích hợp trực tiếp các công cụ hệ sinh thái Azure hiện có của mình với Microsoft Foundry Agent Service đặc biệt, vì nó được xây dựng để hoạt động liền mạch với các dịch vụ Azure khác. Ví dụ, bạn có thể tích hợp Bing, Azure AI Search và Azure Functions. Cũng có sự tích hợp sâu với Microsoft Foundry.
+Giữ câu hỏi đó tách biệt với các loại đại lý dựa trên hành vi trong Bài học 01. Một trợ lý du lịch dựa trên mục tiêu có thể sử dụng nhiều nền tảng Microsoft khác nhau. Ở đây, bạn đang chọn cách xây dựng và vận hành nó, không phải thay đổi mục tiêu. Trước tiên hãy quyết định bạn cần sở hữu bao nhiêu phần thực thi của đại lý, rồi so sánh các lựa chọn nền tảng.
 
-Microsoft Agent Framework cũng tích hợp với các dịch vụ Azure thông qua `FoundryChatClient` và nhận dạng Azure, cho phép bạn gọi các dịch vụ Azure trực tiếp từ các công cụ agent của mình.
+### Microsoft 365 Copilot
 
-## Mẫu Mã
+Nếu người dùng của bạn làm việc trong Microsoft 365 Copilot, hãy chọn giữa việc mở rộng engine riêng của Copilot hoặc kết nối đại lý có engine riêng. Cả hai cách đều có thể đưa đại lý đến nơi người dùng làm việc; sự khác biệt quan trọng là ai kiểm soát mô hình và điều phối.
+
+| Loại | Là gì | Ai vận hành | Xây dựng bằng |
+| --- | --- | --- | --- |
+| Đại lý khai báo | Thêm các hướng dẫn, kiến thức, và hành động của bạn vào bộ điều phối và mô hình của Copilot. Kế thừa bảo mật, tuân thủ và yêu cầu Responsible AI của Microsoft 365. | Microsoft vận hành engine trong Microsoft 365. Không cần host đại lý riêng. | Agent Builder hoặc Copilot Studio; Work IQ Dev Tools hiện là đề xuất cho các kịch bản code chuyên nghiệp được hỗ trợ. |
+| Đại lý engine tùy chỉnh | Cho phép bạn chọn mô hình, điều phối, kiến thức và kỹ năng cho các kịch bản phức tạp, tự chủ hoặc đại lý giao tiếp với đại lý. | Engine bạn chọn vận hành bên ngoài bộ điều phối tích hợp của Copilot. Giải pháp tùy chỉnh yêu cầu hosting ngoài Microsoft 365; Copilot Studio cung cấp lựa chọn quản lý. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+
+Đừng chọn chỉ dựa vào ứng dụng nơi đại lý xuất hiện. Một trải nghiệm Teams hoặc Outlook không tự động nghĩa là đại lý khai báo. Nếu bạn cần mô hình và điều phối riêng phía sau trải nghiệm đó, hãy xem xét đại lý engine tùy chỉnh. Với engine tùy chỉnh, bạn cũng chịu trách nhiệm đảm bảo giải pháp tuân thủ bảo mật, tuân thủ và Responsible AI.
+
+### Microsoft Foundry Agent Service
+
+Trong Azure, Foundry Agent Service cung cấp lựa chọn tương tự giữa cấu hình và mã. Chọn đại lý prompt khi chỉ cần mô tả qua hướng dẫn, mô hình và công cụ. Chọn đại lý hosted khi ứng dụng của bạn cần cung cấp khung và điều phối.
+
+| Loại | Là gì | Ai vận hành | Chọn khi nào |
+| --- | --- | --- | --- |
+| Đại lý prompt | Cấu hình phiên bản hóa mô hình, hướng dẫn và công cụ, được gọi qua Responses API. | Foundry điều phối và runtime. | Bạn muốn con đường nhanh nhất mà không phải triển khai mã điều phối. |
+| Đại lý prompt giọng nói | Đại lý giọng nói thời gian thực kết nối qua Voice Live. | Foundry quản lý điều phối giọng nói. | Bạn cần tương tác bằng lời nói mà không phải host điều phối giọng nói. |
+| Đại lý hosted | Mã và khung của bạn, như Microsoft Agent Framework hoặc LangGraph, chạy trong container. | Bạn sở hữu logic đại lý; Foundry cung cấp endpoint, nhận dạng, mở rộng và giám sát. | Bạn cần khung riêng, trạng thái, middlewares hoặc điều phối đa đại lý. Đây là đường triển khai cho mã Agent Framework của khóa học. |
+
+Gọi Foundry không nhất thiết phải có đại lý đã lưu. Gọi trực tiếp Responses API nếu ứng dụng của bạn cung cấp mô hình, hướng dẫn và công cụ cho mỗi yêu cầu. Giữ lựa chọn này tách biệt so với đại lý prompt đã lưu: định nghĩa đại lý nằm trong ứng dụng của bạn thay vì trong tài nguyên đại lý phiên bản hóa của Foundry.
+
+> [!NOTE]
+> Quy trình khai báo Foundry (xem trước) đã ngừng hoạt động từ 1 tháng 12 năm 2026. Thay vào đó, hãy dùng điều phối dựa trên mã với Microsoft Agent Framework. Việc ngừng hoạt động này không ảnh hưởng đến điều phối dựa trên mã trong đại lý hosted. Xem [hướng dẫn di cư quy trình làm việc](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+
+### Dây đai Microsoft Copilot — một runtime, không phải loại đại lý mới
+
+Dây đai là engine xung quanh mô hình điều hành vòng đại lý. **Dây đai Microsoft Copilot (xem trước)** quyết định bước tiếp theo tại runtime, gọi công cụ, áp dụng kỹ năng, làm việc với tệp trong sandbox và ủy quyền tác vụ cho các đại lý con. Microsoft vận hành vòng và sandbox đó; bạn cung cấp kiến thức, kỹ năng và công cụ.
+
+**Trong Foundry (xem trước công khai)**, được công bố ngày 28 tháng 10 năm 2026, dây đai là runtime tùy chọn cho đại lý prompt. Tài nguyên của bạn vẫn là đại lý prompt, và bạn vẫn gọi nó qua Responses API. Chọn runtime này không biến đại lý của bạn thành đại lý hosted.
+
+Nó bổ sung công cụ hệ thống tệp, shell, web-fetch và đại lý con, cùng với công cụ MCP được hỗ trợ và kỹ năng tái sử dụng đóng gói dưới dạng thư mục với `SKILL.md`. Mỗi cuộc hội thoại có một không gian làm việc sandbox riêng biệt. Kết nối ý tưởng này với [kỹ thuật ngữ cảnh trong Bài 12](../12-context-engineering/README.md): kỹ năng cung cấp cho đại lý các thủ tục có thể tái sử dụng và ngữ cảnh hỗ trợ công việc của nó.
+
+**Trong Copilot Studio (xem trước)**, dây đai là lựa chọn thay thế cho dây đai chuẩn. Mô tả đại lý bằng ngôn ngữ tự nhiên thay vì tạo chủ đề hội thoại rõ ràng. Kỹ năng thay thế công cụ prompt, hooks thay thế chủ đề, và trình thông dịch mã được tích hợp sẵn. Bộ nhớ (xem trước) bổ sung ngữ cảnh từ tương tác trước; xem lại [Bài 13](../13-agent-memory/README.md) để hiểu các khái niệm bộ nhớ cơ bản. Việc xây dựng, thử nghiệm, đánh giá, và sử dụng các đại lý này có thể tiêu tốn Copilot Credits qua thanh toán theo mức sử dụng.
+
+Kiểm tra giới hạn xem trước trước khi chọn. Trong Foundry, chỉ chọn dây đai khi tạo đại lý; bạn không thể chuyển đổi đại lý hiện có, và không hỗ trợ mang mô hình riêng. Trong Copilot Studio, bạn cũng chọn khi tạo, nhưng tài liệu hiện tại hỗ trợ tạo đại lý dùng dây đai từ đại lý dây đai tiêu chuẩn; không hỗ trợ chuyển lại. Đừng cho rằng hai nền tảng có các tùy chọn di cư giống hệt nhau. Microsoft không khuyến nghị dùng bản xem trước dây đai Foundry cho khối lượng công việc sản xuất.
+
+### Tôi nên chọn loại nào?
+
+> Hỏi: Đại lý của tôi nằm trong Teams hoặc Outlook, và tôi muốn Microsoft vận hành mọi thứ.
+>
+> Đáp: Chọn đại lý khai báo dùng engine của Microsoft 365 Copilot.
+
+> Hỏi: Tôi muốn đại lý được quản lý nhanh nhất trên Azure.
+>
+> Đáp: Bắt đầu với đại lý prompt Foundry.
+
+> Hỏi: Đại lý prompt của tôi cần làm việc đa bước với tệp, công cụ và kỹ năng, và xem trước là OK.
+>
+> Đáp: Xem xét đại lý prompt với dây đai Microsoft Copilot (xem trước).
+
+> Hỏi: Tôi cần khung riêng, trạng thái, middlewares, hoặc điều phối đa đại lý.
+>
+> Đáp: Chọn đại lý hosted Foundry.
+
+> Hỏi: Tôi cần mô hình và điều phối riêng, nhưng người dùng gặp đại lý trong Microsoft 365 Copilot.
+>
+> Đáp: Chọn đại lý engine tùy chỉnh.
+
+Nguyên tắc chung: **Muốn Microsoft vận hành trung tâm xử lý? chọn đại lý khai báo hoặc prompt. Cần sở hữu trung tâm xử lý? chọn engine tùy chỉnh hoặc đại lý hosted.** Ở đây, "trung tâm xử lý" nghĩa là điều phối, không chỉ chọn mô hình.
+
+### Kiểm tra kiến thức
+
+**1. Dây đai Microsoft Copilot có phải loại đại lý mới không?**
+
+<details>
+<summary>Trả lời</summary>
+
+Không. Đó là lựa chọn runtime; đại lý prompt Foundry vẫn giữ nguyên dạng prompt.
+</details>
+
+**2. Loại đại lý Foundry nào triển khai mã Microsoft Agent Framework?**
+
+<details>
+<summary>Trả lời</summary>
+
+Đại lý hosted.
+</details>
+
+**3. Loại đại lý Microsoft 365 nào sử dụng bộ điều phối của Copilot?**
+
+<details>
+<summary>Trả lời</summary>
+
+Đại lý khai báo.
+</details>
+
+## Tôi có thể tích hợp trực tiếp các công cụ hệ sinh thái Azure hiện có, hay tôi cần giải pháp độc lập?
+
+Câu trả lời là có, bạn có thể tích hợp trực tiếp các công cụ hệ sinh thái Azure hiện có, đặc biệt với Microsoft Foundry Agent Service vì nó được xây dựng để hoạt động liền mạch với các dịch vụ Azure khác. Ví dụ, bạn có thể tích hợp Bing, Azure AI Search, và Azure Functions. Ngoài ra còn có tích hợp sâu với Microsoft Foundry.
+
+Microsoft Agent Framework cũng tích hợp với dịch vụ Azure thông qua `FoundryChatClient` và nhận diện Azure, cho phép bạn gọi dịch vụ Azure trực tiếp từ công cụ đại lý của mình.
+
+## Mã mẫu
 
 - Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
 - Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Có Thêm Câu Hỏi về AI Agent Frameworks?
+## Có Thêm Câu Hỏi về Các Khung Đại lý AI?
 
-Tham gia [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ làm việc và nhận câu trả lời cho các câu hỏi về AI Agents của bạn.
+Tham gia [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ các học viên khác, tham dự giờ làm việc và được giải đáp câu hỏi về Đại lý AI.
 
-## Tham Khảo
+## Tài liệu tham khảo
 
-- <a href="https://techcommunity.microsoft.com/blog/azure-ai-services-blog/introducing-azure-ai-agent-service/4298357" target="_blank">Azure Agent Service</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework - Azure OpenAI Responses</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Tổng quan Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">So sánh đại lý khai báo và engine tùy chỉnh của Microsoft 365 Copilot</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Tổng quan Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Đại lý prompt trong Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Sử dụng dây đai Microsoft Copilot với đại lý prompt (xem trước)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Công bố dây đai Microsoft Copilot trong Foundry (28 tháng 10 năm 2026)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Dây đai Microsoft Copilot trong Copilot Studio (xem trước)</a>
 
-## Bài Học Trước
+## Bài học trước
 
-[Giới Thiệu về AI Agents và Các Trường Hợp Sử Dụng Agent](../01-intro-to-ai-agents/README.md)
+[Giới thiệu về Đại lý AI và Trường hợp sử dụng](../01-intro-to-ai-agents/README.md)
 
-## Bài Học Tiếp Theo
+## Bài học tiếp theo
 
-[Hiểu Về Các Mẫu Thiết Kế Agentic](../03-agentic-design-patterns/README.md)
+[Hiểu Các Mẫu Thiết Kế đại lý](../03-agentic-design-patterns/README.md)
 
 ---
 

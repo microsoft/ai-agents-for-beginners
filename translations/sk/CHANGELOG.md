@@ -2,6 +2,24 @@
 
 Všetky významné zmeny v kurze **AI agenti pre začiatočníkov** sú zdokumentované v tomto súbore.
 
+## [Vydané] — 2026-12-02
+
+### Pridané
+
+- **Prehľad typov Microsoft agentov** v [Lekcii 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): porovnávacie tabuľky pre Microsoft 365 Copilot deklaratívne/vlastné engine agenty a Microsoft Foundry prompt, hlasové prompt a hostované agenty; Microsoft Copilot harness (verzia na náhľad) runtime usmernenia; sprievodca voľbou a tri otázky na overenie znalostí.
+- **Medzisúvisiace odkazy** z [Lekcie 01](./01-intro-to-ai-agents/README.md), [Lekcie 14](./14-microsoft-agent-framework/README.md) a [Lekcie 16](./16-deploying-scalable-agents/README.md), plus odkazy na kontextové inžinierstvo a pamäť v Lekciách 12 a 13.
+
+### Zmenené
+
+- **Usmernenia pre službu Lekcie 02** teraz používajú Microsoft Foundry Agent Service (predtým Azure AI Agent Service), odstránili všeobecné oznámenie o verejnej verzii na náhľad, rozlišujú naučený zásobník V2 kurzu od príkladov SDK s dedičným thread/run a uvádzajú prepojenia na aktuálnu dokumentáciu.
+- **Usmernenia pre hosting Lekcie 16** teraz rozlišujú vlastnú orchestráciu v hostovanom agentovi od orchestrácie spravovanej cez Foundry v prompt agentovi. Náhľad Microsoft Copilot harness sa neodporúča pre produkčné záťaže.
+- **Aktuálne opravy zdrojov** zahŕňajú Work IQ Dev Tools ako odporúčanú profesionálnu cestu pre kód pre podporované deklaratívne scenáre Microsoft 365 agentov a možnosť Copilot Studio vytvoriť agenta poháňaného harnessom zo štandardného harness agenta.
+
+### Poznámky a známe obmedzenia
+
+- Deklaratívne workflowy Foundry (náhľad) boli vyradené **1. decembra 2026**; prehľad smeruje na Microsoft Agent Framework kódovú orchestráciu a usmernenia pre migráciu.
+- Zdrojové podklady skontrolované **2. decembra 2026**. Ukážky kódu, poznámkové bloky, závislosti a CI zostávajú nezmenené. Preklady a preložené obrázky sú ponechané na Co-op Translator po zlúčení.
+
 ## [Vydané] — 2026-07-14
 
 Toto vydanie presúva kurz z dvoch novozastaraných modelov, migruje zostávajúce lekčné poznámkové bloky na stabilné rozhranie API Microsoft Agent Framework a overuje Python poznámkové bloky proti aktívnemu nasadeniu Microsoft Foundry.

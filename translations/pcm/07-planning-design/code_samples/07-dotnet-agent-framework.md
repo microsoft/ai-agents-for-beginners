@@ -2,17 +2,17 @@
 
 ## 📋 Wetin You Go Learn
 
-Dis notebook show how to do big-big planning and design patterns to build smart agents + Microsoft Agent Framework for .NET wit Azure OpenAI (Responses API). You go sabi how to make agents wey fit break palava dem down, plan many-step solutions, and run sophisticated workflow dem wit .NET enterprise features dem.
+Dis notebook dey show how to plan and design beta beta system for build smart agents wey dey use Microsoft Agent Framework inside .NET with Azure OpenAI (Responses API). You go sabi how to make agents wey fit break down hard wahala, plan step by step solution, plus run correct koko workflow with .NET enterprise features.
 
-## ⚙️ Things You Need & How To Setup
+## ⚙️ Wetin You Need & How To Setup
 
-**Development Environment:**
-- .NET 9.0 SDK or pass am
-- Visual Studio 2022 or VS Code wit C# extension
-- Azure subscription wey get Azure OpenAI resource and model deployment
-- Azure CLI — sign in wit `az login`
+**Wetin You Need for Development:**
+- .NET 9.0 SDK or any beta version wey pass am
+- Visual Studio 2022 or VS Code wey get C# extension
+- An Azure subscription wey get Azure OpenAI resource and model deployment
+- The Azure CLI — make sure you sign in with `az login`
 
-**Dependencies Wey You Need:**
+**Dependencies wey dem need:**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -22,7 +22,7 @@ Dis notebook show how to do big-big planning and design patterns to build smart 
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**Environment Configuration (.env file):**
+**Environment Setup (.env file):**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## How To Run The Code
 
-Dis lesson get .NET Single File App wey you fit run. To run am:
+Dis lesson get .NET Single File App implementation. To run am:
 
 ```bash
-# Make di file fit run (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Run di application
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -46,21 +46,21 @@ Or you fit use dotnet run command:
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## How The Code Take Work
+## How We Take Do The Code
 
-Full implementation dey `07-dotnet-agent-framework.cs`, wey show:
+Full implementation dey for `07-dotnet-agent-framework.cs`, wey dey show:
 
-- How to load environment config with DotNetEnv
-- How to setup Azure OpenAI client and make AI agent wit `GetChatClient().AsAIAgent()`
-- How to define structured data models (Plan and TravelPlan) wit JSON serialization
+- How to load environment setup with DotNetEnv
+- How to configure Azure OpenAI client and create AI agent with `GetChatClient().AsAIAgent()`
+- How to define structured data models (Plan and TravelPlan) with JSON serialization
 - How to create AI agent wey get structured output using JSON schema
-- How to run planning requests wit type-safe responses
+- How to run planning requests wey get type-safe responses
 
-## Main Tori Dem
+## Important Concepts
 
-### Structured Planning Wit Type-Safe Models
+### Structured Planning wit Type-Safe Models
 
-The agent dey use C# classes to define how planning outputs supposed be structured:
+The agent dey use C# classes to define how planning outputs go be:
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema For Structured Outputs
+### JSON Schema Wey Dey Arrange Di Output
 
-The agent dem set am to return responses wey match the TravelPlan schema:
+Agent dey configured to return response wey follow TravelPlan schema:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -103,18 +103,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Planning Agent Instructions
 
-The agent dey act as coordinator, e go pass tasks to different special agents:
+Planner dey get im routing instructions through `ChatOptions.Instructions` and e go use am to divide small small task to agents wey dem list below.
 
-- FlightBooking: To book flights and give flight info
-- HotelBooking: To book hotels and give hotel info
-- CarRental: To book cars and give car rental info
-- ActivitiesBooking: To book activities and give activity info
-- DestinationInfo: To give info about destinations
-- DefaultAgent: To handle general requests
+- FlightBooking: For booking flights and giving flight info
+- HotelBooking: For booking hotels and giving hotel info
+- CarRental: For booking car and giving car rental info
+- ActivitiesBooking: For booking activities and giving activity info
+- DestinationInfo: For giving information about destinations
+- DefaultAgent: For handling general request dem
 
-## Wetin You Go See As Result
+## Wetin You Fit Expect Make E Show
 
-When you run the agent with travel planning request, e go check the request, then create structured plan wit correct tasks wey go reach special agents, dem go arrange am as JSON wey follow the TravelPlan schema.
+When you run the agent with travel planning request, e go check the request well well, then e go generate structured plan with correct task assignment to specialized agents, wey go format as JSON wey match the TravelPlan schema.
 
 ---
 

@@ -50,6 +50,8 @@ Microsoft Agent Framework కూడా ఇంటరాక్టబుల్ ([in
 
 Microsoft Agent Framework యొక్క కొన్ని ప్రాతిపదిక భావనలపై ఈ లక్షణాలు ఎలా వర్తింపబడతాయో చూద్దాం.
 
+మీ Microsoft Agent Framework కోడ్‌ను స్థానికంగా నడపండి, Microsoft Foundryలో హోస్టెడ్ ఏజెంట్‌గా అమరువు చేయండి, లేదా Foundry ప్రాంప్ట్ ఏజెంట్‌కు కనెక్ట్ చేయండి. ప్రాంప్ట్ ఏజెంట్‌తో, Foundry ఆ ఏజెంట్ ఆర్కెస్ట్రేషన్‌ను నడుపుతుంది. హోస్టెడ్ ఏజెంట్‌తో, మీ కోడ్ ఆర్కెస్ట్రేషన్‌కు బాధ్యుడు, Foundry హోస్టింగ్‌ను నిర్వహిస్తుంది. మీ ఫ్రేమ్‌వర్క్ ఎంపికను మీ రన్‌టైమ్ మరియు హోస్టింగ్ ఎంపికల నుండి వేరుచేసేందుకు [పాఠం 02లో Microsoft ఏజెంట్ రకాల అవలోకనం](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) పరిశీలించండి.
+
 ## Microsoft Agent Framework ముఖ్య భావనలు
 
 ### ఏజెంట్లు
@@ -58,44 +60,57 @@ Microsoft Agent Framework యొక్క కొన్ని ప్రాతి�
 
 **ఏజెంట్ల సృష్టి**
 
-ఏజెంట్ సృష్టి అనేది ఇన్ఫెరెన్స్ సర్వీస్ (LLM ప్రొవైడర్), AI ఏజెంట్ అనుసరించాల్సిన సూచనలు, మరియు ఇచ్చిన `name`ని నిర్వచించడం ద్వారా జరుగుతుంది:
-
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-పై ఉదాహరణలో `Azure OpenAI` ఉపయోగించబడింది కానీ ఏజెంట్లు వివిధ సర్వీసుల ద్వారా సృష్టించవచ్చు, ఉదాహరణకి `Microsoft Foundry Agent Service`:
+ఏజెంట్ సృష్టి అనేది ఇన్ఫెరెన్స్ సర్వీస్ (LLM ప్రొవైడర్), AI ఏజెంట్ అనుసరించాల్సిన సూచనలు, మరియు ఇచ్చిన `name`ని నిర్వచించడం ద్వారా జరుగుతుంది.
+ఈ ఉదాహరణలు నడపడానికి ముందు కోర్సు డిపెండెన్సీలను ఇన్‌స్టాల్ చేసి మీ Microsoft Foundry ప్రాజెక్ట్‌ను [కోర్సు సెటప్ గైడ్](../00-course-setup/README.md) ఉపయోగించి కాన్ఫిగర్ చేయండి.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` APIలు
+స్వతంత్ర Azure OpenAI ఎండ్‌పాయింట్ కోసం, [పాఠం 2 Azure OpenAI నమూనా](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) చూడండి. మీరు OpenAI కూడా ఉపయోగిస్తే, మీ ఎన్‌విరాన్మెంట్‌లో `OPENAI_API_KEY`ని సెట్ చేయండి. `OpenAIChatClient` Responses APIను ఉపయోగిస్తుంది మరియు `OpenAIChatCompletionClient` Chat Completions APIను ఉపయోగిస్తుంది.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+OpenAI అనుకూలమైన చాట్ కంప్లీషన్స్ ఎండ్‌పాయింట్ కోసం దాని బేస్ URL మరియు మోడల్‌ను నిర్దేశించండి. ఈ [MiniMax](https://platform.minimaxi.com/) ఉదాహరణ `MINIMAX_API_KEY`ను కూడా అవసరం.
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-లేదా [MiniMax](https://platform.minimaxi.com/), ఇది పెద్ద కాంటెక్స్ట్ విండోలతో(OpenAI అనుకూల API 204K టోకెన్లు వరకు) అందిస్తుంది:
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-లేదా A2A ప్రోటోకాల్ ఉపయోగించి రిమోట్ ఏజెంట్లు:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+A2A ప్రోటోకాల్ ఉపయోగించే రిమోట్ ఏజెంట్ల కోసం, [పాఠం 11 A2A నమూనా](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) చూడండి.
 
 **ఏజెంట్లను నడిపించడం**
 
-ఏజెంట్లను స్ట్రీమింగ్ లేదా నాన్-స్ట్రీమింగ్ స్పందనల కోసం `.run` లేదా `.run_stream` మెథడ్లతో నడపవచ్చు.
+పూర్తి ప్రతిస్పందన కోసం `agent.run()` ఉపయోగించండి. అప్‌డేట్లు వచ్చేవిధంగా పొందడానికి, `agent.run(..., stream=True)` మీద పునరావృతం చేయండి.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,10 +118,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 ప్రతి ఏజెంట్ నడుపుకి `max_tokens`, ఏజెంట్ పిలవగల `tools`, మరియు ఏజెంట్ కోసం ఉపయోగించే `model` వంటి పారామితులు అనుకూలీకరించే ఆప్షన్లు కూడా ఉండవచ్చు.
@@ -118,55 +132,52 @@ async for update in agent.run_stream("What are the good places to visit in Amste
 ఏజెంట్ నిర్వచించేటప్పుడు:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# ChatAgent నేరుగా సృష్టిస్తున్నప్పుడు
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 మరియు ఏజెంట్ నడిపేటప్పుడు కూడా:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # ఈ రన్ కోసం మాత్రమే అందించబడిన సాధనం )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**ఏజెంట్ థ్రెడ్స్**
+**ఏజెంట్ సెషన్లు**
 
-ఏజెంట్ థ్రెడ్స్ మల్టీ-టర్న్ సంభాషణలను నిర్వహించడానికి ఉపయోగిస్తారు. థ్రెడ్స్ సృష్టించవచ్చు:
-
-- `get_new_thread()` ఉపయోగించి దీన్ని కాలక్రమేణా భద్రపరచడానికి
-- ఏజెంట్ నడుపుతూ ఆటోమేటిక్‌గా థ్రెడ్ సృష్టించడం, ఈ థ్రెడ్ ప్రస్తుత నడుపుకే పరిమితం.
-
-థ్రెడ్ సృష్టించడానికి కోడ్ ఇలా ఉంటోంది:
+సంభాషణ స్థితిని కాపాడుకోవడానికి `agent.create_session()`ని ఉపయోగించి అదే సెషన్‌ను ప్రతి రన్‌కు పాస్ చేయండి. సెషన్ లేకుండా రన్ చేయడం తర్వాతి రన్‌కి సందర్భాన్ని పంచదు.
 
 ```python
-# ఒక కొత్త త్రెడ్ ను సృష్టించండి.
-thread = agent.get_new_thread() # ఆ త్రెడ్ తో ఏజెంట్ ను నడపండి.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-తర్వాత మీరు థ్రెడ్‌ని భవిష్యత్తులో ఉపయోగం కోసం సీరియలైజ్ చేయవచ్చు:
+మరింత ఉపయోగానికి సెషన్‌ను సిరియలైజ్ చేయవచ్చు:
 
 ```python
-# కొత్త థ్రెడ్‌ను సృష్టించండి.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# థ్రెడ్‌తో ఏజెంట్‌ను నడపండి.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# నిల్వ కోసం థ్రెడ్‌ను సీరియలైజ్ చేయండి.
-
-serialized_thread = await thread.serialize() 
-
-# నిల్వ నుండి లోడ్ చేసిన తర్వాత థ్రెడ్ స్థితిని డీసీరియలైజ్ చేయండి.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **ఏజెంట్ మిడిల్వేర్**
@@ -224,12 +235,11 @@ async def logging_chat_middleware(
 
 *ఇన్-మెమొరీ నిల్వ*
 
-ఇది అప్లికేషన్ రన్‌టైమ్ సమయంలో థ్రెడ్‌లలో నిల్వ చేయబడే మెమొరీ.
+అప్లికేషన్ రన్‌టైమ్ సమయంలో సెషన్లలో నిల్వ అయిన మెమరీ ఇది.
 
 ```python
-# ఒక కొత్త థ్రెడ్‌ను సృష్టించండి.
-thread = agent.get_new_thread() # ఆ ఎజెంట్‌ను ఆ థ్రెడ్తో నడిపించండి.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *స్థిర మేసేజెస్*

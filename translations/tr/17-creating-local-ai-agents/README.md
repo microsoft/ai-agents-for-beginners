@@ -44,7 +44,7 @@ Ayrıca ihtiyacınız olacak:
 
 - Bir geliştirici çalışma istasyonu. **8 GB RAM gerçekçi bir minimumdur**; 16 GB+ rahat bir kullanım sağlar. Bir GPU veya NPU faydalı ancak zorunlu değildir.
 - **Microsoft Foundry Local** kurulumu (kurulum bölümü aşağıda).
-- Python 3.12+ ve depo içindeki paketler [`requirements.txt`](../../../requirements.txt), ayrıca bu ders için `foundry-local-sdk`, `openai` ve `chromadb`.
+- Python 3.12+ ve depo içindeki paketler [`requirements.txt`](../../../requirements.txt), ayrıca bu ders için `foundry-local-sdk` (2.x), `openai` ve `chromadb`.
 
 ## Küçük Dil Modelleri: Yerel İşler İçin Doğru Araç
 
@@ -91,11 +91,11 @@ winget install Microsoft.FoundryLocal      # Windows
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
 # Bir Qwen modeli indirip çalıştırın, sonra yerel servisi başlatın
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Hizmet çalışmaya başladıktan sonra yerel, OpenAI uyumlu bir uç noktanız olur (genellikle `http://localhost:PORT/v1`). Not defteri `foundry-local-sdk` kullanarak bu uç noktayı otomatik bulur, böylece portu sabit kodlamanız gerekmez.
+Hizmet çalışmaya başladıktan sonra yerel, OpenAI uyumlu bir uç noktanız olur (genellikle `http://localhost:PORT/v1`). Notebook, modeli indirmek, yüklemek ve uç noktayı başlatmak için `foundry-local-sdk`yi kullanır, ardından SDK'dan URL'yi okur, böylece portu sabit kodlamanız gerekmez.
 
 ## Qwen Fonksiyon Çağırma: Neden Önemli
 
@@ -181,23 +181,31 @@ Herhangi bir noktada bulut çıkarımı kullanılmaz.
 Asistan, OpenAI uyumlu uç nokta aracılığıyla Foundry Local'a bağlanır, bu yüzden ajan kodu bulut derslerinkiyle neredeyse aynıdır — sadece istemci değişir:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Foundry Local modeli keşfeder/indirir ve bize yerel bir uç nokta sağlar.
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # api_key yerel bir yer tutucudur
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
 Araçlar, proje dizinine bağlı sıradan Python fonksiyonlarıdır:
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
 Sandbox kontrolüne dikkat edin — yerelde bile, rastgele yolları okuyan bir araç risklidir. Not defteri her aracı tek bir proje köküne sınırlar.

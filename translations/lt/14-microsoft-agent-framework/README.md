@@ -4,53 +4,55 @@
 
 ### Įvadas
 
-Šiame pamokoje aptarsime:
+Ši pamoka apims:
 
-- Microsoft Agent Framework supratimas: pagrindinės ypatybės ir vertė  
+- Supratimas apie Microsoft Agent Framework: pagrindinės funkcijos ir vertė  
 - Microsoft Agent Framework pagrindinių koncepcijų tyrinėjimas
-- Pažangūs MAF šablonai: darbo srautai, tarpiniai procesai ir atmintis
+- Pažangūs MAF modeliai: darbo eiga, tarpinė programinė įranga ir atmintis
 
 ## Mokymosi tikslai
 
-Baigus šią pamoką, jūs žinosite, kaip:
+Baigus šią pamoką, jūs mokėsite:
 
-- Kurti gamybai pasiruošusius AI agentus naudojant Microsoft Agent Framework
-- Taikyti pagrindines Microsoft Agent Framework funkcijas savo agentiniams naudojimo atvejams
-- Naudoti pažangius šablonus, įskaitant darbo srautus, tarpinį programinį sluoksnį ir stebėjimą
+- Kurti gamybai pasirengusius DI agentus naudojant Microsoft Agent Framework
+- Taikyti pagrindines Microsoft Agent Framework funkcijas savo agentams skirtuose naudojimo atvejuose
+- Naudoti pažangius modelius, įskaitant darbo eigas, tarpinę programinę įrangą ir stebėjimą
 
 ## Kodo pavyzdžiai 
 
-Microsoft Agent Framework (MAF) [kodo pavyzdžius](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) rasite šiame saugykloje faile `xx-python-agent-framework` ir `xx-dotnet-agent-framework`.
+Kodo pavyzdžiai [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) yra šioje saugykloje, failuose `xx-python-agent-framework` ir `xx-dotnet-agent-framework`.
 
-## Microsoft Agent Framework supratimas
+## Suprasti Microsoft Agent Framework
 
 ![Framework Intro](../../../translated_images/lt/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) yra Microsoft vieningas pagrindas dirbtinio intelekto agentams kurti. Jis siūlo lankstumą spręsti įvairius agentinius naudojimo atvejus, kurie pasitaiko tiek gamyboje, tiek tyrimų aplinkoje, įskaitant:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) yra „Microsoft“ vieningas karkasas AI agentams kurti. Jis suteikia lankstumą spręsti įvairius agentinius atvejus, pasitaikančius tiek gamyboje, tiek moksliniuose tyrimuose, įskaitant:
 
-- **Sekveninė agentų orkestracija** scenarijuose, kur reikia žingsnis po žingsnio vykdomų darbo procesų.
-- **Konkuruojanti orkestracija** scenarijuose, kur agentai turi atlikti užduotis tuo pačiu metu.
-- **Grupinių pokalbių orkestracija** scenarijuose, kur agentai gali bendradarbiauti vienos užduoties atlikimui.
-- **Perdavimų orkestracija** scenarijuose, kur agentai perduoda užduotį vienas kitam užduočių vykdymo eigoje.
-- **Magnetinė orkestracija** scenarijuose, kur vadybininkas-agentas kuria ir modifikuoja užduočių sąrašą bei koordinuoja subagentus užduočiai atlikti.
+- **Sekvencinė agentų orkestracija** scenarijuose, kur reikalingi žingsnis po žingsnio darbo srautai.
+- **Konkuruojanti orkestracija** scenarijuose, kai agentai turi atlikti užduotis tuo pačiu metu.
+- **Grupinės pokalbių orkestracija** scenarijuose, kai agentai gali bendradarbiauti prie vienos užduoties.
+- **Užduoties perdavimo orkestracija** scenarijuose, kai agentai perduoda užduotį kitiems, kai užduotys baigiamos.
+- **Magnetinė orkestracija** scenarijuose, kai valdymo agentas sukuria ir keičia užduočių sąrašą bei koordinuoja subagentų darbą užduočiai įvykdyti.
 
-Kad būtų galima teikti AI agentus gamyboje, MAF taip pat apima šias funkcijas:
+Norint pristatyti AI agentus gamyboje, MAF taip pat turi funkcijas:
 
-- **Stebėjimą (Observability)** naudojant OpenTelemetry, kur fiksuojamas kiekvienas AI agente veiksmas, įskaitant įrankių kvietimą, orkestracijos žingsnius, mąstymo srautus ir veiklos stebėjimą per Microsoft Foundry informacines lentas.
-- **Saugumą** hostinant agentus tiesiogiai Microsoft Foundry, kuri apima saugumo kontrolę kaip vaidmenų pagrindu prieigos valdymą, privačių duomenų tvarkymą ir įmontuotą turinio saugą.
-- **Patvarumą** — agentų gijos ir darbo srautai gali būti pristabdyti, atnaujinti ir atstatyti po klaidų, kas leidžia vykdyti ilgesnius procesus.
-- **Valdymą (kontrolę)**, kai palaikomi žmogaus įsikišimo darbo srautai, kuriems užduotys žymimos kaip reikalaujančios žmogaus patvirtinimo.
+- **Stebėjimui** naudojant OpenTelemetry, kur fiksuojama kiekviena AI agente veikla, įskaitant įrankių kvietimus, orkestracijos žingsnius, mąstymo srautus ir našumo stebėjimą per Microsoft Foundry valdymo skydus.
+- **Saugumui** talpinant agentus natūraliai Microsoft Foundry, kuriame yra saugumo valdymas, pavyzdžiui, vaidmenimis pagrįstas prieigos valdymas, privati duomenų tvarka ir integruotas turinio saugumas.
+- **Patvarumui**, kai agento gijos ir darbo srautai gali pristabdyti, tęsti ir atsigauti po klaidų, kas leidžia ilgai trunkančius procesus.
+- **Kontrolei**, kai palaikomi žmogaus įsitraukimo darbo srautai, kur užduotys pažymimos kaip reikalaujančios žmogaus patvirtinimo.
 
-Microsoft Agent Framework taip pat yra orientuotas į interoperabilumą:
+Microsoft Agent Framework taip pat siekia būti suderinamas per:
 
-- **Būti debesų nepriklausomu (Cloud-agnostic)** - agentai gali veikti konteineriuose, vietiniame IT tinkle ir skirtinguose debesyse.
-- **Būti tiekėjo nepriklausomu (Provider-agnostic)** - agentai gali būti kuriami naudojant jūsų pageidaujamą SDK, pvz., Azure OpenAI ir OpenAI.
-- **Integruoti atvirus standartus** - agentai gali naudoti protokolus, tokius kaip Agent-to-Agent (A2A) ir Model Context Protocol (MCP), kad rastų ir naudotų kitus agentus ir įrankius.
-- **Įskiepius ir jungtis** - galima jungtis prie duomenų ir atminties paslaugų, tokių kaip Microsoft Fabric, SharePoint, Pinecone ir Qdrant.
+- **Debesų neutralumą** – agentai gali veikti konteineriuose, vietoje ir keliuose skirtinguose debesyse.
+- **Tiekėjų neutralumą** – agentai gali būti kuriami naudojant jūsų pageidaujamą SDK, įskaitant Azure OpenAI ir OpenAI.
+- **Atvirų standartų integraciją** – agentai gali naudoti protokolus, tokius kaip Agent-to-Agent (A2A) ir Model Context Protocol (MCP), siekiant rasti ir naudoti kitus agentus ir įrankius.
+- **Priedus ir jungtį** – galima jungtis prie duomenų ir atminties paslaugų, tokių kaip Microsoft Fabric, SharePoint, Pinecone ir Qdrant.
 
-Pažiūrėkime, kaip šios funkcijos taikomos kai kurioms pagrindinėms Microsoft Agent Framework koncepcijoms.
+Pažiūrėkime, kaip šios funkcijos pritaikomos kai kuriems pagrindiniams Microsoft Agent Framework konceptams.
 
-## Microsoft Agent Framework pagrindinės koncepcijos
+Vykdykite savo Microsoft Agent Framework kodą vietoje, dislokuokite jį Microsoft Foundry kaip talpinamą agentą arba prisijunkite prie Foundry įspėjamojo agento. Naudojant įspėjamąjį agentą, Foundry valdo to agento orkestraciją; dislokuojant talpinamą agentą, orkestracija yra jūsų kode, o Foundry rūpinasi talpinimu. Peržiūrėkite [Microsoft agentų tipų apžvalgą 2 pamokoje](../02-explore-agentic-frameworks/README.md#microsoft-agentų-tipai-apžvalgoje), kad atskirtumėte savo karkaso pasirinkimą nuo vykdymo ir talpinimo pasirinkimų.
+
+## Pagrindinės Microsoft Agent Framework sąvokos
 
 ### Agentai
 
@@ -58,44 +60,64 @@ Pažiūrėkime, kaip šios funkcijos taikomos kai kurioms pagrindinėms Microsof
 
 **Agentų kūrimas**
 
-Agentų kūrimas vyksta apibrėžiant išvados paslaugą (LLM tiekėją), instrukcijų rinkinį AI agentui ir priskirtą `name`:
-
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-Aukščiau naudojamas `Azure OpenAI`, bet agentai gali būti kuriami naudojant įvairias paslaugas, įskaitant `Microsoft Foundry Agent Service`:
+Agentų kūrimas atliekamas apibrėžiant spėjimo paslaugą (LLM tiekėją), 
+instrukcijų rinkinį, kuriuo vadovaujasi DI agentas, ir priskirtą `name`.
+Įdiekite kurso priklausomybes ir sukonfigūruokite savo Microsoft Foundry projektą
+naudodamiesi [kurso diegimo vadovu](../00-course-setup/README.md) prieš paleisdami
+šiuos pavyzdžius.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` API
+Vienam Azure OpenAI galiniam taškui, žr. [2 pamokos Azure OpenAI pavyzdį](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+Jei taip pat naudojate OpenAI, nustatykite `OPENAI_API_KEY` savo aplinkoje. `OpenAIChatClient`
+naudoja Atsakymų API, o `OpenAIChatCompletionClient` naudoja Pokalbių baigtinių taškų API.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+Nurodykite OpenAI suderinamo Pokalbių baigtinio taško pagrindinį URL ir modelį.
+Šis [MiniMax](https://platform.minimaxi.com/) pavyzdys taip pat reikalauja `MINIMAX_API_KEY`.
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-arba [MiniMax](https://platform.minimaxi.com/), kuris suteikia OpenAI suderinamą API su dideliais kontekstų langais (iki 204K žetonų):
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-arba nuotolinius agentus naudojant A2A protokolą:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+Nuotoliniams agentams, naudojantiems A2A protokolą, žr. [11 pamokos A2A pavyzdį](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **Agentų paleidimas**
 
-Agentai paleidžiami naudojant `.run` arba `.run_stream` metodus, priklausomai nuo to, ar atsakymai būtų siunčiami vienu kartu ar srautu.
+Naudokite `agent.run()` visiškam atsakymui gauti. Kad gautumėte atnaujinimus, kai jie atkeliauja,
+kartokite `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,81 +125,79 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
-Kiekvienam agentui gali būti pritaikytos tokios parinktys kaip `max_tokens` (maksimalus žetonų skaičius), `tools` (įrankiai, kuriuos agentas gali naudoti), ir net pats `model` (modelis), naudojamas agentui.
+Kiekvienam agento paleidimui taip pat galima nustatyti parinktis, kad pritaikytumėte parametrus, tokius kaip `max_tokens`, kuriuos agentas naudoja, `tools`, kuriuos agentas gali iškviesti, ir net pačią `model`, kurią agentas naudoja.
 
-Tai naudinga, kai užduočiai atlikti reikalingi specifiniai modeliai ar įrankiai.
+Tai naudinga atvejais, kai užduočiai atlikti reikia specifinių modelių arba įrankių.
 
 **Įrankiai**
 
-Įrankiai gali būti apibrėžiami tiek agentą kuriant:
+Įrankiai gali būti apibrėžti tiek kuriant agentą:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# Kuriant ChatAgent tiesiogiai
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 tiek paleidžiant agentą:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # Įrankis suteiktas tik šiam paleidimui )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**Agentų gijos (Threads)**
+**Agentų sesijos**
 
-Agentų gijos naudojamos daugeliui pokalbio posūkių valdyti. Gijos gali būti sukuriamos:
-
-- Naudojant `get_new_thread()` funkciją, kuri leidžia giją išsaugoti ir naudoti vėliau
-- Automatiškai kuriant giją paleidžiant agentą, kuri išlieka tik dabartinio paleidimo metu.
-
-Gijos kūrimo pavyzdys:
+Naudokite `agent.create_session()` ir perduokite tą pačią sesiją kiekvienam paleidimui, kad išlaikytumėte
+pokalbio būseną tarp etapų. Paleidimas be sesijos nesidalina kontekstu
+su vėlesniu paleidimu.
 
 ```python
-# Sukurti naują giją.
-thread = agent.get_new_thread() # Vykdyti agentą su gija.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-Vėliau gija gali būti seralizuojama vėlesniam saugojimui:
+Tuomet galite serializuoti sesiją, kad ją išsaugotumėte vėlesniam naudojimui:
 
 ```python
-# Sukurti naują giją.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# Vykdyti agentą su gija.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# Serijalizuoti giją saugojimui.
-
-serialized_thread = await thread.serialize() 
-
-# Deserijalizuoti gijos būseną po įkėlimo iš saugyklos.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**Agentų tarpinis programinis sluoksnis (Middleware)**
+**Agentų tarpinė programinė įranga**
 
-Agentai sąveikauja su įrankiais ir LLM užduočių atlikimui. Tam tikrais atvejais norime vykdyti arba sekti veiksmus tarp šių sąveikų. Agentų tarpinis sluoksnis leidžia tai daryti per:
+Agentai bendradarbiauja su įrankiais ir LLM, kad atliktų vartotojo užduotis. Kai kuriais atvejais norime vykdyti arba fiksuoti veiksmus tarp jų sąveikų. Agentų tarpinė programinė įranga leidžia tai padaryti per:
 
-*Funkcinis tarpinis programinis sluoksnis*
+*Funkcinė tarpinė programinė įranga*
 
-Šis sluoksnis leidžia vykdyti veiksmą tarp agentų ir funkcijos/įrankio, kurį agentas kviečia. Pavyzdys – funkcijos kvietimo registravimas (logginimas).
+Ši tarpinė programinė įranga leidžia vykdyti veiksmą tarp agento ir funkcijos/įrankio, kurį jis kvies. Šios eilutės pavyzdys – kai norima fiksuoti kvietimo funkcijai informaciją.
 
-Žemiau `next` nurodo, ar turi būti kviečiamas kitas tarpinio sluoksnio komponentas ar pati funkcija.
+Žemiau esančiame kode `next` nurodo, ar šaukti kitą tarpinę programinę įrangą, ar pačią funkciją.
 
 ```python
 async def logging_function_middleware(
@@ -185,21 +205,21 @@ async def logging_function_middleware(
     next: Callable[[FunctionInvocationContext], Awaitable[None]],
 ) -> None:
     """Function middleware that logs function execution."""
-    # Išankstinis apdorojimas: Žurnalas prieš funkcijos vykdymą
+    # Pre-processing: Log before function execution
     print(f"[Function] Calling {context.function.name}")
 
-    # Tęsti prie kito tarpinio programos sluoksnio arba funkcijos vykdymo
+    # Continue to next middleware or function execution
     await next(context)
 
-    # Vėlyvas apdorojimas: Žurnalas po funkcijos vykdymo
+    # Post-processing: Log after function execution
     print(f"[Function] {context.function.name} completed")
 ```
 
-*Pokalbių tarpinis programinis sluoksnis*
+*Pokalbių tarpinė programinė įranga*
 
-Šis sluoksnis leidžia vykdyti arba registruoti veiksmus tarp agentų ir LLM užklausų.
+Ši tarpinė programinė įranga leidžia vykdyti arba fiksuoti veiksmą tarp agento ir užklausų į LLM.
 
-Tai apima svarbią informaciją, pvz., `messages`, siunčiamas AI paslaugai.
+Čia yra svarbi informacija, pavyzdžiui, `messages`, siunčiama DI paslaugai.
 
 ```python
 async def logging_chat_middleware(
@@ -207,39 +227,38 @@ async def logging_chat_middleware(
     next: Callable[[ChatContext], Awaitable[None]],
 ) -> None:
     """Chat middleware that logs AI interactions."""
-    # Išankstinis apdorojimas: Įrašymas į žurnalą prieš AI kvietimą
+    # Pre-processing: Log before AI call
     print(f"[Chat] Sending {len(context.messages)} messages to AI")
 
-    # Tęsti kitam tarpininkui arba AI paslaugai
+    # Continue to next middleware or AI service
     await next(context)
 
-    # Užbaigiamasis apdorojimas: Įrašymas į žurnalą po AI atsakymo
+    # Post-processing: Log after AI response
     print("[Chat] AI response received")
 
 ```
 
 **Agentų atmintis**
 
-Kaip parodyta `Agentic Memory` pamokoje, atmintis yra svarbus, kad agentas galėtų veikti skirtinguose kontekstuose. MAF siūlo keletą atminties tipų:
+Kaip aptarta `Agentic Memory` pamokoje, atmintis yra svarbus elementas, leidžiantis agentui veikti su skirtingais kontekstais. MAF siūlo keletą atminties tipų:
 
-*Laikinoji atmintis (In-Memory Storage)*
+*Laikina atmintis*
 
-Tai atmintis, saugoma gijose programos vykdymo metu.
+Tai atmintis, saugoma sesijose programos veikimo metu.
 
 ```python
-# Sukurkite naują giją.
-thread = agent.get_new_thread() # Vykdykite agentą su gija.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
-*Nuolatinės žinutės (Persistent Messages)*
+*Nuolatiniai pranešimai*
 
-Ši atmintis naudojama pokalbių istorijai skirtingose sesijose išlaikyti. Ji apibrėžiama per `chat_message_store_factory`:
+Ši atmintis naudojama saugant pokalbio istoriją per skirtingas sesijas. Ji apibrėžiama naudojant `chat_message_store_factory`:
 
 ```python
 from agent_framework import ChatMessageStore
 
-# Sukurkite pasirinktinių žinučių saugyklą
+# Create a custom message store
 def create_message_store():
     return ChatMessageStore()
 
@@ -251,14 +270,14 @@ agent = ChatAgent(
 
 ```
 
-*Dinaminė atmintis (Dynamic Memory)*
+*Dinaminė atmintis*
 
-Ši atmintis pridedama į kontekstą prieš paleidžiant agentus. Ji gali būti saugoma išorinėse paslaugose, pvz., mem0:
+Ši atmintis pridedama prie konteksto prieš paleidžiant agentus. Šias atmintis galima laikyti išorinėse paslaugose, pavyzdžiui, mem0:
 
 ```python
 from agent_framework.mem0 import Mem0Provider
 
-# Naudojant Mem0 pažangioms atminties galimybėms
+# Using Mem0 for advanced memory capabilities
 memory_provider = Mem0Provider(
     api_key="your-mem0-api-key",
     user_id="user_123",
@@ -273,9 +292,9 @@ agent = ChatAgent(
 
 ```
 
-**Agentų stebėjimas (Observability)**
+**Agentų stebėsena**
 
-Stebėjimas yra svarbus norint kurti patikimas ir lengvai prižiūrimas agentines sistemas. MAF integruojasi su OpenTelemetry, kad teiktų sekimą ir matuoklius geresniam stebėjimui.
+Stebėsena svarbi kuriant patikimas ir prižiūrimas agentų sistemas. MAF integruojasi su OpenTelemetry, kad teiktų sekimą ir skaitiklius geresnei stebėsenai.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -283,29 +302,29 @@ from agent_framework.observability import get_tracer, get_meter
 tracer = get_tracer()
 meter = get_meter()
 with tracer.start_as_current_span("my_custom_span"):
-    # padaryti kažką
+    # do something
     pass
 counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
 ```
 
-### Darbo srautai (Workflows)
+### Darbo eiga
 
-MAF siūlo darbo srautus – iš anksto apibrėžtus žingsnius užduočiai atlikti, kur AI agentai yra sudedamosios dalys tų žingsnių viduje.
+MAF siūlo darbo eigas, kurios yra iš anksto apibrėžti veiksmų žingsniai užduočiai atlikti, ir įtraukiami DI agentai kaip šių veiksmų komponentai.
 
-Darbo srautai susideda iš įvairių komponentų, kurie leidžia geriau valdyti eigos kontrolę. Darbo srautai taip pat leidžia **daugiagentės orkestracijos** ir **patikros taškų (checkpointing)** funkcijas būsenoms išsaugoti.
+Darbo eiga susideda iš skirtingų komponentų, leidžiančių geresnę kontrolę. Darbo eigos taip pat palaiko **daugiagentų orkestravimą** ir **taškų apsaugą**, kad būtų galima išsaugoti darbo eigos būsenas.
 
-Pagrindiniai darbo srauto komponentai yra:
+Pagrindiniai darbo eigos komponentai yra:
 
-**Vykdytojai (Executors)**
+**Vykdytojai**
 
-Executoriai gauna įėjimo žinutes, atlieka priskirtas užduotis ir generuoja išvesties žinutes, taip stumdami darbo srautą link galutinės užduoties atlikimo. Executoriumi gali būti AI agentas arba pasirinktinė logika.
+Vykdytojai gauna įėjimo pranešimus, atlieka jiems skirtas užduotis ir pateikia išėjimo pranešimą. Tai judina darbo eigą pirmyn, link didesnės užduoties pabaigos. Vykdytojas gali būti DI agentas arba pasirinktinė logika.
 
-**Sujungimai (Edges)**
+**Kraštai**
 
-Sujungimai nurodo žinučių srautą darbo sraute. Tai gali būti:
+Kraštai naudojami apibrėžti pranešimų srautą darbo eigoje. Jie gali būti:
 
-*Tiesioginiai sujungimai (Direct Edges)* – paprasti vienas prie vieno jungimai tarp vykdytojų:
+*Tiesioginiai kraštai* – paprasti vienas prie vieno ryšiai tarp vykdytojų:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -316,67 +335,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Sąlyginiai sujungimai (Conditional Edges)* – aktyvuojami, kai įvykdoma tam tikra sąlyga. Pvz., kai viešbučių kambariai nepasiekiami, vykdytojas gali pasiūlyti kitus variantus.
+*Sąlyginiai kraštai* – aktyvuojami, kai įvykdoma tam tikra sąlyga. Pavyzdžiui, kai viešbučių kambariai yra neprieinami, vykdytojas gali pasiūlyti kitus variantus.
 
-*Perjungimo sujungimai (Switch-case Edges)* – maršrutizuoja žinutes skirtingiems vykdytojams pagal apibrėžtas sąlygas. Pvz., jei keliautojas turi prioritetinę prieigą, jo užduotys bus tvarkomos kitu darbo srautu.
+*Perjungimo atvejo kraštai* – nukreipia pranešimus skirtingiems vykdytojams pagal apibrėžtas sąlygas. Pavyzdžiui, jei keliautojas turi prioritetinę prieigą, jo užduotys bus valdomos per kitą darbo eigą.
 
-*Daugialypiai sujungimai išsklaidymui (Fan-out Edges)* – siunčia vieną žinutę keliems gavėjams.
+*Išsklaidymo kraštai* – siunčia vieną pranešimą keliems tikslams.
 
-*Daugialypiai sujungimai surinkimui (Fan-in Edges)* – surenka kelias žinutes iš skirtingų vykdytojų ir siunčia vienam gavėjui.
+*Sujungimo kraštai* – renka kelis pranešimus iš skirtingų vykdytojų ir siunčia į vieną tikslą.
 
-**Įvykiai (Events)**
+**Įvykiai**
 
-Geresniam darbo srautų stebėjimui MAF siūlo įmontuotus vykdymo įvykius, įskaitant:
+Siekiant geresnės darbo eigų stebėsenos, MAF siūlo įtaisytus vykdymo įvykius, įskaitant:
 
-- `WorkflowStartedEvent`  - darbo srauto vykdymas prasideda
-- `WorkflowOutputEvent` - darbo srautas generuoja išvestį
-- `WorkflowErrorEvent` - darbo srautas susiduria su klaida
-- `ExecutorInvokeEvent`  - vykdytojas pradeda apdorojimą
-- `ExecutorCompleteEvent`  - vykdytojas baigia apdorojimą
-- `RequestInfoEvent` - iškeliama užklausa
+- `WorkflowStartedEvent`  - Prasideda darbo eigos vykdymas
+- `WorkflowOutputEvent` - Darbo eiga pateikia rezultatą
+- `WorkflowErrorEvent` - Darbo eiga susiduria su klaida
+- `ExecutorInvokeEvent`  - Vykdytojas pradeda apdorojimą
+- `ExecutorCompleteEvent`  -  Vykdytojas baigia apdorojimą
+- `RequestInfoEvent` - Išduodamas užklausimas
 
-## Pažangūs MAF šablonai
+## Pažangūs MAF modeliai
 
-Ankstesnėse sekcijose aptarėme pagrindines Microsoft Agent Framework koncepcijas. Kai kuriate sudėtingesnius agentus, verta atkreipti dėmesį į šiuos pažangius šablonus:
+Aukščiau pateiktos skiltys apima pagrindines Microsoft Agent Framework sąvokas. Kuriant sudėtingesnius agentus, verta apsvarstyti šiuos pažangius modelius:
 
-- **Tarpinio programinio sluoksnio komponavimas (Middleware Composition)**: sujunkite kelis tarpinio sluoksnio valdiklius (registravimą, autentifikavimą, užklausų limitavimą) naudojant funkcinius ir pokalbių tarpinio programinio sluoksnio metodus, siekiant tiksliai kontroliuoti agento elgesį.
-- **Darbo srautų patikrų taškai (Workflow Checkpointing)**: naudokite darbo srauto įvykius ir seralizaciją, kad išsaugotumėte ir atnaujintumėte ilgai trunkančius agentų procesus.
-- **Dinaminis įrankių pasirinkimas (Dynamic Tool Selection)**: derinkite RAG su įrankių aprašymais ir MAF įrankių registraciją, kad pateiktumėte tik aktualius įrankius pagal užklausą.
-- **Daugiagentinis perdavimas (Multi-Agent Handoff)**: naudokite darbo srauto sujungimus ir sąlyginius maršrutus orkestruoti užduočių perdavimus tarp specializuotų agentų.
+- **Tarpinės programinės įrangos komponavimas**: susiekite kelis tarpinės programinės įrangos tvarkyklius (registravimas, autentifikacija, greičio ribojimas), naudodami funkcijų ir pokalbių tarpinę programinę įrangą, kad tiksliai kontroliuotumėte agento elgesį.
+- **Darbo eigos taškų apsauga**: naudokite darbo eigos įvykius ir serializaciją, kad išsaugotumėte ir pratęstumėte ilgai trunkančius agentų procesus.
+- **Dinaminis įrankių pasirinkimas**: derinkite RAG pagal įrankių aprašymus su MAF įrankių registracija, kad pateiktumėte tik aktualius įrankius užklausai.
+- **Daugiagentų perdavimas**: naudokite darbo eigos kraštus ir sąlyginius maršrutus orkestruoti specializuotų agentų perdavimą.
 
-## LangChain / LangGraph agentų talpinimas Microsoft Foundry platformoje
+## LangChain / LangGraph agentų talpinimas Microsoft Foundry aplinkoje
 
-Microsoft Agent Framework yra **naudojamas su kitais pagrindais** — nesate apriboti agentais, parašytais tik MAF. Jei jau turite agentą, sukurtą su **LangChain** arba **LangGraph**, galite jį paleisti kaip **Microsoft Foundry talpinamą agentą**, kad Foundry valdytų vykdymą, sesijas, mastelį, tapatybę ir protokolų galinius taškus, o jūsų agento logika liktų LangGraph.
+Microsoft Agent Framework yra **framework-tarpoperatyvus** – nesate apriboti agentais, parašytais tik MAF. Jei jau turite agentą, sukurtą su **LangChain** ar **LangGraph**, galite jį paleisti kaip **Microsoft Foundry talpinamą agentą** – Foundry valdys vykdymą, sesijas, skalę, tapatybę ir protokolo galinius taškus jūsų vardu, kol jūsų agento loginė dalis liks LangGraph.
 
-Tai atliekama naudojant `langchain_azure_ai.agents.hosting` paketą, kuris pateikia kompiliuotą LangGraph diagramą per tuos pačius protokolus, kuriuos naudoja Foundry talpinami agentai.
+Tai atliekama su `langchain_azure_ai.agents.hosting` paketu, kuris pateikia kompiliuotą LangGraph grafiką per tas pačias protokolų sąsajas, kurias naudoja Foundry talpinami agentai.
 
-**1. Įdiekite hosting papildinį:**
+**1. Įdiekite talpinimo papildinį:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-Hosting papildinys įdiegia Foundry protokolo bibliotekas: `azure-ai-agentserver-responses` (OpenAI suderinamas `/responses` galinis taškas) ir `azure-ai-agentserver-invocations` (bendras `/invocations` galinis taškas).
+`hosting` papildinys įdiegia Foundry protokolo bibliotekas: `azure-ai-agentserver-responses` (OpenAI suderinamą `/responses` baigtinį tašką) ir `azure-ai-agentserver-invocations` (bendrą `/invocations` baigtinį tašką).
 
 **2. Pasirinkite talpinimo protokolą:**
 
-| Protokolas | Host klasė | Galinis taškas | Naudojimo atvejis |
+| Protokolas | Talpinimo klasė | Baigtinis taškas | Naudojimo atvejis |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Norite OpenAI suderinamo pokalbio su srautu, atsakymų istorija ir pokalbių gijų — rekomenduojamas pokalbių agentams. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Reikia pasirinktinės JSON struktūros, webhook tipo galinio taško ar ne pokalbių apdorojimo. |
+| **Atsakymai** | `ResponsesHostServer` | `/responses` | Norite OpenAI suderinamo pokalbio, srautinio duomenų perdavimo, atsakymų istorijos ir pokalbio sriegių – rekomenduojamas numatytasis variantas pokalbių agentams. |
+| **Kviesimai** | `InvocationsHostServer` | `/invocations` | Reikia nestandartinio JSON formato, webhook stiliaus galinio taško arba ne pokalbių apdorojimo. |
 
-Kadangi **Responses API yra pagrindinis Foundry platformos agentų kūrimo API**, daugumai agentų pradėkite nuo `ResponsesHostServer`.
+Kadangi **Atsakymų API yra pagrindinė agentų kūrimo sąsaja Foundry**, daugumai agentų pradėkite nuo `ResponsesHostServer`.
 
-**3. Konfigūruokite aplinkos kintamuosius** (`az login` pirmiausia, kad `DefaultAzureCredential` galėtų autentifikuoti):
+**3. Konfigūruokite aplinkos kintamuosius** (pirmiausia `az login`, kad `DefaultAzureCredential` galėtų autentifikuotis):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Kai agentas vėliau bus paleistas kaip talpinamas Foundry agentas, platforma automatiškai įterpia `FOUNDRY_PROJECT_ENDPOINT`.
+Kai agentas vėliau bus paleistas kaip talpinamas Foundry agentas, platforma automatiškai įterps `FOUNDRY_PROJECT_ENDPOINT`.
 
-**4. Atverkite LangGraph agentą per Responses protokolą:**
+**4. Pateikite LangGraph agentą per Atsakymų protokolą:**
 
 ```python
 import os
@@ -398,7 +417,7 @@ def build_chat_model() -> ChatOpenAI:
     openai_client = project.get_openai_client()
     token_provider = get_bearer_token_provider(credential, _AZURE_AI_SCOPE)
 
-    # Čia ChatOpenAI taikosi į Foundry projekto OpenAI suderinamą (Responses) galinį tašką.
+    # ChatOpenAI here targets the Foundry project's OpenAI-compatible (Responses) endpoint.
     return ChatOpenAI(
         model=deployment,
         base_url=str(openai_client.base_url),
@@ -416,30 +435,30 @@ if __name__ == "__main__":
     main()
 ```
 
-Paleiskite lokaliai su `python main.py`, tada išsiųskite Responses užklausą adresu `http://localhost:8088/responses`.
+Paleiskite lokaliai su `python main.py`, tada siųskite Atsakymų užklausą adresu `http://localhost:8088/responses`.
 
-**Pagrindiniai elgesio bruožai:**
+**Pagrindinis elgesys:**
 
-- **Pokalbiai**: klientai tęsia pokalbį perduodami `previous_response_id` arba `conversation` ID. Jei jūsų diagrama sukurta su LangGraph patikros tašku, Foundry susieja pokalbio būseną su patikros tašku (gamyboje naudokite patvarų patikros tašką; `MemorySaver` tinka vietiniam testavimui).
-- **Žmogus procese (Human-in-the-loop)**: jei jūsų diagrama naudoja LangGraph `interrupt()`, `ResponsesHostServer` pateikia laukiančią pertrauką kaip Responses `function_call` / `mcp_approval_request` elementą, o klientai tęsia su atitinkamu `function_call_output` / `mcp_approval_response`.
-- **Diegimas Foundry platformoje**: naudokite Azure Developer CLI — `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (vietinis, reikalauja Docker), tada `azd provision` ir `azd deploy`. Talpinamo agento diegimui reikalinga **Foundry projekto vadovo** rolė.
+- **Pokalbiai**: klientai tęsia pokalbį perduodami `previous_response_id` arba `conversation` ID. Jei jūsų grafikas yra kompiliuotas su LangGraph tikrinimo sistema, Foundry susieja pokalbio būseną su tašku (naudokite patikimą tikrinimo sistemą gamyboje; `MemorySaver` tinka vietiniam testavimui).
+- **Žmogus procese**: jei jūsų grafike naudojamas LangGraph `interrupt()`, `ResponsesHostServer` pateikia laukiančio pertraukimo įrašą kaip Atsakymų `function_call` / `mcp_approval_request` elementą, o klientai tęsia su atitinkančiu `function_call_output` / `mcp_approval_response`.
+- **Diegimas Foundry**: Naudokite Azure Developer CLI – `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (vietinis, reikalauja Docker), tada `azd provision` ir `azd deploy`. Talpinamo agento diegimui reikia rolės **Foundry Project Manager**.
 
-Šio pavyzdžio paleidžiamą versiją rasite faile [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Pilnas vadovas (Invocations protokolas, pasirinktinės užklausos schemos ir trikčių šalinimas) yra [Host LangGraph agents as Foundry hosted agents](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+Šio pavyzdžio vykdoma versija yra [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Pilnai peržiūrai (Kviesimų protokolas, nestandartinės užklausų schemos ir trikčių šalinimas) žr. [Talpinkite LangGraph agentus kaip Foundry talpinamus agentus](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## Kodo pavyzdžiai 
 
-Microsoft Agent Framework kodo pavyzdžių rasite šioje saugykloje faile `xx-python-agent-framework` ir `xx-dotnet-agent-framework`.
+„Microsoft Agent Framework“ kodo pavyzdžius rasite šiame saugykloje failuose `xx-python-agent-framework` ir `xx-dotnet-agent-framework`.
 
-## Daugiau klausimų apie Microsoft Agent Framework?
+## Turite daugiau klausimų apie „Microsoft Agent Framework“?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), susitikite su kitais besimokančiais, dalyvaukite konsultacijų valandose ir gaukite atsakymus į savo AI agentų klausimus.
+Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kad susitikti su kitais besimokančiais, dalyvauti konsultacijose ir gauti atsakymus į savo AI agentų klausimus.
 ## Ankstesnė pamoka
 
 [Atmintis AI agentams](../13-agent-memory/README.md)
 
-## Kita pamoka
+## Kitoji pamoka
 
-[Kompiuterio naudojimo agentų kūrimas (CUA)](../15-browser-use/README.md)
+[Kuriant kompiuterio naudojimo agentus (CUA)](../15-browser-use/README.md)
 
 ---
 

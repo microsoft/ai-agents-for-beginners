@@ -2,6 +2,24 @@
 
 Semua perubahan penting untuk kursus **Ejen AI untuk Pemula** didokumenkan dalam fail ini.
 
+## [Dikeluarkan] — 2026-12-02
+
+### Ditambah
+
+- **Gambaran keseluruhan jenis agen Microsoft** dalam [Pelajaran 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): jadual perbandingan untuk agen enjin deklaratif/pelanggan Microsoft 365 Copilot dan agen arahan pantas, berasaskan suara, dan dihoskan Microsoft Foundry; panduan masa jalan Microsoft Copilot harness (pratonton); panduan pemilihan dan tiga soalan semakan pengetahuan.
+- **Pautan silang** dari [Pelajaran 01](./01-intro-to-ai-agents/README.md), [Pelajaran 14](./14-microsoft-agent-framework/README.md), dan [Pelajaran 16](./16-deploying-scalable-agents/README.md), plus pautan ke kejuruteraan konteks dan memori dalam Pelajaran 12 dan 13.
+
+### Diubah
+
+- **Panduan perkhidmatan Pelajaran 02** kini menggunakan Microsoft Foundry Agent Service (dahulu Azure AI Agent Service), membuang kenyataan pratonton awam menyeluruh, membezakan tumpukan V2 kursus daripada contoh SDK thread/run warisan, dan memautkan dokumentasi terkini.
+- **Panduan pengehosan Pelajaran 16** kini membezakan pemilikan orkestrasi dalam agen dihoskan daripada orkestrasi yang diurus Foundry dalam agen arahan pantas. Pratonton Microsoft Copilot harness tidak disarankan untuk beban kerja produksi.
+- **Pembetulan sumber semasa** termasuk Work IQ Dev Tools sebagai laluan pro-kod yang disyorkan untuk senario agen deklaratif Microsoft 365 yang disokong dan pilihan Copilot Studio untuk mencipta agen berkuasa harness daripada agen harness standard.
+
+### Nota dan had diketahui
+
+- Aliran kerja deklaratif Foundry (pratonton) bersara pada **1 Disember 2026**; gambaran keseluruhan merujuk kepada orkestrasi berasaskan kod Microsoft Agent Framework dan panduan migrasi.
+- Sumber diperiksa pada **2 Disember 2026**. Contoh kod, buku nota, kebergantungan, dan CI tidak berubah. Terjemahan dan imej terjemahan diserahkan kepada Co-op Translator selepas penggabungan.
+
 ## [Dilepaskan] — 2026-07-14
 
 Siaran ini memindahkan kursus dari dua model yang baru sahaja tidak digunakan, memindahkan buku nota Pelajaran yang tinggal ke API Bingkai Ejen Microsoft yang stabil, dan mengesahkan buku nota Python terhadap penyebaran Microsoft Foundry yang hidup.

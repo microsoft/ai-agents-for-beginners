@@ -156,33 +156,51 @@ receipt = {
 
 പരിശോധന പ്രത പിൾക്കൽ പ്രവർത്തനമാണ്:
 
+രസീത് പരിശോധിക്കുന്നതിനുമുമ്പ്, രസീതിൽനിന്ന് സ്വതന്ത്രമായ വിശ്വസ്ത ഉറവിടത്തിൽനിന്ന് ഇഷ്യൂവറുടെ പബ്ലിക് കീ നേടുക. ഉദാഹരണത്തിന്, ഇഷ്യൂവറുടെ വിശ്വസ്ത ഡയറക്ടറിയോ വെരിഫയറിന്റെ കോൺഫിഗറേഷനിൽ മുൻകൂട്ടി നിശ്ചയിച്ച കീയോ ഉപയോഗിക്കുക. ഒപ്പ് പരിശോധിക്കാൻ ആ കീ ഉപയോഗിക്കുക. നിലവിലെ നിർദേശങ്ങൾക്ക് [ഇംഗ്ലീഷ് പരിശോധന ഗൈഡ്](../../../18-securing-ai-agents/README.md) കാണുക.
+
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # ഒപ്പു ഒരു ഘടനാത്മക ഇനമാണ്: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # യഥാർത്ഥത്തിൽ ഒപ്പിട്ട പേയ്ലോഡ് പുനരേധരിപ്പിക്കുക (ഒപ്പു ഒഴികെയുള്ള എല്ലാം).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
@@ -215,7 +233,7 @@ flowchart LR
 - റസീപ്പ് 3ന്‍റെ `previous_receipt_hash` ഫീൽഡ് മാറ്റുക (റസീപ്പ് 3 ഒപ്പിന് അപാകത വരും), അല്ലെങ്കിൽ
 - തിരുത്തപ്പെട്ട റസീപ്പ് 3 ന് പുതിയ ഒപ്പ് നിർമ്മിക്കുക (ഏജന്റിന്റെ പ്രൈവറ്റ് കീ ആവശ്യം).
 
-പ്രൈവറ്റ് കീ ഹാർഡ്‌വയർ കീ വാൾട്ടിൽ സൂക്ഷിക്കുന്നുവെങ്കിൽ, നിങ്ങൾ ഓരോ റസീപ്പിനും പബ്ലിക് കീ പ്രസിദ്ധീകരിച്ചാൽ, ഈ ആക്രമണങ്ങളിൽ ഒന്നും കണ്ടെത്തപ്പെടാതെ നടത്താനാവില്ല.
+രസീതിൽനിന്ന് വേറിട്ട, ആധികാരികത ഉറപ്പാക്കിയ ഒരു ചാനലിലൂടെ ഇഷ്യൂവറുടെ പരിശോധനാ കീ പ്രസിദ്ധീകരിക്കുക. രസീത് പരിശോധിക്കുന്നതിനുമുമ്പ്, പരിശോധന നടത്തുന്നവർ ആ വിശ്വസ്ത ചാനലിൽനിന്ന് ഇഷ്യൂവറുടെ പ്രതീക്ഷിക്കുന്ന കീ നേടണം.
 
 നോട്ട്‌ബുക്ക് വിശദീകരിക്കുന്നത്:
 

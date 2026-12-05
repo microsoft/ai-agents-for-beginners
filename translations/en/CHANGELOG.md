@@ -2,6 +2,24 @@
 
 All notable changes to the **AI Agents for Beginners** course are documented in this file.
 
+## [Released] — 2026-12-02
+
+### Added
+
+- **Microsoft agent types overview** in [Lesson 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): comparison tables for Microsoft 365 Copilot declarative/custom engine agents and Microsoft Foundry prompt, voice-based prompt, and hosted agents; Microsoft Copilot harness (preview) runtime guidance; a choice guide and three knowledge-check questions.
+- **Cross-links** from [Lesson 01](./01-intro-to-ai-agents/README.md), [Lesson 14](./14-microsoft-agent-framework/README.md), and [Lesson 16](./16-deploying-scalable-agents/README.md), plus links to context engineering and memory in Lessons 12 and 13.
+
+### Changed
+
+- **Lesson 02 service guidance** now uses Microsoft Foundry Agent Service (formerly Azure AI Agent Service), removes the blanket public-preview statement, distinguishes the course's V2 stack from legacy thread/run SDK examples, and links current documentation.
+- **Lesson 16 hosting guidance** now distinguishes owning orchestration in a hosted agent from Foundry-managed orchestration in a prompt agent. The Microsoft Copilot harness preview isn't recommended for production workloads.
+- **Current-source corrections** include Work IQ Dev Tools as the recommended pro-code path for supported Microsoft 365 declarative-agent scenarios and Copilot Studio's option to create a harness-powered agent from a standard-harness agent.
+
+### Notes and known limitations
+
+- Foundry declarative workflows (preview) retired on **1 December 2026**; the overview points to Microsoft Agent Framework code-based orchestration and migration guidance.
+- Sources checked on **2 December 2026**. Code samples, notebooks, dependencies, and CI are unchanged. Translations and translated images are left to Co-op Translator after merge.
+
 ## [Released] — 2026-07-14
 
 This release moves the course off two newly-deprecated models, migrates the remaining Lesson notebooks to the stable Microsoft Agent Framework API, and validates the Python notebooks against a live Microsoft Foundry deployment.
@@ -66,7 +84,6 @@ This release migrates the course to the **Azure OpenAI Responses API**, standard
   - [06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb](./06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb)
   - [06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb](./06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb)
   - [04-tool-use/README.md](./04-tool-use/README.md) — the full function-calling walkthrough (tool schema flattened to the Responses format, tool results returned as `function_call_output`, `max_output_tokens`, etc.).
-
 - **GitHub Models → Azure OpenAI.** GitHub Models is deprecated (retiring **July 2026**) and does not support the Responses API. All GitHub Models code paths were converted to Azure OpenAI / Microsoft Foundry across Python and .NET samples:
   - Python: Lesson 08 workflow notebooks (`01`–`03`), Lesson 14 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
   - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` + companion `.md` docs, and the Lesson 08 dotNET workflow notebooks/`.md` (`01`–`03`) now use `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` with `AzureCliCredential`.

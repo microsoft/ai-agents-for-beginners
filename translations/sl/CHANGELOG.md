@@ -2,6 +2,24 @@
 
 Vse pomembne spremembe pri **AI agentih za začetnike** so dokumentirane v tej datoteki.
 
+## [Izšlo] — 2026-12-02
+
+### Dodano
+
+- **Pregled vrst agentov Microsoft** v [Lekcija 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): primerjalne tabele za Microsoft 365 Copilot deklarativne/po meri izdelane pogonske agente in Microsoft Foundry pozivne, glasovno usmerjene in gostovane agente; Microsoft Copilot harness (predogled) navodila za zagon; vodnik za izbiro in tri preveritvena vprašanja o znanju.
+- **Povezave med lekcijami** iz [Lekcija 01](./01-intro-to-ai-agents/README.md), [Lekcija 14](./14-microsoft-agent-framework/README.md) in [Lekcija 16](./16-deploying-scalable-agents/README.md), plus povezave do kontekstnega inženiringa in pomnilnika v Lekcijah 12 in 13.
+
+### Spremenjeno
+
+- **Navodila za storitev Lekcija 02** sedaj uporabljajo Microsoft Foundry Agent Service (prej Azure AI Agent Service), odstranijo posplošeno izjavo o javni najavi, razlikujejo V2 zložko tečaja od zastarelih primerov thread/run SDK ter ponujajo povezave do aktualne dokumentacije.
+- **Navodila za gostovanje Lekcija 16** sedaj razlikujejo lastništvo orkestracije v gostovanem agentu od orkestracije, ki jo upravlja Foundry, v pozivnem agentu. Predogled Microsoft Copilot harness ni priporočljiv za produkcijske naloge.
+- **Popravki iz trenutnega vira** vključujejo Work IQ Dev Tools kot priporočeno profesionalno-kodno pot za podprte Microsoft 365 deklarativne scenarije agentov in možnost Copilot Studio, da ustvari agenta z močjo harness iz agenta s standardnim harnessom.
+
+### Beležke in znane omejitve
+
+- Deklarativni delovni tokovi Foundry (predogled) so bili upokojeni **1. decembra 2026**; pregled usmerja k orkestraciji na osnovi kode Microsoft Agent Framework in navodilom za migracijo.
+- Viri so bili preverjeni dne **2. decembra 2026**. Primeri kode, zvezki, odvisnosti in CI ostajajo nespremenjeni. Prevajanja in prevedene slike bo po združitvi prevzel Co-op Translator.
+
 ## [Izdan] — 2026-07-14
 
 Ta izdaja seli tečaj s dveh novo ukinjenih modelov, migrira preostale zvezke lekcij na stabilni Microsoft Agent Framework API in preveri Python zvezke v živi implementaciji Microsoft Foundry.

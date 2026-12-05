@@ -1,18 +1,18 @@
-# 🎯 Planification & Modèles de Conception avec Azure OpenAI (API Responses) (.NET)
+# 🎯 Planification & Modèles de Conception avec Azure OpenAI (API Réponses) (.NET)
 
 ## 📋 Objectifs d'Apprentissage
 
-Ce carnet démontre des modèles de planification et de conception de niveau entreprise pour créer des agents intelligents en utilisant le Microsoft Agent Framework en .NET avec Azure OpenAI (API Responses). Vous apprendrez à créer des agents capables de décomposer des problèmes complexes, planifier des solutions multi-étapes, et exécuter des workflows sophistiqués grâce aux fonctionnalités entreprise de .NET.
+Ce carnet de notes montre des modèles de planification et de conception de qualité entreprise pour construire des agents intelligents en utilisant le Microsoft Agent Framework en .NET avec Azure OpenAI (API Réponses). Vous apprendrez à créer des agents capables de décomposer des problèmes complexes, planifier des solutions en plusieurs étapes et exécuter des workflows sophistiqués avec les fonctionnalités entreprise de .NET.
 
 ## ⚙️ Prérequis & Configuration
 
-**Environnement de développement :**
+**Environnement de Développement :**
 - SDK .NET 9.0 ou supérieur
 - Visual Studio 2022 ou VS Code avec l'extension C#
 - Un abonnement Azure avec une ressource Azure OpenAI et un déploiement de modèle
-- L’interface CLI Azure — connectez-vous avec `az login`
+- L'interface en ligne de commande Azure — connectez-vous avec `az login`
 
-**Dépendances requises :**
+**Dépendances Requises :**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -22,7 +22,7 @@ Ce carnet démontre des modèles de planification et de conception de niveau ent
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**Configuration de l’environnement (fichier .env) :**
+**Configuration de l'Environnement (fichier .env) :**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## Exécution du Code
 
-Cette leçon inclut une application .NET Single File. Pour l’exécuter :
+Cette leçon inclut une application .NET Single File. Pour l'exécuter :
 
 ```bash
-# Rendre le fichier exécutable (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Exécuter l'application
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -48,19 +48,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implémentation du Code
 
-L’implémentation complète est disponible dans `07-dotnet-agent-framework.cs`, qui démontre :
+L'implémentation complète est disponible dans `07-dotnet-agent-framework.cs`, qui démontre :
 
-- Chargement de la configuration d’environnement avec DotNetEnv
-- Configuration du client Azure OpenAI et création d’un agent IA avec `GetChatClient().AsAIAgent()`
-- Définition des modèles de données structurés (Plan et TravelPlan) avec sérialisation JSON
-- Création d’un agent IA avec sortie structurée utilisant le schéma JSON
-- Exécution des requêtes de planification avec des réponses fortement typées
+- Chargement de la configuration de l'environnement avec DotNetEnv
+- Configuration du client Azure OpenAI et création d'un agent IA utilisant `GetChatClient().AsAIAgent()`
+- Définition de modèles de données structurées (Plan et TravelPlan) avec sérialisation JSON
+- Création d'un agent IA avec sortie structurée via un schéma JSON
+- Exécution des requêtes de planification avec réponses typées sécurisées
 
 ## Concepts Clés
 
-### Planification Structurée avec Modèles Fortement Typés
+### Planification Structurée avec Modèles Type-Sûrs
 
-L’agent utilise des classes C# pour définir la structure des sorties de planification :
+L'agent utilise des classes C# pour définir la structure des sorties de planification :
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### Schéma JSON pour les Sorties Structurées
+### Schéma JSON pour Sorties Structurées
 
-L’agent est configuré pour retourner des réponses correspondant au schéma TravelPlan :
+L'agent est configuré pour retourner des réponses correspondant au schéma TravelPlan :
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Instructions pour l’Agent de Planification
+### Instructions de l'Agent de Planification
 
-L’agent agit comme un coordinateur, déléguant les tâches à des sous-agents spécialisés :
+Le planificateur reçoit ses instructions de routage via `ChatOptions.Instructions` et les utilise pour attribuer des sous-tâches aux agents listés ci-dessous.
 
-- FlightBooking : Pour réserver des vols et fournir des informations sur les vols
-- HotelBooking : Pour réserver des hôtels et fournir des informations sur les hôtels
-- CarRental : Pour réserver des voitures et fournir des informations sur la location de voitures
-- ActivitiesBooking : Pour réserver des activités et fournir des informations sur les activités
+- FlightBooking : Pour la réservation de vols et la fourniture d'informations sur les vols
+- HotelBooking : Pour la réservation d'hôtels et la fourniture d'informations sur les hôtels
+- CarRental : Pour la location de voitures et la fourniture d'informations sur la location de voitures
+- ActivitiesBooking : Pour la réservation d'activités et la fourniture d'informations sur les activités
 - DestinationInfo : Pour fournir des informations sur les destinations
-- DefaultAgent : Pour traiter les requêtes générales
+- DefaultAgent : Pour gérer les demandes générales
 
 ## Résultat Attendu
 
-Lorsque vous lancez l’agent avec une requête de planification de voyage, il analysera la demande et générera un plan structuré avec des affectations de tâches appropriées aux agents spécialisés, formaté en JSON conforme au schéma TravelPlan.
+Lorsque vous exécutez l'agent avec une requête de planification de voyage, il analysera la demande et générera un plan structuré avec l'affectation appropriée des tâches aux agents spécialisés, formaté en JSON conforme au schéma TravelPlan.
 
 ---
 

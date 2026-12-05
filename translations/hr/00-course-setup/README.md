@@ -2,45 +2,45 @@
 
 ## Uvod
 
-Ova lekcija će pokriti kako pokrenuti primjere koda iz ovog tečaja.
+Ova lekcija će objasniti kako pokrenuti primjere koda iz ovog tečaja.
 
-## Pridružite se drugim učenicima i zatražite pomoć
+## Pridružite se drugim polaznicima i zatražite pomoć
 
-Prije nego što počnete klonirati svoj repozitorij, pridružite se [AI Agents For Beginners Discord kanalu](https://aka.ms/ai-agents/discord) kako biste dobili pomoć prilikom postavljanja, postavili pitanja o tečaju ili se povezali s drugim učenicima.
+Prije nego što počnete klonirati svoj repozitorij, pridružite se [AI Agents For Beginners Discord kanalu](https://aka.ms/ai-agents/discord) kako biste dobili pomoć s postavkama, postavili pitanja o tečaju ili povezali se s drugim polaznicima.
 
-## Klonirajte ili forkajte ovaj repozitorij
+## Klonirajte ili Forkajte ovaj repozitorij
 
-Za početak, molimo klonirajte ili forkajte GitHub repozitorij. To će napraviti vašu vlastitu verziju materijala tečaja tako da možete pokretati, testirati i prilagođavati kod!
+Za početak, molimo vas da klonirate ili forkate GitHub repozitorij. Time ćete dobiti vlastitu verziju materijala iz tečaja kako biste mogli pokretati, testirati i prilagođavati kod!
 
-To možete učiniti klikom na link <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">forkajte repozitorij</a>
+To možete napraviti klikom na poveznicu za <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">forkanje repozitorija</a>
 
-Sada biste trebali imati svoju vlastitu forkanu verziju ovog tečaja na sljedećem linku:
+Sada biste trebali imati vlastitu forkanu verziju ovog tečaja na sljedećem linku:
 
-![Forkani repozitorij](../../../translated_images/hr/forked-repo.33f27ca1901baa6a.webp)
+![Forkani Repo](../../../translated_images/hr/forked-repo.33f27ca1901baa6a.webp)
 
-### Osnovno kloniranje (preporučeno za radionice / Codespaces)
+### Površno kloniranje (preporučeno za radionice / Codespaces)
 
-  >Puni repozitorij može biti velik (~3 GB) kad preuzmete cijelu povijest i sve datoteke. Ako sudjelujete samo na radionici ili trebate samo nekoliko mapa s lekcijama, osnovno (shallow) kloniranje (ili sparse kloniranje) preuzima znatno manje.
+  >Puni repozitorij može biti velik (~3 GB) ako preuzmete cijelu povijest i sve datoteke. Ako sudjelujete samo u radionici ili trebate samo nekoliko mapa s lekcijama, površno kloniranje (ili rijetko kloniranje) preuzima mnogo manje.
 
-#### Brzo osnovno kloniranje — minimalna povijest, sve datoteke
+#### Brzo površno kloniranje — minimalna povijest, sve datoteke
 
-Zamijenite `<your-username>` u donjim naredbama svojim URL-om forka (ili upstream URL-om ako želite).
+Zamijenite `<your-username>` u donjim naredbama sa URL-om vašeg forka (ili upstream URL-om ako preferirate).
 
-Za kloniranje samo najnovije povijesti commita (malo preuzimanje):
+Za kloniranje samo najnovijih promjena (mali download):
 
 ```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-Za kloniranje određenog ogranka:
+Za kloniranje određene grane:
 
 ```bash
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### Djelomično (sparse) kloniranje — minimalni blobovi + samo odabrane mape
+#### Djelomično (rijetko) kloniranje — minimalni blobovi + samo odabrane mape
 
-Ovo koristi djelomično kloniranje i sparse-checkout (zahtijeva Git 2.25+ i preporučeni moderni Git s podrškom za djelomično kloniranje):
+Koristi djelomično kloniranje i sparse-checkout (zahtijeva Git 2.25+ i preporučuje se moderna verzija Gita s podrškom za djelomično kloniranje):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
@@ -52,13 +52,13 @@ Uđite u mapu repozitorija:
 cd ai-agents-for-beginners
 ```
 
-Zatim navedite koje mape želite (primjeru ispod su dvije mape):
+Zatim odredite koje mape želite (primjer ispod prikazuje dvije mape):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-Nakon kloniranja i provjere datoteka, ako trebate samo datoteke i želite osloboditi prostor (bez git povijesti), molimo obrišite metapodatke repozitorija (💀nepovratno — izgubit ćete svu Git funkcionalnost):
+Nakon kloniranja i provjere datoteka, ako trebate samo datoteke i želite osloboditi prostor (bez povijesti git-a), molimo obrišite podatke o repozitoriju (💀nepovratno — izgubiti ćete svu Git funkcionalnost):
 
 ```bash
 # zsh/bash
@@ -74,31 +74,31 @@ Remove-Item -Recurse -Force .git
 
 - Kreirajte novi Codespace za ovaj repozitorij putem [GitHub sučelja](https://github.com/codespaces).  
 
-- U terminalu novokreiranog Codespacea pokrenite jednu od gore navedenih naredbi za osnovno/sparse kloniranje kako biste u Codespace workspace doveli samo potrebne mape s lekcijama.
-- Opcionalno: nakon kloniranja unutar Codespacesa, uklonite .git kako biste oslobodili dodatni prostor (pogledajte naredbe za uklanjanje gore).
-- Napomena: Ako radije otvorite repozitorij direktno u Codespaces (bez dodatnog kloniranja), imajte na umu da Codespaces će izgraditi devcontainer okruženje i možda će konstruirati više nego što vam je potrebno.
+- U terminalu novokreiranog Codespace-a pokrenite jednu od površnih/rijetkih naredbi za kloniranje kako biste u workspace učitali samo mape lekcija koje trebate.
+- Opcionalno: nakon kloniranja unutar Codespaces, uklonite .git da oslobodite dodatni prostor (pogledajte naredbe za uklanjanje gore).
+- Napomena: Ako želite izravno otvoriti repozitorij u Codespaces (bez dodatnog kloniranja), imajte na umu da Codespaces može kreirati razvojno okruženje i možda će i dalje pripremiti više nego što trebate.
 
 #### Savjeti
 
-- Uvijek zamijenite URL kloniranja s URL-om svog forka ako želite uređivati/commitati.
-- Ako kasnije trebate više povijesti ili datoteka, možete ih dohvatiti ili podesiti sparse-checkout za uključivanje dodatnih mapa.
+- Uvijek zamijenite URL za kloniranje s vašim forkom ako želite uređivati ili commitati.
+- Ako vam kasnije zatreba više povijesti ili datoteka, možete ih dohvatiti ili prilagoditi sparse-checkout da uključuje dodatne mape.
 
 ## Pokretanje koda
 
-Ovaj tečaj nudi seriju Jupyter bilježnica koje možete pokretati da biste stekli praktično iskustvo izgradnje AI agenata.
+Ovaj tečaj nudi niz Jupyter bilježnica koje možete pokretati za praktično iskustvo u izradi AI agenata.
 
-Primjeri koda koriste **Microsoft Agent Framework (MAF)** s `FoundryChatClient`, koji se povezuje na **Microsoft Foundry Agent Service V2** (Responses API) putem **Microsoft Foundry**.
+Primjeri koda koriste **Microsoft Agent Framework (MAF)** s `FoundryChatClient`, koji se povezuje na **Microsoft Foundry Agent Service V2** (Responses API) preko **Microsoft Foundry**.
 
-Sve Python bilježnice su označene oznakom `*-python-agent-framework.ipynb`.
+Sve Python bilježnice su označene kao `*-python-agent-framework.ipynb`.
 
 ## Zahtjevi
 
 - Python 3.12+
-  - **NAPOMENA**: Ako nemate instaliran Python3.12, osigurajte da ga instalirate. Zatim kreirajte svoj venv koristeći python3.12 kako biste osigurali ispravne verzije instalirane iz requirements.txt datoteke.
+  - **NAPOMENA**: Ako nemate instaliran Python 3.12, osigurajte da ga instalirate. Zatim napravite svoj venv koristeći python3.12 da se osiguraju točne verzije instalirane iz datoteke requirements.txt.
   
     >Primjer
 
-    Kreirajte Python venv direktorij:
+    Kreiranje Python venv direktorija:
 
     ```bash
     python -m venv venv
@@ -116,7 +116,7 @@ Sve Python bilježnice su označene oznakom `*-python-agent-framework.ipynb`.
     venv\Scripts\activate
     ```
 
-- .NET 10+: Za primjere koda koji koriste .NET, osigurajte da instalirate [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ili noviji. Zatim provjerite verziju instaliranog .NET SDK-a:
+- .NET 10+: Za uzorke koda koristeći .NET, osigurajte da ste instalirali [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ili noviji. Zatim provjerite verziju instaliranog .NET SDK-a:
 
     ```bash
     dotnet --list-sdks
@@ -124,71 +124,71 @@ Sve Python bilježnice su označene oznakom `*-python-agent-framework.ipynb`.
 
 - **Azure CLI** — Potrebno za autentifikaciju. Instalirajte sa [aka.ms/installazurecli](https://aka.ms/installazurecli).
 - **Azure Pretplata** — Za pristup Microsoft Foundry i Microsoft Foundry Agent Service.
-- **Microsoft Foundry Projekt** — Projekt s implementiranim modelom (npr., `gpt-5-mini`). Pogledajte [Korak 1](#korak-1-kreirajte-microsoft-foundry-projekt) dolje.
+- **Microsoft Foundry Projekt** — Projekt s implementiranim modelom (npr. `gpt-5-mini`). Pogledajte [Korak 1](#step-1-create-a-microsoft-foundry-project) dolje.
 
-U korijenu ovog repozitorija uključili smo datoteku `requirements.txt` koja sadrži sve potrebne Python pakete za pokretanje primjera koda.
+U root direktoriju ovog repozitorija smo uključili datoteku `requirements.txt` koja sadrži sve potrebne Python pakete za pokretanje primjera koda.
 
-Možete ih instalirati pokretanjem sljedeće naredbe u terminalu u korijenu repozitorija:
+Možete ih instalirati pokretanjem sljedeće naredbe u terminalu u root direktoriju repozitorija:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Preporučujemo kreiranje Python virtualnog okruženja kako biste izbjegli sukobe i probleme.
+Preporučujemo da napravite Python virtualno okruženje kako biste izbjegli sukobe i probleme.
 
-## Postavljanje VSCode-a
+## Postavljanje VSCode
 
-Provjerite da koristite ispravnu verziju Pythona u VSCodeu.
+Provjerite koristite li ispravnu verziju Pythona u VSCode-u.
 
-![slika](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
+![image](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
 ## Postavljanje Microsoft Foundry i Microsoft Foundry Agent Service
 
-### Korak 1: Kreirajte Microsoft Foundry Projekt
+### Korak 1: Kreirajte Microsoft Foundry projekt
 
-Trebate Microsoft Foundry **projekt** s implementiranim modelom da biste mogli pokretati bilježnice. Kreirajte projekt direktno u trenutnom Microsoft Foundry sučelju; hub nije potreban.
+Potreban vam je Microsoft Foundry **projekt** s implementiranim modelom za pokretanje bilježnica. Kreirajte projekt izravno u trenutnom Microsoft Foundry sučelju; hub nije potreban.
 
-1. Idite na [ai.azure.com](https://ai.azure.com) i prijavite se svojim Azure računom.
-2. Odaberite **Kreiraj projekt** i slijedite upute za kreiranje vašeg projekta.
-3. U projektu implementirajte model (npr., `gpt-5-mini`) iz **Models + Endpoints** → **Deploy model**.
+1. Posjetite [ai.azure.com](https://ai.azure.com) i prijavite se sa svojim Azure računom.
+2. Odaberite **Create project** i slijedite upute za kreiranje projekta.
+3. U projektu implementirajte model (npr. `gpt-5-mini`) iz **Models + Endpoints** → **Deploy model**.
 
-### Korak 2: Dohvatite projektni endpoint i ime implementacije modela
+### Korak 2: Dohvatite Endpoint projekta i naziv implementiranog modela
 
 Iz vašeg projekta u Microsoft Foundry portalu:
 
-- **Projektni endpoint** — Idite na stranicu **Pregled** i kopirajte URL endpointa.
+- **Projektni Endpoint** — Posjetite stranicu **Overview** i kopirajte URL endpointa.
 
-![Projektni niz za povezivanje](../../../translated_images/hr/project-endpoint.8cf04c9975bbfbf1.webp)
+![Project Connection String](../../../translated_images/hr/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **Ime implementacije modela** — Idite na **Models + Endpoints**, odaberite implementirani model i zabilježite **Deployment name** (npr., `gpt-5-mini`).
+- **Naziv implementacije modela** — Posjetite **Models + Endpoints**, odaberite implementirani model i zabilježite **Deployment name** (npr. `gpt-5-mini`).
 
-### Korak 3: Prijavite se na Azure s `az login`
+### Korak 3: Prijavite se u Azure s `az login`
 
-Većina bilježnica se autentificira preko vaše **Azure CLI prijave** — koristeći `AzureCliCredential` ili `DefaultAzureCredential` (obje preuzimaju vašu `az login` sesiju) iz paketa `azure-identity` — tako da ne trebaju API ključeve. Nekoliko lekcija i opcionalnih integracija koristi API ključeve; provjerite preduvjete svake lekcije za dodatne varijable okoline. Ovo zahtijeva da ste prijavljeni putem Azure CLI.
+Većina bilježnica se autentificira preko vaše **Azure CLI prijave** — koristeći `AzureCliCredential` ili `DefaultAzureCredential` (obje koriste vašu `az login` sesiju) iz paketa `azure-identity` — tako da nisu potrebni API ključevi. Neke lekcije i opcionalne integracije koriste API ključeve; provjerite preduvjete za svaku lekciju za dodatne varijable okoline. Potreban je prijavljeni korisnik preko Azure CLI.
 
-1. **Instalirajte Azure CLI** ako već niste: [aka.ms/installazurecli](https://aka.ms/installazurecli)
+1. **Instalirajte Azure CLI** ako već nije instalirano: [aka.ms/installazurecli](https://aka.ms/installazurecli)
 
-2. **Prijavite se** pokretanjem:
+2. **Prijavite se** pokretanjem naredbe:
 
     ```bash
     az login
     ```
 
-    Ili ako ste u udaljenom/Codespace okruženju bez preglednika:
+    Ili ako ste u remote/Codespace okruženju bez preglednika:
 
     ```bash
     az login --use-device-code
     ```
 
-3. **Odaberite pretplatu** ako ste upitani — odaberite onu koja sadrži vaš Foundry projekt.
+3. **Odaberite svoju pretplatu** ako će vam biti ponuđeno — izaberite onu koja sadrži Foundry projekt.
 
-4. **Provjerite** jeste li prijavljeni:
+4. **Provjerite** da ste prijavljeni:
 
     ```bash
     az account show
     ```
 
-> **Zašto `az login`?** Bilježnice se autentificiraju koristeći `AzureCliCredential` (ili `DefaultAzureCredential`, koji također preuzima vašu Azure CLI prijavu) iz paketa `azure-identity`. To znači da vaša Azure CLI sesija pruža vjerodajnice — nema API ključeva ili tajni u vašoj datoteci `.env`. Ovo je [najbolja sigurnosna praksa](https://learn.microsoft.com/azure/developer/ai/keyless-connections).
+> **Zašto `az login`?** Bilježnice se autentificiraju koristeći `AzureCliCredential` (ili `DefaultAzureCredential`, koji također koristi vašu Azure CLI prijavu) iz paketa `azure-identity`. To znači da vaša Azure CLI sesija pruža vjerodajnice — nema API ključeva ili tajni u vašoj `.env` datoteci. Ovo je [sigurnosno najbolje praksa](https://learn.microsoft.com/azure/developer/ai/keyless-connections).
 
 ### Korak 4: Kreirajte svoju `.env` datoteku
 
@@ -213,10 +213,10 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 
 | Varijabla | Gdje je pronaći |
 |----------|-----------------|
-| `AZURE_AI_PROJECT_ENDPOINT` | Foundry portal → vaš projekt → **Pregled** stranica |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portal → **Modeli + Krajnje točke** → naziv vašeg implementiranog modela |
+| `AZURE_AI_PROJECT_ENDPOINT` | Foundry portal → vaš projekt → **Overview** stranica |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portal → **Models + Endpoints** → naziv vašeg implementiranog modela |
 
-To je sve za većinu lekcija! Bilježnice će se automatski autentificirati putem vaše `az login` sesije.
+To je to za većinu lekcija! Bilježnice će se automatski autentificirati preko vaše `az login` sesije.
 
 ### Korak 5: Instalirajte Python ovisnosti
 
@@ -224,87 +224,87 @@ To je sve za većinu lekcija! Bilježnice će se automatski autentificirati pute
 pip install -r requirements.txt
 ```
 
-Preporučujemo da ovo pokrenete unutar virtualnog okruženja koje ste ranije stvorili.
+Preporučujemo da ovo pokrenete unutar virtualnog okruženja koje ste ranije kreirali.
 
-## Opcionalna postava: Azure AI Search (Lekcije 5 i 16)
+## Opcijsko postavljanje: Azure AI Search (Lekcije 5 i 16)
 
-Bilježnice Lekcije 5 (Agentic RAG) i Lekcije 16 rade odmah sa **memorijskom bazom znanja** — nisu potrebni dodatni Azure resursi. Ako ih želite povezati sa stvarnim **Azure AI Search** indeksom, imajte na umu da **bilježnica Lekcije 16 trenutno koristi autentifikaciju na temelju ključa**: prelazi s pretraživanja u memoriji na Azure AI Search samo kada su **i** `AZURE_SEARCH_SERVICE_ENDPOINT` **i** `AZURE_SEARCH_API_KEY` postavljeni, inače ostaje na pretraživanju u memoriji — dakle, da biste je pokrenuli protiv stvarnog indeksa morate postaviti i administratorski ključ. Autentifikacija bez ključa pomoću Microsoft Entra ID (RBAC) je preporučeni pristup za vlastiti produkcijski kod, u skladu s `az login` tijekom koji se koristi svugdje drugdje u ovom tečaju.
+Lekcija 5 (Agentic RAG) i Lekcija 16 bilježnice rade odmah s **pamtivom bazom znanja** — nije potreban dodatni Azure resursi. Ako ih želite potkrijepiti pravim **Azure AI Search** indeksom, napominjemo da **Lekcija 16 bilježnica trenutno koristi ključem baziranu autentifikaciju**: prelazi s pamtive tražilice na Azure AI Search samo ako su **oba** `AZURE_SEARCH_SERVICE_ENDPOINT` **i** `AZURE_SEARCH_API_KEY` postavljena, inače ostaje na pamtivoj tražilici — dakle, za rad protiv pravog indeksa morate postaviti i administrativni ključ. Autentifikacija bez ključeva s Microsoft Entra ID (RBAC) je preporučeni način za vlastiti produkcijski kod, u skladu s `az login` tijekom korištenim u ostatku tečaja.
 
-Koraci RBAC u nastavku primjenjuju se na uzorke vodiča za postavljanje i vaš vlastiti kod. Oni ne omogućuju autentifikaciju bez ključa u bilježnici Lekcije 16; Lekcija 16 još uvijek zahtijeva i krajnju točku i administratorski ključ za korištenje Azure AI Search.
+Koraci RBAC dolje odnose se na primjere iz vodiča za postavljanje i vaš vlastiti kod. Ne omogućuju autentifikaciju bez ključeva u Lekciji 16 bilježnici; Lekcija 16 i dalje zahtijeva i endpoint i administratorski ključ za korištenje Azure AI Search.
 
-1. **Omogućite pristup temeljen na ulozi** na vašoj usluzi pretraživanja:
+1. **Omogućite pristup temeljen na ulozi** na vašoj tražilici:
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     ```
 
-2. **Dodijelite sebi potrebne uloge** (kreiranje/učitavanje indeksa i upiti):
+2. **Dodijelite si potrebne uloge** (kreiranje/učitavanje indeksa i upiti):
 
     ```bash
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     ```
 
-3. **Dodajte krajnju točku** u vašu `.env` datoteku:
+3. **Dodajte endpoint** u vašu `.env` datoteku:
 
 | Varijabla | Gdje je pronaći |
-|----------|---------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure portal → vaš **Azure AI Search** resurs → **Pregled** → URL |
-| `AZURE_SEARCH_API_KEY` | Potrebno (s krajnjom točkom) za omogućavanje Azure AI Search u Lesson 16 bilježnici, koja koristi autentifikaciju na temelju ključa. Azure portal → **Postavke** → **Ključevi** → glavni administratorski ključ |
+|----------|-----------------|
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure portal → vaš **Azure AI Search** resurs → **Overview** → URL |
+| `AZURE_SEARCH_API_KEY` | Potrebno (uz endpoint) za omogućavanje Azure AI Search u Lekciji 16 bilježnici, koja koristi autentifikaciju po ključu. Azure portal → **Settings** → **Keys** → primarni administratorski ključ |
 
-> **Zašto bez ključa?** Administratorski ključevi omogućuju potpuni pristup pisanju vašoj usluzi pretraživanja i mogu se slučajno otkriti putem `.env` datoteka. Kod RBAC-a koristi se vaša `az login` identitet — isti bezključni obrazac Entra ID koji koriste bilježnice tečaja (putem `AzureCliCredential` / `DefaultAzureCredential`). Pogledajte [Povezivanje na Azure AI Search pomoću uloga](https://learn.microsoft.com/azure/search/search-security-rbac).
+> **Zašto bez ključa?** Administratorski ključevi daju puni pristup za upis u vašu tražilicu i mogu procuriti preko `.env` datoteka. S RBAC-om se koristi vaša `az login` identitet — isti bezključni Entra ID obrazac koji bilježnice tečaja koriste (preko `AzureCliCredential` / `DefaultAzureCredential`). Pogledajte [Povezivanje s Azure AI Search koristeći uloge](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-Pogledajte [Azure AI Search vodič za postavljanje](./AzureSearch.md) za potpune primjere kreiranja indeksa u Pythonu i .NET-u.
+Pogledajte [Azure AI Search vodič za postavljanje](./AzureSearch.md) za čitave primjere kreiranja indeksa u Pythonu i .NET-u.
 
-## Dodatna postava za lekcije koje direktno koriste Azure OpenAI (Lekcije 6 i 8)
+## Dodatno postavljanje za lekcije koje pozivaju Azure OpenAI direktno (Lekcije 6 i 8)
 
-Neke bilježnice u lekcijama 6 i 8 koriste **Azure OpenAI** izravno (koristeći **Responses API**) umjesto kroz Microsoft Foundry projekt. Ovi primjeri su prije koristili GitHub modele, koji su zastarjeli i ne podržavaju Responses API. Dodajte ove varijable u vašu `.env` datoteku:
+Neke bilježnice u lekcijama 6 i 8 pozivaju **Azure OpenAI** direktno (koristeći **Responses API**) umjesto preko Microsoft Foundry projekta. Ovi primjeri su prije koristili GitHub Models, koji je zastario i ne podržava Responses API. Dodajte ove varijable u vašu `.env` datoteku:
 
 | Varijabla | Gdje je pronaći |
-|----------|---------------|
+|----------|-----------------|
 | `AZURE_OPENAI_ENDPOINT` | Azure portal → vaš **Azure OpenAI** resurs → **Keys and Endpoint** → Endpoint (npr. `https://<your-resource>.openai.azure.com`) |
-| `AZURE_OPENAI_DEPLOYMENT` | Ime vašeg implementiranog modela (npr. `gpt-5-mini`) koji podržava Responses API |
-| `AZURE_OPENAI_API_KEY` | Opcionalno — samo ako koristite autentifikaciju na osnovi ključa umjesto `az login` / Entra ID |
+| `AZURE_OPENAI_DEPLOYMENT` | Naziv vašeg implementiranog modela (npr. `gpt-5-mini`) koji podržava Responses API |
+| `AZURE_OPENAI_API_KEY` | Opcionalno — samo ako koristite autentifikaciju po ključu umjesto `az login` / Entra ID |
 
-> Responses API koristi stabilnu `/openai/v1/` endpoint, tako da nije potreban `api-version`. Prijavite se s `az login` za korištenje autentifikacije bez ključa putem Entra ID-a.
+> Responses API koristi stabilni `/openai/v1/` endpoint, tako da nije potreban `api-version`. Prijavite se koristeći `az login` za korištenje bezključne Entra ID autentifikacije.
 
 ## Alternativni pružatelj: MiniMax (kompatibilan s OpenAI)
 
-[MiniMax](https://platform.minimaxi.com/) pruža modele s velikim kontekstom (do 204K tokena) putem API-ja kompatibilnog s OpenAI. Budući da Microsoft Agent Framework's `OpenAIChatClient` radi sa bilo kojim endpointom kompatibilnim s OpenAI, možete koristiti MiniMax kao zamjenu za lekcije koje koriste `OpenAIChatClient`.
+[MiniMax](https://platform.minimaxi.com/) nudi modele s velikim kontekstom (do 204K tokena) putem OpenAI-kompatibilnog API-ja. Budući da Microsoft Agent Framework-ov `OpenAIChatClient` radi sa svakim OpenAI-kompatibilnim endpointom, možete koristiti MiniMax kao zamjenu za lekcije koje koriste `OpenAIChatClient`.
 
 Dodajte ove varijable u vašu `.env` datoteku:
 
 | Varijabla | Gdje je pronaći |
 |----------|-----------------|
-| `MINIMAX_API_KEY` | [MiniMax Platforma](https://platform.minimaxi.com/) → API ključevi |
+| `MINIMAX_API_KEY` | [MiniMax Platform](https://platform.minimaxi.com/) → API ključevi |
 | `MINIMAX_BASE_URL` | Koristite `https://api.minimax.io/v1` (zadana vrijednost) |
-| `MINIMAX_MODEL_ID` | Ime modela za korištenje (npr., `MiniMax-M3`) |
+| `MINIMAX_MODEL_ID` | Ime modela za korištenje (npr. `MiniMax-M3`) |
 
-**Primjer modela**: `MiniMax-M3` (preporučeno), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (brži odgovori). Imena modela i dostupnost mogu se mijenjati tijekom vremena, a pristup određenom modelu može ovisiti o vašem računu.
+**Primjeri modela**: `MiniMax-M3` (preporučeno), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (brži odgovori). Imena modela i dostupnost mogu se mijenjati tijekom vremena, a pristup pojedinom modelu može ovisiti o vašem računu.
 
-Primjeri koda koji koriste `OpenAIChatClient` (npr., Lekcija 14 rezervacija hotela) automatski će prepoznati i koristiti vašu MiniMax konfiguraciju kad je `MINIMAX_API_KEY` postavljen.
+Primjeri koda koji koriste `OpenAIChatClient` (npr. tijek rada za rezervaciju hotela u Lekciji 14) automatski će detektirati i koristiti vašu MiniMax konfiguraciju kad je postavljeno `MINIMAX_API_KEY`.
 
 ## Alternativni pružatelj: Novita AI (kompatibilan s OpenAI)
 
-[Novita AI](https://novita.ai/llm-api) pruža OpenAI-kompatibilan API za open-source i najnovije LLM-ove (DeepSeek, Llama, Qwen i druge). Budući da Microsoft Agent Framework's `OpenAIChatClient` radi s bilo kojim OpenAI-kompatibilnim endpointom, možete koristiti Novita AI kao zamjenu za Azure OpenAI ili OpenAI.
+[Novita AI](https://novita.ai/llm-api) pruža OpenAI-kompatibilan API za open-source i napredne LLM-ove (DeepSeek, Llama, Qwen i druge). Budući da Microsoft Agent Frameworkov `OpenAIChatClient` radi s bilo kojom OpenAI-kompatibilnom krajnjom točkom, možete koristiti Novita AI kao izravnu zamjenu za Azure OpenAI ili OpenAI.
 
-Dodajte ove varijable u vašu `.env` datoteku:
+Dodajte ove varijable u vaš `.env` datoteku:
 
 | Varijabla | Gdje je pronaći |
 |----------|-----------------|
 | `NOVITA_API_KEY` | [Novita AI Nadzorna ploča](https://novita.ai/settings/key-management) → API ključevi |
 | `NOVITA_BASE_URL` | Koristite `https://api.novita.ai/openai/v1` (zadana vrijednost) |
-| `NOVITA_MODEL_ID` | Naziv modela za korištenje (npr. `moonshotai/kimi-k3`) |
+| `NOVITA_MODEL_ID` | Ime modela za korištenje (npr., `moonshotai/kimi-k3`) |
 
-**Primjeri modela**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI također podržava mnoge druge open-source obitelji modela (Llama, Qwen, GLM i druge) — pogledajte [Novita AI biblioteku modela](https://novita.ai/llm-api) za trenutačni popis dostupnih modela i njihovih ID-ova.
+**Primjeri modela**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI također hosta mnoge druge obitelji open-source modela (Llama, Qwen, GLM i druge) — provjerite [Novita AI biblioteku modela](https://novita.ai/llm-api) za trenutni popis dostupnih modela i njihove ID-jeve.
 
-Trenutni primjeri ne koriste automatski `NOVITA_*` varijable. Za korištenje Novita AI, te vrijednosti morate izričito proslijediti prilikom konstruiranja `OpenAIChatClient` u primjeru koji pokrećete.
+Trenutni uzorci ne koriste automatski `NOVITA_*` varijable. Za korištenje Novita AI, proslijedite ove vrijednosti eksplicitno prilikom konstrukcije `OpenAIChatClient` u uzorku koji pokrećete.
 
-## Alternativni pružatelj usluga: Foundry Local (Pokretanje modela na uređaju)
+## Alternativni pružatelj usluge: Foundry Local (pokretanje modela lokalno)
 
-[Foundry Local](https://foundrylocal.ai) je lagano runtime okruženje koje preuzima, upravlja i poslužuje jezične modele **u potpunosti na vašem računalu** putem OpenAI-kompatibilnog API-ja — bez potrebe za cloudom.
+[Foundry Local](https://foundrylocal.ai) je lagano runtime okruženje koje preuzima, upravlja i poslužuje jezične modele **potpuno na vašem računalu** putem OpenAI-kompatibilnog API-ja — bez potrebe za oblakom.
 
-Budući da Microsoft Agent Framework's `OpenAIChatClient` funkcionira s bilo kojim OpenAI-kompatibilnim endpointom, Foundry Local je zamjena za Azure OpenAI koja radi lokalno.
+Budući da Microsoft Agent Frameworkov `OpenAIChatClient` radi s bilo kojom OpenAI-kompatibilnom krajnjom točkom, Foundry Local je lokalna izravna alternativa Azure OpenAI-u.
 
 **1. Instalirajte Foundry Local**
 
@@ -323,25 +323,32 @@ foundry model list          # see available models
 foundry model run phi-4-mini
 ```
 
-**3. Instalirajte Python SDK** koji se koristi za otkrivanje lokalnog endpointa:
+**3. Instalirajte Python SDK** koji se koristi za učitavanje modela i pokretanje lokalnog endpointa:
 
 ```bash
-pip install foundry-local-sdk
+pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
 **4. Usmjerite Microsoft Agent Framework na vaš lokalni model:**
 
 ```python
-from foundry_local import FoundryLocalManager
-from agent_framework.openai import OpenAIChatClient
+from foundry_local_sdk import Configuration, FoundryLocalManager
+from agent_framework.openai import OpenAIChatCompletionClient
 
-# Downloads (if needed) and serves the model locally, then discovers the endpoint/port.
-manager = FoundryLocalManager("phi-4-mini")
+# Downloads (if needed) and loads the model, then starts the local OpenAI-compatible web service.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("phi-4-mini")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
 
-chat_client = OpenAIChatClient(
-    base_url=manager.endpoint,      # e.g. http://localhost:<port>/v1
-    api_key=manager.api_key,        # always "not-required" for Foundry Local
-    model_id=manager.get_model_info("phi-4-mini").id,
+# Foundry Local serves the Chat Completions API, so use the Chat Completions client.
+chat_client = OpenAIChatCompletionClient(
+    base_url=manager.urls[0].rstrip("/") + "/v1",   # e.g. http://127.0.0.1:<port>/v1
+    api_key="not-required",                          # Foundry Local does not check the key
+    model=model.id,
 )
 
 agent = chat_client.as_agent(
@@ -350,17 +357,17 @@ agent = chat_client.as_agent(
 )
 ```
 
-> **Napomena:** Foundry Local izlaže OpenAI-kompatibilni endpoint za **Chat Completions**. Koristite ga za lokalni razvoj i offline scenarije. Za puni skup značajki **Responses API-ja** (držaće razgovore i sl.) koristite Azure OpenAI ili Microsoft Foundry projekt.
+> **Napomena:** Foundry Local izlaže OpenAI-kompatibilni **Chat Completions** endpoint. Koristite ga za lokalni razvoj i offline scenarije. Za cijeli skup značajki **Responses API** (stanja razgovora itd.), koristite Azure OpenAI ili Microsoft Foundry projekt.
 
-## Dodatna konfiguracija za Lekciju 8 (Bing Grounding Workflow)
+## Dodatno postavljanje za Lekciju 8 (Bing Grounding Workflow)
 
-Uvjetni radni tok u lekciji 8 koristi **Bing grounding** putem Microsoft Foundryja. Ako planirate pokrenuti taj primjer, dodajte ovu varijablu u vašu `.env` datoteku:
+Uvjetni tijek rada bilježnice u lekciji 8 koristi **Bing grounding** preko Microsoft Foundry. Ako planirate pokrenuti taj uzorak, dodajte ovu varijablu u vašu `.env` datoteku:
 
 | Varijabla | Gdje je pronaći |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | Microsoft Foundry portal → vaš projekt → **Management** → **Connected resources** → vaša Bing veza → kopirajte ID veze |
+| `BING_CONNECTION_ID` | Microsoft Foundry portal → vaš projekt → **Upravljanje** → **Povezani resursi** → vaša Bing veza → kopirajte ID veze |
 
-## Otklanjanje poteškoća
+## Rješavanje problema
 
 ### Pogreške provjere SSL certifikata na macOS-u
 
@@ -370,7 +377,7 @@ Ako ste na macOS-u i naiđete na pogrešku poput:
 ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
 ```
 
-Ovo je poznati problem Pythona na macOS-u gdje se SSL certifikati sustava ne smatraju automatski pouzdanim. Isprobajte sljedeće korake redom:
+Ovo je poznati problem s Pythonom na macOS-u gdje sistemski SSL certifikati nisu automatski povjereni. Isprobajte sljedeća rješenja po redu:
 
 **Opcija 1: Pokrenite Pythonov Install Certificates skript (preporučeno)**
 
@@ -379,9 +386,9 @@ Ovo je poznati problem Pythona na macOS-u gdje se SSL certifikati sustava ne sma
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**Opcija 2: Koristite `connection_verify=False` u vašem notebooku (samo za GitHub Models notebooks)**
+**Opcija 2: Koristite `connection_verify=False` u vašoj bilježnici (samo za GitHub Models bilježnice)**
 
-U notebooku Lekcije 6 (`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`) već je uključen zakomentirani workaround. Otkomentirajte `connection_verify=False` kada naiđete na pogreške certifikata:
+U bilježnici lekcije 6 (`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`) već je uključen zakomentirani radni okoliš. Odkomentirajte `connection_verify=False` kad naiđete na pogreške certifikata:
 
 ```python
 client = ChatCompletionsClient(
@@ -391,7 +398,7 @@ client = ChatCompletionsClient(
 )
 ```
 
-> **⚠️ Upozorenje:** Onemogućavanje SSL provjere (`connection_verify=False`) smanjuje sigurnost preskačući validaciju certifikata. Koristite ovo samo kao privremeno rješenje u razvojnim okruženjima. Nikada ne koristite ovo u produkciji.
+> **⚠️ Upozorenje:** Onemogućavanje SSL provjere (`connection_verify=False`) smanjuje sigurnost preskakanjem validacije certifikata. Koristite ovo samo kao privremeno rješenje u razvojnom okruženju. Nikada ne koristite u produkciji.
 
 **Opcija 3: Instalirajte i koristite `truststore`**
 
@@ -399,20 +406,20 @@ client = ChatCompletionsClient(
 pip install truststore
 ```
 
-Zatim dodajte sljedeće na početak vašeg notebooka ili skripte prije bilo kakvih mrežnih poziva:
+Zatim dodajte sljedeće na početak vaše bilježnice ili skripte prije bilo kakvih mrežnih poziva:
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## Zapeo negdje?
+## Zapeli ste negdje?
 
-Ako imate bilo kakvih problema s ovim postavkama, pridružite se našem <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discordu</a> ili <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">otvorite issue</a>.
+Ako imate problema pri pokretanju ove postavke, pridružite nam se na <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> ili <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">otvorite problem</a>.
 
 ## Sljedeća lekcija
 
-Sada ste spremni pokrenuti kod za ovaj tečaj. Sretno s daljnjim učenjem o svijetu AI agenata! 
+Sada ste spremni pokrenuti kôd za ovaj tečaj. Sretno u učenju o svijetu AI agenata!
 
 [Uvod u AI agente i primjere korištenja agenata](../01-intro-to-ai-agents/README.md)
 

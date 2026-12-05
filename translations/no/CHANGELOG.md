@@ -2,6 +2,24 @@
 
 Alle merkbare endringer i kurset **AI Agents for Beginners** er dokumentert i denne filen.
 
+## [Utgitt] — 2026-12-02
+
+### Lagt til
+
+- **Oversikt over Microsoft-agenttyper** i [Leksjon 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): sammenligningstabeller for Microsoft 365 Copilot deklarative/egendefinerte motoragenter og Microsoft Foundry ledetekst-, stemmebaserte ledetekst- og hostede agenter; Microsoft Copilot harness (forhåndsvisning) kjøretid veiledning; en valgveileder og tre kunnskapssjekkspørsmål.
+- **Krysskoblinger** fra [Leksjon 01](./01-intro-to-ai-agents/README.md), [Leksjon 14](./14-microsoft-agent-framework/README.md), og [Leksjon 16](./16-deploying-scalable-agents/README.md), pluss lenker til kontekstutforming og minne i leksjonene 12 og 13.
+
+### Endret
+
+- **Leksjon 02 tjenesteveiledning** bruker nå Microsoft Foundry Agent Service (tidligere Azure AI Agent Service), fjerner generell offentlig forhåndsvisningserklæring, skiller kursets V2 stack fra eldre thread/run SDK-eksempler, og lenker til gjeldende dokumentasjon.
+- **Leksjon 16 hosting-veiledning** skiller nå mellom å eie orkestrering i en hostet agent og Foundry-styrt orkestrering i en ledetekstagent. Forhåndsvisningen av Microsoft Copilot harness anbefales ikke for produksjonsarbeidsbelastninger.
+- **Korrigeringer fra nåværende kilde** inkluderer Work IQ Dev Tools som den anbefalte pro-kodeveien for støttede Microsoft 365 deklarative-agent-scenarier og Copilot Studio's mulighet til å opprette en harness-drevet agent fra en standard harness-agent.
+
+### Notater og kjente begrensninger
+
+- Foundry deklarative arbeidsflyter (forhåndsvisning) ble pensjonert den **1. desember 2026**; oversikten peker til Microsoft Agent Framework kodebasert orkestrering og migreringsveiledning.
+- Kilder sjekket den **2. desember 2026**. Kodeeksempler, notatbøker, avhengigheter og CI er uendret. Oversettelser og oversatte bilder overlates til Co-op Translator etter sammenslåing.
+
 ## [Utgitt] — 2026-07-14
 
 Denne utgivelsen flytter kurset bort fra to nylig avviklede modeller, migrerer gjenværende Leksjons-notatbøker til den stabile Microsoft Agent Framework API, og validerer Python-notatbøkene mot en aktiv Microsoft Foundry-distribusjon.

@@ -156,33 +156,51 @@ receipt = {
 
 ధ్రువీకరణ వ్యతిరేక చర్య:
 
+రశీదును ధృవీకరించే ముందు, రశీదుతో సంబంధం లేని విశ్వసనీయ మూలం నుంచి జారీదారు పబ్లిక్ కీని పొందండి. ఉదాహరణకు, జారీదారు విశ్వసనీయ డైరెక్టరీని లేదా వెరిఫైయర్ కాన్ఫిగరేషన్‌లో ముందే నిర్దేశించిన కీని ఉపయోగించండి. ఆ కీతో సంతకాన్ని ధృవీకరించండి. తాజా సూచనల కోసం [ఆంగ్ల ధృవీకరణ గైడ్](../../../18-securing-ai-agents/README.md) చూడండి.
+
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # ఓ సంతకం ఒక నిర్మాణమైన వస్తువు: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # వాస్తవంలో సంతకం చేయబడిన పేడ్లోడ్‌ను పునర్నిర్మించండి (సంతకం తప్ప అంతం).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
@@ -215,7 +233,7 @@ flowchart LR
 - 3వ రిసిప్ట్ యొక్క `previous_receipt_hash` ఫీల్డ్ సవరించాలి (3వ రిసిప్ట్ సంతకము తుడిచిపోతుంది), లేదా
 - సవరించిన 3వ రిసిప్ట్‌పై కొత్త సంతకాన్ని కల్పించాలి (ఏజెంట్ ప్రైవేట్ కీ అవసరం).
 
-ప్రైవేట్ కీ హార్డ్‌వేర్ కీ వాల్ట్‌లో ఉంటే మరియు మీరు ప్రతి రిసిప్ట్‌తో పబ్లిక్ కీ ప్రచురిస్తే, ఈ దాడులు గుర్తింపు లేకుండా జరగవు.
+జారీదారు ధృవీకరణ కీని రశీదుకు వేరుగా, ప్రామాణికత నిర్ధారించిన ఛానల్ ద్వారా ప్రచురించండి. రశీదును ధృవీకరించే ముందు, ధృవీకరించేవారు ఆ విశ్వసనీయ ఛానల్ నుంచి జారీదారు కోసం నిర్దేశించిన కీని పొందాలి.
 
 నోటుబుక్ చూపిస్తుంది:
 

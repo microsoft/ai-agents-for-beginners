@@ -50,6 +50,8 @@
 
 이제 이러한 기능들이 마이크로소프트 에이전트 프레임워크의 핵심 개념들에 어떻게 적용되는지 살펴보겠습니다.
 
+Microsoft Agent Framework 코드를 로컬에서 실행하거나 호스팅된 에이전트로 Microsoft Foundry에 배포하거나 Foundry 프롬프트 에이전트에 연결하세요. 프롬프트 에이전트의 경우 Foundry가 해당 에이전트의 오케스트레이션을 실행합니다. 호스팅된 에이전트는 코드가 오케스트레이션을 소유하고 Foundry가 호스팅을 관리합니다. 실행 환경 및 호스팅 선택과 프레임워크 선택을 구분하려면 [레슨 02에서 한눈에 보는 Microsoft 에이전트 유형](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)를 검토하세요.
+
 ## 마이크로소프트 에이전트 프레임워크의 주요 개념
 
 ### 에이전트
@@ -59,44 +61,57 @@
 
 **에이전트 생성하기**
 
-에이전트 생성은 추론 서비스(LLM 공급자), AI 에이전트가 따를 지침 집합, 그리고 할당된 `name`을 정의하여 수행됩니다:
-
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-위는 `Azure OpenAI`를 사용하고 있지만, 에이전트는 `Microsoft Foundry Agent Service`를 포함한 다양한 서비스를 사용하여 생성할 수 있습니다:
+에이전트 생성은 추론 서비스(LLM 공급자), AI 에이전트가 따를 지침 집합, 그리고 할당된 `name`을 정의하여 수행됩니다.
+예제를 실행하기 전에 [과정 설정 가이드](../00-course-setup/README.md)를 사용하여 과정 의존성을 설치하고 Microsoft Foundry 프로젝트를 구성하세요.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` API
+독립형 Azure OpenAI 엔드포인트에 대해서는 [레슨 2 Azure OpenAI 샘플](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb)를 참조하세요. OpenAI도 사용하는 경우 환경 변수에 `OPENAI_API_KEY`를 설정하세요. `OpenAIChatClient`는 Responses API를, `OpenAIChatCompletionClient`는 Chat Completions API를 사용합니다.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+OpenAI 호환 Chat Completions 엔드포인트의 경우 기본 URL과 모델을 지정하세요. 이 [MiniMax](https://platform.minimaxi.com/) 예제에는 `MINIMAX_API_KEY`도 필요합니다.
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-또는 큰 컨텍스트 창(최대 204K 토큰)을 제공하는 OpenAI 호환 API인 [MiniMax](https://platform.minimaxi.com/)를 사용할 수도 있습니다:
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-또는 A2A 프로토콜을 사용하는 원격 에이전트도 가능합니다:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+A2A 프로토콜을 사용하는 원격 에이전트는 [레슨 11 A2A 샘플](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb)를 참조하세요.
 
 **에이전트 실행하기**
 
-에이전트는 비스트리밍 응답 또는 스트리밍 응답을 위해 `.run` 또는 `.run_stream` 메서드를 사용하여 실행됩니다.
+완전한 응답을 받으려면 `agent.run()`을 사용하세요. 실시간 업데이트를 받으려면 `agent.run(..., stream=True)`를 반복해서 처리하세요.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -104,10 +119,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 각 에이전트 실행은 에이전트가 사용하는 `max_tokens`, 에이전트가 호출할 수 있는 `tools`, 심지어 에이전트에 사용되는 `model` 자체와 같은 매개변수를 사용자 정의하는 옵션도 가질 수 있습니다.
@@ -119,55 +133,52 @@ async for update in agent.run_stream("What are the good places to visit in Amste
 도구는 에이전트 정의 시점에도 정의할 수 있습니다:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# ChatAgent를 직접 생성할 때
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 그리고 에이전트 실행 시점에도 정의할 수 있습니다:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # 이번 실행에서만 제공되는 도구 )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**에이전트 스레드**
+**에이전트 세션**
 
-에이전트 스레드는 다중 턴 대화를 처리하는 데 사용됩니다. 스레드는 다음 방법으로 생성할 수 있습니다:
-
-- `get_new_thread()`을 사용하여 시간이 지나도 스레드가 저장되도록 함
-- 에이전트를 실행할 때 자동으로 스레드를 생성하며, 스레드는 현재 실행 중에만 지속됨
-
-스레드를 생성하는 코드는 다음과 같습니다:
+대화를 여러 차례에 걸쳐 유지하려면 `agent.create_session()`을 사용하고 동일한 세션을 각 실행에 전달하세요. 세션 없이 실행하면 이후 실행과 문맥이 공유되지 않습니다.
 
 ```python
-# 새 스레드를 생성합니다.
-thread = agent.get_new_thread() # 스레드로 에이전트를 실행합니다.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-이후 스레드를 직렬화하여 나중에 사용할 수 있도록 저장할 수 있습니다:
+그런 다음 세션을 직렬화하여 나중에 저장할 수 있습니다:
 
 ```python
-# 새 스레드를 생성합니다.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# 스레드로 에이전트를 실행합니다.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# 저장을 위해 스레드를 직렬화합니다.
-
-serialized_thread = await thread.serialize() 
-
-# 저장소에서 로드한 후 스레드 상태를 역직렬화합니다.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **에이전트 미들웨어**
@@ -225,12 +236,11 @@ async def logging_chat_middleware(
 
 *인-메모리 저장소*
 
-애플리케이션 실행 시간 동안 스레드에 저장되는 메모리입니다.
+이것은 애플리케이션 실행 중 세션에 저장되는 메모리입니다.
 
 ```python
-# 새 스레드를 만듭니다.
-thread = agent.get_new_thread() # 스레드와 함께 에이전트를 실행합니다.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *영구 메시지*

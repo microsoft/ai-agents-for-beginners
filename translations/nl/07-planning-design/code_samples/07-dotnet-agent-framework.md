@@ -2,17 +2,17 @@
 
 ## 📋 Leerdoelen
 
-Deze notebook toont ondernemingsniveau planning en ontwerppatronen voor het bouwen van intelligente agenten met het Microsoft Agent Framework in .NET met Azure OpenAI (Responses API). Je leert agenten maken die complexe problemen kunnen ontleden, meerstapsoplossingen plannen en geavanceerde workflows uitvoeren met de enterprise-functies van .NET.
+Deze notebook toont enterprise-grade planning- en ontwerppatronen voor het bouwen van intelligente agenten met het Microsoft Agent Framework in .NET met Azure OpenAI (Responses API). Je leert agenten creëren die complexe problemen kunnen opdelen, meerstapsoplossingen kunnen plannen, en geavanceerde workflows kunnen uitvoeren met de enterprise-functies van .NET.
 
-## ⚙️ Vereisten & Setup
+## ⚙️ Vereisten & Installatie
 
 **Ontwikkelomgeving:**
 - .NET 9.0 SDK of hoger
 - Visual Studio 2022 of VS Code met C# extensie
-- Een Azure-abonnement met een Azure OpenAI-resource en een model-implementatie
-- De Azure CLI — inloggen met `az login`
+- Een Azure-abonnement met een Azure OpenAI resource en een model-implementatie
+- De Azure CLI — aanmelden met `az login`
 
-**Benodigde afhankelijkheden:**
+**Vereiste afhankelijkheden:**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -22,7 +22,7 @@ Deze notebook toont ondernemingsniveau planning en ontwerppatronen voor het bouw
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**Omgevingsconfiguratie (.env-bestand):**
+**Omgevingsconfiguratie (.env bestand):**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,17 +30,17 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## Code Uitvoeren
 
-Deze les bevat een .NET Single File App-implementatie. Om deze uit te voeren:
+Deze les bevat een .NET Single File App implementatie. Om deze uit te voeren:
 
 ```bash
-# Maak het bestand uitvoerbaar (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Voer de applicatie uit
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
-Of gebruik het dotnet run-commando:
+Of gebruik de dotnet run opdracht:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -48,19 +48,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Code Implementatie
 
-De volledige implementatie is beschikbaar in `07-dotnet-agent-framework.cs`, welke demonstreert:
+De volledige implementatie is beschikbaar in `07-dotnet-agent-framework.cs`, die het volgende demonstreert:
 
 - Laden van omgevingsconfiguratie met DotNetEnv
-- Configureren van de Azure OpenAI-client en het creëren van een AI-agent met `GetChatClient().AsAIAgent()`
+- Configureren van de Azure OpenAI client en maken van een AI-agent met `GetChatClient().AsAIAgent()`
 - Definiëren van gestructureerde datamodellen (Plan en TravelPlan) met JSON-serialisatie
 - Creëren van een AI-agent met gestructureerde output met JSON-schema
-- Uitvoeren van planningsaanvragen met type-veilige reacties
+- Uitvoeren van planningsaanvragen met type-veilige responses
 
-## Kernconcepten
+## Belangrijke Concepten
 
-### Gestructureerde Planning met Type-veilige Modellen
+### Gestructureerde Planning met Type-Veilige Modellen
 
-De agent gebruikt C#-klassen om de structuur van planningsuitvoer te definiëren:
+De agent gebruikt C# klassen om de structuur van planningsresultaten te definiëren:
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### JSON-schema voor Gestructureerde Uitvoer
+### JSON Schema voor Gestructureerde Outputs
 
-De agent is geconfigureerd om reacties terug te geven die overeenkomen met het TravelPlan-schema:
+De agent is geconfigureerd om responses te retourneren die overeenkomen met het TravelPlan schema:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Instructies voor de Planning Agent
+### Instructies voor de Planningsagent
 
-De agent fungeert als coördinator en delegeert taken aan gespecialiseerde subagenten:
+De planner ontvangt zijn routeringsinstructies via `ChatOptions.Instructions` en gebruikt deze om subtaken toe te wijzen aan de hieronder genoemde agenten.
 
-- FlightBooking: Voor het boeken van vluchten en het verstrekken van vluchtinformatie
-- HotelBooking: Voor het boeken van hotels en het verstrekken van hotelinformatie
-- CarRental: Voor het boeken van auto’s en het verstrekken van autoverhuur informatie
-- ActivitiesBooking: Voor het boeken van activiteiten en het verstrekken van activiteiteninformatie
+- FlightBooking: Voor het boeken van vluchten en verstrekken van vluchtinformatie
+- HotelBooking: Voor het boeken van hotels en verstrekken van hotelinformatie
+- CarRental: Voor het boeken van auto’s en verstrekken van autoverhuur informatie
+- ActivitiesBooking: Voor het boeken van activiteiten en verstrekken van activiteiteninformatie
 - DestinationInfo: Voor het verstrekken van informatie over bestemmingen
 - DefaultAgent: Voor het afhandelen van algemene verzoeken
 
-## Verwachte Uitvoer
+## Verwachte Output
 
-Wanneer je de agent uitvoert met een reisschema-planningsverzoek, zal deze het verzoek analyseren en een gestructureerd plan genereren met passende taaktoewijzingen aan gespecialiseerde agenten, geformatteerd als JSON conform het TravelPlan-schema.
+Wanneer je de agent uitvoert met een reisplanningsaanvraag, zal deze de aanvraag analyseren en een gestructureerd plan genereren met passende taaktoewijzingen aan gespecialiseerde agenten, geformatteerd als JSON conform het TravelPlan schema.
 
 ---
 

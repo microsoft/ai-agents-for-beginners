@@ -44,7 +44,7 @@
 
 - 開発用ワークステーション。**現実的な最低環境は8GB RAM**。16GB以上が快適です。GPUまたはNPUがあれば助かりますが必須ではありません。
 - **Microsoft Foundry Local** のインストール（下記セットアップ参照）。
-- Python 3.12+ と、本レポジトリの [`requirements.txt`](../../../requirements.txt) に加え、本レッスン用に `foundry-local-sdk`、`openai`、`chromadb` をインストール。
+- Python 3.12+ と、本レポジトリの [`requirements.txt`](../../../requirements.txt) に加え、本レッスン用に `foundry-local-sdk` (2.x)、`openai`、`chromadb` をインストール。
 
 ## 小型言語モデル: ローカル作業に最適なツール
 
@@ -91,11 +91,11 @@ winget install Microsoft.FoundryLocal      # Windows
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
 # Qwenモデルをダウンロードして実行し、その後ローカルサービスを開始します
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-サービスが起動すると、通常 `http://localhost:PORT/v1` のOpenAI互換エンドポイントが利用可能になります。ノートブックは `foundry-local-sdk` を使って自動的にエンドポイントを検出するため、ポートをハードコーディングする必要はありません。
+サービスが稼働すると、ローカルのOpenAI互換エンドポイント（通常は`http://localhost:PORT/v1`）が利用可能になります。ノートブックは`foundry-local-sdk`を使用してモデルをダウンロードおよび読み込み、エンドポイント自体を起動し、その後SDKからURLを読み取るため、ポートをハードコーディングする必要はありません。
 
 ## Qwen関数呼び出し: なぜ重要か
 
@@ -181,23 +181,31 @@ flowchart LR
 アシスタントはOpenAI互換エンドポイントを介してFoundry Localに接続するため、コードはクラウドレッスンとほぼ同様で、クライアントだけが異なります:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Foundry Localはモデルを検出してダウンロードし、ローカルのエンドポイントを提供します。
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # api_keyはローカルのプレースホルダーです
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
 ツールは一般的なPython関数で、プロジェクトディレクトリ内に限定されています:
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
 サンドボックスチェックに注意してください — ローカルでも任意パスを読むツールはリスクが高いため、ノートブックではすべてのツールが単一プロジェクトルートにスコープされています。

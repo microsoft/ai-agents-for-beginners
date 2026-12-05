@@ -2,6 +2,24 @@
 
 **AI Agents for Beginners** コースのすべての重要な変更点はこのファイルに記録されています。
 
+## [リリース済み] — 2026-12-02
+
+### 追加済み
+
+- **Microsoft エージェントの種類の概要** は [第2課](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) にあります：Microsoft 365 Copilotの宣言型／カスタムエンジンエージェントと Microsoft Foundry のプロンプト、音声ベースのプロンプト、およびホストされたエージェントの比較表；Microsoft Copilot harness（プレビュー）のランタイムガイダンス；選択ガイドと3つの知識確認問題。
+- **クロスリンク** は [第1課](./01-intro-to-ai-agents/README.md)、[第14課](./14-microsoft-agent-framework/README.md)、および [第16課](./16-deploying-scalable-agents/README.md) から、加えて第12課と第13課のコンテキストエンジニアリングとメモリのリンクがあります。
+
+### 変更済み
+
+- **第2課のサービスガイダンス** は現在 Microsoft Foundry Agent Service（旧称 Azure AI Agent Service）を使用し、包括的な公開プレビューステートメントを削除し、コースの V2 スタックを従来の thread/run SDK例と区別し、最新のドキュメントへのリンクを含みます。
+- **第16課のホスティングガイダンス** は現在、ホストされたエージェントでのオーケストレーションの所有と、プロンプトエージェントにおける Foundry 管理のオーケストレーションを区別します。Microsoft Copilot harness プレビューは本番環境のワークロードには推奨されません。
+- **現行ソースの訂正** には、サポートされる Microsoft 365 宣言型エージェントシナリオの推奨プロコードパスとしての Work IQ Dev Tools と、標準ハーネスエージェントからハーネス駆動エージェントを作成するための Copilot Studio のオプションが含まれます。
+
+### 注意事項および既知の制限
+
+- Foundry 宣言型ワークフロー（プレビュー）は **2026年12月1日** に廃止されました；概要は Microsoft Agent Framework のコードベースのオーケストレーションと移行ガイダンスを指します。
+- 情報源は **2026年12月2日** に確認済みです。コードサンプル、ノートブック、依存関係、および CI は変更なし。翻訳及び翻訳画像はマージ後に Co-op Translator に引き継がれます。
+
 ## [リリース済み] — 2026-07-14
 
 このリリースでは、コースを2つの新規非推奨モデルから移行し、残りのレッスンノートブックを安定版の Microsoft Agent Framework API に移行し、Pythonノートブックをライブの Microsoft Foundry デプロイメントに対して検証しています。

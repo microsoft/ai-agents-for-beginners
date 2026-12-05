@@ -2,6 +2,24 @@
 
 Visos svarbios **AI Agentų pradedantiesiems** kurso naujienos dokumentuojamos šiame faile.
 
+## [Išleista] — 2026-12-02
+
+### Pridėta
+
+- **Microsoft agentų tipų apžvalga** [2 pamoka](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): palyginamųjų lentelių apie Microsoft 365 Copilot deklaratyviųjų/individualių variklių agentus ir Microsoft Foundry užklausų, balso užklausų bei talpinamų agentų tipus; Microsoft Copilot harness (peržiūra) vykdymo laiko gidas; pasirinkimo vadovas ir trys žinių patikrinimo klausimai.
+- **Tarpinės nuorodos** iš [1 pamokos](./01-intro-to-ai-agents/README.md), [14 pamokos](./14-microsoft-agent-framework/README.md) ir [16 pamokos](./16-deploying-scalable-agents/README.md), taip pat nuorodos į kontekstinio inžinerijos ir atminties temas 12 ir 13 pamokose.
+
+### Pakeista
+
+- **2 pamokos paslaugų gairės** dabar naudoja Microsoft Foundry Agent Service (anksčiau Azure AI Agent Service), pašalina bendrą viešos peržiūros pareiškimą, atskiria kurso V2 rinkinį nuo senojo thread/run SDK pavyzdžių ir pateikia nuorodas į dabartinę dokumentaciją.
+- **16 pamokos talpinimo gairės** dabar skiria savininko valdomą orkestraciją talpinamame agente nuo Foundry valdomos orkestracijos užklausos agente. Microsoft Copilot harness peržiūra nerekomenduojama gamybos darbo krūviams.
+- **Dabartinių šaltinių pataisymai** apima Work IQ Dev Tools kaip rekomenduojamą profesionalaus kodo kelią palaikomoms Microsoft 365 deklaratyviųjų agentų situacijoms ir Copilot Studio's galimybę sukurti agentą, valdantį pažangų „harness“ iš standartinio „harness“ agento.
+
+### Pastabos ir žinomi apribojimai
+
+- Foundry deklaratyvios darbo eigos (peržiūra) nutrauktos **2026 m. gruodžio 1 d.**; apžvalgoje pateikiamos nuorodos į Microsoft Agent Framework kodo pagrindu vykdomą orkestraciją ir migracijos gaires.
+- Šaltiniai patikrinti **2026 m. gruodžio 2 d.**. Kodo pavyzdžiai, užrašų knygutės, priklausomybės ir CI nėra pakeisti. Vertimai ir išversti vaizdai perduodami Co-op Translator po sujungimo.
+
 ## [Išleista] — 2026-07-14
 
 Šiame leidime kursas perkeliamas nuo dviejų naujai pasenusių modelių, likę pamokų užrašai migravami į stabilų Microsoft Agent Framework API, o Python užrašai tikrinami tiesioginėje Microsoft Foundry aplinkoje.

@@ -2,6 +2,24 @@
 
 **AI Agents for Beginners** 코스에 대한 모든 주목할 만한 변경 사항은 이 파일에 문서화되어 있습니다.
 
+## [출시됨] — 2026-12-02
+
+### 추가됨
+
+- **Microsoft 에이전트 유형 개요** [2과](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)에서: Microsoft 365 Copilot 선언형/커스텀 엔진 에이전트와 Microsoft Foundry 프롬프트, 음성 기반 프롬프트, 호스팅 에이전트 비교 표; Microsoft Copilot harness(미리보기) 런타임 안내; 선택 가이드와 세 가지 지식 확인 질문.
+- **교차 링크** [1과](./01-intro-to-ai-agents/README.md), [14과](./14-microsoft-agent-framework/README.md), [16과](./16-deploying-scalable-agents/README.md)에서 제공되며, 12과와 13과의 컨텍스트 엔지니어링 및 메모리 링크도 포함됨.
+
+### 변경됨
+
+- **2과 서비스 안내**는 현재 Microsoft Foundry Agent Service(이전 Azure AI Agent Service)를 사용하며, 일괄 적용되던 공개 미리보기 설명을 삭제하고, 코스의 V2 스택을 이전 thread/run SDK 예제와 구분하며, 최신 문서로 연결됨.
+- **16과 호스팅 안내**는 호스팅 에이전트 내 자체 오케스트레이션과 프롬프트 에이전트 내 Foundry 관리 오케스트레이션을 구분함. Microsoft Copilot harness 미리보기는 프로덕션 워크로드에 권장되지 않음.
+- **현재 소스 수정 사항**에는 지원되는 Microsoft 365 선언형 에이전트 시나리오에 대해 권장하는 프로 코드 경로인 Work IQ Dev Tools와 표준 하니스 에이전트에서 하니스 기반 에이전트를 생성할 수 있는 Copilot Studio 옵션이 포함됨.
+
+### 참고 사항 및 알려진 제한 사항
+
+- Foundry 선언형 워크플로우(미리보기)는 **2026년 12월 1일**에 종료됨. 개요는 Microsoft Agent Framework 코드 기반 오케스트레이션 및 마이그레이션 안내를 가리킴.
+- **2026년 12월 2일**에 소스를 확인함. 코드 샘플, 노트북, 종속성 및 CI는 변경 없음. 번역 및 번역된 이미지는 병합 후 Co-op Translator에 위임됨.
+
 ## [출시됨] — 2026-07-14
 
 이번 릴리스는 코스를 두 개의 새로 더 이상 지원되지 않는 모델에서 마이그레이션하고, 나머지 Lesson 노트북을 안정적인 Microsoft Agent Framework API로 이전했으며, Python 노트북을 라이브 Microsoft Foundry 배포본에 대해 검증합니다.

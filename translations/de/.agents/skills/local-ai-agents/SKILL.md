@@ -2,84 +2,90 @@
 name: local-ai-agents
 license: MIT
 ---
-# Erstellen von lokalen KI-Agenten mit Foundry Local und Qwen
+# Lokale KI-Agenten mit Foundry Local und Qwen erstellen
 
-> Begleitfertigkeit für [Lektion 17 – Erstellen lokaler KI-Agenten](../../../17-creating-local-ai-agents/README.md).
-> Verwenden Sie sie, um einem Lernenden zu helfen, einen Agenten zu erstellen, der eigenständig
-> schlussfolgert, Werkzeuge aufruft und Dokumentationen durchsucht – vollständig auf dem eigenen Gerät, ohne Cloud-Inferenzen.
-> Begründen Sie jede Empfehlung durch die Lektioneninhalte und das ausführbare Notebook.
+> Begleitfähigkeiten für [Lektion 17 – Lokale KI-Agenten erstellen](../../../17-creating-local-ai-agents/README.md).
+> Verwenden Sie sie, um einem Lernenden zu helfen, einen Agenten zu bauen, der eigenständig denkt, Werkzeuge aufruft und in der Dokumentation sucht
+> — alles vollständig auf dem eigenen Rechner ohne Cloud-Inferenz. Stützen Sie jede
+> Empfehlung auf die Lektion und das ausführbare Notebook.
 
 ## Auslöser
 
-Aktivieren Sie diese Fertigkeit, wenn ein Lernender:
+Aktivieren Sie diese Fähigkeit, wenn ein Lernender:
 - Einen Agenten **vollständig lokal** aus Datenschutz-, Kosten- oder Offline-Gründen ausführen möchte.
-- Ein Modell lokal mit **Foundry Local** bereitstellen und über den OpenAI-kompatiblen Endpunkt verbinden möchte.
-- Ein **Qwen-Funktionsaufruf-Modell** verwenden möchte, um zuverlässige lokale Werkzeugaufrufe zu steuern.
+- Ein Modell lokal mit **Foundry Local** bereitstellen und über den OpenAI-kompatiblen Endpunkt verbinden will.
+- Ein **Qwen Function-Calling**-Modell verwenden will, um zuverlässige lokale Werkzeugaufrufe zu steuern.
 - **Lokales RAG** (Chroma) oder einen **lokalen MCP-Server** hinzufügen möchte.
 - Eine **hybride** lokale/Cloud-Routing-Strategie entwerfen möchte.
 
-## Kern-Mentalmodell
+## Kerngedanke
 
-Ein SLM tauscht Breite gegen Datenschutz, Kosten und Offline-Betrieb ein. Die erfolgreiche
-Strategie: **Lassen Sie das SLM orchestrieren und die Werkzeuge die schwere Arbeit erledigen.**
-Das Modell muss die Codebasis nicht *kennen* – es muss wissen, wann `read_file` und `search_docs` aufgerufen werden.
-Das spielt mit den Stärken eines SLM (begrenzt Entscheidungen wie Werkzeugauswahl)
-und weg von seinen Schwächen (breites Wissen, langes Multi-Hop-Schlussfolgern).
+Ein SLM tauscht Breite gegen Datenschutz, Kosten und Offline-Fähigkeit ein. Die gewinnende
+Strategie: **Lasst das SLM orchestrieren und die Werkzeuge die schwere Arbeit erledigen.** Die
+Das Modell muss die Codebasis nicht *kennen* — es muss wissen, wann es
+`read_file` und `search_docs` aufrufen soll. Das spielt einer SLM-Stärke in die Hände (begrenzte Entscheidungen
+wie die Werkzeugauswahl) und entfernt sich von ihrer Schwäche (breites Wissen, langes Multi-Hop-
+Denken).
 
+## Warum gerade diese Bestandteile
 
-## Warum gerade diese Komponenten
+- **Foundry Local** stellt einen **OpenAI-kompatiblen HTTP-Endpunkt** bereit, sodass Cloud-Agenten-Code übertragen wird, indem nur `base_url` geändert wird (und ein lokaler Platzhalter-API-Schlüssel verwendet wird). Es wählt auch automatisch die beste Build-Version (CPU/GPU/NPU) für die Maschine aus.
+- **Qwen**-Modelle sind für Funktionsaufrufe trainiert und erzeugen konsistent gut formatierte Tool-Aufrufe — das ist es, was ein lokales *Chat*-Modell in einen lokalen *Agenten* verwandelt.
+- **Chroma** läuft im Prozess und speichert Vektoren auf der Festplatte, sodass die gesamte RAG-Pipeline (einbetten → speichern → abrufen → argumentieren) lokal bleibt.
+- **MCP** ist ein Transport, kein Cloud-Dienst: Ein MCP-Server kann lokal über `stdio` laufen.
 
-- **Foundry Local** stellt einen **OpenAI-kompatiblen HTTP-Endpunkt** bereit, sodass Cloud-Agenten-Code durch bloßes Ändern der `base_url` übertragbar ist (mit lokalem Platzhalter-API-Schlüssel). Es wählt außerdem automatisch den besten Build (CPU/GPU/NPU) für die Maschine aus.
-- **Qwen**-Modelle sind für Funktionsaufrufe trainiert und erzeugen konsistent wohlgeformte Werkzeugaufrufe – das verwandelt ein lokales *Chat*-Modell in einen lokalen *Agenten*.
-- **Chroma** läuft im Prozess und speichert Vektoren auf der Festplatte, sodass die gesamte RAG-Pipeline (Einbetten → Speichern → Abrufen → Schließen) lokal bleibt.
-- **MCP** ist ein Transport, kein Cloud-Dienst: ein MCP-Server kann lokal über `stdio` laufen.
-
-## Einrichtung - Wesentliches
+## Wichtige Einrichtungsschritte
 
 ```bash
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager  # foundry-local-sdk 2.x
 from openai import OpenAI
 
-manager = FoundryLocalManager("qwen2.5-7b-instruct")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # lokaler Platzhalter
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM sind ein realistisches Minimum; eine GPU/NPU hilft, ist aber nicht zwingend erforderlich.
+~8 GB RAM sind ein realistisches Minimum; eine GPU/NPU ist hilfreich, aber nicht erforderlich.
 
-## Zu reproduzierende Schlüsselmuster
+## Wichtige Muster zur Reproduktion
 
-Weisen Sie den Lernenden auf das Notebook
-[`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) hin:
+Verweise den Lernenden auf das Notebook
+[`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Sandboxed Werkzeuge**: jedes Dateiwertzeug löst Pfade auf und lehnt alles außerhalb eines einzelnen Projektstamms ab – selbst lokal läuft ein Werkzeug mit den Berechtigungen des Nutzers.
-- **Werkzeugaufruf-Schleife**: Werkzeuge gemäß dem OpenAI-Werkzeugschema registrieren, lokal ausführen, Ergebnisse zurückspeisen, wiederholen bis zur finalen Antwort.
-- **Lokales RAG**: Dokumente in eine Chroma-Sammlung einfügen; `search_docs` gibt die Top-k Abschnitte zurück.
-- **Lokales MCP**: Verbindung zu einem lokalen Server über `stdio` herstellen; begrenzen auf ein Projektverzeichnis und Ausgaben validieren.
+- **Sandboxed-Tools**: Jedes Dateitool löst Pfade auf und lehnt alles außerhalb eines einzigen Projektstamms ab – selbst lokal läuft ein Tool mit den Benutzerberechtigungen.
+- **Tool-calling loop**: Registriere Tools mit dem OpenAI-Tools-Schema, führe angeforderte Tools lokal aus, gib Ergebnisse zurück, wiederhole bis zur endgültigen Antwort.
+- **Lokales RAG**: Füge Dokumente in eine Chroma-Sammlung ein oder aktualisiere sie; `search_docs` gibt die Top-k-Chunks zurück.
+- **Lokales MCP**: Verbinde dich über `stdio` mit einem lokalen Server; begrenze es auf ein Projektverzeichnis und validiere dessen Ausgaben.
 
 ## Hybrides Routing (lokal als eines der Modelle)
 
 | Situation | Wo es läuft |
 |-----------|---------------|
 | Sensible Daten / offline | Lokales SLM |
-| Einfache, begrenzte Aufgabe | Lokales SLM (kostengünstig, schnell) |
-| Kompliziertes Multi-Hop-Schlussfolgern bei nicht-sensiblen Daten | Cloud-Modell |
+| Einfache, begrenzte Aufgabe | Lokales SLM (günstig, schnell) |
+| Schwieriges Multi-Hop-Schlussfolgern bei nicht-sensiblen Daten | Cloud-Modell |
 | Cloud-Ausfall | Lokales SLM (sanfter Abbau) |
 
-Das spiegelt die Idee des Modell-Routings aus Lektion 16 wider, wobei die Arbeitsstation eine der Routen ist.
-Bevorzugen Sie Designs, die auf lokal zurückfallen, sodass der Agent in der
-Qualität nachlässt, anstatt komplett auszufallen.
+Dies spiegelt die Modell-Routing-Idee aus Lektion 16 wider, wobei die Workstation eine
+der Routen ist. Bevorzuge Designs, die lokal zurückfallen, damit der Agent in
+Qualität abnimmt, anstatt komplett auszufallen.
 
 ## Schutzmaßnahmen für den Assistenten
 
-- Halten Sie jede Datei-/Werkzeugoperation auf ein sandboxed Projektverzeichnis beschränkt.
-- Senden Sie keinen Code oder Daten in die Cloud, wenn das erklärte Ziel des Lernenden Datenschutz/Offline ist – halten Sie die gesamte Pipeline lokal.
-- Setzen Sie realistische Erwartungen an die Qualität des SLM; verlassen Sie sich eher auf Werkzeuge und RAG als auf das im Modell gespeicherte Wissen.
-- Beachten Sie, dass Lektion 17 **keinen** Foundry Responses Endpunkt hat, sodass der Cloud-Rauchtest nicht gilt – validieren Sie durch lokale Ausführung des Notebooks.
+- Halte jede Datei-/Tooloperation auf ein sandboxes Projektverzeichnis beschränkt.
+- Sende keinen Code oder Daten in die Cloud, wenn das erklärte Ziel des Lernenden Privatsphäre/offline ist – halte die gesamte Pipeline lokal.
+- Setze realistische Erwartungen an die Qualität des SLM; verlasse dich eher auf Tools und RAG als auf das auswendig gelernte Wissen des Modells.
+- Beachte, dass Lektion 17 **keinen** Foundry-Responses-Endpunkt hat, daher gilt die Cloud-Smoketest-Aktion nicht – validiere durch Ausführung des Notebooks lokal.
 
 ---
 

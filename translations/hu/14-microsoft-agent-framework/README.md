@@ -50,6 +50,8 @@ A Microsoft Agent Framework az interoperabilitásra is fókuszál a következők
 
 Nézzük meg, hogyan alkalmazzák ezeket a jellemzőket a Microsoft Agent Framework néhány alapvető fogalmára.
 
+Futtassa a Microsoft Agent Framework kódját helyileg, telepítse Microsoft Foundry-ba hosztolt ügynökként, vagy csatlakoztassa egy Foundry prompt ügynökhöz. Egy prompt ügynöknél a Foundry futtatja az ügynök vezérlését. Hosztolt ügynöknél a kódja birtokolja a vezérlést, míg a Foundry kezeli a hosztolást. Tekintse át a [Microsoft ügynök típusok áttekintése a 02. leckében](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) tartalmat, hogy elkülönítse a keretrendszer választását a futtatási és hosztolási lehetőségektől.
+
 ## A Microsoft Agent Framework kulcsfogalmai
 
 ### Ügynökök
@@ -58,44 +60,57 @@ Nézzük meg, hogyan alkalmazzák ezeket a jellemzőket a Microsoft Agent Framew
 
 **Ügynökök létrehozása**
 
-Az ügynök létrehozása az inferencia szolgáltatás (LLM szolgáltató), az AI ügynök számára követendő utasítások és egy hozzárendelt `name` megadásával történik:
-
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-A fenti példa az `Azure OpenAI`-t használja, de az ügynökök létrehozhatók különféle szolgáltatásokkal, beleértve a `Microsoft Foundry Agent Service`-t is:
+Az ügynök létrehozása az inferencia szolgáltatás (LLM szolgáltató), az AI ügynök számára követendő utasítások és egy hozzárendelt `name` megadásával történik.
+Telepítse a kurzusfüggőségeket és konfigurálja Microsoft Foundry projektjét a [kurzus telepítési útmutató](../00-course-setup/README.md) használatával, mielőtt futtatná ezeket a példákat.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` API-k
+Egyszerű Azure OpenAI végpont esetén tekintse meg a [2. lecke Azure OpenAI példa](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) tartalmat. Ha OpenAI-t is használ, állítsa be az `OPENAI_API_KEY` környezeti változót. Az `OpenAIChatClient` a Responses API-t használja, míg az `OpenAIChatCompletionClient` a Chat Completions API-t.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+OpenAI-kompatibilis Chat Completions végpont esetén adja meg alap URL-jét és modelljét. Ez a [MiniMax](https://platform.minimaxi.com/) példa szintén megköveteli a `MINIMAX_API_KEY` használatát.
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-vagy a [MiniMax](https://platform.minimaxi.com/) használatával, amely OpenAI-kompatibilis API-t biztosít nagyméretű kontextusablakokkal (akár 204K tokenig):
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-vagy távoli ügynökökkel az A2A protokoll használatával:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+Távoli ügynökök A2A protokoll használatával esetén tekintse meg a [11. lecke A2A példa](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) tartalmat.
 
 **Ügynökök futtatása**
 
-Az ügynökök a `.run` vagy `.run_stream` metódusokkal futtathatók nem folyamatos vagy folyamatos válaszok esetén.
+Használja az `agent.run()` függvényt a teljes válaszhoz. Az érkező frissítések fogadásához iteráljon az `agent.run(..., stream=True)` felett.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,10 +118,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 Minden ügynök futtatásához opcionálisan megadhatók paraméterek, mint például az ügynök által használt `max_tokens`, a hívható `tools` és maga az ügynök által használt `model`.
@@ -118,55 +132,52 @@ Ez hasznos olyan esetekben, amikor specifikus modellekre vagy eszközökre van s
 Az eszközök definiálhatók az ügynök definiálásakor:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# Amikor közvetlenül egy ChatAgent-et hozunk létre
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 és az ügynök futtatásakor is:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # Csak erre a futtatásra biztosított eszköz )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**Ügynök szálak**
+**Ügynök munkamenetek**
 
-Az ügynök szálak többmenetes beszélgetések kezelésére szolgálnak. Szálakat lehet létrehozni a következő módokon:
-
-- A `get_new_thread()` használatával, ami lehetővé teszi a szál időbeni mentését
-- Egy szál automatikus létrehozásával az ügynök futtatásakor, ahol a szál csak az aktuális futás ideje alatt létezik.
-
-Egy szál létrehozásának kódja így néz ki:
+Az `agent.create_session()` használatával hozzon létre munkamenetet, és adja át ugyanazt a futtatásoknak a beszélgetési állapot megőrzéséhez. Munkamenet nélküli futtatás nem osztja a kontextust a későbbi futtatásokkal.
 
 ```python
-# Hozzon létre egy új szálat.
-thread = agent.get_new_thread() # Futtassa az ügynököt a szállal.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-A szál sorosítható, hogy később tárolható legyen:
+Ezt követően sorosíthatja a munkamenetet későbbi használatra való tároláshoz:
 
 ```python
-# Hozzon létre egy új szálat.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# Futtassa az ügynököt a szálal.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# Szerializálja a szálat tároláshoz.
-
-serialized_thread = await thread.serialize() 
-
-# Deszerializálja a szál állapotát betöltés után a tárolóból.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **Ügynök köztes szoftver**
@@ -224,12 +235,11 @@ Ahogy az `Agentic Memory` leckében áttekintettük, a memória fontos elem az �
 
 *Memória a futásidő alatt (In-Memory Storage)*
 
-Ez a memória a szálakban kerül tárolásra az alkalmazás futásideje alatt.
+Ez az alkalmazás futása alatt a munkamenetekben tárolt memória.
 
 ```python
-# Hozzon létre egy új szálat.
-thread = agent.get_new_thread() # Futtassa az ügynököt a szállal.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *Tartós üzenetek (Persistent Messages)*

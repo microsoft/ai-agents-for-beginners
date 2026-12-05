@@ -14,9 +14,10 @@ AI Agent 框架是設計用來簡化 AI 代理創建、部署和管理的軟件�
 
 - AI Agent 框架是什麼？它們能讓開發者達成什麼目標？
 - 團隊如何利用這些框架快速進行原型、迭代並提升代理能力？
-- 微軟創建的框架和工具（<a href="https://aka.ms/ai-agents-beginners/ai-agent-service" target="_blank">Microsoft Foundry Agent Service</a>及<a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework</a>）有何差異？
+- 微軟創建的框架和工具（<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a>及<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>）有何差異？
 - 我是否可以直接整合現有 Azure 生態系統的工具，還是需要獨立的解決方案？
 - Microsoft Foundry Agent Service 是什麼？它如何幫助我？
+- 哪種類型的 Microsoft 代理符合您的需求，Microsoft Copilot harness（預覽）如何改變執行時？
 
 ## 學習目標
 
@@ -26,6 +27,7 @@ AI Agent 框架是設計用來簡化 AI 代理創建、部署和管理的軟件�
 - 如何利用 AI Agent 框架建構智能代理。
 - AI Agent 框架啟用的關鍵能力。
 - 微軟 Agent Framework 與 Microsoft Foundry Agent Service 之間的差異。
+- 如何根據誰擁有編排和執行時機制來選擇 Microsoft 代理類型，並區分代理類型與 Microsoft Copilot harness（預覽）。
 
 ## AI Agent 框架是什麼？它們讓開發者能做什麼？
 
@@ -234,15 +236,15 @@ Microsoft Agent Framework 提供精簡的 SDK，用於構建使用 `FoundryChatC
 
 ## Microsoft Foundry Agent Service
 
-Microsoft Foundry Agent Service 是較新推出的服務，在 Microsoft Ignite 2024 發表。它支援更靈活的模型，例如直接呼叫開源大型語言模型像是 Llama 3、Mistral 和 Cohere。
+Microsoft Foundry Agent Service（前稱 Azure AI Agent Service）是一個建構、部署和擴展代理的管理平台。它支援提示代理、語音提示代理和託管代理，並提供 Microsoft Foundry 支援的模型和工具。
 
-Microsoft Foundry Agent Service 提供更強企業安全機制與資料存儲方案，適用於企業級應用。
+Foundry 提供身分識別、擴展性和可觀察性。您選擇的代理類型決定了 Foundry 是否管理編排或執行您自己的代理程式碼。
 
-它與 Microsoft Agent Framework 無縫整合，可用於建構和部署代理。
+本課程使用搭配 Foundry Agent Service V2 的 Microsoft Agent Framework。當您需要由 Foundry 管理的主機架設時，請將您的框架程式碼部署為託管代理。
 
-此服務目前為公共預覽，支援 Python 和 C# 來構建代理。
+預覽狀態視功能而定。Microsoft Copilot harness（預覽）是一個選用的執行時環境，而非整個服務的狀態。
 
-使用 Microsoft Foundry Agent Service Python SDK，我們可以創建帶有自訂工具的代理：
+以下的 SDK 範例和 thread/run 概念示範舊有的 Agent Service API，而非本課程的 V2 Responses API 堆疊。請使用鏈結的 [當前提示代理文件](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)來參考該模型。較舊範例會使用使用者定義的工具建立代理：
 
 ```python
 import asyncio
@@ -379,6 +381,102 @@ Microsoft Foundry Agent Service 具有以下核心概念：
 | Microsoft Agent Framework | 精簡代理 SDK 並支援工具呼叫 | 代理、工具、Azure 身分 | 構建 AI 代理、工具使用、多步工作流程 |
 | Microsoft Foundry Agent Service | 靈活模型、企業安全、程式碼生成、工具呼叫 | 模組化、協作、流程編排 | 安全、可擴展與靈活的 AI 代理部署 |
 
+<a id="microsoft-agent-types-at-a-glance" name="microsoft-agent-types-at-a-glance"></a>
+
+## Microsoft 代理類型一覽
+
+Microsoft 以平台分類代理，因此同一詞彙可描述不同選擇。請先問自己一個問題：**誰擁有編排和執行環境 — Microsoft 還是您？**編排是決定下一步發生什麼：呼叫模型、使用工具或委派工作。執行環境是執行這些步驟的環境。
+
+將這個問題與第一課中的行為型代理類型分開考慮。以目標為基礎的旅遊助理可能會用到多個 Microsoft 平台。這裡您是選擇如何建立和運行它，而非改變其目標。先決定您需要擁有代理執行的多少部分，再比較平台選項。
+
+### Microsoft 365 Copilot
+
+如果您的用戶在 Microsoft 365 Copilot 工作，可以選擇擴展 Copilot 自身的引擎，或連接擁有自己引擎的代理。兩種方式都能將代理置於人們工作的環境；重要的區別是誰控制其模型和編排。
+
+| 類型 | 定義 | 由誰運行 | 使用工具 |
+| --- | --- | --- | --- |
+| 宣告式代理 | 將您的指令、知識和動作加入 Copilot 的編排器和模型中。繼承 Microsoft 365 的安全性、合規及負責任 AI 要求。 | Microsoft 在 Microsoft 365 中運行引擎，無需額外代理託管。 | Agent Builder 或 Copilot Studio；目前支持 pro-code 場景推薦使用 Work IQ Dev Tools。 |
+| 自訂引擎代理 | 允許您選擇模型、編排、知識和技能，適用於複雜、自主或代理間場景。 | 您選擇的引擎在 Copilot 內建編排之外運行。自訂解決方案需在 Microsoft 365 外部託管；Copilot Studio 提供管理選項。 | Copilot Studio、Microsoft 365 Agents SDK/Toolkit、Microsoft Agent Framework。 |
+
+不要僅以出現代理的應用程式來選擇。Teams 或 Outlook 體驗不代表必定是宣告式代理。若您需要該體驗背後擁有自己的模型和編排，請考慮自訂引擎代理。使用自訂引擎時，您也需確保解決方案符合安全、合規及負責任 AI 的要求。
+
+### Microsoft Foundry Agent Service
+
+在 Azure 中，Foundry 代理服務提供配置與代碼的相似選擇。指令、模型與工具描述需求時，請選擇提示代理；若應用需提供框架與編排，則選擇託管代理。
+
+| 類型 | 定義 | 由誰運行 | 適用時機 |
+| --- | --- | --- | --- |
+| 提示代理 | 模型、指令與工具的版本化配置，透過 Responses API 調用。 | Foundry 運行編排與執行環境。 | 您想要最快路徑且不部署編排代碼。 |
+| 語音提示代理 | 透過 Voice Live 連接的實時語音代理。 | Foundry 負責語音編排管理。 | 您需要語音互動但不想託管語音編排。 |
+| 託管代理 | 您的代碼與框架，例如 Microsoft Agent Framework 或 LangGraph，容器中運行。 | 您擁有代理邏輯；Foundry 提供端點、身份識別、擴展與可觀察性。 | 您需要自有框架、狀態、中介軟體或多代理編排。本課程的 Agent Framework 代碼使用此部署方式。 |
+
+呼叫 Foundry 不一定要有已保存代理。若您的應用在每次請求中提供模型、指令和工具，可直接呼叫 Responses API。此選項與已保存提示代理不同：代理定義存在於您的應用中，而非版本化的 Foundry 代理資源。
+
+> [!NOTE]
+> Foundry 宣告式工作流程（預覽）已於 2026 年 12 月 1 日退役。請改用基於代碼的編排與 Microsoft Agent Framework。此退役不影響託管代理的基於代碼編排。詳見[工作流程遷移指南](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code)。
+
+### Microsoft Copilot harness — 一種執行時環境，而非新代理類型
+
+執行環境是模型周圍運行代理循環的引擎。**Microsoft Copilot harness（預覽）**在執行期間決定下一步行動，調用工具，套用技能，在沙盒中操作檔案，並向子代理委派任務。Microsoft 負責運行該循環和沙盒；您提供知識、技能和工具。
+
+**在 Foundry（公開預覽）中**，於 2026 年 10 月 28 日宣布，該執行環境是提示代理的可選執行時環境。您的資源仍是提示代理，並且仍透過 Responses API 調用。選擇此執行時環境不會將代理轉變為託管代理。
+
+它新增內建的檔案系統、Shell、網頁擷取和子代理工具，連同支援的 MCP 工具與以`SKILL.md`資料夾打包的可重用技能。每段對話都獲分配獨立的沙盒工作區。可將此理念連結到[第12課的上下文工程](../12-context-engineering/README.md)：技能賦予代理可重用步驟及工作所需的上下文支援。
+
+**在 Copilot Studio（預覽）中**，該執行環境是標準執行環境的替代方案。您以自然語言描述代理，而不需明確撰寫對話主題。技能取代提示工具，掛勾替代主題，且內置程式碼解譯器。記憶（預覽）新增先前互動的上下文；可參閱[第13課](../13-agent-memory/README.md)了解記憶底層概念。建置、測試、評估及使用這些代理可能會消耗基於用量計費的 Copilot Credits。
+
+在選擇前請確認預覽範圍。在 Foundry 中，只有在建立代理時可選擇執行環境；無法切換既有代理，且不支援自帶模型。Copilot Studio 也於建立時選擇，但目前文件支援從標準執行環境代理建立執行環境代理；不支援返回。兩個平臺的遷移選項並非相同。Microsoft 不建議在生產工作負載中使用 Foundry 執行環境預覽。
+
+### 我應該選擇哪一種？
+
+> Q: 我的代理程式運作於 Teams 或 Outlook，我想讓 Microsoft 全權處理。
+>
+> A: 選擇採用 Microsoft 365 Copilot 引擎的宣告式代理程式。
+
+> Q: 我想要 Azure 中最快速且受控的代理程式。
+>
+> A: 從 Foundry 提示代理程式開始。
+
+> Q: 我的提示代理程式需要多步驟的檔案、工具和功能工作，且預覽版本也可以接受。
+>
+> A: 考慮使用 Microsoft Copilot harness 的提示代理程式（預覽版）。
+
+> Q: 我需要自訂的框架、狀態、中介軟體或多代理程式的協調。
+>
+> A: 選擇一個由 Foundry 托管的代理程式。
+
+> Q: 我需要自有模型和協調，但使用者是在 Microsoft 365 Copilot 中與代理程式互動。
+>
+> A: 選擇自訂引擎代理程式。
+
+經驗法則：**想讓 Microsoft 處理大腦嗎？選宣告式或提示代理程式。需要擁有大腦嗎？則選自訂引擎或托管代理程式。**此處“大腦”指的是協調，而不只是模型選擇。
+
+### 知識檢核
+
+**1. Microsoft Copilot harness 是一種新的代理程式類型嗎？**
+
+<details>
+<summary>答案</summary>
+
+不是。這是執行時的選擇；Foundry 提示代理程式依然是提示代理程式。
+</details>
+
+**2. 哪種 Foundry 代理程式類型會部署 Microsoft Agent Framework 程式碼？**
+
+<details>
+<summary>答案</summary>
+
+托管代理程式。
+</details>
+
+**3. 哪種 Microsoft 365 代理程式類型使用 Copilot 自家的協調器？**
+
+<details>
+<summary>答案</summary>
+
+宣告式代理程式。
+</details>
+
 ## 我可以直接整合現有 Azure 生態系工具，還是需要獨立解決方案？
 
 
@@ -398,9 +496,13 @@ Microsoft Agent Framework 也透過 `FoundryChatClient` 和 Azure 身份整合�
 
 ## 參考資料
 
-- <a href="https://techcommunity.microsoft.com/blog/azure-ai-services-blog/introducing-azure-ai-agent-service/4298357" target="_blank">Azure Agent Service</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework - Azure OpenAI Responses</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework 概覽</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">比較 Microsoft 365 Copilot 宣告式與自訂引擎代理程式</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service 概覽</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Microsoft Foundry 的提示代理程式</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">在提示代理程式中使用 Microsoft Copilot harness（預覽）</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Foundry 中 Microsoft Copilot harness 公告（2026 年 10 月 28 日）</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Copilot Studio 中的 Microsoft Copilot harness（預覽）</a>
 
 ## 上一課
 

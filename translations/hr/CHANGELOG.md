@@ -2,6 +2,24 @@
 
 Sve značajne promjene u tečaju **AI agenti za početnike** dokumentirane su u ovoj datoteci.
 
+## [Objavljeno] — 2026-12-02
+
+### Dodano
+
+- **Pregled Microsoft tipova agenata** u [Lekcija 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): usporedne tablice za Microsoft 365 Copilot deklarativne/prilagođene agente motora i Microsoft Foundry agente s upitima, glasovne agente te hostirane agente; smjernice za izvođenje Microsoft Copilot harness (pregled); vodič za odabir i tri pitanja za provjeru znanja.
+- **Međusobni linkovi** iz [Lekcija 01](./01-intro-to-ai-agents/README.md), [Lekcija 14](./14-microsoft-agent-framework/README.md) i [Lekcija 16](./16-deploying-scalable-agents/README.md), plus linkovi na kontekstualni inženjering i memoriju u Lekcijama 12 i 13.
+
+### Promijenjeno
+
+- **Smjernice za uslugu u Lekciji 02** sada koriste Microsoft Foundry Agent Service (ranije Azure AI Agent Service), uklanjaju opću izjavu o javnoj fazi pregleda, razlikuju V2 tehnologiju tečaja od zastarjelih primjera thread/run SDK-a i povezuju na aktualnu dokumentaciju.
+- **Smjernice za hosting u Lekciji 16** sada razlikuju vlasništvo orkestracije u hostiranom agentu od orkestracije kojom upravlja Foundry u agentu s upitima. Pregled Microsoft Copilot harness nije preporučen za produkcijske obrade radnog opterećenja.
+- **Ispravci izvornog materijala** uključuju Work IQ Dev Tools kao preporučeni profesionalni kod put za podržane Microsoft 365 deklarativne scenarije agenata te opciju Copilot Studio za stvaranje agenta punog-kodnog ovjesa iz standardnog agenta s ovjesom.
+
+### Bilješke i poznata ograničenja
+
+- Foundry deklarativni tijekovi rada (pregled) povučeni su na **1. prosinca 2026.**; pregled upućuje na orkestraciju temeljenu na kodu pomoću Microsoft Agent Framework i smjernice za migraciju.
+- Izvori provjereni na **2. prosinca 2026.**. Primjeri koda, bilježnice, ovisnosti i CI nisu promijenjeni. Prijevodi i prevedene slike ostavljaju se Co-op Translator nakon spajanja.
+
 ## [Izdano] — 2026-07-14
 
 Ovo izdanje premješta tečaj s dva novo zastarjela modela, migrira preostale bilježnice Lekcija na stabilni API Microsoft Agent Frameworka i potvrđuje Python bilježnice protiv aktivnog Microsoft Foundry postava.

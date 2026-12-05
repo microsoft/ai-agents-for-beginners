@@ -1,85 +1,104 @@
 ---
 name: local-ai-agents
 license: MIT
+description: 'Bina ejen AI lokal-pertama yang berjalan sepenuhnya pada stesen kerja
+  pembangun dengan Microsoft Foundry Local dan model pemanggilan fungsi Qwen. Merangkumi
+  Model Bahasa Kecil (SLM), titik akhir tempatan yang serasi dengan OpenAI, alat tempatan
+  yang berpasir, RAG tempatan dengan Chroma, pelayan MCP tempatan, penghalaan hibrid
+  awan/tempatan, serta pertukaran privasi/kos/talian luar. Berdasarkan Pelajaran 17
+  AI Agents for Beginners. GUNA UNTUK: menjalankan ejen secara tempatan, ejen luar
+  talian, ejen dalam peranti, Foundry Local, pemanggilan fungsi Qwen, pemanggilan
+  alat tempatan, RAG tempatan, pangkalan data vektor Chroma, pelayan MCP tempatan,
+  ejen yang mengekalkan privasi, ejen hibrid tempatan dan awan, ejen model bahasa
+  kecil, pembantu kejuruteraan di mesin saya. JANGAN GUNA UNTUK: menyebarkan ejen
+  ke awan secara berskala (gunakan deploying-scalable-agents / Pelajaran 16), membina
+  konsep ejen pertama anda (Pelajaran 01), ejen yang dihoskan di Foundry (awan), penyediaan
+  inferens sisi pelayan / kluster GPU.'
 ---
-# Membina Ejen AI Tempatan dengan Foundry Local dan Qwen
+# Mewujudkan Ejen AI Tempatan dengan Foundry Local dan Qwen
 
-> Kemahiran pendamping untuk [Pelajaran 17 – Membina Ejen AI Tempatan](../../../17-creating-local-ai-agents/README.md).
-> Gunakannya untuk membantu pelajar membina ejen yang membuat penalaran, memanggil alat, dan mencari
-> dokumentasi sepenuhnya di mesin mereka sendiri — tiada inferens awan. Berdasarkan setiap
-> cadangan kepada kandungan pelajaran dan buku nota yang boleh dijalankan.
+> Kemahiran pendamping untuk [Pelajaran 17 – Mewujudkan Ejen AI Tempatan](../../../17-creating-local-ai-agents/README.md).
+> Gunakannya untuk membantu pelajar membina ejen yang berfikir, memanggil alat, dan mencari
+> dokumentasi sepenuhnya pada mesin mereka sendiri — tiada inferens awan. Asaskan setiap
+> cadangan dalam kandungan pelajaran dan buku nota yang boleh dijalankan.
 
 ## Pencetus
 
-Aktifkan kemahiran ini apabila pelajar mahu:
-- Menjalankan ejen **sepenuhnya di peranti** untuk privasi, kos, atau sebab luar talian.
-- Menyediakan model secara tempatan dengan **Foundry Local** dan sambungkan melalui titik akhir sepadan OpenAI.
-- Menggunakan model **Qwen pemanggil fungsi** untuk menggerakkan panggilan alat tempatan yang boleh dipercayai.
+Aktifkan kemahiran ini apabila pelajar ingin:
+- Menjalankan ejen **sepenuhnya di peranti** demi privasi, kos, atau sebab tanpa sambungan.
+- Menyediakan model secara tempatan dengan **Foundry Local** dan bersambung menerusi titik akhir yang serasi OpenAI.
+- Menggunakan model **Qwen panggil-fungsi** untuk memacu panggilan alat tempatan yang boleh dipercayai.
 - Menambah **RAG tempatan** (Chroma) atau **pelayan MCP tempatan**.
 - Mereka bentuk strategi penghalaan **hibrid** tempatan/awan.
 
 ## Model mental teras
 
-SLM menukar liputan luas untuk privasi, kos, dan operasi luar talian. Strategi kemenangan:
-**biarkan SLM mengatur dan biarkan alat melakukan kerja berat.** Model
-tidak perlu *tahu* kod sumber — ia perlu tahu bila untuk memanggil
-`read_file` dan `search_docs`. Ini memanfaatkan kekuatan SLM (keputusan terhad
-seperti pemilihan alat) dan menjauhkannya dari kelemahan (pengetahuan luas, penalaran berbilang lonjak panjang).
+SLM menukar keluasan untuk privasi, kos, dan operasi tanpa sambungan. Strategi menang:
+**biarkan SLM mengorkestrasi dan biarkan alat melakukan kerja berat.** Model
+tidak perlu *mengetahui* asas kod — ia perlu tahu bila hendak memanggil
+`read_file` dan `search_docs`. Ini bermain pada kekuatan SLM (keputusan terhad
+seperti pemilihan alat) dan menjauhkannya dari kelemahan (pengetahuan luas, kerangka pemikiran pelbagai lompatan panjang).
 
 
-## Kenapa bahagian khusus ini
+## Mengapa kepingan tertentu ini
 
-- **Foundry Local** menyediakan **titik akhir HTTP sepadan OpenAI**, jadi kod ejen awan boleh dipindahkan hanya dengan menukar `base_url` (dan menggunakan kunci API tempatan palsu). Ia juga memilih binaan terbaik (CPU/GPU/NPU) untuk mesin itu secara automatik.
-- Model **Qwen** dilatih untuk pemanggilan fungsi dan menghasilkan panggilan alat yang teratur secara konsisten — inilah yang menjadikan model *chat* tempatan menjadi *agen* tempatan.
-- **Chroma** berjalan dalam proses dan menyimpan vektor di cakera, jadi keseluruhan saluran RAG (embed → simpan → ambil → beri alasan) kekal tempatan.
-- **MCP** adalah pengangkut, bukan perkhidmatan awan: pelayan MCP boleh dijalankan secara tempatan melalui `stdio`.
+- **Foundry Local** mendedahkan **titik akhir HTTP serasi OpenAI**, jadi kod ejen awan dipindahkan dengan menukar hanya `base_url` (dan menggunakan kunci API tempat letak tempatan). Ia juga secara automatik memilih binaan terbaik (CPU/GPU/NPU) untuk mesin itu.
+- Model **Qwen** dilatih untuk panggilan fungsi dan menghasilkan panggilan alat yang terbentuk dengan baik secara konsisten — inilah yang mengubah model *chat* tempatan menjadi ejen *tempatan*.
+- **Chroma** berjalan dalam proses dan menyimpan vektor pada cakera, jadi keseluruhan saluran RAG (embed → simpan → ambil → berfikir) kekal tempatan.
+- **MCP** adalah pengangkut, bukan perkhidmatan awan: pelayan MCP boleh berjalan secara tempatan melalui `stdio`.
 
 ## Keperluan pemasangan
 
 ```bash
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager  # foundry-local-sdk 2.x
 from openai import OpenAI
 
-manager = FoundryLocalManager("qwen2.5-7b-instruct")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # pemegang tempat setempat
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM adalah minimum yang realistik; GPU/NPU membantu tetapi tidak diwajibkan.
+~8 GB RAM adalah minimum yang realistik; GPU/NPU membantu tetapi tidak wajib.
 
-## Corak utama untuk ditiru
+## Corak utama untuk ditonjolkan semula
 
 Tunjukkan pelajar kepada buku nota
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Alat dalam sandbox**: setiap alat fail menyelesaikan laluan dan menolak apa-apa di luar akar projek tunggal — walaupun secara tempatan, alat dijalankan dengan kebenaran pengguna.
-- **Gelung pemanggilan alat**: daftarkan alat dengan skema alat OpenAI, jalankan alat yang diminta secara tempatan, beri maklum balas hasil, ulang sehingga jawapan akhir.
-- **RAG tempatan**: kemas kini dokumen ke dalam koleksi Chroma; `search_docs` mengembalikan pecahan utama-k.
-- **MCP tempatan**: sambungkan ke pelayan tempatan melalui `stdio`; tetapkan skop ke direktori projek dan sahkan outputnya.
+- **Alat berpasir**: setiap alat fail menyelesaikan laluan dan menolak apa-apa di luar akar projek tunggal — walaupun secara tempatan, alat berjalan dengan kebenaran pengguna.
+- **Gelung panggilan alat**: daftar alat dengan skema alat OpenAI, jalankan alat yang diminta secara tempatan, berikan hasil kembali, ulang sehingga jawapan akhir diperoleh.
+- **RAG tempatan**: tambahkan dokumen ke dalam koleksi Chroma; `search_docs` mengembalikan kepingan top-k.
+- **MCP tempatan**: sambung ke pelayan tempatan melalui `stdio`; fokuskan pada direktori projek dan sahkan keluarannya.
 
 ## Penghalaan hibrid (tempatan sebagai salah satu model)
 
-| Situasi | Di mana ia dijalankan |
+| Situasi | Tempat ianya dijalankan |
 |-----------|---------------|
 | Data sensitif / luar talian | SLM Tempatan |
-| Tugasan mudah dan terhad | SLM Tempatan (murah, cepat) |
-| Penalaran banyak lonjak yang sukar pada data tidak sensitif | Model awan |
-| Gangguan awan | SLM Tempatan (penurunan kualiti secara terkawal) |
+| Tugas mudah, terhad | SLM Tempatan (murah, pantas) |
+| Pemikiran multi-lompatan sukar pada data tidak sensitif | Model Awan |
+| Gangguan awan | SLM Tempatan (penurunan bertahap yang baik) |
 
 Ini mencerminkan idea penghalaan model dari Pelajaran 16, dengan stesen kerja sebagai salah
-satu laluan. Pilih reka bentuk yang kembali ke tempatan supaya ejen menurun kualiti
-daripada gagal sepenuhnya.
+satu laluan. Utamakan reka bentuk yang kembali kepada tempatan supaya ejen menurun
+kualitinya daripada gagal sepenuhnya.
 
-## Panduan untuk pembantu
+## Garis panduan untuk pembantu
 
-- Kekalkan setiap operasi fail/alat yang dihadkan kepada direktori projek berpasir.
-- Jangan hantar kod atau data ke awan apabila tujuan dinyatakan pelajar adalah privasi/luar talian — pastikan seluruh saluran kekal tempatan.
-- Tetapkan jangkaan realistik untuk kualiti SLM; bergantung pada alat dan RAG daripada pengetahuan model yang diingati.
-- Perhatikan bahawa Pelajaran 17 **tiada** titik akhir Respons Foundry, jadi tindakan ujian asap awan tidak terpakai — sahkan dengan menjalankan buku nota secara tempatan.
+- Pastikan setiap operasi fail/alat tertakluk kepada direktori projek berpasir.
+- Jangan hantarkan kod atau data ke awan apabila matlamat pelajar dinyatakan adalah privasi/luar talian — pastikan keseluruhan saluran setempat.
+- Tetapkan jangkaan realistik untuk kualiti SLM; bergantung kepada alat dan RAG daripada pengetahuan yang diingati model.
+- Ambil perhatian bahawa Pelajaran 17 tidak mempunyai titik akhir Foundry Responses, jadi tindakan ujian asap awan tidak terpakai — sahkan dengan menjalankan buku nota secara tempatan.
 
 ---
 

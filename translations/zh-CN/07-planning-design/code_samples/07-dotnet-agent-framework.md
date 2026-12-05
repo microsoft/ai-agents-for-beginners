@@ -1,16 +1,16 @@
-# 🎯 使用 Azure OpenAI (Responses API) 进行规划与设计模式 (.NET)
+# 🎯 使用 Azure OpenAI （Responses API）进行规划与设计模式 (.NET)
 
 ## 📋 学习目标
 
-本笔记本演示了使用 Microsoft Agent Framework 在 .NET 中结合 Azure OpenAI (Responses API) 构建智能代理的企业级规划和设计模式。您将学习如何创建能够分解复杂问题、规划多步解决方案，并利用 .NET 企业功能执行复杂工作流的代理。
+本笔记本演示了使用 Microsoft Agent Framework 结合 .NET 和 Azure OpenAI（Responses API）构建智能代理的企业级规划与设计模式。您将学习如何创建能够拆解复杂问题、规划多步解决方案并利用 .NET 企业功能执行复杂工作流的代理。
 
-## ⚙️ 前提条件及设置
+## ⚙️ 前置条件及设置
 
 **开发环境：**
 - .NET 9.0 SDK 或更高版本
 - Visual Studio 2022 或带有 C# 扩展的 VS Code
-- 拥有 Azure 订阅，并配置了 Azure OpenAI 资源及模型部署
-- Azure CLI — 使用 `az login` 登录
+- 拥有 Azure OpenAI 资源和模型部署的 Azure 订阅
+- Azure CLI —— 使用 `az login` 登录
 
 **所需依赖：**
 ```xml
@@ -30,17 +30,17 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## 运行代码
 
-本课程包含一个 .NET 单文件应用实现。运行方式：
+本课包含一个 .NET 单文件应用实现。运行方法：
 
 ```bash
-# 使文件可执行（Linux/macOS）
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# 运行应用程序
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
-或者使用 dotnet run 命令：
+或使用 dotnet run 命令：
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -48,19 +48,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## 代码实现
 
-详细实现位于 `07-dotnet-agent-framework.cs`，示范：
+完整实现可在 `07-dotnet-agent-framework.cs` 找到，示例内容包括：
 
-- 通过 DotNetEnv 加载环境配置
+- 使用 DotNetEnv 加载环境配置
 - 配置 Azure OpenAI 客户端并使用 `GetChatClient().AsAIAgent()` 创建 AI 代理
-- 使用 JSON 序列化定义结构化数据模型（Plan 和 TravelPlan）
-- 创建输出结构化且使用 JSON 模式的 AI 代理
+- 定义带有 JSON 序列化的结构化数据模型（Plan 和 TravelPlan）
+- 使用 JSON Schema 创建带结构化输出的 AI 代理
 - 执行带类型安全响应的规划请求
 
 ## 关键概念
 
 ### 使用类型安全模型进行结构化规划
 
-代理使用 C# 类定义规划输出的结构：
+代理使用 C# 类来定义规划输出的结构：
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### 用于结构化输出的 JSON 模式
+### 用于结构化输出的 JSON Schema
 
-代理配置为返回符合 TravelPlan 模式的响应：
+代理被配置为返回符合 TravelPlan 架构的响应：
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### 规划代理指令
+### 规划代理说明
 
-代理充当协调者，将任务分配给专门的子代理：
+规划者通过 `ChatOptions.Instructions` 接收路由指令，并使用这些指令将子任务分配给以下代理。
 
-- FlightBooking：负责预订航班及提供航班信息
-- HotelBooking：负责预订酒店及提供酒店信息
-- CarRental：负责租车及提供租车信息
-- ActivitiesBooking：负责预订活动及提供活动信息
-- DestinationInfo：负责提供目的地信息
-- DefaultAgent：负责处理通用请求
+- FlightBooking：用于预订航班和提供航班信息
+- HotelBooking：用于预订酒店和提供酒店信息
+- CarRental：用于预订汽车和提供租车信息
+- ActivitiesBooking：用于预订活动和提供活动信息
+- DestinationInfo：用于提供目的地信息
+- DefaultAgent：用于处理一般请求
 
 ## 预期输出
 
-运行代理并发出旅行规划请求时，代理会分析请求并生成结构化计划，合理分配任务给专门代理，格式为符合 TravelPlan 模式的 JSON。
+当您运行该代理处理旅行规划请求时，它将分析请求并生成一个结构化计划，合理分配任务给各个专业代理，输出格式为符合 TravelPlan 架构的 JSON。
 
 ---
 
