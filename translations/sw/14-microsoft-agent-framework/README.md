@@ -50,7 +50,7 @@ Mfumo wa Mawakala wa Microsoft pia umeelekezwa kuwa na uwezo wa kutumiana kwa:
 
 Tuchunguze jinsi sifa hizi zinavyotumika kwa baadhi ya misingi ya msingi ya Mfumo wa Mawakala wa Microsoft.
 
-Endesha msimbo wako wa Mfumo wa Mawakala wa Microsoft mahali pako, ukaweke kwenye Microsoft Foundry kama wakala anayeendeshwa, au uunganishe na wakala wa onyo la Foundry. Kutumia wakala wa onyo kunamaanisha Foundry inaendesha uendeshaji wa wakala huyo; kuweka wakala anayeendeshwa kunamaanisha msimbo wako unamiliki uendeshaji wakati Foundry inasimamia kustawisha. Angalia [Aina za mawakala wa Microsoft kwa muhtasari katika Somo la 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) kutofautisha chaguo lako la mfumo na chaguo la wakati wa uendeshaji na kustawisha.
+Endesha msimbo wako wa Mfumo wa Mawakala wa Microsoft mahali pako, ukaweke kwenye Microsoft Foundry kama wakala anayeendeshwa, au uunganishe na wakala wa onyo la Foundry. Kutumia wakala wa onyo kunamaanisha Foundry inaendesha uendeshaji wa wakala huyo; kuweka wakala anayeendeshwa kunamaanisha msimbo wako unamiliki uendeshaji wakati Foundry inasimamia kustawisha. Angalia [Aina za mawakala wa Microsoft kwa muhtasari katika Somo la 02](../02-explore-agentic-frameworks/README.md#aina-za-maajenti-za-microsoft-kwa-muhtasari) kutofautisha chaguo lako la mfumo na chaguo la wakati wa uendeshaji na kustawisha.
 
 ## Misingi Muhimu ya Mfumo wa Mawakala wa Microsoft
 

@@ -63,7 +63,7 @@ Prototipo agentas ir gamybos agentas dalijasi ta pačia pagrindine ciklo strukt�
 
 Yra trys dažnai derinami modeliai.
 
-Prieš pasirinkdami gamybos vykdymo aplinką, palyginkite [Microsoft agentų tipus apžvelgiamoje 2 pamokoje](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Pasirinkite Foundry komandų agentą, kai pakanka modelio, instrukcijų ir įrankių, arba talpinamą agentą, kai jums reikia savo sistemos, būsenos, tarpinio sluoksnio ar kelių agentų orkestravimo. Komandų agentas su Microsoft Copilot įranga (peržiūra) priduria valdomą daugiapakopį failų, įrankių ir įgūdžių darbą, bet Microsoft nerekomenduoja šios peržiūros gamybos apkrovoms. Įranga yra vykdymo pasirinkimas komandų agentui, o ne atskiras agento tipas.
+Prieš pasirinkdami gamybos vykdymo aplinką, palyginkite [Microsoft agentų tipus apžvelgiamoje 2 pamokoje](../02-explore-agentic-frameworks/README.md#microsoft-agentų-tipai-apžvalgoje). Pasirinkite Foundry komandų agentą, kai pakanka modelio, instrukcijų ir įrankių, arba talpinamą agentą, kai jums reikia savo sistemos, būsenos, tarpinio sluoksnio ar kelių agentų orkestravimo. Komandų agentas su Microsoft Copilot įranga (peržiūra) priduria valdomą daugiapakopį failų, įrankių ir įgūdžių darbą, bet Microsoft nerekomenduoja šios peržiūros gamybos apkrovoms. Įranga yra vykdymo pasirinkimas komandų agentui, o ne atskiras agento tipas.
 
 ### 1. Kliento talpinami agentai
 

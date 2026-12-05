@@ -50,7 +50,7 @@ O Microsoft Agent Framework está também focado em ser interoperável por:
 
 Vamos ver como estas funcionalidades são aplicadas a alguns dos conceitos centrais do Microsoft Agent Framework.
 
-Execute o seu código Microsoft Agent Framework localmente, implante-o na Microsoft Foundry como agente alojado, ou conecte-o a um agente de prompt Foundry. Usar um agente de prompt significa que o Foundry executa a orquestração desse agente; implantar um agente alojado significa que o seu código gere a orquestração enquanto o Foundry gere a hospedagem. Reveja [Tipos de agentes Microsoft num relance na Lição 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) para separar a sua escolha de framework da sua escolha de runtime e hosting.
+Execute o seu código Microsoft Agent Framework localmente, implante-o na Microsoft Foundry como agente alojado, ou conecte-o a um agente de prompt Foundry. Usar um agente de prompt significa que o Foundry executa a orquestração desse agente; implantar um agente alojado significa que o seu código gere a orquestração enquanto o Foundry gere a hospedagem. Reveja [Tipos de agentes Microsoft num relance na Lição 02](../02-explore-agentic-frameworks/README.md#tipos-de-agentes-microsoft-de-um-olhar) para separar a sua escolha de framework da sua escolha de runtime e hosting.
 
 ## Conceitos-chave do Microsoft Agent Framework
 

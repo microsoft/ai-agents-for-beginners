@@ -50,7 +50,7 @@ Microsoft Agent Framework ក៏ផ្តោតលើការអាចប្រ
 
 តោះមកមើលរបៀបដែលលក្ខណៈទាំងនេះត្រូវបានអនុវត្តទៅលើគំនិតសំខាន់ៗមួយចំនួននៃ Microsoft Agent Framework។
 
-រត់កូដ Microsoft Agent Framework របស់អ្នកនៅក្នុងតំបន់មួយក្រោមលីកាព្យ locally, បញ្ចូនវាទៅ Microsoft Foundry ជាពាក្យ ដែលតំណាងឲ្យនាវិក hosted, ឬភ្ជាប់វានឹងនាវិកបញ្ជី Foundry prompt agent។ ការប្រើនាវិកបញ្ជី prompt agent មានន័យថា Foundry ត្រូវរត់ការគ្រប់គ្រងនាវិកនោះ; ការបញ្ចូននាវិក hosted មានន័យថា កូដរបស់អ្នកគ្រប់គ្រងការគ្រប់គ្រង ខណៈ Foundry គ្រប់គ្រងការតាំងតាំង។ ពិនិត្យមើល [ប្រភេទនាវិក Microsoft ក្នុងមើលឃើញលឿននៅ Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) ដើម្បីបែងចែកជម្រើស framework ពីជម្រើស runtime និង hosting របស់អ្នក។
+រត់កូដ Microsoft Agent Framework របស់អ្នកនៅក្នុងតំបន់មួយក្រោមលីកាព្យ locally, បញ្ចូនវាទៅ Microsoft Foundry ជាពាក្យ ដែលតំណាងឲ្យនាវិក hosted, ឬភ្ជាប់វានឹងនាវិកបញ្ជី Foundry prompt agent។ ការប្រើនាវិកបញ្ជី prompt agent មានន័យថា Foundry ត្រូវរត់ការគ្រប់គ្រងនាវិកនោះ; ការបញ្ចូននាវិក hosted មានន័យថា កូដរបស់អ្នកគ្រប់គ្រងការគ្រប់គ្រង ខណៈ Foundry គ្រប់គ្រងការតាំងតាំង។ ពិនិត្យមើល [ប្រភេទនាវិក Microsoft ក្នុងមើលឃើញលឿននៅ Lesson 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) ដើម្បីបែងចែកជម្រើស framework ពីជម្រើស runtime និង hosting របស់អ្នក។
 
 ## គំនិតសំខាន់ៗនៃ Microsoft Agent Framework
 

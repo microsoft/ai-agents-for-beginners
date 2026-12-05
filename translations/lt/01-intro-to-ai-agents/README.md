@@ -71,7 +71,7 @@ Ne visi agentai sukurti vienodai. Štai pagrindinių tipų apžvalga, naudojant 
 | **Hierarchiniai agentai** | Aukšto lygio agentas darbus skirsto į potikslus ir perduoda žemesnio lygio agentams. | Užklausa "atšaukti kelionę" padalijama į: atšaukti skrydį, atšaukti viešbutį, atšaukti automobilių nuomą — kiekvieną aptarnauja subagentas. |
 | **Daugiagentinės sistemos (MAS)** | Keli nepriklausomi agentai dirba kartu (arba konkuruoja). | Bendradarbiaujantys: atskiri agentai rūpinasi viešbučiais, skrydžiais ir pramogomis. Konkurencingi: keli agentai varžosi, kas geriausią kainą pasiūlys už viešbučio kambarius. |
 
-„Microsoft“ platformos taip pat skirsto agentus pagal tai, kas valdo orkestraciją — logiką, nusprendžiančią, koks žingsnis bus vykdomas toliau. Šie platformos pasirinkimai yra atskiri nuo aukščiau aprašytų elgesio tipų: jūsų kelionių asistentas gali naudotis „Microsoft“ orkestracija arba jūsų pačių kodu. Palyginkite galimybes [Microsoft agentų tipų apžvalgoje 02 pamokoje](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+„Microsoft“ platformos taip pat skirsto agentus pagal tai, kas valdo orkestraciją — logiką, nusprendžiančią, koks žingsnis bus vykdomas toliau. Šie platformos pasirinkimai yra atskiri nuo aukščiau aprašytų elgesio tipų: jūsų kelionių asistentas gali naudotis „Microsoft“ orkestracija arba jūsų pačių kodu. Palyginkite galimybes [Microsoft agentų tipų apžvalgoje 02 pamokoje](../02-explore-agentic-frameworks/README.md#microsoft-agentų-tipai-apžvalgoje).
 
 ---
 

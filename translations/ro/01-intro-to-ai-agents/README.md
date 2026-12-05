@@ -71,7 +71,7 @@ Nu toți agenții sunt construiți la fel. Iată o clasificare a principalelor t
 | **Agenți ierarhici** | Un agent de nivel înalt împarte munca în subtascuri și deleagă subagenților. | O solicitare „anulează călătoria” este împărțită în: anulează zborul, anulează hotelul, anulează mașina — fiecare gestionată de un subagent. |
 | **Sisteme multi-agent (MAS)** | Mai mulți agenți independenți lucrează împreună (sau concurează). | Cooperativ: agenți separați gestionează hotelurile, zborurile și divertismentul. Competitiv: mai mulți agenți concurează să umple camerele la hotel la cel mai bun preț. |
 
-Platformele Microsoft clasifică agenții și după cine controlează orchestrarea — logica care decide care pas urmează. Aceste alegeri ale platformei sunt separate de tipurile bazate pe comportament de mai sus: asistentul tău de călătorii poate folosi orchestrarea Microsoft sau propriul tău cod. Compară opțiunile în [Tipuri de agenți Microsoft pe scurt în Lecția 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Platformele Microsoft clasifică agenții și după cine controlează orchestrarea — logica care decide care pas urmează. Aceste alegeri ale platformei sunt separate de tipurile bazate pe comportament de mai sus: asistentul tău de călătorii poate folosi orchestrarea Microsoft sau propriul tău cod. Compară opțiunile în [Tipuri de agenți Microsoft pe scurt în Lecția 02](../02-explore-agentic-frameworks/README.md#tipuri-de-agenți-microsoft-pe-scurt).
 
 ---
 

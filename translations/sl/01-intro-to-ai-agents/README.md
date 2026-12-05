@@ -71,7 +71,7 @@ Agentov ni vseh zgrajenih enako. Tukaj je razčlenitev glavnih vrst na primeru p
 | **Hierarhični agenti** | Visokonivojski agent deli delo na podnaloge in delegira nižjim agentom. | Zahtevek "prekliči potovanje" razdeli na: prekini let, prekini hotel, prekini najem avtomobila — vsak pa obravnava podagent. |
 | **Večagentni sistemi (MAS)** | Več neodvisnih agentov, ki sodelujejo (ali konkurirajo). | Sodelovanje: ločeni agenti urejajo hotele, lete in zabavo. Konkurenca: več agentov tekmuje za zapolnitev hotelskih sob po najboljši ceni. |
 
-Microsoftove platforme tudi klasificirajo agente po tem, kdo vodi orkestracijo — logiko, ki odloča, kateri korak je naslednji. Te izbire platform so ločene od vedenjskih vrst zgoraj: vaš potovalni asistent lahko uporablja Microsoftovo orkestracijo ali vašo lastno kodo. Primerjajte možnosti v [Vrste Microsoft agentov na hitro v Lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Microsoftove platforme tudi klasificirajo agente po tem, kdo vodi orkestracijo — logiko, ki odloča, kateri korak je naslednji. Te izbire platform so ločene od vedenjskih vrst zgoraj: vaš potovalni asistent lahko uporablja Microsoftovo orkestracijo ali vašo lastno kodo. Primerjajte možnosti v [Vrste Microsoft agentov na hitro v Lekciji 02](../02-explore-agentic-frameworks/README.md#pregled-microsoftovih-vrst-agentov).
 
 ---
 

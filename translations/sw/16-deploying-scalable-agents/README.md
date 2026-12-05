@@ -63,7 +63,7 @@ Kumbuka jedwali hili. Kila sehemu hapa chini inalingana na safu moja ya hizi.
 
 Kuna mifumo mitatu utakayotumia, mara nyingi kwa pamoja.
 
-Kabla ya kuchagua runtime ya uzalishaji, linganisha [aina za mawakala wa Microsoft kwa haraka katika Somo 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Chagua wakala wa Foundry wa prompt wakati mfano, maagizo, na zana ni za kutosha, au wakala mwenyeji wakati unahitaji mfumo wako mwenyewe, hali, middleware, au uendeshaji wa mawakala wengi. Wakala wa prompt na mhasibu wa Microsoft Copilot (preview) huongeza kazi za faili, zana, na ujuzi zilizoendeshwa, lakini Microsoft haishauri preview hii kwa mzigo wa uzalishaji. Mhasibu ni chaguo la runtime la wakala wa prompt, si aina tofauti ya wakala.
+Kabla ya kuchagua runtime ya uzalishaji, linganisha [aina za mawakala wa Microsoft kwa haraka katika Somo 02](../02-explore-agentic-frameworks/README.md#aina-za-maajenti-za-microsoft-kwa-muhtasari). Chagua wakala wa Foundry wa prompt wakati mfano, maagizo, na zana ni za kutosha, au wakala mwenyeji wakati unahitaji mfumo wako mwenyewe, hali, middleware, au uendeshaji wa mawakala wengi. Wakala wa prompt na mhasibu wa Microsoft Copilot (preview) huongeza kazi za faili, zana, na ujuzi zilizoendeshwa, lakini Microsoft haishauri preview hii kwa mzigo wa uzalishaji. Mhasibu ni chaguo la runtime la wakala wa prompt, si aina tofauti ya wakala.
 
 ### 1. Mawakala Wenyeji wa Mteja
 

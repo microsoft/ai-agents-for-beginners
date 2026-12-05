@@ -71,7 +71,7 @@ Nem minden ügynök épül ugyanúgy. Íme a fő típusok egy utazási foglaló 
 | **Hierarchikus Ügynökök** | Egy magasabb szintű ügynök részt feladatokra bont és al-ügynökökre delegál. | "Utazás lemondása" kérés szétbontódik: járat lemondása, szálloda lemondása, autóbérlés lemondása — mindet egy-egy al-ügynök kezeli. |
 | **Több Ügynökös Rendszerek (MAS)** | Több független ügynök dolgozik együtt (vagy versenyez). | Együttműködés: külön ügynökök kezelik a szállodát, járatokat és szórakozást. Verseny: több ügynök verseng a legjobb áron szállodai szobákért. |
 
-A Microsoft platformjai szintén az alapján osztályozzák az ügynököket, hogy ki végzi az összehangolást — azt az logikát, ami eldönti, melyik lépés következik. Ezek a platformválasztások különállnak a fent említett viselkedés-alapú típusoktól: az utazási asszisztensed használhatja a Microsoft vezérlését vagy a saját kódodat. Hasonlítsd össze a lehetőségeket a [Microsoft ügynöktípusok pillantásra a 2. órában](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+A Microsoft platformjai szintén az alapján osztályozzák az ügynököket, hogy ki végzi az összehangolást — azt az logikát, ami eldönti, melyik lépés következik. Ezek a platformválasztások különállnak a fent említett viselkedés-alapú típusoktól: az utazási asszisztensed használhatja a Microsoft vezérlését vagy a saját kódodat. Hasonlítsd össze a lehetőségeket a [Microsoft ügynöktípusok pillantásra a 2. órában](../02-explore-agentic-frameworks/README.md#áttekintés-a-microsoft-ügynöktípusokról).
 
 ---
 

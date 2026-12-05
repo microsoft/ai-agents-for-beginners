@@ -63,7 +63,7 @@ Ten esta tabla en mente. Cada sección a continuación corresponde a una de esta
 
 Hay tres patrones que usarás, a menudo en combinación.
 
-Antes de elegir un entorno de ejecución para producción, compara [tipos de agentes de Microsoft de un vistazo en la Lección 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Elige un agente prompt de Foundry cuando el modelo, las instrucciones y las herramientas sean suficientes, o un agente hospedado cuando necesites tu propio marco, estado, middleware, o una orquestación multi-agente. Un agente prompt con el arnés Microsoft Copilot (vista previa) añade trabajo gestionado de múltiples pasos con archivos, herramientas y habilidades, pero Microsoft no recomienda esta vista previa para cargas de trabajo en producción. El arnés es una elección de tiempo de ejecución para un agente prompt, no un tipo de agente separado.
+Antes de elegir un entorno de ejecución para producción, compara [tipos de agentes de Microsoft de un vistazo en la Lección 02](../02-explore-agentic-frameworks/README.md#tipos-de-agentes-de-microsoft-en-un-vistazo). Elige un agente prompt de Foundry cuando el modelo, las instrucciones y las herramientas sean suficientes, o un agente hospedado cuando necesites tu propio marco, estado, middleware, o una orquestación multi-agente. Un agente prompt con el arnés Microsoft Copilot (vista previa) añade trabajo gestionado de múltiples pasos con archivos, herramientas y habilidades, pero Microsoft no recomienda esta vista previa para cargas de trabajo en producción. El arnés es una elección de tiempo de ejecución para un agente prompt, no un tipo de agente separado.
 
 ### 1. Agentes Hospedados en Cliente
 

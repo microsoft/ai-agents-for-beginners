@@ -71,7 +71,7 @@ Không phải agent nào cũng được xây dựng giống nhau. Đây là phâ
 | **Hierarchical Agents** | Một agent cấp cao chia công việc thành các nhiệm vụ phụ và giao cho agent cấp thấp hơn. | Yêu cầu "hủy chuyến đi" được chia thành: hủy chuyến bay, hủy khách sạn, hủy thuê xe — mỗi phần do agent phụ xử lý. |
 | **Multi-Agent Systems (MAS)** | Nhiều agent độc lập làm việc cùng nhau (hoặc cạnh tranh). | Hợp tác: các agent riêng biệt xử lý khách sạn, chuyến bay, giải trí. Cạnh tranh: nhiều agent cạnh tranh để fill phòng khách sạn với giá tốt nhất. |
 
-Các nền tảng Microsoft cũng phân loại agent dựa trên ai điều phối — logic quyết định bước tiếp theo là gì. Những lựa chọn nền tảng này khác với các loại dựa trên hành vi đã nêu trên: trợ lý du lịch của bạn có thể dùng điều phối của Microsoft hoặc mã của bạn. So sánh các lựa chọn trong [Các loại agent Microsoft trong Bài học 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Các nền tảng Microsoft cũng phân loại agent dựa trên ai điều phối — logic quyết định bước tiếp theo là gì. Những lựa chọn nền tảng này khác với các loại dựa trên hành vi đã nêu trên: trợ lý du lịch của bạn có thể dùng điều phối của Microsoft hoặc mã của bạn. So sánh các lựa chọn trong [Các loại agent Microsoft trong Bài học 02](../02-explore-agentic-frameworks/README.md#các-loại-đại-lý-microsoft-trong-nháy-mắt).
 
 ---
 

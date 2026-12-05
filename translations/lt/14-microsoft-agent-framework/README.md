@@ -50,7 +50,7 @@ Microsoft Agent Framework taip pat siekia būti suderinamas per:
 
 Pažiūrėkime, kaip šios funkcijos pritaikomos kai kuriems pagrindiniams Microsoft Agent Framework konceptams.
 
-Vykdykite savo Microsoft Agent Framework kodą vietoje, dislokuokite jį Microsoft Foundry kaip talpinamą agentą arba prisijunkite prie Foundry įspėjamojo agento. Naudojant įspėjamąjį agentą, Foundry valdo to agento orkestraciją; dislokuojant talpinamą agentą, orkestracija yra jūsų kode, o Foundry rūpinasi talpinimu. Peržiūrėkite [Microsoft agentų tipų apžvalgą 2 pamokoje](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance), kad atskirtumėte savo karkaso pasirinkimą nuo vykdymo ir talpinimo pasirinkimų.
+Vykdykite savo Microsoft Agent Framework kodą vietoje, dislokuokite jį Microsoft Foundry kaip talpinamą agentą arba prisijunkite prie Foundry įspėjamojo agento. Naudojant įspėjamąjį agentą, Foundry valdo to agento orkestraciją; dislokuojant talpinamą agentą, orkestracija yra jūsų kode, o Foundry rūpinasi talpinimu. Peržiūrėkite [Microsoft agentų tipų apžvalgą 2 pamokoje](../02-explore-agentic-frameworks/README.md#microsoft-agentų-tipai-apžvalgoje), kad atskirtumėte savo karkaso pasirinkimą nuo vykdymo ir talpinimo pasirinkimų.
 
 ## Pagrindinės Microsoft Agent Framework sąvokos
 

@@ -71,7 +71,7 @@ No be all agents dey build the same way. See breakdown of di main types, use tra
 | **Hierarchical Agents** | High-level agent break work into smaller tasks and give am to lower agents. | "Cancel trip" request split into: cancel flight, cancel hotel, cancel car rental — each one handled by sub-agent. |
 | **Multi-Agent Systems (MAS)** | Multiple independent agents dey work together (or dey compete). | Cooperative: separate agents handle hotels, flights, and entertainment. Competitive: multiple agents dey compete to fill hotel rooms at best price. |
 
-Microsoft platforms also dey classify agents by who dey run di orchestration — di logic wey dey decide which step go follow. These platform choices different from di behavior-based types above: your travel assistant fit use Microsoft orchestration or your own code. Compare di options for [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Microsoft platforms also dey classify agents by who dey run di orchestration — di logic wey dey decide which step go follow. These platform choices different from di behavior-based types above: your travel assistant fit use Microsoft orchestration or your own code. Compare di options for [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-kain-dem-for-eye).
 
 ---
 

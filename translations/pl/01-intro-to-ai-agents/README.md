@@ -71,7 +71,7 @@ Nie wszyscy agenci są tacy sami. Oto podział głównych typów na przykładzie
 | **Agenty hierarchiczne** | Agent wysokiego poziomu dzieli pracę na podzadania i deleguje je agentom niższego poziomu. | Prośba „anuluj podróż” dzieli się na: anuluj lot, anuluj hotel, anuluj wynajem auta — każdy obsługiwany przez pod-agenta. |
 | **Systemy wieloagentowe (MAS)** | Wielu niezależnych agentów współpracuje (lub rywalizuje). | Współpraca: oddzielni agenci zajmują się hotelami, lotami i rozrywką. Rywalizacja: wielu agentów walczy o sprzedaż pokoi hotelowych po najlepszej cenie. |
 
-Platformy Microsoft klasyfikują agentów także według tego, kto zarządza orkiestracją — logiką decydującą, który krok nastąpi jako następny. Te wybory platformy są oddzielne od powyższych typów opartych na zachowaniu: Twój asystent podróży może używać orkiestracji Microsoft lub Twojego własnego kodu. Porównaj opcje w [Typy agentów Microsoft na pierwszy rzut oka w Lekcji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Platformy Microsoft klasyfikują agentów także według tego, kto zarządza orkiestracją — logiką decydującą, który krok nastąpi jako następny. Te wybory platformy są oddzielne od powyższych typów opartych na zachowaniu: Twój asystent podróży może używać orkiestracji Microsoft lub Twojego własnego kodu. Porównaj opcje w [Typy agentów Microsoft na pierwszy rzut oka w Lekcji 02](../02-explore-agentic-frameworks/README.md#typy-agentów-microsoft-na-pierwszy-rzut-oka).
 
 ---
 

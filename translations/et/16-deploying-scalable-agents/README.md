@@ -63,7 +63,7 @@ Hoia seda tabelit meeles. Iga jaotis allpool vastab ühele nendele ridadele.
 
 On kolm mustrit, mida kasutad sageli koos.
 
-Enne tootmisrunti valimist võrdle [Microsoft agentide tüüpe ülevaatena õppetunnis 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Vali Foundry prompt agent, kui mudel, juhised ja tööriistad on piisavad, või majutatud agent, kui vajad oma raamistiku, seisundi, vahemälu või mitme agendi orkestreerimist. Prompt agent koos Microsoft Copiloti rihmaga (eelvaade) lisab hallatud mitmeastmelise faili-, tööriista- ja oskusetöö, kuid Microsoft ei soovita seda eelvaadet tootmiskoormuste jaoks. Rihm on prompt agendi jooksuaeg, mitte eraldi agendi tüüp.
+Enne tootmisrunti valimist võrdle [Microsoft agentide tüüpe ülevaatena õppetunnis 02](../02-explore-agentic-frameworks/README.md#microsofti-agentide-tüübid-ülevaatlikult). Vali Foundry prompt agent, kui mudel, juhised ja tööriistad on piisavad, või majutatud agent, kui vajad oma raamistiku, seisundi, vahemälu või mitme agendi orkestreerimist. Prompt agent koos Microsoft Copiloti rihmaga (eelvaade) lisab hallatud mitmeastmelise faili-, tööriista- ja oskusetöö, kuid Microsoft ei soovita seda eelvaadet tootmiskoormuste jaoks. Rihm on prompt agendi jooksuaeg, mitte eraldi agendi tüüp.
 
 ### 1. Kliendi majutatud agendid
 

@@ -71,7 +71,7 @@ Tidak semua agen dibuat sama. Berikut adalah rincian tipe utama, menggunakan age
 | **Hierarchical Agents** | Agen tingkat tinggi membagi pekerjaan ke subtugas dan mendelegasikan ke agen tingkat bawah. | Permintaan "batalkan perjalanan" dibagi menjadi: batalkan penerbangan, batalkan hotel, batalkan sewa mobil — masing-masing ditangani oleh sub-agen. |
 | **Multi-Agent Systems (MAS)** | Beberapa agen independen bekerja sama (atau bersaing). | Kooperatif: agen terpisah menangani hotel, penerbangan, dan hiburan. Kompetitif: beberapa agen bersaing mengisi kamar hotel dengan harga terbaik. |
 
-Platform Microsoft juga mengklasifikasikan agen berdasarkan siapa yang menjalankan orkestrasi — logika yang menentukan langkah mana yang terjadi berikutnya. Pilihan platform ini terpisah dari tipe berbasis perilaku di atas: asisten perjalanan Anda bisa menggunakan orkestrasi Microsoft atau kode Anda sendiri. Bandingkan opsi di [Jenis agen Microsoft secara singkat di Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Platform Microsoft juga mengklasifikasikan agen berdasarkan siapa yang menjalankan orkestrasi — logika yang menentukan langkah mana yang terjadi berikutnya. Pilihan platform ini terpisah dari tipe berbasis perilaku di atas: asisten perjalanan Anda bisa menggunakan orkestrasi Microsoft atau kode Anda sendiri. Bandingkan opsi di [Jenis agen Microsoft secara singkat di Pelajaran 02](../02-explore-agentic-frameworks/README.md#jenis-agen-microsoft-sekilas).
 
 ---
 

@@ -71,7 +71,7 @@ Hindi pareho ang lahat ng agent. Narito ang paghahati-hati ng mga pangunahing ur
 | **Hierarchical Agents** | Isang mataas na antas na agent ang naghahati ng trabaho sa mga subtask at ipinagkakaloob ito sa mga mas mababang antas na agent. | Ang kahilingan na "kanselahin ang biyahe" ay hinahati sa: kanselahin ang flight, kanselahin ang hotel, kanselahin ang pag-upa ng sasakyan — bawat isa ay hawak ng sub-agent. |
 | **Multi-Agent Systems (MAS)** | Maraming independyenteng agent na nagtutulungan (o nagkakumpetensya). | Cooperative: magkakahiwalay na agent ang humahandle sa hotel, flight, at libangan. Competitive: maraming agent ang nakikipagkumpetensya upang mapuno ang mga silid sa hotel sa pinakamurang presyo. |
 
-Ang mga platform ng Microsoft ay nag-uuri rin ng mga agent base sa kung sino ang nagpapatakbo ng orchestration — ang lohika na nagdidikta kung anong hakbang ang susunod. Ang mga pagpipiliang ito sa platform ay hiwalay sa mga uri ng ugali na nasa itaas: ang iyong travel assistant ay maaaring gumamit ng orchestration ng Microsoft o ng sarili mong code. Ihambing ang mga opsyon sa [Mga uri ng Microsoft agent sa isang tingin sa Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Ang mga platform ng Microsoft ay nag-uuri rin ng mga agent base sa kung sino ang nagpapatakbo ng orchestration — ang lohika na nagdidikta kung anong hakbang ang susunod. Ang mga pagpipiliang ito sa platform ay hiwalay sa mga uri ng ugali na nasa itaas: ang iyong travel assistant ay maaaring gumamit ng orchestration ng Microsoft o ng sarili mong code. Ihambing ang mga opsyon sa [Mga uri ng Microsoft agent sa isang tingin sa Lesson 02](../02-explore-agentic-frameworks/README.md#mga-uri-ng-microsoft-agent-sa-isang-tingin).
 
 ---
 

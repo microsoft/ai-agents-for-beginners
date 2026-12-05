@@ -63,7 +63,7 @@ Miej tę tabelę na uwadze. Każda sekcja poniżej odpowiada jednemu z tych wier
 
 Istnieją trzy wzorce, które będziesz często stosować, czasem łącznie.
 
-Przed wyborem środowiska produkcyjnego porównaj [typy agentów Microsoft na pierwszy rzut oka w Lekcji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Wybierz agenta promptowego Foundry, gdy wystarczą model, instrukcje i narzędzia, lub hostowanego agenta, gdy potrzebujesz własnego frameworka, stanu, middleware lub orkiestracji multi-agenta. Agent promptowy z zestawem Microsoft Copilot (preview) dodaje zarządzaną wieloetapową obsługę plików, narzędzi i umiejętności, lecz Microsoft nie zaleca tej wersji podglądowej do obciążeń produkcyjnych. Zestaw to wybór środowiska wykonawczego dla agenta promptowego, a nie oddzielny typ agenta.
+Przed wyborem środowiska produkcyjnego porównaj [typy agentów Microsoft na pierwszy rzut oka w Lekcji 02](../02-explore-agentic-frameworks/README.md#typy-agentów-microsoft-na-pierwszy-rzut-oka). Wybierz agenta promptowego Foundry, gdy wystarczą model, instrukcje i narzędzia, lub hostowanego agenta, gdy potrzebujesz własnego frameworka, stanu, middleware lub orkiestracji multi-agenta. Agent promptowy z zestawem Microsoft Copilot (preview) dodaje zarządzaną wieloetapową obsługę plików, narzędzi i umiejętności, lecz Microsoft nie zaleca tej wersji podglądowej do obciążeń produkcyjnych. Zestaw to wybór środowiska wykonawczego dla agenta promptowego, a nie oddzielny typ agenta.
 
 ### 1. Agenci hostowani po stronie klienta
 

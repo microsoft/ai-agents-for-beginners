@@ -50,7 +50,7 @@ Microsoft Agent Framework fokuserar också på att vara interoperabel genom att:
 
 Låt oss titta på hur dessa funktioner tillämpas på några av kärnbegreppen i Microsoft Agent Framework.
 
-Kör din Microsoft Agent Framework-kod lokalt, distribuera den till Microsoft Foundry som en värdagent, eller anslut den till en Foundry prompt-agent. Att använda en prompt-agent innebär att Foundry kör agentens orkestrering; att distribuera en värdagent innebär att din kod hanterar orkestreringen medan Foundry ansvarar för hosting. Granska [Microsoft agenttyper i översikt i Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) för att särskilja ditt ramverksval från dina runtime- och hostingval.
+Kör din Microsoft Agent Framework-kod lokalt, distribuera den till Microsoft Foundry som en värdagent, eller anslut den till en Foundry prompt-agent. Att använda en prompt-agent innebär att Foundry kör agentens orkestrering; att distribuera en värdagent innebär att din kod hanterar orkestreringen medan Foundry ansvarar för hosting. Granska [Microsoft agenttyper i översikt i Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agenttyper-i-korthet) för att särskilja ditt ramverksval från dina runtime- och hostingval.
 
 ## Nyckelbegrepp i Microsoft Agent Framework
 

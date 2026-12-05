@@ -50,7 +50,7 @@ Microsoft Agent Framework richt zich ook op interoperabiliteit door:
 
 Laten we bekijken hoe deze functies worden toegepast op enkele kernconcepten van Microsoft Agent Framework.
 
-Voer je Microsoft Agent Framework-code lokaal uit, zet het uit als een gehoste agent in Microsoft Foundry of verbind het met een Foundry prompt agent. Het gebruik van een prompt agent betekent dat Foundry de orkestratie van die agent runt; bij het implementeren van een gehoste agent beheert je code zelf de orkestratie terwijl Foundry de hosting verzorgt. Bekijk [Microsoft agent types in Vogelvlucht in Les 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) om je frameworkkeuze te scheiden van je runtime- en hostingopties.
+Voer je Microsoft Agent Framework-code lokaal uit, zet het uit als een gehoste agent in Microsoft Foundry of verbind het met een Foundry prompt agent. Het gebruik van een prompt agent betekent dat Foundry de orkestratie van die agent runt; bij het implementeren van een gehoste agent beheert je code zelf de orkestratie terwijl Foundry de hosting verzorgt. Bekijk [Microsoft agent types in Vogelvlucht in Les 02](../02-explore-agentic-frameworks/README.md#microsoft-agenttypes-in-één-oogopslag) om je frameworkkeuze te scheiden van je runtime- en hostingopties.
 
 ## Kernconcepten van Microsoft Agent Framework
 

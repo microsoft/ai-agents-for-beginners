@@ -63,7 +63,7 @@ Behalten Sie diese Tabelle im Kopf. Jeder nachfolgende Abschnitt passt zu einer 
 
 Es gibt drei Muster, die Sie verwenden, oft in Kombination.
 
-Bevor Sie eine Produktionslaufzeit auswählen, vergleichen Sie [Microsoft-Agententypen im Überblick in Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Wählen Sie einen Foundry Prompt Agent, wenn Modell, Anweisungen und Werkzeuge ausreichen, oder einen gehosteten Agenten, wenn Sie Ihr eigenes Framework, Zustand, Middleware oder Multi-Agent-Orchestrierung benötigen. Ein Prompt Agent mit dem Microsoft Copilot Harness (Preview) fügt verwaltete mehrstufige Datei-, Werkzeug- und Skill-Arbeit hinzu, aber Microsoft empfiehlt diese Vorschau nicht für Produktions-Workloads. Das Harness ist eine Laufzeitwahl für einen Prompt Agent, kein eigener Agententyp.
+Bevor Sie eine Produktionslaufzeit auswählen, vergleichen Sie [Microsoft-Agententypen im Überblick in Lektion 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Wählen Sie einen Foundry Prompt Agent, wenn Modell, Anweisungen und Werkzeuge ausreichen, oder einen gehosteten Agenten, wenn Sie Ihr eigenes Framework, Zustand, Middleware oder Multi-Agent-Orchestrierung benötigen. Ein Prompt Agent mit dem Microsoft Copilot Harness (Preview) fügt verwaltete mehrstufige Datei-, Werkzeug- und Skill-Arbeit hinzu, aber Microsoft empfiehlt diese Vorschau nicht für Produktions-Workloads. Das Harness ist eine Laufzeitwahl für einen Prompt Agent, kein eigener Agententyp.
 
 ### 1. Client-gehostete Agenten
 

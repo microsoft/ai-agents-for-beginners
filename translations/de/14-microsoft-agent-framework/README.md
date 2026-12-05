@@ -50,7 +50,7 @@ Microsoft Agent Framework legt außerdem Wert auf Interoperabilität durch:
 
 Schauen wir uns an, wie diese Funktionen auf einige der Kernkonzepte des Microsoft Agent Framework angewendet werden.
 
-Führen Sie Ihren Microsoft Agent Framework-Code lokal aus, stellen Sie ihn als gehosteten Agent auf Microsoft Foundry bereit oder verbinden Sie ihn mit einem Foundry-Promptagenten. Die Verwendung eines Promptagenten bedeutet, dass Foundry die Orchestrierung dieses Agenten übernimmt; das Bereitstellen eines gehosteten Agenten bedeutet, dass Ihr Code die Orchestrierung selbst übernimmt, während Foundry das Hosting verwaltet. Überprüfen Sie die [Microsoft-Agententypen im Überblick in Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance), um Ihre Framework-Wahl von Ihren Laufzeit- und Hosting-Optionen zu trennen.
+Führen Sie Ihren Microsoft Agent Framework-Code lokal aus, stellen Sie ihn als gehosteten Agent auf Microsoft Foundry bereit oder verbinden Sie ihn mit einem Foundry-Promptagenten. Die Verwendung eines Promptagenten bedeutet, dass Foundry die Orchestrierung dieses Agenten übernimmt; das Bereitstellen eines gehosteten Agenten bedeutet, dass Ihr Code die Orchestrierung selbst übernimmt, während Foundry das Hosting verwaltet. Überprüfen Sie die [Microsoft-Agententypen im Überblick in Lektion 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance), um Ihre Framework-Wahl von Ihren Laufzeit- und Hosting-Optionen zu trennen.
 
 ## Schlüsselkonzepte des Microsoft Agent Framework
 

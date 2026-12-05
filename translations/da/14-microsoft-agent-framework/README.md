@@ -50,7 +50,7 @@ Microsoft Agent Framework fokuserer også på at være interoperabel ved at:
 
 Lad os se på, hvordan disse funktioner anvendes på nogle af kernebegreberne i Microsoft Agent Framework.
 
-Kør din Microsoft Agent Framework-kode lokalt, deployér den til Microsoft Foundry som en hostet agent, eller forbind den til en Foundry prompt-agent. Ved at bruge en prompt-agent kører Foundry den agents orkestrering; ved at deployere en hostet agent ejer din kode orkestreringen, mens Foundry håndterer hosting. Gennemgå [Microsoft agent typer på et øjeblik i Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) for at skelne dit frameworkvalg fra dine runtime- og hostingvalg.
+Kør din Microsoft Agent Framework-kode lokalt, deployér den til Microsoft Foundry som en hostet agent, eller forbind den til en Foundry prompt-agent. Ved at bruge en prompt-agent kører Foundry den agents orkestrering; ved at deployere en hostet agent ejer din kode orkestreringen, mens Foundry håndterer hosting. Gennemgå [Microsoft agent typer på et øjeblik i Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agenttyper-på-et-øjeblik) for at skelne dit frameworkvalg fra dine runtime- og hostingvalg.
 
 ## Nøglebegreber i Microsoft Agent Framework
 

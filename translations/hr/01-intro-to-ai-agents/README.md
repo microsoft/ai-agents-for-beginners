@@ -71,7 +71,7 @@ Nisu svi agenti građeni na isti način. Evo podjele glavnih vrsta, koristeći a
 | **Hijerarhijski agenti** | Visoko razina agent dijeli posao na podzadatke i delegira ih nižerazinskim agentima. | Za zahtjev "otkaži putovanje" radnje su podijeljene na: otkaži let, otkaži hotel, otkaži najam auta — svaki dio radi pod-agent. |
 | **Sustavi s više agenata (MAS)** | Više neovisnih agenata koji rade zajedno (ili se natječu). | Kooperativno: zasebni agenti rješavaju hotele, letove i zabavu. Natjecateljski: nekoliko agenata se natječe da popune hotelske sobe po najboljoj cijeni. |
 
-Microsoft platforme također klasificiraju agente po tome tko upravlja orkestracijom — logikom koja odlučuje koji će se korak dogoditi sljedeći. Ove platformske opcije su zasebne od vrsta temeljenih na ponašanju navedenih gore: vaš asistent za putovanja može koristiti Microsoftovu orkestraciju ili vlastiti kod. Usporedite opcije u [Vrste Microsoft agenata na prvi pogled u lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Microsoft platforme također klasificiraju agente po tome tko upravlja orkestracijom — logikom koja odlučuje koji će se korak dogoditi sljedeći. Ove platformske opcije su zasebne od vrsta temeljenih na ponašanju navedenih gore: vaš asistent za putovanja može koristiti Microsoftovu orkestraciju ili vlastiti kod. Usporedite opcije u [Vrste Microsoft agenata na prvi pogled u lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-tipovi-agenata-na-prvi-pogled).
 
 ---
 

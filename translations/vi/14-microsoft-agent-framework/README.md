@@ -50,7 +50,7 @@ Microsoft Agent Framework cũng tập trung vào tính tương tác bằng cách
 
 Hãy cùng xem các tính năng này được áp dụng vào một số khái niệm cốt lõi của Microsoft Agent Framework như thế nào.
 
-Chạy mã Microsoft Agent Framework của bạn cục bộ, triển khai nó lên Microsoft Foundry dưới dạng agent được lưu trữ, hoặc kết nối nó với agent khởi tạo Foundry. Sử dụng agent khởi tạo có nghĩa là Foundry điều hành điều phối của agent đó; triển khai agent được lưu trữ nghĩa là mã của bạn kiểm soát điều phối trong khi Foundry quản lý việc lưu trữ. Xem [Các loại agent Microsoft tổng quan trong Bài 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) để tách biệt lựa chọn framework của bạn với lựa chọn runtime và hosting.
+Chạy mã Microsoft Agent Framework của bạn cục bộ, triển khai nó lên Microsoft Foundry dưới dạng agent được lưu trữ, hoặc kết nối nó với agent khởi tạo Foundry. Sử dụng agent khởi tạo có nghĩa là Foundry điều hành điều phối của agent đó; triển khai agent được lưu trữ nghĩa là mã của bạn kiểm soát điều phối trong khi Foundry quản lý việc lưu trữ. Xem [Các loại agent Microsoft tổng quan trong Bài 02](../02-explore-agentic-frameworks/README.md#các-loại-đại-lý-microsoft-trong-nháy-mắt) để tách biệt lựa chọn framework của bạn với lựa chọn runtime và hosting.
 
 ## Khái niệm chính của Microsoft Agent Framework
 

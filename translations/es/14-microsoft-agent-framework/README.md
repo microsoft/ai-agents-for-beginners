@@ -50,7 +50,7 @@ Microsoft Agent Framework también está enfocado en ser interoperable mediante:
 
 Veamos cómo estas características se aplican a algunos de los conceptos centrales de Microsoft Agent Framework.
 
-Ejecuta tu código de Microsoft Agent Framework localmente, despliegalo en Microsoft Foundry como un agente alojado o conéctalo a un agente de aviso de Foundry. Usar un agente de aviso significa que Foundry ejecuta la orquestación de ese agente; desplegar un agente alojado significa que tu código controla la orquestación mientras Foundry gestiona el alojamiento. Revisa [tipos de agentes de Microsoft en resumen en la Lección 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) para separar tu elección de marco de las opciones de tiempo de ejecución y hosting.
+Ejecuta tu código de Microsoft Agent Framework localmente, despliegalo en Microsoft Foundry como un agente alojado o conéctalo a un agente de aviso de Foundry. Usar un agente de aviso significa que Foundry ejecuta la orquestación de ese agente; desplegar un agente alojado significa que tu código controla la orquestación mientras Foundry gestiona el alojamiento. Revisa [tipos de agentes de Microsoft en resumen en la Lección 02](../02-explore-agentic-frameworks/README.md#tipos-de-agentes-de-microsoft-en-un-vistazo) para separar tu elección de marco de las opciones de tiempo de ejecución y hosting.
 
 ## Conceptos clave de Microsoft Agent Framework
 

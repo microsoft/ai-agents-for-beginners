@@ -6,7 +6,7 @@ Alle belangrijke wijzigingen in de cursus **AI Agents voor Beginners** worden in
 
 ### Toegevoegd
 
-- **Overzicht Microsoft-agenttypes** in [Les 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): vergelijkingstabellen voor Microsoft 365 Copilot declaratieve/aangepaste engine agenten en Microsoft Foundry prompt-, spraakgestuurde prompt- en gehoste agenten; Microsoft Copilot harness (preview) runtime begeleiding; een keuzehulp en drie kenniscontrolevragen.
+- **Overzicht Microsoft-agenttypes** in [Les 02](./02-explore-agentic-frameworks/README.md#microsoft-agenttypes-in-één-oogopslag): vergelijkingstabellen voor Microsoft 365 Copilot declaratieve/aangepaste engine agenten en Microsoft Foundry prompt-, spraakgestuurde prompt- en gehoste agenten; Microsoft Copilot harness (preview) runtime begeleiding; een keuzehulp en drie kenniscontrolevragen.
 - **Kruisverwijzingen** vanuit [Les 01](./01-intro-to-ai-agents/README.md), [Les 14](./14-microsoft-agent-framework/README.md), en [Les 16](./16-deploying-scalable-agents/README.md), plus links naar contextengineering en geheugen in lessen 12 en 13.
 
 ### Gewijzigd

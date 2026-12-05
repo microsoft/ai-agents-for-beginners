@@ -6,7 +6,7 @@ Ang lahat ng mahahalagang pagbabago sa **AI Agents for Beginners** na kurso ay n
 
 ### Idinagdag
 
-- **Pangkalahatang-ideya ng mga uri ng ahente ng Microsoft** sa [Lesson 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): mga talahanayan ng paghahambing para sa Microsoft 365 Copilot declarative/custom engine agents at Microsoft Foundry prompt, voice-based prompt, at hosted agents; patnubay sa runtime ng Microsoft Copilot harness (preview); isang gabay sa pagpili at tatlong tanong para sa kaalaman.
+- **Pangkalahatang-ideya ng mga uri ng ahente ng Microsoft** sa [Lesson 02](./02-explore-agentic-frameworks/README.md#mga-uri-ng-microsoft-agent-sa-isang-tingin): mga talahanayan ng paghahambing para sa Microsoft 365 Copilot declarative/custom engine agents at Microsoft Foundry prompt, voice-based prompt, at hosted agents; patnubay sa runtime ng Microsoft Copilot harness (preview); isang gabay sa pagpili at tatlong tanong para sa kaalaman.
 - **Cross-links** mula sa [Lesson 01](./01-intro-to-ai-agents/README.md), [Lesson 14](./14-microsoft-agent-framework/README.md), at [Lesson 16](./16-deploying-scalable-agents/README.md), pati na rin mga link sa context engineering at memorya sa Lessons 12 at 13.
 
 ### Binago

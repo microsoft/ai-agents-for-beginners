@@ -71,7 +71,7 @@ Nem todos os agentes são construídos da mesma forma. Aqui está uma divisão d
 | **Agentes Hierárquicos** | Um agente de alto nível divide o trabalho em subtarefas e delega a agentes de nível inferior. | Um pedido de "cancelar viagem" é dividido em: cancelar voo, cancelar hotel, cancelar aluguel de carro — cada um tratado por um subagente. |
 | **Sistemas Multi-Agentes (MAS)** | Múltiplos agentes independentes trabalhando juntos (ou competindo). | Cooperativo: agentes separados cuidam de hotéis, voos e entretenimento. Competitivo: múltiplos agentes competem para preencher quartos de hotel pelo melhor preço. |
 
-Plataformas Microsoft também classificam agentes por quem executa a orquestração — a lógica que decide qual passo acontece a seguir. Essas escolhas de plataforma são separadas dos tipos baseados em comportamento acima: seu assistente de viagens pode usar a orquestração da Microsoft ou seu próprio código. Compare as opções em [Tipos de agentes Microsoft resumidos na Aula 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Plataformas Microsoft também classificam agentes por quem executa a orquestração — a lógica que decide qual passo acontece a seguir. Essas escolhas de plataforma são separadas dos tipos baseados em comportamento acima: seu assistente de viagens pode usar a orquestração da Microsoft ou seu próprio código. Compare as opções em [Tipos de agentes Microsoft resumidos na Aula 02](../02-explore-agentic-frameworks/README.md#tipos-de-agentes-microsoft-em-resumo).
 
 ---
 

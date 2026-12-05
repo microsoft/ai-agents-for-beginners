@@ -50,7 +50,7 @@ Microsoft Agent Framework keskendub ka ühilduvusele, pakkudes:
 
 Vaatame, kuidas neid funktsioone rakendatakse Microsoft Agent Frameworki põhikontseptsioonides.
 
-Käivitage oma Microsoft Agent Frameworki kood lokaalselt, juurutage see Microsoft Foundrys majutatava agendina või ühendage see Foundry prompt-agendiga. Prompt-agendi kasutamine tähendab, et Foundry käitab selle agendi orkestreerimist; majutatava agendi juurutamine tähendab, et teie kood haldab orkestreerimist, samal ajal kui Foundry juhib hostimist. Vaadake [Microsoft agentide tüübid ülevaatlikult 2. õppetüki juures](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance), et eristada raamistikuvõimalust oma käitamis- ja hostimisvalikutest.
+Käivitage oma Microsoft Agent Frameworki kood lokaalselt, juurutage see Microsoft Foundrys majutatava agendina või ühendage see Foundry prompt-agendiga. Prompt-agendi kasutamine tähendab, et Foundry käitab selle agendi orkestreerimist; majutatava agendi juurutamine tähendab, et teie kood haldab orkestreerimist, samal ajal kui Foundry juhib hostimist. Vaadake [Microsoft agentide tüübid ülevaatlikult 2. õppetüki juures](../02-explore-agentic-frameworks/README.md#microsofti-agentide-tüübid-ülevaatlikult), et eristada raamistikuvõimalust oma käitamis- ja hostimisvalikutest.
 
 ## Microsoft Agent Frameworki põhikontseptsioonid
 

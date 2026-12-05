@@ -63,7 +63,7 @@ Ha dette tabellen i tankene. Hver seksjon nedenfor svarer til en av disse radene
 
 Det er tre mønstre du vil bruke, ofte i kombinasjon.
 
-Før du velger et produksjons-runtime, sammenlign [Microsoft agenttyper på et øyeblikk i Leksjon 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Velg en Foundry prompt-agent når modell, instruksjoner og verktøy er tilstrekkelig, eller en hostet agent når du trenger ditt eget rammeverk, tilstand, mellomvare, eller multi-agent orkestrering. En prompt-agent med Microsoft Copilot-harness (forhåndsvisning) legger til administrert flertrinns fil-, verktøy- og ferdighetsarbeid, men Microsoft anbefaler ikke denne forhåndsvisningen for produksjonsarbeidsmengder. Harness er et runtime-valg for en prompt-agent, ikke en separat agenttype.
+Før du velger et produksjons-runtime, sammenlign [Microsoft agenttyper på et øyeblikk i Leksjon 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Velg en Foundry prompt-agent når modell, instruksjoner og verktøy er tilstrekkelig, eller en hostet agent når du trenger ditt eget rammeverk, tilstand, mellomvare, eller multi-agent orkestrering. En prompt-agent med Microsoft Copilot-harness (forhåndsvisning) legger til administrert flertrinns fil-, verktøy- og ferdighetsarbeid, men Microsoft anbefaler ikke denne forhåndsvisningen for produksjonsarbeidsmengder. Harness er et runtime-valg for en prompt-agent, ikke en separat agenttype.
 
 ### 1. Klient-hostede agenter
 

@@ -63,7 +63,7 @@ Gardez ce tableau en tête. Chaque section ci-dessous correspond à une de ces l
 
 Il existe trois modèles que vous utiliserez, souvent en combinaison.
 
-Avant de choisir un environnement d'exécution en production, comparez les [types d'agents Microsoft en un coup d'œil dans la leçon 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Choisissez un agent Foundry prompt lorsque le modèle, les instructions et les outils suffisent, ou un agent hébergé lorsque vous avez besoin de votre propre framework, état, middleware ou orchestration multi-agent. Un agent prompt avec le système Microsoft Copilot (aperçu) ajoute la gestion multi-étapes des fichiers, outils et compétences, mais Microsoft ne recommande pas cet aperçu pour les charges en production. Le système est un choix d'exécution pour un agent prompt, pas un type d'agent distinct.
+Avant de choisir un environnement d'exécution en production, comparez les [types d'agents Microsoft en un coup d'œil dans la leçon 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Choisissez un agent Foundry prompt lorsque le modèle, les instructions et les outils suffisent, ou un agent hébergé lorsque vous avez besoin de votre propre framework, état, middleware ou orchestration multi-agent. Un agent prompt avec le système Microsoft Copilot (aperçu) ajoute la gestion multi-étapes des fichiers, outils et compétences, mais Microsoft ne recommande pas cet aperçu pour les charges en production. Le système est un choix d'exécution pour un agent prompt, pas un type d'agent distinct.
 
 ### 1. Agents hébergés côté client
 

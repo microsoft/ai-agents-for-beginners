@@ -71,7 +71,7 @@ Tidak semua ejen dibina sama. Berikut adalah pecahan jenis utama, menggunakan ej
 | **Ejen Hierarki** | Ejen tahap tinggi pecahkan kerja kepada subtugas dan beri kepada ejen tahap rendah. | Permintaan "batalkan perjalanan" dibahagi kepada: batalkan penerbangan, batalkan hotel, batalkan sewa kereta — setiap satu diurus oleh sub-ejen. |
 | **Sistem Multi-Ejen (MAS)** | Banyak ejen bebas bekerja bersama (atau bersaing). | Kerjasama: ejen berasingan urus hotel, penerbangan, dan hiburan. Persaingan: ejen berlainan bersaing untuk isi bilik hotel dengan harga terbaik. |
 
-Platform Microsoft juga mengklasifikasikan ejen berdasarkan siapa yang mengendalikan orkestrasinya — logik yang memutuskan langkah seterusnya. Pilihan platform ini berasingan daripada jenis berdasarkan tingkah laku di atas: pembantu perjalanan anda boleh menggunakan orkestra Microsoft atau kod anda sendiri. Bandingkan pilihan dalam [Jenis ejen Microsoft secara ringkas dalam Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Platform Microsoft juga mengklasifikasikan ejen berdasarkan siapa yang mengendalikan orkestrasinya — logik yang memutuskan langkah seterusnya. Pilihan platform ini berasingan daripada jenis berdasarkan tingkah laku di atas: pembantu perjalanan anda boleh menggunakan orkestra Microsoft atau kod anda sendiri. Bandingkan pilihan dalam [Jenis ejen Microsoft secara ringkas dalam Pelajaran 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 

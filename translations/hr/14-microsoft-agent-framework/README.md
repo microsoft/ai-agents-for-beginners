@@ -50,7 +50,7 @@ Microsoft Agent Framework je također fokusiran na interoperabilnost kroz:
 
 Pogledajmo kako se ove značajke primjenjuju na neke od osnovnih koncepata Microsoft Agent Frameworka.
 
-Pokrenite svoj Microsoft Agent Framework kod lokalno, implementirajte ga kao hostiranog agenta na Microsoft Foundry ili ga povežite s Foundry agentom koji koristi prompt. Korištenje prompt agenta znači da Foundry upravlja orkestracijom tog agenta; implementacija hostiranog agenta znači da vaš kod upravlja orkestracijom dok Foundry upravlja hostingom. Pogledajte [Microsoftove tipove agenata na prvi pogled u Lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) da biste odvojili izbor okvira od izbora pokretanja i hostinga.
+Pokrenite svoj Microsoft Agent Framework kod lokalno, implementirajte ga kao hostiranog agenta na Microsoft Foundry ili ga povežite s Foundry agentom koji koristi prompt. Korištenje prompt agenta znači da Foundry upravlja orkestracijom tog agenta; implementacija hostiranog agenta znači da vaš kod upravlja orkestracijom dok Foundry upravlja hostingom. Pogledajte [Microsoftove tipove agenata na prvi pogled u Lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-tipovi-agenata-na-prvi-pogled) da biste odvojili izbor okvira od izbora pokretanja i hostinga.
 
 ## Ključni koncepti Microsoft Agent Frameworka
 

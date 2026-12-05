@@ -50,7 +50,7 @@ Microsoft Agent Framework juga fokus pada interoperabilitas dengan:
 
 Mari lihat bagaimana fitur-fitur ini diterapkan pada beberapa konsep inti Microsoft Agent Framework.
 
-Jalankan kode Microsoft Agent Framework Anda secara lokal, deploy sebagai agen yang dihosting di Microsoft Foundry, atau hubungkan ke agen prompt Foundry. Menggunakan agen prompt berarti Foundry menjalankan orkestrasi agen tersebut; mengdeploy agen yang dihosting berarti kode Anda mengelola orkestrasi sementara Foundry mengelola hosting. Tinjau [jenis agen Microsoft sekilas di Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) untuk memisahkan pilihan kerangka kerja Anda dari pilihan runtime dan hosting.
+Jalankan kode Microsoft Agent Framework Anda secara lokal, deploy sebagai agen yang dihosting di Microsoft Foundry, atau hubungkan ke agen prompt Foundry. Menggunakan agen prompt berarti Foundry menjalankan orkestrasi agen tersebut; mengdeploy agen yang dihosting berarti kode Anda mengelola orkestrasi sementara Foundry mengelola hosting. Tinjau [jenis agen Microsoft sekilas di Pelajaran 02](../02-explore-agentic-frameworks/README.md#jenis-agen-microsoft-sekilas) untuk memisahkan pilihan kerangka kerja Anda dari pilihan runtime dan hosting.
 
 ## Konsep Kunci Microsoft Agent Framework
 

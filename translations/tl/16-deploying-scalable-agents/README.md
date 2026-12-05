@@ -63,7 +63,7 @@ Tandaan ang talahanayang ito. Bawat seksyon sa ibaba ay tumutugma sa isa sa mga 
 
 May tatlong pattern na madalas mong gagamitin, madalas na kombinasyon.
 
-Bago pumili ng production runtime, ihambing ang [mga uri ng Microsoft agent sa Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Pumili ng Foundry prompt agent kung sapat na ang modelo, mga instruksyon, at mga tool, o isang hosted agent kung kailangan mo ng sarili mong framework, estado, middleware, o multi-agent orchestration. Ang prompt agent na may Microsoft Copilot harness (preview) ay nagdadagdag ng managed multi-step file, tool, at skill work, ngunit hindi inirerekomenda ng Microsoft ang preview na ito para sa mga production workload. Ang harness ay isang runtime choice para sa prompt agent, hindi isang hiwalay na uri ng agent.
+Bago pumili ng production runtime, ihambing ang [mga uri ng Microsoft agent sa Lesson 02](../02-explore-agentic-frameworks/README.md#mga-uri-ng-microsoft-agent-sa-isang-tingin). Pumili ng Foundry prompt agent kung sapat na ang modelo, mga instruksyon, at mga tool, o isang hosted agent kung kailangan mo ng sarili mong framework, estado, middleware, o multi-agent orchestration. Ang prompt agent na may Microsoft Copilot harness (preview) ay nagdadagdag ng managed multi-step file, tool, at skill work, ngunit hindi inirerekomenda ng Microsoft ang preview na ito para sa mga production workload. Ang harness ay isang runtime choice para sa prompt agent, hindi isang hiwalay na uri ng agent.
 
 ### 1. Client-Hosted Agents
 

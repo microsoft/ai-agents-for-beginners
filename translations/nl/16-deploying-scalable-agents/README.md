@@ -63,7 +63,7 @@ Houd deze tabel in gedachten. Elke onderstaande sectie correspondeert met een va
 
 Er zijn drie patronen die je gebruikt, vaak in combinatie.
 
-Voordat je een productie-runtime kiest, vergelijk [Microsoft agenttypes in één oogopslag in Les 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Kies een Foundry prompt-agent wanneer model, instructies en tools voldoende zijn, of een gehoste agent als je je eigen framework, staat, middleware of multi-agent orkestratie nodig hebt. Een prompt-agent met de Microsoft Copilot harness (preview) voegt beheerd multi-step bestand-, tool- en skillwerk toe, maar Microsoft raadt deze preview niet aan voor productie-belasting. De harness is een runtime-keuze voor een prompt-agent, geen apart agenttype.
+Voordat je een productie-runtime kiest, vergelijk [Microsoft agenttypes in één oogopslag in Les 02](../02-explore-agentic-frameworks/README.md#microsoft-agenttypes-in-één-oogopslag). Kies een Foundry prompt-agent wanneer model, instructies en tools voldoende zijn, of een gehoste agent als je je eigen framework, staat, middleware of multi-agent orkestratie nodig hebt. Een prompt-agent met de Microsoft Copilot harness (preview) voegt beheerd multi-step bestand-, tool- en skillwerk toe, maar Microsoft raadt deze preview niet aan voor productie-belasting. De harness is een runtime-keuze voor een prompt-agent, geen apart agenttype.
 
 ### 1. Client-Hosted Agents
 

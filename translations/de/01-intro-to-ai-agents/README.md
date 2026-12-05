@@ -71,7 +71,7 @@ Nicht alle Agenten sind gleich gebaut. Hier eine Übersicht der Haupttypen, mit 
 | **Hierarchische Agenten** | Ein übergeordneter Agent teilt die Arbeit in Unteraufgaben auf und delegiert an untergeordnete Agenten. | Eine „Reise stornieren“-Anfrage wird in: Flug stornieren, Hotel stornieren, Mietwagen stornieren aufgeteilt – jeder Teil von einem Unteragenten erledigt. |
 | **Multi-Agenten-Systeme (MAS)** | Mehrere unabhängige Agenten arbeiten zusammen (oder konkurrieren). | Kooperativ: Getrennte Agenten verwalten Hotels, Flüge und Unterhaltung. Konkurren: Mehrere Agenten konkurrieren, um Hotelzimmer zum besten Preis zu füllen. |
 
-Microsoft-Plattformen klassifizieren Agenten auch danach, wer die Orchestrierung übernimmt – die Logik, die entscheidet, welcher Schritt als nächstes passiert. Diese Plattformentscheidungen sind getrennt von den verhaltensbasierten Typen oben: Dein Reiseassistent könnte Microsofts Orchestrierung oder deinen eigenen Code verwenden. Vergleiche die Optionen in [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Microsoft-Plattformen klassifizieren Agenten auch danach, wer die Orchestrierung übernimmt – die Logik, die entscheidet, welcher Schritt als nächstes passiert. Diese Plattformentscheidungen sind getrennt von den verhaltensbasierten Typen oben: Dein Reiseassistent könnte Microsofts Orchestrierung oder deinen eigenen Code verwenden. Vergleiche die Optionen in [Microsoft agent types at a glance in Lesson 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 

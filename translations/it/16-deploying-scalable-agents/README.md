@@ -63,7 +63,7 @@ Tieni presente questa tabella. Ogni sezione qui sotto corrisponde a una di quest
 
 Ci sono tre modelli che userai, spesso in combinazione.
 
-Prima di scegliere un runtime di produzione, confronta i [tipi di agenti Microsoft a colpo d'occhio nella Lezione 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Scegli un agente Foundry prompt quando modello, istruzioni e strumenti sono sufficienti, o un agente ospitato quando hai bisogno del tuo framework, stato, middleware o orchestrazione multi-agente. Un agente prompt con il Microsoft Copilot harness (anteprima) aggiunge lavoro gestito multi-step su file, strumenti e capacità, ma Microsoft non raccomanda questa anteprima per carichi di lavoro di produzione. L'harness è una scelta runtime per un agente prompt, non un tipo di agente separato.
+Prima di scegliere un runtime di produzione, confronta i [tipi di agenti Microsoft a colpo d'occhio nella Lezione 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Scegli un agente Foundry prompt quando modello, istruzioni e strumenti sono sufficienti, o un agente ospitato quando hai bisogno del tuo framework, stato, middleware o orchestrazione multi-agente. Un agente prompt con il Microsoft Copilot harness (anteprima) aggiunge lavoro gestito multi-step su file, strumenti e capacità, ma Microsoft non raccomanda questa anteprima per carichi di lavoro di produzione. L'harness è una scelta runtime per un agente prompt, non un tipo di agente separato.
 
 ### 1. Agenti ospitati dal client
 

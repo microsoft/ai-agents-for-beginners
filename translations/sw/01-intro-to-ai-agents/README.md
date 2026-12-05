@@ -71,7 +71,7 @@ Si mawakala wote wamejengwa kwa namna ile ile. Hapa kuna muhtasari wa aina kuu, 
 | **Makala wa Mlolongo wa Ngazi** | Wakala wa ngazi ya juu hugawanya kazi kuwa sehemu ndogo na kuipa mawakala wa ngazi ya chini. | Oda ya "futa safari" hugawanywa: futa ndege, futa hoteli, futa kirejeo cha gari — kila mojawapo inashughulikiwa na wakala mdogo. |
 | **Mifumo ya Ma wakala Wengi (MAS)** | Mawakala huru wengi wanafanya kazi pamoja (au kushindana). | Ushirikiano: mawakala tofauti wanashughulikia hoteli, ndege, na burudani. Ushindani: mawakala wengi wanashindana kujaza vyumba vya hoteli kwa bei bora zaidi. |
 
-Majukwaa ya Microsoft pia hufafanua mawakala kwa mtu anayesimamia mchakato wa kuamua hatua inayofuatayo. Chaguo hizi ni tofauti na aina za tabia zilizo hapo juu: msaidizi wako wa safari anaweza kutumia usanidi wa Microsoft au msimbo wako mwenyewe. Linganisha chaguzi katika [aina za wakala wa Microsoft kwa mtazamo katika Somo la 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Majukwaa ya Microsoft pia hufafanua mawakala kwa mtu anayesimamia mchakato wa kuamua hatua inayofuatayo. Chaguo hizi ni tofauti na aina za tabia zilizo hapo juu: msaidizi wako wa safari anaweza kutumia usanidi wa Microsoft au msimbo wako mwenyewe. Linganisha chaguzi katika [aina za wakala wa Microsoft kwa mtazamo katika Somo la 02](../02-explore-agentic-frameworks/README.md#aina-za-maajenti-za-microsoft-kwa-muhtasari).
 
 ---
 

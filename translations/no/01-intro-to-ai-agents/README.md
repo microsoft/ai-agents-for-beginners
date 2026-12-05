@@ -71,7 +71,7 @@ Ikke alle agenter er bygget på samme måte. Her er en oversikt over hovedtypene
 | **Hierarkiske agenter** | En overordnet agent bryter opp arbeidet i deloppgaver og delegerer til lavere agenter. | En "kanseller tur"-forespørsel deles opp i: kansellere fly, kansellere hotell, kansellere leiebil — hver håndtert av en underagent. |
 | **Multi-agent systemer (MAS)** | Flere uavhengige agenter som jobber sammen (eller konkurrerer). | Samarbeid: separate agenter håndterer hotell, fly og underholdning. Konkurranse: flere agenter konkurrerer om å fylle hotellrom til best pris. |
 
-Microsoft-plattformer klassifiserer også agenter etter hvem som styrer orkestreringen — logikken som bestemmer hvilket steg som skjer neste. Disse plattformvalgene er separate fra de atferdsbaserte typene ovenfor: din reiseassistent kan bruke Microsofts orkestrering eller din egen kode. Sammenlign valgmulighetene i [Microsoft agenttyper i oversikt i Leksjon 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Microsoft-plattformer klassifiserer også agenter etter hvem som styrer orkestreringen — logikken som bestemmer hvilket steg som skjer neste. Disse plattformvalgene er separate fra de atferdsbaserte typene ovenfor: din reiseassistent kan bruke Microsofts orkestrering eller din egen kode. Sammenlign valgmulighetene i [Microsoft agenttyper i oversikt i Leksjon 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 

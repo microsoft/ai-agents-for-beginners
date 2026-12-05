@@ -63,7 +63,7 @@ Ingatlah tabel ini. Setiap bagian di bawah ini sesuai dengan salah satu baris te
 
 Ada tiga pola yang akan Anda gunakan, sering kali secara kombinasi.
 
-Sebelum memilih runtime produksi, bandingkan [tipe agen Microsoft secara sekilas di Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Pilih agen prompt Foundry ketika model, instruksi, dan alat sudah cukup, atau agen hosting ketika Anda membutuhkan framework sendiri, status, middleware, atau orkestrasi multi-agen. Agen prompt dengan harness Microsoft Copilot (pratinjau) menambahkan pekerjaan berjenjang dikelola file, alat, dan keterampilan, tetapi Microsoft tidak merekomendasikan pratinjau ini untuk beban kerja produksi. Harness adalah pilihan runtime untuk agen prompt, bukan tipe agen terpisah.
+Sebelum memilih runtime produksi, bandingkan [tipe agen Microsoft secara sekilas di Pelajaran 02](../02-explore-agentic-frameworks/README.md#jenis-agen-microsoft-sekilas). Pilih agen prompt Foundry ketika model, instruksi, dan alat sudah cukup, atau agen hosting ketika Anda membutuhkan framework sendiri, status, middleware, atau orkestrasi multi-agen. Agen prompt dengan harness Microsoft Copilot (pratinjau) menambahkan pekerjaan berjenjang dikelola file, alat, dan keterampilan, tetapi Microsoft tidak merekomendasikan pratinjau ini untuk beban kerja produksi. Harness adalah pilihan runtime untuk agen prompt, bukan tipe agen terpisah.
 
 ### 1. Agen di-host oleh Klien
 

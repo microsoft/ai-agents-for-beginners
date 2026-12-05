@@ -63,7 +63,7 @@ Zapamtite ovu tablicu. Svaki odjeljak ispod odgovara jednom od ovih redaka.
 
 Postoje tri obrasca koje ćete koristiti, često u kombinaciji.
 
-Prije nego što odaberete produkcijsko vrijeme izvođenja, usporedite [Microsoft vrste agenata na brz pogled u Lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Odaberite Foundry prompt agenta kada su model, upute i alati dovoljni, ili hostiranog agenta kada vam treba vlastiti okvir, stanje, middleware ili orkestracija više agenata. Prompt agent s Microsoft Copilot harnessom (pregled) dodaje upravljane višestepene datoteke, alate i vještine, ali Microsoft ne preporučuje ovaj pregled za produkcijska radna opterećenja. Harness je izbor vremena izvođenja za prompt agenta, ne zasebna vrsta agenta.
+Prije nego što odaberete produkcijsko vrijeme izvođenja, usporedite [Microsoft vrste agenata na brz pogled u Lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-tipovi-agenata-na-prvi-pogled). Odaberite Foundry prompt agenta kada su model, upute i alati dovoljni, ili hostiranog agenta kada vam treba vlastiti okvir, stanje, middleware ili orkestracija više agenata. Prompt agent s Microsoft Copilot harnessom (pregled) dodaje upravljane višestepene datoteke, alate i vještine, ali Microsoft ne preporučuje ovaj pregled za produkcijska radna opterećenja. Harness je izbor vremena izvođenja za prompt agenta, ne zasebna vrsta agenta.
 
 ### 1. Klijent-hostirani agenti
 

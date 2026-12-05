@@ -50,7 +50,7 @@ Microsoft Agent Framework se concentrează de asemenea pe interoperabilitate pri
 
 Să vedem cum aceste caracteristici sunt aplicate unor concepte de bază ale Microsoft Agent Framework.
 
-Rulează codul Microsoft Agent Framework local, implementează-l pe Microsoft Foundry ca agent găzduit sau conectează-l la un agent de tip prompt Foundry. Folosirea unui agent de tip prompt înseamnă că Foundry gestionează orchestrarea acelui agent; implementarea unui agent găzduit înseamnă că codul tău deține orchestrarea în timp ce Foundry se ocupă de găzduire. Consultă [tipurile de agenți Microsoft pe scurt în Lecția 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) pentru a separa alegerea framework-ului de runtime și opțiunile de găzduire.
+Rulează codul Microsoft Agent Framework local, implementează-l pe Microsoft Foundry ca agent găzduit sau conectează-l la un agent de tip prompt Foundry. Folosirea unui agent de tip prompt înseamnă că Foundry gestionează orchestrarea acelui agent; implementarea unui agent găzduit înseamnă că codul tău deține orchestrarea în timp ce Foundry se ocupă de găzduire. Consultă [tipurile de agenți Microsoft pe scurt în Lecția 02](../02-explore-agentic-frameworks/README.md#tipuri-de-agenți-microsoft-pe-scurt) pentru a separa alegerea framework-ului de runtime și opțiunile de găzduire.
 
 ## Concepte cheie ale Microsoft Agent Framework
 

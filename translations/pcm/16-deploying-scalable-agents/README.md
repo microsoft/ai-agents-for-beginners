@@ -63,7 +63,7 @@ Keep dis table for mind. Every section wey dey below na one from dis rows.
 
 Three patterns dey wey you go dey use, plenty time for combination.
 
-Before you choose production runtime, compare [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Choose Foundry prompt agent if model, instructions, and tools dey enough, or hosted agent if you need your own framework, state, middleware, or multi-agent orchestration. Prompt agent wey get Microsoft Copilot harness (preview) fit add managed multi-step file, tool, and skill work, but Microsoft no recommend dis preview for production workloads. Di harness na runtime choice for prompt agent, no be separate agent type.
+Before you choose production runtime, compare [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-kain-dem-for-eye). Choose Foundry prompt agent if model, instructions, and tools dey enough, or hosted agent if you need your own framework, state, middleware, or multi-agent orchestration. Prompt agent wey get Microsoft Copilot harness (preview) fit add managed multi-step file, tool, and skill work, but Microsoft no recommend dis preview for production workloads. Di harness na runtime choice for prompt agent, no be separate agent type.
 
 ### 1. Client-Hosted Agents
 

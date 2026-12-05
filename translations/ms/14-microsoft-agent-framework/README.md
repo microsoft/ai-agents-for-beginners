@@ -50,7 +50,7 @@ Rangka Kerja Ejen Microsoft juga memberi tumpuan kepada menjadi interoperable de
 
 Mari kita lihat bagaimana ciri-ciri ini diterapkan kepada beberapa konsep teras Rangka Kerja Ejen Microsoft.
 
-Jalankan kod Rangka Kerja Ejen Microsoft anda secara tempatan, terbitkan ia ke Microsoft Foundry sebagai ejen yang dihos, atau sambungkan ia ke ejen prompt Foundry. Menggunakan ejen prompt bermaksud Foundry mengendalikan penyelarasan ejen tersebut; penerbitan ejen yang dihos bermaksud kod anda mengawal penyelarasan manakala Foundry menguruskan pengehosan. Semak [jenis ejen Microsoft dalam Sekilas Pandang di Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) untuk memisahkan pilihan rangka kerja anda daripada pilihan masa jalan dan pengehosan anda.
+Jalankan kod Rangka Kerja Ejen Microsoft anda secara tempatan, terbitkan ia ke Microsoft Foundry sebagai ejen yang dihos, atau sambungkan ia ke ejen prompt Foundry. Menggunakan ejen prompt bermaksud Foundry mengendalikan penyelarasan ejen tersebut; penerbitan ejen yang dihos bermaksud kod anda mengawal penyelarasan manakala Foundry menguruskan pengehosan. Semak [jenis ejen Microsoft dalam Sekilas Pandang di Pelajaran 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) untuk memisahkan pilihan rangka kerja anda daripada pilihan masa jalan dan pengehosan anda.
 
 ## Konsep Utama Rangka Kerja Ejen Microsoft
 

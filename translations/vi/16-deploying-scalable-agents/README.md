@@ -63,7 +63,7 @@ Hãy nhớ bảng này. Mỗi phần dưới đây tương ứng với một tro
 
 Có ba mẫu bạn sẽ sử dụng, thường kết hợp với nhau.
 
-Trước khi chọn môi trường chạy sản xuất, so sánh [Các loại đại lý Microsoft nhìn tổng quan trong Bài học 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Chọn đại lý prompt Foundry khi mô hình, hướng dẫn và công cụ đủ, hoặc đại lý được lưu trữ khi bạn cần khung riêng, trạng thái, phần mềm trung gian hoặc phối hợp đa đại lý. Đại lý prompt với công cụ Microsoft Copilot (xem trước) thêm các bước làm việc có quản lý đa bước với tập tin, công cụ, và kỹ năng, nhưng Microsoft không khuyến nghị bản xem trước này cho khối lượng công việc sản xuất. Công cụ này là lựa chọn môi trường chạy cho đại lý prompt, không phải loại đại lý riêng.
+Trước khi chọn môi trường chạy sản xuất, so sánh [Các loại đại lý Microsoft nhìn tổng quan trong Bài học 02](../02-explore-agentic-frameworks/README.md#các-loại-đại-lý-microsoft-trong-nháy-mắt). Chọn đại lý prompt Foundry khi mô hình, hướng dẫn và công cụ đủ, hoặc đại lý được lưu trữ khi bạn cần khung riêng, trạng thái, phần mềm trung gian hoặc phối hợp đa đại lý. Đại lý prompt với công cụ Microsoft Copilot (xem trước) thêm các bước làm việc có quản lý đa bước với tập tin, công cụ, và kỹ năng, nhưng Microsoft không khuyến nghị bản xem trước này cho khối lượng công việc sản xuất. Công cụ này là lựa chọn môi trường chạy cho đại lý prompt, không phải loại đại lý riêng.
 
 ### 1. Đại lý Lưu trữ phía Khách hàng
 

@@ -63,7 +63,7 @@ Ha denna tabell i åtanke. Varje sektion nedan motsvarar en av dessa rader.
 
 Det finns tre mönster du kommer att använda, ofta i kombination.
 
-Innan du väljer en produktionskörning, jämför [Microsoft agenttyper översiktligt i Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Välj en Foundry prompt-agent när modell, instruktioner och verktyg räcker, eller en hostad agent när du behöver din egen ram, tillstånd, middleware eller multi-agent orkestrering. En prompt-agent med Microsoft Copilot-harneset (förhandsvisning) tillför hanterad flerstegsfil, verktyg och kompetensarbete, men Microsoft rekommenderar inte denna förhandsvisning för produktionsarbetsbelastningar. Harneset är ett runtimeval för prompt-agent, inte en separat agenttyp.
+Innan du väljer en produktionskörning, jämför [Microsoft agenttyper översiktligt i Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agenttyper-i-korthet). Välj en Foundry prompt-agent när modell, instruktioner och verktyg räcker, eller en hostad agent när du behöver din egen ram, tillstånd, middleware eller multi-agent orkestrering. En prompt-agent med Microsoft Copilot-harneset (förhandsvisning) tillför hanterad flerstegsfil, verktyg och kompetensarbete, men Microsoft rekommenderar inte denna förhandsvisning för produktionsarbetsbelastningar. Harneset är ett runtimeval för prompt-agent, inte en separat agenttyp.
 
 ### 1. Klienthostade agenter
 

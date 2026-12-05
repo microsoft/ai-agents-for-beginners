@@ -63,7 +63,7 @@ Un agent prototip și un agent de producție împărtășesc același ciclu prin
 
 Există trei modele pe care le veți folosi, adesea în combinație.
 
-Înainte de a alege un runtime de producție, comparați [tipurile de agenți Microsoft într-o privire în Lecția 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Alegeți un agent prompt Foundry când modelul, instrucțiunile și uneltele sunt suficiente, sau un agent găzduit când aveți nevoie de propriul framework, stare, middleware sau orchestrare multi-agent. Un agent prompt cu Microsoft Copilot harness (preview) adaugă gestionarea multi-pas a fișierelor, uneltelor și abilităților, dar Microsoft nu recomandă această versiune preview pentru sarcini de producție. Harness este o alegere de runtime pentru un agent prompt, nu un tip de agent separat.
+Înainte de a alege un runtime de producție, comparați [tipurile de agenți Microsoft într-o privire în Lecția 02](../02-explore-agentic-frameworks/README.md#tipuri-de-agenți-microsoft-pe-scurt). Alegeți un agent prompt Foundry când modelul, instrucțiunile și uneltele sunt suficiente, sau un agent găzduit când aveți nevoie de propriul framework, stare, middleware sau orchestrare multi-agent. Un agent prompt cu Microsoft Copilot harness (preview) adaugă gestionarea multi-pas a fișierelor, uneltelor și abilităților, dar Microsoft nu recomandă această versiune preview pentru sarcini de producție. Harness este o alegere de runtime pentru un agent prompt, nu un tip de agent separat.
 
 ### 1. Agenți găzduiți pe client
 

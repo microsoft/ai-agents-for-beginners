@@ -71,7 +71,7 @@ Kõik agendid ei ole loodud ühtemoodi. Siin on põhitüübid reisibroneerimise 
 | **Hierarhilised agentid** | Ülemine agent jagab töö alamosadeks ja delegeerib madalama taseme agentidele. | "Tühista reis" taotlus jaotatakse: tühista lend, tühista hotell, tühista autorent — iga osa teeb eraldi alamagent. |
 | **Mitmeagendilised süsteemid (MAS)** | Mitmed sõltumatud agendid töötavad koos (või konkureerivad). | Koostöö: eraldi agendid hoolitsevad hotellide, lendude ja meelelahutuse eest. Võistlus: mitmed agendid konkureerivad parima hinnaga hotellikohtade täitmiseks. |
 
-Microsofti platvormid liigitavad agente ka selle järgi, kes juhib orkestreerimist — loogikat, mis otsustab, milline samm toimub järgmisena. Need platvormivalikud on eraldiseisvad käitumispõhistest tüüpidest eespool: sinu reisijas saab kasutada Microsofti orkestreerimist või sinu enda koodi. Võrdle valikuid [Microsofti agentide tüübid kiirelt ülevaates õppetunnis 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Microsofti platvormid liigitavad agente ka selle järgi, kes juhib orkestreerimist — loogikat, mis otsustab, milline samm toimub järgmisena. Need platvormivalikud on eraldiseisvad käitumispõhistest tüüpidest eespool: sinu reisijas saab kasutada Microsofti orkestreerimist või sinu enda koodi. Võrdle valikuid [Microsofti agentide tüübid kiirelt ülevaates õppetunnis 02](../02-explore-agentic-frameworks/README.md#microsofti-agentide-tüübid-ülevaatlikult).
 
 ---
 

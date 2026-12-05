@@ -71,7 +71,7 @@ Kaikki agentit eivät ole samanlaisia. Tässä on erittely päälajeista käytt�
 | **Hierarkkiset agentit** | Korkean tason agentti jakaa työn alatehtäviin ja delegoi alemman tason agenteille. | "Peruuta matka" -pyyntö jaetaan: peru lennot, hotelli ja autonvuokraus — jokainen hoidetaan eri agentin toimesta. |
 | **Moni-agenttijärjestelmät (MAS)** | Useat itsenäiset agentit työskentelevät yhdessä (tai kilpailevat). | Yhteistyössä: erilliset agentit hoitavat hotellit, lennot ja viihteen. Kilpailu: useat agentit kilpailevat hotellihuoneista parhaalla hinnalla. |
 
-Microsoftin alustat luokittelevat agentit myös sen mukaan, kuka hallinnoi orkestrointia — logiikkaa, joka päättää, mikä vaihe tapahtuu seuraavaksi. Nämä alustavaihtoehdot ovat erillisiä käyttäytymispohjaisista tyypeistä yllä: matkatoimistosi voi käyttää Microsoftin orkestrointia tai omaa koodia. Vertaa vaihtoehtoja [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Microsoftin alustat luokittelevat agentit myös sen mukaan, kuka hallinnoi orkestrointia — logiikkaa, joka päättää, mikä vaihe tapahtuu seuraavaksi. Nämä alustavaihtoehdot ovat erillisiä käyttäytymispohjaisista tyypeistä yllä: matkatoimistosi voi käyttää Microsoftin orkestrointia tai omaa koodia. Vertaa vaihtoehtoja [Microsoft agent types at a glance in Lesson 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 

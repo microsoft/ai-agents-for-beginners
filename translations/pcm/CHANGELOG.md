@@ -6,7 +6,7 @@ All di tori wey change for **AI Agents for Beginners** course dey inside dis fil
 
 ### Added
 
-- **Microsoft agent types overview** for [Lesson 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): comparison tables for Microsoft 365 Copilot declarative/custom engine agents and Microsoft Foundry prompt, voice-based prompt, and hosted agents; Microsoft Copilot harness (preview) runtime guidance; choice guide and three knowledge-check questions dem.
+- **Microsoft agent types overview** for [Lesson 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-kain-dem-for-eye): comparison tables for Microsoft 365 Copilot declarative/custom engine agents and Microsoft Foundry prompt, voice-based prompt, and hosted agents; Microsoft Copilot harness (preview) runtime guidance; choice guide and three knowledge-check questions dem.
 - **Cross-links** from [Lesson 01](./01-intro-to-ai-agents/README.md), [Lesson 14](./14-microsoft-agent-framework/README.md), and [Lesson 16](./16-deploying-scalable-agents/README.md), plus links to context engineering and memory for Lessons 12 and 13.
 
 ### Changed

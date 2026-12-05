@@ -71,7 +71,7 @@ Inte alla agenter är byggda på samma sätt. Här är en uppdelning av huvudtyp
 | **Hierarkiska agenter** | En agent på hög nivå delar upp arbete i deluppgifter och delegerar till agenter på lägre nivå. | En "avboka resa"-förfrågan delas upp i: avboka flyg, avboka hotell, avboka hyrbil — var och en hanteras av en underagent. |
 | **Multi-agent system (MAS)** | Flera oberoende agenter arbetar tillsammans (eller i konkurrens). | Samarbetsvilligt: separata agenter hanterar hotell, flyg och underhållning. Konkurrens: flera agenter tävlar om att fylla hotellrum till bästa pris. |
 
-Microsofts plattformar klassificerar också agenter efter vem som kör orkestreringen — logiken som bestämmer nästa steg. Dessa plattformsval är separata från de beteendebaserade typerna ovan: din reseassistent kan använda Microsofts orkestrering eller din egen kod. Jämför alternativen i [Microsoft agenttyper i korthet i Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Microsofts plattformar klassificerar också agenter efter vem som kör orkestreringen — logiken som bestämmer nästa steg. Dessa plattformsval är separata från de beteendebaserade typerna ovan: din reseassistent kan använda Microsofts orkestrering eller din egen kod. Jämför alternativen i [Microsoft agenttyper i korthet i Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agenttyper-i-korthet).
 
 ---
 

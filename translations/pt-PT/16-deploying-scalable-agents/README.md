@@ -63,7 +63,7 @@ Tenha esta tabela em mente. Cada secção abaixo corresponde a uma destas linhas
 
 Existem três padrões que usará, frequentemente em combinação.
 
-Antes de escolher um runtime para produção, compare os [tipos de agentes Microsoft rapidamente na Lição 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Escolha um agente por prompt Foundry quando o modelo, instruções e ferramentas forem suficientes, ou um agente alojado quando precisar do seu próprio framework, estado, middleware, ou orquestração multi-agente. Um agente por prompt com o arnês Microsoft Copilot (pré-visualização) adiciona trabalho multi-etapas gerido sobre ficheiros, ferramentas e skills, mas a Microsoft não recomenda esta pré-visualização para cargas em produção. O arnês é uma escolha de runtime para um agente por prompt, não um tipo separado de agente.
+Antes de escolher um runtime para produção, compare os [tipos de agentes Microsoft rapidamente na Lição 02](../02-explore-agentic-frameworks/README.md#tipos-de-agentes-microsoft-de-um-olhar). Escolha um agente por prompt Foundry quando o modelo, instruções e ferramentas forem suficientes, ou um agente alojado quando precisar do seu próprio framework, estado, middleware, ou orquestração multi-agente. Um agente por prompt com o arnês Microsoft Copilot (pré-visualização) adiciona trabalho multi-etapas gerido sobre ficheiros, ferramentas e skills, mas a Microsoft não recomenda esta pré-visualização para cargas em produção. O arnês é uma escolha de runtime para um agente por prompt, não um tipo separado de agente.
 
 ### 1. Agentes Alojados pelo Cliente
 

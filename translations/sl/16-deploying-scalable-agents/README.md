@@ -63,7 +63,7 @@ Zapomni si to tabelo. Vsak spodnji odsek se nanaša na eno od teh vrstic.
 
 Obstajajo trije vzorci, ki jih boš pogosto uporabil v kombinaciji.
 
-Pred izbiro produkcijskega načina delovanja primerjaj [microsoftove tipe agentov na hitro v Lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Izberi Foundry prompt agenta, ko zadostujejo model, navodila in orodja, ali gostovanega agenta, ko potrebuješ svojo lastno ogrodje, stanje, vmesnik ali orkestracijo več agentov. Prompt agent z Microsoftovim Copilot okvirom (predogled) dodaja upravljano večstopenjsko delo z datotekami, orodji in spretnostmi, a Microsoft tega predogleda ne priporoča za produkcijske obremenitve. Okvir je izbira načina izvajanja za prompt agenta, ne poseben tip agenta.
+Pred izbiro produkcijskega načina delovanja primerjaj [microsoftove tipe agentov na hitro v Lekciji 02](../02-explore-agentic-frameworks/README.md#pregled-microsoftovih-vrst-agentov). Izberi Foundry prompt agenta, ko zadostujejo model, navodila in orodja, ali gostovanega agenta, ko potrebuješ svojo lastno ogrodje, stanje, vmesnik ali orkestracijo več agentov. Prompt agent z Microsoftovim Copilot okvirom (predogled) dodaja upravljano večstopenjsko delo z datotekami, orodji in spretnostmi, a Microsoft tega predogleda ne priporoča za produkcijske obremenitve. Okvir je izbira načina izvajanja za prompt agenta, ne poseben tip agenta.
 
 ### 1. Agent gostovan na odjemalcu
 

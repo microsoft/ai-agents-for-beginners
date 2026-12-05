@@ -6,7 +6,7 @@ Alle wichtigen Änderungen am Kurs **KI-Agenten für Anfänger** sind in dieser 
 
 ### Hinzugefügt
 
-- **Übersicht der Microsoft-Agententypen** in [Lesson 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): Vergleichstabellen für Microsoft 365 Copilot deklarative/benutzerdefinierte Engine-Agenten und Microsoft Foundry Prompt-, sprachbasierte Prompt- und gehostete Agenten; Microsoft Copilot Harness (Vorschau) Laufzeitanleitung; eine Entscheidungshilfe und drei Wissensabfragefragen.
+- **Übersicht der Microsoft-Agententypen** in [Lesson 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): Vergleichstabellen für Microsoft 365 Copilot deklarative/benutzerdefinierte Engine-Agenten und Microsoft Foundry Prompt-, sprachbasierte Prompt- und gehostete Agenten; Microsoft Copilot Harness (Vorschau) Laufzeitanleitung; eine Entscheidungshilfe und drei Wissensabfragefragen.
 - **Querverweise** von [Lesson 01](./01-intro-to-ai-agents/README.md), [Lesson 14](./14-microsoft-agent-framework/README.md) und [Lesson 16](./16-deploying-scalable-agents/README.md), plus Links zu Kontext-Engineering und Speicher in den Lessons 12 und 13.
 
 ### Geändert

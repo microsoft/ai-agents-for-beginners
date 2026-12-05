@@ -63,7 +63,7 @@ Majte túto tabuľku na pamäti. Každá nižšie uvedená sekcia zodpovedá jed
 
 Existujú tri vzory, ktoré budete používať, často v kombinácii.
 
-Pred výberom produkčného runtime si porovnajte [typy Microsoft agentov na rýchly pohľad v Lekcii 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Vyberte Foundry prompt agenta, keď stačí model, inštrukcie a nástroje, alebo hosťovaného agenta, keď potrebujete vlastný framework, stav, middleware alebo orchestráciu viacerých agentov. Prompt agent s Microsoft Copilot harness (preview) pridáva riadenú viacstupňovú prácu s súbormi, nástrojmi a zručnosťami, ale Microsoft neodporúča tento preview pre produkčné záťaže. Harness je runtime voľba pre prompt agenta, nie samostatný typ agenta.
+Pred výberom produkčného runtime si porovnajte [typy Microsoft agentov na rýchly pohľad v Lekcii 02](../02-explore-agentic-frameworks/README.md#typy-microsoft-agentov-na-prvý-pohľad). Vyberte Foundry prompt agenta, keď stačí model, inštrukcie a nástroje, alebo hosťovaného agenta, keď potrebujete vlastný framework, stav, middleware alebo orchestráciu viacerých agentov. Prompt agent s Microsoft Copilot harness (preview) pridáva riadenú viacstupňovú prácu s súbormi, nástrojmi a zručnosťami, ale Microsoft neodporúča tento preview pre produkčné záťaže. Harness je runtime voľba pre prompt agenta, nie samostatný typ agenta.
 
 ### 1. Klientom hosťovaní agenti
 

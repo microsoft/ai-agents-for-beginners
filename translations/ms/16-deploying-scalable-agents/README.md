@@ -63,7 +63,7 @@ Ingat jadual ini. Setiap bahagian di bawah memaut pada salah satu baris ini.
 
 Ada tiga corak yang akan anda gunakan, sering dalam gabungan.
 
-Sebelum memilih masa jalan pengeluaran, bandingkan [jenis ejen Microsoft secara ringkas dalam Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Pilih ejen Foundry prompt apabila model, arahan, dan alat mencukupi, atau ejen dihoskan apabila anda memerlukan rangka kerja sendiri, keadaan, middleware, atau pengurusan multi-ejen. Ejen prompt dengan peranti Microsoft Copilot (pratonton) menambah kerja fail, alat, dan kemahiran pelbagai langkah yang diurus, tetapi Microsoft tidak mengesyorkan pratonton ini untuk beban kerja pengeluaran. Peranti ialah pilihan masa jalan untuk ejen prompt, bukan jenis ejen yang berasingan.
+Sebelum memilih masa jalan pengeluaran, bandingkan [jenis ejen Microsoft secara ringkas dalam Pelajaran 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Pilih ejen Foundry prompt apabila model, arahan, dan alat mencukupi, atau ejen dihoskan apabila anda memerlukan rangka kerja sendiri, keadaan, middleware, atau pengurusan multi-ejen. Ejen prompt dengan peranti Microsoft Copilot (pratonton) menambah kerja fail, alat, dan kemahiran pelbagai langkah yang diurus, tetapi Microsoft tidak mengesyorkan pratonton ini untuk beban kerja pengeluaran. Peranti ialah pilihan masa jalan untuk ejen prompt, bukan jenis ejen yang berasingan.
 
 ### 1. Ejen Di Hoskan Pelanggan
 

@@ -71,7 +71,7 @@ Niet alle agents zijn hetzelfde gebouwd. Hier is een overzicht van de belangrijk
 | **Hiërarchische Agents** | Een agent op hoog niveau verdeelt werk in subtaken en delegeert die naar lagere agents. | Een verzoek om een reis te annuleren wordt opgesplitst in: vlucht annuleren, hotel annuleren, autohuur annuleren — elk afgehandeld door een sub-agent. |
 | **Multi-Agent Systemen (MAS)** | Meerdere onafhankelijke agents werken samen (of concurreren). | Samenwerkend: aparte agents regelen hotels, vluchten en entertainment. Concurrerend: meerdere agents strijden om hotelkamers voor de beste prijs te vullen. |
 
-Microsoft platformen classificeren agents ook op basis van wie de orkestratie bestuurt — de logica die bepaalt welke stap als volgende gebeurt. Deze platformkeuzes zijn los van de gedragsgebaseerde types hierboven: jouw reisassistent kan gebruikmaken van Microsofts orkestratie of van je eigen code. Vergelijk de opties in [Microsoft agent types in een oogopslag in Les 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Microsoft platformen classificeren agents ook op basis van wie de orkestratie bestuurt — de logica die bepaalt welke stap als volgende gebeurt. Deze platformkeuzes zijn los van de gedragsgebaseerde types hierboven: jouw reisassistent kan gebruikmaken van Microsofts orkestratie of van je eigen code. Vergelijk de opties in [Microsoft agent types in een oogopslag in Les 02](../02-explore-agentic-frameworks/README.md#microsoft-agenttypes-in-één-oogopslag).
 
 ---
 

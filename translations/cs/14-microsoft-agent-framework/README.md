@@ -50,7 +50,7 @@ Microsoft Agent Framework je také zaměřen na interoperabilitu:
 
 Pojďme se podívat, jak jsou tyto funkce aplikovány na některé základní koncepty Microsoft Agent Framework.
 
-Spusťte svůj Microsoft Agent Framework kód lokálně, nasazujte jej do Microsoft Foundry jako hostovaného agenta, nebo jej připojte k Foundry prompt agentovi. Použití prompt agenta znamená, že Foundry řídí orchestrace agenta; nasazení hostovaného agenta znamená, že orchestrace je spravována vaším kódem zatímco Foundry spravuje hostování. Pro lepší přehled si projděte [typy Microsoft agentů v lekci 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance), abyste oddělili výběr frameworku od výběru běhového prostředí a hostingu.
+Spusťte svůj Microsoft Agent Framework kód lokálně, nasazujte jej do Microsoft Foundry jako hostovaného agenta, nebo jej připojte k Foundry prompt agentovi. Použití prompt agenta znamená, že Foundry řídí orchestrace agenta; nasazení hostovaného agenta znamená, že orchestrace je spravována vaším kódem zatímco Foundry spravuje hostování. Pro lepší přehled si projděte [typy Microsoft agentů v lekci 02](../02-explore-agentic-frameworks/README.md#rychlý-přehled-typů-agentů-microsoft), abyste oddělili výběr frameworku od výběru běhového prostředí a hostingu.
 
 ## Klíčové koncepty Microsoft Agent Framework
 

@@ -50,7 +50,7 @@ Microsoft Agent Framework je tudi osredotočen na medsebojno združljivost z:
 
 Poglejmo, kako se te funkcije uporabljajo pri nekaterih ključnih konceptih Microsoft Agent Framework.
 
-Zaženite svojo Microsoft Agent Framework kodo lokalno, jo razporedite v Microsoft Foundry kot gostovanega agenta ali jo povežite z agentom ukaznega poziva Foundry. Uporaba agenta ukaznega poziva pomeni, da Foundry upravlja orkestracijo tega agenta; razporeditev gostovanega agenta pomeni, da vaša koda upravlja orkestracijo, medtem ko Foundry upravlja gostovanje. Preglejte [vrste Microsoft agentov na hitro v Lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) za razlikovanje vaše izbire okvira od izbire izvajanja in gostovanja.
+Zaženite svojo Microsoft Agent Framework kodo lokalno, jo razporedite v Microsoft Foundry kot gostovanega agenta ali jo povežite z agentom ukaznega poziva Foundry. Uporaba agenta ukaznega poziva pomeni, da Foundry upravlja orkestracijo tega agenta; razporeditev gostovanega agenta pomeni, da vaša koda upravlja orkestracijo, medtem ko Foundry upravlja gostovanje. Preglejte [vrste Microsoft agentov na hitro v Lekciji 02](../02-explore-agentic-frameworks/README.md#pregled-microsoftovih-vrst-agentov) za razlikovanje vaše izbire okvira od izbire izvajanja in gostovanja.
 
 ## Ključni koncepti Microsoft Agent Framework
 

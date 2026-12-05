@@ -50,7 +50,7 @@ Nakatuon din ang Microsoft Agent Framework sa pagiging interoperable sa pamamagi
 
 Tingnan natin kung paano inaaplay ang mga tampok na ito sa ilan sa mga pangunahing konsepto ng Microsoft Agent Framework.
 
-Patakbuhin ang iyong Microsoft Agent Framework code nang lokal, i-deploy ito sa Microsoft Foundry bilang isang hosted agent, o ikonekta ito sa isang Foundry prompt agent. Ang paggamit ng prompt agent ay nangangahulugan na pinapatakbo ng Foundry ang orchestrasyon ng ahenteng iyon; ang pag-deploy ng hosted agent ay nangangahulugan na ang iyong code ang may hawak ng orchestrasyon habang pinamamahalaan ng Foundry ang hosting. Suriin ang [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) upang paghiwalayin ang pagpili ng iyong framework mula sa iyong pagpipilian sa runtime at hosting.
+Patakbuhin ang iyong Microsoft Agent Framework code nang lokal, i-deploy ito sa Microsoft Foundry bilang isang hosted agent, o ikonekta ito sa isang Foundry prompt agent. Ang paggamit ng prompt agent ay nangangahulugan na pinapatakbo ng Foundry ang orchestrasyon ng ahenteng iyon; ang pag-deploy ng hosted agent ay nangangahulugan na ang iyong code ang may hawak ng orchestrasyon habang pinamamahalaan ng Foundry ang hosting. Suriin ang [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#mga-uri-ng-microsoft-agent-sa-isang-tingin) upang paghiwalayin ang pagpili ng iyong framework mula sa iyong pagpipilian sa runtime at hosting.
 
 ## Mga Pangunahing Konsepto ng Microsoft Agent Framework
 

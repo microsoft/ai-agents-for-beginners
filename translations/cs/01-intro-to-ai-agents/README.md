@@ -71,7 +71,7 @@ Ne všechny agenty se staví stejně. Zde je rozdělení hlavních typů s využ
 | **Hierarchičtí agenti** | Vyšší agent rozděluje práci na podúkoly a deleguje je nižším agentům. | Požadavek "zrušit cestu" se rozdělí na: zrušit let, zrušit hotel, zrušit půjčení auta — každý řeší podagent. |
 | **Systémy s více agenty (MAS)** | Více nezávislých agentů pracuje spolu (nebo soupeří). | Kooperativně: samostatní agenti řeší hotely, lety a zábavu. Konkurenčně: víc agentů soutěží o nejlepší ceny hotelových pokojů. |
 
-Platformy Microsoftu také klasifikují agenty podle toho, kdo řídí orchestraci — logiku, která rozhoduje, který krok přijde jako další. Tyto platformové volby jsou oddělené od výše uvedených typů podle chování: váš cestovní asistent může používat Microsoft orchestraci nebo váš vlastní kód. Porovnejte možnosti v [Přehled typech agentů Microsoftu v lekci 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Platformy Microsoftu také klasifikují agenty podle toho, kdo řídí orchestraci — logiku, která rozhoduje, který krok přijde jako další. Tyto platformové volby jsou oddělené od výše uvedených typů podle chování: váš cestovní asistent může používat Microsoft orchestraci nebo váš vlastní kód. Porovnejte možnosti v [Přehled typech agentů Microsoftu v lekci 02](../02-explore-agentic-frameworks/README.md#rychlý-přehled-typů-agentů-microsoft).
 
 ---
 
