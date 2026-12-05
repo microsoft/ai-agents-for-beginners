@@ -6,51 +6,53 @@
 
 Esta lição irá abordar:
 
-- Compreender o Microsoft Agent Framework: Características principais e valor  
-- Explorar os Conceitos Chave do Microsoft Agent Framework
-- Padrões avançados do MAF: Workflows, Middleware e Memória
+- Compreensão do Microsoft Agent Framework: Funcionalidades-chave e Valor  
+- Exploração dos Conceitos-chave do Microsoft Agent Framework
+- Padrões Avançados do MAF: Workflows, Middleware e Memória
 
 ## Objetivos de Aprendizagem
 
 Após completar esta lição, saberá como:
 
 - Construir Agentes de IA Prontos para Produção usando o Microsoft Agent Framework
-- Aplicar as funcionalidades principais do Microsoft Agent Framework aos seus Casos de Uso Agénticos
+- Aplicar as funcionalidades core do Microsoft Agent Framework aos seus Casos de Uso Agénticos
 - Usar padrões avançados incluindo workflows, middleware e observabilidade
 
 ## Exemplos de Código 
 
-Exemplos de código para o [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) podem ser encontrados neste repositório nos ficheiros `xx-python-agent-framework` e `xx-dotnet-agent-framework`.
+Exemplos de código para [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) podem ser encontrados neste repositório nos ficheiros `xx-python-agent-framework` e `xx-dotnet-agent-framework`.
 
 ## Compreendendo o Microsoft Agent Framework
 
 ![Framework Intro](../../../translated_images/pt-PT/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) é a framework unificada da Microsoft para construir agentes de IA. Oferece a flexibilidade para abordar a grande variedade de casos de uso agénticos encontrados tanto em ambientes de produção como de pesquisa, incluindo:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) é o framework unificado da Microsoft para construir agentes de IA. Oferece a flexibilidade para abordar a ampla variedade de casos de uso agénticos vistos tanto em ambientes de produção como de investigação, incluindo:
 
-- **Orquestração sequencial de agentes** em cenários onde são necessários workflows passo a passo.
-- **Orquestração concorrente** em cenários onde agentes precisam realizar tarefas em simultâneo.
-- **Orquestração de chat em grupo** em cenários onde agentes podem colaborar juntos numa tarefa.
-- **Orquestração de passagem de tarefa** em cenários onde agentes passam a tarefa uns aos outros à medida que as subtarefas são concluídas.
-- **Orquestração magnética** em cenários onde um agente gestor cria e modifica uma lista de tarefas e gere a coordenação dos subagentes para completar a tarefa.
+- **Orquestração Sequencial de Agentes** em cenários onde são necessários workflows passo a passo.
+- **Orquestração Concorrente** em cenários onde os agentes necessitam completar tarefas ao mesmo tempo.
+- **Orquestração de Chat em Grupo** em cenários onde agentes podem colaborar juntos numa tarefa.
+- **Orquestração de Passagem** em cenários onde agentes passam a tarefa um ao outro conforme as subtarefas são completadas.
+- **Orquestração Magnética** em cenários onde um agente gestor cria e modifica uma lista de tarefas e gere a coordenação dos subagentes para completar a tarefa.
 
-Para entregar Agentes de IA em Produção, o MAF inclui também funcionalidades para:
+Para fornecer Agentes de IA em Produção, o MAF inclui também funcionalidades para:
 
-- **Observabilidade** através do uso de OpenTelemetry onde cada ação do Agente de IA incluindo invocação de ferramentas, passos de orquestração, fluxos de raciocínio e monitorização de desempenho através dos dashboards Microsoft Foundry.
-- **Segurança** ao hospedar agentes nativamente na Microsoft Foundry, que inclui controlos de segurança tais como acesso baseado em funções, tratamento de dados privados e segurança de conteúdo embutida.
-- **Durabilidade** pois os threads e workflows do agente podem pausar, retomar e recuperar de erros, permitindo processos de longa duração.
-- **Controlo** pois são suportados workflows de humano no ciclo onde as tarefas são marcadas como requerendo aprovação humana.
+- **Observabilidade** através do uso do OpenTelemetry onde cada ação do Agente de IA incluindo invocação de ferramentas, passos da orquestração, fluxos de raciocínio e monitorização de desempenho é feita através dos dashboards Microsoft Foundry.
+- **Segurança** ao hospedar agentes nativamente na Microsoft Foundry que inclui controlos de segurança como acesso baseado em função, tratamento de dados privados e segurança integrada de conteúdo.
+- **Durabilidade** pois workflows e threads de agentes podem pausar, retomar e recuperar de erros, permitindo processos de longa duração.
+- **Controlo** pois workflows com intervenção humana são suportados, onde tarefas são marcadas como requerendo aprovação humana.
 
-O Microsoft Agent Framework foca-se também na interoperabilidade através de:
+O Microsoft Agent Framework está também focado em ser interoperável por:
 
-- **Ser Cloud-agnóstico** – Agentes podem correr em contentores, on-premises e através de múltiplas clouds diferentes.
-- **Ser Provider-agnóstico** – Agentes podem ser criados com o seu SDK preferido incluindo Azure OpenAI e OpenAI
-- **Integrar Standards Abertos** – Agentes podem utilizar protocolos como Agent-to-Agent (A2A) e Model Context Protocol (MCP) para descobrir e usar outros agentes e ferramentas.
-- **Plugins e Conectores** – Conexões podem ser feitas a serviços de dados e memória como Microsoft Fabric, SharePoint, Pinecone e Qdrant.
+- **Ser Cloud-agnóstico** - Agentes podem correr em containers, on-premises e em várias nuvens diferentes.
+- **Ser Provider-agnóstico** - Agentes podem ser criados pelo seu SDK preferido, incluindo Azure OpenAI e OpenAI.
+- **Integrar Padrões Abertos** - Agentes podem utilizar protocolos como Agent-to-Agent (A2A) e Model Context Protocol (MCP) para descobrir e usar outros agentes e ferramentas.
+- **Plugins e Conetores** - Podem ser feitas conexões a serviços de dados e memória como Microsoft Fabric, SharePoint, Pinecone e Qdrant.
 
-Vamos ver como estas funcionalidades são aplicadas a alguns dos conceitos chave do Microsoft Agent Framework.
+Vamos ver como estas funcionalidades são aplicadas a alguns dos conceitos centrais do Microsoft Agent Framework.
 
-## Conceitos Chave do Microsoft Agent Framework
+Execute o seu código Microsoft Agent Framework localmente, implante-o na Microsoft Foundry como agente alojado, ou conecte-o a um agente de prompt Foundry. Usar um agente de prompt significa que o Foundry executa a orquestração desse agente; implantar um agente alojado significa que o seu código gere a orquestração enquanto o Foundry gere a hospedagem. Reveja [Tipos de agentes Microsoft num relance na Lição 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) para separar a sua escolha de framework da sua escolha de runtime e hosting.
+
+## Conceitos-chave do Microsoft Agent Framework
 
 ### Agentes
 
@@ -58,44 +60,64 @@ Vamos ver como estas funcionalidades são aplicadas a alguns dos conceitos chave
 
 **Criar Agentes**
 
-A criação de agentes é feita definindo o serviço de inferência (Fornecedor LLM), um
-conjunto de instruções para o Agente de IA seguir, e um `nome` atribuído:
+A criação de agentes é feita definindo o serviço de inferência (Fornecedor de LLM), um
+conjunto de instruções para o Agente IA seguir, e um `name` atribuído.
+Instale as dependências do curso e configure o seu projeto Microsoft Foundry
+usando o [guia de configuração do curso](../00-course-setup/README.md) antes de correr
+estes exemplos.
 
 ```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-O exemplo acima usa `Azure OpenAI` mas agentes podem ser criados usando uma variedade de serviços incluindo o `Microsoft Foundry Agent Service`:
+Para um endpoint Azure OpenAI autónomo, veja o [exemplo Lição 2 Azure OpenAI](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+Se usar também OpenAI, defina `OPENAI_API_KEY` no seu ambiente. `OpenAIChatClient`
+usa a API de Responses e `OpenAIChatCompletionClient` usa a API de Chat Completions.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
 
-APIs OpenAI `Responses`, `ChatCompletion`
+Para um endpoint OpenAI-compatible Chat Completions, especifique o seu URL base e modelo.
+Este exemplo [MiniMax](https://platform.minimaxi.com/) também requer `MINIMAX_API_KEY`.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-ou [MiniMax](https://platform.minimaxi.com/), que fornece uma API compatível com OpenAI com janelas de contexto grandes (até 204K tokens):
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-ou agentes remotos usando o protocolo A2A:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+Para agentes remotos usando o protocolo A2A, veja o [exemplo Lição 11 A2A](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **Executar Agentes**
 
-Agentes são executados utilizando os métodos `.run` ou `.run_stream` para respostas não-streaming ou streaming.
+Use `agent.run()` para uma resposta completa. Para receber atualizações à medida que chegam,
+itere sobre `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,81 +125,79 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
-Cada execução de agente pode também ter opções para personalizar parâmetros tais como `max_tokens` usados pelo agente, `tools` que o agente pode chamar, e até o próprio `model` usado para o agente.
+Cada execução de agente também pode ter opções para personalizar parâmetros como `max_tokens` usados pelo agente, `tools` que este agente pode chamar, e até o próprio `model` usado para o agente.
 
-Isto é útil em casos onde modelos ou ferramentas específicas são requeridas para completar a tarefa do utilizador.
+Isto é útil em casos onde modelos ou ferramentas específicas são requeridos para completar a tarefa do utilizador.
 
 **Ferramentas**
 
 Ferramentas podem ser definidas tanto ao definir o agente:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# Quando criar um ChatAgent diretamente
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 e também ao executar o agente:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # Ferramenta fornecida apenas para este uso )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**Threads de Agente**
+**Sessões do Agente**
 
-Threads de Agente são usadas para gerir conversas multi-turno. Threads podem ser criadas por:
-
-- Usar `get_new_thread()` que permite que o thread seja guardado ao longo do tempo
-- Criar um thread automaticamente quando se executa um agente e o thread existir apenas durante essa execução.
-
-Para criar um thread, o código é:
+Use `agent.create_session()` e passe a mesma sessão para cada execução para manter
+o estado da conversa entre turnos. Uma execução sem sessão não partilha o contexto
+com uma execução posterior.
 
 ```python
-# Criar um novo thread.
-thread = agent.get_new_thread() # Executar o agente com o thread.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-Pode depois serializar o thread para ser armazenado para uso futuro:
+Pode então serializar a sessão para a armazenar para uso posterior:
 
 ```python
-# Criar uma nova thread.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# Executar o agente com a thread.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# Serializar a thread para armazenamento.
-
-serialized_thread = await thread.serialize() 
-
-# Desserializar o estado da thread após carregar do armazenamento.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **Middleware do Agente**
 
-Agentes interagem com ferramentas e LLMs para completar as tarefas dos utilizadores. Em certos cenários, queremos executar ou rastrear interações intermédias. Middleware do agente permite fazer isso através de:
+Agentes interagem com ferramentas e LLMs para completar tarefas do utilizador. Em certos cenários, queremos executar ou registar entre essas interações. Middleware do agente permite-nos fazer isto através de:
 
 *Middleware de Função*
 
-Este middleware permite executar uma ação entre o agente e uma função/ferramenta que irá chamar. Um exemplo de uso é quando se quer registar a chamada da função.
+Este middleware permite executar uma ação entre o agente e uma função/ferramenta que ele irá chamar. Um exemplo de quando isso seria usado é quando poderá querer registar uma chamada de função.
 
-No código abaixo, `next` define se o próximo middleware ou a função real deve ser chamada.
+No código abaixo `next` define se o próximo middleware ou a função real deve ser chamada.
 
 ```python
 async def logging_function_middleware(
@@ -185,13 +205,13 @@ async def logging_function_middleware(
     next: Callable[[FunctionInvocationContext], Awaitable[None]],
 ) -> None:
     """Function middleware that logs function execution."""
-    # Pré-processamento: Registar antes da execução da função
+    # Pre-processing: Log before function execution
     print(f"[Function] Calling {context.function.name}")
 
-    # Continuar para o próximo middleware ou execução da função
+    # Continue to next middleware or function execution
     await next(context)
 
-    # Pós-processamento: Registar após a execução da função
+    # Post-processing: Log after function execution
     print(f"[Function] {context.function.name} completed")
 ```
 
@@ -199,7 +219,7 @@ async def logging_function_middleware(
 
 Este middleware permite executar ou registar uma ação entre o agente e os pedidos ao LLM.
 
-Isto contém informação importante como as `messages` que estão a ser enviadas ao serviço de IA.
+Isto contém informação importante como os `messages` que estão a ser enviados ao serviço de IA.
 
 ```python
 async def logging_chat_middleware(
@@ -207,39 +227,38 @@ async def logging_chat_middleware(
     next: Callable[[ChatContext], Awaitable[None]],
 ) -> None:
     """Chat middleware that logs AI interactions."""
-    # Pré-processamento: Registar antes da chamada à IA
+    # Pre-processing: Log before AI call
     print(f"[Chat] Sending {len(context.messages)} messages to AI")
 
-    # Continuar para o próximo middleware ou serviço de IA
+    # Continue to next middleware or AI service
     await next(context)
 
-    # Pós-processamento: Registar após resposta da IA
+    # Post-processing: Log after AI response
     print("[Chat] AI response received")
 
 ```
 
 **Memória do Agente**
 
-Conforme abordado na lição `Agentic Memory`, a memória é um elemento importante para permitir ao agente operar em diferentes contextos. O MAF oferece vários tipos de memória:
+Como coberto na lição `Agentic Memory`, a memória é um elemento importante para permitir que o agente opere sobre diferentes contextos. O MAF oferece vários tipos diferentes de memórias:
 
-*Memória In-Memory*
+*Armazenamento em Memória*
 
-Esta é a memória armazenada em threads durante a execução da aplicação.
+Esta é a memória guardada em sessões durante o runtime da aplicação.
 
 ```python
-# Criar uma nova thread.
-thread = agent.get_new_thread() # Execute o agente com a thread.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *Mensagens Persistentes*
 
-Esta memória é usada para armazenar histórico de conversas entre diferentes sessões. É definida usando o `chat_message_store_factory` :
+Esta memória é usada para guardar o histórico da conversa ao longo de diferentes sessões. É definida usando o `chat_message_store_factory`:
 
 ```python
 from agent_framework import ChatMessageStore
 
-# Criar uma loja de mensagens personalizada
+# Create a custom message store
 def create_message_store():
     return ChatMessageStore()
 
@@ -253,12 +272,12 @@ agent = ChatAgent(
 
 *Memória Dinâmica*
 
-Esta memória é adicionada ao contexto antes de os agentes serem executados. Estas memórias podem ser armazenadas em serviços externos como mem0:
+Esta memória é adicionada ao contexto antes dos agentes serem executados. Estas memórias podem ser guardadas em serviços externos como mem0:
 
 ```python
 from agent_framework.mem0 import Mem0Provider
 
-# A usar Mem0 para capacidades avançadas de memória
+# Using Mem0 for advanced memory capabilities
 memory_provider = Mem0Provider(
     api_key="your-mem0-api-key",
     user_id="user_123",
@@ -275,7 +294,7 @@ agent = ChatAgent(
 
 **Observabilidade do Agente**
 
-A observabilidade é importante para construir sistemas agénticos fiáveis e fáceis de manter. O MAF integra-se com OpenTelemetry para fornecer tracing e medidores para melhor observabilidade.
+A observabilidade é importante para construir sistemas agénticos confiáveis e mantíveis. O MAF integra-se com OpenTelemetry para providenciar tracing e medidores para melhor observabilidade.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -283,7 +302,7 @@ from agent_framework.observability import get_tracer, get_meter
 tracer = get_tracer()
 meter = get_meter()
 with tracer.start_as_current_span("my_custom_span"):
-    # fazer algo
+    # do something
     pass
 counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
@@ -293,19 +312,19 @@ counter.add(1, {"key": "value"})
 
 O MAF oferece workflows que são passos pré-definidos para completar uma tarefa e incluem agentes de IA como componentes nesses passos.
 
-Workflows são compostos por diferentes componentes que permitem um melhor fluxo de controlo. Workflows habilitam também **orquestração multi-agente** e **checkpointing** para salvar estados do workflow.
+Workflows são compostos de diferentes componentes que permitem melhor controlo do fluxo. Workflows também permitem **orquestração multiagente** e **checkpointing** para salvar estados do workflow.
 
 Os componentes principais de um workflow são:
 
 **Executores**
 
-Executores recebem mensagens de entrada, realizam as suas tarefas atribuídas e depois produzem uma mensagem de saída. Isto movimenta o workflow na direção da conclusão da tarefa maior. Executores podem ser agentes IA ou lógica personalizada.
+Executores recebem mensagens de entrada, executam as suas tarefas atribuídas, e depois produzem uma mensagem de saída. Isto move o workflow em direção à conclusão da tarefa maior. Executores podem ser agentes de IA ou lógica customizada.
 
-**Edges**
+**Edges (Arestas)**
 
-Edges são usados para definir o fluxo de mensagens num workflow. Estes podem ser:
+Edges são usados para definir o fluxo de mensagens em um workflow. Estes podem ser:
 
-*Edges Diretos* - Ligações simples um-a-um entre executores:
+*Edges Diretos* - Conexões simples um-para-um entre executores:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -316,67 +335,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Edges Condicionais* - Ativados quando uma condição é cumprida. Por exemplo, quando quartos de hotel não estão disponíveis, um executor pode sugerir outras opções.
+*Edges Condicionados* - Ativados depois de uma certa condição ser cumprida. Por exemplo, quando quartos de hotel não estão disponíveis, um executor pode sugerir outras opções.
 
-*Edges switch-case* - Direcionam mensagens a diferentes executores baseados em condições definidas. Por exemplo, se o cliente de viagens tem acesso prioritário e as suas tarefas serão tratadas com outro workflow.
+*Edges de Switch-case* - Direcionar mensagens para diferentes executores com base em condições definidas. Por exemplo, se um cliente de viagens tem acesso prioritário e as suas tarefas serão tratadas por outro workflow.
 
-*Edges fan-out* - Enviam uma mensagem para múltiplos destinos.
+*Edges Fan-out* - Enviar uma mensagem para múltiplos alvos.
 
-*Edges fan-in* - Colecionam múltiplas mensagens de diferentes executores e enviam para um único destino.
+*Edges Fan-in* - Recolher múltiplas mensagens de diferentes executores e enviar a um único alvo.
 
 **Eventos**
 
-Para providenciar melhor observabilidade nos workflows, o MAF oferece eventos embutidos para execução incluindo:
+Para providenciar melhor observabilidade nos workflows, o MAF oferece eventos integrados para execução incluindo:
 
 - `WorkflowStartedEvent`  - Início da execução do workflow
 - `WorkflowOutputEvent` - Workflow produz uma saída
 - `WorkflowErrorEvent` - Workflow encontra um erro
-- `ExecutorInvokeEvent`  - Executor inicia processamento
-- `ExecutorCompleteEvent`  -  Executor termina processamento
-- `RequestInfoEvent` - Um pedido é efectuado
+- `ExecutorInvokeEvent`  - Executor inicia o processamento
+- `ExecutorCompleteEvent`  - Executor termina o processamento
+- `RequestInfoEvent` - Um pedido é emitido
 
 ## Padrões Avançados do MAF
 
-As secções acima cobrem os conceitos chave do Microsoft Agent Framework. Ao construir agentes mais complexos, aqui estão alguns padrões avançados a considerar:
+As secções acima cobrem os conceitos chave do Microsoft Agent Framework. Conforme construir agentes mais complexos, aqui estão alguns padrões avançados a considerar:
 
-- **Composição de Middleware**: Encadear múltiplos manipuladores de middleware (registo, autenticação, limitação de taxa) usando middleware de função e chat para controlo fino sobre o comportamento do agente.
-- **Checkpointing de Workflows**: Usar eventos de workflow e serialização para salvar e retomar processos de agentes de longa duração.
-- **Seleção Dinâmica de Ferramentas**: Combinar RAG sobre descrições de ferramentas com o registo de ferramentas do MAF para apresentar apenas as ferramentas relevantes para cada consulta.
-- **Passagem Multi-Agente**: Usar edges de workflow e encaminhamento condicional para orquestrar passagens entre agentes especializados.
+- **Composição de Middleware**: Encadear múltiplos manipuladores de middleware (logging, autenticação, rate-limiting) usando middleware de função e chat para controlo detalhado do comportamento do agente.
+- **Checkpointing de Workflow**: Usar eventos de workflow e serialização para salvar e retomar processos longos de agentes.
+- **Seleção Dinâmica de Ferramentas**: Combinar RAG sobre descrições de ferramentas com o registo de ferramentas do MAF para apresentar só as ferramentas relevantes por consulta.
+- **Passagem Multiagente**: Usar edges de workflow e roteamento condicional para orquestrar passagens entre agentes especializados.
 
-## Hospedar Agentes LangChain / LangGraph no Microsoft Foundry
+## Hospedar Agentes LangChain / LangGraph na Microsoft Foundry
 
-O Microsoft Agent Framework é **interoperável a nível de framework** — não está limitado a agentes escritos com o MAF. Se já tiver um agente construído com **LangChain** ou **LangGraph**, pode executá-lo como um **agente hospedado no Microsoft Foundry** para que o Foundry gere o runtime, sessões, escalabilidade, identidade e pontos finais de protocolo para si, enquanto a sua lógica de agente permanece no LangGraph.
+O Microsoft Agent Framework é **interoperável entre frameworks** — não está limitado a agentes escritos com MAF. Se já tem um agente construído com **LangChain** ou **LangGraph**, pode executá-lo como um **agente alojado Microsoft Foundry** para que a Foundry gere o runtime, sessões, escalamento, identidade, e endpoints de protocolo para si, enquanto a lógica do seu agente permanece no LangGraph.
 
-Isto é feito com o pacote `langchain_azure_ai.agents.hosting`, que expõe um grafo LangGraph compilado pelos mesmos protocolos que os agentes hospedados pelo Foundry usam.
+Isto é feito com o pacote `langchain_azure_ai.agents.hosting`, que expõe um grafo LangGraph compilado sobre os mesmos protocolos usados pelos agentes alojados Foundry.
 
-**1. Instale a extra hosting:**
+**1. Instale o extra de hosting:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-A extra `hosting` instala as bibliotecas de protocolo Foundry: `azure-ai-agentserver-responses` (o endpoint `/responses` compatível com OpenAI) e `azure-ai-agentserver-invocations` (o endpoint genérico `/invocations`).
+O extra `hosting` instala as bibliotecas do protocolo Foundry: `azure-ai-agentserver-responses` (o endpoint `/responses` compatível com OpenAI) e `azure-ai-agentserver-invocations` (o endpoint genérico `/invocations`).
 
 **2. Escolha um protocolo de hosting:**
 
-| Protocolo | Classe Host | Endpoint | Usar quando |
+| Protocolo | Classe de Host | Endpoint | Use quando |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Quer um chat compatível com OpenAI, streaming, histórico de respostas e threading de conversação — o recomendado por defeito para agentes conversacionais. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Precisa de uma forma JSON customizada, um endpoint em estilo webhook, ou processamento não conversacional. |
+| **Responses** | `ResponsesHostServer` | `/responses` | Quer chat compatível com OpenAI, streaming, histórico de respostas e threading de conversação — o recomendado por defeito para agentes conversacionais. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Precisa de uma forma JSON customizada, um endpoint estilo webhook, ou processamento não conversacional. |
 
-Como a **API Responses é a API principal para desenvolvimento de agentes no Foundry**, comece com `ResponsesHostServer` para a maioria dos agentes.
+Porque a **API Responses é a API principal para desenvolvimento estilo agente no Foundry**, comece com `ResponsesHostServer` para a maioria dos agentes.
 
-**3. Configure variáveis de ambiente** (`az login` primeiro para que o `DefaultAzureCredential` possa autenticar):
+**3. Configure variáveis de ambiente** (`az login` primeiro para `DefaultAzureCredential` poder autenticar):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Quando o agente correr mais tarde como um agente hospedado no Foundry, a plataforma injeta automaticamente `FOUNDRY_PROJECT_ENDPOINT`.
+Quando o agente for executado como agente alojado no Foundry, a plataforma injeta `FOUNDRY_PROJECT_ENDPOINT` automaticamente.
 
-**4. Exponha um agente LangGraph pelo protocolo Responses:**
+**4. Exponha um agente LangGraph sobre o protocolo Responses:**
 
 ```python
 import os
@@ -398,7 +417,7 @@ def build_chat_model() -> ChatOpenAI:
     openai_client = project.get_openai_client()
     token_provider = get_bearer_token_provider(credential, _AZURE_AI_SCOPE)
 
-    # O ChatOpenAI aqui tem como alvo o endpoint compatível com OpenAI (Respostas) do projeto Foundry.
+    # ChatOpenAI here targets the Foundry project's OpenAI-compatible (Responses) endpoint.
     return ChatOpenAI(
         model=deployment,
         base_url=str(openai_client.base_url),
@@ -420,11 +439,11 @@ Execute localmente com `python main.py`, depois envie um pedido Responses para `
 
 **Comportamentos chave:**
 
-- **Conversas**: Clientes continuam uma conversação passando `previous_response_id` ou um ID de `conversation`. Se o seu grafo estiver compilado com checkpoint LangGraph, Foundry associa o estado da conversa ao checkpoint (use checkpoint durável em produção; `MemorySaver` é adequado para testes locais).
-- **Humano no ciclo**: Se o seu grafo usar `interrupt()` LangGraph, `ResponsesHostServer` apresenta a interrupção pendente como um item `function_call` / `mcp_approval_request` do Responses, e os clientes retomam com a correspondência `function_call_output` / `mcp_approval_response`.
-- **Deploy no Foundry**: Use o Azure Developer CLI — `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (local, requer Docker), depois `azd provision` e `azd deploy`. O deployment de agente hospedado requer o papel **Foundry Project Manager**.
+- **Conversações**: Clientes continuam a conversa passando `previous_response_id` ou um ID `conversation`. Se o seu grafo é compilado com checkpoint LangGraph, o Foundry associa o estado da conversa ao checkpoint (use checkpoint durável em produção; `MemorySaver` é aceitável para testes locais).
+- **Intervenção humana**: Se o seu grafo usa `interrupt()` LangGraph, `ResponsesHostServer` apresenta o interrupt pendente como um item `function_call` / `mcp_approval_request` Responses, e os clientes retomam com uma resposta correspondente `function_call_output` / `mcp_approval_response`.
+- **Implante no Foundry**: Use a Azure Developer CLI — `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (local, requer Docker), depois `azd provision` e `azd deploy`. O deployment de agentes alojados requer a função **Foundry Project Manager**.
 
-Uma versão executável deste exemplo encontra-se em [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Para o walkthrough completo (protocolo Invocations, esquemas customizados de pedido e resolução de problemas), veja [Host LangGraph agents as Foundry hosted agents](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+Uma versão executável deste exemplo está em [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Para a walkthrough completa (protocolo Invocations, esquemas customizados de requisição, e resolução de problemas), veja [Hospedar agentes LangGraph como agentes alojados Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## Exemplos de Código 
 
@@ -432,14 +451,14 @@ Exemplos de código para Microsoft Agent Framework podem ser encontrados neste r
 
 ## Tem Mais Perguntas Sobre o Microsoft Agent Framework?
 
-Junte-se ao [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para encontrar outros aprendizes, participar em horas de atendimento e esclarecer as suas dúvidas sobre Agentes de IA.
-## Lição Anterior
+Junte-se ao [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para encontrar outros aprendizes, participar em sessões de esclarecimento e obter respostas às suas perguntas sobre Agentes de IA.
+## Aula Anterior
 
 [Memória para Agentes de IA](../13-agent-memory/README.md)
 
-## Próxima Lição
+## Próxima Aula
 
-[Construção de Agentes de Uso Informático (CUA)](../15-browser-use/README.md)
+[Construir Agentes de Utilização de Computador (CUA)](../15-browser-use/README.md)
 
 ---
 
