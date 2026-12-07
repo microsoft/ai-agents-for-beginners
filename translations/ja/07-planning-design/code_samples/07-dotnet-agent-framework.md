@@ -1,36 +1,37 @@
-# 🎯 Azure OpenAI (Responses API) での計画とデザインパターン（.NET）
+# 🎯 Microsoft Foundry (Responses API) を使用した計画と設計パターン (.NET)
 
 ## 📋 学習目標
 
-このノートブックでは、.NET の Microsoft Agent Framework と Azure OpenAI (Responses API) を使用してインテリジェントエージェントを構築するためのエンタープライズグレードの計画とデザインパターンを示します。複雑な問題を分解し、マルチステップのソリューションを計画し、.NET のエンタープライズ機能を活用して高度なワークフローを実行するエージェントの作成方法を学びます。
+このノートブックでは、Microsoft Foundry (Responses API) と .NET の Microsoft Agent Framework を使用してインテリジェント エージェントを構築するための、エンタープライズ グレードの計画および設計パターンを紹介します。複雑な問題を分解し、複数ステップのソリューションを計画し、.NET のエンタープライズ機能を活用して高度なワークフローを実行できるエージェントの作成方法を学びます。
 
 ## ⚙️ 前提条件とセットアップ
 
+このサンプルのエージェントはプロセス内で実行されます。モデル推論にはプロジェクトの Responses API を呼び出します。これらは Foundry に登録されたエージェントのバージョンではありません。固定された SDK パッケージでは、一部の Responses 型とツール型が実験的なものとして指定されています。サンプルでは、これらの診断へのオプトインを明示的に行っています。
+
 **開発環境:**
-- .NET 9.0 SDK 以上
-- Visual Studio 2022 または C# 拡張機能を備えた VS Code
-- Azure OpenAI リソースとモデルデプロイメントを持つ Azure サブスクリプション
-- Azure CLI — `az login` でサインイン
+- .NET 10 SDK 以降
+- .NET 10 をサポートする Visual Studio、または C# 拡張機能を備えた VS Code
+- Microsoft Foundry プロジェクトと Responses 対応モデルのデプロイがある Azure サブスクリプション
+- Azure CLI — `az login` を使用してサインインします
 
 **必要な依存関係:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**環境設定 (.env ファイル):**
+**環境構成 (.env ファイル):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## コードの実行
 
-このレッスンには .NET シングルファイルアプリの実装が含まれています。実行するには：
+このレッスンには、.NET Single File App の実装が含まれています。実行するには:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -40,27 +41,27 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-または dotnet run コマンドを使用してください：
+または、dotnet run コマンドを使用します:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## コード実装
+## コードの実装
 
-完全な実装は `07-dotnet-agent-framework.cs` で利用可能で、以下を示しています：
+完全な実装は `07-dotnet-agent-framework.cs` で確認できます。次の内容を紹介しています:
 
-- DotNetEnv を使った環境設定の読み込み
-- Azure OpenAI クライアントの設定と `GetChatClient().AsAIAgent()` を使った AI エージェントの作成
-- JSON シリアライゼーションを用いた構造化データモデル（Plan と TravelPlan）の定義
-- JSON スキーマを用いた構造化出力の AI エージェント作成
-- 型安全なレスポンスでのプランニングリクエストの実行
+- DotNetEnv を使用した環境構成の読み込み
+- Microsoft Foundry クライアントの構成と、`GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` を使用した AI エージェントの作成
+- 構造化データモデル (Plan と TravelPlan) の JSON シリアル化による定義
+- JSON スキーマを使用した構造化出力を返す AI エージェントの作成
+- 型安全な応答による計画リクエストの実行
 
-## 重要な概念
+## 主要な概念
 
-### 型安全モデルによる構造化プランニング
+### 型安全なモデルによる構造化計画
 
-エージェントは C# クラスを使ってプランニング出力の構造を定義します：
+エージェントは C# クラスを使用して、計画出力の構造を定義します:
 
 ```csharp
 public class Plan
@@ -84,7 +85,7 @@ public class TravelPlan
 
 ### 構造化出力のための JSON スキーマ
 
-エージェントは TravelPlan スキーマに一致するレスポンスを返すよう設定されています：
+エージェントは、TravelPlan スキーマに一致する応答を返すように構成されています:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### プランニングエージェントの指示
+### 計画エージェントへの指示
 
-プランナーは`ChatOptions.Instructions`を通じてルーティング指示を受け取り、これを使って以下に示す各エージェントにサブタスクを割り当てます。
+プランナーは `ChatOptions.Instructions` を通じてルーティング指示を受け取り、それらを使用して、以下に列挙されたエージェントにサブタスクを割り当てます。
 
-- FlightBooking: 飛行機の予約と飛行情報の提供
+- FlightBooking: フライトの予約とフライト情報の提供
 - HotelBooking: ホテルの予約とホテル情報の提供
 - CarRental: 車の予約とレンタカー情報の提供
 - ActivitiesBooking: アクティビティの予約とアクティビティ情報の提供
-- DestinationInfo: 目的地に関する情報提供
-- DefaultAgent: 一般的なリクエストの処理
+- DestinationInfo: 目的地に関する情報の提供
+- DefaultAgent: 一般的なリクエストへの対応
 
-## 期待される出力
+## 予想される出力
 
-旅行計画リクエストでエージェントを実行すると、リクエストを解析し、専門化されたエージェントへの適切なタスク割り当てに基づいた構造化された計画を、TravelPlan スキーマに準拠した JSON 形式で生成します。
+旅行計画のリクエストをエージェントに渡して実行すると、リクエストを分析し、適切なタスクを専門エージェントに割り当てた構造化計画を生成します。出力は TravelPlan スキーマに準拠した JSON 形式です。
 
 ---
 

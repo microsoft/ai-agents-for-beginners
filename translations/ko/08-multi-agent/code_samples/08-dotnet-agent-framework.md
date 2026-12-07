@@ -1,83 +1,87 @@
-# 🤝 기업용 다중 에이전트 워크플로우 시스템 (.NET)
+# 🤝 엔터프라이즈 다중 에이전트 워크플로 시스템 (.NET)
 
 ## 📋 학습 목표
 
-이 노트북에서는 Azure OpenAI(Responses API)를 이용해 .NET의 Microsoft Agent Framework를 사용하여 정교한 기업용 다중 에이전트 시스템을 구축하는 방법을 보여줍니다. 여러 전문화된 에이전트들이 구조화된 워크플로우를 통해 함께 작동하도록 조율하며, .NET의 기업용 기능을 활용해 프로덕션 준비가 된 솔루션을 만드는 법을 배우게 됩니다.
+이 노트북은 Microsoft Foundry를 사용하는 .NET 환경에서 Microsoft Agent Framework로 정교한 엔터프라이즈급 다중 에이전트 시스템을 구축하는 방법을 보여줍니다 (Responses API). 구조화된 워크플로를 통해 함께 작업하는 여러 전문 에이전트를 조율하고, .NET의 엔터프라이즈 기능을 활용하여 프로덕션에 바로 사용할 수 있는 솔루션을 만드는 방법을 배웁니다.
 
-**구축할 기업용 다중 에이전트 기능:**
-- 👥 **에이전트 협업**: 컴파일 시 검증이 포함된 타입 안전 에이전트 조율
-- 🔄 **워크플로우 오케스트레이션**: .NET의 비동기 패턴으로 선언형 워크플로우 정의
-- 🎭 **역할 전문화**: 강력하게 타입화된 에이전트 성격 및 전문 영역
-- 🏢 **기업 통합**: 모니터링 및 오류 처리 포함 프로덕션 준비 패턴
+**구축할 엔터프라이즈 다중 에이전트 기능:**
+- 👥 **에이전트 협업**: 컴파일 시간 검증을 통한 형식 안전 에이전트 조정
+- 🔄 **워크플로 오케스트레이션**: .NET의 비동기 패턴을 활용한 선언적 워크플로 정의
+- 🎭 **역할 전문화**: 강력한 형식의 에이전트 성격과 전문 분야
+- 🏢 **엔터프라이즈 통합**: 모니터링과 오류 처리를 갖춘 프로덕션용 패턴
 
-## ⚙️ 전제 조건 및 설정
+## ⚙️ 필수 조건 및 설정
+
+이 샘플의 에이전트는 프로세스 내에서 실행됩니다. 모델 추론을 위해 프로젝트의 Responses API를 호출하며, Foundry에 등록된 에이전트 버전은 아닙니다. 고정된 버전의 SDK 패키지는 일부 Responses 및 도구 형식을 실험적 기능으로 표시하며, 예제에서는 해당 진단을 명시적으로 허용합니다.
 
 **개발 환경:**
-- .NET 9.0 SDK 이상
-- Visual Studio 2022 또는 C# 확장 설치된 VS Code
-- Azure 구독 (지속형 에이전트용)
+- .NET 10 SDK 이상
+- .NET 10을 지원하는 Visual Studio 또는 C# 확장 프로그램이 설치된 VS Code
+- Responses를 지원하는 모델이 배포된 Microsoft Foundry 프로젝트; 다음을 사용하여 로그인하세요: `az login`
 
-**필요한 NuGet 패키지:**
+**필수 NuGet 패키지:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**환경 구성** (셸 변수 또는 추적되지 않는 `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## 코드 샘플
 
-이 수업의 전체 작동 코드는 함께 제공되는 C# 파일 [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)에서 확인할 수 있습니다.
+이 강의의 실행 가능한 전체 코드는 함께 제공되는 C# 파일에서 확인할 수 있습니다: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 샘플을 실행하려면:
 
 ```bash
-# 파일을 실행 가능하게 만듭니다 (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# 샘플을 실행합니다
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-또는 .NET CLI를 사용하여:
+또는 .NET CLI 사용:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## 이 샘플의 시연 내용
+## 이 샘플에서 보여주는 내용
 
-이 다중 에이전트 워크플로우 시스템은 두 개의 전문화된 에이전트와 함께 호텔 여행 추천 서비스를 만듭니다:
+이 다중 에이전트 워크플로 시스템은 두 전문 에이전트를 사용하여 호텔 여행 추천 서비스를 만듭니다:
 
-1. **FrontDesk Agent**: 활동 및 위치 추천을 제공하는 여행 에이전트
-2. **Concierge Agent**: 추천사항을 검토하여 진짜 같고 관광객용이 아닌 경험을 보장
+1. **FrontDesk 에이전트**: 활동과 장소를 추천하는 여행 에이전트
+2. **Concierge 에이전트**: 관광객 위주가 아닌 현지의 진정한 경험을 제공하도록 추천 내용을 검토합니다
 
-에이전트들은 다음과 같이 함께 작동하는 워크플로우에 참여합니다:
-- FrontDesk 에이전트가 초기 여행 요청을 받음
-- Concierge 에이전트가 추천을 검토하고 다듬음
-- 워크플로우가 실시간으로 응답을 스트리밍
+에이전트는 다음과 같은 워크플로에서 함께 작업합니다:
+- FrontDesk 에이전트가 최초 여행 요청을 받습니다
+- Concierge 에이전트가 추천 내용을 검토하고 개선합니다
+- 워크플로가 응답을 실시간으로 스트리밍합니다
 
-## 주요 개념
+## 핵심 개념
 
-### 에이전트 조율
-이 샘플은 Microsoft Agent Framework를 사용하여 컴파일 타임 검증과 함께 타입 안전 에이전트 조율을 보여줍니다.
+### 에이전트 조정
+이 샘플은 Microsoft Agent Framework를 사용하여 컴파일 시간 검증을 통해 형식 안전하게 에이전트를 조정하는 방법을 보여줍니다.
 
-### 워크플로우 오케스트레이션
-.NET의 비동기 패턴으로 선언형 워크플로우 정의를 사용하여 여러 에이전트를 파이프라인으로 연결합니다.
+### 워크플로 오케스트레이션
+.NET의 비동기 패턴을 활용한 선언적 워크플로 정의를 사용하여 여러 에이전트를 파이프라인으로 연결합니다.
 
-### 스트리밍 응답
-비동기 열거자와 이벤트 중심 아키텍처를 사용하여 에이전트 응답의 실시간 스트리밍을 구현합니다.
+### 응답 스트리밍
+비동기 열거형과 이벤트 기반 아키텍처를 사용하여 에이전트 응답의 실시간 스트리밍을 구현합니다.
 
-### 기업 통합
-다음을 포함한 프로덕션 준비 패턴을 보여줍니다:
+### 엔터프라이즈 통합
+다음과 같은 프로덕션용 패턴을 보여줍니다:
 - 환경 변수 구성
-- 보안 자격 증명 관리
+- 안전한 자격 증명 관리
 - 오류 처리
 - 비동기 이벤트 처리
 

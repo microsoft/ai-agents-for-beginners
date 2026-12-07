@@ -1,44 +1,44 @@
-[![Trustworthy AI Agents](../../../translated_images/ja/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![信頼できるAIエージェント](../../../translated_images/ja/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(上の画像をクリックするとこのレッスンのビデオが見られます)_
+> _(このレッスンの動画を見るには、上の画像をクリックしてください)_
 
 # 信頼できるAIエージェントの構築
 
 ## はじめに
 
-本レッスンでは以下について説明します：
+このレッスンでは、次の内容を扱います。
 
-- 安全で効果的なAIエージェントの構築とデプロイ方法
-- AIエージェント開発時の重要なセキュリティ上の考慮事項
-- AIエージェント開発時のデータおよびユーザープライバシーの維持方法
+- 安全で効果的なAIエージェントの構築とデプロイ
+- AIエージェントの開発における重要なセキュリティ上の考慮事項。
+- AIエージェントの開発におけるデータとユーザーのプライバシーの維持。
 
 ## 学習目標
 
-このレッスンを修了すると、以下ができるようになります：
+このレッスンを完了すると、次の方法がわかります。
 
-- AIエージェント作成時のリスクの特定と軽減
-- データとアクセスが適切に管理されるようにするためのセキュリティ対策の実装
-- データプライバシーを守り、質の高いユーザー体験を提供するAIエージェントの作成
+- AIエージェントの作成時にリスクを特定し、軽減する。
+- データとアクセスを適切に管理するためのセキュリティ対策を実装する。
+- データのプライバシーを維持し、質の高いユーザー体験を提供するAIエージェントを作成する。
 
 ## 安全性
 
-まずは安全なエージェントアプリケーションの構築について見ていきましょう。安全性とは、AIエージェントが設計どおりに動作することを意味します。エージェントアプリケーションの開発者として、安全性を最大化する方法やツールがあります：
+まず、安全なエージェント型アプリケーションの構築について見ていきましょう。安全性とは、AIエージェントが設計どおりに動作することを意味します。エージェント型アプリケーションの開発者として、安全性を最大限に高めるための手法やツールがあります。
 
 ### システムメッセージフレームワークの構築
 
-大規模言語モデル（LLM）を使ってAIアプリケーションを構築したことがあるなら、堅牢なシステムプロンプトやシステムメッセージの設計がいかに重要かご存じでしょう。これらのプロンプトは、LLMがユーザーやデータとどのようにやり取りするかのメタルール、指示、ガイドラインを設定します。
+大規模言語モデル（LLM）を使用してAIアプリケーションを構築したことがあれば、堅牢なシステムプロンプトまたはシステムメッセージを設計することの重要性をご存じでしょう。これらのプロンプトは、LLMがユーザーやデータとどのようにやり取りするかを定めるメタルール、指示、ガイドラインを設定します。
 
-AIエージェントの場合はさらに重要で、AIエージェントに課したタスクを完遂するために極めて具体的な指示が必要です。
+AIエージェントでは、設計したタスクを完了するために非常に具体的な指示が必要となるため、システムプロンプトはさらに重要です。
 
-スケーラブルなシステムプロンプトを作成するには、アプリケーション内の一つまたは複数のエージェントを構築するためのシステムメッセージフレームワークを使用できます：
+拡張可能なシステムプロンプトを作成するには、アプリケーション内の1つ以上のエージェントを構築するためのシステムメッセージフレームワークを使用できます。
 
-![Building a System Message Framework](../../../translated_images/ja/system-message-framework.3a97368c92d11d68.webp)
+![システムメッセージフレームワークの構築](../../../translated_images/ja/system-message-framework.3a97368c92d11d68.webp)
 
-#### ステップ 1：メタシステムメッセージの作成
+#### ステップ1: メタシステムメッセージを作成する 
 
-メタプロンプトは、作成するエージェントのシステムプロンプトを生成するためにLLMで使用されます。これはテンプレートとして設計し、必要に応じて複数のエージェントを効率的に作成できるようにします。
+メタプロンプトは、作成するエージェントのシステムプロンプトをLLMに生成させるために使用します。必要に応じて複数のエージェントを効率的に作成できるよう、テンプレートとして設計します。
 
-こちらはLLMに与えるメタシステムメッセージの例です：
+LLMに与えるメタシステムメッセージの例を次に示します。
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,21 +47,21 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### ステップ 2：基本的なプロンプトの作成
+#### ステップ2: 基本プロンプトを作成する
 
-次のステップは、AIエージェントを説明する基本的なプロンプトを作成することです。エージェントの役割、エージェントが実行するタスク、その他エージェントの責任を含めるべきです。
+次に、AIエージェントについて説明する基本プロンプトを作成します。エージェントの役割、完了するタスク、その他の責任を含める必要があります。
 
-例はこちらです：
+例を次に示します。
 
 ```plaintext
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### ステップ 3：基本システムメッセージをLLMに提供
+#### ステップ3: 基本システムメッセージをLLMに提供する
 
-今度はメタシステムメッセージをシステムメッセージとして及び基本システムメッセージと共に提供して、システムメッセージを最適化します。
+ここで、メタシステムメッセージをシステムメッセージとして提供し、基本システムメッセージと組み合わせることで、このシステムメッセージを最適化できます。
 
-これにより、AIエージェントを効果的に導くためにより良く設計されたシステムメッセージが生成されます：
+これにより、AIエージェントを導くために、より適切に設計されたシステムメッセージが生成されます。
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,73 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### ステップ 4：繰り返しと改善
+#### ステップ4: 繰り返し改善する
 
-このシステムメッセージフレームワークの価値は、複数エージェントからのシステムメッセージ作成を簡単にスケーリングできること、及びシステムメッセージを時間と共に改善できることにあります。最初から完全なユースケースにぴったり合うシステムメッセージは稀です。基本的なシステムメッセージを微調整し、システムを通じて結果を比較評価することで小さな改善を繰り返せます。
+このシステムメッセージフレームワークの利点は、複数のエージェント向けのシステムメッセージをより簡単に拡張して作成できることに加え、システムメッセージを継続的に改善できることです。あらゆるユースケースで最初から機能するシステムメッセージが得られることは、ほとんどありません。基本システムメッセージに小さな変更や改善を加えてシステムに通すことで、結果を比較・評価できます。
 
-## 脅威の理解
+## 脅威を理解する
 
-信頼できるAIエージェントを構築するには、リスクや脅威を理解して軽減することが重要です。AIエージェントに対するさまざまな脅威の一部と、それらに備え計画する方法を見ていきましょう。
+信頼できるAIエージェントを構築するには、AIエージェントに対するリスクや脅威を理解し、軽減することが重要です。ここでは、AIエージェントに対するさまざまな脅威の一部と、それらに対してより適切に計画・準備する方法を見ていきましょう。
 
-![Understanding Threats](../../../translated_images/ja/understanding-threats.89edeada8a97fc0f.webp)
+![脅威を理解する](../../../translated_images/ja/understanding-threats.89edeada8a97fc0f.webp)
 
 ### タスクと指示
 
-**説明:** 攻撃者はプロンプトや入力の操作を通じてAIエージェントの指示や目標を変更しようとします。
+**説明:** 攻撃者は、プロンプトを使ったり入力を操作したりして、AIエージェントの指示や目標を変更しようとします。
 
-**軽減策:** AIエージェントに処理される前に潜在的に危険なプロンプトを検出するために、検証チェックと入力フィルターを実行します。これらの攻撃は通常頻繁なやり取りを必要とするため、会話のターン数を制限することもこれらの攻撃防止に有効です。
+<strong>軽減策</strong>: 検証チェックと入力フィルターを実行し、AIエージェントが処理する前に、危険性のあるプロンプトを検出します。これらの攻撃には通常、エージェントとの頻繁なやり取りが必要となるため、会話のターン数を制限することも、この種の攻撃を防ぐ方法です。
 
-### 重要システムへのアクセス
+### 重要なシステムへのアクセス
 
-**説明:** AIエージェントが機密データを格納するシステムやサービスにアクセス権を持つ場合、攻撃者はエージェントとそのサービス間の通信を侵害できます。これには直接攻撃のほか、エージェントを通じてこれらのシステムの情報を得ようとする間接的な試みも含まれます。
+<strong>説明</strong>: AIエージェントが機密データを保存するシステムやサービスにアクセスできる場合、攻撃者はエージェントとそれらのサービス間の通信を侵害できます。これは直接的な攻撃の場合もあれば、エージェントを通じてこれらのシステムに関する情報を得ようとする間接的な試みの場合もあります。
 
-**軽減策:** AIエージェントは必要に応じた最低限のシステムアクセスに制限し、エージェントとシステム間の通信は安全であるべきです。認証やアクセス制御を実装することも情報保護に役立ちます。
+<strong>軽減策</strong>: この種の攻撃を防ぐため、AIエージェントには必要な場合に限りシステムへのアクセスを許可します。エージェントとシステム間の通信も保護する必要があります。認証とアクセス制御を実装することも、この情報を守る方法です。
 
 ### リソースとサービスの過負荷
 
-**説明:** AIエージェントはタスク完遂のため様々なツールやサービスにアクセスできます。攻撃者はこの能力を利用してAIエージェントを通じ大量のリクエストを送ることで、システム障害や高コストを引き起こす攻撃を仕掛けることができます。
+**説明:** AIエージェントはタスクを完了するために、さまざまなツールやサービスにアクセスできます。攻撃者はこの機能を悪用し、AIエージェントを通じて大量のリクエストを送信することで、これらのサービスを攻撃できます。その結果、システム障害や高額なコストが発生する可能性があります。
 
-**軽減策:** AIエージェントがサービスに送信できるリクエスト数を制限するポリシーを実装します。会話のターン数やAIエージェントへのリクエスト数を制限することもこれら攻撃防止に有効です。
+**軽減策:** AIエージェントがサービスに対して行えるリクエスト数を制限するポリシーを実装します。会話のターン数とAIエージェントへのリクエスト数を制限することも、この種の攻撃を防ぐ方法です。
 
-### ナレッジベース汚染
+### ナレッジベースの汚染
 
-**説明:** この攻撃はAIエージェント自体を直接狙うのではなく、エージェントが利用するナレッジベースやその他サービスを標的とします。これによりAIエージェントが使用するデータや情報が汚染され、偏ったり予期しない応答をユーザーに返す可能性があります。
+**説明:** この種の攻撃はAIエージェント自体ではなく、AIエージェントが使用するナレッジベースやその他のサービスを標的にします。AIエージェントがタスクを完了するために使用するデータや情報を改ざんし、ユーザーへの偏った応答や意図しない応答につながる可能性があります。
 
-**軽減策:** AIエージェントのワークフローで使用するデータの定期的な検証を行い、このデータへのアクセスは信頼できる人だけが変更できるように安全に保つことが必要です。
+**軽減策:** AIエージェントがワークフローで使用するデータを定期的に検証します。この種の攻撃を防ぐため、そのデータへのアクセスが安全であり、信頼できる個人のみが変更できることを確認します。
 
 ### 連鎖的なエラー
 
-**説明:** AIエージェントは様々なツールやサービスにアクセスしてタスクを完遂します。攻撃者によるエラーがこれら他の接続システムの障害を招き、攻撃がより広範囲となり、トラブルシューティングが困難になることがあります。
+**説明:** AIエージェントはタスクを完了するために、さまざまなツールやサービスにアクセスします。攻撃者によって引き起こされたエラーは、AIエージェントが接続している他のシステムの障害につながり、攻撃の範囲が広がり、トラブルシューティングが難しくなる可能性があります。
 
-**軽減策:** これを防ぐ方法の一つが、AIエージェントを制限された環境（たとえばDockerコンテナ内）で動作させ、直接のシステム攻撃を防止することです。特定システムがエラーを返した場合のフォールバック機構やリトライロジックの作成も大きなシステム障害防止に役立ちます。
+<strong>軽減策</strong>: これを避ける方法の1つは、Dockerコンテナー内でタスクを実行するなど、AIエージェントを制限された環境で動作させ、システムへの直接攻撃を防ぐことです。特定のシステムがエラーを返した場合のフォールバックメカニズムと再試行ロジックを作成することも、大規模なシステム障害を防ぐ方法です。
 
-## ヒューマン・イン・ザ・ループ
+## 人間参加型
 
-信頼できるAIエージェントシステムを構築するもう一つの効果的な方法がヒューマン・イン・ザ・ループの導入です。これは実行中にユーザーがエージェントにフィードバックを提供できる仕組みを作ります。ユーザーは基本的にマルチエージェントシステムの一員として機能し、実行プロセスの承認や終了を提供します。
+信頼できるAIエージェントシステムを構築するもう1つの効果的な方法は、人間参加型を取り入れることです。これにより、実行中にユーザーがエージェントにフィードバックを提供できるフローが作成されます。ユーザーは、実行中のプロセスを承認または終了させることで、マルチエージェントシステムにおけるエージェントとして機能します。
 
-![Human in The Loop](../../../translated_images/ja/human-in-the-loop.5f0068a678f62f4f.webp)
+![人間参加型](../../../translated_images/ja/human-in-the-loop.5f0068a678f62f4f.webp)
 
-以下はMicrosoft Agent Frameworkを使ってこの概念を実装したコードスニペットです：
+この概念の実装方法を示す、Microsoft Agent Frameworkを使用したコードスニペットを次に示します。
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# 人間の承認を含むプロバイダーを作成する
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# 人間の承認ステップを含むエージェントを作成する
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# ユーザーはレスポンスを確認し、承認できます
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -188,33 +188,33 @@ else:
     print("Response rejected. Revising...")
 ```
 
-## 結論
+## まとめ
 
-信頼できるAIエージェントの構築には、慎重な設計、堅牢なセキュリティ対策、継続的な改善が必要です。構造化されたメタ・プロンプトシステムの実装、潜在的な脅威の理解、軽減策の適用により、安全かつ効果的なAIエージェントを開発できます。加えて、ヒューマン・イン・ザ・ループ方式を取り入れることで、AIエージェントはユーザーのニーズに沿いながらリスクを最小化して動作し続けられます。AIが進化し続ける中で、セキュリティ、プライバシー、倫理面での積極的な対策を維持することが、AI駆動システムの信頼性と信頼を育む鍵となります。
+信頼できるAIエージェントを構築するには、慎重な設計、堅牢なセキュリティ対策、継続的な反復が必要です。構造化されたメタプロンプトシステムを実装し、潜在的な脅威を理解して、軽減策を適用することで、開発者は安全かつ効果的なAIエージェントを作成できます。さらに、人間参加型のアプローチを取り入れることで、リスクを最小限に抑えながら、AIエージェントをユーザーのニーズに沿った状態に保つことができます。AIが進化し続ける中、セキュリティ、プライバシー、倫理的な配慮に対して積極的な姿勢を維持することが、AI駆動システムへの信頼性と信用を育む鍵となります。
 
 ## コードサンプル
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): メタプロンプトのシステムメッセージフレームワークを段階的に実演。
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): 信頼できるエージェントのための事前承認ゲート、リスク階層化、監査ログ。
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): メタプロンプトのシステムメッセージフレームワークを段階的に説明します。
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): 信頼できるエージェントのための、アクション前の承認ゲート、リスクの段階分け、監査ログ記録。
 
-### 信頼できるAIエージェントの構築についてもっと質問がありますか？
+### 信頼できるAIエージェントの構築について、もっと質問がありますか？
 
-その他の学習者と交流したり、オフィスアワーに参加してAIエージェントの質問に答えてもらうには、[Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)に参加してください。
+[Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) に参加して、他の学習者と交流したり、オフィスアワーに参加したり、AIエージェントに関する質問への回答を得たりしましょう。
 
 ## 追加リソース
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">責任あるAIの概要</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">生成AIモデルおよびAIアプリケーションの評価</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">安全なシステムメッセージ</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Microsoft Foundry の責任あるAI</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Microsoft Foundry における評価と可観測性</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">安全性に関するシステムメッセージ</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">リスク評価テンプレート</a>
 
 ## 前のレッスン
 
-[Agentic RAG（エージェンティックRAG）](../05-agentic-rag/README.md)
+[エージェント型RAG](../05-agentic-rag/README.md)
 
 ## 次のレッスン
 
-[計画デザインパターン](../07-planning-design/README.md)
+[計画設計パターン](../07-planning-design/README.md)
 
 ---
 

@@ -1,69 +1,71 @@
 # एजेंट स्मोक टेस्ट
 
-यह फ़ोल्डर उन एजेंटों के लिए **स्मोक-टेस्ट कैटलॉग** रखता है जिन्हें आप कोर्स में बनाते हैं।
-एक स्मोक टेस्ट एक सस्ता, तेज़ जांच है कि एक **परिनियोजित Microsoft Foundry होस्टेड
-एजेंट** पहुंच योग्य है, प्रतिक्रिया दे रहा है, और अपनी सबसे बुनियादी प्रॉम्प्ट
-अपेक्षाओं का पालन कर रहा है। यह एक पहली बाधा है — [Lesson 10](../10-ai-agents-production/README.md) और
-[Lesson 16](../16-deploying-scalable-agents/README.md) में आप जो पूर्ण मूल्यांकन
-पाइपलाइन सीखते हैं उसके लिए प्रतिस्थापन नहीं है।
+इस फ़ोल्डर में **स्मोक-टेस्ट कैटलॉग** उन एजेंटों के लिए हैं जिन्हें आप पाठ्यक्रम में बनाते हैं।
+स्मोक टेस्ट एक सस्ती, तेज़ जाँच है जो यह सुनिश्चित करती है कि **तैनात Microsoft Foundry होस्टेड
+एजेंट** पहुँच योग्य है, जवाब दे रहा है और अपने सबसे बुनियादी प्रॉम्प्ट का पालन कर रहा है
+अपेक्षाएँ। यह पहली जाँच है — आपके द्वारा सीखी जाने वाली पूरी मूल्यांकन
+पाइपलाइन का विकल्प नहीं, जिसे आप [Lesson 10](../10-ai-agents-production/README.md) और
+[Lesson 16](../16-deploying-scalable-agents/README.md).
 
-ये कैटलॉग [AI स्मोक टेस्ट](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action द्वारा [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-वर्कफ़्लो के माध्यम से उपभोग किए जाते हैं।
+इन कैटलॉग का उपयोग [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+GitHub Action द्वारा इस [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+वर्कफ़्लो के ज़रिए किया जाता है।
 
-## कैसे चलाएं
+## कैसे चलाएँ
 
-1. पाठ का एजेंट Microsoft Foundry पर एक होस्टेड एजेंट के रूप में परिनियोजित करें (परिनियोजन वर्कफ़्लो के लिए
-   Lesson 16 देखें)। **एजेंट नाम** और आपका **Foundry प्रोजेक्ट endpoint**
-   नोट करें।
-2. इन रिपॉज़िटरी सीक्रेट्स (Settings → Secrets and variables → Actions) को जोड़ें:
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`। संघीकृत
-   पहचान को **Foundry प्रोजेक्ट स्कोप** में **Azure AI User** भूमिका की आवश्यकता होती है।
-3. **Actions** टैब से, **Smoke-test hosted agents** चलाएं और पाठ के लिए
-   `tests_file` चुनें, फिर मिलते जुलते `agent_name` और
-   `project_endpoint` प्रदान करें।
+1. **पाठ के एजेंट को तैनात करें** Microsoft Foundry में होस्टेड एजेंट के रूप में (देखें
+   तैनाती वर्कफ़्लो के लिए Lesson 16)। ध्यान दें **एजेंट का नाम** और अपना
+   **Foundry प्रोजेक्ट एंडपॉइंट**.
+2. इन रिपॉज़िटरी सीक्रेट्स को जोड़ें (Settings → Secrets and variables → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`। फ़ेडरेटेड
+   पहचान केवल तैनात एजेंट को कॉल करती है; इसे यह भूमिका दें: **Foundry Agent Consumer**
+   एजेंट के दायरे पर, या प्रोजेक्ट के दायरे पर अगर यह कई एजेंटों का परीक्षण करता है। इसे
+   डेवलपर की **Foundry User** भूमिका की ज़रूरत नहीं है। देखें [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. से **Actions** टैब में, चलाएँ **होस्टेड एजेंटों का स्मोक टेस्ट** और चुनें
+   `tests_file` पाठ के लिए, फिर इससे मेल खाने वाला दें `agent_name` और
+   `project_endpoint`.
 
-## कैटलॉग → पाठ → एजेंट नाम
+## कैटलॉग → पाठ → एजेंट का नाम
 
-| कैटलॉग | पाठ | एजेंट के रूप में परिनियोजित करें |
+| कैटलॉग | पाठ | एजेंट को इस रूप में तैनात करें |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Intro to AI Agents](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Tool Use](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Deploying Scalable Agents](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – AI एजेंटों का परिचय](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – टूल का उपयोग](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – एजेंटिक RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – स्केलेबल एजेंटों की तैनाती](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## किन पाठों के लिए स्मोक टेस्ट हैं?
+## किन पाठों में स्मोक टेस्ट हैं?
 
-स्मोक टेस्ट उन पाठों पर लागू होते हैं जहाँ आप **एजेंट परिनियोजित करते हैं** जिसका टेक्स्ट उत्तर ज्ञात सामग्री के खिलाफ सत्यापित किया जा सकता है।
-जो पाठ वैचारिक हैं, केवल स्थानीय रूप से चलते हैं,
-या गैर-नियतात्मक रचनात्मक आउटपुट उत्पन्न करते हैं वे जानबूझकर बाहर रखे गए हैं:
+स्मोक टेस्ट उन पाठों पर लागू होते हैं जहाँ आप **एक एजेंट तैनात करते हैं** जिसके टेक्स्ट जवाबों की जाँच
+ज्ञात सामग्री से की जा सकती है। अवधारणात्मक, केवल स्थानीय रूप से चलने वाले,
+या अनियतात्मक रचनात्मक आउटपुट देने वाले पाठों को जानबूझकर शामिल नहीं किया गया है:
 
-- **Lesson 17 (Creating Local AI Agents)** पूरी तरह से आपके कार्यस्थल पर Foundry Local के साथ चलता है और कोई Foundry Responses endpoint साझा नहीं करता, इसलिए यह
-  कार्रवाई लागू नहीं होती। इसे स्थानीय रूप से नोटबुक चलाकर मान्य करें।
-- डिज़ाइन-पैटर्न और सिद्धांत पाठ (02, 03, 06, 07, 09, 12) कोई एकल
-  परिनियोजित एजेंट स्मोक-टेस्ट के लिए प्रदान नहीं करते।
+- **पाठ 17 (स्थानीय AI एजेंट बनाना)** पूरी तरह आपके वर्कस्टेशन पर
+  Foundry Local के साथ चलता है और यह **नहीं** कोई Foundry Responses एंडपॉइंट उपलब्ध कराता, इसलिए यह
+  ऐक्शन लागू नहीं होता। नोटबुक को स्थानीय रूप से चलाकर इसकी पुष्टि करें।
+- डिज़ाइन-पैटर्न और सिद्धांत वाले पाठ (02, 03, 06, 07, 09, 12) एक अकेला
+  तैनात करने योग्य एजेंट नहीं देते जिसका स्मोक टेस्ट किया जा सके।
 
+## कैटलॉग स्कीमा (त्वरित संदर्भ)
 
-
-
-प्रत्येक कैटलॉग एक JSON दस्तावेज़ है जिसमें एक शीर्ष-स्तरीय `tests` एरे होता है। प्रत्येक प्रविष्टि एक प्रॉम्प्ट पोस्ट करती है और प्रतिक्रिया पर पुष्टि करती है:
-एक प्रॉम्प्ट पोस्ट करती है और प्रतिक्रिया पर पुष्टि करती है:
+हर कैटलॉग एक JSON दस्तावेज़ है, जिसमें शीर्ष-स्तरीय `tests` ऐरे होता है। हर प्रविष्टि POST करके
+एक प्रॉम्प्ट भेजती है और जवाब पर शर्तें जाँचती है:
 
 | फ़ील्ड | अर्थ |
 |-------|---------|
-| `id` | लॉग में मुद्रित एक अद्वितीय चरण पहचानकर्ता। |
-| `description` | मानव-पठनीय उद्देश्य। |
+| `id` | लॉग में दिखाया गया विशिष्ट चरण पहचानकर्ता। |
+| `description` | मनुष्य के पढ़ने योग्य उद्देश्य का वर्णन। |
 | `prompt` | एजेंट को भेजा गया संदेश। |
-| `assertions.status` | अपेक्षित HTTP स्थिति (डिफ़ॉल्ट 200)। |
-| `assertions.contains_any` | पास अगर प्रतिक्रिया में इनमें से कोई भी उपस्ट्रिंग हो। |
-| `assertions.contains_all` | पास अगर प्रतिक्रिया में हर उपस्ट्रिंग हो। |
-| `assertions.contains_none` | पास अगर प्रतिक्रिया में इनमें से कोई भी उपस्ट्रिंग न हो। |
-| `save_response_id_as` | बाद के मल्टी-टर्न चरण के लिए प्रतिक्रिया आईडी संग्रहित करें। |
-| `use_previous_response_id` | इस टर्न को सहेजी गई प्रतिक्रिया आईडी से जोड़ा हुआ भेजें। |
+| `assertions.status` | अपेक्षित HTTP स्थिति (डिफ़ॉल्ट 200). |
+| `assertions.contains_any` | अगर जवाब में इनमें से कोई भी सबस्ट्रिंग हो, तो पास। |
+| `assertions.contains_all` | अगर जवाब में हर सबस्ट्रिंग हो, तो पास। |
+| `assertions.contains_none` | अगर जवाब में इनमें से कोई भी सबस्ट्रिंग न हो, तो पास। |
+| `save_response_id_as` | बाद के मल्टी-टर्न चरण के लिए जवाब का id सहेजें। |
+| `use_previous_response_id` | इस टर्न को सहेजे गए जवाब के id से जोड़कर भेजें। |
 
-पुष्टियां केस-असंवेदनशील उपस्ट्रिंग जांच हैं। पूर्ण स्कीमा के लिए देखें
-[क्रिया प्रलेखन](https://github.com/marketplace/actions/ai-smoke-test),
-जिसमें Foundry-प्रबंधित संवाद संसाधन शामिल हैं।
+जाँचें केस-असंवेदनशील सबस्ट्रिंग की जाँच होती हैं। देखें
+[ऐक्शन का दस्तावेज़ीकरण](https://github.com/marketplace/actions/ai-smoke-test) के लिए
+पूरा स्कीमा, जिसमें Foundry-प्रबंधित वार्तालाप संसाधन भी शामिल हैं।
 
 ---
 

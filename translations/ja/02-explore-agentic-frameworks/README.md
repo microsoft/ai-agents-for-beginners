@@ -1,72 +1,72 @@
-[![AIエージェントフレームワークの探求](../../../translated_images/ja/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![AIエージェントフレームワークを探る](../../../translated_images/ja/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(上の画像をクリックすると、このレッスンのビデオをご覧いただけます)_
+> _(上の画像をクリックすると、このレッスンの動画を視聴できます)_
 
 # AIエージェントフレームワークを探る
 
-AIエージェントフレームワークは、AIエージェントの作成、展開、および管理を簡素化するために設計されたソフトウェアプラットフォームです。これらのフレームワークは、開発者に複雑なAIシステムの開発を効率化するための事前構築済みコンポーネント、抽象化、およびツールを提供します。
+AIエージェントフレームワークは、AIエージェントの作成、デプロイ、管理を簡素化するために設計されたソフトウェアプラットフォームです。これらのフレームワークは、複雑なAIシステムの開発を効率化する、事前構築済みのコンポーネント、抽象化、ツールを開発者に提供します。
 
-これらのフレームワークは、AIエージェント開発における一般的な課題に対する標準化されたアプローチを提供することで、開発者がアプリケーションの独自の側面に集中できるように支援します。また、AIシステムの構築におけるスケーラビリティ、アクセス性、および効率性を向上させます。
+これらのフレームワークは、AIエージェント開発における一般的な課題に標準化された方法で対応することで、開発者がアプリケーション固有の部分に集中できるよう支援します。AIシステムの構築における拡張性、アクセシビリティ、効率性を高めます。
 
-## はじめに
+## はじめに 
 
-このレッスンでは以下を取り扱います：
+このレッスンでは、以下の内容を取り上げます。
 
-- AIエージェントフレームワークとは何か、開発者がそれを使って何を達成できるのか？
-- チームがこれを使ってどのように迅速にプロトタイプを作成し、反復し、エージェントの能力を改善できるか？
-- Microsoftが作成したフレームワークおよびツール(<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a>と<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)の違いは何ですか？
-- 既存のAzureエコシステムツールを直接統合できますか、それともスタンドアロンのソリューションが必要ですか？
-- Microsoft Foundry Agent Serviceとは何で、どのように役立ちますか？
-- どのMicrosoftエージェントタイプがニーズに合い、Microsoft Copilot harness (プレビュー) がランタイムにどのような影響を与えるか？
+- AIエージェントフレームワークとは何か。また、開発者はこれを使って何を実現できるのか。
+- チームはこれらをどのように活用して、エージェントの機能をすばやくプロトタイプ化し、反復的に改善できるのか。
+- Microsoftが作成したフレームワークとツールの違いは何か (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> と <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- 既存のAzureエコシステムのツールを直接統合できますか。それとも、単独で動作するソリューションが必要ですか。
+- Microsoft Foundry Agent Serviceとは何か。また、どのように役立つのか。
+- どのMicrosoftエージェントタイプがニーズに合うのか。また、Microsoft Copilotハーネスの (プレビューによって) ランタイムはどのように変わるのか。
 
 ## 学習目標
 
-このレッスンの目標は以下の理解を助けることです：
+このレッスンの目標は、以下を理解できるようになることです。
 
 - AI開発におけるAIエージェントフレームワークの役割。
-- インテリジェントエージェントを構築するためのAIエージェントフレームワークの活用方法。
-- AIエージェントフレームワークによって実現される主な機能。
+- AIエージェントフレームワークを活用して、インテリジェントエージェントを構築する方法。
+- AIエージェントフレームワークによって実現できる主な機能。
 - Microsoft Agent FrameworkとMicrosoft Foundry Agent Serviceの違い。
-- オーケストレーションとランタイムの所有者によるMicrosoftエージェントタイプの選択方法と、Microsoft Copilot harness (プレビュー) との区別。
+- オーケストレーションとランタイムを誰が所有するかに基づいてMicrosoftのエージェントタイプを選ぶ方法と、エージェントタイプとMicrosoft Copilotハーネスを区別する方法 (プレビュー).
 
-## AIエージェントフレームワークとは何で、開発者に何を可能にするのか？
+## AIエージェントフレームワークとは何か。また、開発者はこれを使って何ができるのか。
 
-従来のAIフレームワークは、AIをアプリに統合し、以下の点でアプリを向上させるのに役立ちます：
+従来のAIフレームワークを使うと、次のような方法でAIをアプリに統合し、アプリを改善できます。
 
-- <strong>パーソナライズ</strong>：AIはユーザーの行動や好みを分析し、個別の推奨、コンテンツ、体験を提供します。
-例：Netflixなどのストリーミングサービスは、閲覧履歴に基づいて映画や番組を提案し、ユーザーのエンゲージメントと満足度を高めます。
-- <strong>自動化と効率化</strong>：AIは反復作業を自動化し、ワークフローを合理化し、運用効率を向上させます。
-例：カスタマーサービスアプリでは、AI搭載のチャットボットが一般的な問い合わせを対応し、応答時間を短縮し、複雑な問題には人間の担当者を割り当てられます。
-- <strong>ユーザー体験の向上</strong>：音声認識、自然言語処理、予測テキストなどのインテリジェント機能により全体的なユーザー体験を向上させます。
-例：SiriやGoogle Assistantなどのバーチャルアシスタントは、音声コマンドを理解して応答し、ユーザーがデバイスと簡単に操作できるようにします。
+- <strong>パーソナライズ</strong>: AIはユーザーの行動や好みを分析し、パーソナライズされたおすすめ、コンテンツ、体験を提供できます。
+例：Netflixなどのストリーミングサービスは、視聴履歴に基づいて映画や番組を提案し、ユーザーの利用促進と満足度向上につなげています。
+- <strong>自動化と効率化</strong>: AIは反復的なタスクを自動化し、ワークフローを効率化して、運用効率を高めることができます。
+例：カスタマーサービスアプリでは、AI搭載のチャットボットがよくある問い合わせに対応することで、応答時間を短縮し、より複雑な問題に人間の担当者が対応できるようにしています。
+- <strong>ユーザーエクスペリエンスの向上</strong>: AIは、音声認識、自然言語処理、予測入力などのインテリジェントな機能を提供することで、ユーザーエクスペリエンス全体を向上させることができます。
+例：SiriやGoogle Assistantなどのバーチャルアシスタントは、AIを使って音声コマンドを理解し、応答するため、ユーザーはデバイスをより簡単に操作できます。
 
-### それは素晴らしいことですが、なぜAIエージェントフレームワークが必要なのでしょうか？
+### どれも素晴らしいですね。それなら、なぜAIエージェントフレームワークが必要なのでしょうか。
 
-AIエージェントフレームワークは単なるAIフレームワーク以上のものを表します。ユーザー、他のエージェント、環境と対話し、特定の目標を達成するインテリジェントエージェントの作成を可能にするよう設計されています。これらのエージェントは自律的な行動を示し、意思決定を行い、変化する条件に適応できます。AIエージェントフレームワークが可能にする主な機能を見てみましょう：
+AIエージェントフレームワークは、単なるAIフレームワーク以上のものです。ユーザー、他のエージェント、環境とやり取りし、特定の目標を達成できるインテリジェントエージェントの作成を可能にするよう設計されています。これらのエージェントは、自律的に動作し、意思決定を行い、状況の変化に適応できます。AIエージェントフレームワークによって実現できる主な機能を見てみましょう。
 
-- <strong>エージェントの協力および調整</strong>：複数のAIエージェントが連携し、通信し、複雑なタスクを共同で解決できるようにします。
-- <strong>タスクの自動化および管理</strong>：複数段階のワークフロー、自動タスク委任、動的タスク管理をエージェント間で実現するメカニズムを提供します。
-- <strong>文脈理解と適応</strong>：エージェントに文脈を理解させ、変化する環境に適応し、リアルタイム情報に基づき意思決定を行う能力を備えます。
+- <strong>エージェント間の連携と協調</strong>: 複数のAIエージェントを作成し、連携、通信、協調して複雑なタスクを解決できるようにします。
+- <strong>タスクの自動化と管理</strong>: 複数のステップから成るワークフローの自動化、タスクの委任、エージェント間の動的なタスク管理を可能にする仕組みを提供します。
+- <strong>コンテキストの理解と適応</strong>: エージェントがコンテキストを理解し、変化する環境に適応し、リアルタイムの情報に基づいて意思決定できるようにします。
 
-要約すると、エージェントはより多くのことを可能にし、自動化を次のレベルに引き上げ、環境から学習して適応できるよりインテリジェントなシステムを作成できます。
+つまり、エージェントを使うと、より多くのことを実現し、自動化を次のレベルへ引き上げ、環境に適応してそこから学習できる、よりインテリジェントなシステムを作成できます。
 
-## エージェントの能力を素早くプロトタイプ、反復、改善するには？
+## エージェントの機能をすばやくプロトタイプ化し、反復的に改善するには？
 
-この分野は急速に変化していますが、多くのAIエージェントフレームワークに共通する、モジュールコンポーネント、協調ツール、リアルタイム学習に関するいくつかの要素があります。これらを見ていきましょう：
+この分野は急速に進化していますが、ほとんどのAIエージェントフレームワークに共通する要素がいくつかあり、すばやいプロトタイプ作成と反復的な改善に役立ちます。具体的には、モジュール型コンポーネント、協調ツール、リアルタイム学習です。詳しく見てみましょう。
 
-- <strong>モジュラーコンポーネントを利用</strong>：AI SDKはAI・メモリ接続、自然言語やコードプラグインによる関数呼び出し、プロンプトテンプレートなどの事前構築コンポーネントを提供します。
-- <strong>協調ツールを活用</strong>：特定の役割やタスクを持つエージェントを設計し、協調ワークフローのテストと改善を可能にします。
-- <strong>リアルタイムで学習</strong>：エージェントが対話から学習し、動的に行動を調整するフィードバックループを実装します。
+- <strong>モジュール型コンポーネントを使う</strong>: AI SDKには、AIやメモリのコネクタ、自然言語やコードプラグインを使った関数呼び出し、プロンプトテンプレートなどの事前構築済みコンポーネントが用意されています。
+- <strong>協調ツールを活用する</strong>: 特定の役割とタスクを持つエージェントを設計し、協調するワークフローをテストして改良できるようにします。
+- <strong>リアルタイムで学習する</strong>: エージェントがやり取りから学習し、動的に動作を調整するフィードバックループを実装します。
 
-### モジュラーコンポーネントの利用
+### モジュール型コンポーネントを使う
 
-Microsoft Agent FrameworkのようなSDKは、AIコネクタ、ツール定義、エージェント管理などの事前構築コンポーネントを提供します。
+Microsoft Agent FrameworkなどのSDKには、AIコネクタ、ツール定義、エージェント管理などの事前構築済みコンポーネントが用意されています。
 
-<strong>チームでの利用方法</strong>：チームはこれらのコンポーネントを迅速に組み合わせて、ゼロから作成せずに機能的なプロトタイプを作り、素早い実験と反復を可能にします。
+<strong>チームでの活用方法</strong>: チームはこれらのコンポーネントをすばやく組み合わせて、ゼロから始めることなく機能するプロトタイプを作成できるため、迅速な実験と反復が可能になります。
 
-<strong>実際の使い方</strong>：事前構築されたパーサーを使ってユーザー入力から情報抽出し、メモリモジュールでデータ保存・取得、プロンプトジェネレータでユーザーと対話することが可能で、これらを一から作る必要がありません。
+<strong>実際の仕組み</strong>: 事前構築済みのパーサーでユーザー入力から情報を抽出し、メモリモジュールでデータを保存・取得し、プロンプトジェネレーターでユーザーとやり取りできます。これらのコンポーネントをゼロから構築する必要はありません。
 
-<strong>コード例</strong>。Microsoft Agent Frameworkと`FoundryChatClient`を使い、ツール呼び出しでモデルがユーザー入力に応答する例を見てみましょう：
+<strong>コード例</strong>. Microsoft Agent Frameworkを使って、次の例のように、 `FoundryChatClient` ツール呼び出しを使ってモデルにユーザー入力への応答を生成させる方法を見てみましょう。
 
 ``` python
 # Microsoft Agent Framework Python Example
@@ -107,17 +107,17 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-この例から、事前構築されたパーサーを利用して、フライト予約リクエストの出発地、目的地、日付などの重要情報を抽出できることが分かります。このモジュラーアプローチにより、高レベルのロジックに集中できます。
+この例からわかるように、事前構築済みのパーサーを活用して、航空券の予約リクエストから出発地、目的地、日付などの重要な情報を抽出できます。このモジュール型のアプローチにより、高レベルのロジックに集中できます。
 
-### 協調ツールの活用
+### 協調ツールを活用する
 
-Microsoft Agent Framework のようなフレームワークは、複数のエージェントが共同で動作することを支援します。
+Microsoft Agent Frameworkなどのフレームワークを使うと、連携して動作する複数のエージェントを作成できます。
 
-<strong>チームでの利用方法</strong>：チームは特定の役割・タスクを持つエージェントを設計し、協調ワークフローのテストや改善を通じてシステム全体の効率を向上させます。
+<strong>チームでの活用方法</strong>: チームは特定の役割とタスクを持つエージェントを設計し、協調するワークフローをテストして改良することで、システム全体の効率を高められます。
 
-<strong>実際の使い方</strong>：データ取得、分析、意思決定などの専門機能を持つエージェントのチームを作り、情報を共有し協力して、ユーザーの質問に答えたりタスクを完了したりします。
+<strong>実際の仕組み</strong>: データ取得、分析、意思決定など、それぞれが専門機能を持つエージェントのチームを作成できます。エージェント同士が通信して情報を共有し、ユーザーの質問への回答やタスクの完了など、共通の目標を達成できます。
 
-**コード例（Microsoft Agent Framework）**：
+**コード例 (Microsoft Agent Framework)**:
 
 ```python
 # Creating multiple agents that work together using the Microsoft Agent Framework
@@ -152,34 +152,34 @@ analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result
 print(analysis_result)
 ```
 
-先のコードでは、複数のエージェントが協調してデータ分析を行うタスクを作成する様子が示されています。各エージェントは特定の機能を果たし、望ましい結果を得るために協調してタスクを実行します。専門的な役割を持つエージェントを作ることで、タスクの効率と性能が向上します。
+前のコードからわかるように、複数のエージェントが連携してデータを分析するタスクを作成できます。各エージェントが特定の機能を実行し、エージェントを協調させてタスクを実行することで、期待する結果を達成します。専門的な役割を持つ専用エージェントを作成すれば、タスクの効率とパフォーマンスを高められます。
 
-### リアルタイム学習
+### リアルタイムで学習する
 
-高度なフレームワークはリアルタイムの文脈理解と適応機能を提供します。
+高度なフレームワークは、コンテキストをリアルタイムで理解し、適応する機能を提供します。
 
-<strong>チームでの利用方法</strong>：チームは対話から学習し、行動を動的に調整するフィードバックループを実装し、能力の継続的な改善・洗練を促進します。
+<strong>チームでの活用方法</strong>: チームは、エージェントがやり取りから学習し、動的に動作を調整するフィードバックループを実装できます。これにより、機能を継続的に改善し、洗練させることができます。
 
-<strong>実際の使い方</strong>：エージェントはユーザーフィードバック、環境データ、タスク結果を分析し、知識ベースや意思決定アルゴリズムを更新し、時間経過で性能を向上させます。この反復学習により、変化する条件やユーザーの好みに適応し、システムの効果を高めます。
+<strong>実際の仕組み</strong>: エージェントは、ユーザーのフィードバック、環境データ、タスクの結果を分析し、ナレッジベースを更新したり、意思決定アルゴリズムを調整したり、時間とともにパフォーマンスを向上させたりできます。この反復的な学習プロセスにより、エージェントは状況の変化やユーザーの好みに適応し、システム全体の有効性を高めます。
 
-## Microsoft Agent FrameworkとMicrosoft Foundry Agent Serviceの違いは何ですか？
+## Microsoft Agent FrameworkとMicrosoft Foundry Agent Serviceの違いは何か。
 
-これらのアプローチを比較する方法は多くありますが、設計、機能、対象ユースケースの観点からいくつかの主要な違いを見てみましょう：
+これらのアプローチを比較する方法はさまざまですが、設計、機能、対象となるユースケースに関する主な違いを見てみましょう。
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Frameworkは`FoundryChatClient`を使用してAIエージェントを構築するための簡潔なSDKを提供します。Azure OpenAIモデルを活用し、組み込みのツール呼び出し、会話管理、Azureアイデンティティによるエンタープライズグレードのセキュリティを備えたエージェントを開発者に提供します。
+Microsoft Agent Frameworkは、エージェントや複数エージェントのワークフローを構築するためのSDKを提供します。 `FoundryChatClient` を使うと、アプリケーションをFoundryプロジェクト内のモデルデプロイメントに接続できます。Foundryが管理するエージェントを作成または公開するものではありません。コードとツールは呼び出し元のプロセスで実行され、Azure IDによってキーを使わずにアクセスできます。
 
-<strong>ユースケース</strong>：ツール利用、多段階ワークフロー、エンタープライズ統合シナリオを持つ本番環境向けAIエージェント構築。
+<strong>ユースケース</strong>: ツールの利用、複数ステップのワークフロー、エンタープライズ統合シナリオに対応する、本番環境対応のAIエージェントを構築する。
 
-Microsoft Agent Frameworkの重要なコア概念は以下の通りです：
+Microsoft Agent Frameworkの重要な基本概念をいくつか紹介します。
 
-- <strong>エージェント</strong>。エージェントは`FoundryChatClient`を通じて作成され、名前、指示、ツールで構成されます。エージェントは：
-  - <strong>ユーザーメッセージを処理</strong>し、Azure OpenAIモデルを用いて応答を生成します。
-  - <strong>会話コンテキストに基づきツールを自動呼び出し</strong>します。
-  - <strong>複数のやり取りにわたり会話状態を維持</strong>します。
+- <strong>エージェント</strong>. `FoundryChatClient` はモデルクライアントです。次を呼び出すと、 `provider.as_agent()` アプリケーション内にAgent Frameworkエージェントが作成され、名前、指示、ツールが設定されます。エージェントは次のことができます。
+  - **ユーザーメッセージを処理し、** Foundryプロジェクト内のモデルデプロイメントを使用して応答を生成します。
+  - **ツールを呼び出し、** 会話のコンテキストに基づいて自動的に実行します。
+  - **会話を続け、** アプリケーションが同じスレッドを再利用したときに、その会話を引き継ぎます。
 
-  以下はエージェント作成のコードスニペットです：
+  エージェントの作成方法を示すコードスニペットは次のとおりです。
 
     ```python
     import os
@@ -196,11 +196,15 @@ Microsoft Agent Frameworkの重要なコア概念は以下の通りです：
         instructions="You are a helpful assistant.",
     )
 
-    response = await agent.run("Hello, World!")
-    print(response)
+    thread = agent.get_new_thread()
+    response = await agent.run("Hello, World!", thread=thread)
+    print(response.text)
+
+    follow_up = await agent.run("Can you expand on that?", thread=thread)
+    print(follow_up.text)
     ```
 
-- <strong>ツール</strong>。フレームワークはPython関数として定義され、エージェントが自動で呼び出せるツールをサポートします。ツールはエージェント作成時に登録されます：
+- <strong>ツール</strong>. このフレームワークでは、エージェントが自動的に呼び出せるツールをPython関数として定義できます。エージェントの作成時にツールを登録します。
 
     ```python
     def get_weather(location: str) -> str:
@@ -214,7 +218,7 @@ Microsoft Agent Frameworkの重要なコア概念は以下の通りです：
     )
     ```
 
-- <strong>マルチエージェント調整</strong>。異なる専門領域を持つ複数のエージェントを作成し、その作業を調整できます：
+- <strong>複数エージェントの協調</strong>. 異なる専門分野を持つ複数のエージェントを作成し、その作業を協調させることができます。
 
     ```python
     planner = provider.as_agent(
@@ -232,242 +236,199 @@ Microsoft Agent Frameworkの重要なコア概念は以下の通りです：
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Azureアイデンティティ統合**。`AzureCliCredential`(または`DefaultAzureCredential`)を使った安全でキー不要の認証を提供し、APIキーの直接管理を不要にします。
+- **Azure IDの統合**. このフレームワークは、 `AzureCliCredential` (または `DefaultAzureCredential`) を使って安全なキーレス認証を行うため、APIキーを直接管理する必要がありません。
 
 ## Microsoft Foundry Agent Service
 
-Microsoft Foundry Agent Service（旧称 Azure AI Agent Service）は、エージェントの構築、デプロイ、およびスケーリング向けのマネージドプラットフォームです。プロンプトエージェント、音声ベースのプロンプトエージェント、ホスト型エージェントをサポートし、Microsoft Foundryによるモデルやツールを備えています。
+Microsoft Foundry Agent Service (以前のAzure AI Agent Service) は、エージェントの構築、デプロイ、拡張に対応するマネージドプラットフォームです。プロンプトエージェント、音声ベースのプロンプトエージェント、ホステッドエージェントをサポートし、Microsoft Foundryの対応モデルとツールを利用できます。
 
-Foundryはアイデンティティ、スケーリング、監視を提供します。エージェントタイプの選択により、Foundryがオーケストレーションを管理するか、自身のエージェントコードを実行するかが決まります。
+FoundryはID管理、スケーリング、オブザーバビリティを提供します。エージェントタイプによって、オーケストレーションをFoundryが管理するか、独自のエージェントコードを実行するかが決まります。
 
-本コースではMicrosoft Agent FrameworkをFoundry Agent Service V2と共に使用します。Foundryが管理するホスティングを望む場合は、フレームワークコードをホスト型エージェントとしてデプロイします。
+メインのPythonノートブックは、エージェントをカーネル内で実行し、プロジェクトのResponses APIにリクエストを送信します。代わりにFoundryでエージェントを実行するには、マネージドプロンプトエージェントを作成するか、フレームワークのコードをホステッドエージェントとしてデプロイします。
 
-プレビューの状態は機能によります。Microsoft Copilot harness (プレビュー)はオプションのランタイムであり、サービス全体の状態ではありません。
+### マネージドプロンプトエージェントを作成する
 
-以下のSDKコード例やスレッド/ラン概念は古いAgent Service APIを示しており、本コースのV2 Responses APIスタックではありません。[現在のプロンプトエージェントドキュメント](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)を参照してください。古い例ではユーザー定義ツール付きのエージェントを作成しています：
+次のものとは異なり、 `provider.as_agent()`, `project.agents.create_version()` プロジェクトにバージョン管理された定義を保存します。この例では、 [コースのセットアップ](../00-course-setup/README.md)の構成を使用します。同じ会話の中でメニューアシスタントに2つの質問をし、最後に作成した会話とバージョンを削除します。
 
 ```python
-import asyncio
-from azure.identity import DefaultAzureCredential
+import os
+from uuid import uuid4
+
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-# Define tool functions
-def get_specials() -> str:
-    """Provides a list of specials from the menu."""
-    return """
-    Special Soup: Clam Chowder
-    Special Salad: Cobb Salad
-    Special Drink: Chai Tea
-    """
-
-def get_item_price(menu_item: str) -> str:
-    """Provides the price of the requested menu item."""
-    return "$9.99"
-
-
-async def main() -> None:
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient.from_connection_string(
-        credential=credential,
-        conn_str="your-connection-string",
+load_dotenv()
+tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f"menu-host-{uuid4().hex[:8]}",
+        definition=PromptAgentDefinition(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            instructions="Answer questions about today's menu: clam chowder, Cobb salad and chai tea.",
+        ),
     )
-
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="Host",
-        instructions="Answer questions about the menu.",
-        tools=[get_specials, get_item_price],
-    )
-
-    thread = project_client.agents.create_thread()
-
-    user_inputs = [
-        "Hello",
-        "What is the special soup?",
-        "How much does that cost?",
-        "Thank you",
-    ]
-
-    for user_input in user_inputs:
-        print(f"# User: '{user_input}'")
-        message = project_client.agents.create_message(
-            thread_id=thread.id,
-            role="user",
-            content=user_input,
-        )
-        run = project_client.agents.create_and_process_run(
-            thread_id=thread.id, agent_id=agent.id
-        )
-        messages = project_client.agents.list_messages(thread_id=thread.id)
-        print(f"# Agent: {messages.data[0].content[0].text.value}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in ("What is today's soup?", "Which drink goes with it?"):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
 ```
 
-### コア概念
+### Microsoft Copilotハーネスでプロンプトエージェントを作成する (プレビュー)
 
-Microsoft Foundry Agent Serviceのコア概念は以下のとおりです：
+ハーネスは、 <strong>新しいプロンプトエージェント</strong>, 向けのオプションのランタイムであり、別のエージェントタイプではありません。 [ハーネスの作成と呼び出しのサンプル](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) を、 [コースのセットアップ](../00-course-setup/README.md)を完了した後に、リポジトリのルートから実行します。このサンプルは、 `.env`のプロジェクトエンドポイントとモデルデプロイメントを使用し、一意の名前を持つプロンプトエージェントを作成して、エージェント専用のResponsesクライアント経由で呼び出した後、会話とエージェントを削除します。
 
-- <strong>エージェント</strong>。Microsoft Foundry Agent ServiceはMicrosoft Foundryと統合しています。Microsoft Foundry内でのAIエージェントは「スマート」なマイクロサービスとして機能し、質問応答（RAG）、アクション実行、またはワークフローの完全自動化に利用されます。これは、生成AIモデルの力とリアルワールドデータソースにアクセス・連携するためのツールの組み合わせによって実現されます。エージェントの例はこちら：
+このサンプルでは、ハーネスに隔離されたワークスペース内で架空の旅程を作成して読み上げるよう依頼します。組み込みのワークスペースツールはデフォルトで有効ですが、モデルやツールの利用可否は、プロジェクトのリージョンとサービスのポリシーによって異なります。プロジェクトには **Foundry User**, ロールが必要です。また、モデルは、ハーネスをサポートするリージョンで、推論とツール呼び出しに対応している必要があります。プレビュー機能は変更される可能性があり、MicrosoftはFoundryハーネスのプレビューを本番環境で使用することを推奨していません。ハーネスでは明示的な会話とエージェント専用エンドポイントが必要です。これをプロジェクトレベルのResponsesエンドポイントや `previous_response_id`.
 
-    ```python
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="my-agent",
-        instructions="You are helpful agent",
-        tools=code_interpreter.definitions,
-        tool_resources=code_interpreter.resources,
-    )
-    ```
+### ホステッドエージェントをデプロイする
 
-    この例では、モデル`gpt-5-mini`、名前`my-agent`、指示`You are helpful agent`でエージェントが作成され、コード解釈タスクを実行するためのツールやリソースを備えています。
+ホステッドエージェントは、Foundry内でフレームワークのコードを実行します。上記のプロンプトエージェントの例とは異なり、この方法ではアプリケーションコードをパッケージ化してデプロイする必要があり、 **Foundry Project Manager** ロール、対応するプロジェクト/モデル [ホステッドエージェントのクイックスタート](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) と、 [Microsoft Agent Framework Responsesのサンプル](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) に従って、最新の作成、デプロイ、呼び出し、クリーンアップの一連の手順を実行してください。
 
-- <strong>スレッドとメッセージ</strong>。スレッドはエージェントとユーザー間の会話または対話を表す重要な概念です。スレッドは会話の進行を追跡し、文脈情報を保存し、対話の状態を管理します。スレッドの例はこちら：
+既存の [レッスン14のLangGraph Responsesホスト](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) では、フレームワークのコードをローカルで実行してResponsesプロトコルを提供する方法を示していますが、それ自体はFoundryへのデプロイではありません。 [レッスン16](../16-deploying-scalable-agents/README.md) では、本番環境へのデプロイパターンを説明しています。
 
-    ```python
-    thread = project_client.agents.create_thread()
-    message = project_client.agents.create_message(
-        thread_id=thread.id,
-        role="user",
-        content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
-    )
-    
-    # Ask the agent to perform work on the thread
-    run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
-    
-    # Fetch and log all messages to see the agent's response
-    messages = project_client.agents.list_messages(thread_id=thread.id)
-    print(f"Messages: {messages}")
-    ```
+### 基本概念
 
-    上記コードでスレッドが作成され、その後スレッドにメッセージが送信されます。`create_and_process_run`を呼び出すことでエージェントにスレッド上で作業を行うよう指示します。最後にメッセージを取得・ログに出力してエージェントの応答を確認します。メッセージはテキスト、画像、ファイルなど多様なタイプがあり、例えば画像またはテキスト形式の応答が生成される場合があります。開発者はこれらの情報を基に応答をさらに処理したりユーザーに提示したりできます。
+- <strong>エージェントのバージョン</strong>: Foundryに保存されているモデル、指示、ツールです。エージェントを名前で指定すると、サービスは各ターンでその定義を使用します。
+- <strong>会話</strong>: 両方の呼び出しで共有される、サービス側の履歴です。そのIDを再利用すると、メニューアシスタントは「それ」が何を指すかを理解できます。
+- <strong>応答</strong>: 1ターン分の結果で、テキストやツール呼び出しを含む場合があります。 `output_text` を読み取ると、テキストの回答を取得できます。
 
-- **Microsoft Agent Frameworkとの統合**。Microsoft Foundry Agent ServiceはMicrosoft Agent Frameworkとシームレスに連携し、`FoundryChatClient`を使ってエージェントを構築し、Agent Serviceを通じて本番環境で展開可能です。
+サービスのライフサイクルと他言語での例については、 [Microsoft Foundryのプロンプトエージェントのクイックスタート](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) を参照してください。
 
-<strong>ユースケース</strong>：Microsoft Foundry Agent Serviceは安全でスケーラブルなAIエージェントの展開が必要なエンタープライズアプリケーション向けに設計されています。
+<strong>ユースケース</strong>: Microsoft Foundry Agent Serviceは、安全で拡張性と柔軟性に優れたAIエージェントのデプロイが求められるエンタープライズアプリケーション向けに設計されています。
 
-## これらのアプローチの違いは？
+## これらのアプローチの違いは何か。
  
-重なる部分はありますが、設計、機能、ターゲットユースケースの点で重要な違いがあります：
+重複する部分はあるようですが、設計、機能、対象となるユースケースには、いくつかの重要な違いがあります。
  
-- **Microsoft Agent Framework (MAF)**：ツール呼び出し、会話管理、Azureアイデンティティ統合を備えた本番環境向けのAIエージェント構築SDK。
-- **Microsoft Foundry Agent Service**：Microsoft Foundry内のエージェント用プラットフォームおよび展開サービス。Azure OpenAI、Azure AI Search、Bing Search、コード実行などのサービスとビルトイン接続を提供。
+- **Microsoft Agent Framework (MAF)**: は、本番環境対応のAIエージェントを構築するためのSDKです。ツール呼び出し、会話管理、Azure ID統合に対応するエージェントを作成する、シンプルなAPIを提供します。
+- **Microsoft Foundry Agent Service**: は、Microsoft Foundryにおけるエージェント向けのプラットフォームおよびデプロイサービスです。Azure OpenAI、Azure AI Search、Bing Search、コード実行などのサービスへの組み込み接続を提供します。
  
-どちらを選べばいいかまだ迷っていますか？
+まだどちらを選ぶべきか迷っていますか。
 
 ### ユースケース
  
-よくあるユースケースを見て、選択の助けにしましょう：
+一般的なユースケースをいくつか取り上げ、選択の参考にしてみましょう。
  
-> 質問：本番向けのAIエージェントアプリケーションをすぐに構築したいです
+> Q：本番環境向けのAIエージェントアプリケーションを構築しており、すぐに始めたい
 >
 
->回答：Microsoft Agent Frameworkが最適です。`FoundryChatClient`経由で簡単でPython的なAPIを提供し、わずか数行のコードでツール付きのエージェントを定義できます。
+>A：Microsoft Agent Frameworkがおすすめです。 `FoundryChatClient` を使えば、わずか数行のコードで、ツールと指示を備えたエージェントを定義できる、シンプルでPythonらしいAPIを利用できます。
 
->質問：AzureのSearchやコード実行などを含むエンタープライズグレードの展開が必要です
+>Q：Searchやコード実行などのAzure統合を含む、エンタープライズグレードのデプロイが必要です
 >
->回答：Microsoft Foundry Agent Serviceが最適です。複数モデル、Azure AI Search、Bing Search、Azure Functionsのビルトイン機能を持つプラットフォームサービスで、Foundry Portalでエージェント構築・大規模展開が容易です。
+> A：Microsoft Foundry Agent Serviceが最適です。複数のモデル、Azure AI Search、Bing Search、Azure Functionsの組み込み機能を提供するプラットフォームサービスです。Foundry Portalでエージェントを簡単に構築し、大規模にデプロイできます。
  
-> 質問：まだ迷っています。どちらか一つだけ教えてください
+> Q：まだよく分かりません。選択肢を1つだけ教えてください
 >
-> 回答：まずはMicrosoft Agent Frameworkでエージェントを構築し、必要に応じてMicrosoft Foundry Agent Serviceで本番運用・スケーリングを行うことをお勧めします。この方法ならエージェントロジックの素早い反復とエンタープライズ展開への明確な道筋が確保できます。
+> A：まずMicrosoft Agent Frameworkでエージェントを構築し、本番環境へのデプロイやスケーリングが必要になったらMicrosoft Foundry Agent Serviceを使いましょう。この方法なら、エージェントのロジックをすばやく改善しながら、エンタープライズ環境へのデプロイにも明確な道筋を確保できます。
  
-表にして主要な違いをまとめましょう：
+主な違いを表にまとめます。
 
-| フレームワーク | フォーカス | コア概念 | ユースケース |
+| フレームワーク | 主な目的 | 主な概念 | ユースケース |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | ツール呼び出しを備えた効率的なエージェントSDK | エージェント、ツール、Azure Identity | AIエージェントの構築、ツール利用、マルチステップワークフロー |
-| Microsoft Foundry Agent Service | 柔軟なモデル、エンタープライズセキュリティ、コード生成、ツール呼び出し | モジュール性、コラボレーション、プロセスオーケストレーション | 安全かつスケーラブルで柔軟なAIエージェントの展開 |
+| Microsoft Agent Framework | ツール呼び出しに対応した、シンプルなエージェントSDK | エージェント、ツール、Azure Identity | AIエージェントの構築、ツールの使用、複数ステップのワークフロー |
+| Microsoft Foundry Agent Service | 柔軟なモデル、エンタープライズセキュリティ、コード生成、ツール呼び出し | モジュール性、コラボレーション、プロセスオーケストレーション | 安全で、スケーラブルかつ柔軟なAIエージェントのデプロイ |
 
-## Microsoftのエージェントタイプの概要
+## Microsoftのエージェントの種類をひと目で確認
 
-Microsoftはプラットフォーム別にエージェントを分類するため、同じ用語が異なる選択肢を指すことがあります。最初に問うべきは：<strong>オーケストレーションとランタイムは誰が所有するのか—Microsoftかあなたか？</strong>オーケストレーションとは次に何をするかを決めること：モデルを呼ぶ、ツールを使う、もしくは作業を委任することです。ランタイムはそれらの手順を実行する環境です。
+Microsoftはプラットフォームごとにエージェントを分類しているため、同じ言葉でも異なる選択肢を指すことがあります。まず、次の問いから始めましょう。 **オーケストレーションとランタイムを担うのは誰か——Microsoftか、それともあなたか?** オーケストレーションとは、次に何をするかを決めることです。モデルを呼び出すのか、ツールを使うのか、作業を委任するのかを判断します。ランタイムとは、これらのステップを実行する環境です。
 
-その質問はレッスン01の動作ベースのエージェントタイプとは分けて考えましょう。目的志向の旅行アシスタントは複数のMicrosoftプラットフォームを利用するかもしれません。ここでは、構築と実行方法を選ぶのであり、その目的は変えません。まずエージェントの実行のどの部分を所有する必要があるかを決め、その後プラットフォームの選択肢を比較します。
+この問いは、レッスン01で扱った動作に基づくエージェントの種類とは切り分けて考えましょう。目標ベースの旅行アシスタントは、複数の異なるMicrosoftプラットフォームで実現できます。ここで選ぶのは、目標を変えることではなく、構築と実行の方法です。まず、エージェントの実行をどこまで自分で担う必要があるかを決めてから、プラットフォームの選択肢を比較しましょう。
 
 ### Microsoft 365 Copilot
 
-ユーザーがMicrosoft 365 Copilotで作業する場合、Copilot自身のエンジンを拡張するか、自分のエンジンを持つエージェントに接続するか選択します。どちらの方法でもエージェントを作業場所に配置できますが、重要な違いはモデルとオーケストレーションを誰が制御するかです。
+ユーザーがMicrosoft 365 Copilotを使う場合は、Copilot独自のエンジンを拡張するか、独自のエンジンを持つエージェントを接続するかを選びます。どちらの方法でも、ユーザーが作業する場所にエージェントを配置できます。重要な違いは、モデルとオーケストレーションを誰が制御するかです。
 
-| タイプ | 内容 | 誰が実行 | 使用ツール |
+| 種類 | 概要 | 実行する主体 | 構築方法 |
 | --- | --- | --- | --- |
-| 宣言型エージェント | Copilotのオーケストレーターとモデルに指示、知識、アクションを追加。Microsoft 365のセキュリティ、コンプライアンス、責任あるAI要件を継承。 | MicrosoftがMicrosoft 365内でエンジンを実行。追加のエージェントホスティング不要。 | Agent BuilderまたはCopilot Studio。サポートされるプロコードシナリオには現在Work IQ Dev Toolsが推奨。 |
-| カスタムエンジンエージェント | 複雑で自律的、またはエージェント間シナリオ向けにモデルやオーケストレーション、知識、スキルを自由に選択可能。 | Copilot内蔵のオーケストレーション外で選択したエンジンが実行。カスタムソリューションはMicrosoft 365外でのホスティングが必要；Copilot Studioは管理オプションを提供。 | Copilot Studio、Microsoft 365 Agents SDK/Toolkit、Microsoft Agent Framework。 |
+| 宣言型エージェント | Copilotのオーケストレーターとモデルに、独自の指示、ナレッジ、アクションを追加します。Microsoft 365のセキュリティ、コンプライアンス、Responsible AIの要件を継承します。 | Microsoft 365内のエンジンはMicrosoftが実行します。追加のエージェントホスティングは不要です。 | Agent BuilderまたはCopilot Studio。サポート対象のプロコードシナリオでは、Work IQ Dev Toolsが現在推奨されています。 |
+| カスタムエンジンエージェント | 複雑なシナリオ、自律的なシナリオ、エージェント間のシナリオに合わせて、モデル、オーケストレーション、ナレッジ、スキルを選択できます。 | 選択したエンジンはCopilotの組み込みオーケストレーションの外部で実行されます。カスタムソリューションにはMicrosoft 365の外部でのホスティングが必要ですが、Copilot Studioにはマネージドオプションがあります。 | Copilot Studio、Microsoft 365 Agents SDK/Toolkit、Microsoft Agent Framework。 |
 
-エージェントが表示されるアプリだけで選ばないでください。TeamsやOutlookの体験だからといって自動的に宣言型エージェントとは限りません。その体験の背後に独自のモデルとオーケストレーションが必要なら、カスタムエンジンエージェントを検討しましょう。カスタムエンジンの場合、セキュリティ、コンプライアンス、責任あるAI要件の遵守も自分で確保する必要があります。
+エージェントが表示されるアプリだけで選ばないでください。TeamsやOutlookで使えるからといって、自動的に宣言型エージェントになるわけではありません。そのエクスペリエンスの裏側で独自のモデルとオーケストレーションが必要なら、カスタムエンジンエージェントを検討してください。カスタムエンジンを使う場合、ソリューションがセキュリティ、コンプライアンス、Responsible AIの要件を満たすようにする責任もあなたにあります。
 
 ### Microsoft Foundry Agent Service
 
-Azureでは、Foundry Agent Serviceが設定ベースとコードベースの選択肢を提供します。指示、モデル、ツールで必要なものを説明する場合はプロンプトエージェントを選択してください。アプリがフレームワークとオーケストレーションを提供する際はホステッドエージェントを選択します。
+AzureのFoundry Agent Serviceでは、構成とコードのどちらを使うか、同様の選択ができます。指示、モデル、ツールで要件を満たせるなら、プロンプトエージェントを選びましょう。アプリケーション側でフレームワークとオーケストレーションを提供する必要があるなら、ホステッドエージェントを選びましょう。
 
-| タイプ | 内容 | 誰が実行する | 選ぶ条件 |
+| 種類 | 概要 | 実行する主体 | 選ぶ条件 |
 | --- | --- | --- | --- |
-| プロンプトエージェント | モデル、指示、ツールのバージョン管理された設定。Responses API経由で呼び出す。 | Foundryがオーケストレーションとランタイムを実行。 | オーケストレーションコードを展開せず最速の道を望む場合。 |
-| 音声ベースのプロンプトエージェント | Voice Live経由で接続されるリアルタイム音声エージェント。 | Foundryが音声オーケストレーションを管理。 | 音声オーケストレーションをホストせずに音声対話が必要な場合。 |
-| ホステッドエージェント | Microsoft Agent FrameworkやLangGraphなどのコードとフレームワークをコンテナで実行。 | エージェントロジックは自分で所有；Foundryはエンドポイント、ID管理、スケーリング、可観測性を提供。 | 独自のフレームワーク、状態管理、ミドルウェア、マルチエージェントオーケストレーションが必要な場合。コースのAgent Frameworkコードはこの展開経路を使用。 |
+| プロンプトエージェント | モデル、指示、ツールをバージョン管理する構成で、Responses APIを通じて呼び出します。 | オーケストレーションとランタイムはFoundryが実行します。 | オーケストレーションコードをデプロイせず、最短で始めたい場合。 |
+| Microsoft Copilot harnessを使うプロンプトエージェント (プレビュー) | 同じプロンプトエージェントの種類で、オプションのマネージドharnessランタイムを利用できます。 | harnessと分離されたワークスペースはFoundryが実行します。 | サポート対象の複数ステップのファイル、ツール、スキルの処理が必要で、プレビュー版の制限を受け入れられる場合。 |
+| 音声ベースのプロンプトエージェント | Voice Liveを通じて接続されるリアルタイム音声エージェントです。 | 音声のオーケストレーションはFoundryが管理します。 | 音声のオーケストレーションをホストせずに、音声でのやり取りを実現したい場合。 |
+| ホステッドエージェント | Microsoft Agent FrameworkやLangGraphなど、コンテナー内で実行する独自のコードとフレームワークです。 | エージェントのロジックはあなたが担い、エンドポイント、ID、スケーリング、可観測性はFoundryが提供します。 | 独自のフレームワーク、状態、ミドルウェア、またはマルチエージェントオーケストレーションが必要な場合。コースのAgent Frameworkコードをデプロイする際の方法です。 |
 
-Foundry呼び出しに保存済みエージェントは不要です。アプリケーションがリクエストごとにモデル、指示、ツールを提供する場合はResponses APIを直接呼び出してください。この選択肢は保存されたプロンプトエージェントと区別してください：エージェント定義はバージョン管理されたFoundryエージェントリソースではなくアプリ内に存在します。
+Foundryを呼び出すために、保存済みエージェントは必須ではありません。アプリケーションがリクエストごとにモデル、指示、ツールを提供する場合は、Responses APIを直接呼び出します。この方法は保存済みプロンプトエージェントとは区別してください。エージェントの定義は、バージョン管理されたFoundryエージェントリソースではなく、アプリケーション内にあります。
 
 > [!NOTE]
-> Foundry の宣言型ワークフロー (プレビュー) は 2026 年 12 月 1 日に廃止されました。代わりに Microsoft Agent Framework を使用したコードベースのオーケストレーションをご利用ください。この廃止はホストされたエージェントのコードベースのオーケストレーションには影響しません。[ワークフロー移行ガイダンス](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code) を参照してください。
+> Foundry宣言型ワークフロー (プレビュー) 2026年12月1日に廃止されます。代わりにMicrosoft Agent Frameworkを使ったコードベースのオーケストレーションを使用してください。この廃止は、ホステッドエージェントにおけるコードベースのオーケストレーションには影響しません。詳しくは、次を参照してください。 [ワークフローの移行ガイダンス](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
 
-### Microsoft Copilotハーネス — 新しいエージェントタイプではなくランタイム
+### Microsoft Copilot harness — 新しいエージェントの種類ではなく、ランタイム
 
-ハーネスはエージェントループを実行するモデルのエンジンです。<strong>Microsoft Copilot ハーネス（プレビュー）</strong>は、実行時に次のステップを決定し、ツールを呼び出し、スキルを適用し、サンドボックス内でファイルを扱い、タスクをサブエージェントに委任します。Microsoft がそのループとサンドボックスを管理し、あなたは知識、スキル、およびツールを提供します。
+harnessとは、エージェントのループを実行するモデル周辺のエンジンです。 **Microsoft Copilot harness (プレビュー)** は実行時に次のステップを決定し、ツールを呼び出し、スキルを適用し、サンドボックス内のファイルを扱い、サブエージェントにタスクを委任します。このループとサンドボックスはMicrosoftが実行し、ナレッジ、スキル、ツールはあなたが提供します。
 
-<strong>Foundry（パブリックプレビュー）</strong>では（2026年10月28日発表）、ハーネスはプロンプトエージェント用のオプションのランタイムです。リソースは引き続きプロンプトエージェントのままで、Responses APIを通じて呼び出されます。このランタイムを選択しても、あなたのエージェントがホストされたエージェントになるわけではありません。
+**Foundryでは (パブリックプレビューで)**, 2026年10月28日に発表されたharnessは、プロンプトエージェント向けのオプションのランタイムです。リソースは引き続きプロンプトエージェントであり、Responses APIを通じて呼び出します。このランタイムを選んでも、エージェントがホステッドエージェントに変わるわけではありません。
 
-これには、組み込みのファイルシステム、シェル、ウェブ取得、サブエージェントツールに加え、サポートされるMCPツールや`SKILL.md`としてパッケージ化されたフォルダーで再利用可能なスキルが含まれます。各会話には個別のサンドボックス化された作業スペースが割り当てられます。この考え方は[レッスン12のコンテキストエンジニアリング](../12-context-engineering/README.md)に関連付けてください：スキルはエージェントに再利用可能な手順と作業に必要なコンテキストを提供します。
+組み込みのファイルシステム、シェル、Web取得、サブエージェント用ツールに加え、サポート対象のMCPツールと、フォルダーとしてパッケージ化された再利用可能なスキルが追加されます。 `SKILL.md`。会話ごとに、分離されたサンドボックスワークスペースが用意されます。この考え方は [レッスン12のコンテキストエンジニアリング](../12-context-engineering/README.md)と関連しています。スキルによって、エージェントは作業に役立つ再利用可能な手順と補助的なコンテキストを得られます。
 
-**Copilot Studio (プレビュー)** では、harness は標準 harness の代替手段です。明示的な会話トピックを作成するのではなく、自然言語でエージェントを記述します。スキルはプロンプトツールに置き換わり、フックはトピックに置き換わり、コードインタープリターが組み込まれています。メモリ (プレビュー) は前の対話からのコンテキストを追加します。基礎となるメモリの概念については [Lesson 13](../13-agent-memory/README.md) を参照してください。これらのエージェントの構築、テスト、評価、使用は、使用ベースの課金によって Copilot クレジットを消費する場合があります。
+**Copilot Studioでは (プレビュー)**, harnessは標準harnessに代わる選択肢です。明示的な会話トピックを作成するのではなく、自然言語でエージェントを記述します。プロンプトツールの代わりにスキルを、トピックの代わりにフックを使い、コードインタープリターが組み込まれています。メモリ (プレビュー) は過去のやり取りからコンテキストを追加します。メモリの基礎概念については [レッスン13](../13-agent-memory/README.md) を確認してください。これらのエージェントの構築、テスト、評価、使用には、従量課金制によりCopilot Creditsが消費される場合があります。
 
-選択する前にプレビューの範囲を確認してください。Foundry では、エージェントを作成するときにのみ harness を選択します。既存のエージェントを切り替えることはできず、BYOM（Bring Your Own Model）はサポートされていません。Copilot Studio でも作成時に選択しますが、現在のドキュメントは標準 harness エージェントから harness パワードエージェントの作成をサポートしており、元に戻すことはサポートしていません。両プラットフォームが同一の移行オプションを持つとは限らないことに注意してください。Microsoft は Foundry harness プレビューを本番ワークロードには推奨していません。
+選択する前に、プレビュー版の制限を確認してください。Foundryではエージェントの作成時にのみharnessを選択でき、既存のエージェントを切り替えることはできません。また、独自のモデルの持ち込みはサポートされていません。Copilot Studioでも作成時に選択しますが、現在のドキュメントでは、標準harnessのエージェントからharness対応エージェントを作成する方法がサポートされています。元に戻すことはできません。2つのプラットフォームで同じ移行方法が使えるとは限らないので注意してください。Microsoftは、Foundry harnessのプレビューを本番環境のワークロードに使用することを推奨していません。
 
-### どちらを選べばいいですか？
+### どれを選べばよいですか？
 
-> Q: 私のエージェントはTeamsやOutlookにあり、すべてをMicrosoftに任せたいです。
+> Q：エージェントをTeamsまたはOutlookで使い、すべてをMicrosoftに実行してほしい。
 >
-> A: Microsoft 365 Copilotのエンジンを使用した宣言型エージェントを選んでください。
+> A：Microsoft 365 Copilotのエンジンを使う宣言型エージェントを選びましょう。
 
-> Q: Azureで最速のガバナンス付きエージェントが欲しいです。
+> Q：Azureで、ガバナンスの効いたエージェントを最速で使いたい。
 >
-> A: Foundryのプロンプトエージェントから始めてください。
+> A：Foundryのプロンプトエージェントから始めましょう。
 
-> Q: 私のプロンプトエージェントは、複数ステップのファイル、ツール、スキルの処理が必要で、プレビューでも構いません。
+> Q：プロンプトエージェントに、複数ステップのファイル、ツール、スキルの処理が必要で、プレビュー版でも問題ない。
 >
-> A: Microsoft Copilotハーネス（プレビュー）を使用するプロンプトエージェントを検討してください。
+> A：Microsoft Copilot harnessを使うプロンプトエージェントを検討しましょう。 (プレビュー).
 
-> Q: 自分のフレームワーク、状態管理、ミドルウェア、またはマルチエージェントのオーケストレーションが必要です。
+> Q：独自のフレームワーク、状態、ミドルウェア、またはマルチエージェントオーケストレーションが必要。
 >
-> A: Foundryホステッドエージェントを選んでください。
+> A：Foundryのホステッドエージェントを選びましょう。
 
-> Q: 自分のモデルとオーケストレーションが必要ですが、ユーザーはMicrosoft 365 Copilotでエージェントに会います。
+> Q：独自のモデルとオーケストレーションが必要だが、ユーザーにはMicrosoft 365 Copilotでエージェントを使ってほしい。
 >
-> A: カスタムエンジンエージェントを選択します。
+> A：カスタムエンジンエージェントを選びましょう。
 
-経験則：**Microsoftにブレインを動かしてほしい？ 宣言的またはプロンプトエージェント。ブレインを自分で所有したい？ カスタムエンジンかホステッドエージェント。** ここでいう「ブレイン」とは、単なるモデル選択ではなくオーケストレーションを指します。
+目安： **頭脳の実行をMicrosoftに任せたいなら、宣言型エージェントまたはプロンプトエージェント。頭脳を自分で担う必要があるなら、カスタムエンジンエージェントまたはホステッドエージェント。.** ここでいう「頭脳」とは、モデルの選択だけでなく、オーケストレーションを指します。
 
-### 知識チェック
+### 理解度チェック
 
-**1. Microsoft Copilotハーネスは新しいエージェントタイプですか？**
+**1. Microsoft Copilot harnessは新しいエージェントの種類ですか？?**
 
 <details>
 <summary>回答</summary>
 
-いいえ。それは実行時の選択であり、Foundryのプロンプトエージェントはプロンプトエージェントのままです。
+いいえ。これはランタイムの選択肢です。Foundryのプロンプトエージェントは、引き続きプロンプトエージェントです。
 </details>
 
-**2. どのFoundryエージェントタイプがMicrosoft Agent Frameworkのコードを展開しますか？**
+**2. Microsoft Agent FrameworkのコードをデプロイするFoundryエージェントの種類はどれですか？?**
 
 <details>
 <summary>回答</summary>
 
-ホストされたエージェントです。
+ホステッドエージェントです。
 </details>
 
-**3. どのMicrosoft 365エージェントタイプがCopilot独自のオーケストレーターを使用しますか？**
+**3. Copilot独自のオーケストレーターを使うMicrosoft 365エージェントの種類はどれですか？?**
 
 <details>
 <summary>回答</summary>
@@ -475,39 +436,46 @@ Foundry呼び出しに保存済みエージェントは不要です。アプリ�
 宣言型エージェントです。
 </details>
 
-## 既存のAzureエコシステムツールを直接統合できますか、それともスタンドアロンのソリューションが必要ですか？
+## 既存のAzureエコシステムのツールを直接統合できますか？それとも、単独のソリューションが必要ですか？
 
-答えは「はい」です。特にMicrosoft Foundry Agent Serviceは他のAzureサービスとシームレスに連携するように構築されているため、既存のAzureエコシステムのツールを直接統合できます。例えば、Bing、Azure AI Search、Azure Functionsなどを統合することが可能です。また、Microsoft Foundryとの深い統合もあります。
+はい。特にMicrosoft Foundry Agent Serviceは他のAzureサービスとシームレスに連携するように構築されているため、既存のAzureエコシステムのツールを直接統合できます。たとえば、Bing、Azure AI Search、Azure Functionsを統合できます。Microsoft Foundryとの深い統合もあります。
 
-Microsoft Agent Frameworkは`FoundryChatClient`とAzureのID管理を通じてAzureサービスと統合されており、エージェントツールからAzureサービスを直接呼び出せます。
+Microsoft Agent Frameworkも、次を通じてAzureサービスと統合できます。 `FoundryChatClient` とAzure identityを使えば、エージェントのツールからAzureサービスを直接呼び出せます。
 
 ## サンプルコード
 
-- Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
-- Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
-- .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
+Foundryのノートブックを使うには、 [コースのセットアップとサインインの確認](../00-course-setup/README.md#verify-your-setup)を完了してください。別のAzure OpenAIノートブックはモデルを直接呼び出しますが、そこで実行が成功しても、Foundryプロジェクトへのアクセスが確認できるわけではありません。
 
-## AIエージェントフレームワークについて他に質問はありますか？
+- ポータル演習： [Microsoft Foundryでエージェントを作成する](./azure-ai-foundry-agent-creation.md)
+- Python： [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
+- Python： [Copilot harnessを使ってFoundryのプロンプトエージェントを作成し、呼び出す (プレビュー)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python： [ホステッドAgent Frameworkエージェントをデプロイする](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
+- Python： [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
+- .NET： [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-他の学習者と交流し、オフィスアワーに参加し、AIエージェントの質問に答えてもらうには、[Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)に参加してください。
+## AI Agent Frameworkについて、ほかに質問がありますか？
 
-## 参考文献
+参加して [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ほかの学習者と交流したり、オフィスアワーに参加したり、AIエージェントに関する質問への回答を得たりしましょう。
+
+## 参考資料
 
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Frameworkの概要</a>
 - <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Microsoft 365 Copilotの宣言型エージェントとカスタムエンジンエージェントの比較</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Serviceの概要</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Microsoft Foundryにおけるプロンプトエージェント</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">プロンプトエージェントと Microsoft Copilot ハーネスの使用 (プレビュー)</a>
-- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Foundry での Microsoft Copilot ハーネス発表 (2026年10月28日)</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Copilot Studio での Microsoft Copilot ハーネス (プレビュー)</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Microsoft Foundryのプロンプトエージェント</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">ホステッドエージェントをデプロイする</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Frameworkのホステッドエージェントのサンプル</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">プロンプトエージェントでMicrosoft Copilot harnessを使う (プレビュー)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">FoundryのMicrosoft Copilot harnessに関する発表 (2026年10月28日)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Copilot StudioのMicrosoft Copilot harness (プレビュー)</a>
 
 ## 前のレッスン
 
-[AIエージェントとエージェントのユースケースの紹介](../01-intro-to-ai-agents/README.md)
+[AIエージェントとエージェントのユースケースの概要](../01-intro-to-ai-agents/README.md)
 
 ## 次のレッスン
 
-[エージェント設計パターンの理解](../03-agentic-design-patterns/README.md)
+[エージェント型設計パターンを理解する](../03-agentic-design-patterns/README.md)
 
 ---
 
