@@ -1,16 +1,16 @@
-# 🎯 أنماط التخطيط والتصميم مع Azure OpenAI (Responses API) (.NET)
+# 🎯 التخطيط وأنماط التصميم مع Azure OpenAI (Responses API) (.NET)
 
 ## 📋 أهداف التعلم
 
-يعرض هذا الدفتر أنماط تخطيط وتصميم بمستوى مؤسسي لبناء وكلاء ذكيين باستخدام إطار عمل Microsoft Agent في .NET مع Azure OpenAI (Responses API). ستتعلم كيفية إنشاء وكلاء يمكنهم تفكيك المشكلات المعقدة، والتخطيط لحلول متعددة الخطوات، وتنفيذ سير عمل متقدم باستخدام ميزات المؤسسة في .NET.
+يعرض هذا الدفتر أنماط تخطيط وتصميم على مستوى المؤسسات لبناء وكلاء أذكياء باستخدام إطار عمل Microsoft Agent في .NET مع Azure OpenAI (Responses API). ستتعلم كيفية إنشاء وكلاء قادرين على تفكيك المشكلات المعقدة، تخطيط حلول متعددة الخطوات، وتنفيذ سير عمل متقدم مع ميزات المؤسسات في .NET.
 
-## ⚙️ المتطلبات المسبقة والإعداد
+## ⚙️ المتطلبات الأساسية والإعداد
 
 **بيئة التطوير:**
 - .NET 9.0 SDK أو أعلى
-- Visual Studio 2022 أو VS Code مع إضافة C#
+- Visual Studio 2022 أو VS Code مع امتداد C#
 - اشتراك Azure مع مورد Azure OpenAI ونشر نموذج
-- Azure CLI — سجل الدخول باستخدام `az login`
+- Azure CLI — تسجيل الدخول باستخدام `az login`
 
 **المكتبات المطلوبة:**
 ```xml
@@ -22,7 +22,7 @@
 <PackageReference Include="DotNetEnv" Version="3.1.1" />
 ```
 
-**تهيئة البيئة (ملف .env):**
+**تكوين البيئة (ملف .env):**
 ```env
 AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
@@ -30,17 +30,17 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## تشغيل الكود
 
-تتضمن هذه الدرس تطبيق تطبيق ملف فردي في .NET. لتشغيله:
+تتضمن هذه الدرس تنفيذ تطبيق ملف واحد لـ .NET. لتشغيله:
 
 ```bash
-# اجعل الملف قابلاً للتنفيذ (لينكس/ماك أو إس)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# شغل التطبيق
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
-أو استخدم الأمر dotnet run:
+أو استخدم أمر dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -50,17 +50,17 @@ dotnet run 07-dotnet-agent-framework.cs
 
 التنفيذ الكامل متاح في `07-dotnet-agent-framework.cs`، والذي يوضح:
 
-- تحميل إعدادات البيئة باستخدام DotNetEnv
-- تهيئة عميل Azure OpenAI وإنشاء وكيل ذكاء اصطناعي باستخدام `GetChatClient().AsAIAgent()`
-- تعريف نماذج بيانات منظمة (Plan و TravelPlan) مع تسلسل JSON
-- إنشاء وكيل ذكاء اصطناعي مع إخراج منظم باستخدام مخطط JSON
-- تنفيذ طلبات التخطيط مع ردود آمنة من حيث النوع
+- تحميل تكوين البيئة مع DotNetEnv
+- تكوين عميل Azure OpenAI وإنشاء وكيل ذكي باستخدام `GetChatClient().AsAIAgent()`
+- تعريف نماذج بيانات مهيكلة (Plan و TravelPlan) مع تسلسل JSON
+- إنشاء وكيل ذكي بمخرجات مهيكلة باستخدام مخطط JSON
+- تنفيذ طلبات التخطيط باستجابات آمنة النوع
 
-## المفاهيم الرئيسية
+## المفاهيم الأساسية
 
-### التخطيط المنظم باستخدام نماذج آمنة من حيث النوع
+### التخطيط المهيكل مع نماذج آمنة النوع
 
-يستخدم الوكيل فئات C# لتعريف هيكل مخرجات التخطيط:
+يستخدم الوكيل فئات C# لتحديد هيكل مخرجات التخطيط:
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### مخطط JSON للمخرجات المنظمة
+### مخطط JSON للمخرجات المهيكلة
 
-تم تهيئة الوكيل لإرجاع ردود تتطابق مع مخطط TravelPlan:
+تم تكوين الوكيل لإرجاع استجابات تطابق مخطط TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -103,7 +103,7 @@ ChatClientAgentOptions agentOptions = new()
 
 ### تعليمات وكيل التخطيط
 
-يعمل الوكيل كمنسق، مفوضًا المهام لوكلاء فرعيين متخصصين:
+يستلم المخطط تعليمات التوجيه الخاصة به من `ChatOptions.Instructions` ويستخدمها لتعيين المهام الفرعية للوكلاء المدرجين أدناه.
 
 - FlightBooking: لحجز الرحلات الجوية وتقديم معلومات الرحلات
 - HotelBooking: لحجز الفنادق وتقديم معلومات الفنادق
@@ -112,9 +112,9 @@ ChatClientAgentOptions agentOptions = new()
 - DestinationInfo: لتقديم معلومات عن الوجهات
 - DefaultAgent: للتعامل مع الطلبات العامة
 
-## الناتج المتوقع
+## المخرجات المتوقعة
 
-عند تشغيل الوكيل مع طلب تخطيط سفر، سيقوم بتحليل الطلب وتوليد خطة منظمة مع تعيين مهام مناسبة للوكلاء المتخصصين، بصيغة JSON تتوافق مع مخطط TravelPlan.
+عند تشغيل الوكيل مع طلب تخطيط السفر، سيقوم بتحليل الطلب وتوليد خطة مهيكلة مع تعيين المهام المناسبة لوكلاء متخصصين، بتنسيق JSON يتوافق مع مخطط TravelPlan.
 
 ---
 

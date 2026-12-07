@@ -63,6 +63,8 @@
 
 有三种模式常常组合使用。
 
+在选择生产运行时之前，请参考[第 02 课中 Microsoft 代理类型一览](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)进行比较。当模型、指令和工具足够时，选择 Foundry 提示代理；当您需要自己的框架、状态、中间件或多代理编排时，选择托管代理。带有 Microsoft Copilot harness（预览版）的提示代理增加了托管的多步骤文件、工具和技能工作，但微软不建议将此预览版用于生产负载。该 harness 是提示代理的运行时选项，而非独立的代理类型。
+
 ### 1. 客户端托管代理
 
 代理对象存在于<em>您的</em>应用进程中。代码直接调用模型提供者；推理循环在您的服务中运行。这是之前所有课程所做的方式。
@@ -72,10 +74,10 @@
 
 ### 2. 托管代理（Foundry Agent 服务）
 
-代理作为 Microsoft Foundry 中的<em>资源注册</em>。Foundry 托管推理循环，存储线程，强制内容安全和 RBAC，并使代理在 Foundry 门户中可见。您的应用成为一个创建线程、读取响应的轻客户端。
+将您自己的代理代码和框架打包到容器中。您的代码负责推理循环和编排；Foundry 运行容器并提供端点、身份、扩展和可观测性。这与提示代理不同，后者中 Foundry 也负责编排。
 
-- <strong>适用场景</strong> 需要持久性、内建可观察性、治理和更少运维关注时。
-- <strong>权衡</strong>：以受管理运行时换取更少的底层控制。
+- <strong>适用场景</strong> 当您需要自己的框架、状态、中间件或多代理编排，并且由 Foundry 托管。
+- <strong>权衡</strong>：尽管 Foundry 管理托管，您仍需维护代理逻辑和依赖项。
 
 ### 3. 代理工作流
 
@@ -91,7 +93,7 @@ flowchart TB
     end
     subgraph P2[Hosted Agent]
         A2[Thin Client] --> F2[Foundry Agent Service]
-        F2 --> M2[Model + Tools + Thread Store]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
     subgraph P3[Agent Workflow]
         A3[Orchestrator] --> S1[Triage Agent]
@@ -300,7 +302,7 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
 <details>
 <summary>答案</summary>
 
-当你想要一个具备内置持久性（能够持久化和恢复线程）、可观测性、内容安全性和 RBAC 的托管运行时，并且愿意为减少运维复杂度而放弃部分低级推理循环控制时。需要完全控制推理循环或将代理嵌入现有后端时，客户端托管更优。
+当您希望保留自己的框架和推理循环，同时由 Foundry 管理容器托管、端点、扩展、身份和可观测性时，请选择托管代理。您仍需维护您的代码和依赖项。当代码需要保留在您自己的应用进程中时，选择客户端托管；当您也希望 Foundry 负责编排时，选择提示代理。
 </details>
 
 **3. 为什么可扩展代理必须在其自身进程内存中保持无状态？**

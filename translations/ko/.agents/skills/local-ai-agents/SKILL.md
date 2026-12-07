@@ -37,16 +37,22 @@ SLM은 개인 정보 보호, 비용, 오프라인 운영을 위해 범위를 줄
 ## 설치 필수 요소
 
 ```bash
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager  # foundry-local-sdk 2.x
 from openai import OpenAI
 
-manager = FoundryLocalManager("qwen2.5-7b-instruct")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # 로컬 자리 표시자
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
 약 8GB RAM이 현실적인 최소 사양이며 GPU/NPU가 있으면 도움이 되나 필수는 아닙니다.

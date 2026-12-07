@@ -1,8 +1,8 @@
-# 🎯 Pianificazione e Modelli di Design con Azure OpenAI (Responses API) (.NET)
+# 🎯 Pianificazione e Pattern di Design con Azure OpenAI (Responses API) (.NET)
 
 ## 📋 Obiettivi di Apprendimento
 
-Questo notebook dimostra modelli di pianificazione e design di livello enterprise per costruire agenti intelligenti utilizzando il Microsoft Agent Framework in .NET con Azure OpenAI (Responses API). Imparerai a creare agenti in grado di scomporre problemi complessi, pianificare soluzioni multi-step ed eseguire workflow sofisticati con le funzionalità enterprise di .NET.
+Questo notebook dimostra pattern di pianificazione e design di livello enterprise per costruire agenti intelligenti usando il Microsoft Agent Framework in .NET con Azure OpenAI (Responses API). Imparerai a creare agenti capaci di scomporre problemi complessi, pianificare soluzioni multi-step ed eseguire flussi di lavoro sofisticati con le funzionalità enterprise di .NET.
 
 ## ⚙️ Prerequisiti e Configurazione
 
@@ -10,9 +10,9 @@ Questo notebook dimostra modelli di pianificazione e design di livello enterpris
 - SDK .NET 9.0 o superiore
 - Visual Studio 2022 o VS Code con estensione C#
 - Un abbonamento Azure con una risorsa Azure OpenAI e un deployment di modello
-- Azure CLI — effettua il login con `az login`
+- Azure CLI — autenticarsi con `az login`
 
-**Dipendenze Necessarie:**
+**Dipendenze Richieste:**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## Esecuzione del Codice
 
-Questa lezione include un'applicazione .NET Single File. Per eseguirla:
+Questa lezione include un'implementazione .NET Single File App. Per eseguirla:
 
 ```bash
-# Rendi il file eseguibile (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Esegui l'applicazione
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -48,19 +48,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementazione del Codice
 
-L’implementazione completa è disponibile in `07-dotnet-agent-framework.cs`, che dimostra:
+L'implementazione completa è disponibile in `07-dotnet-agent-framework.cs`, che dimostra:
 
 - Caricamento della configurazione ambiente con DotNetEnv
 - Configurazione del client Azure OpenAI e creazione di un agente AI usando `GetChatClient().AsAIAgent()`
 - Definizione di modelli dati strutturati (Plan e TravelPlan) con serializzazione JSON
-- Creazione di un agente AI con output strutturato usando lo schema JSON
-- Esecuzione di richieste di pianificazione con risposte tipizzate
+- Creazione di un agente AI con output strutturato usando schema JSON
+- Esecuzione di richieste di pianificazione con risposte type-safe
 
 ## Concetti Chiave
 
-### Pianificazione Strutturata con Modelli Tipizzati
+### Pianificazione Strutturata con Modelli Type-Safe
 
-L’agente utilizza classi C# per definire la struttura degli output di pianificazione:
+L'agente usa classi C# per definire la struttura degli output di pianificazione:
 
 ```csharp
 public class Plan
@@ -84,15 +84,15 @@ public class TravelPlan
 
 ### Schema JSON per Output Strutturati
 
-L’agente è configurato per restituire risposte conformi allo schema TravelPlan:
+L'agente è configurato per restituire risposte che corrispondono allo schema TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,9 +101,9 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Istruzioni per l’Agente di Pianificazione
+### Istruzioni per l'Agente Pianificatore
 
-L’agente agisce da coordinatore, delegando i compiti a sub-agenti specializzati:
+Il pianificatore riceve le sue istruzioni di instradamento tramite `ChatOptions.Instructions` e le usa per assegnare sotto-compiti agli agenti elencati qui sotto.
 
 - FlightBooking: Per prenotare voli e fornire informazioni sui voli
 - HotelBooking: Per prenotare hotel e fornire informazioni sugli hotel
@@ -112,9 +112,9 @@ L’agente agisce da coordinatore, delegando i compiti a sub-agenti specializzat
 - DestinationInfo: Per fornire informazioni sulle destinazioni
 - DefaultAgent: Per gestire richieste generali
 
-## Output Previsto
+## Output Atteso
 
-Quando esegui l’agente con una richiesta di pianificazione di viaggio, analizzerà la richiesta e genererà un piano strutturato con assegnazioni appropriate dei compiti agli agenti specializzati, formattato come JSON conforme allo schema TravelPlan.
+Quando esegui l'agente con una richiesta di pianificazione viaggi, esso analizzerà la richiesta e genererà un piano strutturato con assegnazioni di compito appropriate ad agenti specializzati, formattato come JSON conforme allo schema TravelPlan.
 
 ---
 

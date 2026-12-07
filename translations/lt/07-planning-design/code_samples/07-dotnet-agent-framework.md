@@ -1,18 +1,18 @@
-# 🎯 Planavimas ir dizaino šablonai su Azure OpenAI (Atsakymų API) (.NET)
+# 🎯 Planavimas ir dizaino šablonai su Azure OpenAI (Responses API) (.NET)
 
-## 📋 Mokymosi tikslai
+## 📋 Mokymosi Tikslai
 
-Ši užrašų knygutė demonstruoja įmonės lygio planavimo ir dizaino šablonus, kaip kurti išmaniuosius agentus naudojant Microsoft Agent Framework .NET su Azure OpenAI (Atsakymų API). Išmoksite kurti agentus, kurie gali suskaidyti sudėtingas problemas, planuoti daugiažingsnius sprendimus ir vykdyti sudėtingus darbo srautus, naudojant .NET įmonės funkcijas.
+Šiame užraše demonstruojami įmonės lygio planavimo ir dizaino šablonai, skirti protingiems agentams kurti naudojant Microsoft Agent Framework .NET aplinkoje su Azure OpenAI (Responses API). Išmoksite kurti agentus, kurie gali išskaidyti sudėtingas problemas, planuoti daugiasluoksnius sprendimus ir vykdyti sudėtingus darbo procesus naudodami .NET įmonės funkcijas.
 
-## ⚙️ Reikalavimai ir nustatymas
+## ⚙️ Reikalingos sąlygos ir nustatymas
 
-**Kūrimo aplinka:**
+**Vystymo aplinka:**
 - .NET 9.0 SDK arba naujesnė versija
 - Visual Studio 2022 arba VS Code su C# plėtiniu
-- Azure prenumerata su Azure OpenAI ištekliumi ir modelio diegimu
-- Azure CLI — prisijunkite su `az login`
+- Azure prenumerata su Azure OpenAI resursu ir modelio diegimu
+- Azure CLI — prisijunkite naudojant `az login`
 
-**Reikalingos priklausomybės:**
+**Reikalingi priklausomybių paketai:**
 ```xml
 <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
 <PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
@@ -30,17 +30,17 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## Kodo vykdymas
 
-Šiame pamokoje yra .NET vieno failo programos įgyvendinimas. Norėdami ją paleisti:
+Ši pamoka apima .NET vieno failo programos įgyvendinimą. Norėdami ją vykdyti:
 
 ```bash
-# Padarykite failą vykdomu (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Paleiskite programą
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
-Arba naudokite dotnet run komandą:
+Arba naudokite komandą dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -48,19 +48,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Kodo įgyvendinimas
 
-Pilnas įgyvendinimas yra faile `07-dotnet-agent-framework.cs`, kuris demonstruoja:
+Pilna įgyvendinimo versija yra pateikta `07-dotnet-agent-framework.cs`, kurioje demonstruojama:
 
-- Aplinkos konfigūracijos įkėlimą naudojant DotNetEnv
-- Azure OpenAI kliento konfigūravimą ir AI agente kūrimą su `GetChatClient().AsAIAgent()`
-- Struktūrinių duomenų modelių (Plan ir TravelPlan) apibrėžimą su JSON serializacija
-- AI agente kūrimą su struktūruotu rezultatu naudojant JSON schemą
-- Planavimo užklausų vykdymą su tipų saugiais atsakymais
+- Aplinkos konfigūracijos užkėlimas naudojant DotNetEnv
+- Azure OpenAI kliento konfigūravimas ir AI agente sukūrimas naudojant `GetChatClient().AsAIAgent()`
+- Struktūrinių duomenų modelių (Plan ir TravelPlan) apibrėžimas su JSON serializacija
+- AI agento kūrimas su struktūruotu išvesties formatu naudojant JSON schemą
+- Planavimo užklausų vykdymas su tipo saugiomis atsakomis
 
 ## Pagrindinės sąvokos
 
-### Struktūruotas planavimas su tipų saugiais modeliais
+### Struktūruotas planavimas su tipo saugiais modeliais
 
-Agentas naudoja C# klases apibrėžti planavimo išvesties struktūrai:
+Agentas naudoja C# klases planavimo išvesties struktūrai apibrėžti:
 
 ```csharp
 public class Plan
@@ -84,15 +84,15 @@ public class TravelPlan
 
 ### JSON schema struktūruotoms išvestims
 
-Agentas yra sukonfigūruotas grąžinti atsakymus, atitinkančius TravelPlan schemą:
+Agentas yra konfigūruotas grąžinti atsakymus, atitinkančius TravelPlan schemą:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Planavimo agente nurodymai
+### Planavimo agento instrukcijos
 
-Agentas veikia kaip koordinatorius, paskirdamas užduotis specializuotiems subagentams:
+Planavimo agentas gauna savo maršruto instrukcijas per `ChatOptions.Instructions` ir naudoja jas priskirdamas užduotis žemiau išvardintiems agentams.
 
-- FlightBooking: Skrydžių užsakymui ir skrydžių informacijos pateikimui
-- HotelBooking: Viešbučių užsakymui ir viešbučių informacijos pateikimui
-- CarRental: Automobilių nuomai ir automobilių nuomos informacijos pateikimui
-- ActivitiesBooking: Veiklų užsakymui ir veiklų informacijos pateikimui
-- DestinationInfo: Turizmo vietovių informacijos pateikimui
-- DefaultAgent: Bendrų užklausų tvarkymui
+- FlightBooking: skrydžių užsakymui ir skrydžių informacijos teikimui
+- HotelBooking: viešbučių užsakymui ir viešbučių informacijos teikimui
+- CarRental: automobilių nuomai ir automobilių nuomos informacijos teikimui
+- ActivitiesBooking: veiklų užsakymui ir veiklų informacijos teikimui
+- DestinationInfo: kelionės tikslų informacijos teikimui
+- DefaultAgent: bendrai užklausų apdorojimui
 
 ## Tikėtina išvestis
 
-Kai paleisite agentą su kelionės planavimo užklausa, jis analizuos užklausą ir sukurs struktūruotą planą su tinkamu užduočių paskirstymu specializuotiems agentams, suformatuotą JSON formatu, atitinkančiu TravelPlan schemą.
+Vykdydami agentą su kelionės planavimo užklausa, agentas analizuos užklausą ir sugeneruos struktūruotą planą su tinkamu užduočių priskyrimu specializuotiems agentams, pateiktą kaip JSON pagal TravelPlan schemą.
 
 ---
 

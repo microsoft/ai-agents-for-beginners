@@ -2,6 +2,24 @@
 
 Kaikki merkittävät muutokset **AI Agents for Beginners** -kurssilla on dokumentoitu tässä tiedostossa.
 
+## [Julkaistu] — 2026-12-02
+
+### Lisätty
+
+- **Microsoftin agenttityyppien yleiskatsaus** kohteessa [Oppitunti 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): vertailutaulukot Microsoft 365 Copilot deklaratiivisille/mukautetuille moottoriagentille ja Microsoft Foundry kehotteille, puheeseen perustuville kehotteille ja isännöidyille agenteille; Microsoft Copilot harness (esikatselu) ajonaikainen ohjaus; valintaopas ja kolme tietopistokysymystä.
+- **Ristiinlinkitykset** kohteista [Oppitunti 01](./01-intro-to-ai-agents/README.md), [Oppitunti 14](./14-microsoft-agent-framework/README.md) ja [Oppitunti 16](./16-deploying-scalable-agents/README.md), lisäksi linkit kontekstisuunnitteluun ja muistiin oppitunneissa 12 ja 13.
+
+### Muutettu
+
+- **Oppitunti 02 palveluohjeistus** käyttää nyt Microsoft Foundry Agent Service (aiemmin Azure AI Agent Service), poistaa yleisen julkisen esikatseluväittämän, erottaa kurssin V2 pinon perintöisestä thread/run SDK-esimerkeistä ja linkittää ajantasaisen dokumentaation.
+- **Oppitunti 16 isännöintiohjeistus** erottaa nyt isännöidyn agentin hallinnoiman orkestroinnin Foundry-hallinnoimasta orkestroinnista kehotteagentissa. Microsoft Copilot harness esikatselua ei suositella tuotantokuormiin.
+- **Ajantasaiset korjaukset** sisältävät Work IQ Dev Tools suositeltuna pro-koodipolkuna tuetuille Microsoft 365 deklaratiivisille agenttiskenaarioille ja Copilot Studio vaihtoehdon luoda harness-käyttöinen agentti tavallisesta harness-agentista.
+
+### Huomautuksia ja tunnettuja rajoituksia
+
+- Foundry deklaratiiviset työnkulut (esikatselu) poistettu käytöstä **1. joulukuuta 2026**; yleiskatsaus ohjaa Microsoft Agent Framework koodipohjaiseen orkestrointiin ja migraatio-ohjeisiin.
+- Lähteet tarkistettu päivänä **2. joulukuuta 2026**. Koodinäytteet, muistikirjat, riippuvuudet ja CI pysyneet ennallaan. Käännökset ja käännetyt kuvat jätetään Co-op Translator vastuulle yhdistämisen jälkeen.
+
 ## [Julkaistu] — 2026-07-14
 
 Tämä julkaisu siirtää kurssin kahdelta juuri poistuneelta mallilta, siirtää jäljellä olevat Oppitunti-muistikirjat vakaaseen Microsoft Agent Framework -sovellusliittymään ja validoi Python-muistikirjat elävällä Microsoft Foundry -ympäristöllä.

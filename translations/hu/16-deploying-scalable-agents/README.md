@@ -63,6 +63,8 @@ Tartsd szem előtt ezt a táblázatot. Az alábbi szakaszok mindegyike ezek köz
 
 Három mintát fogsz használni, gyakran kombinálva.
 
+A gyártási futtatókörnyezet kiválasztása előtt hasonlítsa össze a [Microsoft ügynöktípusok áttekintése a 02. leckében](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)-et. Válasszon Foundry prompt ügynököt, ha a modell, az utasítások és az eszközök elegendőek, vagy egy hosztolt ügynököt, ha saját keretrendszert, állapotot, köztes réteget vagy több ügynökből álló orkesztrációt szeretne. Egy Microsoft Copilot harness (előzetes verzió) által támogatott prompt ügynök kezelt, több lépéses fájl-, eszköz- és képesség-munkát ad hozzá, de a Microsoft nem ajánlja ezt az előzetest termelési munkaterhelésekhez. A harness a prompt ügynök futtatási környezetének egy választása, nem külön ügynöktípus.
+
 ### 1. Kliens által hosztolt ügynökök
 
 Az ügynök objektum *a te* alkalmazásfolyamatodban él. A kódod közvetlenül hívja a modell szolgáltatót; a problémamegoldó ciklus a szolgáltatásodban fut. Ezt használtuk minden korábbi leckében.
@@ -72,10 +74,10 @@ Az ügynök objektum *a te* alkalmazásfolyamatodban él. A kódod közvetlenül
 
 ### 2. Hosztolt ügynökök (Foundry Agent Service)
 
-Az ügynök *erőforrásként van regisztrálva* a Microsoft Foundryban. A Foundry hosztolja a problémamegoldó ciklust, tárolja a szálakat, érvényesíti a tartalombiztonságot és RBAC-ot, és láthatóvá teszi az ügynököt a Foundry portálon. Az alkalmazásod vékony klienssé válik, amely szálakat hoz létre és olvassa a válaszokat.
+Csomagolja az ügynök saját kódját és keretrendszerét egy konténerbe. A kódja birtokolja az érvelési ciklust és az orkesztrációt; a Foundry futtatja a konténert és biztosítja a végpontot, azonosítást, skálázást és megfigyelhetőséget. Ez különbözik a prompt ügynöktől, ahol a Foundry az orkesztrációt is kezeli.
 
-- **Használd akkor, ha** tartósságot, beépített megfigyelhetőséget, irányítást és kisebb operációs felületet szeretnél.
-- **Hátrány**: kevesebb alacsony szintű kontroll a menedzselt futtatókörnyezetért cserébe.
+- **Használd akkor, ha** ha saját keretrendszerre, állapotra, köztes rétegre vagy több ügynökből álló orkesztrációra van szüksége Foundry által kezelt hosztolással.
+- **Hátrány**: még mindig Ön tartja karban az ügynök logikáját és függőségeit, még ha a Foundry kezeli is a hosztolást.
 
 ### 3. Ügynök munkafolyamatok
 
@@ -91,7 +93,7 @@ flowchart TB
     end
     subgraph P2[Hosted Agent]
         A2[Thin Client] --> F2[Foundry Agent Service]
-        F2 --> M2[Model + Tools + Thread Store]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
     subgraph P3[Agent Workflow]
         A3[Orchestrator] --> S1[Triage Agent]
@@ -300,7 +302,7 @@ A modell a rendszer kisebb része — gyakran kb. 20%-nak tekintik. A maradék a
 <details>
 <summary>Válasz</summary>
 
-Amikor egy menedzselt futtatókörnyezetet akar beépített tartóssággal (folytonos és visszaállítható szálak), megfigyelhetőséggel, tartalombiztonsággal és RBAC-kal, és hajlandó feláldozni a gondolkodási ciklus alacsony szintű irányításának egy részét a kisebb operatív felületért. A kliens által hosztolt ügynök előnyösebb, ha teljes irányítás kell a ciklus felett, vagy ha az ügynök egy meglévő háttérrendszerbe van beágyazva.
+Válasszon hosztolt ügynököt, ha meg akarja tartani saját keretrendszerét és érvelési ciklusát, miközben a Foundry kezeli a konténer hosztolását, a végpontot, skálázást, azonosítást és megfigyelhetőséget. Így továbbra is Ön kezeli a kódot és a függőségeket. Válasszon kliens-oldali hosztolást, ha a kódnak saját alkalmazásfolyamatban kell maradnia; válasszon prompt ügynököt, ha azt is szeretné, hogy a Foundry birtokolja az orkesztrációt.
 </details>
 
 **3. Miért kell egy skálázható ügynöknek állapotmentesnek lennie a saját folyamat memóriájában?**

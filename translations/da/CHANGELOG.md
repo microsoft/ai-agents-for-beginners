@@ -2,6 +2,24 @@
 
 Alle væsentlige ændringer til **AI-agenter for begyndere**-kurset er dokumenteret i denne fil.
 
+## [Udgivet] — 2026-12-02
+
+### Tilføjet
+
+- **Oversigt over Microsoft-agenttyper** i [Lesson 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): sammenligningstabeller for Microsoft 365 Copilot deklarative/tilpassede motoragenter og Microsoft Foundry prompt-, stemmebaserede prompt- og hostede agenter; Microsoft Copilot harness (preview) runtime vejledning; en valgvejledning og tre vidensafprøvningsspørgsmål.
+- **Tværgående links** fra [Lesson 01](./01-intro-to-ai-agents/README.md), [Lesson 14](./14-microsoft-agent-framework/README.md) og [Lesson 16](./16-deploying-scalable-agents/README.md), plus links til kontekststyring og hukommelse i Lektion 12 og 13.
+
+### Ændret
+
+- **Lektion 02 servicevejledning** bruger nu Microsoft Foundry Agent Service (tidligere Azure AI Agent Service), fjerner den generelle offentlige preview-erklæring, skelner kursusets V2 stack fra ældre thread/run SDK-eksempler og linker til aktuel dokumentation.
+- **Lektion 16 hostingvejledning** adskiller nu ejerskab af orkestrering i en hostet agent fra Foundry-styret orkestrering i en prompt-agent. Microsoft Copilot harness preview anbefales ikke til produktionsarbejdsbelastninger.
+- **Korrektioner fra nuværende kilde** inkluderer Work IQ Dev Tools som den anbefalede pro-kodevej til understøttede Microsoft 365 deklarative agent-scenarier og Copilot Studio's mulighed for at oprette en harness-drevet agent ud fra en standard harness-agent.
+
+### Noter og kendte begrænsninger
+
+- Foundry deklarative workflows (preview) blev udfaset den **1. december 2026**; oversigten henviser til Microsoft Agent Framework kodebaseret orkestrering og migreringsvejledning.
+- Kilder kontrolleret den **2. december 2026**. Kodestumper, notesbøger, afhængigheder og CI er uændrede. Oversættelser og oversatte billeder er overladt til Co-op Translator efter sammensmeltning.
+
 ## [Udgivet] — 2026-07-14
 
 Denne udgivelse flytter kurset væk fra to nyligt udfasede modeller, migrerer de resterende lektion-notebooks til den stabile Microsoft Agent Framework API og validerer Python-notebooks mod en live Microsoft Foundry-implementering.

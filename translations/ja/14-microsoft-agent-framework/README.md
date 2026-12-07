@@ -50,6 +50,8 @@ Microsoft Agent Framework はまた、相互運用性に注力しています：
 
 これらの機能が Microsoft Agent Framework のコア概念のいくつかにどのように適用されているか見てみましょう。
 
+Microsoft Agent Framework のコードをローカルで実行するか、Microsoft Foundry にホストされたエージェントとしてデプロイするか、Foundry プロンプトエージェントに接続してください。プロンプトエージェントの場合、Foundry がそのエージェントのオーケストレーションを実行します。ホストされたエージェントの場合、コードがオーケストレーションを所有し、Foundry はホスティングを管理します。[レッスン 02 の Microsoft エージェントの種類概要](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) を確認して、フレームワークの選択をランタイムとホスティングの選択から分離しましょう。
+
 ## Microsoft Agent Framework の主要な概念
 
 ### エージェント
@@ -58,44 +60,57 @@ Microsoft Agent Framework はまた、相互運用性に注力しています：
 
 <strong>エージェントの作成</strong>
 
-エージェントの作成は、推論サービス（LLM プロバイダー）、AI エージェントが従う指示セット、および割り当てられた `name` を定義して行います：
-
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-上記は `Azure OpenAI` を使用していますが、エージェントは `Microsoft Foundry Agent Service` を含む様々なサービスを用いて作成可能です：
+エージェントの作成は、推論サービス（LLM プロバイダー）、AI エージェントが従う指示セット、および割り当てられた `name` を定義して行います。
+これらの例を実行する前に、[コースセットアップガイド](../00-course-setup/README.md) を使用してコースの依存関係をインストールし、Microsoft Foundry プロジェクトを設定します。
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI の `Responses`、`ChatCompletion` API
+スタンドアロンの Azure OpenAI エンドポイントについては [レッスン 2 Azure OpenAI サンプル](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) を参照してください。OpenAI も使用する場合は、環境に `OPENAI_API_KEY` を設定してください。`OpenAIChatClient` は Responses API を使用し、`OpenAIChatCompletionClient` は Chat Completions API を使用します。
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+OpenAI 互換の Chat Completions エンドポイントの場合は、そのベース URL とモデルを指定してください。この [MiniMax](https://platform.minimaxi.com/) の例には `MINIMAX_API_KEY` も必要です。
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-また、[MiniMax](https://platform.minimaxi.com/) のように大きなコンテキストウィンドウ（最大204Kトークン）を備えた OpenAI 互換 API もあります：
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-また、A2A プロトコルを使ったリモートエージェントもあります：
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+A2A プロトコルを使ったリモートエージェントについては [レッスン 11 A2A サンプル](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) をご覧ください。
 
 <strong>エージェントの実行</strong>
 
-エージェントは、非ストリーミング応答用に `.run`、ストリーミング応答用に `.run_stream` メソッドを使って実行されます。
+完全な応答には `agent.run()` を使用します。到着するたびに更新を受け取るには、`agent.run(..., stream=True)` を反復処理してください。
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,10 +118,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 各エージェント実行には、エージェントが使用する `max_tokens`、呼び出せる `tools`、および使用する `model` などのカスタムパラメーターをオプションで指定できます。
@@ -118,55 +132,52 @@ async for update in agent.run_stream("What are the good places to visit in Amste
 ツールは、エージェントの定義時に：
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# ChatAgentを直接作成する場合
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 また、エージェント実行時にも定義できます：
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # この実行のためだけに提供されたツール)
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-<strong>エージェントスレッド</strong>
+<strong>エージェントセッション</strong>
 
-エージェントスレッドはマルチターン対話を扱うために使われます。スレッドは以下のいずれかで作成可能です：
-
-- `get_new_thread()` を使用し、スレッドを時間をかけて保存可能にする
-- エージェント実行時に自動でスレッドを作成し、その実行時のみスレッドを持たせる
-
-スレッドを作成するコードは次の通りです：
+`agent.create_session()` を使い、同じセッションを各実行に渡して会話の状態を複数ターンにわたり保持します。セッションなしの実行は後の実行とコンテキストを共有しません。
 
 ```python
-# 新しいスレッドを作成します。
-thread = agent.get_new_thread() # スレッドでエージェントを実行します。
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-その後、スレッドを保存用にシリアライズできます：
+その後、セッションをシリアライズして後で使用するために保存できます。
 
 ```python
-# 新しいスレッドを作成します。
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# スレッドでエージェントを実行します。
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# ストレージ用にスレッドをシリアライズします。
-
-serialized_thread = await thread.serialize() 
-
-# ストレージから読み込んだ後、スレッドの状態をデシリアライズします。
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 <strong>エージェントミドルウェア</strong>
@@ -224,12 +235,11 @@ async def logging_chat_middleware(
 
 <em>インメモリストレージ</em>
 
-これは、アプリケーション実行時のスレッド内に保存されるメモリです。
+これはアプリケーションの実行中にセッションに保存されるメモリです。
 
 ```python
-# 新しいスレッドを作成します。
-thread = agent.get_new_thread() # スレッドでエージェントを実行します。
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 <em>永続メッセージ</em>

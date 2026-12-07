@@ -72,8 +72,8 @@
     "language_code": "sr"
   },
   ".agents/skills/local-ai-agents/SKILL.md": {
-    "original_hash": "6327b3d9b2950f26053dd4640a299ca4",
-    "translation_date": "2026-07-14T00:18:43+00:00",
+    "original_hash": "ffcaf7f95a015c33bf874bde40a5e201",
+    "translation_date": "2026-12-03T00:51:05+00:00",
     "source_file": ".agents/skills/local-ai-agents/SKILL.md",
     "language_code": "sr"
   },
@@ -96,14 +96,14 @@
     "language_code": "sr"
   },
   "00-course-setup/README.md": {
-    "original_hash": "d6dd3ec99f8322633addb627c51a39bf",
-    "translation_date": "2026-10-29T11:58:01+00:00",
+    "original_hash": "372b9810a007e6201f4a3161f56c4722",
+    "translation_date": "2026-12-03T00:46:28+00:00",
     "source_file": "00-course-setup/README.md",
     "language_code": "sr"
   },
   "01-intro-to-ai-agents/README.md": {
-    "original_hash": "4fecfa6a0d9f2d4bd0e88075907a1974",
-    "translation_date": "2026-07-13T22:55:57+00:00",
+    "original_hash": "75408ba9f1df48674aa9611d78ea02f2",
+    "translation_date": "2026-12-03T00:34:49+00:00",
     "source_file": "01-intro-to-ai-agents/README.md",
     "language_code": "sr"
   },
@@ -120,8 +120,8 @@
     "language_code": "sr"
   },
   "02-explore-agentic-frameworks/README.md": {
-    "original_hash": "6e21c147ae72e0cb94ddab259755a3f7",
-    "translation_date": "2026-07-18T03:11:42+00:00",
+    "original_hash": "354fbea32303659517dd2cea6072a7b1",
+    "translation_date": "2026-12-03T00:34:25+00:00",
     "source_file": "02-explore-agentic-frameworks/README.md",
     "language_code": "sr"
   },
@@ -180,8 +180,8 @@
     "language_code": "sr"
   },
   "04-tool-use/README.md": {
-    "original_hash": "d387aff3be246694e94501e980c982bc",
-    "translation_date": "2026-10-17T19:36:10+00:00",
+    "original_hash": "5db18a4938c84d50f1571aa734dfb2dd",
+    "translation_date": "2026-12-03T00:49:21+00:00",
     "source_file": "04-tool-use/README.md",
     "language_code": "sr"
   },
@@ -258,8 +258,8 @@
     "language_code": "sr"
   },
   "07-planning-design/code_samples/07-dotnet-agent-framework.md": {
-    "original_hash": "cf48722dad013fa526b2afaebe8f208f",
-    "translation_date": "2026-07-18T03:15:34+00:00",
+    "original_hash": "6f59ad27368a1de98c63c94c24e0bdad",
+    "translation_date": "2026-12-05T00:09:54+00:00",
     "source_file": "07-planning-design/code_samples/07-dotnet-agent-framework.md",
     "language_code": "sr"
   },
@@ -366,8 +366,8 @@
     "language_code": "sr"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb": {
-    "original_hash": "f7c663cac03a6013084f020e05fd09c2",
-    "translation_date": "2026-07-18T02:36:14+00:00",
+    "original_hash": "9be78c5fc2d2cbbf00ff238fa396b0ce",
+    "translation_date": "2026-12-03T00:28:50+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb",
     "language_code": "sr"
   },
@@ -510,8 +510,8 @@
     "language_code": "sr"
   },
   "14-microsoft-agent-framework/README.md": {
-    "original_hash": "612912c433803772619b52d7ec52577e",
-    "translation_date": "2026-09-10T15:36:55+00:00",
+    "original_hash": "01b6e489d643a704790d31767487af53",
+    "translation_date": "2026-12-03T00:38:10+00:00",
     "source_file": "14-microsoft-agent-framework/README.md",
     "language_code": "sr"
   },
@@ -564,8 +564,8 @@
     "language_code": "sr"
   },
   "16-deploying-scalable-agents/README.md": {
-    "original_hash": "b2d4dfb0bd4b4b1d98dc3669cafbeab0",
-    "translation_date": "2026-10-17T19:35:23+00:00",
+    "original_hash": "36ac34ffa8db45c78440dba174aad2af",
+    "translation_date": "2026-12-03T00:42:20+00:00",
     "source_file": "16-deploying-scalable-agents/README.md",
     "language_code": "sr"
   },
@@ -576,14 +576,14 @@
     "language_code": "sr"
   },
   "17-creating-local-ai-agents/README.md": {
-    "original_hash": "d2938934489b5d05e815be7e5b403676",
-    "translation_date": "2026-09-10T15:25:45+00:00",
+    "original_hash": "4509b0852b771eaa516f3a240b444629",
+    "translation_date": "2026-12-03T00:50:47+00:00",
     "source_file": "17-creating-local-ai-agents/README.md",
     "language_code": "sr"
   },
   "17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb": {
-    "original_hash": "522aebf6110419a23b20d95ce0010342",
-    "translation_date": "2026-07-14T00:28:37+00:00",
+    "original_hash": "31814708f4635ade2b1952135acd1791",
+    "translation_date": "2026-12-03T00:28:28+00:00",
     "source_file": "17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb",
     "language_code": "sr"
   },
@@ -618,8 +618,8 @@
     "language_code": "sr"
   },
   "CHANGELOG.md": {
-    "original_hash": "ef9184008e30cb4168882e65ab6df294",
-    "translation_date": "2026-07-18T03:05:58+00:00",
+    "original_hash": "6689747be4ad2d50feb060f25ede3e0d",
+    "translation_date": "2026-12-05T08:43:07+00:00",
     "source_file": "CHANGELOG.md",
     "language_code": "sr"
   },

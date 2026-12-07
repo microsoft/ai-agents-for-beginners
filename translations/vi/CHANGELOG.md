@@ -2,6 +2,24 @@
 
 Mọi thay đổi đáng chú ý trong khóa học **AI Agents for Beginners** đều được ghi lại trong tệp này.
 
+## [Đã phát hành] — 2026-12-02
+
+### Đã thêm
+
+- **Tổng quan về các loại agent Microsoft** trong [Bài học 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): bảng so sánh cho các agent động cơ khai báo/tùy chỉnh Microsoft 365 Copilot và agent gợi ý, gợi ý dựa trên giọng nói, và agent được lưu trữ của Microsoft Foundry; hướng dẫn thời gian chạy Microsoft Copilot harness (xem trước); hướng dẫn lựa chọn và ba câu hỏi kiểm tra kiến thức.
+- **Liên kết chéo** từ [Bài học 01](./01-intro-to-ai-agents/README.md), [Bài học 14](./14-microsoft-agent-framework/README.md), và [Bài học 16](./16-deploying-scalable-agents/README.md), cùng liên kết đến kỹ thuật ngữ cảnh và bộ nhớ trong Bài học 12 và 13.
+
+### Đã thay đổi
+
+- **Hướng dẫn dịch vụ Bài học 02** hiện sử dụng Microsoft Foundry Agent Service (trước đây là Azure AI Agent Service), loại bỏ tuyên bố chung về bản công khai xem trước, phân biệt ngăn xếp V2 của khóa học với các ví dụ SDK thread/run cũ, và liên kết tài liệu hiện tại.
+- **Hướng dẫn lưu trữ Bài học 16** hiện phân biệt việc sở hữu điều phối trong agent được lưu trữ với điều phối do Foundry quản lý trong agent gợi ý. Bản xem trước Microsoft Copilot harness không được khuyến nghị cho khối lượng công việc sản xuất.
+- **Sửa lỗi nguồn hiện tại** bao gồm Work IQ Dev Tools như con đường mã chuyên nghiệp được khuyến nghị cho các kịch bản agent khai báo Microsoft 365 được hỗ trợ và tùy chọn của Copilot Studio tạo agent dùng harness được cấp năng lượng từ agent dùng harness chuẩn.
+
+### Ghi chú và các giới hạn đã biết
+
+- Các quy trình khai báo của Foundry (xem trước) đã bị ngừng vào **1 tháng 12 năm 2026**; tổng quan hướng đến điều phối dựa trên mã Microsoft Agent Framework và hướng dẫn di cư.
+- Các nguồn đã được kiểm tra vào **2 tháng 12 năm 2026**. Các ví dụ mã, sổ tay ghi chú, phụ thuộc và CI không thay đổi. Việc dịch và hình ảnh đã dịch sẽ được Co-op Translator thực hiện sau khi gộp.
+
 ## [Phát hành] — 2026-07-14
 
 Phiên bản này chuyển khóa học khỏi hai mô hình mới bị loại bỏ, di chuyển các sổ tay Bài học còn lại sang API Microsoft Agent Framework ổn định, và xác thực các sổ tay Python so với một triển khai Microsoft Foundry đang hoạt động.

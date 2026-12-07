@@ -50,6 +50,8 @@ Microsoft Agent Framework သည် ပလက်ဖောင်းဆက်သ�
 
 ဒီလက္ခဏာများကို Microsoft Agent Framework ၏ အဓိက အယူအဆများထဲမှာ ဘယ်လို အသုံးပြုနေလဲ တင်ပြကြမယ်။
 
+သင့် Microsoft Agent Framework ကုဒ်ကို ဒေသဆိုင်ရာ ပြေးဆွဲပါ၊ Microsoft Foundry တွင် hosted agent အဖြစ် တပ်ဆင်ပါ၊ သို့မဟုတ် Foundry prompt agent နှင့်ချိတ်ဆက်ပါ။ Prompt agent နဲ့ အသုံးပြုလျှင် Foundry သည် အဲ့ဒီ agent ရဲ့ ချုပ်ကိုင်မှုကို ဆောင်ရွက်ပေးသည်။ Hosted agent နဲ့ အသုံးပြုလျှင် သင့်ကုဒ်သည် ချုပ်ကိုင်မှုကို ကိုင်တွယ်ပြီး Foundry သည် hosting ကို စီမံခန့်ခွဲသည်။ သင့် framework ရွေးချယ်မှုကို runtime နှင့် hosting ရွေးချယ်မှုများမှ ခွဲခြားရန် [သင်ခန်းစာ 02 တွင် Microsoft agent အမျိုးအစားများ အနှစ်ချုပ်](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) ကို ပြန်လည်ဆန်းစစ်ပါ။
+
 ## Microsoft Agent Framework ၏ အဓိက အယူအဆများ
 
 ### Agents များ
@@ -59,43 +61,56 @@ Microsoft Agent Framework သည် ပလက်ဖောင်းဆက်သ�
 **Agent များ ဖန်တီးခြင်း**
 
 Agent ဖန်တီးခြင်းမှာ inference service (LLM Provider), Agent အသုံးပြုရန် ညွှန်ကြားချက်များနှင့် `name` တပ်ပေးခြင်းဖြင့် ပြုလုပ်သည်။
-
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-အထက်မှာ `Azure OpenAI` ကို အသုံးပြုပြီး Agent ဖန်တီးထားတာဖြစ်သော်လည်း `Microsoft Foundry Agent Service` စတဲ့ ဝန်ဆောင်မှုအသစ်တွေကနေ Agent များ ဖန်တီးနိုင်ပါတယ်။
+ဤနမူနာများကို ပြေးရန်မပြုမီ [သင်တန်း ဆက်တင်လမ်းညွှန်](../00-course-setup/README.md) ဖြင့် သင်တန်းပစ္စည်းများ ထည့်သွင်းတပ်ဆင်ပြီး သင့် Microsoft Foundry စီမံကိန်းကို ပြင်ဆင်ပါ။
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` APIs များ
+ငြိမ်းစွတ် Azure OpenAI endpoint တစ်ခုအတွက် [သင်ခန်းစာ 2 Azure OpenAI နမူနာ](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) ကိုကြည့်ပါ။ OpenAI ကိုလည်း အသုံးပြုလျှင် သင့်ပတ်ဝန်းကျင်၌ `OPENAI_API_KEY` ကို သတ်မှတ်ပါ။ `OpenAIChatClient` သည် Responses API ကို အသုံးပြုသည်နှင့် `OpenAIChatCompletionClient` သည် Chat Completions API ကို အသုံးပြုသည်။
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+OpenAI ကိုသင့်တော်သော Chat Completions endpoint အတွက် မူလ URL နှင့် မော်ဒယ်ကို သတ်မှတ်ပါ။ ဤ [MiniMax](https://platform.minimaxi.com/) နမူနာမှာ `MINIMAX_API_KEY` ကိုလည်း လိုအပ်သည်။
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-ဒါမှမဟုတ် [MiniMax](https://platform.minimaxi.com/) လို OpenAI မှာ အသုံးပြုနိုင်တဲ့ API များနှင့် context ကွင်းများ (204K tokens အထိ) ပါဝင်သောဝန်ဆောင်မှုများမှအသုံးပြုသည်။
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-ဒါမှမဟုတ် A2A protocol အသုံးပြုပြီး remote agents များ။
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+A2A ပရိုတိုကောကို အသုံးပြုသည့် အဝေးမှ agent များအတွက် [သင်ခန်းစာ 11 A2A နမူနာ](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) ကိုကြည့်ပါ။
 
 **Agent များ လည်ပတ်ခြင်း**
 
-Agents များကို `.run` သို့မဟုတ် `.run_stream` method များဖြင့် ရိုးရိုးဖြစ်စေ သို့မဟုတ် streaming လုပ်စဉ် response များအတွက်လည်း အသုံးပြုနိုင်သည်။
+စုံလင်သောတုံ့ပြန်မှုအတွက် `agent.run()` ကို အသုံးပြုပါ။ အပ်ဒိတ်များကို ရရှိသည့်အခါတိုင်း လက်ခံရရှိရန် `agent.run(..., stream=True)` ကို တစ်ခုချင်း iteration ပြုလုပ်ပါ။
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,10 +118,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 Agent တစ်ယောက်စီ run တစ်ခုမှာ `max_tokens` စသည့် parameters များ ကိုစိတ်ကြိုက်ပြင်ဆင်နိုင်ပြီး `tools` များ၊ အသုံးပြုမည့် `model` ကိုလည်းရွေးချယ်နိုင်သည်။
@@ -118,55 +132,52 @@ Agent တစ်ယောက်စီ run တစ်ခုမှာ `max_tokens` �
 Agent ဖန်တီးတိုင်းသတ်မှတ်နိုင်သလို
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# ChatAgent ကို တိုက်ရိုက် ဖန်တီးသောအခါ
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 agent run လုပ်တဲ့အချိန်မှာလည်း သတ်မှတ်နိုင်သည်။
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # ဒီအကြိမ်သာစီးဆင်းရန်အတွက် ပစ္စည်းကိရိယာ प्रदानစရာဖြစ်သည် )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**Agent Threads**
+**Agent ဆွေးနွေးပွဲများ**
 
-Agent Threads များကို multi-turn စကားပြောမှုများကို စီမံရန် အသုံးပြုသည်။ Threads များကို
-
-- `get_new_thread()` များဖြင့် ဖန်တီးပြီး အချိန်အတော်ကြာ သိမ်းဆည်းထားနိုင်သည်။
-- agent run တစ်ခုအတွင်း မှာသာလျှင် အသစ်တစ်ခုကို အလိုအလျောက်ဖန်တီးပြီး run ထပ်ဖြစ်စဉ်အတွင်း သာ အသုံးပြုသည်။
-
-thread တစ်ခု ဖန်တီးရန် ကုဒ်က ဒီလိုဖြစ်သည်။
+စကားပြောပွဲအခြေအနေကို ကာကွယ်ထားရန် `agent.create_session()` ကို အသုံးပြုပြီး တစ်ခုတည်းသော session ကို လူတိုင်း run တွင် ပေးပို့ပါ။ session မပါသည့် run သည် နောက် run နှင့် context မျှဝေမည် မဟုတ်ပါ။
 
 ```python
-# သစ်သော သရက်တစ်ခု ဖန်တီးပါ။
-thread = agent.get_new_thread() # အဲဂျင့်ကို ထိုသရက်နှင့် လည်ပတ်ပါ။
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-ပြီးရင် thread ကို serialize လုပ်ပြီး နောက်ပိုင်းအသုံးပြုရန် သိမ်းဆည်းနိုင်သည်။
+နောက်ပိုင်း အသုံးပြုရန် session ကို serialize (အစဉ်ပြောင်း) ပြုလုပ်နိုင်သည်။
 
 ```python
-# အပေါင်းအသင်းအသစ်တစ်ခုကို ဖန်တီးပါ။
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# အဲဂျင့်ကို အပေါင်းအသင်းနှင့်အတူ အလုပ်လုပ်ပါ။
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# သိမ်းဆည်းဖို့အတွက် အပေါင်းအသင်းကို စီရီးအလိုက်သွင်းပါ။
-
-serialized_thread = await thread.serialize() 
-
-# သိမ်းဆည်းထားမှုမှ ဒေတာပြန်ဖတ်ပြီးနောက် အပေါင်းအသင်းအခြေအနေကို ပြန်ဆန်းစစ်ပါ။
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **Agent Middleware**
@@ -224,12 +235,11 @@ async def logging_chat_middleware(
 
 *In-Memory Storage*
 
-Application runtime အတွင်း threads တွင် သိမ်းဆည်းထားသော မှတ်ဉာဏ်ဖြစ်သည်။
+ဤသည်မှာ အပလီကေးရှင်း run အချိန်အတွင်း session များတွင် သိမ်းဆည်းထားသော မှတ်ဥာဏ်ဖြစ်သည်။
 
 ```python
-# ဇယားအသစ်တစ်ခု ဖန်တီးပါ။
-thread = agent.get_new_thread() # ဇယားနှင့်အတူ အေးဂျင့်ကို စတင် ပြေးဆွဲပါ။
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *Persistent Messages*

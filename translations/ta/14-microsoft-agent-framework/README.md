@@ -50,6 +50,8 @@
 
 இப்போ நாம் இந்த அம்சங்கள் மைக்ரோசாஃப்ட் முகவர் கூறமைப்பின் முக்கிய கருத்துக்களில் எவ்வாறு பயன்படுகின்றன என்று பார்ப்போம்.
 
+உங்கள் Microsoft Agent Framework குறியீட்டை உள்ளூரில் இயக்கவும், Microsoft Foundry-இல் ஹோஸ்ட் செய்யப்பட்ட முகவரியாக அதை அனுப்பவும் அல்லது Foundry prompt முகவரியுடன் இணைக்கவும். ஒரு prompt முகவரியுடன், Foundry அந்த முகவரியின் ஒருங்கிணைப்புகளை இயக்கும். ஒரு ஹோஸ்ட் செய்யப்பட்ட முகவரியுடன், உங்கள் குறியீடு ஒருங்கிணைப்புகளை வைத்திருக்கிறது, இன்னும் Foundry ஹோஸ்டிங்கை நிர்வகிக்கிறது. உங்கள் runtime மற்றும் ஹோஸ்டிங் தேர்வுகளிலிருந்து உங்கள் framework தேர்வை பிரிக்க [பாடம் 02 இல் Microsoft முகவரியின் வகைகள் ஒரு பார்வையில்](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) ஐ அவலோகனம் செய்யவும்.
+
 ## மைக்ரோசாஃப்ட் முகவர் கூறமைப்பின் முக்கிய கருத்துக்கள்
 
 ### முகவர்கள்
@@ -59,43 +61,57 @@
 **முகவர்களை உருவாக்குதல்**
 
 முகவர் உருவாக்கல் என்பது inference சேவையை (LLM வழங்குநர்) வரையறுத்து,
-AI முகவர் பின்பற்ற வேண்டிய வழிமுறைகளின் தொகுப்பையும் மற்றும் ஒரு `name` எனும் பெயரிடலைக் குறிப்பிடுவதுமாகும்:
+AI முகவர் பின்பற்ற வேண்டிய வழிமுறைகளின் தொகுப்பையும் மற்றும் ஒரு `name` எனும் பெயரிடலைக் குறிப்பிடுவதுமாகும்.
+இந்த உதாரணங்களை இயக்குவதற்கு முன், [பாட அமைப்பு வழிகாட்டி](../00-course-setup/README.md) ஐ பயன்படுத்தி உங்கள் Microsoft Foundry திட்டத்தை நிறுவி, பாடப் பொருட்களின் சார்ந்திகளை அமைக்கவும்.
 
 ```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-மேலே `Azure OpenAI` பயன்படுத்தி உள்ளது, ஆனால் `Microsoft Foundry Agent Service` உட்பட பல்வேறு சேவைகளைப் பயன்படுத்தி முகவர்கள் உருவாக்க முடியும்:
+தனித்த Azure OpenAI முடிவில், [பாடம் 2 Azure OpenAI உதாரணம்](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) ஐப் பார்வையிடவும். நீங்கள் OpenAIயையும் பயன்படுத்தினால், உங்கள் சூழலில் `OPENAI_API_KEY` ஐ அமைக்கவும். `OpenAIChatClient` Responses APIயைப் பயன்படுத்துகிறது மற்றும் `OpenAIChatCompletionClient` Chat Completions APIயைப் பயன்படுத்துகிறது.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
 
-OpenAI `Responses`, `ChatCompletion` APIகள்
+OpenAI-க்கு இணக்கமான Chat Completions முடிவுக்கு, அதன் அடிப்படை URL மற்றும் மாதிரியை குறிப்பிடவும். இந்த [MiniMax](https://platform.minimaxi.com/) உதாரணம் கூட `MINIMAX_API_KEY` என்பதையும் தேவைபடுகிறது.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-அல்லது [MiniMax](https://platform.minimaxi.com/), இது பெரிய உரையாடல் சாளரங்களுடன் (204K டோக்கன்கள் வரை) OpenAI-உடை API வழங்குகிறது:
-
-```python
-agent = OpenAIChatClient(base_url="https://api.minimax.io/v1", api_key=os.environ["MINIMAX_API_KEY"], model_id="MiniMax-M3").create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-
-அல்லது A2A நெறிமுறையை பயன்படுத்தி தொலை முகவர்கள்:
-
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+A2A நெறிமுறையைப் பயன்படுத்தும் தொலை முகவரிகளுக்கு, [பாடம் 11 A2A உதாரணம்](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) ஐப் பார்வையிடவும்.
 
 **முகவர்களை இயக்குதல்**
 
-முகவர்கள் `.run` அல்லது `.run_stream` முறைகளை பயன்படுத்தி சகமில்லாத அல்லது ஓட்ட ஊர்வலம் பதில்களை இயக்கப்படுகின்றன.
+முழுமையான பதிலை பெற `agent.run()` ஐ பயன்படுத்தவும். வரும் புதுப்பிப்புகளை பெற, `agent.run(..., stream=True)` ஐ திட்டமிட்டு ஒவ்வொரு திருப்பத்திலும் பயன்படுத்தவும்.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -103,10 +119,9 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
 ஒவ்வொரு முகவர் இயக்கமும் முகவரின் பயன்படுத்தும் `max_tokens`, அழைக்கக் கூடிய `tools` மற்றும் முகவருக்கு பயன்படுத்தப்படும் `model` போன்ற அளவுரைகள் தனிப்பயனாக்கப்படக்கூடும்.
@@ -118,55 +133,52 @@ async for update in agent.run_stream("What are the good places to visit in Amste
 கருவிகள் முகவர்களை வரையறுக்கும் போது மற்றும் முகவரைக் கையாளும் போது இரண்டும் வரையறுக்கப்பட முடியும்:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# நேரடியாக ஒரு ChatAgent உருவாக்கும் போது
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
 மற்றும் முகவர்களை இயக்கும் போது:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # இந்த ஓட்டத்திற்கு மட்டும் வழங்கப்பட்ட கருவி )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**முகவர் நூல்கள்**
+**முகவர் அமர்வுகள்**
 
-முகவர் நூல்கள் பல-திரும்பும் உரையாடல்களை கையாள பயன்படுத்தப்படுகின்றன. நூல்கள் உருவாக்கப்படுகின்றன:
-
-- `get_new_thread()` பயன்படுத்தி, இது நூலை நேரம் கடந்து சேமிக்க உதவுகிறது
-- முகவர்களை இயக்கும்போது தானாக நூல் உருவாக்கப்படும், மற்றும் நூல் தற்போதைய இயக்கத்திற்குள் மட்டுமே நிலைக்கும்.
-
-நூல் உருவாக்க குறியீடு இதுமாறு உள்ளது:
+உரையாடல் நிலையை திடீரெனவுத்தான் வைத்திருக்க `agent.create_session()` ஐப் பயன்படுத்தி ஒரே அமர்வைக் கொண்டே ஒவ்வொரு இயக்கத்திலும் அனுப்பவும். அமர்வு இல்லாமல் இயங்கும் ஓர் இயக்கம் பிறகு வரும் இயக்கத்துடன் சூழலைக் பகிராது.
 
 ```python
-# புதிய த்ரெட்டை உருவாக்கவும்.
-thread = agent.get_new_thread() # அந்த த்ரெட்டுடன் முகவரியை இயக்கவும்.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-பின்னர் நூலை சேமிக்கக்கூடிய வகையில் ஒழுங்குபடுத்து:
+பின்னர் பயன்பாட்டிற்கு சேமிக்க அமர்வை தொடராக்கம் செய்யலாம்:
 
 ```python
-# ஒரு புதிய துறையை உருவாக்கவும்.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# அந்த துறையுடன் முகவரியை இயக்கவும்.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# சேமிப்பிற்கு துறையை தொடர் முறைப்படுத்தவும்.
-
-serialized_thread = await thread.serialize() 
-
-# சேமிப்பிலிருந்து ஏற்றிய பிறகு துறை நிலையை தொடர் முறையிலிருந்து மீட்டெடுக்கவும்.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
 **முகவர் நடுநிலைமை**
@@ -224,12 +236,11 @@ async def logging_chat_middleware(
 
 *நினைவகத்தில் சேமிப்பு*
 
-இது பயன்பாட்டு நேரத்தில் நூல்களில் சேமிக்கப்பட்ட நினைவாகும்.
+இது பயன்பாட்டின் இயக்கத்தில் அமர்வுகளில் சேமிக்கப்பட்ட நினைவாகும்.
 
 ```python
-# புதிய திரெட்னை உருவாக்கவும்.
-thread = agent.get_new_thread() # அந்த திரெட்டுடன் முகவரியை இயக்குக.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
 *நிலையான செய்திகள்*

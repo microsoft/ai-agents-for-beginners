@@ -1,15 +1,15 @@
-# 🎯 Mipango & Mitindo ya Ubunifu na Azure OpenAI (Responses API) (.NET)
+# 🎯 Mipango & Mifumo ya Ubunifu na Azure OpenAI (API za Majibu) (.NET)
 
 ## 📋 Malengo ya Kujifunza
 
-Daftari hili linaonyesha mipango ya daraja la biashara na mitindo ya ubunifu kwa kujenga mawakala wa akili kwa kutumia Microsoft Agent Framework katika .NET na Azure OpenAI (Responses API). Utajifunza kuunda mawakala wanaoweza kugawanya matatizo magumu, kupanga suluhisho za hatua nyingi, na kutekeleza michakato tata kwa kutumia vipengele vya biashara vya .NET.
+Daftari hili linaonyesha mifumo ya mipango na ubunifu ya kiwango cha biashara kwa kujenga mawakala wa akili kwa kutumia Microsoft Agent Framework katika .NET na Azure OpenAI (API za Majibu). Utajifunza kuunda mawakala wanaoweza kugawanya matatizo magumu, kupanga suluhisho zenye hatua nyingi, na kutekeleza michakato ya hali ya juu kwa kutumia vipengele vya biashara vya .NET.
 
-## ⚙️ Mahitaji ya Awali & Usanidi
+## ⚙️ Mahitaji & Usanidi
 
 **Mazingira ya Maendeleo:**
-- .NET 9.0 SDK au ya juu
-- Visual Studio 2022 au VS Code na ugani wa C#
-- Usajili wa Azure una rasilimali ya Azure OpenAI na usambazaji wa mfano
+- .NET 9.0 SDK au zaidi
+- Visual Studio 2022 au VS Code na kuongeza ya C#
+- Usajili wa Azure wenye rasilimali ya Azure OpenAI na usambazaji wa mfano
 - Azure CLI — ingia kwa kutumia `az login`
 
 **Mategemeo Yanayohitajika:**
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## Kuendesha Msimbo
 
-Somo hili linajumuisha utekelezaji wa Programu Moja ya Faili ya .NET. Ili kuiendesha:
+Somo hili linajumuisha utekelezaji wa Programu Moja ya Faili ya .NET. Ili kuendesha:
 
 ```bash
-# Fanya faili iwe executable (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Endesha programu
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -48,17 +48,17 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Utekelezaji wa Msimbo
 
-Utekelezaji kamili upo katika `07-dotnet-agent-framework.cs`, unaoonyesha:
+Utekelezaji kamili upo ndani ya `07-dotnet-agent-framework.cs`, unaoonyesha:
 
 - Kupakia usanidi wa mazingira kwa kutumia DotNetEnv
 - Kusanidi mteja wa Azure OpenAI na kuunda wakala wa AI kwa kutumia `GetChatClient().AsAIAgent()`
-- Kuanza mifano ya data yenye muundo (Plan na TravelPlan) kwa serialization ya JSON
-- Kuunda wakala wa AI kwa matokeo yenye muundo kwa kutumia schema ya JSON
-- Kutekeleza maombi ya mipango na majibu salama kwa aina
+- Kufafanua modeli za data zenye muundo (`Plan` na `TravelPlan`) kwa ajili ya kubadilisha data kuwa JSON
+- Kuunda wakala wa AI mwenye matokeo yaliyopangwa kwa kutumia schema ya JSON
+- Kutekeleza maombi ya mipango kwa majibu salama kwa aina
 
-## Dhana Muhimu
+## Misingi Muhimu
 
-### Mipango Yenye Muundo kwa Mifano Salama kwa Aina
+### Upangaji wenye muundo kwa kutumia modeli zenye uhakika wa aina za data
 
 Wakala hutumia darasa za C# kufafanua muundo wa matokeo ya mipango:
 
@@ -82,7 +82,7 @@ public class TravelPlan
 }
 ```
 
-### Schema ya JSON kwa Matokeo Yenye Muundo
+### Schema ya JSON kwa Matokeo Yaliyopangwa
 
 Wakala amesanidiwa kurudisha majibu yanayolingana na schema ya TravelPlan:
 
@@ -90,9 +90,9 @@ Wakala amesanidiwa kurudisha majibu yanayolingana na schema ya TravelPlan:
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Maelekezo ya Wakala wa Mipango
+### Maelekezo kwa Wakala wa Mipango
 
-Wakala hufanya kama mpatanishi, akigawa kazi kwa mawakala maalum:
+Mpango hupokea maelekezo yake ya mwelekeo kupitia `ChatOptions.Instructions` na huvitumia kugawa kazi ndogo kwa mawakala waliotajwa hapa chini.
 
-- Reservation ya Ndege: Kwa kuhifadhi ndege na kutoa taarifa za ndege
-- Reservation ya Hoteli: Kwa kuhifadhi hoteli na kutoa taarifa za hoteli
-- Kukodisha Gari: Kwa kukodisha magari na kutoa taarifa za kukodisha gari
-- Reservation ya Shughuli: Kwa kuhifadhi shughuli na kutoa taarifa za shughuli
-- Taarifa za Marudio: Kwa kutoa taarifa kuhusu marudio
-- Wakala wa Kawaida: Kwa kushughulikia maombi ya jumla
+- KuwekaNdege: Kwa kuweka ndege na kutoa taarifa za ndege
+- KuwekaHotel: Kwa kuweka hoteli na kutoa taarifa za hoteli
+- KukodishaGari: Kwa kukodisha magari na kutoa taarifa za ukodishaji gari
+- KuwekaShughuli: Kwa kuweka shughuli na kutoa taarifa za shughuli
+- TaarifaYaMahali: Kwa kutoa taarifa kuhusu maeneo
+- WakalaMsingi: Kwa kushughulikia maombi ya jumla
 
 ## Matokeo Yanayotarajiwa
 
-Unapoendesha wakala na ombi la kupanga safari, atachambua ombi hilo na kuzalisha mpango wenye muundo na ugawaji wa kazi inayofaa kwa mawakala maalum, umeandaliwa kama JSON inayokubaliana na schema ya TravelPlan.
+Unapomlisha wakala ombi la kupanga safari, atachambua ombi na kuzalisha mpango uliopangwa wenye mgawanyo sahihi wa kazi kwa mawakala maalum, umewekwa katika muundo wa JSON unaolingana na schema ya TravelPlan.
 
 ---
 

@@ -146,12 +146,11 @@ Asigurați-vă că folosiți versiunea corectă de Python în VSCode.
 
 ### Pasul 1: Creați un proiect Microsoft Foundry
 
-Aveți nevoie de un **hub** Microsoft Foundry și un **proiect** cu un model implementat pentru a rula notebook-urile.
+Aveți nevoie de un proiect Microsoft Foundry **proiect** cu un model implementat pentru a rula caietele. Creați proiectul direct în experiența actuală Microsoft Foundry. Un hub nu este necesar.
 
 1. Accesați [ai.azure.com](https://ai.azure.com) și conectați-vă cu contul dvs. Azure.
-2. Creați un **hub** (sau folosiți unul existent). Vezi: [Prezentare generală resurse Hub](https://learn.microsoft.com/azure/ai-foundry/concepts/ai-resources).
-3. În interiorul hub-ului, creați un **proiect**.
-4. Implementați un model (de exemplu, `gpt-5-mini`) din **Models + Endpoints** → **Deploy model**.
+2. Selectați **Creați proiect** și urmați instrucțiunile pentru a crea proiectul.
+3. În proiect, implementați un model (de exemplu, `gpt-5-mini`) din **Modele + Endpoint-uri** → **Implementați modelul**.
 
 ### Pasul 2: Obțineți adresa endpoint și numele de implementare al modelului din proiect
 
@@ -325,25 +324,32 @@ foundry model list          # vezi modelele disponibile
 foundry model run phi-4-mini
 ```
 
-**3. Instalează SDK-ul Python** folosit pentru a descoperi endpoint-ul local:
+**3. Instalați SDK-ul Python** folosit pentru a încărca modelul și a porni endpoint-ul local:
 
 ```bash
-pip install foundry-local-sdk
+pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
 **4. Configurează Microsoft Agent Framework să folosească modelul tău local:**
 
 ```python
-from foundry_local import FoundryLocalManager
-from agent_framework.openai import OpenAIChatClient
+from foundry_local_sdk import Configuration, FoundryLocalManager
+from agent_framework.openai import OpenAIChatCompletionClient
 
-# Descarcă (dacă este necesar) și servește modelul local, apoi descoperă endpoint-ul/portul.
-manager = FoundryLocalManager("phi-4-mini")
+# Downloads (if needed) and loads the model, then starts the local OpenAI-compatible web service.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("phi-4-mini")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
 
-chat_client = OpenAIChatClient(
-    base_url=manager.endpoint,      # de ex. http://localhost:<port>/v1
-    api_key=manager.api_key,        # întotdeauna "not-required" pentru Foundry Local
-    model_id=manager.get_model_info("phi-4-mini").id,
+# Foundry Local serves the Chat Completions API, so use the Chat Completions client.
+chat_client = OpenAIChatCompletionClient(
+    base_url=manager.urls[0].rstrip("/") + "/v1",   # e.g. http://127.0.0.1:<port>/v1
+    api_key="not-required",                          # Foundry Local does not check the key
+    model=model.id,
 )
 
 agent = chat_client.as_agent(

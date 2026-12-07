@@ -146,12 +146,11 @@ Hakikisha unatumia toleo sahihi la Python ndani ya VSCode.
 
 ### Hatua 1: Tengeneza Mradi wa Microsoft Foundry
 
-Unahitaji **hub** na **mradi** wa Microsoft Foundry wenye mfano uliowekwa ili kuendesha notebooks.
+Unahitaji Microsoft Foundry **mradi** yenye mfano uliowekwa kuendesha daftari. Unda mradi moja kwa moja katika uzoefu wa sasa wa Microsoft Foundry. Kituo hakihitajiki.
 
 1. Nenda kwenye [ai.azure.com](https://ai.azure.com) na fungua akaunti yako ya Azure.
-2. Tengeneza **hub** (au tumia iliyopo). Angalia: [Muhtasari wa rasilimali za Hub](https://learn.microsoft.com/azure/ai-foundry/concepts/ai-resources).
-3. Ndani ya hub, tengeneza **mradi**.
-4. Weka mfano wa mfano (mfano, `gpt-5-mini`) kutoka **Models + Endpoints** → **Deploy model**.
+2. Chagua **Unda mradi** na fuata maelekezo kuunda mradi wako.
+3. Ndani ya mradi, weka mfano (mfano, `gpt-5-mini`) kutoka **Mifano + Vituo** → **Weka mfano**.
 
 ### Hatua 2: Pata Kiungo cha Mradi Wako na Jina la Utekelezaji wa Mfano
 
@@ -325,25 +324,32 @@ foundry model list          # ona mifano inayopatikana
 foundry model run phi-4-mini
 ```
 
-**3. Sakinisha SDK ya Python** inayotumika kugundua kipokezi cha ndani:
+**3. Sakinisha Python SDK** inayotumika kupakia mfano na kuanzisha kituo cha ndani:
 
 ```bash
-pip install foundry-local-sdk
+pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
 **4. Elekeza Microsoft Agent Framework kwenye modeli yako ya ndani:**
 
 ```python
-from foundry_local import FoundryLocalManager
-from agent_framework.openai import OpenAIChatClient
+from foundry_local_sdk import Configuration, FoundryLocalManager
+from agent_framework.openai import OpenAIChatCompletionClient
 
-# Inapakua (ikiwa inahitajika) na kuendesha modeli kwa ndani, kisha hugundua sehemu ya mwisho/lango.
-manager = FoundryLocalManager("phi-4-mini")
+# Downloads (if needed) and loads the model, then starts the local OpenAI-compatible web service.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("phi-4-mini")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
 
-chat_client = OpenAIChatClient(
-    base_url=manager.endpoint,      # mfano http://localhost:<port>/v1
-    api_key=manager.api_key,        # daima "haihitaji" kwa Foundry Local
-    model_id=manager.get_model_info("phi-4-mini").id,
+# Foundry Local serves the Chat Completions API, so use the Chat Completions client.
+chat_client = OpenAIChatCompletionClient(
+    base_url=manager.urls[0].rstrip("/") + "/v1",   # e.g. http://127.0.0.1:<port>/v1
+    api_key="not-required",                          # Foundry Local does not check the key
+    model=model.id,
 )
 
 agent = chat_client.as_agent(

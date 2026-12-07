@@ -63,6 +63,8 @@
 
 您會使用三種模式，且常混合搭配。
 
+在為生產環境選擇執行階段前，請先比較 [課程 02 的 Microsoft 代理類型概觀](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)。當模型、指令和工具足夠時，選擇 Foundry 提示代理；當您需要自己的框架、狀態、中介軟體或多代理調度時，選擇託管代理。使用帶有 Microsoft Copilot harness（預覽）的提示代理，可管理多步驟檔案、工具和技能工作，但微軟不建議將此預覽用於生產工作負載。harness 是提示代理的執行時選擇，而非獨立的代理類型。
+
 ### 1. 客戶端承載代理
 
 代理物件存在於<em>您的</em>應用程序進程中。您的程式碼直接呼叫模型提供者；推理循環在您的服務中執行。這就是之前所有課程的作法。
@@ -72,10 +74,10 @@
 
 ### 2. 托管代理（Foundry Agent Service）
 
-代理作為資源<em>註冊於</em> Microsoft Foundry。Foundry 承載推理循環，存放線程，強制內容安全和 RBAC，並在 Foundry 入口網站中展示代理。您的應用成為簡易客戶端，負責建立線程和讀取回應。
+將您自己的代理程式碼與框架封裝在容器中。您的程式碼掌控推理迴圈與調度；Foundry 執行該容器，並提供端點、身分識別、擴充性與觀察能力。這與提示代理不同，提示代理的調度也由 Foundry 掌控。
 
-- <strong>使用時機</strong>：當您需要耐久性、內建可觀察性、治理及減少運營範圍。
-- <strong>取捨</strong>：以受控執行環境換取較低的底層控制權。
+- <strong>使用時機</strong>：當您需要自己的框架、狀態、中介軟體，或在 Foundry 管理的託管環境下執行多代理調度時。
+- <strong>取捨</strong>：即便 Foundry 管理託管，您仍需維護代理邏輯與相依項。
 
 ### 3. 代理工作流程
 
@@ -91,7 +93,7 @@ flowchart TB
     end
     subgraph P2[Hosted Agent]
         A2[Thin Client] --> F2[Foundry Agent Service]
-        F2 --> M2[Model + Tools + Thread Store]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
     subgraph P3[Agent Workflow]
         A3[Orchestrator] --> S1[Triage Agent]
@@ -300,7 +302,7 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
 <details>
 <summary>答案</summary>
 
-當您需要具有內建耐久性（持續存在且可恢復的執行緒）、可觀察性、內容安全及 RBAC 的受管理執行環境，且願意以較少的運營範圍換取對推理循環的低階控制時，則選擇託管代理。當您需要完全控制推理循環或將代理嵌入既有後端時，客戶端託管較為合適。
+當您想保有自己的框架和推理迴圈，同時讓 Foundry 管理容器託管、端點、擴充性、身分識別和觀察能力時，選擇託管代理。您仍需維護程式碼和相依項。當程式碼需保留在您自己的應用程式處理程序中時，選擇用戶端託管；當您希望 Foundry 也掌控調度時，則選擇提示代理。
 </details>
 
 **3. 為什麼可擴展的代理必須在其自身的程序記憶體中是無狀態的？**

@@ -156,33 +156,51 @@ Bu, tüm imzalama hattıdır. Defterdeki egzersizlerde her adım adım gösteril
 
 Doğrulama ters işlemdir:
 
+Makbuzu doğrulamadan önce, düzenleyenin açık anahtarını makbuzdan bağımsız ve güvenilir bir kaynaktan alın. Örneğin düzenleyenin güvenilir anahtar dizinini veya doğrulayıcı yapılandırmasında önceden sabitlenmiş bir anahtarı kullanın. İmzayı bu anahtarla doğrulayın. Güncel bilgiler için [İngilizce doğrulama rehberi](../../../18-securing-ai-agents/README.md) adresine bakın.
+
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # İmza yapılandırılmış bir nesnedir: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # Aslında imzalanan yükü yeniden oluşturun (imza hariç her şey).
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
@@ -215,7 +233,7 @@ Her makbuz öncekine ait makbuzun hash'ini kaydeder. Makbuz 2'yi sessizce kaldı
 - Makbuz 3'ün `previous_receipt_hash` alanını değiştirmek (makbuz 3'ün imzasını bozar), YA DA
 - Değiştirilmiş makbuz 3 için yeni bir imza sahtelemek (ajanın özel anahtarına ihtiyaç duyar).
 
-Özel anahtar bir donanım anahtar kasasında ise ve her makbuzla genel anahtarı yayınlıyorsanız, bu saldırıların hiçbiri tespit edilmeden mümkün değildir.
+Düzenleyenin doğrulama anahtarını makbuzdan ayrı, kimliği doğrulanmış bir kanaldan yayımlayın. Doğrulayıcılar makbuzu doğrulamadan önce düzenleyene ait beklenen anahtarı bu güvenilir kanaldan alır.
 
 Defterde şunlar gösterilir:
 

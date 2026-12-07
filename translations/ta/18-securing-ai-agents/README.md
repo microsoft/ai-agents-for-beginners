@@ -156,33 +156,51 @@ receipt = {
 
 சரிபார்த்தல் என்பது எதிர்மறை செயல்பாடு:
 
+ரசீதைச் சரிபார்ப்பதற்கு முன், ரசீதில் இருந்து தனியான நம்பகமான மூலத்திலிருந்து வழங்குநரின் பொது விசையைப் பெறுங்கள். வழங்குநரின் நம்பகமான அடைவிலிருந்து பெறலாம் அல்லது சரிபார்ப்பு அமைப்பில் முன்கூட்டியே நிர்ணயித்த விசையைப் பயன்படுத்தலாம். அந்த விசையைக் கொண்டு கையொப்பத்தைச் சரிபாருங்கள். தற்போதைய வழிமுறைகளுக்கு [ஆங்கிலச் சரிபார்ப்பு வழிகாட்டி](../../../18-securing-ai-agents/README.md) பார்க்கவும்.
+
 ```python
 import base64
 import hashlib
 from nacl import signing
-from nacl.exceptions import BadSignatureError
+from nacl.exceptions import CryptoError
 from jcs import canonicalize
 
 def b64url_decode(s: str) -> bytes:
+    # Strict: Python's decoder skips characters outside the alphabet and also
+    # accepts padding, the standard +/ alphabet and non-zero spare bits.
+    # Re-encoding and comparing accepts only the one unpadded base64url form.
     padding = "=" * ((4 - len(s) % 4) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    data = base64.urlsafe_b64decode(s + padding)
+    if base64.urlsafe_b64encode(data).decode("ascii").rstrip("=") != s:
+        raise ValueError("not canonical unpadded base64url")
+    return data
 
-def verify_receipt(receipt: dict) -> bool:
-    # கையொப்பம் ஒரு கட்டமைக்கப்பட்ட பொருளாகும்: {"alg", "sig", "public_key"}.
+def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
+    # trusted_public_key is the issuer's key, obtained from somewhere other
+    # than this receipt. Never use receipt["signature"]["public_key"] here:
+    # see "What Receipts Prove (and What They Do Not)" below.
+    # Fails closed: anything malformed returns False instead of raising.
+    if not isinstance(receipt, dict) or not isinstance(trusted_public_key, str):
+        return False
     sig_obj = receipt.get("signature")
-    if not sig_obj or sig_obj.get("alg") != "EdDSA":
+    if not isinstance(sig_obj, dict) or sig_obj.get("alg") != "EdDSA":
+        return False
+    sig_b64 = sig_obj.get("sig")
+    if not isinstance(sig_b64, str):
         return False
 
-    # உண்மையில் கையொப்பமிடப்பட்ட புல்லாடையை (கையொப்பம் தவிர அனைத்தும்) மீண்டும் உருவாக்கவும்.
-    payload = {k: v for k, v in receipt.items() if k != "signature"}
-
-    canonical_bytes = canonicalize(payload)
-
     try:
-        verify_key = signing.VerifyKey(b64url_decode(sig_obj["public_key"]))
-        verify_key.verify(canonical_bytes, b64url_decode(sig_obj["sig"]))
+        # Reconstruct the payload that was actually signed (everything except signature).
+        payload = {k: v for k, v in receipt.items() if k != "signature"}
+        canonical_bytes = canonicalize(payload)
+        verify_key = signing.VerifyKey(b64url_decode(trusted_public_key))
+        verify_key.verify(canonical_bytes, b64url_decode(sig_b64))
         return True
-    except BadSignatureError:
+    except (CryptoError, TypeError, ValueError, KeyError, OverflowError):
+        return False
+    except Exception:
+        # An undecodable key or signature, or a payload that cannot be
+        # canonicalized: fail closed rather than raise.
         return False
 ```
 
@@ -215,7 +233,7 @@ flowchart LR
 - ரசீடு 3 இன் `previous_receipt_hash` புலத்தை மாற்றுதல் (ரசீடு 3 கையொப்பத்தை முறிக்கும்), அல்லது
 - மாற்றியுள்ள ரசீடு 3-க்கு புதிய கையொப்பத்தை புடைக்கல் (முகவரின் தனிப்பட்ட விசை தேவை).
 
-தனிப்பட்ட விசை ஒரு கடவுச் சொல் காப்பகத்தில் இருந்தால் மற்றும் நீங்கள் பொது விசையை ஒவ்வொரு ரசீடும் வெளியீடு செய்தால், எதையும் கண்டறியாமல் மேற்கொண்ட தாக்குதல் சாத்தியமில்லை.
+வழங்குநரின் சரிபார்ப்பு விசையை ரசீதில் இருந்து தனியான, அங்கீகரிக்கப்பட்ட சேனல் வழியாக வெளியிடுங்கள். ரசீதைச் சரிபார்ப்பதற்கு முன், சரிபார்ப்பவர்கள் அந்த நம்பகமான சேனல் வழியாக வழங்குநரின் எதிர்பார்க்கப்படும் விசையைப் பெற வேண்டும்.
 
 நோட்டுபுக் கீழ்வருமாறு செயல்படுகிறது:
 

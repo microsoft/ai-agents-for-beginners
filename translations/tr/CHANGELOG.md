@@ -2,6 +2,24 @@
 
 **Yeni başlayanlar için AI Ajanları** kursundaki tüm önemli değişiklikler bu dosyada belgelenmiştir.
 
+## [Yayınlandı] — 2026-12-02
+
+### Eklendi
+
+- **Microsoft temsilci türleri genel bakışı** [Ders 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) içinde: Microsoft 365 Copilot bildirimsel/özel motor temsilcileri ile Microsoft Foundry istem, sesli istem ve barındırılan temsilciler için karşılaştırma tabloları; Microsoft Copilot harness (önizleme) çalışma zamanı rehberi; bir seçim rehberi ve üç bilgi kontrol sorusu.
+- **Çapraz bağlantılar** [Ders 01](./01-intro-to-ai-agents/README.md), [Ders 14](./14-microsoft-agent-framework/README.md) ve [Ders 16](./16-deploying-scalable-agents/README.md) ile bağlanmakta, ayrıca Ders 12 ve 13’te bağlam mühendisliği ve bellek linkleri bulunmaktadır.
+
+### Değiştirildi
+
+- **Ders 02 hizmet rehberi** artık Microsoft Foundry Agent Service (eski adıyla Azure AI Agent Service) kullanmakta, genel önizleme ifadesini kaldırmakta, kursun V2 yığını ile eski thread/run SDK örneklerini ayırt etmekte ve güncel belgeleri bağlantılamaktadır.
+- **Ders 16 barındırma rehberi**, barındırılan bir temsilcide sahip olunan orkestrasyon ile bir istemci temsilcide Foundry tarafından yönetilen orkestrasyonu ayırt etmektedir. Microsoft Copilot harness önizlemesi üretim iş yükleri için önerilmemektedir.
+- **Güncel kaynak düzeltmeleri** desteklenen Microsoft 365 bildirimsel temsilci senaryoları için önerilen profesyonel kod yolu olarak Work IQ Dev Tools içerir ve Copilot Studio’nun standart bir harness temsilcisinden harness destekli bir temsilci oluşturabilme seçeneğini sunar.
+
+### Notlar ve bilinen sınırlamalar
+
+- Foundry bildirimsel işler (önizleme) **1 Aralık 2026** tarihinde emekliye ayrılmıştır; genel bakış, Microsoft Agent Framework kod tabanlı orkestrasyon ve taşıma rehberine işaret etmektedir.
+- Kaynaklar **2 Aralık 2026** tarihinde kontrol edilmiştir. Kod örnekleri, not defterleri, bağımlılıklar ve CI değişmemiştir. Çeviriler ve çevrilen görseller birleştirme sonrası Co-op Translator’a bırakılmıştır.
+
 ## [Yayınlandı] — 2026-07-14
 
 Bu sürüm, kursu yeni kullanımdan kaldırılmış iki modelden çıkarır, kalan Ders defterlerini kararlı Microsoft Agent Framework API'sine taşır ve Python defterlerini canlı Microsoft Foundry dağıtımına karşı doğrular.

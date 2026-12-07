@@ -1,96 +1,102 @@
 ---
 name: local-ai-agents
 license: MIT
-description: 'Build local-first AI agents wey dey run fully for developer workstation
-  wit Microsoft Foundry Local and Qwen function-calling models. E cover Small Language
+description: 'Build local-first AI agents wey run full for developer workstation wit
+  Microsoft Foundry Local and Qwen function-calling models. E cover Small Language
   Models (SLMs), the OpenAI-compatible local endpoint, sandboxed local tools, local
-  RAG wit Chroma, local MCP servers, hybrid cloud/local routing, and di privacy/cost/offline
-  trade-offs. E based on Lesson 17 of AI Agents for Beginners. USE FOR: run agent
-  locally, offline agent, on-device agent, Foundry Local, Qwen function calling, local
-  tool calling, local RAG, Chroma vector database, local MCP server, privacy-preserving
+  RAG with Chroma, local MCP servers, hybrid cloud/local routing, and the privacy/cost/offline
+  trade-offs. E base on Lesson 17 of AI Agents for Beginners. USE FOR: run agent local,
+  offline agent, on-device agent, Foundry Local, Qwen function calling, local tool
+  calling, local RAG, Chroma vector database, local MCP server, privacy-preserving
   agent, hybrid local and cloud agent, small language model agent, engineering assistant
-  for my machine. DO NOT USE FOR: deploying agents to di cloud at scale (use deploying-scalable-agents
+  for my machine. DO NOT USE FOR: deploying agents for cloud at scale (use deploying-scalable-agents
   / Lesson 16), building your first agent concept (Lesson 01), Foundry (cloud) hosted
   agents, GPU cluster / server-side inference provisioning.'
 ---
-# How to Create Local AI Agents wit Foundry Local and Qwen
+# Di Tin Wey You Fit Use To Create Local AI Agents Wit Foundry Local and Qwen
 
-> Skill wey go help for [Lesson 17 – Creating Local AI Agents](../../../17-creating-local-ai-agents/README.md).
-> Use am to help person wey dey learn build agent wey sabi reason, dey call tools, and dey search
-> documentation all na inside dem machine — no cloud inference. Make every
-> recommendation stand gidigba for lesson content and the runnable notebook.
+> Dis na companion skill for [Lesson 17 – Creating Local AI Agents](../../../17-creating-local-ai-agents/README.md).
+> Use am to help pesin wey dey learn build agent wey fit reason, call tools, and find
+> documentation for dia own machine — no need cloud inference. Make every
+> recommendation base for lesson content and di runnable notebook.
 
-## Triggers
+## When to Use Am
 
-Activate this skill when person wey dey learn want:
-- Run agent **fully inside device** for privacy, cost, or offline reasons.
-- Serve model locally with **Foundry Local** and connect via the OpenAI-compatible endpoint.
-- Use **Qwen function-calling** model to make local tool calls correct.
+Activate dis skill when pesin wey dey learn want:
+- Run agent **for inside di machine** for privacy, cost, or offline reason dem.
+- Serve model locally wit **Foundry Local** and join am via OpenAI-compatible endpoint.
+- Use **Qwen function-calling** model to make sure local tool calls dey correct.
 - Add **local RAG** (Chroma) or **local MCP server**.
-- Design **hybrid** local/cloud routing way.
+- Design **combination** local/cloud routing strategy.
 
-## Core mental model
+## Di Main Idea
 
-Small Language Model (SLM) dey trade wide knowledge for privacy, cost, and offline work. The best
-way: **make the SLM dey organize and make tools carry the heavy work.** The
-model no need to *know* the codebase — e need to know wen to call
-`read_file` and `search_docs`. Dis one dey play to SLM strength (small decisions
-like tool choice) and avoid hin weakness (big knowledge, long multi-hop
+One SLM dey trade plenty knowledge for privacy, cost, and offline work. Di best
+plan na: **make di SLM control everything and make di tools carry di heavy work.** Di
+model no need to *know* di whole codebase — e suppose sabi wen to call
+`read_file` and `search_docs`. Dis one dey play to SLM strength (limited decisions
+like tool selection) and away from e weakness (plenty wide knowledge, long multi-hop
 reasoning).
 
-## Why these specific pieces
+## Why Dis Specific Tools
 
-- **Foundry Local** get **OpenAI-compatible HTTP endpoint**, so cloud agent code fit transfer by just changing `base_url` (and using local fake API key). E also dey choose best build (CPU/GPU/NPU) for machine.
-- **Qwen** models get epp to call functions and always dey give correct tool calls — na dis one make local *chat* model become local *agent*.
-- **Chroma** dey run inside process and dey store vectors for disk, so all RAG work (embed → store → retrieve → reason) remains local.
-- **MCP** na transport, no be cloud service: MCP server fit run local with `stdio`.
+- **Foundry Local** get **OpenAI-compatible HTTP endpoint**, so cloud agent code go just change `base_url` (and use local placeholder API key). E also dey auto-select best build (CPU/GPU/NPU) for di machine.
+- **Qwen** models trained to call functions well and dey produce well-formed tool calls steady steady — dis one na wetin go turn local *chat* model to local *agent*.
+- **Chroma** dey run inside machine and dey keep vectors for disk, so all di RAG process (embed → store → retrieve → reason) dey local.
+- **MCP** na transport, no be cloud service: MCP server fit run locally for top of `stdio`.
 
-## Setup essentials
+## Wetin You Need Setup
 
 ```bash
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager  # foundry-local-sdk 2.x
 from openai import OpenAI
 
-manager = FoundryLocalManager("qwen2.5-7b-instruct")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # lokal plassholder
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-About 8 GB RAM na minimum wey make sense; GPU/NPU fit help but dem no mandatory.
+~8 GB RAM na realistic minimum; GPU/NPU fit help but e no dey mandatory.
 
-## Key patterns wey you fit repeat
+## Patterns Wey You Fit Copy
 
-Show the learner the notebook
+Make di learner see di notebook
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Sandboxed tools**: every file tool dey resolve paths and no allow anything wey dey outside one project root — even if na local, tool dey run wit user permissions.
-- **Tool-calling loop**: register tools with OpenAI tools schema, run requested tools locally, give the results back, keep am up till final answer.
-- **Local RAG**: put docs inside Chroma collection; `search_docs` go return top-k chunks.
-- **Local MCP**: connect to local server thru `stdio`; scope am to project directory and check outputs well.
+- **Sandboxed tools**: every file tool go check paths and reject anything wey no dey inside one project root — even locally, tool go run under user own permissions.
+- **Tool-calling loop**: register tools wit OpenAI tools schema, run tools wey dem request locally, give back results, repeat until final answer.
+- **Local RAG**: put docs inside Chroma collection; `search_docs` go give top-k chunks.
+- **Local MCP**: connect to local server for top of `stdio`; scope am to project directory and check e outputs.
 
-## Hybrid routing (local as one of the models)
+## Hybrid Routing (local na one of di models)
 
 | Situation | Where e dey run |
 |-----------|---------------|
 | Sensitive data / offline | Local SLM |
-| Simple, bounded task | Local SLM (cheap, fast) |
+| Simple, limited task | Local SLM (cheap, fast) |
 | Hard multi-hop reasoning on non-sensitive data | Cloud model |
 | Cloud outage | Local SLM (graceful degradation) |
 
-Dis one dey mirror di model-routing idea from Lesson 16, with workstation as one
-of di routes. Make you like designs wey fit fall back to local so agent go degrade in
-quality, no be just fail completely.
+Dis mirror di model-routing idea from Lesson 16, wit di workstation as one
+of di routes. Make designs wey fit comot go local so di agent go degrade for
+quality instead make e fail comot sharp sharp.
 
-## Guardrails for the assistant
+## Guardrails for di assistant
 
-- Keep every file/tool work confined to sandboxed project directory.
-- No send code or data go cloud when the learner talk say na privacy/offline e wan — keep everything local.
-- Set correct expectations for SLM quality; rely on tools and RAG, no be the model memorized knowledge.
-- Note say Lesson 17 no get **Foundry Responses** endpoint, so cloud smoke-test ka no go work — make sure by running notebook local.
+- Make every file/tool operation dey inside one sandboxed project directory.
+- No send code or data go cloud if di learner talk say e want privacy/offline — make di whole pipeline stay local.
+- Set correct expectations for SLM quality; rely on tools and RAG instead of di model memorized knowledge.
+- Note say Lesson 17 no get **Foundry Responses** endpoint at all, so di cloud smoke-test action no fit work — check by running di notebook local.
 
 ---
 

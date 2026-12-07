@@ -2,6 +2,24 @@
 
 Az **AI Agents for Beginners** tanfolyam minden jelentős változása ebben a fájlban dokumentált.
 
+## [Kibocsátva] — 2026-12-02
+
+### Hozzáadva
+
+- **A Microsoft-ügynök típusok áttekintése** a [2. leckében](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): összehasonlító táblázatok a Microsoft 365 Copilot deklaratív/egyedi motoros ügynökökről és a Microsoft Foundry prompt-, hangalapú prompt- és hosztolt ügynökökről; Microsoft Copilot harness (előnézet) futási útmutató; választási útmutató és három tudásellenőrző kérdés.
+- **Kereszt-hivatkozások** a [1. leckéből](./01-intro-to-ai-agents/README.md), [14. leckéből](./14-microsoft-agent-framework/README.md) és [16. leckéből](./16-deploying-scalable-agents/README.md), valamint hivatkozások a kontextuskezelésre és a memóriára a 12. és 13. leckékben.
+
+### Módosítva
+
+- **2. lecke szolgáltatás útmutatója** mostantól a Microsoft Foundry Agent Service-t (korábban Azure AI Agent Service) használja, eltávolítja az általános nyilvános előnézeti megjegyzést, megkülönbözteti a tanfolyam V2 stackjét a régi thread/run SDK példáktól, és hivatkozik a jelenlegi dokumentációra.
+- **16. lecke hosztolási útmutatója** most megkülönbözteti a hosztolt ügynök saját irányítását és a Foundry által kezelt irányítást egy promptügynökben. A Microsoft Copilot harness előnézet nem ajánlott éles terhelésekhez.
+- **Aktuális forráskorrekciók** között szerepel a Work IQ Dev Tools mint ajánlott profi kódolási út az támogatott Microsoft 365 deklaratív ügynök forgatókönyvekhez és a Copilot Studio lehetősége egy standard-harness ügynökből erőforrás-vezérelt ügynök létrehozására.
+
+### Jegyzetek és ismert korlátozások
+
+- A Foundry deklaratív munkafolyamatok (előnézet) **2026. december 1-jén** megszűntek. Az áttekintő a Microsoft Agent Framework kód alapú irányításra és migrációs útmutatóra mutat.
+- Források ellenőrizve **2026. december 2-án**. A kódminták, jegyzetfüzetek, függőségek és CI változatlanok. A fordításokat és fordított képeket a Co-op Translator kezeli az összefésülés után.
+
 ## [Kiadva] — 2026-07-14
 
 Ez a kiadás eltávolítja a tanfolyamot két nemrégiben elavult modellel, áthelyezi a maradék Lecke jegyzetfüzeteket a stabil Microsoft Agent Framework API-ra, és éles Microsoft Foundry telepítés ellen validálja a Python jegyzetfüzeteket.

@@ -1,15 +1,15 @@
 # 🎯 Planering & Designmönster med Azure OpenAI (Responses API) (.NET)
 
-## 📋 Inlärningsmål
+## 📋 Lärandemål
 
 Denna anteckningsbok visar företagsklassade planerings- och designmönster för att bygga intelligenta agenter med Microsoft Agent Framework i .NET med Azure OpenAI (Responses API). Du kommer att lära dig att skapa agenter som kan dela upp komplexa problem, planera flerstegs-lösningar och utföra sofistikerade arbetsflöden med .NET:s företagsfunktioner.
 
-## ⚙️ Förutsättningar & Installation
+## ⚙️ Förutsättningar & Setup
 
 **Utvecklingsmiljö:**
-- .NET 9.0 SDK eller senare
+- .NET 9.0 SDK eller högre
 - Visual Studio 2022 eller VS Code med C#-tillägg
-- Ett Azure-abonnemang med en Azure OpenAI-resurs och en modelldriftsättning
+- Ett Azure-abonnemang med en Azure OpenAI-resurs och en modellutplacering
 - Azure CLI — logga in med `az login`
 
 **Nödvändiga beroenden:**
@@ -28,15 +28,15 @@ AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
 AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 ```
 
-## Köra Koden
+## Köra koden
 
 Den här lektionen inkluderar en .NET Single File App-implementation. För att köra den:
 
 ```bash
-# Gör filen körbar (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Kör applikationen
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -46,21 +46,21 @@ Eller använd kommandot dotnet run:
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## Kodimplementering
+## Kodimplementation
 
-Den kompletta implementeringen finns i `07-dotnet-agent-framework.cs`, som demonstrerar:
+Den kompletta implementationen finns i `07-dotnet-agent-framework.cs`, som demonstrerar:
 
 - Ladda miljökonfiguration med DotNetEnv
 - Konfigurera Azure OpenAI-klienten och skapa en AI-agent med `GetChatClient().AsAIAgent()`
 - Definiera strukturerade datamodeller (Plan och TravelPlan) med JSON-serialisering
 - Skapa en AI-agent med strukturerad utdata med JSON-schema
-- Utföra planeringsförfrågningar med typsäkra svar
+- Utföra planeringsförfrågningar med typesäkra svar
 
 ## Nyckelkoncept
 
-### Strukturerad planering med typsäkra modeller
+### Strukturerad planering med typesäkra modeller
 
-Agenten använder C#-klasser för att definiera strukturen på planeringsutdata:
+Agenten använder C#-klasser för att definiera strukturen av planeringsutdata:
 
 ```csharp
 public class Plan
@@ -84,15 +84,15 @@ public class TravelPlan
 
 ### JSON-schema för strukturerade utdata
 
-Agenten är konfigurerad att återvända svar som matchar TravelPlan-schemat:
+Agenten är konfigurerad att returnera svar som matchar TravelPlan-schemat:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -103,18 +103,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Instruktioner för planeringsagenten
 
-Agenten agerar som en koordinator som delegerar uppgifter till specialiserade underagenter:
+Planeraren får sina ruttinstruktioner via `ChatOptions.Instructions` och använder dem för att tilldela deluppgifter till agenterna listade nedan.
 
-- FlightBooking: För att boka flyg och ge flyginformation
-- HotelBooking: För att boka hotell och ge hotellsinformation
-- CarRental: För att boka bilar och ge biluthyrningsinformation
-- ActivitiesBooking: För att boka aktiviteter och ge aktivitetsinformation
-- DestinationInfo: För att ge information om destinationer
+- FlightBooking: För att boka flyg och tillhandahålla flyginformation
+- HotelBooking: För att boka hotell och tillhandahålla hotellinformation
+- CarRental: För att boka bilar och tillhandahålla biluthyrningsinformation
+- ActivitiesBooking: För att boka aktiviteter och tillhandahålla aktivitetsinformation
+- DestinationInfo: För att tillhandahålla information om destinationer
 - DefaultAgent: För att hantera allmänna förfrågningar
 
-## Förväntad Utdata
+## Förväntad output
 
-När du kör agenten med en resa planeringsförfrågan kommer den analysera förfrågan och generera en strukturerad plan med lämpliga uppgiftsfördelningar till specialiserade agenter, formaterad som JSON som följer TravelPlan-schemat.
+När du kör agenten med en reseplaneringsförfrågan kommer den att analysera förfrågan och generera en strukturerad plan med lämplig uppgiftstilldelning till specialiserade agenter, formaterad som JSON som följer TravelPlan-schemat.
 
 ---
 

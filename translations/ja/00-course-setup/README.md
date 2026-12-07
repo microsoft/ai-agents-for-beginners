@@ -146,12 +146,11 @@ VSCodeで正しいPythonバージョンを使用していることを確認し�
 
 ### ステップ 1: Microsoft Foundryプロジェクトを作成する
 
-ノートブックを実行するには、Microsoft Foundryの<strong>ハブ</strong>と、デプロイされたモデルを持つ<strong>プロジェクト</strong>が必要です。
+ノートブックを実行するには、デプロイされたモデルを含む Microsoft Foundry **プロジェクト** が必要です。現在の Microsoft Foundry エクスペリエンスでプロジェクトを直接作成してください。ハブは不要です。
 
 1. [ai.azure.com](https://ai.azure.com) にアクセスし、Azureアカウントでサインインします。
-2. <strong>ハブ</strong>を作成するか（既存のものを使用）、[ハブリソースの概要](https://learn.microsoft.com/azure/ai-foundry/concepts/ai-resources)をご参照ください。
-3. ハブ内で<strong>プロジェクト</strong>を作成します。
-4. **Models + Endpoints** → <strong>モデルをデプロイ</strong>からモデル（例：`gpt-5-mini`）をデプロイします。
+2. **プロジェクトを作成** を選択し、案内に従ってプロジェクトを作成します。
+3. プロジェクト内で、**モデル + エンドポイント** → **モデルをデプロイ** からモデル（例：`gpt-5-mini`）をデプロイします。
 
 ### ステップ 2: プロジェクトのエンドポイントとモデルデプロイ名を取得する
 
@@ -325,25 +324,32 @@ foundry model list          # 利用可能なモデルを見る
 foundry model run phi-4-mini
 ```
 
-**3. ローカルエンドポイントを発見するためのPython SDKをインストール：**
+**3. モデルの読み込みとローカルエンドポイントの起動に使用する Python SDK をインストールします**：
 
 ```bash
-pip install foundry-local-sdk
+pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
 **4. Microsoft Agent Frameworkをローカルのモデルに向ける：**
 
 ```python
-from foundry_local import FoundryLocalManager
-from agent_framework.openai import OpenAIChatClient
+from foundry_local_sdk import Configuration, FoundryLocalManager
+from agent_framework.openai import OpenAIChatCompletionClient
 
-# 必要に応じてモデルをダウンロードし、ローカルで提供してから、エンドポイント/ポートを検出します。
-manager = FoundryLocalManager("phi-4-mini")
+# Downloads (if needed) and loads the model, then starts the local OpenAI-compatible web service.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("phi-4-mini")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
 
-chat_client = OpenAIChatClient(
-    base_url=manager.endpoint,      # 例： http://localhost:<port>/v1
-    api_key=manager.api_key,        # Foundry Localでは常に「not-required」です。
-    model_id=manager.get_model_info("phi-4-mini").id,
+# Foundry Local serves the Chat Completions API, so use the Chat Completions client.
+chat_client = OpenAIChatCompletionClient(
+    base_url=manager.urls[0].rstrip("/") + "/v1",   # e.g. http://127.0.0.1:<port>/v1
+    api_key="not-required",                          # Foundry Local does not check the key
+    model=model.id,
 )
 
 agent = chat_client.as_agent(

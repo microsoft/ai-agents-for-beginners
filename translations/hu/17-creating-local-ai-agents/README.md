@@ -44,7 +44,7 @@ Emellett szükséged lesz:
 
 - Fejlesztői munkaállomás. **8 GB RAM reális minimum; 16 GB+ kényelmes.** GPU vagy NPU segít, de nem kötelező.
 - **Microsoft Foundry Local** telepítve (lásd az alábbi beállítási részt).
-- Python 3.12+ és a tároló [`requirements.txt`](../../../requirements.txt) fájljában lévő csomagok, plusz `foundry-local-sdk`, `openai`, és `chromadb` ehhez a leckéhez.
+- Python 3.12+ és a tároló [`requirements.txt`](../../../requirements.txt) fájljában lévő csomagok, plusz `foundry-local-sdk` (2.x), `openai`, és `chromadb` ehhez a leckéhez.
 
 ## Kis Nyelvű Modellek: A megfelelő eszköz helyi munkához
 
@@ -91,11 +91,11 @@ winget install Microsoft.FoundryLocal      # Windows
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
 # Tölts le és futtass egy Qwen modellt, majd indítsd el a helyi szolgáltatást
-foundry model run qwen2.5-7b-instruct
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Ha a szolgáltatás fut, már van egy helyi, OpenAI-kompatibilis végpontod (általában `http://localhost:PORT/v1`). A jegyzetfüzet a `foundry-local-sdk` segítségével automatikusan felfedezi a végpontot, így nem kell keménykódolnod a portot.
+Miután a szolgáltatás fut, rendelkezésére áll egy helyi, OpenAI-kompatibilis végpont (általában `http://localhost:PORT/v1`). A jegyzetfüzet a `foundry-local-sdk`-t használja a modell letöltésére és betöltésére, valamint a végpont elindítására, majd az SDK-tól olvassa be a URL-címet, így nem kell kézzel beírnia a portot.
 
 ## Qwen funkcióhívás: Miért fontos ez
 
@@ -181,23 +181,31 @@ Egyetlen ponton sem használunk felhőbeli lekérést.
 Az asszisztens az OpenAI-kompatibilis végponton keresztül kapcsolódik a Foundry Local-hoz, így az ügynöki kód szinte megegyezik a felhős leckékével — csak az ügyfél változik:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# A Foundry Local felfedezi/letölti a modellt, és helyi végpontot biztosít számunkra.
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # az api_key egy helyi helykitöltő
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
 Az eszközök egyszerű Python funkciók, amelyek egy projekthez vannak kötve:
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
 Figyeld meg a sandbox ellenőrzést — még helyben is egy tetszőleges útvonalat olvasó eszköz kockázatos. A jegyzetfüzet minden eszközt egyetlen projekt gyökeréhez köt.

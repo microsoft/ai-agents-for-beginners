@@ -2,256 +2,264 @@
 
 ![Paikallisten tekoälyagenttien luominen](../../../translated_images/fi/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Edellinen oppitunti skaalasi agentteja *pilveen*. Tämä tuo ne *alas* yhdelle koneelle. Lopuksi sinulla on toimiva insinööriassistentti, joka päättelyttää, kutsuu työkaluja, lukee tiedostojasi ja etsii dokumentaatiotasi — **ilman yhtäkään pilvipohjaista inferenssikutsua.**
+Edellisessä oppitunnissa skaalattiin agentteja *pilveen*. Tämä tuo ne *alas* yhdelle koneelle. Lopuksi sinulla on toimiva insinööriassistentti, joka tekee päättelyjä, kutsuu työkaluja, lukee tiedostojasi ja etsii dokumentaatiota — **ilman yhtään pilvipohjaista inferenssikutsua.**
 
-Miksi haluaisit sen? Kolme syytä, jotka nousevat jatkuvasti esiin todellisessa insinöörityössä:
+Miksi haluaisit tämän? Kolme syytä, jotka tulevat jatkuvasti esiin todellisessa insinöörityössä:
 
-- **Yksityisyys.** Koodi ja dokumentit eivät koskaan poistu koneelta. Ei pyyntöä, ei pätkää, ei asiakastietoja ylitä verkkorajapintaa.
-- **Kustannukset.** Paikallinen inferenssi ei veloita per token -maksua. Voit iteroida koko päivän sähkön hinnalla.
-- **Offline.** Lentokoneessa, turvallisessa tilassa tai katkolla agentti toimii yhä.
+- **Yksityisyys.** Koodi ja dokumentit eivät koskaan poistu koneelta. Ei kehotetta, ei leikettä, ei asiakasdataa ylitä verkkorajaa.
+- **Kustannukset.** Paikallinen inferenssi ei aiheuta token-kohtaista laskutusta. Voit toistaa prosessia koko päivän sähkön hinnalla.
+- **Offline-tila.** Lentokoneessa, suojatussa tilassa tai häiriön aikana agentti toimii silti.
 
-Kiinteä asia on, että vaihdat eturivin pilvimallin **pieneen kielimalliin (SLM)**, joka pyörii suoraan CPU:lla, GPU:lla tai NPU:lla. Tämä oppitunti keskittyy rakentamaan agentteja, jotka ovat *hyviä* tässä rajassa sen sijaan, että teeskentelet rajan puuttuvan.
+Kiista on siinä, että vaihdat huippumallisen pilvimallin **Pieneen kielimalliin (SLM)**, joka pyörii CPU:lla, GPU:lla tai NPU:lla. Tämä oppitunti käsittelee agenttien rakentamista, jotka ovat *hyviä* tämän rajoitteen puitteissa sen sijaan, että tekisit kuin rajoitetta ei olisi.
 
 ## Johdanto
 
-Tässä oppitunnissa käsitellään:
+Tämä oppitunti kattaa:
 
 - **Pienet kielimallit (SLM)** — mitä ne ovat, missä ne loistavat ja missä eivät.
 - **Microsoft Foundry Local** — runtime, joka lataa ja palvelee malleja laitteella **OpenAI-yhteensopivan API:n** kautta.
-- **Qwen-funktiokutsumallit** — SLM-mallit, jotka tuottavat luotettavasti työkalukutsut, mikä tekee paikallisista *agenteista* (ei pelkästään paikallisista chateista) mahdollisia.
-- **Paikalliset työkalut, paikallinen RAG ja paikallinen MCP** — jotka antavat agentille kyvyt ilman pilveä.
-- **Hybridimallit** — milloin pitää pysyä paikallisessa ja milloin ottaa pilvi käyttöön.
+- **Qwen-funktiokutsumallit** — SLM-malleja, jotka luotettavasti tuottavat työkalukutsuja, mikä tekee paikallisista *agenteista* (ei pelkästään paikallisesta chatista) mahdollisia.
+- **Paikalliset työkalut, paikallinen RAG ja paikallinen MCP** — antamassa agentille kykyjä ilman pilveä.
+- **Hybridimallit** — milloin pitää asiat paikallisina ja milloin käyttää pilveä.
 
 ## Oppimistavoitteet
 
 Tämän oppitunnin jälkeen osaat:
 
-- Selittää SLM:ien kompromissit ja valita sopivat paikallisen agentin käyttötapaukset.
-- Palvella Qwen-mallia paikallisesti Foundry Localilla ja yhdistää se OpenAI-yhteensopivaan rajapintaan.
+- Selittää SLM:ien kompromissit ja valita sopivia paikallisen agentin käyttötapauksia.
+- Palvella Qwen-mallia paikallisesti Foundry Localilla ja muodostaa yhteys siihen OpenAI-yhteensopivan päätteen kautta.
 - Rakentaa työkalukutsuvan agentin, joka toimii kokonaan työasemallasi.
-- Lisätä paikallisen RAG:n omiin dokumentteihisi paikallisen vektorikannan (Chroma) avulla.
-- Yhdistää agentti paikalliseen MCP-palvelimeen ja pohtia hybridipaikallisen/pilvipohjaisen suunnittelun etuja.
+- Lisätä paikallinen RAG omien dokumenttiesi päälle paikallisella vektorikirjastolla (Chroma).
+- Yhdistää agentti paikalliseen MCP-palvelimeen ja pohtia hybridi paikallinen/pilvi -rakenteita.
 
 ## Edellytykset
 
-Tämä oppitunti olettaa, että olet käynyt läpi aiemmat oppitunnit ja hallitset:
+Tämä oppitunti olettaa, että olet käynyt läpi aikaisemmat oppitunnit ja hallitset seuraavat asiat:
 
 - [Työkalujen käyttö](../04-tool-use/README.md) (Oppitunti 4) ja [Agenttinen RAG](../05-agentic-rag/README.md) (Oppitunti 5).
-- [Agenttiprotokollat / MCP](../11-agentic-protocols/README.md) (Oppitunti 11).
-- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Oppitunti 14).
+- [Agenttiset protokollat / MCP](../11-agentic-protocols/README.md) (Oppitunti 11).
+- [Microsoft Agent Frameworkin](../14-microsoft-agent-framework/README.md) (Oppitunti 14).
 
 Tarvitset myös:
 
-- Kehittäjätyöaseman. **8 Gt RAM on realistinen minimivaatimus**; 16 Gt+ on mukava. GPU tai NPU auttaa, mutta ei ole pakollinen.
-- **Microsoft Foundry Local** asennettuna (katso asennusohje alempaa).
-- Python 3.12+ ja tässä repossa olevien pakettien [`requirements.txt`](../../../requirements.txt), sekä `foundry-local-sdk`, `openai` ja `chromadb` käytettäväksi tässä oppitunnissa.
+- Kehittäjätyöaseman. **8 GB RAM on realistinen minimi**; 16 GB+ tekee työskentelystä mukavaa. GPU tai NPU auttaa, mutta ei ole välttämätön.
+- **Microsoft Foundry Local** asennettuna (katso alla oleva asennusosio).
+- Python 3.12+ ja tämän repositorion paketit [`requirements.txt`](../../../requirements.txt), sekä `foundry-local-sdk` (2.x), `openai` ja `chromadb` tätä oppitunnin koodia varten.
 
-## Pienet kielimallit: Oikea työkalu paikalliseen työhön
+## Pienet kielimallit: oikea työkalu paikalliseen työhön
 
-Eturivin pilvimalli sisältää satoja miljardeja parametreja ja toimii datakeskuksen takana. SLM:ssä on muutama miljardi parametria ja sen pitää mahtua kannettavan tietokoneen RAM-muistiin. Tämä ero asettaa selkeät odotukset.
+Huippuluokan pilvimallissa on satoja miljardeja parametreja ja datakeskus sen takana. Pienellä kielimallilla on muutama miljardi parametria ja sen täytyy mahtua kannettavan muistiin. Tämä ero asettaa selkeät odotukset.
 
 **SLM:t ovat hyviä:**
 
-- Rakenneperusteisissa, rajatuissa tehtävissä — luokittelu, tiedon poiminta, tiivistys tunnetusta dokumentista.
-- **Työkalukutsuissa** — päättää, mikä funktio kutsutaan ja millä argumenteilla.
-- Nopea, halpa ja yksityinen iterointi omilla tiedoillasi.
+- Rakenteellisissa, rajatuissa tehtävissä — luokittelu, tiedon poiminta, yhteenvedon tekeminen tunnetusta dokumentista.
+- **Työkalukutsuissa** — päätetään, mitä funktiota kutsutaan ja millä argumenteilla.
+- Nopeissa, halvoissa ja yksityisissä iteraatioissa omalla datallasi.
 
 **SLM:t ovat heikompia:**
 
-- Avoimeen, monivaiheiseen päättelyyn laajassa kontekstissa.
-- Laajaan maailmantietämykseen (ovat nähneet vähemmän ja unohtavat enemmän).
+- Avoimissa, moniportaisissa päättelyissä laajan kontekstin yli.
+- Laajassa maailmantuntemuksessa (ne ovat nähneet vähemmän ja unohtavat enemmän).
 
-Paikallisten agenttien voittava strategia on siis: **anna SLM:n orkestroida, ja anna työkalujen tehdä raskas työ.** Mallin ei tarvitse *tietää* koodikantaasi — sen tarvitsee tietää, milloin kutsua `read_file` ja `search_docs`. Tämä tukee suoraan SLM:n vahvuuksia.
+Paikallisten agenttien voittostrategia on siis: **anna SLM:n orkestroida ja anna työkalujen tehdä raskas työ.** Mallin ei tarvitse *tuntea* koodikantaasi — sen täytyy tietää, milloin kutsua `read_file` ja `search_docs`. Tämä hyödyntää suoraan SLM:n vahvuuksia.
 
 ```mermaid
 flowchart LR
-    U[Kehittäjä] --> A[Paikallinen SLM-agentti]
-    A -->|päättää työkalun| T1[lue_tiedosto]
-    A -->|päättää työkalun| T2[hae_asiakirjat RAG]
-    A -->|päättää työkalun| T3[analysoi_koodi]
+    U[Developer] --> A[Local SLM Agent]
+    A -->|decides which tool| T1[read_file]
+    A -->|decides which tool| T2[search_docs RAG]
+    A -->|decides which tool| T3[analyze_code]
     T1 --> A
     T2 --> A
     T3 --> A
-    A --> R[Vastaus, täysin laitteella]
+    A --> R[Answer, fully on-device]
 ```
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** on kevyt runtime, joka lataa, hallinnoi ja palvelee malleja kokonaan koneellasi. Sen tärkein ominaisuus meille on, että se tarjoaa **OpenAI-yhteensopivan HTTP-rajapinnan** — mikä tarkoittaa, että OpenAI SDK ja Microsoft Agent Frameworkin OpenAI-asiakas toimivat sen kanssa vain muuttamalla `base_url`-osoitetta. Kaikki agenttien rakentamisesta opitut asiat siirtyvät suoraan; vain päätepiste vaihtuu pilvestä `localhost`iin.
+**Microsoft Foundry Local** on kevyt runtime, joka lataa, hallinnoi ja palvelee malleja kokonaan koneellasi. Sen meille tärkein ominaisuus on, että se tarjoaa **OpenAI-yhteensopivan HTTP-päätteen** — mikä tarkoittaa, että OpenAI SDK ja Microsoft Agent Frameworkin OpenAI-asiakas toimivat siten muokkaamalla vain `base_url`. Kaikki opittu agenttien rakentamisesta siirtyy suoraan; ainoa muutos on se, että pääte siirtyy pilvestä `localhost`.
 
-Foundry Local valitsee automaattisesti parhaan malliversion laitteistollesi — CPU-version, CUDA/GPU-version tai NPU-version — joten sinun ei tarvitse optimoida käsin eri koneille.
+Foundry Local valitsee myös automaattisesti parhaan mallin kokoonpanon laitteistollesi — oli se sitten CPU, CUDA/GPU tai NPU — niin sinun ei tarvitse tehdä laitekohtaisia optimointeja.
 
 ### Asennus
 
-Asenna Foundry Local (katso [dokumentaatio](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) käyttöjärjestelmällesi) ja varmista, että se toimii:
+Asenna Foundry Local (katso [dokumentaatio](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) käyttöjärjestelmällesi) ja varmista sitten, että se toimii:
 
 ```bash
-# Asenna (esimerkki; seuraa ohjeita alustallesi)
+# Install (example; follow the docs for your platform)
 winget install Microsoft.FoundryLocal      # Windows
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
-# Lataa ja suorita Qwen-malli, käynnistä sitten paikallinen palvelu
-foundry model run qwen2.5-7b-instruct
+# Download and run a Qwen model, then start the local service
+foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Kun palvelu on käynnissä, sinulla on paikallinen OpenAI-yhteensopiva päätepiste (tyypillisesti `http://localhost:PORT/v1`). Notebook käyttää `foundry-local-sdk`:ta löytääkseen päätepisteen automaattisesti, joten sinun ei tarvitse kovakoodata porttia.
+Kun palvelu on käynnissä, sinulla on paikallinen OpenAI-yhteensopiva pääte (tyypillisesti `http://localhost:PORT/v1`). Muistikirja käyttää `foundry-local-sdk` mallin lataamiseen ja päätteen käynnistämiseen, ja lukee URL-osoitteen SDK:sta, joten sinun ei tarvitse määrittää porttia kovakoodattuna.
 
-## Qwen-funktiokutsu: Miksi se on tärkeää
+## Qwen-funktiokutsut: miksi ne ovat tärkeitä
 
-Agentti on agentti vain, jos se voi kutsua työkaluja. Monet SLM:t voivat chattailla mutta tuottavat epäluotettavia, virheellisiä työkalukutsuja. **Qwen**-mallit on koulutettu funktiokutsuihin ja ne tuottavat johdonmukaisesti hyvin muotoiltuja työkalukutsurakenteita — mikä tekee paikallisesta chat-mallista paikallisen *agentin*.
+Agentti on vain agentti, jos se osaa kutsua työkaluja. Monet SLM:t pystyvät keskustelemaan, mutta tuottavat epäluotettavia, virheellisiä työkalukutsuja. **Qwen**-mallit on koulutettu funktiokutsuihin ja ne tuottavat johdonmukaisesti hyvin muodostettuja työkalukutsu-rakenteita — mikä tekee paikallisesta chat-mallista paikallisen *agentin*.
 
-Prosessi on normaali työkalukutsusilmukka, jonka olet jo oppinut, vain että se pyörii laitteellasi:
+Prosessi on se tuttu työkalukutsusilmukka, jonka tunnet, mutta ajetaan paikallisesti laitteella:
 
 ```mermaid
 sequenceDiagram
-    participant U as Käyttäjä
-    participant A as Qwen Agentti (paikallinen)
-    participant T as Paikallinen työkalu
-    U->>A: "Mitä auth.py tekee?"
-    A->>A: Päätä: kutsu read_file
+    participant U as User
+    participant A as Qwen Agent (local)
+    participant T as Local Tool
+    U->>A: "What does auth.py do?"
+    A->>A: Decide: call read_file
     A->>T: read_file("auth.py")
-    T-->>A: tiedoston sisältö
-    A->>A: Perustele sisällön perusteella
-    A-->>U: Selitys
+    T-->>A: file contents
+    A->>A: Reason over contents
+    A-->>U: Explanation
 ```
 
 ## Paikallinen RAG
 
-Dokumentaation haku on se, missä paikalliset agentit todella ansaitsevat paikkansa. Sen sijaan, että toivoisit SLM:n muistaneen kehyskirjastosi dokumentaation, upotat ne **paikalliseen vektorikantaan** ja annat agentin hakea tarpeelliset osat pyynnöstä.
+Dokumentaation haku on paikka, jossa paikalliset agentit ansaitsevat paikkansa. Sen sijaan, että toivot SLM:n muistaneen kehysdokumenttisi, upotat ne **paikalliseen vektorikantaan** ja annat agentin hakea tarvittavat osat pyynnön mukaan.
 
-Käytämme **Chroma**a, upotettua vektoritallenninta, joka pyörii prosessin sisällä ilman palvelinta. Putki on täysin paikallinen: paikallinen upotemalli → paikalliset vektorit → paikallinen haku → paikallinen SLM.
+Käytämme **Chromaa**, upotettua vektorivarastoa, joka pyörii prosessissa ilman hallittavaa palvelinta. Pipeline on täysin paikallinen: paikallinen upotusmalli → paikalliset vektorit → paikallinen haku → paikallinen SLM.
 
 ```mermaid
 flowchart TB
-    D[Asiakirjasi / koodisi] --> E[Paikallinen upotusmalli]
-    E --> V[(Chroma-vektoritietokanta - levyllä)]
-    Q[Agentin kysely] --> QE[Upota kysely paikallisesti]
+    D[Your docs / code] --> E[Local embedding model]
+    E --> V[(Chroma vector DB - on disk)]
+    Q[Agent query] --> QE[Embed query locally]
     QE --> V
-    V -->|top-k osat| A[Qwen-agentti]
-    A --> Ans[Perusteltu vastaus]
+    V -->|top-k chunks| A[Qwen agent]
+    A --> Ans[Grounded answer]
 ```
 
-Tämä on sama Agenttinen RAG-kaava kuin Oppitunnissa 5 — ainoa ero on, että kaikki komponentit toimivat koneellasi.
+Tämä on sama Agentic RAG -malli kuin Oppitunnissa 5 — ainoa muutos on, että kaikki komponentit ajetaan omalla koneellasi.
 
 ## Paikalliset MCP-palvelimet
 
-[MCP](../11-agentic-protocols/README.md) on tiedonsiirtoprotokolla, ei pilvipalvelu. MCP-palvelin voi toimia paikallisena prosessina `stdio`:n kautta ja tarjota työkaluja agentillesi standardiprotokollalla. Näin voit käyttää MCP-palvelinten kasvavaa ekosysteemiä — tiedostojärjestelmän käyttö, git-operaatiot, tietokantakyselyt — kokonaan offline-tilassa.
+[MCP](../11-agentic-protocols/README.md) on siirtoprotokolla, ei pilvipalvelu. MCP-palvelin voi toimia paikallisena prosessina `stdio`:lla, tarjoten työkaluja agentillesi standardiprotokollan kautta. Tämä antaa sinun hyödyntää kasvavaa MCP-palvelimien ekosysteemiä — tiedostojärjestelmän käyttöä, git-toimintoja, tietokantahakuja — kokonaan offline-tilassa.
 
-Turvallisuusnäkökulma on erilainen kuin pilvessä, mutta ei poissa: paikallinen MCP-palvelin toimii käyttäjäsi oikeuksilla, joten rajoita mitä se saa käyttää (esim. projektihakemisto, ei koko kotihakemisto) ja käsittele sen tuottamat tulokset syötteinä, jotka validoit ennen käyttöä.
+Turvallisuusnäkökulma on erilainen kuin pilvessä, mutta ei poissa: paikallinen MCP-palvelin toimii käyttäjäoikeuksillasi, joten rajoita, mitä se saa käsitellä (projektihakemisto, ei koko kotihakemistosi) ja käsittele sen tuottamat tulokset syötteinä, jotka pitää validoida.
 
-## Hybridipilvi- ja paikallismallit
+## Hybridit pilvi- ja paikallismallit
 
-Paikallinen ei tarkoita pelkästään paikallista. Kypsät järjestelmät ohjaavat työn herkkävaikutteisuuden ja vaikeuden mukaan:
+Paikallisuus ensin ei tarkoita pelkästään paikallista. Kypsät järjestelmät reitittävät herkkyyden ja vaikeuden mukaan:
 
-| Tilanne | Missä se toimii |
+| Tilanne | Missä ajetaan |
 | --- | --- |
-| Herkkä koodi/data tai offline | **Paikallinen SLM** |
+| Herkkä koodi/data tai offline-tila | **Paikallinen SLM** |
 | Yksinkertainen, rajattu tehtävä | **Paikallinen SLM** (halpa, nopea) |
-| Vaativa monivaiheinen päättely ei-herkissä tiedoissa | **Pilvimalli** |
-| Kaikki offline-tilassa | **Paikallinen SLM** (pehmeä vikaantuminen) |
+| Vaikea moniportainen päättely ei-herkällä datalla | **Pilvimalli** |
+| Kaikki, häiriön aikana | **Paikallinen SLM** (sulavasti heikentyvä) |
 
-Tämä heijastaa **mallin reitityksen** ideaa Oppitunnista 16 — paitsi että yksi "malleista" on nyt oma koneesi. Vankka suunnittelu siirtyy paikalliseen, kun pilvi ei ole käytettävissä, joten agentin laatu heikkenee hallitusti eikä se epäonnistu täysin.
+Tämä peilaa mallin reititystä (Lesson 16) — paitsi että yksi "malleista" on nyt oma koneesi. Vankka toteutus varautuu paikalliseen ajamiseen, jos pilvi ei ole saatavilla, jolloin agentti heikkenee laadultaan sulavasti sen sijaan, että epäonnistuu kokonaan.
 
 ```mermaid
 flowchart LR
-    Q[Pyyntö] --> S{Herkkä tai offline?}
-    S -->|kyllä| L[Paikallinen SLM]
-    S -->|ei| C{Tarvitseeko syvällistä päättelyä?}
-    C -->|ei| L
-    C -->|kyllä| Cloud[Pilvimalli]
-    L --> Out[Vastaus]
+    Q[Request] --> S{Sensitive or offline?}
+    S -->|yes| L[Local SLM]
+    S -->|no| C{Needs deep reasoning?}
+    C -->|no| L
+    C -->|yes| Cloud[Cloud model]
+    L --> Out[Response]
     Cloud --> Out
 ```
 
-## Käytännön harjoitus: Paikallinen insinööriassistentti
+## Käytännön työpaja: paikallinen insinööriassistentti
 
-Avaa [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) ja työstä se läpi. Rakennat **paikallisen insinööriassistentin**, joka pyörii kokonaan työasemallasi ja voi:
+Avaa [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) ja käy läpi se. Rakennat **paikallisen insinööriassistentin**, joka toimii kokonaan työasemallasi ja voi:
 
-1. **Kutsua työkaluja** — Qwen-funktionkutsulla Foundry Localin kautta.
-2. **Suorittaa paikallisia tiedostotoimia** — listata ja lukea tiedostoja projektihakemistosta.
+1. **Kutsua työkaluja** — Qwen-funktiokutsuilla Foundry Localin kautta.
+2. **Tehdä paikallisia tiedostotoimia** — listata ja lukea tiedostoja projektihakemistossa.
 3. **Analysoida koodia** — raportoida perusmittareita lähdetiedostosta.
-4. **Etsiä dokumentaatiota** — paikallinen RAG dokumenttihakemistolle Chromalla.
-5. **Käyttää MCP:tä** — yhdistää paikalliseen MCP-palvelimeen (hyväksyvä ohitus, jos palvelinta ei ole määritetty).
+4. **Etsiä dokumentaatiota** — paikallisesti RAG Chroman avulla docs-kansiosta.
+5. **Käyttää MCP:tä** — yhdistää paikalliseen MCP-palvelimeen (hyväksyen pehmeän hypyn, jos sitä ei ole määritetty).
 
-Pilvipohjaisia inferenssejä ei käytetä missään vaiheessa.
+Pilvipohjaista inferenssiä ei käytetä missään vaiheessa.
 
-### Läpi käynti
+### Kävely läpi
 
-Assistentti yhdistää Foundry Localiin OpenAI-yhteensopivan rajapinnan kautta, joten agenttikoodi on lähes identtinen pilvioppien kanssa — ainoastaan asiakas vaihtuu:
+Assistentti yhdistyy Foundry Localiin OpenAI-yhteensopivan päätteen kautta, joten agenttikoodi näyttää lähes identtiseltä kuin pilviopetuksissa — ainoastaan asiakas muuttuu:
 
 ```python
-from foundry_local import FoundryLocalManager
+from foundry_local_sdk import Configuration, FoundryLocalManager
 from openai import OpenAI
 
-# Foundry Local löytää/lataa mallin ja antaa meille paikallisen päätepisteen.
-manager = FoundryLocalManager(\"qwen2.5-7b-instruct\")
-client = OpenAI(base_url=manager.endpoint, api_key=manager.api_key)  # api_key on paikallinen paikkamerkki
+# Initialise the SDK, then download (first run only) and load the model from the catalog.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("qwen2.5-7b")
+if not model.is_cached:
+    model.download()
+model.load()
+
+# Start the built-in OpenAI-compatible web service and point the OpenAI SDK at it.
+manager.start_web_service()
+client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
 Työkalut ovat tavallisia Python-funktioita, jotka on rajattu projektihakemistoon:
 
 ```python
 def read_file(path: str) -> str:
-    \"\"\"Read a file, but only inside the sandboxed project directory.\"\"\"
+    """Read a file, but only inside the sandboxed project directory."""
     full = (PROJECT_ROOT / path).resolve()
     if PROJECT_ROOT not in full.parents and full != PROJECT_ROOT:
-        return \"Access denied: path is outside the project directory.\"
-    return full.read_text(encoding=\"utf-8\")
+        return "Access denied: path is outside the project directory."
+    return full.read_text(encoding="utf-8")
 ```
 
-Huomaa hiekkalaatikkotarkistus — vaikka paikallisesti, työkalu, joka lukee mielivaltaisia polkuja, on riski. Notebook pitää jokaisen työkalun rajattuna yhteen projektin juureen.
+Huomioi hiekkalaatikkotarkistus — jopa paikallisesti työkalu, joka lukee mielivaltaisia polkuja, on riski. Muistikirja rajaa kaikki työkalut yhteen projektin juureen.
 
-## Tietämystesti
+## Tietotarkastus
 
 Testaa ymmärrystäsi ennen tehtävään siirtymistä.
 
-**1. Anna kaksi konkreettista syytä ajaa agenttia paikallisesti pilven sijaan.**
+**1. Anna kaksi konkreettista syytä ajaa agentti paikallisesti pilven sijaan.**
 
 <details>
 <summary>Vastaus</summary>
 
-Kaksi seuraavista: **yksityisyys** (koodi ja data eivät poistu koneelta), **kustannukset** (ei per token -maksua inferenssistä) ja **offline-kyky** (toimii ilman verkkoa — lentokoneessa, turvallisessa tilassa tai katkolla). Säädös- ja vaatimustenmukaisuusrajoitukset, jotka estävät datan siirron laitteesta pois, ovat yleinen yksityisyysperuste.
+Mikä tahansa kaksi seuraavista: **yksityisyys** (koodi ja data eivät koskaan poistu koneelta), **kustannukset** (ei token-kohtaista laskutusta inferenssistä) ja **offline-toiminta** (toimii ilman verkkoa — lentokoneessa, suojattuna tilana tai häiriön aikana). Sääntelyvaatimukset, jotka kieltävät datan lähettämisen laitteesta ulos, ovat tavallinen yksityisyyden syy.
 </details>
 
-**2. Mikä on suositeltu työnjako SLM:n ja sen työkalujen välillä paikallisessa agentissa, ja miksi?**
+**2. Mikä on suositeltu työnjako SLM:n ja sen työkalujen välillä paikallisessa agentissa ja miksi?**
 
 <details>
 <summary>Vastaus</summary>
 
-Anna SLM:n **orkestroida** (päättää, mitä työkalua kutsutaan ja millä argumenteilla) ja anna **työkalujen tehdä raskas työ** (lukeminen, dokumenttien haku, tulosten laskenta). SLM:t ovat vahvoja rajatuissa päätöksissä, kuten työkalun valinnassa, mutta heikompia laajassa tietämyksessä ja pitkissä monivaiheisissa päättelyissä, joten työkaluihin tukeutuminen tukee niiden vahvuuksia.
+Anna SLM:n **orkestroida** (päättää, mitä työkalua kutsutaan ja millä argumenteilla) ja anna **työkalujen tehdä raskas työ** (lukea tiedostoja, hakea dokumentteja, laskea tuloksia). SLM:t ovat vahvoja rajattujen päätösten, kuten työkalujen valinnan, tekemisessä, mutta heikompia laajassa tiedon hallinnassa ja monivaiheisessa päättelyssä, joten työkaluihin tukeutuminen hyödyntää niiden vahvuuksia.
 </details>
 
-**3. Mikä tekee mahdolliseksi pilviagenttikoodin uudelleenkäytön Foundry Localin kanssa?**
+**3. Mikä mahdollistaa pilviagenttikoodin uudelleenkäytön Foundry Localin kanssa?**
 
 <details>
 <summary>Vastaus</summary>
 
-Foundry Local tarjoaa **OpenAI-yhteensopivan HTTP-rajapinnan**. OpenAI SDK ja Agent Frameworkin OpenAI-asiakas toimivat sen kanssa muuttamalla vain `base_url` (ja käyttämällä paikallista esimerkkikäyttöavainta). Kaikki muu agenttikoodissa pysyy samana.
+Foundry Local tarjoaa **OpenAI-yhteensopivan HTTP-päätteen**. OpenAI SDK ja Agent Frameworkin OpenAI-asiakas toimivat sen kanssa vaihtamalla ainoastaan `base_url` (ja käyttämällä paikallista paikkamerkki-API-avainta). Muuten agenttikoodi pysyy samana.
 </details>
 
-**4. Miksi valitsemme erityisesti Qwen-funktiokutsumallin eikä mitä tahansa SLM:ää?**
+**4. Miksi juuri Qwen-funktiokutsumallia käytetään eikä mitä tahansa SLM:ää?**
 
 <details>
 <summary>Vastaus</summary>
 
-Koska agentin on tuotettava luotettavia, hyvin muotoiltuja **työkalukutsuja**. Monet SLM:t voivat keskustella mutta tuottavat virheellisiä tai epäyhtenäisiä työkalukutsurakenteita. Qwen-mallit on koulutettu funktiokutsuihin ja ne tuottavat johdonmukaiset työkalukutsut, mikä muuttaa paikallisen chat-mallin toimivaksi paikallisagentiksi.
+Koska agentin täytyy tuottaa luotettavia, hyvin muodostettuja **työkalukutsuja**. Monet SLM:t voivat keskustella, mutta tuottavat usein väärinmuotoiltuja tai epäjohdonmukaisia työkalukutsurakenteita. Qwen-mallit on koulutettu funktiokutsuihin ja ne tuottavat johdonmukaisia kutsuja, mikä muuttaa paikallisen chat-mallin toimivaksi paikalliseksi agentiksi.
 </details>
 
-**5. Mitä komponentteja paikallisessa RAG-putkessa ajetaan koneella?**
+**5. Mitkä komponentit paikallisessa RAG-pipelinessa ajetaan koneellasi?**
 
 <details>
 <summary>Vastaus</summary>
 
-Kaikki: upotemalli, vektorikanta (Chroma, levyllä), haku ja SLM. Dokumentit upotetaan paikallisesti, tallennetaan paikallisesti, haetaan paikallisesti, ja paikallinen malli perustelee niillä — yksikään osa ei kosketa pilveä.
+Kaikki: upotusmalli, vektorikanta (Chroma, levyllä), hakuvaihe ja SLM. Dokumentit upotetaan paikallisesti, tallennetaan paikallisesti, haetaan paikallisesti ja niistä päättelyt suorittaa paikallinen malli — mikään komponentti ei ota yhteyttä pilveen.
 </details>
 
-**6. Paikallinen MCP-palvelin toimii koneellasi. Teekö se siitä automaattisesti turvallisen? Mitä varotoimia sinun silti tulisi noudattaa?**
+**6. Paikallinen MCP-palvelin toimii koneellasi. Onko se automaattisesti turvallinen? Mitä varotoimia sinun silti tulisi tehdä?**
 
 <details>
 <summary>Vastaus</summary>
 
-Ei. Paikallinen MCP-palvelin toimii käyttäjäsi oikeuksilla, joten se voi käyttää mitä sinäkin. Rajoita se vain tarpeelliseen (esim. yhteen projektihakemistoon eikä koko kotihakemistoon) ja käsittele sen tuottamat tulokset syötteinä, jotka validoit ennen jatkotoimia.
+Ei. Paikallinen MCP-palvelin toimii käyttäjäoikeuksillasi, joten se voi käsitellä kaikkea, mihin sinulla on oikeus. Rajoita sen käyttöä tarpeeseen (esim. yksittäiseen projektihakemistoon koko kotihakemiston sijaan) ja käsittele sen tulokset syötteinä, jotka pitää validoida ennen toimia.
 </details>
 
 **7. Kuvaile järkevä hybridireitityssääntö, joka sisältää paikallisen mallin.**
@@ -259,49 +267,48 @@ Ei. Paikallinen MCP-palvelin toimii käyttäjäsi oikeuksilla, joten se voi käy
 <details>
 <summary>Vastaus</summary>
 
-Reititä herkkä tai offline-pyyntö paikalliselle SLM:lle; yksinkertaiset, rajatut tehtävät paikalliselle SLM:lle nopeuden ja kustannusten vuoksi; vaikea monivaiheinen päättely ei-herkälle datalle pilvimallille; ja palaa paikalliseen SLM:ään, jos pilvi ei ole käytettävissä, jotta agentti heikkenee hallitusti eikä epäonnistu kokonaan. Tämä on mallin reititystä (Oppitunti 16) siten, että paikallinen kone on yksi malleista.
+Reititä herkät tai offline-pyynnöt paikalliselle SLM:lle; reititä yksinkertaiset rajatut tehtävät paikalliselle SLM:lle nopeuden ja kustannusten vuoksi; reititä vaikea moniportainen päättely ei-herkällä datalla pilvimallille; ja palaudu paikalliseen SLM:ään, jos pilvi ei ole saatavilla, jolloin agentti heikkenee sulavasti sen sijaan, että epäonnistuu kokonaan. Tämä on mallin reititys (Oppitunti 16), jossa paikallinen kone on yksi malleista.
 </details>
 
-**8. Mikä on realistinen minimimäärä RAMia paikallisen agentin ajamiseen tässä oppitunnissa, ja mitä enemmän RAMia tuo?**
+**8. Mikä on realistinen minimimäärä RAMia paikallisen agentin ajamiselle tässä oppitunnissa, ja mitä enemmän RAMia antaa sinulle?**
 
 <details>
 <summary>Vastaus</summary>
 
-Noin **8 Gt** on realistinen minimivaatimus; 16 Gt+ on mukava. Lisämuisti sallii isompien, kykenevämpien mallien ajamisen ja enemmän kontekstin ylläpidon muistissa. GPU tai NPU nopeuttaa inferenssiä mutta ei ole pakollinen — Foundry Local valitsee CPU-buildin, jos kiihtyvää ei ole.
+Noin **8 GB** on realistinen minimi; 16 GB+ on mukavampi. Enemmän RAMia antaa sinun ajaa suurempia ja kykenevämpiä malleja sekä pitää enemmän kontekstia muistissa. GPU tai NPU nopeuttaa inferenssiä, mutta ei ole välttämätön — Foundry Local valitsee CPU-rakenteen, jos kiihdytintä ei ole.
 </details>
 
 ## Tehtävä
 
-Laajenna paikallinen insinööriassistentti **paikalliseksi dokumentaation tarkistajaksi** valitsemallesi pienelle projektille (voit käyttää tämän repoon oppituntikansioita halutessasi).
+Laajenna paikallinen insinööriassistentti **paikalliseksi dokumentaation tarkastajaksi** pienessä valitsemassasi projektissa (voit käyttää tätä repositoriota opetuskansionaan).
 
 Palautuksesi tulisi:
 
-1. **Indeksoi todellinen dokumentti-/koodihakemisto** Chroma-kantaan (vähintään viisi tiedostoa).
-2. **Lisää `find_todos`-työkalu**, joka skannaa projektista `TODO`-/`FIXME`-kommentit ja palauttaa ne tiedoston ja rivinumeron kanssa — pitäen samat hiekkalaatikkotarkistukset kuin `read_file`.
+1. **Indeksoida oikea docs/koodikansio** Chromaan (vähintään viisi tiedostoa).
+2. **Lisää `find_todos`-työkalu**, joka skannaa projektin `TODO`/`FIXME`-kommenttien varalta ja palauttaa ne tiedoston ja rivinumeron kanssa — säilyttäen saman hiekkalaatikon tarkistuksen kuin `read_file`.
+3. **Kysy agentilta kolme kysymystä**, jotka pakottavat sen yhdistämään työkalut: yksi puhdas RAG-kysymys, yksi, joka vaatii tietyn tiedoston lukemista, ja yksi, joka vaatii TODO-listojen löytämistä.
+4. **Mittaa se**: aikatauluta jokainen kolmesta vastauksesta ja kirjaa ne markdown-soluun. Kommentoi, onko viive hyväksyttävissä suunnitellussa työnkulussasi.
 
-3. **Kysy agentilta kolme kysymystä**, jotka pakottavat sen yhdistämään työkaluja: yksi puhdas RAG-kysymys, yksi, joka vaatii tietyn tiedoston lukemista, ja yksi, joka vaatii TODO-kohtien löytämistä.
-4. **Mittaa se**: aikaile jokainen kolmesta vastauksesta ja kirjaa ne markdown-soluun. Kommentoi, onko viive hyväksyttävä suunnittelemaasi työnkulkuun.
-
-Kirjoita sitten lyhyt kappale siitä, **mitä siirtäisit pilveen ja mitä pitäisit paikallisesti** tälle tarkastajalle, ja miksi. Sinua arvioidaan sen perusteella, onko paikalliset komponentit kytketty oikein yhteen ja onko hybridipäättelysi perusteltua — ei mallin laadun mukaan.
+Kirjoita sitten lyhyt kappale siitä, **mitä siirrät pilveen ja mitä pidät paikallisena** tälle tarkastajalle ja miksi. Sinua arvioidaan siitä, ovatko paikalliset komponentit yhdistetty oikein ja onko hybridi-päättelysi perusteltua — ei mallin laadusta.
 
 ## Yhteenveto
 
-Tässä oppitunnissa loit agentin, joka toimii kokonaan omalla koneellasi:
+Tässä oppitunnissa rakensit agentin, joka toimii kokonaan omalla koneellasi:
 
-- **SLMit** vaihtavat laajuuden yksityisyyteen, kustannuksiin ja offline-toimintaan — ja loistavat, kun ne **orchestraavat työkaluja** sen sijaan, että kantaisivat kaiken tiedon itse.
-- **Foundry Local** palvelee malleja laitteella ilman verkkoa **OpenAI-yhteensopivan päätelipun takana**, joten pilviagenttikoodisi siirtyy yhdellä rivin muutoksella.
-- **Qwen-funktiokutsumallit** mahdollistavat luotettavan paikallisen työkalukutsun — ja siten paikalliset *agentit*.
-- **Paikallinen RAG** (Chroma) ja **paikallinen MCP** antavat agentille kyvyn ilman koneelta poistumista.
-- **Hybridimallit** antavat reitittää herkkyyden ja vaikeuden mukaan, käyttäen paikallista sulavasti vararatkaisuna.
+- **SLM:t** vaihtavat laajuuden yksityisyyteen, kustannuksiin ja offline-toimintaan — ja loistavat, kun ne **orchestroi työkaluja** sen sijaan, että kantaisivat kaiken tiedon itse.
+- **Foundry Local** palvelee malleja laitteessa **OpenAI-yhteensopivan rajapinnan** takana, joten pilviagenttikoodisi siirtyy yhdellä rivin muutoksella.
+- **Qwen-funktioiden kutsumismallit** tekevät luotettavan paikallisen työkalukutsun — ja siten paikallisten *agenttien* — mahdolliseksi.
+- **Local RAG** (Chroma) ja **local MCP** antavat agentille kyvykkyyden ilman koneesta poistumista.
+- **Hybridimallit** antavat ohjata herkkyyden ja vaikeuden mukaan, paikallisen toimiessa sulavasti varafall-backinä.
 
-Tämä täydentää käyttöönoton kaaren: Oppitunti 16 laajensi agenteja Microsoft Foundryyn, ja tämä oppitunti pienensi ne yhdelle työasemalle. Seuraavassa oppitunnissa siirrytään käytössä olevien agenttien turvallisuuteen.
+Tämä täydentää käyttöönoton kehän: Oppitunti 16 skaalasi agentteja Microsoft Foundryyn, ja tämä oppitunti skaalaa ne alas yhdelle työasemalle. Seuraava oppitunti käsittelee käyttöönotettujen agenttien suojaamista.
 
-## Lisämateriaalit
+## Lisäresurssit
 
 - <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Microsoft Foundry Local -dokumentaatio</a>
 - <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry -dokumentaatio</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen-funktiokutsudokumentaatio</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen-funktiokutsujen dokumentaatio</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 - <a href="https://docs.trychroma.com/" target="_blank">Chroma-vektoritietokanta</a>
 

@@ -1,16 +1,16 @@
-# 🎯 Planowanie i Wzorce Projektowe z Azure OpenAI (Responses API) (.NET)
+# 🎯 Planowanie i wzorce projektowe z Azure OpenAI (Responses API) (.NET)
 
-## 📋 Cele Nauki
+## 📋 Cele nauki
 
-Ten notebook demonstruje wzorce planowania i projektowania klasy korporacyjnej do budowania inteligentnych agentów przy użyciu Microsoft Agent Framework w .NET z Azure OpenAI (Responses API). Nauczysz się tworzyć agentów, którzy potrafią dekomponować złożone problemy, planować rozwiązania wieloetapowe i wykonywać zaawansowane przepływy pracy z użyciem funkcji korporacyjnych .NET.
+Ten notatnik demonstruje wzorce planowania i projektowe klasy korporacyjnej do budowania inteligentnych agentów za pomocą Microsoft Agent Framework w .NET z Azure OpenAI (Responses API). Nauczysz się tworzyć agentów, którzy potrafią rozkładać złożone problemy na części, planować wieloetapowe rozwiązania i wykonywać zaawansowane przepływy pracy z użyciem funkcji korporacyjnych .NET.
 
 ## ⚙️ Wymagania wstępne i konfiguracja
 
-**Środowisko programistyczne:**
+**Środowisko deweloperskie:**
 - .NET 9.0 SDK lub nowszy
 - Visual Studio 2022 lub VS Code z rozszerzeniem C#
 - Subskrypcja Azure z zasobem Azure OpenAI i wdrożeniem modelu
-- Azure CLI — zaloguj się używając `az login`
+- Azure CLI — zaloguj się za pomocą `az login`
 
 **Wymagane zależności:**
 ```xml
@@ -30,13 +30,13 @@ AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
 
 ## Uruchamianie kodu
 
-Ta lekcja zawiera implementację aplikacji .NET w pojedynczym pliku. Aby ją uruchomić:
+Ta lekcja zawiera implementację aplikacji .NET Single File. Aby ją uruchomić:
 
 ```bash
-# Uczyń plik wykonalnym (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# Uruchom aplikację
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
@@ -51,16 +51,16 @@ dotnet run 07-dotnet-agent-framework.cs
 Pełna implementacja jest dostępna w `07-dotnet-agent-framework.cs`, która demonstruje:
 
 - Ładowanie konfiguracji środowiska za pomocą DotNetEnv
-- Konfigurowanie klienta Azure OpenAI oraz tworzenie agenta AI przy użyciu `GetChatClient().AsAIAgent()`
+- Konfigurację klienta Azure OpenAI oraz tworzenie agenta AI za pomocą `GetChatClient().AsAIAgent()`
 - Definiowanie strukturalnych modeli danych (Plan i TravelPlan) z serializacją JSON
-- Tworzenie agenta AI z ustrukturyzowanym wyjściem wykorzystując schemat JSON
-- Wykonywanie zapytań planistycznych z typowo bezpiecznymi odpowiedziami
+- Tworzenie agenta AI ze strukturalnym wyjściem przy użyciu schematu JSON
+- Wykonywanie zapytań planistycznych z typowanymi odpowiedziami
 
-## Kluczowe pojęcia
+## Kluczowe koncepcje
 
-### Ustrukturyzowane planowanie z modelami typowo bezpiecznymi
+### Strukturalne planowanie z typowanymi modelami
 
-Agent wykorzystuje klasy C#, aby zdefiniować strukturę wyjścia planowania:
+Agent używa klas C# do definiowania struktury wyników planowania:
 
 ```csharp
 public class Plan
@@ -82,17 +82,17 @@ public class TravelPlan
 }
 ```
 
-### Schemat JSON dla ustrukturyzowanych wyjść
+### Schemat JSON dla strukturalnych wyników
 
-Agent jest skonfigurowany do zwracania odpowiedzi zgodnych ze schematem TravelPlan:
+Agent jest skonfigurowany, by zwracać odpowiedzi zgodne ze schematem TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
 {
     Name = AGENT_NAME,
-    Description = AGENT_INSTRUCTIONS,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
             schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
             schemaName: "TravelPlan",
@@ -101,20 +101,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Instrukcje dla agenta planistycznego
+### Instrukcje dla agenta planowania
 
-Agent działa jako koordynator, delegując zadania wyspecjalizowanym podagentom:
+Planista otrzymuje instrukcje trasowania poprzez `ChatOptions.Instructions` i wykorzystuje je do przydzielania podzadań agentom wymienionym poniżej.
 
-- FlightBooking: Do rezerwacji lotów i dostarczania informacji o lotach
-- HotelBooking: Do rezerwacji hoteli i dostarczania informacji o hotelach
-- CarRental: Do rezerwacji samochodów i dostarczania informacji o wynajmie samochodów
-- ActivitiesBooking: Do rezerwacji aktywności i dostarczania informacji o nich
-- DestinationInfo: Do udzielania informacji o miejscach docelowych
+- FlightBooking: Do rezerwacji lotów i udzielania informacji o lotach
+- HotelBooking: Do rezerwacji hoteli i udzielania informacji o hotelach
+- CarRental: Do rezerwacji samochodów i udzielania informacji o wynajmie samochodów
+- ActivitiesBooking: Do rezerwacji aktywności i udzielania informacji o aktywnościach
+- DestinationInfo: Do udzielania informacji o celach podróży
 - DefaultAgent: Do obsługi ogólnych zapytań
 
 ## Oczekiwany wynik
 
-Po uruchomieniu agenta z zapytaniem planistycznym dotyczącym podróży, agent przeanalizuje zapytanie i wygeneruje ustrukturyzowany plan z odpowiednim przydziałem zadań wyspecjalizowanym agentom, sformatowany jako JSON zgodny ze schematem TravelPlan.
+Po uruchomieniu agenta z zapytaniem o planowanie podróży, przeanalizuje on zapytanie i wygeneruje strukturalny plan z odpowiednimi przydziałami zadań do wyspecjalizowanych agentów, sformatowany jako JSON zgodny ze schematem TravelPlan.
 
 ---
 

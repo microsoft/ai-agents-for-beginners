@@ -2,6 +2,24 @@
 
 Wszystkie znaczące zmiany w kursie **AI Agents for Beginners** są dokumentowane w tym pliku.
 
+## [Wydano] — 2026-12-02
+
+### Dodano
+
+- **Przegląd typów agentów Microsoft** w [Lekcji 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): tabele porównawcze agentów deklaratywnych / niestandardowych silników Microsoft 365 Copilot oraz agentów prompt, głosowych prompt i hostowanych Microsoft Foundry; wskazówki dotyczące uruchamiania Microsoft Copilot harness (wersja zapoznawcza); przewodnik po wyborze i trzy pytania kontrolne wiedzy.
+- **Linki między lekcjami** z [Lekcji 01](./01-intro-to-ai-agents/README.md), [Lekcji 14](./14-microsoft-agent-framework/README.md) i [Lekcji 16](./16-deploying-scalable-agents/README.md), plus powiązania z inżynierią kontekstu i pamięcią w Lekcjach 12 i 13.
+
+### Zmieniono
+
+- **Wytyczne serwisowe Lekcji 02** korzystają teraz z Microsoft Foundry Agent Service (dawniej Azure AI Agent Service), usuwają ogólne oświadczenie o wersji publicznej zapoznawczej, rozróżniają stos V2 kursu od przykładów przestarzałego SDK thread/run oraz łączą z aktualną dokumentacją.
+- **Wytyczne dotyczące hostingu Lekcji 16** teraz rozróżniają własne zarządzanie orkiestracją w agencie hostowanym od orkiestracji zarządzanej przez Foundry w agencie prompt. Wersja zapoznawcza Microsoft Copilot harness nie jest zalecana do obciążeń produkcyjnych.
+- **Poprawki dla bieżącego źródła** obejmują Work IQ Dev Tools jako zalecaną ścieżkę pro-code dla obsługiwanych scenariuszy agentów deklaratywnych Microsoft 365 oraz opcję Copilot Studio do tworzenia agenta zasilanego harness z agenta standardowego harness.
+
+### Uwagi i znane ograniczenia
+
+- Deklaratywne przepływy pracy Foundry (wersja zapoznawcza) zostały wycofane dnia **1 grudnia 2026**; przegląd kieruje do orkiestracji opartej na kodzie Microsoft Agent Framework oraz wskazówek migracyjnych.
+- Źródła sprawdzono dnia **2 grudnia 2026**. Przykłady kodu, notatniki, zależności i CI pozostają niezmienione. Tłumaczenia i przetłumaczone obrazy przekazano do Co-op Translator po scaleniu.
+
 ## [Wydanie] — 2026-07-14
 
 To wydanie przenosi kurs z dwóch nowo przestarzałych modeli, migruje pozostałe notatniki Lekcji do stabilnego API Microsoft Agent Framework i waliduje notatniki Pythona względem działającego środowiska Microsoft Foundry.

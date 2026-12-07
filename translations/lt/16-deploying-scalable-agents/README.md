@@ -1,88 +1,90 @@
-# Skalų Agentų Diegimas su Microsoft Foundry
+# Scaliuojamų agentų diegimas su Microsoft Foundry
 
-![Skalų Agentų Diegimas](../../../translated_images/lt/lesson-16-thumbnail.d78cace536bc5d50.webp)
+![Scaliuojamų agentų diegimas](../../../translated_images/lt/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Iki šiol kurse jūs kūrėte agentus, kurie veikia jūsų nešiojamajame kompiuteryje, viduje užrašų knygelėje, valdantys `az login` ir keletu aplinkos kintamųjų. Tai būtent teisingas būdas mokytis. Tačiau tai nėra tinkamas būdas paleisti agentą, nuo kurio priklauso tūkstančiai klientų 3 val. nakties.
+Iki šiol kurse jūs sukūrėte agentus, kurie veikia jūsų nešiojamajame kompiuteryje, užrašų knygelėje, valdomi `az login` ir kelių aplinkos kintamųjų. Tai tikrai tinkamas būdas mokytis. Tačiau tai nėra tinkamas būdas paleisti agentą, nuo kurio 3 val. nakties priklauso tūkstančiai klientų.
 
-Šis pamokas skirtas spragai tarp „veikia mano mašinoje“ ir „veikia patikimai ir už prieinamą kainą gamyboje“ užpildyti. Mes užpildome tą spragą naudodami **Microsoft Foundry** ir **Microsoft Foundry Agent Service**, kurdami realų klientų aptarnavimo agentą, turintį įrankius, paiešką, atmintį, vertinimą ir stebėseną.
+Ši pamoka apie spragą tarp "tai veikia mano kompiuteryje" ir "tai veikia patikimai ir ekonomiškai gamybos aplinkoje." Mes užpildome šią spragą naudodami **Microsoft Foundry** ir **Microsoft Foundry Agent Service**, ir darome tai kurdami tikrą klientų aptarnavimo agentą, turintį įrankius, atkūrimą, atmintį, vertinimą ir stebėjimą.
 
 ## Įvadas
 
 Ši pamoka apims:
 
-- Skirtumą tarp **prototipo agento** ir **įdiegto agento**, ir kodėl perėjimas daugiausia susijęs su tuo, kas yra *aplink* modelį.
-- Agentų **diegimo modelius**: klientų talpinimas, paslaugų talpinimas (hosted Agents) ir darbo eigos orkestravimas.
-- **Agentų gyvenimo ciklą** Microsoft Foundry — kurti, versijuoti, diegti, vertinti, stebėti, pasitraukti.
-- **Mastelio keitimo strategijas**: modelio maršrutizavimas, talpyklavimas, lygiagretumas, bevalstis dizainas.
+- Skirtumą tarp **prototipinio agento** ir **įdiegto agento**, ir kodėl perėjimas daugiausia yra apie viską *aplink* modelį.
+- **Diegimo modelius** agentams: kliento talpinimas, paslaugos talpinimas (Hosted Agents) ir darbo srautų valdymas.
+- **Agento gyvenimo ciklą** Microsoft Foundry — kurti, versijuoti, diegti, vertinti, stebėti, pensijuoti.
+- **Mastelio didinimo strategijas**: modelio maršrutizavimas, talpyklavimas, lygiagretumas ir bevalmiškas dizainas.
 - **Stebimumą** su OpenTelemetry ir Foundry sekimu.
-- **Kaštų optimizavimą** per modelio pasirinkimą, maršrutizavimą ir vertinimo vartus.
-- **Įmonių svarstymus**: valdymas, žmogaus patvirtinimas ir saugus MCP serverių paleidimas gamyboje.
+- **Sąnaudų optimizavimą** per modelio pasirinkimą, maršrutizavimą ir vertinimo vartus.
+- **Įmonių svarstymus**: valdymą, žmogaus patvirtinimą ir MCP serverių saugų paleidimą gamyboje.
 
-## Mokymosi Tikslai
+## Mokymosi tikslai
 
-Baigę šią pamoką, mokėsite:
+Baigę šią pamoką, jūs sužinosite, kaip:
 
-- Pasirinkti tinkamą diegimo modelį pagal agento darbo krūvį.
-- Diegti agentą į Microsoft Foundry Agent Service, kad jis būtų versijuojamas, valdoma ir stebimas.
-- Instrumentuoti agentą sekimui ir sukurti vertinimo grandinę, kuri veikia prieš kiekvieną išleidimą.
-- Taikyti modelio maršrutizavimą ir talpyklavimą, kad išlaikytumėte vėlavimą ir kaštus kontroliuojamus mastelio didėjimo metu.
-- Pridėti žmogaus patvirtinimo vartus rizikingiems veiksmams ir integruoti MCP serverį saugiu būdu gamyboje.
+- Pasirinkti tinkamą diegimo modelį konkrečiam agento darbo krūviui.
+- Įdiegti agentą į Microsoft Foundry Agent Service, kad jis būtų versijuojamas, valdomas ir stebimas.
+- Instrumentuoti agentą sekimui ir sukurti vertinimo nutekėjimą, kuris veikia prieš kiekvieną leidimą.
+- Taikyti modelio maršrutizavimą ir talpyklavimą, kad mastelio atžvilgiu būtų kontroliuojamas delsimas ir sąnaudos.
+- Įdiegti žmogaus patvirtinimo vartus rizikingoms operacijoms ir integruoti MCP serverį gamybai saugiu būdu.
 
-## Prieš Reikalingos Žinios
+## Priešmokymai
 
-Ši pamoka daro prielaidą, kad jau išmokote ankstesnes pamokas ir esate įgudę:
+Ši pamoka prielaida, kad jūs baigėte ankstesnes pamokas ir esate įgudę:
 
-- Kurti agentus su [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (14 pamoka).
-- [Įrankių naudojimas](../04-tool-use/README.md) (4 pamoka) ir [Agentic RAG](../05-agentic-rag/README.md) (5 pamoka).
-- [Agentų atmintis](../13-agent-memory/README.md) (13 pamoka) ir [Agentic protokolai / MCP](../11-agentic-protocols/README.md) (11 pamoka).
-- [Stebimumas ir vertinimas](../10-ai-agents-production/README.md) (10 pamoka) — ši pamoka tiesiogiai juo remiasi.
+- Kurti agentus naudojant [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (14 pamoka).
+- [Įrankių naudojimą](../04-tool-use/README.md) (4 pamoka) ir [Agentic RAG](../05-agentic-rag/README.md) (5 pamoka).
+- [Agento atmintį](../13-agent-memory/README.md) (13 pamoka) ir [Agentic protokolus / MCP](../11-agentic-protocols/README.md) (11 pamoka).
+- [Stebimumą ir vertinimą](../10-ai-agents-production/README.md) (10 pamoka) — ši pamoka tiesiogiai remiasi ja.
 
-Jums taip pat reikės:
+Taip pat jums reikės:
 
-- **Azure prenumeratos** ir **Microsoft Foundry projekto** su bent vienu diegtu pokalbių modeliu.
-- **Azure CLI** autentifikuotos (`az login`).
+- **Azure prenumeratos** ir **Microsoft Foundry projekto** su bent vienu įdiegtu pokalbių modeliu.
+- **Azure CLI** autentifikuotas (`az login`).
 - Python 3.12+ ir paketus saugykloje [`requirements.txt`](../../../requirements.txt).
 
-## Nuo Prototipo iki Gamybos: Kas Iš Tikrųjų Keičiasi
+## Nuo prototipo iki gamybos: kas iš tikrųjų keičiasi
 
-Prototipo agentas ir gamybos agentas dalijasi ta pačia pagrindine kilpa — mąstyti, kviesti įrankius, atsakyti. Kas keičiasi, tai viskas aplink tą kilpą. Modelis sudaro galbūt 20% gamybos agento; likę 80% yra operacinis karkasas.
+Prototipo agentas ir gamybos agentas dalijasi ta pačia pagrindine ciklo struktūra — apmąstymas, įrankių iškvietimas, atsakymas. Kas keičiasi, yra visa, kas supa tą ciklą. Modelis galbūt sudaro apie 20% gamybos agento; likę 80% yra operacinė struktūra.
 
-| Rūpestis | Prototipas | Gamyba |
+| Sritis | Prototipas | Gamyba |
 | --- | --- | --- |
-| **Talpinimas** | Veikia jūsų užrašų knygelėje | Veikia kaip hostinta paslauga, versijuota ir išleidžiama |
-| **Tapatybė** | Jūsų `az login` raktas | Valdoma tapatybė su riboto prieigos teisėmis |
-| **Būsena** | Atmintyje, prarandama perkrovus | Išorinis saugojimas (temų saugykla, atminties paslauga) |
-| **Klaidos** | Matote klaidos seką | Pakartojimai, atsarginiai variantai, dead-letter, įspėjimai |
-| **Kaina** | „Tai keli centai“ | Sekama pagal užklausą, maršrutizuojama, talpyklaujama, biudžetuojama |
-| **Kokybė** | Apžvelgiate rezultatą akimis | Automatiškai vertinama prieš kiekvieną išleidimą |
+| **Talpinimas** | Veikia jūsų užrašų knygoje | Veikia kaip talpinama paslauga, versijuojama ir diegiama |
+| **Tapatybė** | Jūsų `az login` žetonas | Valdomoji tapatybė su apimtiniu RBAC |
+| **Būsena** | Atmintyje, prarandama perkrovus | Išorinė (gijų saugykla, atminties paslauga) |
+| **Klaidų valdymas** | Matote klaidų seką | Pakartotinai bandoma, atsarginiai variantai, negyvosios laiškų eilės, įspėjimai |
+| **Kaina** | „Tai keli centai“ | Sekama pagal užklausą, nukreipiama, talpinama, planuojama biudžete |
+| **Kokybė** | Žiūrite išvestį akimis | Automatiškai vertinama kiekvieno leidimo metu |
 | **Pasitikėjimas** | Patvirtinate kiekvieną veiksmą | Politika + žmogus procese rizikingiems veiksmams |
 
-Prisiminkite šią lentelę. Kiekviena žemiau esanti skyrius atitinka vieną iš eilučių.
+Įsidėmėkite šią lentelę. Kiekviena žemiau pateikta skiltis atitinka vieną iš šių eilučių.
 
-## Agentų Diegimo Modeliai
+## Agentų diegimo modeliai
 
-Yra trys modeliai, kuriuos dažnai naudosite kartu.
+Yra trys dažnai derinami modeliai.
 
-### 1. Klientų Talpinami Agentai
+Prieš pasirinkdami gamybos vykdymo aplinką, palyginkite [Microsoft agentų tipus apžvelgiamoje 2 pamokoje](../02-explore-agentic-frameworks/README.md#microsoft-agentų-tipai-apžvalgoje). Pasirinkite Foundry komandų agentą, kai pakanka modelio, instrukcijų ir įrankių, arba talpinamą agentą, kai jums reikia savo sistemos, būsenos, tarpinio sluoksnio ar kelių agentų orkestravimo. Komandų agentas su Microsoft Copilot įranga (peržiūra) priduria valdomą daugiapakopį failų, įrankių ir įgūdžių darbą, bet Microsoft nerekomenduoja šios peržiūros gamybos apkrovoms. Įranga yra vykdymo pasirinkimas komandų agentui, o ne atskiras agento tipas.
 
-Agentas egzistuoja *jūsų* programos procese. Jūsų kodas tiesiogiai kviečia modelio teikėją; mąstymo kilpa vyksta jūsų tarnyboje. Tai yra būdas, kurį naudojome ankstesnėse pamokose.
+### 1. Kliento talpinami agentai
 
-- **Naudokite, kai** jums reikalinga visiška kilpos kontrolė, pritaikyta tarpinė programinė įranga arba įterpiate agentą į esamą backend’ą.
-- **Kompromisas**: mastelio keitimą, būseną ir patikimumą valdote patys.
+Agentas egzistuoja *jūsų* programos procese. Jūsų kodas tiesiogiai iškviečia modelio tiekėją; apmąstymo ciklas vyksta jūsų paslaugoje. Tai darė kiekviena ankstesnė pamoka.
 
-### 2. Hostinti Agentai (Foundry Agent Service)
+- **Naudokite, kai** jums reikia visiškos ciklo kontrolės, pasirinktino tarpinio sluoksnio arba įterpiate agentą į esamą galinį sluoksnį.
+- **Compromisas**: pats rūpinatės masteliu, būsena ir atsparumu.
 
-Agentas yra *užregistruotas kaip resursas* Microsoft Foundry. Foundry laiko mąstymo kilpą, saugo temas, užtikrina turinio saugumą ir RBAC, bei rodo agentą Foundry portale. Jūsų programa tampa plonu klientu, kuris kuria temas ir skaito atsakymus.
+### 2. Talpinami agentai (Foundry Agent Service)
 
-- **Naudokite, kai** norite patvarumo, įmontuoto stebimumo, valdymo ir mažesnio operacinio paviršiaus.
-- **Kompromisas**: mažesnė žemo lygio kontrolė mainais į valdomą vykdymo aplinką.
+Supakuokite savo agento kodą ir sistemą konteineryje. Jūsų kodas valdo apmąstymo ciklą ir orkestravimą; Foundry valdo konteinerį ir suteikia galinio taško, tapatybės, mastelio ir stebėjimo funkcijas. Tai skiriasi nuo komandų agento, kur Foundry taip pat valdo orkestravimą.
 
-### 3. Agentų Darbo Eigos
+- **Naudokite, kai** jums reikia savo sistemos, būsenos, tarpinio sluoksnio arba kelių agentų orkestravimo su Foundry valdomu talpinimu.
+- **Compromisas**: vis tiek prižiūrite agento logiką ir priklausomybes, nors Foundry valdo talpinimą.
 
-Keletas agentų (ir įrankių) sujungti į grafą su aiškiu valdymo srautu — sekantys veiksmai, šakos, žmogaus patvirtinimo mazgai, patvarūs kontroliniai taškai, kurie gali sustabdyti ir atnaujinti procesą. Tai Microsoft Agent Framework **Workflows** funkcionalumas, taikomas diegimo masteliu.
+### 3. Agentų darbo eigų modeliai
 
-- **Naudokite, kai** viena užduotis apima kelis specializuotus agentus arba reikalauja patvirtinimo viduryje.
-- **Kompromisas**: daugiau judančių dalių; reikia orkestravimo lygio stebimumo.
+Keli agentai (ir įrankiai) sudaromi į grafą su aiškiu valdymo srautu — sekos žingsniai, šakos, žmogaus patvirtinimo taškai ir tvarūs kontroliniai taškai, kurie gali stabdyti ir atnaujinti procesą. Tai Microsoft Agent Framework **darbo eigos** galimybė, taikoma diegimo mastu.
+
+- **Naudokite, kai** viena užduotis apima kelis specializuotus agentus arba reikalauja patvirtinimo žingsnio viduryje.
+- **Compromisas**: daugiau judančių dalių; reikalingas orkestravimo lygio stebėjimas.
 
 ```mermaid
 flowchart TB
@@ -91,7 +93,7 @@ flowchart TB
     end
     subgraph P2[Hosted Agent]
         A2[Thin Client] --> F2[Foundry Agent Service]
-        F2 --> M2[Model + Tools + Thread Store]
+        F2 --> M2[Your Container: Agent Loop + Model and Tool Calls]
     end
     subgraph P3[Agent Workflow]
         A3[Orchestrator] --> S1[Triage Agent]
@@ -101,9 +103,9 @@ flowchart TB
     end
 ```
 
-## Agentų Gyvenimo Ciklas Microsoft Foundry
+## Agentų gyvavimo ciklas Microsoft Foundry aplinkoje
 
-Agentų diegimas nėra vienkartinė `push`. Tai kilpa, labai panaši į programinės įrangos išleidimo ciklą, nes būtent tokia ir yra.
+Agentą diegti yra ne vienkartinis `push`. Tai ciklas, labai panašus į programinės įrangos leidimo ciklą, nes būtent toks jis ir yra.
 
 ```mermaid
 flowchart LR
@@ -117,19 +119,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Pagrindinė idėja, perimta iš [10 pamokos](../10-ai-agents-production/README.md): **offline vertinimas yra vartai, ne pabaigos mintis.** Nauja agento versija nepasileidžia, jei neperžengia jūsų vertinimo ribų. Tada internetinė stebėsena grąžina realių klaidų duomenis į offline testų rinkinį. Tai visa kilpa.
+Pagrindinė idėja, perimta iš [10 pamokos](../10-ai-agents-production/README.md): **offline vertinimas yra vartai, o ne įsibraukimas vėliau.** Nauja agento versija nepasiunčiama, kol neįveikia jūsų vertinimo ribų. Tada online stebėjimas įtraukia realaus pasaulio klaidas į offline testų rinkinį. Tai yra visas ciklas.
 
-## Mastelio Keitimo Strategijos
+## Mastelio keitimo strategijos
 
-Agentų mastelio keitimas skiriasi nuo bevalstės web API mastelio didinimo, nes kiekviena užklausa gali sukelti kelis brangius modelio ir įrankių kvietimus. Keturi būdai neša didžiąją apkrovą.
+Agentų mastelio keitimas skiriasi nuo stateless žiniatinklio API mastelio keitimo, nes kiekviena užklausa gali sukelti kelis brangius modelio ir įrankio kvietimus. Keturi metodai neša didžiąją apkrovą.
 
-**Bevalstis užklausų apdorojimas.** Nešiokite jokios vartotojo būsenos savo proceso atmintyje. Išsaugokite pokalbių temas Foundry temų saugykloje arba atminties paslaugoje, kad bet kuri instancija galėtų apdoroti bet kurią užklausą. Tai leidžia horizontalų mastelio keitimą — pridėkite instancijų, be lipnių sesijų.
+**Stateless užklausų tvarkymas.** Nesaugokite kiekvieno naudotojo būsenos procese. Išsaugokite pokalbių gijas Foundry gijų saugykloje arba atminties paslaugoje, kad bet kuris egzempliorius galėtų apdoroti bet kurią užklausą. Tai leidžia horizontaliai keisti mastą — pridėti egzempliorius, nereikia pririštų sesijų.
 
-**Modelio maršrutizavimas.** Ne kiekviena užklausa reikalauja jūsų pajėgiausio (ir brangiausio) modelio. Paprastas užklausas — ketinimo klasifikavimą, trumpus faktinius atsakymus — maršrutizuokite į mažą, greitą modelį, o didelį modelį palikite tik tikram mąstymui. Foundry **Model Router** gali tai padaryti už jus, arba galite įgyvendinti lengvą klasifikatorių patys. Laboratorijoje sukursite DIY versiją.
+**Modelio maršruto parinkimas.** Ne kiekviena užklausa reikalauja jūsų galingiausio (ir brangiausio) modelio. Nukreipkite paprastas užklausas — ketinimų klasifikavimą, trumpus faktinius atsakymus — į mažą, greitą modelį, o didelį modelį palikite tik sudėtingam apmąstymui. Foundry **Model Router** tai gali padaryti už jus, arba galite įgyvendinti lengvą klasifikatorių patys. Laboratorijoje sukursite DIY versiją.
 
-**Atsakymų talpyklavimas.** Daug užklausų apie palaikymą yra beveik identiškos („kaip atstatyti slaptažodį?“). Talpyklaukite atsakymus į dažnus klausimus ir tieikite juos be modelio kvietimo. Net vidutinis talpyklos pataikymas žymiai sumažina kainas ir delsą.
+**Atsakymų talpinimas į talpyklą.** Daugelis palaikymo užklausų labai panašios („kaip atstatyti slaptažodį?“). Talpinkite dažnų klausimų atsakymus ir tieikite juos be modelio kvietimo. Net vidutinis talpyklos pataikymas ženkliai sumažina kaštus ir vėlavimą.
 
-**Lygiagretumas ir atgalinis slėgis.** Modelio teikėjai turi kvotų ribas. Apribokite lygiagrečių užklausų skaičių, naudokite pakartotinius bandymus su eksponentiniu laukimu ir elkitės atsargiai klaidos atveju (eiliuotas „mes dirbame“ atsakymas yra geriau nei 500 klaida).
+**Konkuruojančių užklausų ir spaudimo valdymas.** Modelių tiekėjai turi kvotų ribas. Ribokite konkurenciją, naudokite pakartotinius bandymus su eksponentiniu atidėjimu ir kontroliuotai kritkite (eilėje esantis „mes jau sprendžiame“ atsakymas geriau nei 500 klaidos kodas).
 
 ```mermaid
 flowchart LR
@@ -143,13 +145,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## Stebimumas Gamyboje
+## Stebėsena gamyboje
 
-Negalite valdyti to, ko nematote. Kaip aprašyta 10 pamokoje, Microsoft Agent Framework natūraliai išskiria **OpenTelemetry** sekas — kiekvienas modelio kvietimas, įrankio paleidimas ir orkestracijos žingsnis tampa spanu. Gamyboje eksportuojate tuos spanus į Microsoft Foundry (ar bet kurį OTel suderinamą backendą), kad galėtumėte:
+Negalite valdyti to, ko nematote. Kaip aptarta 10 pamokoje, Microsoft Agent Framework natūraliai leidžia **OpenTelemetry** stebėjimo įrašus — kiekvienas modelio kvietimas, įrankio iškvietimas ir orkestravimo etapas tampa spinduliu. Gamyboje eksportuojate tuos spindulius į Microsoft Foundry (ar bet kurią OTel suderinamą aplinką), kad galėtumėte:
 
-- Sekti vieną kliento skundą nuo pradžios iki pabaigos per kiekvieną modelio ir įrankio kvietimą.
-- Stebėti p50/p95 delsos ir kainos pokyčius per užklausą laikui bėgant.
-- Įspėti apie klaidų dažnio šuolius ir kainų anomalijas prieš tai, kai jūsų naudotojai (ar finansų komanda) pastebi.
+- Sekti vienos kliento skundą nuo pradžios iki pabaigos per kiekvieną modelio ir įrankio kvietimą.
+- Stebėti p50/p95 vėlavimus ir kaštus už užklausą per tam tikrą laiką.
+- Įspėti apie klaidų procentų šuolius ir kaštų anomalijas prieš tai, kai jas pastebi jūsų vartotojai (ar finansų skyrius).
 
 ```python
 from agent_framework.observability import get_tracer
@@ -162,25 +164,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Tokie atributai kaip `customer.tier` ir `routed.model` verčia daugybę sekų į atsakomuosius klausimus („ar įmonių klientai per dažnai nukreipiami į mažą modelį?“).
+Tokie atributai kaip `customer.tier` ir `routed.model` paverčia daugybę stebėjimų į atsakomuosius klausimus („ar įmonių klientai per dažnai nukreipiami į mažą modelį?“).
 
-## Kaštų Optimizavimas
+## Kaštų optimizavimas
 
-Gamybos agentų kaštus daugiausia lemia žetonai. Trys svirtelės, pagal poveikį:
+Gamybos agentų kaštus daugiausia lemia ženklai. Trys svirtelės, pagal poveikį:
 
-1. **Teisingai pasirinkite modelio dydį.** Mažas modelis, praeinantis jūsų vertinimo vartus, beveik visada yra pigesnis už didelį, kuris taip pat juos praeina. Naudokite vertinimą, kad *įrodyti*, jog mažas modelis yra pakankamai geras, o ne automatiškai rinkitės didžiausią modelį atsargumo sumetimais.
-2. **Maršrutizuokite pagal sudėtingumą.** Kaip ir aukščiau — mokėkite didelio modelio kainą tik už užklausas, kurioms reikia didelio modelio mąstymo.
-3. **Agresyviai talpyklaukite.** Pigiausias modelio kvietimas yra tas, kurio niekada neatlikote.
+1. **Tinkamas modelio dydis.** Mažas modelis, praėjęs jūsų vertinimo vartus, beveik visada yra pigesnis nei didelis, kuris taip pat juos praeina. Naudokite vertinimą įrodyti, kad mažas modelis yra pakankamai geras, o ne iš karto pasirinkite didžiausią modelį atsargumo vedami.
+2. **Maršruto parinkimas pagal sudėtingumą.** Kaip aukščiau — mokėkite už didelio modelio kainą tik už užklausas, kurioms reikia tokio modelio apmąstymo.
+3. **Agresyvus talpinimas talpykloje.** Pigučiausias modelio kvietimas yra tas, kurio niekada nepadarote.
 
-Vertinimo vartai ir kaštų kontrolė yra ta pati disciplina, žiūrima iš dviejų perspektyvų: vertinimas nurodo *kokybės grindis*, o maršrutizavimas su talpyklavimu palaiko kaštus kuo arčiau tų grindų.
+Vertinimo vartai ir kaštų kontrolė yra ta pati disciplina, žiūrima iš dviejų pusių: vertinimas parodo *kokybės pagrindą*, o maršruto parinkimas ir talpina talpykloje palaiko jus arčiausiai to pagrindo *kaštų*.
 
-## Įmonių Diegimo Svarstymai
+## Įmonių diegimo svarstymai
 
-**Valdymas.** Hosted Agents paveldi Foundry RBAC, turinio saugumą ir audito žurnalus. Suteikite kiekvienam agentui valdomą tapatybę su mažiausiomis reikalingomis teisėmis — tik skaitymo prieigą prie žinių bazės, ribotą prieigą prie užduočių API, ir nieko daugiau.
+**Valdymas.** Talpinami agentai paveldi Foundry RBAC, turinio saugą ir audito įrašus. Paskirkite kiekvienam agentui valdomą tapatybę su mažiausiomis reikalingomis teisėmis — tik skaitymo prieiga prie žinių bazės, apimtine prieiga prie bilietų API, nieko daugiau.
 
-**Žmogus procese.** Kai kurie veiksmai yra per svarbūs, kad būtų automatiškai atliekami — grąžinimo išdavimas, paskyros ištrynimas, eskalavimas teisiniams komandoms. Microsoft Agent Framework palaiko **patvirtinimą reikalaujančius** įrankius: agentas siūlo veiksmą, vykdymas sustabdomas, žmogus patvirtina arba atmeta, ir darbo eiga tęsiasi. Tai matėte pradiniame variante [6 pamokoje](../06-building-trustworthy-agents/README.md); čia tai diegiate.
+**Žmogus procese.** Kai kurie veiksmai yra per svarbūs, kad juos automatizuotumėte tiesiogiai — grąžinimo išdavimas, paskyros ištrynimas, eskalavimas teisiniam skyriui. Microsoft Agent Framework palaiko **reikia patvirtinimo** įrankius: agentas siūlo veiksmą, vykdymas pristabdomas, žmogus patvirtina arba atmeta, tada darbo eiga tęsiasi. Šį primityvą matėte [6 pamokoje](../06-building-trustworthy-agents/README.md); čia jį diegiate.
 
-**MCP gamyboje.** [MCP](../11-agentic-protocols/README.md) leidžia agentui naudoti išorinius įrankius per standartinę sąsają. Gamyboje elkitės su kiekvienu MCP serveriu kaip su nepasitikėjimo siena: įmalkite serverio versiją, paleiskite su ribotos prieigos tapatybe, tikrinkite jo išvestis ir niekada neatskleiskite jam slaptažodžių. MCP serveris yra priklausomybė, o priklausomybės gauna pataisas, auditą ir ribojimus.
+**MCP gamyboje.** [MCP](../11-agentic-protocols/README.md) leidžia agentui naudoti išorinius įrankius per standartinę sąsają. Gamyboje laikykite kiekvieną MCP serverį kaip nepatikimą zoną: užfiksuokite serverio versiją, paleiskite su apimtine tapatybe, tikrinkite jo išvestis ir niekada neatskleiskite jam paslapčių. MCP serveris yra priklausomybė, o priklausomybės yra taisomos, audituojamos ir ribojamos.
 
 ```mermaid
 flowchart TB
@@ -205,24 +207,24 @@ flowchart TB
     end
 ```
 
-Tie trys schemos — vystymas, diegimas, vykdymas — yra tas pats agentas trijuose gyvenimo etapuose. Sekanti laboratorija padės jums jį sukurti.
+Tie trys diagramos — kūrimas, diegimas, vykdymas — yra tas pats agentas trijuose savo gyvavimo etapuose. Tolimesnė laboratorija jus ves pro jo kūrimą.
 
-## Praktinė Laboratorija: Gamybos Lygio Klientų Aptarnavimo Agentas
+## Praktinė laboratorija: gamybai paruoštas klientų aptarnavimo agentas
 
-Atidarykite [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) ir dirbkite per ją nuo pradžios iki galo. Surinksite **Contoso klientų aptarnavimo agentą** su visais gamybos reikalavimais:
+Atverkite [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) ir pereikite iki galo. Surinksite **Contoso klientų aptarnavimo agentą** su visomis gamybos sąlygomis:
 
-1. **Įrankių kvietimas** — užsakymų būsena ir atvirų palaikymo užklausų paieška.
-2. **RAG** — atsakymai į politikos klausimus iš žinių bazės (Azure AI Search, su atminties atsarginio varianto įjungimu, kad užrašų knygutė veiktų net be Search resurso).
-3. **Atmintis** — prisiminti klientą pokalbio metu.
-4. **Modelio maršrutizavimas** — sudėtingumo klasifikatorius maršrutizuoja kiekvieną užklausą į mažą arba didelį modelį.
-5. **Atsakymų talpyklavimas** — pasikartojantys klausimai aptarnaujami iš talpyklos.
-6. **Žmogaus patvirtinimas** — grąžinimai virš ribos laukia žmogaus patvirtinimo.
-7. **Vertinimo grandinė** — mažas offline testų rinkinys vertina agentą ir veikia kaip išleidimo vartai.
-8. **Stebimumas** — OpenTelemetry sekimas aplink kiekvieną užklausą.
+1. **Įrankių kvietimas** — sužinokite užsakymo būseną ir atverkite palaikymo bilietus.
+2. **RAG** — atsakykite į politikos klausimus iš žinių bazės (Azure AI Search, su atminties atsargine, kad užrašų knyga veiktų be Search išteklių).
+3. **Atmintis** — prisiminkite klientą pokalbio metu.
+4. **Modelio maršrutavimas** — sudėtingumo klasifikatorius nukreipia užklausą mažam arba dideliam modeliui.
+5. **Atsakymų talpinimas** — pasikartojantys klausimai aptarnaujami iš talpyklos.
+6. **Žmogaus patvirtinimas** — grąžinimai virš ribos stabdo laukiamą žmogaus patvirtinimą.
+7. **Vertinimo procesas** — mažas offline testų rinkinys vertina agentą ir veikia kaip leidimo vartai.
+8. **Stebėjimas** — OpenTelemetry sekimas kiekvienos užklausos metu.
 
-### Žingsnis po žingsnio
+### Vykdymo eiga
 
-Užrašų knygutė struktūruota taip, kad kiekvienas gamybos aspektas būtų atskira, paleidžiama dalis. Širdis yra maršrutizavimo ir talpyklavimo užklausų apdorotojas:
+Užrašų knyga suorganizuota taip, kad kiekviena gamybos sąlyga būtų savarankiškas, įvykdomas skyrius. Jos centre yra maršrutavimo ir talpinimo derinys užklausų tvarkytojui:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -245,7 +247,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Vertinimo vartai, saugantys išleidimą, atrodo štai taip:
+Leidimo vietas saugantis vertinimo vartas atrodo taip:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -259,18 +261,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Perskaitykite kiekvieną eilutę — užrašų knygutė palaiko pradinius elementus sąmoningai smulkius, kad niekas nebūtų paslėpta už framework iškvietimo.
+Skaitykite kiekvieną eilutę — užrašų knyga sąmoningai laikosi mažų primityvų, kad niekas nebūtų paslėpta už sistemos kvietimo.
 
-## Įdiegtų Agentų Validavimas Dūmų Testais
+## Diegto agento patikrinimas su dūmų testais
 
-Aukščiau minėti vertinimo vartai veikia *offline* su jūsų agento objektu. Kai agentas įdiegtas kaip Hosted Agent, reikia dar vieno, dar paprastesnio patikrinimo: **ar įdiegtas galinis taškas iš tikrųjų atsako?**
+Aukščiau pateiktas vertinimo vartas veikia *offline* su jūsų agento objektu. Kai agentas įdiegtas kaip talpinamas agentas, reikia dar vienos, dar pigesnės patikros: **ar įdiegtas galinis taškas iš tikrųjų atsako?**
 
-„Sėkmingas" diegimas tik įrodo, kad valdymo plokštė priėmė aprašymą — tai neįrodo, kad agentas reaguoja. Trūkstama priklausomybė, klaidingas modelio maršrutizavimas ar pasibaigusi jungtis gali palikti žalią diegimą, kuris nieko negrąžina. **Dūmų testas** tai sugauna per sekundes, kiekvieno diegimo metu, be pilno vertinimo kaštų.
+„Sėkmingas“ diegimas tik įrodo, kad valdymo sritis priėmė apibrėžimą — tai neįrodo, kad agentas atsako. Trūkstama priklausomybė, klaidingas modelio maršrutavimas ar pasibaigęs ryšys gali palikti žalią diegimą, kuris nieko negrąžina. **Dūmų testas** pagaus tai per kelias sekundes, kiekvieną kartą diegiant, be pilno vertinimo kaštų.
 
-Ši saugykla pateikia paruoštą naudoti dūmų testų grandinę, pagrįstą [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
+Ši saugykla pateikia paruoštą naudoti dūmų testų procesą, paremtą [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub veiksnu:
 
-- **Katalogas** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) turi užklausas ir patvirtinimus Contoso aptarnavimo agentui (su politika suderinti atsakymai, užsakymų tikrinimas, temos palaikymas ir kelių pokalbių tęstinumas). Kitų pamokų agentų katalogai yra šalia — žr. [`tests/README.md`](../tests/README.md).
-- **Darbo eiga** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) prisijungia su Azure OIDC ir POST siunčia kiekvieną užklausą agentui į Responses galinį tašką, nutraukdama darbą jei bet kuris patvirtinimas nepavyksta.
+- **Katalogas** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) turi Contoso palaikymo agento užklausas ir teiginius (pagrįsti politikos atsakymai, užsakymo paieška, temų laikymasis, daugiainiai pokalbių tęstinumas). Kitų pamokų agentų katalogai yra kartu — žiūrėkite [`tests/README.md`](../tests/README.md).
+- **Darbo eiga** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) prisijungia su Azure OIDC ir POST žinutėmis siunčia kiekvieną užklausą agentui į Responses galinį tašką, nutraukdama užduotį bet kuriam teiginio nesėkmei.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -281,34 +283,34 @@ Aukščiau minėti vertinimo vartai veikia *offline* su jūsų agento objektu. K
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Vykdykite tai iš **Actions** skirtuko, kai jūsų agentas bus įdiegtas, pateikdami savo Foundry projekto galutinį tašką ir agento pavadinimą. Federuota tapatybė turi turėti **Azure AI User** vaidmenį Foundry projekto aplinkoje. Įsivaizduokite sluoksnius kaip piramidę: dūmų testai (pasiekiamas ir atsakantis?) vykdomi kiekvieno diegimo metu, neprisijungus vertinimas (ar pakankamai geras paleidimui?) vykdomas prieš pakėlimą, o prisijungus vertinimas (kaip sekasi gamtinėje aplinkoje?) vyksta nuolat.
+Paleiskite iš **Actions** skilties, kai agentas bus įdiegtas, nurodydami savo Foundry projekto galinį tašką ir agento vardą. Federuotai tapatybei reikalinga **Azure AI User** rolė Foundry projekto ribose. Sluoksnius įsivaizduokite kaip piramidę: dūmų testai (pasiekiamas ir atsako?) vykdomi kiekvieno diegimo metu, offline vertinimas (pakankamai geras pristatymui?) vykdomas prieš perkėlimą, o online vertinimas (kaip veikia realiame pasaulyje?) vyksta nuolat.
 
-## Žinių patikrinimas
+## Žinių patikra
 
-Išbandykite savo supratimą prieš pereidami prie užduoties.
+Išbandykite savo supratimą prieš pereinant prie užduoties.
 
-**1. Apie kiek procentų gamybiniame agente sudaro "modelis", o kas yra likusi dalis?**
+**1. Apie kiek procentų gamybiniame agentui sudaro „modelis“, o kas yra likusi dalis?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Modelis sudaro mažumą sistemos — dažnai minima apie 20%. Likusi dalis yra operacinis karkasas: talpinimas ir versijų valdymas, tapatybė ir RBAC, išorinė būsena, klaidų valdymas, sąnaudų sekimas, vertinimas ir žmogaus įtraukimo valdymas. Pereiti į gamybą daugiausia reiškia sukurti viską *aplink* samprotavimo ciklą.
+Modelis yra mažuma sistemos — dažnai nurodoma apie 20%. Likusi dalis yra operatyvinis karkasas: priegloba ir versijų valdymas, tapatumas ir RBAC, išorinė būsena, klaidų valdymas, sąnaudų stebėjimas, vertinimas ir žmogaus įsikišimo valdymas. Pereiti į gamybą daugiausia reiškia kurti viską *aplink* mąstymo ciklą.
 </details>
 
-**2. Kada rinktumėtės Hosted Agent vietoje kliento talpinamo agento?**
+**2. Kada rinktumėtės talpinamą agentą vietoj kliento talpinamo agento?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Kai norite valdomos vykdymo aplinkos su įmontuotu patikimumu (gijos, kurios išlieka ir gali tęsti darbą), stebimumu, turinio saugumu ir RBAC, ir esate pasirengę atsisakyti šiek tiek žemesnio lygio kontrolės samprotavimo cikle mainais už mažesnį operacinį sudėtingumą. Kliento talpinimas geriausias, kai jums reikia visiškos kontrolės arba kai agentas integruojamas į esamą galinę sistemą.
+Pasirinkite talpinamą agentą, kai norite išlaikyti savo pagrindinę sistemą ir mąstymo ciklą, o Foundry valdo konteinerių talpinimą, galinį tašką, mastelio keitimą, tapatybę ir stebėjimą. Jūs vis tiek valdote savo kodą ir priklausomybes. Pasirinkite kliento talpinamą, kai tas kodas turi likti jūsų programos procese; pasirinkite užklausų agentą, kai norite, kad Foundry valdytų ir orkestraciją.
 </details>
 
-**3. Kodėl mastelio keičiamas agentas turi būti bevalstis savo proceso atmintyje?**
+**3. Kodėl skalės agentas turi būti bevalstis savo proceso atmintyje?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Kad bet kuri instancija gali apdoroti bet kurį užklausą, kas leidžia horizontaliai skalę be klijuojančių sesijų. Vartotojo pokalbio būsena yra išorinė gijų saugykloje arba atminties paslaugoje. Jei būsena būtų proceso atmintyje, ją prarastumėte perkrovus procesą ir negalėtumėte laisvai paskirstyti apkrovos.
+Kad bet kuri instancija galėtų tvarkyti bet kurią užklausą, kas leidžia horizontaliai keisti mastelį be prisirišimų sesijų. Kiekvieno naudotojo pokalbio būsena yra išorinė per temų saugyklą arba atminties tarnybą. Jei būsena būtų proceso atmintyje, ją prarastumėte paleidžiant iš naujo ir negalėtumėte laisvai paskirstyti apkrovos.
 </details>
 
 **4. Kokią problemą sprendžia modelio maršrutizavimas ir kaip jis susijęs su vertinimu?**
@@ -316,85 +318,85 @@ Kad bet kuri instancija gali apdoroti bet kurį užklausą, kas leidžia horizon
 <details>
 <summary>Atsakymas</summary>
 
-Maršrutizavimas nukreipia paprastas užklausas į mažą, pigų, greitą modelį, o didelį modelį rezervuoja tik tikram samprotavimui, valdomas tiek vėlavimas, tiek sąnaudos. Tai susiję su vertinimu, nes vertinimas yra tas, kuris *įrodo*, kad mažas modelis yra pakankamai geras konkrečiai užklausų klasei — maršrutizavimas be vertinimo yra spėjimas.
+Maršrutizavimas siunčia paprastas užklausas mažam, pigiam ir greitam modeliui, o didelį modelį palieka tik tikram mąstymui, taip valdant vėlavimą ir sąnaudas. Tai susiję su vertinimu, nes vertinimas įrodo, kad mažas modelis yra pakankamai geras tam užklausų klasifikavimui — maršrutizavimas be vertinimo yra spėjimas.
 </details>
 
-**5. Kas yra "vertinimo vartai" ir kur jie vyksta gyvavimo cikle?**
+**5. Kas yra „vertinimo vartai“ ir kur jie yra gyvavimo cikle?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Vertinimo vartai vykdo neprisijungus testų rinkinį prieš naują agento versiją ir blokuoja diegimą, jei nepraeina nustatytas slenkstis. Jie yra tarp "versijos" ir "diegimo" gyvavimo cikle, todėl kokybė tampa išleidimo sąlyga, o ne kažkuo, ką tikriname po leidimo.
+Vertinimo vartai vykdo offline testų rinkinį naujai agento versijai ir blokuoja diegimą, jei praėjimo procentas nepasiekia slenksčio. Jie yra tarp „versijos“ ir „diegimo“ gyvavimo cikle, tai daro kokybę išleidimo priešprieša, o ne dalyku kuris tikrinamas po pristatymo.
 </details>
 
-**6. Kodėl MCP serveris gamyboje turėtų būti laikomas nepatikima riba?**
+**6. Kodėl gamybiniame režime MCP serveris turėtų būti laikomas nepasitikinčia siena?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Nes tai yra išorinė priklausomybė, į kurią jūsų agentas kreipiasi. Jūs turite fiksuoti jo versiją, vykdyti su ribota tapatybe, tikrinti jo išvestis, riboti užklausų dažnį ir niekada neatvirauti jam slaptos informacijos — tais pačiais principais, kaip ir su bet kuria trečiosios šalies priklausomybe. Jo išvestys patenka į agento samprotavimą, todėl netikrintas pasitikėjimas yra saugumo rizika.
+Nes tai yra išorinė priklausomybė, į kurią jūsų agentas kreipiasi. Jūs turėtumėte fiksuoti jo versiją, paleisti su apribota tapatybe, tikrinti jo rezultatus, riboti užklausų dažnį ir niekada neduoti jam slaptų duomenų — tokia pati disciplina, kaip ir su bet kuria trečiųjų šalių priklausomybe. Jo rezultatai patenka į jūsų agento mąstymą, todėl nepatikrintas pasitikėjimas kelia saugumo riziką.
 </details>
 
-**7. Koks vienas pakeitimas paprastai labiausiai įtakoja gamybinio agente kainą ir kodėl?**
+**7. Koks vienas pakeitimas dažniausiai labiausiai veikia gamybinio agento sąnaudas ir kodėl?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Tinkamas modelio dydis — naudoti mažiausią modelį, kuris vis dar praėjęs jūsų vertinimo vartus. Sąnaudos daugiausia lemia žetonai, ir mažesnis modelis, atitinkantis kokybės reikalavimus, beveik visuomet yra pigesnis už didesnį. Talpinimas ir maršrutizavimas tada dar labiau sumažina kainą, bet tinkamo bazinio modelio pasirinkimas yra didžiausias pirmo lygio efektas.
+Teisingas modelio dydžio parinkimas — naudoti mažiausią modelį, kuris vis dar sėkmingai pereina vertinimo vartus. Sąnaudas lemia žetonai, o mažesnis modelis, atitinkantis kokybės ribą, beveik visada yra pigesnis nei didesnis. Talpinimas ir maršrutizavimas dar labiau sumažina sąnaudas, bet pagrindinio modelio pasirinkimas turi didžiausią pirminį poveikį.
 </details>
 
-**8. Kokią funkciją stebumei turi apimties atributai kaip `customer.tier` ir `routed.model`?**
+**8. Kokį vaidmenį stebimumui atlieka span atributai, tokie kaip `customer.tier` ir `routed.model`?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Jie paverčia neapdorotus sekimus į atsakomas verslo užklausas. Be atributų turite daugybę sekimų; su jais galite paklausti "ar mūsų verslo klientai per dažnai maršrutizuojami į mažą modelį?" arba "kuris modelis apdoroja mūsų lėčiausias užklausas?" Atributai leidžia pjauti telemetriją pagal dimensijas, kurios svarbios jūsų veiklai.
+Jie paverčia žalius trasavimus į atsakomas verslo užklausas. Be atributų turite spindulių sieną; su atributais galite klausti „ar įmonių klientai per dažnai maršrutizuojami į mažą modelį?“ arba „kuri modelis tvarko mūsų lėčiausias užklausas?“ Atributai leidžia skaidyti telemetriją pagal jūsų veiklos svarbias dimensijas.
 </details>
 
 ## Užduotis
 
-Paimkite laboratorijos klientų aptarnavimo agentą ir sustiprinkite jį konkrečiam scenarijui: **prenumeratos sąskaitų aptarnavimo agentas SaaS įmonei.**
+Paimkite klientų palaikymo agentą iš laboratorijos ir patobulinkite jį konkrečiam scenarijui: **sąskaitų prenumeratos palaikymo agentui SaaS kompanijai.**
 
 Jūsų pateikimas turėtų:
 
-1. **Pakeisti įrankius** į su sąskaitomis susijusius: `get_subscription_status`, `get_invoice` ir `issue_credit` (kreditams virš 50 USD reikia žmogiško patvirtinimo).
-2. **Pridėti tris RAG dokumentus**, apimančius įmonės pinigų grąžinimo politiką, sąskaitų ciklą ir atsisakymo politiką.
-3. **Išplėsti vertinimo rinkinį** iki bent aštuonių atvejų, įskaitant bent du, kurie *turėtų* suaktyvinti žmogiško patvirtinimo kelią, ir patvirtinti, kad jūsų vertinimo vartai teisingai praleidžia arba blokuoja.
-4. **Pridėti vieną sąnaudų ataskaitą**: po dešimties įvairių užklausų paleidimo agentui, parodyti, kiek jų nukeliavo į mažą modelį, kiek į didelį ir kiek aptarnauta iš talpyklos.
+1. **Pakeiskite įrankius** į su atsiskaitymu susijusius: `get_subscription_status`, `get_invoice` ir `issue_credit` (kreditams virš $50 reikalingas žmogaus patvirtinimas).
+2. **Pridėkite tris RAG dokumentus**, kuriuose būtų aprašyta įmonės pinigų gražinimo politika, atsiskaitymo ciklas ir atšaukimo politika.
+3. **Išplėskite vertinimo rinkinį** iki mažiausiai aštuonių atvejų, įskaitant bent du, kurie *turėtų* sukelti žmogaus patvirtinimo kelią, ir patikrinkite, ar jūsų vertinimo vartai teisingai leidžia arba neleidžia.
+4. **Pridėkite vieną sąnaudų ataskaitą**: po dešimties įvairių užklausų paleidimo per agentą, parodykite, kiek jų buvo nukreipta į mažą modelį, kiek į didelį modelį, ir kiek buvo aptarnauta iš talpyklos.
 
-Parašykite trumpą pastraipą (markdown lange) paaiškinančią, kokią modelio maršrutizavimo taisyklę pasirinkote ir kaip ją patvirtintumėte realiu srautu. Nėra vienintelio teisingo atsakymo — vertinama, ar gamybos aspektai sujungti nuosekliai.
+Parašykite trumpą pastraipą (markdown ląstelėje), paaiškinančią, kokią modelio nukreipimo taisyklę pasirinkote ir kaip ją patikrintumėte su realiu srautu. Nėra vienintelio teisingo atsakymo – jus vertins, ar gamybiniai aspektai yra nuosekliai sujungti.
 
 ## Santrauka
 
-Šioje pamokoje jūs perkėlėte agentą nuo prototipo iki gamybos su Microsoft Foundry:
+Šioje pamokoje jūs perkėlėte agentą nuo prototipo iki gamybos naudodami Microsoft Foundry:
 
-- Pereiti į gamybą daugiausia reiškia **operacinį karkasą** aplink modelį — talpinimą, tapatybę, būseną, klaidų valdymą, sąnaudas, kokybę ir pasitikėjimą.
-- Sužinojote tris **diegimo modelius** — kliento talpinamą, Hosted Agent ir Agent Workflows — ir kada kurie tinkami.
-- Perejote per **agento gyvavimo ciklą**, kur neprisijungus **vertinimas veikia kaip leidimo vartai**, o prisijungęs stebimumas sugrąžina klaidas į testų rinkinį.
-- Taikėte **mastelio keitimo strategijas** — bezvalstį dizainą, modelio maršrutizavimą, talpinimą ir ribotą vienalaikumą — ir sujungėte juos su **sąnaudų optimizavimu**.
-- Įdiegėte **verslo valdymą**: RBAC, žmogaus patvirtinimą ir gamybai saugią MCP integraciją.
-- Sukūrėte **gamybai pasiruošusį klientų aptarnavimo agentą**, kuris jungia visus šiuos aspektus veikiantį kode.
+- Pereiti prie gamybos daugiausia reiškia **operacinį karkasą** aplink modelį — talpinimą, tapatybę, būseną, gedimų valdymą, sąnaudas, kokybę ir pasitikėjimą.
+- Sužinojote tris **diegties modelius** — kliento talpinamą, Hosted Agents ir Agent Workflows — ir kada kiekvienas tinka.
+- Ištyrėte **agento gyvavimo ciklą**, kuriame offline **vertinimas veikia kaip leidimo vartai**, o online stebėjimas įvertina gedimus ir grąžina juos į testų rinkinį.
+- Taikėte **mastos keitimo strategijas** — bevalentę architektūrą, modelių nukreipimą, talpyklavimą ir ribotą lygiagretumą — ir susiejote jas su **sąnaudų optimizavimu**.
+- Sukūrėte **įmonės valdymo priemones**: RBAC, žmogaus įjungimo patvirtinimą ir gamybai saugią MCP integraciją.
+- Sukūrėte **gamykloje pasirengusį klientų aptarnavimo agentą**, kuris sujungia visus šiuos aspektus veikiant kode.
 
-Sekanti pamoka eina priešinga kryptimi: vietoj agentų tobulinimo debesyje, jūs juos *nukelsite* į vieną kūrėjo mašiną ir paleisite visiškai lokaliai.
+Kitoje pamokoje eisi priešinga kryptimi: vietoj to, kad mastote agentus debesyje, jūs juos *perkeliate žemyn* į vieną kūrėjo kompiuterį ir paleidžiate visiškai lokaliai.
 
 ## Papildomi ištekliai
 
 - <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry dokumentacija</a>
 - <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service apžvalga</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Model Router Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Modelių nukreipėjas Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
-- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
-- <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
+- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub veiksmas</a>
+- <a href="https://modelcontextprotocol.io/" target="_blank">Modelio konteksto protokolas (MCP)</a>
 
 ## Ankstesnė pamoka
 
-[Kompiuterių naudojimo agentų kūrimas (CUA)](../15-browser-use/README.md)
+[Kompiuterio naudojimo agentų kūrimas (CUA)](../15-browser-use/README.md)
 
-## Kitoji pamoka
+## Kita pamoka
 
-[Vietinių AI agentų kūrimas](../17-creating-local-ai-agents/README.md)
+[Vietinių DI agentų kūrimas](../17-creating-local-ai-agents/README.md)
 
 ---
 
