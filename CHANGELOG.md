@@ -2,6 +2,32 @@
 
 All notable changes to the **AI Agents for Beginners** course are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- **Personal-account Azure sign-in guidance** in [Course Setup](./00-course-setup/README.md), including tenant selection, optional tenant pinning, Foundry project access, setup verification, and authentication troubleshooting.
+- **Runnable Foundry prompt-agent and Copilot harness examples** in Lesson 02, alongside guidance comparing prompt, hosted, and other Microsoft agent types.
+- **Optional remote A2A dependencies** in [Lesson 11](./11-agentic-protocols/README.md), separated from the default course installation because its workflow notebook demonstrates in-process collaboration.
+- **Corrected the Lesson 08 concurrent travel example** so the planner works independently, each streamed answer is labelled with its executor ID, and the guide matches the notebook's fan-out graph and explains when to use a sequential dependency.
+
+### Changed
+
+- **Refreshed course overview and learning guidance** in the main README and [Study Guide](./STUDY_GUIDE.md), clarifying the Foundry, direct Azure OpenAI, and local-provider paths and linking to lesson prerequisites.
+- **Standardized authentication for Foundry-backed Python Agent Framework notebooks** on Azure CLI credentials with optional tenant targeting and actionable preflight checks. No live Azure settings or credentials are included.
+- **Updated the default SDK dependency pins** and documented the optional A2A adapter and SDK separately in `11-agentic-protocols/code_samples/requirements-a2a.txt`.
+- **Migrated the Lesson 11 MCP server to the MCP SDK 2.x `MCPServer` API**, refreshed its direct client for `streamable_http_client`, and isolated the Chainlit demo's MCP 1.x dependency set. The protocol sample demonstrates progress and elicitation without deprecated server-initiated sampling or logging notifications.
+- **Corrected smoke-test authorization guidance** to use Foundry Agent Consumer for the workload identity rather than the developer's Foundry User role.
+
+### Validation and limitations
+
+- Current root and isolated Chainlit dependency sets resolved successfully with `pip install --dry-run`; published package indexes confirmed the pinned Agent Framework, Azure, and MCP versions are current.
+- Six MCP event-store tests passed. A loopback integration run on MCP SDK 2.3.0 listed the tools, accepted elicitation, ran all three server tools, and received progress callbacks; the concurrent travel graph also passed on Agent Framework Core 1.26.0 using local test agents.
+- Earlier live validation covered ten core Python Agent Framework notebooks and the Lesson 02 prompt-agent and harness examples, with five focused authentication tests passing. It predates the current dependency refresh and does not establish that every notebook passes on the current pins.
+- The optional A2A package pair passed dependency checks and local client construction. Remote A2A interoperability was not tested.
+- Personal-account sign-in, hosted Foundry execution, Azure-backed notebook runs, the Lesson 08 Bing connection workflow, and hosted-agent deployment were not live-tested; Lesson 08's workflow was exercised with local test agents.
+- No live project settings or credentials were added, and translation files were not changed.
+
 ## [Released] — 2026-12-02
 
 ### Added
@@ -62,7 +88,7 @@ This release adds two new lessons that complete the deployment arc — scaling a
 
 ### Notes and known limitations
 
-- **Not executed against live Azure.** The new lessons' notebooks are educational samples; run and validate them against your own Microsoft Foundry / Foundry Local setup. The smoke-test workflow requires you to deploy the lesson's agent and configure Azure OIDC secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) with the **Azure AI User** role at Foundry project scope.
+- **Smoke-test authorization.** Configure the Azure OIDC secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) and assign the workload identity **Foundry Agent Consumer** on each target agent, or at project scope when testing multiple agents. The workflow identity does not need the developer's **Foundry User** role. See [tests/README.md](./tests/README.md).
 - **Lesson 17 is local-only.** It has no Foundry Responses endpoint, so the smoke-test action does not apply; validate it by running the notebook on your workstation.
 
 ## [Released] — 2026-07-06

@@ -39,7 +39,7 @@ Thanks to GitHub Models, all you need to build your first AI Agent is a GitHub a
 In this session, we'll demonstrate how to connect to GitHub Models from Python, and then build agents using popular Python packages like PydanticAI, AutoGen, and Semantic Kernel.
 You can follow along live in GitHub Codespaces, or try the examples yourself anytime after the session.
 
-> **Note:** GitHub Models is deprecated (retiring July 2026). Do not use GitHub Models for new projects — use **Microsoft Foundry** models instead.
+> **Archived recording note:** GitHub Models retired in July 2026. This event describes a historical integration; use **Microsoft Foundry** models for current projects.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>

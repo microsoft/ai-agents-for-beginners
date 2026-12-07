@@ -83,7 +83,7 @@ Foundry Local also picks the best build of a model for your hardware automatical
 
 ### Setup
 
-Install Foundry Local (see the [documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) for your OS), then confirm it works:
+Install Foundry Local (see the [documentation](https://learn.microsoft.com/azure/foundry-local/get-started) for your OS), then confirm it works:
 
 ```bash
 # Install (example; follow the docs for your platform)
@@ -305,8 +305,8 @@ This completes the deployment arc: Lesson 16 scaled agents up into Microsoft Fou
 
 ## Additional Resources
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Microsoft Foundry Local documentation</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry documentation</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Microsoft Foundry Local documentation</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry documentation</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
 - <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen function calling documentation</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>

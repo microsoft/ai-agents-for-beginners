@@ -33,14 +33,11 @@ Then send a Responses request to the local server:
       -X POST http://localhost:8088/responses \
       -d '{"input":"Give me one tip for testing hosted agents.","stream":false}'
 
-Deploy to Foundry (Azure Developer CLI)
----------------------------------------
-    azd ext install azure.ai.agents
-    azd auth login
-    azd ai agent init -m <sample-manifest-url>
-    azd ai agent run          # runs the container locally (requires Docker)
-    azd provision             # if a new Foundry project/model is needed
-    azd deploy                # packages + rolls out to the Foundry hosted runtime
+Deploy to Foundry
+-----------------
+This file serves the Responses protocol locally; it is not an azd project manifest.
+For a complete hosted deployment workflow and current prerequisites, see:
+https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent
 
 See: https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents
 """

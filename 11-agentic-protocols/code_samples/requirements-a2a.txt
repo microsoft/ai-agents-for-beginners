@@ -1,0 +1,3 @@
+# Optional: connect to a remote A2A agent rather than simulating message passing.
+agent-framework-a2a==1.0.0b261112
+a2a-sdk==1.4.0

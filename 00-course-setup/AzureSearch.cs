@@ -1,4 +1,5 @@
-#:package Azure.Search.Documents@11.7.0
+#!/usr/bin/dotnet run
+#:package Azure.Search.Documents@12.1.0
 #:package Azure.Identity@1.21.0
 #:property PublishAot=false
 
@@ -36,7 +37,7 @@ var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
 var documents = new[]
 {
     new { id = "1", content = "Hello world" },
-    new { id = "2", content = "Azure Cognitive Search" }
+    new { id = "2", content = "Azure AI Search" }
 };
 
 var result = await searchClient.UploadDocumentsAsync(documents);

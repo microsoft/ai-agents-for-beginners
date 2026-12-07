@@ -19,7 +19,7 @@ _**Note:** It is important to deploy AI Agents that are safe and trustworthy. Ch
 
 ## Traces and Spans
 
-Observability tools such as [Langfuse](https://langfuse.com/) or [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) usually represent agent runs as traces and spans.
+Observability tools such as [Langfuse](https://langfuse.com/) or [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) usually represent agent runs as traces and spans.
 
 - **Trace** represents a complete agent task from start to finish (like handling a user query).
 - **Spans** are individual steps within the trace (like calling a language model or retrieving data).
@@ -155,6 +155,8 @@ Here are some strategies to manage the costs of deploying AI agents to productio
 **Caching Responses:** Identifying common requests and tasks and providing the responses before they go through your agentic system is a good way to reduce the volume of similar requests. You can even implement a flow to identify how similar a request is to your cached requests using more basic AI models. This strategy can significantly reduce costs for frequently asked questions or common workflows.
 
 ## Lets see how this works in practice
+
+To run the [Foundry evaluation notebook](./code_samples/10-python-agent-framework.ipynb), complete the [course setup](../00-course-setup/README.md#verify-your-setup). Its evaluator uses the same model deployment and does not require an external telemetry service.
 
 In the [example notebook of this section](./code_samples/10-expense_claim-demo.ipynb), we’ll see examples of how we can use observability tools to monitor and evaluate our agent.
 

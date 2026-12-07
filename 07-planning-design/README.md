@@ -220,7 +220,7 @@ What follows is the output from the previous code and you can then use this stru
 }
 ```
 
-An example notebook with the previous code sample is available [here](./code_samples/07-python-agent-framework.ipynb).
+Complete the [Foundry notebook setup](../00-course-setup/README.md#verify-your-setup), then run the [planning notebook](./code_samples/07-python-agent-framework.ipynb). Its booking tools are simulated; no travel service credentials are needed.
 
 ### Iterative Planning
 

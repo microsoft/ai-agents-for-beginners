@@ -1,30 +1,17 @@
 # Azure AI & Identity
-azure-ai-projects
-azure-identity
-azure-search-documents
+azure-ai-projects==2.11.0
+azure-identity==1.27.1
+azure-search-documents==12.1.0
 
 # Microsoft Agent Framework (MAF)
-# OpenAIChatClient targets the Azure OpenAI Responses API (v1 endpoint) by default.
-# Pinned to the 1.10.x line, the release the course notebooks are validated against.
-# ChatMessage, @ai_function and the Hosted*Tool classes were already removed before
-# 1.0 (now Message, @tool and client methods such as get_web_search_tool()), so
-# samples must use the new names on 1.10.0 too.
-#
-# NOTE: agent-framework-core is pinned directly (not via the agent-framework meta-package)
-# to avoid the [all] extras pulling in unpinned integration sub-packages whose newer
-# pre-releases require agent-framework-core>=1.11.0 and cause a pip conflict.
-agent-framework-core==1.10.0
-agent-framework-foundry~=1.10.0
-agent-framework-openai~=1.10.0
-# agent_framework.orchestrations (HandoffBuilder in Lesson 14's handoff notebook) is shipped
-# as the separate agent-framework-orchestrations package. It used to arrive through the
-# meta-package's extras; pinning agent-framework-core directly dropped it. 1.0.2 and later
-# require agent-framework-core>=1.13, so 1.0.x is the line that installs with 1.10.0.
-agent-framework-orchestrations~=1.0.1
-a2a-sdk
+# Install only the integrations used by the course, not the umbrella package.
+agent-framework-core==1.26.0
+agent-framework-foundry==1.16.2
+agent-framework-openai==1.18.2
+agent-framework-orchestrations==1.4.2
 
-# Model Context Protocol
-mcp[cli]<2
+# Model Context Protocol (latest SDK 2.x; the Chainlit UI demo has isolated 1.x requirements)
+mcp[cli]==2.3.0
 
 # OpenAI - Responses API requires >=1.108.1
 openai>=1.108.1

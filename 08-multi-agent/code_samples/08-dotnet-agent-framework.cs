@@ -1,14 +1,10 @@
 #!/usr/bin/dotnet run
-#:package Microsoft.Extensions.AI.Abstractions@10.*
-#:package Azure.AI.Agents.Persistent@1.2.0-beta.10
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.15.0
-#:package System.Linq.Async@6.0.3
-#:package Microsoft.Extensions.AI@10.*
-#:package DotNetEnv@3.1.1
-#:package OpenTelemetry.Api@1.*
-#:package Microsoft.Agents.AI.Workflows@1.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+#:package Azure.AI.Projects@3.0.0
+#:package Azure.Identity@1.21.0
+#:package Microsoft.Extensions.AI.OpenAI@10.11.0
+#:package Microsoft.Agents.AI.Workflows@1.28.0
+#:package DotNetEnv@3.2.0
+#:property PublishAot=false
 
 using System;
 using System.Text.Json;
@@ -16,25 +12,29 @@ using System.Text.Json.Serialization;
 using Microsoft.Extensions.AI;
 using Microsoft.Agents.AI;
 using Microsoft.Agents.AI.Workflows;
-using Azure.AI.OpenAI;
+using Azure.AI.Projects;
 using Azure.Identity;
 using ChatMessage = Microsoft.Extensions.AI.ChatMessage;
-using OpenAI.Chat;
 using DotNetEnv;
 
 // Load environment variables
-Env.Load("../../.env");
+Env.NoClobber().TraversePath().Load();
 
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
+// Use the Microsoft Foundry project endpoint, not the resource or deployment URL.
+var projectEndpoint = Environment.GetEnvironmentVariable("AZURE_AI_PROJECT_ENDPOINT")
+    ?? throw new InvalidOperationException("AZURE_AI_PROJECT_ENDPOINT is not set.");
+var deployment = Environment.GetEnvironmentVariable("AZURE_AI_MODEL_DEPLOYMENT_NAME")
+    ?? throw new InvalidOperationException("AZURE_AI_MODEL_DEPLOYMENT_NAME is not set.");
 
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
+var project = new AIProjectClient(new Uri(projectEndpoint), new AzureCliCredential());
+// The pinned SDKs mark the Responses adapters experimental.
+#pragma warning disable AAIP002, OPENAI001
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+#pragma warning restore AAIP002, OPENAI001
 
 // Define agent roles and instructions
 const string REVIEWER_NAME = "Concierge";
-const string REVIEWER_INSTRUCTIONS = @"""
+const string REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers.
     The goal is to determine if the front desk travel agent has recommended the best non-touristy experience for a traveler.
     If so, state that it is approved.
@@ -42,7 +42,7 @@ const string REVIEWER_INSTRUCTIONS = @"""
     """;
 
 const string FRONTDESK_NAME = "FrontDesk";
-const string FRONTDESK_INSTRUCTIONS = @"""
+const string FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity as you deal with many customers.
     The goal is to provide the best activities and locations for a traveler to visit.
     Only provide a single recommendation per response.
@@ -55,20 +55,18 @@ const string FRONTDESK_INSTRUCTIONS = @"""
 ChatClientAgentOptions frontdeskAgentOptions = new()
 {
     Name = FRONTDESK_NAME,
-    Description = FRONTDESK_INSTRUCTIONS,
+    ChatOptions = new() { Instructions = FRONTDESK_INSTRUCTIONS }
 };
 ChatClientAgentOptions reviewerAgentOptions = new()
 {
     Name = REVIEWER_NAME, 
-    Description = REVIEWER_INSTRUCTIONS
+    ChatOptions = new() { Instructions = REVIEWER_INSTRUCTIONS }
 };
 
 // Create agents
-AIAgent reviewerAgent = azureClient
-    .GetChatClient(deployment)
+AIAgent reviewerAgent = chatClient
     .AsAIAgent(reviewerAgentOptions);
-AIAgent frontdeskAgent = azureClient
-    .GetChatClient(deployment)
+AIAgent frontdeskAgent = chatClient
     .AsAIAgent(frontdeskAgentOptions);
 
 // Build workflow with agent coordination

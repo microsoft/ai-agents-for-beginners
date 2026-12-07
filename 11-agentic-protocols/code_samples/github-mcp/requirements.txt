@@ -1,0 +1,12 @@
+# Chainlit 2.12.0 currently requires MCP SDK 1.x. Keep this optional UI demo
+# isolated from the course environment, which uses MCP SDK 2.3.0.
+chainlit==2.12.0
+mcp==1.30.0
+
+# App dependencies also used by the course's Foundry and Azure Search samples.
+agent-framework-core==1.26.0
+agent-framework-foundry==1.16.2
+azure-identity==1.27.1
+azure-search-documents==12.1.0
+python-dotenv
+requests

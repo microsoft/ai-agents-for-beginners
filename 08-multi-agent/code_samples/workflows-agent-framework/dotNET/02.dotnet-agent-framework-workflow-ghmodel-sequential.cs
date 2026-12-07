@@ -1,17 +1,15 @@
 #!/usr/bin/dotnet run
-#:package Microsoft.Extensions.AI@10.*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.15.0
-#:package System.Linq.Async@6.0.3
-#:package OpenTelemetry.Api@1.*
-#:package Microsoft.Agents.AI.Workflows@1.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package DotNetEnv@3.1.1
+#:package Azure.AI.Projects@3.0.0
+#:package Azure.Identity@1.21.0
+#:package Microsoft.Extensions.AI.OpenAI@10.11.0
+#:package Microsoft.Agents.AI.Workflows@1.28.0
+#:package DotNetEnv@3.2.0
+#:property PublishAot=false
 
 using System;
 using System.ComponentModel;
 using System.IO;
-using Azure.AI.OpenAI;
+using Azure.AI.Projects;
 using Azure.Identity;
 using Microsoft.Extensions.AI;
 using Microsoft.Agents.AI;
@@ -19,17 +17,22 @@ using Microsoft.Agents.AI.Workflows;
 using DotNetEnv;
 
 // Load environment variables from .env file
-Env.Load("../../../.env");
+Env.NoClobber().TraversePath().Load();
 
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
+// Use the Microsoft Foundry project endpoint, not the resource or deployment URL.
+var projectEndpoint = Environment.GetEnvironmentVariable("AZURE_AI_PROJECT_ENDPOINT")
+    ?? throw new InvalidOperationException("AZURE_AI_PROJECT_ENDPOINT is not set.");
+var deployment = Environment.GetEnvironmentVariable("AZURE_AI_MODEL_DEPLOYMENT_NAME")
+    ?? throw new InvalidOperationException("AZURE_AI_MODEL_DEPLOYMENT_NAME is not set.");
 
 // Path to furniture image for analysis
 var imgPath = "../imgs/home.png";
 
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
+var project = new AIProjectClient(new Uri(projectEndpoint), new AzureCliCredential());
+// The pinned SDKs mark the Responses adapters experimental.
+#pragma warning disable AAIP002, OPENAI001
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+#pragma warning restore AAIP002, OPENAI001
 
 // Define Sales Agent (Stage 1) - Furniture Analysis
 const string SalesAgentName = "Sales-Agent";
@@ -68,11 +71,11 @@ async Task<byte[]> OpenImageBytesAsync(string path)
 var imageBytes = await OpenImageBytesAsync(imgPath);
 
 // Create AI agents for the sequential workflow
-AIAgent salesAgent = azureClient.GetChatClient(deployment).AsIChatClient().AsAIAgent(
+AIAgent salesAgent = chatClient.AsAIAgent(
     name: SalesAgentName, instructions: SalesAgentInstructions);
-AIAgent priceAgent = azureClient.GetChatClient(deployment).AsIChatClient().AsAIAgent(
+AIAgent priceAgent = chatClient.AsAIAgent(
     name: PriceAgentName, instructions: PriceAgentInstructions);
-AIAgent quoteAgent = azureClient.GetChatClient(deployment).AsIChatClient().AsAIAgent(
+AIAgent quoteAgent = chatClient.AsAIAgent(
     name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build sequential workflow: Sales → Price → Quote
@@ -92,26 +95,11 @@ StreamingRun run = await InProcessExecution.RunStreamingAsync(workflow, userMess
 
 // Process workflow events and collect results
 await run.TrySendMessageAsync(new TurnToken(emitEvents: true));
-string id = "";
-string messageData = "";
-await foreach (WorkflowEvent evt in run.WatchStreamAsync().ConfigureAwait(false))
+await foreach (WorkflowEvent evt in run.WatchStreamAsync())
 {
-    if (evt is AgentResponseUpdateEvent executorComplete)
+    if (evt is AgentResponseUpdateEvent update)
     {
-        if (id == "")
-        {
-            id = executorComplete.ExecutorId;
-        }
-        if (id == executorComplete.ExecutorId)
-        {
-            messageData += executorComplete.Data?.ToString();
-        }
-        else
-        {
-            id = executorComplete.ExecutorId;
-        }
+        Console.Write(update.Data);
     }
 }
-
-// Display final workflow results (complete quote document)
-Console.WriteLine(messageData);
+Console.WriteLine();

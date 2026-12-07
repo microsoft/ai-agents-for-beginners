@@ -1,19 +1,21 @@
 # Building Agent-to-Agent Communication Systems with MCP
 
-> TL;DR - Can You Build Agent2Agent Communication on MCP? Yes!
+> This example uses the MCP Python SDK 2.3.0 to demonstrate Streamable HTTP, progress updates, human elicitation, and an in-memory event store. It does not persist client sessions across process restarts. Server-initiated sampling is not used; connect a model provider directly when the server needs model-generated content.
 
-MCP has evolved significantly beyond its original goal of "providing context to LLMs". With recent enhancements including [resumable streams](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [elicitation](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling), and notifications ([progress](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) and [resources](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), MCP now provides a robust foundation for building complex agent-to-agent communication systems.
+MCP provides a standard way for hosts to connect to tools and data. This sample focuses on current SDK patterns for Streamable HTTP, progress notifications, and elicitation. For current Agent Framework integration guidance, see the [MCP SDK 2.x migration guide](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
+
+The standalone client uses `ClientSession` to demonstrate protocol-level progress and elicitation callbacks directly. This is separate from injecting a low-level session into an Agent Framework MCP tool; for framework-managed MCP tools, use the high-level `mcp.Client` lifecycle described in the migration guide.
 
 ## The Agent/Tool Misconception
 
 As more developers explore tools with agentic behaviors (run for long periods, may require additional input mid-execution, etc.), a common misconception is that MCP is unsuitable primarily because early examples of its tools primitive focused on simple request-response patterns.
 
-This perception is outdated. The MCP specification has been significantly enhanced over the past few months with capabilities that close the gap for building long-running agentic behavior:
+MCP tools can support long-running agent behavior when the host and server implement the relevant protocol features:
 
 - **Streaming & Partial Results**: Real-time progress updates during execution
-- **Resumability**: Clients can reconnect and continue after disconnection
-- **Durability**: Results survive server restarts (e.g., via resource links)
-- **Multi-turn**: Interactive input mid-execution via elicitation and sampling
+- **Event replay**: A server can provide an event store for supported reconnect flows; this sample's store is in-memory and is not durable.
+- **Durability**: Persistent resources can hold task state across server restarts when backed by durable storage.
+- **Multi-turn**: Elicitation lets a server request human input. For model-generated content, call a provider directly instead of starting new server-initiated sampling integrations.
 
 These features can be composed to enable complex agentic and multi-agent applications, all deployed on the MCP protocol.
 
@@ -68,15 +70,14 @@ Agents must handle network interruptions gracefully:
 - Reconnect after (client) disconnection
 - Continue from where they left off (message redelivery)
 
-**MCP Support**: MCP StreamableHTTP transport today supports session resumption and message redelivery with session IDs and last event IDs. The important note here is that the server must implement an EventStore that enables event replays on client reconnection.  
-Note that there is a community proposal (PR #975) that explores transport-agnostic resumable streams.
+**MCP Support**: Streamable HTTP can replay stored events when the server supplies an event store. This repository's `SimpleEventStore` is in-memory, so its contents are lost when the server stops. The SDK 2.x client examples here cover active connections; they do not persist client session IDs or resume a client process after restart.
 
 | Feature      | Use Case                                                                                                                                                   | MCP Support                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Resumability | Client disconnects during long-running task. Upon reconnection, session resumes with missed events replayed, continuing seamlessly from where it left off. | ✅ StreamableHTTP transport with session IDs, event replay, and EventStore |
+| Event replay | A client reconnects while the server is still running and requests events after a stored event ID. | ✅ Streamable HTTP can replay events when an event store is configured; this sample uses in-memory storage. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figure 2:</strong> This diagram shows how MCP's StreamableHTTP transport and event store enable seamless session resumption: if the client disconnects, it can reconnect and replay missed events, continuing the task without loss of progress.
+<strong>Figure 2:</strong> This diagram shows the server-side event replay pattern. The sample's in-memory store does not survive a server restart, and its client does not persist session state.
 </div>
 
 ```mermaid
@@ -150,14 +151,14 @@ Agents often need additional input mid-execution:
 - AI assistance for complex decisions
 - Dynamic parameter adjustment
 
-**MCP Support**: Fully supported via sampling (for AI input) and elicitation (for human input).
+**MCP Support**: Elicitation supports human input. The Agent Framework migration guide deprecates new server-initiated sampling integrations; call the model provider directly from the server when AI-generated content is needed.
 
 | Feature                 | Use Case                                                                                                                                     | MCP Support                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Multi-Turn Interactions | Travel booking agent requests price confirmation from user, then asks AI to summarize travel data before completing the booking transaction. | ✅ Elicitation for human input, sampling for AI input |
+| Multi-Turn Interactions | Travel booking agent requests price confirmation from the user before completing the booking transaction. | ✅ Elicitation for human input |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figure 4:</strong> This diagram depicts how MCP agents can interactively elicit human input or request AI assistance mid-execution, supporting complex, multi-turn workflows such as confirmations and dynamic decision-making.
+<strong>Figure 4:</strong> This diagram depicts how an MCP server can request human input mid-execution; model calls remain an application/provider responsibility.
 </div>
 
 ```mermaid
@@ -175,23 +176,19 @@ sequenceDiagram
     User->>Host: "Yes"
     Host->>Server: Confirmed
 
-    Server->>Host: Sampling: "Summarize data"
-    Note over Host: AI callback (if available)
-    Host->>Server: Report summary
-
     Server->>Host: ✅ Flight booked
 ```
 
 ## Implementing Long-Running Agents on MCP - Code Overview
 
-As part of this article, we provide a [code repository](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) that contains a complete implementation of long-running agents using the MCP Python SDK with StreamableHTTP transport for session resumption and message redelivery. The implementation demonstrates how MCP capabilities can be composed to enable sophisticated agent-like behaviors.
+This sample uses the MCP Python SDK 2.3.0 with Streamable HTTP. It demonstrates progress notifications and elicitation; the server also includes an in-memory event store to illustrate event replay. The interactive client does not persist session IDs or resume after a process restart.
 
 Specifically, we implement a server with two primary agent tools:
 
 - **Travel Agent** - Simulates a travel booking service with price confirmation via elicitation
-- **Research Agent** - Performs research tasks with AI-assisted summaries via sampling
+- **Research Agent** - Simulates a research workflow and reports that it does not query sources or a model
 
-Both agents demonstrate real-time progress updates, interactive confirmations, and full session resumption capabilities.
+Both tools demonstrate progress updates. The travel tool also requests human confirmation through elicitation. The research tool intentionally avoids server-initiated sampling; production servers should call their model provider directly.
 
 ### Key Implementation Concepts
 
@@ -206,41 +203,20 @@ Streaming enables agents to provide real-time progress updates during long-runni
 ```python
 # From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
+    await ctx.report_progress(i * 25, 100, step)
     await anyio.sleep(2)  # Simulate work
-
-# Alternative: Log messages for detailed step-by-step updates
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
-)
 ```
 
 **Client Implementation (host receives progress updates):**
 
 ```python
-# From client/client.py - Client handling real-time notifications
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
 
-# Register message handler when creating session
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
+)
 ```
 
 #### Elicitation - Requesting User Input
@@ -251,16 +227,15 @@ Elicitation enables agents to request user input mid-execution. This is essentia
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
-elicit_result = await ctx.session.elicit(
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
+if elicit_result.action == "accept":
     # Continue with booking
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
     # Cancel the booking
     booking_cancelled = True
 ```
@@ -281,10 +256,7 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
 # Register the callback when creating the session
 async with ClientSession(
@@ -293,61 +265,13 @@ async with ClientSession(
 ) as session:
 ```
 
-#### Sampling - Requesting AI Assistance
+#### Model calls
 
-Sampling allows agents to request LLM assistance for complex decisions or content generation during execution. This enables hybrid human-AI workflows.
+The research tool in this sample is a protocol demo, not an AI researcher: it simulates progress and explicitly reports that it did not query sources or a model. When a server needs model-generated content, call its configured provider directly. The current Agent Framework migration guide deprecates new server-initiated MCP sampling integrations.
 
-**Server Implementation (agent requests AI assistance):**
+#### Event replay with an event store
 
-```python
-# From server/server.py - Research agent requesting AI summary
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
-
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Client Implementation (host provides sampling callback):**
-
-```python
-# From client/client.py - Client handling sampling requests
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # In a real application, this could call an LLM API
-    # For demo purposes, we provide a mock response
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Register the callback when creating the session
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Resumability - Session Continuity Across Disconnections
-
-Resumability ensures that long-running agent tasks can survive client disconnections and continue seamlessly upon reconnection. This is implemented through event stores and resumption tokens.
+The server passes an `EventStore` to `MCPServer.streamable_http_app` so the transport can replay stored events. `SimpleEventStore` is in-memory and only lasts for the server process lifetime. The SDK 2.x clients in this sample do not persist session IDs or resume after a client process restart.
 
 **Event Store Implementation (server holds session state):**
 
@@ -386,58 +310,21 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# From server/server.py - Passing event store to session manager
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Create session manager with event store for resumption
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Event store enables session resumption
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
-
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
 
 # Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Client Metadata with Resumption Token (client reconnects using stored state):**
-
-```python
-# From client/client.py - Client resumption with metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Use existing resumption token to continue where we left off
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Create callback to save resumption token when received
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Send request with resumption metadata
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-The host application maintains session IDs and resumption tokens locally, enabling it to reconnect to existing sessions without losing progress or state.
+The host application can reconnect and request replay when it retains the required transport state. This sample intentionally does not implement client-side state persistence; production applications should use the current SDK lifecycle and a durable task store rather than copy a legacy token-file pattern.
 
 ### Code Organization
 
@@ -463,9 +350,10 @@ graph LR
 
 **Key Files:**
 
-- **`server/server.py`** - Resumable MCP server with travel and research agents that demonstrate elicitation, sampling, and progress updates
-- **`client/client.py`** - Interactive host application with resumption support, callback handlers, and token management
-- **`server/event_store.py`** - Event store implementation enabling session resumption and message redelivery
+- **`server/server.py`** - MCP server with travel confirmation, simulated research, progress updates, and optional event storage
+- **`client/client.py`** - Interactive MCP SDK 2.x client with current Streamable HTTP, progress, and elicitation APIs
+- **`client/long_running_client.py`** - Non-interactive progress-notification demo
+- **`server/event_store.py`** - In-memory and SQLite event-store implementations
 
 ## Extending to Multi-Agent Communication on MCP
 
@@ -481,7 +369,7 @@ The host evolves from a simple client to an intelligent orchestrator, coordinati
 
 ## Conclusion
 
-MCP's enhanced capabilities - resource notifications, elicitation/sampling, resumable streams, and persistent resources - enable complex agent-to-agent interactions while maintaining protocol simplicity.
+MCP tools can expose progress and request user input without taking over the host's model-provider responsibilities. Keep client/server state explicit, and use durable storage when a task must survive process restarts.
 
 ## Getting Started
 
@@ -490,7 +378,7 @@ Ready to build your own agent2agent system? Follow these steps:
 ### 1. Run the Demo
 
 ```bash
-# Start the server with event store for resumption
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
 # In another terminal, run the interactive client
@@ -500,23 +388,24 @@ python -m client.client --url http://127.0.0.1:8006/mcp
 **Available commands in interactive mode:**
 
 - `travel_agent` - Book travel with price confirmation via elicitation
-- `research_agent` - Research topics with AI-assisted summaries via sampling
+- `research_agent` - Simulate a research workflow (no sources or model are queried)
 - `list` - Show all available tools
-- `clean-tokens` - Clear resumption tokens
 - `help` - Show detailed command help
 - `quit` - Exit the client
 
-### 2. Test Resumption Capabilities
+Run the short progress demo in another terminal with:
 
-- Start a long-running agent (e.g., `travel_agent`)
-- Interrupt the client during execution (Ctrl+C)
-- Restart the client - it will automatically resume from where it left off
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Explore and Extend
+The in-memory event store is lost when the server stops. The sample does not resume a client after a process restart.
+
+### 2. Explore and Extend
 
 - **Explore the examples**: Check out this [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
 - **Join the community**: Participate in MCP discussions on GitHub
-- **Experiment**: Start with a simple long-running task and gradually add streaming, resumability, and multi-agent coordination
+- **Experiment**: Start with a simple tool and add progress notifications, elicitation, and multi-agent coordination
 
 This demonstrates how MCP enables intelligent agent behaviors while maintaining tool-based simplicity.
 
