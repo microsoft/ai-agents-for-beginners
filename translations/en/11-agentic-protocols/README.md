@@ -80,6 +80,10 @@ While MCP focuses on connecting LLMs to tools, the **Agent-to-Agent (A2A) protoc
 
 We’ll examine the components and benefits of A2A, along with an example of how it could be applied in our travel application.
 
+The [travel-agent notebook](./code_samples/11-a2a-agent-framework.ipynb) passes messages between agents in one Python process. It uses the [standard course setup](../00-course-setup/README.md), not an A2A client or server.
+
+To connect to a remote A2A agent instead, install the [optional A2A requirements](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) in the same environment. From the repository root, run `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. This installs Microsoft's preview `agent-framework-a2a` adapter and the compatible `a2a-sdk` protocol library. See [Connect to an A2A agent](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) for a client example.
+
 ### A2A Core Components
 
 A2A focuses on enabling communication between agents and having them work together to complete a subtask of user. Each component of the protocol contributes to this:
@@ -170,7 +174,8 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 ## Resources
 
 - [MCP for Beginners](https://aka.ms/mcp-for-beginners)  
-- [MCP Documentation](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
+- [Agent Framework MCP tools](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Migrate to MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
 - [NLWeb Repo](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 

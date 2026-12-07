@@ -13,6 +13,19 @@ Cela se fait par :
 
 ## Exécution du code
 
+### Installer les dépendances
+
+Cette interface utilisateur Chainlit facultative utilise l’intégration MCP intégrée de Chainlit. Chainlit
+2.12.0 nécessite actuellement `mcp<2`, tandis que les autres exemples MCP du cours utilisent
+le SDK MCP 2.3.0. Gardez cette démo dans son propre environnement virtuel :
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
 ### Variables d'environnement
 
 Cette démo utilise Microsoft Agent Framework, Azure OpenAI Service, le serveur Github MCP et Azure AI Search.
@@ -68,6 +81,6 @@ L'Agent Routeur analysera votre demande et déterminera quelle combinaison d'age
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des imprécisions. Le document original dans sa langue d’origine doit être considéré comme la source faisant foi. Pour les informations critiques, une traduction professionnelle humaine est recommandée. Nous ne saurions être tenus responsables de tout malentendu ou interprétation erronée résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

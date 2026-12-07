@@ -1,8 +1,8 @@
-# 🎨 Patrones de Diseño Agéntico con Azure OpenAI (API de Respuestas) (.NET)
+# 🎨 Patrones de diseño agéntico con Microsoft Foundry (API de Responses) (.NET)
 
 ## 📋 Objetivos de Aprendizaje
 
-Este ejemplo demuestra patrones de diseño de nivel empresarial para construir agentes inteligentes utilizando el Marco de Agentes de Microsoft en .NET con integración de Azure OpenAI (API de Respuestas). Aprenderás patrones profesionales y enfoques arquitectónicos que hacen que los agentes estén listos para producción, sean mantenibles y escalables.
+Este ejemplo demuestra patrones de diseño de nivel empresarial para crear agentes inteligentes con Microsoft Agent Framework en .NET e integración con Microsoft Foundry (Responses API). Aprenderás patrones profesionales y enfoques arquitectónicos que preparan los agentes para producción y hacen que sean fáciles de mantener y escalables.
 
 ### Patrones de Diseño Empresarial
 
@@ -32,9 +32,9 @@ Este ejemplo demuestra patrones de diseño de nivel empresarial para construir a
 ### Componentes Centrales de .NET
 
 - **Microsoft.Extensions.AI**: Abstracciones unificadas de servicios de IA
-- **Microsoft.Agents.AI**: Marco de orquestación empresarial para agentes
-- **Azure OpenAI (API de Respuestas)**: Patrones de cliente API de alto rendimiento
-- **Sistema de Configuración**: appsettings.json e integración con el entorno
+- **Microsoft.Agents.AI**: Marco de orquestación de agentes empresariales
+- **Microsoft Foundry (Responses API)**: Patrones de cliente de API de alto rendimiento
+- **Configuration System**: Integración de appsettings.json y del entorno
 
 ### Implementación de Patrones de Diseño
 
@@ -64,10 +64,10 @@ graph LR
 
 ### 3. **Patrones Estructurales**
 
-- **Patrón Adapter**: Capa de integración de Azure OpenAI (API de Respuestas)
-- **Patrón Decorator**: Mejora de capacidades del agente
-- **Patrón Fachada**: Interfaces simplificadas de interacción con el agente
-- **Patrón Proxy**: Carga diferida y caching para rendimiento
+- **Patrón Adaptador**: capa de integración de Microsoft Foundry (Responses API)
+- **Patrón Decorador**: mejora de las capacidades del agente
+- **Patrón Fachada**: interfaces simplificadas de interacción con el agente
+- **Patrón Proxy**: carga diferida y almacenamiento en caché para mejorar el rendimiento
 
 ## 📚 Principios de Diseño .NET
 
@@ -81,10 +81,10 @@ graph LR
 
 ### Arquitectura Limpia
 
-- **Capa de Dominio**: Abstracciones principales de agente y herramientas
-- **Capa de Aplicación**: Orquestación de agentes y flujos de trabajo
-- **Capa de Infraestructura**: Integración de Azure OpenAI (API de Respuestas) y servicios externos
-- **Capa de Presentación**: Interacción con usuario y formato de respuestas
+- **Capa de dominio**: Abstracciones principales de agentes y herramientas
+- **Capa de aplicación**: Orquestación de agentes y flujos de trabajo
+- **Capa de infraestructura**: Integración con Microsoft Foundry (Responses API) y servicios externos
+- **Capa de presentación**: Interacción con el usuario y formato de respuestas
 
 ## 🔒 Consideraciones Empresariales
 
@@ -121,27 +121,29 @@ graph LR
 
 ## 🚀 Comenzando
 
+Los agentes de esta muestra se ejecutan en proceso. Llaman a la API Responses del proyecto para la inferencia del modelo; no son versiones de agentes registradas en Foundry. Los paquetes del SDK fijados marcan algunos tipos de Responses y herramientas como experimentales; los ejemplos habilitan explícitamente esos diagnósticos.
+
 ### Requisitos Previos
 
 - [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) o superior
-- Una [suscripción de Azure](https://azure.microsoft.com/free/) con un recurso Azure OpenAI y un despliegue de modelo
-- La [CLI de Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — iniciar sesión con `az login`
+- Una [suscripción de Azure](https://azure.microsoft.com/free/) con un proyecto de Microsoft Foundry y una implementación de modelo compatible con Responses
+- La [CLI de Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — inicia sesión con `az login`
 
 ### Variables de Entorno Requeridas
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Luego inicie sesión para que AzureCliCredential pueda obtener un token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Luego inicie sesión para que AzureCliCredential pueda obtener un token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
@@ -163,122 +165,7 @@ dotnet run ./03-dotnet-agent-framework.cs
 
 Consulta [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) para el código completo.
 
-```csharp
-#!/usr/bin/dotnet run
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
 
 ---
 

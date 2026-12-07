@@ -1,55 +1,55 @@
-[Ver el video de la lección: Asegurando Agentes de IA con Recibos Criptográficos](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Ver el video de la lección: Protección de agentes de IA con recibos criptográficos](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Video de la lección y miniatura serán añadidos por el equipo de contenido de Microsoft después de la fusión, siguiendo el patrón de las lecciones 14 / 15.)_
+> _(El equipo de contenido de Microsoft añadirá el video y la miniatura de la lección después de la fusión, siguiendo el patrón de las lecciones 14 / 15.)_
 
-# Asegurando Agentes de IA con Recibos Criptográficos
+# Protección de agentes de IA con recibos criptográficos
 
 ## Introducción
 
-Esta lección cubrirá:
+Esta lección tratará:
 
-- Por qué los registros de auditoría para agentes de IA son importantes para el cumplimiento, la depuración y la confianza.
-- Qué es un recibo criptográfico y cómo se diferencia de una línea de registro sin firmar.
-- Cómo producir un recibo firmado para la llamada de una herramienta de un agente en Python plano.
+- Por qué los registros de auditoría de los agentes de IA son importantes para el cumplimiento, la depuración y la confianza.
+- Qué es un recibo criptográfico y en qué se diferencia de una línea de registro sin firmar.
+- Cómo generar en Python puro un recibo firmado para una llamada a una herramienta realizada por un agente.
 - Cómo verificar un recibo sin conexión y detectar manipulaciones.
 - Cómo encadenar recibos para que eliminar o reordenar uno rompa la cadena.
-- Qué prueban los recibos y qué explícitamente no prueban.
+- Qué prueban los recibos y qué es lo que explícitamente no prueban.
 
-## Objetivos de Aprendizaje
+## Objetivos de aprendizaje
 
-Después de completar esta lección, sabrás cómo:
+Al completar esta lección, sabrás cómo:
 
-- Identificar los modos de falla que motivan la procedencia criptográfica para las acciones del agente.
-- Producir un recibo firmado con Ed25519 sobre una carga útil JSON canónica.
-- Verificar un recibo de forma independiente usando solo la clave pública del firmante.
-- Detectar manipulaciones al volver a ejecutar la verificación sobre un recibo modificado.
-- Construir una secuencia de recibos encadenados por hash y explicar por qué la cadena es importante.
-- Reconocer el límite entre lo que los recibos prueban (atribución, integridad, orden) y lo que no prueban (corrección de la acción, solidez de la política).
+- Identificar los modos de fallo que justifican la procedencia criptográfica de las acciones de los agentes.
+- Generar un recibo firmado con Ed25519 sobre una carga útil JSON canónica.
+- Verificar un recibo de forma independiente utilizando únicamente la clave pública del firmante.
+- Detectar manipulaciones volviendo a verificar un recibo modificado.
+- Crear una secuencia de recibos encadenados mediante hashes y explicar por qué importa la cadena.
+- Reconocer el límite entre lo que prueban los recibos (atribución, integridad y orden) y lo que no prueban (corrección de la acción y solidez de la política).
 
-## El Problema: El Registro de Auditoría de Tu Agente
+## El problema: el registro de auditoría de tu agente
 
-Imagina que has desplegado un agente de IA para Contoso Travel. El agente lee solicitudes de clientes, llama a una API de vuelos para buscar opciones y reserva asientos en nombre del cliente. El último trimestre, el agente procesó 50,000 reservas.
+Imagina que has desplegado un agente de IA para Contoso Travel. El agente lee las solicitudes de los clientes, llama a una API de vuelos para buscar opciones y reserva plazas en nombre de los clientes. El trimestre pasado, el agente procesó 50.000 reservas.
 
-Hoy llega un auditor. Hace una pregunta simple: "Muéstrame lo que hizo tu agente."
+Hoy llega un auditor. Hace una pregunta sencilla: "Muéstrame qué hizo tu agente".
 
-Entregas tus archivos de registro. El auditor los revisa y hace la pregunta más difícil: "¿Cómo sé que estos registros no fueron editados?"
+Le entregas tus archivos de registro. El auditor los examina y plantea una pregunta más difícil: "¿Cómo sé que estos registros no se han editado?"
 
-Este es el problema del registro de auditoría. La mayoría de los despliegues de agentes hoy en día dependen de:
+Este es el problema del registro de auditoría. La mayoría de los despliegues de agentes actuales dependen de:
 
-- **Registros de aplicaciones**: escritos por el mismo agente, editables por cualquiera con acceso al sistema de archivos.
-- **Servicios de registro en la nube**: evidentes en cuanto a manipulaciones a nivel de plataforma, pero solo si el auditor confía en el operador de la plataforma.
-- **Registros de transacciones de base de datos**: adecuados para cambios en bases de datos pero no para llamadas arbitrarias a herramientas.
+- **Registros de aplicación**: escritos por el propio agente y editables por cualquiera que tenga acceso al sistema de archivos.
+- **Servicios de registro en la nube**: permiten detectar manipulaciones a nivel de plataforma, pero solo si el auditor confía en el operador de la plataforma.
+- **Registros de transacciones de bases de datos**: adecuados para cambios en bases de datos, pero no para llamadas arbitrarias a herramientas.
 
-Ninguno de estos puede responder a la pregunta del auditor sin requerir que el auditor confíe en alguien (tú, tu proveedor de nube, tu proveedor de base de datos). Para uso interno, esa confianza suele ser aceptable. Para cargas reguladas (finanzas, salud, cualquier cosa sujeta a la Ley de IA de la UE), no lo es.
+Ninguno de ellos puede responder a la pregunta del auditor sin exigirle que confíe en alguien (en ti, en tu proveedor de nube o en el proveedor de tu base de datos). Para uso interno, esa confianza suele ser aceptable. Para cargas de trabajo reguladas (finanzas, sanidad o cualquier actividad sujeta al Reglamento de IA de la UE), no lo es.
 
-Los recibos criptográficos reducen este problema haciendo que una declaración firmada sea verificable de forma independiente.
-El auditor aún necesita una razón externa para confiar en la clave de firma y
-en el componente que produjo la declaración. Una clave embebida prueba la auto-consistencia,
-no la identidad del emisor ni la ubicación de la aplicación.
+Los recibos criptográficos reducen este problema al crear una declaración firmada
+verificable de forma independiente. El auditor sigue necesitando un motivo externo para confiar en la clave de firma y
+en el componente que produjo la declaración. Una clave integrada prueba la coherencia interna,
+no la identidad del emisor ni dónde se aplican los controles.
 
-## ¿Qué es un Recibo Criptográfico?
+## ¿Qué es un recibo criptográfico?
 
-Un recibo es un objeto JSON que registra lo que hizo un agente, firmado con una firma digital.
+Un recibo es un objeto JSON que registra lo que hizo un agente y lleva una firma digital.
 
 ```mermaid
 flowchart LR
@@ -63,7 +63,7 @@ flowchart LR
     H -- no --> J[Receipt rejected]
 ```
 
-Un recibo mínimo se ve así:
+Un recibo mínimo tiene este aspecto:
 
 ```json
 {
@@ -84,25 +84,25 @@ Un recibo mínimo se ve así:
 }
 ```
 
-Tres propiedades están haciendo el trabajo:
+Tres propiedades hacen posible su funcionamiento:
 
-1. **La firma**. El recibo está firmado por la puerta de enlace del agente usando una clave privada Ed25519. Cualquiera con la clave pública correspondiente puede verificar la firma sin conexión. La parte que confía debe fijar esa clave o resolverla desde un registro confiable fuera del recibo. Manipular cualquier campo firmado invalida la firma.
+1. **La firma**. La puerta de enlace del agente firma el recibo con una clave privada Ed25519. Cualquier persona que tenga la clave pública correspondiente puede verificar la firma sin conexión. Quien confíe en el recibo debe fijar esa clave o resolverla mediante un registro de confianza externo al recibo. La manipulación de cualquier campo firmado invalida la firma.
 
-2. **Codificación canónica**. Antes de firmar, el recibo se serializa usando el Esquema de Canonicalización JSON (JCS, RFC 8785). Esto asegura que dos implementaciones que produzcan el mismo recibo lógico generen una salida idéntica byte a byte. Sin la canonicalización, diferentes serializadores JSON producirían diferentes firmas para el mismo contenido.
+2. **Codificación canónica**. Antes de firmarlo, el recibo se serializa mediante JSON Canonicalization Scheme (JCS, RFC 8785). Esto garantiza que dos implementaciones que producen el mismo recibo lógico generen una salida idéntica byte a byte. Sin canonización, distintos serializadores JSON producirían firmas diferentes para el mismo contenido.
 
-3. **Encadenamiento por hash**. El campo `previous_receipt_hash` enlaza cada recibo con el anterior. Eliminar o reordenar un recibo rompe la secuencia presentada. Detectar truncamiento o una reescritura controlada por el firmante también requiere una cabeza de cadena actual fijada, un punto de control testigo independiente, o un compromiso autenticado de población cerrada.
+3. **Encadenamiento mediante hashes**. El campo `previous_receipt_hash` vincula cada recibo con el anterior. Eliminar o reordenar un recibo rompe la secuencia presentada. Para detectar el truncamiento o una reescritura controlada por el firmante también se necesita una cabecera actual de la cadena fijada previamente, un punto de control atestiguado de forma independiente o un compromiso autenticado sobre una población cerrada.
 
-Juntas, estas propiedades proporcionan tres garantías:
+En conjunto, estas propiedades proporcionan tres garantías:
 
-- **Atribución a una clave**: esta clave firmó este contenido. La identidad organizacional o humana requiere un vínculo de clave confiable.
+- **Atribución a una clave**: esta clave firmó este contenido. La identidad de una organización o persona requiere una vinculación de confianza con la clave.
 - **Integridad**: el contenido no ha cambiado desde la firma.
-- **Orden dentro de la secuencia verificada**: este recibo enlaza con ese predecesor.
+- **Orden dentro de la secuencia verificada**: este recibo está vinculado a ese predecesor.
 
-## Produciendo un Recibo en Python
+## Generación de un recibo en Python
 
-No necesitas una biblioteca especial para producir un recibo. Las primitivas criptográficas están ampliamente disponibles y la lógica son unas pocas docenas de líneas en Python.
+No necesitas una biblioteca especial para generar un recibo. Las primitivas criptográficas están ampliamente disponibles y la lógica ocupa unas pocas decenas de líneas de Python.
 
-Los ejercicios prácticos en `code_samples/18-signed-receipts.ipynb` recorren el flujo completo. El `code_samples/18-signed-receipts.execution-receipt.json` controlado por código fuente registra el hash exacto del cuaderno, el entorno Python, el número de celdas y las comprobaciones de la última ejecución limpia sin cambiar las salidas guardadas de la lección. La versión resumen:
+Los ejercicios prácticos de `code_samples/18-signed-receipts.ipynb` recorren el flujo completo. El archivo bajo control de versiones `code_samples/18-signed-receipts.execution-receipt.json` registra el hash exacto del notebook, el entorno de Python, el número de celdas y las comprobaciones de la última ejecución limpia, sin cambiar las salidas guardadas de la lección. Esta es la versión resumida:
 
 ```python
 import json
@@ -154,9 +154,9 @@ receipt = {
 }
 ```
 
-Ese es todo el pipeline de firma. Los ejercicios en el cuaderno recorren cada paso.
+Ese es todo el proceso de firma. Los ejercicios del notebook explican cada paso.
 
-## Verificando un Recibo y Detectando Manipulación
+## Verificación de un recibo y detección de manipulaciones
 
 La verificación es la operación inversa:
 
@@ -206,22 +206,22 @@ def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
         return False
 ```
 
-Esta función toma un recibo y la clave pública del emisor, y devuelve `True` si la firma es válida y `False` de lo contrario, incluso cuando la entrada está malformada. Sin llamadas a la red ni servicios de verificación: una vez que tienes la clave del emisor, la verificación es completamente local y sin conexión. Lo que sí requiere es esa clave, obtenida de alguna fuente fuera del recibo mismo.
+Esta función recibe un recibo y la clave pública del emisor, y devuelve `True` si la firma es válida y `False` en caso contrario, incluso cuando la entrada tiene un formato incorrecto. No hay llamadas de red ni servicios de verificación: una vez que tienes la clave del emisor, la verificación es totalmente local y sin conexión. Lo que sí requiere es esa clave, obtenida de una fuente distinta del propio recibo.
 
-Para ver la detección de manipulaciones en acción, el cuaderno recorre:
+Para ver la detección de manipulaciones en acción, el notebook muestra cómo:
 
-1. Producción de un recibo válido y confirmación de que verifica.
-2. Modificación de un byte del campo `tool_args_hash`.
-3. Re-ejecución de la verificación y constatar que falla.
-4. Manipulación de nuevo, pero esta vez re-firmando con una clave generada por el atacante e insertando esa clave en el recibo.
+1. Generar un recibo válido y confirmar que se verifica correctamente.
+2. Modificar un byte del campo `tool_args_hash` .
+3. Volver a ejecutar la verificación y observar que falla.
+4. Manipularlo de nuevo, pero esta vez volver a firmarlo con una clave generada por el atacante e integrar esa clave en el recibo.
 
-El paso 4 es el que vale la pena considerar. Ese recibo es internamente consistente: su firma es genuina para su contenido y para la clave que lleva, por lo que verifica contra la clave dentro de él. Sólo falla cuando se verifica contra la clave real del emisor. Los pasos 2 y 3 detectan a un atacante que no se molestó en re-firmar; el paso 4 detecta al que sí lo hizo.
+El paso 4 merece especial atención. Ese recibo es internamente coherente: su firma es auténtica para su contenido y para la clave que incluye, por lo que se verifica con la clave de su interior. Solo falla cuando se comprueba con la clave real del emisor. Los pasos 2 y 3 detectan a un atacante que no se molestó en volver a firmar; el paso 4 detecta al que sí lo hizo.
 
-Esta es la demostración práctica de que los recibos son evidentes en cuanto a manipulaciones: cualquier cambio a un campo firmado rompe la firma, siempre que verifiques contra una clave que el atacante no suministró. El objeto `signature` está fuera de los bytes firmados, por eso la clave con la que verificas debe provenir de algún otro lugar fuera del recibo.
+Esta es la demostración práctica de que los recibos permiten detectar manipulaciones: cualquier cambio en un campo firmado invalida la firma, siempre que verifiques con una clave que no haya proporcionado el atacante. El objeto `signature` en sí queda fuera de los bytes firmados, por lo que la clave que uses para verificar debe proceder de una fuente distinta del recibo.
 
-## Encadenando Recibos para Agentes de Múltiples Pasos
+## Encadenamiento de recibos para agentes de varios pasos
 
-Un solo recibo firmado protege una acción. Una cadena de recibos protege una secuencia.
+Un único recibo firmado protege una acción. Una cadena de recibos protege una secuencia.
 
 ```mermaid
 flowchart LR
@@ -233,204 +233,204 @@ flowchart LR
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Cada recibo registra el hash del recibo anterior. Para eliminar silenciosamente el recibo 2, un atacante necesitaría:
+Cada recibo registra el hash del recibo anterior. Para eliminar el recibo 2 sin que se note, un atacante tendría que hacer una de estas dos cosas:
 
-- Modificar el campo `previous_receipt_hash` del recibo 3 (rompe la firma del recibo 3), O
-- Forjar una nueva firma en una versión modificada del recibo 3 (requiere la clave privada del agente).
+- Modificar el campo `previous_receipt_hash` del recibo 3 (invalida la firma del recibo 3), O BIEN
+- Falsificar una nueva firma en un recibo 3 modificado (requiere la clave privada del agente).
 
-Si la clave privada está en un almacén de claves hardware y los verificadores comprueban cada recibo contra la clave pública del emisor, obtenida de forma independiente (un conjunto JWK publicado o un valor de configuración fijado), ninguno de los ataques es viable sin ser detectado. Publicar la clave dentro de cada recibo no es suficiente: un atacante puede re-firmar con su propia clave e incrustarla en su lugar, que es la fixture `04_resigned_receipt.json`.
+Si la clave privada está en un almacén de claves de hardware y los verificadores comprueban cada recibo con la clave pública del emisor, obtenida de forma independiente (un JWK Set publicado o un valor de configuración fijado), ninguno de los dos ataques es viable sin ser detectado. Publicar la clave dentro de cada recibo no es suficiente: un atacante puede volver a firmar con su propia clave e integrar esa en su lugar, como ocurre en el caso de prueba `04_resigned_receipt.json`.
 
-El cuaderno recorre:
+El notebook explica cómo:
 
-1. Construir una cadena de tres recibos.
-2. Verificar que el `previous_receipt_hash` de cada recibo coincide con el hash real del recibo anterior.
-3. Manipular un recibo en el medio y ver que la cadena se rompe justo en ese punto.
+1. Crear una cadena de tres recibos.
+2. Verificar que el campo `previous_receipt_hash` de cada recibo coincide con el hash real del recibo anterior.
+3. Manipular un recibo intermedio y observar que la cadena se rompe exactamente en ese punto.
 
-Así es como produces un registro de auditoría que un auditor externo puede verificar bajo sus propias claves de emisor fijadas y puntos de control de cadena, sin confiar en tu registro mutable.
+Así se genera un registro de auditoría que un auditor externo puede verificar con sus
+propias claves de emisor fijadas y puntos de control de la cadena, sin confiar en tu almacén de registros modificable.
 
+## Qué prueban los recibos (y qué no prueban)
 
-## Qué Prueban los Recibos (y Qué No)
-
-Esta es la sección más importante de esta lección. Los recibos son poderosos pero su poder tiene límites.
+Esta es la sección más importante de la lección. Los recibos son poderosos, pero su alcance es limitado.
 
 **Los recibos prueban tres cosas:**
 
 1. **Atribución**: una clave específica firmó una carga útil específica.
 2. **Integridad**: la carga útil no ha cambiado desde la firma.
-3. **Orden dentro de una secuencia presentada y verificada**: este recibo enlaza con ese predecesor.
+3. **Orden dentro de una secuencia presentada y verificada**: este recibo está vinculado a ese predecesor.
 
 **Los recibos NO prueban:**
 
-1. **Corrección**: que la acción del agente fue la acción correcta. Un recibo puede firmarse para una respuesta errónea con la misma limpieza que para una correcta.
-2. **Cumplimiento de la política**: que la política referenciada en `policy_id` fue realmente evaluada, o que habría permitido esta acción si se verificara. El recibo registra lo que se afirmó, no lo que se aplicó.
-3. **Identidad más allá de la clave**: el recibo dice "esta clave firmó este contenido." No dice "este humano autorizó esto." Conectar una clave a una persona u organización requiere infraestructura de identidad separada (un directorio, un registro público de claves, etc.).
-4. **Veracidad de las entradas**: si el agente recibe un aviso manipulado y actúa en consecuencia, el recibo registra la acción fielmente. Los recibos están después de la validación de entrada, no son un sustituto de ella.
-5. **Ejecución o efecto en el mundo real**: un recibo posterior a la llamada registra lo que su emisor afirma que pasó. Probar admisión o reconciliar un efecto externo requiere evidencia del ejecutor o proveedor real.
-6. **Completitud**: la ausencia de un recibo puede significar bloqueado, omitido, perdido o no instrumentado. La ausencia sólo se vuelve evidencia dentro de una población cerrada autenticada.
-7. **Tiempo confiable**: una marca de tiempo firmada prueba que el firmante tuvo ese valor, no que el valor fuera correcto. El tiempo confiable necesita una autoridad de tiempo separada o un punto de control testigo.
+1. **Corrección**: que la acción del agente fuera la correcta. Un recibo puede firmarse con la misma facilidad para una respuesta incorrecta que para una correcta.
+2. **Cumplimiento de políticas**: que la política mencionada en `policy_id` se haya evaluado realmente o que hubiera permitido esta acción de haberse comprobado. El recibo registra lo que se declaró, no lo que se hizo cumplir.
+3. **Identidad más allá de la clave**: el recibo dice "esta clave firmó este contenido". No dice "esta persona autorizó esto". Vincular una clave con una persona u organización requiere una infraestructura de identidad independiente (un directorio, un registro de claves públicas, etc.).
+4. **Veracidad de las entradas**: si el agente recibe un prompt manipulado y actúa en consecuencia, el recibo registra fielmente la acción. Los recibos se sitúan después de la validación de entradas, no la sustituyen.
+5. **Ejecución o efecto en el mundo real**: un recibo posterior a una llamada registra lo que su emisor afirma que ocurrió. Probar la admisión o conciliar un efecto externo requiere pruebas del ejecutor real o del punto de interacción con el proveedor.
+6. **Integridad del conjunto**: un recibo ausente puede indicar que se bloqueó, omitió, perdió o no se instrumentó. La ausencia solo se convierte en prueba dentro de una población cerrada autenticada.
+7. **Hora de confianza**: una marca de tiempo firmada prueba que el firmante incluyó ese valor, no que el valor fuera correcto. La hora de confianza requiere una autoridad de tiempo independiente o un punto de control atestiguado.
 
-**La clave en el recibo no es la clave con la que verificas.** Esto se sigue del punto 3, y es el único lugar donde la distinción debe cambiar tu código y no solo tu entendimiento. El `public_key` en el ejemplo arriba está ahí para que el ejemplo sea autónomo. Un verificador nunca debe confiar en él. Cualquiera puede tomar un recibo, alterarlo, firmarlo con una clave que generó, e incrustar esa clave; el resultado verifica perfectamente contra sí mismo. Eso es fixture `04_resigned_receipt.json` en `sample_receipts/`, y es por eso que `verify_receipt` arriba toma la clave como argumento en lugar de leerla del recibo. Obtén la clave del emisor de forma independiente, del conjunto JWK en la Lista de Producción abajo o de otro ancla que hayas fijado de antemano, y verifica contra esa. Una firma comprobada con una clave que llegó en el mismo sobre sólo prueba que el sobre es autoconsistente.
+**La clave del recibo no es la clave con la que verificas.** Esto se desprende del punto 3 y es el único caso en el que la distinción debe cambiar tu código, no solo tu comprensión. El campo `public_key` del ejemplo anterior está ahí para que el ejemplo sea autónomo. Un verificador nunca debe confiar en él. Cualquiera puede tomar un recibo, modificarlo, firmarlo con una clave que haya generado e integrar esa clave; el resultado se verifica perfectamente con su propia clave. Ese es el caso de prueba `04_resigned_receipt.json` de `sample_receipts/`, y por eso `verify_receipt` anterior recibe la clave como argumento en lugar de leerla del recibo. Obtén la clave del emisor de forma independiente, del JWK Set de la lista de comprobación para producción de más abajo o de otro ancla fijada previamente, y verifica con ella. Una firma comprobada con una clave que llegó en el mismo sobre solo prueba que el sobre es internamente coherente.
 
 Este límite importa por dos razones:
 
-- Te dice para qué son útiles los recibos: hacer que el comportamiento del agente sea auditable y evidente en cuanto a manipulaciones, incluso a través de fronteras organizacionales.
-- Te dice qué capas adicionales aún necesitas: validación de entrada (Lección 6), aplicación de políticas (cubierto brevemente abajo), e infraestructura de identidad (fuera del alcance de esta lección).
+- Te indica para qué son útiles los recibos: hacer que el comportamiento del agente sea auditable y permita detectar manipulaciones, incluso entre organizaciones.
+- Te indica qué capas adicionales sigues necesitando: validación de entradas (Lección 6), aplicación de políticas (tratada brevemente más abajo)e infraestructura de identidad (fuera del alcance de esta lección).
 
-Un error común es asumir que "tenemos recibos" significa "estamos gobernados". No es así. Los recibos son una base. La gobernanza es el sistema que construyes encima.
+Un error habitual es suponer que "tenemos recibos" significa "tenemos gobernanza". No es así. Los recibos son una base. La gobernanza es el sistema que construyes sobre ella.
 
-## Vinculando la Firma de un Aprobador a la Acción Exacta
+## Vinculación de la firma de un aprobador a la acción exacta
 
-El punto 3 arriba merece su propia sección: un recibo de acción dice "esta clave firmó este contenido," nunca "un humano autorizó esto." Para acciones de alto riesgo (reembolsos, eliminaciones, transferencias bancarias), una firma aprobadora separada puede vincular la acción exacta. Conectar esa clave a un humano y verificar su presencia siguen siendo responsabilidades separadas.
+El punto 3 anterior merece su propia sección: un recibo de acción dice "esta clave firmó este contenido", nunca "una persona autorizó esto". Para acciones de alto riesgo (reembolsos, eliminaciones o transferencias bancarias), una firma independiente de un aprobador puede vincular la acción exacta. Vincular esa clave con una persona y comprobar su presencia siguen siendo responsabilidades independientes.
 
-El cuaderno siguiente `code_samples/human-authorization-receipts.ipynb` añade un segundo tipo de recibo, `human.approval.v1`, en la misma forma de sobre que los recibos de la lección (una carga útil tipada firmada por Ed25519 sobre sus bytes JCS canónicos, con el objeto `signature` fuera de los bytes firmados). Una clave aprobadora firma la **acción canónica completa y su resumen**; una clave del agente firma una afirmación que lleva el **mismo resumen de acción** y un `parent_approval_ref`, el `receipt_hash` de la aprobación, la misma convención que `previous_receipt_hash` en la cadena que construiste arriba. Un `verify_chain` recorre ambos artefactos bajo **registros de claves fijados separados** (claves aprobadoras vs claves de agentes), así que la ruta del código es compartida, pero las autoridades nunca lo son.
+El notebook complementario `code_samples/human-authorization-receipts.ipynb` añade un segundo tipo de recibo, `human.approval.v1`, con la misma estructura de sobre que los recibos de la lección (una carga útil tipada firmada con Ed25519 sobre sus bytes JCS canónicos, con el objeto `signature` fuera de los bytes firmados). Una clave de aprobador firma la **acción canónica completa y su digest**; una clave de agente firma una declaración que incluye el **mismo digest de acción** y un `parent_approval_ref`, el `receipt_hash` de la aprobación, siguiendo la misma convención que `previous_receipt_hash` en la cadena que creaste antes. Un único `verify_chain` recorre ambos artefactos con **registros de claves fijadas independientes** (claves de aprobadores frente a claves de agentes), de modo que se comparte la ruta de código, pero nunca las autoridades.
 
-La propiedad que esto aporta, dicho cuidadosamente: *la clave aprobadora fijada firmó esta acción exacta,
-y la clave del agente después firmó una declaración que lleva el mismo resumen de acción.*
-Eso es evidencia útil, pero no es por sí solo prueba de que la acción fue ejecutada. Para
-controlar la ejecución, la aprobación exacta también debe reservarse y consumirse una vez en el
-límite del ejecutor real; los resultados del proveedor desconocido deben permanecer desconocidos en lugar de ser
-repetidos a ciegas. Las fixtures de rechazo del cuaderno prueban la capa de cadena de recibos:
+La propiedad que esto proporciona, expresada con precisión, es: *la clave fijada del aprobador firmó esta
+acción exacta, y la clave del agente firmó posteriormente una declaración que contiene el mismo digest de acción.*
+Esa es una prueba útil, pero por sí sola no demuestra que la acción se ejecutara. Para
+controlar la ejecución, la aprobación exacta también debe reservarse y consumirse una sola vez en el
+límite del ejecutor real; los resultados desconocidos del proveedor deben seguir siendo desconocidos en lugar de
+reintentarse a ciegas. Los casos de prueba de rechazo del notebook comprueban la capa de cadena de recibos:
 
-- manipulación, confusión de intermediarios, claves falsificadas en cualquiera de los lados, e input malformado;
-- **autoridad obsoleta**: una firma que aún verifica, rechazada de todos modos porque la versión de la política cambió, la clave aprobadora fue rotada fuera del registro fijado, o la aprobación expiró antes del tiempo de verificación suministrado;
-- **sustitución de resumen**: un recibo de acción válido firmado que apunta a una *aprobación real* que vincula una *acción canónica diferente*.
+- manipulación, problema del intermediario confundido, claves falsificadas en cualquiera de los dos lados y entradas con formato incorrecto;
+- **autoridad obsoleta**: una firma que sigue verificándose, pero se rechaza porque cambió la versión de la política, la clave del aprobador se retiró del registro fijado o la aprobación caducó antes de la hora de verificación indicada;
+- **sustitución del digest**: un recibo de acción firmado válidamente que apunta a una aprobación *real* que vincula una acción canónica *diferente* .
 
-Cada fallo rechaza con una razón distinta, así que un auditor leyendo un rechazo puede saber si la autoridad se volvió obsoleta o si la acción reclamada cambió. La verificación es solo lectura y repetible: no consume la aprobación ni invoca un proveedor. Un ejecutor separado necesita protección duradera y atómica contra la repetición y resultados explícitos de éxito, fallo e indeterminación. El recibo de aprobación humana es una composición educativa definida por esta lección, no un tipo de recibo definido por `draft-farley-acta-signed-receipts`.
+Cada fallo produce un rechazo con un motivo distinto, de modo que un auditor que lo lea puede distinguir si la autoridad quedó obsoleta o si cambió la acción declarada. La verificación es de solo lectura y repetible: no consume la aprobación ni invoca a un proveedor. Un ejecutor independiente necesita protección duradera y atómica contra la repetición, así como resultados explícitos de éxito, fallo e indeterminación. El recibo de aprobación humana es una composición educativa definida por esta lección, no un tipo de recibo definido por `draft-farley-acta-signed-receipts`.
 
-## Referencias para Producción
+## Referencias para producción
 
-El código Python en esta lección es intencionalmente mínimo para que puedas leer cada línea y entender exactamente qué está sucediendo. En producción, tienes dos opciones:
+El código Python de esta lección es intencionalmente mínimo para que puedas leer cada línea y entender exactamente qué está ocurriendo. En producción, tienes dos opciones:
 
 1. **Construir directamente sobre las primitivas criptográficas.** Las 50 líneas que viste arriba son suficientes para muchos casos de uso. PyNaCl (Ed25519) y el paquete `jcs` (JSON canónico) son bibliotecas bien mantenidas y auditadas.
 
-2. **Usar una biblioteca de recibos en producción.** Varios proyectos de código abierto implementan el mismo patrón con características adicionales (rotación de claves, verificación por lotes, distribución de conjuntos JWK, integración con motores de políticas):
-   - La cadena de firma usa las convenciones JCS y ámbito de firma en un borrador independiente de IETF Internet-Draft ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revisión 02). El recibo educativo plano de esta lección difiere del sobre `{payload, signature}` del borrador y no se presenta como una implementación conforme. El borrador publica un conjunto compartido de pruebas de conformidad ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) para implementaciones que apuntan a su formato wire.
-   - El Microsoft Agent Governance Toolkit compone recibos con decisiones políticas basadas en Cedar; consulta el Tutorial 33 en ese repositorio para un ejemplo de extremo a extremo.
-   - Los paquetes `protect-mcp` (npm) y `@veritasacta/verify` (npm) proporcionan una implementación basada en Node para la firma de recibos y verificación offline, diseñada para envolver cualquier servidor MCP con una auditoría a prueba de manipulaciones, incluyendo un flujo de retención para co-firma en el que una acción pausada emite un recibo de aprobación vinculado al digest de la acción (respaldado por WebAuthn en el flujo de escritorio), el mismo patrón de recibo de aprobación que el cuaderno de autorización humana anteriormente mencionado.
-   - El **[nobulex](https://github.com/arian-gogani/nobulex)** SDK de Python (`pip install nobulex`) proporciona el mismo patrón de firma Ed25519 + JCS en Python con integraciones de LangChain y CrewAI, incluyendo vectores de prueba de validación cruzada publicados y un mapeo de cumplimiento aportado vía [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
-   - **[Protocolo EMILIA](https://github.com/emiliaprotocol/emilia-protocol)** proporciona una capa complementaria de aplicación de acción exacta: recibos de aprobación verificables offline, autoridad pinneada de WebAuthn o quórum, consumo único en el límite del ejecutor y una ruta explícita de resultado indeterminado. Sus adaptadores de marco tratan un recibo como evidencia necesaria en lugar de prueba de que ocurrió un efecto externo.
+2. **Usar una biblioteca de recibos para producción.** Varios proyectos de código abierto implementan el mismo patrón con funciones adicionales (rotación de claves, verificación por lotes, distribución de JWK Set e integración con motores de políticas):
+   - La canalización de firma utiliza las convenciones JCS y de ámbito de firma de un borrador independiente de Internet de IETF ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revisión 02). El recibo educativo plano de esta lección difiere del sobre `{payload, signature}` del borrador y no se presenta como una implementación conforme. El borrador publica un conjunto de pruebas de conformidad compartido ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) para las implementaciones que se ajustan a su formato de transmisión.
+   - Microsoft Agent Governance Toolkit combina recibos con decisiones de políticas basadas en Cedar; consulta el Tutorial 33 de ese repositorio para ver un ejemplo de principio a fin.
+   - Los paquetes `protect-mcp` (npm) y `@veritasacta/verify` (npm) proporcionan una implementación basada en Node para firmar recibos y verificarlos sin conexión, diseñada para envolver cualquier servidor MCP con un registro de auditoría a prueba de manipulaciones. Esto incluye un flujo retenido para cosignar en el que una acción en pausa emite un recibo de aprobación vinculado al resumen de la acción (respaldado por WebAuthn en el flujo de escritorio), el mismo patrón de recibo de aprobación que el cuaderno de autorización humana anterior.
+   - El SDK de Python **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) proporciona el mismo patrón de firma Ed25519 + JCS en Python, con integraciones de LangChain y CrewAI, incluidos vectores de prueba de validación cruzada publicados y una asignación de cumplimiento aportada mediante [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** proporciona una capa complementaria para la aplicación de acciones exactas: recibos de aprobación verificables sin conexión, autoridad WebAuthn o de cuórum fijada, consumo único en el límite del ejecutor y una ruta explícita para resultados indeterminados. Sus adaptadores de marco tratan un recibo como evidencia necesaria, no como prueba de que ocurrió un efecto externo.
 
-La decisión entre crear el propio y usar una biblioteca refleja la decisión entre escribir tu propia biblioteca JWT y usar una probada: ambas son razonables; la biblioteca ahorra tiempo y reduce la superficie de auditoría; el enfoque desde cero te obliga a entender cada primitivo. Esta lección enseña el camino desde cero para que tengas la base para cualquier elección.
+La decisión entre crear tu propia solución y usar una biblioteca refleja la decisión entre escribir tu propia biblioteca JWT y usar una probada: ambas son razonables; la biblioteca ahorra tiempo y reduce la superficie de auditoría; el enfoque desde cero te obliga a entender cada primitiva. Esta lección enseña el método desde cero para que tengas los fundamentos necesarios para cualquiera de las dos opciones.
 
-## Verificación de Conocimientos
+## Comprobación de conocimientos
 
-Pon a prueba tu comprensión antes de pasar al ejercicio práctico.
+Comprueba cuánto has entendido antes de pasar al ejercicio práctico.
 
-**1. Un recibo está firmado con la clave privada Ed25519 del agente. El auditor solo tiene la clave pública. ¿Puede el auditor verificar el recibo offline?**
+**1. Un recibo se firma con la clave privada Ed25519 del agente. El auditor solo tiene la clave pública. ¿Puede el auditor verificar el recibo sin conexión?**
 
 <details>
 <summary>Respuesta</summary>
 
 Sí, la verificación criptográfica solo requiere la clave pública y los bytes firmados. El
-auditor aún debe obtener y fijar la clave pública aceptada independientemente del recibo.
-No se requiere ninguna llamada de red después de que esa configuración de confianza esté establecida.
+auditor debe obtener y fijar la clave pública aceptada de manera independiente del recibo.
+Una vez establecida esa configuración de confianza, no se requiere ninguna llamada a la red.
 </details>
 
-**2. Un atacante modifica el campo `policy_id` de un recibo para afirmar que estuvo regido por una política más permisiva. La firma fue sobre la carga original. ¿Qué sucede durante la verificación?**
+**2. Un atacante modifica el campo `policy_id` de un recibo para afirmar que se regía por una política más permisiva. La firma se calculó sobre el contenido original. ¿Qué ocurre durante la verificación?**
 
 <details>
 <summary>Respuesta</summary>
 
-La verificación falla. La firma se calculó sobre los bytes canónicos de la carga original; modificar cualquier campo de la carga cambia esos bytes, haciendo que la firma sea inválida. El atacante necesitaría la clave privada para producir una firma válida nueva, la cual no posee.
+La verificación falla. La firma se calculó sobre los bytes canónicos del contenido original; modificar cualquier campo del contenido cambia esos bytes, lo que invalida la firma. El atacante necesitaría la clave privada para generar una nueva firma válida, pero no la tiene.
 </details>
 
-**3. ¿Por qué el recibo incluye un `tool_args_hash` y `result_hash` en lugar de los argumentos y resultados sin procesar?**
+**3. ¿Por qué el recibo incluye un `tool_args_hash` y un `result_hash` en lugar de los argumentos y el resultado sin procesar?**
 
 <details>
 <summary>Respuesta</summary>
 
-Dos razones. Primero, el recibo puede necesitar archivarse o transmitirse en ambientes donde filtrar el contenido sin procesar (PII, datos empresariales) es un problema. El hash mantiene el recibo pequeño y el contenido privado; el auditor verifica que el hash coincida con una copia almacenada por separado del contenido real. Segundo, los hashes tienen tamaño fijo; un recibo con hashes tiene un tamaño limitado sin importar qué tan grandes hayan sido las entradas y salidas.
+Por dos motivos. Primero, puede que sea necesario archivar o transmitir el recibo en entornos donde filtrar el contenido sin procesar (información personal identificable, datos empresariales) sea un problema. El uso de hashes mantiene el recibo pequeño y el contenido privado; el auditor verifica que el hash coincida con una copia del contenido real almacenada por separado. Segundo, los hashes tienen un tamaño fijo; un recibo con hashes tiene un tamaño acotado, independientemente del tamaño de las entradas y salidas.
 </details>
 
-**4. El campo `previous_receipt_hash` vincula cada recibo con su predecesor. Si un atacante elimina silenciosamente un recibo en medio de una cadena, ¿qué se vuelve inválido?**
+**4. El campo `previous_receipt_hash` vincula cada recibo con su predecesor. Si un atacante elimina silenciosamente un recibo del medio de una cadena, ¿qué queda invalidado?**
 
 <details>
 <summary>Respuesta</summary>
 
-Cada recibo posterior al eliminado. Sus campos `previous_receipt_hash` ya no coinciden con la cadena real (porque el recibo al que referenciaban ya no existe, o la cadena ahora apunta a un predecesor diferente). Para ocultar la eliminación, el atacante tendría que volver a firmar cada recibo posterior, lo que requiere la clave privada del emisor. Una refirma con cualquier otra clave falla cuando se verifica contra la clave del emisor.
+Todos los recibos posteriores al eliminado. Sus campos `previous_receipt_hash` ya no coinciden con la cadena real (porque el recibo al que hacían referencia ya no existe o porque la cadena ahora apunta a un predecesor distinto). Para ocultar la eliminación, el atacante tendría que volver a firmar todos los recibos posteriores, lo que requiere la clave privada del emisor. Una nueva firma con cualquier otra clave falla al comprobarse con la clave del emisor.
 </details>
 
-**5. Un recibo verifica sin errores. ¿Prueba eso que la acción del agente fue correcta, adecuada o conforme a la política?**
+**5. Un recibo se verifica correctamente. ¿Eso demuestra que la acción del agente fue correcta, sólida o conforme a la política?**
 
 <details>
 <summary>Respuesta</summary>
 
-No. Bajo una clave fijada y contexto de cadena, un recibo válido prueba atribución de firma,
-integridad de contenido y un vínculo con el predecesor presentado. NO prueba que la
-acción fue correcta o se ejecutó, que la política fue evaluada, que la marca temporal es
-confiable, o que el conjunto de registros está completo. Este es el límite más importante en la lección.
+No. Bajo una clave fijada y el contexto de la cadena, un recibo válido demuestra la atribución de la firma,
+la integridad del contenido y un vínculo con el predecesor presentado. NO demuestra que la
+acción fuera correcta o se ejecutara, que se evaluara la política, que la marca de tiempo sea
+de confianza ni que el conjunto de registros esté completo. Este es el límite más importante de la lección.
 </details>
 
-## Ejercicio Práctico
+## Ejercicio práctico
 
 Abre `code_samples/18-signed-receipts.ipynb` y completa las cuatro secciones:
 
 1. **Sección 1**: Firma tu primer recibo y verifícalo.
-2. **Sección 2**: Alterar el recibo y observar que falle la verificación.
-3. **Sección 3**: Construir una cadena de tres recibos y verificar la integridad de la cadena.
-4. **Sección 4**: Aplicar el patrón a un agente construido con Microsoft Agent Framework: envolver una llamada a herramienta en la firma de recibos, luego verificar el recibo independientemente.
+2. **Sección 2**: Manipula el recibo y observa cómo falla la verificación.
+3. **Sección 3**: Crea una cadena de tres recibos y verifica su integridad.
+4. **Sección 4**: Aplica el patrón a un agente creado con Microsoft Agent Framework: envuelve una llamada a una herramienta en la firma de un recibo y luego verifica el recibo de forma independiente.
 
-**Desafío adicional 1:** extiende el esquema de recibo con un campo adicional de tu elección (por ejemplo, un ID de solicitud para trazabilidad), actualiza la lógica canónica de firma para incluirlo, y confirma que el recibo todavía pasa la verificación sin errores. Luego modifica el campo después de la firma y confirma que la verificación falla. Esto te obliga a comprender cómo cada byte de la codificación canónica contribuye a la firma.
+**Desafío adicional 1:** Amplía el esquema del recibo con un campo adicional de tu elección (por ejemplo, un ID de solicitud para el seguimiento), actualiza la lógica de firma canónica para incluirlo y confirma que el recibo sigue completando correctamente el ciclo de ida y vuelta de la verificación. Luego modifica el campo después de firmar y confirma que la verificación falla. Esto te obliga a entender cómo cada byte de la codificación canónica contribuye a la firma.
 
-**Desafío avanzado 2:** Aplica SHA-256 a dos de tus recibos juntos (concatena sus bytes canónicos en un orden determinista) e inserta el resumen resultante como un nuevo campo en un tercer recibo antes de firmarlo. Verifica que los tres recibos aún puedan ser validados. Acabas de construir una prueba de inclusión en un solo paso: cualquiera que tenga el tercer recibo puede demostrar que los dos primeros existían en el momento en que fue firmado, sin necesidad de revelar su contenido. Este es el patrón que usan los recibos de divulgación selectiva a gran escala (compromisos Merkle, RFC 6962).
+**Desafío adicional 2:** Calcula el hash SHA-256 de dos de tus recibos (concatenando sus bytes canónicos en un orden determinista) e incrusta el resumen resultante como un campo nuevo en un tercer recibo antes de firmarlo. Verifica que los tres recibos sigan completando correctamente el ciclo de ida y vuelta. Acabas de crear una prueba de inclusión de un solo paso: cualquiera que tenga el tercer recibo puede demostrar que los dos primeros existían cuando se firmó, sin necesidad de revelar su contenido. Este es el patrón que utilizan a gran escala los recibos con divulgación selectiva (compromisos de Merkle, RFC 6962).
 
 ## Conclusión
 
-Los recibos criptográficos proporcionan a los agentes de IA un rastro de auditoría que es:
+Los recibos criptográficos proporcionan a los agentes de IA un registro de auditoría que es:
 
-- **Verificable independientemente bajo confianza fijada**: una parte con claves públicas aceptadas y bytes firmados puede verificar sin dependencia de un servicio.
-- **Evidente frente a manipulaciones**: cualquier modificación invalida la firma.
-- **Portátil**: un recibo es un archivo JSON pequeño; puede archivarse, transmitirse y verificarse en cualquier lugar.
-- **Alineado con estándares**: construido sobre Ed25519 (RFC 8032), JCS (RFC 8785) y SHA-256, todos primitivas ampliamente implementadas.
+- **Verificable de forma independiente bajo una confianza fijada**: una parte que tenga claves públicas aceptadas y bytes firmados puede verificar sin depender de un servicio.
+- **A prueba de manipulaciones**: cualquier modificación invalida la firma.
+- **Portátil**: un recibo es un archivo JSON pequeño; se puede archivar, transmitir y verificar en cualquier lugar.
+- **Alineado con los estándares**: se basa en Ed25519 (RFC 8032), JCS (RFC 8785) y SHA-256, primitivas ampliamente desplegadas.
 
-No son un sustituto para la validación de entradas, la aplicación de políticas, la admisión del ejecutor,
-la evidencia de resultados, los controles de exhaustividad o la infraestructura de identidad. Son una base
-para esas capas. En flujos regulados o multi-organización, los recibos hacen que las declaraciones específicas
-del emisor sean verificables independientemente bajo la configuración de confianza del auditor.
+No sustituyen la validación de entradas, la aplicación de políticas, la admisión del ejecutor,
+la evidencia de resultados, los controles de integridad ni la infraestructura de identidad. Son los cimientos
+de esas capas. En flujos de trabajo regulados o entre varias organizaciones, los recibos permiten verificar de forma independiente
+afirmaciones específicas del emisor conforme a la configuración de confianza propia del auditor.
 
-La idea más importante: los recibos prueban que una clave particular firmó contenido particular. Una
-marca temporal incluida es una afirmación del firmante a menos que se haya atestiguado temporalmente por separado. Un
-recibo no prueba que su contenido fuera verdadero, que una acción se ejecutó, o que el
-conjunto de registros esté completo. Mantén esas distinciones claras.
+La conclusión más importante: los recibos demuestran que una clave específica firmó un contenido
+específico. Una marca de tiempo incluida es una afirmación del firmante, salvo que se certifique el tiempo por separado. Un
+recibo no demuestra que su contenido fuera verdadero, que una acción se ejecutara ni que el
+conjunto de registros esté completo. Mantén esas distinciones bien claras.
 
 ## Lista de verificación para producción
 
-Cuando estés listo para avanzar desde esta lección y desplegar agentes firmados con recibos en un entorno real:
+Cuando estés listo para pasar de esta lección a desplegar agentes que firman recibos en un entorno real:
 
-- [ ] **Mueve la clave de firma fuera de la laptop del desarrollador.** Usa Azure Key Vault, AWS KMS o un módulo de seguridad hardware. La clave privada que firma tus recibos nunca debe vivir en control de código fuente ni en texto plano en máquinas de aplicación.
-- [ ] **Establece la confianza en la clave verificadora.** Publica las claves mediante un Conjunto JWK o registro, luego haz que las partes dependientes fijen la identidad del emisor aceptada, el conjunto de claves y la política de rotación fuera de los recibos individuales. Una clave inline sola no es un ancla de confianza.
-- [ ] **Ancla la cadena externamente.** Periódicamente escribe el último hash de la cabeza de la cadena en un registro de transparencia (Sigstore Rekor, autoridad de marca temporal RFC 3161 o un segundo sistema interno) para que una parte externa pueda confirmar "esta cadena existió en este momento."
-- [ ] **Almacena los recibos de forma inmutable.** El almacenamiento de blobs solo para añadir (Azure Storage con políticas de inmutabilidad, AWS S3 Object Lock) impide que un interno reescriba la historia a nivel de almacenamiento.
-- [ ] **Decide sobre la retención.** Muchos regímenes de cumplimiento requieren retención por varios años. Planea para el crecimiento de recibos (cada recibo es ~500 bytes; un agente haciendo 10.000 llamadas por día produce ~1.8 GB por año).
-- [ ] **Documenta lo que los recibos no cubren.** Los recibos prueban atribución, integridad y orden. Tu manual operativo debe listar explícitamente qué controles adicionales (validación de entrada, aplicación de políticas, limitación de tasa, infraestructura de identidad) complementan a los recibos en tu postura de gobernanza.
+- [ ] **Saca la clave de firma del portátil del desarrollador.** Usa Azure Key Vault, AWS KMS o un módulo de seguridad de hardware. La clave privada que firma tus recibos nunca debe estar en el control de código fuente ni en texto sin formato en las máquinas de la aplicación.
+- [ ] **Establece la confianza en las claves de verificación.** Publica las claves mediante un JWK Set o un registro; luego, haz que las partes que confían en ellas fijen la identidad del emisor aceptado, el conjunto de claves y la política de rotación fuera de cada recibo. Una clave incluida en línea por sí sola no es un ancla de confianza.
+- [ ] **Ancla la cadena externamente.** Escribe periódicamente el hash más reciente de la cabeza de la cadena en un registro de transparencia (Sigstore Rekor, una autoridad de marcas de tiempo RFC 3161 o un segundo sistema interno) para que una parte externa pueda confirmar «esta cadena existía en ese momento».
+- [ ] **Almacena los recibos de forma inmutable.** El almacenamiento de blobs de solo anexado (Azure Storage con políticas de inmutabilidad, AWS S3 Object Lock) impide que una persona interna reescriba el historial en la capa de almacenamiento.
+- [ ] **Decide el período de conservación.** Muchos regímenes de cumplimiento exigen conservar los datos durante varios años. Planifica el crecimiento de los recibos (cada recibo ocupa unos 500 bytes; un agente que realiza 10K llamadas al día produce unos 1,8 GB al año).
+- [ ] **Documenta lo que los recibos no cubren.** Los recibos demuestran atribución, integridad y orden. Tu manual de operaciones debe enumerar explícitamente los controles adicionales (validación de entradas, aplicación de políticas, limitación de frecuencia e infraestructura de identidad) que acompañan a los recibos en tu enfoque de gobernanza.
 
-### ¿Tienes más preguntas sobre asegurar agentes de IA?
+### ¿Tienes más preguntas sobre cómo proteger agentes de IA?
 
-Únete al [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) para encontrarte con otros aprendices, asistir a horas de oficina y obtener respuestas a tus preguntas sobre agentes de IA.
+Únete al [Discord de Microsoft Foundry](https://aka.ms/ai-agents/discord) para conocer a otros estudiantes, asistir a horas de consulta y obtener respuestas a tus preguntas sobre agentes de IA.
 
 ## Más allá de esta lección
 
-Esta lección cubre la firma de recibos individuales y secuencias encadenadas por hashes. Las mismas primitivas componen varios patrones más avanzados que puedes encontrar a medida que madura tu postura de gobernanza:
+Esta lección cubre la firma de recibos individuales y las secuencias encadenadas por hash. Las mismas primitivas se combinan en varios patrones más avanzados que puedes encontrar a medida que madura tu enfoque de gobernanza:
 
-- **Divulgación selectiva.** Cuando los campos de un recibo están comprometidos de forma independiente (árbol Merkle estilo RFC 6962), puedes revelar campos específicos a auditores específicos y probar que los demás no han cambiado sin exponerlos. Útil cuando un mismo recibo debe satisfacer tanto una auditoría completa (que quiere exhaustividad) como regulaciones de minimización de datos como GDPR (que quieren que el auditor vea lo menos posible).
-- **Revocación de recibos.** Si una clave de firma se compromete, necesitas una manera de marcar todos los recibos firmados por esa clave como no confiables desde un punto en el tiempo en adelante. Patrones estándar: claves de firma de corta duración más una lista de revocación publicada, o un registro de transparencia con entradas de revocación.
-- **Recibos con firma bilateral / dividida.** Algunas implementaciones dividen la carga útil firmada en mitades pre-ejecución (`authorization_*`) y post-ejecución (`result_*`) con firmas independientes, útil cuando la decisión de autorización y el resultado observado son producidos por actores diferentes o en tiempos diferentes. Esto se compone aditivamente sobre el formato de recibo enseñado en esta lección.
-- **Composición de carga útil.** Un recibo sella cualquier byte que pongas en `result_hash`. Las cargas útiles del mundo real suelen ser más ricas que un solo resultado de llamada a una herramienta: el razonamiento previo a la decisión (predicción del modelo, opciones consideradas, evidencia y su exhaustividad, postura de riesgo, cadena de responsabilidad, resultado de la puerta) pueden residir dentro de la carga útil, sellados por un solo recibo. Esto mantiene el formato del recibo mínimo mientras permite que los esquemas de carga útil evolucionen dominio a dominio.
-- **Conformidad entre implementaciones.** Múltiples implementaciones independientes del mismo formato de recibo (Python, TypeScript, Rust, Go) verifican entre sí con vectores de prueba compartidos. Si construyes tu propia implementación, validar contra vectores publicados confirma compatibilidad de protocolo.
-- **Migración post-cuántica.** Ed25519 se usa ampliamente hoy, pero no es resistente a la computación cuántica. Una simple etiqueta `alg` no es migración: un perfil debe definir la codificación de clave ML-DSA, bytes canónicos firmados, verificación, política del partícipe confiable, resistencia a degradación y semánticas de transición. Planifica y prueba una transición de firma dual contra vectores compartidos antes de hacer afirmaciones de compatibilidad.
+- **Divulgación selectiva.** Cuando los campos de un recibo se comprometen de forma independiente (árbol de Merkle al estilo RFC 6962), puedes revelar campos específicos a auditores específicos y demostrar que el resto no ha cambiado, sin exponerlo. Es útil cuando el mismo recibo debe satisfacer tanto una auditoría exhaustiva (que requiere integridad) como normativas de minimización de datos como el RGPD (que exigen que el auditor vea solo lo necesario).
+- **Revocación de recibos.** Si se ve comprometida una clave de firma, necesitas una forma de marcar como no confiables todos los recibos firmados con esa clave a partir de un momento determinado. Patrones estándar: claves de firma de corta duración más una lista de revocación publicada, o un registro de transparencia con entradas de revocación.
+- **Recibos bilaterales / con firma dividida.** Algunas implementaciones dividen el contenido firmado en mitades previas a la ejecución (`authorization_*`) y posteriores a la ejecución (`result_*`) con firmas independientes. Esto resulta útil cuando la decisión de autorización y el resultado observado los producen actores distintos o en momentos diferentes. Este patrón se compone de forma aditiva sobre el formato de recibo enseñado en esta lección.
+- **Composición del contenido.** Un recibo sella los bytes que incluyas en `result_hash`. Los contenidos del mundo real suelen ser más completos que el resultado de una sola llamada a una herramienta: el razonamiento previo a la decisión (predicción del modelo, opciones consideradas, evidencia y su integridad, postura ante el riesgo, cadena de rendición de cuentas y resultado de la verificación) puede incluirse en el contenido y quedar sellado por un único recibo. Así se mantiene mínimo el formato del recibo y se permite que los esquemas de contenido evolucionen en cada dominio.
+- **Conformidad entre implementaciones.** Varias implementaciones independientes del mismo formato de recibo (Python, TypeScript, Rust, Go) se verifican entre sí con vectores de prueba compartidos. Si creas tu propia implementación, validarla con vectores publicados confirma la compatibilidad del formato de transmisión.
+- **Migración poscuántica.** Ed25519 está ampliamente desplegado hoy, pero no es resistente a la computación cuántica. Una etiqueta `alg` por sí sola no constituye una migración: un perfil debe definir la codificación de claves ML-DSA, los bytes canónicos firmados, la verificación, la política de las partes que confían en ellas, la resistencia a las degradaciones y la semántica de transición. Planifica y prueba una transición con doble firma frente a vectores compartidos antes de afirmar que hay compatibilidad.
 
 ## Recursos adicionales
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Borrador IETF: Recibos de Decisión Firmados para Control de Acceso Máquina a Máquina</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Resumen de IA Responsable (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Algoritmo de Firma Digital Edwards-Curve (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Esquema de Canonicalización JSON (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Transparencia de Certificados</a> (construcción de árbol Merkle usada por recibos de divulgación selectiva)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Kit de Herramientas de Gobernanza de Agentes de Microsoft, Tutorial 33: Recibos de Decisión Verificables Offline</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Vectores de prueba de conformidad entre implementaciones</a> para el formato de recibo usado en esta lección (Apache-2.0)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Borrador de Internet de IETF: Recibos de decisiones firmados para el control de acceso entre máquinas</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">IA responsable para Microsoft Foundry</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Algoritmo de firma digital de curva de Edwards (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Esquema de canonicalización de JSON (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Transparencia de certificados</a> (construcción de árbol de Merkle utilizada por los recibos con divulgación selectiva)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Recibos de decisiones verificables sin conexión</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Vectores de prueba de conformidad entre implementaciones</a> para el formato de recibo utilizado en esta lección (Apache-2.0)
 - <a href="https://pynacl.readthedocs.io/" target="_blank">Documentación de PyNaCl</a> (Ed25519 en Python)
 
-## Lección Anterior
+## Lección anterior
 
 [Creación de agentes de IA locales](../17-creating-local-ai-agents/README.md)
 

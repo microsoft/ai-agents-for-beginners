@@ -220,7 +220,7 @@ Lo que sigue es la salida del código anterior y luego puedes usar esta salida e
 }
 ```
 
-Un cuaderno de ejemplo con el código anterior está disponible [aquí](./code_samples/07-python-agent-framework.ipynb).
+Completa la [configuración del cuaderno de Foundry](../00-course-setup/README.md#verify-your-setup) y luego ejecuta el [cuaderno de planificación](./code_samples/07-python-agent-framework.ipynb). Sus herramientas de reserva están simuladas; no se necesitan credenciales de servicios de viaje.
 
 ### Planificación Iterativa
 

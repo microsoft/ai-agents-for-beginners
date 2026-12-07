@@ -8,6 +8,8 @@ Esta lección ofrece una visión general completa de Agentic Retrieval-Augmented
 
 ## Introducción
 
+Para el [cuaderno de Python](./code_samples/05-python-agent-framework.ipynb), completa la [configuración del cuaderno de Foundry](../00-course-setup/README.md#verify-your-setup). Su base de conocimientos está en memoria: no se necesita ningún servicio de Azure AI Search, índice ni clave.
+
 Esta lección cubrirá
 
 - **Entender Agentic RAG:** Aprende sobre el paradigma emergente en IA donde los grandes modelos de lenguaje (LLMs) planifican autónomamente sus próximos pasos mientras extraen información de fuentes de datos externas.
@@ -120,16 +122,15 @@ Agentic RAG representa una evolución natural en cómo los sistemas de IA maneja
 
 ## Recursos adicionales
 
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementar Retrieval Augmented Generation (RAG) con Azure OpenAI Service: Aprende a usar tus propios datos con Azure OpenAI Service. Este módulo de Microsoft Learn ofrece una guía completa para implementar RAG</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Evaluación de aplicaciones de IA generativa con Microsoft Foundry: Este artículo cubre la evaluación y comparación de modelos en conjuntos de datos públicos, incluyendo aplicaciones de IA agentic y arquitecturas RAG</a>
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementa la generación aumentada por recuperación (RAG) con Azure OpenAI Service: Aprende a usar tus propios datos con Azure OpenAI Service. Este módulo de Microsoft Learn ofrece una guía completa para implementar RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluación y observabilidad en Microsoft Foundry</a>
 - <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Qué es Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Una guía completa sobre generación aumentada con recuperación basada en agentes – Noticias de generation RAG</a>
-
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: potencia tu RAG con reformulación de consultas y auto-consulta! Recetario de IA de código abierto de Hugging Face</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Añadiendo Capas Agentic a RAG</a>
-- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">El Futuro de los Asistentes de Conocimiento: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Cómo Construir Sistemas Agentic RAG</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Usando Microsoft Foundry Agent Service para escalar tus agentes de IA</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: una guía completa sobre la generación aumentada por recuperación basada en agentes – Noticias de generación RAG</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: ¡potencia tu RAG con la reformulación de consultas y la autoconsulta! Recetario de IA de código abierto de Hugging Face</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Añadir capas agentic a RAG</a>
+- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">El futuro de los asistentes de conocimiento: Jerry Liu</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Cómo crear sistemas Agentic RAG</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Usar Microsoft Foundry Agent Service para escalar tus agentes de IA</a>
 
 ### Artículos Académicos
 

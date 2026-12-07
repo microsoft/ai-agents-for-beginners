@@ -347,7 +347,7 @@ Two reasons. First, the receipt may need to be archived or transmitted in enviro
 <details>
 <summary>Answer</summary>
 
-The receipt immediately after the gap fails its predecessor-link check. Later receipts still link to their unchanged predecessors, and their signatures remain valid, but the notebook rejects every receipt after the gap because its signed sequence number no longer matches its position. To repair the presented sequence, the attacker would have to update and re-sign the affected receipts with the issuer's private key; signatures made with another key fail against the independently trusted issuer key.
+Every receipt that came after the deleted one. Their `previous_receipt_hash` fields no longer match the actual chain (because the receipt they referenced no longer exists, or the chain now points to a different predecessor). To hide the deletion, the attacker would have to re-sign every later receipt, which requires the issuer's private key. A re-signature with any other key fails when checked against the issuer's key.
 </details>
 
 **5. A receipt verifies cleanly. Does that prove the agent's action was correct, sound, or compliant with policy?**
@@ -422,7 +422,7 @@ This lesson covers single-receipt signing and hash-chained sequences. The same p
 ## Additional Resources
 
 - <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Signed Decision Receipts for Machine-to-Machine Access Control</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Responsible AI overview (Azure AI)</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Responsible AI for Microsoft Foundry</a>
 - <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)</a>
 - <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON Canonicalization Scheme (JCS)</a>
 - <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Certificate Transparency</a> (Merkle-tree construction used by selective-disclosure receipts)

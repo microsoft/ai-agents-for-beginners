@@ -87,9 +87,9 @@ Remove-Item -Recurse -Force .git
 
 This course offers a series of Jupyter Notebooks that you can run with to get hands-on experience building AI Agents.
 
-The code samples use **Microsoft Agent Framework (MAF)** with the `FoundryChatClient`, which connects to **Microsoft Foundry Agent Service V2** (the Responses API) through **Microsoft Foundry**.
+The Foundry notebooks use **Microsoft Agent Framework (MAF)**. `FoundryChatClient` sends requests to the **Responses API on your Foundry project**. The agent and its Python tools run in the kernel; calling `as_agent()` does not publish a hosted agent.
 
-All Python notebooks are labelled `*-python-agent-framework.ipynb`.
+The instructions below apply to the `*-python-agent-framework.ipynb` notebooks. Other Python samples, including the separate Azure OpenAI and local-model notebooks, have their own prerequisites.
 
 ## Requirements
 
@@ -146,11 +146,11 @@ Make sure that you are using the right version of Python in VSCode.
 
 ### Step 1: Create a Microsoft Foundry Project
 
-You need a Microsoft Foundry **project** with a deployed model to run the notebooks. Create the project directly in the current Microsoft Foundry experience; a hub is not required.
+You need a Microsoft Foundry **project** with a deployed model to run the notebooks. If you already have access to one, skip to Step 2. Otherwise, create the project in the current Microsoft Foundry experience; a hub is not required.
 
 1. Go to [ai.azure.com](https://ai.azure.com) and sign in with your Azure account.
 2. Select **Create project** and follow the prompts to create your project.
-3. In the project, deploy a model (e.g., `gpt-5-mini`) from **Models + Endpoints** → **Deploy model**.
+3. In the project, go to **Build** → **Models**, select a supported model and deploy it.
 
 ### Step 2: Retrieve Your Project Endpoint and Model Deployment Name
 
@@ -160,35 +160,36 @@ From your project in the Microsoft Foundry portal:
 
 ![Project Connection String](../../../translated_images/en/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **Model Deployment Name** — Go to **Models + Endpoints**, select your deployed model, and note the **Deployment name** (e.g., `gpt-5-mini`).
+- **Model Deployment Name** — Go to **Build** → **Models**, select your deployed model and note its deployment name.
 
 ### Step 3: Sign in to Azure with `az login`
 
-Most notebooks authenticate through your **Azure CLI sign-in** — using `AzureCliCredential` or `DefaultAzureCredential` (both pick up your `az login` session) from the `azure-identity` package — so they do not require API keys. A few lessons and optional integrations use API keys; check each lesson's prerequisites for any additional environment variables. This requires you to be signed in via the Azure CLI.
+Run `az login` in a terminal **on the machine or in the Codespace that runs your Jupyter kernel**. Choose the subscription containing the project from Step 1.
 
-1. **Install the Azure CLI** if you haven't already: [aka.ms/installazurecli](https://aka.ms/installazurecli)
+#### Personal Microsoft accounts
 
-2. **Sign in** by running:
+A personal Microsoft account (such as `@hotmail.com` or `@outlook.com`) with an Azure free or pay-as-you-go subscription can use these notebooks. You do **not** need a work or school account or a new tenant. Your subscription is already associated with a Microsoft Entra tenant, often called **Default Directory**. You still need an available model deployment and quota; model calls can incur charges.
 
-    ```bash
-    az login
-    ```
+In the Azure portal, switch to the directory containing your subscription and copy **Microsoft Entra ID → Overview → Tenant ID**. If the CLI already has the right subscription selected, `az account show --query tenantId -o tsv` gives the same ID. Replace the placeholders below (including the angle brackets):
 
-    Or if you're in a remote/Codespace environment without a browser:
+```azurecli
+az login --tenant "<tenant-id>"
+az account set --subscription "<subscription-id>"
+```
 
-    ```bash
-    az login --use-device-code
-    ```
+> **Why `az login`?** These notebooks use `AzureCliCredential` so they use the CLI identity you chose, not another account cached by your editor. No model API key is required. Normally you do **not** pass `--scope`: the SDK requests a token for the service. If the CLI explicitly asks you to sign in again for the Foundry audience, use `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. Keep the `https://` prefix.
 
-3. **Select your subscription** if prompted — choose the one containing your Foundry project.
+#### Give the learner access to the project
 
-4. **Verify** you're signed in:
+To run these notebooks against an existing deployment, use **Foundry User** (formerly **Azure AI User**) on the **Foundry project**, or equivalent data-plane permissions inherited from its parent resource. This role supports project inference and building agents. Permission to view or manage the Azure resource does not by itself grant data-plane access. Creating a project and deploying a model in Step 1 are separate administrative tasks.
 
-    ```bash
-    az account show
-    ```
+In the project's **Access control (IAM)**, check the learner's access before adding a role. If needed, ask someone with permission to assign roles at that scope (for example, an **Owner** there) to run the following command. Use the learner's **user object ID in the project's tenant**, not their email, tenant ID or subscription ID. The learner can get it after sign-in with `az ad signed-in-user show --query id -o tsv`. Copy the project's full Azure **resource ID** (ending in `/accounts/<account>/projects/<project>`) from its portal properties; it is **not** the HTTPS endpoint.
 
-> **Why `az login`?** The notebooks authenticate using `AzureCliCredential` (or `DefaultAzureCredential`, which also picks up your Azure CLI sign-in) from the `azure-identity` package. This means your Azure CLI session provides the credentials — no API keys or secrets in your `.env` file. This is a [security best practice](https://learn.microsoft.com/azure/developer/ai/keyless-connections).
+```azurecli
+az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
+```
+
+This is the stable role ID recommended in [Microsoft Learn: role-based access control for Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry). Allow a few minutes for a new assignment to take effect.
 
 ### Step 4: Create Your `.env` File
 
@@ -207,14 +208,15 @@ Copy-Item .env.example .env
 Open `.env` and fill in these two values:
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-project>.services.ai.azure.com/api/projects/<your-project-id>
+AZURE_AI_PROJECT_ENDPOINT=https://<your-foundry-account>.services.ai.azure.com/api/projects/<your-project-name>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 ```
 
 | Variable | Where to find it |
 |----------|-----------------|
 | `AZURE_AI_PROJECT_ENDPOINT` | Foundry portal → your project → **Overview** page |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portal → **Models + Endpoints** → your deployed model's name |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portal → **Build** → **Models** → your deployed model's deployment name |
+| `AZURE_TENANT_ID` (optional) | Set to the tenant ID from Step 3 to pin token requests to the project's directory. Leave unset to use the active CLI directory. |
 
 That's it for most lessons! The notebooks will authenticate automatically through your `az login` session.
 
@@ -224,13 +226,20 @@ That's it for most lessons! The notebooks will authenticate automatically throug
 pip install -r requirements.txt
 ```
 
-We recommend running this inside the virtual environment you created earlier.
+Run this inside the virtual environment you created earlier, then select that environment as the notebook's Jupyter kernel.
 
-## Optional Setup: Azure AI Search (Lessons 5 and 16)
+### Verify your setup
 
-The Lesson 5 (Agentic RAG) and Lesson 16 notebooks run out of the box with an **in-memory knowledge base** — no extra Azure resources needed. If you want to back them with a real **Azure AI Search** index, note that the **Lesson 16 notebook currently uses key-based authentication**: it switches from in-memory search to Azure AI Search only when **both** `AZURE_SEARCH_SERVICE_ENDPOINT` **and** `AZURE_SEARCH_API_KEY` are set, and otherwise stays on in-memory search — so to run it against a real index you must set the admin key as well. Keyless authentication with Microsoft Entra ID (RBAC) is the recommended approach for your own production code, consistent with the `az login` flow used everywhere else in this course.
+- [ ] Run `az account show` in the kernel's environment. Check `tenantId` and the subscription `id` against the directory and subscription shown for the Foundry project in the Azure portal.
+- [ ] Run `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`. A timestamp means Entra issued a Foundry token; the query avoids printing the token itself. This does **not** test project permissions.
+- [ ] Open that subscription's Foundry resource and project. Compare its **Overview → Project endpoint** with `AZURE_AI_PROJECT_ENDPOINT` in your `.env`, including the account hostname and `/api/projects/<project-name>`. Check the deployment name in that same project. The URL alone does not identify the subscription or tenant.
+- [ ] After `az login`, `az account set` or an `.env` edit, restart the Jupyter kernel, then run the notebook from the first cell. The preflight checks configuration and token acquisition; the first agent run checks service access. Do not share tokens or unredacted account output when asking for help.
 
-The RBAC steps below apply to the setup-guide samples and your own code. They do not enable keyless authentication in the Lesson 16 notebook; Lesson 16 still requires both the endpoint and admin key to use Azure AI Search.
+## Optional Setup: Foundry IQ (Azure AI Search; Lessons 5 and 16)
+
+Lessons 5 and 16 use an **in-memory knowledge base** by default. Lesson 5 never contacts a Search service. Lesson 16 switches to an existing index only when **both** `AZURE_SEARCH_SERVICE_ENDPOINT` and `AZURE_SEARCH_API_KEY` are set. It only queries the index, so use a **query key**, not an admin key. See the [Lesson 16 prerequisites](../16-deploying-scalable-agents/README.md#prerequisites) for the index fields.
+
+The RBAC steps below apply to the separate index-creation guide and your own code. Skip them for the lesson notebooks; they do not enable keyless Search in Lesson 16.
 
 1. **Enable role-based access** on your search service:
 
@@ -250,15 +259,15 @@ The RBAC steps below apply to the setup-guide samples and your own code. They do
 | Variable | Where to find it |
 |----------|-----------------|
 | `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure portal → your **Azure AI Search** resource → **Overview** → URL |
-| `AZURE_SEARCH_API_KEY` | Required (with the endpoint) to enable Azure AI Search in the Lesson 16 notebook, which uses key-based auth. Azure portal → **Settings** → **Keys** → primary admin key |
+| `AZURE_SEARCH_API_KEY` | For the optional Lesson 16 integration: Azure portal → your search service → **Settings** → **Keys** → **Manage query keys** |
 
 > **Why keyless?** Admin keys grant full write access to your search service and can leak via `.env` files. With RBAC, your `az login` identity is used instead — the same keyless Entra ID pattern the course notebooks use (via `AzureCliCredential` / `DefaultAzureCredential`). See [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac).
 
 See the [Azure AI Search setup guide](./AzureSearch.md) for full index-creation samples in Python and .NET.
 
-## Additional Setup for Lessons that Call Azure OpenAI Directly (Lessons 6 and 8)
+## Additional Setup for Notebooks that Call Azure OpenAI Directly
 
-Some notebooks in lessons 6 and 8 call **Azure OpenAI** directly (using the **Responses API**) instead of going through a Microsoft Foundry project. These samples previously used GitHub Models, which is deprecated and does not support the Responses API. Add these variables to your `.env` file:
+The Azure OpenAI variant in Lesson 2 and the system-message notebook in Lesson 6 call **Azure OpenAI** directly instead of going through a Foundry project. Only set the following variables for samples that use them; they are not required for `*-python-agent-framework.ipynb`.
 
 | Variable | Where to find it |
 |----------|-----------------|
@@ -361,13 +370,33 @@ agent = chat_client.as_agent(
 
 ## Additional Setup for Lesson 8 (Bing Grounding Workflow)
 
-The conditional workflow notebook in lesson 8 uses **Bing grounding** via Microsoft Foundry. If you plan to run that sample, add this variable to your `.env` file:
+The conditional workflow sample in Lesson 8 uses **Grounding with Bing Search**. It requires a separate, paid Bing resource connected to your Foundry project, as well as a model deployment that supports the tool. Ask a project administrator to provision and connect the resource; day-to-day notebook users only need permission to use the existing project connection. See [Grounding agents with Bing Search tools](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) for the current setup steps.
+
+Set this variable in `.env` if you plan to run the sample:
 
 | Variable | Where to find it |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | Microsoft Foundry portal → your project → **Management** → **Connected resources** → your Bing connection → copy the connection ID |
+| `BING_CONNECTION_ID` | In your Foundry project, open **Connections**, select the Bing Search connection, and copy its full project connection ID. See the [Bing Search setup guide](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
 
 ## Troubleshooting
+
+### “Authentication failed against tenant” or AADSTS errors
+
+Check the project's directory, then run `az login --tenant "<tenant-id>"` and select its subscription again. If you set `AZURE_TENANT_ID`, it must match. Complete any interactive MFA or consent prompt. If the error persists, use the specific AADSTS code to diagnose it; creating a new directory does not grant access to the existing project.
+
+### 401 or 403 PermissionDenied
+
+A **401** usually means the service did not accept the token: check sign-in, tenant, project endpoint and token audience in [Verify your setup](#verify-your-setup). A **403** after successful token acquisition usually means the signed-in principal lacks **Foundry User** on that project. Check the effective assignment, scope and propagation time before retrying. A successful direct Azure OpenAI model call does not prove access to Foundry Agent Service.
+
+### The terminal works but the notebook does not
+
+In VS Code, use **Select Kernel** to choose the Python environment where you installed `requirements.txt`. Check `import sys; print(sys.executable)` in the notebook if unsure. A local terminal, remote kernel and Codespace can each have different CLI sessions. Sign in where the kernel runs, check for stale shell variables overriding `.env`, restart the kernel and rerun from the first cell. The VS Code Azure account may differ from `az account show`; these notebooks deliberately use the latter.
+
+If a different sample uses `DefaultAzureCredential`, [its credential chain](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) can select an environment-configured service principal, managed identity or cached VS Code identity before the CLI. Check which identity has the project role. For a local CLI-based exercise, use `AzureCliCredential` rather than assigning permissions to an unintended identity.
+
+### The sign-in window fails on Windows or cannot open remotely
+
+For a Windows Web Account Manager (WAM) error, try browser sign-in: run `az config set core.enable_broker_on_windows=false`, then `az login --tenant "<tenant-id>"`. Set the option back to `true` to restore WAM. For Codespaces, SSH or another environment without a browser, run `az login --tenant "<tenant-id>" --use-device-code` **in the remote terminal** and follow its instructions. See [interactive Azure CLI sign-in](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
 
 ### SSL Certificate Verification Errors on macOS
 
@@ -386,21 +415,7 @@ This is a known issue with Python on macOS where the system SSL certificates are
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**Option 2: Use `connection_verify=False` in your notebook (for GitHub Models notebooks only)**
-
-In the Lesson 6 notebook (`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`), a commented-out workaround is already included. Uncomment `connection_verify=False` when you hit certificate errors:
-
-```python
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-    connection_verify=False,  # Disable SSL verification if you encounter certificate errors
-)
-```
-
-> **⚠️ Warning:** Disabling SSL verification (`connection_verify=False`) reduces security by skipping certificate validation. Use this only as a temporary workaround in development environments. Never use it in production.
-
-**Option 3: Install and use `truststore`**
+**Option 2: Install and use `truststore`**
 
 ```bash
 pip install truststore

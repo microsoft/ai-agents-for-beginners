@@ -8,6 +8,8 @@ Cette leçon offre un aperçu complet de l’Agentic Retrieval-Augmented Generat
 
 ## Introduction
 
+Pour le [bloc-notes Python](./code_samples/05-python-agent-framework.ipynb), effectuez la [configuration du bloc-notes Foundry](../00-course-setup/README.md#verify-your-setup). Sa base de connaissances est en mémoire : aucun service Azure AI Search, index ou clé n'est nécessaire.
+
 Cette leçon couvrira
 
 - **Comprendre l’Agentic RAG :** Apprenez le paradigme émergent de l’IA où de grands modèles de langage (LLM) planifient de manière autonome leurs prochaines étapes tout en extrayant des informations de sources de données externes.
@@ -120,16 +122,15 @@ Rejoignez le [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 
 
 ## Ressources supplémentaires
 
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implémentez la Retrieval Augmented Generation (RAG) avec Azure OpenAI Service : Apprenez à utiliser vos propres données avec le service Azure OpenAI. Ce module Microsoft Learn fournit un guide complet sur la mise en œuvre de RAG</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Évaluation des applications d’IA générative avec Microsoft Foundry : Cet article couvre l’évaluation et la comparaison des modèles sur des ensembles de données publiques, y compris les applications Agentic AI et les architectures RAG</a>
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implémenter la génération augmentée par récupération (RAG) avec Azure OpenAI Service : découvrez comment utiliser vos propres données avec Azure OpenAI Service. Ce module Microsoft Learn fournit un guide complet sur l’implémentation de la RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Évaluation et observabilité dans Microsoft Foundry</a>
 - <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Qu’est-ce que l’Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG : Guide complet de la génération augmentée par récupération basée sur agents – News from generation RAG</a>
-
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG : donnez un coup de pouce à votre RAG avec la reformulation de requêtes et l'auto-interrogation ! Recette IA Open-Source Hugging Face</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Ajout de couches agentiques à RAG</a>
-- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Le futur des assistants de connaissance : Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Comment construire des systèmes RAG agentiques</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Utiliser Microsoft Foundry Agent Service pour scaler vos agents IA</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG : guide complet de la génération augmentée par récupération fondée sur des agents – Actualités de la génération RAG</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG : décuplez les capacités de votre RAG grâce à la reformulation des requêtes et à l’auto-interrogation ! Livre de recettes d’IA open source de Hugging Face</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Ajouter des couches agentiques à la RAG</a>
+- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">L’avenir des assistants de connaissances : Jerry Liu</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Comment créer des systèmes Agentic RAG</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Utiliser Microsoft Foundry Agent Service pour faire évoluer vos agents d’IA</a>
 
 ### Articles académiques
 

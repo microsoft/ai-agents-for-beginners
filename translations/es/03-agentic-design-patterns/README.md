@@ -88,6 +88,8 @@ Imagina que estás diseñando un agente de viajes, aquí te mostramos cómo podr
 
 ## Códigos de ejemplo
 
+Usa el mismo inicio de sesión de CLI, proyecto de Foundry e implementación del modelo que en las lecciones 01 y 02. Si se produce un error de credenciales, comprueba el [inquilino, la suscripción y el rol del proyecto](../00-course-setup/README.md#verify-your-setup) antes de cambiar de cuenta.
+
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 

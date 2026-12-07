@@ -8,6 +8,8 @@ Dès que vous commencez à travailler sur un projet impliquant plusieurs agents,
 
 ## Introduction
 
+Le [bloc-notes multi-agent](./code_samples/08-python-agent-framework.ipynb) utilise un seul déploiement Foundry pour tous les agents. Effectuez la [configuration du cours](../00-course-setup/README.md#verify-your-setup) ; aucune connexion Bing n’est nécessaire pour ce bloc-notes.
+
 Dans cette leçon, nous cherchons à répondre aux questions suivantes :
 
 - Dans quels scénarios les multi-agents sont-ils applicables ?
@@ -188,8 +190,8 @@ Rejoignez le [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 
 
 ## Ressources supplémentaires
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Documentation Microsoft Agent Framework</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Modèles de conception agentiques</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Documentation de Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Modèles de conception agentique</a>
 
 
 ## Leçon précédente

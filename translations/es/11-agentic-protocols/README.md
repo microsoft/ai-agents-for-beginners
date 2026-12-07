@@ -80,6 +80,10 @@ Mientras que MCP se enfoca en conectar LLMs con herramientas, el **protocolo Age
 
 Examinaremos los componentes y beneficios de A2A, junto con un ejemplo de cómo podría aplicarse en nuestra aplicación de viajes.
 
+El [cuaderno del agente de viajes](./code_samples/11-a2a-agent-framework.ipynb) intercambia mensajes entre agentes en un único proceso de Python. Utiliza la [configuración estándar del curso](../00-course-setup/README.md), no un cliente ni un servidor A2A.
+
+Para conectarte a un agente A2A remoto, instala los [requisitos opcionales de A2A](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) en el mismo entorno. Desde la raíz del repositorio, ejecuta `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Esto instala el adaptador `agent-framework-a2a` de vista previa de Microsoft y la biblioteca de protocolo compatible `a2a-sdk`. Consulta [Conectarse a un agente A2A](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) para ver un ejemplo de cliente.
+
 ### Componentes Básicos de A2A
 
 A2A se enfoca en habilitar la comunicación entre agentes y hacer que trabajen juntos para completar una subtarea del usuario. Cada componente del protocolo contribuye a esto:
@@ -169,9 +173,10 @@ Consideremos de nuevo nuestro sitio web de reservas de viajes, pero esta vez, al
 
 ## Recursos
 
-- [MCP para Principiantes](https://aka.ms/mcp-for-beginners)  
-- [Documentación de MCP](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
-- [Repositorio NLWeb](https://github.com/nlweb-ai/NLWeb)
+- [MCP para principiantes](https://aka.ms/mcp-for-beginners)  
+- [Herramientas MCP de Agent Framework](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Migrar al SDK MCP 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [Repositorio de NLWeb](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Lección Anterior
