@@ -5,6 +5,8 @@
 
 ## Introduction
 
+The [Python notebook](./code_samples/09-python-agent-framework.ipynb) runs in a Foundry project using your CLI sign-in. Follow the [course setup](../00-course-setup/README.md#verify-your-setup); the API key shown in a separate example below is not required for the notebook.
+
 Welcome to the lesson on metacognition in AI agents! This chapter is designed for beginners who are curious about how AI agents can think about their own thinking processes. By the end of this lesson, you'll understand key concepts and be equipped with practical examples to apply metacognition in AI agent design.
 
 ## Learning Goals

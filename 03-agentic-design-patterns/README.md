@@ -88,6 +88,8 @@ Imagine you are designing a Travel Agent, here is how you could think about usin
 
 ## Sample Codes
 
+Use the same CLI sign-in, Foundry project and model deployment as Lessons 01 and 02. If a credential error occurs, check the [tenant, subscription and project role](../00-course-setup/README.md#verify-your-setup) before changing accounts.
+
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 

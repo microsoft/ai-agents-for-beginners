@@ -8,7 +8,7 @@ from mcp.types import JSONRPCMessage, JSONRPCNotification
 
 
 def message(method: str) -> JSONRPCMessage:
-    return JSONRPCMessage(root=JSONRPCNotification(jsonrpc="2.0", method=method))
+    return JSONRPCNotification(jsonrpc="2.0", method=method)
 
 
 class SimpleEventStoreTests(unittest.IsolatedAsyncioTestCase):

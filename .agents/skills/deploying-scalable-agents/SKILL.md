@@ -87,8 +87,8 @@ silent). Use the [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke
 action via [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
 with the catalog in [`tests/`](../../../tests/README.md). The runner POSTs each
 prompt to `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
-and asserts on the reply text. The identity needs the **Azure AI User** role at
-Foundry project scope; the token audience must be `https://ai.azure.com/`.
+and asserts on the reply text. Use **Foundry Agent Consumer** on the agent, or
+on the project for multiple agents. Request a token for the Foundry audience.
 
 Layer the gates: **smoke test** (reachable/responding, every deploy) → **offline
 evaluation** (good enough to ship, before promotion) → **online evaluation** (how

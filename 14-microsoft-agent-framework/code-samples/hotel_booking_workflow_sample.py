@@ -200,7 +200,7 @@ async def main() -> None:
         print("Using MiniMax provider")
     elif azure_openai_endpoint:
         # Azure OpenAI (Responses API). Sign in with `az login` for keyless Entra ID auth.
-        # GitHub Models is deprecated (retiring July 2026) and does not support the Responses API.
+        # GitHub Models retired in July 2026 and does not support the Responses API.
         chat_client = OpenAIChatClient(
             azure_endpoint=azure_openai_endpoint,
             credential=AzureCliCredential(),

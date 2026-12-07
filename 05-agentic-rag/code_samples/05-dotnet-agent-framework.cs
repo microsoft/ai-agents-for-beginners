@@ -1,83 +1,82 @@
 #!/usr/bin/dotnet run
-#:package Microsoft.Extensions.AI@9.9.1
-#:package Azure.AI.Agents.Persistent@1.2.0-beta.5
-#:package Azure.Identity@1.15.0
-#:package System.Linq.Async@6.0.3
-#:package Microsoft.Agents.AI.AzureAI@1.0.0-preview.251001.3
-#:package Microsoft.Agents.AI@1.0.0-preview.251001.3
-#:package DotNetEnv@3.1.1
+#:package Azure.AI.Projects@3.0.0
+#:package Azure.Identity@1.21.0
+#:package Microsoft.Extensions.AI.OpenAI@10.11.0
+#:package Microsoft.Agents.AI@1.28.0
+#:package DotNetEnv@3.2.0
+#:property PublishAot=false
 
-using System;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using Azure.AI.Agents.Persistent;
+using Azure.AI.Extensions.OpenAI;
+using Azure.AI.Projects;
+using Azure.AI.Projects.Agents;
 using Azure.Identity;
-using Microsoft.Agents.AI;
 using DotNetEnv;
+using Microsoft.Agents.AI;
+using Microsoft.Extensions.AI;
+using OpenAI.Files;
+using OpenAI.Responses;
+using OpenAI.VectorStores;
 
-// Load environment variables
-Env.Load("../../../.env");
+// The stable SDK packages mark their vector store and project Responses APIs experimental.
+#pragma warning disable AAIP002, OPENAI001
 
-// Get Microsoft Foundry configuration
-var azure_foundry_endpoint = Environment.GetEnvironmentVariable("AZURE_AI_PROJECT_ENDPOINT") ?? throw new InvalidOperationException("AZURE_AI_PROJECT_ENDPOINT is not set.");
-var azure_foundry_model_id = Environment.GetEnvironmentVariable("AZURE_AI_MODEL_DEPLOYMENT_NAME") ?? "gpt-5-mini";
+Env.NoClobber().TraversePath().Load();
+var endpoint = Environment.GetEnvironmentVariable("AZURE_AI_PROJECT_ENDPOINT")
+    ?? throw new InvalidOperationException("AZURE_AI_PROJECT_ENDPOINT is not set.");
+var deployment = Environment.GetEnvironmentVariable("AZURE_AI_MODEL_DEPLOYMENT_NAME")
+    ?? throw new InvalidOperationException("AZURE_AI_MODEL_DEPLOYMENT_NAME is not set.");
 
-// Define document path
-string pdfPath = "./document.md";
+var project = new AIProjectClient(new Uri(endpoint), new AzureCliCredential());
+var files = project.ProjectOpenAIClient.GetOpenAIFileClient();
+var stores = project.ProjectOpenAIClient.GetVectorStoreClient();
+var agents = project.AgentAdministrationClient;
 
-// Helper function to open file stream
-async Task<Stream> OpenImageStreamAsync(string path)
+// File search is asynchronous: wait for this file, not just creation of the store.
+async Task IndexDocumentAsync(string storeId, string fileId)
 {
-    return await Task.Run(() => File.OpenRead(path));
+    using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
+    VectorStoreFile entry = await stores.AddFileToVectorStoreAsync(storeId, fileId, timeout.Token);
+    while (entry.Status == VectorStoreFileStatus.InProgress)
+    {
+        await Task.Delay(TimeSpan.FromSeconds(2), timeout.Token);
+        entry = await stores.GetVectorStoreFileAsync(storeId, fileId, timeout.Token);
+    }
+    if (entry.Status != VectorStoreFileStatus.Completed)
+        throw new InvalidOperationException($"File indexing ended with status {entry.Status}.");
 }
 
-// Open document stream
-var pdfStream = await OpenImageStreamAsync(pdfPath);
+const string instructions = """
+    Answer only from the uploaded document. Cite it explicitly when it supports the answer.
+    Do not use general knowledge or make assumptions. If the document does not answer the
+    question, say "I'm sorry, but the uploaded document does not contain the necessary
+    information to answer that question."
+    """;
 
-// Create Persistent Agents Client
-var persistentAgentsClient = new PersistentAgentsClient(azure_foundry_endpoint, new AzureCliCredential());
+OpenAIFile? file = null;
+VectorStore? store = null;
+ProjectsAgentVersion? version = null;
+try
+{
+    file = await files.UploadFileAsync("document.md", FileUploadPurpose.Assistants);
+    store = await stores.CreateVectorStoreAsync(new VectorStoreCreationOptions());
+    await IndexDocumentAsync(store.Id, file.Id);
 
-// Upload file
-PersistentAgentFileInfo fileInfo = await persistentAgentsClient.Files.UploadFileAsync(pdfStream, PersistentAgentFilePurpose.Agents, "demo.md");
-
-// Create vector store
-PersistentAgentsVectorStore fileStore =
-    await persistentAgentsClient.VectorStores.CreateVectorStoreAsync(
-        [fileInfo.Id],
-        metadata: new Dictionary<string, string>() { { "agentkey", bool.TrueString } });
-
-// Create RAG agent
-PersistentAgent agentModel = await persistentAgentsClient.Administration.CreateAgentAsync(
-    azure_foundry_model_id,
-    name: "DotNetRAGAgent",
-    tools: [new FileSearchToolDefinition()],
-    instructions: """
-        You are an AI assistant designed to answer user questions using only the information retrieved from the provided document(s).
-
-        - If a user's question cannot be answered using the retrieved context, **you must clearly respond**: 
-        "I'm sorry, but the uploaded document does not contain the necessary information to answer that question."
-        - Do not answer from general knowledge or reasoning. Do not make assumptions or generate hypothetical explanations.
-        - Do not provide definitions, tutorials, or commentary that is not explicitly grounded in the content of the uploaded file(s).
-        - If a user asks a question like "What is a Neural Network?", and this is not discussed in the uploaded document, respond as instructed above.
-        - For questions that do have relevant content in the document (e.g., Contoso's travel insurance coverage), respond accurately, and cite the document explicitly.
-
-        You must behave as if you have no external knowledge beyond what is retrieved from the uploaded document.
-        """,
-    toolResources: new()
+    var definition = new DeclarativeAgentDefinition(deployment)
     {
-        FileSearch = new()
-        {
-            VectorStoreIds = { fileStore.Id },
-        }
-    },
-    metadata: new Dictionary<string, string>() { { "agentkey", bool.TrueString } });
-
-// Get AI Agent
-AIAgent agent = await persistentAgentsClient.GetAIAgentAsync(agentModel.Id);
-
-// Create new thread
-AgentThread thread = agent.GetNewThread();
-
-// Run query
-Console.WriteLine(await agent.RunAsync("Can you explain Contoso's travel insurance coverage?", thread));
+        Instructions = instructions,
+        Tools = { ResponseTool.CreateFileSearchTool(vectorStoreIds: [store.Id]) }
+    };
+    version = await agents.CreateAgentVersionAsync("DotNetRAGAgent", new ProjectsAgentVersionCreationOptions(definition));
+    var responses = project.ProjectOpenAIClient.GetProjectResponsesClientForAgent(
+        new AgentReference(version.Name, version.Version));
+    AIAgent agent = responses.AsIChatClient().AsAIAgent();
+    AgentSession session = await agent.CreateSessionAsync();
+    Console.WriteLine(await agent.RunAsync("Can you explain Contoso's travel insurance coverage?", session));
+}
+finally
+{
+    // Delete only resources created by this run, not other versions of the agent.
+    if (version is not null) await agents.DeleteAgentVersionAsync(version.Name, version.Version);
+    if (store is not null) await stores.DeleteVectorStoreAsync(store.Id);
+    if (file is not null) await files.DeleteFileAsync(file.Id);
+}

@@ -12,6 +12,19 @@ This is done by:
 3. **Events Agent** - Based on the hackathon agents suggestion, the events agent will recommend relevant events from the AI Agent Hackathon series.
 ## Running the code 
 
+### Install dependencies
+
+This optional Chainlit UI uses Chainlit's built-in MCP integration. Chainlit
+2.12.0 currently requires `mcp<2`, while the course's other MCP samples use
+MCP SDK 2.3.0. Keep this demo in its own virtual environment:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
 ### Environment Variables
 
 This demo uses Microsoft Agent Framework, Azure OpenAI Service, the Github MCP Server and Azure AI Search.

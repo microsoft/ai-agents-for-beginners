@@ -40,8 +40,10 @@ This lesson assumes you have completed the earlier lessons and are comfortable w
 You will also need:
 
 - An **Azure subscription** and a **Microsoft Foundry project** with at least one deployed chat model.
-- The **Azure CLI** authenticated (`az login`).
+- The **Azure CLI** signed in to the project's directory, with **Foundry User** on the project. Follow the [course setup and sign-in checks](../00-course-setup/README.md#verify-your-setup).
 - Python 3.12+ and the packages in the repository [`requirements.txt`](../requirements.txt).
+
+One deployment and the in-memory policy data are enough for the whole notebook. To try two routing tiers, set `AZURE_AI_SMALL_MODEL` and `AZURE_AI_LARGE_MODEL` to actual deployment names in the same project. For optional Azure AI Search, supply both `AZURE_SEARCH_SERVICE_ENDPOINT` and a read-only query key in `AZURE_SEARCH_API_KEY`. The existing index (`contoso-policies`, or `AZURE_SEARCH_INDEX_NAME`) must contain searchable policy text and return it in a retrievable `content` field. The notebook queries the index; it does not create or populate it.
 
 ## From Prototype to Production: What Actually Changes
 
@@ -283,7 +285,7 @@ This repository ships a ready-to-use smoke-test pipeline built on the [AI Smoke 
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Run it from the **Actions** tab once your agent is deployed, supplying your Foundry project endpoint and agent name. The federated identity needs the **Azure AI User** role at Foundry project scope. Think of the layers as a pyramid: smoke tests (reachable and responding?) run on every deploy, offline evaluation (good enough to ship?) runs before promotion, and online evaluation (how is it doing in the wild?) runs continuously.
+Run it from the **Actions** tab once your agent is deployed, supplying your Foundry project endpoint and agent name. The federated identity calls the endpoint without modifying the agent: give it **Foundry Agent Consumer** on the agent, or on the project to test multiple agents. Think of the layers as a pyramid: smoke tests (reachable and responding?) run on every deploy, offline evaluation (good enough to ship?) runs before promotion, and online evaluation (how is it doing in the wild?) runs continuously.
 
 ## Knowledge Check
 
@@ -381,10 +383,10 @@ The next lesson takes the opposite journey: instead of scaling agents up into th
 
 ## Additional Resources
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry documentation</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service overview</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry documentation</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service overview</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Model Router in Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router in Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
 - <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>

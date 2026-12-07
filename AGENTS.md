@@ -8,13 +8,13 @@ This repository contains "AI Agents for Beginners" - a comprehensive educational
 - Python 3.12+
 - Jupyter Notebooks for interactive learning
 - AI Frameworks: Microsoft Agent Framework (MAF)
-- Azure AI Services: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Cloud platform: Microsoft Foundry and Microsoft Foundry Agent Service
 
 **Architecture:**
 - Lesson-based structure (00-18 directories)
 - Each lesson contains: README documentation, code samples (Jupyter notebooks), and images
 - Multi-language support via automated translation system
-- One Python notebook per lesson using Microsoft Agent Framework
+- Python notebooks across the lessons, primarily using Microsoft Agent Framework for cloud examples, with provider-specific and local-runtime exceptions
 
 ## Setup Commands
 
@@ -47,7 +47,8 @@ This repository contains "AI Agents for Beginners" - a comprehensive educational
 4. **Set up environment variables:**
    ```bash
    cp .env.example .env
-   # Edit .env with your API keys and endpoints
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
 ### Required Environment Variables
@@ -56,9 +57,9 @@ For **Microsoft Foundry** (Required):
 - `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry project endpoint
 - `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Model deployment name (e.g., gpt-5-mini)
 
-For **Azure AI Search** (Lesson 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search endpoint
-- `AZURE_SEARCH_API_KEY` - Azure AI Search API key
+For the **optional search integration in Lesson 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) service endpoint
+- `AZURE_SEARCH_API_KEY` - Query key for an existing index. The Lesson 05 Python notebook uses in-memory data.
 
 Authentication: Run `az login` before running notebooks (uses `AzureCliCredential`).
 
@@ -83,7 +84,7 @@ Each lesson contains multiple Jupyter notebooks for different frameworks:
 
 **Microsoft Agent Framework + Microsoft Foundry:**
 - Requires Azure subscription
-- Uses `FoundryChatClient` for Agent Service V2 (agents visible in Foundry portal)
+- Uses `FoundryChatClient` for the project Responses API; `as_agent()` creates an in-process agent, not a portal resource.
 - Production-ready with built-in observability
 - File pattern: `*-python-agent-framework.ipynb`
 
@@ -244,9 +245,10 @@ Recommended progression through lessons:
 
 ### Framework Selection
 
-Choose framework based on your goals:
-- **All lessons**: Microsoft Agent Framework (MAF) with `FoundryChatClient`
-- **Agents register server-side** in Microsoft Foundry Agent Service V2 and are visible in the Foundry portal
+Choose framework and runtime based on your goals:
+- **Most cloud Python examples**: Microsoft Agent Framework (MAF) with `FoundryChatClient`; `as_agent()` creates an in-process agent.
+- **Exceptions**: Some samples call Azure OpenAI directly, and Lesson 17 uses Foundry Local. Check the lesson README for its prerequisites.
+- **Server-side prompt agents** require an explicit agent-version creation call. Hosting framework code is a separate deployment step; see Lessons 02 and 16.
 
 ### Getting Help
 
@@ -303,9 +305,10 @@ Format: `<lesson-number>-python-agent-framework.ipynb`
 ### Dependencies
 
 Key packages from `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Agent-to-Agent protocol support
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI services
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework and course integrations
+- `azure-ai-projects` - Microsoft Foundry projects and agent versions
 - `azure-identity` - Azure authentication (AzureCliCredential)
 - `azure-search-documents` - Azure AI Search integration
 - `mcp[cli]` - Model Context Protocol support
+
+Optional remote A2A clients use `agent-framework-a2a` and `a2a-sdk`, pinned separately in `11-agentic-protocols/code_samples/requirements-a2a.txt`.

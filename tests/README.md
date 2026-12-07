@@ -18,7 +18,9 @@ workflow.
    **Foundry project endpoint**.
 2. Add these repository secrets (Settings → Secrets and variables → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. The federated
-   identity needs the **Azure AI User** role at **Foundry project scope**.
+   identity only invokes the deployed agent; assign **Foundry Agent Consumer**
+   at agent scope, or at project scope if it tests several agents. It does not
+   need the developer's **Foundry User** role. See [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
 3. From the **Actions** tab, run **Smoke-test hosted agents** and choose the
    `tests_file` for the lesson, then supply the matching `agent_name` and
    `project_endpoint`.
