@@ -1,26 +1,25 @@
 # サンプル領収書フィクスチャ
 
-ノートブックを実行せずに検査するための、3つの事前生成された領収書ファイルです。
+ノートブックを実行せずに確認できる、あらかじめ生成された4つの領収書ファイル。
 
 | ファイル | 内容 |
 |---|---|
-| `01_valid_receipt.json` | `lookup_flights` ツール呼び出しの有効な署名済み領収書。検証は True を返します。 |
-| `02_tampered_receipt.json` | 署名後に1つのフィールドが変更された同じ領収書。検証は False を返します。 |
-| `03_chain_three_receipts.json` | `previous_receipt_hash` で前の領収書にリンクされた、3つの有効な領収書（検索、保持、予約）のチェーン。 |
+| `01_valid_receipt.json` | 有効な署名済みレシート。対象は `lookup_flights` ツール呼び出し。検証結果はTrue。 |
+| `02_tampered_receipt.json` | 署名後に1つのフィールドを変更した同じレシート。検証結果はFalse。 |
+| `03_chain_three_receipts.json` | 有効なレシート3件の連鎖で、 (search、hold、book) で構成され、 `previous_receipt_hash` それぞれが前のレシートにリンクしています。 |
+| `04_resigned_receipt.json` | 改ざんした後、攻撃者が自身の公開鍵を埋め込んで再署名した同じレシート。内部の鍵で検証できますが、発行者の鍵では検証に失敗します。 |
 
-これらのフィクスチャは、ペイロードの正準JCSバイト列をEd25519で直接署名しています。
-SHA-256はコンテンツダイジェストと領収書チェーンのリンクには引き続き使われますが、
-署名前の追加プレハッシュとしては使われません。
+フィクスチャでは、ペイロードの正規化されたJCSバイト列に対してEd25519で直接署名しています。
+SHA-256は、コンテンツダイジェストとレシートチェーンのリンクには引き続き使用されますが、署名前の
+追加の事前ハッシュとしては使用されません。
 
 ## サンプルの検証
 
-`18-signed-receipts.ipynb` で、まずセットアップとセクション 1〜3 を実行してください。
-セクション 3 は `verify_chain` を定義します。セクション 1 と 2 だけでは不十分です。
-その後、新しいセルで次のブロックを実行してください。ノートブックの作業ディレクトリを
- `18-securing-ai-agents/code_samples` に設定してください。以下のフィクスチャパスは
-そのディレクトリに対する相対パスです。
-
-検証には、信頼できる経路で取得した発行者の公開鍵を使います。以下の例では、テスト用の発行者の公開鍵を固定しています。詳しくは[英語版の検証ガイド](../../../../../18-securing-ai-agents/code_samples/sample_receipts/README.md#verifying-the-samples)を参照してください。
+では `18-signed-receipts.ipynb`、まずSetupとセクション1〜3を実行してください。
+セクション3では `verify_chain`を定義しています。セクション1と2だけでは不十分です。
+次に、ノートブックの作業ディレクトリを
+に設定した状態で、新しいセルに以下のブロックを実行してください。フィクスチャのパスは `18-securing-ai-agents/code_samples`を基準とした相対パスです。
+そのディレクトリからの相対パスです。
 
 ```python
 import json
@@ -42,45 +41,67 @@ print(f"Tampered receipt: {verify_receipt(tampered, ISSUER_KEY)}")  # False
 chain = json.loads((fixture_dir / "03_chain_three_receipts.json").read_text(encoding="utf-8"))
 for r in verify_chain(chain, ISSUER_KEY):
     print(f"  Receipt {r['index']} ({r['tool']}): {'VALID' if r['overall_valid'] else 'INVALID'}")
+
+# The forgery. Verified against the key it carries, it passes. Against the
+# issuer's key, it fails. Only the second question is worth asking.
+forged = json.loads((fixture_dir / "04_resigned_receipt.json").read_text(encoding="utf-8"))
+print(f"Forged, checked against its own key: "
+      f"{verify_receipt(forged, forged['signature']['public_key'])}")  # True
+print(f"Forged, checked against issuer key:  "
+      f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-### Jupyter を使わずに例を確認する
+### Jupyterを使わずにサンプルを確認する
 
-リポジトリのルートから、レッスンの依存関係をインストールして次を実行してください:
+リポジトリのルートから、レッスンの依存関係をインストールして、次を実行します。
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-これらのテストはノートブックの Python サンプルと、正確な README ブロックを実行します
-上記のものです。また、改ざんやピン留めされていないキーが検証器によって拒否されることも確認します。
-テストはノートブックの `%pip` セットアップセルをスキップします。なぜなら依存関係が
-別途インストールされるためです。ノートブックやフィクスチャは変更しません。
+これらのテストでは、ノートブック内のPythonの例と、上記のREADMEのブロックそのものを実行します。
+また、改ざんされた鍵とピン留めされていない鍵が検証器に拒否されることも確認します。テストではノートブックの
+をスキップします。依存関係は `%pip` セットアップセルをスキップします。依存関係は別途
+インストールされます。ノートブックやフィクスチャは変更しません。
 
 ## これらの生成方法
 
-フィクスチャはノートブックと同じコードパスを使い、1つの固定署名鍵と
-バイト再現性のための固定タイムスタンプがあります。再生成するには：
+フィクスチャは、ノートブックと同じコードパスを使用し、バイト単位で再現可能にするため、署名鍵とタイムスタンプを固定しています。再生成するには、
+以下を実行します。
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-（このディレクトリの `generate_fixtures.py` にスクリプトがあります。）
+(スクリプトは `generate_fixtures.py` このディレクトリにあります。)
+
+`../test_signed_receipts.py` では、これらすべてを自動的に確認します。
+ノートブックのコードを実行し、ノートブックの
+`verify_receipt` と `verify_chain`を使って4つのフィクスチャを検証し、フィクスチャを再生成したときに
+同一のバイト列になることを確認します。 `code_samples`:
+
+```bash
+python -m unittest test_signed_receipts
+```
 
 ## 生のJSONを調べて学生が学ぶこと
 
-生の領収書フォーマットを読むことで、ノートブック内のセルが常に提供しない直感が培われます。
-JSONをざっと見る学生はよく以下に気づきます：
+生のレシート形式を読むことで、ノートブックのセルだけでは必ずしも得られない直感が身につきます。
+JSONにざっと目を通すと、次の点に気づく学生がよくいます。
 
-1. 署名は不透明なbase64url文字列ですが、他のすべてのフィールドはプレーンな
-   読みやすいJSONです。署名は内容を暗号化しません；内容を証明します。
-2. `public_key` が領収書内に埋め込まれています。監査者は、(実際に
-   鍵が主張している発行者に属していると信頼する条件付きで；アイデンティティ
-   インフラのレッスンREADMEを参照) 他に何も必要ありません。
-3. 任意のフィールドの1文字を変更し、その後このファイルを
-   `02_tampered_receipt.json` と再比較することで、バイトレベルの仕組みが具体的に理解できます。
+1. 署名は不透明なbase64url文字列ですが、それ以外のフィールドはすべて
+   読みやすいJSONです。署名は内容を暗号化するのではなく、その内容を証明します。
+2. この `public_key` はレシートに埋め込まれているため、ファイルは
+   自己完結していますが、監査人が照合に使う鍵ではありません。次のものを比較してください。
+   `02_tampered_receipt.json` と `04_resigned_receipt.json`：どちらも署名後に変更されていますが、2つ目は攻撃者自身の鍵で再署名されているため、持ち込んでいる鍵で検証できます。埋め込み鍵が示すのは
+   署名後に変更されていましたが、2つ目は攻撃者が
+   持ち込んだ鍵で再署名されているため、そのファイルに含まれる鍵で検証できます。埋め込まれた鍵は、
+   ファイルの内部整合性を示すだけです。発行者が誰かを示すのは、
+   別途入手した鍵だけです。
+3. の外にある任意のフィールドの文字を1つ変更し、その後 `signature`、
+   このファイルと `02_tampered_receipt.json`を再比較すると、
+   バイトレベルの仕組みが具体的にわかります。
 
 ---
 

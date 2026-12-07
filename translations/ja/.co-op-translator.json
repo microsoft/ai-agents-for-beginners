@@ -588,8 +588,8 @@
     "language_code": "ja"
   },
   "18-securing-ai-agents/README.md": {
-    "original_hash": "c6433e2b62048d6ce1f29979208b8032",
-    "translation_date": "2026-11-02T14:44:38+09:00",
+    "original_hash": "82276c0b3a7e81b20dc464bc0b55b67b",
+    "translation_date": "2026-12-07T13:16:01+00:00",
     "source_file": "18-securing-ai-agents/README.md",
     "language_code": "ja"
   },
@@ -606,8 +606,8 @@
     "language_code": "ja"
   },
   "18-securing-ai-agents/code_samples/sample_receipts/README.md": {
-    "original_hash": "417c99ed7a3db15af5020c0b20a90917",
-    "translation_date": "2026-11-02T14:44:38+09:00",
+    "original_hash": "689c822d08e006a7bf86de2ca8a4f1b3",
+    "translation_date": "2026-12-07T13:16:48+00:00",
     "source_file": "18-securing-ai-agents/code_samples/sample_receipts/README.md",
     "language_code": "ja"
   },
@@ -658,30 +658,6 @@
     "translation_date": "2025-07-12T07:28:48+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "ja"
-  },
-  "__translation_failures__": {
-    "18-securing-ai-agents/README.md": {
-      "original_hash": "82276c0b3a7e81b20dc464bc0b55b67b",
-      "source_file": "18-securing-ai-agents/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-02T22:58:37+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "18-securing-ai-agents/code_samples/sample_receipts/README.md": {
-      "original_hash": "689c822d08e006a7bf86de2ca8a4f1b3",
-      "source_file": "18-securing-ai-agents/code_samples/sample_receipts/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-02T23:12:26+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    }
   },
   "tests/README.md": {
     "original_hash": "77b62539af9ac18820506113aee355f5",
