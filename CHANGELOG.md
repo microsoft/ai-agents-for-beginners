@@ -2,7 +2,7 @@
 
 All notable changes to the **AI Agents for Beginners** course are documented in this file.
 
-## [Unreleased]
+## [Released] — 2026-12-07
 
 ### Added
 
