@@ -588,8 +588,8 @@
     "language_code": "zh-TW"
   },
   "18-securing-ai-agents/README.md": {
-    "original_hash": "c6433e2b62048d6ce1f29979208b8032",
-    "translation_date": "2026-11-02T14:44:38+09:00",
+    "original_hash": "82276c0b3a7e81b20dc464bc0b55b67b",
+    "translation_date": "2026-12-07T14:25:09+00:00",
     "source_file": "18-securing-ai-agents/README.md",
     "language_code": "zh-TW"
   },
@@ -612,8 +612,8 @@
     "language_code": "zh-TW"
   },
   "AGENTS.md": {
-    "original_hash": "737f9afa39874d4ffdc44c6bd213b434",
-    "translation_date": "2026-07-18T06:00:47+00:00",
+    "original_hash": "7152c8002857425f6fb7c3144be51e11",
+    "translation_date": "2026-12-07T14:21:40+00:00",
     "source_file": "AGENTS.md",
     "language_code": "zh-TW"
   },
@@ -658,30 +658,6 @@
     "translation_date": "2025-07-12T07:28:42+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "zh-TW"
-  },
-  "__translation_failures__": {
-    "AGENTS.md": {
-      "original_hash": "7152c8002857425f6fb7c3144be51e11",
-      "source_file": "AGENTS.md",
-      "language_code": "zh-TW",
-      "failure_date": "2026-12-03T05:56:08+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.2.1.1 of 'AGENTS.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "18-securing-ai-agents/README.md": {
-      "original_hash": "82276c0b3a7e81b20dc464bc0b55b67b",
-      "source_file": "18-securing-ai-agents/README.md",
-      "language_code": "zh-TW",
-      "failure_date": "2026-12-03T06:16:24+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    }
   },
   "tests/README.md": {
     "original_hash": "77b62539af9ac18820506113aee355f5",

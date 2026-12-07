@@ -2,141 +2,141 @@
 
 ## 專案概覽
 
-此儲存庫包含「初學者的 AI 代理人」— 一門全面的教育課程，教授構建 AI 代理人所需的一切。該課程包含18個課程（編號00-18），涵蓋基礎知識、設計模式、框架、正式部署、本地/裝置代理人以及 AI 代理人的安全性。
+此存放庫包含「AI Agents for Beginners」，這是一門完整的教育課程，教授建置 AI 代理程式所需的一切。課程共 18 堂課 (編號為 00-18) 涵蓋基礎知識、設計模式、框架、生產環境部署、本機/裝置端代理程式，以及 AI 代理程式安全性。
 
-**主要技術：**
+**主要技術:**
 - Python 3.12+
-- 用於互動學習的 Jupyter 筆記本
+- 用於互動式學習的 Jupyter Notebook
 - AI 框架：Microsoft Agent Framework (MAF)
 - Azure AI 服務：Microsoft Foundry、Microsoft Foundry Agent Service V2
 
-**架構：**
-- 以課程為基礎的結構（00-15+ 資料夾）
-- 每個課程包含：README 文件、程式碼範例（Jupyter 筆記本）和圖片
-- 透過自動翻譯系統支援多語言
-- 每課一個使用 Microsoft Agent Framework 的 Python 筆記本
+**架構:**
+- 以課程為單位的結構 (00-18 目錄)
+- 每堂課包含：README 說明文件、程式碼範例 (Jupyter Notebook)和圖片
+- 透過自動化翻譯系統支援多種語言
+- 每堂課使用 Microsoft Agent Framework 提供一個 Python Notebook
 
-## 設置指令
+## 設定命令
 
-### 前置條件
-- Python 3.12 或更高版本
-- Azure 訂閱（用於 Microsoft Foundry）
-- 安裝且已登入 Azure CLI (`az login`)
+### 必要條件
+- Python 3.12 或更新版本
+- Azure 訂用帳戶 (用於 Microsoft Foundry)
+- 已安裝並完成驗證的 Azure CLI (`az login`)
 
 ### 初始設定
 
-1. **複製或分叉此儲存庫：**
+1. **複製或建立此存放庫的分支:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # 或者
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **建立並啟動 Python 虛擬環境：**
+2. **建立並啟用 Python 虛擬環境:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # 在 Windows 上：venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **安裝相依套件：**
+3. **安裝相依套件:**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **設定環境變數：**
+4. **設定環境變數:**
    ```bash
    cp .env.example .env
-   # 編輯 .env 並加入你的 API 金鑰和端點
+   # Edit .env with your API keys and endpoints
    ```
 
-### 必要環境變數
+### 必要的環境變數
 
-對於 **Microsoft Foundry**（必填）：
+適用於 **Microsoft Foundry** (必要項目):
 - `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry 專案端點
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - 模型部署名稱（例如 gpt-5-mini）
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - 模型部署名稱 (例如 gpt-5-mini)
 
-對於 **Azure AI Search**（第05課 - RAG）：
+適用於 **Azure AI Search** (第 05 課 - RAG):
 - `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search 端點
 - `AZURE_SEARCH_API_KEY` - Azure AI Search API 金鑰
 
-認證：執行筆記本前請先執行 `az login`（使用 `AzureCliCredential`）。
+驗證：執行 `az login` 再執行 Notebook (使用 `AzureCliCredential`).
 
 ## 開發工作流程
 
-### 執行 Jupyter 筆記本
+### 執行 Jupyter Notebook
 
-每個課程包含多個不同框架的 Jupyter 筆記本：
+每堂課都包含多個適用於不同框架的 Jupyter Notebook：
 
-1. **啟動 Jupyter：**
+1. **啟動 Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. <strong>前往某個課程目錄</strong>（例如 `01-intro-to-ai-agents/code_samples/`）
+2. <strong>前往課程目錄</strong> (例如： `01-intro-to-ai-agents/code_samples/`)
 
-3. **開啟並執行筆記本：**
+3. **開啟並執行 Notebook:**
    - `*-python-agent-framework.ipynb` - 使用 Microsoft Agent Framework (Python)
    - `*-dotnet-agent-framework.ipynb` - 使用 Microsoft Agent Framework (.NET)
 
 ### 使用 Microsoft Agent Framework
 
-**Microsoft Agent Framework + Microsoft Foundry：**
-- 需要 Azure 訂閱
-- 使用 `FoundryChatClient` 連接 Agent Service V2（在 Foundry 入口網站可見代理人）
-- 具備生產就緒的內建可觀測功能
-- 檔案模式：`*-python-agent-framework.ipynb`
+**Microsoft Agent Framework + Microsoft Foundry:**
+- 需要 Azure 訂用帳戶
+- 使用 `FoundryChatClient` 作為 Agent Service V2 (代理程式會顯示在 Foundry 入口網站中)
+- 具備內建可觀測性的生產環境就緒方案
+- 檔案命名模式： `*-python-agent-framework.ipynb`
 
 ## 測試說明
 
-這是一個教育性質的儲存庫，包含示範程式碼而非具有自動化測試的正式生產代碼。驗證設定及修改方法如下：
+這是一個以範例程式碼為主的教育型存放庫，而非附有自動化測試的生產程式碼。若要驗證您的設定與變更：
 
 ### 手動測試
 
-1. **測試 Python 環境：**
+1. **測試 Python 環境:**
    ```bash
-   python --version  # 應該是 3.12 以上
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **測試筆記本執行：**
+2. **測試 Notebook 執行:**
    ```bash
-   # 將筆記本轉換為腳本並執行（測試匯入）
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **驗證環境變數：**
+3. **驗證環境變數:**
    ```bash
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### 執行單一筆記本
+### 執行個別 Notebook
 
-在 Jupyter 中打開筆記本並依序執行程式碼區塊。每份筆記本均為獨立完整，包含：
-- 導入語句
-- 配置載入
-- 範例代理人實作
-- 預期輸出（Markdown 單元格）
+在 Jupyter 中開啟 Notebook，並依序執行儲存格。每個 Notebook 都可獨立使用，並包含：
+- 匯入陳述式
+- 設定載入
+- 代理程式實作範例
+- Markdown 儲存格中的預期輸出
 
-### 部署代理人的冒煙測試
+### 對已部署的代理程式進行冒煙測試
 
-對於以 Microsoft Foundry 託管代理人形式部署的課程（01、04、05、16），此儲存庫提供了位於 `tests/` 下的冒煙測試目錄，並由 `.github/workflows/smoke-test.yml` 工作流程透過 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) 操作執行。這是一種輕量的部署後檢查（代理人是否可訪問且符合基本提示預期？），補充第10與16課的評估管線。詳見 [tests/README.md](./tests/README.md) 以了解目錄、課程與代理人對應。第17課採本地 Foundry Local 運行，無託管端點，故透過直接執行其筆記本進行驗證。
+對於將代理程式部署為 Microsoft Foundry 託管代理程式的課程 (01, 04, 05, 16)，存放庫會在下列位置提供冒煙測試目錄： `tests/` 這些測試由 `.github/workflows/smoke-test.yml` 工作流程透過 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) 動作執行。這些測試是輕量級的部署後檢查 (用來確認代理程式是否可連線並遵循基本提示要求？)，並補充第 10 和第 16 課中的評估管線。請參閱 [tests/README.md](./tests/README.md) 以查看目錄、課程與代理程式的對應關係。第 17 課使用 Foundry Local 在本機執行，沒有託管端點，因此可直接執行該課的 Notebook 進行驗證。
 
 ## 程式碼風格
 
 ### Python 慣例
 
-- **Python 版本**：3.12+
-- <strong>代碼風格</strong>：遵循標準 Python PEP 8 慣例
-- <strong>筆記本</strong>：使用清晰的 Markdown 單元格說明概念
-- <strong>導入</strong>：依標準庫、第三方、本地分組
+- **Python 版本**: 3.12+
+- <strong>程式碼風格</strong>: 遵循標準 Python PEP 8 慣例
+- **Notebook**: 使用清楚的 Markdown 儲存格說明概念
+- <strong>匯入項目</strong>: 依標準程式庫、第三方程式庫、本機匯入項目分組
 
-### Jupyter 筆記本慣例
+### Jupyter Notebook 慣例
 
-- 程式碼區塊前加入描述性 Markdown 單元格
-- 筆記本中附加輸出範例以供參考
-- 使用符合課程內容的清晰變數名稱
-- 使筆記本執行順序線性（第1格→2格→3格...）
+- 在程式碼儲存格前加入描述性 Markdown 儲存格
+- 在 Notebook 中加入輸出範例以供參考
+- 使用符合課程概念的清楚變數名稱
+- 讓 Notebook 的執行順序保持線性 (儲存格 1 → 2 → 3...)
 
 ### 檔案組織
 
@@ -152,163 +152,163 @@
 
 ## 建置與部署
 
-### 建置文件
+### 建置說明文件
 
-此儲存庫使用 Markdown 格式文件：
-- 每個課程資料夾中的 README.md 檔案
-- 儲存庫根目錄主要 README.md
-- 透過 GitHub Actions 自動翻譯系統
+此存放庫使用 Markdown 撰寫說明文件：
+- 各課程資料夾中的 README.md 檔案
+- 存放庫根目錄中的主要 README.md
+- 透過 GitHub Actions 自動化翻譯系統
 
 ### CI/CD 管線
 
-位於 `.github/workflows/`：
+位於 `.github/workflows/`:
 
-1. **co-op-translator.yml** - 自動翻譯成超過50種語言
-2. **welcome-issue.yml** - 歡迎新議題創建者
-3. **welcome-pr.yml** - 歡迎新拉取請求貢獻者
+1. **co-op-translator.yml** - 自動翻譯成 50 多種語言
+2. **welcome-issue.yml** - 歡迎新建立問題的使用者
+3. **welcome-pr.yml** - 歡迎新的提取要求貢獻者
 
 ### 部署
 
-這是一個教學性質的儲存庫，無部署流程。用戶：
-1. 分叉或複製儲存庫
-2. 在本地或 GitHub Codespaces 執行筆記本
-3. 透過修改與實驗範例學習
+這是一個教育型存放庫，沒有部署流程。使用者可以：
+1. 建立存放庫的分支或複製存放庫
+2. 在本機或 GitHub Codespaces 中執行 Notebook
+3. 透過修改及實驗範例來學習
 
-## 拉取請求指南
+## 提取要求指南
 
 ### 提交前
 
-1. **測試您的修改：**
-   - 完整執行受影響的筆記本
-   - 確認所有程式碼區塊無錯誤執行
-   - 檢查輸出是否適當
+1. **測試您的變更:**
+   - 完整執行受影響的 Notebook
+   - 確認所有儲存格都能順利執行，不會發生錯誤
+   - 確認輸出內容恰當
 
-2. **文件更新：**
-   - 若新增概念請更新 README.md
-   - 在筆記本為較複雜程式碼加入註解
-   - 確保 Markdown 單元格能解釋目的
+2. **更新說明文件:**
+   - 若新增概念，請更新 README.md
+   - 為 Notebook 中複雜的程式碼新增註解
+   - 確保 Markdown 儲存格說明用途
 
-3. **檔案變更：**
-   - 避免提交 `.env` 檔案（使用 `.env.example`）
-   - 不提交 `venv/` 或 `__pycache__/` 目錄
-   - 範例展示時保持筆記本輸出
-   - 移除臨時檔案和備份筆記本（`*-backup.ipynb`）
+3. **檔案變更:**
+   - 避免提交 `.env` 檔案 (請使用 `.env.example`)
+   - 請勿提交 `venv/` 或 `__pycache__/` 目錄
+   - 保留能展示概念的 Notebook 輸出
+   - 移除暫存檔案和 Notebook 備份 (`*-backup.ipynb`)
 
 ### PR 標題格式
 
-使用具描述性的標題：
-- `[Lesson-XX] 新增 <概念> 範例`
-- `[Fix] 修正 lesson-XX README 打字錯誤`
-- `[Update] 改善 lesson-XX 程式碼範例`
-- `[Docs] 更新安裝說明`
+使用描述性標題：
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
 ### 必要檢查
 
-- 筆記本應無錯誤執行
-- README 文件應清晰且正確
-- 遵循儲存庫現有程式碼模式
-- 維持與其他課程一致性
+- Notebook 應能順利執行，不會發生錯誤
+- README 檔案應清楚且正確
+- 遵循存放庫中現有的程式碼模式
+- 與其他課程保持一致
 
-## 附加說明
+## 其他注意事項
 
 ### 常見問題
 
-1. **Python 版本不符：**
-   - 確保使用 Python 3.12+
-   - 部分套件可能不支援舊版
-   - 使用 `python3 -m venv` 指定 Python 版本
+1. **Python 版本不符:**
+   - 請確保使用 Python 3.12+
+   - 部分套件可能無法在較舊版本中運作
+   - 使用 `python3 -m venv` 明確指定 Python 版本
 
-2. **環境變數：**
-   - 永遠由 `.env.example` 建立 `.env`
-   - `.env` 檔案不應提交（已加入 `.gitignore`）
-   - 使用 `az login` 登入，執行免密多重身份驗證
+2. **環境變數:**
+   - 請務必建立 `.env` 來源為 `.env.example`
+   - 請勿提交 `.env` 檔案 (該檔案位於 `.gitignore`)
+   - 使用以下方式登入 `az login` 以進行 Entra ID 無金鑰驗證
 
-3. **套件衝突：**
-   - 使用全新虛擬環境
-   - 透過 `requirements.txt` 安裝套件，而非單獨安裝
-   - 某些筆記本需安裝附加套件，詳見 Markdown 單元格說明
+3. **套件衝突:**
+   - 使用全新的虛擬環境
+   - 從 `requirements.txt` 安裝，而非個別安裝套件
+   - 部分 Notebook 可能需要其 Markdown 儲存格中提到的其他套件
 
-4. **Azure 服務：**
-   - 需有效 Azure 訂閱
-   - 部分功能受區域限制
-   - 確認所部署的 Azure OpenAI 模型支援 Responses API
+4. **Azure 服務:**
+   - Azure AI 服務需要有效的訂用帳戶
+   - 部分功能僅適用於特定區域
+   - 請確保 Azure OpenAI 模型部署支援 Responses API
 
 ### 學習路徑
 
-推薦依序進行的課程：
-1. **00-course-setup** - 從此開始環境設定
-2. **01-intro-to-ai-agents** - 了解 AI 代理人基礎
-3. **02-explore-agentic-frameworks** - 學習不同框架
+建議依照以下順序逐步學習各課程：
+1. **00-course-setup** - 從這裡開始設定環境
+2. **01-intro-to-ai-agents** - 了解 AI 代理程式的基礎知識
+3. **02-explore-agentic-frameworks** - 認識不同的框架
 4. **03-agentic-design-patterns** - 核心設計模式
-5. 按編號順序繼續後續課程
+5. 接著依序學習編號課程
 
 ### 框架選擇
 
-根據目標選擇框架：
-- <strong>所有課程</strong>：使用 Microsoft Agent Framework (MAF) 搭配 `FoundryChatClient`
-- <strong>代理人伺服器端註冊</strong> 至 Microsoft Foundry Agent Service V2，代理人可在 Foundry 入口網站看到
+請根據您的目標選擇框架：
+- <strong>所有課程</strong>: Microsoft Agent Framework (MAF) 搭配 `FoundryChatClient`
+- <strong>代理程式會在伺服器端註冊</strong> 於 Microsoft Foundry Agent Service V2 中，並顯示在 Foundry 入口網站
 
-### 尋求協助
+### 取得協助
 
 - 加入 [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- 閱讀課程 README 文件取得具體指引
-- 查閱主 [README.md](./README.md) 了解課程概況
-- 參考 [Course Setup](./00-course-setup/README.md) 以獲得詳細設定說明
+- 如需特定指引，請參閱各課程的 README 檔案
+- 查看主要的 [README.md](./README.md) 以了解課程概覽
+- 請參閱 [課程設定](./00-course-setup/README.md) 以取得詳細的設定指示
 
-### 貢獻方式
+### 參與貢獻
 
-這是一個開放教育專案，歡迎貢獻：
-- 改進程式碼範例
-- 修正拼寫或錯誤
-- 增加解說註解
-- 建議新增課程主題
+這是一個開放的教育專案，歡迎貢獻：
+- 改善程式碼範例
+- 修正錯字或錯誤
+- 新增說明性註解
+- 提出新的課程主題
 - 翻譯成更多語言
 
-詳見 [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) 了解當前需求。
+請參閱 [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) 以了解目前需要協助的事項。
 
-## 專案特定內容
+## 專案特定背景資訊
 
 ### 多語言支援
 
-此儲存庫使用自動翻譯系統：
-- 支援超過50種語言
-- 翻譯存放於 `/translations/<lang-code>/` 目錄
-- 由 GitHub Actions 工作流程自動更新翻譯
-- 原始英語檔案位於儲存庫根目錄
+此存放庫使用自動化翻譯系統：
+- 支援 50 多種語言
+- 翻譯位於 `/translations/<lang-code>/` 目錄中
+- GitHub Actions 工作流程會處理翻譯更新
+- 原始檔案以英文提供，位於存放庫根目錄
 
 ### 課程結構
 
-每課遵循一致格式：
-1. 影片縮圖連結
-2. 書面課程內容（README.md）
-3. 多框架程式碼範例
-4. 學習目標與先修條件
-5. 額外學習資源連結
+每堂課都遵循一致的模式：
+1. 附連結的影片縮圖
+2. 書面課程內容 (README.md)
+3. 多種框架的程式碼範例
+4. 學習目標和先備條件
+5. 附有連結的額外學習資源
 
 ### 程式碼範例命名
 
-格式：`<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - 第1課，MAF Python
-- `14-sequential.ipynb` - 第14課，MAF 進階模式
-- `16-python-agent-framework.ipynb` - 第16課，生產用客戶支援代理人
-- `17-local-agent-foundry-local.ipynb` - 第17課，使用 Foundry Local + Qwen 的本地代理人
+格式： `<lesson-number>-python-agent-framework.ipynb`
+- `01-python-agent-framework.ipynb` - 第 1 課，MAF Python
+- `14-sequential.ipynb` - 第 14 課，MAF 進階模式
+- `16-python-agent-framework.ipynb` - 第 16 課，生產環境客戶支援代理程式
+- `17-local-agent-foundry-local.ipynb` - 第 17 課，搭配 Foundry Local + Qwen 的本機代理程式
 
 ### 特殊目錄
 
-- `translated_images/` - 翻譯用本地化圖片
-- `images/` - 英語原圖
-- `.devcontainer/` - VS Code 開發容器配置
+- `translated_images/` - 翻譯版本的在地化圖片
+- `images/` - 英文內容的原始圖片
+- `.devcontainer/` - VS Code 開發容器設定
 - `.github/` - GitHub Actions 工作流程與範本
 
 ### 相依套件
 
-`requirements.txt` 主要套件：
+主要套件來自 `requirements.txt`:
 - `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - 代理人間通訊協議支援
-- `azure-ai-inference`、`azure-ai-projects` - Azure AI 服務
-- `azure-identity` - Azure 認證（AzureCliCredential）
+- `a2a-sdk` - Agent-to-Agent 通訊協定支援
+- `azure-ai-inference`, `azure-ai-projects` - Azure AI 服務
+- `azure-identity` - Azure 驗證 (AzureCliCredential)
 - `azure-search-documents` - Azure AI Search 整合
-- `mcp[cli]` - 模型上下文協議支援
+- `mcp[cli]` - Model Context Protocol 支援
 
 ---
 
