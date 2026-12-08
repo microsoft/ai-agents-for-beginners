@@ -1,67 +1,67 @@
-# Vytváranie lokálnych AI agentov pomocou Microsoft Foundry Local a Qwen
+# Vytváranie lokálnych agentov AI pomocou Microsoft Foundry Local a Qwen
 
-![Vytváranie lokálnych AI agentov](../../../translated_images/sk/lesson-17-thumbnail.f86434c595a408fc.webp)
+![Vytváranie lokálnych agentov AI](../../../translated_images/sk/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Predchádzajúca lekcia škálovala agentov *hore* do cloudu. Táto ich posúva *dole* na jeden stroj. Na konci budete mať fungujúceho inžinierskeho asistenta, ktorý uvažuje, volá nástroje, číta vaše súbory a vyhľadáva vo vašej dokumentácii — **bez jediného volania inferencie do cloudu.**
+V predchádzajúcej lekcii sme agentov rozšírili *smerom nahor* do cloudu. Táto lekcia ich presúva *nadol* na jeden počítač. Na jej konci budete mať funkčného technického asistenta, ktorý uvažuje, volá nástroje, číta vaše súbory a vyhľadáva v dokumentácii — **bez jediného inferenčného volania do cloudu.**
 
-Prečo by ste to chceli? Tri dôvody, ktoré sa často objavujú v reálnej inžinierskej práci:
+Prečo by ste to chceli? V skutočnej technickej práci sa neustále stretávame s tromi dôvodmi:
 
-- **Súkromie.** Kód a dokumenty nikdy neopustia stroj. Žiadny prompt, žiadny úryvok, žiadne zákaznícke dáta neprechádzajú sieťovou hranicou.
-- **Náklady.** Lokálna inferencia nemá žiadne vyúčtovanie za token. Môžete iterovať celý deň za cenu elektriny.
-- **Offline.** V lietadle, v zabezpečenom zariadení alebo počas výpadku agent stále pracuje.
+- **Súkromie.** Kód a dokumenty nikdy neopustia počítač. Žiadny prompt, úryvok ani údaje zákazníkov neprekročia hranice siete.
+- **Náklady.** Lokálna inferencia nemá poplatok za tokeny. Môžete celý deň iterovať za cenu elektriny.
+- **Offline režim.** V lietadle, v zabezpečenom zariadení alebo počas výpadku agent stále funguje.
 
-Háčik je v tom, že vymieňate špičkový cloudový model za **Malý jazykový model (SLM)** bežiaci na vašom CPU, GPU alebo NPU. Táto lekcia je o budovaní agentov, ktorí sú *dobrí* v rámci tohto obmedzenia, namiesto predstierania, že obmedzenie neexistuje.
+Háčik je v tom, že vymieňate špičkový cloudový model za **malý jazykový model (SLM)** spustený na vašom CPU, GPU alebo NPU. Táto lekcia je o vytváraní agentov, ktorí sú v rámci tohto obmedzenia *dobrí*, namiesto predstierania, že toto obmedzenie neexistuje.
 
 ## Úvod
 
-Táto lekcia pokryje:
+Táto lekcia sa bude venovať:
 
-- **Malé jazykové modely (SLM)** — čo sú zač, kde vynikajú a kde nie.
-- **Microsoft Foundry Local** — runtime, ktorý sťahuje a obsluhuje modely priamo na zariadení cez **OpenAI-kompatibilné API**.
-- **Qwen modely s volaním funkcií** — SLM, ktoré spoľahlivo generujú volania nástrojov, čo umožňuje lokálnych *agentov* (nielen lokálny chat).
-- **Lokálne nástroje, lokálny RAG a lokálny MCP** — dávajú agentovi schopnosť bez cloudu.
-- **Hybridné vzory** — kedy udržať veci lokálne a kedy sa obrátiť na cloud.
+- **Malé jazykové modely (SLM)** — čo sú, v čom vynikajú a v čom nie.
+- **Microsoft Foundry Local** — prostrediu, ktoré sťahuje a poskytuje modely priamo v zariadení prostredníctvom **API kompatibilného s OpenAI**.
+- **Modelom Qwen s volaním funkcií** — SLM, ktoré spoľahlivo vytvárajú volania nástrojov, vďaka čomu sú možné lokálne *agenty* (nielen lokálny chat).
+- **Lokálnym nástrojom, lokálnemu RAG a lokálnemu MCP** — ako agentovi poskytnúť schopnosti bez cloudu.
+- **Hybridným vzorom** — kedy ponechať úlohy lokálne a kedy využiť cloud.
 
-## Ciele učenia
+## Ciele výučby
 
-Po dokončení tejto lekcie budete vedieť:
+Po absolvovaní tejto lekcie budete vedieť:
 
-- Vysvetliť kompromisy SLM a vybrať vhodné prípady použitia lokálnych agentov.
-- Lokálne obsluhovať Qwen model pomocou Foundry Local a pripojiť sa k nemu cez OpenAI-kompatibilný endpoint.
-- Postaviť agenta volajúceho nástroje, ktorý beží kompletne na vašom pracovnom stroji.
-- Pridať lokálny RAG na vaše vlastné dokumenty pomocou lokálnej vektorovej databázy (Chroma).
-- Pripojiť agenta k lokálnemu MCP serveru a uvažovať o hybridných lokálnych/cloudových dizajnoch.
+- Vysvetliť kompromisy pri používaní SLM a vybrať vhodné prípady použitia lokálnych agentov.
+- Lokálne poskytovať model Qwen pomocou Foundry Local a pripájať sa k nemu cez koncový bod kompatibilný s OpenAI.
+- Vytvoriť agenta, ktorý volá nástroje a beží výlučne na vašej pracovnej stanici.
+- Pridať lokálny RAG nad vlastnými dokumentmi pomocou lokálnej vektorovej databázy (Chroma).
+- Pripojiť agenta k lokálnemu serveru MCP a uvažovať o hybridných lokálnych/cloudových návrhoch.
 
 ## Predpoklady
 
-Táto lekcia predpokladá, že ste dokončili predchádzajúce lekcie a ste oboznámení s:
+Táto lekcia predpokladá, že ste absolvovali predchádzajúce lekcie a ovládate:
 
-- [Používanie nástrojov](../04-tool-use/README.md) (Lekcia 4) a [Agentický RAG](../05-agentic-rag/README.md) (Lekcia 5).
-- [Agentické protokoly / MCP](../11-agentic-protocols/README.md) (Lekcia 11).
-- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lekcia 14).
+- [Používanie nástrojov](../04-tool-use/README.md) (lekcia 4) a [Agentický RAG](../05-agentic-rag/README.md) (lekcia 5).
+- [Agentické protokoly / MCP](../11-agentic-protocols/README.md) (lekcia 11).
+- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (lekcia 14).
 
-Tiež budete potrebovať:
+Budete tiež potrebovať:
 
-- Vývojársky pracovný stroj. **8 GB RAM je reálny minimum**; 16 GB+ je pohodlných. GPU alebo NPU pomáha, ale nie je nevyhnutný.
-- Nainštalovaný **Microsoft Foundry Local** (pozri sekciu nastavenia nižšie).
-- Python 3.12+ a balíky v repozitári [`requirements.txt`](../../../requirements.txt), plus `foundry-local-sdk` (2.x), `openai` a `chromadb` pre túto lekciu.
+- Vývojársku pracovnú stanicu. **Realistickým minimom je 8 GB RAM**; 16 GB a viac poskytuje pohodlnú rezervu. GPU alebo NPU pomôže, ale nie je nevyhnutné.
+- Nainštalovaný **Microsoft Foundry Local** (pozrite si nižšie uvedenú časť o nastavení).
+- Python 3.12+ a balíky z repozitára [`requirements.txt`](../../../requirements.txt), ako aj `foundry-local-sdk` (2.x), `openai` a `chromadb` pre túto lekciu.
 
-## Malé jazykové modely: Správny nástroj pre lokálnu prácu
+## Malé jazykové modely: správny nástroj na lokálnu prácu
 
-Najnovší cloudový model má stovky miliárd parametrov a za ním stojí dátové centrum. SLM má niekoľko miliárd parametrov a musí sa zmestiť do RAM vášho notebooku. Tento rozdiel nastavuje jasné očakávania.
+Špičkový cloudový model má stovky miliárd parametrov a za sebou dátové centrum. SLM má niekoľko miliárd parametrov a musí sa zmestiť do pamäte RAM vášho notebooku. Tento rozdiel určuje jasné očakávania.
 
-**SLM sú dobré na:**
+**SLM sú dobré v:**
 
-- Štruktúrované, obmedzené úlohy — klasifikáciu, extrakciu, zhrnutie známeho dokumentu.
-- **Volanie nástrojov** — rozhodovanie, ktorú funkciu zavolať a s akými argumentmi.
-- Rýchlu, lacnú a súkromnú iteráciu na vlastných dátach.
+- Štruktúrovaných, ohraničených úlohách — klasifikácii, extrakcii a sumarizácii známeho dokumentu.
+- **Volaní nástrojov** — rozhodovaní, ktorú funkciu zavolať a s akými argumentmi.
+- Rýchlom, lacnom a súkromnom iterovaní s vlastnými údajmi.
 
 **SLM sú slabšie v:**
 
-- Otvorenom, viacstupňovom uvažovaní cez veľký kontext.
-- Širokých vedomostiach o svete (videli menej a viac zabúdajú).
+- Otvorenom, viacstupňovom uvažovaní nad rozsiahlym kontextom.
+- Širokých všeobecných znalostiach (videli toho menej a viac zabúdajú).
 
-Víťazná stratégia pre lokálnych agentov je teda: **nechajte SLM riadiť a nechajte nástroje odovzdávať ťažkú prácu.** Model nemusí *poznať* váš zdrojový kód — musí vedieť, kedy zavolať `read_file` a `search_docs`. To priamo hrá do silných stránok SLM.
+Víťazná stratégia pre lokálnych agentov je preto takáto: **nechajte SLM koordinovať a náročnú prácu prenechajte nástrojom.** Model nemusí *poznať* vašu kódovú základňu — potrebuje vedieť, kedy zavolať `read_file` a `search_docs`. To priamo využíva silné stránky SLM.
 
 ```mermaid
 flowchart LR
@@ -77,13 +77,13 @@ flowchart LR
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** je ľahký runtime, ktorý sťahuje, spravuje a obsluhuje modely kompletne na vašom stroji. Jeho najdôležitejšou vlastnosťou pre nás je, že vystavuje **OpenAI-kompatibilný HTTP endpoint** — čo znamená, že OpenAI SDK a OpenAI klient Microsoft Agent Frameworku s ním fungujú len so zmenou `base_url`. Všetko, čo ste sa naučili o budovaní agentov, sa priamo prenáša; jediná zmena je, že endpoint presuniete z cloudu na `localhost`.
+**Microsoft Foundry Local** je odľahčené prostredie, ktoré sťahuje, spravuje a poskytuje modely výlučne na vašom počítači. Jeho najdôležitejšou vlastnosťou pre nás je, že sprístupňuje **HTTP koncový bod kompatibilný s OpenAI** — čo znamená, že OpenAI SDK a klient OpenAI v Microsoft Agent Framework fungujú s ním po jedinej zmene v `base_url`. Všetko, čo ste sa naučili o vytváraní agentov, sa dá použiť priamo; mení sa iba koncový bod, ktorý sa presúva z cloudu na `localhost`.
 
-Foundry Local tiež automaticky vyberá najlepšiu verziu modelu pre váš hardvér — CPU build, CUDA/GPU build alebo NPU build — takže nemusíte ručne optimalizovať pre každý stroj.
+Foundry Local tiež automaticky vyberie najvhodnejšiu zostavu modelu pre váš hardvér — zostavu pre CPU, CUDA/GPU alebo NPU — takže nemusíte každú zostavu ručne optimalizovať pre konkrétny počítač.
 
 ### Nastavenie
 
-Nainštalujte Foundry Local (pozrite si [dokumentáciu](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) pre váš OS), potom potvrďte, že funguje:
+Nainštalujte Foundry Local (pokyny pre váš operačný systém nájdete v [dokumentácii](https://learn.microsoft.com/azure/foundry-local/get-started)) a potom overte, že funguje:
 
 ```bash
 # Install (example; follow the docs for your platform)
@@ -95,13 +95,13 @@ foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Keď je služba spustená, máte lokálny OpenAI-kompatibilný endpoint (typicky `http://localhost:PORT/v1`). Notebook používa `foundry-local-sdk` na stiahnutie a nahratie modelu a na spustenie endpointu, potom načítava URL zo SDK, takže nemusíte tvrdo kódovať port.
+Po spustení služby máte lokálny koncový bod kompatibilný s OpenAI (zvyčajne `http://localhost:PORT/v1`). Notebook používa `foundry-local-sdk` na stiahnutie a načítanie modelu a spustenie samotného koncového bodu, potom načíta URL z SDK, takže port nemusíte pevne zakódovať.
 
-## Volanie funkcií Qwen: Prečo je to dôležité
+## Volanie funkcií v Qwen: prečo je dôležité
 
-Agent je agent len vtedy, ak dokáže volať nástroje. Mnoho SLM dokáže chatovať, ale produkujú nespoľahlivé, deformované volania nástrojov. **Qwen** modely sú trénované na volanie funkcií a konzistentne produkujú dobre formované štruktúry volaní nástrojov — čo presne premieta lokálny chat model na lokálneho *agenta*.
+Agent je agentom len vtedy, ak dokáže volať nástroje. Mnohé SLM dokážu viesť chat, ale vytvárajú nespoľahlivé, nesprávne formátované volania nástrojov. Modely **Qwen** sú trénované na volanie funkcií a konzistentne vytvárajú správne štruktúrované volania nástrojov — práve vďaka tomu sa z lokálneho chatovacieho modelu stáva lokálny *agent*.
 
-Priebeh je štandardná slučka volania nástroja, ktorú už poznáte, len beží na zariadení:
+Postup je rovnaká štandardná slučka volania nástrojov, ktorú už poznáte, len prebieha priamo v zariadení:
 
 ```mermaid
 sequenceDiagram
@@ -118,9 +118,9 @@ sequenceDiagram
 
 ## Lokálny RAG
 
-Vyhľadávanie v dokumentácii je miesto, kde si lokálni agenti získavajú opodstatnenie. Namiesto dúfania, že si SLM zapamätal dokumentáciu vášho frameworku, vložíte tieto dokumenty do **lokálnej vektorovej databázy** a necháte agenta, aby si na požiadanie vyhľadal relevantné úseky.
+Vyhľadávanie v dokumentácii je oblasť, v ktorej sa lokálni agenti osvedčia. Namiesto toho, aby ste dúfali, že si SLM zapamätal dokumentáciu vášho rámca, vložíte túto dokumentáciu do **lokálnej vektorovej databázy** a agentovi umožníte podľa potreby načítať relevantné úryvky.
 
-Používame **Chroma**, embedded vektorový obchod, ktorý beží v procese bez servera. Celý pipeline je úplne lokálny: lokálny embedding model → lokálne vektory → lokálne vyhľadávanie → lokálny SLM.
+Používame **Chroma**, vložené úložisko vektorov, ktoré beží priamo v procese a nevyžaduje správu servera. Celý proces prebieha lokálne: lokálny model na vkladanie → lokálne vektory → lokálne vyhľadávanie → lokálne SLM.
 
 ```mermaid
 flowchart TB
@@ -132,26 +132,26 @@ flowchart TB
     A --> Ans[Grounded answer]
 ```
 
-Toto je rovnaký agentický RAG vzor z Lekcie 5 — jedinou zmenou je, že každý komponent beží na vašom stroji.
+Ide o rovnaký vzor agentického RAG ako v lekcii 5 — jedinou zmenou je, že každý komponent beží na vašom počítači.
 
-## Lokálne MCP servery
+## Lokálne servery MCP
 
-[MCP](../11-agentic-protocols/README.md) je transport, nie cloudová služba. MCP server môže bežať ako lokálny proces na `stdio`, vystavujúc nástroje vašemu agentovi cez štandardný protokol. To vám umožňuje znovu použiť rastúci ekosystém MCP serverov — prístup k súborom, operácie git, dotazy do databázy — úplne offline.
+[MCP](../11-agentic-protocols/README.md) je transport, nie cloudová služba. Server MCP môže bežať ako lokálny proces na `stdio` a sprístupňovať nástroje vášmu agentovi prostredníctvom štandardného protokolu. Vďaka tomu môžete celý offline znovu použiť rastúci ekosystém serverov MCP — prístup k súborovému systému, operácie Git, databázové dotazy.
 
-Bezpečnostná pozícia je iná ako v cloude, ale nie absentná: lokálny MCP server beží s oprávneniami vášho používateľa, takže obmedzte, čo môže zasiahnuť (adresár projektu, nie celý váš domovský adresár) a výsledky považujte za vstupy, ktoré treba overiť.
+Bezpečnostný profil sa od cloudu líši, ale bezpečnosť nechýba: lokálny server MCP stále beží s oprávneniami vášho používateľa, preto obmedzte, k čomu má prístup (na adresár projektu, nie na celý váš domovský priečinok), a jeho výstupy považujte za vstupy, ktoré treba overiť.
 
-## Hybridné cloudovo-lokálne vzory
+## Hybridné cloudové a lokálne vzory
 
-Lokálny-prvý neznamená len lokálny. Zrelé systémy smerujú podľa citlivosti a náročnosti:
+Prístup „najprv lokálne“ neznamená „iba lokálne“. Vyspelé systémy smerujú požiadavky podľa citlivosti a náročnosti:
 
-| Situácia | Kde beží |
+| Situácia | Kde sa vykonáva |
 | --- | --- |
-| Citlivý kód / dáta, alebo offline | **Lokálny SLM** |
-| Jednoduchá, obmedzená úloha | **Lokálny SLM** (lacné, rýchle) |
-| Náročné viacstupňové uvažovanie na necitlivých dátach | **Cloudový model** |
-| Všetko počas výpadku | **Lokálny SLM** (plynulé degradovanie) |
+| Citlivý kód / údaje alebo práca offline | **Lokálne SLM** |
+| Jednoduchá, ohraničená úloha | **Lokálne SLM** (lacné, rýchle) |
+| Náročné viacstupňové uvažovanie nad necitlivými údajmi | **Cloudový model** |
+| Všetko počas výpadku | **Lokálne SLM** (plynulé zníženie kvality) |
 
-Toto je zrkadlenie myšlienky **smerovania modelov** z Lekcie 16 — vyzerá to tak, že jedným z "modelov" je teraz váš vlastný stroj. Robustný dizajn sa pri nedostupnosti cloudu vráti k lokálnemu, takže agent klesá na kvalite namiesto úplného zlyhania.
+Tento prístup odráža myšlienku **smerovania modelov** z lekcie 16 — s tým rozdielom, že jedným z „modelov“ je teraz váš vlastný počítač. Odolný návrh pri nedostupnosti cloudu prepne na lokálny režim, takže kvalita agenta sa zníži namiesto toho, aby agent úplne prestal fungovať.
 
 ```mermaid
 flowchart LR
@@ -164,21 +164,21 @@ flowchart LR
     Cloud --> Out
 ```
 
-## Praktická laboratórium: Lokálny inžiniersky asistent
+## Praktické cvičenie: lokálny technický asistent
 
-Otvorte [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) a prejdite si ho. Postavíte **lokálneho inžinierskeho asistenta**, ktorý beží kompletne na vašom pracovnom stroji a dokáže:
+Otvorte [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) a postupujte podľa neho. Vytvoríte **lokálneho technického asistenta**, ktorý beží výlučne na vašej pracovnej stanici a dokáže:
 
-1. **Volajte nástroje** — cez Qwen volanie funkcií cez Foundry Local.
-2. **Vykonávať lokálne operácie so súbormi** — vypísať a čítať súbory v adresári projektu.
-3. **Analyzovať kód** — hlásiť základné metriky zdrojového súboru.
-4. **Vyhľadávať v dokumentácii** — lokálny RAG nad priečinkom s dokumentáciou pomocou Chromy.
-5. **Použiť MCP** — pripojiť sa k lokálnemu MCP serveru (s plynulým preskočením, ak nie je nakonfigurovaný).
+1. **Volať nástroje** — prostredníctvom volania funkcií v Qwen cez Foundry Local.
+2. **Vykonávať lokálne operácie so súbormi** — vypisovať a čítať súbory v adresári projektu.
+3. **Analyzovať kód** — vytvárať základné metriky zdrojového súboru.
+4. **Vyhľadávať v dokumentácii** — lokálny RAG nad priečinkom s dokumentáciou pomocou Chroma.
+5. **Používať MCP** — pripájať sa k lokálnemu serveru MCP (s možnosťou bezpečného preskočenia, ak nie je nakonfigurovaný žiadny server).
 
-Počas celého použitia sa nepoužíva žiadna cloudová inferencia.
+Inferencia v cloude sa nepoužíva v žiadnom kroku.
 
-### Prehľad krokov
+### Priebeh
 
-Asistent sa pripája k Foundry Local cez OpenAI-kompatibilný endpoint, takže kód agenta vyzerá takmer rovnako ako v cloudových lekciách — mení sa len klient:
+Asistent sa pripája k Foundry Local cez koncový bod kompatibilný s OpenAI, takže kód agenta vyzerá takmer rovnako ako v cloudových lekciách — mení sa iba klient:
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -197,7 +197,7 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-Nástroje sú obyčajné Python funkcie obmedzené na adresár projektu:
+Nástroje sú obyčajné funkcie Pythonu s prístupom obmedzeným na adresár projektu:
 
 ```python
 def read_file(path: str) -> str:
@@ -208,107 +208,107 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-Pozrite si kontrolu sandboxu — aj lokálne je nástroj, ktorý číta ľubovoľné cesty, zodpovednosťou. Notebook udržiava každý nástroj obmedzený na koreň jedného projektu.
+Všimnite si kontrolu izolovaného prostredia — aj lokálne predstavuje nástroj, ktorý číta ľubovoľné cesty, riziko. Notebook obmedzuje každý nástroj na jeden koreňový adresár projektu.
 
-## Kontrola vedomostí
+## Overenie znalostí
 
-Otestujte svoje pochopenie pred prechodom na zadanie.
+Pred pokračovaním k zadaniu si overte, či látke rozumiete.
 
 **1. Uveďte dva konkrétne dôvody, prečo spustiť agenta lokálne namiesto v cloude.**
 
 <details>
 <summary>Odpoveď</summary>
 
-Ľubovoľné dva z: **súkromie** (kód a dáta nikdy neopustia stroj), **náklady** (žiadne vyúčtovanie za tokeny inferencie), a **offline schopnosť** (funguje bez siete — v lietadle, v zabezpečenom zariadení alebo počas výpadku). Regulačné a súladové obmedzenia, ktoré zakazujú odosielanie dát mimo zariadenia, sú bežným dôvodom preferencie súkromia.
+Ktorékoľvek dva z týchto dôvodov: **súkromie** (kód a údaje nikdy neopustia počítač), **náklady** (žiadny poplatok za inferenciu podľa počtu tokenov) a **možnosť práce offline** (funguje bez siete — v lietadle, v zabezpečenom zariadení alebo počas výpadku). Častým dôvodom súkromia sú regulačné požiadavky a požiadavky na súlad s predpismi, ktoré zakazujú odosielať údaje mimo zariadenia.
 </details>
 
-**2. Aké je odporúčané rozdelenie práce medzi SLM a jeho nástrojmi v lokálnom agentovi a prečo?**
+**2. Aké je odporúčané rozdelenie práce medzi SLM a jeho nástroje v lokálnom agentovi a prečo?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Nechajte SLM **orkestrovať** (rozhodnúť, ktorý nástroj volať a s akými argumentmi) a nechajte **nástroje robiť ťažkú prácu** (čítať súbory, vyhľadávať dokumenty, počítať výsledky). SLM sú silné na ohraničené rozhodnutia ako výber nástrojov, ale slabšie na široké vedomosti a dlhé viacstupňové uvažovanie, preto využitie nástrojov je ich silnou stránkou.
+Nechajte SLM **koordinovať** (rozhodovať, ktorý nástroj zavolať a s akými argumentmi) a **náročnú prácu prenechajte nástrojom** (čítanie súborov, vyhľadávanie dokumentov, výpočty výsledkov). SLM sú dobré v ohraničených rozhodnutiach, ako je výber nástroja, ale slabšie v širokých znalostiach a dlhom viacstupňovom uvažovaní, preto ich využívanie týmto spôsobom zodpovedá ich silným stránkam.
 </details>
 
-**3. Čo umožňuje znovupoužitie cloudového agenta s Foundry Local?**
+**3. Vďaka čomu možno znovu použiť kód cloudového agenta s Foundry Local?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Foundry Local vystavuje **OpenAI-kompatibilný HTTP endpoint**. OpenAI SDK a klient Agent Frameworku OpenAI s ním pracujú len zmenou `base_url` (a použitím lokálneho náhradného API kľúča). Všetko ostatné ohľadom kódu agenta zostáva rovnaké.
+Foundry Local sprístupňuje **HTTP koncový bod kompatibilný s OpenAI**. OpenAI SDK a klient OpenAI v Agent Framework s ním fungujú po zmene iba hodnoty `base_url` (a použití lokálneho zástupného kľúča API). Všetko ostatné v kóde agenta zostáva rovnaké.
 </details>
 
-**4. Prečo priamo používame Qwen model s volaním funkcií, a nie hocijaký SLM?**
+**4. Prečo používame konkrétne model Qwen s volaním funkcií namiesto ľubovoľného SLM?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Pretože agent musí produkovať spoľahlivé, dobre formované **volania nástrojov**. Mnoho SLM dokáže chatovať, ale vydávajú nesprávne alebo nekonzistentné štruktúry volaní nástrojov. Qwen modely sú trénované na volanie funkcií a generujú konzistentné volania nástrojov, čo premieňa lokálny chat model na funkčného lokálneho agenta.
+Pretože agent musí vytvárať spoľahlivé, správne štruktúrované **volania nástrojov**. Mnohé SLM dokážu viesť chat, ale vytvárajú nesprávne formátované alebo nekonzistentné štruktúry volaní nástrojov. Modely Qwen sú trénované na volanie funkcií a vytvárajú konzistentné volania nástrojov, vďaka čomu sa z lokálneho chatovacieho modelu stáva funkčný lokálny agent.
 </details>
 
-**5. Ktoré komponenty v lokálnom RAG pipeline bežia na stroji?**
+**5. Ktoré komponenty lokálneho procesu RAG bežia na počítači?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Všetky: embedding model, vektorová databáza (Chroma, na disku), krok vyhľadávania a SLM. Dokumenty sú vložené lokálne, uložené lokálne, vyhľadávané lokálne a spracovávané lokálnym modelom — žiaden komponent sa nedotýka cloudu.
+Všetky: model na vkladanie, vektorová databáza (Chroma na disku), krok vyhľadávania a SLM. Dokumenty sa vkladajú, ukladajú a vyhľadávajú lokálne a uvažuje nad nimi lokálny model — žiadny komponent nekomunikuje s cloudom.
 </details>
 
-**6. Lokálny MCP server beží na vašom stroji. Znamená to automaticky, že je bezpečný? Aké opatrenie by ste mali stále prijať?**
+**6. Lokálny server MCP beží na vašom počítači. Znamená to, že je automaticky bezpečný? Aké opatrenie by ste aj tak mali prijať?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Nie. Lokálny MCP server beží s oprávneniami vášho používateľa, takže má prístup ku všetkému, ku čomu máte vy. Obmedzte ho na to, čo potrebuje (napríklad adresár konkrétneho projektu, nie celý domovský adresár) a jeho výstupy považujte za vstupy, ktoré treba pred použitím overiť.
+Nie. Lokálny server MCP beží s oprávneniami vášho používateľa, takže má prístup ku všetkému, ku čomu máte prístup vy. Obmedzte jeho prístup na to, čo potrebuje (napríklad na jeden adresár projektu namiesto celého domovského priečinka) a pred použitím jeho výstupov ich považujte za vstupy, ktoré treba overiť.
 </details>
 
-**7. Opíšte rozumné pravidlo hybridného smerovania, ktoré obsahuje lokálny model.**
+**7. Opíšte rozumné pravidlo hybridného smerovania, ktoré zahŕňa lokálny model.**
 
 <details>
 <summary>Odpoveď</summary>
 
-Smerujte citlivé alebo offline požiadavky na lokálny SLM; jednoduché obmedzené úlohy smerujte pre rýchlosť a náklady na lokálny SLM; ťažké viacstupňové uvažovanie na necitlivých dátach smerujte na cloudový model; a pri nedostupnosti cloudu sa vráťte k lokálnemu SLM, aby agent degrádoval plynulo namiesto zlyhania. Toto je modelové smerovanie (Lekcia 16) s tým, že lokálny stroj je jedným z modelov.
+Citlivé požiadavky alebo požiadavky offline smerujte do lokálneho SLM; jednoduché ohraničené úlohy smerujte do lokálneho SLM kvôli rýchlosti a nákladom; náročné viacstupňové uvažovanie nad necitlivými údajmi smerujte do cloudového modelu; a ak cloud nie je dostupný, prepnite na lokálne SLM, aby sa kvalita agenta plynulo znížila namiesto toho, aby agent prestal fungovať. Ide o smerovanie modelov (lekcia 16), kde je jedným z modelov lokálny počítač.
 </details>
 
-**8. Aká je realistická minimálna hodnota RAM pre spustenie lokálneho agenta v tejto lekcii a čo vám viac RAM prináša?**
+**8. Aká je realistická minimálna veľkosť RAM na spustenie lokálneho agenta z tejto lekcie a čo vám poskytne väčšia RAM?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Okolo **8 GB** je realistický minimum; 16 GB+ je pohodlných. Viac RAM vám umožňuje spustiť väčšie, schopnejšie modely a udržať viac kontextu v pamäti. GPU alebo NPU urýchľuje inferenciu, ale nie je nevyhnutná — Foundry Local vyberá CPU build, keď nemá k dispozícii akcelerátor.
+Realistickým minimom je približne **8 GB**; 16 GB a viac poskytuje pohodlnú rezervu. Väčšia RAM umožňuje spúšťať väčšie a schopnejšie modely a udržiavať v pamäti viac kontextu. GPU alebo NPU zrýchľuje inferenciu, ale nie je nevyhnutné — ak nie je dostupný žiadny akcelerátor, Foundry Local vyberie zostavu pre CPU.
 </details>
 
 ## Zadanie
 
-Rozšírte lokálneho inžinierskeho asistenta na **lokálneho recenzenta dokumentácie** pre malý projekt podľa vášho výberu (ak chcete, použite niektorý z lekčných priečinkov tohto repozitára).
+Rozšírte lokálneho technického asistenta na **lokálneho kontrolóra dokumentácie** pre malý projekt podľa vlastného výberu (ak chcete, použite priečinok s niektorou lekciou z tohto repozitára).
 
-Vaša odovzdaná práca by mala:
+Vaše riešenie by malo:
 
-1. **Indexovať skutočný priečinok dokumentácie/kódu** do Chromy (aspoň päť súborov).
-2. **Pridajte nástroj `find_todos`**, ktorý prehľadá projekt na komentáre `TODO`/`FIXME` a vráti ich spolu so súborom a číslom riadku — s rovnakou kontrolou sandboxu ako `read_file`.
-3. **Položte agentovi tri otázky**, ktoré ho donútia kombinovať nástroje: jednu čistú RAG otázku, jednu, ktorá vyžaduje čítanie konkrétneho súboru, a jednu, ktorá vyžaduje nájsť TODO.
-4. **Zmerajte to**: načasujte každú z troch odpovedí a zaznamenajte ich v markdown bunke. Komentujte, či je latencia prijateľná pre váš zamýšľaný pracovný tok.
+1. **Indexovať skutočný priečinok s dokumentáciou/kódom** do Chroma (aspoň päť súborov).
+2. **Pridajte nástroj `find_todos`**, ktorý prehľadá projekt a nájde komentáre `TODO`/`FIXME` a vráti ich aj s názvom súboru a číslom riadka — pri zachovaní rovnakej kontroly sandboxu ako pri `read_file`.
+3. **Položte agentovi tri otázky**, ktoré ho prinútia kombinovať nástroje: jednu čisto RAG otázku, jednu, ktorá vyžaduje prečítanie konkrétneho súboru, a jednu, ktorá vyžaduje nájdenie úloh TODO.
+4. **Zmerajte to**: zmerajte čas každej z troch odpovedí a zaznamenajte ho do bunky Markdownu. Vyjadrite sa, či je latencia prijateľná pre váš zamýšľaný pracovný postup.
 
-Potom napíšte krátky odstavec o **tom, čo by ste presunuli do cloudu a čo by ste nechali lokálne** pre tohto recenzenta, a prečo. Hodnotené je, či sú lokálne komponenty správne prepojené a či je vaša hybridná logika správna — nie kvalita modelu.
+Potom napíšte krátky odsek o tom, **čo by ste presunuli do cloudu a čo by ste ponechali lokálne** pre tohto kontrolóra a prečo. Hodnotí sa, či sú lokálne komponenty správne prepojené a či je vaše hybridné uvažovanie správne — nie kvalita modelu.
 
 ## Zhrnutie
 
-V tejto lekcii ste vytvorili agenta, ktorý beží úplne na vašom vlastnom zariadení:
+V tejto lekcii ste vytvorili agenta, ktorý funguje výlučne na vašom počítači:
 
-- **SLM** vymieňajú šírku záberu za súkromie, náklady a offline prevádzku — a vynikajú, keď **orkestrujú nástroje** namiesto toho, aby niesli všetky znalosti samé.
-- **Foundry Local** poskytuje modely priamo na zariadení za **OpenAI-kompatibilným endpointom**, takže váš cloud agent kód sa prenesie jednoradkovou zmenou.
-- **Qwen modely s volaním funkcií** umožňujú spoľahlivé lokálne volanie nástrojov — a teda lokálnych *agentov*.
-- **Lokálny RAG** (Chroma) a **lokálny MCP** dávajú agentovi schopnosť bez opustenia zariadenia.
-- **Hybridné vzory** umožňujú smerovanie podľa citlivosti a obtiažnosti, s lokálnym ako elegantným záložným riešením.
+- **SLM** uprednostňujú súkromie, nízke náklady a fungovanie offline pred šírkou záberu — a vynikajú, keď **koordinujú nástroje**, namiesto toho, aby samy obsahovali všetky znalosti.
+- **Foundry Local** obsluhuje modely priamo v zariadení prostredníctvom **koncového bodu kompatibilného s OpenAI**, takže váš kód cloudového agenta možno preniesť jedinou zmenou riadka.
+- **Modely Qwen s volaním funkcií** umožňujú spoľahlivé lokálne volanie nástrojov — a tým aj vytváranie lokálnych *agentov*.
+- **Lokálne RAG** (Chroma) a **lokálne MCP** poskytujú agentovi možnosti bez toho, aby opustil počítač.
+- **Hybridné vzory** umožňujú smerovať požiadavky podľa citlivosti a náročnosti, pričom lokálne riešenie slúži ako spoľahlivá záloha.
 
-Tým sa uzatvára nasadzovací cyklus: Lekcia 16 škálovala agentov do Microsoft Foundry a táto lekcia ich škáluje zmenšením na jedno pracovisko. Nasledujúca lekcia sa venuje zabezpečeniu nasadených agentov.
+Týmto sa završuje cesta nasadzovania: v lekcii 16 ste škálovali agentov smerom nahor do Microsoft Foundry a v tejto lekcii ste ich zmenšili na jeden pracovný počítač. Nasledujúca lekcia sa zameriava na zabezpečenie nasadených agentov.
 
-## Dodatočné zdroje
+## Ďalšie zdroje
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Dokumentácia Microsoft Foundry Local</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Dokumentácia Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Dokumentácia k Microsoft Foundry Local</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentácia k Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Dokumentácia volania funkcií Qwen</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Dokumentácia k volaniu funkcií v Qwen</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 - <a href="https://docs.trychroma.com/" target="_blank">Vektorová databáza Chroma</a>
 
@@ -318,7 +318,7 @@ Tým sa uzatvára nasadzovací cyklus: Lekcia 16 škálovala agentov do Microsof
 
 ## Nasledujúca lekcia
 
-[Zabezpečenie AI agentov](../18-securing-ai-agents/README.md)
+[Zabezpečenie agentov AI](../18-securing-ai-agents/README.md)
 
 ---
 

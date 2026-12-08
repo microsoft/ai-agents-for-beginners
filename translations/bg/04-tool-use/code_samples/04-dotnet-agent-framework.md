@@ -1,109 +1,111 @@
-# 🛠️ Разширено използване на инструменти с Azure OpenAI (Responses API) (.NET)
+# 🛠️ Разширено използване на инструменти с Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Обучителни цели
+## 📋 Цели на обучението
 
-Този бележник демонстрира модели за интеграция на инструменти на корпоративно ниво с помощта на Microsoft Agent Framework в .NET с Azure OpenAI (Responses API). Ще научите как да изграждате усъвършенствани агенти с множество специализирани инструменти, използвайки силната типизация на C# и функциите на .NET за корпоративна употреба.
+Този бележник демонстрира модели за интегриране на инструменти от корпоративен клас с помощта на Microsoft Agent Framework в .NET и Microsoft Foundry (Responses API). Ще научите как да създавате усъвършенствани агенти с множество специализирани инструменти, като използвате строгата типизация на C# и корпоративните възможности на .NET.
 
-### Разширени възможности на инструменти, които ще усвоите
+### Усъвършенствани възможности на инструментите, които ще усвоите
 
-- 🔧 **Архитектура с множество инструменти**: Изграждане на агенти с множество специализирани възможности
-- 🎯 **Типово безопасно изпълнение на инструменти**: Използване на компилационна проверка на C#
-- 📊 **Патерни за корпоративни инструменти**: Дизайн на производствени инструменти и обработка на грешки
+- 🔧 **Архитектура с множество инструменти**: Създаване на агенти с множество специализирани възможности
+- 🎯 **Типобезопасно изпълнение на инструменти**: Използване на проверките по време на компилация в C#
+- 📊 **Корпоративни модели за инструменти**: Готов дизайн на инструменти за продукционна среда и обработка на грешки
 - 🔗 **Композиция на инструменти**: Комбиниране на инструменти за сложни бизнес работни процеси
 
-## 🎯 Предимства на .NET архитектурата за инструменти
+## 🎯 Предимства на архитектурата на инструментите в .NET
 
-### Корпоративни характеристики на инструментите
+### Корпоративни възможности на инструментите
 
-- **Проверка по време на компилация**: Силната типизация гарантира правилността на параметрите за инструменти
-- **Инжектиране на зависимости**: Интеграция с IoC контейнер за управление на инструменти
-- **Патерни Async/Await**: Неблокиращо изпълнение на инструменти с правилно управление на ресурсите
-- **Структурирано логиране**: Вградена интеграция на логове за мониторинг на изпълнението на инструменти
+- **Проверка по време на компилация**: Строгата типизация гарантира коректност на параметрите на инструментите
+- **Внедряване на зависимости**: Интеграция с IoC контейнер за управление на инструментите
+- **Модели Async/Await**: Неблокиращо изпълнение на инструменти с подходящо управление на ресурсите
+- **Структурирано регистриране**: Вградена интеграция за регистриране с цел наблюдение на изпълнението на инструментите
 
-### Патерни готови за производство
+### Модели, готови за продукционна среда
 
-- **Обработка на изключения**: Подробно управление на грешки с типизирани изключения
-- **Управление на ресурси**: Правилни модели за освобождаване и управление на паметта
-- **Мониторинг на производителността**: Вградени метрики и контролери за производителност
-- **Управление на конфигурацията**: Типово безопасна конфигурация с валидация
+- **Обработка на изключения**: Цялостно управление на грешки с типизирани изключения
+- **Управление на ресурсите**: Подходящи модели за освобождаване и управление на паметта
+- **Наблюдение на производителността**: Вградени метрики и броячи за производителност
+- **Управление на конфигурацията**: Типобезопасна конфигурация с валидиране
 
 ## 🔧 Техническа архитектура
 
-### Основни компоненти на .NET инструментите
+### Основни компоненти на инструментите в .NET
 
-- **Microsoft.Extensions.AI**: Унифициран слой за абстракция на инструменти
-- **Microsoft.Agents.AI**: Организация на инструменти с корпоративно качество
-- **Azure OpenAI (Responses API)**: Високопроизводителен API клиент с пул за връзки
+- **Microsoft.Extensions.AI**: Унифициран абстракционен слой за инструменти
+- **Microsoft.Agents.AI**: Оркестрация на инструменти от корпоративен клас
+- **Microsoft Foundry (Responses API)**: Високопроизводителен API клиент с обединяване на връзки
 
-### Канал за изпълнение на инструменти
+### Конвейер за изпълнение на инструменти
 
 ```mermaid
 graph LR
-    A[Потребителска заявка] --> B[Анализ на агента]
-    B --> C[Избор на инструмент]
-    C --> D[Проверка на типа]
-    B --> E[Свързване на параметрите]
-    E --> F[Изпълнение на инструмента]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Обработка на резултатите]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Отговор]
+    G --> H[Response]
 ```
 
-## 🛠️ Категории и патерни на инструменти
+## 🛠️ Категории и модели на инструменти
 
 ### 1. **Инструменти за обработка на данни**
 
-- **Проверка на входните данни**: Силна типизация с анотации за данни
-- **Трансформационни операции**: Типово безопасно преобразуване и форматиране на данни
-- **Бизнес логика**: Инструменти за домейн-специфични изчисления и анализи
-- **Форматиране на изхода**: Структурирано генериране на отговори
+- **Валидиране на входни данни**: Строга типизация с анотации на данни
+- **Операции за трансформиране**: Типобезопасно преобразуване и форматиране на данни
+- **Бизнес логика**: Инструменти за изчисления и анализ, специфични за даден домейн
+- **Форматиране на изходните данни**: Генериране на структурирани отговори
 
-### 2. **Интеграционни инструменти**
+### 2. **Инструменти за интеграция** 
 
-- **API конектори**: Интеграция на RESTful услуги с HttpClient
+- **API конектори**: Интеграция с RESTful услуги чрез HttpClient
 - **Инструменти за бази данни**: Интеграция с Entity Framework за достъп до данни
-- **Файлови операции**: Сигурни файлови операции с проверка
-- **Външни услуги**: Патерни за интеграция с услуги от трети страни
+- **Файлови операции**: Сигурни операции с файловата система с валидиране
+- **Външни услуги**: Модели за интеграция с услуги на трети страни
 
-### 3. **Полезни инструменти**
+### 3. **Помощни инструменти**
 
-- **Обработка на текст**: Манипулация и форматиране на низове
-- **Операции с дата/час**: Изчисления с културна осведоменост за дата/час
+- **Обработка на текст**: Помощни програми за манипулиране и форматиране на низове
+- **Операции с дата и час**: Изчисления за дата и час, съобразени с културата
 - **Математически инструменти**: Прецизни изчисления и статистически операции
-- **Инструменти за валидация**: Проверка на бизнес правила и верификация на данни
+- **Инструменти за валидиране**: Проверка на бизнес правила и потвърждаване на данни
 
-Готови ли сте да изграждате агенти от корпоративно ниво с мощни, типово безопасни инструменти в .NET? Нека архитектурираме професионални решения! 🏢⚡
+Готови ли сте да създавате агенти от корпоративен клас с мощни, типобезопасни възможности за работа с инструменти в .NET? Нека проектираме някои професионални решения! 🏢⚡
 
-## 🚀 Започване
+## 🚀 Първи стъпки
+
+Агентите в този пример се изпълняват в процеса. Те извикват Responses API на проекта за извеждане на резултати от модела; не са регистрирани версии на агенти във Foundry. Закрепените версии на SDK пакетите обозначават някои типове Responses и инструменти като експериментални; в примерите изрично се включва съгласие за тези диагностични съобщения.
 
 ### Предварителни изисквания
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) или по-нова версия
-- Абонамент за [Azure](https://azure.microsoft.com/free/) с Azure OpenAI ресурс и разгръщане на модел
+- [Абонамент за Azure](https://azure.microsoft.com/free/) с проект Microsoft Foundry и внедрен модел, поддържащ Responses
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — влезте с `az login`
 
-### Изисквани променливи на средата
+### Необходими променливи на средата
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# След това влезте, за да може AzureCliCredential да получи токен
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# След това влезте, за да може AzureCliCredential да получи токен
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Примерен код
 
-За да стартирате примерния код,
+За да изпълните примера с код,
 
 ```bash
 # zsh/bash
@@ -111,130 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Или използвайки dotnet CLI:
+Или чрез dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
 Вижте [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) за пълния код.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
 
 ---
 

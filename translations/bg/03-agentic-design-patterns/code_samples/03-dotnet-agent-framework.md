@@ -1,147 +1,149 @@
-# 🎨 Дизайнерски модели за агентска дейност с Azure OpenAI (Responses API) (.NET)
+# 🎨 Агентни модели за проектиране с Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Цели на обучението
 
-Този пример демонстрира корпоративни дизайнерски модели за изграждане на интелигентни агенти, използващи Microsoft Agent Framework в .NET с интеграция на Azure OpenAI (Responses API). Ще научите професионални модели и архитектурни подходи, които правят агентите готови за продукция, поддържани и мащабируеми.
+Този пример демонстрира модели за проектиране от корпоративен клас за изграждане на интелигентни агенти с помощта на Microsoft Agent Framework в .NET и интеграция с Microsoft Foundry (Responses API). Ще научите професионални модели и архитектурни подходи, които правят агентите готови за производство, лесни за поддръжка и мащабируеми.
 
-### Корпоративни дизайнерски модели
+### Корпоративни модели за проектиране
 
 - 🏭 **Фабричен модел**: Стандартизирано създаване на агенти с внедряване на зависимости
-- 🔧 **Builder модел**: Плавна конфигурация и настройка на агенти
-- 🧵 **Потокобезопасни модели**: Конкурентно управление на разговори
-- 📋 **Repository модел**: Организирано управление на инструменти и възможности
+- 🔧 **Модел Builder**: Гъвкаво конфигуриране и настройване на агенти
+- 🧵 **Модели, безопасни за нишки**: Едновременна обработка на разговори
+- 📋 **Модел Repository**: Организирано управление на инструменти и възможности
 
-## 🎯 Архитектурни предимства специфични за .NET
+## 🎯 Специфични за .NET архитектурни предимства
 
-### Корпоративни характеристики
+### Корпоративни възможности
 
-- **Силно писане на типове**: Проверка при компилация и поддръжка на IntelliSense
-- **Внедряване на зависимости**: Вградена интеграция на DI контейнер
-- **Управление на конфигурация**: Патерни IConfiguration и Options
+- **Строга типизация**: Проверка по време на компилация и поддръжка на IntelliSense
+- **Внедряване на зависимости**: Вградена интеграция с DI контейнер
+- **Управление на конфигурацията**: Модели IConfiguration и Options
 - **Async/Await**: Първокласна поддръжка за асинхронно програмиране
 
-### Модели подходящи за продукция
+### Модели, готови за производство
 
-- **Интеграция на логване**: Поддръжка на ILogger и структурирано логване
-- **Проверки на здравето**: Вградено наблюдение и диагностика
-- **Потвърждение на конфигурация**: Силно типизиране с анотации за данни
+- **Интеграция с регистрирането**: Поддръжка на ILogger и структурирано регистриране
+- **Проверки на изправността**: Вградено наблюдение и диагностика
+- **Проверка на конфигурацията**: Строга типизация с анотации на данни
 - **Обработка на грешки**: Структурирано управление на изключения
 
 ## 🔧 Техническа архитектура
 
 ### Основни .NET компоненти
 
-- **Microsoft.Extensions.AI**: Единни абстракции за AI услуги
-- **Microsoft.Agents.AI**: Корпоративна рамка за оркестрация на агенти
-- **Azure OpenAI (Responses API)**: Високопроизводителни модели за API клиент
-- **Система за конфигурация**: appsettings.json и интеграция с околна среда
+- **Microsoft.Extensions.AI**: Унифицирани абстракции за услуги с ИИ
+- **Microsoft.Agents.AI**: Корпоративна рамка за оркестриране на агенти
+- **Microsoft Foundry (Responses API)**: Модели за високопроизводителни API клиенти
+- **Система за конфигуриране**: Интеграция с appsettings.json и средата
 
-### Имплементация на дизайнерски модели
+### Прилагане на модели за проектиране
 
 ```mermaid
 graph LR
-    A[IServiceCollection] --> B[Съставител на агенти]
-    B --> C[Конфигурация]
-    C --> D[Регистър на инструменти]
-    D --> E[AI агент]
+    A[IServiceCollection] --> B[Agent Builder]
+    B --> C[Configuration]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
 
 ## 🏗️ Демонстрирани корпоративни модели
 
-### 1. **Създаващи модели**
+### 1. **Пораждащи модели**
 
-- **Agent Factory**: Централизирано създаване на агенти с консистентна конфигурация
-- **Builder модел**: Плавен API за комплексна конфигурация на агенти
-- **Singleton модел**: Общи ресурси и управление на конфигурация
-- **Внедряване на зависимости**: Слаба свързаност и тестируемост
+- **Фабрика за агенти**: Централизирано създаване на агенти с последователна конфигурация
+- **Модел Builder**: Гъвкав API за сложна конфигурация на агенти
+- **Модел Singleton**: Споделени ресурси и управление на конфигурацията
+- **Внедряване на зависимости**: Слабо свързване и възможност за тестване
 
 ### 2. **Поведенчески модели**
 
-- **Strategy модел**: Подменяеми стратегии за изпълнение на инструменти
-- **Command модел**: Инкапсулирани операции на агент с undo/redo
-- **Observer модел**: Упрaвление на жизнения цикъл на агента, базирано на събития
-- **Template Method**: Стандартизирани работни потоци за изпълнение на агенти
+- **Модел Strategy**: Взаимозаменяеми стратегии за изпълнение на инструменти
+- **Модел Command**: Капсулирани операции на агенти с отмяна/повторение
+- **Модел Observer**: Управление на жизнения цикъл на агента, задвижвано от събития
+- **Шаблонен метод**: Стандартизирани работни процеси за изпълнение на агенти
 
 ### 3. **Структурни модели**
 
-- **Adapter модел**: Интеграционен слой за Azure OpenAI (Responses API)
-- **Decorator модел**: Усъвършенстване на възможностите на агента
-- **Facade модел**: Оптимизирани потребителски интерфейси за взаимодействие с агента
-- **Proxy модел**: Лениво зареждане и кеширане за повишаване на производителността
+- **Модел Adapter**: Слой за интеграция с Microsoft Foundry (Responses API)
+- **Модел Decorator**: Подобряване на възможностите на агента
+- **Модел Facade**: Опростени интерфейси за взаимодействие с агенти
+- **Модел Proxy**: Мързеливо зареждане и кеширане за по-висока производителност
 
-## 📚 Принципи на проектиране в .NET
+## 📚 Принципи на проектиране за .NET
 
-### SOLID принципи
+### Принципи SOLID
 
-- **Единствена отговорност**: Всеки компонент има една ясна цел
-- **Отворен/Затворен**: Разширяем без модификация
-- **Заместител на Лисков**: Имплементации на инструменти базирани на интерфейс
-- **Разделяне на интерфейси**: Фокусирани, кохерентни интерфейси
-- **Инверсия на зависимости**: Зависимост от абстракции, а не от конкретни класове
+- **Единна отговорност**: Всеки компонент има една ясна цел
+- **Отворен/затворен**: Разширяем без промени
+- **Замяна на Лисков**: Реализации на инструменти, базирани на интерфейси
+- **Разделяне на интерфейсите**: Фокусирани, съгласувани интерфейси
+- **Инверсия на зависимостите**: Зависимост от абстракции, а не от конкретни реализации
 
 ### Чиста архитектура
 
-- **Домейн слой**: Основни абстракции на агенти и инструменти
-- **Пригоден слой**: Оркестрация на агенти и работни потоци
-- **Инфраструктурен слой**: Интеграция с Azure OpenAI (Responses API) и външни услуги
-- **Презентационен слой**: Взаимодействие с потребителя и форматиране на отговори
+- **Домейн слой**: Основни абстракции за агенти и инструменти
+- **Приложен слой**: Оркестриране на агенти и работни процеси
+- **Инфраструктурен слой**: Интеграция с Microsoft Foundry (Responses API) и външни услуги
+- **Презентационен слой**: Взаимодействие с потребителя и форматиране на отговорите
 
 ## 🔒 Корпоративни съображения
 
 ### Сигурност
 
-- **Управление на удостоверения**: Сигурна обработка на API ключове с IConfiguration
-- **Валидиция на вход**: Силно типизиране и проверка на анотации за данни
-- **Очистка на изход**: Сигурна обработка и филтриране на отговори
-- **Аудит логване**: Изчерпателно проследяване на операции
+- **Управление на идентификационните данни**: Сигурна обработка на API ключове с IConfiguration
+- **Проверка на входните данни**: Строга типизация и проверка на анотациите на данни
+- **Саниране на изходните данни**: Сигурна обработка и филтриране на отговорите
+- **Регистриране за одит**: Цялостно проследяване на операциите
 
 ### Производителност
 
-- **Асинхронни модели**: Неблокиращи I/O операции
-- **Пул обслужване на връзки**: Ефективно управление на HTTP клиенти
-- **Кеширане**: Кеширане на отговори за подобрена производителност
-- **Управление на ресурси**: Коректно отстраняване и модели за почистване
+- **Асинхронни модели**: Неблокиращи операции за вход/изход
+- **Обединяване на връзки**: Ефективно управление на HTTP клиенти
+- **Кеширане**: Кеширане на отговорите за подобрена производителност
+- **Управление на ресурси**: Правилно освобождаване и почистване на ресурси
 
 ### Мащабируемост
 
-- **Потокобезопасност**: Поддръжка на конкурентно изпълнение на агенти
-- **Пул на ресурси**: Ефективно използване на ресурси
-- **Управление на натоварването**: Ограничаване на скоростта и обработка на обратно налягане
-- **Наблюдение**: Метрики за производителност и проверки на здравето
+- **Безопасност на нишките**: Поддръжка за едновременно изпълнение на агенти
+- **Обединяване на ресурси**: Ефективно използване на ресурсите
+- **Управление на натоварването**: Ограничаване на скоростта и обработка на обратното налягане
+- **Наблюдение**: Показатели за производителност и проверки на изправността
 
-## 🚀 Разгръщане в продукция
+## 🚀 Внедряване в производствена среда
 
-- **Управление на конфигурация**: Настройки специфични за околната среда
-- **Логваща стратегия**: Структурирано логване с корелационни ID
-- **Обработка на грешки**: Глобално обработване на изключения с правилно възстановяване
-- **Наблюдение**: Информация за приложението и броячи на производителността
-- **Тестване**: Модулни тестове, интеграционни тестове и модели за натоварване
+- **Управление на конфигурацията**: Настройки, специфични за средата
+- **Стратегия за регистриране**: Структурирано регистриране с идентификатори за корелация
+- **Обработка на грешки**: Глобална обработка на изключения с подходящо възстановяване
+- **Наблюдение**: Application Insights и броячи на производителността
+- **Тестване**: Модели за модулни тестове, интеграционни тестове и тестване на натоварването
 
-Готови ли сте да изградите интелигентни агенти на корпоративно ниво с .NET? Нека проектираме нещо здраво! 🏢✨
+Готови ли сте да изграждате интелигентни агенти от корпоративен клас с .NET? Нека проектираме нещо стабилно! 🏢✨
 
-## 🚀 За начало
+## 🚀 Първи стъпки
 
-### Предварителни условия
+Агентите в този пример се изпълняват в процеса. Те извикват Responses API на проекта за извеждане на резултати от модела; не са регистрирани версии на агенти във Foundry. Фиксираните пакети на SDK маркират някои типове Responses и инструменти като експериментални; примерите изрично разрешават тези диагностични съобщения.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) или по-нова версия
-- Абонамент в [Azure](https://azure.microsoft.com/free/) с ресурс Azure OpenAI и разгръщане на модел
+### Предварителни изисквания
+
+- [SDK за .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) или по-нова версия
+- [Абонамент за Azure](https://azure.microsoft.com/free/) с проект в Microsoft Foundry и внедряване на модел, поддържащ Responses
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — влезте с `az login`
 
-### Необходими променливи на околната среда
+### Задължителни променливи на средата
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# След това влезте, за да може AzureCliCredential да получи токен
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# След това влезте, за да може AzureCliCredential да получи токен
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
@@ -155,130 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Или използвайки dotnet CLI:
+Или чрез dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
 Вижте [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) за пълния код.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
 
 ---
 

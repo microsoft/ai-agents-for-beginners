@@ -1,204 +1,205 @@
-[![Multi-Agent Design](../../../translated_images/ro/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Proiectarea sistemelor multi-agent](../../../translated_images/ro/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul lecției)_
+> _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
 
-# Modele de design multi-agent
+# Tipare de proiectare multi-agent
 
-De îndată ce începeți să lucrați la un proiect care implică mai mulți agenți, va trebui să luați în considerare modelul de design multi-agent. Cu toate acestea, poate să nu fie clar imediat când să treceți la mai mulți agenți și care sunt avantajele.
+De îndată ce începeți să lucrați la un proiect care implică mai mulți agenți, va trebui să luați în considerare tiparul de proiectare multi-agent. Totuși, s-ar putea să nu fie clar imediat când să treceți la mai mulți agenți și care sunt avantajele.
 
 ## Introducere
 
-În această lecție, vom încerca să răspundem la următoarele întrebări:
+[Notebookul multi-agent](./code_samples/08-python-agent-framework.ipynb) folosește o singură implementare Foundry pentru toți agenții. Finalizați [configurarea cursului](../00-course-setup/README.md#verify-your-setup); pentru acest notebook nu este necesară o conexiune Bing.
 
-- Care sunt scenariile în care multi-agentele sunt aplicabile?
-- Care sunt avantajele utilizării mai multor agenți față de un singur agent care face mai multe sarcini?
-- Care sunt elementele de bază pentru implementarea modelului de design multi-agent?
-- Cum putem avea vizibilitate asupra modului în care multiplele agenți interacționează între ei?
+În această lecție, ne propunem să răspundem la următoarele întrebări:
+
+- În ce scenarii se pot aplica sistemele multi-agent?
+- Care sunt avantajele utilizării mai multor agenți față de un singur agent care îndeplinește mai multe sarcini?
+- Care sunt elementele de bază pentru implementarea tiparului de proiectare multi-agent?
+- Cum putem vedea modul în care interacționează între ei mai mulți agenți?
 
 ## Obiective de învățare
 
-După această lecție, ar trebui să fiți capabil să:
+După această lecție, ar trebui să puteți:
 
-- Identificați scenariile în care multi-agentele sunt aplicabile
-- Recunoașteți avantajele utilizării mai multor agenți în locul unui agent singular.
-- Înțelegeți elementele de bază pentru implementarea modelului de design multi-agent.
+- Identifica scenarii în care se pot aplica sistemele multi-agent
+- Recunoaște avantajele utilizării mai multor agenți față de un singur agent.
+- Înțelege elementele de bază pentru implementarea tiparului de proiectare multi-agent.
 
 Care este imaginea de ansamblu?
 
-*Multi-agentele sunt un model de design care permite mai multor agenți să lucreze împreună pentru a atinge un scop comun*.
+*Sistemele multi-agent sunt un tipar de proiectare care permite mai multor agenți să colaboreze pentru a atinge un obiectiv comun*.
 
-Acest model este larg utilizat în diverse domenii, inclusiv robotică, sisteme autonome și calcul distribuit.
+Acest tipar este utilizat pe scară largă în diverse domenii, inclusiv în robotică, sisteme autonome și calcul distribuit.
 
-## Scenarii în care multi-agentele sunt aplicabile
+## Scenarii în care se aplică sistemele multi-agent
 
-Deci, care scenarii sunt un bun caz de utilizare pentru folosirea mai multor agenți? Răspunsul este că există multe scenarii în care folosirea mai multor agenți este benefică, în special în următoarele cazuri:
+Așadar, în ce scenarii este utilă utilizarea mai multor agenți? Răspunsul este că există multe scenarii în care folosirea mai multor agenți este benefică, în special în următoarele cazuri:
 
-- **Sarcini mari de lucru**: Sarcinile mari pot fi împărțite în sarcini mai mici și atribuite diferiților agenți, permițând procesare paralelă și finalizare mai rapidă. Un exemplu este în cazul unei sarcini mari de procesare a datelor.
-- **Sarcini complexe**: Sarcinile complexe, la fel ca sarcinile mari, pot fi împărțite în sub-sarcini mai mici și atribuite agenților diferiți, fiecare specializat într-un aspect specific al sarcinii. Un exemplu bun este în cazul vehiculelor autonome unde diferiți agenți gestionează navigația, detectarea obstacolelor și comunicarea cu alte vehicule.
-- **Expertiză diversă**: Agenții diferiți pot avea expertiză diversă, permițându-le să gestioneze diferite aspecte ale unei sarcini mai eficient decât un singur agent. Un exemplu bun aici este în domeniul sănătății, unde agenții pot gestiona diagnosticarea, planurile de tratament și monitorizarea pacienților.
+- **Volume mari de lucru**: Volumele mari de lucru pot fi împărțite în sarcini mai mici și atribuite unor agenți diferiți, permițând procesarea paralelă și finalizarea mai rapidă. Un exemplu în acest sens este o sarcină de procesare a unor volume mari de date.
+- **Sarcini complexe**: Sarcinile complexe, la fel ca volumele mari de lucru, pot fi împărțite în subsarcini mai mici și atribuite unor agenți diferiți, fiecare specializat într-un anumit aspect al sarcinii. Un exemplu bun în acest sens sunt vehiculele autonome, în care agenți diferiți gestionează navigarea, detectarea obstacolelor și comunicarea cu alte vehicule.
+- **Expertiză diversificată**: Agenții diferiți pot avea expertiză diversificată, ceea ce le permite să gestioneze diferite aspecte ale unei sarcini mai eficient decât un singur agent. Un exemplu bun în acest caz este domeniul sănătății, în care agenții pot gestiona diagnosticarea, planurile de tratament și monitorizarea pacienților.
 
-## Avantajele folosirii mai multor agenți față de un agent singular
+## Avantajele utilizării mai multor agenți față de un singur agent
 
-Un sistem cu un singur agent ar putea funcționa bine pentru sarcini simple, dar pentru sarcini mai complexe, folosirea mai multor agenți poate oferi mai multe avantaje:
+Un sistem cu un singur agent poate funcționa bine pentru sarcini simple, dar pentru sarcini mai complexe, utilizarea mai multor agenți poate oferi câteva avantaje:
 
-- **Specializare**: Fiecare agent poate fi specializat pentru o anumită sarcină. Lipsa specializării într-un singur agent înseamnă că aveți un agent care poate face de toate, dar care se poate confunda când este confruntat cu o sarcină complexă. De exemplu, ar putea ajunge să realizeze o sarcină pentru care nu este cel mai potrivit.
-- **Scalabilitate**: Este mai ușor să scalați sistemele adăugând mai mulți agenți decât să suprasolicitați un singur agent.
-- **Toleranță la erori**: Dacă un agent eșuează, alții pot continua să funcționeze, asigurând fiabilitatea sistemului.
+- **Specializare**: Fiecare agent poate fi specializat pentru o anumită sarcină. Lipsa specializării unui singur agent înseamnă că aveți un agent care poate face orice, dar care se poate încurca în privința a ceea ce trebuie să facă atunci când se confruntă cu o sarcină complexă. De exemplu, ar putea ajunge să îndeplinească o sarcină pentru care nu este cel mai potrivit.
+- **Scalabilitate**: Este mai ușor să scalați sistemele adăugând mai mulți agenți decât supraîncărcând un singur agent.
+- **Toleranță la defecțiuni**: Dacă un agent se defectează, ceilalți pot continua să funcționeze, asigurând fiabilitatea sistemului.
 
-Să luăm un exemplu, să rezervăm o călătorie pentru un utilizator. Un sistem cu un singur agent ar trebui să gestioneze toate aspectele procesului de rezervare a călătoriei, de la găsirea zborurilor la rezervarea hotelurilor și a mașinilor de închiriat. Pentru a realiza acest lucru cu un singur agent, agentul ar trebui să aibă instrumente pentru a gestiona toate aceste sarcini. Acest lucru ar putea duce la un sistem complex și monolitic, dificil de întreținut și scalabil. Un sistem multi-agent, pe de altă parte, ar putea avea agenți diferiți specializați în găsirea zborurilor, rezervarea hotelurilor și închirierea mașinilor. Acest lucru ar face sistemul mai modular, mai ușor de întreținut și scalabil.
+Să luăm un exemplu: rezervarea unei călătorii pentru un utilizator. Un sistem cu un singur agent ar trebui să gestioneze toate aspectele procesului de rezervare a călătoriei, de la găsirea zborurilor până la rezervarea hotelurilor și a mașinilor închiriate. Pentru a realiza acest lucru cu un singur agent, agentul ar trebui să aibă instrumente pentru gestionarea tuturor acestor sarcini. Acest lucru ar putea duce la un sistem complex și monolitic, dificil de întreținut și de scalat. Pe de altă parte, un sistem multi-agent ar putea avea agenți diferiți, specializați în găsirea zborurilor, rezervarea hotelurilor și închirierea mașinilor. Astfel, sistemul ar deveni mai modular, mai ușor de întreținut și scalabil.
 
-Comparați asta cu o agenție de turism condusă ca un magazin de familie versus o agenție de turism condusă ca un franciză. Magazinul de familie ar avea un singur agent care gestionează toate aspectele procesului de rezervare a călătoriei, în timp ce franciza ar avea agenți diferiți care gestionează diferite aspecte ale procesului de rezervare.
+Comparați acest lucru cu o agenție de turism administrată ca o afacere de familie, în comparație cu una administrată ca o franciză. Agenția de familie ar avea un singur agent care să gestioneze toate aspectele procesului de rezervare a călătoriei, în timp ce franciza ar avea agenți diferiți care să gestioneze aspecte diferite ale procesului de rezervare a călătoriei.
 
-## Elementele de bază pentru implementarea modelului de design multi-agent
+## Elementele de bază pentru implementarea tiparului de proiectare multi-agent
 
-Înainte de a implementa modelul de design multi-agent, trebuie să înțelegeți elementele de bază care compun modelul.
+Înainte de a putea implementa tiparul de proiectare multi-agent, trebuie să înțelegeți elementele de bază care îl alcătuiesc.
 
-Să facem acest lucru mai concret din nou uitându-ne la exemplul rezervării unei călătorii pentru un utilizator. În acest caz, elementele de bază ar include:
+Să facem acest lucru mai concret, analizând din nou exemplul rezervării unei călătorii pentru un utilizator. În acest caz, elementele de bază ar include:
 
-- **Comunicarea agenților**: Agenții pentru găsirea zborurilor, rezervarea hotelurilor și a mașinilor de închiriat trebuie să comunice și să partajeze informații despre preferințele și constrângerile utilizatorului. Trebuie să decideți protocoalele și metodele pentru această comunicare. Ce înseamnă concret asta este că agentul pentru găsirea zborurilor trebuie să comunice cu agentul de rezervare hoteluri pentru a se asigura că hotelul este rezervat pentru aceleași date ca zborul. Asta înseamnă că agenții trebuie să partajeze informații despre datele de călătorie ale utilizatorului, deci trebuie să decideți *care agenți împărtășesc informații și cum le împărtășesc*.
-- **Mecanisme de coordonare**: Agenții trebuie să-și coordoneze acțiunile pentru a se asigura că preferințele și constrângerile utilizatorului sunt respectate. O preferință a utilizatorului poate fi că dorește un hotel aproape de aeroport, în timp ce o constrângere poate fi că mașinile de închiriat sunt disponibile doar la aeroport. Asta înseamnă că agentul pentru rezervarea hotelurilor trebuie să se coordoneze cu agentul pentru rezervarea mașinilor de închiriat pentru a asigura respectarea preferințelor și constrângerilor utilizatorului. Aceasta înseamnă că trebuie să decideți *cum agenții își coordonează acțiunile*.
-- **Arhitectura agentului**: Agenții trebuie să aibă structura internă pentru a lua decizii și a învăța din interacțiunile cu utilizatorul. Asta înseamnă că agentul pentru găsirea zborurilor trebuie să aibă structura internă de a lua decizii despre ce zboruri să recomande utilizatorului. Trebuie să decideți *cum agenții iau decizii și învață din interacțiunile cu utilizatorul*. Exemple de cum un agent învață și se îmbunătățește ar putea fi că agentul pentru găsirea zborurilor ar putea folosi un model de învățare automată pentru a recomanda zboruri utilizatorului bazat pe preferințele anterioare.
-- **Vizibilitate asupra interacțiunilor multi-agent**: Trebuie să aveți vizibilitate asupra modului în care agenții multiple interacționează între ei. Asta înseamnă că trebuie să aveți instrumente și tehnici pentru urmăririi activităților și interacțiunilor agenților. Aceasta poate fi sub forma uneltelor de jurnalizare și monitorizare, uneltelor de vizualizare și metricilor de performanță.
-- **Modele multi-agent**: Există modele diferite pentru implementarea sistemelor multi-agent, cum ar fi arhitecturi centralizate, descentralizate și hibride. Trebuie să decideți modelul care se potrivește cel mai bine cazului dumneavoastră.
-- **Omul în buclă**: În majoritatea cazurilor, veți avea un om în buclă și trebuie să instruiți agenții când să ceară intervenția umană. Aceasta poate fi sub forma unui utilizator care cere un hotel sau zbor specific pe care agenții nu l-au recomandat sau care cere confirmare înainte de rezervarea unui zbor sau hotel.
+- **Comunicarea între agenți**: Agenții care găsesc zboruri, rezervă hoteluri și închiriază mașini trebuie să comunice și să împărtășească informații despre preferințele și constrângerile utilizatorului. Trebuie să decideți asupra protocoalelor și metodelor pentru această comunicare. Concret, aceasta înseamnă că agentul care găsește zboruri trebuie să comunice cu agentul care rezervă hoteluri pentru a se asigura că hotelul este rezervat pentru aceleași date ca zborul. Asta înseamnă că agenții trebuie să împărtășească informații despre datele călătoriei utilizatorului, deci trebuie să decideți *care agenți împărtășesc informații și cum le împărtășesc*.
+- **Mecanisme de coordonare**: Agenții trebuie să-și coordoneze acțiunile pentru a se asigura că sunt respectate preferințele și constrângerile utilizatorului. O preferință a utilizatorului ar putea fi dorința de a avea un hotel aproape de aeroport, în timp ce o constrângere ar putea fi faptul că mașinile închiriate sunt disponibile numai la aeroport. Aceasta înseamnă că agentul care rezervă hoteluri trebuie să se coordoneze cu agentul care închiriază mașini pentru a se asigura că sunt respectate preferințele și constrângerile utilizatorului. Asta înseamnă că trebuie să decideți *cum își coordonează agenții acțiunile*.
+- **Arhitectura agenților**: Agenții trebuie să aibă o structură internă care să le permită să ia decizii și să învețe din interacțiunile cu utilizatorul. Aceasta înseamnă că agentul care găsește zboruri trebuie să aibă o structură internă care să-i permită să decidă ce zboruri să recomande utilizatorului. Asta înseamnă că trebuie să decideți *cum iau agenții decizii și învață din interacțiunile cu utilizatorul*. De exemplu, agentul care găsește zboruri ar putea utiliza un model de învățare automată pentru a-i recomanda utilizatorului zboruri pe baza preferințelor sale anterioare.
+- **Vizibilitatea interacțiunilor multi-agent**: Trebuie să puteți vedea modul în care interacționează între ei mai mulți agenți. Asta înseamnă că trebuie să aveți instrumente și tehnici pentru urmărirea activităților și interacțiunilor agenților. Acestea ar putea lua forma unor instrumente de înregistrare și monitorizare, instrumente de vizualizare și indicatori de performanță.
+- **Tipare multi-agent**: Există tipare diferite pentru implementarea sistemelor multi-agent, precum arhitecturile centralizate, descentralizate și hibride. Trebuie să decideți ce tipar se potrivește cel mai bine cazului dvs. de utilizare.
+- **Intervenția umană**: În majoritatea cazurilor, va exista o persoană implicată, iar dvs. trebuie să le indicați agenților când să solicite intervenția umană. De exemplu, un utilizator ar putea solicita un anumit hotel sau zbor pe care agenții nu l-au recomandat ori ar putea cere confirmarea înainte de rezervarea unui zbor sau a unui hotel.
 
-## Vizibilitatea asupra interacțiunilor multi-agent
+## Vizibilitatea interacțiunilor multi-agent
 
-Este important să aveți vizibilitate asupra modului în care mai mulți agenți interacționează între ei. Această vizibilitate este esențială pentru depanare, optimizare și asigurarea eficacității generale a sistemului. Pentru a realiza acest lucru, trebuie să aveți instrumente și tehnici pentru urmărirea activităților și interacțiunilor agenților. Aceasta poate fi sub forma de unelte de înregistrare și monitorizare, unelte de vizualizare și metrici de performanță.
+Este important să puteți vedea modul în care interacționează între ei mai mulți agenți. Această vizibilitate este esențială pentru depanare, optimizare și asigurarea eficienței generale a sistemului. Pentru a realiza acest lucru, trebuie să aveți instrumente și tehnici pentru urmărirea activităților și interacțiunilor agenților. Acestea ar putea lua forma unor instrumente de înregistrare și monitorizare, instrumente de vizualizare și indicatori de performanță.
 
-De exemplu, în cazul rezervării unei călătorii pentru un utilizator, ați putea avea un tablou de bord care să arate starea fiecărui agent, preferințele și constrângerile utilizatorului și interacțiunile dintre agenți. Acest tablou de bord ar putea arăta datele de călătorie ale utilizatorului, zborurile recomandate de agentul pentru zboruri, hotelurile recomandate de agentul pentru hoteluri și mașinile de închiriat recomandate de agentul pentru închirieri. Aceasta v-ar oferi o vedere clară asupra modului în care agenții interacționează între ei și dacă preferințele și constrângerile utilizatorului sunt respectate.
+De exemplu, în cazul rezervării unei călătorii pentru un utilizator, ați putea avea un tablou de bord care arată starea fiecărui agent, preferințele și constrângerile utilizatorului și interacțiunile dintre agenți. Acest tablou de bord ar putea afișa datele călătoriei utilizatorului, zborurile recomandate de agentul de zboruri, hotelurile recomandate de agentul hotelier și mașinile închiriate recomandate de agentul de închiriere. Astfel, ați obține o imagine clară asupra modului în care interacționează agenții și dacă sunt respectate preferințele și constrângerile utilizatorului.
 
-Să analizăm fiecare dintre aceste aspecte în mai mare detaliu.
+Să analizăm mai detaliat fiecare dintre aceste aspecte.
 
-- **Instrumente de înregistrare și monitorizare**: Doriți să aveți înregistrarea fiecărei acțiuni realizate de un agent. O intrare în jurnal poate stoca informații despre agentul care a realizat acțiunea, acțiunea realizată, timpul când a fost efectuată și rezultatul acesteia. Aceste informații pot fi utilizate apoi pentru depanare, optimizare și altele.
+- **Instrumente de înregistrare și monitorizare**: Este de dorit să se înregistreze fiecare acțiune întreprinsă de un agent. O intrare în jurnal ar putea stoca informații despre agentul care a întreprins acțiunea, acțiunea întreprinsă, momentul în care a fost întreprinsă și rezultatul acesteia. Aceste informații pot fi apoi utilizate pentru depanare, optimizare și altele.
 
-- **Instrumente de vizualizare**: Instrumentele de vizualizare vă pot ajuta să vedeți interacțiunile dintre agenți într-un mod mai intuitiv. De exemplu, ați putea avea un grafic care arată fluxul de informații între agenți. Acesta v-ar putea ajuta să identificați blocaje, ineficiențe și alte probleme în sistem.
+- **Instrumente de vizualizare**: Instrumentele de vizualizare vă pot ajuta să vedeți interacțiunile dintre agenți într-un mod mai intuitiv. De exemplu, ați putea avea un grafic care arată fluxul de informații dintre agenți. Acesta v-ar putea ajuta să identificați blocaje, ineficiențe și alte probleme din sistem.
 
-- **Metrici de performanță**: Metricile de performanță vă pot ajuta să urmăriți eficacitatea sistemului multi-agent. De exemplu, ați putea urmări timpul necesar pentru finalizarea unei sarcini, numărul de sarcini finalizate pe unitate de timp și precizia recomandărilor făcute de agenți. Aceste informații vă pot ajuta să identificați zonele care necesită îmbunătățire și să optimizați sistemul.
+- **Indicatori de performanță**: Indicatorii de performanță vă pot ajuta să urmăriți eficiența sistemului multi-agent. De exemplu, ați putea urmări timpul necesar finalizării unei sarcini, numărul de sarcini finalizate pe unitate de timp și acuratețea recomandărilor făcute de agenți. Aceste informații vă pot ajuta să identificați zonele care necesită îmbunătățiri și să optimizați sistemul.
 
-## Modele multi-agent
+## Tipare multi-agent
 
-Să analizăm câteva modele concrete pe care le putem folosi pentru a crea aplicații multi-agent. Iată câteva modele interesante care merită luate în considerare:
+Să analizăm câteva tipare concrete pe care le putem folosi pentru a crea aplicații multi-agent. Iată câteva tipare interesante pe care merită să le luăm în considerare:
 
 ### Chat de grup
 
-Acest model este util atunci când doriți să creați o aplicație de chat de grup unde mai mulți agenți pot comunica între ei. Cazuri tipice de utilizare pentru acest model includ colaborarea în echipă, suportul pentru clienți și rețele sociale.
+Acest tipar este util atunci când doriți să creați o aplicație de chat de grup în care mai mulți agenți pot comunica între ei. Printre cazurile obișnuite de utilizare a acestui tipar se numără colaborarea în echipă, asistența pentru clienți și rețelele sociale.
 
-În acest model, fiecare agent reprezintă un utilizator în chat-ul de grup, iar mesajele sunt schimbate între agenți folosind un protocol de mesagerie. Agenții pot trimite mesaje către chat-ul de grup, pot primi mesaje din chat-ul de grup și pot răspunde la mesajele altor agenți.
+În acest tipar, fiecare agent reprezintă un utilizator din chatul de grup, iar mesajele sunt schimbate între agenți folosind un protocol de mesagerie. Agenții pot trimite mesaje către chatul de grup, pot primi mesaje de la chatul de grup și pot răspunde la mesajele altor agenți.
 
-Modelul poate fi implementat folosind o arhitectură centralizată unde toate mesajele sunt rutate printr-un server central sau o arhitectură descentralizată unde mesajele sunt schimbate direct.
+Acest tipar poate fi implementat folosind o arhitectură centralizată, în care toate mesajele sunt direcționate printr-un server central, sau o arhitectură descentralizată, în care mesajele sunt schimbate direct.
 
 ![Chat de grup](../../../translated_images/ro/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-### Transfer de sarcini
+### Predare
 
-Acest model este util atunci când doriți să creați o aplicație unde mai mulți agenți pot transfera sarcini între ei.
+Acest tipar este util atunci când doriți să creați o aplicație în care mai mulți agenți își pot pasa sarcini unii altora.
 
-Cazuri tipice de utilizare pentru acest model includ suportul pentru clienți, gestionarea sarcinilor și automatizarea fluxurilor de lucru.
+Printre cazurile obișnuite de utilizare a acestui tipar se numără asistența pentru clienți, gestionarea sarcinilor și automatizarea fluxurilor de lucru.
 
-În acest model, fiecare agent reprezintă o sarcină sau un pas într-un flux de lucru, iar agenții pot transfera sarcini altor agenți pe baza unor reguli predefinite.
+În acest tipar, fiecare agent reprezintă o sarcină sau un pas într-un flux de lucru, iar agenții pot pasa sarcini altor agenți pe baza unor reguli predefinite.
 
-![Transfer de sarcini](../../../translated_images/ro/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Predare](../../../translated_images/ro/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### Filtrare colaborativă
 
-Acest model este util atunci când doriți să creați o aplicație în care mai mulți agenți pot colabora pentru a face recomandări utilizatorilor.
+Acest tipar este util atunci când doriți să creați o aplicație în care mai mulți agenți pot colabora pentru a le face recomandări utilizatorilor.
 
-Motivul pentru care ați dori ca mai mulți agenți să colaboreze este că fiecare agent poate avea expertiză diferită și poate contribui în moduri diferite procesului de recomandare.
+Motivul pentru care ați dori colaborarea mai multor agenți este că fiecare agent poate avea o expertiză diferită și poate contribui în moduri diferite la procesul de recomandare.
 
-Să luăm un exemplu în care un utilizator dorește o recomandare privind cel mai bun acțiune de cumpărat pe piața bursieră.
+Să luăm exemplul unui utilizator care dorește o recomandare privind cea mai bună acțiune de cumpărat pe piața bursieră.
 
-- **Expert în industrie**: Un agent ar putea fi expert într-o industrie specifică.
-- **Analiză tehnică**: Alt agent ar putea fi expert în analiza tehnică.
-- **Analiză fundamentală**: iar un alt agent ar putea fi expert în analiza fundamentală. Colaborând, acești agenți pot oferi o recomandare mai cuprinzătoare utilizatorului.
+- **Expert în industrie**:. Un agent ar putea fi expert într-o anumită industrie.
+- **Analiză tehnică**: Un alt agent ar putea fi expert în analiza tehnică.
+- **Analiză fundamentală**: iar un alt agent ar putea fi expert în analiza fundamentală. Prin colaborare, acești agenți îi pot oferi utilizatorului o recomandare mai cuprinzătoare.
 
 ![Recomandare](../../../translated_images/ro/multi-agent-filtering.d959cb129dc9f608.webp)
 
 ## Scenariu: Procesul de rambursare
 
-Luați în considerare un scenariu în care un client încearcă să obțină o rambursare pentru un produs, pot fi implicați destul de mulți agenți în acest proces, dar să împărțim între agenți specifici pentru acest proces și agenți generali care pot fi folosiți în alte procese.
+Să luăm în considerare un scenariu în care un client încearcă să obțină rambursarea unui produs. În acest proces pot fi implicați destul de mulți agenți, dar să împărțim agenții în agenți specializați în acest proces și agenți generali care pot fi utilizați și în alte procese.
 
-**Agenți specifici pentru procesul de rambursare**:
+**Agenți specializați în procesul de rambursare**:
 
-Următorii sunt câțiva agenți care ar putea fi implicați în procesul de rambursare:
+Iată câțiva agenți care ar putea fi implicați în procesul de rambursare:
 
-- **Agent client**: Acest agent reprezintă clientul și este responsabil pentru inițierea procesului de rambursare.
-- **Agent vânzător**: Acest agent reprezintă vânzătorul și este responsabil pentru procesarea rambursării.
-- **Agent plată**: Acest agent reprezintă procesul de plată și este responsabil pentru returnarea banilor clientului.
-- **Agent rezoluție**: Acest agent reprezintă procesul de rezoluție și este responsabil pentru rezolvarea oricăror probleme care apar în timpul procesului de rambursare.
-- **Agent conformitate**: Acest agent reprezintă procesul de conformitate și este responsabil pentru asigurarea conformității procesului de rambursare cu reglementările și politicile.
+- **Agentul clientului**: Acest agent reprezintă clientul și este responsabil de inițierea procesului de rambursare.
+- **Agentul vânzătorului**: Acest agent reprezintă vânzătorul și este responsabil de procesarea rambursării.
+- **Agentul de plată**: Acest agent reprezintă procesul de plată și este responsabil de rambursarea plății clientului.
+- **Agentul de soluționare**: Acest agent reprezintă procesul de soluționare și este responsabil de rezolvarea oricăror probleme apărute în timpul procesului de rambursare.
+- **Agentul de conformitate**: Acest agent reprezintă procesul de conformitate și este responsabil de asigurarea respectării reglementărilor și politicilor în procesul de rambursare.
 
 **Agenți generali**:
 
-Acești agenți pot fi folosiți în alte părți ale afacerii dumneavoastră.
+Acești agenți pot fi utilizați și în alte părți ale afacerii dvs.
 
-- **Agent de expediere**: Acest agent reprezintă procesul de expediere și este responsabil pentru returnarea produsului către vânzător. Acest agent poate fi folosit atât pentru procesul de rambursare, cât și pentru expedierea generală a unui produs printr-o achiziție, de exemplu.
-- **Agent de feedback**: Acest agent reprezintă procesul de colectare a feedback-ului și este responsabil pentru colectarea feedback-ului de la client. Feedback-ul poate fi cerut în orice moment, nu doar în timpul procesului de rambursare.
-- **Agent de escaladare**: Acest agent reprezintă procesul de escaladare și este responsabil pentru escaladarea problemelor la un nivel superior de suport. Puteți folosi acest tip de agent pentru orice proces unde este necesar să escaladați o problemă.
-- **Agent de notificare**: Acest agent reprezintă procesul de notificare și este responsabil pentru trimiterea notificărilor către client în diferite etape ale procesului de rambursare.
-- **Agent de analiză**: Acest agent reprezintă procesul de analiză și este responsabil pentru analizarea datelor legate de procesul de rambursare.
-- **Agent de audit**: Acest agent reprezintă procesul de audit și este responsabil pentru auditarea procesului de rambursare pentru a se asigura că se desfășoară corect.
-- **Agent de raportare**: Acest agent reprezintă procesul de raportare și este responsabil pentru generarea rapoartelor privind procesul de rambursare.
-- **Agent de cunoștințe**: Acest agent reprezintă procesul de gestionare a cunoștințelor și este responsabil pentru menținerea unei baze de cunoștințe legată de procesul de rambursare. Acest agent ar putea fi informat atât despre rambursări, cât și despre alte părți ale afacerii dumneavoastră.
-- **Agent de securitate**: Acest agent reprezintă procesul de securitate și este responsabil pentru asigurarea securității procesului de rambursare.
-- **Agent de calitate**: Acest agent reprezintă procesul de control al calității și este responsabil pentru asigurarea calității procesului de rambursare.
+- **Agentul de expediere**: Acest agent reprezintă procesul de expediere și este responsabil de expedierea produsului înapoi către vânzător. Acest agent poate fi utilizat atât în procesul de rambursare, cât și pentru expedierea generală a unui produs achiziționat, de exemplu.
+- **Agentul de feedback**: Acest agent reprezintă procesul de colectare a feedbackului și este responsabil de colectarea feedbackului de la client. Feedbackul poate fi solicitat oricând, nu doar în timpul procesului de rambursare.
+- **Agentul de escaladare**: Acest agent reprezintă procesul de escaladare și este responsabil de escaladarea problemelor către un nivel superior de asistență. Puteți utiliza acest tip de agent pentru orice proces în care trebuie să escaladați o problemă.
+- **Agentul de notificare**: Acest agent reprezintă procesul de notificare și este responsabil de trimiterea notificărilor către client în diferite etape ale procesului de rambursare.
+- **Agentul de analiză**: Acest agent reprezintă procesul de analiză și este responsabil de analizarea datelor legate de procesul de rambursare.
+- **Agentul de audit**: Acest agent reprezintă procesul de audit și este responsabil de auditarea procesului de rambursare pentru a se asigura că acesta se desfășoară corect.
+- **Agentul de raportare**: Acest agent reprezintă procesul de raportare și este responsabil de generarea rapoartelor privind procesul de rambursare.
+- **Agentul de cunoștințe**: Acest agent reprezintă procesul de gestionare a cunoștințelor și este responsabil de întreținerea unei baze de cunoștințe cu informații legate de procesul de rambursare. Acest agent poate avea cunoștințe atât despre rambursări, cât și despre alte părți ale afacerii dvs.
+- **Agentul de securitate**: Acest agent reprezintă procesul de securitate și este responsabil de asigurarea securității procesului de rambursare.
+- **Agentul de calitate**: Acest agent reprezintă procesul de asigurare a calității și este responsabil de asigurarea calității procesului de rambursare.
 
-Există destul de mulți agenți listați anterior, atât pentru procesul specific de rambursare, cât și pentru agenții generali care pot fi folosiți în alte părți ale afacerii dumneavoastră. Sperăm că acest lucru vă oferă o idee despre cum puteți decide ce agenți să folosiți în sistemul dumneavoastră multi-agent.
+Au fost enumerați destul de mulți agenți, atât pentru procesul specific de rambursare, cât și agenți generali care pot fi utilizați în alte părți ale afacerii dvs. Sperăm că acest lucru vă oferă o idee despre cum puteți decide ce agenți să utilizați în sistemul dvs. multi-agent.
 
-## Exercițiu
+## Temă
 
-Proiectați un sistem multi-agent pentru un proces de suport clienți. Identificați agenții implicați în proces, rolurile și responsabilitățile lor și modul în care interacționează între ei. Luați în considerare atât agenții specifici pentru procesul de suport clienți, cât și agenții generali care pot fi folosiți în alte părți ale afacerii dumneavoastră.
+Proiectați un sistem multi-agent pentru un proces de asistență pentru clienți. Identificați agenții implicați în proces, rolurile și responsabilitățile lor și modul în care interacționează între ei. Luați în considerare atât agenții specifici procesului de asistență pentru clienți, cât și agenții generali care pot fi utilizați în alte părți ale afacerii dvs.
 
+> Gândiți-vă înainte de a citi următoarea soluție; este posibil să aveți nevoie de mai mulți agenți decât credeți.
 
-> Gândește-te puțin înainte să citești soluția următoare, este posibil să ai nevoie de mai mulți agenți decât crezi.
-
-> SUGESTIE: Gândește-te la diferitele etape ale procesului de suport pentru clienți și ia în considerare și agenții necesari pentru orice sistem.
+> SFAT: Gândiți-vă la diferitele etape ale procesului de asistență pentru clienți și luați în considerare și agenții necesari pentru orice sistem.
 
 ## Soluție
 
 [Soluție](./solution/solution.md)
 
-## Verificări de cunoștințe
+## Verificarea cunoștințelor
 
 ### Întrebarea 1
 
-Care scenariu este cel mai potrivit pentru un sistem multi-agent?
+Care scenariu se potrivește cel mai bine unui sistem multi-agent?
 
-- [ ] A1: Un bot de suport răspunde întrebărilor frecvente folosind o singură bază de cunoștințe și un set mic de unelte.
-- [ ] A2: Un flux de rambursare necesită roluri separate pentru fraudă, plată și conformitate, fiecare cu propriile unelte, iar rezultatele acestora trebuie coordonate.
-- [ ] A3: Același tip simplu de cerere de clasificare ajunge de mii de ori pe oră.
+- [ ] A1: Un bot de asistență răspunde la întrebări frecvente folosind o singură bază de cunoștințe și un set restrâns de instrumente.
+- [ ] A2: Un flux de lucru pentru rambursări necesită roluri distincte pentru fraudă, plăți și conformitate, fiecare cu propriile instrumente, iar rezultatele acestora trebuie coordonate.
+- [ ] A3: Aceeași solicitare simplă de clasificare este primită de mii de ori pe oră.
 
 ### Întrebarea 2
 
-Când este mai potrivit un singur agent?
+Când este de obicei mai potrivit un singur agent?
 
-- [ ] A1: Sarcina poate fi gestionată cu un singur set de instrucțiuni și unelte, fără transferuri între specialiști.
-- [ ] A2: Agentul are acces la mai mult de o unealtă.
-- [ ] A3: Fluxul de lucru necesită roluri separate cu permisiuni diferite și trasee independente de audit.
+- [ ] A1: Sarcina poate fi gestionată cu un singur set de instrucțiuni și instrumente, fără transferuri către specialiști.
+- [ ] A2: Agentul are acces la mai mult de un instrument.
+- [ ] A3: Fluxul de lucru necesită roluri distincte, cu permisiuni diferite și jurnale de audit independente.
 
-[Soluția quiz-ului](./solution/solution-quiz.md)
+[Chestionar cu soluții](./solution/solution-quiz.md)
 
 ## Rezumat
 
-În această lecție, am analizat modelul de design multi-agent, inclusiv scenariile în care sunt aplicabili agenții multipli, avantajele utilizării agenților multipli față de un agent singular, elementele de bază pentru implementarea modelului de design multi-agent și cum să ai vizibilitate asupra modului în care agenții multipli interacționează între ei.
+În această lecție, am analizat modelul de proiectare multi-agent, inclusiv scenariile în care se aplică sistemele multi-agent, avantajele utilizării sistemelor multi-agent față de un singur agent, elementele de bază pentru implementarea modelului de proiectare multi-agent și modul de a vedea cum interacționează agenții multipli între ei.
 
-### Ai mai multe întrebări despre modelul de design multi-agent?
+### Mai aveți întrebări despre modelul de proiectare multi-agent?
 
-Alătură-te Discord-ului [Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, participa la ore de consultanță și pentru a primi răspunsuri la întrebările tale despre Agenții AI.
+Alăturați-vă [serverului Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni cu experți și a primi răspunsuri la întrebările dvs. despre agenții AI.
 
 ## Resurse suplimentare
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Documentația Microsoft Agent Framework</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Modele de design agentice</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Documentația Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Modele de proiectare agentică</a>
 
 
 ## Lecția anterioară
 
-[Planning Design](../07-planning-design/README.md)
+[Proiectarea planificării](../07-planning-design/README.md)
 
 ## Lecția următoare
 
-[Metacognition in AI Agents](../09-metacognition/README.md)
+[Metacogniția în agenții AI](../09-metacognition/README.md)
 
 ---
 

@@ -24,8 +24,8 @@
     "language_code": "sk"
   },
   ".agents/skills/deploying-scalable-agents/SKILL.md": {
-    "original_hash": "9c8408086e6a6859351408457f628dd9",
-    "translation_date": "2026-10-18T00:40:12+00:00",
+    "original_hash": "6e1f5e30026a3f9c449144b9eadb7a51",
+    "translation_date": "2026-12-07T23:45:49+00:00",
     "source_file": ".agents/skills/deploying-scalable-agents/SKILL.md",
     "language_code": "sk"
   },
@@ -90,44 +90,44 @@
     "language_code": "sk"
   },
   "00-course-setup/AzureSearch.md": {
-    "original_hash": "912abe2a2b1596d88ae0014cf5bde9f3",
-    "translation_date": "2026-10-18T00:29:06+00:00",
+    "original_hash": "d0b4bfd84ada3d04a28d392c34f06578",
+    "translation_date": "2026-12-07T23:33:34+00:00",
     "source_file": "00-course-setup/AzureSearch.md",
     "language_code": "sk"
   },
   "00-course-setup/README.md": {
-    "original_hash": "372b9810a007e6201f4a3161f56c4722",
-    "translation_date": "2026-12-05T08:42:03.633872+00:00",
+    "original_hash": "3c2df9de152dfb0c7e70180ba65c462b",
+    "translation_date": "2026-12-07T23:33:15+00:00",
     "source_file": "00-course-setup/README.md",
     "language_code": "sk"
   },
   "01-intro-to-ai-agents/README.md": {
-    "original_hash": "75408ba9f1df48674aa9611d78ea02f2",
-    "translation_date": "2026-12-03T03:46:53+00:00",
+    "original_hash": "c7ffca96878b2a304a1a9054ac12d92f",
+    "translation_date": "2026-12-07T23:22:57+00:00",
     "source_file": "01-intro-to-ai-agents/README.md",
     "language_code": "sk"
   },
   "01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.md": {
-    "original_hash": "3fdb15deef52b6104d826cc9a4a80a95",
-    "translation_date": "2026-07-18T11:29:45+00:00",
+    "original_hash": "313551bb94fec35ff021bce1545b4870",
+    "translation_date": "2026-12-07T23:46:04+00:00",
     "source_file": "01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.md",
     "language_code": "sk"
   },
   "01-intro-to-ai-agents/code_samples/01-python-agent-framework.ipynb": {
-    "original_hash": "6f2a9497cce295bda393fe9bb4c9d5c1",
-    "translation_date": "2026-07-18T11:00:32+00:00",
+    "original_hash": "c4bad6b5469d6cc7e851a59d596deaa0",
+    "translation_date": "2026-12-07T22:37:59+00:00",
     "source_file": "01-intro-to-ai-agents/code_samples/01-python-agent-framework.ipynb",
     "language_code": "sk"
   },
   "02-explore-agentic-frameworks/README.md": {
-    "original_hash": "354fbea32303659517dd2cea6072a7b1",
-    "translation_date": "2026-12-03T03:46:29+00:00",
+    "original_hash": "7e8325eb4330552b02b8a527634040dc",
+    "translation_date": "2026-12-07T23:21:50+00:00",
     "source_file": "02-explore-agentic-frameworks/README.md",
     "language_code": "sk"
   },
   "02-explore-agentic-frameworks/azure-ai-foundry-agent-creation.md": {
-    "original_hash": "1604e751a095f9a6060424b738ede40c",
-    "translation_date": "2026-07-18T11:24:50+00:00",
+    "original_hash": "7a9c7c35507c350d8c505b2bb7005055",
+    "translation_date": "2026-12-07T23:22:12+00:00",
     "source_file": "02-explore-agentic-frameworks/azure-ai-foundry-agent-creation.md",
     "language_code": "sk"
   },
@@ -138,20 +138,20 @@
     "language_code": "sk"
   },
   "02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.md": {
-    "original_hash": "d65f3cff9d2e504edd17a65d3911f587",
-    "translation_date": "2026-07-18T11:30:06+00:00",
+    "original_hash": "6dcb8947b7f492b3ee93a15f8f9c01f3",
+    "translation_date": "2026-12-07T23:45:21+00:00",
     "source_file": "02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.md",
     "language_code": "sk"
   },
   "02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb": {
-    "original_hash": "e6ea8ad0198b90655abdf31627ed1eeb",
-    "translation_date": "2026-07-14T17:20:06+00:00",
+    "original_hash": "bda7eec1de07909a2abb172bb7edda64",
+    "translation_date": "2026-12-07T22:37:09+00:00",
     "source_file": "02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb",
     "language_code": "sk"
   },
   "02-explore-agentic-frameworks/code_samples/02-python-agent-framework.ipynb": {
-    "original_hash": "a04358c4608b800456fa1c4f96fb826e",
-    "translation_date": "2026-07-14T13:30:34+00:00",
+    "original_hash": "d44dd854bf4165873bb15b5b750d5319",
+    "translation_date": "2026-12-07T22:37:35+00:00",
     "source_file": "02-explore-agentic-frameworks/code_samples/02-python-agent-framework.ipynb",
     "language_code": "sk"
   },
@@ -162,20 +162,20 @@
     "language_code": "sk"
   },
   "03-agentic-design-patterns/README.md": {
-    "original_hash": "3165226996b055cd44945c26d9ba0286",
-    "translation_date": "2026-07-14T14:38:46+00:00",
+    "original_hash": "94492ff2696e2b8edc0bc354865bb93a",
+    "translation_date": "2026-12-07T23:44:09+00:00",
     "source_file": "03-agentic-design-patterns/README.md",
     "language_code": "sk"
   },
   "03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.md": {
-    "original_hash": "2c1dc7b0bbc18833b3340fcfe6ac38df",
-    "translation_date": "2026-07-18T11:29:14+00:00",
+    "original_hash": "5dfeba79cba4a1d45d83844d832531b7",
+    "translation_date": "2026-12-07T23:49:32+00:00",
     "source_file": "03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.md",
     "language_code": "sk"
   },
   "03-agentic-design-patterns/code_samples/03-python-agent-framework.ipynb": {
-    "original_hash": "567215932263538520bba9ca5fcc8576",
-    "translation_date": "2026-07-14T13:28:08+00:00",
+    "original_hash": "b0b86200d264c3461d663a14a2428f41",
+    "translation_date": "2026-12-07T22:44:20+00:00",
     "source_file": "03-agentic-design-patterns/code_samples/03-python-agent-framework.ipynb",
     "language_code": "sk"
   },
@@ -186,14 +186,14 @@
     "language_code": "sk"
   },
   "04-tool-use/code_samples/04-dotnet-agent-framework.md": {
-    "original_hash": "5cba20c29b0c254061306af4e2bc6d0b",
-    "translation_date": "2026-07-22T14:25:40+00:00",
+    "original_hash": "b45d0678cb76c62c2daa414b8f1491ab",
+    "translation_date": "2026-12-07T23:48:25+00:00",
     "source_file": "04-tool-use/code_samples/04-dotnet-agent-framework.md",
     "language_code": "sk"
   },
   "04-tool-use/code_samples/04-python-agent-framework.ipynb": {
-    "original_hash": "092f45afb357ff4cc0f325a612de18ef",
-    "translation_date": "2026-10-18T00:21:07+00:00",
+    "original_hash": "82b488771834f0e886c3abde2d60218d",
+    "translation_date": "2026-12-07T22:41:30+00:00",
     "source_file": "04-tool-use/code_samples/04-python-agent-framework.ipynb",
     "language_code": "sk"
   },
@@ -204,86 +204,86 @@
     "language_code": "sk"
   },
   "05-agentic-rag/README.md": {
-    "original_hash": "c19cf8cb0652817961d01792eeca798b",
-    "translation_date": "2026-07-14T14:33:36+00:00",
+    "original_hash": "5a1caa46584cb76512965783760b2d27",
+    "translation_date": "2026-12-07T23:40:47+00:00",
     "source_file": "05-agentic-rag/README.md",
     "language_code": "sk"
   },
   "05-agentic-rag/code_samples/05-dotnet-agent-framework.ipynb": {
-    "original_hash": "2d8d7d7e13c5ef46d2e6f1f767106b5c",
-    "translation_date": "2026-07-18T10:55:29+00:00",
+    "original_hash": "ea4b141556f9d5f261807b113c4a455c",
+    "translation_date": "2026-12-07T22:43:19+00:00",
     "source_file": "05-agentic-rag/code_samples/05-dotnet-agent-framework.ipynb",
     "language_code": "sk"
   },
   "05-agentic-rag/code_samples/05-dotnet-agent-framework.md": {
-    "original_hash": "f3c651dab8d5323ffae1e482d7ba1077",
-    "translation_date": "2026-07-14T14:52:53+00:00",
+    "original_hash": "61501ab20860f711f62cf0997fd858a6",
+    "translation_date": "2026-12-07T23:49:08+00:00",
     "source_file": "05-agentic-rag/code_samples/05-dotnet-agent-framework.md",
     "language_code": "sk"
   },
   "05-agentic-rag/code_samples/05-python-agent-framework.ipynb": {
-    "original_hash": "1f3c43f19e15f8b3f6cfcd6fc3281841",
-    "translation_date": "2026-09-10T10:59:47+00:00",
+    "original_hash": "156df29554bef9d0d0abd1f5af0fedb4",
+    "translation_date": "2026-12-07T22:42:22+00:00",
     "source_file": "05-agentic-rag/code_samples/05-python-agent-framework.ipynb",
     "language_code": "sk"
   },
   "05-agentic-rag/code_samples/document.md": {
-    "original_hash": "566fa0a014066992b55e6e5b408b24bc",
-    "translation_date": "2025-07-12T10:20:01+00:00",
+    "original_hash": "e1653120e789e1ccf828c8091e0b2f92",
+    "translation_date": "2026-12-07T23:48:31+00:00",
     "source_file": "05-agentic-rag/code_samples/document.md",
     "language_code": "sk"
   },
   "06-building-trustworthy-agents/README.md": {
-    "original_hash": "08e75b9931a666c4b30f4255010081c9",
-    "translation_date": "2026-07-14T14:41:13+00:00",
+    "original_hash": "c3f29c79b99c4da1b1e02bc93b12eede",
+    "translation_date": "2026-12-07T23:39:53+00:00",
     "source_file": "06-building-trustworthy-agents/README.md",
     "language_code": "sk"
   },
   "06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb": {
-    "original_hash": "3d13dbe6484b2831d5e7342d8b9b3f22",
-    "translation_date": "2026-10-18T00:20:49+00:00",
+    "original_hash": "58a60ecfdd9cd40bf2a2d585b5010e71",
+    "translation_date": "2026-12-07T22:41:55+00:00",
     "source_file": "06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb",
     "language_code": "sk"
   },
   "06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb": {
-    "original_hash": "461171cde16e775a9a6c2f077b6e8635",
-    "translation_date": "2026-07-14T13:29:05+00:00",
+    "original_hash": "05e4c78234b16928c42e90e24db560d3",
+    "translation_date": "2026-12-07T22:41:31+00:00",
     "source_file": "06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb",
     "language_code": "sk"
   },
   "07-planning-design/README.md": {
-    "original_hash": "78c4435c7dbfe5da4be406ccffb21dbe",
-    "translation_date": "2026-07-14T14:39:29+00:00",
+    "original_hash": "6b35d386fcf60231f7fd08dcc11dacc9",
+    "translation_date": "2026-12-07T23:37:26+00:00",
     "source_file": "07-planning-design/README.md",
     "language_code": "sk"
   },
   "07-planning-design/code_samples/07-dotnet-agent-framework.md": {
-    "original_hash": "6f59ad27368a1de98c63c94c24e0bdad",
-    "translation_date": "2026-12-05T00:09:49+00:00",
+    "original_hash": "356c04c880c43b8e06efa4db8a86d446",
+    "translation_date": "2026-12-07T23:48:07+00:00",
     "source_file": "07-planning-design/code_samples/07-dotnet-agent-framework.md",
     "language_code": "sk"
   },
   "07-planning-design/code_samples/07-python-agent-framework.ipynb": {
-    "original_hash": "2bd98b627e6643f4efd5eccb4b4e2ba9",
-    "translation_date": "2026-07-14T13:28:42+00:00",
+    "original_hash": "1de9b724ff2ce4c00edfb5073ea825c1",
+    "translation_date": "2026-12-07T22:41:05+00:00",
     "source_file": "07-planning-design/code_samples/07-python-agent-framework.ipynb",
     "language_code": "sk"
   },
   "08-multi-agent/README.md": {
-    "original_hash": "1ee2894800c5d36844fa3603d02afed8",
-    "translation_date": "2026-07-14T14:29:41+00:00",
+    "original_hash": "1face836db24290bf1c26e9e69df5495",
+    "translation_date": "2026-12-07T23:45:02+00:00",
     "source_file": "08-multi-agent/README.md",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/08-dotnet-agent-framework.md": {
-    "original_hash": "0c5a00a97c990a22cc610cab0175e943",
-    "translation_date": "2026-07-14T14:47:30+00:00",
+    "original_hash": "6e2fac18c7215ac3deb5271482b7f7c7",
+    "translation_date": "2026-12-07T23:49:48+00:00",
     "source_file": "08-multi-agent/code_samples/08-dotnet-agent-framework.md",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/08-python-agent-framework.ipynb": {
-    "original_hash": "5cf9b56b8fa5aae8ed0b57288ad58e84",
-    "translation_date": "2026-07-14T13:12:18+00:00",
+    "original_hash": "88a399f5b7027629b09aa306490fe4c4",
+    "translation_date": "2026-12-07T22:44:41+00:00",
     "source_file": "08-multi-agent/code_samples/08-python-agent-framework.ipynb",
     "language_code": "sk"
   },
@@ -294,80 +294,80 @@
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/README.md": {
-    "original_hash": "e7c7e746369155e235e97c4c3589bb8f",
-    "translation_date": "2026-07-14T14:48:41+00:00",
+    "original_hash": "4524e3898be7d6df0fe7dedf4261121f",
+    "translation_date": "2026-12-07T23:51:05+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/README.md",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/dotNET/01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb": {
-    "original_hash": "d7f955677e2d744cb527a4dd76336795",
-    "translation_date": "2026-09-10T10:58:12+00:00",
+    "original_hash": "77c6f36efe3dc764a9e8daf5835e2b04",
+    "translation_date": "2026-12-07T22:45:30+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/dotNET/01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/dotNET/01.dotnet-agent-framework-workflow-ghmodel-basic.md": {
-    "original_hash": "59ddc5c179262f9e776d7f38c6e4a805",
-    "translation_date": "2026-07-18T11:27:24+00:00",
+    "original_hash": "43b64112a764dacf4120b08ac5f8a905",
+    "translation_date": "2026-12-07T23:51:28+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/dotNET/01.dotnet-agent-framework-workflow-ghmodel-basic.md",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/dotNET/02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb": {
-    "original_hash": "46548033e56ee829f034d933b404f369",
-    "translation_date": "2026-09-10T10:58:43+00:00",
+    "original_hash": "6a9be4ca5e4a28807d3d4bebd1372efa",
+    "translation_date": "2026-12-07T22:45:46+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/dotNET/02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/dotNET/02.dotnet-agent-framework-workflow-ghmodel-sequential.md": {
-    "original_hash": "c736c2afe477a32bbfdb7411c4c6e136",
-    "translation_date": "2026-07-18T11:28:27+00:00",
+    "original_hash": "aeb6e1f5712cfa21bea08ea7168be5d1",
+    "translation_date": "2026-12-07T23:54:11+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/dotNET/02.dotnet-agent-framework-workflow-ghmodel-sequential.md",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/dotNET/03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb": {
-    "original_hash": "f6b41145d8f48ded527724ea2a911263",
-    "translation_date": "2026-09-10T10:59:15+00:00",
+    "original_hash": "349cdb695a709891474ac95de9bdf107",
+    "translation_date": "2026-12-07T22:44:59+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/dotNET/03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/dotNET/03.dotnet-agent-framework-workflow-ghmodel-concurrent.md": {
-    "original_hash": "294d3005de3b16fb38dc5188f89533ca",
-    "translation_date": "2026-08-18T09:44:54+00:00",
+    "original_hash": "059e06a74950713fa3d92458eb621e94",
+    "translation_date": "2026-12-07T23:53:40+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/dotNET/03.dotnet-agent-framework-workflow-ghmodel-concurrent.md",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb": {
-    "original_hash": "9fda81b67a82deadf4cdce1b4f64caf7",
-    "translation_date": "2026-07-18T10:54:41+00:00",
+    "original_hash": "e74ba97d8c57b34b5d7dadd258b1a723",
+    "translation_date": "2026-12-07T22:46:17+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.md": {
-    "original_hash": "61ca610e904e42673a251dea56455486",
-    "translation_date": "2026-07-14T14:50:19+00:00",
+    "original_hash": "4e795ace0963faea5cd6da2a63ecf6a1",
+    "translation_date": "2026-12-07T23:53:01+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.md",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/python/01.python-agent-framework-workflow-ghmodel-basic.ipynb": {
-    "original_hash": "0968df793cf16b6813f17d7009e29219",
-    "translation_date": "2026-07-18T10:53:40+00:00",
+    "original_hash": "55fda09bc24fd3ce4924cf6bd9444f54",
+    "translation_date": "2026-12-07T22:46:28+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/python/01.python-agent-framework-workflow-ghmodel-basic.ipynb",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/python/02.python-agent-framework-workflow-ghmodel-sequential.ipynb": {
-    "original_hash": "6d9ab4158e4248374e95ced7d967c12b",
-    "translation_date": "2026-07-18T10:52:36+00:00",
+    "original_hash": "c4b408a0fda65e8ef98c86cbe48a7ce8",
+    "translation_date": "2026-12-07T22:46:59+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/python/02.python-agent-framework-workflow-ghmodel-sequential.ipynb",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/python/03.python-agent-framework-workflow-ghmodel-concurrent.ipynb": {
-    "original_hash": "d560371396a28aae324cdb0ae78f657a",
-    "translation_date": "2026-07-18T10:53:24+00:00",
+    "original_hash": "60ae2813762d50a6d92c5089c75f3ec0",
+    "translation_date": "2026-12-07T22:47:18+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/python/03.python-agent-framework-workflow-ghmodel-concurrent.ipynb",
     "language_code": "sk"
   },
   "08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb": {
-    "original_hash": "9be78c5fc2d2cbbf00ff238fa396b0ce",
-    "translation_date": "2026-12-03T03:41:26+00:00",
+    "original_hash": "b80d0e93526be294973828de55d7e228",
+    "translation_date": "2026-12-07T22:46:49+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb",
     "language_code": "sk"
   },
@@ -384,20 +384,20 @@
     "language_code": "sk"
   },
   "09-metacognition/README.md": {
-    "original_hash": "866776bdb2d333dece439d898a195a12",
-    "translation_date": "2026-07-14T14:24:11+00:00",
+    "original_hash": "8416248702e82757c4f4d36af9de22a8",
+    "translation_date": "2026-12-07T23:27:49+00:00",
     "source_file": "09-metacognition/README.md",
     "language_code": "sk"
   },
   "09-metacognition/code_samples/09-python-agent-framework.ipynb": {
-    "original_hash": "a57cfa2e842bfc62281ba6c05fb2346f",
-    "translation_date": "2026-07-14T13:11:19+00:00",
+    "original_hash": "73a2fab74ff24a7bde6eb95fc97291ba",
+    "translation_date": "2026-12-07T22:39:47+00:00",
     "source_file": "09-metacognition/code_samples/09-python-agent-framework.ipynb",
     "language_code": "sk"
   },
   "10-ai-agents-production/README.md": {
-    "original_hash": "337a4cc96120a9c3e568b1ea6d7e1454",
-    "translation_date": "2026-10-18T00:28:53+00:00",
+    "original_hash": "127bb108379568380ef8ee1eecb4329d",
+    "translation_date": "2026-12-07T23:43:35+00:00",
     "source_file": "10-ai-agents-production/README.md",
     "language_code": "sk"
   },
@@ -408,20 +408,20 @@
     "language_code": "sk"
   },
   "10-ai-agents-production/code_samples/10-python-agent-framework.ipynb": {
-    "original_hash": "272b0ef82bbc6dc7021fe775641bccbb",
-    "translation_date": "2026-10-18T00:22:13+00:00",
+    "original_hash": "db00eb79d4fdaa0a9ca88725eaf7750b",
+    "translation_date": "2026-12-07T22:44:02+00:00",
     "source_file": "10-ai-agents-production/code_samples/10-python-agent-framework.ipynb",
     "language_code": "sk"
   },
   "11-agentic-protocols/README.md": {
-    "original_hash": "40ba2bb0daac57c1221c74eca1c0a03a",
-    "translation_date": "2026-09-10T11:15:04+00:00",
+    "original_hash": "c84896046e78237f863df033a49421c3",
+    "translation_date": "2026-12-07T23:29:01+00:00",
     "source_file": "11-agentic-protocols/README.md",
     "language_code": "sk"
   },
   "11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb": {
-    "original_hash": "d6511e573d61ecf589c8862db7aa8be9",
-    "translation_date": "2026-07-14T13:20:14+00:00",
+    "original_hash": "cee231a7087dfb894e12378294e74a08",
+    "translation_date": "2026-12-07T22:40:15+00:00",
     "source_file": "11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb",
     "language_code": "sk"
   },
@@ -438,8 +438,8 @@
     "language_code": "sk"
   },
   "11-agentic-protocols/code_samples/github-mcp/README.md": {
-    "original_hash": "5ee0b5581638bc30ecae8fa9e352fb73",
-    "translation_date": "2026-03-06T23:33:37+00:00",
+    "original_hash": "c0b8a45cff514a22133393f4818727fb",
+    "translation_date": "2026-12-07T23:46:16+00:00",
     "source_file": "11-agentic-protocols/code_samples/github-mcp/README.md",
     "language_code": "sk"
   },
@@ -450,14 +450,14 @@
     "language_code": "sk"
   },
   "11-agentic-protocols/code_samples/github-mcp/event-descriptions.md": {
-    "original_hash": "80e2c8c8f358eec4ec13d750394577a2",
-    "translation_date": "2026-10-18T00:29:44+00:00",
+    "original_hash": "e562a03c6f918c2700de1f1bfbe45775",
+    "translation_date": "2026-12-07T23:46:59+00:00",
     "source_file": "11-agentic-protocols/code_samples/github-mcp/event-descriptions.md",
     "language_code": "sk"
   },
   "11-agentic-protocols/code_samples/mcp-agents/README.md": {
-    "original_hash": "5582ce198dd9ed40487fa2786338ba46",
-    "translation_date": "2026-09-10T11:24:13+00:00",
+    "original_hash": "096bf7609dca150f16b54f460bf70f6e",
+    "translation_date": "2026-12-07T23:47:53+00:00",
     "source_file": "11-agentic-protocols/code_samples/mcp-agents/README.md",
     "language_code": "sk"
   },
@@ -510,8 +510,8 @@
     "language_code": "sk"
   },
   "14-microsoft-agent-framework/README.md": {
-    "original_hash": "01b6e489d643a704790d31767487af53",
-    "translation_date": "2026-12-03T03:47:34+00:00",
+    "original_hash": "1c0876c80101a5d46c1d6ac716773dfb",
+    "translation_date": "2026-12-07T23:24:02+00:00",
     "source_file": "14-microsoft-agent-framework/README.md",
     "language_code": "sk"
   },
@@ -522,8 +522,8 @@
     "language_code": "sk"
   },
   "14-microsoft-agent-framework/code-samples/14-conditional-workflow.ipynb": {
-    "original_hash": "dcbf4264698d36434ca44acd210bb4db",
-    "translation_date": "2026-07-18T11:00:14+00:00",
+    "original_hash": "6b483793a7a89f873417c36d34030015",
+    "translation_date": "2026-12-07T22:39:29+00:00",
     "source_file": "14-microsoft-agent-framework/code-samples/14-conditional-workflow.ipynb",
     "language_code": "sk"
   },
@@ -534,8 +534,8 @@
     "language_code": "sk"
   },
   "14-microsoft-agent-framework/code-samples/14-human-loop.ipynb": {
-    "original_hash": "55804ccb1259162d5f854fbd487c51f1",
-    "translation_date": "2026-07-18T10:59:38+00:00",
+    "original_hash": "49b2f0dd1f79ca0002aac8f5802b9efb",
+    "translation_date": "2026-12-07T22:38:59+00:00",
     "source_file": "14-microsoft-agent-framework/code-samples/14-human-loop.ipynb",
     "language_code": "sk"
   },
@@ -564,32 +564,32 @@
     "language_code": "sk"
   },
   "16-deploying-scalable-agents/README.md": {
-    "original_hash": "36ac34ffa8db45c78440dba174aad2af",
-    "translation_date": "2026-12-03T03:49:14+00:00",
+    "original_hash": "3db8f55b17d05b8c1c8d87cc39b34d1e",
+    "translation_date": "2026-12-07T23:30:49+00:00",
     "source_file": "16-deploying-scalable-agents/README.md",
     "language_code": "sk"
   },
   "16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb": {
-    "original_hash": "bbb40d92b3ba98cdfd3425b6d8c86160",
-    "translation_date": "2026-07-18T11:01:08+00:00",
+    "original_hash": "5e6a5699a4c8d3154b5c5eac185ecc06",
+    "translation_date": "2026-12-07T22:40:48+00:00",
     "source_file": "16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb",
     "language_code": "sk"
   },
   "17-creating-local-ai-agents/README.md": {
-    "original_hash": "4509b0852b771eaa516f3a240b444629",
-    "translation_date": "2026-12-03T03:55:45+00:00",
+    "original_hash": "ff2eeb1d27a8b6dc301c40de2b2487cd",
+    "translation_date": "2026-12-07T23:41:45+00:00",
     "source_file": "17-creating-local-ai-agents/README.md",
     "language_code": "sk"
   },
   "17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb": {
-    "original_hash": "31814708f4635ade2b1952135acd1791",
-    "translation_date": "2026-12-03T03:41:08+00:00",
+    "original_hash": "7db4dd48ac91fd07209147716ec98f48",
+    "translation_date": "2026-12-07T22:43:42+00:00",
     "source_file": "17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb",
     "language_code": "sk"
   },
   "18-securing-ai-agents/README.md": {
-    "original_hash": "82276c0b3a7e81b20dc464bc0b55b67b",
-    "translation_date": "2026-11-16T21:41:41+00:00",
+    "original_hash": "feef37575477f83fb68269b30c201368",
+    "translation_date": "2026-12-07T23:36:49+00:00",
     "source_file": "18-securing-ai-agents/README.md",
     "language_code": "sk"
   },
@@ -612,14 +612,14 @@
     "language_code": "sk"
   },
   "AGENTS.md": {
-    "original_hash": "7152c8002857425f6fb7c3144be51e11",
-    "translation_date": "2026-10-18T00:26:05+00:00",
+    "original_hash": "34ac05393802871649fadc7f02399162",
+    "translation_date": "2026-12-07T23:13:51+00:00",
     "source_file": "AGENTS.md",
     "language_code": "sk"
   },
   "CHANGELOG.md": {
-    "original_hash": "6689747be4ad2d50feb060f25ede3e0d",
-    "translation_date": "2026-12-05T08:43:07+00:00",
+    "original_hash": "ae23473f65b92afc1dcfc8feceb2e2f4",
+    "translation_date": "2026-12-07T23:16:06+00:00",
     "source_file": "CHANGELOG.md",
     "language_code": "sk"
   },
@@ -636,8 +636,8 @@
     "language_code": "sk"
   },
   "README.md": {
-    "original_hash": "84088c2aab0af70c92add6e45d19941d",
-    "translation_date": "2026-11-16T21:40:17+00:00",
+    "original_hash": "6ba4aac1b014123b74e2616c3e27709b",
+    "translation_date": "2026-12-07T23:11:56+00:00",
     "source_file": "README.md",
     "language_code": "sk"
   },
@@ -648,8 +648,8 @@
     "language_code": "sk"
   },
   "STUDY_GUIDE.md": {
-    "original_hash": "8d19cdca78cb8e707aee69f3d9ec5cfd",
-    "translation_date": "2026-07-14T14:13:50+00:00",
+    "original_hash": "f9e66d9d7210ca4ec85d635de82ebdf1",
+    "translation_date": "2026-12-07T23:18:40+00:00",
     "source_file": "STUDY_GUIDE.md",
     "language_code": "sk"
   },
@@ -659,9 +659,22 @@
     "source_file": "SUPPORT.md",
     "language_code": "sk"
   },
+  "__translation_failures__": {
+    "04-tool-use/README.md": {
+      "original_hash": "44f0ccf2519b63cdb3403a0a160f7e69",
+      "source_file": "04-tool-use/README.md",
+      "language_code": "sk",
+      "failure_date": "2026-12-07T23:39:23+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Prose fragment 73 was empty or not a string.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    }
+  },
   "tests/README.md": {
-    "original_hash": "77b62539af9ac18820506113aee355f5",
-    "translation_date": "2026-07-14T16:40:56+00:00",
+    "original_hash": "3b6bca218c918c24561165549bb6b748",
+    "translation_date": "2026-12-07T23:42:30+00:00",
     "source_file": "tests/README.md",
     "language_code": "sk"
   }

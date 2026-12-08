@@ -1,70 +1,72 @@
-# 🌍 Agent de Călătorie AI cu Microsoft Agent Framework (.NET)
+# 🌍 Agent de călătorie AI cu Microsoft Agent Framework (.NET)
 
-## 📋 Prezentare Generală a Scenariului
+## 📋 Prezentarea scenariului
 
-Acest exemplu demonstrează cum să construiești un agent inteligent de planificare a călătoriilor folosind Microsoft Agent Framework pentru .NET. Agentul poate genera automat itinerarii personalizate pentru excursii de o zi către destinații aleatorii din întreaga lume.
+Acest exemplu demonstrează cum să construiești un agent inteligent de planificare a călătoriilor folosind Microsoft Agent Framework pentru .NET. Agentul poate genera automat itinerare personalizate pentru excursii de o zi către destinații aleatorii din întreaga lume.
 
-### Capacități Cheie:
+### Funcționalități principale:
 
-- 🎲 **Selecție Aleatorie a Destinațiilor**: Folosește un instrument personalizat pentru a alege locuri de vacanță
-- 🗺️ **Planificare Inteligentă a Călătoriilor**: Creează itinerarii detaliate zi de zi
-- 🔄 **Streaming în Timp Real**: Suportă răspunsuri imediate și în flux continuu
-- 🛠️ **Integrare Instrument Personalizat**: Demonstrează cum să extinzi capabilitățile agentului
+- 🎲 **Selectarea aleatorie a destinației**: Folosește un instrument personalizat pentru a alege destinații de vacanță
+- 🗺️ **Planificarea inteligentă a călătoriei**: Creează itinerare detaliate, zi de zi
+- 🔄 **Transmitere în flux în timp real**: Acceptă atât răspunsuri imediate, cât și răspunsuri transmise în flux
+- 🛠️ **Integrarea instrumentelor personalizate**: Demonstrează cum să extinzi capacitățile agentului
 
-## 🔧 Arhitectură Tehnică
+## 🔧 Arhitectură tehnică
 
-### Tehnologii de Bază
+### Tehnologii de bază
 
-- **Microsoft Agent Framework**: Implementare .NET de ultimă generație pentru dezvoltarea agenților AI
-- **Azure OpenAI (API Răspunsuri)**: Folosește API-ul Azure OpenAI Responses pentru inferența modelului
+- **Microsoft Agent Framework**: Cea mai recentă implementare .NET pentru dezvoltarea agenților AI
+- **Microsoft Foundry (Responses API)**: Folosește Microsoft Foundry Responses API pentru inferența modelului
 - **Azure Identity**: Autentificare securizată prin `AzureCliCredential` (`az login`)
-- **Configurare Securizată**: Gestionare a endpoint-urilor bazată pe mediul de rulare
+- **Configurare securizată**: Gestionarea endpointurilor bazată pe mediu
 
-### Componente Cheie
+### Componente principale
 
-1. **AIAgent**: Agentul principal care orchestrează fluxul conversației
-2. **Instrumente Personalizate**: Funcția `GetRandomDestination()` disponibilă pentru agent
-3. **Client Răspunsuri**: Interfață de conversație bazată pe Azure OpenAI Responses
-4. **Suport Streaming**: Capacități de generare în timp real a răspunsurilor
+1. **AIAgent**: Orchestratorul principal al agentului, care gestionează fluxul conversației
+2. **Instrumente personalizate**: Funcția `GetRandomDestination()` disponibilă pentru agent
+3. **Clientul Responses**: Interfață de conversație bazată pe Microsoft Foundry Responses
+4. **Suport pentru transmitere în flux**: Capacități de generare a răspunsurilor în timp real
 
-### Model de Integrare
+### Model de integrare
 
 ```mermaid
 graph LR
-    A[Cerere utilizator] --> B[Agent AI]
-    B --> C[Azure OpenAI (API răspunsuri)]
-    B --> D[Unealtă GetRandomDestination]
-    C --> E[Itinerar de călătorie]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 Început
+## 🚀 Primii pași
 
-### Cerințe Preliminare
+Agenții din acest exemplu rulează în proces. Aceștia apelează API-ul Responses al proiectului pentru inferența modelului; nu sunt versiuni de agenți înregistrate în Foundry. Pachetele SDK fixate marchează unele tipuri Responses și de instrumente ca experimentale; exemplele acceptă explicit aceste diagnostice.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) sau versiune superioară
-- Un [abonament Azure](https://azure.microsoft.com/free/) cu o resursă Azure OpenAI și un model implementat
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — autentificare cu `az login`
+### Cerințe preliminare
 
-### Variabile de Mediu Necesare
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) sau o versiune ulterioară
+- Un [abonament Azure](https://azure.microsoft.com/free/) cu un proiect Microsoft Foundry și o implementare de model compatibilă cu Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — autentifică-te cu `az login`
+
+### Variabile de mediu necesare
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Apoi autentifică-te pentru ca AzureCliCredential să poată obține un token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Apoi autentificați-vă pentru ca AzureCliCredential să poată obține un token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Cod Exemplu
+### Codul exemplului
 
 Pentru a rula exemplul de cod,
 
@@ -74,102 +76,27 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Sau folosind CLI dotnet:
+Sau folosind dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Vezi [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) pentru codul complet.
+Consultă [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) pentru codul complet.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Idei principale
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
+1. **Arhitectura agenților**: Microsoft Agent Framework oferă o abordare clară și sigură din punctul de vedere al tipurilor pentru construirea agenților AI în .NET
+2. **Integrarea instrumentelor**: Funcțiile decorate cu atributele `[Description]` devin instrumente disponibile pentru agent
+3. **Gestionarea configurației**: Variabilele de mediu și gestionarea securizată a acreditărilor respectă cele mai bune practici .NET
+4. **Microsoft Foundry Responses API**: Agentul folosește Microsoft Foundry Responses API prin SDK-ul Azure.AI.Projects
 
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Concluzii Cheie
-
-1. **Arhitectura Agentului**: Microsoft Agent Framework oferă o abordare curată și tip-safe pentru construirea agenților AI în .NET
-2. **Integrarea Instrumentelor**: Funcțiile decorate cu atribute `[Description]` devin instrumente disponibile pentru agent
-3. **Gestionarea Configurației**: Variabilele de mediu și gestionarea securizată a credentialelor respectă cele mai bune practici .NET
-4. **API-ul Azure OpenAI Responses**: Agentul folosește API-ul Azure OpenAI Responses prin SDK-ul Azure.AI.OpenAI
-
-## 🔗 Resurse Suplimentare
+## 🔗 Resurse suplimentare
 
 - [Documentația Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI în Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [SDK-uri Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Aplicații .NET cu un singur fișier](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

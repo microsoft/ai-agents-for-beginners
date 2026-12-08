@@ -1,274 +1,249 @@
 # Construirea sistemelor de comunicare agent-la-agent cu MCP
 
-> TL;DR - Poți construi comunicare Agent2Agent pe MCP? Da!
+> Acest exemplu folosește MCP Python SDK 2.3.0 pentru a demonstra HTTP cu flux de date, actualizări de progres, solicitarea de informații de la oameni și un depozit de evenimente în memorie. Nu persistă sesiunile clientului între repornirile procesului. Nu se folosește eșantionarea inițiată de server; conectați direct un furnizor de modele atunci când serverul are nevoie de conținut generat de un model.
 
-MCP a evoluat semnificativ dincolo de scopul său inițial de „a furniza context pentru LLM-uri”. Cu îmbunătățiri recente, inclusiv [streamuri reluabile](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [elicitație](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) și notificări ([progres](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) și [resurse](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), MCP oferă acum o fundație solidă pentru construirea sistemelor complexe de comunicare agent-la-agent.
+MCP oferă o modalitate standard pentru gazde de a se conecta la instrumente și date. Acest exemplu se concentrează pe tiparele actuale ale SDK-ului pentru HTTP cu flux de date, notificări de progres și solicitarea de informații. Pentru îndrumări actuale privind integrarea cu Agent Framework, consultați [ghidul de migrare MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-## Eroarea comună privind Agentul/Unealta
+Clientul independent folosește `ClientSession` pentru a demonstra direct apelurile inverse pentru progres și solicitarea de informații la nivel de protocol. Acest lucru este diferit de injectarea unei sesiuni de nivel inferior într-un instrument MCP Agent Framework; pentru instrumentele MCP gestionate de framework, folosiți ciclul de viață de nivel înalt `mcp.Client` descris în ghidul de migrare.
 
-Pe măsură ce tot mai mulți dezvoltatori explorează unelte cu comportamente agentice (care rulează perioade lungi, pot necesita input suplimentar pe parcursul execuției etc.), o concepție greșită comună este că MCP nu este potrivit, în principal deoarece exemplele timpurii de unelte ale sale se concentrau pe modele simple cerere-răspuns.
+## Concepția greșită despre agenți și instrumente
 
-Această percepție este depășită. Specificația MCP a fost îmbunătățită semnificativ în ultimele luni cu capabilități care reduc diferența pentru construirea comportamentelor agentice de durată lungă:
+Pe măsură ce tot mai mulți dezvoltatori explorează instrumente cu comportamente agentice (rulează perioade îndelungate, pot necesita informații suplimentare în timpul execuției etc.), o concepție greșită frecventă este că MCP nu este potrivit, în principal deoarece primele exemple ale primitivei sale de instrumente se concentrau pe tipare simple de solicitare-răspuns.
 
-- **Streaming & Rezultate Parțiale**: Actualizări în timp real ale progresului în timpul execuției
-- **Reluabilitate**: Clienții se pot reconecta și continua după deconectare
-- **Durabilitate**: Rezultatele supraviețuiesc repornirilor serverului (de ex., prin linkuri către resurse)
-- **Multi-turn**: Input interactiv pe parcursul execuției prin elicitație și sampling
+Instrumentele MCP pot susține comportamente agentice de lungă durată atunci când gazda și serverul implementează funcționalitățile de protocol relevante:
 
-Aceste caracteristici pot fi combinate pentru a permite aplicații agentice și multi-agent complexe, toate implementate pe protocolul MCP.
+- **Flux de date și rezultate parțiale**: Actualizări de progres în timp real în timpul execuției
+- **Redarea evenimentelor**: Un server poate furniza un depozit de evenimente pentru fluxurile de reconectare acceptate; depozitul acestui exemplu este în memorie și nu este durabil.
+- **Durabilitate**: Resursele persistente pot păstra starea sarcinilor între repornirile serverului atunci când sunt susținute de stocare durabilă.
+- **Mai multe ture**: Solicitarea de informații permite unui server să ceară informații de la oameni. Pentru conținut generat de un model, apelați direct un furnizor în loc să începeți noi integrări de eșantionare inițiate de server.
 
-Pentru referință, vom numi agent o „unealtă” disponibilă pe un server MCP. Aceasta implică existența unei aplicații gazdă care implementează un client MCP ce stabilește o sesiune cu serverul MCP și poate apela agentul.
+Aceste funcționalități pot fi combinate pentru a permite aplicații agentice complexe și aplicații cu mai mulți agenți, toate implementate pe protocolul MCP.
 
-## Ce face o Unealtă MCP „Agentică”?
+Ca referință, vom numi agent un „instrument” disponibil pe un server MCP. Acest lucru presupune existența unei aplicații gazdă care implementează un client MCP, stabilește o sesiune cu serverul MCP și poate apela agentul.
 
-Înainte de a intra în detalii de implementare, să stabilim ce capabilități de infrastructură sunt necesare pentru a susține agenți care rulează pe termen lung.
+## Ce face ca un instrument MCP să fie „agentic”?
 
-> Vom defini un agent ca o entitate ce poate opera autonom pe perioade extinse, capabilă să gestioneze sarcini complexe care pot necesita multiple interacțiuni sau ajustări bazate pe feedback în timp real.
+Înainte de a trece la implementare, să stabilim ce capabilități de infrastructură sunt necesare pentru a susține agenți de lungă durată.
 
-### 1. Streaming & Rezultate Parțiale
+> Vom defini un agent ca o entitate care poate funcționa autonom pe perioade îndelungate și poate gestiona sarcini complexe care pot necesita mai multe interacțiuni sau ajustări pe baza feedbackului în timp real.
 
-Modelele tradiționale cerere-răspuns nu funcționează pentru sarcini de durată lungă. Agenții trebuie să ofere:
+### 1. Flux de date și rezultate parțiale
 
-- Actualizări în timp real ale progresului
+Tiparele tradiționale de solicitare-răspuns nu funcționează pentru sarcini de lungă durată. Agenții trebuie să furnizeze:
+
+- Actualizări de progres în timp real
 - Rezultate intermediare
 
-**Suport MCP**: Notificările de actualizare a resurselor permit streamingul rezultatelor parțiale, deși acest lucru necesită un design atent pentru a evita conflictele cu modelul 1:1 cerere/răspuns al JSON-RPC.
+**Suport MCP**: Notificările de actualizare a resurselor permit transmiterea în flux a rezultatelor parțiale, însă acest lucru necesită o proiectare atentă pentru a evita conflictele cu modelul de solicitare/răspuns 1:1 al JSON-RPC.
 
-| Caracteristică              | Caz de utilizare                                                                                                                                                                | Suport MCP                                                                                |
+| Funcționalitate                    | Caz de utilizare                                                                                                                                                                       | Suport MCP                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Actualizări Progres Real-time | Utilizatorul solicită o sarcină de migrare cod. Agentul transmite progresul: „10% - Analiză dependențe... 25% - Conversie fișiere TypeScript... 50% - Actualizare importuri...”      | ✅ Notificări de progres                                                                   |
-| Rezultate Parțiale          | Sarcina „Generează o carte” transmite rezultate parțiale, ex.: 1) Schema narațiunii, 2) Lista capitolelor, 3) Fiecare capitol pe măsură ce este finalizat. Gazda poate inspecta, anula sau redirecționa oricând. | ✅ Notificările pot fi „extinse” să includă rezultate parțiale; vezi propunerile din PR 383, 776 |
+| Actualizări de progres în timp real | Utilizatorul solicită o sarcină de migrare a unei baze de cod. Agentul transmite progresul: „10% - Se analizează dependențele... 25% - Se convertesc fișierele TypeScript... 50% - Se actualizează importurile...”          | ✅ Notificări de progres                                                                  |
+| Rezultate parțiale            | Sarcina „Generează o carte” transmite rezultate parțiale, de ex., 1) Structura intrigii, 2) Lista capitolelor, 3) Fiecare capitol, pe măsură ce este finalizat. Gazda poate inspecta, anula sau redirecționa în orice etapă. | ✅ Notificările pot fi „extinse” pentru a include rezultate parțiale; consultați propunerile din PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figura 1:</strong> Diagrama ilustrează cum un agent MCP transmite actualizări ale progresului în timp real și rezultate parțiale către aplicația gazdă în timpul unei sarcini de durată lungă, permițând utilizatorului să monitorizeze execuția în timp real.
+<strong>Figura 1:</strong> Această diagramă ilustrează modul în care un agent MCP transmite gazdei actualizări de progres în timp real și rezultate parțiale în timpul unei sarcini de lungă durată, permițând utilizatorului să monitorizeze execuția în timp real.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Aplicație gazdă<br/>(Client MCP)
-    participant Server as Server MCP<br/>(Instrument agent)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Pornire sarcină lungă
-    Host->>Server: Apelează agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop Actualizări de progres
-        Server-->>Host: Progres + rezultate parțiale
-        Host-->>User: Actualizări în flux
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ Rezultat final
-    Host-->>User: Complet
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
 ### 2. Reluabilitate
 
-Agenții trebuie să gestioneze întreruperile de rețea cu grație:
+Agenții trebuie să gestioneze cu ușurință întreruperile de rețea:
 
-- Reconectare după deconectarea clientului
-- Continuare de unde au rămas (reluare mesaje)
+- Reconectare după deconectarea (clientului)
+- Continuarea de unde s-au oprit (retransmiterea mesajelor)
 
-**Suport MCP**: Transportul StreamableHTTP MCP suportă astăzi reluarea sesiunii și reluarea mesajelor prin ID-uri sesiune și ID-uri ultimelor evenimente. Nota importantă aici este că serverul trebuie să implementeze un EventStore care permite redarea evenimentelor la reconectarea clientului.  
-Rețineți că există o propunere comunitară (PR #975) care explorează streamuri reluabile agnostice față de transport.
+**Suport MCP**: HTTP cu flux de date poate reda evenimentele stocate atunci când serverul furnizează un depozit de evenimente. `SimpleEventStore` din acest depozit este în memorie, deci conținutul său se pierde când serverul se oprește. Exemplele de client SDK 2.x de aici acoperă conexiunile active; acestea nu persistă ID-urile sesiunilor clientului și nu reiau un proces client după o repornire.
 
-| Caracteristică  | Caz de utilizare                                                                                                                                                  | Suport MCP                                                                |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Reluabilitate  | Clientul se deconectează în timpul unei sarcini de durată lungă. La reconectare, sesiunea se reia cu redarea evenimentelor pierdute, continuând fără întreruperi. | ✅ Transport StreamableHTTP cu ID-uri sesiune, redare evenimente și EventStore |
+| Funcționalitate      | Caz de utilizare                                                                                                                                                   | Suport MCP                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Redarea evenimentelor | Un client se reconectează în timp ce serverul încă rulează și solicită evenimentele ulterioare unui ID de eveniment stocat. | ✅ HTTP cu flux de date poate reda evenimentele când este configurat un depozit de evenimente; acest exemplu folosește stocare în memorie. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figura 2:</strong> Diagrama arată cum transportul StreamableHTTP și EventStore-ul MCP permit reluarea fără întreruperi a sesiunii: dacă clientul se deconectează, se poate reconecta și reda evenimentele pierdute, continuând taskul fără pierdere de progres.
+<strong>Figura 2:</strong> Această diagramă prezintă tiparul de redare a evenimentelor pe partea serverului. Depozitul în memorie al exemplului nu supraviețuiește repornirii serverului, iar clientul său nu persistă starea sesiunii.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Aplicație gazdă<br/>(Client MCP)
-    participant Server as Server MCP<br/>(Unealtă Agent)
-    participant Store as Magazin evenimente
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: Pornește sarcina
-    Host->>Server: Apelează unealta [sesiune: abc123]
-    Server->>Store: Salvează evenimentele
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 Conexiunea pierdută
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: Reconectare [sesiune: abc123]
-    Store-->>Server: Redă evenimentele
-    Server-->>Host: Recuperează + continuă
-    Host-->>User: ✅ Finalizat
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
 ### 3. Durabilitate
 
-Agenții de durată lungă au nevoie de stare persistentă:
+Agenții de lungă durată au nevoie de stare persistentă:
 
 - Rezultatele supraviețuiesc repornirilor serverului
-- Starea poate fi obținută ulterior
+- Starea poate fi preluată în afara benzii
 - Urmărirea progresului între sesiuni
 
-**Suport MCP**: MCP suportă acum un tip de returnare link către resurse pentru apelurile uneltelor. Astăzi, un model posibil este să proiectezi o unealtă care creează o resursă și returnează imediat linkul resursei. Unealta poate continua să abordeze taskul în fundal și să actualizeze resursa. La rândul său, clientul poate alege să interogheze starea acestei resurse pentru a obține rezultate parțiale sau finale (în funcție de actualizările oferite de server) sau să se aboneze la resursa respectivă pentru notificări de actualizare.
+**Suport MCP**: MCP acceptă acum un tip de returnare „Resource link” pentru apelurile de instrumente. În prezent, un posibil tipar constă în proiectarea unui instrument care creează o resursă și returnează imediat o legătură către aceasta. Instrumentul poate continua să gestioneze sarcina în fundal și să actualizeze resursa. La rândul său, clientul poate alege să interogheze starea acestei resurse pentru a obține rezultate parțiale sau complete (în funcție de actualizările resursei furnizate de server) ori să se aboneze la resursă pentru notificări de actualizare.
 
-O limitare aici este că interogarea resurselor sau abonarea pentru actualizări poate consuma resurse cu implicații la scară. Există o propunere comunitară deschisă (inclusiv #992) care explorează posibilitatea de a include webhooks sau triggere pe care serverul să le poată apela pentru a notifica clientul/aplicația gazdă despre actualizări.
+O limitare este că interogarea resurselor sau abonarea la actualizări poate consuma resurse, cu implicații la scară largă. Există o propunere deschisă a comunității (inclusiv #992) care explorează posibilitatea de a include webhook-uri sau declanșatoare pe care serverul le poate apela pentru a notifica clientul/aplicația gazdă despre actualizări.
 
-| Caracteristică | Caz de utilizare                                                                                                                                        | Suport MCP                                                        |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Durabilitate  | Serverul se oprește brusc în timpul unei sarcini de migrare date. Rezultatele și progresul supraviețuiesc repornirea, clientul poate verifica starea și continua. | ✅ Linkuri resurse cu stocare persistentă și notificări de stare |
+| Funcționalitate    | Caz de utilizare                                                                                                                                        | Suport MCP                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Durabilitate | Serverul se blochează în timpul unei sarcini de migrare a datelor. Rezultatele și progresul supraviețuiesc repornirii, iar clientul poate verifica starea și continua din resursa persistentă. | ✅ Legături către resurse cu stocare persistentă și notificări de stare |
 
-Astăzi, un model comun este să proiectezi o unealtă care creează o resursă și returnează imediat un link către aceasta. Unealta poate în fundal să abordeze sarcina, să emită notificări la resursă ce servesc ca actualizări de progres sau includ rezultate parțiale și să actualizeze conținutul din resursă după nevoie.
+În prezent, un tipar frecvent constă în proiectarea unui instrument care creează o resursă și returnează imediat o legătură către aceasta. Instrumentul poate gestiona sarcina în fundal, emite notificări ale resursei care servesc drept actualizări de progres sau includ rezultate parțiale și actualizează conținutul resursei după cum este necesar.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figura 3:</strong> Diagrama demonstrează cum agenții MCP folosesc resurse persistente și notificări de stare pentru a asigura că sarcinile de durată lungă supraviețuiesc repornirilor serverului, permițând clienților să verifice progresul și să recupereze rezultatele chiar și după eșecuri.
+<strong>Figura 3:</strong> Această diagramă demonstrează modul în care agenții MCP folosesc resurse persistente și notificări de stare pentru a se asigura că sarcinile de lungă durată supraviețuiesc repornirilor serverului, permițând clienților să verifice progresul și să preia rezultatele chiar și după defecțiuni.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Aplicație gazdă<br/>(Client MCP)
-    participant Server as Server MCP<br/>(Instrument Agent)
-    participant DB as Stocare persistentă
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
 
-    User->>Host: Începe sarcina
-    Host->>Server: Apelează instrumentul
-    Server->>DB: Creează resursa + actualizări
-    Server-->>Host: 🔗 Link resursă
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 Repornire server
+    Note over Server: 💥 Server restart
 
-    User->>Host: Verifică starea
-    Host->>Server: Obține resursa
-    Server->>DB: Încarcă starea
-    Server-->>Host: Progres curent
-    Server->>DB: Finalizează + notifică
-    Host-->>User: ✅ Finalizat
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
-### 4. Interacțiuni Multi-turn
+### 4. Interacțiuni în mai multe ture
 
-Agenții au adesea nevoie de input suplimentar în timpul execuției:
+Agenții au adesea nevoie de informații suplimentare în timpul execuției:
 
-- Clarificări sau aprobări umane
+- Clarificări sau aprobări din partea oamenilor
 - Asistență AI pentru decizii complexe
 - Ajustarea dinamică a parametrilor
 
-**Suport MCP**: Complet suportat prin sampling (pentru input AI) și elicitație (pentru input uman).
+**Suport MCP**: Solicitarea de informații permite obținerea de date de la oameni. Ghidul de migrare Agent Framework marchează ca depreciată integrarea de noi implementări de eșantionare MCP inițiate de server; apelați direct furnizorul de modele de pe server atunci când este nevoie de conținut generat de AI.
 
-| Caracteristică               | Caz de utilizare                                                                                                                               | Suport MCP                                           |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Interacțiuni Multi-turn     | Agentul de rezervări cere confirmarea prețului de la utilizator, apoi solicită AI să rezume datele de călătorie înainte de finalizarea rezervării. | ✅ Elicitație pentru input uman, sampling pentru input AI |
+| Funcționalitate                 | Caz de utilizare                                                                                                                                     | Suport MCP                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Interacțiuni în mai multe ture | Agentul de rezervări de călătorii solicită utilizatorului confirmarea prețului înainte de a finaliza tranzacția de rezervare. | ✅ Solicitarea de informații pentru date de la oameni |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figura 4:</strong> Diagrama arată cum agenții MCP pot solicita interactiv input uman sau asistență AI pe parcursul execuției, susținând fluxuri de lucru complexe multi-turn cum ar fi confirmări și luarea deciziilor dinamice.
+<strong>Figura 4:</strong> Această diagramă prezintă modul în care un server MCP poate solicita informații de la oameni în timpul execuției; apelurile către modele rămân responsabilitatea aplicației/furnizorului.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Aplicație gazdă<br/>(Client MCP)
-    participant Server as Server MCP<br/>(Unealtă Agent)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Rezervă zbor
-    Host->>Server: Apelează agentul_de_turism
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
 
-    Server->>Host: Elicitație: "Confirmi 500$?"
-    Note over Host: Înapoiere elicitație (dacă este disponibilă)
-    Host->>User: 💰 Confirmă prețul?
-    User->>Host: "Da"
-    Host->>Server: Confirmat
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
 
-    Server->>Host: Eșantionare: "Rezuma datele"
-    Note over Host: Înapoiere AI (dacă este disponibilă)
-    Host->>Server: Rezumat raport
-
-    Server->>Host: ✅ Zbor rezervat
+    Server->>Host: ✅ Flight booked
 ```
 
-## Implementarea agenților pe termen lung pe MCP - Prezentare generală a codului
+## Implementarea agenților de lungă durată pe MCP - Prezentare generală a codului
 
-Ca parte a acestui articol, oferim un [repository de cod](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) ce conține o implementare completă a agenților pe termen lung folosind SDK-ul Python MCP cu transport StreamableHTTP pentru reluarea sesiunii și reluarea mesajelor. Implementarea demonstrează cum capabilitățile MCP pot fi combinate pentru a permite comportamente sofisticate de tip agent.
+Acest exemplu folosește MCP Python SDK 2.3.0 cu HTTP cu flux de date. Demonstrează notificări de progres și solicitarea de informații; serverul include și un depozit de evenimente în memorie pentru a ilustra redarea evenimentelor. Clientul interactiv nu persistă ID-urile sesiunilor și nu reia execuția după o repornire a procesului.
 
-În mod specific, implementăm un server cu două unelte principale de agent:
+Mai exact, implementăm un server cu două instrumente-agent principale:
 
-- **Agent de Călătorii** - Simulează un serviciu de rezervare de călătorii cu confirmare de preț prin elicitație
-- **Agent de Cercetare** - Efectuează sarcini de cercetare cu rezumate asistate AI prin sampling
+- **Agent de călătorii** - Simulează un serviciu de rezervări de călătorii cu confirmarea prețului prin solicitarea de informații
+- **Agent de cercetare** - Simulează un flux de lucru de cercetare și raportează că nu interoghează surse sau un model
 
-Ambele agenți demonstrează actualizări de progres în timp real, confirmări interactive și capacități complete de reluare a sesiunii.
+Ambele instrumente demonstrează actualizări de progres. Instrumentul de călătorii solicită, de asemenea, confirmarea unui om prin solicitarea de informații. Instrumentul de cercetare evită în mod intenționat eșantionarea inițiată de server; serverele de producție ar trebui să apeleze direct furnizorul de modele.
 
-### Concepte cheie de implementare
+### Concepte-cheie de implementare
 
-Secțiunile următoare arată implementarea agentului pe partea de server și gestionarea gazdei pe client pentru fiecare capabilitate:
+Secțiunile următoare prezintă implementarea agentului pe partea serverului și gestionarea de către gazdă pe partea clientului pentru fiecare capabilitate:
 
-#### Streaming & Actualizări de progres - Stare sarcină în timp real
+#### Transmiterea în flux și actualizările de progres - Starea sarcinii în timp real
 
-Streamingul permite agenților să furnizeze actualizări în timp real ale progresului în timpul sarcinilor de durată lungă, ținând utilizatorii informați cu privire la starea sarcinii și rezultatele intermediare.
+Transmiterea în flux permite agenților să furnizeze actualizări de progres în timp real în timpul sarcinilor de lungă durată, ținând utilizatorii la curent cu starea sarcinii și rezultatele intermediare.
 
-**Implementare server (agentul trimite notificări de progres):**
+**Implementarea serverului (agentul trimite notificări de progres):**
 
 ```python
-# Din server/server.py - Agent de turism care trimite actualizări de progres
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # Simulează lucrul
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
+```
 
-# Alternativ: Înregistrează mesaje pentru actualizări detaliate pas cu pas
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Implementarea clientului (gazda primește actualizări de progres):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Implementare client (gazda primește actualizări de progres):**
+#### Solicitarea de informații - Solicitarea datelor utilizatorului
+
+Solicitarea de informații permite agenților să ceară date utilizatorului în timpul execuției. Este esențială pentru confirmări, clarificări sau aprobări în cadrul sarcinilor de lungă durată.
+
+**Implementarea serverului (agentul solicită confirmarea):**
 
 ```python
-# Din client/client.py - Client care gestionează notificările în timp real
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
-
-# Înregistrează handlerul de mesaje la crearea sesiunii
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Elicitație - Cererea de input de la utilizator
-
-Elicitația permite agenților să ceară input de la utilizator pe parcursul execuției. Este esențială pentru confirmări, clarificări sau aprobări în timpul sarcinilor de durată lungă.
-
-**Implementare server (agentul solicită confirmare):**
-
-```python
-# Din server/server.py - Agent de turism solicitând confirmarea prețului
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # Continuați cu rezervarea
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # Anulați rezervarea
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**Implementare client (gazda oferă callback de elicitație):**
+**Implementarea clientului (gazda furnizează apelul invers pentru solicitarea de informații):**
 
 ```python
-# Din client/client.py - Gestionarea cererilor de solicitare de la client
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# Înregistrați callback-ul la crearea sesiunii
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### Sampling - Cererea de asistență AI
+#### Apeluri către modele
 
-Samplingul permite agenților să solicite asistență LLM pentru decizii complexe sau generare de conținut în timpul execuției. Aceasta permite fluxuri hibride om-AI.
+Instrumentul de cercetare din acest exemplu este o demonstrație de protocol, nu un cercetător AI: simulează progresul și raportează explicit că nu a interogat surse sau un model. Când un server are nevoie de conținut generat de un model, apelează direct furnizorul configurat. Ghidul actual de migrare Agent Framework marchează ca depreciată integrarea de noi implementări de eșantionare MCP inițiate de server.
 
-**Implementare server (agentul solicită asistență AI):**
+#### Redarea evenimentelor cu un depozit de evenimente
 
-```python
-# Din server/server.py - Agent de cercetare solicitând rezumat AI
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+Serverul transmite un `EventStore` către `MCPServer.streamable_http_app` pentru ca transportul să poată reda evenimentele stocate. `SimpleEventStore` se află în memorie și există doar pe durata de viață a procesului serverului. Clienții SDK 2.x din acest exemplu nu persistă ID-urile sesiunilor și nu reiau execuția după repornirea unui proces client.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Implementare client (gazda oferă callback de sampling):**
+**Implementarea depozitului de evenimente (serverul păstrează starea sesiunii):**
 
 ```python
-# Din client/client.py - Gestionarea cererilor de eșantionare
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # Într-o aplicație reală, aceasta ar putea apela un API LLM
-    # Pentru scopuri de demonstrație, oferim un răspuns simulativ
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Înregistrează callback-ul la crearea sesiunii
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Reluabilitate - Continuitatea sesiunii după deconectări
-
-Reluabilitatea asigură că sarcinile agenților pe termen lung pot supraviețui deconectărilor clientului și pot continua fără întreruperi la reconectare. Aceasta este implementată prin stocarea evenimentelor și tokeni de reluare.
-
-**Implementare Event Store (serverul reține starea sesiunii):**
-
-```python
-# Din server/event_store.py - Magazin de evenimente simplu în memorie
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # Redă doar evenimentele ulterioare din fluxul original al sesiunii.
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,141 +310,106 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# Din server/server.py - Trecerea magazinului de evenimente către managerul de sesiune
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Creează managerul de sesiuni cu magazinul de evenimente pentru reluare
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Magazinul de evenimente permite reluarea sesiunii
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# Utilizare: Inițializează cu magazinul de evenimente
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Metadate client cu token de reluare (clientul se reconectează folosind starea stocată):**
-
-```python
-# Din client/client.py - Reluarea clientului cu metadate
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Folosește tokenul de reluare existent pentru a continua de unde am rămas
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Creează un callback pentru a salva tokenul de reluare când este primit
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Trimite cererea cu metadate de reluare
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Aplicația gazdă păstrează local ID-urile de sesiune și tokenii de reluare, permițând reconectarea la sesiunile existente fără a pierde progres sau stare.
+Aplicația gazdă se poate reconecta și poate solicita redarea dacă păstrează starea de transport necesară. Acest exemplu nu implementează în mod intenționat persistența stării pe partea clientului; aplicațiile de producție ar trebui să folosească ciclul de viață actual al SDK-ului și un depozit durabil de sarcini, nu să copieze un tipar vechi bazat pe fișiere cu tokenuri.
 
 ### Organizarea codului
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figura 5:</strong> Arhitectura sistemului bazat pe agenți MCP
+<strong>Figura 5:</strong> Arhitectura unui sistem de agenți bazat pe MCP
 </div>
 
 ```mermaid
 graph LR
-    User([Utilizator]) -->|"Sarcină"| Host["Gazdă<br/>(Client MCP)"]
-    Host -->|listează unelte| Server[Server MCP]
-    Server -->|Expune| AgentsTools[Agenți ca Unelte]
-    AgentsTools -->|Sarcină| AgentA[Agent de Călătorie]
-    AgentsTools -->|Sarcină| AgentB[Agent de Cercetare]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Monitorizează| StateUpdates[Progres & Actualizări de Status]
-    Server -->|Publică| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
     class Host,Server,StateUpdates core;
 ```
 
-**Fișiere cheie:**
+**Fișiere-cheie:**
 
-- **`server/server.py`** - Server MCP reluabil cu agenți de călătorii și cercetare care demonstrează elicitație, sampling și actualizări de progres
-- **`client/client.py`** - Aplicație gazdă interactivă cu suport pentru reluare, handleri callback și gestionarea tokenilor
-- **`server/event_store.py`** - Implementare Event Store ce permite reluarea sesiunii și reluarea mesajelor
+- **`server/server.py`** - Server MCP cu confirmarea călătoriilor, cercetare simulată, actualizări de progres și stocare opțională a evenimentelor
+- **`client/client.py`** - Client interactiv MCP SDK 2.x cu API-urile actuale pentru HTTP cu flux de date, progres și solicitarea de informații
+- **`client/long_running_client.py`** - Demonstrație neinteractivă a notificărilor de progres
+- **`server/event_store.py`** - Implementări de depozite de evenimente în memorie și SQLite
 
-## Extinderea la comunicare multi-agent pe MCP
+## Extinderea la comunicarea între mai mulți agenți pe MCP
 
-Implementarea de mai sus poate fi extinsă la sisteme multi-agent prin sporirea inteligenței și ariei aplicației gazdă:
+Implementarea de mai sus poate fi extinsă la sisteme cu mai mulți agenți prin îmbunătățirea inteligenței și a domeniului de aplicare al aplicației gazdă:
 
-- **Decompozitia inteligentă a sarcinilor**: Gazda analizează cereri complexe și le împarte în sub-sarcini pentru agenți specializați diferiți
-- **Coordonare multi-server**: Gazda menține conexiuni la mai mulți serveri MCP, fiecare expunând diferite capabilități ale agenților
-- **Gestionarea stării sarcinilor**: Gazda urmărește progresul multor sarcini concurente ale agenților, gestionând dependențele și ordinarea
-- **Reziliență & Reîncercări**: Gazda gestionează eșecurile, implementează logica de reîncercare și redirecționează sarcinile când agenții devin indisponibili
-- **Sinergia rezultatelor**: Gazda combină outputuri de la mai mulți agenți în rezultate finale coerente
+- **Descompunerea inteligentă a sarcinilor**: Gazda analizează solicitările complexe ale utilizatorilor și le împarte în sarcini secundare pentru agenți specializați diferiți
+- **Coordonarea mai multor servere**: Gazda menține conexiuni la mai multe servere MCP, fiecare expunând capabilități diferite ale agenților
+- **Gestionarea stării sarcinilor**: Gazda urmărește progresul mai multor sarcini concurente ale agenților, gestionând dependențele și secvențierea
+- **Reziliență și reîncercări**: Gazda gestionează defecțiunile, implementează logica de reîncercare și redirecționează sarcinile atunci când agenții devin indisponibili
+- **Sinteza rezultatelor**: Gazda combină rezultatele mai multor agenți într-un rezultat final coerent
 
-Gazda evoluează de la un client simplu la un orchestrator inteligent, coordonând capabilitățile distribuite ale agenților în timp ce menține aceeași fundație de protocol MCP.
+Gazda evoluează de la un client simplu la un orchestrator inteligent, coordonând capabilitățile agenților distribuiți și păstrând aceeași bază de protocol MCP.
 
 ## Concluzie
 
-Capabilitățile îmbunătățite ale MCP - notificări de resurse, elicitație/sampling, streamuri reluabile și resurse persistente - permit interacțiuni complexe agent-la-agent menținând simplitatea protocolului.
+Instrumentele MCP pot expune progresul și pot solicita date utilizatorului fără a prelua responsabilitățile gazdei privind furnizorul de modele. Păstrați explicite stările clientului/serverului și folosiți stocare durabilă atunci când o sarcină trebuie să supraviețuiască repornirilor procesului.
 
-## Începe acum
+## Primii pași
 
-Pregătit să construiești propriul tău sistem agent2agent? Urmează acești pași:
+Gata să vă construiți propriul sistem agent-la-agent? Urmați acești pași:
 
-### 1. Rulează demo-ul
+### 1. Rulați demonstrația
 
 ```bash
-# Porniți serverul cu magazin de evenimente pentru reluare
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# Într-un alt terminal, rulați clientul interactiv
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
 **Comenzi disponibile în modul interactiv:**
 
-- `travel_agent` - Rezervă călătorii cu confirmare preț prin elicitație
-- `research_agent` - Cercetează subiecte cu rezumate asistate AI prin sampling
-- `list` - Afișează toate uneltele disponibile
-- `clean-tokens` - Curăță tokenii de reluare
-- `help` - Afișează ajutor detaliat pentru comenzi
-- `quit` - Ieși din client
+- `travel_agent` - Rezervați o călătorie cu confirmarea prețului prin solicitarea de informații
+- `research_agent` - Simulați un flux de lucru de cercetare (nu se interoghează surse sau modele)
+- `list` - Afișați toate instrumentele disponibile
+- `help` - Afișați ajutorul detaliat pentru comenzi
+- `quit` - Ieșiți din client
 
-### 2. Testează capacitățile de reluare
+Rulați demonstrația scurtă de progres într-un alt terminal cu:
 
-- Pornește un agent de durată lungă (ex.: `travel_agent`)
-- Interpretează clientul în timpul execuției (Ctrl+C)
-- Repornește clientul - acesta va relua automat de unde a rămas
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Explorează și extinde
+Depozitul de evenimente din memorie se pierde când serverul se oprește. Exemplul nu reia execuția unui client după repornirea procesului.
 
-- **Explorează exemplele**: Vezi acest [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Alătură-te comunității**: Participă la discuțiile MCP pe GitHub
-- **Experimentează**: Începe cu o sarcină simplă de durată lungă și adaugă treptat streaming, reluabilitate și coordonare multi-agent
+### 2. Explorați și extindeți
 
-Acesta demonstrează cum MCP permite comportamente inteligente de agenți menținând simplitatea bazată pe unelte.
+- **Explorați exemplele**: Consultați acest [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Alăturați-vă comunității**: Participați la discuțiile MCP de pe GitHub
+- **Experimentați**: Începeți cu un instrument simplu și adăugați notificări de progres, solicitarea de informații și coordonarea mai multor agenți
 
-În general, specificația protocolului MCP evoluează rapid; cititorul este încurajat să consulte site-ul oficial de documentație pentru cele mai recente actualizări - https://modelcontextprotocol.io/introduction
+Acest lucru demonstrează cum MCP permite comportamente inteligente ale agenților, menținând în același timp simplitatea bazată pe instrumente.
+
+Per ansamblu, specificația protocolului MCP evoluează rapid; cititorul este încurajat să consulte site-ul oficial de documentație pentru cele mai recente actualizări - https://modelcontextprotocol.io/introduction
 
 ---
 

@@ -1,200 +1,201 @@
-[![Návrhové vzory preViacagentný systém](../../../translated_images/sk/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Návrh viacagentového systému](../../../translated_images/sk/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Kliknite na obrázok vyššie pre zobrazenie videa tejto lekcie)_
+> _(Kliknutím na obrázok vyššie zobrazíte video tejto lekcie)_
 
-# Návrhové vzory pre viacagentné systémy
+# Návrhové vzory viacagentových systémov
 
-Hneď ako začnete pracovať na projekte, ktorý zahŕňa viac agentov, budete musieť zvážiť návrhový vzor viacagentného systému. Nemusí však byť hneď jasné, kedy prejsť na viac agentov a aké výhody to prináša.
+Hneď ako začnete pracovať na projekte, ktorý zahŕňa viacerých agentov, budete musieť zvážiť návrhový vzor viacagentového systému. Nemusí však byť hneď jasné, kedy prejsť na viacagentový systém a aké sú jeho výhody.
 
 ## Úvod
 
+[Notebook s viacerými agentmi](./code_samples/08-python-agent-framework.ipynb) používa jedno nasadenie Foundry pre všetkých agentov. Dokončite [nastavenie kurzu](../00-course-setup/README.md#verify-your-setup); pre tento notebook nie je potrebné pripojenie k Bingu.
+
 V tejto lekcii sa pokúsime odpovedať na nasledujúce otázky:
 
-- V ktorých scenároch sú viacagentné systémy použiteľné?
-- Aké sú výhody používania viacerých agentov oproti jednému agentovi, ktorý vykonáva viac úloh?
-- Aké sú stavebné bloky implementácie návrhového vzoru viacagentného systému?
-- Ako získať prehľad o tom, ako viacerí agenti navzájom interagujú?
+- V akých scenároch možno použiť viacagentové systémy?
+- Aké sú výhody používania viacerých agentov oproti jedinému agentovi, ktorý vykonáva viacero úloh?
+- Aké sú stavebné prvky implementácie návrhového vzoru viacagentového systému?
+- Ako môžeme sledovať, ako spolu viacerí agenti interagujú?
 
-## Ciele učenia sa
+## Ciele vzdelávania
 
-Po tejto lekcii by ste mali byť schopní:
+Po tejto lekcii by ste mali vedieť:
 
-- Identifikovať scenáre, v ktorých sú viacagentné systémy vhodné
-- Rozpoznať výhody používania viacerých agentov oproti jednému agentovi.
-- Pochopiť stavebné bloky implementácie viacagentného návrhového vzoru.
+- Určiť scenáre, v ktorých možno použiť viacagentové systémy
+- Rozpoznať výhody používania viacerých agentov oproti jedinému agentovi.
+- Pochopiť stavebné prvky implementácie návrhového vzoru viacagentového systému.
 
-Aký je širší obraz?
+Aký je širší kontext?
 
-*Viacagentné systémy sú návrhový vzor, ktorý umožňuje viacerým agentom spolupracovať na dosiahnutí spoločného cieľa*.
+*Viacagentové systémy sú návrhový vzor, ktorý umožňuje viacerým agentom spolupracovať na dosiahnutí spoločného cieľa*.
 
-Tento vzor sa široko používa v rôznych oblastiach, vrátane robotiky, autonómnych systémov a distribuovaného výpočtu.
+Tento vzor sa široko používa v rôznych oblastiach vrátane robotiky, autonómnych systémov a distribuovaných výpočtov.
 
-## Scenáre, kde sa viacagentné systémy využívajú
+## Scenáre vhodné pre viacagentové systémy
 
-Ktoré scenáre sú teda dobrým prípadom použitia viacagentných systémov? Odpoveďou je, že existuje mnoho prípadov, kde je výhodné použiť viac agentov, najmä v týchto prípadoch:
+V akých scenároch je teda vhodné použiť viacagentové systémy? Odpoveď je, že existuje veľa scenárov, v ktorých je využitie viacerých agentov výhodné, najmä v nasledujúcich prípadoch:
 
-- **Veľké pracovné zaťaženie**: Veľké pracovné zaťaženie je možné rozdeliť na menšie úlohy a priradiť rôznym agentom, čo umožňuje paralelné spracovanie a rýchlejšie dokončenie. Príkladom je spracovanie veľkých dátových úloh.
-- **Zložité úlohy**: Zložité úlohy, podobne ako veľké pracovné zaťaženie, je možné rozložiť na menšie podúlohy a priradiť rôznym agentom, ktorí sa špecializujú na konkrétny aspekt úlohy. Dobrým príkladom sú autonómne vozidlá, kde rôzni agenti riadia navigáciu, detekciu prekážok a komunikáciu s ostatnými vozidlami.
-- **Rôznorodé znalosti**: Rôzni agenti môžu mať rôzne znalosti, čo im umožňuje efektívnejšie riešiť rôzne aspekty úlohy než jeden agent. Príkladom je zdravotná starostlivosť, kde agenti spravujú diagnostiku, liečebné plány a monitorovanie pacienta.
+- **Veľké pracovné zaťaženie**: Veľké pracovné zaťaženie možno rozdeliť na menšie úlohy a priradiť rôznym agentom, čo umožňuje paralelné spracovanie a rýchlejšie dokončenie. Príkladom je rozsiahla úloha spracovania údajov.
+- **Zložité úlohy**: Zložité úlohy možno podobne ako veľké pracovné zaťaženie rozdeliť na menšie čiastkové úlohy a priradiť rôznym agentom, z ktorých každý sa špecializuje na konkrétny aspekt úlohy. Dobrým príkladom sú autonómne vozidlá, v ktorých rôzni agenti riadia navigáciu, detekciu prekážok a komunikáciu s ostatnými vozidlami.
+- **Rozmanité odborné znalosti**: Rôzni agenti môžu mať rozmanité odborné znalosti, vďaka čomu dokážu efektívnejšie než jediný agent riešiť rôzne aspekty úlohy. Dobrým príkladom je zdravotníctvo, kde agenti môžu riadiť diagnostiku, plány liečby a monitorovanie pacientov.
 
-## Výhody používania viacerých agentov oproti jednému agentovi
+## Výhody používania viacerých agentov oproti jedinému agentovi
 
-Jednoagentový systém môže dobre fungovať pri jednoduchých úlohách, no pri zložitejších úlohách používanie viacerých agentov prináša niekoľko výhod:
+Systém s jediným agentom môže dobre fungovať pri jednoduchých úlohách, no pri zložitejších úlohách môže použitie viacerých agentov priniesť niekoľko výhod:
 
-- **Špecializácia**: Každý agent sa môže špecializovať na konkrétnu úlohu. Neschopnosť špecializácie v jednom agentovi znamená, že agent, ktorý robí všetko, môže byť zmätený, čo má robiť pri zložitých úlohách. Môže napríklad skončiť pri vykonávaní úlohy, na ktorú nie je najvhodnejší.
-- **Škálovateľnosť**: Je jednoduchšie škálovať systémy pridaním ďalších agentov ako preťažovaním jediného agenta.
-- **Odolnosť voči chybám**: Ak jeden agent zlyhá, ostatní môžu pokračovať v činnosti, čím sa zabezpečuje spoľahlivosť systému.
+- **Špecializácia**: Každý agent sa môže špecializovať na konkrétnu úlohu. Ak jediný agent nie je špecializovaný, môže síce robiť všetko, ale pri zložitej úlohe sa môže pomýliť v tom, čo má robiť. Môže sa napríklad stať, že sa pustí do úlohy, na ktorú sa nehodí najlepšie.
+- **Škálovateľnosť**: Škálovanie systémov je jednoduchšie pridaním ďalších agentov než preťažovaním jediného agenta.
+- **Odolnosť voči zlyhaniam**: Ak jeden agent zlyhá, ostatní môžu pokračovať v práci, čím sa zabezpečí spoľahlivosť systému.
 
-Uveďme príklad, rezervujme používateľovi výlet. Jednoagentový systém by musel zvládnuť všetky aspekty rezervácie výletu, od vyhľadania letov cez rezerváciu hotelov až po prenájom áut. Aby to zvládol, agent by potreboval nástroje na všetky tieto úlohy. To by mohlo viesť k zložitému a monolitickému systému, ktorý je ťažko udržiavateľný a škálovateľný. Naopak, viacagentový systém by mohol mať rôznych agentov špecializovaných na vyhľadávanie letov, rezerváciu hotelov a prenájom áut. To by systém spravilo modulárnejším, ľahšie udržiavateľným a škálovateľným.
+Uveďme si príklad: rezerváciu cesty pre používateľa. Systém s jediným agentom by musel zvládnuť všetky aspekty procesu rezervácie cesty, od vyhľadania letov až po rezerváciu hotelov a áut z požičovne. Aby to jediný agent zvládol, potreboval by nástroje na vykonávanie všetkých týchto úloh. Výsledkom by mohol byť zložitý monolitický systém, ktorý sa ťažko udržiava a škáluje. Viacagentový systém by naopak mohol obsahovať rôznych agentov špecializovaných na vyhľadávanie letov, rezerváciu hotelov a áut z požičovne. Systém by tak bol modulárnejší, jednoduchšie udržiavateľný a škálovateľný.
 
-Porovnajte to s cestovnou kanceláriou prevádzkovanou ako malý rodinný obchod oproti cestovnej kancelárii prevádzkovanej ako franšíza. Rodinný obchod by mal jedného agenta spravujúceho všetky aspekty rezervácie výletu, zatiaľ čo franšíza by mala rôznych agentov riešiacich rôzne časti procesu.
+Porovnajte to s cestovnou kanceláriou prevádzkovanou ako rodinný obchod a cestovnou kanceláriou prevádzkovanou ako franšíza. V rodinnom obchode by jediný agent riešil všetky aspekty procesu rezervácie cesty, zatiaľ čo vo franšíze by rôzni agenti riešili rôzne aspekty procesu rezervácie cesty.
 
-## Stavebné bloky implementácie viacagentného návrhového vzoru
+## Stavebné prvky implementácie návrhového vzoru viacagentového systému
 
-Pred implementáciou viacagentného návrhového vzoru musíte pochopiť jeho stavebné bloky.
+Skôr než budete môcť implementovať návrhový vzor viacagentového systému, musíte porozumieť stavebným prvkom, z ktorých sa tento vzor skladá.
 
-Pre lepšiu predstavu sa znovu pozrime na príklad rezervácie výletu pre používateľa. V tomto prípade stavebné bloky zahŕňajú:
+Vysvetlime si to konkrétnejšie na príklade rezervácie cesty pre používateľa. V tomto prípade by stavebné prvky zahŕňali:
 
-- **Komunikácia agentov**: Agenti zodpovední za vyhľadávanie letov, rezerváciu hotelov a prenájom áut musia komunikovať a zdieľať informácie o preferenciách a obmedzeniach používateľa. Konkrétne, agent pre vyhľadávanie letov musí komunikovať s agentom pre rezerváciu hotelov, aby sa zabezpečilo, že hotel je rezervovaný na rovnaké dátumy ako let. To znamená, že agenti musia zdieľať informácie o dátumoch cesty používateľa, takže musíte rozhodnúť *ktorí agenti zdieľajú aké informácie a ako*.
-- **Koordinačné mechanizmy**: Agenti musia koordinovať svoje činnosti, aby splnili preferencie a obmedzenia používateľa. Napríklad používateľ preferuje hotel blízko letiska, no obmedzením je, že prenájom áut je možný len na letisku. To znamená, že agent pre rezerváciu hotelov musí koordinovať s agentom pre prenájom áut, aby sa zabezpečilo splnenie preferencií a obmedzení. Musíte teda rozhodnúť *ako agenti koordinujú svoje akcie*.
-- **Architektúra agenta**: Agenti musia mať vnútornú štruktúru na rozhodovanie a učenie sa z interakcií s používateľom. Agent pre vyhľadávanie letov musí mať štruktúru na rozhodovanie o tom, ktoré lety odporučiť používateľovi. Musíte teda rozhodnúť *ako agenti robia rozhodnutia a učia sa z interakcií s používateľom*. Príkladom môže byť, že agent pre vyhľadávanie letov použije model strojového učenia na odporúčanie letov na základe minulých preferencií používateľa.
-- **Prehľad o interakciách viac agentov**: Musíte mať prehľad o tom, ako viacerí agenti medzi sebou interagujú. To znamená mať nástroje a techniky na sledovanie aktivít a interakcií agentov, ako sú nástroje na logovanie a monitorovanie, vizualizácie a výkonnostné metriky.
-- **Vzory viacagentných systémov**: Existujú rôzne vzory implementácie viacagentných systémov, ako sú centralizované, decentralizované a hybridné architektúry. Musíte si vybrať vzor, ktorý najlepšie vyhovuje vášmu prípadu použitia.
-- **Človek v slučke**: Vo väčšine prípadov bude človek v slučke a musíte agentov poučiť, kedy žiadať o zásah človeka. Môže to byť v podobe používateľa žiadajúceho o konkrétny hotel alebo let, ktorý agenti neodporučili, alebo požiadavka na potvrdenie pred rezerváciou letu či hotela.
+- **Komunikácia medzi agentmi**: Agenti zodpovední za vyhľadávanie letov, rezerváciu hotelov a áut z požičovne si musia vymieňať informácie o preferenciách a obmedzeniach používateľa. Musíte rozhodnúť o protokoloch a spôsoboch tejto komunikácie. Konkrétne to znamená, že agent vyhľadávajúci lety musí komunikovať s agentom rezervujúcim hotely, aby sa zabezpečila rezervácia hotela na rovnaké dátumy ako let. Agenti si teda musia vymieňať informácie o dátumoch cesty používateľa, čo znamená, že sa musíte rozhodnúť, *ktorí agenti si vymieňajú informácie a ako si ich vymieňajú*.
+- **Koordinačné mechanizmy**: Agenti musia koordinovať svoje činnosti, aby zabezpečili splnenie preferencií a obmedzení používateľa. Používateľ môže napríklad uprednostňovať hotel blízko letiska, zatiaľ čo obmedzením môže byť, že autá z požičovne sú dostupné iba na letisku. To znamená, že agent rezervujúci hotely musí koordinovať svoju činnosť s agentom rezervujúcim autá z požičovne, aby sa splnili preferencie a obmedzenia používateľa. Musíte teda rozhodnúť, *ako agenti koordinujú svoje činnosti*.
+- **Architektúra agentov**: Agenti musia mať vnútornú štruktúru, ktorá im umožňuje rozhodovať sa a učiť sa zo svojich interakcií s používateľom. To znamená, že agent vyhľadávajúci lety musí mať vnútornú štruktúru, ktorá mu umožňuje rozhodovať o tom, ktoré lety odporučí používateľovi. Musíte teda rozhodnúť, *ako sa agenti rozhodujú a učia zo svojich interakcií s používateľom*. Príkladom toho, ako sa agent učí a zlepšuje, môže byť agent vyhľadávajúci lety, ktorý na odporúčanie letov používateľovi na základe jeho predchádzajúcich preferencií používa model strojového učenia.
+- **Prehľad o interakciách medzi agentmi**: Musíte mať prehľad o tom, ako spolu viacerí agenti interagujú. To znamená, že potrebujete nástroje a techniky na sledovanie činnosti a interakcií agentov. Môže ísť o nástroje na zaznamenávanie a monitorovanie, nástroje na vizualizáciu a ukazovatele výkonu.
+- **Vzory viacagentových systémov**: Existujú rôzne vzory implementácie viacagentových systémov, napríklad centralizované, decentralizované a hybridné architektúry. Musíte sa rozhodnúť, ktorý vzor najlepšie vyhovuje vášmu prípadu použitia.
+- **Človek v procese**: Vo väčšine prípadov bude súčasťou procesu človek a agentom musíte určiť, kedy majú požiadať o jeho zásah. Používateľ môže napríklad požiadať o konkrétny hotel alebo let, ktorý agenti neodporučili, alebo požiadať o potvrdenie pred rezerváciou letu či hotela.
 
-## Prehľad o interakciách viac agentov
+## Prehľad o interakciách medzi agentmi
 
-Je dôležité mať prehľad o tom, ako viacerí agenti medzi sebou interagujú. Tento prehľad je nevyhnutný na ladenie, optimalizáciu a zaistenie efektívnosti celého systému. Na to potrebujete nástroje a techniky na sledovanie aktivít a interakcií agentov, ako sú nástroje na logovanie a monitorovanie, vizualizácie a výkonnostné metriky.
+Je dôležité, aby ste mali prehľad o tom, ako spolu viacerí agenti interagujú. Tento prehľad je nevyhnutný na ladenie, optimalizáciu a zabezpečenie celkovej efektívnosti systému. Na tento účel potrebujete nástroje a techniky na sledovanie činnosti a interakcií agentov. Môže ísť o nástroje na zaznamenávanie a monitorovanie, nástroje na vizualizáciu a ukazovatele výkonu.
 
-Napríklad pri rezervácii výletu pre používateľa by ste mohli mať dashboard, ktorý ukazuje stav jednotlivých agentov, preferencie a obmedzenia používateľa a interakcie medzi agentmi. Tento dashboard by mohol zobraziť dátumy cesty používateľa, lety odporúčané agentom pre lety, hotely odporúčané hotelovým agentom a prenájom áut odporúčaný agentom pre prenájom áut. To by vám poskytlo jasný prehľad o tom, ako agenti medzi sebou interagujú a či sa dodržiavajú preferencie a obmedzenia používateľa.
+Napríklad pri rezervácii cesty pre používateľa môžete mať informačný panel, ktorý zobrazuje stav každého agenta, preferencie a obmedzenia používateľa a interakcie medzi agentmi. Na tomto paneli môžu byť zobrazené dátumy cesty používateľa, lety odporúčané letovým agentom, hotely odporúčané hotelovým agentom a autá z požičovne odporúčané agentom pre požičovne áut. Získate tak jasný prehľad o tom, ako spolu agenti interagujú a či sú splnené preferencie a obmedzenia používateľa.
 
-Pozrime sa na jednotlivé aspekty podrobnejšie.
+Pozrime sa podrobnejšie na každý z týchto aspektov.
 
-- **Nástroje na logovanie a monitorovanie**: Chcete logovať každú akciu agenta. Záznam môže obsahovať informácie o agentovi, ktorý akciu vykonal, akciu samotnú, čas vykonania a výsledok akcie. Tieto údaje je možné použiť na ladenie, optimalizáciu a iné účely.
+- **Nástroje na zaznamenávanie a monitorovanie**: Zaznamenávať by sa mala každá činnosť agenta. Záznam môže obsahovať informácie o agentovi, ktorý činnosť vykonal, o vykonanej činnosti, čase jej vykonania a jej výsledku. Tieto informácie možno následne použiť na ladenie, optimalizáciu a ďalšie účely.
 
-- **Nástroje na vizualizáciu**: Vizualizácie vám pomôžu vidieť interakcie medzi agentmi intuitívnejším spôsobom. Napríklad graf, ktorý ukazuje tok informácií medzi agentmi, môže pomôcť identifikovať úzke miesta, neefektívnosť a iné problémy v systéme.
+- **Nástroje na vizualizáciu**: Nástroje na vizualizáciu vám môžu pomôcť intuitívnejšie zobraziť interakcie medzi agentmi. Môžete mať napríklad graf znázorňujúci tok informácií medzi agentmi. To vám môže pomôcť identifikovať úzke miesta, neefektívnosť a ďalšie problémy v systéme.
 
-- **Metriky výkonnosti**: Metriky výkonnosti pomáhajú sledovať efektívnosť viacagentného systému. Napríklad môžete sledovať čas potrebný na dokončenie úlohy, počet dokončených úloh za jednotku času a presnosť odporúčaní agentov. Tieto informácie vám pomôžu nájsť oblasti na zlepšenie a optimalizovať systém.
+- **Ukazovatele výkonu**: Ukazovatele výkonu vám môžu pomôcť sledovať efektívnosť viacagentového systému. Môžete napríklad sledovať čas potrebný na dokončenie úlohy, počet úloh dokončených za jednotku času a presnosť odporúčaní agentov. Tieto informácie vám môžu pomôcť identifikovať oblasti, ktoré treba zlepšiť, a optimalizovať systém.
 
-## Vzory viacagentných systémov
+## Vzory viacagentových systémov
 
-Poďme sa pozrieť na niektoré konkrétne vzory, ktoré môžeme použiť na vytvorenie viacagentných aplikácií. Tu sú niektoré zaujímavé vzory, ktoré stojí za zváženie:
+Pozrime sa na konkrétne vzory, ktoré môžeme použiť na vytváranie viacagentových aplikácií. Tu je niekoľko zaujímavých vzorov, ktoré stoja za zváženie:
 
 ### Skupinový chat
 
-Tento vzor je užitočný, keď chcete vytvoriť aplikáciu skupinového chatu, kde si viacerí agenti môžu vymieňať správy. Typické použitia sú tímová spolupráca, zákaznícka podpora a sociálne siete.
+Tento vzor je užitočný, keď chcete vytvoriť aplikáciu skupinového chatu, v ktorej môžu viacerí agenti komunikovať. Typické prípady použitia tohto vzoru zahŕňajú tímovú spoluprácu, zákaznícku podporu a sociálne siete.
 
-V tomto vzore každý agent predstavuje používateľa v skupinovom chate a správy sa vymieňajú medzi agentmi pomocou protokolu správy. Agenti môžu odosielať správy do chatu, prijímať správy zo skupiny a reagovať na správy od ostatných agentov.
+V tomto vzore každý agent predstavuje používateľa skupinového chatu a správy sa medzi agentmi vymieňajú pomocou komunikačného protokolu. Agenti môžu posielať správy do skupinového chatu, prijímať správy zo skupinového chatu a odpovedať na správy od ostatných agentov.
 
-Tento vzor môže byť implementovaný centralizovanou architektúrou, kde všetky správy prechádzajú cez centrálny server, alebo decentralizovanou architektúrou, kde si agenti správy vymieňajú priamo.
+Tento vzor možno implementovať pomocou centralizovanej architektúry, v ktorej sa všetky správy smerujú cez centrálny server, alebo decentralizovanej architektúry, v ktorej sa správy vymieňajú priamo.
 
 ![Skupinový chat](../../../translated_images/sk/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-### Predávanie úloh
+### Odovzdanie úlohy
 
-Tento vzor je užitočný, keď chcete vytvoriť aplikáciu, kde si viac agentov môže vzájomne predávať úlohy.
+Tento vzor je užitočný, keď chcete vytvoriť aplikáciu, v ktorej si viacerí agenti môžu navzájom odovzdávať úlohy.
 
-Typické prípady použitia tohto vzoru sú zákaznícka podpora, riadenie úloh a automatizácia pracovných tokov.
+Typické prípady použitia tohto vzoru zahŕňajú zákaznícku podporu, správu úloh a automatizáciu pracovných postupov.
 
-V tomto vzore každý agent predstavuje úlohu alebo krok vo workflow a agenti si môžu podľa preddefinovaných pravidiel úlohy predávať.
+V tomto vzore každý agent predstavuje úlohu alebo krok v pracovnom postupe a agenti môžu na základe vopred stanovených pravidiel odovzdávať úlohy iným agentom.
 
-![Predávanie úloh](../../../translated_images/sk/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Odovzdanie úlohy](../../../translated_images/sk/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
-### Spolupráca na filtrovaní odporúčaní
+### Kolaboratívne filtrovanie
 
-Tento vzor je užitočný, keď chcete vytvoriť aplikáciu, kde viacerí agenti spolupracujú na tvorbe odporúčaní pre používateľov.
+Tento vzor je užitočný, keď chcete vytvoriť aplikáciu, v ktorej viacerí agenti spolupracujú na poskytovaní odporúčaní používateľom.
 
-Dôvod, prečo by ste chceli, aby viacerí agenti spolupracovali, je ten, že každý agent má inú odbornosť a môže prispieť k odporúčaniam rôznymi spôsobmi.
+Viacerí agenti by mali spolupracovať preto, že každý z nich môže mať odlišné odborné znalosti a môže rôznym spôsobom prispieť k procesu tvorby odporúčaní.
 
-Pozrime sa na príklad, kde používateľ chce odporúčanie najlepšej akcie na nákup na burze.
+Uveďme si príklad používateľa, ktorý chce odporúčanie, ktorú akciu je najlepšie kúpiť na akciovom trhu.
 
-- **Odborník v odvetví**: Jeden agent môže byť expertom na konkrétne odvetvie.
-- **Technická analýza**: Iný agent môže byť expertom na technickú analýzu.
-- **Fundamentálna analýza**: Ďalší agent môže byť odborníkom na fundamentálnu analýzu. Spoluprácou tieto agenti môžu používateľovi poskytnúť komplexnejšie odporúčania.
+- **Odborník na odvetvie**:. Jeden agent môže byť odborníkom na konkrétne odvetvie.
+- **Technická analýza**: Ďalší agent môže byť odborníkom na technickú analýzu.
+- **Fundamentálna analýza**: a ďalší agent môže byť odborníkom na fundamentálnu analýzu. Spoluprácou môžu títo agenti poskytnúť používateľovi komplexnejšie odporúčanie.
 
 ![Odporúčanie](../../../translated_images/sk/multi-agent-filtering.d959cb129dc9f608.webp)
 
 ## Scenár: Proces vrátenia peňazí
 
-Predstavme si situáciu, kde zákazník žiada vrátenie peňazí za produkt. Do tohto procesu môže byť zapojených niekoľko agentov, rozdelme ich však na agentov špecifických pre tento proces a všeobecných agentov, ktorí sa dajú využiť aj inde.
+Predstavte si situáciu, keď sa zákazník snaží získať späť peniaze za produkt. Do tohto procesu môže byť zapojených pomerne veľa agentov, rozdeľme si ich však na agentov určených konkrétne pre tento proces a všeobecných agentov, ktorých možno použiť aj v iných procesoch.
 
-**Agenti špecifickí pre proces vrátenia peňazí**:
+**Agenti určení konkrétne pre proces vrátenia peňazí**:
 
-Nižšie sú uvedení niektorí agenti, ktorí by mohli byť zapojení do procesu vrátenia peňazí:
+V procese vrátenia peňazí môžu byť zapojení napríklad nasledujúci agenti:
 
-- **Agent zákazníka**: Tento agent zastupuje zákazníka a je zodpovedný za iniciovanie procesu vrátenia peňazí.
-- **Agent predajcu**: Tento agent zastupuje predajcu a spracováva vrátenie peňazí.
-- **Agent platby**: Tento agent spracúva platby a je zodpovedný za vrátenie platby zákazníkovi.
-- **Agent riešenia**: Tento agent rieši akékoľvek problémy, ktoré vzniknú počas procesu vrátenia peňazí.
-- **Agent dodržiavania pravidiel**: Tento agent zabezpečuje, že proces vrátenia peňazí je v súlade s predpismi a politikami.
+- **Agent zákazníka**: Tento agent zastupuje zákazníka a zodpovedá za začatie procesu vrátenia peňazí.
+- **Agent predajcu**: Tento agent zastupuje predajcu a zodpovedá za spracovanie vrátenia peňazí.
+- **Agent platieb**: Tento agent zastupuje proces platby a zodpovedá za vrátenie peňazí zákazníkovi.
+- **Agent riešenia problémov**: Tento agent zastupuje proces riešenia problémov a zodpovedá za vyriešenie všetkých problémov, ktoré sa vyskytnú počas procesu vrátenia peňazí.
+- **Agent súladu s predpismi**: Tento agent zastupuje proces zabezpečenia súladu a zodpovedá za to, aby proces vrátenia peňazí prebiehal v súlade s predpismi a zásadami.
 
 **Všeobecní agenti**:
 
-Títo agenti môžu byť používaní aj v iných oblastiach vášho podnikania.
+Týchto agentov možno využiť aj v iných častiach vášho podnikania.
 
-- **Agent dopravy**: Tento agent spravuje prepravu a je zodpovedný za zaslanie produktu späť predajcovi. Môže byť používaný ako pre proces vrátenia peňazí, tak aj všeobecne na prepravu produktov v rámci predaja.
-- **Agent spätnej väzby**: Tento agent zhromažďuje spätnú väzbu od zákazníka. Spätnú väzbu možno zbierať kedykoľvek, nielen počas procesu vrátenia peňazí.
-- **Agent eskalácie**: Tento agent eskaluje problémy na vyššiu úroveň podpory. Tento typ agenta môžete použiť v akomkoľvek procese, kde je potrebné eskalovať problém.
-- **Agent notifikácií**: Tento agent zodpovedá za odosielanie notifikácií zákazníkovi v rôznych fázach procesu vrátenia peňazí.
-- **Agent analytiky**: Tento agent analyzuje dáta súvisiace s procesom vrátenia peňazí.
-- **Agent auditu**: Tento agent kontroluje proces vrátenia peňazí, aby zabezpečil, že prebieha správne.
-- **Agent reportovania**: Tento agent generuje správy o procese vrátenia peňazí.
-- **Agent znalostí**: Tento agent spravuje databázu vedomostí týkajúcich sa procesu vrátenia peňazí. Môže byť znalý nielen vrátení peňazí, ale aj iných častí vášho podnikania.
-- **Agent bezpečnosti**: Tento agent zabezpečuje bezpečnosť procesu vrátenia peňazí.
-- **Agent kvality**: Tento agent zabezpečuje kvalitu procesu vrátenia peňazí.
+- **Agent dopravy**: Tento agent zastupuje proces dopravy a zodpovedá za odoslanie produktu späť predajcovi. Tohto agenta možno použiť pri procese vrátenia peňazí aj pri bežnom odosielaní produktu zakúpeného napríklad prostredníctvom nákupu.
+- **Agent spätnej väzby**: Tento agent zastupuje proces získavania spätnej väzby a zodpovedá za jej zhromažďovanie od zákazníka. Spätnú väzbu možno získavať kedykoľvek, nielen počas procesu vrátenia peňazí.
+- **Agent eskalácie**: Tento agent zastupuje proces eskalácie a zodpovedá za postúpenie problémov na vyššiu úroveň podpory. Tento typ agenta môžete použiť pri každom procese, v ktorom potrebujete eskalovať problém.
+- **Agent upozornení**: Tento agent zastupuje proces upozorňovania a zodpovedá za zasielanie upozornení zákazníkovi v rôznych fázach procesu vrátenia peňazí.
+- **Analytický agent**: Tento agent zastupuje analytický proces a zodpovedá za analýzu údajov súvisiacich s procesom vrátenia peňazí.
+- **Agent auditu**: Tento agent zastupuje proces auditu a zodpovedá za audit procesu vrátenia peňazí s cieľom zabezpečiť, aby sa vykonával správne.
+- **Agent vykazovania**: Tento agent zastupuje proces vykazovania a zodpovedá za vytváranie správ o procese vrátenia peňazí.
+- **Agent znalostí**: Tento agent zastupuje proces správy znalostí a zodpovedá za udržiavanie znalostnej databázy informácií súvisiacich s procesom vrátenia peňazí. Tento agent môže mať znalosti o vrátení peňazí aj o ďalších častiach vášho podnikania.
+- **Bezpečnostný agent**: Tento agent zastupuje bezpečnostný proces a zodpovedá za zaistenie bezpečnosti procesu vrátenia peňazí.
+- **Agent kvality**: Tento agent zastupuje proces zabezpečenia kvality a zodpovedá za zaistenie kvality procesu vrátenia peňazí.
 
-Predošlý zoznam agentov obsahuje rôznych agentov pre špecifický proces vrátenia peňazí i všeobecných agentov použiteľných v iných oblastiach vášho podnikania. Dúfame, že vám to poskytuje predstavu, ako si vybrať agentov pre váš viacagentný systém.
+Vyššie sme uviedli pomerne veľa agentov, a to tak pre konkrétny proces vrátenia peňazí, ako aj všeobecných agentov, ktorých možno použiť v iných častiach vášho podnikania. Dúfame, že vám to poskytne predstavu o tom, ako sa rozhodnúť, ktorých agentov použiť vo vašom viacagentovom systéme.
 
 ## Zadanie
 
-Navrhnite viacagentný systém pre proces zákazníckej podpory. Identifikujte agentov zapojených do procesu, ich úlohy a zodpovednosti a spôsob, akým navzájom komunikujú. Zvážte agentov špecifických pre zákaznícku podporu aj všeobecných agentov použiteľných v iných oblastiach vášho podnikania.
+Navrhnite viacagentový systém pre proces zákazníckej podpory. Identifikujte agentov zapojených do procesu, ich roly a zodpovednosti a spôsob, akým navzájom spolupracujú. Zvážte agentov špecifických pre proces zákazníckej podpory aj všeobecných agentov, ktorých možno použiť aj v iných oblastiach vášho podnikania.
 
+> Skôr než si prečítate nasledujúce riešenie, zamyslite sa nad tým; možno budete potrebovať viac agentov, než si myslíte.
 
-> Počkajte a porozmýšľajte, než si prečítate nasledujúce riešenie, možno budete potrebovať viac agentov, než si myslíte.
-
-> TIP: Premyslite si rôzne etapy procesu zákazníckej podpory a zvážte aj agentov potrebných pre akýkoľvek systém.
+> TIP: Zamyslite sa nad rôznymi fázami procesu zákazníckej podpory a zvážte aj agentov potrebných pre každý systém.
 
 ## Riešenie
 
 [Riešenie](./solution/solution.md)
 
-## Overovanie znalostí
+## Kontrolné otázky
 
 ### Otázka 1
 
-Ktorý scenár najviac vyhovuje multi-agentnému systému?
+Ktorý scenár sa najviac hodí pre viacagentový systém?
 
-- [ ] A1: Podporný bot odpovedá na bežné otázky pomocou jednej databázy znalostí a malej sady nástrojov.
-- [ ] A2: Refundácia vyžaduje samostatné roly pre podvody, platby a dodržiavanie predpisov, každú s vlastnými nástrojmi, pričom ich výsledky musia byť koordinované.
-- [ ] A3: Tá istá jednoduchá klasifikačná požiadavka prichádza tisícky krát za hodinu.
+- [ ] A1: Podporný bot odpovedá na bežné otázky pomocou jednej znalostnej databázy a malej sady nástrojov.
+- [ ] A2: Pracovný postup vrátenia peňazí vyžaduje samostatné roly pre podvody, platby a dodržiavanie predpisov, pričom každá má vlastné nástroje a ich výsledky sa musia koordinovať.
+- [ ] A3: Rovnaká jednoduchá požiadavka na klasifikáciu prichádza tisíckrát za hodinu.
 
 ### Otázka 2
 
 Kedy je zvyčajne lepšou voľbou jeden agent?
 
-- [ ] A1: Úlohu je možné zvládnuť jednou sadou inštrukcií a nástrojov, bez špecializovaných odovzdaní.
-- [ ] A2: Agent má prístup k viac ako jednému nástroju.
-- [ ] A3: Pracovný postup vyžaduje samostatné roly s rôznymi oprávneniami a nezávislé audítorské záznamy.
+- [ ] A1: Úlohu možno zvládnuť pomocou jednej sady pokynov a nástrojov bez odovzdávania špecialistom.
+- [ ] A2: Agent má prístup k viac než jednému nástroju.
+- [ ] A3: Pracovný postup vyžaduje samostatné roly s rôznymi oprávneniami a nezávislými auditnými záznamami.
 
-[Riešenie kvízu](./solution/solution-quiz.md)
+[Kvíz s riešeniami](./solution/solution-quiz.md)
 
 ## Zhrnutie
 
-V tejto lekcii sme sa pozreli na multi-agentný dizajnový vzor, vrátane scenárov, kde je použitie multi-agentov vhodné, výhod využívania multi-agentov oproti jednému agentovi, základné stavebné prvky implementácie multi-agentného dizajnového vzoru a ako mať prehľad o tom, ako viacerí agenti navzájom interagujú.
+V tejto lekcii sme sa venovali návrhovému vzoru s viacerými agentmi vrátane scenárov, v ktorých je použitie viacerých agentov vhodné, výhod ich použitia oproti jedinému agentovi, základných stavebných prvkov implementácie tohto návrhového vzoru a spôsobu, ako mať prehľad o vzájomnej interakcii viacerých agentov.
 
-### Máte ďalšie otázky o multi-agentnom dizajnovom vzore?
+### Máte ďalšie otázky o návrhovom vzore s viacerými agentmi?
 
-Pripojte sa k [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kde môžete stretnúť ďalších študentov, zúčastniť sa konzultačných hodín a získať odpovede na otázky o AI agentoch.
+Pridajte sa na [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), kde sa môžete stretnúť s ďalšími študentmi, zúčastniť sa konzultačných hodín a získať odpovede na otázky o AI agentoch.
 
-## Dodatočné zdroje
+## Ďalšie zdroje
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Dokumentácia Microsoft Agent Framework</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentné dizajnové vzory</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Dokumentácia k Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Návrhové vzory agentových systémov</a>
 
 
 ## Predchádzajúca lekcia
 
-[Plánovanie dizajnu](../07-planning-design/README.md)
+[Návrh plánovania](../07-planning-design/README.md)
 
 ## Nasledujúca lekcia
 

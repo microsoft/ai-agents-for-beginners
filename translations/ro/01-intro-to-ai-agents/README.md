@@ -1,14 +1,14 @@
 [![Introducere în agenții AI](../../../translated_images/ro/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul lecției)_
+> _(Faceți clic pe imaginea de mai sus pentru a urmări videoclipul acestei lecții)_
 
-# Introducere în agenții AI și cazuri de utilizare
+# Introducere în agenții AI și cazurile de utilizare a agenților
 
-Bine ați venit la cursul **Agenți AI pentru începători**! Acest curs vă oferă cunoștințele fundamentale — și codul de lucru real — pentru a începe să construiți agenți AI de la zero.
+Bun venit la cursul **Agenți AI pentru începători**! Acest curs vă oferă cunoștințele de bază — și cod funcțional real — de care aveți nevoie pentru a începe să construiți agenți AI de la zero.
 
-Veniți să spuneți bună în <a href="https://discord.gg/kzRShWzttr" target="_blank">Comunitatea Azure AI Discord</a> — este plină de cursanți și constructori AI care sunt bucuroși să răspundă la întrebări.
+Veniți să ne salutați în <a href="https://discord.gg/kzRShWzttr" target="_blank">Comunitatea Azure AI de pe Discord</a> — este plină de cursanți și dezvoltatori AI care vă vor răspunde cu plăcere la întrebări.
 
-Înainte să începem construcția, să ne asigurăm că înțelegem cu adevărat ce este un agent AI și când are sens să folosești unul.
+Înainte să începem să construim, să ne asigurăm că înțelegem cu adevărat ce *este* un agent AI și când are sens să folosim unul.
 
 ---
 
@@ -16,128 +16,128 @@ Veniți să spuneți bună în <a href="https://discord.gg/kzRShWzttr" target="_
 
 Această lecție acoperă:
 
-- Ce sunt agenții AI și tipurile diferite care există
-- Ce tipuri de sarcini sunt cele mai potrivite pentru agenții AI
-- Componentele esențiale pe care le veți folosi când proiectați o soluție agentică
+- Ce sunt agenții AI și ce tipuri există
+- Pentru ce tipuri de sarcini sunt cei mai potriviți agenții AI
+- Elementele de bază pe care le veți folosi la proiectarea unei soluții bazate pe agenți
 
-## Obiectivele de învățare
+## Obiective de învățare
 
-La sfârșitul acestei lecții, ar trebui să puteți:
+La finalul acestei lecții, ar trebui să puteți:
 
-- Explicați ce este un agent AI și cum se diferențiază de o soluție AI obișnuită
-- Să știți când să utilizați un agent AI (și când să nu o faceți)
-- Să schițați un design de bază pentru o soluție agentică pentru o problemă din lumea reală
+- Explica ce este un agent AI și prin ce se deosebește de o soluție AI obișnuită
+- Ști când să apelați la un agent AI (și când să nu o faceți)
+- Schița un proiect de bază pentru o soluție bazată pe agenți, destinată unei probleme din lumea reală
 
 ---
 
-## Definirea agenților AI și tipurile acestora
+## Definirea agenților AI și tipurile de agenți AI
 
 ### Ce sunt agenții AI?
 
-Iată o modalitate simplă de a gândi:
+Iată o modalitate simplă de a-i înțelege:
 
-> **Agenții AI sunt sisteme care permit modelelor mari de limbaj (LLM-uri) să facă cu adevărat *lucruri* — oferindu-le unelte și cunoștințe pentru a acționa asupra lumii, nu doar să răspundă la solicitări.**
+> **Agenții AI sunt sisteme care le permit modelelor lingvistice mari (LLM) să *facă lucruri* — oferindu-le instrumente și cunoștințe pentru a acționa asupra lumii, nu doar pentru a răspunde la solicitări.**
 
-Să detaliem puțin asta:
+Să detaliem puțin:
 
-- **Sistem** — Un agent AI nu este doar un singur lucru. Este o colecție de părți care lucrează împreună. În esență, fiecare agent are trei componente:
-  - **Mediul** — Spațiul în care agentul operează. Pentru un agent de rezervări de călătorii, acesta ar fi chiar platforma de rezervări.
-  - **Senzori** — Cum agentul citește starea actuală a mediului său. Agentul nostru de călătorii poate verifica disponibilitatea hotelurilor sau prețurile biletelor de avion.
-  - **Actuatori** — Cum agentul ia acțiune. Agentul de călătorii poate rezerva o cameră, trimite o confirmare sau anula o rezervare.
+- **Sistem** — Un agent AI nu este un singur lucru. Este o colecție de componente care lucrează împreună. În esență, fiecare agent are trei componente:
+  - **Mediu** — Spațiul în care lucrează agentul. Pentru un agent de rezervări de călătorii, acesta ar fi chiar platforma de rezervări.
+  - **Senzori** — Modul în care agentul citește starea actuală a mediului său. Agentul nostru de călătorii ar putea verifica disponibilitatea hotelurilor sau prețurile zborurilor.
+  - **Actuatori** — Modul în care agentul acționează. Agentul de călătorii ar putea rezerva o cameră, trimite o confirmare sau anula o rezervare.
 
 ![Ce sunt agenții AI?](../../../translated_images/ro/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-- **Modelele mari de limbaj** — Agenții au existat înaintea LLM-urilor, dar acestea din urmă fac agenții moderni atât de puternici. Ele pot înțelege limbaj natural, pot raționa despre context și pot transforma o cerere vagă a utilizatorului într-un plan concret de acțiune.
+- **Modele lingvistice mari** — Agenții existau și înainte de LLM-uri, dar acestea sunt cele care fac agenții moderni atât de puternici. Ele pot înțelege limbajul natural, pot raționa în funcție de context și pot transforma o solicitare vagă a unui utilizator într-un plan concret de acțiune.
 
-- **Executarea acțiunilor** — Fără un sistem agent, un LLM doar generează text. În interiorul unui sistem agent, LLM-ul poate de fapt *executa* pași — căutând în bază de date, apelând o API, trimițând un mesaj.
+- **Efectuarea de acțiuni** — Fără un sistem de agent, un LLM doar generează text. Într-un sistem de agent, LLM-ul poate chiar să *execute* pași — să caute într-o bază de date, să apeleze un API, să trimită un mesaj.
 
-- **Acces la unelte** — Ce unelte poate folosi agentul depinde de (1) mediul în care rulează și (2) ce a ales dezvoltatorul să îi ofere. Un agent de călătorii ar putea căuta zboruri, dar nu ar putea edita datele clienților — totul depinde ce îi conectați.
+- **Accesul la instrumente** — Instrumentele pe care le poate folosi agentul depind de (1) mediul în care rulează și (2) ce a ales dezvoltatorul să-i ofere. Un agent de călătorii ar putea căuta zboruri, dar nu ar putea edita fișele clienților — totul depinde de ce configurați.
 
-- **Memorie + Cunoștințe** — Agenții pot avea memorie pe termen scurt (conversația curentă) și memorie pe termen lung (o bază de date a clienților, interacțiuni anterioare). Agentul de călătorii ar putea „ține minte” că preferați locurile la geam.
+- **Memorie + cunoștințe** — Agenții pot avea memorie pe termen scurt (conversația curentă) și memorie pe termen lung (o bază de date cu clienți, interacțiuni anterioare). Agentul de călătorii ar putea „să-și amintească” faptul că preferați locurile la geam.
 
 ---
 
-### Tipurile diferite de agenți AI
+### Diferitele tipuri de agenți AI
 
-Nu toți agenții sunt construiți la fel. Iată o clasificare a principalelor tipuri, folosind un agent de rezervări ca exemplu continuu:
+Nu toți agenții sunt construiți la fel. Iată o prezentare a principalelor tipuri, folosind ca exemplu continuu un agent de rezervări de călătorii:
 
-| **Tip agent** | **Ce face** | **Exemplu agent de călătorii** |
+| **Tip de agent** | **Ce face** | **Exemplu de agent de călătorii** |
 |---|---|---|
-| **Agenți reflex simpli** | Urmează reguli prestabilite — fără memorie, fără planificare. | Primește un e-mail de reclamație → îl redirecționează către serviciul clienți. Atât. |
-| **Agenți reflex bazati pe model** | Menține un model intern al lumii și îl actualizează pe măsură ce lucrurile se schimbă. | Monitorizează prețurile istorice ale zborurilor și semnalează rutele care devin brusc scumpe. |
-| **Agenți bazati pe obiective** | Are un obiectiv în minte și îl atinge pas cu pas. | Rezervă un întreg traseu (zboruri, mașină, hotel) de la locația curentă până la destinație. |
-| **Agenți bazati pe utilitate** | Nu găsește doar *o* soluție — găsește *cea mai bună* cântărind compromisurile. | Echilibrează costul vs. comoditatea pentru a găsi călătoria care se potrivește cel mai bine preferințelor tale. |
-| **Agenți învățăcei** | Se îmbunătățesc în timp învățând din feedback. | Ajustează recomandările viitoare de rezervări în funcție de sondajele după călătorie. |
-| **Agenți ierarhici** | Un agent de nivel înalt împarte munca în subtascuri și deleagă subagenților. | O solicitare „anulează călătoria” este împărțită în: anulează zborul, anulează hotelul, anulează mașina — fiecare gestionată de un subagent. |
-| **Sisteme multi-agent (MAS)** | Mai mulți agenți independenți lucrează împreună (sau concurează). | Cooperativ: agenți separați gestionează hotelurile, zborurile și divertismentul. Competitiv: mai mulți agenți concurează să umple camerele la hotel la cel mai bun preț. |
+| **Agenți reflex simpli** | Urmează reguli codificate — fără memorie, fără planificare. | Primește un e-mail cu o reclamație → îl redirecționează către serviciul de asistență pentru clienți. Atât. |
+| **Agenți reflex bazați pe modele** | Păstrează un model intern al lumii și îl actualizează pe măsură ce lucrurile se schimbă. | Urmărește prețurile istorice ale zborurilor și semnalează rutele care s-au scumpit brusc. |
+| **Agenți bazați pe obiective** | Au un obiectiv în minte și găsesc cum să-l atingă pas cu pas. | Rezervă o călătorie completă (zboruri, mașină, hotel), pornind de la locația actuală, pentru a vă duce la destinație. |
+| **Agenți bazați pe utilitate** | Nu găsesc doar *o* soluție — găsesc-o pe *cea mai bună*, evaluând compromisurile. | Echilibrează costul și comoditatea pentru a găsi călătoria cu cel mai mare scor în funcție de preferințele dvs. |
+| **Agenți cu capacitate de învățare** | Devin mai buni în timp, învățând din feedback. | Ajustează recomandările viitoare de rezervare pe baza rezultatelor sondajelor de după călătorie. |
+| **Agenți ierarhici** | Un agent de nivel înalt împarte activitatea în subactivități și le delegă agenților de nivel inferior. | O solicitare de „anulare a călătoriei” este împărțită în: anularea zborului, anularea hotelului, anularea închirierii mașinii — fiecare fiind gestionată de un subagent. |
+| **Sisteme multi-agent (MAS)** | Mai mulți agenți independenți care lucrează împreună (sau concurează). | Cooperare: agenți separați se ocupă de hoteluri, zboruri și divertisment. Concurență: mai mulți agenți concurează pentru a ocupa camerele de hotel la cel mai bun preț. |
 
-Platformele Microsoft clasifică agenții și după cine controlează orchestrarea — logica care decide care pas urmează. Aceste alegeri ale platformei sunt separate de tipurile bazate pe comportament de mai sus: asistentul tău de călătorii poate folosi orchestrarea Microsoft sau propriul tău cod. Compară opțiunile în [Tipuri de agenți Microsoft pe scurt în Lecția 02](../02-explore-agentic-frameworks/README.md#tipuri-de-agenți-microsoft-pe-scurt).
-
----
-
-## Când să folosești agenți AI
-
-Doar pentru că *poți* folosi un agent AI nu înseamnă că trebuie întotdeauna să o faci. Iată situațiile în care agenții strălucesc cu adevărat:
-
-![Când să folosești agenți AI?](../../../translated_images/ro/when-to-use-ai-agents.54becb3bed74a479.webp)
-
-- **Probleme cu soluții deschise** — Când pașii pentru rezolvarea unei probleme nu pot fi programați în avans. Ai nevoie ca LLM-ul să descopere calea dinamic.
-- **Procese cu mai mulți pași** — Sarcini care necesită folosirea unor unelte pe mai multe etape, nu doar o simplă căutare sau generare.
-- **Îmbunătățire în timp** — Când vrei ca sistemul să devină mai inteligent pe baza feedback-ului utilizatorului sau a semnalelor din mediu.
-
-Vom explora mai în detaliu când (și când *nu*) să folosești agenți AI în lecția **Construirea agenților AI de încredere** mai târziu în curs.
+Platformele Microsoft clasifică agenții și în funcție de cine gestionează orchestrarea — logica ce decide care este următorul pas. Aceste opțiuni de platformă sunt distincte de tipurile bazate pe comportament de mai sus: asistentul dvs. de călătorii ar putea folosi orchestrarea Microsoft sau propriul cod. Comparați opțiunile în [Tipurile de agenți Microsoft pe scurt în Lecția 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 
-## Baze pentru soluții agentice
+## Când să utilizați agenți AI
 
-### Dezvoltarea unui agent
+Doar pentru că *puteți* folosi un agent AI nu înseamnă că ar trebui să o faceți întotdeauna. Iată situațiile în care agenții excelează:
 
-Primul lucru pe care îl faci când construiești un agent este să definești *ce poate face* — uneltele, acțiunile și comportamentele sale.
+![Când să utilizați agenți AI?](../../../translated_images/ro/when-to-use-ai-agents.54becb3bed74a479.webp)
 
-În acest curs, folosim **Microsoft Foundry Agent Service** ca platformă principală. Aceasta suportă:
+- **Probleme cu soluții deschise** — Când pașii necesari pentru a rezolva o problemă nu pot fi programați în prealabil. Aveți nevoie ca LLM-ul să găsească dinamic calea de urmat.
+- **Procese cu mai mulți pași** — Sarcini care necesită utilizarea instrumentelor pe parcursul mai multor ture, nu doar o singură căutare sau generare.
+- **Îmbunătățire în timp** — Când doriți ca sistemul să devină mai inteligent pe baza feedbackului utilizatorilor sau a semnalelor din mediu.
+
+Vom analiza mai în detaliu când să utilizați (și când *să nu* utilizați) agenți AI în lecția **Construirea unor agenți AI de încredere**, mai târziu în curs.
+
+---
+
+## Noțiuni de bază despre soluțiile bazate pe agenți
+
+### Dezvoltarea agenților
+
+Primul lucru pe care îl faceți când construiți un agent este să definiți *ce poate face* — instrumentele, acțiunile și comportamentele sale.
+
+În acest curs, folosim **Microsoft Foundry Agent Service** ca platformă principală. Aceasta acceptă:
 
 - Modele de la furnizori precum OpenAI, Mistral și Meta (Llama)
 - Date licențiate de la furnizori precum Tripadvisor
-- Definiții standardizate ale uneltelor OpenAPI 3.0
+- Definiții standardizate de instrumente OpenAPI 3.0
 
-### Modele agentice
+### Tipare bazate pe agenți
 
-Comunici cu LLM-urile prin prompturi. Cu agenții, nu poți crea manual fiecare prompt — agentul trebuie să acționeze pe mai mulți pași. Aici intră în joc **Modelele agentice**. Ele sunt strategii reutilizabile pentru transmiterea comenzilor și orchestrarea LLM-urilor într-un mod scalabil și fiabil.
+Comunicați cu LLM-urile prin solicitări. În cazul agenților, nu puteți întotdeauna să redactați manual fiecare solicitare — agentul trebuie să acționeze în mai mulți pași. Aici intervin **tiparele bazate pe agenți**. Acestea sunt strategii reutilizabile pentru solicitarea și orchestrarea LLM-urilor într-un mod mai scalabil și mai fiabil.
 
-Acest curs este structurat în jurul celor mai comune și utile modele agentice.
+Acest curs este structurat în jurul celor mai comune și utile tipare bazate pe agenți.
 
-### Framework-uri agentice
+### Cadre de lucru bazate pe agenți
 
-Framework-urile agentice oferă dezvoltatorilor template-uri gata făcute, unelte și infrastructură pentru construirea agenților. Ele facilitează:
+Cadrele de lucru bazate pe agenți le oferă dezvoltatorilor șabloane, instrumente și infrastructură gata de utilizare pentru construirea agenților. Acestea facilitează:
 
-- Conectarea uneltelor și capacităților
-- Observarea acțiunilor agentului (și depanarea când apar erori)
+- Conectarea instrumentelor și a funcționalităților
+- Observarea activității agentului (și depanarea atunci când ceva nu merge bine)
 - Colaborarea între mai mulți agenți
 
-În acest curs, ne concentrăm pe **Microsoft Agent Framework (MAF)** pentru construirea agenților pregătiți pentru producție.
+În acest curs, ne concentrăm pe **Microsoft Agent Framework (MAF)** pentru construirea de agenți pregătiți pentru producție.
 
 ---
 
 ## Exemple de cod
 
-Gata să vezi cum funcționează în practică? Iată exemplele de cod pentru această lecție:
+Înainte de a rula notebookul Python, parcurgeți [configurarea cursului și verificările de conectare](../00-course-setup/README.md#verify-your-setup). Este suficient să aveți un cont Microsoft personal cu acces la proiectul Foundry.
 
 - 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
 - 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
 
 ---
 
-## Ai întrebări?
+## Aveți întrebări?
 
-Alătură-te la [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pentru a te conecta cu alți cursanți, a participa la orele de birou și a primi răspunsuri la întrebările tale despre agenții AI de la comunitate.
+Alăturați-vă [serverului Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a lua legătura cu alți cursanți, a participa la sesiuni de întrebări și răspunsuri și a primi răspunsuri la întrebările despre agenții AI din partea comunității.
 
 
 ---
 
-## Test rapid al acestui agent (opțional)
+## Testarea rapidă a acestui agent (opțional)
 
-Odată ce înveți să implementezi agenți în [Lecția 16](../16-deploying-scalable-agents/README.md), poți adăuga un control rapid post-implementare pentru `TravelAgent` al acestei lecții cu catalogul gata făcut [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Vezi [`tests/README.md`](../tests/README.md) pentru cum să-l rulezi.
+După ce învățați să implementați agenți în [Lecția 16](../16-deploying-scalable-agents/README.md), puteți adăuga o verificare rapidă a stării după implementare pentru `TravelAgent` din această lecție, folosind catalogul gata pregătit [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Consultați [`tests/README.md`](../tests/README.md) pentru a afla cum să îl rulați.
 
 ---
 
@@ -147,7 +147,7 @@ Odată ce înveți să implementezi agenți în [Lecția 16](../16-deploying-sca
 
 ## Lecția următoare
 
-[Explorarea framework-urilor agentice](../02-explore-agentic-frameworks/README.md)
+[Explorarea cadrelor de lucru bazate pe agenți](../02-explore-agentic-frameworks/README.md)
 
 ---
 

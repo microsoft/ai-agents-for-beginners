@@ -1,53 +1,53 @@
-# Ghid de configurare Azure AI Search
+# Ghid de configurare Foundry IQ (Azure AI Search)
 
-Acest ghid te va ajuta să configurezi Azure AI Search folosind portalul Azure. Urmează pașii de mai jos pentru a crea și configura serviciul tău Azure AI Search.
+Acest ghid configurează un serviciu și un index Azure AI Search pentru exemplele de căutare directă din curs. Numele actual al produsului este **Foundry IQ (Azure AI Search)**. Conectarea unui index ca instrument gestionat pentru agentul Foundry este o integrare separată; consultați [Ghidul instrumentului Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Cerințe preliminare
 
-Înainte de a începe, asigură-te că ai următoarele:
+Înainte de a începe, asigurați-vă că aveți următoarele:
 
-- Un abonament Azure. Dacă nu ai un abonament Azure, poți crea un cont gratuit la [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Un abonament Azure. Dacă nu aveți un abonament Azure, puteți crea un cont gratuit la [Cont Azure gratuit](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## Pasul 1: Creează un cont de stocare Azure
+## Pasul 1: Creați un cont Azure Storage
 
-1. Urmează această instrucțiune, [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), pentru a crea un nou cont de stocare Azure.
-   **NOTĂ**: Asigură-te că tipul contului de stocare este Standard General Purpose V2.
+1. Urmați această instrucțiune, [Creați un cont Azure Storage](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), pentru a crea un cont Azure Storage nou.
+   **NOTĂ**: Asigurați-vă că tipul contului Storage este Standard General Purpose V2.
 
-## Pasul 2: Creează un serviciu Azure AI Search
+## Pasul 2: Creați un serviciu Foundry IQ (Azure AI Search)
 
-1. Conectează-te la [portalul Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. În panoul de navigare din stânga, dă clic pe **Create a resource**.
-3. În caseta de căutare, tastează „Azure AI Search” și selectează **Azure AI Search** din lista rezultatelor.
-4. Apasă butonul **Create**.
-5. În fila **Basics**, furnizează următoarele informații:
-   - **Subscription**: Selectează abonamentul Azure.
-   - **Resource group**: Creează un grup de resurse nou sau selectează unul existent.
-   - **Resource name**: Introdu un nume unic pentru serviciul de căutare.
-   - **Region**: Selectează regiunea cea mai apropiată de utilizatorii tăi.
-   - **Pricing tier**: Alege un nivel de preț care se potrivește cerințelor tale. Poți începe cu nivelul Free pentru testare.
-6. Apasă pe **Review + create**.
-7. Verifică setările și apasă pe **Create** pentru a crea serviciul de căutare.
+1. Conectați-vă la [portalul Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. În panoul de navigare din stânga, faceți clic pe **Creați o resursă**.
+3. În caseta de căutare, tastați „Azure AI Search” și selectați **Azure AI Search** din lista de rezultate.
+4. Faceți clic pe butonul **Creare**.
+5. În fila **Noțiuni de bază**, furnizați următoarele informații:
+   - **Abonament**: Selectați abonamentul Azure.
+   - **Grup de resurse**: Creați un grup de resurse nou sau selectați unul existent.
+   - **Nume resursă**: Introduceți un nume unic pentru serviciul de căutare.
+   - **Regiune**: Selectați regiunea cea mai apropiată de utilizatori.
+   - **Nivel de tarifare**: Alegeți un nivel de tarifare care corespunde cerințelor dvs. Puteți începe cu nivelul Gratuit pentru testare.
+6. Faceți clic pe **Revizuire + creare**.
+7. Revizuiți setările și faceți clic pe **Creare** pentru a crea serviciul de căutare.
 
-## Pasul 3: Începe să folosești Azure AI Search
+## Pasul 3: Începeți să utilizați Foundry IQ (Azure AI Search)
 
-1. După ce implementarea se finalizează, navighează la serviciul tău de căutare în portalul Azure.
-2. În panoul de prezentare al serviciului de căutare, copiază URL-ul. Acesta ar trebui să arate ca `https://<service-name>.search.windows.net`.
-3. **(Recomandat)** Activează accesul fără cheie cu Microsoft Entra ID (RBAC) așa cum este arătat în Pasul 4 de mai jos — nu este nevoie de cheie. Exemplele din acest ghid creează/actualizează indexuri și încarcă documente, pentru care sunt necesare rolurile **Search Service Contributor** și **Search Index Data Contributor** (sau, pentru autentificarea bazată pe cheie, **cheia de administrator primară** — nu cheia de interogare). Doar dacă nu poți utiliza RBAC, deschide panoul **Settings > Keys** și copiază **cheia de administrator primară**.
-4. Urmează pașii din pagina [Quickstart guide](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) pentru a crea un index, a încărca date și a efectua o căutare.
+1. După finalizarea implementării, navigați la serviciul de căutare din portalul Azure.
+2. În panoul de prezentare generală a serviciului de căutare, copiați URL-ul. Ar trebui să arate astfel: `https://<service-name>.search.windows.net`.
+3. **(Recomandat)** Activați accesul fără cheie cu Microsoft Entra ID (RBAC), așa cum se arată în Pasul 4 de mai jos — nu este necesară nicio cheie. Exemplele din acest ghid creează/actualizează indecși și încarcă documente, operațiuni care necesită rolurile **Search Service Contributor** și **Search Index Data Contributor** (sau, pentru autentificarea bazată pe cheie, **cheia de administrator principală** — nu cheia de interogare). Numai dacă nu puteți utiliza RBAC, deschideți panoul **Setări > Chei** și copiați **cheia de administrator principală**.
+4. Urmați pașii din pagina [Ghid de pornire rapidă](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) pentru a crea un index, a încărca date și a efectua o căutare.
 
-## Pasul 4: Folosește uneltele Azure AI Search
+## Pasul 4: Utilizați instrumentele Azure AI Search
 
-Azure AI Search se integrează cu diverse unelte pentru a îmbunătăți capabilitățile de căutare. Poți folosi Azure CLI, SDK-ul Python, SDK-ul .NET și alte unelte pentru configurații și operațiuni avansate.
+Azure AI Search se integrează cu diverse instrumente pentru a vă îmbunătăți capacitățile de căutare. Puteți utiliza Azure CLI, Python SDK, .NET SDK și alte instrumente pentru configurări și operațiuni avansate.
 
-### Folosirea Azure CLI
+### Utilizarea Azure CLI
 
-1. Instalează Azure CLI urmând instrucțiunile de la [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
-2. Conectează-te la Azure CLI folosind comanda:
+1. Instalați Azure CLI urmând instrucțiunile de la [Instalare Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. Conectați-vă la Azure CLI folosind comanda:
 
    ```bash
    az login
    ```
-3. **(Recomandat) Activează accesul fără cheie cu Microsoft Entra ID (RBAC):**
+3. **(Recomandat) Activați accesul fără cheie cu Microsoft Entra ID (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI Search se integrează cu diverse unelte pentru a îmbunătăți capabil
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    Cu RBAC activat, exemplele de SDK Python și .NET de mai jos se autentifică cu `DefaultAzureCredential`, care folosește sesiunea ta `az login` în timpul dezvoltării locale — nu este nevoie de cheia de administrator. Vezi [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Cu RBAC activat, exemplele Python și .NET de mai jos se autentifică cu `DefaultAzureCredential`, care utilizează sesiunea dvs. `az login` în timpul dezvoltării locale — nu este necesară o cheie de administrator. Consultați [Conectarea la Azure AI Search folosind roluri](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Alternativ) Autentificare pe bază de cheie** — doar dacă nu poți folosi RBAC, stochează și cheia de administrator:
+4. **(Alternativă) Autentificare bazată pe cheie** — numai dacă nu puteți utiliza RBAC, stocați și cheia de administrator:
 
-#### Stochează atât endpoint-ul cât și cheia API pentru instanța Azure AI Search în variabilele de mediu.
+#### Stocați atât punctul final, cât și cheia API pentru instanța Azure AI Search în variabile de mediu.
 
    * **zsh / bash**
      ```bash
@@ -77,15 +77,15 @@ Azure AI Search se integrează cu diverse unelte pentru a îmbunătăți capabil
      $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
      ```
 
-### Folosirea SDK-ului Python
+### Utilizarea Python SDK
 
-1. Instalează biblioteca client Azure Cognitive Search și Azure Identity pentru Python:
+1. Instalați biblioteca client Azure Cognitive Search și Azure Identity pentru Python:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. Folosește următorul cod Python pentru a crea un index și a încărca documente:
+2. Utilizați următorul cod Python pentru a crea un index și a încărca documente:
 
     ```python
     import os
@@ -124,74 +124,29 @@ Azure AI Search se integrează cu diverse unelte pentru a îmbunătăți capabil
     search_client.upload_documents(documents)
     ```
 
-### Folosirea SDK-ului .NET
+### Utilizarea .NET SDK
 
-1. Rulează următoarea comandă pentru a crea un index și a încărca documente:
+1. Cu .NET 10 SDK, rulați următoarea comandă pentru a crea un index și a încărca documente:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    Exemplul .NET de mai jos folosește `DefaultAzureCredential`, care poate utiliza logarea ta Azure CLI din `az login` în timpul dezvoltării locale.
+    Exemplul .NET utilizează `DefaultAzureCredential`, care poate utiliza autentificarea dvs. Azure CLI din `az login` în timpul dezvoltării locale.
 
-2. Iată codul .NET al `AzureSearch.cs`:
+2. Consultați [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) pentru pachetele fixate, schema indexului, încărcarea documentelor și autentificarea opțională bazată pe cheie.
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+Pentru informații mai detaliate, consultați documentația următoare:
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
-
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
-
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-Pentru informații mai detaliate, consultă următoarea documentație:
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [Crearea unui serviciu Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Primii pași cu Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Instrumentul Foundry IQ (Azure AI Search) pentru agenți](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Concluzie
 
-Ai configurat cu succes Azure AI Search folosind portalul Azure și uneltele integrate. Acum poți explora funcții și capabilități mai avansate ale Azure AI Search pentru a îmbunătăți soluțiile tale de căutare.
+Ați configurat cu succes Azure AI Search utilizând portalul Azure și instrumentele integrate. Acum puteți explora funcționalități și capacități mai avansate ale Azure AI Search pentru a vă îmbunătăți soluțiile de căutare.
 
-Pentru asistență suplimentară, vizitează documentația [Azure Cognitive Search](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691).
+Pentru asistență suplimentară, vizitați [documentația Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
 
 ---
 

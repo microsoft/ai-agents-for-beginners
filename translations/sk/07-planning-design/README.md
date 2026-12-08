@@ -1,55 +1,55 @@
-[![Vzory plánovania](../../../translated_images/sk/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Návrhový vzor plánovania](../../../translated_images/sk/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Kliknite na obrázok vyššie pre zobrazenie videa tejto lekcie)_
+> _(Kliknutím na obrázok vyššie zobrazíte video tejto lekcie)_
 
-# Plánovací vzor
+# Plánovanie návrhu
 
 ## Úvod
 
-Táto lekcia pokryje
+V tejto lekcii sa budeme venovať
 
-* Definovanie jasného celkového cieľa a rozdelenie komplexnej úlohy na zvládnuteľné úlohy.
-* Využitie štruktúrovaného výstupu pre spoľahlivejšie a strojovo čitateľné odpovede.
-* Použitie event-driven prístupu na spracovanie dynamických úloh a neočakávaných vstupov.
+* Definovaniu jasného celkového cieľa a rozdeleniu komplexnej úlohy na zvládnuteľné úlohy.
+* Využitiu štruktúrovaného výstupu na získanie spoľahlivejších a strojovo čitateľných odpovedí.
+* Použitiu prístupu založeného na udalostiach pri riešení dynamických úloh a neočakávaných vstupov.
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tejto lekcie budete rozumieť:
+Po absolvovaní tejto lekcie budete rozumieť tomu, ako:
 
-* Identifikovať a nastaviť celkový cieľ pre AI agenta, zabezpečiť, aby jasne vedel, čo treba dosiahnuť.
-* Rozložiť komplexnú úlohu na zvládnuteľné podúlohy a usporiadať ich do logickej postupnosti.
-* Vybaviť agentov správnymi nástrojmi (napr. vyhľadávacie nástroje alebo nástroje na analýzu dát), rozhodnúť, kedy a ako ich použiť, a zvládnuť neočakávané situácie, ktoré nastanú.
-* Vyhodnotiť výsledky podúloh, merať výkon a iterovať činnosti na zlepšenie konečného výstupu.
+* Určiť a nastaviť celkový cieľ pre agenta AI tak, aby jasne vedel, čo treba dosiahnuť.
+* Rozložiť komplexnú úlohu na zvládnuteľné čiastkové úlohy a usporiadať ich do logického poradia.
+* Vybaviť agentov správnymi nástrojmi (napr. nástrojmi na vyhľadávanie alebo analýzu údajov), rozhodnúť, kedy a ako sa majú použiť, a zvládnuť neočakávané situácie.
+* Vyhodnocovať výsledky čiastkových úloh, merať výkonnosť a opakovaním vylepšovať jednotlivé kroky, aby sa zlepšil konečný výstup.
 
-## Definovanie celkového cieľa a rozklad úlohy
+## Definovanie celkového cieľa a rozdelenie úlohy
 
 ![Definovanie cieľov a úloh](../../../translated_images/sk/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Väčšina úloh v reálnom svete je príliš zložitá na vyriešenie jedným krokom. AI agent potrebuje stručný cieľ, ktorý ho navádza pri plánovaní a činoch. Napríklad zvážme cieľ:
+Väčšina úloh z reálneho sveta je príliš komplexná na to, aby sa dala zvládnuť v jedinom kroku. Agent AI potrebuje stručný cieľ, ktorý usmerňuje jeho plánovanie a konanie. Zvážte napríklad tento cieľ:
 
-    "Vytvoriť 3-dňový cestovný itinerár."
+    "Generate a 3-day travel itinerary."
 
-Aj keď je to jednoduché vyjadrenie, stále potrebuje upresnenie. Čím jasnejší cieľ, tým lepšie sa agent (a akýkoľvek ľudský spolupracovník) môže sústrediť na dosiahnutie správneho výsledku, ako je vytvorenie komplexného itinerára s možnosťami letov, odporúčaniami hotelov a návrhmi aktivít.
+Hoci sa dá jednoducho vyjadriť, stále ho treba spresniť. Čím jasnejší je cieľ, tým lepšie sa agent (a všetci ľudskí spolupracovníci) dokáže sústrediť na dosiahnutie správneho výsledku, napríklad na vytvorenie komplexného itinerára s možnosťami letov, odporúčaniami hotelov a návrhmi aktivít.
 
 ### Rozklad úlohy
 
-Veľké alebo zložité úlohy sa stanú zvládnuteľnejšími, ak ich rozdelíme na menšie, cieľovo orientované podúlohy.
-Pre príklad cestovného itinerára môžete cieľ rozdeliť na:
+Veľké alebo zložité úlohy sa dajú zvládnuť ľahšie, keď sa rozdelia na menšie čiastkové úlohy zamerané na cieľ.
+V prípade príkladu s cestovným itinerárom by ste mohli cieľ rozdeliť na tieto časti:
 
 * Rezervácia letu
 * Rezervácia hotela
 * Prenájom auta
-* Personalizácia
+* Prispôsobenie
 
-Každú podúlohu potom môže riešiť vyhradený agent alebo proces. Jeden agent sa môže špecializovať na vyhľadávanie najlepších leteniek, iný sa zameriava na rezervácie hotelov a tak ďalej. Koordinujúci alebo „downstream“ agent potom môže tieto výsledky skombinovať do jedného zjednoteného itinerára pre koncového používateľa.
+Každú čiastkovú úlohu potom môžu riešiť špecializovaní agenti alebo procesy. Jeden agent sa môže špecializovať na vyhľadávanie najvýhodnejších letov, iný sa zameriava na rezervácie hotelov a tak ďalej. Koordinačný agent, teda agent „na ďalšom stupni“, môže následne tieto výsledky spojiť do jedného uceleného itinerára pre koncového používateľa.
 
-Tento modulárny prístup tiež umožňuje postupné vylepšenia. Napríklad môžete pridať špecializovaných agentov pre odporúčania jedla alebo návrhy miestnych aktivít a časom itinerár vylepšovať.
+Tento modulárny prístup umožňuje aj postupné vylepšovanie. Môžete napríklad pridať špecializovaných agentov na odporúčania reštaurácií alebo návrhy miestnych aktivít a časom itinerár zdokonaľovať.
 
 ### Štruktúrovaný výstup
 
-Veľké jazykové modely (LLM) môžu generovať štruktúrovaný výstup (napr. JSON), ktorý je pre následných agentov alebo služby ľahšie spracovateľný. To je obzvlášť užitočné v kontexte viacerých agentov, kde môžeme vykonať tieto úlohy po prijatí plánovacieho výstupu.
+Veľké jazykové modely (LLM) dokážu generovať štruktúrovaný výstup (napr. JSON), ktorý sa jednoduchšie analyzuje a spracúva v nadväzujúcich agentoch alebo službách. Je to obzvlášť užitočné v kontexte viacerých agentov, kde môžeme na základe získaného výstupu plánovania vykonať tieto úlohy.
 
-Nasledujúci útržok kódu v Pythone demonštruje jednoduchého plánovacieho agenta, ktorý rozkladá cieľ na podúlohy a generuje štruktúrovaný plán:
+Nasledujúca ukážka kódu v jazyku Python predstavuje jednoduchého plánovacieho agenta, ktorý rozkladá cieľ na čiastkové úlohy a vytvára štruktúrovaný plán:
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model podúlohy cestovania
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # Chceme priradiť úlohu agentovi
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# Definujte správu používateľa
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Plánovací agent s multi-agentnou orchestráciou
+### Plánovací agent s orchestráciou viacerých agentov
 
-V tomto príklade agent Semantic Router prijíma požiadavku používateľa (napr. „Potrebujem plán hotela na svoju cestu.“).
+V tomto príklade agent sémantického smerovača prijme požiadavku používateľa (napr. „Potrebujem plán hotelového ubytovania na cestu.“).
 
 Plánovač potom:
 
-* Prijíma plán hotela: Plánovač berie správu používateľa a na základe systémového promptu (vrátane dostupných detailov agentov) generuje štruktúrovaný cestovný plán.
-* Zoznam agentov a ich nástrojov: Registr agentov obsahuje zoznam agentov (napr. pre lety, hotely, prenájom áut a aktivity) spolu s funkciami alebo nástrojmi, ktoré ponúkajú.
-* Posiela plán príslušným agentom: Podľa počtu podúloh plánovač buď odošle správu priamo vyhradenému agentovi (pri jednoulohovej situácii), alebo koordinuje cez manažéra skupinového chatu pre multi-agentnú spoluprácu.
-* Zhrnie výsledok: Nakoniec plánovač zhrnie vygenerovaný plán pre prehľadnosť.
-Nasledujúci ukážkový kód v Pythone ilustruje tieto kroky:
+* Prijme plán ubytovania: Plánovač spracuje správu používateľa a na základe systémovej výzvy (vrátane podrobností o dostupných agentoch) vygeneruje štruktúrovaný cestovný plán.
+* Zoznam agentov a ich nástrojov: Register agentov obsahuje zoznam agentov (napr. pre lety, hotely, prenájom áut a aktivity) spolu s funkciami alebo nástrojmi, ktoré ponúkajú.
+* Nasmeruje plán na príslušných agentov: V závislosti od počtu čiastkových úloh plánovač buď odošle správu priamo špecializovanému agentovi (v prípade jednej úlohy), alebo koordinuje spoluprácu viacerých agentov prostredníctvom správcu skupinového chatu.
+* Zhrnie výsledok: Plánovač nakoniec prehľadne zhrnie vytvorený plán.
+Nasledujúca ukážka kódu v jazyku Python znázorňuje tieto kroky:
 
 ```python
 
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model podúlohy cestovania
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # chceme priradiť úlohu agentovi
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Vytvorte klienta
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# Definujte správu používateľa
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Vytlačte obsah odpovede po načítaní ako JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Čo nasleduje, je výstup z predchádzajúceho kódu a potom môžete použiť tento štruktúrovaný výstup na smerovanie k `assigned_agent` a zhrnúť cestovný plán pre koncového používateľa.
+Nasleduje výstup predchádzajúceho kódu. Tento štruktúrovaný výstup potom môžete použiť na smerovanie do `assigned_agent` a zhrnutie cestovného plánu pre koncového používateľa.
 
 ```json
 {
@@ -220,13 +220,13 @@ pprint(json.loads(response_content))
 }
 ```
 
-Príklad notebooku s predchádzajúcim kódom je dostupný [tu](./code_samples/07-python-agent-framework.ipynb).
+Dokončite [nastavenie notebooku Foundry](../00-course-setup/README.md#verify-your-setup) a potom spustite [notebook na plánovanie](./code_samples/07-python-agent-framework.ipynb). Jeho nástroje na rezerváciu sú simulované; nevyžadujú sa žiadne prihlasovacie údaje cestovných služieb.
 
 ### Iteratívne plánovanie
 
-Niektoré úlohy vyžadujú spätnú väzbu alebo preplánovanie, kde výsledok jednej podúlohy ovplyvňuje ďalšiu. Napríklad, ak agent pri rezervácii letu zistí neočakávaný formát dát, môže byť potrebné upraviť stratégiu pred pokračovaním k rezerváciám hotelov.
+Niektoré úlohy si vyžadujú opakovanú komunikáciu alebo preplánovanie, pri ktorom výsledok jednej čiastkovej úlohy ovplyvňuje ďalšiu. Ak agent napríklad pri rezervácii letu narazí na neočakávaný formát údajov, možno bude musieť upraviť svoju stratégiu ešte predtým, než prejde k rezervácii hotela.
 
-Okrem toho spätná väzba používateľa (napr. človek rozhodne, že uprednostňuje skorší let) môže spustiť čiastočné preplánovanie. Tento dynamický, iteratívny prístup zabezpečuje, že konečné riešenie zodpovedá reálnym obmedzeniam a vyvíjajúcim sa preferenciám používateľa.
+Spätná väzba používateľa (napr. keď sa človek rozhodne, že uprednostňuje skorší let) môže tiež viesť k čiastočnému preplánovaniu. Tento dynamický, iteratívny prístup zaisťuje, že konečné riešenie zohľadňuje reálne obmedzenia a meniace sa preferencie používateľa.
 
 napr. ukážkový kód
 
@@ -234,7 +234,7 @@ napr. ukážkový kód
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. rovnaké ako predchádzajúci kód a preniesť históriu používateľa, aktuálny plán
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,30 +253,30 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. preplánovať a poslať úlohy príslušným agentom
+# .. re-plan and send the tasks to respective agents
 ```
 
-Pre komplexnejšie plánovanie si pozrite Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogpost</a> pre riešenie komplexných úloh.
+Ak sa chcete dozvedieť viac o plánovaní, pozrite si <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">príspevok na blogu</a> o riešení komplexných úloh pomocou nástroja Magnetic One.
 
 ## Zhrnutie
 
-V tomto článku sme si ukázali príklad, ako môžeme vytvoriť plánovač, ktorý dynamicky vyberá dostupných definovaných agentov. Výstup plánovača rozkladá úlohy a priraďuje agentov, aby mohli byť vykonané. Predpokladá sa, že agenti majú prístup k funkciám/nástrojom potrebným na vykonanie úlohy. Okrem agentov môžete zahrnúť aj ďalšie vzory ako reflexiu, sumarizátor a round robin chat pre ďalšie prispôsobenie.
+V tomto článku sme si ukázali príklad vytvorenia plánovača, ktorý dokáže dynamicky vyberať definovaných dostupných agentov. Výstup plánovača rozkladá úlohy a prideľuje ich agentom, ktorí ich môžu vykonať. Predpokladá sa, že agenti majú prístup k funkciám/nástrojom potrebným na splnenie úlohy. Okrem agentov môžete zahrnúť aj ďalšie vzory, ako sú reflexia, sumarizácia a chat typu round-robin, a ďalej si tak prispôsobiť riešenie.
 
-## Dodatočné zdroje
+## Ďalšie zdroje
 
-Magnetic One - Generálny multi-agentný systém na riešenie komplexných úloh, ktorý dosiahol pôsobivé výsledky na viacerých náročných agentových benchmarkoch. Referencia: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>. V tejto implementácii orchestrátor vytvára plány špecifické pre úlohy a deleguje tieto úlohy dostupným agentom. Okrem plánovania orchestrátor používa aj sledovací mechanizmus na monitorovanie priebehu úlohy a pre-plánuje podľa potreby.
+Magentic One – univerzálny systém viacerých agentov na riešenie komplexných úloh, ktorý dosiahol pôsobivé výsledky v niekoľkých náročných benchmarkoch pre agentov. Referencia: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. V tejto implementácii orchestrátor vytvára plány špecifické pre jednotlivé úlohy a deleguje ich dostupným agentom. Okrem plánovania orchestrátor používa aj mechanizmus sledovania, ktorý monitoruje priebeh úlohy a podľa potreby plány upravuje.
 
-### Máte ďalšie otázky o plánovacom vzore?
+### Máte ďalšie otázky o návrhovom vzore plánovania?
 
-Pridajte sa k [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), aby ste sa stretli s ďalšími študentmi, zúčastnili sa konzultačných hodín a dostali odpovede na otázky o AI agentoch.
+Pridajte sa na [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), kde sa môžete stretnúť s ďalšími študentmi, zúčastniť sa konzultačných hodín a získať odpovede na otázky o agentoch AI.
 
 ## Predchádzajúca lekcia
 
-[Budovanie dôveryhodných AI agentov](../06-building-trustworthy-agents/README.md)
+[Budovanie dôveryhodných agentov AI](../06-building-trustworthy-agents/README.md)
 
-## Ďalšia lekcia
+## Nasledujúca lekcia
 
-[Vzory multi-agentného plánovania](../08-multi-agent/README.md)
+[Návrhový vzor viacerých agentov](../08-multi-agent/README.md)
 
 ---
 

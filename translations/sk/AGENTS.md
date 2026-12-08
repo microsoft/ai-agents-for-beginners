@@ -2,30 +2,30 @@
 
 ## Prehľad projektu
 
-Tento repozitár obsahuje "AI Agentov pre Začiatočníkov" - komplexný vzdelávací kurz, ktorý učí všetko potrebné na vytvorenie AI Agentov. Kurz pozostáva z 18 lekcií (číslovaných 00-18), ktoré pokrývajú základy, návrhové vzory, frameworky, nasadenie do produkcie, lokálnych/na zariadení agentov a bezpečnosť AI agentov.
+Tento repozitár obsahuje „AI Agents for Beginners“ – komplexný vzdelávací kurz, ktorý učí všetko potrebné na tvorbu AI agentov. Kurz pozostáva z 18 lekcií (číslovaných 00–18) ktoré pokrývajú základy, návrhové vzory, frameworky, nasadenie do produkcie, lokálnych/agentov v zariadení a bezpečnosť AI agentov.
 
 **Kľúčové technológie:**
 - Python 3.12+
-- Jupyter Notebooky pre interaktívne učenie
-- AI Frameworky: Microsoft Agent Framework (MAF)
-- Azure AI služby: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Jupyter Notebooks na interaktívne vzdelávanie
+- AI frameworky: Microsoft Agent Framework (MAF)
+- Cloudová platforma: Microsoft Foundry a Microsoft Foundry Agent Service
 
 **Architektúra:**
-- Štruktúra založená na lekciách (adresáre 00-18)
-- Každá lekcia obsahuje: dokumentáciu README, ukážky kódu (Jupyter notebooky) a obrázky
-- Podpora viacerých jazykov pomocou automatizovaného prekladového systému
-- Jeden Python notebook na lekciu používajúci Microsoft Agent Framework
+- Štruktúra založená na lekciách (adresáre 00–18)
+- Každá lekcia obsahuje: dokumentáciu README, ukážky kódu (notebooky Jupyter)a obrázky
+- Podpora viacerých jazykov prostredníctvom automatizovaného prekladového systému
+- Python notebooky v jednotlivých lekciách používajú v cloudových príkladoch predovšetkým Microsoft Agent Framework, s výnimkami pre konkrétnych poskytovateľov a lokálne behové prostredia
 
 ## Príkazy na nastavenie
 
-### Požiadavky
-- Python 3.12 alebo vyšší
+### Predpoklady
+- Python 3.12 alebo novší
 - Predplatné Azure (pre Microsoft Foundry)
-- Nainštalovaný a autentifikovaný Azure CLI (`az login`)
+- Nainštalované Azure CLI s aktívnym prihlásením (`az login`)
 
 ### Počiatočné nastavenie
 
-1. **Klonujte alebo forknite repozitár:**
+1. **Naklonujte repozitár alebo vytvorte jeho fork:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
    # OR
@@ -33,7 +33,7 @@ Tento repozitár obsahuje "AI Agentov pre Začiatočníkov" - komplexný vzdelá
    cd ai-agents-for-beginners
    ```
 
-2. **Vytvorte a aktivujte Python virtuálne prostredie:**
+2. **Vytvorte a aktivujte virtuálne prostredie Pythonu:**
    ```bash
    python3 -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
@@ -47,26 +47,27 @@ Tento repozitár obsahuje "AI Agentov pre Začiatočníkov" - komplexný vzdelá
 4. **Nastavte premenné prostredia:**
    ```bash
    cp .env.example .env
-   # Edit .env with your API keys and endpoints
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Povinné premenné prostredia
+### Požadované premenné prostredia
 
-Pre **Microsoft Foundry** (povinné):
-- `AZURE_AI_PROJECT_ENDPOINT` - Endpoint projektu Microsoft Foundry
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Názov nasadenia modelu (napr. gpt-5-mini)
+Pre **Microsoft Foundry** (Povinné):
+- `AZURE_AI_PROJECT_ENDPOINT` – koncový bod projektu Microsoft Foundry
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` – názov nasadenia modelu (napr. gpt-5-mini)
 
-Pre **Azure AI Search** (Lekcia 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Endpoint Azure AI Search
-- `AZURE_SEARCH_API_KEY` - API kľúč Azure AI Search
+Pre **voliteľnú integráciu vyhľadávania v lekcii 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` – koncový bod služby Foundry IQ (Azure AI Search) určený na pripojenie
+- `AZURE_SEARCH_API_KEY` – dotazovací kľúč pre existujúci index. Python notebook v lekcii 05 používa údaje v pamäti.
 
-Autentifikácia: Spustite `az login` pred spustením notebookov (používa `AzureCliCredential`).
+Overenie: Spustite `az login` pred spustením notebookov (používa `AzureCliCredential`).
 
-## Vývojový pracovný tok
+## Pracovný postup vývoja
 
-### Spustenie Jupyter notebookov
+### Spúšťanie notebookov Jupyter
 
-Každá lekcia obsahuje viacero Jupyter notebookov pre rôzne frameworky:
+Každá lekcia obsahuje viacero notebookov Jupyter pre rôzne frameworky:
 
 1. **Spustite Jupyter:**
    ```bash
@@ -76,30 +77,30 @@ Každá lekcia obsahuje viacero Jupyter notebookov pre rôzne frameworky:
 2. **Prejdite do adresára lekcie** (napr. `01-intro-to-ai-agents/code_samples/`)
 
 3. **Otvorte a spustite notebooky:**
-   - `*-python-agent-framework.ipynb` - Pomocou Microsoft Agent Framework (Python)
-   - `*-dotnet-agent-framework.ipynb` - Pomocou Microsoft Agent Framework (.NET)
+   - `*-python-agent-framework.ipynb` – používa Microsoft Agent Framework (Python)
+   - `*-dotnet-agent-framework.ipynb` – používa Microsoft Agent Framework (.NET)
 
 ### Práca s Microsoft Agent Framework
 
 **Microsoft Agent Framework + Microsoft Foundry:**
 - Vyžaduje predplatné Azure
-- Používa `FoundryChatClient` pre Agent Service V2 (agenti viditeľní v portáli Foundry)
-- Produkčný pripravený so zabudovanou pozorovateľnosťou
-- Vzor súboru: `*-python-agent-framework.ipynb`
+- Používa `FoundryChatClient` pre projektové Responses API; `as_agent()` vytvára agenta v rámci procesu, nie prostriedok na portáli.
+- Pripravené na produkciu so vstavanou pozorovateľnosťou
+- Vzor názvu súboru: `*-python-agent-framework.ipynb`
 
-## Inštrukcie na testovanie
+## Pokyny na testovanie
 
-Toto je vzdelávací repozitár s ukážkovým kódom, nie produkčný kód s automatizovanými testami. Na overenie nastavenia a zmien:
+Ide o vzdelávací repozitár s ukážkovým kódom, nie o produkčný kód s automatizovanými testami. Na overenie nastavenia a zmien:
 
 ### Manuálne testovanie
 
-1. **Otestujte Python prostredie:**
+1. **Otestujte prostredie Pythonu:**
    ```bash
    python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Otestujte vykonávanie notebooku:**
+2. **Otestujte spustenie notebooku:**
    ```bash
    # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
@@ -110,33 +111,33 @@ Toto je vzdelávací repozitár s ukážkovým kódom, nie produkčný kód s au
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Spustenie jednotlivých notebookov
+### Spúšťanie jednotlivých notebookov
 
-Otvorte notebooky v Jupyter a vykonávajte bunky postupne. Každý notebook je samostatný a obsahuje:
-- Importy
+Otvorte notebooky v Jupyteri a postupne spúšťajte bunky. Každý notebook je samostatný a obsahuje:
+- Príkazy na import
 - Načítanie konfigurácie
-- Príklady implementácií agentov
-- Očakávané výstupy v markdown bunkách
+- Ukážkové implementácie agentov
+- Očakávané výstupy v bunkách Markdown
 
-### Smoke-testovanie nasadených agentov
+### Základné overovacie testy nasadených agentov
 
-Pre lekcie, kde je agent nasadený ako Microsoft Foundry hostovaný agent (01, 04, 05, 16), repozitár obsahuje smoke-test katalógy pod `tests/`, ktoré sú spúšťané workflow `.github/workflows/smoke-test.yml` cez akciu [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test). Sú to ľahké povinné testy po nasadení (je agent dosiahnuteľný a vyhovuje základným očakávaniam promptov?), dopĺňajúce evaluačný pipeline v lekciách 10 a 16. Pozrite [tests/README.md](./tests/README.md) pre mapovanie katalóg-lekcia-agent. Lekcia 17 beží lokálne s Foundry Local a nemá hostovaný endpoint, preto je overená priamym spustením svojho notebooku.
+Pre lekcie, v ktorých je agent nasadený ako hostovaný agent Microsoft Foundry (01, 04, 05, 16), repozitár obsahuje katalógy základných overovacích testov v `tests/` ktoré spúšťa pracovný postup `.github/workflows/smoke-test.yml` prostredníctvom akcie [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) . Predstavujú nenáročnú kontrolu po nasadení (je agent dostupný a spĺňa základné očakávania týkajúce sa promptov?)a dopĺňajú vyhodnocovací pipeline v lekciách 10 a 16. Mapovanie katalógov na lekcie a agentov nájdete v [tests/README.md](./tests/README.md) . Lekcia 17 sa spúšťa lokálne pomocou Foundry Local a nemá hostovaný koncový bod, preto sa overuje priamym spustením jej notebooku.
 
 ## Štýl kódu
 
-### Python konvencie
+### Konvencie Pythonu
 
 - **Verzia Pythonu**: 3.12+
-- **Štýl kódu**: Dodržiavajte štandardné Python PEP 8 konvencie
-- **Notebooky**: Používajte jasné markdown bunky na vysvetlenie konceptov
-- **Importy**: Zoskupujte podľa štandardnej knižnice, tretích strán, lokálnych importov
+- **Štýl kódu**: Dodržiavajte štandardné konvencie Python PEP 8
+- **Notebooky**: Na vysvetlenie konceptov používajte zrozumiteľné bunky Markdown
+- **Importy**: Zoskupujte importy podľa štandardnej knižnice, knižníc tretích strán a lokálnych importov
 
-### Konvencie Jupyter Notebookov
+### Konvencie notebookov Jupyter
 
-- Zahrňujte popisné markdown bunky pred kódom
-- Pridávajte príklady výstupov v notebookoch pre referenciu
-- Používajte jasné názvy premenných zodpovedajúce konceptom lekcií
-- Zachovajte lineárny poriadok spúšťania notebooku (bunka 1 → 2 → 3...)
+- Pred bunky s kódom vkladajte opisné bunky Markdown
+- Do notebookov pridávajte ukážky výstupov na referenciu
+- Používajte zrozumiteľné názvy premenných, ktoré zodpovedajú konceptom lekcie
+- Zachovajte lineárne poradie spúšťania buniek notebooku (bunka 1 → 2 → 3...)
 
 ### Organizácia súborov
 
@@ -150,165 +151,167 @@ Pre lekcie, kde je agent nasadený ako Microsoft Foundry hostovaný agent (01, 0
     └── *.png
 ```
 
-## Kompilácia a nasadenie
+## Zostavenie a nasadenie
 
-### Tvorba dokumentácie
+### Zostavenie dokumentácie
 
-Tento repozitár používa Markdown pre dokumentáciu:
-- Súbory README.md v každom adresári lekcie
+Tento repozitár používa na dokumentáciu Markdown:
+- Súbory README.md v priečinku každej lekcie
 - Hlavný README.md v koreňovom adresári repozitára
-- Automatizovaný prekladový systém cez GitHub Actions
+- Automatizovaný prekladový systém využívajúci GitHub Actions
 
 ### CI/CD pipeline
 
 Nachádza sa v `.github/workflows/`:
 
-1. **co-op-translator.yml** - Automatický preklad do 50+ jazykov
-2. **welcome-issue.yml** - Privítanie tvorcov nových issue
-3. **welcome-pr.yml** - Privítanie nových prispievateľov pull requestov
+1. **co-op-translator.yml** – automatický preklad do viac ako 50 jazykov
+2. **welcome-issue.yml** – víta autorov nových hlásení
+3. **welcome-pr.yml** – víta prispievateľov s novými pull requestmi
 
 ### Nasadenie
 
-Toto je vzdelávací repozitár - žiadny proces nasadenia. Používatelia:
-1. Forknú alebo sklonujú repozitár
+Ide o vzdelávací repozitár – nemá proces nasadenia. Používatelia:
+1. Vytvoria fork alebo naklonujú repozitár
 2. Spúšťajú notebooky lokálne alebo v GitHub Codespaces
-3. Učia sa úpravou a experimentovaním s ukážkami
+3. Učia sa úpravami príkladov a experimentovaním s nimi
 
-## Pokyny pre Pull Requesty
+## Pokyny pre pull requesty
 
 ### Pred odoslaním
 
 1. **Otestujte svoje zmeny:**
-   - Kompletné spustenie dotknutých notebookov
-   - Overenie, že všetky bunky vykonajú bez chýb
-   - Skontrolujte, či výstupy sú vhodné
+   - Úplne spustite dotknuté notebooky
+   - Overte, že sa všetky bunky vykonajú bez chýb
+   - Skontrolujte, či sú výstupy správne
 
 2. **Aktualizácie dokumentácie:**
-   - Aktualizujte README.md pri pridávaní nových konceptov
-   - Pridajte komentáre do notebookov pre komplikovaný kód
-   - Zabezpečte, aby markdown bunky vysvetľovali účel
+   - Pri pridávaní nových konceptov aktualizujte README.md
+   - Ku komplexnému kódu v notebookoch pridajte komentáre
+   - Zabezpečte, aby bunky Markdown vysvetľovali účel
 
 3. **Zmeny súborov:**
-   - Vyhnite sa commitovaniu `.env` súborov (používajte `.env.example`)
-   - Necommitujte adresáre `venv/` alebo `__pycache__/`
-   - Zachovajte výstupy v notebookoch pri demonštrácii konceptov
+   - Nevkladajte do commitov `.env` súbory (použite `.env.example`)
+   - Nevkladajte do commitov adresáre `venv/` ani `__pycache__/` a ich obsah
+   - Ponechajte výstupy notebookov, ak demonštrujú koncepty
    - Odstráňte dočasné súbory a záložné notebooky (`*-backup.ipynb`)
 
 ### Formát názvu PR
 
-Používajte popisné názvy:
+Používajte opisné názvy:
 - `[Lesson-XX] Add new example for <concept>`
 - `[Fix] Correct typo in lesson-XX README`
 - `[Update] Improve code sample in lesson-XX`
 - `[Docs] Update setup instructions`
 
-### Povinné kontroly
+### Požadované kontroly
 
-- Notebooky by mali bežať bez chýb
-- README súbory by mali byť jasné a presné
-- Dodržiavať existujúce vzory kódu v repozitári
-- Zachovať konzistentnosť s ostatnými lekciami
+- Notebooky by sa mali vykonať bez chýb
+- Súbory README by mali byť zrozumiteľné a presné
+- Dodržiavajte existujúce vzory kódu v repozitári
+- Zachovajte konzistentnosť s ostatnými lekciami
 
-## Dodatočné poznámky
+## Ďalšie poznámky
 
-### Bežné problémy
+### Časté úskalia
 
-1. **Nesúlad verzií Pythonu:**
-   - Používajte Python 3.12+
+1. **Nesprávna verzia Pythonu:**
+   - Používajte Python 3.12 alebo novší
    - Niektoré balíky nemusia fungovať so staršími verziami
    - Použite `python3 -m venv` na explicitné určenie verzie Pythonu
 
 2. **Premenné prostredia:**
-   - Vždy vytvárajte `.env` z `.env.example`
-   - Necommitujte súbor `.env` (je v `.gitignore`)
-   - Pri autentifikácii bez kľúča použite prihlásenie cez `az login` pre Entra ID
+   - Vždy vytvorte `.env` zo súboru `.env.example`
+   - Nevkladajte do commitov `.env` súbor (je uvedený v `.gitignore`)
+   - Prihláste sa pomocou `az login` na overenie cez Entra ID bez použitia kľúča
 
 3. **Konflikty balíkov:**
-   - Používajte čerstvé virtuálne prostredie
+   - Použite nové virtuálne prostredie
    - Inštalujte z `requirements.txt` namiesto jednotlivých balíkov
-   - Niektoré notebooky môžu vyžadovať ďalšie balíky uvedené v ich markdown bunkách
+   - Niektoré notebooky môžu vyžadovať ďalšie balíky uvedené v ich bunkách Markdown
 
-4. **Azure služby:**
-   - Azure AI služby vyžadujú aktívne predplatné
-   - Niektoré funkcie sú špecifické pre regióny
-   - Overte, či váš Azure OpenAI model nasadenia podporuje Responses API
+4. **Služby Azure:**
+   - Služby Azure AI vyžadujú aktívne predplatné
+   - Niektoré funkcie sú špecifické pre daný región
+   - Uistite sa, že vaše nasadenie modelu Azure OpenAI podporuje Responses API
 
-### Cesta učenia
+### Vzdelávacia cesta
 
-Odporúčaný postup lekcií:
-1. **00-course-setup** - Začnite tu, aby ste nastavili prostredie
-2. **01-intro-to-ai-agents** - Pochopte základy AI agentov
-3. **02-explore-agentic-frameworks** - Naučte sa o rôznych frameworkoch
-4. **03-agentic-design-patterns** - Základné návrhové vzory
-5. Pokračujte postupne cez číslované lekcie
+Odporúčaný postup lekciami:
+1. **00-course-setup** – začnite tu nastavením prostredia
+2. **01-intro-to-ai-agents** – pochopte základy AI agentov
+3. **02-explore-agentic-frameworks** – oboznámte sa s rôznymi frameworkmi
+4. **03-agentic-design-patterns** – základné návrhové vzory
+5. Pokračujte postupne očíslovanými lekciami
 
 ### Výber frameworku
 
-Vyberte framework podľa svojich cieľov:
-- **Všetky lekcie**: Microsoft Agent Framework (MAF) s `FoundryChatClient`
-- **Agenti registrovaní na serverovej strane** v Microsoft Foundry Agent Service V2 a viditeľní v portáli Foundry
+Vyberte framework a behové prostredie podľa svojich cieľov:
+- **Väčšina cloudových príkladov v Pythone**: Microsoft Agent Framework (MAF) s využitím `FoundryChatClient`; `as_agent()` vytvára agenta v rámci procesu.
+- **Výnimky**: Niektoré ukážky volajú Azure OpenAI priamo a lekcia 17 používa Foundry Local. Predpoklady nájdete v súbore README príslušnej lekcie.
+- **Promptoví agenti na strane servera** vyžadujú explicitné volanie na vytvorenie verzie agenta. Hostovanie kódu frameworku je samostatný krok nasadenia; pozrite si lekcie 02 a 16.
 
 ### Získanie pomoci
 
-- Pripojte sa k [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Preštudujte súbory README lekcií pre špecifické pokyny
-- Pozrite hlavný [README.md](./README.md) pre prehľad kurzu
-- Obráťte sa na [Course Setup](./00-course-setup/README.md) pre detailné inštrukcie nastavenia
+- Pripojte sa ku komunite [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
+- Konkrétne pokyny nájdete v súboroch README jednotlivých lekcií
+- Prehľad kurzu nájdete v hlavnom súbore [README.md](./README.md) v koreňovom adresári
+- Podrobné pokyny na nastavenie nájdete v časti [Nastavenie kurzu](./00-course-setup/README.md) určenej na úvodné nastavenie
 
 ### Prispievanie
 
-Toto je otvorený vzdelávací projekt. Vítané príspevky:
-- Vylepšiť príklady kódu
-- Opravovať preklepy alebo chyby
-- Pridávať objasňujúce komentáre
-- Navrhovať nové témy lekcií
-- Prekladať do ďalších jazykov
+Toto je otvorený vzdelávací projekt. Vítame príspevky, ktoré:
+- Zlepšujú príklady kódu
+- Opravujú preklepy alebo chyby
+- Pridávajú vysvetľujúce komentáre
+- Navrhujú nové témy lekcií
+- Prekladajú obsah do ďalších jazykov
 
-Pozrite [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) pre aktuálne potreby.
+Aktuálne potreby nájdete v [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) pre tento projekt.
 
 ## Kontext špecifický pre projekt
 
 ### Podpora viacerých jazykov
 
 Tento repozitár používa automatizovaný prekladový systém:
-- Podpora pre 50+ jazykov
-- Preklady v adresároch `/translations/<lang-code>/`
-- GitHub Actions workflow spravuje aktualizácie prekladov
+- Podporuje viac ako 50 jazykov
+- Preklady sa nachádzajú v adresároch `/translations/<lang-code>/` určených na preklady
+- Aktualizácie prekladov zabezpečuje pracovný postup GitHub Actions
 - Zdrojové súbory sú v angličtine v koreňovom adresári repozitára
 
 ### Štruktúra lekcie
 
-Každá lekcia má konzistentný vzor:
+Každá lekcia má jednotnú štruktúru:
 1. Náhľad videa s odkazom
-2. Písaný obsah lekcie (README.md)
-3. Ukážky kódu v rôznych frameworkoch
-4. Ciele učenia a požiadavky
-5. Pridané ďalšie vzdelávacie zdroje s odkazmi
+2. Písomný obsah lekcie (README.md)
+3. Ukážky kódu vo viacerých frameworkoch
+4. Vzdelávacie ciele a predpoklady
+5. Odkazy na ďalšie vzdelávacie zdroje
 
-### Názvoslovie ukážok kódu
+### Pomenovanie ukážok kódu
 
 Formát: `<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - Lekcia 1, MAF Python
-- `14-sequential.ipynb` - Lekcia 14, pokročilé vzory MAF
-- `16-python-agent-framework.ipynb` - Lekcia 16, produkčný agent zákazníckej podpory
-- `17-local-agent-foundry-local.ipynb` - Lekcia 17, lokálny agent s Foundry Local + Qwen
+- `01-python-agent-framework.ipynb` – lekcia 1, MAF Python
+- `14-sequential.ipynb` – lekcia 14, pokročilé vzory MAF
+- `16-python-agent-framework.ipynb` – lekcia 16, produkčný agent zákazníckej podpory
+- `17-local-agent-foundry-local.ipynb` – lekcia 17, lokálny agent s Foundry Local + Qwen
 
 ### Špeciálne adresáre
 
-- `translated_images/` - Lokalizované obrázky pre preklady
-- `images/` - Originálne obrázky pre anglický obsah
-- `.devcontainer/` - Konfigurácia vývojového kontajnera VS Code
-- `.github/` - GitHub Actions workflowy a šablóny
+- `translated_images/` – lokalizované obrázky pre preklady
+- `images/` – pôvodné obrázky pre obsah v angličtine
+- `.devcontainer/` – konfigurácia vývojového kontajnera VS Code
+- `.github/` – pracovné postupy a šablóny GitHub Actions
 
 ### Závislosti
 
 Kľúčové balíky z `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Podpora protokolu Agent-to-Agent
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI služby
-- `azure-identity` - Azure autentifikácia (AzureCliCredential)
-- `azure-search-documents` - Integrácia Azure AI Search
-- `mcp[cli]` - Podpora Model Context Protocol
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` – Microsoft Agent Framework a integrácie kurzu
+- `azure-ai-projects` – projekty Microsoft Foundry a verzie agentov
+- `azure-identity` – overenie v Azure (AzureCliCredential)
+- `azure-search-documents` – integrácia Azure AI Search
+- `mcp[cli]` – podpora Model Context Protocol
+
+Voliteľní vzdialení klienti A2A používajú `agent-framework-a2a` a `a2a-sdk`, ktorých verzie sú samostatne pevne určené v `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 

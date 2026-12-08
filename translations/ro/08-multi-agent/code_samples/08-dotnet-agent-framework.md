@@ -1,47 +1,51 @@
-# 🤝 Sisteme Enterprise de Workflow Multi-Agent (.NET)
+# 🤝 Sisteme enterprise de fluxuri de lucru cu mai mulți agenți (.NET)
 
 ## 📋 Obiective de învățare
 
-Acest caiet demonstrează cum să construiești sisteme sofisticate multi-agent de nivel enterprise folosind Microsoft Agent Framework în .NET cu Azure OpenAI (Responses API). Vei învăța să orchestrezi mai mulți agenți specializați care lucrează împreună prin fluxuri de lucru structurate, valorificând funcționalitățile Enterprise ale .NET pentru soluții pregătite pentru producție.
+Acest notebook demonstrează cum să construiești sisteme sofisticate cu mai mulți agenți, de nivel enterprise, folosind Microsoft Agent Framework în .NET cu Microsoft Foundry (Responses API). Vei învăța să orchestrezi mai mulți agenți specializați care lucrează împreună prin fluxuri de lucru structurate, folosind funcționalitățile enterprise ale .NET pentru soluții pregătite pentru producție.
 
-**Capabilități Enterprise Multi-Agent pe care le vei construi:**
-- 👥 **Colaborare între agenți**: Coordonare tip-safe a agenților cu validare la compilare
-- 🔄 **Orchestrarea fluxurilor de lucru**: Definirea declarativă a workflow-urilor cu pattern-uri async în .NET
-- 🎭 **Specializarea rolurilor**: Personalități de agenți puternic tipizate și domenii de expertiză
-- 🏢 **Integrare Enterprise**: Pattern-uri pregătite pentru producție cu monitorizare și gestionare a erorilor
+**Capacități enterprise pentru mai mulți agenți pe care le vei construi:**
+- 👥 **Colaborarea agenților**: Coordonarea agenților cu verificarea siguranței tipurilor la compilare
+- 🔄 **Orchestrarea fluxurilor de lucru**: Definirea declarativă a fluxurilor de lucru cu modele asincrone din .NET
+- 🎭 **Specializarea rolurilor**: Personalități și domenii de expertiză ale agenților definite cu tipuri stricte
+- 🏢 **Integrare enterprise**: Modele pregătite pentru producție, cu monitorizare și tratarea erorilor
 
-## ⚙️ Precondiții & Configurare
+## ⚙️ Cerințe preliminare și configurare
 
-**Mediu de Dezvoltare:**
-- .NET 9.0 SDK sau versiune superioară
-- Visual Studio 2022 sau VS Code cu extensia C#
-- Abonament Azure (pentru agenți persistenți)
+Agenții din acest exemplu rulează în proces. Ei apelează API-ul Responses al proiectului pentru inferența modelului; nu sunt versiuni de agenți înregistrate în Foundry. Pachetele SDK fixate marchează unele tipuri Responses și de instrumente ca fiind experimentale; exemplele activează explicit diagnosticele aferente.
+
+**Mediul de dezvoltare:**
+- .NET 10 SDK sau o versiune ulterioară
+- Visual Studio cu suport pentru .NET 10 sau VS Code cu extensia C#
+- Proiect Microsoft Foundry cu o implementare de model compatibilă cu Responses; conectează-te cu `az login`
 
 **Pachete NuGet necesare:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Configurarea mediului** (variabile shell sau un fișier `.env` care nu este urmărit de sistemul de control al versiunilor):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Exemplu de cod
 
-Codul complet funcțional pentru această lecție este disponibil în fișierul C#: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Codul complet funcțional pentru această lecție este disponibil în fișierul C# care o însoțește: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Pentru a rula exemplul:
 
 ```bash
-# Fă fișierul executabil (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Rulează exemplul
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
@@ -53,32 +57,32 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Ce demonstrează acest exemplu
 
-Acest sistem de workflow multi-agent creează un serviciu de recomandări turistice pentru hoteluri cu doi agenți specializați:
+Acest sistem de fluxuri de lucru cu mai mulți agenți creează un serviciu de recomandări de călătorie pentru un hotel, cu doi agenți specializați:
 
-1. **Agentul FrontDesk**: Un agent de călătorie care oferă recomandări de activități și locații
-2. **Agentul Concierge**: Revizuiește recomandările pentru a asigura experiențe autentice, non-turistice
+1. **Agentul FrontDesk**: Un agent de turism care oferă recomandări de activități și locuri
+2. **Agentul Concierge**: Analizează recomandările pentru a se asigura că oferă experiențe autentice, neturistice
 
-Agenții lucrează împreună într-un workflow unde:
-- Agentul FrontDesk primește cererea inițială de călătorie
-- Agentul Concierge revizuiește și rafinează recomandarea
-- Workflow-ul transmite răspunsuri în timp real
+Agenții lucrează împreună într-un flux de lucru în care:
+- Agentul FrontDesk primește solicitarea inițială de călătorie
+- Agentul Concierge analizează și rafinează recomandarea
+- Fluxul de lucru transmite răspunsurile în timp real
 
-## Concepe cheie
+## Concepte cheie
 
 ### Coordonarea agenților
-Exemplul demonstrează coordonarea tip-safe a agenților folosind Microsoft Agent Framework cu validare la compilare.
+Exemplul demonstrează coordonarea agenților cu verificarea siguranței tipurilor la compilare, folosind Microsoft Agent Framework.
 
-### Orchestrarea workflow-ului
-Utilizează definirea declarativă a workflow-urilor cu pattern-uri async în .NET pentru a conecta mai mulți agenți într-un pipeline.
+### Orchestrarea fluxurilor de lucru
+Folosește definirea declarativă a fluxurilor de lucru și modelele asincrone din .NET pentru a conecta mai mulți agenți într-un pipeline.
 
-### Transmiterea răspunsurilor în flux
-Implementează transmiterea în timp real a răspunsurilor agenților folosind enumerabile asincrone și arhitectură bazată pe evenimente.
+### Răspunsuri în flux continuu
+Implementează transmiterea în flux continuu, în timp real, a răspunsurilor agenților, folosind enumerabile asincrone și o arhitectură bazată pe evenimente.
 
-### Integrare Enterprise
-Arată pattern-uri pregătite pentru producție incluzând:
-- Configurarea prin variabile de mediu
-- Gestionare securizată a credentialelor
-- Gestionarea erorilor
+### Integrare enterprise
+Prezintă modele pregătite pentru producție, inclusiv:
+- Configurarea variabilelor de mediu
+- Gestionarea securizată a acreditărilor
+- Tratarea erorilor
 - Procesarea asincronă a evenimentelor
 
 ---

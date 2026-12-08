@@ -1,126 +1,151 @@
-# История на промените
+# Регистър на промените
 
-Всички забележителни промени в курса **AI Agents for Beginners** са документирани в този файл.
+Всички важни промени в курса **AI Agents for Beginners** са документирани в този файл.
+
+## [Издадено] — 2026-12-07
+
+### Добавено
+
+- **Указания за влизане с личен акаунт в Azure** в [Настройка на курса](./00-course-setup/README.md), включително избор на клиент, незадължително фиксиране на клиент, достъп до проект във Foundry, проверка на настройката и отстраняване на проблеми с удостоверяването.
+- **Изпълними примери за агент с подкана във Foundry и харнес на Copilot** в Урок 02, заедно с указания за сравнение на типове агенти с подкани, хоствани агенти и други типове агенти на Microsoft.
+- **Незадължителни отдалечени зависимости за A2A** в [Урок 11](./11-agentic-protocols/README.md), отделени от инсталацията по подразбиране на курса, тъй като бележникът с работния процес демонстрира сътрудничество в рамките на един процес.
+- **Коригиран е примерът за паралелно планиране на пътуване в Урок 08**, така че планировчикът да работи независимо, всеки предаван отговор да е означен с идентификатора на изпълнителя, а ръководството да съответства на графа с разклоняване на бележника и да обяснява кога да се използва последователна зависимост.
+
+### Променено
+
+- **Обновени са общият преглед на курса и указанията за обучение** в основния README и [Ръководството за учене](./STUDY_GUIDE.md), като са изяснени пътищата за Foundry, директен Azure OpenAI и локален доставчик и са добавени връзки към предварителните изисквания за уроците.
+- **Удостоверяването за бележниците на Python Agent Framework, базирани на Foundry, е стандартизирано** чрез идентификационни данни от Azure CLI, с незадължително задаване на клиент и практически проверки преди изпълнение. Не са включени настройки или идентификационни данни за работеща среда на Azure.
+- **Актуализирани са закрепените версии на зависимостите на SDK по подразбиране**, а незадължителният адаптер и SDK за A2A са документирани отделно в `11-agentic-protocols/code_samples/requirements-a2a.txt`.
+- **Сървърът MCP в Урок 11 е мигриран към API на MCP SDK 2.x `MCPServer`**, директният клиент за `streamable_http_client` е обновен, а наборът от зависимости за MCP 1.x в демонстрацията на Chainlit е изолиран. Примерът с протокола демонстрира напредък и събиране на информация от потребителя, без остарелите известия за семплиране или журнализиране, инициирани от сървъра.
+- **Коригирани са указанията за оторизация на теста за базова функционалност**, така че за идентичността на натоварването да се използва Foundry Agent Consumer, а не ролята Foundry User на разработчика.
+
+### Проверка и ограничения
+
+- Текущите набори от зависимости в главната директория и в изолираната среда на Chainlit се разрешиха успешно с `pip install --dry-run`; публикуваните индекси на пакети потвърдиха, че закрепените версии на Agent Framework, Azure и MCP са актуални.
+- Шест теста за хранилището на събития MCP преминаха успешно. Интеграционно изпълнение чрез loopback с MCP SDK 2.3.0 изведе списък с инструментите, прие събиране на информация от потребителя, изпълни и трите сървърни инструмента и получи обратни извиквания за напредък; графът за паралелно планиране на пътуване също премина успешно с Agent Framework Core 1.26.0 и локални тестови агенти.
+- По-ранна проверка в работеща среда обхвана десет основни бележника на Python Agent Framework, както и примери за агенти с подкани и харнес в Урок 02, като пет целенасочени теста за удостоверяване преминаха успешно. Тя е отпреди текущото обновяване на зависимостите и не доказва, че всички бележници работят с текущите закрепени версии.
+- Незадължителната двойка пакети за A2A премина проверките на зависимостите и локалното създаване на клиент. Взаимодействието с отдалечени системи за A2A не беше тествано.
+- Влизането с личен акаунт, изпълнението на хостван Foundry, изпълненията на бележници, поддържани от Azure, работният процес за връзка с Bing в Урок 08 и разполагането на хостван агент не бяха тествани в работеща среда; работният процес в Урок 08 беше изпитан с локални тестови агенти.
+- Не бяха добавени настройки или идентификационни данни за работещи проекти, а файловете за превод не бяха променяни.
 
 ## [Издадено] — 2026-12-02
 
 ### Добавено
 
-- **Преглед на типовете агенти на Microsoft** в [Урок 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): сравнителни таблици за Microsoft 365 Copilot декларативни/персонализирани двигателни агенти и Microsoft Foundry агенти с подканващ, гласов подканващ и хостван тип; Microsoft Copilot harness (преглед) насоки за изпълнение; ръководство за избор и три въпроса за проверка на знанията.
-- **Връзки между уроците** от [Урок 01](./01-intro-to-ai-agents/README.md), [Урок 14](./14-microsoft-agent-framework/README.md) и [Урок 16](./16-deploying-scalable-agents/README.md), както и връзки към контекстното инженерство и паметта в уроците 12 и 13.
+- **Преглед на типовете агенти на Microsoft** в [Урок 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): сравнителни таблици за декларативни агенти и агенти с персонализиран механизъм на Microsoft 365 Copilot, както и агенти с подкани, гласови подкани и хоствани агенти в Microsoft Foundry; указания за средата за изпълнение на харнеса на Microsoft Copilot (предварителна версия); ръководство за избор и три въпроса за проверка на знанията.
+- **Взаимни връзки** от [Урок 01](./01-intro-to-ai-agents/README.md), [Урок 14](./14-microsoft-agent-framework/README.md) и [Урок 16](./16-deploying-scalable-agents/README.md), плюс връзки към инженеринг на контекста и паметта в Уроци 12 и 13.
 
 ### Променено
 
-- **Насоки за услуга за Урок 02** вече използва Microsoft Foundry Agent Service (преди Azure AI Agent Service), премахва общото изявление за публичен преглед, отличава tech-стека V2 на курса от стари примери със SDK thread/run и свързва текущата документация.
-- **Насоки за хостване за Урок 16** вече разграничават собствената оркестрация в хостван агент от оркестрацията, управлявана от Foundry, при подканващ агент. Прегледът Microsoft Copilot harness не се препоръчва за производствени натоварвания.
-- **Поправки в текущия източник** включват Work IQ Dev Tools като препоръчителния професионален код път за поддържани Microsoft 365 декларативни агенти и опцията в Copilot Studio за създаване на агент, захранван от harness, от стандартен harness агент.
+- **Указанията за услугата в Урок 02** вече използват Microsoft Foundry Agent Service (преди Azure AI Agent Service), премахват общото твърдение за публична предварителна версия, разграничават стека V2 на курса от остарелите примери със SDK за нишки/изпълнения и съдържат връзки към актуалната документация.
+- **Указанията за хостване в Урок 16** вече разграничават управлението на оркестрацията от страна на потребителя при хостван агент и оркестрацията, управлявана от Foundry, при агент с подкани. Предварителната версия на харнеса на Microsoft Copilot не се препоръчва за натоварвания в работна среда.
+- **Корекциите спрямо актуалните източници** включват Work IQ Dev Tools като препоръчителния път с програмиране за поддържаните сценарии с декларативни агенти на Microsoft 365 и възможността в Copilot Studio да се създаде агент, поддържан от харнес, от агент със стандартен харнес.
 
 ### Бележки и известни ограничения
 
-- Foundry декларативните работни потоци (преглед) бяха оттеглени на **1 декември 2026**; прегледът насочва към кодова оркестрация с Microsoft Agent Framework и насоки за миграция.
-- Източниците са проверени на **2 декември 2026**. Примерите с код, тетрадките, зависимостите и CI не са променяни. Преводите и преведените изображения се оставят на Co-op Translator след сливане.
+- Декларативните работни процеси във Foundry (предварителна версия) бяха изведени от употреба на **1 декември 2026 г.**; общият преглед насочва към оркестрацията чрез код с Microsoft Agent Framework и указанията за миграция.
+- Източниците бяха проверени на **2 декември 2026 г.** Примерите с код, бележниците, зависимостите и CI не са променяни. Преводите и преведените изображения са оставени на Co-op Translator след сливането.
 
-## [Издаден] — 2026-07-14
+## [Издадено] — 2026-07-14
 
-Това издание премества курса от два вече остарели модела, мигрира останалите тетрадки с уроци към стабилния Microsoft Agent Framework API и валидира Python тетрадките спрямо работеща инсталация на Microsoft Foundry.
+Това издание премахва от курса два модела, които наскоро бяха обявени за остарели, мигрира останалите бележници с уроци към стабилния API на Microsoft Agent Framework и проверява бележниците на Python спрямо работещо разполагане на Microsoft Foundry.
 
 ### Променено
 
-- **Преминаване от остарели модели (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** И двата `gpt-4.1` и `gpt-4.1-mini` са вече остарели (официална дата на пенсиониране **14 октомври 2026**). Заменени са всички препратки в курса (документи, `.env.example`, Python/.NET тетрадки и примери) с неостарелия `gpt-5-mini`. В урок 16 примерът за разпределяне на модели запазва контраста малък/голям като използва `gpt-5-nano` (малък) и `gpt-5-mini` (голям). Инсталираните файлове на трети страни ([15-browser-use/llms.txt](../../15-browser-use/llms.txt)), историческият текст от GitHub Models и бележките за възможностите на умението `azure-openai-to-responses` съзнателно не са променяни.
-- **Тетрадката за предаване на управление в урок 14 е мигрирана към стабилния API.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) вече използва `agent_framework.orchestrations.HandoffBuilder` с `.with_start_agent(...)`, `HandoffAgentUserRequest.create_response(...)`, стрийминг базиран на `event.type` и `FoundryChatClient` (замествайки премахнатите символи преди версия 1.0 `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent`).
-- **Тетрадката за човешка намеса в урок 14 е мигрирана към стабилния API.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) сега спира чрез `ctx.request_info(...)` + `@response_handler` (замествайки премахнатите `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse`), изгражда се с `WorkflowBuilder(start_executor=..., output_executors=[...])`, управлява структурирания изход чрез `default_options={"response_format": ...}` и използва скриптиран отговор, така че тетрадката може да се изпълнява без намеса (без блокиращ `input()`).
-- **Конфигурация на средата** ([.env.example](../../.env.example)): сменени са имената на разгръщанията на моделите на `gpt-5-mini`; добавени са `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (маршрутизиране в урок 16) и липсващият до момента `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` (ползване на браузър в урок 15).
-- **Зависимости** ([requirements.txt](../../requirements.txt)): фиксирани са `agent-framework`, `agent-framework-foundry` и `agent-framework-openai` на версия `~=1.10.0` за самоконсистентен, валидиран набор (версия 1.11.0 въвежда експериментални променящи интерфейси промени, използвани в тези уроци).
+- **Преминаване от остарели модели (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** И `gpt-4.1`, и `gpt-4.1-mini` вече са обявени за остарели (публикувана дата на извеждане от употреба: **14 октомври 2026 г.**). Всички препратки към тях в курса (документация, `.env.example`, бележници и примери на Python/.NET) бяха заменени с модела `gpt-5-mini`, който не е обявен за остарял. Примерът за маршрутизиране на модели в Урок 16 запазва контраста между малък и голям модел чрез `gpt-5-nano` (малък) и `gpt-5-mini` (голям). Файловете на външни доставчици ([15-browser-use/llms.txt](../../15-browser-use/llms.txt)), историческия текст за GitHub Models и бележките за възможностите на умението `azure-openai-to-responses` умишлено не бяха променяни.
+- **Бележникът за предаване на управлението в Урок 14 е мигриран към стабилния API.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) вече използва `agent_framework.orchestrations.HandoffBuilder` с `.with_start_agent(...)`, поточно предаване, базирано на `HandoffAgentUserRequest.create_response(...)` и `event.type`, и `FoundryChatClient` (заменяйки премахнатите символи от версията преди 1.0: `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent`).
+- **Бележникът за взаимодействие с човек в цикъла в Урок 14 е мигриран към стабилния API.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) вече поставя изпълнението на пауза чрез `ctx.request_info(...)` + `@response_handler` (заменяйки премахнатите `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse`), изгражда с `WorkflowBuilder(start_executor=..., output_executors=[...])`, обработва структуриран изход чрез `default_options={"response_format": ...}` и използва програмиран отговор, така че бележникът да се изпълнява без надзор (без блокиращия `input()`).
+- **Конфигурация на средата** ([.env.example](../../.env.example)): имената на разполаганията на моделите бяха променени на `gpt-5-mini`; добавени бяха `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (маршрутизиране в Урок 16) и липсващият досега `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` (използване на браузър в Урок 15).
+- **Зависимости** ([requirements.txt](../../requirements.txt)): `agent-framework`, `agent-framework-foundry` и `agent-framework-openai` бяха закрепени към `~=1.10.0` за съгласуван и проверен набор от версии (версия 1.11.0 включва експериментални промени с несъвместимост, засягащи интерфейсите, използвани в тези уроци).
 
-### Забележки и известни ограничения
+### Бележки и известни ограничения
 
-- **Валидирани спрямо жив Microsoft Foundry.** Python тетрадките бяха изпълнени без графичен интерфейс с `nbconvert` спрямо проект на Microsoft Foundry, използващ `gpt-5-mini` (и `gpt-5-nano` за маршрутизиране в урок 16). Разгръщайте еквивалентни неостарели модели в собствения си проект; тетрадките четат името на разгръщането от `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
-- **Все още изисква допълнителни ресурси за някои уроци.** Урок 05 изисква Azure AI Search; работният поток с внедряване на Bing в урок 08 (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) изисква връзка с Bing и хоствани инструменти от Microsoft Foundry Agent Service; урок 13 (Cognee) и урок 17 (Foundry Local) изискват собствени среди за изпълнение.
+- **Проверено спрямо работещ Microsoft Foundry.** Бележниците на Python бяха изпълнени без графичен интерфейс с `nbconvert` спрямо проект в Microsoft Foundry, използващ `gpt-5-mini` (и `gpt-5-nano` за маршрутизиране в Урок 16). Разположете еквивалентни модели, които не са обявени за остарели, в собствения си проект; бележниците четат името на разполагането от `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
+- **Някои уроци все още изискват допълнителни ресурси.** За Урок 05 е необходим Azure AI Search; за работния процес със свързване към Bing в Урок 08 (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) са необходими връзка с Bing и хоствани инструменти на Microsoft Foundry Agent Service; за Урок 13 (Cognee) и Урок 17 (Foundry Local) са необходими собствени среди за изпълнение.
 
-## [Издаден] — 2026-07-13
+## [Издадено] — 2026-07-13
 
-Това издание добавя два нови урока, които завършват арката на разгъване — мащабиране на агентите до Microsoft Foundry и свиване до едно работно място — плюс димна пробна последователност, обновена навигация в курса, нови умения за учениците и обновено брандиране.
+Това издание добавя два нови урока, които завършват поредицата за разполагане — мащабиране на агентите до Microsoft Foundry и свеждането им до една работна станция — както и конвейер за тестове за базова функционалност, обновена навигация в курса, нови умения за обучаемите и актуализирана идентичност на бранда.
 
 ### Добавено
 
-- **Урок 16 — Разгръщане на мащабируеми агенти с Microsoft Foundry.** Нов урок [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) и изпълнима тетрадка [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb), изграждащи продукционен агент за поддръжка на клиенти (инструменти, RAG, памет, маршрутизиране на модел, кеширане на отговори, одобрение от човек, контролна точка за оценка и OpenTelemetry трасировка), с диаграми Mermaid за разработка/разгръщане/изпълнение, проверка на знания, задание и предизвикателство.
-- **Урок 17 — Създаване на локални AI агенти с Foundry Local и Qwen.** Нов урок [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) и тетрадка [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb), изграждащи напълно локален инженеринг асистент (викане на функции Qwen чрез Foundry Local, изолирани файлови инструменти, локален RAG с Chroma, опционален локален MCP), с диаграми за локални, локален-RAG и викане на инструменти, проверка на знания, задание и предизвикателство.
-- **Димна пробна последователност.** Нова работна последователност [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) плюс каталози за всеки урок в [tests/](./tests/README.md) за разгъваемите агенти в уроци 01, 04, 05 и 16, с индексен README, който свързва всеки каталог с урока и името на хостван агент. Урок 16 добавя раздел "Валидиране на разгънат агент с димни тестове"; уроци 01/04/05 добавят по избор указател към димни тестове.
-- **Умения за учениците.** Нови умения за агенти под `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (обобщаващи указанията от уроци 16 и 17) и [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (как да се валидират примерните тетрадки спрямо жив Microsoft Foundry / Azure OpenAI).
-- **Изпълнител за валидация на тетрадките.** Нов [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1), който изпълнява всяка Python тетрадка без графичен интерфейс с `nbconvert` и отпечатва матрица PASS/FAIL (плюс `results.json`). Автоматично открива корена на репото и Python, по подразбиране изключва некурсови тетрадки (`.venv`, `site-packages`, `translations`, активи на уменията) и `.NET` тетрадки, и поддържа `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet` и `-Python`.
-- **Навигация в курса.** Добавени бяха връзки за Предишен/Следващ урок към уроци 11–15 (които преди липсваха), така че целият курс е свързан по веригата 00 → 18 в двете посоки.
-- **Нови миниатюри.** Миниатюри за уроци 16 и 17, плюс обновена социална репо снимка [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (сега рекламира двата нови урока и URL `aka.ms/ai-agents-beginners`).
-- **Зависимости** ([requirements.txt](../../requirements.txt)): добавени `foundry-local-sdk` и `chromadb` за урок 17.
+- **Урок 16 — Разполагане на мащабируеми агенти с Microsoft Foundry.** Нов урок [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) и изпълним бележник [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) за изграждане на производствен агент за поддръжка на клиенти (инструменти, RAG, памет, маршрутизиране на модели, кеширане на отговори, одобрение от човек, праг за оценка и проследяване с OpenTelemetry), с диаграми на разработката/разполагането/средата за изпълнение в Mermaid, проверка на знанията, задание и предизвикателство.
+- **Урок 17 — Създаване на локални агенти с изкуствен интелект с Foundry Local и Qwen.** Нов урок [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) и бележник [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) за изграждане на инженерно помощно средство, което работи изцяло на устройството (извикване на функции на Qwen чрез Foundry Local, инструменти за файлове в пясъчник, локален RAG с Chroma, незадължителен локален MCP), с диаграми за работа само локално / локален RAG / извикване на инструменти, проверка на знанията, задание и предизвикателство.
+- **Конвейер за тестове за базова функционалност.** Нов работен процес [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) и каталози за всеки урок в [tests/](./tests/README.md) за агентите, които могат да бъдат разположени, в Уроци 01, 04, 05 и 16, с README индекс, който свързва всеки каталог с урока и името на хоствания агент. В Урок 16 е добавен раздел „Проверка на разположен агент с тестове за базова функционалност“; към Уроци 01/04/05 е добавена незадължителна препратка към тестовете за базова функционалност.
+- **Умения за обучаемите.** Нови умения за агенти в `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (пакетиране на указанията от Уроци 16 и 17) и [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (как да се проверят примерите в бележниците спрямо работеща настройка на Microsoft Foundry / Azure OpenAI).
+- **Програма за проверка на бележници.** Нов файл [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1), който изпълнява всеки бележник на Python без графичен интерфейс с `nbconvert` и отпечатва матрица PASS/FAIL (плюс `results.json`). Тя открива автоматично кореновата директория на хранилището и Python, изключва бележници, които не са от курса (`.venv`, `site-packages`, `translations`, шаблонни ресурси за умения) и бележници `.NET` по подразбиране, както и поддържа `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet` и `-Python`.
+- **Навигация в курса.** Добавени са връзки към предишния/следващия урок за Уроци 11–15 (досега липсваха), така че целият курс да е свързан от 00 до 18 и в двете посоки.
+- **Нови миниатюри.** Миниатюри за Уроци 16 и 17, както и обновено изображение за социалните мрежи на хранилището [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (вече популяризира двата нови урока и URL адреса `aka.ms/ai-agents-beginners`).
+- **Зависимости** ([requirements.txt](../../requirements.txt)): добавени са `foundry-local-sdk` и `chromadb` за Урок 17.
 
 ### Променено
 
-- **Главната таблица на уроците в [README.md](./README.md):** Уроци 16 и 17 вече са с препратки към съдържанието си (преди "Скоро предстои"); изображението на репото е обновено на `repo-thumbnailv3.png`.
-- **[STUDY_GUIDE.md](./STUDY_GUIDE.md):** Добавени уроци 16 и 17 в ръководството по уроци и учебните пътеки, както и раздел "Валидиране на разгърнати агенти с димни тестове".
-- **[AGENTS.md](./AGENTS.md):** Обновен брой и описание на уроците (00–18), добавен раздел за валидиране чрез димни тестове и примери за именуване на проби от уроци 16/17.
-- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md):** "Предишен урок" вече сочи към урок 17 (беше урок 15), затваряйки веригата.
-- **Стандартизирани препратки към модели на неостарели модели.** Заменени са всички препратки `gpt-4o` / `gpt-4o-mini` в курса (документи, `.env.example`, Python/.NET тетрадки и проби) с `gpt-4.1-mini` — `gpt-4o` (всички версии) ще се пенсионира през 2026 г. Примерът за маршрутизиране на моделите в урок 16 запазва контраст малък/голям с `gpt-4.1-mini` (малък) и `gpt-4.1` (голям). Python тетрадките вече избират модел от променливи на средата (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`) вместо да имат твърдо зададен модел.
+- **Таблицата с уроците в основния [README.md](./README.md)**: Уроци 16 и 17 вече водят към съответното си съдържание (преди беше „Очаквайте скоро“); изображението на хранилището е обновено до `repo-thumbnailv3.png`.
+- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**: Уроци 16 и 17 са добавени към ръководството по уроци и пътищата за обучение, както и раздел „Проверка на разположени агенти с тестове за базова функционалност“.
+- **[AGENTS.md](./AGENTS.md)**: актуализирани са броят на уроците и описанието (00–18), добавен е раздел за проверка с тестове за базова функционалност, както и примери за именуване на примерите от Уроци 16 и 17.
+- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**: „Предишен урок“ вече води към Урок 17 (преди водеше към Урок 15), с което веригата е затворена.
+- **Стандартизирани препратки към модели, които не са обявени за остарели.** Всички препратки към `gpt-4o` / `gpt-4o-mini` в курса (документация, `.env.example`, тетрадки и примери на Python/.NET) бяха заменени с `gpt-4.1-mini` — `gpt-4o` (всички версии) ще бъде изведен от употреба през 2026 г. Примерът за маршрутизиране на модели в урок 16 запазва контраста между малък и голям модел чрез `gpt-4.1-mini` (малък) и `gpt-4.1` (голям). В тетрадките на Python моделът вече се избира от променливи на средата (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`), вместо името на модела да е зададено директно в кода.
 
-### Забележки и известни ограничения
+### Бележки и известни ограничения
 
-- **Не е изпълнявано срещу жив Azure.** Новите тетрадки са учебни проби; изпълнявайте и валидирайте ги спрямо собствената си инсталация на Microsoft Foundry / Foundry Local. Работният поток за димни тестове изисква да разположите агента на урока и да конфигурирате Azure OIDC тайни (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) с роля **Azure AI User** в рамките на проекта Foundry.
-- **Урок 17 е само локален.** Няма крайна точка Foundry Responses, затова действието за димни тестове не важи; валидирайте го като стартирате тетрадката на вашата работна станция.
+- **Упълномощаване за тестовете за проверка.** Конфигурирайте тайните на Azure OIDC (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) и задайте идентичността на работното натоварване като **Foundry Agent Consumer** за всеки целеви агент или на ниво проект при тестване на множество агенти. Идентичността на работния процес не се нуждае от ролята **Foundry User** на разработчика. Вижте [tests/README.md](./tests/README.md).
+- **Урок 17 е само за локално изпълнение.** Той няма крайна точка Foundry Responses, затова действието за тест за проверка не се прилага; проверете го, като изпълните тетрадката на работната си станция.
 
-## [Издаден] — 2026-07-06
+## [Пуснато] — 2026-07-06
 
-Това издание мигрира курса към **Azure OpenAI Responses API**, стандартизира наименованията на продуктите Microsoft Foundry и Microsoft Agent Framework (MAF), пенсионира GitHub Models, обновява версии на SDK и добавя ново съдържание за локални модели и хостване на други рамки в Foundry.
+В тази версия курсът се мигрира към **Azure OpenAI Responses API**, имената на продуктите се стандартизират като **Microsoft Foundry** и **Microsoft Agent Framework (MAF)**, GitHub Models се извежда от употреба, версиите на SDK се актуализират и се добавя ново съдържание за локални модели и хостване на други рамки във Foundry.
 
 ### Добавено
 
-- **Умение за миграция** — Инсталирано е умението за агент [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) (от [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) под `.agents/skills/`, включително неговите препратки и скрипт за сканиране.
-- **Foundry Local (изпълнение на модели на устройството)** — Нов раздел "Алтернативен доставчик: Foundry Local" в [00-course-setup/README.md](./00-course-setup/README.md), описващ инсталиране (`winget` / `brew`), `foundry model run`, `foundry-local-sdk` и свързване на `FoundryLocalManager` с Microsoft Agent Framework чрез `OpenAIChatClient`.
-- **Хостване на LangChain / LangGraph агенти в Microsoft Foundry** — Нов раздел в [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) плюс изпълним пример [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py), използващ `langchain-azure-ai[hosting]` и `ResponsesHostServer` (протоколът `/responses`), базиран на [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
-- **Microsoft Project Opal** — Нов раздел "Пример от реалния свят: Microsoft Project Opal" в [15-browser-use/README.md](./15-browser-use/README.md), представящ Opal като агент за използване на компютър в предприятие и обвързващ го с концепциите в курса (човек в цикъла, доверие/сигурност, планиране, умения).
-- **Втория Python пример в урок 02** — Добавен [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (виж в раздел "Променено" — мигриран от предишната тетрадка Semantic Kernel) и добавен в README на урока.
-- Добавен раздел "Модели и доставчици" към [STUDY_GUIDE.md](./STUDY_GUIDE.md).
+- **Умение за миграция** — Инсталирано е умението Agent Skill [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) (от [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) в `.agents/skills/`, включително справочните материали и скрипта за сканиране.
+- **Foundry Local (изпълнение на модели на устройството)** — Добавен е нов раздел „Алтернативен доставчик: Foundry Local“ в [00-course-setup/README.md](./00-course-setup/README.md), който обхваща инсталирането (`winget` / `brew`), `foundry model run`, `foundry-local-sdk` и свързването на `FoundryLocalManager` с Microsoft Agent Framework чрез `OpenAIChatClient`.
+- **Хостване на агенти LangChain / LangGraph в Microsoft Foundry** — Добавен е нов раздел в [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md), както и изпълним пример [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py), който използва `langchain-azure-ai[hosting]` и `ResponsesHostServer` (протокола `/responses`) и е базиран на [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+- **Microsoft Project Opal** — Добавен е нов раздел „Пример от реалния свят: Microsoft Project Opal“ в [15-browser-use/README.md](./15-browser-use/README.md), който представя Opal като корпоративен агент за работа с компютър и го свързва с понятия от курса (човек в цикъла, доверие/сигурност, планиране, умения).
+- **Втори пример на Python за урок 02** — Добавен е [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (вижте „Променено“ — мигриран от предишната тетрадка Semantic Kernel) и е добавена връзка към него в README на урока.
+- Добавен е разделът **Модели и доставчици** в [STUDY_GUIDE.md](./STUDY_GUIDE.md).
 
 ### Променено
 
-- **Chat Completions → Responses API (Python).** Примерите, които извикваха модела директно, бяха мигрирани от Chat Completions към Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`), използвайки клиента `OpenAI` към стабилната Azure OpenAI крайна точка `/openai/v1/` (без `api_version`). Засегнатите примери включват:
+- **Chat Completions → Responses API (Python).** Примерите, които извикваха модела директно, бяха мигрирани от Chat Completions към Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`), като използват клиента `OpenAI` към стабилната крайна точка Azure OpenAI `/openai/v1/` (без `api_version`). Засегнатите примери включват:
   - [06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb](./06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb)
   - [06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb](./06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb)
-  - [04-tool-use/README.md](./04-tool-use/README.md) — пълното презентиране на извикване на функции (инструментната схема преустроена в Responses формат, резултатите от инструмента върнати като `function_call_output`, `max_output_tokens` и др.).
-
-- **GitHub Models → Azure OpenAI.** GitHub Models е остарял (ще бъде прекратен **юли 2026**) и не поддържа Responses API. Всички кодови пътеки на GitHub Models бяха конвертирани към Azure OpenAI / Microsoft Foundry в примерите за Python и .NET:
-  - Python: Работни бележници от урок 08 (`01`–`03`), урок 14 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
-  - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` + спътникови `.md` документи, както и работните бележници/`.md` от урок 08 dotNET (`01`–`03`) вече използват `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` с `AzureCliCredential`.
-- **Semantic Kernel → Microsoft Agent Framework.** Старият `02-semantic-kernel.ipynb` беше пренаписан за използване на Microsoft Agent Framework с Azure OpenAI (Responses API) и преименуван на `02-python-agent-framework-azure-openai.ipynb`.
-- **Стандартизирано използване на `FoundryChatClient` + `as_agent`.** README и кодът в бележниците, които препращаха към `AzureAIProjectAgentProvider`, бяха стандартизирани по каноничния модел, използван от урок 01 и собствените примери на рамката: `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` с `provider.as_agent(...)`. Обновено във всички README и бележници от урок 02 до 14 (например памет на урок 13, всички бележници на урок 14, `11-agentic-protocols/code_samples/github-mcp/app.py`).
-- **Именуване на продукти.** Преименувано във всички английски материали:
-  - "Azure AI Foundry" / "Azure AI Studio" → **Microsoft Foundry**
-  - "Azure AI Agent Service" → **Microsoft Foundry Agent Service**
-  - (Без промяна: "Azure OpenAI", "Azure AI Search", "Azure AI Inference" и имената на променливите на околната среда.)
+  - [04-tool-use/README.md](./04-tool-use/README.md) — пълното ръководство за извикване на функции (схемата на инструмента е преобразувана в плосък формат Responses, резултатите от инструментите се връщат като `function_call_output`, `max_output_tokens` и др.).
+- **GitHub Models → Azure OpenAI.** GitHub Models е обявен за остарял (извежда се от употреба през **юли 2026 г.**) и не поддържа Responses API. Всички кодови пътища на GitHub Models бяха преобразувани към Azure OpenAI / Microsoft Foundry в примерите на Python и .NET:
+  - Python: тетрадките за работни процеси от урок 08 (`01`–`03`), урок 14 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
+  - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` + придружаващата документация `.md`, както и тетрадките/`.md` за работни процеси на dotNET от урок 08 (`01`–`03`) вече използват `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` с `AzureCliCredential`.
+- **Semantic Kernel → Microsoft Agent Framework.** Предишният `02-semantic-kernel.ipynb` беше пренаписан така, че да използва Microsoft Agent Framework с Azure OpenAI (Responses API), и преименуван на `02-python-agent-framework-azure-openai.ipynb`.
+- **Стандартизирано използване на `FoundryChatClient` + `as_agent`.** README и кодът в тетрадките, в които се използваше `AzureAIProjectAgentProvider`, бяха стандартизирани спрямо каноничния шаблон от урок 01 и собствените примери на рамката: `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` с `provider.as_agent(...)`. Актуализирано е в README файловете и тетрадките от уроци 02–14 (например паметта в урок 13, всички тетрадки от урок 14, `11-agentic-protocols/code_samples/github-mcp/app.py`).
+- **Имена на продукти.** Преименувани в цялото съдържание на английски език:
+  - „Azure AI Foundry“ / „Azure AI Studio“ → **Microsoft Foundry**
+  - „Azure AI Agent Service“ → **Microsoft Foundry Agent Service**
+  - (Без промяна: „Azure OpenAI“, „Azure AI Search“, „Azure AI Inference“ и имената на променливите на средата.)
 - **Зависимости** ([requirements.txt](../../requirements.txt)):
-  - Зададени версии за `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0`.
-  - Зададена версия `openai>=1.108.1` (минимална за Responses API).
-  - Премахнат `azure-ai-inference` (използваше се само в мигрираните примери за GitHub Models).
-- **Конфигурация на средата** ([.env.example](../../.env.example)): премахнати променливите за GitHub Models (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`); добавени `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT` и опционално `AZURE_OPENAI_API_KEY`; обновени имена към Microsoft Foundry.
-- **Документация** — Обновени [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md) и [STUDY_GUIDE.md](./STUDY_GUIDE.md) за гореописаното (настройка на променливи на средата, проверочен фрагмент, насоки за доставчик, именуване).
+  - Зададени са фиксирани версии на `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0`.
+  - Зададена е фиксирана версия на `openai>=1.108.1` (минималната за Responses API).
+  - Премахнат е `azure-ai-inference` (използваше се само от мигрираните примери на GitHub Models).
+- **Конфигурация на средата** ([.env.example](../../.env.example)): премахнати са променливите на GitHub Models (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`); добавени са `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT` и незадължителната `AZURE_OPENAI_API_KEY`; имената са актуализирани за съответствие с Microsoft Foundry.
+- **Документация** — Актуализирани са [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md) и [STUDY_GUIDE.md](./STUDY_GUIDE.md) за горепосочените промени (променливи на средата за настройка, фрагмент за проверка, указания за доставчиците, именуване).
 
-### Премахнати
+### Премахнато
 
-- Стъпките за включване на GitHub Models и променливите на средата от документацията за настройка (заменени от Azure OpenAI / Microsoft Foundry).
+- Стъпките за въвеждане в GitHub Models и променливите на средата са премахнати от документацията за настройка (заменени от Azure OpenAI / Microsoft Foundry).
 
-### Сигурност / Поверителност (прочистване за публично споделяне)
+### Сигурност / поверителност (почистване за публично споделяне)
 
-- Почистени изходите на изпълнение на Jupyter бележници, които разкриваха реален **Azure subscription ID**, имена на resource-group / ресурси и Bing connection ID, както и **локални пътища и потребителски имена на разработчици**, в:
+- Изчистени са резултатите от изпълнението на тетрадките Jupyter, в които се разкриваха истински **идентификатор на абонамент в Azure**, имена на групи ресурси/ресурси и идентификатор на връзка с Bing, както и **локални файлови пътища и потребителски имена** на разработчиците, в:
   - `08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb`
   - `08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb`
   - `15-browser-use/15-browser-user.ipynb`
-- Проверено, че няма останали API ключове, токени, subscription ID или лични пътища в проследяваното английско съдържание (присъстващи референции към `GITHUB_TOKEN` са токена на GitHub Actions в workflows и PAT на GitHub MCP сървъра в настройката от урок 11 — и двете легитимни и несвързани с GitHub Models).
+- Потвърдено е, че в проследяваното съдържание на английски език вече няма API ключове, токени, идентификатори на абонаменти или лични пътища (останалите препратки към `GITHUB_TOKEN` са токенът на GitHub Actions в работните процеси и PAT на сървъра GitHub MCP в настройката на урок 11 — и двете са легитимни и не са свързани с GitHub Models).
 
 ### Бележки и известни ограничения
 
-- **Не са изпълнявани/компилирани.** Това са образователни примери, обновени за коректност на API/именуване; не са изпълнявани срещу живи Azure ресурси, а .NET примерите не бяха компилирани в тази среда. Вярвайте на собственото си разгръщане с Microsoft Foundry / Azure OpenAI.
-- **Разгръщането на модела трябва да поддържа Responses API.** Използвайте разгръщение като `gpt-4.1-mini`, `gpt-4.1` или модел `gpt-5.x`. По-старите модели поддържат основна функционалност на Responses, но не всички функции.
-- **Версия на agent-framework.** Примерите са за най-новия MAF (`>=1.10.0`). Каноничният подход за създаване на агент е `client.as_agent(...)`; API бяха валидирани според публикуваната документация на рамката и инсталирана версия. Ако ползвате друга версия, уверете се за наличността на методите (`as_agent` срещу `create_agent`).
-- **Работен бележник от урок 08, номер 04** умишлено запазва `AzureAIAgentClient` (от `agent-framework-azure-ai`), защото използва инструменти на Microsoft Foundry Agent Service, хоствани (Bing grounding, code interpreter); вече е базиран на Responses.
-- **.NET стандартно разгръщане.** Два примера за работни бележници от урок 08 dotNET преди това имаха хардкоднат специфичен модел; сега по подразбиране използват `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`). Ако примерът разчита на мултимодален/визуален вход, задайте `AZURE_OPENAI_DEPLOYMENT` на подходящ модел.
-- **Foundry Local** предлага OpenAI-съвместима точка за край **Chat Completions** и е предназначен за локална разработка; за пълния набор от функции на Responses API използвайте Azure OpenAI / Microsoft Foundry.
+- **Не са изпълнени/компилирани.** Това са учебни примери, актуализирани за коректност на API/имената; те не са изпълнявани спрямо активни ресурси на Azure, а примерите на .NET не са компилирани в тази среда. Проверете ги спрямо собственото си внедряване на Microsoft Foundry / Azure OpenAI.
+- **Внедряването на модела трябва да поддържа Responses API.** Използвайте внедряване като `gpt-4.1-mini`, `gpt-4.1` или модел `gpt-5.x`. По-старите модели поддържат основните възможности на Responses, но не всички функции.
+- **Версия на agent-framework.** Примерите са предназначени за най-новата версия на MAF (`>=1.10.0`). Каноничното извикване за създаване на агент е `client.as_agent(...)`; API-тата бяха проверени спрямо публикуваната документация на рамката и инсталирана версия. Ако фиксирате друга версия, потвърдете наличността на методите (`as_agent` срещу `create_agent`).
+- **Тетрадка 04 за работни процеси от урок 08** умишлено запазва `AzureAIAgentClient` (от `agent-framework-azure-ai`), защото използва хоствани инструменти на Microsoft Foundry Agent Service (заземяване в Bing, интерпретатор на код); тя вече е базирана на Responses.
+- **Разполагане по подразбиране в .NET.** В два примера за работни процеси dotNET от урок 08 преди това беше твърдо зададен конкретен модел; сега по подразбиране се използва `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`). Ако даден пример разчита на мултимодален/визуален вход, задайте `AZURE_OPENAI_DEPLOYMENT` на подходящ модел.
+- **Foundry Local** предоставя крайна точка **Chat Completions**, съвместима с OpenAI, и е предназначен за локална разработка; за пълния набор от функции на Responses API използвайте Azure OpenAI / Microsoft Foundry.
 
 ---
 
