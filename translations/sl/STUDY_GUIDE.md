@@ -1,134 +1,164 @@
-# AI agenti za začetnike - študijski vodič
+# Agenti umetne inteligence za začetnike – študijski vodnik
 
-Ta vodič uporabite kot praktičnega spremljevalca med tečajem. Ni
-namen nadomestiti lekcij. Pomaga vam odločiti, kje začeti, kaj
-iskati v posamezni lekciji in kako ideje povezati v majhen delujoč agent
-demonstracijo.
+Ta vodnik uporabljajte kot praktični pripomoček pri napredovanju skozi tečaj. Ni
+namenjen nadomestitvi lekcij. Pomaga vam odločiti, kje začeti, na kaj
+biti pozorni v posamezni lekciji in kako zamisli povezati v majhen delujoč
+primer agenta.
 
 Če ste tukaj prvič, začnite preprosto:
 
-1. Preberite [nastavitev tečaja](./00-course-setup/README.md).
-2. Dokončajte lekcije 01-06 po vrsti.
-3. Med učenjem imejte v mislih eno majhno idejo za demo.
-4. Po vsaki lekciji vprašajte: "Kaj lahko moj agent zdaj naredi, česar prej ni
-   zmogel?"
+1. Preberite [Nastavitev tečaja](./00-course-setup/README.md).
+2. Po vrsti opravite lekcije 01–06.
+3. Med učenjem imejte v mislih eno preprosto zamisel za predstavitveni primer.
+4. Po vsaki lekciji se vprašajte: »Kaj lahko moj agent zdaj naredi, česar
+   prej ni mogel?«
 
-## Preprosta demo ideja za spominjanje
+## Preprost predstavitveni primer
 
-Dober način za učenje agentov je, da sledite eni demo ideji skozi tečaj.
+Dober način za učenje o agentih je, da skozi celoten tečaj sledite eni zamisli za predstavitveni primer.
 
-Primer demoja: **agent pomočnik za tečaj**.
+Primer: **agent za pomoč pri tečaju**.
 
 Uporabnik vpraša:
 
-> "Želim se naučiti, kako agenti uporabljajo orodja. Najdi prave lekcije, povzem
-> kaj naj najprej preberem in mi daj kratek praktični izziv."
+> »Želim se naučiti, kako agenti uporabljajo orodja. Poišči ustrezne lekcije, povzemi,
+> kaj naj najprej preberem, in mi daj kratko vajo.«
 
-Navaden klepetalni robot lahko odgovori iz tega, kar že ve. Agent lahko naredi več:
+Običajen pogovorni robot lahko odgovarja na podlagi tega, kar že ve. Agent lahko naredi več:
 
-1. **Prebere ali poišče datoteke tečaja** za iskanje pravih lekcij.
-2. **Uporabi orodja** za pridobitev povezav do lekcij, primerov ali gradiva.
-3. **Načrtuje** kratek učni načrt namesto enega dolgega odgovora.
-4. **Uporabi kontekst** trenutnega pogovora, da ostane osredotočen na cilj učenca.
-5. **Se spomni uporabnih nastavitev**, če aplikacija podpira shranjevanje.
-6. **Prikaže sledi, navedbe ali dnevnike**, da uporabnik razume, kaj se je zgodilo.
-7. **Uporabi zaščitne ukrepe** pred tveganimi dejanji ali uporabo občutljivih podatkov.
+1. **Prebere ali preišče datoteke tečaja** in poišče ustrezne lekcije.
+2. **Uporabi orodja** za pridobivanje povezav do lekcij, primerov ali podpornega gradiva.
+3. **Načrtuje** kratko učno pot, namesto da poda en sam dolg odgovor.
+4. **Uporabi kontekst** trenutnega pogovora, da ostane osredotočen na učenčev
+   cilj.
+5. **Si zapomni koristne nastavitve** če aplikacija podpira pomnilnik.
+6. **Prikaže sledi, navedbe virov ali dnevnike** da lahko uporabnik razume, kaj se je zgodilo.
+7. **Uporabi varovalke** pred tveganimi dejanji ali uporabo občutljivih podatkov.
 
+Pri študiju vsake lekcije se vrnite k temu primeru in se vprašajte: katero novo zmožnost
+bi ta lekcija dodala?
 
-zmožnost bi ta lekcija dodala?
-
-
-## K čemu stremite
+## Kaj boste znali zgraditi
 
 Do konca tečaja bi morali znati razložiti in zgraditi agentske sisteme,
 ki združujejo te dele:
 
-| Del | Pomen v običajnem jeziku | V demoju |
+| Del | Pomen v preprostem jeziku | V primeru |
 |------|------------------------|-------------|
-| Model | Razumski motor, ki interpretira zahtevo uporabnika | Razume, da učenec želi lekcije o uporabi orodij |
-| Orodja | Funkcije, API-ji, datoteke, brskalniki ali storitve, ki jih agent lahko uporablja | Iskanje po repozitoriju ali pridobivanje vsebin lekcij |
-| Znanje | Dokumenti ali podatki uporabljeni za utemeljitev odgovora | README datoteke in gradivo tečaja |
-| Kontekst | Informacije vključene v naslednji klic modela | Cilj uporabnika in rezultati orodij |
-| Spomin | Informacije shranjene za kasnejšo uporabo | Učenčeve preference glede praktičnih primerov v Pythonu |
-| Načrtovanje | Razbijanje večjega cilja na manjše korake | Iskanje lekcij, povzemanje, predlaganje vaje |
-| Orkestracija | Usmerjanje dela med orodja, korake ali agente | Načrtovalec pokliče iskalno orodje, nato povzemalnik |
-| Zaupanje | Varnost, zaščita, ocenjevanje in opazovanje | Beleženje klicev orodij in vprašanje pred tveganimi dejanji |
+| Model | Mehanizem za sklepanje, ki razlaga uporabnikovo zahtevo | Razume, da učenec želi lekcije o uporabi orodij |
+| Orodja | Funkcije, API-ji, datoteke, brskalniki ali storitve, ki jih agent lahko uporablja | Preišče repozitorij ali pridobi vsebino lekcij |
+| Znanje | Dokumenti ali podatki, na katerih temelji odgovor | Datoteke README in gradivo lekcij v tečaju |
+| Kontekst | Informacije, vključene v naslednji klic modela | Uporabnikov cilj in rezultati orodij |
+| Pomnilnik | Informacije, shranjene za poznejšo uporabo | Učencu so ljubši praktični primeri v Pythonu |
+| Načrtovanje | Razčlenitev večjega cilja na manjše korake | Poišči lekcije, jih povzemi in predlagaj vajo |
+| Orkestracija | Usmerjanje dela med orodji, koraki ali agenti | Načrtovalec pokliče orodje za iskanje, nato pa orodje za povzemanje |
+| Zaupanje | Varnost, zaščita, vrednotenje in opazljivost | Beleži klice orodij in pred dejanji z velikim vplivom vpraša uporabnika |
 
-## Modeli in ponudniki
+## Modeli, ponudniki in prijava
 
-Kode vzorcih v tečaju uporabljajo **Microsoft Agent Framework (MAF)** in ciljajo na **Azure OpenAI Responses API** — priporočeni API za prihodnost, ki združuje klepetalne dokončave, klice orodij, multimodalni vhod in ohranjene pogovore v enem vmesniku API. Povežete se bodisi prek **Microsoft Foundry** projekta (z `FoundryChatClient`), bodisi neposredno do Azure OpenAI (z `OpenAIChatClient`).
+Večina primerov za oblak v Pythonu uporablja **Microsoft Agent Framework (MAF)** z
+`FoundryChatClient` in namestitvijo modela v projektu **Microsoft Foundry** za svoje delovanje.
+Koda agenta in orodja se izvajajo v vaši aplikaciji ali jedru zvezka; klic
+`as_agent()` ne ustvari shranjenega agenta Foundry. Nekatere lekcije kličejo Azure
+OpenAI neposredno prek Responses API, medtem ko se lekcija 17 izvaja lokalno z
+Foundry Local. Upoštevajte predpogoje posamezne lekcije in navodila v razdelku [Nastavitev tečaja](./00-course-setup/README.md).
 
-Med prehodom skozi lekcije imate nekaj možnosti ponudnikov:
+Za Foundry se prijavite z `az login` v istem okolju kot vaše jedro
+Jupyter. Podprt je osebni Microsoftov račun z naročnino Azure;
+ne potrebujete službenega ali šolskega računa ali novega najemnika. Projekt Foundry
+mora biti v izbranem najemniku in naročnini, prijavljeni uporabnik pa potrebuje
+vlogo **Foundry User** v projektu (prej **Azure AI User**) ali enakovredna
+dovoljenja za podatkovno ravnino. Nastavitev tečaja pojasnjuje izbiro najemnika, izbirno
+`AZURE_TENANT_ID`, dodelitev vlog in preverjanje nastavitev.
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — glavni način, uporabljen v lekcijah. Prijavite se z `az login` za prijavo z Entra ID brez ključev.
-- **Foundry Local** — modeli tečejo povsem lokalno prek OpenAI združljivega API-ja (brez oblaka, brez ključev API). Idealno za offline ali brezplačne eksperimente. Glej [nastavitev tečaja](./00-course-setup/README.md).
-- **MiniMax** — združljiv ponudnik OpenAI z modeli z velikim kontekstom, uporaben kot nadomestek za vstavitev.
+Tečaj določa fiksne različice svojih glavnih odvisnosti SDK v [`requirements.txt`](../../requirements.txt).
+Nekatere lekcije imajo dodatne predpogoje. Potek dela v lekciji 11 na primer
+prikazuje sodelovanje znotraj procesa in ne zahteva A2A SDK; namestite ločeno
+določene fiksne različice [izbirnih zahtev A2A](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+samo pri povezovanju z oddaljenim agentom A2A.
 
-> **Opomba:** GitHub modeli so zastareli (upokojeni julija 2026) in ne podpirajo Responses API. Vzorci so bili posodobljeni za uporabo Azure OpenAI / Microsoft Foundry.
+Ponudnika izberite glede na lekcijo in svoje okolje:
+
+- **Microsoft Foundry** — glavna pot za uporabo zvezkov agent-framework v oblaku.
+- **Azure OpenAI** — nekateri primeri ga uporabljajo neposredno; nastavitve njegove končne točke in namestitve
+  so ločene od nastavitev projekta Foundry.
+- **Foundry Local** — izvaja modele v napravi prek API-ja, združljivega z OpenAI,
+  brez projekta v oblaku. Glejte [Nastavitev tečaja](./00-course-setup/README.md).
+- **MiniMax** — izbirni ponudnik, združljiv z OpenAI, za izbrane primere.
+
+Primeri v tečaju ne uporabljajo več GitHub Models, ki je bil julija 2026 ukinjen in
+ne podpira Responses API. Stare opombe ob izdajah lahko še vedno omenjajo
+prehod.
+
+Za primerjavo **pozivnih agentov Foundry**, **gostovanih agentov**, in izbirnega izvajalnega okolja
+**Microsoft Copilot harness** začnite s [pregledom vrst agentov
+v lekciji 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Harness je izbira izvajalnega okolja za pozivnega agenta, ne pa ločena vrsta agenta;
+še vedno je v predogledni različici in ni priporočljiv za produkcijske obremenitve.
 
 ## Izberite svojo učno pot
 
-Lahko opravite celoten tečaj po vrsti ali skočite na pot glede na to, kaj želite
+Celoten tečaj lahko opravite po vrsti ali pa preskočite na pot glede na to, kaj želite
 zgraditi.
 
-| Če želite... | Začnite z | Nato študirajte |
+| Če je vaš cilj ... | Začnite z | Nato preučite |
 |-----------------------|------------|------------|
 | Razumeti, kaj so agenti | 01, 02, 03 | 04, 05, 06 |
 | Zgraditi agenta, ki uporablja orodja | 04 | 05, 07, 14 |
-| Zgraditi agenta na osnovi RAG | 05 | 04, 06, 12 |
-| Oblikovati večstopenjske delovne tokove | 07 | 08, 09, 14 |
+| Zgraditi agenta, ki temelji na RAG | 05 | 04, 06, 12 |
+| Zasnovati večstopenjske poteke dela | 07 | 08, 09, 14 |
 | Razumeti večagentske sisteme | 08 | 07, 09, 11 |
 | Pripraviti agente za produkcijo | 06, 10 | 12, 13, 16, 18 |
-| Namestiti in skalirati agente na Foundry | 10, 16 | 06, 13, 18 |
-| Zgraditi lokalne / offline-first agente | 17 | 04, 05, 11 |
+| Namestiti in razširjati agente v Foundry | 10, 16 | 06, 13, 18 |
+| Zgraditi lokalne agente / agente, zasnovane predvsem za delo brez povezave | 17 | 04, 05, 11 |
 | Raziskati protokole in avtomatizacijo brskalnika | 11, 15 | 10, 18 |
 
-Namig: če ste novi pri agentih, ne preskakujte lekcij 01-06. Dajo vam
-besedišče, ki ga boste potrebovali za preostanek tečaja.
+Namig: če ste pri agentih začetnik, ne preskočite lekcij 01–06. Spoznali boste
+izrazje, ki ga boste potrebovali v preostanku tečaja.
 
-## Vodnik po lekcijah
+## Vodnik po posameznih lekcijah
 
 | Lekcija | Kaj se naučite | Poskusite po lekciji |
 |--------|----------------|---------------------------|
-| [01 - Uvod v AI agente](./01-intro-to-ai-agents/README.md) | Kaj naredi agenta drugačnega od osnovnega klepetalnega robota. | Pojasnite svojo demo idejo kot agent, ne le kot klepetalno aplikacijo. |
-| [02 - Agentni okvirji](./02-explore-agentic-frameworks/README.md) | Kako okvirji pomagajo pri modelih, orodjih, stanju in delovnih tokovih. | Določite, katere dele vaše demo bi upravljal okvir. |
-| [03 - Agentni oblikovalski vzorci](./03-agentic-design-patterns/README.md) | Pogosti vzorci za oblikovanje agentskega vedenja. | Narišite uporabnikovo pot pred pisanjem kode. |
-| [04 - Uporaba orodij](./04-tool-use/README.md) | Kako agenti kličejo orodja za pridobivanje podatkov ali izvajanje dejanj. | Določite eno orodje, ki ga vaš demo agent potrebuje. |
-| [05 - Agentni RAG](./05-agentic-rag/README.md) | Kako pridobivanje utemeljuje agentove odgovore v dokumentih ali podatkih. | Odločite, kateri vir znanja naj vaš demo išče. |
-| [06 - Zanesljivi agenti](./06-building-trustworthy-agents/README.md) | Kako dodati zaščitne ukrepe, nadzor in varnejše vedenje. | Dodajte eno pravilo, kdaj naj agent najprej vpraša uporabnika. |
-| [07 - Načrtovanje oblikovanja](./07-planning-design/README.md) | Kako agenti razbijejo večje cilje na manjše korake. | Napišite trikorakni načrt za vaš demo zahtevek. |
-| [08 - Večagentno oblikovanje](./08-multi-agent/README.md) | Kdaj razdeliti delo med specializirane agente. | Odločite se, ali vaš demo potrebuje enega ali več agentov. |
-| [09 - Metakognicija](./09-metacognition/README.md) | Kako lahko agenti pregledajo in izboljšajo svoj izhod. | Dodajte končno samopreverjanje pred agentovim odgovorom. |
-| [10 - AI agenti v produkciji](./10-ai-agents-production/README.md) | Kaj se spremeni, ko agent preide iz demo faze v produkcijo. | Naštejte, kaj bi spremljali: kakovost, stroške, zamude, napake. |
-| [11 - Agentni protokoli](./11-agentic-protocols/README.md) | Kako protokoli povezujejo agente z orodji in drugimi agenti. | Določite, kje bi standardni protokol olajšal integracijo. |
-| [12 - Inženiring konteksta](./12-context-engineering/README.md) | Kako izbrati, skrajšati, izolirati in upravljati kontekst. | Odločite, kaj spada v poziv in kaj naj ostane zunaj. |
-| [13 - Spomin agenta](./13-agent-memory/README.md) | Kako lahko agenti shranjujejo uporabne informacije med interakcijami. | Izberite eno varno nastavitev, ki si jo lahko vaš demo zapomni. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Posebni gradniki okvirja za agente in delovne tokove, plus gostovanje LangChain/LangGraph agentov na Microsoft Foundry. | Preslikajte korake vašega demoja na koncepte okvirja. |
-| [15 - Agentni za uporabo računalnika](./15-browser-use/README.md) | Kako agenti lahko sodelujejo z brskalniki ali uporabniškimi vmesniki, vključno s primeri iz resničnega sveta, kot je Microsoft Project Opal. | Izberite eno brskalniško nalogo, ki bi še vedno zahtevala potrditev uporabnika. |
-| [16 - Namestitev skalabilnih agentov](./16-deploying-scalable-agents/README.md) | Kako agenta od prototipa pripeljati do skalabilne, opazne produkcijske namestitve na Microsoft Foundry (gostujoči agenti, usmerjanje modelov, predpomnjenje, nadzorni mehanizmi, testi delovanja). | Naštejte produkcijske skrbi, ki jih vaš demo še potrebuje: gostovanje, usmerjanje, stroške, ocenjevanje. |
-| [17 - Ustvarjanje lokalnih AI agentov](./17-creating-local-ai-agents/README.md) | Kako narediti lokalno-primerne agente, ki tečejo popolnoma na vašem računalniku z Foundry Local in Qwen (lokalna orodja, lokalni RAG, lokalni MCP). | Odločite, kateri deli vašega demoja naj ostanejo zasebni in tečejo lokalno. |
-| [18 - Varnost AI agentov](./18-securing-ai-agents/README.md) | Kako narediti dejanja agenta bolj pregledna in odporna proti manipulacijam. | Odločite, katera dejanja v vašem demoju naj se beležijo ali prejmejo potrdila. |
+| [01 – Uvod v agente umetne inteligence](./01-intro-to-ai-agents/README.md) | Po čem se agent razlikuje od osnovnega pogovornega robota. | Svojo zamisel za primer razložite kot agenta, ne le kot aplikacijo za klepet. |
+| [02 – Agentska ogrodja](./02-explore-agentic-frameworks/README.md) | Kako ogrodja pomagajo pri modelih, orodjih, stanju in potekih dela ter kakšne so razlike med vrstami Microsoftovih agentov. | Izberite, ali vaš primer potrebuje agenta znotraj procesa, shranjenega pozivnega agenta, predogledno izvajalno okolje harness ali gostovanega agenta. |
+| [03 – Vzorci agentske zasnove](./03-agentic-design-patterns/README.md) | Pogosti vzorci za zasnovo vedenja agentov. | Pred pisanjem kode skicirajte uporabniško pot. |
+| [04 – Uporaba orodij](./04-tool-use/README.md) | Kako agenti kličejo orodja za pridobivanje podatkov ali izvajanje dejanj. | Določite eno orodje, ki bi ga agent v vašem primeru potreboval. |
+| [05 – Agentski RAG](./05-agentic-rag/README.md) | Kako pridobivanje informacij utemelji odgovore agenta v dokumentih ali podatkih. | Odločite se, kateri vir znanja naj vaš primer preiskuje. |
+| [06 – Zaupanja vredni agenti](./06-building-trustworthy-agents/README.md) | Kako dodati varovalke, nadzor in varnejše vedenje. | Dodajte eno pravilo, ki določa, kdaj naj agent najprej vpraša uporabnika. |
+| [07 – Zasnova načrtovanja](./07-planning-design/README.md) | Kako agenti razčlenijo večje cilje na manjše korake. | Za zahtevo v svojem primeru napišite načrt v treh korakih. |
+| [08 – Večagentska zasnova](./08-multi-agent/README.md) | Kako zaporedne odvisnosti in vzporedna razvejitev/poteki dela z združevanjem rezultatov usklajujejo specializirane agente. | Odločite se, ali lahko agenti delujejo neodvisno ali pa mora eden prejeti rezultat drugega. |
+| [09 – Metakognicija](./09-metacognition/README.md) | Kako lahko agenti pregledajo in izboljšajo lastne rezultate. | Dodajte končno samopreverjanje, preden agent odgovori. |
+| [10 – Agenti umetne inteligence v produkciji](./10-ai-agents-production/README.md) | Kaj se spremeni, ko agent preide iz predstavitvenega primera v produkcijo. | Navedite, kaj bi spremljali: kakovost, stroške, zakasnitev, napake. |
+| [11 – Agentski protokoli](./11-agentic-protocols/README.md) | Kako MCP, A2A in NLWeb povezujejo agente z orodji, podatki in drugimi agenti. Primeri MCP uporabljajo aktualni Python SDK 2.x; potek dela v zvezku poteka znotraj procesa, odvisnosti za oddaljeni A2A pa so izbirne. | Ugotovite, kje bi standardni protokol lahko poenostavil integracijo, in razlikujte med lokalnim sodelovanjem ter oddaljeno komunikacijo A2A. |
+| [12 – Kontekstni inženiring](./12-context-engineering/README.md) | Kako izbrati, skrajšati, izolirati in upravljati kontekst. | Odločite se, kaj sodi v poziv in kaj naj ostane zunaj njega. |
+| [13 – Pomnilnik agentov](./13-agent-memory/README.md) | Kako lahko agenti shranjujejo koristne informacije med interakcijami. | Izberite eno varno uporabnikovo nastavitev, ki bi si jo vaš primer lahko zapomnil. |
+| [14 – Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Gradniki ogrodja za agente in poteke dela ter gostovanje agentov LangChain/LangGraph v Microsoft Foundry. | Korake svojega primera povežite s koncepti ogrodja. |
+| [15 – Agenti za uporabo računalnika](./15-browser-use/README.md) | Kako lahko agenti uporabljajo brskalnik ali uporabniški vmesnik, vključno s primeri iz resničnega sveta, kot je Microsoft Project Opal. | Izberite eno opravilo v brskalniku, ki bi moralo še vedno zahtevati uporabnikovo potrditev. |
+| [16 – Nameščanje razširljivih agentov](./16-deploying-scalable-agents/README.md) | Kako agenta iz prototipa prenesti v razširljivo in opazljivo produkcijsko okolje v Microsoft Foundry (gostovani agenti, usmerjanje modelov, predpomnjenje, kontrolne točke vrednotenja, osnovni preizkusi). | Naštejte produkcijske vidike, ki jih mora vaš primer še obravnavati: gostovanje, usmerjanje, stroške, vrednotenje. |
+| [17 – Ustvarjanje lokalnih agentov umetne inteligence](./17-creating-local-ai-agents/README.md) | Kako zgraditi agente, zasnovane predvsem za lokalno izvajanje, ki v celoti tečejo na vašem računalniku s Foundry Local in Qwen (lokalna orodja, lokalni RAG, lokalni MCP). | Odločite se, kateri deli vašega primera naj ostanejo zasebni in se izvajajo lokalno. |
+| [18 – Zaščita agentov umetne inteligence](./18-securing-ai-agents/README.md) | Kako zagotoviti boljšo sledljivost dejanj agentov in lažje zaznavanje posegov vanje. | Odločite se, katera dejanja v vašem primeru je treba beležiti ali zanje izdati potrdilo. |
 
-## Validacija nameščenih agentov z dima testi
+## Preverjanje nameščenih agentov z osnovnimi preizkusi
 
-Ko namestite agenta (lekcija 16), je **dimni test** najcenejša prva
-preverba, ali namestitev dejansko odgovarja. Ta repozitorij vsebuje pripravljene
-kataloge pod [tests/](./tests/README.md) za nameščene agente v lekcijah
-01, 04, 05 in 16, povezane z
-[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
-dejanjem. Zaženite jih iz zavihka **Dejanja** po namestitvi lekcijskega agenta.
-Dimni testi so prvi filter — offline in online vrednotenje (lekciji 10 in 16)
-povedo, kako *dober* je agent.
+Ko namestite agenta (lekcija 16), je **osnovni preizkus** najcenejše prvo
+preverjanje, ali nameščeni agent dejansko odgovarja. Ta repozitorij vsebuje za izvajanje pripravljene
+kataloge v mapi [tests/](./tests/README.md) za agente, primerne za namestitev, v lekcijah
+01, 04, 05 in 16, povezane z GitHubovo akcijo
+[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) za
+preizkušanje. Po namestitvi agenta iz lekcije jih zaženite na zavihku **Actions** v GitHubu.
+Osnovni preizkusi so prvo preverjanje — vrednotenje brez povezave in na spletu (lekciji 10 in 16)
+pa vam pove, kako *dober* je agent.
 
-## Ključne ideje v jezik prijazen začetnikom
+## Ključne zamisli v jeziku, prijaznem začetnikom
 
 ### Orodja
 
-Orodje je nekaj, kar agent lahko pokliče za delo zunaj modela. Dobro orodje
-ima jasno ime, ozko nalogo, tipizirane vhode, predvidljiv izhod in varen način
-za neuspeh.
+Orodje je nekaj, kar lahko agent pokliče za opravljanje dela zunaj modela. Dobro orodje
+ima jasno ime, ozko določeno nalogo, tipizirane vhode, predvidljiv izhod in varen način
+ravnanja ob napaki.
 
-Za demo pomočnika tečaja je orodje lahko:
+V primeru agenta za pomoč pri tečaju bi lahko bilo orodje:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
@@ -136,103 +166,102 @@ Za demo pomočnika tečaja je orodje lahko:
 
 ### RAG in znanje
 
-RAG agentu pomaga odgovarjati iz vira, namesto da bi ugibal. V tem
-tečaju so lahko viri README datoteke lekcij, vzorci kode ali zunanji
-viri povezani z lekcijami.
+RAG pomaga agentu odgovarjati na podlagi izvornega gradiva, namesto da ugiba. V tem
+tečaju so lahko izvorno gradivo datoteke README lekcij, primeri kode ali zunanji
+viri, do katerih vodijo povezave iz lekcij.
 
-Uporabite RAG, ko mora biti odgovor utemeljen v dokumentih, podatkih ali trenutnih
-datotekah projekta.
+RAG uporabite, kadar mora odgovor temeljiti na dokumentih, podatkih ali trenutnih
+projektnih datotekah.
 
 ### Načrtovanje
 
-Načrtovanje je koristno, ko zahtevek vsebuje več korakov. Naj bodo načrti kratki in
-dovolj vidni, da jih lahko pregleda razvijalec ali uporabnik.
+Načrtovanje je koristno, kadar zahteva obsega več kot en korak. Načrti naj bodo kratki in
+dovolj vidni, da jih lahko razvijalec ali uporabnik pregleda.
 
-Za demo bi bil načrt lahko:
+Načrt za predstavitveni primer bi lahko bil:
 
-1. Najdi lekcije povezane z uporabo orodij.
-2. Povzemi najbolj relevantne lekcije.
-3. Priporoči eno praktično nalogo.
+1. Poišči lekcije, povezane z uporabo orodij.
+2. Povzemi najpomembnejše lekcije.
+3. Priporoči eno vajo.
 
 ### Kontekst
 
-Kontekst je, kar model vidi v tem trenutku. Premajhen kontekst lahko agentu
-prepreči opaziti pomembne podrobnosti. Preveč konteksta lahko agenta naredi počasnejšega,
-dražjega ali lažje zmedenega.
+Kontekst je tisto, kar model vidi v danem trenutku. Zaradi premalo konteksta lahko agent
+spregleda pomembne podrobnosti. Zaradi preveč konteksta pa je lahko počasnejši, dražji
+ali ga je lažje zmesti.
 
-Dobro inženirstvo konteksta pomeni izbrati prave informacije za naslednji klic modela.
+Dober kontekstni inženiring pomeni izbiro pravih informacij za naslednji klic
+modela.
 
+### Pomnilnik
 
+Pomnilnik vsebuje informacije, shranjene za pozneje. Ne shranjujte vsega. Informacije shranite
+samo, kadar so koristne, varne in jih je enostavno posodobiti ali izbrisati.
 
+Koristno je lahko na primer, da si agent zapomni: »Učencu so ljubši primeri v Pythonu.«
+Običajno si ni dobro zapomniti občutljivih osebnih podatkov.
 
-Shranjujte informacije le, ko so koristne, varne in jih je enostavno posodobiti ali izbrisati.
+### Vrednotenje in opazljivost
 
+Vrednotenje odgovarja na vprašanje: ali je agent naredil pravo stvar?
 
-Na primer, spominjanje "učenec raje praktične primere v Pythonu" je lahko koristno.
-Spominjanje občutljivih osebnih podatkov običajno ni.
+Opazljivost odgovarja na vprašanje: ali lahko vidimo, kako se je to zgodilo?
 
-### Ocenjevanje in opazovanje
-
-Ocenjevanje sprašuje: ali je agent naredil prav?
-
-Opazovanje sprašuje: ali lahko vidimo, kako se je to zgodilo?
-
-Za produkcijske agente beležite klice modela, klice orodij, pridobljeni kontekst,
-zamude, stroške, napake in povratne informacije uporabnikov.
+Pri agentih v produkciji spremljajte klice modela, klice orodij, pridobljeni kontekst,
+zakasnitve, stroške, napake in povratne informacije uporabnikov.
 
 ### Zaupanje in varnost
 
-Zanesljivi agenti potrebujejo več od prijaznega poziva. Uporabljajte orodja z najmanjšimi privilegiji,
-človeško odobritev za tvegana dejanja, maskiranje podatkov tam, kjer je potrebno, in dnevnike ali
-potrdila za dejanja, ki jih je treba pregledovati.
+Zaupanja vredni agenti potrebujejo več kot le uporaben poziv. Uporabljajte orodja z najmanjšimi potrebnimi privilegiji,
+človeško odobritev za dejanja z velikim učinkom, po potrebi redakcijo podatkov ter dnevnike ali
+potrdila za dejanja, ki jih je treba revidirati.
 
-## 15-minutna pregledna rutina
+## 15-minutna rutina za pregled
 
-Uporabite to rutino po vsaki lekciji:
+To rutino uporabite po vsaki lekciji:
 
-1. **Povzemite lekcijo v eni povedi.**
-2. **Poimenujte novo agentno zmožnost.** Na primer: uporaba orodij, pridobivanje,
-   načrtovanje, spomin, opazovanje ali varnost.
-3. **Dodajte jo demo pomoči za tečaj.** Kaj se zdaj spremeni v demoju?
-4. **Poiščite tveganje.** Kaj bi lahko šlo narobe, če se ta zmožnost zlorabi?
-5. **Napišite eno testno vprašanje.** Kako bi preverili, da agent dobro deluje?
+1. **Povzemite lekcijo v enem stavku.**
+2. **Poimenujte novo zmožnost agenta.** Na primer: uporaba orodij, pridobivanje informacij,
+   načrtovanje, pomnilnik, opazljivost ali varnost.
+3. **Dodajte jo v predstavitveni primer pomočnika za tečaj.** Kaj se zdaj spremeni v predstavitvenem primeru?
+4. **Poiščite tveganje.** Kaj bi lahko šlo narobe, če bi kdo zlorabil to zmožnost?
+5. **Napišite eno testno vprašanje.** Kako bi preverili, ali se agent vede ustrezno?
 
-## Hiter samopregled
+## Hitra samopreverba
 
-Pred nadaljevanjem poskusite odgovoriti na ta vprašanja:
+Preden nadaljujete, poskusite odgovoriti na ta vprašanja:
 
-1. Kaj agent lahko naredi, česar osnovni klepetalni robot sam ne zmore?
-2. Katero orodje bi vaš agent potreboval najprej in zakaj?
-3. Kateri vir znanja bi moral utemeljiti agentov odgovor?
-4. Kakšen kontekst naj bo vključen v naslednji klic modela?
-5. Kaj naj si agent zapomni in česa naj ne shranjuje?
-6. Kdaj naj agent zahteva človeško odobritev?
-7. Kateri dnevniki, sledovi ali potrdila bi vam pomagali kasneje odpraviti težave ali pregledati agenta?
-
+1. Kaj lahko agent naredi sam, česar običajen klepetalni robot ne more?
+2. Katero orodje bi vaš agent najprej potreboval in zakaj?
+3. Kateri vir znanja bi moral podpreti agentov odgovor?
+4. Kateri kontekst bi moral biti vključen v naslednji klic modela?
+5. Česa naj se agent spominja in česa naj se izogiba shranjevanju?
+6. Kdaj naj agent zaprosi za človeško odobritev?
+7. Kateri dnevniki, sledi ali potrdila bi vam pozneje pomagali pri odpravljanju napak ali reviziji agenta?
 
 ## Predlagana zaključna vaja
 
-Na koncu tečaja zgradite majhnega agenta, ki pomaga učenčku premikati se po tem
+Ob koncu tečaja izdelajte majhnega agenta, ki učencu pomaga pri krmarjenju po tem
 repozitoriju.
 
-Minimalna različica:
+Najmanjša različica:
 
 - Sprejme temo od uporabnika.
-- Poišče najbolj relevantne lekcije.
-- Povzame, kaj je treba prebrati najprej.
+- Poišče najpomembnejše lekcije.
+- Povzame, kaj naj uporabnik najprej prebere.
 - Predlaga eno praktično nalogo.
-- Pokaže, katere datoteke lekcije ali povezave so bile uporabljene.
+- Prikaže, katere datoteke z lekcijami ali povezave je uporabil.
 
 Razširjena različica:
 
-- Zapomni si učenčev izbrani programski jezik.
+- Zapomni si učenčev prednostni programski jezik.
 - Pred odgovorom uporabi preprost načrt.
-- Dodaj korak samopregleda pred končnim odgovorom.
+- Pred končnim odgovorom doda korak samopreverjanja.
 - Beleži klice orodij in pridobljene vire.
-- Pred odpiranjem brskalnika ali nalog avtomatizacije UI zahteva potrditev.
+- Pred odpiranjem brskalnika ali izvajanjem opravil avtomatizacije uporabniškega vmesnika zaprosi za potrditev.
 
-To vam daje majhen, a realističen način za vadbo orodij, RAG, načrtovanja,
-konteksta, spomina, opazovanja in zaupanja v enem projektu.
+Tako boste na enem projektu na majhen, a realističen način vadili uporabo orodij, RAG, načrtovanje,
+kontekst, pomnilnik, opazljivost in zaupanje.
 
 ---
 

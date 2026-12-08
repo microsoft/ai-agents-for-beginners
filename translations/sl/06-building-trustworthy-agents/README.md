@@ -1,44 +1,44 @@
-[![Zanesljivi AI agenti](../../../translated_images/sl/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Zaupanja vredni agenti umetne inteligence](../../../translated_images/sl/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Kliknite na zgornjo sliko za ogled videa te lekcije)_
+> _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-# Gradnja zanesljivih AI agentov
+# Ustvarjanje zaupanja vrednih agentov umetne inteligence
 
 ## Uvod
 
-Ta lekcija bo obravnavala:
+V tej lekciji bomo obravnavali:
 
-- Kako zgraditi in uvajati varne in učinkovite AI agente
-- Pomembne varnostne vidike pri razvoju AI agentov.
-- Kako ohraniti zasebnost podatkov in uporabnikov pri razvoju AI agentov.
+- Kako ustvariti in uvesti varne in učinkovite agente umetne inteligence
+- Pomembne varnostne vidike pri razvoju agentov umetne inteligence.
+- Kako pri razvoju agentov umetne inteligence ohraniti zasebnost podatkov in uporabnikov.
 
 ## Cilji učenja
 
-Po končani lekciji boste znali:
+Po zaključku te lekcije boste znali:
 
-- Prepoznati in ublažiti tveganja pri ustvarjanju AI agentov.
-- Uvesti varnostne ukrepe za zagotovitev pravilnega upravljanja podatkov in dostopa.
-- Ustvariti AI agente, ki ohranjajo zasebnost podatkov in zagotavljajo kakovostno uporabniško izkušnjo.
+- Prepoznati in ublažiti tveganja pri ustvarjanju agentov umetne inteligence.
+- Uvesti varnostne ukrepe za zagotovitev ustreznega upravljanja podatkov in dostopa.
+- Ustvariti agente umetne inteligence, ki ohranjajo zasebnost podatkov in zagotavljajo kakovostno uporabniško izkušnjo.
 
 ## Varnost
 
-Najprej si poglejmo, kako zgraditi varne agentne aplikacije. Varnost pomeni, da AI agent deluje tako, kot je bilo zasnovano. Kot graditelji agentnih aplikacij imamo metode in orodja za maksimiranje varnosti:
+Najprej si oglejmo ustvarjanje varnih agentnih aplikacij. Varnost pomeni, da agent umetne inteligence deluje v skladu z načrtom. Kot ustvarjalci agentnih aplikacij imamo na voljo metode in orodja za čim večjo varnost:
 
-### Gradnja okvirja sistemskih sporočil
+### Ustvarjanje ogrodja sistemskega sporočila
 
-Če ste že kdaj gradili AI aplikacijo z velikimi jezikovnimi modeli (LLM), veste, kako pomembno je oblikovati robusten sistemski poziv ali sistemsko sporočilo. Ti pozivi določajo meta pravila, navodila in smernice, kako bo LLM komuniciral z uporabnikom in podatki.
+Če ste že kdaj ustvarili aplikacijo umetne inteligence z uporabo velikih jezikovnih modelov (LLM), veste, kako pomembno je zasnovati robusten sistemski poziv oziroma sistemsko sporočilo. Ti pozivi določajo metapravila, navodila in smernice za interakcijo LLM z uporabnikom in podatki.
 
-Za AI agente je sistemski poziv še pomembnejši, saj bodo AI agenti potrebovali zelo specifična navodila za izpolnitev nalog, ki smo jih zanje oblikovali.
+Pri agentih umetne inteligence je sistemski poziv še pomembnejši, saj bodo za izvedbo zanje zasnovanih nalog potrebovali zelo natančna navodila.
 
-Za ustvarjanje razširljivih sistemskih pozivov lahko uporabimo okvir sistemskih sporočil za gradnjo enega ali več agentov v naši aplikaciji:
+Za ustvarjanje sistemskih pozivov, ki jih je mogoče razširiti, lahko uporabimo ogrodje sistemskega sporočila za ustvarjanje enega ali več agentov v naši aplikaciji:
 
-![Gradnja okvirja sistemskih sporočil](../../../translated_images/sl/system-message-framework.3a97368c92d11d68.webp)
+![Ustvarjanje ogrodja sistemskega sporočila](../../../translated_images/sl/system-message-framework.3a97368c92d11d68.webp)
 
-#### Korak 1: Ustvarite meta sistemsko sporočilo
+#### 1. korak: Ustvarite meta sistemsko sporočilo 
 
-Meta poziv bo uporabil LLM za generiranje sistemskih pozivov za agente, ki jih ustvarimo. Oblikujemo ga kot predlogo, da lahko učinkovito ustvarjamo več agentov, če je potrebno.
+Metapoziv bo LLM uporabil za ustvarjanje sistemskih pozivov za agente, ki jih ustvarimo. Zasnovali ga bomo kot predlogo, da bomo lahko po potrebi učinkovito ustvarili več agentov.
 
-Tukaj je primer meta sistemskega sporočila, ki bi ga dali LLM:
+Tukaj je primer meta sistemskega sporočila, ki bi ga posredovali LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Korak 2: Ustvarite osnovni poziv
+#### 2. korak: Ustvarite osnovni poziv
 
-Naslednji korak je ustvariti osnovni poziv za opis AI agenta. Vključiti morate vlogo agenta, naloge, ki jih bo agent opravil, in druge odgovornosti agenta.
+Naslednji korak je ustvariti osnovni poziv, ki opiše agenta umetne inteligence. Vključiti morate vlogo agenta, naloge, ki jih bo opravljal, in vse druge odgovornosti agenta.
 
 Tukaj je primer:
 
@@ -57,11 +57,11 @@ Tukaj je primer:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Korak 3: Predajte osnovno sistemsko sporočilo LLM
+#### 3. korak: Posredujte LLM osnovno sistemsko sporočilo
 
-Zdaj lahko ta sistemsko sporočilo optimiziramo tako, da kot sistemsko sporočilo zagotovimo meta sistemsko sporočilo in naše osnovno sistemsko sporočilo.
+Zdaj lahko to sistemsko sporočilo optimiziramo tako, da meta sistemsko sporočilo uporabimo kot sistemsko sporočilo in dodamo naše osnovno sistemsko sporočilo.
 
-To bo proizvedlo sistemsko sporočilo, ki je bolje zasnovano za usmerjanje naših AI agentov:
+Tako bomo ustvarili sistemsko sporočilo, ki bo bolje zasnovano za usmerjanje naših agentov umetne inteligence:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,73 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Korak 4: Izboljševanje in iteracija
+#### 4. korak: Ponavljajte in izboljšujte
 
-Vrednost tega okvirja sistemskih sporočil je lažje razširljivo ustvarjanje sistemskih sporočil za več agentov ter izboljševanje vaših sistemskih sporočil skozi čas. Redko se zgodi, da imate sistemsko sporočilo, ki deluje prvič za celoten primer uporabe. Možnost manjših popravkov in izboljšav z menjavo osnovnega sistemskega sporočila in njegovo obdelavo skozi sistem vam bo omogočila primerjavo in ocenjevanje rezultatov.
+Prednost tega ogrodja sistemskega sporočila je, da omogoča lažje ustvarjanje sistemskih sporočil za več agentov ter njihovo sprotno izboljševanje. Redko se zgodi, da sistemsko sporočilo že prvič ustreza vsem vašim potrebam. Z majhnimi prilagoditvami in izboljšavami osnovnega sistemskega sporočila ter njegovo ponovno obdelavo v sistemu boste lahko primerjali in ovrednotili rezultate.
 
 ## Razumevanje groženj
 
-Za gradnjo zanesljivih AI agentov je pomembno razumeti in omiliti tveganja in grožnje za vaš AI agent. Oglejmo si nekaj različnih groženj AI agentom in kako se nanje lahko bolje pripravite.
+Za ustvarjanje zaupanja vrednih agentov umetne inteligence je pomembno razumeti in ublažiti tveganja ter grožnje, ki jim je vaš agent izpostavljen. Oglejmo si le nekaj različnih groženj agentom umetne inteligence in načine, kako se nanje bolje pripraviti.
 
 ![Razumevanje groženj](../../../translated_images/sl/understanding-threats.89edeada8a97fc0f.webp)
 
-### Naloga in navodilo
+### Naloge in navodila
 
-**Opis:** Napadalci poskušajo spremeniti navodila ali cilje AI agenta s pomočjo pozivov ali manipulacije vhodov.
+**Opis:** Napadalci poskušajo spremeniti navodila ali cilje agenta umetne inteligence s pozivanjem ali spreminjanjem vhodnih podatkov.
 
-**Omilitev:** Izvedite preverjanje in filtre vhodov za zaznavanje potencialno nevarnih pozivov, preden jih obdela AI agent. Ker ti napadi običajno zahtevajo pogosto interakcijo z agentom, je omejevanje števila krogov v pogovoru še en način za preprečevanje teh vrst napadov.
+**Ublažitev**: Izvedite preverjanja veljavnosti in uporabite filtre za vhodne podatke, da zaznate morebitne nevarne pozive, preden jih obdela agent umetne inteligence. Ker ti napadi običajno zahtevajo pogosto interakcijo z agentom, jih lahko preprečite tudi tako, da omejite število obratov v pogovoru.
 
 ### Dostop do kritičnih sistemov
 
-**Opis:** Če ima AI agent dostop do sistemov in storitev, ki shranjujejo občutljive podatke, lahko napadalci ogrozijo komunikacijo med agentom in temi storitvami. To so lahko neposredni napadi ali posredni poskusi pridobivanja informacij o teh sistemih preko agenta.
+**Opis**: Če ima agent umetne inteligence dostop do sistemov in storitev, ki hranijo občutljive podatke, lahko napadalci ogrozijo komunikacijo med agentom in temi storitvami. To so lahko neposredni napadi ali posredni poskusi pridobivanja informacij o teh sistemih prek agenta.
 
-**Omilitev:** AI agenti naj imajo dostop do sistemov le po potrebi, da se preprečijo te vrste napadov. Komunikacija med agentom in sistemom mora biti prav tako varna. Uvedba avtentikacije in nadzora dostopa je še ena pot za zaščito teh informacij.
+**Ublažitev**: Agentom umetne inteligence je treba omogočiti dostop do sistemov samo, kadar ga potrebujejo, da preprečimo tovrstne napade. Zavarovana mora biti tudi komunikacija med agentom in sistemom. Dodatno lahko te podatke zaščitimo z uvedbo preverjanja pristnosti in nadzora dostopa.
 
 ### Preobremenitev virov in storitev
 
-**Opis:** AI agenti lahko uporabljajo različna orodja in storitve za opravljanje nalog. Napadalci lahko to možnost izkoristijo za napad na te storitve z velikim številom zahtev preko AI agenta, kar lahko povzroči okvare sistema ali visoke stroške.
+**Opis:** Agenti umetne inteligence lahko za dokončanje nalog dostopajo do različnih orodij in storitev. Napadalci lahko to zmožnost izkoristijo za napad na te storitve tako, da prek agenta umetne inteligence pošljejo veliko število zahtev, kar lahko povzroči izpade sistema ali visoke stroške.
 
-**Omilitev:** Uvedite politike za omejitev števila zahtev, ki jih lahko AI agent pošlje storitvi. Omejevanje števila krogov v pogovoru in zahtev do vašega AI agenta je še en način za preprečitev teh vrst napadov.
+**Ublažitev:** Uvedite pravilnike, ki omejujejo število zahtev, ki jih lahko agent umetne inteligence pošlje storitvi. Tovrstne napade lahko preprečite tudi tako, da omejite število obratov v pogovoru in število zahtev, ki jih lahko pošlje vaš agent umetne inteligence.
 
-### Zastrupljanje baze znanja
+### Zastrupitev baze znanja
 
-**Opis:** Ta vrsta napada ne cilja neposredno na AI agenta, ampak na bazo znanja in druge storitve, ki jih bo AI agent uporabljal. To lahko vključuje poškodovanje podatkov ali informacij, ki jih bo AI agent uporabil za opravljanje naloge in pri tem vodi do pristranskih ali nenamernih odzivov uporabniku.
+**Opis:** Ta vrsta napada ni usmerjena neposredno na agenta umetne inteligence, temveč na bazo znanja in druge storitve, ki jih bo agent uporabljal. To lahko vključuje poškodovanje podatkov ali informacij, ki jih bo agent uporabil za dokončanje naloge, zaradi česar lahko uporabniku posreduje pristranske ali nenamerne odgovore.
 
-**Omilitev:** Redno preverjajte podatke, ki jih bo AI agent uporabljal v svojih delovnih tokovih. Zagotovite, da je dostop do teh podatkov varen in jih lahko spreminjajo le zaupanja vredne osebe, da preprečite tovrstni napad.
+**Ublažitev:** Redno preverjajte podatke, ki jih bo agent umetne inteligence uporabljal v svojih delovnih tokovih. Zagotovite, da je dostop do teh podatkov varen in da jih spreminjajo samo zaupanja vredne osebe, s čimer se izognete tej vrsti napada.
 
 ### Verižne napake
 
-**Opis:** AI agenti dostopajo do različnih orodij in storitev za opravljanje nalog. Napake, povzročene s strani napadalcev, lahko vodijo do okvar drugih sistemov, na katere je AI agent povezan, zaradi česar napad postane širši in težje odpravljiv.
+**Opis:** Agenti umetne inteligence za dokončanje nalog dostopajo do različnih orodij in storitev. Napake, ki jih povzročijo napadalci, lahko povzročijo odpoved drugih sistemov, s katerimi je agent povezan, zaradi česar se napad razširi in ga je težje odpraviti.
 
-**Omilitev:** Ena metoda za preprečevanje tega je, da AI agent deluje v omejenem okolju, na primer z izvajanjem nalog v Docker kontejnerju, da preprečimo neposredne napade na sistem. Ustvarjanje rezervnih mehanizmov in logike ponovnega poizkusa, ko določeni sistemi odgovorijo z napako, je še en način za preprečevanje večjih okvar sistema.
+**Ublažitev**: Eden od načinov za preprečevanje tega je, da agent umetne inteligence deluje v omejenem okolju, na primer tako, da naloge izvaja v vsebniku Docker, s čimer preprečimo neposredne napade na sistem. Večje izpade sistema lahko preprečimo tudi z vzpostavitvijo nadomestnih mehanizmov in logike ponovnega poskusa, kadar se nekateri sistemi odzovejo z napako.
 
-## Človeški nadzor
+## Človek v zanki
 
-Še en učinkovit način za gradnjo zanesljivih AI agentnih sistemov je uporaba človeškega nadzora (Human-in-the-loop). To ustvari tok, kjer lahko uporabniki med izvajanjem procesujo povratne informacije agentom. Uporabniki v bistvu delujejo kot agenti v sistemu z več agenti s tem, da odobravajo ali prekinejo tekoči proces.
+Drug učinkovit način za ustvarjanje zaupanja vrednih sistemov agentov umetne inteligence je vključitev človeka v zanko. Tako ustvarimo potek, v katerem lahko uporabniki agentom med izvajanjem posredujejo povratne informacije. Uporabniki v večagentskem sistemu v bistvu prevzamejo vlogo agentov ter odobrijo ali prekinejo tekoči proces.
 
 ![Človek v zanki](../../../translated_images/sl/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Tukaj je primer kode, ki uporablja Microsoft Agent Framework, da pokaže, kako je ta koncept implementiran:
+Tukaj je izsek kode, ki prikazuje izvedbo tega koncepta z ogrodjem Microsoft Agent Framework:
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Ustvarite ponudnika z odobritvijo človeka v zanki
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Ustvarite agenta s korakom odobritve človeka
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Uporabnik lahko pregleda in odobri odgovor
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -190,23 +190,23 @@ else:
 
 ## Zaključek
 
-Gradnja zanesljivih AI agentov zahteva skrbno načrtovanje, robustne varnostne ukrepe in neprestano iteracijo. Z uvedbo strukturiranih sistemov meta pozivov, razumevanjem potencialnih groženj in uporabo strategij ublažitve lahko razvijalci ustvarijo AI agente, ki so varni in učinkoviti. Poleg tega vključitev človeškega nadzora zagotavlja, da AI agenti ostajajo usklajeni s potrebami uporabnikov, hkrati pa minimizirajo tveganja. Ker se AI še naprej razvija, bo ohranjanje proaktivnega pristopa k varnosti, zasebnosti in etičnim vidikom ključno za spodbujanje zaupanja in zanesljivosti v sistemih, ki temeljijo na AI.
+Ustvarjanje zaupanja vrednih agentov umetne inteligence zahteva skrbno zasnovo, robustne varnostne ukrepe in nenehno izboljševanje. Z uvedbo strukturiranih sistemov metapozivanja, razumevanjem morebitnih groženj in uporabo strategij za njihovo ublažitev lahko razvijalci ustvarijo varne in učinkovite agente umetne inteligence. Poleg tega vključitev človeka v zanko zagotavlja, da agenti umetne inteligence ostanejo usklajeni s potrebami uporabnikov, hkrati pa zmanjšuje tveganja. Ker se umetna inteligenca še naprej razvija, bo proaktiven pristop k varnosti, zasebnosti in etičnim vidikom ključen za krepitev zaupanja v sisteme, ki temeljijo na umetni inteligenci, ter njihove zanesljivosti.
 
-## Primeri kode
+## Vzorci kode
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Demonstracija korak za korakom sistema meta-piskov sistemskih sporočil.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Pre-odobritvene gate, razvrščanje tveganj in beleženje revizij za zanesljive agente.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Prikaz ogrodja sistema metapozivov in sistemskih sporočil po korakih.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Vrata za odobritev pred dejanjem, razvrščanje tveganj in beleženje revizij za zaupanja vredne agente.
 
-### Imate več vprašanj o gradnji zanesljivih AI agentov?
+### Imate še kakšno vprašanje o ustvarjanju zaupanja vrednih agentov umetne inteligence?
 
-Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), da se srečate z drugimi učenci, udeležite ur pisarne in dobite odgovore na vaša vprašanja o AI agentih.
+Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), spoznajte druge udeležence, udeležite se uradnih ur in poiščite odgovore na vprašanja o agentih umetne inteligence.
 
 ## Dodatni viri
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Pregled odgovorne uporabe AI</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Ocena generativnih AI modelov in AI aplikacij</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Odgovorna umetna inteligenca za Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Vrednotenje in opazljivost v Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Varnostna sistemska sporočila</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Predloga za oceno tveganj</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Predloga za oceno tveganja</a>
 
 ## Prejšnja lekcija
 
@@ -214,7 +214,7 @@ Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D
 
 ## Naslednja lekcija
 
-[Načrtovalni vzorec](../07-planning-design/README.md)
+[Oblikovalski vzorec načrtovanja](../07-planning-design/README.md)
 
 ---
 

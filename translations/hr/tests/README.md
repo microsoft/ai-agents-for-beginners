@@ -1,69 +1,71 @@
-# Agent Smoke Testovi
+# Dimni testovi za agente
 
-Ova mapa sadrži **smoke-test kataloške** za agente koje gradite tijekom tečaja.
-Smoke test je jeftina, brza provjera da je **postavljeni Microsoft Foundry hostani
-agent** dostupan, odgovara i slijedi svoje najosnovnije zahtjeve
-upita. To je prva prepreka — nije zamjena za cjelokupni evaluacijski
-tijek rada kojeg učite u [Lekcija 10](../10-ai-agents-production/README.md) i
-[Lekcija 16](../16-deploying-scalable-agents/README.md).
+Ova mapa sadrži **kataloge dimnih testova** za agente koje izrađujete tijekom tečaja.
+Dimni test je jeftina, brza provjera je li **hostani agent u usluzi Microsoft Foundry**
+dostupan, odgovara li i slijedi li najosnovnija očekivanja
+u vezi s promptom. To je prva kontrolna točka — a ne zamjena za cjelokupni evaluacijski
+tijek rada koji ćete upoznati u [lekciji 10](../10-ai-agents-production/README.md) i
+[lekciji 16](../16-deploying-scalable-agents/README.md).
 
-Katalozi se koriste putem [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub akcije preko [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-tijeka rada.
+Kataloge koristi GitHub Action [Dimni test za AI](https://github.com/marketplace/actions/ai-smoke-test)
+putem tijeka rada [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
+
 
 ## Kako pokrenuti
 
-1. **Postavite agenta iz lekcije** na Microsoft Foundry kao hostanog agenta (pogledajte
-   Lekciju 16 za tijek rada implementacije). Zabilježite **ime agenta** i svoj
-   **Foundry projekt endpoint**.
-2. Dodajte ove tajne repozitorija (Settings → Secrets and variables → Actions):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Federirana
-   identifikacija treba imati ulogu **Azure AI User** na **Foundry projekt opsegu**.
-3. Iz kartice **Actions**, pokrenite **Smoke-test hosted agents** i odaberite
-   `tests_file` za lekciju, zatim unesite odgovarajući `agent_name` i
+1. **Implementirajte agenta iz lekcije** u Microsoft Foundry kao hostanog agenta (pogledajte
+   lekciju 16 za tijek rada implementacije). Zabilježite **naziv agenta** i **krajnju točku
+   projekta Foundry**.
+2. Dodajte tajne ovog repozitorija (Settings → Secrets and variables → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Udruženi
+   identitet poziva samo implementiranog agenta; dodijelite mu ulogu **Foundry Agent Consumer**
+   na razini agenta ili na razini projekta ako testira više agenata. Nije mu potrebna
+   uloga razvojnog inženjera **Foundry User**. Pogledajte [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Na kartici **Actions** pokrenite **Dimno testiranje hostanih agenata** i odaberite
+   `tests_file` za lekciju, a zatim navedite odgovarajući `agent_name` i
    `project_endpoint`.
 
-## Katalog → lekcija → ime agenta
+## Katalog → lekcija → naziv agenta
 
-| Katalog | Lekcija | Postavi agenta kao |
-|---------|---------|---------------------|
+| Katalog | Lekcija | Implementirajte agenta pod nazivom |
+|---------|--------|-----------------|
 | [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Uvod u AI agente](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Korištenje alata](../04-tool-use/README.md) | `TravelToolAgent` |
 | [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Postavljanje skalabilnih agenata](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Implementacija skalabilnih agenata](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Koje lekcije imaju smoke testove?
+## Koje lekcije imaju dimne testove?
 
-Smoke testovi se primjenjuju na lekcije gdje **postavljate agenta** čiji se tekstualni odgovori mogu
-potvrditi prema poznatom sadržaju. Lekcije koje su konceptualne, rade samo lokalno,
-ili proizvode nedeterministički kreativni izlaz su namjerno isključene:
+Dimni testovi primjenjuju se na lekcije u kojima **implementirate agenta** čije se tekstne odgovore može
+provjeriti prema poznatom sadržaju. Namjerno su isključene lekcije koje su konceptualne, izvode se samo lokalno
+ili daju nedeterminističke kreativne rezultate:
 
-- **Lekcija 17 (Kreiranje lokalnih AI agenata)** radi u potpunosti na vašem radnom računalu s
-  Foundry Local i **ne** izlaže Foundry Responses endpoint, pa se ova
-  akcija ne primjenjuje. Validirajte ju pokretanjem bilježnice lokalno.
-- Lekcije o dizajn obrazcima i teoriji (02, 03, 06, 07, 09, 12) ne distribuiraju ni jednog
-  implementabilnog agenta za smoke-test.
+- **Lekcija 17 (Izrada lokalnih AI agenata)** izvodi se u cijelosti na vašoj radnoj stanici uz
+  Foundry Local i ne izlaže krajnju točku Foundry Responses, pa se ova
+  akcija ne primjenjuje. Provjerite je pokretanjem bilježnice lokalno.
+- Lekcije o obrascima dizajna i teoriji (02, 03, 06, 07, 09, 12) ne isporučuju nijednog
+  agenta koji se može implementirati i podvrgnuti dimnom testu.
 
-## Shema kataloga (brzi pregled)
+## Shema kataloga (kratki pregled)
 
-Svaki katalog je JSON dokument s gornjom razinom `tests` nizom. Svaki unos šalje
-jedan upit i provjerava odgovor:
+Svaki je katalog JSON dokument s poljem najviše razine `tests`. Svaki unos šalje zahtjev POST
+s jednim promptom i provjerava odgovor:
 
 | Polje | Značenje |
-|-------|----------|
-| `id` | Jedinstveni identifikator koraka ispisan u zapisniku. |
-| `description` | Svrha čitljiva ljudima. |
-| `prompt` | Poruka poslata agentu. |
-| `assertions.status` | Očekivani HTTP status (zadano 200). |
-| `assertions.contains_any` | Prođe ako odgovor sadrži bilo koji od ovih podnizova. |
-| `assertions.contains_all` | Prođe ako odgovor sadrži svaki podniz. |
-| `assertions.contains_none` | Prođe ako odgovor ne sadrži nijedan od ovih podnizova. |
-| `save_response_id_as` | Spremi id odgovora za kasniji višekorak. |
-| `use_previous_response_id` | Pošalji ovaj korak u lancu s prethodno spremljenim id-om odgovora. |
+|-------|---------|
+| `id` | Jedinstveni identifikator koraka koji se ispisuje u zapisniku. |
+| `description` | Svrha opisana razumljivim jezikom. |
+| `prompt` | Poruka poslana agentu. |
+| `assertions.status` | Očekivani HTTP status (zadano je 200). |
+| `assertions.contains_any` | Prolaz ako odgovor sadrži bilo koji od ovih podnizova. |
+| `assertions.contains_all` | Prolaz ako odgovor sadrži svaki od ovih podnizova. |
+| `assertions.contains_none` | Prolaz ako odgovor ne sadrži nijedan od ovih podnizova. |
+| `save_response_id_as` | Pohranjuje ID odgovora za kasniji korak s više izmjena. |
+| `use_previous_response_id` | Šalje ovaj korak povezan sa spremljenim ID-jem odgovora. |
 
-Provjere su neosjetljive na velika/mala slova i provjeravaju podnizove. Pogledajte
+Provjere su neosjetljive na velika i mala slova te traže podnizove. Pogledajte
 [dokumentaciju akcije](https://github.com/marketplace/actions/ai-smoke-test) za
-potpunu shemu, uključujući Foundry-jem upravljane resurse razgovora.
+cijelu shemu, uključujući resurse razgovora kojima upravlja Foundry.
 
 ---
 

@@ -1,67 +1,67 @@
-# Kreiranje lokalnih AI agenata pomoću Microsoft Foundry Local i Qwen
+# Izrada lokalnih AI agenata pomoću Microsoft Foundry Local i Qwena
 
-![Kreiranje lokalnih AI agenata](../../../translated_images/hr/lesson-17-thumbnail.f86434c595a408fc.webp)
+![Izrada lokalnih AI agenata](../../../translated_images/hr/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Prethodna lekcija je skalirala agente *prema gore* u oblak. Ova ih spušta *dolje* na jedan stroj. Na kraju ćete imati funkcionalnog inženjerskog asistenta koji rezonira, poziva alate, čita vaše datoteke i pretražuje vašu dokumentaciju — **bez ijednog poziva za izvođenje u oblaku.**
+Prethodna je lekcija agente skalirala *prema gore*, u oblak. Ova ih spušta *dolje*, na jedno računalo. Na kraju ćete imati funkcionalnog inženjerskog asistenta koji zaključuje, poziva alate, čita vaše datoteke i pretražuje vašu dokumentaciju — **bez ijednog poziva za zaključivanje u oblaku.**
 
 Zašto biste to željeli? Tri razloga koja se stalno pojavljuju u stvarnom inženjerskom radu:
 
-- **Privatnost.** Kod i dokumenti nikada ne izlaze s računala. Nijedan prompt, isječak ili podaci kupaca ne prelaze mrežnu granicu.
-- **Trošak.** Lokalno izvođenje nema trošak po tokenu. Možete iterirati cijeli dan za cijenu električne energije.
-- **Offline.** Na avionu, u sigurnom objektu ili tijekom ispada, agent i dalje funkcionira.
+- **Privatnost.** Kod i dokumenti nikad ne napuštaju računalo. Nijedan upit, isječak ni podaci o klijentima ne prelaze mrežnu granicu.
+- **Trošak.** Lokalno zaključivanje nema trošak po tokenu. Možete raditi iteracije cijeli dan uz trošak električne energije.
+- **Rad izvan mreže.** U avionu, u sigurnom objektu ili tijekom prekida rada agent i dalje funkcionira.
 
-Caka je u tome što mijenjate vrhunski oblačni model za **Mali jezični model (SLM)** koji se izvodi na vašem CPU-u, GPU-u ili NPU-u. Ova lekcija je o izgradnji agenata koji su *dobri* unutar tog ograničenja, a ne o pretvaranju da ograničenja nema.
+Kvaka je u tome što se odričete vrhunskog modela u oblaku u korist **malog jezičnog modela (SLM)** koji radi na vašem CPU-u, GPU-u ili NPU-u. Ova je lekcija o izradi agenata koji su *dobri* unutar tog ograničenja, a ne o pretvaranju da ograničenje ne postoji.
 
 ## Uvod
 
-Ova će lekcija pokriti:
+Ova će lekcija obraditi:
 
-- **Mali jezični modeli (SLM)** — što su oni, gdje briljiraju, a gdje ne.
-- **Microsoft Foundry Local** — runtime koji preuzima i servisira modele na uređaju putem **OpenAI kompatibilnog API-ja**.
-- **Qwen modeli za pozivanje funkcija** — SLM-ovi koji pouzdano proizvode pozive alata, što čini moguće lokalne *agente* (ne samo lokalni chat).
-- **Lokalni alati, lokalni RAG i lokalni MCP** — daju agentu sposobnost bez oblaka.
-- **Hibridni obrasci** — kada zadržati stvari lokalno, a kada posegnuti za oblakom.
+- **Male jezične modele (SLM-ove)** — što su, u čemu su izvrsni, a u čemu nisu.
+- **Microsoft Foundry Local** — okruženje za izvođenje koje preuzima modele i poslužuje ih na uređaju putem **API-ja kompatibilnog s OpenAI-jem**.
+- **Modele Qwen za pozivanje funkcija** — SLM-ove koji pouzdano generiraju pozive alata, što omogućuje lokalne *agente* (a ne samo lokalni razgovor).
+- **Lokalne alate, lokalni RAG i lokalni MCP** — omogućavanje rada agenta bez oblaka.
+- **Hibridne obrasce** — kada sve zadržati lokalno, a kada posegnuti za oblakom.
 
 ## Ciljevi učenja
 
-Nakon završetka ove lekcije, znat ćete kako:
+Nakon završetka ove lekcije znat ćete kako:
 
-- Objasniti kompromise SLM-ova i odabrati odgovarajuće lokalne scenarije za agenta.
-- Poslužiti Qwen model lokalno pomoću Foundry Local i povezati se na njega putem OpenAI kompatibilne točke pristupa.
-- Izgraditi agenta za pozivanje alata koji se u potpunosti izvodi na vašem radnom računalu.
-- Dodati lokalni RAG preko vlastitih dokumenata pomoću lokalne vektorske baze podataka (Chroma).
-- Povezati agenta s lokalnim MCP poslužiteljem i razmišljati o hibridnim lokalnim/oblačnim dizajnima.
+- Objasniti kompromise SLM-ova i odabrati prikladne slučajeve upotrebe lokalnih agenata.
+- Lokalno posluživati model Qwen pomoću Foundry Local i povezati se s njim putem krajnje točke kompatibilne s OpenAI-jem.
+- Izraditi agenta koji poziva alate i radi u potpunosti na vašoj radnoj stanici.
+- Dodati lokalni RAG nad vlastitim dokumentima pomoću lokalne vektorske baze podataka (Chroma).
+- Povezati agenta s lokalnim MCP poslužiteljem i promišljati o hibridnim lokalnim/oblačnim dizajnima.
 
 ## Preduvjeti
 
-Ova lekcija pretpostavlja da ste završili prethodne lekcije i da ste upoznati s:
+Ova lekcija pretpostavlja da ste završili prethodne lekcije i da se snalazite u sljedećem:
 
-- [Korištenje alata](../04-tool-use/README.md) (Lekcija 4) i [Agentic RAG](../05-agentic-rag/README.md) (Lekcija 5).
-- [Agentic protokoli / MCP](../11-agentic-protocols/README.md) (Lekcija 11).
-- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lekcija 14).
+- [Upotreba alata](../04-tool-use/README.md) (lekcija 4) i [agentski RAG](../05-agentic-rag/README.md) (lekcija 5).
+- [Agentski protokoli / MCP](../11-agentic-protocols/README.md) (lekcija 11).
+- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (lekcija 14).
 
-Također će vam trebati:
+Trebat će vam i:
 
-- Radna stanica za programere. **8 GB RAM-a je realan minimum**; 16 GB+ je ugodno. GPU ili NPU pomažu, ali nisu obavezni.
+- Radna stanica za razvoj. **8 GB RAM-a realni je minimum**; 16 GB ili više pruža ugodno iskustvo. GPU ili NPU pomaže, ali nije nužan.
 - Instaliran **Microsoft Foundry Local** (pogledajte odjeljak za postavljanje u nastavku).
-- Python 3.12+ i paketi iz repozitorija [`requirements.txt`](../../../requirements.txt), plus `foundry-local-sdk` (2.x), `openai` i `chromadb` za ovu lekciju.
+- Python 3.12+ i paketi iz repozitorija [`requirements.txt`](../../../requirements.txt), kao i `foundry-local-sdk` (2.x), `openai` i `chromadb` za ovu lekciju.
 
 ## Mali jezični modeli: pravi alat za lokalni rad
 
-Vrhunski oblačni model ima stotine milijardi parametara i podatkovni centar iza sebe. SLM ima nekoliko milijardi parametara i mora stati u RAM vašeg laptopa. Ta razlika postavlja jasna očekivanja.
+Vrhunski model u oblaku ima stotine milijardi parametara i podatkovni centar iza sebe. SLM ima nekoliko milijardi parametara i mora stati u RAM vašeg prijenosnog računala. Ta razlika postavlja jasna očekivanja.
 
 **SLM-ovi su dobri u:**
 
-- Struktuiranim, ograničenim zadacima — klasifikacija, ekstrakcija, sažimanje poznatog dokumenta.
-- **Pozivanje alata** — donošenje odluke koju funkciju pozvati i s kojim argumentima.
-- Brzoj, jeftinoj i privatnoj iteraciji nad vašim podacima.
+- Strukturiranim zadacima s jasno definiranim granicama — klasifikaciji, izdvajanju i sažimanju poznatog dokumenta.
+- **Pozivanju alata** — odlučivanju koju funkciju pozvati i s kojim argumentima.
+- Brzim, jeftinim i privatnim iteracijama na vašim vlastitim podacima.
 
 **SLM-ovi su slabiji u:**
 
-- Otvorenom, višeskakajućem rezoniranju preko velikog konteksta.
-- Općem znanju o svijetu (vidjeli su manje i više zaboravljaju).
+- Otvorenom zaključivanju s više koraka nad velikim kontekstom.
+- Širokom općem znanju (vidjeli su manje i više zaboravljaju).
 
-Pobjednička strategija za lokalne agente je dakle: **neka SLM orkestrira, a neka alati odrađuju težak posao.** Model ne treba *znati* vaš kod — treba znati kada pozvati `read_file` i `search_docs`. To se izravno uklapa u prednosti SLM-a.
+Stoga je pobjednička strategija za lokalne agente sljedeća: **neka SLM orkestrira, a neka alati odrade većinu posla.** Model ne mora *poznavati* vašu bazu koda — mora znati kada pozvati `read_file` i `search_docs`. To izravno iskorištava prednosti SLM-a.
 
 ```mermaid
 flowchart LR
@@ -77,13 +77,13 @@ flowchart LR
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** je lagani runtime koji preuzima, upravlja i servisira modele potpuno na vašem računalu. Njegova najvažnija značajka za nas jest da izlaže **OpenAI-kompatibilnu HTTP točku pristupa** — što znači da OpenAI SDK i Microsoft Agent Framework-ov OpenAI klijent rade preko nje samo promjenom `base_url`. Sve što ste naučili o stvaranju agenata prenosi se izravno; jedino što se premješta jest točka pristupa s oblaka na `localhost`.
+**Microsoft Foundry Local** lagano je okruženje za izvođenje koje preuzima, upravlja i poslužuje modele u potpunosti na vašem računalu. Za nas je najvažnije to što izlaže **HTTP krajnju točku kompatibilnu s OpenAI-jem** — što znači da OpenAI SDK i OpenAI klijent Microsoft Agent Frameworka rade s njom uz promjenu samo `base_url`. Sve što ste naučili o izradi agenata izravno se prenosi; samo se krajnja točka premješta iz oblaka u `localhost`.
 
-Foundry Local također automatski odabire najbolju verziju modela za vaš hardver — CPU, CUDA/GPU ili NPU build — tako da ne morate ručno optimizirati po stroju.
+Foundry Local također automatski odabire najbolju izvedbu modela za vaš hardver — izvedbu za CPU, CUDA/GPU ili NPU — pa ne morate ručno optimizirati za svako računalo.
 
 ### Postavljanje
 
-Instalirajte Foundry Local (pogledajte [dokumentaciju](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) za vaš OS), zatim potvrdite da radi:
+Instalirajte Foundry Local (u [dokumentaciji](https://learn.microsoft.com/azure/foundry-local/get-started) potražite upute za svoj OS), a zatim provjerite radi li:
 
 ```bash
 # Install (example; follow the docs for your platform)
@@ -95,13 +95,13 @@ foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Kada servis pokrene, imate lokalnu OpenAI-kompatibilnu točku pristupa (obično `http://localhost:PORT/v1`). Bilježnica koristi `foundry-local-sdk` za preuzimanje i učitavanje modela te za pokretanje same točke pristupa, zatim čita URL iz SDK-a, tako da ne morate ručno kodirati port.
+Kada se usluga pokrene, na raspolaganju vam je lokalna krajnja točka kompatibilna s OpenAI-jem (obično `http://localhost:PORT/v1`). Bilježnica koristi `foundry-local-sdk` za preuzimanje i učitavanje modela te za pokretanje same krajnje točke, a zatim čita URL iz SDK-a, tako da ne morate unaprijed zadati priključak.
 
-## Qwen pozivanje funkcija: zašto je važno
+## Pozivanje funkcija s Qwenom: zašto je važno
 
-Agent je agent samo ako može pozivati alate. Mnogi SLM-ovi mogu chatati, ali proizvode nepouzdane, neispravne pozive alata. **Qwen** modeli su trenirani za pozivanje funkcija i dosljedno emitiraj dobro oblikovane strukture poziva alata — i to je ono što lokalni chat model pretvara u lokalnog *agenta*.
+Agent je agent samo ako može pozivati alate. Mnogi SLM-ovi mogu razgovarati, ali generiraju nepouzdane, neispravno oblikovane pozive alata. Modeli **Qwen** trenirani su za pozivanje funkcija i dosljedno generiraju dobro oblikovane strukture poziva alata — upravo to lokalni model za razgovor pretvara u lokalnog *agenta*.
 
-Tijek je standardni loop za pozivanje alata koji već poznajete, samo što se izvodi na uređaju:
+Tijek rada standardna je petlja pozivanja alata koju već poznajete, samo što se izvršava na uređaju:
 
 ```mermaid
 sequenceDiagram
@@ -118,9 +118,9 @@ sequenceDiagram
 
 ## Lokalni RAG
 
-Pretraživanje dokumentacije je mjesto gdje lokalni agenti ispunjavaju svoju svrhu. Umjesto da se nadate da je SLM zapamtio dokumentaciju vašeg frameworka, ugrađujete te dokumente u **lokalnu vektorsku bazu podataka** i dopuštate agentu da dohvaća relevantne dijelove po potrebi.
+Pretraživanje dokumentacije mjesto je gdje lokalni agenti dokazuju svoju vrijednost. Umjesto da se nadate kako je SLM zapamtio dokumentaciju vašeg okvira, ugrađujete tu dokumentaciju u **lokalnu vektorsku bazu podataka** i dopuštate agentu da po potrebi dohvaća relevantne odlomke.
 
-Koristimo **Chromu**, ugrađenu vektorsku pohranu koja radi u procesu bez potrebe za poslužiteljem. Cijeli je pipeline lokalni: lokalni model ugradnje → lokalni vektori → lokalno dohvaćanje → lokalni SLM.
+Koristimo **Chromu**, ugrađenu vektorsku pohranu koja radi unutar procesa i ne zahtijeva upravljanje poslužiteljem. Cjevovod je u potpunosti lokalan: lokalni model za ugradnju → lokalni vektori → lokalno dohvaćanje → lokalni SLM.
 
 ```mermaid
 flowchart TB
@@ -132,26 +132,26 @@ flowchart TB
     A --> Ans[Grounded answer]
 ```
 
-Ovo je isti obrazac Agentic RAG iz Lekcije 5 — jedina promjena je da se svaki dio izvodi na vašem računalu.
+Riječ je o istom obrascu agentskog RAG-a iz lekcije 5 — jedina je promjena to što se svaka komponenta izvršava na vašem računalu.
 
 ## Lokalni MCP poslužitelji
 
-[MCP](../11-agentic-protocols/README.md) je transport, a ne oblačni servis. MCP poslužitelj može raditi kao lokalni proces na `stdio`, izlažući alate vašem agentu putem standardnog protokola. To vam omogućuje da ponovno koristite rastući ekosustav MCP poslužitelja — pristup datotečnom sustavu, git operacije, baze podataka — potpuno offline.
+[MCP](../11-agentic-protocols/README.md) je transportni mehanizam, a ne usluga u oblaku. MCP poslužitelj može se pokrenuti kao lokalni proces na `stdio` i izlagati alate vašem agentu putem standardnog protokola. Tako možete ponovno upotrijebiti sve veći ekosustav MCP poslužitelja — za pristup datotečnom sustavu, git operacije i upite prema bazama podataka — u potpunosti izvan mreže.
 
-Sigurnosni stav je drugačiji nego u oblaku, ali nije odsutan: lokalni MCP poslužitelj i dalje radi s korisničkim dozvolama, stoga ograničite što može dirati (direktorij projekta, a ne cijelu vašu početnu mapu) i tretirajte njegove izlaze kao ulaze za provjeru.
+Sigurnosni je pristup drukčiji nego u oblaku, ali sigurnost nije nevažna: lokalni MCP poslužitelj i dalje radi s dopuštenjima vašeg korisnika, pa ograničite što može dohvatiti (direktorij projekta, a ne cijelu vašu osobnu mapu) i njegove izlaze smatrajte ulaznim podacima koje treba provjeriti.
 
-## Hibridni obrasci oblak-i-lokalno
+## Hibridni obrasci rada u oblaku i lokalno
 
-Lokalno prvo ne znači isključivo lokalno. Zrela sustava usmjeravaju po osjetljivosti i težini:
+Lokalni pristup na prvom mjestu ne znači da se sve mora odvijati samo lokalno. Zreli sustavi usmjeravaju zahtjeve prema osjetljivosti i težini:
 
-| Situacija | Gdje se izvodi |
+| Situacija | Gdje se izvršava |
 | --- | --- |
-| Osjetljiv kod / podaci ili offline | **Lokalni SLM** |
-| Jednostavan, ograničen zadatak | **Lokalni SLM** (jeftino, brzo) |
-| Teško višestruko rezoniranje na neosjetljivim podacima | **Oblačni model** |
-| Sve tijekom ispada | **Lokalni SLM** (pristojan pad) |
+| Osjetljiv kod/podaci ili rad izvan mreže | **Lokalni SLM** |
+| Jednostavan zadatak s jasno definiranim granicama | **Lokalni SLM** (jeftin, brz) |
+| Zahtjevno zaključivanje s više koraka nad neosjetljivim podacima | **Model u oblaku** |
+| Sve, tijekom prekida rada | **Lokalni SLM** (graciozna degradacija) |
 
-To odražava ideju **usmjeravanja modela** iz Lekcije 16 — samo što je sada jedan od "modela" vaše vlastito računalo. Robusni dizajn se vraća na lokalno kad oblak nije dostupan, tako da agent degradira u kvaliteti umjesto da potpuno zakaže.
+To odražava ideju **usmjeravanja modela** iz lekcije 16 — osim što je jedan od „modela” sada vaše vlastito računalo. Robustan dizajn prelazi na lokalni rad kada oblak nije dostupan, pa se kvaliteta agenta smanjuje umjesto da agent potpuno prestane raditi.
 
 ```mermaid
 flowchart LR
@@ -166,19 +166,19 @@ flowchart LR
 
 ## Praktična vježba: lokalni inženjerski asistent
 
-Otvorite [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) i radite na njoj. Izgradit ćete **lokalnog inženjerskog asistenta** koji radi u potpunosti na vašem radnom računalu i može:
+Otvorite [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) i prođite kroz njega. Izradit ćete **lokalnog inženjerskog asistenta** koji radi u potpunosti na vašoj radnoj stanici i može:
 
-1. **Pozivati alate** — putem Qwen poziva funkcija preko Foundry Local.
-2. **Izvoditi lokalne datotečne operacije** — listati i čitati datoteke u direktoriju projekta.
-3. **Analizirati kod** — izvještavati osnovne metrike o izvornim datotekama.
-4. **Pretraživati dokumentaciju** — lokalni RAG preko mape dokumentacije s Chromom.
-5. **Koristiti MCP** — povezati se s lokalnim MCP poslužiteljem (s gracioznim preskakanjem ako nijedan nije konfiguriran).
+1. **Pozivati alate** — pozivanjem funkcija s Qwenom putem Foundry Local.
+2. **Izvoditi lokalne operacije s datotekama** — prikazati popis datoteka u direktoriju projekta i čitati ih.
+3. **Analizirati kod** — izvijestiti o osnovnim mjernim podacima za izvornu datoteku.
+4. **Pretraživati dokumentaciju** — lokalni RAG nad mapom s dokumentacijom pomoću Chrome.
+5. **Koristiti MCP** — povezati se s lokalnim MCP poslužiteljem (uz uredno preskakanje ako nijedan nije konfiguriran).
 
-Tijekom cijelog procesa ne koristi se nijedan oblačni poziv za izvođenje.
+Nigdje se ne koristi zaključivanje u oblaku.
 
-### Pregled koraka
+### Objašnjenje postupka
 
-Asistent se povezuje s Foundry Local preko OpenAI-kompatibilne točke pristupa, pa kôd agenta izgleda gotovo identično kao u lekcijama za oblak — samo se mijenja klijent:
+Asistent se povezuje s Foundry Local putem krajnje točke kompatibilne s OpenAI-jem, pa kod agenta izgleda gotovo jednako kao u lekcijama o oblaku — mijenja se samo klijent:
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -208,117 +208,117 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-Obratite pažnju na provjeru sandboxa — čak i lokalno, alat koji čita proizvoljne putanje je rizik. Bilježnica drži svaki alat ograničen na korijenski direktorij projekta.
+Obratite pozornost na provjeru izoliranog okruženja — čak i lokalno, alat koji čita proizvoljne putanje predstavlja rizik. Bilježnica ograničava svaki alat na jedan korijenski direktorij projekta.
 
 ## Provjera znanja
 
-Testirajte svoje razumijevanje prije prelaska na zadatak.
+Provjerite razumijevanje prije nego što prijeđete na zadatak.
 
-**1. Navedi dva konkretna razloga za pokretanje agenta lokalno, a ne u oblaku.**
+**1. Navedite dva konkretna razloga za pokretanje agenta lokalno umjesto u oblaku.**
 
 <details>
 <summary>Odgovor</summary>
 
-Bilo koja dva od: **privatnost** (kod i podaci nikada ne napuštaju stroj), **trošak** (nema naplate po tokenu) i **mogućnost rada offline** (radi bez mreže — u avionu, u sigurnom objektu ili tijekom ispada). Regulativna/pristupačna ograničenja koja zabranjuju slanje podataka van uređaja čest su razlog za privatnost.
+Bilo koja dva od sljedećih razloga: **privatnost** (kod i podaci nikad ne napuštaju računalo), **trošak** (nema troška zaključivanja po tokenu) i **mogućnost rada izvan mreže** (radi bez mreže — u avionu, sigurnom objektu ili tijekom prekida rada). Regulatorni zahtjevi ili zahtjevi usklađenosti koji zabranjuju slanje podataka izvan uređaja čest su razlog za važnost privatnosti.
 </details>
 
-**2. Koja je preporučena podjela posla između SLM-a i njegovih alata u lokalnom agentu i zašto?**
+**2. Kako je preporučljivo podijeliti posao između SLM-a i njegovih alata u lokalnom agentu i zašto?**
 
 <details>
 <summary>Odgovor</summary>
 
-Neka SLM **orkestrira** (odlučuje koji alat pozvati i s kojim argumentima), a **alati neka odrade težak posao** (čitanje datoteka, dohvat dokumenata, izračun rezultata). SLM-ovi su snažni u ograničenim odlukama poput odabira alata, ali slabiji u širokom znanju i dugom višeskakajućem rezoniranju, stoga oslanjanje na alate koristi njihovim prednostima.
+Neka SLM **orkestrira** (odlučuje koji alat pozvati i s kojim argumentima), a **alati neka odrade većinu posla** (čitaju datoteke, dohvaćaju dokumente, izračunavaju rezultate). SLM-ovi su dobri u odlukama s jasno definiranim granicama, poput odabira alata, ali su slabiji u širokom znanju i dugom zaključivanju s više koraka, pa oslanjanje na alate iskorištava njihove prednosti.
 </details>
 
-**3. Što omogućuje ponovno korištenje koda oblačnog agenta s Foundry Local?**
+**3. Što omogućuje ponovnu upotrebu koda agenta za oblak s Foundry Local?**
 
 <details>
 <summary>Odgovor</summary>
 
-Foundry Local izlaže **OpenAI-kompatibilnu HTTP točku pristupa**. OpenAI SDK i Agent Framework-ov OpenAI klijent rade preko nje samo promjenom `base_url` (i korištenjem lokalnog placeholder API ključa). Sve ostalo u kodu agenta ostaje isto.
+Foundry Local izlaže **HTTP krajnju točku kompatibilnu s OpenAI-jem**. OpenAI SDK i OpenAI klijent Agent Frameworka rade s njom ako promijenite samo `base_url` (i upotrijebite lokalni rezervni API ključ). Sve ostalo u kodu agenta ostaje isto.
 </details>
 
-**4. Zašto posebno koristimo Qwen model za pozivanje funkcija, a ne bilo koji SLM?**
+**4. Zašto konkretno koristimo Qwenov model za pozivanje funkcija, a ne bilo koji SLM?**
 
 <details>
 <summary>Odgovor</summary>
 
-Zato što agent mora proizvoditi pouzdane, pravilno oblikovane **pozive alata**. Mnogi SLM-ovi mogu chatati, ali emitiraju neispravne ili nedosljedne strukture poziva alata. Qwen modeli su trenirani za pozivanje funkcija i proizvode konzistentne pozive alata, što lokalni chat model pretvara u funkcionalnog lokalnog agenta.
+Zato što agent mora generirati pouzdane, dobro oblikovane **pozive alata**. Mnogi SLM-ovi mogu razgovarati, ali generiraju neispravne ili nedosljedne strukture poziva alata. Modeli Qwen trenirani su za pozivanje funkcija i dosljedno generiraju pozive alata, čime se lokalni model za razgovor pretvara u funkcionalnog lokalnog agenta.
 </details>
 
-**5. Koji se dijelovi u lokalnom RAG pipelineu izvode na stroju?**
+**5. Koje se komponente u lokalnom RAG cjevovodu izvršavaju na računalu?**
 
 <details>
 <summary>Odgovor</summary>
 
-Svi: model ugradnje, vektorska baza podataka (Chroma, na disku), korak dohvaćanja i SLM. Dokumenti se ugrađuju lokalno, pohranjuju lokalno, dohvaćaju lokalno i nad njima rezonira lokalni model — nijedan dio ne dira oblak.
+Sve: model za ugradnju, vektorska baza podataka (Chroma, na disku), korak dohvaćanja i SLM. Dokumenti se ugrađuju lokalno, pohranjuju lokalno i dohvaćaju lokalno, a zaključivanje se provodi lokalnim modelom — nijedna komponenta ne dotiče oblak.
 </details>
 
-**6. Lokalni MCP poslužitelj radi na vašem računalu. Znači li to automatski da je siguran? Koju mjeru opreza trebate i dalje poduzeti?**
+**6. Lokalni MCP poslužitelj radi na vašem računalu. Znači li to da je automatski siguran? Koju biste mjeru opreza ipak trebali poduzeti?**
 
 <details>
 <summary>Odgovor</summary>
 
-Ne. Lokalni MCP poslužitelj radi s korisničkim dozvolama, pa može pristupiti svemu što i vi možete. Ograničite ga na ono što treba (na primjer, jedan direktorij projekta, a ne cijelu početnu mapu) i tretirajte njegove izlaze kao ulaze koje treba validirati prije korištenja.
+Ne. Lokalni MCP poslužitelj radi s dopuštenjima vašeg korisnika, pa može pristupiti svemu čemu i vi možete. Ograničite ga na ono što mu je potrebno (primjerice, na jedan direktorij projekta umjesto na cijelu osobnu mapu) i njegove izlaze smatrajte ulaznim podacima koje treba provjeriti prije poduzimanja radnji.
 </details>
 
-**7. Opišite razuman hibridni pravilo usmjeravanja koje uključuje lokalni model.**
+**7. Opišite razumno pravilo hibridnog usmjeravanja koje uključuje lokalni model.**
 
 <details>
 <summary>Odgovor</summary>
 
-Usmjerite osjetljive ili offline zahtjeve lokalnom SLM-u; jednostavne i ograničene zadatke usmjerite lokalnom SLM-u radi brzine i troškova; teško višestruko rezoniranje na neosjetljivim podacima usmjerite oblačnom modelu; a vraćajte se na lokalni SLM ako oblak nije dostupan tako da agent degradira kvalitetu umjesto da zakaže. To je usmjeravanje modela (Lekcija 16) s lokalnim računalom kao jednim od modela.
+Usmjerite osjetljive zahtjeve ili zahtjeve izvan mreže na lokalni SLM; jednostavne zadatke s jasno definiranim granicama usmjerite na lokalni SLM radi brzine i uštede; zahtjevno zaključivanje s više koraka nad neosjetljivim podacima usmjerite na model u oblaku; a ako oblak nije dostupan, prijeđite na lokalni SLM kako bi se kvaliteta agenta postupno smanjila umjesto da agent prestane raditi. Riječ je o usmjeravanju modela (lekcija 16), pri čemu je lokalno računalo jedan od modela.
 </details>
 
-**8. Koji je realan minimalni broj GB RAM-a za pokretanje lokalnog agenta u ovoj lekciji i što više RAM-a donosi?**
+**8. Kolika je realna minimalna količina RAM-a za pokretanje lokalnog agenta u ovoj lekciji i što dobivate s više RAM-a?**
 
 <details>
 <summary>Odgovor</summary>
 
-Oko **8 GB** je realan minimum; 16 GB+ je ugodno. Više RAM-a omogućuje pokretanje većih, sposobnijih modela i držanje više konteksta u memoriji. GPU ili NPU ubrzavaju izvođenje, ali nisu potrebni — Foundry Local odabire CPU verziju ako nema dostupnih akceleratora.
+Realni minimum iznosi oko **8 GB**; 16 GB ili više pruža ugodno iskustvo. Više RAM-a omogućuje pokretanje većih i sposobnijih modela te zadržavanje većeg konteksta u memoriji. GPU ili NPU ubrzava zaključivanje, ali nije nužan — Foundry Local odabire izvedbu za CPU ako akcelerator nije dostupan.
 </details>
 
 ## Zadatak
 
-Proširite lokalnog inženjerskog asistenta u **lokalnog recenzenta dokumentacije** za mali projekt po vlastitom izboru (po potrebi koristite neku od lekcijskih mapa ovog repozitorija).
+Proširite lokalnog inženjerskog asistenta u **lokalnog pregledavatelja dokumentacije** za mali projekt po vlastitom izboru (ako želite, upotrijebite jednu od mapa s lekcijama iz ovog repozitorija).
 
-Vaša prijava treba:
+Vaš zadatak treba:
 
-1. **Indeksirati stvarnu mapu dokumentacije/koda** u Chromu (najmanje pet datoteka).
-2. **Dodajte `find_todos` alat** koji skenira projekt za komentare `TODO`/`FIXME` i vraća ih s datotekom i brojem linije — uz isti sandbox provjeru kao `read_file`.
-3. **Postavite agentu tri pitanja** koja ga prisiljavaju na kombiniranje alata: jedno čisto RAG pitanje, jedno koje zahtijeva čitanje određene datoteke i jedno koje traži TODO-e.
-4. **Izmjerite to**: mjerenje trajanja svakog od tri odgovora i zabilježite ih u markdown ćeliji. Komentirajte je li latencija prihvatljiva za vaš predviđeni radni tijek.
+1. **Indeksirati stvarnu mapu s dokumentacijom/kodom** u Chromi (najmanje pet datoteka).
+2. **Dodajte alat `find_todos`** koji pregledava projekt u potrazi za komentarima `TODO`/`FIXME` i vraća ih zajedno s nazivom datoteke i brojem retka — uz istu provjeru sandboxa kao `read_file`.
+3. **Postavite agentu tri pitanja** koja ga primoravaju na kombiniranje alata: jedno pitanje koje se oslanja isključivo na RAG, jedno koje zahtijeva čitanje određene datoteke i jedno koje zahtijeva pronalaženje TODO-ova.
+4. **Izmjerite**: zabilježite vrijeme potrebno za svaki od triju odgovora u ćeliji Markdowna. Napišite je li latencija prihvatljiva za predviđeni tijek rada.
 
-Zatim napišite kratak odlomak o **što biste premjestili u oblak, a što biste zadržali lokalno** za ovog recenzenta i zašto. Procjenjuje se jesu li lokalne komponente ispravno povezane i je li vaše hibridno rezoniranje ispravno — ne kvaliteta modela.
+Zatim napišite kratak odlomak o tome **što biste za ovog preglednika premjestili u oblak, a što biste zadržali lokalno** i zašto. Procjenjuje se jesu li lokalne komponente ispravno povezane i je li vaše hibridno zaključivanje utemeljeno — a ne kvaliteta modela.
 
 ## Sažetak
 
-U ovoj ste lekciji izgradili agenta koji radi u potpunosti na vašem vlastitom računalu:
+U ovoj ste lekciji izradili agenta koji se u cijelosti izvodi na vašem računalu:
 
-- **SLM-ovi** žrtvuju širinu za privatnost, cijenu i rad bez interneta — i sjajni su kada **orkestriraju alate** umjesto da sami nose sva znanja.
-- **Foundry Local** pokreće modele na uređaju iza **OpenAI-kompatibilnog endpointa**, pa vaš kod cloud agenta prelazi s jednom promjenom linije.
-- **Qwen modeli s funkcijskim pozivima** omogućuju pouzdano lokalno pozivanje alata — a time i lokalnih *agenta*.
-- **Lokalni RAG** (Chroma) i **lokalni MCP** daju agentu sposobnosti bez napuštanja računala.
-- **Hibridni obrasci** omogućuju usmjeravanje prema osjetljivosti i složenosti, s lokalnim kao gracioznim rezervnim rješenjem.
+- **SLM-ovi** mijenjaju širinu primjene za privatnost, trošak i izvanmrežni rad — a posebno su dobri kad **orkestriraju alate** umjesto da sami pohranjuju svo znanje.
+- **Foundry Local** pokreće modele na uređaju putem **krajnje točke kompatibilne s OpenAI-jem**, pa se vaš kod agenta u oblaku može prenijeti jednom izmjenom retka.
+- **Qwenovi modeli za pozivanje funkcija** omogućuju pouzdano lokalno pozivanje alata — a time i lokalne *agente*.
+- **Lokalni RAG** (Chroma) i **lokalni MCP** agentu daju mogućnosti bez napuštanja računala.
+- **Hibridni obrasci** omogućuju usmjeravanje prema osjetljivosti i težini, uz lokalni sustav kao jednostavnu rezervnu opciju.
 
-Ovim je dovršen put implementacije: Lekcija 16 skalirala je agente u Microsoft Foundry, a ova ih je lekcija skalirala na jedno radno mjesto. Sljedeća se lekcija bavi sigurnošću implementiranih agenata.
+Time se zaokružuje ciklus implementacije: u Lekciji 16 proširili ste agente u Microsoft Foundry, a u ovoj ste ih lekciji sveli na jednu radnu stanicu. Sljedeća lekcija bavi se zaštitom implementiranih agenata.
 
 ## Dodatni resursi
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Microsoft Foundry Local dokumentacija</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry dokumentacija</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Dokumentacija za Microsoft Foundry Local</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentacija za Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Documentation za Qwen pozivanje funkcija</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Dokumentacija za Qwenovo pozivanje funkcija</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
-- <a href="https://docs.trychroma.com/" target="_blank">Chroma vektorska baza podataka</a>
+- <a href="https://docs.trychroma.com/" target="_blank">Vektorska baza podataka Chroma</a>
 
 ## Prethodna lekcija
 
-[Deploying Scalable Agents](../16-deploying-scalable-agents/README.md)
+[Implementacija skalabilnih agenata](../16-deploying-scalable-agents/README.md)
 
 ## Sljedeća lekcija
 
-[Securing AI Agents](../18-securing-ai-agents/README.md)
+[Zaštita AI agenata](../18-securing-ai-agents/README.md)
 
 ---
 

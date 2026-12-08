@@ -1,44 +1,44 @@
 [![Pouzdani AI agenti](../../../translated_images/hr/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Kliknite na gornju sliku za pregled video lekcije)_
+> _(Kliknite gornju sliku da biste pogledali videozapis ove lekcije)_
 
 # Izgradnja pouzdanih AI agenata
 
 ## Uvod
 
-Ova lekcija će obuhvatiti:
+U ovoj ćemo lekciji obraditi:
 
 - Kako izgraditi i implementirati sigurne i učinkovite AI agente
-- Važne sigurnosne aspekte prilikom razvoja AI agenata.
-- Kako održavati privatnost podataka i korisnika tijekom razvoja AI agenata.
+- Važna sigurnosna pitanja pri razvoju AI agenata.
+- Kako zaštititi podatke i privatnost korisnika pri razvoju AI agenata.
 
 ## Ciljevi učenja
 
-Nakon završetka ove lekcije, znat ćete kako:
+Nakon završetka ove lekcije znat ćete kako:
 
-- Identificirati i ublažiti rizike pri kreiranju AI agenata.
-- Implementirati sigurnosne mjere za pravilan menadžment podataka i pristupa.
-- Kreirati AI agente koji održavaju privatnost podataka i pružaju kvalitetno korisničko iskustvo.
+- Prepoznati i ublažiti rizike pri izradi AI agenata.
+- Uvesti sigurnosne mjere kako bi se osiguralo pravilno upravljanje podacima i pristupom.
+- Izraditi AI agente koji štite privatnost podataka i pružaju kvalitetno korisničko iskustvo.
 
 ## Sigurnost
 
-Prvo pogledajmo kako graditi sigurne agentske aplikacije. Sigurnost znači da AI agent djeluje kako je zamišljeno. Kao kreatori agentskih aplikacija imamo metode i alate za maksimiziranje sigurnosti:
+Pogledajmo najprije kako izraditi sigurne agentske aplikacije. Sigurnost znači da AI agent radi onako kako je predviđeno. Kao graditelji agentskih aplikacija, na raspolaganju su nam metode i alati kojima možemo povećati sigurnost:
 
-### Izgradnja okvira sustavne poruke
+### Izrada okvira za sistemsku poruku
 
-Ako ste ikada izrađivali AI aplikaciju koristeći velike jezične modele (LLM), znate koliko je važno dizajnirati robustan sustavni prompt ili sustavnu poruku. Ti prompti postavljaju meta pravila, upute i smjernice za način na koji će LLM komunicirati s korisnikom i podacima.
+Ako ste ikada izradili AI aplikaciju pomoću velikih jezičnih modela (LLM-ova), znate koliko je važno osmisliti robusni sistemski upit ili sistemsku poruku. Ti upiti određuju metapravila, upute i smjernice prema kojima će LLM komunicirati s korisnikom i podacima.
 
-Za AI agente, sustavni prompt je još važniji jer će AI agenti trebati vrlo specifične upute za dovršetak zadataka koje smo im dizajnirali.
+Za AI agente sistemski je upit još važniji jer će AI agentima trebati vrlo precizne upute za izvršavanje zadataka koje smo za njih osmislili.
 
-Za stvaranje skalabilnih sustavnih promptova možemo koristiti okvir sustavnih poruka za izgradnju jednog ili više agenata u našoj aplikaciji:
+Za izradu skalabilnih sistemskih upita možemo koristiti okvir za sistemske poruke koji služi za izradu jednog agenta ili više njih u našoj aplikaciji:
 
-![Izgradnja okvira sustavne poruke](../../../translated_images/hr/system-message-framework.3a97368c92d11d68.webp)
+![Izrada okvira za sistemsku poruku](../../../translated_images/hr/system-message-framework.3a97368c92d11d68.webp)
 
-#### Korak 1: Izradite meta sustavnu poruku 
+#### 1. korak: Izrada metaprompta za sistemsku poruku 
 
-Meta prompt će koristiti LLM za generiranje sustavnih poruka za agente koje kreiramo. Dizajniramo ga kao predložak tako da možemo efikasno kreirati više agenata po potrebi.
+Metaprompt će LLM koristiti za generiranje sistemskih upita za agente koje izrađujemo. Osmislit ćemo ga kao predložak kako bismo po potrebi mogli učinkovito izraditi više agenata.
 
-Evo primjera meta sustavne poruke koju bismo dali LLM-u:
+Evo primjera metaprompta za sistemsku poruku koji bismo dali LLM-u:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Korak 2: Izradite osnovni prompt
+#### 2. korak: Izrada osnovnog upita
 
-Sljedeći korak je izraditi osnovni prompt koji opisuje AI agenta. Trebali biste uključiti ulogu agenta, zadatke koje agent treba izvršiti i ostale odgovornosti agenta.
+Sljedeći je korak izrada osnovnog upita koji opisuje AI agenta. Trebali biste navesti ulogu agenta, zadatke koje će agent izvršavati i sve ostale odgovornosti agenta.
 
 Evo primjera:
 
@@ -57,11 +57,11 @@ Evo primjera:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Korak 3: Dostavite osnovnu sustavnu poruku LLM-u
+#### 3. korak: Davanje osnovne sistemske poruke LLM-u
 
-Sada možemo optimizirati ovu sustavnu poruku dajući meta sustavnu poruku kao osnovu i našu osnovnu sustavnu poruku.
+Sada možemo optimizirati ovu sistemsku poruku tako da kao sistemsku poruku zadamo metaprompt za sistemsku poruku i našu osnovnu sistemsku poruku.
 
-To će proizvesti sustavnu poruku bolje osmišljenu za vođenje naših AI agenata:
+Tako ćemo dobiti sistemsku poruku koja je bolje osmišljena za usmjeravanje naših AI agenata:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,73 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Korak 4: Iterirajte i poboljšajte
+#### 4. korak: Ponavljanje i poboljšavanje
 
-Vrijednost ovog okvira sustavnih poruka je u mogućnosti skalabilnog stvaranja poruka za više agenata te poboljšanje vaših sustavnih poruka tijekom vremena. Rijetko kad će vaša sustavna poruka raditi savršeno prvi put za vaš kompletan slučaj upotrebe. Mogućnost izvršavanja malih prilagodbi i poboljšanja mijenjanjem osnovne sustavne poruke i pokretanjem kroz sustav omogućuje usporedbu i evaluaciju rezultata.
+Vrijednost ovog okvira za sistemske poruke leži u tome što olakšava skaliranje izrade sistemskih poruka za više agenata te omogućuje njihovo kontinuirano poboljšavanje. Rijetko će se dogoditi da sistemska poruka iz prve odgovara cijelom vašem slučaju upotrebe. Mogućnost unošenja malih prilagodbi i poboljšanja izmjenom osnovne sistemske poruke i njezinim ponovnim pokretanjem kroz sustav omogućit će vam usporedbu i procjenu rezultata.
 
 ## Razumijevanje prijetnji
 
-Da biste izgradili pouzdane AI agente, važno je razumjeti i ublažiti rizike i prijetnje vašem AI agentu. Pogledajmo samo neke različite prijetnje AI agentima i kako se bolje planirati i pripremiti za njih.
+Za izradu pouzdanih AI agenata važno je razumjeti i ublažiti rizike i prijetnje kojima je vaš AI agent izložen. Pogledajmo samo neke od različitih prijetnji AI agentima i načine na koje se možete bolje planirati i pripremiti za njih.
 
 ![Razumijevanje prijetnji](../../../translated_images/hr/understanding-threats.89edeada8a97fc0f.webp)
 
-### Zadatak i upute
+### Zadaci i upute
 
-**Opis:** Napadači pokušavaju promijeniti upute ili ciljeve AI agenta putem promptova ili manipuliranja ulazima.
+**Opis:** Napadači pokušavaju promijeniti upute ili ciljeve AI agenta pomoću prompta ili manipuliranjem ulaznim podacima.
 
-**Ublažavanje**: Izvedite provjere valjanosti i filtre ulaza kako biste otkrili potencijalno opasne promptove prije nego što ih AI agent procesuira. Budući da ovi napadi obično zahtijevaju čestu interakciju s agentom, ograničavanje broja okretaja u razgovoru još je jedan način za sprječavanje ovakvih napada.
+**Mjere ublažavanja**: Provedite provjere valjanosti i filtre ulaznih podataka kako biste otkrili potencijalno opasne upite prije nego što ih AI agent obradi. Budući da ti napadi obično zahtijevaju čestu interakciju s agentom, ograničavanje broja poteza u razgovoru još je jedan način sprječavanja takvih napada.
 
 ### Pristup kritičnim sustavima
 
-**Opis**: Ako AI agent ima pristup sustavima i servisima koji pohranjuju osjetljive podatke, napadači mogu kompromitirati komunikaciju između agenta i tih servisa. To mogu biti direktni napadi ili indirektni pokušaji dobivanja informacija o tim sustavima putem agenta.
+**Opis**: Ako AI agent ima pristup sustavima i uslugama u kojima se pohranjuju osjetljivi podaci, napadači mogu kompromitirati komunikaciju između agenta i tih usluga. To mogu biti izravni napadi ili neizravni pokušaji prikupljanja informacija o tim sustavima putem agenta.
 
-**Ublažavanje**: AI agenati trebaju imati pristup sustavima samo prema potrebi kako bi se spriječili ovakvi napadi. Komunikacija između agenta i sustava također treba biti sigurna. Implementacija autentifikacije i kontrole pristupa dodatno štiti ove informacije.
+**Mjere ublažavanja**: AI agenti trebali bi imati pristup sustavima samo kada je to nužno, kako bi se spriječile takve vrste napada. Komunikacija između agenta i sustava također bi trebala biti sigurna. Uvođenje provjere autentičnosti i kontrole pristupa još je jedan način zaštite tih informacija.
 
-### Preopterećenje resursa i servisa
+### Preopterećenje resursa i usluga
 
-**Opis:** AI agenti mogu pristupiti različitim alatima i servisima za izvršenje zadataka. Napadači mogu iskoristiti ovu mogućnost da napadnu te servise slanjem velikog broja zahtjeva preko AI agenta, što može rezultirati kvarovima sustava ili visokim troškovima.
+**Opis:** AI agenti mogu pristupati različitim alatima i uslugama radi izvršavanja zadataka. Napadači mogu iskoristiti tu mogućnost za napad na te usluge slanjem velikog broja zahtjeva putem AI agenta, što može uzrokovati kvarove sustava ili velike troškove.
 
-**Ublažavanje:** Implementirajte politike koje ograničavaju broj zahtjeva koje AI agent može poslati servisu. Ograničavanje broja okretaja razgovora i zahtjeva prema vašem AI agentu dodatno sprječava takve napade.
+**Mjere ublažavanja:** Uvedite pravila kojima se ograničava broj zahtjeva koje AI agent može poslati usluzi. Ograničavanje broja poteza u razgovoru i zahtjeva upućenih vašem AI agentu još je jedan način sprječavanja takvih napada.
 
 ### Trovanje baze znanja
 
-**Opis:** Ova vrsta napada ne cilja izravno AI agenta, već bazu znanja i druge servise koje AI agent koristi. To može uključivati korupciju podataka ili informacija koje AI agent koristi za izvršenje zadataka, što vodi do pristranih ili neželjenih odgovora korisniku.
+**Opis:** Ova vrsta napada nije usmjerena izravno na AI agenta, već na bazu znanja i druge usluge koje će AI agent koristiti. To može uključivati oštećivanje podataka ili informacija koje će AI agent koristiti za izvršavanje zadatka, što dovodi do pristranih ili neželjenih odgovora korisniku.
 
-**Ublažavanje:** Redovito provjeravajte podatke koje AI agent koristi u svojim radnim tokovima. Osigurajte da pristup tim podacima bude siguran i da ih mijenjaju samo pouzdane osobe kako biste izbjegli takav napad.
+**Mjere ublažavanja:** Redovito provjeravajte podatke koje će AI agent upotrebljavati u svojim tijekovima rada. Osigurajte da je pristup tim podacima siguran i da ih mogu mijenjati samo osobe od povjerenja kako biste izbjegli takvu vrstu napada.
 
-### Kaskadni pogreške
+### Lančane pogreške
 
-**Opis:** AI agenti koriste različite alate i servise za izvršavanje zadataka. Pogreške uzrokovane napadačima mogu dovesti do kvarova drugih sustava s kojima je AI agent povezan, što proširuje napad i otežava otklanjanje problema.
+**Opis:** AI agenti pristupaju raznim alatima i uslugama radi izvršavanja zadataka. Pogreške koje uzrokuju napadači mogu dovesti do kvarova u drugim sustavima s kojima je AI agent povezan, čime se napad može proširiti i postati ga teže otkloniti.
 
-**Ublažavanje**: Jedan način da se to izbjegne jest da AI agent djeluje u ograničenom okruženju, poput izvršavanja zadataka unutar Docker kontejnera, kako bi se spriječili izravni napadi na sustav. Kreiranje rezervnih mehanizama i logike ponovnog pokušaja kada sustavi odgovore pogreškom dodatno sprječava veće kvarove.
+**Mjere ublažavanja**: Jedan od načina za izbjegavanje toga jest ograničiti okruženje u kojem AI agent radi, primjerice tako da zadatke izvršava u Dockerovu spremniku, čime se sprječavaju izravni napadi na sustav. Izrada rezervnih mehanizama i logike ponovnog pokušaja kada određeni sustavi vrate pogrešku još je jedan način sprječavanja većih kvarova sustava.
 
 ## Čovjek u petlji
 
-Još jedan učinkovit način za izgradnju pouzdanih sustava AI agenata je korištenje koncepta čovjeka u petlji. To stvara tok u kojem korisnici mogu davati povratne informacije agentima tijekom izvođenja. Korisnici u biti djeluju kao agenti u sustavu s više agenata pružajući odobrenje ili zaustavljanje procesa.
+Još jedan učinkovit način izrade pouzdanih sustava AI agenata jest primjena pristupa s čovjekom u petlji. Time se stvara tijek rada u kojem korisnici tijekom izvođenja mogu davati povratne informacije agentima. Korisnici u biti djeluju kao agenti u sustavu s više agenata tako što odobravaju ili prekidaju proces koji je u tijeku.
 
 ![Čovjek u petlji](../../../translated_images/hr/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Evo isječak koda korištenjem Microsoft Agent Frameworka koji pokazuje kako se ovaj koncept implementira:
+Evo isječka koda koji prikazuje implementaciju tog koncepta pomoću okvira Microsoft Agent Framework:
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Kreirajte pružatelja usluge s odobrenjem čovjeka u petlji
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Kreirajte agenta s korakom odobrenja od strane čovjeka
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Korisnik može pregledati i odobriti odgovor
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -190,31 +190,31 @@ else:
 
 ## Zaključak
 
-Izgradnja pouzdanih AI agenata zahtijeva pažljivo planiranje, robusne sigurnosne mjere i kontinuirano poboljšavanje. Implementacijom strukturiranih meta prompt sistema, razumijevanjem potencijalnih prijetnji i primjenom strategija ublažavanja, razvijatelji mogu stvoriti AI agente koji su sigurni i učinkoviti. Nadalje, uključivanje čovjeka u petlju osigurava da AI agenti ostanu usklađeni s potrebama korisnika uz minimiziranje rizika. Kako AI nastavlja evoluirati, održavanje proaktivnog pristupa sigurnosti, privatnosti i etičkim pitanjima bit će ključno za izgradnju povjerenja i pouzdanosti u AI-pokretanih sustavima.
+Izrada pouzdanih AI agenata zahtijeva pažljivo osmišljavanje, robusne sigurnosne mjere i kontinuirano ponavljanje. Primjenom strukturiranih sustava metapromptova, razumijevanjem mogućih prijetnji i strategijama za njihovo ublažavanje razvojni inženjeri mogu stvoriti AI agente koji su i sigurni i učinkoviti. Uz to, pristup s čovjekom u petlji osigurava da AI agenti i dalje budu usklađeni s potrebama korisnika, a istodobno smanjuje rizike. Kako se AI nastavlja razvijati, proaktivan pristup sigurnosti, privatnosti i etičkim pitanjima bit će ključan za izgradnju povjerenja u sustave koji se temelje na AI-ju i osiguravanje njihove pouzdanosti.
 
 ## Primjeri koda
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Demonstracija sustava meta prompta - okvira sustavne poruke, korak po korak.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Provjere odobrenja prije akcije, kategorizacija rizika i zapisivanje revizije za pouzdane agente.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Demonstracija okvira za metaprompt i sistemsku poruku, korak po korak.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Pouzdani agenti uz odobrenja prije radnji, razvrstavanje rizika po razinama i zapisivanje revizijskog traga.
 
-### Imate više pitanja o izgradnji pouzdanih AI agenata?
+### Imate još pitanja o izradi pouzdanih AI agenata?
 
-Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) da biste se upoznali s drugim polaznicima, sudjelovali u radnim satima i dobili odgovore na pitanja o AI agentima.
+Pridružite se poslužitelju [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kako biste upoznali druge polaznike, sudjelovali u terminima otvorenih konzultacija i dobili odgovore na pitanja o AI agentima.
 
 ## Dodatni resursi
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Pregled odgovornog korištenja AI</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Evaluacija generativnih AI modela i AI aplikacija</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Sigurnosne sustavne poruke</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Predložak procjene rizika</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Odgovorna umjetna inteligencija za Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluacija i vidljivost u Microsoft Foundryju</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Sigurnosne sistemske poruke</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Predložak za procjenu rizika</a>
 
 ## Prethodna lekcija
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[Agentski RAG](../05-agentic-rag/README.md)
 
 ## Sljedeća lekcija
 
-[Dizajn obrazaca planiranja](../07-planning-design/README.md)
+[Obrazac dizajna planiranja](../07-planning-design/README.md)
 
 ---
 

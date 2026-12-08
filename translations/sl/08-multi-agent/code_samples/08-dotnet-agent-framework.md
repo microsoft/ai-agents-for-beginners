@@ -1,51 +1,55 @@
-# 🤝 Podjetniški sistemi za večagentna delovna toka (.NET)
+# 🤝 Sistemi potekov dela z več agenti za podjetja (.NET)
 
-## 📋 Cilji učenja
+## 📋 Učni cilji
 
-Ta zvezek prikazuje, kako zgraditi sofisticirane večagentne sisteme podjetniške ravni z uporabo Microsoft Agent Framework v .NET z Azure OpenAI (Responses API). Naučili se boste usklajevati več specializiranih agentov, ki delujejo skupaj prek strukturiranih delovnih tokov, pri čemer boste izkoristili podjetniške zmogljivosti .NET za produkcijsko pripravljene rešitve.
+Ta zvezek prikazuje, kako z Microsoft Agent Framework v .NET in Microsoft Foundry (Responses API) zgraditi dovršene sisteme z več agenti za podjetja. Naučili se boste orkestrirati več specializiranih agentov, ki sodelujejo v strukturiranih potekih dela, ter izkoristiti funkcije .NET za podjetja za rešitve, pripravljene za produkcijsko okolje.
 
-**Podjetniške zmogljivosti večagentnih sistemov, ki jih boste razvili:**
-- 👥 **Sodelovanje agentov**: Varnost tipov pri koordinaciji agentov z validacijo ob prevajanju
-- 🔄 **Orkestracija delovnih tokov**: Deklarativna definicija delovnega toka z uporabo asinhronih vzorcev .NET
-- 🎭 **Specializacija vlog**: Močno tipizirane osebnosti agentov in področja strokovnosti
-- 🏢 **Podjetniška integracija**: Produkcijsko pripravljeni vzorci z nadzorom in obravnavo napak
+**Zgradili boste sisteme z več agenti za podjetja, ki omogočajo:**
+- 👥 **Sodelovanje agentov**: tipsko varno usklajevanje agentov s preverjanjem med prevajanjem
+- 🔄 **Orkestracija potekov dela**: deklarativna opredelitev poteka dela z asinhronimi vzorci .NET
+- 🎭 **Specializacija vlog**: osebnosti agentov in področja strokovnega znanja z močno določenimi tipi
+- 🏢 **Integracija v podjetniška okolja**: vzorci, pripravljeni za produkcijsko okolje, z nadzorom in obravnavo napak
 
-## ⚙️ Zahteve in nastavitev
+## ⚙️ Predpogoji in nastavitev
+
+Agenti v tem vzorcu se izvajajo v procesu. Za sklepanje modela kličejo projektni Responses API; v Foundryju niso registrirane različice agentov. Pripete različice paketov SDK označujejo nekatere tipe Responses in orodij kot eksperimentalne; primeri se tem opozorilom izrecno odpovejo.
 
 **Razvojno okolje:**
-- .NET 9.0 SDK ali višja različica
-- Visual Studio 2022 ali VS Code z razširitvijo za C#
-- Azure naročnina (za trajne agente)
+- .NET 10 SDK ali novejši
+- Visual Studio s podporo za .NET 10 ali VS Code z razširitvijo C#
+- Projekt Microsoft Foundry z uvedbo modela, ki podpira Responses; prijavite se z `az login`
 
-**Zahtevani NuGet paketi:**
+**Zahtevani paketi NuGet:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Konfiguracija okolja** (spremenljivke lupine ali datoteka `.env`, ki ni sledena):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Vzorec kode
 
-Celotna delujoča koda za to lekcijo je na voljo v pripadajoči C# datoteki: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Celotna delujoča koda za to lekcijo je na voljo v priloženi datoteki C#: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Za zagon vzorca:
 
 ```bash
-# Naredite datoteko izvršljivo (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Zaženite primer
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-Ali z uporabo .NET CLI:
+Ali pa uporabite .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
@@ -53,33 +57,33 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Kaj prikazuje ta vzorec
 
-Ta večagentni sistem delovnega toka ustvari storitev za priporočila v hotelskem potovanju z dvema specializiranima agentoma:
+Ta sistem poteka dela z več agenti ustvari storitev za priporočila hotelov in potovanj z dvema specializiranima agentoma:
 
-1. **FrontDesk agent**: Potovalni agent, ki nudi priporočila za dejavnosti in lokacije
-2. **Concierge agent**: Pregleduje priporočila za zagotavljanje pristnih, neturističnih doživetij
+1. **Agent FrontDesk**: Potovalni agent, ki priporoča dejavnosti in lokacije
+2. **Agent Concierge**: Pregleduje priporočila in skrbi, da ponujajo pristna doživetja, ki niso turistična
 
-Agenti delujejo skupaj v delovnem toku, kjer:
-- FrontDesk agent prejme začetno potovalno zahtevo
-- Concierge agent pregleda in izpopolni priporočilo
-- Delovni tok pretaka odgovore v realnem času
+Agenta sodelujeta v poteku dela, v katerem:
+- Agent FrontDesk prejme začetno potovalno zahtevo
+- Agent Concierge pregleda in izboljša priporočilo
+- Potek dela sproti pretaka odgovore
 
 ## Ključni pojmi
 
-### Koordinacija agentov
-Vzorec prikazuje varno tipizirano koordinacijo agentov z uporabo Microsoft Agent Framework z validacijo ob prevajanju.
+### Usklajevanje agentov
+Vzorec prikazuje tipsko varno usklajevanje agentov z Microsoft Agent Framework s preverjanjem med prevajanjem.
 
-### Orkestracija delovnih tokov
-Uporablja deklarativno definicijo delovnega toka z asinhronimi vzorci .NET za povezovanje več agentov v cevovod.
+### Orkestracija potekov dela
+Za povezovanje več agentov v cevovod uporablja deklarativno opredelitev poteka dela z asinhronimi vzorci .NET.
 
-### Pretakanje odgovorov
-Izvaja pretakanje odgovorov agentov v realnem času z uporabo asinhronih enumerable in dogodkovno arhitekturo.
+### Pretočno podajanje odgovorov
+Uporablja asinhrone enumerabilne zbirke in arhitekturo, ki temelji na dogodkih, za sprotno pretočno podajanje odgovorov agentov.
 
-### Podjetniška integracija
-Prikazuje produkcijsko pripravljene vzorce, vključno z:
-- Nastavitvijo okolijskih spremenljivk
+### Integracija v podjetniška okolja
+Prikazuje vzorce, pripravljene za produkcijsko okolje, vključno z:
+- Konfiguracija spremenljivk okolja
 - Varno upravljanje poverilnic
-- Obravo napak
-- Asinhrono procesiranje dogodkov
+- Obravnava napak
+- Asinhrona obdelava dogodkov
 
 ---
 

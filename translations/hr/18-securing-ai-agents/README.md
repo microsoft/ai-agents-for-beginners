@@ -1,55 +1,55 @@
-[Pogledajte video lekcije: Sigurnost AI agenata pomoću kriptografskih potvrda](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Pogledajte video lekcije: Zaštita AI agenata kriptografskim potvrdama](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Video lekcije i sličica bit će dodani od strane Microsoftovog tima za sadržaj nakon spajanja, u skladu sa obrascem lekcija 14 / 15.)_
+> _(Video lekcije i minijaturu dodat će Microsoftov tim za sadržaj nakon spajanja, prema obrascu lekcija 14 / 15.)_
 
-# Sigurnost AI agenata pomoću kriptografskih potvrda
+# Zaštita AI agenata kriptografskim potvrdama
 
 ## Uvod
 
-Ova lekcija će obuhvatiti:
+U ovoj ćete lekciji naučiti:
 
-- Zašto su audit staze za AI agente važne za usklađenost, otklanjanje pogrešaka i povjerenje.
-- Što je kriptografska potvrda i kako se razlikuje od nesignirane zapisne linije.
-- Kako proizvesti potpisanu potvrdu za poziv alata agenta u običnom Pythonu.
-- Kako offline verificirati potvrdu i otkriti manipulaciju.
-- Kako povezati potvrde lancem tako da uklanjanje ili promjena redoslijeda jedne prekida lanac.
-- Što potvrde dokazuju i što eksplicitno ne dokazuju.
+- Zašto su revizijski tragovi za AI agente važni za usklađenost, otklanjanje pogrešaka i povjerenje.
+- Što je kriptografska potvrda i po čemu se razlikuje od nepotpisanog retka zapisnika.
+- Kako izraditi potpisanu potvrdu za poziv alata agenta u čistom Pythonu.
+- Kako izvanmrežno provjeriti potvrdu i otkriti neovlaštene izmjene.
+- Kako ulančati potvrde tako da uklanjanje ili promjena redoslijeda jedne prekine lanac.
+- Što potvrde dokazuju, a što izričito ne dokazuju.
 
 ## Ciljevi učenja
 
-Nakon završetka ove lekcije, znat ćete kako:
+Po završetku ove lekcije znat ćete:
 
-- Identificirati načine otkaza koji motiviraju kriptografsko podrijetlo za radnje agenta.
-- Proizvesti potvrdu potpisanu Ed25519 nad kanonskim JSON sadržajem.
-- Neovisno verificirati potvrdu koristeći samo javni ključ potpisnika.
-- Otkriti manipulaciju ponovnim pokretanjem verifikacije na izmijenjenoj potvrdi.
-- Izgraditi lanac potvrda povezanih hash-om i objasniti zašto lanac ima značaj.
-- Prepoznati granicu između onoga što potvrde dokazuju (pripadnost, integritet, redoslijed) i onoga što ne dokazuju (ispravnost radnje, valjanost politike).
+- Prepoznati načine otkazivanja zbog kojih je kriptografsko podrijetlo radnji agenata važno.
+- Izraditi potvrdu potpisanu algoritmom Ed25519 nad kanonskim JSON sadržajem.
+- Neovisno provjeriti potvrdu koristeći samo javni ključ potpisnika.
+- Otkriti neovlaštene izmjene ponovnim pokretanjem provjere na izmijenjenoj potvrdi.
+- Izraditi niz potvrda povezanih raspršivanjem i objasniti zašto je lanac važan.
+- Prepoznati granicu između onoga što potvrde dokazuju (pripisivanje, cjelovitost, redoslijed) i onoga što ne dokazuju (ispravnost radnje, valjanost pravila).
 
-## Problem: Audit staza vašeg agenta
+## Problem: revizijski trag vašeg agenta
 
-Zamislite da ste postavili AI agenta za Contoso Travel. Agent čita zahtjeve korisnika, poziva API za letačke opcije i rezervira sjedala u ime korisnika. U zadnjem kvartalu, agent je obrađivao 50.000 rezervacija.
+Zamislite da ste uveli AI agenta za Contoso Travel. Agent čita zahtjeve korisnika, poziva API za letove kako bi pronašao mogućnosti i rezervira mjesta u ime korisnika. Prošli je kvartal agent obradio 50 000 rezervacija.
 
-Danas dolazi revizor. Postavlja jednostavno pitanje: "Pokažite mi što je vaš agent radio."
+Danas stiže revizor. Postavlja jednostavno pitanje: „Pokažite mi što je vaš agent radio.”
 
-Predajete svoje zapisnike. Revizor ih pregleda i postavlja teže pitanje: "Kako znam da ti zapisnici nisu uređivani?"
+Predajete mu datoteke zapisnika. Revizor ih pregledava i postavlja teže pitanje: „Kako znam da ti zapisnici nisu uređivani?”
 
-Ovo je problem audit staze. Većina današnjih implementacija agenata oslanja se na:
+To je problem revizijskog traga. Većina današnjih implementacija agenata oslanja se na:
 
-- **Zapisnike aplikacije**: zapisane od samog agenta, mogu ih uređivati svi s pristupom datotečnom sustavu.
-- **Usluge zapisivanja u oblaku**: dokazuju nepromjenjivost na razini platforme, ali samo ako revizor vjeruje operatoru platforme.
-- **Zapisnike transakcija baze podataka**: dobro za praćenje promjena baze, ali ne i za proizvoljne pozive alata.
+- **Zapisnike aplikacije**: zapisuje ih sam agent, a može ih uređivati svatko tko ima pristup datotečnom sustavu.
+- **Usluge zapisivanja u oblaku**: na razini platforme vidljive su neovlaštene izmjene, ali samo ako revizor vjeruje operateru platforme.
+- **Zapisnike transakcija baze podataka**: prikladni su za promjene baze podataka, ali ne i za proizvoljne pozive alata.
 
-Nijedan od ovih ne može odgovoriti na pitanje revizora bez potrebe da revizor vjeruje nekome (vama, vašem cloud pružatelju, vašem dobavljaču baze). Za internu upotrebu, to povjerenje je često prihvatljivo. Za regulirane radne opterećenja (financije, zdravstvo, sve što podliježe EU AI Aktu) nije.
+Nijedan od ovih pristupa ne može odgovoriti na pitanje revizora bez zahtjeva da revizor nekome vjeruje (vama, vašem pružatelju usluga u oblaku, dobavljaču baze podataka). Za internu upotrebu to je povjerenje često prihvatljivo. Za regulirana radna opterećenja (financije, zdravstvo, sve što podliježe Aktu EU-a o umjetnoj inteligenciji) nije.
 
-Kriptografske potvrde suzile su ovaj problem tako što su potpisanu izjavu učinile neovisno
-provjerljivom. Revizoru je i dalje potreban izvan-kanalni razlog da vjeruje potpisnom ključu i
-komponenti koja je proizvela izjavu. Ugrađeni ključ dokazuje samo unutarnju dosljednost,
-ne identitet izdavatelja ili mjesto provedbe.
+Kriptografske potvrde sužavaju ovaj problem tako što potpisanu izjavu čine neovisno
+provjerljivom. Revizoru je i dalje potreban razlog izvan samog sustava da vjeruje ključu za potpisivanje i
+komponenti koja je izradila izjavu. Ugrađeni ključ dokazuje unutarnju dosljednost,
+a ne identitet izdavatelja ni mjesto provođenja pravila.
 
 ## Što je kriptografska potvrda?
 
-Potvrda je JSON objekt koji bilježi što je agent učinio, potpisan digitalnim potpisom.
+Potvrda je JSON objekt koji bilježi što je agent učinio, zaštićen digitalnim potpisom.
 
 ```mermaid
 flowchart LR
@@ -84,25 +84,25 @@ Minimalna potvrda izgleda ovako:
 }
 ```
 
-Tri svojstva su ona koja obavljaju posao:
+Tri svojstva obavljaju ključni posao:
 
-1. **Potpis**. Potvrda je potpisana putem gatewaya agenta koristeći Ed25519 privatni ključ. Svatko tko ima odgovarajući javni ključ može offline provjeriti potpis. Povjerenik mora "prikvačiti" taj ključ ili ga dohvatiti iz pouzdanog registra izvan potvrde. Manipulacija bilo kojim potpisanim poljem onemogućava valjanost potpisa.
+1. **Potpis**. Potvrdu potpisuje pristupnik agenta privatnim ključem Ed25519. Svatko tko ima odgovarajući javni ključ može provjeriti potpis izvanmrežno. Strana koja se oslanja na potpis mora unaprijed registrirati taj ključ ili ga dohvatiti iz pouzdanog registra izvan potvrde. Neovlaštena izmjena bilo kojeg potpisanog polja poništava potpis.
 
-2. **Kanonska enkodiranje**. Prije potpisivanja, potvrda se serijalizira koristeći JSON Canonicalization Scheme (JCS, RFC 8785). To osigurava da dvije implementacije koje proizvode isti logički sadržaj daju bajt-identičan rezultat. Bez kanonizacije, različiti JSON serijalizatori proizvodili bi različite potpise za isti sadržaj.
+2. **Kanonsko kodiranje**. Prije potpisivanja potvrda se serijalizira pomoću JSON Canonicalization Scheme (JCS, RFC 8785). Time se osigurava da dvije implementacije koje izrađuju istu logičku potvrdu daju izlaz koji je bajt po bajt identičan. Bez kanonizacije bi različiti JSON serijalizatori proizveli različite potpise za isti sadržaj.
 
-3. **Lančano povezivanje hash-a**. Polje `previous_receipt_hash` povezuje svaku potvrdu s prethodnom. Uklanjanje ili promjena redoslijeda potvrde prekida sekvencu. Otkriti skraćenje ili prepisivanje pod kontrolom potpisnika zahtijeva s druge strane prikvačeni trenutni lanac, neovisne provjere ili autentificiranu obvezu zatvorene populacije.
+3. **Ulančavanje raspršivanjem**. Polje `previous_receipt_hash` povezuje svaku potvrdu s prethodnom. Uklanjanje potvrde ili promjena njezina redoslijeda prekida prikazani niz. Otkrivanje skraćivanja ili prepravljanja koje kontrolira potpisnik zahtijeva i fiksiran trenutačni vrh lanca, neovisno posvjedočenu kontrolnu točku ili ovjerenu obvezu za zatvorenu populaciju.
 
-Zajedno ova svojstva daju tri jamstva:
+Ta svojstva zajedno pružaju tri jamstva:
 
-- **Pripadnost ključa**: taj ključ je potpisao ovaj sadržaj. Organizacijski ili ljudski identitet zahtijeva pouzdanu vezu ključa.
-- **Integritet**: sadržaj nije promijenjen nakon potpisivanja.
-- **Redoslijed unutar verificirane sekvence**: ova potvrda povezana je s prethodnikom.
+- **Pripisivanje ključu**: ovaj je ključ potpisao ovaj sadržaj. Za povezivanje s organizacijskim ili ljudskim identitetom potrebna je pouzdana veza s ključem.
+- **Cjelovitost**: sadržaj se nije promijenio nakon potpisivanja.
+- **Redoslijed unutar provjerenog niza**: ova je potvrda povezana s tom prethodnom potvrdom.
 
-## Proizvodnja potvrde u Pythonu
+## Izrada potvrde u Pythonu
 
-Ne trebate posebnu biblioteku za proizvodnju potvrde. Kriptografski primitivci su široko dostupni, a logika je samo nekoliko desetaka linija Pythona.
+Za izradu potvrde nije vam potrebna posebna biblioteka. Kriptografski su primitivi široko dostupni, a logika obuhvaća tek nekoliko desetaka redaka Pythona.
 
-Praktični zadaci u `code_samples/18-signed-receipts.ipynb` vode vas kroz cijeli tijek. Kontrolirani izvorni `code_samples/18-signed-receipts.execution-receipt.json` bilježi točan hash bilježnice, Python okruženje, broj ćelija i provjere iz posljednjeg čistog izvođenja bez mijenjanja spremljenih izlaza lekcije. Sažeta verzija:
+Praktične vježbe u `code_samples/18-signed-receipts.ipynb` vode vas kroz cijeli postupak. Datoteka `code_samples/18-signed-receipts.execution-receipt.json`, čiji se izvorni kod prati u sustavu za upravljanje verzijama, bilježi točan sažetak raspršivanja bilježnice, okruženje Pythona, broj ćelija i provjere iz posljednjeg čistog izvođenja, bez promjene spremljenih izlaza lekcije. Sažetak:
 
 ```python
 import json
@@ -154,11 +154,11 @@ receipt = {
 }
 ```
 
-To je cijeli potpisni proces. Vježbe u bilježnici prolaze svaki korak.
+To je cijeli postupak potpisivanja. Vježbe u bilježnici prolaze kroz svaki korak.
 
-## Verifikacija potvrde i otkrivanje manipulacijâ
+## Provjera potvrde i otkrivanje neovlaštenih izmjena
 
-Verifikacija je obrnuta operacija:
+Provjera je inverzan postupak:
 
 ```python
 import base64
@@ -206,22 +206,22 @@ def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
         return False
 ```
 
-Ova funkcija prima potvrdu i javni ključ izdavatelja, te vraća `True` ako je potpis valjan, a `False` inače, uključujući kad je unos neispravan. Nema mrežnog poziva ni verifikacijske usluge: nakon što imate izdavateljev ključ, verifikacija je potpuno lokalna i offline. Ono što i dalje zahtijeva jest taj ključ, dobiven negdje drugdje osim iz same potvrde.
+Ova funkcija prima potvrdu i javni ključ izdavatelja te vraća `True` ako je potpis valjan, a u suprotnom `False`, uključujući slučaj neispravnog ulaza. Nema mrežnog poziva ni usluge za provjeru: kad imate ključ izdavatelja, provjera se odvija u potpunosti lokalno i izvanmrežno. No i dalje vam je potreban taj ključ, pribavljen iz nekog drugog izvora, a ne iz same potvrde.
 
-Da biste vidjeli otkrivanje manipulacije u praksi, bilježnica vodi kroz:
+Kako biste vidjeli otkrivanje neovlaštenih izmjena na djelu, bilježnica prolazi kroz sljedeće korake:
 
-1. Proizvodnju valjane potvrde i potvrđivanje njene verifikacije.
-2. Izmjenu jednog bajta u polju `tool_args_hash`.
-3. Ponovno pokretanje verifikacije i uočavanje neuspjeha.
-4. Ponovnu manipulaciju, ali ovaj put ponovnim potpisivanjem s ključem koji je napadač generirao i ugrađivanjem tog ključa u potvrdu.
+1. Izrada valjane potvrde i potvrda da prolazi provjeru.
+2. Izmjena jednog bajta polja `tool_args_hash`.
+3. Ponovno pokretanje provjere i uočavanje njezina neuspjeha.
+4. Ponovna neovlaštena izmjena, ali ovaj put potpisivanje novim ključem koji je generirao napadač i ugrađivanje tog ključa u potvrdu.
 
-Korak 4 vrijedi dobro razumjeti. Ta potvrda je interno dosljedna: njen potpis je autentičan za njezin sadržaj i za ključ koji nosi, pa se provjerava s tim ključem. Neuspjeh nastaje samo kad se provjerava s pravim izdavateljevým ključem. Koraci 2 i 3 hvataju napadača koji se nije potrudio ponovno potpisati; korak 4 hvata onoga koji je to učinio.
+Četvrti korak vrijedi pomno razmotriti. Ta je potvrda interno dosljedna: njezin potpis valjan je za njezin sadržaj i ključ koji sadrži, pa prolazi provjeru u odnosu na ključ unutar nje. Ne prolazi provjeru samo kad se provjeri pravim ključem izdavatelja. Drugi i treći korak otkrivaju napadača koji se nije potrudio ponovno potpisati potvrdu; četvrti otkriva onoga koji jest.
 
-Ovo je praktični dokaz da su potvrde otporne na manipulaciju: svaka promjena potpisanog polja prekida potpis, pod uvjetom da verifikaciju radite s ključem koji napadač nije dostavio. Sam `signature` objekt je izvan potpisanih bajtova, zbog čega ključ s kojim verificirate mora doći negdje drugdje osim iz potvrde.
+Ovo je praktičan prikaz činjenice da potvrde omogućuju otkrivanje neovlaštenih izmjena: svaka promjena potpisanog polja poništava potpis, pod uvjetom da ga provjerite ključem koji nije dostavio napadač. Sam objekt `signature` nije dio potpisanih bajtova, zbog čega ključ kojim provjeravate mora doći iz nekog drugog izvora, a ne iz potvrde.
 
-## Povezivanje potvrda u lanac za agente s višestrukim koracima
+## Ulančavanje potvrda za agente s više koraka
 
-Jedna potpisana potvrda štiti jednu radnju. Lanac potvrda štiti slijed.
+Jedna potpisana potvrda štiti jednu radnju. Lanac potvrda štiti niz radnji.
 
 ```mermaid
 flowchart LR
@@ -233,204 +233,204 @@ flowchart LR
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Svaka potvrda zapisuje hash prethodne potvrde. Za tiho uklanjanje potvrde 2, napadač bi morao:
+Svaka potvrda bilježi sažetak raspršivanja prethodne potvrde. Da bi tiho uklonio potvrdu 2, napadač bi morao učiniti jedno od sljedećeg:
 
-- Izmijeniti polje `previous_receipt_hash` potvrde 3 (što prekida potpis potvrde 3), ILI
-- Krivotvoriti novi potpis na izmijenjenoj potvrdi 3 (što zahtijeva privatni ključ agenta).
+- Izmijeniti polje `previous_receipt_hash` potvrde 3 (čime se poništava potpis potvrde 3) ILI
+- Krivotvoriti novi potpis izmijenjene potvrde 3 (za što je potreban privatni ključ agenta).
 
-Ako je privatni ključ u hardverskom skladištu ključeva, a verifieri provjeravaju svaku potvrdu prema javnom ključu izdavatelja dobivenom neovisno (objavljeni JWK set ili prikvačena konfiguracijska vrijednost), nijedan od tih napada nije moguć bez otkrivanja. Objavljivanje ključa u svakoj potvrdi nije dovoljno: napadač može ponovo potpisati svojim ključem i ubaciti ga umjesto toga, što je fixture `04_resigned_receipt.json`.
+Ako je privatni ključ pohranjen u hardverskom trezoru ključeva, a provjeravatelji svaku potvrdu provjeravaju javnim ključem izdavatelja, pribavljenim neovisno (iz objavljenog skupa JWK ili fiksirane konfiguracijske vrijednosti), nijedan napad nije izvediv bez otkrivanja. Objavljivanje ključa unutar svake potvrde nije dovoljno: napadač može ponovno potpisati potvrdu vlastitim ključem i umjesto njega ugraditi taj ključ, što je testni slučaj `04_resigned_receipt.json`.
 
-Bilježnica vodi kroz:
+Bilježnica prolazi kroz sljedeće korake:
 
-1. Izgradnju lanca od tri potvrde.
-2. Provjeru da `previous_receipt_hash` svake potvrde odgovara stvarnom hashu prethodne.
-3. Manipulaciju jedne potvrde u sredini i uočavanje prekida lanca baš na tom mjestu.
+1. Izrada lanca od tri potvrde.
+2. Provjera podudara li se `previous_receipt_hash` svake potvrde sa stvarnim sažetkom raspršivanja prethodne potvrde.
+3. Neovlaštena izmjena potvrde u sredini i uočavanje prekida lanca upravo na tom mjestu.
 
-Ovo je način proizvodnje audit staze koju vanjski revizor može verificirati pod svojim
-vlastitim prikvačenim ključevima izdavatelja i provjerama lanca, bez povjerenja u vašu promjenjivu pohranu zapisnika.
+Ovako izrađujete revizijski trag koji vanjski revizor može provjeriti koristeći vlastite
+unaprijed fiksirane ključeve izdavatelja i kontrolne točke lanca, bez povjerenja u vaše promjenjivo spremište zapisnika.
 
 ## Što potvrde dokazuju (a što ne)
 
-Ovo je najvažniji dio ove lekcije. Potvrde su moćne, ali njihova moć je ograničena.
+Ovo je najvažniji odjeljak ove lekcije. Potvrde su moćne, ali njihova je moć ograničena.
 
 **Potvrde dokazuju tri stvari:**
 
-1. **Pripadnost**: određeni ključ je potpisao određeni sadržaj.
-2. **Integritet**: sadržaj nije promijenjen od potpisivanja.
-3. **Redoslijed unutar predstavljene, verificirane sekvence**: ova potvrda je povezana s prethodnikom.
+1. **Pripisivanje**: određeni je ključ potpisao određeni sadržaj.
+2. **Cjelovitost**: sadržaj se nije promijenio nakon potpisivanja.
+3. **Redoslijed unutar prikazanog i provjerenog niza**: ova je potvrda povezana s tom prethodnom potvrdom.
 
-**Potvrde ne dokazuju:**
+**Potvrde NE dokazuju:**
 
-1. **Ispravnost**: da je radnja agenta bila ispravna. Potvrda može biti potpisana za netočan odgovor jednako lako kao i za točan.
-2. **Usklađenost s politikom**: da je politika navedena u `policy_id` zapravo procijenjena, ili da bi dopustila ovu radnju ako bi se provjeravala. Potvrda bilježi ono što je tvrdnjeno, ne ono što je izvršeno.
-3. **Identitet izvan ključa**: potvrda kaže "taj ključ je potpisao ovaj sadržaj." Ne kaže "taj je čovjek ovlastio ovo." Povezivanje ključa s osobom ili organizacijom zahtijeva zasebnu identitetsku infrastrukturu (direktorij, registar javnih ključeva itd.).
-4. **Iskrenost ulaza**: ako agent primi manipulirani upit i djeluje prema njemu, potvrda vjerodostojno bilježi radnju. Potvrde su nakon validacije ulaza, nisu njezin zamjenski alat.
-5. **Izvršenje ili stvarni učinak**: potvrda izdana nakon poziva bilježi što izdavatelj tvrdi da se dogodilo. Dokazivanje pristupanja ili usklađivanje sa stvarnim učinkom zahtijeva dokaz od stvarnog izvršitelja ili granice pružatelja.
-6. **Potpunost**: odsutna potvrda može značiti blokadu, izostavljanje, gubitak ili neinstrumentiranost. Odsutnost postaje dokaz samo unutar autentificirane zatvorene populacije.
-7. **Pouzdano vrijeme**: potpisani vremenski pečat dokazuje da potpisnik posjeduje tu vrijednost, ne da je vrijednost točna. Pouzdano vrijeme zahtijeva zasebnu vremensku vlast ili svjedočenu kontrolnu točku.
+1. **Ispravnost**: da je radnja agenta bila ispravna. Potvrda se može potpisati za pogrešan odgovor jednako lako kao i za točan.
+2. **Usklađenost s pravilima**: da su pravila navedena u `policy_id` doista procijenjena ili da bi dopustila ovu radnju da su provjerena. Potvrda bilježi što se tvrdi, a ne što je provedeno.
+3. **Identitet izvan samog ključa**: potvrda kaže „ovaj je ključ potpisao ovaj sadržaj”. Ne kaže „ovaj je čovjek odobrio ovo”. Povezivanje ključa s osobom ili organizacijom zahtijeva zasebnu infrastrukturu identiteta (direktorij, registar javnih ključeva itd.).
+4. **Istinitost ulaza**: ako agent primi manipulirani upit i postupi prema njemu, potvrda vjerno bilježi tu radnju. Potvrde dolaze nakon provjere ulaza; ne zamjenjuju je.
+5. **Izvršenje ili učinak u stvarnom svijetu**: potvrda nakon poziva bilježi ono što njezin izdavatelj tvrdi da se dogodilo. Dokazivanje prihvaćanja ili usklađivanje vanjskog učinka zahtijeva dokaze sa stvarne granice izvršitelja ili pružatelja usluge.
+6. **Potpunost**: nedostatak potvrde može značiti da je radnja blokirana, izostavljena, izgubljena ili da nije bila instrumentirana. Odsutnost je dokaz samo unutar ovjerene zatvorene populacije.
+7. **Pouzdano vrijeme**: potpisana vremenska oznaka dokazuje da je potpisnik naveo tu vrijednost, a ne da je vrijednost bila točna. Pouzdano vrijeme zahtijeva zasebni autoritet za vrijeme ili posvjedočenu kontrolnu točku.
 
-**Ključ u potvrdi nije ključ s kojim vršite verifikaciju.** To proizlazi iz stavke 3, i to je jedino mjesto gdje razlikovanje mora promijeniti vaš kod, ne samo razumijevanje. `public_key` iz primjera je tamo da primjer bude samostalan. Verifikator mu nikad ne smije vjerovati. Bilo tko može uzeti potvrdu, promijeniti je, potpisati s ključem koji je generirao, i ubaciti taj ključ; rezultat se savršeno verificira prema sebi. To je fixture `04_resigned_receipt.json` unutar `sample_receipts/`, i razlog zašto `verify_receipt` gore prima ključ kao argument, a ne izvlači ga iz potvrde. Nabavite izdavateljev ključ neovisno, iz JWK seta u Produkcijskom kontrolnom popisu ispod ili drugog pin-anog sidra unaprijed, i verificirajte prema njemu. Potpis provjeren s ključem koji je došao u istom omotu dokazuje samo da je omot interno dosljedan.
+**Ključ u potvrdi nije ključ kojim provjeravate potpis.** To proizlazi iz treće točke i jedini je slučaj u kojem ta razlika mora promijeniti vaš kod, a ne samo vaše razumijevanje. `public_key` u gornjem primjeru služi tome da primjer bude samodostatan. Provjeravatelj mu nikad ne smije vjerovati. Svatko može uzeti potvrdu, izmijeniti je, potpisati ključem koji je sam generirao i ugraditi taj ključ; rezultat se savršeno provjerava u odnosu na samog sebe. To je testni slučaj `04_resigned_receipt.json` u `sample_receipts/`, zbog čega `verify_receipt` prima ključ kao argument umjesto da ga čita iz potvrde. Ključ izdavatelja pribavite neovisno, iz skupa JWK u kontrolnom popisu za produkciju u nastavku ili iz drugog sidra koje ste unaprijed fiksirali, pa njime provjerite potpis. Potpis provjeren ključem koji je stigao u istoj omotnici dokazuje samo da je omotnica interno dosljedna.
 
-Ta granica je važna iz dva razloga:
+Ova je granica važna iz dva razloga:
 
-- Kaže što su potvrde korisne za: omogućavanje auditabilnog i otkrivanja manipulacije ponašanja agenata, čak i preko organizacijskih granica.
-- Kaže koje dodatne slojeve još trebate: validaciju unosa (Lekcija 6), provedbu politike (kratko obrađeno dolje) i identitetsku infrastrukturu (izvan dosega ove lekcije).
+- Govori vam za što su potvrde korisne: za to da ponašanje agenta može podlijegati reviziji i da se neovlaštene izmjene mogu otkriti, čak i preko organizacijskih granica.
+- Govori vam koji su vam dodatni slojevi i dalje potrebni: provjera ulaza (lekcija 6), provođenje pravila (ukratko obrađeno u nastavku) i infrastruktura identiteta (izvan opsega ove lekcije).
 
-Česta pogreška je pretpostaviti da "imamo potvrde" znači "imamo upravljanje." Ne znači. Potvrde su temelj. Upravljanje je sustav koji gradite iznad njih.
+Česta je pogreška pretpostaviti da „imamo potvrde” znači „našim se sustavom upravlja”. Nije tako. Potvrde su temelj. Upravljanje je sustav koji gradite na tom temelju.
 
-## Vezanje potpisa odobritelja uz točnu radnju
+## Vezivanje potpisa odobravatelja uz točnu radnju
 
-Stavka 3 gore zaslužuje zasebni odjeljak: potvrda radnje kaže "taj ključ je potpisao ovaj sadržaj," nikad "ta je osoba ovlastila ovo." Za radnje visokog rizika (povrati, brisanja, transferi novca), zasebni potpis odobritelja može vezati točnu radnju. Povezivanje tog ključa s osobom i provjera ljudske prisutnosti ostaju zasebne odgovornosti.
+Treća točka iznad zaslužuje vlastiti odjeljak: potvrda radnje kaže „ovaj je ključ potpisao ovaj sadržaj”, nikad „čovjek je ovo odobrio”. Za visokorizične radnje (povrate novca, brisanja, bankovne transfere) zaseban potpis odobravatelja može se vezati uz točnu radnju. Povezivanje tog ključa s čovjekom i provjera ljudske prisutnosti ostaju zasebne odgovornosti.
 
-Sljedeća bilježnica `code_samples/human-authorization-receipts.ipynb` dodaje drugi tip potvrde, `human.approval.v1`, u isti omotni oblik kao i potvrde iz lekcije (tipizirani sadržaj potpisan Ed25519 preko njegovih kanonskih JCS bajtova, s objektom `signature` izvan potpisanih bajtova). Ključ odobritelja potpisuje **potpunu kanonsku radnju i njezin digest**; ključ agenta potpisuje tvrdnju koja nosi **isti digest radnje** i `parent_approval_ref`, `receipt_hash` odobrenja, istu konvenciju kao `previous_receipt_hash` u lancu koji ste napravili gore. Jedan `verify_chain` provjerava oba artefakta pod **posebnim pin-anih registarima ključeva** (ključevi odobritelja nasuprot ključeva agenta), tako da je kod zajednički, ali ovlasti nikad nisu.
+Sljedeća bilježnica `code_samples/human-authorization-receipts.ipynb` dodaje drugu vrstu potvrde, `human.approval.v1`, u istom obliku omotnice kao i potvrde u lekciji (tipizirani sadržaj koji je potpisao Ed25519 nad svojim kanonskim JCS bajtovima, pri čemu je objekt `signature` izvan potpisanih bajtova). Ključ odobravatelja potpisuje **cijelu kanonsku radnju i njezin sažetak raspršivanja**; ključ agenta potpisuje tvrdnju koja sadrži **isti sažetak raspršivanja radnje** i `parent_approval_ref`, `receipt_hash` odobrenja, prema istoj konvenciji kao `previous_receipt_hash` u lancu koji ste izradili iznad. Jedan `verify_chain` prolazi kroz oba artefakta koristeći **zasebne registre fiksiranih ključeva** (ključeve odobravatelja nasuprot ključevima agenta), pa je put koda zajednički, ali ovlasti nikad nisu.
 
-Svojstvo koje to donosi, pažljivo navedeno: *prikvačeni ključ odobritelja potpisao je ovu točnu
-radnju, a ključ agenta je kasnije potpisao izjavu koja nosi isti digest radnje.*
-To je korisni dokaz, ali samo po sebi nije dokaz o izvršenju radnje. Da bi se
-kontroliralo izvršenje, točno odobrenje mora također biti rezervirano i iskorišteno jednom na
-stvarnoj granici izvršitelja; nepoznati ishodi pružatelja moraju ostati nepoznati, a ne
-slijepo se ponovo pokušavati. Bilježnički odbijajući fixture testiraju sloj lanca potvrda:
+Svojstvo koje time dobivamo, pažljivo formulirano: *fiksirani ključ odobravatelja potpisao je ovu točno određenu
+radnju, a ključ agenta kasnije je potpisao izjavu koja sadrži isti sažetak raspršivanja radnje.*
+To je koristan dokaz, ali samo po sebi nije dokaz da je radnja izvršena. Za
+kontrolu izvršenja, točno odobrenje mora se i rezervirati i iskoristiti jednom na
+stvarnoj granici izvršitelja; nepoznati ishodi pružatelja usluge moraju ostati nepoznati, a ne biti
+slijepo ponovno pokušani. Testni slučajevi odbijanja u bilježnici provjeravaju sloj lanca potvrda:
 
-- manipulaciju, zbunjenu zastupništvu, krivotvorene ključeve s bilo koje strane i neispravan unos;
-- **zastarjelu ovlast**: potpis koji se još verificira, ali je odbijen jer se verzija politike promijenila, ključ odobritelja je uklonjen iz registra ili je odobrenje isteklo prije navedenog vremena verifikacije;
-- **zamjenu digesta**: valjano potpisana potvrda radnje koja se odnosi na *stvarno* odobrenje koje veže *drugu* kanonsku radnju.
+- neovlaštene izmjene, zamjena ovlasti, krivotvoreni ključevi na bilo kojoj strani i neispravan ulaz;
+- **zastarjela ovlast**: potpis se i dalje može provjeriti, ali se svejedno odbija jer se promijenila verzija pravila, ključ odobravatelja uklonjen je iz fiksiranog registra ili je odobrenje isteklo prije zadane provjere vremena;
+- **zamjena sažetka raspršivanja**: valjano potpisana potvrda radnje upućuje na *stvarno* odobrenje koje veže *drugačiju* kanonsku radnju.
 
-Svaki neuspjeh odbija se s različitim razlogom, tako da revizor koji čita odbijanje može utvrditi je li ovlast istekla ili se tražena radnja promijenila. Verifikacija je samo za čitanje i ponovljiva: ne troši odobrenje niti poziva pružatelja. Poseban izvršitelj treba trajnu, atomsku zaštitu ponovnog izvođenja i eksplicitne ishode uspjeha, neuspjeha i neodređenih. Potvrda ljudskog odobrenja je obrazovni sastav definiran ovom lekcijom, a ne vrsta potvrde definirana u `draft-farley-acta-signed-receipts`.
+Svaki se neuspjeh odbija s posebnim razlogom, pa revizor koji čita odbijenicu može utvrditi je li ovlast zastarjela ili se tvrdnja o radnji promijenila. Provjera je samo za čitanje i može se ponavljati: ne troši odobrenje niti poziva pružatelja usluge. Zasebnom izvršitelju potrebni su trajna, atomska zaštita od ponavljanja te izričiti ishodi uspjeha, neuspjeha i neodređenog stanja. Potvrda ljudskog odobrenja obrazovna je kompozicija definirana ovom lekcijom, a ne vrsta potvrde definirana u `draft-farley-acta-signed-receipts`.
 
-## Proizvodne reference
+## Reference za produkciju
 
-Python kod u ovoj lekciji je namjerno minimalan kako biste mogli pročitati svaki redak i točno razumjeti što se događa. U produkciji imate dvije opcije:
+Pythonov kod u ovoj lekciji namjerno je minimalan kako biste mogli pročitati svaki redak i točno razumjeti što se događa. U produkciji imate dvije mogućnosti:
 
-1. **Nadogradite izravno na kriptografske primitive.** 50 linija koje ste vidjeli gore dovoljnih je za mnoge slučajeve korištenja. PyNaCl (Ed25519) i `jcs` paket (kanonski JSON) dobro su održavane i revidirane biblioteke.
+1. **Izravno gradite na kriptografskim primitivima.** Pedeset redaka koje ste vidjeli iznad dovoljno je za mnoge slučajeve upotrebe. PyNaCl (Ed25519) i paket `jcs` (kanonski JSON) dobro su održavane i revidirane biblioteke.
 
-2. **Koristite produkcijsku knjižnicu za račune.** Nekoliko open-source projekata implementira isti obrazac s dodatnim značajkama (rotacija ključeva, batch-verifikacija, distribucija JWK seta, integracija s policy motorima):
-   - Potpisni pipeline koristi JCS i konvencije raspona potpisa u neovisnom IETF Internet nacrtu ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revizija 02). Ovaj edukativni plosnati račun razlikuje se od `{payload, signature}` omotača nacrta i nije predstavljen kao usklađena implementacija. Nacrt objavljuje zajednički komplet za usklađenost ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) za implementacije koje ciljaju njegov žični format.
-   - Microsoft Agent Governance Toolkit sastavlja račune s odlukama politike temeljenim na Cedar-u; pogledajte Tutorial 33 u toj repozitoriji za kompletan primjer.
-   - Paket `protect-mcp` (npm) i `@veritasacta/verify` (npm) pružaju Node-baziranu implementaciju potpisivanja računa i offline verifikacije, namijenjenu za omatanje bilo kojeg MCP servera s auditu informacijom otpornom na manipulaciju, uključujući tijek zadržavanja za ko-potpis u kojem pauzirana radnja emitira odobreni račun vezan za sažetak radnje (WebAuthn podržan u desktop tijeku), isti obrazac potvrde odobrenja kao i bilježnica s ljudskom autorizacijom gore.
-   - **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK (`pip install nobulex`) pruža isti obrazac potpisivanja Ed25519 + JCS u Pythonu s integracijama LangChain i CrewAI, uključujući objavljene vektore za međuprovalnu validaciju i mapiranje usklađenosti koje je doprinosiom [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
-   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** pruža dopunsku sloj provedbe točne radnje: offline-verifikabilne potvrde odobrenja, pritisnuta WebAuthn ili kvorumska ovlast, jednokratna potrošnja na granici izvršitelja, i eksplicitni put s nedeterminiranim ishodom. Njegovi prilagodnici okvira tretiraju račun kao neophodan dokaz, a ne kao potvrdu da se dogodio vanjski učinak.
+2. **Upotrijebite produkcijsku biblioteku za potvrde.** Nekoliko projekata otvorenog koda implementira isti obrazac s dodatnim značajkama (rotacija ključeva, grupna provjera, distribucija skupova JWK, integracija s mehanizmima pravila):
+   - Cjevovod za potpisivanje upotrebljava konvencije JCS-a i opsega potpisa iz neovisnog internetskog nacrta IETF-a ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revizija 02). Ova lekcija koristi jednostavnu edukativnu potvrdu koja se razlikuje od omotača `{payload, signature}` u nacrtu i ne predstavlja se kao sukladna implementacija. Nacrt objavljuje zajednički skup testova sukladnosti ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) za implementacije namijenjene njegovu formatu na žici.
+   - Microsoft Agent Governance Toolkit sastavlja potvrde s odlukama pravila temeljenima na Cedaru; primjer od početka do kraja potražite u Tutorial 33 u tom repozitoriju.
+   - Paketi `protect-mcp` (npm) i `@veritasacta/verify` (npm) pružaju implementaciju potpisivanja potvrda i izvanmrežne provjere u Nodeu, namijenjenu omatanju bilo kojeg MCP poslužitelja revizijskim tragom otpornim na neovlaštene izmjene, uključujući tijek rada na čekanju za supotpisivanje, u kojem pauzirana radnja emitira potvrdu odobrenja povezanu sa sažetkom radnje (u tijeku rada za stolna računala potpomognuto WebAuthnom), što je isti obrazac potvrde odobrenja kao u gornjoj bilježnici o ljudskom odobrenju.
+   - Python SDK **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) pruža isti obrazac potpisivanja Ed25519 + JCS u Pythonu s integracijama za LangChain i CrewAI, uključujući objavljene testne vektore za unakrsnu provjeru valjanosti i mapiranje usklađenosti koje je doprinijelo [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** pruža komplementarni sloj provedbe za točne radnje: potvrde odobrenja koje se mogu provjeriti izvan mreže, autoritet s unaprijed utvrđenim WebAuthnom ili kvorumom, jednokratnu potrošnju na granici izvršitelja i izričit put za neodređene ishode. Njegovi prilagodnici okvira smatraju potvrdu nužnim dokazom, a ne dokazom da je došlo do vanjskog učinka.
 
-Odluka između izrade vlastitog i upotrebe knjižnice sliči odluci između pisanja vlastite JWT knjižnice i korištenja ispitane: oba su razumna; knjižnica štedi vrijeme i smanjuje površinu audita; pristup od nule prisiljava vas da razumijete svaki primitiv. Ova lekcija podučava put od nule da imate temelj za bilo koji izbor.
+Odluka o tome hoćete li sami izraditi rješenje ili upotrijebiti biblioteku nalik je odluci o tome hoćete li napisati vlastitu biblioteku JWT-a ili upotrijebiti provjerenu: obje su mogućnosti razborite; biblioteka štedi vrijeme i smanjuje opseg revizije; pristup od nule prisiljava vas da razumijete svaki primitiv. Ova lekcija podučava pristupu od nule kako biste imali temelje za obje mogućnosti.
 
-## Provjera Znanja
+## Provjera znanja
 
-Testirajte svoje razumijevanje prije nego što prijeđete na praktični zadatak.
+Provjerite svoje razumijevanje prije nego što prijeđete na praktičnu vježbu.
 
-**1. Račun potpisuje agentov privatni Ed25519 ključ. Auditor ima samo javni ključ. Može li auditor provjeriti račun offline?**
-
-<details>
-<summary>Odgovor</summary>
-
-Da, kriptografska verifikacija zahtijeva samo javni ključ i potpisane bajtove. 
-Auditor ipak mora neovisno pribaviti i fiksirati prihvaćeni javni ključ, neovisno o računu.
-Nakon što je uspostavljena ta konfiguracija povjerenja, nije potreban nikakav mrežni poziv.
-</details>
-
-**2. Napadač mijenja `policy_id` polje računa tvrdeći da je upravljan permisivnijom politikom. Potpis je bio nad izvornim teretom. Što se događa tijekom verifikacije?**
+**1. Potvrda je potpisana agentovim privatnim ključem Ed25519. Revizor ima samo javni ključ. Može li revizor potvrdu provjeriti izvan mreže?**
 
 <details>
 <summary>Odgovor</summary>
 
-Verifikacija ne uspijeva. Potpis je izračunat nad kanonskim bajtovima izvornog tereta; mijenjanje bilo kojeg polja tereta mijenja te bajtove, čime potpis postaje nevažeć. Napadaču je potreban privatni ključ za stvaranje novog valjanog potpisa, kojeg on nema.
+Da, za kriptografsku provjeru potrebni su samo javni ključ i potpisani bajtovi. Revizor
+ipak mora neovisno o potvrdi pribaviti i unaprijed utvrditi prihvaćeni javni ključ.
+Nakon što se uspostavi ta konfiguracija povjerenja, mrežni poziv nije potreban.
 </details>
 
-**3. Zašto račun uključuje `tool_args_hash` i `result_hash` umjesto sirovih argumenata i rezultata?**
+**2. Napadač mijenja polje `policy_id` potvrde kako bi ustvrdio da se na nju primjenjivalo popustljivije pravilo. Potpis je izračunat nad izvornim sadržajem. Što se događa tijekom provjere?**
 
 <details>
 <summary>Odgovor</summary>
 
-Dva razloga. Prvo, račun može biti potreban za arhiviranje ili prijenos u okruženjima gdje bi curenje sirovog sadržaja (PII, poslovni podaci) bio problem. Hashiranje čini račun malim i sadržaj privatnim; auditor provjerava da se hash podudara s zasebno pohranjenom kopijom stvarnog sadržaja. Drugo, hashovi imaju fiksnu veličinu; račun s hashovima je ograničen veličinom bez obzira koliko su veliki ulazi i izlazi bili.
+Provjera ne uspijeva. Potpis je izračunat nad kanonskim bajtovima izvornog sadržaja; mijenjanjem bilo kojeg polja sadržaja mijenjaju se ti bajtovi, zbog čega potpis postaje nevaljan. Napadaču bi za izradu novog valjanog potpisa trebao privatni ključ, koji nema.
 </details>
 
-**4. `previous_receipt_hash` polje povezuje svaki račun s njegovim prethodnikom. Ako napadač tiho izbriše jedan račun iz sredine lanca, što postaje nevažeće?**
+**3. Zašto potvrda sadrži `tool_args_hash` i `result_hash` umjesto neobrađenih argumenata i rezultata?**
 
 <details>
 <summary>Odgovor</summary>
 
-Svaki račun koji je došao nakon izbrisanog. Njihova `previous_receipt_hash` polja više ne odgovaraju stvarnom lancu (jer račun na koji su referirali više ne postoji ili lanac sada pokazuje na drugog prethodnika). Da bi sakrio brisanje, napadač bi morao opet potpisati svaki kasniji račun, što zahtijeva privatni ključ izdavatelja. Ponovni potpis bilo kojim drugim ključem ne uspijeva pri provjeri s izdavateljev ključem.
+Dva su razloga. Prvo, potvrdu će možda trebati arhivirati ili prenositi u okruženjima u kojima je problem otkrivanje neobrađenog sadržaja (osobnih podataka ili poslovnih podataka). Sažimanje zadržava malu veličinu potvrde i privatnost sadržaja; revizor provjerava podudara li se sažetak s zasebno pohranjenom kopijom stvarnog sadržaja. Drugo, sažeci imaju fiksnu veličinu; veličina potvrde sa sažecima ograničena je bez obzira na veličinu ulaznih i izlaznih podataka.
 </details>
 
-**5. Račun se čisto verificira. Dokazuje li to da je agentova radnja bila ispravna, valjana ili usklađena s politikom?**
+**4. Polje `previous_receipt_hash` povezuje svaku potvrdu s prethodnom. Ako napadač neprimjetno izbriše jednu potvrdu iz sredine lanca, što postaje nevaljano?**
 
 <details>
 <summary>Odgovor</summary>
 
-Ne. Pod fiksiranim ključem i kontekstom lanca, valjani račun dokazuje pripisivanje potpisa,
-integritet sadržaja i vezu s prikazanim prethodnikom. NE dokazuje da je
-radnja bila ispravna ili izvršena, da je politika evaluirana, da je vremenska oznaka
-vjerodostojna ili da je zapis kompletan. Ovo je najvažnija granica u lekciji.
+Svaka potvrda koja slijedi nakon izbrisane. Njihova polja `previous_receipt_hash` više se ne podudaraju sa stvarnim lancem (jer potvrda na koju su upućivala više ne postoji ili lanac sada upućuje na drugu prethodnu potvrdu). Kako bi prikrio brisanje, napadač bi morao ponovno potpisati svaku kasniju potvrdu, što zahtijeva privatni ključ izdavatelja. Ponovno potpisivanje bilo kojim drugim ključem neće proći provjeru s ključem izdavatelja.
 </details>
 
-## Praktični Zadatak
+**5. Potvrda je uspješno provjerena. Dokazuje li to da je agentova radnja bila ispravna, utemeljena ili u skladu s pravilima?**
 
-Otvorite `code_samples/18-signed-receipts.ipynb` i dovršite sva četiri dijela:
+<details>
+<summary>Odgovor</summary>
 
-1. **Dio 1**: Potpišite svoj prvi račun i verificirajte ga.
-2. **Dio 2**: Manipulirajte računom i promatrajte neuspjeh verifikacije.
-3. **Dio 3**: Izgradite lanac od tri računa i verificirajte cjelovitost lanca.
-4. **Dio 4**: Primijenite obrazac na agenta građenog s Microsoft Agent Framework: omotajte poziv alata potpisivanjem računa, zatim verificirajte račun neovisno.
+Ne. Uz unaprijed utvrđen ključ i kontekst lanca, valjana potvrda dokazuje pripisivanje potpisa,
+cjelovitost sadržaja i poveznicu s predočenom prethodnom potvrdom. NE dokazuje da je
+radnja bila ispravna ili izvršena, da su pravila procijenjena, da je vremenska oznaka
+pouzdana ni da je skup zapisa potpun. To je najvažnije ograničenje u ovoj lekciji.
+</details>
 
-**Izazov za napredne 1:** proširite shemu računa dodatnim poljem po vašem izboru (npr. ID zahtjeva za praćenje), ažurirajte kanonsku logiku potpisivanja da ga uključi i potvrdite da račun još uvijek prolazi verifikaciju. Zatim izmijenite polje nakon potpisivanja i potvrdite da verifikacija ne uspije. Ovo vas prisiljava da shvatite kako svaki bajt kanonskog kodiranja doprinosi potpisu.
+## Praktična vježba
 
-**Izazov za napredne 2:** Izračunajte SHA-256 hash od dva računa zajedno (konkatenirajte njihove kanonske bajtove u determinističkom redu) i ugurajte dobiveni sažetak kao novo polje na treći račun prije potpisivanja. Verificirajte da sva tri računa i dalje prolaze verifikaciju. Upravo ste izgradili dokaz uključenja u jednom koraku: bilo koji nositelj trećeg računa može dokazati da su prva dva postojala u vrijeme potpisivanja, bez potrebe da otkriva njihov sadržaj. Ovo je obrazac koji selektivno-otkrivene potvrde koriste u velikom opsegu (Merkle-ovi obvezujući zapisi, RFC 6962).
+Otvorite `code_samples/18-signed-receipts.ipynb` i dovršite sva četiri odjeljka:
+
+1. **Odjeljak 1**: Potpišite svoju prvu potvrdu i provjerite je.
+2. **Odjeljak 2**: Neovlašteno izmijenite potvrdu i provjerite je li provjera neuspješna.
+3. **Odjeljak 3**: Izradite lanac od tri potvrde i provjerite cjelovitost lanca.
+4. **Odjeljak 4**: Primijenite obrazac na agenta izrađenog pomoću Microsoft Agent Frameworka: omotajte poziv alata potpisivanjem potvrde, a zatim neovisno provjerite potvrdu.
+
+**Dodatni izazov 1:** proširite shemu potvrde dodatnim poljem po vlastitom izboru (na primjer, ID-jem zahtjeva za praćenje), ažurirajte logiku kanonskog potpisivanja tako da ga uključi i potvrdite da se potvrda i dalje može provjeriti nakon kružnog pretvaranja. Zatim izmijenite polje nakon potpisivanja i potvrdite da provjera ne uspijeva. Tako ćete morati razumjeti kako svaki bajt kanonskog kodiranja doprinosi potpisu.
+
+**Dodatni izazov 2:** izračunajte SHA-256 sažetak dviju svojih potvrda (nadovežite njihove kanonske bajtove determinističkim redoslijedom) i ugradite dobiveni sažetak kao novo polje u treću potvrdu prije njezina potpisivanja. Provjerite mogu li se sve tri potvrde i dalje provjeriti nakon kružnog pretvaranja. Upravo ste izradili dokaz uključenosti u jednom koraku: svatko tko ima treću potvrdu može dokazati da su prve dvije postojale u trenutku njezina potpisivanja, a da pritom ne mora otkriti njihov sadržaj. To je obrazac koji potvrde sa selektivnim otkrivanjem upotrebljavaju u velikom opsegu (Merkleove obveze, RFC 6962).
 
 ## Zaključak
 
-Kriptografski računi daju AI agentima stazu audita koja je:
+Kriptografske potvrde agentima umjetne inteligencije pružaju revizijski trag koji je:
 
-- **Neovisno verificirana pod fiksiranim povjerenjem**: stranka s prihvaćenim javnim ključevima i potpisanim bajtovima može verificirati bez ovisnosti o servisu.
-- **Otpornosti na manipulaciju**: bilo kakva izmjena poništava potpis.
-- **Prijenosiva**: račun je mala JSON datoteka; može se arhivirati, prenositi i verificirati bilo gdje.
-- **Usklađena sa standardima**: temelji se na Ed25519 (RFC 8032), JCS (RFC 8785) i SHA-256, svim široko korištenim primitivima.
+- **Neovisno provjerljiv uz unaprijed utvrđeno povjerenje**: strana koja ima prihvaćene javne ključeve i potpisane bajtove može provesti provjeru bez ovisnosti o usluzi.
+- **Otporan na neovlaštene izmjene**: svaka izmjena poništava potpis.
+- **Prenosiv**: potvrda je mala JSON datoteka; može se arhivirati, prenositi i provjeravati bilo gdje.
+- **Usklađen sa standardima**: temelji se na Ed25519 (RFC 8032), JCS-u (RFC 8785) i SHA-256, primitivima koji su svi široko primijenjeni.
 
-Nisu zamjena za validaciju unosa, provođenje politike, dozvolu izvršitelja,
-dokaze ishoda, kontrole potpunosti ili identitetsku infrastrukturu. Oni su temelj
-za te slojeve. U reguliranim ili više-organizacijskim radnim tokovima, računi čine specifične
-izjave izdavatelja neovisno provjerljivima pod auditorovom vlastitom konfiguracijom povjerenja.
+One ne zamjenjuju provjeru valjanosti ulaznih podataka, provedbu pravila, prihvaćanje izvršitelja,
+dokaze o ishodu, kontrole potpunosti ni infrastrukturu identiteta. One su temelj
+za te slojeve. U reguliranim tijekovima rada ili tijekovima rada s više organizacija potvrde omogućuju neovisnu provjeru konkretnih
+izjava izdavatelja u skladu s vlastitom konfiguracijom povjerenja revizora.
 
-Najvažnija pouka: računi dokazuju da je određeni ključ potpisao određeni
-sadržaj. Vremenska oznaka je tvrdnja potpisnika osim ako nije posebno vremenski potvrđena. 
-Račun ne dokazuje da je njegov sadržaj bio istinit, da je akcija izvršena, ili da je
-zapis kompletan. Te razlike čvrsto držite.
+Najvažnija pouka: potvrde dokazuju da je određeni ključ potpisao određeni
+sadržaj. Priložena vremenska oznaka tvrdnja je potpisnika, osim ako nije zasebno ovjerena vremenom. Potvrda
+ne dokazuje da je njezin sadržaj istinit, da je radnja izvršena ni da je
+skup zapisa potpun. Te razlike uvijek imajte na umu.
 
-## Provjerna Lista za Produkciju
+## Kontrolni popis za produkciju
 
-Kad budete spremni prijeći s ove lekcije na implementaciju agenata potpisanih računom u stvarnom okruženju:
+Kad budete spremni prijeći s ove lekcije na uvođenje agenata koji potpisuju potvrde u stvarnom okruženju:
 
-- [ ] **Premjestite potpisni ključ s developerskog prijenosnog računala.** Koristite Azure Key Vault, AWS KMS ili hardverski sigurnosni modul. Privatni ključ koji potpisuje vaše račune ne smije nikada biti u verzioniranju izvornog koda ili u običnom tekstu na strojevima aplikacije.
-- [ ] **Uspostavite povjerenje ključa verifikatora.** Objavite ključeve kroz JWK set ili registar, zatim neka zainteresirane strane fiksiraju prihvaćeni identitet izdavatelja, skup ključeva i politiku rotacije izvan pojedinačnih računa. Sam inline ključ nije sidro povjerenja.
-- [ ] **Sidrite lanac izvana.** Povremeno zapišite heš najučitanije glave lanca u transparentni zapis (Sigstore Rekor, RFC 3161 vremenska ovlast ili drugi interni sustav) kako bi vanjska strana mogla potvrditi "taj lanac je postojao u ovo vrijeme."
-- [ ] **Pohranite račune neizmjenjivo.** Arhivirajuća pohrana (Azure Storage s pravilima neizmjenjivosti, AWS S3 Object Lock) sprječava insajdera da prepravi povijest na sloju pohrane.
-- [ ] **Odlučite o čuvanju.** Mnogi režimi usklađenosti zahtijevaju višegodišnje zadržavanje. Planirajte rast računâ (svaki račun je ~500 bajtova; agent koji generira 10K poziva dnevno proizvodi ~1,8 GB godišnje).
-- [ ] **Dokumentirajte što računi ne pokrivaju.** Računi dokazuju pripisivanje, integritet i redoslijed. Vaš vodič treba eksplicitno navesti koje dodatne kontrole (validacija unosa, provođenje politike, ograničavanje brzine, infrastruktura identiteta) su uz račune u vašem stavu upravljanja.
+- [ ] **Premjestite ključ za potpisivanje s prijenosnog računala razvojnog programera.** Upotrijebite Azure Key Vault, AWS KMS ili hardverski sigurnosni modul. Privatni ključ kojim potpisujete potvrde nikada ne smije biti u sustavu za upravljanje izvornim kodom ni u otvorenom tekstu na aplikacijskim računalima.
+- [ ] **Uspostavite povjerenje u ključeve za provjeru.** Objavite ključeve putem skupa JWK ili registra, a zatim neka strane koje se na njih oslanjaju unaprijed utvrde prihvaćeni identitet izdavatelja, skup ključeva i pravila rotacije izvan pojedinačnih potvrda. Sam ključ ugrađen u potvrdu nije sidro povjerenja.
+- [ ] **Usidrite lanac izvana.** Povremeno zapišite sažetak najnovijeg vrha lanca u zapisnik transparentnosti (Sigstore Rekor, tijelo za vremenske oznake RFC 3161 ili drugi interni sustav) kako bi vanjska strana mogla potvrditi da je „ovaj lanac postojao u to vrijeme”.
+- [ ] **Pohranite potvrde nepromjenjivo.** Pohrana blobova samo s dodavanjem (Azure Storage s pravilima nepromjenjivosti, AWS S3 Object Lock) sprječava insajdera da prepravi povijest na razini pohrane.
+- [ ] **Odlučite o roku čuvanja.** Mnogi režimi usklađenosti zahtijevaju čuvanje podataka tijekom više godina. Planirajte rast broja potvrda (svaka potvrda ima oko 500 bajtova; agent koji obavlja 10 tisuća poziva dnevno proizvede oko 1,8 GB godišnje).
+- [ ] **Dokumentirajte što potvrde ne obuhvaćaju.** Potvrde dokazuju pripisivanje, cjelovitost i redoslijed. Vaš operativni priručnik trebao bi izričito navesti koje se dodatne kontrole (provjera valjanosti ulaznih podataka, provedba pravila, ograničavanje stope zahtjeva, infrastruktura identiteta) primjenjuju uz potvrde u vašem pristupu upravljanju.
 
-### Imate li još pitanja o osiguravanju AI agenata?
+### Imate još pitanja o zaštiti AI agenata?
 
-Pridružite se [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) i susretnite se s ostalim polaznicima, prisustvujte radnim satima i dobijte odgovore na svoja pitanja o AI agentima.
+Pridružite se poslužitelju [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kako biste upoznali druge polaznike, sudjelovali u otvorenim uredskim satima i dobili odgovore na pitanja o AI agentima.
 
-## Iza ove Lekcije
+## Nakon ove lekcije
 
-Ova lekcija pokriva potpisivanje jednog računa i hash-lančane sekvence. Isti primitivni elementi čine nekoliko naprednijih obrazaca koje možete sresti kako vaš stav upravljanja sazrijeva:
+Ova lekcija obrađuje potpisivanje pojedinačnih potvrda i nizove povezane sažecima. Isti se primitivi mogu sastaviti u nekoliko naprednijih obrazaca na koje biste mogli naići kako vaš pristup upravljanju bude sazrijevao:
 
-- **Selektivno otkrivanje.** Kada su polja računa neovisno obavezana (Merkle stablo u RFC 6962 stilu), možete odabrati otkriti određena polja određenim auditorima i dokazati da su ostala nepromijenjena bez izlaganja. Korisno kada isti račun mora zadovoljiti sveobuhvatni audit (koji želi potpunost) i propise o minimiziranju podataka poput GDPR-a (koji žele da auditor vidi što je manje moguće).
-- **Poništenje računa.** Ako je potpisni ključ kompromitiran, trebate način da označite sve račune potpisane tim ključem kao nepouzdane od određenog trenutka nadalje. Standardni obrasci: kratkotrajni potpisni ključevi plus objavljene liste poništenja ili transparentni zapis s unosima poništenja.
-- **Dvosmjerni / računi s podijeljenim potpisom.** Neke implementacije dijele potpisani teret u predizvršne (`authorization_*`) i poslijeezekucijske (`result_*`) polovice s neovisnim potpisima, korisno kada odluku o autorizaciji i zapaženi rezultat proizvode različiti akteri ili u različito vrijeme. Ovo se aditivno nadovezuje na format računa podučavan u ovoj lekciji.
-- **Sastav tereta.** Račun zatvara sve bajtove koje stavite u `result_hash`. Realni tereti često su bogatiji od rezultata pojedinačnog poziva alata: pred-odluka (predviđanje modela, razmotrene opcije, dokazi i njihova potpunost, stav prema riziku, lanac odgovornosti, ishod vrata) može sve živjeti unutar tereta, zatvoreno jednim računom. Ovo drži format računa minimalnim dok dopušta evoluciju shema tereta po domenama.
-- **Međusobna usklađenost implementacija.** Više neovisnih implementacija istog formata računa (Python, TypeScript, Rust, Go) međusobno se verificiraju prema zajedničkim test vektorima. Ako napravite vlastitu implementaciju, validacija prema objavljenim vektorima potvrđuje kompatibilnost žičnog formata.
-- **Migracija iza kvantnog računarstva.** Ed25519 je danas široko korišten, ali nije kvantno otporan. Samo oznaka `alg` nije migracija: profil mora definirati ML-DSA kodiranje ključa, kanonske potpisane bajtove, verifikaciju, policu stranke koja se oslanja, otpornost na snižavanje i semantiku prijelaza. Planirajte i testirajte prijelaz s dvostrukim potpisom prema zajedničkim vektorima prije tvrdnji o kompatibilnosti.
+- **Selektivno otkrivanje.** Kad su polja potvrde zasebno obuhvaćena obvezama (Merkleovo stablo u stilu RFC-a 6962), možete otkriti određena polja određenim revizorima i dokazati da ostala polja nisu izmijenjena, a da ih ne otkrijete. Korisno kad ista potvrda mora zadovoljiti i sveobuhvatnu reviziju (koja zahtijeva potpunost) i propise o smanjenju količine podataka, kao što je GDPR (koji zahtijeva da revizor vidi samo ono što je nužno).
+- **Opoziv potvrda.** Ako je ključ za potpisivanje kompromitiran, potreban vam je način da sve potvrde potpisane tim ključem označite kao nepouzdane od određenog trenutka nadalje. Standardni obrasci: kratkotrajni ključevi za potpisivanje uz objavljeni popis opoziva ili zapisnik transparentnosti sa zapisima o opozivu.
+- **Bilateralne potvrde / potvrde s podijeljenim potpisom.** Neke implementacije dijele potpisani sadržaj na polovice prije izvršavanja (`authorization_*`) i nakon izvršavanja (`result_*`), uz neovisne potpise; to je korisno kad odluku o autorizaciji i uočeni rezultat donose različiti akteri ili u različito vrijeme. Ovaj se obrazac nadovezuje na format potvrde koji se podučava u ovoj lekciji.
+- **Sastavljanje sadržaja.** Potvrda pečati sve bajtove koje stavite u `result_hash`. Sadržaji iz stvarnog svijeta često su bogatiji od rezultata jednog poziva alata: zaključivanje prije donošenja odluke (predviđanje modela, razmotrene mogućnosti, dokazi i njihova potpunost, procjena rizika, lanac odgovornosti, ishod kontrolne točke) može biti unutar sadržaja i zapečaćeno jednom potvrdom. Tako format potvrde ostaje minimalan, a sheme sadržaja mogu se razvijati za svaku domenu zasebno.
+- **Sukladnost među implementacijama.** Više neovisnih implementacija istog formata potvrde (Python, TypeScript, Rust, Go) međusobno se provjerava pomoću zajedničkih testnih vektora. Ako izradite vlastitu implementaciju, provjerom prema objavljenim vektorima potvrđujete kompatibilnost formata na žici.
+- **Migracija nakon pojave kvantnih računala.** Ed25519 se danas široko primjenjuje, ali nije otporan na kvantna računala. Sama oznaka `alg` ne znači migraciju: profil mora definirati kodiranje ključeva ML-DSA, kanonske potpisane bajtove, provjeru, pravila za strane koje se oslanjaju na njih, otpornost na vraćanje na slabiju verziju i semantiku prijelaza. Isplanirajte i testirajte prijelaz s dvostrukim potpisom prema zajedničkim vektorima prije nego što iznesete tvrdnje o kompatibilnosti.
 
-## Dodatni Resursi
+## Dodatni resursi
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet Nacrt: Potpisani Računi Odluka za Pristup Stroj-stroj</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Pregled Odgovornog AI (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards-Kurva Digitalni Potpisni Algoritam (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Shema Kanonizacije JSON-a (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Transparentnost Certifikata</a> (Merkle konstrukcija korištena u selektivnim potvrdama otkrivanja)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Offline-Verifikabilni Računi Odluka</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Vektori za test međusobne usklađenosti implementacija</a> za format računa korišten u ovoj lekciji (Apache-2.0)
-- <a href="https://pynacl.readthedocs.io/" target="_blank">Dokumentacija PyNaCl</a> (Ed25519 u Pythonu)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Internetski nacrt IETF-a: Potpisane potvrde odluka za kontrolu pristupa između strojeva</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Odgovorna umjetna inteligencija za Microsoft Foundry</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Algoritam digitalnog potpisa na Edwardsovoj krivulji (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Shema kanonikalizacije JSON-a (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Transparentnost certifikata</a> (konstrukcija Merkleova stabla koju upotrebljavaju potvrde sa selektivnim otkrivanjem)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Potvrde odluka provjerljive izvan mreže</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Testni vektori sukladnosti među implementacijama</a> za format potvrde koji se upotrebljava u ovoj lekciji (Apache-2.0)
+- <a href="https://pynacl.readthedocs.io/" target="_blank">Dokumentacija za PyNaCl</a> (Ed25519 u Pythonu)
 
-## Prethodna Lekcija
+## Prethodna lekcija
 
 [Izrada lokalnih AI agenata](../17-creating-local-ai-agents/README.md)
 

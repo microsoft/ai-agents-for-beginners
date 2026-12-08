@@ -2,93 +2,93 @@
 name: deploying-scalable-agents
 license: MIT
 ---
-# Izvajanje razširljivih agentov z Microsoft Foundry
+# Uvajanje razširljivih agentov z Microsoft Foundry
 
-> Spremljevalna veščina za [Lekcija 16 – Izvajanje razširljivih agentov](../../../16-deploying-scalable-agents/README.md).
-> Uporabite jo, da pomagate učenčku premakniti agenta iz prototipa v razširljivo, opazno
-> produkcijsko izvedbo. Vsak nasvet utemeljite na vsebini lekcije in
-> zagonljivem zvezku; ne izmišljajte Foundry API-jev.
+> Spremljevalna veščina za [Lekcija 16 – Uvajanje razširljivih agentov](../../../16-deploying-scalable-agents/README.md).
+> Uporabite jo za pomoč udeležencu pri prehodu agenta od prototipa do razširljive in opazljive
+> produkcijske uvedbe. Vsako priporočilo utemeljite z vsebino lekcije in
+> izvedljivim zvezkom; ne izmišljajte si API-jev Foundry.
 
 ## Sprožilci
 
-Aktivirajte to veščino, ko učenec želi:
-- Izvesti agenta v Microsoft Foundry kot **gostujočega agenta** in ga narediti verzioniranega/opaznega.
-- Izbirati med **odjemalsko-gostovan, gostujoči agent in agentni delovni tok** vzorci.
-- Dodati **usmerjanje modela**, **predpomnjenje odgovorov** ali **omejeno sočasnost** za nadzor zakasnitve in stroškov.
-- Dodati **ocenjevalno pregrado**, da slaba verzija agenta ne lahko pride v produkcijo.
-- Dodati korak **človeške odobritve v zanki** za tvegane akcije.
-- Instrumentirati agenta z **OpenTelemetry** sledenjem za produkcijsko opazovanje.
-- Izvesti **smoke-test** nameščenega agenta kot hiter preizkus po namestitvi.
+To veščino aktivirajte, ko želi udeleženec:
+- Uvesti agenta v Microsoft Foundry kot **gostujočega agenta** in mu dodeliti različico ter ga narediti/opazljivega.
+- Izbirati med **vzorci uvajanja z gostovanjem pri odjemalcu, gostujočim agentom in potekom dela agenta** .
+- Dodati **usmerjanje modelov**, **predpomnjenje odgovorov**, ali **omejeno sočasnost** za nadzor zakasnitve in stroškov.
+- Dodati **ocenjevalno zaporo** za preprečitev uvedbe slabe različice agenta.
+- Dodati **korak odobritve s človekom v zanki** za dejanja z visokim tveganjem.
+- Instrumentirati agenta z **sledenjem OpenTelemetry** za opazljivost v produkciji.
+- **Preizkusiti delovanje** uvedenega agenta s hitrim preverjanjem po uvedbi.
 
-## Temeljni miselni model
+## Osrednji miselni model
 
-Produkcijski agent je večinoma operativni okvir *okoli* modela (~80 %),
-ne sam model. Vsak nasvet povežite z eno od teh skrbi:
+Produkcijski agent je večinoma operativno ogrodje *okoli* modela (~80%),
+in ne model sam. Vsako priporočilo povežite z enim od teh vidikov:
 
-| Skrb | Prototip → Produkcija |
+| Vidik | Prototip → produkcija |
 |---------|------------------------|
-| Gostovanje | zvezek → verzionirana gostujoča storitev |
-| Identiteta | vaš `az login` → upravljana identiteta + omejen RBAC |
-| Stanje | v spominu → zunanja shramba niti/spomina |
-| Napaka | sled napake → poskusi znova, rezervni načrti, opozorila |
-| Stroški | "nekaj centov" → spremljani, usmerjeni, predpomnjeni, proračun zabeležen |
-| Kakovost | ocenjevanje z očmi → avtomatizirana ocenjevalna pregrada |
-| Zaupanje | vaša odobritev → politika + človek v zanki |
+| Gostovanje | zvezek → storitev z različicami in gostovanjem |
+| Identiteta | vaša `az login` → upravljana identiteta + RBAC z omejenim obsegom |
+| Stanje | v pomnilniku → eksternalizirana nit/shramba pomnilnika |
+| Napaka | sled sklada → ponovni poskusi, nadomestne možnosti, opozorila |
+| Stroški | »nekaj centov« → spremljani, usmerjani, predpomnjeni, omejeni s proračunom |
+| Kakovost | subjektivna presoja → avtomatizirana ocenjevalna zapora |
+| Zaupanje | vi odobrite → pravilnik + človek v zanki |
 
-## Vzorci izvajanja (izberite enega ali kombinirajte)
+## Vzorci uvajanja (izberite enega ali jih kombinirajte)
 
-1. **Odjemalsko-gostovan** — razlogovanje poteka v vašem procesu. Največji nadzor; vi upravljate skaliranje/stanje.
-2. **Gostujoči agent (Foundry Agent Service)** — Foundry gosti zanko, shranjuje niti, izvaja RBAC/varnost vsebine, prikazuje agenta v portalu. Manj nadzora, bistveno manj operativne površine.
-3. **Agentni delovni tok** — več agentov/orodij sestavljenih v graf z razvejitvami, vozlišči za odobritev in trajnimi kontrolnimi točkami.
+1. **Gostovanje pri odjemalcu** — zanka sklepanja se izvaja v vašem procesu. Največ nadzora; sami skrbite za skaliranje/in stanje.
+2. **Gostujoči agent (Foundry Agent Service)** — Foundry gosti zanko, shranjuje niti, uveljavlja RBAC,/varnost vsebine in prikaže agenta na portalu. Manj nadzora, precej manj operativnega bremena.
+3. **Potek dela agenta** — več agentov/in orodij, sestavljenih v graf z razvejanjem, vozlišči za odobritve in trajnimi kontrolnimi točkami.
 
-## Življenjski cikel (zanka, ki dostavi agenta)
+## Življenjski cikel (zanka, ki spravi agenta v produkcijo)
 
-`ustvari → verzioniraj → oceni (pregrada) → namesti gostujoče → opazuj na spletu → zbira napake → ponovi`.
-**Offline ocenjevanje je pregrada, ne misel za nazaj** — verzije ne dostavimo,
-če ne presežejo praga. Spletno opazovanje vrača resnične napake
-v offline testni niz.
+`create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
+**Evalvacija brez povezave je zapora, ne naknadna misel** — različica ni uvedena,
+če ne doseže praga. Opazljivost v spletu posreduje dejanske napake nazaj
+v testni nabor brez povezave.
 
-## Ročice skaliranja in stroškov (po prioriteti)
+## Vzvodi za skaliranje in stroške (po prednostnem vrstnem redu)
 
-1. **Pravilno dimenzioniranje modela** — uporabite najmanjši model, ki prestane ocenjevalno pregrado.
-2. **Usmerjanje po kompleksnosti** — majhen/hiter model za preproste zahteve, veliki model za resno sklepanje (lastni klasifikator ali Foundry Model Router).
-3. **Predpomnjenje** — obravnavajte skoraj-multiple zahteve brez klica modela.
-4. **Brezstatični dizajn + omejena sočasnost** — zunanja shranitev stanja; poskusi z nazajhodom.
+1. **Izberite ustrezno velik model** — uporabite najmanjši model, ki opravi ocenjevalno zaporo.
+2. **Usmerjajte glede na zapletenost** — majhen/hiter model za preproste zahteve, velik model za dejansko sklepanje (lastni klasifikator ali Foundry Model Router).
+3. **Predpomnite** — podobne zahteve obravnavajte brez klica modela.
+4. **Zasnova brez stanja + omejena sočasnost** — stanje shranite zunaj; poskusite znova z naraščajočimi zamiki.
 
 ## Ključni vzorci za ponovitev
 
-Usmerite učenče v te iz zvezka
+Udeleženca usmerite na te vzorce v zvezku
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Obdelovalec zahtev**: predpomni → usmerjaj po kompleksnosti → sledilenje razpona → zaženi → predpomni.
-- **Ocenjevalna pregrada**: oceni offline testni niz; vrni `pass_rate >= threshold` in namesti le, če je res.
-- **Človeška odobritev**: `@tool(approval_mode="always_require")` za akcije, kot so veliki povračili.
-- **Sledenje**: zavij vsako zahtevo v `tracer.start_as_current_span(...)` in nastavi atribute kot `routed.model`, `customer.id`.
+- **Obdelovalnik zahtev**: predpomnjenje → usmerjanje glede na zapletenost → razpon sledenja → izvajanje → predpomnjenje.
+- **Ocenjevalna zapora**: ocenite testni nabor brez povezave; vrnite `pass_rate >= threshold` in uvedite samo, če je vrednost true.
+- **Odobritev človeka**: `@tool(approval_mode="always_require")` za dejanja, kot so velika vračila.
+- **Sledenje**: ovijte vsako zahtevo v `tracer.start_as_current_span(...)` in nastavite atribute, kot je `routed.model`, `customer.id`.
 
-## Smoke-test nameščenega agenta
+## Preizkušanje delovanja uvedenega agenta
 
-Po namestitvi preverite, ali konec res odgovarja (zelena namestitev je lahko
+Po uvedbi preverite, ali se končna točka dejansko odziva (zelena uvedba je lahko še vedno
 tiha). Uporabite [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-akcijo prek [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-z katalogom v [`tests/`](../../../tests/README.md). Tekmovalec pošlje POST vsak
-poziv na `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
-in preveri besedilo odgovora. Identiteta potrebuje vlogo **Azure AI User**
-na obsegu projekta Foundry; občinstvo žetona mora biti `https://ai.azure.com/`.
+dejanje prek [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+s katalogom v [`tests/`](../../../tests/README.md). Izvajalnik pošlje zahtevo POST za vsak
+poziv v `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+in preveri besedilo odgovora. Uporabite **Foundry Agent Consumer** za agenta ali
+za projekt, če je agentov več. Zahtevajte žeton za ciljno skupino Foundry.
 
-Nakopičite pregrade: **smoke test** (dosegljiv/odziven, vsaka namestitev) → **offline
-ocenjevanje** (dovolj dobro za pošiljanje, pred promocijo) → **spletno ocenjevanje** (kako
-deluje v divjini, neprekinjeno).
+Zapore uporabite po plasteh: **preizkus delovanja** (dosegljiv,/odziven; pri vsaki uvedbi) → **evalvacija
+brez povezave** (dovolj dober za uvedbo pred napredovanjem) → **evalvacija v spletu** (kako
+se obnese v praksi, neprekinjeno).
 
-## Podjetniška upravljanja
+## Kontrole za podjetja
 
-- **RBAC**: daj vsakemu gostujočemu agentu upravljano identiteto z najnižjimi privilegiji.
-- **MCP v produkciji**: obravnavajte vsak MCP strežnik kot nezaupan mejnik — zaklenite verzijo, omejite njegovo identiteto, preverjajte izhode, omejujte stopnjo, nikoli ne izpostavljajte skrivnosti.
+- **RBAC**: vsakemu gostujočemu agentu dodelite upravljano identiteto z najmanjšimi potrebnimi dovoljenji.
+- **MCP v produkciji**: vsak strežnik MCP obravnavajte kot nezaupanja vredno mejo — zaklenite različico, omejite obseg njegove identitete, preverjajte izhode, omejite hitrost zahtev, nikoli ne razkrivajte skrivnosti.
 
-## Zaščitne ograje za asistenta
+## Varovalke za pomočnika
 
-- Prednost dajte kanoničnemu vzorcu `FoundryChatClient(...)` + `provider.as_agent(...)`, ki se uporablja skozi celoten tečaj.
-- Ne obljubljajte živih rezultatov Azure, ki jih niste preverili; priporočajte smoke-test delovni tok za potrditev namestitve.
-- Ocenjevanje in nasvete o stroških obravnavajte skupaj: ocenjevanje določa kakovostno spodnjo mejo, usmerjanje/predpomnjenje pa držita stroške blizu te meje.
+- Dajte prednost kanoničnemu `FoundryChatClient(...)` + `provider.as_agent(...)` vzorcu, ki se uporablja v celotnem tečaju.
+- Ne obljubljajte rezultatov v živo v Azure, ki jih niste preverili; priporočite potek preizkusa delovanja za potrditev uvedbe.
+- Nasvete o evalvaciji in stroških obravnavajte skupaj: evalvacija določa spodnjo mejo kakovosti, usmerjanje/in predpomnjenje pa ohranjata stroške blizu te meje.
 
 ---
 

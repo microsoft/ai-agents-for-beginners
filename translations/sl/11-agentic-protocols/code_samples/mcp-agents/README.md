@@ -1,274 +1,249 @@
-# Gradnja sistemov komunikacije agent-agent z MCP
+# Gradnja komunikacijskih sistemov med agenti z MCP
 
-> TL;DR - Ali lahko zgradite komunikacijo agent2agent na MCP? Da!
+> Ta primer uporablja MCP Python SDK 2.3.0 za prikaz Streamable HTTP, posodobitev napredka, pridobivanja človeškega vnosa in pomnilnika dogodkov. Sej odjemalcev ne ohranja med ponovnimi zagoni procesa. Vzorčenje, ki ga sproži strežnik, se ne uporablja; ko strežnik potrebuje vsebino, ustvarjeno z modelom, se neposredno povežite s ponudnikom modela.
 
-MCP se je razvila daleč preko svojega prvotnega cilja "nudenja konteksta LLM-jem". Z zadnjimi izboljšavami, vključno z [ponovnim vzpostavljanjem pretočnih podatkov](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [pridobivanjem informacij](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [vzorcev vzorčenja](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) in obvestili ([napredek](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) in [viri](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), MCP zdaj nudi trdno osnovo za gradnjo kompleksnih sistemov komunikacije agent-agent.
+MCP ponuja standardni način, kako lahko gostitelji vzpostavijo povezavo z orodji in podatki. Ta primer se osredotoča na aktualne vzorce SDK za Streamable HTTP, obvestila o napredku in pridobivanje človeškega vnosa. Za aktualna navodila za integracijo z Agent Framework glejte [vodnik za migracijo MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-## Napačno razumevanje agenta orodja
+Samostojni odjemalec uporablja `ClientSession` za neposreden prikaz povratnih klicev za napredek na ravni protokola in pridobivanje človeškega vnosa. To se razlikuje od vbrizgavanja seje nizke ravni v orodje MCP ogrodja Agent Framework; za orodja MCP, ki jih upravlja ogrodje, uporabite življenjski cikel visoke ravni `mcp.Client`, opisan v vodniku za migracijo.
 
-Ker vse več razvijalcev raziskuje orodja z agentnimi vedenji (delujejo dolgo časa, lahko zahtevajo dodatne vnose med izvajanjem itd.), je pogosto napačno prepričanje, da MCP ni primeren, predvsem ker so prvi primeri orodij bili primitivni in osredotočeni na preproste vzorce zahteva-odgovor.
+## Napačna predstava o agentu/orodju
 
-To dojemanje je zastarelo. Specifikacija MCP je bila v zadnjih mesecih bistveno nadgrajena z zmogljivostmi, ki zapolnjujejo vrzel za gradnjo dolgotrajnih agentnih vedenj:
+Ker vse več razvijalcev raziskuje orodja z agentskim vedenjem (delujejo dlje časa, lahko med izvajanjem zahtevajo dodaten vnos itd.), je pogosta napačna predstava, da MCP ni primeren predvsem zato, ker so se zgodnji primeri njegovega primitiva za orodja osredotočali na preproste vzorce zahteve in odgovora.
 
-- **Pretakanje & Delni rezultati**: Posodobitve napredka v realnem času med izvajanjem
-- **Ponovno vzpostavljanje**: Stranke se lahko ponovno povežejo in nadaljujejo po prekinitvi povezave
-- **Vzdržljivost**: Rezultati preživijo ponovni zagon strežnika (npr. preko povezav do virov)
-- **Večkrožni**: Interaktivni vnosi med izvajanjem z uporabo pridobivanja informacij in vzorčenja
+Orodja MCP lahko podpirajo dolgotrajno agentsko vedenje, kadar gostitelj in strežnik implementirata ustrezne funkcije protokola:
 
-Te funkcije se lahko združijo za omogočanje kompleksnih agentnih in multi-agentnih aplikacij, vse nameščene na protokolu MCP.
+- **Pretakanje in delni rezultati**: sprotne posodobitve napredka med izvajanjem
+- **Ponovno predvajanje dogodkov**: strežnik lahko zagotovi shrambo dogodkov za podprte poteke ponovne povezave; shramba v tem primeru je v pomnilniku in ni trajna.
+- **Trajnost**: trajni viri lahko hranijo stanje opravila med ponovnimi zagoni strežnika, če jih podpira trajna shramba.
+- **Več obratov**: pridobivanje človeškega vnosa omogoča strežniku, da zahteva vnos človeka. Za vsebino, ustvarjeno z modelom, pokličite ponudnika neposredno, namesto da zaženete nove integracije vzorčenja, ki jih sproži strežnik.
 
-Za referenco bomo agenta imenovali "orodje", ki je na voljo na MCP strežniku. To vključuje obstoj gostiteljske aplikacije, ki izvaja MCP klienta, ki vzpostavi sejo s MCP strežnikom in lahko kliče agenta.
+Te funkcije je mogoče združiti za omogočanje kompleksnih agentskih in večagentskih aplikacij, ki so vse uvedene v protokolu MCP.
 
-## Kaj naredi orodje MCP "agentno"?
+Za referenco bomo agenta imenovali »orodje«, ki je na voljo v strežniku MCP. To pomeni, da obstaja gostiteljska aplikacija, ki implementira odjemalca MCP, vzpostavi sejo s strežnikom MCP in lahko pokliče agenta.
 
-Preden se potopimo v implementacijo, določimo, katere infrastrukturne zmogljivosti so potrebne za podporo dolgotrajnim agentom.
+## Kaj naredi orodje MCP »agentsko«?
 
-> Agenta bomo definirali kot entiteto, ki lahko deluje samostojno skozi daljša obdobja, sposobno izvajanja kompleksnih nalog, ki lahko zahtevajo več interakcij ali prilagoditev na podlagi povratnih informacij v realnem času.
+Preden se lotimo implementacije, opredelimo, katere infrastrukturne zmogljivosti so potrebne za podporo dolgotrajnim agentom.
 
-### 1. Pretakanje & Delni rezultati
+> Agenta bomo opredelili kot entiteto, ki lahko dlje časa deluje samostojno in obvladuje kompleksna opravila, pri katerih je lahko potrebnih več interakcij ali prilagoditev na podlagi povratnih informacij v realnem času.
 
-Tradicionalni vzorci zahteva-odgovor ne delujejo za dolgotrajne naloge. Agenti morajo nuditi:
+### 1. Pretakanje in delni rezultati
+
+Tradicionalni vzorci zahteve in odgovora niso primerni za dolgotrajna opravila. Agenti morajo zagotavljati:
 
 - Posodobitve napredka v realnem času
 - Vmesne rezultate
 
-**Podpora MCP**: Obvestila o posodobitvah virov omogočajo pretakanje delnih rezultatov, vendar to zahteva previdno zasnovo, da se izogne konfliktnim zahtevam modela JSON-RPC 1:1 zahteva/odgovor.
+**Podpora MCP**: obvestila o posodobitvah virov omogočajo pretakanje delnih rezultatov, vendar je treba zasnovo skrbno načrtovati, da se izognemo sporom z modelom zahteve/odgovora 1 : 1 v JSON-RPC.
 
-| Funkcija                   | Uporaba                                                                                                                                                                        | Podpora MCP                                                                                 |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Posodobitve napredka       | Uporabnik zahteva nalogo migracije baze kode. Agent pretaka napredek: "10 % - Analiza odvisnosti... 25 % - Pretvorba datotek TypeScript... 50 % - Posodabljanje uvozov..."         | ✅ Obvestila o napredku                                                                     |
-| Delni rezultati            | Naloga »Ustvari knjigo« pretaka delne rezultate, npr. 1) Osnutek zgodbe, 2) Seznam poglavij, 3) Vsako poglavje kot zaključeno. Gostitelj lahko kadarkoli pregleduje, prekliče ali preusmeri. | ✅ Obvestila se lahko »razširijo« za vključitev delnih rezultatov, glej predloge za PR 383, 776 |
+| Funkcija                    | Primer uporabe                                                                                                                                                                 | Podpora MCP                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Posodobitve napredka v realnem času | Uporabnik zahteva opravilo za migracijo kodne zbirke. Agent pretaka napredek: »10 % – analiza odvisnosti ... 25 % – pretvorba datotek TypeScript ... 50 % – posodabljanje uvozov ...« | ✅ Obvestila o napredku                                                                  |
+| Delni rezultati            | Opravilo »Ustvari knjigo« pretaka delne rezultate, npr. 1) zasnovo pripovednega loka, 2) seznam poglavij, 3) posamezno dokončano poglavje. Gostitelj lahko na kateri koli stopnji pregleda ali prekliče opravilo oziroma ga usmeri drugam. | ✅ Obvestila je mogoče »razširiti« tako, da vključujejo delne rezultate; glejte predloga v PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 1:</strong> Ta diagram prikazuje, kako MCP agenti pretakajo posodobitve napredka v realnem času in delne rezultate gostiteljski aplikaciji med dolgotrajno nalogo, kar omogoča uporabniku spremljanje izvajanja v realnem času.
+<strong>Slika 1:</strong> Ta diagram prikazuje, kako agent MCP med dolgotrajnim opravilom gostiteljski aplikaciji pretaka posodobitve napredka in delne rezultate v realnem času, kar uporabniku omogoča sprotno spremljanje izvajanja.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Gostiteljska aplikacija<br/>(MCP odjemalec)
-    participant Server as MCP strežnik<br/>(Agentovo orodje)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Začni dolgo opravilo
-    Host->>Server: Pokliči agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop Posodobitve napredka
-        Server-->>Host: Napredek + delni rezultati
-        Host-->>User: Pretakanje posodobitev
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ Končni rezultat
-    Host-->>User: Končano
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
-### 2. Ponovno vzpostavljanje
+### 2. Možnost nadaljevanja
 
-Agenti morajo spretno upravljati s prekinitvami omrežja:
+Agenti morajo znati ustrezno obravnavati prekinitve omrežne povezave:
 
-- Ponovno povezovanje po prekinitvi (stranka)
-- Nadaljevanje od točke prekinitve (ponovno pošiljanje sporočil)
+- Ponovna povezava po odklopu odjemalca
+- Nadaljevanje tam, kjer so končali (ponovna dostava sporočil)
 
-**Podpora MCP**: MCP StreamableHTTP prenos danes podpira nadaljevanje seje in ponovno pošiljanje sporočil z ID-ji sej in zadnjimi ID-ji dogodkov. Pomembno je, da mora strežnik implementirati EventStore, ki omogoča ponovne predvajanja dogodkov ob ponovni povezavi stranke.  
-Obstaja predlog skupnosti (PR #975), ki raziskuje transportno-agnostične pretočne podatke z možnostjo ponovnega vzpostavljanja.
+**Podpora MCP**: Streamable HTTP lahko ponovno predvaja shranjene dogodke, kadar strežnik zagotavlja shrambo dogodkov. `SimpleEventStore` v tem repozitoriju je v pomnilniku, zato se njegova vsebina izgubi, ko se strežnik ustavi. Primeri odjemalcev SDK 2.x tukaj pokrivajo aktivne povezave; ne shranjujejo ID-jev sej odjemalcev in ne nadaljujejo odjemalskega procesa po ponovnem zagonu.
 
-| Funkcija       | Uporaba                                                                                                                                                     | Podpora MCP                                                               |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Ponovno vzpostavljanje | Stranka prekine med dolgotrajno nalogo. Ob povezavi se seja nadaljuje, zamujeni dogodki se predvajajo, naloga teče nemoteno od tam, kjer je bila prekinjena. | ✅ StreamableHTTP prenos s sejskimi ID-ji, predvajanjem dogodkov in EventStore |
+| Funkcija      | Primer uporabe                                                                                                                                                   | Podpora MCP                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Ponovno predvajanje dogodkov | Odjemalec se znova poveže, medtem ko strežnik še vedno deluje, in zahteva dogodke za shranjenim ID-jem dogodka. | ✅ Streamable HTTP lahko ponovno predvaja dogodke, ko je konfigurirana shramba dogodkov; ta primer uporablja shrambo v pomnilniku. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 2:</strong> Ta diagram prikazuje, kako MCPjev StreamableHTTP prenos in shramba dogodkov omogočata nemoteno ponovno vzpostavitev seje: če se klient prekine, se lahko ponovno poveže in predvaja zamujene dogodke, pri čemer naloga teče neprekinjeno brez izgube napredka.
+<strong>Slika 2:</strong> Ta diagram prikazuje vzorec ponovnega predvajanja dogodkov na strani strežnika. Shramba v pomnilniku v tem primeru ne preživi ponovnega zagona strežnika, odjemalec pa ne ohranja stanja seje.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Gostiteljska aplikacija<br/>(MCP odjemalec)
-    participant Server as MCP strežnik<br/>(Orodje agenta)
-    participant Store as Shramba dogodkov
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: Začni opravilo
-    Host->>Server: Pokliči orodje [seja: abc123]
-    Server->>Store: Shrani dogodke
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 Povezava prekinjena
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: Ponovno se poveži [seja: abc123]
-    Store-->>Server: Predvajaj dogodke
-    Server-->>Host: Dohiti + nadaljuj
-    Host-->>User: ✅ Dokončano
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
-### 3. Vzdržljivost
+### 3. Trajnost
 
 Dolgotrajni agenti potrebujejo trajno stanje:
 
-- Rezultati preživijo ponovni zagon strežnika
-- Status je mogoče pridobiti zunaj pasu
-- Spremljanje napredka čez seje
+- Rezultati se ohranijo po ponovnem zagonu strežnika
+- Stanje je mogoče pridobiti zunaj pasu
+- Sledenje napredku med sejami
 
-**Podpora MCP**: MCP zdaj podpira vrsto povratka povezave do vira pri klicih orodij. Danes je možen vzorec, da orodje ustvari vir in takoj vrne povezavo do vira. Orodje lahko nadaljuje z obravnavo naloge v ozadju in posodablja vir. Stranka pa lahko izbere, da preverja stanje tega vira za delne ali celotne rezultate (odvisno od tega, katere posodobitve vira strežnik zagotavlja) ali se naroči na vir za obvestila o posodobitvah.
+**Podpora MCP**: MCP zdaj podpira vrsto vrnitve Resource link za klice orodij. Ena od možnih zasnov danes je, da orodje ustvari vir in takoj vrne povezavo do njega. Orodje lahko nato v ozadju nadaljuje obravnavo opravila in posodablja vir. Odjemalec se lahko odloči, da bo preverjal stanje tega vira in pridobival delne ali celotne rezultate (glede na posodobitve virov, ki jih zagotovi strežnik), ali pa se naroči na obvestila o posodobitvah vira.
 
-Ena omejitev je, da požiranje virov ali naročanje na posodobitve lahko povzroči porabo virov s posledicami v merilu. Obstaja odprt predlog skupnosti (vključno s #992), ki raziskuje možnost vključitve spletnih kaveljčkov ali sprožilcev, ki jih strežnik lahko kliče za obveščanje stranke/gostiteljske aplikacije o posodobitvah.
+Ena od omejitev je, da lahko preverjanje virov ali naročanje na posodobitve porablja vire, kar lahko pri večjem obsegu povzroča težave. Obstaja odprt predlog skupnosti (vključno z #992), ki raziskuje možnost uporabe spletnih kavljev ali sprožilcev, s katerimi lahko strežnik obvesti odjemalca/gostiteljsko aplikacijo o posodobitvah.
 
-| Funkcija    | Uporaba                                                                                                                                               | Podpora MCP                                                      |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Vzdržljivost | Strežnik crkne med nalogo za migracijo podatkov. Rezultati in napredek preživijo ponovni zagon, stranka lahko preveri status in nadaljuje z vztrajnim virom. | ✅ Povezave do virov s trajnim shranjevanjem in statusnimi obvestili |
+| Funkcija    | Primer uporabe                                                                                                                                        | Podpora MCP                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Trajnost | Strežnik se zruši med opravilom selitve podatkov. Rezultati in napredek se ohranijo po ponovnem zagonu, odjemalec pa lahko preveri stanje in nadaljuje z uporabo trajnega vira. | ✅ Povezave do virov s trajno shrambo in obvestili o stanju |
 
-Danes je pogost vzorec, da se oblikuje orodje, ki ustvari vir in takoj vrne povezavo do vira. Orodje lahko v ozadju obravnava nalogo, pošilja obvestila o virih, ki služijo kot posodobitve napredka ali vključujejo delne rezultate, in po potrebi posodablja vsebino vira.
+Danes je pogost vzorec zasnova orodja, ki ustvari vir in takoj vrne povezavo do njega. Orodje lahko nato v ozadju obravnava opravilo, pošilja obvestila o virih, ki služijo kot posodobitve napredka ali vključujejo delne rezultate, ter po potrebi posodablja vsebino vira.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 3:</strong> Ta diagram prikazuje, kako MCP agenti uporabljajo trajne vire in statusna obvestila, da zagotavljajo, da dolgotrajne naloge preživijo ponovne zagone strežnika, kar strankam omogoča preverjanje napredka in pridobivanje rezultatov tudi po izpadih.
+<strong>Slika 3:</strong> Ta diagram prikazuje, kako agenti MCP uporabljajo trajne vire in obvestila o stanju, da zagotovijo preživetje dolgotrajnih opravil po ponovnih zagonih strežnika, kar odjemalcem omogoča preverjanje napredka in pridobivanje rezultatov tudi po napakah.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Gostitelj Aplikacije<br/>(MCP odjemalec)
-    participant Server as MCP Strežnik<br/>(Orodje agent)
-    participant DB as Trajni pomnilnik
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
 
-    User->>Host: Začni nalogo
-    Host->>Server: Pokliči orodje
-    Server->>DB: Ustvari vir + posodobitve
-    Server-->>Host: 🔗 Povezava vira
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 Ponovni zagon strežnika
+    Note over Server: 💥 Server restart
 
-    User->>Host: Preveri stanje
-    Host->>Server: Pridobi vir
-    Server->>DB: Naloži stanje
-    Server-->>Host: Trenutni napredek
-    Server->>DB: Dokončaj + obvesti
-    Host-->>User: ✅ Dokončano
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
-### 4. Večkrožne interakcije
+### 4. Interakcije v več obratih
 
 Agenti pogosto potrebujejo dodatne vnose med izvajanjem:
 
-- Ljudsko pojasnilo ali odobritev
-- Pomoč AI za kompleksne odločitve
-- Dinamična prilagoditev parametrov
+- Pojasnilo ali odobritev človeka
+- Pomoč UI pri kompleksnih odločitvah
+- Dinamično prilagajanje parametrov
 
-**Podpora MCP**: Popolnoma podprto prek vzorčenja (za AI vnose) in pridobivanja informacij (za človeške vnose).
+**Podpora MCP**: pridobivanje človeškega vnosa omogoča vnos človeka. Vodnik za migracijo Agent Framework odsvetuje nove integracije vzorčenja MCP, ki jih sproži strežnik; ko je potrebna vsebina, ustvarjena z UI, strežnik neposredno pokliče ponudnika modela.
 
-| Funkcija                | Uporaba                                                                                                                                           | Podpora MCP                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| Večkrožne interakcije  | Agent za rezervacijo potovanja zahteva potrditev cene uporabnika, nato pa prosi AI za povzetek podatkov o potovanju, preden zaključi rezervacijo. | ✅ Pridobivanje informacij za človeške vnose, vzorčenje za AI vnose |
+| Funkcija                 | Primer uporabe                                                                                                                                     | Podpora MCP                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Interakcije v več obratih | Agent za rezervacije potovanj pred dokončanjem rezervacije od uporabnika zahteva potrditev cene. | ✅ Pridobivanje človeškega vnosa |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 4:</strong> Ta diagram prikazuje, kako MCP agenti lahko interaktivno pridobivajo človeške vnose ali zahtevajo pomoč AI med izvajanjem, podpirajoč kompleksne večkrožne poteke dela, kot so potrditve in dinamično odločanje.
+<strong>Slika 4:</strong> Ta diagram prikazuje, kako lahko strežnik MCP med izvajanjem zahteva vnos človeka; klici modela ostajajo odgovornost aplikacije/ponudnika.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Gostiteljska aplikacija<br/>(MCP odjemalec)
-    participant Server as MCP strežnik<br/>(Orodje agenta)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Rezerviraj let
-    Host->>Server: Pokliči potovalnega_agenta
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
 
-    Server->>Host: Izvedba spraševanja: "Potrditi 500 $?"
-    Note over Host: Povratni klic za spraševanje (če je na voljo)
-    Host->>User: 💰 Potrditi ceno?
-    User->>Host: "Da"
-    Host->>Server: Potrjeno
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
 
-    Server->>Host: Vzorec: "Povzemi podatke"
-    Note over Host: AI povratni klic (če je na voljo)
-    Host->>Server: Poročilo povzetka
-
-    Server->>Host: ✅ Let rezerviran
+    Server->>Host: ✅ Flight booked
 ```
 
-## Implementacija dolgotrajnih agentov na MCP - Pregled kode
+## Implementacija dolgotrajnih agentov v MCP – pregled kode
 
-V okviru tega članka zagotavljamo [shramba kode](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents), ki vsebuje popolno implementacijo dolgotrajnih agentov z uporabo MCP Python SDK in StreamableHTTP prenosa za nadaljevanje seje in ponovno pošiljanje sporočil. Implementacija prikazuje, kako se lahko zmogljivosti MCP sestavijo za omogočanje sofisticiranih vedenj, podobnih agentom.
+Ta primer uporablja MCP Python SDK 2.3.0 s Streamable HTTP. Prikazuje obvestila o napredku in pridobivanje človeškega vnosa; strežnik vključuje tudi shrambo dogodkov v pomnilniku za prikaz ponovnega predvajanja dogodkov. Interaktivni odjemalec ne shranjuje ID-jev sej in po ponovnem zagonu procesa ne nadaljuje delovanja.
 
-Natančneje, implementiramo strežnik z dvema glavnim agentnima orodjema:
+Natančneje, implementiramo strežnik z dvema glavnima agentskima orodjema:
 
-- **Agent za potovanja** - Simulira storitev rezervacije potovanj s potrditvijo cene prek pridobivanja informacij
-- **Agent za raziskave** - Izvaja raziskovalne naloge z AI-podprtimi povzetki prek vzorčenja
+- **Potovalni agent** – simulira storitev za rezervacije potovanj s potrditvijo cene prek pridobivanja človeškega vnosa
+- **Raziskovalni agent** – simulira raziskovalni potek dela in sporoči, da ne poizveduje po virih ali modelu
 
-Oba agenta prikazujeta posodobitve napredka v realnem času, interaktivne potrditve in popolne zmogljivosti nadaljevanja seje.
+Obe orodji prikazujeta posodobitve napredka. Potovalno orodje prek pridobivanja človeškega vnosa zahteva tudi potrditev človeka. Raziskovalno orodje se namerno izogiba vzorčenju, ki ga sproži strežnik; produkcijski strežniki naj neposredno pokličejo svojega ponudnika modela.
 
 ### Ključni koncepti implementacije
 
-Naslednji razdelki prikazujejo implementacijo agentov na strani strežnika in ravnanje gostitelja na strani klienta za vsako zmogljivost:
+Naslednji razdelki prikazujejo implementacijo agenta na strani strežnika in obravnavo na strani gostitelja za vsako zmožnost:
 
-#### Pretakanje & Posodobitve napredka - Status naloge v realnem času
+#### Pretakanje in posodobitve napredka – stanje opravila v realnem času
 
-Pretakanje omogoča agentom, da nudijo posodobitve napredka v realnem času med dolgotrajnimi nalogami, obveščajo uporabnike o statusu naloge in vmesnih rezultatih.
+Pretakanje agentom omogoča, da med dolgotrajnimi opravili zagotavljajo posodobitve napredka v realnem času ter uporabnike obveščajo o stanju opravila in vmesnih rezultatih.
 
-**Implementacija na strežniku (agent pošilja obvestila o napredku):**
+**Implementacija strežnika (agent pošilja obvestila o napredku):**
 
 ```python
-# Iz server/server.py - Potovalni agent pošilja posodobitve o napredku
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # Simuliraj delo
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
+```
 
-# Alternativa: Zabeleži sporočila za podrobne korak za korakom posodobitve
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Implementacija odjemalca (gostitelj prejema posodobitve napredka):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Implementacija na klientu (gostitelj prejema posodobitve napredka):**
+#### Pridobivanje človeškega vnosa – zahtevanje uporabniškega vnosa
+
+Pridobivanje človeškega vnosa agentom omogoča, da med izvajanjem zahtevajo uporabniški vnos. To je bistveno za potrditve, pojasnila ali odobritve med dolgotrajnimi opravili.
+
+**Implementacija strežnika (agent zahteva potrditev):**
 
 ```python
-# Iz client/client.py - Odjemalec, ki obdeluje obvestila v realnem času
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
-
-# Registriraj upravljavca sporočil ob ustvarjanju seje
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Pridobivanje informacij - Zahteva po uporabniškem vnosu
-
-Pridobivanje informacij omogoča agentom, da med izvajanjem zahtevajo uporabniški vnos. To je bistveno za potrditve, pojasnila ali odobritve med dolgotrajnimi nalogami.
-
-**Implementacija na strežniku (agent zahteva potrditev):**
-
-```python
-# Iz server/server.py - Potovalni agent zahteva potrditev cene
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # Nadaljuj z rezervacijo
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # Prekliči rezervacijo
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**Implementacija na klientu (gostitelj zagotavlja povratni klic za pridobivanje informacij):**
+**Implementacija odjemalca (gostitelj zagotovi povratni klic za pridobivanje človeškega vnosa):**
 
 ```python
-# Iz client/client.py - upravljanje zahtev za pridobivanje podatkov s strani odjemalca
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# Registrirajte povratni klic ob ustvarjanju seje
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### Vzorčenje - Zahteva po pomoči AI
+#### Klici modela
 
-Vzorčenje agentom omogoča, da zahtevajo pomoč LLM za kompleksne odločitve ali generiranje vsebin med izvajanjem. To omogoča hibridne človeško-AI poteke dela.
+Raziskovalno orodje v tem primeru je prikaz protokola, ne pa raziskovalec z UI: simulira napredek in izrecno sporoči, da ni poizvedovalo po virih ali modelu. Ko strežnik potrebuje vsebino, ustvarjeno z modelom, neposredno pokliče konfiguriranega ponudnika. Aktualni vodnik za migracijo Agent Framework odsvetuje nove integracije vzorčenja MCP, ki jih sproži strežnik.
 
-**Implementacija na strežniku (agent zahteva pomoč AI):**
+#### Ponovno predvajanje dogodkov s shrambo dogodkov
 
-```python
-# Iz server/server.py - Agent raziskovalec zahteva AI povzetek
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+Strežnik posreduje `EventStore` v `MCPServer.streamable_http_app`, da lahko transport ponovno predvaja shranjene dogodke. `SimpleEventStore` je v pomnilniku in obstaja samo, dokler deluje proces strežnika. Odjemalci SDK 2.x v tem primeru ne shranjujejo ID-jev sej in po ponovnem zagonu odjemalskega procesa ne nadaljujejo delovanja.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Implementacija na klientu (gostitelj zagotavlja povratni klic za vzorčenje):**
+**Implementacija shrambe dogodkov (strežnik hrani stanje seje):**
 
 ```python
-# Iz client/client.py - Stranka obdeluje zahteve za vzorčenje
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # V pravi aplikaciji bi lahko to klicalo LLM API
-    # Za demonstracijske namene nudimo ponarejen odgovor
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Registrirajte povratni klic ob ustvarjanju seje
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Ponovno vzpostavljanje - Neprekinjenost seje kljub prekinitvam
-
-Ponovno vzpostavljanje zagotavlja, da dolgotrajne naloge agentov prenesejo prekinitve povezave klienta in nemoteno nadaljujejo ob ponovni povezavi. To se izvaja prek shramb dogodkov in tokenov za nadaljevanje.
-
-**Implementacija Event Store (strežnik hrani stanje seje):**
-
-```python
-# Iz server/event_store.py - Preprost pomnilnik dogodkov v pomnilniku
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # Predvajaj samo kasnejše dogodke iz izvirnega toka seje.
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,75 +310,38 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# Iz server/server.py - Posredovanje pomnilnika dogodkov upravitelju sej
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Ustvari upravitelja sej s pomnilnikom dogodkov za nadaljevanje
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Pomnilnik dogodkov omogoča nadaljevanje seje
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# Uporaba: Inicializirajte s pomnilnikom dogodkov
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Meta podatki klienta z tokenom za nadaljevanje (klient se ponovno povezuje z uporabljenim stanjem):**
-
-```python
-# Iz client/client.py - Nadaljevanje stranke z metapodatki
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Uporabi obstoječi žeton za nadaljevanje, da nadaljujemo tam, kjer smo končali
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Ustvari povratni klic za shranjevanje žetona za nadaljevanje, ko je prejet
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Pošlji zahtevo z metapodatki za nadaljevanje
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Gostiteljska aplikacija lokalno hrani ID-je sej in tokene za nadaljevanje, kar ji omogoča ponovno povezavo s trenutnimi sejami brez izgube napredka ali stanja.
+Gostiteljska aplikacija se lahko znova poveže in zahteva ponovno predvajanje, če ohrani zahtevano stanje transporta. Ta primer namerno ne implementira shranjevanja stanja na strani odjemalca; produkcijske aplikacije naj namesto kopiranja starega vzorca z datotekami žetonov uporabljajo aktualni življenjski cikel SDK in trajno shrambo opravil.
 
 ### Organizacija kode
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 5:</strong> Arhitektura sistema agentov na osnovi MCP
+<strong>Slika 5:</strong> Arhitektura sistema agentov, ki temelji na MCP
 </div>
 
 ```mermaid
 graph LR
-    User([Uporabnik]) -->|"Opravilo"| Host["Gostitelj<br/>(MCP odjemalec)"]
-    Host -->|navedite orodja| Server[MCP strežnik]
-    Server -->|Razkriva| AgentsTools[Agenti kot orodja]
-    AgentsTools -->|Opravilo| AgentA[Potovalni agent]
-    AgentsTools -->|Opravilo| AgentB[Raziskovalni agent]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Spremlja| StateUpdates[Napredek in posodobitve stanja]
-    Server -->|Objavlja| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
@@ -463,64 +350,66 @@ graph LR
 
 **Ključne datoteke:**
 
-- **`server/server.py`** - Strežnik MCP z možnostjo nadaljevanja, agenti za potovanja in raziskave, ki prikazujejo pridobivanje informacij, vzorčenje in posodobitve napredka
-- **`client/client.py`** - Interaktivna gostiteljska aplikacija z podporo za nadaljevanje, upravljanjem povratnih klicev in tokenov
-- **`server/event_store.py`** - Implementacija shramb dogodkov za nadaljevanje sej in ponovno pošiljanje sporočil
+- **`server/server.py`** – strežnik MCP s potrditvijo potovanja, simuliranim raziskovanjem, posodobitvami napredka in izbirno shrambo dogodkov
+- **`client/client.py`** – interaktivni odjemalec MCP SDK 2.x z aktualnimi API-ji za Streamable HTTP, napredek in pridobivanje človeškega vnosa
+- **`client/long_running_client.py`** – predstavitev obvestil o napredku brez interakcije
+- **`server/event_store.py`** – implementaciji shrambe dogodkov v pomnilniku in SQLite
 
-## Razširitev na multi-agentno komunikacijo na MCP
+## Razširitev na komunikacijo med več agenti v MCP
 
-Zgornjo implementacijo je mogoče razširiti na sisteme z več agenti s povečanjem inteligence in obsega gostiteljske aplikacije:
+Zgornjo implementacijo je mogoče razširiti v večagentske sisteme z izboljšanjem inteligence in obsega gostiteljske aplikacije:
 
-- **Inteligentna razčlenitev nalog**: Gostitelj analizira kompleksne uporabniške zahteve in jih razdeli na podnaloge za različne specializirane agente
-- **Usklajevanje več strežnikov**: Gostitelj ohranja povezave do več MCP strežnikov, od katerih vsak razkriva različne zmogljivosti agentov
-- **Upravljanje stanja nalog**: Gostitelj spremlja napredek preko več hkratnih nalog agentov, obvladuje odvisnosti in zaporedje
-- **Odpornost in ponovni poskusi**: Gostitelj upravlja z napakami, izvaja logiko ponovnih poskusov in preusmerja naloge, ko agenti postanejo nedosegljivi
-- **Sintetiziranje rezultatov**: Gostitelj združuje izhode več agentov v koherentne končne rezultate
+- **Inteligentna razčlenitev opravil**: gostitelj analizira kompleksne uporabniške zahteve in jih razdeli na podopravila za različne specializirane agente
+- **Usklajevanje več strežnikov**: gostitelj vzdržuje povezave z več strežniki MCP, od katerih vsak ponuja različne zmogljivosti agentov
+- **Upravljanje stanja opravil**: gostitelj spremlja napredek več sočasnih opravil agentov ter upravlja odvisnosti in zaporedje
+- **Odpornost in ponovni poskusi**: gostitelj upravlja napake, implementira logiko ponovnih poskusov in preusmerja opravila, ko agenti niso na voljo
+- **Sinteza rezultatov**: gostitelj združuje rezultate več agentov v skladne končne rezultate
 
-Gostitelj se razvije iz preproste stranke v inteligentnega orkestratorja, ki usklajuje distribuirane zmogljivosti agentov ob ohranjanju iste osnovne MCP protokolarne baze.
+Gostitelj se iz preprostega odjemalca razvije v inteligentnega orkestratorja, ki usklajuje porazdeljene zmogljivosti agentov, obenem pa ohranja isto osnovo protokola MCP.
 
-## Zaključek
+## Sklep
 
-Izboljšane zmogljivosti MCP - obvestila o virih, pridobivanje informacij/vzorčenje, pretočni podatki z možnostjo ponovnega vzpostavljanja in trajni viri - omogočajo kompleksne interakcije agent-agent ob ohranjanju enostavnosti protokola.
+Orodja MCP lahko prikazujejo napredek in zahtevajo uporabniški vnos, ne da bi prevzela odgovornost gostitelja za ponudnika modela. Stanje odjemalca/strežnika naj bo jasno določeno, za opravila, ki morajo preživeti ponovni zagon procesa, pa uporabite trajno shrambo.
 
 ## Začetek
 
-Ste pripravljeni zgraditi svoj agent2agent sistem? Sledite tem korakom:
+Ste pripravljeni zgraditi svoj sistem agent2agent? Sledite tem korakom:
 
-### 1. Zaženite demo
+### 1. Zaženite predstavitev
 
 ```bash
-# Zaženite strežnik z dnevnikom dogodkov za nadaljevanje
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# V drugem terminalu zaženite interaktivni odjemalec
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**Na voljo ukazi v interaktivnem načinu:**
+**Razpoložljivi ukazi v interaktivnem načinu:**
 
-- `travel_agent` - Rezervirajte potovanje s potrditvijo cene prek pridobivanja informacij
-- `research_agent` - Raziskujte teme z AI-podprtimi povzetki preko vzorčenja
-- `list` - Prikaži vsa razpoložljiva orodja
-- `clean-tokens` - Počisti tokene za nadaljevanje
-- `help` - Prikaži podrobno pomoč za ukaze
-- `quit` - Izhod iz klienta
+- `travel_agent` – rezervirajte potovanje s potrditvijo cene prek pridobivanja človeškega vnosa
+- `research_agent` – simulirajte raziskovalni potek dela (viri in model se ne poizvedujejo)
+- `list` – prikažite vsa razpoložljiva orodja
+- `help` – prikažite podrobno pomoč za ukaze
+- `quit` – zaprite odjemalca
 
-### 2. Preizkusite zmogljivosti nadaljevanja
+Kratko predstavitev napredka zaženite v drugem terminalu z ukazom:
 
-- Začnite dolgotrajnega agenta (npr. `travel_agent`)
-- Prekini klienta med izvajanjem (Ctrl+C)
-- Ponovno zaženi klienta - ta se bo samodejno nadaljeval od tam, kjer je bil prekinjen
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Raziščite in razširite
+Shramba dogodkov v pomnilniku se izgubi, ko se strežnik ustavi. Ta primer ne nadaljuje delovanja odjemalca po ponovnem zagonu procesa.
 
-- **Raziščite primere**: Oglejte si [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Pridružite se skupnosti**: Sodelujte v razpravah MCP na GitHubu
-- **Eksperimentirajte**: Začnite z enostavno dolgotrajno nalogo in postopoma dodajajte pretakanje, ponovno vzpostavljanje in večagentno koordinacijo
+### 2. Raziščite in razširite
 
-To prikazuje, kako MCP omogoča inteligentna vedenja agentov ob ohranjanju preprostosti na osnovi orodij.
+- **Raziščite primere**: oglejte si ta [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Pridružite se skupnosti**: sodelujte v razpravah o MCP na GitHubu
+- **Eksperimentirajte**: začnite s preprostim orodjem ter dodajte obvestila o napredku, pridobivanje človeškega vnosa in usklajevanje več agentov
 
-Na splošno se specifikacija MCP hitro razvija; bralcu priporočamo pregled uradne dokumentacijske spletne strani za najnovejše posodobitve - https://modelcontextprotocol.io/introduction
+To prikazuje, kako MCP omogoča inteligentno vedenje agentov, hkrati pa ohranja preprostost, ki temelji na orodjih.
+
+Na splošno se specifikacija protokola MCP hitro razvija; bralcem priporočamo, da za najnovejše posodobitve obiščejo uradno spletno mesto z dokumentacijo - https://modelcontextprotocol.io/introduction
 
 ---
 
