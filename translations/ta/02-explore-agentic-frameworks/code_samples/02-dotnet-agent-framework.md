@@ -1,88 +1,90 @@
-# 🔍 மைக்ரோசாப்ட் ஏஜென்ட் கட்டமைப்பை ஆய்வு செய்தல் - அடிப்படைக் ஏஜென்ட் (.NET)
+# 🔍 Microsoft Agent Framework - அடிப்படை முகவரியை (.NET) ஆராய்தல்
 
-## 📋 கற்றல் குறிக்கோள்கள்
+## 📋 கற்றல் நோக்கங்கள்
 
-இந்த எடுத்துக்காட்டு .NET-ல் அடிப்படைக் ஏஜென்ட் செயலாக்கம் மூலம் மைக்ரோசாப்ட் ஏஜென்ட் கட்டமைப்பின் அடிப்படைக் கருத்துக்களை ஆராய்கிறது. நீங்கள் முக்கிய ஏஜென்ட் வடிவமைப்புகளை கற்றுக் கொள்வீர்கள் மற்றும் C# மற்றும் .NET பரிமண்டலத்தை பயன்படுத்தி புத்திசாலி ஏஜென்ட்கள் எப்படி பணியாற்றுகின்றன என்பதை புரிந்துகொள்ளப் போகிறீர்கள்.
+இந்த எடுத்துக்காட்டு, .NET-இல் அடிப்படை முகவர் செயலாக்கத்தின் மூலம் Microsoft Agent Framework-இன் அடிப்படைக் கருத்துகளை ஆராய்கிறது. C# மற்றும் .NET சூழலமைப்பைப் பயன்படுத்தி, முகவர் சார்ந்த அடிப்படை வடிவங்களைக் கற்றுக்கொள்வதுடன், புத்திசாலி முகவர்கள் உள்மட்டத்தில் எவ்வாறு செயல்படுகின்றன என்பதையும் புரிந்துகொள்வீர்கள்.
 
-### நீங்கள் கண்டுபிடிப்பது
+### நீங்கள் கண்டறிவது
 
-- 🏗️ **ஏஜென்ட் கட்டமைப்பு**: .NET-ல் ஏஜென்ட் அடிப்படைக் கட்டமைப்பை புரிந்துகொள்வது
-- 🛠️ **கருவி ஒருங்கிணைப்பு**: திறன்களை விரிவடையச் செய்ய ஏஜென்ட்கள் வெளிப்புற செயல்பாடுகளை எப்படி பயன்படுத்துகின்றன  
-- 💬 **உரையாடல் ஓட்டம்**: பல முறை உரையாடல்களையும் சூழலை பொறுப்பாளித்தனத்துடன் நிர்வகித்தல்
-- 🔧 **கட்டமைப்பு வடிவமைப்புகள்**: .NET-ல் ஏஜென்ட் அமைப்பு மற்றும் நிர்வாகத்துக்கான சிறந்த நடைமுறைகள்
+- 🏗️ **முகவர் கட்டமைப்பு**: .NET-இல் AI முகவர்களின் அடிப்படை அமைப்பைப் புரிந்துகொள்ளுதல்
+- 🛠️ **கருவி ஒருங்கிணைப்பு**: திறன்களை விரிவாக்க முகவர்கள் வெளிப்புறச் செயல்பாடுகளை எவ்வாறு பயன்படுத்துகின்றன  
+- 💬 **உரையாடல் ஓட்டம்**: அமர்வு மேலாண்மையுடன் பல-சுற்று உரையாடல்களையும் சூழலையும் நிர்வகித்தல்
+- 🔧 **உள்ளமைவு வடிவங்கள்**: .NET-இல் முகவர் அமைப்பு மற்றும் மேலாண்மைக்கான சிறந்த நடைமுறைகள்
 
-## 🎯 முக்கிய கருத்துக்கள்
+## 🎯 உள்ளடக்கப்படும் முக்கியக் கருத்துகள்
 
-### ஏஜென்ட் கட்டமைப்பு கொள்கைகள்
+### முகவர் கட்டமைப்புக் கோட்பாடுகள்
 
-- **சுயாதீனம்**: .NET AI கூற்றுக்களைப் பயன்படுத்தி ஏஜென்ட்கள் சுயாதீனமான முடிவுகளை எடுப்பது
-- **செயல்விளைவு**: சுற்றுப்புற மாற்றங்கள் மற்றும் பயனர் உள்ளீடுகளுக்கு பதிலளித்தல்
-- **முன்னெச்சரிக்கை**: குறிக்கோள்கள் மற்றும் சூழலின் அடிப்படையில் முன் துவக்க நடவடிக்கைகள்
-- **சமூக திறன்**: உரையாடல் தொடர்களுடன் இயற்கை மொழியில் தொடர்பு கொள்வது
+- **தன்னாட்சி**: .NET AI அப்ஸ்ட்ராக்ஷன்களைப் பயன்படுத்தி முகவர்கள் சுயமாக முடிவெடுப்பது
+- **எதிர்வினைத் திறன்**: சூழல் மாற்றங்கள் மற்றும் பயனர் உள்ளீடுகளுக்குப் பதிலளித்தல்
+- **முன்முயற்சி**: இலக்குகள் மற்றும் சூழலின் அடிப்படையில் முன்முயற்சி எடுத்தல்
+- **சமூகத் திறன்**: முகவர் அமர்வுகள் மூலம் இயல்பான மொழியில் தொடர்புகொள்ளுதல்
 
-### தொழில்நுட்ப கூறுகள்
+### தொழில்நுட்பக் கூறுகள்
 
-- **AIAgent**: அடிப்படைக் ஏஜென்ட் ஒழுங்குபடுத்தல் மற்றும் உரையாடல் நிர்வாகம் (.NET)
-- **கருவி செயல்பாடுகள்**: C# முறைகள் மற்றும் பண்புகள் மூலம் ஏஜென்ட் திறன்களை விரிவாக்கம் செய்தல்
-- **அசுரே ஓபன் ஏஐ ஒருங்கிணைப்பு**: Azure OpenAI Responses API மூலம் மொழிமுறை மாதிரிகளை பயன்படுத்தல்
-- **பாதுகாப்பான கட்டமைப்பு**: சுற்றுப்புற அடிப்படையிலான முடிவெடு முகவரி நிர்வாகம்
+- **AIAgent**: முகவர் ஒருங்கிணைப்பு மற்றும் உரையாடல் மேலாண்மையின் மையக் கூறு (.NET)
+- **கருவிச் செயல்பாடுகள்**: C# முறைகள் மற்றும் பண்புக்கூறுகளைக் கொண்டு முகவர் திறன்களை விரிவாக்குதல்
+- **Microsoft Foundry ஒருங்கிணைப்பு**: Microsoft Foundry Responses API மூலம் மொழி மாதிரிகளைப் பயன்படுத்துதல்
+- **பாதுகாப்பான உள்ளமைவு**: சூழல் அடிப்படையிலான எண்ட்பாயிண்ட் மேலாண்மை
 
-## 🔧 தொழில்நுட்ப தொகுதி
+## 🔧 தொழில்நுட்ப அடுக்கு
 
-### மூல தொழில்நுட்பங்கள்
+### முக்கியத் தொழில்நுட்பங்கள்
 
 - Microsoft Agent Framework (.NET)
-- Azure OpenAI (Responses API) ஒருங்கிணைப்பு
-- Azure.AI.OpenAI கிளையண்ட் வடிவமைப்புகள்
-- DotNetEnv உடன் சுற்றுப்புற அடிப்படையிலான கட்டமைப்பு
+- Microsoft Foundry (Responses API) ஒருங்கிணைப்பு
+- Azure.AI.Projects கிளையண்ட் வடிவங்கள்
+- செயல்முறைச் சூழலிலிருந்து சூழல் அடிப்படையிலான உள்ளமைவு
 
-### ஏஜென்ட் திறன்கள்
+### முகவர் திறன்கள்
 
-- இயற்கை மொழி புரிதலும் உருவாக்கமும்
-- C# பண்புகளுடன் செயல்பாடு அழைத்தல் மற்றும் கருவி பயன்படுத்தல்
-- உரையாடல் அமர்வுகளுடன் சூழல் விழிப்புணர்வுடன் பதில்கள்
-- சார்பு தடுக்கும் வடிவமைப்புகளுடன் விரிவடையக்கூடிய கட்டமைப்பு
+- இயல்பான மொழியைப் புரிந்துகொள்ளுதல் மற்றும் உருவாக்குதல்
+- C# பண்புக்கூறுகளுடன் செயல்பாடுகளை அழைத்தல் மற்றும் கருவிகளைப் பயன்படுத்துதல்
+- உரையாடல் அமர்வுகளுடன் சூழலறிந்த பதில்கள்
+- சார்பு உட்செலுத்தல் வடிவங்களுடன் விரிவாக்கக்கூடிய கட்டமைப்பு
 
-## 📚 கட்டமைப்பு ஒப்பிடல்
+## 📚 கட்டமைப்புகளின் ஒப்பீடு
 
-இந்த எடுத்துக்காட்டு மற்ற ஏஜென்ட் கட்டமைப்புகளுடன் ஒப்பிடும் மைக்ரோசாப்ட் ஏஜென்ட் கட்டமைப்பு அணுகுமுறையை விளக்குகிறது:
+இந்த எடுத்துக்காட்டு, பிற முகவர் சார்ந்த கட்டமைப்புகளுடன் ஒப்பிடுகையில் Microsoft Agent Framework அணுகுமுறையை விளக்குகிறது:
 
-| அம்சம் | Microsoft Agent Framework | மற்ற கட்டமைப்புகள் |
+| அம்சம் | Microsoft Agent Framework | பிற கட்டமைப்புகள் |
 |---------|-------------------------|------------------|
-| **ஒருங்கிணைப்பு** | சொந்த மைக்ரோசாப்ட் சுற்றுப்புறம் | வித்தியாசமான பொருத்தத்தன்மை |
-| **எளிமை** | சுத்தமான, தெளிவான API | பெரும்பாலும் சிக்கலான அமைப்பு |
-| **விரிவாக்கம்** | எளிதான கருவி ஒருங்கிணைப்பு | கட்டமைப்புக்கு அடிப்படையாய் இருக்கிறது |
-| **தொழில் தயாரிப்பு** | உற்பத்திக்கேற்றதாக கட்டமைக்கப்பட்டது | கட்டமைப்பின்படி வேறுபடும் |
+| **ஒருங்கிணைப்பு** | Microsoft சூழலமைப்புடன் இயல்பான ஒருங்கிணைப்பு | மாறுபட்ட இணக்கத்தன்மை |
+| **எளிமை** | தெளிவான, உள்ளுணர்வுக்கு ஏற்ற API | பெரும்பாலும் சிக்கலான அமைப்பு |
+| **விரிவாக்கத் திறன்** | எளிதான கருவி ஒருங்கிணைப்பு | கட்டமைப்பைப் பொறுத்தது |
+| **நிறுவனப் பயன்பாட்டுக்குத் தயார்** | உற்பத்திப் பயன்பாட்டிற்காக உருவாக்கப்பட்டது | கட்டமைப்புக்கு ஏற்ப மாறுபடும் |
 
-## 🚀 முதலில் தொடங்க
+## 🚀 தொடங்குதல்
 
-### முன் தேவைப்படுவன
+இந்த எடுத்துக்காட்டில் உள்ள முகவர்கள் செயல்முறைக்குள் இயங்குகின்றன. மாதிரி அனுமானத்திற்காக அவை திட்டத்தின் Responses API-ஐ அழைக்கின்றன; அவை Foundry-இல் பதிவுசெய்யப்பட்ட முகவர் பதிப்புகள் அல்ல. பின்-நிறுத்தப்பட்ட SDK தொகுப்புகளில் உள்ள சில Responses மற்றும் கருவி வகைகள் பரிசோதனை நிலையில் உள்ளன; எடுத்துக்காட்டுகள் அந்தக் கண்டறிதல்களுக்கு வெளிப்படையாக ஒப்புதல் அளிக்கின்றன.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) அல்லது அதிற்குமேல்
-- Azure OpenAI வளம் மற்றும் மாதிரி பிணைக்கப்பட்டுள்ள [Azure சந்தா](https://azure.microsoft.com/free/)
+### முன்தேவைகள்
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) அல்லது அதற்கு மேற்பட்ட பதிப்பு
+- Microsoft Foundry திட்டமும் Responses-ஐ ஆதரிக்கும் மாதிரி வரிசைப்படுத்தலும் கொண்ட [Azure சந்தா](https://azure.microsoft.com/free/)
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` மூலம் உள்நுழையவும்
 
-### தேவையான சுற்றுப்புற மாறிலிகள்
+### தேவையான சூழல் மாறிகள்
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# அதன் பிறகு AzureCliCredential ஒரு டோக்கனைப் பெற உள்நுழைக
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# பவர் ஷெல்
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# பின்னர் AzureCliCredential ஒரு டோக்கன் பெற உள்நுழைக
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### எடுத்துக்காட்டு குறியீடு
+### எடுத்துக்காட்டுக் குறியீடு
 
-குறியீடு எடுத்துக்காட்டை இயக்க,
+குறியீட்டு எடுத்துக்காட்டை இயக்க,
 
 ```bash
 # zsh/bash
@@ -90,145 +92,28 @@ chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
 
-அல்லது dotnet CLIயைப் பயன்படுத்தி:
+அல்லது dotnet CLI-ஐப் பயன்படுத்தி:
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-முழுமையான குறியீட்டுக்கு [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) ஐப் பார்வையிடவும்.
+முழுமையான குறியீட்டிற்கு [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) ஐப் பார்க்கவும்.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 முக்கியக் குறிப்புகள்
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
+1. **முகவர் கட்டமைப்பு**: .NET-இல் AI முகவர்களை உருவாக்குவதற்கு Microsoft Agent Framework தெளிவான, வகைப் பாதுகாப்புள்ள அணுகுமுறையை வழங்குகிறது
+2. **கருவி ஒருங்கிணைப்பு**: `[Description]` பண்புக்கூறுகளால் அலங்கரிக்கப்பட்ட செயல்பாடுகள் முகவருக்குக் கிடைக்கும் கருவிகளாகின்றன
+3. **உரையாடல் சூழல்**: அமர்வு மேலாண்மை முழுமையான சூழலறிவுடன் பல-சுற்று உரையாடல்களைச் சாத்தியமாக்குகிறது
+4. **உள்ளமைவு மேலாண்மை**: சூழல் மாறிகளும் பாதுகாப்பான நற்சான்றிதழ் கையாளுதலும் .NET சிறந்த நடைமுறைகளைப் பின்பற்றுகின்றன
+5. **Microsoft Foundry Responses API**: Azure.AI.Projects SDK மூலம் Microsoft Foundry Responses API-ஐ முகவர் பயன்படுத்துகிறது
 
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Session for Context Management.
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentSession session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 முக்கிய எடுத்துக்காட்டுகள்
-
-1. **ஏஜென்ட் கட்டமைப்பு**: மைக்ரோசாப்ட் ஏஜென்ட் கட்டமைப்பு .NET-இல் AI ஏஜென்ட்களை உருவாக்க சுத்தமான, வகை-பாதுகாப்பான அணுகுமுறையை வழங்குகிறது
-2. **கருவி ஒருங்கிணைப்பு**: `[Description]` பண்புகளை கொண்ட செயல்பாடுகள் ஏஜென்டிற்கான கிடைக்கும் கருவிகளாக மாறுகின்றன
-3. **உரையாடல் சூழல்**: அமர்வு நிர்வாகம் முழு சூழல் விழிப்புணர்வுடன் பல முறை உரையாடல்களை இயக்கு அனுமதிக்கிறது
-4. **கட்டமைப்பு நிர்வாகம்**: சுற்றுப்புற மாறிலிகள் மற்றும் பாதுகாப்பான அடையாளத் தொகுப்பு கையாளுதல் .NET சிறந்த நடைமுறைகளை பின்பற்றுகிறது
-5. **Azure OpenAI Responses API**: ஏஜென்ட் Azure.AI.OpenAI SDK மூலம் Azure OpenAI Responses API ஐ பயன்படுத்துகிறது
-
-## 🔗 கூடுதல் வளங்கள்
+## 🔗 கூடுதல் ஆதாரங்கள்
 
 - [Microsoft Agent Framework ஆவணங்கள்](https://learn.microsoft.com/agent-framework)
-- [Microsoft Foundryல் Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry SDK-கள்](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET ஒரே கோப்பு செயலிகள்](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET ஒற்றைக் கோப்புப் பயன்பாடுகள்](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

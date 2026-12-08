@@ -1,125 +1,151 @@
-# Changelog
+# Wetin Don Change
 
-All di tori wey change for **AI Agents for Beginners** course dey inside dis file.
+Dem don document all di important changes for **AI Agents for Beginners** course inside dis file.
 
-## [Released] — 2026-12-02
+## [Don Release] — 2026-12-07
 
-### Added
+### Wetin Dem Add
 
-- **Microsoft agent types overview** for [Lesson 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-kain-dem-for-eye): comparison tables for Microsoft 365 Copilot declarative/custom engine agents and Microsoft Foundry prompt, voice-based prompt, and hosted agents; Microsoft Copilot harness (preview) runtime guidance; choice guide and three knowledge-check questions dem.
+- **Guide for personal-account Azure sign-in** for [Course Setup](./00-course-setup/README.md), wey include how to choose tenant, optional tenant pinning, access Foundry project, check say setup correct, and solve authentication wahala.
+- **Runnable examples for Foundry prompt-agent and Copilot harness** for Lesson 02, together with guide wey compare prompt, hosted, and other Microsoft agent types.
+- **Optional remote A2A dependencies** for [Lesson 11](./11-agentic-protocols/README.md), wey dem separate from di default course installation because di workflow notebook dey show how to collaborate inside di same process.
+- **Dem correct di concurrent travel example for Lesson 08** so say di planner fit work by itself, each answer wey stream dey show im executor ID, and di guide match di notebook's fan-out graph and explain when to use sequential dependency.
+
+### Wetin Change
+
+- **Dem refresh di course overview and learning guide** for di main README and [Study Guide](./STUDY_GUIDE.md), clarify di Foundry, direct Azure OpenAI, and local-provider paths, and add links to lesson prerequisites.
+- **Dem make authentication standard for Foundry-backed Python Agent Framework notebooks** with Azure CLI credentials, optional tenant targeting, and useful preflight checks. No live Azure settings or credentials dey inside.
+- **Dem update di default SDK dependency pins** and explain di optional A2A adapter and SDK separately for `11-agentic-protocols/code_samples/requirements-a2a.txt`.
+- **Dem move di Lesson 11 MCP server go MCP SDK 2.x `MCPServer` API**, update im direct client for `streamable_http_client`, and separate di Chainlit demo MCP 1.x dependency set. Di protocol example dey show progress and elicitation without deprecated server-initiated sampling or logging notifications.
+- **Dem correct smoke-test authorization guide** make e use Foundry Agent Consumer for di workload identity instead of di developer Foundry User role.
+
+### Validation and limitations
+
+- Current root and separate Chainlit dependency sets resolve well with `pip install --dry-run`; published package indexes confirm say di pinned Agent Framework, Azure, and MCP versions dey current.
+- Six MCP event-store tests pass. One loopback integration run for MCP SDK 2.3.0 list di tools, accept elicitation, run all three server tools, and receive progress callbacks; di concurrent travel graph too pass for Agent Framework Core 1.26.0 using local test agents.
+- Earlier live validation cover ten core Python Agent Framework notebooks and di Lesson 02 prompt-agent and harness examples, and five focused authentication tests pass. E happen before di current dependency refresh, so e no prove say every notebook pass with di current pins.
+- Di optional A2A package pair pass dependency checks and local client construction. Dem no test remote A2A interoperability.
+- Dem no live-test personal-account sign-in, hosted Foundry execution, Azure-backed notebook runs, di Lesson 08 Bing connection workflow, or hosted-agent deployment; dem test Lesson 08 workflow with local test agents.
+- Dem no add any live project settings or credentials, and dem no change translation files.
+
+## [Don Release] — 2026-12-02
+
+### Wetin Dem Add
+
+- **Overview of Microsoft agent types** for [Lesson 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): comparison tables for Microsoft 365 Copilot declarative/custom engine agents and Microsoft Foundry prompt, voice-based prompt, and hosted agents; Microsoft Copilot harness (preview) runtime guide; guide to help choose, plus three knowledge-check questions.
 - **Cross-links** from [Lesson 01](./01-intro-to-ai-agents/README.md), [Lesson 14](./14-microsoft-agent-framework/README.md), and [Lesson 16](./16-deploying-scalable-agents/README.md), plus links to context engineering and memory for Lessons 12 and 13.
 
-### Changed
+### Wetin Change
 
-- **Lesson 02 service guidance** don start to use Microsoft Foundry Agent Service (previously Azure AI Agent Service), remove di complete public-preview talk, show difference between course V2 stack and old thread/run SDK examples, and attach current documentation.
-- **Lesson 16 hosting guidance** now sabi difference between owning orchestration for hosted agent and Foundry-managed orchestration for prompt agent. Microsoft Copilot harness preview no dey recommend for production work.
-- **Current-source corrections** include Work IQ Dev Tools as di pro-code way for supported Microsoft 365 declarative-agent situations and Copilot Studio option to create harness-powered agent from standard-harness agent.
-
-### Notes and known limitations
-
-- Foundry declarative workflows (preview) don retire on **1 December 2026**; di overview direct to Microsoft Agent Framework code-based orchestration and migration guide.
-- Sources check finish on **2 December 2026**. Code samples, notebooks, dependencies, and CI no change. Translations and translated images dey left for Co-op Translator after merge.
-
-## [Released] — 2026-07-14
-
-Dis release move di course comot two old models, migrate all Lesson notebooks to di steady Microsoft Agent Framework API, and validate di Python notebooks with live Microsoft Foundry deployment.
-
-### Changed
-
-- **Move out old models (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** Both `gpt-4.1` and `gpt-4.1-mini` don old garri (retirement date **14 October 2026**). Every course talk (docs, `.env.example`, Python/.NET notebooks and samples) don change to the new non-old `gpt-5-mini`. Lesson 16 model-routing example still get small/large difference use `gpt-5-nano` (small) and `gpt-5-mini` (large). Third-party files ([15-browser-use/llms.txt](../../15-browser-use/llms.txt)), old GitHub Models text, and `azure-openai-to-responses` skill notes dey purposely no change.
-- **Lesson 14 handoff notebook don migrate to steady API.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) now use `agent_framework.orchestrations.HandoffBuilder` with `.with_start_agent(...)`, `HandoffAgentUserRequest.create_response(...)`, `event.type`-based streaming, and `FoundryChatClient` (to replace old pre-1.0 `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent` symbols).
-- **Lesson 14 human-in-the-loop notebook don migrate to steady API.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) now go pause with `ctx.request_info(...)` + `@response_handler` (instead of old `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse`), build wit `WorkflowBuilder(start_executor=..., output_executors=[...])`, run structured output with `default_options={"response_format": ...}`, and na scripted answer dey make di notebook run without person control (no blocking `input()`).
-- **Environment configuration** ([.env.example](../../.env.example)): switch di model deployment name to `gpt-5-mini`; add `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (Lesson 16 routing) and di one wey never dey before `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` (Lesson 15 browser-use).
-- **Dependencies** ([requirements.txt](../../requirements.txt)): pin `agent-framework`, `agent-framework-foundry`, and `agent-framework-openai` to `~=1.10.0` make set beta stable and consistent (1.11.0 get experimental breaking changes for surfaces wey dis lessons dey use).
+- **Lesson 02 service guide** now use Microsoft Foundry Agent Service (wey dem bin dey call Azure AI Agent Service before), remove di general statement say na public preview, show di difference between di course V2 stack and old thread/run SDK examples, and link to current documentation.
+- **Lesson 16 hosting guide** now explain di difference between managing orchestration inside hosted agent and Foundry-managed orchestration inside prompt agent. Dem no recommend Microsoft Copilot harness preview for production workloads.
+- **Corrections from current sources** include Work IQ Dev Tools as di recommended pro-code path for supported Microsoft 365 declarative-agent situations and Copilot Studio option to create harness-powered agent from standard-harness agent.
 
 ### Notes and known limitations
 
-- **Validate with live Microsoft Foundry.** Python notebooks run headlessly with `nbconvert` for Microsoft Foundry project using `gpt-5-mini` (plus `gpt-5-nano` for Lesson 16 routing). You fit deploy di same non-deprecated models for your project; notebooks dey read deployment name from `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
-- **Some lesson still need extra resources.** Lesson 05 need Azure AI Search; Lesson 08 Bing-grounding workflow (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) need Bing connection and Microsoft Foundry Agent Service hosted tools; Lesson 13 (Cognee) and Lesson 17 (Foundry Local) need their own runtimes.
+- Foundry declarative workflows (preview) stop on **1 December 2026**; di overview point to Microsoft Agent Framework code-based orchestration and migration guide.
+- Dem check sources on **2 December 2026**. Dem no change code samples, notebooks, dependencies, or CI. Dem leave translations and translated images for Co-op Translator after merge.
 
-## [Released] — 2026-07-13
+## [Don Release] — 2026-07-14
 
-Dis release add two new lessons wey complete di deployment path — scale agents up to Microsoft Foundry and down to single workstation — plus smoke-test pipeline, fresh course navigation, new learner skills, and updated branding.
+Dis release move di course comot from two models wey dem just deprecate, move di remaining Lesson notebooks go stable Microsoft Agent Framework API, and check di Python notebooks against live Microsoft Foundry deployment.
 
-### Added
+### Wetin Change
 
-- **Lesson 16 — Deploying Scalable Agents with Microsoft Foundry.** New lesson [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) and runnable notebook [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) wey build production customer-support agent (tools, RAG, memory, model routing, response caching, human approval, evaluation gate, and OpenTelemetry tracing), plus Mermaid diagrams for development/deployment/runtime, knowledge check, assignment, and challenge.
-- **Lesson 17 — Creating Local AI Agents with Foundry Local and Qwen.** New lesson [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) and notebook [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) wey build full on-device engineering assistant (Qwen function call via Foundry Local, sandboxed file tools, local RAG with Chroma, optional local MCP), with local-only / local-RAG / tool-calling diagrams, knowledge check, assignment, and challenge.
-- **Smoke-test pipeline.** New [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) workflow [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) plus per-lesson catalog under [tests/](./tests/README.md) for deployable agents in Lessons 01, 04, 05, and 16, with README index map each catalog to lesson and hosted-agent name. Lesson 16 get "Validating a Deployed Agent with Smoke Tests" section; Lessons 01/04/05 get optional smoke-test pointer.
-- **Learner skills.** New Agent Skills inside `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (package Lesson 16 and 17 guidance), and [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (how to validate notebook samples with live Microsoft Foundry / Azure OpenAI setup).
-- **Notebook validation runner.** New [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1) wey run every Python notebook headlessly with `nbconvert` and print PASS/FAIL matrix (plus `results.json`). E auto-detect repo root and Python, leave out non-course notebooks (`.venv`, `site-packages`, `translations`, skill template assets) and `.NET` notebooks as default, and support `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet`, and `-Python`.
-- **Course navigation.** Added Previous/Next lesson links for Lessons 11–15 (wey before no dey) to make whole course link 00 → 18 both ways.
-- **New thumbnails.** Lesson thumbnails for Lessons 16 and 17, plus fresh repository social image [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (now to advertise the two new lessons and the `aka.ms/ai-agents-beginners` URL).
-- **Dependencies** ([requirements.txt](../../requirements.txt)): add `foundry-local-sdk` and `chromadb` for Lesson 17.
-
-### Changed
-
-- **Main [README.md](./README.md)** lesson table: Lessons 16 and 17 now get link to content (no be "Coming Soon" again); repository image change to `repo-thumbnailv3.png`.
-- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**: add Lessons 16 and 17 to lesson-by-lesson guide and learning paths, plus "Validating Deployed Agents with Smoke Tests" section.
-- **[AGENTS.md](./AGENTS.md)**: update lesson count/description (00–18), add smoke-testing validation section, add Lesson 16/17 sample-naming example.
-- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**: "Previous Lesson" now point Lesson 17 (before na Lesson 15), close the chain.
-- **Standardize model reference on non-deprecated models.** Replace all `gpt-4o` / `gpt-4o-mini` references across course (docs, `.env.example`, Python/.NET notebooks and samples) to `gpt-4.1-mini` — `gpt-4o` (all versions) dey retire in 2026. Lesson 16 model-routing example still get small/large contrast with `gpt-4.1-mini` (small) and `gpt-4.1` (large). Python notebooks now dey select model from environment variables (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`), no hard-code model name again.
+- **Dem stop to use deprecated models (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** Dem don deprecate both `gpt-4.1` and `gpt-4.1-mini` (dem publish retirement date as **14 October 2026**). Dem replace every course mention (docs, `.env.example`, Python/.NET notebooks and samples) with `gpt-5-mini` wey dem never deprecate. Lesson 16 model-routing example still show small/large difference with `gpt-5-nano` (small) and `gpt-5-mini` (large). Dem leave third-party files wey dem include ([15-browser-use/llms.txt](../../15-browser-use/llms.txt)), old GitHub Models text, and `azure-openai-to-responses` skill capability notes as dem be.
+- **Dem move Lesson 14 handoff notebook go stable API.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) now use `agent_framework.orchestrations.HandoffBuilder` with `.with_start_agent(...)`, `HandoffAgentUserRequest.create_response(...)`, streaming wey dey use `event.type`, and `FoundryChatClient` (to replace `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent` symbols wey dem remove before version 1.0).
+- **Dem move Lesson 14 human-in-the-loop notebook go stable API.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) now pause with `ctx.request_info(...)` + `@response_handler` (to replace `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse` wey dem remove), build with `WorkflowBuilder(start_executor=..., output_executors=[...])`, control structured output through `default_options={"response_format": ...}`, and use scripted answer so di notebook fit run by itself (no `input()` wey go block am).
+- **Environment configuration** ([.env.example](../../.env.example)): dem change model deployment names to `gpt-5-mini`; add `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (Lesson 16 routing) and di `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` wey bin dey miss before (Lesson 15 browser-use).
+- **Dependencies** ([requirements.txt](../../requirements.txt)): dem pin `agent-framework`, `agent-framework-foundry`, and `agent-framework-openai` to `~=1.10.0` so dem go work well together and don validate dem (version 1.11.0 get experimental breaking changes for di interfaces wey these lessons use).
 
 ### Notes and known limitations
 
-- **No run with live Azure.** New lessons notebooks na educational sample; you fit run and validate dem with your own Microsoft Foundry / Foundry Local setup. Smoke-test workflow need make you deploy lesson agent and configure Azure OIDC secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) with **Azure AI User** role on Foundry project level.
-- **Lesson 17 na local-only.** E no get Foundry Responses endpoint, so smoke-test action no dey apply; validate by running notebook for your own workstation.
+- **Dem validate am against live Microsoft Foundry.** Dem run di Python notebooks without user interaction with `nbconvert` against Microsoft Foundry project wey use `gpt-5-mini` (and `gpt-5-nano` for Lesson 16 routing). Deploy similar models wey dem never deprecate for your own project; di notebooks read deployment name from `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
+- **Some lessons still need extra resources.** Lesson 05 need Azure AI Search; di Lesson 08 Bing-grounding workflow (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) need Bing connection and Microsoft Foundry Agent Service hosted tools; Lesson 13 (Cognee) and Lesson 17 (Foundry Local) need their own runtimes.
+
+## [Don Release] — 2026-07-13
+
+Dis release add two new lessons wey complete di deployment journey — how to scale agents up to Microsoft Foundry and down to one workstation — plus smoke-test pipeline, refreshed course navigation, new learner skills, and updated branding.
+
+### Wetin Dem Add
+
+- **Lesson 16 — How to Deploy Scalable Agents with Microsoft Foundry.** New lesson [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) and runnable notebook [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) wey build production customer-support agent (tools, RAG, memory, model routing, response caching, human approval, evaluation gate, and OpenTelemetry tracing), with Mermaid diagrams for development/deployment/runtime, knowledge check, assignment, and challenge.
+- **Lesson 17 — How to Create Local AI Agents with Foundry Local and Qwen.** New lesson [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) and notebook [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) wey build engineering assistant wey run completely on device (Qwen function calling through Foundry Local, sandboxed file tools, local RAG with Chroma, optional local MCP), with diagrams for local-only / local-RAG / tool-calling, knowledge check, assignment, and challenge.
+- **Smoke-test pipeline.** New [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) workflow [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) and per-lesson catalogs under [tests/](./tests/README.md) for agents wey fit deploy in Lessons 01, 04, 05, and 16, with index README wey show which lesson and hosted-agent name each catalog belong to. Lesson 16 get "How to Validate Deployed Agent with Smoke Tests" section; Lessons 01/04/05 get optional smoke-test link.
+- **Learner skills.** New Agent Skills under `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (wey package Lesson 16 and 17 guide), and [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (how to check notebook samples against live Microsoft Foundry / Azure OpenAI setup).
+- **Notebook validation runner.** New [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1) wey run every Python notebook without user interaction with `nbconvert` and show PASS/FAIL matrix (plus `results.json`). E dey detect repo root and Python by itself, exclude notebooks wey no belong to course (`.venv`, `site-packages`, `translations`, skill template assets) and `.NET` notebooks by default, and support `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet`, and `-Python`.
+- **Course navigation.** Dem add Previous/Next lesson links to Lessons 11–15 (wey no dey before) so di whole course connect from 00 → 18 for both directions.
+- **New thumbnails.** Lesson thumbnails for Lessons 16 and 17, plus refreshed repository social image [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (wey now advertise di two new lessons and di `aka.ms/ai-agents-beginners` URL).
+- **Dependencies** ([requirements.txt](../../requirements.txt)): dem add `foundry-local-sdk` and `chromadb` for Lesson 17.
+
+### Wetin Change
+
+- **Lesson table for main [README.md](./README.md)**: Lessons 16 and 17 now link to their content (before, dem mark dem "Coming Soon"); repository image change go `repo-thumbnailv3.png`.
+- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**: dem add Lessons 16 and 17 to di lesson-by-lesson guide and learning paths, plus "How to Validate Deployed Agents with Smoke Tests" section.
+- **[AGENTS.md](./AGENTS.md)**: dem update di lesson number/description (00–18), add smoke-testing validation section, and add examples of how to name Lesson 16/17 samples.
+- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**: "Previous Lesson" now point to Lesson 17 (e bin point to Lesson 15), to complete di chain.
+- **Standardized model references on non-deprecated models.** We don replace all `gpt-4o` / `gpt-4o-mini` references for the whole course (docs, `.env.example`, Python/.NET notebooks and samples) with `gpt-4.1-mini` — `gpt-4o` (all versions) go retire for 2026. The model-routing example for Lesson 16 still get small/large contrast with `gpt-4.1-mini` (small) and `gpt-4.1` (large). Python notebooks don dey choose model from environment variables (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`) instead of hard-coding model name.
+
+### Notes and known limitations
+
+- **Smoke-test authorization.** Set up the Azure OIDC secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) and assign the workload identity **Foundry Agent Consumer** for each target agent, or for project scope when you dey test plenty agents. The workflow identity no need the developer **Foundry User** role. See [tests/README.md](./tests/README.md).
+- **Lesson 17 na local-only.** E no get Foundry Responses endpoint, so the smoke-test action no apply; validate am by running the notebook for your workstation.
 
 ## [Released] — 2026-07-06
 
-Dis release migrate course to **Azure OpenAI Responses API**, standardize product naming on **Microsoft Foundry** and **Microsoft Agent Framework (MAF)**, retire GitHub Models, update SDK versions, and add new content on local models and hosting other frameworks for Foundry.
+This release move the course go **Azure OpenAI Responses API**, standardize product names on **Microsoft Foundry** and the **Microsoft Agent Framework (MAF)**, retire GitHub Models, update SDK versions, and add new content about local models and hosting other frameworks on Foundry.
 
 ### Added
 
-- **Migration skill** — Install [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) Agent Skill (from [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) inside `.agents/skills/`, plus all e references and scanner script.
-- **Foundry Local (run models on-device)** — New "Alternative Provider: Foundry Local" section for [00-course-setup/README.md](./00-course-setup/README.md) wey cover install (`winget` / `brew`), `foundry model run`, `foundry-local-sdk`, plus wire `FoundryLocalManager` to Microsoft Agent Framework with `OpenAIChatClient`.
-- **Hosting LangChain / LangGraph agents on Microsoft Foundry** — New section for [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) plus runnable sample [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) using `langchain-azure-ai[hosting]` and `ResponsesHostServer` (the `/responses` protocol), based on [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
-- **Microsoft Project Opal** — New "Real-World Example: Microsoft Project Opal" section for [15-browser-use/README.md](./15-browser-use/README.md) wey frame Opal as big enterprise computer-use agent and connect am with course ideas (human-in-the-loop, trust/security, planning, Skills).
-- **Second Lesson 02 Python sample** — Add [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (see "Changed" — make dem migrate am from di old Semantic Kernel notebook) and put am for di lesson README.
-- **Models and Providers** section don add for [STUDY_GUIDE.md](./STUDY_GUIDE.md).
+- **Migration skill** — Install the [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) Agent Skill (from [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) under `.agents/skills/`, including the references and scanner script wey e get.
+- **Foundry Local (run models on-device)** — New "Alternative Provider: Foundry Local" section for [00-course-setup/README.md](./00-course-setup/README.md) wey cover installation (`winget` / `brew`), `foundry model run`, the `foundry-local-sdk`, and how to connect `FoundryLocalManager` to the Microsoft Agent Framework through `OpenAIChatClient`.
+- **Hosting LangChain / LangGraph agents on Microsoft Foundry** — New section for [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) plus runnable sample [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) wey dey use `langchain-azure-ai[hosting]` and `ResponsesHostServer` (the `/responses` protocol), based on [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+- **Microsoft Project Opal** — New "Real-World Example: Microsoft Project Opal" section for [15-browser-use/README.md](./15-browser-use/README.md) wey present Opal as enterprise computer-use agent and connect am to course concepts (human-in-the-loop, trust/security, planning, Skills).
+- **Second Lesson 02 Python sample** — Add [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (see "Changed" — migrate am from the former Semantic Kernel notebook) and link am for the lesson README.
+- **Models and Providers** section don add to [STUDY_GUIDE.md](./STUDY_GUIDE.md).
 
 ### Changed
 
-- **Chat Completions → Responses API (Python).** Samples wey dem dey call di model directly don migrate from Chat Completions to di Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`), using di `OpenAI` client against di stable Azure OpenAI `/openai/v1/` endpoint (no `api_version`). Di samples wey e affect na:
+- **Chat Completions → Responses API (Python).** We migrate samples wey call the model directly from Chat Completions go Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`), using the `OpenAI` client against the stable Azure OpenAI `/openai/v1/` endpoint (no `api_version`). These samples dey affected:
   - [06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb](./06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb)
   - [06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb](./06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb)
-  - [04-tool-use/README.md](./04-tool-use/README.md) — di full function-calling walkthrough (tool schema flatten reach Responses format, tool results come back as `function_call_output`, `max_output_tokens`, and others).
-- **GitHub Models → Azure OpenAI.** GitHub Models don retire (retiring **July 2026**) and e no support Responses API again. All GitHub Models code path don convert go Azure OpenAI / Microsoft Foundry for Python and .NET samples:
+  - [04-tool-use/README.md](./04-tool-use/README.md) — the full function-calling walkthrough (tool schema flattened to the Responses format, tool results returned as `function_call_output`, `max_output_tokens`, etc.).
+- **GitHub Models → Azure OpenAI.** GitHub Models don depreciate am (e go retire **July 2026**) and e no support Responses API. We convert all GitHub Models code paths to Azure OpenAI / Microsoft Foundry for Python and .NET samples:
   - Python: Lesson 08 workflow notebooks (`01`–`03`), Lesson 14 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
-  - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` plus companion `.md` docs, and Lesson 08 dotNET workflow notebooks/`.md` (`01`–`03`) now dey use `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` with `AzureCliCredential`.
-- **Semantic Kernel → Microsoft Agent Framework.** Di old `02-semantic-kernel.ipynb` dem rewrite am to use Microsoft Agent Framework plus Azure OpenAI (Responses API) and rename am to `02-python-agent-framework-azure-openai.ipynb`.
-- **Standardized on `FoundryChatClient` + `as_agent`.** README and notebook code wey dey mention `AzureAIProjectAgentProvider` dem don standardize on di right pattern wey Lesson 01 and di framework own samples dey use: `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` with `provider.as_agent(...)`. Dem update am for all di Lesson 02–14 READMEs and notebooks (like Lesson 13 memory, all Lesson 14 notebooks, `11-agentic-protocols/code_samples/github-mcp/app.py`).
-- **Product naming.** Change di name for di English content:
+  - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` + companion `.md` docs, and the Lesson 08 dotNET workflow notebooks/`.md` (`01`–`03`) now dey use `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` with `AzureCliCredential`.
+- **Semantic Kernel → Microsoft Agent Framework.** We rewrite the former `02-semantic-kernel.ipynb` to use the Microsoft Agent Framework with Azure OpenAI (Responses API) and rename am to `02-python-agent-framework-azure-openai.ipynb`.
+- **Standardized on `FoundryChatClient` + `as_agent`.** We standardize README and notebook code wey refer to `AzureAIProjectAgentProvider` on the canonical pattern wey Lesson 01 and the framework own samples dey use: `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` with `provider.as_agent(...)`. We update am for Lesson 02–14 READMEs and notebooks (for example, Lesson 13 memory, all Lesson 14 notebooks, `11-agentic-protocols/code_samples/github-mcp/app.py`).
+- **Product naming.** We rename am throughout the English content:
   - "Azure AI Foundry" / "Azure AI Studio" → **Microsoft Foundry**
   - "Azure AI Agent Service" → **Microsoft Foundry Agent Service**
   - (No change: "Azure OpenAI", "Azure AI Search", "Azure AI Inference", and environment-variable names.)
 - **Dependencies** ([requirements.txt](../../requirements.txt)):
   - Pin `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0`.
-  - Pin `openai>=1.108.1` (minimum for Responses API).
-  - Remove `azure-ai-inference` (e dey only use for di migrated GitHub Models samples).
-- **Environment configuration** ([.env.example](../../.env.example)): remove GitHub Models variables (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`); add `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, and optional `AZURE_OPENAI_API_KEY`; update name to Microsoft Foundry.
-- **Docs** — Update [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md), and [STUDY_GUIDE.md](./STUDY_GUIDE.md) for di changes (setup env vars, verification snippet, provider guidance, naming).
+  - Pin `openai>=1.108.1` (minimum version for the Responses API).
+  - Remove `azure-ai-inference` (na only the GitHub Models samples we migrate dey use am).
+- **Environment configuration** ([.env.example](../../.env.example)): remove GitHub Models variables (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`); add `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, and optional `AZURE_OPENAI_API_KEY`; update naming to Microsoft Foundry.
+- **Docs** — Update [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md), and [STUDY_GUIDE.md](./STUDY_GUIDE.md) for the changes wey dey above (setup env vars, verification snippet, provider guidance, naming).
 
 ### Removed
 
-- Remove GitHub Models onboarding steps and environment variables from setup docs (dem don replace am with Azure OpenAI / Microsoft Foundry).
+- GitHub Models onboarding steps and environment variables from the setup docs (Azure OpenAI / Microsoft Foundry don replace dem).
 
 ### Security / Privacy (public-sharing cleanup)
 
-- Clear Jupyter notebook execution outputs wey show real **Azure subscription ID**, resource-group / resource names, and Bing connection ID, plus developer **local file paths and usernames**, for:
+- Clear Jupyter notebook execution outputs wey expose real **Azure subscription ID**, resource-group / resource names, and Bing connection ID, plus developer **local file paths and usernames**, for:
   - `08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb`
   - `08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb`
   - `15-browser-use/15-browser-user.ipynb`
-- Confirm say no API keys, tokens, subscription IDs, or personal paths dey inside di tracked English content (di `GITHUB_TOKEN` wey still dey na GitHub Actions token for workflows and GitHub MCP server PAT for Lesson 11 setup — both legit and no wahala with GitHub Models).
+- Confirm say no API keys, tokens, subscription IDs, or personal paths remain for the tracked English content (the `GITHUB_TOKEN` references wey remain na the GitHub Actions token for workflows and the GitHub MCP server PAT for Lesson 11 setup — both legit and no concern GitHub Models).
 
 ### Notes and known limitations
 
-- **Not executed/compiled.** These samples na for learning, dem update dem for API and naming correct; dem no run am for live Azure resources, and di .NET samples no compile for dis environment. Make you check am with your own Microsoft Foundry / Azure OpenAI setup.
-- **Model deployment must support the Responses API.** Use deployment like `gpt-4.1-mini`, `gpt-4.1`, or one `gpt-5.x` model. Old models support basic Responses functionality but no get all di features.
-- **Agent-framework version.** Samples dey target di latest MAF (`>=1.10.0`). Di usual agent-creation call na `client.as_agent(...)`; APIs dem validate for di framework published docs and installed build. If you pin another version, make sure method dey (`as_agent` vs `create_agent`).
-- **Lesson 08 workflow notebook 04** purposely keep `AzureAIAgentClient` (from `agent-framework-azure-ai`) because e dey use Microsoft Foundry Agent Service tools (Bing grounding, code interpreter); e don become Responses-based already.
-- **.NET default deployment.** Two Lesson 08 dotNET workflow samples before dem hard-code one model; now dem dey default to `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`). If sample need multimodal/vision input, set `AZURE_OPENAI_DEPLOYMENT` to one correct model.
-- **Foundry Local** get one OpenAI-compatible **Chat Completions** endpoint and e dey meant for local development; use Azure OpenAI / Microsoft Foundry if you want full Responses API features.
+- **We never run/compile am.** These na educational samples wey we update for API/naming correctness; we never run dem against live Azure resources, and we never compile the .NET samples for this environment. Validate am with your own Microsoft Foundry / Azure OpenAI deployment.
+- **Model deployment must support Responses API.** Use deployment like `gpt-4.1-mini`, `gpt-4.1`, or `gpt-5.x` model. Older models support the main Responses features but no be every feature dem support.
+- **Agent-framework version.** The samples target the latest MAF (`>=1.10.0`). The canonical agent-creation call na `client.as_agent(...)`; we validate the APIs against the framework published docs and an installed build. If you pin another version, confirm say the method dey available (`as_agent` vs `create_agent`).
+- **Lesson 08 workflow notebook 04** dey keep `AzureAIAgentClient` on purpose (from `agent-framework-azure-ai`) because e dey use Microsoft Foundry Agent Service hosted tools (Bing grounding, code interpreter); e don already dey use Responses.
+- **.NET default deployment.** Two Lesson 08 dotNET workflow samples bin hard-code one particular model; now dem dey default to `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`). If one sample dey use multimodal/vision input, set `AZURE_OPENAI_DEPLOYMENT` to model wey fit work.
+- **Foundry Local** get OpenAI-compatible **Chat Completions** endpoint and na for local development; use Azure OpenAI / Microsoft Foundry to get all the Responses API features.
 
 ---
 

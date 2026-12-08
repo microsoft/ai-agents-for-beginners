@@ -4,67 +4,67 @@
 
 ### Sissejuhatus
 
-Selles õppetükis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-- Microsoft Agent Frameworki mõistmine: Põhifunktsioonid ja väärtus  
+- Microsoft Agent Frameworki mõistmine: põhifunktsioonid ja väärtus  
 - Microsoft Agent Frameworki põhikontseptsioonide uurimine
-- Täiustatud MAF-mustrite: töövood, vahendustarkvara ja mälu
+- MAF-i täiustatud mustrid: töövood, vahevara ja mälu
 
 ## Õpieesmärgid
 
-Pärast selle õppetüki lõpetamist oskad sa:
+Pärast selle õppetunni läbimist oskate:
 
-- Luua tootmiskõlblikke tehisintellekti agente Microsoft Agent Frameworkiga
-- Rakendada Microsoft Agent Frameworki põhifunktsioone oma agentide kasutusjuhtudel
-- Kasutada täiustatud mustreid, sealhulgas töövooge, vahendustarkvara ja jälgitavust
+- Luua Microsoft Agent Frameworki abil tootmiskõlblikke tehisintellekti agente
+- Rakendada Microsoft Agent Frameworki põhifunktsioone oma agendipõhistes kasutusjuhtudes
+- Kasutada täiustatud mustreid, sealhulgas töövooge, vahevara ja jälgitavust
 
-## Koodi näited 
+## Koodinäited 
 
-Koodi näited [Microsoft Agent Frameworki (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) kohta on leitavad selles hoidlas failides `xx-python-agent-framework` ja `xx-dotnet-agent-framework`.
+[Microsoft Agent Frameworki (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) koodinäited leiate sellest repositooriumist failidest `xx-python-agent-framework` ja `xx-dotnet-agent-framework`.
 
 ## Microsoft Agent Frameworki mõistmine
 
-![Raamistiku tutvustus](../../../translated_images/et/framework-intro.077af16617cf130c.webp)
+![Framework Intro](../../../translated_images/et/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) on Microsofti ühtne raamistik AI-agentide loomiseks. See pakub paindlikkust lahendada laia valikut agentide kasutusjuhtumeid nii tootmis- kui uurimiskeskkondades, sealhulgas:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) on Microsofti ühtne raamistik tehisintellekti agentide loomiseks. See pakub paindlikkust, et tulla toime paljude erinevate agendipõhiste kasutusjuhtudega nii tootmis- kui ka teaduskeskkondades, sealhulgas:
 
-- **Järjestikune agendi orkestreerimine** olukordades, kus on vaja samm-sammult töövooge.
-- **Paralleelne orkestreerimine** olukordades, kus agendid peavad ülesandeid samaaegselt täitma.
-- **Rühmakõnede orkestreerimine** olukordades, kus agendid saavad koos ühe ülesande kallal koostööd teha.
-- **Üleandmise orkestreerimine** olukordades, kus agendid annavad ülesandeid üksteisele alamülesannete valmimisel.
-- **Magnetiline orkestreerimine** olukordades, kus juhtagent loob ja muudab ülesannete nimekirja ning korraldab subagentide koordineerimist ülesande täitmiseks.
+- **Järjestikune agentide orkestreerimine** olukordades, kus on vaja sammhaaval toimivaid töövooge.
+- **Paralleelne orkestreerimine** olukordades, kus agendid peavad ülesandeid täitma samal ajal.
+- **Rühmavestluse orkestreerimine** olukordades, kus agendid saavad ühe ülesande kallal koostööd teha.
+- **Üleandmise orkestreerimine** olukordades, kus agendid annavad ülesande üksteisele üle, kui alamülesanded on täidetud.
+- **Magnetiline orkestreerimine** olukordades, kus haldusagent loob ja muudab ülesannete loendit ning koordineerib alamagentide tegevust ülesande täitmiseks.
 
-AI-agentide tootmises kasutamiseks on MAF-l lisaks järgmised funktsioonid:
+Tehisintellekti agentide tootmiskeskkonda viimiseks sisaldab MAF ka järgmisi funktsioone:
 
-- **Jälgitavus** OpenTelemetry abil, kus igat AI-agendi tegevust, sealhulgas tööriistakutsed, orkestreerimise sammud, loogikavoogud ja jõudluse jälgimine Microsoft Foundry armatuurlaudade kaudu, saab jälgida.
-- **Turvalisus** majutades agendid natiivse lahendusena Microsoft Foundrys, mis sisaldab turvakontrolle nagu rollipõhine ligipääs, privaatandmete käitlemine ja sisuturvalisuse võimalused.
-- **Vastupidavus** kuna agendi lõime ja töövooge saab peatada, jätkata ja vigadest taastuda, mis võimaldab pikemaajalisi protsesse.
-- **Juhtimine** humanaalses silmuses töövoo toetamine, kus ülesandeid märgitakse inimese kinnitust vajavateks.
+- **Jälgitavus** OpenTelemetry abil, mis võimaldab jälgida tehisintellekti agendi kõiki tegevusi, sealhulgas tööriistade väljakutseid, orkestreerimise samme ja arutluskäike, ning jälgida jõudlust Microsoft Foundry armatuurlaudade kaudu.
+- **Turvalisus**, mida tagab agentide natiivne majutamine Microsoft Foundrys; see hõlmab turbekontrolle, näiteks rollipõhist juurdepääsu, privaatsete andmete käsitlemist ja sisseehitatud sisuohutust.
+- **Töökindlus**, sest agendilõime ja töövooge saab peatada, jätkata ja tõrgetest taastada, mis võimaldab pikema kestusega protsesse.
+- **Juhtimine**, sest toetatud on inimese kaasamisega töövood, kus ülesanded märgitakse inimese heakskiitu vajavateks.
 
-Microsoft Agent Framework keskendub ka ühilduvusele, pakkudes:
+Microsoft Agent Framework keskendub ka koostalitlusvõimele järgmiselt:
 
-- **Pilveteenigupuudumatust** – agendid saavad töötada konteinerites, kohapeal ja mitmes pilves.
-- **Teenusepakkuja vabadust** – agendid võivad olla loodud teie eelistatud SDK abil, sealhulgas Azure OpenAI ja OpenAI.
-- **Ava standardite integreerimist** – agendid saavad kasutada protokolle nagu Agent-to-Agent (A2A) ja Model Context Protocol (MCP, mudelikonteksti protokoll) teiste agentide ja tööriistade leidmiseks ja kasutamiseks.
-- **Pluginaid ja ühendureid** – ühendused andme- ja mälu teenustega nagu Microsoft Fabric, SharePoint, Pinecone ja Qdrant on võimalikud.
+- **Pilvest sõltumatu olemine** – agendid saavad töötada konteinerites, kohapeal ja mitmes eri pilves.
+- **Teenusepakkujast sõltumatu olemine** – agente saab luua eelistatud SDK abil, sealhulgas Azure OpenAI ja OpenAI kaudu
+- **Avatud standardite integreerimine** – agendid saavad teiste agentide ja tööriistade avastamiseks ning kasutamiseks kasutada protokolle, näiteks Agent-to-Agent(A2A) ja Model Context Protocol (MCP).
+- **Pistikprogrammid ja konnektorid** – ühendusi saab luua andme- ja mäluteenustega, näiteks Microsoft Fabrici, SharePointi, Pinecone'i ja Qdrantiga.
 
-Vaatame, kuidas neid funktsioone rakendatakse Microsoft Agent Frameworki põhikontseptsioonides.
+Vaatame, kuidas neid funktsioone rakendatakse mõnes Microsoft Agent Frameworki põhikontseptsioonis.
 
-Käivitage oma Microsoft Agent Frameworki kood lokaalselt, juurutage see Microsoft Foundrys majutatava agendina või ühendage see Foundry prompt-agendiga. Prompt-agendi kasutamine tähendab, et Foundry käitab selle agendi orkestreerimist; majutatava agendi juurutamine tähendab, et teie kood haldab orkestreerimist, samal ajal kui Foundry juhib hostimist. Vaadake [Microsoft agentide tüübid ülevaatlikult 2. õppetüki juures](../02-explore-agentic-frameworks/README.md#microsofti-agentide-tüübid-ülevaatlikult), et eristada raamistikuvõimalust oma käitamis- ja hostimisvalikutest.
+Käivitage Microsoft Agent Frameworki kood kohapeal, juurutage see Microsoft Foundrys majutatud agendina või ühendage see Foundry viibaagendiga. Viibaagendi kasutamine tähendab, et Foundry käitab selle agendi orkestreerimist; majutatud agendi juurutamine tähendab, et teie kood juhib orkestreerimist, samal ajal kui Foundry haldab majutamist. Lugege teemat [Microsofti agenditüübid lühidalt 02. õppetunnis](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance), et eristada raamistiku valikut käituskeskkonna ja majutusvalikutest.
 
 ## Microsoft Agent Frameworki põhikontseptsioonid
 
 ### Agendid
 
-![Agentide raamistik](../../../translated_images/et/agent-components.410a06daf87b4fef.webp)
+![Agent Framework](../../../translated_images/et/agent-components.410a06daf87b4fef.webp)
 
 **Agentide loomine**
 
-Agendi loomine toimub, määratledes inference teenuse (LLM pakkuja), 
-juhised AI Agendi jaoks ja määratud `name`.
-Paigalda kursuse sõltuvused ja korda oma Microsoft Foundry projekt
-kasutades [kursuse seadistusjuhendit](../00-course-setup/README.md) enne nende näidete 
-jooksutamist.
+Agendi loomisel määratakse järeldusteenus (LLM-i pakkuja), tehisintellekti agendile järgitavate juhiste
+komplekt ja talle määratud `name`.
+Enne nende näidete käivitamist installige kursuse sõltuvused ja konfigureerige
+oma Microsoft Foundry projekt, kasutades [kursuse häälestusjuhendit](../00-course-setup/README.md).
+
 
 ```python
 import os
@@ -86,9 +86,9 @@ agent = client.as_agent(
 )
 ```
 
-Iseseisva Azure OpenAI lõpp-punkti jaoks vaata [Õppetund 2 Azure OpenAI näide](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-Kui kasutad ka OpenAI-t, määra oma keskkonnas `OPENAI_API_KEY`. `OpenAIChatClient`
-kasutab Responses API-t ja `OpenAIChatCompletionClient` kasutab Chat Completions API-t.
+Eraldiseisva Azure OpenAI lõpp-punkti kohta leiate teavet [2. õppetunni Azure OpenAI näitest](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+Kui kasutate ka OpenAI-d, määrake keskkonnas `OPENAI_API_KEY`. `OpenAIChatClient`
+kasutab Responses API-t ja `OpenAIChatCompletionClient` Chat Completions API-t.
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
@@ -101,8 +101,8 @@ chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
 )
 ```
 
-OpenAI-ühilduva Chat Completions lõpp-punkti jaoks määra selle baas-URL ja mudel.
-See [MiniMax](https://platform.minimaxi.com/) näide nõuab ka `MINIMAX_API_KEY`.
+OpenAI-ga ühilduva Chat Completionsi lõpp-punkti jaoks määrake selle baas-URL ja mudel.
+See [MiniMaxi](https://platform.minimaxi.com/) näide nõuab ka `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -112,12 +112,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Kaugete agentide jaoks, kasutades A2A protokolli, vaata [Õppetund 11 A2A näide](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+A2A-protokolli kasutavate kaugagentide kohta leiate teavet [11. õppetunni A2A näitest](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **Agentide käivitamine**
 
-Kasuta `agent.run()` täieliku vastuse saamiseks. Värskenduste saamiseks jooksvalt,
-itereeri üle `agent.run(..., stream=True)`.
+Täieliku vastuse saamiseks kasutage `agent.run()`. Uuenduste vastuvõtmiseks nende saabumisel
+itereerige läbi `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,13 +130,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-Iga agendi jooksutuse jaoks on võimalik seada ka parameetreid nagu `max_tokens`, mida agent kasutab, `tools` mida agent saab kutsuda, ja isegi `model` endagi, mida agent kasutab.
+Igal agendikäivitusel võib olla ka valikuid parameetrite kohandamiseks, näiteks agendi kasutatav `max_tokens`, agendi poolt väljakutsutavad `tools` ja isegi agendi enda kasutatav `model`.
 
-See on kasulik juhtudel, kui kasutaja ülesande täitmiseks on vaja konkreetseid mudeleid või tööriistu.
+See on kasulik olukordades, kus kasutaja ülesande täitmiseks on vaja konkreetseid mudeleid või tööriistu.
 
 **Tööriistad**
 
-Tööriistu saab määratleda nii agendi määratlemise ajal:
+Tööriistu saab määratleda nii agendi määratlemisel:
 
 ```python
 from typing import Annotated
@@ -169,9 +169,9 @@ print(result.text)
 
 **Agendi seansid**
 
-Kasuta `agent.create_session()` ja saada iga käivitamisega sama seanss, et säilitada
-vestluse olek korduste vahel. Käivitamine ilma seansita ei jaga konteksti
-hilisema käivitamisega.
+Vestluse oleku säilitamiseks voorude vahel kasutage `agent.create_session()` ja edastage
+sama seanss igale käivitusele. Ilma seansita käivitus ei jaga konteksti
+hilisema käivitusega.
 
 ```python
 session = agent.create_session()
@@ -180,7 +180,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-Saad seejärel seansi seriaalida, et seda hiljem kasutada:
+Seejärel saate seansi hilisemaks kasutamiseks serialiseerida:
 
 ```python
 from agent_framework import AgentSession
@@ -189,15 +189,15 @@ saved_session = session.to_dict()
 resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**Agendi vahendustarkvara**
+**Agendi vahevara**
 
-Agendid suhtlevad kasutaja ülesannete täitmiseks tööriistade ja LLMidega. Teatud olukordades tahame nendevahelist suhtlust täita või jälgida. Agendi vahendustarkvara võimaldab meil seda teha järgmiste kaudu:
+Agendid kasutavad kasutaja ülesannete täitmiseks tööriistu ja LLM-e. Teatud olukordades soovime nende toimingute vahel tegevusi käivitada või jälgida. Agendi vahevara võimaldab meil seda teha järgmiselt:
 
-*Funktsiooni vahendustarkvara*
+*Funktsioonide vahevara*
 
-See vahendustarkvara võimaldab meil täita toimingu agendi ja funktsiooni/tööriista vahel, mida ta kutsub. Näide kasutusjuhtumist on siis, kui soovid funktsiooni kutsumise kohta logi pidada.
+See vahevara võimaldab meil käivitada toimingu agendi ja funktsiooni/tööriista vahel, mida agent välja kutsub. Näiteks võib seda kasutada funktsioonikutse logimiseks.
 
-Allolevas koodis määratleb `next`, kas kutsutakse järgmine vahendustarkvara või tegelik funktsioon.
+Allolevas koodis määrab `next`, kas välja tuleks kutsuda järgmine vahevara või tegelik funktsioon.
 
 ```python
 async def logging_function_middleware(
@@ -215,11 +215,11 @@ async def logging_function_middleware(
     print(f"[Function] {context.function.name} completed")
 ```
 
-*Vestluse vahendustarkvara*
+*Vestluse vahevara*
 
-See vahendustarkvara võimaldab meil täita või logida toimingut agendi ja LLMi juurde esitatud päringute vahel.
+See vahevara võimaldab meil käivitada või logida toimingut agendi ja LLM-ile saadetavate päringute vahel.
 
-See sisaldab olulist teavet, nagu näiteks `messages`, mis saadetakse tehisintellekti teenusele.
+See sisaldab olulist teavet, näiteks tehisintellekti teenusele saadetavat `messages`.
 
 ```python
 async def logging_chat_middleware(
@@ -240,11 +240,11 @@ async def logging_chat_middleware(
 
 **Agendi mälu**
 
-Nagu on kajastatud õppetükis `Agentic Memory`, on mälu oluline element, et agent saaks töötada erinevate kontekstide ulatuses. MAF pakub mitut erinevat tüüpi mälu:
+Nagu käsitleti `Agentic Memory` õppetunnis, on mälu oluline selleks, et agent saaks tegutseda eri kontekstides. MAF pakub mitut erinevat tüüpi mälu:
 
-*Mälusalvestus*
+*Mälusisene salvestus*
 
-See on sessioonides rakenduse tööaja jooksul hoitav mälu.
+See on mälu, mis salvestatakse seanssides rakenduse käitamise ajal.
 
 ```python
 session = agent.create_session()
@@ -253,7 +253,7 @@ response = await agent.run("Hello, I am here to help you book travel. Where woul
 
 *Püsivad sõnumid*
 
-Seda mälu kasutatakse vestluse ajaloo salvestamiseks erinevate sessioonide vahel. See on määratletud kasutades `chat_message_store_factory` :
+Seda mälu kasutatakse vestlusajaloo säilitamiseks eri seansside vahel. See määratakse `chat_message_store_factory` abil:
 
 ```python
 from agent_framework import ChatMessageStore
@@ -272,7 +272,7 @@ agent = ChatAgent(
 
 *Dünaamiline mälu*
 
-See mälu lisatakse konteksti enne agentide käivitamist. Neid mälusid saab salvestada välistes teenustes nagu mem0:
+See mälu lisatakse konteksti enne agentide käivitamist. Selliseid mälestusi saab salvestada välisteenustesse, näiteks mem0-sse:
 
 ```python
 from agent_framework.mem0 import Mem0Provider
@@ -294,7 +294,7 @@ agent = ChatAgent(
 
 **Agendi jälgitavus**
 
-Jälgitavus on oluline usaldusväärsete ja hooldatavate agentide süsteemide loomisel. MAF integreerub OpenTelemetryga, et pakkuda jälgimist ja mõõtureid parema jälgitavuse jaoks.
+Jälgitavus on usaldusväärsete ja hooldatavate agendipõhiste süsteemide loomisel oluline. MAF integreerub OpenTelemetryga, et pakkuda parema jälgitavuse tagamiseks jälitust ja mõõdikuid.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,21 +310,21 @@ counter.add(1, {"key": "value"})
 
 ### Töövood
 
-MAF pakub töövooge, mis on eeldefineeritud sammud ülesande täitmiseks ja sisaldavad tehisintellekti agente nendes sammudes.
+MAF pakub töövooge, mis koosnevad ülesande täitmiseks eelnevalt määratletud sammudest ning sisaldavad nende sammude osana tehisintellekti agente.
 
-Töövood koosnevad erinevatest komponentidest, mis võimaldavad paremat juhtimisvoogu. Töövood võimaldavad ka **mitme agendi orkestreerimist** ja **kontrollpunktide seadistamist**, et salvestada töövoo olekuid.
+Töövood koosnevad eri komponentidest, mis võimaldavad juhtvoogu paremini hallata. Töövood võimaldavad ka **mitme agendi orkestreerimist** ja **kontrollpunktide loomist** töövoo olekute salvestamiseks.
 
-Töövoo põhikomponendid on:
+Töövoo põhikomponendid on järgmised:
 
-**Täideviijad**
+**Täiturid**
 
-Täideviijad võtavad vastu sisendsõnumeid, täidavad oma määratud ülesanded ja seejärel genereerivad väljundsõnumi. See viib töövoo edasi suurema ülesande täitmise poole. Täideviijad võivad olla kas tehisintellekti agendid või kohandatud loogika.
+Täiturid võtavad vastu sisendsõnumeid, täidavad neile määratud ülesandeid ja väljastavad seejärel väljundsõnumi. Nii liigub töövoog suurema ülesande lõpuleviimise suunas. Täiturid võivad olla tehisintellekti agendid või kohandatud loogika.
 
 **Servad**
 
-Servasid kasutatakse sõnumite voo määratlemiseks töövoos. Need võivad olla:
+Servi kasutatakse sõnumite voo määratlemiseks töövoos. Need võivad olla järgmised:
 
-*Otseteed* – Lihtsad ühe-ühele ühendused täideviijate vahel:
+*Otseühendusega servad* – lihtsad üks-ühele ühendused täiturite vahel:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -335,67 +335,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Tingimuslikud servad* – Aktiveeritakse pärast teatud tingimuse täitumist. Näiteks, kui hotellitube pole saadaval, võib täideviija soovitada teisi võimalusi.
+*Tingimuslikud servad* – aktiveeritakse pärast teatud tingimuse täitmist. Näiteks kui hotellitoad pole saadaval, võib täitur soovitada muid valikuid.
 
-*Lüliti-juhtumi servad* - suuna sõnumeid erinevatele täitjatele määratletud tingimuste alusel. Näiteks kui reisiklientidel on prioriteetne juurdepääs ja nende ülesandeid töödeldakse läbi teise töövoo.
+*Switch-case-servad* – suunavad sõnumid määratletud tingimuste alusel eri täituritele. Näiteks kui reisijal on eelisjuurdepääs, käsitletakse tema ülesandeid teise töövoo kaudu.
 
-*Fan-out servad* - saada üks sõnum mitmele sihtmärgile.
+*Hajutavad servad* – saadavad ühe sõnumi mitmele sihtmärgile.
 
-*Fan-in servad* - kogu mitmest täitjast mitu sõnumit ja saada need ühele sihtmärgile.
+*Koondavad servad* – koguvad eri täituritelt mitu sõnumit ja saadavad need ühele sihtmärgile.
 
 **Sündmused**
 
-Parema töövoogude jälgitavuse tagamiseks pakub MAF sisseehitatud täitmise sündmusi, sealhulgas:
+Töövoogude paremaks jälgitavuseks pakub MAF täitmise jälgimiseks sisseehitatud sündmusi, sealhulgas:
 
-- `WorkflowStartedEvent`  - töövoo täitmine algab
-- `WorkflowOutputEvent` - töövoog genereerib väljundi
-- `WorkflowErrorEvent` - töövoo ajal esineb viga
-- `ExecutorInvokeEvent`  - täitja alustab töötlemist
-- `ExecutorCompleteEvent`  - täitja lõpetab töötlemise
-- `RequestInfoEvent` - esitatakse päring
+- `WorkflowStartedEvent`  – töövoo täitmine algab
+- `WorkflowOutputEvent` – töövoog väljastab tulemuse
+- `WorkflowErrorEvent` – töövoos tekib tõrge
+- `ExecutorInvokeEvent`  – täitur alustab töötlemist
+- `ExecutorCompleteEvent`  –  täitur lõpetab töötlemise
+- `RequestInfoEvent` – saadetakse päring
 
-## Täiustatud MAF mustrid
+## MAF-i täiustatud mustrid
 
-Ülaltoodud osad käsitlevad Microsoft Agent Frameworki põhikontseptsioone. Komplekssemate agentide loomisel kaaluge järgmisi täiustatud mustreid:
+Ülaltoodud jaotistes käsitleti Microsoft Agent Frameworki põhikontseptsioone. Keerukamate agentide loomisel tasub kaaluda järgmisi täiustatud mustreid:
 
-- **Vahendustarkvara koostamine**: ühendage mitu vahendustarkvara käitlejat (logimine, autentimine, kiirusepiirang) funktsioonide ja vestluse vahendustarkvara abil, et saada peenhäälestatud kontroll agendi käitumise üle.
-- **Töövoo kontrollpunktid**: kasutage töövoo sündmusi ja serialiseerimist, et salvestada ja jätkata pikaajalisi agendi protsesse.
-- **Dünaamiline tööriistade valik**: ühendage RAG tööriistade kirjeldustega koos MAF-i tööriistade registreerimisega, et esitada päringu kohta ainult asjakohased tööriistad.
-- **Mitme agendi üleandmine**: kasutage töövoo servi ja tingimuslikku marsruutimist, et koordineerida spetsialiseerunud agentide vahel üleandmisi.
+- **Vahevara kombineerimine**: ühendage mitu vahevarakäsitlejat (logimine, autentimine, päringusageduse piiramine), kasutades funktsioonide ja vestluse vahevara, et agendi käitumist täpsemalt juhtida.
+- **Töövoo kontrollpunktid**: kasutage töövoo sündmusi ja serialiseerimist pikaajaliste agendiprotsesside salvestamiseks ja jätkamiseks.
+- **Dünaamiline tööriistavalik**: ühendage tööriistade kirjelduste põhjal teostatav RAG MAF-i tööriistade registreerimisega, et esitada iga päringu jaoks ainult asjakohased tööriistad.
+- **Mitme agendi vahel üleandmine**: kasutage töövoo servi ja tingimuslikku suunamist, et korraldada ülesannete üleandmist spetsialiseeritud agentide vahel.
 
-## LangChain / LangGraph agentide hostimine Microsoft Foundry'st
+## LangChaini / LangGraphi agentide majutamine Microsoft Foundrys
 
-Microsoft Agent Framework on **raamistikuülene** — sa ei ole piiratud ainult MAF-iga kirjutatud agentidega. Kui sul on juba agent, mis on loodud **LangChain** või **LangGraph** abil, saad seda käitada kui **Microsoft Foundry majutatavat agenti**, nii et Foundry haldab sinu eest runtime’i, sessioone, skaleerimist, identiteeti ja protokollipunkte, samal ajal kui sinu agendi loogika jääb LangGraphi.
+Microsoft Agent Framework on **raamistikega koostalitlusvõimeline** – te ei pea piirduma MAF-iga kirjutatud agentidega. Kui teil on juba **LangChaini** või **LangGraphiga** loodud agent, saate seda käitada **Microsoft Foundry majutatud agendina**, nii et Foundry haldab teie eest käituskeskkonda, seansse, skaleerimist, identiteeti ja protokolli lõpp-punkte, samal ajal kui agendi loogika jääb LangGraphi.
 
-Seda tehakse `langchain_azure_ai.agents.hosting` paketiga, mis eksponeerib kompileeritud LangGraphi graafi üle samade protokollide, mida kasutavad Foundry majutatavad agendid.
+Selleks kasutatakse paketti `langchain_azure_ai.agents.hosting`, mis avaldab kompileeritud LangGraphi graafi samade protokollide kaudu, mida kasutavad Foundry majutatud agendid.
 
-**1. Paigalda hostimiseks vajalik lisa:**
+**1. Installige majutamise lisapakett:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-Paketiga `hosting` paigaldatakse Foundry protokolliteegid: `azure-ai-agentserver-responses` (OpenAI-ga ühilduv `/responses` lõpp-punkt) ja `azure-ai-agentserver-invocations` (generiline `/invocations` lõpp-punkt).
+Lisapakett `hosting` installib Foundry protokolliteegid: `azure-ai-agentserver-responses` (OpenAI-ga ühilduv `/responses` lõpp-punkt) ja `azure-ai-agentserver-invocations` (üldotstarbeline `/invocations` lõpp-punkt).
 
-**2. Vali hostimisprotokoll:**
+**2. Valige majutusprotokoll:**
 
-| Protokoll | Host klass | Lõpp-punkt | Kasutamise olukord |
+| Protokoll | Hostiklass | Lõpp-punkt | Kasutage, kui |
 |----------|-----------|----------|----------|
-| **Vastused** | `ResponsesHostServer` | `/responses` | Vajad OpenAI-ga ühilduvat vestlust, voogesitust, vastuste ajalugu ja vestluse juhtimist — soovitatav vaikimisi valik vestlusagentide jaoks. |
-| **Kutsed** | `InvocationsHostServer` | `/invocations` | Vajad kohandatud JSON-struktuuri, webhook-stiilis lõpp-punkti või mittevestluslikku töötlemist. |
+| **Responses** | `ResponsesHostServer` | `/responses` | Soovite OpenAI-ga ühilduvat vestlust, voogedastust, vastuste ajalugu ja vestluslõimede tuge – see on vestlusagentide soovitatav vaikevalik. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Vajate kohandatud JSON-struktuuri, veebihaagi tüüpi lõpp-punkti või vestlusvälist töötlust. |
 
-Kuna **Responses API on Foundry peamine API agentstiilis arenduseks**, alusta enamik agentide puhul `ResponsesHostServer`-ga.
+Kuna **Responses API on Foundrys agendipõhise arenduse peamine API**, alustage enamiku agentide puhul paketiga `ResponsesHostServer`.
 
-**3. Sea keskkonnamuutujad** (`az login` esmalt, et `DefaultAzureCredential` saaks autentida):
+**3. Seadistage keskkonnamuutujad** (`az login` kõigepealt, et `DefaultAzureCredential` saaks autentida):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Kui agent töötab hiljem hostitud agendina Foundrys, süstib platvorm automaatselt `FOUNDRY_PROJECT_ENDPOINT`.
+Kui agent käivitatakse hiljem Foundrys majutatud agendina, lisab platvorm `FOUNDRY_PROJECT_ENDPOINT` automaatselt.
 
-**4. Paljasta LangGraphi agent üle Responses protokolli:**
+**4. Avaldage LangGraphi agent Responses-protokolli kaudu:**
 
 ```python
 import os
@@ -435,30 +435,30 @@ if __name__ == "__main__":
     main()
 ```
 
-Käivita see lokaalselt koos `python main.py`, seejärel saada Responses päring aadressile `http://localhost:8088/responses`.
+Käivitage see kohapeal käsuga `python main.py`, seejärel saatke Responses-päring aadressile `http://localhost:8088/responses`.
 
-**Põhikäitumised:**
+**Põhikäitumine:**
 
-- **Vestlused**: Kliendid jätkavad vestlust, edastades `previous_response_id` või `conversation` ID. Kui sinu graafik on kompileeritud LangGraphi kontrollpunktijälgijaga, seob Foundry vestluse oleku kontrollpunktiga (kasuta tootmises vastupidavat kontrollpunktijälgijat; lokaalseks testimiseks sobib `MemorySaver`).
-- **Inimene-tsüklis**: Kui sinu graafik kasutab LangGraph `interrupt()`, kuvab `ResponsesHostServer` ootel katkestuse kui Responses `function_call` / `mcp_approval_request` üksuse ja kliendid jätkavad sobiva `function_call_output` / `mcp_approval_response` abil.
-- **Deploy Foundrysse**: Kasuta Azure Developer CLI — `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (lokaalne, nõuab Dockerit), seejärel `azd provision` ja `azd deploy`. Hostitud agendi deploy nõuab **Foundry projektihalduri** rolli.
+- **Vestlused**: Kliendid jätkavad vestlust, edastades `previous_response_id` või `conversation` ID. Kui graaf on kompileeritud LangGraphi kontrollpunktide halduriga, seob Foundry vestluse oleku kontrollpunktiga (kasutage tootmiskeskkonnas püsivat kontrollpunktide haldurit; `MemorySaver` sobib kohapealseks testimiseks).
+- **Inimese kaasamine töövoogu**: Kui graaf kasutab LangGraphi `interrupt()`, esitab `ResponsesHostServer` ootel katkestuse Responses-üksusena `function_call` / `mcp_approval_request` ning kliendid jätkavad, edastades vastava `function_call_output` / `mcp_approval_response`.
+- **Juurutamine Foundrysse**: See kohapealne `ResponsesHostServer` näide ei ole iseenesest Foundry juurutusmall. Tegelikuks juurutamiseks järgige praegust [majutatud agendi kiirjuhendit](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), valige selle LangChaini/LangGraphi rada ja kasutage hooldatud [Foundry majutatud agendi näidet](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Juurutamiseks on vaja **Foundry Project Manageri** rolli ja projektile kehtivate täiendavate eeltingimuste täitmist; vaadake mall enne ressursside loomist üle.
 
-Selle näite töökorras versioon asub failis [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Täieliku juhendi (Kutsude protokoll, kohandatud päringute skeemid ja tõrkeotsing) leiate lehelt [Host LangGraph agents as Foundry hosted agents](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+Selle näite käivitatava kohaliku versiooni leiate failist [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). LangGraphi majutamise täieliku juhendi, sealhulgas Invocationsi protokolli, kohandatud päringuskeemide ja tõrkeotsingu kohta leiate lisateavet artiklist [LangGraphi agentide majutamine Foundry majutatud agentidena](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
-## Koodi näited 
+## Koodinäited 
 
-Microsoft Agent Frameworki koodi näited on leitavad sellest hoidlast failides `xx-python-agent-framework` ja `xx-dotnet-agent-framework`.
+Microsoft Agent Frameworki koodinäited leiate sellest hoidlast failide `xx-python-agent-framework` ja `xx-dotnet-agent-framework` alt.
 
 ## Kas teil on Microsoft Agent Frameworki kohta veel küsimusi?
 
-Liituge [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsioonides ja saada vastuseid oma AI agentide küsimustele.
-## Eelmise õppetunni
+Liituge [Microsoft Foundry Discordi](https://discord.com/invite/ATgtXmAS5D) serveriga, et kohtuda teiste õppijatega, osaleda vastuvõtuaegadel ja saada vastused oma tehisintellekti agentidega seotud küsimustele.
+## Eelmine õppetund
 
-[Mälu AI agentidele](../13-agent-memory/README.md)
+[Tehisintellekti agentide mälu](../13-agent-memory/README.md)
 
 ## Järgmine õppetund
 
-[Arendades arvutikasutusagente (CUA)](../15-browser-use/README.md)
+[Arvutiga suhtlevate agentide loomine (CUA)](../15-browser-use/README.md)
 
 ---
 

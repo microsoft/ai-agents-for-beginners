@@ -1,72 +1,72 @@
-# Tehisintellekti agendid tootmises: jälgitavus ja hindamine
+# Tehisintellekti agendid tootmiskeskkonnas: jälgitavus ja hindamine
 
-[![AI Agents in Production](../../../translated_images/et/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![Tehisintellekti agendid tootmiskeskkonnas](../../../translated_images/et/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Kui tehisintellekti agendid liiguvad katseversioonidest pärismaailma rakendustesse, muutub oluliseks nende käitumise mõistmine, jõudluse jälgimine ja toodete süsteemne hindamine.
+Kui tehisintellekti agendid liiguvad katseprototüüpidest pärisrakendustesse, muutub oluliseks oskus mõista nende käitumist, jälgida nende jõudlust ja nende väljundeid süstemaatiliselt hinnata.
 
 ## Õpieesmärgid
 
-Pärast selle õppetüki lõpetamist oskad/saad aru:
-- Agendi jälgitavuse ja hindamise põhikontseptsioonidest
-- Agendi jõudluse, kulude ja tõhususe parandamise tehnikatest
-- Kuidas oma tehisintellekti agente süsteemselt hinnata
-- Kuidas kontrollida kulusid tehisintellekti agentide tootmisesse juurutamisel
-- Kuidas tööriistaga Microsoft Agent Framework ehitatud agente instrumendiga varustada
+Pärast selle õppetüki läbimist oskad/mõistad järgmist:
+- Agendi jälgitavuse ja hindamise põhimõisted
+- Agendi jõudluse, kulude ja tõhususe parandamise meetodid
+- Mida ja kuidas oma tehisintellekti agente süstemaatiliselt hinnata
+- Kuidas tehisintellekti agentide tootmiskeskkonda juurutamisel kulusid hallata
+- Kuidas Microsoft Agent Frameworkiga loodud agente instrumenteerida
 
-Eesmärk on varustada sind teadmistega, et muuta sinu „musta kasti“ agendid läbipaistvateks, hallatavateks ja usaldusväärseteks süsteemideks.
+Eesmärk on anda sulle teadmised, mille abil muuta oma „mustad kastid“ läbipaistvateks, hallatavateks ja töökindlateks süsteemideks.
 
-_**Märkus:** Oluline on juurutada turvalisi ja usaldusväärseid tehisintellekti agente. Vaata ka õppetükki [Usaldusväärsete tehisintellekti agentide loomine](../06-building-trustworthy-agents/README.md)._
+_**Märkus:** Oluline on juurutada turvalisi ja usaldusväärseid tehisintellekti agente. Tutvu ka õppetükiga [Usaldusväärsete tehisintellekti agentide loomine](../06-building-trustworthy-agents/README.md)._
 
-## Jäljed ja ulatused
+## Jäljed ja lõigud
 
-Jälgitavuse tööriistad nagu [Langfuse](https://langfuse.com/) või [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) kujutavad tavaliselt agendi töid jälgedena ja ulatustena.
+Jälgitavustööriistad, nagu [Langfuse](https://langfuse.com/) või [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry), kujutavad agendi käivitusi tavaliselt jälgede ja lõikudena.
 
-- **Jälg** esindab täielikku agendi ülesannet algusest lõpuni (nt kasutajaküsimuse käsitlemine).
-- **Ulatused** on jälje üksikud sammud (nt keeledemudeli kutsumine või andmete päring).
+- **Jälg** tähistab agendi kogu ülesannet algusest lõpuni (näiteks kasutaja päringule vastamist).
+- **Lõigud** on jälje üksikud sammud (näiteks keelemudeli kutsumine või andmete hankimine).
 
-![Jälje puu Langfuses](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
-<!-- Pildilingi säilitatud illustratsiooniks -->
+![Jälgede puu Langfuse'is](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+<!-- Image URL retained for illustration purposes -->
 
-Ilma jälgitavuseta võib tehisintellekti agent tunduda „must kast“ – tema sisemine olek ja põhjendus on läbipaistmatud, mis raskendab vigade diagnoosimist või jõudluse optimeerimist. Jälgitavusega muutuvad agendid „klaaskastideks“, pakkudes läbipaistvust, mis on usalduse loomiseks ja ootuspäraseks toimimiseks hädavajalik.
+Ilma jälgitavuseta võib tehisintellekti agent tunduda „musta kastina“ – selle sisemine olek ja arutluskäik on läbipaistmatud, mistõttu on probleeme keeruline diagnoosida ja jõudlust optimeerida. Jälgitavuse abil muutuvad agendid „klaaskastideks“, mis pakuvad läbipaistvust, mis on oluline usalduse loomiseks ja selle tagamiseks, et nad töötaksid kavandatud viisil.
 
-## Miks on jälgitavus tootmiskeskkondades oluline
+## Miks on jälgitavus tootmiskeskkondades oluline?
 
-Tehisintellekti agentide üleminek tootmiskeskkonda toob kaasa uued väljakutsed ja nõuded. Jälgitavus ei ole enam lihtsalt "mugavus" vaid kriitiline võimekus:
+Tehisintellekti agentide tootmiskeskkondadesse viimine toob kaasa uued väljakutsed ja nõuded. Jälgitavus pole enam lihtsalt tore lisavõimalus, vaid kriitilise tähtsusega võimekus:
 
-*   **Silumine ja põhjuslike vigade analüüs**: Kui agent ebaõnnestub või annab ootamatu tulemuse, annavad jälgitavuse tööriistad vajaliku jälje vea allika täpsustamiseks. See on eriti tähtis keeruliste agentide puhul, kus võib olla mitu LLM-i kutsungit, tööriistade vastastikmõjusid ja tingimuslikku loogikat.
-*   **Latentsus ja kulude haldamine**: Tehisintellekti agendid tuginevad sageli LLM-idele ja teistele välistele API-dele, mida arvestatakse tokeni või kutsungi põhjal. Jälgitavus võimaldab täpset kutsungite jälgimist, aidates tuvastada protsesse, mis on liigselt aeglased või kallid. See võimaldab meeskondadel optimeerida käske, valida tõhusamaid mudeleid või ümber kujundada töövooge, et hallata kulusid ja tagada hea kasutajakogemus.
-*   **Usaldus, turvalisus ja vastavus nõuetele**: Paljude rakenduste puhul on oluline tagada, et agendid käituvad turvaliselt ja eetiliselt. Jälgitavus annab auditijälje agendi tegevustest ja otsustest. Seda saab kasutada selliste probleemide avastamiseks ja leevendamiseks nagu promptide manipuleerimine, kahjuliku sisu genereerimine või isikuandmete (PII) väärkasutus. Näiteks saab jälgi läbi vaadata, et mõista, miks agent andis teatud vastuse või kasutas konkreetset tööriista.
-*   **Jätkuvad parendusringid**: Jälgitavuse andmed on iteratiivse arendusprotsessi alus. Reaalmaailmas agentide jõudlust jälgides saab meeskond tuvastada parendusvaldkondi, koguda andmeid mudelite täpsustamiseks ja kinnitada muudatuste mõju. See loob tagasisidetsükli, kus tootmisest saadud teadmised veebipõhisest hindamisest täiustavad võrguväliseid eksperimente ja parendusi, viies järk-järgult parema agendi jõudluseni.
+*   **Silumine ja algpõhjuse analüüs**: kui agent ebaõnnestub või annab ootamatu väljundi, aitavad jälgitavustööriistad leida jäljed, mille abil vea allikas kindlaks teha. See on eriti oluline keerukate agentide puhul, mis võivad hõlmata mitut LLM-i kutset, tööriistade kasutamist ja tingimusloogikat.
+*   **Latentsuse ja kulude haldamine**: tehisintellekti agendid toetuvad sageli LLM-idele ja muudele välistele API-dele, mille eest võetakse tasu tokeni või kutse alusel. Jälgitavus võimaldab neid kutseid täpselt jälgida ning aitab tuvastada toiminguid, mis on ülemäära aeglased või kallid. Nii saavad meeskonnad optimeerida viipasid, valida tõhusamaid mudeleid või kujundada töövood ümber, et hallata töökulusid ja tagada hea kasutajakogemus.
+*   **Usaldus, ohutus ja nõuetele vastavus**: paljudes rakendustes on oluline tagada, et agendid käituksid turvaliselt ja eetiliselt. Jälgitavus annab agentide tegevuste ja otsuste kohta auditeerimisjälje. Seda saab kasutada probleemide (nt viibamanipulatsiooni, kahjuliku sisu loomise või isikut tuvastava teabe (PII) väärkäitlemise) avastamiseks ja leevendamiseks. Näiteks saad jälgi läbi vaadata, et mõista, miks agent andis teatud vastuse või kasutas kindlat tööriista.
+*   **Pideva täiustamise tsüklid**: jälgitavusandmed on iteratiivse arendusprotsessi alus. Jälgides agentide toimivust pärismaailmas, saavad meeskonnad leida täiustamist vajavaid valdkondi, koguda andmeid mudelite peenhäälestamiseks ja kontrollida muudatuste mõju. Nii tekib tagasisidetsükkel, kus võrgus hindamisest saadud tootmiskeskkonna ülevaated suunavad võrguvälist katsetamist ja täiustamist ning viivad agentide jõudluse järkjärgulise paranemiseni.
 
-## Peamised mõõdikud, mida jälgida
+## Peamised jälgitavad mõõdikud
 
-Agendi käitumise jälgimiseks ja mõistmiseks tuleks jälgida mitmeid mõõdikuid ja signaale. Kuigi konkreetsed mõõdikud võivad sõltuda agendi eesmärgist, on mõned universaalselt tähtsad.
+Agendi käitumise jälgimiseks ja mõistmiseks tuleks jälgida mitmesuguseid mõõdikuid ja signaale. Kuigi konkreetsed mõõdikud võivad agendi eesmärgist olenevalt erineda, on mõned neist üldiselt olulised.
 
-Siin on mõned enim jälgitavad mõõdikud:
+Siin on mõned levinumad mõõdikud, mida jälgitavustööriistad jälgivad:
 
-**Latentsus:** Kui kiiresti agent reageerib? Pikad ooteajad mõjuvad kasutajakogemusele halvasti. Tuleks mõõta latentsust ülesannete ja üksikute sammude kaupa, jälgides agendi tööprotsesse. Näiteks agent, kes kulutab kõigile mudelikutsungitele 20 sekundit, võiks kiireneda, kasutades kiirem mudelit või tehes kutsungid paralleelselt.
+**Latentsus:** Kui kiiresti agent vastab? Pikad ooteajad halvendavad kasutajakogemust. Mõõda latentsust ülesannete ja üksikute sammude puhul, jälgides agendi käivitusi. Näiteks saab agenti, mille kõigi mudelikutsete tegemiseks kulub 20 sekundit, kiirendada kiirema mudeli kasutamise või mudelikutsete paralleelse käivitamisega.
 
-**Kulud:** Milline on kulu ühe agendi töö korral? AI agendid kasutavad LLM-kutsungeid, mida arvestatakse tokeni või välise API-kutsungi kohta. Tööriistade sagedane kasutamine või mitmed käsud võivad kulusid kiiresti kasvatada. Näiteks kui agent kutsub LLM-i viis korda marginaalse kvaliteedi paranduse pärast, tuleb hinnata, kas kulu on õigustatud või kas võiks vähendada kutsungite arvu või valida odavama mudeli. Reaalajas jälgimine aitab tuvastada ootamatuid piike (nt vead, mis põhjustavad liigseid API-tsükleid).
+**Kulud:** Kui palju maksab üks agendi käivitus? Tehisintellekti agendid toetuvad LLM-i kutsetele, mille eest võetakse tasu tokeni alusel, või välistele API-dele. Sage tööriistade kasutamine või mitu viipa võivad kulusid kiiresti suurendada. Näiteks kui agent kutsub LLM-i viis korda, et kvaliteeti vaid vähesel määral parandada, tuleb hinnata, kas kulu on põhjendatud või kas kutsete arvu saaks vähendada või kasutada odavamat mudelit. Reaalajas jälgimine aitab tuvastada ka ootamatuid kulutõuse (nt vead, mis põhjustavad liigseid API-päringute tsükleid).
 
-**Päringuvead:** Mitu päringut agent ebaõnnestus täitma? See võib hõlmata API vigu või nurjunud tööriista kutsungeid. Et muuta agent tootmises vastupidavamaks, saab seejärel seadistada tagavarakäske või kordusi. Näiteks kui LLM pakkuja A on maas, lülituda LLM pakkujale B reservvaruna.
+**Päringutõrked:** Kui palju päringuid agent ebaõnnestunult töötles? See võib hõlmata API-vigu või ebaõnnestunud tööriistakutseid. Et agent oleks tootmiskeskkonnas nende suhtes töökindlam, saad seadistada varuvariandid või uuesti proovimise. Näiteks kui LLM-i pakkuja A on maas, saad varuvariandina kasutada LLM-i pakkujat B.
 
-**Kasutajate tagasiside:** Otse kasutajate hinnangute kaasamine annab väärtuslikku infot. See võib olla selged hinnangud (👍meeldib/👎ei meeldi, ⭐1-5 tärni) või tekstilised kommentaarid. Pidev negatiivne tagasiside peaks hoiatama, sest see tähendab, et agent ei tööta oodatult.
+**Kasutajate tagasiside:** Kasutajate otsese tagasiside kogumine annab väärtuslikku teavet. See võib hõlmata selgesõnalisi hinnanguid (👍 pöial üles/👎 pöial alla, ⭐ 1–5 tärni) või tekstilisi kommentaare. Järjepidev negatiivne tagasiside peaks sind hoiatama, sest see on märk sellest, et agent ei tööta ootuspäraselt.
 
-**Kaudne kasutajate tagasiside:** Kasutajate käitumine annab kaudset tagasisidet ilma otseste hinnanguteta. See võib sisaldada küsimuse kiiret ümber sõnastamist, korduvaid päringuid või valikut proovida uuesti. Näiteks kui näed, et kasutajad esitavad sama küsimust korduvalt, on see märk, et agent ei tööta oodatult.
+**Kaudne kasutajate tagasiside:** Kasutajate käitumine annab kaudselt tagasisidet ka ilma selgesõnaliste hinnanguteta. See võib hõlmata küsimuse kohest ümbersõnastamist, korduvaid päringuid või uuesti proovimise nupul klõpsamist. Näiteks kui märkad, et kasutajad küsivad korduvalt sama küsimust, on see märk sellest, et agent ei tööta ootuspäraselt.
 
-**Täpsus:** Kui tihti agent annab õigeid või soovitud vastuseid? Täpsus võib tähendada erinevaid asju (probleemilahenduse täpsus, infootsingu õigsus, kasutajate rahulolu). Esimene samm on määratleda, mida edu sinu agendil tähendab. Täpsust võib jälgida automaatsete kontrollide, hindamisskooride või ülesande täitmise siltide kaudu. Näiteks märgistada jäljed kui „õnnestunud“ või „ebaõnnestunud“.
+**Täpsus:** Kui sageli annab agent õigeid või soovitud väljundeid? Täpsuse määratlused on erinevad (nt probleemide lahendamise korrektsus, teabeotsingu täpsus, kasutajate rahulolu). Esimene samm on määratleda, milline tulemus tähendab sinu agendi puhul edu. Täpsust saab jälgida automatiseeritud kontrollide, hindamistulemuste või ülesande lõpetamise siltide abil. Näiteks märgistades jäljed „õnnestunuks“ või „ebaõnnestunuks“.
 
-**Automatiseeritud hindamismõõdikud:** Võid seadistada ka automatiseeritud hindamisi. Näiteks saad kasutada LLM-i agendi väljundi hindamiseks selle abil, kas see on abiks, täpne või mitte. On ka mitmeid avatud lähtekoodiga teeke, mis aitavad hinnata erinevaid agendi aspekte. Nt [RAGAS](https://docs.ragas.io/) RAG agentidele või [LLM Guard](https://github.com/protectai/llm-guard) kahjuliku keele tuvastamiseks või prompt-põhise manipulatsiooni avastamiseks.
+**Automaatse hindamise mõõdikud:** Saad seadistada ka automaatseid hindamisi. Näiteks võid kasutada LLM-i agendi väljundi hindamiseks – näiteks kontrollida, kas see on kasulik, täpne või mitte. Samuti on olemas mitu avatud lähtekoodiga teeki, mis aitavad hinnata agendi eri aspekte. Näiteks [RAGAS](https://docs.ragas.io/) RAG-agentide jaoks või [LLM Guard](https://github.com/protectai/llm-guard) kahjuliku keelekasutuse või viibamanipulatsiooni tuvastamiseks.
 
-Praktikas annab nende mõõdikute kombinatsioon parima ülevaate AI agendi seisundist. Käesoleva peatüki [näite märkmik](./code_samples/10-expense_claim-demo.ipynb) demonstreerib, kuidas need mõõdikud näevad välja reaalsetes näidetes, aga esmalt õpime, milline on tüüpiline hindamisprotsess.
+Praktikas annab nende mõõdikute kombinatsioon tehisintellekti agendi seisundist parima ülevaate. Selles peatükis [näidismärkmikus](./code_samples/10-expense_claim-demo.ipynb) näitame, kuidas need mõõdikud päris näidetes välja näevad, kuid kõigepealt õpime, milline on tüüpiline hindamise töövoog.
 
-## Instrumendi kasutamise paigaldamine agendile
+## Agendi instrumenteerimine
 
-Jälgede kogumiseks on vaja instrumenteerida koodi. Eesmärk on instrumendiga varustada agent kood nii, et ta eraldaks jälgi ja mõõdikuid, mida jälgitavuse platvorm suudab püüda, töödelda ja visualiseerida.
+Jälgimisandmete kogumiseks tuleb oma kood instrumenteerida. Eesmärk on instrumenteerida agendi kood nii, et see väljastaks jälgi ja mõõdikuid, mida jälgitavusplatvorm saab koguda, töödelda ja visualiseerida.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) on kujunenud tööstusharu standardiks LLM-jälgitavuses. See pakub API-sid, SDK-sid ja tööriistu telemeetria andmete genereerimiseks, kogumiseks ja eksportimiseks.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) on kujunenud LLM-ide jälgitavuse valdkonna standardiks. See pakub API-de, SDK-de ja tööriistade komplekti telemeetriaandmete genereerimiseks, kogumiseks ja eksportimiseks.
 
-On palju instrumenteerimisteeke, mis pakivad olemasolevaid agendiraamistikke ja teevad lihtsaks OpenTelemetry ulatuste eksportimise jälgitavustööriista. Microsoft Agent Framework integreerub OpenTelemetry-ga loomulikult. Järgnevalt on näide MAF agendi instrumendi kasutamisest:
+Paljud instrumenteerimisteegid ümbritsevad olemasolevaid agendiraamistikke ja muudavad OpenTelemetry lõikude jälgitavustööriista eksportimise lihtsaks. Microsoft Agent Framework integreerub algupäraselt OpenTelemetryga. Allpool on näide MAF-agendi instrumenteerimisest:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -79,11 +79,11 @@ with tracer.start_as_current_span("agent_run"):
     pass
 ```
 
-Käesoleva peatüki [näite märkmik](./code_samples/10-expense_claim-demo.ipynb) demonstreerib, kuidas oma MAF agenti instrumendi kaudu varustada.
+Selle peatüki [näidismärkmikust](./code_samples/10-expense_claim-demo.ipynb) näed, kuidas oma MAF-agent instrumenteerida.
 
-**Ulatuste käsitsi loomine:** Kuigi instrumenteerimisteegid annavad hea algusbaasi, on sageli juhtumeid, kus on vaja detailsemat või kohandatud infot. Võid käsitsi luua ulatusi, et lisada kohandatud rakendusloogikat. Veelgi tähtsam, saab automaatselt või käsitsi loodud ulatustele lisada kohandatud atribuute (tuntud ka kui sildid või metaandmed). Need atribuudid võivad sisaldada ärispetsiifilisi andmeid, vahepealseid arvutusi või konteksti, mis on kasulik silumiseks või analüüsiks, näiteks `user_id`, `session_id` või `model_version`.
+**Lõikude käsitsi loomine:** Kuigi instrumenteerimisteegid pakuvad head lähtekohta, tuleb sageli ette olukordi, kus on vaja üksikasjalikumat või kohandatud teavet. Rakenduse kohandatud loogika lisamiseks saad lõike käsitsi luua. Veelgi olulisem on see, et nende abil saab rikastada automaatselt või käsitsi loodud lõike kohandatud atribuutidega (mida tuntakse ka siltide või metaandmetena). Need atribuudid võivad sisaldada ettevõttepõhiseid andmeid, vahepealseid arvutusi või mis tahes konteksti, mis võib olla silumiseks või analüüsiks kasulik, näiteks `user_id`, `session_id` või `model_version`.
 
-Näide jälgede ja ulatuste käsitsi loomisest [Langfuse Python SDK-ga](https://langfuse.com/docs/sdk/python/sdk-v3):
+Näide jälgede ja lõikude käsitsi loomisest [Langfuse'i Python SDK-ga](https://langfuse.com/docs/sdk/python/sdk-v3):
 
 ```python
 from langfuse import get_client
@@ -95,81 +95,83 @@ span = langfuse.start_span(name="my-span")
 span.end()
 ```
 
-## Agendi hindamine
+## Agentide hindamine
 
-Jälgitavus annab meile mõõdikud, kuid hindamine on protsess, mis analüüsib neid andmeid (ja viib läbi teste), et määrata, kui hästi tehisintellekti agent töötab ja kuidas seda saab parandada. Teisisõnu, kui sul on jäljed ja mõõdikud olemas, kuidas neid kasutada agendi hindamiseks ja otsustamiseks?
+Jälgitavus annab meile mõõdikud, kuid hindamine on nende andmete analüüsimise (ja testide tegemise) protsess, mille eesmärk on teha kindlaks, kui hästi tehisintellekti agent töötab ja kuidas seda parandada. Teisisõnu, kui sul on jäljed ja mõõdikud olemas, siis kuidas neid agendi hindamiseks ja otsuste tegemiseks kasutada?
 
-Regulaarne hindamine on oluline, sest AI agendid on sageli mitte-determineeruvad ja võivad areneda (kusjuures mudeli käitumine võib muutuda või nihkuda) – ilma hindamiseta ei teaks sa, kas sinu „tark agent“ tõesti hästi töötab või on ta halvemaks läinud.
+Regulaarne hindamine on oluline, sest tehisintellekti agendid pole sageli deterministlikud ja võivad areneda (uuenduste või muutuva mudelikäitumise tõttu) – hindamiseta ei teaksid, kas sinu „nutikas agent“ teeb oma tööd hästi või on selle jõudlus halvenenud.
 
-AI agentide hindamisel on kaks kategooriat: **võrguvaba (offline) hindamine** ja **veebipõhine (online) hindamine**. Mõlemad on väärtuslikud ja täiendavad üksteist. Tavaliselt alustame võrguvaba hindamisega, kuna see on minimaalne vajalik samm enne agendi tootmisesse juurutamist.
+Tehisintellekti agentide hindamisi on kahte tüüpi: **võrguväline hindamine** ja **võrgus hindamine**. Mõlemad on väärtuslikud ja täiendavad teineteist. Tavaliselt alustame võrguvälisest hindamisest, sest see on enne mis tahes agendi juurutamist minimaalne vajalik samm.
 
-### Võrguvaba hindamine
+### Võrguväline hindamine
 
-![Andmete komplekti üksused Langfuses](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Andmestiku elemendid Langfuse'is](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-See hõlmab agendi hindamist kontrollitud keskkonnas, tavaliselt testandmekogude abil, mitte reaalsete kasutajaküsimustega. Kasutatakse kureeritud andmekogusid, kus teatakse oodatud väljundit või korrektset käitumist, ja siis agent töötab nende andmetega.
+See tähendab agendi hindamist kontrollitud keskkonnas, kasutades tavaliselt testandmestikke, mitte päris kasutajate päringuid. Kasutad kureeritud andmestikke, mille puhul tead oodatavat väljundit või õiget käitumist, ja käivitad agenti nende peal.
 
-Näiteks, kui oled loonud matemaatiliste sõnaprobleemide agendi, võib sul olla [testandmekogu](https://huggingface.co/datasets/openai/gsm8k), mis sisaldab 100 probleemi koos teadaolevate vastustega. Võrguvaba hindamine toimub sageli arendusperioodil (võib olla osa CI/CD torujuhtmetest), et kontrollida parendusi või vältida regressioone. Eelis on see, et see on **korduv ja saad selgeid täpsuse mõõdikuid, kuna on olemas tõde**. Samuti võid simuleerida kasutajaküsimusi ja mõõta agendi vastuseid ideaalse vastu või kasutada eespool kirjeldatud automatiseeritud mõõdikuid.
+Näiteks kui lõid matemaatika tekstülesannete lahendamiseks agendi, võiks sul olla [testandmestik](https://huggingface.co/datasets/openai/gsm8k), mis sisaldab 100 teadaoleva vastusega ülesannet. Võrguväline hindamine toimub sageli arenduse ajal (ja võib olla osa CI/CD-konveieritest), et kontrollida täiustusi või vältida tagasilangusi. Selle eelis on **korratavus ja selged täpsusmõõdikud, sest olemas on tõeväärtuseks võetavad vastused**. Samuti võid simuleerida kasutajate päringuid ja võrrelda agendi vastuseid ideaalsete vastustega või kasutada eespool kirjeldatud automaatseid mõõdikuid.
 
-Võrguvaba hindamise suurim väljakutse on tagada, et testandmekogu oleks põhjalik ja jääks relevantseks – agent võib teha head tööd fikseeritud testkogul, kuid tootmises tulla toime väga erinevate päringutega. Seega peaksid testkogusid regulaarselt uuendama uute servajuhtumite ja näidetega, mis peegeldavad pärismaailma olukordi. Kasulik on segu väikestest „suitsutest“ juhtumitest ja suurematest hindamiskogudest: väikesed kiirkontrolliks ja suured laiaulatuslikumate jõudlusmõõdikute jaoks.
+Võrguvälise hindamise peamine probleem on tagada, et testandmestik oleks põhjalik ja asjakohane – agent võib fikseeritud testkomplekti põhjal hästi toimida, kuid tootmiskeskkonnas kohata väga erinevaid päringuid. Seetõttu tuleks testkomplekte uute erijuhtude ja pärismaailma olukordi kajastavate näidetega ajakohasena hoida. Kasulik on kasutada nii väikeseid „suitsutesti“ juhtumeid kui ka suuremaid hindamiskogumeid: väikesed komplektid sobivad kiireteks kontrollideks, suuremad aga üldisemate jõudlusmõõdikute kogumiseks.
 
-### Veebipõhine hindamine
+### Võrgus hindamine
 
 ![Jälgitavuse mõõdikute ülevaade](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-See tähendab agendi hindamist elavas pärismaailma keskkonnas, st tegelikul tootmiskasutamisel. Veebipõhine hindamine hõlmab agendi jõudluse jälgimist päriskasutaja interaktsioonidel ja tulemuste pidevat analüüsi.
+See tähendab agendi hindamist elavas pärismaailma keskkonnas, st selle tegeliku kasutamise ajal tootmiskeskkonnas. Võrgus hindamine hõlmab agendi jõudluse jälgimist päris kasutajatega suhtlemisel ja tulemuste pidevat analüüsimist.
 
-Näiteks võid jälgida õnnestumisprotsente, kasutajate rahulolu skoori või muid mõõdikuid reaalsete andmete põhjal. Veebipõhise hindamise eelis on see, et see **tabab asju, mida sa laboris ei pruugi oodata** – saad jälgida mudeli nihkumist aja jooksul (kui agendi efektiivsus väheneb, kui sisend mustrid muutuvad) ja tabada ootamatuid päringuid või olukordi, mida sinu testandmed ei hõlmanud. See annab tõelise pildi, kuidas agent käitub pärismaailmas.
+Näiteks võid jälgida edumäärasid, kasutajate rahuloluhinnanguid või muid mõõdikuid tegeliku liikluse põhjal. Võrgus hindamise eelis on see, et **see toob esile asjaolud, mida sa ei pruugi laboritingimustes ette näha** – saad märgata aja jooksul toimuvat mudeli triivi (kui agendi tõhusus sisendmustrite muutudes väheneb) ning tabada ootamatuid päringuid või olukordi, mida sinu testandmetes polnud. See annab tõetruu pildi sellest, kuidas agent tegelikes tingimustes käitub.
 
-Veebipõhine hindamine hõlmab sageli nii kaudse kui ka otsese kasutajate tagasiside kogumist ja võib sisaldada varjuteste või A/B teste (kus uus agentide versioon jookseb paralleelselt vana vastu võrdlemiseks). Väljakutseks on usaldusväärsete siltide või skooride saamine reaalajas interaktsioonide kohta – sageli toetutakse kasutajate tagasisidele või alluvatele mõõdikutele (nt kas kasutaja klõpsas tulemust).
+Võrgus hindamine hõlmab sageli kaudse ja selgesõnalise kasutajate tagasiside kogumist, nagu eespool kirjeldatud, ning võimalik, et ka varjatud teste või A/B-teste (kus agendi uus versioon töötab vana versiooniga võrdlemiseks paralleelselt). Probleem seisneb selles, et päris suhtlusele usaldusväärseid silte või hindeid saada võib olla keeruline – sõltuda tuleb kasutajate tagasisidest või järgneva etapi mõõdikutest (näiteks sellest, kas kasutaja tulemusel klõpsas).
 
-### Kahe meetodi ühendamine
+### Nende kahe ühendamine
 
-Veebipõhine ja võrguvaba hindamine ei ole vastastikku välistavad, vaid täiendavad teineteist. Veebipõhise jälgimise põhjal saadud teadmisi (nt uute kasutajapäringutüüpide kohta, kus agent töötab halvasti) saab kasutada võrguvabade andmekogude täiustamiseks ja parandamiseks. Vastupidi, agentide, kes on võrgus hästi sooritanud, saab seejärel kindlamalt juurutada ja veebis jälgida.
+Võrgus ja võrguväline hindamine ei välista teineteist, vaid täiendavad teineteist suurepäraselt. Võrgus jälgimisest saadud ülevaateid (nt uut tüüpi kasutajapäringuid, mille puhul agent halvasti toimib) saab kasutada võrguväliste testandmestike täiendamiseks ja parandamiseks. Samuti saab võrguvälistes testides hästi toiminud agente seejärel kindlamalt juurutada ja võrgus jälgida.
 
-Tegelikult paljud meeskonnad järgivad tsüklit:
+Paljud meeskonnad kasutavadki sellist tsüklit:
 
-_võrguvaba hindamine -> juurutamine -> veebijälgimine -> uute tõrketu juhtumite kogumine -> lisamine võrguvabale andmekogule -> agendi täpsustamine -> kordamine_.
+_hinda võrguväliselt -> juuruta -> jälgi võrgus -> kogu uusi tõrkejuhtumeid -> lisa need võrguvälisesse andmestikku -> täiusta agenti -> korda_.
 
 ## Levinud probleemid
 
-Järgnevalt mõned levinud probleemid ja võimalikud lahendused tehisintellekti agentide tootmisse juurutamisel:
+Tehisintellekti agentide tootmiskeskkonda juurutamisel võib ette tulla mitmesuguseid probleeme. Siin on mõned levinud probleemid ja nende võimalikud lahendused:
 
 | **Probleem**    | **Võimalik lahendus**   |
 | ------------- | ------------------ |
-| AI Agent ei täida ülesandeid ühtlaselt | - Täpsustage agentidele antud käske; olge eesmärkides selged.<br>- Identifitseerige, kus ülesanne jagamine alamülesanneteks ja mitme agendi kaasamine võib aidata. |
-| AI Agent satub lõpututesse tsüklitesse  | - Tagage selged lõpetamise tingimused, et agent teaks, millal lõpetada protsess.<br>- Kasutage keeruliste ülesannete jaoks suuremat mudelit, mis on spetsialiseerunud põhjendamisele ja planeerimisele. |
-| AI Agendi tööriistade kutsed ei toimi hästi   | - Testige ja valideerige tööriista väljund väljaspool agendi süsteemi.<br>- Täpsustage tööriistade parameetreid, käske ja nimetusi.  |
-| Mitme agendi süsteem ei tööta ühtlaselt | - Täpsustage iga agendi käsud, et need oleksid spetsiifilised ja erinevad.<br>- Ehitage hierarhiline süsteem kasutades „suunamis“ või kontroller-agenti, kes otsustab, milline agent on õige. |
+| Tehisintellekti agent ei täida ülesandeid järjepidevalt | - Täpsusta tehisintellekti agendile antud viipa; sõnasta eesmärgid selgelt.<br>- Tee kindlaks, kus aitab ülesannete jagamine alaülesanneteks ja nende lahendamine mitme agendi abil. |
+| Tehisintellekti agent jääb lõputusse tsüklisse | - Määra selged lõpetamise tingimused, et agent teaks, millal protsess peatada.<br>- Arutlemist ja planeerimist nõudvate keerukate ülesannete jaoks kasuta suuremat mudelit, mis on arutlusülesannetele spetsialiseerunud. |
+| Tehisintellekti agendi tööriistakutsed ei toimi hästi | - Testi ja valideeri tööriista väljundit väljaspool agendisüsteemi.<br>- Täpsusta tööriistade määratletud parameetreid, viipasid ja nimetusi. |
+| Mitme agendiga süsteem ei toimi järjepidevalt | - Täpsusta igale agendile antud viipasid, et need oleksid konkreetsed ja üksteisest erinevad.<br>- Loo hierarhiline süsteem, kasutades „marsruutimise“ või kontrolleragenti, mis otsustab, milline agent on sobiv. |
 
-Paljusid neist probleemidest saab tõhusamalt avastada olemasoleva jälgitavuse abil. Varasemalt mainitud jäljed ja mõõdikud aitavad tuvastada täpselt, kus agendi töövoogu esineb probleeme, muutes silumise ja optimeerimise palju efektiivsemaks.
+Paljusid neist probleemidest on jälgitavuse abil lihtsam tuvastada. Varem käsitletud jäljed ja mõõdikud aitavad täpselt kindlaks teha, kus agendi töövoos probleemid tekivad, muutes silumise ja optimeerimise palju tõhusamaks.
 
 ## Kulude haldamine
 
-Siin on mõned strateegiad tehisintellekti agentide tootmisse juurutamise kulude haldamiseks:
+Siin on mõned strateegiad tehisintellekti agentide tootmiskeskkonda juurutamise kulude haldamiseks:
 
-**Väiksemate mudelite kasutamine:** Väikesed keelemudelid (SLMid) võivad teatud agendi kasutusjuhtudel hästi toimida ja vähendada oluliselt kulusid. Nagu varem mainitud, on parim viis mõista, kui hästi SLM teie kasutusjuhtumil toimib, ehitada hindamissüsteem, mis määrab ja võrdleb jõudlust suuremate mudelitega. Mõelge SLM-ide kasutamisele lihtsamate ülesannete jaoks nagu kavatsuse klassifitseerimine või parameetrite väljavõtmine, samas kui keerukate mõtlemisülesannete jaoks reserveerige suuremad mudelid.
+**Väiksemate mudelite kasutamine:** Väikesed keelemudelid (SLM-id) võivad teatud agentsetes kasutusjuhtudes hästi toimida ja kulusid märkimisväärselt vähendada. Nagu varem mainitud, on hindamissüsteemi loomine, et määrata kindlaks ja võrrelda jõudlust suuremate mudelitega, parim viis mõista, kui hästi SLM teie kasutusjuhtumi puhul toimib. Kaaluge SLM-ide kasutamist lihtsamate ülesannete jaoks, näiteks kavatsuste klassifitseerimiseks või parameetrite eraldamiseks, ning jätke suuremad mudelid keerukaks arutluseks.
 
-**Lülitusmudeli kasutamine:** Sarnane strateegia on kasutada erinevaid mudeleid ja suurusi. Võite kasutada LLM-i/SLM-i või servita kaugfunktsiooni, et saata päringuid vastavalt keerukusele kõige sobivamatele mudelitele. See aitab samuti kulusid vähendada ja samal ajal tagada jõudluse õigetel ülesannetel. Näiteks suunake lihtsad päringud väiksematele, kiirematele mudelitele ning kasutage kallimaid suuri mudeleid ainult keerukate mõtlemisülesannete jaoks.
+**Mudelruuteri kasutamine:** Sarnane strateegia on kasutada erinevaid mudeleid ja suurusi. Taotluste keerukuse põhjal sobivaimatele mudelitele suunamiseks saate kasutada LLM-i/SLM-i või serverita funktsiooni. See aitab samuti kulusid vähendada ja tagab samal ajal sobivate ülesannete puhul hea jõudluse. Näiteks suunake lihtsad päringud väiksematele ja kiirematele mudelitele ning kasutage kalleid suuri mudeleid ainult keerukate arutlusülesannete jaoks.
 
-**Vastuste vahemällu salvestamine:** Üldlevinud päringute ja ülesannete tuvastamine ning vastuste pakkumine enne, kui need läbivad teie agendi süsteemi, on hea viis sarnaste päringute mahu vähendamiseks. Võite isegi rakendada voogu, et tuvastada, kui sarnane päring on teie vahemällu salvestatud päringutega, kasutades selleks lihtsamaid tehisintellekti mudeleid. See strateegia võib märkimisväärselt vähendada kulusid sagedamini esitatavate küsimuste või tavapäraste töövoogude korral.
+**Vastuste vahemällu salvestamine:** Levinud taotluste ja ülesannete tuvastamine ning neile vastuste andmine enne, kui need läbivad teie agentse süsteemi, on hea viis sarnaste taotluste hulga vähendamiseks. Võite rakendada ka töövoo, mis tuvastab lihtsamate tehisintellekti mudelite abil, kui sarnane on taotlus teie vahemällu salvestatud taotlustega. See strateegia võib sageli esitatavate küsimuste või levinud töövoogude puhul kulusid märkimisväärselt vähendada.
 
 ## Vaatame, kuidas see praktikas toimib
 
-Selles [peatüki näidis-märkmikus](./code_samples/10-expense_claim-demo.ipynb) näeme näiteid, kuidas saame kasutada jälgimistööriistu oma agendi jälgimiseks ja hindamiseks.
+[Foundry hindamismärkmiku](./code_samples/10-python-agent-framework.ipynb) käivitamiseks tehke [kursuse seadistus](../00-course-setup/README.md#verify-your-setup). Selle hindaja kasutab sama mudelijuurutust ega vaja välist telemeetriateenust.
+
+[Selle jaotise näidismärkmikus](./code_samples/10-expense_claim-demo.ipynb) vaatame näiteid selle kohta, kuidas saame oma agendi jälgimiseks ja hindamiseks kasutada jälgitavuse tööriistu.
 
 
-### Kas sul on AI-agentide tootmises kasutamise kohta veel küsimusi?
+### Kas teil on veel küsimusi tehisintellekti agentide kohta tootmiskeskkonnas?
 
-Liitu [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda kontoritundides ja saada vastused oma AI-agentide küsimustele.
+Liituge [Microsoft Foundry Discordi serveriga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agente puudutavatele küsimustele.
 
 ## Eelmine õppetund
 
-[Metakognitsiooni disainimuster](../09-metacognition/README.md)
+[Metatunnetuse kujundusmuster](../09-metacognition/README.md)
 
 ## Järgmine õppetund
 
-[Agentlikud protokollid](../11-agentic-protocols/README.md)
+[Agentsed protokollid](../11-agentic-protocols/README.md)
 
 ---
 

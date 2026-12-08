@@ -1,153 +1,155 @@
-# 🎨 Azure OpenAI (Responses API) உடன் Agentic வடிவமைப்பு மாதிரிகள் (.NET)
+# 🎨 Microsoft Foundry (Responses API) உடன் முகவர் வடிவமைப்பு முறைகள் (.NET)
 
-## 📋 கற்றல் இலக்குகள்
+## 📋 கற்றல் நோக்கங்கள்
 
-இந்த உதாரணம் Microsoft Agent Framework ஐ .NET உடன் Azure OpenAI (Responses API) ஒருங்கிணைப்புடன் பயன்படுத்தி நுண்ணறிவு முகவர்கள் உருவாக்குவதற்கான நிறுவன தரமான வடிவமைப்பு மாதிரிகளை விளக்குகிறது. முகவர்கள் உற்பத்திக்கு தயாரான, பராமரிக்கக்கூடிய மற்றும் பரிமாணக்கூடியவையாக மாற்றும் தொழில்முறை மாதிரிகள் மற்றும் கட்டமைப்பு நடைமுறைகளை நீங்கள் கற்றுக்கொள்ளுவீர்கள்.
+இந்த எடுத்துக்காட்டு, Microsoft Foundry (Responses API) ஒருங்கிணைப்புடன் .NET-இல் Microsoft Agent Framework-ஐப் பயன்படுத்தி அறிவார்ந்த முகவர்களை உருவாக்குவதற்கான நிறுவனத் தர வடிவமைப்பு முறைகளை விளக்குகிறது. முகவர்களை உற்பத்திக்குத் தயாரானதாகவும், பராமரிக்கக்கூடியதாகவும், அளவிடக்கூடியதாகவும் மாற்றும் தொழில்முறை முறைகளையும் கட்டமைப்பு அணுகுமுறைகளையும் நீங்கள் கற்றுக்கொள்வீர்கள்.
 
-### நிறுவன வடிவமைப்பு மாதிரிகள்
+### நிறுவன வடிவமைப்பு முறைகள்
 
-- 🏭 **Factory Pattern**: சார்புகள் ஊடுருவலுடன் நிலையான முகவர் உருவாக்கம்
-- 🔧 **Builder Pattern**: மிதமான முகவர் அமைப்பு மற்றும் வடிவமைப்பு
-- 🧵 **Thread-Safe Patterns**: ஒரே சமய உரையாடல் நிர்வாகம்
-- 📋 **Repository Pattern**: ஸீரியான கருவி மற்றும் திறன் நிர்வாகம்
+- 🏭 **Factory முறை**: சார்பு உட்செலுத்தலுடன் தரப்படுத்தப்பட்ட முகவர் உருவாக்கம்
+- 🔧 **Builder முறை**: நெகிழ்வான முகவர் உள்ளமைவும் அமைப்பும்
+- 🧵 **Thread-Safe முறைகள்**: ஒரே நேரத்தில் உரையாடல்களை நிர்வகித்தல்
+- 📋 **Repository முறை**: கருவிகள் மற்றும் திறன்களை ஒழுங்கமைத்து நிர்வகித்தல்
 
-## 🎯 .NET-இற்கான சிறப்பான கட்டமைப்புத் தன்மைகள்
+## 🎯 .NET-சார்ந்த கட்டமைப்பு நன்மைகள்
 
 ### நிறுவன அம்சங்கள்
 
-- **வலுவான டைப்பிங்**: தொகுப்பு நேரத்தில் சரிபார்ப்பு மற்றும் IntelliSense ஆதரவு
-- **சார்பு ஊடுருவல்**: அடர்த்தியான DI கண்டெய்னர் ஒருங்கிணைப்பு
-- **கட்டமைப்பு நிர்வாகம்**: IConfiguration மற்றும் Options மாதிரிகள்
-- **Async/Await**: முதன்மை அசிங்க்ரோனஸ் நிரலாக்க ஆதரவு
+- **வலுவான வகைமை**: தொகுக்கும் நேரச் சரிபார்ப்பும் IntelliSense ஆதரவும்
+- **சார்பு உட்செலுத்தல்**: உள்ளமைந்த DI கன்டெய்னர் ஒருங்கிணைப்பு
+- **உள்ளமைவு மேலாண்மை**: IConfiguration மற்றும் Options முறைகள்
+- **Async/Await**: முதல்தர ஒத்திசைவற்ற நிரலாக்க ஆதரவு
 
-### உற்பத்திக்கு தயாரான மாதிரிகள்
+### உற்பத்திக்குத் தயாரான முறைகள்
 
-- **சுற்றறிக்கை ஒருங்கிணைப்பு**: ILogger மற்றும் கட்டமைக்கப்பட்ட சுற்றறிக்கை ஆதரவு
-- **நிலைப்படுத்தல் சோதனைகள்**: அமைக்கப்பட்ட கண்காணிப்பு மற்றும் பகுப்பாய்வு
-- **கட்டமைப்பு சரிபார்ப்பு**: வலுவான டைப்பிங் மற்றும் தரவு குறியீடுகள்
-- **பிழை கையாண்டல்**: கட்டமைக்கப்பட்ட விளக்கம் நிர்வாகம்
+- **பதிவேட்டுப் பதிவு ஒருங்கிணைப்பு**: ILogger மற்றும் கட்டமைக்கப்பட்ட பதிவேட்டுப் பதிவு ஆதரவு
+- **நலச் சரிபார்ப்புகள்**: உள்ளமைந்த கண்காணிப்பும் கண்டறிதலும்
+- **உள்ளமைவு சரிபார்ப்பு**: தரவு குறிப்புகளுடன் வலுவான வகைமை
+- **பிழை கையாளுதல்**: கட்டமைக்கப்பட்ட விதிவிலக்கு மேலாண்மை
 
-## 🔧 தொழில்நுட்ப கட்டமைப்பு
+## 🔧 தொழில்நுட்பக் கட்டமைப்பு
 
-### முதன்மை .NET கூறுகள்
+### முக்கிய .NET கூறுகள்
 
-- **Microsoft.Extensions.AI**: ஒருங்கிணைக்கப்பட்ட AI சேவை மாதிரிகள்
+- **Microsoft.Extensions.AI**: ஒருங்கிணைந்த AI சேவைச் சுருக்கங்கள்
 - **Microsoft.Agents.AI**: நிறுவன முகவர் ஒருங்கிணைப்பு கட்டமைப்பு
-- **Azure OpenAI (Responses API)**: உயர் செயல்திறன் API கிளையன்ட் மாதிரிகள்
-- **கட்டமைப்பு முறைமை**: appsettings.json மற்றும் சுற்றுச்சூழல் ஒருங்கிணைப்பு
+- **Microsoft Foundry (Responses API)**: உயர் செயல்திறன் API கிளையன்ட் முறைகள்
+- **உள்ளமைவு அமைப்பு**: appsettings.json மற்றும் சூழல் ஒருங்கிணைப்பு
 
-### வடிவமைப்பு மாதிரி செயலாக்கம்
+### வடிவமைப்பு முறை செயலாக்கம்
 
 ```mermaid
 graph LR
-    A[IServiceCollection] --> B[முகவர் கட்டுப்பாடு]
-    B --> C[அமைப்பு]
-    C --> D[கருவி பதிவகம்]
-    D --> E[தொட்டி முகவர்]
+    A[IServiceCollection] --> B[Agent Builder]
+    B --> C[Configuration]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
 
-## 🏗️ நிறுவனம் காட்டியுள்ள மாதிரிகள்
+## 🏗️ விளக்கப்படும் நிறுவன முறைகள்
 
-### 1. **உருவாக்கும் மாதிரிகள்**
+### 1. **உருவாக்க முறைகள்**
 
-- **Agent Factory**: ஒரேமுறையான கட்டமைப்புடன் மையமிட்ட முகவர் உருவாக்கம்
-- **Builder Pattern**: சிக்கலான முகவர் கட்டமைப்புக்கு மென்மையான API
-- **Singleton Pattern**: பகிரப்பட்ட வளங்கள் மற்றும் கட்டமைப்பு நிர்வாகம்
-- **Dependency Injection**: தவிர்க்கக்கூடிய கூட்டுரை மற்றும் சோதனைமுறைம்
+- **Agent Factory**: சீரான உள்ளமைவுடன் மையப்படுத்தப்பட்ட முகவர் உருவாக்கம்
+- **Builder முறை**: சிக்கலான முகவர் உள்ளமைவுக்கான நெகிழ்வான API
+- **Singleton முறை**: பகிரப்பட்ட வளங்களும் உள்ளமைவு மேலாண்மையும்
+- **சார்பு உட்செலுத்தல்**: தளர்வான இணைப்பும் சோதிக்கத்தன்மையும்
 
-### 2. **நடத்தும் மாதிரிகள்**
+### 2. **நடத்தை முறைகள்**
 
-- **Strategy Pattern**: மாற்றக்கூடிய கருவி செயல்பாட்டு திட்டங்கள்
-- **Command Pattern**: மறுசீரமைப்பு/திருத்தத்துடன் முகவர் செயல்பாடுகள் அடுக்கம்
-- **Observer Pattern**: நிகழ்வு சார்ந்த முகவர் வாழ்க்கைச் சுழற்சி நிர்வாகம்
-- **Template Method**: ஒருங்குறும்பான முகவர் செயல்பாட்டு செயல்முறைகள்
+- **Strategy முறை**: மாற்றிப் பயன்படுத்தக்கூடிய கருவிச் செயலாக்க உத்திகள்
+- **Command முறை**: செயல்தவிர்/மீண்டும் செய் வசதியுடன் உள்ளடக்கப்பட்ட முகவர் செயல்பாடுகள்
+- **Observer முறை**: நிகழ்வு சார்ந்த முகவர் வாழ்க்கைச் சுழற்சி மேலாண்மை
+- **Template Method**: தரப்படுத்தப்பட்ட முகவர் செயலாக்கப் பணிப்பாய்வுகள்
 
-### 3. **உடைத்தமைவு மாதிரிகள்**
+### 3. **கட்டமைப்பு முறைகள்**
 
-- **Adapter Pattern**: Azure OpenAI (Responses API) ஒருங்கிணைப்பு அடுக்கு
-- **Decorator Pattern**: முகவர் திறன் மேம்பாடு
-- **Facade Pattern**: எளிமையான முகவர் இடைமுகங்கள்
-- **Proxy Pattern**: செயல்திறனை உயர்த்தும் மந்த நடவடிக்கை மற்றும் தேவைபூச்சி
+- **Adapter முறை**: Microsoft Foundry (Responses API) ஒருங்கிணைப்பு அடுக்கு
+- **Decorator முறை**: முகவர் திறன் மேம்பாடு
+- **Facade முறை**: எளிமைப்படுத்தப்பட்ட முகவர் தொடர்பு இடைமுகங்கள்
+- **Proxy முறை**: செயல்திறனுக்கான தாமத ஏற்றலும் தேக்ககப்படுத்தலும்
 
-## 📚 .NET வடிவமைப்பு கோட்பாடுகள்
+## 📚 .NET வடிவமைப்புக் கொள்கைகள்
 
-### SOLID கோட்பாடுகள்
+### SOLID கொள்கைகள்
 
-- **ஒருமை பொறுப்பு**: ஒவ்வொரு கூறும் தெளிவான நோக்கத்துடன்
-- **திறந்த/மூடிய**: மாற்றமின்றி விரிவாக்கக்கூடியது
-- **Liskov நிலைபேறு**: இடைமுக அடிப்படையிலான கருவி செயல்பாடுகள்
-- **இடைமுக பிரிப்பாய்வு**: கவனிக்கப்பட்ட, ஒருங்கிணைந்த இடைமுகங்கள்
-- **சார்பு மாற்றம்**: வகைப்படுத்தலை அல்லாது குறிக்கப்பட்டவற்றை சாரவும்
+- **ஒற்றைப் பொறுப்பு**: ஒவ்வொரு கூறுக்கும் ஒரு தெளிவான நோக்கம் உள்ளது
+- **திறந்த/மூடிய கொள்கை**: மாற்றமின்றி விரிவாக்கக்கூடியது
+- **Liskov மாற்றீடு**: இடைமுக அடிப்படையிலான கருவி செயலாக்கங்கள்
+- **இடைமுகப் பிரிப்பு**: குறிப்பிட்ட நோக்கமுள்ள, ஒருங்கிணைந்த இடைமுகங்கள்
+- **சார்பு தலைகீழாக்கம்**: உறுதியான செயலாக்கங்களை அல்ல, சுருக்கங்களைச் சார்ந்திருத்தல்
 
 ### தூய கட்டமைப்பு
 
-- **கோட்பாடு நிலை**: முதன்மை முகவர் மற்றும் கருவி மாதிரிகள்
-- **விண்ணப்ப நிலை**: முகவர் ஒருங்கிணைப்பு மற்றும் செயல்முறைகள்
-- **உயிர்க்கட்டமைப்பு நிலை**: Azure OpenAI (Responses API) ஒருங்கிணைப்பு மற்றும் வெளிப்புற சேவைகள்
-- **தொகுப்பு நிலை**: பயனர் தொடர்பு மற்றும் பதில் வடிவமைப்பு
+- **கள அடுக்கு**: முக்கிய முகவர் மற்றும் கருவிச் சுருக்கங்கள்
+- **பயன்பாட்டு அடுக்கு**: முகவர் ஒருங்கிணைப்பும் பணிப்பாய்வுகளும்
+- **உள்கட்டமைப்பு அடுக்கு**: Microsoft Foundry (Responses API) ஒருங்கிணைப்பும் வெளிப்புறச் சேவைகளும்
+- **வழங்கல் அடுக்கு**: பயனர் தொடர்பும் பதில் வடிவமைப்பும்
 
-## 🔒 நிறுவன பரிசீலனைகள்
+## 🔒 நிறுவனக் கருத்தாய்வுகள்
 
 ### பாதுகாப்பு
 
-- **சான்றிதழ் நிர்வாகம்**: IConfiguration உடன் பாதுகாப்பான API முக்கியம் கையாள்தல்
-- **உள்ளீட்டுச் சரிபார்ப்பு**: வலுவான டைப்பிங் மற்றும் தரவு குறியீட்டு சரிபார்ப்பு
-- **வெளியீடு சுத்திகரிப்பு**: பாதுகாப்பான பதில் செயலாக்கம் மற்றும் வடிகட்டி
-- **ஆடிட் சுற்றறிக்கை**: முழுமையான செயல்பாட்டு கண்காணிப்பு
+- **நற்சான்றிதழ் மேலாண்மை**: IConfiguration மூலம் API விசைகளைப் பாதுகாப்பாகக் கையாளுதல்
+- **உள்ளீட்டு சரிபார்ப்பு**: வலுவான வகைமை மற்றும் தரவு குறிப்புச் சரிபார்ப்பு
+- **வெளியீட்டுத் தூய்மைப்படுத்தல்**: பாதுகாப்பான பதில் செயலாக்கமும் வடிகட்டலும்
+- **தணிக்கைப் பதிவேடு**: விரிவான செயல்பாட்டுக் கண்காணிப்பு
 
 ### செயல்திறன்
 
-- **Async மாதிரிகள்**: தடை இல்லாத I/O செயல்பாடுகள்
-- **இணைப்பு குளியல்**: திறமையான HTTP கிளையன்ட் நிர்வாகம்
-- **தேவைபூச்சி**: மேம்படுத்தப்பட்ட செயல்திறனுக்கு பதில் தேவைபூச்சி
-- **வளம் நிர்வாகம்**: சரியான வெளியேற்றல் மற்றும் சுத்தம் வடிவமைப்புகள்
+- **ஒத்திசைவற்ற முறைகள்**: தடையற்ற I/O செயல்பாடுகள்
+- **இணைப்புத் தொகுப்பாக்கம்**: திறமையான HTTP கிளையன்ட் மேலாண்மை
+- **தேக்ககப்படுத்தல்**: மேம்பட்ட செயல்திறனுக்கான பதில் தேக்ககப்படுத்தல்
+- **வள மேலாண்மை**: முறையான வெளியீடும் தூய்மைப்படுத்தல் முறைகளும்
 
-### பரிமாணக்கூடிய தன்மை
+### அளவிடத்திறன்
 
-- **தூடை பாதுகாப்பு**: ஒருங்கிணைந்த முகவர் செயல்பாடு ஆதரவு
-- **வளம் சேமிப்பு**: திறமையான வளப் பயன்பாடு
-- **பொதி நிர்வாகம்**: வீதக் கட்டுப்பாடு மற்றும் பின்னாம்பெருக்கு கையாள்தல்
-- **கண்காணிப்பு**: செயல்திறன் அளவுகோல்கள் மற்றும் நிலைப்படுத்தல் சோதனைகள்
+- **Thread பாதுகாப்பு**: ஒரே நேரத்தில் முகவர்களை இயக்குவதற்கான ஆதரவு
+- **வளத் தொகுப்பாக்கம்**: திறமையான வளப் பயன்பாடு
+- **சுமை மேலாண்மை**: விகித வரம்பும் பின்னழுத்தக் கையாளுதலும்
+- **கண்காணிப்பு**: செயல்திறன் அளவீடுகளும் நலச் சரிபார்ப்புகளும்
 
-## 🚀 உற்பத்தி சமர்ப்பிப்பு
+## 🚀 உற்பத்திப் பயன்பாட்டிற்கான நிறுவல்
 
-- **கட்டமைப்பு நிர்வாகம்**: சூழல்-சரியான அமைப்புகள்
-- **சுற்றறிக்கை தந்திரம்**: ஒத்துழைப்பு IDகளுடன் கட்டமைக்கப்பட்ட சுற்றறிக்கை
-- **பிழை கையாள்தல்**: சர்வதேச விளக்கம் கையாள்தல் மற்றும் சரியான மீட்பு
-- **கண்காணிப்பு**: விண்ணப்பத் தகவல்கள் மற்றும் செயல்திறன் கணக்கீடுகள்
-- **சோதனை**: அலகு சோதனைகள், ஒருங்கிணைப்பு சோதனைகள் மற்றும் பொதி சோதனை மாதிரிகள்
+- **உள்ளமைவு மேலாண்மை**: சூழலுக்கேற்ற அமைப்புகள்
+- **பதிவேட்டுப் பதிவு உத்தி**: தொடர்பு ID-களுடன் கட்டமைக்கப்பட்ட பதிவேட்டுப் பதிவு
+- **பிழை கையாளுதல்**: முறையான மீட்புடன் உலகளாவிய விதிவிலக்குக் கையாளுதல்
+- **கண்காணிப்பு**: பயன்பாட்டு நுண்ணறிவுகளும் செயல்திறன் கவுண்டர்களும்
+- **சோதனை**: அலகுச் சோதனைகள், ஒருங்கிணைப்புச் சோதனைகள் மற்றும் சுமைச் சோதனை முறைகள்
 
-.NET உடன் நிறுவன தரமான நுண்ணறிவு முகவர்களை உருவாக்க தயாரா? வலுவான கட்டமைப்பை உருவாக்குவோம்! 🏢✨
+.NET மூலம் நிறுவனத் தர அறிவார்ந்த முகவர்களை உருவாக்கத் தயாரா? வலுவான ஒன்றை வடிவமைப்போம்! 🏢✨
 
-## 🚀 தொடங்குவதற்கான வழிமுறை
+## 🚀 தொடங்குதல்
 
-### முன் நிபந்தனைகள்
+இந்த மாதிரியில் உள்ள முகவர்கள் செயல்முறைக்குள் இயங்குகின்றனர். மாதிரி ஊகத்திற்காக அவர்கள் திட்டத்தின் Responses API-ஐ அழைக்கின்றனர்; அவர்கள் Foundry-இல் பதிவுசெய்யப்பட்ட முகவர் பதிப்புகள் அல்ல. பின்-நிலைப்படுத்தப்பட்ட SDK தொகுப்புகள், சில Responses மற்றும் கருவி வகைகளைச் சோதனைக்குரியவையாகக் குறிக்கின்றன; எடுத்துக்காட்டுகள் அந்தக் கண்டறிதல்களைத் தெளிவாக ஏற்கின்றன.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) அல்லது மேலே
-- Azure OpenAI வளத்துடன் Azure சந்தா மற்றும் மாதிரி சமர்ப்பிப்பு
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` கொண்டு உள்நுழையவும்
+### முன்தேவைகள்
 
-### தேவையான சுற்றுச்சூழல் மாறிகள்
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) அல்லது அதற்குப் பிந்தைய பதிப்பு
+- Microsoft Foundry திட்டமும் Responses-ஐ ஆதரிக்கும் மாதிரி வரிசைப்படுத்தலும் கொண்ட [Azure சந்தா](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` மூலம் உள்நுழையவும்
+
+### தேவையான சூழல் மாறிகள்
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# பிறகு AzureCliCredential ஒரு டோக்கன் பெற உள்நுழைக
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# பவர்Shell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# அதனால் AzureCliCredential ஒரு டோக்கன் பெற சைன் இன் செய்யவும்
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### மாதிரி குறியீடு
+### மாதிரிக் குறியீடு
 
-குறியீடு உதாரணத்தை இயக்க,
+குறியீட்டு எடுத்துக்காட்டை இயக்க,
 
 ```bash
 # zsh/bash
@@ -155,130 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-அல்லது dotnet CLI உபயோகித்தல்:
+அல்லது dotnet CLI-ஐப் பயன்படுத்தி:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-முழு குறியீட்டுக்கு [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) பார்க்கவும்.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+முழுமையான குறியீட்டிற்கு [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) ஐப் பார்க்கவும்.
 
 ---
 

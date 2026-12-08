@@ -1,186 +1,191 @@
-# Agentsete protokollide kasutamine (MCP, A2A ja NLWeb)
+# Agentipõhiste protokollide kasutamine (MCP, A2A ja NLWeb)
 
-[![Agentsete protokollide](../../../translated_images/et/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Agentipõhised protokollid](../../../translated_images/et/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Klõpsa ülaloleval pildil, et vaadata selle õppetunni videot)_
+> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
 
-Kuna AI agente kasutatakse järjest enam, suureneb ka vajadus protokollide järele, mis tagavad standardimise, turvalisuse ning toetavad avatud innovatsiooni. Selles õppetunnis käsitleme kolme protokolli, mis püüavad sellele vajadusele vastata – Model Context Protocol (MCP), Agent to Agent (A2A) ja Natural Language Web (NLWeb).
+AI-agentide kasutamise kasvades suureneb ka vajadus protokollide järele, mis tagavad standardiseerimise ja turvalisuse ning toetavad avatud innovatsiooni. Selles õppetunnis käsitleme kolme protokolli, mis püüavad seda vajadust rahuldada: Model Context Protocol (MCP), Agent to Agent (A2A) ja Natural Language Web (NLWeb).
 
 ## Sissejuhatus
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-• Kuidas **MCP** võimaldab AI agentidel ligi pääseda välistele tööriistadele ja andmetele, et täita kasutaja ülesandeid.
+• Kuidas **MCP** võimaldab AI-agentidel kasutajate ülesannete täitmiseks kasutada väliseid tööriistu ja andmeid.
 
-• Kuidas **A2A** võimaldab erinevate AI agentide omavahelist suhtlust ja koostööd.
+• Kuidas **A2A** võimaldab eri AI-agentidel omavahel suhelda ja koostööd teha.
 
-• Kuidas **NLWeb** toob loomuliku keele liidesed mis tahes veebisaidile, võimaldades AI agentidel sisu avastada ja sellega suhelda.
+• Kuidas **NLWeb** toob loomuliku keele liidesed igale veebisaidile, võimaldades AI-agentidel sisu avastada ja sellega suhelda.
 
 ## Õpieesmärgid
 
-• **Tuletada meelde** MCP, A2A ja NLWeb põhieesmärk ja eelised AI agentide kontekstis.
+• **Määratleda** MCP, A2A ja NLWebi põhieesmärk ja eelised AI-agentide kontekstis.
 
-• **Selgitada**, kuidas iga protokoll hõlbustab kommunikatsiooni ja suhtlust LLM-ide, tööriistade ja teiste agentide vahel.
+• **Selgitada**, kuidas iga protokoll hõlbustab LLM-ide, tööriistade ja teiste agentide vahelist suhtlust ja interaktsiooni.
 
-• **Tuvastada** iga protokolli eraldi rollid keerukate agentsete süsteemide ülesehitamisel.
+• **Tunda ära**, millist eraldiseisvat rolli iga protokoll keerukate agentipõhiste süsteemide loomisel täidab.
 
 ## Model Context Protocol
 
-**Model Context Protocol (MCP)** on avatud standard, mis pakub rakendustele standardiseeritud viisi pakkuda konteksti ja tööriistu LLM-idele. See võimaldab „universaalset adapterit“ erinevatele andmeallikatele ja tööriistadele, millesse AI agentidel on võimalik järjepidevalt ühendada.
+**Model Context Protocol (MCP)** on avatud standard, mis pakub standardiseeritud viisi, kuidas rakendused saavad LLM-idele konteksti ja tööriistu edastada. See toimib universaalse adapterina erinevate andmeallikate ja tööriistadega, millega AI-agendid saavad ühtsel viisil ühenduse luua.
 
-Vaatleme MCP komponente, eeliseid võrreldes otse API kasutamisega ja näidet, kuidas AI agent võib MCP serverit kasutada.
+Vaatame MCP komponente, selle eeliseid võrreldes otsese API kasutamisega ning näidet selle kohta, kuidas AI-agendid võivad MCP-serverit kasutada.
 
 ### MCP põhikomponendid
 
-MCP töötab **kliendi-serveri arhitektuuril** ja põhikomponendid on:
+MCP töötab **klient-server-arhitektuuril** ning selle põhikomponendid on järgmised:
 
-• **Hostid** on LLM rakendused (näiteks koodiredaktor nagu VSCode), mis alustavad ühendusi MCP serveriga.
+• **Hostid** on LLM-rakendused (näiteks koodiredaktor nagu VSCode), mis alustavad ühendusi MCP-serveriga.
 
-• **Kliendid** on komponendid hostrakenduse sees, mis hoiavad ühe-ühe ühendust serveritega.
+• **Kliendid** on hostrakenduse komponendid, mis hoiavad serveritega üks-ühele ühendusi.
 
-• **Serverid** on kergekaalulised programmid, mis avaldavad spetsiifilisi võimeid.
+• **Serverid** on kerged programmid, mis pakuvad kindlaid võimalusi.
 
-Protokolli kuuluvad kolm põhialgatust, mis on MCP serveri võimed:
+Protokoll sisaldab kolme põhielementi, mis määratlevad MCP-serveri võimalused:
 
-• **Tööriistad**: Need on eraldiseisvad toimingud või funktsioonid, mida AI agent saab kutsuda mingi tegevuse sooritamiseks. Näiteks võib ilmapalvel teenus pakkuda „saada ilm“ tööriista või e-kaubanduse server „osta toode“ tööriista. MCP serverid reklaamivad iga tööriista nime, kirjeldust ja sisend-/väljundskeemi oma võimete nimekirjas.
+• **Tööriistad**: need on konkreetsed toimingud või funktsioonid, mida AI-agent saab toimingu tegemiseks välja kutsuda. Näiteks võib ilmateenuse server pakkuda tööriista „get weather“ või e-kaubanduse server tööriista „purchase product“. MCP-serverid kirjeldavad oma võimaluste loendis iga tööriista nime, kirjeldust ning sisendi ja väljundi skeemi.
 
-• **Ressursid**: Need on ainult-lugemisandmed või dokumendid, mida MCP server saab pakkuda ja mida kliendid saavad nõudmisel kätte saada. Näiteks faili sisu, andmebaasi kirjed või logifailid. Ressursid võivad olla tekstilised (nt kood või JSON) või binaarsed (nt pildid või PDF-id).
+• **Ressursid**: need on kirjutuskaitstud andmeüksused või dokumendid, mida MCP-server saab pakkuda ning mida kliendid saavad vajaduse korral hankida. Näited hõlmavad failide sisu, andmebaasikirjeid ja logifaile. Ressursid võivad olla teksti kujul (näiteks kood või JSON) või binaarkujul (näiteks pildid või PDF-failid).
 
-• **Sissutõmbed**: Need on ette määratud mallid, mis pakuvad ettepanekutena sisutõmbeid, võimaldades keerukamaid töövooge.
+• **Promptid**: need on eelmääratletud mallid, mis pakuvad soovitatud prompt'e ning võimaldavad keerukamaid töövooge.
 
 ### MCP eelised
 
-MCP pakub AI agentidele märkimisväärseid eeliseid:
+MCP pakub AI-agentidele olulisi eeliseid:
 
-• **Dünaamiline tööriistade avastamine**: Agendid saavad dünaamiliselt serverilt kätte nimekirja saadaolevatest tööriistadest koos nende tegevuste kirjeldustega. See erineb traditsioonilistest API-dest, mille integreerimiseks on sageli vaja staatilist kodeerimist, mis tähendab, et iga API muutus nõuab koodi uuendusi. MCP pakub „integreeri üks kord“ lähenemist, mis võimaldab suuremat kohanemisvõimet.
+• **Dünaamiline tööriistade avastamine**: agendid saavad serverilt dünaamiliselt nimekirja saadaolevatest tööriistadest koos nende kirjeldustega. See erineb traditsioonilistest API-dest, mis nõuavad integratsioonide jaoks sageli staatilist koodi, mistõttu tuleb iga API muudatuse korral koodi uuendada. MCP pakub „integreeri üks kord“ lähenemist, mis muudab süsteemi kohanemisvõimelisemaks.
 
-• **Ühenduvus eri LLM-idega**: MCP töötab erinevate LLM-idega, pakkudes paindlikkust tuumamodelleid vahetada parema jõudluse saavutamiseks.
+• **Koostalitlusvõime eri LLM-ide vahel**: MCP töötab erinevate LLM-idega, pakkudes paindlikkust põhimudelite vahetamiseks ja nende jõudluse hindamiseks.
 
-• **Standardiseeritud turvalisus**: MCP sisaldab standardset autentimismeetodit, mis parandab skaleeritavust, kui lisatakse ligipääsu täiendavatele MCP serveritele. See on lihtsam kui erinevate traditsiooniliste API-de võtmete ja autentimistüüpide haldamine.
+• **Standardiseeritud turvalisus**: MCP sisaldab standardset autentimismeetodit, mis lihtsustab laiendamist täiendavate MCP-serverite juurdepääsu lisamisel. See on lihtsam kui eri traditsiooniliste API-de jaoks erinevate võtmete ja autentimistüüpide haldamine.
 
 ### MCP näide
 
-![MCP Diagram](../../../translated_images/et/mcp-diagram.e4ca1cbd551444a1.webp)
+![MCP diagramm](../../../translated_images/et/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Kujutame ette, et kasutaja soovib lennukipileti broneerida AI assistendi kaudu, mida juhib MCP.
+Kujutage ette, et kasutaja soovib broneerida AI-assistendi abil lennu, kasutades MCP-d.
 
-1. **Ühendus**: AI assistent (MCP klient) loob ühenduse lennufirma pakutava MCP serveriga.
+1. **Ühenduse loomine**: AI-assistent (MCP-klient) loob ühenduse lennufirma pakutava MCP-serveriga.
 
-2. **Tööriistade avastamine**: Klient küsib lennufirma MCP serverilt: „Millised tööriistad teil olemas on?“ Server vastab tööriistadega nagu „lennupiletite otsimine“ ja „lennupiletite broneerimine“.
+2. **Tööriistade avastamine**: klient küsib lennufirma MCP-serverilt: „Millised tööriistad teil saadaval on?“ Server vastab tööriistadega nagu „search flights“ ja „book flights“.
 
-3. **Tööriista kutsumine**: Seejärel palud AI assistendil „Palun otsi lendu Portlandist Honolulu suunas“. AI assistent, kasutades oma LLM-i, tuvastab, et tuleb kutsuda tööriist „lennupiletite otsimine“ ja edastab asjakohased parameetrid (lähtesta, sihtkoht) MCP serverile.
+3. **Tööriista väljakutsumine**: seejärel palute AI-assistendil: „Palun otsi lendu Portlandist Honolulusse.“ AI-assistent teeb oma LLM-i abil kindlaks, et peab välja kutsuma tööriista „search flights“, ning edastab MCP-serverile asjakohased parameetrid (lähtekoht, sihtkoht).
 
-4. **Täideviimine ja vastus**: MCP server, tegutsedes kui „ümbris“, teeb tegeliku kõne lennufirma siseühendusele API-le. Seejärel saab lennuinformatsiooni (nt JSON-andmed) ja saadab selle AI assistendile tagasi.
+4. **Täitmine ja vastus**: MCP-server toimib ümbrisena ja teeb tegeliku päringu lennufirma sisemisse broneerimis-API-sse. Seejärel saab server lennuinfo (nt JSON-andmed) ja saadab selle AI-assistendile tagasi.
 
-5. **Järgmine suhtlus**: AI assistent esitab lennuvõimalused. Kui kasutaja valib lennu, kutsub assistent võib-olla sama MCP serveri „lennupileti broneerimise“ tööriista, lõpetades broneerimise.
+5. **Edasine suhtlus**: AI-assistent esitab lennuvariandid. Kui olete lennu valinud, võib assistent kutsuda samas MCP-serveris välja tööriista „book flight“, viies broneerimise lõpule.
 
-## Agent-to-Agent protokoll (A2A)
+## Agentidevaheline protokoll (A2A)
 
-Kui MCP keskendub LLM-ide ühendamisele tööriistadega, siis **Agent-to-Agent (A2A) protokoll** läheb samm edasi, võimaldades suhtlust ja koostööd erinevate AI agentide vahel. A2A ühendab AI agendid erinevate organisatsioonide, keskkondade ja tehnoloogiastiikrite vahel ühise ülesande täitmiseks.
+Kui MCP keskendub LLM-ide ühendamisele tööriistadega, siis **agentidevaheline protokoll (A2A)** läheb sammu võrra kaugemale, võimaldades eri AI-agentidel suhelda ja koostööd teha. A2A ühendab eri organisatsioonides, keskkondades ja tehnoloogiavirnades töötavad AI-agendid, et lahendada ühist ülesannet.
 
-Uurime A2A komponente ja eeliseid ning näidet, kuidas seda võiks rakendada meie reisis rakenduses.
+Vaatleme A2A komponente ja eeliseid ning näidet selle rakendamise kohta meie reisi rakenduses.
+
+[Reisiagendi märkmik](./code_samples/11-a2a-agent-framework.ipynb) edastab sõnumeid agentide vahel ühes Pythoni protsessis. See kasutab [kursuse tavapärast seadistust](../00-course-setup/README.md), mitte A2A klienti ega serverit.
+
+Selle asemel kaug-A2A-agendiga ühenduse loomiseks installige samasse keskkonda [valikulised A2A sõltuvused](../../../11-agentic-protocols/code_samples/requirements-a2a.txt). Käivitage hoidla juurkataloogist `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. See installib Microsofti eelvaate `agent-framework-a2a` adapteri ja sellega ühilduva `a2a-sdk` protokolliteegi. Kliendi näite leiate juhistest [Ühenduse loomine A2A-agendiga](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python).
 
 ### A2A põhikomponendid
 
-A2A keskendub agentide omavahelise kommunikatsiooni võimaldamisele ja nende koostööle kasutaja alamülesande täitmiseks. Iga protokolli komponent panustab sellesse:
+A2A keskendub agentidevahelise suhtluse võimaldamisele ning sellele, et agendid saaksid kasutaja alamülesande lahendamiseks koostööd teha. Protokolli iga komponent aitab sellele kaasa:
 
-#### Agentkaart
+#### Agent Card
 
-Sarnaselt MCP serveri tööriistade loendiga sisaldab Agentkaart järgmist:
+Sarnaselt sellele, kuidas MCP-server jagab tööriistade loendit, sisaldab Agent Card järgmist:
 - Agendi nimi.
-- **Kirjeldus üldistest ülesannetest**, mida agent täidab.
-- **Spetsiifiliste oskuste loend** koos kirjeldustega, mis aitavad teistel agentidel (või isegi inimestel) mõista, millal ja miks nad agenti kutsuda sooviksid.
-- Agendi **praegune Endpoint URL**.
-- Agendi **versioon** ja **võimekus**, näiteks voogedastuse vastused ja push-teavitused.
+- **Üldiste ülesannete kirjeldus**, mida agent täidab.
+- **Konkreetsete oskuste loend** koos kirjeldustega, mis aitavad teistel agentidel (või isegi inimestel) mõista, millal ja miks nad sooviksid seda agenti välja kutsuda.
+- Agendi **praegune lõpp-punkti URL**
+- Agendi **versioon** ja **võimekused**, näiteks voogvastused ja tõuketeavitused.
 
-#### Agendikäitaja
+#### Agendi täitja
 
-Agendikäitaja vastutab **kasutaja vestluse konteksti edastamise eest kaugagentile**, kuna kaugagent vajab seda ülesande mõistmiseks. A2A serveris kasutab agent oma suurt keelemudelit (LLM), et analüüsida saabunud taotlusi ja täita ülesandeid oma sisemiste tööriistade abil.
+Agendi täitja vastutab **kasutaja vestluse konteksti edastamise eest kaugagendile**; kaugagent vajab seda täidetava ülesande mõistmiseks. A2A-serveris kasutab agent sissetulevate päringute analüüsimiseks ja ülesannete täitmiseks oma suurt keelemudelit (LLM) ning sisemisi tööriistu.
 
 #### Artefakt
 
-Kui kaugagent on taotletud ülesande lõpetanud, luuakse tema töö tulemusena artefakt. Artefakt **sisaldab agendi töö tulemust**, **kirjeldust täidetud ülesandest** ja **tekstikonteksti**, mis on protokolli kaudu saadetud. Pärast artefakti saatmist suletakse ühendus kaugagentiga, kuni seda uuesti vajatakse.
+Kui kaugagent on soovitud ülesande täitnud, luuakse selle töö tulemusest artefakt. Artefakt **sisaldab agendi töö tulemust**, **tehtud töö kirjeldust** ja **tekstilist konteksti**, mis protokolli kaudu edastatakse. Pärast artefakti saatmist suletakse ühendus kaugagendiga, kuni seda uuesti vaja läheb.
 
-#### Sündmustejada
+#### Sündmuste järjekord
 
-See komponent kasutatakse **uuenduste haldamiseks ja sõnumite edastamiseks**. See on tootmises agentsete süsteemide puhul eriti oluline, et takistada agentide vahelise ühenduse sulgumist enne, kui ülesanne on lõpetatud, eriti kui ülesande täitmine võib võtta kauem aega.
+Seda komponenti kasutatakse **uuenduste haldamiseks ja sõnumite edastamiseks**. See on agentipõhiste süsteemide töökeskkonnas eriti oluline, et vältida agentidevahelise ühenduse sulgemist enne ülesande täitmist, eriti kui ülesande täitmine võib võtta kauem aega.
 
 ### A2A eelised
 
-• **Täiustatud koostöö**: See võimaldab agentidel erinevatelt müüjatelt ja platvormidelt suhelda, jagada konteksti ja koos töötada, võimaldades sujuvat automatiseerimist tavaühenduste vahel.
+• **Tõhusam koostöö**: see võimaldab eri teenusepakkujate ja platvormide agentidel suhelda, konteksti jagada ja koostööd teha, hõlbustades sujuvat automatiseerimist süsteemide vahel, mis tavapäraselt pole omavahel ühendatud.
 
-• **Mudelite valiku paindlikkus**: Iga A2A agent saab valida, millist LLM-i ta kasutab oma päringute teenindamiseks, võimaldades optimeeritud või häälestatud mudeleid iga agendi jaoks, erinevalt mõnest MCP stsenaariumist, kus on ainult üks LLM ühendus.
+• **Paindlikkus mudeli valikul**: iga A2A-agent saab ise otsustada, millist LLM-i oma päringute teenindamiseks kasutada, võimaldades agentide kaupa optimeeritud või peenhäälestatud mudeleid. See erineb mõnest MCP kasutusjuhtumist, kus ühendus luuakse ühe LLM-iga.
 
-• **Sisseehitatud autentimine**: Autentimine on otse integreeritud A2A protokolli, pakkudes tugevat turvafraami agentide interaktsiooniks.
+• **Sisseehitatud autentimine**: autentimine on integreeritud otse A2A protokolli, pakkudes agentidevahelisele suhtlusele tugevat turberaamistikku.
 
 ### A2A näide
 
-![A2A Diagram](../../../translated_images/et/A2A-Diagram.8666928d648acc26.webp)
+![A2A diagramm](../../../translated_images/et/A2A-Diagram.8666928d648acc26.webp)
 
-Täiendame meie reisibroneerimise stsenaariumi, kuid sel korral kasutades A2A-d.
+Laiendame oma reisibroneeringu stsenaariumi, kuid kasutame seekord A2A-d.
 
-1. **Kasutaja taotlus mitmeagendile**: Kasutaja suhtleb „Reisiagendi“ A2A kliendi/agendiga, näiteks öeldes: „Palun broneeri kogu reis Honolulu järgmisele nädalale, sealhulgas lennud, hotell ja autorent“.
+1. **Kasutaja päring mitmeagendilisele süsteemile**: kasutaja suhtleb „Reisiagendi“ A2A kliendi/agendiga, öeldes näiteks: „Palun broneeri mulle järgmiseks nädalaks terve reis Honolulusse, sealhulgas lennud, hotell ja rendiauto.“
 
-2. **Reisiagendi orkestreerimine**: Reisiagent saab selle keeruka taotluse. Ta kasutab oma LLM-i, et ülesannet analüüsida ja teha kindlaks, et peab suhtlema teiste spetsialiseerunud agentidega.
+2. **Reisiagendi orkestreerimine**: reisiagent saab selle keeruka päringu. Ta kasutab ülesande üle arutlemiseks oma LLM-i ja teeb kindlaks, et peab suhtlema teistele valdkondadele spetsialiseerunud agentidega.
 
-3. **Agendid vaheline suhtlus**: Reisiagent kasutab siis A2A protokolli, et ühenduda alamagentidega, nagu „Lennufirma agent“, „Hotelli agent“ ja „Autorendi agent“, mille on loonud erinevad ettevõtted.
+3. **Agentidevaheline suhtlus**: reisiagent kasutab seejärel A2A protokolli, et luua ühendus järgnevate agentidega, näiteks „Lennufirma agendi“, „Hotelli agendi“ ja „Autorendi agendiga“, mille on loonud eri ettevõtted.
 
-4. **Ülesannete delegeerimine**: Reisiagent saadab spetsialiseerunud agentidele konkreetsed ülesanded (nt „Leia lennud Honolulu“, „Broneeri hotell“, „Võta autorent“). Iga spetsialiseerunud agent, kasutades oma LLM-i ja oma tööriistu (mis võivad olla ise MCP serverid), täidab oma osa broneerimisest.
+4. **Ülesannete delegeeritud täitmine**: reisiagent saadab neile spetsialiseerunud agentidele konkreetsed ülesanded (nt „Leia lennud Honolulusse“, „Broneeri hotell“, „Rendi auto“). Iga spetsialiseerunud agent, kes kasutab oma LLM-i ja tööriistu (mis võivad ise olla MCP-serverid), täidab oma osa broneerimisest.
 
-5. **Koondatud vastus**: Kui kõik alamagendid on oma ülesanded lõpule viinud, koostab Reisiagent tulemused (lennu andmed, hotelli kinnitus, autorendi broneering) ja saadab kasutajale täieliku vestlusstiilis vastuse.
+5. **Koondvastus**: kui kõik järgnevad agendid on oma ülesanded täitnud, koondab reisiagent tulemused (lennuinfo, hotelli kinnitus, autorendi broneering) ja saadab kasutajale põhjaliku vestlusvormis vastuse.
 
 ## Natural Language Web (NLWeb)
 
-Veebilehed on juba kaua olnud peamine viis kasutajate jaoks internetis info ja andmeteni ligipääsuks.
+Veebisaidid on pikka aega olnud peamine viis, kuidas kasutajad internetis teabele ja andmetele juurde pääsevad.
 
-Vaatleme NLWebi erinevaid komponente, selle eeliseid ja näidet, kuidas meie NLWeb töötab, vaadates tolle reisiaplikatsiooni.
+Vaatame NLWebi komponente ja eeliseid ning näidet, kuidas NLWeb töötab, kasutades meie reisi rakendust.
 
-### NLWeb komponendid
+### NLWebi komponendid
 
-- **NLWeb rakendus (tuumteenuse kood)**: Süsteem, mis töötleb loomulikus keeles esitatud küsimusi. See ühendab platvormi erinevad osad vastuste loomiseks. Seda võib mõelda kui **mootorit, mis jõustab veebisaidi loomuliku keele funktsioonid**.
+- **NLWebi rakendus (põhiteenuse kood)**: süsteem, mis töötleb loomulikus keeles esitatud küsimusi. See ühendab platvormi eri osad vastuste loomiseks. Seda võib pidada **mootoriks, mis paneb veebisaidi loomuliku keele funktsioonid tööle**.
 
-- **NLWeb protokoll**: See on **loomuliku keele suhtluse põhireeglistik** veebisaidiga. See saadab vastuseid tagasi JSON formaadis (tihti kasutades Schema.org-i). Selle eesmärk on luua lihtne alus „AI-veebile“, samamoodi nagu HTML võimaldas dokumentide jagamist veebis.
+- **NLWebi protokoll**: see on **veebisaidiga loomulikus keeles suhtlemise põhireeglite kogum**. See saadab vastused tagasi JSON-vormingus (kasutades sageli Schema.orgi). Selle eesmärk on luua lihtne alus „AI-veebile“, nii nagu HTML võimaldas dokumente veebis jagada.
 
-- **MCP server (Model Context Protocoli lõpp-punkt)**: Iga NLWeb seadistus töötab ka MCP serverina. See tähendab, et see võib **jagada tööriistu (näiteks „küsida“ meetod) ja andmeid** teiste AI süsteemidega. Tegelikkuses teeb see veebisaidi sisu ja võimed AI agentide jaoks kasutatavaks, võimaldades saidist saada osa laiemast „agendisüsteemist“.
+- **MCP-server (Model Context Protocoli lõpp-punkt)**: iga NLWebi seadistus toimib ka **MCP-serverina**. See tähendab, et see saab teiste AI-süsteemidega **jagada tööriistu (näiteks „ask“ meetodit) ja andmeid**. Praktikas muutuvad nii veebisaidi sisu kui ka võimalused AI-agentidele kasutatavaks, võimaldades saidil saada osaks laiemast „agentide ökosüsteemist“.
 
-- **Embedimise mudelid**: Need mudelid teisendavad **veebisaidi sisu arvulisteks esituskujunditeks ehk vektoriteks** (embeddingudeks). Need vektorid kannavad tähendust, mida arvutid saavad omavahel võrrelda ja otsida. Need salvestatakse spetsiaalsesse andmebaasi ning kasutajad saavad valida, millist embedimise mudelit nad soovivad kasutada.
+- **Manustusmudelid**: neid mudeleid kasutatakse **veebisaidi sisu teisendamiseks arvulisteks esitusteks, mida nimetatakse vektoriteks** (manustusteks). Need vektorid jäädvustavad tähenduse kujul, mida arvutid saavad võrrelda ja otsida. Neid hoitakse spetsiaalses andmebaasis ning kasutajad saavad valida, millist manustusmudelit kasutada.
 
-- **Vektorandmebaas (tagastamismehhanism)**: See andmebaas **salvestab veebisaidi sisu embeddingud**. Kui keegi esitab küsimuse, kontrollib NLWeb kiiresti vektorandmebaasi, et leida kõige asjakohasem info. Ta annab kiire nimekirja võimalikest vastustest, järjestatult sarnasuse järgi. NLWeb töötab koos erinevate vektorite salvestussüsteemidega nagu Qdrant, Snowflake, Milvus, Azure AI Search ja Elasticsearch.
+- **Vektorandmebaas (otsingumehhanism)**: see andmebaas **salvestab veebisaidi sisu manustused**. Kui keegi esitab küsimuse, kontrollib NLWeb vektorandmebaasi, et leida kiiresti kõige asjakohasem teave. See esitab võimalike vastuste kiire nimekirja, mis on järjestatud sarnasuse järgi. NLWeb töötab erinevate vektorandmete salvestussüsteemidega, näiteks Qdrant, Snowflake, Milvus, Azure AI Search ja Elasticsearch.
 
-### NLWeb näide
+### NLWeb näite varal
 
 ![NLWeb](../../../translated_images/et/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Võtame uuesti meie reisibroneerimise veebisaidi, kuid seekord seda juhib NLWeb.
+Mõelge taas meie reisibroneeringu veebisaidile, kuid seekord kasutab see NLWebi.
 
-1. **Andmete omistamine**: Reisi veebisaidi olemasolevad tootekataloogid (nt lennu nimekirjad, hotelli kirjeldused, ekskursioonipaketid) on vormistatud Schema.org abil või laetud RSS voo kaudu. NLWeb tööriistad loevad need struktureeritud andmed sisse, loovad embeddingud ja salvestavad need kohalikku või kaugvektorandmebaasi.
+1. **Andmete sisestamine**: reisiveebisaidi olemasolevad tootekataloogid (nt lennupakkumised, hotellikirjeldused ja reisipaketid) vormindatakse Schema.orgi abil või laaditakse RSS-kanalite kaudu. NLWebi tööriistad võtavad need struktureeritud andmed sisse, loovad manustused ja salvestavad need kohalikku või kaugvektorandmebaasi.
 
-2. **Loomuliku keele päring (inimene)**: Kasutaja külastab veebisaidi ja selle asemel, et menüüsid sirvida, sisestab vestlusliidesesse: „Leia Honolulu peresõbralik hotell koos basseiniga järgmiseks nädalaks“.
+2. **Loomuliku keele päring (inimene)**: kasutaja külastab veebisaiti ja menüüdes liikumise asemel sisestab vestlusliidesesse: „Leia mulle järgmiseks nädalaks Honolulus peresõbralik hotell, kus on bassein.“
 
-3. **NLWeb töötlemine**: NLWeb rakendus saab selle päringu. See saadab päringu mõistmiseks LLM-ile ning otsib samal ajal oma vektorandmebaasist sobivaid hotelli nimekirju.
+3. **NLWebi töötlemine**: NLWebi rakendus võtab selle päringu vastu. See saadab päringu mõistmiseks LLM-ile ning otsib samal ajal oma vektorandmebaasist asjakohaseid hotellipakkumisi.
 
-4. **Täpsed tulemused**: LLM aitab tõlgendada andmebaasi otsingutulemusi, tuvastada parimad vasted kriteeriumite „peresõbralik“, „bassein“ ja „Honolulu“ põhjal ning vormistab loomulikus keeles vastuse. Oluline on, et vastuses viidatakse tegelikele hotellidele veebisaidi kataloogist, vältides leiutatud infot.
+4. **Täpsed tulemused**: LLM aitab andmebaasi otsingutulemusi tõlgendada, leida parimad vasted „peresõbralikkuse“, „basseini“ ja „Honolulu“ kriteeriumide põhjal ning seejärel vormindada loomulikus keeles vastuse. Oluline on see, et vastuses viidatakse veebisaidi kataloogis olevatele päris hotellidele, vältides väljamõeldud teavet.
 
-5. **AI agente interaktsioon**: Kuna NLWeb toimib MCP serverina, võib väline AI reisagent ka ühenduda selle veebisaidi NLWeb instantsiga. AI agent saab siis kasutada `ask` MCP meetodit, et veebisaidilt otse pärida: `ask("Kas hotell soovitab vegansõbralikke restorane Honolulu piirkonnas?")`. NLWeb instants töötleb selle, kasutades oma restoraniandmete andmebaasi (kui see on laetud) ja tagastab struktureeritud JSON-vastuse.
+5. **Suhtlus AI-agendiga**: kuna NLWeb toimib MCP-serverina, saab väline AI-reisiagent luua ühenduse ka selle veebisaidi NLWebi eksemplariga. Seejärel saab AI-agent kasutada veebisaidi otsepäringuks MCP meetodit `ask`: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. NLWebi eksemplar töötleb päringu, kasutades oma restoraniteabe andmebaasi (kui see on laaditud), ja tagastab struktureeritud JSON-vastuse.
 
-### Kas on veel küsimusi MCP/A2A/NLWeb kohta?
+### Kas sul on MCP/A2A/NLWebi kohta veel küsimusi?
 
-Liitu [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda kontoritundides ja saada oma AI agentide küsimustele vastused.
+Liitu [Microsoft Foundry Discordi](https://discord.com/invite/ATgtXmAS5D) kogukonnaga, et kohtuda teiste õppijatega, osaleda vastuvõtuaegadel ja saada vastused oma AI-agentide küsimustele.
 
 ## Ressursid
 
 - [MCP algajatele](https://aka.ms/mcp-for-beginners)  
-- [MCP dokumentatsioon](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
-- [NLWeb repo](https://github.com/nlweb-ai/NLWeb)
-- [Microsoft Agent raamistik](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
+- [Agent Frameworki MCP-tööriistad](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Üleminek MCP SDK 2.x-le](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [NLWebi repositoorium](https://github.com/nlweb-ai/NLWeb)
+- [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Eelmine õppetund
 
-[AI agendid tootmises](../10-ai-agents-production/README.md)
+[Tehisintellekti agendid tootmiskeskkonnas](../10-ai-agents-production/README.md)
 
 ## Järgmine õppetund
 
-[Kontekstitöö AI agentidele](../12-context-engineering/README.md)
+[Konteksti kujundamine tehisintellekti agentidele](../12-context-engineering/README.md)
 
 ---
 

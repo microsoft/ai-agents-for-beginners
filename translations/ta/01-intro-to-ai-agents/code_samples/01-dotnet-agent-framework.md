@@ -1,72 +1,74 @@
-# 🌍 Microsoft Agent Framework (.NET) உடன் AI பயண முகவர்
+# 🌍 Microsoft Agent Framework மூலம் உருவாக்கப்பட்ட AI பயண முகவர் (.NET)
 
-## 📋 காட்சி வழிகாட்டி
+## 📋 சூழ்நிலை மேலோட்டம்
 
-இந்த உதாரணம் Microsoft Agent Framework ஐ பயன்படுத்தி புத்திசாலி பயணத் திட்ட முகவரை .NET இல் எப்படி உருவாக்குவது என்பதை காட்டுகிறது. முகவன் உலகமெங்கும் புறப்படக்கூடிய இடங்களுக்கு தனிப்பட்ட நாள்-பயணம் திட்டங்களை தானாக உருவாக்க முடியும்.
+இந்த எடுத்துக்காட்டு, .NET-க்கான Microsoft Agent Framework-ஐப் பயன்படுத்தி புத்திசாலித்தனமான பயணத் திட்டமிடும் முகவரை எவ்வாறு உருவாக்குவது என்பதைக் காட்டுகிறது. உலகெங்கிலும் உள்ள சீரற்ற இடங்களுக்கான தனிப்பயனாக்கப்பட்ட ஒருநாள் பயணத் திட்டங்களை இந்த முகவர் தானாக உருவாக்க முடியும்.
 
 ### முக்கிய திறன்கள்:
 
-- 🎲 **சீரற்ற இடத் தேர்வு**: விடுமுறை இடங்களை தேர்ந்தெடுக்க தனிப்பயன் கருவியை பயன்படுத்துகிறது
-- 🗺️ **புத்திசாலி பயண திட்டமிடல்**: நாள் நேரடி திட்டங்களைக் கண்காணிக்கிறது
-- 🔄 **நேரடி ஸ்ட்ரீமிங்**: உடனடி மற்றும் ஸ்ட்ரீமிங் பதில்களை இரண்டும் ஆதரிக்கிறது
-- 🛠️ **தனிப்பயன் கருவி இணைப்பு**: முகவரின் திறன்களை விரிவாக்க எப்படி செய்வது என்பதை காண்பிக்கிறது
+- 🎲 **சீரற்ற இடத் தேர்வு**: விடுமுறை இடங்களைத் தேர்ந்தெடுக்க தனிப்பயன் கருவியைப் பயன்படுத்துகிறது
+- 🗺️ **புத்திசாலித்தனமான பயணத் திட்டமிடல்**: ஒவ்வொரு நாளுக்குமான விரிவான பயணத் திட்டங்களை உருவாக்குகிறது
+- 🔄 **நிகழ்நேர ஸ்ட்ரீமிங்**: உடனடி மற்றும் ஸ்ட்ரீமிங் பதில்கள் இரண்டையும் ஆதரிக்கிறது
+- 🛠️ **தனிப்பயன் கருவி ஒருங்கிணைப்பு**: முகவரின் திறன்களை எவ்வாறு விரிவாக்குவது என்பதைக் காட்டுகிறது
 
-## 🔧 தொழில்நுட்ப கட்டமைப்பு
+## 🔧 தொழில்நுட்பக் கட்டமைப்பு
 
-### மைய தொழில்நுட்பங்கள்
+### முக்கிய தொழில்நுட்பங்கள்
 
-- **Microsoft Agent Framework**: .NET இல் AI முகவர் உருவாக்கத்திற்கான சமீபத்திய அமலாக்கம்
-- **Azure OpenAI (Responses API)**: மாதிரி முன்மொழிவிற்கு Azure OpenAI Responses API ஐ பயன்படுத்துகிறது
-- **Azure Identity**: `AzureCliCredential` (`az login`) மூலம் பாதுகாப்பான உள்நுழைவு
-- **பாதுகாப்பான கட்டமைப்பு**: சூழல் அடிப்படையிலான முனைய முகவரி மேலாண்மை
+- **Microsoft Agent Framework**: AI முகவர் மேம்பாட்டிற்கான .NET-இன் சமீபத்திய செயலாக்கம்
+- **Microsoft Foundry (Responses API)**: மாதிரி ஊகத்திற்காக Microsoft Foundry Responses API-ஐப் பயன்படுத்துகிறது
+- **Azure Identity**: இதன் மூலம் பாதுகாப்பாக உள்நுழைதல் `AzureCliCredential` (`az login`)
+- **பாதுகாப்பான உள்ளமைவு**: சுற்றுச்சூழல் அடிப்படையிலான endpoint மேலாண்மை
 
 ### முக்கிய கூறுகள்
 
-1. **AIAgent**: உரையாடல் ஓட்டத்தை கையாளும் பிரதான முகவர் ஒருங்கிணைப்பாளர்
-2. **தனிப்பயன் கருவிகள்**: முகவருக்கு கிடைக்கக்கூடிய `GetRandomDestination()` செயல்பாடு
-3. **பதிலளிப்பு கிளையண்ட்**: Azure OpenAI Responses அடிப்படையிலான உரையாடல் இடைமுகம்
-4. **ஸ்ட்ரீமிங் ஆதரவு**: நேரடி பதிலளிப்பு உருவாக்கக் குறைந்த
+1. **AIAgent**: உரையாடல் ஓட்டத்தைக் கையாளும் முதன்மை முகவர் ஒருங்கிணைப்பாளர்
+2. **தனிப்பயன் கருவிகள்**: `GetRandomDestination()` முகவருக்குக் கிடைக்கும் செயல்பாடு
+3. **Responses கிளையன்ட்**: Microsoft Foundry Responses அடிப்படையிலான உரையாடல் இடைமுகம்
+4. **ஸ்ட்ரீமிங் ஆதரவு**: நிகழ்நேரப் பதில் உருவாக்கும் திறன்கள்
 
-### இணைப்பு மாதிரி
+### ஒருங்கிணைப்பு முறை
 
 ```mermaid
 graph LR
-    A[பயனர் கோரிக்கை] --> B[AI முகவர்]
-    B --> C[ஆஜூர் OpenAI (பதில் API)]
-    B --> D[GetRandomDestination கருவி]
-    C --> E[பயண திட்டம்]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 தொடக்க வழிகாட்டி
+## 🚀 தொடங்குதல்
 
-### தேவையான முன் நிபந்தனைகள்
+இந்த மாதிரியில் உள்ள முகவர்கள் செயல்முறைக்குள் இயங்குகின்றன. மாதிரி ஊகத்திற்காக அவை திட்டத்தின் Responses API-ஐ அழைக்கின்றன; அவை Foundry-இல் பதிவுசெய்யப்பட்ட முகவர் பதிப்புகள் அல்ல. பதிப்பிட்ட SDK தொகுப்புகளில் உள்ள சில Responses மற்றும் கருவி வகைகள் சோதனை நிலையில் உள்ளன; எடுத்துக்காட்டுகள் அந்தக் கண்டறிதல்களுக்கு வெளிப்படையாக ஒப்புதல் அளிக்கின்றன.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) அல்லது அதற்கு மேலான பதிப்பு
-- ஒரு [Azure வாடிக்கைப் பதிவு](https://azure.microsoft.com/free/) Azure OpenAI வளம் மற்றும் மாதிரி கைமாற்றம் உடன்
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` கொண்டு உள்நுழையவும்
+### முன்தேவைகள்
 
-### தேவையான சூழல் மாறிகள்
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) அல்லது அதற்குப் பிந்தைய பதிப்பு
+- ஒரு [Azure சந்தா](https://azure.microsoft.com/free/) Microsoft Foundry திட்டமும் Responses-ஐ ஆதரிக்கும் மாதிரி வரிசைப்படுத்தலும் கொண்ட
+- இதில் [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — இதைப் பயன்படுத்தி உள்நுழைக `az login`
+
+### தேவையான சுற்றுச்சூழல் மாறிகள்
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# பிறகு உள்நுழையவும் ताकि AzureCliCredential ஒரு டோக்கனைப் பெற முடியும்
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# பவர் ஷெல்
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# பின்னர் AzureCliCredential டோக்கன் பெற சைன் இன் செய்யவும்
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### மாதிரி கோடு
+### மாதிரிக் குறியீடு
 
-கோடு உதாரணத்தை இயக்க,
+குறியீட்டு எடுத்துக்காட்டை இயக்க,
 
 ```bash
 # zsh/bash
@@ -74,102 +76,27 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-அல்லது dotnet CLI ஐப் பயன்படுத்தி:
+அல்லது dotnet CLI-ஐப் பயன்படுத்தி:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-முழு கோப்புக்கான குறியீடு [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) ஐ பாருங்கள்.
+பார்க்கவும் [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) முழுமையான குறியீட்டிற்கு.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 முக்கியக் குறிப்புகள்
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
+1. **முகவர் கட்டமைப்பு**: .NET-இல் AI முகவர்களை உருவாக்குவதற்கு Microsoft Agent Framework தெளிவான, வகை-பாதுகாப்பான அணுகுமுறையை வழங்குகிறது
+2. **கருவி ஒருங்கிணைப்பு**: இதனால் அலங்கரிக்கப்பட்ட செயல்பாடுகள் `[Description]` பண்புக்கூறுகள் முகவருக்குக் கிடைக்கும் கருவிகளாக மாறுகின்றன
+3. **உள்ளமைவு மேலாண்மை**: சுற்றுச்சூழல் மாறிகளும் பாதுகாப்பான நற்சான்றிதழ் கையாளுதலும் .NET சிறந்த நடைமுறைகளைப் பின்பற்றுகின்றன
+4. **Microsoft Foundry Responses API**: Azure.AI.Projects SDK மூலம் Microsoft Foundry Responses API-ஐ முகவர் பயன்படுத்துகிறது
 
-using System.ComponentModel;
+## 🔗 கூடுதல் ஆதாரங்கள்
 
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 முக்கிய எடுத்துக்காட்டுக்கள்
-
-1. **முகவர் கட்டமைப்பு**: Microsoft Agent Framework .NET இல் AI முகவர்களை உருவாக்க சுத்தமான, வகை-பாதுகாப்பான அணுகுமுறையை வழங்குகிறது
-2. **கருவி இணைவு**: `[Description]` பண்பு கொண்ட செயல்பாடுகள் முகவருக்கு கிடைக்கும் கருவிகளாக மாறுகின்றன
-3. **கட்டமைப்பு மேலாண்மை**: சூழல் மாறிகள் மற்றும் பாதுகாப்பான கடவுச்சொல் கையாளுதல் .NET சிறந்த நடைமுறைகளை பின்பற்றுகிறது
-4. **Azure OpenAI Responses API**: முகவர் Azure.AI.OpenAI SDK மூலமாக Azure OpenAI Responses API ஐ பயன்படுத்துகிறது
-
-## 🔗 கூடுதல் வளங்கள்
-
-- [Microsoft Agent Framework ஆவணம்](https://learn.microsoft.com/agent-framework)
-- [Microsoft Foundry இல் Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Agent Framework ஆவணங்கள்](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK-கள்](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET ஒரு கோப்பு செயலிகள்](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET ஒற்றைக் கோப்பு செயலிகள்](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

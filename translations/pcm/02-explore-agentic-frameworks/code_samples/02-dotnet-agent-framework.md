@@ -1,82 +1,84 @@
-# 🔍 Di Microsoft Agent Framework We Dey Explore - Basic Agent (.NET)
+# 🔍 Make We Explore Microsoft Agent Framework - Basic Agent (.NET)
 
-## 📋 Wetin Dis Go Teach You
+## 📋 Wetin You Go Learn
 
-Dis sample dey show di basic tins dem wey dey inside Microsoft Agent Framework through a simple agent wey e build for .NET. You go learn di main agent patterns and sabi how smart agents dem dey work inside, using C# and di .NET environment.
+Dis example dey explore di basic ideas of Microsoft Agent Framework through one basic agent wey dem build for .NET. You go learn di main agentic patterns and understand how intelligent agents dey work under di hood using C# and di .NET ecosystem.
 
 ### Wetin You Go Discover
 
-- 🏗️ **Agent Architecture**: How di basic AI agents dem dey arrange for .NET
-- 🛠️ **Tool Integration**: How agents dem dey take outside functions to expand wetin dem fit do  
-- 💬 **Conversation Flow**: How to handle talk-waka wey get plenty turns and how to manage di threads
-- 🔧 **Configuration Patterns**: Beta way to set up and manage agents for .NET
+- 🏗️ **Agent Architecture**: Understand di basic structure of AI agents for .NET
+- 🛠️ **Tool Integration**: How agents dey use external functions to add more abilities  
+- 💬 **Conversation Flow**: Manage conversation wey get many turns and context with session management
+- 🔧 **Configuration Patterns**: Better ways to set up and manage agents for .NET
 
-## 🎯 Important Concepts Wey Dem Cover
+## 🎯 Main Ideas Wey Dis Example Cover
 
 ### Agentic Framework Principles
 
-- **Autonomy**: How agents dem fit make their own decisions using .NET AI abstraction
-- **Reactivity**: How dem take respond to change for environment and user inputs
-- **Proactivity**: How dem dey take start action based on target and context
-- **Social Ability**: How dem dey interact using natural language for conversation threads
+- **Autonomy**: How agents dey make their own decisions using .NET AI abstractions
+- **Reactivity**: Respond to changes for di environment and wetin users input
+- **Proactivity**: Take initiative based on goals and context
+- **Social Ability**: Communicate with natural language through agent sessions
 
 ### Technical Components
 
-- **AIAgent**: Di main agent wey dey manage talks and perform runs (.NET)
-- **Tool Functions**: How dem dey add agent power with C# methods and attributes
-- **Azure OpenAI Integration**: How dem dey take advantage of language models through Azure OpenAI Responses API
-- **Secure Configuration**: How to manage environment-based endpoints
+- **AIAgent**: Main agent orchestration and conversation management (.NET)
+- **Tool Functions**: Add more agent abilities with C# methods and attributes
+- **Microsoft Foundry Integration**: Use language models through Microsoft Foundry Responses API
+- **Secure Configuration**: Manage endpoints based on environment
 
 ## 🔧 Technical Stack
 
-### Core Technologies
+### Main Technologies
 
 - Microsoft Agent Framework (.NET)
-- Azure OpenAI (Responses API) integration
-- Azure.AI.OpenAI client patterns
-- Environment-based configuration with DotNetEnv
+- Microsoft Foundry (Responses API) integration
+- Azure.AI.Projects client patterns
+- Configuration based on di process environment
 
-### Agent Capabilities
+### Wetin Agent Fit Do
 
-- Natural language understanding and generation
-- Function calling and tool usage with C# attributes
-- Context-aware responses with conversation sessions
-- Extensible architecture with dependency injection patterns
+- Understand and generate natural language
+- Call functions and use tools with C# attributes
+- Give responses wey understand context with conversation sessions
+- Architecture wey fit grow, with dependency injection patterns
 
 ## 📚 Framework Comparison
 
-Dis example dey show how Microsoft Agent Framework dey compare with other agentic frameworks:
+Dis example show how Microsoft Agent Framework dey work compared to other agentic frameworks:
 
 | Feature | Microsoft Agent Framework | Other Frameworks |
 |---------|-------------------------|------------------|
-| **Integration** | Native Microsoft ecosystem | Different compatibility levels |
-| **Simplicity** | Clean, straightforward API | Sometimes complex setup |
-| **Extensibility** | Easy tool integration | Depends on framework |
-| **Enterprise Ready** | Made for production use | Depends on framework |
+| **Integration** | E dey work naturally with Microsoft ecosystem | Compatibility dey different |
+| **Simplicity** | Clean, easy-to-understand API | Setup dey often complex |
+| **Extensibility** | Easy to add tools | E depend on di framework |
+| **Enterprise Ready** | Dem build am for production | E dey different from framework to framework |
 
-## 🚀 How To Start
+## 🚀 How to Start
 
-### Things We Need First
+Di agents for dis sample dey run inside di process. Dem dey call di project Responses API to make model predictions; dem no be registered agent versions for Foundry. Di SDK packages wey dem pin mark some Responses and tool types as experimental; di examples choose to opt in to those diagnostics directly.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or anything wey higher
-- One [Azure subscription](https://azure.microsoft.com/free/) wey get Azure OpenAI resource plus model deployment
-- The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — log in with `az login`
+### Wetin You Need Before You Start
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or newer
+- One [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and model deployment wey fit use Responses
+- Di [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in with `az login`
 
 ### Environment Variables Wey You Need
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Den sign in so AzureCliCredential fit get token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Den sign in make AzureCliCredential fit collect tokun
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
@@ -90,143 +92,26 @@ chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
 
-Or if you dey use dotnet CLI:
+Or use di dotnet CLI:
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-Check [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) for di full code.
+See [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) to see di complete code.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Main Things to Remember
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Session for Context Management.
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentSession session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Wetin You Go Collect From Dis
-
-1. **Agent Architecture**: Microsoft Agent Framework na clean, type-safe way to build AI agents for .NET
-2. **Tool Integration**: Functions wey get `[Description]` attributes go become available tools for di agent
-3. **Conversation Context**: Session management dey allow talk wey get many turns with complete context understanding
-4. **Configuration Management**: Environment variables plus secure credential handling follow di best .NET practices
-5. **Azure OpenAI Responses API**: Di agent dey use Azure OpenAI Responses API through Azure.AI.OpenAI SDK
+1. **Agent Architecture**: Microsoft Agent Framework give clean, type-safe way to build AI agents for .NET
+2. **Tool Integration**: Functions wey get `[Description]` attributes become tools wey di agent fit use
+3. **Conversation Context**: Session management make conversation fit get many turns and still remember all di context
+4. **Configuration Management**: Environment variables and secure credential handling follow .NET best practices
+5. **Microsoft Foundry Responses API**: Di agent dey use Microsoft Foundry Responses API through Azure.AI.Projects SDK
 
 ## 🔗 More Resources
 
 - [Microsoft Agent Framework Documentation](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI for Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry SDKs](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
 - [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 

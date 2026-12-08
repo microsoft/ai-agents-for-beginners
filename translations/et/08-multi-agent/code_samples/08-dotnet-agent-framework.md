@@ -1,84 +1,88 @@
-# 🤝 Ettevõtte mitmeagendi töövoosüsteemid (.NET)
+# 🤝 Ettevõtte mitme agendiga töövoosüsteemid (.NET)
 
 ## 📋 Õpieesmärgid
 
-See märkmik näitab, kuidas luua keerukaid ettevõtte tasemel mitmeagendi süsteeme, kasutades Microsoft Agent Frameworki .NET-is koos Azure OpenAI-ga (Responses API). Õpid, kuidas koordineerida mitut spetsialiseerunud agenti, kes töötavad koos struktureeritud töövoogude kaudu, kasutades .NET-i ettevõtte funktsioone tootmisvalmis lahenduste loomisel.
+See märkmik näitab, kuidas luua Microsoft Agent Frameworki abil .NET-is ja Microsoft Foundryga (Responses API) keerukaid ettevõttekasutuseks mõeldud mitme agendiga süsteeme. Õpid koordineerima mitut spetsialiseeritud agenti, kes töötavad koos struktureeritud töövoogude kaudu, kasutades tootmiskõlblike lahenduste loomiseks .NET-i ettevõttekasutuse funktsioone.
 
-**Ettevõtte mitmeagendi võimekused, mida sa ehitad:**
-- 👥 **Agentide koostöö**: Tüübikindel agentide koordineerimine koos kompileerimisaegse valideerimisega
-- 🔄 **Töövoo orkestreerimine**: Deklaratiivne töövoo määratlus .NET-i asünkroonsete mustritega
-- 🎭 **Rollide spetsialiseerumine**: Tugevalt tüübistatavad agentide isiksused ja eksperdivaldkonnad
-- 🏢 **Ettevõtte integratsioon**: Tootmisvalmis mustrid koos monitooringu ja veahaldusega
+**Ettevõttekasutuseks mõeldud mitme agendiga võimalused, mille lood:**
+- 👥 **Agentide koostöö**: tüübikindel agentide koordineerimine kompileerimisaegse valideerimisega
+- 🔄 **Töövoogude orkestreerimine**: töövoo deklaratiivne määratlemine .NET-i asünkroonsete mustrite abil
+- 🎭 **Rollide spetsialiseerimine**: tugevalt tipitud agentide isiksused ja valdkondlikud teadmised
+- 🏢 **Ettevõttesüsteemidega integreerimine**: tootmiskõlblikud mustrid monitooringu ja veakäsitlusega
 
-## ⚙️ Eeldused & Seadistamine
+## ⚙️ Eeltingimused ja seadistamine
+
+Selle näite agendid töötavad samas protsessis. Nad kutsuvad mudeli järelduste tegemiseks projekti Responses API-t; need ei ole Foundry registreeritud agentide versioonid. Lukustatud SDK paketid märgivad mõned Response'i ja tööriistade tüübid eksperimentaalseteks; näited lubavad nende diagnostikate kasutamise selgesõnaliselt.
 
 **Arenduskeskkond:**
-- .NET 9.0 SDK või uuem
-- Visual Studio 2022 või VS Code koos C# laiendusega
-- Azure tellimus (püsivate agentide jaoks)
+- .NET 10 SDK või uuem
+- Visual Studio .NET 10 toega või VS Code koos C#-laiendiga
+- Microsoft Foundry projekt Responses API-d toetava mudelijuurutusega; logi sisse käsuga `az login`
 
-**Nõutavad NuGet paketid:**
+**Vajalikud NuGeti paketid:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-## Koodi näide
+**Keskkonna konfigureerimine** (shelli muutujate või jälgimata faili `.env` abil):
 
-Selle õppetüki täielik tööversioon on saadaval kaasasolevas C# failis: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+```
+
+## Koodinäide
+
+Selle õppetunni täielik töötav kood on saadaval kaasasolevas C#-failis: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Näidise käivitamiseks:
 
 ```bash
-# Tehke fail täidetavaks (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Käivitage näidis
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-Või kasutades .NET CLI-d:
+Või .NET CLI abil:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Mida see näide demonstreerib
+## Mida see näidis demonstreerib
 
-See mitmeagendi töövoosüsteem loob hotellireisi soovitusteenuse kahe spetsialiseerunud agendiga:
+See mitme agendiga töövoosüsteem loob hotelli reisisoovituste teenuse kahe spetsialiseeritud agendiga:
 
-1. **FrontDesk Agent**: reisibüroo esindaja, kes annab soovitusi tegevuste ja asukohtade kohta
-2. **Concierge Agent**: vaatab soovitused üle, et tagada autentne ja mitte-turistlik kogemus
+1. **Vastuvõtuagent**: reisiagent, kes soovitab tegevusi ja kohti
+2. **Konsjeržiagent**: vaatab soovitused üle, et tagada autentsed ja mitte turistidele suunatud elamused
 
-Agendid töötavad koostöös töövoos, kus:
-- FrontDesk agent saab algse reisipäringu
-- Concierge agent vaatab soovituse üle ja täiustab seda
-- Töövoog edastab vastused reaalajas
+Agendid teevad koostööd töövoos, kus:
+- Vastuvõtuagent saab esialgse reisisoovi
+- Konsjeržiagent vaatab soovituse üle ja täiustab seda
+- Töövoog edastab vastuseid reaalajas voogedastuse kaudu
 
 ## Põhimõisted
 
 ### Agentide koordineerimine
-Näide demonstreerib tüübikindlat agentide koordineerimist Microsoft Agent Frameworki abil koos kompileerimisaegse valideerimisega.
+Näidis demonstreerib tüübikindlat agentide koordineerimist Microsoft Agent Frameworki abil koos kompileerimisaegse valideerimisega.
 
-### Töövoo orkestreerimine
-Kasutab deklaratiivset töövoo määratlust koos .NET-i asünkroonsete mustritega, et ühendada mitu agenti jadasse.
+### Töövoogude orkestreerimine
+Kasutab deklaratiivset töövoo määratlemist .NET-i asünkroonsete mustrite abil, et ühendada mitu agenti töötlusahelaks.
 
-### Vastuste voogedastus
-Rakendab agendi vastuste reaalajas voogedastust kasutades asünkroonseid loendeid ja sündmustepõhist arhitektuuri.
+### Voogedastusvastused
+Rakendab agentide vastuste reaalajas voogedastust asünkroonsete loendite ja sündmustepõhise arhitektuuri abil.
 
-### Ettevõtte integratsioon
-Kuvab tootmisvalmis mustrid, sealhulgas:
-- Keskkonnamuutujate konfiguratsioon
-- Turvaline volituste haldus
-- Veahaldus
+### Ettevõttesüsteemidega integreerimine
+Näitab tootmiskõlblikke mustreid, sealhulgas:
+- Keskkonnamuutujate konfigureerimine
+- Turvaline mandaatide haldamine
+- Veakäsitlus
 - Asünkroonne sündmuste töötlemine
 
 ---
