@@ -1,23 +1,35 @@
-# Github MCP Server Example
+# ตัวอย่างเซิร์ฟเวอร์ Github MCP
 
-## Description
+## คำอธิบาย
 
-นี่คือการสาธิตที่สร้างขึ้นสำหรับ AI Agents Hackathon ที่จัดผ่าน Microsoft Reactor
+นี่คือตัวอย่างสาธิตที่สร้างขึ้นสำหรับงาน AI Agents Hackathon ซึ่งจัดโดย Microsoft Reactor
 
-เครื่องมือนี้ใช้ในการแนะนำโปรเจกต์ hackathon ตาม repos บน Github ของผู้ใช้  
-โดยทำได้ดังนี้:
+เครื่องมือนี้ใช้แนะนำโปรเจกต์สำหรับแฮกกาธอนโดยอิงจาก repo Github ของผู้ใช้
+โดยทำดังนี้:
 
-1. **Github Agent** - ใช้ Github MCP Server เพื่อดึงข้อมูล repos และข้อมูลเกี่ยวกับ repos เหล่านั้น
-2. **Hackathon Agent** - นำข้อมูลจาก Github Agent มาสร้างไอเดียโปรเจกต์ hackathon ที่สร้างสรรค์โดยอิงจากโปรเจกต์ ภาษาที่ผู้ใช้ใช้ และสายโปรเจกต์ของ AI Agents hackathon
-3. **Events Agent** - ตามคำแนะนำจาก hackathon agent, events agent จะแนะนำกิจกรรมที่เกี่ยวข้องจากชุดกิจกรรม AI Agent Hackathon
+1. **เอเจนต์ Github** - ใช้เซิร์ฟเวอร์ Github MCP เพื่อดึง repo และข้อมูลเกี่ยวกับ repo เหล่านั้น
+2. **เอเจนต์แฮกกาธอน** - รับข้อมูลจากเอเจนต์ Github แล้วคิดไอเดียโปรเจกต์แฮกกาธอนที่สร้างสรรค์ โดยอิงจากโปรเจกต์ ภาษาโปรแกรมที่ผู้ใช้ใช้ และหัวข้อการแข่งขันของงาน AI Agents hackathon
+3. **เอเจนต์กิจกรรม** - จากคำแนะนำของเอเจนต์แฮกกาธอน เอเจนต์กิจกรรมจะแนะนำกิจกรรมที่เกี่ยวข้องจากซีรีส์ AI Agent Hackathon
+## การเรียกใช้โค้ด 
 
-## Running the code 
+### ติดตั้งสิ่งที่ต้องใช้
 
-### Environment Variables
+UI ของ Chainlit ที่เป็นตัวเลือกนี้ใช้การผสานรวม MCP ในตัวของ Chainlit ปัจจุบัน Chainlit
+2.12.0 ต้องใช้ `mcp<2` ในขณะที่ตัวอย่าง MCP อื่นๆ ของหลักสูตรใช้
+MCP SDK 2.3.0 ให้ใช้สภาพแวดล้อมเสมือนแยกสำหรับตัวอย่างสาธิตนี้:
 
-การสาธิตนี้ใช้ Microsoft Agent Framework, Azure OpenAI Service, Github MCP Server และ Azure AI Search
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-ตรวจสอบให้แน่ใจว่าคุณตั้งค่าตัวแปรสภาพแวดล้อมที่ถูกต้องสำหรับการใช้เครื่องมือเหล่านี้:
+### ตัวแปรสภาพแวดล้อม
+
+ตัวอย่างสาธิตนี้ใช้ Microsoft Agent Framework, Azure OpenAI Service, เซิร์ฟเวอร์ Github MCP และ Azure AI Search
+
+ตรวจสอบให้แน่ใจว่าตั้งค่าตัวแปรสภาพแวดล้อมที่ถูกต้องเพื่อใช้เครื่องมือเหล่านี้:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -26,48 +38,45 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
+## การเรียกใช้เซิร์ฟเวอร์ Chainlit
 
-## Running the Chainlit Server
+ตัวอย่างสาธิตนี้ใช้ Chainlit เป็นอินเทอร์เฟซแชตเพื่อเชื่อมต่อกับเซิร์ฟเวอร์ MCP 
 
-เพื่อต่อเชื่อมกับ MCP server, การสาธิตนี้ใช้ Chainlit เป็นอินเทอร์เฟซแชท
-
-เพื่อรันเซิร์ฟเวอร์, ใช้คำสั่งต่อไปนี้ในเทอร์มินัลของคุณ:
+หากต้องการเรียกใช้เซิร์ฟเวอร์ ให้ใช้คำสั่งต่อไปนี้ในเทอร์มินัล:
 
 ```bash
 chainlit run app.py -w
 ```
 
+คำสั่งนี้จะเริ่มเซิร์ฟเวอร์ Chainlit ที่ `localhost:8000` รวมถึงเติมข้อมูลเนื้อหา `event-descriptions.md` ลงในดัชนี Azure AI Search ของคุณ 
 
-ซึ่งจะเริ่มเซิร์ฟเวอร์ Chainlit ของคุณที่ `localhost:8000` และยังเติมข้อมูลใน Azure AI Search Index ของคุณด้วยเนื้อหา `event-descriptions.md` ด้วย
+## การเชื่อมต่อกับเซิร์ฟเวอร์ MCP
 
-## Connecting to the MCP Server
+หากต้องการเชื่อมต่อกับเซิร์ฟเวอร์ Github MCP ให้เลือกไอคอน "ปลั๊ก" ใต้กล่องแชต "พิมพ์ข้อความของคุณที่นี่..":
 
-เพื่อเชื่อมต่อกับ Github MCP Server, เลือกไอคอน "ปลั๊ก" ใต้กล่องแชท "Type your message here..":
+![เชื่อมต่อ MCP](../../../../../translated_images/th/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-![MCP Connect](../../../../../translated_images/th/mcp-chainlit-1.7ed66d648e3cfb28.webp)
-
-จากนั้นคุณสามารถคลิกที่ "Connect an MCP" เพื่อเพิ่มคำสั่งสำหรับเชื่อมต่อกับ Github MCP Server:
+จากนั้นคลิก "Connect an MCP" เพื่อเพิ่มคำสั่งสำหรับเชื่อมต่อกับเซิร์ฟเวอร์ Github MCP:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
+แทนที่ "[YOUR PERSONAL ACCESS TOKEN]" ด้วย Personal Access Token ของคุณ 
 
-แทนที่ "[YOUR PERSONAL ACCESS TOKEN]" ด้วย Personal Access Token จริงของคุณ
+หลังจากเชื่อมต่อแล้ว คุณควรเห็น (1) ถัดจากไอคอนปลั๊กเพื่อยืนยันว่าเชื่อมต่อแล้ว หากไม่เห็น ให้ลองรีสตาร์ตเซิร์ฟเวอร์ chainlit ด้วย `chainlit run app.py -w`
 
-หลังจากเชื่อมต่อ, คุณจะเห็น (1) ข้างไอคอนปลั๊กเพื่อยืนยันว่ามันเชื่อมต่อแล้ว หากไม่ ให้ลองรีสตาร์ทเซิร์ฟเวอร์ chainlit ด้วย `chainlit run app.py -w`
+## การใช้ตัวอย่างสาธิต 
 
-## Using the Demo 
+หากต้องการเริ่มเวิร์กโฟลว์ของเอเจนต์เพื่อแนะนำโปรเจกต์แฮกกาธอน คุณสามารถพิมพ์ข้อความ เช่น: 
 
-เพื่อเริ่มกระบวนการแนะนำโปรเจกต์ hackathon ให้พิมพ์ข้อความเช่น:
+"แนะนำโปรเจกต์แฮกกาธอนสำหรับผู้ใช้ Github koreyspace"
 
-"Recommend hackathon projects for the Github user koreyspace"
-
-Router Agent จะวิเคราะห์คำขอของคุณและกำหนดว่าการรวมกันของ agent ไหน (GitHub, Hackathon, และ Events) ที่เหมาะสมที่สุดในการจัดการคำถามของคุณ ตัวแทนเหล่านี้ทำงานร่วมกันเพื่อให้คำแนะนำที่ครบถ้วนโดยอิงจากการวิเคราะห์ที่เก็บข้อมูล GitHub, การสร้างไอเดียโปรเจกต์ และกิจกรรมเทคโนโลยีที่เกี่ยวข้อง
+Router Agent จะวิเคราะห์คำขอของคุณและระบุว่าควรใช้เอเจนต์ชุดใด (GitHub, Hackathon และ Events) เพื่อจัดการคำถามของคุณ เอเจนต์จะทำงานร่วมกันเพื่อให้คำแนะนำอย่างครอบคลุม โดยอิงจากการวิเคราะห์ repo ของ GitHub การคิดไอเดียโปรเจกต์ และกิจกรรมเทคโนโลยีที่เกี่ยวข้อง
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารฉบับนี้ได้รับการแปลโดยใช้บริการแปลภาษาด้วย AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้เราจะพยายามให้ความแม่นยำ แต่โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความคลาดเคลื่อน เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เป็นทางการ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้บริการแปลโดยมืออาชีพ เราจะไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดใดๆ ที่เกิดจากการใช้การแปลนี้
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

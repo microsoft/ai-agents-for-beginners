@@ -1,177 +1,182 @@
-# Använda Agentiska Protokoll (MCP, A2A och NLWeb)
+# Använda agentiska protokoll (MCP, A2A och NLWeb)
 
-[![Agentiska Protokoll](../../../translated_images/sv/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Agentiska protokoll](../../../translated_images/sv/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Klicka på bilden ovan för att se videon av denna lektion)_
+> _(Klicka på bilden ovan för att se videon till den här lektionen)_
 
-I takt med att användningen av AI-agenter växer, ökar även behovet av protokoll som säkerställer standardisering, säkerhet och stödjer öppen innovation. I denna lektion kommer vi att täcka 3 protokoll som syftar till att möta detta behov - Model Context Protocol (MCP), Agent to Agent (A2A) och Natural Language Web (NLWeb).
+I takt med att användningen av AI-agenter ökar, ökar också behovet av protokoll som säkerställer standardisering och säkerhet samt stöder öppen innovation. I den här lektionen går vi igenom tre protokoll som syftar till att möta detta behov – Model Context Protocol (MCP), Agent to Agent (A2A) och Natural Language Web (NLWeb).
 
 ## Introduktion
 
-I denna lektion kommer vi att gå igenom:
+I den här lektionen går vi igenom:
 
-• Hur **MCP** tillåter AI-agenter att få tillgång till externa verktyg och data för att slutföra användaruppgifter.
+• Hur **MCP** gör det möjligt för AI-agenter att komma åt externa verktyg och data för att slutföra användaruppgifter.
 
-• Hur **A2A** möjliggör kommunikation och samarbete mellan olika AI-agenter.
+•  Hur **A2A** möjliggör kommunikation och samarbete mellan olika AI-agenter.
 
-• Hur **NLWeb** introducerar naturliga språkgränssnitt till vilken webbplats som helst, vilket gör det möjligt för AI-agenter att upptäcka och interagera med innehållet.
+• Hur **NLWeb** för in gränssnitt på naturligt språk på alla webbplatser och gör det möjligt för AI-agenter att upptäcka och interagera med innehållet.
 
 ## Lärandemål
 
-• **Identifiera** huvudsyftet och fördelarna med MCP, A2A och NLWeb i kontexten av AI-agenter.
+• **Identifiera** MCP:s, A2A:s och NLWeb:s huvudsakliga syfte och fördelar i samband med AI-agenter.
 
-• **Förklara** hur varje protokoll underlättar kommunikation och interaktion mellan LLMs, verktyg och andra agenter.
+• **Förklara** hur varje protokoll underlättar kommunikation och interaktion mellan LLM:er, verktyg och andra agenter.
 
-• **Känna igen** de olika roller som varje protokoll spelar i att bygga komplexa agentiska system.
+• **Känna igen** de olika roller som varje protokoll har när komplexa agentiska system byggs.
 
 ## Model Context Protocol
 
-**Model Context Protocol (MCP)** är en öppen standard som tillhandahåller ett standardiserat sätt för applikationer att ge kontext och verktyg till LLMs. Detta möjliggör en "universell adapter" till olika datakällor och verktyg som AI-agenter kan ansluta till på ett konsekvent sätt.
+**Model Context Protocol (MCP)** är en öppen standard som ger ett standardiserat sätt för applikationer att förse LLM:er med kontext och verktyg. Det möjliggör en ”universell adapter” till olika datakällor och verktyg som AI-agenter kan ansluta till på ett enhetligt sätt.
 
-Låt oss titta på komponenterna i MCP, fördelarna jämfört med direkt API-användning och ett exempel på hur AI-agenter kan använda en MCP-server.
+Vi ska titta på MCP:s komponenter, fördelarna jämfört med direkt användning av API:er och ett exempel på hur AI-agenter skulle kunna använda en MCP-server.
 
-### MCP Kärnkomponenter
+### MCP:s kärnkomponenter
 
-MCP fungerar på en **klient-server-arkitektur** och kärnkomponenterna är:
+MCP använder en **klient-server-arkitektur** och dess kärnkomponenter är:
 
-• **Hosts** är LLM-applikationer (till exempel en kodredigerare som VSCode) som initierar anslutningarna till en MCP-server.
+• **Värdar** är LLM-applikationer (till exempel en kodredigerare som VSCode) som initierar anslutningarna till en MCP-server.
 
-• **Klienter** är komponenter inom host-applikationen som upprätthåller en-till-en-anslutningar med servrar.
+• **Klienter** är komponenter i värdapplikationen som upprätthåller en-till-en-anslutningar till servrar.
 
-• **Servrar** är lättviktsprogram som exponerar specifika kapabiliteter.
+• **Servrar** är lättviktiga program som exponerar specifika funktioner.
 
-I protokollet ingår tre kärn-primitiver som är kapabiliteterna hos en MCP-server:
+Protokollet innehåller tre grundläggande primitiver som utgör en MCP-servers funktioner:
 
-• **Verktyg**: Dessa är diskreta åtgärder eller funktioner som en AI-agent kan anropa för att utföra en handling. Till exempel kan en vädertjänst exponera ett "get weather"-verktyg, eller en e-handelsserver kan exponera ett "purchase product"-verktyg. MCP-servrar annonserar varje verktygs namn, beskrivning och input/output-schema i sin kapabilitetslista.
+• **Verktyg**: Detta är enskilda åtgärder eller funktioner som en AI-agent kan anropa för att utföra en åtgärd. En vädertjänst kan till exempel exponera ett ”hämta väder”-verktyg, eller en e-handelsserver kan exponera ett ”köp produkt”-verktyg. MCP-servrar anger varje verktygs namn, beskrivning och in-/utdataschema i listan över deras funktioner.
 
-• **Resurser**: Dessa är skrivskyddade dataobjekt eller dokument som en MCP-server kan tillhandahålla och som klienter kan hämta vid behov. Exempel inkluderar filinnehåll, databasposter eller loggfiler. Resurser kan vara text (som kod eller JSON) eller binära (som bilder eller PDF-filer).
+• **Resurser**: Detta är skrivskyddade dataobjekt eller dokument som en MCP-server kan tillhandahålla och som klienter kan hämta vid behov. Exempel är filinnehåll, databasposter eller loggfiler. Resurser kan vara text (som kod eller JSON) eller binärdata (som bilder eller PDF-filer).
 
-• **Prompter**: Dessa är fördefinierade mallar som ger föreslagna prompter, vilket möjliggör mer komplexa arbetsflöden.
+• **Promptar**: Detta är fördefinierade mallar med förslag på promptar som möjliggör mer komplexa arbetsflöden.
 
 ### Fördelar med MCP
 
 MCP erbjuder betydande fördelar för AI-agenter:
 
-• **Dynamisk verktygsupptäckt**: Agenter kan dynamiskt få en lista över tillgängliga verktyg från en server tillsammans med beskrivningar av vad de gör. Detta står i kontrast till traditionella API:er som ofta kräver statisk kodning för integrationer, vilket innebär att varje API-ändring kräver koduppdateringar. MCP erbjuder ett "integrera en gång"-tillvägagångssätt, vilket leder till större anpassningsbarhet.
+• **Dynamisk upptäckt av verktyg**: Agenter kan dynamiskt ta emot en lista över tillgängliga verktyg från en server, tillsammans med beskrivningar av vad de gör. Detta skiljer sig från traditionella API:er, som ofta kräver statisk kodning för integreringar, vilket innebär att alla API-ändringar kräver koduppdateringar. MCP erbjuder ett tillvägagångssätt där man ”integrerar en gång”, vilket ger större anpassningsförmåga.
 
-• **Interoperabilitet över LLMs**: MCP fungerar över olika LLMs och ger flexibilitet att byta kärnmodeller för bättre prestanda.
+• **Interoperabilitet mellan LLM:er**: MCP fungerar med olika LLM:er, vilket gör det möjligt att byta grundmodell för att utvärdera vilken som ger bättre prestanda.
 
-• **Standardiserad säkerhet**: MCP inkluderar en standardiserad autentiseringsmetod, vilket förbättrar skalbarheten när man lägger till tillgång till ytterligare MCP-servrar. Detta är enklare än att hantera olika nycklar och autentiseringstyper för olika traditionella API:er.
+• **Standardiserad säkerhet**: MCP har en standardiserad autentiseringsmetod, vilket förbättrar skalbarheten när åtkomst till fler MCP-servrar läggs till. Detta är enklare än att hantera olika nycklar och autentiseringstyper för olika traditionella API:er.
 
-### MCP Exempel
+### Exempel på MCP
 
-![MCP Diagram](../../../translated_images/sv/mcp-diagram.e4ca1cbd551444a1.webp)
+![MCP-diagram](../../../translated_images/sv/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Föreställ dig att en användare vill boka en flygresa med en AI-assistent som drivs av MCP.
+Föreställ dig att en användare vill boka ett flyg med hjälp av en AI-assistent som drivs av MCP.
 
 1. **Anslutning**: AI-assistenten (MCP-klienten) ansluter till en MCP-server som tillhandahålls av ett flygbolag.
 
-2. **Verktygsupptäckt**: Klienten frågar flygbolagets MCP-server: "Vilka verktyg har ni tillgängliga?" Servern svarar med verktyg som "sök flyg" och "boka flyg".
+2. **Upptäckt av verktyg**: Klienten frågar flygbolagets MCP-server: ”Vilka verktyg har ni tillgängliga?” Servern svarar med verktyg som ”sök flyg” och ”boka flyg”.
 
-3. **Verktygsanrop**: Du ber sedan AI-assistenten, "Vänligen sök efter en flygresa från Portland till Honolulu." AI-assistenten, med sin LLM, identifierar att den behöver anropa "sök flyg"-verktyget och skickar relevanta parametrar (ursprung, destination) till MCP-servern.
+3. **Anrop av verktyg**: Sedan ber du AI-assistenten: ”Sök efter ett flyg från Portland till Honolulu.” AI-assistenten använder sin LLM för att identifiera att den behöver anropa verktyget ”sök flyg” och skickar relevanta parametrar (avreseort, destination) till MCP-servern.
 
-4. **Utförande och svar**: MCP-servern, som fungerar som ett omslag, gör det faktiska anropet till flygbolagets interna boknings-API. Den tar emot flyginformationen (t.ex. JSON-data) och skickar tillbaka den till AI-assistenten.
+4. **Körning och svar**: MCP-servern fungerar som ett omslag och gör det faktiska anropet till flygbolagets interna boknings-API. Den tar sedan emot flyginformationen (till exempel JSON-data) och skickar tillbaka den till AI-assistenten.
 
-5. **Vidare interaktion**: AI-assistenten presenterar flygalternativen. När du väljer en flygresa kan assistenten anropa "boka flyg"-verktyget på samma MCP-server och slutföra bokningen.
+5. **Fortsatt interaktion**: AI-assistenten presenterar flygalternativen. När du har valt ett flyg kan assistenten anropa verktyget ”boka flyg” på samma MCP-server och slutföra bokningen.
 
-## Agent-till-Agent Protokoll (A2A)
+## Agent-to-Agent Protocol (A2A)
 
-Medan MCP fokuserar på att koppla LLMs till verktyg, tar **Agent-till-Agent (A2A) protokollet** det ett steg längre genom att möjliggöra kommunikation och samarbete mellan olika AI-agenter. A2A kopplar samman AI-agenter över olika organisationer, miljöer och teknikstackar för att slutföra gemensamma uppgifter.
+MCP fokuserar på att ansluta LLM:er till verktyg, medan **Agent-to-Agent-protokollet (A2A)** går ett steg längre genom att möjliggöra kommunikation och samarbete mellan olika AI-agenter. A2A ansluter AI-agenter från olika organisationer, miljöer och teknikstackar för att slutföra en gemensam uppgift.
 
-Vi kommer att undersöka komponenterna och fördelarna med A2A, tillsammans med ett exempel på hur det kan tillämpas i vår reseapplikation.
+Vi ska undersöka A2A:s komponenter och fördelar samt ett exempel på hur det kan användas i vår reseapplikation.
 
-### A2A Kärnkomponenter
+[Reseagentens notebook](./code_samples/11-a2a-agent-framework.ipynb) skickar meddelanden mellan agenter i en enda Python-process. Den använder [standardkonfigurationen för kursen](../00-course-setup/README.md), inte en A2A-klient eller -server.
 
-A2A fokuserar på att möjliggöra kommunikation mellan agenter och att få dem att samarbeta för att slutföra en användaruppgift. Varje komponent i protokollet bidrar till detta:
+Om du i stället vill ansluta till en fjärransluten A2A-agent installerar du [valfria A2A-krav](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) i samma miljö. Kör `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt` från repositoryts rotkatalog. Detta installerar Microsofts förhandsversion av adaptern `agent-framework-a2a` och det kompatibla protokollbiblioteket `a2a-sdk`. Se [Ansluta till en A2A-agent](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) för ett klientexempel.
+
+### A2A:s kärnkomponenter
+
+A2A fokuserar på att möjliggöra kommunikation mellan agenter och få dem att samarbeta för att slutföra en deluppgift åt användaren. Varje komponent i protokollet bidrar till detta:
 
 #### Agentkort
 
-Liknande hur en MCP-server delar en lista över verktyg, innehåller ett Agentkort:
+På samma sätt som en MCP-server delar en lista över verktyg innehåller ett agentkort:
 - Agentens namn.
-- En **beskrivning av de allmänna uppgifter** den utför.
-- En **lista över specifika färdigheter** med beskrivningar för att hjälpa andra agenter (eller även mänskliga användare) förstå när och varför de skulle vilja anropa den agenten.
-- Agentens **nuvarande Endpoint-URL**
-- Agentens **version** och **kapabiliteter** såsom streaming-responser och push-notiser.
+- En **beskrivning av de allmänna uppgifter** som den utför.
+- En **lista över specifika färdigheter** med beskrivningar som hjälper andra agenter (eller till och med mänskliga användare) att förstå när och varför de bör anropa agenten.
+- Agentens **aktuella slutpunkts-URL**
+- Agentens **version** och **funktioner**, till exempel strömmande svar och push-meddelanden.
 
-#### Agentexekverare
+#### Agent Executor
 
-Agentexekveraren ansvarar för att **skicka med kontexten från användarchatten till den fjärranslutna agenten**; den fjärranslutna agenten behöver detta för att förstå uppgiften som ska slutföras. I en A2A-server använder en agent sin egen Large Language Model (LLM) för att tolka inkommande förfrågningar och utföra uppgifter med sina egna interna verktyg.
+Agent Executor ansvarar för att **vidarebefordra kontexten från användarens chatt till fjärragenten**. Fjärragenten behöver den för att förstå uppgiften som ska slutföras. På en A2A-server använder en agent sin egen stora språkmodell (LLM) för att tolka inkommande förfrågningar och utföra uppgifter med hjälp av sina egna interna verktyg.
 
 #### Artefakt
 
-När en fjärragent har slutfört den begärda uppgiften skapas dess arbetsprodukt som en artefakt. En artefakt **innehåller resultatet av agentens arbete**, en **beskrivning av vad som slutförts** och den **textkontext** som förmedlas genom protokollet. Efter att artefakten skickats avslutas anslutningen med fjärragenten tills den behövs igen.
+När en fjärragent har slutfört den begärda uppgiften skapas resultatet som en artefakt. En artefakt **innehåller resultatet av agentens arbete**, en **beskrivning av vad som har slutförts** och den **textkontext** som skickas genom protokollet. När artefakten har skickats stängs anslutningen till fjärragenten tills den behövs igen.
 
 #### Händelsekö
 
-Denna komponent används för **hantering av uppdateringar och meddelandeöverföring**. Den är särskilt viktig i produktionsmiljö för agentiska system för att förhindra att anslutningen mellan agenter stängs innan en uppgift är slutförd, särskilt när uppgiftens slutförandetid kan vara längre.
+Den här komponenten används för att **hantera uppdateringar och skicka meddelanden**. Den är särskilt viktig i produktionsmiljöer för agentiska system, så att anslutningen mellan agenter inte stängs innan en uppgift har slutförts, särskilt när det kan ta lång tid att slutföra uppgiften.
 
 ### Fördelar med A2A
 
-• **Förbättrat samarbete**: Den möjliggör att agenter från olika leverantörer och plattformar kan interagera, dela kontext och arbeta tillsammans, vilket underlättar sömlös automatisering över traditionellt frånkopplade system.
+• **Förbättrat samarbete**: Det gör det möjligt för agenter från olika leverantörer och plattformar att interagera, dela kontext och samarbeta, vilket underlättar smidig automatisering mellan system som traditionellt varit åtskilda.
 
-• **Flexibilitet i modellval**: Varje A2A-agent kan välja vilken LLM den använder för att betjäna sina förfrågningar, vilket tillåter optimerade eller finjusterade modeller per agent, till skillnad från en enda LLM-anslutning i vissa MCP-scenarier.
+• **Flexibilitet vid val av modell**: Varje A2A-agent kan själv välja vilken LLM den använder för att hantera sina förfrågningar, vilket gör det möjligt att använda optimerade eller finjusterade modeller per agent, till skillnad från en enda LLM-anslutning i vissa MCP-scenarier.
 
-• **Inbyggd autentisering**: Autentisering är integrerad direkt i A2A-protokollet, vilket tillhandahåller en robust säkerhetsram för agentinteraktioner.
+• **Inbyggd autentisering**: Autentisering är integrerad direkt i A2A-protokollet och tillhandahåller ett robust säkerhetsramverk för interaktioner mellan agenter.
 
-### A2A Exempel
+### Exempel på A2A
 
-![A2A Diagram](../../../translated_images/sv/A2A-Diagram.8666928d648acc26.webp)
+![A2A-diagram](../../../translated_images/sv/A2A-Diagram.8666928d648acc26.webp)
 
-Låt oss utveckla vårt resebokningsscenario, men den här gången med A2A.
+Låt oss utveckla vårt scenario med resebokning, men den här gången använda A2A.
 
-1. **Användarförfrågan till multi-agent**: En användare interagerar med en "Reseagent"-A2A klient/agent, kanske genom att säga, "Vänligen boka en hel resa till Honolulu nästa vecka, inklusive flyg, hotell och hyrbil".
+1. **Användarförfrågan till flera agenter**: En användare interagerar med en A2A-klient/agent som är en ”reseagent”, kanske genom att säga: ”Boka en hel resa till Honolulu nästa vecka, inklusive flyg, hotell och hyrbil”.
 
-2. **Orkestrering av Resagenten**: Resagenten tar emot denna komplexa förfrågan. Den använder sin LLM för att resonera kring uppgiften och avgöra att den behöver interagera med andra specialiserade agenter.
+2. **Reseagenten samordnar**: Reseagenten tar emot den här komplexa förfrågan. Den använder sin LLM för att resonera kring uppgiften och avgöra att den behöver interagera med andra specialiserade agenter.
 
-3. **Inter-agentkommunikation**: Resagenten använder sedan A2A-protokollet för att ansluta till downstream-agenter, såsom en "Flygbolagsagent", en "Hotellagent" och en "Biluthyrningsagent" som skapas av olika företag.
+3. **Kommunikation mellan agenter**: Reseagenten använder sedan A2A-protokollet för att ansluta till underordnade agenter, till exempel en ”flygbolagsagent”, en ”hotellagent” och en ”biluthyrningsagent” som skapats av olika företag.
 
-4. **Delegation av uppgiftsutförande**: Resagenten skickar specifika uppgifter till dessa specialiserade agenter (t.ex. "Hitta flyg till Honolulu", "Boka ett hotell", "Hyr en bil"). Varje av dessa specialiserade agenter, som kör sina egna LLMs och använder sina egna verktyg (som kan vara MCP-servrar själva), utför sin specifika del av bokningen.
+4. **Delegerat utförande av uppgifter**: Reseagenten skickar specifika uppgifter till dessa specialiserade agenter (till exempel ”Hitta flyg till Honolulu”, ”Boka ett hotell”, ”Hyr en bil”). Var och en av dessa specialiserade agenter kör sina egna LLM:er och använder sina egna verktyg (som själva kan vara MCP-servrar) för att utföra sin specifika del av bokningen.
 
-5. **Konsoliderat svar**: När alla downstream-agenter slutfört sina uppgifter sammanställer Resagenten resultaten (flygdetails, hotellbekräftelse, biluthyrningsbokning) och skickar ett omfattande, chattlikt svar tillbaka till användaren.
+5. **Sammanställt svar**: När alla underordnade agenter har slutfört sina uppgifter sammanställer reseagenten resultaten (flyginformation, hotellbekräftelse, hyrbilsbokning) och skickar ett omfattande svar i chattformat tillbaka till användaren.
 
 ## Natural Language Web (NLWeb)
 
-Webbplatser har länge varit det primära sättet för användare att få tillgång till information och data över internet.
+Webbplatser har länge varit det främsta sättet för användare att komma åt information och data på internet.
 
-Låt oss titta på de olika komponenterna i NLWeb, fördelarna med NLWeb och ett exempel på hur vår NLWeb fungerar genom att titta på vår reseapplikation.
+Låt oss titta på NLWeb:s olika komponenter och fördelar samt ett exempel på hur NLWeb fungerar i vår reseapplikation.
 
-### Komponenter i NLWeb
+### NLWeb:s komponenter
 
-- **NLWeb Applikation (Kärntjänstkod)**: Systemet som bearbetar frågor på naturligt språk. Det kopplar samman olika delar av plattformen för att skapa svar. Du kan tänka på det som **motorn som driver naturliga språkfunktioner** på en webbplats.
+- **NLWeb-applikation (kärnkod för tjänsten)**: Systemet som bearbetar frågor på naturligt språk. Det kopplar samman plattformens olika delar för att skapa svar. Man kan se det som **motorn som driver webbplatsens funktioner för naturligt språk**.
 
-- **NLWeb Protokoll**: Detta är en **grundläggande uppsättning regler för naturlig språk-interaktion** med en webbplats. Det skickar tillbaka svar i JSON-format (ofta med Schema.org). Dess syfte är att skapa en enkel grund för "AI-webben", på samma sätt som HTML gjorde det möjligt att dela dokument online.
+- **NLWeb-protokoll**: Detta är en **grundläggande uppsättning regler för interaktion med en webbplats på naturligt språk**. Det skickar tillbaka svar i JSON-format (ofta med Schema.org). Syftet är att skapa en enkel grund för ”AI-webben”, på samma sätt som HTML gjorde det möjligt att dela dokument online.
 
-- **MCP Server (Model Context Protocol Endpoint)**: Varje NLWeb-installation fungerar också som en **MCP-server**. Det innebär att den kan **dela verktyg (som en "ask"-metod) och data** med andra AI-system. I praktiken gör detta webbplatsens innehåll och förmågor användbara för AI-agenter, vilket gör att sidan blir en del av det bredare "agentekosystemet".
+- **MCP-server (slutpunkt för Model Context Protocol)**: Varje NLWeb-konfiguration fungerar också som en **MCP-server**. Det innebär att den kan **dela verktyg (som en ”fråga”-metod) och data** med andra AI-system. I praktiken gör detta webbplatsens innehåll och funktioner användbara för AI-agenter, så att webbplatsen kan bli en del av det större ”agentekosystemet”.
 
-- **Inbäddningsmodeller**: Dessa modeller används för att **konvertera webbplatsinnehåll till numeriska representationer kallade vektorer** (inbäddningar). Dessa vektorer fångar mening på ett sätt som datorer kan jämföra och söka i. De lagras i en speciell databas, och användare kan välja vilken inbäddningsmodell de vill använda.
+- **Inbäddningsmodeller**: Dessa modeller används för att **omvandla webbplatsinnehåll till numeriska representationer som kallas vektorer** (inbäddningar). Vektorerna fångar upp betydelse på ett sätt som gör det möjligt för datorer att jämföra och söka efter dem. De lagras i en särskild databas, och användarna kan välja vilken inbäddningsmodell de vill använda.
 
-- **Vektordatabas (återvinningsmekanism)**: Denna databas **lagrar inbäddningarna av webbplatsens innehåll**. När någon ställer en fråga söker NLWeb i vektordatabasen för att snabbt hitta den mest relevanta informationen. Den ger en snabb lista med möjliga svar, rangordnade efter likhet. NLWeb fungerar med olika vektorlagringssystem som Qdrant, Snowflake, Milvus, Azure AI Search och Elasticsearch.
+- **Vektordatabas (hämtningsmekanism)**: Den här databasen **lagrar inbäddningarna av webbplatsens innehåll**. När någon ställer en fråga söker NLWeb i vektordatabasen för att snabbt hitta den mest relevanta informationen. Den ger en snabb lista över möjliga svar, rangordnade efter likhet. NLWeb fungerar med olika vektorlagringssystem, till exempel Qdrant, Snowflake, Milvus, Azure AI Search och Elasticsearch.
 
-### NLWeb genom exempel
+### NLWeb som exempel
 
 ![NLWeb](../../../translated_images/sv/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Tänk på vår resebokningswebbplats igen, men denna gång är den driven av NLWeb.
+Tänk återigen på vår webbplats för resebokning, men den här gången drivs den av NLWeb.
 
-1. **Dataingestering**: Reswebbplatsens befintliga produktkataloger (t.ex. flyglistor, hotellbeskrivningar, paketresor) formateras med Schema.org eller laddas via RSS-flöden. NLWeb:s verktyg tar in denna strukturerade data, skapar inbäddningar och lagrar dem i en lokal eller fjärransluten vektordatabas.
+1. **Datainhämtning**: Resewebbplatsens befintliga produktkataloger (till exempel flyglistor, hotellbeskrivningar och resepaket) formateras med Schema.org eller läses in via RSS-flöden. NLWeb:s verktyg läser in dessa strukturerade data, skapar inbäddningar och lagrar dem i en lokal eller fjärransluten vektordatabas.
 
-2. **Fråga på naturligt språk (mänsklig)**: En användare besöker webbplatsen och istället för att navigera i menyer skriver in i ett chattgränssnitt: "Hitta ett familjevänligt hotell i Honolulu med pool nästa vecka".
+2. **Fråga på naturligt språk (människa)**: En användare besöker webbplatsen och skriver i ett chattgränssnitt, i stället för att navigera i menyer: ”Hitta ett familjevänligt hotell i Honolulu med pool nästa vecka”.
 
-3. **NLWeb Bearbetning**: NLWeb-applikationen tar emot denna fråga. Den skickar frågan till en LLM för förståelse och söker samtidigt i sin vektordatabas efter relevanta hotellistor.
+3. **NLWeb-bearbetning**: NLWeb-applikationen tar emot frågan. Den skickar frågan till en LLM för tolkning och söker samtidigt i sin vektordatabas efter relevanta hotell.
 
-4. **Exakta resultat**: LLM hjälper till att tolka sökresultaten från databasen, identifiera de bästa matchningarna baserat på kriterierna "familjevänligt," "pool," och "Honolulu" och formaterar sedan ett svar på naturligt språk. Viktigt är att svaret refererar till faktiska hotell från webbplatsens katalog, och undviker påhittad information.
+4. **Korrekta resultat**: LLM:en hjälper till att tolka sökresultaten från databasen, identifiera de bästa träffarna utifrån kriterierna ”familjevänligt”, ”pool” och ”Honolulu” och sedan formulera ett svar på naturligt språk. Det viktigaste är att svaret hänvisar till verkliga hotell i webbplatsens katalog och undviker påhittad information.
 
-5. **AI Agent-interaktion**: Eftersom NLWeb fungerar som en MCP-server kan en extern AI reseagent också ansluta till denna webbplats NLWeb-instans. AI-agenten kan då använda `ask`-MCP-metoden för att direkt fråga webbplatsen: `ask("Finns det några veganvänliga restauranger i Honolulu-området rekommenderade av hotellet?")`. NLWeb-instansen bearbetar detta, utnyttjar sin databas med restauranginformation (om den är inläst) och returnerar ett strukturerat JSON-svar.
+5. **Interaktion med AI-agent**: Eftersom NLWeb fungerar som en MCP-server kan en extern AI-reseagent också ansluta till den här webbplatsens NLWeb-instans. AI-agenten kan då använda MCP-metoden `ask` för att skicka en fråga direkt till webbplatsen: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. NLWeb-instansen bearbetar frågan med hjälp av sin databas med restauranginformation (om den har lästs in) och returnerar ett strukturerat JSON-svar.
 
-### Fler frågor om MCP/A2A/NLWeb?
+### Har du fler frågor om MCP/A2A/NLWeb?
 
-Gå med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) för att träffa andra studerande, delta i kontorstid och få svar på dina frågor om AI-agenter.
+Gå med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) för att träffa andra deltagare, delta i frågestunder och få svar på dina frågor om AI-agenter.
 
 ## Resurser
 
 - [MCP för nybörjare](https://aka.ms/mcp-for-beginners)  
-- [MCP Dokumentation](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
-- [NLWeb Repo](https://github.com/nlweb-ai/NLWeb)
+- [Agent Framework MCP-verktyg](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Migrera till MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [NLWeb-repo](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Föregående lektion

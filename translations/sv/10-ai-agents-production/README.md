@@ -1,72 +1,72 @@
-# AI-agenter i produktion: Observerbarhet och utvärdering
+# AI-agenter i produktion: observerbarhet och utvärdering
 
-[![AI Agents in Production](../../../translated_images/sv/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![AI-agenter i produktion](../../../translated_images/sv/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-När AI-agenter går från experimentella prototyper till verkliga tillämpningar blir förmågan att förstå deras beteende, övervaka deras prestanda och systematiskt utvärdera deras resultat viktig.
+När AI-agenter går från experimentella prototyper till verkliga tillämpningar blir det viktigt att kunna förstå deras beteende, övervaka deras prestanda och systematiskt utvärdera deras resultat.
 
 ## Lärandemål
 
-Efter att ha slutfört denna lektion kommer du att kunna/veta:
-- Kärnbegrepp för agentobserverbarhet och utvärdering
+När du har slutfört den här lektionen kommer du att känna till/förstå:
+- Grundläggande begrepp inom observerbarhet och utvärdering av agenter
 - Tekniker för att förbättra agenters prestanda, kostnader och effektivitet
-- Vad och hur du systematiskt utvärderar dina AI-agenter
-- Hur du styr kostnader vid produktionstillämpning av AI-agenter
-- Hur du instrumenterar agenter byggda med Microsoft Agent Framework
+- Vad och hur du systematiskt ska utvärdera dina AI-agenter
+- Hur du kontrollerar kostnaderna när du driftsätter AI-agenter i produktion
+- Hur du instrumenterar agenter som byggts med Microsoft Agent Framework
 
-Målet är att ge dig kunskap för att omvandla dina "svarta låda"-agenter till transparenta, hanterbara och pålitliga system.
+Målet är att ge dig kunskapen som krävs för att omvandla dina agenter av typen "svart låda" till transparenta, hanterbara och tillförlitliga system.
 
-_**Notera:** Det är viktigt att distribuera AI-agenter som är säkra och pålitliga. Ta även en titt på lektionen [Bygga pålitliga AI-agenter](../06-building-trustworthy-agents/README.md)._
+_**Obs!** Det är viktigt att driftsätta AI-agenter som är säkra och pålitliga. Ta också en titt på lektionen [Bygga pålitliga AI-agenter](../06-building-trustworthy-agents/README.md)._
 
-## Spår och Spännvidder
+## Spår och spann
 
-Observerbarhetsverktyg som [Langfuse](https://langfuse.com/) eller [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) representerar vanligtvis agentkörningar som spår och spännvidder.
+Verktyg för observerbarhet som [Langfuse](https://langfuse.com/) eller [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) representerar vanligtvis agentkörningar som spår och spann.
 
-- **Spår** representerar en komplett agentuppgift från början till slut (som att hantera en användarförfrågan).
-- **Spännvidder** är individuella steg inom spåret (som att anropa en språkmodell eller hämta data).
+- **Spår** representerar en fullständig agentuppgift från början till slut (till exempel hantering av en användarfråga).
+- **Spann** är enskilda steg i spåret (till exempel att anropa en språkmodell eller hämta data).
 
-![Trace tree in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Spårträd i Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Utan observerbarhet kan en AI-agent kännas som en "svart låda" – dess interna tillstånd och resonemang är ogenomskinliga, vilket gör det svårt att diagnostisera problem eller optimera prestanda. Med observerbarhet blir agenter "glaslådor", vilket erbjuder transparens som är avgörande för att bygga förtroende och säkerställa att de fungerar som avsett.
+Utan observerbarhet kan en AI-agent kännas som en "svart låda" – dess interna tillstånd och resonemang är ogenomskinliga, vilket gör det svårt att diagnostisera problem eller optimera prestandan. Med observerbarhet blir agenter "glaslådor" som erbjuder den transparens som är avgörande för att skapa förtroende och säkerställa att de fungerar som avsett. 
 
-## Varför observerbarhet är viktig i produktionsmiljöer
+## Varför observerbarhet är viktigt i produktionsmiljöer
 
-Att överföra AI-agenter till produktionsmiljöer innebär nya utmaningar och krav. Observerbarhet är inte längre en "trevlig att ha" utan en kritisk förmåga:
+Att överföra AI-agenter till produktionsmiljöer medför nya utmaningar och krav. Observerbarhet är inte längre något som bara är "bra att ha", utan en kritisk förmåga:
 
-*   **Felsökning och rotorsaksanalys**: När en agent misslyckas eller ger ett oväntat resultat ger observerbarhetsverktyg de spår som behövs för att identifiera felkällan. Detta är särskilt viktigt i komplexa agenter som kan involvera flera LLM-anrop, verktygsinteraktioner och villkorlig logik.
-*   **Latens- och kostnadshantering**: AI-agenter förlitar sig ofta på LLM:er och andra externa API:er som debiteras per token eller per anrop. Observerbarhet möjliggör exakt spårning av dessa anrop, vilket hjälper till att identifiera operationer som är alltför långsamma eller kostsamma. Detta gör det möjligt för team att optimera prompts, välja mer effektiva modeller eller omdesigna arbetsflöden för att hantera driftskostnader och säkerställa en god användarupplevelse.
-*   **Förtroende, säkerhet och efterlevnad**: I många tillämpningar är det viktigt att säkerställa att agenter beter sig säkert och etiskt. Observerbarhet tillhandahåller en revisionskedja av agentens handlingar och beslut. Detta kan användas för att upptäcka och mildra problem som prompt-injektion, generering av skadligt innehåll eller hantering av personligt identifierbar information (PII). Till exempel kan du granska spår för att förstå varför en agent gav ett visst svar eller använde ett specifikt verktyg.
-*   **Kontinuerliga förbättringsslingor**: Observerbarhetsdata är grunden för en iterativ utvecklingsprocess. Genom att övervaka hur agenter presterar i den verkliga världen kan team identifiera förbättringsområden, samla data för finjustering av modeller och validera effekten av förändringar. Detta skapar en återkopplingsslinga där produktionsinsikter från online-utvärdering informerar offline-experiment och förfining, vilket leder till successivt bättre agentprestanda.
+*   **Felsökning och rotorsaksanalys**: När en agent misslyckas eller ger ett oväntat resultat tillhandahåller verktyg för observerbarhet de spår som behövs för att hitta källan till felet. Det är särskilt viktigt för komplexa agenter som kan innefatta flera LLM-anrop, verktygsinteraktioner och villkorad logik.
+*   **Hantering av svarstid och kostnader**: AI-agenter förlitar sig ofta på LLM:er och andra externa API:er som debiteras per token eller anrop. Observerbarhet möjliggör noggrann spårning av dessa anrop och hjälper till att identifiera åtgärder som är orimligt långsamma eller dyra. På så sätt kan team optimera prompter, välja effektivare modeller eller omforma arbetsflöden för att hantera driftskostnader och säkerställa en bra användarupplevelse.
+*   **Förtroende, säkerhet och regelefterlevnad**: I många tillämpningar är det viktigt att säkerställa att agenter beter sig säkert och etiskt. Observerbarhet ger en granskningslogg över agentens åtgärder och beslut. Den kan användas för att upptäcka och begränsa problem som promptinjektion, generering av skadligt innehåll eller felaktig hantering av personligt identifierbar information (PII). Du kan till exempel granska spår för att förstå varför en agent gav ett visst svar eller använde ett specifikt verktyg.
+*   **Kontinuerliga förbättringscykler**: Data om observerbarhet utgör grunden för en iterativ utvecklingsprocess. Genom att övervaka hur agenter presterar i verkligheten kan team identifiera förbättringsområden, samla in data för finjustering av modeller och validera effekten av ändringar. Detta skapar en återkopplingsslinga där insikter från produktionsmiljön genom utvärdering online används för experiment och förfining offline, vilket leder till successivt bättre agentprestanda.
 
-## Nyckelmått att följa
+## Viktiga mätvärden att följa
 
-För att övervaka och förstå agentens beteende bör en rad mätvärden och signaler följas. Även om specifika mått kan variera beroende på agentens syfte, är vissa universellt viktiga.
+För att övervaka och förstå agenters beteende bör en rad mätvärden och signaler följas. De specifika mätvärdena kan variera beroende på agentens syfte, men vissa är viktiga i alla sammanhang.
 
-Här är några av de vanligaste mätvärden som observerbarhetsverktyg övervakar:
+Här är några av de vanligaste mätvärdena som verktyg för observerbarhet övervakar:
 
-**Latens:** Hur snabbt svarar agenten? Långa väntetider påverkar användarupplevelsen negativt. Du bör mäta latens för uppgifter och individuella steg genom att spåra agentkörningar. Till exempel kan en agent som tar 20 sekunder för alla modell-anrop accelereras genom att använda en snabbare modell eller genom att köra modell-anrop parallellt.
+**Svarstid:** Hur snabbt svarar agenten? Långa väntetider påverkar användarupplevelsen negativt. Du bör mäta svarstiden för uppgifter och enskilda steg genom att spåra agentkörningar. En agent som till exempel lägger 20 sekunder på alla modell-anrop kan göras snabbare genom att använda en snabbare modell eller köra modell-anrop parallellt.
 
-**Kostnader:** Vad kostar varje agentkörning? AI-agenter använder LLM-anrop som debiteras per token eller externa API:er. Frekvent verktygsanvändning eller flera prompts kan snabbt öka kostnaderna. Till exempel, om en agent anropar en LLM fem gånger för att förbättra marginal kvalitet, måste du bedöma om kostnaden är motiverad eller om antalet anrop kan minskas eller en billigare modell användas. Realtidsövervakning kan också hjälpa dig att identifiera oväntade toppar (t.ex. buggar som orsakar överdrivna API-loopar).
+**Kostnader:** Vad kostar varje agentkörning? AI-agenter förlitar sig på LLM-anrop som debiteras per token eller på externa API:er. Frekvent användning av verktyg eller flera prompter kan snabbt öka kostnaderna. Om en agent till exempel anropar en LLM fem gånger för en marginell kvalitetsförbättring måste du bedöma om kostnaden är motiverad, eller om du kan minska antalet anrop eller använda en billigare modell. Övervakning i realtid kan också hjälpa till att identifiera oväntade kostnadstoppar (t.ex. buggar som orsakar överdrivna API-loopar).
 
-**Förfrågningsfel:** Hur många förfrågningar misslyckades agenten med? Detta kan inkludera API-fel eller misslyckade verktygsanrop. För att göra din agent mer robust mot dessa i produktion kan du då sätta upp fallback-mekanismer eller omförsök. T.ex. om LLM-leverantör A är nere, byter du till LLM-leverantör B som backup.
+**Begärandefel:** Hur många begäranden misslyckades agenten med? Det kan handla om API-fel eller misslyckade verktygsanrop. För att göra agenten mer robust mot sådana fel i produktion kan du konfigurera reservlösningar eller återförsök. Om till exempel LLM-leverantör A inte fungerar kan du växla till LLM-leverantör B som reserv.
 
-**Användarfeedback:** Implementering av direkt användarvärdering ger värdefulla insikter. Detta kan inkludera explicita betyg (👍tummen upp/👎ner, ⭐1-5 stjärnor) eller textkommentarer. Konsistent negativ feedback bör varna dig eftersom det är ett tecken på att agenten inte fungerar som förväntat.
+**Användarfeedback:** Genom att införa direkta användarutvärderingar får du värdefulla insikter. Det kan handla om uttryckliga betyg (👍tummen upp/👎tummen ner, ⭐1–5 stjärnor) eller skriftliga kommentarer. Konsekvent negativ feedback bör uppmärksamma dig, eftersom det är ett tecken på att agenten inte fungerar som förväntat. 
 
-**Implicit användarfeedback:** Användarbeteenden ger indirekt feedback även utan explicita betyg. Detta kan inkludera omedelbar omformulering av frågor, upprepade frågor eller klick på en retry-knapp. T.ex. om du ser att användare upprepade gånger ställer samma fråga är detta ett tecken på att agenten inte fungerar som förväntat.
+**Implicit användarfeedback:** Användarnas beteenden ger indirekt feedback även utan uttryckliga betyg. Det kan handla om att de omedelbart formulerar om en fråga, upprepar frågor eller klickar på en återförsöksknapp. Om du till exempel ser att användare upprepade gånger ställer samma fråga är det ett tecken på att agenten inte fungerar som förväntat.
 
-**Precision:** Hur ofta producerar agenten korrekta eller önskvärda resultat? Definitionen av precision varierar (t.ex. korrekta problemlösningar, träffsäkerhet vid informationshämtning, användartillfredsställelse). Det första steget är att definiera vad framgång innebär för din agent. Du kan följa precision genom automatiska kontroller, utvärderingspoäng eller märka uppgiftsfullföljanden. Till exempel att märka spår som ”lyckade” eller ”misslyckade”.
+**Noggrannhet:** Hur ofta ger agenten korrekta eller önskvärda resultat? Definitioner av noggrannhet varierar (t.ex. korrekt problemlösning, noggrannhet vid informationshämtning eller användarnöjdhet). Det första steget är att definiera hur framgång ser ut för din agent. Du kan följa noggrannheten med automatiserade kontroller, utvärderingspoäng eller etiketter för slutförda uppgifter. Du kan till exempel märka spår som "lyckades" eller "misslyckades". 
 
-**Automatiserade utvärderingsmått:** Du kan också sätta upp automatiserade utvärderingar. Till exempel kan du använda en LLM för att poängsätta agentens utdata, t.ex. om den är hjälpsam, korrekt eller inte. Det finns också flera open source-bibliotek som hjälper dig att poängsätta olika aspekter av agenten. T.ex. [RAGAS](https://docs.ragas.io/) för RAG-agenter eller [LLM Guard](https://github.com/protectai/llm-guard) för att upptäcka skadligt språk eller prompt-injektion.
+**Automatiserade utvärderingsmått:** Du kan också konfigurera automatiserade utvärderingar. Du kan till exempel använda en LLM för att poängsätta agentens resultat och bedöma om det är hjälpsamt, korrekt eller inte. Det finns också flera bibliotek med öppen källkod som hjälper dig att poängsätta olika aspekter av agenten. Exempelvis [RAGAS](https://docs.ragas.io/) för RAG-agenter eller [LLM Guard](https://github.com/protectai/llm-guard) för att upptäcka skadligt språk eller promptinjektion. 
 
-I praktiken ger en kombination av dessa mått bäst täckning av en AI-agents hälsa. I detta kapitel [exempelnötebok](./code_samples/10-expense_claim-demo.ipynb) visar vi hur dessa mått ser ut i riktiga exempel, men först lär vi oss hur en typisk utvärderingsarbetsflöde ser ut.
+I praktiken ger en kombination av dessa mätvärden den bästa helhetsbilden av en AI-agents tillstånd. I [exempelanteckningsboken](./code_samples/10-expense_claim-demo.ipynb) i det här kapitlet visar vi hur dessa mätvärden ser ut i verkliga exempel, men först går vi igenom hur ett typiskt utvärderingsflöde ser ut.
 
 ## Instrumentera din agent
 
-För att samla in spårningsdata behöver du instrumentera din kod. Målet är att instrumentera agentkoden för att sända ut spår och mätvärden som kan fångas, bearbetas och visualiseras av en observerbarhetsplattform.
+För att samla in spårningsdata behöver du instrumentera koden. Målet är att instrumentera agentkoden så att den genererar spår och mätvärden som kan samlas in, bearbetas och visualiseras av en plattform för observerbarhet.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) har blivit en industristandard för LLM-observerbarhet. Det erbjuder ett sett API:er, SDK:er och verktyg för att generera, samla in och exportera telemetridata.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) har blivit en branschstandard för observerbarhet av LLM:er. Den tillhandahåller en uppsättning API:er, SDK:er och verktyg för att generera, samla in och exportera telemetridata. 
 
-Det finns många instrumenteringsbibliotek som omsluter befintliga agentramverk och gör det enkelt att exportera OpenTelemetry-spännvidder till ett observerbarhetsverktyg. Microsoft Agent Framework integreras med OpenTelemetry inbyggt. Nedan är ett exempel på hur man instrumenterar en MAF-agent:
+Det finns många instrumenteringsbibliotek som omsluter befintliga agentramverk och gör det enkelt att exportera OpenTelemetry-spann till ett verktyg för observerbarhet. Microsoft Agent Framework integreras inbyggt med OpenTelemetry. Nedan följer ett exempel på instrumentering av en MAF-agent:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -79,11 +79,11 @@ with tracer.start_as_current_span("agent_run"):
     pass
 ```
 
-[Exempelnöteboken](./code_samples/10-expense_claim-demo.ipynb) i detta kapitel kommer att visa hur du instrumenterar din MAF-agent.
+[Exempelanteckningsboken](./code_samples/10-expense_claim-demo.ipynb) i det här kapitlet visar hur du instrumenterar din MAF-agent.
 
-**Manuell spännviddsskapande:** Även om instrumenteringsbibliotek ger en bra utgångspunkt finns det ofta fall där mer detaljerad eller anpassad information behövs. Du kan manuellt skapa spännvidder för att lägga till anpassad applikationslogik. Viktigare är att de kan berika automatiskt eller manuellt skapade spännvidder med egna attribut (även kallade taggar eller metadata). Dessa attribut kan inkludera affärsspecifik data, mellanliggande beräkningar eller annan kontext som kan vara användbar för felsökning eller analys, såsom `user_id`, `session_id` eller `model_version`.
+**Manuell skapning av spann:** Instrumenteringsbibliotek ger en bra grund, men det finns ofta fall där mer detaljerad eller anpassad information behövs. Du kan skapa spann manuellt för att lägga till anpassad programlogik. Ännu viktigare är att de kan berika automatiskt eller manuellt skapade spann med anpassade attribut (även kallade taggar eller metadata). Dessa attribut kan innehålla verksamhetsspecifika data, mellanliggande beräkningar eller sammanhang som kan vara användbara vid felsökning eller analys, till exempel `user_id`, `session_id` eller `model_version`.
 
-Exempel på att skapa spår och spännvidder manuellt med [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3):
+Exempel på hur du skapar spår och spann manuellt med [Langfuses Python-SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
 ```python
 from langfuse import get_client
@@ -97,79 +97,81 @@ span.end()
 
 ## Agentutvärdering
 
-Observerbarhet ger oss mätvärden, men utvärdering är processen att analysera dessa data (och utföra tester) för att avgöra hur väl en AI-agent presterar och hur den kan förbättras. Med andra ord, när du har dessa spår och mätvärden, hur använder du dem för att bedöma agenten och fatta beslut?
+Observerbarhet ger oss mätvärden, men utvärdering är processen där vi analyserar dessa data (och utför tester) för att avgöra hur väl en AI-agent presterar och hur den kan förbättras. Med andra ord: när du väl har dessa spår och mätvärden, hur använder du dem för att bedöma agenten och fatta beslut? 
 
-Regelbunden utvärdering är viktigt eftersom AI-agenter ofta är icke-deterministiska och kan förändras (genom uppdateringar eller förskjutning i modellbeteende) – utan utvärdering skulle du inte veta om din "smarta agent" faktiskt gör sitt jobb bra eller om den har försämrats.
+Regelbunden utvärdering är viktig eftersom AI-agenter ofta är icke-deterministiska och kan utvecklas (genom uppdateringar eller förändringar i modellens beteende) – utan utvärdering vet du inte om din "smarta agent" faktiskt utför sitt jobb väl eller om dess prestanda har försämrats.
 
-Det finns två kategorier av utvärderingar för AI-agenter: **online-utvärdering** och **offline-utvärdering**. Båda är värdefulla och kompletterar varandra. Vi börjar vanligtvis med offline-utvärdering, eftersom detta är det minsta nödvändiga steget innan en agent distribueras.
+Det finns två kategorier av utvärdering för AI-agenter: **utvärdering online** och **utvärdering offline**. Båda är värdefulla och kompletterar varandra. Vi börjar vanligtvis med utvärdering offline, eftersom detta är det minsta nödvändiga steget innan en agent driftsätts.
 
-### Offline-utvärdering
+### Utvärdering offline
 
-![Dataset items in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Datamängdsobjekt i Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Detta innebär att utvärdera agenten i en kontrollerad miljö, vanligtvis med hjälp av testdatasätt, inte levande användarförfrågningar. Du använder kurerade datasätt där du vet vad det förväntade resultatet eller rätta beteendet är och kör sedan din agent på dessa.
+Det här innebär att agenten utvärderas i en kontrollerad miljö, vanligtvis med hjälp av testdatamängder i stället för frågor från faktiska användare. Du använder utvalda datamängder där du känner till det förväntade resultatet eller korrekta beteendet och kör sedan agenten mot dem. 
 
-Till exempel, om du byggt en agent för matteordproblem kan du ha ett [testdatasätt](https://huggingface.co/datasets/openai/gsm8k) med 100 problem och kända svar. Offline-utvärdering görs ofta under utveckling (och kan vara del av CI/CD-pipelines) för att kontrollera förbättringar eller förhindra regression. Fördelen är att det är **upprepbart och du kan få tydliga precision mått eftersom du har grundfakta**. Du kan också simulera användarfrågor och mäta agentens svar mot idealiska svar eller använda automatiserade mått som beskrivits ovan.
+Om du till exempel har byggt en agent för matematiska textuppgifter kan du ha en [testdatamängd](https://huggingface.co/datasets/openai/gsm8k) med 100 problem som har kända svar. Utvärdering offline görs ofta under utvecklingen (och kan ingå i CI/CD-pipelines) för att kontrollera förbättringar eller skydda mot försämringar. Fördelen är att den är **repeterbar och att du kan få tydliga noggrannhetsmått eftersom du har facit**. Du kan också simulera användarfrågor och mäta agentens svar mot ideala svar eller använda automatiserade mått enligt beskrivningen ovan. 
 
-Den största utmaningen med offline-utvärdering är att säkerställa att ditt testdatasätt är omfattande och håller sig relevant – agenten kan prestera bra på en fast testuppsättning men stöta på mycket annorlunda förfrågningar i produktion. Därför bör du kontinuerligt uppdatera testsatser med nya gränsfall och exempel som speglar verkliga scenarier​. En mix av små ”rökprov” och större utvärderingssatser är användbart: små set för snabba kontroller och större för bredare prestandamått​.
+Den största utmaningen med utvärdering offline är att se till att testdatamängden är heltäckande och förblir relevant – agenten kan prestera bra på en fast testmängd men möta helt andra frågor i produktion. Därför bör du hålla testmängderna uppdaterade med nya specialfall och exempel som speglar verkliga scenarier​. Det är användbart att blanda små "röktest"-fall med större utvärderingsmängder: små mängder för snabba kontroller och större för bredare prestandamått​.
 
-### Online-utvärdering
+### Utvärdering online 
 
-![Observability metrics overview](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Översikt över mätvärden för observerbarhet](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Detta avser att utvärdera agenten i en levande, verklig miljö, dvs. under faktisk användning i produktion. Online-utvärdering innebär att övervaka agentens prestanda på verkliga användarinteraktioner och kontinuerligt analysera resultat.
+Det här innebär att agenten utvärderas i en aktiv miljö i verkligheten, det vill säga under faktisk användning i produktion. Utvärdering online innebär att agentens prestanda vid verkliga användarinteraktioner övervakas och att resultaten analyseras löpande. 
 
-Till exempel kan du följa framgångsfrekvenser, användartillfredsställelsepoäng eller andra mått på levande trafik. Fördelen med online-utvärdering är att den **fångar upp saker du kanske inte förutser i ett labb** – du kan observera modellförskjutningar över tid (om agentens effektivitet minskar när inmatningsmönster förändras) och fånga oväntade förfrågningar eller situationer som inte finns i ditt testdata​. Den ger en sann bild av hur agenten beter sig i det vilda.
+Du kan till exempel följa framgångsgrader, användarnöjdhetspoäng eller andra mätvärden för faktisk trafik. Fördelen med utvärdering online är att den **fångar upp sådant som du kanske inte kan förutse i en labbmiljö** – du kan observera modellförskjutning över tid (om agentens effektivitet försämras när indatamönstren ändras) och upptäcka oväntade frågor eller situationer som inte fanns i testdata​. Den ger en sann bild av hur agenten beter sig i verkligheten. 
 
-Online-utvärdering inkluderar ofta insamling av implicit och explicit användarfeedback, som diskuterats, och eventuellt körning av shadow-tester eller A/B-tester (där en ny version av agenten kör parallellt för att jämföras med den gamla). Utmaningen är att det kan vara svårt att få tillförlitliga etiketter eller poäng för levande interaktioner – du kan behöva förlita dig på användarfeedback eller nedströms-mått (t.ex. om användaren klickade på resultatet).
+Utvärdering online innefattar ofta insamling av implicit och uttrycklig användarfeedback, enligt beskrivningen ovan, och eventuellt körning av skuggtester eller A/B-tester (där en ny version av agenten körs parallellt för att jämföras med den gamla). Utmaningen är att det kan vara svårt att få tillförlitliga etiketter eller poäng för interaktioner i realtid – du kan behöva förlita dig på användarfeedback eller mätvärden från efterföljande steg (t.ex. om användaren klickade på resultatet). 
 
 ### Kombinera de två
 
-Online- och offline-utvärderingar utesluter inte varandra; de kompletterar varandra mycket väl. Insikter från online-övervakning (t.ex. nya typer av användarförfrågningar där agenten presterar dåligt) kan användas för att utöka och förbättra offline-testdatasätt. Omvänt kan agenter som presterar bra i offline-tester med större tillförsikt distribueras och övervakas online.
+Utvärderingar online och offline utesluter inte varandra; de kompletterar varandra i hög grad. Insikter från övervakning online (t.ex. nya typer av användarfrågor som agenten hanterar dåligt) kan användas för att utöka och förbättra testdatamängder offline. Omvänt kan agenter som presterar bra i tester offline driftsättas med större tillförsikt och övervakas online. 
 
-Många team arbetar faktiskt i en slinga:
+Många team använder faktiskt en återkommande cykel: 
 
-_utvärdera offline -> distribuera -> övervaka online -> samla nya felaktiga fall -> lägg till i offline-datasättet -> förfina agent -> upprepa_.
+_utvärdera offline -> driftsätt -> övervaka online -> samla in nya felutfall -> lägg till dem i datamängden offline -> förfina agenten -> upprepa_.
 
 ## Vanliga problem
 
-När du distribuerar AI-agenter till produktion kan du stöta på olika utmaningar. Här är några vanliga problem och deras potentiella lösningar:
+När du driftsätter AI-agenter i produktion kan du stöta på olika utmaningar. Här är några vanliga problem och möjliga lösningar:
 
-| **Problem**    | **Potentiell lösning**   |
+| **Problem**    | **Möjlig lösning**   |
 | ------------- | ------------------ |
-| AI-agenten utför inte uppgifter konsekvent | - Förfina prompten till AI-agenten; var tydlig med målen.<br>- Identifiera var uppgifter kan delas upp i deluppgifter och hanteras av flera agenter. |
-| AI-agent fastnar i oändliga loopar | - Säkerställ tydliga avslutsvillkor så att agenten vet när processen ska stoppas.<br>- För komplexa uppgifter som kräver resonemang och planering, använd en större modell som är specialiserad för sådana uppgifter. |
-| AI-agentens verktygsanrop fungerar inte bra | - Testa och validera verktygets utdata utanför agentsystemet.<br>- Förfina definierade parametrar, prompts och namngivning av verktyg. |
-| Multi-agent-system presterar inkonsekvent | - Förfina prompts till varje agent för att säkerställa att de är specifika och distinkta.<br>- Bygg ett hierarkiskt system med en "routing"- eller controller-agent som avgör vilken agent som är rätt. |
+| AI-agenten utför inte uppgifter konsekvent | - Förfina prompten som ges till AI-agenten; var tydlig med målen.<br>- Identifiera var det kan vara till hjälp att dela upp uppgifterna i deluppgifter och låta flera agenter hantera dem. |
+| AI-agenten fastnar i oändliga loopar  | - Se till att det finns tydliga villkor för avslut så att agenten vet när processen ska stoppas.<br>- Använd en större modell som är specialiserad på resonemangsuppgifter för komplexa uppgifter som kräver resonemang och planering. |
+| AI-agentens verktygsanrop fungerar dåligt   | - Testa och validera verktygets resultat utanför agentsystemet.<br>- Förfina de definierade parametrarna, promptarna och verktygens namn.  |
+| Multiagentsystemet presterar inte konsekvent | - Förfina promptarna till varje agent för att säkerställa att de är specifika och skiljer sig från varandra.<br>- Bygg ett hierarkiskt system med en "dirigeringsagent" eller styrande agent som avgör vilken agent som är rätt. |
 
-Många av dessa problem kan identifieras mer effektivt med observerbarhet på plats. De spår och mätvärden vi diskuterade tidigare hjälper till att precis identifiera var i agentarbetsflödet problem uppstår, vilket gör felsökning och optimering mycket effektivare.
+Många av dessa problem kan identifieras mer effektivt när observerbarhet finns på plats. Spåren och mätvärdena vi diskuterade tidigare hjälper till att hitta exakt var i agentens arbetsflöde problemen uppstår, vilket gör felsökning och optimering mycket effektivare.
 
-## Hantering av kostnader
+## Hantera kostnader
 
-Här är några strategier för att hantera kostnader vid produktion av AI-agenter:
+Här är några strategier för att hantera kostnaderna för att driftsätta AI-agenter i produktion:
 
-**Använda mindre modeller:** Små språkmodeller (SLM) kan prestera bra på vissa agentiska användningsfall och kommer att minska kostnaderna avsevärt. Som nämnts tidigare är det bästa sättet att förstå hur bra en SLM kommer att prestera för ditt användningsfall att bygga ett utvärderingssystem för att bestämma och jämföra prestanda mot större modeller. Överväg att använda SLM för enklare uppgifter som intentsklassificering eller parameterutvinning, medan större modeller reserveras för komplex resonemang.
+**Använda mindre modeller:** Små språkmodeller (SLM:er) kan prestera bra för vissa agentbaserade användningsfall och sänker kostnaderna avsevärt. Som nämnts tidigare är det bästa sättet att förstå hur väl en SLM presterar för ditt användningsfall att bygga ett utvärderingssystem för att fastställa och jämföra prestandan med större modeller. Överväg att använda SLM:er för enklare uppgifter som avsiktsklassificering eller parameterextraktion, samtidigt som du reserverar större modeller för komplexa resonemang.
 
-**Använda en routermodell:** En liknande strategi är att använda en variation av modeller och storlekar. Du kan använda en LLM/SLM eller serverlös funktion för att routa förfrågningar baserat på komplexitet till de modeller som passar bäst. Detta hjälper också att minska kostnader samtidigt som prestanda för rätt uppgifter säkerställs. Till exempel, rutta enkla frågor till mindre, snabbare modeller och använd bara dyra stora modeller för komplexa resonemangsuppgifter.
+**Använda en routermodell:** En liknande strategi är att använda en mängd olika modeller i olika storlekar. Du kan använda en LLM/SLM eller en serverlös funktion för att dirigera förfrågningar till de modeller som passar bäst utifrån komplexiteten. Det hjälper också till att sänka kostnaderna samtidigt som prestandan säkerställs för rätt uppgifter. Dirigera till exempel enkla frågor till mindre och snabbare modeller, och använd endast dyra, stora modeller för komplexa resonemangsuppgifter.
 
-**Caching av svar:** Att identifiera vanliga förfrågningar och uppgifter och tillhandahålla svaren innan de går igenom ditt agentiska system är ett bra sätt att minska volymen av liknande förfrågningar. Du kan till och med implementera ett flöde för att avgöra hur lik en förfrågan är dina cachade förfrågningar med hjälp av enklare AI-modeller. Denna strategi kan avsevärt minska kostnader för ofta ställda frågor eller vanliga arbetsflöden.
+**Cacha svar:** Att identifiera vanliga förfrågningar och uppgifter och tillhandahålla svaren innan de passerar genom ditt agentbaserade system är ett bra sätt att minska mängden liknande förfrågningar. Du kan till och med implementera ett flöde som identifierar hur lik en förfrågan är dina cachade förfrågningar med hjälp av enklare AI-modeller. Den här strategin kan sänka kostnaderna avsevärt för vanliga frågor eller återkommande arbetsflöden.
 
-## Låt oss se hur detta fungerar i praktiken
+## Låt oss se hur det fungerar i praktiken
 
-I [exempeln i den här sektionens anteckningsbok](./code_samples/10-expense_claim-demo.ipynb) kommer vi att se exempel på hur vi kan använda observabilitetsverktyg för att övervaka och utvärdera vår agent.
+För att köra [Foundry-utvärderingsanteckningsboken](./code_samples/10-python-agent-framework.ipynb) slutför du [kurskonfigurationen](../00-course-setup/README.md#verify-your-setup). Utvärderaren använder samma modelldistribution och kräver ingen extern telemetritjänst.
+
+I [exempelanteckningsboken för det här avsnittet](./code_samples/10-expense_claim-demo.ipynb) ser vi exempel på hur vi kan använda observerbarhetsverktyg för att övervaka och utvärdera vår agent.
 
 
-### Fler frågor om AI-agenter i produktion?
+### Har du fler frågor om AI-agenter i produktion?
 
-Gå med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) för att träffa andra lärande, delta i kontorstid och få svar på dina frågor om AI-agenter.
+Gå med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) för att träffa andra deltagare, delta i öppna frågestunder och få svar på dina frågor om AI-agenter.
 
 ## Föregående lektion
 
-[Metacognition Design Pattern](../09-metacognition/README.md)
+[Metakognitionsdesignmönster](../09-metacognition/README.md)
 
 ## Nästa lektion
 
-[Agentic Protocols](../11-agentic-protocols/README.md)
+[Agentprotokoll](../11-agentic-protocols/README.md)
 
 ---
 

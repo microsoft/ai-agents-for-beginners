@@ -1,105 +1,64 @@
-# การพัฒนาบริการเอเจนต์ Microsoft Foundry
+# สร้างเอเจนต์ใน Microsoft Foundry
 
-ในแบบฝึกหัดนี้ คุณจะใช้เครื่องมือ Microsoft Foundry Agent Service ใน [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) เพื่อสร้างเอเจนต์สำหรับการจองเที่ยวบิน เอเจนต์นี้จะสามารถโต้ตอบกับผู้ใช้และให้ข้อมูลเกี่ยวกับเที่ยวบินได้
+ในแบบฝึกหัดนี้ คุณจะสร้างเอเจนต์พร้อมท์ในโปรเจ็กต์ Microsoft Foundry และทดสอบด้วยข้อมูลเที่ยวบินสมมติ Foundry จะจัดเก็บเวอร์ชันของโมเดล คำแนะนำ และเครื่องมือ จากนั้นเรียกใช้ลูปของเอเจนต์พร้อมท์เมื่อคุณเรียกใช้งาน แบบฝึกหัดนี้ไม่ได้เชื่อมต่อกับสายการบินจริงหรือจองเที่ยวบิน
 
 ## ข้อกำหนดเบื้องต้น
 
-เพื่อทำแบบฝึกหัดนี้ให้เสร็จสมบูรณ์ คุณต้องมีสิ่งต่อไปนี้:
-1. บัญชี Azure ที่มีการสมัครใช้งานที่ใช้งานอยู่ [สร้างบัญชีฟรี](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)
-2. คุณต้องได้รับสิทธิ์ในการสร้าง Microsoft Foundry hub หรือมีคนสร้างให้คุณ
-    - หากบทบาทของคุณคือ Contributor หรือ Owner คุณสามารถทำตามขั้นตอนในบทเรียนนี้ได้
+- การสมัครใช้งาน Azure และโปรเจ็กต์ Microsoft Foundry ที่มีโมเดลแชตที่ปรับใช้แล้ว
+- บทบาท **Foundry User** ในโปรเจ็กต์ ทำตาม [การตั้งค่าหลักสูตร](../00-course-setup/README.md) เพื่อลงชื่อเข้าใช้และตรวจสอบสิทธิ์การเข้าถึง
+- การปรับใช้โมเดลที่พร้อมใช้งานในภูมิภาคของโปรเจ็กต์ของคุณ การเรียกใช้โมเดลอาจมีค่าใช้จ่าย
 
-## การสร้าง Microsoft Foundry hub
+## สร้างเอเจนต์พร้อมท์
 
-> **หมายเหตุ:** Microsoft Foundry เคยถูกเรียกว่า Azure AI Studio
+1. เปิด [Microsoft Foundry](https://ai.azure.com) แล้วเลือกโปรเจ็กต์ของคุณ
+2. ในหน้าแรกของโปรเจ็กต์ ภายใต้ **สร้างเอเจนต์** ให้เลือก **สร้างเอเจนต์**
+3. ป้อนชื่อเอเจนต์ที่ไม่ซ้ำกัน เช่น `flight-assistant-demo`
+4. เลือกโมเดลที่ปรับใช้แล้ว
+5. เพิ่มคำแนะนำ เช่น:
 
-1. ทำตามแนวทางจากโพสต์บล็อก [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) สำหรับการสร้าง Microsoft Foundry hub
-2. เมื่อสร้างโครงการแล้ว ให้ปิดคำแนะนำที่แสดงและตรวจสอบหน้าโครงการใน Microsoft Foundry portal ซึ่งควรจะแสดงเหมือนภาพตัวอย่างต่อไปนี้:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/th/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## การปรับใช้โมเดล
+6. เลือก **สร้าง** เพื่อเปิดสนามทดลองของเอเจนต์ ตรวจสอบและบันทึกข้อกำหนดของเอเจนต์หากระบบแจ้งให้ดำเนินการ
 
-1. ในแผงด้านซ้ายสำหรับโครงการของคุณ ในส่วน **My assets** ให้เลือกหน้า **Models + endpoints**
-2. ในหน้า **Models + endpoints** ภายใต้แท็บ **Model deployments** ในเมนู **+ Deploy model** ให้เลือก **Deploy base model**
-3. ค้นหาโมเดล `gpt-5-mini` ในรายการ จากนั้นเลือกและยืนยัน
+## ทดสอบการสนทนาหลายรอบ
 
-    > **หมายเหตุ**: การลด TPM ช่วยป้องกันการใช้งานเกินโควต้าในการสมัครใช้งานที่คุณกำลังใช้งาน
+1. ถามว่า: `What time does Northstar 204 depart?`
+2. ถามคำถามต่อเนื่อง: `Which cities does it connect?`
+3. ยืนยันว่าเอเจนต์ตอบตามคำแนะนำสมมติ และเข้าใจคำถามต่อเนื่องในบทสนทนาเดียวกัน
 
-    ![Model Deployed](../../../translated_images/th/model-deployment.3749c53fb81e18fd.webp)
+เอเจนต์ไม่มีข้อมูลเที่ยวบินแบบเรียลไทม์ คำตอบของเอเจนต์แสดงให้เห็นว่าเอเจนต์พร้อมท์ที่อิงตามคำแนะนำทำงานอย่างไร แต่ไม่ใช่ข้อมูลการเดินทาง
 
-## การสร้างเอเจนต์
+## ทดลองใช้ตัวอย่าง Microsoft Copilot harness
 
-ตอนนี้ที่คุณได้ปรับใช้โมเดลแล้ว คุณสามารถสร้างเอเจนต์ได้ เอเจนต์คือโมเดล AI แบบสนทนาที่ใช้โต้ตอบกับผู้ใช้ได้
+Microsoft Copilot harness เป็นรันไทม์เสริมสำหรับ **เอเจนต์พร้อมท์ใหม่** ไม่ใช่เอเจนต์ประเภทแยกต่างหาก หากต้องการทดลองใช้ในพอร์ทัล ให้สร้างเอเจนต์พร้อมท์อีกตัวแล้วเลือก **ใช้ Microsoft Copilot harness** ระหว่างการสร้าง ในตัวอย่างพรีวิวปัจจุบัน คุณไม่สามารถเปลี่ยนเอเจนต์ที่มีอยู่แล้วให้ใช้รันไทม์นี้ได้
 
-1. ในแผงด้านซ้ายสำหรับโครงการของคุณ ในส่วน **Build & Customize** ให้เลือกหน้า **Agents**
-2. คลิก **+ Create agent** เพื่อสร้างเอเจนต์ใหม่ ในกล่องโต้ตอบ **Agent Setup**:
-    - ป้อนชื่อสำหรับเอเจนต์ เช่น `FlightAgent`
-    - ตรวจสอบให้แน่ใจว่าได้เลือกการปรับใช้โมเดล `gpt-5-mini` ที่คุณสร้างไว้ก่อนหน้า
-    - ตั้งค่า **Instructions** ตามคำสั่งที่คุณต้องการให้เอเจนต์ปฏิบัติตาม ตัวอย่างเช่น:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+โปรเจ็กต์ต้องอยู่ในภูมิภาคที่รองรับและมีโมเดลที่รองรับการใช้เหตุผลและการเรียกใช้เครื่องมือ โดยค่าเริ่มต้น พรีวิวจะเปิดใช้เครื่องมือพื้นที่ทำงานแบบแยกส่วน ทั้งนี้ขึ้นอยู่กับนโยบายของบริการและองค์กร ทดสอบด้วยข้อมูลสมมติ ตรวจสอบข้อจำกัดของพรีวิวใน [คู่มือ Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) และอย่าใช้พรีวิวนี้กับเวิร์กโหลดสำหรับการใช้งานจริง
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+สำหรับแนวทางใช้ SDK โปรดดู [ตัวอย่าง prompt-agent harness ที่เรียกใช้ได้](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) ตัวอย่างนี้จะสร้างเอเจนต์ที่มีชื่อไม่ซ้ำกัน เรียกใช้งานผ่านปลายทาง Responses ที่กำหนดขอบเขตตามเอเจนต์ และลบบทสนทนาและเอเจนต์
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> สำหรับคำสั่งที่ละเอียด คุณสามารถตรวจสอบ [ที่เก็บนี้](https://github.com/ShivamGoyal03/RoamMind) เพื่อข้อมูลเพิ่มเติม
-    
-> นอกจากนี้ คุณสามารถเพิ่ม **Knowledge Base** และ **Actions** เพื่อเพิ่มขีดความสามารถของเอเจนต์ในการให้ข้อมูลเพิ่มเติมและทำงานอัตโนมัติตามคำขอของผู้ใช้ สำหรับแบบฝึกหัดนี้ คุณสามารถข้ามขั้นตอนเหล่านี้ได้
-    
-![Agent Setup](../../../translated_images/th/agent-setup.9bbb8755bf5df672.webp)
+## เลือกเอเจนต์ที่โฮสต์ไว้เมื่อต้องการใช้โค้ดของคุณเอง
 
-3. หากต้องการสร้างเอเจนต์ AI หลายตัวใหม่ ให้คลิก **New Agent** เอเจนต์ที่สร้างใหม่จะปรากฏในหน้าหน้า Agents
+เอเจนต์ที่โฮสต์ไว้ใช้แนวทางการปรับใช้ที่แตกต่างออกไป: คุณเป็นผู้จัดเตรียมโค้ดแอปพลิเคชันและเฟรมเวิร์ก แล้ว Foundry จะเรียกใช้บริการที่ได้ การปรับใช้ต้องใช้สิทธิ์เพิ่มเติมในโปรเจ็กต์และการตั้งค่าบริการ ส่วนข้อกำหนดของเอเจนต์พร้อมท์หรือ `ResponsesHostServer` ในเครื่องเพียงอย่างเดียวไม่ได้เป็นการปรับใช้โค้ด
 
+ทำตาม [คู่มือเริ่มต้นใช้งานเอเจนต์ที่โฮสต์ไว้ฉบับปัจจุบัน](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) และ [ตัวอย่าง Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) ซึ่งมีเอกสารเกี่ยวกับสิทธิ์ของโปรเจ็กต์ ข้อกำหนดเบื้องต้นของโมเดลและการติดตาม การปรับใช้ การเรียกใช้งาน และการล้างข้อมูล หากต้องการทราบความแตกต่างระหว่างเอเจนต์เฟรมเวิร์กในเครื่องกับเอเจนต์ที่ปรับใช้แล้ว โปรดดู [บทเรียนที่ 16](../16-deploying-scalable-agents/README.md)
 
-## การทดสอบเอเจนต์
+## ล้างข้อมูล
 
-หลังจากสร้างเอเจนต์แล้ว คุณสามารถทดสอบดูว่าเอเจนต์ตอบสนองต่อคำถามของผู้ใช้อย่างไรใน Microsoft Foundry portal playground
+ลบเฉพาะเอเจนต์สาธิตที่คุณสร้าง หากไม่ต้องการใช้งานอีกต่อไป เก็บโปรเจ็กต์และการปรับใช้โมเดลที่ใช้ร่วมกันไว้ หากบทเรียนหรือผู้เรียนคนอื่นใช้งานอยู่ ตัวอย่าง SDK harness จะลบเวอร์ชันและบทสนทนาที่สร้างขึ้นโดยอัตโนมัติ
 
-1. ที่ด้านบนของแผง **Setup** สำหรับเอเจนต์ของคุณ ให้เลือก **Try in playground**
-2. ในแผง **Playground** คุณสามารถโต้ตอบกับเอเจนต์โดยพิมพ์คำถามลงในหน้าต่างแชท ตัวอย่างเช่น คุณสามารถขอให้เอเจนต์ค้นหาเที่ยวบินจาก Seattle ไป New York ในวันที่ 28
+## อ่านเพิ่มเติม
 
-    > **หมายเหตุ**: เอเจนต์อาจไม่ให้คำตอบที่ถูกต้อง เนื่องจากไม่มีการใช้ข้อมูลเรียลไทม์ในแบบฝึกหัดนี้ จุดประสงค์คือเพื่อทดสอบความสามารถของเอเจนต์ในการเข้าใจและตอบสนองคำถามของผู้ใช้ตามคำสั่งที่กำหนด
-
-    ![Agent Playground](../../../translated_images/th/agent-playground.dc146586de715010.webp)
-
-3. หลังทดสอบเอเจนต์ คุณสามารถปรับแต่งเพิ่มเติมโดยเพิ่มเจตนา ข้อมูลฝึกสอน และการกระทำ เพื่อเพิ่มความสามารถให้มากขึ้น
-
-## การลบทรัพยากร
-
-เมื่อคุณทดสอบเอเจนต์เสร็จแล้ว คุณสามารถลบเอเจนต์เพื่อหลีกเลี่ยงค่าใช้จ่ายเพิ่มเติม
-1. เปิด [Azure portal](https://portal.azure.com) และดูเนื้อหาของ resource group ที่คุณใช้ปรับใช้ hub ในการฝึกหัดนี้
-2. ที่แถบเครื่องมือ ให้เลือก **Delete resource group**
-3. ป้อนชื่อ resource group และยืนยันว่าคุณต้องการลบ
-
-## แหล่งข้อมูล
-
-- [เอกสาร Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [เริ่มต้นใช้งาน Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [พื้นฐานของเอเจนต์ AI บน Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [สร้างเอเจนต์พร้อมท์](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [เอเจนต์พร้อมท์ใน Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [ใช้ Microsoft Copilot harness กับเอเจนต์พร้อมท์ (พรีวิว)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [ปรับใช้เอเจนต์ที่โฮสต์ไว้](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [การควบคุมการเข้าถึงตามบทบาทของ Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
