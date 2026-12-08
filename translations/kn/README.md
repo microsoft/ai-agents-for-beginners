@@ -1,197 +1,199 @@
-# ಶೈಶವಿಕರಿಗಾಗಿ AI ಏಜೆಂಟ್ಗಳು - ಒಂದು ಪಾಠ್ಯಕ್ರಮ
+# ಆರಂಭಿಕರಿಗಾಗಿ AI ಏಜೆಂಟ್‌ಗಳು - ಒಂದು ಕೋರ್ಸ್
 
-![ಶೈಶವಿಕರಿಗಾಗಿ AI ಏಜೆಂಟ್ಗಳು](../../translated_images/kn/repo-thumbnailv3.917487e234b90100.webp)
+![ಆರಂಭಿಕರಿಗಾಗಿ AI ಏಜೆಂಟ್‌ಗಳು](../../translated_images/kn/repo-thumbnailv3.917487e234b90100.webp)
 
-## AI ಏಜೆಂಟ್ಗಳನ್ನು ನಿರ್ಮಾಣವನ್ನು ಪ್ರಾರಂಭಿಸಲು ನಿಮಗೆ ತಿಳಿಯಬೇಕಾಗಿರುವ ಎಲ್ಲವನ್ನೂ ಕಲಿಸುವ ಪಾಠ್ಯಕ್ರಮ
+## AI ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸಲು ಪ್ರಾರಂಭಿಸಲು ನೀವು ತಿಳಿದುಕೊಳ್ಳಬೇಕಾದ ಎಲ್ಲವನ್ನೂ ಕಲಿಸುವ ಕೋರ್ಸ್
 
 [![GitHub ಪರವಾನಗಿ](https://img.shields.io/github/license/microsoft/ai-agents-for-beginners.svg)](https://github.com/microsoft/ai-agents-for-beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
 [![GitHub ಕೊಡುಗೆದಾರರು](https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
 [![GitHub ಸಮಸ್ಯೆಗಳು](https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst)
-[![GitHub ಪುಲ್-ಕೋರಿಕೆಗಳು](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
-[![PRಗಳು ಸ್ವಾಗತ](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
+[![GitHub ಪುಲ್ ವಿನಂತಿಗಳು](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
+[![PRಗಳನ್ನು ಸ್ವಾಗತಿಸುತ್ತೇವೆ](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
 ### 🌐 ಬಹುಭಾಷಾ ಬೆಂಬಲ
 
-#### [Co-op Translator](https://github.com/Azure/co-op-translator) ಮೂಲಕ ನಿರ್ವಹಿಸುವ ಭಾಷಾಂತರಗಳು
+#### [Co-op Translator](https://github.com/Azure/co-op-translator) ಮೂಲಕ ನಿರ್ವಹಿಸಲಾದ ಅನುವಾದಗಳು
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[ಅರೇಬಿಕ್](../ar/README.md) | [ಬೆಂಗಾಳಿ](../bn/README.md) | [ಬಲ್ಗೇರಿಯನ್](../bg/README.md) | [ಬರ್ಮೀಸ್ (ಮಿಯಾನ್ಮಾರ್)](../my/README.md) | [ಚೀನೀಸ್ (ಸರಳೀಕರಿಸಿದ)](../zh-CN/README.md) | [ಚೀನೀಸ್ (ಪಾರಂಪರಿಕ, ಹಾಂಗ್ ಕಾಂಗ್)](../zh-HK/README.md) | [ಚೀನೀಸ್ (ಪಾರಂಪರಿಕ, ಮಕಾವು)](../zh-MO/README.md) | [ಚೀನೀಸ್ (ಪಾರಂಪರಿಕ, ತೈವಾನ್ಲ)](../zh-TW/README.md) | [ಕ್ರೊಯೇಶಿಯನ್](../hr/README.md) | [ಜೆಕ್](../cs/README.md) | [ಡೆನಿಷ್](../da/README.md) | [ಡಚ್](../nl/README.md) | [ಎಸ್ಟೋನಿಯನ್](../et/README.md) | [ಫಿನ್ನಿಷ್](../fi/README.md) | [ಫ್ರೆಂಚ್](../fr/README.md) | [ಜರ್ಮನ್](../de/README.md) | [ಗ್ರೀಕ್](../el/README.md) | [ಹೇಬ್ರೂ](../he/README.md) | [ಹಿಂದಿ](../hi/README.md) | [ಹಂಗೇರಿಯನ್](../hu/README.md) | [ಇಂಡೋನೇಶಿಯನ್](../id/README.md) | [ಇಟಾಲಿಯನ್](../it/README.md) | [ಜಾಪಾನೀಸ್](../ja/README.md) | [ಕನ್ನಡ](./README.md) | [ಖ್ಮೇರ್](../km/README.md) | [ಕೊರಿಯನ್](../ko/README.md) | [ಲಿಥುವೇನಿಯನ್](../lt/README.md) | [ಮಲಯ್](../ms/README.md) | [ಮಲಯಾಳಂ](../ml/README.md) | [ಮರಾಠಿ](../mr/README.md) | [ನೆಪಾಳಿ](../ne/README.md) | [ನೈಜೀರಿಯನ್ ಪიჯಿನ್](../pcm/README.md) | [ನಾರ್ವೀಜಿಯನ್](../no/README.md) | [ಪರ್ಶಿಯನ್ (ಫಾರ್ಸಿ)](../fa/README.md) | [ಪೋಲಿಶ್](../pl/README.md) | [ಪୋರ್ಚುಗೀಸ್ (ಬ್ರೆಜಿಲ್)](../pt-BR/README.md) | [ಪೋರ್ಚುಗೀಸ್ (ಪೋರ್ಚುಗಲ್)](../pt-PT/README.md) | [ಪಂಜಾಬಿ (ಗುರುಮುಖಿ)](../pa/README.md) | [ರೊಮೇನಿಯನ್](../ro/README.md) | [ರಷ್ಯನ್](../ru/README.md) | [ಸರ್ಬಿಯನ್ (ಸಿರಿಲಿಕ್)](../sr/README.md) | [ಸ್ಲೋವಾಕ್](../sk/README.md) | [ಸ್ಲೋವೇನಿಯನ್](../sl/README.md) | [ಸ್ಪ್ಯಾನಿಷ್](../es/README.md) | [ಸ್ವಾಹಿಲಿ](../sw/README.md) | [ಸ್ವೀಡಿಷ್](../sv/README.md) | [ಟಗಲೋಗ್ (ಫಿಲಿಪಿನೋ)](../tl/README.md) | [ತಮಿಳು](../ta/README.md) | [ತೆಲುಗು](../te/README.md) | [ಥಾಯ್](../th/README.md) | [ತುರ್ಕಿಶ್](../tr/README.md) | [ಉಕ್ರೇನಿಯನ್](../uk/README.md) | [ಉರ್ದು](../ur/README.md) | [ವಿಯಟ್ನಾಮೀಸ್](../vi/README.md)
+[ಅರೇಬಿಕ್](../ar/README.md) | [ಬಂಗಾಳಿ](../bn/README.md) | [ಬಲ್ಗೇರಿಯನ್](../bg/README.md) | [ಬರ್ಮೀಸ್ (ಮ್ಯಾನ್ಮಾರ್)](../my/README.md) | [ಚೈನೀಸ್ (ಸರಳೀಕೃತ)](../zh-CN/README.md) | [ಚೈನೀಸ್ (ಸಾಂಪ್ರದಾಯಿಕ, ಹಾಂಗ್ ಕಾಂಗ್)](../zh-HK/README.md) | [ಚೈನೀಸ್ (ಸಾಂಪ್ರದಾಯಿಕ, ಮಕಾವು)](../zh-MO/README.md) | [ಚೈನೀಸ್ (ಸಾಂಪ್ರದಾಯಿಕ, ತೈವಾನ್)](../zh-TW/README.md) | [ಕ್ರೊಯೇಷಿಯನ್](../hr/README.md) | [ಜೆಕ್](../cs/README.md) | [ಡ್ಯಾನಿಶ್](../da/README.md) | [ಡಚ್](../nl/README.md) | [ಎಸ್ಟೋನಿಯನ್](../et/README.md) | [ಫಿನ್ನಿಷ್](../fi/README.md) | [ಫ್ರೆಂಚ್](../fr/README.md) | [ಜರ್ಮನ್](../de/README.md) | [ಗ್ರೀಕ್](../el/README.md) | [ಹೀಬ್ರೂ](../he/README.md) | [ಹಿಂದಿ](../hi/README.md) | [ಹಂಗೇರಿಯನ್](../hu/README.md) | [ಇಂಡೋನೇಷಿಯನ್](../id/README.md) | [ಇಟಾಲಿಯನ್](../it/README.md) | [ಜಪಾನೀಸ್](../ja/README.md) | [ಕನ್ನಡ](./README.md) | [ಖಮೇರ್](../km/README.md) | [ಕೊರಿಯನ್](../ko/README.md) | [ಲಿಥುವೇನಿಯನ್](../lt/README.md) | [ಮಲಯ್](../ms/README.md) | [ಮಲಯಾಳಂ](../ml/README.md) | [ಮರಾಠಿ](../mr/README.md) | [ನೇಪಾಳಿ](../ne/README.md) | [ನೈಜೀರಿಯನ್ ಪಿಜಿನ್](../pcm/README.md) | [ನಾರ್ವೇಜಿಯನ್](../no/README.md) | [ಪರ್ಷಿಯನ್ (ಫಾರ್ಸಿ)](../fa/README.md) | [ಪೋಲಿಷ್](../pl/README.md) | [ಪೋರ್ಚುಗೀಸ್ (ಬ್ರೆಜಿಲ್)](../pt-BR/README.md) | [ಪೋರ್ಚುಗೀಸ್ (ಪೋರ್ಚುಗಲ್)](../pt-PT/README.md) | [ಪಂಜಾಬಿ (ಗುರ್ಮುಖಿ)](../pa/README.md) | [ರೊಮೇನಿಯನ್](../ro/README.md) | [ರಷ್ಯನ್](../ru/README.md) | [ಸರ್ಬಿಯನ್ (ಸಿರಿಲಿಕ್)](../sr/README.md) | [ಸ್ಲೊವಾಕ್](../sk/README.md) | [ಸ್ಲೊವೇನಿಯನ್](../sl/README.md) | [ಸ್ಪ್ಯಾನಿಷ್](../es/README.md) | [ಸ್ವಾಹಿಲಿ](../sw/README.md) | [ಸ್ವೀಡಿಷ್](../sv/README.md) | [ಟ್ಯಾಗಲೋಗ್ (ಫಿಲಿಪಿನೊ)](../tl/README.md) | [ತಮಿಳು](../ta/README.md) | [ತೆಲುಗು](../te/README.md) | [ಥಾಯ್](../th/README.md) | [ಟರ್ಕಿಶ್](../tr/README.md) | [ಉಕ್ರೇನಿಯನ್](../uk/README.md) | [ಉರ್ದು](../ur/README.md) | [ವಿಯೆಟ್ನಾಮೀಸ್](../vi/README.md)
 
-> **ಸ್ಥಳೀಯವಾಗಿ ಕ್ಲೋನ್ ಮಾಡಲು ಇಚ್ಛಿಸುತ್ತೀರಾ?**
+> **ಸ್ಥಳೀಯವಾಗಿ ಕ್ಲೋನ್ ಮಾಡಲು ಬಯಸುತ್ತೀರಾ?**
 >
-> ಈ ಸಂಗ್ರಹಾಲಯವು 50+ ಭಾಷಾ ಭಾಷಾಂತರಗಳನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ, ಇದು ಡೌನ್‌ಲೋಡ್ ಗಾತ್ರವನ್ನು ದ್ರುಷ್ಟಿಗೋಚರವಾಗಿ ಹೆಚ್ಚಿಸುತ್ತದೆ. ಭಾಷಾಂತರಗಳು ಇಲ್ಲದೆ ಕ್ಲೋನ್ ಮಾಡಲು, ಸ್ಫರ್ಸ್ ಚೆಕೌಟ್ ಬಳಸಿ:
+> ಈ ರೆಪೊಸಿಟರಿಯಲ್ಲಿ 50ಕ್ಕೂ ಹೆಚ್ಚು ಭಾಷೆಗಳ ಅನುವಾದಗಳಿದ್ದು, ಇದರಿಂದ ಡೌನ್‌ಲೋಡ್ ಗಾತ್ರ ಗಣನೀಯವಾಗಿ ಹೆಚ್ಚುತ್ತದೆ. ಅನುವಾದಗಳಿಲ್ಲದೆ ಕ್ಲೋನ್ ಮಾಡಲು, sparse checkout ಬಳಸಿ:
 >
-> **ಬ್ಯಾಷ್ / macOS / ಲಿನಕ್ಸ್:**
+> **Bash / macOS / Linux:**
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/ai-agents-for-beginners.git
 > cd ai-agents-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
 >
-> **CMD (ವಿಂಡೋಸ್):**
+> **CMD (Windows):**
 > ```cmd
 > git clone --filter=blob:none --sparse https://github.com/microsoft/ai-agents-for-beginners.git
 > cd ai-agents-for-beginners
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> ಇದು ನಿಮಗೆ ಪಾಠ್ಯಕ್ರಮವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಬೇಕಾದ ಎಲ್ಲವನ್ನೂ ನೀಡುತ್ತದೆ, ಬಹಳ ವೇಗವಾದ ಡೌನ್‌ಲೋಡ್ ಜೊತೆಗೆ.
+> ಇದರಿಂದ ಹೆಚ್ಚು ವೇಗವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗಿ, ಕೋರ್ಸ್ ಪೂರ್ಣಗೊಳಿಸಲು ಬೇಕಾದ ಎಲ್ಲವೂ ನಿಮಗೆ ದೊರೆಯುತ್ತದೆ.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**ಹೆಚ್ಚು ಭಾಷಾ ಆಯ್ಕೆಗಳಿಗೆ, [Co-op Translator ಸ್ವೀಕೃತ ಭಾಷೆಗಳು](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) ನೋಡಿ.**
+**ಹೆಚ್ಚುವರಿ ಭಾಷಾ ಆಯ್ಕೆಗಳಿಗಾಗಿ, [Co-op Translator ಬೆಂಬಲಿಸುವ ಭಾಷೆಗಳು](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) ನೋಡಿ.**
 
-[![GitHub ವಾಚರ್ಸ್](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
-[![GitHub ಫಾರ್ಕ್ಸ್](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
-[![GitHub ಸ್ಟಾರ್ಸ್](https://img.shields.io/github/stars/microsoft/ai-agents-for-beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/ai-agents-for-beginners/stargazers/?WT.mc_id=academic-105485-koreyst)
+[![GitHub ವೀಕ್ಷಕರು](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
+[![GitHub ಫೋರ್ಕ್‌ಗಳು](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
+[![GitHub ಸ್ಟಾರ್‌ಗಳು](https://img.shields.io/github/stars/microsoft/ai-agents-for-beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/ai-agents-for-beginners/stargazers/?WT.mc_id=academic-105485-koreyst)
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/ATgtXmAS5D)](https://discord.com/invite/ATgtXmAS5D)
 
 
-## 🌱 ಪ್ರಾರಂಭ
+## 🌱 ಪ್ರಾರಂಭಿಸುವುದು
 
-ಈ ಪಾಠ್ಯಕ್ರಮದಲ್ಲಿ AI ಏಜೆಂಟ್ಗಳನ್ನು ನಿರ್ಮಿಸುವ ಮೂಲಭೂತ ವಿಷಯಗಳು ಒಳಗೊಂಡಿವೆ. ಪ್ರತಿ ಪಾಠ್ಯವು ತನ್ನದೇ ವಿಷಯವನ್ನು ಒಳಗೊಂಡಿದೆ, ಆದ್ದರಿಂದ ನೀವು ಇಚ್ಛಿಸುವ ಸ್ಥಳದಿಂದ ಪ್ರಾರಂಭಿಸಬಹುದು!
+ಈ ಕೋರ್ಸ್‌ನಲ್ಲಿ AI ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವ ಮೂಲಭೂತ ಅಂಶಗಳನ್ನು ಒಳಗೊಂಡ ಪಾಠಗಳಿವೆ. ಪ್ರತಿಯೊಂದು ಪಾಠವೂ ತನ್ನದೇ ಆದ ವಿಷಯವನ್ನು ಒಳಗೊಂಡಿದೆ; ಆದ್ದರಿಂದ ನಿಮಗೆ ಇಷ್ಟವಾದಲ್ಲಿಂದ ಪ್ರಾರಂಭಿಸಿ!
 
-ಈ ಪಾಠ್ಯಕ್ರಮಕ್ಕೆ ಬಹುಭಾಷಾ ಬೆಂಬಲವಿದೆ. ನಮ್ಮ [ಲಭ್ಯವಿರುವ ಭಾಷೆಗಳು ಇಲ್ಲಿ](#-multi-language-support) ನೋಡಿ.
+ಈ ಕೋರ್ಸ್‌ಗೆ ಬಹುಭಾಷಾ ಬೆಂಬಲವಿದೆ. ನಮ್ಮ [ಲಭ್ಯವಿರುವ ಭಾಷೆಗಳನ್ನು ಇಲ್ಲಿ](#-multi-language-support) ನೋಡಿ. 
 
-ನೀವು ಮೊದಲ ಬಾರಿಗೆ ಜನರೆಟಿವ್ AI ಮಾದರಿಗಳೊಂದಿಗೆ ನಿರ್ಮಿಸುವಾಗ, ನಮ್ಮ [ಶೈಶವಿಕರಿಗಾಗಿ ಜನರೆಟಿವ್ AI](https://aka.ms/genai-beginners) ಪಾಠ್ಯಕ್ರಮವನ್ನು ನೋಡಿ, ಇದು GenAI ಬಳಸಿ ನಿರ್ಮಾಣದ 21 ಪಾಠ್ಯಗಳನ್ನು ಒಳಗೊಂಡಿದೆ.
+ಸೂಚಿಸಲಾದ ಕಲಿಕಾ ಮಾರ್ಗ ಮತ್ತು ಪ್ರತಿ ಪಾಠದ ಪರಿಶೀಲನಾ ಸೂಚನೆಗಳಿಗಾಗಿ, [ಅಧ್ಯಯನ ಮಾರ್ಗದರ್ಶಿ](./STUDY_GUIDE.md) ನೋಡಿ.
 
-ಈ ಸಂಗ್ರಹಾಲಯವನ್ನು [ನಕ್ಷತ್ರ (🌟) ದಯವಿಟ್ಟು ನೀಡಿ](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) ಮತ್ತು [ಫಾರ್ಕ್ ಮಾಡಿ](https://github.com/microsoft/ai-agents-for-beginners/fork) ಕೋಡ್ ನಡೆಸಲು.
+ಜನರೇಟಿವ್ AI ಮಾದರಿಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುವುದು ಇದೇ ಮೊದಲ ಬಾರಿಯಾಗಿದ್ದರೆ, GenAI ಬಳಸಿಕೊಂಡು ನಿರ್ಮಿಸುವ ಕುರಿತು 21 ಪಾಠಗಳನ್ನು ಒಳಗೊಂಡಿರುವ ನಮ್ಮ [ಆರಂಭಿಕರಿಗಾಗಿ ಜನರೇಟಿವ್ AI](https://aka.ms/genai-beginners) ಕೋರ್ಸ್ ನೋಡಿ.
 
-### ಇತರ ಕಲಿಕೆದಾರರನ್ನು ಭೇಟಿ ಮಾಡಿ, ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ಪಡೆಯಿರಿ
+ಕೋಡ್ ಚಲಾಯಿಸಲು [ಈ ರೆಪೊಗೆ ಸ್ಟಾರ್ (🌟) ನೀಡಿ](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) ಮತ್ತು [ಈ ರೆಪೊವನ್ನು ಫೋರ್ಕ್ ಮಾಡಲು](https://github.com/microsoft/ai-agents-for-beginners/fork) ಮರೆಯಬೇಡಿ.
 
-ನೀವು ಅಡ್ಡಿಪಡಿಸಿದರೆ ಅಥವಾ AI ಏಜೆಂಟ್ಗಳ ನಿರ್ಮಾಣದ ಬಗ್ಗೆ ಯಾವುದೇ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ, ನಮ್ಮ ಮೀಸಲಾದ ಡಿಸ್ಕೋರ್ಡ್ ಚಾನೆಲ್ಲಿ ಸೇರಿಕೊಳ್ಳಿ [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord).
+### ಇತರ ಕಲಿಯುವವರನ್ನು ಭೇಟಿ ಮಾಡಿ, ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ಪಡೆಯಿರಿ
 
-### ನಿಮಗೆ ಬೇಕಾದವು
+ನೀವು ಸಿಲುಕಿಕೊಂಡರೆ ಅಥವಾ AI ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವ ಕುರಿತು ಯಾವುದೇ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ, [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord)ನಲ್ಲಿರುವ ನಮ್ಮ ಮೀಸಲಾದ Discord ಚಾನಲ್‌ಗೆ ಸೇರಿ.
 
-ಈ ಪಾಠ್ಯಕ್ರಮದ ಪ್ರತಿಯೊಂದು ಪಾಠ್ಯದಲ್ಲಿ ಕೋಡ್ ಉದಾಹರಣೆಗಳು ಇವೆ, ಅವುಗಳನ್ನು code_samples ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಕಾಣಬಹುದು. ನೀವು [ಈ ಸಂಗ್ರಹಾಲಯವನ್ನು ಫಾರ್ಕ್ ಮಾಡಿ](https://github.com/microsoft/ai-agents-for-beginners/fork) ನಿಮ್ಮ ಸೀಮಿತ ನಕಲನ್ನು ರಚಿಸಬಹುದು.
+### ನಿಮಗೆ ಬೇಕಾಗಿರುವುದು 
 
-ಈ ವ್ಯಾಯಾಮಗಳಲ್ಲಿ ಕೋಡ್ ಉದಾಹರಣೆಗಳು Microsoft Agent Framework ಅನ್ನು Microsoft Foundry Agent Service V2 ಜೊತೆಗೆ ಬಳಸುತ್ತವೆ:
+ಈ ಕೋರ್ಸ್‌ನ ಪ್ರತಿಯೊಂದು ಪಾಠದಲ್ಲೂ code_samples ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ದೊರೆಯುವ ಕೋಡ್ ಉದಾಹರಣೆಗಳಿವೆ. ನಿಮ್ಮದೇ ಪ್ರತಿಯನ್ನು ರಚಿಸಲು ನೀವು [ಈ ರೆಪೊವನ್ನು ಫೋರ್ಕ್ ಮಾಡಬಹುದು](https://github.com/microsoft/ai-agents-for-beginners/fork).  
 
-- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) - ಆಸುರೆ ಖಾತೆ ಅಗತ್ಯವಿದೆ
+ಮುಖ್ಯ Python ನೋಟ್‌ಬುಕ್‌ಗಳು ನಿಮ್ಮ Jupyter ಕರ್ನಲ್‌ನಲ್ಲಿ Microsoft Agent Framework ಏಜೆಂಟ್‌ಗಳನ್ನು ಚಲಾಯಿಸುತ್ತವೆ ಮತ್ತು Microsoft Foundry ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ Responses API ಅನ್ನು ಕರೆಯುತ್ತವೆ. ನೋಟ್‌ಬುಕ್ ಚಲಾಯಿಸುವುದರಿಂದ ಏಜೆಂಟ್ ನಿಯೋಜನೆಯಾಗುವುದಿಲ್ಲ. ನಂತರದ ಪಾಠಗಳಲ್ಲಿ ನಿರ್ವಹಿತ ಪ್ರಾಂಪ್ಟ್ ಏಜೆಂಟ್‌ಗಳು ಮತ್ತು ನಿಮ್ಮದೇ ಕೋಡ್ ಅನ್ನು ಹೋಸ್ಟ್ ಮಾಡಲಾದ ಏಜೆಂಟ್ ಆಗಿ ನಿಯೋಜಿಸುವುದು ಸೇರಿವೆ.
 
-ಈ ಪಾಠ್ಯಕ್ರಮವು ಕೆಳಗಿನ Microsoft AI ಏಜೆಂಟ್ ಪರಿಕಲ್ಪನೆಗಳು ಮತ್ತು ಸೇವೆಗಳನ್ನು ಬಳಸುತ್ತದೆ:
+- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — ಕ್ಲೌಡ್ ಉದಾಹರಣೆಗಳಿಗಾಗಿ Azure ಚಂದಾದಾರಿಕೆ ಅಗತ್ಯವಿದೆ. ವೈಯಕ್ತಿಕ Microsoft ಖಾತೆಯನ್ನು ಬಳಸಬಹುದು; ಕೆಲಸದ ಅಥವಾ ಶಾಲೆಯ ಖಾತೆ ಮತ್ತು ಹೊಸ ಟೆನಂಟ್ ಅಗತ್ಯವಿಲ್ಲ. ಸೈನ್-ಇನ್ ಮತ್ತು ಪ್ರಾಜೆಕ್ಟ್ ಪ್ರವೇಶಕ್ಕಾಗಿ [ಕೋರ್ಸ್ ಸೆಟಪ್](./00-course-setup/README.md) ನೋಡಿ.
+
+ಈ ಕೋರ್ಸ್ Microsoftನ ಕೆಳಗಿನ AI ಏಜೆಂಟ್ ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳು ಮತ್ತು ಸೇವೆಗಳನ್ನು ಬಳಸುತ್ತದೆ:
 
 - [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/agent-framework/overview/)
-- [Microsoft Foundry Agent Service V2](https://aka.ms/ai-agents-beginners/ai-agent-service)
+- [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 
-ಕೆಲವು ಕೋಡ್ ಉದಾಹರಣೆಗಳು ಮಿನಿಮ್ಯಾಕ್ಸ್ (https://platform.minimaxi.com/) ಮುಂತಾದ OpenAI-ಸಮ<|vq_clip_5572|><|vq_clip_3736|><|vq_clip_13271|><|vq_clip_12029|><|vq_clip_11889|><|vq_clip_4814|><|vq_clip_15196|><|vq_clip_3367|><|vq_clip_7099|><|vq_clip_7633|><|vq_clip_10291|><|vq_clip_11450|><|vq_clip_4425|><|vq_clip_3168|><|vq_clip_186|><|vq_clip_13452|><|vq_clip_2674|><|vq_clip_7902|><|vq_clip_15531|><|vq_clip_10787|><|vq_clip_13436|><|vq_clip_12141|><|vq_clip_2926|><|vq_clip_13814|><|vq_clip_1557|><|vq_clip_13283|><|vq_clip_1715|><|vq_clip_12239|><|vq_clip_94|><|vq_clip_10252|><|vq_clip_12468|><|vq_clip_15143|><|vq_clip_10338|><|vq_clip_12028|><|vq_clip_9053|><|vq_clip_6458|><|vq_clip_5819|><|vq_clip_4630|><|vq_clip_14325|><|vq_clip_8744|><|vq_clip_10727|><|vq_clip_4565|><|vq_clip_8826|><|vq_clip_11731|><|vq_clip_1581|><|vq_clip_8837|><|vq_clip_5997|><|vq_clip_99|><|vq_clip_13294|><|vq_clip_1956|><|vq_clip_5869|><|vq_clip_6206|><|vq_clip_3834|><|vq_clip_12528|><|vq_clip_7128|><|vq_clip_10360|><|vq_clip_13522|><|vq_clip_11725|><|vq_clip_3524|><|vq_clip_6036|><|vq_clip_689|><|vq_clip_988|><|vq_clip_3240|><|vq_clip_10736|> rolite ಮಾಡುತ್ತಿರುವ ಮಿನಿಮ್ಯಾಕ್ಸ್ (204K ಟೋಕನ್‌ಗಳ ವರೆಗಿನ ದೊಡ್ಡ ಕಾಂಟೆಕ್ಸ್ಟ್ ಮಾದರಿಗಳನ್ನು ನೀಡುತ್ತದೆ) ಮುಂತಾದ ಪರಿವರ್ಗಗಳನ್ನು ಸಹ ಬೆಂಬಲಿಸುತ್ತದೆ. ಸಂರಚನಾ ವಿವರಗಳಿಗಾಗಿ [ಪಾಠ್ಯಕ್ರಮದ ಸೆಟ್‌ಅಪ್](./00-course-setup/README.md) ನೋಡಿ.
+ಕೆಲವು ಕೋಡ್ ಉದಾಹರಣೆಗಳು [MiniMax](https://platform.minimaxi.com/)ನಂತಹ ಪರ್ಯಾಯ OpenAI-ಹೊಂದಾಣಿಕೆಯ ಪೂರೈಕೆದಾರರನ್ನೂ ಬೆಂಬಲಿಸುತ್ತವೆ; ಇದು ದೊಡ್ಡ ಸಂದರ್ಭದ ಮಾದರಿಗಳನ್ನು (204K ಟೋಕನ್‌ಗಳವರೆಗೆ) ಒದಗಿಸುತ್ತದೆ. ಸಂರಚನೆಯ ವಿವರಗಳಿಗಾಗಿ [ಕೋರ್ಸ್ ಸೆಟಪ್](./00-course-setup/README.md) ನೋಡಿ.
 
-ಈ ಪಾಠ್ಯಕ್ರಮಕ್ಕಾಗಿರುವ ಕೋಡ್ ಅನ್ನು ನಿರ್ವಹಿಸುವ ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿಗಾಗಿ, [ಪಾಠ್ಯಕ್ರಮದ ಸೆಟ್‌ಅಪ್](./00-course-setup/README.md) ಗೆ ಭೇಟಿ ನೀಡಿ.
+ಈ ಕೋರ್ಸ್‌ನ ಕೋಡ್ ಚಲಾಯಿಸುವ ಕುರಿತು ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ, [ಕೋರ್ಸ್ ಸೆಟಪ್](./00-course-setup/README.md)ಗೆ ಹೋಗಿ.
 
-## 🙏 ಸಹಾಯ ಮಾಡಲು ಇಚ್ಛಿಸುತ್ತೀರಾ?
+## 🙏 ಸಹಾಯ ಮಾಡಲು ಬಯಸುತ್ತೀರಾ?
 
-ನಿಮ್ಮ ಬಳಿ ಸಲಹೆಗಳಿವೆಯೇ ಅಥವಾ ವ್ಯಾಕರಣ ಅಥವಾ ಕೋಡ್ ದೋಷಗಳನ್ನು ಕಂಡುಹಿಡಿದಿದ್ದೀರಾ? ದಯವಿಟ್ಟು [ಸಮಸ್ಯೆ ಏರಿಸಿ](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) ಅಥವಾ [ಪುಲ್ ಕೋರಿಕೆ ಸೃಷ್ಟಿಸಿ](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
-
-
-
-## 📂 ಪ್ರತಿಯೊಂದು ಪಾಠ್ಯದಲ್ಲಿ ಇದೆ
-
-- README ನಲ್ಲಿ ತರುವುದಾದ ಒಂದು ಬರಹ ಪಾಠ ಮತ್ತು ಒಂದು ಚಿಕ್ಕ ವೀಡಿಯೊ
-- Microsoft Agent Framework ಮತ್ತು Microsoft Foundry ಬಳಸಿ ಪೈಥಾನ್ ಕೋಡ್ ಉದಾಹರಣೆಗಳು
-- ನಿಮ್ಮ ಕಲಿಕೆಯನ್ನು ಮುಂದುವರಿಸಲು ಹೆಚ್ಚುವರಿ ಸಂಪನ್ಮೂಲಗಳಿಗೆ ಲಿಂಕ್ಸ್
+ನಿಮಗೆ ಸಲಹೆಗಳಿವೆಯೇ ಅಥವಾ ಕಾಗುಣಿತ ಅಥವಾ ಕೋಡ್ ದೋಷಗಳು ಕಂಡುಬಂದಿವೆಯೇ? [ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) ಅಥವಾ [ಪುಲ್ ವಿನಂತಿಯನ್ನು ರಚಿಸಿ](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 
-## 🗃️ ಪಾಠ್ಯಗಳು
 
-| **ಪಾಠ್ಯ**                                   | **ಬರಹ ಮತ್ತು ಕೋಡ್**                                    | **ವೀಡಿಯೋ**                                                  | **ಹೆಚ್ಚುವರಿ ಕಲಿಕೆ**                                                                     |
+## 📂 ಪ್ರತಿಯೊಂದು ಪಾಠದಲ್ಲಿರುವವು
+
+- ಲಭ್ಯವಿದ್ದಲ್ಲಿ ವೀಡಿಯೊ ಸಹಿತ, ಅದರ READMEಯಲ್ಲಿರುವ ಲಿಖಿತ ಪಾಠ
+- Python ಮತ್ತು/ಅಥವಾ .NET ಕೋಡ್ ಉದಾಹರಣೆಗಳು; ಹೆಚ್ಚಿನ ಕ್ಲೌಡ್ Python ಉದಾಹರಣೆಗಳು Microsoft Foundry ಜೊತೆಗೆ Microsoft Agent Framework ಅನ್ನು ಬಳಸುತ್ತವೆ
+- ನಿಮ್ಮ ಕಲಿಕೆಯನ್ನು ಮುಂದುವರಿಸಲು ಹೆಚ್ಚುವರಿ ಸಂಪನ್ಮೂಲಗಳ ಲಿಂಕ್‌ಗಳು
+
+
+## 🗃️ ಪಾಠಗಳು
+
+| **ಪಾಠ**                                   | **ಪಠ್ಯ ಮತ್ತು ಕೋಡ್**                                    | **ವೀಡಿಯೊ**                                                  | **ಹೆಚ್ಚುವರಿ ಕಲಿಕೆ**                                                                     |
 |----------------------------------------------|----------------------------------------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| AI ಏಜೆಂಟ್ಗಳು ಮತ್ತು ಏಜೆಂಟ್ ಬಳಕೆ ಪ್ರಕರಣಗಳಿಗೆ ಪರಿಚಯ       | [ಲಿಂಕ್](./01-intro-to-ai-agents/README.md)          | [ವೀಡಿಯೋ](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| AI ಏಜೆಂಟಿ ಪರಿಕಲ್ಪನೆಗಳನ್ನು ಅನ್ವೇಷಿಸುವುದು              | [ಲಿಂಕ್](./02-explore-agentic-frameworks/README.md)  | [ವೀಡಿಯೋ](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| AI ಏಜೆಂಟಿ ವಿನ್ಯಾಸ نمونಾಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು     | [ಲಿಂಕ್](./03-agentic-design-patterns/README.md)     | [ವೀಡಿಯೋ](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| ಉಪಕರಣ ವಿನ್ಯಾಸ نمೂನೆ                      | [ಲಿಂಕ್](./04-tool-use/README.md)                    | [ವೀಡಿಯೋ](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| ಏಜೆಂಟಿ RAG                                  | [ಲಿಂಕ್](./05-agentic-rag/README.md)                 | [ವೀಡಿಯೋ](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| ವಿಶ್ವಾಸಾರ್ಹ AI ಏಜೆಂಟ್ಗಳನ್ನು ನಿರ್ಮಿಸುವುದು               | [ಲಿಂಕ್](./06-building-trustworthy-agents/README.md) | [ವೀಡಿಯೋ](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| ಯೋಜನೆ ವಿನ್ಯಾಸ نمೂನೆ                      | [ಲಿಂಕ್](./07-planning-design/README.md)             | [ವೀಡಿಯೋ](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| ಬಹು ಏಜೆಂಟ್ ವಿನ್ಯಾಸ نمೂನೆ                   | [ಲಿಂಕ್](./08-multi-agent/README.md)                 | [ವೀಡಿಯೋ](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| ಮೆಟಾಕಾಗ್ನಿಷನ್ ವಿನ್ಯಾಸ نمೂನೆ                 | [ಲಿಂಕ್](./09-metacognition/README.md)               | [ವೀಡಿಯೋ](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| ಉತ್ಪಾದನೆಯಲ್ಲಿ AI ಏಜೆಂಟ್‌ಗಳು                      | [ಲಿಂಕ್](./10-ai-agents-production/README.md)        | [ವೀಡಿಯೋ](https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| ಏಜೆಂಟಿ ಪ್ರೋಟೋಕಾಲ್‌ಗಳನ್ನು ಬಳಸುವುದು (MCP, A2A ಮತ್ತು NLWeb) | [ಲಿಂಕ್](./11-agentic-protocols/README.md)           | [ವೀಡಿಯೋ](https://youtu.be/X-Dh9R3Opn8)                                 | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| AI ಏಜೆಂಟ್‌ಗಳಿಗೆ ಸಂಧರ್ಭ ಇಂಜಿನಿಯರಿಂಗ್            | [ಲಿಂಕ್](./12-context-engineering/README.md)         | [ವೀಡಿಯೋ](https://youtu.be/F5zqRV7gEag)                                 | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| ಏಜೆಂಟಿ ಮೆಮೊರಿಯನ್ನು ನಿರ್ವಹಿಸುವುದು                      | [ಲಿಂಕ್](./13-agent-memory/README.md)     |      [ವೀಡಿಯೋ](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
+| AI ಏಜೆಂಟ್‌ಗಳ ಪರಿಚಯ ಮತ್ತು ಏಜೆಂಟ್ ಬಳಕೆಯ ಸಂದರ್ಭಗಳು       | [ಲಿಂಕ್](./01-intro-to-ai-agents/README.md)          | [ವೀಡಿಯೊ](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| AI ಏಜೆಂಟಿಕ್ ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳ ಅನ್ವೇಷಣೆ              | [ಲಿಂಕ್](./02-explore-agentic-frameworks/README.md)  | [ವೀಡಿಯೊ](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| AI ಏಜೆಂಟಿಕ್ ವಿನ್ಯಾಸ ಮಾದರಿಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು     | [ಲಿಂಕ್](./03-agentic-design-patterns/README.md)     | [ವೀಡಿಯೊ](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ಉಪಕರಣ ಬಳಕೆ ವಿನ್ಯಾಸ ಮಾದರಿ                      | [ಲಿಂಕ್](./04-tool-use/README.md)                    | [ವೀಡಿಯೊ](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ಏಜೆಂಟಿಕ್ RAG                                  | [ಲಿಂಕ್](./05-agentic-rag/README.md)                 | [ವೀಡಿಯೊ](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ವಿಶ್ವಾಸಾರ್ಹ AI ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವುದು               | [ಲಿಂಕ್](./06-building-trustworthy-agents/README.md) | [ವೀಡಿಯೊ](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ಯೋಜನೆ ವಿನ್ಯಾಸ ಮಾದರಿ                      | [ಲಿಂಕ್](./07-planning-design/README.md)             | [ವೀಡಿಯೊ](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ಬಹು-ಏಜೆಂಟ್ ವಿನ್ಯಾಸ ಮಾದರಿ                   | [ಲಿಂಕ್](./08-multi-agent/README.md)                 | [ವೀಡಿಯೊ](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ಮೆಟಾಕಾಗ್ನಿಷನ್ ವಿನ್ಯಾಸ ಮಾದರಿ                 | [ಲಿಂಕ್](./09-metacognition/README.md)               | [ವೀಡಿಯೊ](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ಉತ್ಪಾದನಾ ಪರಿಸರದಲ್ಲಿ AI ಏಜೆಂಟ್‌ಗಳು                      | [ಲಿಂಕ್](./10-ai-agents-production/README.md)        | [ವೀಡಿಯೊ](https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl)  | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ಏಜೆಂಟಿಕ್ ಪ್ರೋಟೋಕಾಲ್‌ಗಳನ್ನು ಬಳಸುವುದು (MCP, A2A ಮತ್ತು NLWeb) | [ಲಿಂಕ್](./11-agentic-protocols/README.md)           | [ವೀಡಿಯೊ](https://youtu.be/X-Dh9R3Opn8)                                 | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| AI ಏಜೆಂಟ್‌ಗಳಿಗಾಗಿ ಸಂದರ್ಭ ಎಂಜಿನಿಯರಿಂಗ್            | [ಲಿಂಕ್](./12-context-engineering/README.md)         | [ವೀಡಿಯೊ](https://youtu.be/F5zqRV7gEag)                                 | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ಏಜೆಂಟಿಕ್ ಸ್ಮೃತಿಯನ್ನು ನಿರ್ವಹಿಸುವುದು                      | [ಲಿಂಕ್](./13-agent-memory/README.md)     |      [ವೀಡಿಯೊ](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
 | Microsoft Agent Framework ಅನ್ನು ಅನ್ವೇಷಿಸುವುದು                         | [ಲಿಂಕ್](./14-microsoft-agent-framework/README.md)                            |                                                            |                                                                                        |
-| ಕಂಪ್ಯೂಟರ್ ಬಳಕೆದಾರ ಏಜೆಂಟ್‌ಗಳು (CUA) ನಿರ್ಮಿಸುವುದು           | [ಲಿಂಕ್](./15-browser-use/README.md)     |                                                            | [ಲಿಂಕ್](https://docs.browser-use.com/examples/templates/playwright-integration)         |
-| ವ್ಯಾಪಕ ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿಯೋಜಿಸುವುದು                    | [ಲಿಂಕ್](./16-deploying-scalable-agents/README.md) |                                                    | [ಲಿಂಕ್](https://learn.microsoft.com/azure/ai-foundry/agents/overview)                   |
-| ಸ್ಥಳೀಯ AI ಏಜೆಂಟ್‌ಗಳನ್ನು ರಚಿಸುವುದು                     | [ಲಿಂಕ್](./17-creating-local-ai-agents/README.md)  |                                                    | [ಲಿಂಕ್](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)                    |
-| AI ಏಜೆಂಟ್ಗಳನ್ನು ಭದ್ರಗೊಳಿಸುವುದು                           | [ಲಿಂಕ್](./18-securing-ai-agents/README.md)  |                                                            | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| ಕಂಪ್ಯೂಟರ್ ಬಳಕೆ ಏಜೆಂಟ್‌ಗಳನ್ನು (CUA) ನಿರ್ಮಿಸುವುದು           | [ಲಿಂಕ್](./15-browser-use/README.md)     |                                                            | [ಲಿಂಕ್](https://docs.browser-use.com/examples/templates/playwright-integration)         |
+| ವಿಸ್ತರಿಸಬಹುದಾದ ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿಯೋಜಿಸುವುದು                    | [ಲಿಂಕ್](./16-deploying-scalable-agents/README.md) |                                                    | [ಲಿಂಕ್](https://learn.microsoft.com/azure/foundry/agents/overview)                      |
+| ಸ್ಥಳೀಯ AI ಏಜೆಂಟ್‌ಗಳನ್ನು ರಚಿಸುವುದು                     | [ಲಿಂಕ್](./17-creating-local-ai-agents/README.md)  |                                                    | [ಲಿಂಕ್](https://learn.microsoft.com/azure/foundry-local/get-started)                   |
+| AI ಏಜೆಂಟ್‌ಗಳನ್ನು ಸುರಕ್ಷಿತಗೊಳಿಸುವುದು                           | [ಲಿಂಕ್](./18-securing-ai-agents/README.md)  |                                                            | [ಲಿಂಕ್](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 
-## 🎒 ಇತರ ಪಾಠ್ಯಕ್ರಮಗಳು
+## 🎒 ಇತರ ಕೋರ್ಸ್‌ಗಳು
 
-ನಮ್ಮ ತಂಡ ಇತರ ಪಾಠ್ಯಕ್ರಮಗಳನ್ನು ನಿರ್ಮಿಸುತ್ತದೆ! ನೋಡಿ:
+ನಮ್ಮ ತಂಡವು ಇತರ ಕೋರ್ಸ್‌ಗಳನ್ನೂ ಸಿದ್ಧಪಡಿಸುತ್ತದೆ! ಇವುಗಳನ್ನು ನೋಡಿ:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
-### ಲಾಂಗ್‌ಚೈನ್
-[![ಶೈಶವಿಕರಿಗಾಗಿ LangChain4j](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![ಶೈಶವಿಕರಿಗಾಗಿ LangChain.js](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![ಶೈಶವಿಕರಿಗಾಗಿ LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+### LangChain
+[![ಆರಂಭಿಕರಿಗಾಗಿ LangChain4j](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![ಆರಂಭಿಕರಿಗಾಗಿ LangChain.js](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![ಆರಂಭಿಕರಿಗಾಗಿ LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### ಅಝೂರ್ / ಎಡ್ಜ್ / MCP / ಏಜೆಂಟ್ಗಳು
-[![ಶೈಶವಿಕರಿಗಾಗಿ AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![ಶೈಶವಿಕರಿಗಾಗಿ ಎಡ್ಜ್ AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![ಶೈಶವಿಕರಿಗಾಗಿ MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![ಶೈಶವಿಕರಿಗಾಗಿ AI ಏಜೆಂಟ್ಗಳು](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / ಏಜೆಂಟ್‌ಗಳು
+[![ಆರಂಭಿಕರಿಗಾಗಿ AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ಆರಂಭಿಕರಿಗಾಗಿ Edge AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ಆರಂಭಿಕರಿಗಾಗಿ MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ಆರಂಭಿಕರಿಗಾಗಿ AI ಏಜೆಂಟ್‌ಗಳು](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### ಜನರೆಟಿವ್ AI ಸರಣಿ
+### ಜನರೇಟಿವ್ AI ಸರಣಿ
 [![ಆರಂಭಿಕರಿಗಾಗಿ ಜನರೇಟಿವ್ AI](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![ಜನರೇಟಿವ್ AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![ಜನರೇಟಿವ್ AI (ಜಾವಾ)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![ಜನರೇಟಿವ್ AI (ಜಾವಾಸ್ಕ್ರಿಪ್ಟ್)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+[![ಜನರೇಟಿವ್ AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![ಜನರೇಟಿವ್ AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### ಮೂಲ ಕಲಿಕೆ
-[![ಆರಂಭಿಕರಿಗಾಗಿ ಎಂಎಲ್](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![ಆರಂಭಿಕರಿಗಾಗಿ ಡೇಟಾ ವಿಜ್ಞಾನ](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![ಆರಂಭಿಕರಿಗಾಗಿ ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![ಆರಂಭಿಕರಿಗಾಗಿ ದತ್ತಾಂಶ ವಿಜ್ಞಾನ](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![ಆರಂಭಿಕರಿಗಾಗಿ AI](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![ಆರಂಭಿಕರಿಗಾಗಿ ಸಿಬರ್ಸುರಕ್ಷಣೆ](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![ಆರಂಭಿಕರಿಗಾಗಿ ವೆಬ್ ಡೆವ್](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![ಆರಂಭಿಕರಿಗಾಗಿ ಐಒಟಿ](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![ಆರಂಭಿಕರಿಗಾಗಿ ಎಕ್ಸ್ಆರ್ ಡೆವಲಪ್‌ಮೆಂಟ್](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ಆರಂಭಿಕರಿಗಾಗಿ ಸೈಬರ್‌ಸುರಕ್ಷತೆ](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![ಆರಂಭಿಕರಿಗಾಗಿ ವೆಬ್ ಅಭಿವೃದ್ಧಿ](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![ಆರಂಭಿಕರಿಗಾಗಿ IoT](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![ಆರಂಭಿಕರಿಗಾಗಿ XR ಅಭಿವೃದ್ಧಿ](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### ಕೋಪೈಲಟ್ ಸರಣಿ
-[![ಎಐ ಸಂಯೋಜಿತ ಪ್ರೋಗ್ರಾಮಿಂಗ್‌ಗೆ ಕೋಪೈಲಟ್](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![C#/.NET ಗೆ ಕೋಪೈಲಟ್](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![ಕೋಪೈಲಟ್ ಸಾಹಸ](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### Copilot ಸರಣಿ
+[![AI ಜೋಡಿ ಪ್ರೋಗ್ರಾಮಿಂಗ್‌ಗಾಗಿ Copilot](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot ಸಾಹಸ](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## 🌟 ಸಮುದಾಯ ಧನ್ಯವಾದಗಳು
+## 🌟 ಸಮುದಾಯಕ್ಕೆ ಕೃತಜ್ಞತೆಗಳು
 
-ಏಜೆಂಟಿಕ್ RAG ಅನ್ನು ತೋರಿಸುವ ಪ್ರಮುಖ ಕೋಡ್ ಉದಾಹರಣೆಗಳನ್ನು ಕೊಟ್ಟ [ಶಿವಂ ಗೋಯಲ್](https://www.linkedin.com/in/shivam2003/) ಅವರಿಗೆ ಧನ್ಯವಾದಗಳು.
+ಕೃತಜ್ಞತೆಗಳು [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) Agentic RAG ಅನ್ನು ಪ್ರದರ್ಶಿಸುವ ಪ್ರಮುಖ ಕೋಡ್ ಮಾದರಿಗಳನ್ನು ಕೊಡುಗೆ ನೀಡಿದ್ದಕ್ಕಾಗಿ. 
 
-## ಭಾಗವಹಿಸುವುದು
+## ಕೊಡುಗೆ ನೀಡುವುದು
 
-ಈ ಯೋಜನೆ ಕೊಡುಗೆಗಳು ಮತ್ತು ಸೂಚನೆಗಳನ್ನು ಸ್ವಾಗತಿಸುತ್ತದೆ. ಬಹು بولಿಸುತ್ತದೆ ನೀವು ಒಪ್ಪಿಗೆ ನೀಡುವ 
-ಕೊಡುಗೆದಾರರ ಪರವಾನಗಿ ಒಪ್ಪಂದ (CLA) ಇದನ್ನು ನೀವು ನೀಡಬೇಕಾಗುತ್ತದೆ ಮತ್ತು ನಿಜವಾಗಿಯೂ ಕೊಡಲು ಹಕ್ಕು ಹೊಂದಿದ್ದು
-ನಮಗೆ ನೀಡುವುದು ಎಂದು ಭರವಸೆ ನೀಡಬೇಕು. ವಿವರಗಳಿಗೆ ಭೇಟಿ ನೀಡಿ <https://cla.opensource.microsoft.com>.
+ಈ ಯೋಜನೆಗೆ ಕೊಡುಗೆಗಳು ಮತ್ತು ಸಲಹೆಗಳು ಸ್ವಾಗತಾರ್ಹ. ಹೆಚ್ಚಿನ ಕೊಡುಗೆಗಳಿಗೆ ನೀವು ಒಪ್ಪಿಕೊಳ್ಳಬೇಕಾಗುತ್ತದೆ ಒಂದು
+ಕೊಡುಗೆದಾರ ಪರವಾನಗಿ ಒಪ್ಪಂದ (CLA) ಅದರ ಮೂಲಕ ನಿಮಗೆ ನಮಗೆ ಕೊಡುಗೆ ನೀಡುವ ಹಕ್ಕಿದೆ ಮತ್ತು ನೀವು ನಿಜವಾಗಿಯೂ ಅದನ್ನು ನೀಡುತ್ತೀರಿ ಎಂದು ಘೋಷಿಸುತ್ತೀರಿ
+ನಿಮ್ಮ ಕೊಡುಗೆಯನ್ನು ಬಳಸುವ ಹಕ್ಕುಗಳು. ವಿವರಗಳಿಗಾಗಿ, ಭೇಟಿ ನೀಡಿ <https://cla.opensource.microsoft.com>.
 
-ನೀವು ಪುಲ್ ವಿನಂತಿ ಸಲ್ಲಿಸಿದಾಗ, CLA ಬಾಟ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿಮ್ಮಿಂದ CLA ಬೇಕೋ ಇಲ್ಲವೋ ನಿರ್ಧರಿಸಿ
-PR ಅನ್ನು ಸೂಕ್ತವಾಗಿ ಅಲಂಕರಿಸುತ್ತದೆ (ಉದಾ., ಸ್ಥಿತಿ ಪರಿಶೀಲನೆ, ಕಾಮೆಂಟ್). ಕೇವಲ ಬಾಟ್ ನೀಡಿದ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ.
-ನೀವು ಎಲ್ಲ ರೆಪೋಗಳಲ್ಲಿಯೂ ಒಂದು ಬಾರಿ ಇದನ್ನು ಮಾಡಬೇಕು.
+ನೀವು ಪುಲ್ ರಿಕ್ವೆಸ್ಟ್ ಸಲ್ಲಿಸಿದಾಗ, CLA ಬಾಟ್ ನಿಮಗೆ ಒದಗಿಸಬೇಕಾದುದೇ ಎಂದು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಧರಿಸುತ್ತದೆ
+ಒಂದು CLA ಮತ್ತು PR ಅನ್ನು ಸೂಕ್ತವಾಗಿ ಗುರುತಿಸುತ್ತದೆ (ಉದಾ., ಸ್ಥಿತಿ ಪರಿಶೀಲನೆ, ಕಾಮೆಂಟ್). ಬಾಟ್ ನೀಡುವ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ
+ಇದನ್ನು ಬಳಸುವ ನಮ್ಮ ಎಲ್ಲ ರೆಪೊಗಳಾದ್ಯಂತ ನೀವು ಇದನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ಮಾಡಬೇಕಾಗುತ್ತದೆ.
 
-ಈ ಯೋಜನೆ [ಮೈಕ್ರೋಸಾಫ್ಟ್ ಓಪನ್ ಸೋರ್ಸ್ ಕೋಡ್ ಆಫ್ ಕೊಂಡಕ್ಟ್](https://opensource.microsoft.com/codeofconduct/)ನ್ನು ಅಳವಡಿಸಿಕೊಂಡಿದೆ.
-ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ [ಕೋಡ್ ಆಫ್ ಕೊಂಡಕ್ಟ್ FAQ](https://opensource.microsoft.com/codeofconduct/faq/) ನೋಡಿ ಅಥವಾ
-ಕಿತ್ತಳೆಗಳು ಅಥವಾ ಪ್ರಶ್ನೆಗಳಿಗೆ [opencode@microsoft.com](mailto:opencode@microsoft.com) ಸಂಪರ್ಕಿಸಿ.
+ಈ ಯೋಜನೆಯು ಅಂಗೀಕರಿಸಿರುವುದು [Microsoft ಮುಕ್ತ ಮೂಲ ನಡವಳಿಕೆ ಸಂಹಿತೆ](https://opensource.microsoft.com/codeofconduct/).
+ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ ನೋಡಿ [ನಡವಳಿಕೆ ಸಂಹಿತೆಯ FAQ](https://opensource.microsoft.com/codeofconduct/faq/) ಅಥವಾ
+ಸಂಪರ್ಕಿಸಿ [opencode@microsoft.com](mailto:opencode@microsoft.com) ಹೆಚ್ಚುವರಿ ಪ್ರಶ್ನೆಗಳು ಅಥವಾ ಅಭಿಪ್ರಾಯಗಳಿದ್ದರೆ.
 
-## ಟ್ರೇಡ್‌ಮಾರ್ಕ್‌ಗಳು
+## ವ್ಯಾಪಾರಮುದ್ರೆಗಳು
 
-ಈ ಯೋಜನೆದಲ್ಲಿ ಯೋಜನೆಗಳು, ಉತ್ಪನ್ನಗಳು ಅಥವಾ ಸೇವೆಗಳ ಟ್ರೇಡ್‌ಮಾರ್ಕ್‌ಗಳು ಅಥವಾ ಲೋಗೋಗಳಿರಬಹುದು. ಮೈಕ್ರೋಸಾಫ್ಟ್‌ನ
-ಅನುಮತಿಪತ್ರ ಹೊಂದಿದ ಟ್ರೇಡ್‌ಮಾರ್ಕ್ ಅಥವಾ ಲೋಗೋಗಳ ಬಳಕೆ
-[ಮೈಕ್ರೋಸಾಫ್ಟ್ ಟ್ರೇಡ್‌ಮಾರ್ಕ್ & ಬ್ರಾಂಡ್ ಮಾರ್ಗಸೂಚಿಗಳು](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general) ಅನುಸರಿಸಬೇಕು.
-ಈ ಯೋಜನೆಯ ಬದಲಾವಣೆಯುಳ್ಳ ಆವೃತ್ತಿಗಳಲ್ಲಿ ಮೈಕ್ರೋಸಾಫ್ಟ್ ಟ್ರೇಡ್‌ಮಾರ್ಕ್ ಅಥವಾ ಲೋಗೋಗಳ ಬಳಕೆ ಗೊಂದಲ ಉಂಟುಮಾಡಬಾರದೆಂದು ಅಥವಾ ಮೈಕ್ರೋಸಾಫ್ಟ್ ಪ್ರಾಯೋಜನೆಯನ್ನು ಸೂಚಿಸಬಾರದೆಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
-ತೃತೀಯ ಪಕ್ಷದ ಟ್ರೇಡ್‌ಮಾರ್ಕ್‌ಗಳ ಅಥವಾ ಲೋಗೋಗಳ ಬಳಕೆ ಆ ತೃತೀಯಪಕ್ಷದ ನಿಯಮಗಳಿಗೆ ಒಳಪಟ್ಟಿದೆ.
+ಈ ಯೋಜನೆಯಲ್ಲಿ ಯೋಜನೆಗಳು, ಉತ್ಪನ್ನಗಳು ಅಥವಾ ಸೇವೆಗಳ ವ್ಯಾಪಾರಮುದ್ರೆಗಳು ಅಥವಾ ಲೋಗೊಗಳು ಇರಬಹುದು. Microsoft ನ
+ವ್ಯಾಪಾರಮುದ್ರೆಗಳು ಅಥವಾ ಲೋಗೊಗಳ ಅಧಿಕೃತ ಬಳಕೆಯು
+[Microsoft ನ ವ್ಯಾಪಾರಮುದ್ರೆ ಮತ್ತು ಬ್ರ್ಯಾಂಡ್ ಮಾರ್ಗಸೂಚಿಗಳಿಗೆ](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
+ಈ ಯೋಜನೆಯ ಮಾರ್ಪಡಿಸಿದ ಆವೃತ್ತಿಗಳಲ್ಲಿ Microsoft ವ್ಯಾಪಾರಮುದ್ರೆಗಳು ಅಥವಾ ಲೋಗೊಗಳನ್ನು ಬಳಸುವುದರಿಂದ ಗೊಂದಲ ಉಂಟಾಗಬಾರದು ಅಥವಾ Microsoft ಪ್ರಾಯೋಜಕತ್ವ ನೀಡಿದೆ ಎಂಬ ಭಾವನೆ ಮೂಡಬಾರದು.
+ಮೂರನೇ ವ್ಯಕ್ತಿಗಳ ವ್ಯಾಪಾರಮುದ್ರೆಗಳು ಅಥವಾ ಲೋಗೊಗಳ ಯಾವುದೇ ಬಳಕೆಯು ಆ ಮೂರನೇ ವ್ಯಕ್ತಿಗಳ ನೀತಿಗಳಿಗೆ ಒಳಪಟ್ಟಿರುತ್ತದೆ.
 
 ## ಸಹಾಯ ಪಡೆಯುವುದು
 
 
-ನೀವು ಅಡಕೆಯಾಗಿದರೆ ಅಥವಾ AI ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ಮಿಸುವ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ, ಸೇರಿ:
+ನೀವು ಸಿಲುಕಿಕೊಂಡರೆ ಅಥವಾ AI ಆ್ಯಪ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವ ಕುರಿತು ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ, ಇಲ್ಲಿ ಸೇರಿ:
 
 [![Microsoft Foundry Discord](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
 
-ಉತ್ಪನ್ನ ಪ್ರತಿಕ್ರಿಯೆ ಅಥವಾ ದೋಷಗಳಿದ್ದರೆ, ತೆರೆಯಿರಿ:
+ಉತ್ಪನ್ನದ ಕುರಿತು ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಲು ಅಥವಾ ನಿರ್ಮಿಸುವಾಗ ಎದುರಾಗುವ ದೋಷಗಳನ್ನು ವರದಿ ಮಾಡಲು, ಇಲ್ಲಿ ಭೇಟಿ ನೀಡಿ:
 
 [![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 

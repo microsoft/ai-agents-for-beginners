@@ -1,88 +1,90 @@
-# 🔍 Microsoft Agent Framework అన్వేషణ - ప్రాథమిక ఏజెంట్ (.NET)
+# 🔍 Microsoft Agent Framework‌ను అన్వేషించడం - ప్రాథమిక Agent (.NET)
 
-## 📋 నేర్చుకునే లక్ష్యాలు
+## 📋 అభ్యసన లక్ష్యాలు
 
-ఈ ఉదాహరణ .NET లో ఒక ప్రాథమిక ఏజెంట్ అమలు ద్వారా Microsoft Agent Framework యొక్క ప్రాథమిక సూత్రాలను అన్వేషిస్తుంది. మీరు కోర్ ఏజెంటిక్ నమూనాలను నేర్చుకుని C# మరియు .NET ఎకోసిస్టమ్‌ను ఉపయోగించి ఇంటెలిజెంట్ ఏజెంట్స్ ఎలా పని చేస్తాయో అర్థం చేసుకుంటారు.
+ఈ ఉదాహరణ .NETలో ప్రాథమిక agent అమలు ద్వారా Microsoft Agent Framework యొక్క ప్రాథమిక భావనలను అన్వేషిస్తుంది. మీరు agentic నమూనాల మూల సూత్రాలను నేర్చుకుంటారు, అలాగే C# మరియు .NET ఎకోసిస్టమ్‌ను ఉపయోగించి తెలివైన agentలు అంతర్గతంగా ఎలా పనిచేస్తాయో అర్థం చేసుకుంటారు.
 
-### మీరు కనిపెడుతున్నవి
+### మీరు ఏమి తెలుసుకుంటారు
 
-- 🏗️ **ఏజెంట్ నిర్మాణం**: .NET లో AI ఏజెంట్ల ప్రాథమిక నిర్మాణాన్ని అర్థం చేసుకోవడం
-- 🛠️ **టూల్ ఇంటిగ్రేషన్**: ఏజెంట్లు సామర్థ్యాలను విస్తరించడానికి బయటి ఫంక్షన్లను ఎలా ఉపయోగిస్తాయో  
-- 💬 **संवाद ప్రవాహం**: మల్టీ-టర్న్ సంభాషణలు, కంటెక్స్ట్‌ను థ్రెడ్ నిర్వహణతో నిర్వహించడం
-- 🔧 **కన్ఫిగరేషన్ నమూనాలు**: .NET లో ఏజెంట్ సెటప్ మరియు నిర్వహణకు ఉత్తమ అభ్యాసాలు
+- 🏗️ **Agent నిర్మాణం**: .NETలో AI agentల ప్రాథమిక నిర్మాణాన్ని అర్థం చేసుకోవడం
+- 🛠️ **సాధనాల అనుసంధానం**: సామర్థ్యాలను విస్తరించడానికి agentలు బాహ్య ఫంక్షన్‌లను ఎలా ఉపయోగిస్తాయి  
+- 💬 **సంభాషణ ప్రవాహం**: సెషన్ నిర్వహణతో బహుళ-మలుపుల సంభాషణలు మరియు సందర్భాన్ని నిర్వహించడం
+- 🔧 **కాన్ఫిగరేషన్ నమూనాలు**: .NETలో agentల సెటప్ మరియు నిర్వహణకు ఉత్తమ పద్ధతులు
 
-## 🎯 ప్రధాన సూత్రాలు
+## 🎯 ఇందులోని ముఖ్య భావనలు
 
-### ఏజెంటిక్ ఫ్రేమ్‌వర్క్ సిద్ధాంతాలు
+### Agentic Framework సూత్రాలు
 
-- **ఆటోనోమీ**: ఏజెంట్లు .NET AI అభిసరణలతో స్వతంత్ర నిర్ణయాలు ఎలా తీసుకుంటాయో
-- **రిఅక్టివిటీ**: పరిసర మార్పులు మరియు వినియోగదారు ఇన్‌పుట్‌లకు స్పందించడం
-- **ప్రోఅక్టివిటీ**: లక్ష్యాలు మరియు సందర్భం ఆధారంగా ముందస్తు చర్యలు తీసుకోవడం
-- **సామాజిక సామర్థ్యం**: సహజ భాష ద్వారా సంభాషణ థ్రెడ్లతో ఇంటరాక్ట్ కావడం
+- **స్వయంప్రతిపత్తి**: .NET AI అబ్‌స్ట్రాక్షన్‌లను ఉపయోగించి agentలు స్వతంత్రంగా నిర్ణయాలు ఎలా తీసుకుంటాయి
+- **ప్రతిస్పందనాత్మకత**: పర్యావరణ మార్పులు మరియు వినియోగదారు ఇన్‌పుట్‌లకు స్పందించడం
+- **చొరవ**: లక్ష్యాలు మరియు సందర్భం ఆధారంగా ముందడుగు వేయడం
+- **సామాజిక సామర్థ్యం**: agent సెషన్‌లతో సహజ భాషలో పరస్పర చర్య చేయడం
 
 ### సాంకేతిక భాగాలు
 
-- **AIAgent**: ప్రాథమిక ఏజెంట్ వ్యవస్థాపన మరియు సంభాషణ నిర్వహణ (.NET)
-- **టూల్ ఫంక్షన్లు**: C# పద్ధతులు మరియు లక్షణాలతో ఏజెంట్ సామర్థ్యాలను విస్తరించడం
-- **Azure OpenAI ఇంటిగ్రేషన్**: Azure OpenAI Responses API ద్వారా భాషా నమూనాలను వినియోగించడం
-- **భద్రతా కాన్ఫిగరేషన్**: పర్యావరణ ఆధారిత ఎండ్‌పాయింట్ నిర్వహణ
+- **AIAgent**: ప్రధాన agent ఆర్కెస్ట్రేషన్ మరియు సంభాషణ నిర్వహణ (.NET)
+- **సాధన ఫంక్షన్‌లు**: C# మెథడ్‌లు మరియు అట్రిబ్యూట్‌లతో agent సామర్థ్యాలను విస్తరించడం
+- **Microsoft Foundry అనుసంధానం**: Microsoft Foundry Responses API ద్వారా భాషా మోడళ్లను ఉపయోగించడం
+- **సురక్షిత కాన్ఫిగరేషన్**: పర్యావరణ-ఆధారిత ఎండ్‌పాయింట్ నిర్వహణ
 
 ## 🔧 సాంకేతిక స్టాక్
 
-### కోర్ సాంకేతికతలు
+### ప్రధాన సాంకేతికతలు
 
 - Microsoft Agent Framework (.NET)
-- Azure OpenAI (Responses API) ఇంటిగ్రేషన్
-- Azure.AI.OpenAI క్లయింట్ నమూనాలు
-- DotNetEnv తో పర్యావరణ-ఆధారిత కాన్ఫిగరేషన్
+- Microsoft Foundry (Responses API) అనుసంధానం
+- Azure.AI.Projects క్లయింట్ నమూనాలు
+- ప్రాసెస్ పర్యావరణం నుండి పర్యావరణ-ఆధారిత కాన్ఫిగరేషన్
 
-### ఏజెంట్ సామర్థ్యాలు
+### Agent సామర్థ్యాలు
 
-- సహజ భాష అర్థం చేసుకోవడం మరియు జనరేషన్
-- C# లక్షణాలతో ఫంక్షన్ కాలింగ్ మరియు టూల్ వినియోగం
-- సంభాషణ సెషన్లతో సందర్భాన్ని అర్థం చేసుకుని స్పందనలు
-- డిపెండెన్సీ ఇంజెక్షన్ నమూనాలతో విస్తరించదగిన నిర్మాణం
+- సహజ భాషను అర్థం చేసుకోవడం మరియు రూపొందించడం
+- C# అట్రిబ్యూట్‌లతో ఫంక్షన్‌లను పిలవడం మరియు సాధనాలను ఉపయోగించడం
+- సంభాషణ సెషన్‌లతో సందర్భాన్ని పరిగణించే ప్రతిస్పందనలు
+- డిపెండెన్సీ ఇంజెక్షన్ నమూనాలతో విస్తరించగల నిర్మాణం
 
-## 📚 ఫ్రేమ్‌వర్క్ సరిపోలింపు
+## 📚 Frameworkల పోలిక
 
-ఈ ఉదాహరణ Microsoft Agent Framework విధానాన్ని ఇతర ఏజెంటిక్ ఫ్రేమ్‌వర్క్‌లతో పోల్చి చూపిస్తుంది:
+ఇతర agentic frameworkలతో పోలిస్తే Microsoft Agent Framework విధానాన్ని ఈ ఉదాహరణ చూపిస్తుంది:
 
-| లక్షణం | Microsoft Agent Framework | ఇతర ఫ్రేమ్‌వర్క్‌లు |
+| లక్షణం | Microsoft Agent Framework | ఇతర Frameworkలు |
 |---------|-------------------------|------------------|
-| **ఇంటిగ్రేషన్** | స్వదేశీ Microsoft ఎకోసిస్టమ్ | వైవిధ్యమైన అనుకూలత |
-| **సౌలభ్యం** | క్లియర్, అర్థమయ్యే API | తరచుగా సంక్లిష్ట సెటప్ |
-| **విస్తరణ సామర్థ్యం** | సులభమైన టూల్ ఇంటిగ్రేషన్ | ఫ్రేమ్‌వర్క్ ఆధారితంగా |
-| **ఎంటర్‌ప్రైజ్ రెడీ** | ఉత్పత్తికి నిర్మించబడింది | ఫ్రేమ్‌వర్క్ పై ఆధారపడి మారుతుంది |
+| **అనుసంధానం** | స్థానిక Microsoft ఎకోసిస్టమ్ | విభిన్న అనుకూలత |
+| **సరళత** | స్పష్టమైన, సహజమైన API | తరచుగా సంక్లిష్టమైన సెటప్ |
+| **విస్తరణ సామర్థ్యం** | సులభమైన సాధనాల అనుసంధానం | Frameworkపై ఆధారపడి ఉంటుంది |
+| **ఎంటర్‌ప్రైజ్‌కు సిద్ధం** | ఉత్పత్తి వినియోగం కోసం నిర్మించబడింది | Frameworkను బట్టి మారుతుంది |
 
 ## 🚀 ప్రారంభించడం
 
+ఈ నమూనాలోని agentలు ప్రాసెస్‌లోనే నడుస్తాయి. మోడల్ ఇన్‌ఫరెన్స్ కోసం అవి ప్రాజెక్ట్ Responses APIని పిలుస్తాయి; అవి Foundryలో నమోదు చేసిన agent సంస్కరణలు కావు. పిన్ చేసిన SDK ప్యాకేజీల్లోని కొన్ని Responses మరియు సాధన రకాలు ప్రయోగాత్మకమైనవిగా గుర్తించబడ్డాయి; ఉదాహరణలు ఆ డయాగ్నోస్టిక్‌లను స్పష్టంగా అనుమతిస్తాయి.
+
 ### ముందస్తు అవసరాలు
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) లేదా అంతకంటే ఎక్కువ
-- Azure OpenAI వనరుతో Azure సబ్‌స్క్రిప్షన్([Azure subscription](https://azure.microsoft.com/free/)) మరియు మోడల్ డిప్లాయ్‌మెంట్
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` తో సైన్ ఇన్ అవ్వండి
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) లేదా అంతకంటే కొత్తది
+- Microsoft Foundry ప్రాజెక్ట్ మరియు Responses‌కు మద్దతు ఇచ్చే మోడల్ డిప్లాయ్‌మెంట్ ఉన్న [Azure సబ్‌స్క్రిప్షన్](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login`తో సైన్ ఇన్ చేయండి
 
-### అవసరమైన పర్యావరణ చరాలు
+### అవసరమైన పర్యావరణ వేరియబుల్‌లు
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# అప్పుడు సైన్ ఇన్ అయ్యి AzureCliCredential టోకన్ పొందేందుకు అవకాశం ఇవ్వండి
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# పవర్‌షెల్
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# ఆపై సైన్ ఇన్ చేయండి, తద్వారా AzureCliCredential టోకన్ పొందగలుగుతుంది
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### నమూనా కోడ్
 
-కోడ్ ఉదాహరణను నడపడానికి,
+కోడ్ ఉదాహరణను అమలు చేయడానికి,
 
 ```bash
 # zsh/bash
@@ -90,145 +92,28 @@ chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
 
-లేదా dotnet CLI ఉపయోగించి:
+లేదా dotnet CLIని ఉపయోగించి:
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-పూర్తి కోడ్ కోసం [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) ను చూడండి.
+పూర్తి కోడ్ కోసం [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) చూడండి.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 ముఖ్యాంశాలు
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Session for Context Management.
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentSession session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 ముఖ్యమైన విషయాలు
-
-1. **ఏజెంట్ నిర్మాణం**: Microsoft Agent Framework .NET లో AI ఏజెంట్లను నిర్మించేందుకు చక్కటి, టైపు-సురక్షిత విధానాన్ని అందిస్తుంది
-2. **టూల్ ఇంటిగ్రేషన్**: `[Description]` లక్షణాలతో అలంకరించబడిన ఫంక్షన్లు ఏజెంట్ కోసం పొందుపరిచే టూల్స్ అవుతాయి
-3. **సంభాషణ సందర్భం**: సెషన్ నిర్వహణ పూర్తి సందర్భ అవగాహనతో బహుత్వ మెట్టు సంభాషణలను సులభతరం చేస్తుంది
-4. **కాన్ఫిగరేషన్ నిర్వహణ**: పర్యావరణ చరాలు మరియు భద్రతా క్రెడెన్షియల్ హ్యాండ్లింగ్ .NETలో ఉత్తమ అభ్యాసాలని అనుసరిస్తుంది
-5. **Azure OpenAI Responses API**: ఏజెంట్ Azure.AI.OpenAI SDK ద్వారా Azure OpenAI Responses APIని ఉపయోగిస్తుంది
+1. **Agent నిర్మాణం**: Microsoft Agent Framework .NETలో AI agentలను నిర్మించడానికి స్పష్టమైన, టైప్-సురక్షితమైన విధానాన్ని అందిస్తుంది
+2. **సాధనాల అనుసంధానం**: `[Description]` అట్రిబ్యూట్‌లతో అలంకరించిన ఫంక్షన్‌లు agentకు అందుబాటులో ఉన్న సాధనాలుగా మారతాయి
+3. **సంభాషణ సందర్భం**: సెషన్ నిర్వహణ పూర్తి సందర్భ అవగాహనతో బహుళ-మలుపుల సంభాషణలను సాధ్యం చేస్తుంది
+4. **కాన్ఫిగరేషన్ నిర్వహణ**: పర్యావరణ వేరియబుల్‌లు మరియు సురక్షిత ఆధారాల నిర్వహణ .NET ఉత్తమ పద్ధతులను అనుసరిస్తాయి
+5. **Microsoft Foundry Responses API**: Azure.AI.Projects SDK ద్వారా agent Microsoft Foundry Responses APIని ఉపయోగిస్తుంది
 
 ## 🔗 అదనపు వనరులు
 
 - [Microsoft Agent Framework డాక్యుమెంటేషన్](https://learn.microsoft.com/agent-framework)
-- [Microsoft Foundryలో Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry SDKలు](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET సింగిల్ ఫైల్ యాప్‌లు](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

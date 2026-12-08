@@ -1,82 +1,84 @@
-# 🔍 മൈക്രോസോഫ്റ്റ് ഏജന്റ് ഫ്രെയിംവർക്ക് അന്വേഷിക്കുന്നു - ബേസിക്ക് ഏജന്റ് (.NET)
+# 🔍 Microsoft Agent Framework പര്യവേക്ഷണം - അടിസ്ഥാന ഏജന്റ് (.NET)
 
 ## 📋 പഠന ലക്ഷ്യങ്ങൾ
 
-ഈ ഉദാഹരണം .NET-ൽ ഒരു ലളിത ഏജന്റ് നടപ്പാക്കലിന്റെ മുഖേന മൈക്രോസോഫ്റ്റ് ഏജന്റ് ഫ്രെയിംവർക്കിന്റെ അടിസ്ഥാന ആശയങ്ങൾ പരിശോധിക്കുന്നു. നിങ്ങൾ വ്യവസ്ഥാപിത ഏജന്റ് പാറ്റേണുകൾ പഠിക്കുകയും C#യും .NET ഇക്കോസിസ്റ്റവും ഉപയോഗിച്ച് ബുദ്ധിമാനായ ഏജൻറുകൾ എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് മനസിലാക്കുകയും ചെയ്യുമെന്ന്.
+.NET-ലെ അടിസ്ഥാന ഏജന്റ് ഇംപ്ലിമെന്റേഷനിലൂടെ Microsoft Agent Framework-ന്റെ അടിസ്ഥാന ആശയങ്ങൾ ഈ ഉദാഹരണം പര്യവേക്ഷണം ചെയ്യുന്നു. C#-ഉം .NET ഇക്കോസിസ്റ്റവും ഉപയോഗിച്ച് അടിസ്ഥാന agentic പാറ്റേണുകൾ നിങ്ങൾ പഠിക്കുകയും ബുദ്ധിമാനായ ഏജന്റുകൾ എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് മനസ്സിലാക്കുകയും ചെയ്യും.
 
-### നിങ്ങൾ കണ്ടെത്തുക എന്ത്
+### നിങ്ങൾ കണ്ടെത്തുന്നത്
 
-- 🏗️ **ഏജന്റ് നിർമ്മാണം**: .NET-ൽ AI ഏജന്റുകളുടെ അടിസ്ഥാന ഘടന മനസിലാക്കൽ
-- 🛠️ **ടൂൾ ഇന്റഗ്രേഷൻ**: കഴിവുകൾ വർദ്ധിപ്പിക്കാൻ ഏജന്റ് പുറത്തുള്ള ഫംഗ്ഷനുകൾ എങ്ങനെ ഉപയോഗിക്കുന്നു  
-- 💬 **സംവാദ പ്രവാഹം**: മൾട്ടി-ടേൺ സംഭാഷണങ്ങളും കോൺടെക്‌സ്‌റ്റ് കൈകാര്യം ചെയ്യലും ത്രെഡ് മാനേജ്മെന്റ് ഉപയോഗിച്ച്
-- 🔧 **കോൺഫിഗറേഷൻ പാറ്റേണുകൾ**: .NET-ൽ ഏജന്റ് ക്രമീകരണത്തിനും മാനേജ്മെന്റിനും മികച്ച രീതികൾ
+- 🏗️ **ഏജന്റ് ആർക്കിടെക്ചർ**: .NET-ലെ AI ഏജന്റുകളുടെ അടിസ്ഥാന ഘടന മനസ്സിലാക്കൽ
+- 🛠️ **ടൂൾ ഇന്റഗ്രേഷൻ**: ശേഷികൾ വികസിപ്പിക്കാൻ ഏജന്റുകൾ ബാഹ്യ ഫംഗ്ഷനുകൾ എങ്ങനെ ഉപയോഗിക്കുന്നു  
+- 💬 **സംഭാഷണ പ്രവാഹം**: സെഷൻ മാനേജ്‌മെന്റിലൂടെ ഒന്നിലധികം ഘട്ടങ്ങളുള്ള സംഭാഷണങ്ങളും സന്ദർഭവും കൈകാര്യം ചെയ്യൽ
+- 🔧 **കോൺഫിഗറേഷൻ പാറ്റേണുകൾ**: .NET-ൽ ഏജന്റ് സജ്ജീകരണത്തിനും മാനേജ്‌മെന്റിനുമുള്ള മികച്ച രീതികൾ
 
-## 🎯 മുഖ്യ ആശയങ്ങൾ ഉൾപ്പെടുന്നു
+## 🎯 ഉൾപ്പെടുത്തിയിരിക്കുന്ന പ്രധാന ആശയങ്ങൾ
 
-### ഏജന്റിക് ഫ്രെയിംവർക്ക് സിദ്ധാന്തങ്ങൾ
+### Agentic Framework തത്ത്വങ്ങൾ
 
-- **സ്വയം സ്വാതന്ത്ര്യം**: .NET AI അബ്സ്ട്രാക്ഷനുകൾ ഉപയോഗിച്ച് ഏജന്റുകൾ സ്വതന്ത്രമായി തീരുമാനങ്ങൾ എടുക്കുന്നത്
-- **പ്രതികരണശേഷി**: പരിസ്ഥിതി മാറ്റങ്ങൾക്കും ഉപയോക്തൃ ഇൻപുട്ടുകൾക്കും പ്രതികരിക്കൽ
-- **പ്രവർത്ത്യത്വം**: ലക്ഷ്യങ്ങളും കോൺടെക്‌സ്‌റ്റും അടിസ്ഥാനമാക്കി മുൻകൈ എടുക്കുക
-- **സാമൂഹിക കഴിവ്**: സംഭാഷണ ത്രെഡുകൾ വഴി സ്വാഭാവിക ഭാഷയിൽ ഇടപഴകുക
+- **സ്വയംഭരണം**: .NET AI അമൂർത്തീകരണങ്ങൾ ഉപയോഗിച്ച് ഏജന്റുകൾ എങ്ങനെ സ്വതന്ത്ര തീരുമാനങ്ങളെടുക്കുന്നു
+- **പ്രതികരണശേഷി**: പരിസ്ഥിതിയിലെ മാറ്റങ്ങൾക്കും ഉപയോക്തൃ ഇൻപുട്ടുകൾക്കും പ്രതികരിക്കൽ
+- **മുൻകൈയെടുക്കൽ**: ലക്ഷ്യങ്ങളും സന്ദർഭവും അടിസ്ഥാനമാക്കി മുൻകൈയെടുക്കൽ
+- **സാമൂഹികശേഷി**: ഏജന്റ് സെഷനുകളിലൂടെ സ്വാഭാവിക ഭാഷയിൽ ഇടപെടൽ
 
 ### സാങ്കേതിക ഘടകങ്ങൾ
 
-- **AIAgent**: കോർ ഏജന്റ് ഓർക്കസ്ട്രേഷൻ மற்றும் സംഭാഷണ മാനേജ്മെന്റ് (.NET)
-- **ടൂൾ ഫംഗ്ഷനുകൾ**: C# മെത്തഡുകളും ആട്രിബ്യൂട്ട്‌സും ഉപയോഗിച്ച് ഏജന്റ് കഴിവുകൾ വിപുലീകരിക്കൽ
-- **അസ്യൂർ ഓപ്പൺഎഐ ഇന്റഗ്രേഷൻ**: Azure OpenAI Responses API വഴി ഭാഷാ മോഡലുകൾ ഉപയോഗിക്കൽ
-- **സുരക്ഷിത കോൺഫിഗറേഷൻ**: പരിസ്ഥിതി അടിസ്ഥാനത്തിലുള്ള എൻ്റ്പോയ്ഇന്റ് മാനേജ്മെന്റ്
+- **AIAgent**: പ്രധാന ഏജന്റ് ഓർക്കസ്ട്രേഷനും സംഭാഷണ മാനേജ്‌മെന്റും (.NET)
+- **ടൂൾ ഫംഗ്ഷനുകൾ**: C# മെത്തഡുകളും ആട്രിബ്യൂട്ടുകളും ഉപയോഗിച്ച് ഏജന്റ് ശേഷികൾ വികസിപ്പിക്കൽ
+- **Microsoft Foundry ഇന്റഗ്രേഷൻ**: Microsoft Foundry Responses API വഴി ഭാഷാ മോഡലുകൾ പ്രയോജനപ്പെടുത്തൽ
+- **സുരക്ഷിത കോൺഫിഗറേഷൻ**: പരിസ്ഥിതി അടിസ്ഥാനമാക്കിയുള്ള എൻഡ്‌പോയിന്റ് മാനേജ്‌മെന്റ്
 
 ## 🔧 സാങ്കേതിക സ്റ്റാക്ക്
 
-### കോർ സാങ്കേതികവിദ്യകൾ
+### അടിസ്ഥാന സാങ്കേതികവിദ്യകൾ
 
-- മൈക്രോസോഫ്റ്റ് ഏജന്റ് ഫ്രെയിംവർക്ക് (.NET)
-- അസ്യൂർ ഓപ്പൺഎഐ (Responses API) ഇന്റഗ്രേഷൻ
-- Azure.AI.OpenAI ക്ലയന്റ് പാറ്റേണുകൾ
-- DotNetEnv ഉപയോഗിച്ച് പരിസ്ഥിതി അടിസ്ഥാനത്തിലുള്ള കോൺഫിഗറേഷൻ
+- Microsoft Agent Framework (.NET)
+- Microsoft Foundry (Responses API) ഇന്റഗ്രേഷൻ
+- Azure.AI.Projects ക്ലയന്റ് പാറ്റേണുകൾ
+- പ്രോസസ് പരിസ്ഥിതിയിൽ നിന്നുള്ള പരിസ്ഥിതി-അടിസ്ഥാന കോൺഫിഗറേഷൻ
 
-### ഏജന്റ് കഴിവുകൾ
+### ഏജന്റ് ശേഷികൾ
 
-- സ്വാഭാവിക ഭാഷ മനസ്സിലാക്കലും സൃഷ്‌ടിയuamും
-- C# ആട്രിബ്യൂട്ടുകളോടുകൂടിയ ഫംഗ്ഷൻ കോളിംഗും ടൂൾ ഉപയോഗവും
-- സംഭാഷണ സെഷനുകളിൽ കോൺടെക്‌സ്‌റ്റ്-അവരെയുള്ള പ്രതികരണങ്ങൾ
-- ഡിപ്പെൻഡൻസി ഇൻജക്ഷൻ പാറ്റേണുകൾ ഉപയോഗിച്ച് വിപുലീകരിക്കാൻ കഴിയുന്ന നിർമ്മാണം
+- സ്വാഭാവിക ഭാഷ മനസ്സിലാക്കലും സൃഷ്ടിക്കലും
+- C# ആട്രിബ്യൂട്ടുകൾ ഉപയോഗിച്ചുള്ള ഫംഗ്ഷൻ കോളിംഗും ടൂൾ ഉപയോഗവും
+- സംഭാഷണ സെഷനുകൾ ഉപയോഗിച്ചുള്ള സന്ദർഭബോധമുള്ള പ്രതികരണങ്ങൾ
+- ഡിപെൻഡൻസി ഇൻജക്ഷൻ പാറ്റേണുകളുള്ള വിപുലീകരിക്കാവുന്ന ആർക്കിടെക്ചർ
 
 ## 📚 ഫ്രെയിംവർക്ക് താരതമ്യം
 
-ഈ ഉദാഹരണം മറ്റു ഏജന്റിക് ഫ്രെയിംവർക്കുകളോടുള്ള താരതമ്യത്തിൽ മൈക്രോസോഫ്റ്റ് ഏജന്റ് ഫ്രെയിംവർക്കിന്റെ സമീപനം വിശദീകരിക്കുന്നു:
+മറ്റ് agentic ഫ്രെയിംവർക്കുകളുമായി താരതമ്യം ചെയ്യുമ്പോൾ Microsoft Agent Framework സമീപനം ഈ ഉദാഹരണം വ്യക്തമാക്കുന്നു:
 
-| ഫീച്ചർ | മൈക്രോസോഫ്റ്റ് ഏജന്റ് ഫ്രെയിംവർക്ക് | മറ്റ് ഫ്രെയിംവർക്കുകൾ |
+| സവിശേഷത | Microsoft Agent Framework | മറ്റ് ഫ്രെയിംവർക്കുകൾ |
 |---------|-------------------------|------------------|
-| **ഇന്റഗ്രേഷൻ** | നേറ്റീവ് മൈക്രോസോഫ്റ്റ് ഇക്കോസിസ്റ്റം | വ്യത്യസ്ത അനുയോജ്യത |
-| **എളുപ്പം** | ക്ലീൻ, മനസ്സിലാക്കാൻ എളുപ്പമുള്ള API | സാധാരണം കോമ്പ്ലക്‌സ് ക്രമീകരണം |
-| **വിപുലീകരണക്ഷമത** | എളുപ്പമുള്ള ടൂൾ ഇന്റഗ്രേഷൻ | ഫ്രെയിംവർക്ക് ആശ്രമിതം |
-| **എന്റർപ്രൈസ് റെഡി** | ഉൽപ്പാദനത്തിനായി നിർമ്മിക്കപ്പെട്ടത് | ഫ്രെയിംവർക്കിന്റെ അടിസ്ഥാനത്തിൽ വ്യത്യാസപ്പെടുന്നു |
+| **ഇന്റഗ്രേഷൻ** | Microsoft ഇക്കോസിസ്റ്റവുമായി നേറ്റീവ് ഇന്റഗ്രേഷൻ | വ്യത്യസ്തമായ പൊരുത്തക്ഷമത |
+| **ലാളിത്യം** | വൃത്തിയുള്ളതും അവബോധജന്യവുമായ API | പലപ്പോഴും സങ്കീർണ്ണമായ സജ്ജീകരണം |
+| **വിപുലീകരണക്ഷമത** | എളുപ്പത്തിലുള്ള ടൂൾ ഇന്റഗ്രേഷൻ | ഫ്രെയിംവർക്കിനെ ആശ്രയിച്ചിരിക്കുന്നു |
+| **എന്റർപ്രൈസിന് തയ്യാറായത്** | പ്രൊഡക്ഷനുവേണ്ടി നിർമ്മിച്ചത് | ഫ്രെയിംവർക്കനുസരിച്ച് വ്യത്യാസപ്പെടുന്നു |
 
-## 🚀 ആരംഭിക്കുന്നത്
+## 🚀 ആരംഭിക്കുക
 
-### മുൻകൂറുള്ള ആവശ്യങ്ങൾ
+ഈ സാമ്പിളിലെ ഏജന്റുകൾ പ്രോസസിനുള്ളിൽ പ്രവർത്തിക്കുന്നു. മോഡൽ ഇൻഫറൻസിനായി അവ പ്രോജക്റ്റ് Responses API-യെ വിളിക്കുന്നു; Foundry-യിലെ രജിസ്റ്റർ ചെയ്ത ഏജന്റ് പതിപ്പുകളല്ല ഇവ. പിൻ ചെയ്ത SDK പാക്കേജുകളിലെ ചില Responses, tool തരങ്ങൾ പരീക്ഷണാത്മകമാണെന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു; ഈ ഉദാഹരണങ്ങൾ ആ ഡയഗ്നോസ്റ്റിക്സിന് വ്യക്തമായി അനുമതി നൽകുന്നു.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) അല്ലെങ്കിൽ വലുതായി
-- ഒരു [Azure സബ്‌സ്ക്രിപ്ഷൻ](https://azure.microsoft.com/free/) Azure OpenAI റിസോഴ്സ് ഒപ്പം മോഡൽ വിന്യാസം ഉള്ളത്
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക
+### മുൻവ്യവസ്ഥകൾ
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) അല്ലെങ്കിൽ അതിനുശേഷമുള്ള പതിപ്പ്
+- Microsoft Foundry പ്രോജക്റ്റും Responses-നെ പിന്തുണയ്ക്കുന്ന മോഡൽ ഡിപ്ലോയ്‌മെന്റുമുള്ള ഒരു [Azure സബ്‌സ്‌ക്രിപ്ഷൻ](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക
 
 ### ആവശ്യമായ പരിസ്ഥിതി വേരിയബിളുകൾ
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# തുടർന്ന് AzureCliCredential ഒരു ടോക്കൺ നേടാൻ സൈൻ ഇൻ ചെയ്യുക
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# പവർഷെൽ
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# ആഴ്യൂർക്ലിക്രെഡൻഷ്യൽ ടോക്കൺ നേടാൻ ശേഷം സൈൻ ഇൻ ചെയ്യുക
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
@@ -96,139 +98,22 @@ chmod +x ./02-dotnet-agent-framework.cs
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-പൂർണ്ണ കോഡിന് [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) കാണുക.
+പൂർണ്ണ കോഡിനായി [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) കാണുക.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 പ്രധാന കാര്യങ്ങൾ
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
+1. **ഏജന്റ് ആർക്കിടെക്ചർ**: .NET-ൽ AI ഏജന്റുകൾ നിർമ്മിക്കുന്നതിന് Microsoft Agent Framework വൃത്തിയുള്ളതും ടൈപ്പ്-സുരക്ഷിതവുമായ സമീപനം നൽകുന്നു
+2. **ടൂൾ ഇന്റഗ്രേഷൻ**: `[Description]` ആട്രിബ്യൂട്ടുകൾ ചേർത്ത ഫംഗ്ഷനുകൾ ഏജന്റിന് ലഭ്യമായ ടൂളുകളാകുന്നു
+3. **സംഭാഷണ സന്ദർഭം**: സെഷൻ മാനേജ്‌മെന്റ് പൂർണ്ണ സന്ദർഭബോധത്തോടെ ഒന്നിലധികം ഘട്ടങ്ങളുള്ള സംഭാഷണങ്ങൾ സാധ്യമാക്കുന്നു
+4. **കോൺഫിഗറേഷൻ മാനേജ്‌മെന്റ്**: പരിസ്ഥിതി വേരിയബിളുകളും സുരക്ഷിത ക്രെഡൻഷ്യൽ കൈകാര്യം ചെയ്യലും .NET-ന്റെ മികച്ച രീതികൾ പിന്തുടരുന്നു
+5. **Microsoft Foundry Responses API**: Azure.AI.Projects SDK വഴി ഏജന്റ് Microsoft Foundry Responses API ഉപയോഗിക്കുന്നു
 
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Session for Context Management.
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentSession session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 മുഖ്യ പഠനപോയിന്റുകൾ
-
-1. **ഏജന്റ് ആർക്കിടെക്ചർ**: മൈക്രോസോഫ്റ്റ് ഏജന്റ് ഫ്രെയിംവർക്ക് .NET-ൽ AI ഏജന്റുകൾ നിർമ്മിക്കാൻ ക്ലീൻ, ടൈപ്പ്-സേഫ് സമീപനം നൽകുന്നു
-2. **ടൂൾ ഇന്റഗ്രേഷൻ**: `[Description]` ആട്രിബ്യൂട്ടുകൾകൊണ്ട് അലങ്കൃതമായ ഫംഗ്ഷനുകൾ ഏജന്റിന് ഉപയോഗപ്രദമായ ടൂളുകളായി മാറുന്നു
-3. **സംവാദ കോൺടെക്‌സ്‌റ്റ്**: സെഷൻ മാനേജ്മെന്റ് മൾട്ടി-ടേൺ സംഭാഷണങ്ങളോടൊപ്പം പൂർണ്ണ കോൺടെക്‌സ്‌റ് അവരെയ്നസും സജ്ജമാക്കുന്നു
-4. **കോൺഫിഗറേഷൻ മാനേജ്മെന്റ്**: പരിസ്ഥിതി വേരിയബിളുകളും സുരക്ഷിത ക്രെഡൻഷ്യൽ കൈകാര്യം ചെയ്യലും .NET മികച്ച രീതികൾ പാലിക്കുന്നു
-5. **അസ്യൂർ ഓപ്പൺഎഐ Responses API**: ഏജന്റ് Azure.AI.OpenAI SDK വഴി Azure OpenAI Responses API ഉപയോഗിക്കുന്നു
-
-## 🔗 അധിക വാസ്തവങ്ങൾ
+## 🔗 അധിക വിഭവങ്ങൾ
 
 - [Microsoft Agent Framework ഡോക്യുമെന്റേഷൻ](https://learn.microsoft.com/agent-framework)
-- [Microsoft Foundry-ലുള്ള Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry SDK-കൾ](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET സിംഗിൾ ഫയൽ അപ്ലിക്കേഷനുകൾ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET സിംഗിൾ ഫയൽ ആപ്പുകൾ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

@@ -1,36 +1,37 @@
-# 🎯 Azure OpenAI (Responses API) ഉപയോഗിച്ച് പദ്ധതിയിടൽ & ഡിസൈൻ പാറ്റേണുകൾ (.NET)
+# 🎯 Microsoft Foundry (Responses API) ഉപയോഗിച്ചുള്ള ആസൂത്രണവും ഡിസൈൻ പാറ്റേണുകളും (.NET)
 
 ## 📋 പഠന ലക്ഷ്യങ്ങൾ
 
-ഈ നോട്ട്‌ബുക്ക്, .NET ലെ Microsoft Agent Framework ഉപയോഗിച്ച് Azure OpenAI (Responses API) ഉപയോഗിച്ച് ബുദ്ധിമുട്ടുള്ള ഏജൻറുകൾ നിർമ്മിക്കുന്നതിനുള്ള സംരംഭ-നിലയിൽ പദ്ധതിയിടലും ഡിസൈൻ പാറ്റേണുകളും പ്രതിപാദിക്കുന്നു. നിങ്ങൾക്ക് പരസ്പരം നിരവധി ഘട്ടങ്ങളുള്ള പരിഹാരങ്ങൾ ഒരുക്കാനും, .NET ന്റെ സംരംഭ ഫീച്ചറുകൾ ഉപയോഗിച്ച് സങ്കീർണ പ്രവൃത്തിപദ്ധതികൾ സൃഷ്ടിക്കാനും കഴിയുന്ന ഏജൻറുകൾ ഉണ്ടാക്കുന്നത് പഠിക്കാം.
+Microsoft Foundry (Responses API) ഉപയോഗിച്ച് .NET-ൽ Microsoft Agent Framework പ്രയോജനപ്പെടുത്തി ബുദ്ധിശേഷിയുള്ള ഏജന്റുകൾ നിർമ്മിക്കുന്നതിനുള്ള എന്റർപ്രൈസ്-തലത്തിലുള്ള ആസൂത്രണവും ഡിസൈൻ പാറ്റേണുകളും ഈ നോട്ട്ബുക്ക് പരിചയപ്പെടുത്തുന്നു. സങ്കീർണ്ണമായ പ്രശ്നങ്ങൾ വിഭജിക്കാനും, ഒന്നിലധികം ഘട്ടങ്ങളുള്ള പരിഹാരങ്ങൾ ആസൂത്രണം ചെയ്യാനും, .NET-ന്റെ എന്റർപ്രൈസ് സവിശേഷതകൾ ഉപയോഗിച്ച് സങ്കീർണ്ണമായ വർക്ക്ഫ്ലോകൾ നടപ്പിലാക്കാനും കഴിയുന്ന ഏജന്റുകൾ സൃഷ്ടിക്കുന്നത് നിങ്ങൾ പഠിക്കും.
 
-## ⚙️ മുൻ‌കരുതലുകളും സജ്ജീകരണങ്ങളും
+## ⚙️ മുൻവ്യവസ്ഥകളും സജ്ജീകരണവും
+
+ഈ സാമ്പിളിലെ ഏജന്റുകൾ പ്രോസസ്സിനുള്ളിൽ പ്രവർത്തിക്കുന്നു. മോഡൽ ഇൻഫറൻസിനായി അവ പ്രോജക്റ്റ് Responses API-യെ വിളിക്കുന്നു; Foundry-യിൽ രജിസ്റ്റർ ചെയ്ത ഏജന്റ് പതിപ്പുകളല്ല അവ. പിൻ ചെയ്ത SDK പാക്കേജുകളിലെ ചില Responses, tool തരങ്ങൾ പരീക്ഷണാത്മകമാണെന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു; ഉദാഹരണങ്ങൾ ഈ ഡയഗ്നോസ്റ്റിക്സിന് വ്യക്തമായി അനുമതി നൽകുന്നു.
 
 **വികസന പരിസ്ഥിതി:**
-- .NET 9.0 SDK അല്ലെങ്കിൽ അതിന് മുകളിലുള്ള പതിപ്പ്
-- Visual Studio 2022 അല്ലെങ്കിൽ C# എക്സ്റ്റൻഷൻ ചേർത്ത VS Code
-- Azure OpenAI വിഭവം ഉൾപ്പെടുത്തി ഒരു Azure സബ്‌സ്‌ക്രിപ്ഷൻ കൂടെ മോഡൽ വിന്യസനം
+- .NET 10 SDK അല്ലെങ്കിൽ അതിനുശേഷമുള്ള പതിപ്പ്
+- .NET 10 പിന്തുണയുള്ള Visual Studio അല്ലെങ്കിൽ C# എക്സ്റ്റൻഷനുള്ള VS Code
+- Microsoft Foundry പ്രോജക്റ്റും Responses പിന്തുണയ്ക്കുന്ന മോഡൽ ഡിപ്ലോയ്‌മെന്റും ഉള്ള Azure സബ്‌സ്‌ക്രിപ്ഷൻ
 - Azure CLI — `az login` ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക
 
-**ആവശ്യമായ ആശ്രിതങ്ങൾ:**
+**ആവശ്യമായ ഡിപെൻഡൻസികൾ:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**പരിസ്ഥിതി ക്രമീകരണം (.env ഫയൽ):**
+**പരിസ്ഥിതി കോൺഫിഗറേഷൻ (.env ഫയൽ):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## കോഡ് റൺ ചെയ്യൽ
+## കോഡ് പ്രവർത്തിപ്പിക്കൽ
 
-ഈ പാഠത്തിൽ .NET സെങ്ൾ ഫയൽ ആപ്പ് നടപ്പാക്കല് ഉൾപ്പെടുത്തിയിട്ടുണ്ട്. പ്രവർത്തിപ്പിക്കാൻ:
+ഈ പാഠത്തിൽ .NET Single File App നടപ്പാക്കൽ ഉൾപ്പെടുന്നു. ഇത് പ്രവർത്തിപ്പിക്കാൻ:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -48,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## കോഡ് നടപ്പാക്കൽ
 
-പൂർണ്ണ നടപ്പാക്കൽ `07-dotnet-agent-framework.cs` ൽ ലഭ്യമാണ്, അതിൽ പ്രദർശിപ്പിക്കുന്നു:
+പൂർണ്ണമായ നടപ്പാക്കൽ `07-dotnet-agent-framework.cs` എന്നതിൽ ലഭ്യമാണ്. അതിൽ ഇവ കാണിച്ചിരിക്കുന്നു:
 
-- DotNetEnv ഉപയോഗിച്ച് പരിസ്ഥിതി ക്രമീകരണം ലോഡ് ചെയ്യൽ
-- Azure OpenAI ക്ലയന്റിനെ ക്രമീകരിച്ചു `GetChatClient().AsAIAgent()` ഉപയോഗിച്ച് AI ഏജന്റ് സൃഷ്ടിക്കൽ
-- JSON സീരിയലൈസേഷൻ ഉപയോഗിച്ച് ഘടനയുള്ള ഡാറ്റ മോഡലുകൾ (Plan, TravelPlan) നിർവചിക്കൽ
-- JSON സ്കീമ ഉപയോഗിച്ച് ഘടനയുള്ള ഔട്ട്പുട്ട് ഉള്ള AI ഏജന്റ് സൃഷ്ടിക്കുക
-- വഴി-സുനിഷ്‌ചിത പ്രതികരണങ്ങളോടെ പദ്ധതി അഭ്യർത്ഥനകൾ പ്രവർത്തിപ്പിക്കൽ
+- DotNetEnv ഉപയോഗിച്ച് പരിസ്ഥിതി കോൺഫിഗറേഷൻ ലോഡ് ചെയ്യൽ
+- Microsoft Foundry ക്ലയന്റ് കോൺഫിഗർ ചെയ്യുകയും `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` ഉപയോഗിച്ച് AI ഏജന്റ് സൃഷ്ടിക്കുകയും ചെയ്യൽ
+- JSON സീരിയലൈസേഷൻ ഉപയോഗിച്ച് ഘടനാപരമായ ഡാറ്റാ മോഡലുകൾ (Plan, TravelPlan) നിർവചിക്കൽ
+- JSON schema ഉപയോഗിച്ച് ഘടനാപരമായ ഔട്ട്‌പുട്ട് നൽകുന്ന AI ഏജന്റ് സൃഷ്ടിക്കൽ
+- ടൈപ്പ്-സേഫ് പ്രതികരണങ്ങൾ ഉപയോഗിച്ച് ആസൂത്രണ അഭ്യർത്ഥനകൾ നടപ്പിലാക്കൽ
 
 ## പ്രധാന ആശയങ്ങൾ
 
-### ടൈപ്പ്-സേഫ് മോഡലുകളുമായി ഘടനാപരമായ പദ്ധതിയിടൽ
+### ടൈപ്പ്-സേഫ് മോഡലുകൾ ഉപയോഗിച്ചുള്ള ഘടനാപരമായ ആസൂത്രണം
 
-ഏജന്റ് പദ്ധതിയിലെ ഔട്ട്പുട്ടുകളുടെ ഘടന നിർവചിക്കാൻ C# ക്ലാസ്സുകൾ ഉപയോഗിക്കുന്നു:
+ആസൂത്രണ ഔട്ട്‌പുട്ടുകളുടെ ഘടന നിർവചിക്കാൻ ഏജന്റ് C# ക്ലാസുകൾ ഉപയോഗിക്കുന്നു:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### ഘടനാപരമായ ഔട്ട്പുട്ടുകൾക്കായുള്ള JSON സ്കീമ
+### ഘടനാപരമായ ഔട്ട്‌പുട്ടുകൾക്കായുള്ള JSON Schema
 
-ഏജന്റ് TravelPlan സ്കീമയ്‌ക്ക് അനുസരിച്ച് പ്രതികരണങ്ങൾ നൽകുന്നതിന് ക്രമീകരിച്ചിരിക്കുന്നു:
+TravelPlan schema-യുമായി പൊരുത്തപ്പെടുന്ന പ്രതികരണങ്ങൾ നൽകുന്ന രീതിയിലാണ് ഏജന്റ് കോൺഫിഗർ ചെയ്തിരിക്കുന്നത്:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### പദ്ധതിയിടൽ ഏജന്റിനുള്ള നിർദേശങ്ങൾ
+### ആസൂത്രണ ഏജന്റിനുള്ള നിർദ്ദേശങ്ങൾ
 
-പ്ലാനർ തന്റെ റൂട്ടിംഗ് നിർദ്ദേശങ്ങൾ `ChatOptions.Instructions` വഴി സ്വീകരിച്ച് താഴെപ്പറയുന്ന ഏജൻറുകൾക്ക് ഉപപ്രവൃത്തികൾ ഏർപ്പെടുത്താൻ ഉപയോഗിക്കുന്നു.
+`ChatOptions.Instructions` വഴി ആസൂത്രകന് അതിന്റെ റൂട്ടിംഗ് നിർദ്ദേശങ്ങൾ ലഭിക്കുകയും, താഴെപ്പറയുന്ന ഏജന്റുകൾക്ക് ഉപചുമതലകൾ ഏൽപ്പിക്കാൻ അവ ഉപയോഗിക്കുകയും ചെയ്യുന്നു.
 
-- FlightBooking: വിമാനം ബുക്ക് ചെയ്യുന്നതിനും വിമാനം സംബന്ധിച്ച വിവരങ്ങൾ നൽകുന്നതിനും
-- HotelBooking: ഹോട്ടൽ ബുക്ക് ചെയ്യുന്നതിനും ഹോട്ടൽ വിവരങ്ങൾ നൽകി
-- CarRental: കാർ ബുക്ക് ചെയ്യുന്നതിനും കാർ വാടക വിവരങ്ങൾ നൽകുന്നതിനും
-- ActivitiesBooking: പ്രവർത്തനങ്ങൾ ബുക്ക് ചെയ്യുന്നതിനും പ്രവർത്തന വിവരം നൽകുന്നതിനും
-- DestinationInfo: ലക്ഷ്യസ്ഥലങ്ങളുടെ വിവരം നൽകാൻ
-- DefaultAgent: പൊതുവായ അഭ്യർത്ഥനകൾ കൈകാര്യം ചെയ്യാൻ
+- FlightBooking: വിമാനങ്ങൾ ബുക്ക് ചെയ്യുന്നതിനും വിമാനവിവരങ്ങൾ നൽകുന്നതിനും
+- HotelBooking: ഹോട്ടലുകൾ ബുക്ക് ചെയ്യുന്നതിനും ഹോട്ടൽ വിവരങ്ങൾ നൽകുന്നതിനും
+- CarRental: കാറുകൾ ബുക്ക് ചെയ്യുന്നതിനും കാർ വാടക വിവരങ്ങൾ നൽകുന്നതിനും
+- ActivitiesBooking: പ്രവർത്തനങ്ങൾ ബുക്ക് ചെയ്യുന്നതിനും പ്രവർത്തന വിവരങ്ങൾ നൽകുന്നതിനും
+- DestinationInfo: ലക്ഷ്യസ്ഥാനങ്ങളെക്കുറിച്ചുള്ള വിവരങ്ങൾ നൽകുന്നതിനും
+- DefaultAgent: പൊതുവായ അഭ്യർത്ഥനകൾ കൈകാര്യം ചെയ്യുന്നതിനും
 
-## പ്രതീക്ഷിക്കപ്പെട്ട ഔട്ട്‌പുട്ട്
+## പ്രതീക്ഷിക്കുന്ന ഔട്ട്‌പുട്ട്
 
-യാത്രാ പദ്ധതിയിടൽ അഭ്യർത്ഥനയോടെ ഏജന്റ് പ്രവർത്തിപ്പിച്ചാൽ, അഭ്യർത്ഥന വിശകലനം ചെയ്ത് പ്രത്യേക ഏജൻറുകൾക്ക് അനുയോജ്യമായ ടാസ്ക് ആദായങ്ങൾ നൽകുന്ന ഘടനാപരമായ പദ്ധതി സൃഷ്ടിക്കുകയും, TravelPlan സ്കീമ അനുസരിച്ചുള്ള JSON രൂപത്തിൽ ഫോർമാറ്റുചെയ്യുകയും ചെയ്യും.
+യാത്രാ ആസൂത്രണ അഭ്യർത്ഥനയുമായി ഏജന്റിനെ പ്രവർത്തിപ്പിക്കുമ്പോൾ, അത് അഭ്യർത്ഥന വിശകലനം ചെയ്ത്, പ്രത്യേക ഏജന്റുകൾക്ക് അനുയോജ്യമായ ചുമതലകൾ ഏൽപ്പിച്ചുകൊണ്ടുള്ള ഒരു ഘടനാപരമായ പ്ലാൻ സൃഷ്ടിക്കും. ഇത് TravelPlan schema-യോട് പൊരുത്തപ്പെടുന്ന JSON രൂപത്തിലായിരിക്കും.
 
 ---
 
