@@ -1,66 +1,70 @@
-# Побудова багатофункціональних додатків із Microsoft Agent Framework Workflow
+# Створення мультиагентних застосунків за допомогою Microsoft Agent Framework Workflow
 
-Цей посібник допоможе вам зрозуміти та створювати багатофункціональні додатки, використовуючи Microsoft Agent Framework. Ми розглянемо основні концепції багатофункціональних систем, зануримось в архітектуру компонента Workflow фреймворку та пройдемося практичними прикладами на Python та .NET для різних шаблонів робочих процесів.
+Цей посібник допоможе вам розібратися в мультиагентних застосунках і створити їх за допомогою Microsoft Agent Framework. Ми розглянемо основні поняття мультиагентних систем, докладніше вивчимо архітектуру компонента Workflow цього фреймворку та розберемо практичні приклади різних шаблонів робочих процесів для Python і .NET.
 
-## 1\. Розуміння багатофункціональних систем
+### Попередні вимоги Microsoft Foundry для умовного робочого процесу
 
-AI_agent — це система, яка виходить за межі можливостей стандартної великої мовної моделі (LLM). Вона може сприймати своє оточення, приймати рішення та здійснювати дії для досягнення конкретних цілей. Багатофункціональна система включає кілька таких агентів, які співпрацюють для вирішення проблеми, яку одному агенту було б складно або неможливо вирішити самостійно.
+Для умовного робочого процесу з уроку 8 потрібен проєкт Foundry із розгортанням, яке підтримує Responses API, структурований вивід і вбудовані інструменти з прикладу. Також потрібен платний ресурс **Grounding with Bing Search**, підключений до проєкту. Для автентифікованої особи потрібна роль **Foundry User** у проєкті та дозвіл на використання підключення Bing. Попросіть адміністратора проєкту з роллю **Foundry Project Manager** створити або змінити підключення. Щоб налаштувати вхід до Azure і підключення, дотримуйтеся вказівок у [Налаштуванні курсу](../../../00-course-setup/README.md).
 
-### Загальні сценарії застосування
+## 1\. Розуміння мультиагентних систем
 
-  * **Розв’язання складних задач**: Розбиття великого завдання (наприклад, планування корпоративної події) на менші підзадачі, які обробляють спеціалізовані агенти (наприклад, агент з бюджету, агент логістики, маркетинговий агент).
-  * **Віртуальні помічники**: Основний агент-помічник делегує завдання, такі як планування, дослідження та бронювання, іншим спеціалізованим агентам.
-  * **Автоматичне створення контенту**: Робочий процес, де один агент готує чернетку контенту, інший перевіряє її на точність і тональність, а третій публікує її.
+Агент ШІ — це система, можливості якої виходять за межі можливостей звичайної великої мовної моделі (LLM). Вона може сприймати середовище, ухвалювати рішення та виконувати дії для досягнення певних цілей. Мультиагентна система складається з кількох таких агентів, які співпрацюють над розв’язанням завдання, з яким одному агенту було б важко або неможливо впоратися самостійно.
 
-### Шаблони багатофункціональних систем
+### Типові сценарії застосування
 
-Багатофункціональні системи можуть бути організовані за кількома шаблонами, які визначають їхню взаємодію:
+  * **Розв’язання складних проблем**: розбиття великого завдання (наприклад, планування корпоративного заходу) на менші підзавдання, які виконують спеціалізовані агенти (наприклад, агент із бюджету, агент із логістики та агент із маркетингу).
+  * **Віртуальні помічники**: головний агент-помічник делегує такі завдання, як планування розкладу, пошук інформації та бронювання, іншим спеціалізованим агентам.
+  * **Автоматизоване створення контенту**: робочий процес, у якому один агент створює чернетку контенту, інший перевіряє її точність і тон, а третій публікує її.
 
-  * **Послідовний**: Агенти працюють у заздалегідь визначеному порядку, як конвеєр. Вихідні дані одного агента стають вхідними для наступного.
-  * **Паралельний**: Агенти працюють одночасно над різними частинами завдання, а їхні результати об'єднуються наприкінці.
-  * **Умовний**: Робочий процес слідує різними шляхами залежно від результату агента, подібно до оператора if-then-else.
+### Шаблони мультиагентних систем
 
-## 2\. Архітектура Microsoft Agent Framework Workflow
+Мультиагентні системи можна організувати за кількома шаблонами, які визначають спосіб їхньої взаємодії:
 
-Система робочого процесу Agent Framework — це розвинений двигун оркестрації, спроектований для керування складними взаємодіями між кількома агентами. Вона побудована на архітектурі на основі графа, яка використовує [модель виконання стилю Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), де обробка відбувається в синхронізованих кроках, званих "supersteps".
+  * **Послідовний**: агенти працюють у заздалегідь визначеному порядку, наче на конвеєрі. Вихідні дані одного агента стають вхідними даними наступного.
+  * **Паралельний**: агенти паралельно працюють над різними частинами завдання, а наприкінці їхні результати об’єднуються.
+  * **Умовний**: робочий процес обирає різні шляхи залежно від вихідних даних агента, подібно до оператора if-then-else.
+
+## 2\. Архітектура Workflow у Microsoft Agent Framework
+
+Система робочих процесів Agent Framework — це вдосконалений механізм оркестрації, призначений для керування складною взаємодією між кількома агентами. Вона побудована на архітектурі на основі графів і використовує [модель виконання в стилі Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), у якій обробка відбувається синхронізованими кроками, що називаються «суперкроками».
 
 ### Основні компоненти
 
 Архітектура складається з трьох основних частин:
 
-1.  **Виконавці (Executors)**: це фундаментальні обчислювальні одиниці. У наших прикладах `Agent` — це тип виконавця. Кожен виконавець може мати кілька обробників повідомлень, які автоматично викликаються в залежності від типу отриманого повідомлення.
-2.  **Ребра (Edges)**: вони визначають шлях, яким повідомлення передаються між виконавцями. Ребра можуть містити умови, що дозволяє динамічно маршрутизувати інформацію через граф робочого процесу.
-3.  **Workflow**: цей компонент керує всім процесом, координуючи виконавців, ребра та загальний потік виконання. Він забезпечує правильний порядок обробки повідомлень і транслює події для моніторингу.
+1.  **Виконавці**: це основні одиниці обробки. У наших прикладах `Agent` є різновидом виконавця. Кожен виконавець може мати кілька обробників повідомлень, які викликаються автоматично залежно від типу отриманого повідомлення.
+2.  **Ребра**: вони визначають шлях, яким повідомлення передаються між виконавцями. Ребра можуть мати умови, що забезпечує динамічне спрямування даних через граф робочого процесу.
+3.  **Робочий процес**: цей компонент оркеструє весь процес, керуючи виконавцями, ребрами та загальним перебігом виконання. Він забезпечує обробку повідомлень у правильному порядку та передає потік подій для спостереження за процесом.
 
-*Діаграма, що ілюструє основні компоненти системи робочого процесу.*
+*Схема основних компонентів системи робочих процесів.*
 
-Ця структура дозволяє створювати надійні та масштабовані додатки, використовуючи базові шаблони, такі як послідовні ланцюжки, fan-out/fan-in для паралельної обробки та логіку switch-case для умовних потоків.
+Ця структура дає змогу створювати надійні й масштабовані застосунки за допомогою базових шаблонів, як-от послідовні ланцюжки, розгалуження та об’єднання для паралельної обробки, а також логіка switch-case для умовних потоків.
 
-## 3\. Практичні приклади та аналіз коду
+## 3\. Практичні приклади й аналіз коду
 
-Тепер розглянемо, як реалізувати різні шаблони робочих процесів за допомогою фреймворку. Для кожного прикладу розглянемо код на Python та .NET.
+Тепер розгляньмо, як реалізувати різні шаблони робочих процесів за допомогою цього фреймворку. Для кожного прикладу ми розглянемо код Python і .NET.
 
-### Приклад 1: Базовий послідовний робочий процес
+### Приклад 1: базовий послідовний робочий процес
 
-Це найпростіший шаблон, де вихідні дані одного агента безпосередньо передаються іншому. Наш сценарій включає агента готелю `FrontDesk`, який робить рекомендацію для подорожі, потім її перевіряє агент `Concierge`.
+Це найпростіший шаблон, у якому вихідні дані одного агента безпосередньо передаються іншому. У нашому сценарії агент готелю `FrontDesk` надає рекомендацію щодо подорожі, а потім її перевіряє агент `Concierge`.
 
-*Діаграма базового робочого процесу FrontDesk -\> Concierge.*
+*Схема базового робочого процесу FrontDesk -\> Concierge.*
 
-#### Сценарій
+#### Опис сценарію
 
-Мандрівник просить рекомендацію для Парижа.
+Мандрівник просить порадити, що відвідати в Парижі.
 
-1.  Агент `FrontDesk`, націлений на короткі відповіді, пропонує відвідати Лувр.
-2.  Агент `Concierge`, який цінує автентичний досвід, отримує цю пропозицію. Він переглядає рекомендацію та дає відгук, пропонуючи більш місцеву, менш туристичну альтернативу.
+1.  Агент `FrontDesk`, якого налаштовано на лаконічність, пропонує відвідати музей Лувр.
+2.  Агент `Concierge`, який надає перевагу автентичним враженням, отримує цю пропозицію. Він перевіряє рекомендацію та надає відгук, пропонуючи більш локальну й менш туристичну альтернативу.
 
 #### Аналіз реалізації на Python
 
-У прикладі на Python спочатку визначаються та створюються два агенти, кожен зі своїми інструкціями.
+У прикладі на Python спочатку визначаємо й створюємо двох агентів, кожному з яких надаємо окремі інструкції.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# Визначте ролі агентів та інструкції
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
@@ -71,7 +75,7 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# Створіть екземпляри агентів
+# Create agent instances
 reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
@@ -83,7 +87,7 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Далі за допомогою `WorkflowBuilder` будується граф. `front_desk_agent` встановлюється як початкова точка, створюється ребро, що з'єднує його вихід з `reviewer_agent`.
+Далі для побудови графа використовується `WorkflowBuilder`. `front_desk_agent` задається як початкова точка, і створюється ребро, яке з’єднує його вихідні дані з `reviewer_agent`.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -91,21 +95,21 @@ front_desk_agent = chat_client.as_agent(
 workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-Нарешті, робочий процес запускається з початковим повідомленням користувача.
+Нарешті, робочий процес виконується з початковим запитом користувача.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# run виконує робочий процес; get_outputs() повертає результат виконавця виходу.
+# run executes the workflow; get_outputs() returns the output executor's result.
 events = await workflow.run('I would like to go to Paris.')
 outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Аналіз реалізації на .NET (C#)
+#### Аналіз реалізації на .NET (C\#)
 
-Реалізація на .NET має дуже схожу логіку. Спочатку визначаються константи для імен та інструкцій агентів.
+Реалізація на .NET використовує дуже схожу логіку. Спочатку визначаються константи для імен та інструкцій агентів.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -115,19 +119,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Агенти створюються за допомогою `AzureOpenAIClient` (Responses API), а `WorkflowBuilder` встановлює послідовний потік, додаючи ребро від `frontDeskAgent` до `reviewerAgent`.
+Агенти .NET використовують спільний клієнт Responses, підключений до моделі в проєкті Microsoft Foundry. `WorkflowBuilder` спрямовує рекомендацію від стійки реєстрації рецензенту.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Робочий процес виконується з повідомленням користувача, результати транслюються назад.
+Потім робочий процес запускається з повідомленням користувача, а результати передаються потоком.
 
-### Приклад 2: Багатокроковий послідовний робочий процес
+### Приклад 2: багатокроковий послідовний робочий процес
 
-Цей шаблон розширює базову послідовність, включаючи більшу кількість агентів. Ідеально підходить для процесів, які потребують кількох етапів уточнення або трансформації.
+Цей шаблон розширює базову послідовність, додаючи більше агентів. Він ідеально підходить для процесів, які потребують кількох етапів уточнення або перетворення.
 
-#### Сценарій
+#### Опис сценарію
 
-Користувач надає зображення вітальні й просить оцінку вартості меблів.
+Користувач надає зображення вітальні та просить розрахувати вартість меблів.
 
-1.  **Sales-Agent**: Визначає меблі на зображенні та створює список.
-2.  **Price-Agent**: Визначає ціну для кожного елемента, формуючи детальну калькуляцію з бюджетними, середніми та преміальними варіантами.
-3.  **Quote-Agent**: Отримує цінову калькуляцію і форматує її у офіційний документ котирування у Markdown.
+1.  **Агент із продажу**: визначає меблі на зображенні та складає список.
+2.  **Агент із ціноутворення**: отримує список предметів і надає докладний розрахунок вартості, зокрема бюджетні, середні та преміумваріанти.
+3.  **Агент із підготовки кошторису**: отримує список із цінами та оформлює його як офіційний документ із кошторисом у Markdown.
 
-*Діаграма робочого процесу Sales -\> Price -\> Quote.*
+*Схема робочого процесу Sales -\> Price -\> Quote.*
 
 #### Аналіз реалізації на Python
 
-Визначено три агенти з спеціалізованими ролями. Робочий процес створюється методом `add_edge`, що формує ланцюжок: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Визначаються три агенти, кожен зі спеціалізованою роллю. Робочий процес будується за допомогою `add_edge`, щоб створити ланцюжок: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Створіть трьох спеціалізованих агентів
+# Create three specialized agents
 sales_agent = chat_client.as_agent(...)
 price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
-# Побудуйте послідовний робочий процес
+# Build the sequential workflow
 workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-Вхідним повідомленням є `ChatMessage`, що включає текст і посилання на зображення. Фреймворк забезпечує передачу виходів кожного агента наступному в послідовності до створення кінцевої котирування.
+Вхідними даними є `ChatMessage`, що містить текст і URI зображення. Фреймворк передає вихідні дані кожного агента наступному в послідовності, доки не буде сформовано остаточний кошторис.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Повідомлення користувача містить як текст, так і зображення
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,68 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# Запустити робочий процес
+# Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Аналіз реалізації на .NET (C#)
+#### Аналіз реалізації на .NET (C\#)
 
-Приклад на .NET повторює логіку Python версії. Створюються три агенти (`salesagent`, `priceagent`, `quoteagent`), які послідовно ланцюжком зв’язуються у `WorkflowBuilder`.
+Приклад на .NET повторює версію на Python. Створюються три агенти (`salesAgent`, `priceAgent`, `quoteAgent`). `WorkflowBuilder` з’єднує їх послідовно.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-Повідомлення користувача формується з даних зображення (у вигляді байтів) та текстового запиту. Метод `InProcessExecution.RunStreamingAsync` запускає робочий процес, а кінцевий результат отримується зі стріму.
+Повідомлення користувача створюється з даних зображення (у вигляді байтів) і текстового запиту. Метод `InProcessExecution.RunStreamingAsync` запускає робочий процес, а кінцевий результат отримується з потоку.
 
-### Приклад 3: Паралельний робочий процес
+### Приклад 3: паралельний робочий процес
 
-Цей шаблон використовується, коли завдання можна виконувати одночасно, щоб заощадити час. Він включає "fan-out" до кількох агентів і "fan-in" для збирання результатів.
+Цей шаблон використовується, коли завдання можна виконувати одночасно, щоб заощадити час. Він передбачає «розгалуження» до кількох агентів і «об’єднання» їхніх результатів.
 
-#### Сценарій
+#### Опис сценарію
 
-Користувач просить спланувати поїздку до Сіетла.
+Користувач просить спланувати поїздку до Сієтла.
 
-1.  **Dispatcher (Fan-Out)**: Запит користувача одночасно відправляється двом агентам.
-2.  **Researcher-Agent**: Досліджує атракції, погоду та ключові особливості поїздки у Сіетл у грудні.
-3.  **Plan-Agent**: Самостійно створює детальний покроковий план подорожі.
-4.  **Aggregator (Fan-In)**: Результати роботи дослідника та планувальника збираються і подаються разом як кінцевий результат.
+1.  **Диспетчер (розгалуження)**: запит користувача одночасно надсилається двом агентам.
+2.  **Агент-дослідник**: досліджує пам’ятки, погоду та важливі моменти для поїздки до Сієтла в грудні.
+3.  **Агент-планувальник**: самостійно створює докладний маршрут подорожі на кожен день.
+4.  **Агрегатор (об’єднання)**: вихідні дані дослідника й планувальника збираються та подаються разом як остаточний результат.
 
-*Діаграма паралельного робочого процесу дослідника та планувальника.*
+*Схема паралельного робочого процесу з дослідником і планувальником.*
 
 #### Аналіз реалізації на Python
 
-`ConcurrentBuilder` спрощує створення цього шаблону. Просто перелікуйте агентів, що беруть участь, а билдер автоматично створить необхідну логіку fan-out і fan-in.
+У блокноті використовується виконавець `InputDispatcher`, щоб надіслати той самий запит обом агентам. Потім `WorkflowBuilder` розгалужує це повідомлення та визначає обох агентів як виконавців, що формують вихідні дані:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder обробляє логіку розподілу/збирання
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Запустити робочий процес
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-Фреймворк гарантує, що `research_agent` та `plan_agent` виконуються паралельно, а їхні кончені виходи збираються у список.
+Обидва агенти незалежно отримують початковий запит. Планувальник створює маршрут на основі цього запиту; у цьому графі він не може використовувати відповідь дослідника. Передавайте події вихідних даних робочого процесу потоком і позначайте кожну відповідь її `event.executor_id`; порядок завершення може змінюватися, тому не визначайте значення за позицією відповіді.
 
-#### Аналіз реалізації на .NET (C#)
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-У .NET цей шаблон вимагає чіткішого визначення. Створюються користувацькі виконавці (`ConcurrentStartExecutor` і `ConcurrentAggregationExecutor`), які керують логікою fan-out і fan-in.
+Якщо планувальник має використовувати результати дослідника, замість розгалуження використайте послідовне ребро:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+Послідовний граф передає вихідні дані дослідника планувальнику, перш ніж той почне роботу. Шаблон див. у [прикладі послідовного робочого процесу](#case-2-multi-step-sequential-workflow).
+
+#### Аналіз реалізації на .NET (C\#)
+
+У .NET цей шаблон потребує чіткішого визначення. Створюються власні виконавці (`ConcurrentStartExecutor` і `ConcurrentAggregationExecutor`), щоб реалізувати логіку розгалуження й об’єднання.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -251,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,57 +304,57 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` використовує `AddFanOutEdge` і `AddFanInEdge` для побудови графа з цими виконавцями та агентами.
+Потім `WorkflowBuilder` використовує `AddFanOutEdge` і `AddFanInBarrierEdge`, щоб побудувати граф із цими власними виконавцями та агентами.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### Приклад 4: Умовний робочий процес
+### Приклад 4: умовний робочий процес
 
-Умовні робочі процеси вводять логіку гілкування, дозволяючи системі обирати різні шляхи залежно від проміжних результатів.
+Умовні робочі процеси додають логіку розгалуження, завдяки чому система може обирати різні шляхи на основі проміжних результатів.
 
-#### Сценарій
+#### Опис сценарію
 
-Цей робочий процес автоматизує створення та публікацію технічного підручника.
+Цей робочий процес автоматизує створення та публікацію технічного посібника.
 
-1.  **Evangelist-Agent**: Пише чернетку підручника, базуючись на наданому плані та URL-адресах.
-2.  **ContentReviewer-Agent**: Перевіряє чернетку. Переконується, що кількість слів більша за 200.
-3.  **Умовна гілка**:
-      * **Якщо затверджено (`Yes`)**: Робочий процес переходить до агента `Publisher-Agent`.
-      * **Якщо відхилено (`No`)**: Робочий процес припиняється і виводиться причина відмови.
-4.  **Publisher-Agent**: Якщо чернетку затверджено, цей агент зберігає контент у файл Markdown.
+1.  **Агент-євангеліст**: пише чернетку посібника на основі наданого плану та URL-адрес.
+2.  **Агент-рецензент контенту**: перевіряє чернетку. Він перевіряє, чи перевищує кількість слів 200.
+3.  **Умовне розгалуження**:
+      * **Якщо схвалено (`Yes`)**: робочий процес переходить до `Publisher-Agent`.
+      * **Якщо відхилено (`No`)**: робочий процес зупиняється та виводить причину відхилення.
+4.  **Агент-публікатор**: якщо чернетку схвалено, цей агент зберігає вміст у файл Markdown.
 
 #### Аналіз реалізації на Python
 
-У цьому прикладі використовується користувацька функція `select_targets`, яка реалізує умовну логіку. Ця функція передається методу `add_multi_selection_edge_group` і спрямовує робочий процес за полем `review_result` у виводі рев’юера.
+У цьому прикладі для реалізації умовної логіки використовується власна функція `select_targets`. Її передають у `add_multi_selection_edge_group`, і вона спрямовує робочий процес на основі поля `review_result` з результату рецензента.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# Ця функція визначає наступний крок на основі результату перегляду
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # Якщо затверджено, перейти до виконавця 'save_draft'
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # Якщо відхилено, перейти до виконавця 'handle_review' для повідомлення про помилку
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# Конструктор робочого процесу використовує функцію вибору для маршрутизації
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # Мультивибірне ребро реалізує умовну логіку
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -338,34 +365,31 @@ workflow = (
 )
 ```
 
-Використовуються користувацькі виконавці, такі як `to_reviewer_result`, для розбору JSON-виводу агентів і перетворення його у строго типізовані об’єкти, які може перевіряти функція вибору.
+Власні виконавці, як-от `to_reviewer_result`, використовуються для аналізу JSON-виводу агентів і перетворення його на об’єкти зі строгими типами, які може перевірити функція вибору.
 
-#### Аналіз реалізації на .NET (C#)
+#### Аналіз реалізації на .NET (C\#)
 
-Версія для .NET використовує подібний підхід з функцією умови. Визначено `Func<object?, bool>`, яка перевіряє властивість `Result` об’єкта `ReviewResult`.
+У .NET автор чернетки використовує підключення Grounding with Bing Search проєкту. Структурована відповідь рецензента стає `ReviewResult`; типізовані умови ребер обирають публікатор Code Interpreter або повідомлення про необхідність доопрацювання.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-Параметр `condition` методу `AddEdge` дозволяє `WorkflowBuilder` створити гілкувальний шлях. Робочий процес йде по ребру до `publishExecutor` лише якщо умова `GetCondition(expectedResult: "Yes")` виконується. Інакше проходить шлях до `sendReviewerExecutor`.
+Лише `Yes` переходить до `publishExecutor`; `No` надсилає причину й чернетку на доопрацювання. Виконавець рецензування відхиляє будь-яке інше значення.
 
 ## Висновок
 
-Microsoft Agent Framework Workflow надає надійну та гнучку основу для оркестрації складних багатофункціональних систем. Використовуючи її архітектуру на основі графів та основні компоненти, розробники можуть проектувати та реалізовувати складні робочі процеси як на Python, так і на .NET. Незалежно від того, чи потрібен вам простий послідовний процес, паралельне виконання чи динамічна умовна логіка, цей фреймворк пропонує інструменти для створення потужних, масштабованих та типобезпечних рішень із підтримкою ШІ.
+Microsoft Agent Framework Workflow забезпечує надійну й гнучку основу для оркестрації складних мультиагентних систем. Використовуючи архітектуру на основі графів і основні компоненти, розробники можуть проєктувати та реалізовувати складні робочі процеси як на Python, так і на .NET. Незалежно від того, чи потребує ваш застосунок простої послідовної обробки, паралельного виконання або динамічної умовної логіки, фреймворк надає інструменти для створення потужних, масштабованих рішень на основі ШІ з безпечною типізацією.
 
 ---
 

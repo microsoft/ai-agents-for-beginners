@@ -1,126 +1,151 @@
-# အပြောင်းအလဲမှတ်တမ်း
+# ပြောင်းလဲမှုမှတ်တမ်း
 
-**AI Agents for Beginners** သင်ရိုးကိုယ်ပိုင်သင်ခန်းစာများရှိ အရေးကြီးပြောင်းလဲမှုများအားလုံးကို ဤဖိုင်တွင်မှတ်တမ်းတင်ထားသည်။
+ဤဖိုင်တွင် **စတင်သူများအတွက် AI Agent များ** သင်တန်း၏ ထင်ရှားသော ပြောင်းလဲမှုအားလုံးကို မှတ်တမ်းတင်ထားသည်။
 
-## [ထုတ်ပြန်ပြီး] — 2026-12-02
+## [Released] — 2026-12-07
 
-### ထည့်သွင်းပြီး
+### ထည့်သွင်းထားသည်
 
-- **Microsoft agent မျိုးအမျိုးအစားများ အကျဉ်းချုပ်** ထဲတွင် [သင်ခန်းစာ ၀၂](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): Microsoft 365 Copilot ကြေညာချက်/စိတ်ကြိုက်မြှင့်တင်ခြင်းအင်ဂျင်များနှင့် Microsoft Foundry အော်ဒါတင်မှု၊ အသံအခြေပြုပြီးတင်သွင်းမှုနှင့် ဖိတ်ကြားသူများ၊ Microsoft Copilot harness (ကြိုပြီ) အလုပ်ချိန်လမ်းညွှန်မှု၊ ရွေးချယ်ရေးလမ်းညွှန်နှင့် သုံးခုသော အသိစစ်မေးခွန်းများပါဝင်သည်။
-- **ဆက်စပ်လင့်များ** တွင် [သင်ခန်းစာ ၀၁](./01-intro-to-ai-agents/README.md), [သင်ခန်းစာ ၁၄](./14-microsoft-agent-framework/README.md), နှင့် [သင်ခန်းစာ ၁၆](./16-deploying-scalable-agents/README.md) မှ အထောက်အထားများ၊ သင်ခန်းစာ ၁၂ နှင့် ၁၃ တွင် အကြောင်းအရာအင်ဂျင်နီယာနှင့် မှတ်ဉာဏ်ဆိုင်ရာ မှတ်ချက်များသို့လင့်ခ်များပါဝင်သည်။
+- **ကိုယ်ပိုင်အကောင့်ဖြင့် Azure သို့ ဝင်ရောက်ရန် လမ်းညွှန်** တွင် [သင်တန်းတပ်ဆင်ခြင်း](./00-course-setup/README.md)တွင် tenant ရွေးချယ်ခြင်း၊ tenant ကို ရွေးချယ်ကန့်သတ်ရန် ရွေးချယ်နိုင်ခြင်း၊ Foundry ပရောဂျက်ဝင်ရောက်ခွင့်၊ တပ်ဆင်မှုအတည်ပြုခြင်းနှင့် အထောက်အထားစိစစ်မှု ပြဿနာဖြေရှင်းခြင်းတို့ ပါဝင်သည်။
+- **အသုံးပြု၍ စမ်းသပ်နိုင်သော Foundry prompt-agent နှင့် Copilot harness နမူနာများ** Lesson 02 တွင် ထည့်သွင်းထားပြီး prompt၊ hosted နှင့် အခြား Microsoft agent အမျိုးအစားများကို နှိုင်းယှဉ်ဖော်ပြသည့် လမ်းညွှန်လည်း ပါဝင်သည်။
+- **ရွေးချယ်နိုင်သော အဝေးမှ A2A မှီခိုမှုများ** တွင် [Lesson 11](./11-agentic-protocols/README.md)တွင် ထည့်သွင်းထားသည်။ ၎င်း၏ workflow notebook သည် process တစ်ခုတည်းအတွင်း ပူးပေါင်းလုပ်ဆောင်မှုကို ပြသသောကြောင့် ပုံမှန်သင်တန်းတပ်ဆင်မှုမှ သီးခြားခွဲထားသည်။
+- **Lesson 08 ၏ တစ်ပြိုင်နက်တည်း လုပ်ဆောင်သော ခရီးစဉ်နမူနာကို ပြင်ဆင်ထားသည်** planner ကို သီးခြားအလုပ်လုပ်စေပြီး၊ တိုက်ရိုက်ထုတ်လွှင့်သည့် အဖြေတစ်ခုစီတွင် ၎င်းကို လုပ်ဆောင်သည့် executor ID ကို အမှတ်အသားပြုထားသည်။ လမ်းညွှန်ကို notebook ၏ fan-out graph နှင့် ကိုက်ညီအောင် ပြင်ဆင်ကာ sequential dependency ကို မည်သည့်အခါတွင် အသုံးပြုရမည်ကို ရှင်းပြထားသည်။
 
-### ပြောင်းလဲပြီး
+### ပြောင်းလဲထားသည်
 
-- **သင်ခန်းစာ ၀၂ ဝန်ဆောင်မှု လမ်းညွှန်မှု** သည် အခု Microsoft Foundry Agent Service (ယခင် Azure AI Agent Service) ကိုအသုံးပြုသည်၊ စုံလင်သော ပရိုမိုးရှင်းကြော်ငြာကို ဖယ်ရှားပြီး သင်စဉ်၏ V2 စတက်ကို အတိတ် thread/run SDK နမူနာများနှင့် ကွဲပြားသည့် အချက်ပြချက်များ၊ လက်ရှိစာတမ်းများသို့ချိတ်ဆက်ထားသည်။
-- **သင်ခန်းစာ ၁၆ အိမ်ရှင်ခြင်း လမ်းညွှန်မှု** သည် ဖိတ်ကြားသူများတွင် Foundry ထိန်းချုပ်သော စီမံခန့်ခွဲမှုနှင့် အိမ်ရှင်သော ရှုပ်ထွေးမှုကို ခွဲခြားပြသည်။ Microsoft Copilot harness ကြိုပြီသည် ထုတ်လုပ်မှု အလုပ်များအတွက် အကြံမပြုပါ။
-- **လက်ရှိ အရင်းအမြစ် မှားယွင်းချက်ပြင်ဆင်မှုများ** သည် Work IQ Dev Tools ကို ထောက်ခံသော Microsoft 365 ကြေညာချက်-အေးဂျင့် အခြေအနေများအတွက် အကြံပြု ကုဒ်လမ်းကြောင်းအဖြစ်အသုံးပြုခြင်း၊ နှင့် Copilot Studio မှ စံချိန်ထားသော Harness-ပါဝင် agent မှ harness-မောင်းနှင် agent ဖန်တီးမှု ရွေးချယ်စရာပါဝင်သည်။
+- **သင်တန်းအကျဉ်းချုပ်နှင့် သင်ယူမှုလမ်းညွှန်ကို ပြန်လည်ပြင်ဆင်ထားသည်** အဓိက README နှင့် [လေ့လာမှုလမ်းညွှန်](./STUDY_GUIDE.md)တွင် Foundry၊ တိုက်ရိုက် Azure OpenAI နှင့် local-provider လမ်းကြောင်းများကို ပိုမိုရှင်းလင်းစွာ ဖော်ပြထားပြီး သင်ခန်းစာအလိုက် ကြိုတင်လိုအပ်ချက်များသို့ လင့်ခ်ချိတ်ထားသည်။
+- **Foundry ကို အသုံးပြုသည့် Python Agent Framework notebook များအတွက် အထောက်အထားစိစစ်မှုကို စံသတ်မှတ်ထားသည်** Azure CLI အထောက်အထားများကို အသုံးပြုကာ tenant ကို ရွေးချယ်သတ်မှတ်နိုင်ပြီး ကြိုတင်စစ်ဆေးမှုများမှ လုပ်ဆောင်နိုင်သော အကြံပြုချက်များကို ရရှိနိုင်သည်။ တိုက်ရိုက်အသုံးပြုနိုင်သော Azure ဆက်တင်များ သို့မဟုတ် အထောက်အထားများ မပါဝင်ပါ။
+- **ပုံမှန် SDK မှီခိုမှုဗားရှင်းများကို အပ်ဒိတ်လုပ်ထားသည်** ထို့အပြင် ရွေးချယ်နိုင်သော A2A adapter နှင့် SDK ကို သီးခြားဖော်ပြထားသည် `11-agentic-protocols/code_samples/requirements-a2a.txt`.
+- **Lesson 11 MCP server ကို MCP SDK 2.x သို့ ပြောင်းရွှေ့ထားသည် `MCPServer` API**, တိုက်ရိုက်အသုံးပြုသော client ကို ပြန်လည်ပြင်ဆင်ထားပြီး `streamable_http_client`Chainlit demo ၏ MCP 1.x မှီခိုမှုအစုကို သီးခြားခွဲထားသည်။ protocol နမူနာတွင် ခေတ်မမီတော့သော server-initiated sampling သို့မဟုတ် logging notification များမပါဘဲ တိုးတက်မှုနှင့် elicitation ကို ပြသထားသည်။
+- **smoke-test အတွက် ခွင့်ပြုချက်ဆိုင်ရာ လမ်းညွှန်ချက်ကို ပြင်ဆင်ထားသည်** developer ၏ Foundry User role အစား workload identity အတွက် Foundry Agent Consumer ကို အသုံးပြုရန်။
+
+### အတည်ပြုခြင်းနှင့် ကန့်သတ်ချက်များ
+
+- လက်ရှိ root နှင့် သီးခြားခွဲထားသော Chainlit မှီခိုမှုအစုများကို အောင်မြင်စွာ ဖြေရှင်းနိုင်ခဲ့သည် `pip install --dry-run`; ထုတ်ဝေထားသော package index များအရ သတ်မှတ်ထားသည့် Agent Framework၊ Azure နှင့် MCP ဗားရှင်းများသည် လက်ရှိနောက်ဆုံးဗားရှင်းများဖြစ်ကြောင်း အတည်ပြုနိုင်ခဲ့သည်။
+- MCP event-store စမ်းသပ်မှု ခြောက်ခု အောင်မြင်ခဲ့သည်။ MCP SDK 2.3.0 ဖြင့် loopback integration ကို လုပ်ဆောင်ရာတွင် tools များကို စာရင်းပြုစုနိုင်ခဲ့ပြီး elicitation ကို လက်ခံကာ server tools သုံးခုလုံးကို လုပ်ဆောင်ခဲ့သည်။ progress callback များကိုလည်း လက်ခံရရှိခဲ့သည်။ Agent Framework Core 1.26.0 နှင့် local test agent များကို အသုံးပြု၍ တစ်ပြိုင်နက်တည်း လုပ်ဆောင်သည့် ခရီးစဉ် graph ကိုလည်း အောင်မြင်စွာ စမ်းသပ်နိုင်ခဲ့သည်။
+- ယခင် live အတည်ပြုမှုတွင် အဓိက Python Agent Framework notebook ဆယ်ခုနှင့် Lesson 02 prompt-agent၊ harness နမူနာများကို စမ်းသပ်ခဲ့ပြီး အာရုံစိုက်ထားသော အထောက်အထားစိစစ်မှု စမ်းသပ်မှုငါးခု အောင်မြင်ခဲ့သည်။ ထိုစမ်းသပ်မှုများသည် လက်ရှိမှီခိုမှုများ ပြန်လည်အပ်ဒိတ်မလုပ်မီက ဖြစ်ပြီး ယခုသတ်မှတ်ထားသော ဗားရှင်းများဖြင့် notebook အားလုံး အောင်မြင်မည်ဟု အတည်မပြုနိုင်ပါ။
+- ရွေးချယ်နိုင်သော A2A package နှစ်ခုသည် မှီခိုမှုစစ်ဆေးမှုနှင့် local client တည်ဆောက်မှုကို အောင်မြင်ခဲ့သည်။ အဝေးမှ A2A အပြန်အလှန်လုပ်ဆောင်နိုင်မှုကို မစမ်းသပ်ခဲ့ပါ။
+- ကိုယ်ပိုင်အကောင့်ဖြင့် ဝင်ရောက်မှု၊ hosted Foundry လုပ်ဆောင်မှု၊ Azure ကို အသုံးပြုသည့် notebook လုပ်ဆောင်မှုများ၊ Lesson 08 Bing ချိတ်ဆက်မှု workflow နှင့် hosted-agent ဖြန့်ချိမှုတို့ကို live မစမ်းသပ်ခဲ့ပါ။ Lesson 08 workflow ကို local test agent များဖြင့် စမ်းသပ်ခဲ့သည်။
+- တိုက်ရိုက်အသုံးပြုနိုင်သော ပရောဂျက်ဆက်တင်များ သို့မဟုတ် အထောက်အထားများ မထည့်သွင်းခဲ့သကဲ့သို့ ဘာသာပြန်ဖိုင်များကိုလည်း မပြောင်းလဲခဲ့ပါ။
+
+## [Released] — 2026-12-02
+
+### ထည့်သွင်းထားသည်
+
+- **Microsoft agent အမျိုးအစားများ၏ ခြုံငုံသုံးသပ်ချက်** တွင် [Lesson 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)- Microsoft 365 Copilot declarative/custom engine agent များနှင့် Microsoft Foundry prompt၊ အသံအခြေပြု prompt၊ hosted agent များအတွက် နှိုင်းယှဉ်ဇယားများ၊ Microsoft Copilot harness (အစမ်းသုံး) runtime လမ်းညွှန်၊ ရွေးချယ်မှုလမ်းညွှန်နှင့် အသိပညာစစ်ဆေးမေးခွန်း သုံးခု ပါဝင်သည်။
+- **အပြန်အလှန်လင့်ခ်များ** မှ [Lesson 01](./01-intro-to-ai-agents/README.md), [Lesson 14](./14-microsoft-agent-framework/README.md)နှင့် [Lesson 16](./16-deploying-scalable-agents/README.md)အပြင် Lesson 12 နှင့် 13 ရှိ context engineering နှင့် memory အကြောင်းအရာများသို့ လင့်ခ်များ ပါဝင်သည်။
+
+### ပြောင်းလဲထားသည်
+
+- **Lesson 02 ဝန်ဆောင်မှုလမ်းညွှန်** ယခု Microsoft Foundry Agent Service ကို အသုံးပြုထားသည် (ယခင်က Azure AI Agent Service)ဖြစ်သည်။ အများပြည်သူသုံး အစမ်းဗားရှင်းဟု အားလုံးအပေါ် သတ်မှတ်ထားသော ဖော်ပြချက်ကို ဖယ်ရှားပြီး သင်တန်း၏ V2 stack ကို legacy thread/run SDK နမူနာများနှင့် ခွဲခြားကာ လက်ရှိစာရွက်စာတမ်းများသို့ လင့်ခ်ချိတ်ထားသည်။
+- **Lesson 16 hosting လမ်းညွှန်** ယခု hosted agent တွင် orchestration ကို ကိုယ်တိုင်ထိန်းချုပ်ခြင်းနှင့် prompt agent တွင် Foundry က စီမံပေးသော orchestration ကို ခွဲခြားဖော်ပြထားသည်။ Microsoft Copilot harness အစမ်းဗားရှင်းကို production workload များအတွက် အကြံပြုထားခြင်းမရှိပါ။
+- **လက်ရှိရင်းမြစ်များနှင့် ကိုက်ညီအောင် ပြင်ဆင်ချက်များ** ထောက်ပံ့ထားသော Microsoft 365 declarative-agent အခြေအနေများတွင် အကြံပြုသည့် pro-code လမ်းကြောင်းအဖြစ် Work IQ Dev Tools ကို ထည့်သွင်းထားပြီး standard-harness agent မှ harness-powered agent ဖန်တီးနိုင်သည့် Copilot Studio ၏ ရွေးချယ်စရာကိုလည်း ထည့်သွင်းထားသည်။
+
+### မှတ်ချက်များနှင့် သိရှိထားသော ကန့်သတ်ချက်များ
+
+- Foundry declarative workflow များ၏ (အစမ်းဗားရှင်းသည်) ရပ်ဆိုင်းသွားခဲ့ပြီး **၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၁ ရက်တွင်**; ခြုံငုံသုံးသပ်ချက်တွင် Microsoft Agent Framework ၏ code-based orchestration နှင့် ပြောင်းရွှေ့ခြင်းဆိုင်ရာ လမ်းညွှန်ချက်များကို ဖော်ပြထားသည်။
+- ရင်းမြစ်များကို စစ်ဆေးခဲ့သည့်ရက်မှာ **၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၂ ရက်ဖြစ်သည်**. ကုဒ်နမူနာများ၊ notebook များ၊ မှီခိုမှုများနှင့် CI ကို မပြောင်းလဲထားပါ။ ပေါင်းစည်းပြီးနောက် ဘာသာပြန်ခြင်းနှင့် ဘာသာပြန်ထားသော ပုံများကို Co-op Translator ထံ ချန်ထားသည်။
+
+## [Released] — 2026-07-14
+
+ဤထုတ်ဝေမှုတွင် မကြာသေးမီက အသုံးမပြုရန် သတ်မှတ်လိုက်သော model နှစ်ခုကို သင်တန်းမှ ဖယ်ရှားပြီး ကျန်ရှိသော Lesson notebook များကို တည်ငြိမ်သော Microsoft Agent Framework API သို့ ပြောင်းရွှေ့ကာ Python notebook များကို အသုံးပြုနေသော Microsoft Foundry deployment ဖြင့် အတည်ပြုထားသည်။
+
+### ပြောင်းလဲထားသည်
+
+- **အသုံးမပြုရန် သတ်မှတ်ထားသော model များကို ဖယ်ရှားထားသည် (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** နှစ်ခုစလုံးဖြစ်သော `gpt-4.1` နှင့် `gpt-4.1-mini` ကို ယခု အသုံးမပြုတော့ရန် သတ်မှတ်ထားသည် (ထုတ်ပြန်ထားသည့် ရပ်ဆိုင်းမည့်ရက်မှာ **၂၀၂၆ ခုနှစ် အောက်တိုဘာ ၁၄ ရက်ဖြစ်သည်**)သင်တန်းအတွင်း ရည်ညွှန်းချက်အားလုံးကို အစားထိုးထားသည် (စာရွက်စာတမ်းများ၊ `.env.example`Python/.NET notebook နှင့် နမူနာများ) အသုံးမပြုရန် မသတ်မှတ်ထားသော `gpt-5-mini`ဖြင့်။ Lesson 16 ၏ model-routing နမူနာတွင်/အသေးစားနှင့် `gpt-5-nano` (အသေးစား) နှင့် `gpt-5-mini` (အကြီးစား)တို့ကို နှိုင်းယှဉ်ထားသည်။ ထည့်သွင်းထားသော ပြင်ပအဖွဲ့အစည်းဖိုင်များ ([15-browser-use/llms.txt](../../15-browser-use/llms.txt))၊ ယခင်က GitHub Models အကြောင်း ရေးသားထားသည့်စာသားနှင့် `azure-openai-to-responses` skill ၏ လုပ်ဆောင်နိုင်စွမ်း မှတ်စုများကို ရည်ရွယ်ချက်ရှိရှိ မပြောင်းလဲထားပါ။
+- **Lesson 14 handoff notebook ကို တည်ငြိမ်သော API သို့ ပြောင်းရွှေ့ထားသည်.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) ယခု အသုံးပြုသည် `agent_framework.orchestrations.HandoffBuilder` ဖြင့် `.with_start_agent(...)`, `HandoffAgentUserRequest.create_response(...)`, `event.type`အခြေပြု streaming ကို အသုံးပြုပြီး `FoundryChatClient` (1.0 မတိုင်မီ ဗားရှင်းမှ ဖယ်ရှားထားသော `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent` သင်္ကေတများကို အစားထိုးထားသည်).
+- **Lesson 14 human-in-the-loop notebook ကို တည်ငြိမ်သော API သို့ ပြောင်းရွှေ့ထားသည်.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) ယခု ခေတ္တရပ်ရန် အသုံးပြုသည် `ctx.request_info(...)` + `@response_handler` (ဖယ်ရှားထားသော `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse`)ကို အစားထိုးကာ `WorkflowBuilder(start_executor=..., output_executors=[...])`ဖြင့် တည်ဆောက်ပြီး `default_options={"response_format": ...}`မှတစ်ဆင့် structured output ကို လုပ်ဆောင်ကာ notebook ကို လူမပါဘဲ လုပ်ဆောင်နိုင်ရန် ကြိုတင်ရေးသားထားသော အဖြေကို အသုံးပြုသည် (ပိတ်ဆို့စောင့်ဆိုင်းမှု မရှိပါ `input()`).
+- **ပတ်ဝန်းကျင်ဆိုင်ရာ ဖွဲ့စည်းသတ်မှတ်မှု** ([.env.example](../../.env.example)): model deployment အမည်များကို ပြောင်းထားသည် `gpt-5-mini`; ထည့်သွင်းထားသည် `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (Lesson 16 routing) နှင့် ယခင်က မပါဝင်ခဲ့သော `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` (Lesson 15 browser-use).
+- **မှီခိုမှုများ** ([requirements.txt](../../requirements.txt)): ဗားရှင်းသတ်မှတ်ထားသည် `agent-framework`, `agent-framework-foundry`, နှင့် `agent-framework-openai` သို့ `~=1.10.0` တစ်သမတ်တည်းရှိပြီး အတည်ပြုထားသော အစုတစ်ခု ဖြစ်စေရန် (1.11.0 တွင် ဤသင်ခန်းစာများ အသုံးပြုသည့် API များနှင့်ပတ်သက်၍ စမ်းသပ်ဆဲ ပြောင်းလဲမှုကြီးများ ပါဝင်သည်).
+
+### မှတ်ချက်များနှင့် သိရှိထားသော ကန့်သတ်ချက်များ
+
+- **အသုံးပြုနေသော Microsoft Foundry ဖြင့် အတည်ပြုထားသည်.** Python notebook များကို headless ပုံစံဖြင့် လုပ်ဆောင်ခဲ့သည် `nbconvert` အသုံးပြုကာ Microsoft Foundry ပရောဂျက်တစ်ခုနှင့် `gpt-5-mini` (နှင့် `gpt-5-nano` Lesson 16 routing အတွက်)တို့ကို အသုံးပြု၍။ သင့်ပရောဂျက်တွင် အလားတူ အသုံးမပြုရန် မသတ်မှတ်ထားသော model များကို deploy လုပ်ပါ။ notebook များသည် deployment အမည်ကို ဤနေရာမှ ဖတ်ယူသည် `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
+- **အချို့သင်ခန်းစာများအတွက် အပိုရင်းမြစ်များ လိုအပ်နေဆဲဖြစ်သည်.** Lesson 05 တွင် Azure AI Search လိုအပ်သည်။ Lesson 08 Bing-grounding workflow တွင် (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) Bing ချိတ်ဆက်မှုနှင့် Microsoft Foundry Agent Service hosted tools များ လိုအပ်သည်။ Lesson 13 တွင် (Cognee) နှင့် Lesson 17 တွင် (Foundry Local) တို့အတွက် ကိုယ်ပိုင် runtime များ လိုအပ်သည်။
+
+## [Released] — 2026-07-13
+
+ဤထုတ်ဝေမှုတွင် deployment အဆင့်ကို ပြည့်စုံစေမည့် သင်ခန်းစာအသစ်နှစ်ခုကို ထည့်သွင်းထားသည်။ agent များကို Microsoft Foundry ဖြင့် အရွယ်အစားချဲ့ထွင်ခြင်းမှ workstation တစ်လုံးတည်းပေါ်တွင် အသုံးပြုခြင်းအထိ ပါဝင်သည်။ ထို့အပြင် smoke-test pipeline၊ ပြန်လည်ပြင်ဆင်ထားသော သင်တန်းလမ်းညွှန်၊ သင်ယူသူများအတွက် ကျွမ်းကျင်မှုအသစ်များနှင့် အမှတ်တံဆိပ်ပုံစံအသစ်တို့လည်း ပါဝင်သည်။
+
+### ထည့်သွင်းထားသည်
+
+- **Lesson 16 — Microsoft Foundry ဖြင့် အရွယ်အစားချဲ့နိုင်သော Agent များ တည်ဆောက်ခြင်း.** သင်ခန်းစာအသစ် [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) နှင့် လုပ်ဆောင်နိုင်သော notebook [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) ထုတ်လုပ်ရေးအတွက် ဖောက်သည်ပံ့ပိုးရေး agent တစ်ခု တည်ဆောက်ခြင်း (tools၊ RAG၊ memory၊ model routing၊ တုံ့ပြန်မှု cache လုပ်ခြင်း၊ လူသား၏ အတည်ပြုချက်၊ အကဲဖြတ်မှုအဆင့်နှင့် OpenTelemetry tracing)အပြင် ဖွံ့ဖြိုးရေး/deployment/runtime အတွက် Mermaid ပုံများ၊ အသိပညာစစ်ဆေးမှု၊ လုပ်ငန်းတာဝန်နှင့် စိန်ခေါ်မှုတစ်ခု ပါဝင်သည်။
+- **Lesson 17 — Foundry Local နှင့် Qwen ဖြင့် Local AI Agent များ ဖန်တီးခြင်း.** သင်ခန်းစာအသစ် [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) နှင့် notebook [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) စက်ပစ္စည်းပေါ်တွင်သာ အပြည့်အဝအလုပ်လုပ်သည့် အင်ဂျင်နီယာအကူတစ်ခု တည်ဆောက်ခြင်း (Foundry Local မှတစ်ဆင့် Qwen function calling၊ sandbox အတွင်းရှိ ဖိုင် tools၊ Chroma ပါသော local RAG၊ ရွေးချယ်နိုင်သော local MCP)အပြင် local သီးသန့် / local-RAG / tool-calling ပုံများ၊ အသိပညာစစ်ဆေးမှု၊ လုပ်ငန်းတာဝန်နှင့် စိန်ခေါ်မှုတစ်ခု ပါဝင်သည်။
+- **Smoke-test pipeline.** အသစ် [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) workflow [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) ထို့အပြင် အောက်တွင် သင်ခန်းစာတစ်ခုစီအတွက် catalog များ [tests/](./tests/README.md) တွင် ပါဝင်သည်။ Lesson 01၊ 04၊ 05 နှင့် 16 ရှိ deploy လုပ်နိုင်သော agent များအတွက် ဖြစ်ပြီး catalog တစ်ခုစီကို ၎င်း၏ သင်ခန်းစာနှင့် hosted-agent အမည်တို့နှင့် ချိတ်ဆက်ပြသသော index README ပါဝင်သည်။ Lesson 16 တွင် "Smoke Test များဖြင့် Deploy လုပ်ထားသော Agent ကို အတည်ပြုခြင်း" အပိုင်းကို ထည့်သွင်းထားသည်။ Lesson 01/04/နှင့် 05 တွင်လည်း ရွေးချယ်နိုင်သော smoke-test လမ်းညွှန်တစ်ခု ပါဝင်သည်။
+- **သင်ယူသူများအတွက် ကျွမ်းကျင်မှုများ.** အောက်တွင် Agent Skill အသစ်များ `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (တို့သည် Lesson 16 နှင့် 17 လမ်းညွှန်ချက်များကို package အဖြစ် ထည့်သွင်းပေးသည်)နှင့် [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (သည် notebook နမူနာများကို အသုံးပြုနေသော Microsoft Foundry ဖြင့် မည်သို့ အတည်ပြုရမည်ကို / Azure OpenAI တပ်ဆင်မှု).
+- **Notebook အတည်ပြုမှု runner.** အသစ် [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1) သည် Python notebook အားလုံးကို headless ပုံစံဖြင့် လုပ်ဆောင်ပေးသည် `nbconvert` နှင့် PASS/FAIL ရလဒ်ဇယားကို ပြသသည် (အပြင် `results.json`)။ ၎င်းသည် repo root နှင့် Python ကို အလိုအလျောက် ရှာဖွေသတ်မှတ်ပြီး သင်တန်းတွင် မပါဝင်သော notebook များကို ဖယ်ထုတ်သည် (`.venv`, `site-packages`, `translations`, skill template asset များ) နှင့် `.NET` notebook များကို ပုံမှန်အားဖြင့် ဖယ်ထုတ်ထားပြီး `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet`ကိုလည်း ပံ့ပိုးပေးသည်၊ ထို့အပြင် `-Python`.
+- **သင်တန်းလမ်းညွှန်.** Lesson 11–15 သို့ ယခင်/နှင့် နောက်သင်ခန်းစာ လင့်ခ်များကို ထည့်သွင်းထားသည် (ယခင်က ပျောက်နေခဲ့သော) ထို့ကြောင့် သင်တန်းတစ်ခုလုံးကို 00 → 18 အထိ နှစ်ဖက်စလုံးမှ ဆက်သွားနိုင်သည်။
+- **ပုံငယ်အသစ်များ.** Lesson 16 နှင့် 17 အတွက် သင်ခန်းစာပုံငယ်များအပြင် repository ၏ လူမှုကွန်ရက်ပုံကိုလည်း ပြန်လည်ပြင်ဆင်ထားသည် [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (ယခု သင်ခန်းစာအသစ်နှစ်ခုနှင့် `aka.ms/ai-agents-beginners` URL).
+- **မှီခိုမှုများ** ([requirements.txt](../../requirements.txt)): ထည့်သွင်းထားသည် `foundry-local-sdk` နှင့် `chromadb` Lesson 17 အတွက်။
+
+### ပြောင်းလဲထားသည်
+
+- **အဓိက [README.md](./README.md)** ရှိ သင်ခန်းစာဇယားတွင် Lesson 16 နှင့် 17 ကို ၎င်းတို့၏ အကြောင်းအရာများသို့ လင့်ခ်ချိတ်ထားသည် (ယခင်က "မကြာမီလာမည်" ဟု ဖော်ပြထားသည်); repository ပုံကို အဆင့်မြှင့်ထားသည် `repo-thumbnailv3.png`.
+- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**: သင်ခန်းစာအလိုက် လမ်းညွှန်နှင့် သင်ယူမှုလမ်းကြောင်းများတွင် Lesson 16 နှင့် 17 ကို ထည့်သွင်းထားပြီး "Deploy လုပ်ထားသော Agent များကို Smoke Test များဖြင့် အတည်ပြုခြင်း" အပိုင်းကိုလည်း ထည့်သွင်းထားသည်။
+- **[AGENTS.md](./AGENTS.md)**: သင်ခန်းစာအရေအတွက်ကို အပ်ဒိတ်လုပ်ထားပြီး/ဖော်ပြချက် (00–18)တွင် smoke-test အတည်ပြုမှုအပိုင်းကို ထည့်သွင်းကာ Lesson 16/နှင့် 17 အတွက် နမူနာအမည်ပေးပုံများကို ထည့်သွင်းထားသည်။
+- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**: "ယခင်သင်ခန်းစာ" သည် ယခု Lesson 17 သို့ ညွှန်းသည် (ယခင်က Lesson 15 သို့ ညွှန်းခဲ့သည်)ဖြင့် သင်ခန်းစာအစဉ်တစ်ခုလုံးကို အဆုံးသတ်ထားသည်။
+- **ကန့်ကွက်စာရင်းဝင်မဟုတ်သော မော်ဒယ်များကို ရည်ညွှန်းမှုများ စံသတ်မှတ်ထားသည်.** အားလုံးကို အစားထိုးခဲ့သည် `gpt-4o` / `gpt-4o-mini` သင်ရိုးတစ်လျှောက်ရှိ ရည်ညွှန်းမှုများ (စာရွက်စာတမ်းများ၊ `.env.example`၊ Python/.NET မှတ်စုစာအုပ်များနှင့် နမူနာများ) ဖြင့် `gpt-4.1-mini` — `gpt-4o` (ဗားရှင်းအားလုံး) ကို ၂၀၂၆ ခုနှစ်တွင် ရပ်ဆိုင်းတော့မည်ဖြစ်သည်။ သင်ခန်းစာ ၁၆ ၏ မော်ဒယ်လမ်းကြောင်းသတ်မှတ်မှုနမူနာတွင်/နှင့် ကွာခြားချက်ကြီးမားစေရန် `gpt-4.1-mini` (small) နှင့် `gpt-4.1` (large)ကို အသုံးပြုထားဆဲဖြစ်သည်။ ယခုအခါ Python မှတ်စုစာအုပ်များသည် မော်ဒယ်အမည်ကို ပတ်ဝန်းကျင်ကိန်းရှင်များမှ ရွေးချယ်သည် (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`) မော်ဒယ်အမည်ကို ကုဒ်ထဲတွင် တိုက်ရိုက်သတ်မှတ်မည့်အစား။
 
 ### မှတ်စုများနှင့် သိရှိထားသော ကန့်သတ်ချက်များ
 
-- Foundry ကြေညာချက်များ (ကြိုပြီ) ကို **၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၁ ရက်**တွင် ရပ်ဆိုင်းလိုက်ပြီး၊ အကျဉ်းချုပ်တွင် Microsoft Agent Framework ကုဒ်ပြု ချမှတ်မှုနှင့် ပြောင်းရွှေ့လမ်းညွှန်ချက်ကို ဖော်ပြထားသည်။
-- အရင်းအမြစ်များကို **၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၂ ရက်** တွင် စစ်ဆေးပြီးဖြစ်သည်။ ကုဒ်နမူနာများ၊ စာအုပ်စုများ၊ အပေါ်အလဲများ၊ နှင့် CI မပြောင်းလဲပါ။ ဘာသာပြန်ချက်များနှင့် ဘာသာပြန်ထားသော ပုံများကို Co-op Translator သို့ ပေါင်းစည်းပြီးနောက် အသေးစိတ်လုပ်ဆောင်မည်။
+- **ခွင့်ပြုချက် စမ်းသပ်စစ်ဆေးမှု.** Azure OIDC လျှို့ဝှက်ချက်များကို စီစဉ်သတ်မှတ်ပြီး (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) workload identity ကို သတ်မှတ်ပါ **Foundry Agent Consumer** စမ်းသပ်မည့် agent တစ်ခုစီတွင်၊ သို့မဟုတ် agent အများအပြားကို စမ်းသပ်ပါက project အဆင့်တွင် သတ်မှတ်ပါ။ workflow identity အတွက် developer ၏ **Foundry User** အခန်းကဏ္ဍ မလိုအပ်ပါ။ ကြည့်ပါ [စမ်းသပ်မှုများ/README.md](./tests/README.md).
+- **သင်ခန်းစာ ၁၇ ကို စက်တွင်းတွင်သာ အသုံးပြုနိုင်သည်.** ၎င်းတွင် Foundry Responses endpoint မရှိသည့်အတွက် smoke-test လုပ်ဆောင်ချက်ကို အသုံးမပြုနိုင်ပါ။ သင့် workstation ပေါ်တွင် မှတ်စုစာအုပ်ကို run လုပ်ခြင်းဖြင့် စစ်ဆေးပါ။
 
-## [ထုတ်လုပ်ပြီး] — 2026-07-14
+## [Released] — 2026-07-06
 
-ဤထုတ်လုပ်မှုသည် သင်ခန်းစာကို နောက်ဆုံးထုတ်ခဲ့ပြီး အသုံးမပြုတော့သော မော်ဒယ်၂ခုမှ ကူးပြောင်းသွားပြီး ကျန်ရှိသည့် သင်ခန်းစာမှတ်စုများကို Microsoft Agent Framework API တည်ငြိမ်သော ဗားရှင်းသို့ ပြောင်းရွှေ့ပြီး Python မှတ်စုများကို Microsoft Foundry တင်ထားသည့် live ပတ်ဝန်းကျင်တွင် စစ်ဆေးသေချာထားသည်။
+ဤထုတ်ဝေမှုတွင် သင်ရိုးကို **Azure OpenAI Responses API**, သို့ ပြောင်းရွှေ့ပြီး ထုတ်ကုန်အမည်များကို **Microsoft Foundry** နှင့် **Microsoft Agent Framework (MAF)**, ဟု စံသတ်မှတ်ထားသည်။ ထို့အပြင် GitHub Models ကို ရပ်ဆိုင်းပြီး SDK ဗားရှင်းများကို အပ်ဒိတ်လုပ်ကာ စက်တွင်းမော်ဒယ်များနှင့် Foundry ပေါ်တွင် အခြား framework များကို hosting လုပ်ခြင်းဆိုင်ရာ အကြောင်းအရာအသစ်များ ထည့်သွင်းထားသည်။
 
-### ပြောင်းလဲခဲ့သည်
+### ထည့်သွင်းထားသည်
 
-- **အသုံးမပြုတော့သည့် မော်ဒယ်များမှ ကူးပြောင်းခြင်း (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`)။** `gpt-4.1` နှင့် `gpt-4.1-mini` တို့အား ၂၀၂၆ အောက်တိုဘာ ၁၄ ရက်မှစ၍ အသုံးမပြုတော့အောင် ထုတ်ပြန်ထားသည်။ သင်ခန်းစာတွင်ပါဝင်သည့် စာရွက်စာတမ်းများ၊ `.env.example`၊ Python/.NET မှတ်စုများနှင့် နမူနာများကို `gpt-5-mini` ဖြင့် အစားထိုးထားသည်။ သင်ခန်းစာ ၁၆ ရဲ့ မော်ဒယ်လမ်းညွှန် ဥပမာတွင် အသေးစား/ကြီးစား ကွာခြားမှုကို `gpt-5-nano` (အသေးစား) နှင့် `gpt-5-mini` (ကြီးစား) ကို အသုံးပြုထားသည်။ တတိယ पक्षဖိုင်များ ([15-browser-use/llms.txt](../../15-browser-use/llms.txt))၊ သမိုင်းဝင် GitHub မော်ဒယ်စာသားများနှင့် `azure-openai-to-responses` ကျွမ်းကျင်မှု မှတ်စုများကို မပြောင်းလဲထားပဲ ကျန်ရှိထားသည်။
-- **သင်ခန်းစာ ၁၄ handoff မှတ်စုသည် တည်ငြိမ် API သို့ ကူးပြောင်းထားသည်။** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) သည် `agent_framework.orchestrations.HandoffBuilder` နှင့် `.with_start_agent(...)`၊ `HandoffAgentUserRequest.create_response(...)`၊ `event.type` အခြေခံ သတင်းစီးဆင်းမှုနှင့် `FoundryChatClient` ကို အသုံးပြုထားပြီး ယခင်က ဖယ်ရှားထားသော `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent` သင်္ကေတများကို အစားထိုးထားသည်။
-- **သင်ခန်းစာ ၁၄ human-in-the-loop မှတ်စုသည် တည်ငြိမ် API သို့ ကူးပြောင်းထားသည်။** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) သည် `ctx.request_info(...)` နှင့် `@response_handler` မှတဆင့် ရပ်နားပြီး (ဖယ်ရှားထားသော `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse` ကို အစားထိုး), `WorkflowBuilder(start_executor=..., output_executors=[...])` ဖြင့် တည်ဆောက်၊ `default_options={"response_format": ...}` ဖြင့် စနစ်တကျ ထုတ်လွှင့်ပြီး script ဖြင့် ဖြေရှင်းမှုရှိသော ရေးသားချက်ကို အသုံးပြုပြီး လူထည့်စောင့်ကြည့်မလိုအပ်သော မှတ်စုဖြစ်သည် (input() အသုံးပြု၍ ပိတ်ရန် မလိုအပ်)။
-- **ပတ်ဝန်းကျင်အဆင်ပြေမှု စီမံချက်** ([.env.example](../../.env.example)): မော်ဒယ်တင်သွင်းမှု အမည်များကို `gpt-5-mini` သို့ ပြောင်းပြီး `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (သင်ခန်းစာ ၁၆ လမ်းညွှန်မှု) နှင့် ယခင်တွင် မပါဝင်သော `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` (သင်ခန်းစာ ၁၅ browser-use) ကို ထည့်သွင်းထားသည်။
-- **လိုအပ်ချက်များ** ([requirements.txt](../../requirements.txt)): `agent-framework`, `agent-framework-foundry` နှင့် `agent-framework-openai` ကို `~=1.10.0` မှတ်ထားပြီး၊ နောက်ထပ် စမ်းသပ်ခွင့်ပြုချက် ယူထားသည် (1.11.0 သည် သင်ခန်းစာများအသုံးပြုရာ surface များတွင် စမ်းသပ်မှု ချိုးဖောက် အပြောင်းအလဲများပါရှိသည်)။
+- **ရွှေ့ပြောင်းခြင်းဆိုင်ရာ skill** ထည့်သွင်းထားသော [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) Agent Skill (ကို [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) အောက်တွင် `.agents/skills/`၎င်း၏ ကိုးကားချက်များနှင့် scanner script အပါအဝင်။
+- **Foundry Local (စက်ပစ္စည်းပေါ်တွင် မော်ဒယ်များကို run လုပ်ခြင်း)** ကဏ္ဍအသစ် — [00-course-setup/README.md](./00-course-setup/README.md) ထည့်သွင်းပုံကို ရှင်းပြထားပြီး (`winget` / `brew`), `foundry model run`၊ `foundry-local-sdk`နှင့် Microsoft Agent Framework နှင့် ချိတ်ဆက်ပုံကို `FoundryLocalManager` မှတစ်ဆင့် ဖော်ပြထားသည် `OpenAIChatClient`.
+- **Microsoft Foundry ပေါ်တွင် LangChain / နှင့် LangGraph agent များကို hosting လုပ်ခြင်း** ကဏ္ဍအသစ်ကို [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) တွင် ထည့်သွင်းထားပြီး၊ run လုပ်နိုင်သော နမူနာတစ်ခုလည်း ပါဝင်သည် [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) ကို အသုံးပြုပြီး `langchain-azure-ai[hosting]` နှင့် `ResponsesHostServer` (ဖြစ်သော `/responses` protocol)ကို အသုံးပြုထားသည်။ အခြေခံရင်းမြစ်မှာ [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+- **Microsoft Project Opal** ကဏ္ဍအသစ် — “လက်တွေ့အသုံးပြုမှု ဥပမာ- Microsoft Project Opal” ကို [15-browser-use/README.md](./15-browser-use/README.md) တွင် ထည့်သွင်းထားပြီး Opal ကို လုပ်ငန်းသုံး computer-use agent အဖြစ် ဖော်ပြကာ သင်ရိုးပါ အယူအဆများနှင့် ဆက်စပ်ပြထားသည် (လူက ပါဝင်ထိန်းချုပ်မှု၊ ယုံကြည်မှု/လုံခြုံရေး၊ အစီအစဉ်ချမှတ်မှု၊ Skills).
+- **သင်ခန်းစာ ၀၂ ၏ ဒုတိယ Python နမူနာ** ထည့်သွင်းထားသည် [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (“ပြောင်းလဲထားသည်” ကိုကြည့်ပါ — ယခင် Semantic Kernel မှတ်စုစာအုပ်မှ ပြောင်းရွှေ့ထားသည်) ထို့အပြင် သင်ခန်းစာ၏ README တွင် လင့်ခ်ထည့်ထားသည်။
+- **မော်ဒယ်များနှင့် ပံ့ပိုးသူများ** ကဏ္ဍကို ထည့်သွင်းထားသည် [STUDY_GUIDE.md](./STUDY_GUIDE.md).
 
-### မှတ်ချက်များနှင့် သိရှိရသော ကန့်သတ်ချက်များ
+### ပြောင်းလဲထားသည်
 
-- **Microsoft Foundry သက်ထိမ်းစစ်ဆေးထားသည်။** Python မှတ်စုများကို Microsoft Foundry စီမံကိန်းတစ်ခုတွင် `gpt-5-mini` (နှင့် သင်ခန်းစာ ၁၆ လမ်းညွှန်မှုအတွက် `gpt-5-nano`) အသုံးပြု၍ `nbconvert` ဖြင့် မျက်မှောက်မမြင် စစ်ဆေးထားသည်။ ကျွန်ုပ်တို့၏စီမံကိန်းတွင် အသုံးမပြုတော့သော မော်ဒယ်များကို တင်သွင်းပြီး၊ မှတ်စုများသည် `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT` မှ Deployment အမည်ကို ဖတ်ယူသည်။
-- **အချို့သင်ခန်းစာများအတွက် ထပ်ဆောင်းအရင်းအမြစ်များ လိုအပ်ခြင်းစိတ်မပျက်။** သင်ခန်းစာ ၀၅ အတွက် Azure AI Search လိုအပ်သည်။ သင်ခန်းစာ ၀၈ အတွက် Bing ပြင်ဆင်မှု workflow (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) တွင် Bing ချိတ်ဆက်မှုနှင့် Microsoft Foundry Agent Service hosted tools လိုအပ်သည်။ သင်ခန်းစာ ၁၃ (Cognee) နှင့် ၁၇ (Foundry Local) သည် မိမိအလိုက် Runtime များ လိုအပ်သည်။
-
-## [ထုတ်လုပ်ပြီး] — 2026-07-13
-
-ဤထုတ်လုပ်မှုသည် တင်သွင်းမှု သင်ခန်းစာ၂ခု (Microsoft Foundry နှင့် workstation တစ်ခုတည်းသို့ အဆင့်ချထားခြင်း) ဖြင့် ပြီးစီးမှု ၊ Smoke-test pipeline အသစ်၊ သင်ခန်းစာ navigation ပြန်လည်သစ်ခြင်း၊ သင်ယူသူ ကျွမ်းကျင်မှုအသစ်များနှင့် အမှတ်တံဆိပ်ကို အပ်ဒိတ်လုပ်ပေးသည်။
-
-### ထည့်စွက်ခဲ့သည်
-
-- **သင်ခန်းစာ ၁၆ — Microsoft Foundry ဖြင့် Scalable Agents တင်သွင်းခြင်း။** သစ်ထည့်သွင်းသင်ခန်းစာ [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) နှင့် ထုတ်လုပ်မှုဖောက်သည်-ထောက်ပံ့မှု agent တစ်ခု တည်ဆောက်သော runnable notebook [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) (ကိရိယာများ၊ RAG, memory, မော်ဒယ်လမ်းညွှန်မှု, ပြန်ကြားမှု cache, လူ့အတည်ပြုခြင်း, သုံးသပ်မှု စနစ်နှင့် OpenTelemetry စိတ်ကြိုက်ပြည့်စုံခြင်း), ဖွံ့ဖြိုးမှု/တင်သွင်းမှု/အသုံးပြုမှု Mermaid diagrams၊ ဗဟုသုတ စစ်ဆေးမှု၊ တာဝန်ပေးမှု နှင့် စိန်ခေါ်မှုပါရှိသည်။
-- **သင်ခန်းစာ ၁၇ — Foundry Local နှင့် Qwen ဖြင့် ဒေသန္တရ AI Agents ဖန်တီးခြင်း။** သစ်ထည့်သွင်းသင်ခန်းစာ [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) နှင့် fully on-device အင်ဂျင်နီယာ အကူအညီပေးသူ တည်ဆောက်သော notebook [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) (Foundry Local မှ Qwen function calling, sandboxed ဖိုင်ကိရိယာများ, local RAG with Chroma, ရွေးချယ်ရသော local MCP), local-only / local-RAG / tool-calling diagram များ၊ ဗဟုသုတစစ်ဆေးမှု၊ တာဝန်ပေးမှု နှင့် စိန်ခေါ်မှု ပါဝင်သည်။
-- **Smoke-test pipeline**: အသစ်ထည့်သွင်းထားသော [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) workflow [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) နှင့် သင်ခန်းစာ ၀၁၊ ၀၄၊ ၀၅၊ ၁၆ မှ deploy လုပ်နိုင်သော agents များအတွက် catalog များကို [tests/](./tests/README.md) တွင် ထည့်သွင်းထားပြီး၊ စာရင်းတစ်ခုတွင် မှတ်စုတွင်သင့်တော်သည့် သင်ခန်းစာနှင့် hosted-agent အမည်ဖော်ပြထားသည်။ သင်ခန်းစာ ၁၆ တွင် "Smoke Tests ဖြင့် တင်သွင်းထားသော Agent အတည်ပြုခြင်း" အပိုင်း ပါဝင်ပြီး သင်ခန်းစာ ၀၁/၀၄/၀၅ တွင် အလိုအလျောက် smoke-test လမ်းညွှန်ထည့်သွင်းထားသည်။
-- **သင်ယူသူ ကျွမ်းကျင်မှုများ။** `.agents/skills/` တွင် အသစ်ထည့်သွင်းပြီး [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (သင်ခန်းစာ ၁၆ နှင့် ၁၇ ညွှန်ကြားချက်များ ပက်ကေး) နှင့် [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (Microsoft Foundry / Azure OpenAI တင်ထားသည့် notebook နမူနာများစစ်ဆေးခြင်း) ပါဝင်သည်။
-- **Notebook သေချာစစ်ဆေးမှု runner။** အသစ်ထည့်သွင်းထားသော [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1) သည် Python မှတ်စုများအားလုံးကို `nbconvert` ဖြင့် မျက်မှောက်မမြင်စွာ ပြေးဆွဲပြီး PASS/FAIL matrix (နှင့် `results.json`) ကို ထုတ်ပြသည်။ repo root နှင့် Python ကို အလိုအလျောက် တွေ့ရှိပြီး သင်ခန်းစာ မဟုတ်သော မှတ်စုများ (`.venv`, `site-packages`, `translations`, skill template asset များ) နှင့် `.NET` မှတ်စုများကို ပယ်ဖျက်ထားသည်။ `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet`, နှင့် `-Python` ကို ထောက်ပံ့သည်။
-- **သင်ခန်းစာ navigation.** သင်ခန်းစာ ၁၁ မှ ၁၅ အထိ အရင် မပါဝင်ခဲ့သော Previous/Next link များ ထည့်သွင်းကာ သင်ခန်းစာ ၀၀ မှ ၁၈ အထိ ရိုးဝိုင်းချိတ်ဆက်ထားသည်။
-- **အသစ်ထည့်သွင်းသည့် Thumbnailsများ။** သင်ခန်းစာ ၁၆ နှင့် ၁၇ အတွက် သင်ခန်းစာ thumbnail များ၊ အတူတူ repository social image အသစ် [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (သစ်ထည့်သွင်းသင်ခန်းစာ နှစ်ခုနှင့် `aka.ms/ai-agents-beginners` URL ကို ကြော်ညာထားသည်) ပါဝင်သည်။
-- **လိုအပ်ချက်များ** ([requirements.txt](../../requirements.txt)): သင်ခန်းစာ ၁၇ အတွက် `foundry-local-sdk` နှင့် `chromadb` ထည့်သွင်းထားသည်။
-
-### ပြောင်းလဲခဲ့သည်
-
-- **Main [README.md](./README.md)** သင်ခန်းစာ အချက်အလက်ဇယား: သင်ခန်းစာ ၁၆ နှင့် ၁၇ တွင် ယခုအခါ ကောင်းမွန်သော content link များ (အရင်အခါ "လျင်မြန်စွာ ရောက်ရှိမည်" ဟု မှတ်သား) ပါရှိသည်။ repository image ကို `repo-thumbnailv3.png` သို့ မြှင့်တင်ထားသည်။
-- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**: သင်ခန်းစာ ၁၆ နှင့် ၁၇ ကို သင်ခန်းစာအလိုက် လမ်းညွှန်နှင့် သင်ယူမှု လမ်းကြောင်းများတွင် ထည့်သွင်းပြီး "Smoke Tests ဖြင့် တင်သွင်းထားသော Agents အတည်ပြုခြင်း" အပိုင်း ရှိသည်။
-- **[AGENTS.md](./AGENTS.md)**: သင်ခန်းစာ အရေအတွက်/ဖေါ်ပြချက် (၀၀–၁၈) ကို အပ်ဒိတ်လုပ်ပြီး smoke-testing အတည်ပြုမှု အပိုင်း ထည့်သွင်းသည်။ သင်ခန်းစာ ၁၆/၁၇ ၏ နမူနာအမည်ဖေါ်ပြချက်များပါဝင်သည်။
-- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**: "Previous Lesson" ကို ယခု သင်ခန်းစာ ၁၇ (အရင် ၁၅) သို့ ချိတ်ဆက်ပြီး စနစ်ကို ပိတ်ပင်သည်။
-- **သုံးလုံး မော်ဒယ်များအတွက် စံချိန်သတ်မှတ်ထားသော ကိုးကားမှုများ။** သင်ခန်းစာတွင်ပါဝင်သည့် `gpt-4o` / `gpt-4o-mini` ကို `gpt-4.1-mini` ဖြင့် အစားထိုးထားသည် (docs, `.env.example`, Python/.NET မှတ်စုများနှင့် နမူနာများ). `gpt-4o` (အားလုံး ဗားရှင်းများ) သည် ၂၀၂၆ တွင် အသုံးမပြုတော့ပါ။ သင်ခန်းစာ ၁၆ ရဲ့ မော်ဒယ်လမ်းညွှန် ဥပမာတွင် အသေးစား/ကြီးစား အား `gpt-4.1-mini` (အသေးစား) နှင့် `gpt-4.1` (ကြီးစား) ဖြင့် ထားရှိသည်။ Python မှတ်စုများတွင် မော်ဒယ်အမည်ကို မိုက်ခရိုဆိုဖ် Azure openAI မော်ဒယ် အသုံးပြုရန် မှတ်ပုံတင်အမှတ်အသားများ (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`) မှ ဖတ်ရွေးရသည်။
-
-### မှတ်ချက်များနှင့် သိရှိရသော ကန့်သတ်ချက်များ
-
-- **Live Azure တွင် စမ်းသပ်မထားပါ။** သစ်ထည့်သွင်းသင်ခန်းစာများမှာ ပညာရေးနမူနာများဖြစ်ပြီး မိမိ Microsoft Foundry / Foundry Local ပြင်ပတပ်ဆင်မှု၌ စမ်းသပ်ရမည်။ Smoke-test workflow သည် သင်ခန်းစာ တွင် အေးဂျင့်ကို တင်သွင်း၍ Azure OIDC လျှို့ဝှက်ချက်များ (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) ကို Microsoft Foundry စီမံကိန်း ကွက်လပ်တွင် Azure AI User အလုပ်အတွက် သတ်မှတ်ထားရန်လိုအပ်သည်။
-- **သင်ခန်းစာ ၁၇ သည် ဒေသန္တရသာ ဖြစ်သည်။** ဤသင်ခန်းစာတွင် Foundry Responses endpoint မရှိသဖြင့် smoke-test လည်ပတ်မှု မဟုတ်ပါ။ သင်ခန်းစာကို မိမိ ဒက်စတော့ပ်ပေါ်တွင် မိမိဖြင့် စစ်ဆေးရန်ရှိသည်။
-
-## [ထုတ်လုပ်ပြီး] — 2026-07-06
-
-ဤထုတ်လုပ်မှုသည် သင်ခန်းစာကို **Azure OpenAI Responses API** သို့ ကူးပြောင်း၊ **Microsoft Foundry** နှင့် **Microsoft Agent Framework (MAF)** က ထုတ်ကုန်အမည်များ တူညီစေပြီး GitHub မော်ဒယ်များကို ရုပ်သိမ်း၊ SDK ဗားရှင်းများ ထပ်မံ အပ်ဒိတ်လုပ်ပြီး ဒေသန္တရ မော်ဒယ်များမှာမဟုတ်သော ဖောင်မြားများကို Foundry တွင် တင်သွင်းခြင်း အကြောင်း အမြင်သစ် များ ထည့်သွင်းသည်။
-
-### ထည့်သွင်းခဲ့သည်
-
-- **ကူးပြောင်းခြင်း ကျွမ်းကျင်မှု** — `.agents/skills/` အောက်မှ [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) Agent Skill ကို [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses) မှ ထည့်သွင်းပြီး အသုံးပြုမှုအညွှန်းနှင့် scanner script ပါဝင်သည်။
-- **Foundry Local (မော်ဒယ်များကို on-device တွင် ပြေးဆွဲခြင်း)** — [00-course-setup/README.md](./00-course-setup/README.md) တွင် "Alternative Provider: Foundry Local" အပိုင်း အသစ် ထည့်သွင်းထားကာ install လုပ်ခြင်း (`winget` / `brew`), `foundry model run`, `foundry-local-sdk`, နှင့် Microsoft Agent Framework မှ `OpenAIChatClient` ကို FoundryLocalManager တွင် ဆက်သွယ်ခြင်း ဖေါ်ပြထားသည်။
-- **Microsoft Foundry တွင် LangChain / LangGraph agents ကို တင်သွင်းခြင်း** — [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) တွင် အသစ်အပိုင်း ထည့်သွင်းပြီး runnable နမူနာတစ်ခု [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) သည် `langchain-azure-ai[hosting]` နှင့် `ResponsesHostServer` (/responses protocol) ကို အသုံးပြုသည်၊ [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents) ကို အခြေခံထားသည်။
-- **Microsoft Project Opal** — [15-browser-use/README.md](./15-browser-use/README.md) တွင် "Real-World Example: Microsoft Project Opal" အပိုင်း အသစ်ထည့်ကာ Opal ကို ကုမ္ပဏီတွင် ကြားနာကူညီမှု agent အဖြစ် ဖော်ပြထားသည်။ သင်ခန်းစာ အကြောင်းအရာများ (လူအတည်ပြုမှု, ဘေးကင်းကြပ်ကြားမှု, စီမံချက်, ကျွမ်းကျင်မှုများ) နှင့် မြှင့်တင်တွဲဖက်ထားသည်။
-- **သင်ခန်းစာ ၀၂ Python နမူနာ ၂ ခုမြောက်** — ယခင် Semantic Kernel မှတ်စုမှ ကူးပြောင်းထားသည့် [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) ထပ်ထည့်သွင်းပြီး သင်ခန်းစာ README တွင် ချိတ်ဆက်ထားသည်။
-- **မော်ဒယ်များနှင့် ပံ့ပိုးသူများ** အပိုင်းကို [STUDY_GUIDE.md](./STUDY_GUIDE.md) တွင် ထည့်သွင်းထားသည်။
-
-### ပြောင်းလဲခဲ့သည်
-
-- **Chat Completions → Responses API (Python).** မော်ဒယ်ကို တိုက်ရိုက် ခေါ်ဆိုထားသည့် နမူနာများကို Chat Completions မှ Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`) သို့ ပြောင်းလဲပြီး၊ Azure OpenAI stable `/openai/v1/` endpoint တွင် `OpenAI` client ကို အသုံးပြုထားသည် (api_version မပါ။) ထိခိုက်မှုရှိသည့် နမူနာများတွင်:
+- **Chat Completions → Responses API (Python).** မော်ဒယ်ကို တိုက်ရိုက်ခေါ်သည့် နမူနာများကို Chat Completions မှ Responses API သို့ ပြောင်းရွှေ့ထားသည် (`client.responses.create(input=..., store=False)`, `resp.output_text`)အသုံးပြု၍ `OpenAI` တည်ငြိမ်သော Azure OpenAI `/openai/v1/` endpoint (မဟုတ်ပါ `api_version`)။ ထိခိုက်သည့် နမူနာများမှာ-
   - [06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb](./06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb)
   - [06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb](./06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb)
-  - [04-tool-use/README.md](./04-tool-use/README.md) — function-calling ပြည့်စုံမှု (tool schema ကို Responses ပုံစံသို့ ပြောင်းလဲသွားပြီး tool ရလဒ်များကို `function_call_output`, `max_output_tokens` အစရှိသဖြင့် ပြန်လည်ပေးပို့သည်)။
+  - [04-tool-use/README.md](./04-tool-use/README.md) — function ခေါ်ယူခြင်းဆိုင်ရာ လမ်းညွှန်ချက်အပြည့်အစုံ (tool schema ကို Responses format သို့ ပြောင်းထားပြီး tool ရလဒ်များကို `function_call_output`, `max_output_tokens`အဖြစ် ပြန်ပို့သည် စသည်တို့။).
+- **GitHub Models → Azure OpenAI.** GitHub Models ကို ကန့်ကွက်စာရင်းသွင်းထားသည် (၂၀၂၆ ခုနှစ် ဇူလိုင်လတွင် ရပ်ဆိုင်းတော့မည် **၂၀၂၆ ခုနှစ် ဇူလိုင်လ**) ဖြစ်ပြီး Responses API ကို မပံ့ပိုးပါ။ GitHub Models ကို အသုံးပြုသော ကုဒ်လမ်းကြောင်းအားလုံးကို Azure OpenAI သို့ ပြောင်းလဲထားသည် / Python နှင့် .NET နမူနာများတစ်လျှောက် Microsoft Foundry ကို အသုံးပြုထားသည်-
+  - Python- သင်ခန်းစာ ၀၈ workflow မှတ်စုစာအုပ်များ (`01`–`03`)၊ သင်ခန်းစာ ၁၄ (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
+  - .NET- `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` နှင့် တွဲဖက်ပါရှိသော `.md` စာရွက်စာတမ်းများ၊ သင်ခန်းစာ ၀၈ ၏ dotNET workflow မှတ်စုစာအုပ်များ/`.md` (`01`–`03`) ယခု အသုံးပြုသည် `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` နှင့် `AzureCliCredential`.
+- **Semantic Kernel → Microsoft Agent Framework.** ယခင် `02-semantic-kernel.ipynb` ကို Azure OpenAI နှင့် Microsoft Agent Framework ကို အသုံးပြုရန် ပြန်လည်ရေးသားထားသည် (Responses API) ဟု အမည်ပြောင်းထားသည် `02-python-agent-framework-azure-openai.ipynb`.
+- **စံသတ်မှတ်အသုံးပြုထားသည် `FoundryChatClient` + `as_agent`.** ကို ရည်ညွှန်းထားသော README နှင့် မှတ်စုစာအုပ်ကုဒ်များကို `AzureAIProjectAgentProvider` သင်ခန်းစာ ၀၁ နှင့် framework ၏ ကိုယ်ပိုင်နမူနာများတွင် အသုံးပြုသော တရားဝင်ပုံစံအတိုင်း စံသတ်မှတ်ထားသည်- `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` နှင့် `provider.as_agent(...)`။ သင်ခန်းစာ ၀၂–၁၄ ၏ README များနှင့် မှတ်စုစာအုပ်များတစ်လျှောက် အပ်ဒိတ်လုပ်ထားသည် (ဥပမာ၊ သင်ခန်းစာ ၁၃ ၏ memory၊ သင်ခန်းစာ ၁၄ ၏ မှတ်စုစာအုပ်အားလုံး၊ `11-agentic-protocols/code_samples/github-mcp/app.py`).
+- **ထုတ်ကုန်အမည်များ.** အင်္ဂလိပ်အကြောင်းအရာတစ်လျှောက် အမည်များကို ပြောင်းလဲထားသည်-
+  - “Azure AI Foundry” / “Azure AI Studio” → **Microsoft Foundry**
+  - “Azure AI Agent Service” → **Microsoft Foundry Agent Service**
+  - (“Azure OpenAI”, “Azure AI Search”, “Azure AI Inference” နှင့် ပတ်ဝန်းကျင်ကိန်းရှင်အမည်များကို မပြောင်းလဲထားပါ။)
+- **မူတည်ရာများ** ([requirements.txt](../../requirements.txt)):
+  - ဗားရှင်းကို သတ်မှတ်ထားသည် `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0`.
+  - ဗားရှင်းကို သတ်မှတ်ထားသည် `openai>=1.108.1` (Responses API အတွက် အနည်းဆုံးလိုအပ်သော ဗားရှင်း).
+  - ဖယ်ရှားထားသည် `azure-ai-inference` (၎င်းကို GitHub Models နမူနာများ ပြောင်းရွှေ့ရာတွင်သာ အသုံးပြုခဲ့သည်).
+- **ပတ်ဝန်းကျင်ဆိုင်ရာ စီစဉ်သတ်မှတ်မှု** ([.env.example](../../.env.example))- GitHub Models ကိန်းရှင်များကို ဖယ်ရှားထားသည် (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`); ထည့်သွင်းထားသည် `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`နှင့် ရွေးချယ်နိုင်သော `AZURE_OPENAI_API_KEY`; Microsoft Foundry အမည်သတ်မှတ်ပုံသို့ အပ်ဒိတ်လုပ်ထားသည်။
+- **စာရွက်စာတမ်းများ** — အပ်ဒိတ်လုပ်ထားသည် [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md)နှင့် [STUDY_GUIDE.md](./STUDY_GUIDE.md) အထက်ပါ (စီစဉ်သတ်မှတ်မှု ပတ်ဝန်းကျင်ကိန်းရှင်များ၊ အတည်ပြုစစ်ဆေးမှုအတိုအထွာ၊ ပံ့ပိုးသူဆိုင်ရာ လမ်းညွှန်ချက်နှင့် အမည်သတ်မှတ်ပုံအတွက်).
 
-- **GitHub Models → Azure OpenAI.** GitHub Models သည် ပျက်သိမ်းသွားပြီး (အလုပ်မှ ထွက်ခွာမည့်အချိန် **ဇူလိုင် ၂၀၂၆**) Responses API ကို မပံ့ပိုးပါ။ GitHub Models ၏ ကုဒ်လမ်းကြောင်းများအားလုံးကို Python နှင့် .NET စမ်းသပ်မှုများတွင် Azure OpenAI / Microsoft Foundry သို့ ပြောင်းလဲထားသည်။
-  - Python: Lesson 08 workflow notebooks (`01`–`03`), Lesson 14 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`)။
-  - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` နှင့် အထက်ပါ `.md` စာရွက်များ၊ Lesson 08 dotNET workflow notebooks/`.md` (`01`–`03`) သည် ယခု `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` နှင့် `AzureCliCredential` ကို အသုံးပြုသည်။
-- **Semantic Kernel → Microsoft Agent Framework.** ယခင် `02-semantic-kernel.ipynb` ကို Microsoft Agent Framework နှင့် Azure OpenAI (Responses API) ဖြင့် ပြန်ရေးပြီး `02-python-agent-framework-azure-openai.ipynb` ဟု အမည်ပြောင်းခဲ့သည်။
-- **`FoundryChatClient` + `as_agent` သို့ တည်ဆောက်ခြင်း။** README နှင့် notebook ကုဒ်များတွင် `AzureAIProjectAgentProvider` ကို ကိုးကားသော နေရာအားလုံးကို Lesson 01 နှင့် Framework ၏ မူရင်း စမ်းသပ်မှုများတွင် အသုံးပြုသည့် ပုံစံဖြင့်: `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` နှင့် `provider.as_agent(...)` ဖြင့် စံပြုပြောင်းလဲထားသည်။ Lesson 02–14 README များနှင့် notebook များ (ဥပမာ၊ Lesson 13 memory, Lesson 14 အားလုံး၊ `11-agentic-protocols/code_samples/github-mcp/app.py`) တွင် ပြင်ဆင်ပြီးဖြစ်သည်။
-- **ကုန်ပစ္စည်းအမည်များ။** အင်္ဂလိပ်ဘာသာ စာအချက်အလက်များတွင် အမည်များ ပြောင်းလဲထားသည်။
-  - "Azure AI Foundry" / "Azure AI Studio" → **Microsoft Foundry**
-  - "Azure AI Agent Service" → **Microsoft Foundry Agent Service**
-  - (မပြောင်းလဲသေးသည် - "Azure OpenAI", "Azure AI Search", "Azure AI Inference", နှင့် ပတ်ဝန်းကျင် ဗေရီယာများအမည်များ)
-- **လိုအပ်သော အပလီကေးရှင်းများ** ([requirements.txt](../../requirements.txt)):
-  - `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0` တို့ကို သတ်မှတ်ထားသည်။
-  - Responses API အတွက် အနည်းဆုံး သုံးစွဲရန် `openai>=1.108.1` ကို သတ်မှတ်ထားသည်။
-  - GitHub Models မှ ရွှေ့ပြောင်းခဲ့သော စမ်းသပ်မှုများတွင်သာ အသုံးပြုသော `azure-ai-inference` ကို ဖယ်ရှားထားသည်။
-- **ပတ်ဝန်းကျင် ဆက်တင်များ** ([.env.example](../../.env.example)) တွင် GitHub Models အသုံးပြုထားသော ဗေရီယာများ (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`) ကို ဖယ်ရှားပြီး `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, နှင့် ရွေးချယ်စရာ `AZURE_OPENAI_API_KEY` ကို ထည့်သွင်းထားကာ Microsoft Foundry အမည်ပြောင်းခြင်း ပြုလုပ်ရသည်။
-- **စာရွက်များ** — [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md), နှင့် [STUDY_GUIDE.md](./STUDY_GUIDE.md) တွင် အထက်ဖော်ပြပါအတိုင်း (ပတ်ဝန်းကျင်ဗေရီယာ စနစ် ရေးထည့်ခြင်း၊ စစ်ဆေးရေး snippet, provider လမ်းညွှန်ချက်၊ အမည်ပြောင်းခြင်း) များ ပြင်ဆင်ထားသည်။
+### ဖယ်ရှားထားသည်
 
-### ဖယ်ရှားပြီး
+- တပ်ဆင်မှုဆိုင်ရာ စာရွက်စာတမ်းများမှ GitHub Models စတင်အသုံးပြုမှု အဆင့်များနှင့် ပတ်ဝန်းကျင်ကိန်းရှင်များ (Azure OpenAI က အစားထိုးအသုံးပြုသော / Microsoft Foundry).
 
-- GitHub Models ၏ onboarding အဆင့်များနှင့် ပတ်ဝန်းကျင်ဗေရီယာများကို setup စာရွက်များမှ ဖယ်ရှားထားပြီး Azure OpenAI / Microsoft Foundry ဖြင့် အစားထိုးထားသည်။
+### လုံခြုံရေး / ကိုယ်ရေးအချက်အလက် လုံခြုံမှု (အများပြည်သူနှင့် မျှဝေနိုင်မှုဆိုင်ရာ သန့်ရှင်းရေး)
 
-### လုံခြုံရေး / ကိုယ်ရေးအချက်အလက် လုံခြုံမှု (အများပြည်သူ ဝေမျှမှု စစ်ဆေးခြင်း)
-
-- Jupyter notebook များတွင် ထွက်ရှိခဲ့သော အမှန်တကယ်ရှိသော **Azure subscription ID**, resource-group / resource အမည်များ၊ Bing ဆက်သွယ်မှု ID နှင့် developer **တည်နေရာ ဖိုင်လမ်းကြောင်းများ နှင့် အသုံးပြုသူအမည်များ**ကို စာရွက်များတွင် ဖယ်ရှားထားသည်။
+- အမှန်တကယ် **Azure စာရင်းသွင်းမှု ID**, ရင်းမြစ်အုပ်စု / ရင်းမြစ်အမည်များနှင့် Bing ချိတ်ဆက်မှု ID အပြင် developer ၏ **စက်တွင်းဖိုင်လမ်းကြောင်းများနှင့် အသုံးပြုသူအမည်များ**, အောက်ပါတို့တွင် ပါဝင်ခဲ့သည့် Jupyter မှတ်စုစာအုပ်များ၏ လုပ်ဆောင်မှုရလဒ်များကို ရှင်းလင်းဖယ်ရှားခဲ့သည်-
   - `08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb`
   - `08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb`
   - `15-browser-use/15-browser-user.ipynb`
-- API key များ၊ token များ၊ subscription ID များ သို့မဟုတ် ကိုယ်ရေးသတင်းအချက်အလက်များ မရှိကြောင်း စစ်ဆေးခဲ့ပြီး ရှိနေသေးသော `GITHUB_TOKEN` တွင် GitHub Actions token (workflows တွင်) နှင့် GitHub MCP server PAT (Lesson 11 setup တွင်) ဖြစ်ကာ GitHub Models နှင့် မဆက်နွယ်ပါ။
+- ခြေရာခံထားသော အင်္ဂလိပ်အကြောင်းအရာများတွင် API key၊ token၊ စာရင်းသွင်းမှု ID သို့မဟုတ် ကိုယ်ရေးကိုယ်တာလမ်းကြောင်းများ မကျန်တော့ကြောင်း အတည်ပြုထားသည် (အဆိုပါ `GITHUB_TOKEN` ကျန်ရှိနေသော ရည်ညွှန်းချက်များမှာ workflow များရှိ GitHub Actions token နှင့် သင်ခန်းစာ ၁၁ တပ်ဆင်မှုရှိ GitHub MCP server PAT တို့ဖြစ်ပြီး၊ နှစ်ခုစလုံးသည် တရားဝင်အသုံးပြုမှုဖြစ်ကာ GitHub Models နှင့် မသက်ဆိုင်ပါ).
 
-### မှတ်ချက်များ နှင့် သိရှိထားသည့် ကန့်သတ်ချက်များ
+### မှတ်စုများနှင့် သိရှိထားသော ကန့်သတ်ချက်များ
 
-- **မဖြစ်ရပ်/မပြုလုပ်ထား။** ဤသည်များသည် အတတ်ပညာဆိုင်ရာ စမ်းသပ်မှုများဖြစ်ပြီး API နှင့် အမည်ပြောင်းခြင်းတို့အတွက် ပြင်ဆင်ထားသည်။ Azure ရှိတည်နေရာများတွင် run မလုပ်ခဲ့ခြင်းသဖြင့် .NET စမ်းသပ်မှုများကို ဒီပတ်ဝန်းကျင်တွင် ဂျုံမကုပ်ထားပါ။ သင့် Microsoft Foundry / Azure OpenAI deployment တွင် စစ်ဆေးရန် လိုအပ်သည်။
-- **Model deployment သည် Responses API ကို ပံ့ပိုးရမည်။** `gpt-4.1-mini`, `gpt-4.1`, သို့မဟုတ် `gpt-5.x` မော်ဒယ်တစ်ခုကို အသုံးပြုပါ။ ဟောင်းသော မော်ဒယ်များသည် Responses ၏ အခြေခံလုပ်ဆောင်မှုကိုသာ ပံ့ပိုးပြီး feature အားလုံး မပါဝင်နိုင်ပါ။
-- **Agent-framework ဗားရှင်း။** စမ်းသပ်မှုများသည် နောက်ဆုံး MAF (`>=1.10.0`) ကို ရည်ညွှန်းသည်။ canonical agent-ဖြစ်စေတာ ကို `client.as_agent(...)` ဟူ၍ ရည်ညွှန်းပြီး API များကို framework ၏ ထုတ်ဝေထားသော စာရွက်များနှင့် တပ်ဆင်ထားသော build နှင့် မျှတမှုရှိကြောင်း အတည်ပြုထားသည်။ သင့်အား အခြားဗားရှင်းတစ်ခုကို သတ်မှတ်ပါက method ရှိမရှိ စစ်ဆေးပါ (`as_agent` နှင့် `create_agent`)။
-- **Lesson 08 workflow notebook 04** တွင်  `AzureAIAgentClient` (`agent-framework-azure-ai` မှ) ကို ရည်ရွယ်တည်ရှိစွာ သုံးစွဲထားပြီး Microsoft Foundry Agent Service ၏ hosted tools (Bing grounding, code interpreter) ကို အသုံးပြုသည်။ ယင်းအရာသည် Responses-based ဖြစ်ပြီး ဖြစ်သည်။
-- **.NET default deployment.** Lesson 08 dotNET workflow စမ်းသပ်မှု ၂ ခုသည် မော်ဒယ် အသေးစိတ်ကို ကုတ်ထဲတွင် ဖြည့်ထားခဲ့ပြီး ယခုမှာ `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`) ကို default သတ်မှတ်ထားသည်။ စမ်းသပ်မှုတစ်ခုတွင် multimodal/vision input ကို အားထားပါက `AZURE_OPENAI_DEPLOYMENT` ကို သင့်လျော်သည့် မော်ဒယ်ဖြင့် သတ်မှတ်ပါ။
-- **Foundry Local** သည် OpenAI-compatible **Chat Completions** endpoint ကို ဖော်ပြထားပြီး local development အတွက် ရည်ရွယ်သည်။ Responses API ၏ လုံးဝ လုပ်ဆောင်ချက်များအတွက် Azure OpenAI / Microsoft Foundry ကို အသုံးပြုပါ။
+- **မလုပ်ဆောင်ရသေးပါ/မစုစည်းရသေးပါ.** ဤသည်တို့မှာ API/နှင့် အမည်သတ်မှတ်မှု မှန်ကန်စေရန် အပ်ဒိတ်လုပ်ထားသော ပညာရေးဆိုင်ရာ နမူနာများဖြစ်သည်။ တိုက်ရိုက် Azure ရင်းမြစ်များနှင့် ချိတ်ဆက်၍ run မလုပ်ရသေးသလို .NET နမူနာများကိုလည်း ဤပတ်ဝန်းကျင်တွင် compile မလုပ်ရသေးပါ။ သင့်ကိုယ်ပိုင် Microsoft Foundry / Azure OpenAI deployment နှင့် စမ်းသပ်အတည်ပြုပါ။
+- **မော်ဒယ် deployment သည် Responses API ကို ပံ့ပိုးရမည်.** ကဲ့သို့သော deployment ကို အသုံးပြုပါ `gpt-4.1-mini`, `gpt-4.1`သို့မဟုတ် `gpt-5.x` မော်ဒယ်။ မော်ဒယ်ဟောင်းများသည် Responses ၏ အဓိကလုပ်ဆောင်ချက်များကို ပံ့ပိုးသော်လည်း အင်္ဂါရပ်အားလုံးကို မပံ့ပိုးပါ။
+- **Agent framework ဗားရှင်း.** နမူနာများသည် နောက်ဆုံးပေါ် MAF ကို ရည်ရွယ်အသုံးပြုထားသည် (`>=1.10.0`)။ agent ဖန်တီးရန် တရားဝင်ခေါ်ဆိုမှုပုံစံမှာ `client.as_agent(...)`ဖြစ်သည်။ API များကို framework ၏ ထုတ်ပြန်ထားသော စာရွက်စာတမ်းများနှင့် ထည့်သွင်းထားသော build ကို အခြေခံ၍ အတည်ပြုထားသည်။ အခြားဗားရှင်းကို သတ်မှတ်အသုံးပြုပါက method ရရှိနိုင်မှုကို စစ်ဆေးပါ (`as_agent` နှင့် နှိုင်းယှဉ်၍ `create_agent`).
+- **သင်ခန်းစာ ၀၈ workflow မှတ်စုစာအုပ် ၀၄** ရည်ရွယ်ချက်ရှိရှိ ဆက်လက်အသုံးပြုထားသည် `AzureAIAgentClient` (မှ `agent-framework-azure-ai`) အကြောင်းမှာ ၎င်းသည် Microsoft Foundry Agent Service တွင် hosting လုပ်ထားသော tools များကို အသုံးပြုသောကြောင့်ဖြစ်သည် (Bing grounding၊ code interpreter); ၎င်းသည် Responses ကို အခြေခံထားပြီးဖြစ်သည်။
+- **.NET မူရင်း deployment.** သင်ခန်းစာ ၀၈ ၏ dotNET workflow နမူနာနှစ်ခုတွင် ယခင်က သတ်မှတ်ထားသော မော်ဒယ်တစ်ခုကို တိုက်ရိုက်အသုံးပြုခဲ့သော်လည်း ယခုအခါ မူရင်းအနေဖြင့် `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`)ကို အသုံးပြုထားသည်။ နမူနာတစ်ခုတွင် multimodal/vision ထည့်သွင်းမှု လိုအပ်ပါက `AZURE_OPENAI_DEPLOYMENT` ကို သင့်လျော်သော မော်ဒယ်အဖြစ် သတ်မှတ်ပါ။
+- **Foundry Local** သည် OpenAI-compatible **Chat Completions** endpoint ကို ပံ့ပိုးပြီး စက်တွင်းဖွံ့ဖြိုးရေးအတွက် ရည်ရွယ်ထားသည်။ Azure OpenAI ကို အသုံးပြုပါ / Responses API ၏ လုပ်ဆောင်ချက်အစုံအလင်အတွက် Microsoft Foundry ကို အသုံးပြုပါ။
 
 ---
 

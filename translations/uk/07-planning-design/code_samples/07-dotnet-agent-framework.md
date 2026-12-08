@@ -1,36 +1,37 @@
-# 🎯 Планування та шаблони проєктування з Azure OpenAI (Responses API) (.NET)
+# 🎯 Шаблони планування та проєктування з Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Цілі навчання
+## 📋 Навчальні цілі
 
-Цей блокнот демонструє корпоративні шаблони планування та проєктування для створення інтелектуальних агентів за допомогою Microsoft Agent Framework у .NET з Azure OpenAI (Responses API). Ви навчитеся створювати агентів, які можуть розкладати складні проблеми на частини, планувати багатокрокові рішення та виконувати складні робочі процеси з корпоративними функціями .NET.
+У цьому блокноті продемонстровано шаблони планування та проєктування корпоративного рівня для створення інтелектуальних агентів за допомогою Microsoft Agent Framework у .NET з Microsoft Foundry (Responses API). Ви навчитеся створювати агентів, які можуть декомпонувати складні проблеми, планувати багатокрокові рішення та виконувати складні робочі процеси з використанням корпоративних можливостей .NET.
 
-## ⚙️ Вимоги та налаштування
+## ⚙️ Передумови та налаштування
+
+Агенти в цьому прикладі працюють у процесі. Вони викликають Responses API проєкту для отримання висновків моделі; це не зареєстровані версії агентів у Foundry. Закріплені пакети SDK позначають деякі типи Responses і інструментів як експериментальні; у прикладах явним чином дозволено ці діагностичні повідомлення.
 
 **Середовище розробки:**
-- .NET 9.0 SDK або вище
-- Visual Studio 2022 або VS Code з розширенням C#
-- Підписка Azure з ресурсом Azure OpenAI та розгортанням моделі
+- .NET 10 SDK або новішої версії
+- Visual Studio з підтримкою .NET 10 або VS Code з розширенням C#
+- Підписка Azure із проєктом Microsoft Foundry та розгортанням моделі, сумісної з Responses API
 - Azure CLI — увійдіть за допомогою `az login`
 
-**Потрібні залежності:**
+**Необхідні залежності:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Конфігурація середовища (.env файл):**
+**Конфігурація середовища (файл .env):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Запуск коду
 
-У цьому уроці реалізовано однорідний додаток .NET Single File App. Щоб запустити його:
+Цей урок містить реалізацію .NET Single File App. Щоб запустити її:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -40,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Або використовуйте команду dotnet run:
+Або скористайтеся командою dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -48,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Реалізація коду
 
-Повна реалізація доступна в `07-dotnet-agent-framework.cs`, яка демонструє:
+Повна реалізація доступна у `07-dotnet-agent-framework.cs`, де продемонстровано:
 
 - Завантаження конфігурації середовища за допомогою DotNetEnv
-- Налаштування клієнта Azure OpenAI і створення AI-агента за допомогою `GetChatClient().AsAIAgent()`
-- Визначення структурованих моделей даних (Plan та TravelPlan) з JSON-серіалізацією
-- Створення AI-агента з структурованим виводом на основі JSON-схеми
-- Виконання запитів планування з типобезпечними відповідями
+- Налаштування клієнта Microsoft Foundry та створення агента ШІ за допомогою `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Визначення моделей структурованих даних (Plan і TravelPlan) із серіалізацією JSON
+- Створення агента ШІ зі структурованим виводом за допомогою схеми JSON
+- Виконання запитів на планування з відповідями із безпечною типізацією
 
-## Ключові поняття
+## Основні поняття
 
-### Структуроване планування з типобезпечними моделями
+### Структуроване планування з моделями із безпечною типізацією
 
-Агент використовує класи C# для визначення структури вихідних даних планування:
+Агент використовує класи C# для визначення структури результатів планування:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON-схема для структурованих результатів
+### Схема JSON для структурованих результатів
 
-Агент налаштований повертати відповіді, що відповідають схемі TravelPlan:
+Агент налаштований на повернення відповідей, що відповідають схемі TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Інструкції для агента з планування
+### Інструкції для агента планування
 
-Планувальник отримує свої маршрутизуючі інструкції через `ChatOptions.Instructions` і використовує їх для призначення підзавдань наступним агентам.
+Планувальник отримує інструкції з маршрутизації через `ChatOptions.Instructions` і використовує їх, щоб призначати підзавдання наведеним нижче агентам.
 
-- FlightBooking: для бронювання авіарейсів та надання інформації про рейси
-- HotelBooking: для бронювання готелів та надання інформації про готелі
-- CarRental: для оренди автомобілів та надання інформації про оренду авто
-- ActivitiesBooking: для бронювання активностей та надання інформації про них
-- DestinationInfo: для надання інформації про напрямки
+- FlightBooking: для бронювання авіаквитків і надання інформації про рейси
+- HotelBooking: для бронювання готелів і надання інформації про готелі
+- CarRental: для бронювання автомобілів і надання інформації про оренду автомобілів
+- ActivitiesBooking: для бронювання заходів і надання інформації про них
+- DestinationInfo: для надання інформації про місця призначення
 - DefaultAgent: для обробки загальних запитів
 
 ## Очікуваний результат
 
-Під час запуску агента із запитом на планування подорожі він проаналізує запит і створить структурований план із відповідним призначенням завдань спеціалізованим агентам, відформатований у JSON відповідно до схеми TravelPlan.
+Коли ви запустите агента із запитом на планування подорожі, він проаналізує запит і згенерує структурований план із відповідними призначеннями завдань спеціалізованим агентам у форматі JSON, що відповідає схемі TravelPlan.
 
 ---
 

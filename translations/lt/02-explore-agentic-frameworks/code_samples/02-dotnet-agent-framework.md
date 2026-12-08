@@ -1,88 +1,90 @@
-# 🔍 Tyrinėjame Microsoft Agent Framework – Pagrindinis agentas (.NET)
+# 🔍 Susipažinkite su „Microsoft Agent Framework“ – pagrindinis agentas (.NET)
 
 ## 📋 Mokymosi tikslai
 
-Šis pavyzdys nagrinėja Microsoft Agent Framework pagrindines sąvokas per paprastą agento įgyvendinimą .NET. Sužinosite pagrindinius agentų modelius ir suprasite, kaip veikia intelektualūs agentai naudojant C# ir .NET ekosistemą.
+Šiame pavyzdyje nagrinėjamos pagrindinės „Microsoft Agent Framework“ sąvokos, įgyvendinant paprastą agentą .NET aplinkoje. Susipažinsite su pagrindiniais agentinių sistemų šablonais ir sužinosite, kaip veikia išmanieji agentai, naudojant C# ir .NET ekosistemą.
 
-### Ką atrastumėte
+### Ką sužinosite
 
-- 🏗️ **Agento architektūra**: suprasti AI agentų pagrindinę struktūrą .NET aplinkoje
-- 🛠️ **Įrankių integracija**: kaip agentai naudoja išorines funkcijas, kad išplėstų savo galimybes  
-- 💬 **Pokyčių valdymas**: daugiataukių pokalbių ir konteksto valdymas naudojant gijų valdymą
-- 🔧 **Konfigūracijos modeliai**: geriausios praktikos agento nustatymui ir valdymui .NET
+- 🏗️ **Agentų architektūra**: Pagrindinės AI agentų struktūros supratimas .NET aplinkoje
+- 🛠️ **Įrankių integravimas**: Kaip agentai naudoja išorines funkcijas galimybėms išplėsti  
+- 💬 **Pokalbio eiga**: Kelių ėjimų pokalbių ir konteksto valdymas naudojant seansų valdymą
+- 🔧 **Konfigūravimo šablonai**: Geriausios agentų nustatymo ir valdymo praktikos .NET aplinkoje
 
-## 🎯 Pagrindinės aprėptos sąvokos
+## 🎯 Pagrindinės aptariamos sąvokos
 
-### Agentų sistemos principai
+### Agentinių sistemų principai
 
-- **Autonomija**: kaip agentai priima nepriklausomus sprendimus naudodami .NET AI abstrakcijas
-- **Reaktyvumas**: reagavimas į aplinkos pokyčius ir vartotojo įvestis
-- **Proaktyvumas**: iniciatyvos ėmimasis remiantis tikslais ir kontekstu
-- **Socialiniai gebėjimai**: bendravimas natūralia kalba su pokalbių gijų palaikymu
+- **Autonomija**: Kaip agentai savarankiškai priima sprendimus naudodami .NET AI abstrakcijas
+- **Reaktyvumas**: Reagavimas į aplinkos pokyčius ir naudotojų įvestį
+- **Proaktyvumas**: Iniciatyvos rodymas atsižvelgiant į tikslus ir kontekstą
+- **Socialiniai gebėjimai**: Sąveika natūralia kalba agentų seansuose
 
-### Techninės sudedamosios dalys
+### Techniniai komponentai
 
-- **AIAgent**: pagrindinis agento koordinavimas ir pokalbių valdymas (.NET)
-- **Įrankių funkcijos**: agento galimybių išplėtimas C# metodais ir atributais
-- **Azure OpenAI integracija**: kalbos modelių naudojimas per Azure OpenAI Responses API
-- **Saugios konfigūracijos**: aplinkos pagrindu valdomi prisijungimo taškai
+- **AIAgent**: Pagrindinis agentų orkestravimas ir pokalbių valdymas (.NET)
+- **Įrankių funkcijos**: Agentų galimybių plėtimas naudojant C# metodus ir atributus
+- **„Microsoft Foundry“ integravimas**: Kalbos modelių naudojimas per „Microsoft Foundry Responses API“
+- **Saugus konfigūravimas**: Aplinkos kintamaisiais pagrįstas galinių punktų valdymas
 
 ## 🔧 Technologijų rinkinys
 
 ### Pagrindinės technologijos
 
-- Microsoft Agent Framework (.NET)
-- Azure OpenAI (Responses API) integracija
-- Azure.AI.OpenAI kliento modeliai
-- Aplinkos konfigūracija su DotNetEnv
+- „Microsoft Agent Framework“ (.NET)
+- „Microsoft Foundry“ (Responses API) integravimas
+- Azure.AI.Projects kliento šablonai
+- Procesų aplinkos kintamaisiais pagrįsta konfigūracija
 
 ### Agentų galimybės
 
-- Natūralaus kalbos supratimas ir generavimas
-- Funkcijų kvietimas ir įrankių naudojimas su C# atributais
-- Atsakymai, suprantantys kontekstą ir pokalbių sesijas
-- Išplėčiama architektūra su priklausomybių injekcijos modeliais
+- Natūralios kalbos supratimas ir generavimas
+- Funkcijų iškvietimas ir įrankių naudojimas su C# atributais
+- Kontekstą atitinkantys atsakymai pokalbių seansuose
+- Išplečiama architektūra su priklausomybių įterpimo šablonais
 
-## 📚 Framework palyginimas
+## 📚 Sistemų palyginimas
 
-Šis pavyzdys demonstruoja Microsoft Agent Framework požiūrį, palyginti su kitais agentų framework’ais:
+Šiame pavyzdyje parodomas „Microsoft Agent Framework“ metodas, palyginti su kitomis agentinėmis sistemomis:
 
-| Ypatybė | Microsoft Agent Framework | Kiti Framework’ai |
+| Funkcija | „Microsoft Agent Framework“ | Kitos sistemos |
 |---------|-------------------------|------------------|
-| **Integracija** | Gimtoji Microsoft ekosistema | Įvairi suderinamumas |
-| **Paprastumas** | Aiškus, intuityvus API | Dažnai sudėtinga sąranga |
-| **Išplečiamumas** | Lengva įrankių integracija | Priklauso nuo framework’o |
-| **Verslui paruošta** | Sukurta gamybai | Skiriasi priklausomai nuo framework’o |
+| **Integravimas** | Glaudi integracija su „Microsoft“ ekosistema | Įvairus suderinamumas |
+| **Paprastumas** | Aiški, intuityvi API | Dažnai sudėtingas nustatymas |
+| **Išplečiamumas** | Lengvas įrankių integravimas | Priklauso nuo sistemos |
+| **Parengta įmonėms** | Sukurta gamybinei aplinkai | Priklauso nuo sistemos |
 
 ## 🚀 Pradžia
 
-### Reikalavimai
+Šiame pavyzdyje pateikti agentai veikia procese. Modelio išvadoms jie iškviečia projekto „Responses API“; „Foundry“ jie nėra registruoti agentų variantai. Prisegtieji SDK paketai kai kuriuos „Responses“ ir įrankių tipus žymi kaip eksperimentinius; pavyzdžiuose šių diagnostikos pranešimų aiškiai atsisakoma.
+
+### Būtinosios sąlygos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) arba naujesnė versija
-- [Azure prenumerata](https://azure.microsoft.com/free/) su Azure OpenAI ištekliais ir modelio diegimu
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite su `az login`
+- [„Azure“ prenumerata](https://azure.microsoft.com/free/) su „Microsoft Foundry“ projektu ir modelio dieginiu, palaikančiu „Responses“
+- [„Azure CLI“](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite naudodami `az login`
 
-### Reikalingi aplinkos kintamieji
+### Būtini aplinkos kintamieji
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Tada prisijunkite, kad AzureCliCredential galėtų gauti žetoną
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Tada prisijunkite, kad AzureCliCredential galėtų gauti žetoną
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Pavyzdinis kodas
 
-Norėdami paleisti pavyzdžio kodą,
+Norėdami paleisti kodo pavyzdį,
 
 ```bash
 # zsh/bash
@@ -96,137 +98,20 @@ Arba naudodami dotnet CLI:
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-Peržiūrėkite [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) visą kodą.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Session for Context Management.
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentSession session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Visą kodą rasite faile [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs).
 
 ## 🎓 Pagrindinės išvados
 
-1. **Agento architektūra**: Microsoft Agent Framework suteikia švarų, tipo saugų požiūrį kuriant AI agentus .NET
-2. **Įrankių integracija**: funkcijos su `[Description]` atributais tampa prieinamomis agento įrankių dalimis
-3. **Pokalbio kontekstas**: sesijų valdymas leidžia vykdyti daugiaetapius pokalbius su pilnu konteksto suvokimu
-4. **Konfigūracijos valdymas**: aplinkos kintamieji ir saugaus prisijungimo tvarkymas atitinka .NET geriausias praktikas
-5. **Azure OpenAI Responses API**: agentas naudoja Azure OpenAI Responses API per Azure.AI.OpenAI SDK
+1. **Agentų architektūra**: „Microsoft Agent Framework“ suteikia aiškų ir tipų saugumą užtikrinantį būdą AI agentams kurti .NET aplinkoje
+2. **Įrankių integravimas**: Funkcijos, pažymėtos `[Description]` atributais, tampa agentui prieinamais įrankiais
+3. **Pokalbio kontekstas**: Seansų valdymas leidžia vesti kelių ėjimų pokalbius išlaikant visą kontekstą
+4. **Konfigūracijos valdymas**: Aplinkos kintamųjų ir saugaus kredencialų tvarkymo naudojimas atitinka geriausias .NET praktikas
+5. **„Microsoft Foundry Responses API“**: Agentas naudoja „Microsoft Foundry Responses API“ per Azure.AI.Projects SDK
 
 ## 🔗 Papildomi ištekliai
 
-- [Microsoft Agent Framework dokumentacija](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [„Microsoft Agent Framework“ dokumentacija](https://learn.microsoft.com/agent-framework)
+- [„Microsoft Foundry“ SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
 - [.NET vieno failo programos](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 

@@ -1,69 +1,71 @@
-# Agento dūmų testai
+# Agentų dūmų testai
 
-Šiame kataloge laikomi **dūmų testų katalogai** agentams, kuriuos kuriate kurso metu.
-Dūmų testas yra pigus, greitas patikrinimas, ar **diegiami Microsoft Foundry talpinami
-agentai** yra pasiekiami, reaguoja ir atitinka pagrindinius užklausos
-lūkesčius. Tai pirmasis barjeras – ne pilno vertinimo proceso, kurį išmoksite
-[10 pamokoje](../10-ai-agents-production/README.md) ir
-[16 pamokoje](../16-deploying-scalable-agents/README.md), pakaitalas.
+Šiame aplanke yra **dūmų testų katalogai** kursuose kuriamiems agentams.
+Dūmų testas – nebrangus ir greitas patikrinimas, ar **įdiegtas Microsoft Foundry priglobtas
+agentas** pasiekiamas, atsako ir laikosi pagrindinių raginimo
+lūkesčių. Tai pirmasis patikros etapas, o ne viso vertinimo
+proceso, kurį išmoksite per [10 pamoką](../10-ai-agents-production/README.md) ir
+[16 pamoką](../16-deploying-scalable-agents/README.md).
 
 Katalogus naudoja [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub veiksmas per [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+GitHub Action per [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
 darbo eigą.
 
 ## Kaip paleisti
 
-1. **Įdiekite pamokos agentą** Microsoft Foundry kaip talpinamą agentą (žr.
-   16 pamoką dėl diegimo darbo eigos). Užsirašykite **agento pavadinimą** ir savo
-   **Foundry projekto galinį tašką**.
-2. Pridėkite šias saugyklos paslaptis (Settings → Secrets and variables → Actions):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Federuota
-   tapatybė turi turėti **Azure AI User** rolę **Foundry projekto aprėptyje**.
-3. Skiltyje **Actions** paleiskite **Smoke-test hosted agents** ir pasirinkite
-   pamokos `tests_file`, tada nurodykite atitinkamus `agent_name` ir
+1. **Įdiekite pamokos agentą** į Microsoft Foundry kaip priglobtą agentą (žr.
+   16 pamokoje pateikiamą diegimo darbo eigą). Atkreipkite dėmesį į **agento pavadinimą** ir savo
+   **Foundry projekto galinį punktą**.
+2. Įtraukite šias saugyklos paslaptis (Parametrai → Paslaptys ir kintamieji → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Federuotoji
+   tapatybė tik iškviečia įdiegtą agentą; priskirkite vaidmenį **Foundry Agent Consumer**
+   agento aprėptyje arba projekto aprėptyje, jei tikrinami keli agentai. Jai
+   nereikia kūrėjo **Foundry User** vaidmens. Žr. [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Skirtuke **Actions** paleiskite **Smoke-test hosted agents** ir pasirinkite
+   `tests_file` pamokai skirtą agentą, tada pateikite atitinkamą `agent_name` ir
    `project_endpoint`.
 
 ## Katalogas → pamoka → agento pavadinimas
 
-| Katalogas | Pamoka | Diegti agentą kaip |
+| Katalogas | Pamoka | Įdiegti agentą kaip |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Įžanga į AI agentus](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Įvadas į DI agentus](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Įrankių naudojimas](../04-tool-use/README.md) | `TravelToolAgent` |
 | [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentinė RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Masto agentų diegimas](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Keičiamo mastelio agentų diegimas](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Kurios pamokos turi dūmų testus?
+## Kuriose pamokose yra dūmų testai?
 
-Dūmų testai taikomi toms pamokoms, kuriose **diegiama agentas**, kurio teksto atsakymai gali
-būti patvirtinti pagal žinomą turinį. Pamokos, kurios yra konceptualios, veikia tik lokaliai
-arba generuoja nedeterminuotą kūrybinį turinį, sąmoningai neįtraukiamos:
+Dūmų testai taikomi pamokoms, kuriose **įdiegiate agentą** kurio tekstinius atsakymus galima
+patikrinti pagal žinomą turinį. Pamokos, kurios yra teorinės arba vykdomos tik lokaliai,
+arba kuriose generuojamas nedeterministinis kūrybinis turinys, sąmoningai neįtrauktos:
 
-- **17 pamoka (Vietinių AI agentų kūrimas)** visiškai veikia jūsų darbalaukyje su
-  Foundry Local ir **neišskleidžia** Foundry atsakymų galinio taško, todėl šis
-  veiksmas netinka. Patikrinkite ją paleisdami užrašų knygelę lokaliai.
-- Dizaino šablonų ir teorijos pamokos (02, 03, 06, 07, 09, 12) neišleidžia nė vieno
-  diegiamo agento dūmų testams.
+- **17 pamoka (Vietinių DI agentų kūrimas)** vykdoma tik jūsų darbo stotyje naudojant
+  Foundry Local ir **ne** pateikia Foundry Responses galinio punkto, todėl šis
+  veiksmas netaikomas. Patikrinkite jį paleisdami bloknotą lokaliai.
+- Dizaino šablonų ir teorijos pamokose (02, 03, 06, 07, 09, 12) nepristatomas vienas
+  įdiegiamas agentas dūmų testui atlikti.
 
-## Katalogo schema (greita nuoroda)
+## Katalogo schema (trumpai)
 
-Kiekvienas katalogas yra JSON dokumentas su viršutinio lygio `tests` masyvu. Kiekvienas įrašas POST duoda
-vieną užklausą ir patikrina atsakymą:
+Kiekvienas katalogas yra JSON dokumentas, kurio aukščiausio lygio elementas yra `tests` masyvas. Kiekvienas įrašas siunčia POST užklausą
+su vienu raginimu ir patikrina atsakymą:
 
 | Laukas | Reikšmė |
 |-------|---------|
-| `id` | Unikalus žingsnio identifikatorius, spausdinamas žurnale. |
-| `description` | Žmogiškai skaitomas tikslas. |
-| `prompt` | Pranešimas agentui. |
-| `assertions.status` | Laukiamas HTTP statusas (numatytasis 200). |
-| `assertions.contains_any` | Testas praeina, jei atsakyme yra bent viena iš šių potekstžių. |
-| `assertions.contains_all` | Testas praeina, jei atsakyme yra kiekviena potekstė. |
-| `assertions.contains_none` | Testas praeina, jei atsakyme nėra nė vienos iš šių potekstžių. |
-| `save_response_id_as` | Išsaugoti atsakymo ID vėlesniam daugiažingsniam veiksmui. |
-| `use_previous_response_id` | Siųsti šį žingsnį susietą su išsaugotu atsakymo ID. |
+| `id` | Unikalus veiksmo identifikatorius, rodomas žurnale. |
+| `description` | Žmogui suprantama paskirtis. |
+| `prompt` | Agentui siunčiamas pranešimas. |
+| `assertions.status` | Tikėtinas HTTP būsenos kodas (numatytoji reikšmė – 200). |
+| `assertions.contains_any` | Pavyksta, jei atsakyme yra bent viena iš šių poeilučių. |
+| `assertions.contains_all` | Pavyksta, jei atsakyme yra visos šios poeilutės. |
+| `assertions.contains_none` | Pavyksta, jei atsakyme nėra nė vienos iš šių poeilučių. |
+| `save_response_id_as` | Išsaugoti atsakymo ID vėlesniam kelių ėjimų veiksmui. |
+| `use_previous_response_id` | Siųsti šį ėjimą susietą su išsaugotu atsakymo ID. |
 
-Tvirtinimai yra neskaidraus didžiųjų ir mažųjų raidžių potekstžių tikrinimai. Peržiūrėkite
-[veiksmo dokumentaciją](https://github.com/marketplace/actions/ai-smoke-test) dėl
-pilnos schemos, įskaitant Foundry valdomus pokalbių išteklius.
+Tikrinama, ar atsakyme yra nurodytos poeilutės, neatsižvelgiant į raidžių registrą. Žr.
+[veiksmo dokumentaciją](https://github.com/marketplace/actions/ai-smoke-test) kurioje pateikiama
+visa schema, įskaitant Foundry valdomus pokalbių išteklius.
 
 ---
 

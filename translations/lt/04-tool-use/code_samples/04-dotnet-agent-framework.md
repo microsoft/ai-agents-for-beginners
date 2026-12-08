@@ -1,109 +1,111 @@
-# 🛠️ Išplėstinis įrankių naudojimas su Azure OpenAI (Responses API) (.NET)
+# 🛠️ Pažangus įrankių naudojimas su Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Mokymosi tikslai
 
-Ši užrašų knygutė demonstruoja įmonės lygio įrankių integracijos metodus, naudojant Microsoft Agent Framework .NET su Azure OpenAI (Responses API). Išmoksite kurti sudėtingus agentus su keliomis specializuotomis priemonėmis, pasinaudodami C# stipriuoju tipavimu ir .NET įmonės funkcijomis.
+Šiame bloknote demonstruojami įmonės lygio įrankių integravimo šablonai, naudojant .NET skirtą Microsoft Agent Framework kartu su Microsoft Foundry (Responses API). Sužinosite, kaip kurti sudėtingus agentus su keliais specializuotais įrankiais, išnaudojant C# griežtą tipizavimą ir .NET įmonėms skirtas funkcijas.
 
-### Išplėstiniai įrankių gebėjimai, kuriuos įvaldysite
+### Pažangios įrankių galimybės, kurias įvaldysite
 
-- 🔧 **Daugiainiai įrankiai**: agentų kūrimas su keliomis specializuotomis galimybėmis
-- 🎯 **Tipu saugus įrankių vykdymas**: C# kompiliavimo metu atliekama validacija
-- 📊 **Įmonės įrankių modeliai**: gamybai paruošto įrankio dizainas ir klaidų valdymas
-- 🔗 **Įrankių sudėtis**: įrankių derinimas sudėtingiems verslo procesams
+- 🔧 **Kelių įrankių architektūra**: Agentų su keliomis specializuotomis galimybėmis kūrimas
+- 🎯 **Tipų saugus įrankių vykdymas**: C# kompiliavimo metu atliekamo tikrinimo išnaudojimas
+- 📊 **Įmonės įrankių šablonai**: Gamybai paruoštas įrankių kūrimas ir klaidų apdorojimas
+- 🔗 **Įrankių komponavimas**: Įrankių derinimas sudėtingoms verslo darbo eigoms
 
 ## 🎯 .NET įrankių architektūros privalumai
 
-### Įmonės įrankių savybės
+### Įmonėms skirtos įrankių funkcijos
 
-- **Kompiliavimo laiko validacija**: stiprus tipavimas užtikrina įrankių parametrų teisingumą
-- **Priklausomybių injekcija**: IoC konteinerio integracija įrankių valdymui
-- **Async/Await modeliai**: neblokuojamas įrankių vykdymas su tinkamu resursų valdymu
-- **Struktūrizuotas žurnalas**: integruotas įrankių vykdymo stebėjimo žurnalas
+- **Tikrinimas kompiliavimo metu**: Griežtas tipizavimas užtikrina įrankio parametrų teisingumą
+- **Priklausomybių įterpimas**: IoC konteinerio integravimas įrankiams valdyti
+- **Async/Await šablonai**: Neblokuojantis įrankių vykdymas ir tinkamas išteklių valdymas
+- **Struktūrizuotas registravimas**: Integruotas registravimas įrankių vykdymui stebėti
 
-### Gamybai paruošti modeliai
+### Gamybai paruošti šablonai
 
-- **Išimčių valdymas**: išsamus klaidų valdymas su tipizuotomis išimtimis
-- **Resursų valdymas**: tinkami išmetimo modeliai ir atminties valdymas
-- **Veiklos stebėjimas**: integruoti matavimai ir veiklos skaitikliai
-- **Konfigūravimo valdymas**: tipu saugi konfigūracija su validacija
+- **Išimčių apdorojimas**: Išsamus klaidų valdymas naudojant tipizuotas išimtis
+- **Išteklių valdymas**: Tinkami atlaisvinimo šablonai ir atminties valdymas
+- **Našumo stebėjimas**: Integruota metrikų ir našumo skaitiklių funkcija
+- **Konfigūracijos valdymas**: Tipų saugi konfigūracija su tikrinimu
 
 ## 🔧 Techninė architektūra
 
 ### Pagrindiniai .NET įrankių komponentai
 
-- **Microsoft.Extensions.AI**: vieningas įrankių abstrakcijos sluoksnis
-- **Microsoft.Agents.AI**: įmonės lygio įrankių organizavimas
-- **Azure OpenAI (Responses API)**: aukšto našumo API klientas su ryšių balansavimu
+- **Microsoft.Extensions.AI**: Vieningas įrankių abstrakcijos sluoksnis
+- **Microsoft.Agents.AI**: Įmonės lygio įrankių orkestravimas
+- **Microsoft Foundry (Responses API)**: Didelio našumo API klientas su ryšių telkiniu
 
-### Įrankių vykdymo vamzdelis
+### Įrankių vykdymo konvejeris
 
 ```mermaid
 graph LR
-    A[Vartotojo užklausa] --> B[Agentų analizė]
-    B --> C[Įrankio pasirinkimas]
-    C --> D[Tipo patvirtinimas]
-    B --> E[Parametrų pririšimas]
-    E --> F[Įrankio vykdymas]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Rezultato apdorojimas]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Atsakymas]
+    G --> H[Response]
 ```
 
-## 🛠️ Įrankių kategorijos ir modeliai
+## 🛠️ Įrankių kategorijos ir šablonai
 
 ### 1. **Duomenų apdorojimo įrankiai**
 
-- **Įvesties validacija**: stiprus tipavimas su duomenų anotacijomis
-- **Transformavimo operacijos**: tipu saugus duomenų konvertavimas ir formatavimas
-- **Verslo logika**: srities specifiniai skaičiavimų ir analizės įrankiai
-- **Išvesties formatavimas**: struktūrizuotas atsakymų generavimas
+- **Įvesties tikrinimas**: Griežtas tipizavimas naudojant duomenų anotacijas
+- **Transformavimo operacijos**: Tipų saugus duomenų konvertavimas ir formatavimas
+- **Verslo logika**: Srities specifiniai skaičiavimo ir analizės įrankiai
+- **Išvesties formatavimas**: Struktūrizuotų atsakymų generavimas
 
-### 2. **Integracijos įrankiai**
+### 2. **Integravimo įrankiai** 
 
-- **API jungtys**: REST paslaugų integracija su HttpClient
-- **Duomenų bazės įrankiai**: Entity Framework integracija duomenų prieigai
-- **Failų operacijos**: saugios failų sistemos operacijos su validacija
-- **Išorinės paslaugos**: trečiųjų šalių paslaugų integracijos modeliai
+- **API jungtys**: REST paslaugų integravimas naudojant HttpClient
+- **Duomenų bazių įrankiai**: Entity Framework integravimas duomenims pasiekti
+- **Failų operacijos**: Saugios failų sistemos operacijos su tikrinimu
+- **Išorinės paslaugos**: Trečiųjų šalių paslaugų integravimo šablonai
 
-### 3. **Naudingi įrankiai**
+### 3. **Pagalbiniai įrankiai**
 
-- **Teksto apdorojimas**: teksto manipuliavimo ir formatavimo įrankiai
-- **Datos/laiko operacijos**: kultūros kontekstui pritaikyti datos/laiko skaičiavimai
-- **Matematiniai įrankiai**: tikslūs skaičiavimai ir statistinės operacijos
-- **Validacijos įrankiai**: verslo taisyklių patikra ir duomenų tikrinimas
+- **Teksto apdorojimas**: Eilučių manipuliavimo ir formatavimo priemonės
+- **Datos ir laiko operacijos**: Atsižvelgiant į kultūrą atliekami datos ir laiko skaičiavimai
+- **Matematiniai įrankiai**: Tikslaus skaičiavimo ir statistinių operacijų įrankiai
+- **Tikrinimo įrankiai**: Verslo taisyklių tikrinimas ir duomenų patikra
 
-Pasiruošę kurti įmonės lygio agentus su galingomis, tipu saugiomis įrankių galimybėmis .NET? Sukurkime profesionalaus lygio sprendimus! 🏢⚡
+Pasirengę kurti įmonės lygio agentus su galingomis, tipų saugiomis įrankių galimybėmis .NET aplinkoje? Sukurkime profesionalaus lygio sprendimus! 🏢⚡
 
 ## 🚀 Pradžia
 
-### Išankstiniai reikalavimai
+Šiame pavyzdyje pateikti agentai veikia tame pačiame procese. Modelio išvadoms gauti jie naudoja projekto Responses API; tai nėra Foundry užregistruotos agentų versijos. Prisegtuose SDK paketuose kai kurie Responses ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose šie diagnostiniai pranešimai aiškiai leidžiami.
+
+### Būtinosios sąlygos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) arba naujesnė versija
-- [Azure prenumerata](https://azure.microsoft.com/free/) su Azure OpenAI resursu ir modelio diegimu
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite komandą `az login`
+- [Azure prenumerata](https://azure.microsoft.com/free/) su Microsoft Foundry projektu ir modelio diegimu, palaikančiu Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite naudodami `az login`
 
-### Reikalingi aplinkos kintamieji
+### Būtini aplinkos kintamieji
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Tada prisijunkite, kad AzureCliCredential galėtų gauti žetoną
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Tada prisijunkite, kad AzureCliCredential galėtų gauti žetoną
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Pavyzdinis kodas
 
-Norėdami paleisti pavyzdinį kodą,
+Norėdami paleisti kodo pavyzdį,
 
 ```bash
 # zsh/bash
@@ -117,124 +119,7 @@ Arba naudodami dotnet CLI:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Žr. [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) su pilnu kodu.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Visą kodą rasite čia: [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
 
 ---
 

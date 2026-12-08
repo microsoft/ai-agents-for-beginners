@@ -1,186 +1,191 @@
 # Agentinių protokolų naudojimas (MCP, A2A ir NLWeb)
 
-[![Agentinių protokolų vaizdas](../../../translated_images/lt/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Agentiniai protokolai](../../../translated_images/lt/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Paspauskite aukščiau esantį paveikslėlį, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
+> _(Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
 
-Didėjant DI agentų naudojimui, auga ir poreikis protokolams, užtikrinantiems standartizaciją, saugumą ir palaikantiems atvirą inovaciją. Šioje pamokoje aptarsime 3 protokolus, siekiančius patenkinti šį poreikį – Modelio konteksto protokolą (MCP), Agentas-agentui (A2A) ir Natūralios kalbos tinklą (NLWeb).
+Augant DI agentų naudojimui, didėja ir protokolų, užtikrinančių standartizavimą, saugumą bei atvirų inovacijų palaikymą, poreikis. Šioje pamokoje aptarsime 3 protokolus, kuriais siekiama patenkinti šį poreikį – Model Context Protocol (MCP), Agent to Agent (A2A) ir Natural Language Web (NLWeb).
 
 ## Įvadas
 
 Šioje pamokoje aptarsime:
 
-• Kaip **MCP** leidžia DI agentams pasiekti išorinius įrankius ir duomenis, kad atliktų vartotojo užduotis.
+• Kaip **MCP** leidžia DI agentams pasiekti išorinius įrankius ir duomenis, kad jie galėtų atlikti naudotojų užduotis.
 
-• Kaip **A2A** leidžia komunikaciją ir bendradarbiavimą tarp skirtingų DI agentų.
+• Kaip **A2A** suteikia galimybę komunikuoti ir bendradarbiauti skirtingiems DI agentams.
 
-• Kaip **NLWeb** suteikia natūralios kalbos sąsajas bet kuriai svetainei, leidžiančias DI agentams rasti ir bendrauti su turiniu.
+• Kaip **NLWeb** suteikia natūralios kalbos sąsajas bet kuriai svetainei, todėl DI agentai gali aptikti turinį ir su juo sąveikauti.
 
 ## Mokymosi tikslai
 
-• **Nustatyti** pagrindinę MCP, A2A ir NLWeb paskirtį ir naudą DI agentų kontekste.
+• **Nustatyti** pagrindinę MCP, A2A ir NLWeb paskirtį bei naudą DI agentų kontekste.
 
-• **Paaiškinti**, kaip kiekvienas protokolas palengvina komunikaciją ir sąveiką tarp LLM, įrankių ir kitų agentų.
+• **Paaiškinti**, kaip kiekvienas protokolas palengvina LLM, įrankių ir kitų agentų komunikaciją bei sąveiką.
 
-• **Atpažinti** skirtingas kiekvieno protokolo vaidmenis sudarant sudėtingas agentines sistemas.
+• **Atpažinti**, kokį skirtingą vaidmenį kiekvienas protokolas atlieka kuriant sudėtingas agentines sistemas.
 
-## Modelio konteksto protokolas
+## Model Context Protocol
 
-**Modelio konteksto protokolas (MCP)** yra atviras standartas, suteikiantis standartizuotą būdą programoms pateikti kontekstą ir įrankius LLM. Tai leidžia "universalią jungtį" skirtingiems duomenų šaltiniams ir įrankiams, prie kurių DI agentai gali prisijungti nuosekliai.
+**Model Context Protocol (MCP)** yra atviras standartas, suteikiantis standartizuotą būdą programoms pateikti LLM kontekstą ir įrankius. Taip sukuriamas „universalus adapteris“ prie įvairių duomenų šaltinių ir įrankių, prie kurių DI agentai gali prisijungti nuosekliu būdu.
 
-Pažiūrėkime į MCP komponentus, privalumus palyginti su tiesioginiu API naudojimu ir pavyzdį, kaip DI agentai gali naudoti MCP serverį.
+Apžvelkime MCP komponentus, jo pranašumus, palyginti su tiesioginiu API naudojimu, ir pavyzdį, kaip DI agentai galėtų naudoti MCP serverį.
 
 ### Pagrindiniai MCP komponentai
 
-MCP veikia pagal **kliento-serverio architektūrą**, o pagrindiniai komponentai yra:
+MCP veikia pagal **kliento ir serverio architektūrą**, o pagrindiniai komponentai yra šie:
 
-• **Šeimininkai (Hosts)** – LLM programėlės (pavyzdžiui, VSCode kodo redaktorius), kurios inicijuoja ryšius su MCP serveriu.
+• **Šeimininkai** yra LLM programos (pavyzdžiui, kodo rengyklė, tokia kaip VSCode), kurios inicijuoja prisijungimą prie MCP serverio.
 
-• **Klientai** – komponentai šeimininko programoje, palaikantys vienas prie vieno ryšius su serveriais.
+• **Klientai** yra pagrindinėje programoje esantys komponentai, palaikantys tiesioginius ryšius su serveriais.
 
-• **Serveriai** – lengvos programos, kurios teikia konkrečias galimybes.
+• **Serveriai** yra lengvosios programos, teikiančios konkrečias funkcijas.
 
-Protokole įtraukti trys pagrindiniai primityvai, kurie yra MCP serverio galimybės:
+Protokole apibrėžti trys pagrindiniai primityvai, t. y. MCP serverio funkcijos:
 
-• **Įrankiai**: Tai atskiros veiksmo funkcijos, kurias DI agentas gali kviesti. Pavyzdžiui, orų tarnyba gali siūlyti "gauti orus" įrankį, o e-komercijos serveris – "įsigyti produktą". MCP serveriai reklamuoja kiekvieno įrankio pavadinimą, aprašymą ir įvesties/išvesties schemą savo galimybių sąraše.
+• **Įrankiai**: tai atskiri veiksmai arba funkcijos, kurias DI agentas gali iškviesti veiksmui atlikti. Pavyzdžiui, orų paslauga gali pateikti įrankį „gauti orų informaciją“, o el. prekybos serveris – įrankį „įsigyti produktą“. MCP serveriai savo galimybių sąraše nurodo kiekvieno įrankio pavadinimą, aprašą ir įvesties bei išvesties schemas.
 
-• **Ištekliai**: Tai yra tekstiniai ar binariniai duomenys ar dokumentai, kuriuos MCP serveris gali suteikti, ir klientai juos gali gauti pagal poreikį. Pavyzdžiai – failų turinys, duomenų bazių įrašai ar žurnalo failai. Ištekliai gali būti tekstiniai (kaip kodas arba JSON) arba binariniai (kaip paveikslėliai ar PDF).
+• **Ištekliai**: tai tik skaityti skirti duomenų elementai arba dokumentai, kuriuos gali pateikti MCP serveris ir kuriuos klientai gali gauti pagal poreikį. Pavyzdžiui, failų turinys, duomenų bazės įrašai arba žurnalo failai. Ištekliai gali būti tekstiniai (pvz., kodas arba JSON) arba dvejetainiai (pvz., vaizdai arba PDF failai).
 
-• **Užklausos**: Tai iš anksto paruošti šablonai su pasiūlytais užklausų pavyzdžiais, leidžiantys sudėtingesniems darbo procesams.
+• **Raginimai**: tai iš anksto nustatyti šablonai, kuriuose pateikiami siūlomi raginimai ir kurie leidžia vykdyti sudėtingesnes darbo eigas.
 
-### MCP privalumai
+### MCP pranašumai
 
-MCP suteikia svarbių privalumų DI agentams:
+MCP suteikia reikšmingų pranašumų DI agentams:
 
-• **Dinamiškas įrankių atradimas**: Agentai gali dinamiškai gauti serverio pateiktą galimų įrankių sąrašą su jų aprašymais. Tai skiriasi nuo tradicinių API, kuriems dažnai reikia statinio integravimo kodavimo – bet koks API pakeitimas reikalauja kodo atnaujinimo. MCP siūlo "integruoti vieną kartą" požiūrį, didinantį pritaikomumą.
+• **Dinaminis įrankių aptikimas**: agentai gali dinamiškai gauti iš serverio galimų įrankių sąrašą kartu su jų paskirčių aprašais. Tai skiriasi nuo tradicinių API, kurioms integruoti dažnai reikia statinio programavimo, todėl dėl kiekvieno API pakeitimo reikia atnaujinti kodą. MCP taiko principą „integruoti vieną kartą“, tad sistema tampa lengviau pritaikoma.
 
-• **Suderinamumas tarp LLM**: MCP veikia su įvairiais LLM, suteikdamas lankstumo keisti pagrindinius modelius aukštesnei veiklai įvertinti.
+• **Sąveikumas naudojant skirtingus LLM**: MCP veikia su skirtingais LLM, todėl galima lanksčiai keisti pagrindinius modelius ir įvertinti, kuris veikia geriau.
 
-• **Standartizuotas saugumas**: MCP apima standartinį autentifikavimo metodą, palengvinantį mastelio didinimą prijungiant papildomus MCP serverius. Tai paprasčiau nei tvarkyti skirtingus raktus ir autentifikavimo tipus įvairioms tradicinėms API.
+• **Standartizuotas saugumas**: MCP turi standartinį autentifikavimo metodą, todėl lengviau plėsti sistemą suteikiant prieigą prie papildomų MCP serverių. Tai paprasčiau nei valdyti skirtingus raktus ir autentifikavimo tipus įvairioms tradicinėms API.
 
 ### MCP pavyzdys
 
-![MCP schema](../../../translated_images/lt/mcp-diagram.e4ca1cbd551444a1.webp)
+![MCP diagrama](../../../translated_images/lt/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Įsivaizduokite, kad vartotojas nori užsakyti skrydį naudodamasis MCP varomu DI asistentu.
+Įsivaizduokite, kad naudotojas nori užsisakyti skrydį naudodamas DI asistentą, paremtą MCP.
 
-1. **Prisijungimas**: DI asistentas (MCP klientas) jungiasi prie oro linijų suteikto MCP serverio.
+1. **Prisijungimas**: DI asistentas (MCP klientas) prisijungia prie oro linijų bendrovės pateikto MCP serverio.
 
-2. **Įrankių atradimas**: Klientas klausia oro linijų MCP serverio: "Kokie įrankiai yra prieinami?" Serveris atsako su įrankiais kaip "skrydžių paieška" ir "skrydžių užsakymas".
+2. **Įrankių aptikimas**: klientas paklausia oro linijų bendrovės MCP serverio: „Kokius įrankius turite?“ Serveris atsako pateikdamas tokius įrankius kaip „ieškoti skrydžių“ ir „užsakyti skrydžius“.
 
-3. **Įrankio kvietimas**: Tuomet vartotojas sako DI asistentui: "Prašau ieškoti skrydžio iš Portlando į Honolulu." DI asistentas, naudodamas savo LLM, nustato, kad reikia kviesti "skrydžių paieškos" įrankį ir perduoda susijusius parametrus (išvykimo vietą, tikslą) MCP serveriui.
+3. **Įrankio iškvietimas**: tada paprašote DI asistento: „Prašau surasti skrydį iš Portlando į Honolulu.“ DI asistentas, naudodamas savo LLM, nustato, kad reikia iškviesti įrankį „ieškoti skrydžių“, ir perduoda MCP serveriui reikiamus parametrus (išvykimo vietą, kelionės tikslą).
 
-4. **Vykdymas ir atsakymas**: MCP serveris, veikiantis kaip tarpininkas, atlieka faktinį kvietimą vidinei oro linijų užsakymų API. Tada gauna skrydžių informaciją (pvz., JSON duomenis) ir siunčia ją DI asistentui.
+4. **Vykdymas ir atsakymas**: MCP serveris, veikdamas kaip tarpininkas, atlieka tikrąjį iškvietimą į oro linijų bendrovės vidinę užsakymų API. Tada jis gauna skrydžio informaciją (pvz., JSON duomenis) ir grąžina ją DI asistentui.
 
-5. **Tolimesnė sąveika**: DI asistentas pateikia skrydžių variantus. Pasirinkus skrydį, asistentas gali iškviesti "skrydžio užsakymo" įrankį tame pačiame MCP serveryje, užbaigiant užsakymą.
+5. **Tolesnė sąveika**: DI asistentas pateikia skrydžių variantus. Pasirinkus skrydį, asistentas gali tame pačiame MCP serveryje iškviesti įrankį „užsakyti skrydį“ ir užbaigti užsakymą.
 
-## Agentas-agentui protokolas (A2A)
+## Agent-to-Agent Protocol (A2A)
 
-Šiame MCP kontekste **Agentas-agentui (A2A) protokolas** dar labiau žengia į priekį, leidžiant bendravimą ir bendradarbiavimą tarp skirtingų DI agentų. A2A jungia DI agentus skirtingų organizacijų, aplinkų ir technologijų sistemų ribose, kad įvykdytų bendrą užduotį.
+MCP daugiausia dėmesio skiria LLM prijungimui prie įrankių, o **Agent-to-Agent (A2A) protokolas** žengia toliau – suteikia galimybę komunikuoti ir bendradarbiauti skirtingiems DI agentams. A2A sujungia DI agentus iš skirtingų organizacijų, aplinkų ir technologijų rinkinių, kad jie galėtų atlikti bendrą užduotį.
 
-Aptarsime A2A komponentus ir privalumus bei pavyzdį, kaip tai galėtų būti pritaikyta mūsų kelionių programėlėje.
+Aptarsime A2A komponentus ir pranašumus, taip pat pavyzdį, kaip šį protokolą būtų galima taikyti mūsų kelionių programoje.
 
-### A2A pagrindiniai komponentai
+[Kelionių agento užrašinė](./code_samples/11-a2a-agent-framework.ipynb) perduoda pranešimus tarp agentų viename Python procese. Joje naudojama [standartinė kurso aplinka](../00-course-setup/README.md), o ne A2A klientas ar serveris.
 
-A2A siekia sudaryti ryšį tarp agentų ir skatinti juos dirbti kartu, atlikti vartotojo užduoties dalį. Kiekvienas protokolo komponentas prisideda prie to:
+Norėdami prisijungti prie nuotolinio A2A agento, toje pačioje aplinkoje įdiekite [pasirenkamas A2A priklausomybes](../../../11-agentic-protocols/code_samples/requirements-a2a.txt). Iš saugyklos šakninio katalogo paleiskite `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Taip įdiegiamas „Microsoft“ peržiūros versijos `agent-framework-a2a` adapteris ir suderinama `a2a-sdk` protokolo biblioteka. Kliento pavyzdį rasite puslapyje [Prisijungimas prie A2A agento](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python).
 
-#### Agentų kortelė
+### Pagrindiniai A2A komponentai
 
-Panašiai kaip MCP serveris dalinasi įrankių sąrašu, Agentų kortelė apima:
-- Agentų pavadinimą.
-- **Bendrą užduočių aprašymą**, kurias agentas atlieka.
-- **Specifinių įgūdžių sąrašą** su aprašymais, kurie padeda kitiems agentams (ar net žmonių vartotojams) suprasti, kada ir kodėl verta iškviesti tą agentą.
-- Agentų **dabartinį Endpoint URL**.
-- Agentų **versiją** ir **galimybes**, tokias kaip tiesioginis atsakymų srautas ir pranešimai.
+A2A suteikia galimybę agentams komunikuoti ir bendradarbiauti atliekant naudotojo užduoties dalį. Prie to prisideda kiekvienas protokolo komponentas:
 
-#### Agentų vykdytojas
+#### Agento kortelė
 
-Agentų vykdytojas atsakingas už **vartotojo pokalbio konteksto perdavimą nuotoliniam agentui**, kuris to reikia, kad suprastų vykdomą užduotį. A2A serveryje agentas naudoja savo LLM, kad analizuotų gaunamus užklausimus ir vykdytų užduotis su savo vidiniais įrankiais.
+Panašiai kaip MCP serveris pateikia įrankių sąrašą, agento kortelėje nurodyta:
+- Agento pavadinimas.
+- **Bendrųjų užduočių, kurias jis atlieka, aprašas.**
+- **Konkrečių įgūdžių sąrašas** su aprašais, padedančiais kitiems agentams (ar net žmonėms) suprasti, kada ir kodėl jie turėtų iškviesti tą agentą.
+- **Dabartinis agento galinio punkto URL**
+- Agento **versija** ir **galimybės**, pavyzdžiui, atsakymų srautinis perdavimas ir tiesioginiai pranešimai.
+
+#### Agento vykdytojas
+
+Agento vykdytojas atsakingas už **naudotojo pokalbio konteksto perdavimą nuotoliniam agentui**; nuotoliniam agentui šio konteksto reikia, kad jis suprastų, kokią užduotį reikia atlikti. A2A serveryje agentas naudoja savo didelį kalbos modelį (LLM), kad išanalizuotų gaunamas užklausas ir atliktų užduotis naudodamas savo vidinius įrankius.
 
 #### Artefaktas
 
-Baigus užduotį, nuotolinio agento darbo rezultatas sukuriamas kaip artefaktas. Artefaktas **apima agento darbo rezultatą**, **ką atlikta aprašymą** ir **teksto kontekstą**, perduodamą protokolu. Po artefakto išsiuntimo ryšys su nuotoliniu agentu uždaromas, kol vėl bus reikalingas.
+Nuotoliniam agentui atlikus prašomą užduotį, jo darbo rezultatas pateikiamas kaip artefaktas. Artefakte **yra agento darbo rezultatas**, **atlikto darbo aprašas** ir **teksto kontekstas**, perduodamas per protokolą. Išsiuntus artefaktą, ryšys su nuotoliniu agentu uždaromas, kol jo vėl prireikia.
 
 #### Įvykių eilė
 
-Ši dalis naudojama **atnaujinimams tvarkyti ir pranešimams perduoti**. Ji ypač svarbi gamybai, kad užkirstų kelią agentų ryšio uždarymui dar neatlikus užduoties, ypač kai užduotys gali užtrukti ilgiau.
+Šis komponentas naudojamas **naujinimams tvarkyti ir pranešimams perduoti**. Jis ypač svarbus agentinėms sistemoms produkcinėje aplinkoje, kad ryšys tarp agentų nebūtų uždarytas prieš užbaigiant užduotį, ypač kai užduotims atlikti reikia daugiau laiko.
 
-### A2A privalumai
+### A2A pranašumai
 
-• **Išplėtotas bendradarbiavimas**: Leidžia agentams iš skirtingų tiekėjų ir platformų bendrauti, dalytis kontekstu ir dirbti kartu, užtikrinant sklandžią automatizaciją tarp tradiciškai atsiskyrusių sistemų.
+• **Geresnis bendradarbiavimas**: skirtingų tiekėjų ir platformų agentai gali sąveikauti, dalytis kontekstu ir dirbti kartu, taip užtikrindami sklandų automatizavimą sistemose, kurios įprastai yra atskirtos.
 
-• **Modelio pasirinkimo lankstumas**: Kiekvienas A2A agentas gali pasirinkti, kokį LLM naudoja užklausų aptarnavimui, leidžiant optimizuotus ar specialiai pritaikytus modelius, skirtingai nei MCP, kur neretai naudojamas vienas LLM ryšys.
+• **Lankstus modelių pasirinkimas**: kiekvienas A2A agentas gali pasirinkti, kurį LLM naudos užklausoms apdoroti, todėl kiekvienam agentui galima parinkti optimizuotą arba tiksliai pritaikytą modelį, kitaip nei kai kuriuose MCP scenarijuose, kuriuose naudojamas vienas LLM ryšys.
 
-• **Integruotas autentifikavimas**: Autentifikavimas tiesiogiai įtrauktas į A2A protokolą, užtikrindamas stiprų saugumo pagrindą agentų sąveikoms.
+• **Integruotas autentifikavimas**: autentifikavimas tiesiogiai integruotas į A2A protokolą, todėl užtikrinama patikima agentų sąveikos saugumo sistema.
 
 ### A2A pavyzdys
 
-![A2A schema](../../../translated_images/lt/A2A-Diagram.8666928d648acc26.webp)
+![A2A diagrama](../../../translated_images/lt/A2A-Diagram.8666928d648acc26.webp)
 
-Išplėskime kelionių užsakymo scenarijų, bet šįkart naudodami A2A.
+Išplėskime kelionės užsakymo scenarijų, tačiau šįkart naudokime A2A.
 
-1. **Vartotojo užklausa keliems agentams**: Vartotojas bendrauja su "Kelionių agento" A2A klientu/agentu, pavyzdžiui, sakydamas: "Prašau užsakyti visą kelionę į Honolulu kitai savaitei, įskaitant skrydžius, viešbutį ir automobilio nuomą".
+1. **Naudotojo užklausa kelių agentų sistemai**: naudotojas sąveikauja su A2A klientu arba agentu „Kelionių agentas“ ir, pavyzdžiui, pasako: „Prašau kitą savaitę užsakyti visą kelionę į Honolulu, įskaitant skrydžius, viešbutį ir išsinuomotą automobilį“.
 
-2. **Kelionių agento orkestracija**: Kelionių agentas gauna sudėtingą užklausą. Jis naudoja savo LLM, kad apmąstytų užduotį ir nuspręstų, kad reikia bendrauti su kitais specializuotais agentais.
+2. **Kelionių agento užduočių koordinavimas**: Kelionių agentas gauna šią sudėtingą užklausą. Jis pasitelkia savo LLM, kad išanalizuotų užduotį ir nuspręstų, jog reikia susisiekti su kitais specializuotais agentais.
 
-3. **Agentų tarpusavio komunikacija**: Tada Kelionių agentas naudoja A2A protokolą prisijungti prie antrinių agentų, tokių kaip „Oro linijų agentas“, „Viešbučių agentas“ ir „Automobilių nuomos agentas“, kuriuos sukūrė skirtingos įmonės.
+3. **Agentų tarpusavio komunikacija**: Kelionių agentas naudoja A2A protokolą, kad prisijungtų prie tolesnių agentų, pavyzdžiui, „Oro linijų agento“, „Viešbučio agento“ ir „Automobilių nuomos agento“, sukurtų skirtingų įmonių.
 
-4. **Užduočių delegavimas**: Kelionių agentas siunčia specifines užduotis šiems specializuotiems agentams (pvz., „Raskite skrydžius į Honolulu“, „Užsisakykite viešbutį“, „Išsinuomokite automobilį“). Kiekvienas šių agentų, naudodamas savo LLM ir savus įrankius (kurių kai kurie gali būti MCP serveriai), atlieka savo užsakymo dalį.
+4. **Deleguotų užduočių vykdymas**: Kelionių agentas perduoda konkrečias užduotis šiems specializuotiems agentams (pvz., „Rasti skrydžius į Honolulu“, „Užsakyti viešbutį“, „Išsinuomoti automobilį“). Kiekvienas specializuotas agentas, veikiantis su savo LLM ir naudojantis savo įrankius (kurie patys gali būti MCP serveriai), atlieka jam skirtą užsakymo dalį.
 
-5. **Sujungtas atsakymas**: Kai visi antriniai agentai atlieka savo užduotis, Kelionių agentas surenka rezultatus (skrydžio duomenis, viešbučio patvirtinimą, automobilio nuomos užsakymą) ir pateikia vartotojui išsamų, pokalbio stiliaus atsakymą.
+5. **Apibendrintas atsakymas**: kai visi tolesni agentai atlieka savo užduotis, Kelionių agentas apibendrina rezultatus (skrydžio informaciją, viešbučio patvirtinimą, automobilio nuomos užsakymą) ir pateikia naudotojui išsamų, pokalbio forma parengtą atsakymą.
 
-## Natūralios kalbos tinklas (NLWeb)
+## Natural Language Web (NLWeb)
 
-Svetainės jau ilgą laiką yra pagrindinis būdas vartotojams pasiekti informaciją ir duomenis internete.
+Svetainės jau seniai yra pagrindinis būdas naudotojams pasiekti informaciją ir duomenis internete.
 
-Pažiūrėkime į NLWeb skirtingus komponentus, NLWeb naudą ir kaip mūsų kelionių programėlė veikia su NLWeb pavyzdžiu.
+Apžvelkime skirtingus NLWeb komponentus, jo pranašumus ir pavyzdį, kaip veikia NLWeb, remdamiesi mūsų kelionių programa.
 
 ### NLWeb komponentai
 
-- **NLWeb programėlė (pagrindinis paslaugos kodas)**: Sistema, apdorojanti natūralios kalbos klausimus. Ji jungia platformos dalis, kad sukurtų atsakymus. Galima įsivaizduoti ją kaip **variklį, kuris palaiko natūralios kalbos funkcijas** svetainėje.
+- **NLWeb programa (pagrindinis paslaugos kodas)**: sistema, apdorojanti natūralios kalbos klausimus. Ji sujungia skirtingas platformos dalis ir parengia atsakymus. Ją galima laikyti **svetainės natūralios kalbos funkcijų veikimą užtikrinančiu varikliu**.
 
-- **NLWeb protokolas**: Tai yra **pagrindinių taisyklių rinkinys natūralios kalbos sąveikai su svetaine**. Jis siunčia atsakymus JSON formatu (dažnai naudojant Schema.org). Jo tikslas – sukurti paprastą pagrindą „DI tinklui“, kaip HTML padarė galimą dalytis dokumentais internete.
+- **NLWeb protokolas**: tai **pagrindinės natūralios kalbos sąveikos su svetaine taisyklės**. Jis grąžina atsakymus JSON formatu (dažnai naudodamas Schema.org). Jo paskirtis – sukurti paprastą „DI žiniatinklio“ pagrindą, panašiai kaip HTML suteikė galimybę dalytis dokumentais internete.
 
-- **MCP serveris (Modelio konteksto protokolo galutinis taškas)**: Kiekviena NLWeb sistema taip pat veikia kaip **MCP serveris**. Tai reiškia, kad ji gali **dalintis įrankiais (pvz., „klausk“ metodu) ir duomenimis** su kitomis DI sistemomis. Praktikoje tai leidžia svetainės turiniui ir gebėjimams būti naudojamiems DI agentų, leidžiant svetainei tapti platesnio „agentų ekosistemos“ dalimi.
+- **MCP serveris (Model Context Protocol galinis punktas)**: kiekviena NLWeb sąranka taip pat veikia kaip **MCP serveris**. Tai reiškia, kad ji gali **dalytis įrankiais (pvz., „ask“ metodu) ir duomenimis** su kitomis DI sistemomis. Praktiškai dėl to svetainės turiniu ir funkcijomis gali naudotis DI agentai, todėl svetainė gali tapti platesnės „agentų ekosistemos“ dalimi.
 
-- **Įterpimo modeliai**: Šie modeliai naudojami **paversti svetainės turinį į skaitines reprezentacijas, vadinamas vektoriais** (embeddingais). Šie vektoriai fiksuoja prasmę taip, kad kompiuteriai gali juos palyginti ir ieškoti. Jie saugomi specialioje duomenų bazėje, o vartotojai gali rinktis, kurį įterpimo modelį naudoti.
+- **Įterpinių modeliai**: šie modeliai naudojami **svetainės turiniui paversti skaitinėmis reprezentacijomis, vadinamomis vektoriais** (įterpiniais). Šie vektoriai perteikia prasmę taip, kad kompiuteriai galėtų ją palyginti ir atlikti paiešką. Jie saugomi specialioje duomenų bazėje, o naudotojai gali pasirinkti, kurį įterpinių modelį nori naudoti.
 
-- **Vektorinė duomenų bazė (paieškos mechanizmas)**: Ši duomenų bazė **saugo svetainės turinio embeddingus**. Kai kas nors užduoda klausimą, NLWeb ieško vektorinėje duomenų bazėje, kad greitai surastų aktualiausią informaciją. Ji pateikia greitą galimų atsakymų sąrašą, reitinguotą pagal panašumą. NLWeb veikia su skirtingomis vektorių saugojimo sistemomis, tokiomis kaip Qdrant, Snowflake, Milvus, Azure AI Search ir Elasticsearch.
+- **Vektorių duomenų bazė (paieškos mechanizmas)**: šioje duomenų bazėje **saugomi svetainės turinio įterpiniai**. Kai kas nors užduoda klausimą, NLWeb patikrina vektorių duomenų bazę ir greitai randa aktualiausią informaciją. Ji pateikia galimų atsakymų sąrašą, surikiuotą pagal panašumą. NLWeb veikia su įvairiomis vektorių saugojimo sistemomis, tokiomis kaip Qdrant, Snowflake, Milvus, Azure AI Search ir Elasticsearch.
 
 ### NLWeb pavyzdys
 
-![NLWeb schema](../../../translated_images/lt/nlweb-diagram.c1e2390b310e5fe4.webp)
+![NLWeb](../../../translated_images/lt/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Vėlgi pažiūrėkime į mūsų kelionių užsakymo svetainę, bet šį kartą, ją veikia NLWeb.
+Vėl apsvarstykime mūsų kelionių užsakymo svetainę, tačiau šįkart ji veikia naudodama NLWeb.
 
-1. **Duomenų įkėlimas**: Kelionių svetainės esami produktų katalogai (pvz., skrydžių sąrašai, viešbučių aprašymai, turų paketai) suformatuoti naudojant Schema.org arba įkrauti per RSS srautus. NLWeb įrankiai apdoroja šiuos struktūruotus duomenis, kuria embeddingus ir saugo juos vietinėje ar nuotolinėje vektorinėje duomenų bazėje.
+1. **Duomenų įkėlimas**: esami kelionių svetainės produktų katalogai (pvz., skrydžių sąrašai, viešbučių aprašai, kelionių paketai) suformatuojami naudojant Schema.org arba įkeliami per RSS informacijos santraukas. NLWeb įrankiai įkelia šiuos struktūrizuotus duomenis, sukuria įterpinius ir išsaugo juos vietinėje arba nuotolinėje vektorių duomenų bazėje.
 
-2. **Natūralios kalbos užklausa (žmogus)**: Vartotojas aplanko svetainę ir vietoje meniu naršymo įveda į pokalbio langą: „Raskite man šeimai draugišką viešbutį Honolulu su baseinu kitai savaitei“.
+2. **Natūralios kalbos užklausa (žmogaus)**: naudotojas apsilanko svetainėje ir, užuot naršęs meniu, pokalbio sąsajoje įveda: „Suraskite man šeimai tinkamą viešbutį Honolulu su baseinu kitai savaitei“.
 
-3. **NLWeb apdorojimas**: NLWeb programėlė gauna užklausą. Ji siunčia užklausą LLM supratimui ir tuo pačiu metu ieško vektorinėje duomenų bazėje aktualių viešbučių sąrašų.
+3. **NLWeb apdorojimas**: NLWeb programa gauna šią užklausą. Ji siunčia užklausą LLM, kad šis ją suprastų, ir tuo pačiu metu savo vektorių duomenų bazėje ieško tinkamų viešbučių pasiūlymų.
 
-4. **Tikslūs rezultatai**: LLM padeda iššifruoti duomenų bazės paieškos rezultatus, identifikuoja geriausius atitikmenis pagal kriterijus „šeimai draugiškas“, „baseinas“ ir „Honolulu“, tada pateikia natūralios kalbos atsakymą. Svarbiausia – atsakyme pateikiami tikri viešbučiai iš svetainės katalogo, vengiant sugalvotos informacijos.
+4. **Tikslūs rezultatai**: LLM padeda iš duomenų bazės paieškos rezultatų nustatyti tinkamiausius variantus pagal kriterijus „tinkamas šeimai“, „baseinas“ ir „Honolulu“, o tada suformuluoja atsakymą natūralia kalba. Svarbu tai, kad atsakyme nurodomi tikri viešbučiai iš svetainės katalogo, todėl išvengiama išgalvotos informacijos.
 
-5. **DI agento sąveika**: Kadangi NLWeb veikia kaip MCP serveris, išorinis DI kelionių agentas taip pat galėtų jungtis prie šios svetainės NLWeb sąsajos. DI agentas galėtų naudoti `ask` MCP metodą tiesiogiai užklausti svetainę: `ask("Ar yra veganiškų restoranų Honolulu rajone, kuriuos rekomenduoja viešbutis?")`. NLWeb apdorotų užklausą, naudodamas restoranų duomenų bazę (jei ji įkelta), ir grąžintų struktūruotą JSON atsakymą.
+5. **Sąveika su DI agentu**: kadangi NLWeb veikia kaip MCP serveris, išorinis DI kelionių agentas taip pat galėtų prisijungti prie šios svetainės NLWeb egzemplioriaus. Tuomet DI agentas galėtų naudoti MCP metodą `ask` ir tiesiogiai pateikti užklausą svetainei: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. NLWeb egzempliorius ją apdorotų, naudotų savo restoranų informacijos duomenų bazę (jei ši būtų įkelta) ir grąžintų struktūrizuotą JSON atsakymą.
 
 ### Turite daugiau klausimų apie MCP/A2A/NLWeb?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kad susitikti su kitais besimokančiais, dalyvauti darbo valandose ir gauti atsakymus į DI agentų klausimus.
+Prisijunkite prie [„Microsoft Foundry“ Discord serverio](https://discord.com/invite/ATgtXmAS5D), susipažinkite su kitais besimokančiaisiais, dalyvaukite konsultacijų valandomis ir gaukite atsakymus į klausimus apie DI agentus.
 
 ## Ištekliai
 
 - [MCP pradedantiesiems](https://aka.ms/mcp-for-beginners)  
-- [MCP dokumentacija](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
+- [Agent Framework MCP įrankiai](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Perėjimas prie MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
 - [NLWeb saugykla](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Ankstesnė pamoka
 
-[DI agentai gamyboje](../10-ai-agents-production/README.md)
+[DI agentai gamybinėje aplinkoje](../10-ai-agents-production/README.md)
 
 ## Kita pamoka
 
-[Konteksto inžinerija DI agentams](../12-context-engineering/README.md)
+[DI agentų konteksto inžinerija](../12-context-engineering/README.md)
 
 ---
 
