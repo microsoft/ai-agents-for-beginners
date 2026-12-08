@@ -1,112 +1,114 @@
-# 🛠️ ਐਜ਼ਯੂਰ ਓਪਨਏਆਈ (Responses API) (.NET) ਨਾਲ ਉੱਨਤ ਸੰਦ ਉਪਯੋਗ
+# 🛠️ Microsoft Foundry (Responses API) ਨਾਲ ਉੱਨਤ ਟੂਲ ਵਰਤੋਂ (.NET)
 
 ## 📋 ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼
 
-ਇਸ ਨੋਟਬੁੱਕ ਵਿਚ ਜ਼ਬਰਦਸਤ ਕੰਪਨੀ-ਸਤਰ ਦੇ ਸੰਦ ਏਕਤਾ ਰੂਪਾਂ ਦਾ ਡਾਟਾ, ਮਾਇਕ੍ਰੋਸਾਫਟ ਏਜੰਟ ਫਰੇਮਵਰਕ .NET ਵਿੱਚ ਤੇ Azure OpenAI (Responses API) ਨਾਲ ਦਿਖਾਇਆ ਗਿਆ ਹੈ। ਤੁਸੀਂ C# ਦੀ ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ ਅਤੇ .NET ਦੀਆਂ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਖੂਬੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਈ ਵੱਖ-ਵੱਖ ਵਿਸ਼ੇਸ਼ਤ ਸੰਦਾਂ ਦੇ ਨਾਲ ਸੁਖ਼ੇਤਦਾਰ ਏਜੰਟ ਬਣਾਉਣਾ ਸਿੱਖੋਗੇ।
+ਇਹ ਨੋਟਬੁੱਕ Microsoft Foundry (Responses API) ਨਾਲ .NET ਵਿੱਚ Microsoft Agent Framework ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹੋਏ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਪੱਧਰੀ ਟੂਲ ਏਕੀਕਰਨ ਦੇ ਪੈਟਰਨ ਦਿਖਾਉਂਦੀ ਹੈ। ਤੁਸੀਂ C# ਦੀ ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ ਅਤੇ .NET ਦੀਆਂ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦਾ ਲਾਭ ਲੈਂਦੇ ਹੋਏ ਕਈ ਵਿਸ਼ੇਸ਼ ਟੂਲਾਂ ਵਾਲੇ ਉੱਨਤ ਏਜੰਟ ਬਣਾਉਣਾ ਸਿੱਖੋਗੇ।
 
-### ਉੱਨਤ ਸੰਦ ਖੂਬੀਆਂ ਜੋ ਤੁਸੀਂ ਮਾਸਟਰ ਕਰੋਗੇ
+### ਉੱਨਤ ਟੂਲ ਸਮਰੱਥਾਵਾਂ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਤੁਸੀਂ ਮਾਹਰ ਬਣੋਗੇ
 
-- 🔧 **ਬਹੁ-ਸੰਦ ਆਰਕੀਟੈਕਚਰ**: ਕਈ ਵਿਸ਼ੇਸ਼ਤ ਖੂਬੀਆਂ ਵਾਲੇ ਏਜੰਟ ਬਣਾਉਣਾ
-- 🎯 **ਟਾਈਪ-ਸੇਫ ਸੰਦ ਚਲਾਉਣਾ**: C# ਦੀ ਕੰਪਾਈਲ-ਟਾਈਮ ਵੈਰੀਫਿਕੇਸ਼ਨ ਦੀ ਵਰਤੋਂ
-- 📊 **ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੰਦ ਪੈਟਰਨ**: ਉਤਪਾਦਨ-ਤਿਆਰ ਸੰਦ ਡਿਜ਼ਾਈਨ ਅਤੇ ਗਲਤੀ ਸੰਭਾਲ
-- 🔗 **ਸੰਦ ਸੰਯੋਜਨ**: ਮਸ਼ਕਲ ਕਾਰੋਬਾਰੀ ਕਾਰਜਵਾਹੀਆਂ ਲਈ ਸੰਦਾਂ ਨੂੰ ਜੋੜਨਾ
+- 🔧 **ਬਹੁ-ਟੂਲ ਆਰਕੀਟੈਕਚਰ**: ਕਈ ਵਿਸ਼ੇਸ਼ ਸਮਰੱਥਾਵਾਂ ਵਾਲੇ ਏਜੰਟ ਬਣਾਉਣਾ
+- 🎯 **ਟਾਈਪ-ਸੁਰੱਖਿਅਤ ਟੂਲ ਐਗਜ਼ੀਕਿਊਸ਼ਨ**: C# ਦੀ ਕੰਪਾਈਲ-ਸਮੇਂ ਦੀ ਜਾਂਚ ਦਾ ਲਾਭ ਲੈਣਾ
+- 📊 **ਐਂਟਰਪ੍ਰਾਈਜ਼ ਟੂਲ ਪੈਟਰਨ**: ਉਤਪਾਦਨ ਲਈ ਤਿਆਰ ਟੂਲ ਡਿਜ਼ਾਈਨ ਅਤੇ ਤਰੁੱਟੀ ਪ੍ਰਬੰਧਨ
+- 🔗 **ਟੂਲ ਕੰਪੋਜ਼ੀਸ਼ਨ**: ਗੁੰਝਲਦਾਰ ਕਾਰੋਬਾਰੀ ਵਰਕਫਲੋ ਲਈ ਟੂਲਾਂ ਨੂੰ ਜੋੜਨਾ
 
-## 🎯 .NET ਸੰਦ ਆਰਕੀਟੈਕਚਰ ਦੇ ਫਾਇਦੇ
+## 🎯 .NET ਟੂਲ ਆਰਕੀਟੈਕਚਰ ਦੇ ਲਾਭ
 
-### ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੰਦ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ
+### ਐਂਟਰਪ੍ਰਾਈਜ਼ ਟੂਲ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ
 
-- **ਕੰਪਾਈਲ-ਟਾਈਮ ਵੈਰੀਫਿਕੇਸ਼ਨ**: ਸੰਦ ਪੈਰਾਮੀਟਰਾਂ ਦੀ ਸਹੀਤਾ ਲਈ ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ
-- **ਡਿਪੈੰਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ**: ਸੰਦ ਪ੍ਰਬੰਧਨ ਲਈ IoC ਕੰਟੇਨਰ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
-- **Async/Await ਪੈਟਰਨ**: ਉਚਿਤ ਸਰੋਤ ਪ੍ਰਬੰਧਨ ਨਾਲ ਗੈਰ-ਰੁਕਾਵਟ ਸੰਦ ਚਲਾਉਣਾ
-- **ਸਟ੍ਰਕਚਰਡ ਲੌਗਿੰਗ**: ਸੰਦ ਚਲਾਉਣ ਦੀ ਨਿਗਰਾਨੀ ਲਈ ਬਣੀ-ਬਣਾਈ ਲੌਗਿੰਗ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
+- **ਕੰਪਾਈਲ-ਸਮੇਂ ਦੀ ਜਾਂਚ**: ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ ਟੂਲ ਪੈਰਾਮੀਟਰਾਂ ਦੀ ਸ਼ੁੱਧਤਾ ਯਕੀਨੀ ਬਣਾਉਂਦੀ ਹੈ
+- **ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ**: ਟੂਲ ਪ੍ਰਬੰਧਨ ਲਈ IoC ਕੰਟੇਨਰ ਏਕੀਕਰਨ
+- **Async/Await ਪੈਟਰਨ**: ਸਰੋਤਾਂ ਦੇ ਸਹੀ ਪ੍ਰਬੰਧਨ ਨਾਲ ਗੈਰ-ਬਲੌਕਿੰਗ ਟੂਲ ਐਗਜ਼ੀਕਿਊਸ਼ਨ
+- **ਸੰਰਚਿਤ ਲੌਗਿੰਗ**: ਟੂਲ ਐਗਜ਼ੀਕਿਊਸ਼ਨ ਦੀ ਨਿਗਰਾਨੀ ਲਈ ਬਿਲਟ-ਇਨ ਲੌਗਿੰਗ ਏਕੀਕਰਨ
 
-### ਉਤਪਾਦਨ-ਤਿਆਰ ਪੈਟਰਨ
+### ਉਤਪਾਦਨ ਲਈ ਤਿਆਰ ਪੈਟਰਨ
 
-- **ਐਕਸਪਸ਼ਨ ਹੈਂਡਲਿੰਗ**: ਟਾਈਪਡ ਐਕਸਪਸ਼ਨਾਂ ਨਾਲ ਵਿਆਪਕ ਗਲਤੀ ਪ੍ਰਬੰਧਨ
-- **ਸਰੋਤ ਪ੍ਰਬੰਧਨ**: ਢੰਗ ਨਾਲ ਡਿਸਪੋਜ਼ਲ ਪੈਟਰਨ ਅਤੇ ਮੈਮੋਰੀ ਪ੍ਰਬੰਧਨ
-- **ਪਰਫਾਰਮੈਂਸ ਮੋਨੀਟਰਿੰਗ**: ਬਣੀ-ਬਣਾਈ ਮੈਟਰਿਕਸ ਅਤੇ ਪਰਫਾਰਮੈਂਸ ਕਾਊਂਟਰ
-- **ਕਾਨਫਿਗਰੇਸ਼ਨ ਮੈਨੇਜਮੈਂਟ**: ਸਹੀ ਵੈਰੀਫਿਕੇਸ਼ਨ ਨਾਲ ਟਾਈਪ-ਸੇਫ ਕਾਨਫਿਗਰੇਸ਼ਨ
+- **ਅਪਵਾਦ ਪ੍ਰਬੰਧਨ**: ਟਾਈਪ ਕੀਤੇ ਅਪਵਾਦਾਂ ਨਾਲ ਵਿਆਪਕ ਤਰੁੱਟੀ ਪ੍ਰਬੰਧਨ
+- **ਸਰੋਤ ਪ੍ਰਬੰਧਨ**: ਨਿਪਟਾਰੇ ਦੇ ਸਹੀ ਪੈਟਰਨ ਅਤੇ ਮੈਮੋਰੀ ਪ੍ਰਬੰਧਨ
+- **ਕਾਰਗੁਜ਼ਾਰੀ ਨਿਗਰਾਨੀ**: ਬਿਲਟ-ਇਨ ਮੈਟ੍ਰਿਕਸ ਅਤੇ ਕਾਰਗੁਜ਼ਾਰੀ ਕਾਊਂਟਰ
+- **ਸੰਰਚਨਾ ਪ੍ਰਬੰਧਨ**: ਜਾਂਚ ਸਮੇਤ ਟਾਈਪ-ਸੁਰੱਖਿਅਤ ਸੰਰਚਨਾ
 
 ## 🔧 ਤਕਨੀਕੀ ਆਰਕੀਟੈਕਚਰ
 
-### ਕੋਰ .NET ਸੰਦ ਕੰਪੋਨੈਂਟਸ
+### ਮੁੱਖ .NET ਟੂਲ ਭਾਗ
 
-- **Microsoft.Extensions.AI**: ਇਕਸਾਰ ਸੰਦ ਅਧਾਰਭੂਤ پرت
-- **Microsoft.Agents.AI**: ਐਂਟਰਪ੍ਰਾਈਜ਼-ਸਤਰ ਦਾ ਸੰਦ ਸੁਤੰਤਰਤਾ
-- **Azure OpenAI (Responses API)**: ਉੱਚ-ਕਾਰਗਰ API ਕਲਾਇੰਟ ਸੰਗੜਨ ਤਾਲਮੇਲ ਨਾਲ
+- **Microsoft.Extensions.AI**: ਇਕਸਾਰ ਟੂਲ ਐਬਸਟਰੈਕਸ਼ਨ ਲੇਅਰ
+- **Microsoft.Agents.AI**: ਐਂਟਰਪ੍ਰਾਈਜ਼-ਪੱਧਰੀ ਟੂਲ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ
+- **Microsoft Foundry (Responses API)**: ਕਨੈਕਸ਼ਨ ਪੂਲਿੰਗ ਵਾਲਾ ਉੱਚ-ਕਾਰਗੁਜ਼ਾਰੀ API ਕਲਾਇੰਟ
 
-### ਸੰਦ ਚਲਾਉਣ ਦੀ ਪਾਈਪਲਾਈਨ
+### ਟੂਲ ਐਗਜ਼ੀਕਿਊਸ਼ਨ ਪਾਈਪਲਾਈਨ
 
 ```mermaid
 graph LR
-    A[ਉਪਭੋਗਤਾ ਬੇਨਤੀ] --> B[ਏਜੰਟ ਵਿਸ਼ਲੇਸ਼ਣ]
-    B --> C[ਉਪਕਰਣ ਚੋਣ]
-    C --> D[ਕਿਸਮ ਦੀ ਪ੍ਰਮਾਣਿਕਤਾ]
-    B --> E[ਪੈਰਾਮੀਟਰ ਬਾਈਂਡਿੰਗ]
-    E --> F[ਉਪਕਰਣ ਕਿਰਿਆਨਵਯ]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[ਨਤੀਜੇ ਦੀ ਪ੍ਰਕਿਰਿਆ]
+    F --> G[Result Processing]
     D --> G
-    G --> H[ਜਵਾਬ]
+    G --> H[Response]
 ```
 
-## 🛠️ ਸੰਦ ਵਰਗ & ਪੈਟਰਨ
+## 🛠️ ਟੂਲ ਸ਼੍ਰੇਣੀਆਂ ਅਤੇ ਪੈਟਰਨ
 
-### 1. **ਡਾਟਾ ਪ੍ਰੋਸੈਸਿੰਗ ਸੰਦ**
+### 1. **ਡਾਟਾ ਪ੍ਰੋਸੈਸਿੰਗ ਟੂਲ**
 
-- **ਇਨਪੁਟ ਜਾਂਚ**: ਡਾਟਾ ਐਨੋਟੇਸ਼ਨਾਂ ਨਾਲ ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ
-- **ਟ੍ਰਾਂਸਫਾਰਮ ਓਪਰੇਸ਼ਨ**: ਸਹੀ ਡਾਟਾ ਬਦਲਾਅ ਅਤੇ ਫਾਰਮੇਟਿੰਗ
-- **ਕਾਰੋਬਾਰੀ ਲਾਜਿਕ**: ਖਾਸ ਖੇਤਰ ਲਈ ਗਣਿਤ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ ਸੰਦ
-- **ਆਉਟਪੁਟ ਫਾਰਮੇਟਿੰਗ**: ਬਣੀ-ਬਣਾਈ ਜਵਾਬ ਬਣਾਉਣਾ
+- **ਇਨਪੁੱਟ ਵੈਲੀਡੇਸ਼ਨ**: ਡਾਟਾ ਐਨੋਟੇਸ਼ਨਾਂ ਨਾਲ ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ
+- **ਟ੍ਰਾਂਸਫਾਰਮ ਕਾਰਵਾਈਆਂ**: ਟਾਈਪ-ਸੁਰੱਖਿਅਤ ਡਾਟਾ ਰੂਪਾਂਤਰਨ ਅਤੇ ਫਾਰਮੈਟਿੰਗ
+- **ਕਾਰੋਬਾਰੀ ਤਰਕ**: ਡੋਮੇਨ-ਵਿਸ਼ੇਸ਼ ਗਣਨਾ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ ਟੂਲ
+- **ਆਉਟਪੁੱਟ ਫਾਰਮੈਟਿੰਗ**: ਸੰਰਚਿਤ ਜਵਾਬ ਤਿਆਰ ਕਰਨਾ
 
-### 2. **ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਸੰਦ**
+### 2. **ਏਕੀਕਰਨ ਟੂਲ** 
 
-- **API ਕੁਨੈਕਟਰ**: HttpClient ਦੇ ਨਾਲ RESTful ਸਰਵਿਸ ਏਕਤਾ
-- **ਡੇਟਾਬੇਸ ਸੰਦ**: ਡਾਟਾ ਐਕਸੈਸ ਲਈ Entity Framework ਏਕਤਾ
-- **ਫਾਈਲ ਓਪਰੇਸ਼ਨ**: ਸੁਰੱਖਿਅਤ ਫਾਈਲ ਸਿਸਟਮ ਓਪਰੇਸ਼ਨ ਵੈਰੀਫਿਕੇਸ਼ਨ ਨਾਲ
-- **ਬਾਹਰੀ ਸਰਵਿਸਜ਼**: ਤੀਜੀ ਪੱਖ ਸਰਵਿਸ ਏਕਤਾ ਪੈਟਰਨ
+- **API ਕਨੈਕਟਰ**: HttpClient ਨਾਲ RESTful ਸੇਵਾ ਏਕੀਕਰਨ
+- **ਡਾਟਾਬੇਸ ਟੂਲ**: ਡਾਟਾ ਪਹੁੰਚ ਲਈ Entity Framework ਏਕੀਕਰਨ
+- **ਫ਼ਾਈਲ ਕਾਰਵਾਈਆਂ**: ਜਾਂਚ ਸਮੇਤ ਸੁਰੱਖਿਅਤ ਫ਼ਾਈਲ ਸਿਸਟਮ ਕਾਰਵਾਈਆਂ
+- **ਬਾਹਰੀ ਸੇਵਾਵਾਂ**: ਤੀਜੀ-ਧਿਰ ਦੀਆਂ ਸੇਵਾਵਾਂ ਦੇ ਏਕੀਕਰਨ ਦੇ ਪੈਟਰਨ
 
-### 3. **ਯੂਟਿਲਿਟੀ ਸੰਦ**
+### 3. **ਯੂਟਿਲਿਟੀ ਟੂਲ**
 
-- **ਟੈਕਸਟ ਪ੍ਰੋਸੈਸਿੰਗ**: ਸਤਰ ਸੰਸ਼ੋਧਨ ਅਤੇ ਫਾਰਮੇਟਿੰਗ ਯੂਟਿਲਿਟੀ
-- **ਮਿਤੀ/ਸਮਾਂ ਓਪਰੇਸ਼ਨ**: ਸੱਭਿਆਚਾਰ-ਚੇਤਨ ਮਿਤੀ/ਸਮਾਂ ਗਣਨਾ
-- **ਗਣਿਤ ਸੰਦ**: ਨਜ਼ਦੀਕੀ ਗਣਨਾ ਅਤੇ ਸਾਂਖਿਆਕੀ ਓਪਰੇਸ਼ਨ
-- **ਵੈਰੀਫਿਕੇਸ਼ਨ ਸੰਦ**: ਕਾਰੋਬਾਰੀ ਨਿਯਮ ਜਾਂਚ ਅਤੇ ਡਾਟਾ ਪੁਸ਼ਟੀ
+- **ਟੈਕਸਟ ਪ੍ਰੋਸੈਸਿੰਗ**: ਸਤਰਾਂ ਨੂੰ ਬਦਲਣ ਅਤੇ ਫਾਰਮੈਟ ਕਰਨ ਦੀਆਂ ਯੂਟਿਲਿਟੀਆਂ
+- **ਮਿਤੀ/ਸਮਾਂ ਕਾਰਵਾਈਆਂ**: ਸੱਭਿਆਚਾਰ-ਅਨੁਕੂਲ ਮਿਤੀ/ਸਮਾਂ ਗਣਨਾਵਾਂ
+- **ਗਣਿਤੀ ਟੂਲ**: ਸ਼ੁੱਧਤਾ ਵਾਲੀਆਂ ਗਣਨਾਵਾਂ ਅਤੇ ਅੰਕੜਾ-ਵਿਗਿਆਨਕ ਕਾਰਵਾਈਆਂ
+- **ਵੈਲੀਡੇਸ਼ਨ ਟੂਲ**: ਕਾਰੋਬਾਰੀ ਨਿਯਮਾਂ ਦੀ ਜਾਂਚ ਅਤੇ ਡਾਟਾ ਦੀ ਪੁਸ਼ਟੀ
 
-ਕੀ ਤੁਸੀਂ .NET ਵਿੱਚ ਸ਼ਕਤੀਸ਼ਾਲੀ, ਟਾਈਪ-ਸੇਫ ਸੰਦ ਖੂਬੀਆਂ ਨਾਲ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਸਤਰ ਦੇ ਏਜੰਟ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਆਓ ਕੁਝ ਪ੍ਰੋਫੈਸ਼ਨਲ-ਸਤਰ ਹੱਲਾਂ ਦਾ ਆਰਕੀਟੈਕਚਰ ਬਣਾਈਏ! 🏢⚡
+.NET ਵਿੱਚ ਸ਼ਕਤੀਸ਼ਾਲੀ, ਟਾਈਪ-ਸੁਰੱਖਿਅਤ ਟੂਲ ਸਮਰੱਥਾਵਾਂ ਵਾਲੇ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਪੱਧਰੀ ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਤਿਆਰ ਹੋ? ਆਓ, ਪੇਸ਼ੇਵਰ-ਪੱਧਰੀ ਹੱਲਾਂ ਦਾ ਆਰਕੀਟੈਕਚਰ ਬਣਾਈਏ! 🏢⚡
 
-## 🚀 ਸ਼ੁਰੂਆਤ
+## 🚀 ਸ਼ੁਰੂਆਤ ਕਰੋ
 
-### ਲੋੜੀਂਦੇ ਨਾਮ
+ਇਸ ਨਮੂਨੇ ਦੇ ਏਜੰਟ ਪ੍ਰੋਸੈੱਸ ਦੇ ਅੰਦਰ ਚੱਲਦੇ ਹਨ। ਉਹ ਮਾਡਲ ਇਨਫਰੈਂਸ ਲਈ ਪ੍ਰੋਜੈਕਟ Responses API ਨੂੰ ਕਾਲ ਕਰਦੇ ਹਨ; ਇਹ Foundry ਵਿੱਚ ਰਜਿਸਟਰ ਕੀਤੇ ਏਜੰਟ ਵਰਜਨ ਨਹੀਂ ਹਨ। ਪਿੰਨ ਕੀਤੇ SDK ਪੈਕੇਜਾਂ ਵਿੱਚ Responses ਅਤੇ tool ਕਿਸਮਾਂ ਵਿੱਚੋਂ ਕੁਝ ਨੂੰ ਪ੍ਰਯੋਗਾਤਮਕ ਵਜੋਂ ਦਰਸਾਇਆ ਗਿਆ ਹੈ; ਉਦਾਹਰਨਾਂ ਉਹਨਾਂ ਡਾਇਗਨੌਸਟਿਕਸ ਲਈ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਸਹਿਮਤੀ ਦਿੰਦੀਆਂ ਹਨ।
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ਜਾਂ ਉੱਚਾ
-- ਇੱਕ [Azure subscription](https://azure.microsoft.com/free/) ਜਿਸ ਵਿੱਚ ਇੱਕ Azure OpenAI ਸਰੋਤ ਅਤੇ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਹੈ
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ਨਾਲ ਸੰਕੇਤ ਕਰੋ
+### ਪੂਰਵ-ਲੋੜਾਂ
 
-### ਲੋੜੀਂਦੇ ਵਾਤਾਵਰਣ ਚਰ
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ਜਾਂ ਇਸ ਤੋਂ ਉੱਚਾ
+- Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਅਤੇ Responses-ਸਮਰੱਥ ਮਾਡਲ ਡਿਪਲਾਇਮੈਂਟ ਵਾਲੀ [Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ
+
+### ਲੋੜੀਂਦੇ ਵਾਤਾਵਰਨ ਵੇਰੀਏਬਲ
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# ਫਿਰ ਸਾਇਨ ਇਨ ਕਰੋ ਤਾਂ ਜੋ AzureCliCredential ਟੋਕਨ ਪ੍ਰਾਪਤ ਕਰ ਸਕੇ
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# ਪਾਵਰਸ਼ੈੱਲ
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# ਫਿਰ ਸਾਈਨ ਇਨ ਕਰੋ ਤਾਂ ਜੋ AzureCliCredential ਟੋਕਨ ਪ੍ਰਾਪਤ ਕਰ ਸਕੇ
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### ਉਦਾਹਰਨ ਕੋਡ
+### ਨਮੂਨਾ ਕੋਡ
 
-ਇਸ ਕੋਡ ਨਮੂਨੇ ਨੂੰ ਚਲਾਉਣ ਲਈ,
+ਕੋਡ ਉਦਾਹਰਨ ਚਲਾਉਣ ਲਈ,
 
 ```bash
-# ਜ਼ੈਸ਼/ਬੈਸ਼
+# zsh/bash
 chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
@@ -118,123 +120,6 @@ dotnet run ./04-dotnet-agent-framework.cs
 ```
 
 ਪੂਰੇ ਕੋਡ ਲਈ [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) ਵੇਖੋ।
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
 
 ---
 

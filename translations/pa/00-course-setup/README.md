@@ -1,46 +1,46 @@
-# ਕੋਰਸ ਸੈੱਟਅਪ
+# ਕੋਰਸ ਦੀ ਸੈਟਅੱਪ
 
-## ਤਾਰੂਫ਼
+## ਜਾਣ-ਪਛਾਣ
 
-ਇਹ ਪਾਠ ਇਸ ਕੋਰਸ ਦੇ ਕੋਡ ਨਮੂਨਿਆਂ ਨੂੰ ਚਲਾਉਣ ਦਾ ਤਰੀਕਾ ਕਵਰ ਕਰੇਗਾ।
+ਇਸ ਪਾਠ ਵਿੱਚ ਦੱਸਿਆ ਜਾਵੇਗਾ ਕਿ ਇਸ ਕੋਰਸ ਦੇ ਕੋਡ ਨਮੂਨੇ ਕਿਵੇਂ ਚਲਾਉਣੇ ਹਨ।
 
-## ਹੋਰ ਸਿਖਿਅਤੀਆਂ ਨਾਲ ਜੁੜੋ ਅਤੇ ਮਦਦ ਪ੍ਰਾਪਤ ਕਰੋ
+## ਹੋਰ ਸਿੱਖਣ ਵਾਲਿਆਂ ਨਾਲ ਜੁੜੋ ਅਤੇ ਮਦਦ ਲਵੋ
 
-ਆਪਣਾ ਰਿਪੋ ਕਲੋਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਸੈੱਟਅਪ ਵਿੱਚ ਮਦਦ ਲਈ, ਕੋਰਸ ਬਾਰੇ ਕਿਸੇ ਵੀ ਸਵਾਲ ਲਈ ਜਾਂ ਹੋਰ ਸਿਖਿਅਤੀਆਂ ਨਾਲ ਜੁੜਨ ਲਈ [AI Agents For Beginners Discord ਚੈਨਲ](https://aka.ms/ai-agents/discord) ਵਿੱਚ ਸ਼ਾਮਿਲ ਹੋਵੋ।
+ਆਪਣੀ ਰਿਪੋ ਨੂੰ ਕਲੋਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, [AI Agents For Beginners Discord ਚੈਨਲ](https://aka.ms/ai-agents/discord) ਨਾਲ ਜੁੜੋ ਤਾਂ ਜੋ ਸੈਟਅੱਪ ਲਈ ਮਦਦ ਲੈ ਸਕੋ, ਕੋਰਸ ਬਾਰੇ ਸਵਾਲ ਪੁੱਛ ਸਕੋ ਜਾਂ ਹੋਰ ਸਿੱਖਣ ਵਾਲਿਆਂ ਨਾਲ ਸੰਪਰਕ ਕਰ ਸਕੋ।
 
 ## ਇਸ ਰਿਪੋ ਨੂੰ ਕਲੋਨ ਜਾਂ ਫੋਰਕ ਕਰੋ
 
-ਸ਼ੁਰੂ ਕਰਨ ਲਈ, ਕਿਰਪਾ ਕਰਕੇ GitHub ਰਿਪੋਜ਼ਟਰੀ ਨੂੰ ਕਲੋਨ ਜਾਂ ਫੋਰਕ ਕਰੋ। ਇਸ ਨਾਲ ਤੁਹਾਨੂੰ ਕੋਰਸ ਦੇ ਸਮੱਗਰੀ ਦਾ ਆਪਣਾ ਵਰਜਨ ਮਿਲੇਗਾ ਜਿਸ ਨਾਲ ਤੁਸੀਂ ਕੋਡ ਨੂੰ ਚਲਾ ਸਕਦੇ, ਟੈਸਟ ਕਰ ਸਕਦੇ ਅਤੇ ਸੋਧ ਸਕਦੇ ਹੋ!
+ਸ਼ੁਰੂ ਕਰਨ ਲਈ, ਕਿਰਪਾ ਕਰਕੇ GitHub ਰਿਪੋਜ਼ਿਟਰੀ ਨੂੰ ਕਲੋਨ ਜਾਂ ਫੋਰਕ ਕਰੋ। ਇਸ ਨਾਲ ਕੋਰਸ ਸਮੱਗਰੀ ਦਾ ਤੁਹਾਡਾ ਆਪਣਾ ਸੰਸਕਰਣ ਬਣ ਜਾਵੇਗਾ ਤਾਂ ਜੋ ਤੁਸੀਂ ਕੋਡ ਚਲਾ, ਟੈਸਟ ਕਰ ਅਤੇ ਸੋਧ ਸਕੋ!
 
-ਇਹ ਸਮਭਵ ਹੈ ਕਿ ਤੁਸੀਂ ਲਿੰਕ 'fork the repo' 'ਤੇ ਕਲਿੱਕ ਕਰਕੇ <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">ਫੋਰਕ ਕਰੋ</a>
+ਇਹ ਕਰਨ ਲਈ ਇਸ ਲਿੰਕ 'ਤੇ ਕਲਿੱਕ ਕਰੋ: <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">ਰਿਪੋ ਨੂੰ ਫੋਰਕ ਕਰੋ</a>
 
-ਹੁਣ ਤੁਹਾਡੇ ਕੋਲ ਇਸ ਕੋਰਸ ਦਾ ਆਪਣਾ ਫੋਰਕ ਕੀਤਾ ਵਰਜਨ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ:
+ਹੁਣ ਹੇਠਾਂ ਦਿੱਤੇ ਲਿੰਕ 'ਤੇ ਇਸ ਕੋਰਸ ਦਾ ਤੁਹਾਡਾ ਆਪਣਾ ਫੋਰਕ ਕੀਤਾ ਸੰਸਕਰਣ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ:
 
-![Forked Repo](../../../translated_images/pa/forked-repo.33f27ca1901baa6a.webp)
+![ਫੋਰਕ ਕੀਤੀ ਰਿਪੋ](../../../translated_images/pa/forked-repo.33f27ca1901baa6a.webp)
 
-### ਸਧਾਰਨ ਕਲੋਨ (ਵਰਕਸ਼ਾਪ / ਕੋਡਸਪੇਸਿਜ ਲਈ ਸੁਝਾਇਆ ਗਿਆ)
+### ਸ਼ੈਲੋ ਕਲੋਨ (ਵਰਕਸ਼ਾਪ ਲਈ ਸਿਫਾਰਸ਼ੀ / Codespaces)
 
-  >ਜਦੋਂ ਤੁਸੀਂ ਪੂਰੀ ਇਤਿਹਾਸ ਅਤੇ ਸਾਰੇ ਫਾਇਲਾਂ ਡਾਊਨਲੋਡ ਕਰਦੇ ਹੋ ਤਾਂ ਪੂਰੀ ਰਿਪੋਜ਼ਟਰੀ ਵੱਡੀ (~3 GB) ਹੋ ਸਕਦੀ ਹੈ। ਜੇ ਤੁਸੀਂ ਸਿਰਫ ਵਰਕਸ਼ਾਪ ਵਿੱਚ ਭਾਗ ਲੈ ਰਹੇ ਹੋ ਜਾਂ ਸਿਰਫ ਕੁਝ ਪਾਠ ਫੋਲਡਰਾਂ ਦੀ ਜ਼ਰੂਰਤ ਹੈ, ਤਾਂ ਸਧਾਰਨ ਕਲੋਨ (ਜਾਂ ਇਕ ਖ਼ਾਸ ਕਲੋਨ) ਬਹੁਤ ਘੱਟ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ।
+  >ਪੂਰੀ ਰਿਪੋਜ਼ਿਟਰੀ ਵੱਡੀ ਹੋ ਸਕਦੀ ਹੈ (~3 GB) ਜਦੋਂ ਤੁਸੀਂ ਪੂਰਾ ਇਤਿਹਾਸ ਅਤੇ ਸਾਰੀਆਂ ਫਾਈਲਾਂ ਡਾਊਨਲੋਡ ਕਰਦੇ ਹੋ। ਜੇ ਤੁਸੀਂ ਸਿਰਫ਼ ਵਰਕਸ਼ਾਪ ਵਿੱਚ ਹਿੱਸਾ ਲੈ ਰਹੇ ਹੋ ਜਾਂ ਤੁਹਾਨੂੰ ਸਿਰਫ਼ ਕੁਝ ਪਾਠ ਫੋਲਡਰਾਂ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਸ਼ੈਲੋ ਕਲੋਨ (ਜਾਂ ਸਪਾਰਸ ਕਲੋਨ) ਨਾਲ ਬਹੁਤ ਘੱਟ ਡਾਊਨਲੋਡ ਹੁੰਦਾ ਹੈ।
 
-#### ਤੇਜ਼ ਸਧਾਰਨ ਕਲੋਨ — ਘੱਟ ਇਤਿਹਾਸ, ਸਾਰੇ ਫਾਇਲ
+#### ਤੇਜ਼ ਸ਼ੈਲੋ ਕਲੋਨ — ਘੱਟੋ-ਘੱਟ ਇਤਿਹਾਸ, ਸਾਰੀਆਂ ਫਾਈਲਾਂ
 
-ਹੇਠਾਂ ਦਿੱਤੇ ਹੁਕਮਾਂ ਵਿੱਚ `<your-username>` ਦੀ ਥਾਂ ਆਪਣੇ ਫੋਰਕ URL (ਜਾਂ ਜੇ ਤੁਸੀਂ ਪਸੰਦ ਕਰੋ ਤਾਂ ਅੱਪਸਟ੍ਰੀਮ URL) ਨਾਲ ਬਦਲੋ।
+ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਕਮਾਂਡਾਂ ਵਿੱਚ `<your-username>` ਨੂੰ ਆਪਣੇ ਫੋਰਕ URL ਨਾਲ ਬਦਲੋ (ਜਾਂ ਜੇ ਤੁਸੀਂ ਚਾਹੋ ਤਾਂ ਅੱਪਸਟ੍ਰੀਮ URL ਨਾਲ).
 
-ਸਿਰਫ ਤਾਜ਼ਾ ਕਮੇਟ ਇਤਿਹਾਸ ਕਲੋਨ ਕਰਨ ਲਈ (ਛੋਟਾ ਡਾਊਨਲੋਡ):
+ਸਿਰਫ਼ ਸਭ ਤੋਂ ਤਾਜ਼ਾ ਕਮਿਟ ਇਤਿਹਾਸ ਕਲੋਨ ਕਰਨ ਲਈ (ਛੋਟਾ ਡਾਊਨਲੋਡ):
 
 ```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-ਖ਼ਾਸ ਐਕ ਸ਼ਾਖਾ ਕਲੋਨ ਕਰਨ ਲਈ:
+ਕਿਸੇ ਖਾਸ ਬ੍ਰਾਂਚ ਨੂੰ ਕਲੋਨ ਕਰਨ ਲਈ:
 
 ```bash
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### ਹਿੱਸਾ ਵਾਰੀ (ਖ਼ਾਸ) ਕਲੋਨ — ਘੱਟ ਬਲੌਬ + ਸਿਰਫ ਚੁਣੇ ਹੋਏ ਫੋਲਡਰ
+#### ਅੰਸ਼ਕ (ਸਪਾਰਸ) ਕਲੋਨ — ਘੱਟੋ-ਘੱਟ ਬਲੌਬ ਅਤੇ ਸਿਰਫ਼ ਚੁਣੇ ਹੋਏ ਫੋਲਡਰ
 
-ਇਹ ਹਿੱਸਾ ਕਲੋਨ ਅਤੇ ਖ਼ਾਸ-ਚੈੱਕਆਉਟ ਵਰਤਦਾ ਹੈ (ਜਿਸ ਲਈ Git 2.25+ ਅਤੇ ਹਿੱਸਾ ਕਲੋਨ ਸਹਾਇਤਾ ਵਾਲਾ ਮਾਡਰਨ Git ਸੁਪਰਿਸ਼ਤ ਹੈ):
+ਇਹ ਅੰਸ਼ਕ ਕਲੋਨ ਅਤੇ sparse-checkout ਵਰਤਦਾ ਹੈ (Git 2.25+ ਦੀ ਲੋੜ ਹੈ ਅਤੇ ਅੰਸ਼ਕ ਕਲੋਨ ਸਮਰਥਨ ਵਾਲਾ ਆਧੁਨਿਕ Git ਸਿਫਾਰਸ਼ ਕੀਤਾ ਜਾਂਦਾ ਹੈ):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
@@ -52,13 +52,13 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-usernam
 cd ai-agents-for-beginners
 ```
 
-ਫਿਰ ਦੱਸੋ ਕਿ ਕਿਹੜੇ ਫੋਲਡਰ ਤੁਸੀਂ ਚਾਹੁੰਦੇ ਹੋ (ਹੇਠਾਂ ਉਦਾਹਰਣ ਦੋ ਫੋਲਡਰ ਦਿਖਾਉਂਦਾ ਹੈ):
+ਫਿਰ ਦੱਸੋ ਕਿ ਤੁਹਾਨੂੰ ਕਿਹੜੇ ਫੋਲਡਰ ਚਾਹੀਦੇ ਹਨ (ਹੇਠਾਂ ਦਿੱਤੀ ਉਦਾਹਰਨ ਵਿੱਚ ਦੋ ਫੋਲਡਰ ਦਿਖਾਏ ਗਏ ਹਨ):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-ਕਲੋਨ ਕਰਨ ਤੋਂ ਬਾਅਦ ਅਤੇ ਫਾਇਲਾਂ ਦੀ ਜਾਂਚ ਕਰਨ ਮਗਰੋਂ, ਜੇ ਤੁਸੀਂ ਸਿਰਫ ਫਾਇਲਾਂ ਚਾਹੁੰਦੇ ਹੋ ਅਤੇ ਜਗ੍ਹਾ ਖਾਲੀ ਕਰਨੀ ਹੈ (ਕੋਈ Git ਇਤਿਹਾਸ ਨਹੀਂ), ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਰਿਪੋਜ਼ਟਰੀ ਮੈਟਾਡੇਟਾ ਨੂੰ ਹਟਾਓ (💀ਅਪਰੀਵਰਤਨਯੋਗ — ਤੁਸੀਂ ਸਾਰੀ Git ਫੰਗਸ਼ਨਾਲਿਟੀ ਖੋ ਦੇਵੋਗੇ):
+ਕਲੋਨ ਕਰਨ ਅਤੇ ਫਾਈਲਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਜੇ ਤੁਹਾਨੂੰ ਸਿਰਫ਼ ਫਾਈਲਾਂ ਚਾਹੀਦੀਆਂ ਹਨ ਅਤੇ ਥਾਂ ਖਾਲੀ ਕਰਨੀ ਹੈ (ਕੋਈ git ਇਤਿਹਾਸ ਨਹੀਂ), ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਰਿਪੋਜ਼ਿਟਰੀ ਦਾ ਮੈਟਾਡਾਟਾ ਮਿਟਾ ਦਿਓ (💀ਇਹ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ — ਤੁਸੀਂ Git ਦੀ ਸਾਰੀ ਕਾਰਜਸ਼ੀਲਤਾ ਗੁਆ ਦਿਓਗੇ):
 
 ```bash
 # zsh/bash
@@ -66,37 +66,37 @@ rm -rf .git
 ```
 
 ```powershell
-# ਪਾਵਰਸ਼ੈੱਲ
+# PowerShell
 Remove-Item -Recurse -Force .git
 ```
 
-#### GitHub Codespaces ਵਰਤਣ (ਸੂਝਵਾਂ 'ਤੇ ਵੱਡੇ ਸਥਾਨਕ ਡਾਊਨਲੋਡ ਤੋਂ ਬਚਣ ਲਈ)
+#### GitHub Codespaces ਦੀ ਵਰਤੋਂ (ਲੋਕਲ ਵੱਡੇ ਡਾਊਨਲੋਡਾਂ ਤੋਂ ਬਚਣ ਲਈ ਸਿਫਾਰਸ਼ੀ)
 
-- ਇਸ ਰਿਪੋ ਲਈ [GitHub UI](https://github.com/codespaces) ਰਾਹੀਂ ਨਵਾਂ Codespace ਬਣਾਓ।  
+- ਇਸ ਰਿਪੋ ਲਈ ਨਵਾਂ Codespace ਬਣਾਓ, ਇਸ ਰਾਹੀਂ: [GitHub UI](https://github.com/codespaces).  
 
-- ਨਵੇਂ ਬਣਾਏ Codespace ਦੇ ਟਰਮੀਨਲ ਵਿੱਚ, ਉਪਰ ਦਿੱਤੇ ਸਧਾਰਨ/ਖ਼ਾਸ ਕਲੋਨ ਹੁਕਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਚਲਾਓ ਤਾਂ ਜੋ ਸਿਰਫ ਜਰੂਰੀ ਪਾਠ ਫੋਲਡਰ Codespace ਵਰਕਸਪੇਸ ਵਿੱਚ ਆ ਸਕਣ।
-- ਵਿਕਲਪਿਕ: Codespaces ਵਿੱਚ ਕਲੋਨ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਵਾਧੂ ਜਗ੍ਹਾ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ .git ਨੂੰ ਹਟਾਓ (ਉਪਰ ਹਟਾਉਣ ਵਾਲੇ ਹੁਕਮ ਵੇਖੋ)।
-- ਜੇ ਤੁਸੀਂ ਫੋਰਕ ਨੂੰ ਸਿੱਧਾ Codespaces ਵਿੱਚ ਖੋਲ੍ਹਦੇ ਹੋ (ਵਾਧੂ ਕਲੋਨ ਤੋਂ ਬਿਨਾਂ), ਤਾਂ ਧਿਆਨ ਦਿਓ ਕਿ Codespaces devcontainer ਨੂੰ ਬਣਾਏਗਾ ਅਤੇ ਤੁਸੀਂ ਜੋ ਚਾਹੁੰਦੇ ਹੋ ਉਸ ਤੋਂ ਜ਼ਿਆਦਾ ਸੈੱਟਅਪ ਹੋ ਸਕਦਾ ਹੈ।
+- ਨਵੇਂ ਬਣਾਏ codespace ਦੇ ਟਰਮੀਨਲ ਵਿੱਚ, ਉੱਪਰ ਦਿੱਤੀਆਂ ਸ਼ੈਲੋ/ਸਪਾਰਸ ਕਲੋਨ ਕਮਾਂਡਾਂ ਵਿੱਚੋਂ ਕੋਈ ਇੱਕ ਚਲਾਓ ਤਾਂ ਜੋ ਲੋੜੀਂਦੇ ਪਾਠ ਫੋਲਡਰ ਹੀ Codespace ਵਰਕਸਪੇਸ ਵਿੱਚ ਆਉਣ।
+- ਵਿਕਲਪਿਕ: Codespaces ਦੇ ਅੰਦਰ ਕਲੋਨ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵਾਧੂ ਥਾਂ ਖਾਲੀ ਕਰਨ ਲਈ .git ਹਟਾਓ (ਉੱਪਰ ਹਟਾਉਣ ਵਾਲੀਆਂ ਕਮਾਂਡਾਂ ਦੇਖੋ).
+- ਨੋਟ: ਜੇ ਤੁਸੀਂ ਰਿਪੋ ਨੂੰ ਸਿੱਧਾ Codespaces ਵਿੱਚ ਖੋਲ੍ਹਣਾ ਪਸੰਦ ਕਰਦੇ ਹੋ (ਵਾਧੂ ਕਲੋਨ ਤੋਂ ਬਿਨਾਂ), ਤਾਂ ਧਿਆਨ ਰੱਖੋ ਕਿ Codespaces devcontainer ਵਾਤਾਵਰਣ ਬਣਾਏਗਾ ਅਤੇ ਫਿਰ ਵੀ ਤੁਹਾਡੀ ਲੋੜ ਤੋਂ ਵੱਧ ਸਰੋਤ ਮੁਹੱਈਆ ਕਰ ਸਕਦਾ ਹੈ।
 
-#### ਸੁਝਾਵਾਂ
+#### ਸੁਝਾਅ
 
-- ਜਦੋਂ ਵੀ ਤੁਸੀਂ ਸੋਧ/ਕਮੇਟ ਕਰਨਾ ਹੋਵੇ ਤਾਂ ਆਪਣੇ ਫੋਰਕ ਨਾਲ ਕਲੋਨ URL ਬਦਲੋ।
-- ਜੇ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਹੋਰ ਇਤਿਹਾਸ ਜਾਂ ਫਾਇਲਾਂ ਦੀ ਲੋੜ ਹੋਵੇ ਤਾਂ ਤੁਸੀਂ ਉਹ ਫੈਚ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਖ਼ਾਸ-ਚੈੱਕਆਉਟ ਨੂੰ ਵਧਾ ਸਕਦੇ ਹੋ।
+- ਜੇ ਤੁਸੀਂ ਸੋਧਣਾ/ਕਮਿਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਕਲੋਨ URL ਨੂੰ ਹਮੇਸ਼ਾ ਆਪਣੇ ਫੋਰਕ ਨਾਲ ਬਦਲੋ।
+- ਜੇ ਬਾਅਦ ਵਿੱਚ ਤੁਹਾਨੂੰ ਹੋਰ ਇਤਿਹਾਸ ਜਾਂ ਫਾਈਲਾਂ ਦੀ ਲੋੜ ਹੋਵੇ, ਤਾਂ ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ fetch ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਵਾਧੂ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰਨ ਲਈ sparse-checkout ਨੂੰ ਵਿਵਸਥਿਤ ਕਰ ਸਕਦੇ ਹੋ।
 
 ## ਕੋਡ ਚਲਾਉਣਾ
 
-ਇਹ ਕੋਰਸ Jupyter Notebooks ਦੀ ਲੜੀ ਦਿੰਦਾ ਹੈ ਜਿਸ ਨਾਲ ਤੁਸੀਂ AI ਏਜੰਟ ਬਣਾਉਣ ਦਾ ਅਭਿਆਸ ਕਰ ਸਕਦੇ ਹੋ।
+ਇਹ ਕੋਰਸ Jupyter Notebooks ਦੀ ਇੱਕ ਲੜੀ ਦਿੰਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਚਲਾ ਕੇ ਤੁਸੀਂ AI Agents ਬਣਾਉਣ ਦਾ ਵਿਹਾਰਕ ਤਜਰਬਾ ਹਾਸਲ ਕਰ ਸਕਦੇ ਹੋ।
 
-ਕੋਡ ਨਮੂਨੇ **Microsoft Agent Framework (MAF)** ਨਾਲ `FoundryChatClient` ਵਰਤਦੇ ਹਨ, ਜੋ ਕਿ **Microsoft Foundry Agent Service V2** (Responses API) ਰਾਹੀਂ **Microsoft Foundry** ਨਾਲ ਜੁੜਦਾ ਹੈ।
+Foundry ਨੋਟਬੁੱਕਾਂ ਵਰਤਦੀਆਂ ਹਨ **Microsoft Agent Framework (MAF)**. `FoundryChatClient` ਤੁਹਾਡੇ Foundry ਪ੍ਰੋਜੈਕਟ ਦੀ ਇਸ API ਨੂੰ ਬੇਨਤੀਆਂ ਭੇਜਦਾ ਹੈ: **Responses API**. ਏਜੰਟ ਅਤੇ ਉਸ ਦੇ Python ਟੂਲ ਕਰਨਲ ਵਿੱਚ ਚੱਲਦੇ ਹਨ; `as_agent()` ਕਾਲ ਕਰਨ ਨਾਲ ਹੋਸਟ ਕੀਤਾ ਏਜੰਟ ਪ੍ਰਕਾਸ਼ਿਤ ਨਹੀਂ ਹੁੰਦਾ।
 
-ਸਾਰੇ Python ਨੋਟਬੁੱਕਸ `*-python-agent-framework.ipynb` ਲੇਬਲ ਕੀਤੇ ਗਏ ਹਨ।
+ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਇਨ੍ਹਾਂ ਨੋਟਬੁੱਕਾਂ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ: `*-python-agent-framework.ipynb` ਹੋਰ Python ਨਮੂਨਿਆਂ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਵੱਖਰੀਆਂ Azure OpenAI ਅਤੇ ਲੋਕਲ-ਮਾਡਲ ਨੋਟਬੁੱਕਾਂ ਸ਼ਾਮਲ ਹਨ, ਦੀਆਂ ਆਪਣੀਆਂ ਪੂਰਵ-ਲੋੜਾਂ ਹਨ।
 
 ## ਲੋੜਾਂ
 
 - Python 3.12+
-  - **ਟਿੱਪਣੀ**: ਜੇ ਤੁਹਾਡੇ ਕੋਲ Python3.12 ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਤਾਂ ਇਹ ਇੰਸਟਾਲ ਕਰੋ। ਫਿਰ ਆਪਣਾ venv ਬਣਾਉਣ ਲਈ python3.12 ਵਰਤੋ ਤਾਂ ਜੋ ਸਹੀ ਵਰਜਨ requirements.txt ਫਾਇਲ ਵਿਚੋਂ ਇੰਸਟਾਲ ਹੋਣ।
+  - **ਨੋਟ**: ਜੇ Python3.12 ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਇੰਸਟਾਲ ਕਰੋ। ਫਿਰ python3.12 ਨਾਲ ਆਪਣਾ venv ਬਣਾਓ ਤਾਂ ਜੋ requirements.txt ਫਾਈਲ ਤੋਂ ਸਹੀ ਸੰਸਕਰਣ ਇੰਸਟਾਲ ਹੋਣ।
   
-    >ਉਦਾਹਰਣ
+    >ਉਦਾਹਰਨ
 
     Python venv ਡਾਇਰੈਕਟਰੀ ਬਣਾਓ:
 
@@ -104,10 +104,10 @@ Remove-Item -Recurse -Force .git
     python -m venv venv
     ```
 
-    ਫਿਰ venv ਪਰਿਵੇਸ਼ ਨੂੰ ਐਕਟੀਵੇਟ ਕਰੋ:
+    ਫਿਰ ਹੇਠਾਂ ਦਿੱਤੇ ਲਈ venv ਵਾਤਾਵਰਣ ਐਕਟੀਵੇਟ ਕਰੋ:
 
     ```bash
-    # ਜ਼ੈਸ਼/ਬੈਸ਼
+    # zsh/bash
     source venv/bin/activate
     ```
   
@@ -116,221 +116,229 @@ Remove-Item -Recurse -Force .git
     venv\Scripts\activate
     ```
 
-- .NET 10+: .NET ਵਰਤ ਰਹੇ ਨਮੂਨੇ ਲਈ, ਯਕੀਨੀ ਬਣਾਓ ਕਿ .NET 10 SDK ਜਾਂ ਨਵਾਂ ਵਰਜਨ ਇੰਸਟਾਲ ਹੈ: [https://dotnet.microsoft.com/download/dotnet/10.0](https://dotnet.microsoft.com/download/dotnet/10.0)। ਫਿਰ ਆਪਣੀ ਇੰਸਟਾਲਡ .NET SDK ਵਰਜਨ ਚੈੱਕ ਕਰੋ:
+- .NET 10+: .NET ਵਰਤਣ ਵਾਲੇ ਨਮੂਨਾ ਕੋਡਾਂ ਲਈ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ ਇੰਸਟਾਲ ਕੀਤਾ ਹੈ [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਦਾ ਸੰਸਕਰਣ। ਫਿਰ ਇੰਸਟਾਲ ਕੀਤੇ .NET SDK ਸੰਸਕਰਣ ਦੀ ਜਾਂਚ ਕਰੋ:
 
     ```bash
     dotnet --list-sdks
     ```
 
-- **Azure CLI** — ਹੈਲਪ ਲਈ ਜ਼ਰੂਰੀ। ਇਹ ਇੰਸਟਾਲ ਕਰੋ [aka.ms/installazurecli](https://aka.ms/installazurecli) ਤੋਂ।
-- **Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ** — Microsoft Foundry ਅਤੇ Microsoft Foundry Agent Service ਲਈ ਐਕਸੇਸ।
-- **Microsoft Foundry ਪਰੋਜੈਕਟ** — ਇੱਕ ਐਸਾ ਪਰੋਜੈਕਟ ਜਿਸ ਨਾਲ ਮਾਡਲ ਤੈਨਾਤ ਹੋਇਆ ਹੋਵੇ (ਉਦਾਹਰਨ ਲਈ, `gpt-5-mini`)। ਵੇਖੋ [ਕਦਮ 1](#ਕਦਮ-1-ਇੱਕ-microsoft-foundry-ਪਰੋਜੈਕਟ-ਬਣਾਓ) ਹੇਠਾਂ।
+- **Azure CLI** — ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ ਲੋੜੀਂਦਾ ਹੈ। ਇੱਥੋਂ ਇੰਸਟਾਲ ਕਰੋ: [aka.ms/installazurecli](https://aka.ms/installazurecli).
+- **Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ** — Microsoft Foundry ਅਤੇ Microsoft Foundry Agent Service ਤੱਕ ਪਹੁੰਚ ਲਈ।
+- **Microsoft Foundry ਪ੍ਰੋਜੈਕਟ** — ਡਿਪਲੌਇ ਕੀਤੇ ਮਾਡਲ ਵਾਲਾ ਪ੍ਰੋਜੈਕਟ (ਉਦਾਹਰਨ ਲਈ, `gpt-5-mini`)। ਹੇਠਾਂ ਦੇਖੋ [ਕਦਮ 1](#step-1-create-a-microsoft-foundry-project) ।
 
-ਅਸੀਂ ਇਸ ਰਿਪੋਜ਼ਟਰੀ ਦੀ ਰੂਟ ਵਿੱਚ `requirements.txt` ਫਾਇਲ ਸ਼ਾਮਿਲ ਕੀਤੀ ਹੈ, ਜੋ ਕੋਡ ਨਮੂਨੇ ਚਲਾਣ ਲਈ ਸਾਰੀ ਜ਼ਰੂਰੀ Python ਪੈਕੇਜਜ਼ ਰੱਖਦੀ ਹੈ।
+ਅਸੀਂ ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਦੇ ਰੂਟ ਵਿੱਚ ਇੱਕ `requirements.txt` ਫਾਈਲ ਸ਼ਾਮਲ ਕੀਤੀ ਹੈ ਜਿਸ ਵਿੱਚ ਕੋਡ ਨਮੂਨੇ ਚਲਾਉਣ ਲਈ ਸਾਰੇ ਲੋੜੀਂਦੇ Python ਪੈਕੇਜ ਹਨ।
 
-ਤੁਸੀਂ ਇਹ ਸੁਨੇਹਾ ਚਲਾਕੇ ਆਪਣੇ ਟਰਮੀਨਲ ਵਿੱਚ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ:
+ਤੁਸੀਂ ਰਿਪੋਜ਼ਿਟਰੀ ਦੇ ਰੂਟ ਵਿੱਚ ਆਪਣੇ ਟਰਮੀਨਲ 'ਤੇ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾ ਕੇ ਉਹਨਾਂ ਨੂੰ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-ਅਸੀਂ ਸਿਫਾਰਿਸ਼ ਕਰਦੇ ਹਾਂ ਕਿ ਕਿਸੇ ਵੀ ਟਕਰਾਅ ਅਤੇ ਸਮੱਸਿਆਵਾਂ ਤੋਂ ਬਚਣ ਲਈ ਇੱਕ Python ਵਰਚੁਅਲ ਪਰਿਵੇਸ਼ ਬਣਾਓ।
+ਅਸੀਂ ਟਕਰਾਵਾਂ ਅਤੇ ਸਮੱਸਿਆਵਾਂ ਤੋਂ ਬਚਣ ਲਈ Python ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਬਣਾਉਣ ਦੀ ਸਿਫਾਰਸ਼ ਕਰਦੇ ਹਾਂ।
 
-## VSCode ਸੈੱਟਅਪ
+## VSCode ਸੈਟ ਅੱਪ ਕਰੋ
 
-ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ VSCode ਵਿੱਚ ਸਹੀ Python ਵਰਜਨ ਵਰਤ ਰਹੇ ਹੋ।
+ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ VSCode ਵਿੱਚ Python ਦਾ ਸਹੀ ਸੰਸਕਰਣ ਵਰਤ ਰਹੇ ਹੋ।
 
-![image](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
+![ਤਸਵੀਰ](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
-## Microsoft Foundry ਅਤੇ Microsoft Foundry Agent Service ਸੈੱਟਅਪ ਕਰੋ
+## Microsoft Foundry ਅਤੇ Microsoft Foundry Agent Service ਸੈਟ ਅੱਪ ਕਰੋ
 
-### ਕਦਮ 1: ਇੱਕ Microsoft Foundry ਪਰੋਜੈਕਟ ਬਣਾਓ
+### ਕਦਮ 1: Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਬਣਾਓ
 
-ਤੁਹਾਨੂੰ ਨੋਟਬੁੱਕ ਚਲਾਉਣ ਲਈ ਇੱਕ Microsoft Foundry **ਪਰਜੈਕਟ** ਦੀ ਲੋੜ ਹੈ ਜਿਸਦੇ ਨਾਲ ਇਕ ਤਾਇਨਾਤ ਮਾਡਲ ਹੋਵੇ। ਮੌਜੂਦਾ Microsoft Foundry ਅਨੁਭਵ ਵਿੱਚ ਸਿੱਧਾ ਪਰਜੈਕਟ ਬਣਾਓ। ਇੱਕ ਹੱਬ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
+ਨੋਟਬੁੱਕਾਂ ਚਲਾਉਣ ਲਈ ਤੁਹਾਨੂੰ ਇੱਕ Microsoft Foundry **ਪ੍ਰੋਜੈਕਟ** ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਡਿਪਲੌਇ ਕੀਤਾ ਮਾਡਲ ਹੋਵੇ। ਜੇ ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਅਜਿਹੇ ਪ੍ਰੋਜੈਕਟ ਦੀ ਪਹੁੰਚ ਹੈ, ਤਾਂ ਕਦਮ 2 'ਤੇ ਜਾਓ। ਨਹੀਂ ਤਾਂ ਮੌਜੂਦਾ Microsoft Foundry ਅਨੁਭਵ ਵਿੱਚ ਪ੍ਰੋਜੈਕਟ ਬਣਾਓ; ਹੱਬ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
 
-1. ਜਾਓ [ai.azure.com](https://ai.azure.com) ਤੇ ਤੇ ਆਪਣੇ Azure ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।
-2. **ਪਰਜੈਕਟ ਬਣਾਓ** ਚੁਣੋ ਅਤੇ ਪਰਜੈਕਟ ਬਣਾਉਣ ਲਈ ਦਿਅਤੇ ਗਏ ਨਿਰਦੇਸ਼ਾਂ ਨੂੰ ਫਾਲੋ ਕਰੋ।
-3. ਪਰਜੈਕਟ ਵਿੱਚ, **ਮਾਡਲ + ਐਂਡਪੌਇਂਟ** → **ਮਾਡਲ ਤਾਇਨਾਤ ਕਰੋ** ਤੋਂ ਕਿਸੇ ਮਾਡਲ (ੰਦੇ ਉਦਾਹਰਣ ਲਈ, `gpt-5-mini`) ਨੂੰ ਤਾਇਨਾਤ ਕਰੋ।
+1. ਇੱਥੇ ਜਾਓ: [ai.azure.com](https://ai.azure.com) ਅਤੇ ਆਪਣੇ Azure ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।
+2. ਚੁਣੋ **Create project** ਅਤੇ ਆਪਣਾ ਪ੍ਰੋਜੈਕਟ ਬਣਾਉਣ ਲਈ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ।
+3. ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਇੱਥੇ ਜਾਓ: **Build** → **Models**, ਕੋਈ ਸਮਰਥਿਤ ਮਾਡਲ ਚੁਣੋ ਅਤੇ ਇਸਨੂੰ ਡਿਪਲੌਇ ਕਰੋ।
 
-### ਕਦਮ 2: ਆਪਣੇ ਪਰੋਜੈਕਟ ਦਾ ਐਂਡਪੌਇੰਟ ਅਤੇ ਮਾਡਲ ਅਸਾਇਨਮੈਂਟ ਨਾਮ ਪ੍ਰਾਪਤ ਕਰੋ
+### ਕਦਮ 2: ਆਪਣੇ ਪ੍ਰੋਜੈਕਟ ਦਾ ਐਂਡਪੌਇੰਟ ਅਤੇ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ ਪ੍ਰਾਪਤ ਕਰੋ
 
-Microsoft Foundry ਪੋਰਟਲ ਵਿੱਚ ਆਪਣੇ ਪਰੋਜੈਕਟ ਤੋਂ:
+Microsoft Foundry ਪੋਰਟਲ ਵਿੱਚ ਆਪਣੇ ਪ੍ਰੋਜੈਕਟ ਤੋਂ:
 
-- **ਪਰੋਜੈਕਟ ਐਂਡਪੌਇੰਟ** — **ਸੰਖੇਪ** ਪੰਨਾ 'ਤੇ ਜਾਓ ਅਤੇ ਐਂਡਪੌਇੰਟ URL ਕਾਪੀ ਕਰੋ।
+- **ਪ੍ਰੋਜੈਕਟ ਐਂਡਪੌਇੰਟ** — ਇਸ ਪੰਨੇ 'ਤੇ ਜਾਓ: **Overview** ਅਤੇ ਐਂਡਪੌਇੰਟ URL ਕਾਪੀ ਕਰੋ।
 
-![Project Connection String](../../../translated_images/pa/project-endpoint.8cf04c9975bbfbf1.webp)
+![ਪ੍ਰੋਜੈਕਟ ਕਨੈਕਸ਼ਨ ਸਟ੍ਰਿੰਗ](../../../translated_images/pa/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **ਮਾਡਲ ਤੈਨਾਤ ਨਾਮ** — **ਮਾਡਲ + ਐਂਡਪੌਇੰਟ** 'ਤੇ ਜਾਓ, ਆਪਣਾ ਤੈਨਾਤ ਕੀਤਾ ਮਾਡਲ ਚੁਣੋ, ਅਤੇ ਤੈਨਾਤ ਨਾਮ ਨੋਟ ਕਰੋ (ਜਿਵੇਂ ਕਿ `gpt-5-mini`)।
+- **ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ** — ਇੱਥੇ ਜਾਓ: **Build** → **Models**, ਆਪਣਾ ਡਿਪਲੌਇ ਕੀਤਾ ਮਾਡਲ ਚੁਣੋ ਅਤੇ ਉਸ ਦਾ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ ਨੋਟ ਕਰੋ।
 
-### ਕਦਮ 3: `az login` ਨਾਲ Azure ਵਿੱਚ ਲੌਗਿਨ ਕਰੋ
+### ਕਦਮ 3: Azure ਵਿੱਚ ਇਸ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ: `az login`
 
-ਜ਼ਿਆਦਾਤਰ ਨੋਟਬੁੱਕਸ ਤੁਹਾਡੇ **Azure CLI ਸਾਈਨ-ਇਨ** ਰਾਹੀਂ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰਦੇ ਹਨ — `AzureCliCredential` ਜਾਂ `DefaultAzureCredential` (ਦੋਵੇਂ ਤੁਹਾਡੇ `az login` ਸੈਸ਼ਨ ਨੂੰ ਵਰਤਦੇ ਹਨ) ਨੂੰ `azure-identity` ਪੈਕੇਜ ਤੋਂ — ਇਸ ਲਈ ਉਹਨਾਂ ਨੂੰ API ਕੁੰਜੀਆਂ ਦੀ ਲੋੜ ਨਹੀਂ। ਕੁਝ ਪਾਠ ਅਤੇ ਵਿਕਲਪਿਕ ਇੰਟਿਗ੍ਰੇਸ਼ਨਸ API ਕੁੰਜੀਆਂ ਵਰਤਦੇ ਹਨ; ਹਰ ਪਾਠ ਦੀਆਂ ਸ਼ਰਤਾਂ ਪੜ੍ਹੋ। ਇਸ ਲਈ ਤੁਹਾਨੂੰ Azure CLI ਰਾਹੀਂ ਸਾਈਨ ਇਨ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ।
+ਚਲਾਓ `az login` ਟਰਮੀਨਲ ਵਿੱਚ, **ਉਸ ਮਸ਼ੀਨ ਜਾਂ Codespace 'ਤੇ ਜੋ ਤੁਹਾਡਾ Jupyter ਕਰਨਲ ਚਲਾਉਂਦਾ ਹੈ**. ਕਦਮ 1 ਵਾਲੇ ਪ੍ਰੋਜੈਕਟ ਦੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਚੁਣੋ।
 
-1. **Azure CLI ਇੰਸਟਾਲ ਕਰੋ** ਜੇ ਨਹੀਂ ਕੀਤਾ: [aka.ms/installazurecli](https://aka.ms/installazurecli)
+#### ਨਿੱਜੀ Microsoft ਖਾਤੇ
 
-2. **ਸਾਈਨ ਇਨ** ਲਈ ਕਮਾਂਡ ਚਲਾਓ:
+ਇੱਕ ਨਿੱਜੀ Microsoft ਖਾਤਾ (ਜਿਵੇਂ ਕਿ `@hotmail.com` ਜਾਂ `@outlook.com`) ਜਿਸ ਨਾਲ Azure ਮੁਫ਼ਤ ਜਾਂ ਵਰਤੋਂ ਅਨੁਸਾਰ ਭੁਗਤਾਨ ਵਾਲੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਹੋਵੇ, ਇਹ ਨੋਟਬੁੱਕਾਂ ਵਰਤ ਸਕਦਾ ਹੈ। ਤੁਹਾਨੂੰ **ਨਹੀਂ** ਕੰਮ ਜਾਂ ਸਕੂਲ ਦੇ ਖਾਤੇ ਜਾਂ ਨਵੇਂ ਟੈਨੈਂਟ ਦੀ ਲੋੜ ਹੈ। ਤੁਹਾਡੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਪਹਿਲਾਂ ਹੀ ਇੱਕ Microsoft Entra ਟੈਨੈਂਟ ਨਾਲ ਜੁੜੀ ਹੈ, ਜਿਸਨੂੰ ਅਕਸਰ ਕਹਿੰਦੇ ਹਨ **Default Directory**. ਤੁਹਾਨੂੰ ਫਿਰ ਵੀ ਉਪਲਬਧ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਅਤੇ ਕੋਟੇ ਦੀ ਲੋੜ ਹੈ; ਮਾਡਲ ਕਾਲਾਂ ਲਈ ਖਰਚਾ ਲੱਗ ਸਕਦਾ ਹੈ।
 
-    ```bash
-    az login
-    ```
+Azure ਪੋਰਟਲ ਵਿੱਚ ਆਪਣੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਵਾਲੀ ਡਾਇਰੈਕਟਰੀ 'ਤੇ ਜਾਓ ਅਤੇ ਕਾਪੀ ਕਰੋ **Microsoft Entra ID → Overview → Tenant ID**. ਜੇ CLI ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਸਹੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਚੁਣੀ ਹੋਈ ਹੈ, ਤਾਂ `az account show --query tenantId -o tsv` ਉਹੀ ID ਦਿੰਦਾ ਹੈ। ਹੇਠਾਂ ਦਿੱਤੇ ਪਲੇਸਹੋਲਡਰ ਬਦਲੋ (ਐਂਗਲ ਬ੍ਰੈਕਟਾਂ ਸਮੇਤ):
 
-    ਜਾਂ ਜੇ ਤੁਸੀਂ ਰਿਮੋਟ / ਕੋਡਸਪੇਸ ਵਿੱਚ ਬਿਨਾਂ ਬਰਾਊਜ਼ਰ ਦੇ ਹੋ:
+```azurecli
+az login --tenant "<tenant-id>"
+az account set --subscription "<subscription-id>"
+```
 
-    ```bash
-    az login --use-device-code
-    ```
+> **ਕਿਉਂ `az login`?** ਇਹ ਨੋਟਬੁੱਕਾਂ ਵਰਤਦੀਆਂ ਹਨ `AzureCliCredential` ਇਸ ਲਈ ਇਹ ਤੁਹਾਡੇ ਚੁਣੇ CLI ਪਛਾਣ ਦੀ ਵਰਤੋਂ ਕਰਦੀਆਂ ਹਨ, ਤੁਹਾਡੇ ਐਡੀਟਰ ਵਿੱਚ ਕੈਸ਼ ਕੀਤੇ ਕਿਸੇ ਹੋਰ ਖਾਤੇ ਦੀ ਨਹੀਂ। ਮਾਡਲ API ਕੁੰਜੀ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। ਆਮ ਤੌਰ 'ਤੇ ਤੁਹਾਨੂੰ **ਨਹੀਂ** ਪਾਸ ਕਰਨਾ ਪੈਂਦਾ `--scope`: SDK ਸੇਵਾ ਲਈ ਟੋਕਨ ਦੀ ਬੇਨਤੀ ਕਰਦਾ ਹੈ। ਜੇ CLI ਖਾਸ ਤੌਰ 'ਤੇ ਤੁਹਾਨੂੰ Foundry ਆਡੀਅੰਸ ਲਈ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਕਹੇ, ਤਾਂ ਵਰਤੋ `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`। ਇਹ ਪ੍ਰੀਫਿਕਸ ਰੱਖੋ: `https://` ।
 
-3. ਜੇ ਪੁੱਛਿਆ ਜਾਏ ਤਾਂ ਆਪਣੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਚੁਣੋ — ਉਸ ਸੋਬਸਿੱਪਸ਼ਨ ਜੋ ਤੁਹਾਡੇ Foundry ਪਰੋਜੈਕਟ ਨਾਲ ਹੈ।
+#### ਸਿੱਖਣ ਵਾਲੇ ਨੂੰ ਪ੍ਰੋਜੈਕਟ ਤੱਕ ਪਹੁੰਚ ਦਿਓ
 
-4. ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ ਲਾਗ ਇਨ ਹੋ:
+ਮੌਜੂਦਾ ਡਿਪਲੌਇਮੈਂਟ ਨਾਲ ਇਹ ਨੋਟਬੁੱਕਾਂ ਚਲਾਉਣ ਲਈ ਵਰਤੋ **Foundry User** (ਪਹਿਲਾਂ **Azure AI User**) ਇਸ 'ਤੇ: **Foundry ਪ੍ਰੋਜੈਕਟ**, ਜਾਂ ਇਸਦੇ ਮੂਲ ਸਰੋਤ ਤੋਂ ਵਿਰਾਸਤ ਵਿੱਚ ਮਿਲੀਆਂ ਬਰਾਬਰ ਦੀਆਂ ਡਾਟਾ-ਪਲੇਨ ਇਜਾਜ਼ਤਾਂ। ਇਹ ਰੋਲ ਪ੍ਰੋਜੈਕਟ ਇਨਫਰੈਂਸ ਅਤੇ ਏਜੰਟ ਬਣਾਉਣ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ। Azure ਸਰੋਤ ਦੇਖਣ ਜਾਂ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਆਪਣੇ ਆਪ ਡਾਟਾ-ਪਲੇਨ ਪਹੁੰਚ ਨਹੀਂ ਦਿੰਦੀ। ਕਦਮ 1 ਵਿੱਚ ਪ੍ਰੋਜੈਕਟ ਬਣਾਉਣਾ ਅਤੇ ਮਾਡਲ ਡਿਪਲੌਇ ਕਰਨਾ ਵੱਖਰੇ ਪ੍ਰਸ਼ਾਸਕੀ ਕੰਮ ਹਨ।
 
-    ```bash
-    az account show
-    ```
+ਪ੍ਰੋਜੈਕਟ ਦੇ **Access control (IAM)**, ਵਿੱਚ ਰੋਲ ਜੋੜਨ ਤੋਂ ਪਹਿਲਾਂ ਸਿੱਖਣ ਵਾਲੇ ਦੀ ਪਹੁੰਚ ਜਾਂਚੋ। ਜੇ ਲੋੜ ਹੋਵੇ, ਤਾਂ ਉਸ ਦਾਇਰੇ ਵਿੱਚ ਰੋਲ ਨਿਰਧਾਰਤ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਵਾਲੇ ਕਿਸੇ ਵਿਅਕਤੀ ਨੂੰ ਕਹੋ (ਉਦਾਹਰਨ ਲਈ, ਉੱਥੋਂ ਦੇ ਕਿਸੇ **Owner** ਨੂੰ) ਕਿ ਉਹ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾਵੇ। ਸਿੱਖਣ ਵਾਲੇ ਦੀ ਇਹ ID ਵਰਤੋ: **ਪ੍ਰੋਜੈਕਟ ਦੇ ਟੈਨੈਂਟ ਵਿੱਚ ਯੂਜ਼ਰ ਆਬਜੈਕਟ ID**, ਉਹਨਾਂ ਦੀ ਈਮੇਲ, ਟੈਨੈਂਟ ID ਜਾਂ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ID ਨਹੀਂ। ਸਿੱਖਣ ਵਾਲਾ ਸਾਈਨ ਇਨ ਕਰਨ ਤੋਂ ਬਾਅਦ ਇਸ ਨਾਲ ਇਹ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦਾ ਹੈ: `az ad signed-in-user show --query id -o tsv`। ਪ੍ਰੋਜੈਕਟ ਦੀ ਪੂਰੀ Azure **ਰਿਸੋਰਸ ID** (ਜਿਸ ਦਾ ਅੰਤ ਇਸ ਨਾਲ ਹੁੰਦਾ ਹੈ: `/accounts/<account>/projects/<project>`) ਇਸ ਦੀਆਂ ਪੋਰਟਲ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਤੋਂ ਕਾਪੀ ਕਰੋ; ਇਹ **ਨਹੀਂ** HTTPS ਐਂਡਪੌਇੰਟ ਹੈ।
 
-> **ਕਿਉਂ `az login`?** ਨੋਟਬੁੱਕਸ `AzureCliCredential` (ਜਾਂ `DefaultAzureCredential`) ਨੂੰ `azure-identity` ਤੋਂ ਵਰਤ ਕੇ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰਦੇ ਹਨ, ਜੋ ਤੁਹਾਡੇ Azure CLI ਸੈਸ਼ਨ ਦਾ ਲਾਭ ਲੈਂਦਾ ਹੈ — ਇਹਦਾ ਅਰਥ ਹੈ ਕਿ ਤੁਹਾਡੇ ਕੋਲ API ਕੁੰਜੀਆਂ ਜਾਂ ਸਿਕ੍ਰੇਟ ਤੁਹਾਡੇ `.env` ਫਾਇਲ ਵਿੱਚ ਨਹੀਂ ਹੁੰਦੇ। ਇਹ ਇੱਕ ਸੁਰੱਖਿਆ ਵਧੀਆ ਅਭਿਆਸ ਹੈ।
+```azurecli
+az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
+```
 
-### ਕਦਮ 4: ਆਪਣਾ `.env` ਫਾਇਲ ਬਣਾਓ
+ਇਹ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਸਥਿਰ ਰੋਲ ID ਹੈ, ਜਿਸ ਦਾ ਜ਼ਿਕਰ ਇੱਥੇ ਹੈ: [Microsoft Learn: Foundry ਲਈ ਰੋਲ-ਅਧਾਰਿਤ ਪਹੁੰਚ ਨਿਯੰਤਰਣ](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)। ਨਵੀਂ ਅਸਾਈਨਮੈਂਟ ਲਾਗੂ ਹੋਣ ਲਈ ਕੁਝ ਮਿੰਟ ਉਡੀਕੋ।
 
-ਉਦਾਹਰਣ ਫਾਇਲ ਕਾਪੀ ਕਰੋ:
+### ਕਦਮ 4: ਆਪਣੀ `.env` ਫਾਈਲ ਬਣਾਓ
+
+ਉਦਾਹਰਨ ਫਾਈਲ ਕਾਪੀ ਕਰੋ:
 
 ```bash
-# ਜ਼ਸ਼/ਬੈਸ਼
+# zsh/bash
 cp .env.example .env
 ```
 
 ```powershell
-# ਪਾਵਰਸ਼ੈਲ
+# PowerShell
 Copy-Item .env.example .env
 ```
 
-`.env` ਖੋਲ੍ਹੋ ਅਤੇ ਇਹ ਦੋ ਮੁੱਲ ਭਰੋ:
+ਖੋਲ੍ਹੋ `.env` ਅਤੇ ਇਹ ਦੋ ਮੁੱਲ ਭਰੋ:
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-project>.services.ai.azure.com/api/projects/<your-project-id>
+AZURE_AI_PROJECT_ENDPOINT=https://<your-foundry-account>.services.ai.azure.com/api/projects/<your-project-name>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 ```
 
-| ਬਦਲਣਯੋਗ | ਕਿੱਥੇ ਲੱਭਣਾ ਹੈ |
+| ਵੇਰੀਏਬਲ | ਇਹ ਕਿੱਥੇ ਲੱਭੇਗਾ |
 |----------|-----------------|
-| `AZURE_AI_PROJECT_ENDPOINT` | Foundry ਪੋਰਟਲ → ਤੁਹਾਡਾ ਪਰੋਜੈਕਟ → **ਸੰਖੇਪ** ਪੰਨਾ |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry ਪੋਰਟਲ → **ਮਾਡਲ + ਐਂਡਪੌਇੰਟ** → ਤੁਹਾਡੇ ਤੈਨਾਤ ਮਾਡਲ ਦਾ ਨਾਮ |
+| `AZURE_AI_PROJECT_ENDPOINT` | Foundry ਪੋਰਟਲ → ਤੁਹਾਡਾ ਪ੍ਰੋਜੈਕਟ → **Overview** ਪੰਨਾ |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry ਪੋਰਟਲ → **Build** → **Models** → ਤੁਹਾਡੇ ਡਿਪਲੌਇ ਕੀਤੇ ਮਾਡਲ ਦਾ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ |
+| `AZURE_TENANT_ID` (ਵਿਕਲਪਿਕ) | ਟੋਕਨ ਬੇਨਤੀਆਂ ਨੂੰ ਪ੍ਰੋਜੈਕਟ ਦੀ ਡਾਇਰੈਕਟਰੀ ਤੱਕ ਸੀਮਤ ਕਰਨ ਲਈ ਕਦਮ 3 ਵਾਲੀ ਟੈਨੈਂਟ ID ਸੈਟ ਕਰੋ। ਸਰਗਰਮ CLI ਡਾਇਰੈਕਟਰੀ ਵਰਤਣ ਲਈ ਇਸਨੂੰ ਅਣਸੈਟ ਛੱਡੋ। |
 
-ਬਾਕੀ ਵਧੀਆ! ਨੋਟਬੁੱਕਸ ਤੁਹਾਡੇ `az login` ਸੈਸ਼ਨ ਰਾਹੀਂ ਆਪੋਂ-ਆਪ ਪ੍ਰਮਾਣਿਤ ਹੋ ਜਾਣਗੇ।
+ਜ਼ਿਆਦਾਤਰ ਪਾਠਾਂ ਲਈ ਬੱਸ ਇੰਨਾ ਹੀ! ਨੋਟਬੁੱਕਾਂ ਆਪਣੇ ਆਪ ਤੁਹਾਡੇ ਇਸ ਸੈਸ਼ਨ ਰਾਹੀਂ ਪ੍ਰਮਾਣੀਕਰਨ ਕਰਨਗੀਆਂ: `az login` ।
 
-### ਕਦਮ 5: Python ਡਿਪੈਂਡੇਨਸੀਜ਼ ਇੰਸਟਾਲ ਕਰੋ
+### ਕਦਮ 5: Python ਨਿਰਭਰਤਾਵਾਂ ਇੰਸਟਾਲ ਕਰੋ
 
 ```bash
 pip install -r requirements.txt
 ```
 
-ਅਸੀਂ ਸਿਫਾਰਿਸ਼ ਕਰਦੇ ਹਾਂ ਕਿ ਤੁਸੀਂ ਇਸਨੂੰ ਉਸ ਵਰਚੁਅਲ ਪਰਿਵੇਸ਼ ਵਿੱਚ ਚਲਾਓ ਜੋ ਤੁਸੀਂ ਪਹਿਲਾਂ ਬਣਾਇਆ ਸੀ।
+ਇਸਨੂੰ ਪਹਿਲਾਂ ਬਣਾਏ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਦੇ ਅੰਦਰ ਚਲਾਓ, ਫਿਰ ਉਸ ਵਾਤਾਵਰਣ ਨੂੰ ਨੋਟਬੁੱਕ ਦੇ Jupyter ਕਰਨਲ ਵਜੋਂ ਚੁਣੋ।
 
-## ਵਿਕਲਪਿਕ ਸੈੱਟਅਪ: Azure AI Search (ਪਾਠ 5 ਅਤੇ 16)
+### ਆਪਣੇ ਸੈਟਅੱਪ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
 
-ਪਾਠ 5 (Agentic RAG) ਅਤੇ ਪਾਠ 16 ਨੋਟਬੁੱਕਸ ਇੱਕ **ਇਨ-ਮੇਮੋਰੀਜ਼ ਕਨੌलेज ਬੇਸ** ਨਾਲ ਤੁਰੰਤ ਚੱਲਦੇ ਹਨ — ਕੋਈ ਵਾਧੂ Azure ਸਰੋਤ ਨਹੀਂ ਚਾਹੀਦੇ। ਜੇ ਤੁਸੀਂ ਇਸਨੂੰ ਅਸਲ **Azure AI Search** ਇੰਡੈਕਸ ਨਾਲ ਬੈਕ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਜਾਣੋ ਕਿ ਪਾਠ 16 ਨੋਟਬੁੱਕ ਇਸ ਵੇਲੇ ਕੁੰਜੀ ਆਧਾਰਿਤ ਪ੍ਰਮਾਣਿਕਤਾ ਵਰਤਦਾ ਹੈ: ਇਹ ਸਿਰਫ ਉਦੋਂ ਹੀ Azure AI Search ਨੂੰ ਵਰਤਦਾ ਹੈ ਜਦੋਂ ਦੋਨੋਂ `AZURE_SEARCH_SERVICE_ENDPOINT` ਅਤੇ `AZURE_SEARCH_API_KEY` ਸੈੱਟ ਹੋਣ, ਨਹੀਂ ਤਾਂ ਇਹ ਇਨ-ਮੇਮੋਰੀ ਸੇਰਚ 'ਤੇ ਰਹਿੰਦਾ ਹੈ — ਇਸ ਲਈ ਇੱਕ ਅਸਲ ਇੰਡੈਕਸ ਚਲਾਉਣ ਲਈ ਤੁਹਾਨੂੰ ਪ੍ਰਸ਼ਾਸਕੀ ਕੁੰਜੀ ਵੀ ਸੈੱਟ ਕਰਨੀ ਪਵੇਗੀ। ਕੀਲੈੱਸ ਪ੍ਰਮਾਣਿਕਤਾ Microsoft Entra ID (RBAC) ਨਾਲ ਤੁਹਾਡੇ ਆਪਣੇ ਪ੍ਰੋਡਕਸ਼ਨ ਕੋਡ ਲਈ सुझਾਈ ਜਾਂਦੀ ਹੈ, ਜੋ ਕੋਰਸ ਦੇ ਹਰ ਜਗ੍ਹਾ ਵਰਤੇ `az login` ਫਲੋ ਨਾਲ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+- [ ] ਚਲਾਓ `az account show` ਕਰਨਲ ਦੇ ਵਾਤਾਵਰਣ ਵਿੱਚ। ਜਾਂਚੋ `tenantId` ਅਤੇ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨੂੰ `id` Azure ਪੋਰਟਲ ਵਿੱਚ Foundry ਪ੍ਰੋਜੈਕਟ ਲਈ ਦਿਖਾਈ ਗਈ ਡਾਇਰੈਕਟਰੀ ਅਤੇ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਾਲ ਮਿਲਾ ਕੇ।
+- [ ] ਚਲਾਓ `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`। ਟਾਈਮਸਟੈਂਪ ਦਾ ਮਤਲਬ ਹੈ ਕਿ Entra ਨੇ Foundry ਟੋਕਨ ਜਾਰੀ ਕੀਤਾ ਹੈ; ਕਵੈਰੀ ਟੋਕਨ ਨੂੰ ਪ੍ਰਿੰਟ ਨਹੀਂ ਕਰਦੀ। ਇਹ ਪ੍ਰੋਜੈਕਟ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਦੀ ਜਾਂਚ **ਨਹੀਂ** ਕਰਦਾ।
+- [ ] ਉਸ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦਾ Foundry ਸਰੋਤ ਅਤੇ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ। ਇਸਦੇ **Overview → Project endpoint** ਦੀ ਤੁਲਨਾ ਕਰੋ `AZURE_AI_PROJECT_ENDPOINT` ਆਪਣੇ ਇਸ ਵਿੱਚ ਮੌਜੂਦ ਮੁੱਲ ਨਾਲ: `.env`, ਖਾਤੇ ਦੇ ਹੋਸਟਨਾਮ ਅਤੇ ਇਸ ਸਮੇਤ: `/api/projects/<project-name>`। ਉਸੇ ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ ਦੀ ਜਾਂਚ ਕਰੋ। ਸਿਰਫ਼ URL ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਟੈਨੈਂਟ ਦੀ ਪਛਾਣ ਨਹੀਂ ਕਰਦਾ।
+- [ ] ਇਸ ਤੋਂ ਬਾਅਦ: `az login`, `az account set` ਜਾਂ ਇਸ ਵਿੱਚ `.env` ਸੋਧ ਕਰਨ ਤੋਂ ਬਾਅਦ, Jupyter ਕਰਨਲ ਰੀਸਟਾਰਟ ਕਰੋ ਅਤੇ ਫਿਰ ਨੋਟਬੁੱਕ ਨੂੰ ਪਹਿਲੇ ਸੈੱਲ ਤੋਂ ਚਲਾਓ। ਪ੍ਰੀਫਲਾਈਟ ਕੌਂਫਿਗਰੇਸ਼ਨ ਅਤੇ ਟੋਕਨ ਪ੍ਰਾਪਤੀ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ; ਪਹਿਲੀ ਏਜੰਟ ਰਨ ਸੇਵਾ ਪਹੁੰਚ ਦੀ ਜਾਂਚ ਕਰਦੀ ਹੈ। ਮਦਦ ਮੰਗਣ ਵੇਲੇ ਟੋਕਨ ਜਾਂ ਬਿਨਾਂ ਲੁਕਾਈ ਖਾਤਾ ਆਉਟਪੁੱਟ ਸਾਂਝੀ ਨਾ ਕਰੋ।
 
-ਹੇਠਾਂ ਦਿੱਤੇ RBAC ਕਦਮ ਸੈੱਟਅਪ ਗਾਈਡ ਨਮੂਨਿਆਂ ਅਤੇ ਤੁਹਾਡੇ ਆਪਣੇ ਕੋਡ ਲਈ ਹਨ। ਇਹ ਪਾਠ 16 ਨੋਟਬੁੱਕ ਵਿੱਚ ਕੀ-ਲੈੱਸ ਪ੍ਰਮਾਣਿਕਤਾ ਨੂੰ ਸਮਰਥਿਤ ਨਹੀਂ ਕਰਦੇ; ਪਾਠ 16 ਲਈ ਹਾਲੇ ਵੀ ਦੋਹਾਂ ਐਂਡਪੌਇੰਟ ਅਤੇ ਪ੍ਰਸ਼ਾਸਕੀ ਕੁੰਜੀ ਦੀ ਲੋੜ ਹੈ।
+## ਵਿਕਲਪਿਕ ਸੈਟਅੱਪ: Foundry IQ (Azure AI Search; ਪਾਠ 5 ਅਤੇ 16)
 
-1. ਆਪਣੇ ਖੋਜ ਸੇਵਾ ਤੇ ਭੂਮਿਕਾ ਅਧਾਰਿਤ ਪਹੁੰਚ ਯੋਗ ਕਰੋ:
+ਪਾਠ 5 ਅਤੇ 16 ਮੂਲ ਰੂਪ ਵਿੱਚ ਇੱਕ **ਇਨ-ਮੈਮਰੀ ਨੌਲਿਜ ਬੇਸ** ਵਰਤਦੇ ਹਨ। ਪਾਠ 5 ਕਦੇ ਵੀ Search ਸੇਵਾ ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਕਰਦਾ। ਪਾਠ 16 ਸਿਰਫ਼ ਉਦੋਂ ਮੌਜੂਦਾ ਇੰਡੈਕਸ 'ਤੇ ਜਾਂਦਾ ਹੈ ਜਦੋਂ **ਦੋਵੇਂ** `AZURE_SEARCH_SERVICE_ENDPOINT` ਅਤੇ `AZURE_SEARCH_API_KEY` ਸੈਟ ਹੋਣ। ਇਹ ਸਿਰਫ਼ ਇੰਡੈਕਸ ਨੂੰ ਕਵੈਰੀ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਵਰਤੋ **ਕਵੈਰੀ ਕੁੰਜੀ**, ਐਡਮਿਨ ਕੁੰਜੀ ਨਹੀਂ। ਇੰਡੈਕਸ ਫੀਲਡਾਂ ਲਈ ਦੇਖੋ [ਪਾਠ 16 ਦੀਆਂ ਪੂਰਵ-ਲੋੜਾਂ](../16-deploying-scalable-agents/README.md#prerequisites) ।
+
+ਹੇਠਾਂ ਦਿੱਤੇ RBAC ਕਦਮ ਵੱਖਰੀ ਇੰਡੈਕਸ ਬਣਾਉਣ ਦੀ ਗਾਈਡ ਅਤੇ ਤੁਹਾਡੇ ਆਪਣੇ ਕੋਡ 'ਤੇ ਲਾਗੂ ਹੁੰਦੇ ਹਨ। ਪਾਠ ਨੋਟਬੁੱਕਾਂ ਲਈ ਇਹ ਛੱਡ ਦਿਓ; ਇਹ ਪਾਠ 16 ਵਿੱਚ ਕੁੰਜੀ-ਰਹਿਤ Search ਚਾਲੂ ਨਹੀਂ ਕਰਦੇ।
+
+1. **ਰੋਲ-ਅਧਾਰਿਤ ਪਹੁੰਚ ਚਾਲੂ ਕਰੋ** ਆਪਣੀ search ਸੇਵਾ 'ਤੇ:
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     ```
 
-2. ਆਪਣੇ ਆਪ ਨੂੰ ਜਰੂਰੀ ਭੂਮਿਕਾਵਾਂ (ਇੰਡੈਕਸ ਬਣਾਉਣ/ਲੋਡ ਕਰਨ ਅਤੇ ਪੁੱਛਗਿੱਛ ਕਰਨ) ਅਸਾਇਨ ਕਰੋ:
+2. **ਆਪਣੇ ਆਪ ਨੂੰ ਲੋੜੀਂਦੇ ਰੋਲ ਦਿਓ** (ਬਣਾਉਣਾ/ਇੰਡੈਕਸ ਲੋਡ ਕਰਨਾ ਅਤੇ ਕਵੈਰੀ ਕਰਨਾ):
 
     ```bash
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     ```
 
-3. ਆਪਣੇ `.env` ਫਾਇਲ ਵਿੱਚ ਐਂਡਪੌਇੰਟ ਸ਼ਾਮਿਲ ਕਰੋ:
+3. **ਐਂਡਪੌਇੰਟ ਜੋੜੋ** ਆਪਣੀ ਇਸ ਫਾਈਲ ਵਿੱਚ: `.env` ।
 
-| ਬਦਲਣਯੋਗ | ਕਿੱਥੇ ਲੱਭਣਾ ਹੈ |
+| ਵੇਰੀਏਬਲ | ਇਹ ਕਿੱਥੇ ਲੱਭੇਗਾ |
 |----------|-----------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure ਪੋਰਟਲ → ਤੁਹਾਡਾ **Azure AI Search** ਸਰੋਤ → **ਸੰਖੇਪ** → URL |
-| `AZURE_SEARCH_API_KEY` | ਜਰੂਰੀ (ਐਂਡਪੌਇੰਟ ਨਾਲ) ਪਾਠ 16 ਨੋਟਬੁੱਕ ਵਿੱਚ Azure AI Search ਚਾਲੂ ਕਰਨ ਲਈ ਜੋ ਕਿ ਕੁੰਜੀ-ਅਧਾਰਿਤ ਪ੍ਰਮਾਣਿਕਤਾ ਵਰਤਦਾ ਹੈ। Azure ਪੋਰਟਲ → **ਸੈਟਿੰਗਜ਼** → **ਕੁੰਜੀਆਂ** → ਪ੍ਰਾਇਮਰੀ ਪ੍ਰਸ਼ਾਸਕੀ ਕੁੰਜੀ |
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure ਪੋਰਟਲ → ਤੁਹਾਡਾ **Azure AI Search** ਸਰੋਤ → **Overview** → URL |
+| `AZURE_SEARCH_API_KEY` | ਵਿਕਲਪਿਕ ਪਾਠ 16 ਏਕੀਕਰਨ ਲਈ: Azure ਪੋਰਟਲ → ਤੁਹਾਡੀ search ਸੇਵਾ → **Settings** → **Keys** → **Manage query keys** |
 
-> **ਕਿਉਂ ਕੀ-ਲੈੱਸ?** ਪ੍ਰਸ਼ਾਸਕੀ ਕੁੰਜੀਆਂ ਤੁਹਾਡੇ ਖੋਜ ਸੇਵਾ ਨੂੰ ਪੂਰੇ ਲਿਖਣ ਦਾ ਐਕਸੇਸ ਦਿੰਦੀਆਂ ਹਨ ਅਤੇ `.env` ਫਾਇਲਾਂ ਵਿੱਚ ਲੀਕ ਹੋ ਸਕਦੀਆਂ ਹਨ। RBAC ਨਾਲ, ਤੁਹਾਡੀ `az login` ਪਹਿਚਾਣ ਵਰਤੀ ਜਾਂਦੀ ਹੈ — ਉਹੀ ਕੀ-ਲੈੱਸ Entra ID ਪੈਟਰਨ ਜੋ ਕੋਰਸ ਨੋਟਬੁੱਕਸ ਵਰਤਦੇ ਹਨ (`AzureCliCredential` / `DefaultAzureCredential`)। ਵੇਖੋ [ਭੂਮਿਕਾਵਾਂ ਵਰਤ ਕੇ Azure AI Search ਨਾਲ ਜੁੜੋ](https://learn.microsoft.com/azure/search/search-security-rbac)।
+> **ਕੁੰਜੀ-ਰਹਿਤ ਕਿਉਂ?** ਐਡਮਿਨ ਕੁੰਜੀਆਂ ਤੁਹਾਡੀ search ਸੇਵਾ ਲਈ ਪੂਰੀ ਲਿਖਣ ਪਹੁੰਚ ਦਿੰਦੀਆਂ ਹਨ ਅਤੇ ਇਨ੍ਹਾਂ ਫਾਈਲਾਂ ਰਾਹੀਂ ਲੀਕ ਹੋ ਸਕਦੀਆਂ ਹਨ: `.env` । RBAC ਨਾਲ ਇਸ ਦੀ ਬਜਾਏ ਤੁਹਾਡੀ `az login` ਪਛਾਣ ਵਰਤੀ ਜਾਂਦੀ ਹੈ — ਉਹੀ ਕੁੰਜੀ-ਰਹਿਤ Entra ID ਪੈਟਰਨ ਜੋ ਕੋਰਸ ਦੀਆਂ ਨੋਟਬੁੱਕਾਂ ਵਰਤਦੀਆਂ ਹਨ (ਇਸ ਰਾਹੀਂ: `AzureCliCredential` / `DefaultAzureCredential`)। ਦੇਖੋ [ਰੋਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ Azure AI Search ਨਾਲ ਜੁੜੋ](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-ਪੂਰੇ ਇੰਡੈਕਸ ਬਣਾਉਣ ਦੇ ਨਮੂਨੇ ਲਈ [Azure AI Search ਸੈੱਟਅਪ ਗਾਈਡ](./AzureSearch.md) ਵੇਖੋ (Python ਅਤੇ .NET ਵਿੱਚ)।
+ਦੇਖੋ [Azure AI Search ਸੈਟਅੱਪ ਗਾਈਡ](./AzureSearch.md) Python ਅਤੇ .NET ਵਿੱਚ ਇੰਡੈਕਸ ਬਣਾਉਣ ਦੇ ਪੂਰੇ ਨਮੂਨਿਆਂ ਲਈ।
 
-## ਉਹ ਪਾਠ ਜੋ ਸਿੱਧਾ Azure OpenAI ਕਾਲ ਕਰਦੇ ਹਨ (ਪਾਠ 6 ਅਤੇ 8) ਲਈ ਵਾਧੂ ਸੈੱਟਅਪ
+## Azure OpenAI ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰਨ ਵਾਲੀਆਂ ਨੋਟਬੁੱਕਾਂ ਲਈ ਵਾਧੂ ਸੈਟਅੱਪ
 
-ਕੁਝ ਨੋਟਬੁੱਕਸ ਪਾਠ 6 ਅਤੇ 8 ਵਿੱਚ ਸਿੱਧਾ **Azure OpenAI** ਕਾਲ ਕਰਦੇ ਹਨ (**Responses API** ਵਰਤ ਕੇ) ਬਿਨਾਂ Microsoft Foundry ਪਰੋਜੈਕਟ ਦੀ ਵਰਤੋਂ ਕੀਤੇ। ਇਹ ਨਮੂਨੇ ਪਹਿਲਾਂ GitHub Models ਵਰਤਦੇ ਸਨ, ਜੋ ਹਟਾਏ ਜਾ ਚੁਕੇ ਹਨ ਅਤੇ Responses API ਸਮਰਥਿਤ ਨਹੀਂ ਕਰਦੇ। ਆਪਣੇ `.env` ਫਾਇਲ ਵਿੱਚ ਇਹ ਬਦਲਣਯੋਗ ਸ਼ਾਮਿਲ ਕਰੋ:
+ਪਾਠ 2 ਵਿੱਚ Azure OpenAI ਵਾਲਾ ਰੂਪ ਅਤੇ ਪਾਠ 6 ਵਿੱਚ system-message ਨੋਟਬੁੱਕ, Foundry ਪ੍ਰੋਜੈਕਟ ਰਾਹੀਂ ਜਾਣ ਦੀ ਬਜਾਏ ਸਿੱਧੇ **Azure OpenAI** ਨੂੰ ਕਾਲ ਕਰਦੇ ਹਨ। ਹੇਠਾਂ ਦਿੱਤੇ ਵੇਰੀਏਬਲ ਸਿਰਫ਼ ਉਹਨਾਂ ਸੈਂਪਲਾਂ ਲਈ ਸੈੱਟ ਕਰੋ ਜੋ ਇਹਨਾਂ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ; `*-python-agent-framework.ipynb` ਲਈ ਇਹ ਲਾਜ਼ਮੀ ਨਹੀਂ ਹਨ।
 
-| ਬਦਲਣਯੋਗ | ਕਿੱਥੇ ਲੱਭਣਾ ਹੈ |
+| ਵੇਰੀਏਬਲ | ਇਹ ਕਿੱਥੇ ਮਿਲੇਗਾ |
 |----------|-----------------|
-| `AZURE_OPENAI_ENDPOINT` | Azure ਪੋਰਟਲ → ਤੁਹਾਡਾ **Azure OpenAI** ਸਰੋਤ → **ਕੁੰਜੀਆਂ ਅਤੇ ਐਂਡਪੌਇੰਟ** → ਐਂਡਪੌਇੰਟ (ਉਦਾਹਰਣ `https://<your-resource>.openai.azure.com`) |
-| `AZURE_OPENAI_DEPLOYMENT` | ਉਸ ਮਾਡਲ ਦਾ ਨਾਮ ਜੋ ਤੁਹਾਡੇ ਤੈਨਾਤ ਹੈ (ਉਦਾਹਰਣ `gpt-5-mini`) ਜੋ Responses API ਨੂੰ ਸਮਰਥਨ ਦਿੰਦਾ ਹੈ |
-| `AZURE_OPENAI_API_KEY` | ਵਿਕਲਪਿਕ — ਜੇ ਤੁਸੀਂ ਕੁੰਜੀ-ਅਧਾਰਿਤ ਪ੍ਰਮਾਣਿਕਤਾ ਵਰਤਦੇ ਹੋ, `az login` / Entra ID ਦੀ ਥਾਂ |
+| `AZURE_OPENAI_ENDPOINT` | Azure portal → ਤੁਹਾਡਾ **Azure OpenAI** ਸਰੋਤ → **Keys and Endpoint** → Endpoint (ਉਦਾਹਰਨ ਲਈ `https://<your-resource>.openai.azure.com`) |
+| `AZURE_OPENAI_DEPLOYMENT` | ਤੁਹਾਡੇ ਡਿਪਲੌਇ ਕੀਤੇ ਮਾਡਲ ਦਾ ਨਾਮ (ਉਦਾਹਰਨ ਲਈ `gpt-5-mini`), ਜੋ Responses API ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ |
+| `AZURE_OPENAI_API_KEY` | ਵਿਕਲਪਿਕ — ਸਿਰਫ਼ ਉਦੋਂ ਜੇ ਤੁਸੀਂ `az login` / Entra ID ਦੀ ਬਜਾਏ key-based ਪ੍ਰਮਾਣੀਕਰਨ ਵਰਤਦੇ ਹੋ |
 
-> Responses API ਸਥਿਰ `/openai/v1/` ਐਂਡਪੌਇੰਟ ਵਰਤਦਾ ਹੈ, ਇਸ ਲਈ ਕੋਈ `api-version` ਦੀ ਲੋੜ ਨਹੀਂ। ਕੁੰਜੀ-ਲੈੱਸ Entra ID ਪ੍ਰਮਾਣਿਕਤਾ ਲਈ `az login` ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।
+> Responses API ਸਥਿਰ `/openai/v1/` endpoint ਵਰਤਦਾ ਹੈ, ਇਸ ਲਈ `api-version` ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। keyless Entra ID ਪ੍ਰਮਾਣੀਕਰਨ ਵਰਤਣ ਲਈ `az login` ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।
 
-## ਵਿਕਲਪਿਕ ਪ੍ਰਦਾਤਾ: MiniMax (OpenAI-ਸੰਗਤ)
+## ਵਿਕਲਪਿਕ ਪ੍ਰਦਾਤਾ: MiniMax (OpenAI-ਅਨੁਕੂਲ)
 
-[MiniMax](https://platform.minimaxi.com/) ਵੱਡੇ ਸੰਦਰਭ ਵਾਲੇ ਮਾਡਲ ਦਿੱਦਾ ਹੈ (204K ਟੋਕਨ ਤੱਕ) ਜੋ OpenAI-ਸੰਗਤ API ਰਾਹੀਂ ਉਪਲੱਬਧ ਹੈ। Microsoft Agent Framework ਦਾ `OpenAIChatClient` ਕਿਸੇ ਵੀ OpenAI-ਸੰਗਤ ਐਂਡਪੌਇੰਟ ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ MiniMax ਨੂੰ ਇੱਕ ਬਦਲ ਦੇ ਤੌਰ ਤੇ ਵਰਤ ਸਕਦੇ ਹੋ ਉਹ ਪਾਠਾਂ ਲਈ ਜੋ `OpenAIChatClient` ਵਰਤਦੇ ਹਨ।
+[MiniMax](https://platform.minimaxi.com/), OpenAI-ਅਨੁਕੂਲ API ਰਾਹੀਂ ਵੱਡੇ-ਸੰਦਰਭ ਵਾਲੇ ਮਾਡਲ (204K ਟੋਕਨਾਂ ਤੱਕ) ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਕਿਉਂਕਿ Microsoft Agent Framework ਦਾ `OpenAIChatClient` ਕਿਸੇ ਵੀ OpenAI-ਅਨੁਕੂਲ endpoint ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ, ਤੁਸੀਂ `OpenAIChatClient` ਵਰਤਣ ਵਾਲੇ ਪਾਠਾਂ ਲਈ MiniMax ਨੂੰ ਸਿੱਧੇ ਬਦਲ ਵਜੋਂ ਵਰਤ ਸਕਦੇ ਹੋ।
 
-ਇਹ ਬਦਲਣਯੋਗ ਆਪਣੇ `.env` ਫਾਇਲ ਵਿੱਚ ਸ਼ਾਮਿਲ ਕਰੋ:
+ਇਹ ਵੇਰੀਏਬਲ ਆਪਣੀ `.env` ਫ਼ਾਈਲ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ:
 
-| ਬਦਲਣਯੋਗ | ਕਿੱਥੇ ਲੱਭਣਾ ਹੈ |
+| ਵੇਰੀਏਬਲ | ਇਹ ਕਿੱਥੇ ਮਿਲੇਗਾ |
 |----------|-----------------|
-| `MINIMAX_API_KEY` | [MiniMax Platform](https://platform.minimaxi.com/) → API ਕੁੰਜੀਆਂ |
-| `MINIMAX_BASE_URL` | ਵਰਤੋ `https://api.minimax.io/v1` (ਮੂਲ ਮੂਲ) |
-| `MINIMAX_MODEL_ID` | ਵਰਤਣ ਲਈ ਮਾਡਲ ਦਾ ਨਾਮ (ਉਦਾਹਰਣ, `MiniMax-M3`) |
+| `MINIMAX_API_KEY` | [MiniMax Platform](https://platform.minimaxi.com/) → API Keys |
+| `MINIMAX_BASE_URL` | `https://api.minimax.io/v1` ਵਰਤੋ (ਮੂਲ ਮੁੱਲ) |
+| `MINIMAX_MODEL_ID` | ਵਰਤਣ ਲਈ ਮਾਡਲ ਦਾ ਨਾਮ (ਉਦਾਹਰਨ ਲਈ, `MiniMax-M3`) |
 
-**ਉਦਾਹਰਣ ਮਾਡਲ**: `MiniMax-M3` (ਸੁਝਾਇਆ ਗਿਆ), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (ਤੇਜ਼ ਜਵਾਬ). ਮਾਡਲ ਨਾਮ ਅਤੇ ਉਪਲਬਧਤਾ ਸਮੇਂ-ਸਮੇਂ ਤੇ ਬਦਲ ਸਕਦੀ ਹੈ, ਤੇ ਇੱਕ ਖਾਤੇ ਦੀ ਆਧਾਰ 'ਤੇ ਉਪਲਬਧਤਾ ਨਿਰਭਰ ਕਰਦੀ ਹੈ।
+**ਉਦਾਹਰਨ ਵਜੋਂ ਮਾਡਲ**: `MiniMax-M3` (ਸਿਫ਼ਾਰਸ਼ ਕੀਤਾ ਗਿਆ), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (ਤੇਜ਼ ਜਵਾਬ)। ਸਮੇਂ ਦੇ ਨਾਲ ਮਾਡਲਾਂ ਦੇ ਨਾਮ ਅਤੇ ਉਪਲਬਧਤਾ ਬਦਲ ਸਕਦੇ ਹਨ, ਅਤੇ ਕਿਸੇ ਮਾਡਲ ਤੱਕ ਪਹੁੰਚ ਤੁਹਾਡੇ ਖਾਤੇ ਉੱਤੇ ਨਿਰਭਰ ਹੋ ਸਕਦੀ ਹੈ।
 
-ਜੇਕਰ ਕੋਡ ਨਮੂਨੇ `OpenAIChatClient` ਵਰਤਦੇ ਹਨ (ਜਿਵੇਂ ਕਿ ਪਾਠ 14 ਦਾ ਹੋਟਲ ਬੁਕਿੰਗ ਵਰਕਫਲੋ), ਤਾਂ ਉਹ ਆਪਣੇ ਆਪ ਤੁਹਾਡੇ MiniMax ਵਿਵਰਣ ਨੂੰ ਪਛਾਣ ਲੈਣਗੇ ਜਦੋਂ `MINIMAX_API_KEY` ਸੈੱਟ ਹੋਵੇਗਾ।
-
+`OpenAIChatClient` ਵਰਤਣ ਵਾਲੇ ਕੋਡ ਸੈਂਪਲ (ਜਿਵੇਂ, ਪਾਠ 14 ਦੀ ਹੋਟਲ ਬੁਕਿੰਗ ਵਰਕਫਲੋ) `MINIMAX_API_KEY` ਸੈੱਟ ਹੋਣ 'ਤੇ ਤੁਹਾਡੀ MiniMax ਸੰਰਚਨਾ ਨੂੰ ਆਪਣੇ-ਆਪ ਪਛਾਣ ਕੇ ਵਰਤਣਗੇ।
 
 ## ਵਿਕਲਪਿਕ ਪ੍ਰਦਾਤਾ: Novita AI (OpenAI-ਅਨੁਕੂਲ)
 
-[Novita AI](https://novita.ai/llm-api) ਖੁੱਲ੍ਹੇ ਸ੍ਰੋਤ ਅਤੇ ਅੱਗੇਵਧਦੇ LLMs (DeepSeek, Llama, Qwen, ਅਤੇ ਹੋਰ) ਲਈ ਇੱਕ OpenAI-ਅਨੁਕੂਲ API ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਕਿਉਂਕਿ Microsoft Agent Framework ਦਾ `OpenAIChatClient` ਕਿਸੇ ਵੀ OpenAI-ਅਨੁਕੂਲ ਏਂਡਪੌਇੰਟ ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ, ਤੁਸੀਂ Novita AI ਨੂੰ Azure OpenAI ਜਾਂ OpenAI ਦੇ ਵਿਕਲਪ ਵਜੋਂ ਵਰਤ ਸਕਦੇ ਹੋ।
+[Novita AI](https://novita.ai/llm-api), ਓਪਨ-ਸੋਰਸ ਅਤੇ ਅਤਿ-ਆਧੁਨਿਕ LLMs (DeepSeek, Llama, Qwen ਅਤੇ ਹੋਰ) ਲਈ OpenAI-ਅਨੁਕੂਲ API ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਕਿਉਂਕਿ Microsoft Agent Framework ਦਾ `OpenAIChatClient` ਕਿਸੇ ਵੀ OpenAI-ਅਨੁਕੂਲ endpoint ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ, ਤੁਸੀਂ Azure OpenAI ਜਾਂ OpenAI ਦੇ ਸਿੱਧੇ ਬਦਲ ਵਜੋਂ Novita AI ਵਰਤ ਸਕਦੇ ਹੋ।
 
-ਆਪਣੇ `.env` ਫਾਇਲ ਵਿੱਚ ਇਹ ਵੈਰੀਏਬਲ ਸ਼ਾਮਲ ਕਰੋ:
+ਇਹ ਵੇਰੀਏਬਲ ਆਪਣੀ `.env` ਫ਼ਾਈਲ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ:
 
-| ਵੈਰੀਏਬਲ | ਕਿੱਥੇ ਲੱਭਣਾ ਹੈ |
+| ਵੇਰੀਏਬਲ | ਇਹ ਕਿੱਥੇ ਮਿਲੇਗਾ |
 |----------|-----------------|
-| `NOVITA_API_KEY` | [Novita AI ਡੈਸ਼ਬੋਰਡ](https://novita.ai/settings/key-management) → API Keys |
-| `NOVITA_BASE_URL` | `https://api.novita.ai/openai/v1` ਵਰਤੋਂ (ਡਿਫੌਲਟ ਮੁੱਲ) |
-| `NOVITA_MODEL_ID` | ਵਰਤਣ ਲਈ ਮਾਡਲ ਨਾਮ (ਉਦਾਹਰਨ ਲਈ, `moonshotai/kimi-k3`) |
+| `NOVITA_API_KEY` | [Novita AI Dashboard](https://novita.ai/settings/key-management) → API Keys |
+| `NOVITA_BASE_URL` | `https://api.novita.ai/openai/v1` ਵਰਤੋ (ਮੂਲ ਮੁੱਲ) |
+| `NOVITA_MODEL_ID` | ਵਰਤਣ ਲਈ ਮਾਡਲ ਦਾ ਨਾਮ (ਉਦਾਹਰਨ ਲਈ, `moonshotai/kimi-k3`) |
 
-**ਉਦਾਹਰਨ ਮਾਡਲ**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`। Novita AI ਬਹੁਤ ਸਾਰੇ ਹੋਰ ਖੁੱਲ੍ਹੇ ਸ੍ਰੋਤ ਮਾਡਲ ਪਰਿਵਾਰ (Llama, Qwen, GLM, ਅਤੇ ਹੋਰ) ਨੂੰ ਵੀ ਹੋਸਟ ਕਰਦਾ ਹੈ — ਮੌਜੂਦਾ ਉਪਲਬਧ ਮਾਡਲਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਮਾਡਲ ID ਦੇ ਲਈ [Novita AI ਮਾਡਲ ਲਾਇਬ੍ਰੇਰੀ](https://novita.ai/llm-api) ਦੀ ਜਾਂਚ ਕਰੋ।
+**ਉਦਾਹਰਨ ਵਜੋਂ ਮਾਡਲ**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`। Novita AI ਕਈ ਹੋਰ ਓਪਨ-ਸੋਰਸ ਮਾਡਲ ਪਰਿਵਾਰਾਂ (Llama, Qwen, GLM ਅਤੇ ਹੋਰ) ਦੀ ਵੀ ਮੇਜ਼ਬਾਨੀ ਕਰਦਾ ਹੈ — ਉਪਲਬਧ ਮਾਡਲਾਂ ਅਤੇ ਉਹਨਾਂ ਦੀਆਂ ਮਾਡਲ ID ਦੀ ਮੌਜੂਦਾ ਸੂਚੀ ਲਈ [Novita AI model library](https://novita.ai/llm-api) ਵੇਖੋ।
 
-ਮੌਜੂਦਾ ਨਮੂਨੇ ਖੁਦ-ਬ-ਖੁਦ `NOVITA_*` ਵੈਰੀਏਬਲਾਂ ਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕਰਦੇ। Novita AI ਵਰਤਣ ਲਈ, ਜਦੋਂ ਤੁਸੀਂ `OpenAIChatClient` ਬਣਾਵੋਗੇ ਤਾਂ ਇਹ ਮੁੱਲ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਦਿਓ ਜੋ ਤੁਸੀਂ ਚਲਾ ਰਹੇ ਹੋ।
+ਮੌਜੂਦਾ ਸੈਂਪਲ `NOVITA_*` ਵੇਰੀਏਬਲਾਂ ਨੂੰ ਆਪਣੇ-ਆਪ ਨਹੀਂ ਵਰਤਦੇ। Novita AI ਵਰਤਣ ਲਈ, ਚਲਾਏ ਜਾ ਰਹੇ ਸੈਂਪਲ ਵਿੱਚ `OpenAIChatClient` ਬਣਾਉਂਦੇ ਸਮੇਂ ਇਹ ਮੁੱਲ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਦਿਓ।
 
-## ਵਿਕਲਪਿਕ ਪ੍ਰਦਾਤਾ: Foundry Local (ਮਾਡਲਾਂ ਨੂੰ ਆਪਣੇ ਡਿਵਾਈਸ 'ਤੇ ਚਲਾਓ)
+## ਵਿਕਲਪਿਕ ਪ੍ਰਦਾਤਾ: Foundry Local (ਡਿਵਾਈਸ ਉੱਤੇ ਮਾਡਲ ਚਲਾਓ)
 
-[Foundry Local](https://foundrylocal.ai) ਇੱਕ ਹਲਕਾ ਰਣਟਾਈਮ ਹੈ ਜੋ ਭਾਸ਼ਾ ਮਾਡਲਾਂ ਨੂੰ **ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਪਣੀ ਮਸ਼ੀਨ ਉੱਤੇ** OpenAI-ਅਨੁਕੂਲ API ਰਾਹੀਂ ਡਾਊਨਲੋਡ, ਪ੍ਰਬੰਧਿਤ ਅਤੇ ਸਰਵ ਕਰਦਾ ਹੈ — ਕਿਸੇ ਕਲਾਉਡ ਦੀ ਲੋੜ ਨਹੀਂ।
+[Foundry Local](https://foundrylocal.ai) ਇੱਕ ਹਲਕਾ ਰਨਟਾਈਮ ਹੈ, ਜੋ OpenAI-ਅਨੁਕੂਲ API ਰਾਹੀਂ ਭਾਸ਼ਾ ਮਾਡਲਾਂ ਨੂੰ **ਪੂਰੀ ਤਰ੍ਹਾਂ ਤੁਹਾਡੀ ਆਪਣੀ ਮਸ਼ੀਨ ਉੱਤੇ** ਡਾਊਨਲੋਡ ਕਰਦਾ, ਪ੍ਰਬੰਧਿਤ ਕਰਦਾ ਅਤੇ ਉਪਲਬਧ ਕਰਵਾਉਂਦਾ ਹੈ — ਕਲਾਊਡ ਦੀ ਕੋਈ ਲੋੜ ਨਹੀਂ।
 
-ਕਿਉਂਕਿ Microsoft Agent Framework ਦਾ `OpenAIChatClient` ਕਿਸੇ ਵੀ OpenAI-ਅਨੁਕੂਲ ਏਂਡਪੌਇੰਟ ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ, Foundry Local Azure OpenAI ਲਈ ਇੱਕ ਸਥਾਨਕ ਵਿਵਕਲਪ ਹੈ।
+ਕਿਉਂਕਿ Microsoft Agent Framework ਦਾ `OpenAIChatClient` ਕਿਸੇ ਵੀ OpenAI-ਅਨੁਕੂਲ endpoint ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ, Foundry Local Azure OpenAI ਦਾ ਸਥਾਨਕ ਸਿੱਧਾ ਬਦਲ ਹੈ।
 
 **1. Foundry Local ਇੰਸਟਾਲ ਕਰੋ**
 
 ```bash
-# ਵਿਂਡੋਜ਼
+# Windows
 winget install Microsoft.FoundryLocal
 
-# ਮੈਕਓਐਸ
+# macOS
 brew install foundrylocal
 ```
 
-**2. ਇੱਕ ਮਾਡਲ ਡਾਊਨਲੋਡ ਅਤੇ ਚਲਾਓ** (ਇਸ ਨਾਲ ਸਥਾਨਕ ਸਰਵਿਸ ਵੀ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ):
+**2. ਮਾਡਲ ਡਾਊਨਲੋਡ ਕਰਕੇ ਚਲਾਓ** (ਇਸ ਨਾਲ ਸਥਾਨਕ ਸੇਵਾ ਵੀ ਸ਼ੁਰੂ ਹੋ ਜਾਂਦੀ ਹੈ):
 
 ```bash
-foundry model list          # ਉਪਲਬਧ ਮਾਡਲ ਵੇਖੋ
+foundry model list          # see available models
 foundry model run phi-4-mini
 ```
 
-**3. ਮਾਡਲ ਲੋਡ ਕਰਨ ਅਤੇ ਸਥਾਨੀ ਐਂਡਪੌਇਂਟ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਪਾਇਥਨ SDK ਸਥਾਪਿਤ ਕਰੋ**:
+**3. ਮਾਡਲ ਲੋਡ ਕਰਨ ਅਤੇ ਸਥਾਨਕ endpoint ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ Python SDK ਇੰਸਟਾਲ ਕਰੋ:**
 
 ```bash
 pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
-**4. Microsoft Agent Framework ਨੂੰ ਆਪਣੇ ਸਥਾਨਕ ਮਾਡਲ ਦੀ ਨਿਸ਼ਾਨਦੇਹੀ ਕਰੋ:**
+**4. Microsoft Agent Framework ਨੂੰ ਆਪਣੇ ਸਥਾਨਕ ਮਾਡਲ ਵੱਲ ਨਿਰਦੇਸ਼ਿਤ ਕਰੋ:**
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -358,71 +366,77 @@ agent = chat_client.as_agent(
 )
 ```
 
-> **ਨੋਟ:** Foundry Local OpenAI-ਅਨੁਕੂਲ **ਚੈਟ ਪੂਰਨਤਾ** ਏਂਡਪੌਇੰਟ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਇਸ ਨੂੰ ਸਥਾਨਕ ਵਿਕਾਸ ਅਤੇ ਆਫਲਾਈਨ ਸਥਿਤੀਆਂ ਲਈ ਵਰਤੋਂ। ਪੂਰੇ **Responses API** ਫੀਚਰ ਸੈੱਟ (ਸਥਿਤੀਬੱਧ ਗੱਲਬਾਤਾਂ ਆਦਿ) ਲਈ Azure OpenAI ਜਾਂ Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਵਰਤੋਂ।
+> **ਨੋਟ:** Foundry Local ਇੱਕ OpenAI-ਅਨੁਕੂਲ **Chat Completions** endpoint ਉਪਲਬਧ ਕਰਵਾਉਂਦਾ ਹੈ। ਇਸਨੂੰ ਸਥਾਨਕ ਵਿਕਾਸ ਅਤੇ ਔਫਲਾਈਨ ਹਾਲਾਤਾਂ ਲਈ ਵਰਤੋ। ਪੂਰੇ **Responses API** ਫੀਚਰ ਸੈੱਟ (stateful ਗੱਲਬਾਤਾਂ ਆਦਿ) ਲਈ Azure OpenAI ਜਾਂ Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਵਰਤੋ।
 
-## ਪਾਠ 8 ਲਈ ਵਾਧੂ ਸੈਟਅੱਪ (Bing Grounding Workflow)
+## ਪਾਠ 8 ਲਈ ਵਾਧੂ ਸੈੱਟਅੱਪ (Bing Grounding ਵਰਕਫਲੋ)
 
-ਪਾਠ 8 ਦਾ ਸ਼ਰਤੀ ਕਿਰਿਆ ਨੋਟਬੁੱਕ Microsoft Foundry ਰਾਹੀਂ **Bing grounding** ਵਰਤਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਉਹ ਨਮੂਨਾ ਚਲਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਆਪਣੇ `.env` ਫਾਇਲ ਵਿੱਚ ਇਹ ਵੈਰੀਏਬਲ ਸ਼ਾਮਲ ਕਰੋ:
+ਪਾਠ 8 ਦਾ ਸ਼ਰਤੀ ਵਰਕਫਲੋ ਸੈਂਪਲ **Grounding with Bing Search** ਵਰਤਦਾ ਹੈ। ਇਸ ਲਈ ਤੁਹਾਡੇ Foundry ਪ੍ਰੋਜੈਕਟ ਨਾਲ ਜੁੜਿਆ ਵੱਖਰਾ, ਭੁਗਤਾਨਯੋਗ Bing ਸਰੋਤ ਅਤੇ ਉਸ ਟੂਲ ਦਾ ਸਮਰਥਨ ਕਰਨ ਵਾਲਾ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਲੋੜੀਂਦਾ ਹੈ। ਕਿਸੇ ਪ੍ਰੋਜੈਕਟ ਪ੍ਰਬੰਧਕ ਨੂੰ ਸਰੋਤ ਉਪਲਬਧ ਕਰਵਾਉਣ ਅਤੇ ਜੋੜਨ ਲਈ ਕਹੋ; ਰੋਜ਼ਾਨਾ ਨੋਟਬੁੱਕ ਵਰਤਣ ਵਾਲਿਆਂ ਨੂੰ ਸਿਰਫ਼ ਮੌਜੂਦਾ ਪ੍ਰੋਜੈਕਟ ਕਨੈਕਸ਼ਨ ਵਰਤਣ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ। ਮੌਜੂਦਾ ਸੈੱਟਅੱਪ ਕਦਮਾਂ ਲਈ [Grounding agents with Bing Search tools](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) ਵੇਖੋ।
 
-| ਵੈਰੀਏਬਲ | ਕਿੱਥੇ ਲੱਭਣਾ ਹੈ |
+ਜੇ ਤੁਸੀਂ ਸੈਂਪਲ ਚਲਾਉਣ ਦੀ ਯੋਜਨਾ ਬਣਾ ਰਹੇ ਹੋ, ਤਾਂ ਇਹ ਵੇਰੀਏਬਲ `.env` ਵਿੱਚ ਸੈੱਟ ਕਰੋ:
+
+| ਵੇਰੀਏਬਲ | ਇਹ ਕਿੱਥੇ ਮਿਲੇਗਾ |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | Microsoft Foundry ਪੋਰਟਲ → ਤੁਹਾਡਾ ਪ੍ਰੋਜੈਕਟ → **Management** → **Connected resources** → ਤੁਹਾਡਾ Bing ਕਨੈਕਸ਼ਨ → ਕਨੈਕਸ਼ਨ ID ਨਕਲ ਕਰੋ |
+| `BING_CONNECTION_ID` | ਆਪਣੇ Foundry ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ **Connections** ਖੋਲ੍ਹੋ, Bing Search ਕਨੈਕਸ਼ਨ ਚੁਣੋ ਅਤੇ ਇਸਦੀ ਪੂਰੀ ਪ੍ਰੋਜੈਕਟ ਕਨੈਕਸ਼ਨ ID ਕਾਪੀ ਕਰੋ। [Bing Search setup guide](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) ਵੇਖੋ। |
 
-## ਸਮੱਸਿਆ ਨਿਵਾਰਣ
+## ਸਮੱਸਿਆ-ਨਿਵਾਰਨ
 
-### macOS 'ਤੇ SSL ਸਰਟੀਫਿਕੇਟ ਤਸਦੀਕ ਗਲਤੀਆਂ
+### “tenant ਨਾਲ ਪ੍ਰਮਾਣੀਕਰਨ ਅਸਫਲ ਹੋਇਆ” ਜਾਂ AADSTS ਗਲਤੀਆਂ
 
-ਜੇ ਤੁਸੀਂ macOS ਉੱਤੇ ਹੋ ਅਤੇ ਤੁਹਾਡੇ ਕੋਲ ਇੰਝ ਕੋਈ ਗਲਤੀ ਆਉਂਦੀ ਹੈ:
+ਪ੍ਰੋਜੈਕਟ ਦੀ ਡਾਇਰੈਕਟਰੀ ਜਾਂਚੋ, ਫਿਰ `az login --tenant "<tenant-id>"` ਚਲਾਓ ਅਤੇ ਇਸਦੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਮੁੜ ਚੁਣੋ। ਜੇ ਤੁਸੀਂ `AZURE_TENANT_ID` ਸੈੱਟ ਕੀਤਾ ਹੈ, ਤਾਂ ਇਸਦਾ ਮੇਲ ਖਾਣਾ ਲਾਜ਼ਮੀ ਹੈ। ਕਿਸੇ ਵੀ ਇੰਟਰਐਕਟਿਵ MFA ਜਾਂ ਸਹਿਮਤੀ ਪ੍ਰੌਂਪਟ ਨੂੰ ਪੂਰਾ ਕਰੋ। ਜੇ ਗਲਤੀ ਜਾਰੀ ਰਹਿੰਦੀ ਹੈ, ਤਾਂ ਇਸਦੀ ਜਾਂਚ ਲਈ ਖ਼ਾਸ AADSTS ਕੋਡ ਵਰਤੋ; ਨਵੀਂ ਡਾਇਰੈਕਟਰੀ ਬਣਾਉਣ ਨਾਲ ਮੌਜੂਦਾ ਪ੍ਰੋਜੈਕਟ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਮਿਲਦੀ।
+
+### 401 ਜਾਂ 403 PermissionDenied
+
+**401** ਦਾ ਆਮ ਤੌਰ 'ਤੇ ਮਤਲਬ ਹੈ ਕਿ ਸੇਵਾ ਨੇ ਟੋਕਨ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤਾ: [ਆਪਣਾ ਸੈੱਟਅੱਪ ਪੱਕਾ ਕਰੋ](#verify-your-setup) ਵਿੱਚ ਸਾਈਨ-ਇਨ, ਟੈਨੈਂਟ, ਪ੍ਰੋਜੈਕਟ endpoint ਅਤੇ ਟੋਕਨ audience ਜਾਂਚੋ। ਟੋਕਨ ਸਫਲਤਾਪੂਰਵਕ ਪ੍ਰਾਪਤ ਹੋਣ ਤੋਂ ਬਾਅਦ ਆਉਣ ਵਾਲੇ **403** ਦਾ ਆਮ ਤੌਰ 'ਤੇ ਮਤਲਬ ਹੈ ਕਿ ਸਾਈਨ-ਇਨ ਕੀਤੇ principal ਕੋਲ ਉਸ ਪ੍ਰੋਜੈਕਟ ਲਈ **Foundry User** ਦੀ ਭੂਮਿਕਾ ਨਹੀਂ ਹੈ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪ੍ਰਭਾਵੀ ਅਸਾਈਨਮੈਂਟ, ਸਕੋਪ ਅਤੇ ਲਾਗੂ ਹੋਣ ਵਿੱਚ ਲੱਗਣ ਵਾਲਾ ਸਮਾਂ ਜਾਂਚੋ। ਸਿੱਧੀ Azure OpenAI ਮਾਡਲ ਕਾਲ ਦਾ ਸਫਲ ਹੋਣਾ, Foundry Agent Service ਤੱਕ ਪਹੁੰਚ ਹੋਣ ਦਾ ਸਬੂਤ ਨਹੀਂ ਹੈ।
+
+### ਟਰਮੀਨਲ ਕੰਮ ਕਰਦਾ ਹੈ ਪਰ ਨੋਟਬੁੱਕ ਨਹੀਂ
+
+VS Code ਵਿੱਚ, **Select Kernel** ਵਰਤ ਕੇ ਉਹ Python ਵਾਤਾਵਰਣ ਚੁਣੋ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ `requirements.txt` ਇੰਸਟਾਲ ਕੀਤਾ ਹੈ। ਜੇ ਯਕੀਨ ਨਾ ਹੋਵੇ, ਤਾਂ ਨੋਟਬੁੱਕ ਵਿੱਚ `import sys; print(sys.executable)` ਜਾਂਚੋ। ਸਥਾਨਕ ਟਰਮੀਨਲ, ਰਿਮੋਟ ਕਰਨਲ ਅਤੇ Codespace ਵਿੱਚੋਂ ਹਰ ਇੱਕ ਦੇ CLI ਸੈਸ਼ਨ ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ। ਜਿੱਥੇ ਕਰਨਲ ਚੱਲਦਾ ਹੈ, ਉੱਥੇ ਸਾਈਨ ਇਨ ਕਰੋ, `.env` ਨੂੰ ਓਵਰਰਾਈਡ ਕਰਨ ਵਾਲੇ ਪੁਰਾਣੇ ਸ਼ੈੱਲ ਵੇਰੀਏਬਲ ਜਾਂਚੋ, ਕਰਨਲ ਮੁੜ ਚਾਲੂ ਕਰੋ ਅਤੇ ਪਹਿਲੇ ਸੈੱਲ ਤੋਂ ਮੁੜ ਚਲਾਓ। VS Code Azure ਖਾਤਾ `az account show` ਤੋਂ ਵੱਖਰਾ ਹੋ ਸਕਦਾ ਹੈ; ਇਹਨਾਂ ਨੋਟਬੁੱਕਾਂ ਵਿੱਚ ਜਾਣ-ਬੁੱਝ ਕੇ ਬਾਅਦ ਵਾਲੇ ਦੀ ਵਰਤੋਂ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।
+
+ਜੇ ਕੋਈ ਹੋਰ ਸੈਂਪਲ `DefaultAzureCredential` ਵਰਤਦਾ ਹੈ, ਤਾਂ [ਇਸਦੀ ਕ੍ਰੈਡੈਂਸ਼ਲ ਚੇਨ](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains), CLI ਤੋਂ ਪਹਿਲਾਂ ਵਾਤਾਵਰਣ ਵਿੱਚ ਸੰਰਚਿਤ service principal, managed identity ਜਾਂ ਕੈਸ਼ ਕੀਤੀ VS Code ਪਛਾਣ ਚੁਣ ਸਕਦੀ ਹੈ। ਜਾਂਚੋ ਕਿ ਕਿਹੜੀ ਪਛਾਣ ਕੋਲ ਪ੍ਰੋਜੈਕਟ ਦੀ ਭੂਮਿਕਾ ਹੈ। ਸਥਾਨਕ CLI-ਅਧਾਰਿਤ ਅਭਿਆਸ ਲਈ, ਅਣਚਾਹੀ ਪਛਾਣ ਨੂੰ ਇਜਾਜ਼ਤਾਂ ਦੇਣ ਦੀ ਬਜਾਏ `AzureCliCredential` ਵਰਤੋ।
+
+### Windows ਉੱਤੇ ਸਾਈਨ-ਇਨ ਵਿੰਡੋ ਅਸਫਲ ਹੁੰਦੀ ਹੈ ਜਾਂ ਰਿਮੋਟ ਤੌਰ 'ਤੇ ਨਹੀਂ ਖੁੱਲ੍ਹਦੀ
+
+Windows Web Account Manager (WAM) ਦੀ ਗਲਤੀ ਲਈ, ਬ੍ਰਾਊਜ਼ਰ ਰਾਹੀਂ ਸਾਈਨ-ਇਨ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ: `az config set core.enable_broker_on_windows=false` ਚਲਾਓ, ਫਿਰ `az login --tenant "<tenant-id>"`। WAM ਮੁੜ ਚਾਲੂ ਕਰਨ ਲਈ ਵਿਕਲਪ ਨੂੰ ਵਾਪਸ `true` ਉੱਤੇ ਸੈੱਟ ਕਰੋ। Codespaces, SSH ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਤੋਂ ਬਿਨਾਂ ਕਿਸੇ ਹੋਰ ਵਾਤਾਵਰਣ ਲਈ, `az login --tenant "<tenant-id>" --use-device-code` **ਰਿਮੋਟ ਟਰਮੀਨਲ ਵਿੱਚ** ਚਲਾਓ ਅਤੇ ਇਸਦੀਆਂ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ। [ਇੰਟਰਐਕਟਿਵ Azure CLI ਸਾਈਨ-ਇਨ](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest) ਵੇਖੋ।
+
+### macOS ਉੱਤੇ SSL ਸਰਟੀਫਿਕੇਟ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਦੀਆਂ ਗਲਤੀਆਂ
+
+ਜੇ ਤੁਸੀਂ macOS ਉੱਤੇ ਹੋ ਅਤੇ ਤੁਹਾਨੂੰ ਇਸ ਤਰ੍ਹਾਂ ਦੀ ਗਲਤੀ ਆਉਂਦੀ ਹੈ:
 
 ```plaintext
 ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
 ```
 
-ਇਹ macOS 'ਤੇ ਪਾਈਥਨ ਨਾਲ ਜਾਣੀ-ਪਹਚਾਣੀ ਸਮੱਸਿਆ ਹੈ ਜਿੱਥੇ ਸਿਸਟਮ SSL ਸਰਟੀਫਿਕੇਟ ਨਹੀਂ ਮੂਲ ਰੂਪ ਵਿੱਚ ਭਰੋਸੇਯੋਗ ਮੰਨੇ ਜਾਂਦੇ। ਹੇਠਾਂ ਦਿੱਤੇ ਹੱਲ ਕ੍ਰਮ ਵਿੱਚ ਕੋਸ਼ਿਸ਼ ਕਰੋ:
+ਇਹ macOS ਉੱਤੇ Python ਨਾਲ ਜੁੜੀ ਜਾਣੀ-ਪਛਾਣੀ ਸਮੱਸਿਆ ਹੈ, ਜਿਸ ਵਿੱਚ ਸਿਸਟਮ SSL ਸਰਟੀਫਿਕੇਟਾਂ ਨੂੰ ਆਪਣੇ-ਆਪ ਭਰੋਸੇਯੋਗ ਨਹੀਂ ਮੰਨਿਆ ਜਾਂਦਾ। ਹੇਠਾਂ ਦਿੱਤੇ ਹੱਲ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਅਜ਼ਮਾਓ:
 
-**ਵਿਕਲਪ 1: Python ਦਾ Install Certificates ਸਕ੍ਰਿਪਟ ਚਲਾਓ (ਸਿਫਾਰਸ਼ੀ)**
+**ਵਿਕਲਪ 1: Python ਦੀ Install Certificates ਸਕ੍ਰਿਪਟ ਚਲਾਓ (ਸਿਫ਼ਾਰਸ਼ ਕੀਤਾ ਗਿਆ)**
 
 ```bash
-# ਆਪਣੇ ਇੰਸਟਾਲ ਕੀਤੇ ਫਾਇਥਨ ਵਰਜਨ ਨਾਲ 3.XX ਨੂੰ ਬਦਲੋ (ਜਿਵੇਂ ਕਿ 3.12 ਜਾਂ 3.13):
+# Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**ਵਿਕਲਪ 2: ਆਪਣੇ ਨੋਟਬੁੱਕ ਵਿੱਚ `connection_verify=False` ਵਰਤੋਂ (ਸਿਰਫ GitHub Models ਨੋਟਬੁੱਕਾਂ ਲਈ)**
-
-ਪਾਠ 6 ਦੇ ਨੋਟਬੁੱਕ (`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`) ਵਿੱਚ ਇੱਕ ਟਿੱਪਣੀਦਾਰ ਹੱਲ ਮੌਜੂਦ ਹੈ। ਜਦੋਂ ਤੁਹਾਨੂੰ ਸਰਟੀਫਿਕੇਟ ਗਲਤੀਆਂ ਮਿਲਦੀਆਂ ਹਨ ਤਾਂ `connection_verify=False` ਨੂੰ ਅਣਟਿੱਪਣੀ ਕਰੋ:
-
-```python
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-    connection_verify=False,  # ਜੇ ਤੁਹਾਨੂੰ ਸਰਟੀਫਿਕੇਟ ਗਲਤੀਆਂ ਦਾ ਸਾਹਮਣਾ ਕਰਨਾ ਪਵੇ ਤਾਂ SSL ਵੈਰੀਫਿਕੇਸ਼ਨ ਨੂੰ ਅਯੋਗ ਕਰੋ
-)
-```
-
-> **⚠️ ਚੇਤਾਵਨੀ:** SSL ਤਸਦੀਕ ਨੂੰ ਅਣਜਾਣਾ ਕਰਨਾ (`connection_verify=False`) ਸੁਰੱਖਿਆ ਨੂੰ ਘਟਾ ਦਿੰਦਾ ਹੈ ਕਿਉਂਕਿ ਇਹ ਸਰਟੀਫਿਕੇਟ ਤਸਦੀਕ ਤੋਂ ਬਚਦਾ ਹੈ। ਇਸਨੂੰ ਸਿਰਫ ਵਿਕਾਸ ਦੇ ਵਾਤਾਵਰਣ ਵਿੱਚ ਤਕਲੀਫਹਾਰ ਹੱਲ ਵਜੋਂ ਵਰਤੋਂ। ਕਦੇ ਵੀ ਉਤਪਾਦਨ ਵਿੱਚ ਇਸ ਨੂੰ ਵਰਤੋਂ ਨਾ ਕਰੋ।
-
-**ਵਿਕਲਪ 3: `truststore` ਇੰਸਟਾਲ ਅਤੇ ਵਰਤੋਂ ਕਰੋ**
+**ਵਿਕਲਪ 2: `truststore` ਇੰਸਟਾਲ ਕਰਕੇ ਵਰਤੋ**
 
 ```bash
 pip install truststore
 ```
 
-ਫਿਰ ਆਪਣੇ ਨੋਟਬੁੱਕ ਜਾਂ ਸਕ੍ਰਿਪਟ ਦੇ ਸਿਰੇ ਉੱਤੇ ਇਹ ਸ਼ਾਮਲ ਕਰੋ ਜਦੋਂ ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਨੈੱਟਵਰਕ ਕਾਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ:
+ਫਿਰ, ਨੈੱਟਵਰਕ ਕਾਲਾਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੀ ਨੋਟਬੁੱਕ ਜਾਂ ਸਕ੍ਰਿਪਟ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ:
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## ਕਿੱਥੇ ਫਸੇ ਹੋ?
+## ਕਿਤੇ ਅਟਕ ਗਏ ਹੋ?
 
-ਜੇ ਤੁਸੀਂ ਇਸ ਸੈਟਅੱਪ ਨੂੰ ਚਲਾਉਂਦਿਆਂ ਕਿਸੇ ਵੀ ਸਮੱਸਿਆ ਦਾ ਸਾਹਮਣਾ ਕਰ ਰਹੇ ਹੋ, ਤਾਂ ਸਾਡੇ <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ ਜਾਂ <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">ਇੱਕ ਮੁੱਦਾ ਬਣਾਓ</a>।
+ਜੇ ਇਸ ਸੈੱਟਅੱਪ ਨੂੰ ਚਲਾਉਣ ਵਿੱਚ ਤੁਹਾਨੂੰ ਕੋਈ ਸਮੱਸਿਆ ਆਉਂਦੀ ਹੈ, ਤਾਂ ਸਾਡੇ <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> ਵਿੱਚ ਆਓ ਜਾਂ <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">ਸਮੱਸਿਆ ਦਰਜ ਕਰੋ</a>।
 
 ## ਅਗਲਾ ਪਾਠ
 
-ਤੁਸੀਂ ਹੁਣ ਇਸ ਕੋਰਸ ਲਈ ਕੋਡ ਚਲਾਉਣ ਲਈ ਤਿਆਰ ਹੋ। ਏਆਈ ਏਜੰਟਾਂ ਦੀ ਦੁਨੀਆ ਬਾਰੇ ਹੋਰ ਸਿਖਣ ਦੀ ਖੁਸ਼ੀ ਮਨਾਓ!
+ਹੁਣ ਤੁਸੀਂ ਇਸ ਕੋਰਸ ਲਈ ਕੋਡ ਚਲਾਉਣ ਲਈ ਤਿਆਰ ਹੋ। AI Agents ਦੀ ਦੁਨੀਆ ਬਾਰੇ ਹੋਰ ਸਿੱਖਣ ਦਾ ਆਨੰਦ ਮਾਣੋ!
 
-[AI ਏਜੰਟਾਂ ਅਤੇ ਏਜੰਟ ਉਪਯੋਗ ਮਾਮਲਿਆਂ ਨੂੰ ਪਰਚਿਆ](../01-intro-to-ai-agents/README.md)
+[AI Agents ਅਤੇ Agent ਵਰਤੋਂ ਦੇ ਮਾਮਲਿਆਂ ਨਾਲ ਜਾਣ-ਪਛਾਣ](../01-intro-to-ai-agents/README.md)
 
 ---
 

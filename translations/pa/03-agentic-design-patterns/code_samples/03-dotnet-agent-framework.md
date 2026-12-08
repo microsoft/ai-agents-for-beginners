@@ -1,153 +1,155 @@
-# 🎨 ਏਜੰਟਿਕ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨਜ਼ ਵਿਥ ਅਜ਼ਲਰ ਓਪਨਏਆਈ (Responses API) (.NET)
+# 🎨 Microsoft Foundry (Responses API) ਨਾਲ ਏਜੈਂਟਿਕ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ (.NET)
 
-## 📋 ਸਿੱਖਣ ਦੇ ਲਕਸ਼
+## 📋 ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼
 
-ਇਹ ਉਦਾਹਰਣ Microsoft Agent Framework ਨੂੰ .NET ਵਿੱਚ ਅਜ਼ਲਰ ਓਪਨਏਆਈ (Responses API) ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਨਾਲ ਵਰਤ ਕੇ ਬੁੱਧੀਮਾਨ ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਉਦਯੋਗ ਮਿਆਰੀ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨਜ਼ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਤੁਸੀਂ ਉਹ ਪੇਸ਼ਾਵਰ ਪੈਟਰਨ ਅਤੇ ਆਰਕੀਟੈਕਚਰਲ ਤਰੀਕੇ ਸਿੱਖੋਗੇ ਜੋ ਏਜੰਟਾਂ ਨੂੰ ਪ੍ਰੋਡਕਸ਼ਨ-ਤਿਆਰ, ਸੰਭਾਲਣ ਯੋਗ ਅਤੇ ਵੱਡੇ ਪੈਮਾਨੇ 'ਤੇ ਚਲਾਉਣ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ।
+ਇਹ ਉਦਾਹਰਨ Microsoft Foundry (Responses API) ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਨਾਲ .NET ਵਿੱਚ Microsoft Agent Framework ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਬੁੱਧੀਮਾਨ ਏਜੈਂਟ ਬਣਾਉਣ ਲਈ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਪੱਧਰ ਦੇ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦਿਖਾਉਂਦੀ ਹੈ। ਤੁਸੀਂ ਪੇਸ਼ੇਵਰ ਪੈਟਰਨਾਂ ਅਤੇ ਆਰਕੀਟੈਕਚਰਲ ਤਰੀਕਿਆਂ ਬਾਰੇ ਸਿੱਖੋਗੇ, ਜੋ ਏਜੈਂਟਾਂ ਨੂੰ ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਤਿਆਰ, ਸੰਭਾਲਣਯੋਗ ਅਤੇ ਸਕੇਲੇਬਲ ਬਣਾਉਂਦੇ ਹਨ।
 
-### ਉਦਯੋਗ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨਜ਼
+### ਐਂਟਰਪ੍ਰਾਈਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ
 
-- 🏭 **ਫੈਕਟਰੀ ਪੈਟਰਨ**: ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ ਨਾਲ ਮਿਆਰੀਕ੍ਰਿਤ ਏਜੰਟ ਬਣਾਉਣਾ
-- 🔧 **ਬਿਲਡਰ ਪੈਟਰਨ**: ਸਹਿਜ ਏਜੰਟ ਸੰਰਚਨਾ ਅਤੇ ਸੈਟਅਪ
-- 🧵 **ਥਰੇਡ-ਸੁਰੱਖਿਅਤ ਪੈਟਰਨਜ਼**: ਇਕੱਠਾ ਗੱਲਬਾਤ ਪ੍ਰਬੰਧਨ
-- 📋 **ਰਿਪਾਜ਼ਿਟਰੀ ਪੈਟਰਨ**: ਸੰਗਠਿਤ ਟੂਲ ਅਤੇ ਸਮਰੱਥਾ ਪ੍ਰਬੰਧਨ
+- 🏭 **ਫੈਕਟਰੀ ਪੈਟਰਨ**: ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ ਨਾਲ ਏਜੈਂਟ ਬਣਾਉਣ ਦਾ ਮਿਆਰੀਕ੍ਰਿਤ ਤਰੀਕਾ
+- 🔧 **ਬਿਲਡਰ ਪੈਟਰਨ**: ਫਲੂਐਂਟ ਏਜੈਂਟ ਕਨਫਿਗਰੇਸ਼ਨ ਅਤੇ ਸੈੱਟਅੱਪ
+- 🧵 **ਥ੍ਰੈੱਡ-ਸੁਰੱਖਿਅਤ ਪੈਟਰਨ**: ਸਮਕਾਲੀ ਗੱਲਬਾਤ ਦਾ ਪ੍ਰਬੰਧਨ
+- 📋 **ਰਿਪੋਜ਼ਟਰੀ ਪੈਟਰਨ**: ਟੂਲਾਂ ਅਤੇ ਸਮਰੱਥਾਵਾਂ ਦਾ ਵਿਵਸਥਿਤ ਪ੍ਰਬੰਧਨ
 
-## 🎯 .NET-ਖ਼ਾਸ ਆਰਕੀਟੈਕਚਰਲ ਫਾਇਦੇ
+## 🎯 .NET-ਵਿਸ਼ੇਸ਼ ਆਰਕੀਟੈਕਚਰਲ ਲਾਭ
 
-### ਉਦਯੋਗ ਫੀਚਰਜ਼
+### ਐਂਟਰਪ੍ਰਾਈਜ਼ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ
 
-- **ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ**: ਕੰਪਾਇਲ-ਟਾਈਮ ਵੈਰੀਫਿਕੇਸ਼ਨ ਅਤੇ ਇੰਟੈਲੀਸੈਂਸ ਸਹਾਇਤਾ
-- **ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ**: ਅੰਦਰੂਨੀ DI ਕੰਟੇਨਰ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
-- **ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ**: IConfiguration ਅਤੇ ਓਪਸ਼ਨ ਪੈਟਰਨਜ਼
-- **Async/Await**: ਪ੍ਰਮੁੱਖ ਅਸਿੰਕ੍ਰੋਨਸ ਪ੍ਰੋਗ੍ਰਾਮਿੰਗ ਸਹਾਇਤਾ
+- **ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ**: ਕੰਪਾਈਲ-ਸਮੇਂ ਦੀ ਜਾਂਚ ਅਤੇ IntelliSense ਸਹਾਇਤਾ
+- **ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ**: ਬਿਲਟ-ਇਨ DI ਕੰਟੇਨਰ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
+- **ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ**: IConfiguration ਅਤੇ Options ਪੈਟਰਨ
+- **Async/Await**: ਅਸਿੰਕ੍ਰੋਨਸ ਪ੍ਰੋਗਰਾਮਿੰਗ ਲਈ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਸਹਾਇਤਾ
 
-### ਪ੍ਰੋਡਕਸ਼ਨ-ਤਿਆਰ ਪੈਟਰਨਜ਼
+### ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਤਿਆਰ ਪੈਟਰਨ
 
-- **ਲਾਗਿੰਗ ਇੰਟੀਗ੍ਰੇਸ਼ਨ**: ILogger ਅਤੇ ਸੰਰਚਿਤ ਲਾਗਿੰਗ ਸਹਾਇਤਾ
-- **ਹੈਲਥ ਚੈੱਕਸ**: ਅੰਦਰੂਨੀ ਮਾਨੀਟਰੀੰਗ ਅਤੇ ਡਾਇਗਨੋਸਟਿਕਸ
-- **ਕਨਫਿਗਰੇਸ਼ਨ ਵੈਰੀਫਿਕੇਸ਼ਨ**: ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ ਨਾਲ ਡੇਟਾ ਪਰ ਅਨੇਕਸ਼ਨ
-- **ਐਰਰ ਹੈਂਡਲਿੰਗ**: ਸੰਰਚਿਤ ਐਕਸਪਸ਼ਨ ਪ੍ਰਬੰਧਨ
+- **ਲੌਗਿੰਗ ਇੰਟੀਗ੍ਰੇਸ਼ਨ**: ILogger ਅਤੇ ਸੰਰਚਿਤ ਲੌਗਿੰਗ ਦੀ ਸਹਾਇਤਾ
+- **ਹੈਲਥ ਚੈੱਕ**: ਬਿਲਟ-ਇਨ ਨਿਗਰਾਨੀ ਅਤੇ ਡਾਇਗਨੌਸਟਿਕਸ
+- **ਕਨਫਿਗਰੇਸ਼ਨ ਵੈਲੀਡੇਸ਼ਨ**: ਡੇਟਾ ਐਨੋਟੇਸ਼ਨਾਂ ਨਾਲ ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ
+- **ਗਲਤੀ ਸੰਭਾਲ**: ਸੰਰਚਿਤ ਅਪਵਾਦ ਪ੍ਰਬੰਧਨ
 
-## 🔧 ਤਕਨਾਲੋਜੀਕ ਆਰਕੀਟੈਕਚਰ
+## 🔧 ਤਕਨੀਕੀ ਆਰਕੀਟੈਕਚਰ
 
-### ਮੂਲ .NET ਕੰਪੋਨੈਂਟਸ
+### ਮੁੱਖ .NET ਕੰਪੋਨੈਂਟ
 
-- **Microsoft.Extensions.AI**: ਇਕਜੁੱਟ AI ਸੇਵਾ ਅਭਿਧਾਰਣਾ
-- **Microsoft.Agents.AI**: ਉਦਯੋਗ ਏਜੰਟ ਵਿਵਸਥਾ ਢਾਂਚਾ
-- **Azure OpenAI (Responses API)**: ਉੱਚ-ਕਾਰਗਰ API ਕਲੀਅੰਟ ਪੈਟਰਨਜ਼
+- **Microsoft.Extensions.AI**: ਇਕਸਾਰ AI ਸੇਵਾ ਐਬਸਟਰੈਕਸ਼ਨ
+- **Microsoft.Agents.AI**: ਐਂਟਰਪ੍ਰਾਈਜ਼ ਏਜੈਂਟ ਆਰਕੈਸਟ੍ਰੇਸ਼ਨ ਫਰੇਮਵਰਕ
+- **Microsoft Foundry (Responses API)**: ਉੱਚ-ਕਾਰਗੁਜ਼ਾਰੀ ਵਾਲੇ API ਕਲਾਇੰਟ ਪੈਟਰਨ
 - **ਕਨਫਿਗਰੇਸ਼ਨ ਸਿਸਟਮ**: appsettings.json ਅਤੇ ਵਾਤਾਵਰਣ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
 
-### ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਲਾਗੂ ਕਰਨਾ
+### ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦੀ ਲਾਗੂਕਰਨ
 
 ```mermaid
 graph LR
-    A[IServiceCollection] --> B[ਏਜੰਟ ਬਿਲਡਰ]
-    B --> C[ਸੰਰਚਨਾ]
-    C --> D[ਟੂਲ ਰਜਿਸਟਰੀ]
-    D --> E[ਏਆਈ ਏਜੰਟ]
+    A[IServiceCollection] --> B[Agent Builder]
+    B --> C[Configuration]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
 
-## 🏗️ ਉਦਯੋਗ ਪੈਟਰਨਜ਼ ਦਿਖਾਏ ਗਏ
+## 🏗️ ਦਿਖਾਏ ਗਏ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਪੈਟਰਨ
 
-### 1. **ਸਿਰਜਣਹਾਰ ਪੈਟਰਨਜ਼**
+### 1. **ਸਿਰਜਣਾਤਮਕ ਪੈਟਰਨ**
 
-- **ਏਜੰਟ ਫੈਕਟਰੀ**: ਕੇਂਦਰੀਕ੍ਰਿਤ ਏਜੰਟ ਬਣਾਉਣਾ ਮੇਲ ਖਾਂਦੇ ਸੈਟਅਪ ਨਾਲ
-- **ਬਿਲਡਰ ਪੈਟਰਨ**: ਜਟਿਲ ਏਜੰਟ ਸੰਰਚਨਾ ਲਈ ਸਹਿਜ API
-- **ਸਿੰਗਲਟਨ ਪੈਟਰਨ**: ਸਾਂਝਾ ਸੰਸਾਧਨ ਅਤੇ ਸੈਟਅਪ ਪ੍ਰਬੰਧਨ
-- **ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ**: ਢੀਲੀ ਜੋੜਤੋੜ ਅਤੇ ਟੈਸਟ ਕਰਨ ਯੋਗਤਾ
+- **ਏਜੈਂਟ ਫੈਕਟਰੀ**: ਇਕਸਾਰ ਕਨਫਿਗਰੇਸ਼ਨ ਨਾਲ ਏਜੈਂਟ ਬਣਾਉਣ ਦਾ ਕੇਂਦਰੀਕ੍ਰਿਤ ਤਰੀਕਾ
+- **ਬਿਲਡਰ ਪੈਟਰਨ**: ਗੁੰਝਲਦਾਰ ਏਜੈਂਟ ਕਨਫਿਗਰੇਸ਼ਨ ਲਈ ਫਲੂਐਂਟ API
+- **ਸਿੰਗਲਟਨ ਪੈਟਰਨ**: ਸਾਂਝੇ ਸਰੋਤ ਅਤੇ ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ
+- **ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ**: ਢਿੱਲਾ ਜੋੜ ਅਤੇ ਟੈਸਟ ਕਰਨ ਦੀ ਸਮਰੱਥਾ
 
-### 2. **ਵਹਿਬਹਾਰਕ ਪੈਟਰਨਜ਼**
+### 2. **ਵਿਹਾਰਕ ਪੈਟਰਨ**
 
-- **ਸਟ੍ਰੈਟਜੀ ਪੈਟਰਨ**: ਬਦਲ ਸਕਣ ਵਾਲੀਆਂ ਟੂਲ ਚਾਲੂ ਕਰਨ ਵਾਲੀਆਂ ਰਣਨੀਤੀਆਂ
-- **ਕਮਾਂਡ ਪੈਟਰਨ**: ਏਜੰਟ ਕਾਰਜਾਂ ਦੀਆਂ ਪੇਕਜਦਾਰ ਵਿਧੀਆਂ ਨਾਲ ਅਣਡੂ/ਰੀਡੂ
-- **ਓਬਜ਼ਰਵਰ ਪੈਟਰਨ**: ਘਟਨਾ-ਚਲਿਤ ਏਜੰਟ ਜੀਵਨਚੱਕਰ ਪ੍ਰਬੰਧਨ
-- **ਟੈਮਪਲੇਟ ਮੈਥਡ**: ਮਿਆਰੀਕ੍ਰਿਤ ਏਜੰਟ ਕਾਰਜ ਪ੍ਰਵਾਹ
+- **ਸਟ੍ਰੈਟਜੀ ਪੈਟਰਨ**: ਬਦਲ ਕੇ ਵਰਤੀਆਂ ਜਾ ਸਕਣ ਵਾਲੀਆਂ ਟੂਲ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਰਣਨੀਤੀਆਂ
+- **ਕਮਾਂਡ ਪੈਟਰਨ**: ਅਨਡੂ/ਰੀਡੂ ਸਹਾਇਤਾ ਵਾਲੀਆਂ ਸਮੇਟੀਆਂ ਹੋਈਆਂ ਏਜੈਂਟ ਕਾਰਵਾਈਆਂ
+- **ਆਬਜ਼ਰਵਰ ਪੈਟਰਨ**: ਇਵੈਂਟ-ਅਧਾਰਿਤ ਏਜੈਂਟ ਲਾਈਫਸਾਈਕਲ ਪ੍ਰਬੰਧਨ
+- **ਟੈਂਪਲੇਟ ਮੈਥਡ**: ਮਿਆਰੀਕ੍ਰਿਤ ਏਜੈਂਟ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਵਰਕਫਲੋ
 
-### 3. **ਸੰਰਚਨਾਤਮਕ ਪੈਟਰਨਜ਼**
+### 3. **ਸੰਰਚਨਾਤਮਕ ਪੈਟਰਨ**
 
-- **ਐਡਾਪਟਰ ਪੈਟਰਨ**: ਅਜ਼ਲਰ ਓਪਨਏਆਈ (Responses API) ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲੇਅਰ
-- **ਡੀਕੋਰੇਟਰ ਪੈਟਰਨ**: ਏਜੰਟ ਸਮਰੱਥਾ ਵਾਧਾ
-- **ਫ਼ੇਸੇਡ ਪੈਟਰਨ**: ਆਸਾਨ ਏਜੰਟ ਇੰਟਰਐਕਸ਼ਨ ਇੰਟਰਫੇਸ
-- **ਪ੍ਰੋਕਸੀ ਪੈਟਰਨ**: ਪੱਤਲਾ ਲੋਡਿੰਗ ਅਤੇ ਕੈਸ਼ਿੰਗ ਕਾਰਗੁਜ਼ਾਰੀ ਲਈ
+- **ਅਡੈਪਟਰ ਪੈਟਰਨ**: Microsoft Foundry (Responses API) ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲੇਅਰ
+- **ਡੈਕੋਰੇਟਰ ਪੈਟਰਨ**: ਏਜੈਂਟ ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਵਿੱਚ ਵਾਧਾ
+- **ਫੈਸਾਡ ਪੈਟਰਨ**: ਏਜੈਂਟ ਨਾਲ ਇੰਟਰੈਕਸ਼ਨ ਲਈ ਸਰਲ ਇੰਟਰਫੇਸ
+- **ਪ੍ਰੌਕਸੀ ਪੈਟਰਨ**: ਕਾਰਗੁਜ਼ਾਰੀ ਲਈ ਲੇਜ਼ੀ ਲੋਡਿੰਗ ਅਤੇ ਕੈਸ਼ਿੰਗ
 
-## 📚 .NET ਡਿਜ਼ਾਈਨ ਪ੍ਰਿੰਸੀਪਲਜ਼
+## 📚 .NET ਡਿਜ਼ਾਈਨ ਸਿਧਾਂਤ
 
-### SOLID ਅਸੂਲ
+### SOLID ਸਿਧਾਂਤ
 
-- **ਸਿੰਗਲ ਜ਼ਿੰਮੇਵਾਰੀ**: ਹਰ ਕੰਪੋਨੈਂਟ ਦਾ ਇੱਕ ਸਪਸ਼ਟ ਉਦੇਸ਼
-- **ਖੁੱਲਾ/ਬੰਦ**: ਬਿਨਾ ਬਦਲਾਅ ਦੇ ਵਧਾਇਆ ਜਾ ਸਕਦਾ ਹੈ
-- **ਲਿਸਕਵ ਸਬਸਟਿਟੂਸ਼ਨ**: ਇੰਟਰਫੇਸ-ਆਧਾਰਿਤ ਟੂਲ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ
-- **ਇੰਟਰਫੇਸ ਵਿਭਾਜਨ**: ਧਿਆਨ ਕੇਂਦ੍ਰਿਤ, ਸੰਗਠਿਤ ਇੰਟਰਫੇਸ
-- **ਡਿਪੈਂਡੈਂਸੀ ਇਨਵਰਜ਼ਨ**: ਅਭਿਧਾਰਣਾ ਤੇ ਨਿਰਭਰਤਾ, ਨਾ ਕਿ ਕਾਂਕ੍ਰੀਟ ਤੇ
+- **ਇਕਹਿਰੀ ਜ਼ਿੰਮੇਵਾਰੀ**: ਹਰ ਕੰਪੋਨੈਂਟ ਦਾ ਇੱਕ ਸਪਸ਼ਟ ਉਦੇਸ਼ ਹੁੰਦਾ ਹੈ
+- **ਓਪਨ/ਕਲੋਜ਼ਡ**: ਸੋਧ ਕੀਤੇ ਬਿਨਾਂ ਵਿਸਤਾਰਯੋਗ
+- **ਲਿਸਕੋਵ ਸਬਸਟੀਟਿਊਸ਼ਨ**: ਇੰਟਰਫੇਸ-ਅਧਾਰਿਤ ਟੂਲ ਲਾਗੂਕਰਨ
+- **ਇੰਟਰਫੇਸ ਸੈਗ੍ਰਿਗੇਸ਼ਨ**: ਕੇਂਦ੍ਰਿਤ, ਇਕਸਾਰ ਇੰਟਰਫੇਸ
+- **ਡਿਪੈਂਡੈਂਸੀ ਇਨਵਰਸ਼ਨ**: ਐਬਸਟਰੈਕਸ਼ਨਾਂ ’ਤੇ ਨਿਰਭਰ ਕਰੋ, ਠੋਸ ਲਾਗੂਕਰਨਾਂ ’ਤੇ ਨਹੀਂ
 
-### ਸਾਫ ਸਾਂਝਾ ਢਾਂਚਾ
+### ਕਲੀਨ ਆਰਕੀਟੈਕਚਰ
 
-- **ਡੋਮੇਨ ਲੇਅਰ**: ਮੁੱਖ ਏਜੰਟ ਅਤੇ ਟੂਲ ਅਭਿਧਾਰਣਾ
-- **ਐਪਲੀਕੇਸ਼ਨ ਲੇਅਰ**: ਏਜੰਟ ਵਿਵਸਥਾ ਅਤੇ ਕਾਰਜਪ੍ਰਣਾਲੀ
-- **ਇੰਫ੍ਰਾਸਟ੍ਰਕਚਰ ਲੇਅਰ**: ਅਜ਼ਲਰ ਓਪਨਏਆਈ (Responses API) ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਅਤੇ ਬਾਹਰੀ ਸੇਵਾਵਾਂ
-- **ਪ੍ਰਿਜੈਂਟੇਸ਼ਨ ਲੇਅਰ**: ਉਪਭੋਗਤਾ ਇੰਟਰਐਕਸ਼ਨ ਅਤੇ ਜਵਾਬ ਫਾਰਮੈਟਿੰਗ
+- **ਡੋਮੇਨ ਲੇਅਰ**: ਮੁੱਖ ਏਜੈਂਟ ਅਤੇ ਟੂਲ ਐਬਸਟਰੈਕਸ਼ਨ
+- **ਐਪਲੀਕੇਸ਼ਨ ਲੇਅਰ**: ਏਜੈਂਟ ਆਰਕੈਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਵਰਕਫਲੋ
+- **ਇੰਫ੍ਰਾਸਟ੍ਰਕਚਰ ਲੇਅਰ**: Microsoft Foundry (Responses API) ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਅਤੇ ਬਾਹਰੀ ਸੇਵਾਵਾਂ
+- **ਪ੍ਰੈਜ਼ੈਂਟੇਸ਼ਨ ਲੇਅਰ**: ਵਰਤੋਂਕਾਰ ਨਾਲ ਇੰਟਰੈਕਸ਼ਨ ਅਤੇ ਜਵਾਬ ਦੀ ਫਾਰਮੈਟਿੰਗ
 
-## 🔒 ਉਦਯੋਗ ਦੇ ਵਿਚਾਰ
+## 🔒 ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੰਬੰਧੀ ਵਿਚਾਰ
 
 ### ਸੁਰੱਖਿਆ
 
-- **ਕ੍ਰੈਡੈਂਸ਼ਲ ਪ੍ਰਬੰਧਨ**: IConfiguration ਨਾਲ ਸੁਰੱਖਿਅਤ API ਕੁੰਜੀ ਸੰਭਾਲ
-- **ਇਨਪੁੱਟ ਵੈਰੀਫਿਕੇਸ਼ਨ**: ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ ਅਤੇ ਡੇਟਾ ਪਰ ਅਨੇਕਸ਼ਨ ਜाँच
-- **ਆਉਟਪੁੱਟ ਸੇਨਿਟਾਈਜੇਸ਼ਨ**: ਸੁਰੱਖਿਅਤ ਜਵਾਬ ਪ੍ਰਕਿਰਿਆ ਅਤੇ ਛਾਂਟ
-- **ਆਡਿਟ ਲਾਗਿੰਗ**: ਪੂਰੀ ਕਾਰਜਵਾਹੀ ਟ੍ਰੈਕਿੰਗ
+- **ਕ੍ਰੈਡੈਂਸ਼ਲ ਪ੍ਰਬੰਧਨ**: IConfiguration ਨਾਲ API ਕੁੰਜੀ ਦੀ ਸੁਰੱਖਿਅਤ ਸੰਭਾਲ
+- **ਇਨਪੁੱਟ ਵੈਲੀਡੇਸ਼ਨ**: ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ ਅਤੇ ਡੇਟਾ ਐਨੋਟੇਸ਼ਨ ਵੈਲੀਡੇਸ਼ਨ
+- **ਆਉਟਪੁੱਟ ਸੈਨੀਟਾਈਜ਼ੇਸ਼ਨ**: ਜਵਾਬਾਂ ਦੀ ਸੁਰੱਖਿਅਤ ਪ੍ਰੋਸੈਸਿੰਗ ਅਤੇ ਫਿਲਟਰਿੰਗ
+- **ਆਡਿਟ ਲੌਗਿੰਗ**: ਕਾਰਵਾਈਆਂ ਦੀ ਵਿਆਪਕ ਟ੍ਰੈਕਿੰਗ
 
 ### ਕਾਰਗੁਜ਼ਾਰੀ
 
-- **ਅਸਿੰਕ ਪੈਟਰਨਜ਼**: ਗੈਰ-ਬੇਰੋਕ I/O ਓਪਰੇਸ਼ਨ
-- **ਕਨੈਕਸ਼ਨ ਪੂਲਿੰਗ**: ਪ੍ਰਭਾਵਸ਼ਾਲੀ HTTP ਕਲੀਅੰਟ ਪ੍ਰਬੰਧਨ
-- **ਕੈਸ਼ਿੰਗ**: ਬਿਹਤਰ ਕਾਰਗੁਜ਼ਾਰੀ ਲਈ ਜਵਾਬ ਕੈਸ਼ਿੰਗ
-- **ਸੰਸਾਧਨ ਪ੍ਰਬੰਧਨ**: ਠੀਕ ਢੰਗ ਨਾਲ ਖਤਮ ਕਰਨ ਅਤੇ ਸਾਫ਼-ਸੁਥਰਾ ਕਰਨ ਦੇ ਤਰੀਕੇ
+- **ਅਸਿੰਕ੍ਰੋਨਸ ਪੈਟਰਨ**: ਬਲੌਕ ਨਾ ਕਰਨ ਵਾਲੀਆਂ I/O ਕਾਰਵਾਈਆਂ
+- **ਕਨੈਕਸ਼ਨ ਪੂਲਿੰਗ**: HTTP ਕਲਾਇੰਟਾਂ ਦਾ ਕੁਸ਼ਲ ਪ੍ਰਬੰਧਨ
+- **ਕੈਸ਼ਿੰਗ**: ਬਿਹਤਰ ਕਾਰਗੁਜ਼ਾਰੀ ਲਈ ਜਵਾਬਾਂ ਦੀ ਕੈਸ਼ਿੰਗ
+- **ਸਰੋਤ ਪ੍ਰਬੰਧਨ**: ਸਰੋਤਾਂ ਨੂੰ ਸਹੀ ਢੰਗ ਨਾਲ ਨਿਪਟਾਉਣ ਅਤੇ ਸਾਫ਼ ਕਰਨ ਦੇ ਪੈਟਰਨ
 
-### ਸਕੇਲਬਿਲਟੀ
+### ਸਕੇਲੇਬਿਲਟੀ
 
-- **ਥਰੇਡ ਸੁਰੱਖਿਆ**: ਇਕੱਠੇ ਏਜੰਟ ਕਾਰਜ ਨੂੰ ਸਹਿਯੋਗ
-- **ਸੰਸਾਧਨ ਪੁਲਿੰਗ**: ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਸੰਸਾਧਨ ਉਪਯੋਗ
-- **ਲੋਡ ਪ੍ਰਬੰਧਨ**: ਦਰ ਸੀਮਾ ਅਤੇ ਬੈਕਪ੍ਰੈਸ਼ਰ ਸੰਭਾਲ
-- **ਮਾਨੀਟਰੀੰਗ**: ਕਾਰਗੁਜ਼ਾਰੀ ਮਾਪਦੰਡ ਅਤੇ ਹੈਲਥ ਚੈੱਕਸ
+- **ਥ੍ਰੈੱਡ ਸੁਰੱਖਿਆ**: ਸਮਕਾਲੀ ਏਜੈਂਟ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਦੀ ਸਹਾਇਤਾ
+- **ਸਰੋਤ ਪੂਲਿੰਗ**: ਸਰੋਤਾਂ ਦੀ ਕੁਸ਼ਲ ਵਰਤੋਂ
+- **ਲੋਡ ਪ੍ਰਬੰਧਨ**: ਰੇਟ ਲਿਮਿਟਿੰਗ ਅਤੇ ਬੈਕਪ੍ਰੈਸ਼ਰ ਸੰਭਾਲ
+- **ਨਿਗਰਾਨੀ**: ਕਾਰਗੁਜ਼ਾਰੀ ਮੈਟ੍ਰਿਕਸ ਅਤੇ ਹੈਲਥ ਚੈੱਕ
 
-## 🚀 ਪ੍ਰੋਡਕਸ਼ਨ ਡਿਪਲੋਇਮੈਂਟ
+## 🚀 ਪ੍ਰੋਡਕਸ਼ਨ ਡਿਪਲੌਇਮੈਂਟ
 
-- **ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ**: ਵਾਤਾਵਰਣ-ਖ਼ਾਸ ਸੈਟਿੰਗਜ਼
-- **ਲਾਗਿੰਗ ਰਣਨੀਤੀ**: ਸੰਰਚਿਤ ਲਾਗਿੰਗ ਨਾਲ ਸਬੰਧਿਤ ID ਗਣਾ ਕੇ
-- **ਐਰਰ ਹੈਂਡਲਿੰਗ**: ਵਿਸ਼ਵਸਨੀਯ ਐਕਸਪਸ਼ਨ ਹੈਂਡਲਿੰਗ ਅਤੇ ਠੀਕ ਉੱਥਾਰ
-- **ਮਾਨੀਟਰੀੰਗ**: ਐਪਲੀਕੇਸ਼ਨ ਇਨਸਾਈਟਸ ਅਤੇ ਕਾਰਗੁਜ਼ਾਰੀ ਗਿਣਤੀਆਂ
-- **ਟੈਸਟਿੰਗ**: ਯੂਨਿਟ ਟੈਸਟ, ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਟੈਸਟ, ਅਤੇ ਲੋਡ ਟੈਸਟਿੰਗ ਪੈਟਰਨਜ਼
+- **ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ**: ਵਾਤਾਵਰਣ-ਵਿਸ਼ੇਸ਼ ਸੈਟਿੰਗਾਂ
+- **ਲੌਗਿੰਗ ਰਣਨੀਤੀ**: ਕੋਰਲੇਸ਼ਨ ID ਨਾਲ ਸੰਰਚਿਤ ਲੌਗਿੰਗ
+- **ਗਲਤੀ ਸੰਭਾਲ**: ਢੁਕਵੀਂ ਰਿਕਵਰੀ ਨਾਲ ਗਲੋਬਲ ਅਪਵਾਦ ਸੰਭਾਲ
+- **ਨਿਗਰਾਨੀ**: ਐਪਲੀਕੇਸ਼ਨ ਇਨਸਾਈਟਸ ਅਤੇ ਕਾਰਗੁਜ਼ਾਰੀ ਕਾਊਂਟਰ
+- **ਟੈਸਟਿੰਗ**: ਯੂਨਿਟ ਟੈਸਟ, ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਟੈਸਟ ਅਤੇ ਲੋਡ ਟੈਸਟਿੰਗ ਪੈਟਰਨ
 
-.NET ਨਾਲ ਉਦਯੋਗ-ਮਿਆਰੀ ਬੁੱਧੀਮਾਨ ਏਜੰਟ ਬਨਾਉਣ ਲਈ ਤਿਆਰ? ਆਓ ਕੁਝ ਮਜ਼ਬੂਤ ਤਰੀਕਿਆਂ ਨਾਲ ਆਰਕੀਟੈਕਟ ਕਰੀਏ! 🏢✨
+.NET ਨਾਲ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਪੱਧਰ ਦੇ ਬੁੱਧੀਮਾਨ ਏਜੈਂਟ ਬਣਾਉਣ ਲਈ ਤਿਆਰ ਹੋ? ਆਓ ਕੁਝ ਮਜ਼ਬੂਤ ਆਰਕੀਟੈਕਟ ਕਰੀਏ! 🏢✨
 
-## 🚀 ਸ਼ੁਰੂਆਤ ਕਰਨਾ
+## 🚀 ਸ਼ੁਰੂਆਤ
 
-### ਲੋੜੀਂਦੇ ਤੱਤ
+ਇਸ ਨਮੂਨੇ ਦੇ ਏਜੈਂਟ ਪ੍ਰੋਸੈਸ ਦੇ ਅੰਦਰ ਚੱਲਦੇ ਹਨ। ਮਾਡਲ ਇਨਫਰੈਂਸ ਲਈ ਇਹ ਪ੍ਰੋਜੈਕਟ Responses API ਨੂੰ ਕਾਲ ਕਰਦੇ ਹਨ; ਇਹ Foundry ਵਿੱਚ ਰਜਿਸਟਰ ਕੀਤੇ ਏਜੈਂਟ ਸੰਸਕਰਣ ਨਹੀਂ ਹਨ। ਪਿੰਨ ਕੀਤੇ SDK ਪੈਕੇਜਾਂ ਵਿੱਚ Responses ਅਤੇ ਟੂਲ ਦੀਆਂ ਕੁਝ ਕਿਸਮਾਂ ਨੂੰ ਪ੍ਰਯੋਗਾਤਮਕ ਦਰਸਾਇਆ ਗਿਆ ਹੈ; ਉਦਾਹਰਨਾਂ ਇਨ੍ਹਾਂ ਡਾਇਗਨੌਸਟਿਕਸ ਲਈ ਸਪਸ਼ਟ ਤੌਰ ’ਤੇ opt in ਕਰਦੀਆਂ ਹਨ।
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ਜਾਂ ਉੱਤੇ
-- [ਅਜ਼ੁਰ ਸਬਸਕ੍ਰਿਪਸ਼ਨ](https://azure.microsoft.com/free/) ਜਿਸ ਵਿੱਚ ਅਜ਼ਲਰ ਓਪਨਏਆਈ ਸਾਧਨ ਅਤੇ ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ ਹੈ
-- [ਅਜ਼ਲਰ CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ
+### ਪੂਰਵ-ਲੋੜਾਂ
 
-### ਲੋੜੀਂਦੇ ਵਾਤਾਵਰਣ ਵਿਕਲਪ
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ਜਾਂ ਇਸ ਤੋਂ ਉੱਚਾ ਸੰਸਕਰਣ
+- Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਅਤੇ Responses-ਸਮਰੱਥ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਵਾਲੀ [Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ
+
+### ਲੋੜੀਂਦੇ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# ਫਿਰ ਸਾਈਨ ਇਨ ਕਰੋ ਤਾਂ ਜੋ AzureCliCredential ਟੋਕਨ ਪ੍ਰਾਪਤ ਕਰ ਸਕੇ
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# پاور شیل
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# پھر سائن ان کریں تاکہ AzureCliCredential ٹوکن حاصل کر سکے
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### ਉਦਾਹਰਣ ਕੋਡ
+### ਨਮੂਨਾ ਕੋਡ
 
-ਕੋਡ ਉਦਾਹਰਣ ਚਲਾਉਣ ਲਈ,
+ਕੋਡ ਉਦਾਹਰਨ ਚਲਾਉਣ ਲਈ,
 
 ```bash
 # zsh/bash
@@ -155,130 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-ਜਾਂ dotnet CLI ਵਰਤੋਂ ਕਰਕੇ:
+ਜਾਂ dotnet CLI ਦੀ ਵਰਤੋਂ ਕਰਕੇ:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-ਪੂਰਾ ਕੋਡ ਵੇਖਣ ਲਈ [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) ਨੂੰ ਦੇਖੋ।
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+ਪੂਰੇ ਕੋਡ ਲਈ [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) ਵੇਖੋ।
 
 ---
 

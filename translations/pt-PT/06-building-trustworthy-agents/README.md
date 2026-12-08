@@ -1,44 +1,44 @@
-[![Agentes de IA Confiáveis](../../../translated_images/pt-PT/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Agentes de IA fiáveis](../../../translated_images/pt-PT/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
 > _(Clique na imagem acima para ver o vídeo desta lição)_
 
-# Construindo Agentes de IA Confiáveis
+# Criar agentes de IA fiáveis
 
 ## Introdução
 
-Esta lição vai cobrir:
+Esta lição abordará:
 
-- Como construir e implementar Agentes de IA seguros e eficazes
-- Considerações importantes de segurança ao desenvolver Agentes de IA.
-- Como manter a privacidade dos dados e dos utilizadores ao desenvolver Agentes de IA.
+- Como criar e implementar agentes de IA seguros e eficazes
+- Considerações de segurança importantes ao desenvolver agentes de IA.
+- Como manter a privacidade dos dados e dos utilizadores ao desenvolver agentes de IA.
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-Após completar esta lição, você saberá como:
+Após concluir esta lição, saberá como:
 
-- Identificar e mitigar riscos na criação de Agentes de IA.
-- Implementar medidas de segurança para garantir que os dados e acessos são geridos corretamente.
-- Criar Agentes de IA que preservem a privacidade dos dados e proporcionem uma experiência de utilizador de qualidade.
+- Identificar e mitigar riscos ao criar agentes de IA.
+- Implementar medidas de segurança para garantir que os dados e o acesso são geridos corretamente.
+- Criar agentes de IA que protejam a privacidade dos dados e proporcionem uma experiência de utilização de qualidade.
 
 ## Segurança
 
-Vamos primeiro olhar para a criação de aplicações agenticas seguras. Segurança significa que o agente de IA atua conforme projetado. Como construtores de aplicações agenticas, temos métodos e ferramentas para maximizar a segurança:
+Comecemos por analisar a criação de aplicações agênticas seguras. Segurança significa que o agente de IA funciona conforme concebido. Enquanto criadores de aplicações agênticas, dispomos de métodos e ferramentas para maximizar a segurança:
 
-### Construindo uma Estrutura de Mensagem de Sistema
+### Criar uma estrutura de mensagens de sistema
 
-Se alguma vez construiu uma aplicação de IA usando Modelos de Linguagem Grande (LLMs), sabe a importância de criar um prompt ou mensagem de sistema robusta. Estes prompts estabelecem as regras meta, instruções e diretrizes para como o LLM irá interagir com o utilizador e os dados.
+Se alguma vez criou uma aplicação de IA com modelos de linguagem de grande dimensão (LLMs), conhece a importância de conceber um prompt ou uma mensagem de sistema robustos. Estes prompts estabelecem as metarregras, instruções e diretrizes que determinam a forma como o LLM irá interagir com o utilizador e os dados.
 
-Para Agentes de IA, o prompt do sistema é ainda mais importante, pois os Agentes de IA vão necessitar de instruções altamente específicas para completar as tarefas que projetámos para eles.
+No caso dos agentes de IA, o prompt de sistema é ainda mais importante, uma vez que os agentes de IA precisam de instruções altamente específicas para concluir as tarefas que concebemos para eles.
 
-Para criar prompts escaláveis, podemos usar uma estrutura de mensagem de sistema para construir um ou mais agentes na nossa aplicação:
+Para criar prompts de sistema escaláveis, podemos utilizar uma estrutura de mensagens de sistema para criar um ou mais agentes na nossa aplicação:
 
-![Construindo uma Estrutura de Mensagem de Sistema](../../../translated_images/pt-PT/system-message-framework.3a97368c92d11d68.webp)
+![Criar uma estrutura de mensagens de sistema](../../../translated_images/pt-PT/system-message-framework.3a97368c92d11d68.webp)
 
-#### Passo 1: Criar uma Mensagem Meta do Sistema 
+#### Passo 1: Criar uma mensagem de metassistema 
 
-O meta prompt será usado por um LLM para gerar os prompts do sistema para os agentes que criamos. Projetamo-lo como um template para que possamos criar múltiplos agentes eficientemente, se necessário.
+O metaprompt será utilizado por um LLM para gerar os prompts de sistema dos agentes que criamos. Concebemo-lo como um modelo para podermos criar vários agentes de forma eficiente, se necessário.
 
-Aqui está um exemplo de uma mensagem meta do sistema que daríamos ao LLM:
+Eis um exemplo de uma mensagem de metassistema que forneceríamos ao LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -49,19 +49,19 @@ To create the system prompt, be descriptive as possible and provide a structure 
 
 #### Passo 2: Criar um prompt básico
 
-O próximo passo é criar um prompt básico para descrever o Agente de IA. Deve incluir o papel do agente, as tarefas que o agente irá completar e quaisquer outras responsabilidades do agente.
+O passo seguinte consiste em criar um prompt básico para descrever o agente de IA. Deve incluir a função do agente, as tarefas que irá executar e quaisquer outras responsabilidades do agente.
 
-Aqui está um exemplo:
+Eis um exemplo:
 
 ```plaintext
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Passo 3: Fornecer Mensagem de Sistema Básica ao LLM
+#### Passo 3: Fornecer uma mensagem de sistema básica ao LLM
 
-Agora podemos otimizar esta mensagem de sistema ao fornecer a mensagem meta do sistema como a mensagem do sistema e a nossa mensagem básica do sistema.
+Agora podemos otimizar esta mensagem de sistema fornecendo a mensagem de metassistema como mensagem de sistema e a nossa mensagem de sistema básica.
 
-Isto irá produzir uma mensagem de sistema melhor desenhada para guiar os nossos agentes de IA:
+Isto produzirá uma mensagem de sistema mais bem concebida para orientar os nossos agentes de IA:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,73 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Passo 4: Iterar e Melhorar
+#### Passo 4: Iterar e melhorar
 
-O valor desta estrutura de mensagem de sistema é poder escalar a criação de mensagens de sistema de vários agentes com maior facilidade, bem como melhorar as suas mensagens de sistema ao longo do tempo. É raro ter uma mensagem de sistema que funcione perfeitamente na primeira tentativa para o seu caso completo. Poder fazer pequenos ajustes e melhorias mudando a mensagem básica do sistema e processando-a pelo sistema permitirá comparar e avaliar os resultados.
+A vantagem desta estrutura de mensagens de sistema é permitir escalar mais facilmente a criação de mensagens de sistema para vários agentes, bem como melhorar as mensagens de sistema ao longo do tempo. É raro ter uma mensagem de sistema que funcione à primeira para todo o seu caso de utilização. Poder fazer pequenos ajustes e melhorias, alterando a mensagem de sistema básica e executando-a através do sistema, permite-lhe comparar e avaliar os resultados.
 
-## Compreender Ameaças
+## Compreender as ameaças
 
-Para construir agentes de IA confiáveis, é importante compreender e mitigar os riscos e ameaças ao seu agente de IA. Vamos analisar apenas algumas das diferentes ameaças a agentes de IA e como pode planear e preparar-se melhor para elas.
+Para criar agentes de IA fiáveis, é importante compreender e mitigar os riscos e as ameaças que os afetam. Vejamos apenas algumas das diferentes ameaças aos agentes de IA e como pode planear e preparar-se melhor para as enfrentar.
 
-![Compreender Ameaças](../../../translated_images/pt-PT/understanding-threats.89edeada8a97fc0f.webp)
+![Compreender as ameaças](../../../translated_images/pt-PT/understanding-threats.89edeada8a97fc0f.webp)
 
-### Tarefa e Instrução
+### Tarefas e instruções
 
-**Descrição:** Atacantes tentam alterar as instruções ou objetivos do agente de IA através de prompts ou manipulando os inputs.
+**Descrição:** Os atacantes tentam alterar as instruções ou os objetivos do agente de IA através de prompts ou da manipulação de entradas.
 
-**Mitigação**: Execute verificações de validação e filtros de entrada para detectar prompts potencialmente perigosos antes de serem processados pelo Agente de IA. Como estes ataques normalmente requerem interação frequente com o Agente, limitar o número de interações na conversa é outra forma de prevenir este tipo de ataques.
+**Mitigação**: Execute verificações de validação e filtros de entrada para detetar prompts potencialmente perigosos antes de serem processados pelo agente de IA. Uma vez que estes ataques exigem normalmente uma interação frequente com o agente, limitar o número de turnos numa conversa é outra forma de prevenir este tipo de ataques.
 
-### Acesso a Sistemas Críticos
+### Acesso a sistemas críticos
 
-**Descrição**: Se um agente de IA tem acesso a sistemas e serviços que armazenam dados sensíveis, atacantes podem comprometer a comunicação entre o agente e estes serviços. Estes podem ser ataques diretos ou tentativas indiretas de obter informação sobre esses sistemas através do agente.
+**Descrição**: Se um agente de IA tiver acesso a sistemas e serviços que armazenam dados confidenciais, os atacantes podem comprometer a comunicação entre o agente e esses serviços. Estes ataques podem ser diretos ou tentativas indiretas de obter informações sobre esses sistemas através do agente.
 
-**Mitigação**: Os agentes de IA devem ter acesso a sistemas apenas quando necessário para prevenir estes tipos de ataques. A comunicação entre o agente e o sistema também deve ser segura. Implementar autenticação e controlo de acesso é outra forma de proteger esta informação.
+**Mitigação**: Os agentes de IA devem ter acesso aos sistemas apenas quando necessário, para prevenir este tipo de ataques. A comunicação entre o agente e o sistema também deve ser segura. A implementação de autenticação e controlo de acesso é outra forma de proteger estas informações.
 
-### Sobrecarga de Recursos e Serviços
+### Sobrecarga de recursos e serviços
 
-**Descrição:** Os agentes de IA podem aceder a diferentes ferramentas e serviços para completar tarefas. Atacantes podem usar essa capacidade para atacar esses serviços enviando um volume elevado de pedidos através do Agente de IA, o que pode resultar em falhas no sistema ou custos elevados.
+**Descrição:** Os agentes de IA podem aceder a diferentes ferramentas e serviços para concluir tarefas. Os atacantes podem utilizar esta capacidade para atacar esses serviços, enviando um grande volume de pedidos através do agente de IA, o que pode resultar em falhas do sistema ou custos elevados.
 
-**Mitigação:** Implemente políticas para limitar o número de pedidos que um agente de IA pode fazer a um serviço. Limitar o número de interações e pedidos ao seu agente de IA é outra forma de prevenir estes ataques.
+**Mitigação:** Implemente políticas para limitar o número de pedidos que um agente de IA pode fazer a um serviço. Limitar o número de turnos de conversa e de pedidos ao seu agente de IA é outra forma de prevenir este tipo de ataques.
 
-### Contaminação da Base de Conhecimento
+### Envenenamento da base de conhecimento
 
-**Descrição:** Este tipo de ataque não tem como alvo o agente de IA diretamente, mas sim a base de conhecimento e outros serviços que o agente de IA utiliza. Isto pode envolver corromper os dados ou informação que o agente de IA utilizará para completar uma tarefa, levando a respostas enviesadas ou não intencionais para o utilizador.
+**Descrição:** Este tipo de ataque não tem como alvo direto o agente de IA, mas sim a base de conhecimento e outros serviços que o agente de IA irá utilizar. Pode envolver a corrupção dos dados ou das informações que o agente de IA utilizará para concluir uma tarefa, levando a respostas tendenciosas ou não intencionais para o utilizador.
 
-**Mitigação:** Realize verificações regulares dos dados que o agente de IA utilizará nos seus fluxos de trabalho. Assegure que o acesso a estes dados é seguro e só alterado por indivíduos de confiança para evitar este tipo de ataque.
+**Mitigação:** Verifique regularmente os dados que o agente de IA irá utilizar nos seus fluxos de trabalho. Certifique-se de que o acesso a esses dados é seguro e que só são alterados por pessoas de confiança, para evitar este tipo de ataque.
 
-### Erros em Cascata
+### Erros em cascata
 
-**Descrição:** Os agentes de IA acedem a várias ferramentas e serviços para completar tarefas. Erros causados por atacantes podem levar à falha de outros sistemas ligados ao agente de IA, tornando o ataque mais alargado e difícil de resolver.
+**Descrição:** Os agentes de IA acedem a várias ferramentas e serviços para concluir tarefas. Os erros causados por atacantes podem levar a falhas noutros sistemas aos quais o agente de IA está ligado, fazendo com que o ataque se alastre e seja mais difícil de resolver.
 
-**Mitigação**: Uma forma de evitar isto é fazer o Agente de IA operar num ambiente restrito, como realizar tarefas num container Docker, para impedir ataques diretos ao sistema. Criar mecanismos de fallback e lógica de nova tentativa quando certos sistemas respondem com erro é outra forma de prevenir falhas maiores no sistema.
+**Mitigação**: Uma forma de evitar esta situação é fazer com que o agente de IA funcione num ambiente limitado, por exemplo, executando tarefas num contentor Docker, para prevenir ataques diretos ao sistema. Criar mecanismos de contingência e lógica de repetição quando determinados sistemas respondem com um erro é outra forma de evitar falhas mais abrangentes do sistema.
 
-## Humano no Loop
+## Intervenção humana
 
-Outra forma eficaz de construir sistemas de Agente de IA confiáveis é usar um humano no loop. Isto cria um fluxo onde os utilizadores podem fornecer feedback aos Agentes durante a execução. Os utilizadores atuam essencialmente como agentes num sistema multi-agentes ao fornecer aprovação ou terminar o processo em execução.
+Outra forma eficaz de criar sistemas de agentes de IA fiáveis é recorrer à intervenção humana. Isto cria um fluxo em que os utilizadores podem dar feedback aos agentes durante a execução. Os utilizadores atuam essencialmente como agentes num sistema multiagente, aprovando ou terminando o processo em execução.
 
-![Humano no Loop](../../../translated_images/pt-PT/human-in-the-loop.5f0068a678f62f4f.webp)
+![Intervenção humana](../../../translated_images/pt-PT/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Aqui está um snippet de código usando o Microsoft Agent Framework para mostrar como este conceito é implementado:
+Eis um excerto de código que utiliza o Microsoft Agent Framework para mostrar como este conceito é implementado:
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Criar o fornecedor com aprovação humana no ciclo
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Criar o agente com uma etapa de aprovação humana
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# O utilizador pode rever e aprovar a resposta
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -190,31 +190,31 @@ else:
 
 ## Conclusão
 
-Construir agentes de IA confiáveis requer um design cuidadoso, medidas robustas de segurança e iteração contínua. Ao implementar sistemas estruturados de meta-prompting, compreender potenciais ameaças e aplicar estratégias de mitigação, os desenvolvedores podem criar agentes de IA que são seguros e eficazes. Além disso, incorporar uma abordagem de humano no loop garante que os agentes de IA permaneçam alinhados com as necessidades do utilizador enquanto minimizam riscos. À medida que a IA continua a evoluir, manter uma postura proativa em segurança, privacidade e considerações éticas será fundamental para fomentar confiança e fiabilidade em sistemas impulsionados por IA.
+A criação de agentes de IA fiáveis exige uma conceção cuidadosa, medidas de segurança robustas e iteração contínua. Ao implementar sistemas estruturados de metaprompting, compreender as ameaças potenciais e aplicar estratégias de mitigação, os programadores podem criar agentes de IA seguros e eficazes. Além disso, a inclusão de uma abordagem com intervenção humana garante que os agentes de IA continuam alinhados com as necessidades dos utilizadores, minimizando os riscos. À medida que a IA continua a evoluir, manter uma postura proativa em relação à segurança, à privacidade e às considerações éticas será fundamental para fomentar a confiança e a fiabilidade nos sistemas baseados em IA.
 
-## Exemplos de Código
+## Exemplos de código
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Demonstração passo-a-passo da estrutura de sistema de mensagens meta-prompt.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Portões de aprovação pré-ação, níveis de risco e registo de auditoria para agentes confiáveis.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Demonstração passo a passo da estrutura de mensagens de sistema com metaprompt.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Aprovações antes da ação, classificação por níveis de risco e registo de auditoria para agentes fiáveis.
 
-### Tem Mais Perguntas sobre Construir Agentes de IA Confiáveis?
+### Tem mais perguntas sobre a criação de agentes de IA fiáveis?
 
-Junte-se ao [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para encontrar outros aprendizes, participar em horas de atendimento e obter respostas às suas perguntas sobre Agentes de IA.
+Junte-se ao [Discord do Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para conhecer outros formandos, participar em sessões de esclarecimento e obter respostas às suas perguntas sobre agentes de IA.
 
-## Recursos Adicionais
+## Recursos adicionais
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Visão geral da IA Responsável</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Avaliação de modelos de IA generativa e aplicações de IA</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">IA responsável para o Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Avaliação e observabilidade no Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Mensagens de sistema de segurança</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Template de Avaliação de Risco</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Modelo de avaliação de riscos</a>
 
-## Lição Anterior
+## Lição anterior
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[RAG agêntica](../05-agentic-rag/README.md)
 
-## Próxima Lição
+## Lição seguinte
 
-[Padrão de Design de Planeamento](../07-planning-design/README.md)
+[Padrão de conceção de planeamento](../07-planning-design/README.md)
 
 ---
 
