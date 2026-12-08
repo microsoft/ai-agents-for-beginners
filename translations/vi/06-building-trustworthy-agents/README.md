@@ -1,44 +1,44 @@
-[![Đại lý AI Đáng tin cậy](../../../translated_images/vi/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Các tác nhân AI đáng tin cậy](../../../translated_images/vi/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Nhấp vào hình ảnh phía trên để xem video của bài học này)_
+> _(Nhấp vào hình ảnh phía trên để xem video về bài học này)_
 
-# Xây dựng Đại lý AI Đáng tin cậy
+# Xây dựng các tác nhân AI đáng tin cậy
 
 ## Giới thiệu
 
-Bài học này sẽ bao gồm:
+Bài học này sẽ đề cập đến:
 
-- Cách xây dựng và triển khai các Đại lý AI an toàn và hiệu quả
-- Những cân nhắc quan trọng về bảo mật khi phát triển Đại lý AI.
-- Cách duy trì quyền riêng tư dữ liệu và người dùng khi phát triển Đại lý AI.
+- Cách xây dựng và triển khai các tác nhân AI an toàn và hiệu quả
+- Những cân nhắc quan trọng về bảo mật khi phát triển tác nhân AI.
+- Cách bảo vệ dữ liệu và quyền riêng tư của người dùng khi phát triển tác nhân AI.
 
 ## Mục tiêu học tập
 
 Sau khi hoàn thành bài học này, bạn sẽ biết cách:
 
-- Nhận diện và giảm thiểu rủi ro khi tạo Đại lý AI.
-- Thực hiện các biện pháp bảo mật để đảm bảo dữ liệu và quyền truy cập được quản lý đúng cách.
-- Tạo ra các Đại lý AI giữ kín dữ liệu và cung cấp trải nghiệm người dùng chất lượng.
+- Xác định và giảm thiểu rủi ro khi tạo tác nhân AI.
+- Triển khai các biện pháp bảo mật để đảm bảo dữ liệu và quyền truy cập được quản lý phù hợp.
+- Tạo các tác nhân AI bảo vệ quyền riêng tư dữ liệu và mang lại trải nghiệm người dùng chất lượng.
 
 ## An toàn
 
-Trước tiên, hãy xem xét việc xây dựng các ứng dụng đại lý an toàn. An toàn có nghĩa là đại lý AI hoạt động như thiết kế. Là những nhà xây dựng ứng dụng đại lý, chúng ta có các phương pháp và công cụ để tối đa hóa độ an toàn:
+Trước tiên, hãy cùng tìm hiểu cách xây dựng các ứng dụng tác nhân an toàn. An toàn có nghĩa là tác nhân AI hoạt động đúng như thiết kế. Với vai trò là những người xây dựng ứng dụng tác nhân, chúng ta có các phương pháp và công cụ để tối đa hóa độ an toàn:
 
-### Xây dựng Khung Tin nhắn Hệ thống
+### Xây dựng khung thông điệp hệ thống
 
-Nếu bạn từng xây dựng ứng dụng AI sử dụng Mô hình Ngôn ngữ Lớn (LLMs), bạn sẽ biết tầm quan trọng của việc thiết kế một câu lệnh hệ thống hoặc tin nhắn hệ thống vững chắc. Những câu lệnh này thiết lập các quy tắc tổng thể, hướng dẫn và quy chuẩn về cách LLM tương tác với người dùng và dữ liệu.
+Nếu đã từng xây dựng ứng dụng AI bằng Mô hình Ngôn ngữ Lớn (LLM), bạn sẽ biết tầm quan trọng của việc thiết kế lời nhắc hệ thống hoặc thông điệp hệ thống vững chắc. Những lời nhắc này thiết lập các quy tắc siêu dữ liệu, hướng dẫn và chỉ dẫn về cách LLM tương tác với người dùng và dữ liệu.
 
-Với Đại lý AI, câu lệnh hệ thống càng quan trọng hơn vì các Đại lý AI sẽ cần hướng dẫn cực kỳ cụ thể để hoàn thành các nhiệm vụ chúng ta thiết kế cho chúng.
+Đối với các tác nhân AI, lời nhắc hệ thống còn quan trọng hơn vì các tác nhân AI cần những hướng dẫn rất cụ thể để hoàn thành các nhiệm vụ mà chúng ta thiết kế cho chúng.
 
-Để tạo ra các câu lệnh hệ thống có thể mở rộng, chúng ta có thể sử dụng một khung tin nhắn hệ thống để xây dựng một hoặc nhiều đại lý trong ứng dụng của mình:
+Để tạo lời nhắc hệ thống có khả năng mở rộng, chúng ta có thể sử dụng một khung thông điệp hệ thống để xây dựng một hoặc nhiều tác nhân trong ứng dụng:
 
-![Xây dựng Khung Tin nhắn Hệ thống](../../../translated_images/vi/system-message-framework.3a97368c92d11d68.webp)
+![Xây dựng khung thông điệp hệ thống](../../../translated_images/vi/system-message-framework.3a97368c92d11d68.webp)
 
-#### Bước 1: Tạo một Tin nhắn Hệ thống Tổng quát
+#### Bước 1: Tạo thông điệp hệ thống siêu cấp 
 
-Câu lệnh tổng quát này sẽ được LLM sử dụng để tạo ra các câu lệnh hệ thống cho các đại lý mà chúng ta tạo. Chúng ta thiết kế nó như một mẫu để có thể tạo nhiều đại lý một cách hiệu quả nếu cần.
+Lời nhắc siêu cấp sẽ được LLM sử dụng để tạo lời nhắc hệ thống cho các tác nhân mà chúng ta xây dựng. Chúng ta thiết kế lời nhắc này dưới dạng mẫu để có thể tạo nhiều tác nhân một cách hiệu quả khi cần.
 
-Đây là một ví dụ về tin nhắn hệ thống tổng quát mà chúng ta sẽ đưa cho LLM:
+Dưới đây là ví dụ về thông điệp hệ thống siêu cấp mà chúng ta sẽ cung cấp cho LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,21 +47,21 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Bước 2: Tạo câu lệnh cơ bản
+#### Bước 2: Tạo lời nhắc cơ bản
 
-Bước tiếp theo là tạo một câu lệnh cơ bản để mô tả Đại lý AI. Bạn nên bao gồm vai trò của đại lý, các nhiệm vụ đại lý sẽ hoàn thành và bất kỳ trách nhiệm nào khác của đại lý.
+Bước tiếp theo là tạo một lời nhắc cơ bản để mô tả tác nhân AI. Bạn nên nêu vai trò của tác nhân, các nhiệm vụ tác nhân sẽ hoàn thành và mọi trách nhiệm khác của tác nhân.
 
-Đây là một ví dụ:
+Dưới đây là ví dụ:
 
 ```plaintext
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Bước 3: Cung cấp Tin nhắn Hệ thống Cơ bản cho LLM
+#### Bước 3: Cung cấp thông điệp hệ thống cơ bản cho LLM
 
-Bây giờ chúng ta có thể tối ưu tin nhắn hệ thống này bằng cách cung cấp tin nhắn hệ thống tổng quát làm tin nhắn hệ thống cùng với tin nhắn hệ thống cơ bản của chúng ta.
+Giờ đây, chúng ta có thể tối ưu hóa thông điệp hệ thống này bằng cách cung cấp thông điệp hệ thống siêu cấp làm thông điệp hệ thống cùng với thông điệp hệ thống cơ bản của mình.
 
-Điều này sẽ tạo ra một tin nhắn hệ thống được thiết kế tốt hơn để hướng dẫn các đại lý AI của chúng ta:
+Thao tác này sẽ tạo ra một thông điệp hệ thống được thiết kế tốt hơn để hướng dẫn các tác nhân AI của chúng ta:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,73 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Bước 4: Lặp lại và Cải thiện
+#### Bước 4: Lặp lại và cải thiện
 
-Giá trị của khung tin nhắn hệ thống này là có thể dễ dàng mở rộng việc tạo các tin nhắn hệ thống cho nhiều đại lý cũng như cải thiện các tin nhắn hệ thống theo thời gian. Hiếm khi bạn có được một tin nhắn hệ thống hoạt động hoàn hảo ngay lần đầu tiên cho toàn bộ trường hợp sử dụng của mình. Việc có thể thực hiện các chỉnh sửa nhỏ và cải tiến bằng cách thay đổi câu lệnh hệ thống cơ bản và chạy lại qua hệ thống sẽ giúp bạn so sánh và đánh giá kết quả.
+Giá trị của khung thông điệp hệ thống này là giúp mở rộng quy mô việc tạo thông điệp hệ thống cho nhiều tác nhân dễ dàng hơn, đồng thời cải thiện thông điệp hệ thống theo thời gian. Hiếm khi một thông điệp hệ thống đáp ứng được toàn bộ trường hợp sử dụng của bạn ngay từ lần đầu. Khả năng thực hiện những điều chỉnh nhỏ và cải tiến bằng cách thay đổi thông điệp hệ thống cơ bản rồi chạy thông qua hệ thống sẽ giúp bạn so sánh và đánh giá kết quả.
 
-## Hiểu các Mối đe dọa
+## Tìm hiểu các mối đe dọa
 
-Để xây dựng các đại lý AI đáng tin cậy, điều quan trọng là phải hiểu và giảm thiểu các rủi ro và mối đe dọa đối với đại lý AI của bạn. Hãy xem qua một số mối đe dọa khác nhau đối với đại lý AI và cách bạn có thể lên kế hoạch và chuẩn bị tốt hơn cho chúng.
+Để xây dựng các tác nhân AI đáng tin cậy, việc hiểu và giảm thiểu rủi ro cũng như mối đe dọa đối với tác nhân AI của bạn là rất quan trọng. Hãy cùng tìm hiểu một số mối đe dọa khác nhau đối với tác nhân AI và cách bạn có thể lập kế hoạch, chuẩn bị tốt hơn để đối phó với chúng.
 
-![Hiểu các Mối đe dọa](../../../translated_images/vi/understanding-threats.89edeada8a97fc0f.webp)
+![Tìm hiểu các mối đe dọa](../../../translated_images/vi/understanding-threats.89edeada8a97fc0f.webp)
 
-### Nhiệm vụ và Hướng dẫn
+### Nhiệm vụ và chỉ dẫn
 
-**Mô tả:** Kẻ tấn công cố gắng thay đổi hướng dẫn hoặc mục tiêu của đại lý AI thông qua việc điều khiển câu lệnh hoặc thao túng đầu vào.
+**Mô tả:** Kẻ tấn công tìm cách thay đổi chỉ dẫn hoặc mục tiêu của tác nhân AI thông qua lời nhắc hoặc thao túng đầu vào.
 
-**Giảm thiểu**: Thực hiện các kiểm tra xác thực và bộ lọc đầu vào để phát hiện những câu lệnh tiềm ẩn nguy hiểm trước khi chúng được đại lý AI xử lý. Vì các cuộc tấn công này thường yêu cầu tương tác nhiều lần với Đại lý, việc giới hạn số lượt trong cuộc hội thoại là một cách khác để ngăn chặn loại tấn công này.
+**Biện pháp giảm thiểu**: Thực hiện các bước kiểm tra xác thực và bộ lọc đầu vào để phát hiện lời nhắc có khả năng nguy hiểm trước khi tác nhân AI xử lý chúng. Vì những cuộc tấn công này thường đòi hỏi phải tương tác thường xuyên với tác nhân, việc giới hạn số lượt trong một cuộc hội thoại cũng là một cách để ngăn chặn các kiểu tấn công này.
 
-### Truy cập vào Hệ thống Quan trọng
+### Quyền truy cập vào các hệ thống trọng yếu
 
-**Mô tả**: Nếu đại lý AI có quyền truy cập vào các hệ thống và dịch vụ lưu trữ dữ liệu nhạy cảm, kẻ tấn công có thể làm gián đoạn giao tiếp giữa đại lý và các dịch vụ này. Đây có thể là các cuộc tấn công trực tiếp hoặc các cố gắng gián tiếp nhằm thu thập thông tin về các hệ thống này thông qua đại lý.
+**Mô tả**: Nếu tác nhân AI có quyền truy cập vào các hệ thống và dịch vụ lưu trữ dữ liệu nhạy cảm, kẻ tấn công có thể xâm phạm kênh giao tiếp giữa tác nhân và các dịch vụ này. Đây có thể là các cuộc tấn công trực tiếp hoặc những nỗ lực gián tiếp nhằm thu thập thông tin về các hệ thống này thông qua tác nhân.
 
-**Giảm thiểu**: Đại lý AI nên được cấp quyền truy cập theo nguyên tắc cần thiết để ngăn chặn các loại tấn công này. Giao tiếp giữa đại lý và hệ thống cũng phải được bảo mật. Thực hiện xác thực và kiểm soát truy cập là một cách khác để bảo vệ thông tin này.
+**Biện pháp giảm thiểu**: Tác nhân AI chỉ nên được cấp quyền truy cập vào các hệ thống khi thực sự cần thiết để ngăn chặn những kiểu tấn công này. Kênh giao tiếp giữa tác nhân và hệ thống cũng cần được bảo mật. Triển khai xác thực và kiểm soát quyền truy cập là một cách khác để bảo vệ thông tin này.
 
-### Tải quá Tài nguyên và Dịch vụ
+### Quá tải tài nguyên và dịch vụ
 
-**Mô tả:** Đại lý AI có thể truy cập các công cụ và dịch vụ khác nhau để hoàn thành nhiệm vụ. Kẻ tấn công có thể lợi dụng khả năng này để tấn công các dịch vụ bằng cách gửi lượng yêu cầu lớn qua Đại lý AI, điều này có thể dẫn đến sự cố hệ thống hoặc chi phí cao.
+**Mô tả:** Tác nhân AI có thể truy cập nhiều công cụ và dịch vụ khác nhau để hoàn thành nhiệm vụ. Kẻ tấn công có thể lợi dụng khả năng này để tấn công các dịch vụ đó bằng cách gửi lượng lớn yêu cầu thông qua tác nhân AI, điều này có thể dẫn đến lỗi hệ thống hoặc chi phí cao.
 
-**Giảm thiểu:** Thực hiện các chính sách giới hạn số lượng yêu cầu mà một đại lý AI có thể gửi đến một dịch vụ. Giới hạn số lượt hội thoại và số yêu cầu gửi tới đại lý AI là cách khác để ngăn ngừa các loại tấn công này.
+**Biện pháp giảm thiểu:** Triển khai các chính sách giới hạn số lượng yêu cầu mà tác nhân AI có thể gửi đến một dịch vụ. Giới hạn số lượt hội thoại và số yêu cầu gửi đến tác nhân AI của bạn cũng là một cách để ngăn chặn các kiểu tấn công này.
 
-### Đầu độc Cơ sở Kiến thức
+### Đầu độc cơ sở tri thức
 
-**Mô tả:** Loại tấn công này không nhằm trực tiếp vào đại lý AI mà nhắm vào cơ sở kiến thức và các dịch vụ khác mà đại lý AI sẽ sử dụng. Điều này có thể liên quan đến việc làm sai lệch dữ liệu hoặc thông tin mà đại lý AI sẽ dùng để hoàn thành nhiệm vụ, dẫn đến phản hồi thiên lệch hoặc không mong muốn đối với người dùng.
+**Mô tả:** Kiểu tấn công này không nhắm mục tiêu trực tiếp vào tác nhân AI mà nhắm vào cơ sở tri thức và các dịch vụ khác mà tác nhân AI sẽ sử dụng. Việc này có thể bao gồm làm sai lệch dữ liệu hoặc thông tin mà tác nhân AI sẽ sử dụng để hoàn thành nhiệm vụ, dẫn đến những phản hồi thiên lệch hoặc ngoài ý muốn cho người dùng.
 
-**Giảm thiểu:** Thực hiện kiểm tra thường xuyên dữ liệu mà đại lý AI sử dụng trong quy trình làm việc. Đảm bảo quyền truy cập dữ liệu được bảo mật và chỉ những cá nhân đáng tin cậy mới được phép thay đổi để tránh loại tấn công này.
+**Biện pháp giảm thiểu:** Thường xuyên xác minh dữ liệu mà tác nhân AI sẽ sử dụng trong quy trình làm việc. Đảm bảo quyền truy cập vào dữ liệu này được bảo mật và chỉ những cá nhân đáng tin cậy mới có thể thay đổi dữ liệu nhằm tránh kiểu tấn công này.
 
-### Lỗi Kéo theo
+### Lỗi dây chuyền
 
-**Mô tả:** Đại lý AI truy cập vào nhiều công cụ và dịch vụ để hoàn thành nhiệm vụ. Các lỗi do kẻ tấn công gây ra có thể dẫn đến sự cố ở các hệ thống khác mà đại lý AI kết nối, khiến cuộc tấn công trở nên lan rộng và khó xử lý hơn.
+**Mô tả:** Tác nhân AI truy cập nhiều công cụ và dịch vụ khác nhau để hoàn thành nhiệm vụ. Lỗi do kẻ tấn công gây ra có thể dẫn đến sự cố ở các hệ thống khác mà tác nhân AI kết nối, khiến cuộc tấn công lan rộng hơn và khó khắc phục hơn.
 
-**Giảm thiểu**: Một phương pháp để tránh điều này là để đại lý AI hoạt động trong môi trường giới hạn, chẳng hạn như thực hiện nhiệm vụ trong một Docker container, để ngăn chặn tấn công trực tiếp vào hệ thống. Tạo cơ chế dự phòng và logic thử lại khi một số hệ thống trả về lỗi là cách khác để ngăn chặn sự cố lớn hơn.
+**Biện pháp giảm thiểu**: Một cách để tránh điều này là cho tác nhân AI hoạt động trong một môi trường giới hạn, chẳng hạn như thực hiện nhiệm vụ trong một vùng chứa Docker, nhằm ngăn chặn các cuộc tấn công trực tiếp vào hệ thống. Tạo cơ chế dự phòng và logic thử lại khi một số hệ thống phản hồi lỗi cũng là một cách để ngăn chặn sự cố hệ thống nghiêm trọng hơn.
 
-## Con người-trong-vòng-lặp
+## Con người tham gia vòng lặp
 
-Một cách hiệu quả khác để xây dựng các hệ thống Đại lý AI đáng tin cậy là sử dụng Con người-trong-vòng-lặp. Điều này tạo ra một quy trình mà người dùng có thể đưa ra phản hồi cho các Đại lý trong khi nó đang chạy. Người dùng về cơ bản hoạt động như các đại lý trong một hệ thống đa đại lý bằng cách cung cấp sự chấp thuận hoặc kết thúc quá trình đang thực hiện.
+Một cách hiệu quả khác để xây dựng các hệ thống tác nhân AI đáng tin cậy là sử dụng cơ chế con người tham gia vòng lặp. Cơ chế này tạo ra một luồng trong đó người dùng có thể phản hồi cho các tác nhân trong khi chúng hoạt động. Về cơ bản, người dùng đóng vai trò là tác nhân trong hệ thống đa tác nhân bằng cách phê duyệt hoặc chấm dứt quy trình đang chạy.
 
-![Con người trong Vòng lặp](../../../translated_images/vi/human-in-the-loop.5f0068a678f62f4f.webp)
+![Con người tham gia vòng lặp](../../../translated_images/vi/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Đây là một đoạn mã sử dụng Microsoft Agent Framework để cho thấy cách triển khai khái niệm này:
+Dưới đây là đoạn mã minh họa cách triển khai khái niệm này bằng Microsoft Agent Framework:
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Tạo nhà cung cấp với sự phê duyệt có sự tham gia của con người
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Tạo tác nhân với một bước phê duyệt của con người
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Người dùng có thể xem xét và phê duyệt phản hồi
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -190,31 +190,31 @@ else:
 
 ## Kết luận
 
-Xây dựng các đại lý AI đáng tin cậy đòi hỏi thiết kế cẩn thận, các biện pháp bảo mật chắc chắn và lặp lại liên tục. Bằng cách triển khai các hệ thống meta prompting có cấu trúc, hiểu các mối đe dọa tiềm năng và áp dụng các chiến lược giảm thiểu, các nhà phát triển có thể tạo ra đại lý AI vừa an toàn vừa hiệu quả. Thêm vào đó, việc kết hợp phương pháp con người-trong-vòng-lặp đảm bảo các đại lý AI luôn phù hợp với nhu cầu người dùng trong khi giảm thiểu rủi ro. Khi AI tiếp tục phát triển, việc duy trì quan điểm chủ động về bảo mật, quyền riêng tư và các cân nhắc đạo đức sẽ là chìa khóa để xây dựng niềm tin và độ tin cậy trong các hệ thống điều khiển bằng AI.
+Xây dựng các tác nhân AI đáng tin cậy đòi hỏi thiết kế cẩn thận, các biện pháp bảo mật vững chắc và cải tiến liên tục. Bằng cách triển khai các hệ thống nhắc siêu cấp có cấu trúc, tìm hiểu các mối đe dọa tiềm ẩn và áp dụng các chiến lược giảm thiểu, nhà phát triển có thể tạo ra các tác nhân AI vừa an toàn vừa hiệu quả. Ngoài ra, việc áp dụng phương pháp con người tham gia vòng lặp đảm bảo các tác nhân AI luôn phù hợp với nhu cầu của người dùng đồng thời giảm thiểu rủi ro. Khi AI tiếp tục phát triển, duy trì lập trường chủ động về bảo mật, quyền riêng tư và các cân nhắc về đạo đức sẽ là yếu tố then chốt để thúc đẩy niềm tin và độ tin cậy trong các hệ thống ứng dụng AI.
 
-## Mẫu Code
+## Mẫu mã
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Hướng dẫn từng bước về khung chat meta-prompt.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Các cổng phê duyệt trước hành động, phân lớp rủi ro và ghi chép kiểm tra cho các đại lý đáng tin cậy.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Minh họa từng bước về khung thông điệp hệ thống sử dụng lời nhắc siêu cấp.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Các bước phê duyệt trước khi thực hiện, phân loại mức độ rủi ro và ghi nhật ký kiểm tra dành cho các tác nhân đáng tin cậy.
 
-### Có thêm câu hỏi về xây dựng Đại lý AI Đáng tin cậy?
+### Bạn còn câu hỏi nào về cách xây dựng các tác nhân AI đáng tin cậy?
 
-Tham gia [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ các học viên khác, tham dự giờ làm việc và nhận câu trả lời cho các câu hỏi về Đại lý AI của bạn.
+Tham gia [Discord của Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ tư vấn và nhận câu trả lời cho các câu hỏi về tác nhân AI của bạn.
 
-## Tài nguyên Bổ sung
+## Tài nguyên bổ sung
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Tổng quan về AI Có Trách nhiệm</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Đánh giá các mô hình AI tạo sinh và ứng dụng AI</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Tin nhắn hệ thống an toàn</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Mẫu Đánh giá Rủi ro</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">AI có trách nhiệm cho Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Đánh giá và khả năng quan sát trong Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Thông điệp hệ thống an toàn</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Mẫu đánh giá rủi ro</a>
 
 ## Bài học trước
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[RAG tác nhân](../05-agentic-rag/README.md)
 
 ## Bài học tiếp theo
 
-[Mẫu thiết kế Lập kế hoạch](../07-planning-design/README.md)
+[Mẫu thiết kế lập kế hoạch](../07-planning-design/README.md)
 
 ---
 

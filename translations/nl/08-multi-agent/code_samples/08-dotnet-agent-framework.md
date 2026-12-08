@@ -1,85 +1,89 @@
-# 🤝 Enterprise Multi-Agent Workflow Systems (.NET)
+# 🤝 Enterprise-workflowsystemen met meerdere agents (.NET)
 
 ## 📋 Leerdoelen
 
-Deze notebook demonstreert hoe je geavanceerde multi-agent systemen van ondernemingskwaliteit bouwt met behulp van het Microsoft Agent Framework in .NET met Azure OpenAI (Responses API). Je leert hoe je meerdere gespecialiseerde agenten samenwerkt via gestructureerde workflows, waarbij je gebruikmaakt van de enterprise functies van .NET voor productieklare oplossingen.
+Dit notitieboekje laat zien hoe je geavanceerde workflowsystemen met meerdere agents op ondernemingsniveau bouwt met behulp van het Microsoft Agent Framework in .NET met Microsoft Foundry (Responses API). Je leert meerdere gespecialiseerde agents te orkestreren die via gestructureerde workflows samenwerken, en daarbij de ondernemingsfuncties van .NET te benutten voor productierijpe oplossingen.
 
-**Enterprise Multi-Agent Mogelijkheden die je bouwt:**
-- 👥 **Agent Samenwerking**: Type-veilige agent coördinatie met compile-time validatie
-- 🔄 **Workflow Orkestratie**: Declaratieve workflowdefinitie met de async patronen van .NET
-- 🎭 **Rol Specialisatie**: Sterk getypeerde agent persoonlijkheden en expertisedomeinen
-- 🏢 **Enterprise Integratie**: Productieklaar met monitoring en foutafhandeling
+**Mogelijkheden van systemen met meerdere agents op ondernemingsniveau die je gaat bouwen:**
+- 👥 **Samenwerking tussen agents**: Typeveilige coördinatie van agents met validatie tijdens het compileren
+- 🔄 **Workfloworkestratie**: Declaratieve workflowdefinitie met de asynchrone patronen van .NET
+- 🎭 **Rolspecialisatie**: Sterk getypeerde persoonlijkheden en expertisedomeinen van agents
+- 🏢 **Integratie op ondernemingsniveau**: Productierijpe patronen met monitoring en foutafhandeling
 
-## ⚙️ Vereisten & Setup
+## ⚙️ Vereisten en installatie
+
+De agents in dit voorbeeld worden binnen het proces uitgevoerd. Ze roepen de Responses API van het project aan voor modelinferentie; het zijn geen agentversies die in Foundry zijn geregistreerd. Sommige Responses- en tooltypen in de vastgezette SDK-pakketten zijn experimenteel; in de voorbeelden wordt expliciet gekozen voor het gebruik van deze diagnostische meldingen.
 
 **Ontwikkelomgeving:**
-- .NET 9.0 SDK of hoger
-- Visual Studio 2022 of VS Code met C# extensie
-- Azure-abonnement (voor persistente agenten)
+- .NET 10 SDK of hoger
+- Visual Studio met ondersteuning voor .NET 10 of VS Code met de C#-extensie
+- Microsoft Foundry-project met een modelimplementatie die Responses ondersteunt; meld je aan met `az login`
 
-**Benodigde NuGet-pakketten:**
+**Vereiste NuGet-pakketten:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-## Code Voorbeeld
+**Omgevingsconfiguratie** (shellvariabelen of een niet bijgehouden `.env`):
 
-De volledige werkende code voor deze les is beschikbaar in het bijbehorende C# bestand: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+```
 
-Om het voorbeeld uit te voeren:
+## Codevoorbeeld
+
+De volledige werkende code voor deze les staat in het bijbehorende C#-bestand: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+
+Het voorbeeld uitvoeren:
 
 ```bash
-# Maak het bestand uitvoerbaar (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Voer het voorbeeld uit
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-Of via de .NET CLI:
+Of met de .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Wat dit voorbeeld demonstreert
+## Wat dit voorbeeld laat zien
 
-Dit multi-agent workflow systeem creëert een hotelreis aanbevelingsservice met twee gespecialiseerde agenten:
+Dit workflowsysteem met meerdere agents maakt een hotelreisaanbevelingsdienst met twee gespecialiseerde agents:
 
-1. **FrontDesk Agent**: Een reisagent die activiteiten- en locatie-aanbevelingen geeft
-2. **Concierge Agent**: Beoordeelt aanbevelingen om authentieke, niet-toeristische ervaringen te garanderen
+1. **FrontDesk-agent**: Een reisagent die activiteiten en locaties aanbeveelt
+2. **Concierge-agent**: Beoordeelt aanbevelingen om authentieke ervaringen buiten de toeristische gebaande paden te waarborgen
 
-De agenten werken samen in een workflow waarbij:
-- De FrontDesk agent de initiële reisaanvraag ontvangt
-- De Concierge agent de aanbeveling beoordeelt en verfijnt
-- De workflow responsen in realtime streamt
+De agents werken samen in een workflow waarin:
+- De FrontDesk-agent het initiële reisverzoek ontvangt
+- De Concierge-agent de aanbeveling beoordeelt en verfijnt
+- De workflow antwoorden in realtime streamt
 
 ## Kernconcepten
 
-### Agent Coördinatie
-Het voorbeeld demonstreert type-veilige agent coördinatie met het Microsoft Agent Framework en compile-time validatie.
+### Coördinatie van agents
+Het voorbeeld laat typeveilige coördinatie van agents zien met behulp van het Microsoft Agent Framework, met validatie tijdens het compileren.
 
-### Workflow Orkestratie
-Gebruik van declaratieve workflowdefinitie met de async patronen van .NET om meerdere agenten in een pipeline te verbinden.
+### Workfloworkestratie
+Gebruikt declaratieve workflowdefinitie met de asynchrone patronen van .NET om meerdere agents in een pijplijn met elkaar te verbinden.
 
-### Real-time Streaming Responsen
-Implementeert realtime streaming van agentresponsen met async enumerables en event-gedreven architectuur.
+### Streaming van antwoorden
+Implementeert realtime streaming van antwoorden van agents met behulp van asynchrone enumerables en een gebeurtenisgestuurde architectuur.
 
-### Enterprise Integratie
-Toont productieklare patronen waaronder:
-- Configuratie via omgevingsvariabelen
-- Veilige credential management
+### Integratie op ondernemingsniveau
+Toont productierijpe patronen, waaronder:
+- Configuratie van omgevingsvariabelen
+- Veilige beheer van referenties
 - Foutafhandeling
-- Asynchrone eventverwerking
+- Asynchrone gebeurtenisverwerking
 
 ---
 

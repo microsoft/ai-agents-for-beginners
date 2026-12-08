@@ -1,186 +1,191 @@
-# Gebruik van Agentic Protocols (MCP, A2A en NLWeb)
+# Agentische protocollen gebruiken (MCP, A2A en NLWeb)
 
-[![Agentic Protocols](../../../translated_images/nl/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Agentische protocollen](../../../translated_images/nl/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Klik op de bovenstaande afbeelding om de video van deze les te bekijken)_
+> _(Klik op de afbeelding hierboven om de video van deze les te bekijken)_
 
-Naarmate het gebruik van AI-agenten toeneemt, groeit ook de behoefte aan protocollen die standaardisatie, beveiliging en open innovatie ondersteunen. In deze les behandelen we 3 protocollen die aan deze behoefte voldoen - Model Context Protocol (MCP), Agent to Agent (A2A) en Natural Language Web (NLWeb).
+Naarmate het gebruik van AI-agents toeneemt, groeit ook de behoefte aan protocollen die standaardisatie en beveiliging waarborgen en open innovatie ondersteunen. In deze les behandelen we 3 protocollen die aan deze behoefte willen voldoen: Model Context Protocol (MCP), Agent to Agent (A2A) en Natural Language Web (NLWeb).
 
-## Introductie
+## Inleiding
 
 In deze les behandelen we:
 
-• Hoe **MCP** AI-agenten toegang geeft tot externe tools en data om gebruikersopdrachten uit te voeren.
+• Hoe **MCP** AI-agents toegang geeft tot externe tools en gegevens om gebruikerstaken uit te voeren.
 
-• Hoe **A2A** communicatie en samenwerking tussen verschillende AI-agenten mogelijk maakt.
+•  Hoe **A2A** communicatie en samenwerking tussen verschillende AI-agents mogelijk maakt.
 
-• Hoe **NLWeb** natuurlijke taalinterfaces aan elke website toevoegt waardoor AI-agenten de inhoud kunnen ontdekken en ermee kunnen interageren.
+• Hoe **NLWeb** natuurlijke-taalinterfaces naar elke website brengt, zodat AI-agents de inhoud kunnen ontdekken en ermee kunnen communiceren.
 
 ## Leerdoelen
 
-• **Identificeer** het hoofddoel en de voordelen van MCP, A2A en NLWeb in de context van AI-agenten.
+• **De kerndoelen en voordelen identificeren** van MCP, A2A en NLWeb in de context van AI-agents.
 
-• **Leg uit** hoe elk protocol communicatie en interactie tussen LLM’s, tools en andere agenten faciliteert.
+• **Uitleggen** hoe elk protocol communicatie en interactie tussen LLM's, tools en andere agents mogelijk maakt.
 
-• **Herken** de onderscheidende rollen die elk protocol speelt bij het bouwen van complexe agentic-systemen.
+• **Herkennen** welke verschillende rollen elk protocol speelt bij het bouwen van complexe agentische systemen.
 
 ## Model Context Protocol
 
-Het **Model Context Protocol (MCP)** is een open standaard die een gestandaardiseerde manier biedt voor applicaties om context en tools aan LLM's te verstrekken. Dit maakt een "universele adapter" mogelijk voor verschillende databronnen en tools waaraan AI-agenten op een consistente manier kunnen koppelen.
+Het **Model Context Protocol (MCP)** is een open standaard die applicaties een gestandaardiseerde manier biedt om context en tools aan LLM's te leveren. Dit maakt een 'universele adapter' mogelijk voor verschillende gegevensbronnen en tools waarmee AI-agents op een consistente manier verbinding kunnen maken.
 
-Laten we de componenten van MCP bekijken, de voordelen ten opzichte van directe API-gebruik, en een voorbeeld van hoe AI-agenten een MCP-server zouden kunnen gebruiken.
+Laten we de onderdelen van MCP bekijken, de voordelen ervan ten opzichte van direct API-gebruik en een voorbeeld van hoe AI-agents een MCP-server kunnen gebruiken.
 
-### MCP Kerncomponenten
+### Kernonderdelen van MCP
 
-MCP werkt volgens een **client-serverarchitectuur** en de kerncomponenten zijn:
+MCP werkt volgens een **client-serverarchitectuur** en bestaat uit de volgende kernonderdelen:
 
-• **Hosts** zijn LLM-applicaties (bijvoorbeeld een code-editor zoals VSCode) die de verbindingen met een MCP-server starten.
+• **Hosts** zijn LLM-applicaties (bijvoorbeeld een code-editor zoals VSCode) die de verbindingen met een MCP-server tot stand brengen.
 
-• **Clients** zijn componenten binnen de hostapplicatie die een-een verbindingen met servers onderhouden.
+• **Clients** zijn onderdelen binnen de hostapplicatie die één-op-éénverbindingen met servers onderhouden.
 
-• **Servers** zijn lichtgewicht programma's die specifieke mogelijkheden bieden.
+• **Servers** zijn lichtgewicht programma's die specifieke mogelijkheden beschikbaar stellen.
 
-In het protocol zitten drie kernprimitieven die de mogelijkheden van een MCP-server vormen:
+Het protocol bevat drie kernprimitieven die de mogelijkheden van een MCP-server vormen:
 
-• **Tools**: Dit zijn afzonderlijke acties of functies die een AI-agent kan aanroepen om een handeling uit te voeren. Bijvoorbeeld, een weerservice kan een tool "get weather" aanbieden, of een e-commerce server een tool "purchase product". MCP-servers adverteren de naam, beschrijving en input/output-schema van elke tool in hun mogelijkhedenlijst.
+• **Tools**: Dit zijn afzonderlijke acties of functies die een AI-agent kan aanroepen om een handeling uit te voeren. Zo kan een weerservice een tool 'weer ophalen' beschikbaar stellen, of kan een e-commerceserver een tool 'product kopen' beschikbaar stellen. MCP-servers vermelden de naam, beschrijving en invoer-/uitvoerschema's van elke tool in hun overzicht van mogelijkheden.
 
-• **Resources**: Dit zijn lees-only data-items of documenten die een MCP-server kan leveren, en die clients op aanvraag kunnen ophalen. Voorbeelden zijn bestandsinhoud, databankrecords of logbestanden. Resources kunnen tekst zijn (zoals code of JSON) of binair (zoals afbeeldingen of PDF's).
+• **Resources**: Dit zijn alleen-lezengegevensitems of documenten die een MCP-server kan leveren en die clients op verzoek kunnen ophalen. Voorbeelden zijn bestandsinhoud, databaserecords of logbestanden. Resources kunnen tekst zijn (zoals code of JSON) of binair (zoals afbeeldingen of PDF's).
 
-• **Prompts**: Dit zijn vooraf gedefinieerde sjablonen die voorgestelde prompts bieden, waardoor complexere workflows mogelijk zijn.
+• **Prompts**: Dit zijn vooraf gedefinieerde sjablonen met voorgestelde prompts, waarmee complexere werkstromen mogelijk zijn.
 
 ### Voordelen van MCP
 
-MCP biedt belangrijke voordelen voor AI-agenten:
+MCP biedt aanzienlijke voordelen voor AI-agents:
 
-• **Dynamische Toolontdekking**: Agenten kunnen dynamisch een lijst van beschikbare tools van een server ontvangen, inclusief beschrijvingen. Dit in tegenstelling tot traditionele API’s, die vaak statische codering vereisen voor integraties, wat betekent dat elke API-wijziging code-updates vereist. MCP biedt een "eenmalig integreren" aanpak, wat leidt tot meer aanpasbaarheid.
+• **Dynamische ontdekking van tools**: Agents kunnen dynamisch een lijst ontvangen van beschikbare tools van een server, met beschrijvingen van hun functies. Dit verschilt van traditionele API's, waarvoor integraties vaak statisch moeten worden geprogrammeerd. Dat betekent dat elke API-wijziging codeaanpassingen vereist. MCP biedt een aanpak waarbij je maar één keer hoeft te integreren, wat leidt tot een grotere aanpasbaarheid.
 
-• **Interoperabiliteit tussen LLM’s**: MCP werkt met verschillende LLM’s, waardoor de flexibiliteit ontstaat om van kernmodel te wisselen voor betere prestaties.
+• **Interoperabiliteit tussen LLM's**: MCP werkt met verschillende LLM's, waardoor je flexibel tussen kernmodellen kunt wisselen om betere prestaties te evalueren.
 
-• **Gestandaardiseerde Beveiliging**: MCP bevat een standaard authenticatiemethode, wat de schaalbaarheid verbetert bij het toevoegen van toegang tot extra MCP-servers. Dit is eenvoudiger dan het beheren van verschillende sleutels en authenticatietypes voor diverse traditionele API’s.
+• **Gestandaardiseerde beveiliging**: MCP bevat een standaardmethode voor verificatie, waardoor het eenvoudiger schaalbaar is om toegang tot extra MCP-servers toe te voegen. Dit is eenvoudiger dan het beheren van verschillende sleutels en verificatiemethoden voor uiteenlopende traditionele API's.
 
-### MCP Voorbeeld
+### MCP-voorbeeld
 
-![MCP Diagram](../../../translated_images/nl/mcp-diagram.e4ca1cbd551444a1.webp)
+![MCP-diagram](../../../translated_images/nl/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Stel je voor dat een gebruiker een vlucht wil boeken via een AI-assistent die wordt aangedreven door MCP.
+Stel je voor dat een gebruiker een vlucht wil boeken met een AI-assistent die door MCP wordt aangestuurd.
 
-1. **Verbinding**: De AI-assistent (de MCP-client) maakt verbinding met een MCP-server die door een luchtvaartmaatschappij wordt geleverd.
+1. **Verbinding**: De AI-assistent (de MCP-client) maakt verbinding met een MCP-server van een luchtvaartmaatschappij.
 
-2. **Toolontdekking**: De client vraagt aan de MCP-server van de luchtvaartmaatschappij: "Welke tools hebben jullie beschikbaar?" De server antwoordt met tools zoals "search flights" en "book flights".
+2. **Tools ontdekken**: De client vraagt de MCP-server van de luchtvaartmaatschappij: 'Welke tools zijn beschikbaar?' De server antwoordt met tools zoals 'vluchten zoeken' en 'vluchten boeken'.
 
-3. **Tool-aanroep**: Je vraagt dan aan de AI-assistent: "Zoek een vlucht van Portland naar Honolulu." De AI-assistent identificeert met zijn LLM dat hij de tool "search flights" moet aanroepen en geeft de relevante parameters (vertrekpunt, bestemming) door aan de MCP-server.
+3. **Een tool aanroepen**: Vervolgens vraag je de AI-assistent: 'Zoek een vlucht van Portland naar Honolulu.' De AI-assistent gebruikt zijn LLM om vast te stellen dat de tool 'vluchten zoeken' moet worden aangeroepen en geeft de relevante parameters (vertrekpunt, bestemming) door aan de MCP-server.
 
-4. **Uitvoering en Antwoord**: De MCP-server, als wrapper, doet de daadwerkelijke oproep naar de interne boekings-API van de luchtvaartmaatschappij. Hij ontvangt vervolgens de vluchtinformatie (bijv. JSON-data) en stuurt dit terug naar de AI-assistent.
+4. **Uitvoering en antwoord**: De MCP-server fungeert als wrapper en voert de daadwerkelijke aanroep uit naar de interne boekings-API van de luchtvaartmaatschappij. Vervolgens ontvangt de server de vluchtgegevens (bijvoorbeeld JSON-gegevens) en stuurt die terug naar de AI-assistent.
 
-5. **Verdere Interactie**: De AI-assistent presenteert de vluchtopties. Zodra je een vlucht selecteert, roept de assistent mogelijk de tool "book flight" op dezelfde MCP-server aan om de boeking te voltooien.
+5. **Verdere interactie**: De AI-assistent toont de vluchtopties. Zodra je een vlucht selecteert, kan de assistent de tool 'vlucht boeken' op dezelfde MCP-server aanroepen en de boeking voltooien.
 
 ## Agent-to-Agent Protocol (A2A)
 
-Terwijl MCP zich richt op het verbinden van LLM’s met tools, gaat het **Agent-to-Agent (A2A) protocol** een stap verder door communicatie en samenwerking tussen verschillende AI-agenten mogelijk te maken. A2A verbindt AI-agenten over verschillende organisaties, omgevingen en technologieën om samen een gedeelde taak te voltooien.
+Waar MCP zich richt op het verbinden van LLM's met tools, gaat het **Agent-to-Agent (A2A)-protocol** een stap verder door communicatie en samenwerking tussen verschillende AI-agents mogelijk te maken. A2A verbindt AI-agents uit verschillende organisaties, omgevingen en technologiestacks om een gedeelde taak uit te voeren.
 
-We bekijken de componenten en voordelen van A2A, samen met een voorbeeld van hoe het toegepast kan worden in onze reisapplicatie.
+We bekijken de onderdelen en voordelen van A2A, en een voorbeeld van hoe het kan worden toegepast in onze reisapplicatie.
 
-### A2A Kerncomponenten
+Het [notebook voor de reisagent](./code_samples/11-a2a-agent-framework.ipynb) geeft berichten door tussen agents in één Python-proces. Het gebruikt de [standaardinstellingen voor de cursus](../00-course-setup/README.md), niet een A2A-client of -server.
 
-A2A richt zich op communicatie tussen agenten en het samen laten werken om een deeltaak van de gebruiker te voltooien. Elke component van het protocol draagt hieraan bij:
+Als je in plaats daarvan verbinding wilt maken met een externe A2A-agent, installeer je de [optionele A2A-vereisten](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) in dezelfde omgeving. Voer vanuit de hoofdmap van de repository `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt` uit. Hiermee installeer je de preview-adapter van Microsoft `agent-framework-a2a` en de compatibele protocolbibliotheek `a2a-sdk`. Zie [Verbinding maken met een A2A-agent](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) voor een clientvoorbeeld.
+
+### Kernonderdelen van A2A
+
+A2A richt zich op het mogelijk maken van communicatie tussen agents en op het laten samenwerken van agents om een deeltaak van een gebruiker uit te voeren. Elk onderdeel van het protocol draagt hieraan bij:
 
 #### Agent Card
 
-Net zoals een MCP-server een lijst van tools deelt, bevat een Agent Card:
+Net zoals een MCP-server een lijst met tools deelt, bevat een Agent Card:
 - De naam van de agent.
-- Een **beschrijving van de algemene taken** die de agent uitvoert.
-- Een **lijst van specifieke vaardigheden** met omschrijvingen om andere agenten (of zelfs menselijke gebruikers) te helpen bepalen wanneer en waarom ze die agent zouden willen aanroepen.
-- De **huidige Endpoint-URL** van de agent.
-- De **versie** en **mogelijkheden** van de agent zoals streaming reacties en push-notificaties.
+- Een **beschrijving van de algemene taken** die deze uitvoert.
+- Een **lijst met specifieke vaardigheden** en beschrijvingen om andere agents (of zelfs menselijke gebruikers) te helpen begrijpen wanneer en waarom ze die agent zouden willen aanroepen.
+- De **huidige eindpunt-URL** van de agent
+- De **versie** en **mogelijkheden** van de agent, zoals gestreamde reacties en pushmeldingen.
 
 #### Agent Executor
 
-De Agent Executor is verantwoordelijk voor het **doorgeven van de context van de gebruikerschat aan de externe agent**, die deze context nodig heeft om de taak te begrijpen. In een A2A-server gebruikt een agent zijn eigen Large Language Model (LLM) om binnenkomende verzoeken te interpreteren en taken uit te voeren met zijn interne tools.
+De Agent Executor is verantwoordelijk voor het **doorgeven van de context van de gebruikerschat aan de externe agent**. De externe agent heeft deze informatie nodig om de uit te voeren taak te begrijpen. Op een A2A-server gebruikt een agent zijn eigen Large Language Model (LLM) om binnenkomende verzoeken te ontleden en taken uit te voeren met behulp van zijn eigen interne tools.
 
 #### Artifact
 
-Zodra een externe agent de gevraagde taak heeft afgerond, wordt het werkresultaat als een artifact aangemaakt. Een artifact **bevat het resultaat van het werk van de agent**, een **beschrijving van wat is voltooid**, en de **tekstuele context** die via het protocol wordt verzonden. Na verzending van het artifact wordt de verbinding met de externe agent gesloten totdat die weer nodig is.
+Zodra een externe agent de gevraagde taak heeft voltooid, wordt het resultaat ervan als artifact aangemaakt. Een artifact **bevat het resultaat van het werk van de agent**, een **beschrijving van wat is voltooid** en de **tekstuele context** die via het protocol wordt verzonden. Nadat het artifact is verzonden, wordt de verbinding met de externe agent gesloten totdat deze weer nodig is.
 
 #### Event Queue
 
-Deze component wordt gebruikt voor **het afhandelen van updates en het doorgeven van berichten**. Dit is vooral belangrijk in productieomgevingen van agentic-systemen om te voorkomen dat de verbinding tussen agenten wordt verbroken voordat een taak is afgerond, vooral als het voltooien van taken langere tijd duurt.
+Dit onderdeel wordt gebruikt voor het **afhandelen van updates en het doorgeven van berichten**. Het is in productie bijzonder belangrijk voor agentische systemen om te voorkomen dat de verbinding tussen agents wordt gesloten voordat een taak is voltooid, vooral wanneer het voltooien van taken langer kan duren.
 
 ### Voordelen van A2A
 
-• **Verbeterde Samenwerking**: Het stelt agenten van verschillende leveranciers en platforms in staat te communiceren, context te delen en samen te werken, wat naadloze automatisering over traditioneel gescheiden systemen mogelijk maakt.
+• **Verbeterde samenwerking**: Agents van verschillende leveranciers en platforms kunnen met elkaar communiceren, context delen en samenwerken. Zo wordt naadloze automatisering mogelijk tussen systemen die traditioneel niet met elkaar verbonden zijn.
 
-• **Flexibiliteit in Modelkeuze**: Elke A2A-agent kan zelf beslissen welk LLM hij gebruikt voor zijn verzoeken, wat optimalisatie of fine-tuning per agent mogelijk maakt, in tegenstelling tot een enkele LLM-verbinding in sommige MCP-scenario’s.
+• **Flexibiliteit bij modelkeuze**: Elke A2A-agent kan zelf bepalen welke LLM wordt gebruikt om verzoeken af te handelen, waardoor per agent geoptimaliseerde of verfijnde modellen kunnen worden ingezet, in tegenstelling tot één LLM-verbinding in sommige MCP-scenario's.
 
-• **Ingebouwde Authenticatie**: Authenticatie is direct geïntegreerd in het A2A-protocol, wat een robuust beveiligingsraamwerk biedt voor interacties tussen agenten.
+• **Ingebouwde verificatie**: Verificatie is rechtstreeks geïntegreerd in het A2A-protocol en biedt een robuust beveiligingskader voor interacties tussen agents.
 
-### A2A Voorbeeld
+### A2A-voorbeeld
 
-![A2A Diagram](../../../translated_images/nl/A2A-Diagram.8666928d648acc26.webp)
+![A2A-diagram](../../../translated_images/nl/A2A-Diagram.8666928d648acc26.webp)
 
-Laten we ons reisboekingsscenario uitbreiden met gebruik van A2A.
+Laten we ons scenario voor het boeken van een reis verder uitwerken, maar deze keer met A2A.
 
-1. **Gebruikersverzoek aan Multi-Agent**: Een gebruiker communiceert met een "Travel Agent" A2A-client/agent, bijvoorbeeld met de opdracht: "Boek alsjeblieft een hele reis naar Honolulu voor volgende week, inclusief vluchten, hotel en huurauto".
+1. **Gebruikersverzoek aan meerdere agents**: Een gebruiker communiceert met een A2A-client/-agent voor 'reizen', bijvoorbeeld door te zeggen: 'Boek volgende week een volledige reis naar Honolulu voor me, inclusief vluchten, een hotel en een huurauto'.
 
-2. **Orkestratie door Travel Agent**: De Travel Agent ontvangt dit complexe verzoek. Hij gebruikt zijn LLM om na te denken over de taak en te bepalen dat interactie met andere gespecialiseerde agenten nodig is.
+2. **Orkestratie door de reisagent**: De reisagent ontvangt dit complexe verzoek. De agent gebruikt zijn LLM om de taak te beredeneren en vast te stellen dat communicatie met andere gespecialiseerde agents nodig is.
 
-3. **Inter-Agent Communicatie**: De Travel Agent maakt vervolgens via het A2A-protocol verbinding met downstream-agenten, zoals een "Airline Agent," een "Hotel Agent," en een "Car Rental Agent" van verschillende bedrijven.
+3. **Communicatie tussen agents**: Vervolgens gebruikt de reisagent het A2A-protocol om verbinding te maken met downstream-agents, zoals een 'luchtvaartmaatschappijagent', een 'hotelagent' en een 'autoverhuuragent' die door verschillende bedrijven zijn ontwikkeld.
 
-4. **Gedecentraliseerde Taakuitvoering**: De Travel Agent stuurt specifieke taken naar deze gespecialiseerde agenten (bijv. "Vind vluchten naar Honolulu", "Boek een hotel", "Huur een auto"). Elke gespecialiseerde agent, met zijn eigen LLM en interne tools (mogelijk MCP-servers), voert zijn deel van de boeking uit.
+4. **Gedelegeerde taakuitvoering**: De reisagent stuurt specifieke taken naar deze gespecialiseerde agents (bijvoorbeeld 'Zoek vluchten naar Honolulu', 'Boek een hotel', 'Huur een auto'). Elk van deze gespecialiseerde agents, die hun eigen LLM's gebruiken en hun eigen tools inzetten (die zelf MCP-servers kunnen zijn), voert zijn specifieke deel van de boeking uit.
 
-5. **Geconsolideerd Antwoord**: Zodra alle downstream-agenten hun taken hebben voltooid, verzamelt de Travel Agent de resultaten (vluchtdetails, hotelbevestiging, autohuurreservering) en stuurt een uitgebreide, chat-achtige reactie naar de gebruiker.
+5. **Gecombineerd antwoord**: Zodra alle downstream-agents hun taken hebben voltooid, bundelt de reisagent de resultaten (vluchtgegevens, hotelbevestiging, autoverhuurboeking) en stuurt een uitgebreid antwoord in chatstijl terug naar de gebruiker.
 
 ## Natural Language Web (NLWeb)
 
-Websites zijn al lange tijd de primaire manier voor gebruikers om informatie en data via het internet te raadplegen.
+Websites zijn al lange tijd de belangrijkste manier waarop gebruikers toegang krijgen tot informatie en gegevens op internet.
 
-Laten we de verschillende componenten van NLWeb bekijken, de voordelen van NLWeb en een voorbeeld van hoe onze NLWeb werkt aan de hand van onze reisapplicatie.
+Laten we de verschillende onderdelen en voordelen van NLWeb bekijken, en aan de hand van onze reisapplicatie een voorbeeld bekijken van hoe NLWeb werkt.
 
-### Componenten van NLWeb
+### Onderdelen van NLWeb
 
-- **NLWeb Applicatie (Core Service Code)**: Het systeem dat natuurlijke taalvragen verwerkt. Het verbindt de verschillende onderdelen van het platform om antwoorden te creëren. Je kunt het zien als de **motor achter de natuurlijke taal functionaliteiten** van een website.
+- **NLWeb-applicatie (kerncode van de service)**: Het systeem dat vragen in natuurlijke taal verwerkt. Het verbindt de verschillende onderdelen van het platform om antwoorden te genereren. Je kunt het zien als de **motor achter de functies voor natuurlijke taal** van een website.
 
-- **NLWeb Protocol**: Dit is een **basisset regels voor natuurlijke taal interactie** met een website. Het stuurt antwoorden terug in JSON-formaat (vaak met Schema.org). Het doel is een eenvoudige basis te creëren voor het “AI Web,” net zoals HTML het delen van documenten online mogelijk maakte.
+- **NLWeb-protocol**: Dit is een **basisset regels voor interactie met een website in natuurlijke taal**. Het stuurt antwoorden terug in JSON-indeling (vaak met Schema.org). Het doel is om een eenvoudige basis te leggen voor het 'AI-web', net zoals HTML het mogelijk maakte om documenten online te delen.
 
-- **MCP Server (Model Context Protocol Endpoint)**: Elke NLWeb-opstelling functioneert ook als een **MCP-server**. Dit betekent dat het **tools (zoals een “ask” methode) en data** kan delen met andere AI-systemen. Dit maakt de inhoud en mogelijkheden van de website bruikbaar voor AI-agenten, zodat de site deel wordt van het bredere “agent-ecosysteem.”
+- **MCP-server (Model Context Protocol-eindpunt)**: Elke NLWeb-configuratie werkt ook als een **MCP-server**. Dit betekent dat deze **tools (zoals een 'ask'-methode) en gegevens kan delen** met andere AI-systemen. In de praktijk maakt dit de inhoud en mogelijkheden van de website bruikbaar voor AI-agents, zodat de site deel kan worden van het bredere 'agent-ecosysteem'.
 
-- **Embedding Modellen**: Deze modellen worden gebruikt om **website-inhoud om te zetten in numerieke representaties, vectoren genoemd** (embeddings). Deze vectoren vatten betekenis samen op een manier die computers kunnen vergelijken en doorzoeken. Ze worden opgeslagen in een speciale database, en gebruikers kunnen kiezen welke embeddingmodel ze willen gebruiken.
+- **Inbeddingsmodellen**: Deze modellen worden gebruikt om **website-inhoud om te zetten in numerieke representaties die vectoren** (embeddings) **worden genoemd**. Deze vectoren leggen betekenis vast op een manier die computers kunnen vergelijken en doorzoeken. Ze worden opgeslagen in een speciale database en gebruikers kunnen kiezen welk inbeddingsmodel ze willen gebruiken.
 
-- **Vector Database (Ophaalmechanisme)**: Deze database **slaat de embeddings van de website-inhoud op**. Wanneer iemand een vraag stelt, raadpleegt NLWeb de vector database om snel de meest relevante informatie te vinden. Het geeft een snelle lijst mogelijke antwoorden, gerangschikt op overeenkomst. NLWeb werkt met verschillende vectoropslagsystemen zoals Qdrant, Snowflake, Milvus, Azure AI Search en Elasticsearch.
+- **Vectordatabase (ophaalmechanisme)**: Deze database **slaat de embeddings van de website-inhoud op**. Wanneer iemand een vraag stelt, doorzoekt NLWeb de vectordatabase om snel de meest relevante informatie te vinden. De database geeft een snelle lijst met mogelijke antwoorden, gerangschikt op overeenkomst. NLWeb werkt met verschillende systemen voor vectoropslag, zoals Qdrant, Snowflake, Milvus, Azure AI Search en Elasticsearch.
 
-### NLWeb door Voorbeeld
+### NLWeb in de praktijk
 
 ![NLWeb](../../../translated_images/nl/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Bekijk onze reisboekingswebsite opnieuw, maar deze keer aangedreven door NLWeb.
+Laten we opnieuw naar onze website voor reisboekingen kijken, maar deze keer wordt die aangestuurd door NLWeb.
 
-1. **Data Inname**: De bestaande productcatalogi van de reiswebsite (bijv. vluchtlijsten, hotelbeschrijvingen, tourpakketten) worden geformatteerd met Schema.org of geladen via RSS-feeds. NLWeb’s tools nemen deze gestructureerde data in, maken embeddings en slaan deze op in een lokale of externe vectordatabase.
+1. **Gegevens opnemen**: De bestaande productcatalogi van de reiswebsite (bijvoorbeeld vluchtaanbiedingen, hotelbeschrijvingen, tourpakketten) worden opgemaakt met Schema.org of ingelezen via RSS-feeds. De tools van NLWeb nemen deze gestructureerde gegevens op, maken embeddings aan en slaan deze op in een lokale of externe vectordatabase.
 
-2. **Natuurlijke Taalvraag (Mens)**: Een gebruiker bezoekt de website en typt in een chatinterface: "Vind een gezinsvriendelijk hotel in Honolulu met een zwembad voor volgende week."
+2. **Zoekopdracht in natuurlijke taal (mens)**: Een gebruiker bezoekt de website en typt in plaats van door menu's te navigeren een bericht in een chatinterface: 'Zoek voor volgende week een gezinsvriendelijk hotel in Honolulu met een zwembad'.
 
-3. **NLWeb Verwerking**: De NLWeb-applicatie ontvangt deze vraag. Het stuurt de vraag naar een LLM voor begrip en zoekt gelijktijdig in de vectordatabase naar relevante hotelvermeldingen.
+3. **NLWeb-verwerking**: De NLWeb-applicatie ontvangt deze zoekopdracht. De applicatie stuurt de zoekopdracht naar een LLM voor interpretatie en doorzoekt tegelijkertijd de vectordatabase naar relevante hotelvermeldingen.
 
-4. **Nauwkeurige Resultaten**: De LLM helpt de zoekresultaten te interpreteren, identificeert de beste overeenkomsten op basis van "gezinsvriendelijk," "zwembad" en "Honolulu" criteria, en formatteert een natuurlijk taalantwoord. Belangrijk is dat het antwoord verwijst naar echte hotels uit de catalogus van de website, zonder verzonnen informatie.
+4. **Nauwkeurige resultaten**: De LLM helpt de zoekresultaten uit de database te interpreteren, de beste overeenkomsten te identificeren op basis van de criteria 'gezinsvriendelijk', 'zwembad' en 'Honolulu', en vervolgens een antwoord in natuurlijke taal op te stellen. Belangrijk is dat het antwoord verwijst naar echte hotels uit de catalogus van de website, zodat verzonnen informatie wordt vermeden.
 
-5. **AI Agent Interactie**: Omdat NLWeb als een MCP-server functioneert, kan een externe AI-reisbureau agent ook verbinding maken met deze NLWeb-instantie van de website. De AI-agent kan dan de `ask` MCP-methode gebruiken om direct vragen te stellen aan de website: `ask("Zijn er veganistische restaurants in de omgeving van Honolulu aanbevolen door het hotel?")`. De NLWeb-instantie verwerkt dit met behulp van zijn database van restaurantinformatie (indien geladen) en stuurt een gestructureerd JSON-antwoorden terug.
+5. **Interactie met een AI-agent**: Omdat NLWeb als MCP-server fungeert, kan ook een externe AI-reisagent verbinding maken met de NLWeb-instantie van deze website. De AI-agent kan vervolgens de MCP-methode `ask` gebruiken om de website rechtstreeks te bevragen: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. De NLWeb-instantie verwerkt dit verzoek, gebruikt daarbij de database met restaurantinformatie (indien geladen) en retourneert een gestructureerd JSON-antwoord.
 
 ### Meer vragen over MCP/A2A/NLWeb?
 
-Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere leerlingen te ontmoeten, office hours bij te wonen en je vragen over AI-agenten beantwoord te krijgen.
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan vragenuurtjes en antwoorden op je vragen over AI-agents te krijgen.
 
 ## Bronnen
 
-- [MCP voor Beginners](https://aka.ms/mcp-for-beginners)  
-- [MCP Documentatie](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
-- [NLWeb Repo](https://github.com/nlweb-ai/NLWeb)
+- [MCP voor beginners](https://aka.ms/mcp-for-beginners)  
+- [MCP-hulpmiddelen van Agent Framework](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Migreren naar MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [NLWeb-repo](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
-## Vorige Les
+## Vorige les
 
-[AI Agents in Productie](../10-ai-agents-production/README.md)
+[AI-agents in productie](../10-ai-agents-production/README.md)
 
-## Volgende Les
+## Volgende les
 
-[Context Engineering voor AI Agents](../12-context-engineering/README.md)
+[Contextengineering voor AI-agents](../12-context-engineering/README.md)
 
 ---
 

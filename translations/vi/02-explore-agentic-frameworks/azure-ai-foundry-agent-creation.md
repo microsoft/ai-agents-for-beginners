@@ -1,105 +1,64 @@
-# Phát triển Dịch vụ Microsoft Foundry Agent
+# Tạo tác nhân trong Microsoft Foundry
 
-Trong bài tập này, bạn sẽ sử dụng các công cụ Microsoft Foundry Agent Service trong [cổng Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) để tạo một agent cho Đặt vé máy bay. Agent sẽ có thể tương tác với người dùng và cung cấp thông tin về các chuyến bay.
+Trong bài thực hành này, bạn tạo một tác nhân lời nhắc trong dự án Microsoft Foundry và kiểm thử tác nhân bằng thông tin chuyến bay hư cấu. Foundry lưu trữ một phiên bản mô hình, hướng dẫn và công cụ, sau đó chạy vòng lặp tác nhân lời nhắc khi bạn gọi tác nhân. Bài thực hành này không kết nối với hãng hàng không thực tế hoặc đặt chuyến bay.
 
-## Yêu cầu trước
+## Điều kiện tiên quyết
 
-Để hoàn thành bài tập này, bạn cần những thứ sau:
-1. Một tài khoản Azure với một đăng ký đang hoạt động. [Tạo tài khoản miễn phí](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Bạn cần quyền tạo một Microsoft Foundry hub hoặc có người tạo cho bạn.
-    - Nếu vai trò của bạn là Người đóng góp hoặc Chủ sở hữu, bạn có thể làm theo các bước trong hướng dẫn này.
+- Một đăng ký Azure và một dự án Microsoft Foundry có mô hình trò chuyện đã triển khai.
+- Vai trò **Foundry User** trên dự án. Làm theo [Thiết lập khóa học](../00-course-setup/README.md) để đăng nhập và xác minh quyền truy cập.
+- Một triển khai mô hình khả dụng trong khu vực của dự án. Các lệnh gọi mô hình có thể phát sinh phí.
 
-## Tạo một Microsoft Foundry hub
+## Tạo tác nhân lời nhắc
 
-> **Lưu ý:** Microsoft Foundry trước đây được biết đến với tên Azure AI Studio.
+1. Mở [Microsoft Foundry](https://ai.azure.com) và chọn dự án của bạn.
+2. Trên trang chủ dự án, trong mục **Build an agent**, chọn **Create an agent**.
+3. Nhập tên tác nhân duy nhất, chẳng hạn như `flight-assistant-demo`.
+4. Chọn một mô hình đã triển khai.
+5. Thêm hướng dẫn, chẳng hạn như:
 
-1. Làm theo các hướng dẫn từ bài đăng blog [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) để tạo một Microsoft Foundry hub.
-2. Khi dự án của bạn được tạo, đóng mọi mẹo hiển thị và xem lại trang dự án trong cổng Microsoft Foundry, trang này sẽ trông tương tự như hình ảnh sau:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/vi/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Triển khai một mô hình
+6. Chọn **Create** để mở khu vực thử nghiệm tác nhân. Xem lại và lưu định nghĩa tác nhân nếu được nhắc.
 
-1. Trong ngăn bên trái cho dự án của bạn, trong phần **Tài sản của tôi**, chọn trang **Mô hình + điểm cuối**.
-2. Trong trang **Mô hình + điểm cuối**, trong tab **Triển khai mô hình**, trong menu **+ Triển khai mô hình**, chọn **Triển khai mô hình cơ bản**.
-3. Tìm kiếm mô hình `gpt-5-mini` trong danh sách, sau đó chọn và xác nhận nó.
+## Kiểm thử cuộc trò chuyện nhiều lượt
 
-    > **Lưu ý**: Giảm TPM giúp tránh sử dụng vượt mức hạn ngạch có sẵn trong đăng ký bạn đang sử dụng.
+1. Hỏi: `What time does Northstar 204 depart?`
+2. Hỏi tiếp: `Which cities does it connect?`
+3. Xác nhận rằng tác nhân trả lời dựa trên các hướng dẫn hư cấu và hiểu câu hỏi tiếp theo trong cùng cuộc trò chuyện.
 
-    ![Model Deployed](../../../translated_images/vi/model-deployment.3749c53fb81e18fd.webp)
+Tác nhân không có dữ liệu chuyến bay theo thời gian thực. Các câu trả lời của tác nhân minh họa cách hoạt động của tác nhân lời nhắc dựa trên hướng dẫn; chúng không phải thông tin du lịch.
 
-## Tạo một agent
+## Dùng thử bản xem trước Microsoft Copilot harness
 
-Bây giờ bạn đã triển khai xong một mô hình, bạn có thể tạo một agent. Agent là một mô hình AI hội thoại có thể được dùng để tương tác với người dùng.
+Microsoft Copilot harness là môi trường chạy tùy chọn dành cho **tác nhân lời nhắc mới**, không phải một loại tác nhân riêng biệt. Để dùng thử trong cổng thông tin, hãy tạo một tác nhân lời nhắc khác và chọn **Use the Microsoft Copilot harness** trong quá trình tạo. Trong bản xem trước hiện tại, bạn không thể chuyển một tác nhân hiện có sang môi trường chạy này.
 
-1. Trong ngăn bên trái cho dự án của bạn, trong phần **Xây dựng & Tùy chỉnh**, chọn trang **Agent**.
-2. Nhấn **+ Tạo agent** để tạo một agent mới. Trong hộp thoại **Cài đặt Agent**:
-    - Nhập tên cho agent, ví dụ `FlightAgent`.
-    - Đảm bảo rằng bạn đã chọn triển khai mô hình `gpt-5-mini` đã tạo trước đó
-    - Đặt **Hướng dẫn** theo lời nhắc mà bạn muốn agent tuân theo. Đây là một ví dụ:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Dự án phải nằm trong khu vực được hỗ trợ và có mô hình hỗ trợ khả năng suy luận và gọi công cụ. Theo mặc định, bản xem trước bật các công cụ không gian làm việc biệt lập, tùy thuộc vào chính sách dịch vụ và tổ chức. Hãy kiểm thử bằng dữ liệu hư cấu, xem các giới hạn của bản xem trước trong [hướng dẫn Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) và không sử dụng bản xem trước này cho khối lượng công việc sản xuất.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Để thực hiện bằng SDK, hãy xem [mẫu prompt-agent harness có thể chạy](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Mẫu này tạo một tác nhân có tên duy nhất, gọi tác nhân thông qua điểm cuối Responses dành riêng cho tác nhân và xóa cuộc trò chuyện cùng tác nhân.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Để có lời nhắc chi tiết, bạn có thể tham khảo [kho lưu trữ này](https://github.com/ShivamGoyal03/RoamMind) để biết thêm thông tin.
-    
-> Hơn nữa, bạn có thể thêm **Cơ sở Tri thức** và **Hành động** để nâng cao khả năng của agent trong việc cung cấp thêm thông tin và thực hiện các tác vụ tự động dựa trên yêu cầu của người dùng. Trong bài tập này, bạn có thể bỏ qua các bước này.
-    
-![Agent Setup](../../../translated_images/vi/agent-setup.9bbb8755bf5df672.webp)
+## Chọn tác nhân được lưu trữ khi bạn cần dùng mã của riêng mình
 
-3. Để tạo một agent đa AI mới, chỉ cần nhấp vào **Agent Mới**. Agent mới được tạo sẽ hiển thị trên trang Agents.
+Tác nhân được lưu trữ là một phương thức triển khai khác: bạn cung cấp mã ứng dụng và khung làm việc, còn Foundry chạy dịch vụ được tạo ra. Việc triển khai yêu cầu thêm quyền dự án và thiết lập dịch vụ; chỉ riêng định nghĩa tác nhân lời nhắc hoặc `ResponsesHostServer` chạy cục bộ không triển khai mã.
 
+Làm theo [hướng dẫn bắt đầu nhanh về tác nhân được lưu trữ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) hiện hành và [mẫu Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) đi kèm. Tài liệu này trình bày quyền dự án, các điều kiện tiên quyết về mô hình và theo dõi, việc triển khai, gọi tác nhân và dọn dẹp. Để phân biệt tác nhân khung làm việc chạy cục bộ với tác nhân đã triển khai, hãy xem [Bài học 16](../16-deploying-scalable-agents/README.md).
 
-## Kiểm tra agent
+## Dọn dẹp
 
-Sau khi tạo agent, bạn có thể kiểm tra nó để xem nó phản hồi như thế nào với các truy vấn của người dùng trong playground của cổng Microsoft Foundry.
+Nếu không còn cần đến tác nhân minh họa mà bạn đã tạo, chỉ xóa tác nhân đó. Giữ lại dự án dùng chung và triển khai mô hình nếu các bài học hoặc người học khác đang sử dụng chúng. Mẫu SDK harness tự động xóa phiên bản và cuộc trò chuyện mà mẫu đã tạo.
 
-1. Ở đầu ngăn **Cài đặt** cho agent của bạn, chọn **Thử trong playground**.
-2. Trong ngăn **Playground**, bạn có thể tương tác với agent bằng cách nhập các truy vấn trong cửa sổ chat. Ví dụ, bạn có thể yêu cầu agent tìm các chuyến bay từ Seattle đến New York vào ngày 28.
+## Đọc thêm
 
-    > **Lưu ý**: Agent có thể không cung cấp câu trả lời chính xác, vì không có dữ liệu thời gian thực được sử dụng trong bài tập này. Mục tiêu là kiểm tra khả năng agent hiểu và phản hồi các truy vấn của người dùng dựa trên các hướng dẫn đã cung cấp.
-
-    ![Agent Playground](../../../translated_images/vi/agent-playground.dc146586de715010.webp)
-
-3. Sau khi kiểm tra agent, bạn có thể tùy chỉnh thêm bằng cách thêm nhiều mục đích, dữ liệu huấn luyện và hành động để nâng cao khả năng của nó.
-
-## Dọn dẹp tài nguyên
-
-Khi bạn đã hoàn thành kiểm tra agent, bạn có thể xóa nó để tránh phát sinh thêm chi phí.
-1. Mở [cổng Azure](https://portal.azure.com) và xem nội dung nhóm tài nguyên nơi bạn đã triển khai các tài nguyên hub dùng trong bài tập này.
-2. Trên thanh công cụ, chọn **Xóa nhóm tài nguyên**.
-3. Nhập tên nhóm tài nguyên và xác nhận rằng bạn muốn xóa nó.
-
-## Tài nguyên
-
-- [Tài liệu Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Cổng Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Bắt đầu với Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Tổng quan về các agent AI trên Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Tạo tác nhân lời nhắc](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Tác nhân lời nhắc trong Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Dùng Microsoft Copilot harness với tác nhân lời nhắc (bản xem trước)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Triển khai tác nhân được lưu trữ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Kiểm soát truy cập dựa trên vai trò của Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

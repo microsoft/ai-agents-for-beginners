@@ -1,239 +1,267 @@
-# AI Agents voor Beginners - Studiegids
+# AI-agents voor beginners - Studiegids
 
-Gebruik deze gids als een praktische metgezel terwijl je door de cursus gaat. Het is
-niet bedoeld om de lessen te vervangen. Het helpt je beslissen waar te beginnen, wat te
-zoeken in elke les, en hoe de ideeën te verbinden tot een kleine werkende agent
+Gebruik deze gids als praktische metgezel terwijl je de cursus doorloopt. Hij is
+niet bedoeld als vervanging van de lessen. Hij helpt je bepalen waar je begint, waar je
+in elke les op moet letten en hoe je de ideeën samenbrengt in een kleine werkende agent-
 demo.
 
 Als dit je eerste keer hier is, begin dan eenvoudig:
 
-1. Lees de [Course Setup](./00-course-setup/README.md).
-2. Maak de lessen 01-06 in volgorde af.
-3. Houd één klein demo-idee in gedachten terwijl je leert.
-4. Vraag na elke les: "Wat kan mijn agent nu doen dat hij voorheen niet kon?"
-
+1. Lees de [Cursus instellen](./00-course-setup/README.md).
+2. Volg de lessen 01-06 op volgorde.
+3. Houd tijdens het leren één klein demo-idee in gedachten.
+4. Vraag jezelf na elke les af: "Wat kan mijn agent nu wat hij eerder niet kon
+   doen?"
 
 ## Een eenvoudige demo om in gedachten te houden
 
-Een goede manier om agenten te leren is één demo-idee door de hele cursus te volgen.
+Een goede manier om agents te leren kennen, is één demo-idee door de hele cursus te volgen.
 
-Voorbeeld demo: **een cursus-helper agent**.
+Voorbeeld van een demo: **een cursusassistent-agent**.
 
 De gebruiker vraagt:
 
-> "Ik wil leren hoe agenten tools gebruiken. Vind de juiste lessen, vat samen wat
-> ik eerst moet lezen, en geef me een korte oefentaak."
+> "Ik wil leren hoe agents tools gebruiken. Zoek de juiste lessen, vat samen wat
+> ik het beste eerst kan lezen en geef me een korte oefenopdracht."
 
 Een gewone chatbot kan antwoorden op basis van wat hij al weet. Een agent kan meer:
 
-1. **Lees of doorzoek cursusbestanden** om de juiste lessen te vinden.
-2. **Gebruik tools** om leslinks, voorbeelden of ondersteunend materiaal op te halen.
-3. **Plan** een kort leertraject in plaats van één lang antwoord te geven.
-4. **Gebruik context** uit het huidige gesprek om gefocust te blijven op het doel van de leerling.
-5. **Onthoud nuttige voorkeuren** als de applicatie geheugen ondersteunt.
-6. **Toon sporen, citaties of logs** zodat de gebruiker kan begrijpen wat er is gebeurd.
-7. **Pas guardrails toe** voordat je risicovolle acties onderneemt of gevoelige gegevens gebruikt.
+1. **Cursusbestanden lezen of doorzoeken** om de juiste lessen te vinden.
+2. **Tools gebruiken** om leslinks, voorbeelden of aanvullend materiaal op te halen.
+3. **Plannen** en een kort leertraject opstellen in plaats van één lang antwoord te geven.
+4. **Context gebruiken** uit het huidige gesprek om gefocust te blijven op het
+   doel van de cursist.
+5. **Nuttige voorkeuren onthouden** als de applicatie geheugen ondersteunt.
+6. **Traces, bronvermeldingen of logboeken tonen** zodat de gebruiker begrijpt wat er is gebeurd.
+7. **Beveiligingsmaatregelen toepassen** voordat risicovolle handelingen worden uitgevoerd of gevoelige gegevens worden gebruikt.
 
-
+Kom tijdens het bestuderen van elke les terug naar deze demo en vraag jezelf af: welke nieuwe mogelijkheden
 zou deze les toevoegen?
-
 
 ## Waar je naartoe werkt
 
-Aan het einde van de cursus zou je agent-systemen moeten kunnen uitleggen en bouwen
+Aan het einde van de cursus moet je agent-systemen kunnen uitleggen en bouwen
 die deze onderdelen combineren:
 
 | Onderdeel | Betekenis in gewone taal | In de demo |
 |------|------------------------|-------------|
-| Model | De redeneermotor die het verzoek van de gebruiker interpreteert | Begrijpt dat de leerling lessen wil over toolgebruik |
-| Tools | Functies, API's, bestanden, browsers of diensten die de agent kan gebruiken | Doorzoekt de repo of haalt lesmateriaal op |
-| Kennis | Documenten of data gebruikt om het antwoord te onderbouwen | Cursus README-bestanden en lesmateriaal |
-| Context | Informatie opgenomen in de volgende model-aanroep | Het doel van de gebruiker en de toolresultaten |
-| Geheugen | Informatie opgeslagen voor later gebruik | De leerling geeft de voorkeur aan hands-on Python voorbeelden |
-| Planning | Een groter doel opsplitsen in kleinere stappen | Vind lessen, vat ze samen, stel oefening voor |
-| Orkestratie | Werk verdelen over tools, stappen of agenten | Een planner roept eerst een zoektool aan, daarna een samenvatter |
-| Vertrouwen | Veiligheid, beveiliging, evaluatie en observeerbaarheid | Logt tool-aanroepen en vraagt voordat hij ingrijpende handelingen uitvoert |
+| Model | De redeneermotor die het verzoek van de gebruiker interpreteert | Begrijpt dat de cursist lessen over toolgebruik wil |
+| Tools | Functies, API's, bestanden, browsers of services die de agent kan gebruiken | Doorzoekt de repo of haalt lesinhoud op |
+| Kennis | Documenten of gegevens die worden gebruikt om het antwoord te onderbouwen | README-bestanden van de cursus en lesmateriaal |
+| Context | Informatie die wordt opgenomen in de volgende modelaanroep | Het doel van de gebruiker en de resultaten van de tools |
+| Geheugen | Informatie die wordt opgeslagen voor later gebruik | De cursist geeft de voorkeur aan praktische Python-voorbeelden |
+| Planning | Een groter doel opdelen in kleinere stappen | Lessen vinden, ze samenvatten en oefening voorstellen |
+| Orchestratie | Werk verdelen over tools, stappen of agents | Een planner roept een zoektool aan en daarna een samenvatter |
+| Vertrouwen | Veiligheid, beveiliging, evaluatie en waarneembaarheid | Registreert toolaanroepen en vraagt toestemming voor handelingen met grote impact |
 
-## Modellen en Providers
+## Modellen, providers en aanmelden
 
-De codevoorbeelden van de cursus gebruiken het **Microsoft Agent Framework (MAF)** en richten zich op de **Azure OpenAI Responses API** — de aanbevolen API voor de toekomst, die chats, tool-aanroepen, multimodale input en stateful gesprekken in één enkele API combineert. Je maakt verbinding via een **Microsoft Foundry** project (met `FoundryChatClient`) of direct met Azure OpenAI (met `OpenAIChatClient`).
+De meeste Python-voorbeelden in de cloud gebruiken het **Microsoft Agent Framework (MAF)** met
+`FoundryChatClient` en een modelimplementatie in een **Microsoft Foundry**-project.
+De agentcode en tools worden uitgevoerd in je applicatie of notebookkernel; het aanroepen van
+`as_agent()` maakt geen opgeslagen Foundry-agent aan. Enkele lessen roepen Azure
+OpenAI rechtstreeks aan via de Responses API, terwijl les 17 lokaal wordt uitgevoerd met
+Foundry Local. Volg de vereisten van elke les en [Cursus instellen](./00-course-setup/README.md).
 
-Tijdens het volgen van de lessen heb je een paar provider-opties:
+Meld je voor Foundry aan met `az login` in dezelfde omgeving als je Jupyter-
+kernel. Een persoonlijk Microsoft-account met een Azure-abonnement wordt ondersteund;
+je hebt geen werk- of schoolaccount of nieuwe tenant nodig. Het Foundry-project
+moet zich in de geselecteerde tenant en het geselecteerde abonnement bevinden, en de aangemelde gebruiker heeft
+de rol **Foundry User** (voorheen **Azure AI User**) of gelijkwaardige machtigingen voor het gegevensvlak
+op het project nodig. In Cursus instellen worden de selectie van een tenant, optionele
+`AZURE_TENANT_ID`, roltoewijzing en verificatie van de installatie uitgelegd.
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — de hoofdroute die in de lessen wordt gebruikt. Meld je aan met `az login` voor keyless Entra ID authenticatie.
-- **Foundry Local** — draai modellen volledig op het apparaat via een OpenAI-compatibele API (geen cloud, geen API-sleutels). Ideaal voor offline of kosteloze experimenten. Zie [Course Setup](./00-course-setup/README.md).
-- **MiniMax** — een OpenAI-compatibele provider met grote-contextmodellen, te gebruiken als een drop-in alternatief.
+De cursus legt de kern-SDK-afhankelijkheden vast in [`requirements.txt`](../../requirements.txt).
+Sommige lessen hebben afzonderlijke vereisten. De workflow van les 11
+laat bijvoorbeeld samenwerking binnen hetzelfde proces zien en vereist de A2A SDK niet; installeer
+de afzonderlijk vastgelegde [optionele A2A-vereisten](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+alleen wanneer je verbinding maakt met een externe A2A-agent.
 
-> **Opmerking:** GitHub Models is verouderd (wordt uitgefaseerd in juli 2026) en ondersteunt de Responses API niet. De voorbeelden zijn bijgewerkt om Azure OpenAI / Microsoft Foundry te gebruiken.
+Kies een provider op basis van de les en je omgeving:
 
-## Kies je leerpad
+- **Microsoft Foundry** — het primaire cloudpad voor notebooks van het agent-framework.
+- **Azure OpenAI** — wordt rechtstreeks gebruikt door specifieke voorbeelden; de instellingen voor het eindpunt en de implementatie
+  staan los van de instellingen van het Foundry-project.
+- **Foundry Local** — voert modellen op het apparaat uit via een OpenAI-compatibele API,
+  zonder cloudproject. Zie [Cursus instellen](./00-course-setup/README.md).
+- **MiniMax** — een optionele OpenAI-compatibele provider voor geselecteerde voorbeelden.
 
-Je kunt de volledige cursus in volgorde doen, of naar een pad springen op basis van wat je wilt
+De cursusvoorbeelden gebruiken GitHub Models niet meer; deze is in juli 2026 beëindigd en
+ondersteunt de Responses API niet. In historische releaseopmerkingen kan de migratie
+nog worden genoemd.
+
+Om **Foundry-promptagents**, **gehoste agents** en de optionele runtime van de
+**Microsoft Copilot-harness** te vergelijken, begin je met het [overzicht van agenttypen
+in les 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+De harness is een runtimekeuze voor een promptagent, geen afzonderlijk agenttype;
+het is nog een preview en wordt niet aanbevolen voor productieworkloads.
+
+## Kies je leertraject
+
+Je kunt de volledige cursus op volgorde volgen, of meteen naar een traject gaan op basis van wat je wilt
 bouwen.
 
 | Als je doel is om... | Begin met | Bestudeer daarna |
 |-----------------------|------------|------------|
-| Begrijpen wat agenten zijn | 01, 02, 03 | 04, 05, 06 |
-| Een agent bouwen die tools gebruikt | 04 | 05, 07, 14 |
-| Een RAG-gebaseerde agent bouwen | 05 | 04, 06, 12 |
-| Meerstaps-workflows ontwerpen | 07 | 08, 09, 14 |
-| Meervoudige agent-systemen begrijpen | 08 | 07, 09, 11 |
-| Agenten voorbereiden voor productie | 06, 10 | 12, 13, 16, 18 |
-| Agenten implementeren en schalen op Foundry | 10, 16 | 06, 13, 18 |
-| Lokale / offline-eerst agenten bouwen | 17 | 04, 05, 11 |
-| Protocollen en browserautomatisering verkennen | 11, 15 | 10, 18 |
+| Te begrijpen wat agents zijn | 01, 02, 03 | 04, 05, 06 |
+| Een agent te bouwen die tools gebruikt | 04 | 05, 07, 14 |
+| Een RAG-agent te bouwen | 05 | 04, 06, 12 |
+| Workflows met meerdere stappen te ontwerpen | 07 | 08, 09, 14 |
+| Systemen met meerdere agents te begrijpen | 08 | 07, 09, 11 |
+| Agents voor te bereiden op productie | 06, 10 | 12, 13, 16, 18 |
+| Agents op Foundry te implementeren en op te schalen | 10, 16 | 06, 13, 18 |
+| Lokaal/offline-first-agents te bouwen | 17 | 04, 05, 11 |
+| Protocollen en browserautomatisering te verkennen | 11, 15 | 10, 18 |
 
-Tip: als je nieuw bent met agenten, sla dan lessen 01-06 niet over. Ze geven je de
-woordenschat die je nodig zult hebben voor de rest van de cursus.
+Tip: als je nog niet bekend bent met agents, sla lessen 01-06 dan niet over. Ze geven je de
+woordenschat die je voor de rest van de cursus nodig hebt.
 
-## Les-voor-les gids
+## Gids per les
 
 | Les | Wat je leert | Probeer dit na de les |
 |--------|----------------|---------------------------|
-| [01 - Introductie tot AI Agents](./01-intro-to-ai-agents/README.md) | Wat een agent anders maakt dan een basis chatbot. | Leg je demo-idee uit als een agent, niet alleen een chatapp. |
-| [02 - Agentic Frameworks](./02-explore-agentic-frameworks/README.md) | Hoe frameworks helpen met modellen, tools, staat, en workflows. | Identificeer welke delen van je demo een framework zou beheren. |
-| [03 - Agentic Ontwerppatronen](./03-agentic-design-patterns/README.md) | Veelvoorkomende patronen voor het ontwerpen van agentgedrag. | Schets de gebruikersreis voordat je code schrijft. |
-| [04 - Toolgebruik](./04-tool-use/README.md) | Hoe agenten tools aanroepen om data te krijgen of actie te ondernemen. | Definieer één tool die jouw demo-agent nodig zou hebben. |
-| [05 - Agentic RAG](./05-agentic-rag/README.md) | Hoe retrieval agentantwoorden bij documenten of data verankert. | Bepaal welke kennisbron jouw demo zou moeten doorzoeken. |
-| [06 - Vertrouwde Agenten](./06-building-trustworthy-agents/README.md) | Hoe je vangrails, toezicht en veiliger gedrag toevoegt. | Voeg een regel toe over wanneer de agent eerst de gebruiker moet vragen. |
-| [07 - Ontwerp van Planning](./07-planning-design/README.md) | Hoe agenten grotere doelen opdelen in kleinere stappen. | Schrijf een plan in drie stappen voor je demo-aanvraag. |
-| [08 - Ontwerp van Multi-Agenten](./08-multi-agent/README.md) | Wanneer werk verdeeld wordt over gespecialiseerde agenten. | Bepaal of je demo één agent of meerdere nodig heeft. |
-| [09 - Metacognitie](./09-metacognition/README.md) | Hoe agenten hun eigen output kunnen herzien en verbeteren. | Voeg een laatste zelfcontrole toe voordat de agent reageert. |
-| [10 - AI Agents in Productie](./10-ai-agents-production/README.md) | Wat er verandert als een agent van demo naar productie gaat. | Maak een lijst van wat je zou monitoren: kwaliteit, kosten, latency, fouten. |
-| [11 - Agentische Protocollen](./11-agentic-protocols/README.md) | Hoe protocollen agenten verbinden met tools en andere agenten. | Identificeer waar een standaardprotocol integratie kan vereenvoudigen. |
-| [12 - Context Engineering](./12-context-engineering/README.md) | Hoe context geselecteerd, bijgesneden, geïsoleerd en beheerd wordt. | Bepaal wat in de prompt hoort en wat buiten moet blijven. |
-| [13 - Agent Memory](./13-agent-memory/README.md) | Hoe agenten nuttige informatie over interacties heen kunnen opslaan. | Kies één veilige voorkeur die je demo zou kunnen onthouden. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Framework-specifieke bouwstenen voor agenten en workflows, plus het hosten van LangChain/LangGraph-agenten op Microsoft Foundry. | Breng de demo-stappen in kaart naar frameworkconcepten. |
-| [15 - Computer Gebruik Agenten](./15-browser-use/README.md) | Hoe agenten kunnen interacteren met browser- of UI-interfaces, inclusief realistische voorbeelden zoals Microsoft Project Opal. | Kies één browsertaak die nog steeds gebruikersbevestiging vereist. |
-| [16 - Schaalbare Agenten Implementeren](./16-deploying-scalable-agents/README.md) | Hoe een agent van prototype naar een schaalbare, observeerbare productie-implementatie op Microsoft Foundry gaat (gehoste agenten, modelroutering, caching, evaluatiepoorten, rooktesten). | Noem de productiezorgen die je demo nog heeft: hosting, routering, kosten, evaluatie. |
-| [17 - Lokale AI Agenten Maken](./17-creating-local-ai-agents/README.md) | Hoe lokaal- eerst agenten te bouwen die volledig op je machine draaien met Foundry Local en Qwen (lokale tools, lokale RAG, lokale MCP). | Bepaal welke delen van je demo privé moeten blijven en lokaal moeten draaien. |
-| [18 - AI Agenten Beveiligen](./18-securing-ai-agents/README.md) | Hoe agentacties auditabeler en manipulatieweerbaar gemaakt worden. | Bepaal welke acties in je demo gelogd of geregistreerd moeten worden. |
+| [01 - Inleiding tot AI-agents](./01-intro-to-ai-agents/README.md) | Wat een agent anders maakt dan een eenvoudige chatbot. | Leg je demo-idee uit als agent, niet alleen als chatapp. |
+| [02 - Agentframeworks](./02-explore-agentic-frameworks/README.md) | Hoe frameworks helpen met modellen, tools, status en workflows, en wat de verschillen zijn tussen Microsoft-agenttypen. | Kies of je demo een agent binnen hetzelfde proces, een opgeslagen promptagent, de preview-harnessruntime of een gehoste agent nodig heeft. |
+| [03 - Agentische ontwerppatronen](./03-agentic-design-patterns/README.md) | Veelgebruikte patronen voor het ontwerpen van agentgedrag. | Schets het gebruikerstraject voordat je code schrijft. |
+| [04 - Toolgebruik](./04-tool-use/README.md) | Hoe agents tools aanroepen om gegevens op te halen of acties uit te voeren. | Bepaal welke tool je demo-agent nodig heeft. |
+| [05 - Agentische RAG](./05-agentic-rag/README.md) | Hoe retrieval agentantwoorden onderbouwt met documenten of gegevens. | Bepaal welke kennisbron je demo moet doorzoeken. |
+| [06 - Betrouwbare agents](./06-building-trustworthy-agents/README.md) | Hoe je beveiligingsmaatregelen, toezicht en veiliger gedrag toevoegt. | Voeg een regel toe die bepaalt wanneer de agent het eerst aan de gebruiker moet vragen. |
+| [07 - Ontwerp van planning](./07-planning-design/README.md) | Hoe agents grotere doelen opsplitsen in kleinere stappen. | Schrijf een plan van drie stappen voor je demoverzoek. |
+| [08 - Ontwerp van systemen met meerdere agents](./08-multi-agent/README.md) | Hoe sequentiële afhankelijkheden en gelijktijdige fan-out-/fan-in-workflows gespecialiseerde agents coördineren. | Bepaal of agents onafhankelijk kunnen werken of dat de ene de uitvoer van de andere moet ontvangen. |
+| [09 - Metacognitie](./09-metacognition/README.md) | Hoe agents hun eigen uitvoer kunnen beoordelen en verbeteren. | Voeg een laatste zelfcontrole toe voordat de agent antwoordt. |
+| [10 - AI-agents in productie](./10-ai-agents-production/README.md) | Wat er verandert wanneer een agent van demo naar productie gaat. | Noteer wat je zou monitoren: kwaliteit, kosten, latentie en fouten. |
+| [11 - Agentprotocollen](./11-agentic-protocols/README.md) | Hoe MCP, A2A en NLWeb agents verbinden met tools, gegevens en andere agents. De MCP-voorbeelden gebruiken de huidige Python SDK 2.x; de workflow van het notebook draait binnen hetzelfde proces en externe A2A-afhankelijkheden zijn optioneel. | Bepaal waar een standaardprotocol de integratie kan vereenvoudigen en maak onderscheid tussen lokale samenwerking en externe A2A-communicatie. |
+| [12 - Contextengineering](./12-context-engineering/README.md) | Hoe je context selecteert, inkort, isoleert en beheert. | Bepaal wat in de prompt hoort en wat erbuiten moet blijven. |
+| [13 - Agentgeheugen](./13-agent-memory/README.md) | Hoe agents nuttige informatie kunnen opslaan tussen interacties. | Kies één veilige voorkeur die je demo kan onthouden. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Frameworkspecifieke bouwstenen voor agents en workflows, plus het hosten van LangChain-/LangGraph-agents op Microsoft Foundry. | Koppel de stappen van je demo aan frameworkconcepten. |
+| [15 - Agents voor computergebruik](./15-browser-use/README.md) | Hoe agents kunnen werken met browser- of UI-interfaces, inclusief voorbeelden uit de praktijk zoals Microsoft Project Opal. | Kies één browserv taak waarvoor nog steeds bevestiging van de gebruiker vereist moet zijn. |
+| [16 - Schaalbare agents implementeren](./16-deploying-scalable-agents/README.md) | Hoe je een agent van prototype naar een schaalbare, waarneembare productie-implementatie op Microsoft Foundry brengt (gehoste agents, modelroutering, caching, evaluatiepoorten en rooktests). | Noteer wat je demo nog nodig heeft voor productie: hosting, routering, kosten en evaluatie. |
+| [17 - Lokale AI-agents maken](./17-creating-local-ai-agents/README.md) | Hoe je local-first-agents bouwt die volledig op je eigen computer draaien met Foundry Local en Qwen (lokale tools, lokale RAG, lokale MCP). | Bepaal welke onderdelen van je demo privé moeten blijven en lokaal moeten draaien. |
+| [18 - AI-agents beveiligen](./18-securing-ai-agents/README.md) | Hoe je agentacties beter controleerbaar en manipulatiebestendig maakt. | Bepaal welke acties in je demo moeten worden gelogd of van een ontvangstbewijs moeten worden voorzien. |
 
-## Gevalideerde Geïmplementeerde Agenten met Rooktesten
+## Geïmplementeerde agents valideren met rooktests
 
-Wanneer je een agent implementeert (Les 16), is een **rooktest** de goedkoopste eerste
-controle of de implementatie daadwerkelijk antwoordt. Deze repo bevat kant-en-klare
-catalogi onder [tests/](./tests/README.md) voor de implementeerbare agenten in de lessen
-01, 04, 05 en 16, aangesloten op de
-[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
-Actie. Voer ze uit via het **Actions** tabblad na het implementeren van de lesagent.
-Rooktesten zijn een eerste poort — offline en online evaluatie (lessen 10 en 16)
-vertellen je hoe *goed* de agent is.
+Wanneer je een agent implementeert (les 16), is een **rooktest** de goedkoopste eerste
+controle om na te gaan of de implementatie daadwerkelijk antwoord geeft. Deze repo bevat kant-en-klare
+catalogi onder [tests/](./tests/README.md) voor de implementeerbare agents in lessen
+01, 04, 05 en 16, gekoppeld aan de GitHub-
+-actie [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test).
+Voer ze uit via het tabblad **Acties** nadat je de agent van de les hebt geïmplementeerd.
+Rooktests zijn een eerste controle — met offline en online evaluatie (lessen 10 en 16)
+kom je erachter *hoe goed* de agent is.
 
-## Belangrijke Ideeën in Beginnersvriendelijke Termen
+## Belangrijke ideeën in begrijpelijke taal
 
 ### Tools
 
-Een tool is iets dat de agent kan aanroepen om werk buiten het model te doen. Een goede tool
-heeft een duidelijke naam, een specifieke taak, getypte inputs, voorspelbare output en een veilige manier
-om te falen.
+Een tool is iets wat de agent kan aanroepen om werk buiten het model uit te voeren. Een goede tool
+heeft een duidelijke naam, een beperkte taak, getypeerde invoer, voorspelbare uitvoer en een veilige manier
+om fouten af te handelen.
 
-Voor de cursushelper demo kan een tool zijn:
+Voor de demo van de cursusassistent kan een tool bijvoorbeeld zijn:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
 - `create_practice_task(topic)`
 
-### RAG en Kennis
+### RAG en kennis
 
-RAG helpt de agent te antwoorden vanuit bronmateriaal in plaats van te raden. In deze
-cursus kan dat bronmateriaal les-README’s, codevoorbeelden of externe
-bronnen zijn die uit de lessen gelinkt worden.
+RAG helpt de agent antwoorden te geven op basis van bronmateriaal in plaats van te gokken. In deze
+cursus kan dat bronmateriaal bestaan uit README's van lessen, codevoorbeelden of externe
+bronnen waarnaar de lessen verwijzen.
 
-Gebruik RAG wanneer het antwoord gebaseerd moet zijn op documenten, data of actuele
+Gebruik RAG wanneer het antwoord moet zijn onderbouwd met documenten, gegevens of actuele
 projectbestanden.
 
 ### Planning
 
-Planning is nuttig wanneer het verzoek meer dan één stap bevat. Houd plannen kort en
-zichtbaar genoeg voor een ontwikkelaar of gebruiker om te inspecteren.
+Planning is nuttig wanneer een verzoek uit meerdere stappen bestaat. Houd plannen kort en
+zichtbaar genoeg zodat een ontwikkelaar of gebruiker ze kan controleren.
 
-Voor de demo kan een plan zijn:
+Voor de demo kan een plan bijvoorbeeld zijn:
 
-1. Vind lessen die verband houden met het gebruik van tools.
+1. Zoek lessen die verband houden met toolgebruik.
 2. Vat de meest relevante lessen samen.
-3. Raad één oefentaak aan.
+3. Beveel één oefenopdracht aan.
 
 ### Context
 
-Context is wat het model nu ziet. Te weinig context kan ervoor zorgen dat de agent
-belangrijke details mist. Te veel context kan de agent trager, duurder
-of gemakkelijker in de war maken.
+Context is wat het model op dit moment ziet. Te weinig context kan ervoor zorgen dat de agent
+belangrijke details mist. Te veel context kan de agent trager en duurder maken
+of gemakkelijker in verwarring brengen.
 
-Goede contextengineering betekent de juiste informatie kiezen voor de volgende model-
-oproep.
+Goede contextengineering houdt in dat je de juiste informatie kiest voor de volgende model-
+aanroep.
 
 ### Geheugen
 
-Geheugen is opgeslagen informatie voor later. Bewaar niet alles. Sla informatie alleen op
-wanneer het nuttig, veilig en gemakkelijk bij te werken of te verwijderen is.
+Geheugen is informatie die wordt opgeslagen voor later. Sla niet alles op. Sla informatie
+alleen op wanneer die nuttig en veilig is en gemakkelijk kan worden bijgewerkt of verwijderd.
 
-Bijvoorbeeld, onthouden dat "de leerling de voorkeur geeft aan Python-voorbeelden" kan nuttig zijn.
-Het onthouden van gevoelige persoonlijke data meestal niet.
+Het kan bijvoorbeeld nuttig zijn om te onthouden: "de cursist geeft de voorkeur aan Python-voorbeelden".
+Gevoelige persoonsgegevens onthouden is dat meestal niet.
 
-### Evaluatie en Observeerbaarheid
+### Evaluatie en observeerbaarheid
 
 Evaluatie vraagt: heeft de agent het juiste gedaan?
 
-Observeerbaarheid vraagt: kunnen we zien hoe het gebeurde?
+Observeerbaarheid vraagt: kunnen we zien hoe het is gebeurd?
 
-Voor productieagenten, houd bij: modelaanroepen, toolaanroepen, opgehaalde context,
-latency, kosten, fouten en gebruikersfeedback.
+Houd voor productie-agents bij welke modelaanroepen en toolaanroepen er zijn gedaan, welke context is opgehaald,
+hoe lang dit duurde, wat het kostte, welke fouten optraden en welke feedback gebruikers gaven.
 
-### Vertrouwen en Beveiliging
+### Vertrouwen en beveiliging
 
-Vertrouwde agenten hebben meer nodig dan een behulpzame prompt. Gebruik least-privilege tools,
-menselijke goedkeuring voor acties met grote impact, dataredactie waar nodig, en logs of
-ontvangstbewijzen voor acties die geaudit moeten worden.
+Betrouwbare agents hebben meer nodig dan een behulpzame prompt. Gebruik tools met zo min mogelijk bevoegdheden,
+menselijke goedkeuring voor acties met grote impact, anonimisering van gegevens waar nodig en logs of
+ontvangstbewijzen voor acties die moeten worden gecontroleerd.
 
-## Een 15-Minuten Review Routine
+## Een reviewroutine van 15 minuten
 
 Gebruik deze routine na elke les:
 
 1. **Vat de les samen in één zin.**
-2. **Noem de nieuwe agentcapaciteit.** Bijvoorbeeld: gebruik van tools, retrieval,
-   planning, geheugen, observeerbaarheid of beveiliging.
-3. **Voeg het toe aan de cursushelper-demo.** Wat verandert er nu in de demo?
-4. **Vind het risico.** Wat kan er misgaan als deze capaciteit verkeerd wordt gebruikt?
-5. **Schrijf één toetsvraag.** Hoe zou je controleren of de agent zich goed gedraagt?
+2. **Benoem de nieuwe mogelijkheid van de agent.** Bijvoorbeeld: tools gebruiken, informatie ophalen,
+   plannen, geheugen, observeerbaarheid of beveiliging.
+3. **Voeg deze toe aan de demo van de cursusassistent.** Wat verandert er nu in de demo?
+4. **Zoek het risico.** Wat kan er misgaan als deze mogelijkheid verkeerd wordt gebruikt?
+5. **Schrijf één testvraag.** Hoe zou je controleren of de agent zich goed gedraagt?
 
-## Snelle Zelfcontrole
+## Snelle zelfcontrole
 
-Voordat je verder gaat, probeer deze vragen te beantwoorden:
+Probeer deze vragen te beantwoorden voordat je verdergaat:
 
-1. Wat kan een agent doen dat een gewone chatbot niet zelf kan?
-2. Welke tool zou je agent eerst nodig hebben, en waarom?
+1. Wat kan een agent zelf doen wat een gewone chatbot niet kan?
+2. Welke tool heeft je agent als eerste nodig en waarom?
 3. Welke kennisbron moet het antwoord van de agent onderbouwen?
-4. Welke context moet worden meegenomen in de volgende modeloproep?
+4. Welke context moet in de volgende modelaanroep worden opgenomen?
+5. Wat moet de agent onthouden en wat moet deze niet opslaan?
+6. Wanneer moet de agent om menselijke goedkeuring vragen?
+7. Welke logs, traces of ontvangstbewijzen zouden je later helpen de agent te debuggen of te controleren?
 
-5. Wat moet de agent onthouden en wat moet hij vermijden op te slaan?
-6. Wanneer moet de agent om goedkeuring van een mens vragen?
-7. Welke logs, sporen of ontvangstbewijzen zouden je later helpen om de agent te debuggen of te controleren?
+## Voorgestelde capstone-oefening
 
-
-## Voorgestelde Capstone Oefening
-
-Aan het einde van de cursus bouw je een kleine agent die een leerling helpt navigeren in deze
+Bouw aan het einde van de cursus een kleine agent die een cursist helpt bij het verkennen van deze
 repository.
 
 Minimale versie:
 
 - Accepteer een onderwerp van de gebruiker.
-- Vind de meest relevante lessen.
-- Vat samen wat je eerst moet lezen.
-- Stel één hands-on oefentaak voor.
-- Toon welke lesbestanden of links gebruikt zijn.
+- Zoek de meest relevante lessen.
+- Vat samen wat de gebruiker het eerst moet lezen.
+- Stel één praktische oefentaak voor.
+- Toon welke lesbestanden of links zijn gebruikt.
 
 Uitgebreide versie:
 
-- Onthoud de voorkeurstaal van de leerling.
-- Gebruik een eenvoudig plan voordat je antwoordt.
-- Voeg een zelfcontrole-stap toe vóór het definitieve antwoord.
-- Log tool-aanroepen en opgehaalde bronnen.
-- Vraag om bevestiging voordat je een browser of UI-automatiseringstaken opent.
+- Onthoud de voorkeurstaal van de cursist om in te programmeren.
+- Maak een eenvoudig plan voordat je antwoord geeft.
+- Voeg vóór het uiteindelijke antwoord een zelfcontrole toe.
+- Registreer toolaanroepen en opgehaalde bronnen.
+- Vraag om bevestiging voordat je browsertaken of UI-automatisering uitvoert.
 
-Dit geeft je een kleine maar realistische manier om te oefenen met tools, RAG, planning,
-context, geheugen, observeerbaarheid en vertrouwen in één project.
+Dit biedt je een kleine maar realistische manier om tools, RAG, planning,
+context, geheugen, observeerbaarheid en vertrouwen in één project te oefenen.
 
 ---
 

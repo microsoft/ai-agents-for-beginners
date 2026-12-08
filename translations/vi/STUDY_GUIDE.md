@@ -1,240 +1,267 @@
-# Đại lý AI cho người mới bắt đầu - Hướng dẫn học tập
+# Tác tử AI cho người mới bắt đầu - Hướng dẫn học tập
 
-Sử dụng hướng dẫn này như một người bạn đồng hành thực tiễn khi bạn tiến hành khóa học. Nó
-không nhằm thay thế các bài học. Nó giúp bạn quyết định bắt đầu từ đâu, nên
-tìm kiếm gì trong mỗi bài học và làm thế nào để kết nối các ý tưởng thành một bản trình diễn
-đại lý nhỏ vận hành được.
+Hãy dùng hướng dẫn này như một tài liệu đồng hành thực tế khi học khóa học. Tài liệu
+không nhằm thay thế các bài học. Nó giúp bạn quyết định bắt đầu từ đâu, cần
+chú ý điều gì trong từng bài và cách kết nối các ý tưởng thành một bản demo tác tử
+nhỏ hoạt động được.
 
-Nếu đây là lần đầu tiên bạn đến đây, hãy bắt đầu đơn giản:
+Nếu đây là lần đầu bạn đến đây, hãy bắt đầu đơn giản:
 
-1. Đọc [Thiết lập khóa học](./00-course-setup/README.md).
-2. Hoàn thành các Bài học 01-06 theo thứ tự.
-3. Giữ một ý tưởng demo nhỏ trong đầu khi học.
-4. Sau mỗi bài học, hãy hỏi: "Đại lý của tôi có thể làm gì bây giờ mà trước đó nó không thể làm?
-   "
+1. Đọc phần [Thiết lập khóa học](./00-course-setup/README.md).
+2. Hoàn thành Bài 01-06 theo thứ tự.
+3. Ghi nhớ một ý tưởng demo nhỏ trong khi học.
+4. Sau mỗi bài, hãy tự hỏi: "Giờ tác tử của tôi có thể làm được gì mà
+   trước đây không làm được?"
 
-## Một bản demo đơn giản để nhớ
+## Một bản demo đơn giản để ghi nhớ
 
-Một cách tốt để học về đại lý là theo dõi một ý tưởng demo xuyên suốt khóa học.
+Một cách hay để học về tác tử là theo đuổi một ý tưởng demo xuyên suốt khóa học.
 
-Ví dụ demo: **một đại lý trợ giúp khóa học**.
+Ví dụ demo: **một tác tử hỗ trợ khóa học**.
 
 Người dùng hỏi:
 
-> "Tôi muốn học cách các đại lý sử dụng công cụ. Tìm các bài học phù hợp, tóm tắt những gì
-> tôi nên đọc trước, và cho tôi một bài tập thực hành ngắn."
+> "Tôi muốn tìm hiểu cách tác tử sử dụng công cụ. Hãy tìm các bài học phù hợp, tóm tắt những gì
+> tôi nên đọc trước và đưa cho tôi một bài thực hành ngắn."
 
-Một chatbot thường có thể trả lời dựa trên những gì nó đã biết. Một đại lý có thể làm nhiều hơn:
+Một chatbot thông thường có thể trả lời dựa trên những gì nó đã biết. Một tác tử có thể làm nhiều hơn:
 
-1. **Đọc hoặc tìm kiếm tệp khóa học** để tìm các bài học phù hợp.
+1. **Đọc hoặc tìm kiếm các tệp của khóa học** để tìm những bài học phù hợp.
 2. **Sử dụng công cụ** để lấy liên kết bài học, ví dụ hoặc tài liệu hỗ trợ.
-3. **Lập kế hoạch** một lộ trình học tập ngắn thay vì đưa ra một câu trả lời dài.
+3. **Lập kế hoạch** cho một lộ trình học ngắn thay vì đưa ra một câu trả lời dài.
 4. **Sử dụng ngữ cảnh** từ cuộc trò chuyện hiện tại để tập trung vào
    mục tiêu của người học.
 5. **Ghi nhớ các sở thích hữu ích** nếu ứng dụng hỗ trợ bộ nhớ.
-6. **Hiển thị dấu vết, trích dẫn hoặc nhật ký** để người dùng có thể hiểu điều đã xảy ra.
-7. **Áp dụng các biện pháp an toàn** trước khi thực hiện các hành động rủi ro hoặc sử dụng dữ liệu nhạy cảm.
+6. **Hiển thị dấu vết, trích dẫn hoặc nhật ký** để người dùng hiểu những gì đã diễn ra.
+7. **Áp dụng các biện pháp bảo vệ** trước khi thực hiện hành động rủi ro hoặc sử dụng dữ liệu nhạy cảm.
 
-Khi bạn học mỗi bài, hãy quay lại demo này và hỏi: bài học này sẽ thêm khả năng mới gì?
+Khi học từng bài, hãy quay lại bản demo này và tự hỏi: bài học này sẽ bổ sung
+khả năng mới nào?
 
+## Bạn đang hướng tới xây dựng điều gì
 
-## Những gì bạn đang hướng tới xây dựng
+Đến cuối khóa học, bạn sẽ có thể giải thích và xây dựng các hệ thống tác tử
+kết hợp những thành phần sau:
 
-Cuối khóa học, bạn nên có khả năng giải thích và xây dựng các hệ thống đại lý
-kết hợp các phần sau:
-
-| Phần | Ý nghĩa bằng ngôn ngữ đơn giản | Trong demo |
+| Thành phần | Ý nghĩa dễ hiểu | Trong bản demo |
 |------|------------------------|-------------|
-| Mô hình | Bộ máy suy luận giải thích yêu cầu của người dùng | Hiểu rằng người học muốn các bài học về cách sử dụng công cụ |
-| Công cụ | Các chức năng, API, tệp, trình duyệt hoặc dịch vụ mà đại lý có thể sử dụng | Tìm kiếm kho lưu trữ hoặc truy xuất nội dung bài học |
-| Kiến thức | Tài liệu hoặc dữ liệu dùng để làm cơ sở trả lời | Các tệp README và tài liệu bài học khóa học |
-| Ngữ cảnh | Thông tin bao gồm trong lần gọi mô hình tiếp theo | Mục tiêu của người dùng và kết quả công cụ |
-| Bộ nhớ | Thông tin được lưu giữ để sử dụng sau | Người học ưu tiên ví dụ Python thực hành |
-| Lập kế hoạch | Phân chia mục tiêu lớn thành các bước nhỏ hơn | Tìm bài học, tóm tắt chúng, gợi ý thực hành |
-| Điều phối | Phân phối công việc qua công cụ, bước hoặc đại lý | Một bộ lập kế hoạch gọi công cụ tìm kiếm, sau đó là bộ tóm tắt |
-| Niềm tin | An toàn, bảo mật, đánh giá và giám sát | Ghi lại các cuộc gọi công cụ và hỏi trước khi thực hiện tác vụ ảnh hưởng cao |
+| Mô hình | Bộ máy suy luận diễn giải yêu cầu của người dùng | Hiểu rằng người học muốn tìm các bài về sử dụng công cụ |
+| Công cụ | Các hàm, API, tệp, trình duyệt hoặc dịch vụ mà tác tử có thể dùng | Tìm kiếm trong repo hoặc lấy nội dung bài học |
+| Tri thức | Tài liệu hoặc dữ liệu làm căn cứ cho câu trả lời | Các tệp README của khóa học và tài liệu bài học |
+| Ngữ cảnh | Thông tin được đưa vào lần gọi mô hình tiếp theo | Mục tiêu của người dùng và kết quả từ công cụ |
+| Bộ nhớ | Thông tin được lưu để sử dụng về sau | Người học thích các ví dụ Python thực hành |
+| Lập kế hoạch | Chia mục tiêu lớn thành các bước nhỏ hơn | Tìm bài học, tóm tắt và đề xuất bài thực hành |
+| Điều phối | Phân phối công việc giữa các công cụ, bước hoặc tác tử | Một bộ lập kế hoạch gọi công cụ tìm kiếm, rồi gọi bộ tóm tắt |
+| Độ tin cậy | An toàn, bảo mật, đánh giá và khả năng quan sát | Ghi nhật ký các lần gọi công cụ và hỏi trước khi thực hiện hành động có tác động lớn |
 
-## Mô hình và nhà cung cấp
+## Mô hình, nhà cung cấp và đăng nhập
 
-Ví dụ mã khóa học sử dụng **Microsoft Agent Framework (MAF)** và nhắm tới **Azure OpenAI Responses API** — API được khuyến nghị trong tương lai, kết hợp các hoàn thành trò chuyện, gọi công cụ, đầu vào đa phương tiện và hội thoại có trạng thái trong một bề mặt API duy nhất. Bạn kết nối qua một dự án **Microsoft Foundry** (với `FoundryChatClient`) hoặc trực tiếp tới Azure OpenAI (với `OpenAIChatClient`).
+Hầu hết ví dụ Python trên đám mây sử dụng **Microsoft Agent Framework (MAF)** với
+`FoundryChatClient` và một bản triển khai mô hình trong dự án **Microsoft Foundry** .
+Mã tác tử và các công cụ chạy trong ứng dụng hoặc kernel notebook của bạn; việc gọi
+`as_agent()` không tạo ra một tác tử Foundry được lưu. Một số bài học gọi Azure
+OpenAI trực tiếp qua Responses API, trong khi Bài 17 chạy cục bộ với
+Foundry Local. Hãy làm theo các điều kiện tiên quyết của từng bài và phần [Thiết lập khóa học](./00-course-setup/README.md).
 
-Khi bạn tiến hành các bài học, bạn có vài lựa chọn nhà cung cấp:
+Đối với Foundry, hãy đăng nhập bằng `az login` trong cùng môi trường với kernel Jupyter
+của bạn. Tài khoản Microsoft cá nhân có đăng ký Azure được hỗ trợ;
+bạn không cần tài khoản cơ quan, trường học hay một tenant mới. Dự án Foundry
+phải nằm trong tenant và đăng ký đã chọn, và người dùng đã đăng nhập cần có
+vai trò **Foundry User** trên dự án (trước đây là **Azure AI User**) hoặc các quyền trên mặt phẳng dữ liệu
+tương đương. Phần Thiết lập khóa học giải thích cách chọn tenant,
+`AZURE_TENANT_ID`tùy chọn, phân công vai trò và xác minh thiết lập.
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — đường chính được dùng xuyên suốt các bài học. Đăng nhập bằng `az login` để xác thực Entra ID không cần khoá.
-- **Foundry Local** — chạy mô hình hoàn toàn trên thiết bị qua OpenAI-compatible API (không dùng đám mây, không cần khoá API). Lý tưởng cho thử nghiệm offline hoặc miễn phí. Xem [Thiết lập khóa học](./00-course-setup/README.md).
-- **MiniMax** — nhà cung cấp tương thích OpenAI với mô hình ngữ cảnh lớn, dùng thay thế tiện lợi.
+Khóa học cố định phiên bản các phụ thuộc SDK cốt lõi trong [`requirements.txt`](../../requirements.txt).
+Một số bài có điều kiện tiên quyết riêng. Ví dụ, workflow của Bài 11
+minh họa việc cộng tác trong cùng tiến trình và không yêu cầu A2A SDK; hãy cài đặt
+các [yêu cầu A2A tùy chọn được cố định phiên bản riêng](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+chỉ khi kết nối với một tác tử A2A từ xa.
 
-> **Lưu ý:** GitHub Models đã ngừng sử dụng (sẽ ngưng tới tháng 7 năm 2026) và không hỗ trợ Responses API. Các ví dụ đã được cập nhật dùng Azure OpenAI / Microsoft Foundry thay thế.
+Chọn nhà cung cấp dựa trên bài học và môi trường của bạn:
+
+- **Microsoft Foundry** — lựa chọn đám mây chính cho các notebook agent-framework.
+- **Azure OpenAI** — được một số mẫu cụ thể sử dụng trực tiếp; cài đặt endpoint và bản triển khai
+  của nó tách biệt với cài đặt dự án Foundry.
+- **Foundry Local** — chạy mô hình trên thiết bị thông qua API tương thích OpenAI,
+  không cần dự án đám mây. Xem [Thiết lập khóa học](./00-course-setup/README.md).
+- **MiniMax** — nhà cung cấp tùy chọn tương thích OpenAI cho một số mẫu.
+
+Các mẫu của khóa học không còn sử dụng GitHub Models, dịch vụ đã ngừng hoạt động vào tháng 7 năm 2026 và
+không hỗ trợ Responses API. Các ghi chú phát hành cũ vẫn có thể đề cập đến
+việc chuyển đổi.
+
+Để so sánh **các tác tử prompt Foundry**, **các tác tử được lưu trữ**, và runtime tùy chọn
+**Microsoft Copilot harness** , hãy bắt đầu với [tổng quan về các loại tác tử
+trong Bài 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Harness là một lựa chọn runtime cho tác tử prompt, không phải một loại tác tử riêng;
+nó vẫn đang ở giai đoạn xem trước và không được khuyến nghị cho khối lượng công việc production.
 
 ## Chọn lộ trình học của bạn
 
-Bạn có thể học toàn bộ khóa theo thứ tự, hoặc nhảy tới một lộ trình dựa trên điều bạn muốn
+Bạn có thể học toàn bộ khóa học theo thứ tự hoặc chuyển đến một lộ trình dựa trên điều bạn muốn
 xây dựng.
 
-| Nếu mục tiêu của bạn là... | Bắt đầu với | Rồi học |
+| Nếu mục tiêu của bạn là... | Bắt đầu với | Sau đó học |
 |-----------------------|------------|------------|
-| Hiểu đại lý là gì | 01, 02, 03 | 04, 05, 06 |
-| Xây dựng đại lý sử dụng công cụ | 04 | 05, 07, 14 |
-| Xây dựng đại lý dựa trên RAG | 05 | 04, 06, 12 |
-| Thiết kế quy trình đa bước | 07 | 08, 09, 14 |
-| Hiểu hệ thống đa đại lý | 08 | 07, 09, 11 |
-| Chuẩn bị đại lý cho sản xuất | 06, 10 | 12, 13, 16, 18 |
-| Triển khai và mở rộng đại lý trên Foundry | 10, 16 | 06, 13, 18 |
-| Xây dựng đại lý chạy cục bộ / ưu tiên offline | 17 | 04, 05, 11 |
-| Khám phá giao thức và tự động trình duyệt | 11, 15 | 10, 18 |
+| Hiểu tác tử là gì | 01, 02, 03 | 04, 05, 06 |
+| Xây dựng tác tử sử dụng công cụ | 04 | 05, 07, 14 |
+| Xây dựng tác tử dựa trên RAG | 05 | 04, 06, 12 |
+| Thiết kế workflow nhiều bước | 07 | 08, 09, 14 |
+| Hiểu hệ thống đa tác tử | 08 | 07, 09, 11 |
+| Chuẩn bị tác tử cho môi trường production | 06, 10 | 12, 13, 16, 18 |
+| Triển khai và mở rộng tác tử trên Foundry | 10, 16 | 06, 13, 18 |
+| Xây dựng tác tử cục bộ / ưu tiên hoạt động ngoại tuyến | 17 | 04, 05, 11 |
+| Khám phá giao thức và tự động hóa trình duyệt | 11, 15 | 10, 18 |
 
-Mẹo: nếu bạn mới với đại lý, đừng bỏ qua các Bài học 01-06. Chúng cung cấp cho bạn
-từ vựng cần thiết cho phần còn lại của khóa học.
+Mẹo: nếu bạn mới làm quen với tác tử, đừng bỏ qua Bài 01-06. Các bài này cung cấp
+vốn từ vựng bạn sẽ cần cho phần còn lại của khóa học.
 
-## Hướng dẫn từng bài học
+## Hướng dẫn theo từng bài học
 
-| Bài học | Bạn học được gì | Thử làm sau bài học |
+| Bài học | Bạn sẽ học gì | Hãy thử sau bài học |
 |--------|----------------|---------------------------|
-| [01 - Giới thiệu về Đại lý AI](./01-intro-to-ai-agents/README.md) | Điều gì làm đại lý khác biệt với chatbot cơ bản. | Giải thích ý tưởng demo của bạn như một đại lý, không chỉ là một ứng dụng chat. |
-| [02 - Khung Agentic](./02-explore-agentic-frameworks/README.md) | Khung giúp với mô hình, công cụ, trạng thái, và quy trình làm việc. | Xác định phần nào trong demo của bạn thuộc quản lý của khung. |
-| [03 - Mẫu thiết kế Agentic](./03-agentic-design-patterns/README.md) | Các mẫu phổ biến thiết kế hành vi đại lý. | Phác thảo hành trình người dùng trước khi viết mã. |
-| [04 - Sử dụng công cụ](./04-tool-use/README.md) | Cách đại lý gọi công cụ để lấy dữ liệu hoặc thực hiện hành động. | Xác định một công cụ mà đại lý demo của bạn cần. |
-| [05 - Agentic RAG](./05-agentic-rag/README.md) | Cách truy xuất làm cơ sở trả lời đại lý bằng tài liệu hoặc dữ liệu. | Quyết định nguồn kiến thức mà demo của bạn nên tìm kiếm. |
-| [06 - Đại Lý Đáng Tin Cậy](./06-building-trustworthy-agents/README.md) | Cách thêm các hàng rào bảo vệ, kiểm soát và hành vi an toàn hơn. | Thêm một quy tắc cho khi đại lý nên hỏi người dùng trước. |
-| [07 - Thiết Kế Lập Kế Hoạch](./07-planning-design/README.md) | Cách các đại lý chia mục tiêu lớn thành các bước nhỏ hơn. | Viết kế hoạch ba bước cho yêu cầu demo của bạn. |
-| [08 - Thiết Kế Đa Đại Lý](./08-multi-agent/README.md) | Khi nào chia công việc cho các đại lý chuyên môn hóa. | Quyết định xem demo của bạn cần một đại lý hay nhiều đại lý. |
-| [09 - Siêu Nhận Thức](./09-metacognition/README.md) | Cách các đại lý có thể xem lại và cải thiện đầu ra của chính mình. | Thêm bước tự kiểm tra cuối cùng trước khi đại lý phản hồi. |
-| [10 - Đại Lý AI trong Sản Xuất](./10-ai-agents-production/README.md) | Điều gì thay đổi khi một đại lý chuyển từ demo sang sản xuất. | Liệt kê những gì bạn sẽ giám sát: chất lượng, chi phí, độ trễ, lỗi. |
-| [11 - Giao Thức Agentic](./11-agentic-protocols/README.md) | Cách các giao thức kết nối đại lý với công cụ và đại lý khác. | Xác định nơi một giao thức chuẩn có thể đơn giản hóa tích hợp. |
-| [12 - Kỹ Thuật Ngữ Cảnh](./12-context-engineering/README.md) | Cách chọn, cắt tỉa, cô lập và quản lý ngữ cảnh. | Quyết định điều gì thuộc về prompt và điều gì nên để ngoài. |
-| [13 - Bộ Nhớ Đại Lý](./13-agent-memory/README.md) | Cách các đại lý có thể lưu giữ thông tin hữu ích qua các tương tác. | Chọn một sở thích an toàn mà demo của bạn có thể ghi nhớ. |
-| [14 - Khung Đại Lý Microsoft](./14-microsoft-agent-framework/README.md) | Các khối xây dựng đặc thù cho đại lý và luồng công việc, cộng với việc lưu trữ đại lý LangChain/LangGraph trên Microsoft Foundry. | Ánh xạ các bước demo của bạn tới các khái niệm trong khung. |
-| [15 - Đại Lý Sử Dụng Máy Tính](./15-browser-use/README.md) | Cách các đại lý tương tác với trình duyệt hoặc giao diện người dùng, bao gồm ví dụ thực tế như Microsoft Project Opal. | Chọn một tác vụ trình duyệt mà vẫn nên yêu cầu xác nhận người dùng. |
-| [16 - Triển Khai Đại Lý Có Thể Mở Rộng](./16-deploying-scalable-agents/README.md) | Cách đưa đại lý từ nguyên mẫu đến triển khai sản xuất có thể mở rộng, quan sát được trên Microsoft Foundry (đại lý được lưu trữ, định tuyến mô hình, bộ nhớ đệm, cổng đánh giá, kiểm tra khói). | Liệt kê các mối quan tâm sản xuất mà demo của bạn vẫn cần: lưu trữ, định tuyến, chi phí, đánh giá. |
-| [17 - Tạo Đại Lý AI Cục Bộ](./17-creating-local-ai-agents/README.md) | Cách xây dựng đại lý ưu tiên cục bộ chạy hoàn toàn trên máy của bạn với Foundry Local và Qwen (công cụ cục bộ, RAG cục bộ, MCP cục bộ). | Quyết định phần nào của demo nên giữ riêng tư và chạy cục bộ. |
-| [18 - Bảo Mật Đại Lý AI](./18-securing-ai-agents/README.md) | Cách làm cho hành động của đại lý dễ kiểm toán và có dấu hiệu giả mạo. | Quyết định những hành động nào trong demo của bạn nên được ghi lại hoặc cấp biên nhận. |
+| [01 - Giới thiệu về tác tử AI](./01-intro-to-ai-agents/README.md) | Điều gì khiến tác tử khác với chatbot cơ bản. | Giải thích ý tưởng demo của bạn dưới dạng một tác tử, không chỉ là ứng dụng chat. |
+| [02 - Các framework tác tử](./02-explore-agentic-frameworks/README.md) | Cách framework hỗ trợ mô hình, công cụ, trạng thái, workflow và sự khác biệt giữa các loại tác tử Microsoft. | Chọn xem bản demo của bạn cần tác tử trong cùng tiến trình, tác tử prompt được lưu, runtime harness bản xem trước hay tác tử được lưu trữ. |
+| [03 - Các mẫu thiết kế tác tử](./03-agentic-design-patterns/README.md) | Các mẫu phổ biến để thiết kế hành vi tác tử. | Phác thảo hành trình người dùng trước khi viết mã. |
+| [04 - Sử dụng công cụ](./04-tool-use/README.md) | Cách tác tử gọi công cụ để lấy dữ liệu hoặc thực hiện hành động. | Xác định một công cụ mà tác tử demo của bạn cần. |
+| [05 - RAG tác tử](./05-agentic-rag/README.md) | Cách truy xuất giúp câu trả lời của tác tử dựa trên tài liệu hoặc dữ liệu. | Quyết định nguồn tri thức mà bản demo của bạn nên tìm kiếm. |
+| [06 - Tác tử đáng tin cậy](./06-building-trustworthy-agents/README.md) | Cách bổ sung các biện pháp bảo vệ, giám sát và hành vi an toàn hơn. | Thêm một quy tắc xác định khi nào tác tử nên hỏi người dùng trước. |
+| [07 - Thiết kế lập kế hoạch](./07-planning-design/README.md) | Cách tác tử chia mục tiêu lớn thành các bước nhỏ hơn. | Viết kế hoạch ba bước cho yêu cầu trong bản demo. |
+| [08 - Thiết kế đa tác tử](./08-multi-agent/README.md) | Cách các quan hệ phụ thuộc tuần tự và workflow phân nhánh đồng thời/hội tụ phối hợp các tác tử chuyên biệt. | Quyết định liệu các tác tử có thể làm việc độc lập hay một tác tử phải nhận đầu ra của tác tử khác. |
+| [09 - Siêu nhận thức](./09-metacognition/README.md) | Cách tác tử có thể xem xét và cải thiện đầu ra của chính mình. | Thêm bước tự kiểm tra cuối cùng trước khi tác tử trả lời. |
+| [10 - Tác tử AI trong production](./10-ai-agents-production/README.md) | Những gì thay đổi khi tác tử chuyển từ demo sang production. | Liệt kê những gì bạn sẽ giám sát: chất lượng, chi phí, độ trễ, lỗi. |
+| [11 - Giao thức tác tử](./11-agentic-protocols/README.md) | Cách MCP, A2A và NLWeb kết nối tác tử với công cụ, dữ liệu và các tác tử khác. Các ví dụ MCP sử dụng Python SDK 2.x hiện tại; workflow trong notebook chạy trong cùng tiến trình và các phụ thuộc A2A từ xa là tùy chọn. | Xác định nơi một giao thức tiêu chuẩn có thể đơn giản hóa việc tích hợp và phân biệt cộng tác cục bộ với giao tiếp A2A từ xa. |
+| [12 - Kỹ thuật ngữ cảnh](./12-context-engineering/README.md) | Cách lựa chọn, cắt giảm, cô lập và quản lý ngữ cảnh. | Quyết định thông tin nào nên đưa vào prompt và thông tin nào nên để ngoài. |
+| [13 - Bộ nhớ tác tử](./13-agent-memory/README.md) | Cách tác tử có thể lưu thông tin hữu ích qua các lần tương tác. | Chọn một sở thích an toàn mà bản demo có thể ghi nhớ. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Các khối xây dựng đặc thù của framework cho tác tử và workflow, cùng với việc lưu trữ các tác tử LangChain/LangGraph trên Microsoft Foundry. | Ánh xạ các bước trong bản demo vào các khái niệm của framework. |
+| [15 - Tác tử sử dụng máy tính](./15-browser-use/README.md) | Cách tác tử tương tác với trình duyệt hoặc giao diện người dùng, bao gồm các ví dụ thực tế như Microsoft Project Opal. | Chọn một tác vụ trình duyệt vẫn cần người dùng xác nhận. |
+| [16 - Triển khai tác tử có khả năng mở rộng](./16-deploying-scalable-agents/README.md) | Cách đưa tác tử từ nguyên mẫu đến bản triển khai production có khả năng mở rộng và quan sát trên Microsoft Foundry (tác tử được lưu trữ, định tuyến mô hình, bộ nhớ đệm, các cổng đánh giá, smoke test). | Liệt kê các vấn đề production mà bản demo còn cần giải quyết: lưu trữ, định tuyến, chi phí, đánh giá. |
+| [17 - Tạo tác tử AI cục bộ](./17-creating-local-ai-agents/README.md) | Cách xây dựng tác tử ưu tiên cục bộ chạy hoàn toàn trên máy của bạn với Foundry Local và Qwen (công cụ cục bộ, RAG cục bộ, MCP cục bộ). | Quyết định phần nào của bản demo nên được giữ riêng tư và chạy cục bộ. |
+| [18 - Bảo mật tác tử AI](./18-securing-ai-agents/README.md) | Cách giúp các hành động của tác tử dễ kiểm toán hơn và dễ phát hiện can thiệp trái phép. | Quyết định hành động nào trong bản demo nên được ghi nhật ký hoặc tạo biên nhận. |
 
-## Kiểm Tra Đại Lý Được Triển Khai với Kiểm Tra Khói
+## Xác thực tác tử đã triển khai bằng smoke test
 
-Khi bạn triển khai một đại lý (Bài học 16), một **kiểm tra khói** là phép kiểm tra rẻ nhất đầu tiên
-để đảm bảo việc triển khai thực sự trả lời. Kho lưu trữ này đi kèm các danh mục sẵn sàng chạy
-dưới thư mục [tests/](./tests/README.md) cho các đại lý có thể triển khai ở Bài học
-01, 04, 05, và 16, được kết nối với
+Khi bạn triển khai tác tử (Bài 16), một **smoke test** là bước kiểm tra đầu tiên ít tốn kém nhất
+để xác nhận bản triển khai thực sự có phản hồi. Repo này cung cấp các danh mục sẵn sàng chạy
+trong [tests/](./tests/README.md) cho các tác tử có thể triển khai trong Bài
+01, 04, 05 và 16, được kết nối với
+[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) trên GitHub
+Action. Hãy chạy chúng từ thẻ **Actions** sau khi triển khai tác tử của bài học.
+Smoke test là cổng kiểm tra đầu tiên — việc đánh giá ngoại tuyến và trực tuyến (Bài 10 và 16)
+cho bạn biết tác tử *tốt* đến mức nào.
 
-[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) Hành động GitHub
-Chạy chúng từ tab **Actions** sau khi triển khai đại lý của bài học.
-Các bài kiểm tra khói là cửa ngõ đầu tiên — đánh giá ngoại tuyến và trực tuyến (Bài học 10 và 16)
-cho bạn biết đại lý *tốt* đến mức nào.
-
-## Những Ý Chính Bằng Ngôn Ngữ Dễ Hiểu Cho Người Mới Bắt Đầu
+## Các ý tưởng chính bằng ngôn ngữ dễ hiểu cho người mới
 
 ### Công cụ
 
-Công cụ là thứ đại lý có thể gọi để thực hiện công việc bên ngoài mô hình. Một công cụ tốt
-có tên rõ ràng, công việc hẹp, đầu vào kiểu rõ ràng, đầu ra có thể dự đoán được, và một cách an toàn
-để thất bại.
+Công cụ là thứ mà tác tử có thể gọi để thực hiện công việc bên ngoài mô hình. Một công cụ tốt
+có tên rõ ràng, nhiệm vụ cụ thể, đầu vào có kiểu, đầu ra có thể dự đoán và cách
+xử lý lỗi an toàn.
 
-Đối với bản demo trợ giúp khóa học, một công cụ có thể là:
+Đối với bản demo hỗ trợ khóa học, công cụ có thể là:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
 - `create_practice_task(topic)`
 
-### RAG và Kiến Thức
+### RAG và tri thức
 
-RAG giúp đại lý trả lời dựa trên nguồn tài liệu thay vì đoán mò. Trong
-khóa học này, nguồn tài liệu đó có thể là các README bài học, ví dụ mã, hoặc các
-tài nguyên bên ngoài được liên kết từ các bài học.
+RAG giúp tác tử trả lời dựa trên tài liệu nguồn thay vì phỏng đoán. Trong
+khóa học này, tài liệu nguồn có thể là README của bài học, mẫu mã hoặc các
+tài nguyên bên ngoài được liên kết từ bài học.
 
-Sử dụng RAG khi câu trả lời cần được dựa trên tài liệu, dữ liệu, hoặc các tệp dự án hiện tại.
-
+Sử dụng RAG khi câu trả lời cần dựa trên tài liệu, dữ liệu hoặc các
+tệp dự án hiện tại.
 
 ### Lập kế hoạch
 
-Lập kế hoạch hữu ích khi yêu cầu bao gồm hơn một bước. Giữ các kế hoạch ngắn gọn và
-đủ rõ để nhà phát triển hoặc người dùng có thể kiểm tra.
+Lập kế hoạch hữu ích khi yêu cầu có nhiều hơn một bước. Hãy giữ kế hoạch ngắn gọn và
+đủ rõ ràng để nhà phát triển hoặc người dùng có thể kiểm tra.
 
 Đối với bản demo, một kế hoạch có thể là:
 
 1. Tìm các bài học liên quan đến việc sử dụng công cụ.
-2. Tóm tắt các bài học liên quan nhất.
-3. Đề xuất một nhiệm vụ thực hành.
+2. Tóm tắt những bài học phù hợp nhất.
+3. Đề xuất một bài thực hành.
 
 ### Ngữ cảnh
 
-Ngữ cảnh là những gì mô hình nhìn thấy ngay lúc này. Quá ít ngữ cảnh có thể làm đại lý
-bỏ lỡ những chi tiết quan trọng. Quá nhiều ngữ cảnh có thể làm đại lý chậm hơn, tốn kém hơn,
-hoặc dễ bị nhầm lẫn.
+Ngữ cảnh là những gì mô hình nhìn thấy tại thời điểm hiện tại. Quá ít ngữ cảnh có thể khiến tác tử
+bỏ sót chi tiết quan trọng. Quá nhiều ngữ cảnh có thể khiến tác tử chậm hơn, tốn kém hơn
+hoặc dễ bị nhầm lẫn hơn.
 
-Kỹ thuật ngữ cảnh tốt có nghĩa là lựa chọn thông tin đúng cho lần gọi mô hình tiếp theo.
-
+Kỹ thuật ngữ cảnh tốt có nghĩa là chọn đúng thông tin cho lần gọi mô hình
+tiếp theo.
 
 ### Bộ nhớ
 
-Bộ nhớ là thông tin được lưu lại để dùng sau. Đừng lưu mọi thứ. Chỉ lưu thông tin
-khi nó hữu ích, an toàn, và dễ cập nhật hoặc xóa.
+Bộ nhớ là thông tin được lưu để dùng về sau. Đừng lưu mọi thứ. Chỉ lưu thông tin
+khi nó hữu ích, an toàn và dễ cập nhật hoặc xóa.
 
-Ví dụ, nhớ rằng "người học thích các ví dụ bằng Python" có thể hữu ích.
-Thường thì nhớ dữ liệu cá nhân nhạy cảm thì không.
+Ví dụ, việc ghi nhớ "người học thích các ví dụ Python" có thể hữu ích.
+Thường thì không nên ghi nhớ dữ liệu cá nhân nhạy cảm.
 
-### Đánh giá và Quan sát
+### Đánh giá và khả năng quan sát
 
-Đánh giá hỏi: đại lý có làm đúng không?
+Đánh giá đặt câu hỏi: tác tử có làm đúng việc không?
 
-Quan sát hỏi: chúng ta có thể thấy điều đó diễn ra thế nào không?
+Khả năng quan sát đặt câu hỏi: chúng ta có thể thấy việc đó diễn ra như thế nào không?
 
-Đối với các đại lý sản xuất, theo dõi các lần gọi mô hình, gọi công cụ, ngữ cảnh được truy xuất,
-độ trễ, chi phí, lỗi, và phản hồi người dùng.
+Với các tác tử trong môi trường thực tế, hãy theo dõi các lệnh gọi mô hình, lệnh gọi công cụ, ngữ cảnh được truy xuất,
+độ trễ, chi phí, lỗi và phản hồi của người dùng.
 
-### Tin cậy và Bảo mật
+### Niềm tin và bảo mật
 
-Đại lý đáng tin cậy cần nhiều hơn một lời nhắc hữu ích. Sử dụng công cụ với quyền hạn tối thiểu,
-phê duyệt con người cho các hành động tác động lớn, che giấu dữ liệu khi cần, và nhật ký hoặc
-biên lai cho các hành động cần được kiểm tra.
+Tác tử đáng tin cậy cần nhiều hơn một prompt hữu ích. Hãy sử dụng công cụ với quyền tối thiểu,
+yêu cầu con người phê duyệt các hành động có tác động lớn, che giấu dữ liệu khi cần thiết và ghi nhật ký hoặc
+lưu biên nhận cho các hành động cần được kiểm toán.
 
-## Thói Quen Đánh Giá 15 Phút
+## Quy trình ôn tập 15 phút
 
-Sử dụng thói quen này sau mỗi bài học:
+Hãy áp dụng quy trình này sau mỗi bài học:
 
 1. **Tóm tắt bài học trong một câu.**
-2. **Đặt tên cho khả năng mới của đại lý.** Ví dụ: sử dụng công cụ, truy xuất,
-   lập kế hoạch, bộ nhớ, quan sát, hoặc bảo mật.
-3. **Thêm nó vào bản demo trợ giúp khóa học.** Bây giờ bản demo thay đổi gì?
-4. **Tìm rủi ro.** Điều gì có thể sai nếu khả năng này bị lạm dụng?
-5. **Viết một câu hỏi kiểm tra.** Làm thế nào để bạn kiểm tra đại lý hoạt động tốt?
+2. **Nêu khả năng mới của tác tử.** Ví dụ: sử dụng công cụ, truy xuất,
+   lập kế hoạch, bộ nhớ, khả năng quan sát hoặc bảo mật.
+3. **Thêm khả năng đó vào bản demo trợ lý khóa học.** Giờ đây bản demo thay đổi như thế nào?
+4. **Tìm rủi ro.** Điều gì có thể xảy ra nếu khả năng này bị sử dụng sai mục đích?
+5. **Viết một câu hỏi kiểm thử.** Bạn sẽ kiểm tra thế nào để đảm bảo tác tử hoạt động tốt?
 
-## Tự Kiểm Tra Nhanh
+## Tự kiểm tra nhanh
 
-Trước khi tiếp tục, hãy thử trả lời các câu hỏi sau:
+Trước khi tiếp tục, hãy thử trả lời những câu hỏi sau:
 
-1. Đại lý có thể làm gì mà chatbot thông thường không thể tự làm?
-2. Công cụ nào đại lý của bạn cần trước tiên, và tại sao?
-3. Nguồn kiến thức nào nên làm cơ sở cho câu trả lời của đại lý?
-4. Ngữ cảnh nào nên được bao gồm trong lần gọi mô hình tiếp theo?
+1. Tác tử có thể tự làm được điều gì mà chatbot thông thường không thể?
+2. Tác tử của bạn cần công cụ nào trước tiên, và tại sao?
+3. Nguồn kiến thức nào nên làm căn cứ cho câu trả lời của tác tử?
+4. Nên đưa ngữ cảnh nào vào lệnh gọi mô hình tiếp theo?
+5. Tác tử nên ghi nhớ điều gì, và nên tránh lưu trữ điều gì?
+6. Khi nào tác tử nên yêu cầu con người phê duyệt?
+7. Những nhật ký, dấu vết hoặc biên nhận nào sẽ giúp bạn gỡ lỗi hoặc kiểm toán tác tử sau này?
 
-5. Đại lý nên nhớ những gì, và nên tránh lưu trữ những gì?
-6. Khi nào đại lý nên hỏi sự chấp thuận của con người?
-7. Những nhật ký, dấu vết, hoặc biên nhận nào sẽ giúp bạn gỡ lỗi hoặc kiểm tra đại lý sau này?
+## Bài tập tổng kết được đề xuất
 
+Cuối khóa học, hãy xây dựng một tác tử nhỏ giúp người học điều hướng kho lưu trữ này.
 
-## Bài tập Capstone Đề xuất
-
-Vào cuối khóa học, xây dựng một đại lý nhỏ giúp người học điều hướng
-kho lưu trữ này.
 
 Phiên bản tối thiểu:
 
 - Nhận một chủ đề từ người dùng.
-- Tìm các bài học có liên quan nhất.
-- Tóm tắt những gì cần đọc trước tiên.
-- Gợi ý một nhiệm vụ thực hành.
-- Hiển thị các tệp bài học hoặc liên kết đã được sử dụng.
+- Tìm các bài học phù hợp nhất.
+- Tóm tắt nội dung nên đọc trước.
+- Đề xuất một bài thực hành.
+- Cho biết những tệp bài học hoặc liên kết nào đã được sử dụng.
 
-Phiên bản nâng cao:
+Phiên bản mở rộng:
 
-- Ghi nhớ ngôn ngữ lập trình ưu tiên của người học.
-- Sử dụng một kế hoạch đơn giản trước khi trả lời.
-- Thêm bước tự kiểm tra trước khi phản hồi cuối cùng.
-- Ghi lại các lần gọi công cụ và nguồn được truy xuất.
-- Hỏi xác nhận trước khi mở trình duyệt hoặc thực hiện tự động hóa giao diện người dùng.
+- Ghi nhớ ngôn ngữ lập trình mà người học ưa thích.
+- Lập một kế hoạch đơn giản trước khi trả lời.
+- Thêm bước tự kiểm tra trước khi đưa ra câu trả lời cuối cùng.
+- Ghi nhật ký các lệnh gọi công cụ và nguồn được truy xuất.
+- Yêu cầu xác nhận trước khi mở trình duyệt hoặc thực hiện tác vụ tự động hóa giao diện người dùng.
 
-Điều này mang lại cho bạn một cách nhỏ nhưng thực tế để luyện tập công cụ, RAG, lập kế hoạch,
-bối cảnh, bộ nhớ, khả năng quan sát và sự tin tưởng trong một dự án.
+Đây là một cách nhỏ nhưng thực tế để thực hành công cụ, RAG, lập kế hoạch,
+ngữ cảnh, bộ nhớ, khả năng quan sát và niềm tin trong một dự án.
 
 ---
 

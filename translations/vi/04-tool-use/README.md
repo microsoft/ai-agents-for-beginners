@@ -1,76 +1,76 @@
-[![Cách Thiết Kế Các Tác Nhân AI Tốt](../../../translated_images/vi/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Cách thiết kế các tác tử AI tốt](../../../translated_images/vi/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Nhấp vào hình ảnh ở trên để xem video của bài học này)_
+> _(Nhấp vào hình ảnh phía trên để xem video của bài học này)_
 
-# Mẫu Thiết Kế Sử Dụng Công Cụ
+# Mẫu thiết kế sử dụng công cụ
 
-Công cụ rất thú vị vì chúng cho phép các tác nhân AI có phạm vi khả năng rộng hơn. Thay vì tác nhân chỉ có một tập hợp hành động hạn chế mà nó có thể thực hiện, bằng cách thêm một công cụ, tác nhân giờ đây có thể thực hiện một loạt hành động rộng lớn hơn. Trong chương này, chúng ta sẽ xem xét Mẫu Thiết Kế Sử Dụng Công Cụ, mô tả cách các tác nhân AI có thể sử dụng các công cụ cụ thể để đạt được mục tiêu của mình.
+Công cụ rất hữu ích vì chúng giúp tác tử AI có thêm nhiều khả năng. Thay vì chỉ có một tập hợp hành động hạn chế, tác tử có thể thực hiện nhiều loại hành động khác nhau khi được bổ sung công cụ. Trong chương này, chúng ta sẽ tìm hiểu Mẫu thiết kế sử dụng công cụ, mô tả cách tác tử AI có thể dùng các công cụ cụ thể để đạt được mục tiêu.
 
-## Giới Thiệu
+## Giới thiệu
 
-Trong bài học này, chúng ta sẽ giải đáp các câu hỏi sau:
+Trong bài học này, chúng ta sẽ trả lời các câu hỏi sau:
 
 - Mẫu thiết kế sử dụng công cụ là gì?
-- Các trường hợp sử dụng mà nó có thể áp dụng là gì?
-- Các thành phần/khối xây dựng cần thiết để triển khai mẫu thiết kế là gì?
-- Các lưu ý đặc biệt khi sử dụng Mẫu Thiết Kế Sử Dụng Công Cụ để xây dựng các tác nhân AI đáng tin cậy là gì?
+- Mẫu này có thể áp dụng trong những trường hợp sử dụng nào?
+- Các yếu tố/khối cấu thành cần thiết để triển khai mẫu thiết kế là gì?
+- Cần lưu ý những gì để xây dựng tác tử AI đáng tin cậy bằng Mẫu thiết kế sử dụng công cụ?
 
-## Mục Tiêu Học Tập
+## Mục tiêu học tập
 
 Sau khi hoàn thành bài học này, bạn sẽ có thể:
 
-- Định nghĩa Mẫu Thiết Kế Sử Dụng Công Cụ và mục đích của nó.
-- Xác định các trường hợp sử dụng mà Mẫu Thiết Kế Sử Dụng Công Cụ áp dụng được.
-- Hiểu các thành phần chính cần thiết để triển khai mẫu thiết kế.
-- Nhận biết các lưu ý để đảm bảo độ tin cậy cho các tác nhân AI sử dụng mẫu thiết kế này.
+- Định nghĩa Mẫu thiết kế sử dụng công cụ và mục đích của mẫu này.
+- Xác định các trường hợp sử dụng phù hợp với Mẫu thiết kế sử dụng công cụ.
+- Hiểu các yếu tố chính cần thiết để triển khai mẫu thiết kế.
+- Nhận biết những điều cần lưu ý để bảo đảm độ tin cậy của tác tử AI sử dụng mẫu thiết kế này.
 
-## Mẫu Thiết Kế Sử Dụng Công Cụ là gì?
+## Mẫu thiết kế sử dụng công cụ là gì?
 
-**Mẫu Thiết Kế Sử Dụng Công Cụ** tập trung vào việc trang bị cho các Mô Hình Ngôn Ngữ Lớn (LLMs) khả năng tương tác với các công cụ bên ngoài để đạt được các mục tiêu cụ thể. Công cụ là mã có thể được tác nhân thực thi để thực hiện các hành động. Một công cụ có thể là một hàm đơn giản như máy tính, hoặc một gọi API đến dịch vụ bên thứ ba như tra cứu giá cổ phiếu hoặc dự báo thời tiết. Trong bối cảnh các tác nhân AI, công cụ được thiết kế để được tác nhân thực thi dựa trên **các cuộc gọi hàm được mô hình tạo ra**.
+Mẫu thiết kế **Sử dụng công cụ** tập trung vào việc cung cấp cho LLM khả năng tương tác với các công cụ bên ngoài để đạt được những mục tiêu cụ thể. Công cụ là mã mà tác tử có thể thực thi để thực hiện hành động. Công cụ có thể là một hàm đơn giản như máy tính, hoặc một lệnh gọi API đến dịch vụ bên thứ ba như tra cứu giá cổ phiếu hay dự báo thời tiết. Trong bối cảnh tác tử AI, các công cụ được thiết kế để tác tử thực thi nhằm đáp lại **các lệnh gọi hàm do mô hình tạo ra**.
 
-## Các trường hợp sử dụng mà nó có thể áp dụng là gì?
+## Mẫu này có thể áp dụng trong những trường hợp sử dụng nào?
 
-Các tác nhân AI có thể tận dụng công cụ để hoàn thành các nhiệm vụ phức tạp, truy xuất thông tin hoặc đưa ra quyết định. Mẫu thiết kế sử dụng công cụ thường được dùng trong các kịch bản cần tương tác động với các hệ thống bên ngoài, chẳng hạn như cơ sở dữ liệu, dịch vụ web hay trình thông dịch mã. Khả năng này hữu ích cho nhiều trường hợp sử dụng khác nhau bao gồm:
+Tác tử AI có thể tận dụng công cụ để hoàn thành các nhiệm vụ phức tạp, truy xuất thông tin hoặc đưa ra quyết định. Mẫu thiết kế sử dụng công cụ thường được dùng trong những tình huống cần tương tác linh hoạt với các hệ thống bên ngoài, chẳng hạn như cơ sở dữ liệu, dịch vụ web hoặc trình thông dịch mã. Khả năng này hữu ích trong nhiều trường hợp sử dụng, bao gồm:
 
-- **Truy xuất Thông tin Động:** Các tác nhân có thể truy vấn API bên ngoài hoặc cơ sở dữ liệu để lấy dữ liệu cập nhật (ví dụ: truy vấn cơ sở dữ liệu SQLite cho phân tích dữ liệu, lấy giá cổ phiếu hoặc thông tin thời tiết).
-- **Thực Thi và Thông Dịch Mã:** Các tác nhân có thể thực thi mã hoặc kịch bản để giải các bài toán toán học, tạo báo cáo hoặc thực hiện mô phỏng.
-- **Tự động hóa Quy trình Làm việc:** Tự động hóa các quy trình lặp đi lặp lại hoặc nhiều bước bằng cách tích hợp các công cụ như bộ lập lịch tác vụ, dịch vụ email hoặc pipeline dữ liệu.
-- **Hỗ trợ Khách hàng:** Các tác nhân có thể tương tác với hệ thống CRM, nền tảng phiếu hỗ trợ hoặc cơ sở tri thức để giải đáp thắc mắc người dùng.
-- **Tạo và Chỉnh sửa Nội dung:** Các tác nhân có thể tận dụng các công cụ như kiểm tra ngữ pháp, tóm tắt văn bản hoặc đánh giá an toàn nội dung để hỗ trợ các nhiệm vụ tạo nội dung.
+- **Truy xuất thông tin động:** Tác tử có thể truy vấn API hoặc cơ sở dữ liệu bên ngoài để lấy dữ liệu cập nhật (ví dụ: truy vấn cơ sở dữ liệu SQLite để phân tích dữ liệu, lấy giá cổ phiếu hoặc thông tin thời tiết).
+- **Thực thi và diễn giải mã:** Tác tử có thể thực thi mã hoặc tập lệnh để giải toán, tạo báo cáo hoặc chạy mô phỏng.
+- **Tự động hóa quy trình làm việc:** Tự động hóa các quy trình lặp đi lặp lại hoặc gồm nhiều bước bằng cách tích hợp những công cụ như bộ lập lịch tác vụ, dịch vụ email hoặc quy trình dữ liệu.
+- **Hỗ trợ khách hàng:** Tác tử có thể tương tác với hệ thống CRM, nền tảng quản lý phiếu hỗ trợ hoặc cơ sở tri thức để giải đáp thắc mắc của người dùng.
+- **Tạo và chỉnh sửa nội dung:** Tác tử có thể tận dụng các công cụ như trình kiểm tra ngữ pháp, công cụ tóm tắt văn bản hoặc bộ đánh giá an toàn nội dung để hỗ trợ việc tạo nội dung.
 
-## Các thành phần/khối xây dựng cần thiết để triển khai mẫu thiết kế sử dụng công cụ là gì?
+## Các yếu tố/khối cấu thành cần thiết để triển khai mẫu thiết kế sử dụng công cụ là gì?
 
-Những thành phần này cho phép tác nhân AI thực hiện nhiều loại nhiệm vụ khác nhau. Hãy cùng xem xét các thành phần chính cần thiết để triển khai Mẫu Thiết Kế Sử Dụng Công Cụ:
+Những khối cấu thành này cho phép tác tử AI thực hiện nhiều loại tác vụ. Hãy cùng xem các yếu tố chính cần thiết để triển khai Mẫu thiết kế sử dụng công cụ:
 
-- **Định nghĩa Hàm/Công Cụ:** Các định nghĩa chi tiết về các công cụ có sẵn, bao gồm tên hàm, mục đích, tham số cần thiết và kết quả dự kiến. Những định nghĩa này giúp LLM hiểu công cụ nào có sẵn và cách tạo các yêu cầu hợp lệ.
+- **Lược đồ hàm/công cụ**: Các định nghĩa chi tiết về những công cụ hiện có, bao gồm tên hàm, mục đích, tham số bắt buộc và đầu ra dự kiến. Những lược đồ này giúp LLM hiểu những công cụ nào có sẵn và cách tạo yêu cầu hợp lệ.
 
-- **Logic Thực Thi Hàm:** Quy định cách thức và thời điểm các công cụ được gọi dựa trên ý định của người dùng và ngữ cảnh cuộc trò chuyện. Điều này có thể bao gồm các mô-đun lập kế hoạch, cơ chế định tuyến hoặc luồng điều kiện xác định việc sử dụng công cụ một cách động.
+- **Logic thực thi hàm**: Quy định cách thức và thời điểm gọi công cụ dựa trên ý định của người dùng và ngữ cảnh hội thoại. Logic này có thể bao gồm các mô-đun lập kế hoạch, cơ chế định tuyến hoặc luồng điều kiện để xác định linh hoạt việc sử dụng công cụ.
 
-- **Hệ Thống Xử Lý Tin Nhắn:** Các thành phần quản lý luồng hội thoại giữa đầu vào người dùng, phản hồi của LLM, các cuộc gọi công cụ và kết quả trả về.
+- **Hệ thống xử lý thông điệp**: Các thành phần quản lý luồng hội thoại giữa đầu vào của người dùng, phản hồi của LLM, lệnh gọi công cụ và đầu ra của công cụ.
 
-- **Khung Tích Hợp Công Cụ:** Hạ tầng kết nối tác nhân với các công cụ khác nhau, dù là hàm đơn giản hay dịch vụ bên ngoài phức tạp.
+- **Khung tích hợp công cụ**: Cơ sở hạ tầng kết nối tác tử với nhiều công cụ khác nhau, dù đó là các hàm đơn giản hay dịch vụ bên ngoài phức tạp.
 
-- **Xử lý Lỗi & Xác thực:** Cơ chế xử lý thất bại khi thực thi công cụ, xác thực tham số, và quản lý các phản hồi không mong đợi.
+- **Xử lý lỗi và xác thực**: Các cơ chế xử lý lỗi khi thực thi công cụ, xác thực tham số và quản lý những phản hồi ngoài dự kiến.
 
-- **Quản lý Trạng thái:** Theo dõi ngữ cảnh cuộc trò chuyện, các tương tác công cụ trước đó và dữ liệu lưu trữ để đảm bảo tính nhất quán qua nhiều lượt tương tác.
+- **Quản lý trạng thái**: Theo dõi ngữ cảnh hội thoại, các lần tương tác trước đó với công cụ và dữ liệu được lưu giữ để bảo đảm tính nhất quán trong các lượt hội thoại.
 
-Tiếp theo, chúng ta hãy xem xét chi tiết hơn về Gọi Hàm/Công Cụ.
+Tiếp theo, hãy tìm hiểu về/Gọi hàm/công cụ chi tiết hơn.
  
-### Gọi Hàm/Công Cụ
+### Gọi/hàm/công cụ
 
-Gọi hàm là cách chính để chúng ta cho phép các Mô Hình Ngôn Ngữ Lớn (LLMs) tương tác với các công cụ. Bạn sẽ thường thấy 'Hàm' và 'Công cụ' được dùng thay thế cho nhau bởi vì 'hàm' (các đoạn mã có thể tái sử dụng) chính là 'công cụ' mà các tác nhân dùng để thực hiện nhiệm vụ. Để mã của một hàm được gọi, LLM phải so sánh yêu cầu của người dùng với mô tả hàm. Để làm điều này, một định nghĩa (schema) chứa mô tả của tất cả các hàm có sẵn được gửi đến LLM. Sau đó, LLM chọn hàm phù hợp nhất cho nhiệm vụ và trả về tên hàm và các đối số. Hàm được chọn sẽ được gọi, phản hồi từ hàm sẽ được gửi lại cho LLM, và LLM sử dụng thông tin này để trả lời yêu cầu của người dùng.
+Gọi hàm là cách chủ yếu để cho phép các Mô hình Ngôn ngữ Lớn (LLM) tương tác với công cụ. Bạn thường thấy các từ 'Function' và 'Tool' được dùng thay thế cho nhau vì 'functions' (các khối mã có thể tái sử dụng) là những 'công cụ' mà tác tử dùng để thực hiện tác vụ. Để thực thi mã của một hàm, LLM phải so sánh yêu cầu của người dùng với phần mô tả hàm. Để làm điều này, một lược đồ chứa phần mô tả của tất cả các hàm hiện có sẽ được gửi đến LLM. Sau đó, LLM chọn hàm phù hợp nhất với tác vụ và trả về tên hàm cùng các đối số. Hàm đã chọn sẽ được gọi, phản hồi của hàm được gửi lại cho LLM, rồi LLM sử dụng thông tin đó để trả lời yêu cầu của người dùng.
 
-Để các nhà phát triển triển khai gọi hàm cho các tác nhân, bạn sẽ cần:
+Để triển khai tính năng gọi hàm cho tác tử, nhà phát triển cần có:
 
 1. Một mô hình LLM hỗ trợ gọi hàm
-2. Một định nghĩa chứa mô tả các hàm
-3. Mã code cho từng hàm đã mô tả
+2. Một lược đồ chứa phần mô tả các hàm
+3. Mã cho từng hàm được mô tả
 
-Hãy dùng ví dụ lấy thời gian hiện tại ở một thành phố để minh họa:
+Hãy dùng ví dụ lấy giờ hiện tại ở một thành phố để minh họa:
 
-1. **Khởi tạo một LLM hỗ trợ gọi hàm:**
+1. **Khởi tạo LLM hỗ trợ gọi hàm:**
 
-    Không phải tất cả các mô hình đều hỗ trợ gọi hàm, vì vậy quan trọng là kiểm tra mô hình LLM bạn đang dùng có tính năng này không. <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> hỗ trợ gọi hàm. Chúng ta có thể bắt đầu bằng cách khởi tạo client OpenAI sử dụng **Responses API** của Azure OpenAI (điểm cuối ổn định `/openai/v1/` — không cần `api_version`). 
+    Không phải mô hình nào cũng hỗ trợ gọi hàm, vì vậy điều quan trọng là phải kiểm tra xem LLM bạn đang dùng có hỗ trợ tính năng này hay không.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> hỗ trợ gọi hàm. Chúng ta có thể bắt đầu bằng cách khởi tạo ứng dụng khách OpenAI để kết nối với Azure OpenAI **Responses API** (ổn định `/openai/v1/` endpoint — không cần `api_version` thiết lập). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -81,10 +81,10 @@ Hãy dùng ví dụ lấy thời gian hiện tại ở một thành phố để 
     deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Tạo Định nghĩa Hàm:**
+1. **Tạo lược đồ hàm**:
 
-    Tiếp theo, chúng ta sẽ định nghĩa một schema JSON chứa tên hàm, mô tả chức năng và tên cũng như mô tả các tham số của hàm.
-    Sau đó chúng ta lấy schema này truyền vào client đã tạo trước đó, cùng với yêu cầu của người dùng để tìm thời gian ở San Francisco. Điều quan trọng cần chú ý là một **cuộc gọi công cụ** là cái được trả về, **không phải** câu trả lời cuối cùng cho câu hỏi. Như đã đề cập, LLM trả về tên hàm mà nó chọn cho nhiệm vụ và các đối số sẽ được truyền vào hàm.
+    Tiếp theo, chúng ta sẽ định nghĩa một lược đồ JSON chứa tên hàm, mô tả chức năng của hàm, cùng tên và phần mô tả các tham số của hàm.
+    Sau đó, chúng ta sẽ chuyển lược đồ này cho ứng dụng khách đã tạo trước đó, cùng với yêu cầu tìm giờ ở San Francisco của người dùng. Điều quan trọng cần lưu ý là kết quả trả về là một **lệnh gọi công cụ** , **chứ không phải** câu trả lời cuối cùng cho câu hỏi. Như đã đề cập trước đó, LLM trả về tên hàm mà nó chọn cho tác vụ và các đối số sẽ được truyền cho hàm đó.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -135,10 +135,10 @@ Hãy dùng ví dụ lấy thời gian hiện tại ở một thành phố để 
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Mã hàm thực thi nhiệm vụ:**
+1. **Mã hàm cần thiết để thực hiện tác vụ:**
 
-    Khi LLM đã chọn được hàm cần chạy, mã thực thi nhiệm vụ cần được triển khai và thực thi.
-    Chúng ta có thể viết mã để lấy thời gian hiện tại bằng Python. Cũng cần viết đoạn mã để trích xuất tên hàm và đối số từ response_message để có kết quả cuối cùng.
+    Sau khi LLM chọn hàm cần chạy, chúng ta cần triển khai và thực thi mã thực hiện tác vụ đó.
+    Chúng ta có thể triển khai mã Python để lấy giờ hiện tại. Ngoài ra, chúng ta cần viết mã để trích xuất tên và các đối số từ response_message để lấy kết quả cuối cùng.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Hãy dùng ví dụ lấy thời gian hiện tại ở một thành phố để 
       The current time in San Francisco is 09:24 AM.
      ```
 
-Gọi Hàm là trọng tâm của đa số, nếu không muốn nói là tất cả các mẫu thiết kế sử dụng công cụ cho các tác nhân, tuy nhiên việc tự triển khai ngay từ đầu đôi lúc có thể khó khăn.
-Như chúng ta đã học trong [Bài học 2](../../../02-explore-agentic-frameworks), các framework tác nhân cung cấp cho ta các khối xây dựng có sẵn để triển khai sử dụng công cụ.
+Gọi hàm là trọng tâm của hầu hết, nếu không phải tất cả, các thiết kế sử dụng công cụ của tác tử. Tuy nhiên, đôi khi việc triển khai từ đầu có thể gặp khó khăn.
+Như đã tìm hiểu trong [Bài học 2](../../../02-explore-agentic-frameworks) các khung tác tử cung cấp sẵn những khối cấu thành để triển khai việc sử dụng công cụ.
  
-## Ví dụ Sử Dụng Công Cụ với Các Framework Tác Nhân
+## Ví dụ sử dụng công cụ với các khung tác tử
 
-Dưới đây là một số ví dụ về cách bạn có thể triển khai Mẫu Thiết Kế Sử Dụng Công Cụ bằng cách dùng các framework tác nhân khác nhau:
+Sau đây là một số ví dụ về cách triển khai Mẫu thiết kế sử dụng công cụ bằng các khung tác tử khác nhau:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> là một framework AI mã nguồn mở để xây dựng các tác nhân AI. Nó đơn giản hóa quá trình sử dụng gọi hàm bằng cách cho phép bạn định nghĩa công cụ như các hàm Python được trang trí bằng `@tool` decorator. Framework lo liệu việc truyền tải qua lại giữa mô hình và mã của bạn. Nó cũng cung cấp truy cập đến các công cụ đã được xây dựng sẵn như Tìm kiếm File và Trình Thông Dịch Mã thông qua `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> là một khung AI mã nguồn mở để xây dựng tác tử AI. Khung này đơn giản hóa việc gọi hàm bằng cách cho phép bạn định nghĩa công cụ dưới dạng các hàm Python có gắn `@tool` decorator. Khung này xử lý việc trao đổi qua lại giữa mô hình và mã của bạn. Khung cũng cung cấp quyền truy cập vào các công cụ dựng sẵn như File Search và Code Interpreter thông qua `FoundryChatClient`.
 
-Sơ đồ sau minh họa quy trình gọi hàm với Microsoft Agent Framework:
+Sơ đồ sau minh họa quy trình gọi hàm bằng Microsoft Agent Framework:
 
-![function calling](../../../translated_images/vi/functioncalling-diagram.a84006fc287f6014.webp)
+![gọi hàm](../../../translated_images/vi/functioncalling-diagram.a84006fc287f6014.webp)
 
-Trong Microsoft Agent Framework, các công cụ được định nghĩa dưới dạng các hàm có decorator. Chúng ta có thể chuyển đổi hàm `get_current_time` mà ta đã thấy trước đó thành một công cụ bằng cách sử dụng decorator `@tool`. Framework sẽ tự động lần lượt tuần tự hàm và các tham số của nó, tạo schema gửi tới LLM.
+Trong Microsoft Agent Framework, công cụ được định nghĩa dưới dạng các hàm có gắn decorator. Chúng ta có thể chuyển đổi `get_current_time` hàm `@tool` đã xem trước đó thành công cụ bằng cách dùng decorator. Khung này sẽ tự động tuần tự hóa hàm và các tham số của hàm, tạo lược đồ để gửi đến LLM.
 
 ```python
 import os
@@ -240,9 +240,9 @@ response = await agent.run("What time is it?")
 
 #### Công cụ từ máy chủ MCP
 
-Công cụ không nhất thiết phải là các hàm trong mã của bạn. Một máy chủ tuân theo Model Context Protocol (MCP, đã học trong [Bài học 11](../11-agentic-protocols/README.md)) công bố các công cụ cùng với schema của chúng, và framework có thể tải chúng giống như cách tuần tự hàm có decorator. `MCPStreamableHTTPTool` kết nối tới máy chủ đó qua HTTP, đọc schema công cụ, và cung cấp chúng cho mô hình cùng với bất kỳ công cụ cục bộ nào.
+Công cụ không nhất thiết phải là hàm trong mã của bạn. Một máy chủ hỗ trợ Model Context Protocol (MCP, được đề cập trong [Bài học 11](../11-agentic-protocols/README.md)) công bố các công cụ cùng với lược đồ của chúng; khung có thể tải chúng theo cách tương tự như khi tuần tự hóa một hàm có gắn decorator. `MCPStreamableHTTPTool` kết nối với máy chủ như vậy qua HTTP, đọc lược đồ công cụ và cung cấp chúng cho mô hình cùng với mọi công cụ cục bộ.
 
-Ví dụ dưới đây sử dụng máy chủ tìm kiếm web do <a href="https://keenable.ai" target="_blank">Keenable</a> vận hành. Nó miễn phí sử dụng không cần tài khoản hay khóa API (các yêu cầu bị giới hạn theo IP), vì vậy chỉ cần cung cấp thông tin xác thực cho mô hình. Như với bất kỳ công cụ từ xa nào, các truy vấn mô hình viết được gửi đến máy chủ này.
+Ví dụ dưới đây sử dụng máy chủ tìm kiếm web do <a href="https://keenable.ai" target="_blank">Keenable</a>lưu trữ. Bạn có thể sử dụng miễn phí mà không cần tài khoản hoặc khóa API (các yêu cầu bị giới hạn tần suất theo IP); vì vậy, thông tin xác thực duy nhất bạn cần là thông tin cho mô hình. Cũng như mọi công cụ từ xa, các truy vấn do mô hình tạo ra sẽ được gửi đến máy chủ đó.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,102 +263,71 @@ async with web_search:
     print(response.text)
 ```
 
-Máy chủ công bố hai công cụ: `search_web_pages` và `fetch_page_content`. Khi câu hỏi cần thông tin hiện tại, mô hình gọi `search_web_pages`, nhận lại tiêu đề, URL và đoạn văn bản, và tạo câu trả lời dựa trên chúng, vòng lặp tương tự ví dụ `get_current_time` bên trên.
+Máy chủ công bố hai công cụ, `search_web_pages` và `fetch_page_content`. Khi câu hỏi cần thông tin cập nhật, mô hình gọi `search_web_pages`, nhận lại tiêu đề, URL và các đoạn văn bản, rồi dựa vào đó viết câu trả lời — cùng một quy trình như trong `get_current_time` ví dụ ở trên.
   
 ### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> là một framework tác nhân mới hơn, được thiết kế để giúp các nhà phát triển xây dựng, triển khai và mở rộng các tác nhân AI chất lượng cao và có thể mở rộng một cách an toàn mà không cần quản lý tài nguyên tính toán và lưu trữ nền tảng. Nó đặc biệt hữu ích cho các ứng dụng doanh nghiệp vì là dịch vụ được quản lý hoàn toàn với bảo mật cấp doanh nghiệp.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) là dịch vụ được quản lý, không phải một khung tác tử thứ hai. Nơi chạy công cụ rất quan trọng: Foundry thực thi các công cụ được lưu trữ như Code Interpreter, trong khi ứng dụng của bạn phải thực thi lệnh gọi hàm tùy chỉnh và trả về kết quả. Một cuộc hội thoại có thể lưu lịch sử qua nhiều lượt; API/thread run kiểu cũ là không cần thiết.
 
-Khi so sánh với phát triển trực tiếp với API LLM, Microsoft Foundry Agent Service cung cấp một số ưu điểm, bao gồm:
+Hãy hình dung một chuyên viên phân tích bán hàng tại Contoso. Một hàm cục bộ có thể truy xuất số liệu bán hàng được cấp quyền. Sau đó, một công cụ được lưu trữ có thể phân tích số liệu đó mà không cần chạy mã do mô hình tạo ra trên máy trạm của chuyên viên.
 
-- Gọi công cụ tự động – không cần phân tích cuộc gọi công cụ, gọi công cụ, và xử lý phản hồi; tất cả đều được thực hiện ở phía máy chủ
-- Dữ liệu được quản lý an toàn – thay vì tự quản lý trạng thái cuộc trò chuyện, bạn có thể dựa vào các luồng để lưu trữ tất cả thông tin cần thiết
-- Các công cụ sẵn có – Công cụ giúp tương tác với nguồn dữ liệu của bạn, như Bing, Azure AI Search, và Azure Functions.
+![Agentic Service đang hoạt động](../../../translated_images/vi/agent-service-in-action.34fb465c9a84659e.webp)
 
-Các công cụ trong Microsoft Foundry Agent Service có thể được chia thành hai loại:
+Ví dụ sau cô lập bước phân tích bằng các số liệu tổng hợp. Ví dụ gọi trực tiếp Responses API của dự án mà không tạo tác tử được lưu trữ lâu dài. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) yêu cầu mô hình và khu vực được hỗ trợ, đồng thời có thể phát sinh phí riêng cho container. Công cụ này **không** bắt buộc đối với notebook của bài học.
 
-1. Công cụ Kiến thức:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Tích hợp với Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Tìm kiếm File</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Công cụ Thao tác:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Gọi Hàm</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Trình Thông Dịch Mã</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">Công cụ định nghĩa theo OpenAPI</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Dịch vụ Agent Service cho phép chúng ta sử dụng các công cụ này cùng nhau như một `toolset`. Nó cũng sử dụng `threads` để theo dõi lịch sử tin nhắn của một cuộc trò chuyện cụ thể.
-
-Hãy tưởng tượng bạn là một nhân viên bán hàng tại công ty Contoso. Bạn muốn phát triển một tác nhân hội thoại có thể trả lời các câu hỏi về dữ liệu bán hàng của bạn.
-
-Hình ảnh sau minh họa cách bạn có thể sử dụng Microsoft Foundry Agent Service để phân tích dữ liệu bán hàng:
-
-![Agentic Service In Action](../../../translated_images/vi/agent-service-in-action.34fb465c9a84659e.webp)
-
-Để sử dụng bất kỳ công cụ nào với dịch vụ, chúng ta có thể tạo một client và định nghĩa một công cụ hoặc bộ công cụ. Để triển khai thực tế, chúng ta có thể sử dụng đoạn mã Python sau. LLM sẽ xem xét bộ công cụ và quyết định dùng hàm do người dùng tạo, `fetch_sales_data_using_sqlite_query`, hoặc Trình Thông Dịch Mã được xây dựng sẵn tùy theo yêu cầu người dùng.
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query function which can be found in a fetch_sales_data_functions.py file.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Initialize toolset
-toolset = ToolSet()
-
-# Initialize function calling agent with the fetch_sales_data_using_sqlite_query function and adding it to the toolset
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Initialize Code Interpreter tool and adding it to the toolset. 
-code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## Các lưu ý đặc biệt khi sử dụng Mẫu Thiết Kế Sử Dụng Công Cụ để xây dựng các tác nhân AI đáng tin cậy?
+## Cần lưu ý những gì để xây dựng tác tử AI đáng tin cậy bằng Mẫu thiết kế sử dụng công cụ?
 
-Một mối quan tâm phổ biến với SQL được tạo động bởi LLM là bảo mật, đặc biệt là nguy cơ tiêm SQL hoặc hành động độc hại như xóa hoặc thay đổi cơ sở dữ liệu. Mặc dù những lo ngại này là hợp lý, nhưng có thể được giảm thiểu hiệu quả bằng việc cấu hình đúng quyền truy cập cơ sở dữ liệu. Đối với hầu hết các cơ sở dữ liệu, điều này bao gồm việc cấu hình cơ sở dữ liệu ở chế độ chỉ đọc. Đối với dịch vụ cơ sở dữ liệu như PostgreSQL hoặc Azure SQL, ứng dụng nên được cấp vai trò chỉ đọc (SELECT).
+Một mối lo ngại thường gặp với SQL được LLM tạo ra một cách linh hoạt là vấn đề bảo mật, đặc biệt là nguy cơ chèn SQL hoặc thực hiện hành động độc hại như xóa hay giả mạo cơ sở dữ liệu. Những lo ngại này có cơ sở, nhưng có thể giảm thiểu hiệu quả bằng cách cấu hình đúng quyền truy cập cơ sở dữ liệu. Với hầu hết cơ sở dữ liệu, điều này bao gồm việc đặt cơ sở dữ liệu ở chế độ chỉ đọc. Với các dịch vụ cơ sở dữ liệu như PostgreSQL hoặc Azure SQL, ứng dụng cần được cấp vai trò chỉ có quyền (SELECT) .
 
-Việc chạy ứng dụng trong môi trường bảo mật càng làm tăng cường độ bảo vệ. Trong các kịch bản doanh nghiệp, dữ liệu thường được trích xuất và chuyển đổi từ hệ thống vận hành sang một cơ sở dữ liệu hoặc kho dữ liệu chỉ đọc với schema thân thiện người dùng. Cách tiếp cận này đảm bảo dữ liệu được bảo mật, tối ưu hiệu suất và khả năng truy cập, đồng thời ứng dụng chỉ có quyền truy cập giới hạn, chỉ đọc.
+Chạy ứng dụng trong môi trường an toàn sẽ tăng cường bảo vệ hơn nữa. Trong môi trường doanh nghiệp, dữ liệu thường được trích xuất và chuyển đổi từ các hệ thống vận hành sang cơ sở dữ liệu hoặc kho dữ liệu chỉ đọc với lược đồ thân thiện với người dùng. Cách tiếp cận này giúp bảo đảm dữ liệu an toàn, được tối ưu về hiệu năng và khả năng truy cập, đồng thời ứng dụng chỉ có quyền truy cập hạn chế, chỉ đọc.
 
-## Mã Mẫu
+## Mã mẫu
+
+Hoàn tất [thiết lập notebook Foundry](../00-course-setup/README.md#verify-your-setup). Notebook Python sử dụng các hàm công cụ cục bộ; không cần máy chủ công cụ từ xa hay khóa API của mô hình.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Còn Thắc Mắc Gì Về Mẫu Thiết Kế Sử Dụng Công Cụ?
+## Bạn còn thắc mắc về các mẫu thiết kế sử dụng công cụ?
 
-Tham gia [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ làm việc và được giải đáp các câu hỏi về Tác Nhân AI.
+Tham gia [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ tư vấn và được giải đáp thắc mắc về tác tử AI.
 
-## Tài Nguyên Bổ Sung
+## Tài nguyên bổ sung
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Hội Thảo Dịch Vụ AI Agents Azure</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Hội Thảo Nhiều Tác Nhân Contoso Creative Writer</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Tổng Quan Khung Tác Nhân Microsoft</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Hội thảo Azure AI Agents Service</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Hội thảo đa tác tử Contoso Creative Writer</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Tổng quan về Microsoft Agent Framework</a>
 
-## Kiểm Tra Nhanh Tác Nhân Này (Tùy Chọn)
+## Kiểm tra nhanh tác tử này (Tùy chọn)
 
-Sau khi bạn học cách triển khai tác nhân trong [Bài học 16](../16-deploying-scalable-agents/README.md), bạn có thể kiểm tra nhanh `TravelToolAgent` của bài học này (nó vẫn gọi công cụ và trả lời chứ?) với [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Xem [`tests/README.md`](../tests/README.md) để biết cách chạy nó.
+Sau khi học cách triển khai tác tử trong [Bài học 16](../16-deploying-scalable-agents/README.md), bạn có thể kiểm tra nhanh `TravelToolAgent` (xem tác tử vẫn gọi công cụ và trả lời hay không) bằng [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Xem [`tests/README.md`](../tests/README.md) để biết cách chạy.
 
-## Bài Học Trước
+## Bài học trước
 
-[Hiểu về Các Mẫu Thiết Kế Agentic](../03-agentic-design-patterns/README.md)
+[Tìm hiểu các mẫu thiết kế tác tử](../03-agentic-design-patterns/README.md)
 
-## Bài Học Tiếp Theo
+## Bài học tiếp theo
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[RAG tác tử](../05-agentic-rag/README.md)
 
 ---
 

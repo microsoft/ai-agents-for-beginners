@@ -1,55 +1,55 @@
-[Bekijk de lesvideo: AI-agenten beveiligen met cryptografische ontvangsten](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Bekijk de lesvideo: AI-agents beveiligen met cryptografische ontvangstbewijzen](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Lesvideo en miniatuurafbeelding worden door het Microsoft-contentteam toegevoegd na samenvoeging, passend bij het patroon van les 14 / 15.)_
+> _(Lesvideo en miniatuurafbeelding worden na het samenvoegen toegevoegd door het Microsoft-contentteam, volgens het patroon van les 14 / 15.)_
 
-# AI-agenten beveiligen met cryptografische ontvangsten
+# AI-agents beveiligen met cryptografische ontvangstbewijzen
 
 ## Inleiding
 
 Deze les behandelt:
 
-- Waarom auditsporen voor AI-agenten belangrijk zijn voor naleving, foutopsporing en vertrouwen.
-- Wat een cryptografische ontvangst is en hoe deze verschilt van een niet-ondertekende logregel.
-- Hoe je een ondertekende ontvangst maakt voor een tool-aanroep van een agent in gewone Python.
-- Hoe een ontvangst offline te verifiëren en knoeien te detecteren.
-- Hoe ontvangsten aan elkaar te koppelen zodat het verwijderen of herschikken er één keten breekt.
-- Wat ontvangsten bewijzen en wat ze expliciet niet bewijzen.
+- Waarom audittrails voor AI-agents belangrijk zijn voor naleving, foutopsporing en vertrouwen.
+- Wat een cryptografisch ontvangstbewijs is en hoe het verschilt van een niet-ondertekende logregel.
+- Hoe je in gewone Python een ondertekend ontvangstbewijs maakt voor een toolaanroep van een agent.
+- Hoe je een ontvangstbewijs offline verifieert en manipulatie detecteert.
+- Hoe je ontvangstbewijzen aan elkaar koppelt, zodat het verwijderen of verplaatsen van een ontvangstbewijs de keten verbreekt.
+- Wat ontvangstbewijzen bewijzen en wat ze nadrukkelijk niet bewijzen.
 
 ## Leerdoelen
 
 Na het afronden van deze les weet je hoe je:
 
-- faalfrequenties identificeert die cryptografische herkomst voor agentacties motiveren.
-- een Ed25519-ondertekende ontvangst maakt over een canonieke JSON-payload.
-- een ontvangst onafhankelijk verifieert met alleen de publieke sleutel van de ondertekenaar.
-- knoeien detecteert door verificatie opnieuw uit te voeren op een gewijzigde ontvangst.
-- een hash-gekoppelde reeks ontvangsten bouwt en uitlegt waarom de keten belangrijk is.
-- het onderscheid herkent tussen wat ontvangsten bewijzen (toeschrijving, integriteit, ordening) en wat ze niet bewijzen (correctheid van de actie, degelijkheid van het beleid).
+- De faalwijzen herkent die cryptografische herkomstregistratie voor agentacties noodzakelijk maken.
+- Een met Ed25519 ondertekend ontvangstbewijs maakt op basis van een canonieke JSON-payload.
+- Een ontvangstbewijs onafhankelijk verifieert met alleen de openbare sleutel van de ondertekenaar.
+- Manipulatie detecteert door de verificatie opnieuw uit te voeren op een aangepast ontvangstbewijs.
+- Een hash-gekoppelde reeks ontvangstbewijzen opbouwt en uitlegt waarom de keten belangrijk is.
+- Het onderscheid herkent tussen wat ontvangstbewijzen bewijzen (toeschrijving, integriteit, volgorde) en wat ze niet bewijzen (juistheid van de actie, deugdelijkheid van het beleid).
 
-## Het probleem: het auditspoor van jouw agent
+## Het probleem: de audittrail van je agent
 
-Stel je voor dat je een AI-agent hebt ingezet voor Contoso Travel. De agent leest klantverzoeken, roept een vluchten-API aan om opties op te zoeken en boekt stoelen namens de klant. Het afgelopen kwartaal verwerkte de agent 50.000 boekingen.
+Stel je voor dat je een AI-agent hebt ingezet voor Contoso Travel. De agent leest klantverzoeken, roept een vluchten-API aan om opties op te zoeken en boekt namens de klant stoelen. Het afgelopen kwartaal heeft de agent 50.000 boekingen verwerkt.
 
-Vandaag komt een auditor langs. Die stelt een eenvoudige vraag: "Laat me zien wat jouw agent heeft gedaan."
+Vandaag komt er een auditor langs. Die stelt een eenvoudige vraag: "Laat me zien wat je agent heeft gedaan."
 
-Je levert je logbestanden aan. De auditor kijkt ze na en stelt de lastigere vraag: "Hoe weet ik dat deze logs niet zijn aangepast?"
+Je overhandigt je logbestanden. De auditor bekijkt ze en stelt de lastigere vraag: "Hoe weet ik dat deze logs niet zijn aangepast?"
 
-Dit is het auditspoorprobleem. De meeste agent-implementaties vertrouwen momenteel op:
+Dit is het audittrailprobleem. De meeste agentimplementaties vertrouwen tegenwoordig op:
 
-- **Applicatielogs**: geschreven door de agent zelf, bewerkbaar door iedereen met bestandssysteemtoegang.
-- **Cloud-logdiensten**: knoei-bestendig op platformniveau, maar alleen als de auditor de platformbeheerder vertrouwt.
-- **Databasetransactielogs**: geschikt voor databasewijzigingen maar niet voor willekeurige tool-aanroepen.
+- **Applicatielogs**: geschreven door de agent zelf, aan te passen door iedereen met toegang tot het bestandssysteem.
+- **Cloudregistratieservices**: manipulatiebestendig op platformniveau, maar alleen als de auditor de platformbeheerder vertrouwt.
+- **Databasetransactielogs**: geschikt voor databasewijzigingen, maar niet voor willekeurige toolaanroepen.
 
-Geen van deze kan de vraag van de auditor beantwoorden zonder dat de auditor iemand moet vertrouwen (jij, jouw cloudprovider, je databasëleverancier). Voor intern gebruik is dat vertrouwen vaak acceptabel. Voor gereguleerde workloads (financiën, gezondheidszorg, alles onder de EU AI-verordening) is dat niet zo.
+Geen van deze kan de vraag van de auditor beantwoorden zonder dat de auditor iemand moet vertrouwen (jou, je cloudprovider, je databaseleverancier). Voor intern gebruik is dat vertrouwen vaak acceptabel. Voor gereguleerde workloads (financiën, gezondheidszorg, alles wat onder de EU AI Act valt) is dat niet het geval.
 
-Cryptografische ontvangsten beperken dit probleem door een ondertekende verklaring onafhankelijk
-verifieerbaar te maken. De auditor heeft nog steeds een out-of-band reden nodig om de ondertekeningssleutel en
-het component dat de verklaring produceerde te vertrouwen. Een ingesloten sleutel bewijst zelfconsistentie,
-geen uitgeversidentiteit of handhavingsplaats.
+Cryptografische ontvangstbewijzen beperken dit probleem door een ondertekende verklaring onafhankelijk
+verifieerbaar te maken. De auditor heeft nog steeds een reden buiten de verklaring zelf nodig om de ondertekeningssleutel en
+het onderdeel dat de verklaring heeft geproduceerd te vertrouwen. Een ingesloten sleutel bewijst interne consistentie,
+niet de identiteit van de uitgever of waar de handhaving plaatsvindt.
 
-## Wat is een cryptografische ontvangst?
+## Wat is een cryptografisch ontvangstbewijs?
 
-Een ontvangst is een JSON-object dat registreert wat een agent heeft gedaan, ondertekend met een digitale handtekening.
+Een ontvangstbewijs is een JSON-object dat vastlegt wat een agent heeft gedaan, ondertekend met een digitale handtekening.
 
 ```mermaid
 flowchart LR
@@ -63,7 +63,7 @@ flowchart LR
     H -- no --> J[Receipt rejected]
 ```
 
-Een minimale ontvangst ziet er zo uit:
+Een minimaal ontvangstbewijs ziet er zo uit:
 
 ```json
 {
@@ -86,23 +86,23 @@ Een minimale ontvangst ziet er zo uit:
 
 Drie eigenschappen doen het werk:
 
-1. **De handtekening**. De ontvangst is ondertekend door de gateway van de agent met een Ed25519 privésleutel. Iedereen met de corresponderende publieke sleutel kan de handtekening offline verifiëren. Een afhankelijke partij moet die sleutel vastpinnen of ophalen uit een betrouwbare registratie buiten de ontvangst. Knutselen aan enig ondertekend veld maakt de handtekening ongeldig.
+1. **De handtekening**. Het ontvangstbewijs wordt ondertekend door de gateway van de agent met een privésleutel van Ed25519. Iedereen met de bijbehorende openbare sleutel kan de handtekening offline verifiëren. Een vertrouwende partij moet die sleutel vastleggen of deze ophalen uit een vertrouwd register buiten het ontvangstbewijs. Manipulatie van een ondertekend veld maakt de handtekening ongeldig.
 
-2. **Canonieke codering**. Voor het ondertekenen wordt de ontvangst geserialiseerd met de JSON Canonicalization Scheme (JCS, RFC 8785). Dit zorgt ervoor dat twee implementaties die dezelfde logische ontvangst produceren, identieke bytes opleveren. Zonder canonisering zouden verschillende JSON-serializers verschillende handtekeningen voor dezelfde inhoud produceren.
+2. **Canonieke codering**. Voordat het ontvangstbewijs wordt ondertekend, wordt het geserialiseerd met behulp van JSON Canonicalization Scheme (JCS, RFC 8785). Hierdoor produceren twee implementaties die hetzelfde logische ontvangstbewijs opleveren, byte-identieke uitvoer. Zonder canonicalisatie zouden verschillende JSON-serialiseerders verschillende handtekeningen produceren voor dezelfde inhoud.
 
-3. **Hash-ketting**. Het `previous_receipt_hash`-veld koppelt elke ontvangst aan de vorige. Het verwijderen of herschikken van een ontvangst breekt de weergegeven reeks. Detectie van inkorting of een door de ondertekenaar gecontroleerde herschrijving vereist ook een vastgepinde actuele kettingkop, onafhankelijk getuige-checkpoint of geverifieerde gesloten populatie-verbintenis.
+3. **Hashkoppeling**. Het veld `previous_receipt_hash` koppelt elk ontvangstbewijs aan het voorgaande. Als een ontvangstbewijs wordt verwijderd of verplaatst, wordt de gepresenteerde reeks verbroken. Voor het detecteren van afkapping of een door de ondertekenaar gecontroleerde herschrijving is ook een vastgelegde huidige kop van de keten, een onafhankelijk vastgelegd controlepunt of een geauthenticeerde toezegging over een gesloten populatie nodig.
 
 Samen bieden deze eigenschappen drie garanties:
 
-- **Toeschrijving aan een sleutel**: deze sleutel ondertekende deze inhoud. Organisatorische of menselijke identiteit vereist een vertrouwde sleutelbinding.
-- **Integriteit**: de inhoud is niet veranderd sinds ondertekening.
-- **Ordening binnen de geverifieerde reeks**: deze ontvangst koppelt aan die voorganger.
+- **Toeschrijving aan een sleutel**: deze sleutel heeft deze inhoud ondertekend. Voor een organisatorische of menselijke identiteit is een vertrouwde sleutelbinding nodig.
+- **Integriteit**: de inhoud is sinds de ondertekening niet gewijzigd.
+- **Volgorde binnen de geverifieerde reeks**: dit ontvangstbewijs is gekoppeld aan die voorganger.
 
-## Een ontvangst maken in Python
+## Een ontvangstbewijs maken in Python
 
-Je hebt geen speciale bibliotheek nodig om een ontvangst te maken. De cryptografische primitieve functies zijn algemeen beschikbaar en de logica is slechts enkele tientallen regels Python.
+Je hebt geen speciale bibliotheek nodig om een ontvangstbewijs te maken. De cryptografische primitieven zijn breed beschikbaar en de logica omvat slechts enkele tientallen regels Python.
 
-De praktische oefeningen in `code_samples/18-signed-receipts.ipynb` leiden je door de volledige workflow. De bron-gecontroleerde `code_samples/18-signed-receipts.execution-receipt.json` registreert de exacte notebook-hash, Python-omgeving, aantal cellen en controles van de laatste schone uitvoering zonder de opgeslagen lesoutput te wijzigen. De samenvattende versie:
+De praktische oefeningen in `code_samples/18-signed-receipts.ipynb` doorlopen de volledige workflow. De broncodebeheerde `code_samples/18-signed-receipts.execution-receipt.json` legt de exacte hash van het notebook, de Python-omgeving, het aantal cellen en de controles van de meest recente schone uitvoering vast, zonder de opgeslagen uitvoer van de les te wijzigen. De samenvattende versie:
 
 ```python
 import json
@@ -154,11 +154,11 @@ receipt = {
 }
 ```
 
-Dat is de volledige ondertekeningspijplijn. De oefeningen in de notebook nemen elke stap door.
+Dat is de volledige ondertekeningspijplijn. De oefeningen in het notebook doorlopen elke stap.
 
-## Een ontvangst verifiëren en knoeien detecteren
+## Een ontvangstbewijs verifiëren en manipulatie detecteren
 
-Verificatie is de inverse operatie:
+Verificatie is de omgekeerde bewerking:
 
 ```python
 import base64
@@ -206,22 +206,22 @@ def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
         return False
 ```
 
-Deze functie neemt een ontvangst en de publieke sleutel van de uitgevende instantie, en retourneert `True` als de handtekening geldig is en `False` anders, ook als de invoer beschadigd is. Geen netwerkoproep en geen verificatieservice: zodra je de sleutel van de uitgevende partij hebt, is verificatie volledig lokaal en offline. Wat het wel vereist is die sleutel, verkregen uit een andere bron dan de ontvangst zelf.
+Deze functie neemt een ontvangstbewijs en de openbare sleutel van de uitgever en retourneert `True` als de handtekening geldig is en anders `False`, ook wanneer de invoer ongeldig is. Geen netwerkoproep en geen verificatieservice: zodra je de sleutel van de uitgever hebt, verloopt de verificatie volledig lokaal en offline. Daarvoor heb je die sleutel wel nodig, verkregen van een andere bron dan het ontvangstbewijs zelf.
 
-Om knoei-detectie in actie te zien, leidt de notebook je door:
+Om manipulatie in de praktijk te zien, doorloopt het notebook de volgende stappen:
 
-1. Het maken van een geldige ontvangst en bevestigen dat deze verifieert.
-2. Het wijzigen van één byte in het `tool_args_hash`-veld.
-3. De verificatie opnieuw uitvoeren en zien dat deze faalt.
-4. Nogmaals knoeien, maar nu met opnieuw ondertekenen met een sleutel die de aanvaller heeft gegenereerd en die sleutel in de ontvangst inbedden.
+1. Een geldig ontvangstbewijs maken en bevestigen dat het de verificatie doorstaat.
+2. Eén byte van het veld `tool_args_hash` wijzigen.
+3. De verificatie opnieuw uitvoeren en zien dat deze mislukt.
+4. Opnieuw manipuleren, maar dit keer opnieuw ondertekenen met een sleutel die de aanvaller heeft gegenereerd en die sleutel in het ontvangstbewijs insluiten.
 
-Stap 4 is het belangrijkste om bij stil te staan. Die ontvangst is intern consistent: de handtekening is echt voor de inhoud en de sleutel die hij draagt, dus verifieert deze tegen de sleutel erin. Deze faalt alleen bij verificatie tegen de echte sleutel van de uitgevende instantie. Stappen 2 en 3 vangen een aanvaller die zich geen moeite gaf met opnieuw ondertekenen; stap 4 vangt degene die dat wel deed.
+Stap 4 is de moeite waard om bij stil te staan. Dat ontvangstbewijs is intern consistent: de handtekening is echt voor de inhoud en de sleutel die het bevat, dus de verificatie slaagt met de sleutel erin. De verificatie mislukt alleen wanneer het wordt gecontroleerd met de echte sleutel van de uitgever. Stap 2 en 3 onderscheppen een aanvaller die niet opnieuw heeft ondertekend; stap 4 onderschept degene die dat wel heeft gedaan.
 
-Dit is de praktische demonstratie dat ontvangsten tampering-bestendig zijn: elke wijziging aan een ondertekend veld breekt de handtekening, mits je verifieert met een sleutel die de aanvaller niet heeft geleverd. Het `signature`-object zelf valt buiten de ondertekende bytes, daarom moet de sleutel die je gebruikt voor verificatie van elders komen dan de ontvangst.
+Dit is de praktische demonstratie dat ontvangstbewijzen manipulatie zichtbaar maken: elke wijziging aan een ondertekend veld verbreekt de handtekening, op voorwaarde dat je verifieert met een sleutel die niet door de aanvaller is aangeleverd. Het object `signature` zelf valt buiten de ondertekende bytes. Daarom moet de sleutel waarmee je verifieert ergens anders vandaan komen dan uit het ontvangstbewijs.
 
-## Ontvangsten koppelen voor multi-stap agents
+## Ontvangstbewijzen koppelen voor agents met meerdere stappen
 
-Een enkele ondertekende ontvangst beschermt één actie. Een keten van ontvangsten beschermt een reeks.
+Eén ondertekend ontvangstbewijs beschermt één actie. Een keten van ontvangstbewijzen beschermt een reeks.
 
 ```mermaid
 flowchart LR
@@ -233,206 +233,206 @@ flowchart LR
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Elke ontvangst registreert de hash van de vorige ontvangst. Om ontvangst 2 stil te verwijderen, zou een aanvaller moeten:
+Elk ontvangstbewijs legt de hash van het voorgaande ontvangstbewijs vast. Om ontvangstbewijs 2 ongemerkt te verwijderen, zou een aanvaller het volgende moeten doen:
 
-- Ontvangen 3's `previous_receipt_hash`-veld wijzigen (breekt ontvangst 3's handtekening), OF
-- Een nieuwe handtekening vervalsen op een gewijzigde ontvangst 3 (vereist de privésleutel van de agent).
+- Het veld `previous_receipt_hash` van ontvangstbewijs 3 wijzigen (waardoor de handtekening van ontvangstbewijs 3 ongeldig wordt), OF
+- Een nieuwe handtekening vervalsen voor een aangepast ontvangstbewijs 3 (hiervoor is de privésleutel van de agent nodig).
 
-Als de privésleutel in een hardware key vault zit en verificatie gebruikers elke ontvangst controleren tegen de publieke sleutel van de uitgevende instantie, onafhankelijk verkregen (een gepubliceerde JWK-set of een vastgepind configuratiewaarde), is geen enkele aanval haalbaar zonder detectie. De sleutel publiceren in elke ontvangst is niet genoeg: een aanvaller kan opnieuw ondertekenen met zijn eigen sleutel en die inbedden, wat fixture `04_resigned_receipt.json` is.
+Als de privésleutel in een hardwarematige sleutelkluis staat en verificateurs elk ontvangstbewijs controleren met de onafhankelijk verkregen openbare sleutel van de uitgever (een gepubliceerde JWK Set of een vastgelegde configuratiewaarde), is geen van beide aanvallen uitvoerbaar zonder dat deze wordt gedetecteerd. De sleutel in elk ontvangstbewijs publiceren is niet voldoende: een aanvaller kan opnieuw ondertekenen met een eigen sleutel en die in plaats daarvan insluiten; dat is fixture `04_resigned_receipt.json`.
 
-De notebook leidt je door:
+Het notebook doorloopt de volgende stappen:
 
-1. Het bouwen van een keten van drie ontvangsten.
-2. Verifiëren dat elk ontvangst's `previous_receipt_hash` overeenkomt met de werkelijke hash van de vorige ontvangst.
-3. Knutselen met een ontvangst in het midden en zien dat de keten precies daar breekt.
+1. Een keten van drie ontvangstbewijzen opbouwen.
+2. Controleren of `previous_receipt_hash` van elk ontvangstbewijs overeenkomt met de werkelijke hash van het voorgaande ontvangstbewijs.
+3. Een ontvangstbewijs in het midden manipuleren en zien dat de keten precies op dat punt wordt verbroken.
 
-Zo maak je een auditspoor dat een externe auditor kan verifiëren onder zijn
-eigen vastgepinde sleutels van de uitgever en keten-checkpoints, zonder jouw veranderlijke logboekopslag te vertrouwen.
+Zo maak je een audittrail die een externe auditor kan verifiëren met diens
+eigen vastgelegde sleutels van de uitgever en controlepunten van de keten, zonder je veranderlijke logopslag te vertrouwen.
 
-## Wat ontvangsten bewijzen (en wat niet)
+## Wat ontvangstbewijzen wel en niet bewijzen
 
-Dit is het belangrijkste deel van deze les. Ontvangsten zijn krachtig, maar hun kracht is beperkt.
+Dit is het belangrijkste onderdeel van deze les. Ontvangstbewijzen zijn krachtig, maar hun mogelijkheden zijn begrensd.
 
-**Ontvangsten bewijzen drie dingen:**
+**Ontvangstbewijzen bewijzen drie dingen:**
 
-1. **Toeschrijving**: een specifieke sleutel ondertekende een specifieke payload.
-2. **Integriteit**: de payload is niet veranderd sinds ondertekening.
-3. **Ordening binnen een gepresenteerde, geverifieerde reeks**: deze ontvangst koppelt aan die voorganger.
+1. **Toeschrijving**: een specifieke sleutel heeft een specifieke payload ondertekend.
+2. **Integriteit**: de payload is sinds de ondertekening niet gewijzigd.
+3. **Volgorde binnen een gepresenteerde, geverifieerde reeks**: dit ontvangstbewijs is gekoppeld aan die voorganger.
 
-**Ontvangsten bewijzen NIET:**
+**Ontvangstbewijzen bewijzen NIET:**
 
-1. **Correctheid**: dat de actie van de agent de juiste actie was. Een ontvangst kan net zo goed voor een fout antwoord ondertekend zijn als voor een correct antwoord.
-2. **Beleidsnaleving**: dat het beleid waarnaar in `policy_id` werd verwezen daadwerkelijk werd geëvalueerd, of dat het deze actie zou hebben toegestaan als gecontroleerd. De ontvangst registreert wat werd geclaimd, niet wat werd afgedwongen.
-3. **Identiteit voorbij de sleutel**: de ontvangst zegt "deze sleutel ondertekende deze inhoud." Het zegt niet "deze persoon heeft dit gemachtigd." Een sleutel aan een persoon of organisatie koppelen vereist aparte identiteitsinfrastructuur (een directory, een publieke sleutelregister, enz.).
-4. **Waarheidsgetrouwheid van invoer**: als de agent een gemanipuleerde prompt ontvangt en daar actie op onderneemt, registreert de ontvangst die actie trouw. Ontvangsten zijn downstream van invoervalidatie, geen vervanging ervan.
-5. **Uitvoering of effect in de echte wereld**: een ontvangst na een oproep registreert wat de uitgever beweert dat er gebeurde. Bewijs van toelating of het reconciliëren van een extern effect vereist bewijs van de daadwerkelijke uitvoerder of leverancier.
-6. **Volledigheid**: een ontbrekende ontvangst kan betekenen geblokkeerd, weggelaten, verloren of niet geïnstrumenteerd. Afwezigheid wordt alleen bewijs binnen een geverifieerde gesloten populatie.
-7. **Vertrouwde tijd**: een getekende tijdstempel bewijst dat de ondertekenaar die waarde droeg, niet dat de waarde juist was. Vertrouwde tijd vereist een aparte tijdsautoriteit of getuige-checkpoint.
+1. **Juistheid**: dat de actie van de agent de juiste actie was. Een ontvangstbewijs kan net zo goed voor een verkeerd antwoord worden ondertekend als voor een juist antwoord.
+2. **Naleving van beleid**: dat het beleid waarnaar in `policy_id` wordt verwezen daadwerkelijk is geëvalueerd, of dat het deze actie zou hebben toegestaan als het was gecontroleerd. Het ontvangstbewijs legt vast wat werd beweerd, niet wat werd afgedwongen.
+3. **Identiteit buiten de sleutel**: het ontvangstbewijs zegt: "deze sleutel heeft deze inhoud ondertekend." Het zegt niet: "deze persoon heeft dit goedgekeurd." Om een sleutel aan een persoon of organisatie te koppelen, is afzonderlijke identiteitsinfrastructuur nodig (een directory, een openbaar-sleutelregister, enzovoort).
+4. **Waarheidsgetrouwheid van invoer**: als de agent een gemanipuleerde prompt ontvangt en daarop handelt, legt het ontvangstbewijs de actie getrouw vast. Ontvangstbewijzen komen na invoervalidatie en zijn daar geen vervanging voor.
+5. **Uitvoering of effect in de echte wereld**: een ontvangstbewijs na een aanroep legt vast wat de uitgever beweert dat er is gebeurd. Om toegang te bewijzen of een extern effect te verifiëren, is bewijs nodig van de daadwerkelijke uitvoerder of de grens van de provider.
+6. **Volledigheid**: een ontbrekend ontvangstbewijs kan betekenen dat de actie is geblokkeerd, weggelaten, verloren of niet voorzien van instrumentatie. Afwezigheid is alleen bewijs binnen een geauthenticeerde gesloten populatie.
+7. **Betrouwbare tijd**: een ondertekend tijdstempel bewijst dat de ondertekenaar die waarde heeft meegestuurd, niet dat de waarde juist was. Voor betrouwbare tijd is een afzonderlijke tijdsautoriteit of een bevestigd controlepunt nodig.
 
-**De sleutel in de ontvangst is niet de sleutel waarmee je verifieert.** Dit volgt uit punt 3, en het is de enige plek waar het onderscheid je code moet wijzigen in plaats van alleen je begrip. De `public_key` in het voorbeeld hierboven staat er zodat het voorbeeld zelfvoorzienend is. Een verifier mag deze nooit vertrouwen. Iedereen kan een ontvangst nemen, deze wijzigen, ondertekenen met een zelf gegenereerde sleutel, en die sleutel inbedden; het resultaat verifieert perfect tegen zichzelf. Dat is fixture `04_resigned_receipt.json` in `sample_receipts/`, en de reden waarom `verify_receipt` hierboven de sleutel als argument neemt in plaats van uit de ontvangst te lezen. Verkrijg de sleutel van de uitgever onafhankelijk, uit de JWK-set in de onderstaande Productielijst of een andere verankering die je vooraf vastpinde, en verifieer daarmee. Een handtekening gecontroleerd met een sleutel die in dezelfde envelop aankwam bewijst alleen dat de envelop zelfconsistent is.
+**De sleutel in het ontvangstbewijs is niet de sleutel waarmee je verifieert.** Dit volgt uit punt 3 en is de ene plek waar dit onderscheid je code moet veranderen, niet alleen je inzicht. De `public_key` in het bovenstaande voorbeeld is opgenomen zodat het voorbeeld op zichzelf staat. Een verificateur mag deze nooit vertrouwen. Iedereen kan een ontvangstbewijs nemen, aanpassen, ondertekenen met een zelf gegenereerde sleutel en die sleutel insluiten; het resultaat verifieert perfect tegen zichzelf. Dat is fixture `04_resigned_receipt.json` in `sample_receipts/`, en daarom neemt `verify_receipt` hierboven de sleutel als argument in plaats van deze uit het ontvangstbewijs te lezen. Verkrijg de sleutel van de uitgever onafhankelijk, uit de JWK Set in de onderstaande productiechecklist of via een andere vooraf vastgelegde vertrouwensbasis, en verifieer daarmee. Een handtekening die wordt gecontroleerd met een sleutel die in dezelfde envelop is meegestuurd, bewijst alleen dat de envelop intern consistent is.
 
-Deze grens is belangrijk om twee redenen:
+Deze grens is om twee redenen belangrijk:
 
-- Het vertelt waarvoor ontvangsten nuttig zijn: het auditeerbaar en knoei-bestendig maken van agentgedrag, ook over organisatorische grenzen heen.
-- Het geeft aan welke extra lagen je nog nodig hebt: invoervalidatie (les 6), beleidsafdwinging (kort hieronder behandeld), en identiteitsinfrastructuur (buiten het bereik van deze les).
+- Het vertelt waarvoor ontvangstbewijzen nuttig zijn: het gedrag van agents controleerbaar en manipulatie zichtbaar maken, ook over organisatiegrenzen heen.
+- Het vertelt welke aanvullende lagen je nog nodig hebt: invoervalidatie (les 6), beleidshandhaving (hieronder kort besproken) en identiteitsinfrastructuur (valt buiten het bereik van deze les).
 
-Een veelgemaakte fout is te denken dat "we hebben ontvangsten" betekent "we zijn gereguleerd." Dat is het niet. Ontvangsten zijn een fundament. Bestuur is het systeem dat je er bovenop bouwt.
+Een veelgemaakte fout is om aan te nemen dat "we ontvangstbewijzen hebben" betekent "we worden bestuurd". Dat is niet zo. Ontvangstbewijzen vormen een fundament. Bestuur is het systeem dat je daarop bouwt.
 
-## Een ondertekening van een goedkeurder binden aan de exacte actie
+## De handtekening van een goedkeurder koppelen aan de exacte actie
 
-Punt 3 hierboven verdient een eigen sectie: een actieontvangst zegt "deze sleutel ondertekende deze inhoud," nooit "een mens keurde dit goed." Voor risicovolle acties (terugbetalingen, verwijderingen, overschrijvingen) kan een aparte goedkeuringshandtekening de exacte actie binden. Het koppelen van die sleutel aan een mens en controleren van menselijke aanwezigheid blijven afzonderlijke verantwoordelijkheden.
+Punt 3 hierboven verdient een eigen onderdeel: een actieontvangstbewijs zegt "deze sleutel heeft deze inhoud ondertekend", nooit "een mens heeft dit goedgekeurd". Voor acties met een hoog risico (terugbetalingen, verwijderingen, overboekingen) kan een afzonderlijke handtekening van een goedkeurder de exacte actie vastleggen. Het koppelen van die sleutel aan een mens en het controleren van diens aanwezigheid blijven afzonderlijke verantwoordelijkheden.
 
-De vervolgnotebook `code_samples/human-authorization-receipts.ipynb` voegt een tweede ontvangstsoort toe, `human.approval.v1`, in dezelfde envelopvorm als de ontvangsten in deze les (een getypeerde payload ondertekend door Ed25519 over de canonieke JCS-bytes, met het `signature` object buiten de ondertekende bytes). Een goedkeurderssleutel ondertekent **de volledige canonieke actie en diens digest**; een agent-sleutel ondertekent een bewering met **dezelfde actiedigest** en een `parent_approval_ref`, de `receipt_hash` van de goedkeuring, dezelfde conventie als `previous_receipt_hash` in de keten die je hierboven bouwde. Eén `verify_chain` behandelt beide artefacten onder **afzonderlijke vastgepinde sleutelregisters** (goedkeurderssleutels versus agentsleutels), zodat het codepad gedeeld is maar de autoriteiten nooit.
+Het vervolgnoteebook `code_samples/human-authorization-receipts.ipynb` voegt een tweede soort ontvangstbewijs toe, `human.approval.v1`, met dezelfde envelopvorm als de ontvangstbewijzen in de les (een getypeerde payload die met Ed25519 wordt ondertekend over de canonieke JCS-bytes, met het object `signature` buiten de ondertekende bytes). Een sleutel van een goedkeurder ondertekent de **volledige canonieke actie en de digest ervan**; een agentsleutel ondertekent een claim met dezelfde **actiedigest** en een `parent_approval_ref`, de `receipt_hash` van de goedkeuring, volgens dezelfde conventie als `previous_receipt_hash` in de keten die je hierboven hebt opgebouwd. Eén `verify_chain` doorloopt beide artefacten met **afzonderlijke vastgelegde sleutelregisters** (sleutels van goedkeurders versus agentsleutels), zodat het codepad gedeeld is, maar de bevoegdheden nooit.
 
-De eigenschap die dit oplevert, zorgvuldig geformuleerd: *de vastgepinde goedkeurderssleutel ondertekende deze exacte
-actie, en de agentsleutel ondertekende later een verklaring met dezelfde actiedigest.*
-Dat is bruikbaar bewijs, maar het bewijst op zichzelf niet dat de actie uitgevoerd is. Om
-uitvoering te controleren, moet de exacte goedkeuring ook één keer worden gereserveerd en gebruikt aan de
-daadwerkelijke uitvoerdersgrens; onbekende provideruitkomsten moeten onbekend blijven, niet
-blind opnieuw geprobeerd worden. De weigeringsfixtures in de notebook testen de ontvangst-ketenlaag:
+De eigenschap die dit oplevert, zorgvuldig geformuleerd: *de vastgelegde sleutel van de goedkeurder heeft deze exacte
+actie ondertekend, en de agentsleutel heeft later een verklaring ondertekend met dezelfde actiedigest.*
+Dat is nuttig bewijs, maar op zichzelf geen bewijs dat de actie is uitgevoerd. Om
+de uitvoering te beheersen, moet de exacte goedkeuring ook eenmaal worden gereserveerd en verbruikt op de
+grens van de daadwerkelijke uitvoerder; onbekende uitkomsten van de provider moeten onbekend blijven en niet
+blindelings opnieuw worden geprobeerd. De weigeringsfixtures van het notebook testen de laag van de ontvangstbewijsketen:
 
-- knoeien, verwarring van vertegenwoordiger, vervalste sleutels aan beide kanten en beschadigde input;
-- **verouderde autoriteit**: een handtekening die nog steeds verifieert, toch geweigerd omdat de beleidsversie is gewijzigd, de goedkeurderssleutel uit het vastgepinde register is verwijderd, of de goedkeuring vervallen is vóór de opgegeven verificatietijd;
-- **digestvervanging**: een geldig ondertekende actieontvangst verwijzend naar een *echte* goedkeuring die een *andere* canonieke actie bindt.
+- manipulatie, verwarde tussenpersoon, vervalste sleutels aan beide kanten en ongeldige invoer;
+- **verouderde bevoegdheid**: een handtekening die nog steeds wordt geverifieerd, maar toch wordt geweigerd omdat de beleidsversie is gewijzigd, de sleutel van de goedkeurder uit het vastgelegde register is verwijderd of de goedkeuring was verlopen vóór het opgegeven verificatietijdstip;
+- **digestvervanging**: een geldig ondertekend actieontvangstbewijs dat verwijst naar een *echte* goedkeuring die een *andere* canonieke actie vastlegt.
 
-Elke fout weigert met een aparte reden, zodat een auditor die een weigering leest kan bepalen of de autoriteit verouderde of de geclaimde actie is gewijzigd. Verificatie is alleen-lezen en herhaalbaar: het gebruikt de goedkeuring niet op en roept geen provider aan. Een aparte uitvoerder heeft duurzame, atomische afspeelbescherming en expliciete succes-, faal- en onbepaalde uitkomsten nodig. De goedkeuringsontvangst voor een mens is een educatieve compositie gedefinieerd door deze les, geen ontvangsttype gedefinieerd door `draft-farley-acta-signed-receipts`.
+Elke fout wordt met een afzonderlijke reden geweigerd, zodat een auditor die een weigering leest, kan zien of de bevoegdheid verouderd is geraakt of de geclaimde actie is gewijzigd. Verificatie is alleen-lezen en herhaalbaar: de goedkeuring wordt niet verbruikt en er wordt geen provider aangeroepen. Een afzonderlijke uitvoerder heeft duurzame, atomaire replaybescherming en expliciete uitkomsten voor succes, mislukking en onbepaaldheid nodig. Het ontvangstbewijs voor menselijke goedkeuring is een educatieve samenstelling die in deze les is gedefinieerd, geen ontvangstbewijstype dat door `draft-farley-acta-signed-receipts` is gedefinieerd.
 
 ## Productieverwijzingen
 
-De Python-code in deze les is bewust minimaal gehouden zodat je elke regel kunt lezen en precies kunt begrijpen wat er gebeurt. In productie heb je twee opties:
+De Python-code in deze les is bewust minimaal gehouden, zodat je elke regel kunt lezen en precies begrijpt wat er gebeurt. In productie heb je twee opties:
 
-1. **Bouw direct op de cryptografische primitieve elementen.** De 50 regels die je hierboven zag zijn voldoende voor veel gebruikssituaties. PyNaCl (Ed25519) en de `jcs`-package (canonieke JSON) zijn goed onderhouden en gecontroleerde bibliotheken.
+1. **Bouw rechtstreeks voort op de cryptografische primitieven.** De 50 regels die je hierboven zag, volstaan voor veel gebruikssituaties. PyNaCl (Ed25519) en het pakket `jcs` (canonical JSON) zijn goed onderhouden en gecontroleerde bibliotheken.
 
-2. **Gebruik een productie-receiptbibliotheek.** Verschillende open-source projecten implementeren hetzelfde patroon met extra functionaliteiten (sleutelrotatie, batchverificatie, JWK Set-distributie, integratie met beleidsengines):
-   - De ondertekeningspipeline gebruikt de JCS- en handtekening-omvangconventies in een onafhankelijke IETF Internet-Draft ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revisie 02). De eenvoudige educatieve receipt in deze les wijkt af van de `{payload, signature}`-envelop uit de draft en wordt niet gepresenteerd als een conforme implementatie. De draft publiceert een gezamenlijke conformiteitsuite ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) voor implementaties die de wire-structuur gebruiken.
-   - De Microsoft Agent Governance Toolkit stelt receipts samen met Cedar-gebaseerde beleidsbeslissingen; zie Tutorial 33 in die repository voor een end-to-end voorbeeld.
-   - De `protect-mcp` (npm) en `@veritasacta/verify` (npm) pakketten bieden een Node-gebaseerde implementatie van receipt-ondertekening en offline verificatie, bedoeld om elke MCP-server te omhullen met een bewijsbaar onvervalsbare audittrail, inclusief een gehouden-voor-co-sign flow waarbij een gepauzeerde actie een goedkeuringsreceipt uitzendt die gebonden is aan de actiedigest (WebAuthn-ondersteund in de desktopflow), hetzelfde goedkeuringsreceiptpatroon als de human-authorisatie notebook hierboven.
-   - De **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK (`pip install nobulex`) biedt hetzelfde Ed25519 + JCS ondertekeningspatroon in Python met LangChain en CrewAI-integraties, inclusief gepubliceerde kruisvalidatietestvectoren en een compliance mapping bijgedragen via [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
-   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** biedt een complementaire laag van exacte actiehandhaving: offline verifieerbare goedkeuringsreceipts, vastgezette WebAuthn of quorum-autoriteit, eenmalig gebruik bij de executorgrens, en een expliciete onzekere-uitkomst route. De framework-adapters behandelen een receipt als noodzakelijk bewijs in plaats van bewijs dat een extern effect plaatsvond.
+2. **Gebruik een productiebibliotheek voor bewijzen.** Verschillende opensourceprojecten implementeren hetzelfde patroon met extra functies (sleutelrotatie, batchverificatie, distributie van JWK Sets, integratie met beleidsengines):
+   - De ondertekeningspijplijn gebruikt de JCS- en handtekeningbereikconventies uit een onafhankelijk IETF Internet-Draft ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revisie 02). Het vlakke educatieve bewijs in deze les wijkt af van de `{payload, signature}`-envelop uit het draft en wordt niet gepresenteerd als een conforme implementatie. Het draft publiceert een gedeelde conformiteitstestset ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) voor implementaties die zich richten op de wire-indeling.
+   - De Microsoft Agent Governance Toolkit combineert bewijzen met beleidsbeslissingen op basis van Cedar; zie Tutorial 33 in die repository voor een end-to-endvoorbeeld.
+   - De pakketten `protect-mcp` (npm) en `@veritasacta/verify` (npm) bieden een op Node gebaseerde implementatie voor het ondertekenen van bewijzen en offlineverificatie, bedoeld om elke MCP-server te voorzien van een fraudebestendig controlespoor, inclusief een stroom waarbij een actie in afwachting van medeondertekening wordt vastgehouden en een gepauzeerde actie een goedkeuringsbewijs oplevert dat is gekoppeld aan de actiedigest (in de desktopstroom ondersteund door WebAuthn); dit is hetzelfde patroon voor goedkeuringsbewijzen als in het bovenstaande notitieboek over menselijke autorisatie.
+   - De Python-SDK **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) biedt hetzelfde Ed25519 + JCS-ondertekeningspatroon in Python, met integraties voor LangChain en CrewAI, waaronder gepubliceerde testvectoren voor kruisvalidatie en een compliancetoewijzing die is bijgedragen via [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** biedt een aanvullende handhavingslaag voor exacte acties: offline verifieerbare goedkeuringsbewijzen, vastgelegde WebAuthn- of quorumautoriteit, eenmalig gebruik op de grens van de uitvoerder en een expliciet pad voor onbepaalde uitkomsten. De frameworkadapters behandelen een bewijs als noodzakelijk bewijsmateriaal, niet als bewijs dat er een extern effect heeft plaatsgevonden.
 
-De beslissing tussen zelf bouwen en het gebruik van een bibliotheek weerspiegelt de keuze tussen je eigen JWT-bibliotheek schrijven en een geteste gebruiken: beide zijn redelijk; de bibliotheek bespaart tijd en reduceert de auditoppervlakte; de from-scratch aanpak dwingt je elke primitieve te begrijpen. Deze les leert de from-scratch aanpak zodat je de basis hebt voor beide keuzes.
+De keuze tussen zelf iets bouwen en een bibliotheek gebruiken weerspiegelt de keuze tussen zelf een JWT-bibliotheek schrijven en een geteste bibliotheek gebruiken: beide zijn redelijke opties; de bibliotheek bespaart tijd en verkleint het auditoppervlak; de aanpak vanaf nul dwingt je om elke primitief te begrijpen. Deze les leert je de aanpak vanaf nul, zodat je voor beide keuzes een stevige basis hebt.
 
-## Kenniscontrole
+## Kennistoets
 
-Test je begrip voordat je verdergaat naar de praktijkoefening.
+Test je begrip voordat je verdergaat met de oefening.
 
-**1. Een receipt wordt ondertekend met de private Ed25519-sleutel van de agent. De auditor heeft alleen de publieke sleutel. Kan de auditor de receipt offline verifiëren?**
-
-<details>
-<summary>Antwoord</summary>
-
-Ja, cryptografische verificatie vereist alleen de publieke sleutel en ondertekende bytes. De
-auditor moet nog steeds zelfstandig de geaccepteerde publieke sleutel verkrijgen en vastzetten buiten de receipt om.
-Er is geen netwerkverzoek nodig nadat die vertrouwensconfiguratie is vastgesteld.
-</details>
-
-**2. Een aanvaller wijzigt het `policy_id` veld van een receipt om te beweren dat het werd beheerst door een meer permissief beleid. De handtekening was over de originele payload. Wat gebeurt er tijdens verificatie?**
+**1. Een bewijs is ondertekend met de persoonlijke Ed25519-sleutel van de agent. De auditor heeft alleen de openbare sleutel. Kan de auditor het bewijs offline verifiëren?**
 
 <details>
 <summary>Antwoord</summary>
 
-Verificatie faalt. De handtekening werd berekend over de canonieke bytes van de originele payload; het wijzigen van welk veld dan ook verandert die bytes, waardoor de handtekening ongeldig wordt. De aanvaller zou de private sleutel nodig hebben om een nieuwe geldige handtekening te maken, die heeft hij niet.
+Ja, voor cryptografische verificatie zijn alleen de openbare sleutel en de ondertekende bytes nodig. De
+auditor moet de geaccepteerde openbare sleutel nog steeds onafhankelijk van het bewijs verkrijgen en vastleggen.
+Nadat die vertrouwensconfiguratie is ingesteld, is er geen netwerkoproep nodig.
 </details>
 
-**3. Waarom bevat de receipt een `tool_args_hash` en `result_hash` in plaats van de ruwe argumenten en het resultaat?**
+**2. Een aanvaller wijzigt het veld `policy_id` van een bewijs om te beweren dat het onder een soepeler beleid viel. De handtekening was over de oorspronkelijke payload gezet. Wat gebeurt er tijdens de verificatie?**
 
 <details>
 <summary>Antwoord</summary>
 
-Twee redenen. Ten eerste moet de receipt mogelijk worden gearchiveerd of getransporteerd in omgevingen waar het lekken van ruwe inhoud (PII, bedrijfsdata) problematisch is. Hashing houdt de receipt klein en de inhoud privé; de auditor verifieert dat de hash overeenkomt met een apart opgeslagen kopie van de feitelijke inhoud. Ten tweede hebben hashes een vaste grootte; een receipt met hashes is begrensd in grootte ongeacht hoe groot de inputs en outputs waren.
+De verificatie mislukt. De handtekening is berekend over de canonieke bytes van de oorspronkelijke payload; het wijzigen van een payloadveld verandert die bytes, waardoor de handtekening ongeldig wordt. De aanvaller zou de privésleutel nodig hebben om een nieuwe geldige handtekening te maken, maar die heeft de aanvaller niet.
 </details>
 
-**4. Het `previous_receipt_hash` veld koppelt elke receipt aan zijn voorganger. Als een aanvaller stilletjes één receipt uit het midden van een keten verwijdert, wat wordt dan ongeldig?**
+**3. Waarom bevat het bewijs een `tool_args_hash` en `result_hash` in plaats van de onbewerkte argumenten en het resultaat?**
 
 <details>
 <summary>Antwoord</summary>
 
-Elke receipt die na de verwijderde kwam. Hun `previous_receipt_hash` velden komen niet langer overeen met de feitelijke keten (omdat de gerefereerde receipt niet meer bestaat, of de keten nu naar een andere voorganger wijst). Om de verwijdering te verbergen, zou de aanvaller elke latere receipt opnieuw moeten ondertekenen, wat de private sleutel van de uitgever vereist. Een herondertekening met een andere sleutel faalt bij controle tegen de sleutel van de uitgever.
+Twee redenen. Ten eerste moet het bewijs mogelijk worden gearchiveerd of verzonden in omgevingen waar het lekken van de onbewerkte inhoud (PII, bedrijfsgegevens) een probleem vormt. Hashing houdt het bewijs klein en de inhoud privé; de auditor verifieert of de hash overeenkomt met een afzonderlijk opgeslagen kopie van de daadwerkelijke inhoud. Ten tweede hebben hashes een vaste grootte; een bewijs met hashes heeft dus een begrensde grootte, ongeacht hoe groot de invoer en uitvoer waren.
 </details>
 
-**5. Een receipt verifieert schoon. Bewijst dat dat de actie van de agent correct, degelijk, of in overeenstemming met het beleid was?**
+**4. Het veld `previous_receipt_hash` koppelt elk bewijs aan zijn voorganger. Als een aanvaller in het geheim één bewijs uit het midden van een keten verwijdert, wat wordt dan ongeldig?**
 
 <details>
 <summary>Antwoord</summary>
 
-Nee. Onder een vastgezette sleutel en ketencontext bewijst een geldige receipt ondertekeningsattributie,
-inhoudintegriteit, en een link naar de gepresenteerde voorganger. Het bewijst NIET dat de
-actie correct was of uitgevoerd werd, dat het beleid is geëvalueerd, dat de timestamp wordt
-vertrouwd, of dat de set van records compleet is. Dit is de belangrijkste grens in de les.
+Elk bewijs dat na het verwijderde bewijs kwam. De velden `previous_receipt_hash` komen niet meer overeen met de daadwerkelijke keten (omdat het bewijs waarnaar ze verwezen niet meer bestaat, of omdat de keten nu naar een andere voorganger verwijst). Om de verwijdering te verbergen, zou de aanvaller elk later bewijs opnieuw moeten ondertekenen, waarvoor de privésleutel van de uitgever nodig is. Een nieuwe handtekening met een andere sleutel wordt afgekeurd wanneer die met de sleutel van de uitgever wordt gecontroleerd.
 </details>
 
-## Praktijkoefening
+**5. Een bewijs wordt zonder problemen geverifieerd. Bewijst dat dat de actie van de agent correct, deugdelijk of beleidsconform was?**
 
-Open `code_samples/18-signed-receipts.ipynb` en voltooi alle vier secties:
+<details>
+<summary>Antwoord</summary>
 
-1. **Sectie 1**: Onderteken je eerste receipt en verifieer die.
-2. **Sectie 2**: Manipuleer de receipt en observeer falen van de verificatie.
-3. **Sectie 3**: Bouw een keten van drie receipts en verifieer de ketenintegriteit.
-4. **Sectie 4**: Pas het patroon toe op een agent gebouwd met het Microsoft Agent Framework: wikkel een tool-aanroep in receipt-ondertekening, en verifieer dan de receipt onafhankelijk.
+Nee. Met een vastgelegde sleutel en ketencontext bewijst een geldig bewijs dat de handtekening aan de ondertekenaar kan worden toegeschreven,
+dat de inhoud integer is en dat er een koppeling is met de gepresenteerde voorganger. Het bewijst NIET dat de
+actie correct was of is uitgevoerd, dat het beleid is geëvalueerd, dat het tijdstempel
+betrouwbaar is, of dat de set records volledig is. Dit is de belangrijkste grens in deze les.
+</details>
 
-**Uitdagingsopdracht 1:** breid het receipt-schema uit met een extra veld naar keuze (bijvoorbeeld een request-ID voor tracing), update de canonieke ondertekenlogica om het op te nemen, en bevestig dat de receipt nog steeds kan worden geverifieerd. Wijzig dan het veld na ondertekening en bevestig dat verificatie faalt. Dit dwingt je te begrijpen hoe elke byte van de canonieke codering bijdraagt aan de handtekening.
+## Oefening
 
-**Uitdagingsopdracht 2:** Hash volgens SHA-256 twee van je receipts samen (concateneer hun canonieke bytes in een deterministische volgorde) en voeg de resulterende digest als nieuw veld toe aan een derde receipt vóór het ondertekenen. Verifieer dat alle drie de receipts nog steeds kunnen worden geverifieerd. Je hebt zojuist een eenstaps-insluitingsbewijs gebouwd: iedereen die de derde receipt bezit kan bewijzen dat de eerste twee bestonden toen hij werd ondertekend, zonder hun inhoud openbaar te maken. Dit is het patroon dat receipt met selectieve openbaarmaking op schaal gebruikt (Merkle-committments, RFC 6962).
+Open `code_samples/18-signed-receipts.ipynb` en voltooi alle vier de secties:
+
+1. **Sectie 1**: Onderteken je eerste bewijs en verifieer het.
+2. **Sectie 2**: Knoei met het bewijs en kijk hoe de verificatie mislukt.
+3. **Sectie 3**: Bouw een keten van drie bewijzen en verifieer de integriteit van de keten.
+4. **Sectie 4**: Pas het patroon toe op een agent die met het Microsoft Agent Framework is gebouwd: omhul een toolaanroep met het ondertekenen van een bewijs en verifieer het bewijs vervolgens onafhankelijk.
+
+**Extra uitdaging 1:** breid het bewijsschema uit met een extra veld naar keuze (bijvoorbeeld een aanvraag-ID voor tracering), werk de canonieke ondertekeningslogica bij zodat het veld erin wordt opgenomen en bevestig dat het bewijs nog steeds de heen-en-terugverificatie doorstaat. Wijzig vervolgens het veld na ondertekening en bevestig dat de verificatie mislukt. Zo moet je begrijpen hoe elke byte van de canonieke codering bijdraagt aan de handtekening.
+
+**Extra uitdaging 2:** bereken de SHA-256-hash van twee van je bewijzen samen (voeg hun canonieke bytes samen in een deterministische volgorde) en neem de resulterende digest vóór ondertekening op als een nieuw veld in een derde bewijs. Verifieer dat alle drie de bewijzen nog steeds de heen-en-terugverificatie doorstaan. Je hebt zojuist een inclusiebewijs in één stap gebouwd: iedereen met het derde bewijs kan aantonen dat de eerste twee bestonden toen het werd ondertekend, zonder hun inhoud te hoeven onthullen. Dit is het patroon dat bewijzen met selectieve openbaarmaking op grote schaal gebruiken (Merkle-commitments, RFC 6962).
 
 ## Conclusie
 
-Cryptografische receipts geven AI-agents een audittrail die:
+Cryptografische bewijzen geven AI-agents een controlespoor dat:
 
-- **Onafhankelijk verifieerbaar onder vastgezet vertrouwen**: een partij met geaccepteerde publieke sleutels en ondertekende bytes kan verifiëren zonder servicedependantie.
-- **Bewijsbaar onvervalsbaar**: elke wijziging maakt de handtekening ongeldig.
-- **Draagbaar**: een receipt is een klein JSON-bestand; het kan overal worden gearchiveerd, getransporteerd en geverifieerd.
-- **Standaardcomform**: gebouwd op Ed25519 (RFC 8032), JCS (RFC 8785), en SHA-256, allemaal veel gebruikte primitieve elementen.
+- **Onafhankelijk verifieerbaar is met vastgelegde vertrouwenssleutels**: een partij met geaccepteerde openbare sleutels en ondertekende bytes kan dit verifiëren zonder afhankelijk te zijn van een dienst.
+- **Manipulatie zichtbaar maakt**: elke wijziging maakt de handtekening ongeldig.
+- **Overdraagbaar is**: een bewijs is een klein JSON-bestand; het kan overal worden gearchiveerd, verzonden en geverifieerd.
+- **Aansluit bij standaarden**: gebouwd op Ed25519 (RFC 8032), JCS (RFC 8785) en SHA-256, allemaal breed toegepaste primitieven.
 
-Ze vervangen geen inputvalidatie, beleidsafdwinging, executor-admissie,
-uitkomstbewijzen, volledigheidscontrole of identiteitsinfrastructuur. Ze vormen een fundering
-voor die lagen. In gereguleerde of multi-organisatieworkflows maken receipts specifieke
-uitgeververklaringen onafhankelijk controleerbaar onder het eigen vertrouwensmodel van de auditor.
+Ze zijn geen vervanging voor invoervalidatie, beleidsafdwinging, toelating door de uitvoerder,
+bewijs van uitkomsten, volledigheidscontroles of identiteitsinfrastructuur. Ze vormen een basis
+voor die lagen. In gereguleerde workflows of workflows met meerdere organisaties maken bewijzen specifieke
+verklaringen van uitgevers onafhankelijk controleerbaar met de eigen vertrouwensconfiguratie van de auditor.
 
-De belangrijkste conclusie: receipts bewijzen dat een bepaalde sleutel bepaalde
-inhoud heeft ondertekend. Een meegevoerde timestamp is een ondertekenaarsassertie tenzij apart tijdgetuigd.
-Een receipt bewijst niet dat de inhoud waar was, dat een actie werd uitgevoerd, of dat de
-set records compleet is. Houd die verschillen goed vast.
+De belangrijkste les: bewijzen tonen aan dat een bepaalde sleutel bepaalde
+inhoud heeft ondertekend. Een meegestuurd tijdstempel is een verklaring van de ondertekenaar, tenzij het afzonderlijk van een tijdattest is voorzien. Een
+bewijs toont niet aan dat de inhoud waar was, dat een actie is uitgevoerd of dat de
+set records volledig is. Houd die onderscheidingen scherp in het oog.
 
-## Productiechecklist
+## Controlelijst voor productie
 
-Wanneer je klaar bent om deze les te verlaten en receipt-ondertekende agents in een echte omgeving te implementeren:
+Wanneer je klaar bent om deze les achter je te laten en agents met ondertekende bewijzen in een echte omgeving in te zetten:
 
-- [ ] **Verplaats de ondertekeningssleutel van de laptop van de ontwikkelaar.** Gebruik Azure Key Vault, AWS KMS, of een hardware security module. De private sleutel die je receipts ondertekent mag nooit in versiebeheer of in platte tekst op toepassingsmachines staan.
-- [ ] **Vestig vertrouwen in de sleutel voor de verifier.** Publiceer sleutels via een JWK Set of register, en laat afnemers de geaccepteerde uitgeveridentiteit, sleutelset en rotatiebeleid vastzetten buiten individuele receipts. Een inline sleutel alleen is geen vertrouwensanker.
-- [ ] **Veranker de keten extern.** Schrijf periodiek de laatst bekende ketenkop-hash naar een transparantielog (Sigstore Rekor, RFC 3161 timestamp authority, of een tweede intern systeem) zodat een externe partij kan bevestigen "deze keten bestond op dit tijdstip."
-- [ ] **Sla receipts onwrikbaar op.** Append-only blobopslag (Azure Storage met onwrikbaarheidspolicies, AWS S3 Object Lock) voorkomt dat een insider geschiedenis herschrijft op opslagniveau.
-- [ ] **Bepaal het bewaarbeleid.** Veel complianceregelgeving vereist meerjarige bewaring. Plan de groei van receipts (elke receipt is ~500 bytes; een agent die 10K oproepen per dag doet produceert ~1.8 GB per jaar).
-- [ ] **Documenteer wat receipts niet dekken.** Receipts bewijzen toeschrijving, integriteit en volgorde. Je runbook moet expliciet bijkomende controles (inputvalidatie, beleidsafdwinging, snelheidsbeperking, identiteitsinfrastructuur) benoemen die naast receipts meedraaien in je governancehouding.
+- [ ] **Haal de ondertekeningssleutel van de laptop van de ontwikkelaar af.** Gebruik Azure Key Vault, AWS KMS of een hardwarebeveiligingsmodule. De privésleutel waarmee je bewijzen ondertekent, mag nooit in broncodebeheer of in platte tekst op applicatiemachines staan.
+- [ ] **Stel vertrouwen in verificatiesleutels in.** Publiceer sleutels via een JWK Set of register en laat vertrouwende partijen vervolgens de geaccepteerde uitgeversidentiteit, sleutelset en het rotatiebeleid vastleggen buiten afzonderlijke bewijzen om. Een ingesloten sleutel alleen is geen vertrouwensanker.
+- [ ] **Veranker de keten extern.** Schrijf de hash van de meest recente ketenkop periodiek naar een transparantielogboek (Sigstore Rekor, een RFC 3161-tijdstempelautoriteit of een tweede intern systeem), zodat een externe partij kan bevestigen dat „deze keten op dit moment bestond”.
+- [ ] **Sla bewijzen onveranderlijk op.** Opslag van blobs die alleen toevoegingen toestaat (Azure Storage met onveranderbaarheidsbeleid, AWS S3 Object Lock) voorkomt dat een insider de geschiedenis op de opslaglaag herschrijft.
+- [ ] **Bepaal de bewaartermijn.** Veel nalevingsregimes vereisen bewaring gedurende meerdere jaren. Plan voor de groei van bewijzen (elk bewijs is ~500 bytes; een agent die 10K aanroepen per dag doet, produceert ~1.8 GB per jaar).
+- [ ] **Leg vast wat bewijzen niet afdekken.** Bewijzen tonen toeschrijving, integriteit en volgorde aan. Je draaiboek moet expliciet vermelden welke aanvullende controles (invoervalidatie, beleidsafdwinging, snelheidsbeperking, identiteitsinfrastructuur) naast bewijzen deel uitmaken van je governance-aanpak.
 
-### Meer vragen over het beveiligen van AI Agents?
+### Nog vragen over het beveiligen van AI-agents?
 
-Word lid van de [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) om andere leerlingen te ontmoeten, deel te nemen aan spreekuren, en je AI Agents-vragen beantwoord te krijgen.
+Word lid van de [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) om andere cursisten te ontmoeten, deel te nemen aan inloopspreekuren en antwoord te krijgen op je vragen over AI-agents.
 
 ## Verder dan deze les
 
-Deze les behandelt enkelvoudige receipt-ondertekening en hash-geketende reeksen. Dezelfde primitieve elementen combineren in meerdere geavanceerde patronen die je kunt tegenkomen naarmate je governance volwassen wordt:
+Deze les behandelt het ondertekenen van afzonderlijke bewijzen en reeksen die met hashes aan elkaar zijn gekoppeld. Dezelfde primitieven kunnen worden gecombineerd tot verschillende geavanceerdere patronen die je kunt tegenkomen naarmate je governance-aanpak volwassener wordt:
 
-- **Selectieve openbaarmaking.** Wanneer velden van een receipt onafhankelijk gecommitteerd zijn (RFC 6962-stijl Merkle-boom), kun je specifieke velden aan specifieke auditors onthullen en bewijzen dat de rest ongewijzigd is zonder die prijs te geven. Handig als dezelfde receipt zowel een uitgebreide audit moet voldoen (die volledigheid wil) als gegevensminimalisatie-regels als de AVG (die de auditor zo weinig mogelijk willen laten zien).
-- **Receipt intrekking.** Als een ondertekeningssleutel gecompromitteerd is, heb je een manier nodig om alle receipts die met die sleutel ondertekend zijn vanaf een bepaald tijdstip als onbetrouwbaar te markeren. Gebruikelijke patronen: kortlevende ondertekeningssleutels plus een gepubliceerde intrekkingslijst, of een transparantielog met intrekkingsvermeldingen.
-- **Bilaterale / split-handtekening receipts.** Sommige implementaties splitsen de ondertekende payload in pre-executie (`authorization_*`) en post-executie (`result_*`) helften met onafhankelijke handtekeningen, nuttig wanneer de autorisatiebeslissing en het waargenomen resultaat door verschillende actoren of op verschillende tijden tot stand komen. Dit stapelt additief op het receipt-formaat uit deze les.
-- **Payloadcompositie.** Een receipt verzegelt welke bytes je ook in `result_hash` stopt. Payloads uit de praktijk zijn vaak rijker dan het resultaat van een enkele tool-aanroep: pre-beslissingsredenering (modelvoorspelling, overwogen opties, bewijsmateriaal en volledigheid, risicohouding, verantwoordingsketen, poortuitkomst) kunnen allemaal in de payload zitten, verzegeld door één enkele receipt. Zo blijft het receipt-formaat minimaal terwijl payload-schema's domein per domein kunnen evolueren.
-- **Cross-implementatie conformiteit.** Meerdere onafhankelijke implementaties van hetzelfde receipt-formaat (Python, TypeScript, Rust, Go) cross-verifiëren aan de hand van gedeelde testvectoren. Als je je eigen implementatie maakt, bevestigt validatie tegen gepubliceerde vectoren de wire-compatibiliteit.
-- **Post-quantum migratie.** Ed25519 is nu breed ingezet maar is niet quantum-bestendig. Een `alg` label alleen is geen migratie: een profiel moet ML-DSA sleutelcodering, canonieke ondertekende bytes, verificatie, relying-party-beleid, downgraderesistentie en overgangssemantiek definiëren. Plan en test een dual-signature overgang tegen gedeelde vectoren voordat je compatibiliteitsclaims maakt.
+- **Selectieve openbaarmaking.** Wanneer de velden van een bewijs afzonderlijk zijn vastgelegd (Merkle-boom in RFC 6962-stijl), kun je specifieke velden aan specifieke auditors tonen en bewijzen dat de rest ongewijzigd is, zonder die te onthullen. Handig wanneer hetzelfde bewijs zowel aan een uitgebreide audit moet voldoen (die volledigheid vereist) als aan regelgeving voor gegevensminimalisatie zoals de AVG (die wil dat de auditor zo weinig mogelijk te zien krijgt).
+- **Intrekking van bewijzen.** Als een ondertekeningssleutel is gecompromitteerd, heb je een manier nodig om alle bewijzen die met die sleutel zijn ondertekend vanaf een bepaald moment als onbetrouwbaar aan te merken. Standaardpatronen: kortlevende ondertekeningssleutels in combinatie met een gepubliceerde intrekkingslijst, of een transparantielogboek met intrekkingsvermeldingen.
+- **Bilaterale bewijzen / bewijzen met gesplitste handtekening.** Sommige implementaties splitsen de ondertekende payload in een helft van vóór de uitvoering (`authorization_*`) en een helft van na de uitvoering (`result_*`), elk met een eigen handtekening. Dit is handig wanneer de autorisatiebeslissing en het waargenomen resultaat door verschillende actoren of op verschillende momenten worden geproduceerd. Dit kan als aanvulling boven op de bewijsindeling uit deze les worden gebruikt.
+- **Payloads samenstellen.** Een bewijs verzegelt de bytes die je in `result_hash` plaatst. Payloads uit de praktijk zijn vaak rijker dan het resultaat van één toolaanroep: redeneringen voorafgaand aan de beslissing (modelvoorspelling, overwogen opties, bewijs en de volledigheid ervan, risicoprofiel, verantwoordingsketen, resultaat van de controle) kunnen allemaal in de payload staan en door één bewijs worden verzegeld. Zo blijft de bewijsindeling minimaal, terwijl payloadschema's per domein kunnen evolueren.
+- **Conformiteit tussen implementaties.** Meerdere onafhankelijke implementaties van dezelfde bewijsindeling (Python, TypeScript, Rust, Go) verifiëren elkaar aan de hand van gedeelde testvectoren. Als je je eigen implementatie bouwt, bevestigt validatie aan de hand van gepubliceerde vectoren de compatibiliteit van de wire-indeling.
+- **Migratie naar postkwantumcryptografie.** Ed25519 wordt tegenwoordig breed toegepast, maar is niet bestand tegen kwantumcomputers. Een `alg`-label op zich is geen migratie: een profiel moet de ML-DSA-sleutelcodering, canoniek ondertekende bytes, verificatie, beleid voor vertrouwende partijen, bescherming tegen downgrade-aanvallen en overgangssemantiek definiëren. Plan en test een overgang met dubbele handtekeningen aan de hand van gedeelde vectoren voordat je compatibiliteitsclaims doet.
 
-## Extra bronnen
+## Aanvullende bronnen
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Signed Decision Receipts for Machine-to-Machine Access Control</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Responsible AI overzicht (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON Canonicalization Scheme (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Certificate Transparency</a> (Merkle-boomconstructie gebruikt door selective-disclosure receipts)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Offline-verifieerbare decision receipts</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Cross-implementatie conformiteitstestvectoren</a> voor het receipt-formaat uit deze les (Apache-2.0)
-- <a href="https://pynacl.readthedocs.io/" target="_blank">PyNaCl documentatie</a> (Ed25519 in Python)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Ondertekende beslissingsbewijzen voor toegangsbeheer tussen machines</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Verantwoorde AI voor Microsoft Foundry</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Digitaal handtekeningalgoritme op Edwards-curven (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Canonical JSON-indelingsschema (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Certificatentransparantie</a> (Merkle-boomconstructie gebruikt door bewijzen met selectieve openbaarmaking)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Offline verifieerbare beslissingsbewijzen</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Conformiteitstestvectoren voor meerdere implementaties</a> voor de bewijsindeling die in deze les wordt gebruikt (Apache-2.0)
+- <a href="https://pynacl.readthedocs.io/" target="_blank">Documentatie van PyNaCl</a> (Ed25519 in Python)
 
 ## Vorige les
 
-[Lokale AI-agenten maken](../17-creating-local-ai-agents/README.md)
+[Lokale AI-agents maken](../17-creating-local-ai-agents/README.md)
 
 ---
 

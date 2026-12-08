@@ -1,14 +1,14 @@
-[![Giới thiệu về AI Agents](../../../translated_images/vi/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Giới thiệu về Tác nhân AI](../../../translated_images/vi/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Nhấp vào hình ảnh phía trên để xem video cho bài học này)_
+> _(Nhấp vào hình ảnh phía trên để xem video của bài học này)_
 
-# Giới thiệu về AI Agents và Các Trường Hợp Sử Dụng Agent
+# Giới thiệu về Tác nhân AI và các trường hợp sử dụng tác nhân
 
-Chào mừng bạn đến với khóa học **AI Agents cho Người Mới Bắt Đầu**! Khóa học này cung cấp cho bạn kiến thức nền tảng — và mã hoạt động thực tế — để bắt đầu xây dựng các AI Agents từ đầu.
+Chào mừng bạn đến với khóa học **Tác nhân AI dành cho người mới bắt đầu**! Khóa học này cung cấp cho bạn kiến thức nền tảng — cùng với mã hoạt động thực tế — để bắt đầu xây dựng Tác nhân AI từ đầu.
 
-Hãy đến chào hỏi tại <a href="https://discord.gg/kzRShWzttr" target="_blank">Cộng đồng Discord Azure AI</a> — nơi đầy những người học và nhà xây dựng AI sẵn sàng trả lời câu hỏi của bạn.
+Hãy ghé qua chào hỏi trong <a href="https://discord.gg/kzRShWzttr" target="_blank">Cộng đồng Discord Azure AI</a> — nơi quy tụ nhiều người học và nhà phát triển AI sẵn sàng trả lời câu hỏi.
 
-Trước khi chúng ta bước vào xây dựng, hãy đảm bảo bạn thực sự hiểu AI Agent *là gì* và khi nào thì nên sử dụng nó.
+Trước khi bắt tay vào xây dựng, hãy chắc chắn rằng chúng ta thực sự hiểu Tác nhân AI *là gì* và khi nào nên sử dụng.
 
 ---
 
@@ -16,138 +16,138 @@ Trước khi chúng ta bước vào xây dựng, hãy đảm bảo bạn thực 
 
 Bài học này bao gồm:
 
-- AI Agents là gì và các loại khác nhau tồn tại
-- Những loại tác vụ mà AI Agents phù hợp nhất
-- Các thành phần cốt lõi bạn sẽ dùng khi thiết kế một giải pháp Agentic
+- Tác nhân AI là gì và có những loại nào
+- Những loại nhiệm vụ nào phù hợp nhất với Tác nhân AI
+- Các khối cấu thành cốt lõi bạn sẽ dùng khi thiết kế giải pháp dựa trên tác nhân
 
 ## Mục tiêu học tập
 
-Sau bài học này, bạn nên có khả năng:
+Đến cuối bài học này, bạn sẽ có thể:
 
-- Giải thích AI Agent là gì và nó khác giải pháp AI thông thường như thế nào
-- Biết khi nào nên sử dụng AI Agent (và khi nào không nên)
-- Phác thảo thiết kế cơ bản cho một giải pháp Agentic cho một vấn đề thực tế
+- Giải thích Tác nhân AI là gì và khác với giải pháp AI thông thường như thế nào
+- Biết khi nào nên sử dụng Tác nhân AI (và khi nào thì không)
+- Phác thảo thiết kế giải pháp dựa trên tác nhân cơ bản cho một vấn đề trong thế giới thực
 
 ---
 
-## Định nghĩa AI Agents và Các Loại AI Agents
+## Định nghĩa về Tác nhân AI và các loại Tác nhân AI
 
-### AI Agents là gì?
+### Tác nhân AI là gì?
 
-Đây là cách đơn giản để nghĩ về nó:
+Sau đây là cách hiểu đơn giản:
 
-> **AI Agents là các hệ thống cho phép các Mô hình Ngôn ngữ Lớn (LLMs) thực sự *làm việc* — bằng cách cung cấp cho chúng công cụ và kiến thức để tác động đến thế giới, không chỉ phản hồi các truy vấn.**
+> **Tác nhân AI là các hệ thống cho phép Mô hình ngôn ngữ lớn (LLM) thực sự *thực hiện hành động* — bằng cách cung cấp cho chúng công cụ và kiến thức để tác động đến thế giới, chứ không chỉ phản hồi lời nhắc.**
 
 Hãy cùng phân tích kỹ hơn:
 
-- **Hệ thống** — Một AI Agent không chỉ là một thứ duy nhất. Nó là tập hợp các phần làm việc cùng nhau. Ở cốt lõi, mỗi agent có ba thành phần:
-  - **Môi trường** — Không gian mà agent làm việc. Với một đại lý đặt chỗ du lịch, đây sẽ là nền tảng đặt chỗ.
-  - **Cảm biến** — Cách agent đọc trạng thái hiện tại của môi trường. Đại lý du lịch có thể kiểm tra thông tin khách sạn hoặc giá vé máy bay.
-  - **Bộ thực thi** — Cách agent thực hiện hành động. Đại lý đặt phòng có thể đặt phòng, gửi xác nhận hoặc hủy đặt chỗ.
+- **Hệ thống** — Tác nhân AI không chỉ là một thứ đơn lẻ. Đó là tập hợp các thành phần phối hợp với nhau. Về cốt lõi, mọi tác nhân đều có ba phần:
+  - **Môi trường** — Không gian mà tác nhân hoạt động. Với tác nhân đặt chuyến du lịch, đây sẽ là chính nền tảng đặt chỗ.
+  - **Cảm biến** — Cách tác nhân đọc trạng thái hiện tại của môi trường. Tác nhân du lịch của chúng ta có thể kiểm tra tình trạng phòng khách sạn hoặc giá vé máy bay.
+  - **Bộ truyền động** — Cách tác nhân thực hiện hành động. Tác nhân du lịch có thể đặt phòng, gửi xác nhận hoặc hủy đặt chỗ.
 
-![AI Agents là gì?](../../../translated_images/vi/what-are-ai-agents.1ec8c4d548af601a.webp)
+![Tác nhân AI là gì?](../../../translated_images/vi/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-- **Mô hình Ngôn ngữ Lớn** — Agents đã tồn tại trước khi có LLMs, nhưng LLMs là điều làm cho các agent hiện đại mạnh mẽ. Chúng có thể hiểu ngôn ngữ tự nhiên, suy luận theo ngữ cảnh, và biến yêu cầu chưa cụ thể của người dùng thành kế hoạch hành động cụ thể.
+- **Mô hình ngôn ngữ lớn** — Tác nhân đã tồn tại trước khi có LLM, nhưng chính LLM đã khiến các tác nhân hiện đại trở nên mạnh mẽ đến vậy. Chúng có thể hiểu ngôn ngữ tự nhiên, suy luận theo ngữ cảnh và biến yêu cầu mơ hồ của người dùng thành kế hoạch hành động cụ thể.
 
-- **Thực hiện Hành động** — Không có hệ thống agent, LLM chỉ tạo ra văn bản. Trong hệ thống agent, LLM có thể thực sự *thực thi* các bước — tìm kiếm cơ sở dữ liệu, gọi API, gửi tin nhắn.
+- **Thực hiện hành động** — Không có hệ thống tác nhân, LLM chỉ tạo ra văn bản. Trong một hệ thống tác nhân, LLM có thể thực sự *thực thi* các bước — tìm kiếm cơ sở dữ liệu, gọi API, gửi tin nhắn.
 
-- **Truy cập Công cụ** — Công cụ mà agent có thể dùng phụ thuộc vào (1) môi trường nó hoạt động và (2) những gì nhà phát triển cho phép. Đại lý du lịch có thể tìm chuyến bay nhưng không thể sửa hồ sơ khách hàng — tất cả phụ thuộc vào cách bạn liên kết.
+- **Quyền truy cập công cụ** — Công cụ mà tác nhân có thể sử dụng phụ thuộc vào (1) môi trường nơi nó chạy và (2) những gì nhà phát triển cấp cho nó. Tác nhân du lịch có thể tìm kiếm chuyến bay nhưng không chỉnh sửa hồ sơ khách hàng — tất cả tùy thuộc vào những gì bạn kết nối.
 
-- **Bộ nhớ + Kiến thức** — Agents có thể có bộ nhớ ngắn hạn (cuộc trò chuyện hiện tại) và bộ nhớ dài hạn (cơ sở dữ liệu khách hàng, tương tác trước đó). Đại lý du lịch có thể "nhớ" rằng bạn thích chỗ ngồi cạnh cửa sổ.
+- **Bộ nhớ + Kiến thức** — Tác nhân có thể có bộ nhớ ngắn hạn (cuộc trò chuyện hiện tại) và bộ nhớ dài hạn (cơ sở dữ liệu khách hàng, các tương tác trước đây). Tác nhân du lịch có thể "nhớ" rằng bạn thích ghế cạnh cửa sổ.
 
 ---
 
-### Các Loại AI Agents Khác Nhau
+### Các loại Tác nhân AI khác nhau
 
-Không phải agent nào cũng được xây dựng giống nhau. Đây là phân loại các loại chính, lấy ví dụ đại lý đặt chuyến bay:
+Không phải tác nhân nào cũng được xây dựng giống nhau. Dưới đây là phân tích các loại chính, với tác nhân đặt chuyến du lịch làm ví dụ xuyên suốt:
 
-| **Loại Agent** | **Chức năng** | **Ví dụ Đại lý Du lịch** |
+| **Loại tác nhân** | **Chức năng** | **Ví dụ về tác nhân du lịch** |
 |---|---|---|
-| **Simple Reflex Agents** | Tuân theo các quy tắc cứng nhắc — không bộ nhớ, không lập kế hoạch. | Nhận email khiếu nại → chuyển tiếp đến bộ phận chăm sóc khách hàng. Chỉ vậy thôi. |
-| **Model-Based Reflex Agents** | Giữ một mô hình nội tại về thế giới và cập nhật khi mọi thứ thay đổi. | Theo dõi giá vé máy bay lịch sử và đánh dấu những tuyến đường bất ngờ đắt. |
-| **Goal-Based Agents** | Có mục tiêu và tìm cách đạt được nó từng bước một. | Đặt toàn bộ chuyến đi (chuyến bay, xe, khách sạn) bắt đầu từ vị trí hiện tại để đến điểm đến. |
-| **Utility-Based Agents** | Không chỉ tìm *một* giải pháp — mà tìm *giải pháp tốt nhất* bằng cách đánh giá các yếu tố cân nhắc. | Cân bằng chi phí và tiện lợi để tìm chuyến đi phù hợp nhất với sở thích của bạn. |
-| **Learning Agents** | Cải thiện theo thời gian dựa trên phản hồi. | Điều chỉnh gợi ý đặt chỗ tương lai dựa trên kết quả khảo sát sau chuyến đi. |
-| **Hierarchical Agents** | Một agent cấp cao chia công việc thành các nhiệm vụ phụ và giao cho agent cấp thấp hơn. | Yêu cầu "hủy chuyến đi" được chia thành: hủy chuyến bay, hủy khách sạn, hủy thuê xe — mỗi phần do agent phụ xử lý. |
-| **Multi-Agent Systems (MAS)** | Nhiều agent độc lập làm việc cùng nhau (hoặc cạnh tranh). | Hợp tác: các agent riêng biệt xử lý khách sạn, chuyến bay, giải trí. Cạnh tranh: nhiều agent cạnh tranh để fill phòng khách sạn với giá tốt nhất. |
+| **Tác nhân phản xạ đơn giản** | Tuân theo các quy tắc được lập trình sẵn — không có bộ nhớ, không lập kế hoạch. | Nhận được email phàn nàn → chuyển tiếp đến bộ phận dịch vụ khách hàng. Chỉ vậy thôi. |
+| **Tác nhân phản xạ dựa trên mô hình** | Duy trì mô hình nội bộ về thế giới và cập nhật mô hình khi mọi thứ thay đổi. | Theo dõi giá vé máy bay trong quá khứ và đánh dấu các tuyến bay đột nhiên trở nên đắt đỏ. |
+| **Tác nhân dựa trên mục tiêu** | Có mục tiêu và tìm cách đạt được mục tiêu đó theo từng bước. | Đặt trọn chuyến đi (vé máy bay, ô tô, khách sạn), bắt đầu từ vị trí hiện tại của bạn để đưa bạn đến điểm đến. |
+| **Tác nhân dựa trên tiện ích** | Không chỉ tìm *một* giải pháp — mà tìm giải pháp *tốt nhất* bằng cách cân nhắc các đánh đổi. | Cân bằng chi phí với sự tiện lợi để tìm chuyến đi có điểm số cao nhất theo sở thích của bạn. |
+| **Tác nhân học tập** | Cải thiện theo thời gian bằng cách học từ phản hồi. | Điều chỉnh các gợi ý đặt chỗ trong tương lai dựa trên kết quả khảo sát sau chuyến đi. |
+| **Tác nhân phân cấp** | Một tác nhân cấp cao chia công việc thành các nhiệm vụ con và giao cho các tác nhân cấp thấp hơn. | Yêu cầu "hủy chuyến đi" được chia thành: hủy chuyến bay, hủy khách sạn, hủy xe thuê — mỗi việc do một tác nhân con xử lý. |
+| **Hệ thống đa tác nhân (MAS)** | Nhiều tác nhân độc lập phối hợp (hoặc cạnh tranh) với nhau. | Hợp tác: các tác nhân riêng biệt xử lý khách sạn, chuyến bay và hoạt động giải trí. Cạnh tranh: nhiều tác nhân cạnh tranh để đặt phòng khách sạn với giá tốt nhất. |
 
-Các nền tảng Microsoft cũng phân loại agent dựa trên ai điều phối — logic quyết định bước tiếp theo là gì. Những lựa chọn nền tảng này khác với các loại dựa trên hành vi đã nêu trên: trợ lý du lịch của bạn có thể dùng điều phối của Microsoft hoặc mã của bạn. So sánh các lựa chọn trong [Các loại agent Microsoft trong Bài học 02](../02-explore-agentic-frameworks/README.md#các-loại-đại-lý-microsoft-trong-nháy-mắt).
-
----
-
-## Khi nào sử dụng AI Agents
-
-Chỉ vì bạn *có thể* dùng AI Agent không có nghĩa lúc nào bạn cũng *nên* dùng. Dưới đây là các tình huống mà agent thực sự phát huy tác dụng:
-
-![Khi nào nên dùng AI Agents?](../../../translated_images/vi/when-to-use-ai-agents.54becb3bed74a479.webp)
-
-- **Vấn đề Mở Rộng** — Khi các bước để giải quyết không thể được lập trình sẵn. Bạn cần LLM tìm ra con đường một cách linh hoạt.
-- **Quy trình Nhiều bước** — Nhiệm vụ cần dùng công cụ qua nhiều lượt, không chỉ tra cứu hoặc tạo ra một lần.
-- **Cải thiện theo thời gian** — Khi bạn muốn hệ thống thông minh hơn dựa trên phản hồi hoặc tín hiệu môi trường.
-
-Chúng ta sẽ đi sâu hơn khi nào (và khi nào *không*) dùng AI Agents trong bài học **Xây dựng AI Agents Đáng tin cậy** sau trong khóa học.
+Các nền tảng của Microsoft cũng phân loại tác nhân dựa trên việc ai điều phối — tức là logic quyết định bước tiếp theo. Các lựa chọn nền tảng này khác với những loại dựa trên hành vi ở trên: trợ lý du lịch của bạn có thể sử dụng cơ chế điều phối của Microsoft hoặc mã riêng của bạn. So sánh các lựa chọn trong [Tổng quan nhanh về các loại tác nhân của Microsoft ở Bài học 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 
-## Kiến thức cơ bản về Giải pháp Agentic
+## Khi nào nên sử dụng Tác nhân AI
 
-### Phát triển Agent
+Chỉ vì bạn *có thể* sử dụng Tác nhân AI không có nghĩa là lúc nào bạn cũng *nên* dùng. Dưới đây là những tình huống mà tác nhân thực sự phát huy hiệu quả:
 
-Điều đầu tiên bạn làm khi xây dựng agent là xác định *nó có thể làm gì* — công cụ, hành động và hành vi của nó.
+![Khi nào nên sử dụng Tác nhân AI?](../../../translated_images/vi/when-to-use-ai-agents.54becb3bed74a479.webp)
 
-Trong khóa học này, chúng tôi sử dụng **Dịch vụ Microsoft Foundry Agent** làm nền tảng chính. Nó hỗ trợ:
+- **Vấn đề mở** — Khi không thể lập trình sẵn các bước giải quyết vấn đề. Bạn cần LLM tự xác định hướng xử lý.
+- **Quy trình nhiều bước** — Các nhiệm vụ đòi hỏi sử dụng công cụ qua nhiều lượt, chứ không chỉ tra cứu hoặc tạo nội dung một lần.
+- **Cải thiện theo thời gian** — Khi bạn muốn hệ thống trở nên thông minh hơn dựa trên phản hồi của người dùng hoặc tín hiệu từ môi trường.
 
-- Mô hình từ các nhà cung cấp như OpenAI, Mistral và Meta (Llama)
-- Dữ liệu có giấy phép từ các nhà cung cấp như Tripadvisor
-- Định nghĩa công cụ chuẩn OpenAPI 3.0
-
-### Các mẫu Agentic
-
-Bạn tương tác với LLM qua các prompt. Với agent, bạn không thể tự tay tạo từng prompt một cách thủ công — agent cần thực hiện hành động qua nhiều bước. Đó là lý do có **Các mẫu Agentic**. Chúng là các chiến lược tái sử dụng để gợi prompt và điều phối LLM một cách dễ mở rộng, đáng tin cậy hơn.
-
-Khóa học này được cấu trúc quanh các mẫu agentic phổ biến và hữu ích nhất.
-
-### Các framework Agentic
-
-Các framework Agentic cung cấp cho nhà phát triển các mẫu sẵn có, công cụ và hạ tầng để xây dựng agent. Chúng giúp bạn dễ dàng hơn để:
-
-- Liên kết công cụ và khả năng
-- Quan sát agent đang làm gì (và gỡ lỗi khi xảy ra lỗi)
-- Hợp tác giữa nhiều agent
-
-Trong khóa học này, chúng tôi tập trung vào **Microsoft Agent Framework (MAF)** để xây dựng agent sẵn sàng sản xuất.
+Chúng ta sẽ tìm hiểu sâu hơn về thời điểm nên (và *không nên*) sử dụng Tác nhân AI trong bài học **Xây dựng Tác nhân AI đáng tin cậy** ở phần sau của khóa học.
 
 ---
 
-## Mẫu mã nguồn
+## Những kiến thức cơ bản về giải pháp dựa trên tác nhân
 
-Sẵn sàng xem nó hoạt động? Đây là mẫu mã cho bài học này:
+### Phát triển tác nhân
+
+Điều đầu tiên cần làm khi xây dựng tác nhân là xác định *nó có thể làm gì* — các công cụ, hành động và hành vi của nó.
+
+Trong khóa học này, chúng ta sử dụng **Microsoft Foundry Agent Service** làm nền tảng chính. Nền tảng này hỗ trợ:
+
+- Các mô hình từ những nhà cung cấp như OpenAI, Mistral và Meta (Llama)
+- Dữ liệu được cấp phép từ các nhà cung cấp như Tripadvisor
+- Các định nghĩa công cụ OpenAPI 3.0 tiêu chuẩn hóa
+
+### Các mẫu tác nhân
+
+Bạn giao tiếp với LLM thông qua lời nhắc. Với tác nhân, không phải lúc nào bạn cũng có thể tự soạn từng lời nhắc — tác nhân cần thực hiện hành động qua nhiều bước. Đây là lúc **Các mẫu tác nhân** phát huy tác dụng. Đó là những chiến lược có thể tái sử dụng để nhắc và điều phối LLM theo cách có khả năng mở rộng và đáng tin cậy hơn.
+
+Khóa học này được xây dựng xoay quanh những mẫu tác nhân phổ biến và hữu ích nhất.
+
+### Khung tác nhân
+
+Khung tác nhân cung cấp cho nhà phát triển các mẫu, công cụ và cơ sở hạ tầng có sẵn để xây dựng tác nhân. Chúng giúp việc sau đây dễ dàng hơn:
+
+- Kết nối công cụ và khả năng
+- Quan sát tác nhân đang làm gì (và gỡ lỗi khi xảy ra sự cố)
+- Phối hợp giữa nhiều tác nhân
+
+Trong khóa học này, chúng ta tập trung vào **Microsoft Agent Framework (MAF)** để xây dựng các tác nhân sẵn sàng đưa vào môi trường sản xuất.
+
+---
+
+## Mẫu mã
+
+Trước khi chạy sổ tay Python, hãy hoàn tất [các bước thiết lập khóa học và kiểm tra đăng nhập](../00-course-setup/README.md#verify-your-setup). Chỉ cần có tài khoản Microsoft cá nhân được cấp quyền truy cập vào dự án Foundry là đủ.
 
 - 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
 - 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
 
 ---
 
-## Có câu hỏi?
+## Bạn có câu hỏi?
 
-Tham gia [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) để kết nối với những người học khác, tham dự giờ làm việc, và được cộng đồng giải đáp thắc mắc về AI Agent.
+Tham gia [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) để kết nối với những người học khác, tham dự giờ tư vấn và nhận câu trả lời từ cộng đồng cho các câu hỏi về Tác nhân AI của bạn.
 
 
 ---
 
-## Kiểm thử Nhanh agent này (Tùy chọn)
+## Kiểm tra nhanh tác nhân này (Tùy chọn)
 
-Khi bạn học cách triển khai agent trong [Bài học 16](../16-deploying-scalable-agents/README.md), bạn có thể thêm một kiểm tra sức khỏe nhanh sau khi triển khai cho `TravelAgent` của bài học này với catalog sẵn sàng dùng [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Xem [`tests/README.md`](../tests/README.md) để biết cách chạy.
+Sau khi học cách triển khai tác nhân trong [Bài học 16](../16-deploying-scalable-agents/README.md), bạn có thể thêm bước kiểm tra tình trạng nhanh sau khi triển khai cho `TravelAgent` của bài học này bằng danh mục có sẵn [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Xem [`tests/README.md`](../tests/README.md) để biết cách chạy.
 
 ---
 
 ## Bài học trước
 
-[Thiết lập Khóa học](../00-course-setup/README.md)
+[Thiết lập khóa học](../00-course-setup/README.md)
 
 ## Bài học tiếp theo
 
-[Khám phá Các Framework Agentic](../02-explore-agentic-frameworks/README.md)
+[Khám phá các khung tác nhân](../02-explore-agentic-frameworks/README.md)
 
 ---
 

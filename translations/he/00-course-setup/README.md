@@ -2,112 +2,112 @@
 
 ## מבוא
 
-שיעור זה יכסה כיצד להריץ את דוגמאות הקוד של הקורס הזה.
+בשיעור הזה נלמד כיצד להריץ את דוגמאות הקוד של הקורס.
 
-## הצטרפות ללומדים אחרים וקבלת עזרה
+## הצטרפו ללומדים אחרים וקבלו עזרה
 
-לפני שאתה מתחיל לשכפל את המאגר שלך, הצטרף ל-[ערוץ ה-Discord של AI Agents For Beginners](https://aka.ms/ai-agents/discord) לקבלת עזרה בהגדרה, שאלות על הקורס, או להתחבר עם לומדים אחרים.
+לפני שתתחילו לשכפל את המאגר שלכם, הצטרפו אל [ערוץ Discord של AI Agents For Beginners](https://aka.ms/ai-agents/discord) כדי לקבל עזרה בהגדרה, לשאול שאלות על הקורס או להתחבר ללומדים אחרים.
 
-## שכפל או הפרד מאגר זה
+## שכפול או יצירת Fork של המאגר הזה
 
-כדי להתחיל, אנא שכפל או הפרד את מאגר GitHub. זה ייצור עבורך גרסה משולפת של חומר הקורס כדי שתוכל להריץ, לבדוק, ולהתאים את הקוד!
+כדי להתחיל, שכפלו את מאגר GitHub או צרו ממנו Fork. כך תיצרו עותק משלכם של חומרי הקורס, שבו תוכלו להריץ את הקוד, לבדוק אותו ולשנות אותו!
 
-ניתן לעשות זאת על ידי לחיצה על הקישור ל- <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">הפרדת המאגר</a>
+אפשר לעשות זאת על ידי לחיצה על הקישור אל <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">יצירת Fork של המאגר</a>
 
-כעת אמורה להיות לך גרסה משולפת של הקורס בקישור הבא:
+כעת אמור להיות לכם עותק משלכם של הקורס בקישור הבא:
 
-![Forked Repo](../../../translated_images/he/forked-repo.33f27ca1901baa6a.webp)
+![מאגר ה-Fork](../../../translated_images/he/forked-repo.33f27ca1901baa6a.webp)
 
 ### שכפול רדוד (מומלץ לסדנה / Codespaces)
 
-  >המאגר המלא יכול להיות גדול (~3 GB) כאשר אתה מוריד היסטוריה מלאה וכל הקבצים. אם אתה משתתף רק בסדנה או צריך רק כמה תיקיות של שיעורים, שכפול רדוד (או שכפול דליל) יוריד הרבה פחות.
+  >המאגר המלא עשוי להיות גדול (~3 GB) כאשר מורידים את כל ההיסטוריה ואת כל הקבצים. אם אתם משתתפים רק בסדנה או זקוקים לתיקיות של כמה שיעורים בלבד, שכפול רדוד (או שכפול דליל) מוריד הרבה פחות.
 
 #### שכפול רדוד מהיר — היסטוריה מינימלית, כל הקבצים
 
-החלף את `<your-username>` בפקודות למטה עם כתובת ה-URL של ההפרדה שלך (או כתובת ה-URL של המקור אם אתה מעדיף).
+החליפו את `<your-username>` בפקודות שלהלן בכתובת ה-Fork שלכם (או בכתובת המאגר המקורי, אם תעדיפו).
 
-לשכפל רק את ההיסטוריה של הקומיט האחרון (הורדה קטנה):
+כדי לשכפל רק את היסטוריית ה-commit העדכנית (הורדה קטנה):
 
 ```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-לשכפל סניף ספציפי:
+כדי לשכפל ענף מסוים:
 
 ```bash
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### שכפול חלקי (דליל) — בלובים מינימליים + רק תיקיות נבחרות
+#### שכפול (דליל) — מינימום blobs ורק תיקיות נבחרות
 
-זה משתמש בשכפול חלקי ושליפת sparse (דורש Git 2.25+ ומומלץ להשתמש בגיט מודרני עם תמיכה בשכפול חלקי):
+בשיטה זו נעשה שימוש בשכפול חלקי וב-sparse-checkout (נדרשת Git 2.25 ומעלה; מומלץ להשתמש ב-Git מודרני עם תמיכה בשכפול חלקי):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-עבור לתיקיית המאגר:
+עברו לתיקיית המאגר:
 
 ```bash
 cd ai-agents-for-beginners
 ```
 
-לאחר מכן ציין אילו תיקיות אתה רוצה (הדוגמה למטה מציגה שתי תיקיות):
+לאחר מכן ציינו אילו תיקיות דרושות לכם (הדוגמה שלהלן מציגה שתי תיקיות):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-לאחר השכפול ואימות הקבצים, אם אתה צריך רק את הקבצים ורוצה לשחרר מקום (ללא היסטוריית גיט), מחק את מטא-דאטת המאגר (💀לא הפיך — תאבד את כל פונקציונליות Git):
+לאחר השכפול ואימות הקבצים, אם אתם זקוקים רק לקבצים ורוצים לפנות מקום (ללא היסטוריית Git), מחקו את המטא-נתונים של המאגר (💀 פעולה בלתי הפיכה — תאבדו את כל הפונקציונליות של Git):
 
 ```bash
-# זש/בש
+# zsh/bash
 rm -rf .git
 ```
 
 ```powershell
-# פאורשל
+# PowerShell
 Remove-Item -Recurse -Force .git
 ```
 
-#### שימוש ב-GitHub Codespaces (מומלץ להימנע מהורדות מקומיות גדולות)
+#### שימוש ב-GitHub Codespaces (מומלץ כדי להימנע מהורדות גדולות למחשב המקומי)
 
-- צור Codespace חדש למאגר זה דרך [ממשק GitHub](https://github.com/codespaces).  
+- צרו Codespace חדש עבור המאגר הזה דרך [ממשק המשתמש של GitHub](https://github.com/codespaces).  
 
-- בטרמינל של ה-Codespace שנוצר, הרץ אחת מפקודות השכפול הרדוד/הדליל שלמעלה כדי להביא רק את תיקיות השיעורים שאתה צריך לתוך סביבת העבודה של Codespace.
-- אופציונלי: לאחר השכפול בתוך Codespaces, הסר את .git כדי לפנות מקום נוסף (ראה פקודות ההסרה למעלה).
-- הערה: אם אתה מעדיף לפתוח את המאגר ישירות ב-Codespaces (בלי שכפול נוסף), הייה מודע כי Codespaces יבנה את סביבת הפיתוח וייתכן ועדיין יספק יותר ממה שאתה צריך.
+- במסוף של ה-Codespace החדש שיצרתם, הריצו אחת מפקודות השכפול הרדוד או/השכפול הדליל שלמעלה כדי להביא לסביבת העבודה של Codespace רק את תיקיות השיעורים הדרושות לכם.
+- אופציונלי: לאחר השכפול בתוך Codespaces, הסירו את .git כדי לפנות מקום נוסף (עיינו בפקודות ההסרה שלמעלה).
+- הערה: אם אתם מעדיפים לפתוח את המאגר ישירות ב-Codespaces (ללא שכפול נוסף), שימו לב ש-Codespaces יבנה את סביבת ה-devcontainer ועשוי עדיין להקצות יותר משאבים מכפי שאתם צריכים.
 
 #### טיפים
 
-- תמיד החלף את כתובת השכפול עם ההפרדה שלך אם ברצונך לערוך/לבצע קומיט.
-- אם תזדקק מאוחר יותר להיסטוריה או לקבצים נוספים, ניתן להביא אותם או להתאים את ה-sparse-checkout לכלול תיקיות נוספות.
+- אם ברצונכם לערוך ולבצע commit, החליפו תמיד את כתובת השכפול בכתובת ה-Fork שלכם./commit.
+- אם בהמשך תזדקקו להיסטוריה או לקבצים נוספים, תוכלו להביא אותם או לשנות את הגדרות sparse-checkout כך שיכללו תיקיות נוספות.
 
 ## הרצת הקוד
 
-הקורס מציע סדרת מחברות Jupyter שאתה יכול להריץ כדי לקבל ניסיון מעשי בבניית סוכני AI.
+הקורס מציע סדרה של מחברות Jupyter שאפשר להריץ כדי להתנסות באופן מעשי בבניית סוכני AI.
 
-דוגמאות הקוד משתמשות ב-**Microsoft Agent Framework (MAF)** עם `FoundryChatClient`, שמתחבר ל-**Microsoft Foundry Agent Service V2** (ממשק ה-Responses API) דרך **Microsoft Foundry**.
+במחברות של Foundry נעשה שימוש ב- **Microsoft Agent Framework (MAF)**. `FoundryChatClient` שולח בקשות אל **Responses API בפרויקט Foundry שלכם**. הסוכן וכלי ה-Python שלו פועלים בקרנל; קריאה אל `as_agent()` אינה מפרסמת סוכן מתארח.
 
-כל מחברות הפייתון מתויגות כ-`*-python-agent-framework.ipynb`.
+ההוראות שלהלן חלות על `*-python-agent-framework.ipynb` מחברות. לדוגמאות Python אחרות, כולל המחברות הנפרדות של Azure OpenAI ושל מודלים מקומיים, יש דרישות מוקדמות משלהן.
 
 ## דרישות
 
-- פייתון 3.12+
-  - **הערה**: אם אין לך פייתון 3.12 מותקן, ודא להתקינו. לאחר מכן צור את סביבת ה-venv שלך באמצעות python3.12 כדי לוודא שגרסאות נכונות מותקנות מתוך קובץ requirements.txt.
+- Python 3.12 ומעלה
+  - **הערה**: אם Python3.12 אינו מותקן אצלכם, הקפידו להתקין אותו. לאחר מכן צרו את סביבת ה-venv באמצעות python3.12 כדי לוודא שהגרסאות הנכונות יותקנו מתוך requirements.txt.
   
     >דוגמה
 
-    צור תיקיית סביבת פייתון וירטואלית:
+    יצירת תיקייה לסביבת venv של Python:
 
     ```bash
     python -m venv venv
     ```
 
-    לאחר מכן הפעל את סביבת ה-venv עבור:
+    לאחר מכן הפעילו את סביבת ה-venv עבור:
 
     ```bash
-    # זש/בש
+    # zsh/bash
     source venv/bin/activate
     ```
   
@@ -116,83 +116,84 @@ Remove-Item -Recurse -Force .git
     venv\Scripts\activate
     ```
 
-- .NET 10+: עבור דוגמאות הקוד המשתמשות ב-.NET, ודא להתקין את [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) או מאוחר יותר. לאחר מכן, בדוק את גרסת ה-SDK שלך:
+- .NET 10 ומעלה: עבור דוגמאות הקוד שמשתמשות ב-.NET, הקפידו להתקין את [ערכת הפיתוח .NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) או גרסה חדשה יותר. לאחר מכן בדקו איזו גרסה של .NET SDK מותקנת אצלכם:
 
     ```bash
     dotnet --list-sdks
     ```
 
-- **Azure CLI** — דרוש לאימות. התקן מ-[aka.ms/installazurecli](https://aka.ms/installazurecli).
-- **מנוי Azure** — לגישה ל-Microsoft Foundry ול-Microsoft Foundry Agent Service.
-- **פרויקט Microsoft Foundry** — פרויקט עם מודל פרוס (למשל, `gpt-5-mini`). ראה [שלב 1](#שלב-1-צור-פרויקט-microsoft-foundry) למטה.
+- **Azure CLI** — נדרש לאימות. התקינו דרך [aka.ms/installazurecli](https://aka.ms/installazurecli).
+- **מינוי Azure** — נדרש כדי לגשת אל Microsoft Foundry ואל Microsoft Foundry Agent Service.
+- **פרויקט Microsoft Foundry** — פרויקט עם מודל שנפרס (למשל, `gpt-5-mini`). עיינו ב- [שלב 1](#step-1-create-a-microsoft-foundry-project) להלן.
 
-כללנו קובץ `requirements.txt` בשורש המאגר שמכיל את כל החבילות הנדרשות עבור פייתון להרצת דוגמאות הקוד.
+כללנו `requirements.txt` קובץ בשורש המאגר הזה, ובו כל חבילות Python הדרושות להרצת דוגמאות הקוד.
 
-תוכל להתקין אותן על ידי הרצת הפקודה הבאה בטרמינל שלך בשורש המאגר:
+אפשר להתקין אותן באמצעות הרצת הפקודה הבאה במסוף, בשורש המאגר:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-אנו ממליצים ליצור סביבת עבודה וירטואלית בפייתון כדי להימנע מקונפליקטים ובעיות.
+מומלץ ליצור סביבה וירטואלית של Python כדי למנוע התנגשויות ובעיות.
 
 ## הגדרת VSCode
 
-ודא שאתה משתמש בגרסת הפייתון הנכונה ב-VSCode.
+ודאו שאתם משתמשים בגרסה הנכונה של Python ב-VSCode.
 
-![image](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
+![תמונה](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
 ## הגדרת Microsoft Foundry ו-Microsoft Foundry Agent Service
 
-### שלב 1: צור פרויקט Microsoft Foundry
+### שלב 1: יצירת פרויקט Microsoft Foundry
 
-כדי להריץ את המחברות, דרוש לך Microsoft Foundry **פרויקט** עם מודל פרוס. צור את הפרויקט ישירות בממשק הנוכחי של Microsoft Foundry. לא נדרש מרכז.
+כדי להריץ את המחברות, דרוש לכם פרויקט Microsoft Foundry **פרויקט** עם מודל שנפרס. אם כבר יש לכם גישה לפרויקט כזה, דלגו לשלב 2. אחרת, צרו את הפרויקט בחוויית Microsoft Foundry הנוכחית; אין צורך ב-hub.
 
-1. עבור ל-[ai.azure.com](https://ai.azure.com) והתחבר עם חשבון Azure שלך.
-2. בחר **צור פרויקט** ופעל לפי ההנחיות ליצירת הפרויקט שלך.
-3. בתוך הפרויקט, פרוס מודל (לדוגמה, `gpt-5-mini`) מתוך **מודלים + נקודות קצה** → **פרוס מודל**.
+1. עברו אל [ai.azure.com](https://ai.azure.com) והיכנסו באמצעות חשבון Azure שלכם.
+2. בחרו **Create project** ועקבו אחר ההנחיות ליצירת הפרויקט.
+3. בפרויקט, עברו אל **Build** → **Models**, בחרו מודל נתמך ופרסו אותו.
 
-### שלב 2: קבל את כתובת ה-endpoint והשם של פריסת המודל בפרויקט שלך
+### שלב 2: אחזור נקודת הקצה של הפרויקט ושם פריסת המודל
 
-מפורטל הפרויקט שלך ב-Microsoft Foundry:
+בפורטל Microsoft Foundry, מתוך הפרויקט שלכם:
 
-- **כתובת Endpoint של הפרויקט** — עבור לעמוד ה-**Overview** והעתק את כתובת ה-URL של ה-endpoint.
+- **נקודת הקצה של הפרויקט** — עברו אל דף **Overview** והעתיקו את כתובת ה-URL של נקודת הקצה.
 
-![Project Connection String](../../../translated_images/he/project-endpoint.8cf04c9975bbfbf1.webp)
+![מחרוזת החיבור של הפרויקט](../../../translated_images/he/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **שם פריסת המודל** — עבור ל-**Models + Endpoints**, בחר את המודל שהפרסת, ורשום את **שם הפריסה** (למשל, `gpt-5-mini`).
+- **שם פריסת המודל** — עברו אל **Build** → **Models**, בחרו את המודל שפרסתם ורשמו את שם הפריסה שלו.
 
-### שלב 3: התחבר ל-Azure עם `az login`
+### שלב 3: כניסה ל-Azure באמצעות `az login`
 
-רוב המחברות מאמתות דרך **כניסה עם Azure CLI** — באמצעות `AzureCliCredential` או `DefaultAzureCredential` (ששתי הסביבות לקוחות תופסות את סשן ה-`az login` שלך) מחבילת `azure-identity` — לכן אינן דורשות מפתחות API. כמה שיעורים ואינטגרציות אופציונליות משתמשות במפתחות API; בדוק את דרישות המקדימות של כל שיעור למידע נוסף על משתני סביבה. דרוש שתהיה מחובר דרך Azure CLI.
+הריצו `az login` במסוף **במחשב או ב-Codespace שמריץ את קרנל Jupyter שלכם**. בחרו את המינוי שמכיל את הפרויקט משלב 1.
 
-1. **התקן את Azure CLI** אם עדיין לא עשית זאת: [aka.ms/installazurecli](https://aka.ms/installazurecli)
+#### חשבונות Microsoft אישיים
 
-2. **התחבר** על ידי הרצת הפקודה:
+חשבון Microsoft אישי (כמו `@hotmail.com` או `@outlook.com`) עם מינוי Azure בחינם או בתשלום לפי שימוש יכול לשמש אתכם לעבודה עם המחברות האלה. אינכם **צריכים** חשבון של מקום עבודה או מוסד לימודים, וגם לא דייר חדש. המינוי שלכם כבר משויך לדייר Microsoft Entra, המכונה לעיתים קרובות **Default Directory**. עדיין נדרשים פריסת מודל זמינה ומכסה; שימוש במודל עשוי להיות כרוך בתשלום.
 
-    ```bash
-    az login
-    ```
+בפורטל Azure, עברו לספרייה שמכילה את המינוי שלכם והעתיקו את **Microsoft Entra ID → Overview → Tenant ID**. אם המינוי הנכון כבר נבחר ב-CLI, `az account show --query tenantId -o tsv` מחזירה את אותו מזהה. החליפו את מצייני המיקום שלהלן (כולל הסוגריים הזוויתיים):
 
-    או אם אתה בסביבה מרוחקת/Codespace ללא דפדפן:
+```azurecli
+az login --tenant "<tenant-id>"
+az account set --subscription "<subscription-id>"
+```
 
-    ```bash
-    az login --use-device-code
-    ```
+> **למה `az login`?** המחברות האלה משתמשות ב- `AzureCliCredential` ולכן הן משתמשות בזהות שבחרתם ב-CLI, ולא בחשבון אחר שנשמר במטמון של עורך הקוד. אין צורך במפתח API של מודל. בדרך כלל אינכם **צריכים** להעביר `--scope`: ערכת ה-SDK מבקשת אסימון עבור השירות. אם ה-CLI מבקש במפורש להיכנס שוב עבור קהל היעד של Foundry, השתמשו ב- `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. השאירו את הקידומת `https://` כפי שהיא.
 
-3. **בחר את המנוי שלך** אם תתבקש — בחר את זה שכולל את פרויקט Foundry שלך.
+#### מתן גישה לפרויקט ללומד
 
-4. **וודא** שהתחברת:
+כדי להריץ את המחברות האלה מול פריסה קיימת, השתמשו בתפקיד **Foundry User** (שנקרא בעבר **Azure AI User**) בפרויקט **Foundry**, או בהרשאות מקבילות של מישור הנתונים שעוברות בירושה ממשאב האב שלו. תפקיד זה תומך בהסקה בפרויקט ובבניית סוכנים. הרשאה לצפייה במשאב Azure או לניהולו אינה מעניקה כשלעצמה גישה למישור הנתונים. יצירת פרויקט ופריסת מודל בשלב 1 הן משימות ניהול נפרדות.
 
-    ```bash
-    az account show
-    ```
+בפרויקט, תחת **בקרת גישה (IAM)**, בדקו את הגישה של הלומד לפני הוספת תפקיד. אם צריך, בקשו ממישהו בעל הרשאה להקצות תפקידים בהיקף הזה (למשל, **Owner** בהיקף הזה) להריץ את הפקודה הבאה. השתמשו ב- **מזהה האובייקט של המשתמש בדייר של הפרויקט**, ולא בכתובת האימייל, במזהה הדייר או במזהה המינוי שלו. הלומד יוכל לקבל אותו לאחר הכניסה באמצעות `az ad signed-in-user show --query id -o tsv`. העתיקו את מזהה משאב Azure המלא של הפרויקט, **resource ID** (שמסתיים ב- `/accounts/<account>/projects/<project>`) מתוך מאפייני הפורטל שלו; זה **לא** כתובת ה-HTTPS של נקודת הקצה.
 
-> **למה `az login`?** המחברות מאמתות באמצעות `AzureCliCredential` (או `DefaultAzureCredential`, שגם תופס את כניסת ה-CLI שלך) מחבילת `azure-identity`. פירוש הדבר שסשן Azure CLI שלך מספק את האישורים — לא מפתחות API או סודות בקובץ `.env`. זו [פרקטיקה מומלצת לאבטחה](https://learn.microsoft.com/azure/developer/ai/keyless-connections).
+```azurecli
+az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
+```
 
-### שלב 4: צור את קובץ ה-`.env` שלך
+זהו מזהה התפקיד היציב המומלץ ב- [Microsoft Learn: בקרת גישה מבוססת תפקידים עבור Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry). הקצו כמה דקות להחלת הקצאה חדשה.
 
-העתק את קובץ הדוגמה:
+### שלב 4: יצירת קובץ ה- `.env` שלכם
+
+העתיקו את קובץ הדוגמה:
 
 ```bash
 # zsh/bash
@@ -200,137 +201,144 @@ cp .env.example .env
 ```
 
 ```powershell
-# פאוארשל
+# PowerShell
 Copy-Item .env.example .env
 ```
 
-פתח את `.env` ומלא את שני הערכים הבאים:
+פתחו את `.env` ומלאו את שני הערכים האלה:
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-project>.services.ai.azure.com/api/projects/<your-project-id>
+AZURE_AI_PROJECT_ENDPOINT=https://<your-foundry-account>.services.ai.azure.com/api/projects/<your-project-name>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 ```
 
 | משתנה | היכן למצוא אותו |
 |----------|-----------------|
-| `AZURE_AI_PROJECT_ENDPOINT` | פורטל Foundry → הפרויקט שלך → עמוד **Overview** |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | פורטל Foundry → **Models + Endpoints** → שם המודל שהפרסת |
+| `AZURE_AI_PROJECT_ENDPOINT` | פורטל Foundry → הפרויקט שלכם → **Overview** דף |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | פורטל Foundry → **Build** → **Models** → שם הפריסה של המודל שפרסתם |
+| `AZURE_TENANT_ID` (אופציונלי) | הגדירו את מזהה הדייר משלב 3 כדי להצמיד את בקשות האסימון לספרייה של הפרויקט. השאירו את השדה ריק כדי להשתמש בספריית ה-CLI הפעילה. |
 
-זהו זה לרוב השיעורים! המחברות יאמתו אוטומטית דרך הסשן שלך ב-`az login`.
+זה כל מה שנדרש ברוב השיעורים! המחברות יבצעו אימות אוטומטי באמצעות הפעלת ה- `az login` שלכם.
 
-### שלב 5: התקן את תלות הפייתון
+### שלב 5: התקנת תלויות Python
 
 ```bash
 pip install -r requirements.txt
 ```
 
-אנו ממליצים להריץ זאת בתוך סביבת העבודה הווירטואלית שיצרת קודם.
+הריצו זאת בתוך הסביבה הווירטואלית שיצרתם קודם, ולאחר מכן בחרו בסביבה הזו כקרנל Jupyter של המחברת.
 
-## הגדרה אופציונלית: חיפוש Azure AI (שיעורים 5 ו-16)
+### אימות ההגדרה
 
-מחברות שיעור 5 (Agentic RAG) ושיעור 16 פועלות מתוך הקופסה עם **בסיס ידע בזיכרון** — ללא משאבי Azure נוספים נדרשים. אם אתה רוצה לתמוך בהן באמצעות אינדקס **Azure AI Search** אמיתי, שים לב שמחברת שיעור 16 כרגע משתמשת באימות מבוסס מפתח: היא עוברת מחיפוש בזיכרון ל-Azure AI Search רק כאשר **גם** `AZURE_SEARCH_SERVICE_ENDPOINT` **וגם** `AZURE_SEARCH_API_KEY` מוגדרים, ואחרת נשארת על חיפוש בזיכרון — לכן להריץ אותה עם אינדקס אמיתי עליך להגדיר גם את מפתח המנהל. אימות ללא מפתח עם Microsoft Entra ID (RBAC) הוא הגישה המומלצת לקוד הייצור שלך, בהתאם לזרימת `az login` שמופעלת בכל שאר הקורס.
+- [ ] הריצו `az account show` בסביבת הקרנל. בדקו ש- `tenantId` והמינוי `id` תואמים לספרייה ולמינוי שמוצגים עבור פרויקט Foundry בפורטל Azure.
+- [ ] הריצו `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`. חותמת זמן מציינת ש-Entra הנפיקה אסימון Foundry; השאילתה אינה מציגה את האסימון עצמו. בדיקה זו אינה **בודקת** הרשאות לפרויקט.
+- [ ] פתחו את משאב Foundry והפרויקט של אותו מינוי. השוו את **Overview → Project endpoint** אל `AZURE_AI_PROJECT_ENDPOINT` בתוך `.env`שלכם, כולל שם המארח של החשבון ו- `/api/projects/<project-name>`. בדקו את שם הפריסה באותו פרויקט. כתובת ה-URL לבדה אינה מזהה את המינוי או את הדייר.
+- [ ] לאחר `az login`, `az account set` או לאחר `.env` עריכה, הפעילו מחדש את קרנל Jupyter ואז הריצו את המחברת מהתא הראשון. בדיקות ההכנה המקדימות מוודאות את ההגדרות ואת קבלת האסימון; ההרצה הראשונה של הסוכן בודקת את הגישה לשירות. כשמבקשים עזרה, אל תשתפו אסימונים או פלט חשבון שלא הוסרו ממנו פרטים מזהים.
 
-שלבי ה-RBAC למטה חלים על דוגמאות המדריך ועל הקוד שלך. הם אינם מפעילים אימות ללא מפתח במחברת שיעור 16; שיעור 16 עדיין דורש גם את כתובת ה-endpoint וגם את מפתח המנהל לשימוש ב-Azure AI Search.
+## הגדרה אופציונלית: Foundry IQ (Azure AI Search; שיעורים 5 ו-16)
 
-1. **הפעל גישת מבוססת תפקידים** בשירות החיפוש שלך:
+בשיעורים 5 ו-16 נעשה שימוש ב- **מאגר ידע בזיכרון** כברירת מחדל. שיעור 5 אינו מתחבר כלל לשירות Search. שיעור 16 עובר להשתמש באינדקס קיים רק כאשר מוגדרים **שניהם** `AZURE_SEARCH_SERVICE_ENDPOINT` וגם `AZURE_SEARCH_API_KEY` . השיעור רק שולח שאילתות לאינדקס, לכן השתמשו ב- **מפתח שאילתה**, ולא במפתח מנהל. ראו את [הדרישות המוקדמות לשיעור 16](../16-deploying-scalable-agents/README.md#prerequisites) עבור שדות האינדקס.
+
+שלבי RBAC שלהלן חלים על המדריך הנפרד ליצירת אינדקס ועל הקוד שלכם. דלגו עליהם עבור מחברות השיעור; הם אינם מאפשרים גישה ל-Search ללא מפתח בשיעור 16.
+
+1. **הפעילו גישה מבוססת תפקידים** בשירות החיפוש שלכם:
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     ```
 
-2. **הקצה לעצמך את התפקידים הנדרשים** (יצירה/טעינת אינדקסים ושאילתות):
+2. **הקצו לעצמכם את התפקידים הנדרשים** (ליצירה/וטעינה של אינדקסים ולשליחת שאילתות):
 
     ```bash
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     ```
 
-3. **הוסף את ה-endpoint** לקובץ `.env` שלך:
+3. **הוסיפו את נקודת הקצה** אל `.env` שלכם:
 
 | משתנה | היכן למצוא אותו |
 |----------|-----------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | פורטל Azure → משאב **Azure AI Search** שלך → **Overview** → כתובת URL |
-| `AZURE_SEARCH_API_KEY` | נדרש (עם ה-endpoint) להפעלת Azure AI Search במחברת שיעור 16, שמשתמש באימות מבוסס מפתח. פורטל Azure → **Settings** → **Keys** → מפתח מנהל ראשי |
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | פורטל Azure → משאב **Azure AI Search** שלכם → **Overview** → כתובת URL |
+| `AZURE_SEARCH_API_KEY` | לשילוב האופציונלי בשיעור 16: פורטל Azure → שירות החיפוש שלכם → **Settings** → **Keys** → **Manage query keys** |
 
-> **למה ללא מפתח?** מפתחות מנהל נותנים גישה מלאה לכתיבה בשירות החיפוש שלך ועלולים לדלוף דרך קבצי `.env`. עם RBAC, זהות ה-`az login` שלך משמשת במקום זאת — אותו דפוס Entra ID ללא מפתחות שהמחברות בקורס משתמשות בו (באמצעות `AzureCliCredential` / `DefaultAzureCredential`). ראה [חיבור ל-Azure AI Search באמצעות תפקידים](https://learn.microsoft.com/azure/search/search-security-rbac).
+> **למה בלי מפתח?** מפתחות מנהל מעניקים גישת כתיבה מלאה לשירות החיפוש שלכם ועלולים לדלוף דרך `.env` קבצים. בשימוש ב-RBAC, נעשה שימוש בזהות שלכם במקום זאת — אותה שיטת Entra ID ללא מפתחות שבה משתמשות מחברות הקורס `az login` שלכם במקום זאת — אותה שיטת Entra ID ללא מפתחות שבה משתמשות מחברות הקורס (באמצעות `AzureCliCredential` / `DefaultAzureCredential`). ראו [התחברות ל-Azure AI Search באמצעות תפקידים](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-ראה את [מדריך ההגדרה של Azure AI Search](./AzureSearch.md) לדוגמאות מלאות ליצירת אינדקס בפייתון וב-.NET.
+עיינו ב- [מדריך ההגדרה של Azure AI Search](./AzureSearch.md) לקבלת דוגמאות מלאות ליצירת אינדקס ב-Python וב-.NET.
 
-## הגדרה נוספת לשיעורים שקוראים ל-Azure OpenAI ישירות (שיעורים 6 ו-8)
+## הגדרה נוספת למחברות שקוראות ישירות ל-Azure OpenAI
 
-כמה מחברות בשיעורים 6 ו-8 קוראות ל-**Azure OpenAI** ישירות (באמצעות **Responses API**) במקום לעבור דרך פרויקט Microsoft Foundry. דוגמאות אלו השתמשו בעבר במודלים של GitHub, שהינם מיושנים ואינם תומכים בממשק Responses API. הוסף את המשתנים הבאים לקובץ ה-`.env` שלך:
+הגרסה של Azure OpenAI בשיעור 2 ומחברת הודעת המערכת בשיעור 6 קוראות ישירות ל-**Azure OpenAI** במקום לעבור דרך פרויקט Foundry. הגדירו את המשתנים הבאים רק עבור דוגמאות שמשתמשות בהם; הם אינם נדרשים עבור `*-python-agent-framework.ipynb`.
 
 | משתנה | היכן למצוא אותו |
 |----------|-----------------|
-| `AZURE_OPENAI_ENDPOINT` | פורטל Azure → משאב **Azure OpenAI** שלך → **Keys and Endpoint** → Endpoint (למשל `https://<your-resource>.openai.azure.com`) |
-| `AZURE_OPENAI_DEPLOYMENT` | שם המודל שהפרסת (למשל `gpt-5-mini`) שתומך ב-Responses API |
-| `AZURE_OPENAI_API_KEY` | אופציונלי — רק אם אתה משתמש באימות מבוסס מפתח במקום `az login` / Entra ID |
+| `AZURE_OPENAI_ENDPOINT` | פורטל Azure → משאב **Azure OpenAI** שלכם → **מפתחות ונקודת קצה** → נקודת קצה (למשל `https://<your-resource>.openai.azure.com`) |
+| `AZURE_OPENAI_DEPLOYMENT` | שם המודל שפרסתם (למשל `gpt-5-mini`), שתומך ב-Responses API |
+| `AZURE_OPENAI_API_KEY` | אופציונלי — רק אם אתם משתמשים באימות מבוסס מפתח במקום ב-`az login` / Entra ID |
 
-> ממשק Responses API משתמש ב-endpoint היציב `/openai/v1/`, לכן אין צורך בגרסת API. התחבר עם `az login` כדי להשתמש באימות Entra ID ללא מפתחות.
+> ה-Responses API משתמש בנקודת הקצה היציבה `/openai/v1/`, לכן אין צורך ב-`api-version`. היכנסו באמצעות `az login` כדי להשתמש באימות Entra ID ללא מפתח.
 
 ## ספק חלופי: MiniMax (תואם OpenAI)
 
-[MiniMax](https://platform.minimaxi.com/) מספק מודלים בהקשר רחב (עד 204K טוקנים) דרך API תואם OpenAI. מאחר ש-`OpenAIChatClient` במסגרת Microsoft Agent Framework עובד עם כל endpoint תואם OpenAI, תוכל להשתמש ב-MiniMax כתחליף לשיעורים המשתמשים ב-`OpenAIChatClient`.
+[MiniMax](https://platform.minimaxi.com/) מספקת מודלים בעלי הקשר גדול (עד 204K טוקנים) באמצעות API תואם OpenAI. מכיוון ש-`OpenAIChatClient` של Microsoft Agent Framework עובד עם כל נקודת קצה תואמת OpenAI, תוכלו להשתמש ב-MiniMax כחלופה ישירה לשיעורים המשתמשים ב-`OpenAIChatClient`.
 
-הוסף את המשתנים הבאים לקובץ ה-`.env` שלך:
+הוסיפו את המשתנים האלה לקובץ `.env` שלכם:
 
 | משתנה | היכן למצוא אותו |
 |----------|-----------------|
 | `MINIMAX_API_KEY` | [פלטפורמת MiniMax](https://platform.minimaxi.com/) → מפתחות API |
-| `MINIMAX_BASE_URL` | השתמש ב-`https://api.minimax.io/v1` (ערך ברירת מחדל) |
-| `MINIMAX_MODEL_ID` | שם המודל לשימוש (למשל, `MiniMax-M3`) |
+| `MINIMAX_BASE_URL` | השתמשו ב-`https://api.minimax.io/v1` (ערך ברירת המחדל) |
+| `MINIMAX_MODEL_ID` | שם המודל לשימוש (למשל `MiniMax-M3`) |
 
-**דוגמות מודלים**: `MiniMax-M3` (מומלץ), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (תגובות מהירות יותר). שמות הזמינות של המודלים עשויים להשתנות עם הזמן, והגישה למודל מסוים עשויה להיות תלויה בחשבונך.
+**מודלים לדוגמה**: `MiniMax-M3` (מומלץ), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (תגובות מהירות יותר). שמות המודלים והזמינות שלהם עשויים להשתנות עם הזמן, והגישה למודל מסוים עשויה להיות תלויה בחשבון שלכם.
 
-דוגמאות הקוד שמשתמשות ב-`OpenAIChatClient` (למשל, זרימת העבודה להזמנת מלון בשיעור 14) יזהו אוטומטית וישתמשו בתצורת MiniMax שלך כאשר `MINIMAX_API_KEY` מוגדר.
-
+דוגמאות הקוד המשתמשות ב-`OpenAIChatClient` (למשל, תהליך העבודה להזמנת מלון בשיעור 14) יזהו את תצורת MiniMax שלכם וישתמשו בה באופן אוטומטי כאשר `MINIMAX_API_KEY` מוגדר.
 
 ## ספק חלופי: Novita AI (תואם OpenAI)
 
-[Novita AI](https://novita.ai/llm-api) מציעה API תואם OpenAI עבור LLMs בקוד פתוח וחדשים (DeepSeek, Llama, Qwen, ועוד). מאחר ו-`OpenAIChatClient` במסגרת Microsoft Agent Framework עובד עם כל נקודת קצה תואמת OpenAI, ניתן להשתמש ב-Novita AI כחלופה קלה ל-Azure OpenAI או OpenAI.
+[Novita AI](https://novita.ai/llm-api) מספקת API תואם OpenAI עבור מודלים של LLM בקוד פתוח ומודלים מתקדמים (DeepSeek, Llama, Qwen ועוד). מכיוון ש-`OpenAIChatClient` של Microsoft Agent Framework עובד עם כל נקודת קצה תואמת OpenAI, תוכלו להשתמש ב-Novita AI כחלופה ישירה ל-Azure OpenAI או ל-OpenAI.
 
-הוסף משתנים אלה לקובץ ה-`.env` שלך:
+הוסיפו את המשתנים האלה לקובץ `.env` שלכם:
 
 | משתנה | היכן למצוא אותו |
 |----------|-----------------|
 | `NOVITA_API_KEY` | [לוח הבקרה של Novita AI](https://novita.ai/settings/key-management) → מפתחות API |
-| `NOVITA_BASE_URL` | השתמש ב- `https://api.novita.ai/openai/v1` (ערך ברירת מחדל) |
-| `NOVITA_MODEL_ID` | שם המודל לשימוש (לדוגמה, `moonshotai/kimi-k3`) |
+| `NOVITA_BASE_URL` | השתמשו ב-`https://api.novita.ai/openai/v1` (ערך ברירת המחדל) |
+| `NOVITA_MODEL_ID` | שם המודל לשימוש (למשל `moonshotai/kimi-k3`) |
 
-**דוגמאות למודלים**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI מארחת גם משפחות רבות נוספות של מודלים בקוד פתוח (Llama, Qwen, GLM, ועוד) — בדוק את [ספריית המודלים של Novita AI](https://novita.ai/llm-api) לרשימת המודלים הזמינים הנוכחית ולמזהי המודלים שלהם.
+**מודלים לדוגמה**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI מארחת גם משפחות רבות נוספות של מודלים בקוד פתוח (Llama, Qwen, GLM ועוד) — עיינו ב[ספריית המודלים של Novita AI](https://novita.ai/llm-api) כדי לראות את רשימת המודלים הזמינים ואת מזהי המודלים שלהם.
 
-הדוגמאות הנוכחיות אינן משתמשות אוטומטית במשתני `NOVITA_*`. כדי להשתמש ב-Novita AI, העבר את הערכים האלה במפורש בעת הקמת `OpenAIChatClient` בדוגמה שאתה מריץ.
+הדוגמאות הנוכחיות אינן משתמשות באופן אוטומטי במשתני `NOVITA_*`. כדי להשתמש ב-Novita AI, העבירו את הערכים האלה במפורש בעת יצירת `OpenAIChatClient` בדוגמה שאתם מריצים.
 
-## ספק חלופי: Foundry Local (הרץ מודלים במכשיר)
+## ספק חלופי: Foundry Local (הרצת מודלים במכשיר)
 
-[Foundry Local](https://foundrylocal.ai) הוא ראנטיים קל משקל שמוריד, מנהל ומשרת מודלי שפה **ממש במחשב האישי שלך** דרך API תואם OpenAI — ללא צורך בענן.
+[Foundry Local](https://foundrylocal.ai) היא סביבת הרצה קלת משקל שמורידה, מנהלת ומגישה מודלי שפה **כולה במחשב שלכם** באמצעות API תואם OpenAI — ללא צורך בענן.
 
-מאחר ו-`OpenAIChatClient` במסגרת Microsoft Agent Framework עובד עם כל נקודת קצה תואמת OpenAI, Foundry Local היא חלופה מקומית שתוכל להחליף את Azure OpenAI.
+מכיוון ש-`OpenAIChatClient` של Microsoft Agent Framework עובד עם כל נקודת קצה תואמת OpenAI, Foundry Local היא חלופה מקומית ישירה ל-Azure OpenAI.
 
-**1. התקן את Foundry Local**
+**1. התקנת Foundry Local**
 
 ```bash
-# חלונות
+# Windows
 winget install Microsoft.FoundryLocal
 
-# מק או אס
+# macOS
 brew install foundrylocal
 ```
 
-**2. הורד והריץ מודל** (פעולה זו גם מפעילה את השירות המקומי):
+**2. הורידו והפעילו מודל** (פעולה זו גם מפעילה את השירות המקומי):
 
 ```bash
-foundry model list          # ראה דגמים זמינים
+foundry model list          # see available models
 foundry model run phi-4-mini
 ```
 
-**3. התקן את SDK של פייתון** המשמש לטעינת המודל והפעלה של נקודת הקצה המקומית:
+**3. התקינו את Python SDK** המשמש לטעינת המודל ולהפעלת נקודת הקצה המקומית:
 
 ```bash
 pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
-**4. כוון את Microsoft Agent Framework למודל המקומי שלך:**
+**4. הפנו את Microsoft Agent Framework אל המודל המקומי שלכם:**
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -358,71 +366,77 @@ agent = chat_client.as_agent(
 )
 ```
 
-> **הערה:** Foundry Local חושף נקודת קצה עבור **Chat Completions** תואמת OpenAI. השתמש בה לפיתוח מקומי ותסריטי עבודה לא מקוונים. עבור סט הפיצ'רים המלא של **Responses API** (שיחות עם מצבי שימור וכו'), השתמש ב-Azure OpenAI או בפרויקט Microsoft Foundry.
+> **הערה:** Foundry Local חושפת נקודת קצה תואמת OpenAI מסוג **Chat Completions**. השתמשו בה לפיתוח מקומי ולתרחישים לא מקוונים. כדי להשתמש במלוא ערכת התכונות של **Responses API** (שיחות עם מצב, ועוד), השתמשו ב-Azure OpenAI או בפרויקט Microsoft Foundry.
 
-## הגדרות נוספות לשיעור 8 (זרימת עבודה של Bing Grounding)
+## הגדרה נוספת לשיעור 8 (תהליך עבודה של Bing Grounding)
 
-פנקס העבודה של זרימת העבודה המותנית בשיעור 8 משתמש ב-**Bing grounding** דרך Microsoft Foundry. אם אתה מתכנן להריץ את הדוגמה הזו, הוסף משתנה זה לקובץ ה-`.env` שלך:
+דוגמת תהליך העבודה המותנה בשיעור 8 משתמשת ב-**Grounding with Bing Search**. נדרש עבורה משאב Bing נפרד בתשלום, המחובר לפרויקט Foundry שלכם, וכן פריסת מודל שתומכת בכלי. בקשו ממנהל הפרויקט להקצות את המשאב ולחבר אותו; משתמשי המחברות בשגרה זקוקים רק להרשאה להשתמש בחיבור הקיים של הפרויקט. ראו [ביסוס סוכנים באמצעות כלי Bing Search](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) לקבלת שלבי ההגדרה העדכניים.
+
+הגדירו את המשתנה הזה ב-`.env` אם אתם מתכננים להריץ את הדוגמה:
 
 | משתנה | היכן למצוא אותו |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | פורטל Microsoft Foundry → הפרויקט שלך → **ניהול** → **משאבים מחוברים** → החיבור שלך ל-Bing → העתק את מזהה החיבור |
+| `BING_CONNECTION_ID` | בפרויקט Foundry שלכם, פתחו את **Connections**, בחרו את חיבור Bing Search והעתיקו את מזהה החיבור המלא של הפרויקט. ראו את [מדריך ההגדרה של Bing Search](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
 
 ## פתרון בעיות
 
-### שגיאות אימות תעודת SSL ב-macOS
+### “האימות מול הדייר נכשל” או שגיאות AADSTS
 
-אם אתה ב-macOS ומתקל בשגיאה כמו:
+בדקו את הספרייה של הפרויקט, ואז הריצו את `az login --tenant "<tenant-id>"` ובחרו שוב את המינוי שלו. אם הגדרתם את `AZURE_TENANT_ID`, הוא חייב להתאים. השלימו כל בקשת MFA אינטראקטיבית או בקשת הסכמה. אם השגיאה נמשכת, השתמשו בקוד AADSTS הספציפי כדי לאבחן אותה; יצירת ספרייה חדשה אינה מעניקה גישה לפרויקט הקיים.
+
+### 401 או 403 PermissionDenied
+
+**401** בדרך כלל פירושו שהשירות לא קיבל את האסימון: בדקו את הכניסה, הדייר, נקודת הקצה של הפרויקט וקהל האסימון ב[אימות ההגדרה](#verify-your-setup). **403** לאחר קבלת אסימון מוצלחת פירושו בדרך כלל שלזהות שנכנסה אין תפקיד **Foundry User** בפרויקט הזה. בדקו את ההקצאה בפועל, את ההיקף ואת זמן הפצת ההרשאה לפני ניסיון חוזר. קריאה מוצלחת ישירות למודל Azure OpenAI אינה מוכיחה שיש גישה ל-Foundry Agent Service.
+
+### המסוף עובד אבל המחברת לא
+
+ב-VS Code, השתמשו ב-**Select Kernel** כדי לבחור את סביבת Python שבה התקנתם את `requirements.txt`. אם אינכם בטוחים, בדקו את `import sys; print(sys.executable)` במחברת. למסוף מקומי, לליבה מרוחקת ול-Codespace עשויות להיות הפעלות CLI שונות. היכנסו במקום שבו הליבה פועלת, בדקו אם משתני מעטפת ישנים גוברים על `.env`, הפעילו מחדש את הליבה והתחילו להריץ שוב מהתא הראשון. חשבון Azure ב-VS Code עשוי להיות שונה מ-`az account show`; המחברות האלה משתמשות בכוונה באחרון.
+
+אם דוגמה אחרת משתמשת ב-`DefaultAzureCredential`, [שרשרת האישורים שלה](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) עשויה לבחור מנהל שירות שהוגדר בסביבה, זהות מנוהלת או זהות שמורה של VS Code לפני ה-CLI. בדקו לאיזו זהות הוקצה תפקיד הפרויקט. לתרגיל מקומי המבוסס על CLI, השתמשו ב-`AzureCliCredential` במקום להקצות הרשאות לזהות הלא נכונה.
+
+### חלון הכניסה נכשל ב-Windows או אינו נפתח מרחוק
+
+במקרה של שגיאת Windows Web Account Manager (WAM), נסו להיכנס באמצעות הדפדפן: הריצו את `az config set core.enable_broker_on_windows=false` ולאחר מכן את `az login --tenant "<tenant-id>"`. הגדירו את האפשרות בחזרה ל-`true` כדי להפעיל מחדש את WAM. ב-Codespaces, ב-SSH או בסביבה אחרת ללא דפדפן, הריצו את `az login --tenant "<tenant-id>" --use-device-code` **במסוף המרוחק** ופעלו לפי ההוראות. ראו [כניסה אינטראקטיבית ל-Azure CLI](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
+
+### שגיאות אימות אישור SSL ב-macOS
+
+אם אתם משתמשים ב-macOS ונתקלתם בשגיאה כמו:
 
 ```plaintext
 ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
 ```
 
-זו בעיה ידועה בפייתון במק, שבה תעודות ה-SSL של המערכת אינן נאמנות אוטומטית. נסה את הפתרונות הבאים לפי הסדר:
+זוהי בעיה מוכרת ב-Python ב-macOS, שבה אישורי ה-SSL של המערכת אינם מהימנים באופן אוטומטי. נסו את הפתרונות הבאים לפי הסדר:
 
-**אפשרות 1: הרץ את סקריפט התקנת התעודות של פייתון (מומלץ)**
+**אפשרות 1: הריצו את הסקריפט Install Certificates של Python (מומלץ)**
 
 ```bash
-# החלף את 3.XX בגירסת פייתון המותקנת שלך (למשל, 3.12 או 3.13):
+# Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**אפשרות 2: השתמש ב- `connection_verify=False` בפנקס העבודה שלך (רק לפנקסי GitHub Models)**
-
-בפנקס העבודה של שיעור 6 (`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`), הפתרון כבר מיושם כמושג בהערה. הסר את ההערה מ-`connection_verify=False` כשאתה נתקל בבעיות תעודה:
-
-```python
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-    connection_verify=False,  # השבת אימות SSL אם אתה נתקל בשגיאות בתעודה
-)
-```
-
-> **⚠️ אזהרה:** כיבוי אימות SSL (`connection_verify=False`) מפחית את האבטחה על ידי דילוג על אימות תעודה. השתמש בכך רק כפתרון זמני בסביבות פיתוח. אל תשתמש בכך בסביבת ייצור.
-
-**אפשרות 3: התקן והשתמש ב-`truststore`**
+**אפשרות 2: התקינו את `truststore` והשתמשו בו**
 
 ```bash
 pip install truststore
 ```
 
-לאחר מכן הוסף את הדברים הבאים בתחילת פנקס העבודה או הסקריפט שלך לפני קריאות רשת כלשהן:
+לאחר מכן, הוסיפו את השורה הבאה בראש המחברת או הסקריפט לפני ביצוע קריאות רשת:
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## תקוע איפשהו?
+## נתקעתם?
 
-אם יש לך בעיות בהרצת ההתקנה הזו, הצטרף אל ה- <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> או <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">צור Issue</a>.
+אם נתקלתם בבעיות בהרצת ההגדרה הזו, הצטרפו ל-<a href="https://discord.gg/kzRShWzttr" target="_blank">שרת Discord של קהילת Azure AI</a> שלנו או <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">פתחו בעיה</a>.
 
 ## השיעור הבא
 
-אתה מוכן עכשיו להריץ את הקוד של הקורס הזה. למידה נעימה על עולם סוכני ה-AI! 
+כעת אתם מוכנים להריץ את הקוד של הקורס הזה. למידה מהנה על עולם סוכני הבינה המלאכותית!
 
-[הקדמה לסוכני AI ומקרי שימוש שלהם](../01-intro-to-ai-agents/README.md)
+[מבוא לסוכני בינה מלאכותית ולמקרי השימוש שלהם](../01-intro-to-ai-agents/README.md)
 
 ---
 

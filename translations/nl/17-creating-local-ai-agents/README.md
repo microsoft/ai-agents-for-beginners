@@ -2,66 +2,66 @@
 
 ![Lokale AI-agenten maken](../../../translated_images/nl/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-De vorige les bracht agenten *omhoog* naar de cloud. Deze brengt ze *omlaag* naar één machine. Aan het einde heb je een werkende engineering-assistent die redeneert, tools aanroept, je bestanden leest en je documentatie doorzoekt — **zonder een enkele cloud-inferentie-aanroep.**
+In de vorige les hebben we agenten *opgeschaald* naar de cloud. In deze les halen we ze *terug* naar één machine. Aan het einde heb je een werkende engineeringassistent die redeneert, tools aanroept, je bestanden leest en je documentatie doorzoekt — **zonder ook maar één inference-aanroep naar de cloud.**
 
-Waarom zou je dat willen? Drie redenen die constant naar voren komen in echt engineeringwerk:
+Waarom zou je dat willen? Drie redenen die voortdurend voorkomen in echt engineeringwerk:
 
-- **Privacy.** De code en documenten verlaten de machine nooit. Geen prompt, geen snippet, geen klantgegevens die de netwerkgrens overschrijden.
-- **Kosten.** Lokale inferentie brengt geen per-token rekening in rekening. Je kunt de hele dag itereren voor de prijs van elektriciteit.
-- **Offline.** In een vliegtuig, in een beveiligde faciliteit of tijdens een storing werkt de agent nog steeds.
+- **Privacy.** De code en documenten verlaten de machine nooit. Geen prompt, geen fragment en geen klantgegevens overschrijden de netwerkgrens.
+- **Kosten.** Lokale inference heeft geen kosten per token. Je kunt de hele dag itereren voor de prijs van elektriciteit.
+- **Offline.** In een vliegtuig, in een beveiligde faciliteit of tijdens een storing blijft de agent werken.
 
-Het nadeel is dat je een geavanceerd cloudmodel inruilt voor een **Small Language Model (SLM)** dat draait op je CPU, GPU of NPU. Deze les gaat over het bouwen van agenten die *goed* zijn binnen die beperking in plaats van doen alsof die beperking er niet is.
+De keerzijde is dat je een geavanceerd cloudmodel inruilt voor een **klein taalmodel (SLM)** dat op je CPU, GPU of NPU draait. Deze les gaat over het bouwen van agenten die *goed* zijn binnen die beperking, in plaats van te doen alsof die beperking niet bestaat.
 
-## Introductie
+## Inleiding
 
-Deze les behandelt:
+In deze les komen de volgende onderwerpen aan bod:
 
-- **Small Language Models (SLM's)** — wat ze zijn, waar ze uitblinken en waar niet.
-- **Microsoft Foundry Local** — een runtime die modellen downloadt en op het apparaat serveert via een **OpenAI-compatibele API**.
-- **Qwen-function-calling modellen** — SLM's die betrouwbaar toolaanroepen produceren, wat lokale *agenten* (niet alleen chat) mogelijk maakt.
-- **Lokale tools, lokale RAG en lokale MCP** — waardoor de agent kan functioneren zonder cloud.
-- **Hybride patronen** — wanneer je lokaal blijft en wanneer je de cloud gebruikt.
+- **Kleine taalmodellen (SLM's)** — wat ze zijn, waar ze in uitblinken en waar niet.
+- **Microsoft Foundry Local** — een runtime die modellen op het apparaat downloadt en beschikbaar stelt via een **OpenAI-compatibele API**.
+- **Qwen-modellen voor functieaanroepen** — SLM's die betrouwbaar toolaanroepen produceren, waardoor lokale *agenten* (en niet alleen lokale chat) mogelijk worden.
+- **Lokale tools, lokale RAG en lokale MCP** — de agent mogelijkheden bieden zonder de cloud.
+- **Hybride patronen** — wanneer je alles lokaal houdt en wanneer je de cloud inschakelt.
 
 ## Leerdoelen
 
 Na het voltooien van deze les weet je hoe je:
 
-- De afwegingen van SLM's uitlegt en geschikte use-cases voor lokale agenten kiest.
-- Een Qwen-model lokaal serveert met Foundry Local en ermee verbindt via de OpenAI-compatibele endpoint.
-- Een tool-aanroepende agent bouwt die volledig op je werkstation draait.
-- Lokale RAG toevoegt over je eigen documenten met een lokale vectordatabase (Chroma).
-- De agent verbindt met een lokale MCP-server en nadenkt over hybride lokale/cloudontwerpen.
+- De afwegingen van SLM's uitlegt en geschikte gebruikssituaties voor lokale agenten kiest.
+- Een Qwen-model lokaal beschikbaar stelt met Foundry Local en ermee verbinding maakt via het OpenAI-compatibele eindpunt.
+- Een agent bouwt die tools aanroept en volledig op je werkstation draait.
+- Lokale RAG toevoegt over je eigen documenten met behulp van een lokale vectordatabase (Chroma).
+- De agent verbindt met een lokale MCP-server en nadenkt over hybride ontwerpen voor lokaal en cloud.
 
 ## Vereisten
 
 Deze les gaat ervan uit dat je de eerdere lessen hebt voltooid en vertrouwd bent met:
 
-- [Toolgebruik](../04-tool-use/README.md) (Les 4) en [Agentic RAG](../05-agentic-rag/README.md) (Les 5).
-- [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (Les 11).
-- Het [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Les 14).
+- [Toolgebruik](../04-tool-use/README.md) (les 4) en [Agentic RAG](../05-agentic-rag/README.md) (les 5).
+- [Agentprotocollen / MCP](../11-agentic-protocols/README.md) (les 11).
+- Het [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (les 14).
 
-Je hebt ook nodig:
+Je hebt ook het volgende nodig:
 
-- Een ontwikkelaarswerkstation. **8 GB RAM is een realistisch minimum**; 16 GB+ is comfortabel. Een GPU of NPU helpt, maar is niet vereist.
-- **Microsoft Foundry Local** geïnstalleerd (zie de setupsectie hieronder).
-- Python 3.12+ en de pakketten in de repository [`requirements.txt`](../../../requirements.txt), plus `foundry-local-sdk` (2.x), `openai`, en `chromadb` voor deze les.
+- Een ontwikkelaarswerkstation. **8 GB RAM is een realistisch minimum**; 16 GB of meer is comfortabel. Een GPU of NPU helpt, maar is niet vereist.
+- **Microsoft Foundry Local** geïnstalleerd (zie het installatiegedeelte hieronder).
+- Python 3.12+ en de pakketten in de repository [`requirements.txt`](../../../requirements.txt), plus `foundry-local-sdk` (2.x), `openai` en `chromadb` voor deze les.
 
-## Small Language Models: Het juiste gereedschap voor lokaal werk
+## Kleine taalmodellen: het juiste gereedschap voor lokaal werk
 
-Een geavanceerd cloudmodel heeft honderden miljarden parameters en een datacenter erachter. Een SLM heeft een paar miljard parameters en moet in het RAM van je laptop passen. Dat verschil stelt duidelijke verwachtingen.
+Een geavanceerd cloudmodel heeft honderden miljarden parameters en een datacenter achter zich. Een SLM heeft een paar miljard parameters en moet in het RAM van je laptop passen. Dat verschil schept duidelijke verwachtingen.
 
 **SLM's zijn goed in:**
 
-- Gestructureerde, begrensde taken — classificatie, extractie, samenvatting van een bekend document.
-- **Tool-aanroepen** — beslissen welke functie aan te roepen en met welke argumenten.
-- Snelle, goedkope, private iteratie op je eigen data.
+- Gestructureerde, afgebakende taken — classificatie, extractie en samenvatting van een bekend document.
+- **Toolaanroepen** — bepalen welke functie je aanroept en met welke argumenten.
+- Snel, goedkoop en privé itereren op je eigen gegevens.
 
-**SLM's zijn minder sterk in:**
+**SLM's zijn minder goed in:**
 
-- Open-eind, meervoudige redenering over grote context.
+- Open, meerstaps redeneringen over een grote context.
 - Brede wereldkennis (ze hebben minder gezien en vergeten meer).
 
-De winnende strategie voor lokale agenten is dus: **laat de SLM regisseren, en laat tools het zware werk doen.** Het model hoeft je codebasis niet *te kennen* — het moet weten wanneer het `read_file` en `search_docs` aanroept. Dat speelt direct in op de sterke punten van een SLM.
+De beste strategie voor lokale agenten is daarom: **laat het SLM de orkestratie doen en laat tools het zware werk verrichten.** Het model hoeft je codebase niet te *kennen* — het moet weten wanneer het `read_file` en `search_docs` moet aanroepen. Dat sluit direct aan op de sterke punten van een SLM.
 
 ```mermaid
 flowchart LR
@@ -77,13 +77,13 @@ flowchart LR
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** is een lichte runtime die modellen helemaal op je machine downloadt, beheert en serveert. De belangrijkste eigenschap voor ons is dat het een **OpenAI-compatibele HTTP-endpoint** aanbiedt — wat betekent dat de OpenAI SDK en de OpenAI-client van het Microsoft Agent Framework ertegen werken met alleen een verandering van `base_url`. Alles wat je geleerd hebt over het bouwen van agenten gaat direct mee; alleen de endpoint verhuist van de cloud naar `localhost`.
+**Microsoft Foundry Local** is een lichte runtime die modellen volledig op je machine downloadt, beheert en beschikbaar stelt. Voor ons is de belangrijkste functie dat er een **OpenAI-compatibel HTTP-eindpunt** beschikbaar wordt gemaakt — dat betekent dat de OpenAI SDK en de OpenAI-client van het Microsoft Agent Framework ermee werken door alleen `base_url` te wijzigen. Alles wat je hebt geleerd over het bouwen van agenten is direct toepasbaar; alleen het eindpunt verhuist van de cloud naar `localhost`.
 
-Foundry Local kiest ook automatisch de beste build van een model voor je hardware — een CPU-build, een CUDA/GPU-build of een NPU-build — zodat je niet per machine handmatig hoeft te optimaliseren.
+Foundry Local kiest ook automatisch de beste versie van een model voor je hardware — een CPU-versie, CUDA/GPU-versie of NPU-versie — zodat je niet per machine handmatig hoeft te optimaliseren.
 
-### Setup
+### Installatie
 
-Installeer Foundry Local (zie de [documentatie](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) voor jouw besturingssysteem) en controleer vervolgens of het werkt:
+Installeer Foundry Local (raadpleeg de [documentatie](https://learn.microsoft.com/azure/foundry-local/get-started) voor je besturingssysteem) en controleer vervolgens of het werkt:
 
 ```bash
 # Install (example; follow the docs for your platform)
@@ -95,13 +95,13 @@ foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Zodra de service draait heb je een lokale, OpenAI-compatibele endpoint (typisch `http://localhost:PORT/v1`). Het notebook gebruikt `foundry-local-sdk` om het model te downloaden en te laden en om de endpoint zelf te starten, waarna het vanaf de SDK de URL leest zodat je de poort niet hard hoeft te coderen.
+Zodra de service actief is, heb je een lokaal, OpenAI-compatibel eindpunt (meestal `http://localhost:PORT/v1`). Het notebook gebruikt de `foundry-local-sdk` om het model te downloaden en te laden en om het eindpunt zelf te starten. Vervolgens leest het de URL uit de SDK, zodat je de poort niet hard hoeft te coderen.
 
-## Qwen Function Calling: Waarom het belangrijk is
+## Qwen-functieaanroepen: waarom ze belangrijk zijn
 
-Een agent is pas een agent als hij tools kan aanroepen. Veel SLM's kunnen chatten maar produceren onbetrouwbare, malformed tool-aanroepen. **Qwen**-modellen zijn getraind voor function-calling en leveren consequent goed gevormde tool-aanroepstructuren — precies wat een lokaal chatmodel in een lokale *agent* verandert.
+Een agent is pas een agent als deze tools kan aanroepen. Veel SLM's kunnen chatten, maar produceren onbetrouwbare, onjuist opgemaakte toolaanroepen. **Qwen**-modellen zijn getraind voor functieaanroepen en produceren consistent goed opgemaakte toolaanroepstructuren — en juist daardoor wordt een lokaal chatmodel een lokale *agent*.
 
-De flow is de standaard tool-aanroeplus die je al kent, alleen dan on-device:
+De werkwijze is de standaardcyclus voor toolaanroepen die je al kent, maar dan op het apparaat:
 
 ```mermaid
 sequenceDiagram
@@ -118,9 +118,9 @@ sequenceDiagram
 
 ## Lokale RAG
 
-Documentatie zoeken is waar lokale agenten hun waarde bewijzen. In plaats van te hopen dat de SLM je framework-docs heeft onthouden, embed je die docs in een **lokale vectordatabase** en laat je de agent relevante stukken ophalen op aanvraag.
+Documentatie doorzoeken is waar lokale agenten hun waarde bewijzen. In plaats van te hopen dat het SLM de documentatie van je framework heeft onthouden, neem je die documentatie op in een **lokale vectordatabase** en laat je de agent de relevante fragmenten op aanvraag ophalen.
 
-We gebruiken **Chroma**, een embedded vectorstore die in-process draait zonder serverbeheer. De pijplijn is volledig lokaal: lokaal embed-model → lokale vectoren → lokale ophalen → lokale SLM.
+We gebruiken **Chroma**, een ingebedde vectoropslag die binnen het proces draait en geen te beheren server nodig heeft. De hele pijplijn is lokaal: lokaal inbeddingsmodel → lokale vectoren → lokaal ophalen → lokaal SLM.
 
 ```mermaid
 flowchart TB
@@ -132,26 +132,26 @@ flowchart TB
     A --> Ans[Grounded answer]
 ```
 
-Dit is hetzelfde Agentic RAG-patroon als in Les 5 — het enige verschil is dat elke component op je machine draait.
+Dit is hetzelfde Agentic RAG-patroon uit les 5 — het enige verschil is dat elk onderdeel op je machine draait.
 
 ## Lokale MCP-servers
 
-[MCP](../11-agentic-protocols/README.md) is een transport, geen cloudservice. Een MCP-server kan als lokaal proces draaien op `stdio`, en tools aan je agent blootstellen via het standaardprotocol. Zo kun je de groeiende ecosysteem van MCP-servers hergebruiken — bestandsysteemtoegang, git-operaties, database-query's — volledig offline.
+[MCP](../11-agentic-protocols/README.md) is een transportmiddel, geen clouddienst. Een MCP-server kan als lokaal proces op `stdio` draaien en via het standaardprotocol tools aan je agent aanbieden. Zo kun je het groeiende ecosysteem van MCP-servers — toegang tot het bestandssysteem, git-bewerkingen en databasequery's — volledig offline hergebruiken.
 
-De beveiligingshouding is anders dan in de cloud, maar niet afwezig: een lokale MCP-server draait nog steeds met de permissies van jouw gebruiker, dus beperk wat hij mag aanraken (bijvoorbeeld een projectmap, niet je hele thuismap) en behandel de output als input om te valideren.
+De beveiligingssituatie verschilt van die in de cloud, maar is niet afwezig: een lokale MCP-server draait nog steeds met de machtigingen van je gebruiker. Beperk daarom wat de server kan benaderen (een projectmap, niet je volledige thuismap) en behandel de uitvoer als invoer die je moet valideren.
 
-## Hybride cloud-en-lokale patronen
+## Hybride patronen voor cloud en lokaal
 
-Lokaal eerst betekent niet alleen lokaal. Volwassen systemen routeren op gevoeligheid en moeilijkheid:
+Lokaal als uitgangspunt betekent niet uitsluitend lokaal. Volwassen systemen routeren op basis van gevoeligheid en moeilijkheidsgraad:
 
 | Situatie | Waar het draait |
 | --- | --- |
-| Gevoelige code/data, of offline | **Lokale SLM** |
-| Eenvoudige, begrensde taak | **Lokale SLM** (goedkoop, snel) |
-| Moeilijke multi-hop redenering op niet-gevoelige data | **Cloud-model** |
-| Alles, tijdens een storing | **Lokale SLM** (gracieuze degradatie) |
+| Gevoelige code/gegevens of offline gebruik | **Lokaal SLM** |
+| Eenvoudige, afgebakende taak | **Lokaal SLM** (goedkoop, snel) |
+| Moeilijke meerstaps redenering over niet-gevoelige gegevens | **Cloudmodel** |
+| Alles tijdens een storing | **Lokaal SLM** (soepele terugval) |
 
-Dit weerspiegelt het idee van **modelrouting** uit Les 16 — behalve dat een van de "modellen" nu je eigen machine is. Een robuust ontwerp kiest lokaal bij afwezigheid van de cloud, zodat de agent in kwaliteit degrandeert in plaats van compleet faalt.
+Dit weerspiegelt het idee van **modelroutering** uit les 16 — behalve dat een van de 'modellen' nu je eigen machine is. Een robuust ontwerp schakelt over op lokaal wanneer de cloud niet beschikbaar is, zodat de kwaliteit van de agent afneemt in plaats van dat deze helemaal uitvalt.
 
 ```mermaid
 flowchart LR
@@ -164,21 +164,21 @@ flowchart LR
     Cloud --> Out
 ```
 
-## Praktijklab: Een lokale engineering-assistent
+## Praktijkopdracht: een lokale engineeringassistent
 
-Open [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) en werk erdoorheen. Je bouwt een **lokale engineering-assistent** die volledig op je werkstation draait en kan:
+Open [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) en doorloop de stappen. Je bouwt een **lokale engineeringassistent** die volledig op je werkstation draait en het volgende kan:
 
-1. **Tools aanroepen** — via Qwen-function calling met Foundry Local.
-2. **Lokale bestandsbewerkingen uitvoeren** — bestanden in een projectmap opsommen en lezen.
+1. **Tools aanroepen** — via Qwen-functieaanroepen met Foundry Local.
+2. **Lokale bestandsbewerkingen uitvoeren** — bestanden in een projectmap weergeven en lezen.
 3. **Code analyseren** — basisstatistieken over een bronbestand rapporteren.
-4. **Documentatie doorzoeken** — lokale RAG over een docs-map met Chroma.
-5. **MCP gebruiken** — verbinden met een lokale MCP-server (met een nette skip als er geen is geconfigureerd).
+4. **Documentatie doorzoeken** — lokale RAG over een documentatiemap met Chroma.
+5. **MCP gebruiken** — verbinding maken met een lokale MCP-server (met een soepele overslag als er geen is geconfigureerd).
 
-Op geen enkel moment wordt cloud-inferentie gebruikt.
+Er wordt op geen enkel moment inference in de cloud gebruikt.
 
-### Doorloop
+### Stapsgewijze uitleg
 
-De assistent verbindt met Foundry Local via de OpenAI-compatibele endpoint, dus de agent-code lijkt bijna identiek aan die van de cloudlessen — alleen verandert de client:
+De assistent maakt via het OpenAI-compatibele eindpunt verbinding met Foundry Local. Daardoor lijkt de agentcode bijna identiek aan die uit de cloudlessen — alleen de client verandert:
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -197,7 +197,7 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-De tools zijn gewone Python-functies, beperkt tot een projectmap:
+De tools zijn gewone Python-functies die beperkt zijn tot een projectmap:
 
 ```python
 def read_file(path: str) -> str:
@@ -208,18 +208,18 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-Let op de sandbox-check — zelfs lokaal is een tool die willekeurige paden leest een risico. De notebook houdt elke tool beperkt tot één projectroot.
+Let op de sandboxcontrole — zelfs lokaal is een tool die willekeurige paden leest een risico. Het notebook beperkt elke tool tot één projecthoofdmap.
 
-## Kennischeck
+## Kenniscontrole
 
-Test je begrip voordat je doorgaat naar de opdracht.
+Test je begrip voordat je aan de opdracht begint.
 
 **1. Noem twee concrete redenen om een agent lokaal te draaien in plaats van in de cloud.**
 
 <details>
 <summary>Antwoord</summary>
 
-Twee van de volgende: **privacy** (code en data verlaten de machine nooit), **kosten** (geen per-token inferentiekosten), en **offline mogelijkheden** (werkt zonder netwerk — in een vliegtuig, in een beveiligde faciliteit of tijdens een storing). Regelgevende/mededwingingsbeperkingen die het verbieden data buiten het apparaat te sturen zijn een veelvoorkomende oorzaak van de privacyreden.
+Twee van de volgende redenen: **privacy** (code en gegevens verlaten de machine nooit), **kosten** (geen inferentiekosten per token) en **offline mogelijkheden** (werkt zonder netwerk — in een vliegtuig, in een beveiligde faciliteit of tijdens een storing). Regelgeving of nalevingsvereisten die het verzenden van gegevens buiten het apparaat verbieden, zijn een veelvoorkomende reden voor het privacyargument.
 </details>
 
 **2. Wat is de aanbevolen taakverdeling tussen een SLM en zijn tools in een lokale agent, en waarom?**
@@ -227,98 +227,98 @@ Twee van de volgende: **privacy** (code en data verlaten de machine nooit), **ko
 <details>
 <summary>Antwoord</summary>
 
-Laat de SLM **regisseren** (beslissen welke tool aan te roepen is en met welke argumenten) en laat **tools het zware werk doen** (bestanden lezen, docs ophalen, resultaten berekenen). SLM's zijn sterk in begrensde beslissingen zoals toolselectie maar minder in brede kennis en lange multi-hop redenering, dus vertrouwen op tools speelt in op hun sterke punten.
+Laat het SLM **de orkestratie doen** (beslissen welke tool met welke argumenten wordt aangeroepen) en laat de **tools het zware werk verrichten** (bestanden lezen, documentatie ophalen, resultaten berekenen). SLM's zijn sterk in afgebakende beslissingen zoals toolselectie, maar minder sterk in brede kennis en lange meerstaps redeneringen. Door op tools te leunen, benut je hun sterke punten.
 </details>
 
-**3. Wat maakt het mogelijk om cloud-agentcode met Foundry Local opnieuw te gebruiken?**
+**3. Wat maakt het mogelijk om cloudagentcode opnieuw te gebruiken met Foundry Local?**
 
 <details>
 <summary>Antwoord</summary>
 
-Foundry Local biedt een **OpenAI-compatibele HTTP-endpoint**. De OpenAI SDK en de OpenAI-client van het Agent Framework werken ertegen met alleen een wijziging van de `base_url` (en het gebruik van een lokale placeholder API-sleutel). De rest van de agentcode blijft hetzelfde.
+Foundry Local stelt een **OpenAI-compatibel HTTP-eindpunt** beschikbaar. De OpenAI SDK en de OpenAI-client van het Agent Framework werken ermee door alleen `base_url` te wijzigen (en een lokale tijdelijke API-sleutel te gebruiken). De rest van de agentcode blijft hetzelfde.
 </details>
 
-**4. Waarom gebruiken we specifiek een Qwen-function-calling model en niet zomaar een SLM?**
+**4. Waarom gebruiken we specifiek een Qwen-model voor functieaanroepen in plaats van zomaar een SLM?**
 
 <details>
 <summary>Antwoord</summary>
 
-Omdat een agent betrouwbare, goed gevormde **tool-aanroepen** moet produceren. Veel SLM's kunnen chatten maar geven malformed of inconsistente tool-aanroepstructuren. Qwen-modellen zijn getraind voor function calling en produceren consistente tool-aanroepen, wat een lokaal chatmodel in een werkende lokale agent verandert.
+Omdat een agent betrouwbare, goed opgemaakte **toolaanroepen** moet produceren. Veel SLM's kunnen chatten, maar geven onjuist opgemaakte of inconsistente toolaanroepstructuren. Qwen-modellen zijn getraind voor functieaanroepen en produceren consistente toolaanroepen. Daardoor wordt een lokaal chatmodel een werkende lokale agent.
 </details>
 
-**5. Welke componenten draaien er in de lokale RAG-pijplijn op de machine?**
+**5. Welke onderdelen draaien op de machine in de lokale RAG-pijplijn?**
 
 <details>
 <summary>Antwoord</summary>
 
-Alle componenten: het embedding-model, de vectordatabase (Chroma, op schijf), de retrieval-stap, en de SLM. Documenten worden lokaal embedded, lokaal opgeslagen, lokaal opgehaald en lokaal door een model geanalyseerd — geen onderdeel raakt de cloud.
+Alle onderdelen: het inbeddingsmodel, de vectordatabase (Chroma, op schijf), de ophaalstap en het SLM. Documenten worden lokaal ingebed, lokaal opgeslagen en lokaal opgehaald; vervolgens redeneert een lokaal model erover — geen enkel onderdeel maakt verbinding met de cloud.
 </details>
 
-**6. Een lokale MCP-server draait op je machine. Maakt dat het automatisch veilig? Welke voorzorgsmaatregel moet je nog nemen?**
+**6. Een lokale MCP-server draait op je machine. Betekent dat automatisch dat deze veilig is? Welke voorzorgsmaatregel moet je nog steeds nemen?**
 
 <details>
 <summary>Antwoord</summary>
 
-Nee. Een lokale MCP-server draait met de permissies van jouw gebruiker, dus hij kan alles aanraken wat jij kunt. Beperk het tot wat nodig is (bijvoorbeeld één projectmap, geen volledige thuismap) en behandel de outputs als input om te valideren voordat je erop handelt.
+Nee. Een lokale MCP-server draait met de machtigingen van je gebruiker en kan dus alles benaderen waar jij bij kunt. Beperk de toegang tot wat nodig is (bijvoorbeeld één projectmap in plaats van je volledige thuismap) en behandel de uitvoer als invoer die je moet valideren voordat je ernaar handelt.
 </details>
 
-**7. Beschrijf een zinvolle hybride routeringsregel die een lokaal model omvat.**
+**7. Beschrijf een verstandige routeringsregel voor een hybride systeem met een lokaal model.**
 
 <details>
 <summary>Antwoord</summary>
 
-Router gevoelige of offline verzoeken naar de lokale SLM; router eenvoudige begrensde taken naar de lokale SLM voor snelheid en kostenbesparing; router moeilijke multi-hop redenering op niet-gevoelige data naar een cloudmodel; en val terug op de lokale SLM als de cloud niet beschikbaar is, zodat de agent gracieus degradeert in plaats van faalt. Dit is modelrouting (Les 16) met de lokale machine als een van de modellen.
+Stuur gevoelige verzoeken of offline verzoeken naar het lokale SLM; stuur eenvoudige, afgebakende taken naar het lokale SLM voor snelheid en lage kosten; stuur moeilijke meerstaps redeneringen over niet-gevoelige gegevens naar een cloudmodel; en schakel over op het lokale SLM als de cloud niet beschikbaar is, zodat de kwaliteit van de agent geleidelijk afneemt in plaats van dat deze uitvalt. Dit is modelroutering (les 16), waarbij de lokale machine een van de modellen is.
 </details>
 
-**8. Wat is een realistisch minimum voor het RAM-geheugen om de lokale agent in deze les te draaien, en wat levert meer RAM je op?**
+**8. Wat is een realistische minimale hoeveelheid RAM voor het draaien van de lokale agent in deze les, en wat levert meer RAM op?**
 
 <details>
 <summary>Antwoord</summary>
 
-Rond **8 GB** is een realistisch minimum; 16 GB+ is comfortabel. Meer RAM laat je grotere, capabelere modellen draaien en houdt meer context in het geheugen. Een GPU of NPU versnelt inferentie maar is niet vereist — Foundry Local kiest een CPU-build als er geen accelerator beschikbaar is.
+Ongeveer **8 GB** is een realistisch minimum; 16 GB of meer is comfortabel. Met meer RAM kun je grotere, capabelere modellen draaien en meer context in het geheugen houden. Een GPU of NPU versnelt inference, maar is niet vereist — Foundry Local kiest een CPU-versie als er geen accelerator beschikbaar is.
 </details>
 
 ## Opdracht
 
-Breid de lokale engineering-assistent uit tot een **lokale documentatiereviewer** voor een klein project naar keuze (gebruik eventueel een lesmap uit deze repo).
+Breid de lokale engineeringassistent uit tot een **lokale documentatiereviewer** voor een klein project naar keuze (gebruik gerust een van de lesmappen in deze repository).
 
-Je inzending moet:
+Je inzending moet het volgende bevatten:
 
-1. **Een echte docs/code-map indexeren** in Chroma (minimaal vijf bestanden).
-2. **Voeg een `find_todos` tool toe** die het project scant op `TODO`/`FIXME` opmerkingen en deze teruggeeft met bestandsnaam en regelnummer — met dezelfde sandbox-controle als `read_file`.
-3. **Stel de agent drie vragen** die het dwingen tools te combineren: één pure RAG-vraag, één die het lezen van een specifiek bestand vereist, en één die het vinden van TODOs vereist.
-4. **Meet het**: tijd elke van de drie reacties en noteer deze in een markdown-cel. Geef commentaar of de latentie acceptabel is voor jouw beoogde workflow.
+1. **Een echte map met documentatie/code indexeren** in Chroma (ten minste vijf bestanden).
+2. **Voeg een `find_todos`-tool toe** die het project doorzoekt naar opmerkingen met `TODO`/`FIXME` en deze retourneert met bestands- en regelnummer — met behoud van dezelfde sandboxcontrole als `read_file`.
+3. **Stel de agent drie vragen** die hem dwingen tools te combineren: één pure RAG-vraag, één waarvoor een specifiek bestand moet worden gelezen en één waarvoor TODO's moeten worden gevonden.
+4. **Meet het**: meet de tijd van elk van de drie antwoorden en noteer die in een markdown-cel. Geef aan of de latentie acceptabel is voor de workflow die je voor ogen hebt.
 
-Schrijf dan een korte alinea over **wat je naar de cloud zou verplaatsen en wat je lokaal zou houden** voor deze reviewer, en waarom. Je wordt beoordeeld op of de lokale componenten correct aan elkaar gekoppeld zijn en of je hybride redenering logisch is — niet op de modelkwaliteit.
+Schrijf vervolgens een korte alinea over **wat je naar de cloud zou verplaatsen en wat je lokaal zou houden** voor deze beoordelaar, en waarom. Je wordt beoordeeld op de vraag of de lokale componenten correct met elkaar zijn verbonden en of je hybride redenering steekhoudend is — niet op de kwaliteit van het model.
 
 ## Samenvatting
 
-In deze les bouwde je een agent die volledig op je eigen machine draait:
+In deze les heb je een agent gebouwd die volledig op je eigen computer draait:
 
-- **SLM's** ruilen breedte in voor privacy, kosten en offline werking — en blinken uit wanneer ze **tools orkestreren** in plaats van alle kennis zelf te dragen.
-- **Foundry Local** levert modellen op het apparaat achter een **OpenAI-compatibele endpoint**, zodat je cloud agentcode met een regelwijziging overgedragen kan worden.
-- **Qwen functie-aanroepmodellen** maken betrouwbare lokale tool-aanroepen — en daarmee lokale *agents* — mogelijk.
-- **Lokale RAG** (Chroma) en **lokale MCP** geven de agent mogelijkheden zonder het apparaat te verlaten.
-- **Hybride patronen** laten je routeren op gevoeligheid en moeilijkheid, met lokaal als een elegante fallback.
+- **SLM's** ruilen breedte in voor privacy, lagere kosten en offline werking — en blinken uit wanneer ze **tools orkestreren** in plaats van alle kennis zelf te bevatten.
+- **Foundry Local** voert modellen op het apparaat uit achter een **OpenAI-compatibel eindpunt**, zodat je cloudagentcode met één regelwijziging kan worden overgezet.
+- **Qwen-modellen voor functieaanroepen** maken betrouwbare lokale toolaanroepen — en daarmee lokale *agents* — mogelijk.
+- **Lokale RAG** (Chroma) en **lokale MCP** geven de agent mogelijkheden zonder dat gegevens de computer verlaten.
+- **Hybride patronen** laten je routeren op basis van gevoeligheid en moeilijkheidsgraad, met lokaal als soepele terugvaloptie.
 
-Dit voltooit de deploymentscyclus: Les 16 schaalde agents op naar Microsoft Foundry, en deze les schaalde ze af naar een enkele werkplek. De volgende les richt zich op het veilig houden van gedeployde agents.
+Hiermee is de implementatiereeks afgerond: les 16 schaalde agents op naar Microsoft Foundry, en deze les schaalde ze terug naar één werkstation. De volgende les gaat over het beveiligen van geïmplementeerde agents.
 
 ## Aanvullende bronnen
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Microsoft Foundry Local documentatie</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry documentatie</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Documentatie van Microsoft Foundry Local</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Documentatie van Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen functie-aanroep documentatie</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Documentatie over functieaanroepen van Qwen</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
-- <a href="https://docs.trychroma.com/" target="_blank">Chroma vectordatabase</a>
+- <a href="https://docs.trychroma.com/" target="_blank">Chroma-vector database</a>
 
 ## Vorige les
 
-[Scalabele agents deployen](../16-deploying-scalable-agents/README.md)
+[Schaalbare agents implementeren](../16-deploying-scalable-agents/README.md)
 
 ## Volgende les
 
-[AI Agents beveiligen](../18-securing-ai-agents/README.md)
+[AI-agents beveiligen](../18-securing-ai-agents/README.md)
 
 ---
 

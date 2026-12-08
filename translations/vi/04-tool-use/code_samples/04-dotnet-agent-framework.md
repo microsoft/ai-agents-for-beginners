@@ -1,107 +1,109 @@
-# 🛠️ Sử Dụng Công Cụ Nâng Cao với Azure OpenAI (Responses API) (.NET)
+# 🛠️ Sử dụng công cụ nâng cao với Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Mục Tiêu Học Tập
+## 📋 Mục tiêu học tập
 
-Sổ tay này trình bày các mẫu tích hợp công cụ cấp doanh nghiệp sử dụng Microsoft Agent Framework trong .NET với Azure OpenAI (Responses API). Bạn sẽ học cách xây dựng các đại lý tinh vi với nhiều công cụ chuyên biệt, tận dụng kiểu mạnh của C# và các tính năng doanh nghiệp của .NET.
+Notebook này trình bày các mẫu tích hợp công cụ cấp doanh nghiệp bằng Microsoft Agent Framework trong .NET với Microsoft Foundry (Responses API). Bạn sẽ học cách xây dựng các agent tinh vi với nhiều công cụ chuyên biệt, tận dụng kiểu mạnh của C# và các tính năng dành cho doanh nghiệp của .NET.
 
-### Khả Năng Công Cụ Nâng Cao Bạn Sẽ Thành Thạo
+### Các khả năng nâng cao của công cụ bạn sẽ thành thạo
 
-- 🔧 **Kiến Trúc Đa Công Cụ**: Xây dựng các đại lý với nhiều khả năng chuyên biệt
-- 🎯 **Thực Thi Công Cụ An Toàn Kiểu**: Tận dụng kiểm tra thời gian biên dịch của C#
-- 📊 **Mẫu Công Cụ Cấp Doanh Nghiệp**: Thiết kế công cụ sẵn sàng sản xuất và xử lý lỗi
-- 🔗 **Kết Hợp Công Cụ**: Kết hợp các công cụ cho quy trình công việc kinh doanh phức tạp
+- 🔧 **Kiến trúc đa công cụ**: Xây dựng agent với nhiều khả năng chuyên biệt
+- 🎯 **Thực thi công cụ an toàn về kiểu**: Tận dụng khả năng xác thực tại thời điểm biên dịch của C#
+- 📊 **Mẫu công cụ dành cho doanh nghiệp**: Thiết kế công cụ sẵn sàng cho môi trường sản xuất và xử lý lỗi
+- 🔗 **Kết hợp công cụ**: Kết hợp các công cụ cho quy trình nghiệp vụ phức tạp
 
-## 🎯 Lợi Ích Kiến Trúc Công Cụ .NET
+## 🎯 Lợi ích của kiến trúc công cụ .NET
 
-### Tính Năng Công Cụ Cấp Doanh Nghiệp
+### Tính năng công cụ dành cho doanh nghiệp
 
-- **Kiểm Tra Thời Gian Biên Dịch**: Kiểu mạnh đảm bảo tính đúng đắn tham số công cụ
-- **Tiêm Phụ Thuộc**: Tích hợp container IoC cho quản lý công cụ
-- **Mẫu Async/Await**: Thực thi công cụ không chặn với quản lý tài nguyên hợp lý
-- **Ghi Nhật Ký Cấu Trúc**: Tích hợp ghi nhật ký sẵn có để theo dõi thực thi công cụ
+- **Xác thực tại thời điểm biên dịch**: Kiểu mạnh đảm bảo tính chính xác của tham số công cụ
+- **Dependency Injection**: Tích hợp bộ chứa IoC để quản lý công cụ
+- **Mẫu Async/Await**: Thực thi công cụ không chặn với khả năng quản lý tài nguyên phù hợp
+- **Ghi nhật ký có cấu trúc**: Tích hợp ghi nhật ký tích hợp sẵn để giám sát quá trình thực thi công cụ
 
-### Mẫu Sẵn Sàng Sản Xuất
+### Các mẫu sẵn sàng cho môi trường sản xuất
 
-- **Xử Lý Ngoại Lệ**: Quản lý lỗi toàn diện với ngoại lệ kiểu mạnh
-- **Quản Lý Tài Nguyên**: Mẫu xử lý hủy đúng cách và quản lý bộ nhớ
-- **Giám Sát Hiệu Suất**: Đếm số liệu và bộ đếm hiệu suất sẵn có
-- **Quản Lý Cấu Hình**: Cấu hình an toàn kiểu với xác thực
+- **Xử lý ngoại lệ**: Quản lý lỗi toàn diện với các ngoại lệ có kiểu
+- **Quản lý tài nguyên**: Các mẫu giải phóng tài nguyên và quản lý bộ nhớ phù hợp
+- **Giám sát hiệu suất**: Các chỉ số và bộ đếm hiệu suất tích hợp sẵn
+- **Quản lý cấu hình**: Cấu hình an toàn về kiểu với xác thực
 
-## 🔧 Kiến Trúc Kỹ Thuật
+## 🔧 Kiến trúc kỹ thuật
 
-### Thành Phần Công Cụ Cốt Lõi .NET
+### Các thành phần công cụ .NET cốt lõi
 
-- **Microsoft.Extensions.AI**: Lớp trừu tượng công cụ hợp nhất
+- **Microsoft.Extensions.AI**: Lớp trừu tượng công cụ thống nhất
 - **Microsoft.Agents.AI**: Điều phối công cụ cấp doanh nghiệp
-- **Azure OpenAI (Responses API)**: Client API hiệu năng cao với pool kết nối
+- **Microsoft Foundry (Responses API)**: Ứng dụng khách API hiệu suất cao với khả năng gộp kết nối
 
-### Quy Trình Thực Thi Công Cụ
+### Quy trình thực thi công cụ
 
 ```mermaid
 graph LR
-    A[Yêu Cầu Người Dùng] --> B[Phân Tích Đại Lý]
-    B --> C[Lựa Chọn Công Cụ]
-    C --> D[Xác Thực Loại]
-    B --> E[Ràng Buộc Tham Số]
-    E --> F[Thực Thi Công Cụ]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Xử Lý Kết Quả]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Phản Hồi]
+    G --> H[Response]
 ```
 
-## 🛠️ Danh Mục & Mẫu Công Cụ
+## 🛠️ Danh mục và mẫu công cụ
 
-### 1. **Công Cụ Xử Lý Dữ Liệu**
+### 1. **Công cụ xử lý dữ liệu**
 
-- **Xác Thực Đầu Vào**: Kiểu mạnh với chú thích dữ liệu
-- **Phép Biến Đổi**: Chuyển đổi và định dạng dữ liệu an toàn kiểu
-- **Logic Kinh Doanh**: Công cụ tính toán và phân tích theo lĩnh vực
-- **Định Dạng Đầu Ra**: Tạo phản hồi có cấu trúc
+- **Xác thực đầu vào**: Kiểu mạnh với chú giải dữ liệu
+- **Thao tác chuyển đổi**: Chuyển đổi và định dạng dữ liệu an toàn về kiểu
+- **Logic nghiệp vụ**: Công cụ tính toán và phân tích theo miền cụ thể
+- **Định dạng đầu ra**: Tạo phản hồi có cấu trúc
 
-### 2. **Công Cụ Tích Hợp** 
+### 2. **Công cụ tích hợp** 
 
-- **Kết Nối API**: Tích hợp dịch vụ RESTful với HttpClient
-- **Công Cụ Cơ Sở Dữ Liệu**: Tích hợp Entity Framework cho truy cập dữ liệu
-- **Thao Tác Tập Tin**: Thao tác an toàn trên hệ thống tập tin với xác thực
-- **Dịch Vụ Bên Ngoài**: Mẫu tích hợp dịch vụ bên thứ ba
+- **Bộ kết nối API**: Tích hợp dịch vụ RESTful bằng HttpClient
+- **Công cụ cơ sở dữ liệu**: Tích hợp Entity Framework để truy cập dữ liệu
+- **Thao tác tệp**: Thao tác hệ thống tệp an toàn với xác thực
+- **Dịch vụ bên ngoài**: Các mẫu tích hợp dịch vụ của bên thứ ba
 
-### 3. **Công Cụ Tiện Ích**
+### 3. **Công cụ tiện ích**
 
-- **Xử Lý Văn Bản**: Tiện ích thao tác và định dạng chuỗi
-- **Thao Tác Ngày/Giờ**: Tính toán ngày/giờ theo văn hóa
-- **Công Cụ Toán Học**: Tính toán chính xác và thao tác thống kê
-- **Công Cụ Xác Thực**: Xác thực quy tắc kinh doanh và kiểm tra dữ liệu
+- **Xử lý văn bản**: Các tiện ích thao tác và định dạng chuỗi
+- **Thao tác ngày/giờ**: Tính toán ngày/giờ phù hợp với thiết lập văn hóa
+- **Công cụ toán học**: Các phép tính chính xác và thao tác thống kê
+- **Công cụ xác thực**: Xác thực quy tắc nghiệp vụ và kiểm tra dữ liệu
 
-Sẵn sàng xây dựng đại lý cấp doanh nghiệp với khả năng công cụ mạnh mẽ và an toàn kiểu trong .NET? Hãy kiến trúc các giải pháp chuyên nghiệp nào! 🏢⚡
+Bạn đã sẵn sàng xây dựng các agent cấp doanh nghiệp với những khả năng công cụ mạnh mẽ, an toàn về kiểu trong .NET chưa? Hãy cùng thiết kế một số giải pháp chuyên nghiệp! 🏢⚡
 
-## 🚀 Bắt Đầu
+## 🚀 Bắt đầu
 
-### Yêu Cầu Tiền Đề
+Các agent trong ví dụ này chạy trong tiến trình. Chúng gọi Responses API của dự án để suy luận mô hình; chúng không phải là các phiên bản agent được đăng ký trong Foundry. Các gói SDK được ghim phiên bản đánh dấu một số kiểu Responses và công cụ là thử nghiệm; các ví dụ chủ động cho phép rõ ràng những chẩn đoán đó.
 
-- [Bộ SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) hoặc cao hơn
-- Một [đăng ký Azure](https://azure.microsoft.com/free/) với tài nguyên Azure OpenAI và triển khai mô hình
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — đăng nhập với `az login`
+### Điều kiện tiên quyết
 
-### Biến Môi Trường Cần Thiết
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) trở lên
+- Một [gói đăng ký Azure](https://azure.microsoft.com/free/) có dự án Microsoft Foundry và một bản triển khai mô hình hỗ trợ Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — đăng nhập bằng `az login`
+
+### Các biến môi trường bắt buộc
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Sau đó đăng nhập để AzureCliCredential có thể lấy token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Sau đó đăng nhập để AzureCliCredential có thể lấy token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Mã Ví Dụ
+### Mã mẫu
 
 Để chạy ví dụ mã,
 
@@ -117,124 +119,7 @@ Hoặc sử dụng dotnet CLI:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Xem [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) cho mã đầy đủ.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Xem [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) để biết mã hoàn chỉnh.
 
 ---
 

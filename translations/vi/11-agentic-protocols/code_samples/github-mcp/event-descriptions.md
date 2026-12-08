@@ -1,183 +1,183 @@
-## Tên sự kiện: Xây dựng ứng dụng code-first của bạn với Dịch vụ Microsoft Foundry Agent (cung cấp cho khu vực EMEA/US)
+## Tên sự kiện: Xây dựng ứng dụng ưu tiên mã với Microsoft Foundry Agent Service (chương trình EMEA/US)
 
 ## Mô tả
 
-Dịch vụ Microsoft Foundry Agent là sự kết hợp liền mạch giữa dịch vụ và SDK giúp đơn giản hóa việc phát triển các giải pháp AI mạnh mẽ. Trong buổi hội thảo này, bạn sẽ học cách xây dựng agent AI theo kiểu code-first của riêng bạn với Azure, có thể trả lời câu hỏi, thực hiện phân tích dữ liệu và tích hợp các nguồn dữ liệu bên ngoài. Bạn cũng sẽ khám phá các kiến trúc phức tạp hơn, bao gồm nhiều agent làm việc cùng nhau.
+Microsoft Foundry Agent Service là sự kết hợp liền mạch giữa dịch vụ và SDK, giúp đơn giản hóa quá trình phát triển các giải pháp mạnh mẽ dựa trên AI. Trong phiên này, bạn sẽ tìm hiểu cách xây dựng tác nhân AI ưu tiên mã của riêng mình với Azure, có thể trả lời câu hỏi, phân tích dữ liệu và tích hợp các nguồn dữ liệu bên ngoài. Bạn cũng sẽ khám phá các kiến trúc phức tạp hơn, bao gồm nhiều tác nhân phối hợp cùng nhau.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Tên sự kiện: Chuyển đổi Quy trình Kinh doanh với AI đa agent sử dụng Semantic Kernel
+## Tên sự kiện: Chuyển đổi quy trình kinh doanh bằng AI đa tác nhân sử dụng Semantic Kernel
 
 ## Mô tả
 
-Khám phá sức mạnh của hệ thống AI đa agent thông qua các minh họa trực tiếp và học tập thực hành với các mẫu bao gồm nhóm trò chuyện, phản ánh, bộ chọn và bầy đàn. Tận dụng Khung Quy trình Semantic Kernel để tự động hóa và mở rộng các quy trình kinh doanh quan trọng, từ hỗ trợ khách hàng đến quản lý dự án sử dụng Python.
+Khám phá sức mạnh của các hệ thống AI đa tác nhân qua những buổi trình diễn trực tiếp và trải nghiệm thực hành với các mẫu như trò chuyện nhóm, phản tư, bộ chọn và bầy đàn. Tận dụng Semantic Kernel Process Framework để tự động hóa và mở rộng quy mô các quy trình kinh doanh quan trọng, từ hỗ trợ khách hàng đến quản lý dự án bằng Python
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Tên sự kiện: Xây dựng Ứng dụng Agent với AutoGen v0.4
+## Tên sự kiện: Xây dựng ứng dụng tác tử bằng AutoGen v0.4
 
 ## Mô tả
 
-Bắt đầu xây dựng các agent và các nhóm multi-agent sử dụng AutoGen v0.4. Chúng tôi sẽ trình bày tổng quan về kiến trúc mới của AutoGen v0.4 và hướng dẫn bạn cách xây dựng một nhóm multi-agent với giao diện người dùng dựa trên web.
+Bắt đầu xây dựng các tác tử và nhóm đa tác nhân bằng AutoGen v0.4. Chúng ta sẽ giới thiệu tổng quan về kiến trúc AutoGen v0.4 mới và hướng dẫn bạn cách xây dựng một nhóm đa tác nhân với giao diện người dùng trên web.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Tên sự kiện: Phát triển Prototype Agent AI với Mô hình GitHub
+## Tên sự kiện: Tạo nguyên mẫu tác tử AI với GitHub Models
 
 ## Mô tả
 
-Nhờ có Mô hình GitHub, tất cả những gì bạn cần để xây dựng Agent AI đầu tiên là một tài khoản GitHub! Mô hình GitHub bao gồm các mô hình mạnh mẽ như OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1, và nhiều hơn nữa, sẵn sàng để thử trong sân chơi hoặc trong mã của bạn.
-Trong buổi hội thảo này, chúng tôi sẽ trình bày cách kết nối với Mô hình GitHub từ Python, sau đó xây dựng các agent sử dụng các gói Python phổ biến như PydanticAI, AutoGen và Semantic Kernel.
-Bạn có thể theo dõi trực tiếp trong GitHub Codespaces hoặc thử các ví dụ bất cứ lúc nào sau buổi hội thảo.
+Nhờ GitHub Models, tất cả những gì bạn cần để xây dựng Tác tử AI đầu tiên là một tài khoản GitHub! GitHub Models bao gồm các mô hình mạnh mẽ như OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 và nhiều mô hình khác, sẵn sàng để bạn dùng thử trong playground hoặc trong mã của mình.
+Trong phiên này, chúng tôi sẽ trình diễn cách kết nối với GitHub Models từ Python, sau đó xây dựng các tác tử bằng những gói Python phổ biến như PydanticAI, AutoGen và Semantic Kernel.
+Bạn có thể làm theo trực tiếp trong GitHub Codespaces hoặc tự thử các ví dụ bất cứ lúc nào sau phiên này.
 
-> **Lưu ý:** Mô hình GitHub đã bị ngưng hỗ trợ (sẽ ngừng từ tháng 7 năm 2026). Không sử dụng Mô hình GitHub cho các dự án mới — hãy sử dụng các mô hình của **Microsoft Foundry** thay thế.
+> **Lưu ý về bản ghi đã lưu trữ:** GitHub Models đã ngừng hoạt động vào tháng 7 năm 2026. Sự kiện này mô tả một tích hợp trong quá khứ; hãy sử dụng các mô hình **Microsoft Foundry** cho những dự án hiện tại.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Tên sự kiện: Xây dựng agent với đội quân mô hình từ danh mục mô hình Azure AI
+## Tên sự kiện: Xây dựng tác tử với một đội quân mô hình từ danh mục mô hình Azure AI
 
 ## Mô tả
 
-Danh mục mô hình Azure AI cung cấp nhiều mô hình đa dạng, với các kỹ năng và khả năng khác nhau. Trong khi sử dụng một mô hình có sẵn để bắt đầu, các nhà phát triển khi áp dụng các quy trình phức tạp hơn có thể tận dụng các mô hình chuyên biệt để thực hiện công việc trong nền tảng họ chọn. Trong bài thuyết trình này, chúng tôi sẽ trình bày các dịch vụ trong danh mục mô hình, và cách bạn có thể xây dựng các agent dựa trên một đội quân mô hình - mà không tốn kém quá nhiều.
+Danh mục mô hình Azure AI cung cấp nhiều loại mô hình với các kỹ năng và khả năng khác nhau. Khi bắt đầu bằng một mô hình có sẵn, các nhà phát triển có thể tận dụng những mô hình chuyên biệt để thực hiện công việc trong framework mà họ chọn khi sử dụng các quy trình phức tạp hơn. Trong bài thuyết trình này, chúng ta sẽ tìm hiểu về các dịch vụ trong danh mục mô hình và cách bạn có thể xây dựng các tác tử dựa trên một đội quân mô hình—mà không tốn quá nhiều chi phí.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Tên sự kiện: API đa agent với LangGraph và Azure Cosmos DB
+## Tên sự kiện: API đa tác nhân với LangGraph và Azure Cosmos DB
 
 ## Mô tả
 
-Sự phát triển của các ứng dụng AI đa agent đang thay đổi cách chúng ta xây dựng hệ thống thông minh - nhưng làm thế nào để kiến trúc chúng đáp ứng được khả năng mở rộng và hiệu năng thực tế? Trong buổi hội thảo này, chúng tôi sẽ đi sâu vào ứng dụng đa agent cấp sản xuất được xây dựng với LangGraph cho việc điều phối agent, FastAPI cho lớp API, và Azure Cosmos DB là nền tảng quản lý trạng thái, lưu trữ vector, và dữ liệu giao dịch.
+Sự phát triển của các ứng dụng AI đa tác nhân đang thay đổi cách chúng ta xây dựng các hệ thống thông minh—nhưng làm thế nào để thiết kế kiến trúc nhằm đáp ứng khả năng mở rộng và hiệu năng trong thực tế? Trong phiên này, chúng ta sẽ tìm hiểu sâu về một ứng dụng đa tác nhân cấp sản xuất được xây dựng bằng LangGraph để điều phối tác nhân, FastAPI làm lớp API và Azure Cosmos DB làm nền tảng cho việc quản lý trạng thái, lưu trữ vector và dữ liệu giao dịch.
 
-Qua việc giải thích mã chi tiết, bạn sẽ thấy cách thiết kế và triển khai một quy trình làm việc điều phối bởi agent tích hợp hàm tạo tăng cường truy xuất (RAG), nhớ lâu dài, và chuyển đổi trạng thái động. Chúng tôi sẽ trình bày:
+Qua phần hướng dẫn chi tiết về mã, bạn sẽ thấy cách thiết kế và triển khai quy trình do tác nhân điều khiển, tích hợp liền mạch khả năng tạo sinh tăng cường truy xuất (RAG), duy trì bộ nhớ và chuyển đổi trạng thái động. Chúng ta sẽ đề cập đến:
 
-Hợp tác agent với LangGraph cho lý luận có cấu trúc
-Lưu trữ lịch sử chat theo thời gian thực sử dụng Azure Cosmos DB - cơ sở dữ liệu tương tự dùng cho lịch sử chat trong ChatGPT, ứng dụng agent AI phát triển nhanh nhất trong lịch sử
-Tìm kiếm vector để truy xuất kiến thức với hỗ trợ embeddings nguyên bản của Cosmos DB
-Khả năng async của FastAPI để giữ tương tác nhanh nhạy và có thể mở rộng
-Cuối buổi hội thảo, bạn sẽ có một bản thiết kế rõ ràng để xây dựng và triển khai các ứng dụng đa agent có thể mở rộng, bản địa trên đám mây tận dụng sức mạnh của AI hiện đại và hạ tầng điện toán đám mây. Dù bạn là kỹ sư AI, kiến trúc sư đám mây hay nhà phát triển Python, bài nói chuyện này sẽ cung cấp cho bạn những kiến thức thực tế và các mẫu đã kiểm nghiệm để xây dựng thế hệ ứng dụng AI tiên tiến.
+Sự cộng tác giữa các tác nhân với LangGraph để suy luận có cấu trúc
+Lưu trữ lịch sử trò chuyện theo thời gian thực bằng Azure Cosmos DB—cùng cơ sở dữ liệu đang vận hành lịch sử trò chuyện trong ChatGPT, ứng dụng tác tử AI phát triển nhanh nhất trong lịch sử
+Tìm kiếm vector để truy xuất kiến thức với khả năng hỗ trợ embedding tích hợp sẵn của Cosmos DB
+Các khả năng bất đồng bộ của FastAPI giúp duy trì khả năng phản hồi và mở rộng quy mô tương tác
+Khi kết thúc phiên này, bạn sẽ có bản thiết kế rõ ràng để xây dựng và triển khai các ứng dụng đa tác nhân có khả năng mở rộng, cloud-native của riêng mình, khai thác sức mạnh của AI hiện đại và cơ sở hạ tầng đám mây. Dù bạn là kỹ sư AI, kiến trúc sư đám mây hay nhà phát triển Python, buổi nói chuyện này sẽ trang bị cho bạn những hiểu biết thực tiễn và các mẫu đã được kiểm chứng để xây dựng thế hệ ứng dụng tiếp theo được hỗ trợ bởi AI
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## Tên sự kiện: Agent AI đầu tiên của bạn bằng JS với Dịch vụ Microsoft Foundry Agent
+## Tên sự kiện: Tạo tác tử AI đầu tiên bằng JS với Microsoft Foundry Agent Service
 
 ## Mô tả
 
-Học cách xây dựng agent AI đầu tiên của bạn sử dụng SDK JavaScript cho Dịch vụ Microsoft Foundry Agent, một nền tảng quản lý hoàn chỉnh giúp phát triển dễ dàng. Bạn sẽ thấy cách thiết lập, kết nối các công cụ như Azure AI Search, và triển khai một agent đơn giản trả lời câu hỏi. Với bản demo trực tiếp, bạn sẽ khám phá cách gọi công cụ tự động và quản lý trạng thái giúp đơn giản hóa quá trình. Phù hợp cho người mới bắt đầu, phiên này cung cấp cho bạn các bước thực tiễn và mẹo để tự tin bắt đầu hành trình agent AI.
+Tìm hiểu cách xây dựng tác tử AI đầu tiên bằng JavaScript SDK cho Microsoft Foundry Agent Service, một nền tảng được quản lý hoàn toàn giúp việc phát triển trở nên dễ dàng. Bạn sẽ thấy cách thiết lập dịch vụ, kết nối các công cụ như Azure AI Search và triển khai một tác tử trả lời câu hỏi đơn giản. Qua phần trình diễn trực tiếp, bạn sẽ khám phá cách gọi công cụ tự động và quản lý trạng thái giúp đơn giản hóa quy trình. Phiên này rất phù hợp cho người mới bắt đầu, cung cấp các bước thực hành và mẹo để bạn tự tin khởi đầu hành trình xây dựng tác tử AI.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Tên sự kiện: Prompting là lập trình mới: Gặp GenAIScript
+## Tên sự kiện: Viết prompt là lập trình kiểu mới: Làm quen với GenAIScript
 
 ## Mô tả
 
-jQuery từng làm việc phát triển web dễ dàng hơn bằng cách trừu tượng hóa những phức tạp, cho phép nhà phát triển tập trung xây dựng thay vì đối phó lỗi trình duyệt. Ngày nay, phát triển AI cũng đối mặt thách thức tương tự. Các mẫu mới liên tục xuất hiện và việc bắt kịp có thể quá tải, đặc biệt khi các công cụ AI—nhất là dạng agent—trở nên mạnh mẽ và phức tạp hơn. Nếu bạn có thể tận dụng các khả năng AI tiên tiến để tự động hóa công việc dùng các trừu tượng JavaScript đơn giản, quen thuộc? Giới thiệu GenAIScript—cách tích hợp AI vào quy trình làm việc một cách dễ dàng, coi prompt như các đoạn mã tái sử dụng. Trong bài nói chuyện này, chúng tôi sẽ khám phá cách GenAIScript làm cho các agent tự động hóa AI trực quan như viết JavaScript, giúp bạn tinh giản công việc lặp đi lặp lại mà không cần kiến thức AI sâu.
+jQuery từng giúp phát triển web dễ dàng hơn bằng cách trừu tượng hóa những phức tạp, cho phép nhà phát triển tập trung xây dựng thay vì phải vật lộn với những điểm khác biệt của trình duyệt. Ngày nay, quá trình phát triển AI đang đối mặt với thách thức tương tự. Các mẫu mới liên tục xuất hiện và việc theo kịp có thể khiến bạn choáng ngợp, đặc biệt khi các công cụ AI—nhất là công cụ mang tính tác tử—ngày càng mạnh mẽ và phức tạp. Nếu bạn có thể tận dụng những khả năng AI tiên tiến nhất để tự động hóa các tác vụ bằng những lớp trừu tượng JavaScript đơn giản, quen thuộc thì sao? Hãy khám phá GenAIScript—một cách tích hợp AI vào quy trình làm việc dễ dàng, coi prompt như những đoạn mã có thể tái sử dụng. Trong buổi nói chuyện này, chúng ta sẽ tìm hiểu cách GenAIScript giúp việc tạo tác tử tự động hóa bằng AI trở nên trực quan như viết JavaScript, hỗ trợ bạn tinh giản công việc lặp đi lặp lại mà không cần chuyên môn sâu về AI.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Tên sự kiện: Các agent được tăng cường kiến thức với LlamaIndex.TS
+## Tên sự kiện: Tác tử được tăng cường kiến thức với LlamaIndex.TS
 
 ## Mô tả
 
-LlamaIndex nổi tiếng với việc giúp xây dựng Retrieval-Augmented Generation (RAG) dễ dàng, nhưng framework của chúng tôi còn giúp xây dựng các agent và hệ thống đa agent dễ dàng! Trong buổi hội thảo này, chúng tôi sẽ giới thiệu Workflows, khối xây dựng cơ bản để tạo hệ thống agent, và xây dựng một agent sử dụng RAG cùng các công cụ khác.
+LlamaIndex nổi tiếng vì giúp dễ dàng xây dựng hệ thống tạo sinh tăng cường truy xuất (RAG), nhưng framework của chúng tôi cũng giúp việc xây dựng tác tử và hệ thống đa tác nhân trở nên dễ dàng! Trong phiên này, chúng tôi sẽ giới thiệu Workflows, khối cấu thành cơ bản để xây dựng hệ thống tác tử, đồng thời xây dựng một tác tử sử dụng RAG và các công cụ khác.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## Tên sự kiện: Agent AI cho Java dùng Microsoft Foundry và GitHub Copilot
+## Tên sự kiện: Tác tử AI cho Java với Microsoft Foundry và GitHub Copilot
 
 ## Mô tả
 
-Trong buổi hội thảo này, chúng tôi sẽ chỉ cho bạn cách nhúng các khả năng Agent AI nâng cao vào ứng dụng Java của bạn sử dụng Microsoft Foundry, bao gồm cách xác định mục tiêu dự án và thử nghiệm các mô hình, cũng như triển khai giải pháp sẵn sàng sản xuất một cách an toàn và quy mô. Trong quá trình này, bạn sẽ học cách GitHub Copilot (trong IntelliJ, VS Code, và Eclipse) giúp tăng tốc lập trình và tạo prompt, đồng thời các thực hành tốt nhất trong lựa chọn mô hình, tinh chỉnh và quy trình agent đảm bảo phát triển có trách nhiệm và hiệu quả. Dù bạn mới làm quen với AI Agent hay muốn kỹ thuật xây dựng agent nâng cao, phiên này sẽ trang bị cho bạn các trải nghiệm cấp cao với công cụ bạn đã quen.
+Trong phiên này, chúng tôi sẽ hướng dẫn bạn cách nhúng các khả năng Tác tử AI tiên tiến vào ứng dụng Java bằng Microsoft Foundry, bao gồm thiết lập mục tiêu dự án, thử nghiệm với các mô hình và triển khai an toàn các giải pháp sẵn sàng cho môi trường sản xuất ở quy mô lớn. Trong quá trình đó, bạn sẽ tìm hiểu cách GitHub Copilot (trong IntelliJ, VS Code và Eclipse) có thể tinh giản việc viết mã và tạo prompt, đồng thời các phương pháp hay nhất về lựa chọn mô hình, tinh chỉnh và quy trình làm việc theo hướng tác tử giúp đảm bảo quá trình phát triển có trách nhiệm và hiệu quả. Dù bạn mới làm quen với Tác tử AI hay đang tìm kiếm các kỹ thuật xây dựng tác tử nâng cao, phiên này sẽ trang bị cho bạn khả năng tạo ra những trải nghiệm vượt trội bằng các công cụ bạn đã quen thuộc.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Tên sự kiện: Xây dựng Agent AI Java sử dụng LangChain4j và Phiên động
+## Tên sự kiện: Xây dựng tác tử AI bằng Java với LangChain4j và Dynamic Sessions
 
 ## Mô tả
 
-Khai mở tiềm năng của AI Agent trong ứng dụng Java của bạn bằng cách kết hợp LangChain4j với các phiên động của Azure Container Apps (ACA) kết nối với các dịch vụ Azure AI. Phiên này trình bày ví dụ thực tế về xây dựng agent có khả năng tương tác với môi trường từ xa, bao gồm quản lý tệp. Học cách định nghĩa công cụ tùy chỉnh, tích hợp chúng vào quy trình agent, và tận dụng hạ tầng có thể mở rộng của Azure để triển khai các giải pháp thông minh, linh hoạt.
+Khai phá tiềm năng của Tác tử AI trong ứng dụng Java bằng cách kết hợp LangChain4j với dynamic sessions của Azure Container Apps (ACA) được kết nối với các dịch vụ Azure AI. Phiên này giới thiệu một ví dụ thực tiễn về xây dựng tác tử có khả năng tương tác với môi trường từ xa, bao gồm quản lý tệp. Tìm hiểu cách xác định công cụ tùy chỉnh, tích hợp chúng vào quy trình làm việc của tác tử và tận dụng cơ sở hạ tầng có khả năng mở rộng của Azure để triển khai các giải pháp thông minh, linh hoạt.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Tên sự kiện: Các Agent AI không có trách nhiệm
+## Tên sự kiện: Tác tử AI thiếu trách nhiệm
 
 ## Mô tả
 
-Tham gia cùng chúng tôi khám phá các rủi ro tiềm tàng của agent AI và đối mặt với thách thức nhúng các thực hành AI đáng tin cậy vào nền tảng AI hội thoại! Phiên này đi sâu vào các ví dụ về agent AI không có trách nhiệm—trình diễn các thất bại mô hình đáng kinh ngạc, cách vượt rào đối nghịch, và các rủi ro khác làm suy giảm lòng tin và sự tuân thủ.
+Hãy cùng chúng tôi khám phá những rủi ro tiềm ẩn của tác tử AI và giải quyết thách thức tích hợp các phương pháp AI đáng tin cậy vào nền tảng AI hội thoại! Phiên này đi sâu vào các ví dụ về tác tử AI thiếu trách nhiệm—trình bày những trường hợp gây sửng sốt về lỗi mô hình, jailbreak đối kháng và các rủi ro khác làm suy giảm niềm tin và khả năng tuân thủ.
 
-Chúng tôi sẽ giới thiệu công cụ tiên tiến của Microsoft cho AI tin cậy, bao gồm bộ lọc nội dung, chiến lược thử nghiệm red team, và đánh giá—kèm theo demo thực tế về các agent AI hành xử vừa có trách nhiệm vừa không có trách nhiệm theo những cách bạn sẽ khó tin.
+Chúng ta sẽ khám phá các công cụ tiên tiến của Microsoft dành cho AI đáng tin cậy, bao gồm bộ lọc nội dung, chiến lược red teaming và đánh giá—cùng các buổi trình diễn trực tiếp về những tác tử AI hành xử có trách nhiệm và thiếu trách nhiệm theo những cách khó tin.
 
-🔥 Điều bạn sẽ nhận được:
-✅ Cách nhận diện và giảm thiểu rủi ro AI trước khi chúng bị khai thác
+🔥 Những điều bạn sẽ mang về:
+✅ Cách phát hiện và giảm thiểu rủi ro AI trước khi chúng bị khai thác
 ✅ Cách triển khai Azure AI Content Safety để phát hiện và giảm thiểu hành vi rủi ro
-✅ Bí quyết để làm cho agent AI trở nên đáng tin cậy
+✅ Bí quyết giúp tác tử AI trở nên đáng tin cậy
 
-Hãy chuẩn bị cho một phiên đầy hứng khởi, kịch tính cao và chiến lược cần biết để giữ AI của bạn đi đúng hướng lịch sử. Đừng chỉ xây dựng AI—hãy xây dựng AI có ý nghĩa!
+Hãy sẵn sàng tham gia một phiên đầy hào hứng, kịch tính AI với những hệ quả lớn và các chiến lược thiết yếu để đảm bảo AI của bạn đứng về phía đúng đắn của lịch sử. Đừng chỉ xây dựng AI—hãy xây dựng AI tạo nên giá trị!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Tên sự kiện: Xây dựng ứng dụng code-first của bạn với Dịch vụ Microsoft Foundry Agent (.NET)
+## Tên sự kiện: Xây dựng ứng dụng ưu tiên mã với Microsoft Foundry Agent Service (.NET)
 
 ## Mô tả
 
-Dịch vụ Microsoft Foundry Agent là sự kết hợp liền mạch giữa dịch vụ và SDK giúp đơn giản hóa việc phát triển các giải pháp AI mạnh mẽ. Trong buổi hội thảo này, bạn sẽ học cách xây dựng agent AI theo kiểu code-first của riêng bạn với Azure và C# có thể trả lời câu hỏi, thực hiện phân tích dữ liệu và tích hợp nguồn dữ liệu bên ngoài. Bạn cũng sẽ khám phá các kiến trúc phức tạp hơn, bao gồm nhiều agent làm việc cùng nhau.
+Microsoft Foundry Agent Service là sự kết hợp liền mạch giữa dịch vụ và SDK, giúp đơn giản hóa quá trình phát triển các giải pháp mạnh mẽ dựa trên AI. Trong phiên này, bạn sẽ tìm hiểu cách xây dựng tác tử AI ưu tiên mã của riêng mình với Azure và C#, có thể trả lời câu hỏi, phân tích dữ liệu và tích hợp các nguồn dữ liệu bên ngoài. Bạn cũng sẽ khám phá các kiến trúc phức tạp hơn, bao gồm nhiều tác tử phối hợp cùng nhau.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## Tên sự kiện: Agent AI + Aspire
+## Tên sự kiện: Tác tử AI + Aspire
 
 ## Mô tả
 
-Trong buổi hội thảo này, chúng tôi sẽ chia sẻ một số phát triển thú vị nhất trên nền tảng .NET quanh chủ đề Agents. Khám phá trạng thái hiện tại của .NET, bao gồm các tính năng và cải tiến mới. Khám phá khả năng mạnh mẽ của Agent AI. Và chúng tôi sẽ thực hiện một số mã hóa trực tiếp với Agents và Aspire.
+Trong phiên này, chúng tôi sẽ chia sẻ một số phát triển thú vị nhất về tác tử trên nền tảng .NET. Khám phá tình hình hiện tại của .NET, bao gồm các tính năng và cải tiến mới. Tìm hiểu các khả năng mạnh mẽ của Tác tử AI. Và chúng ta sẽ cùng viết mã trực tiếp với Agents và Aspire.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Tên sự kiện: Semantic Kernel với C# để xây dựng ứng dụng AI đa agent dựa trên Azure Cosmos
+## Tên sự kiện: Sử dụng Semantic Kernel với C# để xây dựng ứng dụng AI đa tác nhân được hỗ trợ bởi Azure Cosmos
 
 ## Mô tả
 
-Chúng tôi sẽ hướng dẫn bạn qua một ứng dụng đa agent bằng C# được xây dựng trên framework Semantic Kernel. Bạn sẽ hiểu các khái niệm đằng sau ứng dụng agentic, hiểu các chi tiết và điểm khác biệt khi triển khai, và học cách tích hợp Azure Cosmos DB làm cơ sở dữ liệu cho nhiều trường hợp sử dụng khác nhau.
+Chúng tôi sẽ hướng dẫn bạn tìm hiểu một ứng dụng đa tác nhân bằng C# được xây dựng trên framework Semantic Kernel. Bạn sẽ hiểu các khái niệm đằng sau ứng dụng tác tử, nắm rõ chi tiết và những điểm tinh tế trong quá trình triển khai, đồng thời tìm hiểu cách tích hợp Azure Cosmos DB làm cơ sở dữ liệu cho nhiều trường hợp sử dụng.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>
