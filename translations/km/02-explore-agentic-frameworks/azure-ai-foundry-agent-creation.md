@@ -1,105 +1,64 @@
-# ការអភិវឌ្ឍសេវាកម្មភ្នាក់ងារផោនដ្រីរបស់ Microsoft
+# បង្កើតភ្នាក់ងារមួយនៅក្នុង Microsoft Foundry
 
-នៅក្នុងហ្វឹកហាត់នេះ អ្នកប្រើម៉ាស៊ីនមេភ្នាក់ងារផោនដ្រីរបស់ Microsoft នៅក្នុង [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) ដើម្បីបង្កើតភ្នាក់ងារសម្រាប់ការកក់ផ្លូវហោះហើរ។ ភ្នាក់ងារនឹងអាចធ្វើអន្តរកម្មជាមួយអ្នកប្រើហើយផ្តល់ព័ត៌មានអំពីការហោះហើរ។
+ក្នុងលំហាត់នេះ អ្នកបង្កើតភ្នាក់ងារ prompt មួយនៅក្នុងគម្រោង Microsoft Foundry ហើយសាកល្បងវាជាមួយព័ត៌មានជើងហោះហើរប្រឌិត។ Foundry រក្សាទុកកំណែនៃម៉ូដែល ការណែនាំ និងឧបករណ៍ បន្ទាប់មកដំណើរការរង្វង់ prompt-agent នៅពេលអ្នកហៅប្រើវា។ លំហាត់នេះមិនភ្ជាប់ទៅក្រុមហ៊ុនអាកាសចរណ៍ពិត ឬកក់ជើងហោះហើរទេ។
 
-## លក្ខខណ្ឌមុន
+## តម្រូវការជាមុន
 
-ដើម្បីបញ្ចប់ហ្វឹកហាត់នេះ អ្នកត្រូវការដូចខាងក្រោម៖
-1. គណនី Azure ដែលមានការជាវសកម្ម។ [បង្កើតគណនីដោយឥតគិតថ្លៃ](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)។
-2. អ្នកត្រូវការអាជ្ញាសិទ្ធិចំពោះការបង្កើតមជ្ឈមណ្ឌល Microsoft Foundry ឬមានមជ្ឈមណ្ឌលត្រូវបានបង្កើតសម្រាប់អ្នក។
-    - ប្រសិនបើតួនាទីរបស់អ្នកគឺជា Contributor ឬ Owner អ្នកអាចអនុវត្តជំហានក្នុងមគ្គុទេសក៍នេះបាន។
+- ការជាវ Azure និងគម្រោង Microsoft Foundry ដែលមានម៉ូដែលជជែកបានដាក់ពង្រាយ។
+- តួនាទី **Foundry User** នៅលើគម្រោង។ អនុវត្តតាម [ការដំឡើងវគ្គសិក្សា](../00-course-setup/README.md) ដើម្បីចូល និងផ្ទៀងផ្ទាត់សិទ្ធិចូលប្រើ។
+- ការដាក់ពង្រាយម៉ូដែលដែលមាននៅក្នុងតំបន់គម្រោងរបស់អ្នក។ ការហៅប្រើម៉ូដែលអាចនឹងមានការគិតថ្លៃ។
 
-## បង្កើតមជ្ឈមណ្ឌល Microsoft Foundry
+## បង្កើតភ្នាក់ងារ prompt
 
-> **ចំណាំ:** Microsoft Foundry គឺជាឈ្មោះថ្មីសម្រាប់ Azure AI Studio។
+1. បើក [Microsoft Foundry](https://ai.azure.com) ហើយជ្រើសរើសគម្រោងរបស់អ្នក។
+2. នៅលើទំព័រដើមគម្រោង ក្រោម **បង្កើតភ្នាក់ងារ** សូមជ្រើសរើស **បង្កើតភ្នាក់ងារ**។
+3. បញ្ចូលឈ្មោះភ្នាក់ងារតែមួយគត់ ដូចជា `flight-assistant-demo`។
+4. ជ្រើសរើសម៉ូដែលដែលបានដាក់ពង្រាយ។
+5. បន្ថែមការណែនាំដូចជា៖
 
-1. អនុវត្តតាមមគ្គុទេសក៏ពី [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) សម្រាប់ការបង្កើតមជ្ឈមណ្ឌល Microsoft Foundry។
-2. នៅពេលដែលគម្រោងរបស់អ្នកត្រូវបានបង្កើត បិទបង្ហាញណែនាំណាមួយហើយពិនិត្យមើលទំព័រគម្រោងនៅក្នុងកំពូល Microsoft Foundry ដែលគួរតែមានរូបរាងដូចរូបខាងក្រោម៖
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/km/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## បញ្ចេញម៉ូដែល
+6. ជ្រើសរើស **បង្កើត** ដើម្បីបើកកន្លែងសាកល្បងភ្នាក់ងារ។ ពិនិត្យ និងរក្សាទុកនិយមន័យភ្នាក់ងារ ប្រសិនបើមានការស្នើសុំ។
 
-1. នៅផ្នែកឆ្វេងសម្រាប់គម្រោងរបស់អ្នក នៅផ្នែក **My assets** ជ្រើសរើសទំព័រ **Models + endpoints**។
-2. នៅក្នុងទំព័រ **Models + endpoints** នៅផ្ទាំង **Model deployments** នៅក្នុងម៉ឺនុយ **+ Deploy model** ជ្រើសរើស **Deploy base model**។
-3. ស្វែងរកម៉ូដែល `gpt-5-mini` នៅក្នុងបញ្ជី ហើយបន្ទាប់មកជ្រើសរើស និងបញ្ចាក់វិញ។
+## សាកល្បងការសន្ទនាច្រើនវេន
 
-    > **ចំណាំ**: ការបន្ថយ TPM ជួយបំបាត់ការប្រើប្រាស់បរិមាណសេវាកម្មលើសពីការជាវដែលអ្នកកំពុងប្រើ។
+1. សួរ៖ `What time does Northstar 204 depart?`
+2. សួរសំណួរបន្ត៖ `Which cities does it connect?`
+3. បញ្ជាក់ថាភ្នាក់ងារឆ្លើយតបតាមការណែនាំប្រឌិត និងយល់ពីសំណួរបន្តនៅក្នុងការសន្ទនាតែមួយ។
 
-    ![Model Deployed](../../../translated_images/km/model-deployment.3749c53fb81e18fd.webp)
+ភ្នាក់ងារមិនមានទិន្នន័យជើងហោះហើរតាមពេលវេលាជាក់ស្តែងទេ។ ចម្លើយរបស់វាបង្ហាញពីរបៀបដែលភ្នាក់ងារ prompt ដែលមានការណែនាំដំណើរការ។ ចម្លើយទាំងនេះមិនមែនជាព័ត៌មានធ្វើដំណើរទេ។
 
-## បង្កើតភ្នាក់ងារ
+## សាកល្បងការមើលជាមុនរបស់ Microsoft Copilot harness
 
-ពេលនេះអ្នកបានបញ្ចេញម៉ូដែលហើយ អ្នកអាចបង្កើតភ្នាក់ងារ។ ភ្នាក់ងារជាម៉ូដែល AI ជជែកសន្ទនាដែលអាចប្រើសម្រាប់ធ្វើអន្តរកម្មជាមួយអ្នកប្រើ។
+Microsoft Copilot harness គឺជាបរិស្ថានដំណើរការជាជម្រើសសម្រាប់ **ភ្នាក់ងារ prompt ថ្មី** មិនមែនជាប្រភេទភ្នាក់ងារដាច់ដោយឡែកទេ។ ដើម្បីសាកល្បងវានៅក្នុងវិបផតថល សូមបង្កើតភ្នាក់ងារ prompt មួយទៀត ហើយជ្រើសរើស **ប្រើ Microsoft Copilot harness** ក្នុងអំឡុងពេលបង្កើត។ នៅក្នុងការមើលជាមុនបច្ចុប្បន្ន អ្នកមិនអាចប្តូរភ្នាក់ងារដែលមានស្រាប់ទៅប្រើបរិស្ថានដំណើរការនេះបានទេ។
 
-1. នៅផ្នែកឆ្វេងសម្រាប់គម្រោងរបស់អ្នក នៅផ្នែក **Build & Customize** ជ្រើសរើសទំព័រ **Agents**។
-2. ចុច **+ Create agent** ដើម្បីបង្កើតភ្នាក់ងារថ្មី។ ក្នុងប្រអប់ តំឡើងភ្នាក់ងារ (**Agent Setup**):
-    - បញ្ចូលឈ្មោះសម្រាប់ភ្នាក់ងារ ដូចជា `FlightAgent`។
-    - បញ្ជាក់ថាម៉ូដែល `gpt-5-mini` ដែលអ្នកបានបញ្ចេញជាមុនគេត្រូវបានជ្រើសរើស
-    - កំណត់ **សេចក្តីណែនាំ** តាមការបញ្ជា ដែលអ្នកចង់ឱ្យភ្នាក់ងារប្រតិបត្តិ។ នេះជាគំរូមួយ៖
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+គម្រោងត្រូវតែស្ថិតនៅក្នុងតំបន់ដែលគាំទ្រ និងមានម៉ូដែលដែលគាំទ្រការគិតពិចារណា និងការហៅប្រើឧបករណ៍។ ការមើលជាមុននេះបើកឧបករណ៍ workspace ដាច់ដោយឡែកតាមលំនាំដើម ដោយស្ថិតក្រោមគោលការណ៍សេវាកម្ម និងស្ថាប័ន។ សាកល្បងជាមួយទិន្នន័យប្រឌិត ពិនិត្យមើលដែនកំណត់នៃការមើលជាមុននៅក្នុង [មគ្គុទ្ទេសក៍ Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) ហើយកុំប្រើការមើលជាមុននេះសម្រាប់បន្ទុកការងារផលិតកម្ម។
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+សម្រាប់វិធីប្រើ SDK សូមមើល [គំរូ prompt-agent harness ដែលអាចដំណើរការបាន](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)។ វាបង្កើតភ្នាក់ងារដែលមានឈ្មោះតែមួយគត់ ហៅប្រើវាតាមរយៈចំណុចបញ្ចប់ Responses ដែលកំណត់តាមភ្នាក់ងារ ហើយលុបការសន្ទនា និងភ្នាក់ងារ។
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> សម្រាប់ការបញ្ជាផ្ទាល់លម្អិត អ្នកអាចពិនិត្យមើល [repository នេះ](https://github.com/ShivamGoyal03/RoamMind) សម្រាប់ព័ត៌មានបន្ថែម។
-    
-> ក៏ដូចជាអ្នកអាចបន្ថែម **មូលដ្ឋានចំណេះដឹង** និង **សកម្មភាព** ដើម្បីពង្រឹងសមត្ថភាពភ្នាក់ងារដើម្បីផ្តល់ព័ត៌មានបន្ថែម និងអនុវត្តភារកិច្ចអូតូម៉ាទិកផ្អែកលើសំណើររបស់អ្នកប្រើ។ សម្រាប់ហ្វឹកហាត់នេះ អ្នកអាចមិនចាំបាច់អនុវត្តជំហានទាំងនេះ។
-    
-![Agent Setup](../../../translated_images/km/agent-setup.9bbb8755bf5df672.webp)
+## ជ្រើសរើសភ្នាក់ងារដែលបង្ហោះនៅពេលអ្នកត្រូវការកូដផ្ទាល់ខ្លួន
 
-3. ដើម្បីបង្កើតភ្នាក់ងារជា AI ដែលច្រើន ប្រើប៉ុស្តិ៍ **New Agent**។ ភ្នាក់ងារថ្មីនឹងត្រូវបង្ហាញនៅលើទំព័រ Agents។
+ភ្នាក់ងារដែលបង្ហោះគឺជាវិធីដាក់ពង្រាយផ្សេងមួយ៖ អ្នកផ្តល់កូដ និងក្របខ័ណ្ឌកម្មវិធី ហើយ Foundry ដំណើរការសេវាកម្មដែលបានបង្កើត។ ការដាក់ពង្រាយត្រូវការសិទ្ធិគម្រោង និងការដំឡើងសេវាកម្មបន្ថែម។ និយមន័យភ្នាក់ងារ prompt ឬ `ResponsesHostServer` ក្នុងម៉ាស៊ីនមូលដ្ឋានតែមួយ មិនអាចដាក់ពង្រាយកូដបានទេ។
 
+អនុវត្តតាម [ការណែនាំរហ័សបច្ចុប្បន្នសម្រាប់ភ្នាក់ងារដែលបង្ហោះ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) និង [គំរូ Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) របស់វា។ ឯកសារនេះពន្យល់អំពីសិទ្ធិគម្រោង តម្រូវការជាមុនរបស់ម៉ូដែល និងការតាមដាន ការដាក់ពង្រាយ ការហៅប្រើ និងការសម្អាត។ សម្រាប់ភាពខុសគ្នារវាងភ្នាក់ងារក្របខ័ណ្ឌក្នុងម៉ាស៊ីនមូលដ្ឋាន និងភ្នាក់ងារដែលបានដាក់ពង្រាយ សូមមើល [មេរៀនទី 16](../16-deploying-scalable-agents/README.md)។
 
-## សាកល្បងភ្នាក់ងារ
+## សម្អាត
 
-បន្ទាប់ពីបង្កើតភ្នាក់ងារ អ្នកអាចសាកល្បងវាដើម្បីមើលថាតើវាឆ្លើយតបសំណួររបស់អ្នកប្រើយ៉ាងដូចម្តេចនៅក្នុង Microsoft Foundry portal playground។
+លុបតែភ្នាក់ងារសាកល្បងដែលអ្នកបានបង្កើត ប្រសិនបើអ្នកលែងត្រូវការវា។ រក្សាគម្រោងដែលបានចែករំលែក និងការដាក់ពង្រាយម៉ូដែល ប្រសិនបើមេរៀន ឬអ្នកសិក្សាផ្សេងទៀតកំពុងប្រើវា។ គំរូ SDK harness លុបកំណែ និងការសន្ទនាដែលវាបានបង្កើតដោយស្វ័យប្រវត្តិ។
 
-1. នៅខាងលើបន្ទះ **Setup** សម្រាប់ភ្នាក់ងាររបស់អ្នក ជ្រើសរើស **Try in playground**។
-2. នៅបន្ទះ **Playground** អ្នកអាចធ្វើអន្តរកម្មជាមួយភ្នាក់ងារដោយវាយសំណួរនៅក្នុងវីនដូចជាសន្ទនាផ្ទាល់។ ឧទាហរណ៍ អ្នកអាចសួរភ្នាក់ងារឲ្យស្វែងរកទំនិញហោះហើរពី Seattle ទៅ New York នៅថ្ងៃទី 28។
+## ការអានបន្ថែម
 
-    > **ចំណាំ**: ភ្នាក់ងារអាចមិនផ្ដល់ចម្លើយត្រឹមត្រូវពេញលេញ ដោយសារតែទិន្នន័យពិតមិនត្រូវបានប្រើនៅក្នុងហ្វឹកហាត់នេះ។ គោលបំណងគឺសម្រាប់សាកល្បងសមត្ថភាពភ្នាក់ងារនៅក្នុងការយល់និងឆ្លើយតបសំណួររបស់អ្នកប្រើផ្អែកលើសេចក្តីណែនាំដែលបានផ្តល់។
-
-    ![Agent Playground](../../../translated_images/km/agent-playground.dc146586de715010.webp)
-
-3. បន្ទាប់ពីសាកល្បងភ្នាក់ងារ អ្នកអាចបន្ថែមការប្ដូរតាមបំណង ដូចជាការបន្ថែមគំនិត ទិន្នន័យបណ្តុះបណ្តាល និងសកម្មភាព ដើម្បីពង្រឹងសមត្ថភាពរបស់វា។
-
-## ដោះស្រាយធនធាន
-
-នៅពេលដែលអ្នកបានបញ្ចប់ការសាកល្បងភ្នាក់ងារ អ្នកអាចលុបវាដើម្បីជៀសវាងការចំណាយបន្ថែម។
-1. បើក [Azure portal](https://portal.azure.com) ហើយមើលខ្លឹមសាររបស់ក្រុមធនធានដែលអ្នកបានបញ្ចេញធនធានមជ្ឈមណ្ឌលសម្រាប់ហ្វឹកហាត់នេះ។
-2. នៅលើរបារឧបករណ៍ជ្រើសរើស **Delete resource group**។
-3. បញ្ចូលឈ្មោះក្រុមធនធានហើយបញ្ជាក់ថាអ្នកចង់លុបវា។
-
-## ធនធាន
-
-- [ឯកសារពាក់ព័ន្ធ Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [ទំព័រ Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [ការចាប់ផ្តើមជាមួយ Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [មូលដ្ឋានគ្រឹះនៃភ្នាក់ងារ AI នៅលើ Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [បង្កើតភ្នាក់ងារ prompt](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [ភ្នាក់ងារ prompt នៅក្នុង Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [ប្រើ Microsoft Copilot harness ជាមួយភ្នាក់ងារ prompt (ការមើលជាមុន)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [ដាក់ពង្រាយភ្នាក់ងារដែលបង្ហោះ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [ការគ្រប់គ្រងការចូលប្រើតាមតួនាទីរបស់ Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
