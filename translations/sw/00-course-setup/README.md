@@ -1,64 +1,64 @@
-# Mpangilio wa Kozi
+# Usanidi wa Kozi
 
 ## Utangulizi
 
-Somo hili litatua jinsi ya kuendesha mifano ya msimbo wa kozi hii.
+Somo hili litaeleza jinsi ya kuendesha mifano ya msimbo ya kozi hii.
 
-## Jiunge na Wanafunzi Wengine na Pata Msaada
+## Jiunge na Wanafunzi Wengine na Upate Usaidizi
 
-Kabla ya kuanza kunakili repo yako, jiunge na [AI Agents For Beginners Discord channel](https://aka.ms/ai-agents/discord) ili kupata msaada wowote kuhusu mpangilio, maswali yoyote kuhusu kozi, au kuungana na wanafunzi wengine.
+Kabla ya kuanza kukloni repo yako, jiunge na [chaneli ya Discord ya AI Agents For Beginners](https://aka.ms/ai-agents/discord) ili kupata usaidizi wa usanidi, kuuliza maswali kuhusu kozi, au kuwasiliana na wanafunzi wengine.
 
-## Nakili au Funda Repo hii
+## Kloni au Unda Fork ya Repo Hii
 
-Ili kuanza, tafadhali nakili au funda Hifadhi ya GitHub (GitHub Repository). Hii itaunda toleo lako la nyenzo za kozi ili uweze kuendesha, kujaribu, na kurekebisha msimbo!
+Ili kuanza, tafadhali kloni au unda fork ya hifadhi ya GitHub. Hii itakupa nakala yako mwenyewe ya nyenzo za kozi ili uweze kuendesha, kujaribu na kurekebisha msimbo!
 
-Hii inaweza kufanyika kwa kubofya kiungo cha <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">funda repo</a>
+Unaweza kufanya hivi kwa kubofya kiungo cha <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">kuunda fork ya repo</a>
 
-Sasa unapaswa kuwa na toleo lako la mlolongo tuli wa kozi hii kwenye kiungo kinachofuata:
+Sasa unapaswa kuwa na nakala yako ya fork ya kozi hii kwenye kiungo kifuatacho:
 
-![Forked Repo](../../../translated_images/sw/forked-repo.33f27ca1901baa6a.webp)
+![Repo Iliyofanyiwa Fork](../../../translated_images/sw/forked-repo.33f27ca1901baa6a.webp)
 
-### Nakili Nyaupe (inayopendekezwa kwa warsha / Codespaces)
+### Kloni Fupi (inapendekezwa kwa warsha / Codespaces)
 
-  >Hifadhi nzima inaweza kuwa kubwa (~3 GB) unapo pakua historia kamili na faili zote. Ikiwa unashiriki tu kwenye warsha au unahitaji folda chache za somo, nakili nyaupe (au nakili chache) hupakua kidogo sana.
+  >Hifadhi nzima inaweza kuwa kubwa (~GB 3) unapopakua historia kamili na faili zote. Ikiwa unahudhuria warsha tu au unahitaji folda chache za masomo, kloni fupi (au kloni ya sehemu zilizochaguliwa) hupakua data kidogo zaidi.
 
-#### Nakili Nyaupe Haraka — historia kidogo, faili zote
+#### Kloni fupi ya haraka — historia ndogo, faili zote
 
-Badilisha `<your-username>` katika amri zilizo chini na URL ya funda yako (au URL ya juu ikiwa unavutiwa).
+Badilisha `<your-username>` katika amri zilizo hapa chini kwa URL ya fork yako (au URL ya hifadhi asili ukipenda).
 
-Ili kunakili tu historia ya mojawapo ya maombi ya hivi karibuni (pakua kidogo):
+Ili kukloni historia ya commit ya hivi karibuni pekee (upakuaji mdogo):
 
 ```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-Ili kunakili tawi maalum:
+Ili kukloni tawi maalum:
 
 ```bash
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### Nakili Sehemu (Sparse) — blob chache + folda zilizochaguliwa tu
+#### Kloni ya sehemu (sparse) — blob chache na folda zilizochaguliwa pekee
 
-Hii inatumia nakili sehemu na sparse-checkout (inahitaji Git 2.25+ na inashauri kutumia Git ya kisasa yenye msaada wa nakili sehemu):
+Hii hutumia partial clone na sparse-checkout (inahitaji Git 2.25+ na inapendekezwa kutumia Git ya kisasa inayotumia partial clone):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-Pitia kwenye folda ya repo:
+Ingia kwenye folda ya repo:
 
 ```bash
 cd ai-agents-for-beginners
 ```
 
-Kisha bainisha folda unazotaka (mfano chini unaonyesha folda mbili):
+Kisha bainisha folda unazotaka (mfano hapa chini unaonyesha folda mbili):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-Baada ya kunakili na kuthibitisha faili, ikiwa unahitaji tu faili na unataka kuachilia nafasi (bila historia ya git), tafadhali futa metadata ya repo (💀isiyoweza kubadilika — utapoteza ufanisi wote wa Git):
+Baada ya kukloni na kuthibitisha faili, ikiwa unahitaji faili tu na unataka kuondoa matumizi ya nafasi (hakuna historia ya Git), tafadhali futa metadata ya hifadhi (💀haiwezi kutenduliwa — utapoteza utendaji wote wa Git):
 
 ```bash
 # zsh/bash
@@ -70,41 +70,41 @@ rm -rf .git
 Remove-Item -Recurse -Force .git
 ```
 
-#### Kutumia GitHub Codespaces (inayopendekezwa kuepuka upakuaji mkubwa wa eneo la kompyuta)
+#### Kutumia GitHub Codespaces (inapendekezwa ili kuepuka upakuaji mkubwa kwenye kifaa chako)
 
-- Tengeneza Codespace mpya kwa repo hii kupitia [GitHub UI](https://github.com/codespaces).  
+- Unda Codespace mpya ya repo hii kupitia [kiolesura cha GitHub](https://github.com/codespaces).  
 
-- Katika terminal ya codespace iliyotengenezwa, endesha moja ya amri za nakili nyaupe/sparse zilizotajwa juu ili kuleta folda za somo unazohitaji tu kwenye eneo la kazi la Codespace.
-- Hiari: baada ya kunakili ndani ya Codespaces, ondoa .git ili kurejesha nafasi zaidi (angalia amri za uondoaji zilizo juu).
-- Kumbuka: Ikiwa unapendelea kufungua repo moja kwa moja ndani ya Codespaces (bila kunakili tena), fahamu Codespaces itatengeneza mazingira ya devcontainer na bado inaweza kuandaa zaidi ya unachohitaji.
+- Katika terminal ya Codespace iliyoundwa hivi karibuni, endesha mojawapo ya amri za kloni fupi/au sparse clone zilizo hapo juu ili kuleta folda za masomo unazohitaji pekee kwenye eneo la kazi la Codespace.
+- Si lazima: baada ya kukloni ndani ya Codespaces, ondoa .git ili kupata nafasi zaidi (tazama amri za kuondoa hapo juu).
+- Kumbuka: Ikiwa unapendelea kufungua repo moja kwa moja katika Codespaces (bila kloni ya ziada), fahamu kuwa Codespaces itaunda mazingira ya devcontainer na huenda ikaweka zaidi ya unavyohitaji.
 
 #### Vidokezo
 
-- Daima badilisha URL ya nakili na funda yako ikiwa unataka kuhariri/kuweka maombi.
-- Ikiwa baadaye unahitaji historia zaidi au faili, unaweza kuvifetch au kubadilisha sparse-checkout ili kujumuisha folda za ziada.
+- Daima badilisha URL ya kloni kwa ile ya fork yako ikiwa unataka kuhariri/au kufanya commit.
+- Ikiwa baadaye utahitaji historia au faili zaidi, unaweza kuzileta au kurekebisha sparse-checkout ili kujumuisha folda za ziada.
 
 ## Kuendesha Msimbo
 
-Kozi hii inatoa mfululizo wa Jupyter Notebooks ambao unaweza kuendesha kupata uzoefu wa vitendo wa kujenga Maajenti wa AI.
+Kozi hii inatoa mfululizo wa Jupyter Notebooks unazoweza kuendesha ili kupata uzoefu wa vitendo wa kuunda AI Agents.
 
-Mifano ya msimbo hutumia **Microsoft Agent Framework (MAF)** na `FoundryChatClient`, ambayo inaunganishwa na **Microsoft Foundry Agent Service V2** (API ya Mijibu) kupitia **Microsoft Foundry**.
+Notebook za Foundry zinatumia **Microsoft Agent Framework (MAF)**. `FoundryChatClient` hutuma maombi kwa **Responses API kwenye mradi wako wa Foundry**. Agent na zana zake za Python huendeshwa kwenye kernel; kuita `as_agent()` hakuchapishi agent inayopangishwa.
 
-Notebooks zote za Python zimeandikwa `*-python-agent-framework.ipynb`.
+Maelekezo yaliyo hapa chini yanatumika kwa notebook za `*-python-agent-framework.ipynb` . Sampuli nyingine za Python, zikiwemo notebook tofauti za Azure OpenAI na modeli za ndani, zina mahitaji yake ya awali.
 
 ## Mahitaji
 
 - Python 3.12+
-  - **KUMBUKA**: Ikiwa huna Python3.12 imewekwa, hakikisha unaisakinisha. Kisha tengeneza venv yako ukitumia python3.12 kuhakikisha toleo sahihi limewekwa kutoka kwenye faili la requirements.txt.
+  - **KUMBUKA**: Ikiwa hujasakinisha Python3.12, hakikisha unaisakinisha. Kisha unda venv yako kwa kutumia python3.12 ili kuhakikisha matoleo sahihi yanasakinishwa kutoka faili ya requirements.txt.
   
     >Mfano
 
-    Tengeneza saraka ya Python venv:
+    Unda saraka ya Python venv:
 
     ```bash
     python -m venv venv
     ```
 
-    Kisha wawezesha mazingira ya venv kwa:
+    Kisha washa mazingira ya venv kwa:
 
     ```bash
     # zsh/bash
@@ -116,83 +116,84 @@ Notebooks zote za Python zimeandikwa `*-python-agent-framework.ipynb`.
     venv\Scripts\activate
     ```
 
-- .NET 10+: Kwa mifano inayotumia .NET, hakikisha unaweka [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) au baadaye. Kisha, angalia toleo la SDK la .NET uliolisakinisha:
+- .NET 10+: Kwa mifano ya msimbo inayotumia .NET, hakikisha unasakinisha [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) au toleo la baadaye. Kisha, angalia toleo la .NET SDK ulilosakinisha:
 
     ```bash
     dotnet --list-sdks
     ```
 
-- **Azure CLI** — Inahitajika kwa uthibitishaji. Sakinisha kutoka [aka.ms/installazurecli](https://aka.ms/installazurecli).
-- **Azure Subscription** — Kwa kupata huduma ya Microsoft Foundry na Microsoft Foundry Agent Service.
-- **Mradi wa Microsoft Foundry** — Mradi wenye mfano uliowekwa (mfano, `gpt-5-mini`). Angalia [Hatua 1](#hatua-1-tengeneza-mradi-wa-microsoft-foundry) hapa chini.
+- **Azure CLI** — Inahitajika kwa uthibitishaji. Isakinishe kutoka [aka.ms/installazurecli](https://aka.ms/installazurecli).
+- **Usajili wa Azure** — Kwa kupata huduma za Microsoft Foundry na Microsoft Foundry Agent Service.
+- **Mradi wa Microsoft Foundry** — Mradi wenye modeli iliyotumwa (kwa mfano, `gpt-5-mini`). Tazama [Hatua ya 1](#step-1-create-a-microsoft-foundry-project) hapa chini.
 
-Tumewashirikisha faili ya `requirements.txt` kwenye mzizi wa hifadhi hii ambayo ina vifurushi vyote vya Python vinavyohitajika kuendesha mifano ya msimbo.
+Tumejumuisha faili ya `requirements.txt` katika mzizi wa hifadhi hii ambayo ina vifurushi vyote vya Python vinavyohitajika kuendesha mifano ya msimbo.
 
-Unaweza kuvisakinisha kwa kuendesha amri ifuatayo kwenye terminal yako kwenye mzizi wa hifadhi:
+Unaweza kuvisakinisha kwa kuendesha amri ifuatayo kwenye terminal yako ukiwa kwenye mzizi wa hifadhi:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Tunapendekeza kutengeneza mazingira ya Python virtual ili kuepuka migogoro na matatizo.
+Tunapendekeza kuunda mazingira pepe ya Python ili kuepuka migongano na matatizo yoyote.
 
-## Mpangilio wa VSCode
+## Sanidi VSCode
 
-Hakikisha unatumia toleo sahihi la Python ndani ya VSCode.
+Hakikisha unatumia toleo sahihi la Python katika VSCode.
 
-![image](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
+![picha](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
-## Weka Microsoft Foundry na Microsoft Foundry Agent Service
+## Sanidi Microsoft Foundry na Microsoft Foundry Agent Service
 
-### Hatua 1: Tengeneza Mradi wa Microsoft Foundry
+### Hatua ya 1: Unda Mradi wa Microsoft Foundry
 
-Unahitaji Microsoft Foundry **mradi** yenye mfano uliowekwa kuendesha daftari. Unda mradi moja kwa moja katika uzoefu wa sasa wa Microsoft Foundry. Kituo hakihitajiki.
+Unahitaji **mradi** wa Microsoft Foundry wenye modeli iliyotumwa ili kuendesha notebook. Ikiwa tayari unaweza kufikia mradi huo, nenda kwenye Hatua ya 2. Vinginevyo, unda mradi katika mazingira ya sasa ya Microsoft Foundry; hub haihitajiki.
 
-1. Nenda kwenye [ai.azure.com](https://ai.azure.com) na fungua akaunti yako ya Azure.
-2. Chagua **Unda mradi** na fuata maelekezo kuunda mradi wako.
-3. Ndani ya mradi, weka mfano (mfano, `gpt-5-mini`) kutoka **Mifano + Vituo** → **Weka mfano**.
+1. Nenda kwenye [ai.azure.com](https://ai.azure.com) na uingie kwa akaunti yako ya Azure.
+2. Chagua **Create project** na ufuate maelekezo ili kuunda mradi wako.
+3. Katika mradi, nenda kwenye **Build** → **Models**, chagua modeli inayotumika na uitume.
 
-### Hatua 2: Pata Kiungo cha Mradi Wako na Jina la Utekelezaji wa Mfano
+### Hatua ya 2: Pata Endpoint ya Mradi Wako na Jina la Usambazaji wa Modeli
 
-Kutoka kwenye mradi wako katika lango la Microsoft Foundry:
+Kutoka kwenye mradi wako katika tovuti ya Microsoft Foundry:
 
-- **Kiungo cha Mradi** — Nenda kwenye ukurasa wa **Overview** na nakili URL ya kiungo.
+- **Endpoint ya Mradi** — Nenda kwenye ukurasa wa **Overview** na unakili URL ya endpoint.
 
-![Project Connection String](../../../translated_images/sw/project-endpoint.8cf04c9975bbfbf1.webp)
+![Mfuatano wa Muunganisho wa Mradi](../../../translated_images/sw/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **Jina la Utekelezaji wa Mfano** — Nenda kwenye **Models + Endpoints**, chagua mfano uliowekwa, na chukua **Jina la Utekelezaji** (mfano, `gpt-5-mini`).
+- **Jina la Usambazaji wa Modeli** — Nenda kwenye **Build** → **Models**, chagua modeli uliyotuma na uandike jina lake la usambazaji.
 
-### Hatua 3: Ingia kwenye Azure kwa `az login`
+### Hatua ya 3: Ingia kwenye Azure kwa kutumia `az login`
 
-Notebooks nyingi zinathibitisha kupitia **Azure CLI sign-in** — kwa kutumia `AzureCliCredential` au `DefaultAzureCredential` (yote huleta kikao chako cha `az login`) kutoka kwa kifurushi cha `azure-identity` — hivyo hazihitaji funguo za API. Baadhi ya masomo na ushirikiano wa hiari hutumia funguo za API; angalia mahitaji ya kila somo kwa mabadiliko yoyote ya mazingira. Hii inahitaji uingie kupitia Azure CLI.
+Endesha `az login` kwenye terminal **katika mashine au Codespace inayoendesha Jupyter kernel yako**. Chagua usajili wenye mradi wa Hatua ya 1.
 
-1. **Sakinisha Azure CLI** ikiwa bado hujafanya hivyo: [aka.ms/installazurecli](https://aka.ms/installazurecli)
+#### Akaunti binafsi za Microsoft
 
-2. **Ingia** kwa kuendesha:
+Akaunti binafsi ya Microsoft (kama vile `@hotmail.com` au `@outlook.com`) yenye usajili wa Azure wa bure au wa kulipa kadri unavyotumia inaweza kutumia notebook hizi. **Huhitaji** akaunti ya kazini au shuleni wala tenant mpya. Usajili wako tayari umehusishwa na tenant ya Microsoft Entra, mara nyingi huitwa **Default Directory**. Bado unahitaji modeli iliyotumwa na quota inayopatikana; miito ya modeli inaweza kutozwa.
 
-    ```bash
-    az login
-    ```
+Katika tovuti ya Azure, badili hadi saraka yenye usajili wako na unakili **Microsoft Entra ID → Overview → Tenant ID**. Ikiwa CLI tayari imechagua usajili sahihi, `az account show --query tenantId -o tsv` hutoa ID hiyo hiyo. Badilisha viwakilishi vilivyo hapa chini (pamoja na mabano ya pembe):
 
-    Au ikiwa uko kwenye mazingira ya mbali/Codespace bila kivinjari:
+```azurecli
+az login --tenant "<tenant-id>"
+az account set --subscription "<subscription-id>"
+```
 
-    ```bash
-    az login --use-device-code
-    ```
+> **Kwa nini `az login`?** Notebook hizi hutumia `AzureCliCredential` hivyo hutumia utambulisho wa CLI uliouchagua, si akaunti nyingine iliyohifadhiwa na kihariri chako. Ufunguo wa API ya modeli hauhitajiki. Kwa kawaida **huhitaji** kupitisha `--scope`: SDK huomba token ya huduma. Ikiwa CLI inakuomba waziwazi uingie tena kwa hadhira ya Foundry, tumia `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. Hifadhi kiambishi awali cha `https://` .
 
-3. **Chagua usajili** ikiwa utaulizwa — chagua lile lenye mradi wako wa Foundry.
+#### Mpe mwanafunzi ufikiaji wa mradi
 
-4. **Thibitisha** umeingia:
+Ili kuendesha notebook hizi dhidi ya usambazaji uliopo, tumia **Foundry User** (zamani ikiitwa **Azure AI User**) kwenye **mradi wa Foundry**, au ruhusa sawa za data-plane zilizorithiwa kutoka rasilimali yake kuu. Jukumu hili linawezesha inference ya mradi na uundaji wa agent. Ruhusa ya kuona au kusimamia rasilimali ya Azure yenyewe haitoi ufikiaji wa data-plane. Kuunda mradi na kutuma modeli katika Hatua ya 1 ni kazi tofauti za kiutawala.
 
-    ```bash
-    az account show
-    ```
+Katika sehemu ya **Access control (IAM)**, ya mradi, angalia ufikiaji wa mwanafunzi kabla ya kuongeza jukumu. Ikihitajika, mwombe mtu mwenye ruhusa ya kugawa majukumu katika wigo huo (kwa mfano, **Owner** katika wigo huo) aendeshe amri ifuatayo. Tumia **object ID ya mtumiaji wa mwanafunzi katika tenant ya mradi**, si barua pepe yake, tenant ID au subscription ID. Mwanafunzi anaweza kuipata baada ya kuingia kwa kutumia `az ad signed-in-user show --query id -o tsv`. Nakili **resource ID** (inayoishia kwa `/accounts/<account>/projects/<project>`) kamili ya Azure ya mradi kutoka kwenye sifa zake katika tovuti; **si** endpoint ya HTTPS.
 
-> **Kwa nini `az login`?** Notebooks zinathibitisha kwa kutumia `AzureCliCredential` (au `DefaultAzureCredential`, ambayo pia huchukua `az login`) kutoka kwa kifurushi cha `azure-identity`. Hii ina maana kikao chako cha Azure CLI kinatoa leseni — hakuna funguo za API au siri kwenye faili lako la `.env`. Hii ni [mambo bora ya usalama](https://learn.microsoft.com/azure/developer/ai/keyless-connections).
+```azurecli
+az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
+```
 
-### Hatua 4: Tengeneza Faili Lako la `.env`
+Hii ndiyo role ID thabiti inayopendekezwa katika [Microsoft Learn: udhibiti wa ufikiaji unaotegemea majukumu kwa Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry). Subiri dakika chache ili ugawaji mpya uanze kutumika.
 
-Nakili faili la mfano:
+### Hatua ya 4: Unda Faili Yako ya `.env` :
+
+Nakili faili ya mfano:
 
 ```bash
 # zsh/bash
@@ -204,108 +205,115 @@ cp .env.example .env
 Copy-Item .env.example .env
 ```
 
-Fungua `.env` na jaza haya maadili mawili:
+Fungua `.env` na ujaze thamani hizi mbili:
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-project>.services.ai.azure.com/api/projects/<your-project-id>
+AZURE_AI_PROJECT_ENDPOINT=https://<your-foundry-account>.services.ai.azure.com/api/projects/<your-project-name>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 ```
 
 | Kigezo | Mahali pa kukipata |
 |----------|-----------------|
-| `AZURE_AI_PROJECT_ENDPOINT` | Lango la Foundry → mradi wako → ukurasa wa **Overview** |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Lango la Foundry → **Models + Endpoints** → jina la mfano uliowekwa |
+| `AZURE_AI_PROJECT_ENDPOINT` | Tovuti ya Foundry → mradi wako → ukurasa wa **Overview** wa mradi |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Tovuti ya Foundry → **Build** → **Models** → jina la usambazaji wa modeli yako iliyotumwa |
+| `AZURE_TENANT_ID` (si lazima) | Weka tenant ID kutoka Hatua ya 3 ili kuelekeza maombi ya token kwenye saraka ya mradi. Acha bila kuweka ili kutumia saraka ya CLI inayotumika. |
 
-Hiyo ni kwa masomo mengi! Notebooks zitathibitisha moja kwa moja kupitia kikao chako cha `az login`.
+Hayo yanatosha kwa masomo mengi! Notebook zitajithibitisha kiotomatiki kupitia kipindi chako cha `az login` .
 
-### Hatua 5: Sakinisha Mipangilio ya Python
+### Hatua ya 5: Sakinisha Vitegemezi vya Python
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Tunapendekeza kuendesha hii ndani ya mazingira ya virtual uliyounda awali.
+Endesha hii ndani ya mazingira pepe uliyounda awali, kisha chagua mazingira hayo kama Jupyter kernel ya notebook.
 
-## Mpangilio wa Hiari: Azure AI Search (Masomo 5 na 16)
+### Thibitisha usanidi wako
 
-Masomo ya 5 (Agentic RAG) na 16 hufanya kazi mara moja na **hifadhidata ya maarifa ya ndani** — hakuna rasilimali za ziada za Azure zinazohitajika. Ikiwa unataka kutumia hakiki halisi ya **Azure AI Search**, kumbuka kuwa **notebook ya Somo 16 kwa sasa hutumia uthibitishaji wa funguo**: inabadilika kutoka kwenye hakiki ya ndani hadi Azure AI Search tu wakati **pamoja** `AZURE_SEARCH_SERVICE_ENDPOINT` **na** `AZURE_SEARCH_API_KEY` vimewekwa, na vinginevyo inaendelea kuwa kwenye hakiki ya ndani — kwa hivyo kuendesha dhidi ya hakiki halisi lazima iwe umeweka ufunguo wa msimamizi pia. Uthibitishaji bila funguo kwa Microsoft Entra ID (RBAC) ni njia inayopendekezwa kwa msimbo wako wa uzalishaji, sawa na mtiririko wa `az login` unaotumika sehemu zote za kozi hii.
+- [ ] Endesha `az account show` katika mazingira ya kernel. Angalia `tenantId` na usajili `id` ukilinganisha na saraka na usajili ulioonyeshwa kwa mradi wa Foundry katika tovuti ya Azure.
+- [ ] Endesha `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`. Muhuri wa muda unamaanisha Entra imetoa token ya Foundry; hoja huepuka kuonyesha token yenyewe. Hii **haijaribu** ruhusa za mradi.
+- [ ] Fungua rasilimali ya Foundry na mradi wa usajili huo. Linganisha **Overview → Project endpoint** yake na `AZURE_AI_PROJECT_ENDPOINT` katika `.env`yako, ikijumuisha jina la host la akaunti na `/api/projects/<project-name>`. Angalia jina la usambazaji katika mradi huo huo. URL pekee haitambui usajili au tenant.
+- [ ] Baada ya `az login`, `az account set` au kuhariri `.env` , anzisha upya Jupyter kernel, kisha endesha notebook kuanzia seli ya kwanza. Ukaguzi wa awali hukagua usanidi na upatikanaji wa token; uendeshaji wa kwanza wa agent hukagua ufikiaji wa huduma. Usishiriki token au matokeo ya akaunti ambayo hayajafichwa taarifa nyeti unapoomba usaidizi.
 
-Hatua za RBAC zilizo hapa chini zinatumika kwa mifano ya mwongozo wa mpangilio na msimbo wako mwenyewe. Haziwashii uthibitishaji bila funguo katika notebook ya Somo 16; Somo 16 bado linahitaji endpoint na funguo ya msimamizi ili kutumia Azure AI Search.
+## Usanidi wa Hiari: Foundry IQ (Azure AI Search; Masomo ya 5 na 16)
 
-1. **Washa upatikanaji unaotegemea majukumu** kwenye huduma yako ya utafutaji:
+Masomo ya 5 na 16 hutumia **hifadhi ya maarifa iliyo kwenye kumbukumbu** kwa chaguo-msingi. Somo la 5 haliwasiliani kamwe na huduma ya Search. Somo la 16 hubadilisha hadi index iliyopo tu wakati **vyote viwili** `AZURE_SEARCH_SERVICE_ENDPOINT` na `AZURE_SEARCH_API_KEY` vimewekwa. Hufanya maswali kwenye index pekee, kwa hiyo tumia **ufunguo wa kuuliza**, si ufunguo wa msimamizi. Tazama [mahitaji ya awali ya Somo la 16](../16-deploying-scalable-agents/README.md#prerequisites) kwa sehemu za index.
+
+Hatua za RBAC zilizo hapa chini zinatumika kwa mwongozo tofauti wa kuunda index na msimbo wako mwenyewe. Ziachie notebook za masomo; haziwezeshi Search bila ufunguo katika Somo la 16.
+
+1. **Washa ufikiaji unaotegemea majukumu** kwenye huduma yako ya utafutaji:
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     ```
 
-2. **Jipa majukumu yanayohitajika** (kutengeneza/kupakia hakiki na kuulizia):
+2. **Jipe majukumu yanayohitajika** (kuunda/kupakia index na kufanya maswali):
 
     ```bash
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     ```
 
-3. **Ongeza endpoint** kwenye faili yako ya `.env`:
+3. **Ongeza endpoint** kwenye faili yako ya `.env` :
 
 | Kigezo | Mahali pa kukipata |
 |----------|-----------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | Lango la Azure → rasilimali yako ya **Azure AI Search** → **Overview** → URL |
-| `AZURE_SEARCH_API_KEY` | Inahitajika (pamoja na endpoint) kuwezesha Azure AI Search kwenye notebook ya Somo 16, inayotumia uthibitishaji wa funguo. Lango la Azure → **Settings** → **Keys** → funguo kuu ya msimamizi |
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | Tovuti ya Azure → rasilimali yako ya **Azure AI Search** → **Overview** → URL |
+| `AZURE_SEARCH_API_KEY` | Kwa muunganisho wa hiari wa Somo la 16: Tovuti ya Azure → huduma yako ya utafutaji → **Settings** → **Keys** → **Manage query keys** |
 
-> **Kwa nini bila funguo?** Funguo za msimamizi huruhusu uandikishaji kamili kwenye huduma yako ya utafutaji na zinaweza kuvuja kupitia faili za `.env`. Kwa RBAC, utambulisho wako wa `az login` hutumika badala yake — mfano huo waEntra ID usio na funguo unaotumika na notebooks za kozi (kupitia `AzureCliCredential` / `DefaultAzureCredential`). Angalia [Unganisha kwa Azure AI Search kwa kutumia majukumu](https://learn.microsoft.com/azure/search/search-security-rbac).
+> **Kwa nini utumie ufikiaji bila ufunguo?** Funguo za msimamizi hutoa ufikiaji kamili wa kuandika kwenye huduma yako ya utafutaji na zinaweza kuvuja kupitia faili za `.env` . Kwa RBAC, utambulisho wako wa `az login` hutumika badala yake — mtindo ule ule wa Entra ID bila ufunguo unaotumiwa na notebook za kozi (kupitia `AzureCliCredential` / `DefaultAzureCredential`). Tazama [Kuunganisha kwenye Azure AI Search kwa kutumia majukumu](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-Angalia [mwongozo wa mpangilio wa Azure AI Search](./AzureSearch.md) kwa mifano kamili ya utengenezaji wa hakiki kwa Python na .NET.
+Tazama [mwongozo wa usanidi wa Azure AI Search](./AzureSearch.md) kwa mifano kamili ya kuunda index katika Python na .NET.
 
-## Mpangilio Zaidi kwa Masomo yanayopiga Azure OpenAI Moja kwa Moja (Masomo 6 na 8)
+## Usanidi wa Ziada kwa Notebook Zinazoita Azure OpenAI Moja kwa Moja
 
-Baadhi ya notebooks katika masomo 6 na 8 hupiga **Azure OpenAI** moja kwa moja (kutumia **Responses API**) badala ya kupitia mradi wa Microsoft Foundry. Mifano hii hapo awali ilitumia GitHub Models, ambayo imekataliwa na haitegemezi Responses API. Ongeza vigezo hivi kwenye faili yako ya `.env`:
+Lahaja ya Azure OpenAI katika Somo la 2 na daftari la ujumbe wa mfumo katika Somo la 6 huita **Azure OpenAI** moja kwa moja badala ya kupitia mradi wa Foundry. Weka tu vigeu vifuatavyo kwa sampuli zinazovitumia; havihitajiki kwa `*-python-agent-framework.ipynb`.
 
-| Kigezo | Mahali pa kukipata |
+| Kigeu | Mahali pa kukipata |
 |----------|-----------------|
-| `AZURE_OPENAI_ENDPOINT` | Lango la Azure → rasilimali yako ya **Azure OpenAI** → **Keys and Endpoint** → Endpoint (mfano `https://<your-resource>.openai.azure.com`) |
-| `AZURE_OPENAI_DEPLOYMENT` | Jina la mfano uliowekwa (mfano `gpt-5-mini`) unaoendana na Responses API |
-| `AZURE_OPENAI_API_KEY` | Hiari — ikiwa unatumia uthibitishaji wa funguo badala ya `az login` / Entra ID |
+| `AZURE_OPENAI_ENDPOINT` | Tovuti ya Azure → rasilimali yako ya **Azure OpenAI** → **Keys and Endpoint** → Endpoint (kwa mfano, `https://<your-resource>.openai.azure.com`) |
+| `AZURE_OPENAI_DEPLOYMENT` | Jina la modeli yako iliyowekwa (kwa mfano, `gpt-5-mini`) inayotumia API ya Responses |
+| `AZURE_OPENAI_API_KEY` | Si lazima — ikiwa tu unatumia uthibitishaji unaotegemea ufunguo badala ya `az login` / Entra ID |
 
-> API ya Mijibu hutumia endpoint thabiti ya `/openai/v1/`, kwa hivyo hakuna `api-version` inayohitajika. Ingia kwa `az login` kutumia uthibitishaji wa Entra ID usio na funguo.
+> API ya Responses hutumia endpoint thabiti ya `/openai/v1/`, kwa hivyo `api-version` haihitajiki. Ingia ukitumia `az login` ili kutumia uthibitishaji wa Entra ID usiohitaji ufunguo.
 
-## Mtoa Mbadala: MiniMax (Inaoendana na OpenAI)
+## Mtoa Huduma Mbadala: MiniMax (Inaoana na OpenAI)
 
-[MiniMax](https://platform.minimaxi.com/) hutoa mifano ya muktadha mkubwa (hadi tokeni 204K) kupitia API inayolingana na OpenAI. Kwa kuwa Microsoft Agent Framework's `OpenAIChatClient` hufanya kazi na endpoint yoyote inayolingana na OpenAI, unaweza kutumia MiniMax kama mbadala wa moja kwa moja kwa masomo yanayotumia `OpenAIChatClient`.
+[MiniMax](https://platform.minimaxi.com/) hutoa modeli zenye muktadha mkubwa (hadi tokeni 204K) kupitia API inayoana na OpenAI. Kwa kuwa `OpenAIChatClient` ya Microsoft Agent Framework hufanya kazi na endpoint yoyote inayoana na OpenAI, unaweza kutumia MiniMax kama mbadala wa moja kwa moja kwa masomo yanayotumia `OpenAIChatClient`.
 
-Ongeza vigezo hivi kwenye faili yako ya `.env`:
+Ongeza vigeu hivi kwenye faili yako ya `.env`:
 
-| Kigezo | Mahali pa kukipata |
+| Kigeu | Mahali pa kukipata |
 |----------|-----------------|
-| `MINIMAX_API_KEY` | [MiniMax Platform](https://platform.minimaxi.com/) → Funguo za API |
-| `MINIMAX_BASE_URL` | Tumia `https://api.minimax.io/v1` (thamani ya kawaida) |
-| `MINIMAX_MODEL_ID` | Jina la mfano wa kutumia (mfano, `MiniMax-M3`) |
+| `MINIMAX_API_KEY` | [Jukwaa la MiniMax](https://platform.minimaxi.com/) → API Keys |
+| `MINIMAX_BASE_URL` | Tumia `https://api.minimax.io/v1` (thamani chaguomsingi) |
+| `MINIMAX_MODEL_ID` | Jina la modeli ya kutumia (kwa mfano, `MiniMax-M3`) |
 
-**Mifano ya mfano**: `MiniMax-M3` (inayopendekezwa), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (majibu ya haraka zaidi). Majina ya mifano na upatikano yanaweza kubadilika kwa muda, na upatikanaji wa mfano fulani unategemea akaunti yako.
+**Modeli za mfano**: `MiniMax-M3` (inayopendekezwa), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (majibu ya haraka zaidi). Majina na upatikanaji wa modeli yanaweza kubadilika kadiri muda unavyopita, na ufikiaji wa modeli fulani unaweza kutegemea akaunti yako.
 
-Mifano ya msimbo inayotumia `OpenAIChatClient` (mfano, mtiririko wa uhifadhi wa hoteli wa Somo la 14) itagundua na kutumia usanidi wako wa MiniMax moja kwa moja wakati `MINIMAX_API_KEY` imewekwa.
+Sampuli za msimbo zinazotumia `OpenAIChatClient` (kwa mfano, mtiririko wa kazi wa kuweka nafasi ya hoteli katika Somo la 14) zitatambua na kutumia usanidi wako wa MiniMax kiotomatiki wakati `MINIMAX_API_KEY` imewekwa.
 
+## Mtoa Huduma Mbadala: Novita AI (Inaoana na OpenAI)
 
-## Mtoa Huduma Mbadala: Novita AI (Inayoungana na OpenAI)
+[Novita AI](https://novita.ai/llm-api) hutoa API inayoana na OpenAI kwa LLM za chanzo huria na za kisasa (DeepSeek, Llama, Qwen, na nyinginezo). Kwa kuwa `OpenAIChatClient` ya Microsoft Agent Framework hufanya kazi na endpoint yoyote inayoana na OpenAI, unaweza kutumia Novita AI kama mbadala wa moja kwa moja wa Azure OpenAI au OpenAI.
 
-[Novita AI](https://novita.ai/llm-api) hutoa API inayoungana na OpenAI kwa ajili ya LLM za chanzo huria na za kisasa (DeepSeek, Llama, Qwen, na zaidi). Kwa kuwa `OpenAIChatClient` ya Microsoft Agent Framework hufanya kazi na kipokezi chochote kinachoungana na OpenAI, unaweza kutumia Novita AI kama mbadala rahisi kwa Azure OpenAI au OpenAI.
+Ongeza vigeu hivi kwenye faili yako ya `.env`:
 
-Ongeza vigezo hivi kwenye faili lako la `.env`:
-
-| Kigezo | Iko wapi |
+| Kigeu | Mahali pa kukipata |
 |----------|-----------------|
 | `NOVITA_API_KEY` | [Dashibodi ya Novita AI](https://novita.ai/settings/key-management) → API Keys |
-| `NOVITA_BASE_URL` | Tumia `https://api.novita.ai/openai/v1` (thamani ya chaguo-msingi) |
-| `NOVITA_MODEL_ID` | Jina la modeli la kutumia (mfano, `moonshotai/kimi-k3`) |
+| `NOVITA_BASE_URL` | Tumia `https://api.novita.ai/openai/v1` (thamani chaguomsingi) |
+| `NOVITA_MODEL_ID` | Jina la modeli ya kutumia (kwa mfano, `moonshotai/kimi-k3`) |
 
-**Mifano ya modeli**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI pia ina makundi mengi ya modeli za chanzo huria (Llama, Qwen, GLM, na zaidi) — angalia [maktaba ya modeli ya Novita AI](https://novita.ai/llm-api) kwa orodha ya sasa ya modeli zinazopatikana na ID zao za modeli.
+**Modeli za mfano**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI pia hupangisha familia nyingine nyingi za modeli za chanzo huria (Llama, Qwen, GLM, na nyinginezo) — angalia [maktaba ya modeli za Novita AI](https://novita.ai/llm-api) kwa orodha ya sasa ya modeli zinazopatikana na vitambulisho vyake.
 
-Sampuli za sasa hazitumi vigezo vya `NOVITA_*` moja kwa moja. Ili kutumia Novita AI, pita vigezo hivi wazi unapojenga `OpenAIChatClient` kwenye sampuli unayoendesha.
+Sampuli za sasa hazitumii vigeu vya `NOVITA_*` kiotomatiki. Ili kutumia Novita AI, pitisha thamani hizi waziwazi unapounda `OpenAIChatClient` katika sampuli unayoendesha.
 
-## Mtoa Huduma Mbadala: Foundry Local (Endesha Modeli Kwenye Kifaa Chako)
+## Mtoa Huduma Mbadala: Foundry Local (Endesha Modeli Kwenye Kifaa)
 
-[Foundry Local](https://foundrylocal.ai) ni runtime nyepesi inayopakua, kusimamia, na kuhudumia modeli za lugha **kote kabisa kwenye kompyuta yako** kupitia API inayoungana na OpenAI — haina haja ya wingu.
+[Foundry Local](https://foundrylocal.ai) ni programu nyepesi ya wakati wa utekelezaji inayopakua, kudhibiti na kutoa modeli za lugha **kwenye mashine yako mwenyewe kabisa** kupitia API inayoana na OpenAI — hakuna wingu linalohitajika.
 
-Kwa kuwa `OpenAIChatClient` ya Microsoft Agent Framework hufanya kazi na kipokezi chochote kinachoungana na OpenAI, Foundry Local ni mbadala wa ndani rahisi kwa Azure OpenAI.
+Kwa kuwa `OpenAIChatClient` ya Microsoft Agent Framework hufanya kazi na endpoint yoyote inayoana na OpenAI, Foundry Local ni mbadala wa moja kwa moja unaofanya kazi ndani ya kifaa chako badala ya Azure OpenAI.
 
 **1. Sakinisha Foundry Local**
 
@@ -317,14 +325,14 @@ winget install Microsoft.FoundryLocal
 brew install foundrylocal
 ```
 
-**2. Pakua na endesha modeli** (hii pia huanzisha huduma ya ndani):
+**2. Pakua na uendeshe modeli** (hii pia huanzisha huduma ya ndani):
 
 ```bash
-foundry model list          # ona mifano inayopatikana
+foundry model list          # see available models
 foundry model run phi-4-mini
 ```
 
-**3. Sakinisha Python SDK** inayotumika kupakia mfano na kuanzisha kituo cha ndani:
+**3. Sakinisha Python SDK** inayotumika kupakia modeli na kuanzisha endpoint ya ndani:
 
 ```bash
 pip install "foundry-local-sdk>=2.0.1,<3"
@@ -358,71 +366,77 @@ agent = chat_client.as_agent(
 )
 ```
 
-> **Kumbuka:** Foundry Local huweka wazi endpoint ya **Chat Completions** inayoungana na OpenAI. Tumia kwa maendeleo ya ndani na hali zisizo na mtandao. Kwa seti kamili ya vipengele vya **Responses API** (mazungumzo ya hali, n.k.), tumia Azure OpenAI au mradi wa Microsoft Foundry.
+> **Kumbuka:** Foundry Local hutoa endpoint ya **Chat Completions** inayoana na OpenAI. Itumie kwa uundaji wa ndani na hali za kufanya kazi bila mtandao. Ili kupata seti kamili ya vipengele vya API ya **Responses** (mazungumzo yenye hali, n.k.), tumia Azure OpenAI au mradi wa Microsoft Foundry.
 
-## Mipangilio Zaidi kwa Somo la 8 (Mtiririko wa Kuweka Msingi wa Bing)
+## Usanidi wa Ziada wa Somo la 8 (Mtiririko wa Kazi wa Bing Grounding)
 
-Kitabu cha mtiririko wa masharti katika somo la 8 kinatumia ** kuweka msingi kwa Bing** kupitia Microsoft Foundry. Ikiwa unapanga kuendesha sampuli hiyo, ongeza kigezo hiki kwenye faili lako la `.env`:
+Sampuli ya mtiririko wa kazi wa masharti katika Somo la 8 hutumia **Grounding with Bing Search**. Inahitaji rasilimali tofauti ya Bing inayolipiwa na kuunganishwa na mradi wako wa Foundry, pamoja na uwekaji wa modeli unaotumia zana hiyo. Mwombe msimamizi wa mradi aandae na kuunganisha rasilimali hiyo; watumiaji wa kawaida wa daftari wanahitaji tu ruhusa ya kutumia muunganisho uliopo wa mradi. Tazama [Kuweka mawakala msingi kwa zana za Bing Search](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) kwa hatua za sasa za usanidi.
 
-| Kigezo | Iko wapi |
+Weka kigeu hiki katika `.env` ikiwa unapanga kuendesha sampuli:
+
+| Kigeu | Mahali pa kukipata |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | Portal ya Microsoft Foundry → mradi wako → **Management** → **Connected resources** → muunganisho wako wa Bing → nakili ID ya muunganisho |
+| `BING_CONNECTION_ID` | Katika mradi wako wa Foundry, fungua **Connections**, chagua muunganisho wa Bing Search, na unakili kitambulisho kamili cha muunganisho wa mradi. Tazama [mwongozo wa usanidi wa Bing Search](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
 
 ## Utatuzi wa Matatizo
 
-### Makosa ya Uthibitishaji wa SSL kwenye macOS
+### “Uthibitishaji umeshindwa dhidi ya tenant” au hitilafu za AADSTS
 
-Ikiwa uko kwenye macOS na unakutana na kosa kama:
+Angalia saraka ya mradi, kisha endesha `az login --tenant "<tenant-id>"` na uchague tena usajili wake. Ikiwa umeweka `AZURE_TENANT_ID`, lazima ilingane. Kamilisha kidokezo chochote cha MFA au idhini kinachohitaji hatua zako. Hitilafu ikiendelea, tumia msimbo mahususi wa AADSTS kuitambua; kuunda saraka mpya hakutoi ufikiaji wa mradi uliopo.
+
+### Ruhusa ya 401 au 403 Imenyimwa
+
+**401** kwa kawaida humaanisha kuwa huduma haikukubali tokeni: angalia kuingia, tenant, endpoint ya mradi na hadhira ya tokeni katika [Thibitisha usanidi wako](#verify-your-setup). **403** baada ya kupata tokeni kwa mafanikio kwa kawaida humaanisha kuwa akaunti iliyoingia haina jukumu la **Foundry User** kwenye mradi huo. Angalia jukumu lililotolewa kwa ufanisi, upeo wake na muda wa kusambazwa kabla ya kujaribu tena. Kuita modeli ya Azure OpenAI moja kwa moja kwa mafanikio hakuthibitishi ufikiaji wa Foundry Agent Service.
+
+### Terminal inafanya kazi lakini daftari halifanyi kazi
+
+Katika VS Code, tumia **Select Kernel** kuchagua mazingira ya Python ambamo ulisakinisha `requirements.txt`. Ikiwa huna uhakika, angalia `import sys; print(sys.executable)` kwenye daftari. Terminal ya ndani, kernel ya mbali na Codespace zinaweza kuwa na vipindi tofauti vya CLI. Ingia katika mazingira ambamo kernel inaendeshwa, angalia kama kuna vigeu vya zamani vya shell vinavyobatilisha `.env`, anzisha upya kernel na uendeshe tena kuanzia kisanduku cha kwanza. Akaunti ya Azure ya VS Code inaweza kuwa tofauti na `az account show`; madaftari haya hutumia akaunti hiyo ya pili kimakusudi.
+
+Ikiwa sampuli nyingine inatumia `DefaultAzureCredential`, [mnyororo wake wa vitambulisho](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) unaweza kuchagua mkuu wa huduma aliyesanidiwa kwenye mazingira, utambulisho unaodhibitiwa au utambulisho uliohifadhiwa wa VS Code kabla ya CLI. Angalia ni utambulisho upi ulio na jukumu la mradi. Kwa zoezi la ndani linalotegemea CLI, tumia `AzureCliCredential` badala ya kukabidhi ruhusa kwa utambulisho usiokusudiwa.
+
+### Dirisha la kuingia halifanyi kazi kwenye Windows au haliwezi kufunguka kwa mbali
+
+Kwa hitilafu ya Windows Web Account Manager (WAM), jaribu kuingia kupitia kivinjari: endesha `az config set core.enable_broker_on_windows=false`, kisha `az login --tenant "<tenant-id>"`. Rudisha chaguo kuwa `true` ili kurejesha WAM. Kwa Codespaces, SSH au mazingira mengine yasiyo na kivinjari, endesha `az login --tenant "<tenant-id>" --use-device-code` **kwenye terminal ya mbali** na ufuate maagizo yake. Tazama [kuingia kwa maingiliano kwa Azure CLI](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
+
+### Hitilafu za Uthibitishaji wa Cheti cha SSL kwenye macOS
+
+Ikiwa unatumia macOS na unakumbana na hitilafu kama hii:
 
 ```plaintext
 ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
 ```
 
-Hili ni tatizo lililotambuliwa na Python kwenye macOS ambapo vyeti vya SSL vya mfumo havautiwi kwa moja kwa moja. Jaribu suluhisho zifuatazo kwa mpangilio:
+Hili ni tatizo linalojulikana la Python kwenye macOS ambapo vyeti vya SSL vya mfumo haviaminikiwi kiotomatiki. Jaribu suluhisho zifuatazo kwa mpangilio:
 
-**Chaguo 1: Endesha script ya Kusakinisha Vyeti ya Python (inapendekezwa)**
+**Chaguo la 1: Endesha hati ya Install Certificates ya Python (inapendekezwa)**
 
 ```bash
-# Badilisha 3.XX na toleo lako la Python ulilolisanisha (mfano, 3.12 au 3.13):
+# Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**Chaguo 2: Tumia `connection_verify=False` katika kitabu chako (kwa vitabu vya GitHub Models pekee)**
-
-Katika kitabu cha Somo la 6 (`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`), suluhisho lililokataliwa tayari limejumuishwa. Futa maoni kwenye `connection_verify=False` unapoona makosa ya vyeti:
-
-```python
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-    connection_verify=False,  # Zima uhakiki wa SSL ikiwa unakutana na makosa ya cheti
-)
-```
-
-> **⚠️ Onyo:** Kuzima uthibitishaji wa SSL (`connection_verify=False`) kunapunguza usalama kwa kuruka uthibitishaji wa cheti. Tumia hii kama suluhisho la muda tu katika mazingira ya maendeleo. Usitumie duniani wa uzalishaji.
-
-**Chaguo 3: Sakinisha na tumia `truststore`**
+**Chaguo la 2: Sakinisha na utumie `truststore`**
 
 ```bash
 pip install truststore
 ```
 
-Kisha ongeza zifuatazo juu ya kitabu chako au script kabla ya kuita mitandao yoyote:
+Kisha ongeza yafuatayo juu ya daftari au hati yako kabla ya kufanya miito yoyote ya mtandao:
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## Umefungwa Wapi?
+## Umekwama Mahali Fulani?
 
-Ikiwa unapata matatizo yoyote kuendesha usanidi huu, ingia kwenye <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> au <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">tengeneza tatizo</a>.
+Ikiwa una matatizo yoyote ya kuendesha usanidi huu, jiunge nasi kwenye <a href="https://discord.gg/kzRShWzttr" target="_blank">Discord ya Jumuiya ya Azure AI</a> au <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">fungua suala</a>.
 
 ## Somo Linalofuata
 
-Sasa uko tayari kuendesha msimbo wa kozi hii. Furahia kujifunza zaidi kuhusu ulimwengu wa Wakala wa AI!
+Sasa uko tayari kuendesha msimbo wa kozi hii. Furahia kujifunza zaidi kuhusu ulimwengu wa Mawakala wa AI! 
 
-[Utangulizi wa Wakala wa AI na Matumizi ya Wakala](../01-intro-to-ai-agents/README.md)
+[Utangulizi wa Mawakala wa AI na Matumizi ya Mawakala](../01-intro-to-ai-agents/README.md)
 
 ---
 

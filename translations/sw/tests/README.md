@@ -1,69 +1,71 @@
-# Majaribio ya Mwamvuli ya Wakala
+# Majaribio ya Haraka ya Wakala
 
-Folda hii ina **katalogi za majaribio ya mwamvuli** kwa wakala mnaojenga katika kozi.
-Jaribio la mwamvuli ni ukaguzi wa gharama nafuu, haraka kwamba **wakala aliyetumika mwenyeji
-wa Microsoft Foundry** anapatikana, anajibu, na anafuata matarajio yake ya kiundani ya haraka.
-Ni lango la kwanza — si kuchukua nafasi ya mchakato kamili wa tathmini
-unaojifunza katika [Somo la 10](../10-ai-agents-production/README.md) na
+Folda hii ina **katalogi za majaribio ya haraka** kwa mawakala unaounda katika kozi hii.
+Jaribio la haraka ni ukaguzi wa gharama nafuu na wa haraka unaothibitisha kuwa **wakala mwenyeji wa Microsoft Foundry aliyowekwa
+wakala** anaweza kufikiwa, anajibu, na anafuata matarajio yake ya msingi zaidi ya maelekezo
+Ni kizingiti cha kwanza — si mbadala wa mchakato kamili wa tathmini unaojifunza katika
+mchakato unaojifunza katika [Somo la 10](../10-ai-agents-production/README.md) na
 [Somo la 16](../16-deploying-scalable-agents/README.md).
 
-Katalogi hutumika na Hatua za GitHub ya [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-kupitia mtiririko wa kazi wa [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
-
+Katalogi hutumiwa na [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+GitHub Action kupitia [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+mtiririko wa kazi.
 
 ## Jinsi ya kuendesha
 
-1. **Tumia wakala wa somo** katika Microsoft Foundry kama wakala mwenyeji (angalia
-   Somo la 16 kwa mtiririko wa utumiaji). Kumbuka **jina la wakala** na
-   **sehemu ya mradi ya Foundry**.
-2. Ongeza siri hizi za hifadhi (Mipangilio → Siri na vigezo → Hatua):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Kitambulisho cha umoja
-   kinahitaji jukumu la **Mtumiaji wa Azure AI** katika **uwanja wa mradi wa Foundry**.
-3. Kutoka kwenye kichupo cha **Hatua**, endesha **Majaribio ya mwamvuli ya wakala wenyeji**
-   na chagua `tests_file` ya somo, kisha toa `agent_name` na `project_endpoint`
-   zinazolingana.
+1. **Weka wakala wa somo** kwenye Microsoft Foundry kama wakala mwenyeji (tazama
+   Somo la 16 kwa mtiririko wa kazi wa uwekaji). Zingatia **jina la wakala** na
+   **mwisho wa API wa mradi wako wa Foundry**.
+2. Ongeza siri hizi kwenye hazina (Settings → Secrets and variables → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Utambulisho wa shirikisho
+   hutumia tu wakala aliyowekwa; mpe jukumu la **Foundry Agent Consumer**
+   katika upeo wa wakala, au upeo wa mradi iwapo unajaribu mawakala kadhaa. Hauhitaji jukumu la
+   msanidi programu la **Foundry User** . Tazama [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Kutoka kwenye kichupo cha **Actions** , endesha **Smoke-test hosted agents** na uchague
+   `tests_file` wa somo husika, kisha utoe inayolingana `agent_name` na
+   `project_endpoint`.
 
 ## Katalogi → somo → jina la wakala
 
-| Katalogi | Somo | Tumia wakala kama |
+| Katalogi | Somo | Weka wakala kama |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Utangulizi kwa Wakala wa AI](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Utangulizi wa Mawakala wa AI](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Matumizi ya Zana](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Kuweka Wakala Waloweza Kupanuliwa](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Urejeshaji wa Taarifa wa Kiwakala (Agentic RAG)](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Uwekaji wa Mawakala Wanaoweza Kupanuka](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Ni masomo gani yana majaribio ya mwamvuli?
+## Ni masomo yapi yana majaribio ya haraka?
 
-Majaribio ya mwamvuli yanahusu masomo ambapo una **tumia wakala** jibu la maandishi ya
-huweza kuthibitishwa dhidi ya yaliyomo yanayojulikana. Masomo ambayo ni dhana, yanayotekelezwa tu
-kisheria, au yanayotengeneza matokeo yasiyotabirika kwa ubunifu hayajumuishwi kwa makusudi:
+Majaribio ya haraka yanatumika kwa masomo ambamo **unamweka wakala** ambaye majibu yake ya maandishi yanaweza
+kuthibitishwa dhidi ya maudhui yanayojulikana. Masomo ya dhana, yanayoendeshwa kwenye kompyuta ya ndani pekee,
+au yanayozalisha matokeo bunifu yasiyotabirika hayajajumuishwa kimakusudi:
 
-- **Somo la 17 (Kuunda Wakala wa AI wa Ndani)** linaendeshwa kabisa kwenye stesheni yako
-  kwa kutumia Foundry Local na haliwezi kufikia muktadha wa Majibu ya Foundry, hivyo
-  hatua hii haifanyi kazi. Thibitisha kwa kuendesha kitabu cha kumbukumbu kwa ndani.
-- Masomo ya muundo wa muundo na nadharia (02, 03, 06, 07, 09, 12) hayatumiwi
-  kama wakala mmoja wa kujaribiwa.
+- **Somo la 17 (Kuunda Mawakala wa AI wa Ndani)** huendeshwa kabisa kwenye kompyuta yako ya kazi kwa kutumia
+  Foundry Local na haitoi **jibu la** mwisho wa API wa Foundry Responses, kwa hiyo kitendo hiki
+  hakihusiki. Thibitisha kwa kuendesha daftari la msimbo kwenye kompyuta yako ya ndani.
+- Masomo ya mifumo ya usanifu na nadharia (02, 03, 06, 07, 09, 12) hayajumuishi wakala mmoja unaoweza
+  kuwekwa ili kufanyiwa jaribio la haraka.
 
 ## Muundo wa katalogi (marejeleo ya haraka)
 
-Katalogi kila moja ni hati ya JSON yenye safu ya juu ya `tests`. Kila kipengele hutuma
-maelezo moja na kuthibitisha jibu:
+Kila katalogi ni hati ya JSON yenye safu ya `tests` kiwango cha juu. Kila ingizo hutuma POST
+kidokezo kimoja na huthibitisha jibu:
 
 | Sehemu | Maana |
 |-------|---------|
-| `id` | Kitambulisho cha kipekee cha hatua kilichoandikwa kwenye kumbukumbu. |
-| `description` | Kusudi linaloweza kusomeka na binadamu. |
+| `id` | Kitambulisho cha kipekee cha hatua kinachoonyeshwa kwenye kumbukumbu. |
+| `description` | Madhumuni yanayoeleweka kwa urahisi. |
 | `prompt` | Ujumbe unaotumwa kwa wakala. |
-| `assertions.status` | Hali ya HTTP inayotarajiwa (kwa kawaida 200). |
-| `assertions.contains_any` | Panua ikiwa jibu lina sehemu yoyote kati ya hizi. |
-| `assertions.contains_all` | Panua ikiwa jibu lina kila sehemu ndogo. |
-| `assertions.contains_none` | Panua ikiwa jibu halina hata sehemu ndogo ya hizi. |
-| `save_response_id_as` | Hifadhi kitambulisho cha jibu kwa hatua ya mzunguko wa baadaye. |
-| `use_previous_response_id` | Tumia mzunguko huu ukifuatana na kitambulisho cha jibu kilichohifadhiwa. |
+| `assertions.status` | Msimbo wa hali ya HTTP unaotarajiwa (chaguomsingi ni 200). |
+| `assertions.contains_any` | Hufaulu ikiwa jibu lina mojawapo ya sehemu hizi za maandishi. |
+| `assertions.contains_all` | Hufaulu ikiwa jibu lina kila sehemu ya maandishi. |
+| `assertions.contains_none` | Hufaulu ikiwa jibu halina sehemu yoyote kati ya hizi za maandishi. |
+| `save_response_id_as` | Hifadhi kitambulisho cha jibu kwa hatua ya baadaye ya zamu nyingi. |
+| `use_previous_response_id` | Tuma zamu hii ikiwa imeunganishwa na kitambulisho cha jibu kilichohifadhiwa. |
 
-Thibitisho ni ukaguzi wa sehemu ndogo usiojali herufi kubwa au ndogo. Angalia
-[nyaraka za hatua](https://github.com/marketplace/actions/ai-smoke-test) kwa
-muundo kamili, pamoja na rasilimali za mazungumzo zinazodhibitiwa na Foundry.
+Uthibitishaji hulinganisha sehemu za maandishi bila kujali herufi kubwa au ndogo. Tazama
+[nyaraka za kitendo](https://github.com/marketplace/actions/ai-smoke-test) kwa
+muundo kamili, ikijumuisha rasilimali za mazungumzo zinazosimamiwa na Foundry.
 
 ---
 

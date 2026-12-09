@@ -1,83 +1,87 @@
-# 🤝 Podnikové systémy pracovních toků s více agenty (.NET)
+# 🤝 Podnikové systémy pracovních postupů s více agenty (.NET)
 
-## 📋 Výukové cíle
+## 📋 Cíle výuky
 
-Tento zápisník ukazuje, jak vytvořit sofistikované podnikové systémy s více agenty pomocí Microsoft Agent Framework v .NET s Azure OpenAI (Responses API). Naučíte se orchestraci několika specializovaných agentů spolupracujících prostřednictvím strukturovaných pracovních toků a využijete podnikové funkce .NET pro řešení připravená do produkce.
+Tento zápisník ukazuje, jak pomocí Microsoft Agent Framework v .NET a Microsoft Foundry (Responses API) vytvářet pokročilé podnikové systémy s více agenty. Naučíte se orchestraci několika specializovaných agentů, kteří spolupracují prostřednictvím strukturovaných pracovních postupů a využívají podnikové funkce .NET k vytváření řešení připravených pro produkční nasazení.
 
-**Podnikové schopnosti více agentů, které vybudujete:**
-- 👥 **Spolupráce agentů**: typově bezpečná koordinace agentů s validací při překladu
-- 🔄 **Orchestrace pracovních toků**: deklarativní definice pracovního toku s asynchronními vzory .NET
-- 🎭 **Specializace rolí**: silně typované osobnosti agentů a domény odbornosti
-- 🏢 **Podniková integrace**: vzory připravené pro produkci s monitorováním a zpracováním chyb
+**Podnikové možnosti systému s více agenty, které vytvoříte:**
+- 👥 **Spolupráce agentů**: Typově bezpečná koordinace agentů s ověřováním při kompilaci
+- 🔄 **Orchestrace pracovních postupů**: Deklarativní definice pracovních postupů využívající asynchronní vzory .NET
+- 🎭 **Specializace rolí**: Silně typované osobnosti agentů a oblasti odbornosti
+- 🏢 **Podniková integrace**: Vzory připravené pro produkční nasazení s monitorováním a zpracováním chyb
 
-## ⚙️ Předpoklady a nastavení
+## ⚙️ Požadavky a nastavení
+
+Agenti v této ukázce běží v procesu. Pro odvozování modelu volají projektové rozhraní Responses API; nejde o registrované verze agentů ve Foundry. Některé typy Responses a nástrojů jsou v připnutých balíčcích SDK označené jako experimentální; příklady pro tato upozornění výslovně povolují potlačení diagnostiky.
 
 **Vývojové prostředí:**
-- .NET 9.0 SDK nebo vyšší
-- Visual Studio 2022 nebo VS Code s C# rozšířením
-- Azure předplatné (pro trvalé agenty)
+- .NET 10 SDK nebo novější
+- Visual Studio s podporou .NET 10 nebo VS Code s rozšířením C#
+- Projekt Microsoft Foundry s nasazeným modelem podporujícím Responses; přihlaste se pomocí `az login`
 
-**Požadované NuGet balíčky:**
+**Požadované balíčky NuGet:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-## Ukázkový kód
+**Konfigurace prostředí** (proměnné prostředí shellu nebo nesledovaný soubor `.env`):
 
-Kompletní funkční kód této lekce je dostupný v přiloženém souboru C#: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+```
 
-Pro spuštění ukázky:
+## Ukázka kódu
+
+Úplný funkční kód této lekce je k dispozici v přiloženém souboru C#: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+
+Spuštění ukázky:
 
 ```bash
-# Nastavte soubor jako spustitelný (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Spusťte ukázku
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-Nebo pomocí .NET CLI:
+Nebo pomocí rozhraní .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Co tato ukázka demonstruje
+## Co tato ukázka předvádí
 
-Tento systém pracovních toků s více agenty vytváří službu doporučení hotelových cest s dvěma specializovanými agenty:
+Tento systém pracovních postupů s více agenty vytváří službu pro doporučování hotelů a cest, která využívá dva specializované agenty:
 
-1. **FrontDesk Agent**: cestovní agent poskytující doporučení aktivit a míst
-2. **Concierge Agent**: kontroluje doporučení, aby zajistil autentické, ne-turistické zážitky
+1. **Agent FrontDesk**: Cestovní agent, který doporučuje aktivity a místa
+2. **Agent Concierge**: Kontroluje doporučení a ověřuje, že nabízejí autentické zážitky bez turistických pastí
 
-Agentky spolupracují ve workflow, kde:
-- Agent FrontDesk přijímá počáteční cestovní požadavek
-- Agent Concierge kontroluje a zpřesňuje doporučení
-- Pracovní tok streamuje odpovědi v reálném čase
+Agenti spolupracují v pracovním postupu, kde:
+- Agent FrontDesk obdrží úvodní požadavek na cestu
+- Agent Concierge zkontroluje a upřesní doporučení
+- Pracovní postup streamuje odpovědi v reálném čase
 
 ## Klíčové koncepty
 
 ### Koordinace agentů
-Ukázka demonstruje typově bezpečnou koordinaci agentů pomocí Microsoft Agent Framework s validací při překladu.
+Ukázka předvádí typově bezpečnou koordinaci agentů pomocí Microsoft Agent Framework s ověřováním při kompilaci.
 
-### Orchestrace pracovních toků
-Používá deklarativní definici pracovního toku s asynchronními vzory .NET k propojení více agentů v pipeline.
+### Orchestrace pracovních postupů
+Pomocí deklarativní definice pracovního postupu a asynchronních vzorů .NET propojuje několik agentů v rámci jedné pipeline.
 
 ### Streamování odpovědí
-Realizuje streamování odpovědí agentů v reálném čase pomocí asynchronních enumerabilních a událostmi řízené architektury.
+Implementuje streamování odpovědí agentů v reálném čase pomocí asynchronních enumerovatelných kolekcí a architektury řízené událostmi.
 
 ### Podniková integrace
-Ukazuje vzory připravené do produkce včetně:
-- Konfigurace prostředí přes proměnné prostředí
-- Bezpečné správy přihlašovacích údajů
+Předvádí vzory připravené pro produkční nasazení, včetně:
+- Konfigurace pomocí proměnných prostředí
+- Bezpečná správa přihlašovacích údajů
 - Zpracování chyb
 - Asynchronní zpracování událostí
 

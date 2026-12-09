@@ -1,72 +1,74 @@
-# 🌍 AI Utazási Ügynök a Microsoft Agent Framework-kel (.NET)
+# 🌍 AI utazási ügynök a Microsoft Agent Frameworkkel (.NET)
 
-## 📋 Forgatókönyv áttekintése
+## 📋 A forgatókönyv áttekintése
 
-Ez a példa bemutatja, hogyan építsünk intelligens utazási tervező ügynököt a Microsoft Agent Framework .NET-es verziójával. Az ügynök automatikusan képes személyre szabott egynapos kirándulási útvonalakat generálni véletlenszerű úti célokhoz világszerte.
+Ez a példa bemutatja, hogyan építhető intelligens utazástervező ügynök a Microsoft Agent Framework for .NET használatával. Az ügynök automatikusan személyre szabott egynapos kirándulási útiterveket készíthet a világ véletlenszerű úti céljaihoz.
 
-### Fő képességek:
+### Főbb képességek:
 
-- 🎲 **Véletlenszerű úti cél kiválasztása**: Egyedi eszközt használ nyaralóhelyek kiválasztásához
-- 🗺️ **Intelligens utazástervezés**: Részletes napi bontású útiterv készítése
-- 🔄 **Valós idejű streamelés**: Támogatja a közvetlen és folyamatos válaszokat is
-- 🛠️ **Egyedi eszköz integráció**: Bemutatja, hogyan bővíthetők az ügynök képességei
+- 🎲 **Véletlenszerű úti cél kiválasztása**: Egyéni eszköz használatával választ nyaralási úti célokat
+- 🗺️ **Intelligens utazástervezés**: Részletes, napokra lebontott útiterveket készít
+- 🔄 **Valós idejű streamelés**: Azonnali és streamelt válaszokat egyaránt támogat
+- 🛠️ **Egyéni eszközök integrációja**: Bemutatja, hogyan bővíthetők az ügynök képességei
 
 ## 🔧 Műszaki architektúra
 
-### Alap technológiák
+### Alapvető technológiák
 
-- **Microsoft Agent Framework**: A legújabb .NET megvalósítás AI ügynökök fejlesztéséhez
-- **Azure OpenAI (Responses API)**: Az Azure OpenAI Responses API-t használja modellkövetkeztetéshez
-- **Azure Identity**: Biztonságos bejelentkezés `AzureCliCredential`-lel (`az login`)
-- **Biztonságos konfiguráció**: Környezet alapú végpontkezelés
+- **Microsoft Agent Framework**: A legújabb .NET-implementáció AI-ügynökök fejlesztéséhez
+- **Microsoft Foundry (Responses API)**: A Microsoft Foundry Responses API-t használja a modellkövetkeztetéshez
+- **Azure Identity**: Biztonságos bejelentkezés a `AzureCliCredential` használatával (`az login`)
+- **Biztonságos konfiguráció**: Környezeti változókon alapuló végpontkezelés
 
-### Fő összetevők
+### Főbb összetevők
 
-1. **AIAgent**: A fő ügynök, amely kezeli a beszélgetés folyamatát
-2. **Egyedi eszközök**: `GetRandomDestination()` függvény elérhető az ügynök számára
-3. **Responses Client**: Azure OpenAI Responses alapú beszélgetési interfész
-4. **Streaming támogatás**: Valós idejű válaszgenerálási lehetőségek
+1. **AIAgent**: A beszélgetés menetét kezelő fő ügynökvezérlő
+2. **Egyéni eszközök**: Az ügynök számára elérhető `GetRandomDestination()` függvény
+3. **Responses-ügyfél**: Microsoft Foundry Responses-alapú beszélgetési felület
+4. **Streamelési támogatás**: Valós idejű válaszgenerálási képességek
 
 ### Integrációs minta
 
 ```mermaid
 graph LR
-    A[Felhasználói kérés] --> B[Mesterséges intelligencia ügynök]
-    B --> C[Azure OpenAI (Válaszok API)]
-    B --> D[GetRandomDestination eszköz]
-    C --> E[Utazási útiterv]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 Kezdő lépések
+## 🚀 Első lépések
+
+A mintában szereplő ügynökök folyamaton belül futnak. A modellkövetkeztetéshez a projekt Responses API-ját hívják meg; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletiként jelölnek; a példák ezekre a diagnosztikai jelzésekre kifejezetten engedélyezik a feliratkozást.
 
 ### Előfeltételek
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) vagy újabb
-- Egy [Azure előfizetés](https://azure.microsoft.com/free/) Azure OpenAI erőforrással és modell telepítéssel
-- Az [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — jelentkezz be `az login` parancssal
+- Egy [Azure-előfizetés](https://azure.microsoft.com/free/), amelyhez tartozik Microsoft Foundry-projekt és Responses-kompatibilis modelltelepítés
+- Az [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — jelentkezzen be ezzel: `az login`
 
 ### Szükséges környezeti változók
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Ezután jelentkezz be, hogy az AzureCliCredential tokenhez juthasson
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Ezután jelentkezzen be, hogy az AzureCliCredential tokenhez juthasson
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Példa kód
+### Mintakód
 
-A kód példa futtatásához,
+A kódpélda futtatásához,
 
 ```bash
 # zsh/bash
@@ -80,96 +82,21 @@ Vagy a dotnet CLI használatával:
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Lásd a teljes kódot a [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) fájlban.
+A teljes kódért tekintse meg ezt: [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs).
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Főbb tanulságok
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Fő tanulságok
-
-1. **Ügynök architektúra**: A Microsoft Agent Framework tiszta, típusbiztos megközelítést nyújt AI ügynökök fejlesztéséhez .NET-ben
-2. **Eszköz integráció**: A `[Description]` attribútummal ellátott függvények elérhető eszközökké válnak az ügynök számára
-3. **Konfigurációkezelés**: A környezeti változók és biztonságos hitelesítő kezelés a .NET legjobb gyakorlatait követi
-4. **Azure OpenAI Responses API**: Az ügynök az Azure.AI.OpenAI SDK-n keresztül használja az Azure OpenAI Responses API-t
+1. **Ügynökarchitektúra**: A Microsoft Agent Framework letisztult, típusbiztos megközelítést kínál AI-ügynökök .NET-ben történő létrehozásához
+2. **Eszközintegráció**: A `[Description]` attribútummal ellátott függvények az ügynök számára elérhető eszközökké válnak
+3. **Konfigurációkezelés**: A környezeti változók és a biztonságos hitelesítőadat-kezelés követi a .NET bevált gyakorlatait
+4. **Microsoft Foundry Responses API**: Az ügynök az Azure.AI.Projects SDK-n keresztül használja a Microsoft Foundry Responses API-t
 
 ## 🔗 További források
 
 - [Microsoft Agent Framework dokumentáció](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI a Microsoft Foundryban](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Foundry SDK-k](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Egy fájl alkalmazások](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET egyfájlos alkalmazások](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

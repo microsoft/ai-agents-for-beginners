@@ -1,126 +1,151 @@
-# Mabadiliko ya Taarifa
+# Rekodi ya Mabadiliko
 
-Mabadiliko yote muhimu kwa kozi ya **Wakala wa AI kwa Waanzilishi** yameandikwa katika faili hii.
+Mabadiliko yote muhimu kwenye kozi ya **Mawakala wa AI kwa Wanaoanza** yameandikwa kwenye faili hii.
+
+## [Imetolewa] — 2026-12-07
+
+### Yaliyoongezwa
+
+- **Mwongozo wa kuingia kwa akaunti binafsi ya Azure** katika [Usanidi wa Kozi](./00-course-setup/README.md), ikijumuisha kuchagua mpangaji, kubandika mpangaji kwa hiari, ufikiaji wa mradi wa Foundry, uthibitishaji wa usanidi, na utatuzi wa matatizo ya uthibitishaji.
+- **Mifano inayoweza kuendeshwa ya wakala wa vidokezo wa Foundry na mifumo ya Copilot** katika Somo la 02, pamoja na mwongozo unaolinganisha vidokezo, mawakala wanaopangishwa, na aina nyingine za mawakala wa Microsoft.
+- **Vitegemezi vya hiari vya A2A ya mbali** katika [Somo la 11](./11-agentic-protocols/README.md), vimetenganishwa na usakinishaji chaguomsingi wa kozi kwa sababu daftari la mtiririko wa kazi linaonyesha ushirikiano ndani ya mchakato.
+- **Mfano wa usafiri wa wakati mmoja wa Somo la 08 umerekebishwa** ili mpangaji afanye kazi kivyake, kila jibu linalotiririshwa liwe na lebo ya kitambulisho cha kitekelezaji chake, na mwongozo ulingane na grafu ya fan-out ya daftari na kueleza wakati wa kutumia utegemezi wa mfuatano.
+
+### Yaliyobadilishwa
+
+- **Muhtasari wa kozi na mwongozo wa kujifunza vimefanywa upya** katika README kuu na [Mwongozo wa Kujifunza](./STUDY_GUIDE.md), ikifafanua njia za Foundry, Azure OpenAI ya moja kwa moja, na watoa huduma wa ndani na kuweka viungo vya mahitaji ya awali ya masomo.
+- **Uthibitishaji wa daftari za Python Agent Framework zinazotumia Foundry umesawazishwa** kwa kutumia vitambulisho vya Azure CLI pamoja na ulengaji wa mpangaji wa hiari na ukaguzi wa awali unaoeleweka. Hakuna mipangilio wala vitambulisho vya Azure vilivyo hai vilivyojumuishwa.
+- **Pini chaguomsingi za vitegemezi vya SDK zimesasishwa** na adapta ya hiari ya A2A pamoja na SDK vimeandikwa kando katika `11-agentic-protocols/code_samples/requirements-a2a.txt`.
+- **Seva ya MCP ya Somo la 11 imehamishiwa kwenye API ya MCP SDK 2.x `MCPServer`**, mteja wake wa moja kwa moja umefanywa upya kwa `streamable_http_client`, na seti ya vitegemezi vya MCP 1.x ya onyesho la Chainlit imetengwa. Sampuli ya itifaki inaonyesha maendeleo na uombaji wa maelezo bila arifa zilizopitwa na wakati za sampuli au uwekaji kumbukumbu ulioanzishwa na seva.
+- **Mwongozo wa uidhinishaji wa jaribio la msingi umerekebishwa** ili kutumia Foundry Agent Consumer kwa utambulisho wa mzigo wa kazi badala ya jukumu la Foundry User la msanidi.
+
+### Uthibitishaji na vikwazo
+
+- Seti za vitegemezi za sasa za mzizi na Chainlit iliyotengwa zilisuluhishwa kwa mafanikio kwa kutumia `pip install --dry-run`; faharasa za vifurushi zilizochapishwa zilithibitisha kuwa matoleo yaliyobandikwa ya Agent Framework, Azure, na MCP ni ya sasa.
+- Majaribio sita ya hifadhi ya matukio ya MCP yalifaulu. Jaribio la muunganisho wa loopback kwenye MCP SDK 2.3.0 liliorodhesha zana, likakubali uombaji wa maelezo, likatumia zana zote tatu za seva na kupokea miito ya kurudisha taarifa za maendeleo; grafu ya usafiri wa wakati mmoja pia ilifaulu kwenye Agent Framework Core 1.26.0 ikitumia mawakala wa majaribio wa ndani.
+- Uthibitishaji wa awali wa moja kwa moja ulijumuisha daftari kumi kuu za Python Agent Framework na mifano ya wakala wa vidokezo na mfumo wa Somo la 02, huku majaribio matano mahususi ya uthibitishaji yakifaulu. Ulifanywa kabla ya uboreshaji wa sasa wa vitegemezi na hauthibitishi kuwa kila daftari litafaulu kwa pini za sasa.
+- Jozi ya vifurushi vya hiari vya A2A ilifaulu ukaguzi wa vitegemezi na uundaji wa mteja wa ndani. Ushirikiano wa A2A ya mbali haukujaribiwa.
+- Kuingia kwa akaunti binafsi, utekelezaji wa Foundry iliyopangishwa, uendeshaji wa daftari unaotumia Azure, mtiririko wa muunganisho wa Bing wa Somo la 08, na utumaji wa wakala aliyepangishwa havikujaribiwa moja kwa moja; mtiririko wa kazi wa Somo la 08 ulijaribiwa kwa kutumia mawakala wa majaribio wa ndani.
+- Hakuna mipangilio wala vitambulisho vya mradi vilivyo hai vilivyoongezwa, na faili za tafsiri hazikubadilishwa.
 
 ## [Imetolewa] — 2026-12-02
 
-### Imeongezwa
+### Yaliyoongezwa
 
-- **Muhtasari wa aina za mawakala wa Microsoft** katika [Kifundo 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): meza za kulinganisha kwa mawakala wa injini ya Microsoft 365 Copilot ya tamko/binafsi na mawakala wa Microsoft Foundry wa maelekezo, maelekezo ya sauti, na mawakala wanaohudumiwa; mwongozo wa kutumia wakati wa Microsoft Copilot harness (tathmini); mwongozo wa uchaguzi na maswali matatu ya kuangalia ujuzi.
-- **Viungo vya mzunguko** kutoka [Kifundo 01](./01-intro-to-ai-agents/README.md), [Kifundo 14](./14-microsoft-agent-framework/README.md), na [Kifundo 16](./16-deploying-scalable-agents/README.md), pamoja na viungo kwa uhandisi wa muktadha na kumbukumbu katika Mafunzo 12 na 13.
+- **Muhtasari wa aina za mawakala wa Microsoft** katika [Somo la 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): majedwali ya kulinganisha mawakala wa Microsoft 365 Copilot wa aina ya declarative na custom engine, pamoja na mawakala wa Microsoft Foundry wa aina ya prompt, voice-based prompt na hosted; mwongozo wa wakati wa utekelezaji wa Microsoft Copilot harness (preview); mwongozo wa kuchagua na maswali matatu ya kupima maarifa.
+- **Viungo vya kurukia maudhui yanayohusiana** kutoka [Somo la 01](./01-intro-to-ai-agents/README.md), [Somo la 14](./14-microsoft-agent-framework/README.md), na [Somo la 16](./16-deploying-scalable-agents/README.md), pamoja na viungo vya uhandisi wa muktadha na kumbukumbu katika Masomo ya 12 na 13.
 
-### Imebadilishwa
+### Yaliyobadilishwa
 
-- **Mwongozo wa huduma wa Kifundo 02** sasa unatumia Microsoft Foundry Agent Service (awali Azure AI Agent Service), unaondoa tamko la awali la majaribio ya umma, unatofautisha stack ya V2 ya kozi na mifano ya zamani ya SDK ya thread/run, na unaunganisha nyaraka za sasa.
-- **Mwongozo wa upangaji mwenyeji wa Kifundo 16** sasa unatofautisha uendeshaji wa umiliki katika wakala mwenyeji kutoka uendeshaji unaosimamiwa na Foundry katika wakala anayepewa maelekezo. Tathmini ya Microsoft Copilot harness haipendekezwi kwa mzigo wa kazi wa uzalishaji.
-- **Masahihisho ya chanzo cha sasa** yanajumuisha Work IQ Dev Tools kama njia inayopendekezwa ya pro-code kwa matukio yaliyoainishwa ya mawakala ya Microsoft 365 yanayoungwa mkono na chaguo la Copilot Studio la kuunda wakala aliyeendeshwa na harness kutoka kwa wakala wa harness wa kawaida.
+- **Mwongozo wa huduma wa Somo la 02** sasa unatumia Microsoft Foundry Agent Service (zamani Azure AI Agent Service), unaondoa kauli ya jumla kuhusu hakikisho la umma, unatofautisha stack ya V2 ya kozi na mifano ya SDK ya thread/run iliyopitwa na wakati, na unaweka viungo vya nyaraka za sasa.
+- **Mwongozo wa upangishaji wa Somo la 16** sasa unatofautisha umiliki wa uratibu katika wakala aliyepangishwa na uratibu unaosimamiwa na Foundry katika wakala wa prompt. Microsoft Copilot harness preview haipendekezwi kwa mizigo ya kazi ya uzalishaji.
+- **Marekebisho yanayotegemea vyanzo vya sasa** yanajumuisha Work IQ Dev Tools kama njia inayopendekezwa ya pro-code kwa hali zinazotumika za mawakala declarative wa Microsoft 365, na chaguo la Copilot Studio la kuunda wakala unaotumia harness kutoka kwa wakala wa standard-harness.
 
-### Maelezo na vizingiti vinavyojulikana
+### Dokezo na vikwazo vinavyojulikana
 
-- Mchakato wa kazi wa kimtindo cha Foundry (tathmini) umefutwa tarehe **1 Desemba 2026**; muhtasari unaelekeza kwa msimbo wa Microsoft Agent Framework na mwongozo wa uhamishaji.
-- Vyanzo vimehakikiwa tarehe **2 Desemba 2026**. Sampuli za msimbo, daftari, utegemezi, na CI havijabadilika. Tafsiri na picha zilizotafsiriwa zimeachwa kwa Co-op Translator baada ya muungano.
+- Mitiririko ya kazi ya declarative ya Foundry (preview) ilisitishwa tarehe **1 Desemba 2026**; muhtasari unaelekeza kwenye uratibu unaotegemea msimbo wa Microsoft Agent Framework na mwongozo wa uhamishaji.
+- Vyanzo vilikaguliwa tarehe **2 Desemba 2026**. Sampuli za msimbo, daftari, vitegemezi na CI havijabadilishwa. Tafsiri na picha zilizotafsiriwa zimeachwa kwa Co-op Translator baada ya kuunganisha.
 
 ## [Imetolewa] — 2026-07-14
 
-Toleo hili linaondoa kozi kwenye mifano miwili iliyopigwa marufuku hivi karibuni, linahamisha daftari za Masomo zilizobaki kwa API thabiti ya Microsoft Agent Framework, na linathibitisha daftari za Python dhidi ya utekelezaji wa moja kwa moja wa Microsoft Foundry.
+Toleo hili linaondoa kozi kwenye miundo miwili mipya iliyopitwa na wakati, linahamisha daftari zilizobaki za Somo kwenye API thabiti ya Microsoft Agent Framework, na linathibitisha daftari za Python dhidi ya utumaji wa Microsoft Foundry unaoishi.
 
-### Imebadilishwa
+### Yaliyobadilishwa
 
-- **Imehamishwa kutoka kwa mifano iliyopigwa marufuku (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** `gpt-4.1` na `gpt-4.1-mini` zote sasa ni zilizopigwa marufuku (tarehe rasmi ya kuachishwa ni **14 Oktoba 2026**). Kila rejeleo la kozi (nyaraka, `.env.example`, daftari za Python/.NET na mifano) zilibadilishwa na `gpt-5-mini` isiyo na marufuku. Mfano wa kugawanya modeli wa Somo la 16 unatumia utofauti wa ukubwa mdogo/kubwa kwa kutumia `gpt-5-nano` (mdogo) na `gpt-5-mini` (kubwa). Faili za watu wa tatu zilizohifadhiwa ([15-browser-use/llms.txt](../../15-browser-use/llms.txt)), maandishi ya kihistoria ya GitHub Models, na maelezo ya uwezo wa ujuzi `azure-openai-to-responses` zilibaki vile vile kwa makusudi.
-- **Daftari la kuhamisha la Somo la 14 limehamishwa kwa API thabiti.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) sasa linatumia `agent_framework.orchestrations.HandoffBuilder` na `.with_start_agent(...)`, `HandoffAgentUserRequest.create_response(...)`, uelekezaji wa kutiririsha wa `event.type`, na `FoundryChatClient` (kubadilisha alama za awali kabla ya 1.0 `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent` zilizotolewa).
-- **Daftari la mwanadamu-mkondo wa Somo la 14 limehamishwa kwa API thabiti.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) sasa linasitisha kwa kutumia `ctx.request_info(...)` + `@response_handler` (kubadilisha `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse` zilizotolewa), linasanifu kwa `WorkflowBuilder(start_executor=..., output_executors=[...])`, linaendesha matokeo yaliyoandaliwa kupitia `default_options={"response_format": ...}`, na linatumia jibu lililoandikwa ili daftari lihaririki bila kuingiliwa (hakuna `input()` inayozuia).
-- **Usanifu wa mazingira** ([.env.example](../../.env.example)): majina ya utekelezaji wa modeli yamebadilishwa kuwa `gpt-5-mini`; imeongeza `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (marudio ya Somo la 16) na `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` iliyokosekana awali (matumizi ya kivinjari ya Somo la 15).
-- **Mategemeo** ([requirements.txt](../../requirements.txt)): `agent-framework`, `agent-framework-foundry`, na `agent-framework-openai` zimesimamiwa kwa toleo `~=1.10.0` kwa seti inayojitegemea yenye uthibitisho (1.11.0 inaleta mabadiliko ya majaribio yanayovunja sehemu zinazotumika kwenye masomo haya).
+- **Imeondoa miundo iliyopitwa na wakati (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** Zote `gpt-4.1` na `gpt-4.1-mini` sasa zimepitwa na wakati (tarehe iliyochapishwa ya kusitishwa ni **14 Oktoba 2026**). Marejeleo yote ya kozi (nyaraka, `.env.example`, daftari na sampuli za Python/.NET) yalibadilishwa na `gpt-5-mini` ambayo hayajapitwa na wakati. Mfano wa kuelekeza miundo wa Somo la 16 unahifadhi ulinganisho wa ndogo/kubwa kwa kutumia `gpt-5-nano` (ndogo) na `gpt-5-mini` (kubwa). Faili za wahusika wengine zilizojumuishwa ([15-browser-use/llms.txt](../../15-browser-use/llms.txt)), maandishi ya kihistoria ya GitHub Models, na dokezo la uwezo la ujuzi wa `azure-openai-to-responses` viliachwa bila kubadilishwa kimakusudi.
+- **Daftari la kukabidhiana la Somo la 14 limehamishiwa kwenye API thabiti.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) sasa linatumia `agent_framework.orchestrations.HandoffBuilder` pamoja na `.with_start_agent(...)`, `HandoffAgentUserRequest.create_response(...)`, utiririshaji unaotegemea `event.type`, na `FoundryChatClient` (vikibadilisha alama za kabla ya 1.0 zilizoondolewa: `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent`).
+- **Daftari la human-in-the-loop la Somo la 14 limehamishiwa kwenye API thabiti.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) sasa linasitisha kupitia `ctx.request_info(...)` + `@response_handler` (vikibadilisha `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse` vilivyoondolewa), linaunda kwa kutumia `WorkflowBuilder(start_executor=..., output_executors=[...])`, linaendesha matokeo yaliyopangwa kupitia `default_options={"response_format": ...}`, na linatumia jibu lililoandikwa mapema ili daftari liendeshwe bila usimamizi (bila `input()` inayozuia utekelezaji).
+- **Usanidi wa mazingira** ([.env.example](../../.env.example)): majina ya utumaji wa modeli yalibadilishwa kuwa `gpt-5-mini`; `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (uelekezaji wa Somo la 16) na `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` iliyokosekana awali (matumizi ya kivinjari ya Somo la 15) viliongezwa.
+- **Vitegemezi** ([requirements.txt](../../requirements.txt)): `agent-framework`, `agent-framework-foundry`, na `agent-framework-openai` vilibandikwa kwenye `~=1.10.0` ili kupata seti inayojitegemea na iliyothibitishwa (toleo la 1.11.0 linajumuisha mabadiliko ya majaribio yanayovunja ulinganifu katika sehemu zinazotumiwa na masomo haya).
 
-### Vidokezo na vikwazo vinavyojulikana
+### Dokezo na vikwazo vinavyojulikana
 
-- **Imethibitishwa dhidi ya Microsoft Foundry ya moja kwa moja.** Daftari za Python zilitendaji bila kichwa kwa kutumia `nbconvert` dhidi ya mradi wa Microsoft Foundry wakitumia `gpt-5-mini` (na `gpt-5-nano` kwa marudio ya Somo la 16). Tekeleza mifano sawa isiyo na marufuku kwenye mradi wako mwenyewe; daftari husoma jina la utekelezaji kutoka `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
-- **Bado inahitaji rasilimali za ziada kwa baadhi ya masomo.** Somo la 05 linahitaji Azure AI Search; mtiririko wa Somo la 08 Bing-grounding (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) unahitaji muunganisho wa Bing na zana zilizo hifadhiwa na Huduma ya Wakala wa Microsoft Foundry; Somo la 13 (Cognee) na Somo la 17 (Foundry Local) zinahitaji runtime zao wenyewe.
+- **Imethibitishwa dhidi ya Microsoft Foundry inayotumika.** Daftari za Python ziliendeshwa bila kiolesura kwa kutumia `nbconvert` dhidi ya mradi wa Microsoft Foundry kwa kutumia `gpt-5-mini` (na `gpt-5-nano` kwa uelekezaji wa Somo la 16). Tumia miundo sawia isiyopitwa na wakati katika mradi wako mwenyewe; daftari husoma jina la utumaji kutoka `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
+- **Baadhi ya masomo bado yanahitaji rasilimali za ziada.** Somo la 05 linahitaji Azure AI Search; mtiririko wa kazi wa kuweka msingi wa Bing wa Somo la 08 (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) unahitaji muunganisho wa Bing na zana zilizopangishwa za Microsoft Foundry Agent Service; Somo la 13 (Cognee) na Somo la 17 (Foundry Local) yanahitaji mazingira yao ya utekelezaji.
 
 ## [Imetolewa] — 2026-07-13
 
-Toleo hili linaongeza masomo mawili mapya yanayokamilisha mzunguko wa utekelezaji — kupanua mawakala hadi Microsoft Foundry na kushusha hadi kwenye stesheni moja ya kazi — pamoja na bomba la kipimo cha moshi, urambazaji wa kozi uliosasishwa, ujuzi mpya za mwanafunzi, na chapa iliyosasishwa.
+Toleo hili linaongeza masomo mawili mapya yanayokamilisha mkondo wa utumaji — kupanua mawakala hadi Microsoft Foundry na kuwashusha hadi kituo kimoja cha kazi — pamoja na mchakato wa majaribio ya msingi, urambazaji wa kozi ulioboreshwa, ujuzi mpya kwa wanafunzi, na chapa iliyosasishwa.
 
-### Imeongezwa
+### Yaliyoongezwa
 
-- **Somo la 16 — Kuweka Wakili Walio Panuka kwa Microsoft Foundry.** Somo jipya [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) na daftari inayoweza kuendeshwa [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) inayojenga wakili wa huduma kwa wateja wa viwandani (zana, RAG, kumbukumbu, uelekezaji wa modeli, kuhifadhi majibu, idhini ya binadamu, mlango wa tathmini, na ufuatiliaji wa OpenTelemetry), na michoro ya maendeleo/utekelezaji/runtime ya Mermaid, mtihani wa maarifa, kazi, na changamoto.
-- **Somo la 17 — Kuunda Wakala wa AI wa Kijiji kwa kutumia Foundry Local na Qwen.** Somo jipya [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) na daftari [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) inayojenga msaidizi wa uhandisi anayefanya kazi kabisa kifaa (kuitisha kazi ya Qwen kupitia Foundry Local, zana za faili zilizo chini ya kifaa, RAG ya eneo na Chroma, MCP ya eneo hiari), yenye michoro ya eneo tu / RAG ya eneo / kuitisha zana, mtihani wa maarifa, kazi, na changamoto.
-- **Bomba la kipimo cha moshi.** Mtiririko mpya wa [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) pamoja na katalogi kwa kila somo chini ya [tests/](./tests/README.md) kwa mawakala wanaoweza kupelekwa katika Masomo 01, 04, 05, na 16, ikiwa na README ya kiashiria ambayo inaunganisha kila katalogi kwa somo lake na jina la wakili aliyehifadhiwa. Somo la 16 linapata sehemu ya "Kuthibitisha Wakili Uliowekwa kwa Vipimo vya Moshi"; Masomo 01/04/05 yanapata kidokezo cha kipimo cha moshi kinachoweza kuchaguliwa.
-- **Ujuzi wa mwanafunzi.** Ujuzi mpya wa Wakala chini ya `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (kufunga mwongozo wa Masomo 16 na 17), na [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (jinsi ya kuthibitisha mifano ya daftari dhidi ya Microsoft Foundry/Mshtuko wa Azure OpenAI wa moja kwa moja).
-- **Mtendaji wa uthibitishaji wa daftari.** Mpya [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1) inayotekeleza kila daftari la Python bila kichwa kwa kutumia `nbconvert` na kuchapisha matokeo ya PASS/FAIL (pamoja na `results.json`). Hutatua chombo cha mizizi cha repo na Python, hutenganisha daftari zisizo za kozi (`.venv`, `site-packages`, `translations`, mali za template za ujuzi) na daftari za `.NET` kwa chaguo-msingi, na ina msaada wa `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet`, na `-Python`.
-- **Urambazaji wa kozi.** Imeongeza viungo vya Somo lililopita/lijalo kwa Masomo 11–15 (ambayo awali hazikutumika) ili kozi nzima iwe mlolongo kutoka 00 → 18 kwa mwelekeo yote miwili.
-- **Vichapishaji vipya.** Vichapishaji vya masomo 16 na 17, pamoja na picha mpya ya kijamii ya hazina [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (sasa ikitangaza masomo mawili mapya na URL ya `aka.ms/ai-agents-beginners`).
-- **Mategemeo** ([requirements.txt](../../requirements.txt)): imeongeza `foundry-local-sdk` na `chromadb` kwa Somo la 17.
+- **Somo la 16 — Kutuma Mawakala Wanaoweza Kupanuliwa kwa Microsoft Foundry.** Somo jipya [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) na daftari linaloweza kuendeshwa [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) linalounda wakala wa uzalishaji wa usaidizi kwa wateja (zana, RAG, kumbukumbu, uelekezaji wa modeli, uhifadhi wa majibu kwenye kache, idhini ya binadamu, lango la tathmini, na ufuatiliaji wa OpenTelemetry), pamoja na michoro ya Mermaid ya uundaji/utumaji/wakati wa utekelezaji, jaribio la maarifa, kazi, na changamoto.
+- **Somo la 17 — Kuunda Mawakala wa AI wa Ndani kwa Foundry Local na Qwen.** Somo jipya [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) na daftari [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) linalounda msaidizi wa uhandisi unaotumia kifaa pekee (kuita vitendaji vya Qwen kupitia Foundry Local, zana za faili zilizowekwa kwenye sandbox, RAG ya ndani kwa Chroma, MCP ya ndani ya hiari), pamoja na michoro ya ya ndani pekee/RAG ya ndani/kuita zana, jaribio la maarifa, kazi, na changamoto.
+- **Mchakato wa majaribio ya msingi.** Mtiririko mpya wa kazi wa [Jaribio la Msingi la AI](https://github.com/marketplace/actions/ai-smoke-test) [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) pamoja na katalogi za kila somo chini ya [tests/](./tests/README.md) kwa mawakala wanaoweza kutumwa katika Masomo ya 01, 04, 05, na 16, zikiwa na README ya faharasa inayounganisha kila katalogi na somo lake pamoja na jina la wakala aliyepangishwa. Somo la 16 linaongeza sehemu ya "Kuthibitisha Wakala Aliyetumwa kwa Majaribio ya Msingi"; Masomo ya 01/04/05 yanaongeza kiungo cha hiari cha majaribio ya msingi.
+- **Ujuzi wa wanafunzi.** Ujuzi mpya wa Agent Skills chini ya `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (unaokusanya mwongozo wa Masomo ya 16 na 17), na [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (jinsi ya kuthibitisha sampuli za daftari dhidi ya usanidi hai wa Microsoft Foundry / Azure OpenAI).
+- **Kichochezi cha uthibitishaji wa daftari.** Kipya [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1) kinachoendesha kila daftari la Python bila kiolesura kwa kutumia `nbconvert` na kuchapisha jedwali la PASS/FAIL (pamoja na `results.json`). Hutambua kiotomatiki mzizi wa repo na Python, huondoa daftari zisizo za kozi (`.venv`, `site-packages`, `translations`, vipengee vya kiolezo cha ujuzi) na daftari za `.NET` kwa chaguomsingi, na kinaauni `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet`, na `-Python`.
+- **Urambazaji wa kozi.** Viungo vya somo Lililotangulia/Linalofuata viliongezwa kwenye Masomo ya 11–15 (vilivyokosekana awali) ili kozi nzima iunganishwe kutoka 00 → 18 katika pande zote mbili.
+- **Vijipicha vipya.** Vijipicha vya masomo ya 16 na 17, pamoja na picha mpya ya kijamii ya hazina [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (sasa inatangaza masomo mawili mapya na URL ya `aka.ms/ai-agents-beginners`).
+- **Vitegemezi** ([requirements.txt](../../requirements.txt)): `foundry-local-sdk` na `chromadb` viliongezwa kwa Somo la 17.
 
-### Imebadilishwa
+### Yaliyobadilishwa
 
-- Meza kuu ya somo [README.md](./README.md): Masomo 16 na 17 sasa yanahusiana na maudhui yao (awali "Inakuja Hivi Karibuni"); picha ya hazina imesasishwa kuwa `repo-thumbnailv3.png`.
-- [STUDY_GUIDE.md](./STUDY_GUIDE.md): iliongeza Masomo 16 na 17 kwenye mwongozo wa somo kwa somo na njia za kujifunza, na sehemu ya "Kuthibitisha mawakala waliowekwa kwa Vipimo vya Moshi".
-- [AGENTS.md](./AGENTS.md): imesasisha hesabu/maelezo ya somo (00–18), iliongeza sehemu ya uthibitisho wa kipimo cha moshi, na kuongeza mifano ya majina ya Somo la 16/17.
-- [18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md): "Somo lililopita" sasa linaelekeza kwenye Somo la 17 (awali lilikuwa Somo la 15), likifunga mlolongo.
-- Marejeleo ya modeli yamefaulu kwenye mifano isiyo na marufuku. Badilisha yote `gpt-4o` / `gpt-4o-mini` katika kozi (nyaraka, `.env.example`, daftari za Python/.NET na mifano) na `gpt-4.1-mini` — `gpt-4o` (tofauti zote) inakumbuka kutolewa mnamo 2026. Mfano wa uelekezaji wa modeli wa Somo la 16 unahifadhi tofauti ya mdogo/kubwa kwa kutumia `gpt-4.1-mini` (mdogo) na `gpt-4.1` (kubwa). Daftari za Python sasa huchagua modeli kutoka kwa vigezo vya mazingira (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`) badala ya kuweka jina la modeli moja kwa moja.
+- **Jedwali la masomo la [README.md](./README.md) kuu**: Masomo ya 16 na 17 sasa yana viungo vya maudhui yake (awali yalikuwa "Yanakuja Hivi Karibuni"); picha ya hazina ilisasishwa hadi `repo-thumbnailv3.png`.
+- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**: Masomo ya 16 na 17 yaliongezwa kwenye mwongozo wa kila somo na njia za kujifunza, pamoja na sehemu ya "Kuthibitisha Mawakala Waliotumwa kwa Majaribio ya Msingi".
+- **[AGENTS.md](./AGENTS.md)**: idadi/maelezo ya masomo yalisasishwa (00–18), sehemu ya uthibitishaji wa majaribio ya msingi iliongezwa, na mifano ya kutaja sampuli za Somo la 16/17 iliongezwa.
+- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**: "Somo Lililotangulia" sasa linaelekeza kwenye Somo la 17 (awali lilikuwa Somo la 15), na kukamilisha mfuatano.
+- **Marejeleo ya modeli sanifu kwenye modeli ambazo hazijaacha kutumika.** Yalibadilisha marejeleo yote ya `gpt-4o` / `gpt-4o-mini` katika kozi nzima (nyaraka, `.env.example`, daftari na sampuli za Python/.NET) na `gpt-4.1-mini` — `gpt-4o` (matoleo yote) itaacha kutumika mwaka wa 2026. Mfano wa kuelekeza modeli katika Somo la 16 unaendelea kuonyesha tofauti kati ya modeli ndogo/kubwa kwa kutumia `gpt-4.1-mini` (ndogo) na `gpt-4.1` (kubwa). Daftari za Python sasa huchagua modeli kutoka kwa vigezo vya mazingira (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`) badala ya kuweka jina la modeli moja kwa moja kwenye msimbo.
 
 ### Vidokezo na vikwazo vinavyojulikana
 
-- **Haijatendeka dhidi ya Azure ya moja kwa moja.** Daftari za masomo mapya ni sampuli za kielimu; endesha na thibitisha dhidi ya mipangilio yako ya Microsoft Foundry / Foundry Local. Mtiririko wa kipimo cha moshi unahitaji wewe kueneza wakili wa somo na kusanidi siri za Azure OIDC (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) ukiwa na nafasi ya **Azure AI User** katika mipaka ya mradi wa Foundry.
-- **Somo la 17 ni la eneo tu.** Halina sehemu ya Majibu ya Foundry, kwa hiyo kitendo cha kipimo cha moshi hakihusiki; thibitisha kwa kuendesha daftari katika stesheni yako ya kazi.
+- **Uidhinishaji wa jaribio la moshi.** Sanidi siri za Azure OIDC (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) na upe utambulisho wa mzigo wa kazi jukumu la **Foundry Agent Consumer** kwa kila wakala lengwa, au katika upeo wa mradi unapojaribu mawakala wengi. Utambulisho wa mtiririko wa kazi hauhitaji jukumu la msanidi programu la **Foundry User**. Tazama [tests/README.md](./tests/README.md).
+- **Somo la 17 ni la ndani pekee.** Halina kipeo cha Foundry Responses, kwa hivyo kitendo cha jaribio la moshi hakitumiki; lithibitishe kwa kuendesha daftari kwenye kompyuta yako.
 
 ## [Imetolewa] — 2026-07-06
 
-Toleo hili linahamisha kozi hadi **Azure OpenAI Responses API**, linaweka jina la bidhaa rasmi kwa **Microsoft Foundry** na **Microsoft Agent Framework (MAF)**, linaachisha GitHub Models, linasasisha matoleo ya SDK, na linaongeza maudhui mapya juu ya mifano ya eneo na kuendesha mifumo mingine kwenye Foundry.
+Toleo hili linahamishia kozi kwenye **Azure OpenAI Responses API**, linabainisha majina ya bidhaa kuwa **Microsoft Foundry** na **Microsoft Agent Framework (MAF)**, linaacha kutumia GitHub Models, linasasisha matoleo ya SDK, na linaongeza maudhui mapya kuhusu modeli za ndani na upangishaji wa mifumo mingine kwenye Foundry.
 
-### Imeongezwa
+### Vilivyoongezwa
 
-- **Ujuzi wa uhamishaji** — Imajiwa Ujuzi wa Wakala [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) (kutoka [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) chini ya `.agents/skills/`, pamoja na rejeleo na skripti ya skana.
-- **Foundry Local (kimbia mifano kifaa kwa kifaa)** — Sehemu mpya "Mtoa Mbadala: Foundry Local" katika [00-course-setup/README.md](./00-course-setup/README.md) inajumuisha usakinishaji (`winget` / `brew`), `foundry model run`, `foundry-local-sdk`, na kuunganisha `FoundryLocalManager` na Microsoft Agent Framework kupitia `OpenAIChatClient`.
-- **Hudumia mawakala wa LangChain / LangGraph kwenye Microsoft Foundry** — Sehemu mpya katika [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) pamoja na sampuli inayoweza kutekelezwa [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) inayotumia `langchain-azure-ai[hosting]` na `ResponsesHostServer` (itifaki ya `/responses`), kulingana na [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
-- **Microsoft Project Opal** — Sehemu mpya "Mfano Halisi: Microsoft Project Opal" katika [15-browser-use/README.md](./15-browser-use/README.md) ikifafanua Opal kama wakili wa matumizi ya kompyuta kielimu na kuhusisha na dhana za kozi (binadamu-mkondo, uaminifu/usalama, upangaji, Ujuzi).
-- **Sampuli ya pili ya Python ya Somo la 02** — Imeongeza [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (angalia "Imebadilishwa" — ilihamishwa kutoka daftari la Semantic Kernel la zamani) na kuunganishwa katika README ya somo.
-- Sehemu ya Mifano na Watoa Huduma imeongezwa katika [STUDY_GUIDE.md](./STUDY_GUIDE.md).
+- **Ujuzi wa uhamishaji** — Lilisakinisha Ujuzi wa Wakala wa [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) (kutoka [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) chini ya `.agents/skills/`, pamoja na marejeleo yake na hati ya kichanganuzi.
+- **Foundry Local (endesha modeli kwenye kifaa)** — Sehemu mpya ya "Mtoa Huduma Mbadala: Foundry Local" katika [00-course-setup/README.md](./00-course-setup/README.md) inayohusu usakinishaji (`winget` / `brew`), `foundry model run`, `foundry-local-sdk`, na kuunganisha `FoundryLocalManager` na Microsoft Agent Framework kupitia `OpenAIChatClient`.
+- **Kupangisha mawakala wa LangChain / LangGraph kwenye Microsoft Foundry** — Sehemu mpya katika [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) pamoja na sampuli inayoweza kuendeshwa [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) inayotumia `langchain-azure-ai[hosting]` na `ResponsesHostServer` (itifaki ya `/responses`), kwa kutegemea [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+- **Microsoft Project Opal** — Sehemu mpya ya "Mfano wa Ulimwengu Halisi: Microsoft Project Opal" katika [15-browser-use/README.md](./15-browser-use/README.md) inayowasilisha Opal kama wakala wa biashara wa kutumia kompyuta na kuhusisha na dhana za kozi (binadamu-katika-mzunguko, uaminifu/usalama, upangaji, Ujuzi).
+- **Sampuli ya pili ya Python ya Somo la 02** — Iliongeza [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (tazama "Vilivyobadilishwa" — ilihamishwa kutoka daftari la awali la Semantic Kernel) na kuiunganisha katika README ya somo.
+- Sehemu ya **Modeli na Watoa Huduma** imeongezwa kwenye [STUDY_GUIDE.md](./STUDY_GUIDE.md).
 
-### Imebadilishwa
+### Vilivyobadilishwa
 
-- **Chat Completions → Responses API (Python).** Sampuli zilizoita moja kwa moja modeli zimehamishwa kutoka Chat Completions kwenda Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`), zikitumia mteja wa `OpenAI` dhidi ya kiunganishi thabiti cha Azure OpenAI `/openai/v1/` (bila `api_version`). Sampuli zilizoathirika ni:
+- **Chat Completions → Responses API (Python).** Sampuli zilizoiita modeli moja kwa moja zilihamishwa kutoka Chat Completions kwenda Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`), zikitumia mteja wa `OpenAI` dhidi ya kipeo thabiti cha Azure OpenAI `/openai/v1/` (bila `api_version`). Sampuli zilizoathiriwa ni pamoja na:
   - [06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb](./06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb)
   - [06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb](./06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb)
-  - [04-tool-use/README.md](./04-tool-use/README.md) — mwongozo mzima wa kuitisha kazi (schema ya zana iliyopondwa hadi muundo wa Responses, matokeo ya zana yakirudishwa kama `function_call_output`, `max_output_tokens`, n.k.).
-
-- **Mifano ya GitHub → Azure OpenAI.** Mifano ya GitHub imeachwa rasmi (itaondolewa **Julai 2026**) na haitegemezi API ya Majibu. Njia zote za msimbo wa Mifano ya GitHub zilibadilishwa kuwa Azure OpenAI / Microsoft Foundry katika mifano ya Python na .NET:
-  - Python: Daftari za mtiririko wa kazi wa Somo la 08 (`01`–`03`), Somo la 14 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
-  - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` + nyaraka za companion `.md`, na daftari za mtiririko wa kazi wa Somo la 08 dotNET/`.md` (`01`–`03`) sasa zinatumia `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` na `AzureCliCredential`.
-- **Semantic Kernel → Microsoft Agent Framework.** Daftari la zamani `02-semantic-kernel.ipynb` lilibadilishwa ili kutumia Microsoft Agent Framework pamoja na Azure OpenAI (API ya Majibu) na kubadilishwa jina kuwa `02-python-agent-framework-azure-openai.ipynb`.
-- **Imefikia viwango vilivyo juu kwa kutumia `FoundryChatClient` + `as_agent`.** README na msimbo wa daftari uliotaja `AzureAIProjectAgentProvider` ulipangwa kuwa mtindo wa kawaida uliotumiwa na Somo la 01 na mifano ya mfumo wenyewe: `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` na `provider.as_agent(...)`. Imesasishwa katika README na daftari za Somo la 02–14 (mfano, kumbukumbu ya Somo la 13, daftari zote za Somo la 14, `11-agentic-protocols/code_samples/github-mcp/app.py`).
-- **Majina ya Bidhaa.** Yamebadilishwa katika maudhui yote ya Kiingereza:
+  - [04-tool-use/README.md](./04-tool-use/README.md) — maelezo kamili ya hatua kwa hatua ya kuita vitendaji (muundo wa zana umebadilishwa kuwa muundo wa Responses, matokeo ya zana yanarejeshwa kama `function_call_output`, `max_output_tokens`, n.k.).
+- **GitHub Models → Azure OpenAI.** GitHub Models imeacha kutumika (itaondolewa **Julai 2026**) na haitumii Responses API. Njia zote za msimbo za GitHub Models zilibadilishwa kuwa Azure OpenAI / Microsoft Foundry katika sampuli za Python na .NET:
+  - Python: Madaftari ya mtiririko wa kazi ya Somo la 08 (`01`–`03`), Somo la 14 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
+  - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` + nyaraka zake zinazoambatana za `.md`, na madaftari/`.md` ya mtiririko wa kazi wa dotNET wa Somo la 08 (`01`–`03`) sasa zinatumia `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` na `AzureCliCredential`.
+- **Semantic Kernel → Microsoft Agent Framework.** `02-semantic-kernel.ipynb` ya awali iliandikwa upya ili kutumia Microsoft Agent Framework pamoja na Azure OpenAI (Responses API) na kubadilishwa jina kuwa `02-python-agent-framework-azure-openai.ipynb`.
+- **Imesanifishwa kwa `FoundryChatClient` + `as_agent`.** Msimbo wa README na daftari uliotumia `AzureAIProjectAgentProvider` ulisanifishwa kwa kufuata muundo wa kawaida uliotumiwa na Somo la 01 na sampuli za mfumo wenyewe: `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` pamoja na `provider.as_agent(...)`. Ulisasishwa katika README na madaftari ya Masomo ya 02–14 (k.m., kumbukumbu ya Somo la 13, madaftari yote ya Somo la 14, `11-agentic-protocols/code_samples/github-mcp/app.py`).
+- **Majina ya bidhaa.** Yalibadilishwa katika maudhui yote ya Kiingereza:
   - "Azure AI Foundry" / "Azure AI Studio" → **Microsoft Foundry**
   - "Azure AI Agent Service" → **Microsoft Foundry Agent Service**
-  - (Bado ziko sawa: "Azure OpenAI", "Azure AI Search", "Azure AI Inference", na majina ya vitu vya mazingira.)
-- **Mtegemezo** ([requirements.txt](../../requirements.txt)):
-  - Imefungwa `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0`.
-  - Imefungwa `openai>=1.108.1` (chini kabisa kwa API ya Majibu).
-  - Kuondolewa `azure-ai-inference` (ilikuwa ikitumika tu na mifano iliyohamishwa ya Mifano ya GitHub).
-- **Mpangilio wa Mazingira** ([.env.example](../../.env.example)): kuondoa vigezo vya Mifano ya GitHub (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`); kuongezwa `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, na hiari `AZURE_OPENAI_API_KEY`; kusasisha majina kuwa Microsoft Foundry.
-- **Nyaraka** — Imesasishwa [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md), na [STUDY_GUIDE.md](./STUDY_GUIDE.md) kwa yale yaliyotajwa hapo juu (kuanzisha vigezo vya mazingira, kipande cha uthibitisho, mwongozo wa mtoa huduma, majina).
+  - (Hayajabadilika: "Azure OpenAI", "Azure AI Search", "Azure AI Inference", na majina ya vigezo vya mazingira.)
+- **Vitegemezi** ([requirements.txt](../../requirements.txt)):
+  - Yaliweka matoleo ya `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0` kuwa maalum.
+  - Liliweka `openai>=1.108.1` kuwa maalum (kiwango cha chini kinachohitajika kwa Responses API).
+  - Liliondoa `azure-ai-inference` (ilitumiwa tu na sampuli za GitHub Models zilizohamishwa).
+- **Usanidi wa mazingira** ([.env.example](../../.env.example)): liliondoa vigezo vya GitHub Models (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`); likaongeza `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, na `AZURE_OPENAI_API_KEY` ya hiari; likasasisha majina ya Microsoft Foundry.
+- **Nyaraka** — Lilisasaisha [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md), na [STUDY_GUIDE.md](./STUDY_GUIDE.md) kuhusu yaliyotajwa hapo juu (vigezo vya mazingira vya usanidi, kipande cha msimbo cha uthibitishaji, mwongozo wa watoa huduma, majina).
 
-### Imeondolewa
+### Vilivyoondolewa
 
-- Hatua za kuanzisha Mifano ya GitHub na vigezo vya mazingira kutoka kwa nyaraka za usanidi (zilibadilishwa na Azure OpenAI / Microsoft Foundry).
+- Hatua za kuanza kutumia GitHub Models na vigezo vya mazingira vimeondolewa kwenye nyaraka za usanidi (vimebadilishwa na Azure OpenAI / Microsoft Foundry).
 
-### Usalama / Faragha (usafi wa kushiriki kwa umma)
+### Usalama / Faragha (usafishaji wa kushiriki hadharani)
 
-- Kuondolewa kwa matokeo ya utekelezaji wa daftari la Jupyter yaliyoonyesha **Kitambulisho halisi cha usajili cha Azure**, majina ya kundi la rasilimali / rasilimali, na kitambulisho cha muunganisho wa Bing, pamoja na **njia za faili za mtaalamu na majina ya watumiaji**, katika:
+- Matokeo ya utekelezaji wa daftari za Jupyter yaliyofichua **kitambulisho halisi cha usajili wa Azure**, majina ya kikundi cha rasilimali / rasilimali na kitambulisho cha muunganisho wa Bing, pamoja na **njia za faili za ndani na majina ya watumiaji** ya msanidi programu, yalifutwa katika:
   - `08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb`
   - `08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb`
   - `15-browser-use/15-browser-user.ipynb`
-- Thibitisha hakuna funguo za API, tokeni, vitambulisho vya usajili, au njia za kibinafsi zilizobaki katika maudhui ya Kiingereza yaliyojumuishwa (marejeleo ya `GITHUB_TOKEN` yaliyobaki ni tokeni ya GitHub Actions katika mtiririko na PAT ya seva ya GitHub MCP katika usanidi wa Somo la 11 — zote ni halali na zisizo na uhusiano na Mifano ya GitHub).
+- Ilithibitishwa kuwa hakuna funguo za API, tokeni, vitambulisho vya usajili, au njia za kibinafsi zilizosalia katika maudhui ya Kiingereza yanayofuatiliwa (marejeleo ya `GITHUB_TOKEN` yaliyosalia ni tokeni ya GitHub Actions katika mitiririko ya kazi na PAT ya seva ya GitHub MCP katika usanidi wa Somo la 11 — yote ni halali na hayahusiani na GitHub Models).
 
-### Vidokezo na vizuizi vinavyojulikana
+### Vidokezo na vikwazo vinavyojulikana
 
-- **Haijatekelezwa/kukusanywa.** Hizi ni mifano ya kielimu iliyosasishwa kwa usahihi wa API/majina; hazikutumika kwa rasilimali halisi za Azure, na mifano ya .NET haikukusanywa katika mazingira haya. Hakikisha dhidi ya usambazaji wako wa Microsoft Foundry / Azure OpenAI.
-- **Usambazaji wa mfano lazima uunge mkono API ya Majibu.** Tumia usambazaji kama `gpt-4.1-mini`, `gpt-4.1`, au mfano wa `gpt-5.x`. Mifano ya zamani inasaidia vipengele vya msingi vya Majibu lakini si kila kipengele.
-- **Toleo la agent-framework.** Mifano inalenga MAF ya hivi karibuni (`>=1.10.0`). Mwito wa ubunifu wa wakala wa kawaida ni `client.as_agent(...)`; API zilithibitishwa dhidi ya nyaraka zilizochapishwa za mfumo na ujenzi uliowekwa. Ikiwa utaweka toleo tofauti, thibitisha upatikanaji wa njia (`as_agent` dhidi ya `create_agent`).
-- **Daftari la mtiririko wa Somo la 08 04** linaendelea kutumia `AzureAIAgentClient` (kutoka `agent-framework-azure-ai`) kwa kukusudia kwa sababu linatumia zana za Microsoft Foundry Agent Service zilizo hifadhiwa ( msingi wa Bing, fasiri ya msimbo); tayari linategemea API ya Majibu.
-- **Usambazaji wa chaguo-msingi wa .NET.** Sampuli mbili za mtiririko wa kazi za Somo la 08 dotNET awali zilikuwa na mfano maalum umewekwa kwa usahihi; sasa zinatumia chaguo-msingi `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`). Ikiwa sampuli inategemea pembejeo ya multimodal/maono, weka `AZURE_OPENAI_DEPLOYMENT` kwa mfano unaofaa.
-- **Foundry Local** hutoa sehemu ya OpenAI inayolingana na **Chat Completions** na inalenga maendeleo ya ndani; tumia Azure OpenAI / Microsoft Foundry kwa seti kamili ya vipengele vya API ya Majibu.
+- **Haikuendeshwa/kukompiliwa.** Hizi ni sampuli za kielimu zilizosasishwa ili API/majina yawe sahihi; hazikuendeshwa dhidi ya rasilimali za Azure zinazotumika, na sampuli za .NET hazikukompiliwa katika mazingira haya. Zithibitishe dhidi ya uwekaji wako mwenyewe wa Microsoft Foundry / Azure OpenAI.
+- **Uwekaji wa modeli lazima utumie Responses API.** Tumia uwekaji kama `gpt-4.1-mini`, `gpt-4.1`, au modeli ya `gpt-5.x`. Modeli za zamani zinaunga mkono utendaji msingi wa Responses lakini si kila kipengele.
+- **Toleo la mfumo wa mawakala.** Sampuli zinalenga MAF ya hivi karibuni (`>=1.10.0`). Wito wa kawaida wa kuunda wakala ni `client.as_agent(...)`; API zilithibitishwa kwa kutumia nyaraka zilizochapishwa za mfumo na toleo lililosakinishwa. Ukiweka toleo tofauti, thibitisha upatikanaji wa mbinu (`as_agent` dhidi ya `create_agent`).
+- **Daftari la 04 la mtiririko wa kazi wa Somo la 08** linaacha `AzureAIAgentClient` kimakusudi (kutoka `agent-framework-azure-ai`) kwa sababu linatumia zana zinazopangishwa na Microsoft Foundry Agent Service (Bing grounding, mkalimani wa msimbo); tayari linatumia Responses.
+- **Uwekaji chaguomsingi wa .NET.** Sampuli mbili za mtiririko wa kazi wa dotNET katika Somo la 08 hapo awali ziliweka modeli mahususi moja kwa moja kwenye msimbo; sasa zinatumia `AZURE_OPENAI_DEPLOYMENT` chaguomsingi (`gpt-4.1-mini`). Ikiwa sampuli inategemea ingizo la multimodal/maono, weka `AZURE_OPENAI_DEPLOYMENT` kuwa modeli inayofaa.
+- **Foundry Local** hutoa kipeo cha **Chat Completions** kinachooana na OpenAI na kimekusudiwa kwa uendelezaji wa ndani; tumia Azure OpenAI / Microsoft Foundry ili kupata seti kamili ya vipengele vya Responses API.
 
 ---
 

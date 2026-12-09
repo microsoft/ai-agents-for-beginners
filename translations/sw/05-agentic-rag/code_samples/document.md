@@ -1,8 +1,26 @@
-- **Contoso Travel** hutoa vifurushi vya likizo za kifahari kwa maeneo ya kipekee duniani kote.  
-- Huduma zetu za usafiri za kiwango cha juu zinajumuisha upangaji wa ratiba binafsi na msaada wa mlinzi 24/7.  
-- Bima ya usafiri ya Contoso inahakikisha dharura za matibabu, kufutwa kwa safari, na kupotea kwa mizigo.  
-- Maeneo maarufu ni pamoja na Maldives, Milima ya Alps ya Uswisi, na safari za Afrika.  
-- Contoso Travel hutoa upatikanaji wa kipekee kwa hoteli za boutique na ziara za kibinafsi zilizoongozwa.
+# Sera ya bima ya usafiri ya Contoso
 
-**Kiarifu cha Kutotegemea**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatubebei dhamana kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+Sera hii ya kubuni ni data ya mafunzo kwa sampuli ya kozi. Haielezi bidhaa halisi ya bima.
+
+## Gharama za matibabu ya dharura
+
+Gharama zinazostahiki za matibabu ya dharura hulipiwa hadi £50,000 kwa kila msafiri. Hifadhi risiti zenye maelezo ya bidhaa na uwasiliane na timu ya usaidizi mara tu itakapokuwa salama kufanya hivyo.
+
+## Kughairi safari
+
+Gharama za kughairi hulipiwa hadi £2,000 kwa kila msafiri wakati tukio lisilotarajiwa lililotajwa linazuia safari. Mabadiliko ya mipango au kughairi kunakosababishwa na tukio linalojulikana hakufunikwi.
+
+## Vitu visivyolipiwa
+
+Sera hailipii matibabu ya kawaida, mizigo iliyoachwa bila uangalizi, au gharama zinazozidi viwango vilivyotajwa hapa.
+
+## Nyaraka za mfano za dai
+
+Wasilisha uthibitisho wa tukio linalolipiwa, risiti na hati za safari pamoja na dai. Mfano huu hauna nambari halisi ya sera wala taarifa zozote za kibinafsi.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

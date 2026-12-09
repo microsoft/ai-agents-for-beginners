@@ -1,136 +1,164 @@
-# Mawakala ya AI kwa Wakianza - Mwongozo wa Kujifunza
+# Mawakala wa AI kwa Wanaoanza - Mwongozo wa Kujifunza
 
-Tumia mwongozo huu kama rafiki wa vitendo unapopita katika kozi. Sio
-kubadilisha masomo. Husaidia kuamua wapi pa kuanza, kile cha
-kutafuta katika kila somo, na jinsi ya kuunganisha mawazo kuwa maonyesho madogo
-ya wakala anayefanya kazi.
+Tumia mwongozo huu kama nyenzo ya vitendo unapoendelea na kozi. Haukusudiwi
+kuchukua nafasi ya masomo. Unakusaidia kuamua pa kuanzia, mambo ya
+kuzingatia katika kila somo, na jinsi ya kuunganisha mawazo kuwa mfano mdogo unaofanya kazi
+wa wakala.
 
-Ikiwa hii ni mara yako ya kwanza hapa, anza kwa vitu rahisi:
+Ikiwa ni mara yako ya kwanza hapa, anza kwa njia rahisi:
 
-1. Soma [Kuandaa Kozi](./00-course-setup/README.md).
+1. Soma [Maandalizi ya Kozi](./00-course-setup/README.md).
 2. Kamilisha Masomo 01-06 kwa mpangilio.
-3. Weka wazo moja dogo la maonyesho akilini unavyojifunza.
-4. Baada ya kila somo, jiulize: "Wakala wangu sasa anaweza nini ambacho hakuweza
-   kufanya kabla?"
+3. Kuwa na wazo moja dogo la mfano akilini unapojifunza.
+4. Baada ya kila somo, jiulize: "Wakala wangu anaweza kufanya nini sasa ambacho hakuweza kufanya
+   kabla?"
 
-## Maonyesho Rahisi ya Kuweka Akilini
+## Mfano Rahisi wa Kuzingatia
 
-Njia nzuri ya kujifunza mawakala ni kufuata wazo moja la maonyesho kupitia kozi.
+Njia nzuri ya kujifunza kuhusu mawakala ni kufuatilia wazo moja la mfano katika kozi nzima.
 
-Mfano wa maonyesho: **wakala msaidizi wa kozi**.
+Mfano: **wakala msaidizi wa kozi**.
 
-Mtumiaji huuliza:
+Mtumiaji anauliza:
 
-> "Nataka kujifunza jinsi mawakala wanavyotumia zana. Tafuta masomo sahihi, fupisha
-> kile ninachopaswa kusoma kwanza, na nipe zoezi fupi la mazoezi."
+> "Nataka kujifunza jinsi mawakala wanavyotumia zana. Tafuta masomo yanayofaa, fupisha kile
+> ninachopaswa kusoma kwanza, na unipe zoezi fupi."
 
-Chatbot wa kawaida anaweza kujibu kutokana na kile anachokijua tayari. Wakala anaweza zaidi:
+Chatbot ya kawaida inaweza kujibu kutokana na kile ambacho tayari inajua. Wakala anaweza kufanya zaidi:
 
-1. **Soma au tafuta faili za kozi** kutafuta masomo sahihi.
-2. **Tumia zana** kupata viungo vya masomo, mifano, au nyenzo za msaada.
-3. **Panga** njia fupi ya kujifunza badala ya kutoa jibu moja refu.
-4. **Tumia muktadha** kutoka kwa mazungumzo ya sasa ili kubaki umakini kwa lengo la mwanafunzi.
+1. **Kusoma au kutafuta faili za kozi** ili kupata masomo yanayofaa.
+2. **Kutumia zana** kupata viungo vya masomo, mifano, au nyenzo za ziada.
+3. **Kupanga** njia fupi ya kujifunza badala ya kutoa jibu moja refu.
+4. **Kutumia muktadha** wa mazungumzo ya sasa ili kuendelea kuzingatia
+   lengo la mwanafunzi.
+5. **Kukumbuka mapendeleo muhimu** ikiwa programu inatumia kumbukumbu.
+6. **Kuonyesha ufuatiliaji, marejeo, au kumbukumbu za matukio** ili mtumiaji aweze kuelewa kilichotokea.
+7. **Kutumia kanuni za ulinzi** kabla ya kuchukua hatua hatari au kutumia data nyeti.
 
-5. **Kumbuka mapendeleo muhimu** ikiwa programu inaunga mkono kumbukumbu.
-6. **Onyesha nyaraka, marejeo, au rekodi** ili mtumiaji afahamu kilichotokea.
-7. **Tumia mipaka ya usalama** kabla ya kuchukua hatua zenye hatari au kutumia data nyeti.
+Unapojifunza kila somo, rudi kwenye mfano huu na ujiulize: somo hili lingeongeza
+uwezo gani mpya?
 
-Unajifunza kila somo, rudi kwenye maonyesho haya na jiulize: ni uwezo gani mpya
-somo hili lingeongeza?
+## Unachojitayarisha Kujenga
 
-## Unachojenga
+Mwisho wa kozi, unapaswa kuweza kueleza na kujenga mifumo ya mawakala
+inayounganisha sehemu hizi:
 
-Mwishoni mwa kozi, unapaswa kueleza na kujenga mifumo ya wakala
-inayochanganya sehemu hizi:
-
-| Sehemu | Maana kwa lugha rahisi | Katika maonyesho |
+| Sehemu | Maana kwa lugha rahisi | Katika mfano |
 |------|------------------------|-------------|
-| Mfano | Mashine ya kufikiri inayatafsiri ombi la mtumiaji | Anaelewa kuwa mwanafunzi anataka masomo kuhusu kutumia zana |
-| Zana | Kazi, APIs, faili, vivinjari, au huduma wakala anaweza kutumia | Anatafuta katika hazina au kupata maudhui ya somo |
-| Maarifa | Nyaraka au data zinazotumika kuimarisha jibu | Faili za README za kozi na nyenzo za somo |
-| Muktadha | Taarifa zilizojumuishwa katika simu inayofuata ya mfano | Lengo la mtumiaji na matokeo ya zana |
-| Kumbukumbu | Taarifa iliyohifadhiwa kwa matumizi ya baadaye | Mwanafunzi anapendelea mifano ya kiutendaji ya Python |
-| Mipango | Kuvunja lengo kubwa kuwa hatua ndogo ndogo | Tafuta masomo, fupisha, pendekeza mazoezi |
-| Usanifu | Kusambaza kazi kati ya zana, hatua, au mawakala | Mpenda mipango huwaita zana za utafutaji, kisha mfupishaji |
-| Uaminifu | Usalama, usalama, tathmini, na ufuatilizi | Rekodi simu za zana na huuliza kabla ya hatua zenye athari kubwa |
+| Modeli | Injini ya kufikiri inayotafsiri ombi la mtumiaji | Inaelewa kuwa mwanafunzi anataka masomo kuhusu matumizi ya zana |
+| Zana | Vitendakazi, API, faili, vivinjari, au huduma ambazo wakala anaweza kutumia | Hutafuta katika repo au kupata maudhui ya somo |
+| Maarifa | Nyaraka au data zinazotumiwa kuwa msingi wa jibu | Faili za README za kozi na nyenzo za masomo |
+| Muktadha | Taarifa zinazojumuishwa katika mwito unaofuata wa modeli | Lengo la mtumiaji na matokeo ya zana |
+| Kumbukumbu | Taarifa zilizohifadhiwa kwa matumizi ya baadaye | Mwanafunzi anapendelea mifano ya vitendo ya Python |
+| Kupanga | Kugawa lengo kubwa katika hatua ndogo | Tafuta masomo, yafupishe, pendekeza mazoezi |
+| Uratibu | Kuelekeza kazi kati ya zana, hatua, au mawakala | Mpangaji huita zana ya kutafuta, kisha kifupishaji |
+| Uaminifu | Usalama, ulinzi, tathmini, na uwezo wa kufuatilia | Hurekodi miito ya zana na huuliza kabla ya hatua zenye athari kubwa |
 
-## Mifano na Watoa Huduma
+## Modeli, Watoa Huduma, na Kuingia
 
-Sampuli za msimbo wa kozi hutumia **Microsoft Agent Framework (MAF)** na lengwa
+Mifano mingi ya Python ya wingu hutumia **Microsoft Agent Framework (MAF)** pamoja na
+`FoundryChatClient` na modeli iliyowekwa katika mradi wa **Microsoft Foundry** .
+Msimbo na zana za wakala huendeshwa katika programu yako au kernel ya notebook; kuita
+`as_agent()` hakutengenezi wakala wa Foundry aliyehifadhiwa. Masomo machache hutumia Azure
+OpenAI moja kwa moja kupitia Responses API, huku Somo la 17 likiendesha ndani ya kifaa kwa
+Foundry Local. Fuata mahitaji ya awali ya kila somo na [Maandalizi ya Kozi](./00-course-setup/README.md).
 
+Kwa Foundry, ingia kwa kutumia `az login` katika mazingira sawa na kernel yako ya Jupyter
+. Akaunti binafsi ya Microsoft yenye usajili wa Azure inakubaliwa;
+huhitaji akaunti ya kazini au ya shule wala tenant mpya. Mradi wa Foundry
+lazima uwe katika tenant na usajili uliochaguliwa, na mtumiaji aliyeingia anahitaji
+jukumu la **Foundry User** katika mradi (zamani **Azure AI User**) au ruhusa sawia za data-plane
+. Maandalizi ya Kozi yanaeleza uteuzi wa tenant,
+`AZURE_TENANT_ID`ya hiari, ugawaji wa majukumu, na uthibitishaji wa usanidi.
 
-Unapopita kupitia masomo, una chaguzi kadhaa za watoa huduma:
+Kozi inaweka matoleo maalumu ya vitegemezi vyake vikuu vya SDK katika [`requirements.txt`](../../requirements.txt).
+Baadhi ya masomo yana mahitaji tofauti ya awali. Kwa mfano, mtiririko wa kazi wa Somo la 11
+unaonyesha ushirikiano ndani ya mchakato na hauhitaji A2A SDK; sakinisha
+mahitaji ya [A2A ya hiari yenye matoleo yaliyowekwa kando](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+tu unapounganisha na wakala wa A2A wa mbali.
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — njia kuu inayotumika katika masomo yote. Ingia kwa `az login` kwa uthibitishaji wa Entra ID bila funguo.
-- **Foundry Local** — endesha mifano kikamilifu kifaa kwa njia ya API inayolingana na OpenAI (hakuna wingu, hakuna funguo za API). Inafaa kwa majaribio ya offline au yasiyo na gharama. Tazama [Course Setup](./00-course-setup/README.md).
-- **MiniMax** — mtoa huduma anayolingana na OpenAI akiwa na mifano ya muktadha mkubwa, inayoweza kutumika kama mbadala wa kubadilisha.
+Chagua mtoa huduma kulingana na somo na mazingira yako:
 
-> **Kumbuka:** GitHub Models imesitishwa (itaondolewa Julai 2026) na hailingani na Responses API. Sampuli zimebadilishwa kutumia Azure OpenAI / Microsoft Foundry badala yake.
+- **Microsoft Foundry** — njia kuu ya wingu kwa notebook za agent-framework.
+- **Azure OpenAI** — hutumiwa moja kwa moja na baadhi ya mifano; mipangilio yake ya endpoint na deployment
+  ni tofauti na mipangilio ya mradi wa Foundry.
+- **Foundry Local** — huendesha modeli kwenye kifaa kupitia API inayooana na OpenAI,
+  bila mradi wa wingu. Angalia [Maandalizi ya Kozi](./00-course-setup/README.md).
+- **MiniMax** — mtoa huduma wa hiari anayooana na OpenAI kwa mifano iliyochaguliwa.
+
+Mifano ya kozi haitumii tena GitHub Models, ambayo ilistaafishwa Julai 2026 na
+haitumii Responses API. Vidokezo vya matoleo ya awali bado vinaweza kutaja
+uhamishaji huo.
+
+Ili kulinganisha **mawakala wa prompt wa Foundry**, **mawakala wanaopangishwa**, na mazingira ya utekelezaji ya hiari ya
+**Microsoft Copilot harness** , anza na [muhtasari wa aina za mawakala
+katika Somo la 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Harness ni chaguo la mazingira ya utekelezaji kwa wakala wa prompt, si aina tofauti ya wakala;
+bado ni toleo la majaribio na haipendekezwi kwa kazi za uzalishaji.
 
 ## Chagua Njia Yako ya Kujifunza
 
-Unaweza kuchukua kozi nzima kwa mpangilio, au ruka kwenye njia kulingana na kile unachotaka
+Unaweza kuchukua kozi nzima kwa mpangilio, au kurukia njia kulingana na kile unachotaka
 kujenga.
 
-| Ikiwa lengo lako ni... | Anza na | Kisha soma |
+| Ikiwa lengo lako ni... | Anza na | Kisha jifunze |
 |-----------------------|------------|------------|
-| Kuelewa ni nini maajenti | 01, 02, 03 | 04, 05, 06 |
-| Kujenga maajenti yanayotumia zana | 04 | 05, 07, 14 |
-| Kujenga maajenti wa RAG | 05 | 04, 06, 12 |
-| Kubuni mchakato wa hatua nyingi | 07 | 08, 09, 14 |
-| Kuelewa mifumo ya maajenti wengi | 08 | 07, 09, 11 |
-| Kuandaa maajenti kwa uzalishaji | 06, 10 | 12, 13, 16, 18 |
-| Kuweka na kupanua maajenti kwenye Foundry | 10, 16 | 06, 13, 18 |
-| Kujenga maajenti wa ndani / wa kwanza offline | 17 | 04, 05, 11 |
-| Kuchunguza protokoli na kuendesha kivinjari kwa automatisering | 11, 15 | 10, 18 |
+| Kuelewa mawakala ni nini | 01, 02, 03 | 04, 05, 06 |
+| Kujenga wakala anayetumia zana | 04 | 05, 07, 14 |
+| Kujenga wakala anayetegemea RAG | 05 | 04, 06, 12 |
+| Kubuni mitiririko ya kazi yenye hatua nyingi | 07 | 08, 09, 14 |
+| Kuelewa mifumo ya mawakala wengi | 08 | 07, 09, 11 |
+| Kuandaa mawakala kwa uzalishaji | 06, 10 | 12, 13, 16, 18 |
+| Kuweka na kupanua mawakala kwenye Foundry | 10, 16 | 06, 13, 18 |
+| Kujenga mawakala wa ndani / wanaotanguliza matumizi bila mtandao | 17 | 04, 05, 11 |
+| Kuchunguza itifaki na uendeshaji otomatiki wa kivinjari | 11, 15 | 10, 18 |
 
-Vidokezo: ikiwa wewe ni mpya kwa maajenti, usiruke Masomo 01-06. Yanakupa
-msamiati utakao hitajika kwa kozi yote.
+Kidokezo: ikiwa mawakala ni wapya kwako, usiruke Masomo 01-06. Yanakupa
+msamiati utakaohitaji katika kozi iliyosalia.
 
-## Mwongozo wa Kila Somo  
+## Mwongozo wa Kila Somo
 
-| Somo | Unajifunza Nini | Jaribu baada ya somo |
+| Somo | Unachojifunza | Jaribu hili baada ya somo |
 |--------|----------------|---------------------------|
-| [01 - Utangulizi wa Maajenti wa AI](./01-intro-to-ai-agents/README.md) | Nini kinachofanya maajenti kutofautiana na chatbot ya kawaida. | Elezea wazo lako la maonyesho kama maajenti, sio tu programu ya mazungumzo. |
-| [02 - Mifumo ya Agentic](./02-explore-agentic-frameworks/README.md) | Jinsi mifumo inavyosaidia na mifano, zana, hali, na michakato. | Tambua sehemu gani za maonyesho yako ambazo mfumo ungeendesha. |
-| [03 - Mifano ya Muundo wa Agentic](./03-agentic-design-patterns/README.md) | Mifano ya kawaida ya kubuni tabia ya maajenti. | Tekeleza safari ya mtumiaji kabla ya kuandika nambari. |
-| [04 - Matumizi ya Zana](./04-tool-use/README.md) | Jinsi maajenti wanavyopiga zana kupata data au kuchukua hatua. | Tambua zana moja ambayo maajenti wako wa maonyesho wangahitaji. |
-| [05 - Agentic RAG](./05-agentic-rag/README.md) | Jinsi utafutaji unavyosababisha majibu ya maajenti kuwa na msingi katika nyaraka au data. | Amua chanzo cha maarifa ambacho maonyesho yako yanapaswa kutafuta. |
-| [06 - Wakala Wanaoweza Kuaminika](./06-building-trustworthy-agents/README.md) | Jinsi ya kuongeza vizuizi, uangalizi, na tabia salama zaidi. | Ongeza sheria moja ya wakati wakala anapaswa kumuuliza mtumiaji kwanza. |
-| [07 - Ubunifu wa Mipango](./07-planning-design/README.md) | Jinsi mawakala wanavyogawanya malengo makubwa kuwa hatua ndogo ndogo. | Andika mpango wa hatua tatu kwa ombi lako la maonyesho. |
-| [08 - Ubunifu wa Mawakala Wengi](./08-multi-agent/README.md) | Wakati wa kugawanya kazi kati ya mawakala waliobobea. | Amua ikiwa maonyesho yako yanahitaji wakala mmoja au kadhaa. |
-| [09 - Metakognition](./09-metacognition/README.md) | Jinsi mawakala wanavyoweza kupitia na kuboresha matokeo yao wenyewe. | Ongeza ukaguzi wa mwisho wa kujitathmini kabla ya wakala kujibu. |
-| [10 - Mawakala wa AI Katika Uzalishaji](./10-ai-agents-production/README.md) | Mabadiliko yanapotokea wakati wakala anahamia kutoka kwenye maonyesho hadi uzalishaji. | Orodhesha unachotaka kusimamia: ubora, gharama, ucheleweshaji, matatizo. |
-| [11 - Itifaki za Wakili](./11-agentic-protocols/README.md) | Jinsi itifaki zinavyounganisha mawakala na zana na mawakala wengine. | Tambua mahali itifaki ya kawaida inaweza kurahisisha ushirikiano. |
-| [12 - Uhandisi wa Muktadha](./12-context-engineering/README.md) | Jinsi ya kuchagua, kukata, kutenganisha, na kusimamia muktadha. | Amua ni nini kinapaswa kuwa kwenye ombi na ni nini kinapaswa kubaki nje. |
-| [13 - Kumbukumbu ya Wakili](./13-agent-memory/README.md) | Jinsi mawakala wanavyoweza kuhifadhi habari muhimu wakati wa mwingiliano. | Chagua upendeleo mmoja salama ambao maonyesho yako yanaweza kukumbuka. |
-| [14 - Mfumo wa Wakili wa Microsoft](./14-microsoft-agent-framework/README.md) | Vijenzi vya kujenga vya mfumo kwa mawakala na michakato, pamoja na kuhudumia mawakala wa LangChain/LangGraph kwenye Microsoft Foundry. | Linganisha hatua za maonyesho yako na dhana za mfumo. |
-| [15 - Mawakala wa Matumizi ya Kompyuta](./15-browser-use/README.md) | Jinsi mawakala wanavyoweza kuingiliana na kivinjari au sura za UI, ikijumuisha mifano halisi kama Microsoft Project Opal. | Chagua kazi moja ya kivinjari ambayo bado inapaswa kuhitaji uthibitisho wa mtumiaji. |
-| [16 - Kuweka Mawakala Wanaoweza Kupanuka](./16-deploying-scalable-agents/README.md) | Jinsi ya kupeleka wakala kutoka kwenye mfano hadi kwenye uzalishaji unaoweza kupanuka na unaoonekana kwenye Microsoft Foundry (mawakala waliodhaminiwa, upitishaji mfano, kuweka ghala la data, milango ya tathmini, majaribio ya moshi). | Orodhesha masuala ya uzalishaji ambayo maonyesho yako bado yanahitaji: udhamini, upitishaji, gharama, tathmini. |
-| [17 - Kuunda Mawakala wa AI wa Ndani](./17-creating-local-ai-agents/README.md) | Jinsi ya kujenga mawakala wa kwanza wa ndani wanaotekeleza kabisa kwenye mashine yako kwa Foundry Local na Qwen (zvombo vya ndani, RAG ya ndani, MCP ya ndani). | Amua ni sehemu gani za maonyesho yako zinapaswa kubaki binafsi na zitekelezwe ndani. |
-| [18 - Kuweka Usalama wa Mawakala wa AI](./18-securing-ai-agents/README.md) | Jinsi ya kufanya vitendo vya wakala viwe na uwezo wa kuthibitishwa na kuonyesha wazi uharibifu. | Amua ni vitendo gani katika maonyesho yako vinapaswa kurekodiwa au kupewa risiti. |
+| [01 - Utangulizi wa Mawakala wa AI](./01-intro-to-ai-agents/README.md) | Kinachomtofautisha wakala na chatbot ya msingi. | Eleza wazo la mfano wako kama wakala, si programu ya mazungumzo tu. |
+| [02 - Mifumo ya Mawakala](./02-explore-agentic-frameworks/README.md) | Jinsi mifumo inavyosaidia katika modeli, zana, hali, mitiririko ya kazi, na tofauti kati ya aina za mawakala wa Microsoft. | Chagua ikiwa mfano wako unahitaji wakala wa ndani ya mchakato, wakala wa prompt aliyehifadhiwa, mazingira ya utekelezaji ya harness ya majaribio, au wakala anayepangishwa. |
+| [03 - Mifumo ya Ubunifu wa Mawakala](./03-agentic-design-patterns/README.md) | Mifumo ya kawaida ya kubuni tabia ya wakala. | Chora muhtasari wa safari ya mtumiaji kabla ya kuandika msimbo. |
+| [04 - Matumizi ya Zana](./04-tool-use/README.md) | Jinsi mawakala wanavyoita zana kupata data au kuchukua hatua. | Fafanua zana moja ambayo wakala wa mfano wako angehitaji. |
+| [05 - RAG ya Mawakala](./05-agentic-rag/README.md) | Jinsi urejeshaji unavyoweka majibu ya wakala katika msingi wa nyaraka au data. | Amua chanzo cha maarifa ambacho mfano wako unapaswa kutafuta. |
+| [06 - Mawakala Wanaotegemeka](./06-building-trustworthy-agents/README.md) | Jinsi ya kuongeza kanuni za ulinzi, usimamizi, na tabia salama zaidi. | Ongeza kanuni moja kuhusu wakati wakala anapaswa kumuuliza mtumiaji kwanza. |
+| [07 - Ubunifu wa Upangaji](./07-planning-design/README.md) | Jinsi mawakala wanavyogawa malengo makubwa katika hatua ndogo. | Andika mpango wa hatua tatu kwa ombi la mfano wako. |
+| [08 - Ubunifu wa Mawakala Wengi](./08-multi-agent/README.md) | Jinsi utegemezi wa mfuatano na mitiririko ya kazi ya fan-out ya wakati mmoja/na fan-in inavyoratibu mawakala waliobobea. | Amua ikiwa mawakala wanaweza kufanya kazi kwa kujitegemea au ikiwa mmoja lazima apokee matokeo ya mwingine. |
+| [09 - Kufikiri Kuhusu Kufikiri](./09-metacognition/README.md) | Jinsi mawakala wanavyoweza kukagua na kuboresha matokeo yao wenyewe. | Ongeza ukaguzi wa mwisho wa kujitathmini kabla wakala hajajibu. |
+| [10 - Mawakala wa AI Katika Uzalishaji](./10-ai-agents-production/README.md) | Kinachobadilika wakala anapohama kutoka mfano kwenda uzalishaji. | Orodhesha utakachofuatilia: ubora, gharama, muda wa kusubiri, hitilafu. |
+| [11 - Itifaki za Mawakala](./11-agentic-protocols/README.md) | Jinsi MCP, A2A, na NLWeb zinavyounganisha mawakala na zana, data, na mawakala wengine. Mifano ya MCP hutumia Python SDK ya sasa ya 2.x; mtiririko wa kazi wa notebook uko ndani ya mchakato, na vitegemezi vya A2A ya mbali ni vya hiari. | Tambua mahali ambapo itifaki ya kawaida inaweza kurahisisha ujumuishaji, na utofautishe ushirikiano wa ndani na mawasiliano ya A2A ya mbali. |
+| [12 - Uhandisi wa Muktadha](./12-context-engineering/README.md) | Jinsi ya kuchagua, kupunguza, kutenganisha, na kusimamia muktadha. | Amua kinachopaswa kuwa katika prompt na kinachopaswa kuachwa nje. |
+| [13 - Kumbukumbu ya Wakala](./13-agent-memory/README.md) | Jinsi mawakala wanavyoweza kuhifadhi taarifa muhimu katika mwingiliano mbalimbali. | Chagua pendeleo moja salama ambalo mfano wako unaweza kukumbuka. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Vipengele vya mfumo vya kujenga mawakala na mitiririko ya kazi, pamoja na kupangisha mawakala wa LangChain/na LangGraph kwenye Microsoft Foundry. | Oanisha hatua za mfano wako na dhana za mfumo. |
+| [15 - Mawakala wa Kutumia Kompyuta](./15-browser-use/README.md) | Jinsi mawakala wanavyoweza kuingiliana na vivinjari au UI, ikiwemo mifano halisi kama Microsoft Project Opal. | Chagua kazi moja ya kivinjari ambayo bado inapaswa kuhitaji uthibitisho wa mtumiaji. |
+| [16 - Kuweka Mawakala Wanaoweza Kupanuliwa](./16-deploying-scalable-agents/README.md) | Jinsi ya kuhamisha wakala kutoka mfano wa awali hadi uwekaji wa uzalishaji unaoweza kupanuliwa na kufuatiliwa kwenye Microsoft Foundry (mawakala wanaopangishwa, uelekezaji wa modeli, uhifadhi wa muda, vipimo vya tathmini, majaribio ya awali). | Orodhesha mahitaji ya uzalishaji ambayo mfano wako bado unahitaji: upangishaji, uelekezaji, gharama, tathmini. |
+| [17 - Kuunda Mawakala wa AI wa Ndani](./17-creating-local-ai-agents/README.md) | Jinsi ya kujenga mawakala wanaotanguliza matumizi ya ndani na kuendeshwa kabisa kwenye mashine yako kwa Foundry Local na Qwen (zana za ndani, RAG ya ndani, MCP ya ndani). | Amua ni sehemu zipi za mfano wako zinapaswa kubaki za faragha na kuendeshwa ndani ya kifaa. |
+| [18 - Kulinda Mawakala wa AI](./18-securing-ai-agents/README.md) | Jinsi ya kufanya hatua za wakala ziwe rahisi zaidi kukaguliwa na mabadiliko yasiyoidhinishwa yaonekane. | Amua ni hatua zipi katika mfano wako zinapaswa kurekodiwa au kupewa risiti. |
 
-## Kukagua Mawakala Walioanzishwa kwa Majaribio ya Moshi
+## Kuthibitisha Mawakala Waliowekwa kwa Majaribio ya Awali
 
-Unapoweka wakala (Somo 16), **jaribio la moshi** ndilo jopo la chini kabisa la kwanza la kuangalia kwamba usambazaji una jibu halisi. Hifadhidata hii huleta orodha tayari-kwa-kutumia
-chini ya [tests/](./tests/README.md) kwa mawakala walioweza kusambazwa katika Masomo
-01, 04, 05, na 16, zikiwa zimeunganishwa na
+Unapoweka wakala (Somo la 16), **jaribio la awali** ndilo ukaguzi wa kwanza wenye gharama ndogo zaidi
+wa kuthibitisha kuwa uwekaji unajibu kweli. Repo hii ina katalogi zilizo tayari kuendeshwa
+chini ya [tests/](./tests/README.md) kwa mawakala wanaoweza kuwekwa katika Masomo
+01, 04, 05, na 16, zilizounganishwa na GitHub Action ya
+[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) .
+Ziendeshe kutoka kwenye kichupo cha **Actions** baada ya kuweka wakala wa somo.
+Majaribio ya awali ni hatua ya kwanza ya ukaguzi — tathmini ya nje ya mtandao na mtandaoni (Masomo 10 na 16)
+hukuambia jinsi wakala alivyo *mzuri* .
 
-
-[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) Kitendo cha GitHub
-. Endesha kutoka kwenye kichupo cha **Actions** baada ya kuweka wakala wa somo.
-Vipimo vya moshi ni mlango wa kwanza — tathmini ya mbali na mtandaoni (Masomo 10 na 16)
-inakuambia jinsi wakala alivyo *mzuri*.
-
-## Mawazo Muhimu Katika Maneno Rahisi kwa Mwanzo
+## Dhana Kuu kwa Lugha Rahisi kwa Wanaoanza
 
 ### Zana
 
-Zana ni kitu ambacho wakala anaweza kuitia ili kufanya kazi nje ya mfano. Zana nzuri
-ina jina wazi, kazi ndogo, ingizo lililoainishwa, matokeo yanayotarajiwa, na njia salama
-ya kushindwa.
+Zana ni kitu ambacho wakala anaweza kuita kufanya kazi nje ya modeli. Zana nzuri
+ina jina linaloeleweka, kazi maalumu, ingizo zenye aina zilizobainishwa, matokeo yanayotabirika, na njia salama
+ya kushughulikia hitilafu.
 
-Kwa maonyesho ya msaidizi wa kozi, zana inaweza kuwa:
+Kwa mfano wa msaidizi wa kozi, zana inaweza kuwa:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
@@ -138,104 +166,102 @@ Kwa maonyesho ya msaidizi wa kozi, zana inaweza kuwa:
 
 ### RAG na Maarifa
 
-RAG husaidia wakala kutoa majibu kutoka kwa vifaa vya chanzo badala ya kubahatisha. Katika
-kozi hii, vifaa hivyo vya chanzo vinaweza kuwa README za masomo, mifano ya msimbo, au rasilimali za
-nje zilizo kwenye viungo vya masomo.
+RAG humsaidia wakala kujibu kutokana na nyenzo chanzo badala ya kubahatisha. Katika
+kozi hii, nyenzo hizo zinaweza kuwa README za masomo, mifano ya msimbo, au
+rasilimali za nje zilizounganishwa kutoka kwenye masomo.
 
-Tumia RAG wakati jibu linapaswa kuzingatia hati, data, au faili za mradi wa sasa.
+Tumia RAG wakati jibu linapaswa kutegemea nyaraka, data, au
+faili za sasa za mradi.
 
+### Kupanga
 
-### Mipango
+Kupanga kunafaa wakati ombi lina zaidi ya hatua moja. Weka mipango mifupi na
+inayoonekana vya kutosha kwa msanidi au mtumiaji kuikagua.
 
-Mipango ni muhimu wakati ombi lina hatua zaidi ya moja. Hifadhi mipango fupi na
-iwe wazi ya kutosha kwa mtengenezaji programu au mtumiaji waangalie.
-
-Kwa maonyesho, mpango unaweza kuwa:
+Kwa mfano huu, mpango unaweza kuwa:
 
 1. Tafuta masomo yanayohusiana na matumizi ya zana.
 2. Fupisha masomo yanayofaa zaidi.
-3. Pendekeza kazi moja ya mazoezi.
+3. Pendekeza zoezi moja.
 
 ### Muktadha
 
-Muktadha ni kile mfano unaona kwa sasa. Muktadha mdogo sana unaweza kufanya wakala
-akose maelezo muhimu. Muktadha mwingi sana unaweza kufanya wakala kuwa polepole, gharama kubwa,
-au kuwa rahisi kuchanganyikiwa.
+Muktadha ni kile ambacho modeli inaona sasa hivi. Muktadha mdogo mno unaweza kumfanya wakala
+akose maelezo muhimu. Muktadha mwingi mno unaweza kumfanya wakala awe polepole, agharimu zaidi,
+au achanganyikiwe kwa urahisi zaidi.
 
-Uhandisi mzuri wa muktadha unamaanisha kuchagua taarifa sahihi kwa ajili ya wito lijalo la mfano.
-
+Uhandisi mzuri wa muktadha unamaanisha kuchagua taarifa zinazofaa kwa mwito
+unaofuata wa modeli.
 
 ### Kumbukumbu
 
-Kumbukumbu ni taarifa iliyowekwa hifadhi kwa ajili ya baadaye. Usihifadhi kila kitu. Hifadhi taarifa
-tu wakati ni muhimu, salama, na rahisi kusasisha au kufuta.
+Kumbukumbu ni taarifa zilizohifadhiwa kwa matumizi ya baadaye. Usihifadhi kila kitu. Hifadhi taarifa
+tu zinapokuwa muhimu, salama, na rahisi kusasisha au kufuta.
 
-Kwa mfano, kukumbuka "mwanafunzi anapendelea mifano ya Python" kunaweza kuwa muhimu.
-Kukumbuka data nyeti za kibinafsi kawaida si muhimu.
+Kwa mfano, kukumbuka kwamba "mwanafunzi anapendelea mifano ya Python" kunaweza kuwa muhimu.
+Kukumbuka data binafsi nyeti kwa kawaida si jambo linalofaa.
 
-### Tathmini na Uangalizi
+### Tathmini na Ufuatiliaji
 
-Tathmini inahoji: je, wakala alifanya jambo sahihi?
+Tathmini huuliza: je, wakala alifanya jambo sahihi?
 
-Uangalizi unauliza: tunaweza kuona ilivyotokea?
+Ufuatiliaji huuliza: je, tunaweza kuona jinsi lilivyotokea?
 
-Kwa mawakala wa uzalishaji, fuatilia miito ya mfano, miito ya zana, muktadha uliopatikana,
-ucheleweshaji, gharama, matukio ya kushindwa, na mrejesho kutoka kwa mtumiaji.
+Kwa mawakala wanaotumika kwenye mazingira ya uzalishaji, fuatilia miito ya modeli, miito ya zana, muktadha uliorejeshwa,
+muda wa kusubiri, gharama, hitilafu na maoni ya watumiaji.
 
 ### Uaminifu na Usalama
 
-Wakala wa kuaminika wanahitaji zaidi ya tu agizo lenye msaada. Tumia zana za chini ya idhini,
-idhini ya binadamu kwa vitendo vya athari kubwa, kufuta data inapohitajika, na kumbukumbu au
-risiti kwa vitendo vinavyopaswa kuwa na ukaguzi.
+Mawakala wanaoaminika wanahitaji zaidi ya kidokezo kinachosaidia. Tumia zana zenye ruhusa za kiwango cha chini,
+idhini ya binadamu kwa vitendo vyenye athari kubwa, ufichaji wa data inapohitajika, na kumbukumbu au
+stakabadhi za vitendo vinavyopaswa kukaguliwa.
 
-## Utaratibu wa Mapitio ya Dakika 15
+## Utaratibu wa Mapitio wa Dakika 15
 
 Tumia utaratibu huu baada ya kila somo:
 
 1. **Fupisha somo kwa sentensi moja.**
-2. **Taja uwezo mpya wa wakala.** Kwa mfano: matumizi ya zana, upokeaji,
-   upangaji, kumbukumbu, uangalizi, au usalama.
-3. **Ongeza kwenye maonyesho ya msaidizi wa kozi.** Ni mabadiliko gani sasa maonyeshoni?
-4. **Tafuta hatari.** Nini kinaweza kwenda vibaya ikiwa uwezo huu utatumika vibaya?
-5. **Andika swali moja la majaribio.** Je, ungeangaliaje kama wakala anafanya vizuri?
+2. **Taja uwezo mpya wa wakala.** Kwa mfano: matumizi ya zana, urejeshaji,
+   upangaji, kumbukumbu, ufuatiliaji au usalama.
+3. **Uongeze kwenye onyesho la msaidizi wa kozi.** Nini kinabadilika sasa kwenye onyesho?
+4. **Tambua hatari.** Nini kinaweza kwenda vibaya uwezo huu ukitumiwa vibaya?
+5. **Andika swali moja la majaribio.** Ungeangaliaje kama wakala anatenda vizuri?
 
-## Ukaguzi wa Haraka wa Kujitathmini
+## Kujipima kwa Haraka
 
 Kabla ya kuendelea, jaribu kujibu maswali haya:
 
-1. Wakala anaweza kufanya nini ambacho chatbot wa kawaida hawezi kufanya peke yake?
-2. Ni zana gani wakala wako atahitaji kwanza, na kwa nini?
-3. Chanzo gani cha maarifa kinapaswa kuimarisha jibu la wakala?
-4. Muktadha gani unapaswa kujumuishwa katika wito lijalo la mfano?
-
+1. Wakala anaweza kufanya nini ambacho chatbot ya kawaida haiwezi kufanya yenyewe?
+2. Wakala wako angehitaji zana gani kwanza, na kwa nini?
+3. Ni chanzo gani cha maarifa kinachopaswa kuwa msingi wa jibu la wakala?
+4. Ni muktadha gani unapaswa kujumuishwa kwenye mwito unaofuata wa modeli?
 5. Wakala anapaswa kukumbuka nini, na anapaswa kuepuka kuhifadhi nini?
-6. Wakala anapaswa kuuliza ruhusa ya binadamu lini?
-7. Kumbukumbu, nyendo, au risiti gani zingekusaidia kufanya utambuzi wa hitilafu au ukaguzi wa wakala baadaye?
+6. Wakala anapaswa kuomba idhini ya binadamu lini?
+7. Ni kumbukumbu, michoro ya mtiririko au stakabadhi zipi zingekusaidia kutatua hitilafu au kukagua wakala baadaye?
 
+## Zoezi la Mwisho Linalopendekezwa
 
-## Zozi lililopendekezwa la Capstone
+Mwishoni mwa kozi, tengeneza wakala mdogo anayemsaidia mwanafunzi kuvinjari hazina hii ya faili.
 
-Mwishoni mwa kozi, tengeneza wakala mdogo anayesaidia mwanafunzi kuvinjari
-hifadhi hii.
 
 Toleo la chini kabisa:
 
-- Kubali mada kutoka kwa mtumiaji.
-- Pata masomo yanayohusiana zaidi.
-- Fupisha ni nini cha kusoma kwanza.
-- Pendekeza kazi moja ya vitendo ya mazoezi.
-- Onyesha faili za somo au viungo vilivyotumika.
+- Pokea mada kutoka kwa mtumiaji.
+- Tafuta masomo yanayohusiana zaidi.
+- Fupisha mambo ya kusoma kwanza.
+- Pendekeza kazi moja ya mazoezi ya vitendo.
+- Onyesha faili za masomo au viungo vilivyotumika.
 
-Toleo la kupanua:
+Toleo lililopanuliwa:
 
-- Kumbuka lugha ya programu iliyopendekezwa na mwanafunzi.
+- Kumbuka lugha ya programu anayopendelea mwanafunzi.
 - Tumia mpango rahisi kabla ya kujibu.
-- Ongeza hatua ya kujiangalia kabla ya jibu la mwisho.
-- Rekodi simu za zana na vyanzo vilivyopatikana.
-- Uliza uthibitisho kabla ya kufungua kivinjari au kazi za usanifishaji wa UI.
+- Ongeza hatua ya kujipima kabla ya jibu la mwisho.
+- Rekodi miito ya zana na vyanzo vilivyorejeshwa.
+- Omba uthibitisho kabla ya kufungua kivinjari au kutekeleza kazi za kuendesha kiotomatiki kiolesura cha mtumiaji.
 
-Hii inakupa njia ndogo lakini halisi ya kutumia zana, RAG, upangaji,
-muktadha, kumbukumbu, uangalifu, na kuaminika katika mradi mmoja.
+Hii inakupa njia ndogo lakini halisi ya kufanya mazoezi ya zana, RAG, upangaji,
+muktadha, kumbukumbu, ufuatiliaji na uaminifu katika mradi mmoja.
 
 ---
 

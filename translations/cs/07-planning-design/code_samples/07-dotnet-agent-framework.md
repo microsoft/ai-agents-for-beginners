@@ -1,36 +1,37 @@
-# 🎯 Plánování a návrhové vzory s Azure OpenAI (Responses API) (.NET)
+# 🎯 Vzory plánování a návrhu s Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Výukové cíle
+## 📋 Cíle výuky
 
-Tento notebook ukazuje podnikové postupy plánování a návrhové vzory pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s Azure OpenAI (Responses API). Naučíte se vytvářet agenty, kteří umí rozložit složité problémy, plánovat vícekroková řešení a vykonávat sofistikované pracovní postupy s podnikových funkcí .NET.
+Tento notebook představuje podnikové vzory plánování a návrhu pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s Microsoft Foundry (Responses API). Naučíte se vytvářet agenty, kteří dokážou rozkládat složité problémy, plánovat vícekroková řešení a provádět sofistikované pracovní postupy s podnikovými funkcemi .NET.
 
 ## ⚙️ Požadavky a nastavení
 
+Agenti v tomto příkladu běží v procesu. Při inferenci modelu volají projektové Responses API; nejde o verze agentů registrované ve Foundry. Připnuté balíčky SDK označují některé typy Responses a nástrojů jako experimentální; příklady tyto diagnostické informace výslovně povolují.
+
 **Vývojové prostředí:**
-- .NET 9.0 SDK nebo vyšší
-- Visual Studio 2022 nebo VS Code s rozšířením C#
-- Předplatné Azure s prostředkem Azure OpenAI a nasazeným modelem
+- .NET 10 SDK nebo novější
+- Visual Studio s podporou .NET 10 nebo VS Code s rozšířením C#
+- Předplatné Azure s projektem Microsoft Foundry a nasazeným modelem podporujícím Responses
 - Azure CLI — přihlaste se pomocí `az login`
 
 **Požadované závislosti:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Konfigurace prostředí (.env soubor):**
+**Konfigurace prostředí (soubor .env):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Spuštění kódu
 
-Tato lekce obsahuje implementaci .NET Single File aplikace. Pro její spuštění:
+Tato lekce obsahuje implementaci .NET Single File App. Spustíte ji takto:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -48,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementace kódu
 
-Kompletní implementace je k dispozici v `07-dotnet-agent-framework.cs`, která demonstruje:
+Kompletní implementace je k dispozici v `07-dotnet-agent-framework.cs` a ukazuje:
 
 - Načítání konfigurace prostředí pomocí DotNetEnv
-- Konfiguraci Azure OpenAI klienta a vytvoření AI agenta pomocí `GetChatClient().AsAIAgent()`
-- Definování strukturovaných datových modelů (Plan a TravelPlan) se serializací do JSON
-- Vytvoření AI agenta se strukturovaným výstupem pomocí JSON schématu
+- Konfiguraci klienta Microsoft Foundry a vytvoření agenta AI pomocí `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Definování strukturovaných datových modelů (Plan a TravelPlan) se serializací JSON
+- Vytvoření agenta AI se strukturovaným výstupem pomocí schématu JSON
 - Provádění požadavků na plánování s typově bezpečnými odpověďmi
 
 ## Klíčové koncepty
 
 ### Strukturované plánování s typově bezpečnými modely
 
-Agent používá C# třídy k definování struktury výstupů plánování:
+Agent používá třídy C# k definování struktury výstupů plánování:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON schéma pro strukturované výstupy
+### Schéma JSON pro strukturované výstupy
 
-Agent je nastaven tak, aby vracel odpovědi odpovídající schématu TravelPlan:
+Agent je nakonfigurován tak, aby vracel odpovědi odpovídající schématu TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Instrukce pro plánovacího agenta
+### Pokyny pro plánovacího agenta
 
-Plánovač dostává své pokyny k řízení přes `ChatOptions.Instructions` a používá je k přiřazování podúkolů níže uvedeným agentům.
+Plánovač dostává pokyny k předávání úkolů prostřednictvím `ChatOptions.Instructions` a používá je k přiřazování dílčích úkolů níže uvedeným agentům.
 
 - FlightBooking: Pro rezervaci letů a poskytování informací o letech
-- HotelBooking: Pro rezervaci hotelů a poskytování informací o hotelech
-- CarRental: Pro rezervaci aut a poskytování informací o půjčovnách aut
+- HotelBooking: Pro rezervaci hotelů a poskytování informací o hotelích
+- CarRental: Pro rezervaci aut a poskytování informací o pronájmu aut
 - ActivitiesBooking: Pro rezervaci aktivit a poskytování informací o aktivitách
 - DestinationInfo: Pro poskytování informací o destinacích
-- DefaultAgent: Pro zpracování obecných požadavků
+- DefaultAgent: Pro vyřizování obecných požadavků
 
 ## Očekávaný výstup
 
-Po spuštění agenta s požadavkem na cestovní plánování analyzuje požadavek a vygeneruje strukturovaný plán s vhodným přiřazením úkolů specializovaným agentům, formátovaný jako JSON odpovídající schématu TravelPlan.
+Když agenta spustíte s požadavkem na plánování cest, zanalyzuje požadavek a vytvoří strukturovaný plán s vhodným přiřazením úkolů specializovaným agentům ve formátu JSON odpovídajícím schématu TravelPlan.
 
 ---
 

@@ -1,70 +1,72 @@
-# 🌍 Wakala wa Safari wa AI na Microsoft Agent Framework (.NET)
+# 🌍 Wakala wa Usafiri wa AI kwa kutumia Microsoft Agent Framework (.NET)
 
-## 📋 Muhtasari wa Mtazamo
+## 📋 Muhtasari wa Hali
 
-Mfano huu unaonyesha jinsi ya kujenga wakala mwenye akili wa kupanga safari kwa kutumia Microsoft Agent Framework kwa .NET. Wakala anaweza kuunda ratiba za ziara za siku moja zilizoandaliwa binafsi kwa maeneo tofauti duniani.
+Mfano huu unaonyesha jinsi ya kuunda wakala mahiri wa kupanga safari kwa kutumia Microsoft Agent Framework ya .NET. Wakala anaweza kutengeneza kiotomatiki ratiba za safari za siku moja zilizobinafsishwa kwa maeneo ya kubahatisha kote ulimwenguni.
 
 ### Uwezo Muhimu:
 
-- 🎲 **Uchaguzi wa Mahali kwa Bahati Nasibu**: Inatumia zana maalum kuchagua maeneo ya likizo
-- 🗺️ **Upangaji Intelligent wa Safari**: Inaunda ratiba za kina siku kwa siku
-- 🔄 **Utiririshaji wa Muda Halisi**: Inasaidia majibu ya haraka na ya mtiririko
-- 🛠️ **Muunganiko wa Zana Maalum**: Inaonyesha jinsi ya kupanua uwezo wa wakala
+- 🎲 **Uteuzi wa Mahali pa Kubahatisha**: Hutumia zana maalum kuchagua maeneo ya likizo
+- 🗺️ **Upangaji Mahiri wa Safari**: Hutengeneza ratiba za kina za kila siku
+- 🔄 **Utiririshaji wa Wakati Halisi**: Huwezesha majibu ya papo hapo na ya kutiririshwa
+- 🛠️ **Muunganisho wa Zana Maalum**: Huonyesha jinsi ya kupanua uwezo wa wakala
 
-## 🔧 Mimarishaji ya Kiufundi
+## 🔧 Usanifu wa Kiufundi
 
-### Teknolojia Msingi
+### Teknolojia Kuu
 
-- **Microsoft Agent Framework**: Utekelezaji wa hivi karibuni wa .NET kwa maendeleo ya wakala AI
-- **Azure OpenAI (API za Majibu)**: Inatumia API za Majibu za Azure OpenAI kwa utambuzi wa mfano
-- **Azure Identity**: Kuingia salama kwa kutumia `AzureCliCredential` (`az login`)
-- **Usimamizi Salama wa Mipangilio**: Usimamizi wa anwani kulingana na mazingira
+- **Microsoft Agent Framework**: Utekelezaji wa hivi karibuni wa .NET kwa ajili ya uundaji wa mawakala wa AI
+- **Microsoft Foundry (Responses API)**: Hutumia Microsoft Foundry Responses API kwa uelekezaji wa modeli
+- **Azure Identity**: Kuingia kwa usalama kupitia `AzureCliCredential` (`az login`)
+- **Usanidi Salama**: Usimamizi wa sehemu za mwisho unaotegemea mazingira
 
-### Vifaa Muhimu
+### Vipengele Muhimu
 
-1. **AIAgent**: Mkurugenzi mkuu wa wakala anayesimamia mtiririko wa mazungumzo
-2. **Zana Maalum**: Kazi `GetRandomDestination()` inayopatikana kwa wakala
-3. **Mteja wa Majibu**: Kiolesura cha mazungumzo kinachotegemea Azure OpenAI Responses
-4. **Msaada wa Utiririshaji**: Uwezo wa kuzalisha majibu ya muda halisi
+1. **AIAgent**: Msimamizi mkuu wa wakala anayeshughulikia mtiririko wa mazungumzo
+2. **Zana Maalum**: Kitendaji cha `GetRandomDestination()` kinachopatikana kwa wakala
+3. **Mteja wa Responses**: Kiolesura cha mazungumzo kinachotegemea Microsoft Foundry Responses
+4. **Usaidizi wa Utiririshaji**: Uwezo wa kutengeneza majibu katika wakati halisi
 
-### Mfano wa Muunganiko
+### Muundo wa Muunganisho
 
 ```mermaid
 graph LR
-    A[Ombi la Mtumiaji] --> B[Wakala wa AI]
-    B --> C[Azure OpenAI (API ya Majibu)]
-    B --> D[Zana ya GetRandomDestination]
-    C --> E[Ratiba ya Safari]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 Kuanzisha
+## 🚀 Jinsi ya Kuanza
 
-### Vitu Vinavyohitajika
+Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Huita Responses API ya mradi ili kuelekeza modeli; hawajasajiliwa kama matoleo ya wakala katika Foundry. Vifurushi vya SDK vilivyobandikwa huashiria baadhi ya aina za Responses na zana kuwa za majaribio; mifano huwasha ukaguzi huo wa uchunguzi kwa uwazi.
 
-- [SDK ya .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) au juu zaidi
-- [Usajili wa Azure](https://azure.microsoft.com/free/) na rasilimali ya Azure OpenAI na usambazaji wa mfano
+### Mahitaji ya Awali
+
+- [SDK ya .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) au toleo la juu zaidi
+- [Usajili wa Azure](https://azure.microsoft.com/free/) wenye mradi wa Microsoft Foundry na uwekaji wa modeli unaoweza kutumia Responses
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — ingia kwa kutumia `az login`
 
-### Mabadiliko ya Mazingira Yanayohitajika
+### Vigeu vya Mazingira Vinavyohitajika
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Kisha jisajili ili AzureCliCredential ipate tokeni
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Kisha ingia ili AzureCliCredential ipate tokeni
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Mfano wa Msimbo
+### Msimbo wa Mfano
 
 Ili kuendesha mfano wa msimbo,
 
@@ -74,7 +76,7 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Au kwa kutumia CLI ya dotnet:
+Au kwa kutumia dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
@@ -82,94 +84,19 @@ dotnet run ./01-dotnet-agent-framework.cs
 
 Tazama [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) kwa msimbo kamili.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Mambo Muhimu ya Kukumbuka
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
+1. **Usanifu wa Wakala**: Microsoft Agent Framework hutoa njia safi na salama kwa aina za data ya kuunda mawakala wa AI katika .NET
+2. **Muunganisho wa Zana**: Vitendaji vilivyowekewa sifa za `[Description]` huwa zana zinazopatikana kwa wakala
+3. **Usimamizi wa Usanidi**: Vigeu vya mazingira na ushughulikiaji salama wa vitambulisho hufuata mbinu bora za .NET
+4. **Microsoft Foundry Responses API**: Wakala hutumia Microsoft Foundry Responses API kupitia Azure.AI.Projects SDK
 
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Mambo Muhimu ya Kumbuka
-
-1. **Mimarishaji ya Wakala**: Microsoft Agent Framework hutoa njia nzuri na salama ya aina ya kujenga mawakala wa AI kwa .NET
-2. **Muunganiko wa Zana**: Kazi zilizo na sifa za `[Description]` zinakuwa zana zinazopatikana kwa wakala
-3. **Usimamizi wa Mipangilio**: Mabadiliko ya mazingira na usimamizi salama wa vibali hufuata mbinu bora za .NET
-4. **API za Majibu za Azure OpenAI**: Wakala hutumia API za Majibu za Azure OpenAI kupitia SDK ya Azure.AI.OpenAI
-
-## 🔗 Rasilimali Zaidi
+## 🔗 Nyenzo za Ziada
 
 - [Nyaraka za Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI katika Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [SDK za Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Programu za Faili Moja za .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Programu za .NET za Faili Moja](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

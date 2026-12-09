@@ -1,90 +1,92 @@
-# Nasazení škálovatelných agentů s Microsoft Foundry
+# Nasazování škálovatelných agentů pomocí Microsoft Foundry
 
-![Nasazení škálovatelných agentů](../../../translated_images/cs/lesson-16-thumbnail.d78cace536bc5d50.webp)
+![Nasazování škálovatelných agentů](../../../translated_images/cs/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Až do tohoto bodu kurzu jste stavěli agenty, kteří běží na vašem laptopu, uvnitř notebooku, řízeni `az login` a několika proměnnými prostředí. To je přesně ten správný způsob, jak se učit. Není to však správný způsob, jak provozovat agenta, na kterého se spolehnou tisíce zákazníků v 3 ráno.
+V této fázi kurzu jste vytvořili agenty, kteří běží na vašem notebooku, uvnitř notebooku, řízeni pomocí `az login` a několika proměnných prostředí. Přesně tak je správné se to učit. Takto ale není správné provozovat agenta, na kterém tisíce zákazníků závisejí ve tři ráno.
 
-Tato lekce se zabývá mezerou mezi "funguje to na mém stroji" a "funguje to spolehlivě a za přijatelnou cenu v produkci." Tuto mezeru uzavíráme pomocí **Microsoft Foundry** a **Microsoft Foundry Agent Service**, a provádíme to tvorbou skutečného zákaznického podpůrného agenta, který má nástroje, retrieval, paměť, vyhodnocování a monitorování.
+Tato lekce se zabývá rozdílem mezi „funguje to na mém počítači“ a „funguje to spolehlivě a cenově dostupně v produkčním prostředí“. Tento rozdíl překleneme pomocí **Microsoft Foundry** a **Microsoft Foundry Agent Service** a uděláme to tak, že vytvoříme skutečného agenta zákaznické podpory s nástroji, vyhledáváním, pamětí, vyhodnocováním a monitorováním.
 
 ## Úvod
 
-Tato lekce bude pokrývat:
+Tato lekce se bude věnovat:
 
-- Rozdíl mezi **prototypovým agentem** a **nasazeným agentem** a proč přechod většinou znamená vše *kolem* modelu.
-- **Vzor nasazení** agentů: hostované na klientovi, hostované jako služba (Hosted Agents) a workflow-orchestrace.
-- **Životní cyklus agenta** na Microsoft Foundry — vytvořit, verzovat, nasadit, vyhodnotit, pozorovat, uložit do důchodu.
-- **Strategie škálování**: směrování modelu, caching, paralelnost a bezstavový design.
-- **Pozorovatelnost** s OpenTelemetry a Foundry tracing.
-- **Optimalizace nákladů** přes výběr modelu, směrování a vyhodnocovací brány.
-- **Firemní ohledy**: správa, lidské schvalování a bezpečný provoz MCP serverů v produkci.
+- Rozdílu mezi **prototypovým agentem** a **nasazeným agentem** a tomu, proč se přechod týká hlavně všeho *okolo* modelu.
+- **Vzorcům nasazení** agentů: hostování na straně klienta, hostování jako služba (Hosted Agents) a orchestrace pracovních postupů.
+- **Životnímu cyklu agenta** v Microsoft Foundry — vytvoření, verzování, nasazení, vyhodnocení, sledování, vyřazení.
+- **Strategiím škálování**: směrování modelů, ukládání do mezipaměti, souběžnost a bezstavový návrh.
+- **Pozorovatelnosti** pomocí OpenTelemetry a trasování Foundry.
+- **Optimalizaci nákladů** prostřednictvím výběru modelů, směrování a bran pro vyhodnocování.
+- **Aspektům podnikového nasazení**: řízení, schvalování člověkem a bezpečný provoz serverů MCP v produkčním prostředí.
 
-## Cíle učení
+## Cíle výuky
 
-Po dokončení této lekce budete umět:
+Po dokončení této lekce budete vědět, jak:
 
-- Vybrat správný vzor nasazení pro daný pracovní zatížení agenta.
-- Nasadit agenta do Microsoft Foundry Agent Service tak, aby byl verzován, spravován a pozorovatelný.
-- Instrumentovat agenta pro tracing a propojit vyhodnocovací pipeline, která běží před každým vydáním.
-- Aplikovat směrování modelu a caching, aby byla latence a náklady pod kontrolou v rozsahu.
-- Přidat schvalovací bránu pro vysokorizikové operace a bezpečně integrovat MCP server v produkci.
+- Zvolit vhodný vzorec nasazení pro danou úlohu agenta.
+- Nasadit agenta do Microsoft Foundry Agent Service tak, aby měl verze, podléhal řízení a byl pozorovatelný.
+- Instrumentovat agenta pro trasování a nastavit kanál vyhodnocování, který se spustí před každým vydáním.
+- Použít směrování modelů a ukládání do mezipaměti, abyste udrželi latenci a náklady pod kontrolou i při velkém zatížení.
+- Přidat bránu pro schválení člověkem u vysoce rizikových akcí a bezpečně integrovat server MCP do produkčního prostředí.
 
-## Předpoklady
+## Požadavky
 
-Tato lekce předpokládá, že jste dokončili předchozí lekce a umíte:
+Tato lekce předpokládá, že jste dokončili předchozí lekce a že se dobře orientujete v následujících tématech:
 
-- Stavět agenty s [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lekce 14).
-- [Použití nástrojů](../04-tool-use/README.md) (Lekce 4) a [Agentic RAG](../05-agentic-rag/README.md) (Lekce 5).
-- [Paměť agenta](../13-agent-memory/README.md) (Lekce 13) a [Agentic protokoly / MCP](../11-agentic-protocols/README.md) (Lekce 11).
-- [Pozorovatelnost a vyhodnocování](../10-ai-agents-production/README.md) (Lekce 10) — tato lekce na ni přímo navazuje.
+- Vytváření agentů pomocí [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (lekce 14).
+- [Použití nástrojů](../04-tool-use/README.md) (lekce 4) a [Agentic RAG](../05-agentic-rag/README.md) (lekce 5).
+- [Paměť agentů](../13-agent-memory/README.md) (lekce 13) a [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (lekce 11).
+- [Pozorovatelnost a vyhodnocování](../10-ai-agents-production/README.md) (lekce 10) — tato lekce na ni přímo navazuje.
 
-Také budete potřebovat:
+Budete také potřebovat:
 
-- **Azure předplatné** a **projekt Microsoft Foundry** s alespoň jedním nasazeným chatovacím modelem.
-- **Azure CLI** s autentizací (`az login`).
-- Python 3.12+ a balíčky v repozitáři [`requirements.txt`](../../../requirements.txt).
+- **Předplatné Azure** a **projekt Microsoft Foundry** s alespoň jedním nasazeným chatovacím modelem.
+- **Azure CLI** přihlášené k adresáři projektu, s rolí **Foundry User** v projektu. Postupujte podle pokynů k [nastavení kurzu a ověření přihlášení](../00-course-setup/README.md#verify-your-setup).
+- Python 3.12+ a balíčky z úložiště [`requirements.txt`](../../../requirements.txt).
 
-## Od prototypu k produkci: co se vlastně mění
+Pro celý notebook stačí jedno nasazení a data zásad v paměti. Chcete-li vyzkoušet dvě úrovně směrování, nastavte `AZURE_AI_SMALL_MODEL` a `AZURE_AI_LARGE_MODEL` na skutečné názvy nasazení ve stejném projektu. Pokud chcete použít Azure AI Search, zadejte `AZURE_SEARCH_SERVICE_ENDPOINT` i klíč pro dotazování pouze pro čtení v `AZURE_SEARCH_API_KEY`. Existující index (`contoso-policies` nebo `AZURE_SEARCH_INDEX_NAME`) musí obsahovat prohledávatelný text zásad a vracet ho v načitatelném poli `content`. Notebook index prohledává; nevytváří ho ani neplní daty.
 
-Prototypový agent a produkční agent sdílejí stejnou základní smyčku — uvažovat, volat nástroje, odpovídat. Co se mění, je vše zabalené kolem této smyčky. Model tvoří asi 20 % produkčního agenta; ostatních 80 % je operační kostra.
+## Od prototypu k produkčnímu prostředí: co se skutečně mění
 
-| Oblast | Prototyp | Produkce |
+Prototypový agent a produkční agent sdílejí stejnou základní smyčku — uvažovat, volat nástroje, odpovídat. Mění se vše, co tuto smyčku obklopuje. Model tvoří možná 20 % produkčního agenta; zbývajících 80 % představuje jeho provozní kostra.
+
+| Aspekt | Prototyp | Produkční prostředí |
 | --- | --- | --- |
-| **Hostování** | Běží v notebooku | Běží jako hostovaná služba, verzováno a postupně nasazováno |
-| **Identita** | Váš token `az login` | Spravovaná identita s omezeným RBAC |
-| **Stav** | V paměti, ztracený po restartu | Externí (thread store, memory service) |
-| **Selhání** | Vidíte stacktrace | Opakování, záložní plány, dead-letter, výstrahy |
-| **Náklady** | "Je to pár centů" | Sledováno na požadavek, směrováno, cachováno, rozpočtováno |
-| **Kvalita** | Posuzujete výstup zrakem | Automaticky vyhodnocováno před každým vydáním |
-| **Důvěra** | Schvalujete každou akci | Politika + lidské schválení pro rizikové akce |
+| **Hostování** | Běží ve vašem notebooku | Běží jako hostovaná služba, která je verzovaná a postupně nasazovaná |
+| **Identita** | Váš token `az login` | Spravovaná identita s omezenými oprávněními RBAC |
+| **Stav** | V paměti, při restartu se ztratí | Ukládá se externě (úložiště vláken, služba paměti) |
+| **Selhání** | Zobrazí se vám trasování zásobníku | Opakované pokusy, náhradní řešení, fronta nedoručených zpráv, výstrahy |
+| **Náklady** | „Stojí to pár centů“ | Sledují se pro každý požadavek, směrují se, ukládají do mezipaměti a řídí se rozpočtem |
+| **Kvalita** | Výstup posoudíte od oka | Před každým vydáním se automaticky vyhodnocuje |
+| **Důvěra** | Každou akci schvalujete vy | Zásady + člověk v procesu u rizikových akcí |
 
-Mějte tuto tabulku na paměti. Každá sekce níže odpovídá jednomu z těchto řádků.
+Mějte tuto tabulku na paměti. Každá z následujících částí odpovídá jednomu z těchto řádků.
 
-## Vzory nasazení agentů
+## Vzorce nasazení agentů
 
-Existují tři vzory, které budete často používat, někdy i v kombinaci.
+Budete používat tři vzorce, často v kombinaci.
 
-Před výběrem runtime pro produkci porovnejte [Microsoft typy agentů přehledně v Lekci 02](../02-explore-agentic-frameworks/README.md#rychlý-přehled-typů-agentů-microsoft). Vyberte Foundry prompt agenta, pokud stačí model, instrukce a nástroje, nebo hostovaného agenta, pokud potřebujete vlastní framework, stav, middleware nebo orchestraci více agentů. Prompt agent s Microsoft Copilot harness (preview) přidává spravovanou multi-krokovou práci s soubory, nástroji a dovednostmi, ale Microsoft nedoporučuje toto preview pro produkční zatížení. Harness je runtime volba pro prompt agenta, ne samostatný typ agenta.
+Než zvolíte produkční prostředí pro běh, porovnejte [typy agentů Microsoftu v kostce v lekci 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Zvolte promptového agenta Foundry, pokud vám stačí model, pokyny a nástroje, nebo hostovaného agenta, pokud potřebujete vlastní framework, stav, middleware či orchestraci více agentů. Promptový agent s prostředím Microsoft Copilot (verze Preview) umožňuje spravované vícekrokové zpracování souborů a nástrojů a práci se schopnostmi, ale Microsoft tuto verzi Preview pro produkční úlohy nedoporučuje. Toto prostředí je volbou běhového prostředí pro promptového agenta, nikoli samostatným typem agenta.
 
-### 1. Klientsky hostovaní agenti
+### 1. Agenti hostovaní na straně klienta
 
-Objekt agenta žije uvnitř *vašeho* aplikačního procesu. Váš kód volá poskytovatele modelu přímo; rozhodovací smyčka běží ve vaší službě. To je to, co dělala každá předchozí lekce.
+Objekt agenta se nachází přímo v procesu *vaší* aplikace. Váš kód volá poskytovatele modelu přímo; smyčka uvažování běží ve vaší službě. Takto pracovaly všechny předchozí lekce.
 
-- **Použijte, když** potřebujete plnou kontrolu nad smyčkou, vlastní middleware nebo vkládáte agenta do existujícího backendu.
-- **Kompromis**: sami spravujete škálování, stav a odolnost.
+- **Použijte, když** potřebujete úplnou kontrolu nad smyčkou, vlastní middleware nebo když agenta vkládáte do existujícího back-endu.
+- **Kompromis**: škálování, stav a odolnost zajišťujete sami.
 
 ### 2. Hostovaní agenti (Foundry Agent Service)
 
-Zabalíte svůj vlastní kód agenta a framework do kontejneru. Váš kód ovládá rozhodovací smyčku a orchestraci; Foundry spouští kontejner a poskytuje endpoint, identitu, škálování a pozorovatelnost. Toto se liší od prompt agenta, kde Foundry také řídí orchestraci.
+Zabalte vlastní kód agenta a framework do kontejneru. Váš kód zajišťuje smyčku uvažování a orchestraci; Foundry spouští kontejner a poskytuje koncový bod, identitu, škálování a pozorovatelnost. To se liší od promptového agenta, u kterého orchestraci zajišťuje také Foundry.
 
-- **Použijte, když** potřebujete vlastní framework, stav, middleware nebo orchestraci více agentů s Foundry-hostingem.
-- **Kompromis**: stále spravujete logiku agenta a závislosti, i když hostování spravuje Foundry.
+- **Použijte, když** potřebujete vlastní framework, stav, middleware nebo orchestraci více agentů s hostováním spravovaným službou Foundry.
+- **Kompromis**: i když hostování spravuje Foundry, stále udržujete logiku agenta a jeho závislosti.
 
-### 3. Workflow agentů
+### 3. Pracovní postupy agentů
 
-Více agentů (a nástrojů) je složeno do grafu s explicitním řídícím tokem — sekvenční kroky, větvení, uzly pro lidské schválení a trvalé kontrolní body, které mohou pauznout a obnovit průběh. Toto je schopnost Microsoft Agent Framework **Workflows** aplikovaná ve velkém měřítku nasazení.
+Více agentů (a nástrojů) se skládá do grafu s explicitním tokem řízení — sekvenční kroky, větvení, uzly schvalování člověkem a trvalé kontrolní body, které mohou běh pozastavit a obnovit. Jde o funkci **Workflows** v Microsoft Agent Framework použitou při nasazení ve velkém měřítku.
 
-- **Použijte, když** jedna úloha zahrnuje několik specializovaných agentů nebo vyžaduje uprostřed schvalovací krok.
-- **Kompromis**: více pohyblivých částí; potřebuje orchestraci a pozorovatelnost na úrovni orchestrace.
+- **Použijte, když** jeden úkol zahrnuje několik specializovaných agentů nebo vyžaduje schvalovací krok uprostřed.
+- **Kompromis**: více pohyblivých částí; vyžaduje pozorovatelnost na úrovni orchestrace.
 
 ```mermaid
 flowchart TB
@@ -103,9 +105,9 @@ flowchart TB
     end
 ```
 
-## Životní cyklus agenta na Microsoft Foundry
+## Životní cyklus agenta v Microsoft Foundry
 
-Nasazení agenta není jednorázové `push`. Je to smyčka a vypadá hodně jako cyklus vydávání softwaru, protože to přesně je.
+Nasazení agenta není jednorázový `push`. Je to cyklus a připomíná cyklus vydávání softwaru, protože přesně tím také je.
 
 ```mermaid
 flowchart LR
@@ -119,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Klíčová myšlenka převzatá z [Lekce 10](../10-ai-agents-production/README.md): **offline vyhodnocení je brána, ne pozdější myšlenka.** Nová verze agenta není vydána, pokud nesplní vaše vyhodnocovací prahové hodnoty. Online pozorovatelnost pak posílá reálné chyby zpět do offline testovací sady. To je celý cyklus.
+Klíčová myšlenka převzatá z [lekce 10](../10-ai-agents-production/README.md): **offline vyhodnocování je podmínkou vydání, nikoli dodatečnou úvahou.** Nová verze agenta se nevydá, pokud nesplní vaše prahové hodnoty vyhodnocení. Online pozorovatelnost pak vrací skutečná selhání z praxe do vaší offline testovací sady. To je celý cyklus.
 
 ## Strategie škálování
 
-Škálování agenta se liší od škálování bezstavového webového API, protože každý požadavek může vyvolat více nákladných volání modelu a nástrojů. Čtyři techniky nesou většinu zátěže.
+Škálování agenta se liší od škálování bezstavového webového rozhraní API, protože každý požadavek může vyvolat několik nákladných volání modelu a nástrojů. Většinu zátěže pokryjí čtyři techniky.
 
-**Bezstavové zpracování požadavků.** Neponechávejte žádný stav uživatele v paměti procesu. Ukládejte konverzační vlákna do Foundry thread store nebo paměťové služby tak, aby jakákoliv instance mohla zpracovat jakýkoliv požadavek. To umožňuje horizontální škálování — přidávejte instance, bez sticky sessions.
+**Bezstavové zpracování požadavků.** Neukládejte do paměti procesu žádný stav jednotlivých uživatelů. Ukládejte konverzační vlákna do úložiště vláken Foundry nebo do služby paměti, aby libovolná instance mohla zpracovat libovolný požadavek. Díky tomu můžete horizontálně škálovat — přidávat instance bez připoutání relací ke konkrétní instanci.
 
-**Směrování modelu.** Ne každý požadavek potřebuje váš nejvýkonnější (a nejdražší) model. Směrujte jednoduché požadavky — klasifikaci záměru, krátké faktické odpovědi — na malý, rychlý model a rezervujte velký model pro skutečné uvažování. Foundry **Model Router** to může udělat za vás, nebo můžete implementovat lehký klasifikátor sami. DIY verzi sestavíte v labu.
+**Směrování modelů.** Ne každý požadavek potřebuje váš nejschopnější (a nejdražší) model. Jednoduché požadavky — klasifikaci záměru, krátké faktické odpovědi — směrujte na malý, rychlý model a velký model ponechte pro skutečné uvažování. To za vás může dělat **Model Router** ve Foundry, případně můžete sami vytvořit jednoduchý klasifikátor. Verzi vytvořenou vlastními silami si sestavíte v laboratorním cvičení.
 
-**Caching odpovědí.** Mnoho podpůrných dotazů jsou téměř duplicitní ("jak resetovat heslo?"). Ukládejte odpovědi na běžné otázky a podávejte je bez volání modelu vůbec. Dokonce i umírněná míra zásahu cache významně snižuje náklady a latenci.
+**Ukládání odpovědí do mezipaměti.** Mnoho dotazů na podporu se téměř opakuje („jak si resetuji heslo?“). Odpovědi na časté otázky ukládejte do mezipaměti a poskytujte je bez volání modelu. I poměrně nízká míra zásahů do mezipaměti znatelně snižuje náklady a latenci.
 
-**Paralelnost a zpětný tlak.** Poskytovatelé modelu mají limity rychlosti. Omezte paralelnost, používejte opakování s exponenciálním odstupem a selhávejte elegantně (zařazená odpověď "pracujeme na tom" je lepší než chyba 500).
+**Souběžnost a řízení zpětného tlaku.** Poskytovatelé modelů mají limity rychlosti. Omezte souběžnost, používejte opakované pokusy s exponenciálním prodlužováním prodlev a při selhání reagujte elegantně (odpověď „pracujeme na tom“, zařazená do fronty, je lepší než chyba 500).
 
 ```mermaid
 flowchart LR
@@ -145,13 +147,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## Pozorovatelnost v produkci
+## Pozorovatelnost v produkčním prostředí
 
-Nemůžete provozovat, co nevidíte. Jak bylo pokryto v Lekci 10, Microsoft Agent Framework nativně generuje **OpenTelemetry** trace — každé volání modelu, nástroje a orchestrací se stává spanem. V produkci exportujete tyto spany do Microsoft Foundry (nebo jiného OTel-kompatibilního backendu), abyste mohli:
+Nemůžete provozovat něco, co nevidíte. Jak jsme probrali v lekci 10, Microsoft Agent Framework nativně vytváří trasování **OpenTelemetry** — každé volání modelu, vyvolání nástroje a krok orchestrace se stane rozsahem. V produkčním prostředí tyto rozsahy exportujete do Microsoft Foundry (nebo libovolného backendu kompatibilního s OTel), abyste mohli:
 
-- Sledovat jednu zákaznickou stížnost od začátku do konce přes všechna volání modelu a nástroje.
+- Sledovat jedinou stížnost zákazníka od začátku do konce napříč všemi voláními modelů a nástrojů.
 - Sledovat latenci p50/p95 a náklady na požadavek v čase.
-- Upozorňovat na nárůsty chybovosti a anomálie nákladů dříve, než je zaznamenají vaši uživatelé (nebo váš finanční tým).
+- Upozornit na nárůst četnosti chyb a neobvyklé náklady dříve, než si toho všimnou vaši uživatelé (nebo finanční tým).
 
 ```python
 from agent_framework.observability import get_tracer
@@ -164,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Atributy jako `customer.tier` a `routed.model` přemění ze stěny traceovaní odpovědné otázky ("jsou podnikový zákazníci příliš často směrováni na malý model?").
+Atributy jako `customer.tier` a `routed.model` mění záplavu trasování na otázky, na které lze odpovědět („nejsou podnikoví zákazníci příliš často směrováni na malý model?“).
 
 ## Optimalizace nákladů
 
-Náklady v produkčních agentech dominují tokeny. Tři páky v pořadí dopadu:
+V produkčních agentech tvoří největší část nákladů tokeny. Tři možnosti, seřazené podle dopadu:
 
-1. **Správná velikost modelu.** Malý model, který projde vyhodnocovací bránou, je téměř vždy levnější než velký model, který také projde. Použijte vyhodnocení k *dokázání*, že malý model je dost dobrý, místo aby jste z opatrnosti volili největší model.
-2. **Směrování podle složitosti.** Jak výše — platíte za velký model jen u požadavků, které skutečně vyžadují uvažování velkého modelu.
-3. **Agresivní caching.** Nejlevnější volání modelu je to, které vůbec neprovedete.
+1. **Zvolte správnou velikost modelu.** Malý model, který splní vaši podmínku vyhodnocení, je téměř vždy levnější než velký model, který ji také splní. Pomocí vyhodnocování *dokažte*, že malý model dostačuje, místo abyste z opatrnosti automaticky volili ten největší.
+2. **Směrujte podle složitosti.** Jak už bylo uvedeno — cenu velkého modelu plaťte pouze u požadavků, které vyžadují uvažování velkého modelu.
+3. **Důsledně ukládejte do mezipaměti.** Nejlevnější volání modelu je to, které vůbec neprovedete.
 
-Vyhodnocovací brány a kontrola nákladů jsou stejná disciplína z pohledu dvou stran: vyhodnocení říká *minimální kvalitu*, směrování a caching vás drží co nejblíže tomu minimálnímu *nákladu*.
+Brány pro vyhodnocování a řízení nákladů představují tutéž disciplínu ze dvou úhlů: vyhodnocování určuje *minimální úroveň kvality*, směrování a ukládání do mezipaměti pak udržují *náklady* co nejblíže této hranici.
 
-## Firemní ohledy při nasazení
+## Aspekty podnikového nasazení
 
-**Správa.** Hosted Agents dědí RBAC Foundry, bezpečnost obsahu a auditní logování. Každému agentovi nastavte spravovanou identitu s nejmenšími právy, které potřebuje — přístup jen ke čtení znalostní báze, omezený přístup k API ticketů, nic víc.
+**Řízení.** Hostovaní agenti dědí řízení přístupu RBAC, bezpečnost obsahu a protokolování auditu služby Foundry. Každému agentovi přidělte spravovanou identitu s nejnižšími potřebnými oprávněními — přístup pouze pro čtení ke znalostní bázi, přístup s omezeným rozsahem k rozhraní API pro správu požadavků na podporu, nic víc.
 
-**Lidské schválení.** Některé akce nesmí být automatizovány — vystavení refundace, vymazání účtu, eskalace právnímu týmu. Microsoft Agent Framework podporuje nástroje vyžadující **schválení**: agent navrhne akci, provedení pauzuje, člověk schválí či odmítne a workflow pokračuje. Tuto primitivní funkci jste viděli v [Lekci 6](../06-building-trustworthy-agents/README.md); zde ji nasadíte.
+**Člověk v procesu.** Některé akce mají příliš závažné důsledky na to, aby se plně automatizovaly — vystavení refundace, smazání účtu, předání právnímu týmu. Microsoft Agent Framework podporuje nástroje vyžadující **schválení**: agent navrhne akci, provádění se pozastaví, člověk ji schválí nebo zamítne a pracovní postup pokračuje. Základní mechanismus jste viděli v [lekci 6](../06-building-trustworthy-agents/README.md); zde ho nasadíte.
 
-**MCP v produkci.** [MCP](../11-agentic-protocols/README.md) umožňuje agentovi používat externí nástroje přes standardní rozhraní. V produkci považujte každý MCP server za nedůvěryhodnou hranici: připněte verzi serveru, běžte s omezenou identitou, validujte výstupy a nikdy nesdělujte tajné údaje serveru. MCP server je závislost a závislosti se patchují, auditují a omezují rychlost.
+**MCP v produkčním prostředí.** [MCP](../11-agentic-protocols/README.md) umožňuje agentovi používat externí nástroje prostřednictvím standardního rozhraní. V produkčním prostředí považujte každý server MCP za nedůvěryhodnou hranici: připněte verzi serveru, spusťte ho s identitou s omezenými oprávněními, ověřujte jeho výstupy a nikdy mu nezpřístupňujte tajné údaje. Server MCP je závislost a závislosti se aktualizují, auditují a omezují se u nich četnosti požadavků.
 
 ```mermaid
 flowchart TB
@@ -207,24 +209,24 @@ flowchart TB
     end
 ```
 
-Tyto tři diagramy — vývoj, nasazení, runtime — jsou stejný agent ve třech fázích života. Následující lab vás provede jeho stavbou.
+Tato tři schémata — vývoj, nasazení, běh — představují téhož agenta ve třech etapách jeho životního cyklu. Následující laboratorní cvičení vás provede jeho vytvořením.
 
-## Praktický lab: Produkčně připravený zákaznický podpora agent
+## Praktické laboratorní cvičení: agent zákaznické podpory připravený pro produkci
 
-Otevřete [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) a projděte ho celé. Sestavíte **Contoso zákaznický podpůrný agent** se všemi produkčními ohledy:
+Otevřete [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) a projděte ho od začátku do konce. Sestavíte **agenta zákaznické podpory Contoso**, do kterého budou zapojeny všechny aspekty produkčního prostředí:
 
-1. **Volání nástrojů** — dohledání stavu objednávky a otevření tiketů podpory.
-2. **RAG** — odpovědi na otázky o politice ze znalostní báze (Azure AI Search, s fallback v paměti, aby notebook běžel bez Search zdroje).
-3. **Paměť** — zapamatovat zákazníka skrz kola konverzace.
-4. **Směrování modelu** — klasifikátor složitosti směruje každý požadavek na malý nebo velký model.
-5. **Caching odpovědí** — opakované otázky se podávají z cache.
-6. **Lidské schválení** — refundace nad práh čekají na lidské podepsání.
-7. **Vyhodnocovací pipeline** — malá offline testovací sada hodnotí agenta a slouží jako brána vydání.
-8. **Pozorovatelnost** — OpenTelemetry tracing kolem každého požadavku.
+1. **Volání nástrojů** — zjišťování stavu objednávek a zakládání požadavků na podporu.
+2. **RAG** — odpovídání na otázky o zásadách z znalostní báze (Azure AI Search s náhradním řešením v paměti, takže notebook běží i bez prostředku Search).
+3. **Paměť** — zapamatování zákazníka napříč jednotlivými zprávami konverzace.
+4. **Směrování modelů** — klasifikátor složitosti směruje každý požadavek na malý nebo velký model.
+5. **Ukládání odpovědí do mezipaměti** — opakované otázky se vyřizují z mezipaměti.
+6. **Schválení člověkem** — refundace přesahující stanovený limit se pozastaví a vyžadují schválení člověkem.
+7. **Kanál vyhodnocování** — malá offline testovací sada ohodnotí agenta a slouží jako podmínka vydání.
+8. **Pozorovatelnost** — trasování OpenTelemetry kolem každého požadavku.
 
-### Průchod
+### Průvodce
 
-Notebook je organizován tak, že každý produkční aspekt je samostatná, spustitelná sekce. Srdcem je request handler obsahující směrování a caching:
+Notebook je uspořádaný tak, aby každá záležitost týkající se produkčního prostředí tvořila samostatnou, spustitelnou část. Jeho jádrem je obsluha požadavků se směrováním a ukládáním do mezipaměti:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -247,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Vyhodnocovací brána, která chrání vydání, vypadá takto:
+Brána vyhodnocování, která kontroluje vydání, vypadá takto:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -261,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Čtěte každý řádek — notebook drží primitivy záměrně malé, aby nic nebylo skryto za frameworkovým voláním.
+Přečtěte si každý řádek — v notebooku jsou základní mechanismy záměrně jednoduché, aby se nic neskrývalo za voláním frameworku.
 
-## Validace nasazeného agenta smoke testy
+## Ověření nasazeného agenta pomocí testů funkčnosti
 
-Výše uvedená vyhodnocovací brána běží *offline* proti vašemu objektu agenta. Jakmile je agent nasazen jako Hosted Agent, potřebujete ještě jednu, ještě levnější kontrolu: **fakticky odpovídá nasazený endpoint?**
+Výše uvedená brána vyhodnocování běží *offline* proti vašemu objektu agenta. Jakmile agenta nasadíte jako hostovaného agenta, potřebujete ještě jednu, ještě levnější kontrolu: **odpovídá nasazený koncový bod skutečně?**
 
-„Úspěšné“ nasazení dokazuje jen, že řídicí letoun přijal definici — nedokazuje, že agent odpovídá. Chybějící závislost, chybný model routing nebo expirované připojení může nechat zelené nasazení, které nevrací nic. **Smoke test** zachytí toto během sekund, při každém nasazení, bez nákladů na plné vyhodnocení.
+„Úspěšné“ nasazení pouze dokazuje, že řídicí rovina přijala definici — nedokazuje, že agent odpovídá. Chybějící závislost, nesprávné směrování modelu nebo vypršené připojení mohou způsobit, že nasazení zůstane označené zeleně, ale nevrátí nic. **Kouřový test** to odhalí během několika sekund při každém nasazení, aniž by bylo nutné platit za úplné vyhodnocení.
 
-Tento repozitář obsahuje připravený smoke-test pipeline postavený na GitHub Action [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test):
+Toto úložiště obsahuje připravený kanál pro kouřové testy postavený na akci GitHubu [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test):
 
-- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) obsahuje výzvy a tvrzení pro agenta podpory Contoso (odpovědi založené na pravidlech, vyhledávání objednávek, setrvání na tématu a kontinuita více kol konverzace). Katalogy agentů pro jiné lekce jsou vedle něj — viz [`tests/README.md`](../tests/README.md).
-- **Workflow** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) se přihlašuje pomocí Azure OIDC a odesílá každý prompt na koncový bod Responses agenta, přičemž při jakémkoli selhání tvrzení selhává úloha.
+- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) obsahuje výzvy a kontroly pro agenta podpory Contoso (odpovědi na dotazy ohledně zásad podložené fakty, vyhledání objednávky, držení se tématu a kontinuitu konverzace napříč více tahy). Katalogy pro agenty z dalších lekcí jsou uloženy vedle něj — viz [`tests/README.md`](../tests/README.md).
+- **Workflow** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) se přihlásí pomocí Azure OIDC a odešle každou výzvu metodou POST na koncový bod Responses agenta; pokud některá kontrola neprojde, úloha selže.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -283,120 +285,120 @@ Tento repozitář obsahuje připravený smoke-test pipeline postavený na GitHub
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Spusťte to z karty **Actions**, jakmile je váš agent nasazen, a poskytněte konečný bod Foundry projektu a název agenta. Federovaná identita potřebuje roli **Azure AI User** v rozsahu projektu Foundry. Vrstvy si představte jako pyramidu: kouřové testy (dosažitelné a reaguje?) běží při každém nasazení, offline hodnocení (je dost dobré k odeslání?) běží před propagací a online hodnocení (jak si vede v reálu?) běží průběžně.
+Spusťte ho na kartě **Actions**, jakmile bude váš agent nasazený, a zadejte koncový bod projektu Foundry a název agenta. Federovaná identita volá koncový bod, aniž by agenta upravovala: udělte jí roli **Foundry Agent Consumer** pro agenta nebo pro projekt, pokud chcete testovat více agentů. Přemýšlejte o vrstvách jako o pyramidě: kouřové testy (je agent dostupný a odpovídá?) se spouštějí při každém nasazení, offline vyhodnocení (je dost dobrý na vydání?) se spouští před povýšením a online vyhodnocení (jak si vede v praxi?) běží nepřetržitě.
 
-## Kontrola znalostí
+## Ověření znalostí
 
-Otestujte své porozumění před přechodem k zadání.
+Ověřte si své znalosti, než přejdete k zadání.
 
-**1. Přibližně kolik produkčního agenta tvoří "model" a co je zbytek?**
+**1. Přibližně jakou část produkčního agenta tvoří „model“ a co tvoří zbytek?**
 
 <details>
 <summary>Odpověď</summary>
 
-Model tvoří menšinu systému — často se uvádí kolem 20 %. Zbytek tvoří provozní kostra: hostování a verzování, identita a RBAC, externí stav, zpracování chyb, sledování nákladů, hodnocení a kontrolní mechanismy s člověkem v cyklu. Přechod do produkce je hlavně o stavění všeho *kolem* smyčky uvažování.
+Model je jen menší část systému — často se uvádí přibližně 20 %. Zbytek tvoří provozní kostra: hostování a správa verzí, identita a RBAC, externě uložený stav, zpracování selhání, sledování nákladů, vyhodnocování a kontroly se zapojením člověka. Přechod do produkce spočívá především ve vybudování všeho *kolem* smyčky uvažování.
 </details>
 
-**2. Kdy byste zvolili Hosted Agenta místo agenta hostovaného klientem?**
+**2. Kdy byste zvolili hostovaného agenta místo agenta hostovaného klientem?**
 
 <details>
 <summary>Odpověď</summary>
 
-Zvolte hostovaného agenta, když chcete zachovat vlastní framework a smyčku uvažování zatímco Foundry spravuje hosting kontejneru, koncový bod, škálování, identitu a sledovatelnost. Kód a závislosti stále spravujete vy. Zvolte agenta hostovaného klientem, když ten kód musí zůstat ve vašem vlastním aplikačním procesu; zvolte agenta promptu, když chcete, aby Foundry spravovalo i orchestraci.
+Hostovaného agenta zvolte, pokud chcete používat vlastní framework a smyčku uvažování, zatímco Foundry spravuje hostování kontejneru, koncový bod, škálování, identitu a observabilitu. Svůj kód a závislosti stále spravujete vy. Agenta hostovaného klientem zvolte, pokud tento kód musí zůstat ve vlastním procesu aplikace; agenta založeného na výzvě zvolte, pokud chcete, aby Foundry spravovalo i orchestraci.
 </details>
 
-**3. Proč musí být škálovatelný agent bezstavový ve své vlastní paměti procesu?**
+**3. Proč musí být škálovatelný agent ve své vlastní paměti procesu bezstavový?**
 
 <details>
 <summary>Odpověď</summary>
 
-Aby jakákoli instance mohla vyřídit jakýkoli požadavek, což umožňuje horizontální škálování bez nutnosti sticky sessions. Stav konverzace uživatele je externí do úložiště vláken nebo paměťové služby. Kdyby stav byl v paměti procesu, ztratil by se po restartu a nemohli byste volně rozdělovat zatížení.
+Aby každá instance mohla zpracovat jakýkoli požadavek, což umožňuje horizontální škálování bez trvalých relací. Stav konverzace jednotlivých uživatelů se ukládá externě do úložiště vláken nebo služby paměti. Pokud by stav zůstal v paměti procesu, při restartu byste o něj přišli a nemohli byste volně rozdělovat zátěž.
 </details>
 
-**4. Jaký problém řeší směrování modelů a jak souvisí s hodnocením?**
+**4. Jaký problém řeší směrování modelů a jak souvisí s vyhodnocováním?**
 
 <details>
 <summary>Odpověď</summary>
 
-Směrování posílá jednoduché požadavky malému, levnému a rychlému modelu a vyhrazuje velký model pro skutečné uvažování, čímž ovládá latenci i náklady. Souvisí to s hodnocením, protože hodnocení prokazuje, že malý model je pro danou třídu požadavků dostatečný — směrování bez hodnocení je hádání.
+Směrování posílá jednoduché požadavky menšímu, levnému a rychlému modelu a velký model vyhrazuje pro skutečné uvažování, čímž řídí latenci i náklady. Souvisí s vyhodnocováním, protože právě vyhodnocení *prokazuje*, že menší model je pro určitou kategorii požadavků dost dobrý — směrovat bez vyhodnocení znamená hádat.
 </details>
 
-**5. Co je to "evaluation gate" a kde se nachází v životním cyklu?**
+**5. Co je „brána vyhodnocení“ a kam v životním cyklu patří?**
 
 <details>
 <summary>Odpověď</summary>
 
-Evaluation gate spustí offline testovací sadu na nové verzi agenta a zablokuje nasazení, pokud míra úspěšnosti nesplní práh. Nachází se mezi "verzí" a "nasazením" v životním cyklu, čímž dělá kvalitu podmínkou uvolnění místo něčeho, co se kontroluje až po vydání.
+Brána vyhodnocení spustí offline testovací sadu proti nové verzi agenta a zablokuje nasazení, pokud míra úspěšnosti nepřekročí stanovenou hranici. V životním cyklu se nachází mezi kroky „verze“ a „nasazení“ a zajišťuje, že kvalita je podmínkou vydání, nikoli něčím, co se kontroluje až po vydání.
 </details>
 
-**6. Proč by měl být server MCP považován za nedůvěryhodnou hranici v produkci?**
+**6. Proč by se server MCP měl v produkci považovat za nedůvěryhodnou hranici?**
 
 <details>
 <summary>Odpověď</summary>
 
-Protože je to externí závislost, na kterou váš agent volá. Měli byste zaměřit jeho verzi, spouštět jej s omezenou identitou, ověřovat jeho výstupy, omezovat počet požadavků a nikdy mu nezveřejňovat tajemství — stejná disciplína jako u každé třetí strany. Jeho výstupy vstupují do uvažování agenta, takže neověřená důvěra představuje bezpečnostní riziko.
+Protože jde o externí závislost, kterou váš agent volá. Měli byste připnout její verzi, spouštět ji s omezenou identitou, ověřovat její výstupy, omezovat počet požadavků a nikdy jí nevystavovat tajné údaje — uplatňujte stejná pravidla jako u jakékoli závislosti třetí strany. Její výstupy vstupují do uvažování agenta, takže důvěra bez ověření představuje bezpečnostní riziko.
 </details>
 
-**7. Která jediná změna obvykle nejvíce ovlivňuje náklady na produkčního agenta a proč?**
+**7. Která jediná změna má obvykle největší dopad na náklady produkčního agenta a proč?**
 
 <details>
 <summary>Odpověď</summary>
 
-Správná velikost modelu — použití nejmenšího modelu, který stále projde vaším evaluation gate. Náklady dominují tokeny, a menší model, který splňuje kvalitu, je téměř vždy levnější než větší. Cachování a směrování pak náklady snižují dále, ale výběr správného základního modelu má největší prvnířádový dopad.
+Správná volba velikosti modelu — používejte nejmenší model, který stále projde vaší branou vyhodnocení. Náklady určují především tokeny a menší model, který splňuje požadovanou úroveň kvality, je téměř vždy levnější než větší. Ukládání do mezipaměti a směrování pak náklady dále snižují, ale výběr správného základního modelu má největší přímý dopad.
 </details>
 
-**8. Jakou roli hrají atributy spanů jako `customer.tier` a `routed.model` v pozorovatelnosti?**
+**8. Jakou roli hrají atributy rozsahů, jako jsou `customer.tier` a `routed.model`, v observabilitě?**
 
 <details>
 <summary>Odpověď</summary>
 
-Přeměňují raw trace na zodpověditelné obchodní otázky. Bez atributů máte jen zeď spanů; s nimi můžete položit otázky typu "jsou velcí zákazníci příliš často směrováni na malý model?" nebo "který model řeší naše nejpomalejší požadavky?" Atributy jsou způsob, jak rozdělit telemetrii podle dimenzí, které jsou důležité pro vaši operaci.
+Mění nezpracované trasování na otázky, na které lze odpovědět z obchodního hlediska. Bez atributů máte před sebou zeď rozsahů; s nimi se můžete ptát například „Jsou podnikoví zákazníci příliš často směrováni k malému modelu?“ nebo „Který model zpracovává naše nejpomalejší požadavky?“ Atributy umožňují rozdělit telemetrii podle hledisek důležitých pro váš provoz.
 </details>
 
 ## Zadání
 
-Vezměte si agenta zákaznické podpory z laboratoře a zabezpečte jej pro konkrétní scénář: **agent podpory fakturace předplatného pro SaaS společnost.**
+Upravte agenta zákaznické podpory z laboratorního cvičení a připravte ho pro konkrétní scénář: **agenta podpory předplatného a fakturace pro společnost SaaS.**
 
-Vaše odevzdání by mělo:
+Vaše řešení by mělo:
 
-1. **Nahraďte nástroje** nástroji relevantními pro fakturaci: `get_subscription_status`, `get_invoice` a `issue_credit` (kredity nad 50 $ vyžadují lidské schválení).
-2. **Přidejte tři RAG dokumenty** pokrývající zásady společnosti ohledně vracení peněz, fakturačního cyklu a zásad zrušení.
-3. **Rozšiřte hodnotící sadu** na alespoň osm případů, včetně minimálně dvou, které *by měly* spustit cestu lidského schválení, a ověřte, že vaše hodnoticí brána správně projde nebo neprojde.
-4. **Přidejte jednu zprávu o nákladech**: po provedení deseti smíšených dotazů agentem vypište, kolik jich bylo zpracováno malým modelem, kolik velkým modelem a kolik bylo obslouženo z mezipaměti.
+1. **Nahradit nástroje** nástroji relevantními pro fakturaci: `get_subscription_status`, `get_invoice` a `issue_credit` (kredity nad 50 $ vyžadují schválení člověkem).
+2. **Přidat tři dokumenty RAG** týkající se zásad vracení peněz, fakturačního cyklu a zásad rušení předplatného společnosti.
+3. **Rozšířit sadu pro vyhodnocení** alespoň na osm případů, včetně nejméně dvou případů, které by *měly* spustit cestu vyžadující schválení člověkem, a ověřit, že vaše brána vyhodnocení správně projde nebo selže.
+4. **Přidat jeden přehled nákladů**: po spuštění deseti různorodých dotazů přes agenta vypište, kolik jich bylo zpracováno malým modelem, kolik velkým modelem a kolik z nich bylo vyřízeno z mezipaměti.
 
-Napište krátký odstavec (v markdown buňce) vysvětlující, jaké pravidlo směrování modelu jste zvolili a jak byste ho ověřili s reálným provozem. Neexistuje jediná správná odpověď — hodnotí se, zda jsou produkční záležitosti propojeny koherentně.
+Napište krátký odstavec (v buňce Markdownu), ve kterém vysvětlíte, jaké pravidlo směrování modelů jste zvolili a jak byste je ověřili na skutečném provozu. Neexistuje jediná správná odpověď — hodnoceno bude, zda jsou jednotlivé provozní aspekty smysluplně propojené.
 
 ## Shrnutí
 
-V této lekci jste přesunuli agenta z prototypu do produkce s Microsoft Foundry:
+V této lekci jste s Microsoft Foundry převedli agenta z prototypu do produkce:
 
-- Přechod do produkce je především o **operačním jádru** kolem modelu — hostování, identitě, stavu, řešení selhání, nákladech, kvalitě a důvěře.
-- Naučili jste se tři **vzory nasazení** — klientské hostování, Hosted Agents a Agent Workflows — a kdy který použít.
-- Prošli jste **životním cyklem agenta**, kde offline **hodnocení funguje jako uvolňovací brána** a online sledování vrací selhání zpět do testovací sady.
-- Použili jste **strategie škálování** — bezstavový design, směrování modelu, mezipaměť a omezená souběžnost — a spojili je s **optimalizací nákladů**.
-- Zavedli jste **podniková řízení**: RBAC, lidské schválení a produkčně bezpečnou integraci MCP.
-- Vytvořili jste **produkčně připraveného agenta zákaznické podpory**, který všechny tyto záležitosti spojuje do spustitelného kódu.
+- Přechod do produkce se týká především **provozní kostry** kolem modelu — hostování, identity, stavu, zpracování selhání, nákladů, kvality a důvěry.
+- Seznámili jste se se třemi **vzory nasazení** — hostováním klientem, hostovanými agenty a workflow agenta — a s tím, kdy se který hodí.
+- Prošli jste **životní cyklus agenta**, v němž offline **vyhodnocení slouží jako brána vydání** a online observabilita vrací informace o selháních zpět do testovací sady.
+- Použili jste **strategie škálování** — bezstavový návrh, směrování modelů, ukládání do mezipaměti a omezení souběžnosti — a propojili je s **optimalizací nákladů**.
+- Začlenili jste **podnikové kontroly**: RBAC, schvalování se zapojením člověka a bezpečnou integraci MCP pro produkční prostředí.
+- Vytvořili jste **produkčně připraveného agenta zákaznické podpory**, který všechny tyto aspekty propojuje ve spustitelném kódu.
 
-Další lekce vás vezme opačnou cestou: místo škálování agentů do cloudu je přenesete *dolů* na jedno vývojářské zařízení a spusťte je zcela lokálně.
+Následující lekce se vydává opačným směrem: místo škálování agentů do cloudu je přenesete *dolů* na jediný počítač vývojáře a spustíte je zcela lokálně.
 
 ## Další zdroje
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Dokumentace Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Přehled Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentace Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Přehled služby Microsoft Foundry Agent</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Model Router v Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router v Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
-- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
+- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">Akce AI Smoke Test pro GitHub</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 
 ## Předchozí lekce
 
-[Vytváření agentů pro použití počítače (CUA)](../15-browser-use/README.md)
+[Tvorba agentů pro ovládání počítače (CUA)](../15-browser-use/README.md)
 
-## Další lekce
+## Následující lekce
 
-[Vytváření lokálních AI agentů](../17-creating-local-ai-agents/README.md)
+[Tvorba lokálních agentů AI](../17-creating-local-ai-agents/README.md)
 
 ---
 

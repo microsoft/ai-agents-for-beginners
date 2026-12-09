@@ -1,55 +1,55 @@
-[Tazama video ya somo: Kuhifadhi Wakala wa AI kwa Mapokezi ya Cryptographic](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Tazama video ya somo: Kulinda Mawakala wa AI kwa Risiti za Kriptografia](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Video ya somo na kichwa kidogo vitaongezwa na timu ya maudhui ya Microsoft baada ya muungano, ikilingana na muundo wa somo 14 / 15.)_
+> _(Video ya somo na kijipicha vitaongezwa na timu ya maudhui ya Microsoft baada ya kuunganisha, kwa kufuata muundo wa somo la 14 / 15.)_
 
-# Kuhifadhi Wakala wa AI kwa Mapokezi ya Cryptographic
+# Kulinda Mawakala wa AI kwa Risiti za Kriptografia
 
 ## Utangulizi
 
-Somo hili litahusu:
+Somo hili litajadili:
 
-- Kwa nini njia za ukaguzi kwa mawakala wa AI ni muhimu kwa uzingatiaji, utatuzi wa kasoro, na imani.
-- Nini maana ya risiti ya cryptographic na jinsi inavyotofautiana na mstari usio saini wa kumbukumbu.
-- Jinsi ya kutengeneza risiti iliyosainiwa kwa wito wa zana ya wakala kwa Python wazi.
-- Jinsi ya kuthibitisha risiti bila mtandao na kugundua uharibifu.
-- Jinsi ya kuunganisha risiti ili kuondoa au kubadilisha mpangilio wa moja kuvunja mnyororo.
-- Nini risiti zinathibitisha na nini hazithibitishi kwa wazi.
+- Kwa nini rekodi za ukaguzi za mawakala wa AI ni muhimu kwa uzingatiaji, utatuzi wa hitilafu, na uaminifu.
+- Risiti ya kriptografia ni nini na inatofautianaje na mstari wa kumbukumbu usiosainiwa.
+- Jinsi ya kutoa risiti iliyosainiwa kwa mwito wa zana wa wakala kwa kutumia Python ya kawaida.
+- Jinsi ya kuthibitisha risiti bila mtandao na kugundua kuchezewa.
+- Jinsi ya kuunganisha risiti ili kwamba kuondoa au kupanga upya moja kuvunje mnyororo.
+- Risiti zinathibitisha nini na hazithibitishi nini waziwazi.
 
 ## Malengo ya Kujifunza
 
-Baada ya kumaliza somo hili, utajua jinsi ya:
+Baada ya kukamilisha somo hili, utajua jinsi ya:
 
-- Kubaini njia za kushindwa ambazo zinahamasisha uhalisia wa cryptographic kwa hatua za wakala.
-- Kutengeneza risiti iliyosainiwa kwa Ed25519 juu ya mzigo wa JSON wa kawaida.
-- Kuhakikisha risiti kwa uhuru kwa kutumia tu ufunguo wa umma wa msaini.
-- Kugundua uharibifu kwa kurudia uthibitisho kwenye risiti iliyobadilishwa.
-- Kujenga mnyororo wa kanuni za hash za risiti na kuelezea kwa nini mnyororo ni muhimu.
-- Kutambua kingo kati ya kile risiti zinachothibitisha (kuhusishwa, uadilifu, mpangilio) na kile hazichothibitishi (uksahihi wa hatua, sauti ya sera).
+- Kutambua hali za hitilafu zinazochochea matumizi ya uthibitishaji wa asili wa kriptografia kwa vitendo vya wakala.
+- Kutoa risiti iliyosainiwa kwa Ed25519 juu ya mzigo wa JSON wa kikanoni.
+- Kuthibitisha risiti kwa kujitegemea kwa kutumia tu ufunguo wa umma wa msainishaji.
+- Kugundua kuchezewa kwa kurudia uthibitishaji kwenye risiti iliyorekebishwa.
+- Kujenga mfuatano wa risiti zilizounganishwa kwa hashi na kueleza kwa nini mnyororo huo ni muhimu.
+- Kutambua mipaka kati ya kile ambacho risiti zinathibitisha (uhusishaji na chanzo, uadilifu, mpangilio) na kile ambacho hazithibitishi (usahihi wa kitendo, uthabiti wa sera).
 
-## Shida: Njia ya Ukaguzi ya Wakala Wako
+## Tatizo: Rekodi ya Ukaguzi ya Wakala Wako
 
-Fikiria umeweka wakala wa AI kwa Contoso Travel. Wakala husoma maombi ya wateja, huita API ya ndege kutafuta chaguzi, na kuwekea viti kwa niaba ya mteja. Robo ya mwisho, wakala alishughulikia bookings 50,000.
+Fikiria umeweka wakala wa AI kwa Contoso Travel. Wakala husoma maombi ya wateja, huita API ya safari za ndege ili kutafuta chaguo, na kuweka nafasi za viti kwa niaba ya mteja. Robo iliyopita, wakala alichakata nafasi 50,000.
 
-Leo mkaguzi anakuja. Anauliza swali rahisi: "Nionyeshe kile wakala wako alichofanya."
+Leo mkaguzi anafika. Anauliza swali rahisi: "Nionyeshe kile ambacho wakala wako alifanya."
 
-Unamkabidhi faili zako za kumbukumbu. Mkaguzi anazitazama na kuuliza swali ngumu zaidi: "Jinsi gani ninajua kumbukumbu hizi hazikuharibiwa?"
+Unamkabidhi faili zako za kumbukumbu. Mkaguzi anazitazama na kuuliza swali gumu zaidi: "Nitajuaje kwamba kumbukumbu hizi hazikuhaririwa?"
 
-Hii ndiyo shida ya njia ya ukaguzi. Wengi wa maajiri wa mawakala leo hutegemea:
+Hili ndilo tatizo la rekodi za ukaguzi. Matumizi mengi ya mawakala leo hutegemea:
 
-- **Kumbukumbu za programu**: zilizoandikwa na wakala mwenyewe, zinaweza kuharibiwa na mtu yeyote anayekuwa na ufikiaji wa mfumo wa faili.
-- **Huduma za kumbukumbu za wingu**: zinaonesha uharibifu kwenye ngazi ya jukwaa lakini tu kama mkaguzi anamuamini mwendeshaji wa jukwaa.
-- **Kumbukumbu za miamala ya hifadhidata**: zinafaa kwa mabadiliko ya hifadhidata lakini si kwa wito wowote wa zana.
+- **Kumbukumbu za programu**: huandikwa na wakala wenyewe, na zinaweza kuhaririwa na mtu yeyote mwenye ufikiaji wa mfumo wa faili.
+- **Huduma za kumbukumbu za wingu**: zinaonyesha kuchezewa katika kiwango cha jukwaa, lakini tu iwapo mkaguzi anaiamini kampuni inayoendesha jukwaa.
+- **Kumbukumbu za miamala ya hifadhidata**: zinafaa kwa mabadiliko ya hifadhidata lakini si kwa miito ya zana ya aina yoyote.
 
-Hakuna kati ya hizi zinazoweza kujibu swali la mkaguzi bila kumlazimisha mkaguzi kuamini mtu fulani (wewe, mtoa huduma wako wa wingu, muuzaji wako wa hifadhidata). Kwa matumizi ya ndani, imani hiyo mara nyingi inakubalika. Kwa mizigo iliyodhibitiwa (fedha, afya, chochote kinachozingatia Sheria ya AI ya EU), haikubaliki.
+Hakuna mojawapo ya hizi inayoweza kujibu swali la mkaguzi bila kumhitaji amwamini mtu fulani (wewe, mtoa huduma wako wa wingu, muuzaji wa hifadhidata yako). Kwa matumizi ya ndani, uaminifu huo mara nyingi hukubalika. Kwa shughuli zinazodhibitiwa (fedha, huduma za afya, chochote kinachodhibitiwa na Sheria ya AI ya EU), haukubaliki.
 
-Mapokezi ya cryptographic huhesha shida hii kwa kufanya tamko lililosainiwa liwe la kuthibitisha kwa uhuru.
-Mkaguzi bado anahitaji sababu mbali na njia kuu ya kuamini ufunguo wa usaini na
-sehemu inayotengeneza tamko. Ufunguzi uliowekwa ndani unabaini muingiliano wa ndani,
-si utambulisho wa mtumaji au mahali pa utekelezaji.
+Risiti za kriptografia hupunguza tatizo hili kwa kufanya taarifa iliyosainiwa iweze
+kuthibitishwa kwa kujitegemea. Mkaguzi bado anahitaji sababu isiyotegemea risiti ya kuiamini
+funguo ya kusaini na kipengele kilichotoa taarifa hiyo. Ufunguo uliopachikwa huthibitisha
+uthabiti wa ndani pekee, si utambulisho wa mtoaji wala mahali pa utekelezaji.
 
-## Risiti ya Cryptographic ni Nini?
+## Risiti ya Kriptografia ni Nini?
 
-Risiti ni kitu cha JSON kinachorekodi kile ambacho wakala alifanya, kilisainiwa kwa saini ya kidijitali.
+Risiti ni kitu cha JSON kinachorekodi kile ambacho wakala alifanya, na kusainiwa kwa sahihi ya kidijitali.
 
 ```mermaid
 flowchart LR
@@ -63,7 +63,7 @@ flowchart LR
     H -- no --> J[Receipt rejected]
 ```
 
-Risiti ya chini kabisa inaonekana kama hii:
+Risiti ya msingi inaonekana hivi:
 
 ```json
 {
@@ -84,25 +84,25 @@ Risiti ya chini kabisa inaonekana kama hii:
 }
 ```
 
-Sifa tatu zinafanya kazi:
+Sifa tatu ndizo zinazotekeleza kazi:
 
-1. **Saini**. Risiti imesainiwa na lango la wakala kwa kutumia ufunguo wa faragha wa Ed25519. Kila mtu mwenye ufunguo wa umma unaolingana anaweza kuthibitisha saini bila mtandao. Mtafutaji anapaswa kufunga ufunguo huo au kuupata kutoka kwenye rejista ya kuaminika nje ya risiti. Kuvuruga sehemu yoyote iliyosainiwa kutaifanya saini isiwe halali.
+1. **Sahihi**. Risiti inasainiwa na lango la wakala kwa kutumia ufunguo binafsi wa Ed25519. Mtu yeyote aliye na ufunguo wa umma unaolingana anaweza kuthibitisha sahihi hiyo bila mtandao. Mhusika anayeitegemea lazima aweke ufunguo huo kama unaoaminika au auipate kutoka kwenye sajili inayoaminika iliyo nje ya risiti. Kuchezea sehemu yoyote iliyosainiwa hubatilisha sahihi.
 
-2. **Usimbaji wa kawaida**. Kabla ya kusaini, risiti hufanyiwa serialization kwa kutumia Mpango wa Kawaida wa JSON (JCS, RFC 8785). Hii inahakikisha utekelezaji wawili zinazotengeneza risiti sawa za mantiki hutengeza matokeo yanayolingana kabisa kwa byte. Bila usimbaji huu, serializer tofauti za JSON zingetengeneza saini tofauti kwa maudhui yale yale.
+2. **Usimbaji wa kikanoni**. Kabla ya kusaini, risiti husarifishwa kwa kutumia Mpango wa Ukanonishaji wa JSON (JCS, RFC 8785). Hii huhakikisha kwamba utekelezaji mbili zinazotoa risiti ileile kimantiki huzalisha matokeo yanayofanana baiti kwa baiti. Bila ukanonishaji, visarifuaji tofauti vya JSON vingetoa sahihi tofauti kwa maudhui yale yale.
 
-3. **Ufuatiliaji wa hash**. Sehemu ya `previous_receipt_hash` inaunganisha kila risiti na ile iliyotangulia. Kuondoa au kubadili mpangilio wa risiti kutavunja mnyororo wa mlolongo. Kugundua upungufu au uandishi upya unaodhibitiwa na msaini pia kunahitaji kichwa cha mnyororo kilichofungwa, mahali pa kudhibitishwa kwa uhuru, au ahadi ya idadi iliyofungwa yenye uthibitisho.
+3. **Kuunganisha kwa hashi**. Sehemu ya `previous_receipt_hash` huunganisha kila risiti na ile iliyotangulia. Kuondoa au kupanga upya risiti huvunja mfuatano uliowasilishwa. Kugundua kufupishwa kwa mfuatano au uandikaji upya unaodhibitiwa na msainishaji pia kunahitaji kichwa cha sasa cha mnyororo kilichowekwa kuwa cha kuaminika, kituo cha ukaguzi kilichoshuhudiwa kivyake, au ahadi iliyothibitishwa ya idadi kamili ya vipengele.
 
-Pamoja sifa hizi hutoa dhamana tatu:
+Kwa pamoja, sifa hizi hutoa hakikisho tatu:
 
-- **Kuambatanisha kwa ufunguo**: ufunguo huu ulisaini maudhui haya. Utambulisho wa shirika au binadamu unahitaji uhusiano wa kuaminika wa ufunguo.
-- **Uadilifu**: maudhui hayajakabadilika tangu kusainiwa.
-- **Mpangilio ndani ya mlolongo uliothibitishwa**: risiti hii inaunganisha ile ya awali.
+- **Kuhusisha na ufunguo**: ufunguo huu ulisaini maudhui haya. Utambulisho wa shirika au mtu unahitaji uhusishaji wa ufunguo unaoaminika.
+- **Uadilifu**: maudhui hayajabadilika tangu kusainiwa.
+- **Mpangilio ndani ya mfuatano uliothibitishwa**: risiti hii inaunganishwa na iliyotangulia.
 
-## Kutengeneza Risiti kwa Python
+## Kutoa Risiti kwa Python
 
-Huna haja ya maktaba maalum kutengeneza risiti. Vifaa vya cryptographic vinapatikana kwa wingi na mantiki ni mistari michache ya Python.
+Huhitaji maktaba maalum ili kutoa risiti. Vipengele vya msingi vya kriptografia vinapatikana kwa urahisi na mantiki yake inahitaji takriban mistari kadhaa tu ya Python.
 
-Mazoezi ya vitendo katika `code_samples/18-signed-receipts.ipynb` huleta mtiririko mzima. `code_samples/18-signed-receipts.execution-receipt.json` inayodhibitiwa na chanzo inarekodi hash halisi ya daftari, mazingira ya Python, idadi ya seli, na ukaguzi kutoka kwa utekelezaji safi wa hivi karibuni bila kubadilisha matokeo yaliyohifadhiwa ya somo. Toleo la muhtasari:
+Mazoezi ya vitendo katika `code_samples/18-signed-receipts.ipynb` yanaelezea mtiririko mzima. `code_samples/18-signed-receipts.execution-receipt.json` inayodhibitiwa na mfumo wa udhibiti wa matoleo hurekodi hashi halisi ya daftari, mazingira ya Python, idadi ya visanduku, na ukaguzi kutoka kwa utekelezaji safi wa hivi karibuni, bila kubadilisha matokeo yaliyohifadhiwa ya somo. Toleo la muhtasari:
 
 ```python
 import json
@@ -154,11 +154,11 @@ receipt = {
 }
 ```
 
-Huo ndio mchakato mzima wa kusaini. Mazoezi katika daftari hayo huchukua kila hatua.
+Huo ndio mtiririko mzima wa kusaini. Mazoezi katika daftari yanaelezea kila hatua.
 
-## Kutathmini Risiti na Kugundua Uharibifu
+## Kuthibitisha Risiti na Kugundua Kuchezewa
 
-Uthibitisho ni jambo la kinyume:
+Uthibitishaji ni operesheni iliyo kinyume:
 
 ```python
 import base64
@@ -206,22 +206,22 @@ def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
         return False
 ```
 
-Kazi hii inachukua risiti na ufunguo wa umma wa mtumaji, na kurudisha `True` ikiwa saini ni halali na `False` vinginevyo, ikiwa ni pamoja na wakati ingizo ni batili. Hakuna simu ya mtandao wala huduma ya uthibitisho: mara unaweza kushikilia ufunguo wa mtumaji, uthibitisho ni wa ndani kabisa na bila mtandao. Kinachohitaji ni ufunguo huo, unaopatikana kutoka sehemu nyingine isipokuwa risiti yenyewe.
+Chaguo hili la kukokotoa hupokea risiti na ufunguo wa umma wa mtoaji, na kurudisha `True` ikiwa sahihi ni halali na `False` vinginevyo, ikijumuisha pale ingizo limeumbizwa vibaya. Hakuna mwito wa mtandao wala huduma ya uthibitishaji: ukishakuwa na ufunguo wa mtoaji, uthibitishaji hufanywa wote ndani ya kifaa na bila mtandao. Kitu ambacho bado kinahitajika ni ufunguo huo, uliopatikana kutoka mahali pengine isipokuwa risiti yenyewe.
 
-Ili kuona kugundua uharibifu kwa vitendo, daftari linapitia:
+Ili kuona ugunduzi wa kuchezewa ukifanya kazi, daftari linaelezea:
 
-1. Kutengeneza risiti halali na kuthibitisha kuwa inathibitishwa.
-2. Kubadilisha byte moja ya sehemu ya `tool_args_hash`.
-3. Kurudia uthibitisho na kuona inashindwa.
-4. Kuudanganya tena, lakini wakati huu kusaini tena kwa ufunguo uliotengenezwa na mdukuzi na kuingiza ufunguo huo ndani ya risiti.
+1. Kutoa risiti halali na kuthibitisha kwamba inathibitishwa.
+2. Kubadilisha baiti moja ya sehemu ya `tool_args_hash`.
+3. Kurudia uthibitishaji na kuona ukishindwa.
+4. Kuchezea tena, lakini safari hii kusaini upya kwa ufunguo ambao mshambuliaji alitengeneza na kuupachika kwenye risiti.
 
-Hatua ya 4 ni muhimu kusoma kwa kina. Risiti hiyo ni ya kuaminika ndani: saini yake ni halisi kwa maudhui yake na kwa ufunguo inayobeba, hivyo inathibitisha dhidi ya ufunguo uliotoka ndani yake. Inashindwa tu wakati inakaguliwa dhidi ya ufunguo halisi wa mtumaji. Hatua 2 na 3 zinakamata mdukuzi ambaye hakujaribu kusaini tena; hatua ya 4 inakamata yule aliyejaribu.
+Hatua ya 4 ndiyo ya kutafakari. Risiti hiyo ina uthabiti wa ndani: sahihi yake ni halisi kwa maudhui yake na kwa ufunguo iliyobeba, kwa hiyo inathibitishwa kwa kutumia ufunguo uliomo ndani yake. Inashindwa tu inapokaguliwa dhidi ya ufunguo halisi wa mtoaji. Hatua ya 2 na 3 hunasa mshambuliaji ambaye hakujisumbua kusaini upya; hatua ya 4 humshika yule aliyefanya hivyo.
 
-Hii ni maonyesho ya vitendo kuwa risiti zinaonyesha uharibifu: mabadiliko yoyote kwenye sehemu iliyosainiwa huvunja saini, mradi unathibitisha dhidi ya ufunguo ambao mdukuzi hakuutoa. Kitu cha `signature` kiko nje ya bayti zilizosisainiwa, ndiyo maana ufunguo unathibitishwaki lazima uje kutoka sehemu nyingine isipokuwa risiti.
+Huu ndio wonyesho wa vitendo kwamba risiti zinaonyesha kuchezewa: mabadiliko yoyote kwenye sehemu iliyosainiwa huvunja sahihi, mradi uthibitishe kwa kutumia ufunguo ambao mshambuliaji hakutoa. Kitu cha `signature` chenyewe hakimo kwenye baiti zilizosainiwa, ndiyo maana ufunguo unaothibitisha nao lazima upatikane kutoka mahali pengine isipokuwa risiti.
 
 ## Kuunganisha Risiti kwa Mawakala wa Hatua Nyingi
 
-Risiti moja iliyosainiwa inalinda kitendo kimoja. Mnyororo wa risiti unalinda mlolongo.
+Risiti moja iliyosainiwa hulinda kitendo kimoja. Mnyororo wa risiti hulinda mfuatano.
 
 ```mermaid
 flowchart LR
@@ -233,206 +233,206 @@ flowchart LR
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Kila risiti inarekodi hash ya risiti iliyotangulia. Kuondoa risiti 2 kimya kimya, mdukuzi angelazimika:
+Kila risiti hurekodi hashi ya risiti iliyotangulia. Ili kuondoa risiti ya 2 kimyakimya, mshambuliaji angelazimika kufanya mojawapo ya yafuatayo:
 
-- Kubadilisha sehemu ya `previous_receipt_hash` ya risiti 3 (inavunja saini ya risiti 3), AU
-- Kutengeneza saini mpya kwenye risiti 3 iliyobadilishwa (inahitaji ufunguo wa faragha wa wakala).
+- Kurekebisha sehemu ya `previous_receipt_hash` ya risiti ya 3 (kunavunja sahihi ya risiti ya 3), AU
+- Kughushi sahihi mpya kwenye risiti ya 3 iliyorekebishwa (kunahitaji ufunguo binafsi wa wakala).
 
-Ikiwa ufunguo wa faragha uko kwenye hazina ya ngumu ya ufunguo na wakaguzi hukagua kila risiti kwa ufunguo wa umma wa mtumaji, unaopatikana kwa uhuru (Seti ya JWK iliyochapishwa au thamani ya usanidi iliyopigwa), shambulio lolote halitoweza kufanyika bila kugunduliwa. Kuchapisha ufunguo ndani ya kila risiti haitoshi: mdukuzi anaweza kusaini tena kwa ufunguo wao wa binafsi na kuweka ufunguo huo badala yake, ambayo ni tatizo katika `04_resigned_receipt.json`.
+Ikiwa ufunguo binafsi uko kwenye hifadhi ya funguo za maunzi na wathibitishaji wanakagua kila risiti dhidi ya ufunguo wa umma wa mtoaji uliopatikana kivyake (Seti ya JWK iliyochapishwa au thamani iliyowekwa kama inayoaminika kwenye usanidi), hakuna shambulio kati ya hayo linalowezekana bila kugunduliwa. Kuchapisha ufunguo ndani ya kila risiti hakutoshi: mshambuliaji anaweza kusaini upya kwa kutumia ufunguo wake na kuupachika badala yake, ambacho ni kigezo `04_resigned_receipt.json`.
 
-Daftari linapitia:
+Daftari linaelezea:
 
 1. Kujenga mnyororo wa risiti tatu.
-2. Kuhakikisha kuwa `previous_receipt_hash` ya kila risiti inalingana na hash halisi ya risiti iliyotangulia.
-3. Kuudanganya risiti moja katikati na kuona mnyororo umeromoka mahali hapo hapo.
+2. Kuthibitisha kwamba `previous_receipt_hash` ya kila risiti inalingana na hashi halisi ya risiti iliyotangulia.
+3. Kuchezea risiti moja katikati na kuona mnyororo ukivunjika mahali hapo hasa.
 
-Hii ndiyo jinsi unavyotengeneza njia ya ukaguzi ambayo mkaguzi wa nje anaweza kuthibitisha chini ya
-funguo za mtumaji zilizowekwa na alama za mnyororo, bila kuamini hifadhi yako ya kumbukumbu inayobadilika.
+Hivi ndivyo unavyotengeneza rekodi ya ukaguzi ambayo mkaguzi wa nje anaweza kuthibitisha kwa kutumia
+funguo za mtoaji alizoweka kama zinazoaminika na vituo vya ukaguzi vya mnyororo, bila kuamini hifadhi yako ya kumbukumbu inayoweza kubadilishwa.
 
-## Nini Risiti Zina Thibitisha (na Nini Hazithibitishi)
+## Risiti Zinathibitisha Nini (na Hazithibitishi Nini)
 
-Hii ndio sehemu muhimu zaidi ya somo hili. Risiti ni zenye nguvu lakini nguvu zao zinalindwa.
+Hii ndiyo sehemu muhimu zaidi ya somo hili. Risiti zina nguvu lakini nguvu zake zina mipaka.
 
 **Risiti zinathibitisha mambo matatu:**
 
-1. **Kuambatanisha**: ufunguo maalum ulisaini mzigo maalum.
-2. **Uadilifu**: mzigo haujakabadilishwa tangu kusainiwa.
-3. **Mpangilio ndani ya mlolongo uliowasilishwa na kuthibitishwa**: risiti hii inaunganisha ile ya awali.
+1. **Uhusishaji**: ufunguo mahususi ulisaini mzigo mahususi.
+2. **Uadilifu**: mzigo haujabadilika tangu kusainiwa.
+3. **Mpangilio ndani ya mfuatano uliowasilishwa na kuthibitishwa**: risiti hii inaunganishwa na iliyotangulia.
 
-**Risiti hazithibitishi:**
+**Risiti HAZITHIBITISHI:**
 
-1. **Ukweli wa kitendo**: kwamba kitendo cha wakala kilikuwa kitendo sahihi. Risiti inaweza kusainiwa kwa jibu lisilo sahihi kwa usahihi kama ilivyo kwa jibu sahihi.
-2. **Uzingatiaji wa sera**: kwamba sera inayozungumziwa katika `policy_id` ilitathminiwa kweli, au kwamba ingeturuhusu kitendo hiki kama ingekaguliwa. Risiti inarekodi kilichodaiwa, si kilichotekelezwa.
-3. **Utambulisho zaidi ya ufunguo**: risiti inasema "ufunguo huu ulisaini maudhui haya." Haisemi "mtu huyu alikubali." Kuunganisha ufunguo na mtu au shirika kunahitaji miundombinu nyingine ya utambulisho (orodha, rejista ya funguo za umma, nk).
-4. **Ukweli wa maingizo**: ikiwa wakala anapokea amri iliyorekebishwa na kutenda juu yake, risiti inarekodi hatua kwa uaminifu. Risiti ni downstream ya uthibitishaji wa maingizo, si mbadala yake.
-5. **Utekelezaji au athari halisi**: risiti ya baada ya wito inarekodi kile mtumaji wake anadai kilitokea. Kuhakikisha kukubaliwa au kufananisha athari ya nje kunahitaji ushahidi kutoka kwa mtekelezaji halisi au mpakani wa mtoa huduma.
-6. **Ukamilifu**: risiti iliyokosekana inaweza kumaanisha imezuiwa, haikutajwa, imepotea, au haikutumika. Ukosefu huweza kuwa ushahidi tu ndani ya idadi iliyofungwa yenye uthibitisho.
-7. **Muda wa kuaminika**: wakati uliosainiwa unaonyesha mtumaji alibeba hiyo thamani, sio kwamba thamani ilikuwa sahihi. Muda wa kuaminika unahitaji mamlaka ya muda tofauti au mahali pa kudhibitisha kilichoshuhudiwa.
+1. **Usahihi**: kwamba kitendo cha wakala kilikuwa kitendo sahihi. Risiti inaweza kusainiwa kwa jibu lisilo sahihi kwa urahisi sawa na jibu sahihi.
+2. **Uzingatiaji wa sera**: kwamba sera iliyorejelewa katika `policy_id` ilitathminiwa kweli, au kwamba ingeruhusu kitendo hiki kama ingekaguliwa. Risiti hurekodi kile kilichodaiwa, si kile kilichotekelezwa.
+3. **Utambulisho zaidi ya ufunguo**: risiti inasema "ufunguo huu ulisaini maudhui haya." Haisemi "mtu huyu aliidhinisha hili." Kuunganisha ufunguo na mtu au shirika kunahitaji miundombinu tofauti ya utambulisho (saraka, sajili ya funguo za umma, n.k.).
+4. **Ukweli wa ingizo**: ikiwa wakala anapokea kidokezo kilichobadilishwa na kukifanyia kazi, risiti hurekodi kitendo hicho kwa uaminifu. Risiti hutegemea uthibitishaji wa ingizo; si mbadala wake.
+5. **Utekelezaji au athari katika ulimwengu halisi**: risiti ya baada ya mwito hurekodi kile ambacho mtoaji wake anadai kilitokea. Kuthibitisha kupokelewa au kusawazisha athari ya nje kunahitaji ushahidi kutoka kwa mtekelezaji halisi au mpaka wa mtoa huduma.
+6. **Ukamilifu**: risiti isiyokuwepo inaweza kumaanisha imezuiwa, imeachwa, imepotea, au haikurekodiwa. Kutokuwepo kunakuwa ushahidi tu ndani ya kundi lililofungwa na kuthibitishwa.
+7. **Muda unaoaminika**: muhuri wa muda uliosainiwa huthibitisha kwamba msainishaji alibeba thamani hiyo, si kwamba thamani hiyo ilikuwa sahihi. Muda unaoaminika unahitaji mamlaka tofauti ya muda au kituo cha ukaguzi kilichoshuhudiwa.
 
-**Ufunguo uliomo kwenye risiti si ufunguo unaothibitishwa nalo.** Hii inatokana na nukta ya 3, na ni sehemu pekee ambapo tofauti hii inapaswa kubadilisha msimbo wako badala ya ufahamu wako. `public_key` katika mfano hapo juu ipo ili mfano uwe wa kujitegemea. Mkaguzi haipaswi kamwe kuamini. Kila mtu anaweza kuchukua risiti, kuibadilisha, kuisaini kwa ufunguo alioutengeneza, na kuingiza ufunguo huo; matokeo yanathibitisha vizuri dhidi ya yenyewe. Hii ni tatizo katika `04_resigned_receipt.json` katika `sample_receipts/`, na ndiyo sababu `verify_receipt` hapo juu huichukua ufunguo kama hoja badala ya kuusoma kutoka kwenye risiti. Pata ufunguo wa mtumaji kwa uhuru, kutoka kwenye Seti ya JWK kwenye Orodha ya Uzalishaji hapa chini au tawi lingine ulilolifunga kabla, na uthibitishe dhidi yake. Saini iliyosuzumwa kwa ufunguo ulio ndani ya kifurushi hicho inathibitisha tu kwamba kifurushi hicho ni cha kujitosheleza.
+**Ufunguo uliomo kwenye risiti si ufunguo unaotumia kuthibitisha.** Hili linafuata kutoka hoja ya 3, na ndilo jambo moja ambalo tofauti hii inapaswa kubadilisha katika msimbo wako, si uelewa wako tu. `public_key` katika mfano ulio juu umo ili mfano ujitosheleze. Mthibitishaji hapaswi kamwe kuuamini. Mtu yeyote anaweza kuchukua risiti, kuibadilisha, kuisaini kwa ufunguo aliozalisha, na kuupachika ufunguo huo; matokeo yanathibitishwa kikamilifu dhidi ya yenyewe. Hicho ndicho kigezo `04_resigned_receipt.json` katika `sample_receipts/`, na ndiyo maana `verify_receipt` iliyo juu hupokea ufunguo kama hoja badala ya kuusoma kutoka kwenye risiti. Pata ufunguo wa mtoaji kivyake, kutoka kwenye Seti ya JWK iliyo katika Orodha ya Ukaguzi wa Uzalishaji hapa chini au chanzo kingine ulichochagua mapema, kisha uthibitishe kwa kutumia huo. Sahihi iliyokaguliwa kwa ufunguo uliowasili ndani ya bahasha hiyo hiyo huthibitisha tu kwamba bahasha hiyo ina uthabiti wa ndani.
 
-Kingo hii ni muhimu kwa sababu mbili:
+Mipaka hii ni muhimu kwa sababu mbili:
 
-- Inakuambia kwa ajili gani risiti zinafaa: kufanya tabia za wakala ziwe za kukaguliwa na kuonyesha uharibifu, hata kileleni mwa mipaka ya shirika.
-- Inakuambia ni ngazi gani za ziada unazohitaji bado: uthibitishaji wa maingizo (Somo 6), utekelezaji wa sera (ulimwengu kidogo hapo chini), na miundombinu ya utambulisho (haijajumuishwa kwa somo hili).
+- Inakuonyesha faida za risiti: kufanya tabia ya wakala iweze kukaguliwa na kuonyesha kuchezewa, hata katika mipaka ya mashirika.
+- Inakuonyesha tabaka za ziada ambazo bado unahitaji: uthibitishaji wa ingizo (Somo la 6), utekelezaji wa sera (unaogusiwa kwa ufupi hapa chini), na miundombinu ya utambulisho (ambayo haimo katika wigo wa somo hili).
 
-Makosa ya kawaida ni kudhani "tuna risiti" maana yake "tumepewa utawala." Sio hivyo. Risiti ni msingi. Utawala ni mfumo unaoujenga juu yake.
+Kosa la kawaida ni kudhani kwamba "tuna risiti" kunamaanisha "tunatawaliwa." Sivyo. Risiti ni msingi. Utawala ni mfumo unaojenga juu yake.
 
-## Kufunga Saini ya Mthibiti kwa Kitendo Kamili
+## Kufungamanisha Sahihi ya Muidhinishaji na Kitendo Halisi
 
-Kifungu cha 3 hapo juu kinastahili sehemu yake: risiti ya kitendo inasema "ufunguo huu ulisaini maudhui haya," si "mtu alikubali." Kwa vitendo hatari (rudi malipo, kufuta, uhamisho wa fedha), saini ya mtu mthibiti inaweza kufunga kitendo kamili. Kuunganisha ufunguo huo na mtu na kuthibitisha uwepo wa mtu bado ni wajibu tofauti.
+Hoja ya 3 hapo juu inastahili sehemu yake yenyewe: risiti ya kitendo husema "ufunguo huu ulisaini maudhui haya," kamwe haisemi "mtu aliidhinisha hili." Kwa vitendo vilivyo hatarini sana (marejesho ya fedha, ufutaji, uhamisho wa fedha kwa njia ya benki), sahihi tofauti ya muidhinishaji inaweza kufungamanisha kitendo halisi. Kuunganisha ufunguo huo na mtu na kuthibitisha uwepo wa mtu huyo hubaki kuwa majukumu tofauti.
 
-Daftari la kufuatilia `code_samples/human-authorization-receipts.ipynb` linaongeza aina ya risiti ya pili, `human.approval.v1`, katika umbo lile lile la kifurushi kama risiti za somo (mzigo uliotambulika uliosainiwa kwa Ed25519 juu ya bayti zake za JCS za kawaida, na kitu cha `signature` nje ya bayti zilizosisainiwa). Ufunguo wa mthibiti unasaini **kitendo kamili cha kawaida na digest yake**; ufunguo wa wakala unasaini dai lenye **digest sawa la kitendo** na `parent_approval_ref`, `receipt_hash` ya idhini, kanuni ile ile na `previous_receipt_hash` katika mnyororo ulioujenga hapo juu. `verify_chain` hupitia kandarasi zote mbili chini ya **rejista za funguo zilizofungwa tofauti** (funguo za mthibiti dhidi ya funguo za wakala), hivyo njia ya msimbo ni moja lakini mamlaka hayachangiani kamwe.
+Daftari linalofuata `code_samples/human-authorization-receipts.ipynb` linaongeza aina ya pili ya risiti, `human.approval.v1`, katika umbo lilelile la bahasha kama risiti za somo (mzigo uliowekewa aina na kusainiwa na Ed25519 juu ya baiti zake za JCS za kikanoni, huku kitu cha `signature` kikiwa nje ya baiti zilizosainiwa). Ufunguo wa muidhinishaji husaini **kitendo kamili cha kikanoni na muhtasari wake wa kidijitali**; ufunguo wa wakala husaini dai lenye **muhtasari uleule wa kitendo** na `parent_approval_ref`, `receipt_hash` ya idhini, kwa kufuata kanuni ileile ya `previous_receipt_hash` katika mnyororo uliojenga hapo juu. `verify_chain` moja hukagua vielelezo vyote viwili kwa kutumia **sajili tofauti za funguo zilizowekwa kama zinazoaminika** (funguo za waidhinishaji dhidi ya funguo za mawakala), kwa hiyo njia ya msimbo inashirikiwa lakini mamlaka hazishiriki kamwe.
 
-Kipengele kinachopatikana, kikitolewa kwa tahadhari: *ufunguo wa mthibiti aliyehifadhiwa ulisaini kitendo hiki hasa,
-na ufunguo wa wakala baadaye ulisaini tamko lenye digest sawa la kitendo.*
-Hii ni ushahidi muhimu, lakini si ushahidi wa moja kwa moja kwamba kitendo kilitekelezwa. Ili
-kudhibiti utekelezaji, idhini kamili pia lazima ihifadhiwe na itumike mara moja katika
-mpaka wa mtekelezaji halisi; matokeo yasiyojulikana ya mtoa huduma lazima yabaki yasiyojulikana badala ya
-kujaribu tena bila kufikiria. Vipengele vya kufutilia mbali vya daftari hili vya kujaribu safu ya mnyororo wa risiti ni:
+Sifa inayopatikana kutokana na hili, ikiainishwa kwa uangalifu: *ufunguo wa muidhinishaji uliowekwa kama unaoaminika ulisaini
+kitendo hiki halisi, na baadaye ufunguo wa wakala ulisaini taarifa iliyobeba muhtasari uleule wa kitendo.*
+Huo ni ushahidi wenye manufaa, lakini peke yake si uthibitisho kwamba kitendo kilitekelezwa. Ili
+kudhibiti utekelezaji, idhini halisi lazima pia ihifadhiwe na itumike mara moja tu kwenye
+mpaka halisi wa mtekelezaji; matokeo yasiyojulikana ya mtoa huduma lazima yabaki kuwa yasiyojulikana badala ya
+kujaribiwa tena bila kufikiri. Vielelezo vya kukataa vya daftari hukagua tabaka la mnyororo wa risiti:
 
-- uharibifu, mhalo mchanganyiko, funguo bandia upande wowote, na ingizo batili;
-- **mamlaka iliyochoka**: saini ambayo bado inathibitisha, ilikanushwa hata hivyo kwa sababu toleo la sera lilihamishwa, ufunguo wa mthibitishaji uligeuzwa kutoka kwa rejista iliyopigwa marufuku, au idhini ilitimia kabla ya wakati wa uthibitishaji uliotolewa;
-- **badiliko la muhtasari**: risiti ya kitendo iliyo saini kwa uhalali ikielekeza kwenye idhini *halisi* inayobana kitendo *kingine* halali cha kanuni.
+- kuchezea, matumizi mabaya ya mamlaka na mtekelezaji wa kati, funguo ghushi pande zote mbili, na ingizo lenye muundo mbaya;
+- **mamlaka yaliyopitwa na wakati**: sahihi ambayo bado inathibitishwa lakini inakataliwa hata hivyo kwa sababu toleo la sera limebadilika, ufunguo wa muidhinishaji umeondolewa kwenye sajili iliyowekwa kama inayoaminika, au idhini iliisha kabla ya muda wa uthibitishaji uliotolewa;
+- **kubadilisha muhtasari**: risiti halali iliyosainiwa ya kitendo inayoelekeza kwenye idhini *halisi* inayofungamanisha kitendo tofauti cha kikanoni.
 
-Kila kushindwa hukataa kwa sababu tofauti, hivyo mkaguzi anayesoma kukataa anaweza kusema kama mamlaka yalichoka au kitendo kilichodaiwa kilibadilika. Uthibitishaji ni wa kusoma tu na unaorudiwa: haujali idhini wala kuanzisha mtoa huduma. Mtendaji tofauti anahitaji ulinzi wa mchezo wa kurudia ulio imara na wa atomiki pamoja na mafanikio, kushindwa, na matokeo yasiyo wazi wazi. Risiti ya idhini ya mwanadamu ni muundo wa kielimu uliofafanuliwa na somo hili, si aina ya risiti iliyo fafanuliwa na `draft-farley-acta-signed-receipts`.
+Kila hitilafu hukataliwa kwa sababu tofauti, ili mkaguzi anayesoma kukataliwa aweze kutambua ikiwa mamlaka yalipitwa na wakati au kitendo kilichodaiwa kilibadilika. Uthibitishaji ni wa kusoma tu na unaweza kurudiwa: hautumii idhini wala kuita mtoa huduma. Mtekelezaji tofauti anahitaji kinga ya kudumu na ya atomiki dhidi ya kurudia, pamoja na matokeo wazi ya mafanikio, hitilafu, na hali isiyojulikana. Risiti ya idhini ya binadamu ni muundo wa kielimu uliofafanuliwa na somo hili, si aina ya risiti iliyofafanuliwa na `draft-farley-acta-signed-receipts`.
 
 ## Marejeleo ya Uzalishaji
 
-Msimbo wa Python katika somo hili ni mdogo kwa makusudi ili uweze kusoma kila mstari na kuelewa hasa kinachotokea. Katika uzalishaji, una chaguzi mbili:
+Msimbo wa Python katika somo hili ni wa makusudi kuwa mfupi ili uweze kusoma kila mstari na kuelewa hasa kinachoendelea. Katika mazingira ya uzalishaji, una chaguo mbili:
 
-1. **Jenga moja kwa moja juu ya primitives za kriptografia.** Mistari 50 uliyoyaona hapo juu ni ya kutosha kwa matumizi mengi. PyNaCl (Ed25519) na kifurushi cha `jcs` (JSON halali) ni maktaba zinazotunzwa vizuri na zilizopitiwa.
+1. **Jenga moja kwa moja juu ya vijenzi vya awali vya kriptografia.** Mistari 50 uliyoona hapo juu inatosha kwa matumizi mengi. PyNaCl (Ed25519) na kifurushi cha `jcs` (JSON kanoniki) ni maktaba zinazotunzwa vizuri na zilizokaguliwa.
 
-2. **Tumia maktaba ya risiti ya uzalishaji.** Miradi kadhaa ya chanzo wazi hutekeleza mtindo huo huo na vipengele vya ziada (mzunguko wa funguo, uhakiki wa kundi, ugawaji wa Seti ya JWK, muingiliano na injini za sera):
-   - Mchakato wa kusaini hutumia miongozo ya JCS na kiwango cha saini katika Rasimu huru ya IETF Internet-Draft ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), marekebisho 02). Risiti ya elimu ya wima ya somo hili ni tofauti na koni ya risasi ya rasimu ya `{payload, signature}` na haijatolewa kama utekelezaji unaokubaliana na conformance. Rasimu hutoa suite ya conformance ya pamoja ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) kwa utekelezaji unaolenga muundo wake wa waya.
-   - Mfuko wa Vifaa vya Usimamizi wa Wakala wa Microsoft hutengeneza risiti pamoja na maamuzi ya sera yanayotokana na Cedar; ona Mafunzo 33 kwenye hifadhidata hiyo kwa mfano kamili wa mwisho hadi mwisho.
-   - Kifurushi cha `protect-mcp` (npm) na `@veritasacta/verify` (npm) hutoa utekelezaji wa Node wa kusaini risiti na uhakiki wa nje ya mtandao, iliyokusudiwa kwa kufunga seva yoyote ya MCP na njia ya ukaguzi isiyo ya udanganyifu, ikiwa ni pamoja na mtiririko wa kushikiliwa kwa usimbaji pamoja ambapo hatua iliyokataliwa hutoa risiti ya idhini iliyounganishwa na uchambuzi wa hatua (inayoungwa mkono na WebAuthn katika mtiririko wa desktop), mtindo ule ule wa risiti ya idhini kama ile kwenye daftari la ruhusa ya binadamu hapo juu.
-   - **[nobulex](https://github.com/arian-gogani/nobulex)** SDK ya Python (`pip install nobulex`) hutoa mtindo ule ule wa saini wa Ed25519 + JCS kwa Python na muingiliano wa LangChain na CrewAI, pamoja na vigezo vya mtihani wa mabadiliko ya kuvuka vilivyochapishwa na ramani ya ulinganifu inayochangia kupitia [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
-   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** hutoa safu ya utekelezaji wa utekelezaji kamili wa hatua: risiti za idhini zinazothibitishwa nje ya mtandao, WebAuthn iliyowekwa au mamlaka ya hiyo ya kundi, matumizi ya mara moja kwenye mpaka wa mtendaji, na njia wazi ya matokeo yasiyo na uhakika. Viambatisho vyake vya mfumo huwatendea risiti kama ushahidi muhimu badala ya uthibitisho kwamba athari ya nje ilitokea.
+2. **Tumia maktaba ya risiti za uzalishaji.** Miradi kadhaa ya chanzo huria hutekeleza muundo huo huo pamoja na vipengele vya ziada (mzunguko wa funguo, uthibitishaji wa kundi, usambazaji wa JWK Set, ujumuishaji na injini za sera):
+   - Msururu wa kutia sahihi hutumia kanuni za JCS na wigo wa sahihi zilizo katika Rasimu huru ya IETF ya Mtandaoni ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), toleo la 02). Risiti bapa ya kielimu katika somo hili ni tofauti na bahasha ya `{payload, signature}` ya rasimu hiyo, na haijawasilishwa kama utekelezaji unaokidhi viwango. Rasimu hiyo huchapisha kundi la pamoja la majaribio ya ulinganifu ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) kwa utekelezaji unaolenga muundo wake wa waya.
+   - Microsoft Agent Governance Toolkit huunganisha risiti na maamuzi ya sera yanayotegemea Cedar; tazama Mafunzo ya 33 katika hazina hiyo kwa mfano kamili wa mwanzo hadi mwisho.
+   - Vifurushi vya `protect-mcp` (npm) na `@veritasacta/verify` (npm) hutoa utekelezaji unaotegemea Node wa utiaji sahihi wa risiti na uthibitishaji nje ya mtandao, uliokusudiwa kufungasha seva yoyote ya MCP kwa njia ya rekodi ya ukaguzi inayodhihirisha kuchezewa, ikijumuisha mtiririko wa kusubiri idhini ya pamoja ambapo kitendo kilichositishwa hutoa risiti ya idhini iliyofungwa kwa digest ya kitendo (inayotegemea WebAuthn katika mtiririko wa kompyuta ya mezani), muundo uleule wa risiti ya idhini kama ule wa daftari la idhini ya binadamu lililo hapo juu.
+   - SDK ya Python ya **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) hutoa muundo huohuo wa utiaji sahihi wa Ed25519 + JCS katika Python pamoja na miunganisho ya LangChain na CrewAI, ikijumuisha vekta za majaribio zilizochapishwa za uthibitishaji mtambuka na ramani ya ulinganifu iliyochangiwa kupitia [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** hutoa safu saidizi ya utekelezaji wa hatua hususa: risiti za idhini zinazoweza kuthibitishwa nje ya mtandao, mamlaka ya WebAuthn au ya akidi iliyobandikwa, matumizi ya mara moja kwenye mpaka wa kitekelezaji, na njia bayana ya matokeo yasiyojulikana. Adapta zake za mifumo huchukulia risiti kuwa ushahidi unaohitajika badala ya uthibitisho kwamba athari ya nje imetokea.
 
-Uamuzi kati ya kuandika yako mwenyewe na kutumia maktaba unalingana na uamuzi kati ya kuandika maktaba yako mwenyewe ya JWT na kutumia ile iliyojaribiwa: zote ni za busara; maktaba huokoa muda na kupunguza maeneo ya ukaguzi; njia ya kuanzia kabisa hukufanya kuelewa kila primitive. Somo hili linakufundisha njia ya kuanzia kutoka mwanzo ili uwe na msingi kwa chaguo lolote.
+Uamuzi kati ya kujitengenezea mwenyewe na kutumia maktaba unaakisi uamuzi kati ya kuandika maktaba yako mwenyewe ya JWT na kutumia iliyojaribiwa: yote yana mantiki; maktaba huokoa muda na kupunguza eneo la ukaguzi; mbinu ya kuanzia mwanzo hukulazimisha kuelewa kila kijenzi cha awali. Somo hili linafundisha njia ya kuanzia mwanzo ili uwe na msingi wa kufanya mojawapo ya maamuzi hayo.
 
-## Ukaguzi wa Maarifa
+## Jaribio la Maarifa
 
-Jaribu kuelewa kwako kabla ya kuendelea na zoezi la mazoezi.
+Jaribu uelewa wako kabla ya kuendelea na zoezi la vitendo.
 
-**1. Risiti imesainiwa kwa kutumia funguo binafsi ya Ed25519 ya wakala. Mkaguzi ana funguo ya umma pekee. Je, mkaguzi anaweza kuhakiki risiti nje ya mtandao?**
-
-<details>
-<summary>Jibu</summary>
-
-Ndiyo, uhakikisho wa kriptografia unahitaji funguo ya umma pekee na baiti zilizotiwa sahihi. 
-Mkaguzi bado anahitaji kupata na kuweka funguo ya umma iliyokubaliwa kwa uhuru kutoka kwa risiti.
-Hakuna wito wa mtandao unaohitajika baada ya kuanzishwa kwa usanidi huo wa uaminifu.
-</details>
-
-**2. Mshambulizi hubadilisha uwanja wa `policy_id` wa risiti kudai ilidhibitiwa na sera inayoruhusu zaidi. Sahihi ilikuwa juu ya mzigo wa asili. Nini hutokea wakati wa uhakiki?**
+**1. Risiti imetiwa sahihi kwa kutumia ufunguo binafsi wa Ed25519 wa wakala. Mkaguzi ana ufunguo wa umma pekee. Je, mkaguzi anaweza kuthibitisha risiti hiyo nje ya mtandao?**
 
 <details>
 <summary>Jibu</summary>
 
-Uhakiki unabaini kosa. Sahihi ilihesabiwa juu ya bajiti za asili za mzigo; kubadilisha kitu chochote katika sehemu ya mzigo hubadilisha bajiti hizo, jambo ambalo hufanya sahihi kuwa batili. Mshambulizi ingehitaji ufunguo binafsi kuzalisha sahihi mpya halali, ambayo hana.
+Ndiyo, uthibitishaji wa kriptografia unahitaji ufunguo wa umma na baiti zilizotiwa sahihi pekee. Mkaguzi
+bado lazima apate na abandike ufunguo wa umma unaokubalika bila kutegemea risiti.
+Hakuna mawasiliano ya mtandao yanayohitajika baada ya usanidi huo wa uaminifu kuwekwa.
 </details>
 
-**3. Kwa nini risiti ina `tool_args_hash` na `result_hash` badala ya hoja na matokeo ya moja kwa moja?**
+**2. Mshambulizi anabadilisha sehemu ya `policy_id` ya risiti ili kudai kuwa ilisimamiwa na sera inayoruhusu zaidi. Sahihi ilitiwa kwenye shehena ya awali. Nini hutokea wakati wa uthibitishaji?**
 
 <details>
 <summary>Jibu</summary>
 
-Sababu mbili. Kwanza, risiti inaweza kuhitajika kuhifadhiwa au kusafirishwa katika mazingira ambapo kutolewa kwa maudhui ya moja kwa moja (PII, data ya biashara) ni tatizo. Uli hashing hufanya risiti iwe ndogo na maudhui kuwa ya faragha; mkaguzi anathibitisha kuwa hash inaendana na nakala iliyohifadhiwa tofauti ya maudhui halisi. Pili, hash zina ukubwa wa kawaida; risiti yenye hash ina ukubwa wa fijo bila kujali ukubwa wa pembejeo na matokeo.
+Uthibitishaji hushindwa. Sahihi ilikokotolewa juu ya baiti kanoniki za shehena ya awali; kubadilisha sehemu yoyote ya shehena hubadilisha baiti hizo, na hivyo kufanya sahihi isiwe halali. Mshambulizi angehitaji ufunguo binafsi ili kutoa sahihi mpya halali, ambao hana.
 </details>
 
-**4. Uwanja wa `previous_receipt_hash` unaunganisha kila risiti na ile iliyotangulia. Ikiwa mshambulizi anafuta kimya risiti moja kutoka katikati ya mnyororo, ni nini kinakuwa batili?**
+**3. Kwa nini risiti inajumuisha `tool_args_hash` na `result_hash` badala ya hoja ghafi na matokeo?**
 
 <details>
 <summary>Jibu</summary>
 
-Kila risiti iliyofuata ile iliyofutwa. Viwanja vyao vya `previous_receipt_hash` havilingani tena na mnyororo halisi (kwa sababu risiti waliorejelea haipo tena, au mnyororo sasa unaelekeza kwa mzingatiwa tofauti). Kuficha ufutaji, mshambulizi angenehitaji kusaini upya kila risiti baada ya hapo, jambo linalohitaji ufunguo binafsi wa mtoaji. Saini mpya yenye ufunguo mwingine wowote itaanguka ukaguzi dhidi ya ufunguo wa mtoaji.
+Sababu mbili. Kwanza, huenda risiti ikahitaji kuhifadhiwa au kutumwa katika mazingira ambapo kufichua maudhui ghafi (PII, data za biashara) ni tatizo. Uwekaji hashi huifanya risiti iwe ndogo na maudhui yawe ya faragha; mkaguzi huthibitisha kuwa hashi inalingana na nakala ya maudhui halisi iliyohifadhiwa kando. Pili, hashi huwa na ukubwa usiobadilika; risiti yenye hashi ina ukubwa wenye kikomo bila kujali ukubwa wa ingizo na matokeo.
 </details>
 
-**5. Risiti inathibitishwa bila hitilafu. Je, hilo linaonyesha kuwa kitendo cha msemaji kilikuwa sahihi, salama, au kimezingatia sera?**
+**4. Sehemu ya `previous_receipt_hash` huunganisha kila risiti na iliyotangulia. Mshambulizi akifuta kimyakimya risiti moja katikati ya mnyororo, nini huwa batili?**
 
 <details>
 <summary>Jibu</summary>
 
-Hapana. Kwa ufunguo uliowekwa na muktadha wa mnyororo, risiti halali inaonyesha utoaji sahihi wa saini,
-uadilifu wa maudhui, na kiungo kwa mzingatiwa aliyewasilishwa. Haionyeshi kuwa
-kitendo kilikuwa sahihi au kilifanyika, kuwa sera ilikaguliwa, kuwa muda uliaminiwa,
-au kuwa seti ya rekodi ni kamili. Hii ni mpaka muhimu zaidi katika somo.
+Kila risiti iliyokuja baada ya iliyofutwa. Sehemu zao za `previous_receipt_hash` haziendani tena na mnyororo halisi (kwa sababu risiti waliyorejelea haipo tena, au mnyororo sasa unaelekeza kwa iliyotangulia tofauti). Ili kuficha ufutaji huo, mshambuliaji angelazimika kutia sahihi tena kila risiti inayofuata, jambo linalohitaji ufunguo binafsi wa mtoaji. Sahihi mpya iliyotiwa kwa ufunguo mwingine wowote hushindwa inapokaguliwa dhidi ya ufunguo wa mtoaji.
 </details>
 
-## Mazoezi ya Kutoa Maisha
+**5. Risiti imethibitishwa bila matatizo. Je, hilo linathibitisha kuwa kitendo cha wakala kilikuwa sahihi, kizuri, au kilitii sera?**
+
+<details>
+<summary>Jibu</summary>
+
+Hapana. Kwa kutumia ufunguo uliobandikwa na muktadha wa mnyororo, risiti halali huthibitisha uhusishaji wa sahihi,
+uadilifu wa maudhui, na kiungo kwa risiti iliyotangulia iliyowasilishwa. HAITHIBITISHI kuwa
+kitendo kilikuwa sahihi au kilitekelezwa, kuwa sera ilitathminiwa, kuwa muhuri wa wakati
+unaaminika, au kuwa seti ya rekodi imekamilika. Huu ndio mpaka muhimu zaidi katika somo hili.
+</details>
+
+## Zoezi la Vitendo
 
 Fungua `code_samples/18-signed-receipts.ipynb` na ukamilishe sehemu zote nne:
 
-1. **Sehemu 1**: Saini risiti yako ya kwanza na uthibitishe.
-2. **Sehemu 2**: Badilisha risiti na uone uhakiki ukishindwa.
-3. **Sehemu 3**: Jenga mnyororo wa risiti tatu na uthibitishe uadilifu wa mnyororo.
-4. **Sehemu 4**: Tumia muundo huo kwa msemaji aliyojengwa na Microsoft Agent Framework: funika wito la zana kwa usaini wa risiti, kisha uthibitishe risiti kwa kujitegemea.
+1. **Sehemu ya 1**: Tia sahihi kwenye risiti yako ya kwanza na uithibitishe.
+2. **Sehemu ya 2**: Chezea risiti na uone uthibitishaji ukishindwa.
+3. **Sehemu ya 3**: Jenga mnyororo wa risiti tatu na uthibitishe uadilifu wa mnyororo huo.
+4. **Sehemu ya 4**: Tumia muundo huo kwa wakala aliyejengwa kwa Microsoft Agent Framework: funga mwito wa zana katika utiaji sahihi wa risiti, kisha uthibitishe risiti hiyo kwa kujitegemea.
 
-**Changamoto ya kupanua 1:** ongeza uwanja wa ziada wa risiti unayochagua (kwa mfano, kitambulisho cha ombi kwa kufuatilia), sasisha mantiki ya usaini wa kanoni kuijumisha, na uthibitishe kuwa risiti bado inarudi kupitia uhakiki. Kisha badilisha uwanja baada ya kusaini na uthibitishe uhakiki ukishindwa. Hii inakuamsha kuelewa jinsi kila bajiti ya usimbaji wa kanoni huchangia saini.
+**Changamoto ya ziada 1:** ongeza sehemu ya ziada utakayochagua kwenye taratibu za risiti (kwa mfano, kitambulisho cha ombi cha kufuatilia), sasisha mantiki ya utiaji sahihi kanoniki ili iijumuishe, na thibitisha kuwa risiti bado inaweza kuzunguka na kupita uthibitishaji. Kisha badilisha sehemu hiyo baada ya kutia sahihi na uthibitishe kuwa uthibitishaji unashindwa. Hii inakulazimisha kuelewa jinsi kila baiti ya usimbaji kanoniki inavyochangia kwenye sahihi.
 
-**Changamoto ya kupanua 2:** SHAs-256-hasha risiti zako mbili pamoja (unganisha bajiti zao za kanoni kwa mpangilio wa kina) na weka muhtasari uliopatikana kama uwanja mpya kwenye risiti ya tatu kabla ya kusaini. Thibitisha kuwa risiti zote tatu bado zinaweza kurudiwa. Umejenga uthibitisho wa hatua moja wa ujumuishaji: yeyote anayeinua risiti ya tatu anaweza kuthibitisha kuwa risiti mbili za kwanza zilikuwepo wakati zilisainiwa, bila kuonyesha maudhui yao. Huu ni muundo unaotumika na risiti za ufunuo wa uteuzi kwa wingi (ahadi za Merkle, RFC 6962).
+**Changamoto ya ziada 2:** weka hash ya SHA-256 ya risiti zako mbili pamoja (unganisha baiti zao kanoniki kwa mpangilio unaoweza kubainishwa) na upachike digest inayotokana kama sehemu mpya kwenye risiti ya tatu kabla ya kuitia sahihi. Thibitisha kuwa risiti zote tatu bado zinaweza kuzunguka na kupita uthibitishaji. Umejenga uthibitisho wa ujumuishaji wa hatua moja: mtu yeyote aliye na risiti ya tatu anaweza kuthibitisha kuwa risiti mbili za kwanza zilikuwepo wakati ilipotiwa sahihi, bila kuhitaji kufichua maudhui yake. Huu ndio muundo ambao risiti za ufichuaji teule hutumia kwa kiwango kikubwa (ahadi za Merkle, RFC 6962).
 
 ## Hitimisho
 
-Risiti za kriptografia hutoa wawakilishi wa AI njia ya ukaguzi ambayo ni:
+Risiti za kriptografia huwapa mawakala wa AI rekodi ya ukaguzi ambayo ni:
 
-- **Inaweza kuthibitishwa kwa kujitegemea chini ya uaminifu uliowekwa**: upande wenye funguo zilizokubaliwa za umma na bajiti zilizosainiwa anaweza kuthibitisha bila utegemezi wa huduma.
-- **Inaonyesha evidensia ya uvunjifu**: mabadiliko yoyote hufanya sahihi kuwa batili.
-- **Inayosafirishika**: risiti ni faili ndogo ya JSON; inaweza kuhifadhiwa, kusafirishwa, na kuthibitishwa popote.
-- **Inazingatia viwango**: imetengenezwa kwa Ed25519 (RFC 8032), JCS (RFC 8785), na SHA-256, vifaa vyote vinavyotumika sana.
+- **Inaweza kuthibitishwa kwa kujitegemea chini ya uaminifu uliobandikwa**: mhusika aliye na funguo za umma zinazokubalika na baiti zilizotiwa sahihi anaweza kuthibitisha bila kutegemea huduma.
+- **Hudhihirisha kuchezewa**: mabadiliko yoyote hubatilisha sahihi.
+- **Inabebeka**: risiti ni faili ndogo ya JSON; inaweza kuhifadhiwa, kutumwa, na kuthibitishwa popote.
+- **Inalingana na viwango**: imejengwa juu ya Ed25519 (RFC 8032), JCS (RFC 8785), na SHA-256, vijenzi vya awali vinavyotumika kwa mapana.
 
-Hazichaguli mabadiliko ya pembejeo, utekelezaji wa sera, kibali cha mtekelezaji,
-ushahidi wa matokeo, ukaguzi wa ukamilifu, au miundombinu ya kitambulisho. Ni msingi
-wa tabaka hizo. Katika mashamba yaliyodhibitiwa au mkondo wa kazi wa mashirika mengi, risiti hupangilia 
-taarifa maalum za mtoaji kuthibitishwa kwa kujitegemea chini ya usanidi wa uaminifu wa mkaguzi.
+Si mbadala wa uthibitishaji wa ingizo, utekelezaji wa sera, udhibiti wa uandikishaji wa kitekelezaji,
+ushahidi wa matokeo, vidhibiti vya ukamilifu, au miundombinu ya utambulisho. Ni msingi
+wa safu hizo. Katika mitiririko ya kazi iliyodhibitiwa au inayohusisha mashirika mengi, risiti hufanya
+taarifa mahususi za mtoaji ziweze kukaguliwa kwa kujitegemea chini ya usanidi wa uaminifu wa mkaguzi mwenyewe.
 
-Muhimu zaidi: risiti inathibitisha kuwa ufunguo fulani ulimuandikia maudhui fulani.
-Muda uliobebwa ni uthibitisho wa msaini isipokuwa umehakikishwa kwa wakati tofauti. Risiti
-haishughulikii kuonyesha kuwa maudhui yake yalikuwa ya kweli, kitendo kilifanyika, au kuwa
-seti ya rekodi ni kamili. Tambua tofauti hizo kwa karibu.
+Jambo muhimu zaidi la kukumbuka: risiti huthibitisha kuwa ufunguo fulani ulitia sahihi maudhui
+fulani. Muhuri wa wakati unaobebwa ni dai la mtia sahihi isipokuwa uthibitishwe kando kwa muhuri wa wakati. Risiti
+haithibitishi kuwa maudhui yake yalikuwa ya kweli, kuwa kitendo kilitekelezwa, au kuwa
+seti ya rekodi imekamilika. Zingatia kwa makini tofauti hizo.
 
-## Orodha ya Kukagua Kutayarisha
+## Orodha Hakiki ya Uzalishaji
 
-Unapokuwa tayari kuondoka somo hili kwenda kwenye kupeleka wawakilishi waliosainiwa kwa risiti katika mazingira halisi:
+Ukiwa tayari kutoka kwenye somo hili na kuanza kusambaza mawakala waliotiwa sahihi za risiti katika mazingira halisi:
 
-- [ ] **Hamisha ufunguo wa usaini kutoka kwenye kompyuta ya mpangaji programu.** Tumia Azure Key Vault, AWS KMS, au moduli ya usalama ya kifaa. Funguo binafsi inayosaini risiti zako haipaswi kuishi katika udhibiti wa chanzo au wazi katika mashine za programu.
-- [ ] **Weka uaminifu kwa ufunguo wa uhakiki.** Chapisha funguo kupitia JWK Set au rejesta, kisha wapate washiriki wanaotegemea kuweka kitambulisho cha mtoaji kilichokubaliwa, seti ya funguo, na sera za mzunguko nje ya risiti binafsi. Funguo ya ndani pekee si kitovu cha uaminifu.
-- [ ] **Weka mnyororo kuwa thabiti kwa nje.** Andika mara kwa mara msururu wa hash wa mnyororo wa mwisho kwenye kumbukumbu ya uwazi (Sigstore Rekor, mamlaka ya wakati wa RFC 3161, au mfumo wa ndani wa pili) ili upande wa nje uthibitishe "mnyororo huu ulipo wakati huu."
-- [ ] **Hifadhi risiti kwa usioongozwa.** Hifadhi ya blob ya append-only (Azure Storage yenye sera za kutotolewa taarifa, AWS S3 Object Lock) inazuia mtu wa ndani kuandika upya historia kwenye tabaka la kuhifadhi.
-- [ ] **Amua juu ya uhifadhi.** Mipango mingi ya utimilifu inaohitaji kuhifadhi kwa miaka mingi. Panga ukuaji wa risiti (kila risiti ni karibu bajiti 500; msemaji anayefanya wito 10,000 kila siku hutengeneza karibu GB 1.8 kwa mwaka).
-- [ ] **Andika kile risiti hazijashughulikia.** Risiti zinaonyesha utoaji saini, uadilifu, na utaratibu. Mwongozo wako unapaswa kuwa na orodha wazi ya udhibiti zaidi (uhakikisho wa pembejeo, utekelezaji wa sera, mipaka ya kiwango, miundombinu ya kitambulisho) inayoshikilia pamoja na risiti katika sera yako ya usimamizi.
+- [ ] **Hamisha ufunguo wa kutia sahihi kutoka kwenye kompyuta ya msanidi.** Tumia Azure Key Vault, AWS KMS, au moduli ya usalama ya maunzi. Ufunguo binafsi unaotia sahihi risiti zako haupaswi kamwe kuwa kwenye udhibiti wa matoleo au katika maandishi ya kawaida kwenye mashine za programu.
+- [ ] **Weka uaminifu wa ufunguo wa mthibitishaji.** Chapisha funguo kupitia JWK Set au sajili, kisha hakikisha wahusika wanaotegemea funguo wanabandika utambulisho wa mtoaji unaokubalika, seti ya funguo, na sera ya mzunguko wa funguo nje ya risiti mahususi. Ufunguo uliowekwa ndani pekee si nanga ya uaminifu.
+- [ ] **Unganisha mnyororo na chanzo cha nje.** Andika mara kwa mara hashi ya kichwa cha hivi karibuni cha mnyororo kwenye kumbukumbu ya uwazi (Sigstore Rekor, mamlaka ya muhuri wa wakati ya RFC 3161, au mfumo mwingine wa ndani) ili mhusika wa nje aweze kuthibitisha "mnyororo huu ulikuwepo wakati huu."
+- [ ] **Hifadhi risiti bila uwezekano wa kubadilishwa.** Hifadhi ya blob ya kuongeza pekee (Azure Storage yenye sera za kutobadilika, AWS S3 Object Lock) huzuia mtu wa ndani kuandika upya historia kwenye safu ya hifadhi.
+- [ ] **Amua muda wa kuhifadhi.** Mifumo mingi ya utii wa kanuni huhitaji uhifadhi wa miaka mingi. Panga kwa ukuaji wa risiti (kila risiti ina takriban baiti 500; wakala anayepiga miito 10K kwa siku huzalisha takriban GB 1.8 kwa mwaka).
+- [ ] **Andika mambo ambayo risiti hazihusu.** Risiti huthibitisha uhusishaji, uadilifu, na mpangilio. Mwongozo wako wa uendeshaji unapaswa kuorodhesha wazi vidhibiti gani vya ziada (uthibitishaji wa ingizo, utekelezaji wa sera, ukomo wa kiwango, miundombinu ya utambulisho) vinaambatana na risiti katika msimamo wako wa usimamizi.
 
-### Je, Una Maswali Zaidi Kuhusu Usalama wa Wawakilishi wa AI?
+### Una Maswali Zaidi kuhusu Kulinda Mawakala wa AI?
 
-Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kukutana na wasomi wengine, kuhudhuria saa za ofisi, na kupata majibu ya maswali yako kuhusu Wakala wa AI.
+Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) ili kukutana na wanafunzi wengine, kuhudhuria vipindi vya maswali na majibu, na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
 
-## Zaidi Za Masomo Haya
+## Zaidi ya Somo Hili
 
-Somo hili linashughulikia saini ya risiti moja na mfululizo wa hash-uliojengwa mnyororo. Viashirio hivyo vikuu huunganishwa pamoja katika mifumo mingi zaidi ya hali ya juu utakayokutana nayo unapoimarisha utungaji wako wa utawala:
+Somo hili linahusu utiaji sahihi wa risiti moja na mifululizo iliyounganishwa kwa hashi. Vijenzi hivyo hivyo vinaweza kuunganishwa na kuwa miundo kadhaa ya hali ya juu zaidi ambayo unaweza kukutana nayo kadiri msimamo wako wa usimamizi unavyoimarika:
 
-- **Ufunuo wa kuchagua.** Wakati maeneo ya risiti yanathibitishwa kando kwa kila moja (kama mti wa Merkle wa mtindo wa RFC 6962), unaweza kufichua maeneo maalum kwa wakaguzi maalum na kuthibitisha kwamba mengine hayawezi kubadilika bila kuyaonyesha. Inasaidia pale risiti hiyo hiyo inapotakiwa kukidhi ukaguzi mpana (unaotaka ukamilifu) na kanuni za kupunguza takwimu kama GDPR (zinazotaka mkaguzi kuona kidogo tu kinachohitajika).
-- **Kufutwa kwa risiti.** Ikiwa ufunguo wa kusaini umeathirika, unahitaji njia ya kuashiria risiti zote zilizotiwa saini kwa ufunguo huo kuwa hazina uaminifu kuanzia wakati fulani. Mifumo ya kawaida: funguo za kusaini za muda mfupi pamoja na orodha iliyochapishwa ya kufutwa, au logi ya uwazi yenye rekodi za kufutwa.
-- **Risiti za saini za pande mbili / zilizogawanyika.** Baadhi ya utekelezaji hugawanya mzigo uliotiwa saini katika nusu za kabla ya utekelezaji (`authorization_*`) na baada ya utekelezaji (`result_*`) zenye saini huru, zinazofaa wakati uamuzi wa ruhusa na matokeo yaliyotazamwa hutolewa na watu tofauti au wakati tofauti. Hii huongezwa juu ya muundo wa risiti uliofundishwa kwenye somo hili.
-- **Muundo wa mzigo.** Risiti inaweka muhuri vingi vyovyote unavyoweka kwenye `result_hash`. Mizigo halisi mara nyingi ni tajiri zaidi kuliko matokeo ya wito moja wa zana: sababu za kabla ya uamuzi (utabiri wa mfano, chaguzi zilizozingatiwa, ushahidi na ukamilifu wake, mtazamo wa hatari, mnyororo wa uwajibikaji, matokeo ya lango) vinaweza kuishi ndani ya mzigo huo, kufungiwa na risiti moja. Hii inahifadhi muundo wa risiti kuwa mdogo huku ikiruhusu mipango ya mzigo kuendelea kubadilika kwingineko kwa kwingineko.
-- **Ulinganifu wa utekelezaji mwingi.** Utekelezaji huru kadhaa wa muundo huo huo wa risiti (Python, TypeScript, Rust, Go) huthibitisha kwa kutumia mifano ya majaribio ya kawaida. Ikiwa unajenga utekelezaji wako, kuthibitisha dhidi ya mifano iliyochapishwa kunathibitisha muunganisho wa waya.
-- **Uhamiaji wa baada ya quantum.** Ed25519 imeenea sana leo lakini si upinzani dhidi ya quantum. Lebo ya `alg` peke yake si uhamiaji: profaili lazima itafsiri uandishi wa funguo za ML-DSA, baiti zilizotiwa saini za kawaida, uthibitisho, sera ya upande unaotegemea, upinzani wa kupunguza hadhi, na mantiki ya mabadiliko. Panga na jaribu mabadiliko ya saini mbili dhidi ya mifano ya kawaida kabla ya kudai ulinganifu.
+- **Ufichuaji teule.** Sehemu za risiti zinapowekewa ahadi kando (mti wa Merkle wa mtindo wa RFC 6962), unaweza kufichua sehemu mahususi kwa wakaguzi mahususi na kuthibitisha kuwa sehemu zilizosalia hazijabadilika bila kuzifichua. Ni muhimu pale risiti hiyo hiyo inapohitajika kukidhi ukaguzi wa kina (unaohitaji ukamilifu) na kanuni za kupunguza data kama GDPR (zinazotaka mkaguzi aone kiasi kidogo tu kinachohitajika).
+- **Kubatilisha risiti.** Ufunguo wa kutia sahihi ukiathiriwa, unahitaji njia ya kuweka alama kuwa risiti zote zilizotiwa sahihi kwa ufunguo huo si za kuaminika kuanzia wakati fulani na kuendelea. Miundo ya kawaida: funguo za kutia sahihi za muda mfupi pamoja na orodha iliyochapishwa ya ubatilishaji, au kumbukumbu ya uwazi yenye maingizo ya ubatilishaji.
+- **Risiti za pande mbili / za sahihi zilizogawanywa.** Baadhi ya utekelezaji hugawa shehena iliyotiwa sahihi katika nusu ya kabla ya utekelezaji (`authorization_*`) na nusu ya baada ya utekelezaji (`result_*`) zenye sahihi huru, jambo linalofaa pale ambapo uamuzi wa idhini na matokeo yaliyoonekana yanatolewa na wahusika tofauti au nyakati tofauti. Huu ni muundo unaoongezwa juu ya umbizo la risiti lililofundishwa katika somo hili.
+- **Uundaji wa shehena.** Risiti hufunga baiti zozote utakazoweka ndani ya `result_hash`. Shehena za ulimwengu halisi mara nyingi huwa na maudhui mengi zaidi kuliko matokeo ya mwito mmoja wa zana: hoja za kabla ya uamuzi (utabiri wa modeli, chaguo zilizozingatiwa, ushahidi na ukamilifu wake, msimamo wa hatari, mnyororo wa uwajibikaji, matokeo ya lango) zinaweza kuwekwa zote ndani ya shehena, zikiwa zimefungwa kwa risiti moja. Hii huifanya umbizo la risiti kuwa dogo huku ikiruhusu taratibu za shehena kubadilika kulingana na kila eneo.
+- **Ulinganifu kati ya utekelezaji.** Utekelezaji huru mingi wa umbizo lilelile la risiti (Python, TypeScript, Rust, Go) huthibitishana kwa kutumia vekta za majaribio zinazoshirikiwa. Ukitengeneza utekelezaji wako mwenyewe, kuuthibitisha dhidi ya vekta zilizochapishwa huthibitisha ulinganifu wa umbizo la waya.
+- **Uhamiaji wa baada ya kvantamu.** Ed25519 imesambazwa kwa mapana leo lakini haihimili mashambulizi ya kvantamu. Lebo ya `alg` pekee si uhamiaji: wasifu lazima ubainishe usimbaji wa ufunguo wa ML-DSA, baiti kanoniki zinazotiwa sahihi, uthibitishaji, sera ya wahusika wanaotegemea funguo, ukinzani dhidi ya kushushwa kwa kiwango cha usalama, na semantiki za mpito. Panga na ujaribu mpito wa sahihi mbili dhidi ya vekta zinazoshirikiwa kabla ya kudai ulinganifu.
 
-## Rasilimali Zaidi
+## Rasilimali za Ziada
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Risiti za Maamuzi Zilizotiwa Saini kwa Udhibiti wa Ufikiaji wa Mashine kwa Mashine</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Muhtasari wa AI yenye Uwajibikaji (Azure AI)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Mpango wa Kuweka JSON Kwenye Kanuni (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Uwazi wa Cheti</a> (Ujenzi wa mti wa Merkle unaotumika na risiti za ufunuo wa kuchagua)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Seti ya Zana ya Utawala wa Wakala wa Microsoft, Kozi ya 33: Risiti za Maamuzi Zinazothibitishwa Nje ya Mtandao</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Mifano ya majaribio ya ulinganifu wa utekelezaji mwingi</a> kwa muundo wa risiti ulio tumika katika somo hili (Apache-2.0)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Rasimu ya IETF ya Mtandaoni: Risiti za Maamuzi Zilizotiwa Sahihi kwa Udhibiti wa Ufikiaji wa Mashine kwa Mashine</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">AI Inayowajibika kwa Microsoft Foundry</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Algoriti ya Sahihi Dijitali ya Edwards-Curve (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Mpango wa Ukanonishaji wa JSON (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Uwazi wa Vyeti</a> (muundo wa mti wa Merkle unaotumiwa na risiti za ufichuaji teule)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Mafunzo ya 33: Risiti za Maamuzi Zinazoweza Kuthibitishwa Nje ya Mtandao</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Vekta za majaribio za ulinganifu kati ya utekelezaji</a> za umbizo la risiti linalotumika katika somo hili (Apache-2.0)
 - <a href="https://pynacl.readthedocs.io/" target="_blank">Nyaraka za PyNaCl</a> (Ed25519 katika Python)
 
-## Somo Lililopita
+## Somo Lililotangulia
 
-[Kuunda Wakala wa AI wa Kijiji](../17-creating-local-ai-agents/README.md)
+[Kuunda Mawakala wa AI wa Ndani](../17-creating-local-ai-agents/README.md)
 
 ---
 

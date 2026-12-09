@@ -1,69 +1,71 @@
-# Agent Smoke Tesztek
+# Ügynökök smoke tesztjei
 
-Ez a mappa tartalmazza az **smoke-teszt katalógusokat** az órán épített agentekhez.
-A smoke teszt egy olcsó, gyors ellenőrzés, hogy egy **telepített Microsoft Foundry által hosztolt
-agent** elérhető-e, válaszol-e és követi-e a legalapvetőbb prompt
-elvárásokat. Ez egy első kapu – nem helyettesíti a teljes értékelési
-folyamatot, amit a [10. leckében](../10-ai-agents-production/README.md) és
-a [16. leckében](../16-deploying-scalable-agents/README.md) tanulsz.
+Ez a mappa **smoke tesztkatalógusokat** tartalmaz az általad a kurzus során létrehozott ügynökökhöz.
+A smoke teszt olcsó, gyors ellenőrzés arra, hogy egy **Microsoft Foundry által hosztolt, üzembe helyezett
+ügynök** elérhető-e, válaszol-e, és követi-e az alapvető promptelvárásokat
+Ez az első ellenőrzési pont – nem helyettesíti a teljes kiértékelési
+folyamatot, amelyet a [10. leckében](../10-ai-agents-production/README.md) és a
+[16. leckében](../16-deploying-scalable-agents/README.md).
 
 A katalógusokat a [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action fogyasztja a [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+GitHub Action használja a [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
 munkafolyamaton keresztül.
 
-## Futatás módja
+## Futtatás
 
-1. **Telepítsd az adott lecke agentjét** Microsoft Foundry-ba mint hosztolt agentet (lásd
-   a 16. leckét a telepítési munkafolyamathoz). Jegyezd fel az **agent nevét** és a
-   **Foundry projekt végpontját**.
-2. Add meg ezeket a repository titkokat (Beállítások → Titkok és változók → Műveletek):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. A szövetséges
-   identitásnak szüksége van az **Azure AI User** szerepkörre a **Foundry projekt szintjén**.
-3. Az **Actions** fülön futtasd a **Smoke-test hosted agents** műveletet, és válaszd ki az
-   adott lecke `tests_file` fájlját, majd add meg a megfelelő `agent_name` és
-   `project_endpoint` értékeket.
+1. **Telepítsd a lecke ügynökét** hosztolt ügynökként a Microsoft Foundryba (lásd:
+   a telepítési munkafolyamatot a 16. leckében). Jegyezd fel az **ügynök nevét** és a
+   **Foundry-projekt végpontját**.
+2. Add hozzá ezeket a repository titkos változóihoz (Settings → Secrets and variables → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. A föderált
+   identitás csak a telepített ügynököt hívja meg; rendeld hozzá a **Foundry Agent Consumer**
+   szerepkört az ügynök hatókörében, vagy projekt-hatókörben, ha több ügynököt tesztel. Nincs
+   szüksége a fejlesztő **Foundry User** szerepkörére. Lásd: [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Az **Actions** lapon futtasd a **Hosztolt ügynökök smoke tesztje** munkafolyamatot, és válaszd ki a
+   `tests_file` lecke megfelelő értékét, majd add meg a hozzá tartozó `agent_name` és
+   `project_endpoint`.
 
-## Katalógus → lecke → agent név
+## Katalógus → lecke → ügynök neve
 
-| Katalógus | Lecke | Telepített agent neve |
+| Katalógus | Lecke | Ügynök üzembe helyezése |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Bevezetés az AI agentekhez](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Bevezetés az AI-ügynökökbe](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Eszközhasználat](../04-tool-use/README.md) | `TravelToolAgent` |
 | [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Skálázható agentek telepítése](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Skálázható ügynökök üzembe helyezése](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Mely leckékhez vannak smoke tesztek?
+## Mely leckékhez tartozik smoke teszt?
 
-A smoke tesztek olyan leckékre vonatkoznak, ahol **telepítesz egy agentet**, amelynek
-szöveges válaszai ismert tartalomhoz viszonyíthatók. Az olyan leckék, amelyek
-elméletiek, csak helyileg futnak, vagy nem-determinisztikus kreatív kimenetet adnak,
+A smoke tesztek azokra a leckékre vonatkoznak, amelyekben **üzembe helyezel egy ügynököt** amelynek szöveges válaszai
+ismert tartalom alapján ellenőrizhetők. A fogalmi jellegű, csak helyben futó,
+vagy nem determinisztikus kreatív kimenetet adó leckék szándékosan kimaradnak:
 
+- **17. lecke (Helyi AI-ügynökök létrehozása)** teljes egészében a munkaállomásodon fut a
+  Foundry Local, és nem **tesz** elérhetővé Foundry Responses végpontot, ezért ez a
+  művelet nem alkalmazható rá. Ellenőrizd a notebook helyi futtatásával.
+- A tervezési mintákkal és elmélettel foglalkozó leckék (02, 03, 06, 07, 09, 12) nem tartalmaznak egyetlen
+  smoke tesztelhető, üzembe helyezhető ügynököt sem.
 
-- **17. lecke (Helyi AI agentek létrehozása)** teljes egészében a saját munkaállomásodon fut
-  Foundry Local segítségével, és **nem** biztosít Foundry Válasz végpontot, így ez a
-  művelet nem alkalmazható. Helyileg a notebook futtatásával validáld.
-- Tervezési minta és elméleti leckék (02, 03, 06, 07, 09, 12) nem szállítanak egyetlen
+## Katalógusséma (gyors áttekintés)
 
-
-
-
-Minden katalógus egy JSON dokumentum, amelynek tetején egy `tests` tömb található. Minden bejegyzés egy POST promptot küld el az agentnek és ellenőrzi a választ:
+Minden katalógus egy JSON-dokumentum, amelynek legfelső szintjén egy `tests` tömb található. Minden bejegyzés POST-kéréssel elküld
+egy promptot, és ellenőrzi a választ:
 
 | Mező | Jelentés |
 |-------|---------|
-| `id` | Egyedi lépésazonosító, amely a naplóban jelenik meg. |
-| `description` | Ember számára olvasható cél. |
-| `prompt` | Az agentnek küldött üzenet. |
-| `assertions.status` | Várt HTTP státusz (alapértelmezett 200). |
-| `assertions.contains_any` | Teljesül, ha a válasz bármelyik megadott részszöveget tartalmazza. |
-| `assertions.contains_all` | Teljesül, ha a válasz minden megadott részszöveget tartalmazza. |
-| `assertions.contains_none` | Teljesül, ha a válasz egyik megadott részszöveget sem tartalmazza. |
-| `save_response_id_as` | Elmenti a válasz azonosítót későbbi többlépcsős lépéshez. |
-| `use_previous_response_id` | Ezt a kört egy elmentett válaszazonosítóhoz láncolva küldi el. |
+| `id` | A naplóban megjelenített egyedi lépésazonosító. |
+| `description` | Ember által könnyen érthető cél. |
+| `prompt` | Az ügynöknek küldött üzenet. |
+| `assertions.status` | Elvárt HTTP-állapotkód ((alapértelmezés: 200).). |
+| `assertions.contains_any` | Akkor sikeres, ha a válasz tartalmazza ezek közül bármelyik részsztringet. |
+| `assertions.contains_all` | Akkor sikeres, ha a válasz az összes részsztringet tartalmazza. |
+| `assertions.contains_none` | Akkor sikeres, ha a válasz egyik részsztringet sem tartalmazza. |
+| `save_response_id_as` | A válaszazonosító mentése egy későbbi, többfordulós lépéshez. |
+| `use_previous_response_id` | Ennek a fordulónak az elküldése egy mentett válaszazonosítóhoz láncolva. |
 
-Az állítások kis- és nagybetűtől független részszöveg-ellenőrzések. Lásd a
-[action dokumentációját](https://github.com/marketplace/actions/ai-smoke-test) a
-teljes séma, beleértve a Foundry által kezelt beszélgetési erőforrásokat is.
+Az ellenőrzések kis- és nagybetűtől független részsztring-ellenőrzések. Lásd a
+[művelet dokumentációját](https://github.com/marketplace/actions/ai-smoke-test) a
+teljes sémáért, beleértve a Foundry által kezelt beszélgetési erőforrásokat is.
 
 ---
 

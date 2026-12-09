@@ -1,127 +1,127 @@
 [![Úvod do AI agentů](../../../translated_images/cs/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Klikněte na obrázek výše pro zhlédnutí videa k této lekci)_
+> _(Kliknutím na obrázek výše si přehrajete video k této lekci)_
 
-# Úvod do AI agentů a případy použití agentů
+# Úvod do AI agentů a případy jejich použití
 
-Vítejte v kurzu **AI agenti pro začátečníky**! Tento kurz vám poskytne základy — a skutečný funkční kód — k tomu, abyste mohli začít vytvářet AI agenty od nuly.
+Vítejte v kurzu **AI agenti pro začátečníky**! Tento kurz vám poskytne základní znalosti — a funkční ukázky kódu — potřebné k tomu, abyste mohli začít vytvářet AI agenty od základů.
 
-Přijďte pozdravit do <a href="https://discord.gg/kzRShWzttr" target="_blank">komunity Azure AI na Discordu</a> — je plná studentů a tvůrců AI, kteří rádi odpovídají na otázky.
+Přijďte se pozdravit do <a href="https://discord.gg/kzRShWzttr" target="_blank">komunity Azure AI na Discordu</a> — najdete tu spoustu lidí, kteří se učí a vytvářejí AI a rádi odpoví na vaše otázky.
 
-Než se pustíme do stavění, ujistěme se, že skutečně rozumíme, co AI agent *je* a kdy dává smysl jej použít.
+Než se pustíme do vytváření, ujistěme se, že opravdu rozumíme tomu, co *AI agent* je a kdy má smysl ho použít.
 
 ---
 
 ## Úvod
 
-Tato lekce zahrnuje:
+Tato lekce se věnuje:
 
-- Co jsou AI agenti a jaké jsou různé typy
-- Jaké úkoly jsou pro AI agenty nejvhodnější
-- Základní stavební bloky, které budete používat při navrhování agentického řešení
+- Co jsou AI agenti a jaké různé typy existují
+- Pro jaké druhy úloh jsou AI agenti nejvhodnější
+- Základní stavební prvky, které využijete při návrhu agentního řešení
 
-## Cíle učení
+## Cíle výuky
 
-Na konci této lekce byste měli být schopni:
+Na konci této lekce byste měli umět:
 
-- Vysvětlit, co je AI agent a jak se liší od běžného AI řešení
-- Vědět, kdy použít AI agenta (a kdy ne)
-- Navrhnout základní design agentického řešení pro reálný problém
+- Vysvětlit, co je AI agent a čím se liší od běžného řešení AI
+- Vědět, kdy sáhnout po AI agentovi (a kdy ne)
+- Načrtnout návrh základního agentního řešení pro problém z reálného světa
 
 ---
 
-## Definování AI agentů a typy AI agentů
+## Definice AI agentů a jejich typy
 
 ### Co jsou AI agenti?
 
-Zde je jednoduchý způsob, jak na to nahlédnout:
+Jednoduše si to můžete představit takto:
 
-> **AI agenti jsou systémy, které umožňují velkým jazykovým modelům (LLM) skutečně *něco dělat* — tím, že jim dávají nástroje a znalosti k jednání ve světě, nejen reagovat na podněty.**
+> **AI agenti jsou systémy, které umožňují velkým jazykovým modelům (LLM) skutečně *něco dělat* — poskytují jim nástroje a znalosti, aby mohly jednat ve světě, nejen odpovídat na zadání.**
 
 Pojďme si to trochu rozebrat:
 
-- **Systém** — AI agent není jen jedna věc. Je to soubor částí, které spolupracují. V jádru má každý agent tři části:
-  - **Prostředí** — Prostor, ve kterém agent pracuje. Pro cestovního agenta by to byla rezervační platforma samotná.
-  - **Senzory** — Jak agent čte aktuální stav svého prostředí. Náš cestovní agent by mohl kontrolovat dostupnost hotelů nebo ceny letů.
-  - **Aktuátory** — Jak agent jedná. Cestovní agent může zarezervovat pokoj, poslat potvrzení nebo zrušit rezervaci.
+- **Systém** — AI agent není jen jedna věc. Je to soubor částí, které spolupracují. Každý agent má v jádru tři součásti:
+  - **Prostředí** — Prostor, ve kterém agent pracuje. Pro agenta, který rezervuje cestovní služby, by to byla samotná rezervační platforma.
+  - **Senzory** — Způsob, jakým agent zjišťuje aktuální stav svého prostředí. Náš cestovní agent může kontrolovat dostupnost hotelů nebo ceny letenek.
+  - **Akční členy** — Způsob, jakým agent provádí akce. Cestovní agent může rezervovat pokoj, odeslat potvrzení nebo zrušit rezervaci.
 
 ![Co jsou AI agenti?](../../../translated_images/cs/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-- **Velké jazykové modely** — Agenti existovali před LLM, ale LLM dělají moderní agenty tak výkonnými. Rozumí přirozenému jazyku, uvažují o kontextu a proměňují vágní uživatelský požadavek v konkrétní plán akce.
+- **Velké jazykové modely** — Agenti existovali už před LLM, ale právě díky LLM jsou moderní agenti tak mocní. Dokážou rozumět přirozenému jazyku, uvažovat v kontextu a převést vágní požadavek uživatele na konkrétní plán činnosti.
 
-- **Provádění akcí** — Bez agentního systému LLM jen generuje text. V agentním systému může LLM skutečně *provádět* kroky — prohledávat databázi, zavolat API, poslat zprávu.
+- **Provádění akcí** — Bez agentního systému LLM pouze generuje text. V agentním systému může LLM skutečně *provádět* kroky — prohledávat databázi, volat API nebo odesílat zprávy.
 
-- **Přístup k nástrojům** — Jaké nástroje agent může používat závisí na (1) prostředí, ve kterém běží, a (2) co mu vývojář přidal. Cestovní agent může hledat lety, ale neumí upravovat záznamy zákazníků — vše záleží na zapojení.
+- **Přístup k nástrojům** — To, jaké nástroje může agent používat, závisí na (1) prostředí, ve kterém běží, a (2) tom, jaké nástroje mu vývojář zpřístupnil. Cestovní agent může vyhledávat lety, ale nemusí mít možnost upravovat záznamy zákazníků — záleží na tom, co mu nastavíte.
 
-- **Paměť + Znalosti** — Agenti mohou mít krátkodobou paměť (aktuální konverzace) a dlouhodobou paměť (databáze zákazníků, minulá interakce). Cestovní agent může „pamatovat“, že preferujete sedadla u okna.
+- **Paměť + znalosti** — Agenti mohou mít krátkodobou paměť (aktuální konverzaci) i dlouhodobou paměť (databázi zákazníků, minulé interakce). Cestovní agent si může „pamatovat“, že dáváte přednost sedadlům u okna.
 
 ---
 
 ### Různé typy AI agentů
 
-Ne všechny agenty se staví stejně. Zde je rozdělení hlavních typů s využitím cestovního agenta jako příkladu:
+Ne všichni agenti jsou vytvořeni stejně. Níže je přehled hlavních typů na příkladu cestovního rezervačního agenta:
 
 | **Typ agenta** | **Co dělá** | **Příklad cestovního agenta** |
 |---|---|---|
-| **Jednoduchí reflexní agenti** | Dodržují předem daná pravidla — bez paměti, bez plánování. | Vidí stížnost v emailu → předá ji zákaznickému servisu. Tím to končí. |
-| **Modelově založení reflexní agenti** | Mají vnitřní model světa, který aktualizují podle změn. | Sledují historické ceny letů a upozorní na trasy, které najednou zdražily. |
-| **Cílově založení agenti** | Mají za cíl a krok za krokem zjišťují, jak jej dosáhnout. | Zarezervují celou cestu (lety, auto, hotel) od vaší současné lokace k cíli. |
-| **Agentí založení na užitku** | Nehledají jen *nějaké* řešení — hledají *nejlepší* vážením kompromisů. | Vyvažují cenu a pohodlí, aby našli cestu, která nejvíce vyhovuje vašim preferencím. |
-| **Učící se agenti** | Zlepšují se v čase učením z feedbacku. | Přizpůsobují budoucí doporučení na základě dotazníků po cestě. |
-| **Hierarchičtí agenti** | Vyšší agent rozděluje práci na podúkoly a deleguje je nižším agentům. | Požadavek "zrušit cestu" se rozdělí na: zrušit let, zrušit hotel, zrušit půjčení auta — každý řeší podagent. |
-| **Systémy s více agenty (MAS)** | Více nezávislých agentů pracuje spolu (nebo soupeří). | Kooperativně: samostatní agenti řeší hotely, lety a zábavu. Konkurenčně: víc agentů soutěží o nejlepší ceny hotelových pokojů. |
+| **Jednoduché reflexní agenty** | Řídí se pevně zakódovanými pravidly — bez paměti a plánování. | Zaznamená e-mail se stížností → přepošle ho zákaznickému servisu. To je vše. |
+| **Modelově založené reflexní agenty** | Udržují si interní model světa a aktualizují ho, když se věci mění. | Sledují historické ceny letenek a upozorňují na trasy, jejichž ceny náhle vzrostly. |
+| **Cílově orientovaní agenti** | Mají stanovený cíl a hledají postup, jak ho krok za krokem dosáhnout. | Zarezervují celou cestu (lety, auto, hotel) z vaší současné polohy do cílové destinace. |
+| **Agenti založení na užitku** | Nehledají jen *nějaké* řešení — výběrem kompromisů hledají to *nejlepší*. | Vyvažují náklady a pohodlí a hledají cestu, která nejlépe odpovídá vašim preferencím. |
+| **Učící se agenti** | Postupem času se zlepšují tím, že se učí ze zpětné vazby. | Upravují budoucí doporučení rezervací na základě výsledků dotazníků po cestě. |
+| **Hierarchičtí agenti** | Agent na vyšší úrovni rozděluje práci na dílčí úlohy a deleguje je na agenty nižší úrovně. | Požadavek „zrušit cestu“ se rozdělí na zrušení letu, hotelu a pronájmu auta — každou část vyřídí dílčí agent. |
+| **Systémy více agentů (MAS)** | Více nezávislých agentů spolupracuje (nebo soutěží). | Spolupráce: samostatní agenti zajišťují hotely, lety a zábavu. Soutěž: více agentů soupeří o obsazení hotelových pokojů za nejlepší cenu. |
 
-Platformy Microsoftu také klasifikují agenty podle toho, kdo řídí orchestraci — logiku, která rozhoduje, který krok přijde jako další. Tyto platformové volby jsou oddělené od výše uvedených typů podle chování: váš cestovní asistent může používat Microsoft orchestraci nebo váš vlastní kód. Porovnejte možnosti v [Přehled typech agentů Microsoftu v lekci 02](../02-explore-agentic-frameworks/README.md#rychlý-přehled-typů-agentů-microsoft).
+Platformy Microsoftu také rozdělují agenty podle toho, kdo řídí orchestrace — logiku, která určuje, který krok následuje. Tyto volby platformy jsou nezávislé na výše uvedených typech založených na chování: váš cestovní asistent může využívat orchestraci Microsoftu nebo vlastní kód. Porovnejte možnosti v článku [Typy agentů Microsoftu v kostce v lekci 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 
-## Kdy použít AI agenty
+## Kdy používat AI agenty
 
-Jen proto, že můžete použít AI agenta, neznamená, že byste jej měli vždy používat. Zde jsou situace, kdy agenti skutečně vynikají:
+To, že AI agenta *můžete* použít, ještě neznamená, že byste ho měli používat vždy. Tady jsou situace, ve kterých agenti skutečně vynikají:
 
 ![Kdy používat AI agenty?](../../../translated_images/cs/when-to-use-ai-agents.54becb3bed74a479.webp)
 
-- **Otevřené problémy** — když nelze dopředu naprogramovat kroky k vyřešení problému. Potřebujete, aby LLM dynamicky našel cestu.
-- **Vícefázové procesy** — úkoly, které vyžadují použití nástrojů přes několik kroků, nejen jeden dotaz nebo generování.
-- **Zlepšování v čase** — když chcete, aby se systém zlepšoval na základě uživatelských ohlasů nebo signálů z prostředí.
+- **Otevřené problémy** — Když nelze předem naprogramovat kroky potřebné k vyřešení problému. LLM musí dynamicky najít vhodný postup.
+- **Vícekrokové procesy** — Úlohy, které vyžadují použití nástrojů v několika krocích, nejen jediné vyhledání nebo vygenerování odpovědi.
+- **Postupné zlepšování** — Když chcete, aby se systém zlepšoval na základě zpětné vazby uživatelů nebo signálů z prostředí.
 
-Hlouběji se podíváme na to, kdy (a kdy *ne*) používat AI agenty v lekci **Budování důvěryhodných AI agentů** později v kurzu.
+Podrobněji se podíváme na to, kdy AI agenty používat (a kdy je *nepoužívat*) v pozdější lekci **Vytváření důvěryhodných AI agentů**.
 
 ---
 
-## Základy agentických řešení
+## Základy agentních řešení
 
 ### Vývoj agentů
 
-První, co uděláte při stavbě agenta, je definovat *co může dělat* — jeho nástroje, akce a chování.
+Při vytváření agenta nejprve určíte, *co dokáže* — jeho nástroje, akce a chování.
 
 V tomto kurzu používáme jako hlavní platformu **Microsoft Foundry Agent Service**. Podporuje:
 
-- Modely od poskytovatelů jako OpenAI, Mistral a Meta (Llama)
-- Licencovaná data od poskytovatelů jako Tripadvisor
+- Modely od poskytovatelů, jako jsou OpenAI, Mistral a Meta (Llama)
+- Licencovaná data od poskytovatelů, jako je Tripadvisor
 - Standardizované definice nástrojů OpenAPI 3.0
 
-### Agentické vzory
+### Agentní vzory
 
-Komunikujete s LLM přes promptování. U agentů nemůžete vždy ručně vytvářet každý prompt — agent musí jednat přes mnoho kroků. Zde přicházejí na řadu **agentické vzory**. Jsou to opakovaně použitelné strategie pro promptování a orchestraci LLM škálovatelným a spolehlivým způsobem.
+S LLM komunikujete pomocí promptů. U agentů nelze vždy každý prompt ručně připravit — agent musí provádět akce v mnoha krocích. Právě k tomu slouží **agentní vzory**. Jde o opakovaně použitelné strategie pro zadávání promptů a orchestraci LLM, které zajišťují lepší škálovatelnost a spolehlivost.
 
-Tento kurz je strukturován kolem nejběžnějších a nejpoužitelnějších agentických vzorů.
+Tento kurz je sestaven podle nejběžnějších a nejužitečnějších agentních vzorů.
 
-### Agentické frameworky
+### Agentní frameworky
 
-Agentické frameworky dávají vývojářům předpřipravené šablony, nástroje a infrastrukturu pro stavbu agentů. Usnadňují:
+Agentní frameworky poskytují vývojářům hotové šablony, nástroje a infrastrukturu pro vytváření agentů. Usnadňují:
 
-- Propojit nástroje a funkčnosti
-- Sledovat, co agent dělá (a ladit chyby)
-- Spolupracovat více agentů
+- Propojení nástrojů a funkcí
+- Sledování činnosti agenta (a ladění, když se něco pokazí)
+- Spolupráci více agentů
 
-V tomto kurzu se zaměřujeme na **Microsoft Agent Framework (MAF)** pro stavbu produkčně připravených agentů.
+V tomto kurzu se zaměřujeme na **Microsoft Agent Framework (MAF)** pro vytváření agentů připravených k nasazení do produkce.
 
 ---
 
 ## Ukázky kódu
 
-Připravení vidět to v akci? Tady jsou ukázky kódu k této lekci:
+Než spustíte notebook Pythonu, dokončete [nastavení kurzu a kontroly přihlášení](../00-course-setup/README.md#verify-your-setup). Stačí osobní účet Microsoft s přístupem k projektu Foundry.
 
 - 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
 - 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
@@ -130,14 +130,14 @@ Připravení vidět to v akci? Tady jsou ukázky kódu k této lekci:
 
 ## Máte otázky?
 
-Připojte se do [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) a spojte se s dalšími studenty, zúčastněte se konzultací a získejte odpovědi na své otázky o AI agentech od komunity.
+Připojte se k [Discordu Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), spojte se s ostatními účastníky kurzu, navštivte konzultační hodiny a nechte si od komunity zodpovědět otázky o AI agentech.
 
 
 ---
 
-## Rychlý test tohoto agenta (volitelně)
+## Smoke testování tohoto agenta (volitelné)
 
-Jakmile se naučíte nasazovat agenty v [Lekci 16](../16-deploying-scalable-agents/README.md), můžete k této lekci přidat rychlou kontrolu stavu po nasazení pro `TravelAgent` pomocí připraveného katalogu [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Viz [`tests/README.md`](../tests/README.md) jak jej spustit.
+Jakmile se v [lekci 16](../16-deploying-scalable-agents/README.md) naučíte nasazovat agenty, můžete pro `TravelAgent` z této lekce přidat rychlou kontrolu stavu po nasazení pomocí připraveného katalogu [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Pokyny ke spuštění najdete v části [`tests/README.md`](../tests/README.md).
 
 ---
 
@@ -147,7 +147,7 @@ Jakmile se naučíte nasazovat agenty v [Lekci 16](../16-deploying-scalable-agen
 
 ## Následující lekce
 
-[Prozkoumávání agentických frameworků](../02-explore-agentic-frameworks/README.md)
+[Seznámení s agentními frameworky](../02-explore-agentic-frameworks/README.md)
 
 ---
 

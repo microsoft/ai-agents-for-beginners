@@ -1,53 +1,53 @@
-# Azure AI Search Telepítési Útmutató
+# Foundry IQ (Azure AI Search) beállítási útmutató
 
-Ez az útmutató segít az Azure AI Search beállításában az Azure portál használatával. Kövesse az alábbi lépéseket az Azure AI Search szolgáltatás létrehozásához és konfigurálásához.
+Ez az útmutató egy Azure AI Search-szolgáltatást és -indexet konfigurál a tananyag közvetlen keresési példáihoz. A termék jelenlegi neve **Foundry IQ (Azure AI Search)**. Az index felügyelt Foundry-ügynök eszközeként való csatlakoztatása külön integráció; lásd a [Foundry IQ-eszköz útmutatóját](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Előfeltételek
 
-Mielőtt elkezdené, győződjön meg arról, hogy a következőkkel rendelkezik:
+Mielőtt elkezdené, győződjön meg arról, hogy rendelkezik a következőkkel:
 
-- Egy Azure-előfizetés. Ha nincs Azure-előfizetése, ingyenes fiókot hozhat létre a [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) oldalon.
+- Egy Azure-előfizetés. Ha nincs Azure-előfizetése, létrehozhat egy ingyenes fiókot az [Azure ingyenes fiók](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) oldalon.
 
-## 1. lépés: Hozzon létre egy Azure Storage fiókot
+## 1. lépés: Azure Storage-fiók létrehozása
 
-1. Kövesse ezt az utasítást, [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), hogy létrehozzon egy új Azure Storage fiókot.
-   **MEGJEGYZÉS**: Győződjön meg róla, hogy a Storage Account típusa Standard General Purpose V2 legyen.
+1. Új Azure Storage-fiók létrehozásához kövesse ezt az útmutatót: [Azure Storage-fiók létrehozása](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal).
+   **MEGJEGYZÉS**: Győződjön meg róla, hogy a Storage-fiók típusa Standard General Purpose V2.
 
-## 2. lépés: Hozzon létre egy Azure AI Search szolgáltatást
+## 2. lépés: Foundry IQ (Azure AI Search)-szolgáltatás létrehozása
 
-1. Jelentkezzen be az [Azure portálra](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. A bal oldali navigációs panelen kattintson a **Create a resource** lehetőségre.
-3. A keresőmezőbe írja be, hogy "Azure AI Search", majd válassza ki az **Azure AI Search** elemet az eredmények közül.
-4. Kattintson a **Create** gombra.
-5. Az **Alapok** fülön adja meg a következő információkat:
-   - **Subscription**: Válassza ki az Azure-előfizetését.
-   - **Resource group**: Hozzon létre egy új erőforráscsoportot, vagy válasszon ki egy meglévőt.
-   - **Resource name**: Adjon meg egy egyedi nevet a keresési szolgáltatásnak.
-   - **Region**: Válassza ki a felhasználóihoz legközelebbi régiót.
-   - **Pricing tier**: Válasszon egy díjszabási szintet, amely megfelel az igényeinek. Teszteléshez használhatja az ingyenes szintet.
-6. Kattintson a **Review + create** gombra.
-7. Ellenőrizze a beállításokat, majd kattintson a **Create** gombra a keresési szolgáltatás létrehozásához.
+1. Jelentkezzen be az [Azure Portalra](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. A bal oldali navigációs panelen kattintson az **Erőforrás létrehozása** elemre.
+3. A keresőmezőbe írja be, hogy „Azure AI Search”, majd válassza ki az **Azure AI Search** elemet az eredménylistából.
+4. Kattintson a **Létrehozás** gombra.
+5. Az **Alapok** lapon adja meg a következő adatokat:
+   - **Előfizetés**: Válassza ki az Azure-előfizetését.
+   - **Erőforráscsoport**: Hozzon létre egy új erőforráscsoportot, vagy válasszon ki egy meglévőt.
+   - **Erőforrás neve**: Adjon meg egy egyedi nevet a keresési szolgáltatásnak.
+   - **Régió**: Válassza ki a felhasználóihoz legközelebbi régiót.
+   - **Díjszabási szint**: Válassza ki az igényeinek megfelelő díjszabási szintet. Teszteléshez kezdheti az ingyenes szinttel.
+6. Kattintson az **Ellenőrzés + létrehozás** elemre.
+7. Ellenőrizze a beállításokat, majd kattintson a **Létrehozás** gombra a keresési szolgáltatás létrehozásához.
 
-## 3. lépés: Kezdje el használni az Azure AI Search-t
+## 3. lépés: Ismerkedés a Foundry IQ (Azure AI Search) szolgáltatással
 
-1. A telepítés befejezése után navigáljon a keresési szolgáltatásához az Azure portálon.
-2. A keresési szolgáltatás áttekintő paneljén másolja ki az URL-t. Ez így néz ki: `https://<service-name>.search.windows.net`.
-3. **(Ajánlott)** Engedélyezze a kulcs nélküli hozzáférést Microsoft Entra ID-vel (RBAC), az alábbi 4. lépés szerint — kulcs nem szükséges. Az útmutatóban található példák indexeket hoznak létre/frissítenek és dokumentumokat töltenek fel, amelyekhez szükséges a **Search Service Contributor** és **Search Index Data Contributor** szerepkörök (vagy kulcs alapú hitelesítés esetén a **primary admin key** — nem a lekérdezési kulcs). Csak ha nem tudja használni az RBAC-ot, nyissa meg a **Settings > Keys** panelt és másolja ki a **primary admin key**-t.
-4. Kövesse a [Quickstart guide](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) lépéseit egy index létrehozásához, adatok feltöltéséhez és keresés végrehajtásához.
+1. Az üzembe helyezés befejeződése után lépjen a keresési szolgáltatáshoz az Azure Portalon.
+2. A keresési szolgáltatás áttekintő paneljén másolja ki az URL-címet. Ennek ilyen formájúnak kell lennie: `https://<service-name>.search.windows.net`.
+3. **(Ajánlott)** Engedélyezze a kulcs nélküli hozzáférést Microsoft Entra ID-val (RBAC) az alábbi 4. lépésben leírtak szerint — nincs szükség kulcsra. Az útmutató mintái indexeket hoznak létre/frissítenek, és dokumentumokat töltenek fel, amihez a **Search Service Contributor** és a **Search Index Data Contributor** szerepkör szükséges (kulcsalapú hitelesítés esetén pedig a **primary admin key** — nem a lekérdezési kulcs). Csak akkor, ha nem tud RBAC-t használni, nyissa meg a **Beállítások > Kulcsok** panelt, és másolja ki a **primary admin key** értékét.
+4. Index létrehozásához, adatok feltöltéséhez és keresés végrehajtásához kövesse a [Rövid útmutató](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) oldalon található lépéseket.
 
-## 4. lépés: Használja az Azure AI Search eszközöket
+## 4. lépés: Azure AI Search-eszközök használata
 
-Az Azure AI Search különböző eszközökkel integrálódik, hogy növelje a keresési képességeit. Használhatja az Azure CLI-t, a Python SDK-t, a .NET SDK-t és más eszközöket fejlettebb konfigurációk és műveletek elvégzéséhez.
+Az Azure AI Search számos eszközzel integrálható a keresési képességek bővítése érdekében. Speciális konfigurációkhoz és műveletekhez használhatja az Azure CLI-t, a Python SDK-t, a .NET SDK-t és más eszközöket.
 
-### Azure CLI használata
+### Az Azure CLI használata
 
-1. Telepítse az Azure CLI-t az utasítások szerint a [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) oldalon.
+1. Telepítse az Azure CLI-t az [Azure CLI telepítése](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) oldalon található utasításokat követve.
 2. Jelentkezzen be az Azure CLI-be a következő paranccsal:
 
    ```bash
    az login
    ```
-3. **(Ajánlott) Engedélyezze a kulcs nélküli hozzáférést Microsoft Entra ID-vel (RBAC):**
+3. **(Ajánlott) Kulcs nélküli hozzáférés engedélyezése Microsoft Entra ID-val (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Az Azure AI Search különböző eszközökkel integrálódik, hogy növelje a k
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    Az RBAC engedélyezésével az alábbi Python és .NET SDK minták `DefaultAzureCredential`-t használnak hitelesítésre, amely a helyi fejlesztés során az `az login` munkamenetet használja — adminisztrátori kulcs nem szükséges. Lásd: [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Ha az RBAC engedélyezve van, az alábbi Python- és .NET SDK-minták a `DefaultAzureCredential` használatával hitelesítenek, amely a helyi fejlesztés során az Ön `az login` munkamenetét használja — nincs szükség rendszergazdai kulcsra. Lásd: [Csatlakozás az Azure AI Searchhöz szerepkörökkel](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Tartalék) Kulcs alapú hitelesítés** — csak ha nem tudja használni az RBAC-ot, akkor tárolja a felügyelői kulcsot is:
+4. **(Tartalék megoldás) Kulcsalapú hitelesítés** — csak akkor, ha nem tud RBAC-t használni, tárolja a rendszergazdai kulcsot is:
 
-#### Tárolja az Azure AI Search végpontját és API-kulcsát környezeti változóként.
+#### Az Azure AI Search-példány végpontját és API-kulcsát is tárolja környezeti változókban.
 
    * **zsh / bash**
      ```bash
@@ -77,15 +77,15 @@ Az Azure AI Search különböző eszközökkel integrálódik, hogy növelje a k
      $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
      ```
 
-### Python SDK használata
+### A Python SDK használata
 
-1. Telepítse az Azure Cognitive Search klienskönyvtárat és az Azure Identity-t Pythonhoz:
+1. Telepítse a Pythonhoz készült Azure Cognitive Search ügyfélkönyvtárat és az Azure Identityt:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. Használja az alábbi Python kódot index létrehozására és dokumentumok feltöltésére:
+2. Index létrehozásához és dokumentumok feltöltéséhez használja a következő Python-kódot:
 
     ```python
     import os
@@ -124,74 +124,29 @@ Az Azure AI Search különböző eszközökkel integrálódik, hogy növelje a k
     search_client.upload_documents(documents)
     ```
 
-### .NET SDK használata
+### A .NET SDK használata
 
-1. Futtassa az alábbi parancsot index létrehozására és dokumentumok feltöltésére:
+1. A .NET 10 SDK-val futtassa a következő parancsot index létrehozásához és dokumentumok feltöltéséhez:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    Az alábbi .NET minta az `DefaultAzureCredential`-at használja, amely képes használni az Azure CLI bejelentkezését `az login` alatt helyi fejlesztéskor.
+    A .NET-minta a `DefaultAzureCredential` megoldást használja, amely a helyi fejlesztés során a `az login`-ból származó Azure CLI-bejelentkezést használhatja.
 
-2. Itt található az `AzureSearch.cs` .NET kódja:
+2. A rögzített csomagokkal, az index sémájával, a dokumentumok feltöltésével és az opcionális kulcsalapú hitelesítéssel kapcsolatban lásd az [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) fájlt.
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+Részletesebb információkért tekintse meg a következő dokumentációt:
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
-
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
-
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-Részletesebb információkért tekintse meg az alábbi dokumentációkat:
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [Foundry IQ (Azure AI Search)-szolgáltatás létrehozása](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Ismerkedés a Foundry IQ (Azure AI Search) szolgáltatással](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search)-eszköz ügynökök számára](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Összegzés
 
-Sikeresen beállította az Azure AI Search szolgáltatást az Azure portál használatával és integrált eszközökkel. Most már felfedezheti az Azure AI Search fejlettebb funkcióit és képességeit, hogy fokozza keresési megoldásait.
+Sikeresen beállította az Azure AI Searchöt az Azure Portal és integrált eszközök használatával. Most felfedezheti az Azure AI Search fejlettebb funkcióit és képességeit, és továbbfejlesztheti keresési megoldásait.
 
-További segítségért látogasson el az [Azure Cognitive Search documentation](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691) oldalra.
+További segítségért látogasson el a [Foundry IQ (Azure AI Search) dokumentációjához](https://learn.microsoft.com/azure/search/).
 
 ---
 

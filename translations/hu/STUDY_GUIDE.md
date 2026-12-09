@@ -1,236 +1,267 @@
-# AI Ügynökök Kezdőknek - Tanulmányi Útmutató
+# AI Agents for Beginners – Tanulmányi útmutató
 
-Használd ezt az útmutatót gyakorlati segédeszközként a tanfolyam során. Ez
-nem helyettesíti az órákat. Segít eldönteni, hogy hol kezdj, mire figyelj minden órában,
-és hogyan kötheted össze a gondolatokat egy kis működő ügynök demóba.
-
+Használd ezt az útmutatót gyakorlati segédletként a kurzus során. Nem
+helyettesíti a leckéket. Segít eldönteni, hol kezdd, mire
+figyelj az egyes leckékben, és hogyan kapcsolhatod össze az ötleteket egy kis működő ügynököt
+bemutató demóban.
 
 Ha először jársz itt, kezdd egyszerűen:
 
-1. Olvasd el a [Tanfolyam Beállítást](./00-course-setup/README.md).
-2. Teljesítsd a 01-06. órákat sorrendben.
-3. Tartson egy kis demó ötletet a fejedben tanulás közben.
-4. Minden óra után tedd fel a kérdést: "Mit tud most az ügynököm, amit
-   előtte nem tudott?"
+1. Olvasd el az alábbi útmutatót: [A kurzus beállítása](./00-course-setup/README.md).
+2. Végezd el a 01–06. leckét sorrendben.
+3. Tanulás közben tarts szem előtt egy egyszerű demóötletet.
+4. Minden lecke után kérdezd meg: „Mire képes most az ügynököm, amire
+   korábban nem volt képes?”
 
-## Egy Egyszerű Demó, Amit Érdemes Fejben Tartani
+## Egy egyszerű demóötlet
 
-Jó módszer az ügynökök tanulására, ha végigkövetünk egy demó ötletet a tanfolyamon.
+Az ügynökök megismerésének jó módja, ha egy demóötletet végigkövetsz a kurzuson.
 
-Példa demó: **egy tanfolyam segítő ügynök**.
+Példademó: **kurzussegítő ügynök**.
 
-A felhasználó azt kéri:
+A felhasználó ezt kéri:
 
-> "Meg akarom tanulni, hogyan használják az ügynökök az eszközöket. Találd meg a
-> megfelelő órákat, foglald össze, mit kell először elolvasnom, és adj nekem egy
+> „Szeretném megtanulni, hogyan használnak eszközöket az ügynökök. Keresd meg a megfelelő leckéket, foglald össze,
+> mit olvassak el először, és adj egy rövid gyakorlófeladatot.”
 
+Egy hagyományos chatbot a meglévő ismeretei alapján válaszol. Egy ügynök ennél többre képes:
 
+1. **Elolvashatja a kurzus fájljait vagy kereshet bennük** a megfelelő leckék megtalálásához.
+2. **Eszközöket használhat** a leckék linkjeinek, példáinak vagy kiegészítő anyagainak lekérésére.
+3. **Megtervezhet** egy rövid tanulási útvonalat ahelyett, hogy egyetlen hosszú választ adna.
+4. **Felhasználhatja a kontextust** az aktuális beszélgetésből, hogy a tanuló
+   céljára összpontosítson.
+5. **Megjegyezheti a hasznos preferenciákat** ha az alkalmazás támogatja a memóriát.
+6. **Nyomkövetési adatokat, hivatkozásokat vagy naplókat mutathat** hogy a felhasználó megérthesse, mi történt.
+7. **Biztonsági korlátokat alkalmazhat** kockázatos műveletek vagy érzékeny adatok használata előtt.
 
+Az egyes leckék tanulmányozásakor térj vissza ehhez a demóhoz, és kérdezd meg: milyen új képességgel
+bővítené ez a lecke?
 
-1. **Olvassa vagy keresse át a tanfolyam fájlokat**, hogy megtalálja a megfelelő órákat.
-2. **Használ eszközöket** az óralinkek, példák vagy kiegészítő anyagok lekérésére.
-3. **Tervez** egy rövid tanulási útvonalat ahelyett, hogy egy hosszú választ adna.
-4. **Használja az aktuális beszélgetés kontextusát**, hogy a tanuló céljára összpontosítson.
-5. **Emlékezik hasznos beállításokra**, ha az alkalmazás támogatja a memóriát.
-6. **Mutat nyomokat, idézeteket vagy naplókat**, hogy a felhasználó megértse, mi történt.
-7. **Alkalmaz védőintézkedéseket** mielőtt kockázatos műveletet hajtana végre vagy érzékeny adatokat használna.
+## Amit a kurzus végére felépíthetsz
 
-Ahogy tanulsz minden órát, térj vissza ehhez a demóhoz és kérdezd meg: milyen új képességet
-adna ez az óra?
+A kurzus végére képes leszel olyan ügynökrendszerek magyarázatára és építésére,
+amelyek ezeket az elemeket kombinálják:
 
-## Mire Törekszel
+| Elem | Közérthető jelentés | A demóban |
+|------|------------------------|-------------|
+| Modell | A felhasználó kérését értelmező következtető motor | Megérti, hogy a tanuló eszközhasználatról szóló leckéket szeretne |
+| Eszközök | Az ügynök által használható függvények, API-k, fájlok, böngészők vagy szolgáltatások | Keres a repóban vagy lekéri a leckék tartalmát |
+| Tudás | A válasz alátámasztására használt dokumentumok vagy adatok | A kurzus README fájljai és a leckeanyagok |
+| Kontextus | A következő modellhívásban szereplő információk | A felhasználó célja és az eszközök eredményei |
+| Memória | Későbbi felhasználásra elmentett információk | A tanuló a gyakorlati Python-példákat részesíti előnyben |
+| Tervezés | Nagyobb cél kisebb lépésekre bontása | Leckék keresése, összefoglalása, gyakorlás javaslata |
+| Orkesztráció | A munka elosztása eszközök, lépések vagy ügynökök között | Egy tervező meghív egy keresőeszközt, majd egy összefoglalót |
+| Megbízhatóság | Biztonság, védelem, kiértékelés és megfigyelhetőség | Naplózza az eszközhívásokat, és rákérdez a jelentős hatású műveletek előtt |
 
-A tanfolyam végére képes leszel elmagyarázni és felépíteni olyan ügynök rendszereket,
-amelyek az alábbi részeket kombinálják:
+## Modellek, szolgáltatók és bejelentkezés
 
-| Rész | Egyszerű magyarázat | A demóban |
-|------|---------------------|------------|
-| Modell | Az érvelő motor, amely értelmezi a felhasználó kérését | Megérti, hogy a tanuló eszközhasználati órákat akar |
-| Eszközök | Funkciók, API-k, fájlok, böngészők vagy szolgáltatások, amelyeket az ügynök használhat | Keres a repóban vagy lekéri az óra tartalmat |
-| Tudás | Dokumentumok vagy adatok, amelyekre a válasz alapul | Tanfolyami README fájlok és órák anyagai |
-| Kontextus | Az a információ, amely a következő modell hívásban szerepel | A felhasználó célja és az eszközök eredményei |
-| Memória | Későbbi használatra elmentett információ | A tanuló a gyakorlati Python példákat részesíti előnyben |
-| Tervezés | Egy nagyobb cél lépésekre bontása | Megtalálja az órákat, összefoglalja őket, gyakorlati feladatot javasol |
-| Szervezés | Munka irányítása eszközök, lépések vagy ügynökök között | Egy tervező hív egy kereső eszközt, majd egy összefoglalót |
-| Bizalom | Biztonság, védelem, értékelés és megfigyelhetőség | Naplózza az eszközhívásokat és megkérdezi a felhasználót fontos lépések előtt |
+A legtöbb felhőalapú Python-példa a **Microsoft Agent Framework (MAF)** keretrendszert használja a következővel:
+`FoundryChatClient` és egy modelltelepítéssel egy **Microsoft Foundry** projektben.
+Az ügynök kódja és eszközei az alkalmazásban vagy a notebook kernelében futnak; a következő meghívása:
+`as_agent()` nem hoz létre mentett Foundry-ügynököt. Néhány lecke közvetlenül az Azure
+OpenAI-t hívja a Responses API-n keresztül, míg a 17. lecke helyben fut a
+Foundry Local segítségével. Kövesd az egyes leckék előfeltételeit és az alábbi útmutatót: [A kurzus beállítása](./00-course-setup/README.md).
 
-## Modellek és Szolgáltatók
+A Foundry használatához jelentkezz be ezzel: `az login` ugyanabban a környezetben, mint a Jupyter
+kernel. Azure-előfizetéssel rendelkező személyes Microsoft-fiók is használható;
+nincs szükség munkahelyi vagy iskolai fiókra, illetve új bérlőre. A Foundry-projektnek
+a kiválasztott bérlőben és előfizetésben kell lennie, a bejelentkezett felhasználónak pedig rendelkeznie kell
+a következő szerepkörrel: **Foundry User** a projektben (korábban **Azure AI User**) vagy ezzel egyenértékű adatsíkbeli
+engedélyekkel. A kurzus beállítási útmutatója ismerteti a bérlő kiválasztását, az opcionális
+`AZURE_TENANT_ID`használatát, a szerepkörök hozzárendelését és a beállítás ellenőrzését.
 
-A tanfolyam kód példái a **Microsoft Agent Framework-öt (MAF)** használják és az
+A kurzus a fő SDK-függőségek verzióit itt rögzíti: [`requirements.txt`](../../requirements.txt).
+Egyes leckéknek külön előfeltételeik vannak. Például a 11. lecke munkafolyamata
+folyamaton belüli együttműködést mutat be, és nem igényli az A2A SDK-t; a külön rögzített
+függőségeket, vagyis az [opcionális A2A-követelményeket](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+csak akkor telepítsd, ha távoli A2A-ügynökhöz csatlakozol.
 
-egyesíti a csevegési választ, eszközhívást, multimodális bemenetet és állapotfüggő beszélgetéseket egyetlen API felületen. Csatlakozhatsz egy **Microsoft Foundry**
+Válassz szolgáltatót a lecke és a környezeted alapján:
 
+- **Microsoft Foundry** – az agent-framework notebookok elsődleges felhőalapú megoldása.
+- **Azure OpenAI** – egyes példák közvetlenül használják; a végpont és a telepítés
+  beállításai elkülönülnek a Foundry-projekt beállításaitól.
+- **Foundry Local** – modelleket futtat az eszközön egy OpenAI-kompatibilis API-n keresztül,
+  felhőprojekt nélkül. Lásd: [A kurzus beállítása](./00-course-setup/README.md).
+- **MiniMax** – opcionális OpenAI-kompatibilis szolgáltató egyes példákhoz.
 
-Amint haladsz az órákon, több szolgáltató közül választhatsz:
+A kurzus példái már nem használják a GitHub Models szolgáltatást, amely 2026 júliusában megszűnt, és
+nem támogatja a Responses API-t. A régebbi kibocsátási megjegyzések még említhetik
+az átállást.
 
+A következők összehasonlításához: **Foundry promptügynökök**, **hosztolt ügynökök**, és az opcionális
+**Microsoft Copilot harness** futtatókörnyezet, kezdd az alábbiakkal: [A 02. lecke ügynöktípusokat bemutató
+áttekintése](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+A harness egy promptügynökhöz választható futtatókörnyezet, nem külön ügynöktípus;
+továbbra is előzetes verzió, és éles munkaterhelésekhez nem ajánlott.
 
-- **Foundry Local** — a modelleket teljes egészében a készüléken futtató OpenAI-kompatibilis API (nincs felhő, nincs API kulcs). Ideális offline vagy költségmentes kísérletezéshez. Lásd a [Tanfolyam Beállítást](./00-course-setup/README.md).
+## Válaszd ki a tanulási útvonaladat
 
+Végighaladhatsz a teljes kurzuson sorrendben, vagy választhatsz egy útvonalat aszerint, hogy mit szeretnél
+építeni.
 
-
-
-## Válaszd ki a Tanulási Utadat
-
-Teljes egészében végigcsinálhatod a kurzust sorrendben, vagy kiválaszthatod az érdeklődési körödnek megfelelő utat.
-
-| Ha a célod az, hogy... | Kezdd ezzel | Aztán tanulj |
+| Ha az a célod, hogy... | Kezdd ezzel | Majd tanulmányozd |
 |-----------------------|------------|------------|
 | Megértsd, mik azok az ügynökök | 01, 02, 03 | 04, 05, 06 |
-| Készíts olyan ügynököt, amely eszközöket használ | 04 | 05, 07, 14 |
-| Építs egy RAG alapú ügynököt | 05 | 04, 06, 12 |
-| Tervezd meg az összetett munkafolyamatokat | 07 | 08, 09, 14 |
-| Értsd meg a többügynökös rendszereket | 08 | 07, 09, 11 |
-| Készülj fel az ügynökök éles bevetésére | 06, 10 | 12, 13, 16, 18 |
-| Telepítsd és skálázd az ügynököket Foundry-n | 10, 16 | 06, 13, 18 |
-| Fedezd fel a protokollokat és böngésző automatizálást | 11, 15 | 10, 18 |
+| Eszközöket használó ügynököt építs | 04 | 05, 07, 14 |
+| RAG-alapú ügynököt építs | 05 | 04, 06, 12 |
+| Többlépéses munkafolyamatokat tervezz | 07 | 08, 09, 14 |
+| Megértsd a többügynökös rendszereket | 08 | 07, 09, 11 |
+| Felkészítsd az ügynököket az éles használatra | 06, 10 | 12, 13, 16, 18 |
+| Ügynököket telepíts és skálázz a Foundryban | 10, 16 | 06, 13, 18 |
+| Helyi / elsősorban offline ügynököket építs | 17 | 04, 05, 11 |
+| Megismerd a protokollokat és a böngészőautomatizálást | 11, 15 | 10, 18 |
 
+Tipp: ha még új számodra az ügynökök világa, ne hagyd ki a 01–06. leckét. Ezek adják meg
+a kurzus további részéhez szükséges szókincset.
 
-szükséges szókincset a kurzus többi részéhez.
+## Útmutató leckénként
 
-## Óránkénti Útmutató
-
-| Óra | Amit megtanulsz | Próbáld ki az óra után |
+| Lecke | Amit megtanulsz | Próbáld ki a lecke után |
 |--------|----------------|---------------------------|
-| [01 - Bevezetés az AI Ügynökökbe](./01-intro-to-ai-agents/README.md) | Mi különbözteti meg az ügynököt egy egyszerű chatbot-tól. | Magyarázd el a demó ötletedet ügynökként, ne csak chat alkalmazásként. |
-| [02 - Ügynök Frameworkök](./02-explore-agentic-frameworks/README.md) | Hogyan segítenek a frameworkök a modellekben, eszközökben, állapotban és munkafolyamatokban. | Azonosítsd, a demód mely részeit kezelné egy framework. |
-| [03 - Ügynök Tervezési Minták](./03-agentic-design-patterns/README.md) | Gyakori minták az ügynök viselkedés tervezéséhez. | Vázold fel a felhasználói utat kódírás előtt. |
-| [04 - Eszközhasználat](./04-tool-use/README.md) | Hogyan hívnak eszközöket az ügynökök adatlekérésre vagy cselekvésre. | Határozz meg egy eszközt, amire a demódnak szüksége lenne. |
-| [05 - Ügynök RAG](./05-agentic-rag/README.md) | Hogyan alapozzák az ügynök válaszokat dokumentumokra vagy adatokra. | Döntsd el, milyen tudásforrást keressen a demód. |
-| [06 - Megbízható Ügynökök](./06-building-trustworthy-agents/README.md) | Hogyan adjunk hozzá védőintézkedéseket, felügyeletet és biztonságosabb viselkedést. | Adj hozzá egy szabályt, amikor az ügynöknek először a felhasználót kell megkérdeznie. |
-| [07 - Tervezés](./07-planning-design/README.md) | Hogyan bontanak nagyobb célokat kisebb lépésekre az ügynökök. | Írj egy háromlépéses tervet a demó kérésedhez. |
-| [08 - Többügynökös Tervezés](./08-multi-agent/README.md) | Mikor osszuk meg a munkát specializált ügynökök között. | Döntsd el, kell-e demódnak egy vagy több ügynök. |
-| [09 - Metakogníció](./09-metacognition/README.md) | Hogyan értékelhetik és javíthatják ki az ügynökök saját eredményüket. | Adj hozzá egy végső önellenőrzést az ügynök válasza előtt. |
-| [10 - AI Ügynökök Éles Használatban](./10-ai-agents-production/README.md) | Mi változik, amikor az ügynök demóból éles használatba lép. | Sorold fel, mit figyelnél: minőség, költség, válaszidő, hibák. |
-| [11 - Ügynök Protokollok](./11-agentic-protocols/README.md) | Hogyan kapcsolódnak az ügynökök eszközökhöz és más ügynökökhöz protokollokon keresztül. | Azonosítsd, hol könnyíthet meg egy szabványos protokoll az integrációt. |
-| [12 - Kontextus Tervezés](./12-context-engineering/README.md) | Hogyan válasszuk ki, vágjuk, izoláljuk és kezeljük a kontextust. | Döntsd el, mi kerüljön a promptba és mi maradjon ki. |
-| [13 - Ügynök Memória](./13-agent-memory/README.md) | Hogyan menthetnek az ügynökök hasznos információkat interakciók között. | Válassz ki egy biztonságos beállítást, amit a demó megjegyezhet. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Framework-specifikus építőelemek ügynökökhöz és munkafolyamatokhoz, valamint LangChain/LangGraph ügynökök hosztolása Microsoft Foundry-n. | Térképezd fel a demód lépéseit a framework fogalmakra. |
-| [15 - Számítógép Használó Ügynökök](./15-browser-use/README.md) | Hogyan lépnek interakcióba az ügynökök böngésző vagy UI felületekkel, valós példákkal, mint a Microsoft Project Opal. | Válassz egy böngészési feladatot, amihez még mindig szükség van felhasználói jóváhagyásra. |
-| [16 - Skálázható Ügynökök Telepítése](./16-deploying-scalable-agents/README.md) | Hogyan viszünk egy ügynököt prototípusról skálázható, megfigyelhető éles telepítésbe Microsoft Foundry-n (hosztolt ügynökök, modell irányítás, gyorsítótárazás, értékelő kapuk, füst tesztek). | Sorold fel azokat az éles üzemmel kapcsolatos kérdéseket, amikre demódnak még szüksége van: hosztolás, irányítás, költség, értékelés. |
-| [18 - AI Ügynökök Biztonsága](./18-securing-ai-agents/README.md) | Hogyan tegyük az ügynök tevékenységeket auditálhatóvá és hamisításbiztossá. | Döntsd el, mely műveletek legyenek naplózva vagy bizonylatoltak a demódban. |
+| [01 – Bevezetés az AI-ügynökökbe](./01-intro-to-ai-agents/README.md) | Miben különbözik egy ügynök egy egyszerű chatbottól. | Magyarázd el a demóötletedet ügynökként, ne csupán csevegőalkalmazásként. |
+| [02 – Ügynöki keretrendszerek](./02-explore-agentic-frameworks/README.md) | Hogyan segítenek a keretrendszerek a modellek, eszközök, állapotok és munkafolyamatok kezelésében, és miben különböznek a Microsoft ügynöktípusai. | Döntsd el, hogy a demódnak folyamaton belüli ügynökre, mentett promptügynökre, előzetes harness-futtatókörnyezetre vagy hosztolt ügynökre van-e szüksége. |
+| [03 – Ügynöki tervezési minták](./03-agentic-design-patterns/README.md) | Gyakori minták az ügynökök viselkedésének tervezéséhez. | Kódírás előtt vázold fel a felhasználói útvonalat. |
+| [04 – Eszközhasználat](./04-tool-use/README.md) | Hogyan hívnak meg az ügynökök eszközöket adatok beszerzéséhez vagy műveletek végrehajtásához. | Határozz meg egy eszközt, amelyre a demóügynöködnek szüksége lenne. |
+| [05 – Ügynöki RAG](./05-agentic-rag/README.md) | Hogyan alapozza meg a visszakeresés az ügynök válaszait dokumentumokkal vagy adatokkal. | Döntsd el, milyen tudásforrásban keressen a demód. |
+| [06 – Megbízható ügynökök](./06-building-trustworthy-agents/README.md) | Hogyan építhetsz be biztonsági korlátokat, felügyeletet és biztonságosabb viselkedést. | Adj meg egy szabályt arra, mikor kérdezzen először az ügynök a felhasználótól. |
+| [07 – A tervezés kialakítása](./07-planning-design/README.md) | Hogyan bontják az ügynökök kisebb lépésekre a nagyobb célokat. | Írj háromlépéses tervet a demóban szereplő kéréshez. |
+| [08 – Többügynökös rendszerek tervezése](./08-multi-agent/README.md) | Hogyan koordinálják a sorrendi függőségek és a párhuzamos szétosztó/összesítő munkafolyamatok a specializált ügynököket. | Döntsd el, hogy az ügynökök dolgozhatnak-e egymástól függetlenül, vagy egyiküknek meg kell kapnia a másik kimenetét. |
+| [09 – Metakogníció](./09-metacognition/README.md) | Hogyan vizsgálhatják felül és javíthatják az ügynökök a saját kimenetüket. | Adj hozzá egy végső önellenőrzést az ügynök válasza előtt. |
+| [10 – AI-ügynökök éles környezetben](./10-ai-agents-production/README.md) | Mi változik, amikor egy ügynök a demóból éles környezetbe kerül. | Sorold fel, mit figyelnél: minőség, költség, késleltetés, hibák. |
+| [11 – Ügynöki protokollok](./11-agentic-protocols/README.md) | Hogyan kapcsolja össze az MCP, az A2A és az NLWeb az ügynököket eszközökkel, adatokkal és más ügynökökkel. Az MCP-példák az aktuális 2.x Python SDK-t használják; a notebook munkafolyamata folyamaton belüli, a távoli A2A-függőségek pedig opcionálisak. | Azonosítsd, hol egyszerűsíthetné egy szabványos protokoll az integrációt, és különböztesd meg a helyi együttműködést a távoli A2A-kommunikációtól. |
+| [12 – Kontextustervezés](./12-context-engineering/README.md) | Hogyan válaszd ki, szűkítsd, különítsd el és kezeld a kontextust. | Döntsd el, mi kerüljön a promptba, és mi maradjon ki belőle. |
+| [13 – Ügynökmemória](./13-agent-memory/README.md) | Hogyan menthetnek el az ügynökök hasznos információkat az interakciók között. | Válassz egy biztonságosan tárolható preferenciát, amelyet a demód megjegyezhetne. |
+| [14 – Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Keretrendszer-specifikus építőelemek ügynökökhöz és munkafolyamatokhoz, valamint LangChain/LangGraph ügynökök hosztolása a Microsoft Foundryban. | Rendeld hozzá a demó lépéseit a keretrendszer fogalmaihoz. |
+| [15 – Számítógépet használó ügynökök](./15-browser-use/README.md) | Hogyan használhatnak az ügynökök böngészős vagy felhasználói felületeket, valós példákkal, például a Microsoft Project Opallal. | Válassz egy böngészős feladatot, amelyhez továbbra is felhasználói megerősítés kellene. |
+| [16 – Skálázható ügynökök telepítése](./16-deploying-scalable-agents/README.md) | Hogyan juttathatsz el egy ügynököt a prototípustól egy skálázható, megfigyelhető éles telepítésig a Microsoft Foundryban (hosztolt ügynökök, modellirányítás, gyorsítótárazás, kiértékelési kapuk, füsttesztek). | Sorold fel a demódhoz még szükséges éles üzemeltetési szempontokat: hosztolás, irányítás, költség, kiértékelés. |
+| [17 – Helyi AI-ügynökök létrehozása](./17-creating-local-ai-agents/README.md) | Hogyan építs elsősorban helyi működésre tervezett ügynököket, amelyek teljes egészében a gépeden futnak a Foundry Local és a Qwen segítségével (helyi eszközök, helyi RAG, helyi MCP). | Döntsd el, a demód mely részei maradjanak privátak és fussanak helyben. |
+| [18 – AI-ügynökök biztonságossá tétele](./18-securing-ai-agents/README.md) | Hogyan tehetők az ügynökök műveletei jobban auditálhatóvá, és hogyan válnak észlelhetővé az illetéktelen módosítások. | Döntsd el, a demód mely műveleteit kell naplózni vagy igazolással ellátni. |
 
-## Az Éles Ügynökök Validálása Füst Tesztekkel
+## Telepített ügynökök ellenőrzése füsttesztekkel
 
-Amikor telepítesz egy ügynököt (10. óra), egy **füst teszt** a legolcsóbb első
-ellenőrzés, hogy a telepítés valóban válaszol-e. Ez a repó készen álló katalógusokat tartalmaz
-a [tests/](./tests/README.md) alatt a 01, 04, 05 és 16. óra telepíthető ügynökeihez,
-összekötve az [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
-Action-nel. Futtasd őket az **Actions** fülről az ügynök telepítése után.
-A füst tesztek az első kapu — offline és online értékelés (10. és 16. óra)
+Amikor telepítesz egy ügynököt (16. lecke), egy **füstteszt** a legolcsóbb első
+ellenőrzés annak megállapítására, hogy a telepített ügynök valóban válaszol-e. Ez a repó futtatásra kész
+tesztgyűjteményeket tartalmaz az alábbi könyvtárban: [tests/](./tests/README.md) az alábbi leckék telepíthető ügynökeihez:
+01, 04, 05 és 16; ezek az alábbi
+[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
+Actionhöz kapcsolódnak. A lecke ügynökének telepítése után futtasd őket az **Actions** lapon.
+A füsttesztek az első ellenőrzési kaput jelentik — az offline és online kiértékelés (10. és 16. lecke)
+megmutatja, mennyire *jó* az ügynök.
 
+## Alapfogalmak kezdőknek
 
+### Eszközök
 
+Az eszköz olyasmi, amit az ügynök meghívhat a modellen kívüli munkavégzéshez. Egy jó eszköznek
+egyértelmű neve, szűk feladata, típusos bemenetei, kiszámítható kimenete és biztonságos
+hibakezelése van.
 
-
-
-Egy eszköz olyan dolog, amelyet az ügynök hívhat, hogy a modellen kívüli munkát végezzen. Egy jó eszköznek
-tiszta neve, szűk feladata, típusos bemenetei, kiszámítható kimenete és biztonságos hibakezelése van.
-
-A tanfolyam segítő demóban egy eszköz lehet:
+A kurzussegítő demóban egy eszköz lehet például:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
 - `create_practice_task(topic)`
 
-### RAG és Tudás
+### RAG és tudás
 
-A RAG segít az ügynöknek a forrásanyagból válaszolni a találgatás helyett. Ebben a
-tanfolyamban a forrásanyag lehet az órai README-k, kód példák vagy az órákból hivatkozott külső
-erőforrások.
+A RAG segít az ügynöknek forrásanyag alapján válaszolni találgatás helyett. Ebben a
+kurzusban a forrásanyag lehet a leckék README-fájlja, kódpélda vagy a leckékből hivatkozott külső
+erőforrás.
 
-Használj RAG-ot, ha a válasznak dokumentumokban, adatokban vagy aktuális
-projekt fájlokban kell megalapozottnak lennie.
+Használj RAG-ot, ha a választ dokumentumokra, adatokra vagy aktuális
+projektfájlokra kell alapozni.
 
 ### Tervezés
 
-A tervezés hasznos, ha a kérés több lépésből áll. Tartsd a terveket rövidnek és
-elég láthatónak ahhoz, hogy egy fejlesztő vagy felhasználó megvizsgálhassa.
+A tervezés akkor hasznos, ha a kérés több lépésből áll. A tervek legyenek rövidek és
+kellően átláthatók ahhoz, hogy egy fejlesztő vagy felhasználó ellenőrizhesse őket.
 
-A demóban egy terv lehet:
+A demóban egy terv például a következő lehet:
 
-1. Keress eszközhasználathoz kapcsolódó órákat.
-2. Foglald össze a legfontosabb órákat.
-3. Javasolj egy gyakorló feladatot.
+1. Keress eszközhasználattal kapcsolatos leckéket.
+2. Foglald össze a leginkább releváns leckéket.
+3. Javasolj egy gyakorlófeladatot.
 
 ### Kontextus
 
-A kontextus az, amit a modell éppen lát. Túl kevés kontextus hiányossá teszi az ügynököt
-fontos részletekben. Túl sok kontextus lassabbá, költségesebbé,
+A kontextus az, amit a modell éppen lát. Túl kevés kontextus esetén az ügynök
+elsiklaszthat fontos részletek felett. A túl sok kontextus lassabbá, költségesebbé
 vagy könnyebben összezavarhatóvá teheti az ügynököt.
 
-A jó kontextus-tervezés azt jelenti, hogy a következő modell híváshoz a megfelelő információt választod ki.
+A jó kontextustervezés azt jelenti, hogy a megfelelő információkat választod ki a következő
+modellhíváshoz.
 
+### Memória
 
+A memória későbbre elmentett információ. Ne ments el mindent. Csak akkor ments
+információt, ha hasznos, biztonságos, és könnyen frissíthető vagy törölhető.
 
+Például hasznos lehet megjegyezni, hogy „a tanuló a Python-példákat részesíti előnyben”.
+Az érzékeny személyes adatok megjegyzése általában nem jó ötlet.
 
-mentsd el, amelyek hasznosak, biztonságosak, és könnyen frissíthetők vagy törölhetők.
+### Értékelés és megfigyelhetőség
 
+Az értékelés azt kérdezi: jól cselekedett az ügynök?
 
-Például hasznos lehet megjegyezni, hogy "a tanuló a Python példákat részesíti előnyben".
-Általában nem célszerű érzékeny személyes adatokat megőrizni.
+A megfigyelhetőség azt kérdezi: láthatjuk, hogyan történt?
 
-### Értékelés és Megfigyelhetőség
+Éles környezetben működő ügynökök esetén kövesd nyomon a modellhívásokat, az eszközhívásokat, a visszakeresett kontextust,
+a késleltetést, a költségeket, a hibákat és a felhasználói visszajelzéseket.
 
-Az értékelés arra kérdez rá: az ügynök a helyes dolgot tette-e?
+### Bizalom és biztonság
 
-A megfigyelhetőség pedig arra: láthatjuk-e, hogyan történt?
+A megbízható ügynököknek többre van szükségük egy segítőkész promptnál. Használj minimális jogosultságú eszközöket,
+kérj emberi jóváhagyást a nagy hatású műveletekhez, szükség esetén maszkolj adatokat, és vezess naplókat vagy
+bizonylatokat azokról a műveletekről, amelyeket auditálni kell.
 
-Éles ügynökök esetén kövesd nyomon a modell hívásokat, eszköz hívásokat, előhívott kontextust,
-válaszidőt, költséget, hibákat és a felhasználói visszajelzéseket.
+## 15 perces áttekintési rutin
 
-### Bizalom és Biztonság
+Minden lecke után végezd el ezt a rutint:
 
-A megbízható ügynökök több kell, mint egy segítőkész prompt. Használj a lehető legkisebb jogosultságú eszközöket,
-emberi jóváhagyást a nagy hatású műveletek előtt, adatredakciót ahol szükséges, és naplókat vagy
-bizonylatokat az auditálandó műveletekhez.
+1. **Foglald össze a leckét egy mondatban.**
+2. **Nevezd meg az új ügynökképességet.** Például: eszközhasználat, visszakeresés,
+   tervezés, memória, megfigyelhetőség vagy biztonság.
+3. **Építsd be a kurzussegéd bemutatójába.** Mi változik most a bemutatóban?
+4. **Keresd meg a kockázatot.** Mi romolhat el, ha visszaélnek ezzel a képességgel?
+5. **Írj egy tesztkérdést.** Hogyan ellenőriznéd, hogy az ügynök jól viselkedik?
 
-## 15 perces Áttekintési Rutin
+## Gyors önellenőrzés
 
-Használd ezt a rutint minden óra után:
+Mielőtt továbblépnél, próbálj válaszolni ezekre a kérdésekre:
 
-1. **Foglald össze az órát egyetlen mondatban.**
-2. **Nevezd meg az új ügynök képességet.** Például: eszközhasználat, előhívás,
-   tervezés, memória, megfigyelhetőség, vagy biztonság.
-3. **Add hozzá a tanfolyam segítő demóhoz.** Mi változik most a demóban?
-4. **Találd meg a kockázatot.** Mi mehet félre, ha ezt a képességet rosszul használják?
-5. **Írj egy tesztkérdést.** Hogyan ellenőriznéd, hogy az ügynök jól viselkedik-e?
-
-## Gyors Önellenőrzés
-
-Mielőtt tovább mennél, próbáld megválaszolni ezeket a kérdéseket:
-
-1. Mit tud egy ügynök, amit egy sima chatbot maga nem tud?
+1. Mit tud megtenni egy ügynök, amire egy hagyományos chatbot önmagában nem képes?
 2. Melyik eszközre lenne először szüksége az ügynöködnek, és miért?
-3. Milyen tudásforrásra kell alapoznia az ügynök válaszának?
-4. Milyen kontextusnak kell szerepelnie a következő modell hívásban?
-5. Mit kell az ügynöknek megjegyeznie, és mit kell elkerülnie a tárolásban?
-6. Mikor kell az ügynöknek emberi jóváhagyást kérnie?
-7. Milyen naplók, nyomok vagy bizonylatok segítenének később az ügynök hibakeresésében vagy auditálásában?
+3. Milyen tudásforrásra kellene támaszkodnia az ügynök válaszának?
+4. Milyen kontextust kellene belefoglalni a következő modellhívásba?
+5. Mire kellene emlékeznie az ügynöknek, és mit kellene kerülnie a tárolásban?
+6. Mikor kellene az ügynöknek emberi jóváhagyást kérnie?
+7. Milyen naplók, nyomkövetések vagy bizonylatok segítenének később az ügynök hibakeresésében vagy auditálásában?
 
+## Javasolt zárófeladat
 
-## Javasolt záró feladat
+A kurzus végén készíts egy kis ügynököt, amely segít a tanulóknak eligazodni ebben a
+adattárban.
 
-A tanfolyam végén építs egy kis ügynököt, amely segít a tanulónak eligazodni ebben a
-tárolóban.
+Minimális változat:
 
-Minimális verzió:
-
-- Fogadjon témát a felhasználótól.
-- Keresse meg a legrelevánsabb leckéket.
-- Összefoglalja, mit kell először elolvasni.
+- Fogadjon el egy témát a felhasználótól.
+- Keresse meg a leginkább releváns leckéket.
+- Foglalja össze, mit érdemes először elolvasni.
 - Javasoljon egy gyakorlati feladatot.
-- Mutassa meg, mely leckefájlokat vagy hivatkozásokat használták.
+- Mutassa meg, melyik leckefájlokat vagy hivatkozásokat használta.
 
-Fejlettebb verzió:
+Bővített változat:
 
-- Emlékezzen a tanuló preferált programozási nyelvére.
-- Használjon egyszerű tervet a válaszadás előtt.
-- Adjon hozzá önellenőrző lépést a végső válasz előtt.
-- Naplózza az eszközhívásokat és a lekért forrásokat.
-- Kérje megerősítést, mielőtt megnyitja a böngészőt vagy UI automatizálási feladatokat indít.
+- Jegyezze meg a tanuló által előnyben részesített programozási nyelvet.
+- Válaszadás előtt használjon egyszerű tervet.
+- A végső válasz előtt végezzen önellenőrzést.
+- Naplózza az eszközhívásokat és a visszakeresett forrásokat.
+- Kérjen megerősítést a böngésző megnyitása vagy UI-automatizálási feladatok előtt.
 
-Ez egy kis, de valósághű módot ad eszközök, RAG, tervezés,
-kontextus, memória, megfigyelhetőség és bizalom gyakorlására egyetlen projektben.
+Ez egy kis, de életszerű módot kínál arra, hogy egy projektben gyakorold az eszközöket, a RAG-et, a tervezést,
+a kontextust, a memóriát, a megfigyelhetőséget és a bizalmat.
 
 ---
 

@@ -1,72 +1,72 @@
-[![Kuchunguza Mifumo ya Wakala wa AI](../../../translated_images/sw/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![Kuchunguza Miundo ya Mawakala wa AI](../../../translated_images/sw/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(Bonyeza picha hapo juu ili kutazama video ya somo hili)_
+> _(Bofya picha iliyo hapo juu ili kutazama video ya somo hili)_
 
-# Chunguza Mifumo ya Wakala wa AI
+# Chunguza Miundo ya Mawakala wa AI
 
-Mifumo ya wakala wa AI ni majukwaa ya programu yaliyoundwa kurahisisha uundaji, uenezi, na usimamizi wa mawakala wa AI. Mifumo hii hutoa kwa watengenezaji vipengele vilivyotengenezwa tayari, uzalishaji, na zana zinazorahisisha maendeleo ya mifumo tata ya AI.
+Miundo ya mawakala wa AI ni mifumo ya programu iliyoundwa kurahisisha uundaji, utumiaji na usimamizi wa mawakala wa AI. Miundo hii huwapa wasanidi programu vipengele, dhana za ufupishaji na zana zilizoundwa awali ambazo hurahisisha uundaji wa mifumo changamano ya AI.
 
-Mifumo hii husaidia watengenezaji kuzingatia vipengele vya kipekee vya programu zao kwa kutoa mbinu sanifu kwa changamoto za kawaida katika maendeleo ya wakala wa AI. Zinaboresha upanuzi, upatikanaji, na ufanisi katika ujenzi wa mifumo ya AI.
+Miundo hii huwasaidia wasanidi programu kuzingatia vipengele vya kipekee vya programu zao kwa kutoa mbinu sanifu za kukabiliana na changamoto za kawaida katika uundaji wa mawakala wa AI. Huboresha uwezo wa kupanuka, ufikivu na ufanisi katika ujenzi wa mifumo ya AI.
 
 ## Utangulizi 
 
-Somo hili litajumuisha:
+Somo hili litashughulikia:
 
-- Nini ni Mifumo ya Wakala wa AI na ni vipi huwasaidia watengenezaji kutimiza malengo yao?
-- Jinsi timu zinavyoweza kutumia mifumo hii kuunda haraka mifano ya mawakala, kuirudia, na kuboresha uwezo wa wakala wao?
-- Ni tofauti gani kati ya mifumo na zana zilizotengenezwa na Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Huduma ya Wakala ya Microsoft Foundry</a> na <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Mifumo ya Wakala wa Microsoft</a>)?
-- Je, naweza kuunganisha zana zangu za mazingira ya Azure moja kwa moja au ni lazima nitumie suluhisho huru?
-- Nini ni Huduma ya Wakala ya Microsoft Foundry na inanikumbatiaje?
-- Ni aina gani za wakala wa Microsoft zinakidhi mahitaji yako, na je, chombo cha Microsoft Copilot (tathmini) kinabadilisha runtime vipi?
+- Miundo ya Mawakala wa AI ni nini, na huwawezesha wasanidi programu kutimiza nini?
+- Timu zinawezaje kuitumia kutengeneza vielelezo vya awali, kurudia kwa haraka na kuboresha uwezo wa mawakala wao?
+- Kuna tofauti gani kati ya miundo na zana zilizoundwa na Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Huduma ya Mawakala ya Microsoft Foundry</a> na <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Mfumo wa Mawakala wa Microsoft</a>)?
+- Je, ninaweza kuunganisha zana zangu zilizopo za mfumo ikolojia wa Azure moja kwa moja, au nahitaji suluhisho zinazojitegemea?
+- Huduma ya Mawakala ya Microsoft Foundry ni nini, na inanisaidiaje?
+- Ni aina gani za mawakala wa Microsoft zinazokidhi mahitaji yako, na kiunzi cha Microsoft Copilot (hakikisho) hubadilishaje mazingira ya utekelezaji?
 
 ## Malengo ya kujifunza
 
-Malengo ya somo hili ni kusaidia kuelewa:
+Malengo ya somo hili ni kukusaidia kuelewa:
 
-- Nafasi ya Mifumo ya Wakala wa AI katika maendeleo ya AI.
-- Jinsi ya kutumia Mifumo ya Wakala wa AI kujenga mawakala wenye akili.
-- Uwezo muhimu unaotolewa na Mifumo ya Wakala wa AI.
-- Tofauti kati ya Mifumo ya Wakala wa Microsoft na Huduma ya Wakala ya Microsoft Foundry.
-- Jinsi ya kuchagua aina za wakala wa Microsoft kulingana na anayemiliki upangaji na runtime, na kutofautisha aina ya wakala kutoka kwa chombo cha Microsoft Copilot (tathmini).
+- Jukumu la Miundo ya Mawakala wa AI katika uundaji wa AI.
+- Jinsi ya kutumia Miundo ya Mawakala wa AI kujenga mawakala mahiri.
+- Uwezo muhimu unaowezeshwa na Miundo ya Mawakala wa AI.
+- Tofauti kati ya Mfumo wa Mawakala wa Microsoft na Huduma ya Mawakala ya Microsoft Foundry.
+- Jinsi ya kuchagua aina za mawakala wa Microsoft kulingana na anayesimamia upangaji na mazingira ya utekelezaji, na kutofautisha aina ya wakala na kiunzi cha Microsoft Copilot (hakikisho).
 
-## Nini ni Mifumo ya Wakala wa AI na wauwezesha watengenezaji kufanya nini?
+## Miundo ya Mawakala wa AI ni nini, na huwawezesha wasanidi programu kufanya nini?
 
-Mifumo ya AI ya jadi inaweza kusaidia kuunganisha AI katika programu zako na kuboresha programu hizi kwa njia zifuatazo:
+Miundo ya Jadi ya AI inaweza kukusaidia kuunganisha AI kwenye programu zako na kuziboresha kwa njia zifuatazo:
 
-- **Uthabiti wa binafsi**: AI inaweza kuchambua tabia na mapendeleo ya mtumiaji kutoa mapendekezo binafsi, maudhui, na uzoefu.
-Mfano: Huduma za matangazo kama Netflix hutumia AI kupendekeza filamu na vipindi kulingana na historia ya kuangalia, kuboresha ushiriki na kuridhika kwa mtumiaji.
-- **Uendeshaji na Ufanisi**: AI inaweza kusafirisha kazi zinazorudiwa, kurahisisha mtiririko wa kazi, na kuboresha ufanisi wa uendeshaji.
-Mfano: Programu za huduma kwa wateja hutumia roboti za mazungumzo zilizoendeshwa na AI kushughulikia maswali ya kawaida, kupunguza nyakati za majibu na kuachilia mawakala wa binadamu kwa masuala magumu zaidi.
-- **Uboreshaji wa Uzoefu wa Mtumiaji**: AI inaweza kuboresha uzoefu wa mtumiaji kwa ujumla kwa kutoa vipengele vyenye akili kama utambuzi wa sauti, usindikaji wa lugha asilia, na maandishi yanayotabiriwa.
-Mfano: Msaidizi wa mtandaoni kama Siri na Google Assistant hutumia AI kuelewa na kujibu amri za sauti, kufanya iwe rahisi kwa watumiaji kuwasiliana na vifaa vyao.
+- **Kubinafsisha**: AI inaweza kuchanganua tabia na mapendeleo ya watumiaji ili kutoa mapendekezo, maudhui na matumizi yaliyobinafsishwa.
+Mfano: Huduma za utiririshaji kama vile Netflix hutumia AI kupendekeza filamu na vipindi kulingana na historia ya kutazama, na hivyo kuongeza ushiriki na kuridhika kwa watumiaji.
+- **Uendeshaji otomatiki na Ufanisi**: AI inaweza kuendesha kazi zinazojirudia kiotomatiki, kurahisisha mtiririko wa kazi na kuboresha ufanisi wa shughuli.
+Mfano: Programu za huduma kwa wateja hutumia roboti za mazungumzo zinazotumia AI kushughulikia maswali ya kawaida, kupunguza muda wa kujibu na kuwaachia mawakala binadamu masuala changamano zaidi.
+- **Kuboresha Uzoefu wa Mtumiaji**: AI inaweza kuboresha uzoefu wa jumla wa mtumiaji kwa kutoa vipengele mahiri kama vile utambuzi wa sauti, uchakataji wa lugha asilia na maandishi ya kutabiri.
+Mfano: Wasaidizi pepe kama vile Siri na Google Assistant hutumia AI kuelewa na kujibu amri za sauti, na kurahisisha watumiaji kuwasiliana na vifaa vyao.
 
-### Hiyo yote inaonekana nzuri, kwanini tunahitaji Mifumo ya Wakala wa AI?
+### Yote hayo yanasikika vizuri, sivyo? Basi kwa nini tunahitaji Mfumo wa Mawakala wa AI?
 
-Mifumo ya wakala wa AI ni zaidi ya mifumo ya AI tu. Imeundwa kuwezesha uundaji wa mawakala wenye akili wanaoweza kuingiliana na watumiaji, mawakala wengine, na mazingira ili kufanikisha malengo maalum. Mawakala hawa wanaweza kuonyesha tabia ya kujitegemea, kufanya maamuzi, na kuendana na mabadiliko ya mazingira. Hebu tazame baadhi ya uwezo muhimu unaotolewa na Mifumo ya Wakala wa AI:
+Miundo ya Mawakala wa AI ni zaidi ya miundo ya AI pekee. Imeundwa kuwezesha uundaji wa mawakala mahiri wanaoweza kuwasiliana na watumiaji, mawakala wengine na mazingira ili kutimiza malengo mahususi. Mawakala hawa wanaweza kuwa na tabia ya kujitegemea, kufanya maamuzi na kuendana na hali zinazobadilika. Hebu tuangalie baadhi ya uwezo muhimu unaowezeshwa na Miundo ya Mawakala wa AI:
 
-- **Mshikamano na Uratibu wa Wakala**: Kuwezesha uundaji wa mawakala wengi wa AI wanaoweza kushirikiana, kuwasiliana, na kuratibu kutatua kazi ngumu.
-- **Uendeshaji wa Kazi na Usimamizi**: Kutoa mifumo ya kuendesha mtiririko wa kazi wenye hatua nyingi, kugawa kazi, na usimamizi wa kazi kwa nguvu kati ya mawakala.
-- **Uelewa wa Muktadha na Uboreshaji**: Kuwapa mawakala uwezo wa kuelewa muktadha, kuendana na mazingira yanayobadilika, na kufanya maamuzi kulingana na taarifa za wakati halisi.
+- **Ushirikiano na Uratibu wa Mawakala**: Huwezesha uundaji wa mawakala wengi wa AI wanaoweza kufanya kazi pamoja, kuwasiliana na kuratibu shughuli ili kutatua kazi changamano.
+- **Uendeshaji Otomatiki na Usimamizi wa Kazi**: Hutoa mbinu za kuendesha mtiririko wa kazi wenye hatua nyingi kiotomatiki, kukasimu kazi na kusimamia kazi kwa namna inayobadilika miongoni mwa mawakala.
+- **Uelewa wa Muktadha na Ubadilikaji**: Huwapa mawakala uwezo wa kuelewa muktadha, kuendana na mazingira yanayobadilika na kufanya maamuzi kulingana na taarifa za wakati halisi.
 
-Kwa kifupi, mawakala hukuwezesha kufanya zaidi, kuchukua uendeshaji hadi kiwango kingine, kuunda mifumo yenye akili zaidi inayoweza kuendana na kujifunza kutoka kwa mazingira yao.
+Kwa muhtasari, mawakala hukuwezesha kufanya mengi zaidi, kupeleka uendeshaji otomatiki katika hatua inayofuata na kuunda mifumo mahiri zaidi inayoweza kuendana na mazingira yake na kujifunza kutokana nayo.
 
-## Jinsi ya kuunda mfano haraka, kurudia, na kuboresha uwezo wa wakala?
+## Jinsi ya kutengeneza vielelezo vya awali, kurudia na kuboresha uwezo wa wakala kwa haraka?
 
-Hili ni eneo linalobadilika haraka, lakini kuna mambo yanayojumuika katika Mifumo mingi ya Wakala wa AI yanayoweza kusaidia kuunda mfano haraka na kurudia, ikiwemo vipengele vya moduli, zana za ushirikiano, na kujifunza wakati halisi. Hebu tuangalie haya:
+Hali hii inabadilika kwa kasi, lakini kuna mambo yanayofanana katika Miundo mingi ya Mawakala wa AI yanayoweza kukusaidia kutengeneza vielelezo vya awali na kuvirudia haraka, yaani vipengele vya moduli, zana za ushirikiano na kujifunza kwa wakati halisi. Hebu tuyachunguze:
 
-- **Tumia Vipengele vya Modular**: SDK za AI hutoa vipengele vilivyotengenezwa tayari kama vile viunganishi vya AI na Kumbukumbu, mwito wa kazi kwa kutumia lugha asilia au vidonge vya msimbo, templeti za maelekezo, na zaidi.
-- **Tumia Zana za Ushirikiano**: Buni mawakala wenye majukumu na kazi maalum, kuwaruhusu kupima na kuboresha mtiririko wa kazi ya ushirikiano.
-- **Jifunze Wakati Halisi**: Tekeleza mizunguko ya mrejesho ambapo mawakala hujifunza kwa kutoka kwa mwingiliano na kubadilisha tabia yao kwa nguvu.
+- **Tumia Vipengele vya Moduli**: SDK za AI hutoa vipengele vilivyoundwa awali kama vile viunganishi vya AI na Kumbukumbu, uitoaji wa vitendaji kwa kutumia lugha asilia au programu-jalizi za msimbo, violezo vya vidokezo na zaidi.
+- **Tumia Zana za Ushirikiano**: Buni mawakala wenye majukumu na kazi mahususi, ili kuwawezesha kujaribu na kuboresha mtiririko wa kazi wa ushirikiano.
+- **Jifunze kwa Wakati Halisi**: Tekeleza mizunguko ya maoni ambapo mawakala hujifunza kutokana na mwingiliano na kurekebisha tabia zao kwa namna inayobadilika.
 
-### Tumia Vipengele vya Modular
+### Tumia Vipengele vya Moduli
 
-SDK kama Microsoft Agent Framework hutoa vipengele vilivyotengenezwa tayari kama viunganishi vya AI, ufafanuzi wa zana, na usimamizi wa wakala.
+SDK kama vile Mfumo wa Mawakala wa Microsoft hutoa vipengele vilivyoundwa awali kama vile viunganishi vya AI, ufafanuzi wa zana na usimamizi wa mawakala.
 
-**Jinsi timu zinavyoweza kutumia haya**: Timu zinaweza kukusanya vipengele hivi haraka kuunda mfano wa utendaji bila kuanzia mwanzo, kuwezesha majaribio ya haraka na kurudia.
+**Jinsi timu zinavyoweza kuvitumia**: Timu zinaweza kuunganisha vipengele hivi haraka ili kuunda mfano-tumizi unaofanya kazi bila kuanza kutoka mwanzo, na hivyo kuwezesha majaribio na marudio ya haraka.
 
-**Jinsi inavyofanya kazi kwa vitendo**: Unaweza kutumia chagua yaliyotengenezwa tayari kutoa taarifa kutoka kwa maingizo ya mtumiaji, moduli ya kumbukumbu kuhifadhi na kurejesha data, na jenereta ya maelekezo kuingiliana na watumiaji, yote bila kuanzisha vipengele hivi kutoka mwanzo.
+**Jinsi inavyofanya kazi kwa vitendo**: Unaweza kutumia kichanganuzi kilichoundwa awali kutoa taarifa kutoka kwa ingizo la mtumiaji, moduli ya kumbukumbu kuhifadhi na kupata data, na jenereta ya vidokezo kuwasiliana na watumiaji, yote hayo bila kulazimika kuunda vipengele hivi kutoka mwanzo.
 
-**Mfano wa msimbo**. Hebu tazame mfano wa jinsi unavyoweza kutumia Microsoft Agent Framework pamoja na `FoundryChatClient` ili mfano ujibu maingizo ya mtumiaji kwa mwito wa zana:
+**Msimbo wa mfano**. Hebu tuangalie mfano wa jinsi unavyoweza kutumia Mfumo wa Mawakala wa Microsoft pamoja na `FoundryChatClient` ili modeli ijibu ingizo la mtumiaji kwa kuita zana:
 
 ``` python
 # Microsoft Agent Framework Python Example
@@ -107,17 +107,17 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Unachoweza kuona kutoka kwa mfano huu ni jinsi unavyoweza kutumia chagua iliyotengenezwa tayari kutoa taarifa muhimu kutoka kwa maingizo ya mtumiaji, kama asili, mwisho, na tarehe ya ombi la kuhifadhi tiketi ya ndege. Mbinu hii ya modular inakuwezesha kuzingatia mantiki ya juu.
+Mfano huu unaonyesha jinsi unavyoweza kutumia kichanganuzi kilichoundwa awali kutoa taarifa muhimu kutoka kwa ingizo la mtumiaji, kama vile mahali pa kuondoka, unakoenda na tarehe ya ombi la kuhifadhi nafasi ya ndege. Mbinu hii ya moduli hukuwezesha kuzingatia mantiki ya kiwango cha juu.
 
 ### Tumia Zana za Ushirikiano
 
-Mifumo kama Microsoft Agent Framework hurahisisha uundaji wa mawakala wengi wanaoweza kushirikiana.
+Miundo kama vile Mfumo wa Mawakala wa Microsoft hurahisisha uundaji wa mawakala wengi wanaoweza kufanya kazi pamoja.
 
-**Jinsi timu zinavyoweza kutumia haya**: Timu zinaweza kubuni mawakala wenye majukumu na kazi maalum, kuwaruhusu kupima na kuboresha mtiririko wa kazi ya ushirikiano na kuboresha ufanisi wa mfumo kwa jumla.
+**Jinsi timu zinavyoweza kuvitumia**: Timu zinaweza kubuni mawakala wenye majukumu na kazi mahususi, na hivyo kuwawezesha kujaribu na kuboresha mtiririko wa kazi wa ushirikiano na kuboresha ufanisi wa jumla wa mfumo.
 
-**Jinsi inavyofanya kazi kwa vitendo**: Unaweza kuunda timu ya mawakala ambapo kila wakala ana kazi maalum, kama vile urejeshaji wa data, uchambuzi, au kufanya maamuzi. Mawakala hawa wanaweza kuwasiliana na kushiriki taarifa kufanikisha lengo moja, kama kujibu swali la mtumiaji au kukamilisha kazi.
+**Jinsi inavyofanya kazi kwa vitendo**: Unaweza kuunda timu ya mawakala ambapo kila wakala ana kazi maalumu, kama vile kupata data, kuchanganua au kufanya maamuzi. Mawakala hawa wanaweza kuwasiliana na kushiriki taarifa ili kutimiza lengo la pamoja, kama vile kujibu swali la mtumiaji au kukamilisha kazi.
 
-**Mfano wa msimbo (Microsoft Agent Framework)**:
+**Msimbo wa mfano (Mfumo wa Mawakala wa Microsoft)**:
 
 ```python
 # Creating multiple agents that work together using the Microsoft Agent Framework
@@ -152,32 +152,32 @@ analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result
 print(analysis_result)
 ```
 
-Unavyoona katika msimbo uliotangulia ni jinsi unavyoweza kuunda kazi inayohusisha mawakala wengi wakifanya kazi pamoja kuchambua data. Kila wakala anatekeleza kazi maalum, na kazi inatekelezwa kwa kuratibu mawakala kufanikisha matokeo yanayotakiwa. Kwa kuunda mawakala waliobobea walio na majukumu maalum, unaweza kuboresha ufanisi na utendaji wa kazi.
+Msimbo uliotangulia unaonyesha jinsi unavyoweza kuunda kazi inayohusisha mawakala wengi wanaofanya kazi pamoja kuchanganua data. Kila wakala hutekeleza kazi mahususi, na kazi hiyo hutekelezwa kwa kuratibu mawakala ili kufikia matokeo yanayotarajiwa. Kwa kuunda mawakala mahususi wenye majukumu maalumu, unaweza kuboresha ufanisi na utendaji wa kazi.
 
-### Jifunze Wakati Halisi
+### Jifunze kwa Wakati Halisi
 
-Mifumo ya hali ya juu hutoa uwezo wa uelewa wa muktadha na uboreshaji wakati halisi.
+Miundo ya kina hutoa uwezo wa kuelewa na kuendana na muktadha kwa wakati halisi.
 
-**Jinsi timu zinavyoweza kutumia haya**: Timu zinaweza kutekeleza mizunguko ya mrejesho ambapo mawakala hujifunza kutoka kwa mwingiliano na kubadilisha tabia zao kwa nguvu, kuleta uboreshaji endelevu na utambuzi wa uwezo.
+**Jinsi timu zinavyoweza kuvitumia**: Timu zinaweza kutekeleza mizunguko ya maoni ambapo mawakala hujifunza kutokana na mwingiliano na kurekebisha tabia zao kwa namna inayobadilika, na hivyo kuboresha na kuboresha uwezo wao kila mara.
 
-**Jinsi inavyofanya kazi kwa vitendo**: Mawakala wanaweza kuchambua mrejesho wa mtumiaji, data ya mazingira, na matokeo ya kazi kusasisha msingi wa maarifa yao, kubadilisha algoriti za kufanya maamuzi, na kuboresha utendaji kwa muda. Mchakato huu wa kujifunza unaorudiwa hutoa mawakala uwezo wa kuendana na mabadiliko ya hali na mapendeleo ya watumiaji, kuongeza ufanisi wa mfumo kwa jumla.
+**Jinsi inavyofanya kazi kwa vitendo**: Mawakala wanaweza kuchanganua maoni ya watumiaji, data ya mazingira na matokeo ya kazi ili kusasisha hazina yao ya maarifa, kurekebisha algoriti za kufanya maamuzi na kuboresha utendaji kadiri muda unavyopita. Mchakato huu wa kujifunza kwa kurudia huwawezesha mawakala kuendana na hali zinazobadilika na mapendeleo ya watumiaji, na hivyo kuongeza ufanisi wa jumla wa mfumo.
 
-## Ni tofauti gani kati ya Mifumo ya Wakala wa Microsoft na Huduma ya Wakala ya Microsoft Foundry?
+## Kuna tofauti gani kati ya Mfumo wa Mawakala wa Microsoft na Huduma ya Mawakala ya Microsoft Foundry?
 
-Kuna njia nyingi za kulinganisha mbinu hizi, lakini hebu tazame baadhi ya tofauti kuu kwa kuzingatia muundo wao, uwezo, na matumizi yaliyolengwa:
+Kuna njia nyingi za kulinganisha mbinu hizi, lakini hebu tuangalie baadhi ya tofauti muhimu katika muundo, uwezo na matumizi yaliyolengwa:
 
-## Microsoft Agent Framework (MAF)
+## Mfumo wa Mawakala wa Microsoft (MAF)
 
-Microsoft Agent Framework hutoa SDK safi ya kujenga mawakala wa AI kwa kutumia `FoundryChatClient`. Inawaruhusu watengenezaji kuunda mawakala yanayotumia mifano ya Azure OpenAI yenye mwito wa zana uliowekwa ndani, usimamizi wa mazungumzo, na usalama wa kiwango cha biashara kupitia utambulisho wa Azure.
+Mfumo wa Mawakala wa Microsoft hutoa SDK za kuunda mawakala na mtiririko wa kazi wa mawakala wengi. `FoundryChatClient` huunganisha programu yako na utumiaji wa modeli katika mradi wa Foundry; hauundi wala kuchapisha wakala anayesimamiwa na Foundry. Msimbo na zana hutekelezwa katika mchakato unaoita, na utambulisho wa Azure hutoa ufikiaji bila funguo.
 
-**Matumizi**: Kujenga mawakala wa AI tayari kwa uzalishaji wenye matumizi ya zana, mtiririko wa kazi wenye hatua nyingi, na matukio ya ushirikiano wa biashara.
+**Matumizi**: Kujenga mawakala wa AI walio tayari kwa matumizi ya uzalishaji wenye matumizi ya zana, mtiririko wa kazi wa hatua nyingi na hali za ujumuishaji wa biashara.
 
-Hapa kuna baadhi ya dhana muhimu za msingi za Microsoft Agent Framework:
+Hapa kuna baadhi ya dhana muhimu za msingi za Mfumo wa Mawakala wa Microsoft:
 
-- **Mawakala**. Wakala huundwa kupitia `FoundryChatClient` na hupangwa kwa jina, maelekezo, na zana. Wakala anaweza:
-  - **Kusindika ujumbe wa mtumiaji** na kuzalisha majibu kwa kutumia mifano ya Azure OpenAI.
-  - **Kuita zana** moja kwa moja kulingana na muktadha wa mazungumzo.
-  - **Kushika hali ya mazungumzo** katika mwingiliano mingi.
+- **Mawakala**. `FoundryChatClient` ni mteja wa modeli. Kuita `provider.as_agent()` huunda wakala wa Agent Framework katika programu yako, aliyesanidiwa kwa jina, maagizo na zana. Wakala anaweza:
+  - **Kuchakata ujumbe wa watumiaji** na kutengeneza majibu kwa kutumia utumiaji wa modeli katika mradi wako wa Foundry.
+  - **Kuita zana** kiotomatiki kulingana na muktadha wa mazungumzo.
+  - **Kuendeleza mazungumzo** programu yako inapotumia tena mazungumzo yale yale.
 
   Hapa kuna kipande cha msimbo kinachoonyesha jinsi ya kuunda wakala:
 
@@ -196,11 +196,15 @@ Hapa kuna baadhi ya dhana muhimu za msingi za Microsoft Agent Framework:
         instructions="You are a helpful assistant.",
     )
 
-    response = await agent.run("Hello, World!")
-    print(response)
+    thread = agent.get_new_thread()
+    response = await agent.run("Hello, World!", thread=thread)
+    print(response.text)
+
+    follow_up = await agent.run("Can you expand on that?", thread=thread)
+    print(follow_up.text)
     ```
 
-- **Zana**. Mfumo unaunga mkono ufafanuzi wa zana kama kazi za Python ambazo wakala anaweza kuitumia moja kwa moja. Zana huandikishwa wakati wa kuunda wakala:
+- **Zana**. Mfumo huu unaunga mkono ufafanuzi wa zana kama vitendaji vya Python ambavyo wakala anaweza kuviita kiotomatiki. Zana husajiliwa wakati wa kuunda wakala:
 
     ```python
     def get_weather(location: str) -> str:
@@ -232,282 +236,246 @@ Hapa kuna baadhi ya dhana muhimu za msingi za Microsoft Agent Framework:
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Uunganisho wa Utambulisho wa Azure**. Mfumo hutumia `AzureCliCredential` (au `DefaultAzureCredential`) kwa uthibitisho salama usiohitaji funguo, kuondoa haja ya kusimamia funguo za API moja kwa moja.
+- **Ujumuishaji wa Utambulisho wa Azure**. Mfumo huu hutumia `AzureCliCredential` (au `DefaultAzureCredential`) kwa uthibitishaji salama usiotumia funguo, na hivyo kuondoa hitaji la kusimamia funguo za API moja kwa moja.
 
-## Huduma ya Wakala ya Microsoft Foundry
+## Huduma ya Mawakala ya Microsoft Foundry
 
-Huduma ya Wakala ya Microsoft Foundry (awali Huduma ya Wakala ya Azure AI) ni jukwaa linalodhibitiwa la kujenga, kuenea, na kupanua mawakala. Inahudumia mawakala wa haraka, wakala wenye sauti, na mawakala waliophatikana, na ina mifano na zana kutoka Microsoft Foundry.
+Huduma ya Mawakala ya Microsoft Foundry (hapo awali ilikuwa Huduma ya Mawakala ya Azure AI) ni jukwaa linalosimamiwa la kujenga, kutumia na kupanua mawakala. Inaunga mkono mawakala wa vidokezo, mawakala wa vidokezo vinavyotegemea sauti na mawakala wanaopangishwa, kwa kutumia modeli na zana zinazoungwa mkono na Microsoft Foundry.
 
-Foundry hutoa utambulisho, upanuzi, na uangalizi. Chaguo lako la aina ya wakala linaamuru kama Foundry ndio inaendesha upangaji au kama ukoendesha msimbo wa wakala mwenyewe.
+Foundry hutoa utambulisho, upanuzi na uwezo wa kuona kinachoendelea. Chaguo lako la aina ya wakala huamua kama Foundry itasimamia upangaji au itaendesha msimbo wako mwenyewe wa wakala.
 
-Kozi hii inatumia Microsoft Agent Framework pamoja na Huduma ya Wakala ya Foundry V2. Tangaza msimbo wako wa mfumo kama wakala aliyehifadhiwa ukitaka ujulikano unaosimamiwa na Foundry.
+Daftari kuu la Python huendesha wakala katika kernel yako na kutuma maombi kwenye Responses API ya mradi. Ili kuendesha wakala katika Foundry badala yake, unda wakala wa vidokezo unaosimamiwa, au peleka msimbo wa mfumo wako kama wakala anayepangishwa.
 
-Hali ya tathmini inategemea uwezo. Chombo cha Microsoft Copilot (tathmini) ni runtime chaguo, si hali ya huduma yote.
+### Unda wakala wa vidokezo unaosimamiwa
 
-Vipande vya SDK na dhana za thread/run hapa chini vinaonyesha API ya zamani ya Huduma ya Wakala, si stack ya API ya V2 Responses ya kozi. Tumia [nyaraka za sasa za wakala wa maelekezo](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents) kwa mfano huo. Mfano wa zamani huunda wakala mwenye zana iliyoamriwa na mtumiaji:
+Tofauti na `provider.as_agent()`, `project.agents.create_version()` huhifadhi ufafanuzi wenye matoleo katika mradi wako. Mfano huu hutumia usanidi kutoka [Usanidi wa Kozi](../00-course-setup/README.md). Huuliza msaidizi wa menyu maswali mawili katika mazungumzo yale yale, kisha huondoa mazungumzo na toleo lililoundwa.
 
 ```python
-import asyncio
-from azure.identity import DefaultAzureCredential
+import os
+from uuid import uuid4
+
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-# Define tool functions
-def get_specials() -> str:
-    """Provides a list of specials from the menu."""
-    return """
-    Special Soup: Clam Chowder
-    Special Salad: Cobb Salad
-    Special Drink: Chai Tea
-    """
-
-def get_item_price(menu_item: str) -> str:
-    """Provides the price of the requested menu item."""
-    return "$9.99"
-
-
-async def main() -> None:
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient.from_connection_string(
-        credential=credential,
-        conn_str="your-connection-string",
+load_dotenv()
+tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f"menu-host-{uuid4().hex[:8]}",
+        definition=PromptAgentDefinition(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            instructions="Answer questions about today's menu: clam chowder, Cobb salad and chai tea.",
+        ),
     )
-
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="Host",
-        instructions="Answer questions about the menu.",
-        tools=[get_specials, get_item_price],
-    )
-
-    thread = project_client.agents.create_thread()
-
-    user_inputs = [
-        "Hello",
-        "What is the special soup?",
-        "How much does that cost?",
-        "Thank you",
-    ]
-
-    for user_input in user_inputs:
-        print(f"# User: '{user_input}'")
-        message = project_client.agents.create_message(
-            thread_id=thread.id,
-            role="user",
-            content=user_input,
-        )
-        run = project_client.agents.create_and_process_run(
-            thread_id=thread.id, agent_id=agent.id
-        )
-        messages = project_client.agents.list_messages(thread_id=thread.id)
-        print(f"# Agent: {messages.data[0].content[0].text.value}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in ("What is today's soup?", "Which drink goes with it?"):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
 ```
 
-### Dhana za msingi
+### Unda wakala wa vidokezo ukitumia kiunzi cha Microsoft Copilot (hakikisho)
 
-Huduma ya Wakala ya Microsoft Foundry ina dhana zifuatazo kuu:
+Kiunzi hiki ni mazingira ya hiari ya utekelezaji kwa **wakala mpya wa vidokezo**, si aina nyingine ya wakala. Tekeleza [mfano wa kuunda na kuita kiunzi](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) kutoka kwenye mzizi wa hazina baada ya kukamilisha [Usanidi wa Kozi](../00-course-setup/README.md). Hutumia mwisho wa mradi na utumiaji wa modeli katika `.env`, huunda wakala wa vidokezo wenye jina la kipekee, humwita kupitia mteja wa Responses aliyowekewa upeo wa wakala, kisha hufuta mazungumzo na wakala.
 
-- **Wakala**. Huduma ya Wakala ya Microsoft Foundry inaunganisha na Microsoft Foundry. Ndani ya Microsoft Foundry, Wakala wa AI hufanya kama huduma ndogo "mwerevu" inayoweza kutumika kujibu maswali (RAG), kutekeleza vitendo, au kuendesha shughuli za kiotomatiki. Hufanikisha hili kwa kuunganisha nguvu za mifano ya AI ya kizazi pamoja na zana zinazomruhusu kufikia na kuingiliana na vyanzo vya data vya ulimwengu halisi. Hapa kuna mfano wa wakala:
+Mfano huu huomba kiunzi kiunde na kusoma ratiba ya safari ya kubuniwa katika nafasi yake ya kazi iliyotengwa. Zana za nafasi ya kazi zilizojengewa ndani zimewezeshwa kwa chaguomsingi, lakini upatikanaji wa modeli na zana hutegemea eneo la mradi na sera ya huduma. Mradi unahitaji jukumu la **Mtumiaji wa Foundry**, na modeli lazima iauni uwezo wa kufikiri na kuita zana katika eneo linalounga mkono kiunzi. Vipengele vya hakikisho vinaweza kubadilika, na Microsoft haipendekezi kiunzi cha Foundry cha hakikisho kwa matumizi ya uzalishaji. Kiunzi hiki kinahitaji mazungumzo mahususi na mwisho uliowekewa upeo wa wakala; usikibadilishe na mwisho wa Responses wa kiwango cha mradi au `previous_response_id`.
 
-    ```python
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="my-agent",
-        instructions="You are helpful agent",
-        tools=code_interpreter.definitions,
-        tool_resources=code_interpreter.resources,
-    )
-    ```
+### Peleka wakala anayepangishwa
 
-    Katika mfano huu, wakala huundwa na mfano `gpt-5-mini`, jina `my-agent`, na maelekezo `You are helpful agent`. Wakala ameandaliwa na zana na rasilimali kutekeleza kazi za tafsiri ya msimbo.
+Wakala anayepangishwa huendesha msimbo wa mfumo wako katika Foundry. Tofauti na mfano wa wakala wa vidokezo ulio hapo juu, njia hii hupakia na kupeleka msimbo wa programu na inahitaji jukumu la **Msimamizi wa Mradi wa Foundry**, mradi/modeli inayooana na masharti ya awali ya wakala anayepangishwa kama vile Application Insights. Fuata [mwongozo wa haraka wa wakala anayepangishwa](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) na [mfano wa Responses wa Mfumo wa Mawakala wa Microsoft](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) ili kupata mtiririko wa sasa wa mwanzo hadi mwisho wa kuunda, kupeleka, kuita na kusafisha.
 
-- **Thread na ujumbe**. Thread ni dhana nyingine muhimu. Inaonyesha mazungumzo au mwingiliano kati ya wakala na mtumiaji. Threads zinaweza kutumika kufuatilia maendeleo ya mazungumzo, kuhifadhi taarifa za muktadha, na kusimamia hali ya mwingiliano. Hapa kuna mfano wa thread:
+[Mpangishaji wa Responses wa LangGraph wa Somo la 14](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) unao tayari unaonyesha jinsi msimbo wa mfumo unavyoweza kutoa itifaki ya Responses ndani ya kifaa; peke yake, hauonyeshi utumiaji katika Foundry. Tazama [Somo la 16](../16-deploying-scalable-agents/README.md) kwa mifumo ya utumiaji wa uzalishaji.
 
-    ```python
-    thread = project_client.agents.create_thread()
-    message = project_client.agents.create_message(
-        thread_id=thread.id,
-        role="user",
-        content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
-    )
-    
-    # Ask the agent to perform work on the thread
-    run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
-    
-    # Fetch and log all messages to see the agent's response
-    messages = project_client.agents.list_messages(thread_id=thread.id)
-    print(f"Messages: {messages}")
-    ```
+### Dhana kuu
 
-    Katika msimbo uliotangulia, thread huundwa. Baadaye, ujumbe hutumwa kwenye thread. Kwa kuita `create_and_process_run`, wakala anaombwa kufanya kazi kwenye thread. Hatimaye, ujumbe huzimwa na kurekodiwa kuona jibu la wakala. Ujumbe unaonyesha maendeleo ya mazungumzo kati ya mtumiaji na wakala. Pia ni muhimu kuelewa kwamba ujumbe unaweza kuwa wa aina tofauti kama maandishi, picha, au faili, mfano ni kazi ya wakala ambayo imetokana na mfano wa picha au jibu la maandishi. Kama mtengenezaji programu, unaweza kutumia taarifa hii kusindika zaidi jibu au kuwasilisha kwa mtumiaji.
+- **Toleo la wakala**: modeli, maagizo na zana zilizohifadhiwa katika Foundry. Kurejelea wakala kwa jina huwezesha huduma kutumia ufafanuzi huo katika kila zamu.
+- **Mazungumzo**: historia ya upande wa huduma inayoshirikiwa na miito yote miwili. Kutumia tena kitambulisho chake huwezesha msaidizi wa menyu kuelewa “hicho” kinarejelea nini.
+- **Jibu**: matokeo ya zamu moja, ambayo yanaweza kujumuisha maandishi na miito ya zana. Soma `output_text` ili kupata jibu la maandishi.
 
-- **Inaunganishwa na Microsoft Agent Framework**. Huduma ya Wakala ya Microsoft Foundry hufanya kazi kwa ufanisi na Microsoft Agent Framework, maana yake unaweza kujenga mawakala kwa kutumia `FoundryChatClient` na kuyaeneza kupitia Huduma ya Wakala kwa matukio ya uzalishaji.
+Tazama [mwongozo wa haraka wa wakala wa vidokezo wa Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) kwa maelezo ya mzunguko wa huduma na mifano katika lugha nyingine.
 
-**Matumizi**: Huduma ya Wakala ya Microsoft Foundry imetengenezwa kwa programu za biashara zinazohitaji upatikanaji salama, upanuzi, na utekelezaji rahisi wa mawakala wa AI.
+**Matumizi**: Huduma ya Mawakala ya Microsoft Foundry imeundwa kwa ajili ya programu za biashara zinazohitaji utumiaji salama, unaoweza kupanuka na unaonyumbulika wa mawakala wa AI.
 
-## Tofauti kati ya mbinu hizi ni zipi?
+## Kuna tofauti gani kati ya mbinu hizi?
  
-Inaonekana kama kuna ulinganifu, lakini kuna tofauti za msingi kwa muundo, uwezo, na matumizi yaliyolengwa:
+Inaonekana kama zina mambo yanayofanana, lakini kuna tofauti muhimu katika muundo, uwezo na matumizi yaliyolengwa:
  
-- **Microsoft Agent Framework (MAF)**: Ni SDK tayari kwa uzalishaji wa kujenga mawakala wa AI. Inatoa API iliyopunguzwa kwa kuunda mawakala yenye mwito wa zana, usimamizi wa mazungumzo, na uunganishaji wa utambulisho wa Azure.
-- **Huduma ya Wakala ya Microsoft Foundry**: Ni jukwaa na huduma ya utekelezaji katika Microsoft Foundry kwa mawakala. Inatoa muunganisho wa moja kwa moja kwa huduma kama Azure OpenAI, Azure AI Search, Bing Search na utekelezaji wa msimbo.
+- **Mfumo wa Mawakala wa Microsoft (MAF)**: Ni SDK iliyo tayari kwa matumizi ya uzalishaji ya kujenga mawakala wa AI. Hutoa API iliyorahisishwa ya kuunda mawakala wenye uwezo wa kuita zana, kusimamia mazungumzo na kuunganishwa na utambulisho wa Azure.
+- **Huduma ya Mawakala ya Microsoft Foundry**: Ni jukwaa na huduma ya utumiaji katika Microsoft Foundry kwa ajili ya mawakala. Hutoa muunganisho uliojengewa ndani kwa huduma kama vile Azure OpenAI, Azure AI Search, Bing Search na utekelezaji wa msimbo.
  
-Bado huna uhakika ni ipi uichague?
+Bado hujui ni ipi ya kuchagua?
 
 ### Matumizi
  
-Tuarifu kama tunaweza kusaidia kwa kupitia baadhi ya matukio ya kawaida ya matumizi:
+Hebu tuone kama tunaweza kukusaidia kwa kupitia baadhi ya matumizi ya kawaida:
  
-> Q: Ninaenda kujenga programu za mawakala wa AI tayari kwa uzalishaji na nataka kuanza haraka
+> S: Ninaunda programu za mawakala wa AI za uzalishaji na ninataka kuanza haraka
 >
 
->A: Microsoft Agent Framework ni chaguo bora. Inatoa API rahisi, ya Pythonic kupitia `FoundryChatClient` inayokuwezesha kufafanua mawakala wenye zana na maelekezo kwa mistari michache tu ya msimbo.
+>J: Mfumo wa Mawakala wa Microsoft ni chaguo bora. Hutoa API rahisi ya mtindo wa Python kupitia `FoundryChatClient` inayokuwezesha kufafanua mawakala wenye zana na maagizo kwa kutumia mistari michache tu ya msimbo.
 
->Q: Ninahitaji utekelezaji wa kiwango cha biashara wenye uunganishaji wa Azure kama Search na utekelezaji wa msimbo
->
-> A: Huduma ya Wakala ya Microsoft Foundry ni chaguo bora. Ni huduma ya jukwaa inayotoa uwezo wa kujengwa wa mifano mingi, Azure AI Search, Bing Search na Azure Functions. Inafanya iwe rahisi kujenga mawakala yako katika Mlango wa Foundry na kuyapanua kwa wingi.
+>S: Ninahitaji utumiaji wa kiwango cha biashara wenye miunganisho ya Azure kama vile Search na utekelezaji wa msimbo
+
+> J: Microsoft Foundry Agent Service ndiyo inayofaa zaidi. Ni huduma ya jukwaa inayotoa uwezo uliojengewa ndani kwa miundo mingi, Azure AI Search, Bing Search na Azure Functions. Hurahisisha kuunda mawakala wako katika Foundry Portal na kuwasambaza kwa kiwango kikubwa.
  
-> Q: Nimechanganyikiwa bado, nipe chaguo moja tu
+> S: Bado nimechanganyikiwa, nipe chaguo moja tu
 >
-> A: Anza na Microsoft Agent Framework kujenga mawakala yako, kisha tumia Huduma ya Wakala ya Microsoft Foundry unapotaka kuyaeneza na kuyapanua katika uzalishaji. Njia hii inakuwezesha kuendelea kurudia uwekaji mantiki ya wakala wako huku ukipata njia wazi ya utekelezaji wa biashara.
+> J: Anza kwa kutumia Microsoft Agent Framework kuunda mawakala wako, kisha utumie Microsoft Foundry Agent Service unapohitaji kuwasambaza na kuwapanua katika mazingira ya uzalishaji. Mbinu hii hukuwezesha kuboresha haraka mantiki ya wakala wako huku ukiwa na njia iliyo wazi ya kuwasambaza kwa kiwango cha biashara.
  
-Tufupishe tofauti kuu katika jedwali:
+Hebu tufupishe tofauti kuu katika jedwali:
 
-| Mfumo | Mtazamo | Dhana za Msingi | Matumizi |
-| --- | --- | --- | --- | 
-| Microsoft Agent Framework | SDK iliyorahisishwa ya maajenti yenye kuwaita zana | Maajenti, Zana, Utambulisho wa Azure | Kujenga maajenti wa AI, matumizi ya zana, mtiririko wa kazi wa hatua nyingi |
-| Microsoft Foundry Agent Service | Mifano yenye kubadilika, usalama wa biashara, Uundaji wa Nambari, Kuitwa kwa Zana | Ugawaji, Ushirikiano, Usanidi wa Michakato | Utekelezaji wa maajenti wa AI uliolindwa, unaoweza kupanuka, na wenye kubadilika |
+| Mfumo | Lengo | Dhana Kuu | Matumizi |
+| --- | --- | --- | --- |
+| Microsoft Agent Framework | SDK ya wakala iliyorahisishwa yenye uwezo wa kuita zana | Mawakala, Zana, Azure Identity | Kuunda mawakala wa AI, matumizi ya zana, mtiririko wa kazi wa hatua nyingi |
+| Microsoft Foundry Agent Service | Miundo inayoweza kubadilika, usalama wa biashara, uzalishaji wa msimbo, kuita zana | Uwezo wa kurekebika, Ushirikiano, Uratibu wa Mchakato | Usambazaji salama, unaoweza kupanuliwa na unaobadilika wa mawakala wa AI |
 
-## Aina za maajenti za Microsoft kwa muhtasari
+## Aina za mawakala wa Microsoft kwa muhtasari
 
-Microsoft huainisha maajenti kulingana na jukwaa, kwa hivyo neno lile lile linaweza kuelezea chaguzi tofauti. Anza na swali moja: **nani anamiliki usanidi na mazingira ya utekelezaji — Microsoft au wewe?** Usanidi unamaanisha kuamua kinachotokea baadae: kuita mfano, kutumia zana, au kugawa kazi. Mazingira ya utekelezaji ni mazingira yanayotekeleza hatua hizo.
+Microsoft huainisha mawakala kulingana na jukwaa, kwa hiyo neno lilelile linaweza kuelezea chaguo tofauti. Anza kwa swali moja: **nani anamiliki uratibu na mazingira ya utekelezaji — Microsoft au wewe?** Uratibu humaanisha kuamua kitakachofuata: kuita modeli, kutumia zana au kukasimu kazi. Mazingira ya utekelezaji ni mazingira yanayotekeleza hatua hizo.
 
-Hifadhi swali hilo tofauti na aina za maajenti kulingana na tabia katika Somo la 01. Msaidizi wa kusafiri kulingana na lengo anaweza kutumia majukwaa tofauti ya Microsoft. Hapa, unachagua jinsi ya kujenga na kuendesha, si kubadilisha lengo lake. Kwanza amua ni kiasi gani cha utekelezaji wa maajenti unahitaji kumiliki, kisha linganisha chaguzi za jukwaa.
+Litofautishe swali hilo na aina za mawakala kulingana na tabia zilizo katika Somo la 01. Msaidizi wa usafiri anayeongozwa na lengo anaweza kutumia majukwaa kadhaa tofauti ya Microsoft. Hapa, unachagua jinsi ya kuunda na kuendesha wakala, si kubadilisha lengo lake. Kwanza amua ni kiasi gani cha utekelezaji wa wakala unachohitaji kumiliki, kisha linganisha chaguo za majukwaa.
 
 ### Microsoft 365 Copilot
 
-Ikiwa watumiaji wako wanafanya kazi katika Microsoft 365 Copilot, chagua kati ya kuongeza injini ya Copilot yenyewe au kuunganisha maajenti yenye injini yake. Mbinu zote mbili zinaweza kuweka maajenti mahali ambapo watu wanataka kufanya kazi; tofauti muhimu ni nani anayesimamia mifano na usanidi wake.
+Ikiwa watumiaji wako wanafanya kazi katika Microsoft 365 Copilot, chagua kati ya kupanua injini yenyewe ya Copilot na kuunganisha wakala mwenye injini yake mwenyewe. Mbinu zote mbili zinaweza kumweka wakala mahali ambapo watu hufanyia kazi; tofauti muhimu ni nani anayedhibiti modeli na uratibu wake.
 
-| Aina | Kilicho | Nani anafanya kazi | Jenge na |
+| Aina | Ni nini | Nani anayeiendesha | Jenga kwa kutumia |
 | --- | --- | --- | --- |
-| Maajenti wa maelezo | Huongeza maagizo yako, maarifa, na vitendo kwenye msanidi na mifano ya Copilot. Inapokea usalama wa Microsoft 365, uzingatiaji, na mahitaji ya AI Yenye Uwajibikaji. | Microsoft hufanya kazi ya injini ndani ya Microsoft 365. Hakuna uendeshaji wa maajenti wa ziada. | Agent Builder au Copilot Studio; Work IQ Dev Tools ni pendekezo la sasa kwa matukio yanayounga mkono pro-code. |
-| Maajenti wa injini zilizobinafsishwa | Hukuruhusu kuchagua mifano, usanidi, maarifa, na ujuzi kwa matukio tata, huru, au maajenti kwa maajenti. | Injini yako iliyochaguliwa hufanya kazi nje ya usanidi wa Copilot iliyojumuishwa. Suluhisho la kawaida linahitaji uendeshaji nje ya Microsoft 365; Copilot Studio hutoa chaguo la kusimamia. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+| Wakala wa tamko | Huongeza maagizo, maarifa na vitendo vyako kwenye kiratibu na modeli za Copilot. Hurithi mahitaji ya usalama, uzingatiaji na AI Inayowajibika ya Microsoft 365. | Microsoft huendesha injini katika Microsoft 365. Hakuna upangishaji wa ziada wa wakala. | Agent Builder au Copilot Studio; Work IQ Dev Tools ndiyo pendekezo la sasa kwa hali zinazotumika za uundaji wa kitaalamu wa msimbo. |
+| Wakala wa injini maalum | Hukuwezesha kuchagua modeli, uratibu, maarifa na ujuzi kwa hali changamano, zinazojitegemea au za wakala-kwa-wakala. | Injini uliyochagua huendeshwa nje ya uratibu uliojengewa ndani wa Copilot. Suluhisho maalum zinahitaji upangishaji nje ya Microsoft 365; Copilot Studio hutoa chaguo linalosimamiwa. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
 
-Usichague tu kwa kutumia programu ambapo maajenti yanakuwepo. Uzoefu wa Teams au Outlook hauimaanishi moja kwa moja maajenti wa maelezo. Ikiwa unahitaji mifano na usanidi wako nyuma ya uzoefu huo, fikiria maajenti wa injini zilizobinafsishwa badala yake. Kwa injini iliyobinafsishwa, pia unawajibika kuhakikisha suluhisho lako linakidhi mahitaji yake ya usalama, uzingatiaji, na AI Yenye Uwajibikaji.
+Usichague tu kulingana na programu ambayo wakala anaonekana ndani yake. Uzoefu wa Teams au Outlook haumaanishi moja kwa moja kwamba ni wakala wa tamko. Ikiwa unahitaji modeli na uratibu wako mwenyewe nyuma ya uzoefu huo, fikiria kutumia wakala wa injini maalum badala yake. Kwa injini maalum, pia una jukumu la kuhakikisha kwamba suluhisho lako linatimiza mahitaji yake ya usalama, uzingatiaji na AI Inayowajibika.
 
 ### Microsoft Foundry Agent Service
 
-Katika Azure, Foundry Agent Service hutoa chaguo kama hicho kati ya usanidi na nambari. Chagua maajenti wa maelezo wakati maagizo, mfano, na zana zinaelezea unachohitaji. Chagua maajenti wa kuendeshwa wakati programu yako inahitaji kutoa mfumo na usanidi.
+Katika Azure, Foundry Agent Service inatoa chaguo sawa kati ya usanidi na msimbo. Chagua wakala wa maelekezo wakati maagizo, modeli na zana zinaelezea unachohitaji. Chagua wakala mwenyeji wakati programu yako inahitaji kutoa mfumo na uratibu.
 
-| Aina | Kilicho | Nani anafanya kazi | Ichague wakati |
+| Aina | Ni nini | Nani anayeiendesha | Ichague wakati |
 | --- | --- | --- | --- |
-| Maajenti wa maelezo | Usanidi wa toleo la mfano, maagizo, na zana, yanayoitwa kupitia Responses API. | Foundry hufanya usanidi na mazingira ya utekelezaji. | Unataka njia ya haraka zaidi bila kupeleka nambari ya usanidi. |
-| Maajenti wa maelezo ya sauti | Maajenti wa sauti wa wakati halisi unaounganishwa kupitia Voice Live. | Foundry hushughulikia usanidi wa sauti. | Unahitaji mwingiliano wa maneno bila kuendesha usanidi wa sauti. |
-| Maajenti wa kuendeshwa | Nambari yako na mfumo wako, kama Microsoft Agent Framework au LangGraph, unaendesha ndani ya kontena. | Unamiliki mantiki ya maajenti; Foundry hutoa mwisho wa mawasiliano, utambulisho, upanuzi, na uangalizi. | Unahitaji mfumo wako, hali, kati, au usanidi wa maajenti wengi. Huu ni mwelekeo wa utekelezaji wa nambari za Agent Framework ya kozi hii. |
+| Wakala wa maelekezo | Usanidi wenye matoleo ya modeli, maagizo na zana, unaoombwa kupitia Responses API. | Foundry huendesha uratibu na mazingira ya utekelezaji. | Unataka njia ya haraka zaidi bila kusambaza msimbo wa uratibu. |
+| Wakala wa maelekezo wenye Microsoft Copilot harness (hakikisho) | Aina ileile ya wakala wa maelekezo, yenye mazingira ya hiari ya utekelezaji ya harness inayosimamiwa. | Foundry huendesha harness na eneo lake la kazi lililotengwa. | Unahitaji kazi za hatua nyingi za faili, zana au ujuzi zinazotumika na unakubali vizuizi vya hakikisho. |
+| Wakala wa maelekezo wa sauti | Wakala wa sauti wa wakati halisi uliounganishwa kupitia Voice Live. | Foundry husimamia uratibu wa sauti. | Unahitaji mawasiliano ya mazungumzo bila kupangisha uratibu wa sauti. |
+| Wakala mwenyeji | Msimbo na mfumo wako, kama vile Microsoft Agent Framework au LangGraph, unaoendeshwa kwenye kontena. | Wewe unamiliki mantiki ya wakala; Foundry hutoa mwisho wa huduma, utambulisho, upanuzi na uangalizi. | Unahitaji mfumo, hali, middleware au uratibu wa mawakala wengi wako mwenyewe. Hii ndiyo njia ya usambazaji ya msimbo wa Agent Framework wa kozi hii. |
 
-Kupigia Foundry simu hakuhitaji maajenti yaliyohifadhiwa. Piga Responses API moja kwa moja ikiwa programu yako inatoa mfano, maagizo, na zana kila ombi. Hifadhi chaguo hili tofauti na maajenti wa maelezo yaliyohifadhiwa: ufafanuzi wa maajenti huwa katika programu yako badala ya rasilimali ya maajenti ya Foundry yenye toleo.
+Kuita Foundry hakuhitaji wakala aliyehifadhiwa. Ita Responses API moja kwa moja ikiwa programu yako inatoa modeli, maagizo na zana kwa kila ombi. Litofautishe chaguo hili na wakala wa maelekezo aliyehifadhiwa: ufafanuzi wa wakala unaishi katika programu yako badala ya rasilimali ya wakala ya Foundry yenye matoleo.
 
 > [!NOTE]
-> Michakato ya maelezo ya Foundry (mtazamo wa awali) imestaafu tarehe 1 Desemba 2026. Tumia usanidi wa nambari kwa kutumia Microsoft Agent Framework badala yake. Msaafu huu hauathiri usanidi wa nambari katika maajenti wa kuendeshwa. Angalia [mwongozo wa uhamishaji wa mtiririko wa kazi](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+> Mitiririko ya kazi ya tamko ya Foundry (hakikisho) ilistaafishwa tarehe 1 Desemba 2026. Tumia uratibu unaotegemea msimbo kwa kutumia Microsoft Agent Framework badala yake. Kustaafishwa huku hakuathiri uratibu unaotegemea msimbo katika mawakala wenyeji. Tazama [mwongozo wa kuhamisha mtiririko wa kazi](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
 
-### Microsoft Copilot harness — mazingira ya utekelezaji, si aina mpya ya maajenti
+### Microsoft Copilot harness — mazingira ya utekelezaji, si aina mpya ya wakala
 
-Harness ni injini inayozunguka mfano ambayo inafanya mzunguko wa maajenti. **Microsoft Copilot harness (mtazamo wa awali)** huchagua hatua inayofuata wakati wa utekelezaji, huaita zana, huleta ujuzi, hufanya kazi na faili ndani ya sandbox, na huagiza kazi kwa maajenti mdogo. Microsoft hufanya mzunguko huo na sandbox; wewe unatoa maarifa, ujuzi, na zana.
+Harness ni injini inayozunguka modeli na kuendesha mzunguko wa wakala. **Microsoft Copilot harness (hakikisho)** huamua hatua inayofuata wakati wa utekelezaji, huita zana, hutumia ujuzi, hufanya kazi na faili katika mazingira ya majaribio yaliyotengwa, na hukasimu kazi kwa mawakala wasaidizi. Microsoft huendesha mzunguko na mazingira hayo yaliyotengwa; wewe hutoa maarifa, ujuzi na zana.
 
-**Katika Foundry (mtazamo wa umma)**, ulio tangazwa tarehe 28 Oktoba 2026, harness ni mazingira ya utekelezaji ya hiari kwa maajenti wa maelezo. Rasilimali yako hubaki kuwa maajenti wa maelezo, na bado unawaita kupitia Responses API. Kuchagua mazingira haya hayabadilishi maajenti yako kuwa maajenti wa kuendeshwa.
+**Katika Foundry (hakikisho la umma)**, iliyotangazwa tarehe 28 Oktoba 2026, harness ni mazingira ya hiari ya utekelezaji kwa mawakala wa maelekezo. Rasilimali yako hubaki kuwa wakala wa maelekezo, na bado unaiomba kupitia Responses API. Kuchagua mazingira haya ya utekelezaji hakubadilishi wakala wako kuwa wakala mwenyeji.
 
-Inaongeza zana za mfumo wa faili, shell, uvutaji wavuti, na maajenti mdogo, pamoja na zana za MCP zinazoungwa mkono na ujuzi unaotumika upya uliofungwa kama folda zenye `SKILL.md`. Kila mazungumzo hupata nafasi ya kazi iliyozuiliwa. Unganisha wazo hili na [utengenezaji wa muktadha katika Somo la 12](../12-context-engineering/README.md): ujuzi huwapa maajenti taratibu zinazoweza kutumika upya na muktadha wa kusaidia kazi zao.
+Inaongeza zana zilizojengewa ndani za mfumo wa faili, shell, uchukuaji wa wavuti na wakala msaidizi, pamoja na zana za MCP zinazotumika na ujuzi unaoweza kutumika tena uliopakiwa kama folda zenye `SKILL.md`. Kila mazungumzo hupata eneo tofauti la kazi lililotengwa. Unganisha wazo hili na [uhandisi wa muktadha katika Somo la 12](../12-context-engineering/README.md): ujuzi huipa wakala taratibu zinazoweza kutumika tena na muktadha saidizi wa kazi yake.
 
-**Katika Copilot Studio (mtazamo wa awali)**, harness ni mbadala wa harness ya kawaida. Elezea maajenti kwa lugha ya asili badala ya kuandika mada za mazungumzo waziwazi. Ujuzi unachukua nafasi ya zana za maelezo, hooks zinachukua nafasi ya mada, na mtafsiri wa nambari umejumuishwa. Kumbukumbu (mtazamo wa awali) huongeza muktadha kutoka mwingiliano uliopita; angalia [Somo la 13](../13-agent-memory/README.md) kwa dhana za msingi za kumbukumbu. Kujenga, kupima, kutathmini, na kutumia maajenti haya kunaweza kutumia Mikopo ya Copilot kupitia ankara za matumizi.
+**Katika Copilot Studio (hakikisho)**, harness ni mbadala wa harness ya kawaida. Eleza wakala kwa lugha ya kawaida badala ya kuandika mada dhahiri za mazungumzo. Ujuzi huchukua nafasi ya zana za maelekezo, hooks huchukua nafasi ya mada, na mkalimani wa msimbo amejengewa ndani. Kumbukumbu (hakikisho) huongeza muktadha kutoka kwa mawasiliano ya awali; kagua [Somo la 13](../13-agent-memory/README.md) ili upate dhana za msingi za kumbukumbu. Kuunda, kujaribu, kutathmini na kutumia mawakala hawa kunaweza kutumia Copilot Credits kupitia bili inayotegemea matumizi.
 
-Kagua mipaka ya mtazamo wa awali kabla ya kuchagua. Katika Foundry, chagua harness wakati wa kuunda maajenti; huwezi kubadilisha maajenti yaliyopo, na bring-your-own-model haitekelezwi. Katika Copilot Studio, pia unachagua wakati wa kuunda, lakini nyaraka za sasa zinaunga mkono kuunda maajenti yenye harness kutoka maajenti ya harness ya kawaida; kurejesha nyuma hakutekelezwiki. Usidharau kwamba majukwaa haya mawili yana chaguzi sawa za uhamishaji. Microsoft haipendekezi mtazamo wa harness wa Foundry kwa mzigo wa uzalishaji.
+Kagua mipaka ya hakikisho kabla ya kuichagua. Katika Foundry, chagua harness wakati tu wa kuunda wakala; huwezi kubadilisha wakala uliopo, na kutumia modeli yako mwenyewe hakutumiki. Katika Copilot Studio, pia unachagua wakati wa kuunda, lakini nyaraka za sasa zinaunga mkono kuunda wakala unaotumia harness kutoka kwa wakala wa harness ya kawaida; kuhamisha kurudi hakutumiki. Usidhani majukwaa hayo mawili yana chaguo sawa za uhamishaji. Microsoft haipendekezi harness ya Foundry ya hakikisho kwa mizigo ya kazi ya uzalishaji.
 
-### Nifae ipi?
+### Nichague ipi?
 
-> S: Maajenti yangu yako Teams au Outlook, na nataka Microsoft ichukue jukumu la kila kitu.
+> S: Wakala wangu anapatikana katika Teams au Outlook, na ninataka Microsoft iendeshe kila kitu.
 >
-> J: Chagua maajenti wa maelezo kutumia injini ya Microsoft 365 Copilot.
+> J: Chagua wakala wa tamko unaotumia injini ya Microsoft 365 Copilot.
 
-> S: Nataka maajenti wa haraka sana wa kusimamiwa Azure.
+> S: Ninataka wakala wa Azure unaosimamiwa kwa haraka zaidi.
 >
-> J: Anza na maajenti wa maelezo wa Foundry.
+> J: Anza na wakala wa maelekezo wa Foundry.
 
-> S: Maajenti wangu wa maelezo yanahitaji kazi za faili, zana, na ujuzi za hatua nyingi, na mtazamo wa awali uko sawa.
+> S: Wakala wangu wa maelekezo anahitaji kazi za hatua nyingi za faili, zana na ujuzi, na hakikisho linanifaa.
 >
-> J: Fikiria maajenti wa maelezo mwenye Microsoft Copilot harness (mtazamo wa awali).
+> J: Fikiria kutumia wakala wa maelekezo mwenye Microsoft Copilot harness (hakikisho).
 
-> S: Ninahitaji mfumo wangu, hali, kati, au usanidi wa maajenti wengi.
+> S: Ninahitaji mfumo, hali, middleware au uratibu wa mawakala wengi wangu mwenyewe.
 >
-> J: Chagua maajenti wa kuendeshwa wa Foundry.
+> J: Chagua wakala mwenyeji wa Foundry.
 
-> S: Ninahitaji mifano na usanidi wangu, lakini watumiaji wanakutana na maajenti kwenye Microsoft 365 Copilot.
+> S: Ninahitaji modeli na uratibu wangu mwenyewe, lakini watumiaji hukutana na wakala katika Microsoft 365 Copilot.
 >
-> J: Chagua maajenti wa injini zilizobinafsishwa.
+> J: Chagua wakala wa injini maalum.
 
-Kanuni ya kidole: **Unataka Microsoft ichukue akili? Maajenti wa maelezo au maajenti wa maelezo. Unahitaji kumiliki akili? Maajenti wa injini zilizobinafsishwa au maajenti wa kuendeshwa.** Hapa, "akili" inamaanisha usanidi, sio tu uchaguzi wa mfano.
+Kanuni ya jumla: **Unataka Microsoft iendeshe ubongo? Wakala wa tamko au wa maelekezo. Unahitaji kumiliki ubongo? Injini maalum au wakala mwenyeji.** Hapa, "ubongo" humaanisha uratibu, si kuchagua modeli pekee.
 
 ### Jaribio la maarifa
 
-**1. Je, Microsoft Copilot harness ni aina mpya ya maajenti?**
+**1. Je, Microsoft Copilot harness ni aina mpya ya wakala?**
 
 <details>
 <summary>Jibu</summary>
 
-Hapana. Ni chaguo la mazingira ya utekelezaji; maajenti wa maelezo wa Foundry hubaki maajenti wa maelezo.
+Hapana. Ni chaguo la mazingira ya utekelezaji; wakala wa maelekezo wa Foundry hubaki kuwa wakala wa maelekezo.
 </details>
 
-**2. Ni aina gani ya maajenti ya Foundry hupeleka nambari ya Microsoft Agent Framework?**
+**2. Ni aina gani ya wakala wa Foundry inayosambaza msimbo wa Microsoft Agent Framework?**
 
 <details>
 <summary>Jibu</summary>
 
-Maajenti wa kuendeshwa.
+Wakala mwenyeji.
 </details>
 
-**3. Ni aina gani ya maajenti ya Microsoft 365 hutumia msanidi wa Copilot mwenyewe?**
+**3. Ni aina gani ya wakala wa Microsoft 365 inayotumia kiratibu chenyewe cha Copilot?**
 
 <details>
 <summary>Jibu</summary>
 
-Maajenti wa maelezo.
+Wakala wa tamko.
 </details>
 
-## Je, naweza kuunganisha zana zangu zilizopo za Azure moja kwa moja, au ninahitaji suluhisho huru?
+## Je, ninaweza kuunganisha zana zangu zilizopo za mfumo ikolojia wa Azure moja kwa moja, au ninahitaji suluhisho zinazojitegemea?
 
-Jibu ni ndio, unaweza kuunganisha zana zako zilizopo za Azure moja kwa moja hasa na Microsoft Foundry Agent Service, kwani imejengwa kufanya kazi kwa urahisi na huduma nyingine za Azure. Kwa mfano, unaweza kuunganisha Bing, Azure AI Search, na Azure Functions. Pia kuna uunganisho wa kina na Microsoft Foundry.
+Jibu ni ndiyo, unaweza kuunganisha zana zako zilizopo za mfumo ikolojia wa Azure moja kwa moja hasa na Microsoft Foundry Agent Service, kwa kuwa imeundwa kufanya kazi bila mshono na huduma nyingine za Azure. Kwa mfano, unaweza kuunganisha Bing, Azure AI Search na Azure Functions. Pia kuna muunganisho wa kina na Microsoft Foundry.
 
-Microsoft Agent Framework pia huunganisha na huduma za Azure kupitia `FoundryChatClient` na utambulisho wa Azure, kukuwezesha kuitisha huduma za Azure moja kwa moja kutoka kwa zana za maajenti yako.
+Microsoft Agent Framework pia huunganishwa na huduma za Azure kupitia `FoundryChatClient` na Azure identity, na kukuwezesha kuita huduma za Azure moja kwa moja kutoka kwenye zana za wakala wako.
 
-## Sampuli za Nambari
+## Mifano ya Msimbo
 
+Kwa daftari la Foundry, kamilisha [usanidi wa kozi na ukaguzi wa kuingia](../00-course-setup/README.md#verify-your-setup). Daftari tofauti la Azure OpenAI huita modeli moja kwa moja; utekelezaji uliofaulu humo hauhakiki ufikiaji wa mradi wako wa Foundry.
+
+- Zoezi la Portal: [Unda wakala katika Microsoft Foundry](./azure-ai-foundry-agent-creation.md)
 - Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
+- Python: [Unda na uombe wakala wa maelekezo wa Foundry wenye Copilot harness (hakikisho)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [Sambaza wakala mwenyeji wa Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
 - Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Je, una maswali zaidi kuhusu Miundombinu ya Maajenti wa AI?
+## Una Maswali Zaidi kuhusu Mifumo ya Mawakala wa AI?
 
-Jiunge na [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kukutana na wanafunzi wengine, kuhudhuria saa za ofisi na kupata majibu ya maswali yako kuhusu Maajenti wa AI.
+Jiunge na [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria saa za msaada na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
 
-## Marejeleo
+## Marejeo
 
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Muhtasari wa Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Linganishwa la maajenti wa maelezo na maajenti wa injini zilizobinafsishwa katika Microsoft 365 Copilot</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Linganisha mawakala wa tamko na mawakala wa injini maalum wa Microsoft 365 Copilot</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Muhtasari wa Microsoft Foundry Agent Service</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Maajenti wa maelezo katika Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Tumia Microsoft Copilot harness na maajenti wa maelezo (mtazamo wa awali)</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Mawakala wa maelekezo katika Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Sambaza wakala mwenyeji</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Sampuli ya wakala mwenyeji wa Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Tumia Microsoft Copilot harness pamoja na mawakala wa maelekezo (hakikisho)</a>
 - <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Tangazo la Microsoft Copilot harness katika Foundry (28 Oktoba 2026)</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness katika Copilot Studio (mtazamo wa awali)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness katika Copilot Studio (hakikisho)</a>
 
-## Somo lililotangulia
+## Somo Lililopita
 
-[Utangulizi wa Maajenti wa AI na Matumizi ya Maajenti](../01-intro-to-ai-agents/README.md)
+[Utangulizi wa Mawakala wa AI na Matumizi ya Mawakala](../01-intro-to-ai-agents/README.md)
 
-## Somo lijalo
+## Somo Linalofuata
 
-[Kuelewa Mifumo ya Ubunifu wa Agentic](../03-agentic-design-patterns/README.md)
+[Kuelewa Miundo ya Usanifu wa Kiajenti](../03-agentic-design-patterns/README.md)
 
 ---
 

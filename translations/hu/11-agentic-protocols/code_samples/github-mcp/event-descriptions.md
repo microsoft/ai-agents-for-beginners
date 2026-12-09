@@ -1,183 +1,183 @@
-## Esemény neve: Építsd meg kód-alapú alkalmazásod a Microsoft Foundry Agent Service segítségével (EMEA/US ajánlat)
+## Esemény neve: Kódelső alkalmazás készítése a Microsoft Foundry Agent Service-szel (EMEA/USA-ajánlat)
 
 ## Leírás
 
-A Microsoft Foundry Agent Service egy zökkenőmentes szolgáltatás és SDK keverék, amely egyszerűsíti az erős, AI-alapú megoldások fejlesztését. Ebben az előadásban megtanulhatod, hogyan építhetsz saját kód-alapú AI ügynököt az Azure használatával, amely képes kérdésekre válaszolni, adatokat elemezni és külső adatforrásokat integrálni. Emellett komplexebb architektúrákat is megvizsgálunk, több ügynökkel, akik együtt dolgoznak.
+A Microsoft Foundry Agent Service szolgáltatás és SDK zökkenőmentes kombinációja, amely leegyszerűsíti a robusztus, mesterséges intelligenciára épülő megoldások fejlesztését. Ezen a foglalkozáson megtanulhatod, hogyan készíts saját, kódelső AI-ügynököt az Azure-ral, amely kérdésekre válaszol, adatelemzést végez, és külső adatforrásokat kapcsol össze. Összetettebb architektúrákat is megismerhetsz, köztük olyanokat, amelyekben több ügynök működik együtt.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Esemény neve: Üzleti folyamatok átalakítása több ügynökös AI-val a Semantic Kernel használatával
+## Esemény neve: Üzleti folyamatok átalakítása többügynökös AI-val a Semantic Kernel használatával
 
 ## Leírás
 
-Fedezd fel a több ügynökös AI rendszerek erejét élő bemutatókon és gyakorlati tanuláson keresztül minták, például csoportos csevegés, reflexió, választó és raj intelligencia használatával. Használd a Semantic Kernel Process Framework-t kritikus üzleti folyamatok automatizálására és skálázására, az ügyféltámogatástól a projektmenedzsmentig Python használatával.
+Ismerd meg a többügynökös AI-rendszerekben rejlő lehetőségeket élő bemutatókon és gyakorlati tanuláson keresztül, olyan mintákkal, mint a csoportos csevegés, a reflexió, a kiválasztó és a raj. Használd a Semantic Kernel Process Frameworköt a kritikus üzleti folyamatok automatizálására és méretezésére, az ügyfélszolgálattól a projektmenedzsmentig, Python használatával.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Esemény neve: Ügynök-alkalmazások építése AutoGen v0.4-gyel
+## Esemény neve: Ügynökalapú alkalmazások készítése az AutoGen v0.4-gyel
 
 ## Leírás
 
-Kezdjünk neki ügynökök és több ügynökös csapatok építésének az AutoGen v0.4 segítségével. Áttekintést kapsz az új AutoGen v0.4 architektúráról, és lépésről lépésre bemutatjuk, hogyan építhetsz több ügynökből álló csapatot webalapú felhasználói felülettel.
+Kezdj bele az ügynökök és többügynökös csapatok létrehozásába az AutoGen v0.4 használatával. Áttekintjük az új AutoGen v0.4 architektúrát, majd végigvezetünk azon, hogyan készíthetsz többügynökös csapatot webes felhasználói felülettel.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Esemény neve: AI ügynökök prototípusa GitHub modellekkel
+## Esemény neve: AI-ügynökök prototípus-készítése a GitHub Models használatával
 
 ## Leírás
 
-Köszönhetően a GitHub modelleknek, az első AI ügynököd megépítéséhez csak egy GitHub fiókra van szükséged! A GitHub Modellek tartalmaznak erőteljes modelleket, mint az OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 és sok más, amelyek kipróbálhatók a játszótéren vagy a kódodban.
-Ebben az előadásban megmutatjuk, hogyan lehet Pythonból kapcsolódni a GitHub Modellekhez, majd hogyan lehet ügynököket építeni népszerű Python csomagokkal, mint a PydanticAI, AutoGen és Semantic Kernel.
-Élőben is követheted GitHub Codespaces-ben, vagy a bemutató után bármikor kipróbálhatod a példákat magad is.
+A GitHub Modelsnek köszönhetően az első AI-ügynököd elkészítéséhez csak egy GitHub-fiókra van szükséged! A GitHub Models olyan nagy teljesítményű modelleket kínál, mint az OpenAI gpt-4.1, a DeepSeek-R1, a Llama-3.1 és még sok más, amelyeket kipróbálhatsz a játszótéren vagy a saját kódodban.
+Ezen a foglalkozáson bemutatjuk, hogyan csatlakozhatsz Pythonból a GitHub Modelshez, majd hogyan készíthetsz ügynököket olyan népszerű Python-csomagokkal, mint a PydanticAI, az AutoGen és a Semantic Kernel.
+Élőben is követheted a bemutatót a GitHub Codespacesben, vagy a foglalkozás után bármikor kipróbálhatod a példákat.
 
-> **Megjegyzés:** A GitHub Modellek elavultak (2026 júliusában megszűnnek). Ne használd a GitHub Modelleket új projektekhez — használj helyettük **Microsoft Foundry** modelleket.
+> **Megjegyzés az archivált felvételhez:** A GitHub Models 2026 júliusában megszűnt. Ez az esemény egy korábbi integrációt mutat be; jelenlegi projektekhez használd a **Microsoft Foundry** modelljeit.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Esemény neve: Ügynökök építése egy modellhadseregből az Azure AI modellkatalógusból
+## Esemény neve: Ügynökök készítése az Azure AI-modellkatalógus modellhadával
 
 ## Leírás
 
-Az Azure AI modellkatalógus széles választékot kínál különböző készségekkel és képességekkel rendelkező modellekből. Amíg egy "off the shelf" modell használatával gyorsan elindulhatsz, fejlettebb munkafolyamatok esetén a fejlesztők specializált modelleket is kihasználhatnak, hogy a választott keretrendszerükben hatékonyabban dolgozzanak. Ebben az előadásban áttekintjük a modellkatalógus kínálatát, és azt, hogyan építhetsz ügynököket, amelyek egy hadseregnyi modell tetején ülnek - mindezt anélkül, hogy vagyont költenél rá.
+Az Azure AI-modellkatalógus a modellek széles választékát kínálja, különféle készségekkel és képességekkel. Kezdetnek használhatsz egy kész modellt, de ahogy a fejlesztők egyre kifinomultabb munkafolyamatokat használnak, speciális modelleket is bevethetnek a választott keretrendszerükben végzett munka támogatására. Az előadásban áttekintjük a modellkatalógus kínálatát, és azt, hogyan készíthetsz olyan ügynököket, amelyek modellek egész hadára támaszkodnak – anélkül, hogy vagyonokba kerülnének.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Esemény neve: Több ügynökös API LangGraph és Azure Cosmos DB használatával
+## Esemény neve: Többügynökös API LangGraph és Azure Cosmos DB használatával
 
 ## Leírás
 
-A több ügynökös AI alkalmazások megjelenése átalakítja az intelligens rendszerek építését – de hogyan tervezhetők meg ezek a valós világban skálázhatóan és teljesítményt biztosítva? Ebben az előadásban részletesen bemutatunk egy gyártásra kész több ügynökös alkalmazást, amely LangGraph-gal készül az ügynökök összehangolására, FastAPI-val az API réteghez, és Azure Cosmos DB-vel, amely az állapotkezelés, vektor tárolás és tranzakciós adatok gerincét alkotja.
+A többügynökös AI-alkalmazások térnyerése átalakítja az intelligens rendszerek építésének módját – de hogyan tervezzük meg őket úgy, hogy a valós életben is méretezhetők és nagy teljesítményűek legyenek? Ezen a foglalkozáson alaposan megvizsgálunk egy éles környezetre kész többügynökös alkalmazást, amely az ügynökök koordinálásához LangGraphet, API-rétegként FastAPI-t, az állapotkezelés, a vektortárolás és a tranzakciós adatok háttereként pedig Azure Cosmos DB-t használ.
 
-Egy részletes kódbejárás során megmutatjuk, hogyan lehet egy ügynök által vezérelt munkafolyamatot tervezni és megvalósítani, amely zökkenőmentesen integrálja a lekérés-alapú generálást (RAG), memória tárolást és dinamikus állapotváltásokat. Megtanulhatod:
+Részletes kódismertetésen keresztül megmutatjuk, hogyan tervezhetsz és valósíthatsz meg ügynökvezérelt munkafolyamatot, amely zökkenőmentesen integrálja a visszakereséssel kiegészített generálást (RAG), a memória megőrzését és a dinamikus állapotátmeneteket. Az alábbi témákat érintjük:
 
-Az ügynökök együttműködését a strukturált érveléshez LangGraph segítségével
-Valós idejű csevegés előzmények tárolása Azure Cosmos DB-ben - ugyanaz az adatbázis, amely a ChatGPT gyorsan növekvő AI ügynök alkalmazás csevegéstörténetét kezeli
-Tudáskeresés vektoros kereséssel a Cosmos DB natív beágyazottság támogatásával
-FastAPI aszinkron képességei az interakciók reszponzívvá és skálázhatóvá tételéhez
-A végén világos tervrajzzal leszel felvértezve saját skálázható, felhőalapú több ügynökös alkalmazásaid építéséhez és telepítéséhez, amelyek kihasználják a modern AI és felhő infrastruktúra erejét. Legyél AI mérnök, felhőarchitekt vagy Python fejlesztő, ez az előadás gyakorlati ismereteket és bevált mintákat kínál a következő generációs AI-alapú alkalmazások felépítéséhez.
+Ügynökök együttműködése a LangGraph segítségével strukturált következtetéshez
+Csevegési előzmények valós idejű tárolása Azure Cosmos DB használatával – ugyanaz az adatbázis működteti a ChatGPT csevegési előzményeit, a történelem leggyorsabban növekvő AI-ügynökalkalmazásában
+Vektorkeresés a tudás visszakereséséhez a Cosmos DB natív beágyazási támogatásával
+A FastAPI aszinkron képességei a gyors válaszú és jól méretezhető interakciók biztosításához
+A foglalkozás végére világos tervvel rendelkezel majd saját, méretezhető, felhőnatív többügynökös alkalmazásaid létrehozásához és üzembe helyezéséhez, kihasználva a modern AI és a felhőinfrastruktúra erejét. Akár AI-mérnök, felhőarchitekt vagy Python-fejlesztő vagy, ez az előadás gyakorlati ismeretekkel és a gyakorlatban bevált mintákkal vértez fel az AI-alapú alkalmazások következő generációjának létrehozásához.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## Esemény neve: Az első AI ügynököd JS-ben a Microsoft Foundry Agent Service-szel
+## Esemény neve: Első AI-ügynököd JavaScriptben a Microsoft Foundry Agent Service-szel
 
 ## Leírás
 
-Tanuld meg, hogyan építheted meg első AI ügynöködet a Microsoft Foundry Agent Service JavaScript SDK-jával, egy teljesen menedzselt platformmal, amely megkönnyíti a fejlesztést. Megmutatjuk, hogyan állíthatod be, hogyan kapcsolhatók az eszközök, például az Azure AI Search, és hogyan telepíthetsz egy egyszerű kérdés-válasz ügynököt. Élő demó során megtapasztalhatod, hogyan egyszerűsíti az automatikus eszköz-meghívás és az állapotkezelés a folyamatot. Kezdőknek tökéletes, ez az előadás gyakorlati lépéseket és tippeket ad, hogy magabiztosan kezdhesd el AI ügynököd fejlesztését.
+Tanuld meg, hogyan készítheted el első AI-ügynöködet a Microsoft Foundry Agent Service JavaScript SDK-jával, egy teljes körűen felügyelt platformmal, amely egyszerűvé teszi a fejlesztést. Megmutatjuk, hogyan állítsd be, hogyan csatlakoztass olyan eszközöket, mint az Azure AI Search, és hogyan helyezz üzembe egy egyszerű kérdés-válaszoló ügynököt. Az élő bemutató során kiderül, hogyan egyszerűsíti a folyamatot az automatikus eszközhívás és a felügyelt állapot. Ez a kezdőknek szóló foglalkozás gyakorlati lépésekkel és tippekkel segít magabiztosan elindulni az AI-ügynökök világában.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Esemény neve: A promptolás az új szkriptezés: ismerkedj meg a GenAIScript-tel
+## Esemény neve: A promptolás az új szkriptelés: Ismerd meg a GenAIScriptet
 
 ## Leírás
 
-A jQuery egykor megkönnyítette a webfejlesztést azáltal, hogy elvonta a figyelmet az összetettségekről, lehetővé téve a fejlesztőknek, hogy inkább építsenek, mint a böngésző különcségeivel küzdjenek. Ma az AI fejlesztés hasonló kihívásokkal néz szembe. Folyamatosan új minták jelennek meg, és lépést tartani velük kimerítő lehet, főként az AI-eszközök – különösen az ügynöki jellegűek – egyre erőteljesebb és bonyolultabbá válásával. Mi lenne, ha a legmodernebb AI képességeket használnád fel egyszerű, jól ismert JavaScript absztrakciókon keresztül a feladatok automatizálására? Íme a GenAIScript – egy mód arra, hogy könnyedén integráld az AI-t munkafolyamataidba, a promptokat újrahasználható kódrészletekként kezelve. Ebben az előadásban megvizsgáljuk, hogyan teszi a GenAIScript az AI automatizációt olyan intuitívvá, mint a JavaScript írása, segítve ezzel az ismétlődő munkák egyszerűsítését mély AI ismeretek nélkül.
+A jQuery egykor leegyszerűsítette a webfejlesztést azáltal, hogy elrejtette a bonyolultságot, így a fejlesztők a böngészők különcségei elleni küzdelem helyett az építésre összpontosíthattak. Ma az AI-fejlesztés hasonló kihívással néz szembe. Folyamatosan jelennek meg új minták, és nehéz lehet lépést tartani velük, különösen, ahogy az AI-eszközök – főként az ügynökalapúak – egyre erősebbé és összetettebbé válnak. Mi lenne, ha egyszerű, ismerős JavaScript-absztrakciókkal használhatnád ki a legkorszerűbb AI-képességeket a feladatok automatizálására? Itt jön képbe a GenAIScript – egy módszer az AI munkafolyamatodba való könnyed integrálására, amely az utasításokat újrafelhasználható kódrészletként kezeli. Ebben az előadásban megvizsgáljuk, hogyan teszi a GenAIScript az AI-automatizálási ügynökök használatát olyan magától értetődővé, mint a JavaScript írása, és hogyan segít a repetitív munka egyszerűsítésében mély AI-szakértelem nélkül.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Esemény neve: Tudás-növelt ügynökök LlamaIndex.TS segítségével
+## Esemény neve: Tudással bővített ügynökök a LlamaIndex.TS használatával
 
 ## Leírás
 
-A LlamaIndex ismert arról, hogy megkönnyíti a Retrieval-Augmented Generation (RAG) építését, de keretrendszereink egyben ügynökök és több ügynökös rendszerek építését is egyszerűvé teszik! Ebben az előadásban bemutatjuk a Workflows-t, az alapvető építőkövünket az ügynöki rendszerek építéséhez, és megépítünk egy olyan ügynököt, amely RAG-et és más eszközöket használ.
+A LlamaIndex arról ismert, hogy megkönnyíti a visszakereséssel kiegészített generálás (RAG) létrehozását, de a keretrendszereink az ügynökök és többügynökös rendszerek építését is egyszerűvé teszik! Ezen a foglalkozáson bemutatjuk a Workflowst, az ügynökalapú rendszerek építésének alapvető építőelemét, majd létrehozunk egy ügynököt, amely RAG-ot és más eszközöket használ.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## Esemény neve: AI ügynökök Java-hoz Microsoft Foundry-val és GitHub Copilottal
+## Esemény neve: AI-ügynökök Java-hoz a Microsoft Foundry és a GitHub Copilot használatával
 
 ## Leírás
 
-Ebben az előadásban megmutatjuk, hogyan ágyazhatod be az előrehaladott AI ügynök képességeket Java alkalmazásaidba Microsoft Foundry segítségével, beleértve a projektcélok kitűzését, a modellekkel való kísérletezést és a skálázható, éles használatra kész megoldások biztonságos telepítését. Közben megtanulhatod, hogyan gyorsítja fel a kódolást és a promptok létrehozását a GitHub Copilot (IntelliJ-ben, VS Code-ban és Eclipse-ben), miközben a modellválasztás, finomhangolás és ügynöki munkafolyamatok bevált gyakorlatai felelősségteljes és hatékony fejlesztést biztosítanak. Legyen új vagy haladó az ügynöképítésben, ez az előadás felkészít arra, hogy a már ismert eszközökkel színvonalas élményeket nyújts.
+Ezen a foglalkozáson bemutatjuk, hogyan építhetsz be fejlett AI-ügynökképességeket Java-alkalmazásaidba a Microsoft Foundry használatával, többek között projektcélok beállításával, modellek kipróbálásával, valamint éles környezetre kész megoldások biztonságos, nagy léptékű üzembe helyezésével. Közben megtanulhatod, hogyan gyorsíthatja fel a kódolást és az utasítások létrehozását a GitHub Copilot (IntelliJben, VS Code-ban és Eclipse-ben), miközben a modellválasztás, a finomhangolás és az ügynökalapú munkafolyamatok bevált gyakorlatai felelős és hatékony fejlesztést biztosítanak. Akár most ismerkedsz az AI-ügynökökkel, akár fejlett ügynökkészítési technikákat keresel, a foglalkozás felkészít arra, hogy az általad már ismert eszközökkel új szintű élményeket nyújts.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Esemény neve: Java AI ügynökök építése LangChain4j és dinamikus munkamenetek segítségével
+## Esemény neve: Java AI-ügynökök készítése LangChain4j és dinamikus munkamenetek használatával
 
 ## Leírás
 
-Oldd fel az AI ügynökök potenciálját Java alkalmazásaidban LangChain4j és az Azure Container Apps (ACA) dinamikus munkameneteinek kombinálásával, amelyek Azure AI szolgáltatásokhoz kapcsolódnak. Ez az előadás egy gyakorlati példán keresztül mutatja be egy olyan ügynök építését, amely képes egy távoli környezettel együttműködni, beleértve a fájlkezelést is. Tanuld meg, hogyan definiálhatsz egyedi eszközöket, integrálhatod azokat az ügynöki munkafolyamatokba, és miként használhatod ki az Azure skálázható infrastruktúráját intelligens, dinamikus megoldások telepítésére.
+Használd ki az AI-ügynökökben rejlő lehetőségeket Java-alkalmazásaidban a LangChain4j és az Azure AI-szolgáltatásokhoz csatlakozó Azure Container Apps (ACA) dinamikus munkameneteinek kombinálásával. A foglalkozás egy gyakorlati példán keresztül mutatja be, hogyan készíthetsz olyan ügynököt, amely képes távoli környezettel – beleértve a fájlkezelést is – kapcsolatba lépni. Tanuld meg az egyéni eszközök meghatározását, az ügynökmunkafolyamatokba való integrálásukat, valamint az Azure méretezhető infrastruktúrájának használatát intelligens, dinamikus megoldások üzembe helyezéséhez.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Esemény neve: Felelőtlen AI ügynökök
+## Esemény neve: Felelőtlen AI-ügynökök
 
 ## Leírás
 
-Csatlakozz, miközben feltárjuk az AI ügynökök lehetséges kockázatait és megoldjuk a megbízható AI gyakorlatok beépítésének kihívását a konverzációs AI platformokba! Ez az előadás mélyebben belemegy a felelőtlen AI ügynökök példáiba – bemutatva elképesztő modellikulásokat, ellenséges jailbreakeket és egyéb kockázatokat, amelyek aláássák a bizalmat és megfelelőséget.
+Tarts velünk, miközben feltárjuk az AI-ügynökök lehetséges kockázatait, és megvizsgáljuk, hogyan építhetők be megbízható AI-gyakorlatok a társalgási AI-platformokba! Ez a foglalkozás a felelőtlen AI-ügynökök példáit járja körül, megdöbbentő példákat mutatva be a modellhibákra, a rosszindulatú jailbreak-támadásokra és más, a bizalmat és a megfelelőséget aláásó kockázatokra.
 
-Bemutatjuk a Microsoft csúcstechnológiás, megbízható AI eszközeit, beleértve a tartalomszűrőket, vörös csapat stratégiákat és értékeléseket – élő demókkal az AI ügynökök felelős és felelőtlen viselkedéséről, amelyeket nehéz lesz elhinni.
+Megismerjük a Microsoft megbízható AI-t támogató, legkorszerűbb eszközeit, köztük a tartalomszűrőket, a red teaming stratégiákat és az értékeléseket – élő bemutatókkal az AI-ügynökök hihetetlenül felelős és felelőtlen viselkedéséről.
 
-🔥 Amit magaddal vihetsz:
-✅ Hogyan ismerd fel és hogyan mérsékeld az AI kockázatokat még azelőtt, hogy kihasználnák őket
-✅ Hogyan használd az Azure AI Content Safety-t a kockázatos viselkedés felismerésére és mérséklésére
-✅ A titkos recept az AI ügynökök megbízhatóságának biztosításához
+🔥 Amit magaddal viszel:
+✅ Hogyan ismerd fel és enyhítsd az AI-kockázatokat, mielőtt kihasználhatnák őket
+✅ Hogyan telepítsd az Azure AI Content Safety szolgáltatást a kockázatos viselkedés észlelésére és enyhítésére
+✅ A megbízható AI-ügynökök titkos receptje
 
-Készülj fel egy izgalmas, nagy tétű AI drámával teli előadásra és kötelező stratégiákra, hogy az AI-d a történelem helyes oldalán maradjon. Ne csak AI-t építs – építs AI-t, amely számít!
+Készülj fel egy izgalmas, nagy tétekkel járó AI-drámával és nélkülözhetetlen stratégiákkal teli foglalkozásra, amely segít, hogy AI-rendszered a történelem jó oldalán maradjon. Ne csak AI-t építs – építs olyat, ami számít!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Esemény neve: Építsd meg kód-alapú alkalmazásod a Microsoft Foundry Agent Service segítségével (.NET)
+## Esemény neve: Kódelső alkalmazás készítése a Microsoft Foundry Agent Service-szel (.NET)
 
 ## Leírás
 
-A Microsoft Foundry Agent Service egy zökkenőmentes szolgáltatás és SDK keverék, amely egyszerűsíti az erős, AI-alapú megoldások fejlesztését. Ebben az előadásban megtanulhatod, hogyan építhetsz saját kód-alapú AI ügynököt Azure és C# használatával, amely képes kérdésekre válaszolni, adatokat elemezni és külső adatforrásokat integrálni. Emellett komplexebb architektúrákat is megvizsgálunk, több ügynökkel, akik együtt dolgoznak.
+A Microsoft Foundry Agent Service szolgáltatás és SDK zökkenőmentes kombinációja, amely leegyszerűsíti a robusztus, mesterséges intelligenciára épülő megoldások fejlesztését. Ezen a foglalkozáson megtanulhatod, hogyan készíts saját, kódelső AI-ügynököt az Azure és a C# használatával, amely kérdésekre válaszol, adatelemzést végez, és külső adatforrásokat kapcsol össze. Összetettebb architektúrákat is megismerhetsz, köztük olyanokat, amelyekben több ügynök működik együtt.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## Esemény neve: AI ügynökök + Aspire
+## Esemény neve: AI-ügynökök + Aspire
 
 ## Leírás
 
-Ebben az előadásban megosztunk néhány legizgalmasabb fejlesztést a .NET platform körül az ügynökökkel kapcsolatban. Fedezd fel a .NET jelenlegi állapotát, beleértve az új funkciókat és fejlesztéseket. Ismerd meg a hatékony AI ügynök képességeket. És élő kódolást is végzünk ügynökökkel és Aspire-rel.
+Ezen a foglalkozáson megosztjuk az ügynökökkel kapcsolatos legizgalmasabb fejlesztéseket a .NET-platformon. Ismerd meg a .NET jelenlegi állapotát, új funkcióit és fejlesztéseit. Fedezd fel az AI-ügynökök hatékony képességeit. Emellett élőben is kódolunk az ügynökök és az Aspire használatával.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Esemény neve: Semantic Kernel C#-ban több ügynökös AI alkalmazások építéséhez Azure Cosmos támogatással
+## Esemény neve: Többügynökös AI-alkalmazások készítése C#-ban a Semantic Kernel és az Azure Cosmos használatával
 
 ## Leírás
 
-Végigvezetünk egy több ügynökös alkalmazáson C#-ban, amely a Semantic Kernel keretrendszerre épül. Megérted az ügynöki alkalmazások mögött álló fogalmakat, az implementáció részleteit és finomságait, és megtanulod, hogyan integrálhatod az Azure Cosmos DB-t mint adatbázist különböző felhasználási esetekhez.
+Végigvezetünk egy olyan C#-ban készült többügynökös alkalmazáson, amely a Semantic Kernel keretrendszerre épül. Megismered az ügynökalapú alkalmazások mögött meghúzódó alapelveket és a megvalósítás részleteit, beleértve az apróbb finomságokat is, valamint azt, hogyan integrálhatod az Azure Cosmos DB-t különféle felhasználási esetek adatbázisaként.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>

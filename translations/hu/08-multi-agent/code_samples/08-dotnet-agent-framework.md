@@ -1,47 +1,51 @@
-# 🤝 Vállalati Többügynökös Munkafolyamat Rendszerek (.NET)
+# 🤝 Vállalati többügynökös munkafolyamat-rendszerek (.NET)
 
-## 📋 Tanulási Célok
+## 📋 Tanulási célok
 
-Ez a jegyzetfüzet bemutatja, hogyan építsünk kifinomult vállalati szintű többügynökös rendszereket a Microsoft Agent Framework használatával .NET-ben az Azure OpenAI-val (Responses API). Megtanulod, hogyan koordinálj több, specializált ügynököt, amelyek strukturált munkafolyamatokon keresztül együtt dolgoznak, kihasználva a .NET vállalati funkcióit a gyártásra kész megoldásokhoz.
+Ez a jegyzetfüzet bemutatja, hogyan építhetők kifinomult, vállalati szintű többügynökös rendszerek a Microsoft Agent Framework for .NET és a Microsoft Foundry (Responses API) használatával. Megtanulod, hogyan hangolhatsz össze több, egymással strukturált munkafolyamatokon keresztül együttműködő, specializált ügynököt, kihasználva a .NET vállalati funkcióit az éles használatra kész megoldásokhoz.
 
-**Az általad építendő vállalati többügynökös képességek:**
-- 👥 **Ügynökök együttműködése**: Típusbiztos ügynök koordináció fordítási idejű ellenőrzéssel
-- 🔄 **Munkafolyamat irányítás**: Deklaratív munkafolyamat-definíció .NET aszinkron mintáival
-- 🎭 **Szerepkör specializáció**: Erősen típusos ügynök személyiségek és szakértelmi területek
-- 🏢 **Vállalati integráció**: Gyártásra kész minták monitorozással és hibakezeléssel
+**Vállalati többügynökös képességek, amelyeket kiépítesz:**
+- 👥 **Ügynökök közötti együttműködés**: Típusbiztos ügynökkoordináció fordításkori ellenőrzéssel
+- 🔄 **Munkafolyamatok vezénylése**: Deklaratív munkafolyamat-definíció a .NET aszinkron mintáival
+- 🎭 **Szerepkör-specializáció**: Erősen típusos ügynökszemélyiségek és szakterületek
+- 🏢 **Vállalati integráció**: Éles használatra kész minták monitorozással és hibakezeléssel
 
-## ⚙️ Előfeltételek és Beállítás
+## ⚙️ Előfeltételek és beállítás
+
+A mintában szereplő ügynökök a folyamaton belül futnak. Modellkövetkeztetéshez a projekt Responses API-ját hívják; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletiként jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikákat.
 
 **Fejlesztői környezet:**
-- .NET 9.0 SDK vagy újabb
-- Visual Studio 2022 vagy VS Code C# kiterjesztéssel
-- Azure előfizetés (az állandó ügynökökhöz)
+- .NET 10 SDK vagy újabb
+- Visual Studio .NET 10-támogatással, vagy VS Code C#-bővítménnyel
+- Microsoft Foundry-projekt Responses-kompatibilis modelltelepítéssel; jelentkezz be ezzel: `az login`
 
-**Szükséges NuGet csomagok:**
+**Szükséges NuGet-csomagok:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-## Kódpélda
+**Környezeti konfiguráció** (héjváltozók vagy egy nem verziókövetett `.env`):
 
-A leckéhez tartozó teljes, működő kód elérhető a csatolt C# fájlban: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+```
 
-A minta futtatásához:
+## Kódminta
+
+A lecke teljes, működő kódja a mellékelt C#-fájlban érhető el: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+
+A minta futtatása:
 
 ```bash
-# Tegye futtathatóvá a fájlt (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Futtassa a példát
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
@@ -51,33 +55,33 @@ Vagy a .NET CLI használatával:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Mit Mutat Be Ez a Minta
+## Mit mutat be ez a minta?
 
-Ez a többügynökös munkafolyamat rendszer egy szállodai utazási ajánló szolgáltatást hoz létre két specializált ügynökkel:
+Ez a többügynökös munkafolyamatrendszer egy szállodai utazási ajánlószolgáltatást hoz létre két specializált ügynökkel:
 
-1. **FrontDesk Ügynök**: Egy utazási ügynök, amely tevékenységek és helyszínek ajánlásait nyújtja
-2. **Concierge Ügynök**: Áttekinti az ajánlásokat, hogy hiteles, nem turista jellegű élményeket biztosítson
+1. **FrontDesk ügynök**: Utazási ügynök, amely programokat és helyszíneket ajánl
+2. **Concierge ügynök**: Áttekinti az ajánlásokat, hogy azok hiteles, nem turistás élményeket kínáljanak
 
-Az ügynökök együtt dolgoznak egy munkafolyamatban, ahol:
-- A FrontDesk ügynök fogadja a kezdeti utazási kérést
-- A Concierge ügynök átnézi és finomítja az ajánlást
-- A munkafolyamat valós időben továbbít válaszokat
+Az ügynökök egy olyan munkafolyamatban működnek együtt, amelyben:
+- A FrontDesk ügynök megkapja a kezdeti utazási kérést
+- A Concierge ügynök áttekinti és finomítja az ajánlást
+- A munkafolyamat valós időben továbbítja a válaszokat
 
-## Kulcsfogalmak
+## Főbb fogalmak
 
-### Ügynök koordináció
-A minta típusbiztos ügynök koordinációt mutat be a Microsoft Agent Framework használatával, fordítási idejű érvényesítéssel.
+### Ügynökkoordináció
+A minta a Microsoft Agent Framework használatával megvalósított típusbiztos ügynökkoordinációt mutatja be fordításkori ellenőrzéssel.
 
-### Munkafolyamat irányítás
-Deklaratív munkafolyamat-definíciót használ .NET aszinkron mintákkal, hogy több ügynököt kapcsoljon össze egy csővezetékben.
+### Munkafolyamatok vezénylése
+Deklaratív munkafolyamat-definíciót használ a .NET aszinkron mintáival, hogy több ügynököt kapcsoljon össze egy folyamatban.
 
 ### Válaszok streamelése
-Valós idejű válaszstreamelést valósít meg ügynököktől aszinkron enumerálhatókkal és eseményvezérelt architektúrával.
+Az ügynökválaszok valós idejű streamelését valósítja meg aszinkron felsorolhatókkal és eseményvezérelt architektúrával.
 
 ### Vállalati integráció
-Gyártásra kész mintákat mutat be, többek között:
+Éles használatra kész mintákat mutat be, többek között:
 - Környezeti változók konfigurálása
-- Biztonságos hitelesítő adatok kezelése
+- Biztonságos hitelesítőadat-kezelés
 - Hibakezelés
 - Aszinkron eseményfeldolgozás
 
