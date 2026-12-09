@@ -1,66 +1,70 @@
-# Microsoft Agent Framework Workflow सँग बहु-एजेन्ट अनुप्रयोगहरू बनाउने
+# Microsoft Agent Framework Workflow प्रयोग गरेर बहु-एजेन्ट अनुप्रयोगहरू निर्माण गर्ने
 
-यो ट्युटोरियलले Microsoft Agent Framework प्रयोग गरेर बहु-एजेन्ट अनुप्रयोगहरू बुझ्न र बनाउन गाइड गर्नेछ। हामी बहु-एजेन्ट प्रणालीहरूको मूल अवधारणाहरू अन्वेषण गर्नेछौं, फ्रेमवर्कको Workflow कम्पोनेन्टको आर्किटेक्चरमा डुबुल्की मार्नेछौं, र विभिन्न workflow ढाँचाहरूका लागि Python र .NET दुवैमा व्यावहारिक उदाहरणहरू हेर्नेछौं।
+यो ट्युटोरियलले Microsoft Agent Framework प्रयोग गरेर बहु-एजेन्ट अनुप्रयोगहरू बुझ्न र निर्माण गर्न मार्गदर्शन गर्नेछ। हामी बहु-एजेन्ट प्रणालीका मुख्य अवधारणाहरू अन्वेषण गर्नेछौँ, फ्रेमवर्कको Workflow कम्पोनेन्टको संरचनामा गहिरिएर जानेछौँ, र विभिन्न कार्यप्रवाह ढाँचाका लागि Python र .NET दुवैमा व्यावहारिक उदाहरणहरू हेर्नेछौँ।
 
-## 1\. बहु-एजेन्ट प्रणालीहरू बुझ्न
+### ससर्त कार्यप्रवाहका लागि Microsoft Foundry का पूर्वावश्यकताहरू
 
-AI एजेन्ट एक यस्तो प्रणाली हो जुन साधारण ठूलो भाषा मोडेल (LLM) को क्षमताभन्दा बढी हुन्छ। यसले आफ्नो वातावरणलाई बुझ्न, निर्णय लिन, र विशिष्ट लक्ष्यहरू प्राप्त गर्न क्रियाहरू गर्न सक्छ। बहु-एजेन्ट प्रणालीमा यी एजेन्टहरू मध्ये धेरैजना मिलेर एउटा समस्या समाधान गर्छन् जुन एकल एजेन्टले स्वतन्त्र रूपमा गर्न गाह्रो वा असम्भव हुन्छ।
+पाठ 8 को ससर्त कार्यप्रवाहका लागि Responses API, संरचित आउटपुट र नमुनामा निर्मित उपकरणहरूलाई समर्थन गर्ने डिप्लोयमेन्टसहितको Foundry परियोजना आवश्यक पर्छ। परियोजनासँग जोडिएको सशुल्क **Grounding with Bing Search** स्रोत पनि आवश्यक छ। साइन इन गरिएको पहिचानसँग परियोजनामा **Foundry User** भूमिका र Bing जडान प्रयोग गर्ने अनुमति हुनुपर्छ। जडान सिर्जना गर्न वा परिवर्तन गर्न **Foundry Project Manager** भएका परियोजना प्रशासकलाई अनुरोध गर्नुहोस्। Azure मा साइन इन गर्ने र जडान सेटअप गर्ने तरिकाका लागि [Course Setup](../../../00-course-setup/README.md) पालना गर्नुहोस्।
 
-### सामान्य अनुप्रयोग परिदृश्यहरु
+## 1\. बहु-एजेन्ट प्रणालीहरू बुझ्ने
 
-  * **जटिल समस्या समाधान**: ठूलो कार्य (जस्तै, कम्पनीव्यापी कार्यक्रम योजना) लाई साना उप-कार्यहरूमा विभाजन गर्नु जसलाई विशेष एजेन्टहरूले सम्हाल्छन् (जस्तै, बजेट एजेन्ट, logistic एजेन्ट, marketing एजेन्ट)।
-  * **भर्चुअल सहायकहरू**: एउटा मुख्य सहायक एजेन्टले तालिका मिलाउने, अनुसन्धान गर्ने, र बुकिङ जस्ता कार्यहरू अन्य विशेष एजेन्टहरूलाई सुम्पिन्छ।
-  * **स्वचालित सामग्री सिर्जना**: एउटा workflow जहाँ एक एजेन्टले सामग्रीको मस्यौदा तयार गर्छ, अर्कोले यसको शुद्धता र स्वरका लागि समीक्षा गर्छ, र तेस्रोले यो प्रकाशन गर्छ।
+AI Agent भनेको मानक Large Language Model (LLM) को क्षमताभन्दा पर जाने प्रणाली हो। यसले आफ्नो वातावरणलाई बुझ्न, निर्णय लिन र निश्चित लक्ष्यहरू प्राप्त गर्न कार्य गर्न सक्छ। बहु-एजेन्ट प्रणालीमा यस्ता धेरै एजेन्टहरू मिलेर त्यस्तो समस्या समाधान गर्छन्, जुन एउटै एजेन्टले एक्लै समाधान गर्न कठिन वा असम्भव हुन्छ।
+
+### सामान्य अनुप्रयोग परिदृश्यहरू
+
+  * **जटिल समस्या समाधान**: ठूलो कार्यलाई (जस्तै, कम्पनीभरि हुने कार्यक्रमको योजना बनाउने) साना उपकार्यहरूमा विभाजन गर्ने, जसलाई विशेषज्ञ एजेन्टहरूले सम्हाल्छन् (जस्तै, बजेट एजेन्ट, रसद एजेन्ट, मार्केटिङ एजेन्ट)।
+  * **भर्चुअल सहायकहरू**: मुख्य सहायक एजेन्टले तालिका मिलाउने, अनुसन्धान गर्ने र बुकिङ गर्ने जस्ता कार्यहरू अन्य विशेषज्ञ एजेन्टहरूलाई सुम्पन्छ।
+  * **स्वचालित सामग्री सिर्जना**: एउटा एजेन्टले सामग्रीको मस्यौदा तयार गर्छ, अर्कोले त्यसको शुद्धता र शैली जाँच्छ, र तेस्रोले त्यसलाई प्रकाशित गर्छ।
 
 ### बहु-एजेन्ट ढाँचाहरू
 
-बहु-एजेन्ट प्रणालीहरू विभिन्न ढाँचाहरूमा व्यवस्थित गर्न सकिन्छ, जसले उनीहरूको अन्तरक्रियाको तरिका निर्धारण गर्छ:
+बहु-एजेन्ट प्रणालीहरूलाई उनीहरूबीचको अन्तरक्रिया निर्धारण गर्ने विभिन्न ढाँचाहरूमा व्यवस्थित गर्न सकिन्छ:
 
-  * **क्रमबद्ध (Sequential)**: एजेन्टहरू पूर्वनिर्धारित क्रममा काम गर्छन्, जस्तै असेंबली लाइन। एक एजेन्टको आउटपुट अर्को एजेन्टको इनपुट हुन्छ।
-  * **समसामयिक (Concurrent)**: एजेन्टहरूले एउटै कार्यका विभिन्न भागहरूमा समानान्तर काम गर्छन्, र तिनको परिणाम अन्त्यमा सङ्कलन गरिन्छ।
-  * **सशर्त (Conditional)**: workflow एक एजेन्टको आउटपुटको आधारमा फरक मार्गहरू पालना गर्छ, if-then-else बयान जस्तै।
+  * **क्रमिक**: एजेन्टहरूले एसेम्बली लाइनजस्तै पहिल्यै निर्धारण गरिएको क्रमअनुसार काम गर्छन्। एउटा एजेन्टको आउटपुट अर्कोको इनपुट बन्छ।
+  * **समवर्ती**: एजेन्टहरूले कार्यका विभिन्न भागमा समानान्तर रूपमा काम गर्छन्, र अन्त्यमा तिनका नतिजाहरू एकत्रित गरिन्छन्।
+  * **ससर्त**: कार्यप्रवाह एजेन्टको आउटपुटका आधारमा फरक बाटो लिन्छ, जुन if-then-else कथनजस्तै हुन्छ।
 
-## 2\. Microsoft Agent Framework Workflow आर्किटेक्चर
+## 2\. Microsoft Agent Framework Workflow को संरचना
 
-Agent Framework को workflow प्रणाली एक उन्नत समन्वय इन्जिन हो जसले बहु एजेन्टहरूबीच जटिल अन्तरक्रियाहरू व्यवस्थापन गर्न बनाइएको छ। यो एक ग्राफ-आधारित आर्किटेक्चरमा निर्माण गरिएको छ जसले [Pregel-शैलीको कार्यान्वयन मोडेल](https://kowshik.github.io/JPregel/pregel_paper.pdf) प्रयोग गर्छ, जहाँ प्रक्रिया "supersteps" भनिने समक्रमित चरणहरूमा हुन्छ।
+Agent Framework को कार्यप्रवाह प्रणाली धेरै एजेन्टहरूबीचका जटिल अन्तरक्रियाहरू व्यवस्थापन गर्न डिजाइन गरिएको उन्नत समन्वय इन्जिन हो। यो ग्राफमा आधारित संरचनामा निर्मित छ, जसले [Pregel-शैलीको कार्यान्वयन मोडेल](https://kowshik.github.io/JPregel/pregel_paper.pdf) प्रयोग गर्छ। यसमा प्रशोधन "सुपरस्टेपहरू" भनिने समक्रमित चरणहरूमा हुन्छ।
 
 ### मुख्य कम्पोनेन्टहरू
 
-आर्किटेक्चर मुख्य तीन भागहरू मिलेर बनेको छ:
+संरचनामा तीनवटा मुख्य भाग हुन्छन्:
 
-1.  **Executors**: यी आधारभूत प्रशोधन एकाइहरू हुन्। हाम्रा उदाहरणहरूमा, `Agent` एक प्रकारको executor हो। प्रत्येक executor सँग विभिन्न प्रकारका सन्देशहरू प्राप्त हुँदा स्वतः सक्रिय हुने अनेकौं सन्देश ह्यान्डलरहरू हुन सक्छ।
-2.  **Edges**: यी executorहरूबीच सन्देशहरू यात्रा गर्ने मार्ग निर्धारण गर्छन्। Edges सशर्त हुन सक्छन्, जसले workflow ग्राफमा जानकारीको गतिशील राउटिङ अनुमति दिन्छ।
-3.  **Workflow**: यो कम्पोनेन्टले सम्पूर्ण प्रक्रिया समन्वय गर्दछ, executorहरू, edges, र कार्यान्वयनको समग्र प्रवाह व्यवस्थापन गर्दछ। यसले सन्देशहरू सही क्रममा प्रशोधन हुन सुनिश्चित गर्दछ र अवलोकनयोग्यताको लागि घटनाहरू स्ट्रिम गर्दछ।
+1.  **एक्जिक्युटरहरू**: यी आधारभूत प्रशोधन एकाइहरू हुन्। हाम्रा उदाहरणहरूमा, `Agent` एक प्रकारको एक्जिक्युटर हो। प्रत्येक एक्जिक्युटरमा धेरै सन्देश ह्यान्डलरहरू हुन सक्छन्, जुन प्राप्त सन्देशको प्रकारका आधारमा स्वतः आह्वान गरिन्छन्।
+2.  **एजहरू**: यी एक्जिक्युटरहरूबीच सन्देशहरू जाने बाटो परिभाषित गर्छन्। एजहरूमा सर्तहरू हुन सक्छन्, जसले कार्यप्रवाह ग्राफमार्फत जानकारीलाई गतिशील रूपमा मार्गनिर्देशन गर्न दिन्छ।
+3.  **कार्यप्रवाह**: यो कम्पोनेन्टले एक्जिक्युटरहरू, एजहरू र समग्र कार्यान्वयन प्रवाह व्यवस्थापन गर्दै पूरै प्रक्रियाको समन्वय गर्छ। यसले सन्देशहरू सही क्रममा प्रशोधन भएको सुनिश्चित गर्छ र अवलोकनयोग्यताका लागि घटनाहरू स्ट्रिम गर्छ।
 
-*workflow प्रणालीका मुख्य कम्पोनेन्टहरू देखाउने एक चित्र।*
+*कार्यप्रवाह प्रणालीका मुख्य कम्पोनेन्टहरू देखाउने रेखाचित्र।*
 
-यो संरचनाले अनुक्रमिक चेनहरू, समानान्तर प्रशोधनको लागि fan-out/fan-in, र सशर्त प्रवाहको लागि switch-case तार्किक जस्ता आधारभूत ढाँचाहरू प्रयोग गरेर बलियो र स्केलेबल अनुप्रयोगहरू बनाउन अनुमति दिन्छ।
+यो संरचनाले क्रमिक शृङ्खला, समानान्तर प्रशोधनका लागि फ्यान-आउट/फ्यान-इन, र ससर्त प्रवाहका लागि switch-case तर्कजस्ता आधारभूत ढाँचाहरू प्रयोग गरेर बलियो र विस्तारयोग्य अनुप्रयोगहरू निर्माण गर्न मद्दत गर्छ।
 
 ## 3\. व्यावहारिक उदाहरणहरू र कोड विश्लेषण
 
-अब, फ्रेमवर्क प्रयोग गरेर विभिन्न workflow ढाँचाहरू कसरी कार्यान्वयन गर्ने हेरौं। हामी प्रत्येक उदाहरणका लागि Python र .NET कोड दुवै हेर्नेछौं।
+अब, फ्रेमवर्क प्रयोग गरेर विभिन्न कार्यप्रवाह ढाँचाहरू कसरी कार्यान्वयन गर्ने भनेर हेरौँ। प्रत्येक उदाहरणका लागि Python र .NET दुवैको कोड हेर्नेछौँ।
 
-### केस 1: आधारभूत अनुक्रमिक workflow
+### उदाहरण 1: आधारभूत क्रमिक कार्यप्रवाह
 
-यो सबैभन्दा सरल ढाँचा हो, जहाँ एउटा एजेन्टको आउटपुट सिधै अर्को एजेन्टलाई प्रदान गरिन्छ। हाम्रो परिदृश्यमा होटलको `FrontDesk` एजेन्टले यात्रा सिफारिस दिन्छ, जुन `Concierge` एजेन्टले समीक्षा गर्छ।
+यो सबैभन्दा सरल ढाँचा हो, जहाँ एउटा एजेन्टको आउटपुट सीधै अर्को एजेन्टलाई दिइन्छ। हाम्रो परिदृश्यमा, होटलको `FrontDesk` एजेन्टले यात्रासम्बन्धी सिफारिस गर्छ, जसलाई त्यसपछि `Concierge` एजेन्टले समीक्षा गर्छ।
 
-*आधारभूत FrontDesk -> Concierge workflow को चित्र।*
+*आधारभूत FrontDesk -\> Concierge कार्यप्रवाहको रेखाचित्र।*
 
-#### परिदृश्य पृष्ठभूमि
+#### परिदृश्यको पृष्ठभूमि
 
-एक यात्रुले पेरिसमा सिफारिस माग्छ।
+एक यात्रीले पेरिसका लागि सिफारिस माग्छ।
 
-1.  `FrontDesk` एजेन्टले सहज रूपमा Louvre संग्रहालय भ्रमण गर्न सुझाव दिन्छ।
-2.  `Concierge` एजेन्ट, जसले प्रामाणिक अनुभवलाई प्राथमिकता दिन्छ, उक्त सुझाव प्राप्त गर्छ र समीक्षा गरेर स्थानीय, कम पर्यटकिय विकल्प सल्लाह दिन्छ।
+1.  संक्षिप्त उत्तर दिन बनाइएको `FrontDesk` एजेन्टले लुभ्र सङ्ग्रहालय घुम्न जान सुझाव दिन्छ।
+2.  वास्तविक अनुभवलाई प्राथमिकता दिने `Concierge` एजेन्टले यो सुझाव प्राप्त गर्छ। उसले सिफारिसको समीक्षा गरी प्रतिक्रिया दिन्छ र स्थानीय तथा कम पर्यटकमुखी विकल्प सुझाउँछ।
 
-#### Python कार्यान्वयन विश्लेषण
+#### Python कार्यान्वयनको विश्लेषण
 
-Python उदाहरणमा, पहिले दुई एजेन्टहरू परिभाषित र सिर्जना गरिन्छ, प्रत्येकसँग निश्चित निर्देशनहरू छन्।
+Python उदाहरणमा, हामी पहिले दुई एजेन्टहरू परिभाषित र सिर्जना गर्छौँ, र प्रत्येकलाई विशेष निर्देशन दिन्छौँ।
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# एजेन्ट भूमिका र निर्देशनहरू परिभाषित गर्नुहोस्
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
@@ -71,7 +75,7 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# एजेन्ट उदाहरणहरू सिर्जना गर्नुहोस्
+# Create agent instances
 reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
@@ -83,7 +87,7 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-त्यसपछि, `WorkflowBuilder` प्रयोग गरी ग्राफ निर्माण गरिन्छ। `front_desk_agent` लाई सुरुवाती बिन्दु बनाइन्छ र यसको आउटपुटलाई `reviewer_agent` सँग जोड्न edge बनाइन्छ।
+त्यसपछि, ग्राफ निर्माण गर्न `WorkflowBuilder` प्रयोग गरिन्छ। `front_desk_agent` लाई सुरुआती बिन्दुका रूपमा सेट गरिन्छ, र यसको आउटपुटलाई `reviewer_agent` सँग जोड्न एउटा एज सिर्जना गरिन्छ।
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -91,21 +95,21 @@ front_desk_agent = chat_client.as_agent(
 workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-अन्त्यमा workflow प्रारम्भिक प्रयोगकर्ता प्रॉम्प्टसँग चलाइन्छ।
+अन्त्यमा, प्रारम्भिक प्रयोगकर्ता प्रम्प्टसहित कार्यप्रवाह चलाइन्छ।
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# run ले workflow चलाउँछ; get_outputs() ले output executor को नतिजा फिर्ता गर्छ।
+# run executes the workflow; get_outputs() returns the output executor's result.
 events = await workflow.run('I would like to go to Paris.')
 outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C\#) कार्यान्वयन विश्लेषण
+#### .NET (C\#) कार्यान्वयनको विश्लेषण
 
-.NET कार्यान्वयन पनि धेरै मिल्दोजुल्दो तर्क पालना गर्छ। पहिले एजेन्टहरूको नाम र निर्देशनका लागि स्थिरांक निर्धारण गरिन्छ।
+.NET कार्यान्वयनले निकै मिल्दोजुल्दो तर्क अपनाउँछ। पहिले, एजेन्टका नाम र निर्देशनका लागि स्थिराङ्कहरू परिभाषित गरिन्छन्।
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -115,19 +119,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-एजेन्टहरू `AzureOpenAIClient` (Responses API) प्रयोग गरी सिर्जना गरिन्छ, र त्यसपछि `WorkflowBuilder` ले `frontDeskAgent` बाट `reviewerAgent` तर्फ अनुक्रमिक प्रवाह परिभाषित गरी edge थप्छ।
+.NET एजेन्टहरूले Microsoft Foundry परियोजनाबाट प्राप्त एउटै मोडेल-आधारित Responses क्लाइन्ट साझा गर्छन्। `WorkflowBuilder` ले फ्रन्ट डेस्कको सिफारिस समीक्षककहाँ पठाउँछ।
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-त्यसपछि workflow प्रयोगकर्ताको सन्देशसँग चलाइन्छ र परिणामहरू स्ट्रिम गरिन्छ।
+त्यसपछि प्रयोगकर्ताको सन्देशसहित कार्यप्रवाह चलाइन्छ र नतिजाहरू स्ट्रिममार्फत फर्काइन्छन्।
 
-### केस 2: बहु-चरण अनुक्रमिक workflow
+### उदाहरण 2: बहु-चरणीय क्रमिक कार्यप्रवाह
 
-यो ढाँचाले आधारभूत अनुक्रममा बढी एजेन्टहरू थप्छ। धेरै चरणहरूको परिमार्जन वा रूपान्तरण आवश्यक प्रक्रियाहरूका लागि उपयुक्त हुन्छ।
+यो ढाँचाले आधारभूत क्रमलाई विस्तार गरेर थप एजेन्टहरू समावेश गर्छ। धेरै चरणको परिष्करण वा रूपान्तरण आवश्यक पर्ने प्रक्रियाहरूका लागि यो उपयुक्त छ।
 
-#### परिदृश्य पृष्ठभूमि
+#### परिदृश्यको पृष्ठभूमि
 
-प्रयोगकर्ताले एक लिभिङ रुमको छवि प्रदान गर्दछ र फर्निचरको कोटेशन माग्छ।
+एक प्रयोगकर्ताले बैठक कोठाको तस्बिर दिन्छ र फर्निचरको मूल्य प्रस्ताव माग्छ।
 
-1.  **Sales-Agent**: छविमा रहेको फर्निचर वस्तुहरू पहिचान गरी सूची तयार गर्छ।
-2.  **Price-Agent**: वस्तुहरूको सूची लिएर विस्तृत मूल्य ब्रेकडाउन प्रदान गर्छ, जसमा बजेट, मध्यम र प्रिमियम विकल्पहरू समावेश छन्।
-3.  **Quote-Agent**: मूल्याङ्कन गरिएको सूची प्राप्त गरी यसलाई Markdown मा औपचारिक कोटेसन दस्तावेजमा ढाल्छ।
+1.  **बिक्री-एजेन्ट**: तस्बिरमा भएका फर्निचरका सामानहरू पहिचान गर्छ र सूची बनाउँछ।
+2.  **मूल्य-एजेन्ट**: सामानहरूको सूची लिएर बजेट, मध्यम मूल्य र प्रिमियम विकल्पसहित विस्तृत मूल्य विवरण दिन्छ।
+3.  **मूल्यप्रस्ताव-एजेन्ट**: मूल्य तोकिएको सूची प्राप्त गरी त्यसलाई Markdown मा औपचारिक मूल्य प्रस्ताव दस्तावेजका रूपमा ढाल्छ।
 
-*Sales -> Price -> Quote workflow को चित्र।*
+*Sales -\> Price -\> Quote कार्यप्रवाहको रेखाचित्र।*
 
-#### Python कार्यान्वयन विश्लेषण
+#### Python कार्यान्वयनको विश्लेषण
 
-तीन एजेन्टहरू परिभाषित गरिन्छ, प्रत्येकको विशेषज्ञ भूमिका स्पष्ट हुन्छ। workflow निर्माण गर्दा `add_edge` प्रयोग गरी श्रृंखला बनाईन्छ: `sales_agent` -> `price_agent` -> `quote_agent`।
+विशेषज्ञ भूमिका भएको तीनवटा एजेन्ट परिभाषित गरिन्छन्। शृङ्खला बनाउन `add_edge` प्रयोग गरेर कार्यप्रवाह निर्माण गरिन्छ: `sales_agent` -\> `price_agent` -\> `quote_agent`।
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# तीनवटा विशेष एजेन्टहरू सिर्जना गर्नुहोस्
+# Create three specialized agents
 sales_agent = chat_client.as_agent(...)
 price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
-# अनुक्रमिक कार्यप्रवाह निर्माण गर्नुहोस्
+# Build the sequential workflow
 workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-इनपुट `ChatMessage` हो जसमा टेक्स्ट र छवि URI दुवै हुन्छन्। फ्रेमवर्कले प्रत्येक एजेन्टको आउटपुट अर्को एजेन्टमा श्रृंखलाबद्ध रूपमा पठाउने काम गर्छ जबसम्म अन्तिम कोटेशन उत्पादन हुँदैन।
+इनपुट एउटा `ChatMessage` हो, जसमा पाठ र तस्बिरको URI दुवै हुन्छन्। अन्तिम मूल्य प्रस्ताव नबन्दासम्म फ्रेमवर्कले प्रत्येक एजेन्टको आउटपुट क्रमको अर्को एजेन्टलाई दिन्छ।
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# प्रयोगकर्ताको सन्देशमा पाठ र छवि दुवै छन्
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,68 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# वर्कफ्लो चलाउनुहोस्
+# Run the workflow
 events = await workflow.run(message)
 ```
 
-#### .NET (C\#) कार्यान्वयन विश्लेषण
+#### .NET (C\#) कार्यान्वयनको विश्लेषण
 
-.NET उदाहरणले Python संस्करणलाई प्रतिबिम्बित गर्छ। तीन एजेन्ट (`salesagent`, `priceagent`, `quoteagent`) सिर्जना गरिन्छ। `WorkflowBuilder` तिनीहरूलाई अनुक्रमिक रूपमा लिंक गर्छ।
+.NET उदाहरण Python संस्करणसँग मेल खान्छ। तीनवटा एजेन्ट (`salesAgent`, `priceAgent`, `quoteAgent`) सिर्जना गरिन्छन्। `WorkflowBuilder` ले तिनीहरूलाई क्रमिक रूपमा जोड्छ।
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-प्रयोगकर्ताको सन्देश छवि डेटा (बाइट्सका रूपमा) र पाठ प्रॉम्प्ट दुवै सहित निर्माण गरिएको छ। `InProcessExecution.RunStreamingAsync` विधिले workflow सुरू गर्छ र अन्तिम आउटपुट स्ट्रिमबाट समातिन्छ।
+प्रयोगकर्ताको सन्देश तस्बिरको डेटा (बाइटका रूपमा) र पाठ प्रम्प्ट दुवै प्रयोग गरेर तयार गरिन्छ। `InProcessExecution.RunStreamingAsync` मेथडले कार्यप्रवाह सुरु गर्छ, र अन्तिम आउटपुट स्ट्रिमबाट सङ्कलन गरिन्छ।
 
-### केस 3: समसामयिक workflow
+### उदाहरण 3: समवर्ती कार्यप्रवाह
 
-यस ढाँचाले समय बचतको लागि कार्यहरू एकैपटक गर्न सकिने बेला प्रयोग गरिन्छ। यसमा धेरै एजेन्टहरूमा "fan-out" र परिणामहरू सङ्कलन गर्न "fan-in" समावेश हुन्छ।
+समय बचाउन कार्यहरू एकैसाथ गर्न सकिने अवस्थामा यो ढाँचा प्रयोग गरिन्छ। यसमा धेरै एजेन्टहरूतर्फ "फ्यान-आउट" गरी नतिजाहरू एकत्रित गर्न "फ्यान-इन" गरिन्छ।
 
-#### परिदृश्य पृष्ठभूमि
+#### परिदृश्यको पृष्ठभूमि
 
-प्रयोगकर्ताले सियाटल यात्रा योजना बनाउन भन्छ।
+एक प्रयोगकर्ताले सिएटल यात्राको योजना बनाउन अनुरोध गर्छ।
 
-1.  **Dispatcher (Fan-Out)**: प्रयोगकर्ताको अनुरोध एकै समयमा दुई एजेन्टहरूलाई पठाइन्छ।
-2.  **Researcher-Agent**: डिसेम्बरमा सियाटलको आकर्षणहरू, मौसम, र मुख्य विचारहरू अनुसन्धान गर्छ।
-3.  **Plan-Agent**: स्वतन्त्र रूपमा दिन-दिनको विस्तृत यात्रा योजना बनाउँछ।
-4.  **Aggregator (Fan-In)**: अनुसन्धानकर्ता र योजनाकार दुवैको आउटपुट सङ्कलन गरी अन्तिम नतिजा प्रस्तुत गर्छ।
+1.  **डिस्प्याचर (फ्यान-आउट)**: प्रयोगकर्ताको अनुरोध एकै समयमा दुई एजेन्टलाई पठाइन्छ।
+2.  **अनुसन्धानकर्ता-एजेन्ट**: डिसेम्बरमा सिएटल यात्राका लागि आकर्षण, मौसम र महत्त्वपूर्ण कुराहरूबारे अनुसन्धान गर्छ।
+3.  **योजना-एजेन्ट**: स्वतन्त्र रूपमा दिनअनुसारको विस्तृत यात्रा कार्यक्रम बनाउँछ।
+4.  **एग्रिगेटर (फ्यान-इन)**: अनुसन्धानकर्ता र योजनाकार दुवैका आउटपुटहरू सङ्कलन गरी अन्तिम नतिजाका रूपमा सँगै प्रस्तुत गरिन्छन्।
 
-*समसामयिक Researcher र Planner workflow को चित्र।*
+*समवर्ती Researcher र Planner कार्यप्रवाहको रेखाचित्र।*
 
-#### Python कार्यान्वयन विश्लेषण
+#### Python कार्यान्वयनको विश्लेषण
 
-`ConcurrentBuilder` ले यस ढाँचाको सिर्जना सजिलो बनाउँछ। तपाईंले सहभागी एजेन्टहरूको सूची मात्र दिनु पर्छ, र बिल्डरले आवश्यक fan-out र fan-in तार्किक स्वतः बनाउँछ।
+नोटबुकले एउटै अनुरोध दुवै एजेन्टलाई पठाउन `InputDispatcher` एक्जिक्युटर प्रयोग गर्छ। त्यसपछि `WorkflowBuilder` ले सन्देशलाई फ्यान-आउट गर्छ र दुवै एजेन्टलाई आउटपुट एक्जिक्युटरका रूपमा तोक्छ:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder ले fan-out/fan-in तर्क सम्हाल्छ
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# कार्यप्रवाह चलाउनुहोस्
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-फ्रेमवर्कले `research_agent` र `plan_agent` सँग समानान्तर कार्यान्वयन सुनिश्चित गर्छ र तिनको अन्तिम आउटपुट सूचीमा सङ्कलन गर्छ।
+दुवै एजेन्टले मूल अनुरोध स्वतन्त्र रूपमा प्राप्त गर्छन्। योजनाकारले त्यही अनुरोधका आधारमा यात्रा कार्यक्रम बनाउँछ; यो ग्राफमा उसले अनुसन्धानकर्ताको प्रतिक्रिया प्रयोग गर्न सक्दैन। प्रत्येक उत्तरलाई त्यसको `event.executor_id` ले चिनाउन कार्यप्रवाहका आउटपुट घटनाहरू स्ट्रिम गर्नुहोस्। पूरा हुने क्रम फरक हुन सक्ने भएकाले प्रतिक्रियाको स्थानका आधारमा अर्थ नलगाउनुहोस्।
 
-#### .NET (C\#) कार्यान्वयन विश्लेषण
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-.NET मा, यस ढाँचाले स्पष्ट परिभाषा माग्छ। कस्टम executors (`ConcurrentStartExecutor` र `ConcurrentAggregationExecutor`) fan-out र fan-in तार्किक सम्हाल्न सिर्जना गरिन्छ।
+योजनाकारले अनुसन्धानकर्ताका निष्कर्ष प्रयोग गर्नुपर्ने भए, फ्यान-आउटको सट्टा क्रमिक एज प्रयोग गर्नुहोस्:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+क्रमिक ग्राफले योजनाकार चल्नुअघि अनुसन्धानकर्ताको आउटपुट योजनाकारलाई पठाउँछ। यो ढाँचाका लागि [क्रमिक कार्यप्रवाहको उदाहरण](#case-2-multi-step-sequential-workflow) हेर्नुहोस्।
+
+#### .NET (C\#) कार्यान्वयनको विश्लेषण
+
+.NET मा यस ढाँचाका लागि अझ स्पष्ट परिभाषा आवश्यक पर्छ। फ्यान-आउट र फ्यान-इन तर्क सम्हाल्न आफूअनुकूल एक्जिक्युटरहरू (`ConcurrentStartExecutor` र `ConcurrentAggregationExecutor`) सिर्जना गरिन्छन्।
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -251,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,57 +304,57 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` पछि `AddFanOutEdge` र `AddFanInEdge` प्रयोग गरी यी कस्टम executor र एजेन्टहरू सहित ग्राफ बनाउँछ।
+त्यसपछि `WorkflowBuilder` ले यी आफूअनुकूल एक्जिक्युटर र एजेन्टहरूबाट ग्राफ निर्माण गर्न `AddFanOutEdge` र `AddFanInBarrierEdge` प्रयोग गर्छ।
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### केस 4: सशर्त workflow
+### उदाहरण 4: ससर्त कार्यप्रवाह
 
-सशर्त workflows मा शाखागत तार्किक समावेश हुन्छ, जसले प्रणालीलाई मध्यवर्ती परिणामहरूका आधारमा फरक मार्गहरू लिन अनुमति दिन्छ।
+ससर्त कार्यप्रवाहले शाखा तर्क प्रस्तुत गर्छ, जसले मध्यवर्ती नतिजाका आधारमा प्रणालीलाई फरक बाटो लिन अनुमति दिन्छ।
 
-#### परिदृश्य पृष्ठभूमि
+#### परिदृश्यको पृष्ठभूमि
 
-यो workflow ले प्राविधिक पाठ्यक्रम स्वचालित रूपमा सिर्जना र प्रकाशन गर्छ।
+यो कार्यप्रवाहले प्राविधिक ट्युटोरियल सिर्जना र प्रकाशन गर्ने काम स्वचालित बनाउँछ।
 
-1.  **Evangelist-Agent**: दिइएको रूपरेखा र URLs अनुसार पाठ्यक्रमको मसौदा लेख्छ।
-2.  **ContentReviewer-Agent**: मसौदाको समीक्षा गर्छ। यो जाँच्छ कि शब्द संख्या २०० भन्दा बढी छ कि छैन।
-3.  **सशर्त शाखा**:
-     * **स्वीकृत भएमा (`हो`)**: workflow `Publisher-Agent` तर्फ अगाडि बढ्छ।
-     * **अस्वीकृत भएमा (`होइन`)**: workflow रोकिन्छ र अस्वीकृतिको कारण आउटपुट गर्छ।
-4.  **Publisher-Agent**: मसौदा स्वीकृत भएमा, यो एजेन्ट सामग्री Markdown फाइलमा सुरक्षित गर्छ।
+1.  **प्रचारक-एजेन्ट**: दिइएको रूपरेखा र URL का आधारमा ट्युटोरियलको मस्यौदा लेख्छ।
+2.  **सामग्री-समीक्षक-एजेन्ट**: मस्यौदाको समीक्षा गर्छ। उसले शब्द सङ्ख्या 200 शब्दभन्दा बढी छ कि छैन जाँच्छ।
+3.  **ससर्त शाखा**:
+      * **स्वीकृत भए (`Yes`)**: कार्यप्रवाह `Publisher-Agent` तर्फ अघि बढ्छ।
+      * **अस्वीकृत भए (`No`)**: कार्यप्रवाह रोकिन्छ र अस्वीकृतिको कारण आउटपुट गर्छ।
+4.  **प्रकाशक-एजेन्ट**: मस्यौदा स्वीकृत भएमा, यो एजेन्टले सामग्रीलाई Markdown फाइलमा सुरक्षित गर्छ।
 
-#### Python कार्यान्वयन विश्लेषण
+#### Python कार्यान्वयनको विश्लेषण
 
-यस उदाहरणले कस्टम फङ्क्शन `select_targets` प्रयोग गर्छ जुन सशर्त तार्किक कार्यान्वयन गर्छ। यो फङ्क्शन `add_multi_selection_edge_group` लाई दिइन्छ र समीक्षकको आउटपुटको `review_result` क्षेत्रको आधारमा workflow सञ्झालन गर्छ।
+यो उदाहरणले ससर्त तर्क कार्यान्वयन गर्न आफूअनुकूल प्रकार्य `select_targets` प्रयोग गर्छ। यो प्रकार्य `add_multi_selection_edge_group` लाई दिइन्छ र समीक्षकको आउटपुटबाट प्राप्त `review_result` फिल्डका आधारमा कार्यप्रवाहलाई मार्गनिर्देशन गर्छ।
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# यो कार्यले समीक्षा नतिजाको आधारमा अर्को कदम निर्धारण गर्दछ
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # स्वीकृत भएमा, 'save_draft' कार्यकर्ता तर्फ अगाडि बढ्नुहोस्
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # अस्वीकृत भएमा, असफलता रिपोर्ट गर्न 'handle_review' कार्यकर्ता तर्फ अगाडि बढ्नुहोस्
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# वर्कफ्लो निर्माता रुटिङको लागि छनौट कार्य प्रयोग गर्दछ
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # बहु-छनौट एजले सर्तीय तर्क कार्यान्वयन गर्दछ
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -338,34 +365,31 @@ workflow = (
 )
 ```
 
-कस्टम executor हरू जस्तै `to_reviewer_result` ले एजेन्टहरूको JSON आउटपुट पार्स गरेर कडा-टाइप गरिएको वस्तुहरूमा परिवर्तन गर्छ, जसलाई चयन फङ्क्शनले निरीक्षण गर्न सक्छ।
+`to_reviewer_result` जस्ता आफूअनुकूल एक्जिक्युटरहरू एजेन्टहरूबाट प्राप्त JSON आउटपुट पार्स गर्न र छनोट प्रकार्यले जाँच्न सक्ने कडा प्रकार निर्धारण गरिएका वस्तुमा रूपान्तरण गर्न प्रयोग गरिन्छन्।
 
-#### .NET (C\#) कार्यान्वयन विश्लेषण
+#### .NET (C\#) कार्यान्वयनको विश्लेषण
 
-.NET संस्करणले पनि यस्तै दृष्टिकोण अपनाउँछ। `Func<object?, bool>` परिभाषित गरी `ReviewResult` वस्तुको `Result` गुण जाँचिन्छ।
+.NET मा, मस्यौदाकारले परियोजनाको Grounding with Bing Search जडान प्रयोग गर्छ। समीक्षकको संरचित प्रतिक्रियालाई `ReviewResult` बनाइन्छ; प्रकार-निर्धारित एज सर्तहरूले Code Interpreter प्रकाशक वा संशोधन सूचना चयन गर्छन्।
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-`AddEdge` विधिको `condition` प्यारामिटरले `WorkflowBuilder` लाई शाखागत मार्ग सिर्जना गर्न अनुमति दिन्छ। workflow `publishExecutor` तर्फको edge मा मात्र जान्छ यदि `GetCondition(expectedResult: "Yes")` ले सत्य फर्काउँछ भने। नभए, यो `sendReviewerExecutor` तर्फको मार्ग अपनाउँछ।
+`Yes` मात्र `publishExecutor` सम्म पुग्छ; `No` ले कारण र मस्यौदा संशोधनका लागि फिर्ता पठाउँछ। समीक्षा एक्जिक्युटरले अन्य कुनै पनि मान अस्वीकार गर्छ।
 
 ## निष्कर्ष
 
-Microsoft Agent Framework Workflow ले जटिल, बहु-एजेन्ट प्रणालीहरू समन्वय गर्न बलियो र लचकदार आधार प्रदान गर्छ। यसको ग्राफ-आधारित आर्किटेक्चर र मुख्य कम्पोनेन्टहरूलाई उपयोग गरेर, विकासकर्ताहरूले Python र .NET दुवैमा परिष्कृत workflow डिजाइन र कार्यान्वयन गर्न सक्छन्। तपाईंको अनुप्रयोगले सरल अनुक्रमिक प्रक्रिया, समानान्तर कार्यान्वयन, वा गतिशील सशर्त तार्किक आवश्यक परे पनि, फ्रेमवर्कले शक्तिशाली, स्केलेबल, र प्रकार-सुरक्षित AI-शक्तियुक्त समाधानहरू बनाउनका लागि उपकरणहरू प्रदान गर्दछ।
+Microsoft Agent Framework Workflow ले जटिल बहु-एजेन्ट प्रणालीहरूको समन्वय गर्न बलियो र लचिलो आधार प्रदान गर्छ। यसको ग्राफमा आधारित संरचना र मुख्य कम्पोनेन्टहरूको उपयोग गरेर विकासकर्ताहरूले Python र .NET दुवैमा परिष्कृत कार्यप्रवाहहरू डिजाइन र कार्यान्वयन गर्न सक्छन्। तपाईंको अनुप्रयोगलाई सरल क्रमिक प्रशोधन, समानान्तर कार्यान्वयन वा गतिशील ससर्त तर्क जे आवश्यक भए पनि, यो फ्रेमवर्कले शक्तिशाली, विस्तारयोग्य र प्रकार-सुरक्षित AI-आधारित समाधानहरू निर्माण गर्न आवश्यक उपकरणहरू उपलब्ध गराउँछ।
 
 ---
 
