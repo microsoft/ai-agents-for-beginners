@@ -1,68 +1,70 @@
-# Test Smoke degli Agenti
+# Test smoke degli agenti
 
-Questa cartella contiene **cataloghi di test smoke** per gli agenti che costruisci durante il corso.
-Un test smoke è un controllo economico e rapido per verificare che un **agente Microsoft Foundry ospitato
-e distribuito** sia raggiungibile, risponda e rispetti le sue aspettative di prompt più basilari.
-È una prima barriera — non un sostituto del processo completo di valutazione
+Questa cartella contiene **cataloghi di test smoke** per gli agenti che crei durante il corso.
+Un test smoke è un controllo rapido ed economico che verifica che un **ospitato su Microsoft Foundry e distribuito
+agente** sia raggiungibile, risponda e segua le istruzioni di base del prompt
+previste. È un primo controllo, non un sostituto della pipeline di valutazione completa
 che impari in [Lezione 10](../10-ai-agents-production/README.md) e
 [Lezione 16](../16-deploying-scalable-agents/README.md).
 
-I cataloghi sono utilizzati dall’azione GitHub [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-tramite il workflow [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
-
+I cataloghi vengono utilizzati da [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+GitHub Action tramite il [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+workflow.
 
 ## Come eseguire
 
-1. **Distribuisci l’agente della lezione** su Microsoft Foundry come agente ospitato (vedi
-   Lezione 16 per il flusso di lavoro di distribuzione). Prendi nota del **nome dell’agente** e del
-   **endpoint del progetto Foundry**.
-2. Aggiungi questi segreti al repository (Impostazioni → Segreti e variabili → Azioni):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. L’identità federata necessita del ruolo
-   **Azure AI User** nell’ambito **progetto Foundry**.
-3. Dalla scheda **Azioni**, esegui **Smoke-test hosted agents** e scegli il
-   `tests_file` per la lezione, quindi inserisci `agent_name` e
-   `project_endpoint` corrispondenti.
+1. **Distribuisci l'agente della lezione** su Microsoft Foundry come agente ospitato (consulta
+   la Lezione 16 per il flusso di lavoro di distribuzione). Prendi nota del **nome dell'agente** e dell'endpoint del progetto
+   **Foundry**.
+2. Aggiungi questi segreti del repository (Impostazioni → Segreti e variabili → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. L'identità federata richiama solo l'agente distribuito; assegna il ruolo
+   Foundry Agent Consumer **all'ambito dell'agente o del progetto, se testa più agenti. Non**
+   ha bisogno del ruolo dello sviluppatore
+   Foundry User **Consulta** RBAC di Foundry [Dalla scheda](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Actions **esegui** Test smoke degli agenti ospitati **e scegli** quello della lezione, quindi fornisci il valore corrispondente
+   `tests_file` per la lezione `agent_name` e
+   `project_endpoint`.
 
-## Catalogo → lezione → nome dell’agente
+## Catalogo → lezione → nome dell'agente
 
-| Catalogo | Lezione | Distribuisci agente come |
-|---------|--------|-------------------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Introduzione agli Agenti AI](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Uso degli Strumenti](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – RAG Agentico](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Distribuzione di Agenti Scalabili](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| Catalogo | Lezione | Distribuisci l'agente come |
+|---------|--------|-----------------|
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Introduzione agli agenti IA](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Uso degli strumenti](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – RAG agentico](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Distribuzione di agenti scalabili](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Quali lezioni hanno test smoke?
+## Quali lezioni includono test smoke?
 
-I test smoke si applicano alle lezioni in cui **distribuisci un agente** le cui risposte testuali possono
-essere confrontate con contenuti noti. Le lezioni che sono concettuali, eseguite solo localmente,
-o producono output creativo non deterministico sono escluse intenzionalmente:
+I test smoke si applicano alle lezioni in cui **distribuisci un agente** le cui risposte testuali possono essere
+verificate rispetto a contenuti noti. Sono intenzionalmente escluse le lezioni concettuali, quelle che si eseguono solo in locale
+o che producono risultati creativi non deterministici:
 
-- **Lezione 17 (Creazione di Agenti AI Locali)** viene eseguita interamente sul tuo workstation con
-  Foundry Local e **non** espone un endpoint Foundry Responses, quindi questa
-  azione non si applica. Validala eseguendo il notebook localmente.
-- Le lezioni su pattern di design e teoria (02, 03, 06, 07, 09, 12) non rilasciano alcun
-  agente distribuibile per il test smoke.
+- **Lezione 17 (Creazione di agenti IA locali)** viene eseguita interamente sulla tua workstation con
+  Foundry Local e non **espone** un endpoint Foundry Responses, quindi questa
+  azione non è applicabile. Convalidala eseguendo il notebook in locale.
+- Le lezioni sui modelli di progettazione e sulla teoria (02, 03, 06, 07, 09, 12) non forniscono un singolo agente
+  distribuibile da sottoporre a un test smoke.
 
 ## Schema del catalogo (riferimento rapido)
 
-Ogni catalogo è un documento JSON con un array di livello superiore `tests`. Ogni voce invia
-un prompt e verifica la risposta:
+Ogni catalogo è un documento JSON con un array di primo livello `tests` . Ogni voce invia una richiesta POST
+con un prompt e verifica la risposta:
 
 | Campo | Significato |
-|-------|------------|
-| `id` | Identificatore univoco del passaggio stampato nel log. |
-| `description` | Scopo leggibile dall’umano. |
-| `prompt` | Il messaggio inviato all’agente. |
-| `assertions.status` | Stato HTTP atteso (default 200). |
-| `assertions.contains_any` | Passa se la risposta contiene una qualsiasi di queste sottostringhe. |
-| `assertions.contains_all` | Passa se la risposta contiene tutte le sottostringhe. |
-| `assertions.contains_none` | Passa se la risposta non contiene nessuna di queste sottostringhe. |
-| `save_response_id_as` | Memorizza l’id della risposta per un passaggio multi-turno successivo. |
-| `use_previous_response_id` | Invia questo turno concatenato a un id di risposta salvato. |
+|-------|---------|
+| `id` | Identificatore univoco del passaggio, visualizzato nel log. |
+| `description` | Scopo leggibile. |
+| `prompt` | Messaggio inviato all'agente. |
+| `assertions.status` | Codice di stato HTTP previsto (valore predefinito: 200). |
+| `assertions.contains_any` | Il test ha esito positivo se la risposta contiene una qualsiasi di queste sottostringhe. |
+| `assertions.contains_all` | Il test ha esito positivo se la risposta contiene tutte le sottostringhe. |
+| `assertions.contains_none` | Il test ha esito positivo se la risposta non contiene nessuna di queste sottostringhe. |
+| `save_response_id_as` | Memorizza l'ID della risposta per un successivo passaggio a più turni. |
+| `use_previous_response_id` | Invia questo turno collegandolo a un ID di risposta salvato. |
 
-Le asserzioni sono controlli di sottostringhe case-insensitive. Consulta la
-[documentazione dell’azione](https://github.com/marketplace/actions/ai-smoke-test) per
+Le verifiche sono controlli delle sottostringhe senza distinzione tra maiuscole e minuscole. Consulta la
+[documentazione dell'azione](https://github.com/marketplace/actions/ai-smoke-test) per
 lo schema completo, incluse le risorse di conversazione gestite da Foundry.
 
 ---

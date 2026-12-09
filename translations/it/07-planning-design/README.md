@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/it/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Pattern di progettazione della pianificazione](../../../translated_images/it/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Clicca sull’immagine sopra per vedere il video di questa lezione)_
+> _(Fai clic sull’immagine qui sopra per guardare il video di questa lezione)_
 
-# Pianificazione del Design
+# Progettazione della pianificazione
 
 ## Introduzione
 
-Questa lezione tratterà
+In questa lezione vedremo
 
-* Definire un obiettivo chiaro e generale e suddividere un compito complesso in attività gestibili.
-* Sfruttare un output strutturato per risposte più affidabili e leggibili da macchine.
-* Applicare un approccio guidato dagli eventi per gestire compiti dinamici e input imprevisti.
+* Definire un obiettivo generale chiaro e suddividere un’attività complessa in attività gestibili.
+* Sfruttare un output strutturato per ottenere risposte più affidabili e leggibili dalle macchine.
+* Applicare un approccio basato sugli eventi per gestire attività dinamiche e input imprevisti.
 
-## Obiettivi di Apprendimento
+## Obiettivi di apprendimento
 
-Dopo aver completato questa lezione, avrai compreso:
+Al termine di questa lezione, avrai acquisito una comprensione di come:
 
-* Come identificare e stabilire un obiettivo complessivo per un agente AI, assicurandoti che sappia chiaramente cosa deve essere raggiunto.
-* Come decomporre un compito complesso in sottocompiti gestibili e organizzarli in una sequenza logica.
-* Come dotare gli agenti degli strumenti giusti (es. strumenti di ricerca o di analisi dati), decidere quando e come usarli e gestire situazioni impreviste che si presentano.
-* Come valutare i risultati dei sottocompiti, misurare le prestazioni e iterare le azioni per migliorare il risultato finale.
+* Identificare e definire un obiettivo generale per un agente IA, assicurandosi che sappia chiaramente cosa deve raggiungere.
+* Scomporre un’attività complessa in sottoattività gestibili e organizzarle in una sequenza logica.
+* Fornire agli agenti gli strumenti giusti (ad es. strumenti di ricerca o di analisi dei dati), decidere quando e come utilizzarli e gestire le situazioni impreviste che si presentano.
+* Valutare i risultati delle sottoattività, misurare le prestazioni e iterare sulle azioni per migliorare l’output finale.
 
-## Definire l’Obiettivo Generale e Suddividere un Compito
+## Definire l’obiettivo generale e scomporre un’attività
 
-![Definizione Obiettivi e Compiti](../../../translated_images/it/defining-goals-tasks.d70439e19e37c47a.webp)
+![Definire obiettivi e attività](../../../translated_images/it/defining-goals-tasks.d70439e19e37c47a.webp)
 
-La maggior parte dei compiti nel mondo reale sono troppo complessi per essere affrontati in un singolo passaggio. Un agente AI necessita di un obiettivo conciso per guidare la sua pianificazione e le sue azioni. Ad esempio, considera l’obiettivo:
+La maggior parte delle attività del mondo reale è troppo complessa per essere affrontata in un solo passaggio. Un agente IA ha bisogno di un obiettivo conciso che guidi la pianificazione e le azioni. Ad esempio, considera l’obiettivo:
 
-    "Generare un itinerario di viaggio di 3 giorni."
+    "Generate a 3-day travel itinerary."
 
-Sebbene sia semplice da enunciare, necessita comunque di un affinamento. Più è chiaro l’obiettivo, meglio l’agente (e qualsiasi collaboratore umano) potrà concentrarsi per raggiungere il risultato giusto, come creare un itinerario completo con opzioni di volo, raccomandazioni per hotel e suggerimenti di attività.
+Anche se è semplice da esprimere, richiede comunque di essere perfezionato. Più l’obiettivo è chiaro, meglio l’agente (e gli eventuali collaboratori umani) può concentrarsi sul raggiungimento del risultato giusto, ad esempio creando un itinerario completo con opzioni di volo, consigli sugli hotel e suggerimenti di attività.
 
-### Decomposizione del Compito
+### Scomposizione delle attività
 
-Compiti grandi o complessi diventano più gestibili se suddivisi in sottocompiti più piccoli e orientati all’obiettivo.
+Le attività ampie o complesse diventano più gestibili quando vengono suddivise in sottoattività più piccole e orientate a un obiettivo.
 Per l’esempio dell’itinerario di viaggio, potresti scomporre l’obiettivo in:
 
-* Prenotazione Voli
-* Prenotazione Hotel
-* Noleggio Auto
+* Prenotazione dei voli
+* Prenotazione dell’hotel
+* Noleggio auto
 * Personalizzazione
 
-Ogni sottocompito può quindi essere affrontato da agenti o processi dedicati. Un agente potrebbe specializzarsi nella ricerca delle migliori offerte di volo, un altro concentrarsi sulle prenotazioni di hotel, e così via. Un agente coordinatore o “downstream” può quindi assemblare questi risultati in un unico itinerario coerente per l’utente finale.
+Ogni sottoattività può quindi essere gestita da agenti o processi dedicati. Un agente potrebbe essere specializzato nella ricerca delle migliori offerte sui voli, un altro occuparsi delle prenotazioni alberghiere e così via. Un agente di coordinamento o “a valle” può quindi raccogliere questi risultati in un unico itinerario coerente per l’utente finale.
 
-Questo approccio modulare consente anche miglioramenti incrementali. Ad esempio, potresti aggiungere agenti specializzati per Raccomandazioni Alimentari o Suggerimenti di Attività Locali e affinare l’itinerario nel tempo.
+Questo approccio modulare consente anche miglioramenti incrementali. Ad esempio, potresti aggiungere agenti specializzati in consigli gastronomici o suggerimenti di attività locali e perfezionare l’itinerario nel tempo.
 
-### Output Strutturato
+### Output strutturato
 
-I Large Language Model (LLM) possono generare un output strutturato (es. JSON) che è più facile da analizzare e processare per agenti o servizi a valle. Questo è particolarmente utile in un contesto multi-agente, dove possiamo agire su questi compiti una volta ricevuto il risultato della pianificazione.
+I modelli linguistici di grandi dimensioni (LLM) possono generare output strutturati (ad es. JSON), più facili da analizzare ed elaborare per gli agenti o i servizi a valle. Ciò è particolarmente utile in un contesto multi-agente, in cui possiamo eseguire queste attività dopo aver ricevuto l’output della pianificazione.
 
-Il seguente frammento di codice Python dimostra un agente pianificatore semplice che scompone un obiettivo in sottocompiti e genera un piano strutturato:
+Il seguente frammento di codice Python mostra un semplice agente di pianificazione che scompone un obiettivo in sottoattività e genera un piano strutturato:
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Modello di Sottoattività di Viaggio
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # vogliamo assegnare il compito all'agente
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# Definisci il messaggio dell'utente
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,16 +111,16 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Agente Pianificatore con Orchestrazione Multi-Agente
+### Agente di pianificazione con orchestrazione multi-agente
 
-In questo esempio, un Agente Semantic Router riceve una richiesta dell’utente (es. "Ho bisogno di un piano hotel per il mio viaggio.").
+In questo esempio, un agente di routing semantico riceve una richiesta dell’utente (ad es. «Ho bisogno di un piano alberghiero per il mio viaggio»).
 
 Il pianificatore quindi:
 
-* Riceve il Piano Hotel: Il pianificatore prende il messaggio dell’utente e, basandosi su un prompt di sistema (inclusi i dettagli degli agenti disponibili), genera un piano di viaggio strutturato.
-* Elenca gli Agenti e i loro Strumenti: Il registro degli agenti contiene una lista di agenti (es. per volo, hotel, noleggio auto e attività) insieme alle funzioni o strumenti che offrono.
-* Invia il Piano agli Agenti Rispetti: A seconda del numero di sottocompiti, il pianificatore o invia il messaggio direttamente a un agente dedicato (per scenari a compito singolo) o coordina tramite un gestore di chat di gruppo per collaborazione multi-agente.
-* Riassume il Risultato: Infine, il pianificatore riassume il piano generato per chiarezza.
+* Riceve il piano alberghiero: il pianificatore acquisisce il messaggio dell’utente e, sulla base di un prompt di sistema (che include i dettagli degli agenti disponibili), genera un piano di viaggio strutturato.
+* Elenca gli agenti e i relativi strumenti: il registro degli agenti contiene un elenco di agenti (ad es. per voli, hotel, noleggio auto e attività), insieme alle funzioni o agli strumenti che offrono.
+* Indirizza il piano agli agenti corrispondenti: a seconda del numero di sottoattività, il pianificatore invia il messaggio direttamente a un agente dedicato (negli scenari con una sola attività) oppure coordina il lavoro tramite un gestore di chat di gruppo per la collaborazione multi-agente.
+* Riassume il risultato: infine, il pianificatore riassume il piano generato per renderlo chiaro.
 Il seguente esempio di codice Python illustra questi passaggi:
 
 ```python
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Modello di SottoAttività di Viaggio
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # vogliamo assegnare il compito all'agente
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Crea il client
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# Definisci il messaggio dell'utente
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Stampa il contenuto della risposta dopo averlo caricato come JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Ciò che segue è l’output dal codice precedente e puoi quindi usare questo output strutturato per indirizzare a `assigned_agent` e riassumere il piano di viaggio per l’utente finale.
+Di seguito è riportato l’output del codice precedente; puoi quindi usare questo output strutturato per indirizzare a `assigned_agent` e riassumere il piano di viaggio per l’utente finale.
 
 ```json
 {
@@ -220,21 +220,21 @@ Ciò che segue è l’output dal codice precedente e puoi quindi usare questo ou
 }
 ```
 
-Un notebook di esempio con il codice precedente è disponibile [qui](./code_samples/07-python-agent-framework.ipynb).
+Completa la [configurazione del notebook Foundry](../00-course-setup/README.md#verify-your-setup), quindi esegui il [notebook di pianificazione](./code_samples/07-python-agent-framework.ipynb). Gli strumenti di prenotazione sono simulati; non sono necessarie credenziali per i servizi di viaggio.
 
-### Pianificazione Iterativa
+### Pianificazione iterativa
 
-Alcuni compiti richiedono un avanti e indietro o una ripianificazione, dove il risultato di un sottocompito influenza il successivo. Ad esempio, se l’agente scopre un formato di dati imprevisto durante la prenotazione dei voli, potrebbe dover adattare la sua strategia prima di passare alla prenotazione degli hotel.
+Alcune attività richiedono uno scambio continuo o una nuova pianificazione, in cui il risultato di una sottoattività influenza quella successiva. Ad esempio, se durante la prenotazione dei voli l’agente rileva un formato di dati imprevisto, potrebbe dover adattare la propria strategia prima di passare alle prenotazioni alberghiere.
 
-Inoltre, il feedback dell’utente (es. un umano che decide di preferire un volo precedente) può innescare una ripianificazione parziale. Questo approccio dinamico e iterativo garantisce che la soluzione finale sia allineata con le limitazioni del mondo reale e le preferenze utente in evoluzione.
+Inoltre, il feedback dell’utente (ad es. una persona che decide di preferire un volo più anticipato) può attivare una ripianificazione parziale. Questo approccio dinamico e iterativo assicura che la soluzione finale sia in linea con i vincoli del mondo reale e con le preferenze in evoluzione dell’utente.
 
-es. codice di esempio
+ad es. codice di esempio
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. stesso del codice precedente e passa la storia dell'utente, piano corrente
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,30 +253,30 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. ripianifica e invia i compiti agli agenti rispettivi
+# .. re-plan and send the tasks to respective agents
 ```
 
-Per una pianificazione più completa consulta il post sul blog Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogpost</a> per risolvere compiti complessi.
+Per una pianificazione più completa, dai un’occhiata al <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">post sul blog</a> di Magnetic One dedicato alla risoluzione di attività complesse.
 
 ## Riepilogo
 
-In questo articolo abbiamo esaminato un esempio di come possiamo creare un pianificatore che può selezionare dinamicamente gli agenti disponibili definiti. L’output del pianificatore scompone i compiti e assegna gli agenti affinché possano essere eseguiti. Si presuppone che gli agenti abbiano accesso alle funzioni/strumenti necessari per svolgere il compito. Oltre agli agenti puoi includere altri pattern come reflection, summarizer e round robin chat per personalizzare ulteriormente.
+In questo articolo abbiamo visto un esempio di come creare un pianificatore in grado di selezionare dinamicamente gli agenti disponibili definiti. L’output del pianificatore scompone le attività e assegna gli agenti affinché possano essere eseguite. Si presuppone che gli agenti abbiano accesso alle funzioni e agli strumenti necessari per svolgere l’attività. Oltre agli agenti, puoi includere altri pattern, come la riflessione, la sintesi e la chat round robin, per personalizzare ulteriormente.
 
-## Risorse Aggiuntive
+## Risorse aggiuntive
 
-Magnetic One - Un sistema multi-agente generalista per risolvere compiti complessi che ha ottenuto risultati impressionanti su molteplici benchmark agentici sfidanti. Riferimento: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>. In questa implementazione l’orchestratore crea piani specifici per i compiti e delega questi compiti agli agenti disponibili. Oltre alla pianificazione, l’orchestratore impiega anche un meccanismo di monitoraggio per seguire i progressi del compito e ripianificare se necessario.
+Magentic One - Un sistema multi-agente generalista per la risoluzione di attività complesse, che ha ottenuto risultati impressionanti in diversi benchmark impegnativi per agenti IA. Riferimento: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. In questa implementazione, l’orchestratore crea piani specifici per le attività e le delega agli agenti disponibili. Oltre alla pianificazione, l’orchestratore impiega anche un meccanismo di tracciamento per monitorare i progressi dell’attività e ripianificare quando necessario.
 
-### Hai altre domande sul Planning Design Pattern?
+### Hai altre domande sul pattern di progettazione della pianificazione?
 
-Unisciti al [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) per incontrare altri studenti, partecipare alle office hours e ottenere risposte alle tue domande sugli AI Agents.
+Unisciti al [Discord di Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) per incontrare altri studenti, partecipare agli orari di ricevimento e trovare risposte alle tue domande sugli agenti IA.
 
-## Lezione Precedente
+## Lezione precedente
 
-[Costruire Agenti AI Affidabili](../06-building-trustworthy-agents/README.md)
+[Creare agenti IA affidabili](../06-building-trustworthy-agents/README.md)
 
-## Lezione Successiva
+## Lezione successiva
 
-[Multi-Agent Design Pattern](../08-multi-agent/README.md)
+[Pattern di progettazione multi-agente](../08-multi-agent/README.md)
 
 ---
 

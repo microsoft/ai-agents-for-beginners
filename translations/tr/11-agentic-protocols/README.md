@@ -1,186 +1,191 @@
-# Agentik Protokollerin Kullanımı (MCP, A2A ve NLWeb)
+# Agentik Protokolleri Kullanma (MCP, A2A ve NLWeb)
 
 [![Agentik Protokoller](../../../translated_images/tr/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Bu derse ait videoyu izlemek için yukarıdaki resme tıklayın)_
+> _(Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın)_
 
-AI ajanlarının kullanımı arttıkça, standartlaştırmayı, güvenliği sağlayan ve açık inovasyonu destekleyen protokollere olan ihtiyaç da artmaktadır. Bu derste, bu ihtiyacı karşılamaya yönelik 3 protokolü ele alacağız - Model Context Protocol (MCP), Agent to Agent (A2A) ve Natural Language Web (NLWeb).
+Yapay zekâ ajanlarının kullanımı arttıkça standartlaşmayı ve güvenliği sağlayan, açık inovasyonu destekleyen protokollere duyulan ihtiyaç da artıyor. Bu derste, bu ihtiyacı karşılamayı amaçlayan 3 protokolü ele alacağız: Model Context Protocol (MCP), Agent to Agent (A2A) ve Natural Language Web (NLWeb).
 
 ## Giriş
 
-Bu derste aşağıdakileri öğreneceğiz:
+Bu derste şunları ele alacağız:
 
-• **MCP'nin** AI Ajanlarının kullanıcı görevlerini tamamlamak için dış araçlar ve verilere erişimini nasıl sağladığını.
+• **MCP**'nin, kullanıcı görevlerini tamamlamak için yapay zekâ ajanlarının harici araçlara ve verilere erişmesini nasıl sağladığı.
 
-• **A2A'nın** farklı AI ajanları arasında iletişim ve iş birliği olanağı nasıl sunulduğunu.
+• **A2A**'nın farklı yapay zekâ ajanları arasında iletişim ve iş birliğini nasıl mümkün kıldığı.
 
-• **NLWeb'in** herhangi bir web sitesine doğal dil arayüzleri getirerek AI Ajanlarının içeriği keşfetmesini ve etkileşimde bulunmasını nasıl sağladığını.
+• **NLWeb**'in, her web sitesine doğal dil arayüzleri getirerek yapay zekâ ajanlarının içerikleri keşfetmesini ve bunlarla etkileşim kurmasını nasıl sağladığı.
 
 ## Öğrenme Hedefleri
 
-• AI ajanları bağlamında MCP, A2A ve NLWeb'in temel amacını ve faydalarını **belirlemek**.
+• Yapay zekâ ajanları bağlamında MCP, A2A ve NLWeb'in temel amaçlarını ve faydalarını **belirlemek**.
 
-• Her protokolün LLM'ler, araçlar ve diğer ajanlar arasındaki iletişim ve etkileşimi nasıl kolaylaştırdığını **açıklamak**.
+• Her protokolün LLM'ler, araçlar ve diğer ajanlar arasındaki iletişimi ve etkileşimi nasıl kolaylaştırdığını **açıklamak**.
 
-• Karmaşık ajan sistemleri oluşturmadaki her protokolün farklı rollerini **tanımak**.
+• Her protokolün karmaşık agentik sistemler oluşturmada oynadığı farklı rolleri **tanımak**.
 
 ## Model Context Protocol
 
-**Model Context Protocol (MCP)**, uygulamaların LLM'lere bağlam ve araçlar sağlaması için standart bir yol sunan açık bir standarttır. Bu, AI Ajanlarının farklı veri kaynakları ve araçlara tutarlı şekilde bağlanmasını sağlayan bir "evrensel adaptör" işlevi görür.
+**Model Context Protocol (MCP)**, uygulamaların LLM'lere bağlam ve araçlar sağlaması için standart bir yol sunan açık bir standarttır. Bu, yapay zekâ ajanlarının tutarlı bir şekilde bağlanabileceği farklı veri kaynakları ve araçlar için "evrensel bir adaptör" sağlar.
 
-MCP'nin bileşenlerine, doğrudan API kullanımına kıyasla avantajlarına ve AI ajanlarının bir MCP sunucusunu nasıl kullanabileceğine bakalım.
+MCP'nin bileşenlerine, doğrudan API kullanımına kıyasla sağladığı faydalara ve yapay zekâ ajanlarının bir MCP sunucusunu nasıl kullanabileceğine dair bir örneğe bakalım.
 
-### MCP Temel Bileşenleri
+### MCP'nin Temel Bileşenleri
 
-MCP, **istemci-sunucu mimarisi** üzerine kurulu olup temel bileşenleri şunlardır:
+MCP bir **istemci-sunucu mimarisi** üzerinde çalışır ve temel bileşenleri şunlardır:
 
-• **Ev Sahipleri (Hosts)**, bir MCP sunucusuna bağlantı başlatan LLM uygulamalarıdır (örneğin, VSCode gibi bir kod editörü).
+• **Ana bilgisayarlar**, MCP Sunucusuna bağlantıları başlatan LLM uygulamalarıdır (örneğin VSCode gibi bir kod düzenleyici).
 
-• **İstemciler (Clients)**, ev sahibi uygulama içinde sunucularla bire bir bağlantı sürdüren bileşenlerdir.
+• **İstemciler**, sunucularla bire bir bağlantıları sürdüren ana bilgisayar uygulamasındaki bileşenlerdir.
 
-• **Sunucular (Servers)**, belirli yetenekleri sunan hafif programlardır.
+• **Sunucular**, belirli özellikleri kullanıma sunan hafif programlardır.
 
-Protokolde MCP Sunucusunun yetenekleri olan üç temel primitif vardır:
+Protokol, bir MCP Sunucusunun özelliklerini oluşturan üç temel ilkel içermektedir:
 
-• **Araçlar (Tools)**: AI ajanın çağırarak işlem yapabileceği ayrı eylemler veya fonksiyonlardır. Örneğin, bir hava durumu servisi "hava durumu al" aracı sunabilir veya bir e-ticaret sunucusu "ürün satın al" aracını sunabilir. MCP sunucuları, her aracın adını, açıklamasını ve giriş/çıkış şemasını yetenek listelerinde bildirir.
+• **Araçlar**: Bunlar, yapay zekâ ajanının bir eylemi gerçekleştirmek için çağırabileceği bağımsız eylemler veya işlevlerdir. Örneğin bir hava durumu hizmeti "hava durumunu al" aracını, bir e-ticaret sunucusu ise "ürün satın al" aracını kullanıma sunabilir. MCP sunucuları, özellikler listelerinde her aracın adını, açıklamasını ve girdi/çıktı şemasını duyurur.
 
-• **Kaynaklar (Resources)**: MCP sunucusunun sağlayabileceği salt okunur veri öğeleri veya dokümanlardır ve istemciler bunları talep üzerine alabilir. Örnekler arasında dosya içeriği, veritabanı kayıtları veya günlük dosyaları bulunur. Kaynaklar metin (kod veya JSON gibi) ya da ikili (görüntü veya PDF gibi) olabilir.
+• **Kaynaklar**: Bunlar, bir MCP sunucusunun sağlayabileceği ve istemcilerin istediklerinde alabileceği salt okunur veri öğeleri veya belgelerdir. Dosya içerikleri, veritabanı kayıtları veya günlük dosyaları bunlara örnektir. Kaynaklar metin (kod veya JSON gibi) ya da ikili veri (görseller veya PDF'ler gibi) olabilir.
 
-• **İstemde Bulunanlar (Prompts)**: Önerilen istemleri sağlayan önceden tanımlanmış şablonlardır ve daha karmaşık iş akışlarına olanak tanır.
+• **İstemler**: Bunlar, daha karmaşık iş akışları sağlayan önerilen istemleri içeren önceden tanımlanmış şablonlardır.
 
 ### MCP'nin Faydaları
 
-MCP, AI Ajanları için önemli avantajlar sunar:
+MCP, yapay zekâ ajanlarına önemli avantajlar sunar:
 
-• **Dinamik Araç Keşfi**: Ajanlar, sunucudan mevcut araçların listesini ve ne yaptıklarına dair açıklamaları dinamik olarak alabilir. Bu, genellikle entegrasyonlar için statik kodlama gerektiren geleneksel API'lere kıyasla farklıdır; API değişiklikleri kod güncellemeleri ister. MCP, "bir kez entegre et" yaklaşımıyla daha yüksek uyum sağlar.
+• **Dinamik Araç Keşfi**: Ajanlar, sunucudan kullanılabilir araçların listesini ve bu araçların ne işe yaradığına dair açıklamaları dinamik olarak alabilir. Bu, entegrasyonlar için genellikle statik kodlama gerektiren geleneksel API'lerin aksine, herhangi bir API değişikliğinde kodun güncellenmesini gerektirir. MCP, daha fazla uyarlanabilirlik sağlayan "bir kez entegre et" yaklaşımını sunar.
 
-• **LLM'ler Arası Birlikte Çalışabilirlik**: MCP, farklı LLM'ler arasında çalışır ve daha iyi performans için temel modelleri değiştirme esnekliği sunar.
+• **LLM'ler Arasında Birlikte Çalışabilirlik**: MCP farklı LLM'lerle çalışır ve daha iyi performansı değerlendirmek için temel modeller arasında geçiş yapma esnekliği sağlar.
 
-• **Standartlaştırılmış Güvenlik**: MCP, standart bir kimlik doğrulama yöntemi içerir, bu da ek MCP sunucularına erişim eklerken ölçeklenebilirliği artırır. Bu, çeşitli geleneksel API'ler için farklı anahtarlar ve kimlik doğrulama türleri yönetmekten daha basittir.
+• **Standartlaştırılmış Güvenlik**: MCP, standart bir kimlik doğrulama yöntemi içerir ve ek MCP sunucularına erişim eklerken ölçeklenebilirliği artırır. Bu, çeşitli geleneksel API'ler için farklı anahtarları ve kimlik doğrulama türlerini yönetmekten daha basittir.
 
 ### MCP Örneği
 
-![MCP Diagram](../../../translated_images/tr/mcp-diagram.e4ca1cbd551444a1.webp)
+![MCP Diyagramı](../../../translated_images/tr/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Bir kullanıcının MCP destekli bir AI asistanıyla uçuş rezervasyonu yapmak istediğini hayal edin.
+Bir kullanıcının MCP destekli bir yapay zekâ asistanı kullanarak uçak bileti ayırtmak istediğini düşünün.
 
-1. **Bağlantı**: AI asistanı (MCP istemcisi), bir havayolu tarafından sağlanan MCP sunucusuna bağlanır.
+1. **Bağlantı**: Yapay zekâ asistanı (MCP istemcisi), bir hava yolu şirketinin sağladığı MCP sunucusuna bağlanır.
 
-2. **Araç Keşfi**: İstemci havayolunun MCP sunucusuna "Hangi araçlara sahipsiniz?" diye sorar. Sunucu "uçuş ara" ve "uçuş rezervasyonu" gibi araçları listeler.
+2. **Araç Keşfi**: İstemci, hava yolu şirketinin MCP sunucusuna "Hangi araçlarınız kullanılabilir?" diye sorar. Sunucu, "uçuş ara" ve "uçuş rezervasyonu yap" gibi araçlarla yanıt verir.
 
-3. **Araç Çağrısı**: Ardından kullanıcı AI asistanına "Portland'dan Honolulu'ya uçuş ara" der. AI asistanı, LLM'siyle "uçuş ara" aracını çağırması gerektiğini belirler ve ilgili parametreleri (kalkış, varış) MCP sunucusuna iletir.
+3. **Araç Çağırma**: Ardından yapay zekâ asistanına "Lütfen Portland'dan Honolulu'ya bir uçuş ara" dersiniz. Yapay zekâ asistanı, LLM'ini kullanarak "uçuş ara" aracını çağırması gerektiğini belirler ve ilgili parametreleri (kalkış noktası, varış noktası) MCP sunucusuna iletir.
 
-4. **İcra ve Yanıt**: MCP sunucusu, bir sarmalayıcı (wrapper) olarak havayolunun dahili rezervasyon API'sini çağırır. Gelen uçuş bilgilerini (örneğin JSON verisi) alır ve AI asistanına geri gönderir.
+4. **Yürütme ve Yanıt**: Bir sarmalayıcı görevi gören MCP sunucusu, hava yolu şirketinin dahili rezervasyon API'sini gerçekten çağırır. Ardından uçuş bilgilerini (ör. JSON verileri) alır ve yapay zekâ asistanına geri gönderir.
 
-5. **İleri Etkileşim**: AI asistanı uçuş seçeneklerini sunar. Kullanıcı bir uçuş seçtikten sonra, asistan aynı MCP sunucusunda "uçuş rezervasyonu" aracını çağırarak rezervasyonu tamamlar.
+5. **Sonraki Etkileşim**: Yapay zekâ asistanı uçuş seçeneklerini sunar. Bir uçuş seçtiğinizde asistan aynı MCP sunucusundaki "uçuş rezervasyonu yap" aracını çağırarak rezervasyonu tamamlayabilir.
 
-## Ajanlar Arası Protokol (A2A)
+## Agent-to-Agent Protocol (A2A)
 
-MCP, LLM'leri araçlara bağlamaya odaklanırken, **Ajanlar Arası (A2A) protokolü** bir adım daha ileri giderek farklı AI ajanları arasında iletişim ve iş birliği sağlar. A2A, farklı organizasyonlar, ortamlar ve teknoloji yığınları arasında AI ajanlarını ortak bir görevi tamamlamak için bağlar.
+MCP, LLM'leri araçlara bağlamaya odaklanırken **Agent-to-Agent (A2A) protokolü**, farklı yapay zekâ ajanları arasında iletişim ve iş birliğini mümkün kılarak bunu bir adım ileri taşır. A2A, ortak bir görevi tamamlamak için farklı kuruluşlar, ortamlar ve teknoloji yığınları genelindeki yapay zekâ ajanlarını birbirine bağlar.
 
-A2A'nın bileşenlerini ve faydalarını inceleyeceğiz ve seyahat uygulamamızda nasıl uygulanabileceğine dair bir örnek göreceğiz.
+A2A'nın bileşenlerini ve faydalarını, ayrıca seyahat uygulamamızda nasıl kullanılabileceğine dair bir örneği inceleyeceğiz.
 
-### A2A Temel Bileşenleri
+[Seyahat ajanı not defteri](./code_samples/11-a2a-agent-framework.ipynb), tek bir Python sürecinde ajanlar arasında mesaj aktarır. A2A istemcisi veya sunucusu yerine [standart kurs kurulumunu](../00-course-setup/README.md) kullanır.
 
-A2A, ajanların iletişim kurmasını ve kullanıcı alt görevini tamamlamak için birlikte çalışmasını sağlar. Protokolün her bileşeni buna katkı sağlar:
+Bunun yerine uzak bir A2A ajanına bağlanmak için aynı ortamda [isteğe bağlı A2A gereksinimlerini](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) yükleyin. Depo kökünden `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt` komutunu çalıştırın. Bu, Microsoft'un önizleme sürümündeki `agent-framework-a2a` bağdaştırıcısını ve uyumlu `a2a-sdk` protokol kitaplığını yükler. İstemci örneği için [Bir A2A ajanına bağlanma](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) bölümüne bakın.
+
+### A2A'nın Temel Bileşenleri
+
+A2A, ajanlar arasında iletişimi mümkün kılmaya ve kullanıcıya ait bir alt görevi tamamlamak için birlikte çalışmalarını sağlamaya odaklanır. Protokolün her bileşeni buna katkıda bulunur:
 
 #### Ajan Kartı
 
-MCP sunucusunun araç listesini paylaşmasına benzer şekilde, Ajan Kartı şunlara sahiptir:
-- Ajanın Adı.
+Bir MCP sunucusunun araç listesini paylaşmasına benzer şekilde, bir Ajan Kartı şunları içerir:
+- Ajanın adı.
 - Tamamladığı genel görevlerin **açıklaması**.
-- Diğer ajanların (veya insan kullanıcıların) ne zaman ve neden bu ajanı çağırmak isteyeceklerini anlamalarına yardımcı olacak **özgül yeteneklerin listesi** ve açıklamaları.
-- Ajanın **şimdiki Uç Nokta URL'si**.
-- Ajanın **sürümü** ve akış yanıtları ile anlık bildirimler gibi **yetenekleri**.
+- Diğer ajanların (hatta insan kullanıcıların) bu ajanı ne zaman ve neden çağırmak isteyebileceklerini anlamalarına yardımcı olacak açıklamalarıyla birlikte **belirli becerilerin listesi**.
+- Ajanın **geçerli Uç Nokta URL'si**
+- Ajanın akış yanıtları ve anlık bildirimler gibi **sürümü** ve **özellikleri**.
 
 #### Ajan Yürütücüsü
 
-Ajan Yürütücüsü, **kullanıcı sohbet bağlamını uzak ajana iletmekten** sorumludur; uzak ajan, tamamlanacak görevi anlamak için buna ihtiyaç duyar. Bir A2A sunucusunda, ajan gelen istekleri anlamak ve dahili araçlarıyla görevleri yerine getirmek için kendi Büyük Dil Modelini (LLM) kullanır.
+Ajan Yürütücüsü, **kullanıcı sohbetinin bağlamını uzak ajana iletmekten** sorumludur; uzak ajanın tamamlanması gereken görevi anlayabilmesi için bu bağlama ihtiyacı vardır. Bir A2A sunucusunda ajan, gelen istekleri ayrıştırmak ve kendi dahili araçlarını kullanarak görevleri yürütmek için kendi Büyük Dil Modelini (LLM) kullanır.
 
-#### Eser (Artifact)
+#### Yapıt
 
-Uzak ajan istenen görevi tamamladıktan sonra, çalışma ürünü bir eser olarak oluşturulur. Eser **ajan çalışmasının sonucunu**, **tamamlanan işin açıklamasını** ve protokol yoluyla gönderilen **metin bağlamını** içerir. Eser gönderildikten sonra uzak ajanla bağlantı, tekrar gerekene kadar kapatılır.
+Uzak bir ajan istenen görevi tamamladığında, çalışmasının ürünü bir yapıt olarak oluşturulur. Yapıt, **ajanın çalışmasının sonucunu**, **tamamlanan işin açıklamasını** ve protokol üzerinden gönderilen **metin bağlamını** içerir. Yapıt gönderildikten sonra, yeniden gerek duyulana kadar uzak ajanla bağlantı kapatılır.
 
 #### Olay Kuyruğu
 
-Bu bileşen, **güncellemeleri yönetmek ve mesajları iletmek** için kullanılır. Özellikle üretimde, ajanlar arasındaki bağlantının görev tamamlanmadan kapanmasını önlemek için çok önemlidir; çünkü görevin tamamlanması uzun sürebilir.
+Bu bileşen, **güncellemeleri işlemek ve mesajları aktarmak** için kullanılır. Özellikle üretimde agentik sistemler için önemlidir; görevlerin tamamlanması daha uzun sürebildiğinden, görevi tamamlanmadan önce ajanlar arasındaki bağlantının kapanmasını önler.
 
 ### A2A'nın Faydaları
 
-• **Gelişmiş İş Birliği**: Farklı satıcı ve platformlardan ajanların etkileşime geçmesini, bağlam paylaşmasını ve birlikte çalışmasını sağlar; geleneksel olarak ayrık sistemler arasında sorunsuz otomasyon kolaylaştırır.
+• **Gelişmiş İş Birliği**: Farklı tedarikçi ve platformlardaki ajanların etkileşim kurmasını, bağlam paylaşmasını ve birlikte çalışmasını sağlayarak geleneksel olarak bağlantısız sistemler arasında sorunsuz otomasyonu kolaylaştırır.
 
-• **Model Seçimi Esnekliği**: Her A2A ajanı isteklerini hangi LLM ile karşılayacağına karar verebilir, böylece MCP’nin bazı durumlarındaki tek LLM bağlantısına kıyasla her ajan için optimize edilmiş veya ince ayar yapılmış modeller kullanılabilir.
+• **Model Seçiminde Esneklik**: Bazı MCP senaryolarındaki tek bir LLM bağlantısının aksine, her A2A ajanı isteklerini karşılamak için hangi LLM'i kullanacağına karar verebilir. Böylece her ajan için optimize edilmiş veya ince ayar yapılmış modeller kullanılabilir.
 
-• **Yerleşik Kimlik Doğrulama**: Kimlik doğrulama doğrudan A2A protokolüne entegre edilmiştir ve ajanlar arasındaki etkileşimlerde güçlü bir güvenlik altyapısı sağlar.
+• **Yerleşik Kimlik Doğrulama**: Kimlik doğrulama doğrudan A2A protokolüne entegre edilmiştir ve ajan etkileşimleri için sağlam bir güvenlik çerçevesi sunar.
 
 ### A2A Örneği
 
-![A2A Diagram](../../../translated_images/tr/A2A-Diagram.8666928d648acc26.webp)
+![A2A Diyagramı](../../../translated_images/tr/A2A-Diagram.8666928d648acc26.webp)
 
-Seyahat rezervasyonu senaryomuzu genişletelim, ancak bu sefer A2A kullanarak.
+Seyahat rezervasyonu senaryomuzu bu kez A2A kullanarak genişletelim.
 
-1. **Kullanıcı Çok Ajanlı İstem**: Bir kullanıcı "Gelecek hafta için Honolulu'ya uçuş, otel ve araç kiralama dahil tüm seyahati rezerve et" diyerek "Seyahat Ajanı" A2A istemcisi/ajani ile etkileşimde bulunur.
+1. **Kullanıcı İsteği ve Çoklu Ajan**: Bir kullanıcı, belki de "Lütfen gelecek hafta için Honolulu'ya uçuşlar, bir otel ve kiralık araba dahil tüm seyahatimi ayırt" diyerek bir "Seyahat Ajanı" A2A istemcisi/ajanıyla etkileşime girer.
 
-2. **Seyahat Ajanı Orkestrasyonu**: Seyahat Ajanı bu karmaşık isteği alır. Görevi anlamak için LLM'sini kullanır ve diğer uzmanlaşmış ajanlarla etkileşime geçmesi gerektiğine karar verir.
+2. **Seyahat Ajanının Orkestrasyonu**: Seyahat Ajanı bu karmaşık isteği alır. Görev üzerine akıl yürütmek ve diğer uzmanlaşmış ajanlarla etkileşim kurması gerektiğini belirlemek için LLM'ini kullanır.
 
-3. **Ajanlar Arası İletişim**: Seyahat Ajanı sonra A2A protokolünü kullanarak, farklı şirketler tarafından oluşturulmuş "Havayolu Ajanı", "Otel Ajanı" ve "Araç Kiralama Ajanı" gibi alt ajanlara bağlanır.
+3. **Ajanlar Arası İletişim**: Seyahat Ajanı, farklı şirketler tarafından oluşturulmuş "Hava Yolu Ajanı", "Otel Ajanı" ve "Araç Kiralama Ajanı" gibi sonraki aşama ajanlarına bağlanmak için A2A protokolünü kullanır.
 
-4. **Delege Edilen Görev İcraatı**: Seyahat Ajanı bu uzmanlaşmış ajanlara belirli görevler (örneğin "Honolulu uçuşlarını bul", "Otel rezerve et", "Araç kirala") gönderir. Bu uzman ajanlar, kendi LLM'lerini çalıştırır ve kendi araçlarını (kendileri de MCP sunucuları olabilir) kullanarak rezervasyonun kendi bölümlerini tamamlar.
+4. **Görevlerin Devredilerek Yürütülmesi**: Seyahat Ajanı bu uzmanlaşmış ajanlara belirli görevler gönderir (ör. "Honolulu'ya uçuş bul", "Otel rezervasyonu yap", "Araba kirala"). Kendi LLM'lerini çalıştıran ve kendi araçlarını (bunlar MCP sunucularının kendisi olabilir) kullanan uzmanlaşmış ajanların her biri, rezervasyonun kendine düşen kısmını gerçekleştirir.
 
-5. **Konsolide Yanıt**: Tüm alt ajanlar görevlerini tamamladıktan sonra Seyahat Ajanı sonuçları (uçuş ayrıntıları, otel onayı, araç kiralama rezervasyonu) derler ve kullanıcıya kapsamlı, sohbet tarzında yanıt gönderir.
+5. **Birleştirilmiş Yanıt**: Tüm sonraki aşama ajanları görevlerini tamamladığında Seyahat Ajanı sonuçları (uçuş ayrıntıları, otel onayı, araç kiralama rezervasyonu) derler ve kullanıcıya kapsamlı, sohbet biçiminde bir yanıt gönderir.
 
-## Doğal Dil Web (NLWeb)
+## Natural Language Web (NLWeb)
 
-Web siteleri, uzun süredir kullanıcıların internet üzerinden bilgi ve verilere erişiminin temel yolu olmuştur.
+Web siteleri, kullanıcıların internet genelindeki bilgi ve verilere erişmesinin başlıca yolu olagelmiştir.
 
-NLWeb'in farklı bileşenlerini, NLWeb'in faydalarını ve seyahat uygulamamıza bakarak NLWeb'in nasıl çalıştığını görelim.
+NLWeb'in farklı bileşenlerine ve faydalarına, ayrıca seyahat uygulamamıza bakarak NLWeb'in nasıl çalıştığına dair bir örneğe göz atalım.
 
-### NLWeb Bileşenleri
+### NLWeb'in Bileşenleri
 
-- **NLWeb Uygulaması (Temel Hizmet Kodu)**: Doğal dil sorularını işleyen sistemdir. Platformun farklı parçalarını yanıtlar oluşturmak için bağlar. Bir web sitesinin doğal dil özelliklerini çalıştıran **motor** olarak düşünebilirsiniz.
+- **NLWeb Uygulaması (Temel Hizmet Kodu)**: Doğal dildeki soruları işleyen sistemdir. Yanıtlar oluşturmak için platformun farklı bölümlerini birbirine bağlar. Bunu, bir web sitesinin **doğal dil özelliklerine güç veren motor** olarak düşünebilirsiniz.
 
-- **NLWeb Protokolü**: Bir web sitesiyle doğal dil etkileşimi için **temel kurallar seti**dir. Yanıtları JSON formatında (çoğunlukla Schema.org kullanarak) gönderir. Amacı, HTML'nin belge paylaşımını mümkün kıldığı gibi, “Yapay Zeka Webi” için basit bir temel oluşturmaktır.
+- **NLWeb Protokolü**: Bu, bir web sitesiyle **doğal dilde etkileşim kurmaya yönelik temel bir kurallar dizisidir**. Yanıtları JSON biçiminde (genellikle Schema.org kullanarak) geri gönderir. Amacı, HTML'in belgeleri çevrimiçi paylaşmayı mümkün kılması gibi, "Yapay Zekâ Web'i" için basit bir temel oluşturmaktır.
 
-- **MCP Sunucusu (Model Context Protocol Uç Noktası)**: Her NLWeb yapılandırması aynı zamanda bir **MCP sunucusu** olarak da çalışır. Bu, başka AI sistemleriyle **araçlar (örneğin bir “sorma” metodu) ve veri paylaşımı** yapabileceği anlamına gelir. Pratikte, web sitesinin içeriği ve yetenekleri AI ajanlarınca kullanılabilir hale gelir ve site daha geniş “ajan ekosistemi”nin parçası olur.
+- **MCP Sunucusu (Model Context Protocol Uç Noktası)**: Her NLWeb kurulumu aynı zamanda bir **MCP sunucusu** olarak çalışır. Bu, diğer yapay zekâ sistemleriyle **araçları ("sor" yöntemi gibi) ve verileri paylaşabileceği** anlamına gelir. Uygulamada bu, web sitesinin içeriğini ve özelliklerini yapay zekâ ajanları tarafından kullanılabilir hale getirerek sitenin daha geniş "ajan ekosisteminin" bir parçası olmasını sağlar.
 
-- **Embedding Modelleri**: Bunlar, web sitesi içeriğini **vektör adı verilen sayısal temsillere dönüştürmek** için kullanılır. Bu vektörler, anlamı bilgisayarların karşılaştırıp arayabileceği şekilde yakalar. Özel bir veritabanında saklanır ve kullanıcılar kullanılacak embedding modelini seçebilir.
+- **Gömme Modelleri**: Bu modeller, web sitesi içeriğini vektörler (gömmeler) adı verilen sayısal temsillere **dönüştürmek** için kullanılır. Bu vektörler, bilgisayarların karşılaştırıp arayabileceği şekilde anlamı temsil eder. Özel bir veritabanında saklanırlar ve kullanıcılar kullanmak istedikleri gömme modelini seçebilir.
 
-- **Vektör Veritabanı (Erişim Mekanizması)**: Bu veritabanı, **web sitesi içeriğinin embeddinglerini saklar**. Bir soru sorulduğunda, NLWeb vektör veritabanına bakarak en ilgili bilgileri hızlıca bulur. Benzerlik sırasına göre derecelendirilmiş olası yanıtların hızlı listesini sağlar. NLWeb; Qdrant, Snowflake, Milvus, Azure AI Search ve Elasticsearch gibi farklı vektör depolama sistemleriyle çalışır.
+- **Vektör Veritabanı (Alma Mekanizması)**: Bu veritabanı, **web sitesi içeriğinin gömmelerini saklar**. Birisi soru sorduğunda NLWeb, en alakalı bilgileri hızla bulmak için vektör veritabanını kontrol eder. Benzerliğe göre sıralanmış olası yanıtların hızlı bir listesini sunar. NLWeb; Qdrant, Snowflake, Milvus, Azure AI Search ve Elasticsearch gibi farklı vektör depolama sistemleriyle çalışır.
 
-### NLWeb Örnek
+### Örneklerle NLWeb
 
 ![NLWeb](../../../translated_images/tr/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Seyahat rezervasyon web sitemize tekrar bakalım; bu sefer NLWeb destekli.
+Bu kez NLWeb tarafından desteklenen seyahat rezervasyonu web sitemizi tekrar ele alalım.
 
-1. **Veri Alımı**: Seyahat sitesinin mevcut ürün katalogları (ör. uçuş listeleri, otel tanımları, tur paketleri) Schema.org kullanılarak formatlanır veya RSS beslemeleriyle yüklenir. NLWeb'in araçları bu yapılandırılmış verileri alır, embedding'ler oluşturur ve bunları yerel veya uzak bir vektör veritabanında saklar.
+1. **Veri Alımı**: Seyahat web sitesinin mevcut ürün katalogları (ör. uçuş listeleri, otel açıklamaları, tur paketleri) Schema.org kullanılarak biçimlendirilir veya RSS akışları aracılığıyla yüklenir. NLWeb'in araçları bu yapılandırılmış verileri alır, gömmeler oluşturur ve bunları yerel ya da uzak bir vektör veritabanında saklar.
 
-2. **Doğal Dil Sorgusu (İnsan)**: Bir kullanıcı siteyi ziyaret eder ve menülere tıklamak yerine sohbet arayüzüne yazar: "Gelecek hafta için havuzlu, aile dostu bir otel bul Honolulu'da."
+2. **Doğal Dilde Sorgu (İnsan)**: Bir kullanıcı web sitesini ziyaret eder ve menülerde gezinmek yerine sohbet arayüzüne şunu yazar: "Gelecek hafta için Honolulu'da havuzu olan, aile dostu bir otel bul".
 
-3. **NLWeb İşleme**: NLWeb uygulaması bu sorguyu alır. Sorguyu anlamak için LLM'ye gönderir ve eşzamanlı olarak vektör veritabanında ilgili otel kayıtlarını arar.
+3. **NLWeb İşleme**: NLWeb uygulaması bu sorguyu alır. Sorguyu anlamlandırması için bir LLM'e gönderir ve aynı anda ilgili otel ilanlarını bulmak üzere vektör veritabanını arar.
 
-4. **Doğru Sonuçlar**: LLM, veritabanından gelen arama sonuçlarını yorumlamaya ve "aile dostu," "havuz" ve "Honolulu" kriterlerine göre en iyi eşleşmeleri belirlemeye yardımcı olur, sonrasında doğal dille yanıtı formatlar. Önemli olarak, yanıt gerçek otel kataloglarına referans verir; uydurma bilgi içermez.
+4. **Doğru Sonuçlar**: LLM, veritabanından gelen arama sonuçlarını yorumlamaya, "aile dostu", "havuz" ve "Honolulu" ölçütlerine göre en iyi eşleşmeleri belirlemeye ve ardından doğal dilde bir yanıt oluşturmaya yardımcı olur. Önemli olarak, yanıt uydurma bilgilerden kaçınarak web sitesinin kataloğundaki gerçek otellere atıfta bulunur.
 
-5. **AI Ajan Etkileşimi**: NLWeb bir MCP sunucusu olarak hizmet verdiği için, harici bir AI seyahat ajanı da bu sitedeki NLWeb örneğine bağlanabilir. AI ajanı `ask` MCP metoduyla siteyi doğrudan sorgulayabilir: `ask("Oteller tarafından önerilen Honolulu bölgesinde vegan dostu restoranlar var mı?")`. NLWeb örneği bunu işler, varsa restoran veritabanını kullanır ve yapılandırılmış JSON yanıt döner.
+5. **Yapay Zekâ Ajanı Etkileşimi**: NLWeb bir MCP sunucusu olarak hizmet verdiğinden, harici bir yapay zekâ seyahat ajanı da bu web sitesinin NLWeb örneğine bağlanabilir. Yapay zekâ ajanı, web sitesini doğrudan sorgulamak için `ask` MCP yöntemini kullanabilir: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. NLWeb örneği, restoran bilgileri veritabanından (yüklenmişse) yararlanarak bunu işler ve yapılandırılmış bir JSON yanıtı döndürür.
 
-### MCP/A2A/NLWeb Hakkında Daha Fazla Sorunuz mu Var?
+### MCP/A2A/NLWeb Hakkında Başka Sorularınız mı Var?
 
-Başka öğrenenlerle tanışmak, ofis saatlerine katılmak ve AI Ajanları ile ilgili sorularınızı sormak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)'a katılın.
+Diğer öğrencilerle tanışmak, çalışma saatlerine katılmak ve yapay zekâ ajanlarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord'a](https://discord.com/invite/ATgtXmAS5D) katılın.
 
 ## Kaynaklar
 
-- [MCP Yeni Başlayanlar için](https://aka.ms/mcp-for-beginners)  
-- [MCP Dokümantasyonu](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
+- [Yeni Başlayanlar için MCP](https://aka.ms/mcp-for-beginners)  
+- [Agent Framework MCP araçları](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [MCP SDK 2.x'e geçiş](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
 - [NLWeb Deposu](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Önceki Ders
 
-[Üretimde AI Ajanları](../10-ai-agents-production/README.md)
+[Üretimde Yapay Zeka Ajanları](../10-ai-agents-production/README.md)
 
 ## Sonraki Ders
 
-[AI Ajanları için Bağlam Mühendisliği](../12-context-engineering/README.md)
+[Yapay Zeka Ajanları için Bağlam Mühendisliği](../12-context-engineering/README.md)
 
 ---
 

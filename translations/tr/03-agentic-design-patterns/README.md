@@ -1,114 +1,116 @@
-[![İyi AI Ajanları Nasıl Tasarlanır](../../../translated_images/tr/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![İyi Yapay Zekâ Ajanları Nasıl Tasarlanır](../../../translated_images/tr/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
 > _(Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın)_
-# AI Ajan Tasarım İlkeleri
+# Yapay Zekâ Ajanı Tasarım İlkeleri
 
 ## Giriş
 
-AI Ajan Sistemleri inşa etmenin birçok yolu vardır. Jeneratif AI tasarımında belirsizliğin bir hata değil özellik olması nedeniyle, mühendislerin nereden başlayacaklarını bulmaları bazen zordur. Geliştiricilerin müşteri odaklı ajan sistemleri oluşturabilmeleri için insan merkezli bir dizi UX Tasarım İlkesi oluşturduk. Bu tasarım ilkeleri reçetesel bir mimari değil, ajan deneyimlerini tanımlayan ve oluşturan ekipler için bir başlangıç noktasıdır.
+Yapay zekâ tabanlı ajan sistemleri oluşturmayı ele almanın birçok yolu vardır. Belirsizliğin üretken yapay zekâ tasarımında bir kusur değil, bir özellik olduğu düşünüldüğünde, mühendislerin nereden başlayacaklarını bile belirlemeleri bazen zor olabilir. Geliştiricilerin iş ihtiyaçlarını karşılayan, müşteri odaklı ajan sistemleri oluşturabilmelerini sağlamak için insanı merkeze alan bir dizi UX Tasarım İlkesi oluşturduk. Bu tasarım ilkeleri, kuralcı bir mimari olmaktan ziyade, ajan deneyimlerini tanımlayan ve geliştiren ekipler için bir başlangıç noktasıdır.
 
-Genel olarak ajanlar:
+Genel olarak ajanlar şunları yapmalıdır:
 
-- İnsan yeteneklerini genişletmeli ve ölçeklendirmeli (beyin fırtınası, problem çözme, otomasyon vb.)
-- Bilgi boşluklarını doldurmalı (bilgi alanlarında beni hızlandırmalı, çeviri vb.)
-- Birey olarak başkalarıyla çalışmayı tercih ettiğimiz yollarla işbirliği kolaylaştırmalı ve desteklemeli
-- Kendimizin daha iyi versiyonları olmamıza yardımcı olmalı (örneğin, yaşam koçu/görev yöneticisi, duygusal düzenleme ve farkındalık becerileri öğretmek, dayanıklılık oluşturmak vb.)
+- İnsanların kapasitelerini genişletmeli ve ölçeklendirmelidir (beyin fırtınası, problem çözme, otomasyon vb.).
+- Bilgi eksiklerini gidermelidir (bilgi alanlarında hızla yetkinleşmeme yardımcı olmak, çeviri vb.).
+- Bireyler olarak başkalarıyla çalışmayı tercih ettiğimiz yöntemlerle iş birliğini kolaylaştırmalı ve desteklemelidir.
+- Kendimizin daha iyi hâlleri olmamıza yardımcı olmalıdır (ör. yaşam koçu/görev yöneticisi olmak, duygu düzenleme ve farkındalık becerilerini öğrenmemize yardımcı olmak, dayanıklılık geliştirmek vb.).
 
-## Bu Ders Kapsayacak
+## Bu Derste Ele Alınacaklar
 
-- Ajan Tasarım İlkeleri nelerdir
-- Bu tasarım ilkeleri uygulanırken uyulması gereken bazı yönergeler nelerdir
-- Tasarım ilkeleri kullanılarak yapılmış bazı örnekler
+- Ajan Tasarım İlkeleri nelerdir?
+- Bu tasarım ilkelerini uygularken hangi yönergeler izlenmelidir?
+- Tasarım ilkelerinin kullanımına ilişkin bazı örnekler nelerdir?
 
 ## Öğrenme Hedefleri
 
 Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-1. Ajan Tasarım İlkelerinin ne olduğunu açıklayın
-2. Ajan Tasarım İlkelerinin kullanımına ilişkin yönergeleri açıklayın
-3. Ajan Tasarım İlkeleri kullanarak bir ajan nasıl oluşturulur anlayın
+1. Ajan Tasarım İlkelerinin neler olduğunu açıklamak
+2. Ajan Tasarım İlkelerini kullanmaya yönelik yönergeleri açıklamak
+3. Ajan Tasarım İlkelerini kullanarak bir ajanın nasıl oluşturulacağını anlamak
 
 ## Ajan Tasarım İlkeleri
 
 ![Ajan Tasarım İlkeleri](../../../translated_images/tr/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Ajan (Mekan)
+### Ajan (Mekân)
 
-Ajanın çalıştığı ortam budur. Bu ilkeler fiziksel ve dijital dünyalarla etkileşimde bulunacak ajanların nasıl tasarlanacağını belirler.
+Bu, ajanın çalıştığı ortamdır. Bu ilkeler, fiziksel ve dijital dünyalarda etkileşim kuracak ajanları nasıl tasarladığımıza yön verir.
 
-- **Bağlantı sağlamak, yıkmamak** – insanları diğer insanlara, olaylara ve eyleme dönüştürülebilir bilgiye bağlamaya yardımcı olun, işbirliği ve bağlantı sağlanmasını mümkün kılın.
-- Ajanlar olayları, bilgiyi ve insanları birbirine bağlamaya yardımcı olur.
-- Ajanlar insanları birbirine yakınlaştırır. İnsanları değiştirmek veya değersizleştirmek için tasarlanmamıştır.
-- **Kolay erişilebilir ama zaman zaman görünmez** – ajan büyük ölçüde arka planda çalışır ve yalnızca ilgili ve uygun olduğunda bizi uyarır.
-  - Ajan, yetkili kullanıcılar için her cihaz veya platformda kolayca keşfedilebilir ve erişilebilir olmalıdır.
-  - Ajan multimodal giriş ve çıkışları destekler (ses, konuşma, metin vb.).
-  - Ajan, kullanıcının ihtiyaçlarını algılamasına göre ön plandan arka plana ve proaktiften reaktif hale sorunsuz geçiş yapabilir.
-  - Ajan görünmez formda çalışabilir ancak arka plan süreci ve diğer Ajanlarla işbirliği kullanıcı tarafından şeffaf ve kontrol edilebilir.
+- **Bağlantı kurmak, ayrıştırmamak** – iş birliği ve bağlantı kurmayı sağlamak için insanların diğer insanlarla, etkinliklerle ve eyleme geçirilebilir bilgilerle bağlantı kurmasına yardımcı olmak.
+- Ajanlar etkinlikler, bilgiler ve insanlar arasında bağlantı kurmaya yardımcı olur.
+- Ajanlar insanları birbirine yaklaştırır. İnsanların yerini almak veya onları küçümsemek için tasarlanmamışlardır.
+- **Kolay erişilebilir, ancak zaman zaman görünmez** – ajan çoğunlukla arka planda çalışır ve yalnızca ilgili ve uygun olduğunda bizi uyarır.
+  - Yetkili kullanıcılar ajanı her cihazda veya platformda kolayca bulabilir ve erişebilir.
+  - Ajan çok modlu girdi ve çıktıları destekler (ses, konuşma, metin vb.).
+  - Ajan, kullanıcının ihtiyaçlarını algılamasına bağlı olarak ön plan ile arka plan ve proaktif ile reaktif çalışma arasında sorunsuzca geçiş yapabilir.
+  - Ajan görünmez biçimde çalışabilir; ancak arka plandaki işlem akışı ve diğer Ajanlarla iş birliği kullanıcıya şeffaftır ve kullanıcı tarafından denetlenebilir.
 
 ### Ajan (Zaman)
 
-Ajanın zaman içinde nasıl çalıştığını belirtir. Bu ilkeler ajanın geçmiş, şimdi ve gelecek arasında nasıl etkileşimde bulunacağını tasarlar.
+Bu, ajanın zaman içinde nasıl çalıştığıdır. Bu ilkeler, geçmişte, günümüzde ve gelecekte etkileşim kuran ajanları nasıl tasarladığımıza yön verir.
 
-- **Geçmiş**: Hem durum hem de bağlamı içeren tarihe yansımalar.
-  - Ajan, yalnızca olay, insanlar veya durumlar dışında daha zengin tarihsel veri analizine dayalı daha alakalı sonuçlar sağlar.
-  - Ajan geçmiş olaylardan bağlantılar kurar ve belleğini aktif kullanarak mevcut durumlarla etkileşime girer.
-- **Şimdi**: Bildirmekten çok teşvik etmek.
-  - Ajan, insanlarla etkileşimde kapsamlı bir yaklaşımı temsil eder. Bir olay gerçekleştiğinde, Ajan statik bildirim veya diğer statik formalitelerin ötesine geçer. Ajan, akışları basitleştirebilir veya kullanıcının dikkatini doğru anda yönlendirmek için dinamik ipuçları oluşturabilir.
-  - Ajan bilgi sunumunu bağlamsal ortam, sosyal ve kültürel değişikliklere ve kullanıcı niyetine göre uyarlar.
-  - Ajan etkileşimi kademeli olabilir, uzun vadede kullanıcıları güçlendirmek için karmaşıklığı evrilebilir/büyüyebilir.
-- **Gelecek**: Uyarlanma ve evrimleşme.
-  - Ajan çeşitli cihazlara, platformlara ve modalitelere uyum sağlar.
-  - Ajan kullanıcı davranışına, erişilebilirlik ihtiyaçlarına uyum sağlar ve tamamen kişiselleştirilebilir.
-  - Ajan sürekli kullanıcı etkileşimi ile şekillenir ve evrimleşir.
+- **Geçmiş**: Hem durum hem de bağlamı içeren geçmişi yansıtmak.
+  - Ajan, yalnızca etkinliğe, kişilere veya durumlara değil, daha zengin geçmiş verilerin analizine dayalı olarak daha ilgili sonuçlar sunar.
+  - Ajan geçmiş olaylardan bağlantılar kurar ve mevcut durumlarla etkileşim kurmak için belleğini etkin biçimde gözden geçirir.
+- **Şimdi**: Bildirim göndermekten çok yönlendirmek.
+  - Ajan, insanlarla etkileşim kurmaya yönelik kapsamlı bir yaklaşımı benimser. Bir olay gerçekleştiğinde Ajan, statik bir bildirimin veya başka bir biçimsel ve statik yöntemin ötesine geçer. Ajan, akışları basitleştirebilir veya doğru anda kullanıcının dikkatini yönlendirecek işaretleri dinamik olarak oluşturabilir.
+  - Ajan, bağlamsal ortama, toplumsal ve kültürel değişikliklere dayalı ve kullanıcı niyetine göre uyarlanmış bilgiler sunar.
+  - Ajan etkileşimi kademeli olabilir ve kullanıcıları uzun vadede güçlendirmek için karmaşıklığı zamanla artabilir.
+- **Gelecek**: Uyarlanmak ve gelişmek.
+  - Ajan çeşitli cihazlara, platformlara ve yöntemlere uyum sağlar.
+  - Ajan kullanıcı davranışına ve erişilebilirlik ihtiyaçlarına uyum sağlar ve serbestçe özelleştirilebilir.
+  - Ajan, sürekli kullanıcı etkileşimiyle şekillenir ve gelişir.
 
-### Ajan (Çekirdek)
+### Ajan (Temel)
 
-Bunlar bir ajanın çekirdeğindeki temel öğelerdir.
+Bunlar, bir ajanın tasarımının temelindeki önemli unsurlardır.
 
-- **Belirsizliği kabul et ama güven oluştur**.
-  - Ajan belirsizliği belli bir düzeyde beklenir. Belirsizlik ajan tasarımının ana öğesidir.
-  - Güven ve şeffaflık, ajan tasarımının temel katmanlarıdır.
-  - İnsanlar ajanın açık/kapalı durumunu kontrol eder ve ajan durumu her zaman net bir şekilde görünür.
+- **Belirsizliği benimserken güven oluşturmak**.
+  - Ajanın belirli bir düzeyde belirsizlik taşıması beklenir. Belirsizlik, ajan tasarımının temel unsurlarından biridir.
+  - Güven ve şeffaflık, Ajan tasarımının temel katmanlarıdır.
+  - Ajanın ne zaman açık/kapalı olacağı insanların denetimindedir ve Ajanın durumu her zaman açıkça görülebilir.
 
-## Bu İlkeleri Uygulamak İçin Yönergeler
+## Bu İlkeleri Uygulama Yönergeleri
 
-Önceki tasarım ilkelerini kullanırken, aşağıdaki yönergeleri kullanın:
+Önceki tasarım ilkelerini kullanırken aşağıdaki yönergeleri izleyin:
 
-1. **Şeffaflık**: Kullanıcıya AI’nın dahil olduğunu, nasıl çalıştığını (geçmiş işlemler dahil) ve geri bildirim vermeyi ve sistemi değiştirmeyi nasıl yapılacağını bildirin.
-2. **Kontrol**: Kullanıcının özelleştirmesine, tercihleri belirtmesine, kişiselleştirmesine ve sistem ve özellikleri üzerinde kontrol sahibi olmasına (unutma yeteneği dahil) izin verin.
-3. **Tutarlılık**: Cihazlar ve uç noktalar arasında tutarlı, çok modlu deneyimler hedefleyin. Mümkünse tanıdık UI/UX öğeleri kullanın (örneğin, sesli etkileşim için mikrofon simgesi) ve müşterinin bilişsel yükünü mümkün olduğunca azaltın (örneğin, kısa yanıtlar, görsel yardımcılar ve ‘Daha Fazla Öğren’ içeriği).
+1. **Şeffaflık**: Kullanıcıya yapay zekânın kullanıldığını, nasıl çalıştığını (geçmiş eylemler dâhil) ve geri bildirim vererek sistemi nasıl değiştirebileceğini bildirin.
+2. **Denetim**: Kullanıcının sistemi ve özelliklerini özelleştirmesini, tercihlerini belirtmesini ve kişiselleştirme yapmasını sağlayın; unutma özelliği de dâhil olmak üzere sistem üzerindeki denetimi kullanıcıya verin.
+3. **Tutarlılık**: Cihazlar ve uç noktalar arasında tutarlı, çok modlu deneyimler sunmayı hedefleyin. Mümkün olduğunda tanıdık UI/UX öğelerini kullanın (ör. sesli etkileşim için mikrofon simgesi) ve müşterinin bilişsel yükünü olabildiğince azaltın (ör. kısa yanıtlar, görsel yardımcılar ve “Daha Fazla Bilgi” içerikleri sunmayı hedefleyin).
 
-## Bu İlkeler ve Yönergelerle Seyahat Ajanı Nasıl Tasarlanır
+## Bu İlke ve Yönergeleri Kullanarak Bir Seyahat Ajanı Tasarlama
 
-Bir Seyahat Ajanı tasarladığınızı hayal edin, İşte Tasarım İlkeleri ve Yönergeler kullanarak nasıl düşünebilirsiniz:
+Bir Seyahat Ajanı tasarladığınızı düşünün. Tasarım İlkelerini ve Yönergelerini nasıl kullanabileceğinizi şöyle düşünebilirsiniz:
 
-1. **Şeffaflık** – Kullanıcıya Seyahat Ajanının AI destekli bir Ajan olduğunu bildirin. Başlamaya dair bazı temel talimatlar (örneğin, bir "Merhaba" mesajı, örnek komutlar) sağlayın. Bunu ürün sayfasında açıkça belgeleyin. Kullanıcının geçmişte sorduğu komutların listesini gösterin. Geri bildirim vermenin (beğenme veya beğenmeme, Geri Bildirim Gönder düğmesi vb.) net olduğunu açıkça belirtin. Ajanın kullanım ya da konu kısıtlamaları varsa bunu açıkça ifade edin.
-2. **Kontrol** – Ajan oluşturulduktan sonra Sistem İsteği gibi şeylerle nasıl değiştirilebileceği net olmalıdır. Kullanıcının ajanın ne kadar ayrıntılı yazacağı, yazım tarzı ve ajanın ne hakkında konuşmaması gerektiği konusunda herhangi bir uyarıyı seçebilmesini sağlayın. İlgili dosyalar, veriler, istemler ve geçmiş konuşmalar kullanıcı tarafından görüntülenip silinebilir olmalıdır.
-3. **Tutarlılık** – Komut Paylaş, dosya veya fotoğraf ekleme ve birini veya bir şeyi etiketleme simgelerinin standart ve tanınabilir olmasını sağlayın. Dosya yükleme/paylaşma için ataç simgesi ve grafik yükleme için resim simgesi kullanın.
+1. **Şeffaflık** – Kullanıcıya Seyahat Ajanının yapay zekâ destekli bir Ajan olduğunu bildirin. Başlamak için bazı temel yönergeler sağlayın (ör. bir “Merhaba” mesajı, örnek istemler). Bunu ürün sayfasında açıkça belgeleyin. Kullanıcının geçmişte sorduğu istemlerin listesini gösterin. Geri bildirimin nasıl verileceğini (beğenme ve beğenmeme, Geri Bildirim Gönder düğmesi vb.) açıkça belirtin. Ajanın kullanım veya konu kısıtlamaları varsa bunu açıkça ifade edin.
+2. **Denetim** – Sistem İstemi gibi unsurlarla oluşturulduktan sonra kullanıcının Ajanı nasıl değiştirebileceğinin açık olduğundan emin olun. Kullanıcının Ajanın ne kadar ayrıntılı yanıt vereceğini, yazım tarzını ve Ajanın nelerden bahsetmemesi gerektiğine ilişkin sınırlamaları seçmesini sağlayın. Kullanıcının ilişkili tüm dosyaları veya verileri, istemleri ve geçmiş konuşmaları görüntüleyip silebilmesine izin verin.
+3. **Tutarlılık** – İstemi Paylaş, dosya veya fotoğraf ekle ve birini ya da bir şeyi etiketle simgelerinin standart ve tanınabilir olduğundan emin olun. Ajanla dosya yükleme/paylaşma işlemini belirtmek için ataş simgesini, görsel yüklemeyi belirtmek için de resim simgesini kullanın.
 
 ## Örnek Kodlar
 
-- Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
-- .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
+01. ve 02. Derslerdeki CLI oturum açma bilgilerini, Foundry projesini ve model dağıtımını kullanın. Kimlik bilgileriyle ilgili bir hata oluşursa hesap değiştirmeden önce [kiracıyı, aboneliği ve proje rolünü](../00-course-setup/README.md#verify-your-setup) kontrol edin.
+
+- Python: [Ajan Çerçevesi](./code_samples/03-python-agent-framework.ipynb)
+- .NET: [Ajan Çerçevesi](./code_samples/03-dotnet-agent-framework.md)
 
 
-## AI Ajan Tasarım Desenleri Hakkında Daha Fazla Sorunuz Mu Var?
+## Yapay Zekâ Ajanı Tasarım Kalıpları Hakkında Daha Fazla Sorunuz mu Var?
 
-Diğer öğrenenlerle tanışmak, mesai saatlerine katılmak ve AI Ajanlarınızla ilgili soruları yanıtlamak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) topluluğuna katılın.
+Diğer öğrenenlerle tanışmak, ofis saatlerine katılmak ve yapay zekâ ajanlarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) sunucusuna katılın.
 
 ## Ek Kaynaklar
 
-- <a href="https://openai.com" target="_blank">Agent AI Sistemlerini Yönetme Uygulamaları | OpenAI</a>
-- <a href="https://microsoft.com" target="_blank">HAX Araç Seti Projesi - Microsoft Araştırma</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Sorumlu AI Araç Kutusu</a>
+- <a href="https://openai.com" target="_blank">Ajan Tabanlı Yapay Zekâ Sistemlerini Yönetme Uygulamaları | OpenAI</a>
+- <a href="https://microsoft.com" target="_blank">HAX Toolkit Projesi - Microsoft Research</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Sorumlu Yapay Zekâ Araç Kutusu</a>
 
 ## Önceki Ders
 
-[Ajan Çerçevelerini Keşfetmek](../02-explore-agentic-frameworks/README.md)
+[Ajan Tabanlı Çerçeveleri Keşfetme](../02-explore-agentic-frameworks/README.md)
 
 ## Sonraki Ders
 
-[Araç Kullanım Tasarım Deseni](../04-tool-use/README.md)
+[Araç Kullanımı Tasarım Kalıbı](../04-tool-use/README.md)
 
 ---
 

@@ -2,30 +2,30 @@
 
 ## Przegląd projektu
 
-To repozytorium zawiera "AI Agents for Beginners" - kompleksowy kurs edukacyjny uczący wszystkiego, co potrzebne do budowy agentów AI. Kurs składa się z 18 lekcji (numerowanych od 00 do 18), obejmujących podstawy, wzorce projektowe, frameworki, wdrażanie produkcyjne, agentów lokalnych/na urządzeniu oraz bezpieczeństwo agentów AI.
+To repozytorium zawiera „AI Agents for Beginners” – kompleksowy kurs edukacyjny obejmujący wszystko, co jest potrzebne do tworzenia agentów AI. Kurs składa się z 18 lekcji (ponumerowanych 00-18) obejmujących podstawy, wzorce projektowe, frameworki, wdrażanie produkcyjne, agentów lokalnych/działających na urządzeniu oraz bezpieczeństwo agentów AI.
 
 **Kluczowe technologie:**
 - Python 3.12+
-- Jupyter Notebooks do nauki interaktywnej
+- Jupyter Notebooks do interaktywnej nauki
 - Frameworki AI: Microsoft Agent Framework (MAF)
-- Usługi Azure AI: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Platforma chmurowa: Microsoft Foundry i Microsoft Foundry Agent Service
 
 **Architektura:**
-- Struktura lekcji (foldery 00-18)
-- Każda lekcja zawiera: dokumentację README, przykłady kodu (notatniki Jupyter) oraz obrazy
-- Wsparcie wielojęzyczne poprzez zautomatyzowany system tłumaczeń
-- Jeden notatnik Python na lekcję z wykorzystaniem Microsoft Agent Framework
+- Struktura oparta na lekcjach (katalogi 00-18)
+- Każda lekcja zawiera: dokumentację README, przykłady kodu (notatniki Jupyter)oraz obrazy
+- Obsługa wielu języków za pomocą automatycznego systemu tłumaczeń
+- Notatniki Python w poszczególnych lekcjach, wykorzystujące w przykładach chmurowych głównie Microsoft Agent Framework, z wyjątkami specyficznymi dla dostawcy i lokalnego środowiska uruchomieniowego
 
-## Polecenia instalacji
+## Polecenia konfiguracji
 
 ### Wymagania wstępne
 - Python 3.12 lub nowszy
 - Subskrypcja Azure (dla Microsoft Foundry)
-- Zainstalowane oraz zalogowane Azure CLI (`az login`)
+- Zainstalowany Azure CLI i uwierzytelniony użytkownik (`az login`)
 
-### Początkowa konfiguracja
+### Konfiguracja początkowa
 
-1. **Sklonuj lub zrób fork repozytorium:**
+1. **Sklonuj repozytorium lub utwórz jego fork:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
    # OR
@@ -33,7 +33,7 @@ To repozytorium zawiera "AI Agents for Beginners" - kompleksowy kurs edukacyjny 
    cd ai-agents-for-beginners
    ```
 
-2. **Utwórz i aktywuj wirtualne środowisko Pythona:**
+2. **Utwórz i aktywuj środowisko wirtualne Python:**
    ```bash
    python3 -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
@@ -47,96 +47,97 @@ To repozytorium zawiera "AI Agents for Beginners" - kompleksowy kurs edukacyjny 
 4. **Skonfiguruj zmienne środowiskowe:**
    ```bash
    cp .env.example .env
-   # Edit .env with your API keys and endpoints
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
 ### Wymagane zmienne środowiskowe
 
-Dla **Microsoft Foundry** (wymagane):
-- `AZURE_AI_PROJECT_ENDPOINT` - endpoint projektu Microsoft Foundry
+Dla **Microsoft Foundry** (Wymagane):
+- `AZURE_AI_PROJECT_ENDPOINT` - punkt końcowy projektu Microsoft Foundry
 - `AZURE_AI_MODEL_DEPLOYMENT_NAME` - nazwa wdrożenia modelu (np. gpt-5-mini)
 
-Dla **Azure AI Search** (Lekcja 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - endpoint Azure AI Search
-- `AZURE_SEARCH_API_KEY` - klucz API Azure AI Search
+Dla **opcjonalnej integracji wyszukiwania w lekcji 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - punkt końcowy usługi Foundry IQ (Azure AI Search) do wyszukiwania
+- `AZURE_SEARCH_API_KEY` - klucz zapytań dla istniejącego indeksu. Notatnik Python w lekcji 05 korzysta z danych w pamięci.
 
-Uwierzytelnianie: Uruchom `az login` przed uruchomieniem notatników (używa `AzureCliCredential`).
+Uwierzytelnianie: uruchom `az login` przed uruchomieniem notatników (używa `AzureCliCredential`).
 
-## Przebieg pracy developerskiej
+## Proces pracy programistycznej
 
-### Uruchamianie Jupyter Notebooks
+### Uruchamianie notatników Jupyter
 
-Każda lekcja zawiera kilka notatników Jupyter dla różnych frameworków:
+Każda lekcja zawiera wiele notatników Jupyter dla różnych frameworków:
 
 1. **Uruchom Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Przejdź do folderu lekcji** (np. `01-intro-to-ai-agents/code_samples/`)
+2. **Przejdź do katalogu lekcji** (np. `01-intro-to-ai-agents/code_samples/`)
 
 3. **Otwórz i uruchom notatniki:**
-   - `*-python-agent-framework.ipynb` - użycie Microsoft Agent Framework (Python)
-   - `*-dotnet-agent-framework.ipynb` - użycie Microsoft Agent Framework (.NET)
+   - `*-python-agent-framework.ipynb` - Z użyciem Microsoft Agent Framework (Python)
+   - `*-dotnet-agent-framework.ipynb` - Z użyciem Microsoft Agent Framework (.NET)
 
 ### Praca z Microsoft Agent Framework
 
 **Microsoft Agent Framework + Microsoft Foundry:**
 - Wymaga subskrypcji Azure
-- Używa `FoundryChatClient` dla Agent Service V2 (agenci widoczni na portalu Foundry)
-- Gotowe do produkcji z wbudowaną obserwowalnością
-- Wzorzec nazw plików: `*-python-agent-framework.ipynb`
+- Używa `FoundryChatClient` do obsługi Responses API projektu; `as_agent()` tworzy agenta działającego w procesie, a nie zasób w portalu.
+- Gotowy do zastosowań produkcyjnych z wbudowaną obserwowalnością
+- Wzorzec nazwy pliku: `*-python-agent-framework.ipynb`
 
 ## Instrukcje testowania
 
-To repozytorium edukacyjne z przykładowym kodem, a nie kod produkcyjny z automatycznymi testami. Aby zweryfikować swój setup i zmiany:
+To repozytorium edukacyjne z przykładowym kodem, a nie kodem produkcyjnym z automatycznymi testami. Aby sprawdzić konfigurację i zmiany:
 
 ### Testowanie ręczne
 
-1. **Test środowiska Python:**
+1. **Przetestuj środowisko Python:**
    ```bash
    python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Test wykonania notatnika:**
+2. **Przetestuj wykonanie notatnika:**
    ```bash
    # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **Weryfikacja zmiennych środowiskowych:**
+3. **Sprawdź zmienne środowiskowe:**
    ```bash
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
 ### Uruchamianie pojedynczych notatników
 
-Otwórz notatniki w Jupyter i wykonuj komórki po kolei. Każdy notatnik jest samodzielny i zawiera:
-- instrukcje importu
-- ładowanie konfiguracji
-- przykładowe implementacje agentów
-- oczekiwane wyniki w komórkach markdown
+Otwórz notatniki w Jupyter i wykonuj komórki po kolei. Każdy notatnik jest samowystarczalny i zawiera:
+- Instrukcje importu
+- Wczytywanie konfiguracji
+- Przykładowe implementacje agentów
+- Oczekiwane wyniki w komórkach Markdown
 
 ### Testy dymne wdrożonych agentów
 
-Dla lekcji, w których agent jest wdrożony jako hostowany agent Microsoft Foundry (01, 04, 05, 16), repozytorium zawiera katalogi testów dymnych pod `tests/`, wywoływane w workflow `.github/workflows/smoke-test.yml` przez akcję [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test). Są to lekkie testy po wdrożeniu (czy agent jest osiągalny i reaguje na podstawowe prompt-y?), uzupełniające pipeline ewaluacyjny w lekcjach 10 i 16. Zobacz [tests/README.md](./tests/README.md) dla mapowania katalogów na lekcje i agentów. Lekcja 17 działa lokalnie z Foundry Local i nie ma hostowanego endpointu, więc jest weryfikowana przez bezpośrednie uruchomienie notatnika.
+W przypadku lekcji, w których agent jest wdrażany jako hostowany agent Microsoft Foundry (01, 04, 05, 16), repozytorium zawiera katalogi testów dymnych w `tests/` które są uruchamiane przez przepływ pracy `.github/workflows/smoke-test.yml` za pomocą akcji [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) . Są one lekką kontrolą po wdrożeniu (czy agent jest osiągalny i spełnia podstawowe oczekiwania dotyczące promptów?), uzupełniającą potok ewaluacji w lekcjach 10 i 16. Zobacz [tests/README.md](./tests/README.md) , aby sprawdzić mapowanie katalogów na lekcje i agentów. Lekcja 17 działa lokalnie z Foundry Local i nie ma hostowanego punktu końcowego, dlatego jest weryfikowana przez bezpośrednie uruchomienie notatnika.
 
 ## Styl kodu
 
-### Konwencje Pythona
+### Konwencje Python
 
-- **Wersja Pythona**: 3.12+
-- **Styl kodu**: stosuj standardy PEP 8 dla Pythona
-- **Notatniki**: używaj czytelnych komórek markdown do wyjaśniania koncepcji
-- **Importy**: grupuj importy ze standardowej biblioteki, zewnętrzne i lokalne
+- **Wersja Python**: 3.12+
+- **Styl kodu**: Przestrzegaj standardowych konwencji Python PEP 8
+- **Notatniki**: Używaj czytelnych komórek Markdown do wyjaśniania pojęć
+- **Importy**: Grupuj importy według biblioteki standardowej, bibliotek zewnętrznych i modułów lokalnych
 
-### Konwencje Jupyter Notebook
+### Konwencje notatników Jupyter
 
-- Dołączaj opisowe komórki markdown przed komórkami kodu
-- Dodawaj przykłady wyników w notatnikach jako odniesienie
-- Używaj czytelnych nazw zmiennych odpowiadających koncepcjom lekcji
-- Zachowuj liniową kolejność wykonania notatnika (komórka 1 → 2 → 3...)
+- Umieszczaj opisowe komórki Markdown przed komórkami kodu
+- Dodawaj do notatników przykładowe wyniki jako punkt odniesienia
+- Używaj czytelnych nazw zmiennych odpowiadających pojęciom z lekcji
+- Zachowuj liniową kolejność wykonywania notatnika (komórka 1 → 2 → 3...)
 
 ### Organizacja plików
 
@@ -154,45 +155,45 @@ Dla lekcji, w których agent jest wdrożony jako hostowany agent Microsoft Found
 
 ### Budowanie dokumentacji
 
-To repozytorium używa Markdown do dokumentacji:
-- pliki README.md w każdym folderze lekcji
-- Główny README.md w katalogu głównym repozytorium
-- Zautomatyzowany system tłumaczeń przez GitHub Actions
+To repozytorium używa Markdown do tworzenia dokumentacji:
+- Pliki README.md w folderze każdej lekcji
+- Główny plik README.md w katalogu głównym repozytorium
+- Automatyczny system tłumaczeń za pomocą GitHub Actions
 
-### Pipeline CI/CD
+### CI/Potok CD
 
 Znajduje się w `.github/workflows/`:
 
 1. **co-op-translator.yml** - Automatyczne tłumaczenie na ponad 50 języków
-2. **welcome-issue.yml** - Powitanie nowych autorów zgłoszeń
-3. **welcome-pr.yml** - Powitanie nowych współtwórców pull requestów
+2. **welcome-issue.yml** - Wita osoby tworzące nowe zgłoszenia
+3. **welcome-pr.yml** - Wita osoby tworzące nowe pull requesty
 
 ### Wdrażanie
 
-To repozytorium edukacyjne - brak procesu wdrożenia. Użytkownicy:
-1. Forkują lub klonują repozytorium
+To repozytorium edukacyjne – nie ma procesu wdrażania. Użytkownicy:
+1. Tworzą fork repozytorium lub je klonują
 2. Uruchamiają notatniki lokalnie lub w GitHub Codespaces
-3. Uczą się przez modyfikacje i eksperymenty z przykładami
+3. Uczą się, modyfikując przykłady i eksperymentując z nimi
 
 ## Wytyczne dotyczące pull requestów
 
-### Przed wysłaniem
+### Przed przesłaniem
 
-1. **Przetestuj swoje zmiany:**
-   - Uruchom całkowicie zmienione notatniki
+1. **Przetestuj zmiany:**
+   - Uruchom w całości notatniki, których dotyczą zmiany
    - Sprawdź, czy wszystkie komórki wykonują się bez błędów
-   - Zweryfikuj, czy wyniki są odpowiednie
+   - Sprawdź, czy wyniki są prawidłowe
 
 2. **Aktualizacje dokumentacji:**
-   - Zaktualizuj README.md, jeśli dodajesz nowe koncepcje
+   - Zaktualizuj README.md, jeśli dodajesz nowe pojęcia
    - Dodaj komentarze w notatnikach dla złożonego kodu
-   - Upewnij się, że komórki markdown wyjaśniają cel
+   - Upewnij się, że komórki Markdown wyjaśniają cel
 
 3. **Zmiany w plikach:**
-   - Unikaj dodawania plików `.env` (używaj `.env.example`)
-   - Nie dodawaj katalogów `venv/` lub `__pycache__/`
-   - Zachowuj wyniki notatników, jeśli demonstrują koncepcje
-   - Usuń pliki tymczasowe i kopie zapasowe notatników (`*-backup.ipynb`)
+   - Unikaj dodawania do commitów plików `.env` tego typu (używaj `.env.example`)
+   - Nie dodawaj do commitów katalogów `venv/` ani `__pycache__/` tego typu
+   - Zachowuj wyniki notatników, gdy ilustrują omawiane zagadnienia
+   - Usuwaj pliki tymczasowe i kopie zapasowe notatników (`*-backup.ipynb`)
 
 ### Format tytułu PR
 
@@ -202,113 +203,115 @@ Używaj opisowych tytułów:
 - `[Update] Improve code sample in lesson-XX`
 - `[Docs] Update setup instructions`
 
-### Wymagane sprawdzenia
+### Wymagane kontrole
 
-- Notatniki powinny się wykonywać bez błędów
-- Pliki README powinny być jasne i dokładne
+- Notatniki powinny wykonywać się bez błędów
+- Pliki README powinny być czytelne i poprawne
 - Stosuj istniejące wzorce kodu w repozytorium
-- Zachowaj spójność z innymi lekcjami
+- Zachowuj spójność z innymi lekcjami
 
 ## Dodatkowe uwagi
 
 ### Typowe pułapki
 
-1. **Niezgodność wersji Pythona:**
-   - Używaj Pythona 3.12 lub nowszego
-   - Niektóre pakiety mogą nie działać z wcześniejszymi wersjami
-   - Używaj `python3 -m venv`, aby jawnie określić wersję Pythona
+1. **Niezgodność wersji Python:**
+   - Upewnij się, że używasz Python 3.12+
+   - Niektóre pakiety mogą nie działać ze starszymi wersjami
+   - Użyj `python3 -m venv` , aby jawnie określić wersję Python
 
 2. **Zmienne środowiskowe:**
-   - Zawsze twórz `.env` z `.env.example`
-   - Nie dodawaj pliku `.env` (jest w `.gitignore`)
-   - Loguj się przez `az login` do uwierzytelniania bez klucza Entra ID
+   - Zawsze twórz `.env` na podstawie `.env.example`
+   - Nie dodawaj do commitów `.env` tego pliku (jest w `.gitignore`)
+   - Zaloguj się za pomocą `az login` , aby korzystać z uwierzytelniania Entra ID bez klucza
 
 3. **Konflikty pakietów:**
-   - Używaj świeżego wirtualnego środowiska
-   - Instaluj z `requirements.txt` zamiast pojedynczych pakietów
-   - Niektóre notatniki mogą wymagać dodatkowych pakietów wymienionych w ich komórkach markdown
+   - Użyj nowego środowiska wirtualnego
+   - Instaluj z `requirements.txt` zamiast instalować pojedyncze pakiety
+   - Niektóre notatniki mogą wymagać dodatkowych pakietów wymienionych w ich komórkach Markdown
 
 4. **Usługi Azure:**
    - Usługi Azure AI wymagają aktywnej subskrypcji
-   - Niektóre funkcje są specyficzne dla regionu
-   - Upewnij się, że Twoje wdrożenie modelu Azure OpenAI obsługuje Responses API
+   - Niektóre funkcje są dostępne tylko w określonych regionach
+   - Upewnij się, że wdrożenie modelu Azure OpenAI obsługuje Responses API
 
 ### Ścieżka nauki
 
 Zalecana kolejność lekcji:
-1. **00-course-setup** - Zacznij od konfiguracji środowiska
+1. **00-course-setup** - Zacznij tutaj, aby skonfigurować środowisko
 2. **01-intro-to-ai-agents** - Poznaj podstawy agentów AI
 3. **02-explore-agentic-frameworks** - Poznaj różne frameworki
 4. **03-agentic-design-patterns** - Podstawowe wzorce projektowe
-5. Kontynuuj kolejne lekcje po kolei
+5. Kontynuuj kolejne ponumerowane lekcje
 
-### Wybór frameworku
+### Wybór frameworka
 
-Wybierz framework zgodnie z celami:
-- **Wszystkie lekcje**: Microsoft Agent Framework (MAF) z `FoundryChatClient`
-- **Agenci rejestrowani po stronie serwera** w Microsoft Foundry Agent Service V2 i widoczni w portalu Foundry
+Wybierz framework i środowisko uruchomieniowe zgodnie ze swoimi celami:
+- **Większość przykładów chmurowych w Python**: Microsoft Agent Framework (MAF) z `FoundryChatClient`; `as_agent()` tworzy agenta działającego w procesie.
+- **Wyjątki**: Niektóre przykłady wywołują Azure OpenAI bezpośrednio, a lekcja 17 używa Foundry Local. Sprawdź wymagania wstępne w pliku README danej lekcji.
+- **Agenci promptowi po stronie serwera** wymagają jawnego wywołania tworzącego wersję agenta. Hostowanie kodu frameworka jest osobnym krokiem wdrożenia; zobacz lekcje 02 i 16.
 
 ### Uzyskiwanie pomocy
 
 - Dołącz do [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Sprawdź pliki README poszczególnych lekcji po konkretne wskazówki
-- Zobacz główny [README.md](./README.md) dla przeglądu kursu
-- Odnieś się do [Course Setup](./00-course-setup/README.md) dla szczegółowych instrukcji instalacji
+- Zapoznaj się z plikami README lekcji, aby uzyskać szczegółowe wskazówki
+- Sprawdź główny plik [README.md](./README.md) , aby poznać przegląd kursu
+- Zapoznaj się z [konfiguracją kursu](./00-course-setup/README.md) , aby uzyskać szczegółowe instrukcje konfiguracji
 
 ### Współtworzenie
 
-To otwarty projekt edukacyjny. Zapraszamy do współpracy:
-- Ulepszanie przykładów kodu
-- Poprawianie literówek lub błędów
-- Dodawanie komentarzy wyjaśniających
-- Sugestie nowych tematów lekcji
-- Tłumaczenia na dodatkowe języki
+To otwarty projekt edukacyjny. Mile widziany jest wkład w postaci:
+- Ulepszania przykładów kodu
+- Poprawiania literówek i błędów
+- Dodawania komentarzy wyjaśniających
+- Proponowania nowych tematów lekcji
+- Tłumaczenia na kolejne języki
 
-Zobacz [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) dla bieżących potrzeb.
+Zobacz [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) , aby poznać bieżące potrzeby.
 
 ## Kontekst specyficzny dla projektu
 
-### Wsparcie wielojęzyczne
+### Obsługa wielu języków
 
-To repozytorium używa zautomatyzowanego systemu tłumaczeń:
-- obsługa ponad 50 języków
-- tłumaczenia w katalogach `/translations/<lang-code>/`
-- workflow GitHub Actions zarządza aktualizacjami tłumaczeń
-- pliki źródłowe są w języku angielskim w głównym katalogu repozytorium
+To repozytorium korzysta z automatycznego systemu tłumaczeń:
+- Obsługiwanych jest ponad 50 języków
+- Tłumaczenia znajdują się w katalogach `/translations/<lang-code>/` tego typu
+- Przepływ pracy GitHub Actions obsługuje aktualizacje tłumaczeń
+- Pliki źródłowe są w języku angielskim i znajdują się w katalogu głównym repozytorium
 
 ### Struktura lekcji
 
-Każda lekcja ma spójny schemat:
-1. Miniatura wideo z linkiem
-2. Pisany materiał lekcji (README.md)
-3. Przykłady kodu w różnych frameworkach
+Każda lekcja ma spójną strukturę:
+1. Miniatura filmu z linkiem
+2. Pisemna treść lekcji (README.md)
+3. Przykłady kodu w wielu frameworkach
 4. Cele nauki i wymagania wstępne
-5. Dodatkowe zasoby edukacyjne podlinkowane
+5. Linki do dodatkowych materiałów edukacyjnych
 
-### Nazewnictwo przykładowych kodów
+### Nazewnictwo przykładów kodu
 
 Format: `<lesson-number>-python-agent-framework.ipynb`
 - `01-python-agent-framework.ipynb` - Lekcja 1, MAF Python
 - `14-sequential.ipynb` - Lekcja 14, zaawansowane wzorce MAF
-- `16-python-agent-framework.ipynb` - Lekcja 16, produkcyjny agent wsparcia klienta
+- `16-python-agent-framework.ipynb` - Lekcja 16, produkcyjny agent obsługi klienta
 - `17-local-agent-foundry-local.ipynb` - Lekcja 17, lokalny agent z Foundry Local + Qwen
 
-### Specjalne katalogi
+### Katalogi specjalne
 
-- `translated_images/` - zlokalizowane obrazy do tłumaczeń
-- `images/` - oryginalne obrazy dla treści angielskich
-- `.devcontainer/` - konfiguracja kontenera deweloperskiego VS Code
-- `.github/` - workflow i szablony GitHub Actions
+- `translated_images/` - Obrazy zlokalizowane na potrzeby tłumaczeń
+- `images/` - Oryginalne obrazy dla treści anglojęzycznych
+- `.devcontainer/` - Konfiguracja kontenera programistycznego VS Code
+- `.github/` - Przepływy pracy i szablony GitHub Actions
 
 ### Zależności
 
 Kluczowe pakiety z `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - wsparcie protokołu agent-to-agent
-- `azure-ai-inference`, `azure-ai-projects` - usługi Azure AI
-- `azure-identity` - uwierzytelnianie Azure (AzureCliCredential)
-- `azure-search-documents` - integracja Azure AI Search
-- `mcp[cli]` - wsparcie Model Context Protocol
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework i integracje kursu
+- `azure-ai-projects` - Projekty i wersje agentów Microsoft Foundry
+- `azure-identity` - Uwierzytelnianie Azure (AzureCliCredential)
+- `azure-search-documents` - Integracja Azure AI Search
+- `mcp[cli]` - Obsługa Model Context Protocol
+
+Opcjonalne zdalne klienty A2A używają `agent-framework-a2a` i `a2a-sdk`, których wersje są ustalone osobno w `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 

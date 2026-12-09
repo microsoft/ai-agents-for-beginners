@@ -1,47 +1,51 @@
-# 🤝 Kurumsal Çoklu Ajan İş Akışı Sistemleri (.NET)
+# 🤝 Kurumsal Çoklu Aracı İş Akışı Sistemleri (.NET)
 
 ## 📋 Öğrenme Hedefleri
 
-Bu defter, Azure OpenAI (Yanıtlar API) ile .NET'te Microsoft Ajan Çerçevesi kullanarak gelişmiş kurumsal seviyede çoklu ajan sistemleri oluşturmayı gösterir. Yapılandırılmış iş akışları aracılığıyla birlikte çalışan birden fazla uzmanlaşmış ajanı düzenlemeyi, üretime hazır çözümler için .NET'in kurumsal özelliklerinden yararlanmayı öğreneceksiniz.
+Bu not defteri, Microsoft Foundry (Responses API) ile .NET'te Microsoft Agent Framework'ü kullanarak gelişmiş, kurumsal düzeyde çoklu aracı sistemlerinin nasıl oluşturulacağını gösterir. Birlikte çalışan birden fazla uzmanlaşmış aracıyı yapılandırılmış iş akışları aracılığıyla düzenlemeyi ve üretime hazır çözümler için .NET'in kurumsal özelliklerinden yararlanmayı öğreneceksiniz.
 
-**Oluşturacağınız Kurumsal Çoklu Ajan Yetkinlikleri:**
-- 👥 **Ajan İşbirliği**: Derleme zamanında doğrulama ile tür güvenli ajan koordinasyonu
-- 🔄 **İş Akışı Düzenleme**: .NET’in asenkron modelleri ile bildirisel iş akışı tanımı
-- 🎭 **Rol Uzmanlaşması**: Güçlü yazımlı ajan kişilikleri ve uzmanlık alanları
-- 🏢 **Kurumsal Entegrasyon**: İzleme ve hata yönetimi ile üretime hazır desenler
+**Oluşturacağınız Kurumsal Çoklu Aracı Yetenekleri:**
+- 👥 **Aracı İş Birliği**: Derleme zamanı doğrulamasıyla tür güvenli aracı koordinasyonu
+- 🔄 **İş Akışı Düzenleme**: .NET'in eşzamansız kalıplarıyla bildirim temelli iş akışı tanımı
+- 🎭 **Rol Uzmanlaşması**: Kesin türlendirilmiş aracı kişilikleri ve uzmanlık alanları
+- 🏢 **Kurumsal Entegrasyon**: İzleme ve hata işleme içeren, üretime hazır kalıplar
 
 ## ⚙️ Ön Koşullar ve Kurulum
 
+Bu örnekteki aracılar aynı işlem içinde çalışır. Model çıkarımı için proje Responses API'sini çağırırlar; Foundry'de kayıtlı aracı sürümleri değildirler. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneysel olarak işaretlenmiştir; örnekler bu tanılama uyarılarını açıkça etkinleştirir.
+
 **Geliştirme Ortamı:**
-- .NET 9.0 SDK veya üzeri
-- Visual Studio 2022 veya C# eklentili VS Code
-- Azure aboneliği (kalıcı ajanlar için)
+- .NET 10 SDK veya üzeri
+- .NET 10 desteğine sahip Visual Studio veya C# uzantılı VS Code
+- Responses destekleyen bir model dağıtımına sahip Microsoft Foundry projesi; `az login` ile oturum açın
 
 **Gerekli NuGet Paketleri:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Ortam yapılandırması** (kabuk değişkenleri veya izlenmeyen bir `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Kod Örneği
 
-Bu dersin tam çalışan kodu, beraberindeki C# dosyasında mevcuttur: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Bu dersin eksiksiz çalışan kodu, beraberindeki C# dosyasında mevcuttur: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Örneği çalıştırmak için:
 
 ```bash
-# Dosyayı çalıştırılabilir yap (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Örneği çalıştır
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
@@ -51,35 +55,35 @@ Ya da .NET CLI kullanarak:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Bu Örnek Neyi Gösteriyor
+## Bu Örneğin Gösterdikleri
 
-Bu çoklu ajan iş akışı sistemi, iki uzmanlaşmış ajanla otel seyahat öneri servisi oluşturur:
+Bu çoklu aracı iş akışı sistemi, iki uzmanlaşmış aracıyla bir otel seyahat öneri hizmeti oluşturur:
 
-1. **FrontDesk Ajanı**: Aktivite ve lokasyon önerileri veren bir seyahat danışmanı
-2. **Concierge Ajanı**: Önerileri gerçek, turistik olmayan deneyimler sağlamak için gözden geçirir
+1. **FrontDesk Aracısı**: Etkinlik ve konum önerileri sunan bir seyahat aracısı
+2. **Concierge Aracısı**: Önerileri otantik ve turist tuzağı olmayan deneyimler sunduklarından emin olmak için gözden geçirir
 
-Ajanlar şu şekilde bir iş akışında birlikte çalışır:
-- FrontDesk ajanı ilk seyahat talebini alır
-- Concierge ajanı öneriyi inceler ve geliştirir
-- İş akışı yanıtları gerçek zamanlı olarak akıtır
+Aracılar, aşağıdaki iş akışında birlikte çalışır:
+- FrontDesk aracısı ilk seyahat isteğini alır
+- Concierge aracısı öneriyi gözden geçirip iyileştirir
+- İş akışı yanıtları gerçek zamanlı olarak akış biçiminde sunar
 
 ## Temel Kavramlar
 
-### Ajan Koordinasyonu
-Örnek, Microsoft Ajan Çerçevesi kullanarak derleme zamanında doğrulama ile tür güvenli ajan koordinasyonunu gösterir.
+### Aracı Koordinasyonu
+Örnek, derleme zamanı doğrulamasıyla Microsoft Agent Framework kullanarak tür güvenli aracı koordinasyonunu gösterir.
 
 ### İş Akışı Düzenleme
-Birden fazla ajanı bir boru hattında bağlamak için .NET’in asenkron modelleriyle bildirisel iş akışı tanımı kullanır.
+Birden fazla aracıyı bir işlem hattında birbirine bağlamak için .NET'in eşzamansız kalıplarıyla bildirim temelli iş akışı tanımını kullanır.
 
 ### Akış Yanıtları
-Asenkron koleksiyonlar ve olay güdümlü mimari kullanarak ajan yanıtlarının gerçek zamanlı akışını uygular.
+Eşzamansız numaralandırılabilirler ve olay odaklı mimari kullanarak aracı yanıtlarının gerçek zamanlı akışını uygular.
 
 ### Kurumsal Entegrasyon
-Aşağıdaki üretime hazır desenleri gösterir:
+Aşağıdakiler de dahil olmak üzere üretime hazır kalıpları gösterir:
 - Ortam değişkeni yapılandırması
 - Güvenli kimlik bilgisi yönetimi
-- Hata yönetimi
-- Asenkron olay işleme
+- Hata işleme
+- Eşzamansız olay işleme
 
 ---
 

@@ -1,38 +1,40 @@
-[![Projekt Multi-Agent](../../../translated_images/pl/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Projektowanie wieloagentowe](../../../translated_images/pl/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Kliknij powyższy obraz, aby obejrzeć wideo z tej lekcji)_
+> _(Kliknij powyższy obraz, aby obejrzeć film z tej lekcji)_
 # Metapoznanie w agentach AI
 
 ## Wprowadzenie
 
-Witamy na lekcji o metapoznaniu w agentach AI! Ten rozdział jest przeznaczony dla początkujących, którzy są ciekawi, jak agenci AI mogą myśleć o własnych procesach myślowych. Po zakończeniu tej lekcji zrozumiesz kluczowe pojęcia i będziesz wyposażony w praktyczne przykłady stosowania metapoznania w projektowaniu agentów AI.
+[Notatnik Pythona](./code_samples/09-python-agent-framework.ipynb) działa w projekcie Foundry po zalogowaniu za pomocą interfejsu CLI. Postępuj zgodnie z [konfiguracją kursu](../00-course-setup/README.md#verify-your-setup); klucz API pokazany w osobnym przykładzie poniżej nie jest wymagany do korzystania z notatnika.
+
+Witamy na lekcji o metapoznaniu w agentach AI! Ten rozdział został przygotowany dla początkujących, których ciekawi, jak agenci AI mogą analizować własne procesy myślowe. Po ukończeniu tej lekcji poznasz kluczowe pojęcia i będziesz dysponować praktycznymi przykładami zastosowania metapoznania w projektowaniu agentów AI.
 
 ## Cele nauki
 
-Po ukończeniu tej lekcji będziesz potrafił:
+Po ukończeniu tej lekcji będziesz umieć:
 
-1. Zrozumieć implikacje pętli rozumowania w definicjach agentów.
-2. Wykorzystać techniki planowania i ewaluacji do pomocy agentom samokorygującym się.
-3. Tworzyć własnych agentów zdolnych do manipulowania kodem w celu realizacji zadań.
+1. Zrozumieć konsekwencje pętli rozumowania w definicjach agentów.
+2. Wykorzystywać techniki planowania i oceny, by wspierać agentów zdolnych do samokorekty.
+3. Tworzyć własnych agentów, którzy potrafią modyfikować kod, aby wykonywać zadania.
 
 ## Wprowadzenie do metapoznania
 
-Metapoznanie odnosi się do wyższych procesów poznawczych, które obejmują myślenie o własnym myśleniu. Dla agentów AI oznacza to zdolność do oceny i dostosowywania swoich działań na podstawie samoświadomości i doświadczeń z przeszłości. Metapoznanie, czyli „myślenie o myśleniu”, jest ważnym pojęciem w rozwoju systemów AI o cechach agentowych. Polega na tym, że systemy AI są świadome własnych procesów wewnętrznych i potrafią monitorować, regulować oraz adaptować swoje zachowanie odpowiednio. Podobnie jak my, gdy czytamy sytuację lub rozpatrujemy problem. Ta samoświadomość może pomóc systemom AI podejmować lepsze decyzje, identyfikować błędy i z czasem poprawiać wydajność – co znowu odnosi się do testu Turinga i debaty o tym, czy AI przejmie kontrolę.
+Metapoznanie odnosi się do procesów poznawczych wyższego rzędu, które polegają na myśleniu o własnym myśleniu. W przypadku agentów AI oznacza to zdolność do oceny i dostosowywania działań na podstawie samoświadomości i wcześniejszych doświadczeń. Metapoznanie, czyli „myślenie o myśleniu”, jest ważnym pojęciem w rozwoju systemów sztucznej inteligencji opartej na agentach. Oznacza, że systemy AI są świadome własnych procesów wewnętrznych oraz potrafią monitorować, regulować i odpowiednio dostosowywać swoje zachowanie. Podobnie jak my, gdy odczytujemy sytuację lub przyglądamy się problemowi. Ta samoświadomość może pomóc systemom AI podejmować lepsze decyzje, wykrywać błędy i z czasem poprawiać swoje działanie — ponownie nawiązując do testu Turinga i debaty na temat tego, czy AI przejmie kontrolę.
 
-W kontekście systemów AI o cechach agentowych, metapoznanie może pomóc rozwiązać kilka wyzwań, takich jak:
-- Przejrzystość: Zapewnienie, że systemy AI potrafią wyjaśnić swoje rozumowanie i decyzje.
-- Rozumowanie: Zwiększenie zdolności systemów AI do syntezowania informacji i podejmowania właściwych decyzji.
-- Adaptacja: Pozwolenie systemom AI na dostosowywanie się do nowych środowisk i zmieniających się warunków.
-- Percepcja: Poprawa dokładności systemów AI w rozpoznawaniu i interpretacji danych ze środowiska.
+W kontekście systemów sztucznej inteligencji opartych na agentach metapoznanie może pomóc sprostać kilku wyzwaniom, takim jak:
+- Przejrzystość: Zapewnienie, że systemy AI potrafią wyjaśniać swoje rozumowanie i decyzje.
+- Rozumowanie: Zwiększanie zdolności systemów AI do syntezy informacji i podejmowania trafnych decyzji.
+- Adaptacja: Umożliwienie systemom AI dostosowywania się do nowych środowisk i zmieniających się warunków.
+- Percepcja: Poprawa dokładności systemów AI w rozpoznawaniu i interpretowaniu danych z otoczenia.
 
 ### Czym jest metapoznanie?
 
-Metapoznanie, czyli „myślenie o myśleniu”, to wyższy proces poznawczy, który obejmuje samoświadomość i samoregulację własnych procesów poznawczych. W dziedzinie AI metapoznanie umożliwia agentom ocenę i adaptację swoich strategii oraz działań, prowadząc do poprawy zdolności rozwiązywania problemów i podejmowania decyzji. Rozumiejąc metapoznanie, możesz projektować agentów AI, którzy będą nie tylko bardziej inteligentni, ale też bardziej elastyczni i efektywni. W prawdziwym metapoznaniu AI wprost rozważa własne rozumowanie.
+Metapoznanie, czyli „myślenie o myśleniu”, to proces poznawczy wyższego rzędu, obejmujący samoświadomość i samoregulację własnych procesów poznawczych. W dziedzinie AI metapoznanie umożliwia agentom ocenę i dostosowywanie strategii oraz działań, co przekłada się na lepsze rozwiązywanie problemów i podejmowanie decyzji. Dzięki zrozumieniu metapoznania możesz projektować agentów AI, którzy są nie tylko inteligentniejsi, lecz także bardziej elastyczni i wydajni. W przypadku prawdziwego metapoznania AI jawnie rozumowałaby o własnym rozumowaniu.
 
-Przykład: „Priorytetowałem tańsze loty, ponieważ… Mogę przegapiać loty bezpośrednie, więc sprawdzę to jeszcze raz.”.
-Śledzi, jak i dlaczego wybrał określoną trasę.
-- Zauważając, że popełnił błędy, ponieważ zbytnio polegał na preferencjach użytkownika z ostatniego razu, więc modyfikuje swoją strategię podejmowania decyzji, a nie tylko ostateczną rekomendację.
-- Diagnozuje wzorce, takie jak: „Za każdym razem, gdy widzę, że użytkownik wspomina ‚za tłoczno’, nie tylko powinienem usuwać niektóre atrakcje, ale również przemyśleć, że moja metoda wyboru ‚top atrakcji’ jest wadliwa, jeśli zawsze oceniam je według popularności.”
+Przykład: „Priorytetowo potraktowałem tańsze loty, ponieważ… Mogę przez to przegapić loty bezpośrednie, więc sprawdzę to jeszcze raz.”.
+Śledzenie tego, jak i dlaczego wybrana została konkretna trasa.
+- Zauważenie, że popełniono błędy przez nadmierne poleganie na preferencjach użytkownika z poprzedniego razu, i zmodyfikowanie strategii podejmowania decyzji, a nie tylko końcowej rekomendacji.
+- Diagnozowanie wzorców, takich jak: „Gdy użytkownik mówi, że coś jest «zbyt zatłoczone», nie powinienem tylko usuwać niektórych atrakcji, ale też zastanowić się, czy moja metoda wyboru «najlepszych atrakcji» jest wadliwa, jeśli zawsze szereguję je według popularności”.
 
 ### Znaczenie metapoznania w agentach AI
 
@@ -40,56 +42,56 @@ Metapoznanie odgrywa kluczową rolę w projektowaniu agentów AI z kilku powodó
 
 ![Znaczenie metapoznania](../../../translated_images/pl/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Samorefleksja: Agenci mogą oceniać swoje własne wyniki i wskazywać obszary do poprawy.
-- Zdolność adaptacji: Agenci mogą modyfikować swoje strategie na podstawie wcześniejszych doświadczeń i zmieniających się środowisk.
-- Korekta błędów: Agenci mogą autonomicznie wykrywać i poprawiać błędy, prowadząc do dokładniejszych wyników.
+- Samoocena: Agenci mogą oceniać własne działanie i identyfikować obszary wymagające poprawy.
+- Zdolność adaptacji: Agenci mogą modyfikować swoje strategie na podstawie wcześniejszych doświadczeń i zmieniającego się otoczenia.
+- Korekta błędów: Agenci mogą samodzielnie wykrywać i korygować błędy, uzyskując dokładniejsze wyniki.
 - Zarządzanie zasobami: Agenci mogą optymalizować wykorzystanie zasobów, takich jak czas i moc obliczeniowa, planując i oceniając swoje działania.
 
-## Składniki agenta AI
+## Komponenty agenta AI
 
-Przed zagłębieniem się w procesy metapoznawcze, ważne jest zrozumienie podstawowych składników agenta AI. Agent AI zazwyczaj składa się z:
+Zanim przejdziemy do procesów metapoznawczych, warto poznać podstawowe komponenty agenta AI. Agent AI zazwyczaj składa się z:
 
-- Persony: Osobowości i cech agenta, które definiują, jak komunikuje się z użytkownikami.
-- Narzędzi: Zdolności i funkcji, które agent potrafi wykonywać.
-- Umiejętności: Wiedzy i eksperckiej wiedzy, które agent posiada.
+- Persony: Osobowość i cechy agenta, które określają sposób jego interakcji z użytkownikami.
+- Narzędzia: Możliwości i funkcje, z których agent może korzystać.
+- Umiejętności: Wiedza i doświadczenie, które posiada agent.
 
-Te składniki współpracują ze sobą, tworząc „jednostkę ekspertyzy”, która potrafi realizować określone zadania.
+Te komponenty współpracują ze sobą, tworząc „jednostkę ekspercką”, która może wykonywać określone zadania.
 
 **Przykład**:
-Weźmy pod uwagę agenta turystycznego, usługę agenta, która nie tylko planuje Twoje wakacje, ale również dostosowuje drogę na podstawie danych w czasie rzeczywistym i wcześniejszych doświadczeń klientów.
+Wyobraź sobie biuro podróży, agenta usługowego, który nie tylko planuje wakacje, ale także dostosowuje trasę na podstawie danych w czasie rzeczywistym i wcześniejszych doświadczeń klientów z podróży.
 
-### Przykład: Metapoznanie w usłudze agenta turystycznego
+### Przykład: metapoznanie w usłudze biura podróży
 
-Wyobraź sobie, że projektujesz usługę agenta turystycznego zasilanego AI. Ten agent, „Agent Turystyczny”, pomaga użytkownikom planować wakacje. Aby włączyć metapoznanie, Agent Turystyczny musi oceniać i dostosowywać swoje działania na podstawie samoświadomości i doświadczeń z przeszłości. Oto jak metapoznanie może odgrywać rolę:
+Wyobraź sobie, że projektujesz usługę biura podróży opartą na AI. Ten agent, „Travel Agent”, pomaga użytkownikom planować wakacje. Aby uwzględnić metapoznanie, Travel Agent musi oceniać i dostosowywać swoje działania na podstawie samoświadomości i wcześniejszych doświadczeń. Oto, jaką rolę może odegrać metapoznanie:
 
-#### Aktualne zadanie
+#### Bieżące zadanie
 
-Aktualnym zadaniem jest pomoc użytkownikowi w zaplanowaniu podróży do Paryża.
+Bieżące zadanie polega na pomocy użytkownikowi w zaplanowaniu podróży do Paryża.
 
-#### Kroki do wykonania zadania
+#### Kroki potrzebne do wykonania zadania
 
-1. **Zbierz preferencje użytkownika**: Zapytaj użytkownika o daty podróży, budżet, zainteresowania (np. muzea, kuchnia, zakupy) i ewentualne szczególne wymagania.
-2. **Pozyskaj informacje**: Wyszukaj opcje lotów, zakwaterowania, atrakcji i restauracji odpowiadające preferencjom użytkownika.
-3. **Wygeneruj rekomendacje**: Zapewnij spersonalizowany plan podróży z szczegółami lotów, rezerwacjami hotelów i proponowanymi aktywnościami.
-4. **Dostosuj na podstawie opinii**: Zapytaj użytkownika o opinię na temat rekomendacji i wprowadź niezbędne poprawki.
+1. **Zbieranie preferencji użytkownika**: Zapytaj użytkownika o daty podróży, budżet, zainteresowania (np. muzea, kuchnia, zakupy) i szczególne wymagania.
+2. **Pozyskiwanie informacji**: Wyszukaj opcje lotów i zakwaterowania, atrakcje oraz restauracje odpowiadające preferencjom użytkownika.
+3. **Przygotowanie rekomendacji**: Przedstaw spersonalizowany plan podróży zawierający szczegóły lotów, rezerwacje hotelowe i proponowane aktywności.
+4. **Dostosowanie na podstawie opinii**: Poproś użytkownika o opinię na temat rekomendacji i wprowadź niezbędne zmiany.
 
 #### Wymagane zasoby
 
 - Dostęp do baz danych lotów i rezerwacji hoteli.
-- Informacje o atrakcjach i restauracjach w Paryżu.
-- Dane z opinii użytkowników z poprzednich interakcji.
+- Informacje o atrakcjach turystycznych i restauracjach w Paryżu.
+- Dane dotyczące opinii użytkowników z wcześniejszych interakcji.
 
-#### Doświadczenie i samorefleksja
+#### Doświadczenie i samoocena
 
-Agent Turystyczny używa metapoznania do oceny własnej wydajności i uczenia się na podstawie doświadczeń z przeszłości. Na przykład:
+Travel Agent wykorzystuje metapoznanie do oceny swojego działania i uczenia się na podstawie wcześniejszych doświadczeń. Na przykład:
 
-1. **Analiza opinii użytkowników**: Agent Turystyczny przegląda opinie użytkowników, aby określić, które rekomendacje zostały dobrze przyjęte, a które nie. Dostosowuje wtedy swoje przyszłe sugestie.
-2. **Elastyczność**: Jeżeli użytkownik wcześniej wyraził niechęć do zatłoczonych miejsc, Agent Turystyczny w przyszłości nie będzie proponować popularnych miejsc turystycznych w godzinach szczytu.
-3. **Korekta błędów**: Jeśli Agent Turystyczny popełnił błąd podczas wcześniejszej rezerwacji, np. zaproponował hotel, który był w pełni zarezerwowany, uczy się dokładniej sprawdzać dostępność przed rekomendacją.
+1. **Analiza opinii użytkowników**: Travel Agent analizuje opinie użytkowników, aby ustalić, które rekomendacje zostały dobrze przyjęte, a które nie. Odpowiednio dostosowuje przyszłe sugestie.
+2. **Zdolność adaptacji**: Jeśli użytkownik wspomniał wcześniej, że nie lubi zatłoczonych miejsc, Travel Agent będzie w przyszłości unikać polecania popularnych atrakcji turystycznych w godzinach szczytu.
+3. **Korekta błędów**: Jeśli Travel Agent popełnił błąd przy wcześniejszej rezerwacji, na przykład polecił hotel, w którym nie było już wolnych miejsc, nauczy się dokładniej sprawdzać dostępność przed przedstawieniem rekomendacji.
 
-#### Praktyczny przykład dla programisty
+#### Praktyczny przykład dla programistów
 
-Oto uproszczony przykład kodu Travel Agent z wdrożonym metapoznaniem:
+Oto uproszczony przykład tego, jak może wyglądać kod Travel Agent uwzględniający metapoznanie:
 
 ```python
 class Travel_Agent:
@@ -101,7 +103,7 @@ class Travel_Agent:
         self.user_preferences = preferences
 
     def retrieve_information(self):
-        # Wyszukaj loty, hotele i atrakcje na podstawie preferencji
+        # Search for flights, hotels, and attractions based on preferences
         flights = search_flights(self.user_preferences)
         hotels = search_hotels(self.user_preferences)
         attractions = search_attractions(self.user_preferences)
@@ -114,10 +116,10 @@ class Travel_Agent:
 
     def adjust_based_on_feedback(self, feedback):
         self.experience_data.append(feedback)
-        # Analizuj opinie i dostosuj przyszłe rekomendacje
+        # Analyze feedback and adjust future recommendations
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Przykład użycia
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -134,68 +136,68 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### Dlaczego metapoznanie ma znaczenie
 
-- **Samorefleksja**: Agenci mogą analizować swoją wydajność i wskazywać obszary do poprawy.
-- **Elastyczność**: Agenci mogą modyfikować strategie na podstawie opinii i zmieniających się warunków.
-- **Korekta błędów**: Agenci mogą autonomicznie wykrywać i poprawiać błędy.
+- **Samoocena**: Agenci mogą analizować swoje działanie i identyfikować obszary wymagające poprawy.
+- **Zdolność adaptacji**: Agenci mogą modyfikować strategie na podstawie opinii i zmieniających się warunków.
+- **Korekta błędów**: Agenci mogą samodzielnie wykrywać i korygować pomyłki.
 - **Zarządzanie zasobami**: Agenci mogą optymalizować wykorzystanie zasobów, takich jak czas i moc obliczeniowa.
 
-Dzięki zastosowaniu metapoznania Agent Turystyczny może zapewniać bardziej spersonalizowane i dokładne rekomendacje podróżnicze, poprawiając ogólne doświadczenia użytkownika.
+Dzięki uwzględnieniu metapoznania Travel Agent może przedstawiać bardziej spersonalizowane i trafne rekomendacje podróży, poprawiając ogólne wrażenia użytkownika.
 
 ---
 
-## 2. Planowanie w agentach
+## 2. Planowanie przez agentów
 
-Planowanie jest kluczowym elementem zachowania agenta AI. Polega na określeniu kroków potrzebnych do osiągnięcia celu, uwzględniając aktualny stan, zasoby oraz możliwe przeszkody.
+Planowanie jest kluczowym elementem działania agentów AI. Polega na określeniu kroków potrzebnych do osiągnięcia celu z uwzględnieniem bieżącego stanu, zasobów i możliwych przeszkód.
 
 ### Elementy planowania
 
-- **Aktualne zadanie**: Jasno określ zadanie.
-- **Kroki do wykonania zadania**: Podziel zadanie na zarządzalne kroki.
-- **Wymagane zasoby**: Zidentyfikuj potrzebne zasoby.
-- **Doświadczenie**: Wykorzystaj wcześniejsze doświadczenia do informowania planu.
+- **Bieżące zadanie**: Jasno określ zadanie.
+- **Kroki potrzebne do wykonania zadania**: Podziel zadanie na łatwe do wykonania etapy.
+- **Wymagane zasoby**: Określ niezbędne zasoby.
+- **Doświadczenie**: Wykorzystaj wcześniejsze doświadczenia do planowania.
 
 **Przykład**:
-Oto kroki, które Agent Turystyczny musi podjąć, aby skutecznie pomóc użytkownikowi w planowaniu podróży:
+Oto kroki, które Travel Agent musi wykonać, aby skutecznie pomóc użytkownikowi zaplanować podróż:
 
-### Kroki dla Agenta Turystycznego
+### Kroki dla Travel Agent
 
-1. **Zbierz preferencje użytkownika**
-   - Zapytaj użytkownika o szczegóły dotyczące dat podróży, budżetu, zainteresowań i ewentualnych szczególnych wymagań.
-   - Przykłady: „Kiedy planujesz podróż?”, „Jaki jest Twój budżet?”, „Jakie aktywności lubisz na wakacjach?”
+1. **Zbieranie preferencji użytkownika**
+   - Poproś użytkownika o szczegółowe informacje na temat dat podróży, budżetu, zainteresowań i ewentualnych szczególnych wymagań.
+   - Przykłady: „Kiedy planujesz podróż?” „Jaki jest Twój przedział budżetowy?” „Jakie aktywności lubisz podczas wakacji?”
 
-2. **Pozyskaj informacje**
+2. **Pozyskiwanie informacji**
    - Wyszukaj odpowiednie opcje podróży na podstawie preferencji użytkownika.
-   - **Loty**: Znajdź dostępne loty mieszczące się w budżecie i preferowanych datach.
-   - **Zakwaterowanie**: Znajdź hotele lub nieruchomości do wynajęcia zgodne z preferencjami użytkownika dotyczącymi lokalizacji, ceny i udogodnień.
-   - **Atrakcje i restauracje**: Zidentyfikuj popularne atrakcje, aktywności i miejsca gastronomiczne odpowiadające zainteresowaniom użytkownika.
+   - **Loty**: Znajdź dostępne loty mieszczące się w budżecie użytkownika i odpowiadające preferowanym datom podróży.
+   - **Zakwaterowanie**: Znajdź hotele lub obiekty na wynajem odpowiadające preferencjom użytkownika dotyczącym lokalizacji, ceny i udogodnień.
+   - **Atrakcje i restauracje**: Wskaż popularne atrakcje, aktywności i lokale gastronomiczne zgodne z zainteresowaniami użytkownika.
 
-3. **Wygeneruj rekomendacje**
-   - Skompiluj pozyskane informacje w spersonalizowany plan podróży.
-   - Podaj szczegóły, takie jak opcje lotów, rezerwacje hoteli i proponowane aktywności, dopasowując rekomendacje do preferencji użytkownika.
+3. **Przygotowanie rekomendacji**
+   - Zbierz pozyskane informacje i opracuj spersonalizowany plan podróży.
+   - Przedstaw szczegóły, takie jak opcje lotów, rezerwacje hotelowe i proponowane aktywności, dopasowując rekomendacje do preferencji użytkownika.
 
-4. **Przedstaw plan użytkownikowi**
-   - Podziel się proponowanym planem podróży z użytkownikiem do oceny.
-   - Przykład: „Oto proponowany plan Twojej podróży do Paryża. Zawiera szczegóły lotów, rezerwacje hoteli oraz listę rekomendowanych aktywności i restauracji. Daj znać, co o tym myślisz!”
+4. **Przedstawienie planu podróży użytkownikowi**
+   - Udostępnij użytkownikowi proponowany plan podróży do wglądu.
+   - Przykład: „Oto proponowany plan Twojej podróży do Paryża. Zawiera szczegóły lotów, rezerwacje hotelowe oraz listę polecanych aktywności i restauracji. Daj mi znać, co o nim sądzisz!”
 
-5. **Zbierz feedback**
-   - Zapytaj użytkownika o opinię na temat proponowanego planu.
-   - Przykłady: „Czy podobają Ci się opcje lotów?”, „Czy hotel spełnia Twoje potrzeby?”, „Czy chcesz coś dodać lub usunąć z planu?”
+5. **Zebranie opinii**
+   - Poproś użytkownika o opinię na temat proponowanego planu podróży.
+   - Przykłady: „Czy odpowiadają Ci proponowane loty?” „Czy hotel spełnia Twoje potrzeby?” „Czy chcesz dodać lub usunąć jakieś aktywności?”
 
-6. **Dostosuj na podstawie opinii**
-   - Zmodyfikuj plan na podstawie opinii użytkownika.
-   - Dokonaj niezbędnych zmian w rekomendacjach dotyczących lotów, zakwaterowania i aktywności, aby lepiej odpowiadały preferencjom użytkownika.
+6. **Dostosowanie na podstawie opinii**
+   - Zmodyfikuj plan podróży na podstawie opinii użytkownika.
+   - Wprowadź niezbędne zmiany w rekomendacjach dotyczących lotów, zakwaterowania i aktywności, aby lepiej odpowiadały preferencjom użytkownika.
 
-7. **Ostateczne potwierdzenie**
-   - Przedstaw zaktualizowany plan użytkownikowi do ostatecznego zatwierdzenia.
-   - Przykład: „Wprowadziłem zmiany na podstawie Twojej opinii. Oto zaktualizowany plan. Wszystko się zgadza?”
+7. **Końcowe potwierdzenie**
+   - Przedstaw użytkownikowi zaktualizowany plan podróży do ostatecznego potwierdzenia.
+   - Przykład: „Wprowadziłem zmiany na podstawie Twojej opinii. Oto zaktualizowany plan podróży. Czy wszystko Ci odpowiada?”
 
-8. **Rezerwuj i potwierdź**
-   - Po zatwierdzeniu planu przez użytkownika dokonaj rezerwacji lotów, noclegów i zaplanowanych aktywności.
+8. **Rezerwacja i potwierdzenie**
+   - Gdy użytkownik zaakceptuje plan podróży, zarezerwuj loty, zakwaterowanie i wszelkie zaplanowane wcześniej aktywności.
    - Wyślij użytkownikowi szczegóły potwierdzenia.
 
-9. **Zapewnij ciągłe wsparcie**
-   - Pozostań do dyspozycji, aby pomóc użytkownikowi przy zmianach lub dodatkowych potrzebach przed i w trakcie podróży.
-   - Przykład: „Jeśli potrzebujesz dalszej pomocy podczas podróży, śmiało kontaktuj się ze mną w każdej chwili!”
+9. **Zapewnienie dalszego wsparcia**
+   - Pozostań do dyspozycji użytkownika w razie zmian lub dodatkowych próśb przed podróżą i w jej trakcie.
+   - Przykład: „Jeśli podczas podróży będziesz potrzebować dalszej pomocy, skontaktuj się ze mną w dowolnej chwili!”
 
 ### Przykładowa interakcja
 
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Przykładowe użycie w ramach żądania rezerwacji
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -238,48 +240,48 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-## 3. Korekcyjny system RAG
+## 3. System korygujący RAG
 
-Na początek zrozummy różnicę między narzędziem RAG a wcześniejszym ładowaniem kontekstu.
+Najpierw zacznijmy od zrozumienia różnicy między narzędziem RAG a wstępnym ładowaniem kontekstu
 
-![RAG vs ładowanie kontekstu](../../../translated_images/pl/rag-vs-context.9eae588520c00921.webp)
+![RAG a ładowanie kontekstu](../../../translated_images/pl/rag-vs-context.9eae588520c00921.webp)
 
 ### Generowanie wspomagane wyszukiwaniem (RAG)
 
-RAG łączy system wyszukiwania z modelem generatywnym. Gdy następuje zapytanie, system wyszukiwania pobiera relewantne dokumenty lub dane z zewnętrznego źródła, a uzyskane informacje są używane do wzbogacenia wejścia modelu generatywnego. Pomaga to modelowi generować dokładniejsze i kontekstowo odpowiednie odpowiedzi.
+RAG łączy system wyszukiwania z modelem generatywnym. Po otrzymaniu zapytania system wyszukiwania pobiera odpowiednie dokumenty lub dane ze źródła zewnętrznego, a uzyskane informacje służą do uzupełnienia danych wejściowych modelu generatywnego. Dzięki temu model może tworzyć dokładniejsze i lepiej dopasowane do kontekstu odpowiedzi.
 
-W systemie RAG agent pobiera relewantne informacje z bazy wiedzy i wykorzystuje je do generowania odpowiednich odpowiedzi lub działań.
+W systemie RAG agent pobiera odpowiednie informacje z bazy wiedzy i wykorzystuje je do generowania właściwych odpowiedzi lub działań.
 
-### Podejście korekcyjne RAG
+### Podejście korygujące RAG
 
-Podejście korekcyjne RAG skupia się na wykorzystaniu technik RAG do korekty błędów i poprawy dokładności agentów AI. Obejmuje ono:
+Podejście korygujące RAG koncentruje się na wykorzystaniu technik RAG do korygowania błędów i poprawy dokładności agentów AI. Obejmuje ono:
 
-1. **Technikę promptowania**: Używanie konkretnych poleceń, aby kierować agentem w pobieraniu relewantnych informacji.
-2. **Narzędzie**: Implementację algorytmów i mechanizmów umożliwiających agentowi ocenę relewantności pobranych informacji i generowanie dokładnych odpowiedzi.
-3. **Ewaluację**: Ciągłą ocenę wydajności agenta i wprowadzanie korekt w celu poprawy dokładności i efektywności.
+1. **Technika promptowania**: Stosowanie konkretnych promptów, aby nakierować agenta na wyszukiwanie odpowiednich informacji.
+2. **Narzędzie**: Wdrażanie algorytmów i mechanizmów, które umożliwiają agentowi ocenę trafności pobranych informacji i generowanie dokładnych odpowiedzi.
+3. **Ocena**: Ciągłe ocenianie działania agenta i wprowadzanie zmian w celu poprawy jego dokładności i wydajności.
 
-#### Przykład: Korekcyjne RAG w agencie wyszukiwania
+#### Przykład: korygujący RAG w agencie wyszukującym
 
-Weźmy pod uwagę agenta wyszukiwania, który pobiera informacje z sieci, aby odpowiadać na pytania użytkownika. Podejście korekcyjne RAG może obejmować:
+Rozważmy agenta wyszukującego, który pobiera informacje z sieci, aby odpowiadać na zapytania użytkowników. Podejście korygujące RAG może obejmować:
 
-1. **Technikę promptowania**: Formułowanie zapytań wyszukiwawczych na podstawie wejścia użytkownika.
-2. **Narzędzie**: Korzystanie z przetwarzania języka naturalnego i algorytmów uczenia maszynowego do rankingowania i filtrowania wyników wyszukiwania.
-3. **Ewaluację**: Analizowanie opinii użytkowników w celu identyfikacji i korekty nieścisłości w pobranych informacjach.
+1. **Technika promptowania**: Formułowanie zapytań wyszukiwania na podstawie danych wprowadzonych przez użytkownika.
+2. **Narzędzie**: Wykorzystanie przetwarzania języka naturalnego i algorytmów uczenia maszynowego do porządkowania i filtrowania wyników wyszukiwania.
+3. **Ocena**: Analizowanie opinii użytkowników w celu wykrywania i korygowania nieścisłości w pobranych informacjach.
 
-### Korekcyjne RAG w Agencie Turystycznym
+### Korygujący RAG w Travel Agent
 
-Korekcyjne RAG (Generowanie Wspomagane Wyszukiwaniem) zwiększa zdolność AI do pobierania i generowania informacji, jednocześnie korygując ewentualne nieścisłości. Zobaczmy, jak Agent Turystyczny może wykorzystać podejście korekcyjne RAG, aby zapewnić dokładniejsze i bardziej relewantne rekomendacje podróżnicze.
+Korygujący RAG (generowanie wspomagane wyszukiwaniem) zwiększa zdolność AI do pobierania i generowania informacji przy jednoczesnym korygowaniu nieścisłości. Zobaczmy, jak Travel Agent może wykorzystać podejście korygujące RAG, aby przedstawiać trafniejsze rekomendacje podróży.
 
-Obejmuje to:
+Obejmuje ono:
 
-- **Technikę promptowania:** Używanie konkretnych poleceń do kierowania agentem w pobieraniu relewantnych informacji.
-- **Narzędzie:** Implementację algorytmów i mechanizmów pozwalających agentowi ocenić relewantność pobranych informacji i generować dokładne odpowiedzi.
-- **Ewaluację:** Ciągłe ocenianie wydajności agenta i wprowadzanie korekt, by poprawić jego dokładność i efektywność.
+- **Technika promptowania:** Stosowanie konkretnych promptów, aby nakierować agenta na wyszukiwanie odpowiednich informacji.
+- **Narzędzie:** Wdrażanie algorytmów i mechanizmów, które umożliwiają agentowi ocenę trafności pobranych informacji i generowanie dokładnych odpowiedzi.
+- **Ocena:** Ciągłe ocenianie działania agenta i wprowadzanie zmian w celu poprawy jego dokładności i wydajności.
 
-#### Kroki wdrożenia korekcyjnego RAG w Agencie Turystycznym
+#### Kroki wdrażania korygującego RAG w Travel Agent
 
 1. **Początkowa interakcja z użytkownikiem**
-   - Agent Turystyczny zbiera wstępne preferencje użytkownika, takie jak cel podróży, daty, budżet i zainteresowania.
+   - Travel Agent zbiera od użytkownika początkowe preferencje, takie jak cel podróży, daty podróży, budżet i zainteresowania.
    - Przykład:
 
      ```python
@@ -292,7 +294,7 @@ Obejmuje to:
      ```
 
 2. **Pozyskiwanie informacji**
-   - Agent Turystyczny pobiera informacje o lotach, zakwaterowaniu, atrakcjach i restauracjach zgodne z preferencjami użytkownika.
+   - Travel Agent wyszukuje informacje o lotach, zakwaterowaniu, atrakcjach i restauracjach na podstawie preferencji użytkownika.
    - Przykład:
 
      ```python
@@ -301,8 +303,8 @@ Obejmuje to:
      attractions = search_attractions(preferences)
      ```
 
-3. **Generowanie wstępnych rekomendacji**
-   - Agent Turystyczny wykorzystuje pobrane informacje do przygotowania spersonalizowanego planu podróży.
+3. **Przygotowanie wstępnych rekomendacji**
+   - Travel Agent wykorzystuje pozyskane informacje do przygotowania spersonalizowanego planu podróży.
    - Przykład:
 
      ```python
@@ -310,8 +312,8 @@ Obejmuje to:
      print("Suggested Itinerary:", itinerary)
      ```
 
-4. **Zbieranie opinii użytkownika**
-   - Agent Turystyczny prosi użytkownika o opinię na temat wstępnych rekomendacji.
+4. **Zebranie opinii użytkownika**
+   - Travel Agent prosi użytkownika o opinię na temat wstępnych rekomendacji.
    - Przykład:
 
      ```python
@@ -321,8 +323,8 @@ Obejmuje to:
      }
      ```
 
-5. **Proces korekcyjny RAG**
-   - **Technika promptowania**: Agent Turystyczny formułuje nowe zapytania wyszukiwawcze na podstawie opinii użytkownika.
+5. **Proces korygujący RAG**
+   - **Technika promptowania**: Travel Agent formułuje nowe zapytania wyszukiwania na podstawie opinii użytkownika.
      - Przykład:
 
        ```python
@@ -330,7 +332,7 @@ Obejmuje to:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Narzędzie**: Agent Turystyczny używa algorytmów do rankingowania i filtrowania nowych wyników wyszukiwania, podkreślając relewantność na podstawie opinii użytkownika.
+   - **Narzędzie**: Travel Agent wykorzystuje algorytmy do porządkowania i filtrowania nowych wyników wyszukiwania, kładąc nacisk na ich trafność w świetle opinii użytkownika.
      - Przykład:
 
        ```python
@@ -339,7 +341,7 @@ Obejmuje to:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Ewaluacja**: Agent Turystyczny ciągle ocenia relewantność i dokładność swoich rekomendacji, analizując opinie użytkownika i wprowadzając potrzebne poprawki.
+   - **Ocena**: Travel Agent stale ocenia trafność i dokładność swoich rekomendacji, analizując opinie użytkownika i wprowadzając niezbędne zmiany.
      - Przykład:
 
        ```python
@@ -355,7 +357,7 @@ Obejmuje to:
 
 #### Praktyczny przykład
 
-Oto uproszczony przykład kodu w Pythonie zawierający podejście korekcyjne RAG w Agencie Turystycznym:
+Oto uproszczony przykład kodu w Pythonie, który pokazuje zastosowanie podejścia korygującego RAG w Travel Agent:
 
 ```python
 class Travel_Agent:
@@ -383,7 +385,7 @@ class Travel_Agent:
         new_itinerary = self.generate_recommendations()
         return new_itinerary
 
-# Przykładowe użycie
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -399,17 +401,16 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Wczesne ładowanie kontekstu
+### Wstępne ładowanie kontekstu
 
+Wstępne ładowanie kontekstu polega na załadowaniu do modelu odpowiedniego kontekstu lub informacji wprowadzających przed przetworzeniem zapytania. Oznacza to, że model ma dostęp do tych informacji od samego początku, co może pomóc mu w generowaniu lepiej poinformowanych odpowiedzi bez konieczności pobierania dodatkowych danych w trakcie procesu.
 
-Wstępne ładowanie kontekstu polega na wczytywaniu istotnego kontekstu lub informacji tła do modelu przed przetworzeniem zapytania. Oznacza to, że model ma dostęp do tych informacji od samego początku, co może pomóc mu generować bardziej świadome odpowiedzi bez konieczności pobierania dodatkowych danych w trakcie procesu.
-
-Oto uproszczony przykład, jak może wyglądać wstępne ładowanie kontekstu w aplikacji dla agenta podróży w Pythonie:
+Oto uproszczony przykład tego, jak mogłoby wyglądać wstępne ładowanie kontekstu w aplikacji agenta turystycznego napisanej w Pythonie:
 
 ```python
 class TravelAgent:
     def __init__(self):
-        # Wczytaj wcześniej popularne destynacje i ich informacje
+        # Pre-load popular destinations and their information
         self.context = {
             "Paris": {"country": "France", "currency": "Euro", "language": "French", "attractions": ["Eiffel Tower", "Louvre Museum"]},
             "Tokyo": {"country": "Japan", "currency": "Yen", "language": "Japanese", "attractions": ["Tokyo Tower", "Shibuya Crossing"]},
@@ -418,14 +419,14 @@ class TravelAgent:
         }
 
     def get_destination_info(self, destination):
-        # Pobierz informacje o destynacji z wcześniej załadowanego kontekstu
+        # Fetch destination information from pre-loaded context
         info = self.context.get(destination)
         if info:
             return f"{destination}:\nCountry: {info['country']}\nCurrency: {info['currency']}\nLanguage: {info['language']}\nAttractions: {', '.join(info['attractions'])}"
         else:
             return f"Sorry, we don't have information on {destination}."
 
-# Przykład użycia
+# Example usage
 travel_agent = TravelAgent()
 print(travel_agent.get_destination_info("Paris"))
 print(travel_agent.get_destination_info("Tokyo"))
@@ -433,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Wyjaśnienie
 
-1. **Inicjalizacja (metoda `__init__`)**: Klasa `TravelAgent` wstępnie ładuje słownik zawierający informacje o popularnych miejscach docelowych, takich jak Paryż, Tokio, Nowy Jork i Sydney. Słownik ten zawiera szczegóły takie jak kraj, waluta, język oraz główne atrakcje dla każdego miejsca.
+1. **Inicjalizacja (metoda `__init__`)**: Klasa `TravelAgent` wstępnie ładuje słownik zawierający informacje o popularnych destynacjach, takich jak Paryż, Tokio, Nowy Jork i Sydney. Słownik zawiera szczegóły dotyczące każdego miejsca, takie jak kraj, waluta, język i najważniejsze atrakcje.
 
-2. **Pobieranie informacji (metoda `get_destination_info`)**: Gdy użytkownik pyta o konkretne miejsce docelowe, metoda `get_destination_info` pobiera odpowiednie informacje ze wstępnie załadowanego słownika kontekstu.
+2. **Pobieranie informacji (metoda `get_destination_info`)**: Gdy użytkownik zadaje pytanie o konkretną destynację, metoda `get_destination_info` pobiera odpowiednie informacje ze wstępnie załadowanego słownika kontekstu.
 
-Dzięki wstępnemu ładowaniu kontekstu aplikacja agenta podróży może szybko odpowiadać na zapytania użytkowników bez konieczności pobierania tych informacji z zewnętrznego źródła w czasie rzeczywistym. Sprawia to, że aplikacja jest bardziej wydajna i responsywna.
+Dzięki wstępnemu załadowaniu kontekstu aplikacja agenta turystycznego może szybko odpowiadać na pytania użytkowników bez konieczności pobierania tych informacji z zewnętrznego źródła w czasie rzeczywistym. Dzięki temu aplikacja działa wydajniej i szybciej reaguje.
 
-### Bootstrapping planu z celem przed iteracją
+### Rozpoczęcie planowania od celu przed iteracją
 
-Bootstrapping planu z celem polega na rozpoczęciu od jasnego celu lub oczekiwanego wyniku. Poprzez określenie tego celu z góry, model może używać go jako zasady przewodniej podczas całego procesu iteracyjnego. Pomaga to zapewnić, że każda iteracja przybliża do osiągnięcia pożądanego rezultatu, czyniąc proces bardziej efektywnym i skupionym.
+Rozpoczęcie planowania od celu polega na wyznaczeniu jasnego zadania lub oczekiwanego rezultatu. Dzięki określeniu celu na początku model może traktować go jako zasadę przewodnią w całym iteracyjnym procesie. Pomaga to zagwarantować, że każda iteracja przybliża do osiągnięcia pożądanego rezultatu, dzięki czemu proces jest wydajniejszy i bardziej ukierunkowany.
 
-Oto przykład, jak można bootstrappować plan podróży z celem przed iteracją dla agenta podróży w Pythonie:
+Oto przykład tego, jak można rozpocząć planowanie podróży od wyznaczenia celu, przed rozpoczęciem iteracji, dla agenta turystycznego napisanego w Pythonie:
 
 ### Scenariusz
 
-Agent podróży chce zaplanować spersonalizowane wakacje dla klienta. Celem jest stworzenie planu podróży maksymalizującego satysfakcję klienta na podstawie jego preferencji i budżetu.
+Agent turystyczny chce zaplanować spersonalizowane wakacje dla klienta. Celem jest stworzenie planu podróży, który maksymalizuje zadowolenie klienta, uwzględniając jego preferencje i budżet.
 
 ### Kroki
 
-1. Określenie preferencji i budżetu klienta.
-2. Bootstrapping początkowego planu na podstawie tych preferencji.
-3. Iterowanie w celu ulepszenia planu, optymalizując go pod kątem satysfakcji klienta.
+1. Określ preferencje i budżet klienta.
+2. Rozpocznij tworzenie początkowego planu na podstawie tych preferencji.
+3. Wprowadzaj kolejne iteracje, aby udoskonalić plan i zoptymalizować go pod kątem zadowolenia klienta.
 
 #### Kod w Pythonie
 
@@ -490,7 +491,7 @@ class TravelAgent:
     def calculate_cost(self, plan, new_destination):
         return sum(destination['cost'] for destination in plan) + new_destination['cost']
 
-# Przykładowe użycie
+# Example usage
 destinations = [
     {"name": "Paris", "cost": 1000, "activity": "sightseeing"},
     {"name": "Tokyo", "cost": 1200, "activity": "shopping"},
@@ -511,55 +512,55 @@ print("Refined Plan:", refined_plan)
 
 #### Wyjaśnienie kodu
 
-1. **Inicjalizacja (metoda `__init__`)**: Klasa `TravelAgent` jest inicjalizowana z listą potencjalnych miejsc docelowych, z których każde posiada atrybuty takie jak nazwa, koszt i typ aktywności.
+1. **Inicjalizacja (metoda `__init__`)**: Klasa `TravelAgent` jest inicjalizowana listą potencjalnych destynacji, z których każda ma takie atrybuty, jak nazwa, koszt i rodzaj aktywności.
 
-2. **Bootstrapping planu (metoda `bootstrap_plan`)**: Ta metoda tworzy początkowy plan podróży na podstawie preferencji i budżetu klienta. Iteruje przez listę miejsc docelowych i dodaje je do planu, jeśli odpowiadają preferencjom klienta i mieszczą się w budżecie.
+2. **Rozpoczęcie planowania (metoda `bootstrap_plan`)**: Ta metoda tworzy początkowy plan podróży na podstawie preferencji i budżetu klienta. Przechodzi przez listę destynacji i dodaje je do planu, jeśli odpowiadają preferencjom klienta i mieszczą się w budżecie.
 
-3. **Dopasowanie preferencji (metoda `match_preferences`)**: Ta metoda sprawdza, czy miejsce docelowe spełnia preferencje klienta.
+3. **Dopasowywanie preferencji (metoda `match_preferences`)**: Ta metoda sprawdza, czy destynacja odpowiada preferencjom klienta.
 
-4. **Iteracja planu (metoda `iterate_plan`)**: Ta metoda ulepsza początkowy plan, próbując zastąpić każde miejsce w planie lepszym dopasowaniem, uwzględniając preferencje klienta i ograniczenia budżetowe.
+4. **Iteracyjne udoskonalanie planu (metoda `iterate_plan`)**: Ta metoda udoskonala początkowy plan, próbując zastąpić każdą ujętą w nim destynację lepiej dopasowaną opcją, z uwzględnieniem preferencji klienta i ograniczeń budżetowych.
 
-5. **Obliczanie kosztu (metoda `calculate_cost`)**: Ta metoda oblicza całkowity koszt obecnego planu, włączając potencjalne nowe miejsce docelowe.
+5. **Obliczanie kosztu (metoda `calculate_cost`)**: Ta metoda oblicza całkowity koszt bieżącego planu, uwzględniając potencjalną nową destynację.
 
 #### Przykład użycia
 
-- **Początkowy plan**: Agent tworzy początkowy plan na podstawie preferencji klienta dotyczących zwiedzania i budżetu wynoszącego 2000 dolarów.
-- **Ulepszony plan**: Agent iteruje plan, optymalizując go pod kątem preferencji klienta i budżetu.
+- **Plan początkowy**: Agent turystyczny tworzy początkowy plan na podstawie preferencji klienta dotyczących zwiedzania i budżetu w wysokości 2000 USD.
+- **Udoskonalony plan**: Agent turystyczny iteracyjnie udoskonala plan, optymalizując go pod kątem preferencji i budżetu klienta.
 
-Dzięki bootstrappingowi planu z jasnym celem (np. maksymalizacja satysfakcji klienta) i iteracjom poprawiającym plan, agent podróży może stworzyć spersonalizowany i zoptymalizowany plan podróży dla klienta. Podejście to zapewnia, że plan jest zgodny z preferencjami i budżetem klienta od samego początku i ulepsza się z każdą iteracją.
+Rozpoczynając planowanie od jasno określonego celu (np. maksymalizacji zadowolenia klienta) i iteracyjnie udoskonalając plan, agent turystyczny może stworzyć spersonalizowany i zoptymalizowany plan podróży dla klienta. Takie podejście od samego początku dopasowuje plan podróży do preferencji i budżetu klienta, a każda kolejna iteracja go udoskonala.
 
-### Wykorzystanie LLM do ponownego rankingu i oceniania
+### Wykorzystanie LLM do ponownego szeregu i oceniania
 
-Duże modele językowe (LLM) mogą być wykorzystywane do ponownego rankingu i oceniania poprzez ocenę relewantności i jakości pobranych dokumentów lub wygenerowanych odpowiedzi. Oto jak to działa:
+Duże modele językowe (LLM) można wykorzystać do ponownego szeregu i oceniania, analizując trafność i jakość pobranych dokumentów lub wygenerowanych odpowiedzi. Oto jak to działa:
 
-**Pobieranie:** Początkowy etap pobierania zwraca zestaw kandydatów dokumentów lub odpowiedzi na podstawie zapytania.
+**Pobieranie:** Początkowy etap pobierania zwraca zestaw dokumentów lub odpowiedzi-kandydatów na podstawie zapytania.
 
-**Ponowny ranking:** LLM ocenia tych kandydatów i ponownie ustawia ich ranking na podstawie relewantności i jakości. Ten krok zapewnia, że najważniejsze i najwyższej jakości informacje są prezentowane jako pierwsze.
+**Ponowne szeregowanie:** LLM ocenia kandydatów i szereguje ich ponownie na podstawie trafności i jakości. Ten etap gwarantuje, że najtrafniejsze i najwyższej jakości informacje zostaną przedstawione jako pierwsze.
 
-**Ocenianie:** LLM przypisuje oceny każdemu kandydatowi, odzwierciedlając ich relewantność i jakość. Pomaga to w wyborze najlepszej odpowiedzi lub dokumentu dla użytkownika.
+**Ocenianie:** LLM przypisuje każdemu kandydatowi ocenę odzwierciedlającą jego trafność i jakość. Pomaga to wybrać najlepszą odpowiedź lub dokument dla użytkownika.
 
-Wykorzystując LLM do ponownego rankingu i oceniania, system może dostarczać dokładniejsze i kontekstowo odpowiednie informacje, poprawiając ogólne doświadczenie użytkownika.
+Wykorzystując LLM do ponownego szeregu i oceniania, system może dostarczać dokładniejsze i lepiej dopasowane do kontekstu informacje, poprawiając ogólne wrażenia użytkownika.
 
-Oto przykład, jak agent podróży może użyć dużego modelu językowego (LLM) do ponownego rankingu i oceniania miejsc docelowych podróży na podstawie preferencji użytkownika w Pythonie:
+Oto przykład tego, jak agent turystyczny może użyć dużego modelu językowego (LLM) do ponownego szeregu i oceniania destynacji turystycznych na podstawie preferencji użytkownika w Pythonie:
 
-#### Scenariusz - Podróże na podstawie preferencji
+#### Scenariusz — podróż zgodna z preferencjami
 
-Agent podróży chce polecić klientowi najlepsze miejsca podróży na podstawie jego preferencji. LLM pomoże ponownie uszeregować i ocenić miejsca, aby zapewnić najbardziej odpowiednie opcje.
+Agent turystyczny chce polecić klientowi najlepsze destynacje na podstawie jego preferencji. LLM pomoże ponownie uszeregować i ocenić destynacje, aby przedstawić najtrafniejsze opcje.
 
 #### Kroki:
 
-1. Zbieranie preferencji użytkownika.
-2. Pobranie listy potencjalnych miejsc podróży.
-3. Użycie LLM do ponownego rankingu i oceniania miejsc na podstawie preferencji użytkownika.
+1. Zbierz preferencje użytkownika.
+2. Pobierz listę potencjalnych destynacji turystycznych.
+3. Użyj LLM, aby ponownie uszeregować i ocenić destynacje na podstawie preferencji użytkownika.
 
-Oto jak można zaktualizować poprzedni przykład, aby użyć usług Azure OpenAI:
+Oto jak zaktualizować poprzedni przykład, aby korzystał z Azure OpenAI Services:
 
 #### Wymagania
 
 1. Musisz mieć subskrypcję Azure.
-2. Utwórz zasób Azure OpenAI i zdobądź swój klucz API.
+2. Utwórz zasób Azure OpenAI i uzyskaj klucz API.
 
-#### Przykład kodu w Pythonie
+#### Przykładowy kod w Pythonie
 
 ```python
 import requests
@@ -570,10 +571,10 @@ class TravelAgent:
         self.destinations = destinations
 
     def get_recommendations(self, preferences, api_key, endpoint):
-        # Wygeneruj prompt dla Azure OpenAI
+        # Generate a prompt for the Azure OpenAI
         prompt = self.generate_prompt(preferences)
         
-        # Zdefiniuj nagłówki i treść żądania
+        # Define headers and payload for the request
         headers = {
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {api_key}'
@@ -584,11 +585,11 @@ class TravelAgent:
             "temperature": 0.7
         }
         
-        # Wywołaj API Azure OpenAI, aby otrzymać ponownie ocenione i ocenione miejsca docelowe
+        # Call the Azure OpenAI API to get the re-ranked and scored destinations
         response = requests.post(endpoint, headers=headers, json=payload)
         response_data = response.json()
         
-        # Wyodrębnij i zwróć rekomendacje
+        # Extract and return the recommendations
         recommendations = response_data['choices'][0]['text'].strip().split('\n')
         return recommendations
 
@@ -601,7 +602,7 @@ class TravelAgent:
             prompt += f"- {destination['name']}: {destination['description']}\n"
         return prompt
 
-# Przykład użycia
+# Example usage
 destinations = [
     {"name": "Paris", "description": "City of lights, known for its art, fashion, and culture."},
     {"name": "Tokyo", "description": "Vibrant city, famous for its modernity and traditional temples."},
@@ -620,73 +621,73 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Wyjaśnienie kodu - Preference Booker
+#### Wyjaśnienie kodu — Preference Booker
 
-1. **Inicjalizacja**: Klasa `TravelAgent` jest inicjalizowana listą potencjalnych miejsc podróży, z których każde ma atrybuty takie jak nazwa i opis.
+1. **Inicjalizacja**: Klasa `TravelAgent` jest inicjalizowana listą potencjalnych destynacji turystycznych, z których każda ma takie atrybuty, jak nazwa i opis.
 
-2. **Uzyskiwanie rekomendacji (metoda `get_recommendations`)**: Ta metoda generuje zapytanie do usługi Azure OpenAI na podstawie preferencji użytkownika i wykonuje żądanie HTTP POST do API Azure OpenAI, aby uzyskać ponownie uszeregowane i ocenione miejsca podróży.
+2. **Uzyskiwanie rekomendacji (metoda `get_recommendations`)**: Ta metoda generuje prompt dla usługi Azure OpenAI na podstawie preferencji użytkownika i wysyła żądanie HTTP POST do interfejsu API Azure OpenAI, aby uzyskać ponownie uszeregowane i ocenione destynacje.
 
-3. **Generowanie zapytania (metoda `generate_prompt`)**: Metoda ta tworzy zapytanie dla Azure OpenAI, włączając preferencje użytkownika oraz listę miejsc. Zapytanie kieruje model, aby ponownie uszeregował i ocenił miejsca na podstawie dostarczonych preferencji.
+3. **Generowanie promptu (metoda `generate_prompt`)**: Ta metoda tworzy prompt dla usługi Azure OpenAI, uwzględniający preferencje użytkownika i listę destynacji. Prompt instruuje model, aby ponownie uszeregował i ocenił destynacje na podstawie podanych preferencji.
 
-4. **Wywołanie API**: Do wykonania żądania HTTP POST do punktu końcowego API Azure OpenAI używana jest biblioteka `requests`. Odpowiedź zawiera ponownie uszeregowane i ocenione miejsca.
+4. **Wywołanie API**: Biblioteka `requests` służy do wysłania żądania HTTP POST do punktu końcowego interfejsu API Azure OpenAI. Odpowiedź zawiera ponownie uszeregowane i ocenione destynacje.
 
-5. **Przykład użycia**: Agent zbiera preferencje użytkownika (np. zainteresowanie zwiedzaniem i różnorodną kulturą) i korzysta z usługi Azure OpenAI, aby uzyskać ponownie uszeregowane i ocenione rekomendacje miejsc podróży.
+5. **Przykład użycia**: Agent turystyczny zbiera preferencje użytkownika (np. zainteresowanie zwiedzaniem i różnorodnymi kulturami) i korzysta z usługi Azure OpenAI, aby uzyskać ponownie uszeregowane i ocenione rekomendacje dotyczące destynacji turystycznych.
 
-Upewnij się, że zastąpiłeś `your_azure_openai_api_key` rzeczywistym kluczem API Azure OpenAI oraz `https://your-endpoint.com/...` rzeczywistym adresem URL punktu końcowego Twojego wdrożenia Azure OpenAI.
+Pamiętaj, aby zastąpić `your_azure_openai_api_key` własnym kluczem API Azure OpenAI, a `https://your-endpoint.com/...` rzeczywistym adresem URL punktu końcowego wdrożenia Azure OpenAI.
 
-Dzięki wykorzystaniu LLM do ponownego rankingu i oceniania agent podróży może dostarczać bardziej spersonalizowane i odpowiednie rekomendacje podróży, poprawiając ogólne doświadczenie klientów.
+Wykorzystując LLM do ponownego szeregu i oceniania, agent turystyczny może dostarczać klientom bardziej spersonalizowane i trafne rekomendacje podróży, poprawiając ich ogólne wrażenia.
 
-### RAG: Technika promptowania vs narzędzie
+### RAG: technika promptowania a narzędzie
 
-Retrieval-Augmented Generation (RAG) może być zarówno techniką promptowania, jak i narzędziem w rozwoju agentów AI. Zrozumienie rozróżnienia między tymi dwoma może pomóc w efektywniejszym wykorzystaniu RAG w Twoich projektach.
+Generowanie wspomagane wyszukiwaniem (RAG) może być zarówno techniką promptowania, jak i narzędziem wykorzystywanym przy tworzeniu agentów AI. Zrozumienie różnicy między tymi zastosowaniami może pomóc skuteczniej korzystać z RAG w swoich projektach.
 
 #### RAG jako technika promptowania
 
 **Co to jest?**
 
-- Jako technika promptowania, RAG polega na formułowaniu konkretnych zapytań lub promptów, które kierują wyszukiwaniem odpowiednich informacji z dużego korpusu lub bazy danych. Te informacje są następnie używane do generowania odpowiedzi lub działań.
+- Jako technika promptowania RAG polega na formułowaniu konkretnych zapytań lub promptów, które kierują wyszukiwaniem odpowiednich informacji w dużym korpusie danych lub bazie danych. Następnie informacje te służą do generowania odpowiedzi lub działań.
 
 **Jak to działa:**
 
-1. **Formułowanie promptów**: Tworzenie dobrze ustrukturyzowanych promptów lub zapytań na podstawie zadania lub danych wejściowych użytkownika.
-2. **Pobieranie informacji**: Wykorzystanie promptów do wyszukiwania odpowiednich danych z istniejącej bazy wiedzy lub zbioru danych.
-3. **Generowanie odpowiedzi**: Połączenie pobranych informacji z modelami generatywnymi AI w celu wytworzenia kompleksowej i spójnej odpowiedzi.
+1. **Formułowanie promptów**: Twórz dobrze ustrukturyzowane prompty lub zapytania na podstawie wykonywanego zadania lub danych wejściowych użytkownika.
+2. **Pobieranie informacji**: Używaj promptów do wyszukiwania odpowiednich danych w istniejącej bazie wiedzy lub zbiorze danych.
+3. **Generowanie odpowiedzi**: Połącz pobrane informacje z generatywnymi modelami AI, aby przygotować wyczerpującą i spójną odpowiedź.
 
-**Przykład zastosowania w agencie podróży**:
+**Przykład zastosowania w agencie turystycznym**:
 
-- Dane użytkownika: "Chcę odwiedzić muzea w Paryżu."
-- Prompt: "Znajdź najlepsze muzea w Paryżu."
-- Pobranie informacji: Szczegóły o Luwrze, Musée d'Orsay itp.
-- Wygenerowana odpowiedź: "Oto najlepsze muzea w Paryżu: Luwr, Musée d'Orsay oraz Centre Pompidou."
+- Dane wejściowe użytkownika: „Chcę odwiedzić muzea w Paryżu”.
+- Prompt: „Znajdź najważniejsze muzea w Paryżu”.
+- Pobrane informacje: Informacje o Luwrze, Musée d'Orsay itp.
+- Wygenerowana odpowiedź: „Oto kilka najważniejszych muzeów w Paryżu: Luwr, Musée d'Orsay i Centre Pompidou”.
 
 #### RAG jako narzędzie
 
 **Co to jest?**
 
-- Jako narzędzie, RAG to zintegrowany system, który automatyzuje proces pobierania i generowania, ułatwiając deweloperom implementację złożonych funkcjonalności AI bez ręcznego tworzenia promptów dla każdego zapytania.
+- Jako narzędzie RAG to zintegrowany system automatyzujący proces pobierania informacji i generowania odpowiedzi. Ułatwia to programistom wdrażanie złożonych funkcji AI bez ręcznego tworzenia promptów dla każdego zapytania.
 
 **Jak to działa:**
 
-1. **Integracja**: Osadzenie RAG w architekturze agenta AI, pozwalając mu automatycznie obsługiwać zadania pobierania i generowania.
-2. **Automatyzacja**: Narzędzie zarządza całym procesem, od otrzymania danych wejściowych od użytkownika do wygenerowania ostatecznej odpowiedzi, bez konieczności jawnych promptów dla każdego kroku.
-3. **Efektywność**: Poprawia wydajność agenta, usprawniając proces pobierania i generowania, umożliwiając szybsze i dokładniejsze odpowiedzi.
+1. **Integracja**: Osadź RAG w architekturze agenta AI, aby mógł automatycznie obsługiwać zadania związane z pobieraniem informacji i generowaniem odpowiedzi.
+2. **Automatyzacja**: Narzędzie zarządza całym procesem — od otrzymania danych wejściowych użytkownika po wygenerowanie końcowej odpowiedzi — bez potrzeby tworzenia osobnych promptów dla każdego etapu.
+3. **Wydajność**: Usprawnia działanie agenta, optymalizując proces pobierania informacji i generowania odpowiedzi, co pozwala szybciej i dokładniej odpowiadać.
 
-**Przykład zastosowania w agencie podróży**:
+**Przykład zastosowania w agencie turystycznym**:
 
-- Dane użytkownika: "Chcę odwiedzić muzea w Paryżu."
+- Dane wejściowe użytkownika: „Chcę odwiedzić muzea w Paryżu”.
 - Narzędzie RAG: Automatycznie pobiera informacje o muzeach i generuje odpowiedź.
-- Wygenerowana odpowiedź: "Oto najlepsze muzea w Paryżu: Luwr, Musée d'Orsay oraz Centre Pompidou."
+- Wygenerowana odpowiedź: „Oto kilka najważniejszych muzeów w Paryżu: Luwr, Musée d'Orsay i Centre Pompidou”.
 
 ### Porównanie
 
-| Aspekt                 | Technika promptowania                                  | Narzędzie                                         |
-|------------------------|--------------------------------------------------------|--------------------------------------------------|
-| **Ręczne vs Automatyczne** | Ręczne formułowanie promptów dla każdego zapytania.   | Zautomatyzowany proces pobierania i generowania. |
-| **Kontrola**            | Daje większą kontrolę nad procesem pobierania.         | Usprawnia i automatyzuje pobieranie i generowanie.|
-| **Elastyczność**        | Pozwala na dostosowane prompty wg specyficznych potrzeb.| Bardziej efektywne dla dużych implementacji.     |
-| **Złożoność**           | Wymaga tworzenia i dostosowywania promptów.             | Łatwiejsze do integracji w architekturze agenta AI.|
+| Aspekt                 | Technika promptowania                                      | Narzędzie                                              |
+|------------------------|-------------------------------------------------------------|-------------------------------------------------------|
+| **Ręcznie a automatycznie**| Ręczne formułowanie promptów dla każdego zapytania.               | Zautomatyzowany proces pobierania informacji i generowania odpowiedzi.       |
+| **Kontrola**            | Zapewnia większą kontrolę nad procesem pobierania informacji.             | Usprawnia i automatyzuje pobieranie informacji i generowanie odpowiedzi.|
+| **Elastyczność**        | Umożliwia tworzenie promptów dostosowanych do konkretnych potrzeb.      | Większa wydajność w implementacjach na dużą skalę.       |
+| **Złożoność**         | Wymaga tworzenia i dostrajania promptów.                  | Łatwiejsza integracja z architekturą agenta AI. |
 
-### Praktyczne przykłady
+### Przykłady praktyczne
 
 **Przykład techniki promptowania:**
 
@@ -717,32 +718,32 @@ museums = travel_agent.get_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-### Ocena relewantności
+### Ocena trafności
 
-Ocena relewantności to kluczowy aspekt wydajności agenta AI. Zapewnia, że informacje pobrane i wygenerowane przez agenta są odpowiednie, dokładne i użyteczne dla użytkownika. Przyjrzyjmy się, jak oceniać relewantność w agentach AI, z praktycznymi przykładami i technikami.
+Ocena trafności jest kluczowym aspektem działania agenta AI. Gwarantuje, że informacje pobrane i wygenerowane przez agenta są odpowiednie, dokładne i użyteczne dla użytkownika. Przyjrzyjmy się sposobom oceny trafności w agentach AI, w tym praktycznym przykładom i technikom.
 
-#### Kluczowe pojęcia w ocenie relewantności
+#### Kluczowe pojęcia związane z oceną trafności
 
 1. **Świadomość kontekstu**:
-   - Agent musi rozumieć kontekst zapytania użytkownika, aby pobrać i wygenerować odpowiednie informacje.
-   - Przykład: Jeśli użytkownik pyta o "najlepsze restauracje w Paryżu", agent powinien uwzględnić preferencje takie jak rodzaj kuchni i budżet.
+   - Agent musi rozumieć kontekst zapytania użytkownika, aby pobierać i generować trafne informacje.
+   - Przykład: Jeśli użytkownik pyta o „najlepsze restauracje w Paryżu”, agent powinien uwzględnić preferencje użytkownika, takie jak rodzaj kuchni i budżet.
 
 2. **Dokładność**:
-   - Informacje dostarczane przez agenta powinny być faktograficznie poprawne i aktualne.
-   - Przykład: Polecanie obecnie otwartych restauracji z dobrymi opiniami zamiast nieaktualnych lub zamkniętych opcji.
+   - Informacje podawane przez agenta powinny być zgodne z faktami i aktualne.
+   - Przykład: Polecanie restauracji, które są obecnie otwarte i mają dobre recenzje, zamiast nieaktualnych lub zamkniętych lokali.
 
-3. **Intencja użytkownika**:
-   - Agent powinien rozumieć intencję stojącą za zapytaniem, aby dostarczyć najbardziej relewantne informacje.
-   - Przykład: Jeśli użytkownik pyta o "hotele budżetowe", agent powinien priorytetowo traktować przystępne cenowo opcje.
+3. **Intencje użytkownika**:
+   - Agent powinien wnioskować o intencjach użytkownika kryjących się za zapytaniem, aby dostarczyć najtrafniejsze informacje.
+   - Przykład: Jeśli użytkownik pyta o „tanie hotele”, agent powinien priorytetowo traktować przystępne cenowo opcje.
 
 4. **Pętla informacji zwrotnej**:
-   - Ciągłe zbieranie i analizowanie opinii użytkowników pomaga agentowi ulepszać proces oceny relewantności.
-   - Przykład: Włączenie ocen i opinii użytkowników dotyczących wcześniejszych rekomendacji w celu poprawy przyszłych odpowiedzi.
+   - Ciągłe gromadzenie i analizowanie opinii użytkowników pomaga agentowi udoskonalać proces oceny trafności.
+   - Przykład: Uwzględnianie ocen i opinii użytkowników na temat wcześniejszych rekomendacji, aby ulepszać przyszłe odpowiedzi.
 
-#### Praktyczne techniki oceny relewantności
+#### Praktyczne techniki oceny trafności
 
-1. **Ocena relewantności punktowa**:
-   - Przypisanie każdemu pobranemu elementowi oceny relewantności na podstawie dopasowania do zapytania i preferencji użytkownika.
+1. **Punktacja trafności**:
+   - Przypisz każdemu pobranemu elementowi ocenę trafności na podstawie tego, jak dobrze odpowiada zapytaniu i preferencjom użytkownika.
    - Przykład:
 
      ```python
@@ -757,29 +758,29 @@ Ocena relewantności to kluczowy aspekt wydajności agenta AI. Zapewnia, że inf
          return score
      ```
 
-2. **Filtrowanie i ranking**:
-   - Odfiltrowanie nieistotnych elementów i uszeregowanie pozostałych wg ocen relewantności.
+2. **Filtrowanie i szeregowanie**:
+   - Odfiltruj nietrafne elementy i uszereguj pozostałe na podstawie ich ocen trafności.
    - Przykład:
 
      ```python
      def filter_and_rank(items, query):
          ranked_items = sorted(items, key=lambda item: relevance_score(item, query), reverse=True)
-         return ranked_items[:10]  # Zwróć 10 najważniejszych elementów
+         return ranked_items[:10]  # Return top 10 relevant items
      ```
 
 3. **Przetwarzanie języka naturalnego (NLP)**:
-   - Wykorzystanie technik NLP do zrozumienia zapytania użytkownika i pobrania relewantnych informacji.
+   - Stosuj techniki NLP, aby zrozumieć zapytanie użytkownika i pobrać odpowiednie informacje.
    - Przykład:
 
      ```python
      def process_query(query):
-         # Użyj NLP, aby wydobyć kluczowe informacje z zapytania użytkownika
+         # Use NLP to extract key information from the user's query
          processed_query = nlp(query)
          return processed_query
      ```
 
-4. **Integracja opinii użytkowników**:
-   - Zbieranie opinii użytkowników na temat rekomendacji i używanie ich do korygowania przyszłych ocen relewantności.
+4. **Uwzględnianie opinii użytkowników**:
+   - Zbieraj opinie użytkowników na temat przedstawionych rekomendacji i wykorzystuj je do dostosowywania przyszłych ocen trafności.
    - Przykład:
 
      ```python
@@ -792,9 +793,9 @@ Ocena relewantności to kluczowy aspekt wydajności agenta AI. Zapewnia, że inf
          return items
      ```
 
-#### Przykład: Ocena relewantności w agencie podróży
+#### Przykład: ocena trafności w agencie turystycznym
 
-Oto praktyczny przykład, jak agent podróży może ocenić relewantność rekomendacji podróży:
+Oto praktyczny przykład tego, jak agent turystyczny może oceniać trafność rekomendacji dotyczących podróży:
 
 ```python
 class Travel_Agent:
@@ -819,7 +820,7 @@ class Travel_Agent:
 
     def filter_and_rank(self, items, query):
         ranked_items = sorted(items, key=lambda item: self.relevance_score(item, query), reverse=True)
-        return ranked_items[:10]  # Zwróć 10 najbardziej istotnych elementów
+        return ranked_items[:10]  # Return top 10 relevant items
 
     def relevance_score(self, item, query):
         score = 0
@@ -839,7 +840,7 @@ class Travel_Agent:
                 item['relevance'] -= 1
         return items
 
-# Przykład użycia
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -855,32 +856,32 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Wyszukiwanie z intencją
+### Wyszukiwanie uwzględniające intencje
 
-Wyszukiwanie z intencją polega na rozumieniu i interpretacji podstawowego celu lub zamierzenia stojącego za zapytaniem użytkownika, aby pobrać i wygenerować najbardziej relewantne i użyteczne informacje. Podejście to wykracza poza prostą analizę słów kluczowych i skupia się na zrozumieniu faktycznych potrzeb i kontekstu użytkownika.
+Wyszukiwanie uwzględniające intencje polega na zrozumieniu i interpretacji ukrytego celu lub zamiaru użytkownika, aby pobierać i generować najbardziej trafne i użyteczne informacje. Takie podejście wykracza poza proste dopasowywanie słów kluczowych i skupia się na zrozumieniu rzeczywistych potrzeb użytkownika oraz kontekstu.
 
-#### Kluczowe pojęcia w wyszukiwaniu z intencją
+#### Kluczowe pojęcia związane z wyszukiwaniem uwzględniającym intencje
 
-1. **Rozumienie intencji użytkownika**:
-   - Intencję użytkownika można sklasyfikować na trzy główne typy: informacyjną, nawigacyjną i transakcyjną.
-     - **Intencja informacyjna**: Użytkownik szuka informacji na dany temat (np. "Jakie są najlepsze muzea w Paryżu?").
-     - **Intencja nawigacyjna**: Użytkownik chce przejść na konkretną stronę lub witrynę (np. "Oficjalna strona Muzeum Luwru").
-     - **Intencja transakcyjna**: Użytkownik chce wykonać transakcję, np. zarezerwować lot lub dokonać zakupu (np. "Zarezerwuj lot do Paryża").
+1. **Rozpoznawanie intencji użytkownika**:
+   - Intencje użytkowników można podzielić na trzy główne typy: informacyjne, nawigacyjne i transakcyjne.
+     - **Intencja informacyjna**: Użytkownik szuka informacji na dany temat (np. „Jakie są najlepsze muzea w Paryżu?”).
+     - **Intencja nawigacyjna**: Użytkownik chce przejść do konkretnej witryny lub strony (np. „Oficjalna strona internetowa muzeum Luwr”).
+     - **Intencja transakcyjna**: Użytkownik chce dokonać transakcji, takiej jak rezerwacja lotu lub zakup (np. „Zarezerwuj lot do Paryża”).
 
 2. **Świadomość kontekstu**:
-   - Analiza kontekstu zapytania użytkownika pomaga dokładnie określić jego intencję. Obejmuje to uwzględnienie wcześniejszych interakcji, preferencji użytkownika oraz szczegółów bieżącego zapytania.
+   - Analiza kontekstu zapytania użytkownika pomaga dokładnie rozpoznać jego intencje. Obejmuje to uwzględnianie wcześniejszych interakcji, preferencji użytkownika oraz konkretnych szczegółów bieżącego zapytania.
 
 3. **Przetwarzanie języka naturalnego (NLP)**:
-   - Techniki NLP są wykorzystywane do rozumienia i interpretacji naturalnego języka zapytań użytkowników. Obejmuje to zadania takie jak rozpoznawanie jednostek, analiza sentimentu i parsowanie zapytań.
+   - Do rozumienia i interpretowania zapytań użytkowników wyrażonych w języku naturalnym stosuje się techniki NLP. Obejmują one takie zadania, jak rozpoznawanie encji, analiza sentymentu i parsowanie zapytań.
 
 4. **Personalizacja**:
-   - Personalizacja wyników wyszukiwania na podstawie historii, preferencji i opinii użytkownika zwiększa relewantność pozyskanych informacji.
+   - Personalizowanie wyników wyszukiwania na podstawie historii, preferencji i opinii użytkownika zwiększa trafność pobieranych informacji.
 
-#### Praktyczny przykład: Wyszukiwanie z intencją w agencie podróży
+#### Praktyczny przykład: wyszukiwanie uwzględniające intencje w agencie turystycznym
 
-Przeanalizujmy agenta podróży jako przykład implementacji wyszukiwania z intencją.
+Przyjrzyjmy się przykładowi agenta turystycznego, aby zobaczyć, jak można wdrożyć wyszukiwanie uwzględniające intencje.
 
-1. **Zbieranie preferencji użytkownika**
+1. **Gromadzenie preferencji użytkownika**
 
    ```python
    class Travel_Agent:
@@ -905,10 +906,9 @@ Przeanalizujmy agenta podróży jako przykład implementacji wyszukiwania z inte
 
 3. **Świadomość kontekstu**
 
-
    ```python
    def analyze_context(query, user_history):
-       # Połącz bieżące zapytanie z historią użytkownika, aby zrozumieć kontekst
+       # Combine current query with user history to understand context
        context = {
            "current_query": query,
            "user_history": user_history
@@ -932,27 +932,27 @@ Przeanalizujmy agenta podróży jako przykład implementacji wyszukiwania z inte
        return personalized_results
 
    def search_information(query, preferences):
-       # Przykładowa logika wyszukiwania dla intencji informacyjnej
+       # Example search logic for informational intent
        results = search_web(f"best {preferences['interests']} in {preferences['destination']}")
        return results
 
    def search_navigation(query):
-       # Przykładowa logika wyszukiwania dla intencji nawigacyjnej
+       # Example search logic for navigational intent
        results = search_web(query)
        return results
 
    def search_transaction(query, preferences):
-       # Przykładowa logika wyszukiwania dla intencji transakcyjnej
+       # Example search logic for transactional intent
        results = search_web(f"book {query} to {preferences['destination']}")
        return results
 
    def personalize_results(results, user_history):
-       # Przykładowa logika personalizacji
+       # Example personalization logic
        personalized = [result for result in results if result not in user_history]
-       return personalized[:10]  # Zwróć 10 najlepszych spersonalizowanych wyników
+       return personalized[:10]  # Return top 10 personalized results
    ```
 
-5. **Przykładowe zastosowanie**
+5. **Przykład użycia**
 
    ```python
    travel_agent = Travel_Agent()
@@ -971,46 +971,46 @@ Przeanalizujmy agenta podróży jako przykład implementacji wyszukiwania z inte
 
 ## 4. Generowanie kodu jako narzędzie
 
-Agenci generujący kod wykorzystują modele AI do pisania i wykonywania kodu, rozwiązując złożone problemy i automatyzując zadania.
+Agenci generujący kod korzystają z modeli AI do pisania i wykonywania kodu, rozwiązywania złożonych problemów i automatyzowania zadań.
 
 ### Agenci generujący kod
 
-Agenci generujący kod wykorzystują generatywne modele AI do pisania i wykonywania kodu. Ci agenci mogą rozwiązywać złożone problemy, automatyzować zadania oraz dostarczać cenne informacje poprzez generowanie i uruchamianie kodu w różnych językach programowania.
+Agenci generujący kod korzystają z generatywnych modeli AI do pisania i wykonywania kodu. Agenci ci mogą rozwiązywać złożone problemy, automatyzować zadania i dostarczać wartościowych spostrzeżeń, generując i uruchamiając kod w różnych językach programowania.
 
 #### Zastosowania praktyczne
 
-1. **Automatyczne generowanie kodu**: Generowanie fragmentów kodu do konkretnych zadań, takich jak analiza danych, zbieranie danych z sieci lub uczenie maszynowe.
-2. **SQL jako RAG**: Używanie zapytań SQL do pobierania i manipulowania danymi z baz danych.
-3. **Rozwiązywanie problemów**: Tworzenie i wykonywanie kodu w celu rozwiązania konkretnych problemów, takich jak optymalizacja algorytmów lub analiza danych.
+1. **Automatyczne generowanie kodu**: Generowanie fragmentów kodu do konkretnych zadań, takich jak analiza danych, web scraping czy uczenie maszynowe.
+2. **SQL jako RAG**: Używanie zapytań SQL do pobierania i przetwarzania danych z baz danych.
+3. **Rozwiązywanie problemów**: Tworzenie i wykonywanie kodu w celu rozwiązywania konkretnych problemów, takich jak optymalizacja algorytmów lub analiza danych.
 
 #### Przykład: Agent generujący kod do analizy danych
 
-Załóżmy, że projektujesz agenta generującego kod. Oto jak mógłby działać:
+Wyobraź sobie, że projektujesz agenta generującego kod. Oto jak mógłby działać:
 
-1. **Zadanie**: Analiza zestawu danych w celu identyfikacji trendów i wzorców.
+1. **Zadanie**: Przeanalizuj zbiór danych, aby zidentyfikować trendy i wzorce.
 2. **Kroki**:
-   - Załaduj zestaw danych do narzędzia analizy danych.
-   - Wygeneruj zapytania SQL do filtrowania i agregowania danych.
+   - Załaduj zbiór danych do narzędzia do analizy danych.
+   - Wygeneruj zapytania SQL, aby filtrować i agregować dane.
    - Wykonaj zapytania i pobierz wyniki.
-   - Wykorzystaj wyniki do generowania wizualizacji i wniosków.
-3. **Wymagane zasoby**: Dostęp do zestawu danych, narzędzi analizy danych i możliwości SQL.
-4. **Doświadczenie**: Wykorzystaj wyniki poprzednich analiz do poprawy dokładności i trafności przyszłych analiz.
+   - Wykorzystaj wyniki do wygenerowania wizualizacji i spostrzeżeń.
+3. **Wymagane zasoby**: Dostęp do zbioru danych, narzędzia do analizy danych i możliwości korzystania z SQL.
+4. **Doświadczenie**: Wykorzystuj wyniki wcześniejszych analiz, aby poprawić dokładność i trafność przyszłych analiz.
 
 ### Przykład: Agent generujący kod dla agenta podróży
 
-W tym przykładzie zaprojektujemy agenta generującego kod, Agenta Podróży, aby pomóc użytkownikom w planowaniu podróży poprzez generowanie i wykonywanie kodu. Agent może obsługiwać zadania takie jak pobieranie opcji podróży, filtrowanie wyników i tworzenie harmonogramu za pomocą generatywnej AI.
+W tym przykładzie zaprojektujemy agenta generującego kod Travel Agent, który będzie pomagać użytkownikom w planowaniu podróży przez generowanie i wykonywanie kodu. Agent ten może wykonywać zadania takie jak pobieranie opcji podróży, filtrowanie wyników i tworzenie planu podróży przy użyciu generatywnej AI.
 
-#### Przegląd agenta generującego kod
+#### Omówienie agenta generującego kod
 
-1. **Zbieranie preferencji użytkownika**: Zbiera dane wejściowe użytkownika, takie jak cel podróży, daty podróży, budżet i zainteresowania.
+1. **Gromadzenie preferencji użytkownika**: Zbiera dane wejściowe użytkownika, takie jak miejsce docelowe, daty podróży, budżet i zainteresowania.
 2. **Generowanie kodu do pobierania danych**: Generuje fragmenty kodu do pobierania danych o lotach, hotelach i atrakcjach.
-3. **Wykonywanie wygenerowanego kodu**: Uruchamia wygenerowany kod, aby pobrać informacje w czasie rzeczywistym.
-4. **Generowanie harmonogramu**: Kompiluje pobrane dane w spersonalizowany plan podróży.
-5. **Dostosowywanie na podstawie opinii**: Otrzymuje opinie użytkownika i w razie potrzeby regeneruje kod, aby udoskonalić wyniki.
+3. **Wykonywanie wygenerowanego kodu**: Uruchamia wygenerowany kod, aby pobierać informacje w czasie rzeczywistym.
+4. **Generowanie planu podróży**: Tworzy spersonalizowany plan podróży na podstawie pobranych danych.
+5. **Dostosowywanie na podstawie opinii**: Otrzymuje opinie użytkownika i w razie potrzeby ponownie generuje kod, aby udoskonalić wyniki.
 
 #### Implementacja krok po kroku
 
-1. **Zbieranie preferencji użytkownika**
+1. **Gromadzenie preferencji użytkownika**
 
    ```python
    class Travel_Agent:
@@ -1025,7 +1025,7 @@ W tym przykładzie zaprojektujemy agenta generującego kod, Agenta Podróży, ab
 
    ```python
    def generate_code_to_fetch_data(preferences):
-       # Przykład: Wygeneruj kod do wyszukiwania lotów na podstawie preferencji użytkownika
+       # Example: Generate code to search for flights based on user preferences
        code = f"""
        def search_flights():
            import requests
@@ -1035,7 +1035,7 @@ W tym przykładzie zaprojektujemy agenta generującego kod, Agenta Podróży, ab
        return code
 
    def generate_code_to_fetch_hotels(preferences):
-       # Przykład: Wygeneruj kod do wyszukiwania hoteli
+       # Example: Generate code to search for hotels
        code = f"""
        def search_hotels():
            import requests
@@ -1049,7 +1049,7 @@ W tym przykładzie zaprojektujemy agenta generującego kod, Agenta Podróży, ab
 
    ```python
    def execute_code(code):
-       # Wykonaj wygenerowany kod za pomocą exec
+       # Execute the generated code using exec
        exec(code)
        result = locals()
        return result
@@ -1073,7 +1073,7 @@ W tym przykładzie zaprojektujemy agenta generującego kod, Agenta Podróży, ab
    print("Hotel Options:", hotels)
    ```
 
-4. **Generowanie harmonogramu**
+4. **Generowanie planu podróży**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1093,7 +1093,7 @@ W tym przykładzie zaprojektujemy agenta generującego kod, Agenta Podróży, ab
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
-       # Dostosuj preferencje na podstawie opinii użytkownika
+       # Adjust preferences based on user feedback
        if "liked" in feedback:
            preferences["favorites"] = feedback["liked"]
        if "disliked" in feedback:
@@ -1103,7 +1103,7 @@ W tym przykładzie zaprojektujemy agenta generującego kod, Agenta Podróży, ab
    feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
    updated_preferences = adjust_based_on_feedback(feedback, preferences)
    
-   # Odtwórz i wykonaj kod z zaktualizowanymi preferencjami
+   # Regenerate and execute code with updated preferences
    updated_flight_code = generate_code_to_fetch_data(updated_preferences)
    updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
    
@@ -1114,33 +1114,33 @@ W tym przykładzie zaprojektujemy agenta generującego kod, Agenta Podróży, ab
    print("Updated Itinerary:", updated_itinerary)
    ```
 
-### Wykorzystanie świadomości środowiskowej i rozumowania
+### Wykorzystanie świadomości środowiska i rozumowania
 
-Bazowanie na schemacie tabeli może rzeczywiście usprawnić proces generowania zapytań poprzez wykorzystanie świadomości środowiskowej i rozumowania.
+Bazowanie na schemacie tabeli może rzeczywiście usprawnić proces generowania zapytań dzięki wykorzystaniu świadomości środowiska i rozumowania.
 
 Oto przykład, jak można to zrobić:
 
-1. **Zrozumienie schematu**: System zrozumie schemat tabeli i wykorzysta te informacje do ugruntowania generowania zapytań.
-2. **Dostosowywanie na podstawie opinii**: System dostosuje preferencje użytkownika na podstawie opinii i oceni, które pola w schemacie trzeba zaktualizować.
-3. **Generowanie i wykonywanie zapytań**: System wygeneruje i wykona zapytania pobierające zaktualizowane dane o lotach i hotelach na podstawie nowych preferencji.
+1. **Rozumienie schematu**: System zrozumie schemat tabeli i wykorzysta te informacje do osadzenia generowanych zapytań w odpowiednim kontekście.
+2. **Dostosowywanie na podstawie opinii**: System dostosuje preferencje użytkownika na podstawie opinii i określi, które pola schematu należy zaktualizować.
+3. **Generowanie i wykonywanie zapytań**: System wygeneruje i wykona zapytania, aby pobrać zaktualizowane dane o lotach i hotelach na podstawie nowych preferencji.
 
 Oto zaktualizowany przykład kodu w Pythonie, który uwzględnia te koncepcje:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
-    # Dostosuj preferencje na podstawie opinii użytkownika
+    # Adjust preferences based on user feedback
     if "liked" in feedback:
         preferences["favorites"] = feedback["liked"]
     if "disliked" in feedback:
         preferences["avoid"] = feedback["disliked"]
-    # Wnioskowanie na podstawie schematu w celu dostosowania innych powiązanych preferencji
+    # Reasoning based on schema to adjust other related preferences
     for field in schema:
         if field in preferences:
             preferences[field] = adjust_based_on_environment(feedback, field, schema)
     return preferences
 
 def adjust_based_on_environment(feedback, field, schema):
-    # Niestandardowa logika dostosowywania preferencji na podstawie schematu i opinii
+    # Custom logic to adjust preferences based on schema and feedback
     if field in feedback["liked"]:
         return schema[field]["positive_adjustment"]
     elif field in feedback["disliked"]:
@@ -1148,33 +1148,33 @@ def adjust_based_on_environment(feedback, field, schema):
     return schema[field]["default"]
 
 def generate_code_to_fetch_data(preferences):
-    # Wygeneruj kod do pobierania danych o lotach na podstawie zaktualizowanych preferencji
+    # Generate code to fetch flight data based on updated preferences
     return f"fetch_flights(preferences={preferences})"
 
 def generate_code_to_fetch_hotels(preferences):
-    # Wygeneruj kod do pobierania danych o hotelach na podstawie zaktualizowanych preferencji
+    # Generate code to fetch hotel data based on updated preferences
     return f"fetch_hotels(preferences={preferences})"
 
 def execute_code(code):
-    # Symuluj wykonanie kodu i zwróć dane przykładowe
+    # Simulate execution of code and return mock data
     return {"data": f"Executed: {code}"}
 
 def generate_itinerary(flights, hotels, attractions):
-    # Wygeneruj plan podróży na podstawie lotów, hoteli i atrakcji
+    # Generate itinerary based on flights, hotels, and attractions
     return {"flights": flights, "hotels": hotels, "attractions": attractions}
 
-# Przykładowy schemat
+# Example schema
 schema = {
     "favorites": {"positive_adjustment": "increase", "negative_adjustment": "decrease", "default": "neutral"},
     "avoid": {"positive_adjustment": "decrease", "negative_adjustment": "increase", "default": "neutral"}
 }
 
-# Przykładowe użycie
+# Example usage
 preferences = {"favorites": "sightseeing", "avoid": "crowded places"}
 feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
 updated_preferences = adjust_based_on_feedback(feedback, preferences, schema)
 
-# Ponownie wygeneruj i wykonaj kod z zaktualizowanymi preferencjami
+# Regenerate and execute code with updated preferences
 updated_flight_code = generate_code_to_fetch_data(updated_preferences)
 updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
 
@@ -1185,55 +1185,55 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Wyjaśnienie - Rezerwacja na podstawie opinii
+#### Wyjaśnienie — rezerwowanie na podstawie opinii
 
-1. **Świadomość schematu**: Słownik `schema` definiuje, jak preferencje powinny być dostosowywane na podstawie opinii. Zawiera pola takie jak `favorites` i `avoid` z odpowiadającymi im zmianami.
+1. **Świadomość schematu**: Słownik `schema` definiuje sposób dostosowywania preferencji na podstawie opinii. Zawiera pola takie jak `favorites` i `avoid` wraz z odpowiadającymi im dostosowaniami.
 2. **Dostosowywanie preferencji (metoda `adjust_based_on_feedback`)**: Ta metoda dostosowuje preferencje na podstawie opinii użytkownika i schematu.
-3. **Dostosowania oparte na środowisku (metoda `adjust_based_on_environment`)**: Ta metoda dostosowuje zmiany w oparciu o schemat i opinie.
-4. **Generowanie i wykonywanie zapytań**: System generuje kod do pobierania zaktualizowanych danych o lotach i hotelach na podstawie dostosowanych preferencji i symuluje wykonanie tych zapytań.
-5. **Generowanie harmonogramu**: System tworzy zaktualizowany plan podróży oparty na nowych danych o lotach, hotelach i atrakcjach.
+3. **Dostosowania na podstawie środowiska (metoda `adjust_based_on_environment`)**: Ta metoda dostosowuje zmiany na podstawie schematu i opinii.
+4. **Generowanie i wykonywanie zapytań**: System generuje kod do pobrania zaktualizowanych danych o lotach i hotelach na podstawie dostosowanych preferencji oraz symuluje wykonanie tych zapytań.
+5. **Generowanie planu podróży**: System tworzy zaktualizowany plan podróży na podstawie nowych danych o lotach, hotelach i atrakcjach.
 
-Dzięki świadomości środowiskowej systemu i rozumowaniu na podstawie schematu, może generować dokładniejsze i bardziej trafne zapytania, co prowadzi do lepszych rekomendacji podróży i bardziej spersonalizowanego doświadczenia użytkownika.
+Dzięki zapewnieniu systemowi świadomości środowiska i umożliwieniu wnioskowania na podstawie schematu może on generować dokładniejsze i trafniejsze zapytania, co prowadzi do lepszych rekomendacji podróży i bardziej spersonalizowanego doświadczenia użytkownika.
 
-### Wykorzystanie SQL jako techniki Retrieval-Augmented Generation (RAG)
+### Używanie SQL jako techniki generowania wspomaganego wyszukiwaniem (RAG)
 
-SQL (Structured Query Language) to potężne narzędzie do interakcji z bazami danych. Wykorzystując je jako element podejścia Retrieval-Augmented Generation (RAG), SQL może pobierać odpowiednie dane z baz, by informować i generować odpowiedzi czy działania w agentach AI. Zobaczmy, jak SQL może być stosowany jako technika RAG w kontekście Agenta Podróży.
+SQL (Structured Query Language) to zaawansowane narzędzie do interakcji z bazami danych. Używany jako część podejścia Retrieval-Augmented Generation (RAG), SQL może pobierać z baz danych istotne dane, które posłużą do tworzenia odpowiedzi lub działań agentów AI. Przyjrzyjmy się, jak można wykorzystać SQL jako technikę RAG w kontekście Travel Agent.
 
-#### Kluczowe koncepcje
+#### Kluczowe pojęcia
 
 1. **Interakcja z bazą danych**:
-   - SQL służy do zapytań do baz danych, pobierania odpowiednich informacji i manipulowania danymi.
-   - Przykład: Pobieranie szczegółów lotów, informacji o hotelach i atrakcjach z bazy danych podróży.
+   - SQL służy do odpytywania baz danych, pobierania istotnych informacji i przetwarzania danych.
+   - Przykład: Pobieranie szczegółów lotów, informacji o hotelach i atrakcji z podróżniczej bazy danych.
 
 2. **Integracja z RAG**:
    - Zapytania SQL są generowane na podstawie danych wejściowych i preferencji użytkownika.
-   - Pobierane dane są następnie wykorzystywane do generowania spersonalizowanych rekomendacji lub działań.
+   - Pobrane dane są następnie wykorzystywane do tworzenia spersonalizowanych rekomendacji lub działań.
 
 3. **Dynamiczne generowanie zapytań**:
-   - Agent AI generuje dynamiczne zapytania SQL w zależności od kontekstu i potrzeb użytkownika.
-   - Przykład: Dostosowywanie zapytań SQL do filtrowania wyników według budżetu, dat i zainteresowań.
+   - Agent AI generuje dynamiczne zapytania SQL na podstawie kontekstu i potrzeb użytkownika.
+   - Przykład: Dostosowywanie zapytań SQL w celu filtrowania wyników według budżetu, dat i zainteresowań.
 
 #### Zastosowania
 
 - **Automatyczne generowanie kodu**: Generowanie fragmentów kodu do konkretnych zadań.
-- **SQL jako RAG**: Używanie zapytań SQL do manipulacji danymi.
-- **Rozwiązywanie problemów**: Tworzenie i wykonywanie kodu do rozwiązywania problemów.
+- **SQL jako RAG**: Używanie zapytań SQL do przetwarzania danych.
+- **Rozwiązywanie problemów**: Tworzenie i wykonywanie kodu w celu rozwiązywania problemów.
 
 **Przykład**:
-Agent analizujący dane:
+Agent do analizy danych:
 
-1. **Zadanie**: Analiza zestawu danych w celu znalezienia trendów.
+1. **Zadanie**: Przeanalizuj zbiór danych, aby znaleźć trendy.
 2. **Kroki**:
-   - Załaduj zestaw danych.
-   - Wygeneruj zapytania SQL do filtrowania danych.
+   - Załaduj zbiór danych.
+   - Wygeneruj zapytania SQL, aby filtrować dane.
    - Wykonaj zapytania i pobierz wyniki.
-   - Wygeneruj wizualizacje i wnioski.
-3. **Zasoby**: Dostęp do zestawu danych, możliwości SQL.
-4. **Doświadczenie**: Wykorzystaj wyniki wcześniejszych analiz, aby udoskonalić przyszłe analizy.
+   - Wygeneruj wizualizacje i spostrzeżenia.
+3. **Zasoby**: Dostęp do zbioru danych, możliwości korzystania z SQL.
+4. **Doświadczenie**: Wykorzystuj wcześniejsze wyniki, aby udoskonalać przyszłe analizy.
 
-#### Praktyczny przykład: Wykorzystanie SQL w Agencie Podróży
+#### Przykład praktyczny: Używanie SQL w Travel Agent
 
-1. **Zbieranie preferencji użytkownika**
+1. **Gromadzenie preferencji użytkownika**
 
    ```python
    class Travel_Agent:
@@ -1303,46 +1303,46 @@ Agent analizujący dane:
 
 #### Przykładowe zapytania SQL
 
-1. **Zapytanie o loty**
+1. **Zapytanie dotyczące lotu**
 
    ```sql
    SELECT * FROM flights WHERE destination='Paris' AND dates='2025-04-01 to 2025-04-10' AND budget='moderate';
    ```
 
-2. **Zapytanie o hotel**
+2. **Zapytanie dotyczące hotelu**
 
    ```sql
    SELECT * FROM hotels WHERE destination='Paris' AND budget='moderate';
    ```
 
-3. **Zapytanie o atrakcje**
+3. **Zapytanie dotyczące atrakcji**
 
    ```sql
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Wykorzystując SQL jako część techniki Retrieval-Augmented Generation (RAG), agenci AI tacy jak Agent Podróży mogą dynamicznie pobierać i wykorzystywać odpowiednie dane, by dostarczać dokładne i spersonalizowane rekomendacje.
+Wykorzystując SQL jako część techniki Retrieval-Augmented Generation (RAG), agenci AI, tacy jak Travel Agent, mogą dynamicznie pobierać i wykorzystywać istotne dane, aby dostarczać dokładne i spersonalizowane rekomendacje.
 
 ### Przykład metapoznania
 
-Aby zilustrować implementację metapoznania, stwórzmy prostego agenta, który *reflektuje nad swoim procesem podejmowania decyzji* podczas rozwiązywania problemu. W tym przykładzie zbudujemy system, w którym agent próbuje zoptymalizować wybór hotelu, ale następnie ocenia własne rozumowanie i dostosowuje strategię, gdy popełnia błędy lub dokonuje suboptymalnych wyborów.
+Aby zademonstrować implementację metapoznania, utwórzmy prostego agenta, który *analizuje własny proces podejmowania decyzji* podczas rozwiązywania problemu. W tym przykładzie zbudujemy system, w którym agent próbuje zoptymalizować wybór hotelu, a następnie ocenia własne rozumowanie i dostosowuje strategię, gdy popełnia błędy lub dokonuje nieoptymalnych wyborów.
 
-Zasymulujemy to, używając prostego przykładu, gdzie agent wybiera hotele na podstawie kombinacji ceny i jakości, ale „reflektuje” nad swoimi decyzjami i dostosowuje się odpowiednio.
+Zasymulujemy to za pomocą prostego przykładu, w którym agent wybiera hotele na podstawie połączenia ceny i jakości, ale „zastanawia się” nad swoimi decyzjami i odpowiednio je koryguje.
 
-#### Jak to ilustruje metapoznanie:
+#### Jak ilustruje to metapoznanie:
 
-1. **Początkowa decyzja**: Agent wybierze najtańszy hotel, nie rozumiejąc wpływu jakości.
-2. **Refleksja i ocena**: Po początkowym wyborze agent sprawdzi, czy hotel był „złym” wyborem, korzystając z opinii użytkownika. Jeśli oceni, że jakość hotelu była zbyt niska, zastanowi się nad swoim rozumowaniem.
-3. **Dostosowanie strategii**: Agent dostosuje swoją strategię na podstawie refleksji, zmieniając podejście z „najtańszy” na „najwyższa jakość”, poprawiając tym samym proces podejmowania decyzji w kolejnych iteracjach.
+1. **Początkowa decyzja**: Agent wybierze najtańszy hotel, nie uwzględniając wpływu jakości.
+2. **Refleksja i ocena**: Po dokonaniu początkowego wyboru agent sprawdzi na podstawie opinii użytkownika, czy hotel był „złym” wyborem. Jeśli okaże się, że jakość hotelu była zbyt niska, przeanalizuje swoje rozumowanie.
+3. **Dostosowanie strategii**: Na podstawie refleksji agent zmieni strategię z „najtańszy” na „najwyższa jakość”, usprawniając tym samym proces podejmowania decyzji w kolejnych iteracjach.
 
 Oto przykład:
 
 ```python
 class HotelRecommendationAgent:
     def __init__(self):
-        self.previous_choices = []  # Przechowuje wcześniej wybrane hotele
-        self.corrected_choices = []  # Przechowuje poprawione wybory
-        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Dostępne strategie
+        self.previous_choices = []  # Stores the hotels chosen previously
+        self.corrected_choices = []  # Stores the corrected choices
+        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Available strategies
 
     def recommend_hotel(self, hotels, strategy):
         """
@@ -1367,11 +1367,11 @@ class HotelRecommendationAgent:
             return "No choices made yet."
 
         last_choice_strategy, last_choice = self.previous_choices[-1]
-        # Załóżmy, że mamy opinię użytkownika, która informuje nas, czy ostatni wybór był dobry czy nie
+        # Let's assume we have some user feedback that tells us whether the last choice was good or not
         user_feedback = self.get_user_feedback(last_choice)
 
         if user_feedback == "bad":
-            # Dostosuj strategię, jeśli poprzedni wybór był niezadowalający
+            # Adjust strategy if the previous choice was unsatisfactory
             new_strategy = 'highest_quality' if last_choice_strategy == 'cheapest' else 'cheapest'
             self.corrected_choices.append((new_strategy, last_choice))
             return f"Reflecting on choice. Adjusting strategy to {new_strategy}."
@@ -1388,44 +1388,44 @@ class HotelRecommendationAgent:
             return "bad"
         return "good"
 
-# Symuluj listę hoteli (cena i jakość)
+# Simulate a list of hotels (price and quality)
 hotels = [
     {'name': 'Budget Inn', 'price': 80, 'quality': 6},
     {'name': 'Comfort Suites', 'price': 120, 'quality': 8},
     {'name': 'Luxury Stay', 'price': 200, 'quality': 9}
 ]
 
-# Utwórz agenta
+# Create an agent
 agent = HotelRecommendationAgent()
 
-# Krok 1: Agent poleca hotel, używając strategii „najtańszy”
+# Step 1: The agent recommends a hotel using the "cheapest" strategy
 recommended_hotel = agent.recommend_hotel(hotels, 'cheapest')
 print(f"Recommended hotel (cheapest): {recommended_hotel['name']}")
 
-# Krok 2: Agent zastanawia się nad wyborem i w razie potrzeby dostosowuje strategię
+# Step 2: The agent reflects on the choice and adjusts strategy if necessary
 reflection_result = agent.reflect_on_choice()
 print(reflection_result)
 
-# Krok 3: Agent ponownie poleca hotel, tym razem używając dostosowanej strategii
+# Step 3: The agent recommends again, this time using the adjusted strategy
 adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
 #### Zdolności metapoznawcze agentów
 
-Kluczowe jest tutaj zdolność agenta do:
-- Oceniania swoich poprzednich wyborów i procesu podejmowania decyzji.
-- Dostosowywania swojej strategii na podstawie tej refleksji, czyli metapoznanie w działaniu.
+Kluczowa jest tu zdolność agenta do:
+- Oceny wcześniejszych wyborów i procesu podejmowania decyzji.
+- Dostosowywania strategii na podstawie tej refleksji, czyli praktycznego wykorzystania metapoznania.
 
-To prosty przykład metapoznania, gdzie system potrafi dostosowywać swój proces rozumowania na podstawie wewnętrznej informacji zwrotnej.
+Jest to prosta forma metapoznania, w której system potrafi dostosowywać proces rozumowania na podstawie wewnętrznej informacji zwrotnej.
 
 ### Podsumowanie
 
-Metapoznanie jest potężnym narzędziem, które może znacząco zwiększyć możliwości agentów AI. Wdrażając procesy metapoznawcze, możesz zaprojektować agentów bardziej inteligentnych, elastycznych i efektywnych. Skorzystaj z dodatkowych zasobów, aby dalej zgłębiać fascynujący świat metapoznania w agentach AI.
+Metapoznanie to zaawansowane narzędzie, które może znacząco zwiększyć możliwości agentów AI. Włączając procesy metapoznawcze, możesz projektować agentów, którzy są inteligentniejsi, bardziej elastyczni i wydajniejsi. Skorzystaj z dodatkowych materiałów, aby bliżej poznać fascynujący świat metapoznania w agentach AI.
 
-### Masz więcej pytań dotyczących wzorca projektowego metapoznania?
+### Masz więcej pytań na temat wzorca projektowego metapoznania?
 
-Dołącz do [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), aby spotkać innych uczących się, uczestniczyć w godzinach konsultacji i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), aby spotkać innych uczestników, wziąć udział w konsultacjach i uzyskać odpowiedzi na pytania dotyczące agentów AI.
 
 ## Poprzednia lekcja
 
@@ -1433,7 +1433,7 @@ Dołącz do [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), 
 
 ## Następna lekcja
 
-[Agenci AI w produkcji](../10-ai-agents-production/README.md)
+[Agenci AI w środowisku produkcyjnym](../10-ai-agents-production/README.md)
 
 ---
 

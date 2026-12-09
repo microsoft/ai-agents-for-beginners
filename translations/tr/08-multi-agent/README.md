@@ -1,195 +1,196 @@
-[![Çoklu Temsilci Tasarımı](../../../translated_images/tr/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Çoklu Ajan Tasarımı](../../../translated_images/tr/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Dersi izlemek için yukarıdaki görsele tıklayın)_
+> _(Bu dersin videosunu görüntülemek için yukarıdaki resme tıklayın)_
 
-# Çoklu Temsilci Tasarım Kalıpları
+# Çoklu ajan tasarım kalıpları
 
-Birden çok temsilci içeren bir projede çalışmaya başlar başlamaz, çoklu temsilci tasarım kalıbını dikkate almanız gerekir. Ancak, ne zaman çoklu temsilcilere geçileceği ve avantajlarının neler olduğu hemen net olmayabilir.
+Birden fazla ajan içeren bir proje üzerinde çalışmaya başlar başlamaz, çoklu ajan tasarım kalıbını göz önünde bulundurmanız gerekir. Ancak çoklu ajanlara ne zaman geçmeniz gerektiği ve avantajlarının neler olduğu hemen açık olmayabilir.
 
 ## Giriş
 
-Bu derste şu sorulara cevap arıyoruz:
+[Çoklu ajan not defteri](./code_samples/08-python-agent-framework.ipynb), tüm ajanlar için tek bir Foundry dağıtımı kullanır. [Kurs kurulumunu](../00-course-setup/README.md#verify-your-setup) tamamlayın; bu not defteri için Bing bağlantısı gerekmez.
 
-- Çoklu temsilcilerin uygulanabilir olduğu senaryolar nelerdir?
-- Tek bir temsilciye göre çoklu temsilci kullanmanın avantajları nelerdir?
-- Çoklu temsilci tasarım kalıbını uygulamanın yapı taşları nelerdir?
-- Birden çok temsilcinin nasıl birbirleriyle etkileşimde bulunduğunu nasıl görebiliriz?
+Bu derste aşağıdaki soruları yanıtlamayı amaçlıyoruz:
+
+- Çoklu ajanlar hangi senaryolarda kullanılabilir?
+- Birden fazla görevi yerine getiren tek bir ajan yerine çoklu ajanları kullanmanın avantajları nelerdir?
+- Çoklu ajan tasarım kalıbını uygulamanın yapı taşları nelerdir?
+- Birden fazla ajanın birbiriyle nasıl etkileşim kurduğunu nasıl görebiliriz?
 
 ## Öğrenme Hedefleri
 
 Bu dersten sonra şunları yapabilmelisiniz:
 
-- Çoklu temsilci uygulamalarının uygun olduğu senaryoları belirlemek
-- Tek bir temsilciye kıyasla çoklu temsilci kullanımının avantajlarını tanımak
-- Çoklu temsilci tasarım kalıbının yapı taşlarını kavramak
+- Çoklu ajanların kullanılabileceği senaryoları belirlemek
+- Tek bir ajan yerine çoklu ajanlar kullanmanın avantajlarını kavramak.
+- Çoklu ajan tasarım kalıbını uygulamanın yapı taşlarını anlamak.
 
-Daha geniş resim nedir?
+Büyük resim nedir?
 
-*Çoklu temsilciler, birden fazla temsilcinin ortak bir amacı gerçekleştirmek üzere birlikte çalışmasına olanak tanıyan bir tasarım kalıbıdır*.
+*Çoklu ajanlar, birden fazla ajanın ortak bir hedefe ulaşmak için birlikte çalışmasını sağlayan bir tasarım kalıbıdır*.
 
-Bu kalıp, robotik, otonom sistemler ve dağıtık bilişim gibi çeşitli alanlarda yaygın olarak kullanılmaktadır.
+Bu kalıp; robotik, otonom sistemler ve dağıtık bilgi işlem de dahil olmak üzere çeşitli alanlarda yaygın olarak kullanılır.
 
-## Çoklu Temsilcilerin Uygulanabilir Olduğu Senaryolar
+## Çoklu Ajanların Kullanılabileceği Senaryolar
 
-Peki, çoklu temsilci kullanımı için iyi olan senaryolar nelerdir? Cevap, özellikle aşağıdaki durumlarda birden fazla temsilci kullanmanın faydalı olduğu pek çok senaryonun olduğudur:
+Peki, çoklu ajanların kullanımı hangi senaryolarda uygundur? Yanıt şu: Birden fazla ajan kullanmanın yararlı olduğu birçok senaryo vardır; özellikle aşağıdaki durumlarda:
 
-- **Büyük iş yükleri**: Büyük iş yükleri daha küçük görevlere bölünüp farklı temsilcilere atanabilir; böylece paralel işlem yapılır ve tamamlanma daha hızlı olur. Bunu iyi örnekleyen durum büyük bir veri işleme görevidir.
-- **Karmaşık görevler**: Büyük iş yüklerinde olduğu gibi karmaşık görevler de daha küçük alt görevlere ayrılabilir ve her biri görevin belirli bir yönünde uzmanlaşmış temsilcilere atanabilir. Örneğin, otonom araçlarda farklı temsilciler navigasyon, engel tespiti ve araçlar arası iletişimi yönetir.
-- **Çeşitli uzmanlıklar**: Farklı temsilciler farklı uzmanlıklara sahip olabilir, böylece tek bir temsilciden daha etkili bir şekilde görevin farklı yönlerini ele alabilirler. Bu duruma iyi bir örnek sağlık sektöründe, temsilcilerin teşhis, tedavi planları ve hasta takibini yönetmesidir.
+- **Büyük iş yükleri**: Büyük iş yükleri daha küçük görevlere bölünebilir ve farklı ajanlara atanabilir. Böylece paralel işlem yapılması ve işlerin daha hızlı tamamlanması sağlanır. Büyük bir veri işleme görevi buna örnek verilebilir.
+- **Karmaşık görevler**: Büyük iş yükleri gibi karmaşık görevler de daha küçük alt görevlere ayrılabilir ve her biri görevin belirli bir alanında uzmanlaşmış farklı ajanlara atanabilir. Farklı ajanların navigasyonu, engel algılamayı ve diğer araçlarla iletişimi yönettiği otonom araçlar buna iyi bir örnektir.
+- **Çeşitli uzmanlıklar**: Farklı ajanlar çeşitli uzmanlıklara sahip olabilir ve bir görevin farklı yönlerini tek bir ajandan daha etkili şekilde ele alabilir. Sağlık hizmetleri buna iyi bir örnektir; ajanlar tanı süreçlerini, tedavi planlarını ve hasta takibini yönetebilir.
 
-## Tek Bir Temsilciye Göre Çoklu Temsilci Kullanmanın Avantajları
+## Tek Bir Ajan Yerine Çoklu Ajanları Kullanmanın Avantajları
 
-Tek bir temsilci sistemi basit görevler için iyi çalışabilir, ancak daha karmaşık görevlerde çoklu temsilciler kullanmak çeşitli avantajlar sağlar:
+Tek ajanlı bir sistem basit görevlerde iyi çalışabilir, ancak daha karmaşık görevlerde birden fazla ajan kullanmak çeşitli avantajlar sağlayabilir:
 
-- **Uzmanlaşma**: Her temsilci belirli bir görev için uzmanlaşabilir. Tek bir temsilcide uzmanlaşma eksikliği, temsilcinin her şeyi yapabilmesi ama karmaşık bir görevle karşılaştığında ne yapacağını karıştırabilmesi anlamına gelir. Örneğin, en uygun olmadığı bir görevi yapmak zorunda kalabilir.
-- **Ölçeklenebilirlik**: Tek bir temsilciyi aşırı yüklemek yerine daha fazla temsilci ekleyerek sistemleri ölçeklendirmek daha kolaydır.
-- **Hata Toleransı**: Bir temsilci arızalanırsa diğerleri çalışmaya devam edebilir; böylece sistem güvenilirliği sağlanır.
+- **Uzmanlaşma**: Her ajan belirli bir görev için uzmanlaşabilir. Tek bir ajanın uzmanlaşmamış olması, her şeyi yapabilen ancak karmaşık bir görevle karşılaştığında ne yapacağı konusunda kafası karışabilen bir ajana sahip olduğunuz anlamına gelir. Örneğin, en uygun olmadığı bir görevi yerine getirmeye kalkışabilir.
+- **Ölçeklenebilirlik**: Tek bir ajana aşırı yük bindirmek yerine daha fazla ajan ekleyerek sistemleri ölçeklendirmek daha kolaydır.
+- **Hata Toleransı**: Bir ajan başarısız olursa diğerleri çalışmaya devam edebilir ve sistemin güvenilirliğini sağlayabilir.
 
-Bir örnek alalım, bir kullanıcı için seyahat rezervasyonu yapalım. Tek bir temsilci sistemi, uçuş bulmaktan otel ve araç kiralama rezervasyonuna kadar seyahat rezervasyonu sürecinin tüm yönlerini ele almak zorunda kalır. Tek bir temsilcide tüm bu görevleri yönetmek için araçlar bulunmalıdır. Bu durum bakımı ve ölçeklendirmesi zor karmaşık ve tek parça bir sistem yaratabilir. Buna karşılık çoklu temsilci sisteminde, farklı temsilciler uçuş bulma, otel ve araç kiralama rezervasyonunda uzmanlaşabilir. Bu da sistemi daha modüler, bakımı kolay ve ölçeklenebilir yapar.
+Bir kullanıcı için seyahat rezervasyonu yapma örneğini ele alalım. Tek ajanlı bir sistemin, uçuş bulmaktan otel ve kiralık araç rezervasyonlarına kadar seyahat rezervasyonu sürecinin tüm yönlerini ele alması gerekir. Bunu tek bir ajanla gerçekleştirmek için ajanın tüm bu görevleri yerine getirecek araçlara sahip olması gerekir. Bu da bakımı ve ölçeklendirilmesi zor, karmaşık ve yekpare bir sisteme yol açabilir. Öte yandan, çoklu ajanlı bir sistemde uçuş bulma, otel rezervasyonu ve kiralık araç rezervasyonu konularında uzmanlaşmış farklı ajanlar bulunabilir. Bu, sistemi daha modüler, bakımı daha kolay ve ölçeklenebilir hale getirir.
 
-Bunu, tek bir dükkan olarak işletilen bir seyahat bürosuyla, franchise olarak işletilen bir seyahat bürosunu karşılaştırmaya benzetebilirsiniz. Tek dükkanda bir temsilci seyahat rezervasyonunun tüm yönlerini yönetirken, franchise'da farklı temsilciler rezervasyon sürecinin farklı yönleriyle ilgilenir.
+Bunu, aile işletmesi olarak yürütülen bir seyahat acentesi ile franchise olarak işletilen bir seyahat acentesini karşılaştırmaya benzetebiliriz. Aile işletmesi olan acentede tek bir ajan seyahat rezervasyonu sürecinin tüm yönlerini ele alırken, franchise acentede farklı ajanlar bu sürecin farklı yönlerini ele alır.
 
-## Çoklu Temsilci Tasarım Kalıbını Uygulamanın Yapı Taşları
+## Çoklu Ajan Tasarım Kalıbını Uygulamanın Yapı Taşları
 
-Çoklu temsilci tasarım kalıbını uygulamadan önce, kalıbı oluşturan yapı taşlarını anlamalısınız.
+Çoklu ajan tasarım kalıbını uygulamadan önce, bu kalıbı oluşturan yapı taşlarını anlamanız gerekir.
 
-Bunu daha somut hale getirmek için tekrar bir kullanıcının seyahat rezervasyon örneğine bakalım. Bu durumda yapı taşları şunları içerebilir:
+Bunu daha somut hale getirmek için yine bir kullanıcı adına seyahat rezervasyonu yapma örneğine bakalım. Bu durumda yapı taşları şunları içerir:
 
-- **Temsilciler Arası İletişim**: Uçuş arama, otel ve araç kiralama rezervasyonu temsilcileri, kullanıcının tercihleri ve kısıtlamaları hakkında bilgi paylaşmak için iletişim kurmalıdır. Bu iletişim protokolleri ve yöntemleri belirlenmelidir. Örneğin, uçuş arayan temsilci, otel rezervasyon temsilcisiyle aynı tarihlerde otel rezervasyonu yapılmasını sağlamak için iletişim kurmalıdır. Bu da temsilcilerin *hangi bilgileri paylaştığı ve nasıl paylaştığına* karar vermeniz gerektiği anlamına gelir.
-- **Koordinasyon Mekanizmaları**: Temsilciler, kullanıcının tercih ve kısıtlamalarının karşılandığından emin olmak için hareketlerini koordine etmelidir. Kullanıcının tercihi havaalanına yakın bir otel isterken, kısıtlama araba kiralama hizmetinin sadece havalimanında bulunması olabilir. Bu durumda otel rezervasyon temsilcisi, araba kiralama temsilcisiyle koordinasyon sağlamalıdır. Bu da temsilcilerin *nasıl koordinasyon sağladıklarını* belirlemeniz gerektiği anlamına gelir.
-- **Temsilci Mimarisi**: Temsilcilerin, kullanıcının tercihleriyle etkileşimlerinden öğrenmek ve karar vermek için iç yapıya sahip olmaları gerekir. Örneğin uçuş arama temsilcisi, kullanıcıya hangi uçuşları önereceğine karar vermek için iç yapıya sahip olmalıdır. Bu, temsilcilerin *kullanıcıyla etkileşimlerinden nasıl karar verdiklerini ve öğrendiklerini* belirlemeniz gerektiği anlamına gelir. Örneğin, geçmiş tercihlere dayanarak uçuşları önermek için makine öğrenimi modeli kullanılabilir.
-- **Çoklu Temsilci Etkileşimleri Görünürlüğü**: Birden çok temsilcinin nasıl etkileşimde bulunduğunu görebilmeniz gerekir. Bu, temsilci faaliyetlerini ve etkileşimlerini izlemek için araçlar ve teknikler gerektirir. Loglama, izleme araçları, görselleştirme araçları ve performans ölçütleri buna örnektir.
-- **Çoklu Temsilci Kalıpları**: Çoklu temsilci sistemler için merkezi, merkezi olmayan ve hibrit mimariler gibi farklı kalıplar vardır. Kullanım durumunuza en uygun kalıbı seçmelisiniz.
-- **İnsan döngüde**: Çoğu durumda, izne ihtiyaç duyulduğunda insan müdahalesinin ne zaman isteneceğine ilişkin talimat vermeniz gerekir. Bu, ajanların önermediği belirli bir otel veya uçuşun kullanıcının istemesi ya da rezervasyon öncesi onay talebi şeklinde olabilir.
+- **Ajanlar Arası İletişim**: Uçuş bulma, otel rezervasyonu ve kiralık araç rezervasyonu yapan ajanların, kullanıcının tercihleri ve kısıtlamaları hakkında iletişim kurup bilgi paylaşması gerekir. Bu iletişimin protokollerine ve yöntemlerine karar vermeniz gerekir. Somut olarak bu, uçuş bulma ajanının uçuşla aynı tarihler için otel rezervasyonu yapılmasını sağlamak üzere otel rezervasyonu ajanıyla iletişim kurması gerektiği anlamına gelir. Dolayısıyla ajanların kullanıcının seyahat tarihleriyle ilgili bilgileri paylaşması gerekir; yani *hangi ajanların hangi bilgileri, nasıl paylaşacağına* karar vermeniz gerekir.
+- **Koordinasyon Mekanizmaları**: Kullanıcının tercih ve kısıtlamalarının karşılanmasını sağlamak için ajanların eylemlerini koordine etmesi gerekir. Kullanıcı tercihi havaalanına yakın bir otel istemesi olabilirken, kısıtlama kiralık araçların yalnızca havaalanında bulunabilmesi olabilir. Bu, kullanıcının tercih ve kısıtlamalarının karşılanmasını sağlamak için otel rezervasyonu ajanının kiralık araç rezervasyonu ajanıyla koordinasyon kurması gerektiği anlamına gelir. Dolayısıyla *ajanların eylemlerini nasıl koordine edeceğine* karar vermeniz gerekir.
+- **Ajan Mimarisi**: Ajanların karar vermek ve kullanıcıyla etkileşimlerinden öğrenmek için gereken iç yapıya sahip olması gerekir. Bu, uçuş bulma ajanının kullanıcıya hangi uçuşları önereceğine karar vermek için gereken iç yapıya sahip olması anlamına gelir. Dolayısıyla *ajanların nasıl karar verdiğine ve kullanıcıyla etkileşimlerinden nasıl öğrendiğine* karar vermeniz gerekir. Bir ajanın nasıl öğrendiğine ve geliştiğine örnek olarak, uçuş bulma ajanının kullanıcının geçmiş tercihlerini temel alarak uçuş önermek için bir makine öğrenmesi modeli kullanması verilebilir.
+- **Çoklu Ajan Etkileşimlerini Görünür Kılma**: Birden fazla ajanın birbiriyle nasıl etkileşim kurduğunu görebilmeniz gerekir. Bunun için ajan etkinliklerini ve etkileşimlerini izlemeye yönelik araç ve tekniklere ihtiyacınız vardır. Bunlar günlük kaydı ve izleme araçları, görselleştirme araçları ve performans ölçümleri olabilir.
+- **Çoklu Ajan Kalıpları**: Merkezi, merkezi olmayan ve hibrit mimariler gibi çoklu ajan sistemlerini uygulamak için farklı kalıplar vardır. Kullanım durumunuza en uygun kalıba karar vermeniz gerekir.
+- **Döngüde İnsan**: Çoğu durumda döngüde bir insan bulunur ve ajanlara ne zaman insan müdahalesi isteyeceklerini belirtmeniz gerekir. Örneğin, kullanıcı ajanların önermediği belirli bir oteli veya uçuşu isteyebilir ya da uçuş veya otel rezervasyonu yapılmadan önce onay verebilir.
 
-## Çoklu Temsilci Etkileşimlerini Görme
+## Çoklu Ajan Etkileşimlerini Görünür Kılma
 
-Birden çok temsilcinin nasıl etkileşimde bulunduğunu görmeniz önemlidir. Bu görünürlük, hata ayıklama, optimizasyon ve genel sistem etkinliği için gereklidir. Bunu sağlamak için temsilci faaliyetleri ve etkileşimleri izlemek için araçlar ve tekniklere ihtiyacınız vardır. Bu, loglama ve izleme araçları, görselleştirme araçları ve performans ölçütleri şeklinde olabilir.
+Birden fazla ajanın birbiriyle nasıl etkileşim kurduğunu görebilmeniz önemlidir. Bu görünürlük; hata ayıklama, optimizasyon ve genel sistem etkinliğinin sağlanması açısından kritik öneme sahiptir. Bunu başarmak için ajan etkinliklerini ve etkileşimlerini izlemeye yönelik araç ve tekniklere ihtiyacınız vardır. Bunlar günlük kaydı ve izleme araçları, görselleştirme araçları ve performans ölçümleri olabilir.
 
-Örneğin, bir kullanıcının seyahat rezervasyonu durumunda, her temsilcinin durumu, kullanıcının tercih ve kısıtlamaları ile temsilciler arasındaki etkileşimleri gösteren bir kontrol paneli olabilir. Bu panel, kullanıcının seyahat tarihlerini, uçuş temsilcisinin önerdiği uçuşları, otel temsilcisinin önerdiği otelleri ve araç kiralama temsilcisinin önerdiği araçları gösterebilir. Böylece temsilcilerin nasıl etkileşimde bulunduğunu ve kullanıcının tercih ve kısıtlamalarının karşılanıp karşılanmadığını açıkça görebilirsiniz.
+Örneğin, kullanıcı için seyahat rezervasyonu yapılması durumunda her ajanın durumunu, kullanıcının tercih ve kısıtlamalarını ve ajanlar arasındaki etkileşimleri gösteren bir panonuz olabilir. Bu pano kullanıcının seyahat tarihlerini, uçuş ajanının önerdiği uçuşları, otel ajanının önerdiği otelleri ve kiralık araç ajanının önerdiği araçları gösterebilir. Böylece ajanların birbiriyle nasıl etkileşim kurduğunu ve kullanıcının tercih ve kısıtlamalarının karşılanıp karşılanmadığını net bir şekilde görebilirsiniz.
 
-Bunların her bir yönüne daha detaylı bakalım.
+Bu yönlerin her birine daha ayrıntılı bakalım.
 
-- **Loglama ve İzleme Araçları**: Her temsilcinin gerçekleştirdiği her eylemin loglanmasını istersiniz. Bir log kaydı, eylemi gerçekleştiren temsilci, yapılan eylem, eylemin gerçekleştiği zaman ve eylemin sonucu hakkında bilgiler içerebilir. Bu bilgiler hata ayıklama, optimizasyon ve diğer amaçlar için kullanılabilir.
+- **Günlük Kaydı ve İzleme Araçları**: Bir ajanın gerçekleştirdiği her eylemin günlüğe kaydedilmesini istersiniz. Bir günlük girdisi, eylemi gerçekleştiren ajan, gerçekleştirilen eylem, eylemin gerçekleştirildiği zaman ve eylemin sonucu hakkındaki bilgileri saklayabilir. Bu bilgiler daha sonra hata ayıklama, optimizasyon ve daha fazlası için kullanılabilir.
 
-- **Görselleştirme Araçları**: Görselleştirme araçları, temsilciler arasındaki etkileşimleri daha sezgisel görmenize yardımcı olabilir. Örneğin, temsilciler arasındaki bilgi akışını gösteren bir grafik olabilirdi. Bu, sistemdeki darboğazlar, verimsizlikler ve diğer sorunları tespit etmeye yardımcı olabilir.
+- **Görselleştirme Araçları**: Görselleştirme araçları, ajanlar arasındaki etkileşimleri daha sezgisel bir şekilde görmenize yardımcı olabilir. Örneğin, ajanlar arasındaki bilgi akışını gösteren bir grafiğiniz olabilir. Bu, sistemdeki darboğazları, verimsizlikleri ve diğer sorunları belirlemenize yardımcı olabilir.
 
-- **Performans Ölçütleri**: Performans ölçütleri, çoklu temsilci sistemin etkinliğini izlemenize yardımcı olabilir. Örneğin, bir görevin tamamlanma süresi, birim zamanda tamamlanan görev sayısı ve temsilcilerin yaptığı önerilerin doğruluğu gibi. Bu bilgiler, iyileştirme alanlarını belirleyip sistemi optimize etmekte fayda sağlar.
+- **Performans Ölçümleri**: Performans ölçümleri, çoklu ajan sisteminin etkinliğini izlemenize yardımcı olabilir. Örneğin, bir görevin tamamlanma süresini, birim zaman başına tamamlanan görev sayısını ve ajanların önerilerinin doğruluğunu izleyebilirsiniz. Bu bilgiler, iyileştirilmesi gereken alanları belirlemenize ve sistemi optimize etmenize yardımcı olabilir.
 
-## Çoklu Temsilci Kalıpları
+## Çoklu Ajan Kalıpları
 
-Çoklu temsilci uygulamaları oluşturmak için kullanabileceğimiz bazı somut kalıplara bakalım. İşte dikkate alınmaya değer bazı ilginç kalıplar:
+Çoklu ajan uygulamaları oluşturmak için kullanabileceğimiz somut kalıpları inceleyelim. Göz önünde bulundurmaya değer bazı ilginç kalıplar şunlardır:
 
 ### Grup sohbeti
 
-Bu kalıp, birden fazla temsilcinin birbirleriyle iletişim kurabildiği bir grup sohbet uygulaması oluşturmak istediğinizde kullanışlıdır. Tipik kullanım alanları takım işbirliği, müşteri desteği ve sosyal ağlardır.
+Bu kalıp, birden fazla ajanın birbiriyle iletişim kurabildiği bir grup sohbeti uygulaması oluşturmak istediğinizde kullanışlıdır. Bu kalıbın tipik kullanım alanları arasında ekip iş birliği, müşteri desteği ve sosyal ağlar bulunur.
 
-Bu kalıpta, her temsilci grup sohbette bir kullanıcıyı temsil eder ve mesajlar mesajlaşma protokolü kullanılarak temsilciler arasında iletilir. Temsilciler grup sohbetine mesaj gönderebilir, grup sohbetinden mesaj alabilir ve diğer temsilcilerin mesajlarına yanıt verebilir.
+Bu kalıpta her ajan, grup sohbetindeki bir kullanıcıyı temsil eder ve ajanlar arasında mesajlaşma protokolü kullanılarak mesaj alışverişi yapılır. Ajanlar grup sohbetine mesaj gönderebilir, grup sohbetinden mesaj alabilir ve diğer ajanların mesajlarına yanıt verebilir.
 
-Bu kalıp, tüm mesajların merkezi bir sunucu üzerinden yönlendirildiği merkezi mimari veya mesajların doğrudan alışverişi yapılan merkezi olmayan mimari ile uygulanabilir.
+Bu kalıp, tüm mesajların merkezi bir sunucu üzerinden yönlendirildiği merkezi bir mimariyle veya mesajların doğrudan alınıp verildiği merkezi olmayan bir mimariyle uygulanabilir.
 
 ![Grup sohbeti](../../../translated_images/tr/multi-agent-group-chat.ec10f4cde556babd.webp)
 
 ### Görev devri
 
-Bu kalıp, birden fazla temsilcinin görevleri birbirlerine devredebileceği bir uygulama oluşturmak istediğinizde kullanışlıdır.
+Bu kalıp, birden fazla ajanın görevleri birbirine devredebildiği bir uygulama oluşturmak istediğinizde kullanışlıdır.
 
-Bu kalıba tipik senaryolar müşteri desteği, görev yönetimi ve iş akışı otomasyonudur.
+Bu kalıbın tipik kullanım alanları arasında müşteri desteği, görev yönetimi ve iş akışı otomasyonu bulunur.
 
-Bu kalıpta, her temsilci bir görev ya da iş akışındaki bir adımı temsil eder ve temsilciler önceden tanımlanmış kurallara göre görevleri diğer temsilcilere devredebilir.
+Bu kalıpta her ajan, bir iş akışındaki görevi veya adımı temsil eder ve ajanlar, önceden tanımlanmış kurallara göre görevleri diğer ajanlara devredebilir.
 
 ![Görev devri](../../../translated_images/tr/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
-### İş birliğine dayalı filtreleme
+### İşbirlikçi filtreleme
 
-Bu kalıp, birden fazla temsilcinin iş birliği yaparak kullanıcılar için önerilerde bulunacağı bir uygulama oluşturmak istediğinizde kullanışlıdır.
+Bu kalıp, birden fazla ajanın kullanıcılara öneriler sunmak için iş birliği yapabildiği bir uygulama oluşturmak istediğinizde kullanışlıdır.
 
-Çoklu temsilcilerin iş birliği yapmasının nedeni, her temsilcinin farklı uzmanlık alanlarına sahip olması ve öneri sürecine farklı şekillerde katkıda bulunabilmesidir.
+Birden fazla ajanın iş birliği yapmasının nedeni, her ajanın farklı bir uzmanlığa sahip olabilmesi ve öneri sürecine farklı şekillerde katkıda bulunabilmesidir.
 
-Örneğin, bir kullanıcının borsada en iyi hisse senedine yönelik öneri istediği duruma bakalım.
+Borsada satın alınabilecek en iyi hisse senedi hakkında öneri isteyen bir kullanıcının olduğu bir örneği ele alalım.
 
-- **Sektör uzmanı**: Bir temsilci belirli bir sektörde uzmandır.
-- **Teknik analiz**: Diğer bir temsilci teknik analiz konusunda uzmandır.
-- **Temel analiz**: Bir diğer temsilci ise temel analiz konusunda uzmandır. Bu temsilciler iş birliği yaparak kullanıcılara daha kapsamlı öneriler sunabilir.
+- **Sektör uzmanı**:. Bir ajan belirli bir sektörde uzman olabilir.
+- **Teknik analiz**: Başka bir ajan teknik analiz uzmanı olabilir.
+- **Temel analiz**: Bir diğer ajan da temel analiz uzmanı olabilir. Bu ajanlar iş birliği yaparak kullanıcıya daha kapsamlı bir öneri sunabilir.
 
 ![Öneri](../../../translated_images/tr/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Senaryo: İade süreci
+## Senaryo: Para iadesi süreci
 
-Bir müşterinin ürün iadesi talebinde bulunduğu bir senaryoyu düşünün, bu süreçte pek çok temsilci yer alabilir ancak süreci, iade sürecine özgü temsilciler ve diğer süreçlerde de kullanılabilen genel temsilciler arasında bölelim.
+Bir müşterinin bir ürün için para iadesi almaya çalıştığı bir senaryoyu düşünün. Bu süreçte epeyce ajan yer alabilir; ancak bunları bu sürece özgü ajanlar ve diğer süreçlerde kullanılabilecek genel ajanlar olarak ikiye ayıralım.
 
-**İade sürecine özgü temsilciler**:
+**Para iadesi sürecine özgü ajanlar**:
 
-İşte iade sürecinde yer alabilecek bazı temsilciler:
+Para iadesi sürecinde yer alabilecek bazı ajanlar şunlardır:
 
-- **Müşteri temsilcisi**: Bu temsilci müşteriyi temsil eder ve iade sürecini başlatmaktan sorumludur.
-- **Satıcı temsilcisi**: Bu temsilci satıcıyı temsil eder ve iadeyi işler.
-- **Ödeme temsilcisi**: Bu temsilci ödeme sürecini temsil eder ve müşterinin ödemesini iade etmekten sorumludur.
-- **Çözüm temsilcisi**: Bu temsilci çözüm sürecini temsil eder ve iade sürecinde ortaya çıkabilecek sorunları çözmekten sorumludur.
-- **Uyum temsilcisi**: Bu temsilci uyum sürecini temsil eder ve iade sürecinin düzenlemelere ve politikalara uygun olmasını sağlar.
+- **Müşteri ajanı**: Bu ajan müşteriyi temsil eder ve para iadesi sürecini başlatmaktan sorumludur.
+- **Satıcı ajanı**: Bu ajan satıcıyı temsil eder ve para iadesini işleme almaktan sorumludur.
+- **Ödeme ajanı**: Bu ajan ödeme sürecini temsil eder ve müşterinin ödemesini iade etmekten sorumludur.
+- **Çözüm ajanı**: Bu ajan çözüm sürecini temsil eder ve para iadesi sürecinde ortaya çıkan sorunları çözmekten sorumludur.
+- **Uyumluluk ajanı**: Bu ajan uyumluluk sürecini temsil eder ve para iadesi sürecinin düzenlemelere ve politikalara uygun olmasını sağlamaktan sorumludur.
 
-**Genel temsilciler**:
+**Genel ajanlar**:
 
-Bu temsilciler, işinizin diğer bölümlerinde de kullanılabilir.
+Bu ajanlar işletmenizin diğer bölümleri tarafından kullanılabilir.
 
-- **Nakliye temsilcisi**: Bu temsilci nakliye sürecini temsil eder ve ürünü satıcıya geri göndermekten sorumludur. Bu temsilci hem iade sürecinde hem de örneğin ürün satın alma durumundaki genel nakliyede kullanılabilir.
-- **Geri bildirim temsilcisi**: Bu temsilci geri bildirim sürecini temsil eder ve müşteriden geri bildirim toplamaktan sorumludur. Geri bildirim her zaman, sadece iade sürecinde değil, alınabilir.
-- **Yükseltme temsilcisi**: Bu temsilci yükseltme sürecini temsil eder ve destek sorunlarını daha üst seviyeye taşımakla sorumludur. Bu tür bir temsilci, herhangi bir süreçte sorun yükseltmeniz gerektiğinde kullanılabilir.
-- **Bildirim temsilcisi**: Bu temsilci bildirim sürecini temsil eder ve iade sürecinin çeşitli aşamalarında müşteriye bildirimler gönderir.
-- **Analitik temsilcisi**: Bu temsilci analitik süreci temsil eder ve iade süreciyle ilgili verileri analiz etmekten sorumludur.
-- **Denetim temsilcisi**: Bu temsilci denetim sürecini temsil eder ve iade sürecinin doğru şekilde yürütüldüğünden emin olmak için denetim yapar.
-- **Raporlama temsilcisi**: Bu temsilci raporlama sürecini temsil eder ve iade süreci hakkında raporlar hazırlar.
-- **Bilgi temsilcisi**: Bu temsilci bilgi sürecini temsil eder ve iade süreciyle ilgili bilgi tabanını yönetir. Bu temsilci hem iadeler hem de işinizin diğer bölümleri hakkında bilgi sahibi olabilir.
-- **Güvenlik temsilcisi**: Bu temsilci güvenlik sürecini temsil eder ve iade sürecinin güvenliğini sağlar.
-- **Kalite temsilcisi**: Bu temsilci kalite sürecini temsil eder ve iade sürecinin kalitesini sağlar.
+- **Gönderim ajanı**: Bu ajan gönderim sürecini temsil eder ve ürünü satıcıya geri göndermekten sorumludur. Bu ajan hem para iadesi sürecinde hem de örneğin satın alma yoluyla ürün gönderimi gibi genel gönderim işlemlerinde kullanılabilir.
+- **Geri bildirim ajanı**: Bu ajan geri bildirim sürecini temsil eder ve müşteriden geri bildirim toplamaktan sorumludur. Geri bildirim yalnızca para iadesi sürecinde değil, herhangi bir zamanda alınabilir.
+- **Üst makama iletme ajanı**: Bu ajan üst makama iletme sürecini temsil eder ve sorunları daha üst düzey bir desteğe iletmekten sorumludur. Bir sorunu üst makama iletmeniz gereken her süreçte bu tür bir ajanı kullanabilirsiniz.
+- **Bildirim ajanı**: Bu ajan bildirim sürecini temsil eder ve para iadesi sürecinin çeşitli aşamalarında müşteriye bildirim göndermekten sorumludur.
+- **Analiz ajanı**: Bu ajan analiz sürecini temsil eder ve para iadesi süreciyle ilgili verileri analiz etmekten sorumludur.
+- **Denetim ajanı**: Bu ajan denetim sürecini temsil eder ve para iadesi sürecinin doğru şekilde yürütüldüğünden emin olmak için süreci denetlemekten sorumludur.
+- **Raporlama ajanı**: Bu ajan raporlama sürecini temsil eder ve para iadesi süreciyle ilgili raporlar oluşturmaktan sorumludur.
+- **Bilgi ajanı**: Bu ajan bilgi sürecini temsil eder ve para iadesi süreciyle ilgili bilgilerin yer aldığı bir bilgi tabanını sürdürmekten sorumludur. Bu ajan hem para iadeleri hem de işletmenizin diğer bölümleri hakkında bilgi sahibi olabilir.
+- **Güvenlik ajanı**: Bu ajan güvenlik sürecini temsil eder ve para iadesi sürecinin güvenliğini sağlamaktan sorumludur.
+- **Kalite ajanı**: Bu ajan kalite sürecini temsil eder ve para iadesi sürecinin kalitesini sağlamaktan sorumludur.
 
-Önceki satırlarda, hem iade sürecine özgü hem de işinizin diğer bölümlerinde kullanılabilen genel temsilciler için oldukça fazla temsilci listelenmiştir. Umarım bu, çoklu temsilci sisteminizde hangi temsilcileri kullanacağınıza karar vermeniz konusunda size bir fikir verir.
+Daha önce, hem para iadesi sürecine özgü hem de işletmenizin diğer bölümlerinde kullanılabilecek genel ajanlar olmak üzere epeyce ajan sıraladık. Umarız bu, çoklu ajan sisteminizde hangi ajanları kullanacağınıza nasıl karar verebileceğiniz konusunda size fikir vermiştir.
 
 ## Ödev
 
-Bir müşteri destek süreci için çoklu temsilci sistemi tasarlayın. Süreçte yer alan temsilcileri, rollerini ve sorumluluklarını ve birbirleriyle nasıl etkileşimde bulunduklarını belirleyin. Hem müşteri destek sürecine özgü temsilcileri hem de işinizin diğer bölümlerinde kullanılabilen genel temsilcileri göz önünde bulundurun.
+Bir müşteri destek süreci için çoklu ajan sistemi tasarlayın. Sürece dahil olan ajanları, rollerini ve sorumluluklarını, ayrıca birbirleriyle nasıl etkileşim kurduklarını belirleyin. Hem müşteri destek sürecine özgü ajanları hem de işletmenizin diğer bölümlerinde kullanılabilecek genel ajanları göz önünde bulundurun.
 
+> Aşağıdaki çözümü okumadan önce biraz düşünün; düşündüğünüzden daha fazla ajana ihtiyacınız olabilir.
 
-> Aşağıdaki çözümü okumadan önce bir düşünün, düşündüğünüzden daha fazla ajan gerekebilir.
-
-> İPUCU: Müşteri destek sürecinin farklı aşamalarını düşünün ve ayrıca herhangi bir sistem için gereken ajanları göz önünde bulundurun.
+> İPUCU: Müşteri destek sürecinin farklı aşamalarını düşünün ve ayrıca herhangi bir sistem için gereken ajanları da göz önünde bulundurun.
 
 ## Çözüm
 
 [Çözüm](./solution/solution.md)
 
-## Bilgi Kontrolleri
+## Bilgi kontrolü
 
 ### Soru 1
 
-Çok ajanlı sistem için en uygun senaryo hangisidir?
+Hangi senaryo çoklu ajan sistemi için en uygun seçenektir?
 
-- [ ] A1: Bir destek botu, tek bir bilgi tabanı ve küçük araç setiyle yaygın soruları yanıtlar.
-- [ ] A2: Bir geri ödeme iş akışı, her biri kendi araçlarına sahip ayrı sahtekarlık, ödeme ve uyumluluk rolleri gerektirir ve sonuçlar koordine edilmelidir.
-- [ ] A3: Aynı basit sınıflandırma isteği saatte binlerce kez gelmektedir.
+- [ ] A1: Bir destek botu, tek bir bilgi tabanını ve az sayıda aracı kullanarak sık sorulan soruları yanıtlar.
+- [ ] A2: Bir geri ödeme iş akışında ayrı dolandırıcılık, ödeme ve uyumluluk rolleri gerekir; her rolün kendine ait araçları vardır ve sonuçlarının koordine edilmesi gerekir.
+- [ ] A3: Aynı basit sınıflandırma isteği saatte binlerce kez gelir.
 
 ### Soru 2
 
-Tek bir ajan genellikle ne zaman daha iyi bir tercihtir?
+Tek bir ajan genellikle hangi durumda daha iyi bir seçimdir?
 
-- [ ] A1: Görev, uzman geçişi olmadan bir talimat ve araç seti ile yönetilebilir.
-- [ ] A2: Ajanın birden fazla araca erişimi vardır.
+- [ ] A1: Görev, uzmanlar arasında devir gerekmeksizin tek bir talimat ve araç kümesiyle yerine getirilebilir.
+- [ ] A2: Ajan birden fazla araca erişebilir.
 - [ ] A3: İş akışı, farklı izinlere ve bağımsız denetim izlerine sahip ayrı roller gerektirir.
 
-[Çözüm sınavı](./solution/solution-quiz.md)
+[Çözüm testi](./solution/solution-quiz.md)
 
 ## Özet
 
-Bu derste, çok ajanlı tasarım deseni, çok ajanların uygulanabilir olduğu senaryolar, tek bir ajana göre çok ajan kullanmanın avantajları, çok ajanlı tasarım deseninin kurucu blokları ve çoklu ajanların birbirleriyle nasıl etkileşime geçtiğine dair görünürlük sahibi olma konularını inceledik.
+Bu derste, çoklu ajan tasarım kalıbını ele aldık; çoklu ajanların uygun olduğu senaryoları, tek bir ajan yerine çoklu ajan kullanmanın avantajlarını, çoklu ajan tasarım kalıbını uygulamanın yapı taşlarını ve birden fazla ajanın birbiriyle nasıl etkileşim kurduğunu görünür kılma yöntemlerini inceledik.
 
-### Çok Ajanlı Tasarım Deseni Hakkında Daha Fazla Sorunuz Mu Var?
+### Çoklu Ajan Tasarım Kalıbı Hakkında Daha Fazla Sorunuz mu Var?
 
-Diğer öğrenenlerle tanışmak, danışma saatlerine katılmak ve AI Ajanları sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) topluluğuna katılın.
+Diğer katılımcılarla tanışmak, danışma saatlerine katılmak ve yapay zekâ ajanlarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) sunucusuna katılın.
 
-## Ek Kaynaklar
+## Ek kaynaklar
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework dokümantasyonu</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentic tasarım desenleri</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework belgeleri</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Ajan tabanlı tasarım kalıpları</a>
 
 
 ## Önceki Ders
@@ -198,7 +199,7 @@ Diğer öğrenenlerle tanışmak, danışma saatlerine katılmak ve AI Ajanları
 
 ## Sonraki Ders
 
-[AI Ajanlarında Metabiliş](../09-metacognition/README.md)
+[Yapay Zekâ Ajanlarında Üstbiliş](../09-metacognition/README.md)
 
 ---
 
