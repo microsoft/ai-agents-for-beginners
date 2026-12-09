@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/ms/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Corak Reka Bentuk Perancangan](../../../translated_images/ms/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Klik imej di atas untuk menonton video pembelajaran ini)_
+> _(Klik imej di atas untuk menonton video pelajaran ini)_
 
 # Reka Bentuk Perancangan
 
 ## Pengenalan
 
-Pelajaran ini akan meliputi
+Pelajaran ini akan membincangkan
 
-* Menetapkan matlamat keseluruhan yang jelas dan memecahkan tugasan kompleks kepada tugasan yang boleh diurus.
-* Memanfaatkan output berstruktur untuk tindak balas yang lebih boleh dipercayai dan boleh dibaca oleh mesin.
-* Menerapkan pendekatan berasaskan acara untuk mengendalikan tugasan dinamik dan input yang tidak dijangka.
+* Menentukan matlamat keseluruhan yang jelas dan memecahkan tugas yang kompleks kepada tugas yang boleh diurus.
+* Memanfaatkan output berstruktur untuk respons yang lebih boleh dipercayai dan boleh dibaca mesin.
+* Menggunakan pendekatan dipacu peristiwa untuk mengendalikan tugas dinamik dan input yang tidak dijangka.
 
 ## Matlamat Pembelajaran
 
-Selepas melengkapkan pelajaran ini, anda akan memahami tentang:
+Selepas melengkapkan pelajaran ini, anda akan memahami:
 
-* Mengenal pasti dan menetapkan matlamat keseluruhan untuk agen AI, memastikan ia jelas mengetahui apa yang perlu dicapai.
-* Menguraikan tugasan kompleks kepada subtugasan yang boleh diurus dan menyusunnya dalam urutan logik.
-* Melengkapkan agen dengan alat yang betul (contohnya, alat pencarian atau alat analitik data), memutuskan bila dan bagaimana digunakan, serta menangani keadaan tidak dijangka yang timbul.
-* Menilai hasil subtugasan, mengukur prestasi, dan mengulangi tindakan untuk meningkatkan output akhir.
+* Mengenal pasti dan menetapkan matlamat keseluruhan untuk ejen AI, bagi memastikan ejen mengetahui dengan jelas perkara yang perlu dicapai.
+* Menguraikan tugas yang kompleks kepada subtugas yang boleh diurus dan menyusunnya mengikut urutan yang logik.
+* Melengkapkan ejen dengan alatan yang sesuai (cth., alatan carian atau alatan analitis data), menentukan masa dan cara alatan itu digunakan, serta mengendalikan situasi tidak dijangka yang timbul.
+* Menilai hasil subtugas, mengukur prestasi dan mengulangi tindakan untuk menambah baik output akhir.
 
-## Menetapkan Matlamat Keseluruhan dan Memecahkan Tugasan
+## Menentukan Matlamat Keseluruhan dan Memecahkan Tugas
 
-![Menetapkan Matlamat dan Tugasan](../../../translated_images/ms/defining-goals-tasks.d70439e19e37c47a.webp)
+![Menentukan Matlamat dan Tugas](../../../translated_images/ms/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Kebanyakan tugasan dunia nyata terlalu kompleks untuk diselesaikan dalam satu langkah. Agen AI memerlukan objektif yang ringkas untuk membimbing perancangan dan tindakannya. Contohnya, pertimbangkan matlamat:
+Kebanyakan tugas dunia sebenar terlalu kompleks untuk diselesaikan dalam satu langkah. Ejen AI memerlukan objektif yang ringkas untuk memandu perancangan dan tindakannya. Sebagai contoh, pertimbangkan matlamat berikut:
 
-    "Jana jadual perjalanan selama 3 hari."
+    "Generate a 3-day travel itinerary."
 
-Walaupun mudah untuk dinyatakan, ia masih memerlukan penambahbaikan. Semakin jelas matlamat, semakin baik agen (dan mana-mana kolaborator manusia) boleh menumpukan perhatian untuk mencapai hasil yang tepat, seperti mencipta jadual lengkap dengan pilihan penerbangan, cadangan hotel, dan saranan aktiviti.
+Walaupun mudah dinyatakan, matlamat ini masih perlu diperincikan. Semakin jelas matlamatnya, semakin baik ejen (dan mana-mana kolaborator manusia) dapat menumpukan perhatian untuk mencapai hasil yang tepat, seperti menghasilkan jadual perjalanan yang menyeluruh dengan pilihan penerbangan, cadangan hotel dan saranan aktiviti.
 
-### Penguraian Tugasan
+### Penguraian Tugas
 
-Tugasan besar atau rumit menjadi lebih mudah diurus apabila dibahagikan kepada subtugasan yang berorientasikan matlamat yang lebih kecil.
-Untuk contoh jadual perjalanan, anda boleh menguraikan matlamat kepada:
+Tugas yang besar atau rumit menjadi lebih mudah diurus apabila dipecahkan kepada subtugas yang lebih kecil dan berorientasikan matlamat.
+Bagi contoh jadual perjalanan, anda boleh menguraikan matlamat kepada:
 
 * Tempahan Penerbangan
 * Tempahan Hotel
-* Penyewaan Kereta
-* Personalisasi
+* Sewa Kereta
+* Pemperibadian
 
-Setiap subtugasan kemudian boleh diurus oleh agen atau proses khusus. Satu agen mungkin pakar dalam mencari tawaran penerbangan terbaik, agen lain memfokus pada tempahan hotel, dan begitu seterusnya. Agen penyelaras atau "hulur ke bawah" boleh mengumpulkan hasil ini menjadi satu jadual kohesif untuk pengguna akhir.
+Setiap subtugas kemudiannya boleh dikendalikan oleh ejen atau proses khusus. Satu ejen mungkin pakar dalam mencari tawaran penerbangan terbaik, manakala ejen lain menumpukan perhatian pada tempahan hotel, dan sebagainya. Ejen penyelaras atau “hiliran” kemudiannya boleh menggabungkan hasil ini menjadi satu jadual perjalanan yang padu untuk pengguna akhir.
 
-Pendekatan modular ini juga membolehkan peningkatan secara berperingkat. Contohnya, anda boleh menambah agen khusus untuk Cadangan Makanan atau Cadangan Aktiviti Tempatan dan memperhalusi jadual perjalanan dari masa ke masa.
+Pendekatan modular ini juga membolehkan penambahbaikan secara berperingkat. Contohnya, anda boleh menambah ejen khusus untuk Cadangan Makanan atau Saranan Aktiviti Tempatan dan memperhalus jadual perjalanan dari semasa ke semasa.
 
-### Output Berstruktur
+### Output berstruktur
 
-Model Bahasa Besar (LLM) boleh menghasilkan output berstruktur (contohnya JSON) yang lebih mudah untuk agen atau perkhidmatan huluan mengurai dan memprosesnya. Ini sangat berguna dalam konteks multi-agen, di mana kita boleh bertindak atas tugasan ini selepas output perancangan diterima.
+Model Bahasa Besar (LLM) boleh menjana output berstruktur (cth. JSON) yang lebih mudah dihuraikan dan diproses oleh ejen atau perkhidmatan hiliran. Hal ini amat berguna dalam konteks berbilang ejen, yang membolehkan kita melaksanakan tugas ini selepas menerima output perancangan.
 
-Petikan Python berikut menunjukkan agen perancang yang mudah menguraikan matlamat kepada subtugasan dan menjana rancangan berstruktur:
+Coretan Python berikut menunjukkan ejen perancangan ringkas yang menguraikan matlamat kepada subtugas dan menjana pelan berstruktur:
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model SubTugas Perjalanan
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # kami ingin menetapkan tugas kepada ejen
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# Definisikan mesej pengguna
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,16 +111,16 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Agen Perancang dengan Orkestrasi Multi-Agen
+### Ejen Perancangan dengan Orkestrasi Berbilang Ejen
 
-Dalam contoh ini, Agen Penghala Semantik menerima permintaan pengguna (contohnya, "Saya perlukan rancangan hotel untuk perjalanan saya.").
+Dalam contoh ini, Ejen Penghala Semantik menerima permintaan pengguna (cth., "Saya perlukan pelan hotel untuk perjalanan saya.").
 
-Perancang kemudian:
+Perancang kemudiannya:
 
-* Menerima Rancangan Hotel: Perancang mengambil mesej pengguna dan, berdasarkan arahan sistem (termasuk butiran agen yang tersedia), menjana rancangan perjalanan berstruktur.
-* Menyenaraikan Agen dan Alat Mereka: Daftar agen memegang senarai agen (contohnya, untuk penerbangan, hotel, penyewaan kereta, dan aktiviti) bersama fungsi atau alat yang mereka tawarkan.
-* Mengarahkan Rancangan kepada Agen Berkaitan: Bergantung pada bilangan subtugasan, perancang sama ada menghantar mesej terus ke agen khusus (untuk senario tugasan tunggal) atau menyelaraskan melalui pengurus kumpulan sembang untuk kolaborasi multi-agen.
-* Merumuskan Hasil: Akhir sekali, perancang merumuskan rancangan yang dijana untuk kejelasan.
+* Menerima Pelan Hotel: Perancang mengambil mesej pengguna dan, berdasarkan gesaan sistem (termasuk butiran ejen yang tersedia), menjana pelan perjalanan berstruktur.
+* Menyenaraikan Ejen dan Alatannya: Pendaftaran ejen menyimpan senarai ejen (cth., untuk penerbangan, hotel, sewa kereta dan aktiviti) berserta fungsi atau alatan yang ditawarkan.
+* Menghalakan Pelan kepada Ejen yang Berkenaan: Bergantung pada bilangan subtugas, perancang sama ada menghantar mesej terus kepada ejen khusus (untuk senario satu tugas) atau menyelaraskan melalui pengurus sembang kumpulan bagi kerjasama berbilang ejen.
+* Merumuskan Hasil: Akhir sekali, perancang merumuskan pelan yang dijana agar lebih jelas.
 Contoh kod Python berikut menggambarkan langkah-langkah ini:
 
 ```python
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model SubTugas Perjalanan
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # kami ingin menugaskan tugas kepada ejen
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Cipta klien
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# Tetapkan mesej pengguna
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Cetak kandungan respons selepas memuatkannya sebagai JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Berikut adalah output dari kod sebelumnya dan anda boleh menggunakan output berstruktur ini untuk mengarahkan kepada `assigned_agent` dan merumuskan rancangan perjalanan kepada pengguna akhir.
+Berikut ialah output daripada kod sebelumnya dan anda boleh menggunakan output berstruktur ini untuk menghalakan kepada `assigned_agent` serta merumuskan pelan perjalanan kepada pengguna akhir.
 
 ```json
 {
@@ -220,21 +220,21 @@ Berikut adalah output dari kod sebelumnya dan anda boleh menggunakan output bers
 }
 ```
 
-Contoh buku nota dengan contoh kod sebelum ini boleh didapati [di sini](./code_samples/07-python-agent-framework.ipynb).
+Lengkapkan [persediaan buku nota Foundry](../00-course-setup/README.md#verify-your-setup), kemudian jalankan [buku nota perancangan](./code_samples/07-python-agent-framework.ipynb). Alat tempahannya disimulasikan; kelayakan perkhidmatan perjalanan tidak diperlukan.
 
 ### Perancangan Berulang
 
-Sesetengah tugasan memerlukan interaksi berulang atau perancangan semula, di mana hasil satu subtugasan mempengaruhi seterusnya. Contohnya, jika agen menemui format data yang tidak dijangka semasa menempah penerbangan, ia mungkin perlu menyesuaikan strateginya sebelum beralih ke tempahan hotel.
+Sesetengah tugas memerlukan proses berulang-alik atau perancangan semula, apabila hasil satu subtugas mempengaruhi tugas seterusnya. Contohnya, jika ejen menemui format data yang tidak dijangka semasa menempah penerbangan, ejen mungkin perlu menyesuaikan strateginya sebelum meneruskan tempahan hotel.
 
-Selain itu, maklum balas pengguna (contohnya manusia memilih penerbangan lebih awal) boleh mencetuskan perancangan semula sebahagian. Pendekatan dinamik dan berulang ini memastikan penyelesaian akhir selaras dengan kekangan dunia nyata dan keutamaan pengguna yang berubah.
+Selain itu, maklum balas pengguna (cth. seseorang memutuskan bahawa mereka lebih suka penerbangan yang lebih awal) boleh mencetuskan perancangan semula separa. Pendekatan dinamik dan berulang ini memastikan penyelesaian akhir selaras dengan kekangan dunia sebenar dan keutamaan pengguna yang berubah-ubah.
 
-contohnya kod sampel
+cth. kod contoh
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. sama seperti kod sebelumnya dan teruskan sejarah pengguna, rancangan semasa
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,30 +253,30 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. rancang semula dan hantar tugasan kepada ejen masing-masing
+# .. re-plan and send the tasks to respective agents
 ```
 
-Untuk perancangan yang lebih komprehensif, sila lihat <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogpost</a> Magnetic One untuk menyelesaikan tugasan kompleks.
+Untuk perancangan yang lebih menyeluruh, lihat <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">catatan blog</a> Magnetic One tentang penyelesaian tugas yang kompleks.
 
 ## Ringkasan
 
-Dalam artikel ini, kita telah melihat contoh bagaimana kita boleh mencipta perancang yang boleh memilih agen yang tersedia secara dinamik. Output Perancang menguraikan tugasan dan menetapkan agen supaya ia dapat dilaksanakan. Diasumsikan agen mempunyai akses kepada fungsi/alat yang diperlukan untuk melaksanakan tugasan. Selain daripada agen, anda boleh memasukkan corak lain seperti refleksi, pereka rumusan, dan sembang pusingan robin untuk penyesuaian lebih lanjut.
+Dalam artikel ini, kita telah melihat contoh cara mencipta perancang yang boleh memilih ejen yang tersedia dan ditakrifkan secara dinamik. Output Perancang menguraikan tugas dan menetapkan ejen supaya tugas tersebut dapat dilaksanakan. Ejen diandaikan mempunyai akses kepada fungsi/alat yang diperlukan untuk melaksanakan tugas. Selain ejen, anda boleh menyertakan corak lain seperti refleksi, peringkas dan sembang giliran demi giliran untuk penyesuaian lanjut.
 
 ## Sumber Tambahan
 
-Magnetic One - Sistem multi-agen generalis untuk menyelesaikan tugasan kompleks dan telah mencapai keputusan mengagumkan pada pelbagai penanda aras agen sukar. Rujukan: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>. Dalam pelaksanaan ini, pengarah orkestrasi mencipta rancangan khusus tugasan dan mendelegasikan tugasan ini kepada agen yang ada. Selain perancangan, pengarah orkestrasi juga menggunakan mekanisme penjejakan untuk memantau kemajuan tugasan dan merancang semula jika diperlukan.
+Magentic One - Sistem berbilang ejen serba guna untuk menyelesaikan tugas kompleks dan telah mencapai hasil yang mengagumkan dalam pelbagai penanda aras agenik yang mencabar. Rujukan: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Dalam pelaksanaan ini, pengorkestra mencipta pelan khusus untuk tugas dan menyerahkan tugas tersebut kepada ejen yang tersedia. Selain perancangan, pengorkestra turut menggunakan mekanisme penjejakan untuk memantau kemajuan tugas dan merancang semula apabila perlu.
 
-### Ada Soalan Lagi tentang Corak Reka Bentuk Perancangan?
+### Ada Soalan Lain tentang Corak Reka Bentuk Perancangan?
 
-Sertai [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pelajar lain, menghadiri jam pejabat dan mendapatkan jawapan untuk soalan Agen AI anda.
+Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu pelajar lain, menghadiri sesi waktu pejabat dan mendapatkan jawapan kepada soalan anda tentang Ejen AI.
 
 ## Pelajaran Sebelumnya
 
-[Membina Agen AI yang Boleh Dipercayai](../06-building-trustworthy-agents/README.md)
+[Membina Ejen AI yang Boleh Dipercayai](../06-building-trustworthy-agents/README.md)
 
 ## Pelajaran Seterusnya
 
-[Corak Reka Bentuk Multi-Agen](../08-multi-agent/README.md)
+[Corak Reka Bentuk Berbilang Ejen](../08-multi-agent/README.md)
 
 ---
 

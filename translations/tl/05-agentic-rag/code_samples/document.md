@@ -1,8 +1,26 @@
-- **Contoso Travel** ay nag-aalok ng mga marangyang package para sa bakasyon sa mga kakaibang destinasyon sa buong mundo.
-- Kasama sa aming premium na serbisyo sa paglalakbay ang personalisadong pagpaplano ng itineraryo at 24/7 na suporta ng concierge.
-- Saklaw ng travel insurance ng Contoso ang mga medikal na emergency, pagkansela ng biyahe, at nawalang bagahe.
-- Kabilang sa mga sikat na destinasyon ang Maldives, Swiss Alps, at mga safari sa Africa.
-- Nagbibigay ang Contoso Travel ng eksklusibong access sa mga boutique hotel at pribadong guided tours.
+# Patakaran sa seguro sa paglalakbay ng Contoso
 
-**Paalala**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat nagsusumikap kami para sa katumpakan, pakatandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di-tumpak na impormasyon. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+Kathang-isip na patakarang ito ay datos para sa pagsasanay sa halimbawang kurso. Hindi ito naglalarawan ng tunay na produkto ng seguro.
+
+## Mga gastusing medikal sa emerhensiya
+
+Saklaw ang mga kwalipikadong gastusing medikal sa emerhensiya hanggang £50,000 bawat manlalakbay. Itago ang mga resibong nakatala ang bawat item at makipag-ugnayan sa pangkat ng tulong sa lalong madaling panahon kapag ligtas na itong gawin.
+
+## Pagkansela ng biyahe
+
+Saklaw ang pagkansela hanggang £2,000 bawat manlalakbay kapag pinipigilan ng isang nakalistang hindi inaasahang pangyayari ang paglalakbay. Hindi saklaw ang pagbabago ng plano o pagkansela dahil sa isang pangyayaring alam na.
+
+## Mga hindi saklaw
+
+Hindi saklaw ng patakaran ang karaniwang pangangalagang medikal, mga bagahe na iniwang walang nagbabantay, o mga gastusing lampas sa mga limitasyong nakasaad dito.
+
+## Mga halimbawang dokumento para sa paghahabol
+
+Isumite ang patunay ng saklaw na pangyayari, mga resibo, at mga dokumento sa paglalakbay kasama ng paghahabol. Walang tunay na numero ng patakaran o personal na impormasyon sa halimbawang ito.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

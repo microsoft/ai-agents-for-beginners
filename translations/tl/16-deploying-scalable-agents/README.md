@@ -1,90 +1,92 @@
-# Pag-deploy ng Scalable Agents gamit ang Microsoft Foundry
+# Pag-de-deploy ng mga Nasusukat na Agent gamit ang Microsoft Foundry
 
-![Deploying Scalable Agents](../../../translated_images/tl/lesson-16-thumbnail.d78cace536bc5d50.webp)
+![Pag-de-deploy ng mga Nasusukat na Agent](../../../translated_images/tl/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Hanggang sa puntong ito ng kurso ay nakabuo ka na ng mga agent na tumatakbo sa iyong laptop, sa loob ng isang notebook, na pinapagana ng `az login` at ilang environment variables. Ito ang tamang paraan ng pag-aaral. Hindi ito ang tamang paraan para magpatakbo ng agent na umaasa ang libu-libong customer sa alas-3 ng umaga.
+Sa puntong ito ng kurso, nakabuo ka na ng mga agent na tumatakbo sa laptop mo, sa loob ng isang notebook, pinapatakbo ng `az login` at ilang environment variable. Iyan mismo ang tamang paraan para matuto. Pero hindi iyan ang tamang paraan para magpatakbo ng agent na inaasahan ng libu-libong customer sa ganap na alas-3 ng madaling-araw.
 
-Ang araling ito ay tungkol sa agwat sa pagitan ng "gumagana ito sa aking makina" at "gumagana ito, nang maaasahan at abot-kaya, sa produksyon." Isinasara namin ang agwat na iyon gamit ang **Microsoft Foundry** at ang **Microsoft Foundry Agent Service**, at ginagawa namin ito sa pamamagitan ng pagbuo ng isang totoong customer support agent na may mga kasangkapan, retrieval, memorya, pagsusuri, at pagmamanman.
+Tungkol ang araling ito sa agwat sa pagitan ng "gumagana ito sa makina ko" at "maaasahan itong gumagana sa produksyon nang abot-kaya." Isinasara natin ang agwat na iyan gamit ang **Microsoft Foundry** at ang **Microsoft Foundry Agent Service**, at gagawin natin ito sa pamamagitan ng pagbuo ng totoong agent para sa suporta sa customer na may mga tool, retrieval, memory, pagsusuri, at pagsubaybay.
 
 ## Panimula
 
-Saklaw ng araling ito ang:
+Tatalakayin sa araling ito ang:
 
-- Ang kaibahan sa pagitan ng **prototype agent** at **deployed agent**, at kung bakit ang transisyon ay karamihang tungkol sa lahat ng bagay *sa paligid* ng modelo.
-- **Mga pattern sa pag-deploy** para sa mga agent: client-hosted, service-hosted (Hosted Agents), at workflow-orchestrated.
-- Ang **lifecycle ng agent** sa Microsoft Foundry — gumawa, version, deploy, suriin, obserbahan, iretire.
-- **Mga estratehiya sa scaling**: model routing, caching, concurrency, at disenyo na walang estado.
-- **Observability** gamit ang OpenTelemetry at Foundry tracing.
-- **Pag-optimize ng gastos** sa pamamagitan ng pagpili ng modelo, routing, at mga evaluation gate.
-- **Mga pagsasaalang-alang sa enterprise**: pamamahala, pag-apruba ng tao, at ligtas na pagpapatakbo ng mga MCP server sa produksyon.
+- Ang pagkakaiba ng **prototype agent** at **deployed agent**, at kung bakit ang pagbabago ay pangunahing tungkol sa lahat ng *nakapaligid* sa modelo.
+- Mga **pattern ng deployment** para sa mga agent: naka-host sa client, naka-host sa serbisyo (Hosted Agents), at ino-orchestrate ng workflow.
+- Ang **siklo ng buhay ng agent** sa Microsoft Foundry — gumawa, lagyan ng bersyon, i-deploy, suriin, obserbahan, at ihinto.
+- Mga **estratehiya sa pag-scale**: pagruruta ng modelo, caching, concurrency, at disenyong walang estado.
+- **Observability** gamit ang OpenTelemetry at pagsubaybay ng Foundry.
+- **Pag-optimize ng gastos** sa pamamagitan ng pagpili ng modelo, pagruruta, at mga gate ng pagsusuri.
+- **Mga konsiderasyon para sa enterprise**: pamamahala, pag-apruba ng tao, at ligtas na pagpapatakbo ng mga MCP server sa produksyon.
 
 ## Mga Layunin sa Pagkatuto
 
 Pagkatapos makumpleto ang araling ito, malalaman mo kung paano:
 
-- Piliin ang tamang deployment pattern para sa isang tiyak na workload ng agent.
-- I-deploy ang isang agent sa Microsoft Foundry Agent Service upang ito ay ma-version, mapamahalaan, at mai-obserbahan.
-- Mag-instrument ng isang agent para sa tracing at i-wire ang evaluation pipeline na tumatakbo bago ang bawat release.
-- Mag-apply ng model routing at caching upang mapanatiling kontrolado ang latency at gastos sa malakihang sukat.
-- Magdagdag ng human approval gate para sa mga aksyong may mataas na panganib at i-integrate ang MCP server sa ligtas na paraan para sa produksyon.
+- Pumili ng tamang pattern ng deployment para sa partikular na workload ng agent.
+- Mag-deploy ng agent sa Microsoft Foundry Agent Service para malagyan ito ng bersyon, mapamahalaan, at maobserbahan.
+- Lagyan ng instrumentation ang agent para sa pagsubaybay at mag-set up ng pipeline ng pagsusuri na tatakbo bago ang bawat release.
+- Maglapat ng pagruruta ng modelo at caching para makontrol ang latency at gastos habang lumalaki ang saklaw.
+- Magdagdag ng gate ng pag-apruba ng tao para sa mga aksiyong may mataas na panganib at magsama ng MCP server sa paraang ligtas para sa produksyon.
 
 ## Mga Kinakailangan
 
-Ipinapalagay ng araling ito na nakumpleto mo na ang mga naunang aralin at kumportable ka sa:
+Ipinapalagay sa araling ito na nakumpleto mo na ang mga naunang aralin at komportable ka sa:
 
-- Pagbuo ng mga agent gamit ang [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lesson 14).
-- [Paggamit ng Tool](../04-tool-use/README.md) (Lesson 4) at [Agentic RAG](../05-agentic-rag/README.md) (Lesson 5).
-- [Agent Memory](../13-agent-memory/README.md) (Lesson 13) at [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (Lesson 11).
-- [Observability at Pagsusuri](../10-ai-agents-production/README.md) (Lesson 10) — direktang nakabatay ang araling ito dito.
+- Pagbuo ng mga agent gamit ang [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Aralin 14).
+- [Paggamit ng Tool](../04-tool-use/README.md) (Aralin 4) at [Agentic RAG](../05-agentic-rag/README.md) (Aralin 5).
+- [Memory ng Agent](../13-agent-memory/README.md) (Aralin 13) at [Mga Agentic Protocol / MCP](../11-agentic-protocols/README.md) (Aralin 11).
+- [Observability at Pagsusuri](../10-ai-agents-production/README.md) (Aralin 10) — tuwirang nakabatay rito ang araling ito.
 
-Kailangan mo rin:
+Kakailanganin mo rin ang:
 
-- Isang **Azure subscription** at isang **Microsoft Foundry project** na may hindi bababa sa isang deployed chat model.
-- Ang **Azure CLI** ay authenticated (`az login`).
+- Isang **Azure subscription** at **Microsoft Foundry project** na may kahit isang naka-deploy na chat model.
+- Naka-sign in ang **Azure CLI** sa direktoryo ng proyekto, at may **Foundry User** sa proyekto. Sundin ang [mga hakbang sa pag-set up at pagsuri ng pag-sign in sa kurso](../00-course-setup/README.md#verify-your-setup).
 - Python 3.12+ at ang mga package sa repositoryo [`requirements.txt`](../../../requirements.txt).
 
-## Mula Prototype hanggang Produksyon: Ano ang Talagang Nagbabago
+Sapat na para sa buong notebook ang isang deployment at ang policy data na nasa memorya. Para subukan ang dalawang routing tier, itakda ang `AZURE_AI_SMALL_MODEL` at `AZURE_AI_LARGE_MODEL` sa mga aktuwal na pangalan ng deployment sa iisang proyekto. Para sa opsyonal na Azure AI Search, ibigay ang parehong `AZURE_SEARCH_SERVICE_ENDPOINT` at isang read-only na query key sa `AZURE_SEARCH_API_KEY`. Dapat maglaman ang kasalukuyang index (`contoso-policies`, o `AZURE_SEARCH_INDEX_NAME`) ng nahahanap na policy text at ibalik ito sa isang nare-retrieve na field na `content`. Nagku-query ang notebook sa index; hindi ito gumagawa o naglalagay ng laman dito.
 
-Ang prototype agent at production agent ay may parehong pangunahing loop — mag-isip, tumawag ng mga tool, sumagot. Ang nagbabago ay lahat ng nakapaligid sa loop na iyon. Ang modelo ay maaaring 20% lamang ng production agent; ang natitirang 80% ay ang operational skeleton.
+## Mula Prototype tungo sa Produksyon: Ano Talaga ang Nagbabago
 
-| Paksa | Prototype | Produksyon |
+Magkapareho ang pangunahing loop ng prototype agent at production agent — mangatwiran, tumawag ng mga tool, tumugon. Ang nagbabago ay ang lahat ng nakabalot sa loop na iyon. Maaaring 20% lang ng production agent ang modelo; ang natitirang 80% ay ang balangkas ng pagpapatakbo.
+
+| Alalahanin | Prototype | Produksyon |
 | --- | --- | --- |
-| **Hosting** | Tumatakbo sa iyong notebook | Tumatakbo bilang hosted service, may version at inilalabas |
-| **Pagkakakilanlan** | Iyong `az login` token | Managed identity na may scoped RBAC |
-| **Estado** | In-memory, nawawala kapag nirestart | Externalised (thread store, memory service) |
-| **Pagkabigo** | Nakikita mo ang traceback | May retries, fallbacks, dead-letter, alerts |
-| **Gastos** | "Ilang sentimos lang" | Tinatrack kada request, niruruta, kinakache, may budget |
-| **Kalidad** | Tinitingnan mo lang ang output | Awtomatikong sinusuri bago ang bawat release |
-| **Pagtitiwala** | Inaaprubahan mo ang bawat aksyon | Polisiya + human-in-the-loop para sa mga panganib na aksyon |
+| **Pagho-host** | Tumatakbo sa notebook mo | Tumatakbo bilang naka-host na serbisyo, nilagyan ng bersyon at inilulunsad |
+| **Pagkakakilanlan** | Token mong `az login` | Pinamamahalaang pagkakakilanlan na may saklaw na RBAC |
+| **Estado** | Nasa memorya, nawawala kapag nag-restart | Naka-externalize (thread store, serbisyo ng memorya) |
+| **Pagkabigo** | Ikaw ang nakakakita sa traceback | Mga retry, fallback, dead-letter, at alerto |
+| **Gastos** | "Ilang sentimo lang ito" | Sinusubaybayan bawat kahilingan, niruruta, kini-cache, at binabadyetan |
+| **Kalidad** | Ikaw ang sumusuri sa output | Awtomatikong sinusuri bago ang bawat release |
+| **Tiwala** | Ikaw ang nag-aapruba sa bawat aksiyon | Policy + tao-sa-loop para sa mga mapanganib na aksiyon |
 
-Tandaan ang talahanayang ito. Bawat seksyon sa ibaba ay tumutugma sa isa sa mga hilera nito.
+Isaisip ang talahanayang ito. Iniuugnay ng bawat seksiyon sa ibaba ang sarili nito sa isa sa mga hanay na ito.
 
-## Mga Pattern ng Pag-deploy ng Agent
+## Mga Pattern ng Deployment ng Agent
 
-May tatlong pattern na madalas mong gagamitin, madalas na kombinasyon.
+May tatlong pattern kang gagamitin, kadalasan nang pinagsasama-sama.
 
-Bago pumili ng production runtime, ihambing ang [mga uri ng Microsoft agent sa Lesson 02](../02-explore-agentic-frameworks/README.md#mga-uri-ng-microsoft-agent-sa-isang-tingin). Pumili ng Foundry prompt agent kung sapat na ang modelo, mga instruksyon, at mga tool, o isang hosted agent kung kailangan mo ng sarili mong framework, estado, middleware, o multi-agent orchestration. Ang prompt agent na may Microsoft Copilot harness (preview) ay nagdadagdag ng managed multi-step file, tool, at skill work, ngunit hindi inirerekomenda ng Microsoft ang preview na ito para sa mga production workload. Ang harness ay isang runtime choice para sa prompt agent, hindi isang hiwalay na uri ng agent.
+Bago pumili ng runtime para sa produksyon, ikumpara ang [iba't ibang uri ng Microsoft agent sa isang tingin sa Aralin 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Pumili ng Foundry prompt agent kapag sapat na ang modelo, mga tagubilin, at mga tool, o hosted agent kung kailangan mo ng sarili mong framework, estado, middleware, o orkestrasyon ng maraming agent. Nagdaragdag ang prompt agent na may Microsoft Copilot harness (preview) ng pinamamahalaang gawaing may maraming hakbang para sa mga file, tool, at skill, pero hindi inirerekomenda ng Microsoft ang preview na ito para sa mga workload sa produksyon. Isa itong pagpili ng runtime para sa prompt agent, hindi hiwalay na uri ng agent.
 
-### 1. Client-Hosted Agents
+### 1. Mga Agent na Naka-host sa Client
 
-Ang agent object ay nasa loob ng proseso ng iyong aplikasyon. Direktang tinatawagan ng iyong code ang model provider; ang reasoning loop ay tumatakbo sa iyong serbisyo. Ito ang ginawa ng bawat naunang aralin.
+Nasa proseso ng *iyong* application ang object ng agent. Direktang tinatawag ng code mo ang provider ng modelo; tumatakbo ang loop ng pangangatwiran sa serbisyo mo. Ito ang ginawa sa bawat naunang aralin.
 
-- **Gamitin ito kapag** kailangan mo ng buong kontrol sa loop, custom middleware, o ini-embed mo ang agent sa loob ng umiiral na backend.
-- **Sakripisyo**: ikaw ang may responsibilidad sa scaling, estado, at resilience.
+- **Gamitin ito kapag** kailangan mo ng ganap na kontrol sa loop, custom na middleware, o isinasama mo ang agent sa kasalukuyan nang backend.
+- **Kapalit**: ikaw mismo ang bahala sa pag-scale, estado, at katatagan.
 
-### 2. Hosted Agents (Foundry Agent Service)
+### 2. Mga Hosted Agent (Foundry Agent Service)
 
-I-package ang sarili mong agent code at framework sa isang container. Ang iyong code ang may kontrol sa reasoning loop at orchestration; pinapatakbo ng Foundry ang container at nagbibigay ng endpoint, pagkakakilanlan, scaling, at observability. Ito ay naiiba sa prompt agent, kung saan ang Foundry din ang may kontrol sa orchestration.
+I-package ang sarili mong code at framework ng agent sa isang container. Ikaw ang may kontrol sa loop ng pangangatwiran at orkestrasyon sa code mo; pinapatakbo ng Foundry ang container at ibinibigay ang endpoint, pagkakakilanlan, pag-scale, at observability. Naiiba ito sa prompt agent, kung saan Foundry rin ang may kontrol sa orkestrasyon.
 
-- **Gamitin ito kapag** kailangan mo ng sarili mong framework, estado, middleware, o multi-agent orchestration na may Foundry-managed hosting.
-- **Sakripisyo**: ikaw pa rin ang nagmementena ng iyong agent logic at mga dependencies, kahit na pinangangasiwaan ng Foundry ang hosting.
+- **Gamitin ito kapag** kailangan mo ng sarili mong framework, estado, middleware, o orkestrasyon ng maraming agent na may hosting na pinamamahalaan ng Foundry.
+- **Kapalit**: ikaw pa rin ang nagpapanatili ng lohika at mga dependency ng agent mo, kahit pinamamahalaan ng Foundry ang hosting.
 
-### 3. Agent Workflows
+### 3. Mga Workflow ng Agent
 
-Maraming agent (at mga tool) ang pinagsama sa isang graph na may malinaw na control flow — sunud-sunod na mga hakbang, branching, node para sa human approval, at durable checkpoints na puwedeng mag-pause at mag-resume. Ito ang kakayahan ng Microsoft Agent Framework **Workflows** na inilalapat sa antas ng deployment.
+Binubuo ang maraming agent (at tool) bilang graph na may tahasang daloy ng kontrol — sunod-sunod na hakbang, pagsasanga, mga node ng pag-apruba ng tao, at mga checkpoint na nagpapanatili ng estado para makapag-pause at makapagpatuloy. Ito ang kakayahang **Workflows** ng Microsoft Agent Framework na inilalapat sa antas ng deployment.
 
-- **Gamitin ito kapag** ang isang gawain ay sumasaklaw sa maraming specialized agent o nangangailangan ng hakbang ng pag-apruba sa gitna.
-- **Sakripisyo**: mas maraming bahagi ang gumagalaw; nangangailangan ng pagmamanman sa antas ng orchestration.
+- **Gamitin ito kapag** sumasaklaw ang iisang gawain sa ilang espesyalisadong agent o nangangailangan ng hakbang ng pag-apruba sa gitna.
+- **Kapalit**: mas maraming gumagalaw na bahagi; kailangan ng observability sa antas ng orkestrasyon.
 
 ```mermaid
 flowchart TB
@@ -103,9 +105,9 @@ flowchart TB
     end
 ```
 
-## Ang Lifecycle ng Agent sa Microsoft Foundry
+## Siklo ng Buhay ng Agent sa Microsoft Foundry
 
-Ang pag-deploy ng isang agent ay hindi isang beses lang na pangyayari `push`. Ito ay isang loop, at mukhang isang software release cycle dahil iyon nga ito.
+Hindi minsanang `push` ang pag-de-deploy ng agent. Isa itong siklo, at kahawig ito ng siklo ng paglalabas ng software dahil iyon mismo ang proseso nito.
 
 ```mermaid
 flowchart LR
@@ -119,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Ang pangunahing ideya, mula sa [Lesson 10](../10-ai-agents-production/README.md): **ang offline evaluation ay isang gate, hindi isang afterthought.** Hindi ilalabas ang bagong version ng agent maliban kung ito ay pumasa sa iyong mga threshold ng pagsusuri. Ang online observability ay nagpapakain ng mga tunay na pagkabigo na nangyari sa mundo sa iyong offline test set. Iyan ang buong loop.
+Ang pangunahing ideya, na ipinagpatuloy mula sa [Aralin 10](../10-ai-agents-production/README.md): **gate ang offline na pagsusuri, hindi pahabol lang.** Hindi ilalabas ang bagong bersyon ng agent hangga't hindi nito naaabot ang mga threshold ng pagsusuri mo. Pagkatapos, ipinapasa ng online na observability ang mga totoong pagkabigo pabalik sa offline na test set mo. Iyan ang buong siklo.
 
-## Mga Estratehiya sa Scaling
+## Mga Estratehiya sa Pag-scale
 
-Iba ang pag-scale ng isang agent kumpara sa pag-scale ng isang stateless web API, dahil bawat request ay maaaring mag-trigger ng maraming magastos na tawag sa modelo at tool. Apat na teknik ang nagdadala ng karamihan ng load.
+Naiiba ang pag-scale ng agent sa pag-scale ng stateless web API dahil maaaring mag-trigger ang bawat kahilingan ng maraming magastos na tawag sa modelo at tool. Apat na pamamaraan ang sumasagot sa halos lahat ng pangangailangan.
 
-**Stateless request handling.** Huwag magtago ng per-user na estado sa iyong process memory. Itago ang mga conversation thread sa Foundry thread store o memory service upang kahit anong instance ay makakayanan ang anumang request. Ito ang nagpapahintulot sa horizontal scaling — dagdagan ang mga instance, walang sticky sessions.
+**Paghawak sa mga kahilingang walang estado.** Huwag mag-imbak ng estado ng bawat user sa memorya ng proseso mo. Panatilihin ang mga thread ng pag-uusap sa Foundry thread store o sa isang serbisyo ng memorya para kayang hawakan ng anumang instance ang anumang kahilingan. Ito ang nagpapahintulot sa pahalang na pag-scale — magdagdag ng mga instance nang walang sticky session.
 
-**Model routing.** Hindi kailangan ang pinakamakapangyarihang (at pinakamahal) na modelo sa bawat request. I-ruta ang mga simpleng request — pag-uuri ng layunin, maiikling factual na sagot — sa maliit at mabilis na modelo, at ireserba ang malaking modelo para sa tunay na pag-iisip. Kayang gawin ito ng Foundry's **Model Router** para sa iyo, o maaari kang gumawa ng sarili mong magaan na classifier. Gagawa ka ng bersyong DIY sa lab.
+**Pagruruta ng modelo.** Hindi kailangan ng bawat kahilingan ang pinakamagaling (at pinakamahal) mong modelo. Iruta ang mga simpleng kahilingan — pag-uuri ng layunin, maiikling sagot na batay sa katotohanan — sa maliit at mabilis na modelo, at itabi ang malaking modelo para sa tunay na pangangatwiran. Magagawa ito para sa iyo ng **Model Router** ng Foundry, o maaari kang gumawa ng sarili mong magaan na classifier. Gagawa ka ng bersiyong DIY sa lab.
 
-**Response caching.** Maraming mga query sa suporta ang halos magkalapit ("paano ko i-reset ang aking password?"). I-cache ang mga sagot sa mga karaniwang tanong at ihatid ang mga ito nang hindi na kailangang tawagan ang modelo. Kahit na katamtaman lang ang pagka-hit ng cache ay makabuluhang nagpapababa ng gastos at latency.
+**Pag-cache ng mga tugon.** Maraming tanong sa suporta ang halos magkakapareho ("paano ko ire-reset ang password ko?"). I-cache ang mga sagot sa mga karaniwang tanong at ibigay ang mga ito nang hindi tinatawag ang modelo. Kahit katamtamang porsiyento ng cache hit ay makabuluhang nagpapababa sa gastos at latency.
 
-**Concurrency at backpressure.** May mga rate limit ang mga model provider. I-bounding ang concurrency mo, gumamit ng retries na may exponential backoff, at mag-fail nang maayos (ang naka-queue na sagot na "ginagawa namin ito" ay mas mainam kaysa 500).
+**Concurrency at backpressure.** May mga limitasyon sa rate ang mga provider ng modelo. Limitahan ang concurrency, gumamit ng mga retry na may exponential backoff, at maayos na humawak ng mga pagkabigo (mas mainam ang naka-queue na tugong "inaasikaso na namin ito" kaysa sa 500).
 
 ```mermaid
 flowchart LR
@@ -147,11 +149,11 @@ flowchart LR
 
 ## Observability sa Produksyon
 
-Hindi mo mapapatakbo ang isang bagay kung hindi mo ito nakikita. Tulad ng tinalakay sa Lesson 10, ang Microsoft Agent Framework ay naglalabas ng mga **OpenTelemetry** trace nang native — bawat pagtawag sa modelo, pag-invoke ng tool, at hakbang ng orchestration ay nagiging span. Sa produksyon, ie-export mo ang mga span na ito sa Microsoft Foundry (o anumang OTel-compatible backend) para maaari mong:
+Hindi mo mapapatakbo ang hindi mo nakikita. Gaya ng tinalakay sa Aralin 10, likas na naglalabas ang Microsoft Agent Framework ng mga trace ng **OpenTelemetry** — nagiging span ang bawat tawag sa modelo, pagtawag sa tool, at hakbang ng orkestrasyon. Sa produksyon, ine-export mo ang mga span na iyon sa Microsoft Foundry (o anumang backend na tugma sa OTel) para magawa mong:
 
-- I-trace ang isang reklamo ng customer mula simula hanggang dulo sa bawat pagtawag sa modelo at tool.
-- Bantayan ang p50/p95 latency at gastos kada request sa paglipas ng panahon.
-- Mag-alerto sa mga spike sa error-rate at kakaibang gastos bago pa man mapansin ng iyong mga user (o ng iyong finance team).
+- Subaybayan mula simula hanggang dulo ang iisang reklamo ng customer sa lahat ng tawag sa modelo at tool.
+- Bantayan ang latency na p50/p95 at gastos bawat kahilingan sa paglipas ng panahon.
+- Magpadala ng alerto tungkol sa biglang pagtaas ng error rate at mga iregularidad sa gastos bago pa ito mapansin ng mga user mo (o ng finance team mo).
 
 ```python
 from agent_framework.observability import get_tracer
@@ -164,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Ang mga attribute tulad ng `customer.tier` at `routed.model` ang nagbabago ng mga trace wall sa mga tanong na masagot ("madalas bang ginagawa ang routing ng mga enterprise customer sa maliit na modelo?").
+Ang mga katangian gaya ng `customer.tier` at `routed.model` ang nagiging daan para maging masasagot ang mga tanong mula sa napakaraming trace ("masyado bang madalas na niruruta ang mga customer ng enterprise sa maliit na modelo?").
 
 ## Pag-optimize ng Gastos
 
-Ang gastos sa mga production agent ay pinakaproblema ang mga token. Tatlong levers, ayon sa epekto:
+Mga token ang pangunahing pinagmumulan ng gastos sa mga production agent. Tatlong paraan, ayon sa laki ng epekto:
 
-1. **I-right-size ang modelo.** Ang maliit na modelo na pumasa sa iyong evaluation gate ay halos palaging mas mura kaysa sa malaking modelo na pumasa rin. Gamitin ang evaluation para *patunayan* na sapat na ang maliit na modelo sa halip na awtomatikong piliin ang pinakamalaki bilang pag-iingat.
-2. **I-ruta ayon sa komplikasyon.** Tulad ng nasa itaas — magbayad lamang ng presyo ng malaking modelo para sa mga request na kailangan ng malalim na pag-iisip ng malaking modelo.
-3. **Mag-cache nang agresibo.** Ang pinakamurang pagtawag sa modelo ay yung hindi mo kailanman ginagawa.
+1. **Pumili ng modelong akma sa pangangailangan.** Halos palaging mas mura ang maliit na modelong nakapapasa sa gate ng pagsusuri mo kaysa sa malaking modelong nakapapasa rin. Gamitin ang pagsusuri para *patunayang* sapat ang husay ng maliit na modelo sa halip na awtomatikong piliin ang pinakamalaking modelo dahil sa pag-iingat.
+2. **Magruta batay sa pagiging komplikado.** Gaya ng nabanggit — magbayad lang ng presyo ng malaking modelo para sa mga kahilingang nangangailangan ng pangangatwiran nito.
+3. **Mag-cache nang husto.** Ang pinakamurang tawag sa modelo ay ang hindi mo kailanman ginawa.
 
-Ang evaluation gate at pagkontrol sa gastos ay parehong disiplina na tinitingnan mula sa dalawang anggulo: sinasabi ng evaluation ang *quality floor*, pinananatiling malapit sa *gastos* ng floor iyon ang routing at caching.
+Iisang disiplina ang mga gate ng pagsusuri at pagkontrol sa gastos na tinitingnan mula sa dalawang anggulo: sinasabi sa iyo ng pagsusuri ang *pinakamababang antas ng kalidad*, at inilalapit ka ng pagruruta at caching sa *gastos* na pinakamalapit sa antas na iyon.
 
-## Mga Pagsasaalang-alang sa Enterprise Deployment
+## Mga Konsiderasyon sa Pag-de-deploy para sa Enterprise
 
-**Pamamahala.** Ang Hosted Agents ay nagmamana ng Foundry's RBAC, content safety, at audit logging. Bigyan ang bawat agent ng managed identity na may pinakamababang pribilehiyo na kailangan — read-only access sa knowledge base, scoped access sa ticketing API, walang iba pa.
+**Pamamahala.** Minamana ng Hosted Agents ang RBAC, kaligtasan ng nilalaman, at pag-log ng audit ng Foundry. Bigyan ang bawat agent ng pinamamahalaang pagkakakilanlan na may pinakamababang pribilehiyong kailangan nito — read-only na access sa knowledge base, may-saklaw na access sa ticketing API, at wala nang iba.
 
-**Human-in-the-loop.** May ilang aksyon na masyadong mahalaga para awtomatikong gawin — pagbibigay refund, pagtanggal ng account, pag-escalate sa legal team. Sinusuportahan ng Microsoft Agent Framework ang mga tool na **kailangan ng pag-apruba**: ang agent ang nagmumungkahi ng aksyon, humihinto ang gawain, isang tao ang nagpapatibay o tumatanggihan, at nagpapatuloy ang workflow. Nakita mo ang primitive sa [Lesson 6](../06-building-trustworthy-agents/README.md); dito mo ito ide-deploy.
+**Tao-sa-loop.** Napakahalaga ng ilang aksiyon para lubusang i-automate — pagbibigay ng refund, pagtanggal ng account, o pag-escalate sa legal team. Sinusuportahan ng Microsoft Agent Framework ang mga tool na **nangangailangan ng pag-apruba**: iminumungkahi ng agent ang aksiyon, naka-pause ang pagpapatupad, inaaprubahan o tinatanggihan ito ng tao, at nagpapatuloy ang workflow. Nakita mo ang batayang mekanismo sa [Aralin 6](../06-building-trustworthy-agents/README.md); dito mo ito ide-deploy.
 
-**MCP sa produksyon.** [MCP](../11-agentic-protocols/README.md) ay nagpapahintulot sa iyong ahente na gumamit ng mga panlabas na kasangkapan sa pamamagitan ng isang karaniwang interface. Sa produksyon, ituring ang bawat MCP server bilang hindi pinagkakatiwalaang hangganan: i-pin ang bersyon ng server, patakbuhin ito gamit ang isang nakatalagang pagkakakilanlan, i-validate ang mga output nito, at huwag kailanman ihayag ang mga lihim sa ito. Ang MCP server ay isang dependency, at ang mga dependency ay pinapatch, sinusuri, at nililimitahan ang rate.
+**MCP sa produksyon.** Hinahayaan ng [MCP](../11-agentic-protocols/README.md) na gumamit ang agent mo ng mga panlabas na tool sa pamamagitan ng pamantayang interface. Sa produksyon, ituring ang bawat MCP server bilang hangganang hindi mapagkakatiwalaan: itakda nang permanente ang bersyon ng server, patakbuhin ito gamit ang may-saklaw na pagkakakilanlan, tiyakin ang bisa ng mga output nito, at huwag kailanman maglantad ng mga lihim dito. Dependency ang isang MCP server, at ina-update, ina-audit, at nililimitahan sa rate ang mga dependency.
 
 ```mermaid
 flowchart TB
@@ -207,24 +209,24 @@ flowchart TB
     end
 ```
 
-Ang tatlong diagrama na iyon — development, deployment, runtime — ay ang parehong ahente sa tatlong yugto ng kanyang buhay. Ang laboratoryo na sumusunod ay gagabayan ka sa paggawa nito.
+Ipinapakita ng tatlong diagram na iyon — pagbuo, deployment, runtime — ang iisang agent sa tatlong yugto ng buhay nito. Gagabayan ka ng kasunod na lab sa pagbuo nito.
 
-## Hands-On Lab: Isang Production-Ready Customer Support Agent
+## Praktikal na Lab: Agent para sa Suporta sa Customer na Handa sa Produksyon
 
-Buksan ang [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) at sundan ito mula simula hanggang dulo. Bubuuin mo ang isang **Contoso customer support agent** na may bawat alalahanin sa produksyon na nakaayos:
+Buksan ang [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) at gawin ito mula simula hanggang dulo. Bubuuin mo ang **Contoso customer support agent** na nakapaloob na rito ang lahat ng konsiderasyon para sa produksyon:
 
-1. **Tool calling** — tingnan ang status ng order at magbukas ng support tickets.
-2. **RAG** — sagutin ang mga tanong tungkol sa patakaran mula sa isang knowledge base (Azure AI Search, na may in-memory fallback para tumakbo ang notebook kahit walang Search resource).
-3. **Memory** — tandaan ang customer sa bawat pag-ikot ng pag-uusap.
-4. **Model routing** — isang complexity classifier ang nagruruta ng bawat kahilingan sa maliit o malaking modelo.
-5. **Response caching** — ang mga paulit-ulit na tanong ay sinasagot mula sa cache.
-6. **Human approval** — ang mga refund na lampas sa isang threshold ay hihinto para sa pag-apruba ng tao.
-7. **Evaluation pipeline** — isang maliit na offline test set ang nag-sascore sa ahente at nagsisilbing release gate.
-8. **Observability** — OpenTelemetry tracing sa bawat kahilingan.
+1. **Pagtawag sa tool** — tingnan ang status ng order at magbukas ng mga support ticket.
+2. **RAG** — sagutin ang mga tanong tungkol sa policy mula sa knowledge base (Azure AI Search, na may fallback na nasa memorya para tumakbo ang notebook nang walang Search resource).
+3. **Memory** — alalahanin ang customer sa mga palitan ng mensahe.
+4. **Pagruruta ng modelo** — niruruta ng classifier ng pagiging komplikado ang bawat kahilingan sa maliit o malaking modelo.
+5. **Pag-cache ng mga tugon** — kinukuha sa cache ang mga paulit-ulit na tanong.
+6. **Pag-apruba ng tao** — naka-pause at naghihintay ng pag-apruba ng tao ang mga refund na lampas sa itinakdang threshold.
+7. **Pipeline ng pagsusuri** — sinusukat ng maliit na offline na test set ang agent at nagsisilbi itong gate bago ang release.
+8. **Observability** — pagsubaybay ng OpenTelemetry sa bawat kahilingan.
 
-### Paglalahad
+### Gabay sa Pagsunod
 
-Ang notebook ay inayos upang bawat alalahanin sa produksyon ay isang self-contained, runnable na seksyon. Ang puso nito ay ang routing-plus-caching request handler:
+Nakaayos ang notebook upang maging sariling seksiyong maaaring patakbuhin ang bawat konsiderasyon para sa produksyon. Ang pinakapuso nito ay ang handler ng kahilingan na pinagsasama ang pagruruta at caching:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -247,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Ganito ang hitsura ng evaluation gate na nagbabantay sa isang release:
+Ganito ang hitsura ng gate ng pagsusuri na nagsasanggalang sa isang release:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -261,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Basahin ang bawat linya — pinananatiling maliit ng notebook ang mga primitives para walang anumang nakatago sa likod ng isang framework call.
+Basahin ang bawat linya — sadyang pinananatiling maliit ng notebook ang mga batayang mekanismo para walang nakatago sa likod ng tawag sa framework.
 
-## Pag-validate ng Isang Na-deploy na Ahente gamit ang Smoke Tests
+## Pagpapatunay sa Naka-deploy na Agent Gamit ang mga Smoke Test
 
-Ang evaluation gate sa itaas ay tumatakbo *offline* laban sa iyong agent object. Kapag na-deploy na ang ahente bilang isang Hosted Agent, kailangan mo pa ng isa pang mas mura pang pagsubok: **totoo bang sumasagot ang na-deploy na endpoint?**
+Tumatakbo *offline* ang gate ng pagsusuri sa itaas laban sa object ng agent mo. Kapag na-deploy na ang agent bilang Hosted Agent, kailangan mo pa ng isang pagsusuring mas mura pa: **sumasagot nga ba ang naka-deploy na endpoint?**
 
-Ang matagumpay na deployment ay nagpapakita lamang na tinanggap ng control plane ang depinisyon — hindi nito pinatutunayan na ang ahente ay sumasagot. Ang nawawalang dependency, maling model routing, o expired na koneksyon ay maaaring mag-iwan ng berdeng deployment na walang ibinabalik. Ang **smoke test** ay nakakahuli nito sa loob ng ilang segundo, sa bawat deployment, nang hindi na kailangang gumastos sa isang buong evaluation.
+Ang matagumpay na pag-deploy ay nagpapatunay lamang na tinanggap ng control plane ang depinisyon — hindi nito pinatutunayang tumutugon ang agent. Maaaring magresulta ang nawawalang dependency, maling pagruruta ng modelo, o nag-expire na koneksyon sa isang deployment na berde ang status pero walang ibinabalik. Natutukoy ito ng **smoke test** sa loob ng ilang segundo, sa bawat deployment, nang hindi gumagastos para sa isang buong evaluation.
 
-Ang repositoryong ito ay may kasamang handang-gamitin na smoke-test pipeline na itinayo sa [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
+May handa nang gamitin na pipeline para sa smoke test ang repositoryong ito, na binuo gamit ang [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
 
-- **Catalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) naglalaman ng mga prompt at mga pahayag para sa Contoso support agent (nakabatay na sagot sa patakaran, isang order lookup, pananatili sa paksa, at multi-turn thread continuity). Ang mga katalogo para sa iba pang mga ahente ng mga aralin ay nakatira katabi nito — tingnan ang [`tests/README.md`](../tests/README.md).
-- **Workflow** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) nag-log in gamit ang Azure OIDC at POSTs bawat prompt sa Responses endpoint ng ahente, pinapalya ang trabaho sa anumang maling pahayag.
+- **Catalog** — Naglalaman ang [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) ng mga prompt at assertion para sa Contoso support agent (mga sagot sa patakarang nakabatay sa mga source, paghahanap ng order, pananatili sa paksa, at pagpapatuloy ng thread sa maraming turn). Nasa tabi nito ang mga catalog para sa mga agent ng iba pang lesson — tingnan ang [`tests/README.md`](../tests/README.md).
+- **Workflow** — Nagla-log in ang [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) gamit ang Azure OIDC at nagpo-POST ng bawat prompt sa Responses endpoint ng agent, at minamarkahang failed ang job kapag may hindi natugunang assertion.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -283,34 +285,34 @@ Ang repositoryong ito ay may kasamang handang-gamitin na smoke-test pipeline na 
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Patakbuhin ito mula sa tab na **Actions** kapag na-deploy na ang iyong ahente, ibibigay ang iyong Foundry project endpoint at pangalan ng ahente. Ang federated identity ay nangangailangan ng **Azure AI User** na papel sa saklaw ng Foundry project. Isipin ang mga layer bilang isang pyramid: smoke tests (naabot ba at tumutugon?) ay tumatakbo sa bawat deploy, offline evaluation (ayos na ba para ipadala?) tumatakbo bago ang promotion, at online evaluation (paano ito gumaganap sa aktwal na paggamit?) ay patuloy na tumatakbo.
+Patakbuhin ito mula sa tab na **Actions** kapag na-deploy na ang agent mo, at ibigay ang endpoint ng Foundry project at pangalan ng agent. Tumatawag sa endpoint ang federated identity nang hindi binabago ang agent: bigyan ito ng **Foundry Agent Consumer** sa agent, o sa project para makapagsubok ng maraming agent. Isipin ang mga layer bilang isang pyramid: tumatakbo ang mga smoke test (naaabot at tumutugon ba ito?) sa bawat deployment, tumatakbo ang offline evaluation (sapat ba itong mahusay para maipadala?) bago ang pag-promote, at tuloy-tuloy na tumatakbo ang online evaluation (kumusta ang performance nito sa aktuwal na paggamit?).
 
-## Knowledge Check
+## Pagsusuri ng Kaalaman
 
-Subukan ang iyong pag-unawa bago lumipat sa takdang-aralin.
+Subukin ang iyong pagkaunawa bago magpatuloy sa takdang-aralin.
 
-**1. Humigit-kumulang gaano kalaki ang bahagi ng isang production agent na "ang modelo," at ano ang iba pa?**
+**1. Humigit-kumulang gaano kalaking bahagi ng isang production agent ang "modelo," at ano ang natitira?**
 
 <details>
 <summary>Sagot</summary>
 
-Ang modelo ay isang minoridad ng sistema — madalas na binabanggit na mga 20%. Ang iba pa ay ang operational skeleton: hosting at versioning, identity at RBAC, externalised state, failure handling, cost tracking, evaluation, at human-in-the-loop controls. Ang paglipat sa production ay mostly tungkol sa pagbuo ng lahat *paligid* sa reasoning loop.
+Maliit na bahagi lamang ng system ang modelo — madalas na tinatayang nasa 20%. Ang natitira ay ang operasyonal na balangkas: pagho-host at pag-bersyon, pagkakakilanlan at RBAC, externalized na state, pangangasiwa ng mga pagkabigo, pagsubaybay sa gastos, evaluation, at mga kontrol na may human-in-the-loop. Pangunahing tungkol sa pagbuo ng lahat ng bagay *sa paligid* ng reasoning loop ang paglipat sa production.
 </details>
 
-**2. Kailan mo pipiliin ang Hosted Agent kaysa sa client-hosted agent?**
+**2. Kailan mo pipiliin ang Hosted Agent sa halip na agent na naka-host sa client?**
 
 <details>
 <summary>Sagot</summary>
 
-Piliin ang hosted agent kung nais mong panatilihin ang sarili mong framework at reasoning loop habang ang Foundry ang nagma-manage ng container hosting, endpoint, scaling, identity, at observability. Nananatili mong hawak ang iyong code at dependencies. Piliin ang client-hosted kapag kailangan manatili ang code na iyon sa sarili mong application process; piliin ang prompt agent kung nais mong ang Foundry ang may-ari rin ng orchestration.
+Pumili ng hosted agent kung gusto mong panatilihin ang sarili mong framework at reasoning loop habang pinamamahalaan ng Foundry ang container hosting, endpoint, scaling, identity, at observability. Ikaw pa rin ang mamamahala sa code at mga dependency mo. Pumili ng agent na naka-host sa client kapag kailangang manatili ang code sa proseso ng sarili mong application; pumili naman ng prompt agent kung gusto mong Foundry rin ang mamahala sa orchestration.
 </details>
 
-**3. Bakit kailangang maging stateless ang scalable agent sa sarili nitong process memory?**
+**3. Bakit dapat walang state sa sariling memorya ng proseso ang isang scalable agent?**
 
 <details>
 <summary>Sagot</summary>
 
-Para anumang instance ay maaaring humawak ng anumang request, na siyang nagpapahintulot ng horizontal scaling nang walang sticky sessions. Ang per-user na estado ng pag-uusap ay inilalabas sa isang thread store o memory service. Kung ang estado ay naninirahan sa process memory, mawawala ito kapag nirestart at hindi mo malayang maipamahagi ang load.
+Para kayang pangasiwaan ng alinmang instance ang anumang request, na nagbibigay-daan sa horizontal scaling nang hindi nangangailangan ng sticky session. Inilalagay sa labas ang state ng pag-uusap ng bawat user, sa isang thread store o memory service. Kung nasa memorya ng proseso ang state, mawawala ito kapag nag-restart at hindi mo maipapamahagi nang malaya ang load.
 </details>
 
 **4. Anong problema ang nilulutas ng model routing, at paano ito nauugnay sa evaluation?**
@@ -318,85 +320,85 @@ Para anumang instance ay maaaring humawak ng anumang request, na siyang nagpapah
 <details>
 <summary>Sagot</summary>
 
-Pinapadala ng routing ang mga simpleng request sa isang maliit, mura, at mabilis na modelo at iniireserba ang malaking modelo para sa tunay na reasoning, kinokontrol ang latency at cost. Nauugnay ito sa evaluation dahil ang evaluation ang *nagpapatunay* na ang maliit na modelo ay sapat na para sa isang klase ng mga request — ang routing nang walang evaluation ay panghuhula lamang.
+Ipinapadala ng routing ang mga simpleng request sa maliit, mura, at mabilis na modelo at inilalaan ang malaking modelo para sa tunay na pangangatwiran, kaya nakokontrol ang latency at gastos. Nauugnay ito sa evaluation dahil *pinatutunayan* ng evaluation na sapat ang husay ng maliit na modelo para sa isang klase ng mga request — panghuhula lamang ang routing kung walang evaluation.
 </details>
 
-**5. Ano ang "evaluation gate" at saan ito naroroon sa lifecycle?**
+**5. Ano ang "evaluation gate" at saan ito inilalagay sa lifecycle?**
 
 <details>
 <summary>Sagot</summary>
 
-Ang evaluation gate ay nagpapatakbo ng offline test set laban sa bagong bersyon ng ahente at hinaharang ang deployment maliban kung ang pass rate ay lampas sa threshold. Ito ay nasa pagitan ng "version" at "deploy" sa lifecycle, ginagawang isang precondition ang kalidad para sa release sa halip na isang bagay na sine-check pagkatapos ipadala.
+Nagpapatakbo ang evaluation gate ng offline test set laban sa bagong bersyon ng agent at hinaharang ang deployment maliban kung lumampas sa itinakdang threshold ang pass rate. Nasa pagitan ito ng "bersyon" at "pag-deploy" sa lifecycle, kaya nagiging kondisyon sa pag-release ang kalidad sa halip na isang bagay na susuriin lamang pagkatapos maipadala.
 </details>
 
-**6. Bakit dapat tratuhin ang MCP server bilang isang hindi pinagkakatiwalaang boundary sa production?**
+**6. Bakit dapat ituring na hindi pinagkakatiwalaang boundary ang isang MCP server sa production?**
 
 <details>
 <summary>Sagot</summary>
 
-Dahil ito ay isang external dependency na tinatawag ng iyong ahente. Dapat mong i-pin ang bersyon nito, patakbuhin ito gamit ang scoped identity, i-validate ang mga output, i-rate-limit ito, at huwag kailanman ipakita ang mga sikreto dito — parehas na disiplina na inilalapat mo sa anumang third-party dependency. Ang mga output nito ay pumapasok sa reasoning ng iyong ahente, kaya ang hindi na-validate na pagtitiwala ay panganib sa seguridad.
+Dahil isa itong external dependency na tinatawagan ng agent mo. Dapat mong i-pin ang bersyon nito, patakbuhin ito gamit ang may limitadong saklaw na identity, beripikahin ang mga output nito, limitahan ang rate nito, at huwag kailanman maglantad dito ng mga lihim — katulad ng pag-iingat na ginagamit mo sa anumang third-party dependency. Dumadaloy ang mga output nito papunta sa pangangatwiran ng agent mo, kaya panganib sa seguridad ang pagtitiwala rito nang walang beripikasyon.
 </details>
 
-**7. Anong nag-iisang pagbabago ang karaniwang may pinakamalaking epekto sa gastos ng production agent, at bakit?**
+**7. Aling iisang pagbabago ang karaniwang may pinakamalaking epekto sa gastos ng production agent, at bakit?**
 
 <details>
 <summary>Sagot</summary>
 
-Ang tamang pagsukat ng modelo — paggamit ng pinakamaliit na modelo na pumapasa pa rin sa iyong evaluation gate. Ang gastos ay dominado ng tokens, at ang mas maliit na modelo na nakakatugon sa kalidad ay halos palaging mas mura kaysa sa mas malaking modelo. Ang caching at routing ay lalo pang nagpapababa ng gastos, ngunit ang pagpili ng tamang base model ang may pinakamalaking direktang epekto.
+Ang pagpili ng tamang laki ng modelo — paggamit sa pinakamaliit na modelong pumapasa pa rin sa evaluation gate mo. Mga token ang pangunahing pinagmumulan ng gastos, at halos palaging mas mura ang mas maliit na modelong nakatutugon sa pamantayan ng kalidad kaysa sa mas malaking modelo. Lalong nagpapababa ng gastos ang caching at routing, pero ang pagpili ng tamang batayang modelo ang may pinakamalaking direktang epekto.
 </details>
 
-**8. Anong papel ang ginagampanan ng mga span attribute tulad ng `customer.tier` at `routed.model` sa observability?**
+**8. Ano ang papel ng mga span attribute gaya ng `customer.tier` at `routed.model` sa observability?**
 
 <details>
 <summary>Sagot</summary>
 
-Ginagawa nilang mga sagot na business questions ang mga raw traces. Kung walang attributes, mayroon kang isang pader ng mga spans; gamit ang mga ito, maaari mong itanong "na-reroute ba ang mga enterprise customers sa maliit na modelo ng masyadong madalas?" o "alin sa mga modelo ang humahawak sa pinakamabagal nating mga request?" Ang mga attribute ang paraan kung paano mo hinahati ang telemetry ayon sa mga dimension na mahalaga sa iyong operasyon.
+Ginagawa nitong masasagot na mga tanong sa negosyo ang mga raw trace. Kung walang mga attribute, puro span lang ang makikita mo; kapag mayroon, maituturo mo ang mga tanong na "masyado bang madalas niruruta sa maliit na modelo ang mga enterprise customer?" o "aling modelo ang humahawak sa pinakamabagal naming mga request?" Sa pamamagitan ng mga attribute, nahahati-hati mo ang telemetry batay sa mga dimensyong mahalaga sa operasyon mo.
 </details>
 
-## Takdang-Aralin
+## Takdang-aralin
 
-Kunin ang customer support agent mula sa lab at palakasin ito para sa isang partikular na senaryo: **isang subscription billing support agent para sa isang SaaS company.**
+Kunin ang customer support agent mula sa lab at patibayin ito para sa isang partikular na sitwasyon: **isang subscription billing support agent para sa isang SaaS company.**
 
-Ang iyong isusumite ay dapat:
+Dapat kasama sa isusumite mo ang:
 
-1. **Palitan ang mga tools** ng mga may kaugnayan sa billing: `get_subscription_status`, `get_invoice`, at `issue_credit` (ang mga credits na higit sa $50 ay nangangailangan ng pag-apruba ng tao).
-2. **Magdagdag ng tatlong RAG documents** na sumasaklaw sa patakaran ng refund ng kumpanya, billing cycle, at cancellation policy.
-3. **Palawakin ang evaluation set** sa hindi bababa sa walong kaso, kabilang ang hindi bababa sa dalawang dapat mag-trigger ng human-approval path, at tiyakin na tama ang resulta ng evaluation gate.
-4. **Magdagdag ng isang cost report**: pagkatapos patakbuhin ang sampung halo-halong query sa ahente, ipakita kung ilan ang napunta sa maliit na modelo, ilan sa malaking modelo, at ilan ang na-serve mula sa cache.
+1. **Palitan ang mga tool** ng mga angkop sa billing: `get_subscription_status`, `get_invoice`, at `issue_credit` (kailangan ng pag-apruba ng tao para sa mga credit na lampas sa $50).
+2. **Magdagdag ng tatlong RAG document** tungkol sa patakaran ng kumpanya sa refund, billing cycle, at pagkansela.
+3. **Palawakin ang evaluation set** nang hindi bababa sa walong kaso, kabilang ang hindi bababa sa dalawang kasong *dapat* mag-trigger ng proseso ng pag-apruba ng tao, at tiyaking tama ang pagpasa o pagbagsak ng iyong evaluation gate.
+4. **Magdagdag ng isang ulat sa gastos**: pagkatapos magpatakbo ng sampung magkakaibang query sa agent, i-print kung ilan ang napunta sa maliit na modelo, ilan ang napunta sa malaking modelo, at ilan ang naihatid mula sa cache.
 
-Sumulat ng maikling talata (sa isang markdown cell) na nagpapaliwanag kung aling model-routing rule ang pinili mo at paano mo ito ivavalidate gamit ang totoong trapiko. Walang iisang tamang sagot — sinusuri ka batay sa kung ang mga production concerns ay maganda ang pagkakasunod-sunod at pagkakaugnay.
+Sumulat ng maikling talata (sa isang markdown cell) na nagpapaliwanag kung aling tuntunin sa model routing ang pinili mo at kung paano mo ito ibeberipika gamit ang totoong traffic. Walang iisang tamang sagot — susuriin kung magkakaugnay mong naiuugnay ang mga konsiderasyon sa production.
 
 ## Buod
 
-Sa araling ito, inilipat mo ang isang ahente mula prototype patungo sa production gamit ang Microsoft Foundry:
+Sa lesson na ito, inilipat mo ang isang agent mula prototype tungo sa production gamit ang Microsoft Foundry:
 
-- Ang paglukso sa production ay naiinip tungkol sa **operational skeleton** sa paligid ng modelo — hosting, identity, estado, failure handling, gastos, kalidad, at pagtitiwala.
-- Natutunan mo ang tatlong **deployment patterns** — client-hosted, Hosted Agents, at Agent Workflows — at kung kailan ang bawat isa ay angkop.
-- Tinahak mo ang **agent lifecycle**, kung saan ang offline **evaluation ay nagsisilbing release gate** at ang online observability ay bumabalik sa mga pagkabigo sa test set.
-- Inilapat mo ang **scaling strategies** — stateless design, model routing, caching, at bounded concurrency — at inugnay ang mga ito sa **cost optimisation**.
-- Inilapat mo ang **enterprise controls**: RBAC, human-in-the-loop approval, at production-safe MCP integration.
-- Naitayo mo ang isang **production-ready customer support agent** na nagdudugtong sa lahat ng mga concern na ito sa isang tumatakbong code.
+- Pangunahing tungkol sa **operasyonal na balangkas** sa paligid ng modelo ang paglipat sa production — pagho-host, identity, state, pangangasiwa ng mga pagkabigo, gastos, kalidad, at tiwala.
+- Natutuhan mo ang tatlong **pattern ng deployment** — client-hosted, Hosted Agents, at Agent Workflows — at kung kailan angkop ang bawat isa.
+- Sinundan mo ang **lifecycle ng agent**, kung saan nagsisilbing **release gate ang offline evaluation** at ibinabalik ng online observability sa test set ang mga pagkabigo.
+- Inilapat mo ang mga **estratehiya sa scaling** — disenyong walang state, model routing, caching, at concurrency na may hangganan — at iniugnay ang mga ito sa **pag-optimize ng gastos**.
+- Isinama mo ang mga **kontrol para sa enterprise**: RBAC, pag-apruba na may human-in-the-loop, at MCP integration na ligtas para sa production.
+- Binuo mo ang isang **customer support agent na handa para sa production** na pinagsasama-sama ang lahat ng konsiderasyong ito sa code na maaaring patakbuhin.
 
-Sa susunod na aralin, tatahakin ang kabaligtarang paglalakbay: sa halip na i-scale ang mga ahente pataas sa cloud, iaaabot mo ang mga ito *pababa* sa isang developer machine at patatakbuhin nang lokal nang buo.
+Kabaligtaran naman ang tatahakin sa susunod na lesson: sa halip na palakihin ang mga agent papunta sa cloud, ibababa mo ang mga ito *papunta* sa iisang makina ng developer at patatakbuhin nang buo roon.
 
-## Karagdagang Mga Mapagkukunan
+## Karagdagang Mapagkukunan
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry documentation</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service overview</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentasyon ng Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Pangkalahatang-ideya ng Microsoft Foundry Agent Service</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Model Router in Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router sa Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
 - <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 
-## Nakaraang Aralin
+## Nakaraang Lesson
 
-[Building Computer Use Agents (CUA)](../15-browser-use/README.md)
+[Pagbuo ng mga Computer Use Agent (CUA)](../15-browser-use/README.md)
 
-## Susunod na Aralin
+## Susunod na Lesson
 
-[Creating Local AI Agents](../17-creating-local-ai-agents/README.md)
+[Paglikha ng mga Lokal na AI Agent](../17-creating-local-ai-agents/README.md)
 
 ---
 

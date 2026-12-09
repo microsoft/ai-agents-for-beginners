@@ -1,186 +1,191 @@
-# Paggamit ng Agentic Protocols (MCP, A2A at NLWeb)
+# Paggamit ng mga Agentic Protocol (MCP, A2A at NLWeb)
 
-[![Agentic Protocols](../../../translated_images/tl/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Mga Agentic Protocol](../../../translated_images/tl/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(I-click ang larawan sa itaas upang mapanood ang video ng araling ito)_
+> _(I-click ang larawan sa itaas para mapanood ang video ng araling ito)_
 
-Habang lumalago ang paggamit ng AI agents, gayundin ang pangangailangan para sa mga protocol na nagsisiguro ng standardisasyon, seguridad, at sumusuporta sa bukas na inobasyon. Sa araling ito, tatalakayin natin ang 3 protocol na naglalayong tugunan ang pangangailangang ito - Model Context Protocol (MCP), Agent to Agent (A2A) at Natural Language Web (NLWeb).
+Habang dumarami ang paggamit ng mga AI agent, tumitindi rin ang pangangailangan para sa mga protocol na tumitiyak sa standardisasyon at seguridad, at sumusuporta sa bukas na inobasyon. Sa araling ito, tatalakayin natin ang 3 protocol na naglalayong tugunan ang pangangailangang ito — Model Context Protocol (MCP), Agent to Agent (A2A) at Natural Language Web (NLWeb).
 
 ## Panimula
 
-Sa araling ito, tatalakayin natin:
+Sa araling ito, tatalakayin natin ang:
 
-• Paano pinapayagan ng **MCP** ang AI Agents na ma-access ang mga panlabas na kasangkapan at datos upang makumpleto ang mga gawain ng gumagamit.
+• Kung paano nagbibigay-daan ang **MCP** sa mga AI Agent na maka-access ng mga panlabas na tool at data para maisagawa ang mga gawain ng user.
 
-• Paano pinahihintulutan ng **A2A** ang komunikasyon at kolaborasyon sa pagitan ng iba't ibang AI agents.
+•  Kung paano pinapagana ng **A2A** ang komunikasyon at pagtutulungan sa pagitan ng iba't ibang AI agent.
 
-• Paano nagdadala ang **NLWeb** ng mga natural na interface ng wika sa anumang website na nagpapahintulot sa AI Agents na matuklasan at makipag-ugnayan sa nilalaman.
+• Kung paano nagdadala ang **NLWeb** ng mga natural language interface sa anumang website, na nagbibigay-daan sa mga AI Agent na tumuklas at makipag-ugnayan sa nilalaman nito.
 
-## Mga Layunin sa Pag-aaral
+## Mga Layunin sa Pagkatuto
 
-• **Matukoy** ang pangunahing layunin at mga benepisyo ng MCP, A2A, at NLWeb sa konteksto ng AI agents.
+• **Tukuyin** ang pangunahing layunin at mga pakinabang ng MCP, A2A, at NLWeb sa konteksto ng mga AI agent.
 
-• **Ipaliwanag** kung paano pinapadali ng bawat protocol ang komunikasyon at interaksyon sa pagitan ng LLMs, mga kasangkapan, at iba pang mga agent.
+• **Ipaliwanag** kung paano pinapadali ng bawat protocol ang komunikasyon at pakikipag-ugnayan sa pagitan ng mga LLM, tool, at iba pang agent.
 
-• **Kilalanin** ang kakaibang papel na ginagampanan ng bawat protocol sa pagbuo ng mga komplikadong agentic system.
+• **Kilalanin** ang magkakaibang papel ng bawat protocol sa pagbuo ng mga kumplikadong agentic system.
 
 ## Model Context Protocol
 
-Ang **Model Context Protocol (MCP)** ay isang bukas na pamantayan na nagbibigay ng istandardisadong paraan para sa mga aplikasyon na magbigay ng konteksto at mga kasangkapan sa LLMs. Pinapayagan nito ang isang "unibersal na adaptor" sa iba't ibang pinagkukunan ng datos at mga kasangkapan na maaaring ikonekta ng AI Agents sa isang pare-parehong paraan.
+Ang **Model Context Protocol (MCP)** ay isang bukas na pamantayan na nagbibigay ng estandardisadong paraan para makapagbigay ang mga application ng konteksto at mga tool sa mga LLM. Nagbibigay-daan ito sa isang "unibersal na adaptor" para sa iba't ibang pinagmumulan ng data at tool na maaaring konektahan ng mga AI Agent sa pare-parehong paraan.
 
-Tingnan natin ang mga bahagi ng MCP, ang mga benepisyo nito kumpara sa direktang paggamit ng API, at isang halimbawa kung paano maaaring gamitin ng mga AI agents ang isang MCP server.
+Talakayin natin ang mga bahagi ng MCP, ang mga pakinabang nito kumpara sa direktang paggamit ng API, at isang halimbawa kung paano maaaring gumamit ng MCP server ang mga AI agent.
 
-### Pangunahing Bahagi ng MCP
+### Mga Pangunahing Bahagi ng MCP
 
-Gumagana ang MCP sa **client-server architecture** at ang mga pangunahing bahagi ay:
+Gumagana ang MCP gamit ang **arkitekturang client-server** at ang mga pangunahing bahagi nito ay:
 
-• **Hosts** ay mga aplikasyon ng LLM (halimbawa isang code editor tulad ng VSCode) na nagsisimula ng mga koneksyon sa isang MCP Server.
+• Ang mga **Host** ay mga LLM application (halimbawa, isang code editor gaya ng VSCode) na nagpapasimula ng mga koneksyon sa isang MCP Server.
 
-• **Clients** ay mga bahagi sa loob ng host application na nagpapanatili ng one-to-one na koneksyon sa mga server.
+• Ang mga **Client** ay mga bahagi sa loob ng host application na nagpapanatili ng mga one-to-one na koneksyon sa mga server.
 
-• **Servers** ay mga magagaan na programa na naglalantad ng mga partikular na kakayahan.
+• Ang mga **Server** ay magagaan na program na naglalantad ng mga partikular na kakayahan.
 
-Kasama sa protocol ang tatlong pangunahing primitives na mga kakayahan ng isang MCP Server:
+Kabilang sa protocol ang tatlong pangunahing primitive na kumakatawan sa mga kakayahan ng isang MCP Server:
 
-• **Tools**: Ito ay mga hiwalay na aksyon o function na maaaring tawagin ng AI agent para magsagawa ng isang gawain. Halimbawa, maaaring maglantad ng isang weather service ng tool na "get weather", o isang e-commerce server ng tool na "purchase product". Ipinapahayag ng mga MCP server ang pangalan ng bawat tool, paglalarawan, at input/output schema sa kanilang listahan ng mga kakayahan.
+• **Mga Tool**: Ito ang mga natatanging aksyon o function na maaaring tawagin ng isang AI agent para magsagawa ng aksyon. Halimbawa, maaaring maglantad ang isang serbisyo ng lagay ng panahon ng tool na "kunin ang lagay ng panahon", o maaaring maglantad ang isang e-commerce server ng tool na "bumili ng produkto". Inililista ng mga MCP server ang pangalan, paglalarawan, at input/output schema ng bawat tool sa talaan ng kanilang mga kakayahan.
 
-• **Resources**: Ito ay mga data item o dokumentong read-only na maibibigay ng MCP server at maaaring kunin ng mga client kapag kailangan. Halimbawa ay mga nilalaman ng file, rekord sa database, o mga log file. Ang mga resources ay maaaring teksto (tulad ng code o JSON) o binary (tulad ng mga larawan o PDF).
+• **Mga Resource**: Ito ang mga read-only na item ng data o dokumento na maaaring ibigay ng isang MCP server at makuha ng mga client kapag kinakailangan. Kabilang sa mga halimbawa ang nilalaman ng file, mga tala sa database, o mga log file. Maaaring text (gaya ng code o JSON) o binary (gaya ng mga larawan o PDF) ang mga resource.
 
-• **Prompts**: Ito ay mga naunang template na nagbibigay ng mga mungkahing prompt, na nagpapahintulot ng mas kumplikadong workflow.
+• **Mga Prompt**: Ito ang mga paunang itinakdang template na nagbibigay ng mga mungkahing prompt, na nagbibigay-daan sa mas kumplikadong mga workflow.
 
-### Mga Benepisyo ng MCP
+### Mga Pakinabang ng MCP
 
-Nagbibigay ang MCP ng mga makabuluhang kalamangan para sa AI Agents:
+Nag-aalok ang MCP ng mahahalagang pakinabang para sa mga AI Agent:
 
-• **Dynamic Tool Discovery**: Maaaring awtomatikong makatanggap ang mga agents ng listahan ng mga available na tool mula sa isang server kasama ang mga paglalarawan kung ano ang ginagawa ng mga ito. Kabaligtaran ito ng tradisyunal na mga API na madalas nangangailangan ng static coding para sa mga integrasyon, ibig sabihin ang anumang pagbabago sa API ay nangangailangan ng pag-update ng code. Nag-aalok ang MCP ng "integrate once" na pamamaraan, na humahantong sa mas mataas na kakayahan sa pag-adapt.
+• **Dinamikong Pagtuklas ng Tool**: Maaaring dinamikong makatanggap ang mga agent mula sa isang server ng listahan ng mga available na tool kasama ang mga paglalarawan sa ginagawa ng mga ito. Naiiba ito sa mga tradisyonal na API, na kadalasang nangangailangan ng nakapirming coding para sa mga integrasyon, kaya naman kailangang i-update ang code sa tuwing may pagbabago sa API. Nag-aalok ang MCP ng paraang "isang beses lang mag-integrate", na nagbibigay ng higit na kakayahang umangkop.
 
-• **Interoperability Across LLMs**: Gumagana ang MCP sa iba't ibang LLM, nagbibigay ito ng kakayahang magpalit ng pangunahing mga modelo para sa mas mahusay na pagganap.
+• **Interoperability sa Iba't Ibang LLM**: Gumagana ang MCP sa iba't ibang LLM, kaya may kakayahang lumipat ng mga pangunahing modelo para suriin kung alin ang mas mahusay ang performance.
 
-• **Standardized Security**: Kasama sa MCP ang pamantayang paraan ng authentication, nagpapabuti ito ng scalability kapag nagdadagdag ng access sa mga dagdag na MCP server. Mas simple ito kumpara sa pamamahala ng iba't ibang susi at uri ng authentication para sa iba't ibang tradisyunal na API.
+• **Estandardisadong Seguridad**: Kabilang sa MCP ang isang pamantayang paraan ng authentication, na nagpapahusay sa scalability kapag nagdaragdag ng access sa mga karagdagang MCP server. Mas simple ito kaysa pamahalaan ang iba't ibang key at uri ng authentication para sa sari-saring tradisyonal na API.
 
 ### Halimbawa ng MCP
 
-![MCP Diagram](../../../translated_images/tl/mcp-diagram.e4ca1cbd551444a1.webp)
+![Diyagram ng MCP](../../../translated_images/tl/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Isipin na nais ng isang gumagamit mag-book ng flight gamit ang AI assistant na pinapagana ng MCP.
+Isipin na gustong mag-book ng user ng flight gamit ang isang AI assistant na pinapagana ng MCP.
 
-1. **Koneksyon**: Nakakonekta ang AI assistant (ang MCP client) sa isang MCP server na ibinigay ng airline.
+1. **Koneksyon**: Kumokonekta ang AI assistant (ang MCP client) sa isang MCP server na ibinigay ng isang airline.
 
-2. **Tool Discovery**: Tinanong ng client ang MCP server ng airline, "Anong mga tool ang mayroon kayo?" Sumasagot ang server ng mga tool tulad ng "search flights" at "book flights".
+2. **Pagtuklas ng Tool**: Itinatanong ng client sa MCP server ng airline, "Anong mga tool ang available sa inyo?" Sumasagot ang server ng mga tool gaya ng "maghanap ng mga flight" at "mag-book ng mga flight".
 
-3. **Pagtawag ng Tool**: Sunod mong sasabihin sa AI assistant, "Paki-search ng flight mula Portland patungong Honolulu." Ginagamit ng AI assistant ang LLM nito, natutukoy nito na kailangang tawagin ang tool na "search flights" at ipinapasa ang mga kinakailangang parameter (pinanggalingan, patutunguhan) sa MCP server.
+3. **Pagtawag sa Tool**: Pagkatapos, hihilingin mo sa AI assistant, "Pakihanap ako ng flight mula Portland papuntang Honolulu." Tinutukoy ng AI assistant, gamit ang LLM nito, na kailangan nitong tawagin ang tool na "maghanap ng mga flight" at ipinapasa nito sa MCP server ang mga kaugnay na parameter (pinagmulan, destinasyon).
 
-4. **Pagsasagawa at Tugon**: Gumagana ang MCP server bilang isang wrapper at ginagawa ang aktwal na tawag sa internal booking API ng airline. Tinatanggap nito ang impormasyon ng flight (hal. JSON data) at ibinabalik sa AI assistant.
+4. **Pagsasagawa at Tugon**: Bilang isang wrapper, isinasagawa ng MCP server ang aktuwal na pagtawag sa panloob na booking API ng airline. Pagkatapos, tinatanggap nito ang impormasyon ng flight (hal., JSON data) at ipinapadala ito pabalik sa AI assistant.
 
-5. **Karagdagang Interaksyon**: Ipinapakita ng AI assistant ang mga opsyon sa flights. Kapag pumili ka ng flight, maaaring tawagin ng assistant ang tool na "book flight" sa parehong MCP server upang kumpletuhin ang booking.
+5. **Karagdagang Pakikipag-ugnayan**: Ipinapakita ng AI assistant ang mga opsyon sa flight. Kapag pumili ka na ng flight, maaaring tawagin ng assistant ang tool na "mag-book ng flight" sa parehong MCP server para makumpleto ang booking.
 
 ## Agent-to-Agent Protocol (A2A)
 
-Habang nakatuon ang MCP sa pagkonekta ng LLMs sa mga kasangkapan, ang **Agent-to-Agent (A2A) protocol** ay lumalawak pa sa pamamagitan ng pagpapahintulot ng komunikasyon at kolaborasyon sa pagitan ng iba't ibang AI agent. Kinokonekta ng A2A ang AI agents mula sa iba't ibang organisasyon, kapaligiran, at mga tech stack upang makumpleto ang isang shared na gawain.
+Habang nakatuon ang MCP sa pagkonekta ng mga LLM sa mga tool, mas pinalalawak ito ng **Agent-to-Agent (A2A) protocol** sa pamamagitan ng pagpapagana sa komunikasyon at pagtutulungan sa pagitan ng iba't ibang AI agent. Ikinokonekta ng A2A ang mga AI agent sa iba't ibang organisasyon, kapaligiran, at tech stack para makumpleto ang isang pinagsasaluhang gawain.
 
-Titingnan natin ang mga bahagi at benepisyo ng A2A, pati na ang isang halimbawa kung paano ito maaaring gamitin sa ating travel application.
+Susuriin natin ang mga bahagi at pakinabang ng A2A, kasama ang isang halimbawa kung paano ito magagamit sa ating travel application.
 
-### Pangunahing Bahagi ng A2A
+Nagpapasa ng mga mensahe sa pagitan ng mga agent sa iisang proseso ng Python ang [travel-agent notebook](./code_samples/11-a2a-agent-framework.ipynb). Ginagamit nito ang [karaniwang setup ng kurso](../00-course-setup/README.md), hindi isang A2A client o server.
 
-Nakatuon ang A2A sa pagpapahintulot ng komunikasyon sa pagitan ng mga agent at pagpapagana sa kanila na magtulungan upang makumpleto ang isang subtasks ng gumagamit. Nakakatulong ang bawat bahagi ng protocol dito:
+Para kumonekta sa isang remote A2A agent sa halip, i-install ang [opsyonal na mga kinakailangan para sa A2A](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) sa parehong environment. Mula sa root ng repository, patakbuhin ang `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Ini-install nito ang preview na `agent-framework-a2a` ng Microsoft at ang katugmang library ng protocol na `a2a-sdk`. Tingnan ang [Kumonekta sa isang A2A agent](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) para sa halimbawa ng client.
+
+### Mga Pangunahing Bahagi ng A2A
+
+Nakatuon ang A2A sa pagpapagana ng komunikasyon sa pagitan ng mga agent at pagtutulungan ng mga ito para makumpleto ang isang subtask ng user. Nag-aambag dito ang bawat bahagi ng protocol:
 
 #### Agent Card
 
-Katulad ng pagbahagi ng isang MCP server ng listahan ng mga tool, ang Agent Card ay naglalaman ng:
-- Pangalan ng Agent.
-- Isang **paglalarawan ng mga pangkalahatang gawain** na naisakatuparan nito.
-- Isang **listahan ng mga partikular na kasanayan** na may mga paglalarawan upang matulungan ang ibang mga agent (o pati na mga taong gumagamit) na maunawaan kung kailan at bakit nila nais tawagin ang agent na iyon.
+Katulad ng pagbabahagi ng MCP server ng listahan ng mga tool, taglay ng isang Agent Card ang:
+- Ang Pangalan ng Agent.
+- Isang **paglalarawan ng mga pangkalahatang gawain** na kinukumpleto nito.
+- Isang **listahan ng mga partikular na kasanayan** na may mga paglalarawan upang matulungan ang ibang mga agent (o maging ang mga taong user) na maunawaan kung kailan at bakit nila gugustuhing tawagin ang agent na iyon.
 - Ang **kasalukuyang Endpoint URL** ng agent
-- Ang **berisyon** at **mga kakayahan** ng agent tulad ng streaming responses at push notifications.
+- Ang **bersyon** at **mga kakayahan** ng agent, gaya ng mga streaming response at push notification.
 
 #### Agent Executor
 
-Ang Agent Executor ang responsable sa **pagpapasa ng konteksto ng usapan ng gumagamit sa remote agent**, kailangan ito ng remote agent upang maunawaan ang gawain na kailangang gawin. Sa isang A2A server, gumagamit ang isang agent ng sarili nitong Large Language Model (LLM) upang unawain ang mga papasok na kahilingan at magsagawa ng mga gawain gamit ang sarili nitong mga internal na kasangkapan.
+Responsable ang Agent Executor sa **pagpapasa ng konteksto ng chat ng user sa remote agent**; kailangan ito ng remote agent para maunawaan ang gawaing kailangang tapusin. Sa isang A2A server, ginagamit ng isang agent ang sarili nitong Large Language Model (LLM) upang suriin ang mga papasok na kahilingan at magsagawa ng mga gawain gamit ang sarili nitong mga panloob na tool.
 
 #### Artifact
 
-Kapag nakumpleto na ng remote agent ang hinihiling na gawain, ang produktong gawa nito ay nililikha bilang artifact. Ang artifact ay **naglalaman ng resulta ng gawain ng agent**, isang **paglalarawan kung ano ang natapos**, at ang **tekstuwal na konteksto** na ipinapasa sa protocol. Pagkatapos maipadala ang artifact, ang koneksyon sa remote agent ay isinara hanggang sa kailanganin muli.
+Kapag nakumpleto na ng remote agent ang hiniling na gawain, nagiging artifact ang kinalabasan ng trabaho nito. **Nilalaman ng artifact ang resulta ng trabaho ng agent**, isang **paglalarawan sa natapos**, at ang **konteksto ng text** na ipinadala sa pamamagitan ng protocol. Matapos maipadala ang artifact, isinasara ang koneksyon sa remote agent hanggang sa kailanganin itong muli.
 
 #### Event Queue
 
-Ginagamit ang bahaging ito para sa **paghawak ng mga update at pagpapasa ng mga mensahe**. Mahalaga ito lalo na sa produksyon para sa mga agentic system upang maiwasan ang pagsasara ng koneksyon sa pagitan ng mga agent bago matapos ang isang gawain, lalo na kapag ang tagal ng pagkumpleto ng gawain ay maaaring tumagal ng mas matagal.
+Ginagamit ang bahaging ito para **pamahalaan ang mga update at magpasa ng mga mensahe**. Partikular itong mahalaga sa production para sa mga agentic system upang maiwasang maisara ang koneksyon sa pagitan ng mga agent bago matapos ang isang gawain, lalo na kapag mas matagal bago makumpleto ang mga gawain.
 
-### Mga Benepisyo ng A2A
+### Mga Pakinabang ng A2A
 
-• **Pinalawak na Kolaborasyon**: Pinapahintulutan nito ang mga agent mula sa iba't ibang vendor at platform na makipag-ugnayan, magbahagi ng konteksto, at magtulungan, na nagpapadali ng banayad na automasyon sa mga tradisyunal na hiwalay na sistema.
+• **Pinahusay na Pagtutulungan**: Nagbibigay-daan ito sa mga agent mula sa iba't ibang vendor at platform na makipag-ugnayan, magbahagi ng konteksto, at magtulungan, na nagpapadali sa maayos na automation sa iba't ibang sistemang dating hindi magkakaugnay.
 
-• **Kakayahang Pumili ng Modelo**: Maaaring piliin ng bawat A2A agent kung anong LLM ang gagamitin nila upang tugunan ang kanilang mga kahilingan, nagpapahintulot ng optimisasyon o finely tuned na mga modelo bawat agent, hindi tulad ng isang LLM connection sa ilang MCP na mga senaryo.
+• **Kakayahang Pumili ng Modelo**: Maaaring magpasya ang bawat A2A agent kung aling LLM ang gagamitin nito para tugunan ang mga kahilingan, na nagbibigay-daan sa paggamit ng mga na-optimize o na-fine-tune na modelo para sa bawat agent, hindi tulad ng iisang koneksyon sa LLM sa ilang sitwasyon ng MCP.
 
-• **Built-in na Authentication**: Ang authentication ay direktang kasama sa A2A protocol, nagbibigay ito ng matibay na framework ng seguridad para sa interaksyon ng mga agent.
+• **Built-in na Authentication**: Direktang isinama ang authentication sa A2A protocol, na nagbibigay ng matibay na balangkas ng seguridad para sa mga pakikipag-ugnayan ng agent.
 
 ### Halimbawa ng A2A
 
-![A2A Diagram](../../../translated_images/tl/A2A-Diagram.8666928d648acc26.webp)
+![Diyagram ng A2A](../../../translated_images/tl/A2A-Diagram.8666928d648acc26.webp)
 
-Palalawakin natin ang ating senaryo sa pag-book ng paglalakbay, ngunit sa pagkakataong ito gamit ang A2A.
+Palawakin natin ang senaryo natin ng pag-book ng biyahe, ngunit sa pagkakataong ito ay gagamit tayo ng A2A.
 
-1. **Hiling ng Gumagamit sa Multi-Agent**: Nakikipag-ugnayan ang isang gumagamit sa isang "Travel Agent" na A2A client/agent, marahil ay nagsabi, "Pakibook ang buong lakbay papuntang Honolulu para sa susunod na linggo, kasama na ang flights, hotel, at rental na sasakyan".
+1. **Kahilingan ng User sa Multi-Agent**: Nakikipag-ugnayan ang isang user sa isang A2A client/agent na "Travel Agent", marahil sa pagsasabi ng, "Pakibook ako ng buong biyahe papuntang Honolulu sa susunod na linggo, kasama ang mga flight, hotel, at nirentahang kotse".
 
-2. **Orkestrasyon ng Travel Agent**: Tinatanggap ng Travel Agent ang kumplikadong hiling na ito. Ginagamit nito ang LLM nito upang pag-isipan ang gawain at tukuyin na kailangan nitong makipag-ugnayan sa iba pang espesyal na mga agent.
+2. **Pagsasaayos ng Travel Agent**: Tinatanggap ng Travel Agent ang kumplikadong kahilingang ito. Ginagamit nito ang LLM nito para pag-isipan ang gawain at tukuyin na kailangan nitong makipag-ugnayan sa iba pang espesyalisadong agent.
 
-3. **Inter-Agent Communication**: Ginagamit ng Travel Agent ang A2A protocol upang kumonekta sa downstream agents, tulad ng "Airline Agent," "Hotel Agent," at "Car Rental Agent" na nilikha ng iba't ibang kumpanya.
+3. **Komunikasyon sa Pagitan ng mga Agent**: Pagkatapos, ginagamit ng Travel Agent ang A2A protocol para kumonekta sa mga kasunod na agent, gaya ng "Airline Agent," "Hotel Agent," at "Car Rental Agent" na nilikha ng iba't ibang kumpanya.
 
-4. **Delegated Task Execution**: Ipinapadala ng Travel Agent ang mga partikular na gawain sa mga espesyal na agent na ito (halimbawa, "Maghanap ng mga flight papuntang Honolulu," "Mag-book ng hotel," "Magrenta ng sasakyan"). Bawat isa sa mga espesyal na agent na ito, na nagpapatakbo ng sarili nilang LLMs at gumagamit ng kanilang sariling mga kasangkapan (na maaaring mga MCP server mismo), ay isinasagawa ang partikular nitong bahagi ng booking.
+4. **Ipinagkatiwalang Pagsasagawa ng Gawain**: Nagpapadala ang Travel Agent ng mga partikular na gawain sa mga espesyalisadong agent na ito (hal., "Maghanap ng mga flight papuntang Honolulu," "Mag-book ng hotel," "Magrenta ng kotse"). Isinasagawa ng bawat espesyalisadong agent ang partikular na bahagi nito ng booking, gamit ang kani-kanilang LLM at sariling mga tool (na maaaring mga MCP server din).
 
-5. **Pinagsama-samang Tugon**: Kapag natapos na ng lahat ng downstream agents ang kanilang mga gawain, pinagsasama ng Travel Agent ang mga resulta (mga detalye ng flight, kumpirmasyon ng hotel, booking ng car rental) at nagpapadala ng komprehensibong, chat-style na tugon pabalik sa gumagamit.
+5. **Pinagsama-samang Tugon**: Kapag nakumpleto na ng lahat ng kasunod na agent ang kanilang mga gawain, pinagsasama-sama ng Travel Agent ang mga resulta (mga detalye ng flight, kumpirmasyon ng hotel, booking ng nirentahang kotse) at nagpapadala ng komprehensibong tugon sa user na parang chat.
 
 ## Natural Language Web (NLWeb)
 
-Matagal nang pangunahing paraan ang mga website para ma-access ng mga gumagamit ang impormasyon at datos sa buong internet.
+Matagal nang pangunahing paraan ang mga website para maka-access ang mga user ng impormasyon at data sa internet.
 
-Tingnan natin ang iba't ibang bahagi ng NLWeb, ang mga benepisyo ng NLWeb at isang halimbawa kung paano gumagana ang NLWeb sa ating travel application.
+Tingnan natin ang iba't ibang bahagi ng NLWeb, ang mga pakinabang nito, at isang halimbawa kung paano gumagana ang NLWeb sa pamamagitan ng pagtingin sa ating travel application.
 
 ### Mga Bahagi ng NLWeb
 
-- **NLWeb Application (Core Service Code)**: Ang sistemang nagpoproseso ng mga tanong gamit ang natural na wika. Kinokonekta nito ang iba't ibang bahagi ng platform upang makalikha ng mga tugon. Maaari mo itong isipin bilang **makina na nagpapatakbo ng mga tampok ng natural na wika** ng isang website.
+- **NLWeb Application (Pangunahing Code ng Serbisyo)**: Ang sistemang nagpoproseso ng mga tanong sa natural language. Ikinokonekta nito ang iba't ibang bahagi ng platform upang makabuo ng mga tugon. Isipin ito bilang **makinang nagpapagana sa mga tampok ng natural language** ng isang website.
 
-- **NLWeb Protocol**: Ito ay isang **pangunahing hanay ng mga patakaran para sa natural na pakikipag-ugnayan gamit ang wika** sa isang website. Nagpapadala ito pabalik ng mga tugon sa format na JSON (madalas gumagamit ng Schema.org). Layunin nito na lumikha ng simpleng pundasyon para sa "AI Web," katulad ng paraan ng HTML para sa pagbabahagi ng mga dokumento online.
+- **NLWeb Protocol**: Ito ay isang **pangunahing hanay ng mga tuntunin para sa pakikipag-ugnayan sa website gamit ang natural language**. Nagbabalik ito ng mga tugon sa JSON format (kadalasang gumagamit ng Schema.org). Layunin nitong magbigay ng simpleng pundasyon para sa “AI Web,” tulad ng naging daan ng HTML para makapagbahagi ng mga dokumento online.
 
-- **MCP Server (Model Context Protocol Endpoint)**: Ang bawat setup ng NLWeb ay gumagana rin bilang isang **MCP server**. Ibig sabihin, maaari itong **magbahagi ng mga tools (tulad ng “ask” method) at datos** sa ibang AI system. Sa praktis, ginagawa nitong magagamit ng AI agents ang nilalaman at kakayahan ng website, pinapayagan ang site na maging bahagi ng mas malawak na "agent ecosystem."
+- **MCP Server (Model Context Protocol Endpoint)**: Gumagana rin bilang **MCP server** ang bawat setup ng NLWeb. Ibig sabihin, maaari itong **magbahagi ng mga tool (gaya ng paraang “magtanong”) at data** sa iba pang AI system. Sa praktika, nagagamit ng mga AI agent ang nilalaman at mga kakayahan ng website, kaya nagiging bahagi ang site ng mas malawak na “agent ecosystem.”
 
-- **Embedding Models**: Ginagamit ang mga modelong ito upang **i-convert ang nilalaman ng website sa mga numerikal na representasyon na tinatawag na vectors** (embeddings). Kinukuha ng mga vector na ito ang kahulugan sa paraang magagamit ng mga kompyuter sa paghahambing at paghahanap. Itinatago sila sa isang espesyal na database, at maaaring pumili ang mga gumagamit kung aling embedding model ang nais nilang gamitin.
+- **Mga Embedding Model**: Ginagamit ang mga modelong ito upang **gawing mga numerikal na representasyon na tinatawag na vector ang nilalaman ng website** (mga embedding). Kinukuha ng mga vector na ito ang kahulugan sa paraang maihahambing at mahahanap ng mga computer. Iniimbak ang mga ito sa isang espesyal na database, at maaaring piliin ng mga user kung aling embedding model ang gusto nilang gamitin.
 
-- **Vector Database (Retrieval Mechanism)**: Ang database na ito ay **nagtatago ng mga embeddings ng nilalaman ng website**. Kapag may nagtatanong, sinusuri ng NLWeb ang vector database upang mabilis na mahanap ang pinakanaaangkop na impormasyon. Nagbibigay ito ng mabilis na listahan ng mga posibleng sagot, niraranggo ayon sa pagkakatulad. Gumagana ang NLWeb sa iba't ibang vector storage systems tulad ng Qdrant, Snowflake, Milvus, Azure AI Search, at Elasticsearch.
+- **Vector Database (Mekanismo ng Pagkuha)**: **Iniimbak ng database na ito ang mga embedding ng nilalaman ng website**. Kapag may nagtanong, sinusuri ng NLWeb ang vector database upang mabilis na mahanap ang pinakanauugnay na impormasyon. Nagbibigay ito ng mabilis na listahan ng mga posibleng sagot na niraranggo ayon sa pagkakatulad. Gumagana ang NLWeb sa iba't ibang sistema ng pag-iimbak ng vector gaya ng Qdrant, Snowflake, Milvus, Azure AI Search, at Elasticsearch.
 
-### NLWeb sa Halimbawa
+### Halimbawa ng NLWeb
 
 ![NLWeb](../../../translated_images/tl/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Isipin muli ang ating travel booking website, ngunit sa pagkakataong ito, pinapagana ito ng NLWeb.
+Isaalang-alang muli ang website natin para sa pag-book ng biyahe, ngunit sa pagkakataong ito, pinapagana ito ng NLWeb.
 
-1. **Pagpasok ng Datos**: Ang mga umiiral na katalogo ng produkto ng travel site (halimbawa, mga flight listing, paglalarawan ng hotel, tour packages) ay nakaayos gamit ang Schema.org o iniloload gamit ang RSS feeds. Kinokonsumo ng mga tools ng NLWeb ang istrukturadong datos na ito, lumilikha ng embeddings, at itinatago ang mga ito sa lokal o remote vector database.
+1. **Pag-ingest ng Data**: Pina-format gamit ang Schema.org ang mga kasalukuyang katalogo ng produkto ng travel website (hal., mga listahan ng flight, paglalarawan ng hotel, mga tour package) o nilo-load ang mga ito sa pamamagitan ng RSS feed. Ini-ingest ng mga tool ng NLWeb ang nakaayos na data na ito, lumilikha ng mga embedding, at iniimbak ang mga ito sa lokal o remote na vector database.
 
-2. **Pagtanong gamit ang Natural na Wika (Tao)**: Bumibisita ang isang gumagamit sa website at imbes na mag-navigate sa mga menu, nagta-type sa chat interface, "Maghanap ng hotel na pamilyang-friendly sa Honolulu na may pool para sa susunod na linggo".
+2. **Tanong sa Natural Language (Tao)**: Binibisita ng isang user ang website at, sa halip na mag-navigate sa mga menu, nagta-type sa interface ng chat ng: "Humanap ka ng pampamilyang hotel sa Honolulu na may swimming pool para sa susunod na linggo".
 
-3. **Pagproseso ng NLWeb**: Tinatanggap ng NLWeb application ang tanong na ito. Ipinapasa nito ang tanong sa isang LLM para sa pag-unawa at sabay nitong hinahanap sa vector database ang mga kaugnay na listing ng hotel.
+3. **Pagproseso ng NLWeb**: Tinatanggap ng NLWeb application ang tanong na ito. Ipinapadala nito ang tanong sa isang LLM para maunawaan ito at sabay na hinahanap sa vector database nito ang mga nauugnay na listahan ng hotel.
 
-4. **Tama at Akmang Resulta**: Tinutulungan ng LLM na bigyang-kahulugan ang mga resulta ng paghahanap mula sa database, tukuyin ang pinakamahusay na tugma base sa mga pamantayan na "family-friendly," "pool," at "Honolulu," at pagkatapos ay inaayos ang tugon sa natural na wika. Mahalagang ang tugon ay tumutukoy sa aktwal na mga hotel mula sa katalogo ng website, iniiwasan ang gawa-gawa na impormasyon.
+4. **Tumpak na mga Resulta**: Tumutulong ang LLM na bigyang-kahulugan ang mga resulta ng paghahanap mula sa database, tukuyin ang pinakamainam na tugma batay sa mga pamantayang "pampamilya," "may swimming pool," at "Honolulu," at pagkatapos ay bumuo ng tugon sa natural language. Higit sa lahat, tumutukoy ang tugon sa mga aktuwal na hotel mula sa katalogo ng website, kaya naiiwasan ang gawa-gawang impormasyon.
 
-5. **Pakikipag-ugnayan ng AI Agent**: Dahil nagsisilbi ang NLWeb bilang MCP server, maaaring kumonekta ang panlabas na AI travel agent sa instance ng NLWeb ng website na ito. Maaari gamitin ng AI agent ang `ask` MCP method upang direktang magtanong sa website: `ask("May mga vegan-friendly ba na restawran sa lugar ng Honolulu na inirerekomenda ng hotel?")`. Ipoproseso ng NLWeb instance ito gamit ang database ng impormasyon ng mga restoran (kung na-load), at magbabalik ng istrakturadong JSON na tugon.
+5. **Pakikipag-ugnayan ng AI Agent**: Dahil nagsisilbi ring MCP server ang NLWeb, maaari ring kumonekta sa instance ng NLWeb ng website na ito ang isang panlabas na AI travel agent. Maaari nang gamitin ng AI agent ang MCP method na `ask` para direktang magtanong sa website: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Ipoproseso ito ng instance ng NLWeb, gamit ang database nito ng impormasyon tungkol sa mga restaurant (kung na-load ito), at magbabalik ng nakaayos na JSON response.
 
-### May Mga Karagdagang Tanong tungkol sa MCP/A2A/NLWeb?
+### Marami Ka Pa Bang Tanong Tungkol sa MCP/A2A/NLWeb?
 
-Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para makipagkilala sa ibang mga nag-aaral, dumalo sa office hours, at masagot ang iyong mga tanong tungkol sa AI Agents.
+Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para makakilala ng iba pang mag-aaral, dumalo sa mga oras ng konsultasyon, at masagot ang mga tanong mo tungkol sa AI Agent.
 
 ## Mga Mapagkukunan
 
-- [MCP para sa mga Baguhan](https://aka.ms/mcp-for-beginners)  
-- [Dokumentasyon ng MCP](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
+- [MCP para sa mga Nagsisimula](https://aka.ms/mcp-for-beginners)  
+- [Mga tool ng Agent Framework MCP](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Lumipat sa MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
 - [NLWeb Repo](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Nakaraang Aralin
 
-[AI Agents sa Produksyon](../10-ai-agents-production/README.md)
+[Mga AI Agent sa Production](../10-ai-agents-production/README.md)
 
 ## Susunod na Aralin
 
-[Context Engineering para sa AI Agents](../12-context-engineering/README.md)
+[Inhinyeriya ng Konteksto para sa mga AI Agent](../12-context-engineering/README.md)
 
 ---
 

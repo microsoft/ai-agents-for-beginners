@@ -1,58 +1,58 @@
-# Mengeksplorasi Microsoft Agent Framework
+# Menjelajahi Microsoft Agent Framework
 
 ![Agent Framework](../../../translated_images/id/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
 ### Pendahuluan
 
-Pelajaran ini akan mencakup:
+Pelajaran ini akan membahas:
 
-- Memahami Microsoft Agent Framework: Fitur Kunci dan Nilai  
-- Mengeksplorasi Konsep Utama Microsoft Agent Framework
-- Pola Lanjutan MAF: Alur Kerja, Middleware, dan Memori
+- Memahami Microsoft Agent Framework: Fitur Utama dan Nilai  
+- Menjelajahi Konsep Utama Microsoft Agent Framework
+- Pola MAF Tingkat Lanjut: Alur kerja, middleware, dan memori
 
 ## Tujuan Pembelajaran
 
 Setelah menyelesaikan pelajaran ini, Anda akan mengetahui cara:
 
-- Membangun Agen AI Siap Produksi menggunakan Microsoft Agent Framework
-- Menerapkan fitur inti Microsoft Agent Framework pada Kasus Penggunaan Agenik Anda
-- Menggunakan pola lanjutan termasuk alur kerja, middleware, dan observabilitas
+- Membangun agen AI siap produksi menggunakan Microsoft Agent Framework
+- Menerapkan fitur inti Microsoft Agent Framework pada kasus penggunaan agentik Anda
+- Menggunakan pola tingkat lanjut, termasuk alur kerja, middleware, dan observabilitas
 
 ## Contoh Kode 
 
-Contoh kode untuk [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) dapat ditemukan di repositori ini di bawah file `xx-python-agent-framework` dan `xx-dotnet-agent-framework`.
+Contoh kode untuk [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) dapat ditemukan di repositori ini dalam file `xx-python-agent-framework` dan `xx-dotnet-agent-framework`.
 
 ## Memahami Microsoft Agent Framework
 
 ![Framework Intro](../../../translated_images/id/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) adalah kerangka kerja terpadu Microsoft untuk membangun agen AI. Ini menawarkan fleksibilitas untuk mengatasi berbagai kasus penggunaan agenik yang luas yang terlihat di lingkungan produksi dan riset termasuk:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) adalah framework terpadu Microsoft untuk membangun agen AI. Framework ini menawarkan fleksibilitas untuk menangani berbagai kasus penggunaan agentik yang ditemukan di lingkungan produksi maupun penelitian, termasuk:
 
-- **Orkestrasi Agen Berurutan** dalam skenario di mana alur kerja langkah demi langkah diperlukan.
-- **Orkestrasi Bersamaan** dalam skenario di mana agen harus menyelesaikan tugas secara bersamaan.
-- **Orkestrasi Grup Chat** dalam skenario di mana agen dapat berkolaborasi bersama dalam satu tugas.
-- **Orkestrasi Penyerahan** dalam skenario di mana agen menyerahkan tugas satu sama lain saat subtugas selesai.
-- **Orkestrasi Magnetik** dalam skenario di mana agen pengelola membuat dan memodifikasi daftar tugas dan menangani koordinasi sub-agen untuk menyelesaikan tugas.
+- **Orkestrasi agen berurutan** dalam skenario yang memerlukan alur kerja langkah demi langkah.
+- **Orkestrasi serentak** dalam skenario yang mengharuskan agen menyelesaikan tugas pada saat yang sama.
+- **Orkestrasi obrolan grup** dalam skenario yang memungkinkan agen berkolaborasi dalam satu tugas.
+- **Orkestrasi serah terima** dalam skenario yang mengharuskan agen menyerahkan tugas satu sama lain saat subtugas selesai.
+- **Orkestrasi magnetik** dalam skenario ketika agen manajer membuat dan memodifikasi daftar tugas serta menangani koordinasi subagen untuk menyelesaikan tugas.
 
-Untuk mengirimkan Agen AI di Produksi, MAF juga menyertakan fitur untuk:
+Untuk menghadirkan Agen AI dalam produksi, MAF juga menyertakan fitur untuk:
 
-- **Observabilitas** melalui penggunaan OpenTelemetry di mana setiap tindakan Agen AI termasuk pemanggilan alat, langkah orkestrasi, alur penalaran, dan pemantauan kinerja melalui dasbor Microsoft Foundry.
-- **Keamanan** dengan hosting agen secara native di Microsoft Foundry yang mencakup kontrol keamanan seperti akses berbasis peran, penanganan data pribadi, dan keamanan konten bawaan.
-- **Ketahanan** karena utas agen dan alur kerja dapat dijeda, dilanjutkan, dan pulih dari kesalahan yang memungkinkan proses berjalan lebih lama.
-- **Kontrol** karena alur kerja manusia dalam loop didukung di mana tugas ditandai memerlukan persetujuan manusia.
+- **Observabilitas** melalui penggunaan OpenTelemetry, tempat setiap tindakan Agen AI—termasuk pemanggilan alat, langkah orkestrasi, alur penalaran, dan pemantauan kinerja—dapat dipantau melalui dasbor Microsoft Foundry.
+- **Keamanan** dengan menghosting agen secara native di Microsoft Foundry, yang mencakup kontrol keamanan seperti akses berbasis peran, penanganan data privat, dan keamanan konten bawaan.
+- **Ketahanan** karena thread dan alur kerja Agen dapat dijeda, dilanjutkan, dan dipulihkan dari kesalahan, sehingga memungkinkan proses berjalan lebih lama.
+- **Kontrol** karena alur kerja dengan manusia dalam proses didukung, sehingga tugas dapat ditandai sebagai memerlukan persetujuan manusia.
 
-Microsoft Agent Framework juga fokus pada interoperabilitas dengan:
+Microsoft Agent Framework juga berfokus pada interoperabilitas dengan cara:
 
-- **Bersifat Cloud-agnostik** - Agen dapat berjalan di kontainer, di tempat (on-prem), dan di berbagai cloud yang berbeda.
-- **Bersifat Provider-agnostik** - Agen dapat dibuat melalui SDK pilihan Anda termasuk Azure OpenAI dan OpenAI
-- **Mengintegrasikan Standar Terbuka** - Agen dapat memanfaatkan protokol seperti Agent-to-Agent (A2A) dan Model Context Protocol (MCP) untuk menemukan dan menggunakan agen serta alat lain.
-- **Plugin dan Konektor** - Koneksi dapat dibuat ke layanan data dan memori seperti Microsoft Fabric, SharePoint, Pinecone, dan Qdrant.
+- **Bersifat agnostik terhadap cloud** - Agen dapat berjalan di dalam kontainer, secara lokal, dan di berbagai cloud.
+- **Bersifat agnostik terhadap penyedia** - Agen dapat dibuat melalui SDK pilihan Anda, termasuk Azure OpenAI dan OpenAI
+- **Mengintegrasikan standar terbuka** - Agen dapat menggunakan protokol seperti Agent-to-Agent(A2A) dan Model Context Protocol (MCP) untuk menemukan dan menggunakan agen serta alat lain.
+- **Plugin dan konektor** - Koneksi dapat dibuat ke layanan data dan memori seperti Microsoft Fabric, SharePoint, Pinecone, dan Qdrant.
 
-Mari lihat bagaimana fitur-fitur ini diterapkan pada beberapa konsep inti Microsoft Agent Framework.
+Mari kita lihat bagaimana fitur-fitur ini diterapkan pada beberapa konsep inti Microsoft Agent Framework.
 
-Jalankan kode Microsoft Agent Framework Anda secara lokal, deploy sebagai agen yang dihosting di Microsoft Foundry, atau hubungkan ke agen prompt Foundry. Menggunakan agen prompt berarti Foundry menjalankan orkestrasi agen tersebut; mengdeploy agen yang dihosting berarti kode Anda mengelola orkestrasi sementara Foundry mengelola hosting. Tinjau [jenis agen Microsoft sekilas di Pelajaran 02](../02-explore-agentic-frameworks/README.md#jenis-agen-microsoft-sekilas) untuk memisahkan pilihan kerangka kerja Anda dari pilihan runtime dan hosting.
+Jalankan kode Microsoft Agent Framework Anda secara lokal, terapkan ke Microsoft Foundry sebagai agen yang dihosting, atau hubungkan ke agen prompt Foundry. Menggunakan agen prompt berarti Foundry menjalankan orkestrasi agen tersebut; menerapkan agen yang dihosting berarti kode Anda mengelola orkestrasi, sementara Foundry mengelola hosting. Tinjau [jenis agen Microsoft secara sekilas di Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) untuk membedakan pilihan framework Anda dari pilihan runtime dan hosting.
 
-## Konsep Kunci Microsoft Agent Framework
+## Konsep Utama Microsoft Agent Framework
 
 ### Agen
 
@@ -60,10 +60,10 @@ Jalankan kode Microsoft Agent Framework Anda secara lokal, deploy sebagai agen y
 
 **Membuat Agen**
 
-Pembuatan agen dilakukan dengan mendefinisikan layanan inferensi (Penyedia LLM),  
-seperangkat instruksi untuk Agen AI ikuti, dan sebuah `name` yang ditugaskan.
-Instal dependensi kursus dan konfigurasi proyek Microsoft Foundry Anda  
-menggunakan [panduan setup kursus](../00-course-setup/README.md) sebelum menjalankan  
+Pembuatan agen dilakukan dengan menentukan layanan inferensi (Penyedia LLM),
+serangkaian instruksi yang harus diikuti Agen AI, dan `name` yang ditetapkan.
+Instal dependensi kursus dan konfigurasikan proyek Microsoft Foundry Anda
+menggunakan [panduan penyiapan kursus](../00-course-setup/README.md) sebelum menjalankan
 contoh-contoh ini.
 
 ```python
@@ -87,7 +87,7 @@ agent = client.as_agent(
 ```
 
 Untuk endpoint Azure OpenAI mandiri, lihat [contoh Azure OpenAI Pelajaran 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-Jika Anda juga menggunakan OpenAI, setel `OPENAI_API_KEY` di lingkungan Anda. `OpenAIChatClient`  
+Jika Anda juga menggunakan OpenAI, atur `OPENAI_API_KEY` di lingkungan Anda. `OpenAIChatClient`
 menggunakan Responses API dan `OpenAIChatCompletionClient` menggunakan Chat Completions API.
 
 ```python
@@ -112,12 +112,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Untuk agen jarak jauh yang menggunakan protokol A2A, lihat [contoh Pelajaran 11 A2A](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+Untuk agen jarak jauh yang menggunakan protokol A2A, lihat [contoh A2A Pelajaran 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **Menjalankan Agen**
 
-Gunakan `agent.run()` untuk mendapatkan respons lengkap. Untuk menerima pembaruan saat tiba,  
-iterasi atas `agent.run(..., stream=True)`.
+Gunakan `agent.run()` untuk mendapatkan respons lengkap. Untuk menerima pembaruan saat tersedia,
+lakukan iterasi pada `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,13 +130,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-Setiap jalankan agen juga dapat memiliki opsi untuk menyesuaikan parameter seperti `max_tokens` yang digunakan agen, `tools` yang dapat dipanggil agen tersebut, dan bahkan `model` sendiri yang digunakan untuk agen.
+Setiap proses agen juga dapat memiliki opsi untuk menyesuaikan parameter, seperti `max_tokens` yang digunakan agen, `tools` yang dapat dipanggil agen tersebut, dan bahkan `model` itu sendiri yang digunakan untuk agen.
 
-Ini berguna dalam kasus di mana model atau alat spesifik dibutuhkan untuk menyelesaikan tugas pengguna.
+Ini berguna dalam kasus yang memerlukan model atau alat tertentu untuk menyelesaikan tugas pengguna.
 
 **Alat**
 
-Alat dapat didefinisikan baik saat mendefinisikan agen:
+Alat dapat ditentukan saat mendefinisikan agen:
 
 ```python
 from typing import Annotated
@@ -169,9 +169,9 @@ print(result.text)
 
 **Sesi Agen**
 
-Gunakan `agent.create_session()` dan teruskan sesi yang sama ke setiap jalankan untuk menjaga  
-status percakapan antar giliran. Jalankan tanpa sesi tidak berbagi konteks  
-dengan jalankan berikutnya.
+Gunakan `agent.create_session()` dan teruskan sesi yang sama ke setiap proses untuk menjaga
+status percakapan antar giliran. Proses tanpa sesi tidak berbagi konteks
+dengan proses berikutnya.
 
 ```python
 session = agent.create_session()
@@ -180,7 +180,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-Anda kemudian dapat melakukan serialisasi sesi untuk menyimpannya guna digunakan nanti:
+Anda kemudian dapat membuat serial sesi untuk menyimpannya agar dapat digunakan nanti:
 
 ```python
 from agent_framework import AgentSession
@@ -191,13 +191,13 @@ resumed_session = AgentSession.from_dict(saved_session)
 
 **Middleware Agen**
 
-Agen berinteraksi dengan alat dan LLM untuk menyelesaikan tugas pengguna. Dalam skenario tertentu, kita ingin mengeksekusi atau melacak di antara interaksi tersebut. Middleware agen memungkinkan kita melakukan ini melalui:
+Agen berinteraksi dengan alat dan LLM untuk menyelesaikan tugas pengguna. Dalam skenario tertentu, kita ingin menjalankan atau melacak interaksi yang terjadi di antaranya. Middleware agen memungkinkan kita melakukannya melalui:
 
 *Middleware Fungsi*
 
-Middleware ini memungkinkan kita mengeksekusi sebuah aksi di antara agen dan fungsi/alat yang akan dipanggilnya. Contoh penggunaannya adalah ketika Anda ingin melakukan pencatatan pada panggilan fungsi.
+Middleware ini memungkinkan kita menjalankan tindakan di antara agen dan fungsi/alat yang akan dipanggilnya. Contoh penggunaannya adalah ketika Anda ingin mencatat pemanggilan fungsi.
 
-Dalam kode di bawah, `next` mendefinisikan apakah middleware berikutnya atau fungsi sebenarnya yang harus dipanggil.
+Dalam kode di bawah, `next` menentukan apakah middleware berikutnya atau fungsi sebenarnya yang harus dipanggil.
 
 ```python
 async def logging_function_middleware(
@@ -217,9 +217,9 @@ async def logging_function_middleware(
 
 *Middleware Chat*
 
-Middleware ini memungkinkan kita mengeksekusi atau mencatat sebuah aksi di antara agen dan permintaan di antara LLM.
+Middleware ini memungkinkan kita menjalankan atau mencatat tindakan di antara agen dan permintaan ke LLM.
 
-Ini berisi informasi penting seperti `messages` yang dikirim ke layanan AI.
+Middleware ini berisi informasi penting seperti `messages` yang dikirim ke layanan AI.
 
 ```python
 async def logging_chat_middleware(
@@ -240,7 +240,7 @@ async def logging_chat_middleware(
 
 **Memori Agen**
 
-Seperti yang dibahas dalam pelajaran `Agentic Memory`, memori adalah elemen penting untuk memungkinkan agen beroperasi dengan konteks yang berbeda. MAF menawarkan beberapa jenis memori yang berbeda:
+Seperti yang dibahas dalam pelajaran `Agentic Memory`, memori merupakan unsur penting yang memungkinkan agen beroperasi dalam konteks yang berbeda. MAF menawarkan beberapa jenis memori:
 
 *Penyimpanan Dalam Memori*
 
@@ -253,7 +253,7 @@ response = await agent.run("Hello, I am here to help you book travel. Where woul
 
 *Pesan Persisten*
 
-Memori ini digunakan saat menyimpan riwayat percakapan di berbagai sesi. Ini didefinisikan menggunakan `chat_message_store_factory`:
+Memori ini digunakan untuk menyimpan riwayat percakapan di berbagai sesi. Memori ini ditentukan menggunakan `chat_message_store_factory`:
 
 ```python
 from agent_framework import ChatMessageStore
@@ -294,7 +294,7 @@ agent = ChatAgent(
 
 **Observabilitas Agen**
 
-Observabilitas penting untuk membangun sistem agenik yang dapat diandalkan dan mudah dipelihara. MAF terintegrasi dengan OpenTelemetry untuk menyediakan pelacakan dan pengukur untuk observabilitas yang lebih baik.
+Observabilitas penting untuk membangun sistem agentik yang andal dan mudah dipelihara. MAF terintegrasi dengan OpenTelemetry untuk menyediakan pelacakan dan metrik demi meningkatkan observabilitas.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,21 +310,21 @@ counter.add(1, {"key": "value"})
 
 ### Alur Kerja
 
-MAF menawarkan alur kerja yang merupakan langkah yang telah didefinisikan sebelumnya untuk menyelesaikan tugas dan mencakup agen AI sebagai komponen dalam langkah tersebut.
+MAF menawarkan alur kerja yang terdiri dari langkah-langkah yang telah ditentukan untuk menyelesaikan tugas dan menyertakan agen AI sebagai komponen dalam langkah-langkah tersebut.
 
-Alur kerja tersusun dari berbagai komponen yang memungkinkan kontrol alur yang lebih baik. Alur kerja juga memungkinkan **orkestrasi multi-agen** dan **checkpointing** untuk menyimpan status alur kerja.
+Alur kerja terdiri dari berbagai komponen yang memungkinkan kontrol alur yang lebih baik. Alur kerja juga mendukung **orkestrasi multi-agen** dan **checkpointing** untuk menyimpan status alur kerja.
 
-Komponen inti dari alur kerja adalah:
+Komponen inti alur kerja adalah:
 
-**Executor**
+**Eksekutor**
 
-Executor menerima pesan input, melaksanakan tugas yang ditugaskan, lalu menghasilkan pesan output. Ini menggerakkan alur kerja maju menuju penyelesaian tugas yang lebih besar. Executor bisa berupa agen AI atau logika khusus.
+Eksekutor menerima pesan masukan, menjalankan tugas yang ditetapkan, lalu menghasilkan pesan keluaran. Hal ini mendorong alur kerja menuju penyelesaian tugas yang lebih besar. Eksekutor dapat berupa agen AI atau logika kustom.
 
-**Edges**
+**Tepi**
 
-Edges digunakan untuk mendefinisikan alur pesan dalam sebuah alur kerja. Ini dapat berupa:
+Tepi digunakan untuk menentukan alur pesan dalam alur kerja. Tepi dapat berupa:
 
-*Edges Langsung* - Koneksi satu-ke-satu sederhana antara executor:
+*Tepi Langsung* - Koneksi sederhana satu-ke-satu di antara eksekutor:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -335,67 +335,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Edges Kondisional* - Diaktifkan setelah kondisi tertentu terpenuhi. Misalnya, ketika kamar hotel tidak tersedia, executor dapat menyarankan opsi lain.
+*Tepi Bersyarat* - Diaktifkan setelah kondisi tertentu terpenuhi. Misalnya, ketika kamar hotel tidak tersedia, eksekutor dapat menyarankan opsi lain.
 
-*Edges Switch-case* - Mengarahkan pesan ke executor berbeda berdasarkan kondisi yang ditentukan. Misalnya jika pelanggan perjalanan memiliki akses prioritas dan tugasnya akan ditangani melalui alur kerja lain.
+*Tepi Switch-case* - Merutekan pesan ke eksekutor yang berbeda berdasarkan kondisi yang ditentukan. Misalnya, jika pelanggan perjalanan memiliki akses prioritas, tugas mereka akan ditangani melalui alur kerja lain.
 
-*Edges Fan-out* - Mengirim satu pesan ke banyak target.
+*Tepi Fan-out* - Mengirim satu pesan ke beberapa target.
 
-*Edges Fan-in* - Mengumpulkan banyak pesan dari executor berbeda dan mengirim ke satu target.
+*Tepi Fan-in* - Mengumpulkan beberapa pesan dari eksekutor yang berbeda dan mengirimkannya ke satu target.
 
-**Event**
+**Peristiwa**
 
-Untuk memberikan observabilitas lebih baik pada alur kerja, MAF menawarkan event bawaan untuk eksekusi termasuk:
+Untuk memberikan observabilitas yang lebih baik pada alur kerja, MAF menawarkan peristiwa bawaan untuk eksekusi, termasuk:
 
 - `WorkflowStartedEvent`  - Eksekusi alur kerja dimulai
-- `WorkflowOutputEvent` - Alur kerja menghasilkan output
+- `WorkflowOutputEvent` - Alur kerja menghasilkan keluaran
 - `WorkflowErrorEvent` - Alur kerja mengalami kesalahan
-- `ExecutorInvokeEvent`  - Executor mulai memproses
-- `ExecutorCompleteEvent`  - Executor selesai memproses
-- `RequestInfoEvent` - Permintaan dibuat
+- `ExecutorInvokeEvent`  - Eksekutor mulai memproses
+- `ExecutorCompleteEvent`  -  Eksekutor selesai memproses
+- `RequestInfoEvent` - Permintaan dikeluarkan
 
-## Pola Lanjutan MAF
+## Pola MAF Tingkat Lanjut
 
-Bagian di atas membahas konsep kunci Microsoft Agent Framework. Saat Anda membangun agen yang lebih kompleks, berikut beberapa pola lanjutan yang perlu dipertimbangkan:
+Bagian-bagian di atas membahas konsep utama Microsoft Agent Framework. Saat Anda membangun agen yang lebih kompleks, berikut beberapa pola tingkat lanjut yang perlu dipertimbangkan:
 
-- **Kombinasi Middleware**: Merangkai beberapa penangan middleware (logging, otentikasi, pembatasan laju) menggunakan middleware fungsi dan chat untuk kontrol halus atas perilaku agen.
-- **Checkpointing Alur Kerja**: Gunakan event alur kerja dan serialisasi untuk menyimpan dan melanjutkan proses agen yang berjalan lama.
-- **Seleksi Alat Dinamis**: Gabungkan RAG atas deskripsi alat dengan pendaftaran alat MAF untuk menyajikan hanya alat relevan per kueri.
-- **Penyerahan Multi-Agen**: Gunakan edges alur kerja dan routing kondisional untuk mengorkestrasi penyerahan antar agen khusus.
+- **Komposisi Middleware**: Rangkai beberapa penangan middleware (pencatatan, autentikasi, pembatasan laju) menggunakan middleware fungsi dan chat untuk mengontrol perilaku agen secara terperinci.
+- **Checkpointing Alur Kerja**: Gunakan peristiwa alur kerja dan serialisasi untuk menyimpan dan melanjutkan proses agen yang berjalan lama.
+- **Pemilihan Alat Dinamis**: Gabungkan RAG pada deskripsi alat dengan pendaftaran alat MAF agar hanya alat yang relevan untuk setiap kueri yang ditampilkan.
+- **Serah Terima Multi-Agen**: Gunakan tepi alur kerja dan perutean bersyarat untuk mengorkestrasi serah terima di antara agen khusus.
 
-## Hosting Agen LangChain / LangGraph di Microsoft Foundry
+## Menghosting Agen LangChain / LangGraph di Microsoft Foundry
 
-Microsoft Agent Framework adalah **interoperabel framework** — Anda tidak terbatas pada agen yang ditulis dengan MAF. Jika Anda sudah memiliki agen yang dibuat dengan **LangChain** atau **LangGraph**, Anda dapat menjalankannya sebagai **agen hosted Microsoft Foundry** sehingga Foundry mengelola runtime, sesi, penskalaan, identitas, dan endpoint protokol untuk Anda, sementara logika agen Anda tetap di LangGraph.
+Microsoft Agent Framework **interoperabel dengan framework lain** — Anda tidak terbatas pada agen yang ditulis dengan MAF. Jika Anda sudah memiliki agen yang dibuat dengan **LangChain** atau **LangGraph**, Anda dapat menjalankannya sebagai **agen yang dihosting Microsoft Foundry** sehingga Foundry mengelola runtime, sesi, penskalaan, identitas, dan endpoint protokol untuk Anda, sementara logika agen Anda tetap berada di LangGraph.
 
-Ini dilakukan dengan paket `langchain_azure_ai.agents.hosting`, yang mengekspose grafik LangGraph yang terkompilasi melalui protokol yang sama yang digunakan agen hosted Foundry.
+Hal ini dilakukan dengan paket `langchain_azure_ai.agents.hosting`, yang mengekspos graf LangGraph terkompilasi melalui protokol yang sama dengan yang digunakan agen yang dihosting Foundry.
 
-**1. Instal hosting extra:**
+**1. Instal ekstensi hosting:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-Extra `hosting` menginstal perpustakaan protokol Foundry: `azure-ai-agentserver-responses` (endpoint kompatibel OpenAI `/responses`) dan `azure-ai-agentserver-invocations` (endpoint generik `/invocations`).
+Ekstensi `hosting` menginstal pustaka protokol Foundry: `azure-ai-agentserver-responses` (endpoint `/responses` yang kompatibel dengan OpenAI) dan `azure-ai-agentserver-invocations` (endpoint `/invocations` generik).
 
 **2. Pilih protokol hosting:**
 
-| Protokol | Kelas Host | Endpoint | Gunakan saat |
+| Protokol | Kelas host | Endpoint | Gunakan ketika |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Anda ingin chat kompatibel OpenAI, streaming, riwayat respons, dan threading percakapan — default yang direkomendasikan untuk agen percakapan. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Anda membutuhkan bentuk JSON khusus, endpoint gaya webhook, atau pemrosesan non-percakapan. |
+| **Responses** | `ResponsesHostServer` | `/responses` | Anda menginginkan obrolan yang kompatibel dengan OpenAI, streaming, riwayat respons, dan threading percakapan — pilihan bawaan yang direkomendasikan untuk agen percakapan. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Anda memerlukan struktur JSON kustom, endpoint bergaya webhook, atau pemrosesan nonpercakapan. |
 
-Karena **Responses API adalah API utama untuk pengembangan agen di Foundry**, mulai dengan `ResponsesHostServer` untuk sebagian besar agen.
+Karena **Responses API adalah API utama untuk pengembangan bergaya agen di Foundry**, mulailah dengan `ResponsesHostServer` untuk sebagian besar agen.
 
-**3. Konfigurasi variabel lingkungan** (`az login` dulu agar `DefaultAzureCredential` bisa mengautentikasi):
+**3. Konfigurasikan variabel lingkungan** (`az login` terlebih dahulu agar `DefaultAzureCredential` dapat melakukan autentikasi):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Saat agen nanti berjalan sebagai agen hosted di Foundry, platform secara otomatis menyuntikkan `FOUNDRY_PROJECT_ENDPOINT`.
+Saat agen nantinya dijalankan sebagai agen yang dihosting di Foundry, platform akan menyisipkan `FOUNDRY_PROJECT_ENDPOINT` secara otomatis.
 
-**4. Ekspose agen LangGraph melalui protokol Responses:**
+**4. Ekspos agen LangGraph melalui protokol Responses:**
 
 ```python
 import os
@@ -439,26 +439,26 @@ Jalankan secara lokal dengan `python main.py`, lalu kirim permintaan Responses k
 
 **Perilaku utama:**
 
-- **Percakapan**: Klien melanjutkan percakapan dengan melewatkan `previous_response_id` atau ID `conversation`. Jika grafik Anda dikompilasi dengan checkpointer LangGraph, Foundry menyimpan status percakapan ke checkpoint (gunakan checkpointer tahan lama di produksi; `MemorySaver` cukup untuk pengujian lokal).
-- **Human-in-the-loop**: Jika grafik Anda menggunakan LangGraph `interrupt()`, `ResponsesHostServer` menampilkan interrupt yang tertunda sebagai item `function_call` / `mcp_approval_request` Responses, dan klien melanjutkan dengan `function_call_output` / `mcp_approval_response` yang cocok.
-- **Deploy ke Foundry**: Gunakan Azure Developer CLI — `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (lokal, membutuhkan Docker), lalu `azd provision` dan `azd deploy`. Deploy agen hosted membutuhkan peran **Foundry Project Manager**.
+- **Percakapan**: Klien melanjutkan percakapan dengan meneruskan `previous_response_id` atau ID `conversation`. Jika graf Anda dikompilasi dengan checkpointer LangGraph, Foundry mengaitkan status percakapan dengan checkpoint (gunakan checkpointer persisten di produksi; `MemorySaver` cukup untuk pengujian lokal).
+- **Manusia dalam proses**: Jika graf Anda menggunakan LangGraph `interrupt()`, `ResponsesHostServer` menampilkan interupsi yang tertunda sebagai item Responses `function_call` / `mcp_approval_request`, dan klien melanjutkan dengan `function_call_output` / `mcp_approval_response` yang cocok.
+- **Terapkan ke Foundry**: Contoh `ResponsesHostServer` lokal ini bukanlah templat deployment Foundry. Untuk deployment yang sebenarnya, ikuti [panduan mulai cepat agen yang dihosting](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent) terbaru, pilih jalur LangChain/LangGraph, dan gunakan [contoh agen yang dihosting Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) yang terpelihara. Deployment memerlukan peran **Foundry Project Manager** dan prasyarat proyek tambahan; tinjau templat sebelum menyediakan sumber daya.
 
-Versi runnable dari contoh ini tersedia di [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Untuk panduan lengkap (protokol Invocations, skema permintaan kustom, dan pemecahan masalah), lihat [Host LangGraph agents as Foundry hosted agents](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+Versi lokal yang dapat dijalankan dari contoh ini tersedia di [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Untuk panduan lengkap hosting LangGraph, termasuk protokol Invocations, skema permintaan kustom, dan pemecahan masalah, lihat [Host LangGraph agents as Foundry hosted agents](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## Contoh Kode 
 
-Contoh kode untuk Microsoft Agent Framework dapat ditemukan di repositori ini di bawah file `xx-python-agent-framework` dan `xx-dotnet-agent-framework`.
+Contoh kode untuk Microsoft Agent Framework dapat ditemukan di repositori ini dalam file `xx-python-agent-framework` dan `xx-dotnet-agent-framework`.
 
-## Punya Pertanyaan Lebih Lanjut Tentang Microsoft Agent Framework?
+## Punya Pertanyaan Lain tentang Microsoft Agent Framework?
 
-Bergabunglah dengan [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pelajar lain, menghadiri jam kantor, dan mendapatkan jawaban atas pertanyaan AI Agents Anda.
+Bergabunglah dengan [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pelajar lain, menghadiri jam konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang AI Agents.
 ## Pelajaran Sebelumnya
 
 [Memori untuk AI Agents](../13-agent-memory/README.md)
 
 ## Pelajaran Berikutnya
 
-[Membangun Computer Use Agents (CUA)](../15-browser-use/README.md)
+[Membangun Agen Penggunaan Komputer (CUA)](../15-browser-use/README.md)
 
 ---
 

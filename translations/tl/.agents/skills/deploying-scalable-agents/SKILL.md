@@ -1,108 +1,94 @@
 ---
 name: deploying-scalable-agents
 license: MIT
-description: 'Dalhin ang isang gumaganang prototype ng agent sa isang scalable, observable
-  na production deployment sa Microsoft Foundry. Saklaw nito ang mga deployment pattern
-  (client-hosted, hosted agents, agent workflows), ang lifecycle ng agent, model routing,
-  response caching, evaluation gates, human-in-the-loop approval, observability gamit
-  ang OpenTelemetry, cost optimisation, at smoke-testing ng mga deployed na agent
-  gamit ang AI Smoke Test action. Batay sa Lesson 16 ng AI Agents for Beginners. GAMITIN
-  PARA SA: pag-deploy ng agent sa production, pag-scale ng agent, Microsoft Foundry
-  hosted agent, Foundry Agent Service, model routing, response caching, evaluation
-  gate, release gate, human approval workflow, agent observability, agent tracing,
-  agent cost optimisation, smoke test ng hosted agent, production customer support
-  agent. HUWAG GAMITIN PARA SA: pagbuo ng iyong unang agent (simulan sa Lesson 01),
-  pagpapatakbo ng mga agent nang lokal sa device (gamitin ang local-ai-agents / Lesson
-  17), Azure infrastructure provisioning na hindi kaugnay sa mga agent, mga deployment
-  target na hindi sa Foundry.'
 ---
-# Pag-deploy ng Scalable Agents gamit ang Microsoft Foundry
+# Pag-deploy ng mga Nasusukat na Agent gamit ang Microsoft Foundry
 
-> Kasamang kakayahan para sa [Lesson 16 – Deploying Scalable Agents](../../../16-deploying-scalable-agents/README.md).
-> Gamitin ito upang tulungan ang isang nag-aaral na mailipat ang isang agent mula prototype patungo sa scalable, maa-obserbahang
-> production deployment. Ibatay ang bawat rekomendasyon sa nilalaman ng aralin at
-> ang runnable notebook; huwag mag-imbento ng Foundry APIs.
+> Kasamang skill para sa [Aralin 16 – Pag-de-deploy ng mga Nasusukat na Agent](../../../16-deploying-scalable-agents/README.md).
+> Gamitin ito para tulungan ang isang mag-aaral na ilipat ang isang agent mula sa prototype tungo sa isang nasusukat at naoobserbahang
+> deployment sa produksyon. Ibatay ang bawat rekomendasyon sa nilalaman ng aralin at
+> sa notebook na maaaring patakbuhin; huwag mag-imbento ng mga Foundry API.
 
 ## Mga Trigger
 
-I-activate ang kakayahang ito kapag nais ng nag-aaral na:
-- I-deploy ang isang agent sa Microsoft Foundry bilang **hosted agent** at gawing may bersyon/na-o-obserbahan.
-- Piliin sa pagitan ng **client-hosted, hosted-agent, at agent-workflow** na deployment patterns.
-- Magdagdag ng **model routing**, **response caching**, o **bounded concurrency** upang kontrolin ang latency at gastos.
-- Magdagdag ng **evaluation gate** upang hindi maipadala ang isang masamang bersyon ng agent.
-- Maglagay ng hakbang ng **human-in-the-loop approval** para sa mga aksyon na may mataas na panganib.
-- Instrumentuhan ang isang agent ng **OpenTelemetry** tracing para sa production observability.
-- **Smoke-test** ang isang na-deploy na agent bilang mabilis na gate pagkatapos i-deploy.
+I-activate ang skill na ito kapag nais ng isang mag-aaral na:
+- Mag-deploy ng agent sa Microsoft Foundry bilang **naka-host na agent** at bigyan ito ng bersyon/obserbabilidad.
+- Pumili sa pagitan ng mga pattern ng deployment na **naka-host sa client, naka-host na agent, at workflow ng agent**.
+- Magdagdag ng **pagruruta ng modelo**, **pag-cache ng mga tugon**, o **limitadong concurrency** para kontrolin ang latency at gastos.
+- Magdagdag ng **evaluation gate** para hindi mailabas ang hindi magandang bersyon ng agent.
+- Magdagdag ng hakbang na **pag-apruba na may taong kasangkot** para sa mga aksyong may mataas na panganib.
+- Lagyan ng instrumentasyon ang isang agent gamit ang tracing ng **OpenTelemetry** para sa obserbabilidad sa produksyon.
+- **Magsagawa ng smoke test** sa isang na-deploy na agent bilang mabilis na gate pagkatapos ng deployment.
 
 ## Pangunahing mental model
 
-Ang production agent ay karamihang operational skeleton *sa paligid* ng modelo (~80%),
-hindi ang mismong modelo. Iugnay ang bawat rekomendasyon sa isa sa mga concern na ito:
+Karamihan sa isang production agent ay ang operational skeleton *sa paligid* ng modelo (~80%),
+hindi ang modelo mismo. Iugnay ang bawat rekomendasyon sa isa sa mga usaping ito:
 
-| Concern | Prototype → Production |
+| Usapin | Prototype → Produksyon |
 |---------|------------------------|
-| Hosting | notebook → versioned hosted service |
-| Identity | iyong `az login` → managed identity + scoped RBAC |
-| State | in-memory → externalised thread/memory store |
-| Failure | traceback → retries, fallbacks, alerts |
-| Cost | "ilang sentimo" → sinubaybayan, nai-route, na-cache, nabadyet |
-| Quality | eyeballing → automated evaluation gate |
-| Trust | ikaw ang pumapahintulot → policy + human-in-the-loop |
+| Pagho-host | notebook → naka-bersyong naka-host na serbisyo |
+| Pagkakakilanlan | iyong `az login` → pinamamahalaang pagkakakilanlan + may-saklaw na RBAC |
+| Estado | nasa memorya → inilabas sa panlabas na thread/memory store |
+| Pagkabigo | traceback → mga retry, fallback, alerto |
+| Gastos | "ilang sentimo" → sinusubaybayan, niruruta, naka-cache, binadyetan |
+| Kalidad | pagsusuri ng tao → awtomatikong evaluation gate |
+| Tiwala | ikaw ang nag-aapruba → patakaran + taong kasangkot sa proseso |
 
-## Mga deployment pattern (pumili ng isa, o pagsamahin)
+## Mga pattern ng deployment (pumili ng isa, o pagsamahin)
 
-1. **Client-hosted** — tumatakbo ang reasoning loop sa iyong proseso. Pinakamataas na kontrol; ikaw ang may-ari ng scaling/state.
-2. **Hosted agent (Foundry Agent Service)** — ang Foundry ang nagho-host ng loop, nag-iimbak ng mga thread, nagpapatupad ng RBAC/content safety, ipinapakita ang agent sa portal. Mas kaunting kontrol, mas kaunting operational surface.
-3. **Agent workflow** — maraming agents/tools na pinagsama sa isang graph na may branching, approval nodes, at durable checkpoints.
+1. **Naka-host sa client** — tumatakbo ang reasoning loop sa proseso mo. Pinakamalaking kontrol; ikaw ang bahala sa pag-scale/estado.
+2. **Naka-host na agent (Foundry Agent Service)** — Foundry ang nagho-host ng loop, nag-iimbak ng mga thread, nagpapatupad ng RBAC/kaligtasan ng nilalaman, at ipinapakita ang agent sa portal. Mas kaunti ang kontrol, mas maliit ang bahaging kailangang patakbuhin.
+3. **Workflow ng agent** — pinagsasama-sama ang maraming agent/tool sa isang graph na may branching, mga approval node, at matitibay na checkpoint.
 
-## Lifecycle (ang loop na nagpapadala ng agent)
+## Siklo ng buhay (ang loop na naglalabas ng agent)
 
 `create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
-**Ang offline evaluation ay isang gate, hindi lamang panghuli** — hindi maipapadala ang isang bersyon
-maliban kung ito ay pumasa sa threshold. Ang online observability ay nagbibigay ng totoong pagkabigo pabalik
-sa offline test set.
+**Gate ang offline na pagsusuri, hindi pahabol na bagay** — hindi ilalabas ang isang bersyon
+hangga't hindi nito naaabot ang threshold. Ibinabalik ng online na obserbabilidad ang mga tunay na pagkabigo
+sa offline na test set.
 
-## Mga scaling at cost lever (sa priority na pagkakasunod)
+## Mga paraan para mag-scale at magtipid (ayon sa prayoridad)
 
-1. **Tamang laki ng modelo** — gamitin ang pinakamaliit na modelo na pumapasa sa evaluation gate.
-2. **Route ayon sa complexity** — maliit/mabilis na modelo para sa mga simpleng kahilingan, malaking modelo para sa totoong pag-iisip (DIY classifier o Foundry Model Router).
-3. **Cache** — paglingkuran ang mga halos magkakahiwang kahilingan nang walang model call.
-4. **Stateless design + bounded concurrency** — gawing external ang estado; ulitin na may backoff.
+1. **Piliin ang tamang laki ng modelo** — gamitin ang pinakamaliit na modelong pumapasa sa evaluation gate.
+2. **Magruta batay sa pagiging komplikado** — maliit/mabilis na modelo para sa mga simpleng kahilingan, malaking modelo para sa tunay na pangangatwiran (DIY classifier o Foundry Model Router).
+3. **Mag-cache** — tugunan ang halos magkaparehong mga kahilingan nang hindi tumatawag sa modelo.
+4. **Disenyong walang estado + limitadong concurrency** — ilabas ang estado sa panlabas na imbakan; mag-retry nang may backoff.
 
-## Mga pangunahing pattern na dapat tularan
+## Mahahalagang pattern na dapat gayahin
 
-Ituro sa nag-aaral ang mga ito mula sa notebook
+Ituro sa mag-aaral ang mga ito mula sa notebook
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Request handler**: cache → route ayon complexity → trace span → patakbuhin → cache.
-- **Evaluation gate**: iskor ang offline test set; ibalik ang `pass_rate >= threshold` at mag-deploy lamang kung totoo.
-- **Human approval**: `@tool(approval_mode="always_require")` para sa mga aksyon tulad ng malalaking refund.
-- **Tracing**: balutin ang bawat kahilingan sa `tracer.start_as_current_span(...)` at itakda ang attributes tulad ng `routed.model`, `customer.id`.
+- **Handler ng kahilingan**: cache → ruta ayon sa pagiging komplikado → trace span → patakbuhin → cache.
+- **Evaluation gate**: bigyan ng score ang offline na test set; ibalik ang `pass_rate >= threshold` at mag-deploy lamang kung true.
+- **Pag-apruba ng tao**: `@tool(approval_mode="always_require")` para sa mga aksyong gaya ng malalaking refund.
+- **Tracing**: balutin ang bawat kahilingan sa `tracer.start_as_current_span(...)` at magtakda ng mga attribute gaya ng `routed.model`, `customer.id`.
 
-## Pagsusuri ng smoke test para sa na-deploy na agent
+## Pagsasagawa ng smoke test sa na-deploy na agent
 
-Pagkatapos i-deploy, tiyaking sasagot talaga ang endpoint (ang berdeng deploy ay maaaring
-maging tahimik pa rin). Gamitin ang [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-action sa pamamagitan ng [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-na may katalogo sa [`tests/`](../../../tests/README.md). Ang runner ay ipinapadala ang bawat
-prompt sa `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
-at nagsusuri sa text ng reply. Kailangang mayroong **Azure AI User** role ang identity sa
-saklaw ng Foundry project; ang token audience ay dapat `https://ai.azure.com/`.
+Pagkatapos mag-deploy, tiyaking talagang sumasagot ang endpoint (maaari pa ring hindi tumugon
+ang isang deployment na may berdeng status). Gamitin ang aksyong [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+sa pamamagitan ng [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+kasama ang katalogo sa [`tests/`](../../../tests/README.md). Nagpapadala ang runner ng POST sa bawat
+prompt papunta sa `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+at nagsusuri ng mga pahayag sa teksto ng tugon. Gamitin ang **Foundry Agent Consumer** sa agent, o
+sa proyekto kung maraming agent. Humiling ng token para sa audience ng Foundry.
 
-I-layer ang mga gate: **smoke test** (maaabot/sumasagot, sa bawat deploy) → **offline
-evaluation** (sapat na maganda para ipadala, bago i-promote) → **online evaluation** (paano
-ang takbo nito sa aktwal, patuloy).
+Ayusin ang mga gate ayon sa antas: **smoke test** (naaabot/sumasagot, sa bawat deployment) → **offline na
+pagsusuri** (sapat ang ganda para ilabas, bago i-promote) → **online na pagsusuri** (kumusta
+ang takbo nito sa aktuwal na paggamit, tuloy-tuloy).
 
-## Mga kontrol ng enterprise
+## Mga kontrol para sa enterprise
 
-- **RBAC**: bigyan ang bawat hosted agent ng managed identity na may pinakamababang pribilehiyo.
-- **MCP sa production**: ituring ang bawat MCP server bilang hindi pinagkakatiwalaang hangganan — i-pin ang bersyon, tukuyin ang identity nito, i-validate ang mga output, limitahan ang rate, huwag kailanman mag-expose ng mga lihim.
+- **RBAC**: bigyan ang bawat naka-host na agent ng pinamamahalaang pagkakakilanlang may pinakamababang kinakailangang pribilehiyo.
+- **MCP sa produksyon**: ituring ang bawat MCP server bilang hangganang hindi pinagkakatiwalaan — i-pin ang bersyon, limitahan ang saklaw ng pagkakakilanlan nito, patunayan ang mga output, limitahan ang rate, huwag kailanman ilantad ang mga lihim.
 
 ## Mga pananggalang para sa assistant
 
-- Mas paboran ang canonical na `FoundryChatClient(...)` + `provider.as_agent(...)` pattern na ginagamit sa buong kurso.
-- Huwag mangako ng live-Azure na resulta na hindi mo pa naverify; irekomenda ang smoke-test workflow upang kumpirmahin ang deployment.
-- Panatilihing magkasama ang payo sa evaluation at cost: ang evaluation ang nagtatakda ng kalidad na minimum, habang ang routing/caching ang nagkokontrol ng gastos malapit sa limitasyong iyon.
+- Mas piliin ang kanonikal na pattern na `FoundryChatClient(...)` + `provider.as_agent(...)` na ginagamit sa buong kurso.
+- Huwag mangako ng mga resulta mula sa live na Azure na hindi mo pa napatutunayan; irekomenda ang workflow ng smoke test para kumpirmahin ang deployment.
+- Panatilihing magkaugnay ang payo tungkol sa pagsusuri at gastos: itinatakda ng pagsusuri ang pinakamababang antas ng kalidad, habang pinananatiling malapit sa antas na iyon ang gastos sa pamamagitan ng pagruruta/pag-cache.
 
 ---
 

@@ -1,153 +1,153 @@
-[![Intro to AI Agents](../../../translated_images/tl/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Panimula sa mga Ahente ng AI](../../../translated_images/tl/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
 > _(I-click ang larawan sa itaas para panoorin ang video para sa araling ito)_
 
-# Panimula sa mga AI Agents at mga Kaso ng Paggamit ng Agent
+# Panimula sa mga Ahente ng AI at mga Gamit ng Ahente
 
-Maligayang pagdating sa kursong **AI Agents para sa mga Nagsisimula**! Ang kursong ito ay nagbibigay sa iyo ng pundamental na kaalaman — at tunay na gumaganang code — upang magsimulang bumuo ng AI Agents mula sa simula.
+Maligayang pagdating sa kursong **Mga Ahente ng AI para sa mga Baguhan**! Ibibigay sa iyo ng kursong ito ang mga pundasyong kaalaman — at gumaganang code — para simulan ang pagbuo ng mga Ahente ng AI mula sa simula.
 
-Halika at kumustahin ang <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord Community</a> — puno ito ng mga nag-aaral at tagabuo ng AI na masayang sumagot sa mga tanong.
+Halina't bumati sa <a href="https://discord.gg/kzRShWzttr" target="_blank">Komunidad ng Azure AI sa Discord</a> — puno ito ng mga mag-aaral at tagabuo ng AI na handang sumagot sa mga tanong.
 
-Bago tayo tumalon sa paggawa, tiyakin muna nating nauunawaan natin kung ano ang AI Agent *at* kung kailan ito angkop gamitin.
+Bago tayo magsimulang bumuo, tiyakin muna nating tunay nating nauunawaan kung ano *ang* isang Ahente ng AI at kung kailan makabubuting gumamit nito.
 
 ---
 
 ## Panimula
 
-Tatalakayin sa araling ito:
+Tatalakayin sa araling ito ang:
 
-- Ano ang mga AI Agents, at ang iba't ibang uri na umiiral
-- Anong uri ng mga gawain ang pinakaangkop sa AI Agents
-- Ang mga pangunahing bahagi na gagamitin mo sa pagdisenyo ng isang Agentic na solusyon
+- Ano ang mga Ahente ng AI, at anu-anong uri ng mga ito ang mayroon
+- Anong mga uri ng gawain ang pinakaangkop para sa mga Ahente ng AI
+- Ang mga pangunahing bahagi na gagamitin mo sa pagdidisenyo ng isang solusyong Agentic
 
 ## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng araling ito, dapat kang makakaya:
+Sa pagtatapos ng araling ito, dapat ay kaya mong:
 
-- Ipaliwanag kung ano ang AI Agent at paano ito naiiba sa karaniwang AI na solusyon
-- Malaman kung kailan gagamit ng AI Agent (at kung kailan hindi)
-- Gumuhit ng pangunahing disenyo ng Agentic na solusyon para sa isang totoong problema
-
----
-
-## Pagpapakilala sa Mga AI Agents at Uri ng Mga AI Agents
-
-### Ano ang Mga AI Agents?
-
-Narito ang isang simpleng paraan upang isipin ito:
-
-> **Ang mga AI Agents ay mga sistema na nagpapahintulot sa Malalaking Modelo ng Wika (LLMs) na talagang *gawin ang mga bagay* — sa pamamagitan ng pagbibigay sa kanila ng mga kasangkapan at kaalaman para kumilos sa mundo, hindi lang basta sumagot sa mga prompt.**
-
-Unawain natin ito nang mas mabuti:
-
-- **Sistema** — Ang AI Agent ay hindi lang isang bagay. Ito ay isang koleksyon ng mga bahagi na nagtutulungan. Sa kanyang puso, bawat agent ay may tatlong bahagi:
-  - **Kapaligiran** — Ang espasyong pinagtatrabahuhan ng agent. Para sa isang agent na nagbu-book ng biyahe, ito ay ang mismong platform ng booking.
-  - **Sensors** — Paano binabasa ng agent ang kasalukuyang kalagayan ng kanyang kapaligiran. Maaaring tignan ng travel agent ang availability ng hotel o presyo ng flight.
-  - **Actuators** — Paano kumikilos ang agent. Ang travel agent ay maaaring mag-book ng kuwarto, magpadala ng kumpirmasyon, o magkansela ng reservation.
-
-![What Are AI Agents?](../../../translated_images/tl/what-are-ai-agents.1ec8c4d548af601a.webp)
-
-- **Malalaking Modelo ng Wika** — Umiiral ang mga agent bago pa man ang LLMs, pero ang LLMs ang nagpapalakas sa makabagong mga agent. Naiintindihan nila ang natural na wika, nakakapag-isip tungkol sa konteksto, at kayang gawing konkretong plano ang malabong kahilingan ng gumagamit.
-
-- **Pagsasagawa ng mga Aksyon** — Kung walang sistema ng agent, ang LLM ay nagge-generate lang ng teksto. Sa loob ng sistema ng agent, ang LLM ay kayang *isaayos* ang mga hakbang — magsaliksik ng database, tumawag sa API, magpadala ng mensahe.
-
-- **Pag-access sa mga Kasangkapan** — Anong kasangkapan ang magagamit ng agent ay depende sa (1) kapaligirang pinatatakbo nito at (2) kung ano ang ibinigay ng developer. Maaring makapaghanap ng mga flight ang travel agent ngunit hindi makapag-edit ng tala ng customer — depende lahat sa iyong pagkakabit.
-
-- **Memorya + Kaalaman** — Maaaring may panandaliang memorya ang mga agent (ang kasalukuyang usapan) at pangmatagalang memorya (database ng customer, mga nakaraang interaksyon). Maaring "maalala" ng travel agent na gusto mo ng mga upuan sa tabing-bintana.
+- Ipaliwanag kung ano ang isang Ahente ng AI at kung paano ito naiiba sa karaniwang solusyon sa AI
+- Malaman kung kailan gagamit ng Ahente ng AI (at kung kailan hindi)
+- Bumuo ng balangkas ng pangunahing disenyo ng solusyong Agentic para sa isang suliranin sa totoong buhay
 
 ---
 
-### Iba't ibang Uri ng AI Agents
+## Pagbibigay-kahulugan sa mga Ahente ng AI at mga Uri ng Ahente ng AI
 
-Hindi pareho ang lahat ng agent. Narito ang paghahati-hati ng mga pangunahing uri, gamit ang isang travel booking agent bilang halimbawa:
+### Ano ang mga Ahente ng AI?
 
-| **Uri ng Agent** | **Gagawin Nito** | **Halimbawa ng Travel Agent** |
+Narito ang isang simpleng paraan para unawain ito:
+
+> **Ang mga Ahente ng AI ay mga sistemang nagbibigay-daan sa mga Large Language Model (LLM) na aktuwal na *gumawa ng mga bagay* — sa pamamagitan ng pagbibigay sa mga ito ng mga tool at kaalamang magagamit para kumilos sa mundo, hindi lang tumugon sa mga prompt.**
+
+Himayin natin ito nang kaunti:
+
+- **Sistema** — Hindi iisang bagay lang ang isang Ahente ng AI. Isa itong koleksiyon ng mga bahaging nagtutulungan. Sa kaibuturan nito, may tatlong bahagi ang bawat ahente:
+  - **Kapaligiran** — Ang lugar kung saan gumagana ang ahente. Para sa isang ahente sa pag-book ng biyahe, ito mismo ang plataporma ng pag-book.
+  - **Mga Sensor** — Kung paano binabasa ng ahente ang kasalukuyang estado ng kapaligiran nito. Maaaring tingnan ng ahente natin sa pag-book ng biyahe ang mga bakanteng kuwarto sa hotel o presyo ng mga flight.
+  - **Mga Aktuwador** — Kung paano kumikilos ang ahente. Maaaring mag-book ng kuwarto, magpadala ng kumpirmasyon, o magkansela ng reserbasyon ang ahente sa pag-book ng biyahe.
+
+![Ano ang mga Ahente ng AI?](../../../translated_images/tl/what-are-ai-agents.1ec8c4d548af601a.webp)
+
+- **Large Language Model** — Umiiral na ang mga ahente bago pa ang mga LLM, pero ang mga LLM ang nagbigay ng kapangyarihan sa mga makabagong ahente. Nauunawaan ng mga ito ang natural na wika, nakapangangatwiran batay sa konteksto, at nagagawang kongkretong plano ng pagkilos ang malabong kahilingan ng user.
+
+- **Pagsasagawa ng mga Aksiyon** — Kung walang sistema ng ahente, teksto lang ang nililikha ng isang LLM. Sa loob ng sistema ng ahente, aktuwal na *maisasagawa* ng LLM ang mga hakbang — paghahanap sa database, pagtawag sa API, at pagpapadala ng mensahe.
+
+- **Pag-access sa mga Tool** — Nakadepende ang mga tool na magagamit ng ahente sa (1) kapaligirang pinatatakbuhan nito at (2) mga tool na pinili ng developer na ibigay rito. Maaaring makapaghanap ng mga flight ang ahente sa pag-book ng biyahe pero hindi nito mae-edit ang mga talaan ng customer — nakadepende ang lahat sa mga ikinabit mo.
+
+- **Memorya + Kaalaman** — Maaaring magkaroon ang mga ahente ng panandaliang memorya (ang kasalukuyang pag-uusap) at pangmatagalang memorya (isang database ng customer, mga nakaraang interaksiyon). Maaaring "maalala" ng ahente sa pag-book ng biyahe na mas gusto mo ang upuan sa may bintana.
+
+---
+
+### Ang Iba't Ibang Uri ng mga Ahente ng AI
+
+Hindi pare-pareho ang pagkakabuo sa lahat ng ahente. Narito ang paliwanag sa mga pangunahing uri, gamit ang ahente sa pag-book ng biyahe bilang halimbawa:
+
+| **Uri ng Ahente** | **Ginagawa Nito** | **Halimbawa ng Ahente sa Pag-book ng Biyahe** |
 |---|---|---|
-| **Simple Reflex Agents** | Sumusunod sa mga mahigpit na patakaran — walang memorya, walang pagpaplano. | Nakakakita ng email ng reklamo → ipinapasa ito sa customer service. Iyon lang. |
-| **Model-Based Reflex Agents** | May internal na modelo ng mundo at ina-update ito habang nagbabago. | Sinusubaybayan ang mga istorikal na presyo ng flight at binibigyan ng babala ang mga ruta na biglang tumataas ang presyo. |
-| **Goal-Based Agents** | May layunin at tinutukoy kung paano mararating ito hakbang-hakbang. | Nagbu-book ng buong biyahe (flight, sasakyan, hotel) mula sa kasalukuyang lokasyon patungo sa destinasyon. |
-| **Utility-Based Agents** | Hindi lang naghahanap ng *isang* solusyon — naghahanap ng *pinakamahusay* sa pamamagitan ng pagsukat ng mga tradeoff. | Inaalam ang balanse ng gastos vs. kaginhawaan para mahanap ang biyahe na pinakabagay sa iyong mga kagustuhan. |
-| **Learning Agents** | Lumalago ayon sa panahon sa pamamagitan ng pagkatuto mula sa feedback. | Inaayos ang mga rekomendasyon para sa booking batay sa resulta ng post-trip na survey. |
-| **Hierarchical Agents** | Isang mataas na antas na agent ang naghahati ng trabaho sa mga subtask at ipinagkakaloob ito sa mga mas mababang antas na agent. | Ang kahilingan na "kanselahin ang biyahe" ay hinahati sa: kanselahin ang flight, kanselahin ang hotel, kanselahin ang pag-upa ng sasakyan — bawat isa ay hawak ng sub-agent. |
-| **Multi-Agent Systems (MAS)** | Maraming independyenteng agent na nagtutulungan (o nagkakumpetensya). | Cooperative: magkakahiwalay na agent ang humahandle sa hotel, flight, at libangan. Competitive: maraming agent ang nakikipagkumpetensya upang mapuno ang mga silid sa hotel sa pinakamurang presyo. |
+| **Mga Simpleng Ahenteng Reflex** | Sumusunod sa mga hard-coded na panuntunan — walang memorya at walang pagpaplano. | Nakakita ng email ng reklamo → ipinapasa ito sa serbisyo sa customer. Iyon lang. |
+| **Mga Ahenteng Reflex na Batay sa Modelo** | Nagpapanatili ng panloob na modelo ng mundo at ina-update ito habang nagbabago ang mga bagay. | Sinusubaybayan ang mga dating presyo ng flight at minamarkahan ang mga rutang biglang nagmahal. |
+| **Mga Ahenteng Nakabatay sa Layunin** | May layuning nais makamit at inaalam kung paano ito maaabot nang paisa-isang hakbang. | Nagbu-book ng buong biyahe (mga flight, kotse, hotel) mula sa kasalukuyan mong lokasyon para makarating ka sa iyong destinasyon. |
+| **Mga Ahenteng Nakabatay sa Kapakinabangan** | Hindi lang basta nakakahanap ng *isang* solusyon — hinahanap nito ang *pinakamahusay* sa pamamagitan ng pagtimbang sa mga pagpipiliang may kapalit. | Binabalanse ang gastos at kaginhawahan para mahanap ang biyaheng may pinakamataas na iskor batay sa mga kagustuhan mo. |
+| **Mga Ahenteng Natututo** | Gumagaling sa paglipas ng panahon sa pamamagitan ng pagkatuto mula sa feedback. | Inaayos ang mga rekomendasyon sa pag-book sa hinaharap batay sa mga resulta ng survey pagkatapos ng biyahe. |
+| **Mga Hierarkikong Ahente** | Hinahati ng isang ahenteng nasa mataas na antas ang gawain sa mga subtask at itinatalaga ang mga ito sa mga ahenteng nasa mababang antas. | Hinahati sa mga sumusunod ang kahilingang "kanselahin ang biyahe": kanselahin ang flight, kanselahin ang hotel, kanselahin ang pagrenta ng kotse — bawat isa ay pinangangasiwaan ng isang sub-agent. |
+| **Mga Multi-Agent System (MAS)** | Maraming magkakahiwalay na ahente ang nagtutulungan (o naglalaban-laban). | Nagtutulungan: magkakahiwalay na ahente ang nangangasiwa sa mga hotel, flight, at libangan. Naglalaban-laban: nagkukumpitensya ang maraming ahente para mapuno ang mga kuwarto sa hotel sa pinakamagandang presyo. |
 
-Ang mga platform ng Microsoft ay nag-uuri rin ng mga agent base sa kung sino ang nagpapatakbo ng orchestration — ang lohika na nagdidikta kung anong hakbang ang susunod. Ang mga pagpipiliang ito sa platform ay hiwalay sa mga uri ng ugali na nasa itaas: ang iyong travel assistant ay maaaring gumamit ng orchestration ng Microsoft o ng sarili mong code. Ihambing ang mga opsyon sa [Mga uri ng Microsoft agent sa isang tingin sa Lesson 02](../02-explore-agentic-frameworks/README.md#mga-uri-ng-microsoft-agent-sa-isang-tingin).
-
----
-
-## Kailan Gumamit ng AI Agents
-
-Hindi dahil *maaari* kang gumamit ng AI Agent ay *laging* ito angkop gamitin. Narito ang mga sitwasyon kung kailan talagang nagiging kapaki-pakinabang ang mga agent:
-
-![When to use AI Agents?](../../../translated_images/tl/when-to-use-ai-agents.54becb3bed74a479.webp)
-
-- **Mga Problema na Walang Tiyak na Sagot** — Kapag hindi maaaring i-pre-program ang mga hakbang upang malutas ang problema. Kailangan ng LLM na tuklasin ang daan nang dynamic.
-- **Multi-Step na Proseso** — Mga gawain na nangangailangan ng paggamit ng mga kasangkapan sa maraming yugto, hindi lang isang lookup o pagbuo.
-- **Pagpapabuti sa Panahon** — Kapag gusto mong ang sistema ay mas maging matalino base sa feedback ng gumagamit o mga senyales mula sa kapaligiran.
-
-Tatalakayin pa natin nang mas malalim kung kailan (at kailan *hindi*) gagamit ng AI Agents sa araling **Pagbuo ng Mapagkakatiwalaang AI Agents** sa bandang huli ng kurso.
+Inuuri rin ng mga plataporma ng Microsoft ang mga ahente batay sa kung sino ang nagpapatakbo ng orkestrasyon — ang lohikang nagpapasya kung aling hakbang ang susunod na mangyayari. Hiwalay ang mga pagpipiliang ito sa plataporma sa mga uri sa itaas na nakabatay sa asal: maaaring gamitin ng iyong katulong sa pagbibiyahe ang orkestrasyon ng Microsoft o sarili mong code. Ihambing ang mga opsyon sa [Maikling pangkalahatang-ideya sa mga uri ng ahente ng Microsoft sa Aralin 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 
-## Mga Pangunahing Kaalaman sa Agentic Solutions
+## Kailan Gagamit ng mga Ahente ng AI
 
-### Pag-develop ng Agent
+Hindi ibig sabihin na dapat kang gumamit ng Ahente ng AI sa lahat ng pagkakataong *maaari* mo itong gamitin. Narito ang mga sitwasyong tunay na kapaki-pakinabang ang mga ahente:
 
-Ang unang gagawin mo kapag gumagawa ng agent ay tukuyin *kung ano ang kaya nitong gawin* — ang mga kasangkapan, mga aksyon, at mga ugali nito.
+![Kailan gagamit ng mga Ahente ng AI?](../../../translated_images/tl/when-to-use-ai-agents.54becb3bed74a479.webp)
 
-Sa kurso na ito, ginagamit namin ang **Microsoft Foundry Agent Service** bilang pangunahing platform. Sinusuportahan nito:
+- **Mga Suliraning Walang Itinakdang Sagot** — Kapag hindi maaaring paunang i-program ang mga hakbang sa paglutas ng isang suliranin. Kailangan mong ipaubaya sa LLM ang pagtukoy sa landas habang tumatakbo ang programa.
+- **Mga Proseso na Maraming Hakbang** — Mga gawaing nangangailangan ng paggamit ng mga tool sa ilang sunod-sunod na hakbang, hindi lang isang beses na paghahanap o pagbuo.
+- **Pagpapahusay sa Paglipas ng Panahon** — Kapag gusto mong maging mas matalino ang sistema batay sa feedback ng user o mga senyas mula sa kapaligiran.
 
-- Mga modelo mula sa mga provider tulad ng OpenAI, Mistral, at Meta (Llama)
-- Lisensyadong datos mula sa mga provider tulad ng Tripadvisor
-- Standardized na mga depinisyon ng kasangkapan sa OpenAPI 3.0
+Tatalakayin pa natin nang mas malalim kung kailan (at kung kailan *hindi*) gagamit ng mga Ahente ng AI sa araling **Pagbuo ng mga Mapagkakatiwalaang Ahente ng AI** sa bandang huli ng kurso.
 
-### Mga Agentic Patterns
+---
 
-Nakikipag-ugnayan ka sa LLMs gamit ang mga prompt. Sa mga agent, hindi palaging kaya mong manu-manong likhain ang bawat prompt — kailangang kumilos ang agent sa maraming hakbang. Dito pumapasok ang **Agentic Patterns**. Ito ay mga maaaring gamitin nang paulit-ulit na mga estratehiya para sa pag-prompt at pag-orchestrate ng LLMs sa mas scalable at mapagkakatiwalaang paraan.
+## Mga Pangunahing Kaalaman sa mga Solusyong Agentic
 
-Ang kursong ito ay nakaayos base sa mga pinaka-karaniwan at kapaki-pakinabang na agentic na pattern.
+### Pagbuo ng Ahente
 
-### Agentic Frameworks
+Ang unang dapat mong gawin sa pagbuo ng ahente ay tukuyin *kung ano ang kaya nitong gawin* — ang mga tool, aksiyon, at asal nito.
 
-Ang mga Agentic Framework ay nagbibigay sa mga developer ng mga naka-handang template, kasangkapan, at imprastraktura para sa paggawa ng mga agent. Pinapadali nila ang:
+Sa kursong ito, ginagamit namin ang **Microsoft Foundry Agent Service** bilang pangunahing plataporma. Sinusuportahan nito ang:
 
-- Pagkabit ng mga kasangkapan at kakayahan
-- Pagmamasid sa ginagawa ng agent (at pag-debug kapag may mali)
-- Pakikipagtulungan sa maraming agent
+- Mga modelo mula sa mga provider gaya ng OpenAI, Mistral, at Meta (Llama)
+- Mga lisensiyadong datos mula sa mga provider gaya ng Tripadvisor
+- Mga istandardisadong depinisyon ng tool na OpenAPI 3.0
 
-Sa kurso na ito, nakatuon kami sa **Microsoft Agent Framework (MAF)** para sa paggawa ng mga production-ready na agent.
+### Mga Padron na Agentic
+
+Nakikipag-ugnayan ka sa mga LLM sa pamamagitan ng mga prompt. Kapag gumagamit ng mga ahente, hindi mo laging magagawang ikaw mismo ang gumawa ng bawat prompt — kailangang kumilos ng ahente sa maraming hakbang. Dito pumapasok ang **mga Padron na Agentic**. Mga estratehiyang magagamit muli ang mga ito para mag-prompt at mag-orkestrate ng mga LLM sa mas nasusukat at maaasahang paraan.
+
+Nakabatay ang pagkakaayos ng kursong ito sa pinakakaraniwan at kapaki-pakinabang na mga padron na agentic.
+
+### Mga Framework na Agentic
+
+Nagbibigay ang mga Framework na Agentic sa mga developer ng mga handang-gamiting template, tool, at imprastraktura para sa pagbuo ng mga ahente. Pinapadali ng mga ito ang:
+
+- Pagkonekta ng mga tool at kakayahan
+- Pagmamasid sa ginagawa ng ahente (at pag-debug kapag nagkaproblema ito)
+- Pakikipagtulungan ng maraming ahente
+
+Sa kursong ito, nakatuon kami sa **Microsoft Agent Framework (MAF)** para sa pagbuo ng mga ahenteng handa para sa produksyon.
 
 ---
 
 ## Mga Halimbawa ng Code
 
-Handa ka na bang makita itong gumana? Narito ang mga halimbawa ng code para sa araling ito:
+Bago patakbuhin ang Python notebook, kumpletuhin ang [pag-setup ng kurso at mga pagsusuri sa pag-sign in](../00-course-setup/README.md#verify-your-setup). Sapat na ang isang personal na Microsoft account na may access sa proyektong Foundry.
 
 - 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
 - 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
 
 ---
 
-## May Mga Tanong Ka Ba?
+## May mga Tanong?
 
-Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para makipag-ugnayan sa ibang nag-aaral, dumalo sa office hours, at masagot ang iyong mga tanong tungkol sa AI Agent ng komunidad.
+Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para kumonekta sa iba pang mga mag-aaral, dumalo sa mga oras ng konsultasyon, at masagot ng komunidad ang mga tanong mo tungkol sa mga Ahente ng AI.
 
 
 ---
 
-## Pagsusuri ng Agent na Ito (Opsyonal)
+## Pagsubok sa Ahente para Tiyakin ang Paggana Nito (Opsyonal)
 
-Kapag natutunan mo nang i-deploy ang mga agent sa [Lesson 16](../16-deploying-scalable-agents/README.md), maaari kang magdagdag ng mabilis na post-deploy health check para sa `TravelAgent` ng araling ito gamit ang ready-made na katalogo [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Tingnan ang [`tests/README.md`](../tests/README.md) para sa kung paano ito patakbuhin.
+Kapag natutuhan mo na kung paano mag-deploy ng mga ahente sa [Aralin 16](../16-deploying-scalable-agents/README.md), maaari kang magdagdag ng mabilis na pagsusuri sa paggana pagkatapos ng deployment para sa `TravelAgent` ng araling ito gamit ang nakahandang katalogong [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Tingnan ang [`tests/README.md`](../tests/README.md) para malaman kung paano ito patakbuhin.
 
 ---
 
 ## Nakaraang Aralin
 
-[Course Setup](../00-course-setup/README.md)
+[Pag-setup ng Kurso](../00-course-setup/README.md)
 
 ## Susunod na Aralin
 
-[Exploring Agentic Frameworks](../02-explore-agentic-frameworks/README.md)
+[Paggalugad sa mga Framework na Agentic](../02-explore-agentic-frameworks/README.md)
 
 ---
 

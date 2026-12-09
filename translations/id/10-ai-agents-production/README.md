@@ -1,72 +1,72 @@
 # Agen AI dalam Produksi: Observabilitas & Evaluasi
 
-[![AI Agents in Production](../../../translated_images/id/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![Agen AI dalam Produksi](../../../translated_images/id/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Saat agen AI beralih dari prototipe eksperimental ke aplikasi dunia nyata, kemampuan untuk memahami perilakunya, memantau kinerjanya, dan secara sistematis mengevaluasi keluaran mereka menjadi penting.
+Seiring agen AI beralih dari prototipe eksperimental ke aplikasi dunia nyata, kemampuan untuk memahami perilakunya, memantau kinerjanya, dan mengevaluasi keluarannya secara sistematis menjadi penting.
 
 ## Tujuan Pembelajaran
 
-Setelah menyelesaikan pelajaran ini, Anda akan tahu cara/ mengerti:
+Setelah menyelesaikan pelajaran ini, Anda akan mengetahui/memahami:
 - Konsep inti observabilitas dan evaluasi agen
 - Teknik untuk meningkatkan kinerja, biaya, dan efektivitas agen
-- Apa dan bagaimana mengevaluasi agen AI Anda secara sistematis
-- Cara mengontrol biaya saat menerapkan agen AI ke produksi
-- Cara menginstrumentasi agen yang dibangun dengan Microsoft Agent Framework
+- Apa yang perlu dievaluasi dan cara mengevaluasi agen AI Anda secara sistematis
+- Cara mengendalikan biaya saat menerapkan agen AI ke produksi
+- Cara menginstrumentasi agen yang dibuat dengan Microsoft Agent Framework
 
-Tujuannya adalah untuk membekali Anda dengan pengetahuan untuk mengubah agen "kotak hitam" Anda menjadi sistem yang transparan, dapat dikelola, dan dapat diandalkan.
+Tujuannya adalah membekali Anda dengan pengetahuan untuk mengubah agen "kotak hitam" menjadi sistem yang transparan, mudah dikelola, dan dapat diandalkan.
 
-_**Catatan:** Penting untuk menerapkan Agen AI yang aman dan dapat dipercaya. Lihat juga pelajaran [Building Trustworthy AI Agents](../06-building-trustworthy-agents/README.md)._
+_**Catatan:** Penting untuk menerapkan Agen AI yang aman dan tepercaya. Simak juga pelajaran [Membangun Agen AI yang Tepercaya](../06-building-trustworthy-agents/README.md)._
 
-## Jejak dan Span
+## Trace dan Span
 
-Alat observabilitas seperti [Langfuse](https://langfuse.com/) atau [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) biasanya merepresentasikan jalannya agen sebagai jejak dan span.
+Alat observabilitas seperti [Langfuse](https://langfuse.com/) atau [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) biasanya merepresentasikan proses agen sebagai trace dan span.
 
-- **Jejak** mewakili seluruh tugas agen dari awal hingga akhir (seperti menangani kueri pengguna).
-- **Span** adalah langkah individual dalam jejak tersebut (seperti memanggil model bahasa atau mengambil data).
+- **Trace** merepresentasikan tugas agen secara lengkap dari awal hingga akhir (seperti menangani kueri pengguna).
+- **Span** adalah langkah individual dalam trace (seperti memanggil model bahasa atau mengambil data).
 
-![Trace tree in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Pohon trace di Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Tanpa observabilitas, agen AI bisa terasa seperti "kotak hitam" - keadaan internal dan penalarannya tidak transparan, membuat sulit untuk mendiagnosis masalah atau mengoptimalkan kinerja. Dengan observabilitas, agen menjadi "kotak kaca," menawarkan transparansi yang sangat penting untuk membangun kepercayaan dan memastikan mereka beroperasi seperti yang diinginkan.
+Tanpa observabilitas, agen AI bisa terasa seperti "kotak hitam"—keadaan internal dan penalarannya tidak transparan, sehingga sulit mendiagnosis masalah atau mengoptimalkan kinerja. Dengan observabilitas, agen menjadi "kotak kaca" yang menawarkan transparansi, hal penting untuk membangun kepercayaan dan memastikan agen beroperasi sebagaimana mestinya.
 
-## Mengapa Observabilitas Penting di Lingkungan Produksi
+## Alasan Observabilitas Penting di Lingkungan Produksi
 
-Memindahkan agen AI ke lingkungan produksi membawa serangkaian tantangan dan persyaratan baru. Observabilitas bukan lagi "hal yang bagus untuk dimiliki" tetapi kemampuan yang krusial:
+Peralihan agen AI ke lingkungan produksi menghadirkan serangkaian tantangan dan persyaratan baru. Observabilitas bukan lagi sekadar "hal yang bagus untuk dimiliki", melainkan kemampuan yang sangat penting:
 
-*   **Debugging dan Analisis Penyebab Utama**: Saat agen gagal atau menghasilkan keluaran yang tidak terduga, alat observabilitas memberikan jejak yang diperlukan untuk menemukan sumber kesalahan. Ini sangat penting pada agen kompleks yang mungkin melibatkan banyak panggilan LLM, interaksi alat, dan logika kondisional.
-*   **Manajemen Latensi dan Biaya**: Agen AI sering mengandalkan LLM dan API eksternal lain yang dikenai biaya per token atau per panggilan. Observabilitas memungkinkan pelacakan presisi panggilan-panggilan ini, membantu mengidentifikasi operasi yang terlalu lambat atau mahal. Ini memungkinkan tim mengoptimalkan prompt, memilih model yang lebih efisien, atau merancang ulang alur kerja untuk mengelola biaya operasional dan memastikan pengalaman pengguna yang baik.
-*   **Kepercayaan, Keamanan, dan Kepatuhan**: Dalam banyak aplikasi, penting untuk memastikan agen berperilaku dengan aman dan etis. Observabilitas menyediakan jejak audit tindakan dan keputusan agen. Ini dapat digunakan untuk mendeteksi dan mengatasi masalah seperti injeksi prompt, pembuatan konten berbahaya, atau penanganan informasi identitas pribadi (PII) yang salah. Misalnya, Anda dapat meninjau jejak untuk memahami mengapa agen memberikan respons tertentu atau menggunakan alat spesifik.
-*   **Lingkaran Perbaikan Berkelanjutan**: Data observabilitas adalah dasar dari proses pengembangan iteratif. Dengan memantau bagaimana agen berperforma di dunia nyata, tim dapat mengidentifikasi area untuk perbaikan, mengumpulkan data untuk penyempurnaan model, dan memvalidasi dampak perubahan. Ini menciptakan umpan balik di mana wawasan produksi dari evaluasi online menginformasikan eksperimen dan penyempurnaan offline, menghasilkan kinerja agen yang semakin baik.
+*   **Debugging dan Analisis Akar Masalah**: Saat agen gagal atau menghasilkan keluaran yang tidak diharapkan, alat observabilitas menyediakan trace yang diperlukan untuk menemukan sumber kesalahan. Hal ini sangat penting pada agen kompleks yang mungkin melibatkan beberapa panggilan LLM, interaksi dengan alat, dan logika kondisional.
+*   **Pengelolaan Latensi dan Biaya**: Agen AI sering mengandalkan LLM dan API eksternal lainnya yang ditagih per token atau per panggilan. Observabilitas memungkinkan pelacakan panggilan tersebut secara akurat, sehingga membantu mengidentifikasi operasi yang sangat lambat atau mahal. Dengan demikian, tim dapat mengoptimalkan prompt, memilih model yang lebih efisien, atau merancang ulang alur kerja untuk mengelola biaya operasional dan memastikan pengalaman pengguna yang baik.
+*   **Kepercayaan, Keamanan, dan Kepatuhan**: Dalam banyak aplikasi, penting untuk memastikan bahwa agen berperilaku dengan aman dan etis. Observabilitas menyediakan jejak audit tindakan dan keputusan agen. Jejak ini dapat digunakan untuk mendeteksi dan mengurangi masalah seperti injeksi prompt, pembuatan konten berbahaya, atau penanganan informasi identitas pribadi (PII) yang keliru. Misalnya, Anda dapat meninjau trace untuk memahami alasan agen memberikan respons tertentu atau menggunakan alat tertentu.
+*   **Siklus Peningkatan Berkelanjutan**: Data observabilitas merupakan landasan proses pengembangan iteratif. Dengan memantau kinerja agen di dunia nyata, tim dapat mengidentifikasi area yang perlu ditingkatkan, mengumpulkan data untuk penyempurnaan model, dan memvalidasi dampak perubahan. Hal ini menciptakan siklus umpan balik ketika wawasan dari produksi melalui evaluasi online menginformasikan eksperimen dan penyempurnaan offline, sehingga kinerja agen terus meningkat.
 
-## Metrik Kunci yang Harus Dilacak
+## Metrik Utama yang Perlu Dilacak
 
-Untuk memantau dan memahami perilaku agen, berbagai metrik dan sinyal harus dilacak. Meskipun metrik spesifik mungkin bervariasi berdasarkan tujuan agen, beberapa sangat penting secara universal.
+Untuk memantau dan memahami perilaku agen, berbagai metrik dan sinyal perlu dilacak. Meskipun metrik spesifik dapat bervariasi berdasarkan tujuan agen, beberapa metrik penting secara universal.
 
-Berikut beberapa metrik paling umum yang dipantau alat observabilitas:
+Berikut beberapa metrik paling umum yang dipantau oleh alat observabilitas:
 
-**Latensi:** Seberapa cepat agen merespons? Waktu tunggu lama berdampak negatif pada pengalaman pengguna. Anda harus mengukur latensi untuk tugas dan langkah individual dengan melacak jalannya agen. Contohnya, agen yang membutuhkan 20 detik untuk semua panggilan model dapat dipercepat dengan menggunakan model yang lebih cepat atau menjalankan panggilan model secara paralel.
+**Latensi:** Seberapa cepat agen merespons? Waktu tunggu yang lama berdampak negatif pada pengalaman pengguna. Anda sebaiknya mengukur latensi tugas dan setiap langkah dengan melacak proses agen. Misalnya, agen yang membutuhkan 20 detik untuk semua panggilan model dapat dipercepat dengan menggunakan model yang lebih cepat atau menjalankan panggilan model secara paralel.
 
-**Biaya:** Berapa biaya per jalannya agen? Agen AI mengandalkan panggilan LLM yang dikenakan biaya per token atau API eksternal. Penggunaan alat yang sering atau banyak prompt dapat dengan cepat meningkatkan biaya. Misalnya, jika agen memanggil LLM lima kali untuk peningkatan kualitas kecil, Anda harus menilai apakah biayanya sepadan atau bisa mengurangi jumlah panggilan atau menggunakan model lebih murah. Pemantauan waktu nyata juga membantu mengidentifikasi lonjakan tak terduga (misalnya bug yang menyebabkan loop API berlebihan).
+**Biaya:** Berapa biaya untuk setiap proses agen? Agen AI mengandalkan panggilan LLM yang ditagih per token atau API eksternal. Penggunaan alat yang sering atau banyak prompt dapat meningkatkan biaya dengan cepat. Misalnya, jika agen memanggil LLM lima kali untuk peningkatan kualitas yang kecil, Anda harus menilai apakah biayanya sepadan atau apakah jumlah panggilan dapat dikurangi atau model yang lebih murah dapat digunakan. Pemantauan waktu nyata juga dapat membantu mengidentifikasi lonjakan yang tidak terduga (misalnya, bug yang menyebabkan perulangan API secara berlebihan).
 
-**Kesalahan Permintaan:** Berapa banyak permintaan yang gagal oleh agen? Ini bisa termasuk kesalahan API atau panggilan alat yang gagal. Untuk membuat agen Anda lebih tangguh terhadap ini di produksi, Anda dapat mengatur fallback atau pengulangan. Misalnya, jika penyedia LLM A down, Anda beralih ke penyedia LLM B sebagai cadangan.
+**Kesalahan Permintaan:** Berapa banyak permintaan yang gagal diproses oleh agen? Ini dapat mencakup kesalahan API atau panggilan alat yang gagal. Untuk membuat agen Anda lebih tangguh terhadap hal-hal ini di lingkungan produksi, Anda dapat menyiapkan mekanisme fallback atau percobaan ulang. Misalnya, jika penyedia LLM A tidak berfungsi, Anda beralih ke penyedia LLM B sebagai cadangan.
 
-**Umpan Balik Pengguna:** Implementasi evaluasi langsung pengguna memberikan wawasan berharga. Ini dapat berupa penilaian eksplisit (👍jempol naik/👎turun, ⭐1-5 bintang) atau komentar teks. Umpan balik negatif yang konsisten harus menjadi peringatan karena ini tanda agen tidak bekerja sesuai harapan.
+**Umpan Balik Pengguna:** Penerapan evaluasi langsung oleh pengguna memberikan wawasan berharga. Ini dapat mencakup penilaian eksplisit (👍suka/👎tidak suka, ⭐1-5 bintang) atau komentar tertulis. Umpan balik negatif yang konsisten seharusnya menjadi peringatan karena menandakan bahwa agen tidak berfungsi sebagaimana mestinya.
 
-**Umpan Balik Pengguna Implisit:** Perilaku pengguna memberikan umpan balik tidak langsung meskipun tanpa penilaian eksplisit. Ini bisa termasuk pengulangan pertanyaan secara langsung, kueri berulang, atau mengklik tombol coba ulang. Misalnya, jika Anda melihat pengguna berulang kali menanyakan pertanyaan yang sama, ini tanda agen tidak bekerja sesuai harapan.
+**Umpan Balik Implisit Pengguna:** Perilaku pengguna memberikan umpan balik tidak langsung meski tanpa penilaian eksplisit. Ini dapat mencakup merumuskan ulang pertanyaan dengan segera, mengajukan pertanyaan berulang kali, atau mengeklik tombol coba lagi. Misalnya, jika Anda melihat pengguna berulang kali mengajukan pertanyaan yang sama, ini menandakan bahwa agen tidak berfungsi sebagaimana mestinya.
 
-**Akurasi:** Seberapa sering agen menghasilkan keluaran yang benar atau diinginkan? Definisi akurasi bervariasi (misalnya, kebenaran pemecahan masalah, akurasi pengambilan informasi, kepuasan pengguna). Langkah pertama adalah mendefinisikan seperti apa keberhasilan untuk agen Anda. Anda dapat melacak akurasi melalui pemeriksaan otomatis, skor evaluasi, atau label penyelesaian tugas. Misalnya, menandai jejak sebagai "berhasil" atau "gagal".
+**Akurasi:** Seberapa sering agen menghasilkan keluaran yang benar atau diinginkan? Definisi akurasi bervariasi (misalnya, ketepatan pemecahan masalah, akurasi pengambilan informasi, kepuasan pengguna). Langkah pertama adalah menentukan seperti apa keberhasilan agen Anda. Anda dapat melacak akurasi melalui pemeriksaan otomatis, skor evaluasi, atau label penyelesaian tugas. Misalnya, menandai trace sebagai "berhasil" atau "gagal".
 
-**Metrik Evaluasi Otomatis:** Anda juga bisa mengatur evaluasi otomatis. Misalnya, Anda dapat menggunakan LLM untuk memberi skor keluaran agen apakah berguna, akurat, atau tidak. Ada juga beberapa pustaka open source yang membantu menilai berbagai aspek agen. Misalnya [RAGAS](https://docs.ragas.io/) untuk agen RAG atau [LLM Guard](https://github.com/protectai/llm-guard) untuk mendeteksi bahasa berbahaya atau injeksi prompt.
+**Metrik Evaluasi Otomatis:** Anda juga dapat menyiapkan evaluasi otomatis. Misalnya, Anda dapat menggunakan LLM untuk memberi skor pada keluaran agen, seperti menilai apakah keluaran tersebut bermanfaat, akurat, atau tidak. Ada pula beberapa pustaka sumber terbuka yang membantu Anda menilai berbagai aspek agen. Misalnya, [RAGAS](https://docs.ragas.io/) untuk agen RAG atau [LLM Guard](https://github.com/protectai/llm-guard) untuk mendeteksi bahasa berbahaya atau injeksi prompt.
 
-Dalam praktiknya, kombinasi metrik ini memberikan cakupan terbaik terhadap kesehatan agen AI. Dalam [notebook contoh](./code_samples/10-expense_claim-demo.ipynb) bab ini, kami akan menunjukkan bagaimana metrik ini terlihat dalam contoh nyata, tetapi pertama, kita akan mempelajari bagaimana alur kerja evaluasi tipikal.
+Dalam praktiknya, kombinasi metrik ini memberikan cakupan terbaik tentang kondisi agen AI. Dalam [notebook contoh](./code_samples/10-expense_claim-demo.ipynb) bab ini, kami akan menunjukkan seperti apa metrik ini dalam contoh nyata, tetapi terlebih dahulu, kita akan mempelajari seperti apa alur kerja evaluasi pada umumnya.
 
-## Menginstrumentasi Agen Anda
+## Instrumentasikan Agen Anda
 
-Untuk mengumpulkan data pelacakan, Anda perlu menginstrumentasi kode Anda. Tujuannya adalah menginstrumentasi kode agen untuk mengeluarkan jejak dan metrik yang dapat ditangkap, diproses, dan divisualisasikan oleh platform observabilitas.
+Untuk mengumpulkan data pelacakan, Anda perlu menginstrumentasi kode. Tujuannya adalah menginstrumentasi kode agen agar menghasilkan trace dan metrik yang dapat ditangkap, diproses, dan divisualisasikan oleh platform observabilitas.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) telah menjadi standar industri untuk observabilitas LLM. Ini menyediakan seperangkat API, SDK, dan alat untuk menghasilkan, mengumpulkan, dan mengekspor data telemetri.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) telah muncul sebagai standar industri untuk observabilitas LLM. OpenTelemetry menyediakan sekumpulan API, SDK, dan alat untuk menghasilkan, mengumpulkan, dan mengekspor data telemetri.
 
-Ada banyak pustaka instrumentasi yang membungkus kerangka agen yang ada dan memudahkan ekspor span OpenTelemetry ke alat observabilitas. Microsoft Agent Framework terintegrasi secara native dengan OpenTelemetry. Berikut contoh menginstrumentasi agen MAF:
+Ada banyak pustaka instrumentasi yang membungkus kerangka kerja agen yang sudah ada dan memudahkan ekspor span OpenTelemetry ke alat observabilitas. Microsoft Agent Framework terintegrasi secara bawaan dengan OpenTelemetry. Berikut adalah contoh instrumentasi agen MAF:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -79,11 +79,11 @@ with tracer.start_as_current_span("agent_run"):
     pass
 ```
 
-[notebook contoh](./code_samples/10-expense_claim-demo.ipynb) di bab ini akan mendemonstrasikan cara menginstrumentasi agen MAF Anda.
+[Notebook contoh](./code_samples/10-expense_claim-demo.ipynb) dalam bab ini akan mendemonstrasikan cara menginstrumentasi agen MAF Anda.
 
-**Pembuatan Span Manual:** Meskipun pustaka instrumentasi menyediakan dasar yang baik, sering kali ada kasus yang membutuhkan informasi lebih detail atau kustom. Anda dapat membuat span secara manual untuk menambahkan logika aplikasi khusus. Lebih penting lagi, mereka dapat memperkaya span yang dibuat otomatis atau manual dengan atribut khusus (juga dikenal sebagai tag atau metadata). Atribut ini bisa mencakup data bisnis spesifik, perhitungan antara, atau konteks apa pun yang berguna untuk debugging atau analisis, seperti `user_id`, `session_id`, atau `model_version`.
+**Pembuatan Span Manual:** Meskipun pustaka instrumentasi menyediakan landasan yang baik, sering kali diperlukan informasi yang lebih terperinci atau khusus. Anda dapat membuat span secara manual untuk menambahkan logika aplikasi khusus. Lebih penting lagi, span tersebut dapat memperkaya span yang dibuat secara otomatis maupun manual dengan atribut khusus (juga dikenal sebagai tag atau metadata). Atribut ini dapat mencakup data khusus bisnis, komputasi perantara, atau konteks apa pun yang berguna untuk debugging atau analisis, seperti `user_id`, `session_id`, atau `model_version`.
 
-Contoh membuat jejak dan span secara manual dengan [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3):
+Contoh pembuatan trace dan span secara manual dengan [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3):
 
 ```python
 from langfuse import get_client
@@ -97,79 +97,81 @@ span.end()
 
 ## Evaluasi Agen
 
-Observabilitas memberi kita metrik, tetapi evaluasi adalah proses menganalisis data tersebut (dan melakukan pengujian) untuk menentukan seberapa baik agen AI berperforma dan bagaimana ia dapat diperbaiki. Dengan kata lain, setelah Anda memiliki jejak dan metrik tersebut, bagaimana Anda menggunakannya untuk menilai agen dan mengambil keputusan?
+Observabilitas memberikan metrik, tetapi evaluasi adalah proses menganalisis data tersebut (dan melakukan pengujian) untuk menentukan kinerja agen AI dan cara meningkatkannya. Dengan kata lain, setelah memiliki trace dan metrik tersebut, bagaimana Anda menggunakannya untuk menilai agen dan mengambil keputusan?
 
-Evaluasi rutin penting karena agen AI sering kali tidak deterministik dan bisa berkembang (melalui pembaruan atau perilaku model yang bergeser) – tanpa evaluasi, Anda tidak akan tahu apakah “agen pintar” Anda benar-benar menjalankan tugas dengan baik atau malah menurun.
+Evaluasi rutin penting karena agen AI sering kali bersifat nondeterministik dan dapat berubah (melalui pembaruan atau pergeseran perilaku model)—tanpa evaluasi, Anda tidak akan tahu apakah "agen cerdas" Anda benar-benar menjalankan tugasnya dengan baik atau justru mengalami penurunan kinerja.
 
-Ada dua kategori evaluasi untuk agen AI: **evaluasi online** dan **evaluasi offline**. Keduanya berharga dan saling melengkapi. Biasanya kita mulai dengan evaluasi offline, karena ini adalah langkah minimum yang diperlukan sebelum menerapkan agen apa pun.
+Ada dua kategori evaluasi untuk agen AI: **evaluasi online** dan **evaluasi offline**. Keduanya bermanfaat dan saling melengkapi. Biasanya, kita memulai dengan evaluasi offline karena ini adalah langkah minimum yang diperlukan sebelum menerapkan agen apa pun.
 
 ### Evaluasi Offline
 
-![Dataset items in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Item set data di Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Ini melibatkan evaluasi agen dalam pengaturan terkontrol, biasanya menggunakan dataset pengujian, bukan kueri pengguna langsung. Anda menggunakan dataset yang dikurasi di mana Anda tahu keluaran yang diharapkan atau perilaku yang benar, lalu menjalankan agen Anda pada dataset tersebut.
+Evaluasi ini dilakukan terhadap agen dalam lingkungan terkendali, biasanya menggunakan set data pengujian, bukan kueri pengguna langsung. Anda menggunakan set data terkurasi yang hasil keluaran atau perilaku benarnya sudah diketahui, lalu menjalankan agen dengan data tersebut.
 
-Misalnya, jika Anda membangun agen soal kata matematika, Anda mungkin memiliki [dataset pengujian](https://huggingface.co/datasets/openai/gsm8k) berisi 100 masalah dengan jawaban diketahui. Evaluasi offline sering dilakukan selama pengembangan (dan bisa menjadi bagian dari pipeline CI/CD) untuk memeriksa peningkatan atau menghindari regresi. Keuntungannya adalah ini **dapat diulang dan Anda mendapatkan metrik akurasi jelas karena ada kebenaran dasar**. Anda juga dapat menyimulasikan kueri pengguna dan mengukur respons agen terhadap jawaban ideal atau menggunakan metrik otomatis seperti yang dijelaskan di atas.
+Misalnya, jika Anda membuat agen untuk soal cerita matematika, Anda mungkin memiliki [set data pengujian](https://huggingface.co/datasets/openai/gsm8k) berisi 100 soal dengan jawaban yang sudah diketahui. Evaluasi offline sering dilakukan selama pengembangan (dan dapat menjadi bagian dari pipeline CI/CD) untuk memeriksa peningkatan atau mencegah regresi. Manfaatnya adalah **evaluasi ini dapat diulang dan menghasilkan metrik akurasi yang jelas karena Anda memiliki kebenaran dasar**. Anda juga dapat menyimulasikan kueri pengguna dan mengukur respons agen berdasarkan jawaban ideal atau menggunakan metrik otomatis seperti yang dijelaskan di atas.
 
-Tantangan utama evaluasi offline adalah memastikan dataset pengujian Anda komprehensif dan tetap relevan – agen mungkin bekerja baik pada dataset pengujian tetap tetapi menghadapi kueri yang sangat berbeda dalam produksi. Oleh karena itu, Anda harus memperbarui dataset pengujian dengan kasus tepi dan contoh baru yang mencerminkan skenario dunia nyata.​ Campuran kasus "smoke test" kecil dan set evaluasi yang lebih besar berguna: set kecil untuk pemeriksaan cepat dan set besar untuk metrik kinerja lebih luas​.
+Tantangan utama evaluasi offline adalah memastikan set data pengujian Anda lengkap dan tetap relevan—agen mungkin berkinerja baik pada set pengujian tetap, tetapi menghadapi kueri yang sangat berbeda di lingkungan produksi. Oleh karena itu, Anda sebaiknya memperbarui set pengujian dengan kasus tepi dan contoh baru yang mencerminkan skenario dunia nyata​. Gabungan kasus “uji asap” berukuran kecil dan set evaluasi yang lebih besar akan bermanfaat: set kecil untuk pemeriksaan cepat dan set yang lebih besar untuk metrik kinerja yang lebih luas​.
 
 ### Evaluasi Online
 
-![Observability metrics overview](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Ikhtisar metrik observabilitas](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Ini merujuk pada evaluasi agen dalam lingkungan nyata langsung, yaitu selama penggunaan aktual di produksi. Evaluasi online melibatkan pemantauan kinerja agen pada interaksi pengguna nyata dan menganalisis hasil secara terus-menerus.
+Evaluasi ini mengacu pada evaluasi agen di lingkungan langsung dan dunia nyata, yaitu selama penggunaan sebenarnya di lingkungan produksi. Evaluasi online mencakup pemantauan kinerja agen dalam interaksi pengguna nyata dan analisis hasil secara berkelanjutan.
 
-Misalnya, Anda mungkin melacak tingkat keberhasilan, skor kepuasan pengguna, atau metrik lain pada trafik langsung. Keuntungan evaluasi online adalah ini **menangkap hal-hal yang mungkin tidak Anda antisipasi di laboratorium** – Anda dapat mengamati pergeseran model seiring waktu (jika efektivitas agen menurun saat pola input bergeser) dan menangkap kueri atau situasi tak terduga yang tidak ada dalam data pengujian Anda​. Ini memberikan gambaran nyata tentang bagaimana agen berperilaku di dunia nyata.
+Misalnya, Anda dapat melacak tingkat keberhasilan, skor kepuasan pengguna, atau metrik lainnya pada lalu lintas langsung. Keunggulan evaluasi online adalah **mampu menangkap hal-hal yang mungkin tidak Anda antisipasi dalam lingkungan laboratorium**—Anda dapat mengamati pergeseran model dari waktu ke waktu (jika efektivitas agen menurun seiring perubahan pola input) dan menemukan kueri atau situasi tak terduga yang tidak ada dalam data pengujian​. Evaluasi ini memberikan gambaran nyata tentang perilaku agen di dunia nyata.
 
-Evaluasi online sering kali melibatkan pengumpulan umpan balik pengguna implisit dan eksplisit, seperti yang dibahas, dan mungkin menjalankan tes bayangan atau tes A/B (di mana versi agen baru berjalan paralel untuk dibandingkan dengan versi lama). Tantangannya adalah sulit mendapatkan label atau skor yang andal untuk interaksi langsung – Anda mungkin mengandalkan umpan balik pengguna atau metrik hilir (misalnya apakah pengguna mengklik hasil).
+Evaluasi online sering kali mencakup pengumpulan umpan balik implisit dan eksplisit dari pengguna, seperti yang telah dibahas, dan mungkin juga menjalankan pengujian bayangan atau pengujian A/B (ketika versi agen baru berjalan secara paralel untuk dibandingkan dengan versi lama). Tantangannya adalah mendapatkan label atau skor yang andal untuk interaksi langsung bisa jadi sulit—Anda mungkin mengandalkan umpan balik pengguna atau metrik hilir (misalnya, apakah pengguna mengeklik hasil).
 
-### Menggabungkan Kedua Metode
+### Menggabungkan Keduanya
 
-Evaluasi online dan offline tidak saling eksklusif; keduanya sangat melengkapi. Wawasan dari pemantauan online (misalnya tipe baru kueri pengguna di mana agen kurang baik) dapat digunakan untuk menambah dan memperbaiki dataset pengujian offline. Sebaliknya, agen yang bekerja baik dalam tes offline kemudian dapat diterapkan dengan lebih percaya diri dan dipantau online.
+Evaluasi online dan offline tidak saling meniadakan; keduanya sangat saling melengkapi. Wawasan dari pemantauan online (misalnya, jenis kueri pengguna baru yang membuat kinerja agen buruk) dapat digunakan untuk melengkapi dan meningkatkan set data pengujian offline. Sebaliknya, agen yang berkinerja baik dalam pengujian offline dapat diterapkan dengan lebih yakin dan dipantau secara online.
 
-Bahkan, banyak tim mengadopsi siklus:
+Bahkan, banyak tim menerapkan siklus berikut:
 
-_evaluasi offline -> terapkan -> pantau online -> kumpulkan kasus kegagalan baru -> tambahkan ke dataset offline -> perbaiki agen -> ulangi_.
+_evaluasi offline -> terapkan -> pantau online -> kumpulkan kasus kegagalan baru -> tambahkan ke set data offline -> sempurnakan agen -> ulangi_.
 
 ## Masalah Umum
 
-Saat Anda menerapkan agen AI ke produksi, Anda mungkin menghadapi berbagai tantangan. Berikut beberapa masalah umum dan solusi potensialnya:
+Saat menerapkan agen AI ke produksi, Anda mungkin menghadapi berbagai tantangan. Berikut beberapa masalah umum dan solusi yang mungkin:
 
-| **Masalah**    | **Solusi Potensial**   |
+| **Masalah**    | **Solusi yang Mungkin**   |
 | ------------- | ------------------ |
-| Agen AI tidak menjalankan tugas dengan konsisten | - Perbaiki prompt yang diberikan kepada Agen AI; buat tujuan jelas.<br>- Identifikasi apakah membagi tugas menjadi subtugas dan menanganinya oleh beberapa agen membantu. |
-| Agen AI mengalami loop terus-menerus  | - Pastikan Anda memiliki ketentuan penghentian yang jelas supaya Agen tahu kapan menghentikan proses.<br>- Untuk tugas kompleks yang membutuhkan penalaran dan perencanaan, gunakan model lebih besar khusus untuk tugas penalaran. |
-| Panggilan alat Agen AI tidak berjalan baik   | - Uji dan validasi keluaran alat di luar sistem agen.<br>- Perbaiki parameter, prompt, dan penamaan alat yang telah ditetapkan.  |
-| Sistem Multi-Agen tidak bekerja konsisten | - Perbaiki prompt yang diberikan ke masing-masing agen agar spesifik dan berbeda satu sama lain.<br>- Bangun sistem hierarkis menggunakan agen "routing" atau pengendali untuk menentukan agen yang tepat. |
+| Agen AI tidak menjalankan tugas secara konsisten | - Sempurnakan prompt yang diberikan kepada Agen AI; jelaskan tujuan dengan gamblang.<br>- Identifikasi apakah membagi tugas menjadi subtugas dan menanganinya dengan beberapa agen dapat membantu. |
+| Agen AI terus-menerus terjebak dalam perulangan  | - Pastikan Anda memiliki ketentuan dan kondisi penghentian yang jelas agar Agen mengetahui kapan harus menghentikan proses.<br>- Untuk tugas kompleks yang memerlukan penalaran dan perencanaan, gunakan model yang lebih besar dan dikhususkan untuk tugas penalaran. |
+| Panggilan alat oleh Agen AI tidak berfungsi dengan baik   | - Uji dan validasi keluaran alat di luar sistem agen.<br>- Sempurnakan parameter, prompt, dan penamaan alat yang telah ditentukan.  |
+| Sistem Multi-Agen tidak berkinerja secara konsisten | - Sempurnakan prompt yang diberikan kepada setiap agen untuk memastikan prompt tersebut spesifik dan berbeda satu sama lain.<br>- Bangun sistem hierarkis menggunakan agen "perutean" atau pengendali untuk menentukan agen mana yang tepat. |
 
-Banyak masalah ini dapat lebih efektif dikenali dengan adanya observabilitas. Jejak dan metrik yang kita bahas sebelumnya membantu menentukan secara tepat bagian mana dari alur kerja agen yang bermasalah, membuat debugging dan optimasi jauh lebih efisien.
+Banyak masalah ini dapat diidentifikasi dengan lebih efektif jika observabilitas diterapkan. Trace dan metrik yang telah kita bahas sebelumnya membantu menemukan secara tepat bagian alur kerja agen tempat masalah terjadi, sehingga debugging dan pengoptimalan jauh lebih efisien.
 
 ## Mengelola Biaya
 
 Berikut beberapa strategi untuk mengelola biaya penerapan agen AI ke produksi:
 
-**Menggunakan Model yang Lebih Kecil:** Small Language Models (SLM) dapat bekerja dengan baik pada beberapa kasus penggunaan agen dan akan mengurangi biaya secara signifikan. Seperti yang disebutkan sebelumnya, membangun sistem evaluasi untuk menentukan dan membandingkan kinerja dengan model yang lebih besar adalah cara terbaik untuk memahami seberapa baik SLM akan bekerja pada kasus penggunaan Anda. Pertimbangkan menggunakan SLM untuk tugas yang lebih sederhana seperti klasifikasi intent atau ekstraksi parameter, sementara mempertahankan model yang lebih besar untuk penalaran yang kompleks.
+**Menggunakan Model yang Lebih Kecil:** Model Bahasa Kecil (SLM) dapat bekerja dengan baik pada kasus penggunaan agenik tertentu dan akan mengurangi biaya secara signifikan. Seperti yang disebutkan sebelumnya, membangun sistem evaluasi untuk menentukan dan membandingkan kinerja dengan model yang lebih besar adalah cara terbaik untuk memahami seberapa baik SLM akan bekerja untuk kasus penggunaan Anda. Pertimbangkan untuk menggunakan SLM untuk tugas yang lebih sederhana seperti klasifikasi intent atau ekstraksi parameter, sementara model yang lebih besar digunakan untuk penalaran kompleks.
 
-**Menggunakan Model Router:** Strategi serupa adalah menggunakan keberagaman model dan ukuran. Anda dapat menggunakan LLM/SLM atau fungsi tanpa server untuk mengarahkan permintaan berdasarkan kompleksitas ke model yang paling sesuai. Ini juga akan membantu mengurangi biaya sekaligus memastikan kinerja pada tugas yang tepat. Misalnya, arahkan kueri sederhana ke model yang lebih kecil dan lebih cepat, dan hanya gunakan model besar yang mahal untuk tugas penalaran yang kompleks.
+**Menggunakan Model Router:** Strategi serupa adalah menggunakan beragam model dengan berbagai ukuran. Anda dapat menggunakan LLM/SLM atau fungsi tanpa server untuk merutekan permintaan berdasarkan kompleksitas ke model yang paling sesuai. Ini juga akan membantu mengurangi biaya sekaligus memastikan kinerja pada tugas yang tepat. Misalnya, rutekan kueri sederhana ke model yang lebih kecil dan lebih cepat, dan gunakan model besar yang mahal hanya untuk tugas penalaran kompleks.
 
-**Menyimpan Cache Respon:** Mengidentifikasi permintaan dan tugas yang umum serta menyediakan responsnya sebelum melalui sistem agen Anda adalah cara yang baik untuk mengurangi volume permintaan serupa. Anda bahkan dapat mengimplementasikan alur untuk mengidentifikasi seberapa mirip sebuah permintaan dengan permintaan yang sudah di-cache menggunakan model AI yang lebih dasar. Strategi ini dapat secara signifikan mengurangi biaya untuk pertanyaan yang sering diajukan atau alur kerja umum.
+**Melakukan Cache Respons:** Mengidentifikasi permintaan dan tugas yang umum, lalu menyediakan responsnya sebelum diproses oleh sistem agenik Anda merupakan cara yang baik untuk mengurangi volume permintaan serupa. Anda bahkan dapat menerapkan alur untuk mengidentifikasi seberapa mirip suatu permintaan dengan permintaan yang tersimpan dalam cache menggunakan model AI yang lebih sederhana. Strategi ini dapat mengurangi biaya secara signifikan untuk pertanyaan yang sering diajukan atau alur kerja umum.
 
-## Mari kita lihat bagaimana ini bekerja dalam praktik
+## Mari kita lihat cara kerjanya dalam praktik
 
-Dalam [notebook contoh pada bagian ini](./code_samples/10-expense_claim-demo.ipynb), kita akan melihat contoh bagaimana kita dapat menggunakan alat observabilitas untuk memantau dan mengevaluasi agen kita.
+Untuk menjalankan [notebook evaluasi Foundry](./code_samples/10-python-agent-framework.ipynb), selesaikan [penyiapan kursus](../00-course-setup/README.md#verify-your-setup). Evaluatornya menggunakan deployment model yang sama dan tidak memerlukan layanan telemetri eksternal.
+
+Dalam [contoh notebook bagian ini](./code_samples/10-expense_claim-demo.ipynb), kita akan melihat contoh cara menggunakan alat observabilitas untuk memantau dan mengevaluasi agen kita.
 
 
-### Punya Pertanyaan Lebih Lanjut tentang AI Agents di Produksi?
+### Punya Pertanyaan Lain tentang Agen AI dalam Produksi?
 
-Bergabunglah dengan [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pelajar lain, mengikuti jam kantor, dan mendapatkan jawaban atas pertanyaan Anda tentang AI Agents.
+Bergabunglah dengan [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan peserta lain, mengikuti jam konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang Agen AI.
 
 ## Pelajaran Sebelumnya
 
-[Metacognition Design Pattern](../09-metacognition/README.md)
+[Pola Desain Metakognisi](../09-metacognition/README.md)
 
-## Pelajaran Selanjutnya
+## Pelajaran Berikutnya
 
-[Agentic Protocols](../11-agentic-protocols/README.md)
+[Protokol Agenik](../11-agentic-protocols/README.md)
 
 ---
 

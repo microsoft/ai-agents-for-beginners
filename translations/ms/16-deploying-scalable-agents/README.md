@@ -1,90 +1,92 @@
-# Menyebarkan Ejen yang Boleh Skala dengan Microsoft Foundry
+# Menggunakan Microsoft Foundry untuk Melaksanakan Ejen Berskala
 
-![Menyebarkan Ejen yang Boleh Skala](../../../translated_images/ms/lesson-16-thumbnail.d78cace536bc5d50.webp)
+![Melaksanakan Ejen Berskala](../../../translated_images/ms/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Sehingga ke titik ini dalam kursus, anda telah membina ejen yang berjalan pada komputer riba anda, di dalam buku nota, dikendalikan oleh `az login` dan beberapa pembolehubah persekitaran. Itulah cara yang tepat untuk belajar. Ia bukan cara yang betul untuk menjalankan ejen yang bergantung pada ribuan pelanggan pada jam 3 pagi.
+Setakat ini dalam kursus ini, anda telah membina ejen yang berjalan pada komputer riba anda, dalam buku nota, dipacu oleh `az login` dan segelintir pemboleh ubah persekitaran. Itulah cara yang tepat untuk belajar. Namun, itulah bukan cara yang tepat untuk menjalankan ejen yang diharapkan oleh ribuan pelanggan pada pukul 3 pagi.
 
-Pelajaran ini mengenai jurang antara "ia berfungsi pada mesin saya" dan "ia berfungsi, dengan boleh dipercayai dan mampu milik, dalam pengeluaran." Kami menutup jurang itu menggunakan **Microsoft Foundry** dan **Perkhidmatan Ejen Microsoft Foundry**, dan kami melakukannya dengan membina ejen sokongan pelanggan sebenar yang mempunyai alat, pengambilan, memori, penilaian, dan pemantauan.
+Pelajaran ini membincangkan jurang antara "ia berfungsi pada komputer saya" dengan "ia berfungsi, dengan andal dan berpatutan, dalam persekitaran pengeluaran." Kita merapatkan jurang itu dengan menggunakan **Microsoft Foundry** dan **Microsoft Foundry Agent Service**, dan melakukannya dengan membina ejen sokongan pelanggan sebenar yang mempunyai alat, pengambilan semula, memori, penilaian dan pemantauan.
 
 ## Pengenalan
 
 Pelajaran ini akan merangkumi:
 
-- Perbezaan antara **ejen prototaip** dan **ejen yang disebarkan**, dan mengapa peralihan kebanyakannya mengenai segala-galanya *sekeliling* model.
-- **Corak penyebaran** untuk ejen: dihoskan oleh pelanggan, dihoskan oleh perkhidmatan (Ejen Dihoskan), dan diatur alir kerja.
-- **Kitar hayat ejen** di Microsoft Foundry — cipta, versi, sebarkan, nilaikan, perhatikan, bersara.
-- **Strategi penskalaan**: penghalaan model, penimbunan, serentak, dan reka bentuk tanpa keadaan.
-- **Kebolehlihatan** dengan OpenTelemetry dan penjejakan Foundry.
-- **Pengoptimuman kos** melalui pemilihan model, penghalaan, dan pintu pagar penilaian.
-- **Pertimbangan perusahaan**: tadbir urus, kelulusan manusia, dan menjalankan pelayan MCP dengan selamat dalam pengeluaran.
+- Perbezaan antara **ejen prototaip** dengan **ejen yang telah digunakan**, dan sebab peralihan itu kebanyakannya berkaitan dengan segala-galanya *di sekitar* model.
+- **Corak penggunaan** untuk ejen: dihoskan oleh klien, dihoskan oleh perkhidmatan (Hosted Agents) dan diatur cara oleh aliran kerja.
+- **Kitar hayat ejen** pada Microsoft Foundry — cipta, versikan, gunakan, nilai, perhatikan, tamatkan.
+- **Strategi penskalaan**: penghalaan model, caching, keserentakan dan reka bentuk tanpa keadaan.
+- **Kebolehcerapan** dengan OpenTelemetry dan penjejakan Foundry.
+- **Pengoptimuman kos** melalui pemilihan model, penghalaan dan gerbang penilaian.
+- **Pertimbangan perusahaan**: tadbir urus, kelulusan manusia dan menjalankan pelayan MCP dengan selamat dalam persekitaran pengeluaran.
 
 ## Matlamat Pembelajaran
 
-Selepas tamat pelajaran ini, anda akan tahu bagaimana untuk:
+Selepas melengkapkan pelajaran ini, anda akan tahu cara untuk:
 
-- Memilih corak penyebaran yang betul untuk beban kerja ejen tertentu.
-- Menyebarkan ejen ke Perkhidmatan Ejen Microsoft Foundry supaya ia berversi, ditadbir, dan boleh diperhatikan.
-- Menginstrumentasikan ejen untuk penjejakan dan menyambungkan saluran penilaian yang berjalan sebelum setiap keluaran.
-- Menggunakan penghalaan model dan penimbunan untuk mengawal keselatan dan kos pada skala.
-- Menambah pintu pagar kelulusan manusia untuk tindakan risiko tinggi dan mengintegrasikan pelayan MCP dengan cara yang selamat untuk pengeluaran.
+- Memilih corak penggunaan yang tepat untuk beban kerja ejen tertentu.
+- Menggunakan ejen kepada Microsoft Foundry Agent Service supaya ejen itu mempunyai versi, ditadbir urus dan boleh diperhatikan.
+- Melengkapkan ejen dengan instrumentasi untuk penjejakan dan menyediakan saluran paip penilaian yang dijalankan sebelum setiap keluaran.
+- Menggunakan penghalaan model dan caching untuk mengawal kependaman dan kos pada skala besar.
+- Menambahkan gerbang kelulusan manusia untuk tindakan berisiko tinggi dan mengintegrasikan pelayan MCP dengan cara yang selamat untuk pengeluaran.
 
 ## Prasyarat
 
-Pelajaran ini menganggap anda telah menamatkan pelajaran-pelajaran sebelum ini dan selesa dengan:
+Pelajaran ini mengandaikan anda telah melengkapkan pelajaran terdahulu dan selesa dengan:
 
-- Membina ejen dengan [Rangka Kerja Ejen Microsoft](../14-microsoft-agent-framework/README.md) (Pelajaran 14).
-- [Penggunaan Alat](../04-tool-use/README.md) (Pelajaran 4) dan [Agentic RAG](../05-agentic-rag/README.md) (Pelajaran 5).
-- [Memori Ejen](../13-agent-memory/README.md) (Pelajaran 13) dan [Protokol Ejen/MCP](../11-agentic-protocols/README.md) (Pelajaran 11).
-- [Kebolehlihatan dan Penilaian](../10-ai-agents-production/README.md) (Pelajaran 10) — pelajaran ini terus membina daripadanya.
+- Membina ejen dengan [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Pelajaran 14).
+- [Penggunaan Alat](../04-tool-use/README.md) (Pelajaran 4) dan [RAG Agentik](../05-agentic-rag/README.md) (Pelajaran 5).
+- [Memori Ejen](../13-agent-memory/README.md) (Pelajaran 13) dan [Protokol Agentik / MCP](../11-agentic-protocols/README.md) (Pelajaran 11).
+- [Kebolehcerapan dan Penilaian](../10-ai-agents-production/README.md) (Pelajaran 10) — pelajaran ini dibina secara langsung berasaskannya.
 
 Anda juga memerlukan:
 
-- **Langganan Azure** dan **projek Microsoft Foundry** dengan sekurang-kurangnya satu model sembang yang disebarkan.
-- **Azure CLI** yang diautentikasi (`az login`).
+- **Langganan Azure** dan **projek Microsoft Foundry** dengan sekurang-kurangnya satu model sembang yang telah digunakan.
+- **Azure CLI** yang telah log masuk ke direktori projek, dengan peranan **Foundry User** pada projek tersebut. Ikuti [persediaan kursus dan semakan log masuk](../00-course-setup/README.md#verify-your-setup).
 - Python 3.12+ dan pakej dalam repositori [`requirements.txt`](../../../requirements.txt).
 
-## Dari Prototip ke Pengeluaran: Apa yang Sebenarnya Berubah
+Satu penggunaan dan data dasar dalam memori sudah memadai untuk keseluruhan buku nota. Untuk mencuba dua peringkat penghalaan, tetapkan `AZURE_AI_SMALL_MODEL` dan `AZURE_AI_LARGE_MODEL` kepada nama penggunaan sebenar dalam projek yang sama. Untuk Azure AI Search pilihan, sediakan kedua-dua `AZURE_SEARCH_SERVICE_ENDPOINT` dan kunci pertanyaan baca sahaja dalam `AZURE_SEARCH_API_KEY`. Indeks sedia ada (`contoso-policies` atau `AZURE_SEARCH_INDEX_NAME`) mesti mengandungi teks dasar yang boleh dicari dan mengembalikannya dalam medan `content` yang boleh diperoleh semula. Buku nota ini membuat pertanyaan kepada indeks; ia tidak mencipta atau mengisinya.
 
-Ejen prototaip dan ejen pengeluaran berkongsi gelung teras yang sama — berfikir, panggil alat, respon. Apa yang berubah adalah segala-galanya yang dibungkus sekeliling gelung itu. Model mungkin 20% daripada ejen pengeluaran; 80% lagi adalah rangka operasi.
+## Daripada Prototaip kepada Pengeluaran: Perkara yang Sebenarnya Berubah
 
-| Perkara | Prototip | Pengeluaran |
+Ejen prototaip dan ejen pengeluaran berkongsi gelung teras yang sama — membuat penaakulan, memanggil alat, memberikan respons. Perubahannya ialah segala-galanya yang melingkungi gelung itu. Model mungkin hanya 20% daripada ejen pengeluaran; 80% selebihnya ialah rangka operasi.
+
+| Perkara | Prototaip | Pengeluaran |
 | --- | --- | --- |
-| **Penghosan** | Berjalan dalam buku nota anda | Berjalan sebagai perkhidmatan dihoskan, berversi dan disebarkan secara berperingkat |
-| **Identiti** | Token `az login` anda | Identiti terurus dengan RBAC yang dipagari |
-| **Keadaan** | Dalam ingatan, hilang apabila dimulakan semula | Dikeluarkan (penyimpan utas, perkhidmatan memori) |
-| **Kegagalan** | Anda melihat jejak balik | Cuba semula, fallback, dead-letter, amaran |
-| **Kos** | "Beberapa sen" | Direkod bagi setiap permintaan, dihala, ditimbun, dibajet |
-| **Kualiti** | Anda menilai hasilnya | Dinilai secara automatik sebelum setiap keluaran |
-| **Kepercayaan** | Anda meluluskan setiap tindakan | Polisi + manusia dalam gelung untuk tindakan berisiko |
+| **Pengehosan** | Berjalan dalam buku nota anda | Berjalan sebagai perkhidmatan yang dihoskan, mempunyai versi dan dilancarkan |
+| **Identiti** | Token `az login` anda | Identiti terurus dengan RBAC berskop |
+| **Keadaan** | Dalam memori, hilang selepas dimulakan semula | Disimpan secara luaran (storan thread, perkhidmatan memori) |
+| **Kegagalan** | Anda melihat surihan tindanan | Percubaan semula, sandaran, baris gilir mesej gagal dihantar, amaran |
+| **Kos** | "Hanya beberapa sen" | Dijejak bagi setiap permintaan, dihalakan, dicache, dianggarkan |
+| **Kualiti** | Anda menilai output dengan mata sendiri | Dinilai secara automatik sebelum setiap keluaran |
+| **Kepercayaan** | Anda meluluskan setiap tindakan | Dasar + penglibatan manusia untuk tindakan berisiko |
 
-Ingat jadual ini. Setiap bahagian di bawah memaut pada salah satu baris ini.
+Ingat jadual ini. Setiap bahagian di bawah berkaitan dengan salah satu baris ini.
 
-## Corak Penyebaran Ejen
+## Corak Penggunaan Ejen
 
-Ada tiga corak yang akan anda gunakan, sering dalam gabungan.
+Terdapat tiga corak yang akan anda gunakan, sering kali secara gabungan.
 
-Sebelum memilih masa jalan pengeluaran, bandingkan [jenis ejen Microsoft secara ringkas dalam Pelajaran 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Pilih ejen Foundry prompt apabila model, arahan, dan alat mencukupi, atau ejen dihoskan apabila anda memerlukan rangka kerja sendiri, keadaan, middleware, atau pengurusan multi-ejen. Ejen prompt dengan peranti Microsoft Copilot (pratonton) menambah kerja fail, alat, dan kemahiran pelbagai langkah yang diurus, tetapi Microsoft tidak mengesyorkan pratonton ini untuk beban kerja pengeluaran. Peranti ialah pilihan masa jalan untuk ejen prompt, bukan jenis ejen yang berasingan.
+Sebelum memilih masa jalan pengeluaran, bandingkan [jenis ejen Microsoft secara ringkas dalam Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Pilih ejen prompt Foundry apabila model, arahan dan alat sudah mencukupi, atau ejen yang dihoskan apabila anda memerlukan rangka kerja, keadaan, perisian tengah atau pengaturan berbilang ejen anda sendiri. Ejen prompt dengan harness Microsoft Copilot (pratonton) menambahkan kerja fail, alat dan kemahiran berbilang langkah yang terurus, tetapi Microsoft tidak mengesyorkan pratonton ini untuk beban kerja pengeluaran. Harness ialah pilihan masa jalan untuk ejen prompt, bukannya jenis ejen yang berasingan.
 
-### 1. Ejen Di Hoskan Pelanggan
+### 1. Ejen Dihoskan oleh Klien
 
-Objek ejen hidup dalam proses aplikasi *anda*. Kod anda memanggil penyedia model secara langsung; gelung pemikiran berjalan dalam perkhidmatan anda. Inilah yang dilakukan setiap pelajaran sebelum ini.
+Objek ejen berada dalam proses aplikasi *anda*. Kod anda memanggil penyedia model secara langsung; gelung penaakulan berjalan dalam perkhidmatan anda. Inilah yang dilakukan oleh setiap pelajaran terdahulu.
 
-- **Gunakan apabila** anda memerlukan kawalan penuh ke atas gelung, middleware tersuai, atau anda menyematkan ejen di dalam backend sedia ada.
-- **Tebusan**: anda mengurus sendiri penskalaan, keadaan, dan ketahanan.
+- **Gunakannya apabila** anda memerlukan kawalan penuh terhadap gelung, perisian tengah tersuai atau anda membenamkan ejen dalam bahagian belakang sedia ada.
+- **Tolak ansur**: anda sendiri bertanggungjawab terhadap penskalaan, keadaan dan daya tahan.
 
-### 2. Ejen Dihoskan (Perkhidmatan Ejen Foundry)
+### 2. Ejen Dihoskan (Foundry Agent Service)
 
-Pakejkan kod dan rangka kerja ejen anda dalam bekas. Kod anda memiliki gelung pemikiran dan pengaturcaraan; Foundry menjalankan bekas dan menyediakan titik hujung, identiti, penskalaan, dan kebolehlihatan. Ini berbeza daripada ejen prompt, di mana Foundry juga mengurus pengaturcaraan.
+Bungkus kod dan rangka kerja ejen anda sendiri dalam bekas. Kod anda mengawal gelung penaakulan dan pengaturan; Foundry menjalankan bekas itu dan menyediakan titik akhir, identiti, penskalaan serta kebolehcerapan. Ini berbeza daripada ejen prompt, yang turut mempunyai pengaturan yang dikawal oleh Foundry.
 
-- **Gunakan apabila** anda memerlukan rangka kerja, keadaan, middleware sendiri, atau pengaturcaraan multi-ejen dengan penghosan diurus oleh Foundry.
-- **Tebusan**: anda masih mengurus logik dan kebergantungan ejen anda, walaupun Foundry mengurus penghosan.
+- **Gunakannya apabila** anda memerlukan rangka kerja, keadaan, perisian tengah atau pengaturan berbilang ejen anda sendiri dengan pengehosan terurus Foundry.
+- **Tolak ansur**: anda masih mengekalkan logik ejen dan kebergantungan anda, walaupun Foundry mengurus pengehosan.
 
-### 3. Alir Kerja Ejen
+### 3. Aliran Kerja Ejen
 
-Pelbagai ejen (dan alat) digabungkan menjadi graf dengan aliran kawalan yang jelas — langkah berurutan, cabang, nod kelulusan manusia, dan pemeriksaan tahan lama yang boleh berhenti dan sambung semula. Ini ialah keupayaan **Alir Kerja** Rangka Kerja Ejen Microsoft yang digunakan pada skala penyebaran.
+Berbilang ejen (dan alat) digabungkan menjadi graf dengan aliran kawalan yang jelas — langkah berjujukan, percabangan, nod kelulusan manusia dan titik semakan tahan lama yang boleh dijeda dan disambung semula. Ini ialah keupayaan **Aliran Kerja** Microsoft Agent Framework yang digunakan pada skala penggunaan.
 
-- **Gunakan apabila** satu tugas merangkumi beberapa ejen khusus atau memerlukan langkah kelulusan di tengah.
-- **Tebusan**: lebih banyak bahagian bergerak; memerlukan kebolehlihatan peringkat pengaturcaraan.
+- **Gunakannya apabila** satu tugasan merangkumi beberapa ejen khusus atau memerlukan langkah kelulusan di tengah-tengah proses.
+- **Tolak ansur**: lebih banyak komponen bergerak; memerlukan kebolehcerapan pada peringkat pengaturan.
 
 ```mermaid
 flowchart TB
@@ -103,9 +105,9 @@ flowchart TB
     end
 ```
 
-## Kitar Hayat Ejen di Microsoft Foundry
+## Kitar Hayat Ejen pada Microsoft Foundry
 
-Menyebarkan ejen bukanlah satu kali `push`. Ia adalah gelung, dan ia kelihatan banyak seperti kitaran keluaran perisian kerana itulah yang sebenarnya.
+Menggunakan ejen bukanlah `push` sekali sahaja. Ia satu kitaran, dan kelihatan seperti kitaran keluaran perisian kerana itulah sebenarnya.
 
 ```mermaid
 flowchart LR
@@ -119,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Idea utama, yang dibawa dari [Pelajaran 10](../10-ai-agents-production/README.md): **penilaian luar talian adalah pintu pagar, bukan fikir selepas itu.** Versi ejen baru tidak dihantar melainkan ia melepasi ambang penilaian anda. Kebolehlihatan dalam talian kemudian memberi maklum balas kegagalan dunia sebenar ke set ujian luar talian anda. Itulah keseluruhan gelung.
+Idea utama, yang dibawa daripada [Pelajaran 10](../10-ai-agents-production/README.md): **penilaian luar talian ialah gerbang, bukannya renungan kemudian.** Versi ejen baharu tidak akan dikeluarkan melainkan melepasi ambang penilaian anda. Kebolehcerapan dalam talian kemudiannya menyalurkan kegagalan dunia sebenar kembali ke set ujian luar talian anda. Itulah keseluruhan kitarannya.
 
 ## Strategi Penskalaan
 
-Penskalaan ejen berbeza daripada penskalaan API web tanpa keadaan, kerana setiap permintaan boleh mencetuskan pelbagai panggilan model dan alat yang mahal. Empat teknik membawa kebanyakan beban.
+Penskalaan ejen berbeza daripada penskalaan API web tanpa keadaan, kerana setiap permintaan boleh mencetuskan berbilang panggilan model dan alat yang mahal. Empat teknik menampung sebahagian besar beban.
 
-**Pengendalian permintaan tanpa keadaan.** Jangan simpan keadaan per pengguna dalam memori proses anda. Simpan utas perbualan dalam penyimpan utas Foundry atau perkhidmatan memori supaya mana-mana instans boleh mengendalikan mana-mana permintaan. Ini membolehkan anda skala secara melintang — tambah instans, tiada sesi melekit.
+**Pengendalian permintaan tanpa keadaan.** Jangan simpan keadaan setiap pengguna dalam memori proses anda. Simpan thread perbualan dalam stor thread Foundry atau perkhidmatan memori supaya mana-mana tika boleh mengendalikan mana-mana permintaan. Inilah yang membolehkan anda membuat penskalaan mendatar — tambah tika tanpa sesi lekit.
 
-**Penghalaan model.** Tidak semua permintaan memerlukan model paling berkuasa (dan paling mahal) anda. Arahkan permintaan mudah — pengelasan niat, jawapan fakta ringkas — ke model kecil, pantas, dan simpan model besar untuk pemikiran sebenar. **Penghala Model** Foundry boleh melakukan ini untuk anda, atau anda boleh melaksanakan pengelasan ringan sendiri. Anda akan membina versi DIY dalam makmal.
+**Penghalaan model.** Bukan setiap permintaan memerlukan model anda yang paling berkebolehan (dan paling mahal). Halakan permintaan mudah — pengelasan niat, jawapan fakta ringkas — kepada model kecil yang pantas, dan simpan model besar untuk penaakulan sebenar. **Model Router** Foundry boleh melakukannya untuk anda, atau anda boleh melaksanakan pengelas ringkas sendiri. Anda akan membina versi DIY dalam makmal.
 
-**Penimbunan respons.** Banyak pertanyaan sokongan hampir sama ("bagaimana saya reset kata laluan saya?"). Simpan jawapan kepada soalan biasa dan sajikan tanpa perlu menggunakan model. Walaupun kadar kena cache sederhana mengurangkan kos dan keselatan dengan ketara.
+**Caching respons.** Banyak pertanyaan sokongan hampir serupa ("bagaimanakah saya menetapkan semula kata laluan saya?"). Cache jawapan kepada soalan lazim dan berikannya tanpa menggunakan model langsung. Kadar cache hit yang sederhana pun dapat mengurangkan kos dan kependaman dengan ketara.
 
-**Kesungguhan dan tekanan balik.** Penyedia model mempunyai had kadar. Hadkan kesungguhan anda, guna cubaan semula dengan backoff eksponen, dan gagal dengan baik (respons beratur "kami sedang mengurus" lebih baik daripada 500).
+**Keserentakan dan kawalan tekanan balik.** Penyedia model mempunyai had kadar. Hadkan keserentakan anda, gunakan percubaan semula dengan sela masa eksponen dan kendalikan kegagalan dengan baik (respons dalam baris gilir "kami sedang menguruskannya" lebih baik daripada ralat 500).
 
 ```mermaid
 flowchart LR
@@ -145,13 +147,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## Kebolehlihatan dalam Pengeluaran
+## Kebolehcerapan dalam Pengeluaran
 
-Anda tidak boleh mengendalikan apa yang anda tidak boleh lihat. Seperti yang dibincangkan dalam Pelajaran 10, Rangka Kerja Ejen Microsoft mengeluarkan jejak **OpenTelemetry** secara asli — setiap panggilan model, panggilan alat, dan langkah pengaturcaraan menjadi satu rentang. Dalam pengeluaran anda mengeksport rentang itu ke Microsoft Foundry (atau mana-mana backend yang serasi OTel) supaya anda boleh:
+Anda tidak boleh mengendalikan perkara yang tidak dapat anda lihat. Seperti yang dibincangkan dalam Pelajaran 10, Microsoft Agent Framework mengeluarkan surihan **OpenTelemetry** secara natif — setiap panggilan model, pemanggilan alat dan langkah pengaturan menjadi satu span. Dalam persekitaran pengeluaran, anda mengeksport span tersebut ke Microsoft Foundry (atau mana-mana bahagian belakang yang serasi dengan OTel) supaya anda boleh:
 
-- Jejak satu aduan pelanggan dari awal hingga akhir merentasi setiap panggilan model dan alat.
-- Menonton kelewatan p50/p95 dan kos per permintaan dari masa ke masa.
-- Memberi amaran tentang lonjakan kadar ralat dan anomali kos sebelum pengguna anda (atau pasukan kewangan anda) sedar.
+- Menjejak aduan seorang pelanggan dari hujung ke hujung merentas setiap panggilan model dan alat.
+- Memantau kependaman p50/p95 dan kos setiap permintaan dari masa ke masa.
+- Memberi amaran tentang lonjakan kadar ralat dan anomali kos sebelum pengguna (atau pasukan kewangan) anda menyedarinya.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -164,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Atribut seperti `customer.tier` dan `routed.model` adalah yang mengubah dinding jejak menjadi soalan yang boleh dijawab ("adakah pelanggan perusahaan terlalu kerap diarahkan ke model kecil?").
+Atribut seperti `customer.tier` dan `routed.model` menukarkan longgokan surihan kepada soalan yang boleh dijawab ("adakah pelanggan perusahaan terlalu kerap dihalakan kepada model kecil?").
 
 ## Pengoptimuman Kos
 
-Kos dalam ejen pengeluaran didominasi oleh token. Tiga tuil, mengikut urutan kesan:
+Kos dalam ejen pengeluaran didominasi oleh token. Tiga tuil, mengikut turutan impak:
 
-1. **Saiz model yang betul.** Model kecil yang melepasi pintu pagar penilaian anda hampir selalu lebih murah daripada model besar yang juga lulus. Gunakan penilaian untuk *membuktikan* model kecil memadai dan bukan secara automatik memilih model terbesar atas dasar kewaspadaan.
-2. **Hala oleh kerumitan.** Seperti di atas — bayar harga model besar hanya untuk permintaan yang memerlukan pemikiran model besar.
-3. **Timbun dengan agresif.** Panggilan model yang paling murah ialah yang anda tidak pernah buat.
+1. **Pilih saiz model yang sesuai.** Model kecil yang melepasi gerbang penilaian anda hampir sentiasa lebih murah daripada model besar yang turut melepasi gerbang itu. Gunakan penilaian untuk *membuktikan* bahawa model kecil sudah memadai, bukannya secara lalai memilih model terbesar kerana berhati-hati.
+2. **Halakan mengikut kerumitan.** Seperti di atas — bayar harga model besar hanya untuk permintaan yang memerlukan penaakulan model besar.
+3. **Gunakan caching secara meluas.** Panggilan model yang paling murah ialah panggilan yang tidak pernah dibuat.
 
-Pintu pagar penilaian dan kawalan kos adalah disiplin yang sama dilihat dari dua sudut: penilaian memberitahu anda *lantai kualiti*, penghalaan dan penimbunan mengekalkan anda sedekat mungkin dengan *kos* lantai itu.
+Gerbang penilaian dan kawalan kos ialah disiplin yang sama dari dua sudut: penilaian menentukan *lantai kualiti*, manakala penghalaan dan caching memastikan kos anda serapat mungkin dengan *lantai* itu.
 
-## Pertimbangan Penyebaran Perusahaan
+## Pertimbangan Penggunaan Perusahaan
 
-**Tadbir urus.** Ejen Dihoskan mewarisi RBAC Foundry, keselamatan kandungan, dan log audit. Berikan setiap ejen identiti terurus dengan hak akses paling rendah yang diperlukan — akses baca sahaja ke pangkalan pengetahuan, akses berperingkat ke API tiket, tiada yang lebih.
+**Tadbir urus.** Hosted Agents mewarisi RBAC, keselamatan kandungan dan pengelogan audit Foundry. Berikan setiap ejen identiti terurus dengan keistimewaan minimum yang diperlukan — akses baca sahaja kepada pangkalan pengetahuan, akses berskop kepada API sistem tiket dan tidak lebih daripada itu.
 
-**Manusia dalam gelung.** Sesetengah tindakan terlalu penting untuk diotomatik sepenuhnya — mengeluarkan wang kembali, memadam akaun, meningkatkan kepada pasukan undang-undang. Rangka Kerja Ejen Microsoft menyokong alat yang memerlukan **kelulusan**: ejen mencadangkan tindakan, pelaksanaan berhenti, manusia meluluskan atau menolak, dan alir kerja bersambung. Anda telah melihat primitif ini dalam [Pelajaran 6](../06-building-trustworthy-agents/README.md); di sini anda menyebarkannya.
+**Penglibatan manusia.** Sesetengah tindakan terlalu besar akibatnya untuk diautomasikan sepenuhnya — mengeluarkan bayaran balik, memadam akaun, merujuk kepada pasukan undang-undang. Microsoft Agent Framework menyokong alat **yang memerlukan kelulusan**: ejen mencadangkan tindakan, pelaksanaan dijeda, manusia meluluskan atau menolak, kemudian aliran kerja disambung semula. Anda telah melihat asasnya dalam [Pelajaran 6](../06-building-trustworthy-agents/README.md); di sini anda menggunakannya.
 
-**MCP dalam pengeluaran.** [MCP](../11-agentic-protocols/README.md) membenarkan ejen anda menggunakan alat luaran melalui antara muka standard. Dalam pengeluaran, anggap setiap pelayan MCP sebagai batasan tidak dipercayai: pin versi pelayan, jalankan dengan identiti berperingkat, sahkan hasilnya, dan jangan pernah dedahkan rahsia kepadanya. Pelayan MCP adalah kebergantungan, dan kebergantungan perlu dikemas kini, diaudit, dan dihadkan kadar.
+**MCP dalam pengeluaran.** [MCP](../11-agentic-protocols/README.md) membolehkan ejen anda menggunakan alat luaran melalui antara muka piawai. Dalam persekitaran pengeluaran, anggap setiap pelayan MCP sebagai sempadan yang tidak dipercayai: tetapkan versi pelayan, jalankannya dengan identiti berskop, sahkan outputnya dan jangan dedahkan rahsia kepadanya. Pelayan MCP ialah satu kebergantungan, dan kebergantungan perlu ditampal, diaudit dan dihadkan kadarnya.
 
 ```mermaid
 flowchart TB
@@ -207,24 +209,24 @@ flowchart TB
     end
 ```
 
-Ketiga-tiga rajah itu — pembangunan, penyebaran, masa jalan — ialah ejen yang sama pada tiga peringkat kehidupannya. Makmal berikut akan membimbing anda membinanya.
+Ketiga-tiga rajah itu — pembangunan, penggunaan, masa jalan — menunjukkan ejen yang sama pada tiga peringkat kehidupannya. Makmal yang berikut akan membimbing anda membinanya.
 
-## Makmal Amali: Ejen Sokongan Pelanggan Bersedia Pengeluaran
+## Makmal Amali: Ejen Sokongan Pelanggan Sedia untuk Pengeluaran
 
-Buka [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) dan kerjakan dari awal hingga akhir. Anda akan mengumpul **ejen sokongan pelanggan Contoso** dengan setiap kebimbangan pengeluaran disambungkan:
+Buka [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) dan ikuti langkah-langkahnya dari awal hingga akhir. Anda akan memasang **ejen sokongan pelanggan Contoso** dengan setiap pertimbangan pengeluaran disediakan:
 
-1. **Panggilan alat** — lihat status pesanan dan buka tiket sokongan.
-2. **RAG** — jawab soalan polisi dari pangkalan pengetahuan (Azure AI Search, dengan fallback dalam ingatan supaya buku nota berjalan tanpa sumber Search).
-3. **Memori** — ingat pelanggan merentasi giliran perbualan.
-4. **Penghalaan model** — pengelasan kerumitan mengarahkan setiap permintaan ke model kecil atau besar.
-5. **Penimbunan respons** — soalan berulang disampaikan dari cache.
-6. **Kelulusan manusia** — bayaran balik di atas ambang berhenti untuk pengesahan manusia.
-7. **Saluran penilaian** — set ujian kecil luar talian menilai ejen dan menjadi pintu keluaran.
-8. **Kebolehlihatan** — pengesanan OpenTelemetry di sekeliling setiap permintaan.
+1. **Panggilan alat** — mencari status pesanan dan membuka tiket sokongan.
+2. **RAG** — menjawab soalan dasar daripada pangkalan pengetahuan (Azure AI Search, dengan pilihan sandaran dalam memori supaya buku nota boleh dijalankan tanpa sumber Search).
+3. **Memori** — mengingati pelanggan merentas giliran perbualan.
+4. **Penghalaan model** — pengelas kerumitan menghalakan setiap permintaan kepada model kecil atau besar.
+5. **Caching respons** — soalan berulang diberikan daripada cache.
+6. **Kelulusan manusia** — bayaran balik yang melebihi ambang dijeda untuk mendapatkan kelulusan manusia.
+7. **Saluran paip penilaian** — set ujian luar talian yang kecil memberikan skor kepada ejen dan berfungsi sebagai gerbang keluaran.
+8. **Kebolehcerapan** — penjejakan OpenTelemetry di sekitar setiap permintaan.
 
-### Panduan
+### Panduan Langkah Demi Langkah
 
-Buku nota disusun supaya setiap kebimbangan pengeluaran ialah bahagian berdikari yang boleh dijalankan. Intinya adalah pengendali permintaan penghalaan-dan-penimbunan:
+Buku nota ini disusun supaya setiap pertimbangan pengeluaran menjadi bahagian kendiri yang boleh dijalankan. Intinya ialah pengendali permintaan dengan penghalaan dan caching:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -247,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Pintu pagar penilaian yang menjaga keluaran kelihatan seperti ini:
+Beginilah rupa gerbang penilaian yang melindungi keluaran:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -261,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Baca setiap baris — buku nota mengekalkan primitif secara sengaja kecil supaya tiada yang tersembunyi di sebalik panggilan rangka kerja.
+Baca setiap baris — buku nota ini mengekalkan asas-asasnya agar kecil dengan sengaja supaya tiada apa-apa yang tersembunyi di sebalik panggilan rangka kerja.
 
-## Mengesahkan Ejen yang Disebarkan dengan Ujian Asap
+## Mengesahkan Ejen yang Telah Digunakan dengan Ujian Asap
 
-Pintu pagar penilaian di atas berjalan *luar talian* terhadap objek ejen anda. Setelah ejen disebarkan sebagai Ejen Dihoskan, anda memerlukan satu lagi pemeriksaan yang lebih murah: **adakah titik hujung yang disebarkan benar-benar menjawab?**
+Gerbang penilaian di atas dijalankan *luar talian* terhadap objek ejen anda. Setelah ejen digunakan sebagai Hosted Agent, anda memerlukan satu lagi pemeriksaan yang lebih murah: **adakah titik akhir yang digunakan itu benar-benar memberikan respons?**
 
-Menyebarkan "berjaya" hanya membuktikan pesawat kawalan menerima definisi — ia tidak membuktikan ejen itu memberi respons. Kebergantungan yang hilang, penghalaan model yang salah, atau sambungan yang tamat boleh meninggalkan penyebaran hijau yang tidak memberikan apa-apa. **Ujian asap** menangkap itu dalam beberapa saat, pada setiap penyebaran, tanpa kos penilaian penuh.
+Melaksanakan deployment dengan "berjaya" hanya membuktikan satah kawalan menerima definisi itu — ia tidak membuktikan ejen bertindak balas. Kebergantungan yang hilang, penghalaan model yang tidak betul atau sambungan yang telah tamat tempoh boleh menyebabkan deployment berstatus hijau tetapi tidak memberikan apa-apa respons. **Ujian asap** mengesan masalah itu dalam beberapa saat, pada setiap deployment, tanpa kos penilaian penuh.
 
-Repositori ini dihantar dengan saluran ujian asap sedia guna yang dibina pada Tindakan GitHub [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test):
+Repositori ini menyediakan saluran paip ujian asap sedia guna yang dibina berdasarkan GitHub Action [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test):
 
-- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) mengandungi arahan dan pernyataan untuk ejen sokongan Contoso (jawapan polisi berasaskan fakta, pencarian pesanan, kekal pada topik, dan kesinambungan benang pelbagai pusingan). Katalog untuk ejen pelajaran lain diletakkan bersebelahan — lihat [`tests/README.md`](../tests/README.md).
-- **Aliran Kerja** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) log masuk dengan Azure OIDC dan POST setiap arahan ke endpoint Respons ejen, menggagal tugas jika terdapat mana-mana pernyataan yang tidak dipenuhi.
+- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) mengandungi prompt dan pernyataan untuk ejen sokongan Contoso (jawapan dasar berasaskan sumber, carian pesanan, kekal mengikut topik dan kesinambungan perbualan berbilang giliran). Katalog untuk ejen pelajaran lain turut tersedia bersamanya — lihat [`tests/README.md`](../tests/README.md).
+- **Aliran kerja** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) log masuk dengan Azure OIDC dan menghantar setiap prompt melalui POST ke titik akhir Responses ejen, lalu menggagalkan kerja jika mana-mana pernyataan tidak dipenuhi.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -283,112 +285,112 @@ Repositori ini dihantar dengan saluran ujian asap sedia guna yang dibina pada Ti
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Jalankan dari tab **Tindakan** sebaik sahaja ejen anda dikerahkan, berikan endpoint projek Foundry dan nama ejen anda. Identiti persekutuan memerlukan peranan **Pengguna Azure AI** pada skop projek Foundry. Anggap lapisan-lapisan ini seperti piramid: ujian asap (boleh dicapai dan memberi respons?) dijalankan setiap kali dikerahkan, penilaian luar talian (cukup baik untuk dihantar?) dijalankan sebelum peningkatan, dan penilaian dalam talian (bagaimana prestasinya di dunia sebenar?) dijalankan secara berterusan.
+Jalankannya daripada tab **Actions** selepas ejen anda di-deploy, dengan membekalkan titik akhir projek Foundry dan nama ejen anda. Identiti bersekutu memanggil titik akhir tanpa mengubah suai ejen: berikan identiti itu peranan **Foundry Agent Consumer** pada ejen tersebut, atau pada projek untuk menguji beberapa ejen. Anggap lapisan-lapisan ini sebagai piramid: ujian asap (bolehkah dicapai dan bertindak balas?) dijalankan pada setiap deployment, penilaian luar talian (adakah kualitinya cukup baik untuk dilancarkan?) dijalankan sebelum promosi, dan penilaian dalam talian (bagaimanakah prestasinya dalam keadaan sebenar?) dijalankan secara berterusan.
 
-## Pemeriksaan Pengetahuan
+## Ujian Pengetahuan
 
-Uji pemahaman anda sebelum beralih ke tugasan.
+Uji pemahaman anda sebelum beralih kepada tugasan.
 
-**1. Berapakah anggaran bahagian "model" dalam ejen pengeluaran, dan apa selebihnya?**
+**1. Secara kasar, berapa banyak daripada ejen produksi ialah "model," dan apakah selebihnya?**
 
 <details>
 <summary>Jawapan</summary>
 
-Model adalah sebahagian kecil dari sistem — sering disebut sekitar 20%. Selebihnya adalah rangka operasi: hosting dan penganotan versi, identiti dan RBAC, keadaan yang diasingkan, pengendalian kegagalan, penjejakan kos, penilaian, dan kawalan manusia-dalam-gelendong. Peralihan ke pengeluaran kebanyakannya tentang membina segala-galanya *sekitar* gelung penalaran.
+Model ialah sebahagian kecil daripada sistem — sering dianggarkan sekitar 20%. Selebihnya ialah rangka operasi: pengehosan dan pemversian, identiti dan RBAC, keadaan luaran, pengendalian kegagalan, penjejakan kos, penilaian dan kawalan gelung manusia. Peralihan kepada produksi kebanyakannya melibatkan pembinaan segala-galanya *di sekeliling* gelung penaakulan.
 </details>
 
-**2. Bilakah anda akan memilih Ejen Hosted berbanding ejen yang dihoskan klien?**
+**2. Bilakah anda akan memilih Hosted Agent berbanding ejen yang dihoskan oleh klien?**
 
 <details>
 <summary>Jawapan</summary>
 
-Pilih ejen hosted apabila anda ingin mengekalkan rangka kerja dan gelung penalaran sendiri sementara Foundry mengurus hosting bekas, endpoint, penskalaan, identiti, dan pemerhatian. Anda masih mengawal kod dan kebergantungan anda. Pilih yang dihoskan klien apabila kod tersebut perlu kekal dalam proses aplikasi anda; pilih ejen arahan apabila anda mahukan Foundry juga memiliki orkestrasi.
+Pilih ejen yang dihoskan apabila anda mahu terus menggunakan rangka kerja dan gelung penaakulan anda sendiri, sementara Foundry mengurus pengehosan kontena, titik akhir, penskalaan, identiti dan kebolehcerapan. Anda masih menyelenggara kod dan kebergantungan anda. Pilih ejen yang dihoskan oleh klien apabila kod itu perlu kekal dalam proses aplikasi anda sendiri; pilih ejen prompt apabila anda mahu Foundry turut mengurus orkestrasi.
 </details>
 
-**3. Mengapa ejen yang boleh diskala mesti tidak mempunyai keadaan dalam memori prosesnya sendiri?**
+**3. Mengapakah ejen yang boleh diskalakan mesti tidak menyimpan keadaan dalam memori prosesnya sendiri?**
 
 <details>
 <summary>Jawapan</summary>
 
-Supaya mana-mana instans boleh mengendalikan mana-mana permintaan, yang membolehkan penskalaan mendatar tanpa sesi melekit. Keadaan perbualan setiap pengguna diasingkan ke stor benang atau perkhidmatan memori. Jika keadaan tinggal dalam memori proses, anda akan kehilangannya apabila dimulakan semula dan tidak boleh mengedar beban dengan bebas.
+Supaya mana-mana tika boleh mengendalikan mana-mana permintaan, yang membolehkan penskalaan mendatar tanpa sesi melekit. Keadaan perbualan bagi setiap pengguna disimpan secara luaran dalam stor thread atau perkhidmatan memori. Jika keadaan disimpan dalam memori proses, anda akan kehilangannya apabila proses dimulakan semula dan tidak dapat mengagihkan beban dengan bebas.
 </details>
 
-**4. Masalah apakah yang diselesaikan oleh penghalaan model, dan bagaimana kaitannya dengan penilaian?**
+**4. Apakah masalah yang diselesaikan oleh penghalaan model, dan bagaimanakah kaitannya dengan penilaian?**
 
 <details>
 <summary>Jawapan</summary>
 
-Penghalaan menghantar permintaan mudah ke model yang kecil, murah, dan pantas dan menempah model besar untuk penalaran sebenar, mengawal kedua-dua latensi dan kos. Ia berkaitan dengan penilaian kerana penilaian adalah apa yang *membuktikan* model kecil itu cukup baik untuk kelas permintaan — penghalaan tanpa penilaian adalah meneka.
+Penghalaan menghantar permintaan mudah kepada model kecil, murah dan pantas, serta menyimpan model besar untuk penaakulan sebenar, sekali gus mengawal kependaman dan kos. Hal ini berkaitan dengan penilaian kerana penilaianlah yang *membuktikan* model kecil cukup baik untuk sesuatu kategori permintaan — penghalaan tanpa penilaian hanyalah tekaan.
 </details>
 
-**5. Apakah itu "pintu gerbang penilaian" dan di manakah ia terletak dalam kitaran hayat?**
+**5. Apakah itu "gerbang penilaian" dan di manakah kedudukannya dalam kitar hayat?**
 
 <details>
 <summary>Jawapan</summary>
 
-Pintu gerbang penilaian menjalankan set ujian luar talian terhadap versi ejen baharu dan menghalang penerapan kecuali kadar lulus melepasi ambang. Ia terletak di antara "versi" dan "penerapan" dalam kitaran hayat, menjadikan kualiti sebagai prasyarat untuk pelepasan daripada sesuatu yang diperiksa selepas penghantaran.
+Gerbang penilaian menjalankan set ujian luar talian terhadap versi ejen baharu dan menyekat deployment melainkan kadar lulus melepasi ambang. Kedudukannya antara "versi" dengan "deploy" dalam kitar hayat, menjadikan kualiti prasyarat untuk keluaran dan bukannya sesuatu yang diperiksa selepas pelancaran.
 </details>
 
-**6. Mengapa pelayan MCP harus dianggap sebagai sempadan yang tidak dipercayai dalam pengeluaran?**
+**6. Mengapakah pelayan MCP perlu dianggap sebagai sempadan yang tidak dipercayai dalam produksi?**
 
 <details>
 <summary>Jawapan</summary>
 
-Kerana ia adalah kebergantungan luaran yang dipanggil oleh ejen anda. Anda harus menetapkan versinya, menjalankannya dengan identiti terhad, mengesahkan hasilnya, menghadkan kadar, dan tidak pernah dedahkan rahsia kepadanya — disiplin yang sama yang anda gunakan untuk mana-mana kebergantungan pihak ketiga. Hasilnya mengalir ke dalam penalaran ejen anda, jadi kepercayaan tanpa pengesahan adalah risiko keselamatan.
+Kerana pelayan itu ialah kebergantungan luaran yang dipanggil oleh ejen anda. Anda patut menetapkan versinya, menjalankannya dengan identiti berskop, mengesahkan outputnya, mengehadkan kadarnya dan tidak sekali-kali mendedahkan rahsia kepadanya — disiplin yang sama seperti yang anda gunakan untuk sebarang kebergantungan pihak ketiga. Outputnya mengalir ke dalam penaakulan ejen anda, jadi kepercayaan tanpa pengesahan ialah risiko keselamatan.
 </details>
 
-**7. Perubahan tunggal apakah yang biasanya mempunyai impak terbesar terhadap kos ejen pengeluaran, dan mengapa?**
+**7. Perubahan tunggal manakah yang biasanya memberi kesan terbesar terhadap kos ejen produksi, dan mengapa?**
 
 <details>
 <summary>Jawapan</summary>
 
-Menyesuaikan saiz model — menggunakan model terkecil yang masih melepasi pintu gerbang penilaian anda. Kos didominasi oleh token, dan model yang lebih kecil yang memenuhi tahap kualiti hampir selalu lebih murah daripada yang lebih besar. Penyimpanan cache dan penghalaan kemudian mengurangkan kos lagi, tetapi memilih model asas yang betul adalah kesan utama peringkat pertama.
+Menentukan saiz model yang sesuai — menggunakan model terkecil yang masih melepasi gerbang penilaian anda. Kos didominasi oleh token, dan model yang lebih kecil serta memenuhi tahap kualiti hampir sentiasa lebih murah daripada model yang lebih besar. Pengcachingan dan penghalaan seterusnya mengurangkan kos, tetapi memilih model asas yang tepat memberikan kesan awal yang paling besar.
 </details>
 
-**8. Apakah peranan atribut rentangan seperti `customer.tier` dan `routed.model` dalam pemerhatian?**
+**8. Apakah peranan atribut rentang seperti `customer.tier` dan `routed.model` dalam kebolehcerapan?**
 
 <details>
 <summary>Jawapan</summary>
 
-Mereka mengubah jejak mentah menjadi soalan perniagaan yang boleh dijawab. Tanpa atribut, anda mempunyai dinding rentangan; dengan atribut, anda boleh bertanya "adakah pelanggan perusahaan dihantar ke model kecil terlalu kerap?" atau "model manakah yang mengendalikan permintaan kami yang paling lambat?" Atribut adalah cara anda memotong telemetri mengikut dimensi yang penting untuk operasi anda.
+Atribut tersebut mengubah jejak mentah menjadi soalan perniagaan yang boleh dijawab. Tanpa atribut, anda hanya melihat longgokan rentang; dengannya, anda boleh bertanya "adakah pelanggan perusahaan terlalu kerap dihalakan kepada model kecil?" atau "model manakah yang mengendalikan permintaan paling perlahan?" Atribut membolehkan anda menghiris telemetri mengikut dimensi yang penting bagi operasi anda.
 </details>
 
 ## Tugasan
 
-Ambil ejen sokongan pelanggan dari makmal dan kuatkan untuk senario khusus: **ejen sokongan pengebilan langganan untuk syarikat SaaS.**
+Ambil ejen sokongan pelanggan daripada makmal dan kukuhkannya untuk senario tertentu: **ejen sokongan pengebilan langganan bagi syarikat SaaS.**
 
-Penyerahan anda harus:
+Penyerahan anda hendaklah:
 
-1. **Gantikan alat-alat** dengan yang relevan untuk pengebilan: `get_subscription_status`, `get_invoice`, dan `issue_credit` (kredit melebihi $50 memerlukan kelulusan manusia).
-2. **Tambah tiga dokumen RAG** yang meliputi polisi bayaran balik syarikat, kitaran pengebilan, dan polisi pembatalan.
-3. **Perluaskan set penilaian** kepada sekurang-kurangnya lapan kes, termasuk sekurang-kurangnya dua yang *sepatutnya* mencetuskan laluan kelulusan manusia, dan sahkan pintu gerbang penilaian anda lulus atau gagal dengan betul.
-4. **Tambah satu laporan kos**: selepas menjalankan sepuluh pertanyaan campuran melalui ejen, cetak berapa banyak pergi ke model kecil, berapa banyak ke model besar, dan berapa banyak dilayani dari cache.
+1. **Gantikan alat** dengan alat yang berkaitan dengan pengebilan: `get_subscription_status`, `get_invoice` dan `issue_credit` (kredit melebihi $50 memerlukan kelulusan manusia).
+2. **Tambahkan tiga dokumen RAG** yang merangkumi dasar bayaran balik, kitaran pengebilan dan dasar pembatalan syarikat.
+3. **Panjangkan set penilaian** kepada sekurang-kurangnya lapan kes, termasuk sekurang-kurangnya dua kes yang *sepatutnya* mencetuskan laluan kelulusan manusia, dan sahkan bahawa gerbang penilaian anda lulus atau gagal dengan betul.
+4. **Tambahkan satu laporan kos**: selepas menjalankan sepuluh pertanyaan bercampur melalui ejen, paparkan bilangan yang dihantar kepada model kecil, bilangan yang dihantar kepada model besar dan bilangan yang disediakan daripada cache.
 
-Tulis perenggan pendek (dalam sel markdown) yang menerangkan peraturan penghalaan model yang anda pilih dan bagaimana anda akan mengesahkannya dengan trafik sebenar. Tiada jawapan tunggal yang betul — anda dinilai berdasarkan sama ada kebimbangan pengeluaran dipasangkan secara koheren.
+Tulis perenggan pendek (dalam sel markdown) yang menerangkan peraturan penghalaan model yang anda pilih dan cara anda akan mengesahkannya dengan trafik sebenar. Tiada satu jawapan yang betul — penilaian dibuat berdasarkan sama ada anda menghubungkan pertimbangan produksi secara koheren.
 
 ## Ringkasan
 
-Dalam pelajaran ini anda mengalihkan ejen dari prototaip ke pengeluaran dengan Microsoft Foundry:
+Dalam pelajaran ini, anda membawa ejen daripada prototaip ke produksi dengan Microsoft Foundry:
 
-- Langkah ke pengeluaran kebanyakannya tentang **rangka operasi** di sekitar model — hosting, identiti, keadaan, pengendalian kegagalan, kos, kualiti, dan kepercayaan.
-- Anda mempelajari tiga **corak penerapan** — dihoskan klien, Ejen Hosted, dan Aliran Kerja Ejen — dan bila setiap satunya sesuai.
-- Anda menelusuri **kitaran hayat ejen**, di mana **penilaian luar talian bertindak sebagai pintu gerbang pelepasan** dan pemerhatian dalam talian memberi maklum balas kegagalan ke dalam set ujian.
-- Anda menerapkan **strategi penskalaan** — reka bentuk tanpa keadaan, penghalaan model, penyimpanan cache, dan persaingan terhad — serta menghubungkannya dengan **pengoptimuman kos**.
-- Anda menghubungkan **kawalan perusahaan**: RBAC, kelulusan manusia-dalam-gelendong, dan integrasi MCP yang selamat untuk pengeluaran.
-- Anda membina **ejen sokongan pelanggan siap pengeluaran** yang menggabungkan semua kebimbangan ini dalam kod yang boleh dijalankan.
+- Peralihan kepada produksi kebanyakannya berkaitan dengan **rangka operasi** di sekeliling model — pengehosan, identiti, keadaan, pengendalian kegagalan, kos, kualiti dan kepercayaan.
+- Anda mempelajari tiga **corak deployment** — ejen yang dihoskan oleh klien, Hosted Agents dan Agent Workflows — serta bila setiap satunya sesuai.
+- Anda menelusuri **kitar hayat ejen**, yang menjadikan **penilaian luar talian sebagai gerbang keluaran**, sementara kebolehcerapan dalam talian menyalurkan kegagalan kembali ke dalam set ujian.
+- Anda menggunakan **strategi penskalaan** — reka bentuk tanpa keadaan, penghalaan model, pengcachingan dan keserentakan terkawal — serta menghubungkannya dengan **pengoptimuman kos**.
+- Anda menerapkan **kawalan perusahaan**: RBAC, kelulusan gelung manusia dan penyepaduan MCP yang selamat untuk produksi.
+- Anda membina **ejen sokongan pelanggan sedia produksi** yang menyatukan setiap pertimbangan ini dalam kod yang boleh dijalankan.
 
-Pelajaran seterusnya mengambil perjalanan berlawanan: daripada menambah skala ejen ke awan, anda akan membawanya *turun* ke mesin pembangun tunggal dan menjalankannya sepenuhnya secara tempatan.
+Pelajaran seterusnya mengambil perjalanan yang bertentangan: daripada menskalakan ejen ke awan, anda akan membawanya *turun* ke satu mesin pembangun dan menjalankannya sepenuhnya secara setempat.
 
 ## Sumber Tambahan
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Dokumentasi Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Gambaran Keseluruhan Perkhidmatan Ejen Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Rangka Kerja Ejen Microsoft</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Penghala Model dalam Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentasi Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Gambaran keseluruhan Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router dalam Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
-- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">Tindakan GitHub Ujian Asap AI</a>
-- <a href="https://modelcontextprotocol.io/" target="_blank">Protokol Konteks Model (MCP)</a>
+- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">GitHub Action AI Smoke Test</a>
+- <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 
 ## Pelajaran Sebelumnya
 
@@ -396,7 +398,7 @@ Pelajaran seterusnya mengambil perjalanan berlawanan: daripada menambah skala ej
 
 ## Pelajaran Seterusnya
 
-[Mewujudkan Ejen AI Setempat](../17-creating-local-ai-agents/README.md)
+[Mencipta Ejen AI Setempat](../17-creating-local-ai-agents/README.md)
 
 ---
 

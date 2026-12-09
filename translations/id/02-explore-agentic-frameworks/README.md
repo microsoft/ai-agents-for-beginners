@@ -1,72 +1,72 @@
-[![Menjelajahi Kerangka Agen AI](../../../translated_images/id/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![Menjelajahi Kerangka Kerja Agen AI](../../../translated_images/id/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(Klik gambar di atas untuk menonton video pelajaran ini)_
+> _(Klik gambar di atas untuk melihat video pelajaran ini)_
 
-# Menjelajahi Kerangka Agen AI
+# Jelajahi Kerangka Kerja Agen AI
 
-Kerangka agen AI adalah platform perangkat lunak yang dirancang untuk menyederhanakan pembuatan, penerapan, dan pengelolaan agen AI. Kerangka ini menyediakan komponen, abstraksi, dan alat yang telah dibangun sebelumnya untuk para pengembang yang mempermudah pengembangan sistem AI yang kompleks.
+Kerangka kerja agen AI adalah platform perangkat lunak yang dirancang untuk menyederhanakan pembuatan, penerapan, dan pengelolaan agen AI. Kerangka kerja ini menyediakan komponen, abstraksi, dan alat siap pakai bagi pengembang yang menyederhanakan pengembangan sistem AI yang kompleks.
 
-Kerangka ini membantu pengembang fokus pada aspek unik dari aplikasi mereka dengan menyediakan pendekatan standar untuk tantangan umum dalam pengembangan agen AI. Mereka meningkatkan skalabilitas, aksesibilitas, dan efisiensi dalam membangun sistem AI.
+Kerangka kerja ini membantu pengembang berfokus pada aspek unik aplikasi mereka dengan menyediakan pendekatan standar untuk tantangan umum dalam pengembangan agen AI. Kerangka kerja ini meningkatkan skalabilitas, aksesibilitas, dan efisiensi dalam membangun sistem AI.
 
 ## Pendahuluan 
 
 Pelajaran ini akan membahas:
 
-- Apa itu Kerangka Agen AI dan apa yang dapat dicapai oleh para pengembang?
-- Bagaimana tim dapat menggunakan ini untuk membuat prototipe dengan cepat, mengulangi, dan meningkatkan kemampuan agen mereka?
-- Apa perbedaan antara kerangka dan alat yang dibuat oleh Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> dan <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
-- Bisakah saya mengintegrasikan alat ekosistem Azure saya yang sudah ada secara langsung, atau apakah saya membutuhkan solusi mandiri?
-- Apa itu Microsoft Foundry Agent Service dan bagaimana ini membantu saya?
-- Jenis agen Microsoft mana yang sesuai dengan kebutuhan Anda, dan bagaimana perubahan Microsoft Copilot harness (pratinjau) pada runtime?
+- Apa itu Kerangka Kerja Agen AI dan apa yang dapat dicapai pengembang dengannya?
+- Bagaimana tim dapat menggunakannya untuk membuat prototipe, mengiterasi, dan meningkatkan kemampuan agen dengan cepat?
+- Apa perbedaan antara kerangka kerja dan alat yang dibuat oleh Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> dan <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- Dapatkah saya mengintegrasikan alat ekosistem Azure yang sudah ada secara langsung, atau apakah saya memerlukan solusi mandiri?
+- Apa itu Microsoft Foundry Agent Service dan bagaimana layanan ini membantu saya?
+- Jenis agen Microsoft mana yang sesuai dengan kebutuhan Anda, dan bagaimana Microsoft Copilot harness (pratinjau) mengubah runtime?
 
-## Tujuan Pembelajaran
+## Tujuan pembelajaran
 
-Tujuan dari pelajaran ini adalah membantu Anda memahami:
+Tujuan pelajaran ini adalah membantu Anda memahami:
 
-- Peran Kerangka Agen AI dalam pengembangan AI.
-- Cara memanfaatkan Kerangka Agen AI untuk membangun agen cerdas.
-- Kemampuan kunci yang dimungkinkan oleh Kerangka Agen AI.
+- Peran Kerangka Kerja Agen AI dalam pengembangan AI.
+- Cara memanfaatkan Kerangka Kerja Agen AI untuk membangun agen cerdas.
+- Kemampuan utama yang didukung oleh Kerangka Kerja Agen AI.
 - Perbedaan antara Microsoft Agent Framework dan Microsoft Foundry Agent Service.
 - Cara memilih jenis agen Microsoft berdasarkan pihak yang mengelola orkestrasi dan runtime, serta membedakan jenis agen dari Microsoft Copilot harness (pratinjau).
 
-## Apa itu Kerangka Agen AI dan apa yang dapat dilakukan pengembang dengannya?
+## Apa itu Kerangka Kerja Agen AI dan apa yang dapat dicapai pengembang dengannya?
 
-Kerangka AI tradisional dapat membantu Anda mengintegrasikan AI ke dalam aplikasi Anda dan membuat aplikasi tersebut lebih baik dengan cara berikut:
+Kerangka Kerja AI tradisional dapat membantu Anda mengintegrasikan AI ke dalam aplikasi dan menjadikan aplikasi tersebut lebih baik dengan cara berikut:
 
 - **Personalisasi**: AI dapat menganalisis perilaku dan preferensi pengguna untuk memberikan rekomendasi, konten, dan pengalaman yang dipersonalisasi.
-Contoh: Layanan streaming seperti Netflix menggunakan AI untuk menyarankan film dan acara berdasarkan riwayat penayangan, meningkatkan keterlibatan dan kepuasan pengguna.
+Contoh: Layanan streaming seperti Netflix menggunakan AI untuk menyarankan film dan acara berdasarkan riwayat tontonan, sehingga meningkatkan keterlibatan dan kepuasan pengguna.
 - **Otomatisasi dan Efisiensi**: AI dapat mengotomatiskan tugas berulang, menyederhanakan alur kerja, dan meningkatkan efisiensi operasional.
-Contoh: Aplikasi layanan pelanggan menggunakan chatbot bertenaga AI untuk menangani pertanyaan umum, mengurangi waktu respons, dan membebaskan agen manusia untuk masalah yang lebih kompleks.
+Contoh: Aplikasi layanan pelanggan menggunakan chatbot yang didukung AI untuk menangani pertanyaan umum, mengurangi waktu respons, dan membebaskan agen manusia agar dapat menangani masalah yang lebih kompleks.
 - **Peningkatan Pengalaman Pengguna**: AI dapat meningkatkan pengalaman pengguna secara keseluruhan dengan menyediakan fitur cerdas seperti pengenalan suara, pemrosesan bahasa alami, dan teks prediktif.
-Contoh: Asisten virtual seperti Siri dan Google Assistant menggunakan AI untuk memahami dan merespon perintah suara, memudahkan pengguna berinteraksi dengan perangkat mereka.
+Contoh: Asisten virtual seperti Siri dan Google Assistant menggunakan AI untuk memahami dan menanggapi perintah suara, sehingga memudahkan pengguna berinteraksi dengan perangkat mereka.
 
-### Semua itu terdengar hebat, jadi mengapa kita membutuhkan Kerangka Agen AI?
+### Kedengarannya bagus, bukan? Jadi, mengapa kita membutuhkan Kerangka Kerja Agen AI?
 
-Kerangka Agen AI mewakili sesuatu yang lebih dari sekadar kerangka AI. Mereka dirancang untuk memungkinkan pembuatan agen cerdas yang dapat berinteraksi dengan pengguna, agen lain, dan lingkungan untuk mencapai tujuan tertentu. Agen ini dapat menunjukkan perilaku otonom, mengambil keputusan, dan beradaptasi dengan kondisi yang berubah. Mari kita lihat beberapa kemampuan utama yang dimungkinkan oleh Kerangka Agen AI:
+Kerangka kerja Agen AI menawarkan lebih dari sekadar kerangka kerja AI. Kerangka kerja ini dirancang untuk memungkinkan pembuatan agen cerdas yang dapat berinteraksi dengan pengguna, agen lain, dan lingkungan untuk mencapai tujuan tertentu. Agen ini dapat menunjukkan perilaku otonom, mengambil keputusan, dan beradaptasi dengan kondisi yang berubah. Mari kita lihat beberapa kemampuan utama yang didukung oleh Kerangka Kerja Agen AI:
 
 - **Kolaborasi dan Koordinasi Agen**: Memungkinkan pembuatan beberapa agen AI yang dapat bekerja sama, berkomunikasi, dan berkoordinasi untuk menyelesaikan tugas yang kompleks.
-- **Otomatisasi dan Manajemen Tugas**: Menyediakan mekanisme untuk mengotomatiskan alur kerja multi-langkah, delegasi tugas, dan manajemen tugas dinamis antar agen.
-- **Pemahaman Kontekstual dan Adaptasi**: Membekali agen dengan kemampuan memahami konteks, beradaptasi dengan lingkungan yang berubah, dan mengambil keputusan berdasarkan informasi waktu nyata.
+- **Otomatisasi dan Pengelolaan Tugas**: Menyediakan mekanisme untuk mengotomatiskan alur kerja multi-langkah, mendelegasikan tugas, dan mengelola tugas secara dinamis di antara agen.
+- **Pemahaman dan Adaptasi Kontekstual**: Membekali agen dengan kemampuan untuk memahami konteks, beradaptasi dengan lingkungan yang berubah, dan mengambil keputusan berdasarkan informasi waktu nyata.
 
-Jadi secara ringkas, agen memungkinkan Anda melakukan lebih banyak, membawa otomatisasi ke tingkat berikutnya, menciptakan sistem yang lebih cerdas yang dapat beradaptasi dan belajar dari lingkungan mereka.
+Singkatnya, agen memungkinkan Anda melakukan lebih banyak hal, meningkatkan otomatisasi ke tingkat berikutnya, serta menciptakan sistem yang lebih cerdas yang dapat beradaptasi dan belajar dari lingkungannya.
 
-## Bagaimana cara membuat prototipe dengan cepat, mengulangi, dan meningkatkan kemampuan agen?
+## Bagaimana cara membuat prototipe, mengiterasi, dan meningkatkan kemampuan agen dengan cepat?
 
-Ini adalah lanskap yang bergerak cepat, tetapi ada beberapa hal yang umum di sebagian besar Kerangka Agen AI yang dapat membantu Anda membuat prototipe dengan cepat dan mengulangi, yaitu komponen modular, alat kolaboratif, dan pembelajaran waktu nyata. Mari kita bahas ini:
+Bidang ini berkembang pesat, tetapi ada beberapa hal yang umum ditemukan di sebagian besar Kerangka Kerja Agen AI dan dapat membantu Anda membuat prototipe serta mengiterasi dengan cepat, yaitu komponen modular, alat kolaboratif, dan pembelajaran waktu nyata. Mari kita bahas:
 
-- **Gunakan Komponen Modular**: SDK AI menawarkan komponen yang telah dibangun sebelumnya seperti konektor AI dan Memori, pemanggilan fungsi menggunakan bahasa alami atau plugin kode, template prompt, dan lainnya.
-- **Manfaatkan Alat Kolaboratif**: Rancang agen dengan peran dan tugas tertentu, memungkinkan mereka menguji dan menyempurnakan alur kerja kolaboratif.
-- **Belajar secara Waktu Nyata**: Terapkan umpan balik di mana agen belajar dari interaksi dan menyesuaikan perilakunya secara dinamis.
+- **Gunakan Komponen Modular**: SDK AI menyediakan komponen siap pakai seperti konektor AI dan Memori, pemanggilan fungsi menggunakan bahasa alami atau plugin kode, templat prompt, dan lainnya.
+- **Manfaatkan Alat Kolaboratif**: Rancang agen dengan peran dan tugas tertentu agar mereka dapat menguji dan menyempurnakan alur kerja kolaboratif.
+- **Belajar secara Waktu Nyata**: Terapkan siklus umpan balik agar agen belajar dari interaksi dan menyesuaikan perilakunya secara dinamis.
 
 ### Gunakan Komponen Modular
 
-SDK seperti Microsoft Agent Framework menawarkan komponen yang sudah dibangun sebelumnya seperti konektor AI, definisi alat, dan manajemen agen.
+SDK seperti Microsoft Agent Framework menawarkan komponen siap pakai seperti konektor AI, definisi alat, dan pengelolaan agen.
 
-**Bagaimana tim dapat menggunakan ini**: Tim dapat dengan cepat menggabungkan komponen ini untuk membuat prototipe fungsional tanpa memulai dari nol, memungkinkan eksperimen dan iterasi cepat.
+**Cara tim dapat menggunakannya**: Tim dapat dengan cepat merangkai komponen ini untuk membuat prototipe yang berfungsi tanpa harus memulai dari awal, sehingga memungkinkan eksperimen dan iterasi yang cepat.
 
-**Cara kerjanya dalam praktik**: Anda dapat menggunakan parser yang sudah dibangun sebelumnya untuk mengekstrak informasi dari input pengguna, modul memori untuk menyimpan dan mengambil data, dan generator prompt untuk berinteraksi dengan pengguna, semua tanpa harus membangun komponen ini dari awal.
+**Cara kerjanya dalam praktik**: Anda dapat menggunakan parser siap pakai untuk mengekstrak informasi dari masukan pengguna, modul memori untuk menyimpan dan mengambil data, serta generator prompt untuk berinteraksi dengan pengguna, tanpa harus membuat komponen ini dari awal.
 
-**Contoh kode**. Mari kita lihat contoh bagaimana Anda dapat menggunakan Microsoft Agent Framework dengan `FoundryChatClient` agar model dapat merespon input pengguna dengan pemanggilan alat:
+**Contoh kode**. Mari kita lihat contoh penggunaan Microsoft Agent Framework dengan `FoundryChatClient` agar model menanggapi masukan pengguna dengan pemanggilan alat:
 
 ``` python
 # Microsoft Agent Framework Python Example
@@ -107,15 +107,15 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Apa yang bisa Anda lihat dari contoh ini adalah bagaimana Anda dapat memanfaatkan parser yang sudah dibangun untuk mengekstrak informasi kunci dari input pengguna, seperti asal, tujuan, dan tanggal permintaan pemesanan penerbangan. Pendekatan modular ini memungkinkan Anda fokus pada logika tingkat atas.
+Contoh ini menunjukkan cara memanfaatkan parser siap pakai untuk mengekstrak informasi penting dari masukan pengguna, seperti asal, tujuan, dan tanggal permintaan pemesanan penerbangan. Pendekatan modular ini memungkinkan Anda berfokus pada logika tingkat tinggi.
 
 ### Manfaatkan Alat Kolaboratif
 
-Kerangka seperti Microsoft Agent Framework memfasilitasi pembuatan beberapa agen yang dapat bekerja sama.
+Kerangka kerja seperti Microsoft Agent Framework memudahkan pembuatan beberapa agen yang dapat bekerja sama.
 
-**Bagaimana tim dapat menggunakan ini**: Tim dapat merancang agen dengan peran dan tugas khusus, memungkinkan mereka menguji dan menyempurnakan alur kerja kolaboratif serta meningkatkan efisiensi sistem secara keseluruhan.
+**Cara tim dapat menggunakannya**: Tim dapat merancang agen dengan peran dan tugas tertentu agar mereka dapat menguji dan menyempurnakan alur kerja kolaboratif serta meningkatkan efisiensi sistem secara keseluruhan.
 
-**Cara kerjanya dalam praktik**: Anda dapat membuat tim agen di mana setiap agen memiliki fungsi khusus, seperti pengambilan data, analisis, atau pengambilan keputusan. Agen-agen ini dapat berkomunikasi dan berbagi informasi untuk mencapai tujuan bersama, seperti menjawab pertanyaan pengguna atau menyelesaikan tugas.
+**Cara kerjanya dalam praktik**: Anda dapat membuat tim agen yang setiap anggotanya memiliki fungsi khusus, seperti pengambilan data, analisis, atau pengambilan keputusan. Agen-agen ini dapat berkomunikasi dan berbagi informasi untuk mencapai tujuan bersama, seperti menjawab pertanyaan pengguna atau menyelesaikan tugas.
 
 **Contoh kode (Microsoft Agent Framework)**:
 
@@ -152,34 +152,34 @@ analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result
 print(analysis_result)
 ```
 
-Apa yang Anda lihat dalam kode sebelumnya adalah bagaimana Anda dapat membuat tugas yang melibatkan beberapa agen yang bekerja bersama untuk menganalisis data. Setiap agen melakukan fungsi tertentu, dan tugas dieksekusi dengan mengoordinasikan agen-agen untuk mencapai hasil yang diinginkan. Dengan membuat agen khusus dengan peran terfokus, Anda dapat meningkatkan efisiensi dan kinerja tugas.
+Kode sebelumnya menunjukkan cara membuat tugas yang melibatkan beberapa agen yang bekerja sama untuk menganalisis data. Setiap agen menjalankan fungsi tertentu, dan tugas tersebut diselesaikan dengan mengoordinasikan para agen untuk mencapai hasil yang diinginkan. Dengan membuat agen khusus yang memiliki peran terspesialisasi, Anda dapat meningkatkan efisiensi dan kinerja tugas.
 
 ### Belajar secara Waktu Nyata
 
-Kerangka lanjutan menyediakan kemampuan untuk pemahaman konteks dan adaptasi secara waktu nyata.
+Kerangka kerja tingkat lanjut menyediakan kemampuan untuk memahami konteks dan beradaptasi secara waktu nyata.
 
-**Bagaimana tim dapat menggunakan ini**: Tim dapat menerapkan umpan balik di mana agen belajar dari interaksi dan menyesuaikan perilaku mereka secara dinamis, yang mengarah pada peningkatan dan penyempurnaan kemampuan secara terus-menerus.
+**Cara tim dapat menggunakannya**: Tim dapat menerapkan siklus umpan balik agar agen belajar dari interaksi dan menyesuaikan perilakunya secara dinamis, sehingga kemampuan mereka terus meningkat dan disempurnakan.
 
-**Cara kerjanya dalam praktik**: Agen dapat menganalisis umpan balik pengguna, data lingkungan, dan hasil tugas untuk memperbarui basis pengetahuan mereka, menyesuaikan algoritma pengambilan keputusan, dan meningkatkan kinerja seiring waktu. Proses pembelajaran iteratif ini memungkinkan agen beradaptasi dengan kondisi yang berubah dan preferensi pengguna, meningkatkan efektivitas sistem secara keseluruhan.
+**Cara kerjanya dalam praktik**: Agen dapat menganalisis umpan balik pengguna, data lingkungan, dan hasil tugas untuk memperbarui basis pengetahuan, menyesuaikan algoritme pengambilan keputusan, dan meningkatkan kinerja seiring waktu. Proses pembelajaran iteratif ini memungkinkan agen beradaptasi dengan kondisi dan preferensi pengguna yang berubah, sehingga meningkatkan efektivitas sistem secara keseluruhan.
 
 ## Apa perbedaan antara Microsoft Agent Framework dan Microsoft Foundry Agent Service?
 
-Ada banyak cara untuk membandingkan pendekatan ini, tetapi mari kita lihat beberapa perbedaan utama dalam hal desain, kemampuan, dan kasus penggunaan target:
+Ada banyak cara untuk membandingkan pendekatan ini, tetapi mari kita lihat beberapa perbedaan utama dari segi desain, kemampuan, dan kasus penggunaan yang dituju:
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Framework menyediakan SDK yang disederhanakan untuk membangun agen AI menggunakan `FoundryChatClient`. Ini memungkinkan pengembang membuat agen yang memanfaatkan model Azure OpenAI dengan pemanggilan alat bawaan, manajemen percakapan, dan keamanan tingkat perusahaan melalui identitas Azure.
+Microsoft Agent Framework menyediakan SDK untuk membangun agen dan alur kerja multi-agen. `FoundryChatClient` menghubungkan aplikasi Anda ke penerapan model dalam proyek Foundry; alat ini tidak membuat atau menerbitkan agen yang dikelola Foundry. Kode dan alat berjalan dalam proses pemanggil, dan identitas Azure menyediakan akses tanpa kunci.
 
 **Kasus Penggunaan**: Membangun agen AI siap produksi dengan penggunaan alat, alur kerja multi-langkah, dan skenario integrasi perusahaan.
 
-Berikut adalah beberapa konsep inti penting dari Microsoft Agent Framework:
+Berikut beberapa konsep inti penting dari Microsoft Agent Framework:
 
-- **Agen**. Agen dibuat melalui `FoundryChatClient` dan dikonfigurasi dengan nama, instruksi, dan alat. Agen dapat:
-  - **Memproses pesan pengguna** dan menghasilkan respons menggunakan model Azure OpenAI.
+- **Agen**. `FoundryChatClient` adalah klien model. Memanggil `provider.as_agent()` akan membuat agen Agent Framework di aplikasi Anda, yang dikonfigurasi dengan nama, instruksi, dan alat. Agen tersebut dapat:
+  - **Memproses pesan pengguna** dan menghasilkan respons menggunakan penerapan model di proyek Foundry Anda.
   - **Memanggil alat** secara otomatis berdasarkan konteks percakapan.
-  - **Memelihara status percakapan** di beberapa interaksi.
+  - **Melanjutkan percakapan** saat aplikasi Anda menggunakan kembali thread yang sama.
 
-  Berikut adalah cuplikan kode yang menunjukkan cara membuat agen:
+  Berikut cuplikan kode yang menunjukkan cara membuat agen:
 
     ```python
     import os
@@ -196,11 +196,15 @@ Berikut adalah beberapa konsep inti penting dari Microsoft Agent Framework:
         instructions="You are a helpful assistant.",
     )
 
-    response = await agent.run("Hello, World!")
-    print(response)
+    thread = agent.get_new_thread()
+    response = await agent.run("Hello, World!", thread=thread)
+    print(response.text)
+
+    follow_up = await agent.run("Can you expand on that?", thread=thread)
+    print(follow_up.text)
     ```
 
-- **Alat**. Kerangka mendukung definisi alat sebagai fungsi Python yang dapat dipanggil otomatis oleh agen. Alat didaftarkan saat membuat agen:
+- **Alat**. Kerangka kerja ini mendukung pendefinisian alat sebagai fungsi Python yang dapat dipanggil agen secara otomatis. Alat didaftarkan saat agen dibuat:
 
     ```python
     def get_weather(location: str) -> str:
@@ -214,7 +218,7 @@ Berikut adalah beberapa konsep inti penting dari Microsoft Agent Framework:
     )
     ```
 
-- **Koordinasi Multi-Agen**. Anda dapat membuat beberapa agen dengan spesialisasi berbeda dan mengoordinasikan pekerjaan mereka:
+- **Koordinasi Multi-Agen**. Anda dapat membuat beberapa agen dengan spesialisasi yang berbeda dan mengoordinasikan pekerjaan mereka:
 
     ```python
     planner = provider.as_agent(
@@ -232,239 +236,196 @@ Berikut adalah beberapa konsep inti penting dari Microsoft Agent Framework:
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Integrasi Identitas Azure**. Kerangka menggunakan `AzureCliCredential` (atau `DefaultAzureCredential`) untuk otentikasi aman tanpa kunci, menghilangkan kebutuhan mengelola kunci API secara langsung.
+- **Integrasi Identitas Azure**. Kerangka kerja ini menggunakan `AzureCliCredential` (atau `DefaultAzureCredential`) untuk autentikasi yang aman dan tanpa kunci, sehingga tidak perlu mengelola kunci API secara langsung.
 
 ## Microsoft Foundry Agent Service
 
-Microsoft Foundry Agent Service (sebelumnya Azure AI Agent Service) adalah platform terkelola untuk membangun, menerapkan, dan menskalakan agen. Ini mendukung agen prompt, agen prompt berbasis suara, dan agen yang dihosting, dengan model dan alat yang didukung oleh Microsoft Foundry.
+Microsoft Foundry Agent Service (sebelumnya Azure AI Agent Service) adalah platform terkelola untuk membangun, menerapkan, dan menskalakan agen. Layanan ini mendukung agen prompt, agen prompt berbasis suara, dan agen yang di-host, dengan model dan alat yang didukung dari Microsoft Foundry.
 
-Foundry menyediakan identitas, skalabilitas, dan observabilitas. Pilihan jenis agennya menentukan apakah Foundry mengelola orkestrasi atau menjalankan kode agen Anda sendiri.
+Foundry menyediakan identitas, penskalaan, dan observabilitas. Pilihan jenis agen Anda menentukan apakah Foundry mengelola orkestrasi atau menjalankan kode agen Anda sendiri.
 
-Kursus ini menggunakan Microsoft Agent Framework dengan Foundry Agent Service V2. Terapkan kode kerangka Anda sebagai agen yang dihosting ketika Anda ingin hosting yang dikelola oleh Foundry.
+Notebook Python utama menjalankan agen di kernel Anda dan mengirim permintaan ke Responses API proyek. Untuk menjalankan agen di Foundry, buat agen prompt terkelola atau terapkan kode kerangka kerja Anda sebagai agen yang di-host.
 
-Status pratinjau bergantung pada kemampuan. Microsoft Copilot harness (pratinjau) adalah runtime opsional, bukan status keseluruhan layanan.
+### Membuat agen prompt terkelola
 
-Cuplikan SDK dan konsep thread/run di bawah menggambarkan API Agen Service lama, bukan stack API V2 Responses kursus. Gunakan [dokumentasi agen-prompt saat ini](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents) untuk model tersebut. Contoh lama membuat agen dengan alat yang didefinisikan pengguna:
+Tidak seperti `provider.as_agent()`, `project.agents.create_version()` menyimpan definisi berversi di proyek Anda. Contoh ini menggunakan konfigurasi dari [Penyiapan Kursus](../00-course-setup/README.md). Contoh ini mengajukan dua pertanyaan kepada asisten menu dalam percakapan yang sama, lalu menghapus percakapan dan versi yang dibuatnya.
 
 ```python
-import asyncio
-from azure.identity import DefaultAzureCredential
+import os
+from uuid import uuid4
+
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-# Define tool functions
-def get_specials() -> str:
-    """Provides a list of specials from the menu."""
-    return """
-    Special Soup: Clam Chowder
-    Special Salad: Cobb Salad
-    Special Drink: Chai Tea
-    """
-
-def get_item_price(menu_item: str) -> str:
-    """Provides the price of the requested menu item."""
-    return "$9.99"
-
-
-async def main() -> None:
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient.from_connection_string(
-        credential=credential,
-        conn_str="your-connection-string",
+load_dotenv()
+tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f"menu-host-{uuid4().hex[:8]}",
+        definition=PromptAgentDefinition(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            instructions="Answer questions about today's menu: clam chowder, Cobb salad and chai tea.",
+        ),
     )
-
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="Host",
-        instructions="Answer questions about the menu.",
-        tools=[get_specials, get_item_price],
-    )
-
-    thread = project_client.agents.create_thread()
-
-    user_inputs = [
-        "Hello",
-        "What is the special soup?",
-        "How much does that cost?",
-        "Thank you",
-    ]
-
-    for user_input in user_inputs:
-        print(f"# User: '{user_input}'")
-        message = project_client.agents.create_message(
-            thread_id=thread.id,
-            role="user",
-            content=user_input,
-        )
-        run = project_client.agents.create_and_process_run(
-            thread_id=thread.id, agent_id=agent.id
-        )
-        messages = project_client.agents.list_messages(thread_id=thread.id)
-        print(f"# Agent: {messages.data[0].content[0].text.value}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in ("What is today's soup?", "Which drink goes with it?"):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
 ```
+
+### Membuat agen prompt dengan Microsoft Copilot harness (pratinjau)
+
+Harness adalah runtime opsional untuk **agen prompt baru**, bukan jenis agen lain. Jalankan [contoh pembuatan dan pemanggilan harness](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) dari root repositori setelah menyelesaikan [Penyiapan Kursus](../00-course-setup/README.md). Contoh ini menggunakan endpoint proyek dan penerapan model di `.env`, membuat agen prompt dengan nama unik, memanggilnya melalui klien Responses yang dicakup ke agen, lalu menghapus percakapan dan agen.
+
+Contoh ini meminta harness membuat dan membaca rencana perjalanan fiktif di ruang kerjanya yang terisolasi. Alat ruang kerja bawaan diaktifkan secara default, tetapi ketersediaan model dan alat bergantung pada wilayah proyek dan kebijakan layanan. Proyek memerlukan peran **Foundry User**, dan model harus mendukung penalaran serta pemanggilan alat di wilayah yang mendukung harness. Fitur pratinjau dapat berubah, dan Microsoft tidak merekomendasikan pratinjau Foundry harness untuk produksi. Harness memerlukan percakapan eksplisit dan endpoint yang dicakup ke agen; jangan menggantinya dengan endpoint Responses tingkat proyek atau `previous_response_id`.
+
+### Menerapkan agen yang di-host
+
+Agen yang di-host menjalankan kode kerangka kerja Anda di Foundry. Tidak seperti contoh agen prompt di atas, jalur ini mengemas dan menerapkan kode aplikasi, serta memerlukan peran **Foundry Project Manager**, proyek/model yang kompatibel, dan prasyarat agen yang di-host seperti Application Insights. Ikuti [panduan memulai cepat agen yang di-host](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) dan [contoh Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) untuk alur kerja menyeluruh terkini dalam membuat, menerapkan, memanggil, dan membersihkan.
+
+[Responses host LangGraph Pelajaran 14](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) yang sudah ada menunjukkan bagaimana kode kerangka kerja dapat melayani protokol Responses secara lokal; kode tersebut saja bukan penerapan Foundry. Lihat [Pelajaran 16](../16-deploying-scalable-agents/README.md) untuk pola penerapan produksi.
 
 ### Konsep inti
 
-Microsoft Foundry Agent Service memiliki konsep inti berikut:
+- **Versi agen**: model, instruksi, dan alat yang disimpan di Foundry. Dengan merujuk agen menggunakan namanya, layanan dapat menggunakan definisi tersebut pada setiap giliran.
+- **Percakapan**: riwayat sisi layanan yang dibagikan oleh kedua pemanggilan. Menggunakan kembali ID-nya memungkinkan asisten menu memahami apa yang dimaksud dengan “itu”.
+- **Respons**: hasil dari satu giliran, yang dapat mencakup teks dan pemanggilan alat. Baca `output_text` untuk mendapatkan jawaban teks.
 
-- **Agen**. Microsoft Foundry Agent Service terintegrasi dengan Microsoft Foundry. Dalam Microsoft Foundry, Agen AI berperan sebagai layanan mikro “cerdas” yang dapat digunakan untuk menjawab pertanyaan (RAG), melakukan tindakan, atau mengotomatisasi alur kerja sepenuhnya. Ini dicapai dengan menggabungkan kekuatan model AI generatif dengan alat yang memungkinkan akses dan interaksi dengan sumber data dunia nyata. Berikut adalah contoh agen:
+Lihat [panduan memulai cepat agen prompt Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) untuk siklus hidup layanan dan contoh dalam bahasa lain.
 
-    ```python
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="my-agent",
-        instructions="You are helpful agent",
-        tools=code_interpreter.definitions,
-        tool_resources=code_interpreter.resources,
-    )
-    ```
-
-    Dalam contoh ini, agen dibuat dengan model `gpt-5-mini`, nama `my-agent`, dan instruksi `You are helpful agent`. Agen dilengkapi dengan alat dan sumber daya untuk melakukan tugas interpretasi kode.
-
-- **Thread dan pesan**. Thread adalah konsep penting lainnya. Ini mewakili percakapan atau interaksi antara agen dan pengguna. Thread dapat digunakan untuk melacak kemajuan percakapan, menyimpan informasi konteks, dan mengelola status interaksi. Berikut adalah contoh thread:
-
-    ```python
-    thread = project_client.agents.create_thread()
-    message = project_client.agents.create_message(
-        thread_id=thread.id,
-        role="user",
-        content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
-    )
-    
-    # Ask the agent to perform work on the thread
-    run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
-    
-    # Fetch and log all messages to see the agent's response
-    messages = project_client.agents.list_messages(thread_id=thread.id)
-    print(f"Messages: {messages}")
-    ```
-
-    Dalam kode sebelumnya, sebuah thread dibuat. Setelah itu, pesan dikirim ke thread. Dengan memanggil `create_and_process_run`, agen diminta melakukan pekerjaan pada thread. Akhirnya, pesan diambil dan dicatat untuk melihat respons agen. Pesan menunjukkan kemajuan percakapan antara pengguna dan agen. Penting juga dipahami bahwa pesan bisa berupa berbagai jenis seperti teks, gambar, atau file, sebagai hasil kerja agen misalnya berupa gambar atau respons teks. Sebagai pengembang, Anda dapat menggunakan informasi ini untuk memproses respons lebih lanjut atau menyajikannya kepada pengguna.
-
-- **Terintegrasi dengan Microsoft Agent Framework**. Microsoft Foundry Agent Service bekerja mulus dengan Microsoft Agent Framework, yang berarti Anda dapat membangun agen menggunakan `FoundryChatClient` dan menerapkannya melalui Agent Service untuk skenario produksi.
-
-**Kasus Penggunaan**: Microsoft Foundry Agent Service dirancang untuk aplikasi perusahaan yang membutuhkan penerapan agen AI yang aman, dapat diskalakan, dan fleksibel.
+**Kasus Penggunaan**: Microsoft Foundry Agent Service dirancang untuk aplikasi perusahaan yang memerlukan penerapan agen AI yang aman, skalabel, dan fleksibel.
 
 ## Apa perbedaan antara pendekatan ini?
  
-Memang tampak ada tumpang tindih, tetapi ada beberapa perbedaan utama dalam desain, kemampuan, dan kasus penggunaan target:
+Memang tampaknya ada tumpang tindih, tetapi terdapat beberapa perbedaan utama dari segi desain, kemampuan, dan kasus penggunaan yang dituju:
  
-- **Microsoft Agent Framework (MAF)**: SDK siap produksi untuk membangun agen AI. Menyediakan API sederhana untuk membuat agen dengan pemanggilan alat, manajemen percakapan, dan integrasi identitas Azure.
-- **Microsoft Foundry Agent Service**: Platform dan layanan penerapan di Microsoft Foundry untuk agen. Menawarkan konektivitas bawaan ke layanan seperti Azure OpenAI, Azure AI Search, Bing Search, dan eksekusi kode.
+- **Microsoft Agent Framework (MAF)**: Merupakan SDK siap produksi untuk membangun agen AI. SDK ini menyediakan API ringkas untuk membuat agen dengan pemanggilan alat, pengelolaan percakapan, dan integrasi identitas Azure.
+- **Microsoft Foundry Agent Service**: Merupakan platform dan layanan penerapan agen di Microsoft Foundry. Layanan ini menawarkan konektivitas bawaan ke layanan seperti Azure OpenAI, Azure AI Search, Bing Search, dan eksekusi kode.
  
-Masih belum yakin memilih yang mana?
+Masih belum yakin mana yang harus dipilih?
 
 ### Kasus Penggunaan
  
-Mari kita lihat apakah kami bisa membantu dengan menjelajahi beberapa kasus penggunaan umum:
+Mari kita lihat apakah kami dapat membantu Anda dengan membahas beberapa kasus penggunaan umum:
  
-> T: Saya membangun aplikasi agen AI produksi dan ingin mulai dengan cepat
+> T: Saya sedang membangun aplikasi agen AI produksi dan ingin segera memulai
 >
 
->J: Microsoft Agent Framework adalah pilihan bagus. Menyediakan API Python yang sederhana melalui `FoundryChatClient` yang memungkinkan Anda mendefinisikan agen dengan alat dan instruksi hanya dalam beberapa baris kode.
+>J: Microsoft Agent Framework adalah pilihan yang tepat. Framework ini menyediakan API sederhana bergaya Python melalui `FoundryChatClient` yang memungkinkan Anda mendefinisikan agen dengan alat dan instruksi hanya dalam beberapa baris kode.
 
->T: Saya membutuhkan penerapan tingkat perusahaan dengan integrasi Azure seperti Search dan eksekusi kode
+>T: Saya memerlukan penerapan tingkat perusahaan dengan integrasi Azure seperti Search dan eksekusi kode
 >
-> J: Microsoft Foundry Agent Service adalah pilihan terbaik. Ini adalah layanan platform yang menyediakan kemampuan bawaan untuk berbagai model, Azure AI Search, Bing Search, dan Azure Functions. Memudahkan Anda membangun agen di Portal Foundry dan menerapkannya dalam skala besar.
+> J: Microsoft Foundry Agent Service paling cocok. Ini adalah layanan platform yang menyediakan kemampuan bawaan untuk berbagai model, Azure AI Search, Bing Search, dan Azure Functions. Layanan ini memudahkan Anda membangun agen di Foundry Portal dan menerapkannya dalam skala besar.
  
-> T: Saya masih bingung, beri saya satu pilihan saja
+> T: Saya masih bingung, berikan saja satu pilihan
 >
-> J: Mulailah dengan Microsoft Agent Framework untuk membangun agen Anda, lalu gunakan Microsoft Foundry Agent Service saat perlu menerapkan dan menskalakan dalam produksi. Pendekatan ini memungkinkan Anda iterasi cepat pada logika agen sambil memiliki jalur jelas menuju penerapan perusahaan.
+> J: Mulailah dengan Microsoft Agent Framework untuk membangun agen Anda, lalu gunakan Microsoft Foundry Agent Service saat Anda perlu menerapkan dan menskalakannya di lingkungan produksi. Pendekatan ini memungkinkan Anda mengiterasi logika agen dengan cepat sekaligus memiliki jalur yang jelas menuju penerapan di perusahaan.
  
-Mari kita ringkas perbedaan utama dalam sebuah tabel:
+Mari kita rangkum perbedaan utamanya dalam tabel:
 
-| Kerangka | Fokus | Konsep Inti | Kasus Penggunaan |
+| Framework | Fokus | Konsep Inti | Kasus Penggunaan |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | SDK agen yang disederhanakan dengan pemanggilan alat | Agen, Alat, Identitas Azure | Membangun agen AI, penggunaan alat, alur kerja multi-langkah |
-| Microsoft Foundry Agent Service | Model yang fleksibel, keamanan perusahaan, Generasi kode, Pemanggilan alat | Modularitas, Kolaborasi, Orkestrasi Proses | Penyebaran agen AI yang aman, skalabel, dan fleksibel |
+| Microsoft Agent Framework | SDK agen yang ringkas dengan pemanggilan alat | Agen, Alat, Azure Identity | Membangun agen AI, penggunaan alat, alur kerja multi-langkah |
+| Microsoft Foundry Agent Service | Model yang fleksibel, keamanan perusahaan, Pembuatan kode, Pemanggilan alat | Modularitas, Kolaborasi, Orkestrasi Proses | Penerapan agen AI yang aman, skalabel, dan fleksibel |
 
-## Jenis agen Microsoft sekilas
+## Sekilas tentang jenis agen Microsoft
 
-Microsoft mengklasifikasikan agen berdasarkan platform, jadi kata yang sama dapat menggambarkan pilihan yang berbeda. Mulailah dengan satu pertanyaan: **siapa yang mengendalikan orkestrasi dan runtime — Microsoft atau Anda?** Orkestrasi berarti memutuskan apa yang terjadi selanjutnya: memanggil model, menggunakan alat, atau mendelegasikan pekerjaan. Runtime adalah lingkungan yang menjalankan langkah-langkah tersebut.
+Microsoft mengelompokkan agen berdasarkan platform, sehingga kata yang sama dapat menggambarkan pilihan yang berbeda. Mulailah dengan satu pertanyaan: **siapa yang memiliki orkestrasi dan runtime — Microsoft atau Anda?** Orkestrasi berarti menentukan langkah berikutnya: memanggil model, menggunakan alat, atau mendelegasikan pekerjaan. Runtime adalah lingkungan yang menjalankan langkah-langkah tersebut.
 
-Pisahkan pertanyaan itu dari jenis agen berbasis perilaku di Pelajaran 01. Asisten perjalanan berbasis tujuan mungkin menggunakan beberapa platform Microsoft yang berbeda. Di sini, Anda memilih bagaimana membangunnya dan menjalankannya, bukan mengubah tujuannya. Pertama, putuskan seberapa banyak eksekusi agen yang perlu Anda miliki, lalu bandingkan opsi platform.
+Pisahkan pertanyaan itu dari jenis agen berbasis perilaku dalam Pelajaran 01. Asisten perjalanan berbasis tujuan dapat menggunakan beberapa platform Microsoft yang berbeda. Di sini, Anda memilih cara membangun dan menjalankannya, bukan mengubah tujuannya. Tentukan terlebih dahulu seberapa besar bagian eksekusi agen yang perlu Anda miliki, lalu bandingkan pilihan platform.
 
 ### Microsoft 365 Copilot
 
-Jika pengguna Anda bekerja di Microsoft 365 Copilot, pilih antara memperluas mesin Copilot sendiri dan menghubungkan agen dengan mesin sendiri. Kedua pendekatan dapat menempatkan agen di tempat orang bekerja; perbedaan pentingnya adalah siapa yang mengendalikan model dan orkestrasinya.
+Jika pengguna Anda bekerja di Microsoft 365 Copilot, pilih antara memperluas mesin Copilot sendiri dan menghubungkan agen dengan mesinnya sendiri. Kedua pendekatan dapat menempatkan agen di tempat orang bekerja; perbedaan pentingnya adalah siapa yang mengendalikan model dan orkestrasi agen.
 
-| Jenis | Apa itu | Siapa yang menjalankannya | Bangun dengan |
+| Jenis | Apa itu | Siapa yang menjalankannya | Dibuat dengan |
 | --- | --- | --- | --- |
-| Agen deklaratif | Menambahkan instruksi, pengetahuan, dan tindakan Anda ke orkestrator dan model Copilot. Mewarisi persyaratan keamanan, kepatuhan, dan Responsible AI Microsoft 365. | Microsoft menjalankan mesin di Microsoft 365. Tidak perlu hosting agen tambahan. | Agent Builder atau Copilot Studio; Work IQ Dev Tools adalah rekomendasi saat ini untuk skenario pro-code yang didukung. |
-| Agen mesin kustom | Membiarkan Anda memilih model, orkestrasi, pengetahuan, dan keterampilan untuk skenario kompleks, otonom, atau agen-ke-agen. | Mesin pilihan Anda berjalan di luar orkestrasi bawaan Copilot. Solusi kustom memerlukan hosting di luar Microsoft 365; Copilot Studio menyediakan opsi terkelola. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+| Agen deklaratif | Menambahkan instruksi, pengetahuan, dan tindakan Anda ke orkestrator dan model Copilot. Mewarisi persyaratan keamanan, kepatuhan, dan AI yang Bertanggung Jawab Microsoft 365. | Microsoft menjalankan mesin di Microsoft 365. Tidak perlu hosting agen tambahan. | Agent Builder atau Copilot Studio; Work IQ Dev Tools adalah rekomendasi saat ini untuk skenario pengembangan kode profesional yang didukung. |
+| Agen mesin kustom | Memungkinkan Anda memilih model, orkestrasi, pengetahuan, dan keterampilan untuk skenario yang kompleks, otonom, atau melibatkan interaksi ant agen. | Mesin pilihan Anda berjalan di luar orkestrasi bawaan Copilot. Solusi kustom memerlukan hosting di luar Microsoft 365; Copilot Studio menyediakan opsi terkelola. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
 
-Jangan memilih hanya berdasarkan aplikasi tempat agen muncul. Pengalaman Teams atau Outlook tidak otomatis berarti agen deklaratif. Jika Anda membutuhkan model dan orkestrasi sendiri di balik pengalaman itu, pertimbangkan agen mesin kustom. Dengan mesin kustom, Anda juga bertanggung jawab memastikan solusi Anda memenuhi persyaratan keamanan, kepatuhan, dan Responsible AI.
+Jangan memilih hanya berdasarkan aplikasi tempat agen muncul. Pengalaman di Teams atau Outlook tidak otomatis berarti agen deklaratif. Jika Anda memerlukan model dan orkestrasi sendiri di balik pengalaman tersebut, pertimbangkan agen mesin kustom. Dengan mesin kustom, Anda juga bertanggung jawab memastikan solusi Anda memenuhi persyaratan keamanan, kepatuhan, dan AI yang Bertanggung Jawab.
 
 ### Microsoft Foundry Agent Service
 
-Di Azure, Foundry Agent Service menawarkan pilihan serupa antara konfigurasi dan kode. Pilih agen prompt ketika instruksi, model, dan alat mendeskripsikan apa yang Anda butuhkan. Pilih agen hosted ketika aplikasi Anda perlu menyediakan kerangka kerja dan orkestrasi.
+Di Azure, Foundry Agent Service menawarkan pilihan serupa antara konfigurasi dan kode. Pilih agen prompt saat instruksi, model, dan alat sudah menggambarkan kebutuhan Anda. Pilih agen yang dihosting saat aplikasi Anda perlu menyediakan framework dan orkestrasi.
 
-| Jenis | Apa itu | Siapa yang menjalankannya | Pilih ketika |
+| Jenis | Apa itu | Siapa yang menjalankannya | Pilih saat |
 | --- | --- | --- | --- |
-| Agen prompt | Konfigurasi versi model, instruksi, dan alat, dipanggil melalui Responses API. | Foundry menjalankan orkestrasi dan runtime. | Anda ingin jalur tercepat tanpa menyebarkan kode orkestrasi. |
-| Agen prompt berbasis suara | Agen suara waktu nyata yang terhubung melalui Voice Live. | Foundry mengelola orkestrasi suara. | Anda memerlukan interaksi suara tanpa hosting orkestrasi suara. |
-| Agen hosted | Kode dan kerangka kerja Anda, seperti Microsoft Agent Framework atau LangGraph, berjalan di dalam container. | Anda memiliki logika agen; Foundry menyediakan endpoint, identitas, skala, dan observabilitas. | Anda memerlukan kerangka kerja sendiri, state, middleware, atau orkestrasi multi-agen. Ini adalah jalur penyebaran untuk kode Agent Framework kursus ini. |
+| Agen prompt | Konfigurasi model, instruksi, dan alat yang memiliki versi, dipanggil melalui Responses API. | Foundry menjalankan orkestrasi dan runtime. | Anda menginginkan jalur tercepat tanpa menerapkan kode orkestrasi. |
+| Agen prompt dengan harness Microsoft Copilot (pratinjau) | Jenis agen prompt yang sama, dengan runtime harness terkelola opsional. | Foundry menjalankan harness dan ruang kerjanya yang terisolasi. | Anda memerlukan pekerjaan multi-langkah yang didukung dengan file, alat, atau keterampilan dan menerima batasan pratinjau. |
+| Agen prompt berbasis suara | Agen suara waktu nyata yang terhubung melalui Voice Live. | Foundry mengelola orkestrasi suara. | Anda memerlukan interaksi lisan tanpa menghosting orkestrasi suara. |
+| Agen yang dihosting | Kode dan framework Anda, seperti Microsoft Agent Framework atau LangGraph, yang berjalan dalam kontainer. | Anda memiliki logika agen; Foundry menyediakan titik akhir, identitas, penskalaan, dan observabilitas. | Anda memerlukan framework, status, middleware, atau orkestrasi multi-agen sendiri. Ini adalah jalur penerapan untuk kode Agent Framework dalam kursus ini. |
 
-Memanggil Foundry tidak memerlukan agen yang disimpan. Panggil Responses API langsung jika aplikasi Anda menyediakan model, instruksi, dan alat pada setiap permintaan. Pisahkan opsi ini dari agen prompt yang disimpan: definisi agen ada di aplikasi Anda, bukan dalam resource agen Foundry versi.
+Memanggil Foundry tidak mengharuskan Anda menyimpan agen. Panggil Responses API secara langsung jika aplikasi Anda menyediakan model, instruksi, dan alat pada setiap permintaan. Bedakan opsi ini dari agen prompt yang tersimpan: definisi agen berada di aplikasi Anda, bukan dalam sumber daya agen Foundry berversi.
 
 > [!NOTE]
-> Alur kerja deklaratif Foundry (pratinjau) dihentikan pada 1 Desember 2026. Gunakan orkestrasi berbasis kode dengan Microsoft Agent Framework sebagai gantinya. Penghentian ini tidak mempengaruhi orkestrasi berbasis kode di agen hosted. Lihat [panduan migrasi alur kerja](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+> Alur kerja deklaratif Foundry (pratinjau) dihentikan pada 1 Desember 2026. Gunakan orkestrasi berbasis kode dengan Microsoft Agent Framework. Penghentian ini tidak memengaruhi orkestrasi berbasis kode di agen yang dihosting. Lihat [panduan migrasi alur kerja](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
 
-### Microsoft Copilot harness — sebuah runtime, bukan jenis agen baru
+### Harness Microsoft Copilot — runtime, bukan jenis agen baru
 
-Harness adalah mesin di sekitar model yang menjalankan loop agen. **Microsoft Copilot harness (pratinjau)** memutuskan langkah berikutnya saat runtime, memanggil alat, menerapkan keterampilan, bekerja dengan file di sandbox, dan mendelegasikan tugas ke subagen. Microsoft menjalankan loop dan sandbox tersebut; Anda menyediakan pengetahuan, keterampilan, dan alat.
+Harness adalah mesin di sekitar model yang menjalankan siklus agen. **Harness Microsoft Copilot (pratinjau)** menentukan langkah berikutnya saat runtime, memanggil alat, menerapkan keterampilan, bekerja dengan file di sandbox, dan mendelegasikan tugas ke subagen. Microsoft menjalankan siklus dan sandbox tersebut; Anda menyediakan pengetahuan, keterampilan, dan alat.
 
-**Di Foundry (pratinjau publik)**, diumumkan pada 28 Oktober 2026, harness adalah runtime opsional untuk agen prompt. Resource Anda tetap agen prompt, dan Anda masih memanggilnya melalui Responses API. Memilih runtime ini tidak mengubah agen Anda menjadi agen hosted.
+**Di Foundry (pratinjau publik)**, diumumkan pada 28 Oktober 2026, harness adalah runtime opsional untuk agen prompt. Sumber daya Anda tetap merupakan agen prompt, dan Anda tetap memanggilnya melalui Responses API. Memilih runtime ini tidak mengubah agen Anda menjadi agen yang dihosting.
 
-Ini menambahkan alat file-system bawaan, shell, web-fetch, dan subagen, bersama alat MCP yang didukung dan keterampilan yang dapat digunakan ulang yang dikemas sebagai folder dengan `SKILL.md`. Setiap percakapan mendapatkan workspace sandbox terpisah. Hubungkan ide ini ke [rekayasa konteks di Pelajaran 12](../12-context-engineering/README.md): keterampilan memberi agen prosedur yang dapat digunakan ulang dan konteks pendukung untuk pekerjaannya.
+Harness ini menambahkan alat bawaan untuk sistem file, shell, pengambilan web, dan subagen, bersama alat MCP yang didukung dan keterampilan yang dapat digunakan kembali yang dikemas sebagai folder dengan `SKILL.md`. Setiap percakapan mendapatkan ruang kerja sandbox terpisah. Hubungkan gagasan ini dengan [rekayasa konteks di Pelajaran 12](../12-context-engineering/README.md): keterampilan memberi agen prosedur yang dapat digunakan kembali dan konteks pendukung untuk pekerjaannya.
 
-**Di Copilot Studio (pratinjau)**, harness adalah alternatif untuk harness standar. Deskripsikan agen dalam bahasa alami daripada membuat topik percakapan eksplisit. Keterampilan menggantikan alat prompt, hooks menggantikan topik, dan interpreter kode sudah terpasang. Memori (pratinjau) menambahkan konteks dari interaksi sebelumnya; tinjau [Pelajaran 13](../13-agent-memory/README.md) untuk konsep memori yang mendasarinya. Membangun, menguji, mengevaluasi, dan menggunakan agen-agen ini dapat mengonsumsi Kredit Copilot melalui penagihan berbasis penggunaan.
+**Di Copilot Studio (pratinjau)**, harness ini merupakan alternatif untuk harness standar. Jelaskan agen dalam bahasa alami alih-alih menulis topik percakapan secara eksplisit. Keterampilan menggantikan alat prompt, hook menggantikan topik, dan interpreter kode sudah tersedia secara bawaan. Memori (pratinjau) menambahkan konteks dari interaksi sebelumnya; tinjau [Pelajaran 13](../13-agent-memory/README.md) untuk memahami konsep dasar memori. Membangun, menguji, mengevaluasi, dan menggunakan agen ini dapat menghabiskan Copilot Credits melalui penagihan berbasis penggunaan.
 
-Periksa batas pratinjau sebelum memilihnya. Di Foundry, pilih harness hanya saat membuat agen; Anda tidak bisa mengganti agen yang sudah ada, dan bring-your-own-model tidak didukung. Di Copilot Studio, Anda juga memilih saat pembuatan, tetapi dokumentasi saat ini mendukung membuat agen bertenaga harness dari agen harness standar; transfer kembali tidak didukung. Jangan menganggap kedua platform memiliki opsi migrasi yang identik. Microsoft tidak merekomendasikan pratinjau harness Foundry untuk beban kerja produksi.
+Periksa batasan pratinjau sebelum memilihnya. Di Foundry, pilih harness hanya saat membuat agen; Anda tidak dapat beralih untuk agen yang sudah ada, dan penggunaan model Anda sendiri tidak didukung. Di Copilot Studio, Anda juga memilihnya saat pembuatan, tetapi dokumentasi saat ini mendukung pembuatan agen yang didukung harness dari agen dengan harness standar; perpindahan kembali tidak didukung. Jangan berasumsi bahwa kedua platform memiliki opsi migrasi yang sama. Microsoft tidak merekomendasikan pratinjau harness Foundry untuk beban kerja produksi.
 
-### Mana yang harus saya pilih?
+### Mana yang sebaiknya saya pilih?
 
-> Q: Agen saya berada di Teams atau Outlook, dan saya ingin Microsoft menjalankan semuanya.
+> T: Agen saya digunakan di Teams atau Outlook, dan saya ingin Microsoft menjalankan semuanya.
 >
-> A: Pilih agen deklaratif menggunakan mesin Microsoft 365 Copilot.
+> J: Pilih agen deklaratif yang menggunakan mesin Microsoft 365 Copilot.
 
-> Q: Saya ingin agen terkelola tercepat di Azure.
+> T: Saya menginginkan agen dengan tata kelola terbaik dan paling cepat di Azure.
 >
-> A: Mulai dengan agen prompt Foundry.
+> J: Mulailah dengan agen prompt Foundry.
 
-> Q: Agen prompt saya membutuhkan pekerjaan multi-langkah file, alat, dan keterampilan, dan pratinjau boleh.
+> T: Agen prompt saya memerlukan pekerjaan multi-langkah dengan file, alat, dan keterampilan, dan pratinjau tidak masalah.
 >
-> A: Pertimbangkan agen prompt dengan Microsoft Copilot harness (pratinjau).
+> J: Pertimbangkan agen prompt dengan harness Microsoft Copilot (pratinjau).
 
-> Q: Saya perlu kerangka kerja sendiri, state, middleware, atau orkestrasi multi-agen.
+> T: Saya memerlukan framework, status, middleware, atau orkestrasi multi-agen sendiri.
 >
-> A: Pilih agen hosted Foundry.
+> J: Pilih agen Foundry yang dihosting.
 
-> Q: Saya membutuhkan model dan orkestrasi sendiri, tetapi pengguna bertemu agen di Microsoft 365 Copilot.
+> T: Saya memerlukan model dan orkestrasi sendiri, tetapi pengguna berinteraksi dengan agen di Microsoft 365 Copilot.
 >
-> A: Pilih agen mesin kustom.
+> J: Pilih agen mesin kustom.
 
-Aturan praktis: **Ingin Microsoft menjalankan otak? Agen deklaratif atau prompt. Perlu memiliki otak? Agen mesin kustom atau hosted.** Di sini, "otak" berarti orkestrasi, bukan hanya pemilihan model.
+Aturan praktis: **Ingin Microsoft menjalankan otaknya? Agen deklaratif atau agen prompt. Perlu memiliki otaknya sendiri? Agen mesin kustom atau agen yang dihosting.** Di sini, "otak" berarti orkestrasi, bukan sekadar pemilihan model.
 
-### Pemeriksaan pengetahuan
+### Uji pemahaman
 
-**1. Apakah Microsoft Copilot harness jenis agen baru?**
+**1. Apakah harness Microsoft Copilot merupakan jenis agen baru?**
 
 <details>
 <summary>Jawaban</summary>
 
-Tidak. Ini pilihan runtime; agen prompt Foundry tetap agen prompt.
+Tidak. Ini adalah pilihan runtime; agen prompt Foundry tetap merupakan agen prompt.
 </details>
 
-**2. Jenis agen Foundry mana yang menyebarkan kode Microsoft Agent Framework?**
+**2. Jenis agen Foundry mana yang menerapkan kode Microsoft Agent Framework?**
 
 <details>
 <summary>Jawaban</summary>
 
-Agen hosted.
+Agen yang dihosting.
 </details>
 
 **3. Jenis agen Microsoft 365 mana yang menggunakan orkestrator Copilot sendiri?**
@@ -475,31 +436,38 @@ Agen hosted.
 Agen deklaratif.
 </details>
 
-## Bisakah saya mengintegrasikan alat ekosistem Azure saya yang ada secara langsung, atau apakah saya membutuhkan solusi mandiri?
+## Dapatkah saya mengintegrasikan alat ekosistem Azure yang sudah ada secara langsung, atau apakah saya memerlukan solusi mandiri?
 
-Jawabannya adalah ya, Anda dapat mengintegrasikan alat ekosistem Azure yang sudah ada secara langsung terutama dengan Microsoft Foundry Agent Service, karena telah dibangun untuk bekerja mulus dengan layanan Azure lainnya. Anda bisa misalnya mengintegrasikan Bing, Azure AI Search, dan Azure Functions. Ada juga integrasi mendalam dengan Microsoft Foundry.
+Jawabannya adalah ya, Anda dapat mengintegrasikan alat ekosistem Azure yang sudah ada secara langsung, terutama dengan Microsoft Foundry Agent Service, karena layanan ini dibuat agar dapat bekerja dengan lancar bersama layanan Azure lainnya. Misalnya, Anda dapat mengintegrasikan Bing, Azure AI Search, dan Azure Functions. Layanan ini juga terintegrasi erat dengan Microsoft Foundry.
 
-Microsoft Agent Framework juga terintegrasi dengan layanan Azure melalui `FoundryChatClient` dan identitas Azure, memungkinkan Anda memanggil layanan Azure langsung dari alat agen Anda.
+Microsoft Agent Framework juga terintegrasi dengan layanan Azure melalui `FoundryChatClient` dan Azure identity, sehingga Anda dapat memanggil layanan Azure secara langsung dari alat agen.
 
 ## Contoh Kode
 
+Untuk notebook Foundry, selesaikan [penyiapan kursus dan pemeriksaan masuk](../00-course-setup/README.md#verify-your-setup). Notebook Azure OpenAI yang terpisah memanggil model secara langsung; keberhasilan menjalankannya tidak memeriksa akses ke proyek Foundry Anda.
+
+- Latihan portal: [Buat agen di Microsoft Foundry](./azure-ai-foundry-agent-creation.md)
 - Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
+- Python: [Buat dan panggil agen prompt Foundry dengan harness Copilot (pratinjau)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [Terapkan agen Agent Framework yang dihosting](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
 - Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Punya Pertanyaan Lebih Lanjut tentang Kerangka Agen AI?
+## Punya Pertanyaan Lain tentang Framework Agen AI?
 
-Bergabunglah dengan [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk bertemu pembelajar lain, menghadiri jam kantor, dan mendapatkan jawaban atas pertanyaan AI Agents Anda.
+Bergabunglah dengan [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pembelajar lain, mengikuti jam konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang Agen AI.
 
 ## Referensi
 
-- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Ikhtisar Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Bandingkan agen deklaratif dan mesin kustom Microsoft 365 Copilot</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Ikhtisar Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Gambaran umum Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Bandingkan agen deklaratif dan agen mesin kustom Microsoft 365 Copilot</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Gambaran umum Microsoft Foundry Agent Service</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Agen prompt di Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Gunakan Microsoft Copilot harness dengan agen prompt (pratinjau)</a>
-- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Pengumuman Microsoft Copilot harness di Foundry (28 Oktober 2026)</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness di Copilot Studio (pratinjau)</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Terapkan agen yang dihosting</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Contoh agen yang dihosting dengan Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Gunakan harness Microsoft Copilot dengan agen prompt (pratinjau)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Pengumuman harness Microsoft Copilot di Foundry (28 Oktober 2026)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Harness Microsoft Copilot di Copilot Studio (pratinjau)</a>
 
 ## Pelajaran Sebelumnya
 
@@ -507,7 +475,7 @@ Bergabunglah dengan [Microsoft Foundry Discord](https://discord.com/invite/ATgtX
 
 ## Pelajaran Berikutnya
 
-[Memahami Pola Desain Agentic](../03-agentic-design-patterns/README.md)
+[Memahami Pola Desain Agentik](../03-agentic-design-patterns/README.md)
 
 ---
 

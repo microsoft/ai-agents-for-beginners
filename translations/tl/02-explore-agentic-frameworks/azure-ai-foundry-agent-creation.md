@@ -1,105 +1,64 @@
-# Microsoft Foundry Agent Service Development
+# Gumawa ng agent sa Microsoft Foundry
 
-Sa pagsasanay na ito, gagamitin mo ang mga tool ng Microsoft Foundry Agent Service sa [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) upang lumikha ng isang agent para sa Flight Booking. Magagawa ng agent na makipag-ugnayan sa mga user at magbigay ng impormasyon tungkol sa mga flight.
+Sa pagsasanay na ito, gagawa ka ng prompt agent sa isang Microsoft Foundry project at susubukan ito gamit ang kathang-isip na impormasyon tungkol sa mga flight. Nag-iimbak ang Foundry ng bersyon ng modelo, mga tagubilin at tool, at pagkatapos ay pinapatakbo ang prompt-agent loop kapag tinawag mo ito. Hindi kumokonekta ang pagsasanay na ito sa isang totoong airline o nagbu-book ng mga flight.
 
-## Mga Kinakailangan
+## Mga kinakailangan
 
-Upang matapos ang pagsasanay na ito, kailangan mo ang mga sumusunod:
-1. Isang Azure account na may aktibong subscription. [Gumawa ng account nang libre](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Kailangan mo ng mga permiso upang lumikha ng Microsoft Foundry hub o mayroon nang nilikha para sa iyo.
-    - Kung ang iyong role ay Contributor o Owner, maaari mong sundan ang mga hakbang sa tutorial na ito.
+- Isang Azure subscription at isang Microsoft Foundry project na may naka-deploy na chat model.
+- Ang papel na **Foundry User** sa project. Sundin ang [Pag-setup ng kurso](../00-course-setup/README.md) para mag-sign in at tiyakin ang access.
+- Isang model deployment na available sa rehiyon ng iyong project. Maaaring magkaroon ng singil ang mga pagtawag sa modelo.
 
-## Gumawa ng Microsoft Foundry hub
+## Gumawa ng prompt agent
 
-> **Tandaan:** Ang Microsoft Foundry ay dating kilala bilang Azure AI Studio.
+1. Buksan ang [Microsoft Foundry](https://ai.azure.com) at piliin ang iyong project.
+2. Sa home page ng project, sa ilalim ng **Bumuo ng agent**, piliin ang **Gumawa ng agent**.
+3. Maglagay ng natatanging pangalan ng agent, gaya ng `flight-assistant-demo`.
+4. Pumili ng naka-deploy na modelo.
+5. Magdagdag ng mga tagubilin gaya ng:
 
-1. Sundin ang mga gabay mula sa [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) blog post para sa paggawa ng Microsoft Foundry hub.
-2. Kapag nalikha na ang iyong proyekto, isara ang mga tip na ipinapakita at suriin ang pahina ng proyekto sa Microsoft Foundry portal, na dapat ay katulad ng sumusunod na larawan:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/tl/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Mag-deploy ng model
+6. Piliin ang **Gumawa** para buksan ang agent playground. Suriin at i-save ang depinisyon ng agent kung hihilingin.
 
-1. Sa pane sa kaliwa ng iyong proyekto, sa seksyong **My assets**, piliin ang pahina ng **Models + endpoints**.
-2. Sa pahina ng **Models + endpoints**, sa tab na **Model deployments**, sa menu na **+ Deploy model**, piliin ang **Deploy base model**.
-3. Hanapin ang modelong `gpt-5-mini` sa listahan, pagkatapos piliin at kumpirmahin ito.
+## Subukan ang isang pag-uusap na may maraming palitan
 
-    > **Tandaan**: Ang pagbabawas ng TPM ay nakatutulong upang maiwasan ang labis na paggamit ng quota sa subscription na ginagamit mo.
+1. Itanong: `What time does Northstar 204 depart?`
+2. Magtanong ng follow-up: `Which cities does it connect?`
+3. Tiyaking sumasagot ang agent batay sa mga kathang-isip na tagubilin at nauunawaan nito ang follow-up sa loob ng parehong pag-uusap.
 
-    ![Model Deployed](../../../translated_images/tl/model-deployment.3749c53fb81e18fd.webp)
+Walang real-time na datos ng flight ang agent. Ipinapakita ng mga sagot nito kung paano kumikilos ang isang prompt agent na ginagabayan ng mga tagubilin; hindi impormasyon ito tungkol sa paglalakbay.
 
-## Gumawa ng agent
+## Subukan ang preview ng Microsoft Copilot harness
 
-Ngayon na na-deploy mo na ang isang modelo, maaari kang gumawa ng isang agent. Ang agent ay isang conversational AI model na magagamit para makipag-ugnayan sa mga user.
+Opsyonal na runtime ang Microsoft Copilot harness para sa isang **bagong prompt agent**, hindi ito hiwalay na uri ng agent. Para subukan ito sa portal, gumawa ng isa pang prompt agent at piliin ang **Gamitin ang Microsoft Copilot harness** habang ginagawa ito. Hindi mo maililipat sa runtime na ito ang isang kasalukuyang agent sa kasalukuyang preview.
 
-1. Sa pane sa kaliwa ng iyong proyekto, sa seksyong **Build & Customize**, piliin ang pahina ng **Agents**.
-2. I-click ang **+ Create agent** upang gumawa ng bagong agent. Sa ilalim ng dialog box na **Agent Setup**:
-    - Ilagay ang pangalan ng agent, tulad ng `FlightAgent`.
-    - Siguraduhing ang `gpt-5-mini` na model deployment na nilikha mo ay napili
-    - Itakda ang **Instructions** ayon sa prompt na nais mong sundin ng agent. Narito ang isang halimbawa:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Dapat nasa isang sinusuportahang rehiyon ang project at may model itong sumusuporta sa reasoning at pagtawag sa tool. Bilang default, pinapagana ng preview ang mga tool para sa nakahiwalay na workspace, alinsunod sa mga patakaran ng serbisyo at organisasyon. Subukan ito gamit ang kathang-isip na datos, tingnan ang mga limitasyon ng preview sa [gabay sa Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), at huwag gamitin ang preview na ito para sa mga production workload.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Para sa landas ng SDK, tingnan ang maaaring patakbuhing [halimbawa ng prompt-agent harness](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Gumagawa ito ng agent na may natatanging pangalan, tinatawag ito sa pamamagitan ng Responses endpoint na saklaw sa agent, at inaalis ang pag-uusap at agent.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Para sa mas detalyadong prompt, maaari mong tingnan ang [repository na ito](https://github.com/ShivamGoyal03/RoamMind) para sa karagdagang impormasyon.
-    
-> Bukod dito, maaari kang magdagdag ng **Knowledge Base** at **Actions** upang mapalawak ang kakayahan ng agent na magbigay ng karagdagang impormasyon at magpatupad ng mga awtomatikong gawain base sa mga kahilingan ng user. Para sa pagsasanay na ito, maaari mong laktawan ang mga hakbang na ito.
-    
-![Agent Setup](../../../translated_images/tl/agent-setup.9bbb8755bf5df672.webp)
+## Pumili ng hosted agent kapag kailangan mo ang sarili mong code
 
-3. Upang gumawa ng bagong multi-AI agent, i-click lamang ang **New Agent**. Ang bagong gawa na agent ay ipapakita sa pahina ng Agents.
+Iba ang deployment path ng hosted agent: ikaw ang nagbibigay ng application code at framework, at pinapatakbo ng Foundry ang resultang serbisyo. Nangangailangan ang deployment ng mga karagdagang pahintulot sa project at pag-setup ng serbisyo; hindi nagde-deploy ng code ang depinisyon ng prompt agent o ang lokal na `ResponsesHostServer` lamang.
 
+Sundin ang kasalukuyang [gabay sa mabilis na pagsisimula ng hosted agent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) at ang [halimbawa ng Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) nito. Inilalarawan nito ang mga pahintulot sa project, mga kinakailangan para sa modelo at tracing, deployment, pagtawag at paglilinis. Para sa pagkakaiba ng mga lokal na agent ng framework at mga naka-deploy na agent, tingnan ang [Aralin 16](../16-deploying-scalable-agents/README.md).
 
-## Subukan ang agent
+## Maglinis
 
-Pagkatapos malikha ang agent, maaari mo itong subukan upang makita kung paano ito tumutugon sa mga query ng user sa Microsoft Foundry portal playground.
+Tanggalin lamang ang demo agent na ginawa mo kung hindi mo na ito kailangan. Panatilihin ang pinagsasaluhang project at model deployment kung ginagamit ang mga ito ng ibang aralin o mag-aaral. Awtomatikong inaalis ng SDK harness sample ang bersyon at pag-uusap na ginawa nito.
 
-1. Sa itaas ng **Setup** pane para sa iyong agent, piliin ang **Try in playground**.
-2. Sa pane ng **Playground**, maaari kang makipag-ugnayan sa agent sa pamamagitan ng pag-type ng mga query sa chat window. Halimbawa, maaari mong hilingin sa agent na maghanap ng mga flight mula Seattle patungong New York sa ika-28.
+## Karagdagang babasahin
 
-    > **Tandaan**: Maaaring hindi magbigay ng tumpak na sagot ang agent, dahil walang real-time na data ang ginagamit sa pagsasanay na ito. Ang layunin ay subukan ang kakayahan ng agent na intindihin at sagutin ang mga query ng user base sa mga ibinigay na instruksyon.
-
-    ![Agent Playground](../../../translated_images/tl/agent-playground.dc146586de715010.webp)
-
-3. Pagkatapos subukan ang agent, maaari mo pa itong i-customize sa pamamagitan ng pagdagdag ng mas maraming intents, training data, at actions upang mapahusay ang mga kakayahan nito.
-
-## Linisin ang mga resources
-
-Kapag natapos mo nang subukan ang agent, maaari mo itong burahin upang maiwasan ang karagdagang gastos.
-1. Buksan ang [Azure portal](https://portal.azure.com) at tingnan ang laman ng resource group kung saan mo dineploy ang hub resources na ginamit sa pagsasanay na ito.
-2. Sa toolbar, piliin ang **Delete resource group**.
-3. I-type ang pangalan ng resource group at kumpirmahin na nais mong burahin ito.
-
-## Mga Resources
-
-- [Microsoft Foundry documentation](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Getting Started with Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Fundamentals of AI agents on Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Gumawa ng prompt agent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Mga prompt agent sa Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Gamitin ang Microsoft Copilot harness kasama ng mga prompt agent (preview)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Mag-deploy ng hosted agent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Kontrol sa pag-access batay sa papel sa Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

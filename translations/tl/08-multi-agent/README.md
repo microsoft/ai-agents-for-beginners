@@ -1,204 +1,205 @@
-[![Multi-Agent Design](../../../translated_images/tl/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Disenyo ng Multi-Agent](../../../translated_images/tl/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(I-click ang larawan sa itaas upang mapanood ang video ng leksyon na ito)_
+> _(I-click ang larawan sa itaas para mapanood ang video ng araling ito)_
 
-# Mga disenyo ng multi-agent
+# Mga pattern ng disenyo ng multi-agent
 
-Sa sandaling mag-umpisa kang magtrabaho sa isang proyekto na may kinalaman sa maraming agent, kakailanganin mong isaalang-alang ang disenyo ng multi-agent. Gayunpaman, maaaring hindi agad malinaw kung kailan lilipat sa multi-agent at kung ano ang mga bentahe nito.
+Sa sandaling magsimula kang gumawa ng proyektong kinasasangkutan ng maraming agent, kakailanganin mong isaalang-alang ang pattern ng disenyo ng multi-agent. Gayunpaman, maaaring hindi agad malinaw kung kailan lilipat sa paggamit ng maraming agent at kung ano ang mga pakinabang nito.
 
 ## Panimula
 
-Sa araling ito, nais naming sagutin ang mga sumusunod na tanong:
+Gumagamit ang [notebook ng multi-agent](./code_samples/08-python-agent-framework.ipynb) ng isang deployment ng Foundry para sa lahat ng agent. Kumpletuhin ang [pagse-set up ng kurso](../00-course-setup/README.md#verify-your-setup); hindi kailangan ng koneksyon sa Bing para sa notebook na ito.
 
-- Ano ang mga senaryo kung saan ang mga multi-agent ay naaangkop?
-- Ano ang mga bentahe ng paggamit ng mga multi-agent kumpara sa isang singular na agent na gumagawa ng maraming gawain?
-- Ano ang mga pangunahing bagay sa pagpapatupad ng disenyo ng multi-agent?
-- Paano natin makikita kung paano nag-iinteract ang maraming agent sa isa't isa?
+Sa araling ito, sasagutin natin ang mga sumusunod na tanong:
+
+- Anong mga sitwasyon ang angkop para sa maraming agent?
+- Ano ang mga pakinabang ng paggamit ng maraming agent kumpara sa iisang agent na gumagawa ng maraming gawain?
+- Ano ang mga pangunahing bahagi sa pagpapatupad ng pattern ng disenyo ng multi-agent?
+- Paano natin makikita kung paano nakikipag-ugnayan ang maraming agent sa isa't isa?
 
 ## Mga Layunin sa Pagkatuto
 
-Pagkatapos ng araling ito, dapat mong magawa ang mga sumusunod:
+Pagkatapos ng araling ito, dapat ay magagawa mong:
 
-- Tukuyin ang mga senaryo kung saan naaangkop ang mga multi-agent
-- Kilalanin ang mga bentahe ng paggamit ng mga multi-agent kumpara sa isang singular na agent.
-- Mauunawaan ang mga pangunahing bagay sa pagpapatupad ng disenyo ng multi-agent.
+- Tukuyin ang mga sitwasyong angkop para sa maraming agent
+- Makilala ang mga pakinabang ng paggamit ng maraming agent kumpara sa iisang agent.
+- Maunawaan ang mga pangunahing bahagi sa pagpapatupad ng pattern ng disenyo ng multi-agent.
 
-Ano ang mas malaking larawan?
+Ano ang mas malawak na pananaw?
 
-*Ang mga multi-agent ay isang disenyo na nagpapahintulot sa maraming agent na magtulungan upang makamit ang isang pangkaraniwang layunin*.
+*Ang mga multi-agent ay isang pattern ng disenyo na nagbibigay-daan sa maraming agent na magtulungan upang makamit ang iisang layunin*.
 
-Ang pattern na ito ay malawakang ginagamit sa iba't ibang larangan, kabilang ang robotics, autonomous systems, at distributed computing.
+Malawakang ginagamit ang pattern na ito sa iba't ibang larangan, kabilang ang robotics, mga autonomous system, at distributed computing.
 
-## Mga Senaryo Kung Saan Naaangkop ang Multi-Agent
+## Mga Sitwasyong Angkop para sa Maraming Agent
 
-Kaya ano ang mga senaryo na magandang gamitin para sa mga multi-agent? Ang sagot ay maraming senaryo kung saan kapaki-pakinabang ang pag-employ ng maraming agent lalo na sa mga sumusunod na kaso:
+Kung gayon, anong mga sitwasyon ang angkop gamitan ng maraming agent? Maraming sitwasyon kung saan kapaki-pakinabang ang paggamit ng maraming agent, lalo na sa mga sumusunod na kaso:
 
-- **Malalaking gawain**: Ang malalaking gawain ay maaaring hatiin sa mas maliliit na gawain at ibigay sa iba't ibang agent, na nagpapahintulot ng parallel processing at mas mabilis na pagkompleto. Halimbawa nito ay sa malalaking gawain sa pagproseso ng data.
-- **Kumplikadong gawain**: Tulad ng malalaking gawain, ang mga kumplikadong gawain ay maaaring hatiin sa mas maliliit na subtasks at ibigay sa iba't ibang agent, bawat isa ay dalubhasa sa isang partikular na aspeto ng gawain. Isang magandang halimbawa nito ay sa autonomous na mga sasakyan kung saan ang iba't ibang agent ay namamahala sa navigation, pag-detect ng hadlang, at komunikasyon sa ibang mga sasakyan.
-- **Iba't ibang kaalaman**: Ang iba't ibang agent ay maaaring may iba't ibang espesyalisasyon, na nagpapahintulot sa kanila na hawakan ang iba't ibang aspeto ng gawain nang mas epektibo kaysa sa isang agent lang. Isang magandang halimbawa nito ay sa healthcare kung saan ang mga agent ay namamahala sa diagnostics, mga plano sa paggamot, at pagmamanman ng pasyente.
+- **Malalaking workload**: Maaaring hatiin ang malalaking workload sa mas maliliit na gawain at italaga ang mga ito sa iba't ibang agent, kaya posibleng maisagawa nang sabay-sabay at matapos nang mas mabilis. Halimbawa nito ang malaking gawain sa pagpoproseso ng data.
+- **Mga kumplikadong gawain**: Tulad ng malalaking workload, maaaring hatiin ang mga kumplikadong gawain sa mas maliliit na gawain at italaga ang mga ito sa iba't ibang agent, na bawat isa ay espesyalisado sa isang partikular na aspeto ng gawain. Magandang halimbawa nito ang mga autonomous na sasakyan, kung saan pinamamahalaan ng iba't ibang agent ang nabigasyon, pagtukoy ng balakid, at pakikipag-ugnayan sa iba pang sasakyan.
+- **Iba't ibang kadalubhasaan**: Maaaring may iba't ibang kadalubhasaan ang mga agent, kaya mas epektibo nilang mahahawakan ang iba't ibang aspeto ng isang gawain kaysa sa iisang agent. Magandang halimbawa nito ang pangangalagang pangkalusugan, kung saan maaaring pamahalaan ng mga agent ang pagsusuri, mga plano sa paggamot, at pagsubaybay sa pasyente.
 
-## Mga Bentahe ng Paggamit ng Multi-Agent Kumpara sa Isang Singular na Agent
+## Mga Pakinabang ng Paggamit ng Maraming Agent Kumpara sa Iisang Agent
 
-Maaaring gumana nang maayos ang isang system na may isang agent para sa simpleng mga gawain, ngunit sa mas kumplikadong mga gawain, ang paggamit ng maraming agent ay maaaring magbigay ng ilang mga bentahe:
+Maaaring maging mahusay ang sistemang may iisang agent para sa mga simpleng gawain, ngunit para sa mas kumplikadong mga gawain, may ilang pakinabang ang paggamit ng maraming agent:
 
-- **Espesyalisasyon**: Ang bawat agent ay maaaring maging dalubhasa sa isang partikular na gawain. Ang kakulangan sa espesyalisasyon ng isang agent lang ay nangangahulugan na meron kang agent na kayang gawin ang lahat ngunit maaaring malito kung ano ang gagawin kapag naharap sa kumplikadong gawain. Halimbawa, maaaring gawin nito ang isang gawain na hindi ito angkop.
-- **Scalability**: Mas madali ang pag-scale ng mga system sa pamamagitan ng pagdagdag ng mas maraming agent kaysa sa pagbibigay ng sobrang trabaho sa isang agent lang.
-- **Fault Tolerance**: Kung may isang agent na pumalya, ang iba ay maaaring magpatuloy sa paggana, na tinitiyak ang pagiging maaasahan ng system.
+- **Espesyalisasyon**: Maaaring espesyalisahin ang bawat agent para sa isang partikular na gawain. Kapag walang espesyalisasyon ang iisang agent, magkakaroon ka ng agent na kayang gawin ang lahat ngunit maaaring malito kung ano ang gagawin kapag humarap ito sa isang kumplikadong gawain. Halimbawa, maaari itong gumawa ng gawaing hindi nito pinakaangkop gawin.
+- **Scalability**: Mas madaling palakihin ang mga system sa pamamagitan ng pagdaragdag ng mas maraming agent kaysa sa labis na pagpapabigat sa iisang agent.
+- **Fault Tolerance**: Kung pumalya ang isang agent, maaari pa ring magpatuloy ang paggana ng iba, na tumitiyak sa pagiging maaasahan ng system.
 
-Magbigay tayo ng halimbawa, mag-book tayo ng biyahe para sa isang user. Ang isang system na may isang agent lang ay kailangang hawakan ang lahat ng aspeto ng proseso ng pagbu-book ng biyahe, mula sa paghahanap ng mga flight hanggang sa pagbu-book ng mga hotel at rental car. Para magawa ito ng isang agent lang, kailangan nitong may mga tool para hawakan lahat ng mga gawain na ito. Maaari itong magresulta sa isang komplikado at monolithic na system na mahirap pangalagaan at i-scale. Sa kabilang banda, ang multi-agent system ay maaaring may iba't ibang agent na dalubhasa sa paghahanap ng flight, pagbu-book ng hotel, at pagbu-book ng rental car. Ginagawa nitong mas modular, mas madaling alagaan, at scalable ang system.
+Tingnan natin ang isang halimbawa: mag-book tayo ng biyahe para sa isang user. Kailangang pangasiwaan ng sistemang may iisang agent ang lahat ng aspeto ng proseso ng pag-book ng biyahe, mula sa paghahanap ng mga flight hanggang sa pag-book ng mga hotel at rental car. Para magawa ito ng iisang agent, kakailanganin nito ng mga tool para pangasiwaan ang lahat ng gawaing ito. Maaari itong magresulta sa isang kumplikado at monolitikong system na mahirap panatilihin at palakihin. Sa kabilang banda, maaaring magkaroon ang sistemang multi-agent ng iba't ibang agent na espesyalisado sa paghahanap ng mga flight, pag-book ng mga hotel, at pag-book ng mga rental car. Gagawin nitong mas modular, mas madaling panatilihin, at mas madaling palakihin ang system.
 
-Ihambing ito sa isang travel bureau na pinapatakbo ng mom-and-pop store versus isang travel bureau na pinapatakbo bilang franchise. Sa mom-and-pop store, isang agent lang ang humahawak sa lahat ng aspeto ng proseso ng pagbu-book ng biyahe, habang sa franchise ay may iba't ibang agent na humahawak sa iba't ibang aspeto ng proseso.
+Ihambing ito sa isang ahensiya ng paglalakbay na pinatatakbo bilang maliit na tindahang pampamilya kumpara sa isang ahensiya ng paglalakbay na pinatatakbo bilang prangkisa. Iisang agent ang hahawak sa lahat ng aspeto ng proseso ng pag-book ng biyahe sa maliit na tindahang pampamilya, samantalang iba't ibang agent ang hahawak sa iba't ibang aspeto ng proseso ng pag-book ng biyahe sa prangkisa.
 
-## Mga Pangunahing Bahagi ng Pagpapatupad ng Disenyo ng Multi-Agent
+## Mga Pangunahing Bahagi sa Pagpapatupad ng Pattern ng Disenyo ng Multi-Agent
 
-Bago ka makapagpatupad ng disenyo ng multi-agent, kailangan mong maunawaan ang mga pangunahing bahagi na bumubuo sa disenyo.
+Bago mo maipatupad ang pattern ng disenyo ng multi-agent, kailangan mong maunawaan ang mga pangunahing bahaging bumubuo sa pattern na ito.
 
-Gawing mas konkretong muli ang halimbawa ng pagbu-book ng biyahe para sa isang user. Sa kasong ito, kabilang sa mga pangunahing bahagi ang:
+Para maging mas kongkreto ito, balikan natin ang halimbawa ng pag-book ng biyahe para sa isang user. Sa kasong ito, kabilang sa mga pangunahing bahagi ang:
 
-- **Komunikasyon ng Agent**: Ang mga agent para sa paghahanap ng mga flight, pagbu-book ng hotel, at rental car ay kailangang magkomunikasyon at magbahagi ng impormasyon tungkol sa mga kagustuhan at limitasyon ng user. Kailangan mong magdesisyon sa mga protocol at paraan para sa komunikasyong ito. Kongkretong ibig sabihin nito, ang agent para sa paghahanap ng flight ay kailangang makipag-ugnayan sa agent para sa pagbu-book ng hotel upang matiyak na ang hotel ay na-book para sa parehong mga petsa ng flight. Ibig sabihin nito, kailangan magbahagi ang mga agent ng impormasyon tungkol sa mga petsa ng paglalakbay ng user, kaya kailangan mong magdesisyon *alin sa mga agent ang magbabahagi ng impormasyon at paano nila ito ibinabahagi*.
-- **Mga Mekanismo ng Koordinasyon**: Kailangan mag-coordinate ang mga agent ng kanilang mga aksyon upang matiyak na ang mga kagustuhan at limitasyon ng user ay natutugunan. Maaaring gusto ng user na malapit ang hotel sa airport samantalang ang limitasyon naman ay na ang mga rental car ay available lang sa airport. Ibig sabihin nito, kailangang makipag-coordinate ang agent para sa pagbu-book ng hotel sa agent para sa pagbu-book ng rental car upang matiyak na natutugunan ang mga kagustuhan at limitasyon ng user. Kaya kailangan mong magdesisyon *kung paano nagko-coordinate ang mga agent sa kanilang mga aksyon*.
-- **Arkitektura ng Agent**: Kailangang may internal na istruktura ang mga agent upang makagawa ng desisyon at matuto mula sa kanilang interaksyon sa user. Ibig sabihin, ang agent para sa paghahanap ng flight ay kailangang magkaroon ng internal na istruktura upang makagawa ng desisyon kung aling mga flight ang irekomenda sa user. Kaya kailangan mong magdesisyon *kung paano gumagawa ng desisyon at natututo ang mga agent mula sa kanilang interaksyon sa user*. Halimbawa kung paano natututo at nagpapabuti ang isang agent ay maaaring ang agent para sa paghahanap ng flight ay gumamit ng modelo ng machine learning upang magrekomenda ng mga flight sa user base sa kanilang mga nakaraang kagustuhan.
-- **Pagkakita sa mga Interaksyon ng Multi-Agent**: Kailangan mong makita kung paano nag-iinteract ang maraming agent sa isa't isa. Ibig sabihin, kailangan mong magkaroon ng mga tool at teknik para sa pagsubaybay sa mga aktibidad at interaksyon ng agent. Maaari itong anyo ng logging at monitoring tools, visualization tools, at performance metrics.
-- **Mga Pattern ng Multi-Agent**: May iba't ibang pattern para sa pagpapatupad ng mga multi-agent system, gaya ng centralized, decentralized, at hybrid na arkitektura. Kailangan mong magdesisyon sa pattern na pinaka-akma sa iyong use case.
-- **Human in the loop**: Karamihan sa mga kaso, may tao sa proseso at kailangan mong turuan ang mga agent kung kailan hihingi ng papasok ng tao. Maaaring ito ay nasa anyo ng user na humihingi ng partikular na hotel o flight na hindi ni-rekomenda ng mga agent, o humihingi ng kumpirmasyon bago mag-book ng flight o hotel.
+- **Komunikasyon ng mga Agent**: Kailangang makipag-ugnayan at magbahagi ng impormasyon tungkol sa mga kagustuhan at limitasyon ng user ang mga agent na naghahanap ng mga flight, nagbu-book ng mga hotel, at nagbu-book ng mga rental car. Kailangan mong magpasya kung anong mga protocol at pamamaraan ang gagamitin para sa komunikasyong ito. Sa praktika, nangangahulugan ito na kailangang makipag-ugnayan ang agent na naghahanap ng mga flight sa agent na nagbu-book ng mga hotel upang matiyak na naka-book ang hotel para sa mga kaparehong petsa ng flight. Nangangahulugan itong kailangang magbahagi ang mga agent ng impormasyon tungkol sa mga petsa ng biyahe ng user, kaya kailangan mong magpasya *kung aling mga agent ang magbabahagi ng impormasyon at kung paano nila ito ibabahagi*.
+- **Mga Mekanismo ng Koordinasyon**: Kailangang iugnay ng mga agent ang kanilang mga kilos upang matiyak na natutugunan ang mga kagustuhan at limitasyon ng user. Maaaring kagustuhan ng user na malapit sa paliparan ang hotel, samantalang maaaring limitasyon naman na sa paliparan lang available ang mga rental car. Nangangahulugan ito na kailangang makipag-ugnayan ang agent na nagbu-book ng mga hotel sa agent na nagbu-book ng mga rental car upang matiyak na natutugunan ang mga kagustuhan at limitasyon ng user. Nangangahulugan itong kailangan mong magpasya *kung paano uugnayin ng mga agent ang kanilang mga kilos*.
+- **Arkitektura ng Agent**: Kailangang magkaroon ang mga agent ng panloob na istrukturang magagamit nila sa pagpapasya at pagkatuto mula sa kanilang mga pakikipag-ugnayan sa user. Nangangahulugan ito na kailangang magkaroon ang agent na naghahanap ng mga flight ng panloob na istrukturang magagamit nito sa pagpapasya kung aling mga flight ang irerekomenda sa user. Nangangahulugan itong kailangan mong magpasya *kung paano magpapasya at matututo ang mga agent mula sa kanilang mga pakikipag-ugnayan sa user*. Halimbawa, maaaring gumamit ang agent na naghahanap ng mga flight ng machine learning model para magrekomenda ng mga flight sa user batay sa mga dati nitong kagustuhan.
+- **Pagkakita sa mga Pakikipag-ugnayan ng Maraming Agent**: Kailangan mong makita kung paano nakikipag-ugnayan ang maraming agent sa isa't isa. Nangangahulugan ito na kailangan mo ng mga tool at pamamaraan para subaybayan ang mga aktibidad at pakikipag-ugnayan ng mga agent. Maaaring kabilang dito ang mga tool para sa pag-log at pagsubaybay, mga tool para sa visualization, at mga sukatan ng performance.
+- **Mga Pattern ng Multi-Agent**: May iba't ibang pattern sa pagpapatupad ng mga multi-agent system, gaya ng mga sentralisado, desentralisado, at hybrid na arkitektura. Kailangan mong magpasya kung aling pattern ang pinakaangkop sa iyong gamit.
+- **Pakikilahok ng Tao**: Sa karamihan ng mga kaso, may taong makikilahok sa proseso, at kailangan mong turuan ang mga agent kung kailan hihingi ng tulong sa tao. Maaaring humiling ang user ng partikular na hotel o flight na hindi inirekomenda ng mga agent, o humingi ng kumpirmasyon bago mag-book ng flight o hotel.
 
-## Pagkakita sa mga Interaksyon ng Multi-Agent
+## Pagkakita sa mga Pakikipag-ugnayan ng Maraming Agent
 
-Mahalaga na makita mo kung paano nag-iinteract ang maraming agent sa isa't isa. Ang pagkakakita na ito ay mahalaga para sa pag-debug, pag-optimize, at pagtitiyak ng kabuuang bisa ng system. Para magawa ito, kailangan mong magkaroon ng mga tool at teknik para sa pagsubaybay sa mga aktibidad at interaksyon ng agent. Maaari itong anyo ng logging at monitoring tools, visualization tools, at performance metrics.
+Mahalagang makita mo kung paano nakikipag-ugnayan ang maraming agent sa isa't isa. Mahalaga ang kakayahang ito para sa pag-debug, pag-optimize, at pagtitiyak sa pagiging epektibo ng buong system. Para magawa ito, kailangan mo ng mga tool at pamamaraan para subaybayan ang mga aktibidad at pakikipag-ugnayan ng mga agent. Maaaring kabilang dito ang mga tool para sa pag-log at pagsubaybay, mga tool para sa visualization, at mga sukatan ng performance.
 
-Halimbawa, sa kaso ng pagbu-book ng biyahe para sa user, maaari kang magkaroon ng dashboard na nagpapakita ng estado ng bawat agent, ang mga kagustuhan at limitasyon ng user, at ang mga interaksyon sa pagitan ng mga agent. Maaaring ipakita ng dashboard na ito ang mga petsa ng paglalakbay ng user, ang mga flight na nirerekomenda ng flight agent, ang mga hotel na nirerekomenda ng hotel agent, at ang mga rental car na nirerekomenda ng rental car agent. Magbibigay ito ng malinaw na tanawin kung paano nag-iinteract ang mga agent at kung natutugunan ba ang mga kagustuhan at limitasyon ng user.
+Halimbawa, sa pag-book ng biyahe para sa isang user, maaari kang magkaroon ng dashboard na nagpapakita sa katayuan ng bawat agent, mga kagustuhan at limitasyon ng user, at mga pakikipag-ugnayan ng mga agent. Maaaring ipakita ng dashboard na ito ang mga petsa ng biyahe ng user, ang mga flight na inirekomenda ng agent ng flight, ang mga hotel na inirekomenda ng agent ng hotel, at ang mga rental car na inirekomenda ng agent ng rental car. Magbibigay ito sa iyo ng malinaw na pananaw kung paano nakikipag-ugnayan ang mga agent sa isa't isa at kung natutugunan ang mga kagustuhan at limitasyon ng user.
 
-Tingnan natin nang mas detalyado ang bawat isa sa mga aspetong ito.
+Suriin natin nang mas detalyado ang bawat isa sa mga aspetong ito.
 
-- **Mga Tool sa Logging at Monitoring**: Gusto mong magkaroon ng logging para sa bawat aksyon na ginawa ng isang agent. Ang isang entry ng log ay maaaring magtala ng impormasyon tungkol sa agent na gumawa ng aksyon, ang aksyong ginawa, ang oras ng aksyon, at ang resulta ng aksyon. Maaari itong magamit para sa pag-debug, pag-optimize, at iba pa.
+- **Mga Tool para sa Pag-log at Pagsubaybay**: Dapat kang magtala ng bawat kilos na ginagawa ng isang agent. Maaaring mag-imbak ang isang talaan ng impormasyon tungkol sa agent na gumawa ng kilos, sa ginawang kilos, sa oras ng pagkilos, at sa naging resulta nito. Magagamit ang impormasyong ito sa pag-debug, pag-optimize, at iba pa.
 
-- **Mga Tool sa Visualization**: Makakatulong ang mga visualization tool na makita mo ang interaksyon sa pagitan ng mga agent sa isang mas madaling intindihin na paraan. Halimbawa, maaari kang magkaroon ng grap na nagpapakita ng daloy ng impormasyon sa pagitan ng mga agent. Makakatulong ito na matukoy ang mga bottleneck, kahinaan, at ibang problema sa system.
+- **Mga Tool para sa Visualization**: Makakatulong ang mga tool para sa visualization na makita mo ang mga pakikipag-ugnayan sa pagitan ng mga agent sa mas madaling maunawaang paraan. Halimbawa, maaari kang magkaroon ng graph na nagpapakita ng daloy ng impormasyon sa pagitan ng mga agent. Makakatulong ito sa pagtukoy ng mga bottleneck, kawalan ng kahusayan, at iba pang problema sa system.
 
-- **Mga Metric sa Performance**: Makakatulong ang performance metrics na subaybayan ang bisa ng multi-agent system. Halimbawa, maaari mong subaybayan ang oras na ginugol upang matapos ang gawain, ang bilang ng mga gawaing natapos sa bawat yunit ng oras, at ang katumpakan ng mga rekomendasyong ginawa ng mga agent. Makakatulong ang impormasyong ito na tukuyin ang mga lugar na dapat pagbutihin at i-optimize ang system.
+- **Mga Sukatan ng Performance**: Makakatulong ang mga sukatan ng performance na subaybayan ang pagiging epektibo ng multi-agent system. Halimbawa, maaari mong subaybayan ang tagal ng pagkumpleto ng isang gawain, ang dami ng mga gawaing nakukumpleto sa bawat yunit ng oras, at ang katumpakan ng mga rekomendasyong ginagawa ng mga agent. Makakatulong ang impormasyong ito sa pagtukoy ng mga bahaging kailangang pagbutihin at sa pag-optimize ng system.
 
 ## Mga Pattern ng Multi-Agent
 
-Tignan natin ang ilang konkretong pattern na maaari nating gamitin para gumawa ng mga multi-agent na apps. Narito ang ilang mga kawili-wiling pattern na dapat isaalang-alang:
+Talakayin natin ang ilang kongkretong pattern na magagamit natin sa paggawa ng mga multi-agent app. Narito ang ilang kawili-wiling pattern na dapat isaalang-alang:
 
-### Group chat
+### Panggrupong chat
 
-Ang pattern na ito ay kapaki-pakinabang kapag gusto mong gumawa ng group chat application kung saan maraming agent ang maaaring magkomunikasyon sa isa't isa. Karaniwang gamit sa pattern na ito ay para sa pakikipagtulungan ng team, suporta sa customer, at social networking.
+Kapaki-pakinabang ang pattern na ito kapag gusto mong gumawa ng application para sa panggrupong chat kung saan maaaring makipag-ugnayan sa isa't isa ang maraming agent. Kabilang sa mga karaniwang gamit ng pattern na ito ang pakikipagtulungan ng team, suporta sa customer, at social networking.
 
-Sa pattern na ito, bawat agent ay kumakatawan sa isang user sa group chat, at ang mga mensahe ay ipinapadala sa pagitan ng mga agent gamit ang messaging protocol. Maaari magpadala ang mga agent ng mga mensahe sa group chat, tumanggap ng mga mensahe mula sa group chat, at tumugon sa mga mensahe mula sa ibang agent.
+Sa pattern na ito, kumakatawan ang bawat agent sa isang user sa panggrupong chat, at nagpapalitan ng mga mensahe ang mga agent gamit ang isang messaging protocol. Maaaring magpadala ng mga mensahe ang mga agent sa panggrupong chat, tumanggap ng mga mensahe mula rito, at tumugon sa mga mensahe ng iba pang agent.
 
-Maaaring ipatupad ang pattern na ito gamit ang centralized na arkitektura kung saan lahat ng mensahe ay pinaparating sa isang central server, o isang decentralized na arkitektura kung saan direktang ipinagpapalitan ang mga mensahe.
+Maaaring ipatupad ang pattern na ito gamit ang sentralisadong arkitektura kung saan niruruta ang lahat ng mensahe sa pamamagitan ng isang sentral na server, o desentralisadong arkitektura kung saan direktang ipinagpapalitan ang mga mensahe.
 
-![Group chat](../../../translated_images/tl/multi-agent-group-chat.ec10f4cde556babd.webp)
+![Panggrupong chat](../../../translated_images/tl/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-### Hand-off
+### Paglilipat ng gawain
 
-Kapaki-pakinabang ang pattern na ito kapag gusto mong gumawa ng application kung saan maraming agent ang maaaring mag-handoff ng mga gawain sa isa't isa.
+Kapaki-pakinabang ang pattern na ito kapag gusto mong gumawa ng application kung saan maaaring ipasa ng maraming agent ang mga gawain sa isa't isa.
 
-Karaniwang gamit sa pattern na ito ay customer support, pamamahala ng gawain, at awtomasyon ng workflow.
+Kabilang sa mga karaniwang gamit ng pattern na ito ang suporta sa customer, pamamahala ng gawain, at pag-automate ng workflow.
 
-Sa pattern na ito, bawat agent ay kumakatawan sa isang gawain o hakbang sa workflow, at maaaring mag-handoff ng mga gawain ang mga agent sa ibang agent base sa mga paunang itinakdang alituntunin.
+Sa pattern na ito, kumakatawan ang bawat agent sa isang gawain o hakbang sa isang workflow, at maaaring magpasa ang mga agent ng mga gawain sa ibang agent batay sa mga paunang itinakdang tuntunin.
 
-![Hand off](../../../translated_images/tl/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Pagpasa ng gawain](../../../translated_images/tl/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### Collaborative filtering
 
-Kapaki-pakinabang ang pattern na ito kapag gusto mong gumawa ng application kung saan maraming agent ang maaaring magtulungan upang makagawa ng mga rekomendasyon sa mga user.
+Kapaki-pakinabang ang pattern na ito kapag gusto mong gumawa ng application kung saan maaaring magtulungan ang maraming agent sa pagbibigay ng mga rekomendasyon sa mga user.
 
-Bakit gusto mong magtulungan ang maraming agent? Dahil bawat agent ay maaaring may iba't ibang espesyalisasyon at makakatulong sa rekomendasyon sa iba't ibang paraan.
+Kapaki-pakinabang ang pagtutulungan ng maraming agent dahil maaaring may iba't ibang kadalubhasaan ang bawat agent at maaari silang mag-ambag sa proseso ng pagrerekomenda sa iba't ibang paraan.
 
-Kunin natin ang halimbawa kung saan ang isang user ay nais ng rekomendasyon tungkol sa pinakamahusay na stock na bibilhin sa stock market.
+Halimbawa, gusto ng isang user ng rekomendasyon kung anong stock ang pinakamainam bilhin sa stock market.
 
-- **Eksperto sa industriya**: Maaaring ang isang agent ay eksperto sa isang partikular na industriya.
-- **Teknikal na pagsusuri**: Ang isa pang agent ay maaaring eksperto sa teknikal na pagsusuri.
-- **Pangunahing pagsusuri**: At isa pang agent ay maaaring eksperto sa pangunahing pagsusuri. Sa pamamagitan ng pagtutulungan, maibibigay ng mga agent na ito ang mas komprehensibong rekomendasyon sa user.
+- **Eksperto sa industriya**:. Maaaring eksperto ang isang agent sa isang partikular na industriya.
+- **Teknikal na pagsusuri**: Maaaring eksperto ang isa pang agent sa teknikal na pagsusuri.
+- **Pangunahing pagsusuri**: at maaaring eksperto naman ang isa pang agent sa pangunahing pagsusuri. Sa pagtutulungan, makakapagbigay ang mga agent na ito ng mas komprehensibong rekomendasyon sa user.
 
-![Recommendation](../../../translated_images/tl/multi-agent-filtering.d959cb129dc9f608.webp)
+![Rekomendasyon](../../../translated_images/tl/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Senaryo: Proseso ng Refund
+## Sitwasyon: Proseso ng refund
 
-Isaalang-alang ang senaryo kung saan ang isang customer ay sinusubukang makakuha ng refund para sa isang produkto, maraming mga agent ang maaaring kasangkot sa prosesong ito ngunit hatiin natin ito sa mga agent na espesipiko sa prosesong ito at mga pangkalahatang agent na magagamit sa ibang mga proseso.
+Isaalang-alang ang sitwasyong sinusubukan ng isang customer na humingi ng refund para sa isang produkto. Maaaring maraming agent ang kasangkot sa prosesong ito, ngunit hatiin natin sila sa mga agent na partikular sa prosesong ito at mga pangkalahatang agent na magagamit sa iba pang proseso.
 
-**Mga agent na espesipiko para sa proseso ng refund**:
+**Mga agent na partikular sa proseso ng refund**:
 
-Narito ang ilang mga agent na maaaring kasangkot sa proseso ng refund:
+Narito ang ilan sa mga agent na maaaring kasangkot sa proseso ng refund:
 
-- **Customer agent**: Ang agent na ito ay kumakatawan sa customer at responsable sa pagsisimula ng proseso ng refund.
-- **Seller agent**: Ang agent na ito ay kumakatawan sa seller at responsable sa pagproseso ng refund.
-- **Payment agent**: Ang agent na ito ay kumakatawan sa proseso ng pagbabayad at responsable sa pag-refund ng bayad ng customer.
-- **Resolution agent**: Ang agent na ito ay kumakatawan sa proseso ng resolusyon at responsable sa paglutas ng anumang isyu na lumitaw sa proseso ng refund.
-- **Compliance agent**: Ang agent na ito ay kumakatawan sa proseso ng pagsunod at responsable sa pagtitiyak na ang proseso ng refund ay sumusunod sa mga regulasyon at patakaran.
+- **Agent ng customer**: Kumakatawan ang agent na ito sa customer at responsable ito sa pagsisimula ng proseso ng refund.
+- **Agent ng nagbebenta**: Kumakatawan ang agent na ito sa nagbebenta at responsable ito sa pagproseso ng refund.
+- **Agent ng pagbabayad**: Kumakatawan ang agent na ito sa proseso ng pagbabayad at responsable ito sa pagsasauli ng bayad sa customer.
+- **Agent ng paglutas**: Kumakatawan ang agent na ito sa proseso ng paglutas at responsable ito sa paglutas ng anumang problemang lumitaw habang isinasagawa ang proseso ng refund.
+- **Agent ng pagsunod**: Kumakatawan ang agent na ito sa proseso ng pagsunod at responsable ito sa pagtitiyak na sumusunod ang proseso ng refund sa mga regulasyon at patakaran.
 
-**Pangkalahatang mga agent**:
+**Mga pangkalahatang agent**:
 
-Maaaring gamitin ang mga agent na ito sa ibang bahagi ng iyong negosyo.
+Magagamit ang mga agent na ito sa iba pang bahagi ng iyong negosyo.
 
-- **Shipping agent**: Ang agent na ito ay kumakatawan sa proseso ng pagpapadala at responsable sa pagpapadala ng produkto pabalik sa seller. Maaari itong magamit para sa parehong proseso ng refund at sa pangkalahatang pagpapadala ng produkto sa pamamagitan ng pagbili halimbawa.
-- **Feedback agent**: Ang agent na ito ay kumakatawan sa proseso ng feedback at responsable sa pagkolekta ng feedback mula sa customer. Maaring magkaroon ng feedback anumang oras, hindi lang panahon ng proseso ng refund.
-- **Escalation agent**: Ang agent na ito ay kumakatawan sa proseso ng escalation at responsable sa pag-escalate ng mga isyu sa mas mataas na antas ng suporta. Maaari mong gamitin ang ganitong uri ng agent para sa anumang proseso kung saan kailangan mong i-escalate ang isang isyu.
-- **Notification agent**: Ang agent na ito ay kumakatawan sa proseso ng notipikasyon at responsable sa pagpapadala ng mga notification sa customer sa iba't ibang yugto ng proseso ng refund.
-- **Analytics agent**: Ang agent na ito ay kumakatawan sa proseso ng analytics at responsable sa pagsusuri ng data na may kaugnayan sa proseso ng refund.
-- **Audit agent**: Ang agent na ito ay kumakatawan sa proseso ng audit at responsable sa pag-audit ng proseso ng refund upang matiyak na ito ay isinasagawa nang tama.
-- **Reporting agent**: Ang agent na ito ay kumakatawan sa proseso ng pag-uulat at responsable sa paggawa ng mga ulat tungkol sa proseso ng refund.
-- **Knowledge agent**: Ang agent na ito ay kumakatawan sa proseso ng kaalaman at responsable sa pagpapanatili ng knowledge base ng impormasyon na may kaugnayan sa proseso ng refund. Maaaring maging dalubhasa ang agent na ito sa mga refund at iba pang bahagi ng iyong negosyo.
-- **Security agent**: Ang agent na ito ay kumakatawan sa proseso ng seguridad at responsable sa pagtitiyak ng seguridad ng proseso ng refund.
-- **Quality agent**: Ang agent na ito ay kumakatawan sa proseso ng kalidad at responsable sa pagtitiyak ng kalidad ng proseso ng refund.
+- **Agent ng pagpapadala**: Kumakatawan ang agent na ito sa proseso ng pagpapadala at responsable ito sa pagpapadala ng produkto pabalik sa nagbebenta. Magagamit ang agent na ito kapwa sa proseso ng refund at sa pangkalahatang pagpapadala ng produktong binili, halimbawa.
+- **Agent ng feedback**: Kumakatawan ang agent na ito sa proseso ng pangangalap ng feedback at responsable ito sa pagkolekta ng feedback mula sa customer. Maaaring mangalap ng feedback anumang oras, hindi lamang sa proseso ng refund.
+- **Agent ng pag-eskalate**: Kumakatawan ang agent na ito sa proseso ng pag-eskalate at responsable ito sa pag-akyat ng mga isyu sa mas mataas na antas ng suporta. Magagamit mo ang ganitong uri ng agent sa anumang prosesong nangangailangan ng pag-eskalate ng isyu.
+- **Agent ng mga abiso**: Kumakatawan ang agent na ito sa proseso ng pagpapadala ng mga abiso at responsable ito sa pagpapadala ng mga abiso sa customer sa iba't ibang yugto ng proseso ng refund.
+- **Agent ng analytics**: Kumakatawan ang agent na ito sa proseso ng analytics at responsable ito sa pagsusuri ng data na may kaugnayan sa proseso ng refund.
+- **Agent ng audit**: Kumakatawan ang agent na ito sa proseso ng audit at responsable ito sa pag-audit sa proseso ng refund upang matiyak na isinasagawa ito nang tama.
+- **Agent ng pag-uulat**: Kumakatawan ang agent na ito sa proseso ng pag-uulat at responsable ito sa paggawa ng mga ulat tungkol sa proseso ng refund.
+- **Agent ng kaalaman**: Kumakatawan ang agent na ito sa proseso ng pamamahala ng kaalaman at responsable ito sa pagpapanatili ng knowledge base ng impormasyong may kaugnayan sa proseso ng refund. Maaaring may kaalaman ang agent na ito kapwa tungkol sa mga refund at sa iba pang bahagi ng iyong negosyo.
+- **Agent ng seguridad**: Kumakatawan ang agent na ito sa proseso ng seguridad at responsable ito sa pagtiyak sa seguridad ng proseso ng refund.
+- **Agent ng kalidad**: Kumakatawan ang agent na ito sa proseso ng kalidad at responsable ito sa pagtiyak sa kalidad ng proseso ng refund.
 
-Maraming mga agent na nakalista sa itaas, kapwa para sa espesipikong proseso ng refund at pati na rin para sa mga pangkalahatang agent na maaaring gamitin sa ibang bahagi ng iyong negosyo. Sana ay nakatulong ito sa iyo upang magkaroon ng ideya kung paano ka makakapagpasya sa mga agent na gagamitin sa iyong multi-agent system.
+Medyo marami-rami ang mga agent na nakalista sa itaas, kapwa iyong partikular sa proseso ng refund at iyong mga pangkalahatang agent na magagamit sa iba pang bahagi ng iyong negosyo. Sana ay mabigyan ka nito ng ideya kung paano magpasya kung aling mga agent ang gagamitin sa iyong multi-agent system.
 
-## Takdang Aralin
+## Takdang-Aralin
 
-Disenyuhin ang isang multi-agent system para sa proseso ng customer support. Tukuyin ang mga agent na kasangkot sa proseso, ang kanilang mga papel at responsibilidad, at kung paano sila nag-iinteract sa isa't isa. Isaalang-alang ang parehong mga agent na espesipiko sa proseso ng customer support at mga pangkalahatang agent na maaaring gamitin sa ibang bahagi ng iyong negosyo.
+Magdisenyo ng sistemang multi-ahente para sa proseso ng suporta sa customer. Tukuyin ang mga ahenteng kasangkot sa proseso, ang kanilang mga tungkulin at responsibilidad, at kung paano sila nakikipag-ugnayan sa isa't isa. Isaalang-alang kapwa ang mga ahenteng partikular sa proseso ng suporta sa customer at ang mga pangkalahatang ahente na magagamit sa iba pang bahagi ng iyong negosyo.
 
+> Pag-isipan muna ito bago basahin ang sumusunod na solusyon; maaaring kailangan mo ng mas maraming ahente kaysa sa inaakala mo.
 
-> Mag-isip muna bago basahin ang sumusunod na solusyon, maaaring kailangan mo ng mas maraming ahente kaysa sa iyong iniisip.
-
-> TIP: Isipin ang iba't ibang yugto ng proseso ng customer support at isaalang-alang din ang mga ahente na kailangan para sa anumang sistema.
+> TIP: Pag-isipan ang iba't ibang yugto ng proseso ng suporta sa customer at isaalang-alang din ang mga ahenteng kailangan para sa anumang sistema.
 
 ## Solusyon
 
 [Solusyon](./solution/solution.md)
 
-## Mga pagsusuri sa kaalaman
+## Pagsusuri ng kaalaman
 
 ### Tanong 1
 
-Aling sitwasyon ang pinakanaaangkop para sa isang multi-agent na sistema?
+Aling sitwasyon ang pinakanaaangkop para sa isang sistemang multi-ahente?
 
-- [ ] A1: Isang support bot ang sumasagot sa karaniwang mga tanong gamit ang isang knowledge base at maliit na hanay ng mga kasangkapan.
-- [ ] A2: Ang refund workflow ay nangangailangan ng hiwalay na mga tungkulin para sa fraud, payment, at compliance, na bawat isa ay may sariling mga kasangkapan, at kailangang maayos ang kanilang mga resulta.
-- [ ] A3: Ang iisang simpleng klasipikasyon na kahilingan ay dumarating ng libu-libo beses kada oras.
+- [ ] A1: Sumasagot ang isang bot ng suporta sa mga karaniwang tanong gamit ang isang base ng kaalaman at kaunting mga tool.
+- [ ] A2: Nangangailangan ang isang daloy ng trabaho para sa refund ng magkakahiwalay na tungkulin para sa pandaraya, pagbabayad, at pagsunod sa mga regulasyon, na bawat isa ay may sariling mga tool, at kailangang pag-ugnayin ang kanilang mga resulta.
+- [ ] A3: Dumarating nang libo-libo kada oras ang iisang simpleng kahilingan para sa pag-uuri.
 
 ### Tanong 2
 
-Kailan karaniwang mas mainam ang paggamit ng isang solo agent?
+Kailan karaniwang mas mabuting piliin ang iisang ahente?
 
-- [ ] A1: Ang gawain ay maaaring hawakan gamit ang isang set ng mga tagubilin at kasangkapan, nang walang pangangailangan ng espesyal na paghahatid.
-- [ ] A2: Ang ahente ay may access sa higit sa isang kasangkapan.
-- [ ] A3: Ang workflow ay nangangailangan ng hiwalay na mga tungkulin na may iba't ibang mga permiso at independent na audit trails.
+- [ ] A1: Kayang asikasuhin ang gawain gamit ang iisang hanay ng mga tagubilin at tool, nang hindi ipinapasa sa mga espesyalista.
+- [ ] A2: May access ang ahente sa mahigit isang tool.
+- [ ] A3: Nangangailangan ang daloy ng trabaho ng magkakahiwalay na tungkulin na may magkakaibang pahintulot at mga hiwalay na talaan para sa audit.
 
-[Solusyon quiz](./solution/solution-quiz.md)
+[Pagsusulit tungkol sa solusyon](./solution/solution-quiz.md)
 
 ## Buod
 
-Sa araling ito, tiningnan natin ang multi-agent design pattern, kabilang ang mga sitwasyon kung saan ang multi-agent ay angkop, ang mga kalamangan ng paggamit ng multi-agent kaysa sa isang solong ahente, ang mga pangunahing bahagi ng pagpapatupad ng multi-agent design pattern, at kung paano magkaroon ng pananaw sa kung paano nagtutulungan ang mga maraming ahente.
+Sa araling ito, sinuri natin ang padron ng disenyong multi-ahente, kabilang ang mga sitwasyong angkop gumamit ng maraming ahente, ang mga bentahe ng paggamit ng maraming ahente kumpara sa iisang ahente, ang mga pangunahing bahagi ng pagpapatupad ng padron ng disenyong multi-ahente, at kung paano makita kung paano nakikipag-ugnayan ang maraming ahente sa isa't isa.
 
-### May Karagdagang Tanong tungkol sa Multi-Agent Design Pattern?
+### May iba ka pa bang tanong tungkol sa Padron ng Disenyong Multi-Ahente?
 
-Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) upang makipagkita sa iba pang mga nag-aaral, dumalo sa office hours at sagutin ang iyong mga tanong tungkol sa AI Agents.
+Sumali sa [Discord ng Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) upang makakilala ng iba pang mag-aaral, dumalo sa mga oras ng konsultasyon, at masagot ang iyong mga tanong tungkol sa mga AI Agent.
 
-## Karagdagang mga mapagkukunan
+## Mga karagdagang mapagkukunan
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Dokumentasyon ng Microsoft Agent Framework</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Mga Agentic design patterns</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Dokumentasyon ng Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Mga padron ng disenyong agentic</a>
 
 
 ## Nakaraang Aralin
 
-[Planning Design](../07-planning-design/README.md)
+[Pagpaplano ng Disenyo](../07-planning-design/README.md)
 
 ## Susunod na Aralin
 
-[Metacognition in AI Agents](../09-metacognition/README.md)
+[Metakognisyon sa mga AI Agent](../09-metacognition/README.md)
 
 ---
 

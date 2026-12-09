@@ -4,73 +4,73 @@
 
 # Corak Reka Bentuk Penggunaan Alat
 
-Alat menarik kerana ia membolehkan ejen AI memiliki pelbagai keupayaan yang lebih luas. Daripada ejen mempunyai set tindakan terhad yang boleh dilaksanakannya, dengan menambah alat, ejen kini boleh melaksanakan pelbagai tindakan. Dalam bab ini, kami akan melihat Corak Reka Bentuk Penggunaan Alat, yang menerangkan bagaimana ejen AI boleh menggunakan alat khusus untuk mencapai matlamat mereka.
+Alat menarik kerana membolehkan ejen AI mempunyai pelbagai keupayaan yang lebih luas. Daripada ejen yang mempunyai set tindakan terhad yang boleh dilakukannya, penambahan alat membolehkan ejen itu melakukan pelbagai tindakan. Dalam bab ini, kita akan melihat Corak Reka Bentuk Penggunaan Alat, yang menerangkan cara ejen AI boleh menggunakan alat tertentu untuk mencapai matlamat mereka.
 
 ## Pengenalan
 
-Dalam pelajaran ini, kami ingin menjawab soalan-soalan berikut:
+Dalam pelajaran ini, kita akan menjawab soalan-soalan berikut:
 
 - Apakah corak reka bentuk penggunaan alat?
-- Apakah kes penggunaan yang boleh diterapkan?
+- Apakah kes penggunaan yang boleh menerapkannya?
 - Apakah elemen/blok binaan yang diperlukan untuk melaksanakan corak reka bentuk ini?
 - Apakah pertimbangan khas untuk menggunakan Corak Reka Bentuk Penggunaan Alat bagi membina ejen AI yang boleh dipercayai?
 
 ## Matlamat Pembelajaran
 
-Selepas menamatkan pelajaran ini, anda akan dapat:
+Selepas melengkapkan pelajaran ini, anda akan dapat:
 
 - Mentakrifkan Corak Reka Bentuk Penggunaan Alat dan tujuannya.
-- Mengenal pasti kes-kes penggunaan di mana Corak Reka Bentuk Penggunaan Alat boleh digunakan.
+- Mengenal pasti kes penggunaan yang sesuai untuk Corak Reka Bentuk Penggunaan Alat.
 - Memahami elemen utama yang diperlukan untuk melaksanakan corak reka bentuk ini.
-- Mengenali pertimbangan untuk memastikan kebolehpercayaan dalam ejen AI yang menggunakan corak reka bentuk ini.
+- Mengenal pasti pertimbangan untuk memastikan kebolehpercayaan ejen AI yang menggunakan corak reka bentuk ini.
 
-## Apakah itu Corak Reka Bentuk Penggunaan Alat?
+## Apakah Corak Reka Bentuk Penggunaan Alat?
 
-**Corak Reka Bentuk Penggunaan Alat** memberi tumpuan kepada memberi model bahasa besar (LLM) kebolehan untuk berinteraksi dengan alat luaran untuk mencapai matlamat tertentu. Alat adalah kod yang boleh dilaksanakan oleh ejen untuk melaksanakan tindakan. Alat boleh menjadi fungsi sederhana seperti kalkulator, atau panggilan API ke perkhidmatan pihak ketiga seperti semakan harga saham atau ramalan cuaca. Dalam konteks ejen AI, alat direka untuk dilaksanakan oleh ejen sebagai tindak balas kepada **panggilan fungsi yang dijana oleh model**.
+**Corak Reka Bentuk Penggunaan Alat** menumpukan pada pemberian keupayaan kepada LLM untuk berinteraksi dengan alat luaran bagi mencapai matlamat tertentu. Alat ialah kod yang boleh dilaksanakan oleh ejen untuk melakukan tindakan. Alat boleh berupa fungsi ringkas seperti kalkulator, atau panggilan API kepada perkhidmatan pihak ketiga seperti carian harga saham atau ramalan cuaca. Dalam konteks ejen AI, alat direka bentuk untuk dilaksanakan oleh ejen sebagai tindak balas kepada **panggilan fungsi yang dijana model**.
 
-## Apakah kes penggunaan yang boleh diterapkan?
+## Apakah kes penggunaan yang boleh menerapkannya?
 
-Ejen AI boleh memanfaatkan alat untuk menyelesaikan tugas yang kompleks, mendapatkan maklumat, atau membuat keputusan. Corak reka bentuk penggunaan alat sering digunakan dalam senario yang memerlukan interaksi dinamik dengan sistem luaran, seperti pangkalan data, perkhidmatan web, atau penterjemah kod. Kebolehan ini berguna untuk beberapa kes penggunaan yang berbeza termasuk:
+Ejen AI boleh memanfaatkan alat untuk menyelesaikan tugas yang kompleks, mendapatkan maklumat atau membuat keputusan. Corak reka bentuk penggunaan alat sering digunakan dalam senario yang memerlukan interaksi dinamik dengan sistem luaran seperti pangkalan data, perkhidmatan web atau pentafsir kod. Keupayaan ini berguna untuk pelbagai kes penggunaan, termasuk:
 
-- **Pemerolehan Maklumat Dinamik:** Ejen boleh membuat pertanyaan kepada API luaran atau pangkalan data untuk mendapatkan data terkini (contohnya, membuat pertanyaan ke pangkalan data SQLite untuk analisis data, mendapatkan harga saham atau maklumat cuaca).
-- **Pelaksanaan dan Tafsiran Kod:** Ejen boleh melaksanakan kod atau skrip untuk menyelesaikan masalah matematik, menjana laporan, atau menjalankan simulasi.
-- **Automasi Aliran Kerja:** Mengautomasikan aliran kerja berulang atau berbilang langkah dengan mengintegrasikan alat seperti penjadual tugas, perkhidmatan e-mel, atau saluran data.
-- **Sokongan Pelanggan:** Ejen boleh berinteraksi dengan sistem CRM, platform tiket, atau pangkalan pengetahuan untuk menyelesaikan pertanyaan pengguna.
-- **Penjanaan dan Penyuntingan Kandungan:** Ejen boleh menggunakan alat seperti pemeriksa tatabahasa, perumus teks, atau penilai keselamatan kandungan untuk membantu tugas penciptaan kandungan.
+- **Pengambilan Maklumat Dinamik:** Ejen boleh membuat pertanyaan kepada API atau pangkalan data luaran untuk mendapatkan data terkini (cth., membuat pertanyaan kepada pangkalan data SQLite untuk analisis data, mendapatkan harga saham atau maklumat cuaca).
+- **Pelaksanaan dan Pentafsiran Kod:** Ejen boleh melaksanakan kod atau skrip untuk menyelesaikan masalah matematik, menjana laporan atau menjalankan simulasi.
+- **Automasi Aliran Kerja:** Mengautomatikkan aliran kerja berulang atau berbilang langkah dengan mengintegrasikan alat seperti penjadual tugas, perkhidmatan e-mel atau saluran paip data.
+- **Sokongan Pelanggan:** Ejen boleh berinteraksi dengan sistem CRM, platform tiket atau pangkalan pengetahuan untuk menyelesaikan pertanyaan pengguna.
+- **Penjanaan dan Penyuntingan Kandungan:** Ejen boleh memanfaatkan alat seperti penyemak tatabahasa, peringkas teks atau penilai keselamatan kandungan untuk membantu tugas penciptaan kandungan.
 
 ## Apakah elemen/blok binaan yang diperlukan untuk melaksanakan corak reka bentuk penggunaan alat?
 
 Blok binaan ini membolehkan ejen AI melaksanakan pelbagai tugas. Mari kita lihat elemen utama yang diperlukan untuk melaksanakan Corak Reka Bentuk Penggunaan Alat:
 
-- **Skema Fungsi/Alat**: Definisi terperinci alat yang tersedia, termasuk nama fungsi, tujuan, parameter yang diperlukan, dan hasil yang dijangkakan. Skema ini membolehkan LLM memahami alat yang ada dan bagaimana membina permintaan yang sah.
+- **Skema Fungsi/Alat**: Takrifan terperinci bagi alat yang tersedia, termasuk nama fungsi, tujuan, parameter yang diperlukan dan output yang dijangka. Skema ini membolehkan LLM memahami alat yang tersedia dan cara membina permintaan yang sah.
 
-- **Logik Pelaksanaan Fungsi**: Mengatur cara dan bila alat dipanggil berdasarkan niat pengguna dan konteks perbualan. Ini mungkin termasuk modul perancang, mekanisme penyaluran, atau aliran bersyarat yang menentukan penggunaan alat secara dinamik.
+- **Logik Pelaksanaan Fungsi**: Mengawal cara dan masa alat dipanggil berdasarkan niat pengguna dan konteks perbualan. Ini mungkin merangkumi modul perancang, mekanisme penghalaan atau aliran bersyarat yang menentukan penggunaan alat secara dinamik.
 
-- **Sistem Pengurusan Mesej**: Komponen yang menguruskan aliran perbualan antara input pengguna, respons LLM, panggilan alat, dan output alat.
+- **Sistem Pengendalian Mesej**: Komponen yang mengurus aliran perbualan antara input pengguna, respons LLM, panggilan alat dan output alat.
 
-- **Rangka Kerja Integrasi Alat**: Infrastruktur yang menghubungkan ejen kepada pelbagai alat, sama ada fungsi sederhana atau perkhidmatan luaran yang kompleks.
+- **Rangka Kerja Integrasi Alat**: Infrastruktur yang menghubungkan ejen kepada pelbagai alat, sama ada fungsi ringkas atau perkhidmatan luaran yang kompleks.
 
-- **Pengurusan Ralat & Pengesahan**: Mekanisme untuk mengendalikan kegagalan dalam pelaksanaan alat, mengesahkan parameter, dan mengurus respons yang tidak dijangka.
+- **Pengendalian Ralat & Pengesahan**: Mekanisme untuk mengendalikan kegagalan pelaksanaan alat, mengesahkan parameter dan mengurus respons yang tidak dijangka.
 
-- **Pengurusan Keadaan**: Menjejaki konteks perbualan, interaksi alat sebelumnya, dan data berterusan untuk memastikan konsistensi sepanjang interaksi berbilang pusingan.
+- **Pengurusan Keadaan**: Menjejak konteks perbualan, interaksi alat terdahulu dan data berterusan untuk memastikan konsistensi sepanjang interaksi berbilang giliran.
 
-Seterusnya, mari lihat Panggilan Fungsi/Alat dengan lebih terperinci.
+Seterusnya, mari kita lihat Panggilan Fungsi/Alat dengan lebih terperinci.
  
 ### Panggilan Fungsi/Alat
 
-Panggilan fungsi adalah cara utama kami membolehkan Model Bahasa Besar (LLM) berinteraksi dengan alat. Anda sering melihat 'Fungsi' dan 'Alat' digunakan secara bergantian kerana 'fungsi' (blok kod boleh guna semula) adalah 'alat' yang digunakan ejen untuk melaksanakan tugas. Untuk kod fungsi dipanggil, LLM mesti membandingkan permintaan pengguna dengan penerangan fungsi. Untuk ini, satu skema yang mengandungi penerangan semua fungsi yang tersedia dihantar ke LLM. LLM kemudian memilih fungsi yang paling sesuai untuk tugas tersebut dan mengembalikan nama serta argumennya. Fungsi yang dipilih dipanggil, responsnya dihantar kembali kepada LLM, yang menggunakan maklumat itu untuk membalas permintaan pengguna.
+Panggilan fungsi ialah cara utama kita membolehkan Model Bahasa Besar (LLM) berinteraksi dengan alat. Anda akan sering melihat istilah 'Fungsi' dan 'Alat' digunakan secara bergantian kerana 'fungsi' (blok kod yang boleh digunakan semula) ialah 'alat' yang digunakan ejen untuk menjalankan tugas. Agar kod fungsi dapat dipanggil, LLM mesti membandingkan permintaan pengguna dengan perihalan fungsi. Untuk melakukan hal ini, skema yang mengandungi perihalan semua fungsi yang tersedia dihantar kepada LLM. LLM kemudian memilih fungsi yang paling sesuai untuk tugas itu lalu mengembalikan nama dan argumennya. Fungsi yang dipilih dipanggil, responsnya dihantar semula kepada LLM, yang menggunakan maklumat itu untuk menjawab permintaan pengguna.
 
-Untuk pembangun melaksanakan panggilan fungsi untuk ejen, anda memerlukan:
+Untuk melaksanakan panggilan fungsi bagi ejen, pembangun memerlukan:
 
 1. Model LLM yang menyokong panggilan fungsi
-2. Skema yang mengandungi penerangan fungsi
-3. Kod untuk setiap fungsi yang diterangkan
+2. Skema yang mengandungi perihalan fungsi
+3. Kod bagi setiap fungsi yang diperihalkan
 
-Mari gunakan contoh mendapatkan masa semasa di sebuah bandar untuk menerangkan:
+Mari kita gunakan contoh mendapatkan waktu semasa di sebuah bandar untuk menerangkannya:
 
-1. **Inisialisasi LLM yang menyokong panggilan fungsi:**
+1. **Mulakan LLM yang menyokong panggilan fungsi:**
 
-    Tidak semua model menyokong panggilan fungsi, jadi penting untuk memastikan LLM yang anda gunakan melakukannya. <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> menyokong panggilan fungsi. Kita boleh mula dengan memulakan klien OpenAI menggunakan **API Respons** Azure OpenAI (endpoint `/openai/v1/` yang stabil — tanpa perlu `api_version`). 
+    Bukan semua model menyokong panggilan fungsi, jadi penting untuk menyemak bahawa LLM yang anda gunakan menyokongnya.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> menyokong panggilan fungsi. Kita boleh bermula dengan memulakan klien OpenAI menggunakan Azure OpenAI **Responses API** (titik akhir `/openai/v1/` yang stabil — tiada `api_version` diperlukan). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -83,8 +83,8 @@ Mari gunakan contoh mendapatkan masa semasa di sebuah bandar untuk menerangkan:
 
 1. **Cipta Skema Fungsi**:
 
-    Seterusnya kami akan mentakrifkan skema JSON yang mengandungi nama fungsi, penerangan fungsi tersebut, serta nama dan penerangan parameter fungsi.
-    Kami kemudian akan mengambil skema ini dan memberikannya kepada klien yang telah dicipta sebelum ini, berserta permintaan pengguna untuk mendapatkan masa di San Francisco. Yang penting untuk diperhatikan ialah **panggilan alat** yang dikembalikan, **bukan** jawapan akhir kepada soalan tersebut. Seperti yang disebutkan sebelum ini, LLM mengembalikan nama fungsi yang dipilih untuk tugas tersebut, dan argumen yang akan dipassing kepadanya.
+    Seterusnya, kita akan mentakrifkan skema JSON yang mengandungi nama fungsi, perihalan tentang tindakan fungsi itu serta nama dan perihalan parameter fungsi.
+    Kemudian, kita akan mengambil skema ini dan menghantarnya kepada klien yang dicipta sebelum ini, bersama-sama permintaan pengguna untuk mendapatkan waktu di San Francisco. Perkara penting yang perlu diingat ialah yang dikembalikan ialah **panggilan alat**, bukannya jawapan akhir kepada soalan. Seperti yang dinyatakan sebelum ini, LLM mengembalikan nama fungsi yang dipilihnya untuk tugas itu dan argumen yang akan dihantar kepadanya.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -137,8 +137,8 @@ Mari gunakan contoh mendapatkan masa semasa di sebuah bandar untuk menerangkan:
   
 1. **Kod fungsi yang diperlukan untuk melaksanakan tugas:**
 
-    Setelah LLM memilih fungsi mana yang perlu dijalankan, kod yang melaksanakan tugas itu perlu diimplementasikan dan dilaksanakan.
-    Kita boleh melaksanakan kod untuk mendapatkan waktu semasa menggunakan Python. Kita juga perlu menulis kod untuk mengekstrak nama dan argumen daripada response_message untuk mendapatkan hasil akhir.
+    Setelah LLM memilih fungsi yang perlu dijalankan, kod untuk melaksanakan tugas itu perlu dilaksanakan.
+    Kita boleh melaksanakan kod untuk mendapatkan waktu semasa dalam Python. Kita juga perlu menulis kod untuk mengeluarkan nama dan argumen daripada response_message bagi mendapatkan hasil akhir.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Mari gunakan contoh mendapatkan masa semasa di sebuah bandar untuk menerangkan:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Panggilan Fungsi adalah teras kebanyakan, jika tidak semua, reka bentuk penggunaan alat ejen, namun melaksanakannya dari awal kadangkala boleh mencabar.
-Seperti yang kita pelajari dalam [Pelajaran 2](../../../02-explore-agentic-frameworks) kerangka kerja ejen menyediakan blok binaan yang telah dibina untuk melaksanakan penggunaan alat.
+Panggilan Fungsi merupakan teras kebanyakan, jika bukan semua, reka bentuk penggunaan alat ejen. Walau bagaimanapun, pelaksanaannya dari awal kadangkala boleh mencabar.
+Seperti yang kita pelajari dalam [Pelajaran 2](../../../02-explore-agentic-frameworks), rangka kerja ejenik menyediakan blok binaan sedia ada untuk melaksanakan penggunaan alat.
  
-## Contoh Penggunaan Alat dengan Kerangka Kerja Ejen
+## Contoh Penggunaan Alat dengan Rangka Kerja Ejenik
 
-Berikut adalah beberapa contoh bagaimana anda boleh melaksanakan Corak Reka Bentuk Penggunaan Alat menggunakan kerangka kerja ejen yang berbeza:
+Berikut ialah beberapa contoh cara anda boleh melaksanakan Corak Reka Bentuk Penggunaan Alat menggunakan rangka kerja ejenik yang berbeza:
 
-### Kerangka Kerja Ejen Microsoft
+### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Kerangka Kerja Ejen Microsoft</a> adalah kerangka kerja AI sumber terbuka untuk membina ejen AI. Ia memudahkan proses penggunaan panggilan fungsi dengan membenarkan anda mentakrifkan alat sebagai fungsi Python dengan penghias `@tool`. Kerangka kerja ini mengendalikan komunikasi dua hala antara model dan kod anda. Ia juga memberikan akses kepada alat yang telah dibina seperti Carian Fail dan Penterjemah Kod melalui `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> ialah rangka kerja AI sumber terbuka untuk membina ejen AI. Rangka kerja ini memudahkan proses penggunaan panggilan fungsi dengan membolehkan anda mentakrifkan alat sebagai fungsi Python menggunakan penghias `@tool`. Rangka kerja ini mengendalikan komunikasi berulang-alik antara model dengan kod anda. Rangka kerja ini juga menyediakan akses kepada alat sedia ada seperti File Search dan Code Interpreter melalui `FoundryChatClient`.
 
-Rajah berikut menggambarkan proses panggilan fungsi dengan Kerangka Kerja Ejen Microsoft:
+Rajah berikut menggambarkan proses panggilan fungsi dengan Microsoft Agent Framework:
 
 ![panggilan fungsi](../../../translated_images/ms/functioncalling-diagram.a84006fc287f6014.webp)
 
-Dalam Kerangka Kerja Ejen Microsoft, alat didefinisikan sebagai fungsi yang dihias. Kita boleh menukar fungsi `get_current_time` yang kita lihat sebelum ini menjadi alat dengan menggunakan penghias `@tool`. Kerangka kerja secara automatik akan menyusun fungsi dan parameternya, mencipta skema untuk dihantar ke LLM.
+Dalam Microsoft Agent Framework, alat ditakrifkan sebagai fungsi berhias. Kita boleh menukar fungsi `get_current_time` yang dilihat sebelum ini menjadi alat dengan menggunakan penghias `@tool`. Rangka kerja ini akan mensirikan fungsi dan parameternya secara automatik, lalu mencipta skema untuk dihantar kepada LLM.
 
 ```python
 import os
@@ -238,11 +238,11 @@ agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to
 response = await agent.run("What time is it?")
 ```
 
-#### Alat dari pelayan MCP
+#### Alat daripada pelayan MCP
 
-Alat tidak perlu menjadi fungsi dalam kod anda sendiri. Pelayan yang menggunakan Protokol Konteks Model (MCP, dibincangkan dalam [Pelajaran 11](../11-agentic-protocols/README.md)) menerbitkan alatnya bersama skema mereka, dan kerangka kerja boleh memuatkannya sama seperti ia menyusun fungsi yang dihias. `MCPStreamableHTTPTool` menyambung ke pelayan tersebut melalui HTTP, membaca skema alat, dan menawarkan alat tersebut kepada model bersama alat tempatan lain.
+Alat tidak semestinya fungsi dalam kod anda sendiri. Pelayan yang menggunakan Model Context Protocol (MCP, dibincangkan dalam [Pelajaran 11](../11-agentic-protocols/README.md)) menerbitkan alatnya bersama skemanya, dan rangka kerja boleh memuatkannya dengan cara yang sama seperti ia mensirikan fungsi berhias. `MCPStreamableHTTPTool` menyambung kepada pelayan sedemikian melalui HTTP, membaca skema alat dan menawarkannya kepada model bersama-sama alat setempat.
 
-Contoh di bawah menggunakan pelayan carian web yang dihoskan oleh <a href="https://keenable.ai" target="_blank">Keenable</a>. Ia boleh digunakan secara percuma tanpa akaun atau kunci API (permintaan dihadkan kadar bagi setiap IP), jadi satu-satunya kelayakan yang anda perlukan adalah untuk model anda. Seperti mana-mana alat jauh, pertanyaan yang ditulis model dihantar ke pelayan tersebut.
+Contoh di bawah menggunakan pelayan carian web yang dihoskan oleh <a href="https://keenable.ai" target="_blank">Keenable</a>. Perkhidmatan ini percuma tanpa akaun atau kunci API (kadar permintaan dihadkan berdasarkan IP), jadi satu-satunya kelayakan yang anda perlukan ialah kelayakan untuk model anda. Seperti mana-mana alat jauh, pertanyaan yang ditulis oleh model akan dihantar kepada pelayan tersebut.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,102 +263,71 @@ async with web_search:
     print(response.text)
 ```
 
-Pelayan ini menerbitkan dua alat, `search_web_pages` dan `fetch_page_content`. Apabila soalan memerlukan maklumat terkini, model memanggil `search_web_pages`, mendapatkan kembali tajuk, URL dan petikan teks, dan menulis jawapannya berdasarkan itu, gelung yang sama seperti dalam contoh `get_current_time` di atas.
+Pelayan itu menerbitkan dua alat, `search_web_pages` dan `fetch_page_content`. Apabila soalan memerlukan maklumat terkini, model memanggil `search_web_pages`, menerima tajuk, URL dan petikan teks, kemudian menulis jawapannya berdasarkan maklumat tersebut, melalui gelung yang sama seperti dalam contoh `get_current_time` di atas.
   
-### Perkhidmatan Ejen Microsoft Foundry
+### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Perkhidmatan Ejen Microsoft Foundry</a> adalah kerangka kerja ejen yang lebih baru yang direka untuk membolehkan pembangun membina, menggunakan, dan mengskala ejen AI yang berkualiti tinggi dan boleh dikembangkan secara selamat tanpa perlu mengurus sumber pengkomputeran dan penyimpanan asas. Ia sangat berguna untuk aplikasi perusahaan kerana ia adalah perkhidmatan yang diurus sepenuhnya dengan keselamatan kelas perusahaan.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) ialah perkhidmatan terurus, bukannya rangka kerja ejen kedua. Lokasi alat dijalankan penting: Foundry melaksanakan alat yang dihoskan seperti Code Interpreter, manakala aplikasi anda mesti melaksanakan panggilan fungsi tersuai dan mengembalikan hasilnya. Perbualan boleh menyimpan sejarah sepanjang giliran; API thread/run klasik tidak diperlukan.
 
-Apabila dibandingkan dengan pembangunan menggunakan API LLM secara langsung, Perkhidmatan Ejen Microsoft Foundry menawarkan beberapa kelebihan, termasuk:
+Bayangkan seorang penganalisis jualan di Contoso. Fungsi setempat boleh mendapatkan angka jualan yang dibenarkan. Kemudian, alat yang dihoskan boleh menganalisis angka tersebut tanpa menjalankan kod yang dijana model pada stesen kerja penganalisis itu.
 
-- Panggilan alat automatik – tiada perlu menganalisis panggilan alat, melaksanakan alat, dan mengendalikan respons; semua ini kini dilakukan di pihak pelayan
-- Data diurus selamat – bukannya mengurus keadaan perbualan anda sendiri, anda boleh bergantung pada threads untuk menyimpan semua maklumat yang anda perlukan
-- Alat siap guna – Alat yang boleh anda gunakan untuk berinteraksi dengan sumber data anda, seperti Bing, Azure AI Search, dan Azure Functions.
+![Perkhidmatan Ejen Sedang Beraksi](../../../translated_images/ms/agent-service-in-action.34fb465c9a84659e.webp)
 
-Alat yang tersedia dalam Perkhidmatan Ejen Microsoft Foundry boleh dibahagikan kepada dua kategori:
+Contoh berikut mengasingkan langkah analisis menggunakan angka sintetik. Contoh ini memanggil Responses API projek secara langsung, tanpa mencipta ejen berterusan. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) memerlukan model dan rantau yang disokong serta mungkin dikenakan caj kontena yang berasingan. Alat ini **tidak** diperlukan untuk buku nota pelajaran.
 
-1. Alat Pengetahuan:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Grounding dengan Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Carian Fail</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Alat Tindakan:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Panggilan Fungsi</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Penterjemah Kod</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">Alat yang ditakrifkan oleh OpenAPI</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Perkhidmatan Ejen membolehkan kita menggunakan alat-alat ini bersama sebagai satu `toolset`. Ia juga menggunakan `threads` yang merekod sejarah mesej daripada perbualan tertentu.
-
-Bayangkan anda seorang ejen jualan di sebuah syarikat bernama Contoso. Anda ingin membangunkan ejen perbualan yang boleh menjawab soalan tentang data jualan anda.
-
-Imej berikut menggambarkan bagaimana anda boleh menggunakan Perkhidmatan Ejen Microsoft Foundry untuk menganalisis data jualan anda:
-
-![Perkhidmatan Ejen Dalam Tindakan](../../../translated_images/ms/agent-service-in-action.34fb465c9a84659e.webp)
-
-Untuk menggunakan mana-mana alat ini dengan perkhidmatan, kita boleh mencipta klien dan mentakrif alat atau set alat. Untuk melaksanakan ini secara praktikal, kita boleh menggunakan kod Python berikut. LLM akan dapat melihat set alat dan membuat keputusan sama ada menggunakan fungsi yang dibuat pengguna, `fetch_sales_data_using_sqlite_query`, atau Penterjemah Kod yang telah dibina bergantung pada permintaan pengguna.
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query function which can be found in a fetch_sales_data_functions.py file.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Initialize toolset
-toolset = ToolSet()
-
-# Initialize function calling agent with the fetch_sales_data_using_sqlite_query function and adding it to the toolset
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Initialize Code Interpreter tool and adding it to the toolset. 
-code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
 ## Apakah pertimbangan khas untuk menggunakan Corak Reka Bentuk Penggunaan Alat bagi membina ejen AI yang boleh dipercayai?
 
-Kebimbangan biasa dengan SQL yang dijana secara dinamik oleh LLM adalah keselamatan, terutamanya risiko suntikan SQL atau tindakan berniat jahat, seperti memadam atau mengganggu pangkalan data. Walaupun kebimbangan ini sah, ia boleh dikurangkan dengan berkesan melalui konfigurasi kebenaran akses pangkalan data yang betul. Untuk kebanyakan pangkalan data, ini melibatkan konfigurasi pangkalan data sebagai baca sahaja. Untuk perkhidmatan pangkalan data seperti PostgreSQL atau Azure SQL, aplikasi harus diberikan peranan baca sahaja (SELECT).
+Kebimbangan lazim tentang SQL yang dijana secara dinamik oleh LLM ialah keselamatan, khususnya risiko suntikan SQL atau tindakan berniat jahat seperti menggugurkan atau mengusik pangkalan data. Walaupun kebimbangan ini berasas, risiko tersebut boleh dikurangkan dengan berkesan melalui konfigurasi kebenaran akses pangkalan data yang betul. Bagi kebanyakan pangkalan data, hal ini melibatkan konfigurasi pangkalan data sebagai baca sahaja. Untuk perkhidmatan pangkalan data seperti PostgreSQL atau Azure SQL, aplikasi perlu diberikan peranan baca sahaja (SELECT).
 
-Menjalankan aplikasi di persekitaran yang selamat menambah perlindungan. Dalam senario perusahaan, data biasanya diekstrak dan diubah dari sistem operasi ke dalam pangkalan data baca sahaja atau gudang data dengan skema yang mesra pengguna. Pendekatan ini memastikan data selamat, dioptimumkan untuk prestasi dan kebolehcapaian, dan aplikasi mempunyai akses terhad hanya baca.
+Menjalankan aplikasi dalam persekitaran yang selamat meningkatkan lagi perlindungan. Dalam senario perusahaan, data biasanya diekstrak dan diubah daripada sistem operasi menjadi pangkalan data baca sahaja atau gudang data dengan skema yang mudah digunakan. Pendekatan ini memastikan data selamat, dioptimumkan untuk prestasi dan kebolehcapaian, serta aplikasi mempunyai akses terhad yang hanya boleh dibaca.
 
-## Contoh Kod
+## Kod Contoh
 
-- Python: [Kerangka Kerja Ejen](./code_samples/04-python-agent-framework.ipynb)
-- .NET: [Kerangka Kerja Ejen](./code_samples/04-dotnet-agent-framework.md)
+Lengkapkan [persediaan buku nota Foundry](../00-course-setup/README.md#verify-your-setup). Buku nota Python ini menggunakan fungsi alat setempat; ia tidak memerlukan pelayan alat jauh atau kunci API model.
 
-## Ada Lagi Soalan tentang Corak Reka Bentuk Penggunaan Alat?
+- Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
+- .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-Sertai [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pelajar lain, menghadiri waktu pejabat dan dapatkan jawapan untuk soalan Ejen AI anda.
+## Ada Soalan Lagi tentang Corak Reka Bentuk Penggunaan Alat?
+
+Sertai [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk berkenalan dengan pelajar lain, menghadiri sesi waktu pejabat dan mendapatkan jawapan kepada soalan anda tentang Ejen AI.
 
 ## Sumber Tambahan
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Bengkel Perkhidmatan Ejen Azure AI</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Bengkel Multi-Ejen Penulis Kreatif Contoso</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Gambaran Keseluruhan Rangka Kerja Ejen Microsoft</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Bengkel Azure AI Agents Service</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Bengkel Ejen Berbilang Contoso Creative Writer</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Gambaran keseluruhan Microsoft Agent Framework</a>
 
-## Ujian Asap Ejen Ini (Pilihan)
+## Ujian Asas Ejen Ini (Pilihan)
 
-Selepas anda belajar untuk melancarkan ejen dalam [Pelajaran 16](../16-deploying-scalable-agents/README.md), anda boleh menjalankan ujian asap untuk `TravelToolAgent` pelajaran ini (adakah ia masih memanggil alat dan menjawab?) dengan [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Lihat [`tests/README.md`](../tests/README.md) untuk cara menjalankannya.
+Selepas anda mempelajari cara untuk menggunakan ejen dalam [Pelajaran 16](../16-deploying-scalable-agents/README.md), anda boleh menjalankan ujian asas pada `TravelToolAgent` pelajaran ini (adakah ia masih memanggil alatnya dan menjawab?) dengan [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Lihat [`tests/README.md`](../tests/README.md) untuk mengetahui cara menjalankannya.
 
 ## Pelajaran Sebelumnya
 
-[Memahami Corak Reka Bentuk Agentik](../03-agentic-design-patterns/README.md)
+[Memahami Corak Reka Bentuk Ejenik](../03-agentic-design-patterns/README.md)
 
 ## Pelajaran Seterusnya
 
-[Agentik RAG](../05-agentic-rag/README.md)
+[RAG Ejenik](../05-agentic-rag/README.md)
 
 ---
 

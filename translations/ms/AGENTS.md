@@ -1,31 +1,31 @@
 # AGENTS.md
 
-## Gambaran Projek
+## Gambaran Keseluruhan Projek
 
-Repositori ini mengandungi "Ejen AI untuk Pemula" - kursus pendidikan komprehensif yang mengajar segala yang diperlukan untuk membina Ejen AI. Kursus ini terdiri daripada 18 pelajaran (dinomborkan 00-18) yang merangkumi asas, corak reka bentuk, kerangka kerja, pengeluaran pengeluaran, ejen tempatan/pada peranti, dan keselamatan ejen AI.
+Repositori ini mengandungi "AI Agents for Beginners" - kursus pendidikan menyeluruh yang mengajar segala yang diperlukan untuk membina Ejen AI. Kursus ini terdiri daripada 18 pelajaran (bernomor 00-18) yang merangkumi asas, corak reka bentuk, rangka kerja, penggunaan dalam persekitaran produksi, ejen tempatan/pada peranti, dan keselamatan ejen AI.
 
 **Teknologi Utama:**
 - Python 3.12+
 - Jupyter Notebooks untuk pembelajaran interaktif
-- Kerangka AI: Microsoft Agent Framework (MAF)
-- Perkhidmatan AI Azure: Microsoft Foundry, Perkhidmatan Ejen Microsoft Foundry V2
+- Rangka Kerja AI: Microsoft Agent Framework (MAF)
+- Platform awan: Microsoft Foundry dan Microsoft Foundry Agent Service
 
-**Arkitektur:**
+**Seni Bina:**
 - Struktur berasaskan pelajaran (direktori 00-18)
-- Setiap pelajaran mengandungi: dokumentasi README, contoh kod (notebook Jupyter), dan imej
-- Sokongan pelbagai bahasa melalui sistem terjemahan automatik
-- Satu notebook Python setiap pelajaran menggunakan Microsoft Agent Framework
+- Setiap pelajaran mengandungi: dokumentasi README, sampel kod (Jupyter notebooks), dan imej
+- Sokongan berbilang bahasa melalui sistem terjemahan automatik
+- Notebook Python dalam pelbagai pelajaran, terutamanya menggunakan Microsoft Agent Framework untuk contoh awan, dengan pengecualian khusus untuk penyedia dan runtime tempatan
 
-## Perintah Persediaan
+## Arahan Persediaan
 
 ### Prasyarat
 - Python 3.12 atau lebih tinggi
 - Langganan Azure (untuk Microsoft Foundry)
-- Azure CLI dipasang dan diautentikasi (`az login`)
+- Azure CLI dipasang dan disahkan (`az login`)
 
 ### Persediaan Awal
 
-1. **Clone atau fork repositori:**
+1. **Klon atau fork repositori:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
    # OR
@@ -33,7 +33,7 @@ Repositori ini mengandungi "Ejen AI untuk Pemula" - kursus pendidikan komprehens
    cd ai-agents-for-beginners
    ```
 
-2. **Buat dan aktifkan persekitaran maya Python:**
+2. **Cipta dan aktifkan persekitaran maya Python:**
    ```bash
    python3 -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
@@ -44,21 +44,22 @@ Repositori ini mengandungi "Ejen AI untuk Pemula" - kursus pendidikan komprehens
    pip install -r requirements.txt
    ```
 
-4. **Tetapkan pembolehubah persekitaran:**
+4. **Sediakan pemboleh ubah persekitaran:**
    ```bash
    cp .env.example .env
-   # Edit .env with your API keys and endpoints
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Pembolehubah Persekitaran Diperlukan
+### Pemboleh Ubah Persekitaran yang Diperlukan
 
 Untuk **Microsoft Foundry** (Diperlukan):
-- `AZURE_AI_PROJECT_ENDPOINT` - titik akhir projek Microsoft Foundry
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - nama pengeluaran model (contoh, gpt-5-mini)
+- `AZURE_AI_PROJECT_ENDPOINT` - Titik akhir projek Microsoft Foundry
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Nama penggunaan model (contohnya, gpt-5-mini)
 
-Untuk **Azure AI Search** (Pelajaran 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - titik akhir Azure AI Search
-- `AZURE_SEARCH_API_KEY` - kunci API Azure AI Search
+Untuk **integrasi carian pilihan dalam Pelajaran 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Titik akhir perkhidmatan Foundry IQ (Azure AI Search) yang digunakan
+- `AZURE_SEARCH_API_KEY` - Kunci pertanyaan untuk indeks sedia ada. Notebook Python Pelajaran 05 menggunakan data dalam memori.
 
 Pengesahan: Jalankan `az login` sebelum menjalankan notebook (menggunakan `AzureCliCredential`).
 
@@ -66,32 +67,32 @@ Pengesahan: Jalankan `az login` sebelum menjalankan notebook (menggunakan `Azure
 
 ### Menjalankan Jupyter Notebooks
 
-Setiap pelajaran mengandungi pelbagai notebook Jupyter untuk kerangka kerja berbeza:
+Setiap pelajaran mengandungi beberapa Jupyter notebooks untuk rangka kerja yang berbeza:
 
 1. **Mulakan Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Navigasi ke direktori pelajaran** (contohnya `01-intro-to-ai-agents/code_samples/`)
+2. **Navigasi ke direktori pelajaran** (contohnya, `01-intro-to-ai-agents/code_samples/`)
 
 3. **Buka dan jalankan notebook:**
    - `*-python-agent-framework.ipynb` - Menggunakan Microsoft Agent Framework (Python)
    - `*-dotnet-agent-framework.ipynb` - Menggunakan Microsoft Agent Framework (.NET)
 
-### Bekerja dengan Microsoft Agent Framework
+### Menggunakan Microsoft Agent Framework
 
 **Microsoft Agent Framework + Microsoft Foundry:**
 - Memerlukan langganan Azure
-- Menggunakan `FoundryChatClient` untuk Perkhidmatan Ejen V2 (ejen kelihatan di portal Foundry)
-- Sedia produksi dengan kebolehamatan terbina dalam
+- Menggunakan `FoundryChatClient` untuk Responses API projek; `as_agent()` mencipta ejen dalam proses, bukan sumber portal.
+- Sedia untuk produksi dengan kebolehcerapan terbina dalam
 - Corak fail: `*-python-agent-framework.ipynb`
 
-## Arahan Ujian
+## Arahan Pengujian
 
-Ini adalah repositori pendidikan dengan contoh kod dan bukan kod produksi dengan ujian automatik. Untuk mengesahkan persediaan dan perubahan anda:
+Ini ialah repositori pendidikan dengan kod contoh, bukannya kod produksi dengan ujian automatik. Untuk mengesahkan persediaan dan perubahan anda:
 
-### Ujian Manual
+### Pengujian Manual
 
 1. **Uji persekitaran Python:**
    ```bash
@@ -105,40 +106,40 @@ Ini adalah repositori pendidikan dengan contoh kod dan bukan kod produksi dengan
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **Sahkan pembolehubah persekitaran:**
+3. **Sahkan pemboleh ubah persekitaran:**
    ```bash
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Menjalankan Notebook Individu
+### Menjalankan Notebook Secara Individu
 
-Buka notebook dalam Jupyter dan jalankan sel secara berurutan. Setiap notebook berdiri sendiri dan termasuk:
-- Penyataan import
-- Memuat konfigurasi
+Buka notebook dalam Jupyter dan jalankan sel secara berurutan. Setiap notebook lengkap dengan sendirinya dan mengandungi:
+- Pernyataan import
+- Pemuatan konfigurasi
 - Contoh pelaksanaan ejen
-- Output yang dijangkakan dalam sel markdown
+- Output yang dijangka dalam sel markdown
 
-### Ujian Asap Ejen yang Dikerahkan
+### Ujian Asap Ejen yang Telah Digunakan
 
-Untuk pelajaran di mana ejen dikerahkan sebagai ejen dihos Microsoft Foundry (01, 04, 05, 16), repo menyediakan katalog ujian asap di bawah `tests/` yang dijalankan oleh aliran kerja `.github/workflows/smoke-test.yml` melalui tindakan [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test). Ini adalah pintu ringan selepas pengeluaran (adakah ejen boleh dicapai dan memenuhi jangkaan arahan asas?), melengkapkan saluran penilaian dalam Pelajaran 10 dan 16. Lihat [tests/README.md](./tests/README.md) untuk pemetaan katalog-ke-pelajaran-ke-ejen. Pelajaran 17 dijalankan secara tempatan dengan Foundry Local dan tidak mempunyai titik hujung dihos, jadi ia disahkan dengan menjalankan notebooknya terus.
+Bagi pelajaran yang menggunakan ejen sebagai ejen yang dihoskan oleh Microsoft Foundry (01, 04, 05, 16), repositori ini menyediakan katalog ujian asap di bawah `tests/` yang dijalankan oleh aliran kerja `.github/workflows/smoke-test.yml` melalui tindakan [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) ini. Ujian ini ialah semakan ringkas selepas penggunaan (adakah ejen boleh dihubungi dan memenuhi jangkaan asas prompt?), yang melengkapi saluran penilaian dalam Pelajaran 10 dan 16. Lihat [tests/README.md](./tests/README.md) untuk pemetaan katalog kepada pelajaran dan ejen. Pelajaran 17 berjalan secara tempatan dengan Foundry Local dan tidak mempunyai titik akhir yang dihoskan, jadi ia disahkan dengan menjalankan notebooknya secara terus.
 
 ## Gaya Kod
 
 ### Konvensyen Python
 
 - **Versi Python**: 3.12+
-- **Gaya Kod**: Ikuti konvensyen PEP 8 Python standard
+- **Gaya Kod**: Ikuti konvensyen standard Python PEP 8
 - **Notebook**: Gunakan sel markdown yang jelas untuk menerangkan konsep
-- **Import**: Kumpulkan mengikut perpustakaan standard, pihak ketiga, import tempatan
+- **Import**: Kumpulkan mengikut pustaka standard, pihak ketiga dan import tempatan
 
 ### Konvensyen Jupyter Notebook
 
-- Sertakan sel markdown penerangan sebelum sel kod
-- Tambah contoh output dalam notebook untuk rujukan
-- Gunakan nama pembolehubah yang jelas yang selaras dengan konsep pelajaran
-- Kekalkan urutan pelaksanaan notebook secara linear (sel 1 → 2 → 3...)
+- Sertakan sel markdown deskriptif sebelum sel kod
+- Tambahkan contoh output dalam notebook sebagai rujukan
+- Gunakan nama pemboleh ubah yang jelas dan sepadan dengan konsep pelajaran
+- Pastikan susunan pelaksanaan notebook linear (sel 1 → 2 → 3...)
 
-### Pengurusan Fail
+### Organisasi Fail
 
 ```
 <lesson-number>-<lesson-name>/
@@ -150,165 +151,167 @@ Untuk pelajaran di mana ejen dikerahkan sebagai ejen dihos Microsoft Foundry (01
     └── *.png
 ```
 
-## Pembinaan dan Pengeluaran
+## Pembinaan dan Penggunaan
 
 ### Membina Dokumentasi
 
 Repositori ini menggunakan Markdown untuk dokumentasi:
 - Fail README.md dalam setiap folder pelajaran
-- README.md utama di akar repositori
+- README.md utama pada akar repositori
 - Sistem terjemahan automatik melalui GitHub Actions
 
-### Saluran CI/CD
+### CI/Saluran CD
 
 Terletak di `.github/workflows/`:
 
-1. **co-op-translator.yml** - Terjemahan automatik ke 50+ bahasa
-2. **welcome-issue.yml** - Menyambut pencipta isu baru
-3. **welcome-pr.yml** - Menyambut penyumbang pull request baru
+1. **co-op-translator.yml** - Terjemahan automatik ke lebih 50 bahasa
+2. **welcome-issue.yml** - Mengalu-alukan pembuat isu baharu
+3. **welcome-pr.yml** - Mengalu-alukan penyumbang pull request baharu
 
-### Pengeluaran
+### Penggunaan
 
-Ini adalah repositori pendidikan - tiada proses pengeluaran. Pengguna:
-1. Fork atau clone repositori
+Ini ialah repositori pendidikan - tiada proses penggunaan. Pengguna:
+1. Fork atau klon repositori
 2. Jalankan notebook secara tempatan atau dalam GitHub Codespaces
-3. Belajar dengan memodifikasi dan bereksperimen dengan contoh
+3. Belajar dengan mengubah suai dan mencuba contoh
 
 ## Garis Panduan Pull Request
 
-### Sebelum Mengemukakan
+### Sebelum Menghantar
 
 1. **Uji perubahan anda:**
-   - Jalankan notebook terjejas sepenuhnya
+   - Jalankan notebook yang terjejas sepenuhnya
    - Sahkan semua sel berjalan tanpa ralat
-   - Periksa output adalah sesuai
+   - Pastikan output adalah sesuai
 
 2. **Kemas kini dokumentasi:**
-   - Kemas kini README.md jika menambah konsep baru
-   - Tambah komen dalam notebook untuk kod kompleks
-   - Pastikan sel markdown menerangkan tujuan
+   - Kemas kini README.md jika menambah konsep baharu
+   - Tambahkan komen dalam notebook untuk kod yang kompleks
+   - Pastikan sel markdown menerangkan tujuannya
 
 3. **Perubahan fail:**
-   - Elakkan commit fail `.env` (gunakan `.env.example`)
-   - Jangan commit direktori `venv/` atau `__pycache__/`
-   - Kekalkan output notebook apabila ia menunjukkan konsep
+   - Elakkan membuat commit bagi fail `.env` tersebut (gunakan `.env.example`)
+   - Jangan buat commit bagi direktori `venv/` atau `__pycache__/` tersebut
+   - Kekalkan output notebook apabila output tersebut menunjukkan konsep
    - Buang fail sementara dan notebook sandaran (`*-backup.ipynb`)
 
 ### Format Tajuk PR
 
-Gunakan tajuk yang menerangkan:
+Gunakan tajuk yang deskriptif:
 - `[Lesson-XX] Add new example for <concept>`
 - `[Fix] Correct typo in lesson-XX README`
 - `[Update] Improve code sample in lesson-XX`
 - `[Docs] Update setup instructions`
 
-### Pemeriksaan Diperlukan
+### Semakan yang Diperlukan
 
-- Notebook harus dijalankan tanpa ralat
-- Fail README harus jelas dan tepat
+- Notebook hendaklah berjalan tanpa ralat
+- Fail README hendaklah jelas dan tepat
 - Ikuti corak kod sedia ada dalam repositori
-- Kekalkan konsistensi dengan pelajaran lain
+- Kekalkan keseragaman dengan pelajaran lain
 
 ## Nota Tambahan
 
-### Perkara Lazim Bermasalah
+### Masalah Lazim
 
-1. **Ketidakpadanan versi Python:**
-   - Pastikan menggunakan Python 3.12+
+1. **Versi Python tidak sepadan:**
+   - Pastikan Python 3.12+ digunakan
    - Sesetengah pakej mungkin tidak berfungsi dengan versi lama
-   - Gunakan `python3 -m venv` untuk nyatakan versi Python dengan jelas
+   - Gunakan `python3 -m venv` untuk menentukan versi Python secara eksplisit
 
-2. **Pembolehubah persekitaran:**
-   - Sentiasa buat `.env` daripada `.env.example`
-   - Jangan commit fail `.env` (ia dalam `.gitignore`)
+2. **Pemboleh ubah persekitaran:**
+   - Sentiasa cipta `.env` daripada `.env.example`
+   - Jangan buat commit bagi `.env` fail tersebut (ia berada dalam `.gitignore`)
    - Log masuk dengan `az login` untuk pengesahan Entra ID tanpa kunci
 
 3. **Konflik pakej:**
-   - Gunakan persekitaran maya baru
-   - Pasang dari `requirements.txt` dan bukan pakej individu
-   - Sesetengah notebook mungkin memerlukan pakej tambahan yang disebut dalam sel markdown mereka
+   - Gunakan persekitaran maya yang baharu
+   - Pasang daripada `requirements.txt` dan bukannya pakej individu
+   - Sesetengah notebook mungkin memerlukan pakej tambahan yang dinyatakan dalam sel markdownnya
 
 4. **Perkhidmatan Azure:**
-   - Perkhidmatan AI Azure memerlukan langganan aktif
-   - Sesetengah ciri khusus untuk wilayah
-   - Pastikan pengeluaran model Azure OpenAI anda menyokong API Respon
+   - Perkhidmatan Azure AI memerlukan langganan aktif
+   - Sesetengah ciri khusus untuk rantau tertentu
+   - Pastikan penggunaan model Azure OpenAI anda menyokong Responses API
 
 ### Laluan Pembelajaran
 
-Cadangan susunan pelajaran:
-1. **00-course-setup** - Mula di sini untuk persediaan persekitaran
+Urutan pelajaran yang disyorkan:
+1. **00-course-setup** - Mulakan di sini untuk menyediakan persekitaran
 2. **01-intro-to-ai-agents** - Fahami asas ejen AI
-3. **02-explore-agentic-frameworks** - Belajar mengenai kerangka kerja yang berbeza
+3. **02-explore-agentic-frameworks** - Ketahui tentang rangka kerja yang berbeza
 4. **03-agentic-design-patterns** - Corak reka bentuk teras
-5. Teruskan melalui pelajaran dinomborkan secara berurutan
+5. Teruskan pelajaran bernombor secara berurutan
 
-### Pemilihan Kerangka Kerja
+### Pemilihan Rangka Kerja
 
-Pilih kerangka berdasarkan matlamat anda:
-- **Semua pelajaran**: Microsoft Agent Framework (MAF) dengan `FoundryChatClient`
-- **Ejen mendaftar di server sisi** dalam Perkhidmatan Ejen Microsoft Foundry V2 dan kelihatan di portal Foundry
+Pilih rangka kerja dan runtime berdasarkan matlamat anda:
+- **Kebanyakan contoh Python awan**: Microsoft Agent Framework (MAF) dengan `FoundryChatClient`; `as_agent()` mencipta ejen dalam proses.
+- **Pengecualian**: Sesetengah sampel memanggil Azure OpenAI secara terus, dan Pelajaran 17 menggunakan Foundry Local. Semak README pelajaran untuk prasyaratnya.
+- **Ejen prompt pada bahagian pelayan** memerlukan panggilan penciptaan versi ejen yang eksplisit. Pengehosan kod rangka kerja ialah langkah penggunaan yang berasingan; lihat Pelajaran 02 dan 16.
 
 ### Mendapatkan Bantuan
 
-- Sertai [Komuniti Discord Microsoft Foundry](https://aka.ms/ai-agents/discord)
+- Sertai [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
 - Semak fail README pelajaran untuk panduan khusus
-- Periksa [README.md] utama (./README.md) untuk gambaran kursus
-- Rujuk [Setup Kursus](./00-course-setup/README.md) untuk arahan persediaan terperinci
+- Semak [README.md](./README.md) utama untuk gambaran keseluruhan kursus
+- Rujuk [Course Setup](./00-course-setup/README.md) untuk arahan persediaan terperinci
 
 ### Menyumbang
 
-Ini adalah projek pendidikan terbuka. Penyumbang dialu-alukan:
-- Memperbaiki contoh kod
-- Betulkan ralat atau kesalahan taip
-- Tambah komen penjelasan
-- Cadangkan topik pelajaran baru
+Ini ialah projek pendidikan terbuka. Sumbangan dialu-alukan:
+- Perbaik contoh kod
+- Betulkan kesilapan taip atau ralat
+- Tambahkan komen penjelasan
+- Cadangkan topik pelajaran baharu
 - Terjemahkan ke bahasa tambahan
 
 Lihat [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) untuk keperluan semasa.
 
-## Konteks Projek Spesifik
+## Konteks Khusus Projek
 
-### Sokongan Pelbagai Bahasa
+### Sokongan Berbilang Bahasa
 
 Repositori ini menggunakan sistem terjemahan automatik:
-- Menyokong 50+ bahasa
-- Terjemahan dalam direktori `/translations/<lang-code>/`
-- Aliran kerja GitHub Actions mengendalikan kemaskini terjemahan
-- Fail sumber dalam Bahasa Inggeris di akar repositori
+- Lebih 50 bahasa disokong
+- Terjemahan dalam `/translations/<lang-code>/` direktori
+- Aliran kerja GitHub Actions mengendalikan kemas kini terjemahan
+- Fail sumber dalam bahasa Inggeris berada pada akar repositori
 
 ### Struktur Pelajaran
 
-Setiap pelajaran mengikuti corak konsisten:
-1. Gambar kecil video dengan pautan
+Setiap pelajaran mengikut corak yang konsisten:
+1. Imej kecil video dengan pautan
 2. Kandungan pelajaran bertulis (README.md)
-3. Contoh kod dalam pelbagai kerangka
+3. Sampel kod dalam pelbagai rangka kerja
 4. Objektif pembelajaran dan prasyarat
-5. Sumber pembelajaran tambahan dipautkan
+5. Pautan ke sumber pembelajaran tambahan
 
-### Penamaan Contoh Kod
+### Penamaan Sampel Kod
 
 Format: `<lesson-number>-python-agent-framework.ipynb`
 - `01-python-agent-framework.ipynb` - Pelajaran 1, MAF Python
 - `14-sequential.ipynb` - Pelajaran 14, corak lanjutan MAF
-- `16-python-agent-framework.ipynb` - Pelajaran 16, ejen sokongan pelanggan produksi
+- `16-python-agent-framework.ipynb` - Pelajaran 16, ejen sokongan pelanggan untuk produksi
 - `17-local-agent-foundry-local.ipynb` - Pelajaran 17, ejen tempatan dengan Foundry Local + Qwen
 
 ### Direktori Khas
 
-- `translated_images/` - Imej disesuaikan untuk terjemahan
-- `images/` - Imej asal untuk kandungan Bahasa Inggeris
+- `translated_images/` - Imej setempat untuk terjemahan
+- `images/` - Imej asal untuk kandungan bahasa Inggeris
 - `.devcontainer/` - Konfigurasi bekas pembangunan VS Code
 - `.github/` - Aliran kerja dan templat GitHub Actions
 
 ### Kebergantungan
 
-Pakej utama dari `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Sokongan protokol Agent-ke-Agent
-- `azure-ai-inference`, `azure-ai-projects` - Perkhidmatan AI Azure
+Pakej utama daripada `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework dan integrasi kursus
+- `azure-ai-projects` - Projek Microsoft Foundry dan versi ejen
 - `azure-identity` - Pengesahan Azure (AzureCliCredential)
 - `azure-search-documents` - Integrasi Azure AI Search
-- `mcp[cli]` - Sokongan Protokol Konteks Model
+- `mcp[cli]` - Sokongan Model Context Protocol
+
+Klien A2A jauh pilihan menggunakan `agent-framework-a2a` dan `a2a-sdk`, yang dipinkan secara berasingan dalam `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 
