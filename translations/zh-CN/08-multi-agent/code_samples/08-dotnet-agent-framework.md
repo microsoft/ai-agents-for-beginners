@@ -1,47 +1,51 @@
-# 🤝 企业多智能体工作流系统（.NET）
+# 🤝 企业级多智能体工作流系统 (.NET)
 
 ## 📋 学习目标
 
-本笔记本展示了如何使用.NET中的Microsoft Agent框架和Azure OpenAI（Responses API）构建复杂的企业级多智能体系统。您将学习如何通过结构化工作流协调多个专业化智能体协同工作，利用.NET的企业功能实现生产就绪的解决方案。
+本笔记本演示如何使用 .NET 中的 Microsoft Agent Framework 和 Microsoft Foundry（Responses API）构建复杂的企业级多智能体系统。你将学习如何编排多个专业智能体，通过结构化工作流协同工作，并利用 .NET 的企业级功能构建可用于生产环境的解决方案。
 
-**您将构建的企业多智能体能力：**
-- 👥 <strong>智能体协作</strong>：使用编译时验证的类型安全智能体协调
-- 🔄 <strong>工作流编排</strong>：使用.NET异步模式的声明式工作流定义
-- 🎭 <strong>角色专业化</strong>：强类型智能体角色和专业领域
-- 🏢 <strong>企业集成</strong>：具备监控和错误处理的生产就绪模式
+**你将构建的企业级多智能体能力：**
+- 👥 <strong>智能体协作</strong>：具备编译时验证的类型安全智能体协调
+- 🔄 <strong>工作流编排</strong>：使用 .NET 异步模式进行声明式工作流定义
+- 🎭 <strong>角色专精</strong>：强类型智能体个性和专业领域
+- 🏢 <strong>企业集成</strong>：包含监控和错误处理的生产就绪模式
 
-## ⚙️ 前提条件与设置
+## ⚙️ 先决条件与设置
+
+此示例中的智能体在进程内运行。它们调用项目 Responses API 进行模型推理；它们不是在 Foundry 中注册的智能体版本。固定版本的 SDK 包将部分 Responses 和工具类型标记为实验性；示例会显式选择加入这些诊断。
 
 **开发环境：**
-- .NET 9.0 SDK 或更高版本
-- Visual Studio 2022 或带有 C# 扩展的 VS Code
-- Azure 订阅（用于持久化智能体）
+- .NET 10 SDK 或更高版本
+- 支持 .NET 10 的 Visual Studio，或配备 C# 扩展的 VS Code
+- 配备支持 Responses 的模型部署的 Microsoft Foundry 项目；使用 `az login` 登录
 
 **必需的 NuGet 包：**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+<strong>环境配置</strong>（shell 变量或未跟踪的 `.env`）：
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## 代码示例
 
-本课的完整工作代码可在附带的 C# 文件中获取：[ `08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+本课程的完整可运行代码位于随附的 C# 文件中：[`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 运行示例：
 
 ```bash
-# 使文件可执行（Linux/macOS）
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# 运行示例
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
@@ -51,28 +55,28 @@ chmod +x 08-dotnet-agent-framework.cs
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## 本示例演示内容
+## 此示例演示的内容
 
-该多智能体工作流系统创建了一个酒店旅行推荐服务，包含两个专业智能体：
+此多智能体工作流系统构建了一个酒店旅行推荐服务，其中包含两个专业智能体：
 
-1. **FrontDesk Agent**：提供活动和地点推荐的旅行智能体
-2. **Concierge Agent**：审核推荐以确保真实、非旅游化的体验
+1. **FrontDesk 智能体**：提供活动和地点推荐的旅行顾问
+2. **Concierge 智能体**：审核推荐内容，确保体验真实且不落俗套
 
-智能体共同在一个工作流中协作：
-- FrontDesk智能体接收初始旅行请求
-- Concierge智能体审核并优化推荐
+这些智能体在一个工作流中协同工作，其中：
+- FrontDesk 智能体接收初始旅行请求
+- Concierge 智能体审核并完善推荐内容
 - 工作流实时流式传输响应
 
-## 关键概念
+## 核心概念
 
 ### 智能体协调
-本示例展示了使用Microsoft Agent框架进行类型安全的智能体协调，具备编译时验证。
+此示例演示如何使用 Microsoft Agent Framework 实现类型安全的智能体协调，并进行编译时验证。
 
 ### 工作流编排
-使用.NET异步模式的声明式工作流定义，将多个智能体连接成管道。
+使用 .NET 异步模式进行声明式工作流定义，以便在流水线中连接多个智能体。
 
 ### 流式响应
-实现使用异步可枚举和事件驱动架构的智能体响应实时流式传输。
+使用异步可枚举对象和事件驱动架构，实现智能体响应的实时流式传输。
 
 ### 企业集成
 展示生产就绪模式，包括：

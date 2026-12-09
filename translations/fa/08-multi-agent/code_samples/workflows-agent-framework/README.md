@@ -1,66 +1,70 @@
-# ساخت برنامه‌های چندعامله با استفاده از گردش کار Microsoft Agent Framework
+# ساخت برنامه‌های چندعاملی با گردش‌کار Microsoft Agent Framework
 
-این راهنما شما را در درک و ساخت برنامه‌های چندعامله با استفاده از Microsoft Agent Framework راهنمایی می‌کند. ما مفاهیم اصلی سیستم‌های چندعامله را بررسی می‌کنیم، به معماری مؤلفه گردش کار فریم‌ورک می‌پردازیم، و از طریق مثال‌های عملی به زبان‌های Python و .NET برای الگوهای مختلف گردش کار قدم خواهیم زد.
+این آموزش شما را در شناخت و ساخت برنامه‌های چندعاملی با استفاده از Microsoft Agent Framework راهنمایی می‌کند. مفاهیم اصلی سیستم‌های چندعاملی را بررسی می‌کنیم، به معماری مؤلفهٔ Workflow این چارچوب می‌پردازیم و نمونه‌های کاربردی را برای الگوهای مختلف گردش‌کار، هم در Python و هم در .NET مرور می‌کنیم.
 
-## 1\. درک سیستم‌های چندعامله
+### پیش‌نیازهای Microsoft Foundry برای گردش‌کار شرطی
 
-عامل هوش مصنوعی (AI Agent) سیستمی است که فراتر از توانایی‌های یک مدل زبان بزرگ استاندارد (LLM) عمل می‌کند. این سیستم می‌تواند محیط خود را درک کند، تصمیم بگیرد و اقداماتی برای رسیدن به اهداف خاص انجام دهد. یک سیستم چندعامله شامل چندین عامل است که همکارانه برای حل مشکلی که برای یک عامل واحد مشکل‌زا یا غیرممکن است، کار می‌کنند.
+گردش‌کار شرطی درس ۸ به یک پروژهٔ Foundry با استقراری نیاز دارد که از Responses API، خروجی ساختاریافته و ابزارهای داخلی نمونه پشتیبانی کند. همچنین به یک منبع پولی **Grounding with Bing Search** متصل به پروژه نیاز دارد. هویت واردشده باید در پروژه مجوز **Foundry User** داشته باشد و اجازهٔ استفاده از اتصال Bing را نیز داشته باشد. برای ایجاد یا تغییر اتصال، از مدیر پروژه‌ای که مجوز **Foundry Project Manager** دارد کمک بگیرید. برای ورود به Azure و راه‌اندازی اتصال، [راه‌اندازی دوره](../../../00-course-setup/README.md) را دنبال کنید.
 
-### سناریوهای معمول کاربردی
+## ۱\. آشنایی با سیستم‌های چندعاملی
 
-  * **حل مسائل پیچیده**: تقسیم یک وظیفه بزرگ (مثلاً برنامه‌ریزی یک رویداد شرکتی) به وظایف کوچکتر که توسط عوامل تخصصی مدیریت می‌شوند (مثلاً عامل بودجه، عامل لجستیک، عامل بازاریابی).
-  * **دستیارهای مجازی**: یک عامل دستیار اصلی وظایفی مثل برنامه‌ریزی، تحقیق و رزرو را به عوامل تخصصی دیگر واگذار می‌کند.
-  * **ایجاد محتوای خودکار**: گردش کاری که در آن یک عامل پیش‌نویس محتوا را می‌نویسد، عامل دیگر برای دقت و لحن آن را بررسی می‌کند، و عامل سوم آن را منتشر می‌کند.
+عامل هوش مصنوعی سیستمی است که توانایی‌های یک مدل زبانی بزرگ (LLM) استاندارد را فراتر می‌برد. این عامل می‌تواند محیط خود را درک کند، تصمیم بگیرد و برای دستیابی به اهداف مشخص اقدام کند. در یک سیستم چندعاملی، چندین عامل با هم همکاری می‌کنند تا مسئله‌ای را حل کنند که رسیدگی به آن برای یک عامل به‌تنهایی دشوار یا ناممکن است.
 
-### الگوهای چندعامله
+### سناریوهای رایج کاربرد
 
-سیستم‌های چندعامله می‌توانند در چند الگو سازماندهی شوند که نحوه تعامل آن‌ها را مشخص می‌کند:
+  * **حل مسئله‌های پیچیده**: تقسیم یک کار بزرگ (برای مثال، برنامه‌ریزی یک رویداد سراسری در شرکت) به وظایف کوچک‌تر که به عامل‌های تخصصی سپرده می‌شوند (برای مثال، عامل بودجه، عامل تدارکات و عامل بازاریابی).
+  * **دستیارهای مجازی**: یک عامل دستیار اصلی، کارهایی مانند زمان‌بندی، پژوهش و رزرو را به عامل‌های تخصصی دیگر واگذار می‌کند.
+  * **تولید خودکار محتوا**: گردش‌کاری که در آن یک عامل پیش‌نویس محتوا را آماده می‌کند، عامل دیگری دقت و لحن آن را بررسی می‌کند و عامل سوم آن را منتشر می‌کند.
 
-  * **متوالی**: عوامل به ترتیب از پیش تعریف شده‌ای کار می‌کنند، مانند یک خط مونتاژ. خروجی یک عامل ورودی عامل بعدی است.
-  * **همزمان**: عوامل به طور موازی روی بخش‌های مختلف یک وظیفه کار می‌کنند و نتایج آن‌ها در پایان جمع‌آوری می‌شود.
-  * **شرطی**: گردش کار بر اساس خروجی یک عامل مسیرهای مختلفی را دنبال می‌کند، مانند یک عبارت if-then-else.
+### الگوهای چندعاملی
 
-## ۲\. معماری گردش کار Microsoft Agent Framework
+سیستم‌های چندعاملی را می‌توان در چند الگو سازمان‌دهی کرد که شیوهٔ تعامل آن‌ها را تعیین می‌کنند:
 
-سیستم گردش کار Agent Framework یک موتور اورکستراسیون پیشرفته است که برای مدیریت تعاملات پیچیده بین چندین عامل طراحی شده است. این سیستم بر پایه معماری مبتنی بر گراف ساخته شده که از مدل اجرای [Pregel-style](https://kowshik.github.io/JPregel/pregel_paper.pdf) استفاده می‌کند، جایی که پردازش در گام‌های همزمان به نام "supersteps" انجام می‌شود.
+  * **ترتیبی**: عامل‌ها با ترتیبی ازپیش‌تعیین‌شده، مانند خط مونتاژ، کار می‌کنند. خروجی یک عامل، ورودی عامل بعدی می‌شود.
+  * **هم‌زمان**: عامل‌ها به‌طور موازی روی بخش‌های مختلف یک کار فعالیت می‌کنند و نتایجشان در پایان با هم ترکیب می‌شود.
+  * **شرطی**: گردش‌کار بر اساس خروجی یک عامل مسیرهای متفاوتی را دنبال می‌کند؛ شبیه عبارت if-then-else.
+
+## ۲\. معماری گردش‌کار Microsoft Agent Framework
+
+سیستم گردش‌کار Agent Framework یک موتور ارکستراسیون پیشرفته است که برای مدیریت تعاملات پیچیده میان چندین عامل طراحی شده است. این سیستم بر معماری مبتنی بر گراف بنا شده و از [مدل اجرایی به سبک Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf) استفاده می‌کند؛ در این مدل، پردازش در گام‌های همگام‌شده‌ای به نام «گام‌های فراگیر» انجام می‌شود.
 
 ### مؤلفه‌های اصلی
 
-معماری شامل سه بخش اصلی است:
+این معماری از سه بخش اصلی تشکیل شده است:
 
-1.  **اجراکنندگان (Executors)**: این‌ها واحدهای پردازش اصلی هستند. در مثال‌های ما، `Agent` نوعی اجراکننده است. هر اجراکننده می‌تواند چندین هندلر پیام داشته باشد که بر اساس نوع پیام دریافتی به‌طور خودکار فراخوانی می‌شوند.
-2.  **لبه‌ها (Edges)**: این‌ها مسیر رفتن پیام‌ها بین اجراکننده‌ها را تعریف می‌کنند. لبه‌ها می‌توانند شرایط داشته باشند که اجازه می‌دهد مسیردهی اطلاعات در گراف گردش کار به صورت پویا انجام شود.
-3.  **گردش کار (Workflow)**: این مؤلفه کل فرآیند را هماهنگ می‌کند، اجراکننده‌ها، لبه‌ها و جریان کلی اجرا را مدیریت می‌کند. اطمینان می‌دهد که پیام‌ها به ترتیب درست پردازش می‌شوند و رویدادها را برای مشاهده‌پذیری جریان می‌دهد.
+1.  **اجراکننده‌ها**: این‌ها واحدهای بنیادی پردازش هستند. در نمونه‌های ما، `Agent` نوعی اجراکننده است. هر اجراکننده می‌تواند چندین گردانندهٔ پیام داشته باشد که بر اساس نوع پیام دریافتی به‌طور خودکار فراخوانی می‌شوند.
+2.  **یال‌ها**: این‌ها مسیر حرکت پیام‌ها میان اجراکننده‌ها را مشخص می‌کنند. یال‌ها می‌توانند شرط داشته باشند و به این ترتیب، مسیریابی پویای اطلاعات در گراف گردش‌کار را ممکن می‌کنند.
+3.  **گردش‌کار**: این مؤلفه کل فرایند را هماهنگ می‌کند و اجراکننده‌ها، یال‌ها و جریان کلی اجرا را مدیریت می‌کند. همچنین اطمینان می‌دهد که پیام‌ها به‌ترتیب درست پردازش شوند و برای مشاهده‌پذیری، رویدادها را پخش می‌کند.
 
-*یک نمودار که مؤلفه‌های اصلی سیستم گردش کار را نشان می‌دهد.*
+*نموداری که مؤلفه‌های اصلی سیستم گردش‌کار را نشان می‌دهد.*
 
-این ساختار امکان ساخت برنامه‌های مقاوم و مقیاس‌پذیر با استفاده از الگوهای پایه مانند زنجیره‌های متوالی، fan-out/fan-in برای پردازش موازی، و منطق switch-case برای جریان‌های شرطی را فراهم می‌کند.
+این ساختار امکان ساخت برنامه‌های قدرتمند و مقیاس‌پذیر را با استفاده از الگوهای بنیادی مانند زنجیره‌های ترتیبی، انشعاب و تجمیع برای پردازش موازی و منطق switch-case برای جریان‌های شرطی فراهم می‌کند.
 
-## ۳\. مثال‌های عملی و تحلیل کد
+## ۳\. نمونه‌های کاربردی و تحلیل کد
 
-حال بیایید ببینیم چگونه می‌توان الگوهای مختلف گردش کار را با استفاده از این فریم‌ورک پیاده‌سازی کرد. برای هر مثال، کدهای Python و .NET را بررسی می‌کنیم.
+اکنون بیایید بررسی کنیم که چگونه می‌توان با استفاده از این چارچوب، الگوهای مختلف گردش‌کار را پیاده‌سازی کرد. برای هر نمونه، کدهای Python و .NET را مرور می‌کنیم.
 
-### مورد ۱: گردش کار متوالی پایه
+### نمونهٔ ۱: گردش‌کار ترتیبی پایه
 
-این ساده‌ترین الگو است که در آن خروجی یک عامل مستقیماً به عامل دیگری منتقل می‌شود. سناریوی ما شامل یک عامل `FrontDesk` در هتل است که یک توصیه سفر می‌دهد و سپس این توصیه توسط یک عامل `Concierge` بررسی می‌شود.
+این ساده‌ترین الگوست؛ خروجی یک عامل مستقیماً به عامل دیگری فرستاده می‌شود. در سناریوی ما، یک عامل `FrontDesk` هتل توصیه‌ای برای سفر ارائه می‌دهد و سپس یک عامل `Concierge` آن را بررسی می‌کند.
 
-*نمودار گردش کار پایه FrontDesk -\> Concierge.*
+*نمودار گردش‌کار پایهٔ FrontDesk -\> Concierge.*
 
-#### پیش‌زمینه سناریو
+#### پیش‌زمینهٔ سناریو
 
-یک مسافر درخواست توصیه‌ای برای پاریس می‌دهد.
+مسافری در پاریس درخواست پیشنهاد می‌کند.
 
-1.  عامل `FrontDesk` که برای اختصار طراحی شده، پیشنهاد بازدید از موزه لوور را می‌دهد.
-2.  عامل `Concierge` که تجربه‌های واقعی را اولویت می‌دهد، این پیشنهاد را دریافت می‌کند، بررسی می‌کند و بازخورد می‌دهد و پیشنهاد جایگزینی محلی و کمتر گردشگری ارائه می‌دهد.
+1.  عامل `FrontDesk` که برای کوتاه‌گویی طراحی شده است، پیشنهاد می‌کند از موزهٔ لوور بازدید شود.
+2.  عامل `Concierge` که تجربه‌های اصیل را در اولویت قرار می‌دهد، این پیشنهاد را دریافت می‌کند. سپس آن را بررسی و بازخورد ارائه می‌دهد و گزینه‌ای محلی‌تر و کمتر توریستی را پیشنهاد می‌کند.
 
 #### تحلیل پیاده‌سازی Python
 
-در مثال Python، ابتدا دو عامل تعریف و ساخته می‌شوند، هر کدام با دستورات مشخص.
+در نمونهٔ Python، ابتدا دو عامل را تعریف و ایجاد می‌کنیم و به هرکدام دستورالعمل‌های مشخصی می‌دهیم.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# تعریف نقش‌ها و دستورالعمل‌های عامل
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
@@ -71,7 +75,7 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# ایجاد نمونه‌های عامل
+# Create agent instances
 reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
@@ -83,21 +87,21 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-سپس از `WorkflowBuilder` برای ساخت گراف استفاده می‌شود. `front_desk_agent` به عنوان نقطه شروع تنظیم شده و یک لبه برای اتصال خروجی آن به `reviewer_agent` ایجاد می‌شود.
+سپس از `WorkflowBuilder` برای ساخت گراف استفاده می‌شود. `front_desk_agent` به‌عنوان نقطهٔ آغاز تعیین می‌شود و یالی ایجاد می‌شود تا خروجی آن به `reviewer_agent` وصل شود.
 
 ```python
-# ۰۱.فریم‌ورک-عامل-پایتون-جریان‌کاری-ghmodel-پایه.ipynb
+# 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-در نهایت، گردش کار با پیام اولیه کاربر اجرا می‌شود.
+در پایان، گردش‌کار با پیام اولیهٔ کاربر اجرا می‌شود.
 
 ```python
-# ۰۱.python-agent-framework-workflow-ghmodel-basic.ipynb
+# 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# run روند کاری را اجرا می‌کند؛ get_outputs() نتیجه‌ی اجرای خروجی را برمی‌گرداند.
+# run executes the workflow; get_outputs() returns the output executor's result.
 events = await workflow.run('I would like to go to Paris.')
 outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
@@ -105,7 +109,7 @@ result = outputs[0].text if outputs else ''
 
 #### تحلیل پیاده‌سازی .NET (C\#)
 
-پیاده‌سازی .NET منطق بسیار مشابهی دنبال می‌کند. ابتدا ثابت‌هایی برای نام و دستورالعمل‌های عوامل تعریف می‌شوند.
+پیاده‌سازی .NET از منطق بسیار مشابهی پیروی می‌کند. ابتدا ثابت‌هایی برای نام‌ها و دستورالعمل‌های عامل‌ها تعریف می‌شوند.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -115,19 +119,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-عوامل با استفاده از `AzureOpenAIClient` (API پاسخ‌ها) ساخته می‌شوند، سپس `WorkflowBuilder` جریان متوالی را با افزودن لبه‌ای از `frontDeskAgent` به `reviewerAgent` تعریف می‌کند.
+عامل‌های .NET از یک کلاینت Responses متصل به مدل و متعلق به پروژهٔ Microsoft Foundry استفاده می‌کنند. `WorkflowBuilder` پیشنهاد پذیرش را به بازبین می‌فرستد.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-گردش کار سپس با پیام کاربر اجرا شده و نتایج به صورت جریانی بازگردانده می‌شوند.
+سپس گردش‌کار با پیام کاربر اجرا می‌شود و نتایج به‌صورت جریانی بازگردانده می‌شوند.
 
-### مورد ۲: گردش کار متوالی چندمرحله‌ای
+### نمونهٔ ۲: گردش‌کار ترتیبی چندمرحله‌ای
 
-این الگو توالی پایه را گسترش می‌دهد تا شامل عوامل بیشتری باشد. این برای فرآیندهایی که نیاز به مراحل متعدد پالایش یا تبدیل دارند، ایده‌آل است.
+این الگو با افزودن عامل‌های بیشتر، توالی پایه را گسترش می‌دهد. این الگو برای فرایندهایی مناسب است که به چند مرحله پالایش یا تبدیل نیاز دارند.
 
-#### پیش‌زمینه سناریو
+#### پیش‌زمینهٔ سناریو
 
-یک کاربر تصویر یک اتاق نشیمن را ارائه می‌دهد و درخواست قیمت مبلمان دارد.
+کاربری تصویری از اتاق نشیمن ارائه می‌کند و درخواست برآورد قیمت مبلمان را دارد.
 
-1.  **عامل فروش**: اقلام مبلمان را در تصویر شناسایی کرده و لیستی ایجاد می‌کند.
-2.  **عامل قیمت**: لیست اقلام را گرفته و تجزیه و تحلیل دقیق قیمت ارائه می‌دهد، شامل گزینه‌های بودجه‌ای، میان رده و پریمیوم.
-3.  **عامل پیشنهاد قیمت**: لیست قیمت‌گذاری شده را دریافت کرده و آن را به یک سند رسمی در قالب Markdown تبدیل می‌کند.
+1.  **Sales-Agent**: اقلام مبلمان موجود در تصویر را شناسایی و فهرستی تهیه می‌کند.
+2.  **Price-Agent**: فهرست اقلام را دریافت می‌کند و جزئیات قیمت را با گزینه‌های اقتصادی، میان‌رده و ممتاز ارائه می‌دهد.
+3.  **Quote-Agent**: فهرست قیمت‌گذاری‌شده را دریافت و آن را در قالب یک سند رسمی پیش‌فاکتور Markdown تنظیم می‌کند.
 
-*نمودار گردش کار Sales -\> Price -\> Quote.*
+*نمودار گردش‌کار Sales -\> Price -\> Quote.*
 
 #### تحلیل پیاده‌سازی Python
 
-سه عامل تعریف شده‌اند که هر کدام نقش خاصی دارند. گردش کار با استفاده از `add_edge` زنجیره‌ای ایجاد کرده: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+سه عامل با نقش‌های تخصصی تعریف می‌شوند. گردش‌کار با استفاده از `add_edge` ساخته می‌شود تا زنجیره‌ای ایجاد کند: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# سه عامل تخصصی بسازید
+# Create three specialized agents
 sales_agent = chat_client.as_agent(...)
 price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
-# روند کاری متوالی را بسازید
+# Build the sequential workflow
 workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-ورودی یک `ChatMessage` است که هم متن و هم URI تصویر را شامل می‌شود. فریم‌ورک خروجی هر عامل را به عامل بعدی منتقل می‌کند تا زمانی که پیشنهاد قیمت نهایی ایجاد شود.
+ورودی یک `ChatMessage` است که هم متن و هم URI تصویر را در بر می‌گیرد. چارچوب، خروجی هر عامل را به عامل بعدی در زنجیره منتقل می‌کند تا پیش‌فاکتور نهایی تولید شود.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# پیام کاربر شامل هر دو متن و تصویر است
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,68 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# اجرای روند کاری
+# Run the workflow
 events = await workflow.run(message)
 ```
 
 #### تحلیل پیاده‌سازی .NET (C\#)
 
-مثال .NET نسخه Python را بازتاب می‌دهد. سه عامل (`salesagent`, `priceagent`, `quoteagent`) ساخته می‌شوند و `WorkflowBuilder` آن‌ها را به ترتیب متصل می‌کند.
+نمونهٔ .NET مشابه نسخهٔ Python است. سه عامل (`salesAgent`، `priceAgent`، `quoteAgent`) ایجاد می‌شوند. `WorkflowBuilder` آن‌ها را به‌صورت ترتیبی به هم پیوند می‌دهد.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-پیام کاربر با داده تصویر (به صورت بایت) و متن فرستاده شده ساخته می‌شود. متد `InProcessExecution.RunStreamingAsync` گردش کار را آغاز می‌کند و خروجی نهایی از جریان گرفته می‌شود.
+پیام کاربر با داده‌های تصویر (به‌صورت بایت) و متن درخواست ساخته می‌شود. متد `InProcessExecution.RunStreamingAsync` گردش‌کار را آغاز می‌کند و خروجی نهایی از جریان دریافت می‌شود.
 
-### مورد ۳: گردش کار همزمان
+### نمونهٔ ۳: گردش‌کار هم‌زمان
 
-این الگو زمانی استفاده می‌شود که کارها بتوانند به طور همزمان انجام شوند تا در زمان صرفه‌جویی شود. این الگو شامل "fan-out" به چند عامل و "fan-in" برای جمع‌آوری نتایج است.
+این الگو زمانی استفاده می‌شود که بتوان کارها را هم‌زمان انجام داد تا در زمان صرفه‌جویی شود. در این الگو، درخواست به چند عامل «تکثیر و توزیع» می‌شود و سپس نتایج «تجمیع» می‌شوند.
 
-#### پیش‌زمینه سناریو
+#### پیش‌زمینهٔ سناریو
 
-یک کاربر درخواست برنامه‌ریزی سفر به سیاتل می‌دهد.
+کاربری درخواست برنامه‌ریزی سفری به سیاتل را دارد.
 
-1.  **واسط (Fan-Out)**: درخواست کاربر به دو عامل به طور همزمان فرستاده می‌شود.
-2.  **عامل تحقیق**: جاذبه‌ها، آب‌وهوا و نکات کلیدی سفر به سیاتل در دسامبر را تحقیق می‌کند.
-3.  **عامل برنامه‌ریز**: به طور مستقل برنامه سفر روز به روز را ایجاد می‌کند.
-4.  **جمع کننده (Fan-In)**: خروجی‌های هر دو عامل تحقیق و برنامه‌ریز جمع‌آوری شده و به عنوان نتیجه نهایی ارائه می‌شود.
+1.  **Dispatcher (Fan-Out)**: درخواست کاربر هم‌زمان برای دو عامل فرستاده می‌شود.
+2.  **Researcher-Agent**: دربارهٔ جاذبه‌ها، آب‌وهوا و نکات مهم سفر به سیاتل در ماه دسامبر پژوهش می‌کند.
+3.  **Plan-Agent**: به‌طور مستقل برنامهٔ سفر روزبه‌روز و مفصلی تهیه می‌کند.
+4.  **Aggregator (Fan-In)**: خروجی‌های پژوهشگر و برنامه‌ریز گردآوری می‌شوند و به‌عنوان نتیجهٔ نهایی در کنار هم ارائه می‌شوند.
 
-*نمودار گردش کار همزمان عوامل Researcher و Planner.*
+*نمودار گردش‌کار هم‌زمان Researcher و Planner.*
 
 #### تحلیل پیاده‌سازی Python
 
-`ConcurrentBuilder` ساخت این الگو را ساده می‌کند. کافی است لیست عوامل شرکت‌کننده را ارائه دهید و سازنده به‌طور خودکار منطق fan-out و fan-in مورد نیاز را ایجاد می‌کند.
+دفترچه از اجراکنندهٔ `InputDispatcher` استفاده می‌کند تا همان درخواست را برای هر دو عامل بفرستد. سپس `WorkflowBuilder` پیام را برای آن دو توزیع می‌کند و هر دو عامل را به‌عنوان اجراکنندهٔ خروجی تعیین می‌کند:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder منطق پخش/جمع‌آوری همزمان را مدیریت می‌کند
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# اجرای جریان کار
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-فریم‌ورک اطمینان می‌دهد که `research_agent` و `plan_agent` به صورت موازی اجرا می‌شوند و خروجی نهایی آن‌ها در یک لیست جمع‌آوری می‌شود.
+هر دو عامل درخواست اصلی را مستقل از یکدیگر دریافت می‌کنند. برنامه‌ریز بر اساس آن درخواست برنامهٔ سفر را تهیه می‌کند؛ در این گراف، نمی‌تواند از پاسخ پژوهشگر استفاده کند. رویدادهای خروجی گردش‌کار را به‌صورت جریانی دریافت کنید تا هر پاسخ را با `event.executor_id` مربوط به آن برچسب‌گذاری کنید؛ ترتیب تکمیل ممکن است متفاوت باشد، بنابراین بر اساس جایگاه پاسخ‌ها معنایی به آن‌ها نسبت ندهید.
+
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
+
+اگر برنامه‌ریز باید از یافته‌های پژوهشگر استفاده کند، به‌جای توزیع هم‌زمان از یک یال ترتیبی استفاده کنید:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+گراف ترتیبی، خروجی پژوهشگر را پیش از اجراشدن برنامه‌ریز به او می‌فرستد. برای مشاهدهٔ این الگو، به [نمونهٔ گردش‌کار ترتیبی](#case-2-multi-step-sequential-workflow) مراجعه کنید.
 
 #### تحلیل پیاده‌سازی .NET (C\#)
 
-در .NET، این الگو نیاز به تعریف صریح‌تری دارد. اجراکننده‌های سفارشی (`ConcurrentStartExecutor` و `ConcurrentAggregationExecutor`) برای مدیریت منطق fan-out و fan-in ساخته می‌شوند.
+در .NET، این الگو به تعریفی صریح‌تر نیاز دارد. اجراکننده‌های سفارشی (`ConcurrentStartExecutor` و `ConcurrentAggregationExecutor`) برای مدیریت منطق توزیع و تجمیع ایجاد می‌شوند.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -251,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,57 +304,57 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-سپس `WorkflowBuilder` از `AddFanOutEdge` و `AddFanInEdge` برای ساخت گراف با این اجراکننده‌های سفارشی و عوامل استفاده می‌کند.
+سپس `WorkflowBuilder` با استفاده از `AddFanOutEdge` و `AddFanInBarrierEdge`، گراف را با این اجراکننده‌های سفارشی و عامل‌ها می‌سازد.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### مورد ۴: گردش کار شرطی
+### نمونهٔ ۴: گردش‌کار شرطی
 
-گردش کارهای شرطی منطق انشعاب را معرفی می‌کنند، به طوری که سیستم بتواند بر اساس نتایج میانی مسیرهای مختلف را انتخاب کند.
+گردش‌کارهای شرطی منطق شاخه‌بندی را به کار می‌گیرند و به سیستم اجازه می‌دهند بر اساس نتایج میانی مسیرهای متفاوتی را طی کند.
 
-#### پیش‌زمینه سناریو
+#### پیش‌زمینهٔ سناریو
 
-این گردش کار ایجاد و انتشار خودکار یک آموزش فنی را انجام می‌دهد.
+این گردش‌کار، ایجاد و انتشار یک آموزش فنی را خودکار می‌کند.
 
-1.  **عامل مبلّغ**: پیش‌نویس آموزش را بر اساس یک طرح کلی و آدرس‌های وب می‌نویسد.
-2.  **عامل بازبین محتوا**: پیش‌نویس را بررسی می‌کند و چک می‌کند که تعداد کلمات بیش از ۲۰۰ باشد.
-3.  **انشعاب شرطی**:
-      * **اگر پذیرفته شد (`بله`)**: گردش کار به عامل «انتشار دهنده» می‌رود.
-      * **اگر رد شد (`خیر`)**: گردش کار متوقف شده و دلیل رد شدن نمایش داده می‌شود.
-۴.  **عامل انتشار**: اگر پیش‌نویس پذیرفته شود، این عامل محتوای آموزش را در یک فایل Markdown ذخیره می‌کند.
+1.  **Evangelist-Agent**: بر اساس طرح کلی و URLهای ارائه‌شده، پیش‌نویس آموزش را می‌نویسد.
+2.  **ContentReviewer-Agent**: پیش‌نویس را بررسی می‌کند و می‌سنجد که آیا تعداد واژه‌ها بیش از ۲۰۰ است یا خیر.
+3.  **شاخهٔ شرطی**:
+      * **در صورت تأیید (`Yes`)**: گردش‌کار به `Publisher-Agent` ادامه می‌یابد.
+      * **در صورت رد (`No`)**: گردش‌کار متوقف می‌شود و دلیل رد را به‌عنوان خروجی ارائه می‌دهد.
+4.  **Publisher-Agent**: اگر پیش‌نویس تأیید شود، این عامل محتوا را در یک فایل Markdown ذخیره می‌کند.
 
 #### تحلیل پیاده‌سازی Python
 
-این مثال از یک تابع سفارشی به نام `select_targets` برای پیاده‌سازی منطق شرطی استفاده می‌کند. این تابع به `add_multi_selection_edge_group` داده شده و گردش کار را بر اساس فیلد `review_result` از خروجی بازبین کنترل می‌کند.
+این نمونه برای پیاده‌سازی منطق شرطی از تابع سفارشی `select_targets` استفاده می‌کند. این تابع به `add_multi_selection_edge_group` داده می‌شود و گردش‌کار را بر اساس فیلد `review_result` در خروجی بازبین هدایت می‌کند.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# این تابع گام بعدی را بر اساس نتیجه بررسی تعیین می‌کند
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # اگر تایید شد، به اجرای‌کننده 'save_draft' ادامه دهید
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # اگر رد شد، به اجرای‌کننده 'handle_review' برای گزارش شکست ادامه دهید
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# سازنده گردش کار از تابع انتخاب برای مسیر‌یابی استفاده می‌کند
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # لبه چند انتخابی منطق شرطی را پیاده‌سازی می‌کند
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -338,34 +365,31 @@ workflow = (
 )
 ```
 
-اجراکننده‌های سفارشی مانند `to_reviewer_result` برای تجزیه خروجی JSON عوامل به اشیاء typed استفاده می‌شوند که تابع انتخاب بتواند آن‌ها را بررسی کند.
+اجراکننده‌های سفارشی مانند `to_reviewer_result` برای تجزیهٔ خروجی JSON عامل‌ها و تبدیل آن به اشیای دارای نوع مشخص استفاده می‌شوند تا تابع انتخاب بتواند آن‌ها را بررسی کند.
 
 #### تحلیل پیاده‌سازی .NET (C\#)
 
-نسخه .NET همین رویکرد را با استفاده از تابع شرطی دارد. یک `Func<object?, bool>` برای بررسی ویژگی `Result` از شیء `ReviewResult` تعریف شده است.
+در .NET، نویسنده از اتصال Grounding with Bing Search پروژه استفاده می‌کند. پاسخ ساختاریافتهٔ بازبین به یک `ReviewResult` تبدیل می‌شود؛ شرط‌های یالِ نوع‌دار، ناشر Code Interpreter یا اعلان بازبینی را انتخاب می‌کنند.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-پارامتر `condition` در متد `AddEdge` اجازه می‌دهد `WorkflowBuilder` مسیر انشعابی ایجاد کند. گردش کار فقط در صورتی لبه‌ به `publishExecutor` را دنبال می‌کند که شرط `GetCondition(expectedResult: "Yes")` برقرار باشد، وگرنه مسیر به `sendReviewerExecutor` می‌رود.
+فقط `Yes` به `publishExecutor` می‌رسد؛ `No` دلیل و پیش‌نویس را برای بازبینی بازمی‌فرستد. اجراکنندهٔ بازبینی هر مقدار دیگری را رد می‌کند.
 
-## نتیجه‌گیری
+## جمع‌بندی
 
-Microsoft Agent Framework Workflow پایه‌ای قوی و انعطاف‌پذیر برای هماهنگی سیستم‌های پیچیده چندعامله فراهم می‌کند. با بهره‌گیری از معماری مبتنی بر گراف و مؤلفه‌های اصلی آن، توسعه‌دهندگان می‌توانند گردش‌های کاری پیچیده را در هر دو زبان Python و .NET طراحی و پیاده‌سازی کنند. چه برنامه شما نیاز به پردازش متوالی ساده، اجرای موازی، یا منطق شرطی پویا داشته باشد، این فریم‌ورک ابزارهای لازم برای ساخت راه‌حل‌های هوش مصنوعی قدرتمند، مقیاس‌پذیر و نوع‌ایمن را فراهم می‌کند.
+Microsoft Agent Framework Workflow بنیانی قدرتمند و انعطاف‌پذیر برای ارکستراسیون سیستم‌های پیچیدهٔ چندعاملی فراهم می‌کند. توسعه‌دهندگان با بهره‌گیری از معماری مبتنی بر گراف و مؤلفه‌های اصلی آن می‌توانند گردش‌کارهای پیشرفته‌ای را هم در Python و هم در .NET طراحی و پیاده‌سازی کنند. چه برنامهٔ شما به پردازش ترتیبی ساده، اجرای موازی یا منطق شرطی پویا نیاز داشته باشد، این چارچوب ابزارهای لازم برای ساخت راهکارهای قدرتمند، مقیاس‌پذیر و ایمن از نظر نوع را فراهم می‌کند.
 
 ---
 

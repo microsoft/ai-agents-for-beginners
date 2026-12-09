@@ -1,274 +1,249 @@
-# 使用 MCP 构建代理到代理通信系统
+# 使用 MCP 构建智能体间通信系统
 
-> 摘要 - 能否基于 MCP 构建 Agent2Agent 通信？答案是可以！
+> 此示例使用 MCP Python SDK 2.3.0 演示 Streamable HTTP、进度更新、人类询问以及内存事件存储。它不会在进程重启后持久保存客户端会话。此示例不使用服务器发起的采样；当服务器需要模型生成的内容时，请直接连接模型提供程序。
 
-MCP 已经远远超出了其“为大型语言模型（LLM）提供上下文”的最初目标。通过最近的增强功能，包括[可恢复流](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery)、[引导](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation)、[采样](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling)和通知（[进度](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress)和[资源](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)），MCP 现已为构建复杂的代理与代理通信系统提供了坚实的基础。
+MCP 提供了一种标准方式，供宿主连接工具和数据。本示例侧重于当前 SDK 中 Streamable HTTP、进度通知和询问功能的用法。有关当前 Agent Framework 集成的指导，请参阅 [MCP SDK 2.x 迁移指南](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)。
 
-## 代理/工具的误区
+独立客户端使用 `ClientSession` 直接演示协议级别的进度和询问回调。这与将低级会话注入 Agent Framework MCP 工具是两回事；对于由框架管理的 MCP 工具，请使用迁移指南中所述的高级 `mcp.Client` 生命周期。
 
-随着更多开发者探索具备代理行为的工具（可长时间运行，执行中可能需要额外输入等），一个常见的误区是认为 MCP 不适合，因为早期的工具示例主要聚焦于简单的请求-响应模式。
+## 智能体/工具误解
 
-这种看法已经过时。MCP 规范在过去几个月有了重大增强，具备了弥补长期运行代理行为差距的能力：
+随着越来越多的开发者开始探索具有智能体行为的工具（运行时间较长、执行过程中可能需要额外输入等），一种常见的误解是，MCP 不适用，主要原因是早期工具原语示例侧重于简单的请求-响应模式。
 
-- <strong>流式传输与部分结果</strong>：执行期间实时进度更新
-- <strong>可恢复性</strong>：客户端断开后可重新连接并继续
-- <strong>持久性</strong>：结果能在服务器重启后保留（例如通过资源链接）
-- <strong>多轮交互</strong>：通过引导和采样实现执行中交互输入
+当宿主和服务器实现相关协议功能时，MCP 工具可以支持长时间运行的智能体行为：
 
-这些功能可组合使用，支持基于 MCP 协议的复杂代理和多代理应用部署。
+- <strong>流式传输和部分结果</strong>：执行期间的实时进度更新
+- <strong>事件重放</strong>：服务器可以为支持的重新连接流程提供事件存储；本示例的存储位于内存中，不具备持久性。
+- <strong>持久性</strong>：由持久存储提供支持时，持久资源可以在服务器重启后保留任务状态。
+- <strong>多轮交互</strong>：询问功能允许服务器请求人工输入。对于模型生成的内容，请直接调用提供程序，而不是启动新的服务器发起的采样集成。
 
-为了方便，我们将一个代理称作可在 MCP 服务器上提供的“工具”。这意味着存在一个实现 MCP 客户端的主机应用，它与 MCP 服务器建立会话，并能调用该代理。
+这些功能可以组合使用，以支持复杂的智能体应用和多智能体应用，并全部部署在 MCP 协议之上。
 
-## 什么让 MCP 工具“具备代理性”？
+作为参考，我们将 MCP 服务器上可用的“工具”称为智能体。这意味着需要有一个宿主应用实现 MCP 客户端，与 MCP 服务器建立会话并调用智能体。
 
-在深入实现之前，我们先确定支持长期运行代理所需的基础设施能力。
+## MCP 工具具备“智能体行为”的条件是什么？
 
-> 我们定义代理为能够自主长时间运行、处理可能需要多次交互或根据实时反馈调整的复杂任务的实体。
+在深入实现之前，我们先明确支持长时间运行的智能体所需的基础设施能力。
 
-### 1. 流式传输与部分结果
+> 我们将智能体定义为能够长时间自主运行的实体，能够处理复杂任务；此类任务可能需要多次交互，或根据实时反馈进行调整。
 
-传统的请求-响应模式不适用于长期任务。代理需要提供：
+### 1. 流式传输和部分结果
+
+传统的请求-响应模式无法胜任长时间运行的任务。智能体需要提供：
 
 - 实时进度更新
 - 中间结果
 
-**MCP 支持**：资源更新通知支持部分结果流式传输，但需要谨慎设计以避免与 JSON-RPC 的一对一请求/响应模型冲突。
+**MCP 支持**：资源更新通知可以实现部分结果的流式传输，但这需要精心设计，以避免与 JSON-RPC 的 1:1 请求/响应模型发生冲突。
 
-| 功能                       | 使用场景                                                                                                                                      | MCP 支持                                                                                   |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| 实时进度更新               | 用户请求代码库迁移任务。代理流式传输进度：“10% - 依赖分析中... 25% - 转换 TypeScript 文件... 50% - 更新导入...”                             | ✅ 进度通知                                                                               |
-| 部分结果                   | “生成一本书”任务流式返回部分结果，如 1) 故事大纲，2) 章节列表，3) 每章完成内容。主机可在任意阶段检查、取消或重定向。                      | ✅ 通知可以“扩展”以包含部分结果，见 PR 383、776 的提案                                      |
+| 功能                    | 用例                                                                                                                                                                       | MCP 支持                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| 实时进度更新 | 用户请求代码库迁移任务。智能体流式传输进度：“10% - 正在分析依赖项……25% - 正在转换 TypeScript 文件……50% - 正在更新导入……”          | ✅ 进度通知                                                                  |
+| 部分结果            | “生成一本书”任务流式传输部分结果，例如：1) 故事主线大纲，2) 章节列表，3) 每完成一章就发送该章内容。宿主可以在任何阶段检查、取消或重新定向任务。 | ✅ 通知可以“扩展”以包含部分结果，参见 PR 383、776 上的提案 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>图 1：</strong> 该图展示了 MCP 代理在长期任务中如何向主机应用流式传输实时进度更新和部分结果，使用户能够实时监控执行状态。
+<strong>图 1：</strong>此图说明了 MCP 智能体如何在长时间运行的任务期间，向宿主应用流式传输实时进度更新和部分结果，使用户能够实时监控执行情况。
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as 主机应用<br/>(MCP 客户端)
-    participant Server as MCP 服务器<br/>(代理工具)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: 开始长任务
-    Host->>Server: 调用 agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop 进度更新
-        Server-->>Host: 进度 + 部分结果
-        Host-->>User: 流式更新
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ 最终结果
-    Host-->>User: 完成
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
 ### 2. 可恢复性
 
-代理必须优雅地处理网络中断：
+智能体必须能够妥善处理网络中断：
 
-- 在（客户端）断开后重新连接
-- 从中断点继续（消息重传）
+- （客户端）断开连接后重新连接
+- 从中断处继续（消息重新投递）
 
-**MCP 支持**：当前 MCP StreamableHTTP 传输支持基于会话 ID 和最后事件 ID 的会话恢复和消息重传。重要的是服务器必须实现一个事件存储（EventStore），支持客户端重新连接时的事件重放。
-社区提案（PR #975）正在探索传输无关的可恢复流。
+**MCP 支持**：当服务器提供事件存储时，Streamable HTTP 可以重放已存储的事件。本仓库的 `SimpleEventStore` 位于内存中，因此服务器停止时其内容会丢失。此处的 SDK 2.x 客户端示例涵盖活动连接；它们不会持久保存客户端会话 ID，也不会在客户端进程重启后恢复。
 
-| 功能          | 使用场景                                                                                                                                    | MCP 支持                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| 可恢复性     | 客户端在长期任务中断开连接。重新连接后，恢复会话并重放遗漏事件，无缝继续任务。                                                          | ✅ StreamableHTTP 传输支持会话 ID、事件重放和事件存储                         |
+| 功能      | 用例                                                                                                                                                   | MCP 支持                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 事件重放 | 客户端在服务器仍运行时重新连接，并请求某个已存储事件 ID 之后的事件。 | ✅ 配置事件存储后，Streamable HTTP 可以重放事件；此示例使用内存存储。 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>图 2：</strong> 该图展示 MCP 的 StreamableHTTP 传输和事件存储如何支持无缝会话恢复：如果客户端断开连接，可重新连接并重放遗漏事件，任务无进度丢失地继续执行。
+<strong>图 2：</strong>此图展示了服务器端的事件重放模式。示例中的内存存储无法在服务器重启后保留，客户端也不会持久保存会话状态。
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as 主机应用程序<br/>(MCP 客户端)
-    participant Server as MCP 服务器<br/>(代理工具)
-    participant Store as 事件存储
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: 开始任务
-    Host->>Server: 调用工具 [会话: abc123]
-    Server->>Store: 保存事件
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 连接丢失
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: 重新连接 [会话: abc123]
-    Store-->>Server: 重放事件
-    Server-->>Host: 赶上并继续
-    Host-->>User: ✅ 完成
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
 ### 3. 持久性
 
-长期运行代理需要持久状态：
+长时间运行的智能体需要持久状态：
 
-- 结果在服务器重启后依旧存在
-- 状态可离线获取
-- 跨会话进度跟踪
+- 服务器重启后仍保留结果
+- 可以通过带外方式检索状态
+- 跨会话跟踪进度
 
-**MCP 支持**：MCP 现在支持工具调用的资源链接返回类型。常见模式是设计一个工具创建资源并立即返回资源链接。工具可以在后台继续处理任务并更新资源。客户端可选择轮询该资源获取部分或完整结果（取决于服务器提供的资源更新），或者订阅资源接收更新通知。
+**MCP 支持**：MCP 现在支持工具调用返回资源链接类型。目前，一种可行的模式是设计一个创建资源并立即返回资源链接的工具。该工具可以在后台继续处理任务并更新资源。随后，客户端可以选择轮询该资源的状态以获取部分或完整结果（具体取决于服务器提供哪些资源更新），也可以订阅该资源以接收更新通知。
 
-这里的一个限制是轮询资源或订阅更新可能消耗大量资源，尤其在大规模时。社区有开放提案（包括 #992），探讨包含服务器调用 webhook 或触发器通知客户端/主机应用更新的可能性。
+这里的一个局限是，轮询资源或订阅更新会消耗资源，并可能影响规模化运行。社区中有一项公开提案（包括 #992），正在探讨是否加入 Webhook 或触发器，由服务器调用这些机制来通知客户端/宿主应用发生了更新。
 
-| 功能      | 使用场景                                                                                                                                      | MCP 支持                                                        |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| 持久性    | 服务器在数据迁移任务中崩溃。结果和进度在重启后仍然存活，客户端可检查状态并从持久资源继续完成任务。                                           | ✅ 具持久存储和状态通知的资源链接                               |
+| 功能    | 用例                                                                                                                                        | MCP 支持                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 持久性 | 数据迁移任务期间服务器崩溃。重启后结果和进度仍然保留，客户端可以检查状态并从持久资源继续处理。 | ✅ 带有持久存储和状态通知的资源链接 |
 
-现在常见的模式是设计工具创建资源并立即返回链接。工具在后台处理任务，发出资源通知作为进度更新或包含部分结果，并按需更新资源内容。
+目前，一种常见模式是设计一个创建资源并立即返回资源链接的工具。该工具可以在后台处理任务，发送用作进度更新或包含部分结果的资源通知，并根据需要更新资源中的内容。
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>图 3：</strong> 该图展示 MCP 代理如何利用持久资源和状态通知，确保长期任务在服务器重启后依然存活，使客户端可检查进展并获取结果。
+<strong>图 3：</strong>此图展示了 MCP 智能体如何使用持久资源和状态通知，确保长时间运行的任务在服务器重启后仍然保留，让客户端即使在发生故障后也能检查进度并获取结果。
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as 主机应用<br/>(MCP 客户端)
-    participant Server as MCP 服务器<br/>(代理工具)
-    participant DB as 持久化存储
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
 
-    User->>Host: 启动任务
-    Host->>Server: 调用工具
-    Server->>DB: 创建资源 + 更新
-    Server-->>Host: 🔗 资源链接
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 服务器重启
+    Note over Server: 💥 Server restart
 
-    User->>Host: 检查状态
-    Host->>Server: 获取资源
-    Server->>DB: 加载状态
-    Server-->>Host: 当前进度
-    Server->>DB: 完成 + 通知
-    Host-->>User: ✅ 已完成
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
 ### 4. 多轮交互
 
-代理经常需要在执行中获取额外输入：
+智能体通常在执行过程中需要额外输入：
 
-- 人类澄清或审批
-- AI 辅助复杂决策
-- 动态参数调整
+- 人工澄清或批准
+- 为复杂决策提供 AI 辅助
+- 动态调整参数
 
-**MCP 支持**：通过采样（针对 AI 输入）和引导（针对人类输入）完全支持。
+**MCP 支持**：询问功能支持人工输入。Agent Framework 迁移指南不再推荐新的服务器发起的采样集成；需要 AI 生成的内容时，请从服务器直接调用模型提供程序。
 
-| 功能                | 使用场景                                                                                                                                        | MCP 支持                                                |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| 多轮交互            | 旅游代理请求用户确认价格，然后请求 AI 汇总旅行数据，最后完成预订操作。                                                                        | ✅ 针对人类输入的引导，针对 AI 输入的采样              |
+| 功能                 | 用例                                                                                                                                     | MCP 支持                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 多轮交互 | 旅行预订智能体在完成预订交易之前，向用户请求确认价格。 | ✅ 用于人工输入的询问功能 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>图 4：</strong> 该图展示 MCP 代理如何在执行中互动式引导人类输入或请求 AI 协助，支持确认和动态决策等复杂多轮流程。
+<strong>图 4：</strong>此图描述了 MCP 服务器如何在执行过程中请求人工输入；模型调用仍由应用/提供程序负责。
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as 主机应用<br/>(MCP 客户端)
-    participant Server as MCP 服务器<br/>(代理工具)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: 预订航班
-    Host->>Server: 调用 travel_agent
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
 
-    Server->>Host: 询问: “确认 500 美元？”
-    Note over Host: 询问回调（如果可用）
-    Host->>User: 💰 确认价格？
-    User->>Host: “是”
-    Host->>Server: 已确认
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
 
-    Server->>Host: 采样: “总结数据”
-    Note over Host: AI 回调（如果可用）
-    Host->>Server: 报告摘要
-
-    Server->>Host: ✅ 航班已预订
+    Server->>Host: ✅ Flight booked
 ```
 
-## 在 MCP 上实现长期运行代理 - 代码概览
+## 在 MCP 上实现长时间运行的智能体 - 代码概览
 
-本文提供了一个[代码仓库](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)，完整实现了使用 MCP Python SDK 和 StreamableHTTP 传输的长期运行代理，支持会话恢复和消息重传。该实现演示了如何组合 MCP 功能以实现复杂的代理行为。
+此示例使用 MCP Python SDK 2.3.0 和 Streamable HTTP。它演示了进度通知和询问功能；服务器还包含一个内存事件存储，用于说明事件重放。交互式客户端不会持久保存会话 ID，也不会在进程重启后恢复。
 
-具体而言，我们实现了一个服务器，包含两个主要代理工具：
+具体来说，我们实现了一个包含两个主要智能体工具的服务器：
 
-- <strong>旅游代理</strong> - 模拟旅游预订服务，通过引导进行价格确认
-- <strong>研究代理</strong> - 执行研究任务，通过采样实现 AI 辅助摘要
+- <strong>旅行智能体</strong> - 模拟旅行预订服务，通过询问功能确认价格
+- <strong>研究智能体</strong> - 模拟研究工作流，并报告其不会查询来源或模型
 
-两个代理均展示了实时进度更新、交互确认和完整会话恢复能力。
+两个工具都会演示进度更新。旅行工具还会通过询问功能请求人工确认。研究工具有意避免服务器发起的采样；生产环境中的服务器应直接调用其模型提供程序。
 
 ### 关键实现概念
 
-下文展示了针对每种能力的服务器端代理实现和客户端主机处理：
+以下各节将介绍每项功能对应的服务器端智能体实现和客户端宿主处理方式：
 
-#### 流式传输与进度更新 - 任务状态实时反馈
+#### 流式传输和进度更新 - 实时任务状态
 
-流式传输使代理能在长期任务中提供实时进度更新，保持用户对任务状态和中间结果的知晓。
+流式传输使智能体能够在长时间运行的任务期间提供实时进度更新，让用户了解任务状态和中间结果。
 
-**服务器实现（代理发送进度通知）：**
+**服务器实现（智能体发送进度通知）：**
 
 ```python
-# 来自 server/server.py - 旅行代理发送进度更新
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # 模拟工作
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
+```
 
-# 替代方案：记录消息以获得详细的逐步更新
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**客户端实现（宿主接收进度更新）：**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**客户端实现（主机接收进度更新）：**
+#### 询问 - 请求用户输入
+
+询问功能使智能体能够在执行过程中请求用户输入。这对于长时间运行的任务中的确认、澄清或批准至关重要。
+
+**服务器实现（智能体请求确认）：**
 
 ```python
-# 来自 client/client.py - 处理实时通知的客户端
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
-
-# 创建会话时注册消息处理器
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### 引导 - 请求用户输入
-
-引导使代理能在执行中请求用户输入。此功能关键于长期任务中的确认、澄清或审批。
-
-**服务器实现（代理请求确认）：**
-
-```python
-# 来自 server/server.py - 旅行代理请求价格确认
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # 继续预订
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # 取消预订
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**客户端实现（主机提供引导回调）：**
+**客户端实现（宿主提供询问回调）：**
 
 ```python
-# 从 client/client.py - 客户端处理信息采集请求
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# 创建会话时注册回调
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### 采样 - 请求 AI 协助
+#### 模型调用
 
-采样使代理能在执行中请求大型语言模型协助进行复杂决策或内容生成，支持人机混合工作流。
+本示例中的研究工具是协议演示，并非 AI 研究员：它会模拟进度，并明确报告没有查询来源或模型。当服务器需要模型生成的内容时，请直接调用其已配置的提供程序。当前的 Agent Framework 迁移指南不再推荐新的服务器发起的 MCP 采样集成。
 
-**服务器实现（代理请求 AI 协助）：**
+#### 使用事件存储进行事件重放
 
-```python
-# 来自 server/server.py - 研究代理请求 AI 摘要
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+服务器将 `EventStore` 传递给 `MCPServer.streamable_http_app`，以便传输层能够重放已存储的事件。`SimpleEventStore` 位于内存中，只在服务器进程的生命周期内有效。此示例中的 SDK 2.x 客户端不会持久保存会话 ID，也不会在客户端进程重启后恢复。
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**客户端实现（主机提供采样回调）：**
+**事件存储实现（服务器保存会话状态）：**
 
 ```python
-# 来自 client/client.py - 客户端处理采样请求
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # 在实际应用中，这可以调用 LLM API
-    # 出于演示目的，我们提供一个模拟响应
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# 创建会话时注册回调
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### 可恢复性 - 跨断线的会话连续性
-
-可恢复性确保长期任务能在客户端断线后继续执行，借助事件存储和恢复令牌实现。
-
-**事件存储实现（服务器持有会话状态）：**
-
-```python
-# 来自 server/event_store.py - 简单的内存事件存储
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # 只重放会话原始流中的后续事件。
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,75 +310,38 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# 来自 server/server.py - 将事件存储传递给会话管理器
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # 使用事件存储创建用于恢复的会话管理器
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # 事件存储支持会话恢复
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# 用法：用事件存储初始化
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**客户端元数据与恢复令牌（客户端使用存储状态重新连接）：**
-
-```python
-# 来自 client/client.py - 带元数据的客户端恢复
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # 使用现有的恢复令牌继续之前的进度
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # 创建回调以在收到时保存恢复令牌
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# 发送带有恢复元数据的请求
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-主机应用本地维护会话 ID 和恢复令牌，使其能连接到现有会话而无进度或状态丢失。
+宿主应用在保留所需传输状态时，可以重新连接并请求重放。本示例有意不实现客户端状态持久化；生产应用应使用当前 SDK 生命周期和持久化任务存储，而不是照搬旧版令牌文件模式。
 
 ### 代码组织
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>图 5：</strong> 基于 MCP 的代理系统架构
+<strong>图 5：</strong>基于 MCP 的智能体系统架构
 </div>
 
 ```mermaid
 graph LR
-    User([用户]) -->|"任务"| Host["主机<br/>(MCP 客户端)"]
-    Host -->|列出工具| Server[MCP 服务器]
-    Server -->|暴露| AgentsTools[代理作为工具]
-    AgentsTools -->|任务| AgentA[旅行代理]
-    AgentsTools -->|任务| AgentB[研究代理]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|监控| StateUpdates[进度和状态更新]
-    Server -->|发布| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
@@ -463,64 +350,66 @@ graph LR
 
 **关键文件：**
 
-- **`server/server.py`** - 支持会话恢复的 MCP 服务器，实现旅游和研究代理，演示引导、采样及进度更新
-- **`client/client.py`** - 交互式主机应用，支持会话恢复、回调处理和令牌管理
-- **`server/event_store.py`** - 事件存储实现，支持会话恢复和消息重传
+- **`server/server.py`** - MCP 服务器，包含旅行确认、模拟研究、进度更新和可选事件存储
+- **`client/client.py`** - 交互式 MCP SDK 2.x 客户端，使用当前的 Streamable HTTP、进度和询问 API
+- **`client/long_running_client.py`** - 非交互式进度通知演示
+- **`server/event_store.py`** - 内存和 SQLite 事件存储实现
 
-## 拓展到基于 MCP 的多代理通信
+## 扩展为基于 MCP 的多智能体通信
 
-以上实现可以通过提升主机应用的智能化和范围来扩展为多代理系统：
+通过增强宿主应用的智能能力和范围，可以将上述实现扩展为多智能体系统：
 
-- <strong>智能任务分解</strong>：主机分析复杂用户请求，将其拆解为不同专长代理的子任务
-- <strong>多服务器协调</strong>：主机维护与多个 MCP 服务器的连接，每个服务器暴露不同代理能力
-- <strong>任务状态管理</strong>：主机跟踪多个并发代理任务进度，管理依赖和执行顺序
-- <strong>弹性与重试</strong>：主机管理失败情况，执行重试逻辑，代理不可用时重新路由任务
-- <strong>结果合成</strong>：主机汇总多个代理的输出，生成协调一致的最终结果
+- <strong>智能任务分解</strong>：宿主分析复杂的用户请求，并将其拆分为由不同专业智能体处理的子任务
+- <strong>多服务器协调</strong>：宿主与多个 MCP 服务器保持连接，每个服务器提供不同的智能体能力
+- <strong>任务状态管理</strong>：宿主跟踪多个并发智能体任务的进度，并处理依赖关系和执行顺序
+- <strong>弹性和重试</strong>：宿主管理故障、实现重试逻辑，并在智能体不可用时重新路由任务
+- <strong>结果综合</strong>：宿主将多个智能体的输出整合为连贯的最终结果
 
-主机从简单客户端演变为智能编排者，协调分布式代理能力，同时保持 MCP 协议基础。
+宿主从简单客户端演变为智能编排器，在维护相同 MCP 协议基础的同时协调分布式智能体能力。
 
-## 总结
+## 结论
 
-MCP 的增强功能——资源通知、引导/采样、可恢复流和持久资源——使复杂的代理间交互成为可能，同时保持了协议的简洁性。
+MCP 工具可以公开进度并请求用户输入，而无需接管宿主的模型提供程序职责。明确管理客户端/服务器状态，并在任务必须经受进程重启时使用持久存储。
 
-## 入门指南
+## 开始使用
 
-准备构建自己的 agent2agent 系统了吗？请按以下步骤操作：
+准备好构建自己的智能体间系统了吗？请按以下步骤操作：
 
 ### 1. 运行演示
 
 ```bash
-# 启动带有事件存储以便恢复的服务器
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# 在另一个终端中运行交互式客户端
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**交互模式下可用命令：**
+**交互模式下可用的命令：**
 
-- `travel_agent` - 通过引导确认价格预订旅游
-- `research_agent` - 通过采样调用 AI 生成研究主题摘要
+- `travel_agent` - 通过询问功能确认价格并预订旅行
+- `research_agent` - 模拟研究工作流（不查询来源或模型）
 - `list` - 显示所有可用工具
-- `clean-tokens` - 清除恢复令牌
-- `help` - 显示详细命令帮助
+- `help` - 显示详细的命令帮助
 - `quit` - 退出客户端
 
-### 2. 测试恢复功能
+在另一个终端中运行简短的进度演示：
 
-- 启动一个长期代理（例如 `travel_agent`）
-- 执行中中断客户端（Ctrl+C）
-- 重启客户端，它将自动从断点恢复继续
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. 探索与扩展
+服务器停止时，内存事件存储会丢失。本示例不会在进程重启后恢复客户端。
 
-- <strong>探索示例</strong>：查看该 [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+### 2. 探索和扩展
+
+- <strong>探索示例</strong>：查看此 [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
 - <strong>加入社区</strong>：参与 GitHub 上的 MCP 讨论
-- <strong>实验</strong>：从简单长期任务起步，逐步添加流式、可恢复性和多代理协调功能
+- <strong>进行实验</strong>：从简单工具开始，然后添加进度通知、询问功能和多智能体协调
 
-这展示了 MCP 如何在保持工具简洁的同时实现智能代理行为。
+这展示了 MCP 如何在保持基于工具的简洁性的同时，实现智能代理行为。
 
-总体而言，MCP 协议规范正在快速发展；建议读者访问官方文档网站以获取最新信息 - https://modelcontextprotocol.io/introduction
+总体而言，MCP 协议规范正在快速演进；建议读者查看官方文档网站以获取最新更新 - https://modelcontextprotocol.io/introduction
 
 ---
 

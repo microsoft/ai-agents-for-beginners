@@ -2,55 +2,55 @@
 
 ![Agent Framework](../../../translated_images/zh-CN/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
-### 介绍
+### 简介
 
-本课将涵盖：
+本课程将介绍：
 
-- 了解 Microsoft Agent Framework：关键特性与价值  
-- 探索 Microsoft Agent Framework 的关键概念
-- 高级 MAF 模式：工作流、中间件和内存
+- 了解 Microsoft Agent Framework：主要功能和价值  
+- 探索 Microsoft Agent Framework 的核心概念
+- 高级 MAF 模式：工作流、中间件和记忆
 
 ## 学习目标
 
-完成本课后，您将了解如何：
+完成本课程后，你将了解如何：
 
-- 使用 Microsoft Agent Framework 构建生产就绪的 AI 代理
-- 将 Microsoft Agent Framework 的核心特性应用于您的代理用例
-- 使用包括工作流、中间件和可观察性在内的高级模式
+- 使用 Microsoft Agent Framework 构建可用于生产环境的 AI 代理
+- 将 Microsoft Agent Framework 的核心功能应用于你的 Agentic 使用场景
+- 使用工作流、中间件和可观测性等高级模式
 
-## 代码示例
+## 代码示例 
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) 的代码示例可在本仓库中的 `xx-python-agent-framework` 和 `xx-dotnet-agent-framework` 文件夹中找到。
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) 的代码示例可在此存储库中的 `xx-python-agent-framework` 和 `xx-dotnet-agent-framework` 文件下找到。
 
 ## 了解 Microsoft Agent Framework
 
-![Framework Intro](../../../translated_images/zh-CN/framework-intro.077af16617cf130c.webp)
+![框架简介](../../../translated_images/zh-CN/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) 是微软用于构建 AI 代理的统一框架。它具备灵活性，可以满足生产和研究环境中看到的各种代理用例，包括：
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) 是 Microsoft 用于构建 AI 代理的统一框架。它具有灵活性，可应对生产和研究环境中各种各样的代理使用场景，包括：
 
-- <strong>顺序代理编排</strong>：适用于需要逐步工作流的场景。
-- <strong>并发编排</strong>：适用于代理需同时完成任务的场景。
-- <strong>群聊编排</strong>：适用于代理可在同一任务中协作的场景。
-- <strong>任务交接编排</strong>：适用于代理在完成子任务后将任务交接给另一代理的场景。
-- <strong>磁性编排</strong>：适用于管理代理创建并修改任务列表并协调子代理完成任务的场景。
+- <strong>顺序代理编排</strong>：适用于需要逐步执行工作流的场景。
+- <strong>并发编排</strong>：适用于代理需要同时完成任务的场景。
+- <strong>群聊编排</strong>：适用于代理能够协作完成同一任务的场景。
+- <strong>交接编排</strong>：适用于代理随着子任务完成而将任务相互移交的场景。
+- <strong>磁性编排</strong>：适用于管理代理创建和修改任务列表，并协调子代理完成任务的场景。
 
-为了支持生产环境中的 AI 代理，MAF 还包含以下功能：
+为了在生产环境中交付 AI 代理，MAF 还包含以下功能：
 
-- <strong>可观察性</strong>：通过 OpenTelemetry 实现，其中涵盖 AI 代理的每个操作，包括工具调用、编排步骤、推理流程及通过 Microsoft Foundry 仪表盘的性能监控。
-- <strong>安全性</strong>：代理原生托管于 Microsoft Foundry，包含基于角色的访问控制、私有数据处理及内置内容安全控制。
-- <strong>持久性</strong>：代理线程和工作流可以暂停、恢复和从错误中恢复，支持更长时间的运行。
-- <strong>控制</strong>：支持人机协同工作流，任务可标记为需要人工审批。
+- <strong>可观测性</strong>：通过使用 OpenTelemetry 以及 Microsoft Foundry 仪表板，监控 AI 代理的每项操作，包括工具调用、编排步骤、推理流程和性能。
+- <strong>安全性</strong>：在 Microsoft Foundry 上原生托管代理，其中包括基于角色的访问权限、私有数据处理和内置内容安全等安全控制。
+- <strong>持久性</strong>：代理线程和工作流可以暂停、恢复并从错误中恢复，从而支持运行时间更长的流程。
+- <strong>控制</strong>：支持人在回路中的工作流，可将任务标记为需要人工审批。
 
-Microsoft Agent Framework 同时注重互操作性，体现在：
+Microsoft Agent Framework 还注重互操作性，具体体现在：
 
-- <strong>云无关性</strong>——代理可以在容器、本地及多个不同云平台运行。
-- <strong>供应商无关性</strong>——代理可通过您偏好的 SDK 创建，包括 Azure OpenAI 和 OpenAI。
-- <strong>集成开放标准</strong>——代理可使用代理间通信协议（Agent-to-Agent, A2A）及模型上下文协议（Model Context Protocol, MCP）来发现和使用其他代理及工具。
-- <strong>插件和连接器</strong>——可连接到数据和内存服务，如 Microsoft Fabric、SharePoint、Pinecone 和 Qdrant。
+- <strong>与云无关</strong> - 代理可以在容器、本地环境以及多个不同的云中运行。
+- <strong>与提供商无关</strong> - 可以通过你偏好的 SDK 创建代理，包括 Azure OpenAI 和 OpenAI
+- <strong>集成开放标准</strong> - 代理可以利用 Agent-to-Agent(A2A) 和 Model Context Protocol (MCP) 等协议来发现和使用其他代理与工具。
+- <strong>插件和连接器</strong> - 可以连接到 Microsoft Fabric、SharePoint、Pinecone 和 Qdrant 等数据和记忆服务。
 
-让我们来看这些功能如何应用于 Microsoft Agent Framework 的一些核心概念。
+下面来看看这些功能如何应用于 Microsoft Agent Framework 的一些核心概念。
 
-本地运行您的 Microsoft Agent Framework 代码，将其部署为托管代理到 Microsoft Foundry，或将其连接到 Foundry 提示代理。使用提示代理时，Foundry 会运行该代理的编排。使用托管代理时，您的代码负责编排，而 Foundry 负责托管。查看 [课程 02 中 Microsoft 代理类型一览](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) 以区分框架选择与运行时和托管选择。
+你可以在本地运行 Microsoft Agent Framework 代码，将其部署到 Microsoft Foundry 作为托管代理，或将其连接到 Foundry 提示代理。使用提示代理意味着由 Foundry 运行该代理的编排；部署托管代理则意味着由你的代码负责编排，而 Foundry 负责托管。请参阅[第 02 课：Microsoft 代理类型概览](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)，以便区分框架选择与运行时和托管选择。
 
 ## Microsoft Agent Framework 的核心概念
 
@@ -58,11 +58,13 @@ Microsoft Agent Framework 同时注重互操作性，体现在：
 
 ![Agent Framework](../../../translated_images/zh-CN/agent-components.410a06daf87b4fef.webp)
 
-
 <strong>创建代理</strong>
 
-代理创建是通过定义推理服务（LLM 提供者）、AI 代理需遵循的一组指令，以及分配一个 `name` 完成的。
-在运行这些示例之前，请使用 [课程设置指南](../00-course-setup/README.md) 安装课程依赖项并配置您的 Microsoft Foundry 项目。
+创建代理时，需要定义推理服务（LLM 提供商）、
+一组供 AI 代理遵循的指令，以及分配的 `name`。
+运行这些示例之前，请安装课程依赖项并配置 Microsoft Foundry 项目
+使用[课程设置指南](../00-course-setup/README.md)。
+
 
 ```python
 import os
@@ -84,7 +86,9 @@ agent = client.as_agent(
 )
 ```
 
-对于独立的 Azure OpenAI 终结点，请参阅 [课程 2 Azure OpenAI 示例](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb)。如果您同时使用 OpenAI，请在环境中设置 `OPENAI_API_KEY`。`OpenAIChatClient` 使用 Responses API，而 `OpenAIChatCompletionClient` 使用 Chat Completions API。
+对于独立的 Azure OpenAI 终结点，请参阅[第 2 课 Azure OpenAI 示例](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb)。
+如果还使用 OpenAI，请在环境中设置 `OPENAI_API_KEY`。`OpenAIChatClient`
+使用 Responses API，而 `OpenAIChatCompletionClient` 使用 Chat Completions API。
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
@@ -97,7 +101,8 @@ chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
 )
 ```
 
-对于兼容 OpenAI 的 Chat Completions 终结点，请指定其基本 URL 和模型。此 [MiniMax](https://platform.minimaxi.com/) 示例还需要 `MINIMAX_API_KEY`。
+对于兼容 OpenAI 的 Chat Completions 终结点，请指定其基本 URL 和模型。
+此 [MiniMax](https://platform.minimaxi.com/) 示例还需要 `MINIMAX_API_KEY`。
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -107,11 +112,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-有关使用 A2A 协议的远程代理，请参阅 [课程 11 A2A 示例](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb)。
+对于使用 A2A 协议的远程代理，请参阅[第 11 课 A2A 示例](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb)。
 
 <strong>运行代理</strong>
 
-使用 `agent.run()` 获取完整响应。若要按更新接收，遍历 `agent.run(..., stream=True)`。
+使用 `agent.run()` 获取完整响应。若要在更新到达时接收更新，
+请遍历 `agent.run(..., stream=True)`。
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -124,13 +130,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-每次代理运行还可以有选项来定制参数，比如代理使用的 `max_tokens`、代理能够调用的 `tools`，甚至代理所用的 `model` 本身。
+每次代理运行还可以设置选项，以自定义参数，例如代理使用的 `max_tokens`、代理能够调用的 `tools`，甚至代理本身使用的 `model`。
 
-这在需要使用特定模型或工具完成用户任务的情况下非常有用。
+当完成用户任务需要特定模型或工具时，这种方式非常有用。
 
 <strong>工具</strong>
 
-工具可以在定义代理时指定：
+可以在定义代理时定义工具：
 
 ```python
 from typing import Annotated
@@ -154,7 +160,7 @@ agent_with_tools = client.as_agent(
 )
 ```
 
-也可以在运行代理时指定：
+也可以在运行代理时定义工具：
 
 ```python
 result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
@@ -163,7 +169,9 @@ print(result.text)
 
 <strong>代理会话</strong>
 
-使用 `agent.create_session()` 并将相同会话传递给每次运行，以在多轮对话中保持会话状态。没有会话的运行不会与后续运行共享上下文。
+使用 `agent.create_session()`，并在每次运行时传入同一会话，以便在多轮交互中
+保留对话状态。不使用会话的运行不会与后续运行共享上下文。
+
 
 ```python
 session = agent.create_session()
@@ -172,7 +180,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-然后，您可以序列化会话以供后续使用：
+然后，你可以序列化会话，以便存储并在之后使用：
 
 ```python
 from agent_framework import AgentSession
@@ -183,13 +191,13 @@ resumed_session = AgentSession.from_dict(saved_session)
 
 <strong>代理中间件</strong>
 
-代理与工具和 LLM 交互以完成用户任务。在某些场景下，我们希望在这些交互之间执行或跟踪操作。代理中间件使我们能够实现这一点，通过：
+代理通过与工具和 LLM 交互来完成用户任务。在某些场景中，我们希望在这些交互过程中执行操作或进行跟踪。代理中间件可以帮助我们实现这一点：
 
 <em>函数中间件</em>
 
-此中间件允许我们在代理与其调用的函数/工具之间执行操作。例如，你可能想要在函数调用时做一些日志记录。
+此中间件允许我们在代理与其将要调用的函数/工具之间执行操作。例如，你可能希望记录函数调用日志。
 
-下面的代码中，`next` 定义是否应调用下一个中间件或实际的函数。
+在下面的代码中，`next` 用于定义是调用下一个中间件还是实际函数。
 
 ```python
 async def logging_function_middleware(
@@ -197,21 +205,21 @@ async def logging_function_middleware(
     next: Callable[[FunctionInvocationContext], Awaitable[None]],
 ) -> None:
     """Function middleware that logs function execution."""
-    # 预处理：函数执行前记录日志
+    # Pre-processing: Log before function execution
     print(f"[Function] Calling {context.function.name}")
 
-    # 继续到下一个中间件或函数执行
+    # Continue to next middleware or function execution
     await next(context)
 
-    # 后处理：函数执行后记录日志
+    # Post-processing: Log after function execution
     print(f"[Function] {context.function.name} completed")
 ```
 
 <em>聊天中间件</em>
 
-该中间件允许运行或记录代理和 LLM 之间请求的操作。
+此中间件允许我们在代理与 LLM 请求之间执行操作或记录日志。
 
-其中包含了诸如发送到 AI 服务的 `messages` 等重要信息。
+其中包含重要信息，例如发送到 AI 服务的 `messages`。
 
 ```python
 async def logging_chat_middleware(
@@ -219,38 +227,38 @@ async def logging_chat_middleware(
     next: Callable[[ChatContext], Awaitable[None]],
 ) -> None:
     """Chat middleware that logs AI interactions."""
-    # 预处理：AI调用前的日志记录
+    # Pre-processing: Log before AI call
     print(f"[Chat] Sending {len(context.messages)} messages to AI")
 
-    # 继续下一个中间件或AI服务
+    # Continue to next middleware or AI service
     await next(context)
 
-    # 后处理：AI响应后的日志记录
+    # Post-processing: Log after AI response
     print("[Chat] AI response received")
 
 ```
 
 <strong>代理记忆</strong>
 
-如 `Agentic Memory` 课程中介绍，记忆是使代理跨不同上下文操作的重要元素。MAF 提供了几种不同类型的记忆：
+如 `Agentic Memory` 课程中所述，记忆是使代理能够在不同上下文中运行的重要组成部分。MAF 提供多种不同类型的记忆：
 
 <em>内存存储</em>
 
-这是应用运行期间在会话中存储的内存。
+这是应用程序运行期间存储在会话中的记忆。
 
 ```python
 session = agent.create_session()
 response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
-<em>持久消息</em>
+<em>持久化消息</em>
 
-该记忆用于跨不同会话存储对话历史。它通过 `chat_message_store_factory` 定义：
+此记忆用于在不同会话间存储对话历史记录。它使用 `chat_message_store_factory` 定义：
 
 ```python
 from agent_framework import ChatMessageStore
 
-# 创建一个自定义消息存储
+# Create a custom message store
 def create_message_store():
     return ChatMessageStore()
 
@@ -264,13 +272,12 @@ agent = ChatAgent(
 
 <em>动态记忆</em>
 
-
-该内存在代理运行之前添加到上下文中。这些内存可以存储在诸如 mem0 之类的外部服务中：
+在运行代理之前，会将此记忆添加到上下文中。这些记忆可以存储在 mem0 等外部服务中：
 
 ```python
 from agent_framework.mem0 import Mem0Provider
 
-# 使用Mem0实现高级内存功能
+# Using Mem0 for advanced memory capabilities
 memory_provider = Mem0Provider(
     api_key="your-mem0-api-key",
     user_id="user_123",
@@ -285,9 +292,9 @@ agent = ChatAgent(
 
 ```
 
-<strong>代理可观察性</strong>
+<strong>代理可观测性</strong>
 
-可观察性对于构建可靠且可维护的代理系统非常重要。MAF 集成了 OpenTelemetry，提供跟踪和计量以实现更好的可观察性。
+可观测性对于构建可靠且易于维护的代理系统至关重要。MAF 与 OpenTelemetry 集成，可提供跟踪和计量数据，从而提升可观测性。
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -295,7 +302,7 @@ from agent_framework.observability import get_tracer, get_meter
 tracer = get_tracer()
 meter = get_meter()
 with tracer.start_as_current_span("my_custom_span"):
-    # 做些什么
+    # do something
     pass
 counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
@@ -303,21 +310,21 @@ counter.add(1, {"key": "value"})
 
 ### 工作流
 
-MAF 提供了预定义步骤的工作流，用于完成任务，并在这些步骤中包含 AI 代理作为组件。
+MAF 提供预定义步骤的工作流来完成任务，并将 AI 代理作为这些步骤中的组件。
 
-工作流由不同的组件组成，允许更好的控制流程。工作流还支持<strong>多代理编排</strong>和<strong>检查点</strong>以保存工作流状态。
+工作流由不同组件组成，可实现更好的控制流。工作流还支持<strong>多代理编排</strong>和<strong>检查点</strong>，以保存工作流状态。
 
 工作流的核心组件包括：
 
 <strong>执行器</strong>
 
-执行器接收输入消息，执行所分配的任务，然后产生输出消息。这样推动工作流向完成更大任务的方向前进。执行器可以是 AI 代理或自定义逻辑。
+执行器接收输入消息，执行分配给它们的任务，然后生成输出消息。这会推动工作流向前发展，从而完成更大的任务。执行器可以是 AI 代理，也可以是自定义逻辑。
 
-<strong>边缘</strong>
+<strong>边</strong>
 
-边缘用于定义工作流中消息的流向。这些可以是：
+边用于定义工作流中消息的流向，包括：
 
-<em>直接边缘</em> - 执行器间简单的一对一连接：
+<em>直接边</em> - 执行器之间简单的一对一连接：
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -328,20 +335,20 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-<em>条件边缘</em> - 在满足某条件后激活。例如，当酒店房间不可用时，执行器可以建议其他选项。
+<em>条件边</em> - 满足特定条件后激活。例如，酒店客房不可用时，执行器可以推荐其他选项。
 
-<em>分支边缘</em> - 根据定义的条件将消息路由到不同执行器。例如，如果旅行客户有优先访问权限，其任务将通过另一工作流处理。
+*Switch-case 边* - 根据定义的条件将消息路由到不同的执行器。例如，如果旅行客户享有优先访问权限，其任务将通过另一个工作流处理。
 
-<em>分发边缘</em> - 向多个目标发送一条消息。
+<em>扇出边</em> - 将一条消息发送到多个目标。
 
-<em>汇聚边缘</em> - 从不同执行器收集多条消息并发送到一个目标。
+<em>扇入边</em> - 收集来自不同执行器的多条消息，并发送给一个目标。
 
 <strong>事件</strong>
 
-为了更好地可观察工作流，MAF 提供了内置的执行事件，包括：
+为了更好地观测工作流，MAF 提供了执行过程中内置的事件，包括：
 
 - `WorkflowStartedEvent`  - 工作流执行开始
-- `WorkflowOutputEvent` - 工作流产生输出
+- `WorkflowOutputEvent` - 工作流生成输出
 - `WorkflowErrorEvent` - 工作流遇到错误
 - `ExecutorInvokeEvent`  - 执行器开始处理
 - `ExecutorCompleteEvent`  - 执行器完成处理
@@ -349,46 +356,46 @@ workflow = builder.build()
 
 ## 高级 MAF 模式
 
-上面的章节涵盖了 Microsoft 代理框架的关键概念。构建更复杂代理时，可以考虑以下高级模式：
+上述章节介绍了 Microsoft Agent Framework 的核心概念。随着你构建更复杂的代理，以下是值得考虑的一些高级模式：
 
-- <strong>中间件组合</strong>: 使用函数和聊天中间件链接多个中间件处理器（日记、身份验证、限流），以实现对代理行为的细粒度控制。
-- <strong>工作流检查点</strong>: 使用工作流事件和序列化保存和恢复长时间运行的代理进程。
-- <strong>动态工具选择</strong>: 结合工具说明的 RAG 与 MAF 的工具注册，针对每个查询只展示相关工具。
-- <strong>多代理交接</strong>: 使用工作流边缘和条件路由，实现专门代理之间的交接编排。
+- <strong>中间件组合</strong>：使用函数中间件和聊天中间件串联多个中间件处理程序（日志记录、身份验证、速率限制），以精细控制代理行为。
+- <strong>工作流检查点</strong>：使用工作流事件和序列化来保存并恢复长时间运行的代理流程。
+- <strong>动态工具选择</strong>：将针对工具描述的 RAG 与 MAF 的工具注册相结合，根据每个查询仅提供相关工具。
+- <strong>多代理交接</strong>：使用工作流边和条件路由来编排专业代理之间的交接。
 
 ## 在 Microsoft Foundry 上托管 LangChain / LangGraph 代理
 
-Microsoft 代理框架是<strong>框架互操作的</strong> — 你不局限于使用 MAF 编写的代理。如果你已经有用 **LangChain** 或 **LangGraph** 构建的代理，可以作为 **Microsoft Foundry 托管代理** 运行，让 Foundry 管理运行时、会话、扩展、身份和协议端点，同时你的代理逻辑保持在 LangGraph 中。
+Microsoft Agent Framework <strong>支持框架互操作</strong>——你并非只能使用 MAF 编写代理。如果你已经使用 **LangChain** 或 **LangGraph** 构建了代理，可以将其作为 <strong>Microsoft Foundry 托管代理</strong>运行，由 Foundry 为你管理运行时、会话、扩展、身份和协议终结点，同时你的代理逻辑仍保留在 LangGraph 中。
 
-这通过 `langchain_azure_ai.agents.hosting` 包实现，该包通过 Foundry 托管代理使用的相同协议暴露编译好的 LangGraph 图。
+这可以通过 `langchain_azure_ai.agents.hosting` 包实现，该包可通过 Foundry 托管代理所使用的相同协议公开已编译的 LangGraph 图。
 
-**1. 安装 hosting 额外包：**
+**1. 安装托管扩展：**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-`hosting` 额外包安装 Foundry 协议库：`azure-ai-agentserver-responses`（兼容 OpenAI 的 `/responses` 端点）和 `azure-ai-agentserver-invocations`（通用 `/invocations` 端点）。
+`hosting` 扩展会安装 Foundry 协议库：`azure-ai-agentserver-responses`（兼容 OpenAI 的 `/responses` 终结点）和 `azure-ai-agentserver-invocations`（通用 `/invocations` 终结点）。
 
 **2. 选择托管协议：**
 
-| 协议 | Host 类 | 端点 | 适用场景 |
+| 协议 | 托管类 | 终结点 | 适用场景 |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | 需要 OpenAI 兼容的聊天、流式传输、响应历史和会话线程 — 推荐用于会话代理。 |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | 需要自定义 JSON 格式、类似 webhook 的端点或非会话处理。 |
+| **Responses** | `ResponsesHostServer` | `/responses` | 需要兼容 OpenAI 的聊天、流式传输、响应历史记录和对话线程——这是对话代理推荐的默认选项。 |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | 需要自定义 JSON 结构、Webhook 风格的终结点或非对话处理。 |
 
-因为 **Responses API 是 Foundry 中代理式开发的主要 API**，大多数代理建议使用 `ResponsesHostServer` 起步。
+由于 **Responses API 是 Foundry 中面向代理开发的主要 API**，因此大多数代理都应从 `ResponsesHostServer` 开始。
 
-**3. 配置环境变量**（先 `az login` 以让 `DefaultAzureCredential` 认证）：
+**3. 配置环境变量**（先配置 `az login`，以便 `DefaultAzureCredential` 可以进行身份验证）：
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-当代理在 Foundry 作为托管代理运行时，平台会自动注入 `FOUNDRY_PROJECT_ENDPOINT`。
+当代理之后作为托管代理在 Foundry 中运行时，平台会自动注入 `FOUNDRY_PROJECT_ENDPOINT`。
 
-**4. 通过 Responses 协议暴露 LangGraph 代理：**
+**4. 通过 Responses 协议公开 LangGraph 代理：**
 
 ```python
 import os
@@ -410,7 +417,7 @@ def build_chat_model() -> ChatOpenAI:
     openai_client = project.get_openai_client()
     token_provider = get_bearer_token_provider(credential, _AZURE_AI_SCOPE)
 
-    # ChatOpenAI 在这里针对 Foundry 项目的 OpenAI 兼容（Responses）端点。
+    # ChatOpenAI here targets the Foundry project's OpenAI-compatible (Responses) endpoint.
     return ChatOpenAI(
         model=deployment,
         base_url=str(openai_client.base_url),
@@ -428,29 +435,28 @@ if __name__ == "__main__":
     main()
 ```
 
-在本地用 `python main.py` 运行，然后发送 Responses 请求到 `http://localhost:8088/responses`。
+使用 `python main.py` 在本地运行，然后向 `http://localhost:8088/responses` 发送 Responses 请求。
 
 **关键行为：**
 
-- <strong>会话</strong>: 客户端通过传递 `previous_response_id` 或 `conversation` ID 继续会话。如果你的图用了 LangGraph 检查点，Foundry 会将会话状态关联到该检查点（生产环境中使用持久检查点；本地测试时 `MemorySaver` 也可）。
-- <strong>人工干预</strong>: 如果图中使用了 LangGraph 的 `interrupt()`，`ResponsesHostServer` 会将待处理的中断呈现为 Responses 的 `function_call` / `mcp_approval_request` 项，客户端通过匹配的 `function_call_output` / `mcp_approval_response` 继续。
-- **部署到 Foundry**: 使用 Azure 开发者 CLI — `azd ext install azure.ai.agents`，`azd ai agent init -m <manifest>`，`azd ai agent run`（本地，需 Docker），然后 `azd provision` 和 `azd deploy`。托管代理部署需要 **Foundry 项目经理** 角色。
+- <strong>对话</strong>：客户端通过传入 `previous_response_id` 或 `conversation` ID 来继续对话。如果你的图使用 LangGraph 检查点器编译，Foundry 会将对话状态与检查点关联起来（在生产环境中使用持久检查点器；`MemorySaver` 适合本地测试）。
+- <strong>人在回路中</strong>：如果你的图使用 LangGraph `interrupt()`，`ResponsesHostServer` 会将待处理的中断显示为 Responses `function_call` / `mcp_approval_request` 项，客户端则使用匹配的 `function_call_output` / `mcp_approval_response` 恢复。
+- **部署到 Foundry**：此本地 `ResponsesHostServer` 示例本身并不是 Foundry 部署模板。若要实际部署，请按照当前的[托管代理快速入门](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)，选择其 LangChain/LangGraph 路径，并使用维护中的 [Foundry 托管代理示例](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)。部署需要 **Foundry Project Manager** 角色以及额外的项目先决条件；在预配资源之前，请先查看模板。
 
-该示例可运行版本位于 [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)。完整流程（Invocations 协议、自定义请求架构及故障排除）请参见 [以 Foundry 托管代理方式托管 LangGraph 代理](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents)。
+此示例的可运行本地版本位于 [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)。有关完整的 LangGraph 托管指南，包括 Invocations 协议、自定义请求架构和故障排除，请参阅 [将 LangGraph 代理托管为 Foundry 托管代理](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents)。
 
-## 代码示例
+## 代码示例 
 
-Microsoft 代理框架的代码示例存放于本仓库中的 `xx-python-agent-framework` 和 `xx-dotnet-agent-framework` 文件夹下。
+Microsoft Agent Framework 的代码示例可在此存储库的 `xx-python-agent-framework` 和 `xx-dotnet-agent-framework` 文件中找到。
 
-## 想了解更多关于 Microsoft Agent Framework 的内容吗？
+## 对 Microsoft Agent Framework 还有更多问题吗？
 
-加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，与其他学习者交流，参加办公时间，并获得 AI 代理相关问题的解答。
-## 之前的课程
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，与其他学习者交流、参加答疑时间，并获得 AI 代理相关问题的解答。
+## 上一课
 
-[AI 代理的内存](../13-agent-memory/README.md)
+[AI 代理的记忆](../13-agent-memory/README.md)
 
-## 下一个课程
-
+## 下一课
 
 [构建计算机使用代理 (CUA)](../15-browser-use/README.md)
 

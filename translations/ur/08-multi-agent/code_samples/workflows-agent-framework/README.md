@@ -1,66 +1,70 @@
-# مائیکروسافٹ ایجنٹ فریم ورک ورک فلو کے ساتھ ملٹی ایجنٹ ایپلیکیشنز کی تعمیر
+# Microsoft Agent Framework Workflow کے ساتھ ملٹی ایجنٹ ایپلی کیشنز بنانا
 
-یہ ٹیوٹوریل آپ کو مائیکروسافٹ ایجنٹ فریم ورک کے ذریعے ملٹی ایجنٹ ایپلیکیشنز کو سمجھنے اور بنانے میں رہنمائی فراہم کرے گا۔ ہم ملٹی ایجنٹ سسٹمز کے بنیادی تصورات کو دریافت کریں گے، فریم ورک کے ورک فلو کمپونینٹ کی فن تعمیر میں گہرائی میں جائیں گے، اور مختلف ورک فلو پیٹرنز کے لیے Python اور .NET دونوں میں عملی مثالوں کا جائزہ لیں گے۔
+یہ ٹیوٹوریل Microsoft Agent Framework کا استعمال کرتے ہوئے ملٹی ایجنٹ ایپلی کیشنز کو سمجھنے اور بنانے میں آپ کی رہنمائی کرے گا۔ ہم ملٹی ایجنٹ سسٹمز کے بنیادی تصورات کا جائزہ لیں گے، فریم ورک کے Workflow جزو کے آرکیٹیکچر کو تفصیل سے سمجھیں گے، اور Python اور .NET دونوں میں مختلف ورک فلو پیٹرنز کی عملی مثالوں سے گزریں گے۔
+
+### مشروط ورک فلو کے لیے Microsoft Foundry کے تقاضے
+
+Lesson 8 کے مشروط ورک فلو کے لیے ایسا Foundry پروجیکٹ درکار ہے جس میں ایسی ڈیپلائمنٹ موجود ہو جو Responses API، structured output، اور نمونے کے built-in tools کو سپورٹ کرتی ہو۔ اس کے لیے ایک بامعاوضہ **Grounding with Bing Search** وسیلہ بھی درکار ہے جو پروجیکٹ سے منسلک ہو۔ سائن اِن شدہ شناخت کے پاس پروجیکٹ پر **Foundry User** کا کردار اور Bing کنکشن استعمال کرنے کی اجازت ہونی چاہیے۔ کنکشن بنانے یا تبدیل کرنے کے لیے **Foundry Project Manager** کے حامل پروجیکٹ ایڈمنسٹریٹر سے کہیں۔ Azure میں سائن اِن اور کنکشن سیٹ اپ کے لیے [کورس سیٹ اپ](../../../00-course-setup/README.md) کی پیروی کریں۔
 
 ## 1\. ملٹی ایجنٹ سسٹمز کو سمجھنا
 
-ایک AI ایجنٹ ایک ایسا نظام ہے جو معمول کے بڑے زبان ماڈل (LLM) کی صلاحیتوں سے آگے بڑھتا ہے۔ یہ اپنے ماحول کو محسوس کرسکتا ہے، فیصلے کرسکتا ہے، اور مخصوص مقاصد حاصل کرنے کے لیے کارروائیاں کرسکتا ہے۔ ایک ملٹی ایجنٹ سسٹم میں کئی ایسے ایجنٹ شامل ہوتے ہیں جو ایک ساتھ مل کر ایک مسئلہ حل کرتے ہیں جو ایک واحد ایجنٹ کے لیے اکیلے سنبھالنا مشکل یا ناممکن ہوتا۔
+AI ایجنٹ ایک ایسا نظام ہے جو معیاری Large Language Model (LLM) کی صلاحیتوں سے آگے بڑھ کر کام کرتا ہے۔ یہ اپنے ماحول کا ادراک کر سکتا ہے، فیصلے کر سکتا ہے اور مخصوص مقاصد حاصل کرنے کے لیے اقدامات کر سکتا ہے۔ ملٹی ایجنٹ سسٹم میں ایسے کئی ایجنٹ مسئلہ حل کرنے کے لیے تعاون کرتے ہیں جسے کسی ایک ایجنٹ کے لیے تنہا حل کرنا مشکل یا ناممکن ہو۔
 
-### عام ایپلیکیشن کے منظرنامے
+### عام ایپلی کیشن کے منظرنامے
 
-  * **پیچیدہ مسئلے کا حل**: ایک بڑے کام کو (مثلاً، کمپنی کے وسیع ایونٹ کی منصوبہ بندی) چھوٹے ذیلی کاموں میں تقسیم کرنا جو تخصصی ایجنٹس کے ذریعے انجام دیے جاتے ہیں (مثلاً، بجٹ ایجنٹ، لاجسٹکس ایجنٹ، مارکیٹنگ ایجنٹ)۔
-  * **ورچوئل اسسٹنٹس**: ایک بنیادی اسسٹنٹ ایجنٹ جو شیڈولنگ، تحقیق، اور بکنگ جیسے کام دوسرے تخصصی ایجنٹس کو سپرد کرتا ہے۔
-  * **خودکار مواد تخلیق**: ایک ورک فلو جہاں ایک ایجنٹ مواد کا مسودہ تیار کرتا ہے، دوسرا درستگی اور انداز کے لیے نظرثانی کرتا ہے، اور تیسرا اسے شائع کرتا ہے۔
+  * **پیچیدہ مسائل کا حل**: کسی بڑے کام (مثلاً کمپنی گیر تقریب کی منصوبہ بندی) کو چھوٹے ذیلی کاموں میں تقسیم کرنا، جنہیں مخصوص ایجنٹ سنبھالتے ہیں (مثلاً بجٹ ایجنٹ، لاجسٹکس ایجنٹ، مارکیٹنگ ایجنٹ)۔
+  * **ورچوئل اسسٹنٹس**: ایک بنیادی اسسٹنٹ ایجنٹ، شیڈولنگ، تحقیق اور بکنگ جیسے کام دوسرے مخصوص ایجنٹس کو سونپتا ہے۔
+  * **خودکار مواد کی تخلیق**: ایسا ورک فلو جس میں ایک ایجنٹ مواد کا مسودہ تیار کرتا ہے، دوسرا اس کی درستگی اور انداز کا جائزہ لیتا ہے، اور تیسرا اسے شائع کرتا ہے۔
 
 ### ملٹی ایجنٹ پیٹرنز
 
-ملٹی ایجنٹ سسٹمز کو کئی پیٹرنز میں منظم کیا جا سکتا ہے، جو ان کے تعامل کے طریقے کا تعین کرتے ہیں:
+ملٹی ایجنٹ سسٹمز کو کئی پیٹرنز میں منظم کیا جا سکتا ہے، جو طے کرتے ہیں کہ وہ ایک دوسرے کے ساتھ کیسے تعامل کرتے ہیں:
 
-  * **تسلسل وار**: ایجنٹ ایک مقررہ ترتیب میں کام کرتے ہیں، جیسے اسمبلی لائن۔ ایک ایجنٹ کا آؤٹ پٹ اگلے کے ان پٹ میں تبدیل ہو جاتا ہے۔
-  * **ہم وقت سازی**: ایجنٹ ایک کام کے مختلف حصوں پر بیک وقت کام کرتے ہیں، اور ان کے نتائج آخر میں مجموعہ کیے جاتے ہیں۔
-  * **مشروط**: ورک فلو کسی ایجنٹ کے آؤٹ پٹ کی بنیاد پر مختلف راستے اختیار کرتا ہے، جیسا کہ if-then-else بیان میں ہوتا ہے۔
+  * **ترتیبی**: ایجنٹس پہلے سے طے شدہ ترتیب میں کام کرتے ہیں، جیسے اسمبلی لائن۔ ایک ایجنٹ کا آؤٹ پٹ اگلے ایجنٹ کا اِن پٹ بن جاتا ہے۔
+  * **بیک وقت**: ایجنٹس کسی کام کے مختلف حصوں پر متوازی طور پر کام کرتے ہیں، اور ان کے نتائج کو آخر میں یکجا کیا جاتا ہے۔
+  * **مشروط**: ورک فلو ایجنٹ کے آؤٹ پٹ کی بنیاد پر مختلف راستے اختیار کرتا ہے، بالکل if-then-else بیان کی طرح۔
 
-## 2\. مائیکروسافٹ ایجنٹ فریم ورک ورک فلو فن تعمیر
+## 2\. Microsoft Agent Framework Workflow کا آرکیٹیکچر
 
-ایجنٹ فریم ورک کا ورک فلو سسٹم ایک جدید آرکیسٹریشن انجن ہے جو کئی ایجنٹس کے درمیان پیچیدہ تعاملات کو منظم کرنے کے لیے بنایا گیا ہے۔ یہ ایک گراف پر مبنی فن تعمیر پر مشتمل ہے جو [Pregel-style execution model](https://kowshik.github.io/JPregel/pregel_paper.pdf) استعمال کرتا ہے، جہاں پراسیسنگ "supersteps" کہلانے والے ہم وقت ساز مراحل میں ہوتی ہے۔
+Agent Framework کا ورک فلو سسٹم ایک جدید آرکیسٹریشن انجن ہے جو متعدد ایجنٹس کے درمیان پیچیدہ تعاملات کو منظم کرنے کے لیے بنایا گیا ہے۔ یہ گراف پر مبنی آرکیٹیکچر پر قائم ہے جو [Pregel طرز کا execution model](https://kowshik.github.io/JPregel/pregel_paper.pdf) استعمال کرتا ہے، جہاں پروسیسنگ ہم آہنگ مراحل میں ہوتی ہے جنہیں "supersteps" کہا جاتا ہے۔
 
-### بنیادی اجزاء
+### بنیادی اجزا
 
-فن تعمیر تین اہم حصوں پر مشتمل ہے:
+آرکیٹیکچر تین اہم حصوں پر مشتمل ہے:
 
-1.  **ایگزیکیوٹرز**: یہ بنیادی پراسیسنگ یونٹس ہوتے ہیں۔ ہماری مثالوں میں، ایک `Agent` ایک قسم کا ایگزیکیوٹر ہے۔ ہر ایگزیکیوٹر کے پاس کئی پیغام ہینڈلرز ہو سکتے ہیں جو موصول شدہ پیغام کی قسم کی بنیاد پر خودکار طور پر چلائے جاتے ہیں۔
-2.  **ایجز**: یہ ایگزیکیوٹرز کے درمیان پیغامات کے راستے کو بیان کرتے ہیں۔ ایجز میں شرائط ہو سکتی ہیں، جو ورک فلو گراف کے ذریعے معلومات کے متحرک راستہ طے کرنے کی اجازت دیتی ہیں۔
-3.  **ورک فلو**: یہ کمپونینٹ پورے عمل کو سنبھالتا ہے، ایگزیکیوٹرز، ایجز، اور عمومی اجرایہ کے بہاؤ کو منظم کرتا ہے۔ یہ یقینی بناتا ہے کہ پیغامات درست ترتیب میں پراسیس ہوں اور مشاہدے کے لیے ایونٹس کو اسٹریم کرتا ہے۔
+1.  **ایگزیکیوٹرز**: یہ بنیادی پروسیسنگ یونٹس ہیں۔ ہماری مثالوں میں، `Agent` ایک قسم کا ایگزیکیوٹر ہے۔ ہر ایگزیکیوٹر میں متعدد میسج ہینڈلرز ہو سکتے ہیں، جو موصول ہونے والے پیغام کی قسم کے مطابق خودکار طور پر چلائے جاتے ہیں۔
+2.  **ایجز**: یہ ایگزیکیوٹرز کے درمیان پیغامات کے راستے متعین کرتی ہیں۔ ایجز میں شرائط شامل ہو سکتی ہیں، جو ورک فلو گراف میں معلومات کی متحرک روٹنگ کی اجازت دیتی ہیں۔
+3.  **Workflow**: یہ جزو پورے عمل کی آرکیسٹریشن کرتا ہے، ایگزیکیوٹرز، ایجز اور عمل کے مجموعی بہاؤ کا انتظام کرتا ہے۔ یہ یقینی بناتا ہے کہ پیغامات درست ترتیب میں پروسیس ہوں اور قابلِ مشاہدہ ہونے کے لیے ایونٹس کو اسٹریم کرتا ہے۔
 
-*ورک فلو سسٹم کے بنیادی اجزاء کی وضاحتی خاکہ۔*
+*ورک فلو سسٹم کے بنیادی اجزا کا خاکہ۔*
 
-یہ ساخت مضبوط اور اسکیل ایبل ایپلیکیشنز بنانے کی اجازت دیتی ہے جیسا کہ بنیادی پیٹرنز جیسے تسلسلی چینز، فین آؤٹ/فین اِن برائے متوازی پراسیسنگ، اور مشروط بہاؤ کے لیے سوئچ کیس لاجک۔
+یہ ساخت بنیادی پیٹرنز، جیسے ترتیبی زنجیروں، متوازی پروسیسنگ کے لیے fan-out/fan-in، اور مشروط بہاؤ کے لیے switch-case منطق کا استعمال کرتے ہوئے مضبوط اور قابلِ توسیع ایپلی کیشنز بنانے کی سہولت دیتی ہے۔
 
-## 3\. عملی مثالیں اور کوڈ تجزیہ
+## 3\. عملی مثالیں اور کوڈ کا تجزیہ
 
-اب، آئیے دیکھتے ہیں کہ فریم ورک کے ذریعے مختلف ورک فلو پیٹرنز کو کیسے نافذ کیا جاتا ہے۔ ہم ہر مثال کے لیے Python اور .NET کوڈ دیکھیں گے۔
+اب، آئیے دیکھتے ہیں کہ فریم ورک کا استعمال کرتے ہوئے ورک فلو کے مختلف پیٹرنز کیسے نافذ کیے جائیں۔ ہم ہر مثال کے لیے Python اور .NET دونوں کا کوڈ دیکھیں گے۔
 
-### کیس 1: بنیادی تسلسلی ورک فلو
+### مثال 1: بنیادی ترتیبی ورک فلو
 
-یہ سب سے سادہ پیٹرن ہے، جہاں ایک ایجنٹ کا آؤٹ پٹ براہ راست دوسرے کو منتقل کیا جاتا ہے۔ ہمارے منظرنامے میں ایک ہوٹل کا `FrontDesk` ایجنٹ شامل ہے جو سفر کی تجویز دیتا ہے، جسے `Concierge` ایجنٹ نظرثانی کرتا ہے۔
+یہ سب سے سادہ پیٹرن ہے، جس میں ایک ایجنٹ کا آؤٹ پٹ براہِ راست دوسرے ایجنٹ کو بھیجا جاتا ہے۔ ہمارے منظرنامے میں ہوٹل کا `FrontDesk` ایجنٹ سفر کی ایک تجویز دیتا ہے، جس کا پھر `Concierge` ایجنٹ جائزہ لیتا ہے۔
 
-*بنیادی FrontDesk -> Concierge ورک فلو کا خاکہ۔*
+*بنیادی FrontDesk -\> Concierge ورک فلو کا خاکہ۔*
 
 #### منظرنامے کا پس منظر
 
-ایک مسافر پیرس میں تجویز طلب کرتا ہے۔
+ایک مسافر پیرس میں گھومنے پھرنے کے لیے تجویز مانگتا ہے۔
 
-1.  `FrontDesk` ایجنٹ، جو مختصراً کام کے لیے ڈیزائن کیا گیا ہے، Louvre Museum کا دورہ کرنے کی تجویز دیتا ہے۔
-2.  `Concierge` ایجنٹ، جو حقیقی تجربات کو ترجیح دیتا ہے، یہ تجویز وصول کرتا ہے۔ یہ سفارش کا جائزہ لیتا ہے اور تجاویز دیتا ہے، ایک زیادہ مقامی، کم سیاحوں والا متبادل تجویز کرتا ہے۔
+1.  `FrontDesk` ایجنٹ، جسے مختصر جواب دینے کے لیے بنایا گیا ہے، لوور میوزیم دیکھنے کا مشورہ دیتا ہے۔
+2.  `Concierge` ایجنٹ، جو مستند تجربات کو ترجیح دیتا ہے، یہ تجویز وصول کرتا ہے۔ وہ اس کا جائزہ لیتا ہے اور زیادہ مقامی اور کم سیاحتی متبادل تجویز کرتے ہوئے رائے دیتا ہے۔
 
 #### Python نفاذ کا تجزیہ
 
-Python کی مثال میں، ہم پہلے دونوں ایجنٹس کو متعین اور تخلیق کرتے ہیں، ہر ایک کے مخصوص ہدایات کے ساتھ۔
+Python کی مثال میں، ہم پہلے دونوں ایجنٹس کی تعریف کرتے اور انہیں بناتے ہیں، جن میں سے ہر ایک کے لیے مخصوص ہدایات ہیں۔
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# ایجنٹ کے کردار اور ہدایات کی تعریف کریں
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
@@ -71,7 +75,7 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# ایجنٹ کی مثالیں بنائیں
+# Create agent instances
 reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
@@ -83,7 +87,7 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-بعد میں، `WorkflowBuilder` کو گراف بنانے کے لیے استعمال کیا جاتا ہے۔ `front_desk_agent` کو آغاز کا نقطہ مقرر کیا جاتا ہے، اور اس کے آؤٹ پٹ کو `reviewer_agent` سے جوڑنے کے لیے ایک کنارہ بنایا جاتا ہے۔
+اس کے بعد، گراف بنانے کے لیے `WorkflowBuilder` استعمال کیا جاتا ہے۔ `front_desk_agent` کو نقطۂ آغاز مقرر کیا جاتا ہے، اور اس کے آؤٹ پٹ کو `reviewer_agent` سے جوڑنے کے لیے ایک ایج بنائی جاتی ہے۔
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -91,21 +95,21 @@ front_desk_agent = chat_client.as_agent(
 workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-آخر میں، ورک فلو ابتدائی صارف پرامپٹ کے ساتھ چلایا جاتا ہے۔
+آخر میں، ابتدائی صارف پرامپٹ کے ساتھ ورک فلو چلایا جاتا ہے۔
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# رن ورک فلو کو چلاتا ہے؛ get_outputs() آؤٹ پٹ ایگزیکیوٹر کے نتیجے کو واپس کرتا ہے۔
+# run executes the workflow; get_outputs() returns the output executor's result.
 events = await workflow.run('I would like to go to Paris.')
 outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C#) نفاذ کا تجزیہ
+#### .NET (C\#) نفاذ کا تجزیہ
 
-.NET نفاذ بہت مشابہہ منطق پر عمل کرتا ہے۔ پہلے ایجنٹس کے نام اور ہدایات کے لیے مستقل متعین کیے جاتے ہیں۔
+.NET کا نفاذ بھی بہت ملتی جلتی منطق کی پیروی کرتا ہے۔ پہلے، ایجنٹس کے ناموں اور ہدایات کے لیے مستقلات متعین کیے جاتے ہیں۔
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -115,19 +119,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-ایجنٹس کو `AzureOpenAIClient` (Responses API) استعمال کر کے تخلیق کیا جاتا ہے، اور پھر `WorkflowBuilder` تسلسلی بہاؤ کو `frontDeskAgent` سے `reviewerAgent` کی طرف ایک کنارہ شامل کر کے متعین کرتا ہے۔
+.NET کے ایجنٹس، Microsoft Foundry پروجیکٹ سے حاصل کردہ ایک ہی model-backed Responses کلائنٹ استعمال کرتے ہیں۔ `WorkflowBuilder`، فرنٹ ڈیسک کی تجویز کو جائزہ لینے والے ایجنٹ تک پہنچاتا ہے۔
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-پھر ورک فلو صارف کے پیغام کے ساتھ چلایا جاتا ہے، اور نتائج واپس اسٹریم کیے جاتے ہیں۔
+اس کے بعد ورک فلو صارف کے پیغام کے ساتھ چلایا جاتا ہے اور نتائج اسٹریم کر کے واپس بھیجے جاتے ہیں۔
 
-### کیس 2: ملٹی اسٹیپ تسلسلی ورک فلو
+### مثال 2: متعدد مراحل پر مشتمل ترتیبی ورک فلو
 
-یہ پیٹرن بنیادی سلسلے کو زیادہ ایجنٹس شامل کر کے بڑھاتا ہے۔ یہ ایسے عمل کے لیے مثالی ہے جنہیں متعدد مراحل کی درستگی یا تبدیلی کی ضرورت ہوتی ہے۔
+یہ پیٹرن بنیادی ترتیب کو مزید ایجنٹس شامل کر کے وسعت دیتا ہے۔ یہ ایسے عمل کے لیے موزوں ہے جن میں بہتری یا تبدیلی کے متعدد مراحل درکار ہوں۔
 
 #### منظرنامے کا پس منظر
 
-ایک صارف ایک لونگ روم کی تصویر دیتا ہے اور فرنیچر کی قیمت کا کوٹیشن طلب کرتا ہے۔
+ایک صارف کمرے کی تصویر فراہم کرتا ہے اور فرنیچر کی قیمت کا تخمینہ مانگتا ہے۔
 
-1.  **Sales-Agent**: تصویر میں فرنیچر کی اشیاء کی شناخت کرتا ہے اور فہرست بناتا ہے۔
-2.  **Price-Agent**: اشیاء کی فہرست لیتا ہے اور تفصیلی قیمت فراہم کرتا ہے، بشمول بجٹ، درمیانی اور پریمیم آپشنز۔
-3.  **Quote-Agent**: قیمت شدہ فہرست وصول کرتا ہے اور اسے مارک ڈاؤن میں رسمی کوٹیشن دستاویز میں ترتیب دیتا ہے۔
+1.  **سیلز ایجنٹ**: تصویر میں موجود فرنیچر کی اشیا کی شناخت کرتا ہے اور ایک فہرست بناتا ہے۔
+2.  **قیمت ایجنٹ**: اشیا کی فہرست لے کر قیمتوں کی تفصیلی تقسیم فراہم کرتا ہے، جس میں کم بجٹ، درمیانی قیمت اور اعلیٰ درجے کے انتخاب شامل ہیں۔
+3.  **کوٹیشن ایجنٹ**: قیمتوں والی فہرست وصول کرتا ہے اور اسے Markdown میں ایک باضابطہ کوٹیشن دستاویز کی شکل دیتا ہے۔
 
-*Sales -> Price -> Quote ورک فلو کا خاکہ۔*
+*Sales -\> Price -\> Quote ورک فلو کا خاکہ۔*
 
 #### Python نفاذ کا تجزیہ
 
-تین ایجنٹس متعین کیے گئے ہیں، ہر ایک کا مخصوص کردار ہے۔ ورک فلو `add_edge` استعمال کرتے ہوئے چین بنایا جاتا ہے: `sales_agent` -> `price_agent` -> `quote_agent`۔
+تین ایجنٹس متعین کیے جاتے ہیں، جن میں سے ہر ایک کا کردار مخصوص ہے۔ زنجیر بنانے کے لیے `add_edge` استعمال کرتے ہوئے ورک فلو تشکیل دیا جاتا ہے: `sales_agent` -\> `price_agent` -\> `quote_agent`۔
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# تین ماہر ایجنٹ بنائیں
+# Create three specialized agents
 sales_agent = chat_client.as_agent(...)
 price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
-# متواتر ورک فلو تیار کریں
+# Build the sequential workflow
 workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-ان پٹ ایک `ChatMessage` ہے جس میں متن اور تصویر URI دونوں شامل ہیں۔ فریم ورک ہر ایجنٹ کا آؤٹ پٹ اگلے کو پاس کرنے کا انتظام کرتا ہے یہاں تک کہ حتمی کوٹیشن تیار ہو جائے۔
+اِن پٹ ایک `ChatMessage` ہے جس میں متن اور تصویر کا URI دونوں شامل ہیں۔ فریم ورک ترتیب کے مطابق ہر ایجنٹ کا آؤٹ پٹ اگلے ایجنٹ تک پہنچاتا ہے، یہاں تک کہ آخری کوٹیشن تیار ہو جاتی ہے۔
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# صارف کے پیغام میں متن اور تصویر دونوں شامل ہیں
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,68 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# ورک فلو چلائیں
+# Run the workflow
 events = await workflow.run(message)
 ```
 
-#### .NET (C#) نفاذ کا تجزیہ
+#### .NET (C\#) نفاذ کا تجزیہ
 
-.NET کی مثال Python ورژن کی عکاسی کرتی ہے۔ تین ایجنٹس (`salesagent`, `priceagent`, `quoteagent`) تخلیق کیے جاتے ہیں۔ `WorkflowBuilder` انہیں تسلسل وار جوڑتا ہے۔
+.NET کی مثال Python والے ورژن سے مماثلت رکھتی ہے۔ تین ایجنٹس (`salesAgent`، `priceAgent`، `quoteAgent`) بنائے جاتے ہیں۔ `WorkflowBuilder` انہیں ترتیب وار جوڑتا ہے۔
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-صارف کا پیغام دونوں امیج ڈیٹا (بائٹس کے طور پر) اور متن پرامپٹ کے ساتھ بنایا جاتا ہے۔ `InProcessExecution.RunStreamingAsync` میتھڈ ورک فلو شروع کرتا ہے، اور حتمی آؤٹ پٹ اسٹریم سے حاصل کیا جاتا ہے۔
+صارف کا پیغام تصویر کے ڈیٹا (بائٹس کی صورت میں) اور متنی پرامپٹ، دونوں کے ساتھ تیار کیا جاتا ہے۔ `InProcessExecution.RunStreamingAsync` میتھڈ ورک فلو شروع کرتا ہے، اور آخری آؤٹ پٹ اسٹریم سے حاصل کیا جاتا ہے۔
 
-### کیس 3: ہم وقت ساز ورک فلو
+### مثال 3: بیک وقت چلنے والا ورک فلو
 
-یہ پیٹرن اس وقت استعمال ہوتا ہے جب کام بیک وقت انجام دیے جا سکتے ہیں تاکہ وقت بچایا جا سکے۔ اس میں کئی ایجنٹس کو "فین آؤٹ" اور نتیجے کو "فین اِن" کیا جاتا ہے۔
+یہ پیٹرن اس وقت استعمال ہوتا ہے جب وقت بچانے کے لیے کام بیک وقت انجام دیے جا سکتے ہوں۔ اس میں متعدد ایجنٹس کو "fan-out" کے ذریعے کام سونپنا اور نتائج یکجا کرنے کے لیے "fan-in" شامل ہے۔
 
 #### منظرنامے کا پس منظر
 
-ایک صارف سیئٹل کے لیے سفر کی منصوبہ بندی طلب کرتا ہے۔
+ایک صارف سیئٹل کے سفر کی منصوبہ بندی کرنے کو کہتا ہے۔
 
-1.  **Dispatcher (Fan-Out)**: صارف کی درخواست بیک وقت دو ایجنٹس کو بھیجی جاتی ہے۔
-2.  **Researcher-Agent**: سیئٹل میں دسمبر کے مہینے کے لیے سیاحتی مقامات، موسم، اور اہم عوامل پر تحقیق کرتا ہے۔
-3.  **Plan-Agent**: آزادانہ طور پر روزانہ کے حساب سے تفصیلی سفری منصوبہ تیار کرتا ہے۔
-4.  **Aggregator (Fan-In)**: محقق اور منصوبہ ساز دونوں کے نتائج جمع کر کے حتمی نتیجہ پیش کرتا ہے۔
+1.  **ڈسپیچر (Fan-Out)**: صارف کی درخواست بیک وقت دو ایجنٹس کو بھیجی جاتی ہے۔
+2.  **تحقیق کار ایجنٹ**: دسمبر میں سیئٹل کے سفر کے لیے مقامات، موسم اور اہم امور پر تحقیق کرتا ہے۔
+3.  **منصوبہ ساز ایجنٹ**: آزادانہ طور پر دن بہ دن سفر کا ایک تفصیلی پروگرام بناتا ہے۔
+4.  **یکجا کرنے والا (Fan-In)**: تحقیق کار اور منصوبہ ساز، دونوں کے آؤٹ پٹس جمع کیے جاتے ہیں اور حتمی نتیجے کے طور پر ایک ساتھ پیش کیے جاتے ہیں۔
 
-*ہم وقت ساز Researcher اور Planner ورک فلو کا خاکہ۔*
+*تحقیق کار اور منصوبہ ساز کے بیک وقت چلنے والے ورک فلو کا خاکہ۔*
 
 #### Python نفاذ کا تجزیہ
 
-`ConcurrentBuilder` اس پیٹرن کی تخلیق کو آسان بناتا ہے۔ آپ بس شامل ایجنٹس کی فہرست دیتے ہیں، اور بلڈر خود بخود ضروری فین آؤٹ اور فین اِن لاجک بناتا ہے۔
+نوٹ بک ایک ہی درخواست دونوں ایجنٹس کو بھیجنے کے لیے `InputDispatcher` ایگزیکیوٹر استعمال کرتی ہے۔ `WorkflowBuilder` پھر اس پیغام کو fan-out کرتا ہے اور دونوں ایجنٹس کو آؤٹ پٹ ایگزیکیوٹرز مقرر کرتا ہے:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder فین آؤٹ/فین ان لاجک کو سنبھالتا ہے
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# ورک فلو چلائیں
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-فریم ورک یقینی بناتا ہے کہ `research_agent` اور `plan_agent` متوازی طور پر چلیں، اور ان کے حتمی نتائج فہرست میں جمع کیے جائیں۔
+دونوں ایجنٹس اصل درخواست الگ الگ وصول کرتے ہیں۔ منصوبہ ساز اس درخواست سے سفر کا پروگرام بناتا ہے؛ اس گراف میں وہ تحقیق کار کا جواب استعمال نہیں کر سکتا۔ ہر جواب کو اس کے `event.executor_id` کے ساتھ شناخت کرنے کے لیے ورک فلو کے آؤٹ پٹ ایونٹس اسٹریم کریں؛ تکمیل کی ترتیب مختلف ہو سکتی ہے، اس لیے جواب کی پوزیشن کی بنیاد پر کوئی مطلب اخذ نہ کریں۔
 
-#### .NET (C#) نفاذ کا تجزیہ
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-.NET میں، اس پیٹرن کے لیے زیادہ واضح تعریف کی ضرورت ہوتی ہے۔ کسٹم ایگزیکیوٹرز (`ConcurrentStartExecutor` اور `ConcurrentAggregationExecutor`) کو فین آؤٹ اور فین اِن لاجک کے لیے تخلیق کیا جاتا ہے۔
+اگر منصوبہ ساز کے لیے تحقیق کار کے نتائج استعمال کرنا ضروری ہو، تو fan-out کی بجائے ایک ترتیبی ایج استعمال کریں:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+ترتیبی گراف، منصوبہ ساز کے چلنے سے پہلے تحقیق کار کا آؤٹ پٹ اسے بھیجتا ہے۔ اس پیٹرن کے لیے [ترتیبی ورک فلو کی مثال](#case-2-multi-step-sequential-workflow) دیکھیں۔
+
+#### .NET (C\#) نفاذ کا تجزیہ
+
+.NET میں، اس پیٹرن کے لیے زیادہ واضح تعریف درکار ہے۔ fan-out اور fan-in کی منطق سنبھالنے کے لیے حسبِ ضرورت ایگزیکیوٹرز (`ConcurrentStartExecutor` اور `ConcurrentAggregationExecutor`) بنائے جاتے ہیں۔
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -251,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,19 +304,19 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-اس کے بعد `WorkflowBuilder` ان کسٹم ایگزیکیوٹرز اور ایجنٹس کے ساتھ گراف بنانے کے لیے `AddFanOutEdge` اور `AddFanInEdge` استعمال کرتا ہے۔
+اس کے بعد `WorkflowBuilder`، ان حسبِ ضرورت ایگزیکیوٹرز اور ایجنٹس کے ساتھ گراف بنانے کے لیے `AddFanOutEdge` اور `AddFanInBarrierEdge` استعمال کرتا ہے۔
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### کیس 4: مشروط ورک فلو
+### مثال 4: مشروط ورک فلو
 
 مشروط ورک فلو شاخ دار منطق متعارف کراتے ہیں، جس سے نظام درمیانی نتائج کی بنیاد پر مختلف راستے اختیار کر سکتا ہے۔
 
@@ -297,37 +324,37 @@ var workflow = new WorkflowBuilder(startExecutor)
 
 یہ ورک فلو ایک تکنیکی ٹیوٹوریل کی تخلیق اور اشاعت کو خودکار بناتا ہے۔
 
-1.  **Evangelist-Agent**: دی گئی خاکہ اور URLs کی بنیاد پر ٹیوٹوریل کا مسودہ لکھتا ہے۔
-2.  **ContentReviewer-Agent**: مسودہ کا جائزہ لیتا ہے۔ چیک کرتا ہے کہ لفظوں کی تعداد 200 سے زیادہ ہو۔
-3.  **Conditional Branch**:
-      * **اگر منظور ہو (`Yes`)**: ورک فلو `Publisher-Agent` کی طرف بڑھتا ہے۔
-      * **اگر مسترد ہو (`No`)**: ورک فلو رک جاتا ہے اور مستردگی کی وجہ بتاتا ہے۔
-4.  **Publisher-Agent**: اگر مسودہ منظور ہو، یہ ایجنٹ مواد کو مارک ڈاؤن فائل میں محفوظ کرتا ہے۔
+1.  **ایونجلسٹ ایجنٹ**: دیے گئے خاکے اور URLs کی بنیاد پر ٹیوٹوریل کا مسودہ لکھتا ہے۔
+2.  **مواد کا جائزہ لینے والا ایجنٹ**: مسودے کا جائزہ لیتا ہے۔ یہ دیکھتا ہے کہ آیا الفاظ کی تعداد 200 سے زیادہ ہے۔
+3.  **مشروط شاخ**:
+      * **منظور ہونے پر (`Yes`)**: ورک فلو `Publisher-Agent` کی طرف آگے بڑھتا ہے۔
+      * **مسترد ہونے پر (`No`)**: ورک فلو رک جاتا ہے اور مسترد کیے جانے کی وجہ آؤٹ پٹ کرتا ہے۔
+4.  **پبلشر ایجنٹ**: اگر مسودہ منظور ہو جائے، تو یہ ایجنٹ مواد کو Markdown فائل میں محفوظ کرتا ہے۔
 
 #### Python نفاذ کا تجزیہ
 
-اس مثال میں `select_targets` نامی کسٹم فنکشن استعمال ہوتا ہے جو مشروط منطق کو نافذ کرتا ہے۔ یہ فنکشن `add_multi_selection_edge_group` کو دیا جاتا ہے اور `review_result` فیلڈ کی بنیاد پر ورک فلو کو ہدایت دیتا ہے۔
+یہ مثال مشروط منطق نافذ کرنے کے لیے ایک حسبِ ضرورت فنکشن، `select_targets`، استعمال کرتی ہے۔ یہ فنکشن `add_multi_selection_edge_group` کو دیا جاتا ہے اور جائزہ لینے والے کے آؤٹ پٹ میں موجود `review_result` فیلڈ کی بنیاد پر ورک فلو کی سمت متعین کرتا ہے۔
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# یہ فنکشن جائزہ کے نتیجے کی بنیاد پر اگلا قدم طے کرتا ہے
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # اگر منظور ہو جائے تو 'save_draft' ایگزیکیوٹر کی طرف بڑھیں
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # اگر مسترد ہو جائے تو ناکامی کی رپورٹنگ کے لیے 'handle_review' ایگزیکیوٹر کی طرف بڑھیں
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# ورک فلو بلڈر راؤٹنگ کے لیے سیلیکشن فنکشن استعمال کرتا ہے
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # ملٹی سیلیکشن ایج مشروط منطق کو نافذ کرتا ہے
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -338,34 +365,31 @@ workflow = (
 )
 ```
 
-کسٹم ایگزیکیوٹرز جیسے `to_reviewer_result` ایجنٹس کے JSON آؤٹ پٹ کو پارس کرتے ہیں اور اسے مضبوط قسم کے آبجیکٹس میں تبدیل کرتے ہیں تاکہ انتخابی فنکشن جانچ سکے۔
+`to_reviewer_result` جیسے حسبِ ضرورت ایگزیکیوٹرز ایجنٹس کے JSON آؤٹ پٹ کو پارس کرنے اور اسے مضبوط قسم کے آبجیکٹس میں تبدیل کرنے کے لیے استعمال ہوتے ہیں، جن کا انتخابی فنکشن معائنہ کر سکتا ہے۔
 
-#### .NET (C#) نفاذ کا تجزیہ
+#### .NET (C\#) نفاذ کا تجزیہ
 
-.NET ورژن اسی طرح کے نقطہ نظر کا استعمال کرتا ہے ایک کنڈیشن فنکشن کے ساتھ۔ `Func<object?, bool>` تعریف کی جاتی ہے تاکہ `ReviewResult` آبجیکٹ کی `Result` پراپرٹی کی جانچ کی جا سکے۔
+.NET میں، مسودہ نگار ایک پروجیکٹ کے Grounding with Bing Search کنکشن کا استعمال کرتا ہے۔ جائزہ لینے والے کا structured response ایک `ReviewResult` بن جاتا ہے؛ ٹائپ شدہ ایج کی شرائط Code Interpreter پبلشر یا نظرِ ثانی کے نوٹس کا انتخاب کرتی ہیں۔
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-`AddEdge` میتھڈ کے `condition` پیرامیٹر سے `WorkflowBuilder` کو شاخ دار راستہ بنانے کی اجازت ملتی ہے۔ ورک فلو صرف اس کنارہ کی پیروی کرے گا جو `publishExecutor` کی طرف ہے اگر شرط `GetCondition(expectedResult: "Yes")` درست ہو۔ ورنہ یہ `sendReviewerExecutor` کی طرف جائے گا۔
+صرف `Yes`، `publishExecutor` تک پہنچتا ہے؛ `No` نظرِ ثانی کے لیے وجہ اور مسودہ واپس بھیجتا ہے۔ جائزہ لینے والا ایگزیکیوٹر کسی بھی دوسری قدر کو مسترد کر دیتا ہے۔
 
-## اختتامیہ
+## نتیجہ
 
-مائیکروسافٹ ایجنٹ فریم ورک ورک فلو پیچیدہ، ملٹی ایجنٹ سسٹمز کے آرکیسٹریشن کے لیے ایک مضبوط اور لچکدار بنیاد فراہم کرتا ہے۔ اس کے گراف پر مبنی فن تعمیر اور بنیادی اجزاء کا فائدہ اٹھاتے ہوئے، ڈیولپرز Python اور .NET دونوں میں پیچیدہ ورک فلو ڈیزائن اور نفاذ کر سکتے ہیں۔ چاہے آپ کی ایپلیکیشن کو سادہ تسلسلی پراسیسنگ، متوازی اجرا، یا متحرک مشروط منطق کی ضرورت ہو، فریم ورک AI پر مبنی طاقتور، اسکیل ایبل، اور ٹائپ-سیف حل تیار کرنے کے آلات فراہم کرتا ہے۔
+Microsoft Agent Framework Workflow پیچیدہ ملٹی ایجنٹ سسٹمز کی آرکیسٹریشن کے لیے ایک مضبوط اور لچک دار بنیاد فراہم کرتا ہے۔ اس کے گراف پر مبنی آرکیٹیکچر اور بنیادی اجزا سے فائدہ اٹھا کر، ڈویلپرز Python اور .NET دونوں میں جدید ورک فلو ڈیزائن اور نافذ کر سکتے ہیں۔ چاہے آپ کی ایپلی کیشن کو سادہ ترتیبی پروسیسنگ، متوازی عمل درآمد، یا متحرک مشروط منطق درکار ہو، یہ فریم ورک طاقتور، قابلِ توسیع اور type-safe، AI سے تقویت یافتہ حل بنانے کے لیے درکار ٹولز فراہم کرتا ہے۔
 
 ---
 

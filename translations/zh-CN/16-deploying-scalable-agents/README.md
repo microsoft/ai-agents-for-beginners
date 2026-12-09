@@ -1,90 +1,92 @@
-# 使用 Microsoft Foundry 部署可扩展代理
+# 使用 Microsoft Foundry 部署可扩展智能体
 
-![部署可扩展代理](../../../translated_images/zh-CN/lesson-16-thumbnail.d78cace536bc5d50.webp)
+![部署可扩展智能体](../../../translated_images/zh-CN/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-到目前为止，您已经构建了在笔记本中运行、由 `az login` 和少量环境变量驱动的笔记本电脑上的代理。这正是学习的正确方式。但是，这并不是数千客户凌晨 3 点依赖的代理的正确运行方式。
+到目前为止，在本课程中，你已经构建了在笔记本电脑上运行、位于笔记本中，并由 `az login` 和少量环境变量驱动的智能体。这正是学习的正确方式。但对于凌晨 3 点有数千名客户依赖的智能体来说，这并不是正确的运行方式。
 
-本课主题是 "在我机器上能运行" 和 "在生产环境中可靠且经济地运行" 之间的差距。我们通过使用 **Microsoft Foundry** 和 **Microsoft Foundry 代理服务** 来弥合这一差距，并通过构建一个真实的客户支持代理实现多种工具、检索、记忆、评估和监控功能。
+本课将讲解如何跨越“在我的机器上能运行”和“在生产环境中可靠且经济地运行”之间的差距。我们将使用 **Microsoft Foundry** 和 **Microsoft Foundry Agent Service**, 来弥合这一差距，方法是构建一个配备工具、检索、记忆、评估和监控功能的真实客户支持智能体。
 
 ## 简介
 
 本课将涵盖：
 
-- <strong>原型代理</strong> 与 <strong>部署代理</strong> 的区别，以及为何过渡主要是关于模型周围的所有部分。
-- 代理的 <strong>部署模式</strong>：客户端托管、服务托管（托管代理）及工作流编排。
-- Microsoft Foundry 上的 <strong>代理生命周期</strong> — 创建、版本、部署、评估、观察、退役。
-- <strong>扩展策略</strong>：模型路由、缓存、并发和无状态设计。
-- 使用 OpenTelemetry 和 Foundry 跟踪的 <strong>可观察性</strong>。
-- 通过模型选择、路由和评估门实现的 <strong>成本优化</strong>。
-- <strong>企业考量</strong>：治理、人类审批，以及安全运行 MCP 服务器于生产环境。
+- 了解 <strong>原型智能体</strong> 与 <strong>已部署智能体</strong>, 之间的区别，以及为什么转变的重点主要在于 <em>模型</em> 周边的一切。
+- <strong>智能体部署模式</strong> ：客户端托管、服务托管 (托管智能体)以及工作流编排。
+- Microsoft Foundry 上的 <strong>智能体生命周期</strong> ——创建、版本管理、部署、评估、观测、退役。
+- <strong>扩展策略</strong>: 模型路由、缓存、并发和无状态设计。
+- <strong>可观测性</strong> ：使用 OpenTelemetry 和 Foundry 跟踪。
+- <strong>成本优化</strong> ：通过模型选择、路由和评估门禁实现。
+- <strong>企业注意事项</strong>: ：治理、人工审批，以及在生产环境中安全运行 MCP 服务器。
 
 ## 学习目标
 
-完成本课后，您将学会：
+完成本课后，你将了解如何：
 
-- 针对特定代理工作负载选择正确的部署模式。
-- 将代理部署到 Microsoft Foundry Agent 服务，使其具备版本控制、治理和可观察性。
-- 为代理添加追踪并配置评估管道，在每次发布前执行。
-- 应用模型路由和缓存以控制大规模下的延迟和成本。
-- 为高风险操作添加人工审批门并以生产安全方式集成 MCP 服务器。
+- 为给定的智能体工作负载选择合适的部署模式。
+- 将智能体部署到 Microsoft Foundry Agent Service，使其具备版本管理、治理和可观测性。
+- 为智能体添加跟踪功能，并接入一个在每次发布前运行的评估流水线。
+- 应用模型路由和缓存，在大规模运行时控制延迟和成本。
+- 为高风险操作添加人工审批门，并以安全的生产方式集成 MCP 服务器。
 
-## 先决条件
+## 先修条件
 
-本课假设您已经完成之前的课程，并熟悉：
+本课假设你已完成前面的课程，并熟悉以下内容：
 
-- 使用 [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) 构建代理（第 14 课）。
-- [工具使用](../04-tool-use/README.md)（第 4 课）与 [Agentic RAG](../05-agentic-rag/README.md)（第 5 课）。
-- [代理记忆](../13-agent-memory/README.md)（第 13 课）和 [Agentic 协议 / MCP](../11-agentic-protocols/README.md)（第 11 课）。
-- [可观察性与评估](../10-ai-agents-production/README.md)（第 10 课）— 本课直接建立在其基础上。
+- 使用 [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (第 14 课).
+- [工具使用](../04-tool-use/README.md) (第 4 课) 和 [智能体 RAG](../05-agentic-rag/README.md) (第 5 课).
+- [智能体记忆](../13-agent-memory/README.md) (第 13 课) 和 [智能体协议 / MCP](../11-agentic-protocols/README.md) (第 11 课).
+- [可观测性与评估](../10-ai-agents-production/README.md) (第 10 课) ——本课将直接以此为基础展开。
 
-您还需要：
+你还需要：
 
-- <strong>Azure 订阅</strong>和至少部署了一个聊天模型的 **Microsoft Foundry 项目**。
-- 已认证的 **Azure CLI** (`az login`)。
-- Python 3.12+ 及仓库中的包 [`requirements.txt`](../../../requirements.txt)。
+- 一个 **Azure 订阅** 以及一个 **Microsoft Foundry 项目** 其中至少部署了一个聊天模型。
+- 已登录到该项目所在目录的 **Azure CLI** ，并且在项目中拥有 **Foundry User** 角色。请按照 [课程设置和登录检查](../00-course-setup/README.md#verify-your-setup).
+- Python 3.12+，以及存储库中的软件包 [`requirements.txt`](../../../requirements.txt).
 
-## 从原型到生产：实际改变了什么
+整个笔记本只需一个部署和内存中的策略数据。若要尝试两个路由层级，请将 `AZURE_AI_SMALL_MODEL` 和 `AZURE_AI_LARGE_MODEL` 设置为同一项目中的实际部署名称。若要选择使用 Azure AI Search，请同时提供 `AZURE_SEARCH_SERVICE_ENDPOINT` 以及只读查询密钥，填入 `AZURE_SEARCH_API_KEY`。现有索引 (`contoso-policies`或 `AZURE_SEARCH_INDEX_NAME`) 必须包含可搜索的策略文本，并在可检索的 `content` 字段中返回这些文本。笔记本会查询索引，但不会创建或填充索引。
 
-原型代理和生产代理共享相同的核心循环 —— 推理、调用工具、响应。变化的是包裹着这个循环的所有内容。模型可能只占生产代理的 20%，其余 80% 是操作骨架。
+## 从原型到生产环境：究竟有哪些变化
 
-| 关注点 | 原型 | 生产 |
+原型智能体和生产智能体共享相同的核心循环——推理、调用工具、作出响应。变化的是围绕这个循环的一切。模型或许只占生产智能体的 20%；其余 80% 都是运营支撑结构。
+
+| 关注点 | 原型 | 生产环境 |
 | --- | --- | --- |
-| <strong>托管方式</strong> | 在您的笔记本中运行 | 作为托管服务运行，带版本控制与发布 |
-| <strong>身份</strong> | 您的 `az login` 令牌 | 具有限定范围 RBAC 的托管身份 |
-| <strong>状态</strong> | 内存中，重启丢失 | 外部存储（线程存储，记忆服务） |
-| <strong>失败处理</strong> | 您看到回溯信息 | 重试、回退、死信、告警 |
-| <strong>成本</strong> | “几分钱” | 按请求跟踪，路由，缓存，预算控制 |
-| <strong>质量</strong> | 您人工检查输出 | 自动化评估每次发布前 |
-| <strong>信任</strong> | 您批准每个操作 | 针对高风险操作的策略和人类审查 |
+| <strong>托管</strong> | 在笔记本中运行 | 作为托管服务运行，具有版本管理并可逐步推出 |
+| <strong>身份</strong> | 你的 `az login` 令牌 | 具有范围限制的 RBAC 的托管标识 |
+| <strong>状态</strong> | 存储在内存中，重启后丢失 | 外部化存储 (线程存储、记忆服务) |
+| <strong>故障</strong> | 你会看到回溯信息 | 重试、回退、死信处理、警报 |
+| <strong>成本</strong> | “才几分钱” | 按请求跟踪、路由、缓存和预算管理 |
+| <strong>质量</strong> | 你凭肉眼检查输出 | 每次发布前自动评估 |
+| <strong>信任</strong> | 你批准每一项操作 | 对高风险操作采用策略控制和人在环路 |
 
-请记住此表，下面每个章节对应其中一行。
+请记住这张表。以下每个部分都对应其中一行。
 
-## 代理部署模式
+## 智能体部署模式
 
-有三种模式常常组合使用。
+你将使用三种模式，而且通常会组合使用。
 
-在选择生产运行时之前，请参考[第 02 课中 Microsoft 代理类型一览](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)进行比较。当模型、指令和工具足够时，选择 Foundry 提示代理；当您需要自己的框架、状态、中间件或多代理编排时，选择托管代理。带有 Microsoft Copilot harness（预览版）的提示代理增加了托管的多步骤文件、工具和技能工作，但微软不建议将此预览版用于生产负载。该 harness 是提示代理的运行时选项，而非独立的代理类型。
+选择生产运行时之前，请比较 [第 02 课中的 Microsoft 智能体类型一览](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)。如果模型、指令和工具已足够，可选择 Foundry 提示智能体；如果需要自己的框架、状态、中间件或多智能体编排，则可选择托管智能体。使用 Microsoft Copilot 执行框架的提示智能体 (预览版) 增加了托管式的多步骤文件、工具和技能处理，但 Microsoft 不建议在生产工作负载中使用此预览版。执行框架是提示智能体的一种运行时选择，并非独立的智能体类型。
 
-### 1. 客户端托管代理
+### 1. 客户端托管智能体
 
-代理对象存在于<em>您的</em>应用进程中。代码直接调用模型提供者；推理循环在您的服务中运行。这是之前所有课程所做的方式。
+智能体对象位于 <em>你的</em> 应用程序进程中。你的代码直接调用模型提供商；推理循环在你的服务中运行。此前每一课都是这样做的。
 
-- <strong>适用场景</strong> 需要完全控制循环、自定义中间件，或将代理嵌入现有后端时。
-- <strong>权衡</strong>：您需要自行负责扩展、状态和弹性。
+- <strong>适用场景</strong> 需要完全控制循环、使用自定义中间件，或要将智能体嵌入现有后端时。
+- <strong>权衡</strong>: 扩展、状态和弹性都由你自行负责。
 
-### 2. 托管代理（Foundry Agent 服务）
+### 2. 托管智能体 (Foundry Agent Service)
 
-将您自己的代理代码和框架打包到容器中。您的代码负责推理循环和编排；Foundry 运行容器并提供端点、身份、扩展和可观测性。这与提示代理不同，后者中 Foundry 也负责编排。
+将自己的智能体代码和框架打包到容器中。你的代码负责推理循环和编排；Foundry 运行容器并提供终结点、身份、扩展和可观测性。这不同于提示智能体，后者的编排也由 Foundry 负责。
 
-- <strong>适用场景</strong> 当您需要自己的框架、状态、中间件或多代理编排，并且由 Foundry 托管。
-- <strong>权衡</strong>：尽管 Foundry 管理托管，您仍需维护代理逻辑和依赖项。
+- <strong>适用场景</strong> 需要自己的框架、状态、中间件或多智能体编排，同时使用 Foundry 托管服务时。
+- <strong>权衡</strong>: 即使 Foundry 管理托管，你仍需维护智能体逻辑及其依赖项。
 
-### 3. 代理工作流
+### 3. 智能体工作流
 
-多个代理（及工具）组合成带显式控制流的图——顺序步骤、分支、人工审批节点和可暂停恢复的持久检查点。这是 Microsoft Agent Framework **Workflows** 功能在部署规模上的应用。
+多个智能体 (和工具) 通过明确的控制流组合成图——包括顺序步骤、分支、人工审批节点，以及可暂停和恢复的持久检查点。这是 Microsoft Agent Framework 的 <strong>工作流</strong> 能力在部署规模上的应用。
 
-- <strong>适用场景</strong> 单个任务跨多个专用代理或需要中间审批步骤时。
-- <strong>权衡</strong>：更多移动部件，需要编排级别的可观察性。
+- <strong>适用场景</strong> 单个任务涉及多个专用智能体，或需要在流程中途进行审批时。
+- <strong>权衡</strong>: 组件更多；需要工作流编排层面的可观测性。
 
 ```mermaid
 flowchart TB
@@ -103,9 +105,9 @@ flowchart TB
     end
 ```
 
-## Microsoft Foundry 上的代理生命周期
+## Microsoft Foundry 上的智能体生命周期
 
-部署代理不是一次性 `push`，而是一个循环，其非常类似软件发布周期，因为它本质上就是这样。
+部署智能体并不是一次性的 `push`操作。它是一个循环，与软件发布周期非常相似，因为它本质上就是软件发布周期。
 
 ```mermaid
 flowchart LR
@@ -119,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-关键理念，继承自 [第 10 课](../10-ai-agents-production/README.md)：**离线评估是门槛，不是事后考虑。** 新代理版本只有通过评估门槛才发布。在线可观察性随后将真实世界失败反馈到离线测试集中。这就是整个循环。
+这个关键理念沿用了 [第 10 课](../10-ai-agents-production/README.md): **的内容：离线评估是门禁，而不是事后补充.** 除非新版本的智能体通过你的评估阈值，否则不会发布。在线可观测性随后会将真实世界中的故障反馈到离线测试集中。这就是完整的循环。
 
 ## 扩展策略
 
-扩展代理不同于扩展无状态 Web API，因为每个请求可能触发多次昂贵的模型与工具调用。有四种技术承担主要负载。
+扩展智能体不同于扩展无状态 Web API，因为每个请求都可能触发多次昂贵的模型和工具调用。四种技术可以解决大部分扩展问题。
 
-**无状态请求处理。** 保持进程内不存储每用户状态。会话线程持久化至 Foundry 线程存储或记忆服务，这样任何实例都能处理任何请求。这是水平扩展的关键——增加实例，无需粘性会话。
+**无状态请求处理.** 不要在进程内存中保留任何用户状态。将对话线程持久化到 Foundry 线程存储或记忆服务中，这样任何实例都能处理任何请求。这使你可以水平扩展——增加实例，而无需粘性会话。
 
-**模型路由。** 不是每个请求都需要您最强大（且最昂贵）的模型。把简单请求——意图分类、简短事实回答——路由给小型、快速模型，专门推理留给大型模型。Foundry 的 <strong>模型路由器</strong> 可自动实现，或者您可自行实现轻量级分类器。您将在实验中构建 DIY 版本。
+**模型路由.** 并非每个请求都需要能力最强、 (价格最高的) 模型。将简单请求——意图分类、简短的事实性回答——路由到小型快速模型，并将大型模型留给真正需要推理的请求。Foundry 的 **Model Router** 可以帮你完成这项工作，你也可以自己实现一个轻量级分类器。你将在实验中构建 DIY 版本。
 
-**响应缓存。** 许多支持查询高度相似（“如何重置密码？”）。缓存常见问题答案，直接返回无需调用模型。即便是适度的缓存命中率也能显著降低成本和延迟。
+**响应缓存.** 许多支持查询都大同小异 (“如何重置密码？”)。缓存常见问题的答案，无需调用模型即可直接返回。即使缓存命中率不高，也能显著降低成本和延迟。
 
-**并发与背压。** 模型提供商有速率限制。限制并发数，使用指数回退重试，优雅失败（排队的“我们正在处理”响应比 500 错误好）。
+**并发和背压.** 模型提供商设有速率限制。控制并发量，使用带指数退避的重试，并优雅地处理失败 (排队后回复“我们正在处理”，也胜过返回 500 错误).
 
 ```mermaid
 flowchart LR
@@ -145,13 +147,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## 生产中的可观察性
+## 生产环境中的可观测性
 
-看不到便无法运营。如第10课讲述，Microsoft Agent Framework 天生支持 **OpenTelemetry** 跟踪 —— 每一次模型调用、工具调用和编排步骤都是一个跨度。生产中您将这些跨度导出到 Microsoft Foundry（或任意 OTel 兼容后端），从而：
+看不到就无法运维。正如第 10 课所述，Microsoft Agent Framework 会原生发出 **OpenTelemetry** 跟踪——每次模型调用、工具调用和编排步骤都会成为一个 span。在生产环境中，你可以将这些 span 导出到 Microsoft Foundry (或任何兼容 OTel 的后端) 以便：
 
-- 跟踪单个客户投诉跨所有模型和工具调用的全过程。
-- 观察各请求的 p50/p95 延迟和成本趋势。
-- 在用户（或财务团队）察觉之前警报错误率峰值和成本异常。
+- 端到端跟踪单个客户投诉，涵盖每次模型调用和工具调用。
+- 持续监控 p50/p95 延迟和每个请求的成本。
+- 在用户 (或财务团队) 察觉之前，就对错误率飙升和成本异常发出警报。
 
 ```python
 from agent_framework.observability import get_tracer
@@ -164,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-属性如 `customer.tier` 和 `routed.model` 是将一堆跟踪变成可回答问题的关键（“企业客户是否频繁被路由到小模型？”）。
+诸如 `customer.tier` 和 `routed.model` 之类的属性，能让大量跟踪数据变成可解答的问题 (“企业客户是否过于频繁地被路由到小型模型？”).
 
 ## 成本优化
 
-生产代理的主要成本来自令牌。有三个杠杆，按影响力排序：
+生产智能体的成本主要由令牌决定。以下三个杠杆按影响大小排序：
 
-1. **合理选型模型。** 通过评估门的精简模型几乎总比通过门的庞大模型便宜。用评估证明小模型够用，而非默认最大模型以保守。
-2. **依据复杂度路由。** 如上——仅为复杂推理请求付出大模型成本。
-3. **积极缓存。** 最便宜的模型调用是根本不调用。
+1. **选择合适规格的模型.** 能通过评估门禁的小型模型，几乎总是比同样能通过的大型模型便宜。使用评估来 <em>证明</em> 小型模型已经足够好，而不是出于谨慎默认选择最大的模型。
+2. **按复杂度路由.** 如上所述——只有需要大型模型推理的请求才支付大型模型的价格。
+3. **积极缓存.** 最便宜的模型调用，就是根本不必进行的那一次。
 
-评估门和成本控制是同一学科的两面：评估确定<em>质量底线</em>，路由和缓存保持成本尽可能接近该底线。
+评估门禁和成本控制是同一套实践的两个侧面：评估告诉你 <em>质量下限</em>, 路由和缓存则让你尽可能贴近该下限的 <em>成本</em> 水平。
 
 ## 企业部署注意事项
 
-**治理。** 托管代理继承 Foundry 的 RBAC、内容安全和审计日志。为每代理分配所需最小权限的托管身份——仅知识库的只读权限，票务 API 的限定权限，仅此而已。
+**治理.** 托管智能体会继承 Foundry 的 RBAC、内容安全和审核日志功能。为每个智能体分配一个仅具备所需最低权限的托管标识——对知识库只读访问、对票务 API 的范围受限访问，除此之外不授予更多权限。
 
-**人类在环。** 有些操作影响重大，不能全自动——如退款、删除账户、升级法律团队。Microsoft Agent Framework 支持 <strong>审批必需</strong> 工具：代理提出操作，执行暂停，人类审批或拒绝，工作流恢复。您在 [第 6 课](../06-building-trustworthy-agents/README.md) 见过原语；此处是真正部署。
+**人在环路.** 有些操作后果重大，不宜完全自动化——例如退款、删除账户或升级给法律团队处理。Microsoft Agent Framework 支持 <strong>需要审批的</strong> 工具：智能体提出操作建议后，执行暂停，由人工批准或拒绝，然后工作流恢复。你已在 [第 6 课](../06-building-trustworthy-agents/README.md)中了解过这一基本机制；现在要把它部署起来。
 
-**生产中的 MCP。** [MCP](../11-agentic-protocols/README.md) 让代理通过标准接口消费外部工具。生产环境中，视每个 MCP 服务器为不可信边界：固定服务器版本，用限定身份运行，验证输出，绝不暴露秘密。MCP 服务器依赖管理包含打补丁、审计及限流。
+**在生产环境中使用 MCP.** [MCP](../11-agentic-protocols/README.md) 允许智能体通过标准接口使用外部工具。在生产环境中，应将每个 MCP 服务器视为不可信边界：固定服务器版本，使用范围受限的身份运行，验证其输出，并且绝不向其暴露机密。MCP 服务器是一项依赖项，而依赖项需要打补丁、接受审计并进行速率限制。
 
 ```mermaid
 flowchart TB
@@ -207,24 +209,24 @@ flowchart TB
     end
 ```
 
-以上三个图——开发、部署、运行时——是同一代理生命的不同阶段。后续实验带您实际构建。
+这三张图——开发、部署、运行时——展示的是同一个智能体在其生命周期的三个阶段。接下来的实验将带你逐步构建它。
 
-## 实战实验：生产级客户支持代理
+## 动手实验：构建可用于生产的客户支持智能体
 
-打开 [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) 并完整完成。您将组装一个注重生产各方面的 **Contoso 客户支持代理**：
+打开 [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) 并从头到尾完成练习。你将构建一个具备所有生产环境所需功能的 **Contoso 客户支持智能体** ：
 
-1. <strong>工具调用</strong> — 查询订单状态并打开支持工单。
-2. **RAG** — 从知识库（Azure AI Search，带内存回退以支持无 Search 资源环境下运行）回答政策问题。
-3. <strong>记忆</strong> — 贯穿对话轮次记住客户。
-4. <strong>模型路由</strong> — 复杂度分类器决定请求用大模型或小模型。
-5. <strong>响应缓存</strong> — 重复问题使用缓存回答。
-6. <strong>人工审批</strong> — 超阈值退款等待人工确认。
-7. <strong>评估管道</strong> — 小型离线测试集为代理打分并作为发布门槛。
-8. <strong>可观察性</strong> — 每个请求的 OpenTelemetry 跟踪。
+1. <strong>工具调用</strong> ——查询订单状态并创建支持工单。
+2. **RAG** ——从知识库中回答策略相关问题 (使用 Azure AI Search，并提供内存回退方案，这样无需 Search 资源也能运行笔记本).
+3. <strong>记忆</strong> ——在多轮对话中记住客户信息。
+4. <strong>模型路由</strong> ——复杂度分类器会将每个请求路由到小型或大型模型。
+5. <strong>响应缓存</strong> ——从缓存中返回重复问题的答案。
+6. <strong>人工审批</strong> ——超过阈值的退款会暂停，等待人工签字批准。
+7. <strong>评估流水线</strong> ——使用小型离线测试集为智能体评分，并作为发布门禁。
+8. <strong>可观测性</strong> ——为每个请求添加 OpenTelemetry 跟踪。
 
-### 导览
+### 操作说明
 
-笔记本组织为每个生产关注点为一个完整可执行部分。核心是路由加缓存请求处理器：
+笔记本经过组织，将每项生产环境关注点安排为一个独立且可运行的部分。其核心是将路由与缓存结合起来的请求处理程序：
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -247,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-护航发布的评估门示例如下：
+用于保护发布的评估门禁如下所示：
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -261,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-仔细读每行——笔记本将原语设计得非常简洁，没有框架隐藏逻辑。
+逐行阅读——笔记本中的基本机制刻意保持精简，因此不会把任何内容隐藏在框架调用之后。
 
-## 使用冒烟测试验证已部署代理
+## 使用冒烟测试验证已部署的智能体
 
-上述评估门在线下对代理对象运行。代理作为托管代理部署后，您还需要一个更简单的检查：**部署的端点是否真能响应？**
+上面的评估门禁会在 <em>离线</em> 模式下针对你的智能体对象运行。将智能体部署为托管智能体后，你还需要再进行一项成本更低的检查： **已部署的终结点是否真的能够响应?**
 
-“成功部署”仅证明控制平面接受定义——不保证代理响应。缺失依赖、错误模型路由或过期连接能导致看似成功的部署却不返回结果。<strong>冒烟测试</strong>能在几秒内捕获此类问题，于每次部署自动运行，成本远低于完整评估。
+“成功”部署只能证明控制平面接受了定义，并不能证明代理能够响应。缺少依赖项、模型路由配置错误或连接已过期，都可能导致部署状态显示为绿色，却没有任何返回。 <strong>冒烟测试</strong> 能在每次部署时于几秒内发现这些问题，而且无需承担完整评估的成本。
 
-本仓库提供基于 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action 的即用型冒烟测试管道：
+此存储库提供了一条开箱即用的冒烟测试流水线，基于 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action 构建：
 
-- <strong>目录</strong> — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) 含 Contoso 支持代理的提示和断言（有据政策答案、订单查询、主题相关、多轮连续性）。其他课程代理目录与之并存——参见 [`tests/README.md`](../tests/README.md)。
-- <strong>工作流</strong> — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) 用 Azure OIDC 登录，并将每条提示 POST 到代理的 Responses 端点，任一断言失败则任务失败。
+- **Catalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) 包含 Contoso 支持代理的提示和断言 (有依据的政策回答、订单查询、保持主题相关，以及多轮对话线程的连续性)。其他课程代理的目录也放在相应位置——请参阅 [`tests/README.md`](../tests/README.md).
+- **Workflow** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) 使用 Azure OIDC 登录，并将每条提示 POST 到代理的 Responses 端点；任何断言未通过都会导致作业失败。
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -283,114 +285,114 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-在代理部署后，从 **Actions** 选项卡运行它，提供您的 Foundry 项目端点和代理名称。联合身份在 Foundry 项目范围内需要具有 **Azure AI 用户** 角色。把这些层级想象成金字塔：冒烟测试（可达且响应？）在每次部署时运行，离线评估（是否足够好以供发布？）在晋升前运行，在线评估（实际运行表现如何？）持续进行。
+代理部署完成后，可从 **Actions** 选项卡运行此流程，并提供 Foundry 项目端点和代理名称。联合身份会调用端点，但不会修改代理：为其授予 **Foundry Agent Consumer** 角色（授予代理本身，或授予项目以测试多个代理）。可以把这些层次想象成一座金字塔：冒烟测试检查 (是否可访问且能响应？) 每次部署时运行；离线评估检查 (是否足以发布？) 在晋级前运行；在线评估检查 (在实际使用中表现如何？) 并持续运行。
 
-## 知识检测
+## 知识测验
 
-在进入作业前测试你的理解。
+开始作业前，先检验你对内容的理解。
 
-**1. 生产代理中“大约多少比例是模型”，其余部分是什么？**
+**1. 生产级代理中，“模型”大约占多少？其余部分是什么?**
 
 <details>
 <summary>答案</summary>
 
-模型只是系统中的少数部分——通常引用为约20%。其余部分是操作骨架：托管和版本控制、身份和 RBAC、外部状态、故障处理、成本跟踪、评估和人工环节控制。上线生产主要是围绕推理循环构建所有内容。
+模型只是整个系统的一小部分——常见说法是约占 20%。其余部分是运行所需的骨架：托管与版本控制、身份与 RBAC、外部化状态、故障处理、成本跟踪、评估以及人在回路中的控制。迈向生产环境，主要是构建围绕 <em>推理循环</em> 的所有部分。
 </details>
 
-**2. 何时选择托管代理而非客户端托管代理？**
+**2. 什么时候应该选择托管代理，而不是由客户端托管的代理?**
 
 <details>
 <summary>答案</summary>
 
-当您希望保留自己的框架和推理循环，同时由 Foundry 管理容器托管、端点、扩展、身份和可观测性时，请选择托管代理。您仍需维护您的代码和依赖项。当代码需要保留在您自己的应用进程中时，选择客户端托管；当您也希望 Foundry 负责编排时，选择提示代理。
+如果你希望保留自己的框架和推理循环，同时由 Foundry 管理容器托管、端点、扩缩、身份和可观测性，就选择托管代理。你仍需维护自己的代码和依赖项。如果代码必须留在你自己的应用进程中，就选择客户端托管；如果希望 Foundry 也负责编排，则选择提示代理。
 </details>
 
-**3. 为什么可扩展代理必须在其自身进程内存中保持无状态？**
+**3. 为什么可扩缩的代理必须在自身进程内存中保持无状态?**
 
 <details>
 <summary>答案</summary>
 
-这样任何实例都可以处理任何请求，这允许无粘性会话的横向扩展。每用户的对话状态被外部化到线程存储或内存服务中。如果状态保存在进程内存中，重启时就会丢失，并且无法自由分配负载。
+这样任意实例都能处理任意请求，从而无需粘性会话即可横向扩缩。每个用户的对话状态会外部化到线程存储或记忆服务中。如果状态存放在进程内存中，重启时就会丢失，也无法自由分配负载。
 </details>
 
-**4. 模型路由解决什么问题，并且它与评估有什么关系？**
+**4. 模型路由解决了什么问题？它与评估有什么关系?**
 
 <details>
 <summary>答案</summary>
 
-路由将简单请求发送给小型、廉价且快速的模型，而将大型模型保留给真正的推理，从而控制延迟和成本。它与评估相关，因为评估证明小模型对于一类请求已经足够好——没有评估的路由是在猜测。
+路由会将简单请求发送给小型、低成本、快速的模型，并将大型模型留给真正需要推理的任务，从而同时控制延迟和成本。它与评估有关，因为评估能够 <em>证明</em> 小模型足以处理某一类请求——没有评估的路由只是在猜测。
 </details>
 
-**5. 什么是“评估闸门”，它在生命周期中处于什么位置？**
+**5. 什么是“评估门控”？它在生命周期中的哪个环节?**
 
 <details>
 <summary>答案</summary>
 
-评估闸门在新代理版本上执行离线测试集，除非通过率超过阈值，否则阻止部署。它位于生命周期中“版本”和“部署”之间，使质量成为发布的前提，而不是发布后才检查的内容。
+评估门控会针对新版本的代理运行一组离线测试，只有通过率达到阈值才允许部署。它位于生命周期中“版本”和“部署”之间，让质量成为发布的前提，而不是发布后才检查的事项。
 </details>
 
-**6. 为什么 MCP 服务器在生产环境中应被视为不可信边界？**
+**6. 为什么在生产环境中应将 MCP 服务器视为不可信边界?**
 
 <details>
 <summary>答案</summary>
 
-因为它是代理调用的外部依赖。你应该固定其版本，使用带范围的身份运行，验证其输出，限制速率，并且绝不向它暴露密钥——这与对待任何第三方依赖的原则相同。其输出流入代理的推理流程，因此未经验证的信任是安全风险。
+因为它是代理会调用的外部依赖项。你应固定其版本、使用权限受限的身份运行它、验证其输出、限制其速率，并且绝不向其暴露机密——对待它的方式应与对待任何第三方依赖项一样。它的输出会进入代理的推理过程，因此未经验证便信任它会带来安全风险。
 </details>
 
-**7. 通常对生产代理成本影响最大的单个改动是什么，为什么？**
+**7. 哪一项单独的改动通常对生产代理成本影响最大？为什么?**
 
 <details>
 <summary>答案</summary>
 
-合理选型模型——使用通过评估闸门的最小模型。成本主要由令牌决定，满足质量标准的小模型几乎总比大模型便宜。缓存和路由可以进一步降低成本，但选择合适的基础模型是最大的第一阶影响。
+为模型选择合适的规格——使用仍能通过评估门控的最小模型。成本主要由 token 数量决定，而满足质量标准的小模型几乎总是比大模型便宜。缓存和路由还能进一步降低成本，但选择合适的基础模型带来的首要影响最大。
 </details>
 
-**8. 像 `customer.tier` 和 `routed.model` 这样的 span 属性在可观测性中扮演什么角色？**
+**8. 等 span 属性 `customer.tier` 和 `routed.model` 在可观测性中发挥什么作用?**
 
 <details>
 <summary>答案</summary>
 
-它们把原始跟踪转换为可回答的业务问题。没有属性时只有一堆 span；有了它们，你可以问“企业客户是否过于频繁地被路由到小模型？”或“哪个模型处理了我们最慢的请求？”属性是按对运营重要的维度对遥测数据切片的方式。
+它们能将原始追踪数据转化为可回答的业务问题。没有属性时，你看到的只是一片 span；有了属性，你就可以询问“企业客户是否过于频繁地被路由到小模型？”或“哪个模型处理的请求最慢？”属性让你能按运营中重要的维度对遥测数据进行切片分析。
 </details>
 
 ## 作业
 
-以实验中的客户支持代理为基础，加固它以满足特定场景：**某 SaaS 公司的订阅计费支持代理。**
+将实验中的客户支持代理针对一个特定场景进行强化： **一家 SaaS 公司的订阅账单支持代理.**
 
-你的提交应该包括：
+提交内容应包括：
 
-1. <strong>替换工具</strong>，改用与计费相关的工具：`get_subscription_status`、`get_invoice` 和 `issue_credit`（50 美元以上的积分需人批准）。
-2. **添加三份 RAG 文档**，涵盖公司的退款政策、计费周期和取消政策。
-3. <strong>扩展评估集</strong>至至少八个案例，其中至少两个<em>应当</em>触发人工审批路径，并确认评估闸门能正确通过或阻止。
-4. <strong>添加一个成本报告</strong>：通过代理运行十个混合查询后，打印有多少请求转到了小模型，多少请求转到了大模型，以及多少请求由缓存服务。
+1. <strong>替换工具</strong> ，改为与账单相关的工具： `get_subscription_status`, `get_invoice`以及 `issue_credit` (超过以下额度的额度返还 $50 必须经人工审批).
+2. **添加三份 RAG 文档** 涵盖公司的退款政策、账单周期和取消政策。
+3. <strong>将评估集扩展</strong> 到至少八个案例，其中至少两个 <em>应该</em> 触发人工审批流程，并确认评估门控能够正确通过或失败。
+4. <strong>添加一份成本报告</strong>: 在代理中运行十个混合查询后，打印发送到小模型的数量、发送到大模型的数量，以及由缓存提供服务的数量。
 
-用一个简短段落（markdown 单元格中）说明你选择了哪条模型路由规则，以及如何用实际流量验证它。没有唯一正确答案——评估重点是生产相关问题是否合理衔接。
+写一段简短文字 (放在 Markdown 单元格中) 说明你选择了哪条模型路由规则，以及如何用真实流量验证它。没有唯一正确的答案——评估将看你是否把各项生产环境考量连贯地整合起来。
 
 ## 总结
 
-本课你用 Microsoft Foundry 将代理从原型推向生产：
+本课程中，你使用 Microsoft Foundry 将代理从原型推进到了生产环境：
 
-- 上线生产主要是构建模型周围的<strong>操作骨架</strong>——托管、身份、状态、故障处理、成本、质量和信任。
-- 学会了三种<strong>部署模式</strong>——客户端托管、托管代理和代理工作流——以及各自适用场景。
-- 理解了<strong>代理生命周期</strong>，离线<strong>评估作为发布闸门</strong>，在线可观测性将故障反馈到测试集。
-- 应用了<strong>扩展策略</strong>——无状态设计、模型路由、缓存和有限并发——并联系到<strong>成本优化</strong>。
-- 接入了<strong>企业管控</strong>：RBAC、人工环节审批和生产安全的 MCP 集成。
-- 构建了一个<strong>生产就绪的客户支持代理</strong>，把这些所有关注点统一到可运行代码中。
+- 迈向生产环境，主要是构建模型周围的 <strong>运行骨架</strong> ——托管、身份、状态、故障处理、成本、质量和信任。
+- 你了解了三种 <strong>部署模式</strong> ——客户端托管、托管代理和代理工作流——以及各自适用的场景。
+- 你梳理了 <strong>代理生命周期</strong>, ，其中离线 <strong>评估充当发布门控</strong> ，在线可观测性则将故障反馈到测试集中。
+- 你应用了 <strong>扩缩策略</strong> ——无状态设计、模型路由、缓存和受限并发——并将它们与 <strong>成本优化</strong>.
+- 你接入了 <strong>企业级控制</strong>: RBAC、人在回路中的审批，以及适用于生产环境的安全 MCP 集成。
+- 你构建了一个 <strong>可用于生产环境的客户支持代理</strong> 通过可运行的代码将上述各项考量整合在一起。
 
-下一课走相反路线：不是将代理扩展到云端，而是将它们<em>缩小</em>到单个开发者机器并完全本地运行。
+下一课将踏上相反的旅程：你不会把代理扩展到云端，而是会将它们带回 <em>本地</em> 开发者机器，并完全在本地运行。
 
-## 相关资源
+## 其他资源
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry 文档</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Microsoft Foundry 代理服务概览</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry 文档</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service 概览</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Microsoft Foundry 中的模型路由器</a>
-- <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI 搜索</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Microsoft Foundry 中的模型路由器</a>
+- <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
-- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI 冒烟测试 GitHub Action</a>
-- <a href="https://modelcontextprotocol.io/" target="_blank">模型上下文协议 (MCP)</a>
+- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
+- <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 
-## 前一课
+## 上一课
 
 [构建计算机使用代理 (CUA)](../15-browser-use/README.md)
 

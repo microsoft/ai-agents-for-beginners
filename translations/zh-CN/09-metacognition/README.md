@@ -1,95 +1,97 @@
 [![多智能体设计](../../../translated_images/zh-CN/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(点击上方图片查看本课视频)_
-# AI 代理中的元认知
+> _(点击上方图片观看本课视频)_
+# AI 智能体中的元认知
 
-## 介绍
+## 简介
 
-欢迎来到关于 AI 代理中元认知的课程！本章节针对对 AI 代理如何思考自身思维过程好奇的初学者设计。完成本课后，您将理解关键概念，并配备实际示例，用于在 AI 代理设计中应用元认知。
+[Python notebook](./code_samples/09-python-agent-framework.ipynb) 在 Foundry 项目中运行，使用你的 CLI 登录信息。请按照[课程设置](../00-course-setup/README.md#verify-your-setup)进行操作；下面单独示例中显示的 API 密钥并非运行 notebook 所必需。
+
+欢迎学习 AI 智能体中的元认知课程！本章面向初学者，旨在帮助大家了解 AI 智能体如何思考自身的思维过程。完成本课后，你将理解关键概念，并掌握可用于在 AI 智能体设计中应用元认知的实用示例。
 
 ## 学习目标
 
-完成本课后，您将能够：
+完成本课后，你将能够：
 
-1. 理解代理定义中推理循环的含义。
-2. 使用规划和评估技术帮助自我纠错的代理。
-3. 创建能够操作代码以完成任务的代理。
+1. 理解智能体定义中推理循环的影响。
+2. 使用规划和评估技术帮助智能体自我纠正。
+3. 创建能够操作代码以完成任务的智能体。
 
-## 元认知介绍
+## 元认知简介
 
-元认知指的是涉及思考自身思维的高级认知过程。对于 AI 代理来说，这意味着能够基于自我意识和过去经验评估并调整其行为。元认知，即“关于思考的思考”，是代理 AI 系统开发中的重要概念。它涉及 AI 系统意识到自身内部过程，能够监控、调节并相应地适应其行为。就像我们在观察环境或分析问题时所做的那样。这种自我意识有助于 AI 系统做出更好决策，识别错误，并随着时间提升性能 —— 再次关联到图灵测试以及 AI 是否会接管的争论。
+元认知是指涉及思考自身思维过程的高阶认知过程。对于 AI 智能体来说，这意味着能够基于自我意识和过往经验评估并调整自身行为。元认知，即“思考思维”，是智能体 AI 系统开发中的一个重要概念。它涉及 AI 系统对自身内部过程有所觉察，并能够相应地监控、调节和调整自身行为。这就像我们观察周围环境或审视问题时所做的那样。这种自我意识可以帮助 AI 系统做出更好的决策、发现错误并随着时间推移提升表现——再次回到图灵测试，以及 AI 是否会接管世界这一争论。
 
-在代理 AI 系统的背景下，元认知可以帮助解决多个挑战，例如：
-- 透明性：确保 AI 系统能解释其推理和决策过程。
-- 推理能力：增强 AI 系统综合信息和做出合理决策的能力。
-- 适应性：使 AI 系统能够适应新环境和变化的条件。
-- 感知：提高 AI 系统识别和解读环境数据的准确性。
+在智能体 AI 系统的背景下，元认知有助于应对以下几项挑战：
+- 透明度：确保 AI 系统能够解释其推理和决策。
+- 推理：增强 AI 系统综合信息并做出合理决策的能力。
+- 适应：使 AI 系统能够适应新环境和不断变化的条件。
+- 感知：提高 AI 系统识别和解读来自周围环境的数据的准确性。
 
 ### 什么是元认知？
 
-元认知，即“关于思考的思考”，是一种更高级的认知过程，涉及对自身认知过程的自我意识和自我调节。在 AI 领域，元认知使代理能够评估并调整其策略和行为，从而提升问题解决和决策能力。通过理解元认知，您可以设计不仅更智能而且更适应和高效的 AI 代理。真正的元认知，您会看到 AI 明确地推理其自身推理过程。
+元认知，即“思考思维”，是一种高阶认知过程，涉及对自身认知过程的自我觉察和自我调节。在 AI 领域，元认知赋予智能体评估和调整其策略与行动的能力，从而提升解决问题和决策的能力。理解元认知后，你可以设计出不仅更智能，也更具适应性和效率的 AI 智能体。在真正的元认知中，你会看到 AI 明确地对自身推理进行推理。
 
-示例： “我优先考虑价格更便宜的航班，因为……我可能错过了直飞，所以让我再检查一下。”。
-跟踪它为何选择某条路径。
-- 注意到它犯了错误，因为过度依赖上次用户偏好，因此它不仅调整最终建议，还修改决策策略。
-- 诊断模式，例如“每次看到用户提‘太拥挤’时，我不仅应该去除某些景点，还要反思如果我总按受欢迎程度排序‘顶级景点’，那我的挑选方法就是有缺陷的。”
+示例：“我优先选择了更便宜的航班，因为……我可能错过了直飞航班，让我重新检查一下。”
+记录它选择某条路线的方式或原因。
+- 注意到自己因为过度依赖用户上次的偏好而犯了错误，因此它会修改决策策略，而不只是修改最终建议。
+- 诊断如下模式：“每当我看到用户提到‘太拥挤’，我不仅应该去掉某些景点，还应该反思：如果我总是按人气排名，那么我选择‘热门景点’的方法就有问题。”
 
-### 元认知在 AI 代理中的重要性
+### 元认知对 AI 智能体的重要性
 
-元认知在 AI 代理设计中起着关键作用，主要原因有：
+元认知在 AI 智能体设计中发挥着至关重要的作用，原因如下：
 
-![元认知重要性](../../../translated_images/zh-CN/importance-of-metacognition.b381afe9aae352f7.webp)
+![元认知的重要性](../../../translated_images/zh-CN/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- 自我反思：代理可以评估自身表现并识别改进空间。
-- 适应能力：代理可以根据过去经验和变化环境调整策略。
-- 错误修正：代理可自主检测并修正错误，提升结果准确性。
-- 资源管理：代理通过规划和评估优化时间和计算能力等资源的使用。
+- 自我反思：智能体可以评估自身表现并找出需要改进的方面。
+- 适应能力：智能体可以根据过往经验和不断变化的环境修改策略。
+- 错误纠正：智能体可以自主检测并纠正错误，从而获得更准确的结果。
+- 资源管理：智能体可以通过规划和评估自身行动，优化时间和计算能力等资源的使用。
 
-## AI 代理的组成部分
+## AI 智能体的组成部分
 
-在深入元认知过程之前，了解 AI 代理的基本组成部分至关重要。AI 代理通常包括：
+在深入了解元认知过程之前，必须先了解 AI 智能体的基本组成部分。AI 智能体通常由以下部分组成：
 
-- 角色设定：代理的个性及特点，定义其与用户互动的方式。
-- 工具：代理可执行的功能和能力。
-- 技能：代理拥有的知识和专长。
+- 个性：定义智能体与用户互动方式的个性和特征。
+- 工具：智能体能够执行的能力和功能。
+- 技能：智能体所拥有的知识和专业技能。
 
-这些组成部分协同工作，构成可以执行特定任务的“专业单元”。
+这些组成部分协同工作，形成一个能够执行特定任务的“专业能力单元”。
 
 <strong>示例</strong>：
-设想一个旅游代理服务，不仅规划您的假期，还能基于实时数据及过往客户旅程经验调整路径。
+想象一个旅行代理智能体服务，它不仅能为你规划假期，还能根据实时数据和过往客户旅程经验调整路线。
 
-### 示例：旅游代理服务中的元认知
+### 示例：旅行代理服务中的元认知
 
-想象您正在设计一个由 AI 驱动的旅游代理服务。该代理“旅游代理”帮助用户规划假期。为了融入元认知，旅游代理需要基于自我意识和过往经验评估并调整行为。元认知可能发挥作用的方式如下：
+想象一下，你正在设计一项由 AI 驱动的旅行代理服务。这个名为“Travel Agent”的智能体会协助用户规划假期。要融入元认知，Travel Agent 需要基于自我意识和过往经验评估并调整自身行动。下面介绍元认知可以发挥的作用：
 
 #### 当前任务
 
-当前任务是帮助用户规划一次巴黎之旅。
+当前任务是帮助用户规划巴黎之旅。
 
 #### 完成任务的步骤
 
-1. <strong>收集用户偏好</strong>：询问用户的旅行日期、预算、兴趣（如博物馆、美食、购物）及具体需求。
-2. <strong>检索信息</strong>：搜索符合用户偏好的航班、住宿、景点和餐馆。
-3. <strong>生成推荐</strong>：提供个性化行程，包括航班详情、酒店预订和建议活动。
-4. <strong>基于反馈调整</strong>：向用户征求推荐反馈，并据此作出调整。
+1. <strong>收集用户偏好</strong>：询问用户的出行日期、预算、兴趣（例如博物馆、美食、购物）以及任何具体要求。
+2. <strong>检索信息</strong>：搜索符合用户偏好的航班选项、住宿、景点和餐厅。
+3. <strong>生成建议</strong>：提供个性化行程，包括航班详情、酒店预订和推荐活动。
+4. <strong>根据反馈调整</strong>：询问用户对建议的反馈，并做出必要调整。
 
 #### 所需资源
 
 - 访问航班和酒店预订数据库。
-- 巴黎景点和餐馆信息。
-- 来自先前互动的用户反馈数据。
+- 有关巴黎景点和餐厅的信息。
+- 以往互动中收集的用户反馈数据。
 
 #### 经验与自我反思
 
-旅游代理利用元认知评估表现并从过往经验中学习。例如：
+Travel Agent 运用元认知评估自身表现并从过往经验中学习。例如：
 
-1. <strong>分析用户反馈</strong>：旅游代理审视用户反馈，确定哪些推荐受欢迎，哪些不被认可，进而调整未来建议。
-2. <strong>适应性</strong>：若用户曾表示不喜欢拥挤场所，旅游代理未来将避免在高峰时段推荐热门景点。
-3. <strong>错误修正</strong>：若旅游代理曾建议预订已满的酒店，则学会在推荐前更加严格确认可用性。
+1. <strong>分析用户反馈</strong>：Travel Agent 查看用户反馈，判断哪些建议受到好评，哪些没有，并据此调整未来的建议。
+2. <strong>适应能力</strong>：如果用户之前提到不喜欢拥挤的地方，Travel Agent 以后就会避免在高峰时段推荐热门旅游景点。
+3. <strong>错误纠正</strong>：如果 Travel Agent 过去曾犯过错误，例如推荐已订满的酒店，它就会学会在提出建议前更严格地检查空房情况。
 
-#### 实际开发者示例
+#### 开发者实用示例
 
-以下是结合元认知的旅游代理简化代码示例：
+以下是一个简化示例，展示 Travel Agent 的代码在融入元认知后可能是什么样子：
 
 ```python
 class Travel_Agent:
@@ -101,7 +103,7 @@ class Travel_Agent:
         self.user_preferences = preferences
 
     def retrieve_information(self):
-        # 根据偏好搜索航班、酒店和景点
+        # Search for flights, hotels, and attractions based on preferences
         flights = search_flights(self.user_preferences)
         hotels = search_hotels(self.user_preferences)
         attractions = search_attractions(self.user_preferences)
@@ -114,10 +116,10 @@ class Travel_Agent:
 
     def adjust_based_on_feedback(self, feedback):
         self.experience_data.append(feedback)
-        # 分析反馈并调整未来推荐
+        # Analyze feedback and adjust future recommendations
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# 示例用法
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -132,72 +134,72 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-#### 元认知的重要性
+#### 元认知为何重要
 
-- <strong>自我反思</strong>：代理可以分析表现并识别改进空间。
-- <strong>适应性</strong>：代理能根据反馈及环境变化调整策略。
-- <strong>错误修正</strong>：代理能自主检测并纠正错误。
-- <strong>资源管理</strong>：代理能优化时间和计算资源的使用。
+- <strong>自我反思</strong>：智能体可以分析自身表现并找出需要改进的方面。
+- <strong>适应能力</strong>：智能体可以根据反馈和不断变化的条件修改策略。
+- <strong>错误纠正</strong>：智能体可以自主检测并纠正错误。
+- <strong>资源管理</strong>：智能体可以优化资源使用，例如时间和计算能力。
 
-通过引入元认知，旅游代理能提供更个性化且精准的旅行推荐，提升整体用户体验。
+通过融入元认知，Travel Agent 可以提供更加个性化且准确的旅行建议，提升整体用户体验。
 
 ---
 
-## 2. 代理中的规划
+## 2. 智能体中的规划
 
-规划是 AI 代理行为的关键组成部分。它涉及制定实现目标所需的步骤，考虑当前状态、资源和可能的障碍。
+规划是 AI 智能体行为的关键组成部分。它涉及制定实现目标所需的步骤，同时考虑当前状态、资源和可能遇到的障碍。
 
 ### 规划要素
 
-- <strong>当前任务</strong>：明确任务定义。
-- <strong>完成任务的步骤</strong>：将任务拆分为可管理的步骤。
-- <strong>所需资源</strong>：确定必要资源。
-- <strong>经验</strong>：利用过去经验指导规划。
+- <strong>当前任务</strong>：清晰地定义任务。
+- <strong>完成任务的步骤</strong>：将任务分解为可管理的步骤。
+- <strong>所需资源</strong>：确定必要的资源。
+- <strong>经验</strong>：利用过往经验为规划提供参考。
 
 <strong>示例</strong>：
-以下是旅游代理为有效协助用户制定旅行计划需要采取的步骤：
+以下是 Travel Agent 为有效协助用户规划行程需要采取的步骤：
 
-### 旅游代理的步骤
+### Travel Agent 的步骤
 
 1. <strong>收集用户偏好</strong>
-   - 询问用户旅行日期、预算、兴趣及具体需求。
-   - 示例：“您计划何时出行？”“您的预算范围是多少？”“您假期喜欢什么活动？”
+   - 询问用户的出行日期、预算、兴趣以及任何具体要求。
+   - 示例：“你计划什么时候出行？”“你的预算范围是多少？”“你度假时喜欢参加哪些活动？”
 
 2. <strong>检索信息</strong>
-   - 根据用户偏好搜索相关旅游选项。
-   - <strong>航班</strong>：寻找预算内且符合偏好的可用航班。
-   - <strong>住宿</strong>：找到符合用户地点、价格及设施偏好的酒店或租赁房。
-   - <strong>景点和餐馆</strong>：识别符合用户兴趣的热门景点、活动和餐饮选项。
+   - 根据用户偏好搜索相关的旅行选项。
+   - <strong>航班</strong>：查找符合用户预算和首选出行日期的可用航班。
+   - <strong>住宿</strong>：查找符合用户对位置、价格和设施偏好的酒店或出租房源。
+   - <strong>景点和餐厅</strong>：确定符合用户兴趣的热门景点、活动和餐饮选择。
 
-3. <strong>生成推荐</strong>
-   - 将检索到的信息整合成个性化行程。
-   - 提供航班选项、酒店预订及建议活动，并确保推荐符合用户偏好。
+3. <strong>生成建议</strong>
+   - 将检索到的信息整理成个性化行程。
+   - 提供航班选项、酒店预订和推荐活动等详情，并确保建议符合用户的偏好。
 
 4. <strong>向用户展示行程</strong>
-   - 将拟议行程分享给用户审阅。
-   - 示例：“这是为您规划的巴黎旅行建议行程，包括航班详情、酒店预订及推荐活动和餐馆，您怎么看？”
+   - 将拟定的行程分享给用户审阅。
+   - 示例：“这是为你巴黎之旅推荐的行程，其中包括航班详情、酒店预订，以及推荐活动和餐厅的列表。告诉我你的想法吧！”
 
 5. <strong>收集反馈</strong>
-   - 征询用户对行程的反馈。
-   - 示例：“您喜欢这些航班吗？”“酒店合适吗？”“有哪些活动想添加或删除？”
+   - 询问用户对拟定行程的反馈。
+   - 示例：“你喜欢这些航班选项吗？”“这家酒店符合你的需求吗？”“有没有你想添加或删除的活动？”
 
 6. <strong>根据反馈调整</strong>
-   - 基于用户反馈修改行程。
-   - 对航班、住宿及活动建议进行适当调整，以更符合用户偏好。
+   - 根据用户反馈修改行程。
+   - 对航班、住宿和活动建议做出必要调整，以更好地符合用户的偏好。
 
 7. <strong>最终确认</strong>
-   - 向用户展示更新后的行程以供最终确认。
-   - 示例：“根据您的反馈我已做出调整，这是更新后的行程，您觉得如何？”
+   - 将更新后的行程展示给用户，供其最终确认。
+   - 示例：“我已根据你的反馈进行了调整。这是更新后的行程。你觉得一切都合适吗？”
 
 8. <strong>预订并确认</strong>
-   - 用户确认后，进行航班、住宿及预定活动的预订。
-   - 向用户发送确认信息。
+   - 用户批准行程后，继续预订航班、住宿以及任何预先安排的活动。
+   - 向用户发送确认详情。
 
-9. <strong>持续支持</strong>
-   - 在旅程前后保持支持，协助用户的变更和额外需求。
-   - 示例：“如果旅行期间需要任何帮助，请随时联系我！”
+9. <strong>提供持续支持</strong>
+   - 在用户出行前和出行期间，随时协助处理任何变更或其他请求。
+   - 示例：“如果你在旅途中还需要任何帮助，随时联系我！”
 
-### 示例互动
+### 交互示例
 
 ```python
 class Travel_Agent:
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# 在预订请求中的示例用法
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -238,48 +240,48 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-## 3. 纠正性 RAG 系统
+## 3. 纠错 RAG 系统
 
-首先，让我们理解 RAG 工具和预先上下文加载的区别
+首先，让我们从了解 RAG 工具与预先加载上下文之间的区别开始。
 
-![RAG 与上下文加载比较](../../../translated_images/zh-CN/rag-vs-context.9eae588520c00921.webp)
+![RAG 与上下文加载](../../../translated_images/zh-CN/rag-vs-context.9eae588520c00921.webp)
 
 ### 检索增强生成（RAG）
 
-RAG 结合了检索系统和生成模型。当提出查询时，检索系统从外部来源获取相关文档或数据，利用这些检索信息增强生成模型的输入，这帮助模型生成更准确且符合上下文的回复。
+RAG 将检索系统与生成模型结合起来。收到查询时，检索系统会从外部来源获取相关文档或数据，并利用检索到的信息补充生成模型的输入。这有助于模型生成更准确且与上下文更相关的回答。
 
-在 RAG 系统中，代理从知识库检索相关信息，并利用其生成适当的回应或行动。
+在 RAG 系统中，智能体从知识库中检索相关信息，并用它生成恰当的回答或采取相应行动。
 
-### 纠正性 RAG 方法
+### 纠错 RAG 方法
 
-纠正性 RAG 方法专注于使用 RAG 技术校正错误，提升 AI 代理的准确度。其包含：
+纠错 RAG 方法侧重于使用 RAG 技术纠正错误并提升 AI 智能体的准确性。这包括：
 
-1. <strong>提示技术</strong>：使用特定提示引导代理检索相关信息。
-2. <strong>工具</strong>：实现算法和机制，使代理评估检索信息的相关性并生成准确回复。
-3. <strong>评估</strong>：持续评估代理表现，并作出调整以提升准确率与效率。
+1. <strong>提示技术</strong>：使用特定提示引导智能体检索相关信息。
+2. <strong>工具</strong>：实现算法和机制，使智能体能够评估检索信息的相关性并生成准确的回答。
+3. <strong>评估</strong>：持续评估智能体的表现，并进行调整以提升其准确性和效率。
 
-#### 示例：搜索代理中的纠正性 RAG
+#### 示例：搜索智能体中的纠错 RAG
 
-设想一个从网络检索信息以回答用户查询的搜索代理。纠正性 RAG 方法可能包括：
+设想一个从网络检索信息以回答用户查询的搜索智能体。纠错 RAG 方法可能包括：
 
-1. <strong>提示技术</strong>：基于用户输入制定搜索查询。
-2. <strong>工具</strong>：利用自然语言处理和机器学习算法对搜索结果进行排序和过滤。
-3. <strong>评估</strong>：分析用户反馈，识别并纠正检索信息中的不准确之处。
+1. <strong>提示技术</strong>：根据用户输入编写搜索查询。
+2. <strong>工具</strong>：使用自然语言处理和机器学习算法对搜索结果排序和筛选。
+3. <strong>评估</strong>：分析用户反馈，以发现并纠正检索信息中的不准确之处。
 
-### 旅游代理中的纠正性 RAG
+### Travel Agent 中的纠错 RAG
 
-纠正性 RAG （检索增强生成）增强 AI 检索和生成信息的能力，同时纠正任何不准确之处。让我们看看旅游代理如何利用纠正性 RAG 方法提供更准确且相关的旅行推荐。
+纠错 RAG（检索增强生成）增强了 AI 检索和生成信息的能力，同时纠正其中的不准确之处。下面来看看 Travel Agent 如何运用纠错 RAG 方法，提供更准确且相关的旅行建议。
 
-包括以下内容：
+其中包括：
 
-- **提示技术：** 使用特定提示引导代理检索相关信息。
-- **工具：** 实现算法和机制，使代理评估检索信息相关性并生成准确响应。
-- **评估：** 持续评估代理表现并作出调整以提升准确率与效率。
+- <strong>提示技术：</strong>使用特定提示引导智能体检索相关信息。
+- <strong>工具：</strong>实现算法和机制，使智能体能够评估检索信息的相关性并生成准确的回答。
+- <strong>评估：</strong>持续评估智能体的表现，并进行调整以提升其准确性和效率。
 
-#### 在旅游代理中实施纠正性 RAG 的步骤
+#### 在 Travel Agent 中实施纠错 RAG 的步骤
 
-1. <strong>初始用户互动</strong>
-   - 旅游代理收集用户初始偏好，如目的地、旅行日期、预算和兴趣。
+1. <strong>初始用户交互</strong>
+   - Travel Agent 收集用户的初始偏好，例如目的地、出行日期、预算和兴趣。
    - 示例：
 
      ```python
@@ -291,8 +293,8 @@ RAG 结合了检索系统和生成模型。当提出查询时，检索系统从�
      }
      ```
 
-2. <strong>信息检索</strong>
-   - 旅游代理根据用户偏好检索航班、住宿、景点和餐馆信息。
+2. <strong>检索信息</strong>
+   - Travel Agent 根据用户偏好检索有关航班、住宿、景点和餐厅的信息。
    - 示例：
 
      ```python
@@ -301,8 +303,8 @@ RAG 结合了检索系统和生成模型。当提出查询时，检索系统从�
      attractions = search_attractions(preferences)
      ```
 
-3. <strong>生成初始推荐</strong>
-   - 旅游代理利用检索信息生成个性化行程。
+3. <strong>生成初步建议</strong>
+   - Travel Agent 使用检索到的信息生成个性化行程。
    - 示例：
 
      ```python
@@ -311,7 +313,7 @@ RAG 结合了检索系统和生成模型。当提出查询时，检索系统从�
      ```
 
 4. <strong>收集用户反馈</strong>
-   - 旅游代理向用户征求对初始推荐的反馈。
+   - Travel Agent 询问用户对初步建议的反馈。
    - 示例：
 
      ```python
@@ -321,8 +323,8 @@ RAG 结合了检索系统和生成模型。当提出查询时，检索系统从�
      }
      ```
 
-5. **纠正性 RAG 过程**
-   - <strong>提示技术</strong>：旅游代理根据用户反馈制定新的搜索查询。
+5. **纠错 RAG 流程**
+   - <strong>提示技术</strong>：Travel Agent 根据用户反馈编写新的搜索查询。
      - 示例：
 
        ```python
@@ -330,7 +332,7 @@ RAG 结合了检索系统和生成模型。当提出查询时，检索系统从�
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - <strong>工具</strong>：旅游代理使用算法对新搜索结果进行排序和过滤，重点突出根据用户反馈的相关性。
+   - <strong>工具</strong>：Travel Agent 使用算法对新的搜索结果排序和筛选，并根据用户反馈突出显示相关内容。
      - 示例：
 
        ```python
@@ -339,7 +341,7 @@ RAG 结合了检索系统和生成模型。当提出查询时，检索系统从�
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - <strong>评估</strong>：旅游代理不断评估推荐的相关性和准确性，通过分析用户反馈做出必要调整。
+   - <strong>评估</strong>：Travel Agent 通过分析用户反馈并进行必要调整，持续评估建议的相关性和准确性。
      - 示例：
 
        ```python
@@ -353,9 +355,9 @@ RAG 结合了检索系统和生成模型。当提出查询时，检索系统从�
        preferences = adjust_preferences(preferences, feedback)
        ```
 
-#### 实际示例
+#### 实用示例
 
-以下是一个简单的 Python 代码示例，整合了旅游代理中的纠正性 RAG 方法：
+下面是一个简化的 Python 代码示例，展示了如何在 Travel Agent 中融入纠错 RAG 方法：
 
 ```python
 class Travel_Agent:
@@ -383,7 +385,7 @@ class Travel_Agent:
         new_itinerary = self.generate_recommendations()
         return new_itinerary
 
-# 示例用法
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -399,17 +401,16 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### 预先上下文加载
+### 预先加载上下文
 
+预先加载上下文是指在处理查询之前，向模型加载相关上下文或背景信息。这意味着模型从一开始就可以访问这些信息，从而帮助它生成信息更充分的回答，而无需在处理过程中检索其他数据。
 
-预先加载上下文是指在处理查询之前，将相关的上下文或背景信息加载到模型中。这意味着模型从一开始就可以访问这些信息，从而帮助它生成更有见地的回答，而无需在处理过程中检索额外数据。
-
-下面是一个简化的示例，展示了在 Python 中旅行代理应用如何进行预先加载上下文：
+以下是一个简化示例，展示了如何在 Python 旅行代理应用程序中预先加载上下文：
 
 ```python
 class TravelAgent:
     def __init__(self):
-        # 预加载热门目的地及其信息
+        # Pre-load popular destinations and their information
         self.context = {
             "Paris": {"country": "France", "currency": "Euro", "language": "French", "attractions": ["Eiffel Tower", "Louvre Museum"]},
             "Tokyo": {"country": "Japan", "currency": "Yen", "language": "Japanese", "attractions": ["Tokyo Tower", "Shibuya Crossing"]},
@@ -418,14 +419,14 @@ class TravelAgent:
         }
 
     def get_destination_info(self, destination):
-        # 从预加载的上下文中获取目的地信息
+        # Fetch destination information from pre-loaded context
         info = self.context.get(destination)
         if info:
             return f"{destination}:\nCountry: {info['country']}\nCurrency: {info['currency']}\nLanguage: {info['language']}\nAttractions: {', '.join(info['attractions'])}"
         else:
             return f"Sorry, we don't have information on {destination}."
 
-# 使用示例
+# Example usage
 travel_agent = TravelAgent()
 print(travel_agent.get_destination_info("Paris"))
 print(travel_agent.get_destination_info("Tokyo"))
@@ -433,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### 说明
 
-1. **初始化（`__init__` 方法）**：`TravelAgent` 类预加载了一个包含热门目的地信息的字典，如巴黎、东京、纽约和悉尼。该字典包括每个目的地的国家、货币、语言和主要景点等详细信息。
+1. **初始化（`__init__` 方法）**：`TravelAgent` 类会预先加载一个字典，其中包含巴黎、东京、纽约和悉尼等热门目的地的信息。该字典包括每个目的地的国家、货币、语言和主要景点等详细信息。
 
-2. **检索信息（`get_destination_info` 方法）**：当用户查询某个特定目的地时，`get_destination_info` 方法会从预加载的上下文字典中获取相关信息。
+2. **检索信息（`get_destination_info` 方法）**：当用户查询某个特定目的地时，`get_destination_info` 方法会从预先加载的上下文字典中获取相关信息。
 
-通过预先加载上下文，旅行代理应用可以快速响应用户查询，而无需实时从外部来源检索信息。这使应用更加高效和响应迅速。
+通过预先加载上下文，旅行代理应用程序可以快速响应用户查询，无需实时从外部来源检索这些信息。这使应用程序更加高效、响应更迅速。
 
-### 在迭代前以目标启动计划
+### 在迭代之前为计划设定目标
 
-以目标启动计划意味着一开始就有一个明确的目标或预期结果。通过事先定义这个目标，模型可以在整个迭代过程中将其作为指导原则。这有助于确保每次迭代都朝着实现预期结果的方向推进，从而使过程更高效、更有针对性。
+为计划设定目标是指从明确的目标或预期结果出发。通过预先定义这一目标，模型可以在整个迭代过程中将其作为指导原则。这有助于确保每次迭代都更接近预期结果，从而使流程更加高效且有针对性。
 
-下面是一个例子，展示了如何在 Python 中为旅行代理在迭代前以目标启动旅行计划：
+以下示例展示了如何在 Python 旅行代理应用程序中，在迭代之前为旅行计划设定目标：
 
 ### 场景
 
-旅行代理希望为客户规划一个定制的假期。目标是基于客户的偏好和预算创建一个能够最大化客户满意度的旅行行程。
+一位旅行代理想要为客户规划一次定制假期。目标是根据客户的偏好和预算，制定一份最大程度提升客户满意度的旅行行程。
 
 ### 步骤
 
 1. 定义客户的偏好和预算。
-2. 根据这些偏好启动初步计划。
-3. 通过迭代优化计划，以提高客户满意度。
+2. 根据这些偏好创建初始计划。
+3. 通过迭代完善计划，以提升客户满意度为优化目标。
 
 #### Python 代码
 
@@ -490,7 +491,7 @@ class TravelAgent:
     def calculate_cost(self, plan, new_destination):
         return sum(destination['cost'] for destination in plan) + new_destination['cost']
 
-# 示例用法
+# Example usage
 destinations = [
     {"name": "Paris", "cost": 1000, "activity": "sightseeing"},
     {"name": "Tokyo", "cost": 1200, "activity": "shopping"},
@@ -511,55 +512,55 @@ print("Refined Plan:", refined_plan)
 
 #### 代码说明
 
-1. **初始化（`__init__` 方法）**：`TravelAgent` 类初始化时传入潜在目的地列表，每个目的地有名称、费用和活动类型等属性。
+1. **初始化（`__init__` 方法）**：`TravelAgent` 类使用一个潜在目的地列表进行初始化，每个目的地都包含名称、费用和活动类型等属性。
 
-2. **启动计划（`bootstrap_plan` 方法）**：该方法根据客户偏好和预算创建初步旅行计划。遍历目的地列表，如果目的地符合客户偏好且预算允许，则加入计划。
+2. **创建计划（`bootstrap_plan` 方法）**：此方法根据客户的偏好和预算创建初始旅行计划。它会遍历目的地列表，并将符合客户偏好且费用在预算范围内的目的地添加到计划中。
 
-3. **匹配偏好（`match_preferences` 方法）**：检查某目的地是否符合客户偏好。
+3. **匹配偏好（`match_preferences` 方法）**：此方法会检查目的地是否符合客户的偏好。
 
-4. **迭代计划（`iterate_plan` 方法）**：该方法通过尝试用更符合客户偏好和预算约束的替代目的地替换计划中的每个目的地，来优化初步计划。
+4. **迭代计划（`iterate_plan` 方法）**：此方法会尝试用更合适的目的地替换计划中的每个目的地，从而完善初始计划，同时考虑客户的偏好和预算限制。
 
-5. **计算费用（`calculate_cost` 方法）**：计算当前计划的总费用，包括可能的新目的地。
+5. **计算费用（`calculate_cost` 方法）**：此方法会计算当前计划的总费用，其中包括一个潜在的新目的地。
 
 #### 示例用法
 
-- <strong>初步计划</strong>：旅行代理根据客户对观光的偏好和 2000 美元的预算创建初步计划。
-- <strong>优化计划</strong>：旅行代理迭代优化该计划，以更好地满足客户偏好和预算。
+- <strong>初始计划</strong>：旅行代理根据客户对观光的偏好和 2000 美元的预算制定初始计划。
+- <strong>完善后的计划</strong>：旅行代理通过迭代计划，根据客户的偏好和预算进行优化。
 
-通过以明确目标（例如最大化客户满意度）启动计划并通过迭代优化，旅行代理可以为客户创建定制且优化的旅行行程。这种方法确保旅行计划从一开始就符合客户的偏好和预算，并能随着每次迭代不断改进。
+通过设定明确目标（例如最大程度提升客户满意度）来创建计划，并通过迭代完善计划，旅行代理可以为客户制定定制且经过优化的旅行行程。这种方法能确保旅行计划从一开始就符合客户的偏好和预算，并在每次迭代中不断改进。
 
-### 利用大型语言模型进行重排和评分
+### 利用 LLM 进行重新排序和评分
 
-大型语言模型（LLM）可以用于重排和评分，通过评估检索到的文档或生成回答的相关性和质量。其工作原理如下：
+大型语言模型（LLM）可以通过评估检索到的文档或生成的回答的相关性和质量，用于重新排序和评分。其工作方式如下：
 
-**检索：** 初步检索步骤根据查询获取候选文档或回答集合。
+**检索：** 初始检索步骤会根据查询获取一组候选文档或回答。
 
-**重排：** LLM 评估这些候选项，并根据相关性和质量进行重排。此步骤确保最相关且高质量的信息优先呈现。
+**重新排序：** LLM 会评估这些候选项，并根据它们的相关性和质量重新排序。此步骤可确保最相关、质量最高的信息优先呈现。
 
-**评分：** LLM 给每个候选项赋分，反映其相关性和质量。这有助于选择最佳回答或文档。
+**评分：** LLM 会为每个候选项分配分数，以反映其相关性和质量。这有助于为用户选择最佳回答或文档。
 
-通过利用 LLM 进行重排和评分，系统可以提供更准确、更符合上下文的信息，提高整体用户体验。
+利用 LLM 进行重新排序和评分，系统能够提供更准确且与上下文更相关的信息，从而改善整体用户体验。
 
-以下示例展示了旅行代理如何在 Python 中利用大型语言模型（LLM）基于用户偏好对旅行目的地进行重排和评分：
+以下示例展示了旅行代理如何在 Python 中使用大型语言模型（LLM），根据用户偏好对旅行目的地进行重新排序和评分：
 
-#### 场景 - 基于偏好的旅行
+#### 场景 - 根据偏好规划旅行
 
-旅行代理希望根据客户偏好推荐最佳旅行目的地。LLM 帮助对目的地进行重排和评分，确保呈现最相关选项。
+一位旅行代理想要根据客户的偏好推荐最佳旅行目的地。LLM 将帮助对这些目的地重新排序和评分，以确保呈现最相关的选项。
 
 #### 步骤：
 
 1. 收集用户偏好。
 2. 检索潜在旅行目的地列表。
-3. 使用 LLM 根据用户偏好对目的地进行重排和评分。
+3. 使用 LLM 根据用户偏好对目的地重新排序和评分。
 
-下面展示如何将之前的示例更新为使用 Azure OpenAI 服务：
+以下是如何更新前面的示例以使用 Azure OpenAI 服务：
 
 #### 要求
 
-1. 需要拥有 Azure 订阅。
+1. 你需要拥有 Azure 订阅。
 2. 创建 Azure OpenAI 资源并获取 API 密钥。
 
-#### 示例 Python 代码
+#### Python 代码示例
 
 ```python
 import requests
@@ -570,10 +571,10 @@ class TravelAgent:
         self.destinations = destinations
 
     def get_recommendations(self, preferences, api_key, endpoint):
-        # 为 Azure OpenAI 生成提示
+        # Generate a prompt for the Azure OpenAI
         prompt = self.generate_prompt(preferences)
         
-        # 定义请求的头信息和负载
+        # Define headers and payload for the request
         headers = {
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {api_key}'
@@ -584,11 +585,11 @@ class TravelAgent:
             "temperature": 0.7
         }
         
-        # 调用 Azure OpenAI API 获取重新排序和评分的目的地
+        # Call the Azure OpenAI API to get the re-ranked and scored destinations
         response = requests.post(endpoint, headers=headers, json=payload)
         response_data = response.json()
         
-        # 提取并返回推荐结果
+        # Extract and return the recommendations
         recommendations = response_data['choices'][0]['text'].strip().split('\n')
         return recommendations
 
@@ -601,7 +602,7 @@ class TravelAgent:
             prompt += f"- {destination['name']}: {destination['description']}\n"
         return prompt
 
-# 示例用法
+# Example usage
 destinations = [
     {"name": "Paris", "description": "City of lights, known for its art, fashion, and culture."},
     {"name": "Tokyo", "description": "Vibrant city, famous for its modernity and traditional temples."},
@@ -620,73 +621,73 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### 代码说明 - 偏好订购者
+#### 代码说明 - 偏好预订器
 
-1. <strong>初始化</strong>：`TravelAgent` 类初始化时传入潜在旅行目的地列表，每个目的地有名称和描述等属性。
+1. <strong>初始化</strong>：`TravelAgent` 类使用潜在旅行目的地列表进行初始化，每个目的地都包含名称和描述等属性。
 
-2. **获取推荐 (`get_recommendations` 方法)**：该方法基于用户偏好生成 Azure OpenAI 服务的提示词，并向 Azure OpenAI API 发起 HTTP POST 请求，获取重排和评分后的目的地列表。
+2. **获取推荐（`get_recommendations` 方法）**：此方法会根据用户偏好为 Azure OpenAI 服务生成提示，并向 Azure OpenAI API 发出 HTTP POST 请求，以获取经过重新排序和评分的目的地。
 
-3. **生成提示词 (`generate_prompt` 方法)**：该方法构造 Azure OpenAI 所需的提示词，包含用户偏好和目的地列表，引导模型根据给定偏好对目的地进行重排和评分。
+3. **生成提示（`generate_prompt` 方法）**：此方法会为 Azure OpenAI 构造提示，其中包括用户偏好和目的地列表。该提示会指导模型根据提供的偏好对目的地重新排序和评分。
 
-4. **API 调用**：利用 `requests` 库向 Azure OpenAI API 端点发起 HTTP POST 请求，响应包含重排和评分后的目的地数据。
+4. **API 调用**：`requests` 库用于向 Azure OpenAI API 终结点发出 HTTP POST 请求。响应中包含经过重新排序和评分的目的地。
 
-5. <strong>示例用法</strong>：旅行代理收集用户偏好（例如对观光和多元文化的兴趣），使用 Azure OpenAI 服务获取重排和评分后的旅行推荐。
+5. <strong>示例用法</strong>：旅行代理会收集用户偏好（例如对观光和多元文化的兴趣），并使用 Azure OpenAI 服务获取经过重新排序和评分的旅行目的地推荐。
 
-请确保将 `your_azure_openai_api_key` 替换为您的真实 Azure OpenAI API 密钥，`https://your-endpoint.com/...` 替换为您 Azure OpenAI 部署的实际端点 URL。
+请务必将 `your_azure_openai_api_key` 替换为你的实际 Azure OpenAI API 密钥，并将 `https://your-endpoint.com/...` 替换为 Azure OpenAI 部署的实际终结点 URL。
 
-通过利用 LLM 进行重排和评分，旅行代理能够为客户提供更个性化和相关的旅行推荐，提升整体体验。
+利用 LLM 进行重新排序和评分，旅行代理可以向客户提供更加个性化且相关的旅行推荐，提升他们的整体体验。
 
-### RAG：提示技术 与 工具
+### RAG：提示技术与工具
 
-检索增强生成（RAG）既可以是一种提示技术，也可以是开发 AI 代理的一个工具。理解两者之间的区别，有助于更有效地在项目中利用 RAG。
+检索增强生成（RAG）既可以是提示技术，也可以是 AI 智能体开发中的工具。了解二者之间的区别，有助于你在项目中更有效地利用 RAG。
 
-#### 作为提示技术的 RAG
+#### RAG 作为提示技术
 
 **它是什么？**
 
-- 作为提示技术，RAG 涉及设计特定查询或提示，引导从大规模语料库或数据库检索相关信息。然后利用这些信息生成回答或执行操作。
+- 作为一种提示技术，RAG 需要构造特定的查询或提示，以引导系统从大型语料库或数据库中检索相关信息。随后，这些信息会用于生成回答或执行操作。
 
 **工作原理：**
 
-1. <strong>设计提示</strong>：根据任务或用户输入创建结构化提示或查询。
-2. <strong>检索信息</strong>：利用提示，从已有知识库或数据集中检索相关数据。
-3. <strong>生成回答</strong>：结合检索到的信息和生成式 AI 模型，产出全面且连贯的回答。
+1. <strong>构造提示</strong>：根据当前任务或用户输入，创建结构良好的提示或查询。
+2. <strong>检索信息</strong>：使用提示从现有知识库或数据集中搜索相关数据。
+3. <strong>生成回答</strong>：将检索到的信息与生成式 AI 模型结合，生成全面且连贯的回答。
 
 <strong>旅行代理示例</strong>：
 
 - 用户输入：“我想参观巴黎的博物馆。”
 - 提示：“查找巴黎的顶级博物馆。”
-- 检索信息：关于卢浮宫博物馆、奥赛博物馆等的详细信息。
-- 生成回答：“以下是巴黎的一些顶级博物馆：卢浮宫博物馆、奥赛博物馆和蓬皮杜艺术中心。”
+- 检索到的信息：关于卢浮宫博物馆、奥赛博物馆等的信息。
+- 生成的回答：“以下是巴黎的一些顶级博物馆：卢浮宫博物馆、奥赛博物馆和蓬皮杜中心。”
 
-#### 作为工具的 RAG
+#### RAG 作为工具
 
 **它是什么？**
 
-- 作为工具，RAG 是一个集成系统，自动化检索和生成流程，使开发者无需为每个查询手工编写提示，即可轻松实现复杂 AI 功能。
+- 作为一种工具，RAG 是一个集成系统，可自动执行检索和生成流程，使开发者无需为每个查询手动编写提示，就能更轻松地实现复杂的 AI 功能。
 
 **工作原理：**
 
-1. <strong>集成</strong>：将 RAG 嵌入 AI 代理架构，自动处理检索和生成任务。
-2. <strong>自动化</strong>：工具管理整个流程，从接收用户输入到生成最终回答，无需每步显式提示。
-3. <strong>效率提升</strong>：通过简化检索和生成过程，提升代理性能，实现更快更精准的响应。
+1. <strong>集成</strong>：将 RAG 嵌入 AI 智能体的架构中，使其能够自动处理检索和生成任务。
+2. <strong>自动化</strong>：该工具负责管理整个流程，从接收用户输入到生成最终回答，无需为每个步骤提供明确的提示。
+3. <strong>效率</strong>：通过简化检索和生成流程来提升智能体的性能，从而实现更快、更准确的回答。
 
 <strong>旅行代理示例</strong>：
 
 - 用户输入：“我想参观巴黎的博物馆。”
-- RAG 工具：自动检索关于博物馆的信息并生成回答。
-- 生成回答：“以下是巴黎的一些顶级博物馆：卢浮宫博物馆、奥赛博物馆和蓬皮杜艺术中心。”
+- RAG 工具：自动检索博物馆相关信息并生成回答。
+- 生成的回答：“以下是巴黎的一些顶级博物馆：卢浮宫博物馆、奥赛博物馆和蓬皮杜中心。”
 
 ### 对比
 
-| 方面                   | 提示技术                                         | 工具                                                |
-|------------------------|-------------------------------------------------|-----------------------------------------------------|
-| **手动 vs 自动**       | 每个查询手动设计提示                             | 检索和生成全过程自动化                               |
-| <strong>控制力</strong>             | 对检索流程有更大控制                             | 简化并自动化检索和生成                               |
-| <strong>灵活性</strong>             | 可基于特定需求定制提示                           | 更适合大规模部署                                     |
-| <strong>复杂度</strong>             | 需设计和调整提示                                 | 易于集成到 AI 代理架构中                             |
+| 方面                   | 提示技术                                                    | 工具                                                  |
+|------------------------|-------------------------------------------------------------|-------------------------------------------------------|
+| <strong>手动与自动</strong>          | 为每个查询手动构造提示。                                     | 自动执行检索和生成流程。                               |
+| <strong>控制</strong>                | 对检索过程提供更多控制。                                     | 简化并自动执行检索和生成。                             |
+| <strong>灵活性</strong>              | 可根据特定需求定制提示。                                     | 更适合大规模实现。                                     |
+| <strong>复杂性</strong>              | 需要编写和调整提示。                                         | 更容易集成到 AI 智能体的架构中。                       |
 
-### 实践示例
+### 实际示例
 
 **提示技术示例：**
 
@@ -719,31 +720,31 @@ print("Top Museums in Paris:", museums)
 
 ### 评估相关性
 
-评估相关性是 AI 代理性能的重要方面。它确保代理检索和生成的信息对用户是恰当、准确且有用的。下面探讨评估相关性的方式，包括实际例子和技术。
+评估相关性是 AI 智能体性能的一个关键方面。它可以确保智能体检索和生成的信息对用户来说恰当、准确且有用。下面我们来了解如何评估 AI 智能体的相关性，包括实际示例和技巧。
 
 #### 评估相关性的关键概念
 
-1. <strong>上下文意识</strong>：
-   - 代理必须理解用户查询的上下文，才能检索并生成相关信息。
-   - 例如：用户询问“巴黎最好的餐厅”，代理应考虑用户对菜系类型和预算的偏好。
+1. <strong>上下文感知</strong>：
+   - 智能体必须理解用户查询的上下文，才能检索和生成相关信息。
+   - 示例：如果用户询问“巴黎最好的餐厅”，智能体应考虑用户的偏好，例如菜系类型和预算。
 
 2. <strong>准确性</strong>：
-   - 代理提供的信息应为事实正确且最新的。
-   - 例如：推荐当前营业且评价良好的餐厅，而非过时或已关闭的选项。
+   - 智能体提供的信息应在事实上准确且及时更新。
+   - 示例：推荐目前营业且评价良好的餐厅，而不是信息过时或已经关闭的餐厅。
 
 3. <strong>用户意图</strong>：
-   - 代理应推断用户查询背后的意图，提供最相关信息。
-   - 例如：用户查询“经济型酒店”，代理应优先推荐价格实惠的选项。
+   - 智能体应推断用户查询背后的意图，以提供最相关的信息。
+   - 示例：如果用户询问“经济实惠的酒店”，智能体应优先推荐价格适中的选项。
 
 4. <strong>反馈循环</strong>：
-   - 持续收集和分析用户反馈，帮助代理优化相关性评估过程。
-   - 例如：根据用户对之前推荐的评分和反馈，改进后续回答。
+   - 持续收集和分析用户反馈有助于智能体改进相关性评估流程。
+   - 示例：纳入用户对以往推荐的评分和反馈，以改进未来的回答。
 
-#### 评估相关性的实用技术
+#### 评估相关性的实用技巧
 
 1. <strong>相关性评分</strong>：
-   - 根据检索项与用户查询及偏好的匹配程度，为每项赋予相关性评分。
-   - 例如：
+   - 根据每个检索项与用户查询和偏好的匹配程度，为其分配相关性分数。
+   - 示例：
 
      ```python
      def relevance_score(item, query):
@@ -757,30 +758,30 @@ print("Top Museums in Paris:", museums)
          return score
      ```
 
-2. <strong>过滤与排序</strong>：
-   - 过滤掉无关项，并根据相关性评分对剩余项排序。
-   - 例如：
+2. <strong>筛选和排序</strong>：
+   - 筛除不相关的项，并根据相关性分数对其余项进行排序。
+   - 示例：
 
      ```python
      def filter_and_rank(items, query):
          ranked_items = sorted(items, key=lambda item: relevance_score(item, query), reverse=True)
-         return ranked_items[:10]  # 返回前10个相关项目
+         return ranked_items[:10]  # Return top 10 relevant items
      ```
 
 3. **自然语言处理（NLP）**：
-   - 利用 NLP 技术理解用户查询，检索相关信息。
-   - 例如：
+   - 使用 NLP 技术理解用户查询并检索相关信息。
+   - 示例：
 
      ```python
      def process_query(query):
-         # 使用自然语言处理从用户的查询中提取关键信息
+         # Use NLP to extract key information from the user's query
          processed_query = nlp(query)
          return processed_query
      ```
 
-4. <strong>用户反馈整合</strong>：
-   - 收集对提供推荐的用户反馈，并用于调整未来的相关性评估。
-   - 例如：
+4. <strong>整合用户反馈</strong>：
+   - 收集用户对所提供推荐的反馈，并利用这些反馈调整未来的相关性评估。
+   - 示例：
 
      ```python
      def adjust_based_on_feedback(feedback, items):
@@ -792,9 +793,9 @@ print("Top Museums in Paris:", museums)
          return items
      ```
 
-#### 示例：旅行代理中的相关性评估
+#### 示例：评估旅行代理中的相关性
 
-下面是旅行代理如何评估旅行推荐相关性的实际示例：
+以下是一个实际示例，展示了旅行代理如何评估旅行推荐的相关性：
 
 ```python
 class Travel_Agent:
@@ -819,7 +820,7 @@ class Travel_Agent:
 
     def filter_and_rank(self, items, query):
         ranked_items = sorted(items, key=lambda item: self.relevance_score(item, query), reverse=True)
-        return ranked_items[:10]  # 返回前10个相关项目
+        return ranked_items[:10]  # Return top 10 relevant items
 
     def relevance_score(self, item, query):
         score = 0
@@ -839,7 +840,7 @@ class Travel_Agent:
                 item['relevance'] -= 1
         return items
 
-# 示例用法
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -855,30 +856,30 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### 带有意图的搜索
+### 按意图搜索
 
-带有意图的搜索涉及理解和解析用户查询背后的真实目的或目标，以检索和生成最相关且有用的信息。这种方法超越了简单的关键词匹配，更关注把握用户的实际需求和上下文。
+按意图搜索是指理解并解释用户查询背后的目的或目标，以检索和生成最相关、最有用的信息。这种方法不只是简单地匹配关键词，而是着重理解用户的实际需求和上下文。
 
-#### 带有意图搜索的关键概念
+#### 按意图搜索的关键概念
 
 1. <strong>理解用户意图</strong>：
-   - 用户意图可分为三类：信息性、导航性和交易性。
-     - <strong>信息性意图</strong>：用户寻求某个主题的信息（如“巴黎有哪些最好博物馆？”）。
-     - <strong>导航性意图</strong>：用户想访问特定网站或页面（如“卢浮宫博物馆官网”）。
-     - <strong>交易性意图</strong>：用户希望完成交易，如预订机票或购买商品（如“预订飞往巴黎的机票”）。
+   - 用户意图可分为三种主要类型：信息型、导航型和交易型。
+     - <strong>信息型意图</strong>：用户希望获取某个主题的信息（例如，“巴黎最好的博物馆有哪些？”）。
+     - <strong>导航型意图</strong>：用户想要访问特定网站或页面（例如，“卢浮宫博物馆官方网站”）。
+     - <strong>交易型意图</strong>：用户希望进行交易，例如预订航班或购物（例如，“预订飞往巴黎的航班”）。
 
-2. <strong>上下文意识</strong>：
-   - 分析用户查询的上下文，有助于准确识别用户意图。这包括考虑之前交互、用户偏好和当前查询的具体细节。
+2. <strong>上下文感知</strong>：
+   - 分析用户查询的上下文有助于准确识别其意图。这包括考虑之前的交互、用户偏好以及当前查询的具体细节。
 
 3. **自然语言处理（NLP）**：
-   - 利用 NLP 技术理解和解析用户的自然语言查询，包括实体识别、情感分析和查询解析等任务。
+   - NLP 技术用于理解和解释用户以自然语言提出的查询。这包括实体识别、情感分析和查询解析等任务。
 
 4. <strong>个性化</strong>：
-   - 基于用户历史、偏好和反馈对搜索结果进行个性化，提高检索信息的相关性。
+   - 根据用户的历史记录、偏好和反馈个性化搜索结果，可以提高所检索信息的相关性。
 
-#### 实用示例：旅行代理中的带有意图搜索
+#### 实际示例：在旅行代理中按意图搜索
 
-以旅行代理为例，看看如何实现带有意图的搜索。
+我们以旅行代理为例，看看如何实现按意图搜索。
 
 1. <strong>收集用户偏好</strong>
 
@@ -903,12 +904,11 @@ print("Updated Itinerary with Feedback:", updated_items)
            return "informational"
    ```
 
-3. <strong>上下文意识</strong>
-
+3. <strong>上下文感知</strong>
 
    ```python
    def analyze_context(query, user_history):
-       # 将当前查询与用户历史结合以理解上下文
+       # Combine current query with user history to understand context
        context = {
            "current_query": query,
            "user_history": user_history
@@ -916,7 +916,7 @@ print("Updated Itinerary with Feedback:", updated_items)
        return context
    ```
 
-4. <strong>搜索和个性化结果</strong>
+4. <strong>搜索并个性化结果</strong>
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -932,27 +932,27 @@ print("Updated Itinerary with Feedback:", updated_items)
        return personalized_results
 
    def search_information(query, preferences):
-       # 信息意图的示例搜索逻辑
+       # Example search logic for informational intent
        results = search_web(f"best {preferences['interests']} in {preferences['destination']}")
        return results
 
    def search_navigation(query):
-       # 导航意图的示例搜索逻辑
+       # Example search logic for navigational intent
        results = search_web(query)
        return results
 
    def search_transaction(query, preferences):
-       # 交易意图的示例搜索逻辑
+       # Example search logic for transactional intent
        results = search_web(f"book {query} to {preferences['destination']}")
        return results
 
    def personalize_results(results, user_history):
-       # 个性化示例逻辑
+       # Example personalization logic
        personalized = [result for result in results if result not in user_history]
-       return personalized[:10]  # 返回前10个个性化结果
+       return personalized[:10]  # Return top 10 personalized results
    ```
 
-5. <strong>示例用法</strong>
+5. <strong>使用示例</strong>
 
    ```python
    travel_agent = Travel_Agent()
@@ -971,44 +971,44 @@ print("Updated Itinerary with Feedback:", updated_items)
 
 ## 4. 将代码生成作为工具
 
-代码生成代理使用 AI 模型编写和执行代码，以解决复杂问题和自动化任务。
+代码生成代理使用 AI 模型编写和执行代码，以解决复杂问题并自动执行任务。
 
 ### 代码生成代理
 
-代码生成代理使用生成式 AI 模型来编写和执行代码。这些代理可以通过生成和运行各种编程语言的代码来解决复杂问题、自动化任务并提供有价值的洞见。
+代码生成代理使用生成式 AI 模型编写和执行代码。这些代理可以解决复杂问题、自动执行任务，并通过生成和运行各种编程语言的代码提供有价值的见解。
 
 #### 实际应用
 
-1. <strong>自动代码生成</strong>：为特定任务生成代码段，如数据分析、网页爬取或机器学习。
-2. **将 SQL 用作 RAG**：使用 SQL 查询从数据库检索和操作数据。
-3. <strong>问题解决</strong>：创建并执行代码以解决具体问题，如优化算法或分析数据。
+1. <strong>自动生成代码</strong>：为特定任务生成代码片段，例如数据分析、网页抓取或机器学习。
+2. **将 SQL 用作 RAG**：使用 SQL 查询从数据库中检索和操作数据。
+3. <strong>解决问题</strong>：创建并执行代码来解决特定问题，例如优化算法或分析数据。
 
 #### 示例：用于数据分析的代码生成代理
 
-假设你正在设计一个代码生成代理。它的工作流程可能如下：
+假设你正在设计一个代码生成代理。它的工作方式可能如下：
 
 1. <strong>任务</strong>：分析数据集以识别趋势和模式。
 2. <strong>步骤</strong>：
    - 将数据集加载到数据分析工具中。
-   - 生成 SQL 查询以过滤和聚合数据。
-   - 执行查询并获取结果。
-   - 使用结果生成可视化和洞见。
-3. <strong>所需资源</strong>：访问数据集、数据分析工具和 SQL 能力。
-4. <strong>经验</strong>：利用过去的分析结果提高未来分析的准确性和相关性。
+   - 生成 SQL 查询以筛选和汇总数据。
+   - 执行查询并检索结果。
+   - 使用结果生成可视化内容和见解。
+3. <strong>所需资源</strong>：访问数据集、数据分析工具和 SQL 功能。
+4. <strong>经验</strong>：使用过去的分析结果来提高未来分析的准确性和相关性。
 
 ### 示例：用于旅行代理的代码生成代理
 
-在此示例中，我们将设计一个代码生成代理 Travel Agent，帮助用户通过生成和执行代码来规划旅行。该代理可以处理获取旅行选项、筛选结果和使用生成式 AI 编制行程等任务。
+在此示例中，我们将设计一个名为 Travel Agent 的代码生成代理，通过生成和执行代码来帮助用户规划旅行。该代理可以处理获取旅行选项、筛选结果以及使用生成式 AI 编制行程等任务。
 
-#### 代码生成代理概览
+#### 代码生成代理概述
 
-1. <strong>收集用户偏好</strong>：收集用户输入，如目的地、旅行日期、预算和兴趣。
-2. <strong>生成代码以获取数据</strong>：生成代码片段检索航班、酒店和景点信息。
+1. <strong>收集用户偏好</strong>：收集用户输入的信息，例如目的地、旅行日期、预算和兴趣。
+2. <strong>生成用于获取数据的代码</strong>：生成代码片段，以检索航班、酒店和景点相关数据。
 3. <strong>执行生成的代码</strong>：运行生成的代码以获取实时信息。
-4. <strong>生成行程</strong>：将获取的数据编制成个性化旅行计划。
-5. <strong>根据反馈调整</strong>：接收用户反馈，必要时重新生成代码以优化结果。
+4. <strong>生成行程</strong>：将获取的数据整理成个性化旅行计划。
+5. <strong>根据反馈进行调整</strong>：接收用户反馈，并在必要时重新生成代码以完善结果。
 
-#### 逐步实现
+#### 分步实现
 
 1. <strong>收集用户偏好</strong>
 
@@ -1021,11 +1021,11 @@ print("Updated Itinerary with Feedback:", updated_items)
            self.user_preferences = preferences
    ```
 
-2. <strong>生成代码以获取数据</strong>
+2. <strong>生成用于获取数据的代码</strong>
 
    ```python
    def generate_code_to_fetch_data(preferences):
-       # 示例：生成根据用户偏好搜索航班的代码
+       # Example: Generate code to search for flights based on user preferences
        code = f"""
        def search_flights():
            import requests
@@ -1035,7 +1035,7 @@ print("Updated Itinerary with Feedback:", updated_items)
        return code
 
    def generate_code_to_fetch_hotels(preferences):
-       # 示例：生成搜索酒店的代码
+       # Example: Generate code to search for hotels
        code = f"""
        def search_hotels():
            import requests
@@ -1049,7 +1049,7 @@ print("Updated Itinerary with Feedback:", updated_items)
 
    ```python
    def execute_code(code):
-       # 使用 exec 执行生成的代码
+       # Execute the generated code using exec
        exec(code)
        result = locals()
        return result
@@ -1089,11 +1089,11 @@ print("Updated Itinerary with Feedback:", updated_items)
    print("Suggested Itinerary:", itinerary)
    ```
 
-5. <strong>根据反馈调整</strong>
+5. <strong>根据反馈进行调整</strong>
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
-       # 根据用户反馈调整偏好设置
+       # Adjust preferences based on user feedback
        if "liked" in feedback:
            preferences["favorites"] = feedback["liked"]
        if "disliked" in feedback:
@@ -1103,7 +1103,7 @@ print("Updated Itinerary with Feedback:", updated_items)
    feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
    updated_preferences = adjust_based_on_feedback(feedback, preferences)
    
-   # 使用更新后的偏好设置重新生成并执行代码
+   # Regenerate and execute code with updated preferences
    updated_flight_code = generate_code_to_fetch_data(updated_preferences)
    updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
    
@@ -1114,33 +1114,33 @@ print("Updated Itinerary with Feedback:", updated_items)
    print("Updated Itinerary:", updated_itinerary)
    ```
 
-### 利用环境感知与推理
+### 利用环境感知和推理
 
-基于表格的模式确实可以通过利用环境感知与推理来增强查询生成过程。
+根据表的架构进行处理，确实可以通过利用环境感知和推理来增强查询生成过程。
 
-下面是一个示例说明如何实现：
+以下是如何实现这一点的示例：
 
-1. <strong>理解模式</strong>：系统将理解表格的模式，并使用这些信息为查询生成提供基础。
-2. <strong>基于反馈调整</strong>：系统将根据反馈调整用户偏好，并推理哪些模式字段需要更新。
-3. <strong>生成并执行查询</strong>：系统将生成并执行查询，根据新偏好获取更新的航班和酒店数据。
+1. <strong>理解架构</strong>：系统将理解表的架构，并利用这些信息为查询生成提供依据。
+2. <strong>根据反馈进行调整</strong>：系统将根据反馈调整用户偏好，并推理出需要更新架构中的哪些字段。
+3. <strong>生成并执行查询</strong>：系统将根据新的偏好生成并执行查询，以获取更新后的航班和酒店数据。
 
-这是一个结合上述概念的更新 Python 代码示例：
+以下是一个融入这些概念的更新版 Python 代码示例：
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
-    # 根据用户反馈调整偏好设置
+    # Adjust preferences based on user feedback
     if "liked" in feedback:
         preferences["favorites"] = feedback["liked"]
     if "disliked" in feedback:
         preferences["avoid"] = feedback["disliked"]
-    # 基于模式推理以调整其他相关偏好
+    # Reasoning based on schema to adjust other related preferences
     for field in schema:
         if field in preferences:
             preferences[field] = adjust_based_on_environment(feedback, field, schema)
     return preferences
 
 def adjust_based_on_environment(feedback, field, schema):
-    # 根据模式和反馈自定义逻辑以调整偏好
+    # Custom logic to adjust preferences based on schema and feedback
     if field in feedback["liked"]:
         return schema[field]["positive_adjustment"]
     elif field in feedback["disliked"]:
@@ -1148,33 +1148,33 @@ def adjust_based_on_environment(feedback, field, schema):
     return schema[field]["default"]
 
 def generate_code_to_fetch_data(preferences):
-    # 生成代码以根据更新的偏好获取航班数据
+    # Generate code to fetch flight data based on updated preferences
     return f"fetch_flights(preferences={preferences})"
 
 def generate_code_to_fetch_hotels(preferences):
-    # 生成代码以根据更新的偏好获取酒店数据
+    # Generate code to fetch hotel data based on updated preferences
     return f"fetch_hotels(preferences={preferences})"
 
 def execute_code(code):
-    # 模拟执行代码并返回模拟数据
+    # Simulate execution of code and return mock data
     return {"data": f"Executed: {code}"}
 
 def generate_itinerary(flights, hotels, attractions):
-    # 根据航班、酒店和景点生成行程
+    # Generate itinerary based on flights, hotels, and attractions
     return {"flights": flights, "hotels": hotels, "attractions": attractions}
 
-# 示例模式
+# Example schema
 schema = {
     "favorites": {"positive_adjustment": "increase", "negative_adjustment": "decrease", "default": "neutral"},
     "avoid": {"positive_adjustment": "decrease", "negative_adjustment": "increase", "default": "neutral"}
 }
 
-# 使用示例
+# Example usage
 preferences = {"favorites": "sightseeing", "avoid": "crowded places"}
 feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
 updated_preferences = adjust_based_on_feedback(feedback, preferences, schema)
 
-# 使用更新的偏好重新生成并执行代码
+# Regenerate and execute code with updated preferences
 updated_flight_code = generate_code_to_fetch_data(updated_preferences)
 updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
 
@@ -1185,53 +1185,53 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### 说明 - 基于反馈的预订
+#### 说明 - 根据反馈进行预订
 
-1. <strong>模式感知</strong>：`schema` 字典定义了基于反馈如何调整偏好，包括 `favorites` 和 `avoid` 等字段及其对应调整。
-2. **调整偏好（`adjust_based_on_feedback` 方法）**：此方法根据用户反馈和模式调整偏好。
-3. **基于环境的调整（`adjust_based_on_environment` 方法）**：该方法根据模式和反馈定制调整。
-4. <strong>生成并执行查询</strong>：系统生成代码以基于调整后的偏好获取更新的航班和酒店数据，并模拟执行这些查询。
-5. <strong>生成行程</strong>：系统基于新的航班、酒店和景点数据创建更新后的行程。
+1. <strong>架构感知</strong>：`schema` 字典定义了如何根据反馈调整偏好。其中包含 `favorites` 和 `avoid` 等字段，以及相应的调整方式。
+2. **调整偏好（`adjust_based_on_feedback` 方法）**：此方法根据用户反馈和架构调整偏好。
+3. **基于环境的调整（`adjust_based_on_environment` 方法）**：此方法根据架构和反馈自定义调整方式。
+4. <strong>生成并执行查询</strong>：系统会生成代码，根据调整后的偏好获取更新后的航班和酒店数据，并模拟执行这些查询。
+5. <strong>生成行程</strong>：系统根据新的航班、酒店和景点数据创建更新后的行程。
 
-通过使系统具备环境感知能力并基于模式进行推理，它能生成更准确、更相关的查询，从而提供更好的旅行推荐和更个性化的用户体验。
+通过让系统感知环境并基于架构进行推理，它可以生成更准确、更相关的查询，从而提供更好的旅行建议和更个性化的用户体验。
 
-### 使用 SQL 作为检索增强生成（RAG）技术
+### 将 SQL 用作检索增强生成（RAG）技术
 
-SQL（结构化查询语言）是与数据库交互的强大工具。在作为检索增强生成（RAG）方法一部分时，SQL 能从数据库中检索相关数据以支持并生成 AI 代理的响应或动作。让我们探讨如何在旅行代理中将 SQL 用作 RAG 技术。
+SQL（结构化查询语言）是用于与数据库交互的强大工具。作为检索增强生成（RAG）方法的一部分时，SQL 可以从数据库中检索相关数据，为 AI 代理生成响应或采取行动提供依据。让我们探讨如何在 Travel Agent 的场景中将 SQL 用作 RAG 技术。
 
-#### 关键概念
+#### 核心概念
 
 1. <strong>数据库交互</strong>：
-   - 使用 SQL 查询数据库，检索相关信息并操作数据。
-   - 例如：从旅行数据库获取航班详情、酒店信息和景点数据。
+   - SQL 用于查询数据库、检索相关信息和操作数据。
+   - 示例：从旅行数据库中获取航班详情、酒店信息和景点信息。
 
 2. **与 RAG 集成**：
    - 根据用户输入和偏好生成 SQL 查询。
-   - 利用检索到的数据生成个性化推荐或操作。
+   - 随后使用检索到的数据生成个性化建议或采取行动。
 
 3. <strong>动态查询生成</strong>：
    - AI 代理根据上下文和用户需求生成动态 SQL 查询。
-   - 例如：定制 SQL 查询以根据预算、日期和兴趣筛选结果。
+   - 示例：自定义 SQL 查询，根据预算、日期和兴趣筛选结果。
 
 #### 应用场景
 
-- <strong>自动代码生成</strong>：为特定任务生成代码片段。
-- **将 SQL 用作 RAG**：利用 SQL 查询操作数据。
-- <strong>问题解决</strong>：创建并执行代码解决问题。
+- <strong>自动生成代码</strong>：为特定任务生成代码片段。
+- **将 SQL 用作 RAG**：使用 SQL 查询操作数据。
+- <strong>解决问题</strong>：创建并执行代码来解决问题。
 
 <strong>示例</strong>：
 一个数据分析代理：
 
-1. <strong>任务</strong>：分析数据集找出趋势。
+1. <strong>任务</strong>：分析数据集以查找趋势。
 2. <strong>步骤</strong>：
    - 加载数据集。
-   - 生成 SQL 查询过滤数据。
-   - 执行查询并获取结果。
-   - 生成可视化和洞见。
-3. <strong>资源</strong>：数据访问权限，SQL 能力。
-4. <strong>经验</strong>：利用过去结果提升未来分析效果。
+   - 生成 SQL 查询以筛选数据。
+   - 执行查询并检索结果。
+   - 生成可视化内容和见解。
+3. <strong>资源</strong>：数据集访问权限、SQL 功能。
+4. <strong>经验</strong>：使用过去的结果来改进未来的分析。
 
-#### 实际示例：在旅行代理中使用 SQL
+#### 实际示例：在 Travel Agent 中使用 SQL
 
 1. <strong>收集用户偏好</strong>
 
@@ -1270,7 +1270,7 @@ SQL（结构化查询语言）是与数据库交互的强大工具。在作为�
        return results
    ```
 
-4. <strong>生成推荐</strong>
+4. <strong>生成建议</strong>
 
    ```python
    def generate_recommendations(preferences):
@@ -1301,7 +1301,7 @@ SQL（结构化查询语言）是与数据库交互的强大工具。在作为�
    print("Suggested Itinerary:", itinerary)
    ```
 
-#### 示例 SQL 查询
+#### SQL 查询示例
 
 1. <strong>航班查询</strong>
 
@@ -1321,28 +1321,28 @@ SQL（结构化查询语言）是与数据库交互的强大工具。在作为�
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-通过利用 SQL 作为检索增强生成（RAG）技术的一部分，像旅行代理这样的 AI 代理可以动态检索并使用相关数据，从而提供准确且个性化的推荐。
+通过将 SQL 作为检索增强生成（RAG）技术的一部分，Travel Agent 这类 AI 代理可以动态检索和利用相关数据，从而提供准确且个性化的建议。
 
 ### 元认知示例
 
-为了演示元认知的实现，创建一个简单的代理，其<strong>在解决问题时反思自身的决策过程</strong>。在此示例中，我们构建一个系统，代理试图优化酒店选择，但当犯错或做出次优选择时，会评估自身推理并调整策略。
+为了演示元认知的实现，让我们创建一个简单的代理，使其在解决问题时<em>反思自己的决策过程</em>。在此示例中，我们将构建一个系统，让代理尝试优化酒店选择，然后评估自己的推理，并在出现错误或做出次优选择时调整策略。
 
-我们将通过一个基本示例模拟该过程，代理基于价格和质量组合选择酒店，但会“反思”其决策并据此调整。
+我们将通过一个基本示例进行模拟：代理根据价格和质量的组合来选择酒店，但它会“反思”自己的决策并进行相应调整。
 
-#### 这展示了元认知的方式：
+#### 这如何体现元认知：
 
-1. <strong>初始决策</strong>：代理将选择最便宜的酒店，未考虑质量影响。
-2. <strong>反思和评估</strong>：初次选择后，代理根据用户反馈检查酒店是否是“差”选择。如果发现质量过低，它会反思其推理。
-3. <strong>调整策略</strong>：代理根据反思调整策略，从“最便宜”调整为“最高质量”，从而改善未来迭代的决策过程。
+1. <strong>初始决策</strong>：代理会选择最便宜的酒店，而不了解其对质量的影响。
+2. <strong>反思和评估</strong>：做出初始选择后，代理会根据用户反馈检查该酒店是否是一个“糟糕”的选择。如果发现酒店质量太低，它就会反思自己的推理过程。
+3. <strong>调整策略</strong>：代理根据反思结果调整策略，从“最便宜”切换为“最高质量”，从而在未来的迭代中改进其决策过程。
 
-示例代码如下：
+以下是一个示例：
 
 ```python
 class HotelRecommendationAgent:
     def __init__(self):
-        self.previous_choices = []  # 存储之前选择的酒店
-        self.corrected_choices = []  # 存储修正后的选择
-        self.recommendation_strategies = ['cheapest', 'highest_quality']  # 可用的策略
+        self.previous_choices = []  # Stores the hotels chosen previously
+        self.corrected_choices = []  # Stores the corrected choices
+        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Available strategies
 
     def recommend_hotel(self, hotels, strategy):
         """
@@ -1367,11 +1367,11 @@ class HotelRecommendationAgent:
             return "No choices made yet."
 
         last_choice_strategy, last_choice = self.previous_choices[-1]
-        # 假设我们有一些用户反馈，告诉我们上次的选择是否合适
+        # Let's assume we have some user feedback that tells us whether the last choice was good or not
         user_feedback = self.get_user_feedback(last_choice)
 
         if user_feedback == "bad":
-            # 如果之前的选择不满意，则调整策略
+            # Adjust strategy if the previous choice was unsatisfactory
             new_strategy = 'highest_quality' if last_choice_strategy == 'cheapest' else 'cheapest'
             self.corrected_choices.append((new_strategy, last_choice))
             return f"Reflecting on choice. Adjusting strategy to {new_strategy}."
@@ -1388,44 +1388,44 @@ class HotelRecommendationAgent:
             return "bad"
         return "good"
 
-# 模拟一个酒店列表（价格和质量）
+# Simulate a list of hotels (price and quality)
 hotels = [
     {'name': 'Budget Inn', 'price': 80, 'quality': 6},
     {'name': 'Comfort Suites', 'price': 120, 'quality': 8},
     {'name': 'Luxury Stay', 'price': 200, 'quality': 9}
 ]
 
-# 创建一个代理
+# Create an agent
 agent = HotelRecommendationAgent()
 
-# 第一步：代理使用“最便宜”策略推荐一家酒店
+# Step 1: The agent recommends a hotel using the "cheapest" strategy
 recommended_hotel = agent.recommend_hotel(hotels, 'cheapest')
 print(f"Recommended hotel (cheapest): {recommended_hotel['name']}")
 
-# 第二步：代理对选择进行反思，必要时调整策略
+# Step 2: The agent reflects on the choice and adjusts strategy if necessary
 reflection_result = agent.reflect_on_choice()
 print(reflection_result)
 
-# 第三步：代理再次推荐，这次使用调整后的策略
+# Step 3: The agent recommends again, this time using the adjusted strategy
 adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
 #### 代理的元认知能力
 
-关键在于代理能够：
-- 评估其之前的选择和决策过程。
-- 基于该反思调整策略，即元认知的实际应用。
+关键在于代理具备以下能力：
+- 评估先前的选择和决策过程。
+- 根据反思结果调整策略，也就是将元认知付诸实践。
 
-这是一种简单形式的元认知，系统能基于内部反馈调整推理过程。
+这是一种简单的元认知形式，系统能够根据内部反馈调整其推理过程。
 
 ### 结论
 
-元认知是一个强大的工具，可显著提升 AI 代理的能力。通过引入元认知过程，你可以设计出更加智能、适应性强且高效的代理。利用附加资源进一步探索 AI 代理中令人着迷的元认知世界。
+元认知是一种强大的工具，可以显著增强 AI 代理的能力。通过融入元认知过程，你可以设计出更智能、更灵活、更高效的代理。利用其他资源，进一步探索 AI 代理中令人着迷的元认知世界。
 
-### 关于元认知设计模式还有更多问题吗？
+### 对元认知设计模式还有更多疑问？
 
-加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 与其他学习者交流，参加办公时间并获得 AI 代理相关问题的解答。
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，与其他学习者交流、参加答疑时间，并获得有关 AI 代理问题的解答。
 
 ## 上一课
 
@@ -1433,7 +1433,7 @@ print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendatio
 
 ## 下一课
 
-[AI 代理的生产环境应用](../10-ai-agents-production/README.md)
+[生产环境中的 AI 代理](../10-ai-agents-production/README.md)
 
 ---
 

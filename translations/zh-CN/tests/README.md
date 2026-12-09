@@ -1,69 +1,71 @@
-# 代理烟雾测试
+# 智能体冒烟测试
 
-本文件夹包含你在课程中构建的代理的<strong>烟雾测试目录</strong>。
-烟雾测试是对<strong>部署在 Microsoft Foundry 上的托管代理</strong>进行的廉价、快速的检查，
-用于确认它是否可达、响应正常，并遵循其最基本的提示预期。
-它是第一个门槛——不是你在[第10课](../10-ai-agents-production/README.md)和
-[第16课](../16-deploying-scalable-agents/README.md)中学习的完整评估流程的替代。
+此文件夹包含 <strong>冒烟测试目录</strong> 用于本课程中构建的智能体。
+冒烟测试是一种成本低、速度快的检查，用于确认 **已部署的 Microsoft Foundry 托管
+智能体** 可访问、能够响应，并遵循其最基本的提示
+预期。这是第一道关卡——不能替代完整评估
+流程，相关内容请参见 [第10课](../10-ai-agents-production/README.md) 和
+[第16课](../16-deploying-scalable-agents/README.md).
 
-
-这些目录由 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub 操作通过 [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-工作流调用使用。
+这些目录供 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+GitHub Action 通过 [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+工作流使用。
 
 ## 如何运行
 
-1. <strong>将课程代理部署</strong>到 Microsoft Foundry 作为托管代理（参见
-   第16课的部署工作流）。记录<strong>代理名称</strong>和你的
-   **Foundry 项目端点**。
-2. 添加这些仓库机密（设置 → 机密和变量 → 操作）：
-   `AZURE_CLIENT_ID`、`AZURE_TENANT_ID`、`AZURE_SUBSCRIPTION_ID`。联合
-   身份需要在<strong>Foundry 项目范围</strong>拥有<strong>Azure AI 用户</strong>角色。
-3. 在<strong>操作 (Actions)</strong> 选项卡中，运行<strong>Smoke-test hosted agents（托管代理烟雾测试）</strong>，
-   选择对应课程的 `tests_file`，然后输入匹配的 `agent_name` 和
-   `project_endpoint`。
+1. <strong>部署该课程的智能体</strong> 作为托管智能体部署到 Microsoft Foundry (参见
+   第16课了解部署工作流)。请记下 <strong>智能体名称</strong> 以及你的
+   **Foundry 项目端点**.
+2. 添加以下仓库机密 (设置 → 机密和变量 → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`。联合
+   身份仅调用已部署的智能体；请分配 **Foundry Agent Consumer**
+   角色；如果要测试多个智能体，也可以在项目范围内分配。它不
+   需要开发者的 **Foundry User** 角色。参见 [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. 从 **Actions 选项卡中** 运行 **Smoke-test hosted agents** 并选择
+   `tests_file` 该课程对应的，然后提供匹配的 `agent_name` 和
+   `project_endpoint`.
 
-## 目录 → 课程 → 代理名称
+## 目录 → 课程 → 智能体名称
 
-| 目录 | 课程 | 作为代理部署 |
+| 目录 | 课程 | 将智能体部署为 |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – AI 代理入门](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – AI 智能体简介](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – 工具使用](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – 代理式 RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – 部署可扩展代理](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – 智能体 RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – 部署可扩展的智能体](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## 哪些课程有烟雾测试？
+## 哪些课程包含冒烟测试？
 
-烟雾测试适用于你<strong>部署代理</strong>并且其文本回复可以
-根据已知内容断言的课程。概念类、仅本地运行的课程，
-或产生非确定性创意输出的课程则故意排除：
+冒烟测试适用于以下课程：你会在这些课程中 **部署一个智能体，** 其文本回复可以
+与已知内容进行断言比对。概念性课程、仅在本地运行的课程，
+或会生成非确定性创意输出的课程会被有意排除：
 
-- **第17课（创建本地 AI 代理）** 完全在你的工作站上通过
-  Foundry Local 运行，且<strong>不</strong>公开 Foundry Responses 端点，因此
-  本操作不适用。请通过本地运行笔记本进行验证。
-- 设计模式和理论课程（02、03、06、07、09、12）没有发布一个
-  可部署的代理用于烟雾测试。
+- **第17课 (创建本地 AI 智能体)** 完全在你的工作站上运行，使用
+  Foundry Local，且不会 <strong>向外</strong> 提供 Foundry Responses 端点，因此此
+  操作不适用。请在本地运行笔记本进行验证。
+- 设计模式和理论课程 (02, 03, 06, 07, 09, 12) 不会提供一个可
+  部署的智能体供冒烟测试。
 
-## 目录模式（快速参考）
+## 目录架构 (快速参考)
 
-每个目录是包含顶层 `tests` 数组的 JSON 文档。每个项提交
-一个提示并对回复进行断言：
+每个目录都是一个 JSON 文档，包含顶层 `tests` 数组。每个条目都会 POST
+一个提示，并对回复进行断言：
 
 | 字段 | 含义 |
 |-------|---------|
-| `id` | 日志中打印的唯一步骤标识符。 |
-| `description` | 人类可读的目的描述。 |
-| `prompt` | 发送给代理的消息。 |
-| `assertions.status` | 预期的 HTTP 状态码（默认 200）。 |
-| `assertions.contains_any` | 如果回复包含任一这些子串则通过。 |
-| `assertions.contains_all` | 如果回复包含所有这些子串则通过。 |
-| `assertions.contains_none` | 如果回复不包含任何这些子串则通过。 |
-| `save_response_id_as` | 保存回复 ID 用于后续多轮步骤调用。 |
-| `use_previous_response_id` | 本轮请求将与已保存的回复 ID 链接发送。 |
+| `id` | 打印在日志中的唯一步骤标识符。 |
+| `description` | 人类可读的用途说明。 |
+| `prompt` | 发送给智能体的消息。 |
+| `assertions.status` | 预期的 HTTP 状态码 (默认值为 200). |
+| `assertions.contains_any` | 回复包含以下任一子字符串即通过。 |
+| `assertions.contains_all` | 回复包含所有子字符串即通过。 |
+| `assertions.contains_none` | 回复不包含其中任何子字符串即通过。 |
+| `save_response_id_as` | 保存回复 ID，供后续多轮步骤使用。 |
+| `use_previous_response_id` | 将本轮消息与已保存的回复 ID 链接后发送。 |
 
-断言是大小写不敏感的子串检查。查看
-[操作文档](https://github.com/marketplace/actions/ai-smoke-test)了解
-完整模式，包括 Foundry 管理的会话资源。
+断言采用不区分大小写的子字符串检查。请参见
+[操作文档](https://github.com/marketplace/actions/ai-smoke-test) 了解
+完整架构，包括由 Foundry 管理的对话资源。
 
 ---
 

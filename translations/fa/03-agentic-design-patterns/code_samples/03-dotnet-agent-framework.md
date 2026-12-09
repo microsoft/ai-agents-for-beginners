@@ -1,156 +1,158 @@
-# 🎨 الگوهای طراحی فعال با Azure OpenAI (API پاسخ‌ها) (.NET)
+# 🎨 الگوهای طراحی عامل‌محور با Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 اهداف یادگیری
 
-این مثال الگوهای طراحی سطح سازمانی را برای ساخت عوامل هوشمند با استفاده از چارچوب عامل مایکروسافت در .NET با ادغام Azure OpenAI (API پاسخ‌ها) نشان می‌دهد. شما الگوها و رویکردهای معماری حرفه‌ای را می‌آموزید که عوامل را آماده تولید، قابل نگهداری و مقیاس‌پذیر می‌کند.
+این مثال، الگوهای طراحی در سطح سازمانی را برای ساخت عامل‌های هوشمند با استفاده از Microsoft Agent Framework در .NET و یکپارچه‌سازی Microsoft Foundry (Responses API) نشان می‌دهد. با الگوهای حرفه‌ای و رویکردهای معماری آشنا می‌شوید که عامل‌ها را آمادهٔ استفاده در محیط عملیاتی، نگهداشت‌پذیر و مقیاس‌پذیر می‌کنند.
 
 ### الگوهای طراحی سازمانی
 
-- 🏭 **الگوی کارخانه**: ایجاد عامل استاندارد شده با تزریق وابستگی
-- 🔧 **الگوی سازنده**: پیکربندی و راه‌اندازی عامل به صورت Fluent
-- 🧵 **الگوهای ایمن در برابر نخ**: مدیریت محاوره همزمان
-- 📋 **الگوی مخزن**: مدیریت سازمان‌یافته ابزار و قابلیت
+- 🏭 **الگوی کارخانه**: ایجاد عامل به‌شکل استاندارد با تزریق وابستگی
+- 🔧 **الگوی سازنده**: پیکربندی و راه‌اندازی روان عامل
+- 🧵 **الگوهای ایمن در برابر نخ**: مدیریت هم‌زمان مکالمه‌ها
+- 📋 **الگوی مخزن**: مدیریت سامان‌یافتهٔ ابزارها و قابلیت‌ها
 
-## 🎯 مزایای معماری مخصوص .NET
+## 🎯 مزایای معماری ویژهٔ .NET
 
 ### ویژگی‌های سازمانی
 
-- **نوع‌دهی قوی**: اعتبارسنجی زمان کامپایل و پشتیبانی IntelliSense
-- **تزریق وابستگی**: ادغام ظرف DI داخلی
+- **تایپ‌دهی قوی**: اعتبارسنجی هنگام کامپایل و پشتیبانی IntelliSense
+- **تزریق وابستگی**: یکپارچه‌سازی با محفظهٔ داخلی DI
 - **مدیریت پیکربندی**: الگوهای IConfiguration و Options
-- **Async/Await**: پشتیبانی برتر از برنامه‌نویسی ناهمزمان
+- **Async/Await**: پشتیبانی درجه‌یک از برنامه‌نویسی ناهمگام
 
-### الگوهای آماده تولید
+### الگوهای آمادهٔ محیط عملیاتی
 
-- **ادغام ثبت لاگ**: پشتیبانی ILogger و ثبت لاگ ساخت‌یافته
-- **بررسی‌های سلامت**: نظارت و تشخیص داخلی
-- **اعتبارسنجی پیکربندی**: نوع‌دهی قوی با توضیحات داده
-- **مدیریت خطا**: مدیریت استثنا سازمان‌یافته
+- **یکپارچه‌سازی گزارش‌گیری**: پشتیبانی از ILogger و گزارش‌گیری ساختاریافته
+- **بررسی سلامت**: پایش و عیب‌یابی داخلی
+- **اعتبارسنجی پیکربندی**: تایپ‌دهی قوی با حاشیه‌نویسی‌های داده
+- **مدیریت خطا**: مدیریت ساختاریافتهٔ استثناها
 
 ## 🔧 معماری فنی
 
-### اجزای اصلی .NET
+### مؤلفه‌های اصلی .NET
 
-- **Microsoft.Extensions.AI**: انتزاعات خدمات هوش مصنوعی یکپارچه
-- **Microsoft.Agents.AI**: چارچوب ارکستراسیون عامل سازمانی
-- **Azure OpenAI (API پاسخ‌ها)**: الگوهای کلاینت API با عملکرد بالا
-- **سیستم پیکربندی**: appsettings.json و ادغام محیطی
+- **Microsoft.Extensions.AI**: انتزاع‌های یکپارچهٔ سرویس‌های هوش مصنوعی
+- **Microsoft.Agents.AI**: چارچوب سازمانی هماهنگ‌سازی عامل‌ها
+- **Microsoft Foundry (Responses API)**: الگوهای کلاینت API با کارایی بالا
+- **سیستم پیکربندی**: یکپارچه‌سازی appsettings.json و محیط اجرا
 
-### پیاده‌سازی الگوی طراحی
+### پیاده‌سازی الگوهای طراحی
 
 ```mermaid
 graph LR
-    A[مجموعه خدمات (IServiceCollection)] --> B[سازنده عامل]
-    B --> C[پیکربندی]
-    C --> D[رجیستری ابزارها]
-    D --> E[عامل هوش مصنوعی]
+    A[IServiceCollection] --> B[Agent Builder]
+    B --> C[Configuration]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
 
-## 🏗️ الگوهای سازمانی نشان داده شده
+## 🏗️ الگوهای سازمانی نمایش‌داده‌شده
 
-### ۱. **الگوهای خلقتی**
+### 1. **الگوهای آفرینشی**
 
-- **کارخانه عامل**: ایجاد متمرکز عامل با پیکربندی یکسان
-- **الگوی سازنده**: API Fluent برای پیکربندی پیچیده عامل
-- **الگوی Singleton**: مدیریت منابع و پیکربندی مشترک
-- **تزریق وابستگی**: اتصال سست و قابلیت تست
+- **کارخانهٔ عامل**: ایجاد متمرکز عامل با پیکربندی یکپارچه
+- **الگوی سازنده**: API روان برای پیکربندی پیچیدهٔ عامل
+- **الگوی تک‌نمونه**: منابع مشترک و مدیریت پیکربندی
+- **تزریق وابستگی**: پیوند سست و آزمون‌پذیری
 
-### ۲. **الگوهای رفتاری**
+### 2. **الگوهای رفتاری**
 
-- **الگوی استراتژی**: استراتژی‌های اجرای ابزار قابل تعویض
-- **الگوی فرمان**: عملیات عامل پیچیده با امکان بازگشت/انجام مجدد
-- **الگوی ناظر**: مدیریت چرخه عمر عامل مبتنی بر رویداد
-- **روش قالب**: جریان‌های کاری اجرای عامل استاندارد شده
+- **الگوی راهبرد**: راهبردهای قابل‌جایگزینی برای اجرای ابزار
+- **الگوی فرمان**: عملیات عامل کپسوله‌شده با قابلیت واگرد/ازنو
+- **الگوی ناظر**: مدیریت چرخهٔ عمر عامل بر پایهٔ رویداد
+- **الگوی متد قالب**: گردش‌کارهای استانداردشده برای اجرای عامل
 
-### ۳. **الگوهای ساختاری**
+### 3. **الگوهای ساختاری**
 
-- **الگوی تطبیق‌دهنده**: لایه ادغام Azure OpenAI (API پاسخ‌ها)
-- **الگوی دکوراتور**: ارتقای قابلیت عامل
-- **الگوی نما**: رابط‌های ساده تعامل عامل
-- **الگوی پروکسی**: بارگذاری تنبل و کش برای بهبود عملکرد
+- **الگوی آداپتور**: لایهٔ یکپارچه‌سازی Microsoft Foundry (Responses API)
+- **الگوی دکوراتور**: ارتقای قابلیت‌های عامل
+- **الگوی نما**: رابط‌های ساده‌شده برای تعامل با عامل
+- **الگوی پروکسی**: بارگذاری تنبل و ذخیره‌سازی نهان برای کارایی
 
 ## 📚 اصول طراحی .NET
 
 ### اصول SOLID
 
-- **مسئولیت واحد**: هر مؤلفه یک هدف واضح دارد
-- **باز/بسته**: توسعه‌پذیر بدون تغییر
-- **جانشینی لیسکوف**: پیاده‌سازی ابزار مبتنی بر رابط
-- **جدا سازی رابط**: رابط‌های متمرکز و هم‌بسته
-- **معکوس‌سازی وابستگی**: وابستگی به انتزاعات، نه به جزئیات
+- **مسئولیت واحد**: هر مؤلفه یک هدف روشن دارد
+- **باز/بسته**: قابل‌گسترش بدون نیاز به تغییر
+- **جایگزینی لیسکوف**: پیاده‌سازی ابزارها بر پایهٔ رابط
+- **تفکیک رابط‌ها**: رابط‌های متمرکز و منسجم
+- **وارونگی وابستگی**: وابستگی به انتزاع‌ها، نه پیاده‌سازی‌های مشخص
 
-### معماری تمیز
+### معماری پاک
 
-- **لایه دامنه**: انتزاعات اصلی عوامل و ابزارها
-- **لایه برنامه**: ارکستراسیون عامل و جریان‌های کاری
-- **لایه زیرساخت**: ادغام Azure OpenAI (API پاسخ‌ها) و خدمات خارجی
-- **لایه ارائه**: تعامل کاربر و قالب‌بندی پاسخ
+- **لایهٔ دامنه**: انتزاع‌های اصلی عامل و ابزار
+- **لایهٔ کاربرد**: هماهنگ‌سازی عامل و گردش‌کارها
+- **لایهٔ زیرساخت**: یکپارچه‌سازی Microsoft Foundry (Responses API) و سرویس‌های خارجی
+- **لایهٔ ارائه**: تعامل با کاربر و قالب‌بندی پاسخ
 
 ## 🔒 ملاحظات سازمانی
 
 ### امنیت
 
-- **مدیریت گواهی‌ها**: مدیریت امن کلید API با IConfiguration
-- **اعتبارسنجی ورودی**: نوع‌دهی قوی و اعتبارسنجی توضیحات داده
-- **پاک‌سازی خروجی**: پردازش و فیلتر امن پاسخ‌ها
-- **ثبت لاگ حسابرسی**: ردیابی جامع عملیات
+- **مدیریت اعتبارنامه**: مدیریت امن کلید API با IConfiguration
+- **اعتبارسنجی ورودی**: تایپ‌دهی قوی و اعتبارسنجی حاشیه‌نویسی‌های داده
+- **پاک‌سازی خروجی**: پردازش و پالایش امن پاسخ
+- **ثبت گزارش حسابرسی**: ردیابی جامع عملیات
 
-### عملکرد
+### کارایی
 
-- **الگوهای ناهمزمان**: عملیات I/O بدون مسدودسازی
-- **جمع‌آوری اتصال**: مدیریت بهینه کلاینت HTTP
-- **کشینگ**: کش پاسخ برای بهبود عملکرد
-- **مدیریت منابع**: الگوهای دورریزی و پاکسازی مناسب
+- **الگوهای ناهمگام**: عملیات ورودی/خروجی غیرمسدودکننده
+- **تجمیع اتصال‌ها**: مدیریت کارآمد کلاینت HTTP
+- **ذخیره‌سازی نهان**: ذخیره‌سازی نهان پاسخ برای بهبود کارایی
+- **مدیریت منابع**: الگوهای صحیح آزادسازی و پاک‌سازی
 
 ### مقیاس‌پذیری
 
-- **ایمنی نخ**: پشتیبانی از اجرای همزمان عامل
-- **جمع‌آوری منابع**: استفاده بهینه از منابع
-- **مدیریت بار**: محدودیت نرخ و مدیریت فشار معکوس
-- **نظارت**: معیارهای عملکرد و بررسی سلامت
+- **ایمنی نخ**: پشتیبانی از اجرای هم‌زمان عامل‌ها
+- **تجمیع منابع**: استفادهٔ کارآمد از منابع
+- **مدیریت بار**: محدودسازی نرخ و مدیریت فشار برگشتی
+- **پایش**: سنجه‌های کارایی و بررسی سلامت
 
-## 🚀 استقرار در تولید
+## 🚀 استقرار در محیط عملیاتی
 
-- **مدیریت پیکربندی**: تنظیمات مخصوص محیط
-- **استراتژی ثبت لاگ**: ثبت لاگ ساخت‌یافته با شناسه همبستگی
-- **مدیریت خطا**: مدیریت استثنا جهانی با بازیابی مناسب
-- **نظارت**: Application Insights و شمارنده‌های عملکرد
-- **آزمایش**: تست واحد، تست یکپارچگی و الگوهای تست بار
+- **مدیریت پیکربندی**: تنظیمات ویژهٔ هر محیط
+- **راهبرد گزارش‌گیری**: گزارش‌گیری ساختاریافته با شناسه‌های هم‌بستگی
+- **مدیریت خطا**: مدیریت سراسری استثناها همراه با بازیابی مناسب
+- **پایش**: Application Insights و شمارنده‌های کارایی
+- **آزمون**: الگوهای آزمون واحد، آزمون یکپارچه‌سازی و آزمون بار
 
-آماده‌اید عوامل هوشمند سطح سازمانی با .NET بسازید؟ بیایید چیزی قدرتمند طراحی کنیم! 🏢✨
+آماده‌اید با .NET عامل‌های هوشمند در سطح سازمانی بسازید؟ بیایید معماری چیزی قدرتمند را طراحی کنیم! 🏢✨
 
 ## 🚀 شروع به کار
 
+عامل‌های این نمونه درون فرایند اجرا می‌شوند. آن‌ها برای استنتاج مدل، API پروژهٔ Responses را فراخوانی می‌کنند؛ این عامل‌ها نسخه‌های عامل ثبت‌شده در Foundry نیستند. بسته‌های SDK تثبیت‌شده برخی از انواع Responses و ابزار را آزمایشی علامت‌گذاری می‌کنند؛ در مثال‌ها این هشدارها به‌طور صریح پذیرفته شده‌اند.
+
 ### پیش‌نیازها
 
-- [SDK دات‌نت ۱۰](https://dotnet.microsoft.com/download/dotnet/10.0) یا بالاتر
-- یک [اشتراک Azure](https://azure.microsoft.com/free/) با منبع Azure OpenAI و استقرار مدل
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) یا بالاتر
+- یک [اشتراک Azure](https://azure.microsoft.com/free/) با پروژهٔ Microsoft Foundry و استقرار مدلی که از Responses پشتیبانی می‌کند
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — با `az login` وارد شوید
 
-### متغیرهای محیطی لازم
+### متغیرهای محیطی موردنیاز
 
 ```bash
-# زد‌اِش/باش
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# سپس وارد شوید تا AzureCliCredential بتواند توکن دریافت کند
+# zsh/bash
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# پاورشل
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# سپس وارد شوید تا AzureCliCredential بتواند توکن دریافت کند
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### نمونه کد
+### کد نمونه
 
-برای اجرای نمونه کد،
+برای اجرای مثال کد،
 
 ```bash
-# زش/باش
+# zsh/bash
 chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
@@ -161,124 +163,7 @@ chmod +x ./03-dotnet-agent-framework.cs
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-کد کامل را در [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) ببینید.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+برای مشاهدهٔ کد کامل، به [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) مراجعه کنید.
 
 ---
 

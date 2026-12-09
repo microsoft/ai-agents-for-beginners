@@ -1,69 +1,71 @@
-# ایجنٹ سموک ٹیسٹ  
+# ایجنٹ اسموک ٹیسٹس
 
-اس فولڈر میں آپ کے کورس میں بنائے گئے ایجنٹس کے لیے **سموک-ٹیسٹ کیٹلاگ** محفوظ کیے گئے ہیں۔  
-سموک ٹیسٹ ایک سستا اور تیز چیک ہوتا ہے جو یہ یقینی بناتا ہے کہ **تعینات شدہ Microsoft Foundry میزبان ایجنٹ**  
-قابل رسائی ہے، جواب دے رہا ہے، اور اس کے سب سے بنیادی پرامپٹ توقعات کی پابندی کر رہا ہے۔  
-یہ ایک ابتدائی قدم ہے — مکمل تشخیص کی جگہ نہیں جو آپ [سبق 10](../10-ai-agents-production/README.md) اور  
-[سبق 16](../16-deploying-scalable-agents/README.md) میں سیکھتے ہیں۔  
- 
+اس فولڈر میں کورس میں بنائے گئے ایجنٹس کے لیے **اسموک ٹیسٹ کیٹلاگز** موجود ہیں۔
+اسموک ٹیسٹ ایک کم خرچ، تیز جانچ ہے جو یہ دیکھتی ہے کہ **تعینات کردہ Microsoft Foundry ہوسٹڈ
+ایجنٹ** دستیاب ہے، جواب دے رہا ہے، اور اپنی بنیادی ترین پرامپٹ
+توقعات پر پورا اترتا ہے۔ یہ ابتدائی جانچ ہے — مکمل جانچ کے عمل کا متبادل نہیں
+جو آپ [سبق 10](../10-ai-agents-production/README.md) اور
+[سبق 16](../16-deploying-scalable-agents/README.md) میں سیکھتے ہیں۔
 
-یہ کیٹلاگ [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)  
-گٹ ہب ایکشن کے ذریعے [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)  
-ورک فلو کے ذریعہ استعمال ہوتے ہیں۔  
+کیٹلاگز کو [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+GitHub Action، [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+ورک فلو کے ذریعے استعمال کرتی ہے۔
 
-## چلانے کا طریقہ  
+## اسے کیسے چلائیں
 
-1. سبق کا ایجنٹ Microsoft Foundry پر بطور میزبان ایجنٹ تعینات کریں (تعیناتی کا ورک فلو دیکھنے کے لیے  
-   سبق 16 ملاحظہ کریں)۔ **ایجنٹ کا نام** اور آپ کا **Foundry پروجیکٹ اینڈ پوائنٹ** نوٹ کریں۔  
-2. ریپوزیٹری سِیکرٹس (Settings → Secrets and variables → Actions) میں یہ شامل کریں:  
-   `AZURE_CLIENT_ID`، `AZURE_TENANT_ID`، `AZURE_SUBSCRIPTION_ID`۔ فریڈیٹڈ شناخت کو **Azure AI User** رول  
-   چاہیے ہوتا ہے جو **Foundry پروجیکٹ دائرہ اختیار** میں ہو۔  
-3. **Actions** ٹیب سے، **Smoke-test hosted agents** چلائیں اور سبق کے لیے مناسب  
-   `tests_file` منتخب کریں، پھر مماثل `agent_name` اور `project_endpoint` فراہم کریں۔  
- 
-## کیٹلاگ → سبق → ایجنٹ کا نام  
+1. **سبق کے ایجنٹ کو** Microsoft Foundry پر ہوسٹڈ ایجنٹ کے طور پر تعینات کریں (تعیناتی
+   کے ورک فلو کے لیے سبق 16 دیکھیں)۔ **ایجنٹ کا نام** اور اپنے
+   **Foundry پروجیکٹ کا اینڈپوائنٹ** نوٹ کرلیں۔
+2. یہ ریپوزٹری سیکرٹس شامل کریں (Settings → Secrets and variables → Actions):
+   `AZURE_CLIENT_ID`، `AZURE_TENANT_ID`، `AZURE_SUBSCRIPTION_ID`۔ فیڈریٹڈ
+   شناخت صرف تعینات کردہ ایجنٹ کو کال کرتی ہے؛ ایجنٹ کی سطح پر **Foundry Agent Consumer**
+   تفویض کریں، یا اگر یہ کئی ایجنٹس کی جانچ کرتی ہے تو پروجیکٹ کی سطح پر تفویض کریں۔ اسے
+   ڈیولپر کے **Foundry User** کردار کی ضرورت نہیں۔ [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry) دیکھیں۔
+3. **Actions** ٹیب سے، **Smoke-test hosted agents** چلائیں اور سبق کے لیے
+   `tests_file` منتخب کریں، پھر متعلقہ `agent_name` اور
+   `project_endpoint` درج کریں۔
 
-| کیٹلاگ | سبق | بحیثیت ایجنٹ تعینات کریں |  
+## کیٹلاگ → سبق → ایجنٹ کا نام
 
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – تعارف برائے AI ایجنٹس](../01-intro-to-ai-agents/README.md) | `TravelAgent` |  
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – ٹول کا استعمال](../04-tool-use/README.md) | `TravelToolAgent` |  
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – ایجنٹک RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |  
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – اسکیل ایبل ایجنٹس کی تعیناتی](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |  
- 
-## کون سے اسباق میں سموک ٹیسٹ ہوتے ہیں؟  
+| کیٹلاگ | سبق | ایجنٹ کو اس نام سے تعینات کریں |
+|---------|--------|-----------------|
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – AI ایجنٹس کا تعارف](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – ٹول کا استعمال](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – ایجنٹک RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – اسکیل ایبل ایجنٹس کی تعیناتی](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-سموک ٹیسٹ ان اسباق پر لاگو ہوتے ہیں جہاں آپ **ایجنٹ تعینات کرتے ہیں** جس کے متنی جوابات کو معلوم شدہ مواد سے جانچا جا سکتا ہے۔  
+## کن اسباق کے اسموک ٹیسٹس ہیں؟
 
- 
-- **سبق 17 (مقامی AI ایجنٹس کی تخلیق)** مکمل طور پر آپ کے ورک سٹیشن پر  
-  Foundry Local کے ساتھ چلتا ہے اور کوئی Foundry Responses اینڈ پوائنٹ مہیا نہیں کرتا، اس لیے یہ  
+اسموک ٹیسٹس ان اسباق پر لاگو ہوتے ہیں جہاں آپ **ایجنٹ تعینات کرتے ہیں** جس کے متنی جوابات
+کو معلوم مواد کے مطابق جانچا جا سکتا ہے۔ تصوری اسباق، صرف مقامی طور پر چلنے والے اسباق،
+یا غیر متعین تخلیقی نتائج پیدا کرنے والے اسباق دانستہ طور پر شامل نہیں:
 
-- ڈیزائن پیٹرن اور نظریاتی اسباق (02، 03، 06، 07، 09، 12) ایک بھی تعیناتی کے قابل ایجنٹ  
-  سموک-ٹیسٹ کے لیے فراہم نہیں کرتے۔  
- 
-## کیٹلاگ اسکیمہ (مختصر حوالہ)  
- 
+- **سبق 17 (مقامی AI ایجنٹس بنانا)** مکمل طور پر آپ کے ورک اسٹیشن پر
+  Foundry Local کے ساتھ چلتا ہے اور Foundry Responses اینڈپوائنٹ فراہم **نہیں** کرتا، اس لیے یہ
+  ایکشن اس پر لاگو نہیں ہوتا۔ نوٹ بک کو مقامی طور پر چلا کر اس کی توثیق کریں۔
+- ڈیزائن پیٹرن اور نظریے کے اسباق (02, 03, 06, 07, 09, 12) میں اسموک ٹیسٹ کے لیے
+  تعینات کیے جانے کے قابل کوئی واحد ایجنٹ شامل نہیں۔
 
-## کیٹلاگ اسکیمہ (تیز حوالہ)
+## کیٹلاگ اسکیما (فوری حوالہ)
 
-ہر کیٹلاگ ایک JSON دستاویز ہے جس میں ایک ٹاپ لیول `tests` صف ہوتی ہے۔ ہر اندراج ایک پرامپٹ پوسٹ کرتا ہے اور جواب پر دعویٰ کرتا ہے:
-
+ہر کیٹلاگ ایک JSON دستاویز ہے جس میں اعلیٰ سطح پر `tests` ارے ہوتا ہے۔ ہر اندراج ایک POST درخواست بھیجتا ہے
+اور جواب کی جانچ کرتا ہے:
 
 | فیلڈ | مطلب |
 |-------|---------|
-| `id` | منفرد مرحلے کی شناخت جو لاگ میں چھاپی جاتی ہے۔ |
-| `description` | انسانی پڑھنے کے قابل مقصد۔ |
+| `id` | منفرد مرحلہ شناخت کنندہ جو لاگ میں دکھایا جاتا ہے۔ |
+| `description` | مقصد کی وضاحت۔ |
 | `prompt` | ایجنٹ کو بھیجا گیا پیغام۔ |
 | `assertions.status` | متوقع HTTP اسٹیٹس (ڈیفالٹ 200)۔ |
-| `assertions.contains_any` | پاس ہو اگر جواب میں ان میں سے کوئی ذیلی سٹرنگ ہو۔ |
-| `assertions.contains_all` | پاس ہو اگر جواب میں ہر ذیلی سٹرنگ موجود ہو۔ |
-| `assertions.contains_none` | پاس ہو اگر جواب میں ان میں سے کوئی بھی ذیلی سٹرنگ موجود نہ ہو۔ |
-| `save_response_id_as` | بعد کے ملٹی ٹرن مرحلے کے لیے جواب کا آئی ڈی محفوظ کریں۔ |
-| `use_previous_response_id` | اس ٹرن کو محفوظ شدہ جواب کے آئی ڈی کے ساتھ جوڑ کر بھیجیں۔ |
+| `assertions.contains_any` | کامیاب، اگر جواب میں ان ذیلی اسٹرنگز میں سے کوئی بھی شامل ہو۔ |
+| `assertions.contains_all` | کامیاب، اگر جواب میں ہر ذیلی اسٹرنگ شامل ہو۔ |
+| `assertions.contains_none` | کامیاب، اگر جواب میں ان میں سے کوئی بھی ذیلی اسٹرنگ شامل نہ ہو۔ |
+| `save_response_id_as` | بعد کے ملٹی ٹرن مرحلے کے لیے جواب کی آئی ڈی محفوظ کریں۔ |
+| `use_previous_response_id` | اس ٹرن کو محفوظ شدہ جواب کی آئی ڈی کے ساتھ منسلک کرکے بھیجیں۔ |
 
-دعوے (assertions) کیس ان حساس ذیلی سٹرنگ چیکس ہیں۔ مکمل سکیمہ کے لیے،
-[action documentation](https://github.com/marketplace/actions/ai-smoke-test) دیکھیں،
-جس میں Foundry کے زیر انتظام گفتگو کے وسائل شامل ہیں۔
+جانچ میں حروف کے بڑے یا چھوٹے ہونے سے قطع نظر ذیلی اسٹرنگز کا موازنہ کیا جاتا ہے۔ مکمل اسکیما کے لیے
+[ایکشن کی دستاویزات](https://github.com/marketplace/actions/ai-smoke-test) دیکھیں،
+جن میں Foundry کے زیرِ انتظام گفتگو کے وسائل بھی شامل ہیں۔
 
 ---
 
