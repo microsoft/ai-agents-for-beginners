@@ -180,8 +180,8 @@
     "language_code": "pl"
   },
   "04-tool-use/README.md": {
-    "original_hash": "5db18a4938c84d50f1571aa734dfb2dd",
-    "translation_date": "2026-12-05T07:55:25+00:00",
+    "original_hash": "44f0ccf2519b63cdb3403a0a160f7e69",
+    "translation_date": "2026-12-09T23:16:55+00:00",
     "source_file": "04-tool-use/README.md",
     "language_code": "pl"
   },
@@ -564,8 +564,8 @@
     "language_code": "pl"
   },
   "16-deploying-scalable-agents/README.md": {
-    "original_hash": "36ac34ffa8db45c78440dba174aad2af",
-    "translation_date": "2026-12-05T04:09:08+00:00",
+    "original_hash": "3db8f55b17d05b8c1c8d87cc39b34d1e",
+    "translation_date": "2026-12-09T23:15:03+00:00",
     "source_file": "16-deploying-scalable-agents/README.md",
     "language_code": "pl"
   },
@@ -658,30 +658,6 @@
     "translation_date": "2025-07-12T07:29:53+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "pl"
-  },
-  "__translation_failures__": {
-    "16-deploying-scalable-agents/README.md": {
-      "original_hash": "3db8f55b17d05b8c1c8d87cc39b34d1e",
-      "source_file": "16-deploying-scalable-agents/README.md",
-      "language_code": "pl",
-      "failure_date": "2026-12-09T14:19:49+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Prose fragment 53 was empty or not a string.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "04-tool-use/README.md": {
-      "original_hash": "44f0ccf2519b63cdb3403a0a160f7e69",
-      "source_file": "04-tool-use/README.md",
-      "language_code": "pl",
-      "failure_date": "2026-12-09T14:26:39+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Prose fragment 73 was empty or not a string.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
   },
   "tests/README.md": {
     "original_hash": "3b6bca218c918c24561165549bb6b748",
