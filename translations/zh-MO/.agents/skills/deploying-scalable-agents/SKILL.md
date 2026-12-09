@@ -2,93 +2,93 @@
 name: deploying-scalable-agents
 license: MIT
 ---
-# 使用 Microsoft Foundry 部署可擴展代理
+# 使用 Microsoft Foundry 部署可擴展的代理程式
 
-> 與[第16課 – 部署可擴展代理](../../../16-deploying-scalable-agents/README.md)相輔相成的技能。
-> 用於幫助學習者將代理從原型階段推進到可擴展且可觀察的
-> 生產部署。所有建議均基於課程內容和
-> 可運行的筆記本；不要編造 Foundry API。
+> [課程 16 – 部署可擴展的代理程式](../../../16-deploying-scalable-agents/README.md)的配套技能。
+> 使用此技能協助學員將代理程式從原型移至可擴展、可觀察的
+> 生產環境部署。所有建議均以課程內容及可執行的
+> 筆記本為依據；不可虛構 Foundry API。
 
 ## 觸發條件
 
-在學習者希望進行以下操作時啟用此技能：
-- 將代理部署到 Microsoft Foundry 作為<strong>託管代理</strong>並使其具版本控制/可觀察性。
-- 在<strong>客戶端託管、託管代理和代理工作流</strong>部署模式間進行選擇。
-- 添加<strong>模型路由</strong>、<strong>響應緩存</strong>或<strong>有界併發</strong>以控制延遲和成本。
-- 添加<strong>評估門檻</strong>，以防止錯誤代理版本上線。
-- 添加<strong>人工審批</strong>步驟，用於高風險操作。
-- 用<strong>OpenTelemetry</strong>追蹤儀器化代理，以實現生產可觀察性。
-- <strong>煙霧測試</strong>已部署的代理作為快速的後部署檢查。
+當學員希望進行以下事項時，啟用此技能：
+- 將代理程式部署至 Microsoft Foundry 作為<strong>託管代理程式</strong>，並使其具備版本管理和可觀察性。
+- 在<strong>用戶端託管、託管代理程式和代理程式工作流程</strong>部署模式之間作出選擇。
+- 加入<strong>模型路由</strong>、<strong>回應快取</strong>或<strong>有界並行處理</strong>，以控制延遲和成本。
+- 加入<strong>評估關卡</strong>，避免不合格的代理程式版本推出。
+- 為高風險操作加入<strong>人機迴圈審批</strong>步驟。
+- 使用 **OpenTelemetry** 追蹤為代理程式加入儀表化，以便在生產環境中進行觀察。
+- 對已部署的代理程式進行<strong>冒煙測試</strong>，作為快速的部署後關卡。
 
 ## 核心思維模型
 
-生產代理主要是環繞模型（約80%）的運營骨架，
-而非模型本身。將每個建議對應到以下關注點之一：
+生產環境中的代理程式，大部分是模型<em>周邊</em>的營運骨架（約 80%），
+而非模型本身。將每項建議對應至以下其中一項關注事項：
 
-| 關注點 | 原型 → 生產 |
+| 關注事項 | 原型 → 生產環境 |
 |---------|------------------------|
-| 託管 | 筆記本 → 具版本控制的託管服務 |
-| 身份 | 你的 `az login` → 託管身份 + 範圍 RBAC |
-| 狀態 | 內存中 → 外部線程/記憶體存儲 |
-| 故障 | 回溯 → 重試、備援、警報 |
-| 成本 |「幾分錢」→ 追蹤、路由、緩存、預算控制 |
-| 質量 | 目測 → 自動化評估門檻 |
-| 信任 | 你批准 → 政策 + 人工介入審核 |
+| 託管 | 筆記本 → 具版本管理的託管服務 |
+| 身分識別 | 你的 `az login` → 受控識別 + 範圍受限的 RBAC |
+| 狀態 | 記憶體內 → 外置的對話串／記憶體儲存區 |
+| 故障 | 堆疊追蹤 → 重試、後備方案、警示 |
+| 成本 |「幾仙」→ 追蹤、路由、快取、預算管理 |
+| 品質 | 憑觀察判斷 → 自動化評估關卡 |
+| 信任 | 由你審批 → 原則 + 人機迴圈 |
 
-## 部署模式（選一或組合使用）
+## 部署模式（選擇一種，或組合使用）
 
-1. <strong>客戶端託管</strong> — 推理循環在你的過程中運行。最大控制權；你負責擴展/狀態管理。
-2. **託管代理（Foundry Agent Service）** — Foundry 托管循環，存儲線程，執行 RBAC/內容安全限制，在入口網站展示代理。控制較少，運營面積顯著降低。
-3. <strong>代理工作流</strong> — 多個代理/工具組成帶有分支、審批節點和持久檢查點的圖形。
+1. <strong>用戶端託管</strong> — 推理迴圈在你的程序中執行。控制權最大；擴展和狀態由你負責。
+2. **託管代理程式（Foundry Agent Service）** — Foundry 託管迴圈、儲存對話串、強制執行 RBAC／內容安全，並在入口網站中顯示代理程式。控制權較少，但營運範疇小得多。
+3. <strong>代理程式工作流程</strong> — 將多個代理程式／工具組合成圖表，並包含分支、審批節點和持久檢查點。
 
-## 生命周期（發布代理的循環）
+## 生命週期（推出代理程式的迴圈）
 
-`create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`。
-**離線評估是一道門檻，而非事後考量** — 版本通過門檻才能發佈。
-在線可觀察性將真實失敗反饋至離線測試集。
+`create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
+**離線評估是關卡，而非事後補做的工作** — 除非某個版本通過
+門檻，否則不會推出。線上可觀察性會將實際故障回饋
+至離線測試集。
 
+## 擴展和成本調控手段（按優先次序排列）
 
-## 擴展與成本槓桿（優先級順序）
+1. <strong>選用合適大小的模型</strong> — 使用能通過評估關卡的最小模型。
+2. <strong>按複雜程度路由</strong> — 簡單請求使用小型／快速模型，真正需要推理的請求則使用大型模型（自建分類器或 Foundry Model Router）。
+3. <strong>快取</strong> — 無需呼叫模型即可處理近似重複的請求。
+4. **無狀態設計 + 有界並行處理** — 將狀態外置；採用退避機制重試。
 
-1. <strong>調整模型尺寸</strong> — 使用通過評估門檻的最小模型。
-2. <strong>按複雜度路由</strong> — 簡單請求使用小/快速模型，複雜推理使用大型模型（DIY 分類器或 Foundry 模型路由器）。
-3. <strong>緩存</strong> — 近重複請求不調用模型直接服務。
-4. **無狀態設計 + 有界併發** — 狀態外部化；帶退避機制重試。
+## 可重現的重要模式
 
-## 需要複製的關鍵模式
-
-指引用戶到筆記本中的以下內容
+引導學員參考筆記本中的以下內容
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb)：
 
-- <strong>請求處理器</strong>：緩存 → 按複雜度路由 → 追蹤跨度 → 運行 → 緩存。
-- <strong>評估門檻</strong>：對離線測試集打分；回傳 `pass_rate >= threshold` 且僅在為真時部署。
-- <strong>人工審批</strong>：`@tool(approval_mode="always_require")` 用於大額退款等操作。
-- <strong>追蹤</strong>：將每個請求包裹在 `tracer.start_as_current_span(...)` 中，並設置 `routed.model`、`customer.id` 等屬性。
+- <strong>請求處理常式</strong>：快取 → 按複雜程度路由 → 追蹤 span → 執行 → 快取。
+- <strong>評估關卡</strong>：為離線測試集評分；回傳 `pass_rate >= threshold`，並且只在結果為 true 時部署。
+- <strong>人工審批</strong>：對大額退款等操作使用 `@tool(approval_mode="always_require")`。
+- <strong>追蹤</strong>：將每項請求包在 `tracer.start_as_current_span(...)` 中，並設定 `routed.model`、`customer.id` 等屬性。
 
-## 煙霧測試已部署代理
+## 對已部署的代理程式進行冒煙測試
 
-部署後，驗證端點確實有回應（部署成功不代表一定有回應）。
-使用[AI 煙霧測試](https://github.com/marketplace/actions/ai-smoke-test)
-操作，透過 [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-搭配 [`tests/`](../../../tests/README.md) 目錄。執行器將每個提示
-POST 到 `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`，
-並對回復文本做斷言。身份需在 Foundry 專案範圍擁有 **Azure AI User** 角色；令牌受眾必須是 `https://ai.azure.com/`。
+部署後，確認端點確實會回應（部署狀態顯示綠色，仍可能
+沒有回應）。使用 [AI 冒煙測試](https://github.com/marketplace/actions/ai-smoke-test)
+動作，透過 [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+搭配 [`tests/`](../../../tests/README.md) 中的目錄。執行程式會 POST 每個
+提示至 `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+並檢查回覆文字。對代理程式使用 **Foundry Agent Consumer**；若要測試多個代理程式，則在專案上使用。
+為 Foundry 受眾要求權杖。
 
+設置分層關卡：<strong>冒煙測試</strong>（可連線／有回應，每次部署都進行）→ **離線
+評估<strong>（品質足以推出，升級前進行）→ </strong>線上評估**（在實際環境中的表現，
+持續進行）。
 
+## 企業級控制措施
 
+- **RBAC**：為每個託管代理程式提供具最低權限的受控識別。
+- **生產環境中的 MCP**：將每個 MCP 伺服器視為不受信任的邊界 — 固定版本、限制其身分識別的權限範圍、驗證輸出、限制速率，絕不暴露機密。
 
+## 助理的防護措施
 
-
-## 企業控管
-
-- **RBAC**：給每個託管代理一個擁有最小權限的託管身份。
-- **生產中的 MCP**：將每個 MCP 服務視為不受信任的邊界 — 鎖定版本、限定身份範圍、驗證輸出、限速、不暴露秘密。
-
-## 助手的防護措施
-
-- 優先採用課程中通用的 `FoundryChatClient(...)` + `provider.as_agent(...)` 模式。
-- 不承諾未驗證的即時 Azure 結果；建議使用煙霧測試工作流程確認部署。
-- 評估與成本建議需掛鈎：評估設定質量底線，路由/緩存將成本控制在該底線附近。
+- 優先採用課程中一貫使用的標準 `FoundryChatClient(...)` + `provider.as_agent(...)` 模式。
+- 不要承諾尚未驗證的即時 Azure 結果；建議使用冒煙測試工作流程來確認部署。
+- 將評估與成本建議結合：評估設定品質下限，而路由／快取則讓成本維持在接近該下限的水平。
 
 ---
 

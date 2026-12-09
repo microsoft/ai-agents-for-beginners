@@ -4,41 +4,41 @@
 
 # 建立值得信賴的 AI 代理
 
-## 介紹
+## 簡介
 
 本課程將涵蓋：
 
 - 如何建立並部署安全且有效的 AI 代理
-- 開發 AI 代理時的重要安全考量
-- 開發 AI 代理時如何維護資料與使用者隱私
+- 開發 AI 代理時的重要安全考量。
+- 開發 AI 代理時如何維護資料和使用者隱私。
 
 ## 學習目標
 
-完成本課程後，您將能夠：
+完成本課程後，您將了解如何：
 
-- 辨識並減輕在創建 AI 代理時的風險
-- 實施安全措施，確保資料與存取權限受到適當管理
-- 建立能維護資料隱私並提供優質使用者體驗的 AI 代理
+- 辨識並降低建立 AI 代理時的風險。
+- 實作安全措施，確保妥善管理資料和存取權限。
+- 建立能維護資料隱私並提供優質使用者體驗的 AI 代理。
 
 ## 安全性
 
-讓我們首先來看看如何建立安全的代理應用程式。安全性代表 AI 代理按設計執行。作為代理應用程式的構建者，我們擁有最大化安全性的方法與工具：
+首先來看看如何建立安全的代理式應用程式。安全性是指 AI 代理依照設計運作。身為代理式應用程式的建置者，我們有各種方法和工具可以盡可能提高安全性：
 
-### 建立系統訊息框架
+### 建立系統訊息架構
 
-如果您曾使用大型語言模型（LLMs）打造 AI 應用程式，您會知道設計穩健系統提示或系統訊息的重要性。這些提示建立了 LLM 與使用者及資料互動的元規則、指示和指引。
+如果您曾使用大型語言模型 (LLM) 建立 AI 應用程式，就會知道設計健全的系統提示或系統訊息有多重要。這些提示會設定中繼規則、指示和準則，規範 LLM 如何與使用者和資料互動。
 
-對於 AI 代理而言，系統提示更加重要，因為 AI 代理需要非常具體的指示來完成我們為其設計的任務。
+對 AI 代理而言，系統提示更為重要，因為 AI 代理需要非常具體的指示，才能完成我們為其設計的任務。
 
-為創建可擴展系統提示，我們可使用系統訊息框架來為應用程式中一個或多個代理建立提示：
+若要建立可擴充的系統提示，我們可以使用系統訊息架構，在應用程式中建立一或多個代理：
 
-![建立系統訊息框架](../../../translated_images/zh-TW/system-message-framework.3a97368c92d11d68.webp)
+![建立系統訊息架構](../../../translated_images/zh-TW/system-message-framework.3a97368c92d11d68.webp)
 
-#### 步驟 1：建立元系統訊息
+#### 步驟 1：建立中繼系統訊息
 
-元提示將由 LLM 用來生成我們創建代理的系統提示。我們將其設計成模板，以便在需要時有效創建多個代理。
+中繼提示將由 LLM 用來產生我們所建立代理的系統提示。我們會將它設計為範本，以便在需要時有效率地建立多個代理。
 
-這是一個會給予 LLM 的元系統訊息範例：
+以下是我們會提供給 LLM 的中繼系統訊息範例：
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -49,7 +49,7 @@ To create the system prompt, be descriptive as possible and provide a structure 
 
 #### 步驟 2：建立基本提示
 
-下一步是建立描述 AI 代理的基本提示。您應包括代理的角色、代理將完成的任務，以及其他代理的職責。
+下一個步驟是建立基本提示來描述 AI 代理。您應該說明代理的角色、代理要完成的任務，以及代理的任何其他職責。
 
 範例如下：
 
@@ -59,9 +59,9 @@ You are a travel agent for Contoso Travel that is great at booking flights for c
 
 #### 步驟 3：將基本系統訊息提供給 LLM
 
-現在我們可以通過將元系統訊息作為系統訊息提供，以及基本系統訊息，來優化這個系統訊息。
+現在，我們可以將中繼系統訊息設為系統訊息，並提供基本系統訊息，藉此最佳化此系統訊息。
 
-這將產生一個更適合引導我們 AI 代理的系統訊息：
+這會產生一則更適合用來引導 AI 代理的系統訊息：
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,73 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### 步驟 4：反覆迭代與改進
+#### 步驟 4：反覆調整並改進
 
-這個系統訊息框架的價值在於可以更容易擴展從多個代理創建系統訊息，並隨時間改進您的系統訊息。您的系統訊息很少會第一次就完全符合需求。能夠通過更改基本系統訊息並讓其通過系統來執行進行小幅度調整與改進，讓您能比較與評估結果。
+此系統訊息架構的價值在於，讓您能更輕鬆地為多個代理建立系統訊息，並隨著時間改進系統訊息。系統訊息很少能在第一次就適用於您的完整使用情境。您可以變更基本系統訊息並透過系統執行，進行小幅調整和改進，藉此比較並評估結果。
 
-## 理解威脅
+## 了解威脅
 
-為了建立值得信賴的 AI 代理，了解並減輕對 AI 代理的風險與威脅是非常重要的。下面我們將探討一些不同的 AI 代理威脅，以及您如何更好地規劃與準備。
+若要建立值得信賴的 AI 代理，了解並降低 AI 代理所面臨的風險和威脅非常重要。接下來我們只會探討 AI 代理面臨的部分威脅，以及您如何更妥善地規劃並做好準備。
 
-![理解威脅](../../../translated_images/zh-TW/understanding-threats.89edeada8a97fc0f.webp)
+![了解威脅](../../../translated_images/zh-TW/understanding-threats.89edeada8a97fc0f.webp)
 
-### 任務和指示
+### 任務與指示
 
-**說明：** 攻擊者試圖通過提示或操控輸入來更改 AI 代理的指示或目標。
+<strong>說明：</strong>攻擊者試圖透過提示或操控輸入，變更 AI 代理的指示或目標。
 
-**緩解措施：** 執行驗證檢查和輸入過濾，以在 AI 代理處理之前偵測潛在危險的提示。由於這類攻擊通常需要頻繁與代理互動，限制對話回合數是防止此類攻擊的另一種方法。
+<strong>緩解措施</strong>：執行驗證檢查和輸入篩選器，在潛在危險的提示由 AI 代理處理之前加以偵測。由於這類攻擊通常需要與代理頻繁互動，因此限制對話中的回合數，也是防止這類攻擊的方法。
 
 ### 存取關鍵系統
 
-**說明：** 若 AI 代理有存取保存敏感資料的系統和服務，攻擊者可危害代理與這些服務之間的通訊。這可能是直接攻擊，也可能是通過代理間接獲取系統資訊的嘗試。
+<strong>說明</strong>：如果 AI 代理能存取儲存敏感資料的系統和服務，攻擊者就可能破壞代理與這些服務之間的通訊。這可能是直接攻擊，也可能是透過代理間接取得這些系統資訊的嘗試。
 
-**緩解措施：** AI 代理的系統存取應基於需求原則以防止此類攻擊。代理與系統間的通訊也應保持安全。實施身份驗證和存取控制是保護這類資訊的另一種方式。
+<strong>緩解措施</strong>：AI 代理應僅在必要時才存取系統，以防止這類攻擊。代理與系統之間的通訊也應受到保護。實作驗證和存取控制是保護此資訊的另一種方法。
 
-### 資源和服務過載
+### 資源與服務過載
 
-**說明：** AI 代理可使用不同工具和服務完成任務。攻擊者可能利用這項能力通過 AI 代理發送大量請求，攻擊服務，導致系統故障或高昂成本。
+**說明：**AI 代理可以存取不同的工具和服務來完成任務。攻擊者可以利用此功能，透過 AI 代理向這些服務大量傳送要求，攻擊這些服務，進而導致系統故障或高額費用。
 
-**緩解措施：** 實施政策限制 AI 代理向服務發送請求的數量。限制對 AI 代理的對話回合數和請求數量也是防止此類攻擊的有效方式。
+<strong>緩解措施：</strong>實作原則，限制 AI 代理對服務提出要求的次數。限制 AI 代理的對話回合數和要求數，是防止這類攻擊的另一種方法。
 
 ### 知識庫中毒
 
-**說明：** 這類攻擊不直接針對 AI 代理，而是針對 AI 代理將使用的知識庫及其他服務。這可能涉及破壞代理用來完成任務的資料或資訊，導致對使用者產生偏頗或未預期的回應。
+<strong>說明：</strong>這類攻擊不會直接針對 AI 代理，而是針對 AI 代理會使用的知識庫和其他服務。攻擊可能會竄改 AI 代理用來完成任務的資料或資訊，導致對使用者產生偏頗或非預期的回應。
 
-**緩解措施：** 定期驗證 AI 代理工作流程中使用的資料。確保資料的存取安全，僅受信任人員可修改，以避免這類攻擊。
+<strong>緩解措施：</strong>定期驗證 AI 代理在工作流程中會使用的資料。確保安全地存取這些資料，並且只有受信任的人員才能變更，以避免這類攻擊。
 
-### 鏈式錯誤
+### 連鎖錯誤
 
-**說明：** AI 代理訪問多種工具和服務以完成任務。攻擊者導致的錯誤可能讓與代理相連的其他系統失效，擴大攻擊範圍並增加排錯難度。
+**說明：**AI 代理會存取各種工具和服務來完成任務。攻擊者造成的錯誤可能會導致 AI 代理所連線的其他系統故障，使攻擊擴散得更廣，也更難進行疑難排解。
 
-**緩解措施：** 一種避免方法是讓 AI 代理在受限環境中運作，例如在 Docker 容器中執行任務，以防止直接系統攻擊。當某些系統回應錯誤時，建立備援機制和重試邏輯是防止大型系統故障的另一種方式。
+<strong>緩解措施</strong>：避免這種情況的一種方法，是讓 AI 代理在受限環境中運作，例如在 Docker 容器中執行任務，以防止直接攻擊系統。當特定系統回應錯誤時，建立備援機制和重試邏輯，也是防止更大規模系統故障的方法。
 
-## 人員介入流程
+## 人機協作
 
-建立值得信賴的 AI 代理系統的另一種有效方法是使用人員介入流程。此方法創建一個流程，讓使用者能在運行期間對代理提供反饋。使用者本質上成為多代理系統中的代理之一，通過提供批准或終止執行程序的決定。
+建立值得信賴的 AI 代理系統的另一種有效方法，是採用人機協作。這會建立一個流程，讓使用者能在代理執行期間提供意見回饋。使用者實際上會在多代理系統中扮演代理的角色，並透過核准或終止執行中的流程來參與。
 
-![人員介入流程](../../../translated_images/zh-TW/human-in-the-loop.5f0068a678f62f4f.webp)
+![人機協作](../../../translated_images/zh-TW/human-in-the-loop.5f0068a678f62f4f.webp)
 
-以下是一段使用 Microsoft Agent Framework 展示此概念實作的程式碼片段：
+以下是使用 Microsoft Agent Framework 的程式碼片段，示範如何實作這個概念：
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# 建立具有人類審核環節的提供者
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# 建立具有人工審核步驟的代理
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# 使用者可以審查並批准回應
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -190,29 +190,29 @@ else:
 
 ## 結論
 
-建立值得信賴的 AI 代理需要謹慎的設計、強健的安全措施及持續的迭代。藉由實施結構化的元提示系統、理解潛在威脅，以及應用緩解策略，開發者能創建既安全又有效的 AI 代理。此外，結合人員介入流程確保 AI 代理持續符合使用者需求，同時最小化風險。隨著 AI 持續進化，主動關注安全、隱私與倫理面向，將是促進 AI 驅動系統信賴與可靠性的關鍵。
+建立值得信賴的 AI 代理需要審慎的設計、健全的安全措施，以及持續反覆調整。透過實作結構化的中繼提示系統、了解潛在威脅並採取緩解策略，開發人員可以建立安全且有效的 AI 代理。此外，納入人機協作的方法，可確保 AI 代理持續符合使用者需求，同時將風險降至最低。隨著 AI 持續演進，積極維護安全性、隱私和倫理考量，將是促進 AI 驅動系統信任度和可靠性的關鍵。
 
 ## 程式碼範例
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): 元提示系統訊息框架的逐步示範。
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): 建立值得信賴代理的前置操作批准門檻、風險分層和稽核日誌。
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb)：中繼提示系統訊息架構的逐步示範。
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb)：為值得信賴的代理設定執行前核准關卡、風險分級和稽核記錄。
 
-### 關於建立值得信賴的 AI 代理還有更多問題？
+### 對建立值得信賴的 AI 代理還有其他問題嗎？
 
-加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學習者交流、參加辦公時間並解決您的 AI 代理問題。
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學習者交流、參加辦公時間，並獲得 AI 代理相關問題的解答。
 
-## 額外資源
+## 其他資源
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">責任 AI 概述</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">生成式 AI 模型與應用評估</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">安全系統訊息</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">風險評估模板</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Microsoft Foundry 的負責任 AI</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Microsoft Foundry 中的評估與可觀測性</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">安全性系統訊息</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">風險評估範本</a>
 
-## 前一課程
+## 上一課
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[代理式 RAG](../05-agentic-rag/README.md)
 
-## 下一課程
+## 下一課
 
 [規劃設計模式](../07-planning-design/README.md)
 

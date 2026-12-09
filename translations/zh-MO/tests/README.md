@@ -1,69 +1,71 @@
-# 代理煙霧測試
+# 代理冒煙測試
 
-此資料夾包含你在課程中建立的代理的<strong>煙霧測試目錄</strong>。
-煙霧測試是一種廉價、快速的檢查，用於驗證<strong>部署於 Microsoft Foundry 的託管代理</strong>
-是否可連接、是否有回應，並且是否符合其最基本的提示
-預期。它是第一道關卡——而非你在[課程 10](../10-ai-agents-production/README.md)和
-[課程 16](../16-deploying-scalable-agents/README.md)中學到的完整評估
-流程的替代方案。
+此資料夾存放 <strong>冒煙測試目錄</strong> 供課程中建立的代理使用。
+一項成本低、速度快的檢查，用以確認 **已部署的 Microsoft Foundry 託管
+代理** 可連線、有回應，並遵循最基本的提示
+預期。這是第一道關卡，並非取代完整的評估流程
+，相關內容你會在 [第 10 課](../10-ai-agents-production/README.md) 及
+[第 16 課](../16-deploying-scalable-agents/README.md).
 
-這些目錄由 [AI 煙霧測試](https://github.com/marketplace/actions/ai-smoke-test)
+這些目錄會由 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
 GitHub Action 透過 [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
 工作流程使用。
 
 ## 如何執行
 
-1. <strong>將課程的代理部署</strong> 至 Microsoft Foundry 作為託管代理（參見
-   課程 16 的部署工作流程）。記下<strong>代理名稱</strong>和你的
-   **Foundry 專案端點**。
-2. 在此倉庫新增以下祕密（設定 → 祕密與變數 → 工作流程）：
-   `AZURE_CLIENT_ID`、`AZURE_TENANT_ID`、`AZURE_SUBSCRIPTION_ID`。聯邦
-   身份需擁有<strong>Foundry 專案範圍</strong>的<strong>Azure AI 使用者角色</strong>。
-3. 在<strong>工作流程</strong>分頁中，執行<strong>煙霧測試託管代理</strong>，並選擇
-   對應課程的 `tests_file`，然後提供相符的 `agent_name` 與
-   `project_endpoint`。
+1. <strong>部署該課程的代理</strong> 至 Microsoft Foundry，作為託管代理 (請參閱
+   第 16 課的部署工作流程)。請記下 <strong>代理名稱</strong> 及你的
+   **Foundry 專案端點**.
+2. 將這些存放庫密鑰新增至 (設定 → 密碼和變數 → 動作):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`。聯合
+   身分只會呼叫已部署的代理；請指派 **Foundry Agent Consumer**
+   在代理範圍，若測試多個代理，亦可在專案範圍指派。它不
+   需要開發人員的 **Foundry User** 角色。請參閱 [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. 從 **Actions** 分頁執行 **Smoke-test hosted agents** 並選擇
+   `tests_file` 供該課程使用的，然後提供相符的 `agent_name` 和
+   `project_endpoint`.
 
 ## 目錄 → 課程 → 代理名稱
 
 | 目錄 | 課程 | 部署代理為 |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – AI 代理入門](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – AI 代理簡介](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – 工具使用](../04-tool-use/README.md) | `TravelToolAgent` |
 | [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – 代理式 RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
 | [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – 部署可擴展代理](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## 哪些課程包含煙霧測試？
+## 哪些課程有冒煙測試？
 
-煙霧測試適用於你<strong>部署代理</strong>且其文字回覆可對已知內容進行斷言的課程。純概念性、
-僅本地執行，或產出非決定性創意結果的課程會被刻意排除：
+冒煙測試適用於以下課程：你會 <strong>部署代理</strong> 而其文字回覆可以
+根據已知內容進行斷言。純概念、僅在本機執行，
+或產生非確定性創意輸出的課程則刻意排除：
 
+- **第 17 課 (建立本機 AI 代理)** 完全在你的工作站上執行，使用
+  Foundry Local，且不會 <strong>提供</strong> Foundry Responses 端點，因此此
+  動作不適用。請在本機執行筆記本來驗證。
+- 設計模式和理論課程 (02, 03, 06, 07, 09, 12) 不會提供單一
+  可部署以進行冒煙測試的代理。
 
-  Foundry Local 執行，且<strong>不</strong>暴露 Foundry 回應端點，因此此
-  動作不適用。可透過本地執行筆記本來驗證。
-- 設計模式與理論課程（02、03、06、07、09、12）不提供任何
-  可部署的代理用於煙霧測試。
+## 目錄結構描述 (快速參考)
 
-
-
-
-每個目錄都是一個頂層具有 `tests` 陣列的 JSON 文件。每個條目會 POST
+每個目錄都是一份頂層包含 `tests` 陣列的 JSON 文件。每個項目會 POST
 一個提示並對回覆進行斷言：
 
 | 欄位 | 含義 |
 |-------|---------|
-| `id` | 在日誌中列印的唯一步驟標識符。 |
-| `description` | 人類可讀的目的。 |
-| `prompt` | 發送給代理的訊息。 |
-| `assertions.status` | 預期的 HTTP 狀態（預設為 200）。 |
-| `assertions.contains_any` | 如果回覆包含這些子字串中的任意一個即通過。 |
-| `assertions.contains_all` | 如果回覆包含每個子字串即通過。 |
-| `assertions.contains_none` | 如果回覆不包含這些子字串則通過。 |
-| `save_response_id_as` | 儲存回覆 ID 以用於稍後的多輪步驟。 |
-| `use_previous_response_id` | 將此回合訊息鏈接到已儲存的回覆 ID 發送。 |
+| `id` | 在日誌中顯示的唯一步驟識別碼。 |
+| `description` | 易於理解的用途說明。 |
+| `prompt` | 傳送給代理的訊息。 |
+| `assertions.status` | 預期 HTTP 狀態碼 (預設值為 200). |
+| `assertions.contains_any` | 若回覆包含以下任一子字串，即通過。 |
+| `assertions.contains_all` | 若回覆包含所有子字串，即通過。 |
+| `assertions.contains_none` | 若回覆不包含以下任何子字串，即通過。 |
+| `save_response_id_as` | 儲存回覆 ID，以供稍後的多輪步驟使用。 |
+| `use_previous_response_id` | 傳送此輪內容，並串接至已儲存的回覆 ID。 |
 
-斷言是大小寫不敏感的子字串檢查。請參閱
-[動作文件](https://github.com/marketplace/actions/ai-smoke-test)了解
-完整結構，包括 Foundry 管理的對話資源。
+斷言採用不區分大小寫的子字串檢查。請參閱
+[動作文件](https://github.com/marketplace/actions/ai-smoke-test) 以了解
+完整結構描述，包括由 Foundry 管理的對話資源。
 
 ---
 

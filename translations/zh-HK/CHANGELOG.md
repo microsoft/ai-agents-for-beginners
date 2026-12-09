@@ -1,126 +1,151 @@
-# 變更日誌
+# 變更記錄
 
-本檔案記錄了 **AI Agents for Beginners** 課程所有重大的更新變更。
+本文件記錄 **AI Agents for Beginners** 課程的所有重要變更。
 
-## [已發布] — 2026-12-02
+## [Released] — 2026-12-07
 
-### 已新增
+### 新增
 
-- **Microsoft代理類型概述** 在 [第02課](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)：Microsoft 365 Copilot聲明式/自訂引擎代理與 Microsoft Foundry提示、語音提示及託管代理的比較表；Microsoft Copilot harness（預覽）運行時指引；選擇指南及三個知識檢核問題。
-- **交叉連結** 來自 [第01課](./01-intro-to-ai-agents/README.md)、[第14課](./14-microsoft-agent-framework/README.md) 和 [第16課](./16-deploying-scalable-agents/README.md)，另有第12和13課的上下文工程與記憶連結。
+- **個人帳戶 Azure 登入指引** 位於 [課程設定](./00-course-setup/README.md)，包括租用戶選擇、可選的租用戶固定設定、Foundry 專案存取權、設定驗證及驗證疑難排解。
+- **可執行的 Foundry 提示代理和 Copilot harness 範例** 位於第 02 課，並附有比較提示代理、託管代理及其他 Microsoft 代理類型的指引。
+- **可選的遠端 A2A 相依項** 位於 [第 11 課](./11-agentic-protocols/README.md)，與預設課程安裝分開，因為其工作流程筆記本示範了程序內協作。
+- **修正第 08 課的並行旅遊範例** 令規劃器可獨立運作、每個串流答案均標示其執行器 ID，並使指南與筆記本的扇出圖相符，以及說明何時應使用循序相依關係。
+
+### 變更
+
+- <strong>更新了課程概覽和學習指引</strong> 內容位於主 README 和 [學習指南](./STUDY_GUIDE.md)，釐清 Foundry、直接使用 Azure OpenAI 及本機提供者的路徑，並連結至各課的先修要求。
+- **統一 Foundry 支援的 Python Agent Framework 筆記本的驗證方式** 改用 Azure CLI 認證，並支援可選的租用戶指定及提供可行建議的預先檢查。不包括任何即時 Azure 設定或認證。
+- **更新了預設 SDK 相依項固定版本** 並在 `11-agentic-protocols/code_samples/requirements-a2a.txt`.
+- **已將第 11 課 MCP 伺服器遷移至 MCP SDK 2.x `MCPServer` API**, 並更新其直接用戶端以使用 `streamable_http_client`，亦將 Chainlit 示範的 MCP 1.x 相依項獨立處理。協定範例示範進度和引導輸入，不使用已棄用的伺服器發起取樣或記錄通知。
+- <strong>修正冒煙測試授權指引</strong> 改用 Foundry Agent Consumer 作為工作負載身分，而非開發人員的 Foundry User 角色。
+
+### 驗證和限制
+
+- 目前根目錄和獨立的 Chainlit 相依項組合已成功解析； `pip install --dry-run`已發布的套件索引確認，固定版本的 Agent Framework、Azure 和 MCP 套件均為最新版本。
+- 六項 MCP 事件存放區測試均已通過。在 MCP SDK 2.3.0 上執行的迴路整合測試列出了工具、接受了引導輸入、執行了全部三個伺服器工具，並收到進度回呼；並行旅遊圖亦使用本機測試代理，在 Agent Framework Core 1.26.0 上通過測試。
+- 較早前的即時驗證涵蓋十個核心 Python Agent Framework 筆記本，以及第 02 課的提示代理和 harness 範例，並有五項重點驗證測試通過。該驗證早於目前的相依項更新，不能證明所有筆記本均能在目前固定版本上通過。
+- 可選的 A2A 套件組合通過了相依項檢查及本機用戶端建構測試。未有測試遠端 A2A 互通性。
+- 未有即時測試個人帳戶登入、託管 Foundry 執行、由 Azure 支援的筆記本執行、第 08 課 Bing 連線工作流程，以及託管代理部署；第 08 課的工作流程則使用本機測試代理進行測試。
+- 沒有加入任何即時專案設定或認證，亦沒有修改翻譯檔案。
+
+## [Released] — 2026-12-02
+
+### 新增
+
+- **Microsoft 代理類型概覽** 位於 [第 02 課](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)：比較表涵蓋 Microsoft 365 Copilot 宣告式代理、/自訂引擎代理，以及 Microsoft Foundry 提示代理、語音提示代理和託管代理；Microsoft Copilot harness (預覽版) 執行階段指引；選擇指南及三條知識檢核題。
+- <strong>交叉連結</strong> 由 [第 01 課](./01-intro-to-ai-agents/README.md), [第 14 課](./14-microsoft-agent-framework/README.md)，以及 [第 16 課](./16-deploying-scalable-agents/README.md)，並連結至第 12 課和第 13 課的情境工程及記憶體內容。
+
+### 變更
+
+- **第 02 課的服務指引** 現改用 Microsoft Foundry Agent Service (（前稱 Azure AI Agent Service）)，移除一概而論的公開預覽聲明，並區分課程使用的 V2 技術堆疊與舊版 thread/run SDK 範例，同時連結至最新文件。
+- **第 16 課的託管指引** 現已區分在託管代理中自行負責協調，與在提示代理中由 Foundry 管理協調。Microsoft Copilot harness 預覽版不建議用於生產工作負載。
+- <strong>最新來源修正</strong> 包括在支援的 Microsoft 365 宣告式代理情境中，建議採用 Work IQ Dev Tools 作為專業程式碼開發途徑，以及 Copilot Studio 可從標準 harness 代理建立由 harness 驅動的代理。
+
+### 備註和已知限制
+
+- Foundry 宣告式工作流程預覽版 (預覽版) 已於 **2026 年 12 月 1 日**; 停止提供；概覽頁面改為指向 Microsoft Agent Framework 程式碼式協調和遷移指引。
+- 已於 **2026 年 12 月 2 日**. 程式碼範例、筆記本、相依項及 CI 均未變更。翻譯和已翻譯的圖片將在合併後交由 Co-op Translator 處理。
+
+## [Released] — 2026-07-14
+
+本次發布讓課程不再使用兩個新近棄用的模型，將其餘課程筆記本遷移至穩定版 Microsoft Agent Framework API，並以即時 Microsoft Foundry 部署驗證 Python 筆記本。
+
+### 變更
+
+- **不再使用已棄用的模型 (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** 兩者 `gpt-4.1` 和 `gpt-4.1-mini` 現已棄用 (公布的停止服務日期為 **2026 年 10 月 14 日**)。已將課程中所有提及 (文件、 `.env.example`、Python/.NET 筆記本和範例) 均替換為未被棄用的 `gpt-5-mini`。第 16 課的模型路由範例保留了小型和/大型的對比，使用 `gpt-5-nano` (小型) 和 `gpt-5-mini` (大型)。第三方隨附檔案 ([15-browser-use/llms.txt](../../15-browser-use/llms.txt))、歷史版本的 GitHub Models 文字內容，以及該 `azure-openai-to-responses` 技能的功能說明則刻意保持不變。
+- **第 14 課交接筆記本已遷移至穩定版 API.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) 現使用 `agent_framework.orchestrations.HandoffBuilder` 搭配 `.with_start_agent(...)`, `HandoffAgentUserRequest.create_response(...)`, `event.type`串流功能，並 `FoundryChatClient` (取代已移除的 1.0 前版本 `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent` 符號).
+- **第 14 課人機互動筆記本已遷移至穩定版 API.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) 現會透過 `ctx.request_info(...)` + `@response_handler` (暫停，取代已移除的 `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse`)，以 `WorkflowBuilder(start_executor=..., output_executors=[...])`建構，透過 `default_options={"response_format": ...}`處理結構化輸出，並使用腳本化答案，讓筆記本可在無人操作下執行 (不會阻塞 `input()`).
+- <strong>環境設定</strong> ([.env.example](../../.env.example))：已將模型部署名稱改為 `gpt-5-mini`；新增 `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (第 16 課路由) 以及先前遺漏的 `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` (第 15 課瀏覽器使用).
+- <strong>相依項</strong> ([requirements.txt](../../requirements.txt))：固定 `agent-framework`, `agent-framework-foundry`及 `agent-framework-openai` 的版本 `~=1.10.0` 以構成一致且經驗證的套件組合 (1.11.0 在這些課程使用的介面中帶來實驗性重大變更).
+
+### 備註和已知限制
+
+- **已使用即時 Microsoft Foundry 驗證.** Python 筆記本以無介面模式執行，並使用 `nbconvert` 連接至採用 `gpt-5-mini` (及 `gpt-5-nano` 的 Microsoft Foundry 專案，用於第 16 課的路由)。請在自己的專案中部署同等且未被棄用的模型；筆記本會從 `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
+- **部分課程仍需要額外資源.** 第 05 課需要 Azure AI Search；第 08 課的 Bing grounding 工作流程 (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) 需要 Bing 連線及 Microsoft Foundry Agent Service 託管工具；第 13 課的 (Cognee) 和第 17 課的 (Foundry Local) 則需要各自的執行階段。
+
+## [Released] — 2026-07-13
+
+本次發布新增兩課，完成部署歷程的兩端——將代理擴展至 Microsoft Foundry，以及縮小至單一工作站——並加入冒煙測試管線、更新課程導覽、新增學員技能及更新品牌形象。
+
+### 新增
+
+- **第 16 課 — 使用 Microsoft Foundry 部署可擴展代理.** 新課程 [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) 和可執行的筆記本 [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) 用於建構生產級客戶支援代理 (工具、RAG、記憶體、模型路由、回應快取、人手審批、評估關卡及 OpenTelemetry 追蹤)，並附有開發/部署/執行階段 Mermaid 圖、知識檢核、作業和挑戰。
+- **第 17 課 — 使用 Foundry Local 和 Qwen 建立本機 AI 代理.** 新課程 [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) 和筆記本 [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) 用於建構完全在裝置上運行的工程助理 (透過 Foundry Local 使用 Qwen 函式呼叫、沙盒檔案工具、使用 Chroma 的本機 RAG、可選的本機 MCP)，並附有僅限本機的 / 本機 RAG / 工具呼叫圖、知識檢核、作業和挑戰。
+- **冒煙測試管線.** 新增 [AI 冒煙測試](https://github.com/marketplace/actions/ai-smoke-test) 工作流程 [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) 以及以下各課的目錄： [tests/](./tests/README.md) 供第 01、04、05 和 16 課中可部署的代理使用，並附有索引 README，將每個目錄對應至其課程和託管代理名稱。第 16 課新增「使用冒煙測試驗證已部署的代理」一節；第 01 課和/04/第 05 課則新增可選的冒煙測試參考連結。
+- **學員技能.** 在 `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (新增 Agent Skills，整理第 16 課和第 17 課的指引)，以及 [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (說明如何使用即時 Microsoft Foundry 驗證筆記本範例 / Azure OpenAI 設定).
+- **筆記本驗證執行程式.** 新增 [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1) 可使用 `nbconvert` 無介面模式執行每個 Python 筆記本，並列印 PASS/／FAIL 矩陣 (以及 `results.json`)。它會自動偵測儲存庫根目錄和 Python，排除非課程筆記本 (`.venv`, `site-packages`, `translations`和技能範本資產) ，而且預設排除 `.NET` 筆記本，並支援 `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet`，以及 `-Python`.
+- **課程導覽.** 新增「上一課」和「/下一課」連結至第 11 至 15 課 (（先前遺漏）) 讓整個課程由 00 至 18 雙向串連。
+- **新增縮圖.** 第 16 和第 17 課的課程縮圖，以及更新後的儲存庫社交圖片 [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (現以兩個新課程及其 `aka.ms/ai-agents-beginners` 網址作宣傳).
+- <strong>相依項</strong> ([requirements.txt](../../requirements.txt))：新增 `foundry-local-sdk` 及 `chromadb` 供第 17 課使用。
+
+### 變更
+
+- **主 [README.md](./README.md)** 中的課程表：第 16 和第 17 課現已連結至其課程內容 (（先前標示為「即將推出」）)；儲存庫圖片已更新至 `repo-thumbnailv3.png`.
+- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**: 已將第 16 和第 17 課加入逐課指南和學習路徑，並新增「使用冒煙測試驗證已部署的代理」一節。
+- **[AGENTS.md](./AGENTS.md)**: 已更新課程數目/說明 (00–18)、加入冒煙測試驗證一節，以及加入第 16 課和/第 17 課的範例命名示例。
+- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**: "「上一課」現指向第 17 課 (（之前是第 15 課）)，令課程串連完整。
+- **在未棄用的模型上統一模型參照.** 已將所有 `gpt-4o` / `gpt-4o-mini` 課程各處的參照 (文件、 `.env.example`、Python/.NET 筆記本和範例) 替換為 `gpt-4.1-mini` — `gpt-4o` (所有版本) 將於 2026 年退役。第 16 課的模型路由範例保留小型/與大型模型的對比，使用 `gpt-4.1-mini` (小型) 和 `gpt-4.1` (大型)模型。Python 筆記本現在會從環境變數選取模型 (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`) 而非將模型名稱寫死。
+
+### 備註及已知限制
+
+- **冒煙測試授權.** 設定 Azure OIDC 密碼 (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) 並將工作負載身分指派予 **Foundry Agent Consumer** 角色（可對每個目標代理程式分別指派；測試多個代理程式時，也可在專案層級指派）。工作流程身分不需要開發人員的 **Foundry User** 角色。請參閱 [測試/README.md](./tests/README.md).
+- **第 17 課僅限本機執行.** 此課程沒有 Foundry Responses 端點，因此不適用冒煙測試動作；請在工作站上執行筆記本進行驗證。
+
+## [Released] — 2026-07-06
+
+此版本將課程遷移至 **Azure OpenAI Responses API**, 並統一產品名稱為 **Microsoft Foundry** 及 **Microsoft Agent Framework (MAF)**, 同時淘汰 GitHub Models、更新 SDK 版本，並加入本機模型及在 Foundry 上代管其他架構的新內容。
+
+### 新增
+
+- <strong>遷移技能</strong> — 已安裝 [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) Agent Skill (，來自 [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) 位於 `.agents/skills/`，包括其參考資料和掃描器指令碼。
+- **Foundry Local (在裝置上執行模型)** — 在 [00-course-setup/README.md](./00-course-setup/README.md) 新增「替代提供者：Foundry Local」一節，涵蓋安裝 (`winget` / `brew`), `foundry model run`、 `foundry-local-sdk`，以及如何透過 `FoundryLocalManager` 連接至 Microsoft Agent Framework `OpenAIChatClient`.
+- **在 Microsoft Foundry 上代管 LangChain / 和 LangGraph 代理程式** — 在 [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) 新增一節及可執行範例 [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) 使用 `langchain-azure-ai[hosting]` 和 `ResponsesHostServer` (此 `/responses` 通訊協定)，內容改編自 [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+- **Microsoft Project Opal** — 在 [15-browser-use/README.md](./15-browser-use/README.md) 新增「真實案例：Microsoft Project Opal」一節，將 Opal 定位為企業級電腦操作代理程式，並對應至課程概念 (人在迴圈中、信任/安全性、規劃、Skills).
+- **第 02 課的第二個 Python 範例** — 新增 [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (請參閱「變更」— 從先前的 Semantic Kernel 筆記本遷移而來) 並在課程 README 中加入連結。
+- <strong>模型和提供者</strong> 一節已加入 [STUDY_GUIDE.md](./STUDY_GUIDE.md).
 
 ### 已變更
 
-- **第02課服務指導** 現改用 Microsoft Foundry Agent Service（前稱 Azure AI Agent Service），刪除一刀切的公開預覽說明，區分課程中的 V2 堆疊與舊有 thread/run SDK 範例，並連結最新文件。
-- **第16課託管指導** 現區分託管代理中由自己管理的編排與提示代理中由 Foundry 管理的編排。Microsoft Copilot harness 預覽版本不建議用於生產工作負載。
-- **最新原始碼修正** 包括推薦使用 Work IQ Dev Tools 作為支持 Microsoft 365 聲明式代理方案的專業編碼路徑，及 Copilot Studio 的選項，可由標準 harness 代理產生以 harness 為動力的代理。
-
-### 注意事項及已知限制
-
-- Foundry 聲明式工作流程（預覽）於 **2026年12月1日**終止；概述指向 Microsoft Agent Framework 代碼基礎的編排及遷移指導。
-- 來源已於 **2026年12月2日**檢查。程式碼範例、筆記本、依賴項及 CI 均未更動。合併後翻譯及已翻譯圖片留給 Co-op Translator。
-
-## [已發布] — 2026-07-14
-
-本次發佈將課程從兩個已停用模型移除，將剩餘章節的筆記本遷移至穩定的 Microsoft Agent Framework API，並對 Python 筆記本在實時 Microsoft Foundry 部署環境中進行驗證。
-
-### 變更項目
-
-- **移除已停用模型（`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`）。** `gpt-4.1` 和 `gpt-4.1-mini` 均已停用（發佈退役日期為 **2026 年 10 月 14 日**）。課程中所有引用（文檔、`.env.example`、Python/.NET 筆記本與範例）均替換為未停用的 `gpt-5-mini`。第 16 課的模型路由範例維持使用 `gpt-5-nano`（小型）和 `gpt-5-mini`（大型）作對比。第三方供應文件（[15-browser-use/llms.txt](../../15-browser-use/llms.txt)），歷史 GitHub Models 文本，以及 `azure-openai-to-responses` 技能的能力說明保持不變。
-- **第 14 課交接筆記本遷移至穩定 API。** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) 現在使用 `agent_framework.orchestrations.HandoffBuilder` 搭配 `.with_start_agent(...)`、`HandoffAgentUserRequest.create_response(...)`，基於 `event.type` 的串流，以及 `FoundryChatClient`（取代移除的 pre-1.0 `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent` 符號）。
-- **第 14 課人類在回路筆記本遷移至穩定 API。** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) 現在透過 `ctx.request_info(...)` + `@response_handler` 暫停（取代移除的 `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse`），利用 `WorkflowBuilder(start_executor=..., output_executors=[...])` 建構，透過 `default_options={"response_format": ...}` 驅動結構化輸出，並使用腳本式回答使筆記本無需互動（無阻塞的 `input()`）。
-- <strong>環境配置</strong> ([.env.example](../../.env.example))：將模型部署名稱切換為 `gpt-5-mini`；新增 `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL`（第 16 課路由）和先前遺漏的 `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME`（第 15 課瀏覽器使用）。
-- <strong>依賴項</strong> ([requirements.txt](../../requirements.txt))：將 `agent-framework`、`agent-framework-foundry` 和 `agent-framework-openai` 固定為 `~=1.10.0` 版本，以維持一致且驗證過的組合（1.11.0 含有本課程所用介面的實驗性破壞性更新）。
-
-### 注意事項與已知限制
-
-- **已在 Microsoft Foundry 實際環境中驗證。** Python 筆記本使用 `nbconvert` 無頭執行，並於 Microsoft Foundry 項目中使用 `gpt-5-mini`（第 16 課路由採用 `gpt-5-nano`）進行驗證。請在您自己的項目中部署等效非停用模型；筆記本從 `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT` 讀取部署名稱。
-- **部分章節仍需額外資源。** 第 05 課需 Azure AI Search；第 08 課 Bing 基礎流程（`04.python-agent-framework-workflow-aifoundry-condition.ipynb`）需 Bing 連線和 Microsoft Foundry Agent Service 托管工具；第 13 課（Cognee）及第 17 課（Foundry Local）需要各自的運行環境。
-
-## [已發布] — 2026-07-13
-
-本次發佈新增兩個章節，完善部署範圍——將代理擴展至 Microsoft Foundry 及縮減至單一工作站；另新增煙霧測試流程，更新課程導覽，新學習者技能，以及更新品牌形象。
-
-### 新增
-
-- **第 16 課 — 使用 Microsoft Foundry 部署可擴展代理。** 新章節 [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) 與可運行筆記本 [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb)，構建生產級客戶支援代理（工具、RAG、記憶、模型路由、回應快取、人類批准、評估門檻及 OpenTelemetry 追蹤），含開發／部署／運行期 Mermaid 圖，知識檢核，作業及挑戰。
-- **第 17 課 — 使用 Foundry Local 與 Qwen 建立本地 AI 代理。** 新章節 [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) 與筆記本 [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb)，建造全設備端工程助手（Qwen 函數調用透過 Foundry Local，沙箱文件工具，使用 Chroma 的本地 RAG，可選本地 MCP），含本地專用、本地 RAG、工具調用流程圖，知識檢核，作業及挑戰。
-- **煙霧測試流程。** 新增 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) 工作流程 [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml)，並於 [tests/](./tests/README.md) 下增設各章節清單，涵蓋第 01、04、05 和 16 課可部署代理，提供索引 README 映射各清單至其章節與代理名稱。第 16 課新增「以煙霧測試驗證已部署代理」章節；第 01/04/05 課新增可選煙霧測試指引。
-- **學習技能。** 新增代理技能於 `.agents/skills/`： [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md)、[local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md)（涵蓋第 16 與 17 課內容），及 [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md)（如何針對實時 Microsoft Foundry / Azure OpenAI 平台驗證筆記本範例）。
-- **筆記本驗證執行器。** 新增 [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1)，可使用 `nbconvert` 無頭模式執行所有 Python 筆記本並輸出通過/失敗矩陣（及 `results.json`），自動偵測倉庫根目錄與 Python，預設排除非課程筆記本（`.venv`、`site-packages`、`translations`、技能模板資產）與 `.NET` 筆記本，支援 `-Filter`、`-Timeout`、`-List`、`-IncludeDotnet` 及 `-Python` 參數。
-- **課程導覽。** 為第 11–15 課增加前後節連結（先前缺失），使整個課程連結由 00 延續至 18，雙向皆可。
-- **新縮圖。** 第 16 與 17 課課程縮圖，以及更新後的倉庫社交圖像 [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png)（現強調兩個新章節及 `aka.ms/ai-agents-beginners` URL）。
-- <strong>依賴項</strong> ([requirements.txt](../../requirements.txt))：為第 17 課新增了 `foundry-local-sdk` 及 `chromadb`。
-
-### 變更項目
-
-- **主檔 [README.md](./README.md) 課程表更新：** 第 16 與 17 課現已連結至其內容（先前顯示「即將推出」）；倉庫圖片更新為 `repo-thumbnailv3.png`。
-- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**：新增第 16 及 17 課於逐課導覽及學習路徑，並加入「以煙霧測試驗證已部署代理」章節。
-- **[AGENTS.md](./AGENTS.md)**：更新章節數量與說明（00–18），新增煙霧測試驗證章節，並加入第 16/17 課範例命名範例。
-- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**：將「上一課」連結從第 15 課更正為指向第 17 課，完成課程連結閉環。
-- **非停用模型的統一命名。** 將全課程中所有 `gpt-4o` / `gpt-4o-mini` 參考（文檔、`.env.example`、Python/.NET 筆記本及範例）替換為 `gpt-4.1-mini`——因 `gpt-4o`（所有版本）將於 2026 年退役。第 16 課模型路由範例維持使用 `gpt-4.1-mini`（小型）與 `gpt-4.1`（大型）作對比。Python 筆記本改為從環境變量（`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`）選擇模型，避免硬編碼模型名稱。
-
-### 注意事項與已知限制
-
-- **未在實際 Azure 環境執行。** 新章節筆記本為教學示例；請自行於 Microsoft Foundry / Foundry Local 環境中執行並驗證。煙霧測試流程需您部署該章節代理，並在 Foundry 項目範疇設定 Azure OIDC 機密 (`AZURE_CLIENT_ID`、`AZURE_TENANT_ID`、`AZURE_SUBSCRIPTION_ID`)，需具備 **Azure AI User** 角色。
-- **第 17 課僅限本地使用。** 無 Foundry 回應端點，故煙霧測試動作不適用；請在工作站上執行筆記本驗證。
-
-## [已發布] — 2026-07-06
-
-本次發佈將課程遷移至 **Azure OpenAI Responses API**，統一產品命名為 **Microsoft Foundry** 與 **Microsoft Agent Framework (MAF)**，淘汰 GitHub Models，更新 SDK 版本，並新增本地模型與其他框架在 Foundry 上託管內容。
-
-### 新增
-
-- <strong>遷移技能</strong> — 安裝了 [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) 代理技能（來源於 [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)），置於 `.agents/skills/` 下，含引用與掃描腳本。
-- **Foundry Local（裝置端運行模型）** — [00-course-setup/README.md](./00-course-setup/README.md) 新增「替代提供者：Foundry Local」章節，涵蓋安裝（`winget` / `brew`）、`foundry model run`、`foundry-local-sdk`，以及透過 `OpenAIChatClient` 銜接 Microsoft Agent Framework 的 `FoundryLocalManager`。
-- **Microsoft Foundry 上託管 LangChain / LangGraph 代理** — [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) 新增該章節，以及可運行範例 [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)，使用 `langchain-azure-ai[hosting]` 和 `ResponsesHostServer`（/responses 協議），基於 [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents)。
-- **Microsoft Project Opal** — [15-browser-use/README.md](./15-browser-use/README.md) 新增「真實案例：Microsoft Project Opal」章節，將 Opal 定位為企業電腦使用代理，並對應課程概念（人類在回路、信任/安全、規劃、技能）。
-- **第二個第 02 課 Python 範例** — 新增 [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb)（詳見「變更項目」中——自前 Semantic Kernel 筆記本遷移而來），且於課程 README 中新增連結。
-- **於 [STUDY_GUIDE.md](./STUDY_GUIDE.md) 新增「模型與提供者」章節。**
-
-### 變更項目
-
-- **聊天完成 → Responses API（Python）。** 呼叫模型的範例從聊天完成切換至 Responses API（`client.responses.create(input=..., store=False)`，`resp.output_text`），使用 `OpenAI` 用戶端對穩定 Azure OpenAI `/openai/v1/` 端點（無需 `api_version`）。影響範例包括：
+- **Chat Completions → Responses API (Python).** 直接呼叫模型的範例已從 Chat Completions 遷移至 Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`)，並使用 `OpenAI` 用戶端連接至穩定版 Azure OpenAI `/openai/v1/` 端點 (，無 `api_version`)。受影響的範例包括：
   - [06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb](./06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb)
   - [06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb](./06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb)
-  - [04-tool-use/README.md](./04/tool-use/README.md) — 完整函數調用流程（工具結構展平成 Responses 格式，工具結果以 `function_call_output`、`max_output_tokens` 等返回）。
-
-- **GitHub 模型 → Azure OpenAI。** GitHub 模型已被淘汰（將於 **2026 年 7 月退休**），且不支援 Responses API。所有 GitHub 模型的程式碼路徑已在 Python 和 .NET 範例中轉換為 Azure OpenAI / Microsoft Foundry：
-  - Python：第 08 課工作流程筆記本（`01`–`03`）、第 14 課（`14-handoff`、`14-human-loop`、`hotel_booking_workflow_sample.py`）。
-  - .NET：`01`–`04`、`07`、`08` `*-dotnet-agent-framework.cs` 及附屬 `.md` 文件，以及第 08 課 dotNET 工作流程筆記本/`.md`（`01`–`03`）現使用 `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` 加上 `AzureCliCredential`。
-- **Semantic Kernel → Microsoft Agent Framework。** 先前的 `02-semantic-kernel.ipynb` 已重寫為使用 Microsoft Agent Framework 搭配 Azure OpenAI（Responses API），並重新命名為 `02-python-agent-framework-azure-openai.ipynb`。
-- **統一標準為 `FoundryChatClient` + `as_agent`。** README 和筆記本程式碼中引用 `AzureAIProjectAgentProvider` 的部分，已統一為第 01 課及框架自有範例採用的標準模式：`FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` 配合 `provider.as_agent(...)`。更新範圍涵蓋第 02–14 課的 README 和筆記本（例如第 13 課記憶體、所有第 14 課筆記本、`11-agentic-protocols/code_samples/github-mcp/app.py`）。
-- **產品命名。** 全文英語內容中重新命名：
-  - 「Azure AI Foundry」/「Azure AI Studio」→ **Microsoft Foundry**
+  - [04-tool-use/README.md](./04-tool-use/README.md) — 完整的函式呼叫教學 (工具結構描述已轉換為 Responses 格式，工具結果以 `function_call_output`, `max_output_tokens`等格式傳回。).
+- **GitHub Models → Azure OpenAI.** GitHub Models 已棄用 (將於 **2026 年 7 月**) 退役，且不支援 Responses API。所有 GitHub Models 程式碼路徑均已在 Python 和 .NET 範例中轉換為 Azure OpenAI / Microsoft Foundry：
+  - Python：第 08 課工作流程筆記本 (`01`–`03`)、第 14 課 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
+  - .NET： `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` + 配套 `.md` 文件，以及第 08 課 dotNET 工作流程筆記本/`.md` (`01`–`03`) 現在使用 `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` 搭配 `AzureCliCredential`.
+- **Semantic Kernel → Microsoft Agent Framework.** 先前的 `02-semantic-kernel.ipynb` 已改寫為使用 Microsoft Agent Framework 搭配 Azure OpenAI (Responses API) 並重新命名為 `02-python-agent-framework-azure-openai.ipynb`.
+- **統一採用 `FoundryChatClient` + `as_agent`.** README 和筆記本中引用 `AzureAIProjectAgentProvider` 的程式碼，現在統一採用第 01 課和該架構本身範例所使用的標準模式： `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` 搭配 `provider.as_agent(...)`。已更新第 02 至 14 課的 README 和筆記本 (例如第 13 課的記憶功能、第 14 課的所有筆記本， `11-agentic-protocols/code_samples/github-mcp/app.py`).
+- **產品命名.** 已在英文內容中全面重新命名：
+  - 「Azure AI Foundry」 / 「Azure AI Studio」→ **Microsoft Foundry**
   - 「Azure AI Agent Service」→ **Microsoft Foundry Agent Service**
-  - （未變更：「Azure OpenAI」、「Azure AI Search」、「Azure AI Inference」與環境變數名稱。）
-- <strong>依賴</strong> ([requirements.txt](../../requirements.txt))：
-  - 鎖定 `agent-framework>=1.10.0`、`agent-framework-foundry>=1.10.0`、`agent-framework-openai>=1.10.0`。
-  - 鎖定 `openai>=1.108.1`（Responses API 的最低要求版本）。
-  - 移除 `azure-ai-inference`（僅用於已遷移的 GitHub 模型範例）。
-- <strong>環境配置</strong> ([.env.example](../../.env.example))：移除 GitHub 模型變數 (`GITHUB_TOKEN`、`GITHUB_ENDPOINT`、`GITHUB_MODEL_ID`)；新增 `AZURE_OPENAI_ENDPOINT`、`AZURE_OPENAI_DEPLOYMENT` 和可選的 `AZURE_OPENAI_API_KEY`；更新命名為 Microsoft Foundry。
-- <strong>文件</strong> — 更新 [00-course-setup/README.md](./00-course-setup/README.md)、[AGENTS.md](./AGENTS.md)、[README.md](./README.md) 及 [STUDY_GUIDE.md](./STUDY_GUIDE.md) 以反映上述變更（環境變數設置、驗證程式碼段、提供者指引、命名方式）。
+  - (以下名稱維持不變：「Azure OpenAI」、「Azure AI Search」、「Azure AI Inference」及環境變數名稱。)
+- <strong>相依性</strong> ([requirements.txt](../../requirements.txt)):
+  - 已固定版本 `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0`.
+  - 已固定版本 `openai>=1.108.1` (以符合 Responses API 的最低需求).
+  - 已移除 `azure-ai-inference` (僅供已遷移的 GitHub Models 範例使用).
+- <strong>環境設定</strong> ([.env.example](../../.env.example))：已移除 GitHub Models 變數 (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`)；已新增 `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`及可選的 `AZURE_OPENAI_API_KEY`；並更新為 Microsoft Foundry 的命名方式。
+- <strong>文件</strong> — 已更新 [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md)及 [STUDY_GUIDE.md](./STUDY_GUIDE.md) 以反映上述 (設定環境變數、驗證程式碼片段、提供者指引及命名方式).
 
 ### 已移除
 
-- 移除 GitHub 模型的入門步驟及環境變數，已由 Azure OpenAI / Microsoft Foundry 取代的設定文件中。
+- 設定文件中的 GitHub Models 入門步驟和環境變數 (由 Azure OpenAI 取代 / Microsoft Foundry).
 
-### 安全性 / 隱私（公開分享清理）
+### 安全性 / 私隱 (公開分享資料清理)
 
-- 清除洩漏真實 **Azure 訂閱 ID**、資源群組 / 資源名稱，以及 Bing 連線 ID，還有開發者的 <strong>本地檔案路徑和使用者名稱</strong> 的 Jupyter 筆記本執行輸出；檔案包括：
+- 已清除 Jupyter 筆記本執行輸出中洩漏的真實 **Azure 訂用帳戶 ID**, 資源群組和 / 資源名稱、Bing 連線 ID，以及開發人員的 <strong>本機檔案路徑和使用者名稱</strong>, ，涉及：
   - `08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb`
   - `08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb`
   - `15-browser-use/15-browser-user.ipynb`
-- 確認追蹤的英語內容中不再含有 API 密鑰、權杖、訂閱 ID 或個人路徑（剩餘 `GITHUB_TOKEN` 引用皆為工作流程中的 GitHub Actions Token 及第 11 課設置中 GitHub MCP 伺服器 PAT，兩者皆為合法且與 GitHub 模型無關）。
+- 已確認受追蹤的英文內容中不再包含 API 金鑰、權杖、訂用帳戶 ID 或個人路徑 (唯一 `GITHUB_TOKEN` 保留的參照是工作流程中的 GitHub Actions 權杖，以及第 11 課設定中的 GitHub MCP 伺服器 PAT — 兩者均屬正當用途，與 GitHub Models 無關).
 
-### 備註與已知限制
+### 備註及已知限制
 
-- **未執行/編譯。** 這些是為 API/命名正確性更新的教學範例；未曾在實際 Azure 資源上運行，且 .NET 範例未在此環境編譯。請自行在 Microsoft Foundry / Azure OpenAI 部署環境中驗證。
-- **模型部署必須支援 Responses API。** 建議使用如 `gpt-4.1-mini`、`gpt-4.1` 或 `gpt-5.x` 的部署版本。較舊模型支援核心 Responses 功能，但非所有特性。
-- **agent-framework 版本。** 範例以最新 MAF（`>=1.10.0`）為目標。創建 agent 的標準呼叫為 `client.as_agent(...)`；API 已根據框架公佈文件及已安裝版本驗證。若鎖定不同版本，請確認方法名稱（`as_agent` 與 `create_agent`）。
-- **第 08 課工作流程筆記本 04** 特意保留 `AzureAIAgentClient`（來自 `agent-framework-azure-ai`），因其使用 Microsoft Foundry Agent Service 托管工具（Bing grounding、程式碼解析器）；該客戶端已基於 Responses 架構。
-- **.NET 預設部署。** 兩個第 08 課 dotNET 工作流程範例先前硬編碼特定模型；現默認為 `AZURE_OPENAI_DEPLOYMENT`（`gpt-4.1-mini`）。若範例需要多模態/視覺輸入，請將 `AZURE_OPENAI_DEPLOYMENT` 設定為合適的模型。
-- **Foundry Local** 提供 OpenAI 相容的 <strong>聊天補全</strong> 端點，旨在本地開發使用；完整的 Responses API 功能請使用 Azure OpenAI / Microsoft Foundry。
+- **未執行/未編譯.** 這些是為 API/命名正確性而更新的教學範例；並未連線至即時 Azure 資源執行，且 .NET 範例亦未在此環境編譯。請使用自己的 Microsoft Foundry / Azure OpenAI 部署進行驗證。
+- **模型部署必須支援 Responses API.** 請使用例如 `gpt-4.1-mini`, `gpt-4.1`的部署，或使用 `gpt-5.x` 模型。較舊的模型支援 Responses 的核心功能，但不支援所有功能。
+- **代理程式架構版本.** 範例以最新的 MAF (`>=1.10.0`)為目標。標準的代理程式建立呼叫為 `client.as_agent(...)`；已根據架構發布的文件和已安裝的組建驗證 API。如你固定使用其他版本，請確認方法是否可用 (`as_agent` 與 `create_agent`).
+- **第 08 課工作流程筆記本 04** 刻意保留 `AzureAIAgentClient` (因為 `agent-framework-azure-ai`) 它使用 Microsoft Foundry Agent Service 代管工具 (Bing grounding、程式碼解譯器)；它已使用 Responses API。
+- **..NET 預設部署.** 第 08 課的兩個 dotNET 工作流程範例先前將特定模型寫死；現在預設使用 `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`)。如果範例依賴多模態/視覺輸入，請將 `AZURE_OPENAI_DEPLOYMENT` 設為合適的模型。
+- **Foundry Local** 提供相容 OpenAI 的 **Chat Completions** 端點，供本機開發使用；如要使用完整的 Responses API 功能集，請使用 Azure OpenAI / Microsoft Foundry。
 
 ---
 

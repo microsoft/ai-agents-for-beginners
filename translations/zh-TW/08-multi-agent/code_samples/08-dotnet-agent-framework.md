@@ -1,47 +1,51 @@
-# 🤝 企業多代理工作流程系統 (.NET)
+# 🤝 企業級多代理程式工作流程系統 (.NET)
 
 ## 📋 學習目標
 
-本筆記本示範如何使用 .NET 中的 Microsoft Agent Framework 並結合 Azure OpenAI（Responses API）來建立複雜的企業級多代理系統。你將學會如何透過結構化工作流程協調多個專業代理協同工作，並利用 .NET 的企業功能打造可用於生產的解決方案。
+本筆記本示範如何在 .NET 中使用 Microsoft Agent Framework 和 Microsoft Foundry (Responses API)打造精密的企業級多代理程式系統。您將學習如何透過結構化工作流程協調多個專業代理程式協同運作，並運用 .NET 的企業級功能，打造可用於正式環境的解決方案。
 
-**你將建立的企業多代理功能：**
-- 👥 <strong>代理協作</strong>：具有編譯時驗證的類型安全代理協調
-- 🔄 <strong>工作流程編排</strong>：使用 .NET 非同步模式的宣告式工作流程定義
-- 🎭 <strong>角色專精化</strong>：強類型代理人格與專業領域
-- 🏢 <strong>企業整合</strong>：包含監控與錯誤處理的生產就緒模式
+**您將建置的企業級多代理程式功能:**
+- 👥 <strong>代理程式協作</strong>: 具備編譯時期驗證的型別安全代理程式協調
+- 🔄 <strong>工作流程協調</strong>: 使用 .NET 非同步模式以宣告式方式定義工作流程
+- 🎭 <strong>角色專精</strong>: 具備強型別的代理程式個性與專業領域
+- 🏢 <strong>企業整合</strong>: 具備監控與錯誤處理功能的正式環境就緒模式
 
-## ⚙️ 前置條件與設定
+## ⚙️ 先決條件與設定
 
-**開發環境：**
-- .NET 9.0 SDK 或更高版本
-- Visual Studio 2022 或附有 C# 擴充功能的 VS Code
-- Azure 訂閱（用於持久代理）
+此範例中的代理程式會在處理序內執行。它們會呼叫專案的 Responses API 進行模型推論；它們並非在 Foundry 中註冊的代理程式版本。指定版本的 SDK 套件將部分 Responses 和工具類型標示為實驗性功能；範例會明確選擇啟用這些診斷。
 
-**所需 NuGet 套件：**
+**開發環境:**
+- .NET 10 SDK 或更新版本
+- 支援 .NET 10 的 Visual Studio，或搭配 C## 擴充功能的 VS Code
+- 具有支援 Responses 的模型部署的 Microsoft Foundry 專案；請使用 `az login`
+
+**必要的 NuGet 套件:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+<strong>環境設定</strong> (Shell 變數或未追蹤的 `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## 程式碼範例
 
-本課程完整可運行的程式碼在附帶的 C# 檔案中：[ `08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+本課程的完整可執行程式碼位於隨附的 C## 檔案： [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-執行範例：
+若要執行範例：
 
 ```bash
-# 使檔案可執行（Linux/macOS）
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# 執行範例
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
@@ -51,33 +55,33 @@ chmod +x 08-dotnet-agent-framework.cs
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## 本範例展示內容
+## 此範例展示的內容
 
-此多代理工作流程系統創建了一個酒店旅遊推薦服務，包含兩個專業代理：
+此多代理程式工作流程系統會建立飯店旅遊推薦服務，其中包含兩個專業代理程式：
 
-1. **FrontDesk Agent**：一個負責提供活動與地點推薦的旅遊代理
-2. **Concierge Agent**：審核推薦內容，確保體驗真實且非觀光客常去的地方
+1. **FrontDesk 代理程式**: 提供活動與地點推薦的旅遊代理程式
+2. **Concierge 代理程式**: 審核推薦內容，確保體驗道地且不流於觀光客行程
 
-這些代理協同工作，流程如下：
-- FrontDesk 代理接收初始旅遊需求
-- Concierge 代理審查並優化推薦內容
-- 工作流程即時串流回應
+這些代理程式會在以下工作流程中協同運作：
+- FrontDesk 代理程式接收初始旅遊需求
+- Concierge 代理程式審核並完善推薦內容
+- 工作流程會即時串流回應
 
-## 主要概念
+## 重要概念
 
-### 代理協調
-此範例展示如何使用 Microsoft Agent Framework 進行具有編譯時驗證的類型安全代理協調。
+### 代理程式協調
+此範例示範如何使用 Microsoft Agent Framework，以具備編譯時期驗證的型別安全方式協調代理程式。
 
-### 工作流程編排
-使用 .NET 的非同步模式宣告性定義工作流程，串接多個代理於管線中。
+### 工作流程協調
+使用 .NET 的非同步模式，以宣告式方式定義工作流程，將多個代理程式串接成管線。
 
 ### 串流回應
-透過非同步可列舉物件與事件驅動架構實現即時串流代理回應。
+使用非同步可列舉項目與事件驅動架構，實作代理程式回應的即時串流。
 
 ### 企業整合
-展示生產就緒的模式，包括：
+展示正式環境就緒模式，包括：
 - 環境變數設定
-- 安全憑證管理
+- 安全的認證管理
 - 錯誤處理
 - 非同步事件處理
 

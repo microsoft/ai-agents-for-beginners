@@ -1,182 +1,187 @@
-# 使用代理協議（MCP、A2A 和 NLWeb）
+# 使用 Agentic Protocols（MCP、A2A 和 NLWeb）
 
-[![代理協議](../../../translated_images/zh-MO/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Agentic Protocols](../../../translated_images/zh-MO/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(點擊上方圖片觀看本課視頻)_
+> _(點擊上方圖片觀看本課程影片)_
 
-隨著 AI 代理的使用日增，確保標準化、安全性並支持開放式創新的協議需求也越來越大。在本課中，我們將介紹 3 個旨在滿足此需求的協議——模型上下文協議（MCP）、代理對代理（A2A）和自然語言網頁（NLWeb）。
+隨着 AI 代理的使用日益普及，對確保標準化、安全性並支持開放創新的協定的需求也隨之增加。在本課程中，我們將介紹 3 種旨在滿足此需求的協定：Model Context Protocol (MCP)、Agent to Agent (A2A) 和 Natural Language Web (NLWeb)。
 
-## 介紹
+## 簡介
 
-本課將涵蓋：
+在本課程中，我們將介紹：
 
-• 如何透過 **MCP** 讓 AI 代理存取外部工具和數據以完成使用者任務。
+• **MCP** 如何讓 AI 代理存取外部工具和資料，以完成使用者任務。
 
-• 如何使用 **A2A** 促進不同 AI 代理之間的通訊和協作。
+• **A2A** 如何促進不同 AI 代理之間的通訊與協作。
 
-• 如何利用 **NLWeb** 為任何網站提供自然語言介面，使 AI 代理能發現並互動網站內容。
+• **NLWeb** 如何為任何網站帶來自然語言介面，讓 AI 代理能夠探索並與內容互動。
 
 ## 學習目標
 
-• <strong>識別</strong> MCP、A2A 和 NLWeb 在 AI 代理情境中的核心目的和優勢。
+• <strong>指出</strong> MCP、A2A 和 NLWeb 在 AI 代理情境中的核心用途和優點。
 
-• <strong>解釋</strong> 各協議如何促進大型語言模型、工具和其他代理之間的溝通與互動。
+• <strong>解釋</strong> 各協定如何促進 LLM、工具和其他代理之間的通訊與互動。
 
-• <strong>認識</strong> 每個協議在構建複雜代理系統中的不同角色。
+• <strong>認識</strong> 各協定在建立複雜代理系統時所擔當的不同角色。
 
-## 模型上下文協議
+## Model Context Protocol
 
-**模型上下文協議（MCP）** 是一個開放標準，提供一種標準化方式讓應用程式為大型語言模型（LLM）提供上下文和工具。這使得 AI 代理能以一致方式連接至不同數據源和工具，成為「萬能轉接器」。
+**Model Context Protocol (MCP)** 是一項開放標準，提供標準化方式，讓應用程式向 LLM 提供上下文和工具。這使得 AI 代理能以一致的方式連接不同資料來源和工具，猶如使用「通用轉接器」。
 
-讓我們來看看 MCP 的組件、與直接使用 API 的優勢比較，及 AI 代理如何使用 MCP 伺服器的範例。
+我們來看看 MCP 的元件、相較於直接使用 API 的優點，以及 AI 代理如何使用 MCP 伺服器的示例。
 
-### MCP 核心組件
+### MCP 核心元件
 
-MCP 採用 **客戶端-伺服器架構**，核心組件包括：
+MCP 採用<strong>用戶端－伺服器架構</strong>，其核心元件包括：
 
-• **主機（Hosts）** 是大型語言模型應用（例如像 VSCode 這樣的程式碼編輯器），它們啟動與 MCP 伺服器的連接。
+• <strong>主機</strong>是啟動與 MCP 伺服器連線的 LLM 應用程式（例如 VSCode 這類程式碼編輯器）。
 
-• **客戶端（Clients）** 是主機應用內維持與伺服器一對一連接的元件。
+• <strong>用戶端</strong>是主機應用程式中的元件，負責維持與伺服器的一對一連線。
 
-• **伺服器（Servers）** 是公開特定功能的輕量級程式。
+• <strong>伺服器</strong>是提供特定功能的輕量級程式。
 
-協議包含三個核心原語，為 MCP 伺服器的能力：
+協定包含三種核心原語，亦即 MCP 伺服器所具備的功能：
 
-• **工具（Tools）**：這些是 AI 代理可呼叫以執行動作的離散操作或功能。例如，天氣服務可能公開「取得天氣」工具，電子商務伺服器可能公開「購買商品」工具。MCP 伺服器會在能力清單中廣告每個工具的名稱、描述及輸入/輸出結構。
+• <strong>工具</strong>：這些是 AI 代理可呼叫以執行操作的獨立動作或函式。例如，天氣服務可能會提供「取得天氣」工具，電子商務伺服器則可能提供「購買產品」工具。MCP 伺服器會在其功能清單中公布每個工具的名稱、描述及輸入／輸出結構描述。
 
-• **資源（Resources）**：這些是 MCP 伺服器可提供的唯讀數據項目或文件，客戶端可按需取用。範例包括檔案內容、資料庫紀錄或日誌文件。資源可為文字（如程式碼或 JSON）或二進制（如圖片或 PDF）。
+• <strong>資源</strong>：這些是 MCP 伺服器可提供、而用戶端可按需擷取的唯讀資料項目或文件。例如檔案內容、資料庫記錄或記錄檔。資源可以是文字（如程式碼或 JSON），亦可以是二進位資料（如圖片或 PDF）。
 
-• **提示（Prompts）**：這些是預定義範本，提供建議提示，允許更複雜的工作流程。
+• <strong>提示詞</strong>：這些是預先定義的範本，可提供建議提示詞，讓工作流程更為複雜。
 
-### MCP 優勢
+### MCP 的優點
 
-MCP 為 AI 代理提供顯著優勢：
+MCP 為 AI 代理帶來顯著優點：
 
-• <strong>動態工具發現</strong>：代理可動態接收伺服器上的可用工具清單及其功能描述。與傳統 API 需靜態編碼整合且任何 API 變更都得修改程式碼不同，MCP 提供「一度整合」的方式，大幅提升適應性。
+• <strong>動態探索工具</strong>：代理可從伺服器動態取得可用工具清單及其功能描述。這與傳統 API 不同，傳統 API 通常需要以靜態程式碼進行整合，意味着任何 API 變更都需要更新程式碼。MCP 提供「整合一次」的方式，帶來更大的適應性。
 
-• <strong>跨大語言模型互操作性</strong>：MCP 可跨不同 LLM 使用，提供彈性切換核心模型以評估更佳效能。
+• **跨 LLM 互通性**：MCP 可搭配不同 LLM 使用，讓你能靈活切換核心模型，以評估哪個模型的效能更佳。
 
-• <strong>標準化安全性</strong>：MCP 包含標準認證方法，當新增 MCP 伺服器時提升擴展性，比管理不同傳統 API 的金鑰和認證方式更為簡單。
+• <strong>標準化安全性</strong>：MCP 包含標準驗證方法，新增對其他 MCP 伺服器的存取時，可提升擴展能力。與管理各種傳統 API 的不同金鑰和驗證類型相比，這種做法更簡單。
 
-### MCP 範例
+### MCP 示例
 
-![MCP 頻道圖](../../../translated_images/zh-MO/mcp-diagram.e4ca1cbd551444a1.webp)
+![MCP 示意圖](../../../translated_images/zh-MO/mcp-diagram.e4ca1cbd551444a1.webp)
 
-想像使用者想透過 MCP 支援的 AI 助理預訂機票。
+假設使用者想透過由 MCP 驅動的 AI 助理預訂機票。
 
-1. <strong>連接</strong>：AI 助理（MCP 客戶端）連接至航空公司提供的 MCP 伺服器。
+1. <strong>連線</strong>：AI 助理（MCP 用戶端）連接至航空公司提供的 MCP 伺服器。
 
-2. <strong>工具發現</strong>：客戶端詢問航空公司 MCP 伺服器「你有哪些工具可用？」伺服器回應「搜尋航班」和「預訂航班」等工具。
+2. <strong>探索工具</strong>：用戶端向航空公司的 MCP 伺服器詢問：「你有哪些可用工具？」伺服器會回覆「搜尋航班」和「預訂航班」等工具。
 
-3. <strong>工具調用</strong>：接著你對 AI 助理說：「請搜尋從波特蘭到火奴魯魯的航班。」AI 助理透過其 LLM 判斷需呼叫「搜尋航班」工具並將相關參數（出發地、目的地）傳給 MCP 伺服器。
+3. <strong>呼叫工具</strong>：接着你向 AI 助理提出要求：「請搜尋由波特蘭飛往檀香山的航班。」AI 助理利用其 LLM 判斷需要呼叫「搜尋航班」工具，並將相關參數（出發地、目的地）傳送至 MCP 伺服器。
 
-4. <strong>執行及回應</strong>：MCP 伺服器作為包裝器，實際呼叫航空公司內部的預訂 API，接著取得航班資訊（如 JSON 資料）並返回給 AI 助理。
+4. <strong>執行與回覆</strong>：MCP 伺服器作為包裝層，實際呼叫航空公司的內部預訂 API。接着，它會接收航班資料（例如 JSON 資料），並傳回給 AI 助理。
 
-5. <strong>進一步互動</strong>：AI 助理呈現航班選項。你選擇航班後，助理可能呼叫同一 MCP 伺服器上的「預訂航班」工具，完成預訂。
+5. <strong>進一步互動</strong>：AI 助理會顯示航班選項。你選定航班後，助理可能會在同一個 MCP 伺服器上呼叫「預訂航班」工具，完成預訂。
 
-## 代理對代理協議（A2A）
+## Agent-to-Agent Protocol (A2A)
 
-MCP 專注於連接 LLM 與工具，而 **代理對代理（A2A）協議** 更進一步，使不同 AI 代理間能通訊與合作。A2A 將不同組織、環境和技術堆疊的 AI 代理連接起來，共同完成共享任務。
+MCP 專注於連接 LLM 與工具，而 **Agent-to-Agent (A2A) protocol** 則更進一步，讓不同 AI 代理能夠通訊與協作。A2A 連接不同組織、環境和技術堆疊中的 AI 代理，以共同完成任務。
 
-我們將探討 A2A 的組件與優勢，以及它在旅行應用中的應用範例。
+我們將探討 A2A 的元件和優點，以及它如何應用於我們的旅遊應用程式。
 
-### A2A 核心組件
+[旅遊代理 notebook](./code_samples/11-a2a-agent-framework.ipynb) 會在單一 Python 程序中於代理之間傳遞訊息。它使用[課程標準設定](../00-course-setup/README.md)，而非 A2A 用戶端或伺服器。
 
-A2A 專注於使代理間溝通，並合作完成使用者子任務。協議的每個組件皆有助於此：
+若要改為連接遠端 A2A 代理，請在相同環境中安裝[可選的 A2A 需求](../../../11-agentic-protocols/code_samples/requirements-a2a.txt)。在存放庫根目錄執行 `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`。這會安裝 Microsoft 的預覽版 `agent-framework-a2a` 配接器，以及相容的 `a2a-sdk` 協定程式庫。請參閱[連接至 A2A 代理](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python)以查看用戶端示例。
 
-#### 代理卡（Agent Card）
+### A2A 核心元件
 
-類似 MCP 伺服器分享工具清單，代理卡包含：
-- 代理名稱。
-- 它完成的一般任務 <strong>描述</strong>。
-- 具描述的<strong>具體技能列表</strong>，幫助其他代理（或人類使用者）了解何時及為何呼叫該代理。
-- 代理的 **當前端點 URL**。
-- 代理的 <strong>版本</strong>與 <strong>能力</strong>，例如串流回應和推送通知。
+A2A 專注於讓代理之間能夠通訊，並協力完成使用者任務中的子任務。協定中的每個元件都為此作出貢獻：
 
-#### 代理執行器（Agent Executor）
+#### 代理卡
 
-代理執行器負責<strong>將使用者聊天上下文傳遞給遠端代理</strong>，遠端代理需要該上下文以理解需完成的任務。在 A2A 伺服器中，代理使用自身的大型語言模型（LLM）解析輸入請求並透過自身內部工具執行任務。
+與 MCP 伺服器分享工具清單的方式相似，代理卡會列出：
+- 代理的名稱。
+- 它所執行的一般任務的<strong>描述</strong>。
+- <strong>特定技能清單</strong>及其描述，協助其他代理（甚至人類使用者）了解何時以及為何需要呼叫該代理。
+- 代理的<strong>目前端點 URL</strong>
+- 代理的<strong>版本</strong>和<strong>功能</strong>，例如串流回應和推送通知。
 
-#### 藝品（Artifact）
+#### 代理執行器
 
-當遠端代理完成請求任務後，會創建一個藝品。藝品<strong>包含代理工作的結果</strong>、<strong>完成功能描述</strong>及通過協議傳送的<strong>文字上下文</strong>。發送藝品後，遠端代理連接被關閉，直到再次需要。
+代理執行器負責<strong>將使用者聊天的上下文傳送給遠端代理</strong>；遠端代理需要這些資訊來理解要完成的任務。在 A2A 伺服器中，代理會使用自己的大型語言模型 (LLM) 解析傳入要求，並利用自己的內部工具執行任務。
 
-#### 事件隊列（Event Queue）
+#### 成果項目
 
-此組件用於<strong>處理更新和傳遞訊息</strong>。在生產環境中的代理系統特別重要，用以防止代理間連接在任務完成前被關閉，尤其是當任務完成時間較長時。
+遠端代理完成所要求的任務後，其工作成果會建立為成果項目。成果項目<strong>包含代理工作的結果</strong>、<strong>已完成事項的描述</strong>，以及透過協定傳送的<strong>文字上下文</strong>。成果項目傳送後，與遠端代理的連線便會關閉，直到再次需要時才會重新連線。
 
-### A2A 優勢
+#### 事件佇列
 
-• <strong>增強協作</strong>：支持不同廠商和平台的代理互動、共享上下文和合作，使得原本分離的系統能無縫自動化。
+此元件用於<strong>處理更新和傳遞訊息</strong>。在正式環境的代理系統中尤其重要，可防止代理之間的連線在任務完成前關閉，尤其是任務可能需要較長時間才能完成時。
 
-• <strong>模型選擇彈性</strong>：每個 A2A 代理可選擇使用的 LLM，方便根據代理優化或微調模型，不同於某些 MCP 場景只連接單一 LLM。
+### A2A 的優點
 
-• <strong>內建認證</strong>：認證直接整合於 A2A 協議中，提供代理互動的強健安全架構。
+• <strong>加強協作</strong>：讓不同供應商和平台的代理可以互動、分享上下文並協同工作，從而促進傳統上彼此分隔的系統之間順暢地自動化運作。
 
-### A2A 範例
+• <strong>靈活選擇模型</strong>：每個 A2A 代理都可以自行決定使用哪個 LLM 來處理要求，讓各代理使用經過最佳化或微調的模型；這與部分 MCP 情境中只能連接單一 LLM 不同。
 
-![A2A 頻道圖](../../../translated_images/zh-MO/A2A-Diagram.8666928d648acc26.webp)
+• <strong>內置驗證</strong>：驗證功能直接整合至 A2A 協定中，為代理互動提供穩健的安全架構。
 
-讓我們以旅行預訂場景為例，但這次採用 A2A 協議。
+### A2A 示例
 
-1. <strong>使用者向多代理請求</strong>：使用者透過「旅行代理」A2A 客戶端/代理，說：「請幫我預訂下週前往火奴魯魯的全套行程，包括機票、飯店和租車」。
+![A2A 示意圖](../../../translated_images/zh-MO/A2A-Diagram.8666928d648acc26.webp)
 
-2. <strong>旅行代理協調</strong>：旅行代理收到複雜請求，使用其 LLM 推理出需與其他專業代理互動。
+我們來延伸機票預訂情境，這次改用 A2A。
 
-3. <strong>代理間通訊</strong>：旅行代理使用 A2A 協議連接下游代理，如由不同公司建立的「航空代理」、「飯店代理」和「租車代理」。
+1. <strong>使用者向多代理系統提出要求</strong>：使用者與「旅遊代理」A2A 用戶端／代理互動，例如說：「請幫我預訂下週前往檀香山的整個行程，包括機票、酒店和租車。」
 
-4. <strong>委派任務執行</strong>：旅行代理將具體任務（例如「尋找火奴魯魯航班」、「訂飯店」、「租車」）發送給這些專業代理。各代理使用自己的 LLM 並運用自身工具（可能也是 MCP 伺服器）完成各自部分。
+2. <strong>旅遊代理負責協調</strong>：旅遊代理收到這項複雜要求後，會運用其 LLM 推理任務內容，並判斷需要與其他專門代理互動。
 
-5. <strong>整合回應</strong>：下游代理完成任務後，旅行代理匯總結果（航班細節、飯店確認、租車預訂），並以聊天式回應完整回覆使用者。
+3. <strong>代理間通訊</strong>：接着，旅遊代理會使用 A2A 協定連接下游代理，例如由不同公司建立的「航空公司代理」、「酒店代理」和「租車代理」。
 
-## 自然語言網頁（NLWeb）
+4. <strong>委派任務執行</strong>：旅遊代理會向這些專門代理派發具體任務（例如「搜尋前往檀香山的航班」、「預訂酒店」、「租車」）。每個專門代理都會運行自己的 LLM，並使用自己的工具（這些工具本身亦可能是 MCP 伺服器），以執行指定部分的預訂工作。
 
-網站長期以來一直是使用者訪問互聯網信息與數據的主要途徑。
+5. <strong>整合回覆</strong>：所有下游代理完成任務後，旅遊代理會彙整結果（航班詳情、酒店確認資料、租車預訂），並以全面的聊天式回覆傳送給使用者。
 
-讓我們來看看 NLWeb 的不同組件、優勢，以及透過旅行應用例子來理解 NLWeb 運作方式。
+## Natural Language Web (NLWeb)
 
-### NLWeb 組件
+長久以來，網站一直是使用者存取互聯網資訊和資料的主要方式。
 
-- **NLWeb 應用（核心服務程式碼）**：處理自然語言問題的系統。連接平台不同部分以創建回應。你可以將它視為<strong>推動網站自然語言功能的引擎</strong>。
+我們來看看 NLWeb 的不同元件和優點，並透過旅遊應用程式的示例了解 NLWeb 的運作方式。
 
-- **NLWeb 協議**：網站自然語言互動的<strong>基本規則集</strong>。以 JSON 格式（通常使用 Schema.org）回傳回應。其目標是為「AI 網絡」創造簡單基礎，就如同 HTML 讓線上文件分享成為可能。
+### NLWeb 的元件
 
-- **MCP 伺服器（模型上下文協議端點）**：每個 NLWeb 設置同時也是一個 **MCP 伺服器**。這表示它能與其他 AI 系統<strong>分享工具（如「問」方法）和資料</strong>。實務上，這讓網站的內容與功能能被 AI 代理使用，使網站成為更廣泛「代理生態系」的一部分。
+- **NLWeb 應用程式（核心服務程式碼）**：處理自然語言問題的系統。它連接平台的不同部分以產生回覆。你可以將它視為網站<strong>自然語言功能的運作引擎</strong>。
 
-- <strong>嵌入模型</strong>：用於<strong>將網站內容轉換成數值表現形式（向量）</strong>的模型。這些向量捕捉意義，使電腦可以比較和搜索。向量儲存在特別資料庫內，使用者可以選擇想用的向量模型。
+- **NLWeb 協定**：這是一套網站自然語言互動的<strong>基本規則</strong>。它會以 JSON 格式（通常使用 Schema.org）傳回回覆。其目的是為「AI 網絡」建立簡單的基礎，正如 HTML 令網上分享文件成為可能。
 
-- **向量資料庫（檢索機制）**：這個資料庫<strong>儲存網站內容的向量嵌入</strong>。當有人提問時，NLWeb 會檢查向量資料庫，快速找到最相關信息，提供相似度排名的備選答案清單。NLWeb 支援多種向量存儲系統，如 Qdrant、Snowflake、Milvus、Azure AI Search 和 Elasticsearch。
+- **MCP 伺服器（Model Context Protocol 端點）**：每個 NLWeb 設定也會作為 <strong>MCP 伺服器</strong>運作。這表示它可以與其他 AI 系統<strong>分享工具（例如「提問」方法）和資料</strong>。實際上，這讓 AI 代理可以使用網站的內容和功能，使該網站成為更廣泛「代理生態系統」的一部分。
 
-### NLWeb 範例
+- <strong>嵌入模型</strong>：這些模型用於將<strong>網站內容轉換為稱為向量的數值表示</strong>（嵌入）。這些向量以電腦可比較和搜尋的方式擷取意義。它們會儲存在特殊資料庫中，而使用者可以選擇想要使用的嵌入模型。
 
-![NLWeb 圖解](../../../translated_images/zh-MO/nlweb-diagram.c1e2390b310e5fe4.webp)
+- **向量資料庫（檢索機制）**：此資料庫會<strong>儲存網站內容的嵌入資料</strong>。有人提出問題時，NLWeb 會檢查向量資料庫，快速找出最相關的資訊。它會按相似度排序，快速列出可能的答案。NLWeb 支援不同的向量儲存系統，例如 Qdrant、Snowflake、Milvus、Azure AI Search 和 Elasticsearch。
 
-再次以旅行預訂網站為例，但這次由 NLWeb 提供動力。
+### NLWeb 示例
 
-1. <strong>資料攝取</strong>：旅行網站現有產品目錄（如航班列表、飯店描述、旅遊套裝行程）用 Schema.org 格式化或透過 RSS 載入。NLWeb 工具攝取這些結構化數據，創建嵌入並存儲於本地或遠端向量資料庫。
+![NLWeb](../../../translated_images/zh-MO/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-2. **自然語言查詢（人類）**：使用者訪問網站，不瀏覽選單，而在聊天介面中輸入：「幫我找下週在火奴魯魯有泳池、適合家庭的飯店」。
+再次以我們的旅遊預訂網站為例，這次由 NLWeb 驅動。
 
-3. **NLWeb 處理**：NLWeb 應用接收查詢。它將查詢發送給 LLM 理解，並同時檢索向量資料庫中的相關飯店列表。
+1. <strong>資料匯入</strong>：旅遊網站現有的產品目錄（例如航班清單、酒店描述、旅遊套票）會使用 Schema.org 格式化，或透過 RSS 摘要載入。NLWeb 工具會匯入這些結構化資料、建立嵌入，並將其儲存在本機或遠端向量資料庫中。
 
-4. <strong>精確結果</strong>：LLM 協助解讀資料庫檢索結果，根據「適合家庭」、「泳池」、「火奴魯魯」條件找出最佳匹配，並格式化自然語言回應。關鍵是回應基於網站目錄的實際飯店，避免憑空捏造資訊。
+2. **自然語言查詢（人類）**：使用者瀏覽網站時，不必瀏覽選單，而是在聊天介面中輸入：「幫我找下週在檀香山適合家庭入住且設有泳池的酒店。」
 
-5. **AI 代理互動**：因為 NLWeb 同時作為 MCP 伺服器，外部 AI 旅行代理可連接該網站的 NLWeb 實例。AI 代理可使用 `ask` MCP 方法直接詢問網站：`ask("酒店推薦的火奴魯魯區內有符合素食者的餐廳嗎？")`。NLWeb 實例將處理該查詢，利用其餐廳資訊資料庫（如果有載入），並返回結構化 JSON 回應。
+3. **NLWeb 處理**：NLWeb 應用程式收到此查詢後，會將查詢傳送至 LLM 以理解內容，同時搜尋其向量資料庫，尋找相關酒店清單。
 
-### 對 MCP/A2A/NLWeb 有更多問題嗎？
+4. <strong>準確結果</strong>：LLM 協助解讀資料庫的搜尋結果，根據「適合家庭」、「泳池」和「檀香山」等條件找出最佳匹配項目，然後以自然語言格式化回覆。重要的是，回覆會引用網站目錄中的實際酒店，避免編造資訊。
 
-加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學習者交流，參加開放時段並獲得 AI 代理問題解答。
+5. **AI 代理互動**：由於 NLWeb 作為 MCP 伺服器運作，外部 AI 旅遊代理也可以連接至此網站的 NLWeb 執行個體。AI 代理接着可以使用 `ask` MCP 方法直接查詢網站：`ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`。NLWeb 執行個體會處理查詢，運用其餐廳資訊資料庫（如已載入），並傳回結構化 JSON 回覆。
+
+### 對 MCP/A2A/NLWeb 有更多疑問？
+
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學員交流、參加辦公時間，並取得 AI 代理問題的解答。
 
 ## 資源
 
-- [MCP 入門](https://aka.ms/mcp-for-beginners)  
-- [MCP 文件](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
-- [NLWeb 倉庫](https://github.com/nlweb-ai/NLWeb)
-- [Microsoft 代理框架](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
+- [初學者的 MCP](https://aka.ms/mcp-for-beginners)  
+- [Agent Framework MCP 工具](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [遷移至 MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [NLWeb 專案庫](https://github.com/nlweb-ai/NLWeb)
+- [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## 上一課
 
-[部署中的 AI 代理](../10-ai-agents-production/README.md)
+[生產環境中的 AI 代理](../10-ai-agents-production/README.md)
 
 ## 下一課
 

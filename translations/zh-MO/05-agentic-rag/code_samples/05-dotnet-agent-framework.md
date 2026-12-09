@@ -1,133 +1,122 @@
-# 🔍 使用 Microsoft Foundry (.NET) 的企業級 RAG
+# 🔍 使用 Microsoft Foundry 建構企業級 RAG (.NET)
 
 ## 📋 學習目標
 
-本筆記本示範如何使用 Microsoft Foundry 在 .NET 中利用 Microsoft Agent Framework 建構企業級檢索增強生成 (RAG) 系統。你將學會如何建立可投入生產的代理，能夠搜尋文件並提供準確且具上下文感知的回應，同時具備企業安全性和可擴充性。
+使用 Microsoft Agent Framework 和具版本的 Microsoft Foundry 代理程式，根據提供的 `document.md`.
 
-**你將打造的企業級 RAG 能力：**
-- 📚 <strong>文件智慧</strong>：利用 Azure AI 服務進行先進的文件處理
-- 🔍 <strong>語義搜尋</strong>：具企業功能的高性能向量搜尋
-- 🛡️ <strong>安全整合</strong>：基於角色的存取及資料保護模式
-- 🏢 <strong>可擴充架構</strong>：具監控的生產級 RAG 系統
+- 上載文件，並等候文件完成在向量儲存區中的索引編製。
+- 為代理程式提供限定於該儲存區的 File Search 工具。
+- 要求代理程式提供附有引文的答案。試問一個無關的問題，看看代理程式會否遵從指示而拒絕回答。
+- 練習完成後，移除已上載的檔案、儲存區和代理程式版本。
 
 ## 🎯 企業級 RAG 架構
 
-### 核心企業元件
-- **Microsoft Foundry**：具安全與合規性的管理型企業 AI 平台
-- <strong>持久代理</strong>：具對話記錄和上下文管理的狀態代理
-- <strong>向量存儲管理</strong>：企業級文件索引與檢索
-- <strong>身份整合</strong>：Azure AD 驗證與基於角色的存取控制
+### 核心企業級元件
+- **Microsoft Foundry**: 具備安全性與合規性的受管理企業級 AI 平台
+- <strong>具版本的代理程式</strong>: 宣告式 Foundry 代理程式定義會將 File Search 綁定至本次執行所用的向量儲存區
+- <strong>向量儲存區管理</strong>: 企業級文件索引編製與檢索
+- <strong>身分識別整合</strong>: Microsoft Entra ID 驗證和以角色為基礎的存取控制
 
-### .NET 企業優勢
-- <strong>型別安全</strong>：RAG 操作和資料結構的編譯時驗證
-- <strong>非同步效能</strong>：非阻塞的文件處理與搜尋作業
-- <strong>記憶體管理</strong>：大型文件集合的高效資源利用
-- <strong>整合模式</strong>：原生 Azure 服務整合與依賴注入
+### .NET 企業級優勢
+- <strong>型別安全</strong>: 在編譯時驗證 RAG 作業和資料結構
+- <strong>非同步效能</strong>: 以非阻塞方式處理文件和搜尋作業
+- <strong>記憶體管理</strong>: 有效運用大型文件集合的資源
+- <strong>整合模式</strong>: 透過相依性插入，原生整合 Azure 服務
 
 ## 🏗️ 技術架構
 
-### 企業 RAG 流程
+### 企業級 RAG 管道
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
 ### 核心 .NET 元件
-- **Azure.AI.Agents.Persistent**：具狀態持續性的企業代理管理
-- **Azure.Identity**：整合的驗證以安全存取 Azure 服務
-- **Microsoft.Agents.AI.AzureAI**：經 Azure 優化的代理框架實作
-- **System.Linq.Async**：高性能非同步 LINQ 操作
+- **Azure.AI.Projects**: 建立具版本的代理程式，並取得專案範圍的檔案、向量儲存區和 Responses 用戶端。
+- **Azure.Identity**: 使用 `AzureCliCredential` 之後 `az login`.
+- **Microsoft Agent Framework**: 將繫結至版本的 Responses 用戶端轉換為 `AIAgent` 並在其中提出問題 `AgentSession`.
 
-## 🔧 企業功能與優勢
+## 🔧 企業級功能與優勢
 
-### 安全與合規
-- **Azure AD 整合**：企業身份管理與驗證
-- <strong>基於角色的存取</strong>：文件存取與操作的細緻權限控管
-- <strong>資料保護</strong>：敏感文件靜態與傳輸加密
-- <strong>稽核記錄</strong>：全面的活動追蹤以符合合規要求
+安全性、擴展和部署各節說明的是如何擴充此範例時要考慮的事項，而非示範程式已實作的控制措施。
 
-### 效能與擴充性
-- <strong>連線池管理</strong>：高效的 Azure 服務連線管理
-- <strong>非同步處理</strong>：高吞吐場景的非阻塞作業
-- <strong>快取策略</strong>：常用文件的智能快取
-- <strong>負載平衡</strong>：大規模部署的分散式處理
+### 安全性與合規性
+- **Microsoft Entra ID 整合**: 企業級身分識別管理與驗證
+- <strong>以角色為基礎的存取</strong>: 文件存取和作業的精細權限控制
+- <strong>資料保護</strong>: 對敏感文件進行靜態及傳輸加密
+- <strong>稽核記錄</strong>: 全面追蹤活動，以符合合規要求
 
-### 管理與監控
-- <strong>健康檢查</strong>：內建的 RAG 系統組件監控
-- <strong>效能指標</strong>：詳細的搜尋品質與回應時間分析
-- <strong>錯誤處理</strong>：全面的例外管理與重試策略
-- <strong>配置管理</strong>：環境特定設定與驗證
+### 效能與擴展性
+- <strong>連線集區</strong>: 有效管理 Azure 服務連線
+- <strong>非同步處理</strong>: 適用於高輸送量情境的非阻塞作業
+- <strong>快取策略</strong>: 為經常存取的文件實施智能快取
+- <strong>負載平衡</strong>: 供大規模部署使用的分散式處理
 
-## ⚙️ 前置條件與設定
+### 管理與監察
+- <strong>健康狀況檢查</strong>: 內建 RAG 系統元件監察功能
+- <strong>效能指標</strong>: 搜尋品質和回應時間的詳細分析
+- <strong>錯誤處理</strong>: 具重試原則的全面例外管理
+- <strong>組態管理</strong>: 經驗證的環境專屬設定
 
-**開發環境：**
-- .NET 9.0 SDK 或更高版本
-- Visual Studio 2022 或帶有 C# 擴充的 VS Code
-- 具有 Microsoft Foundry 存取權的 Azure 訂閱
+## ⚙️ 先決條件與設定
 
-**所需 NuGet 套件：**
+從 `05-agentic-rag/code_samples` 執行，確保 `document.md` 能夠解析。使用 C# (.NET Interactive) 核心執行筆記本。釘選的 SDK 套件將部分 Responses 和工具類型標示為實驗性；範例會明確選擇加入這些診斷。
+
+**開發環境:**
+- .NET 10 SDK 或更新版本
+- 支援 .NET 10 的 Visual Studio，或搭配 C# 擴充功能的 VS Code
+- 具備 Microsoft Foundry 存取權的 Azure 訂用帳戶
+
+**所需的 NuGet 套件:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Azure 驗證設定：**
-```bash
-# 安裝 Azure CLI 並進行身份驗證
-az login
-az account set --subscription "your-subscription-id"
+**環境與權限:** 登入時使用 `az login`。您的身分識別需要在專案中獲指派 **Foundry User** 角色，才能建立代理程式版本和使用 File Search。請參閱 [課程設定](../../00-course-setup/README.md) 以確認專案存取權。設定這些 Shell 變數，或將其放入未追蹤的 `.env`:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**環境配置：**
-* Microsoft Foundry 配置（透過 Azure CLI 自動處理）
-* 確認您已對正確的 Azure 訂閱完成驗證
+部署必須支援 Responses 和 File Search。應用程式只會上載提供的 `document.md`，等候索引編製完成，然後查詢其建立的版本。程式會嘗試刪除該版本、向量儲存區和已上載的檔案，並在 `finally`中執行。如果執行程序中斷，請檢查專案中是否有殘留項目。
 
-## 📊 企業 RAG 模式
+## 📊 企業級 RAG 模式
 
 ### 文件管理模式
-- <strong>批次上傳</strong>：高效處理大型文件集合
-- <strong>增量更新</strong>：實時文件新增與修改
-- <strong>版本控制</strong>：文件版本管理與變更追蹤
-- <strong>元資料管理</strong>：豐富文件屬性與分類法
+- <strong>大量上載</strong>: 有效處理大量文件集合
+- <strong>增量更新</strong>: 即時新增及修改文件
+- <strong>版本控制</strong>: 文件版本管理與變更追蹤
+- <strong>中繼資料管理</strong>: 豐富的文件屬性與分類架構
 
 ### 搜尋與檢索模式
-- <strong>混合搜尋</strong>：結合語義與關鍵字搜尋以達最佳效果
-- <strong>多面向搜尋</strong>：多維度過濾與分類
-- <strong>相關度調整</strong>：符合領域需求的客製化評分演算法
-- <strong>結果排序</strong>：結合商業邏輯的進階排序
+- <strong>混合搜尋</strong>: 結合語義搜尋與關鍵字搜尋，以取得最佳結果
+- <strong>分面搜尋</strong>: 多維度篩選與分類
+- <strong>相關性調校</strong>: 針對領域需求自訂評分演算法
+- <strong>結果排名</strong>: 整合業務邏輯的進階排名
 
 ### 安全模式
-- <strong>文件級安全</strong>：針對每個文件的細緻存取控制
-- <strong>資料分類</strong>：自動敏感度標示與保護
-- <strong>稽核追蹤</strong>：所有 RAG 操作的完整記錄
-- <strong>隱私保護</strong>：個人識別資訊偵測與遮罩功能
+- <strong>文件層級安全性</strong>: 以文件為單位的精細存取控制
+- <strong>資料分類</strong>: 自動敏感度標籤與保護
+- <strong>稽核追蹤</strong>: 全面記錄所有 RAG 作業
+- <strong>私隱保護</strong>: PII 偵測與遮蔽功能
 
-## 🔒 企業安全功能
+## 🔒 企業級安全功能
 
-### 身份驗證與授權
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### 驗證與授權
+`AIProjectClient` 會使用您的 Azure CLI 身分識別。能否建立代理程式或讀取已上載檔案，取決於專案角色指派，而非提示中的指示。
 
 ### 資料保護
-- <strong>加密</strong>：文件與搜尋索引的端到端加密
-- <strong>存取控制</strong>：與 Azure AD 整合的使用者與群組權限
-- <strong>資料所在地</strong>：合規所需的地理資料位置控管
-- <strong>備份與復原</strong>：自動化備份與災難復原能力
+- <strong>加密</strong>: 為文件和搜尋索引提供端對端加密
+- <strong>存取控制</strong>: 整合 Microsoft Entra ID，以管理使用者和群組權限
+- <strong>資料駐留</strong>: 符合規範要求的地理位置資料控制
+- <strong>備份與復原</strong>: 自動備份和災難復原功能
 
-## 📈 效能優化
+## 📈 效能最佳化
 
 ### 非同步處理模式
 ```csharp
@@ -139,81 +128,81 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### 記憶體管理
-- <strong>串流處理</strong>：處理大型文件無記憶體問題
-- <strong>資源池化</strong>：高效重複利用昂貴資源
-- <strong>垃圾回收</strong>：優化的記憶體分配模式
-- <strong>連線管理</strong>：正確的 Azure 服務連線生命週期
+- <strong>串流處理</strong>: 處理大型文件時避免記憶體問題
+- <strong>資源集區</strong>: 有效重用成本高昂的資源
+- <strong>垃圾回收</strong>: 最佳化記憶體配置模式
+- <strong>連線管理</strong>: 妥善管理 Azure 服務連線的生命週期
 
 ### 快取策略
-- <strong>查詢快取</strong>：快取常執行搜尋
-- <strong>文件快取</strong>：熱點文件的記憶體內快取
-- <strong>索引快取</strong>：優化的向量索引快取
-- <strong>結果快取</strong>：智能快取生成的回應
+- <strong>查詢快取</strong>: 快取經常執行的搜尋
+- <strong>文件快取</strong>: 為熱門文件進行記憶體內快取
+- <strong>索引快取</strong>: 最佳化向量索引快取
+- <strong>結果快取</strong>: 智能快取生成的回應
 
-## 📊 企業使用案例
+## 📊 企業級應用案例
 
 ### 知識管理
-- **企業 Wiki**：跨公司知識庫的智慧搜尋
-- <strong>政策與程序</strong>：自動化合規與程序指導
-- <strong>培訓教材</strong>：智慧學習與發展輔助
-- <strong>研究資料庫</strong>：學術及研究論文分析系統
+- **企業內部 Wiki**: 在公司知識庫中進行智能搜尋
+- <strong>政策與程序</strong>: 自動提供合規及程序指引
+- <strong>培訓教材</strong>: 提供智能學習與發展協助
+- <strong>研究資料庫</strong>: 學術及研究論文分析系統
 
 ### 客戶支援
-- <strong>支援知識庫</strong>：自動化客服回應
-- <strong>產品文件</strong>：智慧產品資訊檢索
-- <strong>疑難排解指南</strong>：有上下文的問題解決輔助
-- <strong>問答系統</strong>：從文件集合動態生成 FAQ
+- <strong>支援知識庫</strong>: 自動生成客戶服務回應
+- <strong>產品文件</strong>: 智能檢索產品資訊
+- <strong>疑難排解指南</strong>: 提供情境式解決問題協助
+- <strong>常見問題系統</strong>: 根據文件集合動態生成常見問題
 
-### 規範合規
-- <strong>法律文件分析</strong>：合約及法律文件智慧分析
-- <strong>合規監控</strong>：自動化法規合規檢查
-- <strong>風險評估</strong>：基於文件的風險分析與報告
-- <strong>稽核支援</strong>：智慧文件發現以利稽核
+### 法規合規
+- <strong>法律文件分析</strong>: 合約及法律文件智能分析
+- <strong>合規監察</strong>: 自動檢查法規合規情況
+- <strong>風險評估</strong>: 根據文件進行風險分析與報告
+- <strong>稽核支援</strong>: 為稽核提供智能文件探索
 
-## 🚀 生產部署
+## 🚀 生產環境部署
 
-### 監控與可觀測性
-- **Application Insights**：詳細遙測與效能監控
-- <strong>自訂指標</strong>：業務特定的 KPI 追蹤與警示
-- <strong>分散式追蹤</strong>：跨服務的端到端請求追蹤
-- <strong>健康儀表板</strong>：即時系統健康與效能視覺化
+### 監察與可觀測性
+- **Application Insights**: 詳細遙測和效能監察
+- <strong>自訂指標</strong>: 追蹤及發出業務專屬 KPI 警示
+- <strong>分散式追蹤</strong>: 跨服務端對端追蹤要求
+- <strong>健康狀況儀表板</strong>: 即時呈現系統健康狀況與效能
 
-### 可擴充性與可靠性
-- <strong>自動擴充</strong>：依負載與效能指標自動調整規模
-- <strong>高可用性</strong>：多區域部署與故障轉移能力
-- <strong>負載測試</strong>：企業負載條件下的效能驗證
-- <strong>災難復原</strong>：自動備份與復原程序
+### 擴展性與可靠性
+- <strong>自動擴展</strong>: 根據負載和效能指標自動擴展
+- <strong>高可用性</strong>: 具備容錯移轉功能的多區域部署
+- <strong>負載測試</strong>: 在企業級負載條件下驗證效能
+- <strong>災難復原</strong>: 自動備份與復原程序
 
-準備好打造能大規模處理敏感文件的企業級 RAG 系統了嗎？讓我們一起架構智慧知識系統給企業使用！🏢📖✨
+準備好建構能夠大規模處理敏感文件的企業級 RAG 系統了嗎？讓我們為企業設計智能知識系統! 🏢📖✨
 
 ## 程式碼實作
 
-本課程的完整範例程式碼可在 `05-dotnet-agent-framework.cs` 取得。 
+[筆記本版本](./05-dotnet-agent-framework.ipynb) · [檔案式應用程式](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
-執行範例如下：
+執行範例：
 
 ```bash
-# 令腳本可執行（Linux/macOS）
+# Make the script executable (Linux/macOS)
 chmod +x 05-dotnet-agent-framework.cs
 
-# 執行 .NET 單檔應用程式
+# Run the .NET Single File App
 ./05-dotnet-agent-framework.cs
 ```
 
-或直接使用 `dotnet run`：
+或直接使用 `dotnet run` ：
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-程式碼示範：
+程式碼示範以下內容：
 
-1. <strong>套件安裝</strong>：安裝 Azure AI 代理所需的 NuGet 套件
-2. <strong>環境配置</strong>：載入 Microsoft Foundry 端點和模型設定
-3. <strong>文件上傳</strong>：上傳文件以作 RAG 處理
-4. <strong>向量存儲建立</strong>：建立用於語義搜尋的向量存儲
-5. <strong>代理設定</strong>：設定具檔案搜尋能力的 AI 代理
-6. <strong>查詢執行</strong>：對上傳文件執行查詢
+1. <strong>安裝套件</strong>: 安裝 Azure AI Agents 所需的 NuGet 套件
+2. <strong>環境設定</strong>: 載入 Microsoft Foundry 端點和模型設定
+3. <strong>文件上載</strong>: 上載文件以進行 RAG 處理
+4. <strong>建立向量儲存區</strong>: 建立供語義搜尋使用的向量儲存區
+5. <strong>代理程式設定</strong>: 設定具備檔案搜尋功能的 AI 代理程式
+6. <strong>執行查詢</strong>: 對已上載的文件執行查詢
 
 ---
 

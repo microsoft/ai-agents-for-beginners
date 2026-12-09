@@ -1,79 +1,79 @@
-[![如何設計優秀的 AI 代理](../../../translated_images/zh-TW/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![如何設計優良的 AI 代理程式](../../../translated_images/zh-TW/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(點擊上方圖片觀看本課程影片)_
+> _(點選上方圖片即可觀看本課程影片)_
 
 # 工具使用設計模式
 
-工具很有趣，因為它們讓 AI 代理具備更廣泛的能力範圍。代理不再只有一組有限的動作集合，而是透過添加工具，代理現在可以執行各種不同的動作。在本章中，我們將探討工具使用設計模式，該模式描述 AI 代理如何使用特定工具來達成其目標。
+工具很有意思，因為它們能讓 AI 代理程式具備更廣泛的能力。代理程式原本能執行的動作有限，但加入工具後，就能執行各式各樣的動作。本章將介紹工具使用設計模式，說明 AI 代理程式如何使用特定工具來達成目標。
 
-## 介紹
+## 簡介
 
-在這堂課中，我們的目標是回答以下問題：
+本課程將探討以下問題：
 
 - 什麼是工具使用設計模式？
-- 它適用於哪些使用案例？
-- 實現此設計模式需要哪些元素／構建模組？
-- 使用工具使用設計模式建立值得信賴的 AI 代理有哪些特別的考量？
+- 此模式適用於哪些使用情境？
+- 實作此設計模式需要哪些/元素與建構區塊？
+- 使用工具使用設計模式打造可信任的 AI 代理程式時，有哪些特別需要考量的事項？
 
 ## 學習目標
 
-完成本課程後，你將能：
+完成本課程後，您將能夠：
 
-- 定義工具使用設計模式及其目的。
-- 辨識適合應用工具使用設計模式的使用案例。
-- 理解實作此設計模式所需的關鍵元素。
-- 認識使用此設計模式確保 AI 代理可信賴性的考量因素。
+- 定義工具使用設計模式及其用途。
+- 找出適用工具使用設計模式的使用情境。
+- 了解實作此設計模式所需的關鍵元素。
+- 了解使用此設計模式的 AI 代理程式在確保可信任性方面的考量。
 
 ## 什麼是工具使用設計模式？
 
-<strong>工具使用設計模式</strong> 著重於給予大型語言模型（LLM）與外部工具互動的能力，以達成特定目標。工具是代理執行代碼以完成動作的程式。工具可以是簡單的函式，如計算機，或是調用第三方服務的 API 呼叫，如股價查詢或天氣預報。在 AI 代理的上下文中，工具設計為由代理在 <strong>模型生成的函式呼叫</strong> 後執行。
+「 <strong>工具使用設計模式</strong> 著重於賦予 LLM 與外部工具互動的能力，以達成特定目標。工具是代理程式可執行以採取行動的程式碼。工具可以是簡單的函式，例如計算機；也可以是呼叫第三方服務的 API，例如查詢股價或天氣預報。在 AI 代理程式的情境中，工具的設計目的是讓代理程式在收到 <strong>模型產生的函式呼叫</strong>.
 
-## 它適用於哪些使用案例？
+## 此模式適用於哪些使用情境？
 
-AI 代理可以利用工具完成複雜任務、檢索資訊或做出決策。工具使用設計模式常用於需要與外部系統動態互動的場景，如資料庫、網路服務或程式碼解譯器。此能力對多種使用案例都有幫助，包括：
+AI 代理程式可以運用工具完成複雜任務、擷取資訊或做出決策。工具使用設計模式常用於需要與外部系統動態互動的情境，例如資料庫、Web 服務或程式碼直譯器。這項能力適用於多種不同的使用情境，包括：
 
-- **動態資訊檢索：** 代理可以查詢外部 API 或資料庫以獲取最新資料（例如，查詢 SQLite 資料庫做資料分析、取得股價或天氣資訊）。
-- **程式碼執行與解譯：** 代理可執行程式碼或腳本以解數學問題、生成報告或執行模擬。
-- **工作流程自動化：** 透過整合排程工具、電子郵件服務或資料管線，自動化重複或多步驟工作流程。
-- **客戶支持：** 代理可與 CRM 系統、問題單平台或知識庫互動，以解決用戶問題。
-- **內容生成與編輯：** 代理可利用文法檢查器、文本摘要器或內容安全評估工具協助內容創作工作。
+- **動態擷取資訊:** 代理程式可以查詢外部 API 或資料庫，以取得最新資料 (例如，查詢 SQLite 資料庫以進行資料分析、取得股價或天氣資訊).
+- **程式碼執行與解讀:** 代理程式可以執行程式碼或指令碼，以解決數學問題、產生報告或進行模擬。
+- **工作流程自動化:** 透過整合工作排程器、電子郵件服務或資料管線等工具，自動化重複性或多步驟的工作流程。
+- **客戶支援:** 代理程式可以與 CRM 系統、票務平台或知識庫互動，以解決使用者的問題。
+- **內容產生與編輯:** 代理程式可以運用文法檢查器、文字摘要工具或內容安全評估工具等，協助完成內容創作工作。
 
-## 實現工具使用設計模式需要哪些元素／構建模組？
+## 實作工具使用設計模式所需的元素/／建構區塊有哪些？
 
-這些構建模組使 AI 代理能執行廣泛的任務。以下是實現工具使用設計模式所需的關鍵元素：
+這些建構區塊讓 AI 代理程式能執行各式各樣的工作。接下來看看實作工具使用設計模式所需的關鍵元素：
 
-- **函式／工具 Schema**：可用工具的詳細定義，包括函式名稱、用途、必要參數和預期輸出。這些 Schema 使 LLM 能了解可用工具並構造有效請求。
+- **函式/工具結構描述**: 可用工具的詳細定義，包括函式名稱、用途、必要參數及預期輸出。這些結構描述可讓 LLM 了解有哪些工具可用，以及如何建構有效的要求。
 
-- <strong>函式執行邏輯</strong>：根據使用者意圖與對話情境決定何時呼叫工具。這可能包含規劃模組、路由機制或決策條件來動態決定工具使用。
+- <strong>函式執行邏輯</strong>: 根據使用者意圖和對話情境，管理工具的呼叫方式與時機。這可能包括規劃器模組、路由機制或條件流程，以動態決定工具的使用方式。
 
-- <strong>訊息處理系統</strong>：管理使用者輸入、LLM 回應、工具呼叫及工具輸出之間對話流程的組件。
+- <strong>訊息處理系統</strong>: 管理使用者輸入、LLM 回應、工具呼叫和工具輸出之間對話流程的元件。
 
-- <strong>工具整合框架</strong>：連接代理與各式工具的基礎設施，無論是簡單函式或複雜外部服務。
+- <strong>工具整合架構</strong>: 將代理程式連接至各種工具的基礎架構，無論這些工具是簡單的函式還是複雜的外部服務。
 
-- <strong>錯誤處理與驗證</strong>：處理工具執行失敗、參數驗證及管理非預期回應的機制。
+- <strong>錯誤處理與驗證</strong>: 用於處理工具執行失敗、驗證參數及管理非預期回應的機制。
 
-- <strong>狀態管理</strong>：追蹤對話上下文、先前工具互動及持久資料，以確保多回合互動中資料一致性。
+- <strong>狀態管理</strong>: 追蹤對話情境、先前的工具互動和持續性資料，以確保多輪互動的一致性。
 
-接著，我們將更詳細地探討函式／工具呼叫。
+接下來，讓我們深入了解/函式／工具呼叫。
  
-### 函式／工具呼叫
+### 函式/／工具呼叫
 
-函式呼叫是我們讓大型語言模型（LLM）與工具互動的主要方式。你常會看到「函式」與「工具」交替使用，因為「函式」（可重用的程式碼區塊）就是代理用來執行任務的「工具」。為了呼叫函式程式碼，LLM 必須根據使用者請求與函式描述進行比對。為此，我們會將包含所有可用函式描述的 schema 傳送給 LLM。LLM 再選擇最適合的函式，並回傳其名稱與參數。接著呼叫該函式，函式回應會送回 LLM，LLM 利用這些資訊回覆使用者請求。
+函式呼叫是讓大型語言模型 (（LLM）) 與工具互動的主要方式。您常會看到「函式」和「工具」交替使用，因為「函式」是 (可重複使用的程式碼區塊，) 也就是代理程式用來執行工作的「工具」。若要呼叫函式的程式碼，LLM 必須比對使用者的要求與函式說明。為此，我們會將包含所有可用函式說明的結構描述傳送給 LLM。接著，LLM 會為該工作選出最合適的函式，並傳回其名稱和引數。系統會呼叫選定的函式，再將其回應傳回 LLM；LLM 會運用這些資訊來回應使用者的要求。
 
-開發者若要為代理實作函式呼叫，需要：
+開發人員若要為代理程式實作函式呼叫，需要準備：
 
 1. 支援函式呼叫的 LLM 模型
-2. 包含函式描述的 schema
-3. 每個函式的實作程式碼
+2. 包含函式說明的結構描述
+3. 每個所述函式的程式碼
 
-讓我們用取得城市當前時間的範例說明：
+以下以取得某個城市的目前時間為例，說明整個流程：
 
-1. **初始化支援函式呼叫的 LLM：**
+1. **初始化支援函式呼叫的 LLM:**
 
-    並非所有模型都支援函式呼叫，因此要確定你使用的 LLM 支援此功能。     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> 支援函式呼叫。我們可以從對 Azure OpenAI **回應 API** (穩定版 `/openai/v1/` 端點—不需要 `api_version`) 建立 OpenAI 客戶端開始。
+    並非所有模型都支援函式呼叫，因此請務必確認您使用的 LLM 支援此功能。     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> 支援函式呼叫。我們可以先初始化 OpenAI 用戶端，並連接至 Azure OpenAI 的 **Responses API** (穩定的 `/openai/v1/` 端點，不 `api_version` 需要). 
 
     ```python
-    # 初始化 Azure OpenAI 的 OpenAI 用戶端（回應 API，v1 端點）
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
     client = OpenAI(
         base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
         api_key=os.environ["AZURE_OPENAI_API_KEY"],
@@ -81,13 +81,13 @@ AI 代理可以利用工具完成複雜任務、檢索資訊或做出決策。�
     deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **建立函式 Schema**：
+1. <strong>建立函式結構描述</strong>:
 
-    接著定義一份 JSON schema，包含函式名稱、函式功能描述，以及函式參數的名稱與描述。
-    再將該 schema 與使用者想查詢舊金山市時間的請求一併傳給先前建立的客戶端。需要注意的是，返回的是 <strong>一個工具呼叫</strong>，而不是問題的最終答案。前面提到，LLM 會回傳它為此任務選擇的函式名稱和將傳入的參數。
+    接下來，我們會定義 JSON 結構描述，其中包含函式名稱、函式用途說明，以及函式參數的名稱和說明。
+    然後，我們會將此結構描述與使用者要求（查詢舊金山的時間）一併傳遞給先前建立的用戶端。請注意，傳回的內容是 **工具呼叫，** 而 <strong>不是</strong> 問題的最終答案。如前所述，LLM 會傳回所選函式的名稱，以及要傳遞給該函式的引數。
 
     ```python
-    # 函式說明供模型閱讀（回應 API 扁平工具格式）
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
@@ -109,10 +109,10 @@ AI 代理可以利用工具完成複雜任務、檢索資訊或做出決策。�
    
     ```python
   
-    # 初始用戶訊息
+    # Initial user message
     messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-    # 第一次 API 呼叫：請模型使用該函式
+    # First API call: Ask the model to use the function
     response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -121,8 +121,8 @@ AI 代理可以利用工具完成複雜任務、檢索資訊或做出決策。�
         store=False,
     )
 
-    # Responses API 在 response.output 中以 function_call 項目返回工具呼叫。
-    # 將它們附加到對話中，讓模型在下一輪擁有完整的上下文。
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
     messages += response.output
 
     print("Model's response:")
@@ -135,10 +135,10 @@ AI 代理可以利用工具完成複雜任務、檢索資訊或做出決策。�
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **執行任務的函式程式碼：**
+1. **執行任務所需的函式程式碼:**
 
-    現在 LLM 已選擇需要執行的函式，需實作並執行該函式程式碼來完成任務。
-    我們可以使用 Python 實作取得當前時間，並且需撰寫程式碼從 response_message 中抽取名稱與參數來取得最終結果。
+    LLM 選好要執行的函式後，接著就要實作並執行負責完成該任務的程式碼。
+    我們可以用 Python 實作取得目前時間的程式碼。此外，我們還需要撰寫程式碼，從 response_message 中擷取名稱和引數，以取得最終結果。
 
     ```python
       def get_current_time(location):
@@ -160,7 +160,7 @@ AI 代理可以利用工具完成複雜任務、檢索資訊或做出決策。�
     ```
 
      ```python
-    # 處理函數呼叫
+    # Handle function calls
     tool_calls = [item for item in response.output if item.type == "function_call"]
     if tool_calls:
         for tool_call in tool_calls:
@@ -172,7 +172,7 @@ AI 代理可以利用工具完成複雜任務、檢索資訊或做出決策。�
                     location=function_args.get("location")
                 )
 
-                # 以 function_call_output 項目回傳工具結果
+                # Return the tool result as a function_call_output item
                 messages.append({
                     "type": "function_call_output",
                     "call_id": tool_call.call_id,
@@ -181,7 +181,7 @@ AI 代理可以利用工具完成複雜任務、檢索資訊或做出決策。�
     else:
         print("No tool calls were made by the model.")
 
-    # 第二次 API 呼叫：從模型取得最終回應
+    # Second API call: Get the final response from the model
     final_response = client.responses.create(
         model=deployment_name,
         input=messages,
@@ -198,22 +198,22 @@ AI 代理可以利用工具完成複雜任務、檢索資訊或做出決策。�
       The current time in San Francisco is 09:24 AM.
      ```
 
-函式呼叫是大部分（如果不是全部）代理工具使用設計的核心，但從零實作有時較具挑戰性。
-如同我們在[第 2 課](../../../02-explore-agentic-frameworks)所學，代理框架為我們提供了預建的構建模組來實作工具使用。
+函式呼叫是大多數（甚至所有）代理程式工具使用設計的核心，但有時從頭開始實作可能頗具挑戰性。
+正如我們在 [第 2 課](../../../02-explore-agentic-frameworks) 中所學，代理程式框架提供預先建置的建構區塊，讓我們能實作工具使用功能。
  
-## 使用代理框架的工具使用範例
+## 使用代理程式框架的工具使用範例
 
-以下是使用不同代理框架實作工具使用設計模式的一些範例：
+以下是使用不同代理程式框架實作工具使用設計模式的範例：
 
-### 微軟代理框架
+### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">微軟代理框架</a> 是一個用於建構 AI 代理的開源框架。它簡化了函式呼叫的過程，讓你可以使用 `@tool` 裝飾器將 Python 函式定義為工具。框架會處理模型與程式碼間的雙向通訊，並透過 `FoundryChatClient` 提供像是檔案搜尋、程式碼解譯等預建工具的存取。
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> 是一個用於建置 AI 代理程式的開放原始碼 AI 框架。您可以將工具定義為 Python 函式，並使用 `@tool` 裝飾器，簡化函式呼叫的流程。此框架會處理模型與程式碼之間的往返通訊，也能透過 `FoundryChatClient`.
 
-下圖說明了使用微軟代理框架的函式呼叫流程：
+下圖說明使用 Microsoft Agent Framework 進行函式呼叫的流程：
 
-![函式呼叫流程](../../../translated_images/zh-TW/functioncalling-diagram.a84006fc287f6014.webp)
+![函式呼叫](../../../translated_images/zh-TW/functioncalling-diagram.a84006fc287f6014.webp)
 
-在微軟代理框架中，工具定義為帶有裝飾器的函式。我們能用 `@tool` 裝飾器將先前的 `get_current_time` 函式轉為工具。框架會自動序列化函式及其參數，並建立送往 LLM 的 schema。
+在 Microsoft Agent Framework 中，工具是以裝飾過的函式定義。我們可以使用 `get_current_time` 裝飾器，將先前看到的 `@tool` 函式轉換成工具。此框架會自動序列化函式及其參數，建立要傳送給 LLM 的結構描述。
 
 ```python
 import os
@@ -226,23 +226,23 @@ def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# 建立客戶端
+# Create the client
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# 建立代理並使用該工具執行
+# Create an agent and run with the tool
 agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
 
 #### 來自 MCP 伺服器的工具
 
-工具不必是您自己程式碼中的函式。支援 Model Context Protocol (MCP，詳見 [第 11 課](../11-agentic-protocols/README.md)) 的伺服器會發佈其工具及其結構描述，框架可以像序列化已加上裝飾器的函式一樣載入它們。`MCPStreamableHTTPTool` 透過 HTTP 連接此類伺服器，讀取工具結構描述，並將它們與任何本地工具一起提供給模型。
+工具不一定要是您自己程式碼中的函式。使用 Model Context Protocol (（MCP；第 [11 課](../11-agentic-protocols/README.md)) 介紹）的伺服器會連同結構描述一併發布其工具，而此框架載入這些工具的方式，與序列化裝飾過的函式相同。 `MCPStreamableHTTPTool` 會透過 HTTP 連線至這類伺服器、讀取工具結構描述，並將這些工具與任何本機工具一併提供給模型。
 
-以下範例使用由 <a href="https://keenable.ai" target="_blank">Keenable</a> 託管的網路搜尋伺服器。它可免費使用，不需帳號或 API 金鑰（每個 IP 的請求有速率限制），因此您唯一需要的憑證是模型的憑證。與任何遠端工具一樣，模型撰寫的查詢會被送到該伺服器。
+以下範例使用由 <a href="https://keenable.ai" target="_blank">Keenable</a>託管的網頁搜尋伺服器。無須帳戶或 API 金鑰即可免費使用 (；但每個 IP 位址的要求數量設有速率限制)，因此您唯一需要提供的憑證就是模型的憑證。與任何遠端工具一樣，模型撰寫的查詢會傳送至該伺服器。
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,103 +263,71 @@ async with web_search:
     print(response.text)
 ```
 
-該伺服器發佈兩個工具，分別是 `search_web_pages` 與 `fetch_page_content`。當問題需要即時資訊時，模型會呼叫 `search_web_pages`，取得標題、網址和文字摘要，然後根據它們撰寫答案，這與上面 `get_current_time` 範例中的流程相同。
+該伺服器發布了兩個工具： `search_web_pages` 以及 `fetch_page_content`。當問題需要最新資訊時，模型會呼叫 `search_web_pages`，取得標題、URL 和文字摘要，並據此撰寫答案；這與 `get_current_time` 上方範例的流程相同。
   
-### 微軟 Foundry 代理服務
+### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">微軟 Foundry 代理服務</a> 是較新的代理框架，旨在協助開發者安全地建置、部署及擴充高品質且可延展的 AI 代理，無需管理底層計算與儲存資源。它在企業應用中特別有用，因為是完全受管理服務且具企業級安全性。
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) 是一項受控服務，而非另一個代理程式框架。工具的執行位置很重要：Foundry 會執行 Code Interpreter 等託管工具，而自訂函式呼叫則必須由您的應用程式執行，並回傳結果。對話可以儲存跨輪次的歷程記錄；不需要使用傳統的 thread/run API。
 
-與直接使用 LLM API 發展相較，微軟 Foundry 代理服務有以下優勢：
+想像 Contoso 的一位銷售分析師。本機函式可以擷取經授權的銷售數據，接著由託管工具分析這些數據，而不必在分析師的工作站上執行模型產生的程式碼。
 
-- 自動函式呼叫 — 不必手動解析工具呼叫、執行工具及處理回應，這些作業現由伺服器端完成
-- 安全管理的資料 — 不必管理自己的對話狀態，可依賴 threads 儲存所有必要資訊
-- 現成工具 — 可使用來訪問資料來源的工具，如 Bing、Azure AI Search 和 Azure Functions。
+![代理程式服務實際運作](../../../translated_images/zh-TW/agent-service-in-action.34fb465c9a84659e.webp)
 
-微軟 Foundry 代理服務的工具可分為兩類：
+以下範例使用合成數據，單獨展示分析步驟。此範例直接呼叫專案的 Responses API，並未建立持續性代理程式。 [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) 需要使用支援的模型和區域，並可能產生額外的容器費用。此功能 <strong>並非</strong> 課程筆記本的必要項目。
 
-1. 知識工具：
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">利用 Bing Search 進行根據檢索</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">檔案搜尋</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI 搜尋</a>
-
-2. 行動工具：
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">函式呼叫</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">程式碼解譯器</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI 定義工具</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-此代理服務允許我們將這些工具一起作為一個 `toolset` 使用，並使用 `threads` 追蹤特定對話的訊息歷史。
-
-假設你是 Contoso 公司的銷售代理，想開發一個可以回答銷售數據問題的對話代理。
-
-下圖說明如何使用微軟 Foundry 代理服務分析銷售數據：
-
-![代理服務運作示意圖](../../../translated_images/zh-TW/agent-service-in-action.34fb465c9a84659e.webp)
-
-為了使用這些工具，我們可以建立客戶端並定義工具或工具組。實務上，我們可使用以下 Python 程式碼，LLM 將能根據使用者請求決定使用用戶自定函式 `fetch_sales_data_using_sqlite_query` 或預建的程式碼解譯器。
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query 函數，可在 fetch_sales_data_functions.py 檔案中找到。
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# 初始化工具集
-toolset = ToolSet()
-
-# 使用 fetch_sales_data_using_sqlite_query 函數初始化函數呼叫代理，並將其加入工具集
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# 初始化程式碼直譯工具並將其加入工具集。
-code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## 使用工具使用設計模式建立值得信賴的 AI 代理有哪些特別的考量？
+## 使用工具使用設計模式打造可信任的 AI 代理程式時，有哪些特別需要考量的事項？
 
-LLM 動態生成的 SQL 一般常見的擔憂是安全性，特別是 SQL 注入或惡意操作風險，例如刪除或破壞資料庫。這些擔憂雖合理，但可透過妥善設定資料庫存取權限有效緩解。大多數資料庫做法為設定為唯讀。像 PostgreSQL 或 Azure SQL 服務，應為應用程式分配唯讀（SELECT）角色。
+使用 LLM 動態產生 SQL 時，常見的疑慮是安全性，尤其是 SQL 插入攻擊，或刪除、竄改資料庫等惡意操作的風險。這些疑慮雖然合理，但只要妥善設定資料庫存取權限，就能有效降低風險。對大多數資料庫而言，這代表要將資料庫設定為唯讀。對於 PostgreSQL 或 Azure SQL 等資料庫服務，應將應用程式指派為唯讀的 (SELECT) 角色。
 
-在安全環境中執行應用程式可進一步強化保護。在企業場景中，資料通常從營運系統萃取並轉換到僅可讀取的資料庫或資料倉儲，並具備易於使用的 schema。此策略確保資料安全、效能與可存取性最佳化，且應用程式持有限制的唯讀權限。
+在安全的環境中執行應用程式，能進一步提升防護。在企業情境中，通常會將資料從作業系統擷取出來，轉換至具有易用結構描述的唯讀資料庫或資料倉儲。這種做法可確保資料安全、經過最佳化以提升效能與可存取性，並限制應用程式只能以唯讀方式存取資料。
 
 ## 範例程式碼
 
-- Python 範例：[Agent Framework](./code_samples/04-python-agent-framework.ipynb)
-- .NET 範例：[Agent Framework](./code_samples/04-dotnet-agent-framework.md)
+請完成 [Foundry 筆記本設定](../00-course-setup/README.md#verify-your-setup)。此 Python 筆記本使用本機工具函式，不需要遠端工具伺服器或模型 API 金鑰。
 
-## 對工具使用設計模式有更多問題嗎？
+- Python： [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
+- .NET： [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 與其他同學互動，參加辦公時間並獲得 AI 代理問題的解答。
+## 對工具使用設計模式還有其他疑問嗎？
 
-## 額外資源
+歡迎加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 與其他學習者交流、參加辦公時間，並為您的 AI 代理程式相關問題尋求解答。
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service 工作坊</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso 創意寫作多代理工作坊</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">微軟代理框架概覽</a>
+## 其他資源
 
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework 概觀</a>
 
-## 簡單測試這個代理（可選）
+## 測試此代理程式 (選用)
 
-在你學會在 [第16課](../16-deploying-scalable-agents/README.md) 部署代理後，你可以用 [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) 對本課的 `TravelToolAgent` 進行簡單測試（它是否仍然呼叫工具並回答？）。有關如何執行，請參考 [`tests/README.md`](../tests/README.md)。
+在您學會如何部署代理程式後（請參閱 [第 16 課](../16-deploying-scalable-agents/README.md)），可以對本課程的代理程式進行 `TravelToolAgent` (確認它是否仍會呼叫工具並回答問題？) 快速測試，方法是使用 [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json)。請參閱 [`tests/README.md`](../tests/README.md) 了解如何執行。
 
-## 前一課
+## 上一課
 
-[理解代理設計模式](../03-agentic-design-patterns/README.md)
+[了解代理式設計模式](../03-agentic-design-patterns/README.md)
 
 ## 下一課
 
-[代理 RAG](../05-agentic-rag/README.md)
+[代理式 RAG](../05-agentic-rag/README.md)
 
 ---
 
