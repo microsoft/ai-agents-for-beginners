@@ -1,53 +1,53 @@
-# Azure AI தேடல் அமைப்பு வழிகாட்டி
+# Foundry IQ (Azure AI Search) அமைவு வழிகாட்டி
 
-இந்த வழிகாட்டி Azure போர்டலை பயன்படுத்தி Azure AI தேடலை அமைக்க உதவும். உங்கள் Azure AI தேடல் சேவையை உருவாக்கி அமைக்க கீழ்க்காணும் படிகளை பின்பற்றவும்.
+இந்த வழிகாட்டி, பாடநெறியின் நேரடித் தேடல் எடுத்துக்காட்டுகளுக்காக Azure AI Search சேவை மற்றும் குறியீட்டை அமைக்கிறது. தற்போதைய தயாரிப்புப் பெயர் **Foundry IQ (Azure AI Search)**. நிர்வகிக்கப்படும் Foundry முகவர் கருவியாக ஒரு குறியீட்டை இணைப்பது தனியான ஒருங்கிணைப்பாகும்; [Foundry IQ கருவி வழிகாட்டியைப்](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search) பார்க்கவும்.
 
-## தேவையான முன்கூட்டல்கள்
+## முன்தேவைகள்
 
-நீங்கள் தொடங்குவதற்கு முன், கீழ்காணும் விஷயங்களை உறுதிசெய்க:
+தொடங்குவதற்கு முன், பின்வருவன உங்களிடம் உள்ளதை உறுதிப்படுத்தவும்:
 
-- ஒரு Azure சந்தா. உங்களிடம் Azure சந்தா இல்லையெனில், [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) இல் ஒரு இலவச கணக்கை உருவாக்கலாம்.
+- Azure சந்தா. உங்களிடம் Azure சந்தா இல்லையெனில், [Azure இலவசக் கணக்கு](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) பக்கத்தில் இலவசக் கணக்கை உருவாக்கலாம்.
 
-## படி 1: Azure சேமிப்பு கணக்கை உருவாக்கவும்
+## படி 1: Azure Storage கணக்கை உருவாக்குதல்
 
-1. இந்த வழிகாட்டியை பின்பற்றவும், [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), புதிய Azure சேமிப்பு கணக்கை உருவாக்க.
-   **குறிப்பு**: சேமிப்பு கணக்கு வகை Standard General Purpose V2 ஆக இருக்கிறதா என்பதை உறுதிசெய்க.
+1. புதிய Azure Storage கணக்கை உருவாக்க, [Azure storage கணக்கை உருவாக்குதல்](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) என்ற இந்த வழிமுறையைப் பின்பற்றவும்.
+   **NOTE**: Storage கணக்கின் வகை Standard General Purpose V2 என்பதை உறுதிப்படுத்தவும்.
 
-## படி 2: Azure AI தேடல் சேவையை உருவாக்கவும்
+## படி 2: Foundry IQ (Azure AI Search) சேவையை உருவாக்குதல்
 
-1. [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691) இல் சைன் இன் செய்யவும்.
-2. இடது பக்க வழிசெலுத்தல் பகுதியில், **Create a resource** என்பதைக் கிளிக் செய்யவும்.
-3. தேடல் பெட்டியில் "Azure AI Search" என்று تایப் செய்து, முடிவுகளிலிருந்து **Azure AI Search** ஐத் தேர்ந்தெடுக்கவும்.
-4. **Create** பொத்தானை கிளிக் செய்க.
-5. **Basics** தாவலில் கீழ்க்காணும் தகவல்களை வழங்கவும்:
-   - **Subscription**: உங்கள் Azure சந்தாவை தேர்ந்தெடுக்கவும்.
-   - **Resource group**: புதிய resource குழுவை உருவாக்கவோ அல்லது ஏற்கனவே இருக்கும் ஒன்றை தேர்ந்தெடுக்கவோ செய்யவும்.
+1. [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691)-இல் உள்நுழையவும்.
+2. இடதுபுற வழிசெலுத்தல் பலகத்தில், **Create a resource** என்பதைக் கிளிக் செய்யவும்.
+3. தேடல் பெட்டியில் "Azure AI Search" எனத் தட்டச்சு செய்து, முடிவுகளின் பட்டியலில் இருந்து **Azure AI Search** என்பதைத் தேர்ந்தெடுக்கவும்.
+4. **Create** பொத்தானைக் கிளிக் செய்யவும்.
+5. **Basics** தாவலில், பின்வரும் தகவல்களை வழங்கவும்:
+   - **Subscription**: உங்கள் Azure சந்தாவைத் தேர்ந்தெடுக்கவும்.
+   - **Resource group**: புதிய வளக் குழுவை உருவாக்கவும் அல்லது ஏற்கெனவே உள்ள ஒன்றைத் தேர்ந்தெடுக்கவும்.
    - **Resource name**: உங்கள் தேடல் சேவைக்கான தனித்துவமான பெயரை உள்ளிடவும்.
-   - **Region**: உங்கள் பயனாளர்களுக்கு அருகிலுள்ள பிராந்தியத்தை தேர்ந்தெடுக்கவும்.
-   - **Pricing tier**: உங்கள் தேவைகளுக்கு ஏற்ப பொருந்தக்கூடிய ஒரு விலை தொகுதி தேர்வு செய்யவும். சோதனைக்கு இலவச தொகுதியுடன் தொடங்கலாம்.
-6. **Review + create** என்பதை கிளிக் செய்க.
-7. அமைப்புகளை பரிசீலனை செய்து **Create** ஐ கிளிக் செய்து தேடல் சேவையை உருவாக்கவும்.
+   - **Region**: உங்கள் பயனர்களுக்கு அருகிலுள்ள பிராந்தியத்தைத் தேர்ந்தெடுக்கவும்.
+   - **Pricing tier**: உங்கள் தேவைகளுக்கு ஏற்ற விலை அடுக்கைத் தேர்ந்தெடுக்கவும். சோதனைக்காக Free அடுக்கில் தொடங்கலாம்.
+6. **Review + create** என்பதைக் கிளிக் செய்யவும்.
+7. அமைப்புகளை மதிப்பாய்வு செய்து, தேடல் சேவையை உருவாக்க **Create** என்பதைக் கிளிக் செய்யவும்.
 
-## படி 3: Azure AI தேடலுடன் தொடக்கம்
+## படி 3: Foundry IQ (Azure AI Search) உடன் தொடங்குதல்
 
-1. உருவாக்கல் முடிந்தவுடன், Azure போர்டல் இல் உங்கள் தேடல் சேவைக்கு செல்லவும்.
-2. தேடல் சேவை முன்னோட்டப் பக்கத்தில் URL ஐ நகலெடுக்கவும். இது `https://<service-name>.search.windows.net` போன்றதாக இருக்கும்.
-3. **(பரிந்துரைக்கப்பட்டது)** Microsoft Entra ID (RBAC) மூலம் கீயில்லா அணுகலை வழிகாட்டி படி 4-ல் காட்டியபடி இயக்கவும் — எந்த விசை தேவையில்லை. இந்த வழிகாட்டியில் உள்ள மாதிரிகள் குறியீடுகளை உருவாக்க/புதுப்பிக்கவும், ஆவணங்களை பதிவேற்றவும் செய்கின்றன, அதற்கு **Search Service Contributor** மற்றும் **Search Index Data Contributor** உரிமைகள் (அல்லது விசை அடிப்படையிலான அங்கீகாரம் அவசியமாயினால், **primary admin key** — query key அல்ல) தேவையானவை. நீங்கள் RBAC பயன்படுத்த முடியாவிட்டால் மட்டுமே **Settings > Keys** பக்கத்தைக் குலையுங்கள் மற்றும் **primary admin key** ஐ நகலெடுக்கவும்.
-4. [Quickstart guide](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) பக்கத்தில் உள்ள படிகளை பின்பற்றி குறியீடு உருவாக்கி, தரவுகளை பதிவேற்று, தேடலை செயல்படுத்தவும்.
+1. வரிசைப்படுத்தல் முடிந்ததும், Azure portal-இல் உங்கள் தேடல் சேவைக்குச் செல்லவும்.
+2. தேடல் சேவையின் மேலோட்டப் பலகத்தில், URL-ஐ நகலெடுக்கவும். அது `https://<service-name>.search.windows.net` போல இருக்க வேண்டும்.
+3. **(பரிந்துரைக்கப்படுகிறது)** கீழே உள்ள படி 4-இல் காட்டப்பட்டுள்ளபடி, Microsoft Entra ID (RBAC) மூலம் விசையில்லா அணுகலை இயக்கவும் — விசை தேவையில்லை. இந்த வழிகாட்டியில் உள்ள எடுத்துக்காட்டுகள் குறியீடுகளை உருவாக்க/புதுப்பிக்கவும் ஆவணங்களைப் பதிவேற்றவும் செய்கின்றன; இவற்றுக்கு **Search Service Contributor** மற்றும் **Search Index Data Contributor** பங்குகள் தேவை (அல்லது, விசை அடிப்படையிலான அங்கீகாரத்திற்கு, **primary admin key** — query key அல்ல). உங்களால் RBAC-ஐப் பயன்படுத்த முடியாவிட்டால் மட்டுமே, **Settings > Keys** பலகத்தைத் திறந்து **primary admin key**-ஐ நகலெடுக்கவும்.
+4. குறியீட்டை உருவாக்கவும், தரவைப் பதிவேற்றவும், தேடலைச் செய்யவும் [விரைவு தொடக்க வழிகாட்டி](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) பக்கத்திலுள்ள படிகளைப் பின்பற்றவும்.
 
-## படி 4: Azure AI தேடல் கருவிகளை பயன்படுத்துதல்
+## படி 4: Azure AI Search கருவிகளைப் பயன்படுத்துதல்
 
-Azure AI தேடல் பல கருவிகளுடன் ஒருங்கிணைந்து உங்கள் தேடல் திறன்களை மேம்படுத்துகிறது. மேம்பட்ட கட்டமைப்புகள் மற்றும் செயல்பாட்டுக்கு Azure CLI, Python SDK, .NET SDK மற்றும் பிற கருவிகளை நீங்கள் பயன்படுத்தலாம்.
+உங்கள் தேடல் திறன்களை மேம்படுத்த Azure AI Search பல்வேறு கருவிகளுடன் ஒருங்கிணைகிறது. மேம்பட்ட உள்ளமைவுகள் மற்றும் செயல்பாடுகளுக்கு Azure CLI, Python SDK, .NET SDK மற்றும் பிற கருவிகளைப் பயன்படுத்தலாம்.
 
-### Azure CLI பயன்படுத்துதல்
+### Azure CLI-ஐப் பயன்படுத்துதல்
 
-1. [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) இல் உள்ள வழிமுறைகளை பின்பற்றி Azure CLI ஐ நிறுவவும்.
-2. கீழ்க்காணும் கட்டளையை பயன்படுத்தி Azure CLI இல் உள்நுழையவும்:
+1. [Azure CLI-ஐ நிறுவுதல்](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) என்பதில் உள்ள வழிமுறைகளைப் பின்பற்றி Azure CLI-ஐ நிறுவவும்.
+2. பின்வரும் கட்டளையைப் பயன்படுத்தி Azure CLI-இல் உள்நுழையவும்:
 
    ```bash
    az login
    ```
-3. **(பரிந்துரைக்கப்பட்டது) Microsoft Entra ID (RBAC) உடன் கீயில்லா அணுகலை இயக்கவும்:**
+3. **(பரிந்துரைக்கப்படுகிறது) Microsoft Entra ID (RBAC) மூலம் விசையில்லா அணுகலை இயக்கவும்:**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI தேடல் பல கருவிகளுடன் ஒருங�
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    RBAC இயற்றப்பட்டுள்ளதாக Python மற்றும் .NET SDK மாதிரிகள் கீழே உள்ள `DefaultAzureCredential` உடன் அங்கீகாரம் செய்கின்றன, இது உங்கள் `az login` Beard-ல் உள்ள அமர்வைப் பயன்படுத்துகிறது — எந்த நிர்வாக விசையும் தேவையில்லை. [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac) ஐ காணவும்.
+    RBAC இயக்கப்பட்டவுடன், கீழே உள்ள Python மற்றும் .NET SDK எடுத்துக்காட்டுகள் `DefaultAzureCredential` மூலம் அங்கீகரிக்கப்படும். இது உள்ளூர் மேம்பாட்டின்போது உங்கள் `az login` அமர்வைப் பயன்படுத்துகிறது — நிர்வாக விசை தேவையில்லை. [பங்குகளைப் பயன்படுத்தி Azure AI Search-உடன் இணைத்தல்](https://learn.microsoft.com/azure/search/search-security-rbac) என்பதைப் பார்க்கவும்.
 
-4. **(மறு வழி) விசை அடிப்படையிலான அங்கீகாரம்** — RBAC பயன்படுத்த முடியாவிட்டால் மட்டுமே நிர்வாக விசையை சேமிக்கவும்:
+4. **(மாற்று வழி) விசை அடிப்படையிலான அங்கீகாரம்** — உங்களால் RBAC-ஐப் பயன்படுத்த முடியாவிட்டால் மட்டுமே, நிர்வாக விசையையும் சேமிக்கவும்:
 
-#### Azure AI தேடல் அமைப்புக்கான Endpoint மற்றும் API விசையைக் சுற்றுப்புற மாறிலிகளாக சேமிக்கவும்.
+#### Azure AI Search நிகழ்வுக்கான endpoint மற்றும் API விசை இரண்டையும் சூழல் மாறிகளில் சேமிக்கவும்.
 
    * **zsh / bash**
      ```bash
@@ -77,15 +77,15 @@ Azure AI தேடல் பல கருவிகளுடன் ஒருங�
      $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
      ```
 
-### Python SDK உடன் பயன்படுத்துதல்
+### Python SDK-ஐப் பயன்படுத்துதல்
 
-1. Azure Cognitive Search கே்ளயண்ட் நூலகத்தையும் Azure Identity for Python ஐ நிறுவுக:
+1. Python-க்கான Azure Cognitive Search client library மற்றும் Azure Identity-ஐ நிறுவவும்:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. குறியீடு உருவாக்கவும் ஆவணங்களை பதிவேற்றவும் பின்வரும் Python குறியீட்டை பயன்படுத்தவும்:
+2. குறியீட்டை உருவாக்கவும் ஆவணங்களைப் பதிவேற்றவும் பின்வரும் Python குறியீட்டைப் பயன்படுத்தவும்:
 
     ```python
     import os
@@ -124,74 +124,29 @@ Azure AI தேடல் பல கருவிகளுடன் ஒருங�
     search_client.upload_documents(documents)
     ```
 
-### .NET SDK உடன் பயன்படுத்துதல்
+### .NET SDK-ஐப் பயன்படுத்துதல்
 
-1. குறியீடு உருவாக்கவும் ஆவணங்களை பதிவேற்றவும் பின்வரும் கட்டளையை இயக்கவும்:
+1. .NET 10 SDK-ஐக் கொண்டு, குறியீட்டை உருவாக்கவும் ஆவணங்களைப் பதிவேற்றவும் பின்வரும் கட்டளையை இயக்கவும்:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    கீழ்காணும் .NET மாதிரி `DefaultAzureCredential` பயன்படுத்துகிறது, இது உள்ளூரில் வளர்ச்சி செய்வதற்கான உள்நாட்டில் Azure CLI உள்நுழைவை `az login` இல் பயன்படுத்தக்கூடும்.
+    .NET எடுத்துக்காட்டு `DefaultAzureCredential`-ஐப் பயன்படுத்துகிறது; இது உள்ளூர் மேம்பாட்டின்போது `az login` வழியாக உங்கள் Azure CLI உள்நுழைவைப் பயன்படுத்தலாம்.
 
-2. `AzureSearch.cs` இன் .NET குறியீடு இதோ:
+2. நிர்ணயிக்கப்பட்ட தொகுப்புகள், குறியீட்டு ஸ்கீமா, ஆவணப் பதிவேற்றம் மற்றும் விருப்பமான விசை அடிப்படையிலான அங்கீகாரம் ஆகியவற்றுக்கு [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) என்பதைப் பார்க்கவும்.
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+மேலும் விரிவான தகவல்களுக்கு, பின்வரும் ஆவணங்களைப் பார்க்கவும்:
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
-
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
-
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-கூடுதல் விரிவான தகவலுக்கு பின்வரும் ஆவணங்களைப் பார்க்கவும்:
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [Foundry IQ (Azure AI Search) சேவையை உருவாக்குதல்](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Foundry IQ (Azure AI Search) உடன் தொடங்குதல்](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [முகவர்களுக்கான Foundry IQ (Azure AI Search) கருவி](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## முடிவுரை
 
-நீங்கள் Azure போர்டலை பயன்படுத்தி Azure AI தேடலை வெற்றிகரமாக அமைத்துள்ளீர்கள் மற்றும் ஒருங்கிணைந்த கருவிகளை பயன்படுத்தி உள்ளீர்கள். இப்போது, உங்கள் தேடல் தீர்வுகளை மேம்படுத்த Azure AI தேடலின் மேம்பட்ட அம்சங்கள் மற்றும் திறன்களை ஆராயலாம்.
+Azure portal மற்றும் ஒருங்கிணைந்த கருவிகளைப் பயன்படுத்தி Azure AI Search-ஐ வெற்றிகரமாக அமைத்துள்ளீர்கள். உங்கள் தேடல் தீர்வுகளை மேம்படுத்த, Azure AI Search-இன் மேலும் மேம்பட்ட அம்சங்களையும் திறன்களையும் இப்போது ஆராயலாம்.
 
-மேலதிக உதவிக்காக, [Azure Cognitive Search documentation](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691) ஐ அணுகவும்.
+மேலும் உதவிக்கு, [Foundry IQ (Azure AI Search) ஆவணங்களை](https://learn.microsoft.com/azure/search/) பார்வையிடவும்.
 
 ---
 

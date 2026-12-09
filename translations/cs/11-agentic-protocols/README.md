@@ -1,186 +1,191 @@
-# Používání agentních protokolů (MCP, A2A a NLWeb)
+# Používání agentických protokolů (MCP, A2A a NLWeb)
 
-[![Agentní protokoly](../../../translated_images/cs/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Agentické protokoly](../../../translated_images/cs/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Klikněte na obrázek výše pro zobrazení videa této lekce)_
+> _(Kliknutím na obrázek výše zobrazíte video této lekce)_
 
-S rostoucím využíváním AI agentů roste i potřeba protokolů, které zajišťují standardizaci, bezpečnost a podporu otevřené inovace. V této lekci si představíme 3 protokoly, které tuto potřebu naplňují – Model Context Protocol (MCP), Agent to Agent (A2A) a Natural Language Web (NLWeb).
+S rostoucím využíváním AI agentů roste i potřeba protokolů, které zajišťují standardizaci, zabezpečení a podporu otevřených inovací. V této lekci se zaměříme na 3 protokoly, které se snaží tuto potřebu naplnit – Model Context Protocol (MCP), Agent to Agent (A2A) a Natural Language Web (NLWeb).
 
 ## Úvod
 
 V této lekci se zaměříme na:
 
-• Jak **MCP** umožňuje AI agentům přístup k externím nástrojům a datům pro plnění úkolů uživatelů.
+• Jak **MCP** umožňuje AI agentům přistupovat k externím nástrojům a datům za účelem plnění úkolů uživatelů.
 
-• Jak **A2A** umožňuje komunikaci a spolupráci mezi různými AI agenty.
+•  Jak **A2A** umožňuje komunikaci a spolupráci mezi různými AI agenty.
 
-• Jak **NLWeb** přináší přirozené jazykové rozhraní na jakoukoli webovou stránku, což umožňuje AI agentům objevovat a interagovat s jejím obsahem.
+• Jak **NLWeb** přináší rozhraní v přirozeném jazyce na libovolné webové stránky a umožňuje AI agentům objevovat jejich obsah a pracovat s ním.
 
-## Cíle učení
+## Cíle výuky
 
-• **Identifikovat** hlavní účel a přínosy MCP, A2A a NLWeb v kontextu AI agentů.
+• **Určit** hlavní účel a přínosy MCP, A2A a NLWeb v kontextu AI agentů.
 
-• **Vysvětlit**, jak každý protokol usnadňuje komunikaci a interakci mezi LLM, nástroji a dalšími agenty.
+• **Vysvětlit**, jak jednotlivé protokoly usnadňují komunikaci a interakci mezi LLM, nástroji a dalšími agenty.
 
-• **Rozpoznat** odlišné role, které každý protokol hraje při tvorbě složitých agentních systémů.
+• **Rozpoznat** odlišné role, které jednotlivé protokoly hrají při vytváření komplexních agentických systémů.
 
 ## Model Context Protocol
 
-**Model Context Protocol (MCP)** je otevřený standard, který poskytuje standardizovaný způsob, jak aplikace mohou poskytovat kontext a nástroje LLM. To umožňuje „univerzální adaptér“ pro různé zdroje dat a nástroje, ke kterým se AI agenti mohou připojit konzistentním způsobem.
+**Model Context Protocol (MCP)** je otevřený standard, který aplikacím poskytuje standardizovaný způsob předávání kontextu a nástrojů modelům LLM. Umožňuje vytvořit „univerzální adaptér“ pro různé zdroje dat a nástroje, ke kterým se AI agenti mohou připojit jednotným způsobem.
 
-Podívejme se na komponenty MCP, výhody oproti přímému používání API a příklad, jak mohou AI agenti používat MCP server.
+Podíváme se na součásti MCP, jeho výhody ve srovnání s přímým použitím API a na příklad toho, jak mohou AI agenti využívat server MCP.
 
-### Hlavní komponenty MCP
+### Základní součásti MCP
 
-MCP funguje na **klient-server architektuře** a hlavní komponenty jsou:
+MCP funguje na **architektuře klient-server** a jeho hlavními součástmi jsou:
 
-• **Hostitelé** jsou LLM aplikace (například kódovací editor jako VSCode), které zahajují připojení k MCP serveru.
+• **Hostitelé** jsou aplikace LLM (například editor kódu jako VSCode), které zahajují připojení k serveru MCP.
 
-• **Klienti** jsou komponenty uvnitř hostitelské aplikace, které udržují jedno-na-jedno připojení k serverům.
+• **Klienti** jsou součásti hostitelské aplikace, které udržují připojení jedna ku jedné k serverům.
 
-• **Servery** jsou lehké programy, které zpřístupňují specifické schopnosti.
+• **Servery** jsou odlehčené programy, které zpřístupňují konkrétní funkce.
 
-Součástí protokolu jsou tři základní primitivy, což jsou schopnosti MCP serveru:
+Součástí protokolu jsou tři základní primitiva, tedy funkce serveru MCP:
 
-• **Nástroje**: Jsou to samostatné akce nebo funkce, které může AI agent zavolat k provedení úkolu. Například meteorologická služba může zpřístupnit nástroj „získat počasí“ nebo e-commerce server nástroj „koupit produkt“. MCP servery zveřejňují jméno, popis a vstupní/výstupní schéma každého nástroje ve svém seznamu schopností.
+• **Nástroje**: Jedná se o samostatné akce nebo funkce, které může AI agent zavolat a provést tak nějakou činnost. Služba počasí může například zpřístupnit nástroj „získat počasí“ a server elektronického obchodu nástroj „koupit produkt“. Servery MCP ve výčtu svých funkcí uvádějí název, popis a vstupní/výstupní schéma každého nástroje.
 
-• **Zdroje**: Jsou to datové položky nebo dokumenty pouze pro čtení, které MCP server může poskytovat, a klienti je mohou na vyžádání získat. Příklady zahrnují obsah souborů, záznamy databází nebo log soubory. Zdroje mohou být textové (např. kód nebo JSON) nebo binární (např. obrázky nebo PDF).
+• **Zdroje**: Jedná se o položky dat nebo dokumenty pouze pro čtení, které může server MCP poskytovat a klienti si je mohou na vyžádání načíst. Příkladem je obsah souborů, záznamy v databázi nebo soubory protokolů. Zdroje mohou být textové (například kód nebo JSON) nebo binární (například obrázky nebo soubory PDF).
 
-• **Předvolby (Prompts)**: Jsou to předdefinované šablony, které poskytují navrhované výzvy, což umožňuje složitější pracovní toky.
+• **Výzvy**: Jedná se o předdefinované šablony, které nabízejí doporučené výzvy a umožňují tak vytvářet komplexnější pracovní postupy.
 
 ### Výhody MCP
 
-MCP nabízí významné výhody pro AI agenty:
+MCP přináší AI agentům významné výhody:
 
-• **Dynamické objevování nástrojů**: Agenti mohou dynamicky získat seznam dostupných nástrojů ze serveru spolu s popisy jejich funkcí. To kontrastuje s tradičními API, která často vyžadují statické programování pro integrace, což znamená, že jakákoli změna API vyžaduje úpravu kódu. MCP nabízí přístup „integrace jednou“, což vede k větší adaptabilitě.
+• **Dynamické vyhledávání nástrojů**: Agenti mohou dynamicky získávat seznam dostupných nástrojů ze serveru spolu s popisy jejich funkcí. To se liší od tradičních API, která často vyžadují statické naprogramování integrací, takže každá změna API vyžaduje aktualizaci kódu. MCP nabízí přístup „integrujte jednou“, který přináší větší přizpůsobivost.
 
-• **Interoperabilita napříč LLM**: MCP funguje s různými LLM, poskytuje flexibilitu v přepínání modelů pro lepší výkon.
+• **Interoperabilita napříč modely LLM**: MCP funguje s různými modely LLM a umožňuje flexibilně měnit základní modely a vyhodnocovat, které podávají lepší výsledky.
 
-• **Standardizovaná bezpečnost**: MCP zahrnuje standardní autentizační metodu, která zlepšuje škálovatelnost při přidávání přístupu k dalším MCP serverům. To je jednodušší než správa různých klíčů a typů autentizace pro různá tradiční API.
+• **Standardizované zabezpečení**: MCP obsahuje standardní metodu ověřování, což usnadňuje rozšiřování při přidávání přístupu k dalším serverům MCP. Je to jednodušší než spravovat různé klíče a typy ověřování pro různá tradiční API.
 
 ### Příklad MCP
 
-![MCP Diagram](../../../translated_images/cs/mcp-diagram.e4ca1cbd551444a1.webp)
+![Diagram MCP](../../../translated_images/cs/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Představte si, že uživatel chce rezervovat let pomocí AI asistenta založeného na MCP.
+Představte si, že si uživatel chce pomocí AI asistenta využívajícího MCP rezervovat let.
 
-1. **Připojení**: AI asistent (MCP klient) se připojí k MCP serveru letecké společnosti.
+1. **Připojení**: AI asistent (klient MCP) se připojí k serveru MCP, který poskytuje letecká společnost.
 
-2. **Objevování nástrojů**: Klient se zeptá MCP serveru letecké společnosti: „Jaké nástroje máte k dispozici?“ Server odpoví nástroji jako „vyhledat lety“ a „rezervovat lety“.
+2. **Vyhledání nástrojů**: Klient se serveru MCP letecké společnosti zeptá: „Jaké nástroje máte k dispozici?“ Server odpoví nástroji, jako jsou „vyhledat lety“ a „rezervovat lety“.
 
-3. **Volání nástroje**: Poté požádáte AI asistenta: „Prosím, vyhledej let z Portlandu do Honolulu.“ AI asistent využívající svůj LLM zjistí, že musí zavolat nástroj „vyhledat lety“ a předá relevantní parametry (odlet, cíl) MCP serveru.
+3. **Vyvolání nástroje**: Poté požádáte AI asistenta: „Vyhledej prosím let z Portlandu do Honolulu.“ AI asistent pomocí svého modelu LLM zjistí, že potřebuje zavolat nástroj „vyhledat lety“, a předá serveru MCP příslušné parametry (místo odletu, cílovou destinaci).
 
-4. **Provedení a odpověď**: MCP server fungující jako obal provede skutečný hovor do interního rezervačního API letecké společnosti. Poté přijme informace o letu (např. ve formátu JSON) a odešle je zpět AI asistentovi.
+4. **Provedení a odpověď**: Server MCP funguje jako obal a provede skutečné volání interního rezervačního API letecké společnosti. Poté přijme informace o letu (například data ve formátu JSON) a odešle je zpět AI asistentovi.
 
-5. **Další interakce**: AI asistent zobrazí možnosti letu. Po výběru letu může asistent zavolat nástroj „rezervovat let“ na stejném MCP serveru a dokončit rezervaci.
+5. **Další interakce**: AI asistent zobrazí možnosti letů. Jakmile jeden vyberete, asistent může na stejném serveru MCP zavolat nástroj „rezervovat let“ a rezervaci dokončit.
 
-## Agent-to-Agent protokol (A2A)
+## Protokol Agent-to-Agent (A2A)
 
-Zatímco MCP se zaměřuje na připojení LLM k nástrojům, **Agent-to-Agent (A2A) protokol** jde o krok dále tím, že umožňuje komunikaci a spolupráci mezi různými AI agenty. A2A propojuje AI agenty napříč různými organizacemi, prostředími a technologiemi k dokončení společného úkolu.
+Zatímco MCP se zaměřuje na propojení modelů LLM s nástroji, **protokol Agent-to-Agent (A2A)** jde o krok dál a umožňuje komunikaci a spolupráci mezi různými AI agenty. A2A propojuje AI agenty napříč různými organizacemi, prostředími a technologickými platformami, aby společně plnili úkol.
 
-Podíváme se na komponenty a přínosy A2A a uvedeme příklad, jak by mohl být použit v naší cestovní aplikaci.
+Prozkoumáme součásti a výhody A2A a také příklad jeho využití v naší cestovní aplikaci.
 
-### Hlavní komponenty A2A
+[Notebook cestovního agenta](./code_samples/11-a2a-agent-framework.ipynb) předává zprávy mezi agenty v rámci jednoho procesu Pythonu. Využívá [standardní nastavení kurzu](../00-course-setup/README.md), nikoli klienta ani server A2A.
 
-A2A se soustředí na umožnění komunikace mezi agenty a jejich spolupráci při plnění dílčího úkolu uživatele. Každá komponenta protokolu k tomu přispívá:
+Chcete-li se místo toho připojit ke vzdálenému agentovi A2A, nainstalujte ve stejném prostředí [volitelné požadavky A2A](../../../11-agentic-protocols/code_samples/requirements-a2a.txt). Spusťte z kořenového adresáře úložiště `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Tím se nainstaluje předběžná verze adaptéru `agent-framework-a2a` od Microsoftu a kompatibilní knihovna protokolu `a2a-sdk`. Příklad klienta najdete v části [Připojení k agentovi A2A](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python).
 
-#### Agent Card
+### Základní součásti A2A
 
-Podobně jako MCP server sdílí seznam nástrojů, Agent Card obsahuje:
-- Jméno agenta.
-- **Popis obecných úkolů**, které plní.
-- **Seznam specifických dovedností** s popisy, které pomáhají ostatním agentům (nebo i lidským uživatelům) pochopit, kdy a proč by měli volat daného agenta.
-- **Aktuální URL koncového bodu** agenta.
-- **Verzi** a **schopnosti** agenta, jako jsou streamování odpovědí a push notifikace.
+A2A se zaměřuje na umožnění komunikace mezi agenty a jejich spolupráce při plnění dílčích úkolů uživatele. K tomu přispívá každá součást protokolu:
 
-#### Agent Executor
+#### Karta agenta
 
-Agent Executor je zodpovědný za **předání kontextu uživatelského chatu vzdálenému agentovi**, který jej potřebuje k pochopení úkolu, který má být splněn. V A2A serveru používá agent svůj vlastní Large Language Model (LLM) k analýze příchozích požadavků a vykonání úkolů pomocí svých interních nástrojů.
+Podobně jako server MCP poskytuje seznam nástrojů obsahuje karta agenta:
+- Název agenta.
+- **Popis obecných úloh**, které agent plní.
+- **Seznam konkrétních dovedností** s popisy, které ostatním agentům (nebo i uživatelům) pomáhají pochopit, kdy a proč by daného agenta chtěli zavolat.
+- **Aktuální adresa URL koncového bodu** agenta
+- **Verzi** a **funkce** agenta, například streamované odpovědi a nabízená oznámení.
 
-#### Artifact
+#### Vykonavatel agenta
 
-Jakmile vzdálený agent dokončí požadovaný úkol, vzniká jako výstup artifact. Artifact **obsahuje výsledek práce agenta**, **popis toho, co bylo dokončeno**, a **textový kontext**, který je přenášen protokolem. Po odeslání artifactu je spojení s vzdáleným agentem uzavřeno, dokud není znovu potřeba.
+Vykonavatel agenta zodpovídá za **předání kontextu uživatelského chatu vzdálenému agentovi**; vzdálený agent jej potřebuje, aby pochopil úkol, který má splnit. Na serveru A2A používá agent svůj vlastní velký jazykový model (LLM) k analýze příchozích požadavků a plnění úkolů pomocí vlastních interních nástrojů.
 
-#### Event Queue
+#### Artefakt
 
-Tato komponenta slouží k **zpracování aktualizací a předávání zpráv**. Je obzvláště důležitá v produkci pro agentní systémy, aby se zabránilo ukončení spojení mezi agenty před dokončením úkolu, zejména když dokončení úkolů může trvat delší dobu.
+Jakmile vzdálený agent dokončí požadovaný úkol, vytvoří se výsledek jeho práce jako artefakt. Artefakt **obsahuje výsledek práce agenta**, **popis toho, co bylo dokončeno**, a **textový kontext**, který se předává prostřednictvím protokolu. Po odeslání artefaktu se spojení se vzdáleným agentem uzavře, dokud jej nebude znovu potřeba.
+
+#### Fronta událostí
+
+Tato součást slouží k **zpracování aktualizací a předávání zpráv**. V produkčním prostředí je pro agentické systémy obzvlášť důležitá, protože brání předčasnému ukončení spojení mezi agenty před dokončením úkolu, zejména pokud jeho splnění trvá delší dobu.
 
 ### Výhody A2A
 
-• **Vylepšená spolupráce**: Umožňuje agentům od různých dodavatelů a platforem vzájemně komunikovat, sdílet kontext a spolupracovat, což usnadňuje plynulou automatizaci napříč tradičně nespojenými systémy.
+• **Rozšířená spolupráce**: Umožňuje agentům od různých dodavatelů a na různých platformách komunikovat, sdílet kontext a spolupracovat, což usnadňuje bezproblémovou automatizaci napříč systémy, které byly dříve oddělené.
 
-• **Flexibilita výběru modelu**: Každý A2A agent si může zvolit, který LLM používá k obsluze svých požadavků, což umožňuje optimalizované či doladěné modely pro jednotlivé agenty, na rozdíl od jednoho LLM připojení v některých MCP scénářích.
+• **Flexibilní výběr modelu**: Každý agent A2A se může rozhodnout, který model LLM bude používat ke zpracování požadavků, a umožňuje tak optimalizované nebo doladěné modely pro jednotlivé agenty. To se liší od některých scénářů MCP, kde se používá jediné připojení k modelu LLM.
 
-• **Integrovaná autentizace**: Autentizace je přímo integrována do A2A protokolu, což poskytuje robustní bezpečnostní rámec pro interakce agentů.
+• **Integrované ověřování**: Ověřování je přímo součástí protokolu A2A a poskytuje robustní bezpečnostní rámec pro interakce mezi agenty.
 
 ### Příklad A2A
 
-![A2A Diagram](../../../translated_images/cs/A2A-Diagram.8666928d648acc26.webp)
+![Diagram A2A](../../../translated_images/cs/A2A-Diagram.8666928d648acc26.webp)
 
-Rozvineme náš scénář rezervace cestování, tentokrát však za použití A2A.
+Rozšiřme náš scénář rezervace cesty, tentokrát však s využitím A2A.
 
-1. **Požadavek uživatele na multi-agenta**: Uživatel komunikuje s A2A klientem/agentem „Travel Agent“ například tím, že řekne: „Prosím, zarezervuj celý výlet do Honolulu na příští týden, včetně letů, hotelu a půjčení auta“.
+1. **Požadavek uživatele víceagentnímu systému**: Uživatel komunikuje s klientem/agentem A2A „Cestovní agent“, například řekne: „Rezervuj mi prosím na příští týden celý výlet do Honolulu, včetně letů, hotelu a pronájmu auta.“
 
-2. **Orchestrace cestovním agentem**: Travel Agent obdrží tento složitý požadavek. Používá svůj LLM, aby zvážil úkol a určil, že musí komunikovat s dalšími specializovanými agenty.
+2. **Koordinace cestovním agentem**: Cestovní agent obdrží tento komplexní požadavek. Pomocí svého modelu LLM úkol analyzuje a určí, že musí komunikovat s dalšími specializovanými agenty.
 
-3. **Komunikace mezi agenty**: Travel Agent pak použije A2A protokol k připojení k následným agentům, jako jsou „Airline Agent“, „Hotel Agent“ a „Car Rental Agent“, které vytvářejí různé společnosti.
+3. **Komunikace mezi agenty**: Cestovní agent pak pomocí protokolu A2A naváže spojení s navazujícími agenty, například s „agentem letecké společnosti“, „hotelovým agentem“ a „agentem půjčovny aut“, které vytvořily různé společnosti.
 
-4. **Delegované provádění úkolů**: Travel Agent pošle specifické úkoly těmto specializovaným agentům (např. „Najdi lety do Honolulu“, „Zarezervuj hotel“, „Půjč auto“). Každý z těchto agentů, provozující vlastní LLM a používající vlastní nástroje (které sami mohou být MCP servery), vykoná svou část rezervace.
+4. **Delegované plnění úkolů**: Cestovní agent odešle těmto specializovaným agentům konkrétní úkoly (například „Najdi lety do Honolulu“, „Zarezervuj hotel“, „Půjč auto“). Každý z těchto specializovaných agentů, který používá vlastní modely LLM a nástroje (jimiž mohou být i samotné servery MCP), provede příslušnou část rezervace.
 
-5. **Konsolidovaná odpověď**: Po dokončení všech úkolů následnými agenty Travel Agent sestaví výsledky (detaily letu, potvrzení hotelu, rezervace auta) a zašle souhrnnou, chatovou odpověď zpět uživateli.
+5. **Souhrnná odpověď**: Jakmile všichni navazující agenti dokončí své úkoly, cestovní agent shrne výsledky (podrobnosti o letu, potvrzení hotelu, rezervaci auta) a odešle uživateli ucelenou odpověď ve stylu chatu.
 
 ## Natural Language Web (NLWeb)
 
-Webové stránky dlouhodobě představují hlavní způsob, jak uživatelé přistupují k informacím a datům na internetu.
+Webové stránky jsou již dlouho hlavním způsobem, jak uživatelé získávají informace a data na internetu.
 
-Podívejme se na různé komponenty NLWeb, přínosy NLWeb a příklad, jak náš NLWeb funguje na naší cestovní aplikaci.
+Podíváme se na jednotlivé součásti NLWeb, jeho výhody a na příklad fungování NLWeb v naší cestovní aplikaci.
 
-### Komponenty NLWeb
+### Součásti NLWeb
 
-- **NLWeb aplikace (základní kód služby)**: Systém, který zpracovává přirozené jazykové dotazy. Spojuje různé části platformy pro tvorbu odpovědí. Můžete ji vnímat jako **motor, který pohání přirozené jazykové funkce** webu.
+- **Aplikace NLWeb (kód hlavní služby)**: Systém, který zpracovává otázky v přirozeném jazyce. Propojuje různé části platformy a vytváří odpovědi. Lze si ji představit jako **motor, který pohání funkce webu pro práci s přirozeným jazykem**.
 
-- **NLWeb protokol**: Toto je **základní sada pravidel pro přirozenou jazykovou interakci** s webem. Vrací odpovědi ve formátu JSON (často využívá Schema.org). Jeho účelem je vytvořit jednoduchý základ „AI webu“, obdobně jako HTML umožnilo sdílení dokumentů online.
+- **Protokol NLWeb**: Jedná se o **základní soubor pravidel pro interakci s webem v přirozeném jazyce**. Odesílá odpovědi ve formátu JSON (často s použitím Schema.org). Jeho účelem je vytvořit jednoduchý základ pro „web s umělou inteligencí“, podobně jako HTML umožnilo sdílení dokumentů online.
 
-- **MCP server (Model Context Protocol koncový bod)**: Každé nastavení NLWeb také funguje jako **MCP server**. To znamená, že může **sdílet nástroje (jako metodu „ask“) a data** s jinými AI systémy. V praxi to umožňuje, aby obsah a schopnosti webu byly použitelné AI agenty, což umožňuje webu stát se součástí širšího „agentního ekosystému“.
+- **Server MCP (koncový bod Model Context Protocol)**: Každé nastavení NLWeb funguje také jako **server MCP**. To znamená, že může s dalšími systémy AI **sdílet nástroje (například metodu „ask“) a data**. Obsah a funkce webu tak mohou v praxi využívat AI agenti a web se může stát součástí širšího „ekosystému agentů“.
 
-- **Embedding modely**: Tyto modely se používají k **převodu obsahu webu na číselné reprezentace nazývané vektory** (embeddingy). Tyto vektory zachycují význam způsobem, kterému mohou počítače porovnávat a vyhledávat. Ukládají se do speciální databáze a uživatelé si mohou zvolit, který embedding model chtějí využít.
+- **Vkládací modely**: Tyto modely slouží k **převodu obsahu webu na číselné reprezentace zvané vektory** (vložení). Vektory zachycují význam způsobem, který počítačům umožňuje porovnávat a vyhledávat. Ukládají se do specializované databáze a uživatelé si mohou zvolit, který vkládací model chtějí používat.
 
-- **Vektorová databáze (retrieval mechanismus)**: Tato databáze **ukládá embeddingy obsahu webových stránek**. Když někdo položí dotaz, NLWeb zkontroluje vektorovou databázi, aby rychle našel nejrelevantnější informace. Poskytne rychlý seznam možných odpovědí, seřazených podle podobnosti. NLWeb pracuje s různými systémy pro uložení vektorů, jako jsou Qdrant, Snowflake, Milvus, Azure AI Search a Elasticsearch.
+- **Vektorová databáze (mechanismus vyhledávání)**: Tato databáze **ukládá vektory obsahu webu**. Když někdo položí otázku, NLWeb vektorovou databázi zkontroluje a rychle najde nejrelevantnější informace. Nabídne rychlý seznam možných odpovědí seřazených podle podobnosti. NLWeb funguje s různými systémy vektorového úložiště, například Qdrant, Snowflake, Milvus, Azure AI Search a Elasticsearch.
 
-### NLWeb na příkladu
+### Příklad NLWeb
 
 ![NLWeb](../../../translated_images/cs/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Znovu si vezměme náš cestovní rezervační web, tentokrát poháněný NLWebem.
+Vraťme se znovu k našemu webu pro rezervaci cest, tentokrát však s podporou NLWeb.
 
-1. **Nahrání dat**: Stávající katalogy produktů na cestovním webu (např. seznamy letů, popisy hotelů, zájezdy) jsou formátovány pomocí Schema.org nebo načteny přes RSS feedy. NLWebovy nástroje zpracují tato strukturovaná data, vytvoří embeddingy a uloží je do lokální nebo vzdálené vektorové databáze.
+1. **Načtení dat**: Existující katalogy produktů cestovního webu (například nabídky letů, popisy hotelů, zájezdy) jsou formátovány pomocí Schema.org nebo načteny prostřednictvím kanálů RSS. Nástroje NLWeb tato strukturovaná data načtou, vytvoří vektory a uloží je do místní nebo vzdálené vektorové databáze.
 
-2. **Dotaz v přirozeném jazyce (člověk)**: Uživatel navštíví web a místo procházení menu napíše do chatovacího rozhraní: „Najdi mi rodinný hotel v Honolulu s bazénem na příští týden“.
+2. **Dotaz v přirozeném jazyce (člověk)**: Uživatel navštíví web a místo procházení nabídek napíše do chatovacího rozhraní: „Najdi mi na příští týden hotel v Honolulu vhodný pro rodiny s dětmi a s bazénem.“
 
-3. **Zpracování NLWebem**: NLWeb aplikace tento dotaz přijme. Odešle ho k pochopení do LLM a současně vyhledá v jeho vektorové databázi relevantní nabídky hotelů.
+3. **Zpracování v NLWeb**: Aplikace NLWeb obdrží tento dotaz. Odešle jej modelu LLM k pochopení a zároveň vyhledá relevantní nabídky hotelů ve své vektorové databázi.
 
-4. **Přesné výsledky**: LLM pomáhá interpretovat výsledky vyhledávání z databáze, identifikuje nejlepší odpovídající výsledky na základě kritérií „rodinný“, „bazén“ a „Honolulu“ a poté formátuje odpověď v přirozeném jazyce. Důležité je, že odpověď odkazuje na skutečné hotely z katalogu webu, ne na vymyšlené informace.
+4. **Přesné výsledky**: Model LLM pomůže interpretovat výsledky vyhledávání z databáze, určit nejvhodnější nabídky podle kritérií „vhodný pro rodiny s dětmi“, „bazén“ a „Honolulu“ a poté sestavit odpověď v přirozeném jazyce. Důležité je, že odpověď uvádí skutečné hotely z katalogu webu, takže nedochází k vymýšlení informací.
 
-5. **Interakce AI agenta**: Protože NLWeb funguje jako MCP server, může se ke zdejšímu NLWebu připojit i externí AI cestovní agent. Ten může použít MCP metodu `ask` k přímému dotazu na web, například: `ask("Jsou v oblasti Honolulu veganské restaurace doporučené hotelem?")`. NLWeb tuto žádost zpracuje, využije svou databázi informací o restauracích (pokud je načtena) a vrátí strukturovanou JSON odpověď.
+5. **Interakce s AI agentem**: Protože NLWeb funguje jako server MCP, může se k instanci NLWeb na tomto webu připojit také externí AI cestovní agent. AI agent pak může použít metodu MCP `ask` a dotázat se přímo webu: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Instance NLWeb dotaz zpracuje, využije svou databázi informací o restauracích (pokud je načtena) a vrátí strukturovanou odpověď JSON.
 
 ### Máte další otázky ohledně MCP/A2A/NLWeb?
 
-Připojte se k [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kde potkáte další studenty, můžete navštěvovat konzultační hodiny a získat odpovědi na své otázky o AI agentech.
+Připojte se k [Discordu Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), kde se můžete setkat s dalšími studenty, zúčastnit se konzultačních hodin a získat odpovědi na otázky týkající se AI agentů.
 
 ## Zdroje
 
 - [MCP pro začátečníky](https://aka.ms/mcp-for-beginners)  
-- [MCP dokumentace](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
-- [NLWeb repozitář](https://github.com/nlweb-ai/NLWeb)
+- [Nástroje MCP frameworku agentů](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Migrace na MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [Repozitář NLWeb](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Předchozí lekce
 
 [AI agenti v produkci](../10-ai-agents-production/README.md)
 
-## Následující lekce
+## Další lekce
 
-[Context Engineering pro AI agenty](../12-context-engineering/README.md)
+[Inženýrství kontextu pro AI agenty](../12-context-engineering/README.md)
 
 ---
 

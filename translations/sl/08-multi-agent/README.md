@@ -1,158 +1,159 @@
-[![Multi-agentni oblikovalski vzorci](../../../translated_images/sl/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Zasnova z več agenti](../../../translated_images/sl/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Kliknite zgornjo sliko za ogled videa te lekcije)_
+> _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-# Multi-agentni oblikovalski vzorci
+# Vzorci zasnove z več agenti
 
-Takoj, ko začnete delati na projektu, ki vključuje več agentov, boste morali upoštevati multi-agentni oblikovalski vzorec. Vendar pa morda takoj ni jasno, kdaj preiti na več agentov in kakšne so prednosti.
+Takoj ko začnete delati na projektu, ki vključuje več agentov, boste morali razmisliti o vzorcu zasnove z več agenti. Vendar morda ne bo takoj jasno, kdaj preiti na več agentov in kakšne so njihove prednosti.
 
 ## Uvod
 
-V tej lekciji bomo poskušali odgovoriti na naslednja vprašanja:
+[Beležnica z več agenti](./code_samples/08-python-agent-framework.ipynb) uporablja eno uvedbo Foundry za vse agente. Izvedite [nastavitev tečaja](../00-course-setup/README.md#verify-your-setup); za to beležnico ne potrebujete povezave Bing.
 
-- Kateri scenariji so primerni za uporabo več agentov?
-- Kakšne so prednosti uporabe več agentov v primerjavi s samo enim agentom, ki opravlja več nalog?
-- Kateri so gradniki za implementacijo multi-agentnega oblikovalskega vzorca?
-- Kako lahko vidimo, kako si med seboj medsebojno delujejo različni agenti?
+V tej lekciji želimo odgovoriti na naslednja vprašanja:
+
+- V katerih scenarijih je primerna uporaba več agentov?
+- Kakšne so prednosti uporabe več agentov v primerjavi z enim samim agentom, ki opravlja več nalog?
+- Kateri so gradniki za implementacijo vzorca zasnove z več agenti?
+- Kako lahko spremljamo medsebojno interakcijo več agentov?
 
 ## Cilji učenja
 
-Po tej lekciji bi morali znati:
+Po tej lekciji boste znali:
 
-- Prepoznati scenarije, kjer so primerni multi-agentni sistemi
+- Prepoznati scenarije, v katerih je primerna uporaba več agentov
 - Prepoznati prednosti uporabe več agentov v primerjavi z enim samim agentom.
-- Razumeti gradnike implementacije multi-agentnega oblikovalskega vzorca.
+- Razumeti gradnike za implementacijo vzorca zasnove z več agenti.
 
-Kaj je širša slika?
+Kakšna je širša slika?
 
-*Multi-agentni sistemi so oblikovalski vzorec, ki omogoča, da več agentov sodeluje pri doseganju skupnega cilja*.
+*Več agentov je vzorec zasnove, ki več agentom omogoča sodelovanje pri doseganju skupnega cilja*.
 
-Ta vzorec se široko uporablja na različnih področjih, vključno z robotiko, avtonomnimi sistemi in distribuiranim računalništvom.
+Ta vzorec se pogosto uporablja na različnih področjih, vključno z robotiko, avtonomnimi sistemi in porazdeljenim računalništvom.
 
-## Scenariji, kjer so primerni multi-agenti
+## Scenariji, primerni za uporabo več agentov
 
-Kateri scenariji so torej primerna uporaba multi-agentov? Odgovor je, da je veliko scenarijev, kjer je koristno uporabiti več agentov, zlasti v naslednjih primerih:
+Kateri scenariji so torej primerni za uporabo več agentov? Odgovor je, da je veliko scenarijev, v katerih je uporaba več agentov koristna, zlasti v naslednjih primerih:
 
-- **Velike delovne obremenitve**: Velike delovne naloge je mogoče razdeliti na manjše naloge in jih dodeliti različnim agentom, kar omogoča vzporedno obdelavo in hitrejšo izvedbo. Primer tega je primer velike naloge obdelave podatkov.
-- **Zapletene naloge**: Zapletene naloge, podobno kot velike delovne obremenitve, lahko razdelimo na manjše podnaloge in jih dodelimo različnim agentom, ki so specializirani za določen vidik naloge. Dober primer tega so avtonomna vozila, kjer različni agenti upravljajo navigacijo, zaznavanje ovir in komunikacijo z drugimi vozili.
-- **Različne strokovnosti**: Različni agenti imajo lahko različne strokovne veščine, kar jim omogoča, da učinkoviteje obvladujejo različne vidike naloge kot en sam agent. Dober primer tega je zdravstvena oskrba, kjer agenti upravljajo diagnostiko, načrte zdravljenja in spremljanje pacienta.
+- **Obsežne delovne obremenitve**: Obsežne delovne obremenitve je mogoče razdeliti na manjše naloge in jih dodeliti različnim agentom, kar omogoča vzporedno obdelavo in hitrejše dokončanje. Primer tega je obsežna naloga obdelave podatkov.
+- **Zapletene naloge**: Zapletene naloge je, podobno kot obsežne delovne obremenitve, mogoče razčleniti na manjše podnaloge in jih dodeliti različnim agentom, od katerih je vsak specializiran za določen vidik naloge. Dober primer so avtonomna vozila, pri katerih različni agenti upravljajo navigacijo, zaznavanje ovir in komunikacijo z drugimi vozili.
+- **Raznolika strokovna znanja**: Različni agenti imajo lahko raznolika strokovna znanja, zato lahko različne vidike naloge obravnavajo učinkoviteje kot en sam agent. Dober primer tega je zdravstvo, kjer lahko agenti upravljajo diagnostiko, načrte zdravljenja in spremljanje pacientov.
 
-## Prednosti uporabe multi-agentov v primerjavi z enim samim agentom
+## Prednosti uporabe več agentov v primerjavi z enim samim agentom
 
-Sistem z enim samim agentom bi lahko deloval dobro za preproste naloge, vendar pa uporaba več agentov za bolj zahtevne naloge prinaša več prednosti:
+Sistem z enim agentom se lahko dobro obnese pri preprostih nalogah, pri bolj zapletenih nalogah pa lahko uporaba več agentov prinese več prednosti:
 
-- **Specializacija**: Vsak agent je lahko specializiran za določeno nalogo. Pomanjkanje specializacije pri enem agentu pomeni, da agent lahko opravlja vse, a se lahko zmede pri zahtevnih nalogah. Na primer lahko opravi nalogo, za katero ni najbolj primeren.
-- **Razširljivost**: Lažje je razširjati sisteme z dodajanjem več agentov kot preobremenitvijo enega samega agenta.
-- **Odpornost na napake**: Če eden od agentov odpove, drugi lahko nadaljujejo z delovanjem, kar zagotavlja zanesljivost sistema.
+- **Specializacija**: Vsak agent je lahko specializiran za določeno nalogo. Če en sam agent ni specializiran, lahko sicer počne vse, vendar se lahko zmede, kaj naj stori, ko se sooči z zapleteno nalogo. Lahko se na primer loti naloge, za katero ni najprimernejši.
+- **Razširljivost**: Sisteme je lažje razširiti z dodajanjem agentov kot s preobremenitvijo enega samega agenta.
+- **Odpornost na napake**: Če en agent odpove, lahko drugi še naprej delujejo, s čimer se zagotavlja zanesljivost sistema.
 
-Vzemimo primer, rezervirajmo potovanje za uporabnika. Sistem z enim agentom bi moral obvladati vse vidike postopka rezervacije, od iskanja letov do rezervacije hotelov in izposoje vozil. Da to doseže z enim agentom, bi ta agent potreboval orodja za vse te naloge, kar bi lahko privedlo do kompleksnega in monolitnega sistema, ki je težko vzdrževati in razširiti. Multi-agentni sistem pa lahko ima različne agente, specializirane za iskanje letov, rezervacijo hotelov in izposojo avtomobilov. To naredi sistem bolj modularen, lažji za vzdrževanje in razširljiv.
+Za primer vzemimo rezervacijo potovanja za uporabnika. Sistem z enim agentom bi moral obravnavati vse vidike postopka rezervacije potovanja, od iskanja letov do rezervacije hotelov in najetih avtomobilov. Da bi to dosegel, bi moral imeti en sam agent orodja za obravnavo vseh teh nalog. Tako bi lahko nastal zapleten in monoliten sistem, ki bi ga bilo težko vzdrževati in razširjati. Sistem z več agenti pa bi lahko imel različne agente, specializirane za iskanje letov, rezervacijo hotelov in najetih avtomobilov. Sistem bi bil tako bolj modularen, lažji za vzdrževanje in razširljiv.
 
-Primerjajmo to z potovalno agencijo v lasti družine proti franšizi potovalnih agencij. Družinska agencija bi imela enega agenta, ki upravlja vse vidike postopka rezervacije, medtem ko bi franšiza imela različne agente, ki upravljajo različne vidike postopka rezervacije.
+Primerjajte to s turistično agencijo, ki jo vodi družinsko podjetje, in turistično agencijo, ki deluje kot franšiza. V družinskem podjetju bi en agent obravnaval vse vidike postopka rezervacije potovanja, medtem ko bi v franšizi različni agenti obravnavali različne vidike tega postopka.
 
-## Gradniki implementacije multi-agentnega oblikovalskega vzorca
+## Gradniki za implementacijo vzorca zasnove z več agenti
 
-Preden lahko implementirate multi-agentni oblikovalski vzorec, morate razumeti gradnike, ki sestavljajo vzorec.
+Preden lahko implementirate vzorec zasnove z več agenti, morate razumeti gradnike, ki sestavljajo ta vzorec.
 
-Ponovno naredimo primer bolj konkreten z rezervacijo potovanja za uporabnika. V tem primeru gradniki vključujejo:
+Konkretneje si oglejmo primer rezervacije potovanja za uporabnika. V tem primeru bi gradniki vključevali:
 
-- **Komunikacija agentov**: Agenti za iskanje letov, rezervacijo hotelov in avtomobilov morajo komunicirati in si izmenjevati informacije o preferencah in omejitvah uporabnika. Odločiti se morate o protokolih in metodah te komunikacije. Konkretno to pomeni, da mora agent za iskanje letov komunicirati z agentom za rezervacijo hotelov, da zagotovi, da je hotel rezerviran za enake datume kot let. To pomeni, da si morajo agenti deliti informacije o datumih potovanja uporabnika, kar pomeni, da morate odločiti *kateri agenti si delijo informacije in kako si jih delijo*.
-- **Koordinacijski mehanizmi**: Agenti morajo usklajevati svoja dejanja, da zagotovijo, da se upoštevajo preference in omejitve uporabnika. Uporabnikova preference bi lahko bila, da želi hotel blizu letališča, medtem ko je omejitev, da so najemi avtomobilov na voljo samo na letališču. To pomeni, da mora agent za rezervacijo hotelov koordinirati z agentom za rezervacijo avtomobilov, da se upoštevajo preference in omejitve uporabnika. To pomeni, da morate odločiti *kako agenti usklajujejo svoja dejanja*.
-- **Arhitektura agentov**: Agenti morajo imeti notranjo strukturo za sprejemanje odločitev in učenje iz interakcij z uporabnikom. To pomeni, da mora agent za iskanje letov imeti notranjo strukturo za odločanje o tem, katere lete priporočiti uporabniku. To pomeni, da morate odločiti *kako agenti sprejemajo odločitve in se učijo iz interakcij z uporabnikom*. Primer, kako se agent uči in izboljšuje, je, da bi agent za iskanje letov lahko uporabil model strojnega učenja za priporočanje letov uporabniku na podlagi preteklih preferenc.
-- **Vidljivost interakcij med agenti**: Potrebujete vidljivost, kako si med seboj medsebojno delujejo mnogi agenti. To pomeni, da potrebujete orodja in tehnike za spremljanje aktivnosti in interakcij agentov. To je lahko v obliki orodij za beleženje in nadzor, vizualizacijskih orodij in metrik zmogljivosti.
-- **Vzorci multi-agentnih sistemov**: Obstajajo različni vzorci za implementacijo multi-agentnih sistemov, kot so centralizirane, decentralizirane in hibridne arhitekture. Potrebno je odločiti se za vzorec, ki najbolje ustreza vašemu primeru uporabe.
-- **Človek v zanki**: V večini primerov bo človek v zanki in morate agente navesti, kdaj naj zahtevajo človeški poseg. To je lahko v obliki uporabnika, ki zahteva določen hotel ali let, ki ga agenti niso priporočili, ali zahtevajo potrditev pred rezervacijo leta ali hotela.
+- **Komunikacija med agenti**: Agenti za iskanje letov, rezervacijo hotelov in najetih avtomobilov morajo komunicirati in si izmenjevati informacije o uporabnikovih željah in omejitvah. Odločiti se morate o protokolih in načinih te komunikacije. Konkretno to pomeni, da mora agent za iskanje letov komunicirati z agentom za rezervacijo hotelov, da se zagotovi rezervacija hotela za iste datume kot let. Agenti si morajo torej izmenjati informacije o uporabnikovih datumih potovanja, kar pomeni, da se morate odločiti, *kateri agenti si izmenjujejo informacije in kako si jih izmenjujejo*.
+- **Mehanizmi usklajevanja**: Agenti morajo uskladiti svoja dejanja, da zagotovijo upoštevanje uporabnikovih želja in omejitev. Uporabnikova želja je lahko, da želi hotel blizu letališča, omejitev pa je lahko, da so najeti avtomobili na voljo samo na letališču. To pomeni, da mora agent za rezervacijo hotelov uskladiti svoje delovanje z agentom za rezervacijo najetih avtomobilov, da zagotovi upoštevanje uporabnikovih želja in omejitev. Zato se morate odločiti, *kako agenti usklajujejo svoja dejanja*.
+- **Arhitektura agentov**: Agenti morajo imeti notranjo strukturo za sprejemanje odločitev in učenje iz interakcij z uporabnikom. To pomeni, da mora agent za iskanje letov imeti notranjo strukturo za sprejemanje odločitev o tem, katere lete priporočiti uporabniku. Zato se morate odločiti, *kako agenti sprejemajo odločitve in se učijo iz interakcij z uporabnikom*. Primer tega, kako se agent uči in izboljšuje, je uporaba modela strojnega učenja pri agentu za iskanje letov, da uporabniku priporoča lete na podlagi njegovih preteklih želja.
+- **Preglednost interakcij med več agenti**: Spremljati morate, kako več agentov medsebojno komunicira. To pomeni, da potrebujete orodja in tehnike za spremljanje dejavnosti in interakcij agentov. To lahko vključuje orodja za beleženje in nadzor, orodja za vizualizacijo ter metrike učinkovitosti.
+- **Vzorci za več agentov**: Za implementacijo sistemov z več agenti obstajajo različni vzorci, kot so centralizirane, decentralizirane in hibridne arhitekture. Odločiti se morate za vzorec, ki najbolj ustreza vašemu primeru uporabe.
+- **Človek v zanki**: V večini primerov bo v zanki tudi človek, agentom pa morate določiti, kdaj naj zahtevajo človeško posredovanje. To se lahko zgodi, ko uporabnik zahteva določen hotel ali let, ki ga agenti niso priporočili, ali ko pred rezervacijo leta ali hotela zahteva potrditev.
 
-## Vidljivost v interakcije med multi-agenti
+## Preglednost interakcij med več agenti
 
-Pomembno je, da imate vidljivost, kako si med seboj medsebojno delujejo mnogi agenti. Ta vidljivost je bistvena za odpravljanje napak, optimizacijo in zagotavljanje splošne učinkovitosti sistema. Da bi to dosegli, potrebujete orodja in tehnike za sledenje aktivnosti in interakcij agentov. To je lahko v obliki orodij za beleženje in nadzor, vizualizacijskih orodij in meritev zmogljivosti.
+Pomembno je, da lahko spremljate, kako več agentov medsebojno komunicira. Ta preglednost je bistvena za odpravljanje napak, optimizacijo in zagotavljanje učinkovitosti celotnega sistema. Za to potrebujete orodja in tehnike za spremljanje dejavnosti in interakcij agentov. To lahko vključuje orodja za beleženje in nadzor, orodja za vizualizacijo ter metrike učinkovitosti.
 
-Na primer, pri rezervaciji potovanja za uporabnika bi lahko imeli nadzorno ploščo, ki prikazuje stanje vsakega agenta, uporabniške preference in omejitve ter interakcije med agenti. Ta nadzorna plošča bi lahko prikazovala datume potovanja uporabnika, lete, ki jih priporoča agent za lete, hotele, ki jih priporočajo agenti za hotele, in avtomobile za najem, ki jih priporočajo agenti za avtomobile. Tako bi imeli jasen pregled, kako se agenti medsebojno obnašajo in ali se upoštevajo uporabniške preference in omejitve.
+Na primer, pri rezervaciji potovanja za uporabnika lahko uporabite nadzorno ploščo, ki prikazuje stanje vsakega agenta, uporabnikove želje in omejitve ter interakcije med agenti. Na tej nadzorni plošči bi lahko prikazali uporabnikove datume potovanja, lete, ki jih je priporočil agent za lete, hotele, ki jih je priporočil hotelski agent, in najete avtomobile, ki jih je priporočil agent za najem avtomobilov. Tako bi dobili jasen pregled nad tem, kako agenti medsebojno komunicirajo in ali upoštevajo uporabnikove želje in omejitve.
 
-Podrobneje si oglejmo vsak od teh vidikov.
+Podrobneje si oglejmo vse te vidike.
 
-- **Orodja za beleženje in nadzor**: Želite beležiti vsako dejanje, ki ga izvede agent. Vnos v dnevnik bi lahko shranil informacije o agentu, ki je izvedel dejanje, katero dejanje je bilo izvedeno, kdaj je bilo izvedeno in kakšen je bil izid. Te informacije se lahko nato uporabijo za odpravljanje napak, optimizacijo in drugo.
+- **Orodja za beleženje in nadzor**: Za vsako dejanje agenta je smiselno ustvariti dnevniški zapis. Vnos v dnevnik lahko vsebuje podatke o agentu, ki je izvedel dejanje, izvedenem dejanju, času izvedbe in izidu dejanja. Te informacije lahko nato uporabite za odpravljanje napak, optimizacijo in še več.
 
-- **Vizualizacijska orodja**: Vizualizacijska orodja vam lahko pomagajo videti interakcije med agenti na bolj intuitiven način. Na primer, lahko imate graf, ki prikazuje potek informacij med agenti. To vam lahko pomaga prepoznati ozka grla, neučinkovitosti in druge težave v sistemu.
+- **Orodja za vizualizacijo**: Orodja za vizualizacijo vam lahko pomagajo na bolj intuitiven način prikazati interakcije med agenti. Uporabite lahko na primer graf, ki prikazuje potek informacij med agenti. To vam lahko pomaga prepoznati ozka grla, neučinkovitosti in druge težave v sistemu.
 
-- **Metrike zmogljivosti**: Metrike zmogljivosti vam lahko pomagajo spremljati učinkovitost multi-agentnega sistema. Na primer, lahko merite čas, potreben za dokončanje naloge, število opravljenih nalog na enoto časa in natančnost priporočil, ki jih podajo agenti. Te informacije vam lahko pomagajo prepoznati področja za izboljšave in optimizacijo sistema.
+- **Metrike učinkovitosti**: Metrike učinkovitosti vam lahko pomagajo spremljati uspešnost sistema z več agenti. Spremljate lahko na primer čas, potreben za dokončanje naloge, število dokončanih nalog na časovno enoto in točnost priporočil agentov. Te informacije vam lahko pomagajo prepoznati področja za izboljšave in optimizirati sistem.
 
-## Multi-agentni vzorci
+## Vzorci za več agentov
 
-Pogledali si bomo nekaj konkretnih vzorcev, ki jih lahko uporabimo za ustvarjanje multi-agentnih aplikacij. Tukaj je nekaj zanimivih vzorcev, ki jih je vredno upoštevati:
+Oglejmo si nekaj konkretnih vzorcev, ki jih lahko uporabimo za ustvarjanje aplikacij z več agenti. Tukaj je nekaj zanimivih vzorcev, o katerih je vredno razmisliti:
 
 ### Skupinski klepet
 
-Ta vzorec je uporaben, če želite ustvariti aplikacijo za skupinski klepet, kjer lahko več agentov komunicira med seboj. Tipični primeri uporabe za ta vzorec vključujejo timsko sodelovanje, podporo strankam in družbena omrežja.
+Ta vzorec je uporaben, kadar želite ustvariti aplikacijo za skupinski klepet, v kateri lahko več agentov komunicira med seboj. Tipični primeri uporabe tega vzorca vključujejo skupinsko sodelovanje, podporo strankam in družabna omrežja.
 
-V tem vzorcu vsak agent predstavlja uporabnika v skupinskem klepetu, sporočila pa si izmenjujejo med agenti z uporabo protokola za sporočanje. Agenti lahko pošiljajo sporočila v skupinski klepet, prejemajo sporočila iz skupinskega klepeta in odgovarjajo na sporočila drugih agentov.
+V tem vzorcu vsak agent predstavlja uporabnika v skupinskem klepetu, sporočila pa se med agenti izmenjujejo prek protokola za sporočanje. Agenti lahko pošiljajo sporočila v skupinski klepet, prejemajo sporočila iz njega in odgovarjajo na sporočila drugih agentov.
 
-Ta vzorec je mogoče implementirati z centralizirano arhitekturo, kjer so vsa sporočila usmerjena skozi osrednji strežnik, ali decentralizirano arhitekturo, kjer se sporočila izmenjujejo neposredno.
+Ta vzorec je mogoče implementirati s centralizirano arhitekturo, v kateri se vsa sporočila usmerjajo prek osrednjega strežnika, ali z decentralizirano arhitekturo, v kateri se sporočila izmenjujejo neposredno.
 
 ![Skupinski klepet](../../../translated_images/sl/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-### Prenos nalog (Hand-off)
+### Predaja
 
-Ta vzorec je uporaben, če želite ustvariti aplikacijo, kjer si lahko več agentov prenaša naloge.
+Ta vzorec je uporaben, kadar želite ustvariti aplikacijo, v kateri si lahko več agentov predaja naloge.
 
-Tipični primeri uporabe tega vzorca vključujejo podporo strankam, upravljanje nalog in avtomatizacijo delovnih procesov.
+Tipični primeri uporabe tega vzorca vključujejo podporo strankam, upravljanje nalog in avtomatizacijo poteka dela.
 
-V tem vzorcu vsak agent predstavlja nalogo ali korak v delovnem toku, agenti pa lahko naloge prenašajo drugim agentom glede na vnaprej določena pravila.
+V tem vzorcu vsak agent predstavlja nalogo ali korak v poteku dela, agenti pa lahko na podlagi vnaprej določenih pravil predajo naloge drugim agentom.
 
-![Prenos nalog](../../../translated_images/sl/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Predaja](../../../translated_images/sl/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
-### Kolaborativno filtriranje
+### Sodelovalno filtriranje
 
-Ta vzorec je uporaben, če želite ustvariti aplikacijo, kjer lahko več agentov sodeluje pri izdelavi priporočil uporabnikom.
+Ta vzorec je uporaben, kadar želite ustvariti aplikacijo, v kateri lahko več agentov sodeluje pri pripravi priporočil za uporabnike.
 
-Razlog, zakaj želite, da več agentov sodeluje, je, da ima lahko vsak agent različne strokovne veščine in lahko na različne načine prispeva k postopku priporočanja.
+Več agentov naj sodeluje zato, ker ima lahko vsak od njih drugačna strokovna znanja in lahko na različne načine prispeva k pripravi priporočil.
 
-Vzemimo primer, kjer uporabnik želi priporočilo za najboljši delniški nakup na borzi.
+Vzemimo primer uporabnika, ki želi priporočilo o najboljši delnici za nakup na borzi.
 
-- **Strokovnjak za industrijo**: eden od agentov bi lahko bil strokovnjak za določeno industrijo.
-- **Tehnična analiza**: drug agent bi lahko bil strokovnjak za tehnično analizo.
-- **Temeljna analiza**: tretji agent bi lahko bil strokovnjak za temeljno analizo. Z medsebojnim sodelovanjem lahko ti agenti zagotovijo bolj celovito priporočilo uporabniku.
+- **Strokovnjak za panogo**:. En agent je lahko strokovnjak za določeno panogo.
+- **Tehnična analiza**: Drug agent je lahko strokovnjak za tehnično analizo.
+- **Temeljna analiza**: še en agent pa je lahko strokovnjak za temeljno analizo. S sodelovanjem lahko ti agenti uporabniku ponudijo celovitejše priporočilo.
 
 ![Priporočilo](../../../translated_images/sl/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Primer: Postopek vračila denarja
+## Scenarij: postopek vračila kupnine
 
-Upoštevajte scenarij, kjer kupec želi dobiti vračilo za izdelek, pri tem je lahko v postopek vključenih precej agentov, a jih bomo razdelili na agente, specifične za ta postopek, in splošne agente, ki jih lahko uporabljamo tudi za druge postopke.
+Predstavljajte si scenarij, v katerem želi stranka dobiti povračilo za izdelek. V ta postopek je lahko vključenih kar nekaj agentov, vendar jih razdelimo na agente, značilne za ta postopek, in splošne agente, ki jih je mogoče uporabiti tudi v drugih postopkih.
 
-**Agenti specifični za postopek vračila:**
+**Agenti, značilni za postopek vračila kupnine**:
 
-Spodaj je nekaj agentov, ki bi lahko sodelovali v postopku vračila:
+V postopek vračila kupnine bi lahko bili vključeni naslednji agenti:
 
-- **Agent za stranko**: ta agent predstavlja kupca in je odgovoren za začetek postopka vračila.
-- **Agent za prodajalca**: ta agent predstavlja prodajalca in je odgovoren za obdelavo vračila.
-- **Agent za plačila**: ta agent predstavlja postopek plačila in je odgovoren za vračilo plačila kupcu.
-- **Agent za rešitve**: ta agent predstavlja postopek reševanja in je odgovoren za reševanje morebitnih težav med postopkom vračila.
-- **Agent za skladnost**: ta agent predstavlja postopek skladnosti in je odgovoren za zagotavljanje, da postopek vračila ustreza predpisom in politikam.
+- **Agent stranke**: Ta agent predstavlja stranko in je odgovoren za začetek postopka vračila kupnine.
+- **Agent prodajalca**: Ta agent predstavlja prodajalca in je odgovoren za obdelavo vračila kupnine.
+- **Plačilni agent**: Ta agent predstavlja postopek plačila in je odgovoren za vračilo strankinega plačila.
+- **Agent za reševanje težav**: Ta agent predstavlja postopek reševanja težav in je odgovoren za reševanje morebitnih težav, ki se pojavijo med postopkom vračila kupnine.
+- **Agent za skladnost**: Ta agent predstavlja postopek zagotavljanja skladnosti in je odgovoren za zagotavljanje, da je postopek vračila kupnine skladen s predpisi in pravilniki.
 
-**Splošni agenti:**
+**Splošni agenti**:
 
-Ti agenti se lahko uporabljajo tudi v drugih delih vašega poslovanja.
+Te agente lahko uporabljajo tudi drugi deli vašega podjetja.
 
-- **Agent za pošiljanje**: ta agent predstavlja postopek pošiljanja in je odgovoren za vračilo izdelka prodajalcu. Ta agent se lahko uporablja tako za postopek vračila kot tudi za splošno pošiljanje izdelka ob nakupu.
-- **Agent za povratne informacije**: ta agent predstavlja postopek zbiranja povratnih informacij in je odgovoren za zbiranje povratnih informacij od kupca. Povratne informacije lahko zbirate kadar koli, ne le med postopkom vračila.
-- **Agent za eskalacijo**: ta agent predstavlja postopek eskalacije in je odgovoren za prenos težav na višjo raven podpore. Takšnega agenta lahko uporabite za vsak postopek, kjer je potrebna eskalacija.
-- **Agent za obveščanje**: ta agent predstavlja postopek obveščanja in je odgovoren za pošiljanje obvestil kupcu v različnih fazah postopka vračila.
-- **Agent za analitiko**: ta agent predstavlja analitični postopek in je odgovoren za analizo podatkov, povezanih s postopkom vračila.
-- **Agent za revizijo**: ta agent predstavlja revizijski postopek in je odgovoren za pregled postopka vračila, da zagotovi, da poteka pravilno.
-- **Agent za poročanje**: ta agent predstavlja poročevalski postopek in je odgovoren za ustvarjanje poročil o postopku vračila.
-- **Agent za znanje**: ta agent predstavlja postopek upravljanja z znanjem in je odgovoren za vzdrževanje baze znanja informacij, povezanih s postopkom vračila. Ta agent bi lahko bil seznanjen tako z vračili kot drugimi deli vašega poslovanja.
-- **Agent za varnost**: ta agent predstavlja varnostni postopek in je odgovoren za zagotavljanje varnosti postopka vračila.
-- **Agent za kakovost**: ta agent predstavlja postopek nadzora kakovosti in je odgovoren za zagotavljanje kakovosti postopka vračila.
+- **Agent za pošiljanje**: Ta agent predstavlja postopek pošiljanja in je odgovoren za pošiljanje izdelka nazaj prodajalcu. Ta agent se lahko uporablja tako za postopek vračila kupnine kot tudi za običajno pošiljanje izdelka, kupljenega na primer z nakupom.
+- **Agent za povratne informacije**: Ta agent predstavlja postopek zbiranja povratnih informacij in je odgovoren za njihovo zbiranje od stranke. Povratne informacije je mogoče pridobiti kadar koli, ne le med postopkom vračila kupnine.
+- **Agent za stopnjevanje**: Ta agent predstavlja postopek stopnjevanja in je odgovoren za posredovanje težav višji ravni podpore. To vrsto agenta lahko uporabite v vsakem postopku, pri katerem morate težavo posredovati na višjo raven.
+- **Agent za obveščanje**: Ta agent predstavlja postopek obveščanja in je odgovoren za pošiljanje obvestil stranki v različnih fazah postopka vračila kupnine.
+- **Analitični agent**: Ta agent predstavlja postopek analize in je odgovoren za analiziranje podatkov, povezanih s postopkom vračila kupnine.
+- **Revizijski agent**: Ta agent predstavlja postopek revizije in je odgovoren za revizijo postopka vračila kupnine, da zagotovi njegovo pravilno izvajanje.
+- **Agent za poročanje**: Ta agent predstavlja postopek poročanja in je odgovoren za pripravo poročil o postopku vračila kupnine.
+- **Agent za znanje**: Ta agent predstavlja proces upravljanja znanja in je odgovoren za vzdrževanje zbirke znanja z informacijami, povezanimi s postopkom vračila kupnine. Ta agent lahko pozna tako vračila kupnine kot tudi druge dele vašega podjetja.
+- **Varnostni agent**: Ta agent predstavlja varnostni postopek in je odgovoren za zagotavljanje varnosti postopka vračila kupnine.
+- **Agent za kakovost**: Ta agent predstavlja postopek zagotavljanja kakovosti in je odgovoren za zagotavljanje kakovosti postopka vračila kupnine.
 
-Prej je bilo naštetih kar nekaj agentov, tako za specifičen postopek vračila kot za splošne agente, ki jih lahko uporabljate tudi v drugih delih vašega poslovanja. Upamo, da vam to daje idejo, kako se lahko odločite, katere agente uporabiti v vašem multi-agentnem sistemu.
+Zgoraj je naštetih kar nekaj agentov, tako tistih, ki so značilni za postopek vračila kupnine, kot tudi splošnih agentov, ki jih je mogoče uporabiti v drugih delih vašega podjetja. Upamo, da vam je to dalo predstavo o tem, kako se lahko odločite, katere agente uporabiti v sistemu z več agenti.
 
 ## Naloga
 
-Oblikujte multi-agentni sistem za postopek podpore strankam. Prepoznajte agente, vključene v postopek, njihove vloge in odgovornosti ter kako medsebojno delujejo. Upoštevajte tako agente, specifične za postopek podpore strankam, kot tudi splošne agente, ki jih lahko uporabljate v drugih delih vašega poslovanja.
+Načrtujte večagentni sistem za proces podpore strankam. Opredelite agente, vključene v proces, njihove vloge in odgovornosti ter način njihovega medsebojnega sodelovanja. Upoštevajte tako agente, značilne za proces podpore strankam, kot tudi splošne agente, ki jih je mogoče uporabiti v drugih delih vašega podjetja.
 
+> Preden preberete naslednjo rešitev, dobro premislite; morda boste potrebovali več agentov, kot si mislite.
 
-> Preden preberete naslednjo rešitev, malo pomislite, morda boste potrebovali več agentov, kot mislite.
-
-> NAMIG: Razmislite o različnih fazah procesa podpore strankam in upoštevajte tudi agente, potrebne za kakršenkoli sistem.
+> NASVET: Razmislite o različnih fazah procesa podpore strankam in tudi o agentih, ki so potrebni za kateri koli sistem.
 
 ## Rešitev
 
@@ -162,43 +163,43 @@ Oblikujte multi-agentni sistem za postopek podpore strankam. Prepoznajte agente,
 
 ### Vprašanje 1
 
-Kateri scenarij je najbolj primeren za sistem z več agenti?
+Kateri scenarij je najprimernejši za večagentni sistem?
 
-- [ ] A1: Podporni bot odgovarja na pogosta vprašanja z uporabo ene baze znanja in majhne zbirke orodij.
-- [ ] A2: Postopek vračila zahteva ločene vloge za prevarante, plačila in skladnost, vsak z lastnimi orodji, njihovi rezultati pa morajo biti usklajeni.
-- [ ] A3: Enako preprosto zahtevo za klasifikacijo prejmemo na tisoče krat na uro.
+- [ ] A1: Bot za podporo odgovarja na pogosta vprašanja z uporabo ene zbirke znanja in manjšega nabora orodij.
+- [ ] A2: Potek vračila kupnine zahteva ločene vloge za odkrivanje goljufij, plačila in skladnost, vsaka s svojimi orodji, njihove rezultate pa je treba uskladiti.
+- [ ] A3: Ista preprosta zahteva za razvrščanje prispe tisočkrat na uro.
 
 ### Vprašanje 2
 
 Kdaj je običajno boljša izbira en sam agent?
 
-- [ ] A1: Nalogo lahko obdelamo z eno skupino navodil in orodij, brez predaje specialistom.
+- [ ] A1: Nalogo je mogoče opraviti z enim naborom navodil in orodij, brez predaj strokovnjakom.
 - [ ] A2: Agent ima dostop do več kot enega orodja.
-- [ ] A3: Postopek zahteva ločene vloge z različnimi dovoljenji in neodvisnimi revizijskimi sledmi.
+- [ ] A3: Potek dela zahteva ločene vloge z različnimi dovoljenji in neodvisnimi revizijskimi sledmi.
 
-[Rešitev kviza](./solution/solution-quiz.md)
+[Rešitve kviza](./solution/solution-quiz.md)
 
 ## Povzetek
 
-V tej lekciji smo si ogledali vzorec načrtovanja več agentov, vključno s scenariji, kjer so več agenti uporabni, prednostmi uporabe več agentov namesto enega samega, gradniki za implementacijo vzorca načrtovanja več agentov in kako imeti pregled nad tem, kako si med seboj medsebojno sodelujejo.
+V tej lekciji smo si ogledali večagentni oblikovalski vzorec, vključno s scenariji, v katerih je uporaba več agentov primerna, prednostmi uporabe več agentov namesto enega samega agenta, gradniki za uvedbo večagentnega oblikovalskega vzorca in načini za spremljanje medsebojnega sodelovanja več agentov.
 
-### Imate več vprašanj o vzorcu načrtovanja več agentov?
+### Imate še vprašanja o večagentnem oblikovalskem vzorcu?
 
-Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), da se srečate z drugimi učenci, se udeležite uric in dobite odgovore na vprašanja o AI agentih.
+Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kjer boste spoznali druge udeležence, se udeležili ur za vprašanja in dobili odgovore na vprašanja o agentih UI.
 
 ## Dodatni viri
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Dokumentacija Microsoft Agent Framework</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentni vzorci načrtovanja</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Dokumentacija ogrodja Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Oblikovalski vzorci agentnih sistemov</a>
 
 
 ## Prejšnja lekcija
 
-[Načrtovanje oblikovanja](../07-planning-design/README.md)
+[Načrtovanje zasnove](../07-planning-design/README.md)
 
 ## Naslednja lekcija
 
-[Metakognicija v AI agentih](../09-metacognition/README.md)
+[Metakognicija pri agentih UI](../09-metacognition/README.md)
 
 ---
 

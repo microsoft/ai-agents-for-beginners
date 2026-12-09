@@ -1,135 +1,124 @@
-# 🔍 Enterprise RAG z Microsoft Foundry (.NET)
+# 🔍 RAG za podjetja z Microsoft Foundry (.NET)
 
 ## 📋 Cilji učenja
 
-Ta zvezek prikazuje, kako zgraditi sisteme za generiranje z opozarjanjem na pridobivanje podatkov (RAG) na ravni podjetja z uporabo Microsoft Agent Framework v .NET z Microsoft Foundry. Naučili se boste ustvarjati agente, pripravljene za proizvodnjo, ki lahko iščejo po dokumentih in zagotavljajo natančne, kontekstno ozaveščene odgovore z varnostjo in skalabilnostjo na ravni podjetja.
+Uporabite Microsoft Agent Framework in različico agenta Microsoft Foundry, da odgovorite na vprašanje o potovalnem zavarovanju na podlagi priložene datoteke `document.md`.
 
-**Sposobnosti Enterprise RAG, ki jih boste zgradili:**
-- 📚 **Inteligenca dokumentov**: Napredno procesiranje dokumentov z Azure AI storitvami
-- 🔍 **Semantično iskanje**: Visokozmogljivo vektorsko iskanje z značilnostmi podjetja
-- 🛡️ **Varnostna integracija**: Nadzor dostopa na podlagi vlog in vzorci zaščite podatkov
-- 🏢 **Skalabilna arhitektura**: Sistem RAG, pripravljen za proizvodnjo z nadzorom
+- Naložite dokument in počakajte, da se indeksiranje v vektorski shrambi konča.
+- Agentu dodelite orodje File Search, omejeno na to shrambo.
+- Zahtevajte odgovor z navedbami virov. Poskusite zastaviti nepovezano vprašanje in preverite, ali agent upošteva navodilo, naj zavrne odgovor.
+- Po vaji odstranite naloženo datoteko, shrambo in različico agenta.
 
-## 🎯 Arhitektura Enterprise RAG
+## 🎯 Arhitektura RAG za podjetja
 
-### Osnovne komponente podjetja
-- **Microsoft Foundry**: Upravljana AI platforma podjetja z varnostjo in skladnostjo
-- **Vztrajno upravljanje agentov**: Agent z zgodovino pogovorov in upravljanjem konteksta
-- **Upravljanje vektorskih shramb**: Indeksiranje in pridobivanje dokumentov na ravni podjetja
-- **Identitetna integracija**: Avtentikacija Azure AD in nadzor dostopa na podlagi vlog
+### Osrednje komponente za podjetja
+- **Microsoft Foundry**: Upravljana platforma za umetno inteligenco za podjetja z varnostjo in skladnostjo
+- **Različice agentov**: Deklarativna definicija agenta Foundry poveže File Search z vektorsko shrambo za ta zagon
+- **Upravljanje vektorskih shramb**: Indeksiranje in iskanje dokumentov na ravni podjetij
+- **Integracija identitete**: Preverjanje pristnosti Microsoft Entra ID in nadzor dostopa na podlagi vlog
 
 ### Prednosti .NET za podjetja
-- **Tipna varnost**: Preverjanje napak med prevajanjem za operacije RAG in podatkovne strukture
-- **Asinhrona zmogljivost**: Nezaustavljajoče procesiranje in iskanje dokumentov
-- **Upravljanje pomnilnika**: Učinkovita raba virov za velike zbirke dokumentov
-- **Integracijski vzorci**: Nativna integracija Azure storitev z uporabe DI (odvisnostne injekcije)
+- **Varnost tipov**: Preverjanje operacij RAG in podatkovnih struktur med prevajanjem
+- **Učinkovitost asinhronega izvajanja**: Nezaviralna obdelava dokumentov in iskalne operacije
+- **Upravljanje pomnilnika**: Učinkovita uporaba virov za velike zbirke dokumentov
+- **Vzorci integracije**: Izvorna integracija z Azureovimi storitvami z vbrizgavanjem odvisnosti
 
 ## 🏗️ Tehnična arhitektura
 
-### Pipeline za Enterprise RAG
+### Cevovod RAG za podjetja
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Osnovne .NET komponente
-- **Azure.AI.Agents.Persistent**: Upravljanje agentov z vztrajnim stanjem
-- **Azure.Identity**: Integrirana avtentikacija za varni dostop do storitev Azure
-- **Microsoft.Agents.AI.AzureAI**: Okvir za agente optimiziran za Azure
-- **System.Linq.Async**: Visokozmogljive asinhrone LINQ operacije
+### Osrednje komponente .NET
+- **Azure.AI.Projects**: Ustvarite različico agenta in pridobite odjemalce za datoteke, vektorske shrambe in Responses, omejene na projekt.
+- **Azure.Identity**: Uporabite `AzureCliCredential` po `az login`.
+- **Microsoft Agent Framework**: Prilagodite odjemalca Responses, vezanega na različico, v `AIAgent` in zastavite vprašanje v `AgentSession`.
 
-## 🔧 Lastnosti in koristi za podjetja
+## 🔧 Funkcije in prednosti za podjetja
+
+Razdelki o varnosti, skaliranju in uvajanju opisujejo vidike razširitve tega vzorca, ne pa kontrol, ki jih izvaja predstavitveni primer.
 
 ### Varnost in skladnost
-- **Integracija Azure AD**: Upravljanje identitet podjetja in avtentikacija
-- **Dostop na osnovi vlog**: Natančne pravice dostopa do dokumentov in operacij
-- **Zaščita podatkov**: Šifriranje pri mirovanju in prenosu za občutljive dokumente
-- **Revizijsko beleženje**: Celovito spremljanje aktivnosti za zahteve skladnosti
+- **Integracija Microsoft Entra ID**: Upravljanje identitet in preverjanje pristnosti za podjetja
+- **Dostop na podlagi vlog**: Natančno določena dovoljenja za dostop do dokumentov in izvajanje operacij
+- **Zaščita podatkov**: Šifriranje občutljivih dokumentov v mirovanju in med prenosom
+- **Dnevniško beleženje revizij**: Celovito sledenje dejavnostim za izpolnjevanje zahtev glede skladnosti
 
-### Zmogljivost in skalabilnost
-- **Upravljanje povezav (Connection Pooling)**: Učinkovito upravljanje povezav do Azure storitev
-- **Asinhrono procesiranje**: Nezaustavljajoče operacije za scenarije z visokim pretokom
+### Zmogljivost in razširljivost
+- **Združevanje povezav**: Učinkovito upravljanje povezav z Azureovimi storitvami
+- **Asinhrona obdelava**: Nezaviralne operacije za scenarije z velikim pretokom
 - **Strategije predpomnjenja**: Inteligentno predpomnjenje pogosto dostopanih dokumentov
-- **Uravnoteženje obremenitev**: Porazdeljeno procesiranje za obsežne implementacije
+- **Izravnavanje obremenitve**: Porazdeljena obdelava za uvedbe velikega obsega
 
-### Upravljanje in nadzor
-- **Preverjanje zdravja**: Vgrajeni nadzor komponent RAG sistema
-- **Meritve zmogljivosti**: Podrobna analitika kakovosti iskanja in časov odziva
-- **Ravnanje z napakami**: Celovito upravljanje napak s politiko ponavljanja
-- **Upravljanje nastavitev**: Specifične nastavitve okolja z validacijo
+### Upravljanje in spremljanje
+- **Preverjanja stanja**: Vgrajeno spremljanje komponent sistema RAG
+- **Meritve zmogljivosti**: Podrobna analitika kakovosti iskanja in odzivnih časov
+- **Obravnavanje napak**: Celovito upravljanje izjem s pravilniki ponovnih poskusov
+- **Upravljanje konfiguracije**: Nastavitve za posamezna okolja s preverjanjem veljavnosti
 
-## ⚙️ Predpogoji in namestitev
+## ⚙️ Predpogoji in nastavitev
+
+Zaženite iz `05-agentic-rag/code_samples`, da se `document.md` pravilno razreši. Za zvezek uporabite jedro C# (.NET Interactive). Pripeti paketi SDK nekatere tipe Responses in orodij označujejo kot poskusne; primeri izrecno dovolijo ta opozorila.
 
 **Razvojno okolje:**
-- .NET 9.0 SDK ali novejši
-- Visual Studio 2022 ali VS Code s C# razširitvijo
-- Azure naročnina z dostopom do Microsoft Foundry
+- .NET 10 SDK ali novejša različica
+- Visual Studio s podporo za .NET 10 ali VS Code z razširitvijo C#
+- Naročnina Azure z dostopom do Microsoft Foundry
 
-**Zahtevani NuGet paketi:**
+**Zahtevani paketi NuGet:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Nastavitev Azure avtentikacije:**
-```bash
-# Namestite Azure CLI in se prijavite
-az login
-az account set --subscription "your-subscription-id"
+**Okolje in dovoljenja:** Vpišite se z `az login`. Vaša identiteta mora imeti v projektu vlogo **Foundry User**, da lahko ustvari različico agenta in uporablja File Search. Upoštevajte [Nastavitev tečaja](../../00-course-setup/README.md), da preverite dostop do projekta. Nastavite te spremenljivke lupine ali jih dodajte v nesledeno datoteko `.env`:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Konfiguracija okolja:**
-* Konfiguracija Microsoft Foundry (samodejno upravljano preko Azure CLI)
-* Prepričajte se, da ste avtenticirani v pravilni Azure naročnini
+Uvedba mora podpirati Responses in File Search. Aplikacija naloži samo priloženo datoteko `document.md`, počaka na indeksiranje in nato poizveduje po različici, ki jo je ustvarila. Poskusi izbrisati to različico, vektorsko shrambo in naloženo datoteko v `finally`. Če se izvajanje prekine, preverite, ali so v projektu ostali kakšni elementi.
 
-## 📊 Vzorce Enterprise RAG
+## 📊 Vzorci RAG za podjetja
 
-### Vzorce upravljanja dokumentov
-- **Serijski nalaganje**: Učinkovita obdelava velikih zbirk dokumentov
-- **Inkrementalne posodobitve**: Dodajanje in spreminjanje dokumentov v realnem času
-- **Nadzor različic**: Različice dokumentov in sledenje sprememb
+### Vzorci upravljanja dokumentov
+- **Množično nalaganje**: Učinkovita obdelava velikih zbirk dokumentov
+- **Postopne posodobitve**: Dodajanje in spreminjanje dokumentov v realnem času
+- **Nadzor različic**: Različice dokumentov in sledenje spremembam
 - **Upravljanje metapodatkov**: Bogati atributi dokumentov in taksonomija
 
-### Vzorce iskanja in pridobivanja
-- **Hibridno iskanje**: Združevanje semantičnega in ključnoločnega iskanja za optimalne rezultate
-- **Večdimenzionalno filtriranje**: Večplasten filter in kategorizacija
-- **Prilagoditev relevantnosti**: Prilagojeni algoritmi točkovanja za domensko specifične potrebe
+### Vzorci iskanja in pridobivanja
+- **Hibridno iskanje**: Združevanje semantičnega iskanja in iskanja po ključnih besedah za optimalne rezultate
+- **Fasetno iskanje**: Večdimenzionalno filtriranje in razvrščanje v kategorije
+- **Uravnavanje ustreznosti**: Prilagojeni algoritmi točkovanja za potrebe posameznih domen
 - **Razvrščanje rezultatov**: Napredno razvrščanje z integracijo poslovne logike
 
-### Vzorce varnosti
-- **Varnost na ravni dokumenta**: Natančen nadzor dostopa za posamezne dokumente
-- **Klasifikacija podatkov**: Avtomatsko označevanje občutljivosti in zaščita
-- **Revizijski sledovi**: Celovito beleženje vseh RAG operacij
-- **Zaščita zasebnosti**: Možnosti zaznavanja in prekrivanja osebnih podatkov (PII)
+### Varnostni vzorci
+- **Varnost na ravni dokumenta**: Natančen nadzor dostopa za vsak dokument posebej
+- **Klasifikacija podatkov**: Samodejno označevanje občutljivosti in zaščita
+- **Revizijske sledi**: Celovito beleženje vseh operacij RAG
+- **Varstvo zasebnosti**: Zmogljivosti za zaznavanje in anonimizacijo osebnih podatkov
 
-## 🔒 Lastnosti varnosti za podjetja
+## 🔒 Varnostne funkcije za podjetja
 
-### Avtentikacija in avtorizacija
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### Preverjanje pristnosti in avtorizacija
+`AIProjectClient` uporablja vašo identiteto Azure CLI. Dodelitve vlog v projektu, ne navodila v pozivu, določajo, kdo lahko ustvarja agente ali bere naložene datoteke.
 
 ### Zaščita podatkov
-- **Šifriranje**: Končna do končne šifriranje za dokumente in indeks iskanja
-- **Kontrola dostopa**: Integracija z Azure AD za pravice uporabnikov in skupin
-- **Lokacija podatkov**: Geografska lokacija podatkov za skladnost
-- **Varnostno kopiranje in obnovitev**: Avtomatizirane možnosti varnostnega kopiranja in obnovitve po nesrečah
+- **Šifriranje**: Šifriranje dokumentov in iskalnih indeksov od začetka do konca
+- **Kontrole dostopa**: Integracija z Microsoft Entra ID za dovoljenja uporabnikov in skupin
+- **Lokacija podatkov**: Nadzor geografske lokacije podatkov za zagotavljanje skladnosti
+- **Varnostno kopiranje in obnovitev**: Zmogljivosti za samodejno varnostno kopiranje in obnovitev po nesreči
 
 ## 📈 Optimizacija zmogljivosti
 
-### Vzorce asinhrone obdelave
+### Vzorci asinhrone obdelave
 ```csharp
 // Efficient async document processing
 await foreach (var document in documentStream.AsAsyncEnumerable())
@@ -139,68 +128,68 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Upravljanje pomnilnika
-- **Pretakanje obdelave**: Obdelava velikih dokumentov brez težav s pomnilnikom
-- **Združevanje virov**: Učinkovita ponovno uporaba dragocenih virov
-- **Zbirka odpadkov**: Optimizirani vzorci dodeljevanja pomnilnika
-- **Upravljanje povezav**: Pravilno upravljanje življenjskega cikla povezave do Azure storitev
+- **Pretakanje obdelave**: Obdelujte velike dokumente brez težav s pomnilnikom
+- **Združevanje virov**: Učinkovita ponovna uporaba virov, ki zahtevajo veliko sredstev
+- **Zbiranje smeti**: Optimizirani vzorci dodeljevanja pomnilnika
+- **Upravljanje povezav**: Ustrezno upravljanje življenjskega cikla povezav z Azureovimi storitvami
 
 ### Strategije predpomnjenja
-- **Predpomnjenje poizvedb**: Predpomnjenje pogosto izvajajočih se iskanj
-- **Predpomnjenje dokumentov**: Predpomnjenje v pomnilniku za pogosto dostopane dokumente
+- **Predpomnjenje poizvedb**: Predpomnite pogosto izvajana iskanja
+- **Predpomnjenje dokumentov**: Predpomnjenje pogosto uporabljenih dokumentov v pomnilniku
 - **Predpomnjenje indeksov**: Optimizirano predpomnjenje vektorskih indeksov
-- **Predpomnjenje rezultatov**: Inteligentno predpomnjenje generiranih odgovorov
+- **Predpomnjenje rezultatov**: Inteligentno predpomnjenje ustvarjenih odgovorov
 
-## 📊 Primeri uporabe za podjetja
+## 📊 Primeri uporabe RAG v podjetjih
 
 ### Upravljanje znanja
-- **Podjetniški wiki**: Inteligentno iskanje po korporativnih zbirkah znanja
-- **Pravila in postopki**: Avtomatizirano usmerjanje za skladnost in postopke
-- **Učni materiali**: Inteligentna pomoč pri učenju in razvoju
-- **Raziskovalne baze podatkov**: Sistemi za analizo akademskih in raziskovalnih dokumentov
+- **Korporativni wiki**: Inteligentno iskanje po zbirkah znanja podjetja
+- **Pravilniki in postopki**: Samodejno usmerjanje glede skladnosti in postopkov
+- **Učna gradiva**: Inteligentna pomoč pri učenju in razvoju
+- **Raziskovalne zbirke podatkov**: Sistemi za analizo akademskih in raziskovalnih člankov
 
 ### Podpora strankam
-- **Baza znanja za podporo**: Avtomatizirani odgovori za stranko
-- **Dokumentacija izdelkov**: Inteligentno pridobivanje informacij o izdelku
-- **Vodniki za odpravljanje težav**: Kontekstualna pomoč pri reševanju problemov
-- **Sistemi pogostih vprašanj (FAQ)**: Dinamična generacija FAQ iz zbirk dokumentov
+- **Zbirka znanja za podporo**: Samodejni odgovori službe za pomoč strankam
+- **Dokumentacija izdelkov**: Inteligentno pridobivanje informacij o izdelkih
+- **Navodila za odpravljanje težav**: Kontekstualna pomoč pri reševanju težav
+- **Sistemi s pogostimi vprašanji**: Dinamično ustvarjanje pogostih vprašanj iz zbirk dokumentov
 
-### Regulatorna skladnost
-- **Analiza pravnih dokumentov**: Inteligenca pogodb in pravnih dokumentov
-- **Nadzor skladnosti**: Avtomatizirano preverjanje skladnosti z regulativami
-- **Ocenjevanje tveganj**: Analiza tveganj na osnovi dokumentov in poročanje
-- **Podpora reviziji**: Inteligentno odkrivanje dokumentov za revizije
+### Skladnost s predpisi
+- **Analiza pravnih dokumentov**: Inteligentna obdelava pogodb in pravnih dokumentov
+- **Spremljanje skladnosti**: Samodejno preverjanje skladnosti s predpisi
+- **Ocena tveganja**: Analiza in poročanje o tveganjih na podlagi dokumentov
+- **Podpora pri revizijah**: Inteligentno odkrivanje dokumentov za revizije
 
-## 🚀 Implementacija v produkciji
+## 🚀 Uvajanje v produkcijo
 
-### Nadzor in opazovanje
-- **Application Insights**: Podrobna telemetrija in nadzor zmogljivosti
-- **Prilagojene meritve**: Sledenje in obveščanje poslovno specifičnih KPI-jev
-- **Porazdeljeno sledenje**: Celovito sledenje zahtevkom preko storitev
-- **Nadzorne plošče zdravja**: Vizualizacija zdravja in zmogljivosti sistema v realnem času
+### Spremljanje in opazljivost
+- **Application Insights**: Podrobna telemetrija in spremljanje zmogljivosti
+- **Meritve po meri**: Sledenje ključnim kazalnikom uspešnosti in opozarjanje za posamezne poslovne potrebe
+- **Porazdeljeno sledenje**: Sledenje zahtevam od začetka do konca med storitvami
+- **Nadzorne plošče stanja**: Vizualizacija stanja in zmogljivosti sistema v realnem času
 
-### Skalabilnost in zanesljivost
-- **Samodejno skaliranje**: Samodejno prilagajanje glede na obremenitev in metrike zmogljivosti
-- **Visoka razpoložljivost**: Večregijska razmestitev z možnostmi preklopa v sili
-- **Testiranje obremenitve**: Validacija zmogljivosti pod pogoji obremenitve podjetja
-- **Obnova po nesreči**: Avtomatizirani postopki varnostnega kopiranja in obnove
+### Razširljivost in zanesljivost
+- **Samodejno skaliranje**: Samodejno prilagajanje obsega glede na obremenitev in meritve zmogljivosti
+- **Visoka razpoložljivost**: Večregionalna uvedba z možnostmi preklopa ob odpovedi
+- **Testiranje obremenitve**: Preverjanje zmogljivosti pri obremenitvah na ravni podjetij
+- **Obnovitev po nesreči**: Samodejni postopki varnostnega kopiranja in obnovitve
 
-Ste pripravljeni zgraditi sisteme RAG na ravni podjetja, ki lahko obvladujejo občutljive dokumente v velikem obsegu? Začnimo z načrtovanjem inteligentnih sistemov znanja za podjetja! 🏢📖✨
+Ste pripravljeni ustvariti sisteme RAG za podjetja, ki lahko obsežno obdelujejo občutljive dokumente? Načrtujmo inteligentne sisteme znanja za podjetja! 🏢📖✨
 
-## Implementacija kode
+## Izvedba kode
 
-Celoten delujoči vzorec kode za to lekcijo je na voljo v `05-dotnet-agent-framework.cs`.
+[Različica za zvezek](./05-dotnet-agent-framework.ipynb) · [Aplikacija na osnovi datotek](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 Za zagon primera:
 
 ```bash
-# Nastavite skripto kot izvršljivo (Linux/macOS)
+# Make the script executable (Linux/macOS)
 chmod +x 05-dotnet-agent-framework.cs
 
-# Zaženite .NET aplikacijo v eni datoteki
+# Run the .NET Single File App
 ./05-dotnet-agent-framework.cs
 ```
 
-Ali pa uporabite neposredno `dotnet run`:
+Lahko pa uporabite neposredno `dotnet run`:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
@@ -208,12 +197,12 @@ dotnet run 05-dotnet-agent-framework.cs
 
 Koda prikazuje:
 
-1. **Namestitev paketov**: Namestitev zahtevanih NuGet paketov za Azure AI agente
-2. **Konfiguracija okolja**: Nalaganje Microsoft Foundry končnega točke in nastavitev modela
-3. **Nalaganje dokumenta**: Nalaganje dokumenta za RAG obdelavo
-4. **Ustvarjanje vektorske shramba**: Ustvarjanje vektorske shrambe za semantično iskanje
-5. **Konfiguracija agenta**: Nastavitev AI agenta z zmožnostjo iskanja datotek
-6. **Izvajanje poizvedb**: Izvajanje poizvedb na naloženem dokumentu
+1. **Namestitev paketov**: Namestitev zahtevanih paketov NuGet za Azure AI Agents
+2. **Konfiguracija okolja**: Nalaganje nastavitev končne točke in modela Microsoft Foundry
+3. **Nalaganje dokumenta**: Nalaganje dokumenta za obdelavo RAG
+4. **Ustvarjanje vektorske shrambe**: Ustvarjanje vektorske shrambe za semantično iskanje
+5. **Konfiguracija agenta**: Nastavitev agenta umetne inteligence z zmogljivostmi iskanja po datotekah
+6. **Izvajanje poizvedb**: Izvajanje poizvedb glede na naloženi dokument
 
 ---
 

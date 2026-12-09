@@ -1,274 +1,249 @@
-# Byg Agent-til-Agent Kommunikationssystemer med MCP
+# Opbygning af agent-til-agent-kommunikationssystemer med MCP
 
-> TL;DR - Kan du bygge Agent2Agent kommunikation på MCP? Ja!
+> Dette eksempel bruger MCP Python SDK 2.3.0 til at demonstrere Streamable HTTP, statusopdateringer, brugerinput og et hændelseslager i hukommelsen. Det gemmer ikke klientsessioner på tværs af procesgenstarter. Serverinitieret sampling bruges ikke; tilslut en modeludbyder direkte, når serveren har brug for modelgenereret indhold.
 
-MCP har udviklet sig betydeligt ud over dets oprindelige mål om "at levere kontekst til LLM'er". Med nylige forbedringer inklusive [genoptagelige streams](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [elicitation](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) og notifikationer ([progression](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) og [ressourcer](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), giver MCP nu et robust fundament for at bygge komplekse agent-til-agent kommunikationssystemer.
+MCP tilbyder en standardiseret måde, hvorpå værter kan oprette forbindelse til værktøjer og data. Dette eksempel fokuserer på aktuelle SDK-mønstre for Streamable HTTP, statusmeddelelser og brugerinput. Se [migrationsvejledningen til MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x) for aktuel vejledning om integration med Agent Framework.
 
-## Misforståelsen om Agent/Værktøj
+Den selvstændige klient bruger `ClientSession` til direkte at demonstrere fremskridt på protokolniveau og callbacks for brugerinput. Dette er separat fra at indsætte en session på lavt niveau i et Agent Framework MCP-værktøj; brug den overordnede `mcp.Client`-livscyklus, der er beskrevet i migrationsvejledningen, til MCP-værktøjer, der administreres af frameworket.
 
-Efterhånden som flere udviklere undersøger værktøjer med agent-lignende adfærd (kører i lange perioder, kan kræve yderligere input under udførelsen osv.), er en almindelig misforståelse, at MCP er uegnet, primært fordi tidlige eksempler på dets primitive værktøjer fokuserede på simple forespørgsel-svar mønstre.
+## Misforståelsen om agenter/værktøjer
 
-Denne opfattelse er forældet. MCP-specifikationen er blevet væsentligt forbedret i løbet af de sidste par måneder med kapaciteter, der lukker hullet for at bygge langvarende agent-lignende adfærd:
+Efterhånden som flere udviklere udforsker værktøjer med agentiske egenskaber (kører i lange perioder, kan kræve yderligere input under kørslen osv.), er en almindelig misforståelse, at MCP primært er uegnet, fordi tidlige eksempler på dets værktøjsprimitiv fokuserede på enkle mønstre med anmodning og svar.
 
-- **Streaming & Delvise Resultater**: Opdateringer af fremdrift i realtid under udførelse
-- **Genoptagelighed**: Klienter kan genforbinde og fortsætte efter afbrydelse
-- **Holdbarhed**: Resultater overlever server-genstart (f.eks. via ressource-links)
-- **Multi-turn**: Interaktiv input under udførelse via elicitation og sampling
+MCP-værktøjer kan understøtte langvarig agentadfærd, når værten og serveren implementerer de relevante protokolfunktioner:
 
-Disse funktioner kan kombineres for at muliggøre komplekse agent-lignende og multi-agent applikationer, alle implementeret på MCP-protokollen.
+- **Streaming og delvise resultater**: Statusopdateringer i realtid under kørslen
+- **Afspilning af hændelser**: En server kan stille et hændelseslager til rådighed for understøttede genforbindelsesforløb; dette eksempels lager er i hukommelsen og er ikke permanent.
+- **Holdbarhed**: Vedvarende ressourcer kan bevare opgavetilstanden på tværs af servergenstarter, når de understøttes af holdbar lagring.
+- **Flere runder**: Brugerinput giver en server mulighed for at anmode om input fra et menneske. For modelgenereret indhold skal du kalde en udbyder direkte i stedet for at starte nye serverinitierede samplingintegrationer.
 
-Til reference vil vi referere til en agent som et "værktøj", der er tilgængeligt på en MCP-server. Dette indebærer eksistensen af en host-applikation, der implementerer en MCP-klient, som etablerer en session med MCP-serveren og kan kalde agenten.
+Disse funktioner kan kombineres for at muliggøre komplekse agentiske applikationer og applikationer med flere agenter, der alle er udrullet på MCP-protokollen.
 
-## Hvad Gør Et MCP-Værktøj "Agent-lignende"?
+Til reference bruger vi betegnelsen "værktøj" om en agent, der er tilgængelig på en MCP-server. Dette forudsætter, at der findes et værtsprogram, som implementerer en MCP-klient, der opretter en session med MCP-serveren og kan kalde agenten.
 
-Før vi dykker ned i implementeringen, lad os fastlægge hvilke infrastrukturelle kapaciteter der er nødvendige for at understøtte langvarige agenter.
+## Hvad gør et MCP-værktøj "agentisk"?
 
-> Vi definerer en agent som en enhed, der kan operere autonomt over længere perioder, i stand til at håndtere komplekse opgaver, som kan kræve flere interaktioner eller justeringer baseret på realtids-feedback.
+Før vi går i gang med implementeringen, skal vi fastslå, hvilke infrastrukturfunktioner der er nødvendige for at understøtte langvarige agenter.
 
-### 1. Streaming & Delvise Resultater
+> Vi definerer en agent som en enhed, der kan operere autonomt over længere perioder og håndtere komplekse opgaver, som kan kræve flere interaktioner eller justeringer baseret på feedback i realtid.
 
-Traditionelle forespørgsel-svar mønstre fungerer ikke for langvarige opgaver. Agenter skal levere:
+### 1. Streaming og delvise resultater
 
-- Opdateringer af fremdrift i realtid
+Traditionelle mønstre med anmodning og svar fungerer ikke for langvarige opgaver. Agenter skal kunne levere:
+
+- Statusopdateringer i realtid
 - Mellemliggende resultater
 
-**MCP Support**: Ressourceopdateringsnotifikationer muliggør streaming af delvise resultater, selvom dette kræver omhyggelig design for at undgå konflikter med JSON-RPC's 1:1 forespørgsel/svar-model.
+**MCP-understøttelse**: Meddelelser om ressourceopdateringer muliggør streaming af delvise resultater, men det kræver omhyggeligt design for at undgå konflikter med JSON-RPC's 1:1-model for anmodning/svar.
 
-| Funktion                  | Brugssag                                                                                                                                                                      | MCP Support                                                                              |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Opdateringer i Realtid    | Bruger anmoder om en kodebase-migreringsopgave. Agenten streamer fremdrift: "10% - Analyserer afhængigheder... 25% - Konverterer TypeScript-filer... 50% - Opdaterer imports..." | ✅ Progressionsnotifikationer                                                             |
-| Delvise Resultater        | "Generer en bog"-opgave streamer delvise resultater, f.eks. 1) Historieoversigt, 2) Kapiteloversigt, 3) Hvert kapitel som færdigt. Host kan inspicere, annullere eller omdirigere. | ✅ Notifikationer kan "udvides" til at inkludere delvise resultater se forslag i PR 383, 776  |
+| Funktion                   | Anvendelse                                                                                                                                                                       | MCP-understøttelse                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Statusopdateringer i realtid | Brugeren anmoder om en migreringsopgave for en kodebase. Agenten streamer status: "10 % - Analyserer afhængigheder... 25 % - Konverterer TypeScript-filer... 50 % - Opdaterer importer..." | ✅ Statusmeddelelser                                                                        |
+| Delvise resultater            | Opgaven "Generér en bog" streamer delvise resultater, f.eks. 1) Handlingsforløb, 2) Kapitelliste, 3) Hvert kapitel, efterhånden som det færdiggøres. Værten kan inspicere, annullere eller omdirigere på ethvert tidspunkt. | ✅ Meddelelser kan "udvides" til at omfatte delvise resultater, se forslag i PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 1:</strong> Dette diagram illustrerer, hvordan en MCP-agent streamer opdateringer om fremdrift i realtid og delvise resultater til host-applikationen under en langvarig opgave, hvilket gør det muligt for brugeren at overvåge udførelsen i realtid.
+<strong>Figur 1:</strong> Dette diagram viser, hvordan en MCP-agent streamer statusopdateringer og delvise resultater i realtid til værtsprogrammet under en langvarig opgave, så brugeren kan følge kørslen i realtid.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Værtsapp<br/>(MCP-klient)
-    participant Server as MCP-server<br/>(Agentværktøj)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Start lang opgave
-    Host->>Server: Kald agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop Statusopdateringer
-        Server-->>Host: Status + delvise resultater
-        Host-->>User: Stream-opdateringer
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ Endeligt resultat
-    Host-->>User: Færdig
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
-### 2. Genoptagelighed
+### 2. Genoptagelse
 
-Agenter skal håndtere netværksafbrydelser på en elegant måde:
+Agenter skal håndtere netværksafbrydelser problemfrit:
 
-- Genforbinde efter (klient) afbrydelse
-- Fortsætte hvor de slap (beskedsgenlevering)
+- Genopret forbindelse efter afbrydelse af klienten
+- Fortsæt fra det sted, hvor de slap (genlevering af meddelelser)
 
-**MCP Support**: MCP StreamableHTTP transport understøtter i dag session-genoptagelse og besked-genlevering med sessions-ID'er og sidste begivenheds-ID'er. Det vigtige her er, at serveren skal implementere et EventStore, der muliggør genafspilning af begivenheder ved klient-genforbindelse.  
-Bemærk, at der findes et fællesskabsforslag (PR #975), der undersøger transport-agnostiske genoptagelige streams.
+**MCP-understøttelse**: Streamable HTTP kan afspille gemte hændelser igen, når serveren stiller et hændelseslager til rådighed. Dette lagers `SimpleEventStore` er i hukommelsen, så indholdet går tabt, når serveren stopper. SDK 2.x-klienteksemplerne her dækker aktive forbindelser; de gemmer ikke klientens sessions-id'er og genoptager ikke en klientproces efter genstart.
 
-| Funktion       | Brugssag                                                                                                                                                | MCP Support                                                            |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Genoptagelighed | Klienten afbryder under langvarig opgave. Ved genforbindelse genoptages session med manglende begivenheder genafspillet og fortsætter sømløst hvor den slap. | ✅ StreamableHTTP transport med sessions-ID'er, begivenhedsafspilning og EventStore |
+| Funktion       | Anvendelse                                                                                                                                                   | MCP-understøttelse                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Afspilning af hændelser | En klient genopretter forbindelsen, mens serveren stadig kører, og anmoder om hændelser efter et gemt hændelses-id. | ✅ Streamable HTTP kan afspille hændelser igen, når et hændelseslager er konfigureret; dette eksempel bruger lagring i hukommelsen. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 2:</strong> Dette diagram viser, hvordan MCP's StreamableHTTP transport og event store muliggør sømløs session-genoptagelse: hvis klienten afbryder, kan den genforbinde og genafspille manglende begivenheder, så opgaven fortsætter uden tab af fremdrift.
+<strong>Figur 2:</strong> Dette diagram viser mønsteret for afspilning af hændelser på serversiden. Eksemplets lager i hukommelsen overlever ikke en servergenstart, og klienten gemmer ikke sessionstilstanden.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Værtsapp<br/>(MCP-klient)
-    participant Server as MCP-server<br/>(Agentværktøj)
-    participant Store as Begivenhedslager
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: Start opgave
-    Host->>Server: Ring til værktøj [session: abc123]
-    Server->>Store: Gem begivenheder
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 Forbindelse tabt
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: Opret forbindelse igen [session: abc123]
-    Store-->>Server: Afspil begivenheder
-    Server-->>Host: Indhent + fortsæt
-    Host-->>User: ✅ Fuldført
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
 ### 3. Holdbarhed
 
-Langvarige agenter har brug for persistente tilstande:
+Langvarige agenter har brug for vedvarende tilstand:
 
-- Resultater overlever server-genstart
-- Status kan hentes uden for bånd
-- Fremdriftssporing på tværs af sessioner
+- Resultater overlever servergenstarter
+- Status kan hentes uden for den aktuelle forbindelse
+- Statussporing på tværs af sessioner
 
-**MCP Support**: MCP understøtter nu en Ressourcelink-returtype for værktøjskald. I dag er et muligt mønster at designe et værktøj, der opretter en ressource og straks returnerer et ressource-link. Værktøjet kan fortsætte med at adressere opgaven i baggrunden og opdatere ressourcen. Til gengæld kan klienten vælge at afspørge tilstanden af denne ressource for at få delvise eller fulde resultater (baseret på hvilke ressourceopdateringer serveren leverer), eller abonnere på ressourcen for opdateringsnotifikationer.
+**MCP-understøttelse**: MCP understøtter nu en Resource link-returtype for værktøjskald. En mulig fremgangsmåde i dag er at udforme et værktøj, der opretter en ressource og straks returnerer et ressource-link. Værktøjet kan fortsætte med at håndtere opgaven i baggrunden og opdatere ressourcen. Klienten kan så vælge at afspørge ressourcens tilstand for at hente delvise eller fuldstændige resultater (afhængigt af hvilke ressourceopdateringer serveren leverer) eller abonnere på ressourcen for at modtage meddelelser om opdateringer.
 
-En begrænsning her er, at afspørgning af ressourcer eller abonnementsopdateringer kan forbruge ressourcer med konsekvenser ved skala. Der findes et åbent fællesskabsforslag (inklusive #992), der undersøger muligheden for at inkludere webhooks eller triggere, som serveren kan kalde for at underrette klienten/host-applikationen om opdateringer.
+En begrænsning er, at afspørgning af ressourcer eller abonnement på opdateringer kan forbruge ressourcer med konsekvenser ved stor skala. Der er et åbent community-forslag (herunder #992), der undersøger muligheden for at inkludere webhooks eller udløsere, som serveren kan kalde for at underrette klient-/værtsprogrammet om opdateringer.
 
-| Funktion    | Brugssag                                                                                                                                       | MCP Support                                                      |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Holdbarhed | Serveren går ned under data-migreringsopgave. Resultater og fremdrift overlever genstart, klient kan tjekke status og fortsætte fra persistent ressource. | ✅ Ressourcelinks med persistent lagring og statusnotifikationer |
+| Funktion    | Anvendelse                                                                                                                                        | MCP-understøttelse                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Holdbarhed | Serveren går ned under en datamigreringsopgave. Resultater og status overlever genstart, og klienten kan kontrollere status og fortsætte fra den vedvarende ressource. | ✅ Ressource-links med vedvarende lagring og statusmeddelelser |
 
-I dag er et almindeligt mønster at designe et værktøj, der opretter en ressource og straks returnerer et ressource-link. Værktøjet kan i baggrunden tage sig af opgaven, udsende ressource-notifikationer, der fungerer som fremdriftsopdateringer eller indeholder delvise resultater, og opdatere indholdet i ressourcen efter behov.
+I dag er et almindeligt mønster at udforme et værktøj, der opretter en ressource og straks returnerer et ressource-link. Værktøjet kan håndtere opgaven i baggrunden, udsende ressourcemeddelelser, der fungerer som statusopdateringer eller indeholder delvise resultater, og opdatere indholdet i ressourcen efter behov.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 3:</strong> Dette diagram viser, hvordan MCP-agenter bruger persistente ressourcer og statusnotifikationer til at sikre, at langvarige opgaver overlever server-genstart, således at klienter kan tjekke fremdrift og hente resultater, selv efter fejl.
+<strong>Figur 3:</strong> Dette diagram viser, hvordan MCP-agenter bruger vedvarende ressourcer og statusmeddelelser til at sikre, at langvarige opgaver overlever servergenstarter, så klienter kan kontrollere status og hente resultater, selv efter fejl.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Host-app<br/>(MCP-klient)
-    participant Server as MCP-server<br/>(Agentværktøj)
-    participant DB as Vedvarende lagring
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
 
-    User->>Host: Start opgave
-    Host->>Server: Kald værktøj
-    Server->>DB: Opret ressource + opdateringer
-    Server-->>Host: 🔗 Ressourcelink
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 Server genstart
+    Note over Server: 💥 Server restart
 
-    User->>Host: Tjek status
-    Host->>Server: Hent ressource
-    Server->>DB: Indlæs tilstand
-    Server-->>Host: Nuværende fremskridt
-    Server->>DB: Fuldfør + underret
-    Host-->>User: ✅ Fuldført
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
-### 4. Multi-Turn Interaktioner
+### 4. Interaktioner med flere runder
 
-Agenter har ofte brug for yderligere input under udførelsen:
+Agenter har ofte brug for yderligere input under kørslen:
 
-- Menneskelig afklaring eller godkendelse
-- AI-assistance til komplekse beslutninger
+- Afklaring eller godkendelse fra et menneske
+- AI-hjælp til komplekse beslutninger
 - Dynamisk justering af parametre
 
-**MCP Support**: Fuldt understøttet via sampling (for AI-input) og elicitation (for menneskeligt input).
+**MCP-understøttelse**: Brugerinput understøtter input fra mennesker. Agent Frameworks migrationsvejledning fraråder nye serverinitierede samplingintegrationer; kald modeludbyderen direkte fra serveren, når der er brug for AI-genereret indhold.
 
-| Funktion                 | Brugssag                                                                                                                                     | MCP Support                                            |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Multi-Turn Interaktioner | Rejsebookingsagent anmoder om prisbekræftelse fra bruger, derefter beder AI om at opsummere rejsedata før afslutning af bookingsprocessen.      | ✅ Elicitation for menneskeligt input, sampling for AI-input |
+| Funktion                 | Anvendelse                                                                                                                                     | MCP-understøttelse                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Interaktioner med flere runder | En rejsebookingagent anmoder brugeren om at bekræfte prisen, før bookingtransaktionen gennemføres. | ✅ Brugerinput fra mennesker |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 4:</strong> Dette diagram viser, hvordan MCP-agenter interaktivt kan fremkalde menneskeligt input eller anmode om AI-assistance under udførelse og dermed understøtte komplekse, multi-turn arbejdsgange som bekræftelser og dynamisk beslutningstagning.
+<strong>Figur 4:</strong> Dette diagram viser, hvordan en MCP-server kan anmode om input fra et menneske under kørslen; modelkald er fortsat applikationens/udbyderens ansvar.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Værtsapp<br/>(MCP-klient)
-    participant Server as MCP-server<br/>(Agentværktøj)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Bestil fly
-    Host->>Server: Ring til rejseagent
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
 
-    Server->>Host: Udtapning: "Bekræft 500 $?"
-    Note over Host: Udtapningsopkald (hvis tilgængeligt)
-    Host->>User: 💰 Bekræft pris?
-    User->>Host: "Ja"
-    Host->>Server: Bekræftet
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
 
-    Server->>Host: Prøveudtagning: "Opsummer data"
-    Note over Host: AI-opkald (hvis tilgængeligt)
-    Host->>Server: Rapportoversigt
-
-    Server->>Host: ✅ Fly bestilt
+    Server->>Host: ✅ Flight booked
 ```
 
-## Implementering af Langvarige Agenter på MCP - Kodeoversigt
+## Implementering af langvarige agenter på MCP – kodeoversigt
 
-Som del af denne artikel leverer vi et [kodearkiv](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents), der indeholder en komplet implementering af langvarige agenter ved at bruge MCP Python SDK med StreamableHTTP transport for session-genoptagelse og besked-genlevering. Implementeringen demonstrerer, hvordan MCP-kapaciteter kan kombineres for at muliggøre sofistikeret agent-lignende adfærd.
+Dette eksempel bruger MCP Python SDK 2.3.0 med Streamable HTTP. Det demonstrerer statusmeddelelser og brugerinput; serveren indeholder også et hændelseslager i hukommelsen for at illustrere afspilning af hændelser. Den interaktive klient gemmer ikke sessions-id'er og genoptager ikke efter en procesgenstart.
 
-Specifikt implementerer vi en server med to primære agent-værktøjer:
+Vi implementerer specifikt en server med to primære agentværktøjer:
 
-- **Rejseagent** - Simulerer en rejsebookingservice med prisbekræftelse via elicitation
-- **Forskningsagent** - Udfører forskningsopgaver med AI-assisterede sammenfatninger via sampling
+- **Rejseagent** - Simulerer en rejsebookingtjeneste med prisbekræftelse via brugerinput
+- **Researchagent** - Simulerer et researchforløb og oplyser, at den ikke forespørger kilder eller en model
 
-Begge agenter demonstrerer opdateringer i realtid, interaktive bekræftelser og fuld session-genoptagelse.
+Begge værktøjer demonstrerer statusopdateringer. Rejseværktøjet anmoder også om bekræftelse fra et menneske via brugerinput. Researchværktøjet undgår bevidst serverinitieret sampling; produktionsservere bør kalde deres modeludbyder direkte.
 
-### Vigtige Implementeringskoncepter
+### Centrale implementeringsbegreber
 
-Følgende afsnit viser server-side agent-implementering og client-side host-håndtering for hver kapacitet:
+De følgende afsnit viser implementering af agenter på serversiden og håndtering på klientsiden for hver funktion:
 
-#### Streaming & Fremdriftsopdateringer - Status for opgave i realtid
+#### Streaming og statusopdateringer – opgavestatus i realtid
 
-Streaming muliggør, at agenter kan levere opdateringer om fremdrift i realtid under langvarige opgaver og holde brugere informerede om status og mellemliggende resultater.
+Streaming gør det muligt for agenter at levere statusopdateringer i realtid under langvarige opgaver og holde brugerne orienteret om opgavens status og mellemliggende resultater.
 
-**Server-implementering (agent sender fremdriftsnotifikationer):**
+**Serverimplementering (agenten sender statusmeddelelser):**
 
 ```python
-# Fra server/server.py - Rejseagent, der sender statusopdateringer
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # Simuler arbejde
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
+```
 
-# Alternativ: Log beskeder for detaljerede trin-for-trin opdateringer
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Klientimplementering (værten modtager statusopdateringer):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Client-implementering (host modtager fremdriftsopdateringer):**
+#### Brugerinput – anmodning om input fra brugeren
+
+Brugerinput gør det muligt for agenter at anmode om input fra brugeren under kørslen. Det er afgørende for bekræftelser, afklaringer eller godkendelser under langvarige opgaver.
+
+**Serverimplementering (agenten anmoder om bekræftelse):**
 
 ```python
-# Fra client/client.py - Klient håndterer realtidsnotifikationer
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
-
-# Registrer beskedbehandler ved oprettelse af session
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Elicitation - Anmodning om brugerinput
-
-Elicitation gør det muligt for agenter at anmode om brugerinput under udførelse. Dette er essentielt for bekræftelser, afklaringer eller godkendelser under langvarige opgaver.
-
-**Server-implementering (agent anmoder om bekræftelse):**
-
-```python
-# Fra server/server.py - Rejseagent anmoder om prisbekræftelse
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # Fortsæt med booking
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # Annuller bookingen
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**Client-implementering (host leverer elicitation callback):**
+**Klientimplementering (værten leverer et callback til brugerinput):**
 
 ```python
-# Fra client/client.py - Håndtering af eliciteringsanmodninger fra klienten
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# Registrer callback'en ved oprettelse af sessionen
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### Sampling - Anmodning om AI-assistance
+#### Modelkald
 
-Sampling giver agenter mulighed for at anmode om LLM-assistance til komplekse beslutninger eller indholdsgenerering under udførelsen. Dette muliggør hybride menneske-AI arbejdsgange.
+Researchværktøjet i dette eksempel er en protokoldemo, ikke en AI-forsker: det simulerer status og oplyser udtrykkeligt, at det ikke forespurgte kilder eller en model. Når en server har brug for modelgenereret indhold, skal den kalde sin konfigurerede udbyder direkte. Den aktuelle migrationsvejledning for Agent Framework fraråder nye serverinitierede MCP-samplingintegrationer.
 
-**Server-implementering (agent anmoder om AI-assistance):**
+#### Afspilning af hændelser med et hændelseslager
 
-```python
-# Fra server/server.py - Forskningsagent anmoder om AI-resumé
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+Serveren videregiver en `EventStore` til `MCPServer.streamable_http_app`, så transportlaget kan afspille gemte hændelser igen. `SimpleEventStore` er i hukommelsen og eksisterer kun, så længe serverprocessen kører. SDK 2.x-klienterne i dette eksempel gemmer ikke sessions-id'er og genoptager ikke efter en genstart af klientprocessen.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Client-implementering (host leverer sampling callback):**
+**Implementering af hændelseslager (serveren opbevarer sessionstilstand):**
 
 ```python
-# Fra client/client.py - Klienthåndtering af prøveudtagningsforespørgsler
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # I en rigtig applikation kunne dette kalde en LLM API
-    # Til demonstrationsformål leverer vi et mock-svar
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Registrer callback'en ved oprettelse af sessionen
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Genoptagelighed - Sessionskontinuitet på tværs af afbrydelser
-
-Genoptagelighed sikrer, at langvarige agentopgaver kan overleve klient-afbrydelser og fortsætte sømløst ved genforbindelse. Dette implementeres via begivenheds-lagre og genoptagelsestokens.
-
-**Event Store-implementering (server opbevarer sessionstilstand):**
-
-```python
-# Fra server/event_store.py - Simpel hukommelsesbaseret begivenhedsbutik
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # Afspil kun senere begivenheder fra sessionens oprindelige strøm.
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,75 +310,38 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# Fra server/server.py - Overfører begivenhedsbutik til sessionsmanager
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Opret sessionsmanager med begivenhedsbutik til genoptagelse
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Begivenhedsbutik muliggør genoptagelse af session
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# Brug: Initialiser med begivenhedsbutik
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Client Metadata med Genoptagelsestoken (klient genforbinder med gemt tilstand):**
-
-```python
-# Fra client/client.py - Client genoptagelse med metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Brug eksisterende genoptagelsestoken til at fortsætte, hvor vi slap
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Opret callback for at gemme genoptagelsestoken, når det modtages
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Send forespørgsel med genoptagelsesmetadata
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Host-applikationen opretholder sessions-ID'er og genoptagelsestokens lokalt, hvilket gør det muligt at genforbinde til eksisterende sessioner uden tab af fremdrift eller tilstand.
+Værtsprogrammet kan genoprette forbindelsen og anmode om genafspilning, hvis det bevarer den nødvendige transporttilstand. Dette eksempel implementerer bevidst ikke persistens af tilstand på klientsiden; produktionsapplikationer bør bruge den aktuelle SDK-livscyklus og et holdbart opgavelager i stedet for at kopiere et forældet mønster med en tokenfil.
 
 ### Kodeorganisering
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 5:</strong> MCP-baseret agent systemarkitektur
+<strong>Figur 5:</strong> Arkitektur for MCP-baseret agentsystem
 </div>
 
 ```mermaid
 graph LR
-    User([Bruger]) -->|"Opgave"| Host["Vært<br/>(MCP-klient)"]
-    Host -->|list værktøjer| Server[MCP Server]
-    Server -->|Eksponerer| AgentsTools[Agenter som værktøjer]
-    AgentsTools -->|Opgave| AgentA[Rejseagent]
-    AgentsTools -->|Opgave| AgentB[Forskningsagent]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Overvåger| StateUpdates[Fremskridt & tilstandsopdateringer]
-    Server -->|Publicerer| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
@@ -463,64 +350,66 @@ graph LR
 
 **Vigtige filer:**
 
-- **`server/server.py`** - Genoptagelig MCP-server med rejse- og forskningsagenter, der demonstrerer elicitation, sampling og fremdriftsopdateringer
-- **`client/client.py`** - Interaktiv host-applikation med genoptagelsessupport, callback-handlere og tokenstyring
-- **`server/event_store.py`** - Event store-implementering, der muliggør session-genoptagelse og besked-genlevering
+- **`server/server.py`** - MCP-server med rejsebekræftelse, simuleret research, statusopdateringer og valgfri hændelseslagring
+- **`client/client.py`** - Interaktiv MCP SDK 2.x-klient med aktuelle API'er til Streamable HTTP, status og brugerinput
+- **`client/long_running_client.py`** - Ikke-interaktiv demo af statusmeddelelser
+- **`server/event_store.py`** - Implementeringer af hændelseslagre i hukommelsen og med SQLite
 
-## Udvidelse til Multi-Agent Kommunikation på MCP
+## Udvidelse til kommunikation mellem flere agenter på MCP
 
-Ovenstående implementering kan udvides til multi-agent systemer ved at forbedre host-applikationens intelligens og omfang:
+Implementeringen ovenfor kan udvides til systemer med flere agenter ved at forbedre værtsprogrammets intelligens og rækkevidde:
 
-- **Intelligent Opgavedekomponering**: Host analyserer komplekse brugerforespørgsler og opdeler dem i underopgaver til forskellige specialiserede agenter
-- **Multi-Server Koordination**: Host opretholder forbindelser til flere MCP-servere, hver med forskellige agentkapaciteter
-- **Opgavestatusstyring**: Host sporer fremdrift på tværs af samtidige agentopgaver, håndterer afhængigheder og rækkefølge
-- **Robusthed & Forsøg Igen**: Host håndterer fejl, implementerer retry-logik og omdirigerer opgaver, når agenter bliver utilgængelige
-- **Resultatsyntese**: Host kombinerer outputs fra flere agenter til sammenhængende endelige resultater
+- **Intelligent opdeling af opgaver**: Værten analyserer komplekse brugeranmodninger og opdeler dem i delopgaver for forskellige specialiserede agenter
+- **Koordinering af flere servere**: Værten opretholder forbindelser til flere MCP-servere, der hver især stiller forskellige agentfunktioner til rådighed
+- **Håndtering af opgavetilstand**: Værten følger status for flere samtidige agentopgaver og håndterer afhængigheder og rækkefølge
+- **Robusthed og gentagelser**: Værten håndterer fejl, implementerer gentagelseslogik og omdirigerer opgaver, når agenter bliver utilgængelige
+- **Sammenfatning af resultater**: Værten kombinerer output fra flere agenter til sammenhængende slutresultater
 
-Host udvikler sig fra en simpel klient til en intelligent orkestrator, der koordinerer distribuerede agentkapaciteter, samtidig med at det samme MCP-protokol fundament opretholdes.
+Værten udvikler sig fra en enkel klient til en intelligent orkestrator, der koordinerer distribuerede agentfunktioner og samtidig bevarer det samme MCP-protokolgrundlag.
 
 ## Konklusion
 
-MCP's forbedrede kapaciteter - ressourcenotifikationer, elicitation/sampling, genoptagelige streams og persistente ressourcer - muliggør komplekse agent-til-agent interaktioner, mens protokollens enkelhed bevares.
+MCP-værktøjer kan vise status og anmode om brugerinput uden at overtage værtens ansvar for modeludbydere. Gør klient-/servertilstanden eksplicit, og brug holdbar lagring, når en opgave skal overleve procesgenstarter.
 
-## Kom Godt I Gang
+## Kom godt i gang
 
-Klar til at bygge dit eget agent2agent system? Følg disse trin:
+Klar til at bygge dit eget agent2agent-system? Følg disse trin:
 
-### 1. Kør Demoen
+### 1. Kør demoen
 
 ```bash
-# Start serveren med begivenhedslager for genoptagelse
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# I et andet terminalvindue, kør den interaktive klient
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
 **Tilgængelige kommandoer i interaktiv tilstand:**
 
-- `travel_agent` - Book rejse med prisbekræftelse via elicitation
-- `research_agent` - Forskningsemner med AI-assisterede sammenfatninger via sampling
+- `travel_agent` - Book en rejse med prisbekræftelse via brugerinput
+- `research_agent` - Simulér et researchforløb (der forespørges ikke kilder eller en model)
 - `list` - Vis alle tilgængelige værktøjer
-- `clean-tokens` - Ryd genoptagelsestokens
 - `help` - Vis detaljeret kommandohjælp
 - `quit` - Afslut klienten
 
-### 2. Test Genoptagelsesevner
+Kør den korte statusdemo i en anden terminal med:
 
-- Start en langvarig agent (f.eks. `travel_agent`)
-- Afbryd klienten under udførelse (Ctrl+C)
-- Genstart klienten - den genoptager automatisk, hvor den slap
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Udforsk og Udvid
+Hændelseslageret i hukommelsen går tabt, når serveren stopper. Eksemplet genoptager ikke en klient efter en procesgenstart.
+
+### 2. Udforsk og udvid
 
 - **Udforsk eksemplerne**: Se dette [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Deltag i fællesskabet**: Deltag i MCP-diskussioner på GitHub
-- **Eksperimenter**: Start med en simpel langvarig opgave og tilføj gradvist streaming, genoptagelighed og multi-agent koordination
+- **Bliv en del af fællesskabet**: Deltag i MCP-diskussioner på GitHub
+- **Eksperimentér**: Start med et simpelt værktøj, og tilføj statusmeddelelser, brugerinput og koordinering af flere agenter
 
-Dette demonstrerer, hvordan MCP muliggør intelligent agent-adfærd samtidig med at værktøjsbaseret enkelhed bevares.
+Dette demonstrerer, hvordan MCP muliggør intelligent agentadfærd og samtidig bevarer værktøjsbaseret enkelhed.
 
-Overordnet set udvikler MCP-protokol-specifikationen sig hurtigt; læseren opfordres til at gennemgå den officielle dokumentationsside for de seneste opdateringer - https://modelcontextprotocol.io/introduction
+Overordnet set udvikler MCP-protokolspecifikationen sig hurtigt; læseren opfordres til at gennemgå det officielle dokumentationswebsted for de seneste opdateringer - https://modelcontextprotocol.io/introduction
 
 ---
 

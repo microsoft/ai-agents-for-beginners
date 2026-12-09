@@ -1,72 +1,72 @@
-[![AI Ügynökkeretrendszerek felfedezése](../../../translated_images/hu/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![Az AI-ügynökkeretrendszerek felfedezése](../../../translated_images/hu/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(Kattints a fenti képre a tanóra videójának megtekintéséhez)_
+> _(A lecke videójának megtekintéséhez kattintson a fenti képre)_
 
-# AI Ügynökkeretrendszerek felfedezése
+# Ismerje meg az AI-ügynökkeretrendszereket
 
-Az AI ügynökkeretrendszerek olyan szoftverplatformok, melyeket az AI ügynökök létrehozásának, telepítésének és kezelésének egyszerűsítésére terveztek. Ezek a keretrendszerek előre elkészített összetevőket, absztrakciókat és eszközöket biztosítanak a fejlesztőknek, amelyek megkönnyítik az összetett AI rendszerek fejlesztését.
+Az AI-ügynökkeretrendszerek olyan szoftverplatformok, amelyek leegyszerűsítik az AI-ügynökök létrehozását, üzembe helyezését és kezelését. Előre elkészített komponenseket, absztrakciókat és eszközöket biztosítanak a fejlesztőknek, amelyek megkönnyítik az összetett AI-rendszerek fejlesztését.
 
-Ezek a keretrendszerek segítik a fejlesztőket, hogy alkalmazásaik egyedi aspektusaira koncentrálhassanak, szabványosított megközelítéseket kínálva az AI ügynökfejlesztés közös kihívásaira. Növelik a skálázhatóságot, elérhetőséget és hatékonyságot az AI rendszerek építésében.
+Ezek a keretrendszerek szabványos megközelítéseket kínálnak az AI-ügynökök fejlesztésének gyakori kihívásaira, így a fejlesztők az alkalmazásaik egyedi jellemzőire összpontosíthatnak. Javítják az AI-rendszerek építésének skálázhatóságát, hozzáférhetőségét és hatékonyságát.
 
 ## Bevezetés 
 
-Ez a tanóra a következőket fedi le:
+A lecke a következő témákat tárgyalja:
 
-- Mik azok az AI Ügynökkeretrendszerek és mit tesznek lehetővé a fejlesztők számára?
-- Hogyan használhatják a csapatok ezeket gyors prototípus-készítésre, iterációra és az ügynökök képességeinek fejlesztésére?
-- Milyen különbségek vannak a Microsoft által létrehozott keretrendszerek és eszközök között (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> és a <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
-- Integrálhatom-e közvetlenül a meglévő Azure ökoszisztémám eszközeit, vagy önálló megoldásokra van szükségem?
-- Mi az a Microsoft Foundry Agent Service és hogyan segít nekem?
-- Mely Microsoft ügynöktípusok illeszkednek az igényeidhez, és hogyan változtatja meg a Microsoft Copilot harness (előzetes verzió) a futási környezetet?
+- Mik az AI-ügynökkeretrendszerek, és mit tesznek lehetővé a fejlesztők számára?
+- Hogyan használhatják ezeket a csapatok ügynökeik képességeinek gyors prototipizálására, iteratív fejlesztésére és javítására?
+- Milyen különbségek vannak a Microsoft által létrehozott keretrendszerek és eszközök között (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> és <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- Közvetlenül integrálhatom a meglévő Azure-ökoszisztémám eszközeit, vagy önálló megoldásokra van szükségem?
+- Mi a Microsoft Foundry Agent Service, és hogyan segít nekem?
+- Mely Microsoft-ügynöktípusok felelnek meg az igényeinek, és hogyan változtatja meg a Microsoft Copilot harness (előzetes verzió) a futtatókörnyezetet?
 
 ## Tanulási célok
 
-Ennek a tanórának az a célja, hogy segítsen megérteni:
+A lecke célja, hogy segítsen megérteni:
 
-- Az AI Ügynökkeretrendszerek szerepét az AI fejlesztésben.
-- Hogyan lehet az AI Ügynökkeretrendszereket intelligens ügynökök építésére használni.
-- Az AI Ügynökkeretrendszerek által biztosított kulcsképességeket.
+- Az AI-ügynökkeretrendszerek szerepét az AI-fejlesztésben.
+- Az AI-ügynökkeretrendszerek alkalmazását intelligens ügynökök létrehozásához.
+- Az AI-ügynökkeretrendszerek által biztosított fő képességeket.
 - A Microsoft Agent Framework és a Microsoft Foundry Agent Service közötti különbségeket.
-- Hogyan válassz Microsoft ügynöktípusokat az alapján, hogy ki kezeli az összehangolást és a futtatási környezetet, valamint hogyan különböztessük meg az ügynöktípust a Microsoft Copilot harness-től (előzetes verzió).
+- A Microsoft-ügynöktípusok kiválasztását az alapján, hogy ki felel az összehangolásért és a futtatókörnyezetért, valamint az ügynöktípusok és a Microsoft Copilot harness megkülönböztetését (előzetes verzió).
 
-## Mik azok az AI Ügynökkeretrendszerek, és mit tesznek lehetővé a fejlesztők számára?
+## Mik az AI-ügynökkeretrendszerek, és mit tesznek lehetővé a fejlesztők számára?
 
-A hagyományos AI keretrendszerek segítenek az AI integrálásában az alkalmazásaidba, és a következő módokon teszik jobbá azokat:
+A hagyományos AI-keretrendszerek segíthetnek az AI alkalmazásokba integrálásában és az alkalmazások javításában a következő módokon:
 
-- **Személyre szabás**: Az AI képes elemezni a felhasználói viselkedést és preferenciákat, hogy személyre szabott ajánlásokat, tartalmat és élményeket nyújtson.
-Példa: Az olyan streaming szolgáltatások, mint a Netflix, az AI segítségével ajánlanak filmeket és műsorokat a megtekintési előzmények alapján, növelve a felhasználói elköteleződést és elégedettséget.
-- **Automatizálás és Hatékonyság**: Az AI képes automatizálni az ismétlődő feladatokat, egyszerűsíteni a munkafolyamatokat és javítani a működési hatékonyságot.
-Példa: Az ügyfélszolgálati alkalmazások AI-vezérelt chatbotokat használnak gyakori kérdések kezelésére, csökkentve a válaszidőt és felszabadítva az emberi ügynököket összetettebb problémákhoz.
-- **Fokozott felhasználói élmény**: Az AI javíthatja az általános felhasználói élményt olyan intelligens funkciókkal, mint a hangfelismerés, a természetes nyelvfeldolgozás és a prediktív szöveg.
-Példa: A virtuális asszisztensek, mint Siri és Google Asszisztens, AI-t használnak a hangutasítások megértésére és megválaszolására, megkönnyítve a felhasználók interakcióját az eszközökkel.
+- **Személyre szabás**: Az AI elemezheti a felhasználók viselkedését és preferenciáit, hogy személyre szabott ajánlásokat, tartalmakat és élményeket nyújtson.
+Példa: Az olyan streamingszolgáltatások, mint a Netflix, AI segítségével ajánlanak filmeket és műsorokat a megtekintési előzmények alapján, növelve a felhasználók elkötelezettségét és elégedettségét.
+- **Automatizálás és hatékonyság**: Az AI automatizálhatja az ismétlődő feladatokat, egyszerűsítheti a munkafolyamatokat és javíthatja a működési hatékonyságot.
+Példa: Az ügyfélszolgálati alkalmazások AI-alapú chatbotokkal kezelik a gyakori kérdéseket, csökkentve a válaszidőt és felszabadítva az ügyintézőket az összetettebb problémák megoldására.
+- **Jobb felhasználói élmény**: Az AI olyan intelligens funkciókkal javíthatja az általános felhasználói élményt, mint a hangfelismerés, a természetes nyelvi feldolgozás és a prediktív szövegbevitel.
+Példa: Az olyan virtuális asszisztensek, mint a Siri és a Google Assistant, AI segítségével értik meg és válaszolják meg a hangutasításokat, megkönnyítve a felhasználók számára az eszközeikkel való interakciót.
 
-### Ez mind nagyszerűen hangzik, de akkor miért van szükség az AI Ügynökkeretrendszerre?
+### Mindez remekül hangzik, de akkor miért van szükség AI-ügynökkeretrendszerre?
 
-Az AI Ügynökkeretrendszerek többet jelentenek, mint egyszerű AI keretrendszerek. Olyan intelligens ügynökök létrehozását teszik lehetővé, amelyek kapcsolatba lépnek a felhasználókkal, más ügynökökkel és a környezettel, hogy konkrét célokat érjenek el. Ezek az ügynökök autonóm viselkedést mutathatnak, döntéseket hozhatnak és alkalmazkodhatnak a változó körülményekhez. Nézzük meg az AI Ügynökkeretrendszerek kulcsképességeit:
+Az AI-ügynökkeretrendszerek többet jelentenek egyszerű AI-keretrendszereknél. Céljuk olyan intelligens ügynökök létrehozásának támogatása, amelyek meghatározott célok elérése érdekében képesek kapcsolatba lépni a felhasználókkal, más ügynökökkel és a környezetükkel. Ezek az ügynökök önállóan működhetnek, döntéseket hozhatnak és alkalmazkodhatnak a változó körülményekhez. Nézzük meg az AI-ügynökkeretrendszerek néhány fő képességét:
 
-- **Ügynökök együttműködése és koordinációja**: Több AI ügynök létrehozását teszi lehetővé, amelyek együtt dolgoznak, kommunikálnak és koordinálják a komplex feladatok megoldását.
-- **Feladat-automatizálás és menedzsment**: Mechanizmusokat biztosít többlépéses munkafolyamatok automatizálására, feladatdelegálásra és dinamikus feladatkezelésre az ügynökök között.
-- **Kontextus-alapú megértés és alkalmazkodás**: Az ügynökök képesek megérteni a kontextust, alkalmazkodni a változó környezethez és valós idejű információk alapján döntéseket hozni.
+- **Ügynökök együttműködése és összehangolása**: Lehetővé teszik több olyan AI-ügynök létrehozását, amelyek együtt dolgozhatnak, kommunikálhatnak és összehangolhatják tevékenységüket összetett feladatok megoldásához.
+- **Feladatok automatizálása és kezelése**: Mechanizmusokat biztosítanak a többlépéses munkafolyamatok automatizálásához, a feladatok delegálásához és az ügynökök közötti dinamikus feladatkezeléshez.
+- **A kontextus megértése és alkalmazkodás**: Képessé teszik az ügynököket a kontextus megértésére, a változó környezethez való alkalmazkodásra és a valós idejű információkon alapuló döntéshozatalra.
 
-Összefoglalva, az ügynökök lehetővé teszik, hogy többet tegyél, az automatizációt a következő szintre emeld, és intelligensebb rendszereket hozz létre, amelyek képesek alkalmazkodni és tanulni a környezetükből.
+Összefoglalva: az ügynökökkel többet tehetünk, magasabb szintre emelhetjük az automatizálást, és intelligensebb rendszereket hozhatunk létre, amelyek alkalmazkodnak a környezetükhöz és tanulnak belőle.
 
-## Hogyan prototípuzzunk, iteráljunk és fejlesszük gyorsan az ügynök képességeit?
+## Hogyan készíthetünk gyorsan prototípusokat, és hogyan fejleszthetjük iteratívan az ügynök képességeit?
 
-Ez egy gyorsan változó terület, de van néhány általános elem a legtöbb AI Ügynökkeretrendszerben, amelyek segítenek gyors prototípus-készítésben és iterációban: moduláris komponensek, együttműködési eszközök és valós idejű tanulás. Nézzük ezeket részletesebben:
+Ez a terület gyorsan változik, de a legtöbb AI-ügynökkeretrendszerben megtalálható néhány olyan elem, amely segíti a gyors prototipizálást és az iteratív fejlesztést: a moduláris komponensek, az együttműködési eszközök és a valós idejű tanulás. Vizsgáljuk meg ezeket:
 
-- **Használj moduláris komponenseket**: Az AI SDK-k előre elkészített komponenseket kínálnak, mint AI és memória csatlakozók, természetes nyelven vagy kód pluginokkal való függvényhívás, prompt sablonok és egyebek.
-- **Használd az együttműködési eszközöket**: Tervezd meg az ügynököket specifikus szerepekkel és feladatokkal, lehetővé téve azok tesztelését és kollaboratív munkafolyamatok finomítását.
-- **Tanulj valós időben**: Vezess be visszacsatolási hurkokat, ahol az ügynökök a interakciókból tanulnak és dinamikusan igazítják a viselkedésüket.
+- **Moduláris komponensek használata**: Az AI SDK-k előre elkészített komponenseket kínálnak, például AI- és memóriacsatlakozókat, természetes nyelvet vagy kódbővítményeket használó függvényhívást, promptsablonokat és egyebeket.
+- **Együttműködési eszközök kihasználása**: Tervezzen meghatározott szerepkörrel és feladatokkal rendelkező ügynököket, amelyek tesztelhetik és finomíthatják az együttműködési munkafolyamatokat.
+- **Valós idejű tanulás**: Alakítson ki visszacsatolási ciklusokat, amelyekben az ügynökök tanulnak az interakciókból, és dinamikusan módosítják viselkedésüket.
 
-### Használj moduláris komponenseket
+### Moduláris komponensek használata
 
-Az olyan SDK-k, mint a Microsoft Agent Framework, előre elkészített komponenseket kínálnak, például AI csatlakozókat, eszköz-definíciókat és ügynökkezelést.
+Az olyan SDK-k, mint a Microsoft Agent Framework, előre elkészített komponenseket kínálnak, például AI-csatlakozókat, eszközdefiníciókat és ügynökkezelési funkciókat.
 
-**Hogyan használhatják ezt a csapatok**: A csapatok gyorsan összeállíthatják ezeket a komponenseket egy működő prototípus létrehozásához, így nem kell nulláról kezdeni, lehetővé téve a gyors kísérletezést és iterációt.
+**Hogyan használhatják ezeket a csapatok?**: A csapatok gyorsan összeállíthatnak ezekből a komponensekből egy működő prototípust anélkül, hogy mindent az alapoktól kellene felépíteniük, így gyorsan kísérletezhetnek és iterálhatnak.
 
-**Hogyan működik a gyakorlatban**: Használhatsz előre elkészített elemzőt, hogy kinyerj információkat a felhasználói bemenetből, egy memória modult adatok tárolására és előhívására, valamint egy prompt generátort a felhasználókkal való interakcióra, mindezt anélkül, hogy ezeket a komponenseket nulláról kellene építened.
+**Hogyan működik a gyakorlatban?**: Használhat egy előre elkészített elemzőt a felhasználói bemenetből történő információkinyeréshez, egy memóriamodult az adatok tárolásához és visszakereséséhez, valamint egy promptgenerátort a felhasználókkal való kommunikációhoz, anélkül hogy ezeket a komponenseket az alapoktól kellene elkészítenie.
 
-**Példakód**. Nézzük meg egy példát, hogyan használhatod a Microsoft Agent Frameworköt `FoundryChatClient` segítségével, hogy a modell eszközhívással válaszoljon a felhasználói bemenetre:
+**Példakód**. Nézzünk egy példát arra, hogyan használható a Microsoft Agent Framework a következővel: `FoundryChatClient` hogy a modell eszközhívással válaszoljon a felhasználói bemenetre:
 
 ``` python
 # Microsoft Agent Framework Python Example
@@ -107,15 +107,15 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Ebből a példából láthatod, hogyan használhatod az előre elkészített elemzőt, hogy kinyerd a fontos információkat a felhasználói bemenetből, például a járatfoglalás eredetét, célját és dátumát. Ez a moduláris megközelítés lehetővé teszi, hogy a magas szintű logikára koncentrálj.
+A példa bemutatja, hogyan használható egy előre elkészített elemző a felhasználói bemenetből származó kulcsfontosságú információk, például egy repülőjegy-foglalási kérés kiindulási helyének, úti céljának és dátumának kinyerésére. Ez a moduláris megközelítés lehetővé teszi, hogy a magasabb szintű logikára összpontosítson.
 
-### Használd az együttműködési eszközöket
+### Együttműködési eszközök kihasználása
 
-Olyan keretrendszerek, mint a Microsoft Agent Framework, megkönnyítik több ügynök létrehozását, akik együtt dolgozhatnak.
+Az olyan keretrendszerek, mint a Microsoft Agent Framework, megkönnyítik több, egymással együttműködő ügynök létrehozását.
 
-**Hogyan használhatják ezt a csapatok**: A csapatok ügynököket tervezhetnek specifikus szerepekkel és feladatokkal, lehetővé téve számukra az együttműködési munkafolyamatok tesztelését és finomítását, valamint a rendszer hatékonyságának javítását.
+**Hogyan használhatják ezeket a csapatok?**: A csapatok meghatározott szerepkörökkel és feladatokkal rendelkező ügynököket tervezhetnek, amelyekkel tesztelhetik és finomíthatják az együttműködési munkafolyamatokat, és javíthatják a rendszer általános hatékonyságát.
 
-**Hogyan működik a gyakorlatban**: Létrehozhatsz egy ügynökcsapatot, ahol minden ügynök specializált funkciót lát el, például adatlekérést, elemzést vagy döntéshozatalt. Ezek az ügynökök kommunikálnak és megosztják az információkat, hogy elérjenek egy közös célt, például egy felhasználói kérdés megválaszolását vagy egy feladat végrehajtását.
+**Hogyan működik a gyakorlatban?**: Létrehozhat egy ügynökcsapatot, amelyben minden ügynök egy adott feladatra, például adatlekérésre, elemzésre vagy döntéshozatalra szakosodik. Az ügynökök kommunikálhatnak és információkat oszthatnak meg egymással egy közös cél, például egy felhasználói kérdés megválaszolása vagy egy feladat elvégzése érdekében.
 
 **Példakód (Microsoft Agent Framework)**:
 
@@ -152,34 +152,34 @@ analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result
 print(analysis_result)
 ```
 
-A korábbi kódban azt láthatod, hogyan hozhatsz létre egy feladatot, amely több ügynök együttműködését igényli az adatok elemzésére. Minden ügynök egy specifikus funkciót végez, és a feladatot úgy hajtják végre, hogy összehangolják az ügynökök munkáját a kívánt eredmény eléréséhez. Külön dedikált, specializált szerepekkel rendelkező ügynökök létrehozásával javíthatod a hatékonyságot és a teljesítményt.
+Az előző kód bemutatja, hogyan hozhat létre olyan feladatot, amelyben több ügynök együttműködve elemez adatokat. Minden ügynök meghatározott funkciót lát el, a feladat végrehajtása pedig az ügynökök összehangolásával éri el a kívánt eredményt. A specializált szerepkörökre létrehozott ügynökök javíthatják a feladatok hatékonyságát és teljesítményét.
 
-### Tanulj valós időben
+### Valós idejű tanulás
 
-Fejlett keretrendszerek kínálnak valós idejű kontextusértést és alkalmazkodás képességét.
+A fejlett keretrendszerek képességeket biztosítanak a kontextus valós idejű megértéséhez és az alkalmazkodáshoz.
 
-**Hogyan használhatják ezt a csapatok**: A csapatok bevezethetnek visszacsatolási hurkokat, ahol az ügynökök az interakciókból tanulnak és dinamikusan igazítják viselkedésüket, folyamatos fejlesztést és képességfejlesztést eredményezve.
+**Hogyan használhatják ezeket a csapatok?**: A csapatok olyan visszacsatolási ciklusokat alakíthatnak ki, amelyekben az ügynökök tanulnak az interakciókból és dinamikusan módosítják viselkedésüket, így képességeik folyamatosan fejlődnek és finomodnak.
 
-**Hogyan működik a gyakorlatban**: Az ügynökök elemezhetik a felhasználói visszajelzéseket, környezeti adatokat és a feladatok kimenetét, hogy frissítsék tudásbázisukat, módosítsák döntéshozatali algoritmusaikat és javítsák a teljesítményt az idő múlásával. Ez az iteratív tanulási folyamat lehetővé teszi az ügynökök számára, hogy alkalmazkodjanak a változó körülményekhez és a felhasználói preferenciákhoz, növelve ezzel a rendszer hatékonyságát.
+**Hogyan működik a gyakorlatban?**: Az ügynökök elemezhetik a felhasználói visszajelzéseket, a környezeti adatokat és a feladatok eredményeit, hogy frissítsék tudásbázisukat, módosítsák döntéshozatali algoritmusaikat és idővel javítsák teljesítményüket. Ez az iteratív tanulási folyamat lehetővé teszi számukra, hogy alkalmazkodjanak a változó körülményekhez és felhasználói preferenciákhoz, javítva a rendszer általános eredményességét.
 
-## Miben különbözik a Microsoft Agent Framework a Microsoft Foundry Agent Service-től?
+## Milyen különbségek vannak a Microsoft Agent Framework és a Microsoft Foundry Agent Service között?
 
-Sokféleképpen lehet összehasonlítani ezeket a megközelítéseket, de nézzünk néhány kulcsfontosságú különbséget a tervezés, képességek és célfelhasználási esetek szempontjából:
+Ezek a megközelítések sokféleképpen összehasonlíthatók, de nézzük meg a felépítésük, képességeik és célzott felhasználási eseteik közötti fő különbségeket:
 
 ## Microsoft Agent Framework (MAF)
 
-A Microsoft Agent Framework egy letisztult SDK-t biztosít AI ügynökök építéséhez `FoundryChatClient` használatával. Lehetővé teszi a fejlesztőknek, hogy Azure OpenAI modelleket használó ügynököket hozzanak létre, beépített eszközhasználattal, beszélgetéskezeléssel és vállalati szintű biztonsággal az Azure identitáson keresztül.
+A Microsoft Agent Framework SDK-kat biztosít ügynökök és többügynökös munkafolyamatok létrehozásához. `FoundryChatClient` az alkalmazást egy Foundry-projektben üzembe helyezett modellhez kapcsolja; nem hoz létre és nem tesz közzé Foundry által kezelt ügynököt. A kód és az eszközök a hívó folyamatban futnak, az Azure-identitás pedig kulcs nélküli hozzáférést biztosít.
 
-**Használati esetek**: Gyártásra kész AI ügynökök építése eszközhasználattal, többlépéses munkafolyamatokkal és vállalati integrációs forgatókönyvekkel.
+**Felhasználási esetek**: Éles használatra kész, eszközöket használó AI-ügynökök, többlépéses munkafolyamatok és vállalati integrációs megoldások létrehozása.
 
-Íme néhány fontos alapfogalom a Microsoft Agent Frameworkben:
+A Microsoft Agent Framework néhány fontos alapfogalma:
 
-- **Ügynökök**. Ügynököt a `FoundryChatClient` segítségével hozol létre, konfigurálva egy névvel, utasításokkal és eszközökkel. Az ügynök:
-  - **Feldolgozza a felhasználói üzeneteket** és válaszokat generál Azure OpenAI modellek segítségével.
-  - **Automatikusan hív eszközöket** a beszélgetés kontextusa alapján.
-  - **Fenntartja a beszélgetés állapotát** több interakción keresztül.
+- **Ügynökök**. `FoundryChatClient` a modellkliens. A következő hívása: `provider.as_agent()` egy Agent Framework-ügynököt hoz létre az alkalmazásban, névvel, utasításokkal és eszközökkel konfigurálva. Az ügynök képes:
+  - **Felhasználói üzenetek feldolgozására** és válaszok generálására a Foundry-projektben üzembe helyezett modell segítségével.
+  - **Eszközök hívására** automatikusan, a beszélgetés kontextusa alapján.
+  - **Beszélgetés folytatására** amikor az alkalmazás ugyanazt a beszélgetésszálat használja újra.
 
-  Itt egy kódrészlet, ami megmutatja, hogyan hozz létre egy ügynököt:
+  Az alábbi kódrészlet egy ügynök létrehozását mutatja be:
 
     ```python
     import os
@@ -196,11 +196,15 @@ A Microsoft Agent Framework egy letisztult SDK-t biztosít AI ügynökök épít
         instructions="You are a helpful assistant.",
     )
 
-    response = await agent.run("Hello, World!")
-    print(response)
+    thread = agent.get_new_thread()
+    response = await agent.run("Hello, World!", thread=thread)
+    print(response.text)
+
+    follow_up = await agent.run("Can you expand on that?", thread=thread)
+    print(follow_up.text)
     ```
 
-- **Eszközök**. A keretrendszer támogatja az eszközök definiálását Python függvényekként, amelyeket az ügynök automatikusan meghívhat. Az eszközök regisztrálása az ügynök létrehozásakor történik:
+- **Eszközök**. A keretrendszer támogatja az eszközök Python-függvényként való definiálását, amelyeket az ügynök automatikusan meghívhat. Az eszközök regisztrálása az ügynök létrehozásakor történik:
 
     ```python
     def get_weather(location: str) -> str:
@@ -214,7 +218,7 @@ A Microsoft Agent Framework egy letisztult SDK-t biztosít AI ügynökök épít
     )
     ```
 
-- **Több-ügynök koordináció**. Létrehozhatsz több ügynököt különböző specializációkkal és összehangolhatod a munkájukat:
+- **Több ügynök összehangolása**. Létrehozhat több, különböző területekre szakosodott ügynököt, és összehangolhatja a munkájukat:
 
     ```python
     planner = provider.as_agent(
@@ -232,278 +236,242 @@ A Microsoft Agent Framework egy letisztult SDK-t biztosít AI ügynökök épít
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Azure identitás integráció**. A keretrendszer `AzureCliCredential` (vagy `DefaultAzureCredential`) segítségével biztosít biztonságos, kulcs nélküli hitelesítést, így nem kell közvetlenül kezelni az API kulcsokat.
+- **Azure-identitás integrációja**. A keretrendszer a következőt használja: `AzureCliCredential` (vagy `DefaultAzureCredential`) a biztonságos, kulcs nélküli hitelesítéshez, így nincs szükség az API-kulcsok közvetlen kezelésére.
 
 ## Microsoft Foundry Agent Service
 
-A Microsoft Foundry Agent Service (korábban Azure AI Agent Service) egy menedzselt platform az ügynökök létrehozására, telepítésére és skálázására. Támogatja a prompt-alapú ügynököket, hangalapú prompt ügynököket és hosztolt ügynököket, Microsoft Foundry által támogatott modellekkel és eszközökkel.
+A Microsoft Foundry Agent Service (korábbi nevén Azure AI Agent Service) felügyelt platform ügynökök létrehozásához, üzembe helyezéséhez és skálázásához. Támogatja a promptügynököket, a hangalapú promptügynököket és a hosztolt ügynököket, valamint a Microsoft Foundry által támogatott modelleket és eszközöket.
 
-A Foundry identitást, skálázást és megfigyelhetőséget biztosít. Az ügynöktípus kiválasztása határozza meg, hogy a Foundry kezeli-e az összehangolást, vagy te futtatod saját ügynök-kódodat.
+A Foundry identitáskezelést, skálázást és megfigyelhetőséget biztosít. A választott ügynöktípustól függ, hogy a Foundry kezeli-e az összehangolást, vagy az Ön saját ügynökkódját futtatja.
 
-Ez a tanfolyam a Microsoft Agent Frameworköt használja a Foundry Agent Service V2-vel. Telepítsd a keretrendszer kódodat hosztolt ügynökként, amikor Foundry által kezelt hosztolásra van szükséged.
+A fő Python-jegyzetfüzet a kernelben futtatja az ügynököt, és kéréseket küld a projekt Responses API-jának. Ha inkább a Foundryban szeretné futtatni az ügynököt, hozzon létre egy felügyelt promptügynököt, vagy helyezze üzembe a keretrendszerkódját hosztolt ügynökként.
 
-Az előzetes verzió státusza képességtől függ. A Microsoft Copilot harness (előzetes verzió) opcionális futtatási környezet, nem az egész szolgáltatás státusza.
+### Felügyelt promptügynök létrehozása
 
-Az alábbi SDK kivonatok és a szál/futtatás koncepciói a régebbi Agent Service API-t mutatják be, nem a tanfolyam V2 Responses API rétegét. Ehhez a modellhez használd a csatolt [aktuális prompt-agent dokumentációt](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents). A régi példa egy felhasználó által definiált eszközzel hoz létre ügynököt:
+A következővel: `provider.as_agent()`, `project.agents.create_version()` ellentétben ez egy verziózott definíciót ment a projektbe. Ez a példa az itt megadott konfigurációt használja: [A kurzus beállítása](../00-course-setup/README.md). Ugyanabban a beszélgetésben két kérdést tesz fel egy menüasszisztensnek, majd eltávolítja a beszélgetést és a létrehozott verziót.
 
 ```python
-import asyncio
-from azure.identity import DefaultAzureCredential
+import os
+from uuid import uuid4
+
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-# Define tool functions
-def get_specials() -> str:
-    """Provides a list of specials from the menu."""
-    return """
-    Special Soup: Clam Chowder
-    Special Salad: Cobb Salad
-    Special Drink: Chai Tea
-    """
-
-def get_item_price(menu_item: str) -> str:
-    """Provides the price of the requested menu item."""
-    return "$9.99"
-
-
-async def main() -> None:
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient.from_connection_string(
-        credential=credential,
-        conn_str="your-connection-string",
+load_dotenv()
+tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f"menu-host-{uuid4().hex[:8]}",
+        definition=PromptAgentDefinition(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            instructions="Answer questions about today's menu: clam chowder, Cobb salad and chai tea.",
+        ),
     )
-
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="Host",
-        instructions="Answer questions about the menu.",
-        tools=[get_specials, get_item_price],
-    )
-
-    thread = project_client.agents.create_thread()
-
-    user_inputs = [
-        "Hello",
-        "What is the special soup?",
-        "How much does that cost?",
-        "Thank you",
-    ]
-
-    for user_input in user_inputs:
-        print(f"# User: '{user_input}'")
-        message = project_client.agents.create_message(
-            thread_id=thread.id,
-            role="user",
-            content=user_input,
-        )
-        run = project_client.agents.create_and_process_run(
-            thread_id=thread.id, agent_id=agent.id
-        )
-        messages = project_client.agents.list_messages(thread_id=thread.id)
-        print(f"# Agent: {messages.data[0].content[0].text.value}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in ("What is today's soup?", "Which drink goes with it?"):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
 ```
+
+### Promptügynök létrehozása a Microsoft Copilot harness használatával (előzetes verzió)
+
+A harness egy opcionális futtatókörnyezet egy **új promptügynökhöz**, nem pedig egy újabb ügynöktípus. Futtassa a [harness létrehozását és meghívását bemutató példát](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) a tárház gyökérkönyvtárából, miután elvégezte a következőt: [A kurzus beállítása](../00-course-setup/README.md). A példa az itt megadott projektvégpontot és modelltelepítést használja: `.env`, létrehoz egy egyedi nevű promptügynököt, meghívja azt egy ügynökhöz rendelt Responses-kliensen keresztül, majd törli a beszélgetést és az ügynököt.
+
+A példa arra kéri a harnesst, hogy hozzon létre és olvasson be egy kitalált útitervet az elkülönített munkaterületén. A beépített munkaterületi eszközök alapértelmezetten engedélyezve vannak, a modellek és eszközök rendelkezésre állása azonban a projekt régiójától és a szolgáltatás szabályzatától függ. A projekthez szükséges a **Foundry User**, szerepkör, a modellnek pedig támogatnia kell a következtetést és az eszközhívást egy olyan régióban, amely támogatja a harnesst. Az előzetes funkciók változhatnak, és a Microsoft nem javasolja a Foundry harness előzetes verzióját éles használatra. A harness kifejezetten megadott beszélgetést és az ügynökhöz rendelt végpontot igényel; ne helyettesítse ezeket a projektszintű Responses-végponttal vagy a következővel: `previous_response_id`.
+
+### Hosztolt ügynök üzembe helyezése
+
+A hosztolt ügynök a keretrendszerkódot a Foundryban futtatja. A fenti promptügynök-példával ellentétben ez a megközelítés becsomagolja és üzembe helyezi az alkalmazáskódot, és szükség van hozzá a **Foundry Project Manager** szerepkörre, kompatibilis projekt/modell párosra, valamint a hosztolt ügynök előfeltételeire, például az Application Insightsra. Kövesse a [hosztolt ügynökökről szóló rövid útmutatót](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) és az ahhoz tartozó [Microsoft Agent Framework Responses-példát](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) a létrehozás, üzembe helyezés, meghívás és takarítás naprakész, teljes munkafolyamatához.
+
+A meglévő [14. lecke LangGraph Responses-hosztja](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) bemutatja, hogyan szolgálhatja ki a keretrendszerkód helyileg a Responses protokollt; önmagában azonban nem jelent Foundry-üzembehelyezést. A [16. leckében](../16-deploying-scalable-agents/README.md) talál éles üzembe helyezési mintákat.
 
 ### Alapfogalmak
 
-A Microsoft Foundry Agent Service az alábbi alapfogalmakkal rendelkezik:
+- **Ügynökverzió**: a Foundryban tárolt modell, utasítások és eszközök. Az ügynökre név szerint hivatkozva a szolgáltatás minden fordulóban ezt a definíciót használhatja.
+- **Beszélgetés**: a két hívás által közösen használt, szolgáltatásoldali előzmény. Az azonosító újbóli használatával a menüasszisztens megértheti, mire utal egy korábbi elemre vonatkozó hivatkozás.
+- **Válasz**: egy forduló eredménye, amely szöveget és eszközhívásokat is tartalmazhat. A következőből: `output_text` olvasható ki a szöveges válasz.
 
-- **Ügynök**. A Microsoft Foundry Agent Service integrálódik a Microsoft Foundry-vel. A Microsoft Foundry-n belül az AI Ügynök egy „okos” mikro-szolgáltatás, amely kérdések megválaszolására (RAG), műveletek végrehajtására vagy teljes munkafolyamatok automatizálására használható. Ezt úgy éri el, hogy generatív AI modellek erejét kombinálja eszközökkel, amelyek lehetővé teszik a valós adatforrások elérését és velük való interakciót. Íme egy példa egy ügynökre:
+A szolgáltatás életciklusát és más nyelveken írt példákat a [Microsoft Foundry promptügynökökről szóló rövid útmutatója](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) mutatja be.
 
-    ```python
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="my-agent",
-        instructions="You are helpful agent",
-        tools=code_interpreter.definitions,
-        tool_resources=code_interpreter.resources,
-    )
-    ```
-
-    Ebben a példában egy ügynököt hoznak létre a `gpt-5-mini` modellel, egy `my-agent` névvel és `You are helpful agent` utasításokkal. Az ügynök fel van szerelve eszközökkel és erőforrásokkal kódértelmezési feladatok elvégzéséhez.
-
-- **Szál és üzenetek**. A szál egy másik fontos fogalom. Egy ügynök és felhasználó közötti beszélgetést vagy interakciót jelöl. A szálakat használhatjuk a beszélgetés előrehaladásának nyomon követésére, kontextusinformáció tárolására és az interakció állapotának kezelésére. Íme egy szál példa:
-
-    ```python
-    thread = project_client.agents.create_thread()
-    message = project_client.agents.create_message(
-        thread_id=thread.id,
-        role="user",
-        content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
-    )
-    
-    # Ask the agent to perform work on the thread
-    run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
-    
-    # Fetch and log all messages to see the agent's response
-    messages = project_client.agents.list_messages(thread_id=thread.id)
-    print(f"Messages: {messages}")
-    ```
-
-    A korábbi kódban egy szálat hoznak létre. Ezt követően küldenek egy üzenetet a szálnak. A `create_and_process_run` hívásával az ügynököt munkára kérik a szálban. Végül lekérdezik és naplózzák az üzeneteket, hogy lássák az ügynök válaszát. Az üzenetek jelzik a beszélgetés előrehaladását a felhasználó és az ügynök között. Fontos megérteni, hogy az üzenetek különböző típusúak lehetnek, például szöveg, kép vagy fájl, azaz az ügynök munkája például képet vagy szöveges választ eredményezhet. Fejlesztőként ezt az információt felhasználhatod a válasz további feldolgozására vagy a felhasználónak való bemutatására.
-
-- **Integrálódik a Microsoft Agent Frameworkkel**. A Microsoft Foundry Agent Service zökkenőmentesen működik a Microsoft Agent Frameworkkel, ami azt jelenti, hogy az ügynököket a `FoundryChatClient` segítségével építheted, és az Agent Service-en keresztül telepítheted éles környezetbe.
-
-**Használati esetek**: A Microsoft Foundry Agent Service vállalati alkalmazásokhoz készült, ahol biztonságos, skálázható és rugalmas AI ügynök telepítés szükséges.
+**Felhasználási esetek**: A Microsoft Foundry Agent Service olyan vállalati alkalmazásokhoz készült, amelyek biztonságos, skálázható és rugalmas AI-ügynök-üzembehelyezést igényelnek.
 
 ## Mi a különbség ezek között a megközelítések között?
  
-Bár úgy tűnhet, hogy átfedés van, néhány kulcsfontosságú különbség van a tervezésük, képességeik és célfelhasználási eseteik szerint:
+Valóban van köztük átfedés, de néhány fontos különbség is akad a felépítésük, képességeik és célzott felhasználási eseteik tekintetében:
  
-- **Microsoft Agent Framework (MAF)**: Gyártásra kész SDK AI ügynökök építéséhez. Letisztult API-t kínál ügynökök létrehozásához eszközhasználattal, beszélgetéskezeléssel és Azure identitás integrációval.
-- **Microsoft Foundry Agent Service**: Egy platform és telepítési szolgáltatás a Microsoft Foundry-ben ügynökök számára. Beépített csatlakozást kínál olyan szolgáltatásokhoz, mint az Azure OpenAI, Azure AI Search, Bing Search és kód végrehajtás.
+- **Microsoft Agent Framework (MAF)**: Éles használatra kész SDK AI-ügynökök létrehozásához. Egyszerűsített API-t biztosít eszközhívással, beszélgetéskezeléssel és Azure-identitásintegrációval rendelkező ügynökök készítéséhez.
+- **Microsoft Foundry Agent Service**: A Microsoft Foundry ügynökökhöz készült platformja és üzembehelyezési szolgáltatása. Beépített kapcsolatot kínál többek között az Azure OpenAI, az Azure AI Search és a Bing Search szolgáltatáshoz, valamint kódfuttatási lehetőséget biztosít.
  
-Még nem vagy biztos benne, melyiket válaszd?
+Még mindig nem biztos benne, melyiket válassza?
 
-### Használati esetek
+### Felhasználási esetek
  
-Nézzük, tudunk-e segíteni néhány gyakori eset áttekintésével:
+Nézzünk meg néhány gyakori felhasználási esetet, hátha segíthetünk:
  
-> Kérdés: Gyártásra szánt AI ügynök alkalmazásokat építek, és gyorsan szeretnék kezdeni.
+> K: Éles használatra szánt AI-ügynökalkalmazásokat fejlesztek, és gyorsan szeretnék elindulni.
 >
 
-> Válasz: A Microsoft Agent Framework kiváló választás. Egyszerű, Python-szerű API-t kínál `FoundryChatClient` segítségével, amely lehetővé teszi, hogy néhány sor kódban definiálj ügynököket eszközökkel és utasításokkal.
+>V: A Microsoft Agent Framework kiváló választás. Egyszerű, Python-szemléletű API-t biztosít a következőn keresztül: `FoundryChatClient` amellyel mindössze néhány sornyi kóddal definiálhat eszközökkel és utasításokkal ellátott ügynököket.
 
-> Kérdés: Vállalati szintű telepítésre van szükségem Azure integrációkkal, mint a Search és kód végrehajtás.
+>K: Vállalati szintű üzembe helyezésre van szükségem Azure-integrációkkal, például kereséssel és kódfuttatással.
 >
-> Válasz: A Microsoft Foundry Agent Service a legjobb választás. Ez egy platformszolgáltatás, amely beépített képességeket kínál több modellhez, Azure AI Search-hoz, Bing Search-hez és Azure Functions-hoz. Könnyen létrehozhatod az ügynökeidet a Foundry Portálon és telepítheted nagy léptékben.
+> V: A Microsoft Foundry Agent Service a legjobb választás. Ez egy platformszolgáltatás, amely több modellhez, az Azure AI Searchhez, a Bing Searchhöz és az Azure Functionshez biztosít beépített képességeket. Egyszerűvé teszi az ügynökök létrehozását a Foundry Portalon és nagy léptékű üzembe helyezésüket.
  
-> Kérdés: Még mindig bizonytalan vagyok, adj egy opciót.
+> K: Még mindig nem értem, csak mondj egy lehetőséget
 >
-> Válasz: Kezdd a Microsoft Agent Frameworkkel az ügynökök fejlesztését, majd használj Microsoft Foundry Agent Service-t, amikor éles környezetben szeretnéd telepíteni és skálázni őket. Ez a megközelítés lehetővé teszi, hogy gyorsan iterálj az ügynök logikáján, miközben világos utat kapsz a vállalati telepítéshez.
+> V: Kezdd a Microsoft Agent Frameworkkel az ügynökök létrehozását, majd használd a Microsoft Foundry Agent Service-t, amikor éles környezetben kell üzembe helyezned és skáláznod őket. Ezzel a megközelítéssel gyorsan iterálhatsz az ügynök logikáján, miközben világos utad van a vállalati szintű üzembe helyezéshez.
  
-Foglaljuk össze a kulcskülönbségeket egy táblázatban:
+Foglaljuk össze a legfontosabb különbségeket egy táblázatban:
 
-| Keretrendszer | Fókusz | Alapfogalmak | Használati esetek |
+| Keretrendszer | Fókusz | Alapfogalmak | Felhasználási esetek |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | Egyszerűsített ügynök SDK eszközhívással | Ügynökök, Eszközök, Azure-identitás | AI-ügynökök építése, eszközhasználat, többlépéses munkafolyamatok |
-| Microsoft Foundry Agent Service | Rugalmas modellek, vállalati biztonság, kódgenerálás, eszközhívás | Moduláris felépítés, Együttműködés, Folyamatmenedzsment | Biztonságos, skálázható és rugalmas AI-ügynök üzembe helyezés |
+| Microsoft Agent Framework | Egyszerűsített ügynök-SDK eszközhívással | Ügynökök, eszközök, Azure Identity | AI-ügynökök létrehozása, eszközhasználat, többlépéses munkafolyamatok |
+| Microsoft Foundry Agent Service | Rugalmas modellek, vállalati biztonság, kódgenerálás, eszközhívás | Modularitás, együttműködés, folyamatok vezénylése | Biztonságos, skálázható és rugalmas AI-ügynökök üzembe helyezése |
 
-## Áttekintés a Microsoft ügynöktípusokról
+## A Microsoft-ügynöktípusok áttekintése
 
-A Microsoft platform szerint osztályozza az ügynököket, így ugyanaz a szó különböző választásokat írhat le. Kezdj egy kérdéssel: **ki kezeli az ütemezést és a futtatókörnyezetet – a Microsoft vagy Ön?** Az ütemezés azt jelenti, hogy eldönti, mi történjen a következő lépésben: modell hívása, eszköz használata vagy munka delegálása. A futtatókörnyezet a lépések végrehajtásáért felelős környezet.
+A Microsoft platform szerint osztályozza az ügynököket, ezért ugyanaz a szó különböző lehetőségeket takarhat. Kezdd egy kérdéssel: **ki felel a vezénylésért és a futtatókörnyezetért — a Microsoft vagy te?** A vezénylés annak eldöntését jelenti, hogy mi történjen legközelebb: egy modell meghívása, egy eszköz használata vagy a munka delegálása. A futtatókörnyezet az a környezet, amely végrehajtja ezeket a lépéseket.
 
-Ezt a kérdést külön válaszd el az 01. leckében bemutatott viselkedés-alapú ügynöktípusoktól. Egy cél-alapú utazási asszisztens több Microsoft platformot is használhat. Itt arról döntesz, hogyan építsd és futtasd, nem a célját változtatod meg. Először határozd meg, mennyi vezérlést szeretnél az ügynök futtatásában, majd hasonlítsd össze a platformlehetőségeket.
+Válaszd külön ezt a kérdést az 1. leckében szereplő, viselkedésen alapuló ügynöktípusoktól. Egy célalapú utazási asszisztens több különböző Microsoft-platformot is használhat. Itt azt választod ki, hogyan építsd fel és futtasd az ügynököt, nem pedig a célját változtatod meg. Először döntsd el, mennyire szeretnéd te irányítani az ügynök végrehajtását, majd hasonlítsd össze a platformlehetőségeket.
 
 ### Microsoft 365 Copilot
 
-Ha felhasználóid a Microsoft 365 Copilotban dolgoznak, választhatsz a Copilot saját motorjának kiterjesztése vagy egy saját motorral rendelkező ügynök kapcsolódása között. Mindkét megközelítés az ügynököt oda helyezi, ahol az emberek dolgoznak; a fontos különbség, hogy ki irányítja a modelljeit és az ütemezést.
+Ha a felhasználóid a Microsoft 365 Copilotban dolgoznak, választhatsz a Copilot saját motorjának kibővítése és egy saját motorral rendelkező ügynök csatlakoztatása között. Mindkét megközelítéssel oda viheted az ügynököt, ahol az emberek dolgoznak; a fontos különbség az, hogy ki irányítja a modelleket és a vezénylést.
 
-| Típus | Mi az | Ki futtatja | Mivel építhető |
+| Típus | Mi ez? | Ki futtatja? | Ezzel hozd létre |
 | --- | --- | --- | --- |
-| Deklaratív ügynök | Hozzáadja az utasításokat, tudást és műveleteket a Copilot ütemezőjéhez és modelljeihez. Örökli a Microsoft 365 biztonsági, megfelelőségi és Felelős AI követelményeit. | A Microsoft futtatja a motort a Microsoft 365-ben. Nincs szükség külön ügynök hostingra. | Agent Builder vagy Copilot Studio; a Work IQ Dev Tools a jelenlegi ajánlás támogatott pro-kódos forgatókönyvekhez. |
-| Egyedi motoros ügynök | Lehetővé teszi a modellek, ütemezés, tudás és képességek kiválasztását összetett, autonóm vagy ügynökök közti forgatókönyvekhez. | A választott motor a Copilot beépített ütemezésén kívül fut. Egyedi megoldások Microsoft 365-ön kívüli hostingot igényelnek; a Copilot Studio kezelt lehetőséget nyújt. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+| Deklaratív ügynök | Saját utasításaidat, tudásodat és műveleteidet adja hozzá a Copilot vezénylőjéhez és modelljeihez. Örökli a Microsoft 365 biztonsági, megfelelőségi és felelős AI-követelményeit. | A motort a Microsoft futtatja a Microsoft 365-ben. Nincs szükség további ügynöküzemeltetésre. | Agent Builder vagy Copilot Studio; a Work IQ Dev Tools az aktuális ajánlás a támogatott, professzionális kódolást igénylő forgatókönyvekhez. |
+| Egyéni motorral rendelkező ügynök | Lehetővé teszi, hogy kiválaszd a modelleket, a vezénylést, a tudást és a készségeket összetett, autonóm vagy ügynökök közötti forgatókönyvekhez. | Az általad választott motor a Copilot beépített vezénylésén kívül fut. Az egyéni megoldásokat a Microsoft 365-ön kívül kell üzemeltetned; a Copilot Studio felügyelt lehetőséget biztosít. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
 
-Ne csak az app alapján dönts, ahol az ügynök megjelenik. Egy Teams vagy Outlook élmény nem feltétlenül jelent deklaratív ügynököt. Ha az adott élmény mögött saját modelleket és ütemezést szeretnél, fontolj egy egyedi motoros ügynököt. Egyedi motorral te vagy felelős a biztonsági, megfelelőségi és Felelős AI követelmények teljesítéséért.
+Ne csak az alapján válassz, hogy melyik alkalmazásban jelenik meg az ügynök. A Teams- vagy Outlook-élmény önmagában nem jelenti azt, hogy deklaratív ügynökről van szó. Ha saját modellekre és vezénylésre van szükséged az élmény mögött, inkább egyéni motorral rendelkező ügynököt válassz. Egyéni motor használatakor azért is te felelsz, hogy a megoldásod megfeleljen a biztonsági, megfelelőségi és felelős AI-követelményeknek.
 
 ### Microsoft Foundry Agent Service
 
-Az Azure-ban a Foundry Agent Service hasonló választást kínál konfiguráció és kód között. Válassz prompt ügynököt, ha az utasítások, modell és eszközök írják le a szükségletet. Válassz hosztolt ügynököt, ha alkalmazásodnak kell biztosítania a keretrendszert és az ütemezést.
+Az Azure-ban a Foundry Agent Service hasonló választást kínál a konfiguráció és a kód között. Válassz promptügynököt, ha az utasítások, egy modell és az eszközök leírják, amire szükséged van. Válassz üzemeltetett ügynököt, ha az alkalmazásodnak kell biztosítania a keretrendszert és a vezénylést.
 
-| Típus | Mi az | Ki futtatja | Mikor válaszd |
+| Típus | Mi ez? | Ki futtatja? | Akkor válaszd, ha |
 | --- | --- | --- | --- |
-| Prompt ügynök | Verziózott konfiguráció modellből, utasításokból és eszközökből, a Responses API-n keresztül hívható. | A Foundry kezeli az ütemezést és futtatást. | A leggyorsabb út at akarod, extra ütemezési kód telepítése nélkül. |
-| Hangalapú prompt ügynök | Valós idejű hangalapú ügynök, a Voice Live-n keresztül kapcsolódva. | A Foundry kezeli a hangalapú ütemezést. | Beszélt interakciókra van szükséged, de nem akarsz hangalapú ütemezést hosztolni. |
-| Hosztolt ügynök | Saját kód és keretrendszer, pl. Microsoft Agent Framework vagy LangGraph, konténerben futtatva. | Te kezeled az ügynök logikáját; a Foundry biztosítja a végpontot, azonosítást, méretezést és megfigyelhetőséget. | Saját keretrendszert, állapotot, köztes réteget vagy több ügynök közti ütemezést igényelsz. Ez a tanfolyam Agent Framework kódjának telepítési útvonala. |
+| Promptügynök | A modell, az utasítások és az eszközök verziózott konfigurációja, amelyet a Responses API-n keresztül lehet meghívni. | A vezénylést és a futtatókörnyezetet a Foundry biztosítja. | A leggyorsabb megoldást szeretnéd vezénylőkód üzembe helyezése nélkül. |
+| Promptügynök Microsoft Copilot harness-szel (előzetes verzió) | Ugyanaz a promptügynök-típus, opcionális, felügyelt harness-futtatókörnyezettel. | A Foundry futtatja a harness-t és annak elkülönített munkaterületét. | Támogatott többlépéses fájl-, eszköz- vagy készségmunkára van szükséged, és elfogadod az előzetes verzió korlátozásait. |
+| Hangalapú promptügynök | Valós idejű hangügynök, amely a Voice Live-on keresztül csatlakozik. | A hangvezénylést a Foundry kezeli. | Beszédalapú interakciókra van szükséged a hangvezénylés saját üzemeltetése nélkül. |
+| Üzemeltetett ügynök | A saját kódod és keretrendszered, például a Microsoft Agent Framework vagy a LangGraph, konténerben fut. | Az ügynöklogika a te felelősséged; a Foundry biztosítja a végpontot, az identitást, a skálázást és a megfigyelhetőséget. | Saját keretrendszerre, állapotra, middleware-re vagy többügynökös vezénylésre van szükséged. Ez a kurzus Agent Framework-kódjának üzembe helyezési módja. |
 
-A Foundry hívásához nem szükséges elmentett ügynök. Hívd közvetlenül a Responses API-t, ha alkalmazásod minden kérésre biztosítja a modellt, utasításokat és eszközöket. Tartsd ezt az opciót elkülönítve az elmentett prompt ügynöktől: az ügynök definíciója az alkalmazásodban van, nem egy verziózott Foundry ügynök erőforrásban.
+A Foundry meghívásához nem kell mentett ügynök. Hívd meg közvetlenül a Responses API-t, ha az alkalmazásod minden kérésnél megadja a modellt, az utasításokat és az eszközöket. Ezt a lehetőséget különítsd el a mentett promptügynöktől: az ügynök definíciója az alkalmazásodban található, nem pedig egy verziózott Foundry-ügynökerőforrásban.
 
 > [!NOTE]
-> A Foundry deklaratív munkafolyamatai (preview) 2026. december 1-jén megszűntek. Használj inkább kód-alapú ütemezést a Microsoft Agent Framework segítségével. Ez a megszűntetés nem érinti a hosztolt ügynökök kód-alapú ütemezését. Lásd a [munkafolyamat-migrációs útmutatót](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+> A Foundry deklaratív munkafolyamatait (előzetes verzió) 2026. december 1-jén kivezetik. Helyettük használj kódalapú vezénylést a Microsoft Agent Frameworkkel. Ez a kivezetés nem érinti az üzemeltetett ügynökök kódalapú vezénylését. Lásd a [munkafolyamatok migrációjára vonatkozó útmutatót](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
 
-### Microsoft Copilot harness — egy futtatókörnyezet, nem új ügynöktípus
+### Microsoft Copilot harness — futtatókörnyezet, nem új ügynöktípus
 
-A harness a motor körüli motor, amely az ügynök ciklust futtatja. A **Microsoft Copilot harness (preview)** dönt a következő lépésről futásidőben, eszközöket hív, képességeket alkalmaz, fájlokkal dolgozik egy homokozóban, és feladatokat delegál alügynököknek. A Microsoft futtatja a ciklust és a homokozót; te biztosítod a tudást, képességeket és eszközöket.
+A harness a modell körüli motor, amely futtatja az ügynök ciklusát. A **Microsoft Copilot harness (előzetes verzió)** futásidőben dönti el a következő lépést, meghívja az eszközöket, alkalmazza a készségeket, elkülönített környezetben dolgozik a fájlokkal, és részfeladatokat delegál alügynököknek. A ciklust és az elkülönített környezetet a Microsoft futtatja; te biztosítod a tudást, a készségeket és az eszközöket.
 
-**A Foundry-ban (nyilvános előnézet)**, 2026. október 28-án bejelentve, a harness opcionális futtatókörnyezet prompt ügynököknek. Az erőforrásod továbbra is prompt ügynök marad, és továbbra is a Responses API-n keresztül hívod. Ennek a futtatókörnyezetnek a választása nem alakítja át az ügynöködet hosztolt ügynökké.
+**A Foundryban (nyilvános előzetes verzió)** a 2026. október 28-án bejelentett harness a promptügynökök opcionális futtatókörnyezete. Az erőforrásod továbbra is promptügynök marad, és továbbra is a Responses API-n keresztül hívod meg. Ennek a futtatókörnyezetnek a kiválasztása nem alakítja az ügynöködet üzemeltetett ügynökké.
 
-Beépített fájlrendszer-, parancssor-, web-lekérés- és alügynök eszközöket ad hozzá, mellettük támogatott MCP eszközökkel és újrahasznosítható képességekkel, amelyeket mappákba csomagolva `SKILL.md`. Minden beszélgetés külön, sandboxolt munkaterületet kap. Kapcsold ezt az ötletet a [kontekstus mérnökséghez a 12. leckében](../12-context-engineering/README.md): a képességek újrahasznosítható eljárásokat és a munkához szükséges kontextust adnak az ügynöknek.
+Beépített fájlrendszer-, shell-, webes adatlekérési és alügynökeszközöket, továbbá támogatott MCP-eszközöket és mappákba csomagolt újrafelhasználható készségeket ad hozzá `SKILL.md` használatával. Minden beszélgetés külön, elkülönített munkaterületet kap. Kapcsold ezt az ötletet a [kontextustervezéshez a 12. leckében](../12-context-engineering/README.md): a készségek újrafelhasználható eljárásokat és a munkához szükséges kiegészítő kontextust biztosítanak az ügynöknek.
 
-**A Copilot Studio-ban (előnézet)** a harness a standard harness alternatívája. Az ügynököt természetes nyelven írod le, nem pedig explicit beszélgetési témákat szerkesztesz. A képességek helyettesítik a prompt eszközöket, a hook-ok a témákat, és be van építve a kódfordító. A Memória (preview) korábbi interakciók kontextusát adja hozzá; tekintsd át a [13. leckét](../13-agent-memory/README.md) az alapul szolgáló memória koncepciókért. Ezeknek az ügynököknek az építése, tesztelése, értékelése és használata Copilot Krediteket fogyaszthat a használatalapú számlázás révén.
+**A Copilot Studióban (előzetes verzió)** a harness a standard harness alternatívája. A beszélgetési témák explicit megadásának szerkesztése helyett természetes nyelven írd le az ügynököt. A készségek helyettesítik a prompteszközöket, a hookok a témákat, a kódértelmező pedig beépített. A memória (előzetes verzió) korábbi interakciókból származó kontextust ad hozzá; az alapul szolgáló memóriakoncepciókért tekintsd át a [13. leckét](../13-agent-memory/README.md). Ezen ügynökök létrehozása, tesztelése, értékelése és használata használatalapú számlázással Copilot-kreditek felhasználásával járhat.
 
-Ellenőrizd az előnézeti korlátokat választás előtt. A Foundry-ban a hasteszt csak az ügynök létrehozásakor választható; meglévő ügynököt nem lehet váltani, és a bring-your-own-model nem támogatott. A Copilot Studio-ban szintén létrehozáskor választod, de a jelenlegi dokumentáció a standard harness-ből hastesztet használó ügynök létrehozását támogatja; visszavitel nem lehetséges. Ne feltételezd, hogy a két platform migrációs lehetőségei megegyeznek. A Microsoft nem ajánlja a Foundry harness előnézetet éles munkaterhelésekhez.
+A választás előtt ellenőrizd az előzetes verzió korlátait. A Foundryban csak az ügynök létrehozásakor válaszd ki a harness-t; meglévő ügynök esetében nem válthatsz át rá, és a saját modell használata nem támogatott. A Copilot Studióban szintén létrehozáskor kell választani, de a jelenlegi dokumentáció szerint standard harness-t használó ügynökből létrehozható harness-alapú ügynök; a visszaállítás nem támogatott. Ne feltételezd, hogy a két platformon azonosak a migrációs lehetőségek. A Microsoft éles számítási feladatokhoz nem ajánlja a Foundry harness előzetes verzióját.
 
-### Mit válasszak?
+### Melyiket válasszam?
 
-> K: Az ügynököm Teams-ben vagy Outlookban van, és azt akarom, hogy a Microsoft futtasson mindent.
+> K: Az ügynököm a Teamsben vagy az Outlookban jelenik meg, és azt szeretném, hogy mindent a Microsoft futtasson.
 >
 > V: Válassz deklaratív ügynököt a Microsoft 365 Copilot motorjával.
 
-> K: A leggyorsabb, felügyelt ügynököt akarom Azure-ban.
+> K: A lehető leggyorsabban szeretnék egy felügyelt ügynököt az Azure-ban.
 >
-> V: Kezdd egy Foundry prompt ügynökkel.
+> V: Kezdj egy Foundry promptügynökkel.
 
-> K: A prompt ügynökömnek többlépéses fájl-, eszköz- és képességmunkára van szüksége, az előnézet elfogadható.
+> K: A promptügynökömnek többlépéses fájl-, eszköz- és készségmunkára van szüksége, és megfelel az előzetes verzió.
 >
-> V: Fontold meg a Microsoft Copilot harness-szel ellátott prompt ügynököt (előnézet).
+> V: Fontold meg a Microsoft Copilot harness-t használó promptügynököt (előzetes verzió).
 
-> K: Saját keretrendszerre, állapotra, köztes rétegre vagy több ügynök közti ütemezésre van szükségem.
+> K: Saját keretrendszerre, állapotra, middleware-re vagy többügynökös vezénylésre van szükségem.
 >
-> V: Válassz egy Foundry hosztolt ügynököt.
+> V: Válassz Foundry-üzemeltetett ügynököt.
 
-> K: Saját modelleket és ütemezést akarok, de a felhasználók a Microsoft 365 Copilotban találkoznak az ügynökkel.
+> K: Saját modellekre és vezénylésre van szükségem, de a felhasználók a Microsoft 365 Copilotban találkoznak az ügynökkel.
 >
-> V: Válassz egy egyedi motoros ügynököt.
+> V: Válassz egyéni motorral rendelkező ügynököt.
 
-Szabály: **Agyat a Microsoft futtasson? Deklaratív vagy prompt ügynök. Az agyat magadnak akarod? Egyedi motor vagy hosztolt ügynök.** Itt az „agy” az ütemezést jelenti, nem csak a modell kiválasztást.
+Ökölszabály: **Azt szeretnéd, hogy a Microsoft működtesse az „agyat”? Deklaratív vagy promptügynök. Saját magad irányítanád az „agyat”? Egyéni motorral rendelkező vagy üzemeltetett ügynök.** Itt az „agy” a vezénylést jelenti, nem csupán a modell kiválasztását.
 
 ### Tudásellenőrzés
 
-**1. A Microsoft Copilot harness új ügynöktípus?**
+**1. Új ügynöktípus a Microsoft Copilot harness?**
 
 <details>
 <summary>Válasz</summary>
 
-Nem. Ez egy futtatási lehetőség; egy Foundry prompt ügynök prompt ügynök marad.
+Nem. Futtatókörnyezeti lehetőség; a Foundry promptügynök továbbra is promptügynök marad.
 </details>
 
-**2. Melyik Foundry ügynöktípus telepíti a Microsoft Agent Framework kódját?**
+**2. Melyik Foundry-ügynöktípus helyezi üzembe a Microsoft Agent Framework kódját?**
 
 <details>
 <summary>Válasz</summary>
 
-Egy hosztolt ügynök.
+Az üzemeltetett ügynök.
 </details>
 
-**3. Melyik Microsoft 365 ügynöktípus használja a Copilot saját ütemezőjét?**
+**3. Melyik Microsoft 365-ügynöktípus használja a Copilot saját vezénylőjét?**
 
 <details>
 <summary>Válasz</summary>
 
-Egy deklaratív ügynök.
+A deklaratív ügynök.
 </details>
 
-## Integrálhatom közvetlenül meglévő Azure ökoszisztéma eszközeimet, vagy külön megoldások kellenek?
+## Közvetlenül integrálhatom a meglévő Azure-ökoszisztéma-eszközeimet, vagy különálló megoldásokra van szükségem?
 
-A válasz igen, különösen a Microsoft Foundry Agent Service képes közvetlenül integrálni meglévő Azure ökoszisztéma eszközöket, mivel úgy épült, hogy zökkenőmentesen működjön együtt más Azure szolgáltatásokkal. Például integrálhatod a Binget, Azure AI Search-t és Azure Functions-t. Van mély integráció a Microsoft Foundry-val is.
+A válasz igen: közvetlenül integrálhatod meglévő Azure-ökoszisztéma-eszközeidet, különösen a Microsoft Foundry Agent Service-szel, mivel úgy építették fel, hogy zökkenőmentesen működjön együtt más Azure-szolgáltatásokkal. Integrálhatod például a Binget, az Azure AI Searchöt és az Azure Functions szolgáltatást. A Microsoft Foundryval is szorosan integrálható.
 
-A Microsoft Agent Framework is integrálódik az Azure szolgáltatásokkal az `FoundryChatClient` és Azure identitás segítségével, így az ügynök eszközök közvetlenül hívhatják az Azure szolgáltatásokat.
+A Microsoft Agent Framework az Azure-szolgáltatásokkal is integrálható a `FoundryChatClient` és az Azure Identity révén, így közvetlenül az ügynök eszközeiből hívhatsz meg Azure-szolgáltatásokat.
 
-## Példa kódok
+## Mintakódok
 
+A Foundry-jegyzetfüzethez végezd el a [kurzus beállítási és bejelentkezési ellenőrzéseit](../00-course-setup/README.md#verify-your-setup). A különálló Azure OpenAI-jegyzetfüzet közvetlenül hív meg egy modellt; az ottani sikeres futtatás nem ellenőrzi a Foundry-projekthez való hozzáférést.
+
+- Portálgyakorlat: [Ügynök létrehozása a Microsoft Foundryban](./azure-ai-foundry-agent-creation.md)
 - Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
+- Python: [Foundry promptügynök létrehozása és meghívása a Copilot harness-szel (előzetes verzió)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [Üzemeltetett Agent Framework-ügynök üzembe helyezése](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
 - Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Van még kérdésed az AI Agent Framework-ökről?
+## További kérdéseid vannak az AI-ügynökök keretrendszereiről?
 
-Csatlakozz a [Microsoft Foundry Discord-hoz](https://discord.com/invite/ATgtXmAS5D), hogy találkozz más tanulókkal, részt vegyél nyitott órákon, és választ kapj AI ügynökökkel kapcsolatos kérdéseidre.
+Csatlakozz a [Microsoft Foundry Discordhoz](https://discord.com/invite/ATgtXmAS5D), találkozz más tanulókkal, vegyél részt fogadóórákon, és kapj választ az AI-ügynökökkel kapcsolatos kérdéseidre.
 
 ## Hivatkozások
 
-- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework áttekintés</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Microsoft 365 Copilot deklaratív és egyedi motoros ügynökök összehasonlítása</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service áttekintés</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Prompt ügynökök a Microsoft Foundry-ban</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Microsoft Copilot harness használata prompt ügynökökkel (előnézet)</a>
-- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Microsoft Copilot harness bejelentése a Foundry-ban (2026. október 28.)</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness a Copilot Studio-ban (előnézet)</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">A Microsoft Agent Framework áttekintése</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">A Microsoft 365 Copilot deklaratív és egyéni motorral rendelkező ügynökeinek összehasonlítása</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">A Microsoft Foundry Agent Service áttekintése</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Promptügynökök a Microsoft Foundryban</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Üzemeltetett ügynök üzembe helyezése</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Framework üzemeltetettügynök-mintapélda</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">A Microsoft Copilot harness használata promptügynökökkel (előzetes verzió)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">A Microsoft Copilot harness bejelentése a Foundryban (2026. október 28.)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness a Copilot Studióban (előzetes verzió)</a>
 
 ## Előző lecke
 
-[Bevezetés az AI ügynökökbe és használati esetekbe](../01-intro-to-ai-agents/README.md)
+[Bevezetés az AI-ügynökökbe és az ügynökök felhasználási eseteibe](../01-intro-to-ai-agents/README.md)
 
 ## Következő lecke
 

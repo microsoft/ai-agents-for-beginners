@@ -1,47 +1,51 @@
-# 🤝 Enterprise Multi-Agent Workflow Systems (.NET)
+# 🤝 Mga Enterprise Multi-Agent Workflow System (.NET)
 
 ## 📋 Mga Layunin sa Pagkatuto
 
-Ipinapakita ng notebook na ito kung paano bumuo ng sopistikadong enterprise-grade na multi-agent systems gamit ang Microsoft Agent Framework sa .NET kasama ang Azure OpenAI (Responses API). Matututuhan mong isaayos ang maraming espesyal na ahente na nagtutulungan sa pamamagitan ng mga istrukturadong workflow, gamit ang mga enterprise features ng .NET para sa mga solusyong handa na sa produksyon.
+Ipinapakita ng notebook na ito kung paano bumuo ng mga sopistikadong multi-agent system na pang-enterprise gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong i-orchestrate ang maraming espesyalisadong agent na nagtutulungan sa pamamagitan ng mga nakaayos na workflow, gamit ang mga enterprise feature ng .NET para sa mga solusyong handa nang gamitin sa produksyon.
 
-**Mga Kakayahan ng Enterprise Multi-Agent na Iyong Bubuuin:**
-- 👥 **Agent Collaboration**: Type-safe na koordinasyon ng ahente na may compile-time validation
-- 🔄 **Workflow Orchestration**: Declarative workflow definition gamit ang async patterns ng .NET
-- 🎭 **Role Specialization**: Malakas ang tipong personalidad at larangan ng expertise ng ahente
-- 🏢 **Enterprise Integration**: Mga pattern na handa na sa produksyon kasama ang monitoring at error handling
+**Mga Kakayahan ng Enterprise Multi-Agent na Bubuuin Mo:**
+- 👥 **Pagtutulungan ng mga Agent**: Koordinasyon ng mga agent na may type safety at compile-time validation
+- 🔄 **Orkestrasyon ng Workflow**: Deklaratibong depinisyon ng workflow gamit ang mga async pattern ng .NET
+- 🎭 **Espesyalisasyon ng mga Tungkulin**: Mga personalidad at larangan ng kadalubhasaan ng mga agent na may mahigpit na pagtukoy ng uri
+- 🏢 **Integrasyon sa Enterprise**: Mga pattern na handa nang gamitin sa produksyon, may monitoring at paghawak ng error
 
-## ⚙️ Mga Kinakailangan at Setup
+## ⚙️ Mga Kinakailangan at Pag-setup
 
-**Development Environment:**
-- .NET 9.0 SDK o mas mataas pa
-- Visual Studio 2022 o VS Code na may C# extension
-- Azure subscription (para sa persistent agents)
+Tumatakbo sa loob ng proseso ang mga agent sa sample na ito. Tinatawag nila ang Responses API ng proyekto para sa inference ng modelo; hindi sila mga nakarehistrong bersyon ng agent sa Foundry. Minamarkahan ng mga naka-pin na SDK package ang ilang Responses at tool type bilang experimental; tahasang pinipili ng mga halimbawa na payagan ang mga diagnostic na iyon.
 
-**Mga Kinakailangang NuGet Packages:**
+**Kapaligiran sa Pag-develop:**
+- .NET 10 SDK o mas mataas
+- Visual Studio na may suporta sa .NET 10 o VS Code na may C# extension
+- Proyektong Microsoft Foundry na may deployment ng modelong sumusuporta sa Responses; mag-sign in gamit ang `az login`
+
+**Mga Kinakailangang NuGet Package:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Konpigurasyon ng kapaligiran** (mga variable ng shell o isang hindi sinusubaybayang `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Halimbawa ng Code
 
-Ang kumpletong gumaganang code para sa araling ito ay makikita sa kalakip na C# file: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Makikita ang kumpletong gumaganang code para sa araling ito sa kasamang C# file: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Para patakbuhin ang halimbawa:
+Para patakbuhin ang sample:
 
 ```bash
-# Gawing executable ang file (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Patakbuhin ang halimbawa
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
@@ -51,34 +55,34 @@ O gamit ang .NET CLI:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Ano ang Ipinapakita ng Halimbawang Ito
+## Ipinapakita ng Sample na Ito
 
-Gumagawa ang multi-agent workflow system na ito ng hotel travel recommendation service na may dalawang espesyalisadong ahente:
+Lumilikha ang multi-agent workflow system na ito ng serbisyo sa rekomendasyon ng paglalakbay sa hotel na may dalawang espesyalisadong agent:
 
 1. **FrontDesk Agent**: Isang travel agent na nagbibigay ng mga rekomendasyon para sa mga aktibidad at lokasyon
-2. **Concierge Agent**: Sinusuri ang mga rekomendasyon upang matiyak na tunay at hindi turistang karanasan
+2. **Concierge Agent**: Sinusuri ang mga rekomendasyon upang matiyak na tunay at hindi pangturista ang mga karanasan
 
-Nagtutulungan ang mga ahente sa isang workflow kung saan:
-- Tumatanggap ang FrontDesk agent ng unang kahilingan sa paglalakbay
-- Sinusuri at pinapino ng Concierge agent ang rekomendasyon
-- Ang workflow ay nagpapadala ng mga tugon nang real-time
+Nagtutulungan ang mga agent sa isang workflow kung saan:
+- Tinatanggap ng FrontDesk agent ang paunang kahilingan sa paglalakbay
+- Sinusuri at pinipino ng Concierge agent ang rekomendasyon
+- Nag-i-stream ng mga tugon ang workflow nang real-time
 
-## Pangunahing Mga Konsepto
+## Mahahalagang Konsepto
 
-### Koordinasyon ng Ahente
-Ipinapakita ng halimbawa ang type-safe na koordinasyon ng ahente gamit ang Microsoft Agent Framework na may compile-time validation.
+### Koordinasyon ng mga Agent
+Ipinapakita ng sample ang koordinasyon ng mga agent na may type safety gamit ang Microsoft Agent Framework at compile-time validation.
 
-### Workflow Orchestration
-Gumagamit ng declarative workflow definition gamit ang async patterns ng .NET para ikonekta ang maraming ahente sa isang pipeline.
+### Orkestrasyon ng Workflow
+Gumagamit ito ng deklaratibong depinisyon ng workflow at mga async pattern ng .NET upang ikonekta ang maraming agent sa isang pipeline.
 
-### Streaming Responses
-Nagpapatupad ng real-time na streaming ng mga tugon ng ahente gamit ang async enumerables at event-driven architecture.
+### Mga Streaming na Tugon
+Ipinatutupad nito ang real-time na streaming ng mga tugon ng agent gamit ang mga async enumerable at arkitekturang pinapatakbo ng mga event.
 
-### Enterprise Integration
-Ipinapakita ang mga pattern na handa na sa produksyon kabilang ang:
-- Pag-configure ng environment variables
-- Secure na pamamahala ng credentials
-- Pag-handle ng error
+### Integrasyon sa Enterprise
+Ipinapakita nito ang mga pattern na handa nang gamitin sa produksyon, kabilang ang:
+- Konpigurasyon ng mga variable ng kapaligiran
+- Ligtas na pamamahala ng mga kredensyal
+- Paghawak ng error
 - Asynchronous na pagproseso ng event
 
 ---

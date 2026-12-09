@@ -1,184 +1,184 @@
-# 使用 Microsoft Foundry Local 與 Qwen 建立本地 AI 代理人
+# 使用 Microsoft Foundry Local 和 Qwen 建立本機 AI 代理
 
-![建立本地 AI 代理人](../../../translated_images/zh-TW/lesson-17-thumbnail.f86434c595a408fc.webp)
+![建立本機 AI 代理](../../../translated_images/zh-TW/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-上一課將代理人擴展到了雲端。本課則是將代理人帶回到單一機器上。結束時，你將擁有一個能推理、呼叫工具、閱讀你的文件，並搜尋你的文件資料的有效工程助理 — **整個過程中完全沒有呼叫過雲端推論。**
+上一課將代理向 <em>上</em> 擴展至雲端。本課則將它們向 <em>下</em> 帶回單一機器。完成後，你將擁有一個能推理、呼叫工具、讀取檔案及搜尋文件的工程助理，而且 **不會進行任何一次雲端推論呼叫.**
 
-為什麼你會想這麼做？在實際工程工作中常常會遇到三個原因：
+為什麼要這麼做？以下是在實際工程工作中經常出現的三個理由：
 
-- **隱私。** 程式碼與文件絕不離開該機器。沒有提示、沒有片段、沒有客戶資料會通過網路邊界。
-- **成本。** 本地推論沒有按每個代幣計費。你可以全天迭代，只需付電費。
-- **離線。** 在飛機上、在安全設施中或停電時，代理人仍可運作。
+- **隱私.** 程式碼和文件都不會離開機器。提示、程式碼片段和客戶資料都不會跨越網路邊界。
+- **成本.** 本機推論不會依 token 計費。你只需支付電費，就能整天反覆開發。
+- **離線使用.** 無論在飛機上、安全設施內或服務中斷期間，代理都能繼續運作。
 
-代價是你用一個 **小型語言模型（SLM）** 來取代前沿雲端模型，並在 CPU、GPU 或 NPU 上運行。本課教你如何在此限制內建立表現 <em>良好</em> 的代理人，而不是假裝沒有限制存在。
+代價是你必須以在 CPU、GPU 或 NPU 上執行的 **小型語言模型 (SLM)** 取代前沿雲端模型。本課將探討如何在這項限制下建立 <em>優秀的</em> 代理，而不是假裝限制不存在。
 
 ## 簡介
 
 本課將涵蓋：
 
-- **小型語言模型（SLM）** — 它們是什麼、適合做什麼、不適合做什麼。
-- **Microsoft Foundry Local** — 一個能在裝置上下載並服務模型的執行時，透過 **OpenAI 相容 API** 提供服務。
-- **Qwen 函數呼叫模型** — 能可靠產生工具呼叫的 SLM，這是實現本地 <em>代理人</em>（而不只是本地聊天）的關鍵。
-- **本地工具、本地 RAG 與本地 MCP** — 讓代理人在無雲端下仍能運作。
-- <strong>混合模式</strong> — 何時保留本地、何時轉向雲端。
+- **小型語言模型 (SLM)** ——它們是什麼、擅長什麼，以及不擅長什麼。
+- **Microsoft Foundry Local** ——一種透過 **相容 OpenAI 的 API**.
+- **支援函式呼叫的 Qwen 模型** ——能可靠產生工具呼叫的 SLM，讓本機 <em>代理</em> (而不只是本機聊天) 成為可能。
+- **本機工具、本機 RAG 和本機 MCP** ——讓代理不需雲端也能具備各種能力。
+- <strong>混合模式</strong> ——何時留在本機處理，何時使用雲端。
 
 ## 學習目標
 
-完成本課後，你將知道如何：
+完成本課後，你將能夠：
 
-- 解釋 SLM 的權衡，並選擇適合的本地代理使用案例。
-- 使用 Foundry Local 本地部署 Qwen 模型，並通過 OpenAI 相容端點連接。
-- 建立一個完全在你的工作站上運行的工具呼叫代理人。
-- 利用本地向量資料庫（Chroma）添加本地 RAG，在自己的文件上運作。
-- 將代理人連接到本地 MCP 伺服器，並推理混合本地/雲端設計。
+- 說明 SLM 的取捨，並選擇適合本機代理的使用情境。
+- 透過 Foundry Local 在本機提供 Qwen 模型服務，並透過相容 OpenAI 的端點連線。
+- 建立完全在工作站上執行、能呼叫工具的代理。
+- 使用本機向量資料庫，為自己的文件加入本機 RAG (Chroma).
+- 將代理連接至本機 MCP 伺服器，並思考本機/雲端混合設計。
 
 ## 先決條件
 
-本課假設你完成過早期課程，且熟悉：
+本課假設你已完成先前的課程，並熟悉：
 
-- [工具使用](../04-tool-use/README.md)（第4課）與 [代理 RAG](../05-agentic-rag/README.md)（第5課）。
-- [代理協議 / MCP](../11-agentic-protocols/README.md)（第11課）。
-- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)（第14課）。
+- [工具使用](../04-tool-use/README.md) (第 4 課) 與 [代理式 RAG](../05-agentic-rag/README.md) (第 5 課).
+- [代理協定 / MCP](../11-agentic-protocols/README.md) (第 11 課).
+- 以及 [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (第 14 課).
 
-你也需要：
+你還需要：
 
-- 一台開發工作站。**8 GB RAM 是實際最低標準**；16 GB以上更為舒適。有 GPU 或 NPU 會有幫助，但非必須。
-- 安裝好 **Microsoft Foundry Local**（見下方安裝部分）。
-- Python 3.12+ 與本倉庫中的 [`requirements.txt`](../../../requirements.txt) 裡的套件，另加本課用的 `foundry-local-sdk` (2.x)、`openai` 與 `chromadb`。
+- 一台開發工作站。 **8 GB RAM 是實際可行的最低配置**; 16 GB 以上則較為充裕。GPU 或 NPU 有幫助，但並非必要。
+- **Microsoft Foundry Local** 已安裝 (請參閱下方設定一節).
+- Python 3.12+ 和儲存庫中列出的套件 [`requirements.txt`](../../../requirements.txt)，以及 `foundry-local-sdk` (2.x), `openai`、 `chromadb` ，供本課使用。
 
-## 小型語言模型：本地工作的合適工具
+## 小型語言模型：本機工作的合適工具
 
-前沿的雲端模型擁有數千億參數和資料中心作後盾。SLM 擁有數十億參數，必須能適合你的筆電記憶體。這差異設定了清楚的期望。
+前沿雲端模型擁有數千億個參數，背後還有資料中心支援。SLM 則只有數十億個參數，必須能放入筆記型電腦的 RAM。這項差異讓我們能明確設定合理的期望。
 
-**SLM 擅長的部分：**
+**SLM 擅長:**
 
-- 結構化、有限界任務 — 分類、提取、摘要已知文件。
-- <strong>工具呼叫</strong> — 決定呼叫哪個函數和帶什麼參數。
-- 在自有資料上的快速、便宜、私密的迭代。
+- 結構化、範圍明確的任務——分類、擷取，以及摘要已知文件。
+- <strong>工具呼叫</strong> ——決定要呼叫哪個函式及使用哪些引數。
+- 針對自己的資料進行快速、低成本且私密的反覆開發。
 
-**SLM 比較弱的部分：**
+**SLM 較不擅長:**
 
-- 開放式、多跳推理的大量上下文。
-- 廣泛的世界知識（見的較少且遺忘較多）。
+- 跨越大量上下文的開放式、多步推理。
+- 廣泛的世界知識 (它們見過的內容較少，也會忘記更多).
 
-因此本地代理人的致勝策略是：**讓 SLM 負責協調，讓工具做重活。** 模型不用真正 <em>認識</em> 你的程式碼庫 — 它需要知道何時呼叫 `read_file` 與 `search_docs`。這恰好符合 SLM 的強項。
+因此，本機代理的致勝策略是： **讓 SLM 負責協調，讓工具處理繁重工作.** 模型不需要 <em>了解</em> 你的程式碼庫，而是需要知道何時呼叫 `read_file` 和 `search_docs`。這正好能發揮 SLM 的強項。
 
 ```mermaid
 flowchart LR
-    U[開發者] --> A[本地 SLM 代理]
-    A -->|決定使用哪個工具| T1[讀取檔案]
-    A -->|決定使用哪個工具| T2[搜尋文件 RAG]
-    A -->|決定使用哪個工具| T3[分析程式碼]
+    U[Developer] --> A[Local SLM Agent]
+    A -->|decides which tool| T1[read_file]
+    A -->|decides which tool| T2[search_docs RAG]
+    A -->|decides which tool| T3[analyze_code]
     T1 --> A
     T2 --> A
     T3 --> A
-    A --> R[回答，完全在裝置端]
+    A --> R[Answer, fully on-device]
 ```
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** 是一個輕量的執行時，它完全在你的機器上下載、管理和服務模型。我們最重要的特性是它暴露 **OpenAI 相容 HTTP 端點** — 這代表使用 OpenAI SDK 與 Microsoft Agent Framework 的 OpenAI 客戶端只要改變 `base_url` 就能對它操作。你關於建立代理人學到的一切都能直接套用；唯一不同的是，端點從雲端變成了 `localhost`。
+**Microsoft Foundry Local** 是一個輕量執行環境，能完全在你的機器上下載、管理及提供模型服務。對我們而言，它最重要的功能是提供 **相容 OpenAI 的 HTTP 端點** ——這表示 OpenAI SDK 和 Microsoft Agent Framework 的 OpenAI 用戶端只需變更 `base_url`即可使用它。你學過的所有代理建置知識都能直接沿用；只是端點從雲端轉移到 `localhost`.
 
-Foundry Local 還會自動為你的硬體選擇最佳模型版本 — CPU 版本、CUDA/GPU 版本或 NPU 版本 — 不必自己針對每台機器手動優化。
+Foundry Local 也會自動為你的硬體選擇最合適的模型組建版本——CPU 版本、CUDA/GPU 版本或 NPU 版本——因此你不必針對每台機器手動最佳化。
 
-### 安裝
+### 設定
 
-安裝 Foundry Local（請參閱你的作業系統相應的[文件](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)），然後確認它可正常運行：
+安裝 Foundry Local (請參閱適用於你作業系統的 [文件](https://learn.microsoft.com/azure/foundry-local/get-started) 以了解詳情)，然後確認它能正常運作：
 
 ```bash
-# 安裝（範例；請遵循您平台的文件）
+# Install (example; follow the docs for your platform)
 winget install Microsoft.FoundryLocal      # Windows
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
-# 下載並運行 Qwen 模型，然後啟動本地服務
+# Download and run a Qwen model, then start the local service
 foundry model run qwen2.5-7b
 foundry service status
 ```
 
-服務一旦在運行中，您就擁有一個本地的、相容於 OpenAI 的端點（通常是 `http://localhost:PORT/v1`）。筆記本使用 `foundry-local-sdk` 來下載並載入模型，並啟動端點本身，然後從 SDK 讀取 URL，因此您不必對埠號進行硬編碼。
+服務啟動後，你就有了一個相容 OpenAI 的本機端點 (通常是 `http://localhost:PORT/v1`)。此筆記本使用 `foundry-local-sdk` 下載並載入模型，以及啟動端點本身，接著從 SDK 讀取 URL，因此你不必將連接埠寫死在程式中。
 
-## Qwen 函數呼叫：為何重要
+## Qwen 函式呼叫：為何重要
 
-一個代理人只有在能呼叫工具時才是代理人。許多 SLM 可以聊天，但產生不可靠且格式錯誤的工具呼叫。**Qwen** 模型訓練成為能完成函數呼叫，且持續輸出格式良好的工具呼叫結構 — 這正是讓本地聊天模型成為本地 <em>代理人</em> 的關鍵。
+代理必須能呼叫工具才稱得上是代理。許多 SLM 雖然能聊天，卻會產生不可靠或格式錯誤的工具呼叫。 **Qwen** 模型經過函式呼叫訓練，能持續產生格式正確的工具呼叫結構——這正是將本機聊天模型變成真正的本機 <em>代理</em>.
 
-流程是你已熟悉的標準工具呼叫循環，只是執行在裝置上：
+這個流程就是你已經熟悉的標準工具呼叫迴圈，只是改在裝置上執行：
 
 ```mermaid
 sequenceDiagram
-    participant U as 使用者
-    participant A as Qwen 代理（本地）
-    participant T as 本地工具
-    U->>A: 「auth.py 做什麼？」
-    A->>A: 決定：呼叫 read_file
+    participant U as User
+    participant A as Qwen Agent (local)
+    participant T as Local Tool
+    U->>A: "What does auth.py do?"
+    A->>A: Decide: call read_file
     A->>T: read_file("auth.py")
-    T-->>A: 檔案內容
-    A->>A: 根據內容推理
-    A-->>U: 說明
+    T-->>A: file contents
+    A->>A: Reason over contents
+    A-->>U: Explanation
 ```
 
-## 本地 RAG
+## 本機 RAG
 
-文件搜尋是本地代理人發揮價值的地方。不用指望 SLM 記住你的框架文件，而是將這些文件嵌入到 <strong>本地向量資料庫</strong>，讓代理人按需檢索相關部分。
+文件搜尋是本機代理展現價值的地方。與其期待 SLM 已記住框架文件，不如將文件嵌入 <strong>本機向量資料庫</strong> ，讓代理視需要擷取相關片段。
 
-我們使用 **Chroma**，一個無需伺服器管理、可內嵌於程序中的向量存儲庫。管線完全本地：本地嵌入模型 → 本地向量 → 本地檢索 → 本地 SLM。
+我們使用 **Chroma**, ，這是一種在程序內執行的嵌入式向量儲存，不需要管理伺服器。整條流程完全在本機進行：本機嵌入模型 → 本機向量 → 本機檢索 → 本機 SLM。
 
 ```mermaid
 flowchart TB
-    D[您的文件／程式碼] --> E[本地嵌入模型]
-    E --> V[（Chroma 向量資料庫－磁碟上）]
-    Q[代理查詢] --> QE[本地嵌入查詢]
+    D[Your docs / code] --> E[Local embedding model]
+    E --> V[(Chroma vector DB - on disk)]
+    Q[Agent query] --> QE[Embed query locally]
     QE --> V
-    V -->|前 k 大片段| A[Qwen 代理]
-    A --> Ans[根據依據的答案]
+    V -->|top-k chunks| A[Qwen agent]
+    A --> Ans[Grounded answer]
 ```
 
-這是與第 5 課相同的 Agentic RAG 模式 — 唯一不同是所有元件都在你的機器上運行。
+這與第 5 課的代理式 RAG 模式相同——唯一的差別是每個元件都在你的機器上執行。
 
-## 本地 MCP 伺服器
+## 本機 MCP 伺服器
 
-[MCP](../11-agentic-protocols/README.md) 是一種傳輸機制，不是雲端服務。MCP 伺服器可以作為本地程序在 `stdio` 上運行，通過標準協議向你的代理人暴露工具。這讓你能完全離線重用不斷增長的 MCP 伺服器生態系 — 檔案系統訪問、git 操作、資料庫查詢。
+[MCP](../11-agentic-protocols/README.md) 是一種傳輸機制，而非雲端服務。MCP 伺服器可以作為本機程序執行於 `stdio`，透過標準協定向代理提供工具。這讓你能完全離線重複使用日益擴大的 MCP 伺服器生態系，包括檔案系統存取、git 操作和資料庫查詢。
 
-安全態勢與雲端不同，但並非不存在：本地 MCP 伺服器仍以你的使用者權限運行，故要限定它能接觸的範圍（例如一個專案目錄，而不是整個主目錄），並將其輸出視為輸入再進行驗證。
+它的安全狀況與雲端不同，但並非沒有風險：本機 MCP 伺服器仍以你的使用者權限執行，因此應限制它能存取的範圍 (例如限定於專案目錄，而非整個家目錄) ，並將其輸出視為需要驗證的輸入。
 
-## 混合云端與本地模式
+## 雲端與本機混合模式
 
-本地優先不代表只能本地。成熟系統會根據敏感性與難度做路由：
+本機優先不代表只能使用本機。成熟的系統會依敏感性與難度進行路由：
 
-| 情況 | 運行地點 |
+| 情況 | 執行位置 |
 | --- | --- |
-| 敏感程式碼/資料或離線狀態 | **本地 SLM** |
-| 簡單有限界任務 | **本地 SLM**（便宜、快速） |
-| 非敏感資料上的困難多跳推理 | <strong>雲端模型</strong> |
-| 停電時的所有運作 | **本地 SLM**（優雅降級） |
+| 敏感程式碼 / 資料，或離線情境 | **本機 SLM** |
+| 簡單、範圍明確的任務 | **本機 SLM** (低成本、快速) |
+| 針對非敏感資料的困難多步推理 | <strong>雲端模型</strong> |
+| 服務中斷期間的所有任務 | **本機 SLM** (優雅降級) |
 
-這映照第 16 課的 <strong>模型路由</strong> 概念 — 只是其中一個「模型」現在成了你自己的機器。一個健全設計會在雲端不可用時回落到本地，讓代理人品質降低，而不是完全失效。
+這呼應了第 16 課的 <strong>模型路由</strong> 概念——只是現在其中一個「模型」是你自己的機器。穩健的設計會在雲端無法使用時退回本機，讓代理的品質降低，而不是直接失效。
 
 ```mermaid
 flowchart LR
-    Q[請求] --> S{敏感或離線？}
-    S -->|是| L[本地 SLM]
-    S -->|否| C{需要深入推理？}
-    C -->|否| L
-    C -->|是| Cloud[雲端模型]
-    L --> Out[回應]
+    Q[Request] --> S{Sensitive or offline?}
+    S -->|yes| L[Local SLM]
+    S -->|no| C{Needs deep reasoning?}
+    C -->|no| L
+    C -->|yes| Cloud[Cloud model]
+    L --> Out[Response]
     Cloud --> Out
 ```
 
-## 實作實驗室：本地工程助理
+## 實作練習：本機工程助理
 
-開啟 [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) 並跟著操作。你將建立一個<strong>本地工程助理</strong>，完全運行於你的工作站上，且能：
+開啟 [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) 並依序完成內容。你將建立一個 <strong>本機工程助理</strong> ，它完全在你的工作站上執行，並能：
 
-1. <strong>呼叫工具</strong> — 透過 Foundry Local 的 Qwen 函數呼叫。
-2. <strong>執行本地檔案操作</strong> — 列出並讀取專案目錄中的檔案。
-3. <strong>分析程式碼</strong> — 報告原始檔案的基本指標。
-4. <strong>搜尋文件</strong> — 使用 Chroma 在 docs 資料夾上執行本地 RAG。
-5. **使用 MCP** — 連接本地 MCP 伺服器（未配置則優雅跳過）。
+1. <strong>呼叫工具</strong> ——透過 Foundry Local 使用 Qwen 函式呼叫。
+2. <strong>執行本機檔案操作</strong> ——列出並讀取專案目錄中的檔案。
+3. <strong>分析程式碼</strong> ——回報原始碼檔案的基本指標。
+4. <strong>搜尋文件</strong> ——使用 Chroma 對文件資料夾進行本機 RAG。
+5. **使用 MCP** ——連接至本機 MCP 伺服器 (若未設定伺服器，則妥善略過).
 
-整個過程中皆不使用雲端推論。
+整個過程都不會使用雲端推論。
 
-### 解說
+### 操作說明
 
-助理透過 OpenAI 相容端點連接 Foundry Local，因此代理人程式碼與雲端課程幾乎相同 — 唯一不同是用戶端：
+助理透過相容 OpenAI 的端點連接至 Foundry Local，因此代理程式碼與雲端課程幾乎相同——只有用戶端不同：
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -197,7 +197,7 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-工具是普通的 Python 函數，作用範圍限縮在專案目錄：
+這些工具是一般的 Python 函式，存取範圍限定於專案目錄：
 
 ```python
 def read_file(path: str) -> str:
@@ -208,118 +208,117 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-注意沙箱檢查 — 即使是本地，讀取任意路徑的工具仍是不安全的。筆記本將每個工具限定在單一專案根目錄。
+請注意沙箱檢查——即使在本機，能讀取任意路徑的工具也是一種風險。此筆記本將每個工具的存取範圍限制在單一專案根目錄內。
 
 ## 知識檢核
 
-在進入作業前檢測你的理解。
+進行作業前，先測試你的理解。
 
-**1. 請舉兩個在本地運行代理人，而非放在雲端的具體理由。**
+**1. 請列出兩個在本機而非雲端執行代理的具體理由.**
 
 <details>
-<summary>答案</summary>
+<summary>解答</summary>
 
-任何兩個：<strong>隱私</strong>（程式碼與資料永不離開該機器）、<strong>成本</strong>（不產生按代幣計費）、<strong>離線能力</strong>（無網路時仍可運作，例如在飛機上、安全設施或停電）。法規/合規約束禁止將資料送出裝置是隱私理由的常見驅動力。
+以下任選兩項： <strong>隱私</strong> (程式碼和資料不會離開機器), <strong>成本</strong> (沒有依 token 計算的推論費用)，以及 <strong>離線能力</strong> (不需要網路即可運作，例如在飛機上、安全設施內或服務中斷期間)。法規/合規要求若禁止將資料傳送至裝置外，也是重視隱私的常見原因。
 </details>
 
-**2. 本地代理人中，SLM 與工具之間推薦的分工是什麼？為什麼？**
+**2. 在本機代理中，建議如何分工讓 SLM 與工具各司其職？為什麼?**
 
 <details>
-<summary>答案</summary>
+<summary>解答</summary>
 
-讓 SLM <strong>負責協調</strong>（決定呼叫哪個工具以及參數），讓 <strong>工具做重活</strong>（讀檔、查文件、運算結果）。SLM 擅長有限決策如工具選擇，但廣泛知識與長多跳推理較弱，因此依賴工具符合其強項。
+讓 SLM 負責 <strong>協調</strong> (決定呼叫哪個工具及使用哪些引數) ，讓 <strong>工具處理繁重工作</strong> (讀取檔案、檢索文件、計算結果)。SLM 擅長工具選擇等範圍明確的決策，但在廣泛知識與長篇多步推理方面較弱，因此依靠工具能發揮其強項。
 </details>
 
-**3. 為什麼能用 Foundry Local 重用雲端代理人程式碼？**
+**3. 是什麼讓 Foundry Local 能夠重複使用雲端代理程式碼?**
 
 <details>
-<summary>答案</summary>
+<summary>解答</summary>
 
-Foundry Local 暴露一個 **OpenAI 相容 HTTP 端點**。OpenAI SDK 和代理框架的 OpenAI 客戶端只需更改 `base_url`（並使用本地占位 API 金鑰）即可，代理人程式碼其餘部分不變。
+Foundry Local 提供 **相容 OpenAI 的 HTTP 端點**. OpenAI SDK 和 Agent Framework 的 OpenAI 用戶端只需變更 `base_url` (並使用本機佔位用 API 金鑰)即可連線。代理程式碼的其他部分都維持不變。
 </details>
 
-**4. 為什麼特別使用 Qwen 函數呼叫模型，而不是任何 SLM？**
+**4. 為什麼我們特別使用支援函式呼叫的 Qwen 模型，而不是任意 SLM?**
 
 <details>
-<summary>答案</summary>
+<summary>解答</summary>
 
-因為代理人必須輸出可靠且格式正確的 <strong>工具呼叫</strong>。許多 SLM 可以聊天，但產生格式錯誤或不一致的工具呼叫結構。Qwen 模型訓練函數呼叫，可持續產生一致工具呼叫，這就是讓本地聊天模型成為可用本地代理人的關鍵。
+因為代理必須產生可靠且格式正確的 <strong>工具呼叫</strong>. 許多 SLM 雖然能聊天，卻會輸出格式錯誤或不一致的工具呼叫結構。Qwen 模型經過函式呼叫訓練，能持續產生一致的工具呼叫，讓本機聊天模型成為可運作的本機代理。
 </details>
 
-**5. 在本地 RAG 管線中，哪些元件在機器上運行？**
+**5. 在本機 RAG 流程中，哪些元件在機器上執行?**
 
 <details>
-<summary>答案</summary>
+<summary>解答</summary>
 
-全部：嵌入模型、向量資料庫（Chroma，在磁碟上）、檢索步驟，以及 SLM。文件是本地嵌入、本地儲存、本地檢索，本地模型推理 — 沒有元件接觸雲端。
+全部都是：嵌入模型、向量資料庫 (磁碟上的 Chroma)、檢索步驟和 SLM。文件在本機嵌入、儲存及檢索，再由本機模型進行推理——沒有任何元件會接觸雲端。
 </details>
 
-**6. 本地 MCP 伺服器運行在你的機器上。這就代表它自動安全嗎？你還應採取什麼預防措施？**
+**6. 本機 MCP 伺服器在你的機器上執行。這是否表示它自然就是安全的？你仍應採取什麼預防措施?**
 
 <details>
-<summary>答案</summary>
+<summary>解答</summary>
 
-不代表。因本地 MCP 伺服器是以你的使用者權限運行，所以能存取你能存取的所有資料。應限制它能存取的範圍（例如單一專案目錄，而非整個主目錄），並將其輸出視為輸入，進行驗證後再使用。
+不是。本機 MCP 伺服器以你的使用者權限執行，因此凡是你能存取的內容，它也能存取。應將其存取範圍限制在必要範圍內 (例如單一專案目錄，而不是整個家目錄) ，並將其輸出視為輸入，在採取行動前加以驗證。
 </details>
 
-**7. 請描述一個包含本地模型的合理混合路由規則。**
+**7. 請描述一條包含本機模型的合理混合路由規則.**
 
 <details>
-<summary>答案</summary>
+<summary>解答</summary>
 
-將敏感或離線請求導向本地 SLM；將簡單有限任務導向本地 SLM 以提高速度與節省成本；將非敏感資料上的困難多跳推理導向雲端模型；若雲端不可用，則回落到本地 SLM，讓代理人能優雅降級不致完全失效。這是第 16 課的模型路由，加上本地機器作為一個模型。
+將敏感或離線請求路由至本機 SLM；為了速度與成本，將簡單且範圍明確的任務路由至本機 SLM；將非敏感資料的困難多步推理路由至雲端模型；雲端無法使用時則退回本機 SLM，讓代理優雅降級而非失效。這就是模型路由 (第 16 課) ，其中本機機器是模型之一。
 </details>
 
-**8. 這課中執行本地代理人的實際最低 RAM 要求是多少？較多 RAM 有何助益？**
+**8. 執行本課的本機代理，實際可行的最低 RAM 容量是多少？更多 RAM 有什麼好處?**
 
 <details>
-<summary>答案</summary>
+<summary>解答</summary>
 
-約 **8 GB** 是實際最低標準；16 GB 以上會較舒適。更多 RAM 允許你運行較大且較強的模型，且能讓上下文保留在記憶體中更多。GPU 或 NPU 可加速推論，但非必須 — Foundry Local 在找不到加速器時會自動選擇 CPU 版本。
+約 **8 GB** 是實際可行的最低配置；16 GB 以上則較為充裕。更多 RAM 可讓你執行更大、能力更強的模型，並在記憶體中保留更多上下文。GPU 或 NPU 能加速推論，但並非必要——沒有加速器時，Foundry Local 會選擇 CPU 版本。
 </details>
 
 ## 作業
 
-將本地工程助理擴增成你選擇的小型專案的<strong>本地文件審查者</strong>（如果想，可使用本倉庫的某個課程資料夾）。
+將本機工程助理擴充為 <strong>本機文件審查員</strong> ，用於你選擇的小型專案 (也可以使用此儲存庫中的其中一個課程資料夾).
 
-你的作業應該包括：
+你的提交內容應：
 
-1. 將一個真實的文件/程式碼資料夾索引入 Chroma（至少五個檔案）。
-2. 新增一個 `find_todos` 工具，掃描專案中的 `TODO`/`FIXME` 註解，並回傳含檔案與行號的位置 — 並保持與 `read_file` 一樣的沙箱檢查。
+1. **將實際的文件/程式碼資料夾** 索引至 Chroma (至少五個檔案).
+2. **新增一個 `find_todos` 工具**，掃描專案中的 `TODO`/`FIXME` 註解，並回傳註解所在的檔案與行號 — 維持與 `read_file` 相同的沙箱檢查。
+3. <strong>向代理提出三個問題</strong>，讓它必須結合使用工具：一個純 RAG 問題、一個需要讀取特定檔案的問題，以及一個需要尋找 TODO 的問題。
+4. <strong>進行測量</strong>：記錄三個回應各自所花的時間，並在 markdown 儲存格中註明。評論延遲對你預期的工作流程而言是否可以接受。
 
-3. <strong>問代理人三個問題</strong>，強迫它結合工具運作：一個純 RAG 問題、一個需要閱讀特定檔案的問題，以及一個需要尋找 TODO 清單的問題。
-4. <strong>測量它</strong>：計時這三個回答，並將結果記錄在 markdown 儲存格裡。評論此延遲時間是否符合你預期的工作流程需求。
-
-然後寫一段簡短的文字說明<strong>你會將哪些部分移至雲端，哪些會保留在本地</strong>，以及原因。你的評分標準為本地元件是否正確連接，以及你的混合推理是否合理 — 而非模型品質。
+接著寫一小段文字，說明這位審查者的<strong>哪些部分你會移至雲端，哪些部分會保留在本機</strong>，以及原因。評量重點在於本機元件是否正確串接，以及你的混合式推理是否合理 — 而非模型品質。
 
 ## 摘要
 
-在本課中，你建立了完全在你自己電腦上執行的代理人：
+在本課中，你建立了一個完全在自己的電腦上執行的代理：
 
-- **SLMs** 以廣度換取隱私、成本與離線操作 — 並且在它們<strong>協調工具</strong>而非自行承擔所有知識時發揮優勢。
-- **Foundry Local** 在裝置端通過<strong>與 OpenAI 相容的端點</strong>提供模型服務，使你的雲端代理人程式碼只需一行變更即可轉移。
-- **Qwen 函數呼叫模型** 使得可靠的本地工具呼叫（因此也包含本地<em>代理人</em>）成為可能。
-- **本地 RAG**（Chroma）和 **本地 MCP** 在不離開機器的前提下賦予代理人能力。
-- <strong>混合模式</strong> 允許你依敏感度和難度分流，將本地作為優雅的後備方案。
+- **SLM** 以廣度換取隱私、成本優勢與離線運作能力 — 當它們負責<strong>協調工具</strong>，而不是獨自承載所有知識時，尤其能發揮所長。
+- **Foundry Local** 透過<strong>與 OpenAI 相容的端點</strong>在裝置上提供模型服務，因此只需一行變更，就能移植你的雲端代理程式碼。
+- <strong>Qwen 函式呼叫模型</strong>讓可靠的本機工具呼叫 — 因而也讓本機<em>代理</em> — 成為可能。
+- **本機 RAG**（Chroma）和<strong>本機 MCP</strong> 能讓代理具備能力，同時不離開這台電腦。
+- <strong>混合式模式</strong>可依敏感度與難度來路由，並以本機作為穩妥的備援。
 
-本章完成了部署的進程：第 16 課將代理人大規模部署至 Microsoft Foundry，而本課則將其縮小部署到單台工作站。下一課將轉向保持已部署代理人的安全。
+這完成了部署歷程：第 16 課將代理擴展至 Microsoft Foundry，而本課則將它們縮小至單一工作站。下一課將探討如何確保已部署代理的安全。
 
-## 額外資源
+## 其他資源
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Microsoft Foundry Local 文件</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry 文件</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Microsoft Foundry Local 文件</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry 文件</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen 函數呼叫文件</a>
-- <a href="https://modelcontextprotocol.io/" target="_blank">模型上下文協議 (MCP)</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen 函式呼叫文件</a>
+- <a href="https://modelcontextprotocol.io/" target="_blank">模型上下文協定（MCP）</a>
 - <a href="https://docs.trychroma.com/" target="_blank">Chroma 向量資料庫</a>
 
-## 前一課
+## 上一課
 
-[部署可擴展代理人](../16-deploying-scalable-agents/README.md)
+[部署可擴展的代理](../16-deploying-scalable-agents/README.md)
 
 ## 下一課
 
-[保護 AI 代理人](../18-securing-ai-agents/README.md)
+[保護 AI 代理](../18-securing-ai-agents/README.md)
 
 ---
 

@@ -2,85 +2,87 @@
 
 ## 📋 Obiective de învățare
 
-Acest exemplu explorează conceptele fundamentale ale Microsoft Agent Framework printr-o implementare de agent de bază în .NET. Vei învăța modelele esențiale ale agenților și vei înțelege cum funcționează agenții inteligenți „sub capotă” folosind C# și ecosistemul .NET.
+Acest exemplu explorează conceptele fundamentale ale Microsoft Agent Framework prin implementarea unui agent de bază în .NET. Vei învăța tiparele fundamentale pentru agenți și vei înțelege cum funcționează agenții inteligenți în culise, folosind C# și ecosistemul .NET.
 
 ### Ce vei descoperi
 
-- 🏗️ **Arhitectura Agentului**: Înțelegerea structurii de bază a agenților AI în .NET
-- 🛠️ **Integrare cu unelte**: Cum folosesc agenții funcții externe pentru a-și extinde capabilitățile  
-- 💬 **Fluxul conversației**: Gestionarea conversațiilor multi-turn și a contextului prin managementul firelor
-- 🔧 **Modele de configurare**: Cele mai bune practici pentru configurarea și gestionarea agenților în .NET
+- 🏗️ **Arhitectura agentului**: Înțelegerea structurii de bază a agenților AI în .NET
+- 🛠️ **Integrarea instrumentelor**: Cum folosesc agenții funcții externe pentru a-și extinde capacitățile  
+- 💬 **Fluxul conversației**: Gestionarea conversațiilor cu mai multe schimburi și a contextului prin administrarea sesiunilor
+- 🔧 **Tipare de configurare**: Cele mai bune practici pentru configurarea și gestionarea agenților în .NET
 
-## 🎯 Concepte cheie acoperite
+## 🎯 Concepte-cheie abordate
 
-### Principiile cadrului agentic
+### Principiile cadrelor de lucru pentru agenți
 
-- **Autonomie**: Cum iau agenții decizii independente folosind abstracții AI din .NET
-- **Reactivitate**: Răspunderea la schimbările din mediu și la intrările utilizatorilor
-- **Proactivitate**: Inițiativa bazată pe obiective și context
-- **Abilitate socială**: Interacțiunea prin limbaj natural în fire de conversație
+- **Autonomie**: Cum iau agenții decizii independente folosind abstracțiile AI din .NET
+- **Reactivitate**: Reacția la schimbările din mediu și la intrările utilizatorilor
+- **Proactivitate**: Luarea inițiativei pe baza obiectivelor și a contextului
+- **Capacitate socială**: Interacțiunea prin limbaj natural cu sesiunile agenților
 
 ### Componente tehnice
 
-- **AIAgent**: Orchestrarea principală a agentului și gestionarea conversațiilor (.NET)
-- **Funcții Tool**: Extinderea capabilităților agentului cu metode și atribute C#
-- **Integrare Azure OpenAI**: Folosirea modelelor de limbaj prin Azure OpenAI Responses API
-- **Configurare securizată**: Gestionarea punctelor finale pe baza mediului
+- **AIAgent**: Orchestrarea de bază a agentului și gestionarea conversațiilor (.NET)
+- **Funcții de instrumente**: Extinderea capacităților agentului cu metode și atribute C#
+- **Integrarea Microsoft Foundry**: Utilizarea modelelor lingvistice prin Responses API din Microsoft Foundry
+- **Configurare sigură**: Gestionarea punctelor finale pe bază de mediu
 
-## 🔧 Stivă tehnologică
+## 🔧 Stiva tehnică
 
 ### Tehnologii de bază
 
 - Microsoft Agent Framework (.NET)
-- Integrare Azure OpenAI (Responses API)
-- Modele client Azure.AI.OpenAI
-- Configurare pe bază de mediu cu DotNetEnv
+- Integrarea Microsoft Foundry (Responses API)
+- Tipare de utilizare a clientului Azure.AI.Projects
+- Configurare pe bază de mediu, din mediul procesului
 
-### Capabilități ale agentului
+### Capacitățile agentului
 
 - Înțelegerea și generarea limbajului natural
-- Apelarea funcțiilor și utilizarea uneltelor cu atribute C#
-- Răspunsuri conștiente de context prin sesiuni conversaționale
-- Arhitectură extensibilă cu modele de injecție de dependență
+- Apelarea funcțiilor și utilizarea instrumentelor cu atribute C#
+- Răspunsuri sensibile la context, cu sesiuni de conversație
+- Arhitectură extensibilă cu tipare de injectare a dependențelor
 
-## 📚 Compararea cadrelor
+## 📚 Compararea cadrelor de lucru
 
-Acest exemplu demonstrează abordarea Microsoft Agent Framework comparativ cu alte cadre agentice:
+Acest exemplu demonstrează abordarea Microsoft Agent Framework în comparație cu alte cadre de lucru pentru agenți:
 
-| Caracteristică | Microsoft Agent Framework | Alte cadre |
+| Caracteristică | Microsoft Agent Framework | Alte cadre de lucru |
 |---------|-------------------------|------------------|
 | **Integrare** | Ecosistem Microsoft nativ | Compatibilitate variată |
-| **Simplitate** | API curat, intuitiv | Configurare adesea complexă |
-| **Extensibilitate** | Integrare ușoară a uneltelor | Depinde de cadru |
-| **Pregătit pentru întreprinderi** | Conceput pentru producție | Varietate în funcție de cadru |
+| **Simplitate** | API curat și intuitiv | Configurare adesea complexă |
+| **Extensibilitate** | Integrare ușoară a instrumentelor | Depinde de cadrul de lucru |
+| **Pregătit pentru întreprinderi** | Creat pentru producție | Variază în funcție de cadrul de lucru |
 
-## 🚀 Început rapid
+## 🚀 Noțiuni introductive
+
+Agenții din acest exemplu rulează în proces. Ei apelează Responses API al proiectului pentru inferența modelului; nu sunt versiuni de agent înregistrate în Foundry. Pachetele SDK fixate marchează unele tipuri Responses și de instrumente ca experimentale; exemplele acceptă explicit aceste diagnostice.
 
 ### Cerințe preliminare
 
-- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) sau versiune mai nouă
-- Un [abonament Azure](https://azure.microsoft.com/free/) cu o resursă Azure OpenAI și o implementare a modelului
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — conectare cu `az login`
+- [SDK-ul .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) sau o versiune ulterioară
+- Un [abonament Azure](https://azure.microsoft.com/free/) cu un proiect Microsoft Foundry și o implementare de model compatibilă cu Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — conectează-te cu `az login`
 
 ### Variabile de mediu necesare
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Apoi conectați-vă pentru ca AzureCliCredential să poată obține un token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Apoi autentificați-vă pentru ca AzureCliCredential să poată obține un token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Exemplu de cod
+### Codul exemplului
 
 Pentru a rula exemplul de cod,
 
@@ -96,139 +98,22 @@ Sau folosind dotnet CLI:
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-Vezi [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) pentru codul complet.
+Consultă [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) pentru codul complet.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Idei-cheie de reținut
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Session for Context Management.
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentSession session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Concluzii cheie
-
-1. **Arhitectura agentului**: Microsoft Agent Framework oferă o abordare curată și sigură tipizat pentru construirea agenților AI în .NET
-2. **Integrarea uneltelor**: Funcțiile decorate cu atribute `[Description]` devin unelte disponibile pentru agent
-3. **Contextul conversației**: Managementul sesiunilor permite conversații multi-turn cu conștientizare completă a contextului
-4. **Gestionarea configurației**: Variabilele de mediu și gestionarea securizată a acreditărilor respectă cele mai bune practici .NET
-5. **Azure OpenAI Responses API**: Agentul folosește Azure OpenAI Responses API prin SDK-ul Azure.AI.OpenAI
+1. **Arhitectura agentului**: Microsoft Agent Framework oferă o abordare clară și sigură din punctul de vedere al tipurilor pentru crearea agenților AI în .NET
+2. **Integrarea instrumentelor**: Funcțiile decorate cu atribute `[Description]` devin instrumente disponibile pentru agent
+3. **Contextul conversației**: Gestionarea sesiunilor permite conversații cu mai multe schimburi și conștientizare deplină a contextului
+4. **Gestionarea configurării**: Variabilele de mediu și gestionarea sigură a acreditărilor respectă cele mai bune practici .NET
+5. **Responses API din Microsoft Foundry**: Agentul folosește Responses API din Microsoft Foundry prin SDK-ul Azure.AI.Projects
 
 ## 🔗 Resurse suplimentare
 
 - [Documentația Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI în Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [SDK-urile Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Aplicații .NET Single File](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Aplicații .NET cu un singur fișier](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

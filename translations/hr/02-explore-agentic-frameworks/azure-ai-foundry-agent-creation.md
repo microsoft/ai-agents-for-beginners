@@ -1,105 +1,64 @@
-# Razvoj Microsoft Foundry Agent Service
+# Stvaranje agenta u okruženju Microsoft Foundry
 
-U ovom zadatku koristite Microsoft Foundry Agent Service alate u [Microsoft Foundry portalu](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) za kreiranje agenta za Rezervaciju Letova. Agent će moći komunicirati s korisnicima i pružati informacije o letovima.
+U ovoj ćete vježbi stvoriti agenta s promptom u projektu Microsoft Foundry i testirati ga pomoću izmišljenih informacija o letovima. Foundry pohranjuje verziju modela, upute i alate, a zatim pokreće ciklus agenta s promptom kada ga pozovete. Ova vježba ne povezuje se sa stvarnim zrakoplovnim prijevoznikom niti rezervira letove.
 
 ## Preduvjeti
 
-Za dovršetak ovog zadatka trebate sljedeće:
-1. Azure račun s aktivnom pretplatom. [Napravite račun besplatno](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Potrebna su vam dopuštenja za stvaranje Microsoft Foundry huba ili da vam se jedan stvori.
-    - Ako vam je uloga Contributor ili Owner, možete slijediti korake ovog vodiča.
+- Pretplata na Azure i projekt Microsoft Foundry s implementiranim modelom za čavrljanje.
+- Uloga **Foundry User** u projektu. Slijedite [Postavljanje tečaja](../00-course-setup/README.md) da biste se prijavili i provjerili pristup.
+- Implementacija modela dostupna u regiji vašeg projekta. Pozivi modela mogu uzrokovati troškove.
 
-## Kreiranje Microsoft Foundry huba
+## Stvaranje agenta s promptom
 
-> **Napomena:** Microsoft Foundry je prethodno bio poznat kao Azure AI Studio.
+1. Otvorite [Microsoft Foundry](https://ai.azure.com) i odaberite svoj projekt.
+2. Na početnoj stranici projekta, u odjeljku **Build an agent**, odaberite **Create an agent**.
+3. Unesite jedinstveni naziv agenta, na primjer `flight-assistant-demo`.
+4. Odaberite implementirani model.
+5. Dodajte upute, kao što su:
 
-1. Slijedite ove smjernice iz [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) blog posta za kreiranje Microsoft Foundry huba.
-2. Kada je vaš projekt kreiran, zatvorite sve prikazane savjete i pregledajte stranicu projekta u Microsoft Foundry portalu, koja bi trebala izgledati slično sljedećoj slici:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/hr/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Postavljanje modela
+6. Odaberite **Create** da biste otvorili okruženje za testiranje agenta. Pregledajte i spremite definiciju agenta ako se to zatraži.
 
-1. U lijevom izborniku za vaš projekt, u odjeljku **My assets**, odaberite stranicu **Models + endpoints**.
-2. Na stranici **Models + endpoints**, u kartici **Model deployments**, u izborniku **+ Deploy model**, odaberite **Deploy base model**.
-3. U pretraživanju potražite model `gpt-5-mini`, zatim ga odaberite i potvrdite.
+## Testiranje razgovora s više poruka
 
-    > **Napomena**: Smanjenje TPM-a pomaže izbjeći pretjerano korištenje kvote dostupne u vašoj pretplati.
+1. Pitajte: `What time does Northstar 204 depart?`
+2. Postavite dodatno pitanje: `Which cities does it connect?`
+3. Potvrdite da agent odgovara na temelju izmišljenih uputa i razumije dodatno pitanje u istom razgovoru.
 
-    ![Model Deployed](../../../translated_images/hr/model-deployment.3749c53fb81e18fd.webp)
+Agent nema podatke o letovima u stvarnom vremenu. Njegovi odgovori pokazuju kako se ponaša agent s promptom utemeljen na uputama; oni nisu informacije o putovanjima.
 
-## Kreiranje agenta
+## Isprobavanje pretpregleda Microsoft Copilot harness
 
-Sada kada ste postavili model, možete kreirati agenta. Agent je konverzacijski AI model koji se može koristiti za interakciju s korisnicima.
+Microsoft Copilot harness neobavezno je okruženje za izvođenje **novog agenta s promptom**, a ne zasebna vrsta agenta. Da biste ga isprobali na portalu, stvorite drugog agenta s promptom i tijekom stvaranja odaberite **Use the Microsoft Copilot harness**. U trenutačnom pretpregledu postojeći agent ne možete prebaciti na to okruženje za izvođenje.
 
-1. U lijevom izborniku za vaš projekt, u odjeljku **Build & Customize**, odaberite stranicu **Agents**.
-2. Kliknite **+ Create agent** za kreiranje novog agenta. U dijaloškom okviru **Agent Setup**:
-    - Unesite ime agenta, na primjer `FlightAgent`.
-    - Provjerite je li odabrano postavljanje modela `gpt-5-mini` koje ste prethodno kreirali
-    - Postavite **Upute** prema promptu koji želite da agent prati. Evo primjera:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Projekt mora biti u podržanoj regiji i imati model koji podržava zaključivanje i pozivanje alata. Pretpregled prema zadanim postavkama omogućuje alate za izolirani radni prostor, u skladu s pravilima servisa i organizacije. Testirajte s izmišljenim podacima, provjerite ograničenja pretpregleda u [vodiču za Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) i nemojte koristiti ovaj pretpregled za produkcijska radna opterećenja.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Za upotrebu SDK-a pogledajte izvršivi [primjer prompt-agent harness](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). On stvara agenta s jedinstvenim nazivom, poziva ga putem krajnje točke Responses za određenog agenta te uklanja razgovor i agenta.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Za detaljniji prompt, možete pogledati [ovaj repozitorij](https://github.com/ShivamGoyal03/RoamMind) za više informacija.
-    
-> Nadalje, možete dodati **Bazu znanja** i **Radnje** za poboljšanje sposobnosti agenta da pruži više informacija i izvršava automatizirane zadatke prema zahtjevima korisnika. Za ovaj zadatak možete preskočiti te korake.
-    
-![Agent Setup](../../../translated_images/hr/agent-setup.9bbb8755bf5df672.webp)
+## Odabir hostanog agenta kada vam je potreban vlastiti kod
 
-3. Za kreiranje novog multi-AI agenta jednostavno kliknite **New Agent**. Novokreirani agent će se zatim prikazati na stranici Agents.
+Hostani agent koristi drukčiji put implementacije: vi isporučujete kod aplikacije i okvir, a Foundry pokreće dobivenu uslugu. Za implementaciju su potrebne dodatne dozvole za projekt i postavljanje usluge; definicija agenta s promptom ili samo lokalni `ResponsesHostServer` ne implementiraju kod.
 
+Slijedite aktualni [vodič za brzi početak rada s hostanim agentom](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) i njegov [primjer Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). U njemu su opisane dozvole za projekt, preduvjeti za model i praćenje, implementacija, pozivanje i čišćenje. Razliku između lokalnih agenata okvira i implementiranih agenata potražite u [lekciji 16](../16-deploying-scalable-agents/README.md).
 
-## Testiranje agenta
+## Čišćenje
 
-Nakon što ste kreirali agenta, možete ga testirati kako biste vidjeli kako odgovara na upite korisnika u Microsoft Foundry portalu igralištu.
+Izbrišite samo oglednog agenta kojeg ste stvorili ako vam više nije potreban. Zajednički projekt i implementaciju modela ostavite ako ih koriste druge lekcije ili polaznici. Primjer SDK harness automatski uklanja verziju i razgovor koje je stvorio.
 
-1. Na vrhu okna **Setup** za vašeg agenta, odaberite **Try in playground**.
-2. U oknu **Playground** možete komunicirati s agentom upisivanjem upita u prozor chata. Na primjer, možete tražiti od agenta da potraži letove iz Seattlea za New York 28.
+## Dodatna literatura
 
-    > **Napomena**: Agent možda neće pružiti točne odgovore, budući da se u ovom zadatku ne koriste podaci u stvarnom vremenu. Cilj je testirati sposobnost agenta da razumije i odgovori na korisničke upite na temelju danih uputa.
-
-    ![Agent Playground](../../../translated_images/hr/agent-playground.dc146586de715010.webp)
-
-3. Nakon testiranja agenta, možete ga dodatno prilagoditi dodavanjem više namjera, trening podataka i radnji za poboljšanje njegovih sposobnosti.
-
-## Čišćenje resursa
-
-Kada završite s testiranjem agenta, možete ga izbrisati kako biste izbjegli dodatne troškove.
-1. Otvorite [Azure portal](https://portal.azure.com) i pregledajte sadržaj grupe resursa gdje ste postavili hub resurse korištene u ovom zadatku.
-2. Na alatnoj traci odaberite **Delete resource group**.
-3. Unesite naziv grupe resursa i potvrdite da želite izbrisati grupu.
-
-## Resursi
-
-- [Dokumentacija za Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Uvod u Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Osnove AI agenata na Azureu](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Stvaranje agenta s promptom](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Agenti s promptom u okruženju Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Upotreba Microsoft Copilot harness s agentima s promptom (pretpregled)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Implementacija hostanog agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Kontrola pristupa utemeljena na ulogama u okruženju Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

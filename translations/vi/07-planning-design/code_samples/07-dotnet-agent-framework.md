@@ -1,36 +1,37 @@
-# 🎯 Lập kế hoạch & Mẫu Thiết kế với Azure OpenAI (Responses API) (.NET)
+# 🎯 Mẫu lập kế hoạch & thiết kế với Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Mục Tiêu Học Tập
+## 📋 Mục tiêu học tập
 
-Sổ tay này trình bày các mẫu lập kế hoạch và thiết kế cấp doanh nghiệp để xây dựng các tác nhân thông minh sử dụng Microsoft Agent Framework trong .NET với Azure OpenAI (Responses API). Bạn sẽ học cách tạo các tác nhân có thể phân tích các vấn đề phức tạp, lập kế hoạch các giải pháp nhiều bước, và thực thi các quy trình phức tạp với các tính năng doanh nghiệp của .NET.
+Notebook này minh họa các mẫu lập kế hoạch và thiết kế cấp doanh nghiệp để xây dựng các tác tử thông minh bằng Microsoft Agent Framework trong .NET với Microsoft Foundry (Responses API). Bạn sẽ học cách tạo các tác tử có thể phân rã các vấn đề phức tạp, lập kế hoạch giải pháp gồm nhiều bước và thực thi các quy trình làm việc tinh vi với các tính năng doanh nghiệp của .NET.
 
-## ⚙️ Yêu Cầu & Cài Đặt
+## ⚙️ Điều kiện tiên quyết & Thiết lập
+
+Các tác tử trong mẫu này chạy trong tiến trình. Chúng gọi Responses API của dự án để suy luận mô hình; chúng không phải là các phiên bản tác tử đã đăng ký trong Foundry. Một số kiểu Responses và công cụ trong các gói SDK được ghim phiên bản được đánh dấu là thử nghiệm; các ví dụ chủ động bật rõ ràng các chẩn đoán đó.
 
 **Môi trường phát triển:**
-- .NET 9.0 SDK hoặc cao hơn
-- Visual Studio 2022 hoặc VS Code với extension C#
-- Một thuê bao Azure với một tài nguyên Azure OpenAI và một triển khai mô hình
+- .NET 10 SDK trở lên
+- Visual Studio hỗ trợ .NET 10 hoặc VS Code có phần mở rộng C#
+- Một gói đăng ký Azure có dự án Microsoft Foundry và một triển khai mô hình hỗ trợ Responses
 - Azure CLI — đăng nhập bằng `az login`
 
-**Phụ thuộc cần thiết:**
+**Các phần phụ thuộc bắt buộc:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Cấu hình môi trường (file .env):**
+**Cấu hình môi trường (tệp .env):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Chạy Mã Lệnh
+## Chạy mã
 
-Bài học này bao gồm một ứng dụng Single File App .NET. Để chạy nó:
+Bài học này bao gồm phần triển khai ứng dụng .NET dạng tệp đơn. Để chạy:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -46,21 +47,21 @@ Hoặc dùng lệnh dotnet run:
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## Triển khai Mã Lệnh
+## Triển khai mã
 
-Triển khai đầy đủ có trong `07-dotnet-agent-framework.cs`, trình bày:
+Phần triển khai hoàn chỉnh có trong `07-dotnet-agent-framework.cs`, minh họa:
 
-- Tải cấu hình môi trường với DotNetEnv
-- Cấu hình client Azure OpenAI và tạo một tác nhân AI dùng `GetChatClient().AsAIAgent()`
-- Định nghĩa các mô hình dữ liệu có cấu trúc (Plan và TravelPlan) với serialization JSON
-- Tạo một tác nhân AI với đầu ra có cấu trúc sử dụng JSON schema
-- Thực thi các yêu cầu lập kế hoạch với phản hồi an toàn về kiểu dữ liệu
+- Tải cấu hình môi trường bằng DotNetEnv
+- Cấu hình ứng dụng khách Microsoft Foundry và tạo tác tử AI bằng `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Định nghĩa các mô hình dữ liệu có cấu trúc (Plan và TravelPlan) với tuần tự hóa JSON
+- Tạo tác tử AI có đầu ra cấu trúc bằng lược đồ JSON
+- Thực thi các yêu cầu lập kế hoạch với phản hồi an toàn về kiểu
 
-## Khái niệm Chính
+## Các khái niệm chính
 
-### Lập Kế Hoạch Có Cấu Trúc với Các Mô Hình An Toàn Kiểu
+### Lập kế hoạch có cấu trúc với các mô hình an toàn về kiểu
 
-Tác nhân sử dụng các lớp C# để định nghĩa cấu trúc của các đầu ra kế hoạch:
+Tác tử dùng các lớp C# để xác định cấu trúc của đầu ra lập kế hoạch:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema cho Đầu ra Có Cấu Trúc
+### Lược đồ JSON cho đầu ra có cấu trúc
 
-Tác nhân được cấu hình để trả về phản hồi phù hợp với schema TravelPlan:
+Tác tử được cấu hình để trả về các phản hồi khớp với lược đồ TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Hướng Dẫn Cho Tác Nhân Lập Kế Hoạch
+### Hướng dẫn cho tác tử lập kế hoạch
 
-Bộ lập kế hoạch nhận các hướng dẫn định tuyến qua `ChatOptions.Instructions` và dùng chúng để phân công các nhiệm vụ phụ cho các tác nhân liệt kê bên dưới.
+Bộ lập kế hoạch nhận hướng dẫn định tuyến thông qua `ChatOptions.Instructions` và dùng chúng để giao các tác vụ phụ cho những tác tử được liệt kê bên dưới.
 
-- FlightBooking: Dùng để đặt chỗ chuyến bay và cung cấp thông tin chuyến bay
-- HotelBooking: Dùng để đặt khách sạn và cung cấp thông tin khách sạn
-- CarRental: Dùng để đặt xe và cung cấp thông tin thuê xe
-- ActivitiesBooking: Dùng để đặt các hoạt động và cung cấp thông tin về hoạt động
-- DestinationInfo: Dùng để cung cấp thông tin về điểm đến
-- DefaultAgent: Dùng để xử lý các yêu cầu chung
+- FlightBooking: Để đặt vé máy bay và cung cấp thông tin chuyến bay
+- HotelBooking: Để đặt khách sạn và cung cấp thông tin khách sạn
+- CarRental: Để đặt xe và cung cấp thông tin thuê xe
+- ActivitiesBooking: Để đặt hoạt động và cung cấp thông tin về hoạt động
+- DestinationInfo: Để cung cấp thông tin về các điểm đến
+- DefaultAgent: Để xử lý các yêu cầu chung
 
-## Đầu Ra Mong Đợi
+## Kết quả mong đợi
 
-Khi bạn chạy tác nhân với một yêu cầu lập kế hoạch du lịch, nó sẽ phân tích yêu cầu và tạo ra một kế hoạch có cấu trúc với việc phân công nhiệm vụ phù hợp cho các tác nhân chuyên môn, được định dạng dưới dạng JSON tuân thủ schema TravelPlan.
+Khi chạy tác tử với một yêu cầu lập kế hoạch du lịch, tác tử sẽ phân tích yêu cầu và tạo kế hoạch có cấu trúc với các nhiệm vụ được giao phù hợp cho các tác tử chuyên biệt, định dạng dưới dạng JSON tuân theo lược đồ TravelPlan.
 
 ---
 

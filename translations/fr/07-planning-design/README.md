@@ -220,7 +220,7 @@ Ce qui suit est la sortie du code précédent et vous pouvez alors utiliser cett
 }
 ```
 
-Un carnet d'exemple avec le code précédent est disponible [ici](./code_samples/07-python-agent-framework.ipynb).
+Terminez la [configuration du notebook Foundry](../00-course-setup/README.md#verify-your-setup), puis exécutez le [notebook de planification](./code_samples/07-python-agent-framework.ipynb). Ses outils de réservation sont simulés ; aucun identifiant de service de voyage n’est nécessaire.
 
 ### Planification Itérative
 

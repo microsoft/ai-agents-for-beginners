@@ -1,70 +1,72 @@
-# 🌍 Agente de Viagens IA com Microsoft Agent Framework (.NET)
+# 🌍 Agente de viagens com IA com o Microsoft Agent Framework (.NET)
 
-## 📋 Visão Geral do Cenário
+## 📋 Descrição geral do cenário
 
-Este exemplo demonstra como construir um agente inteligente de planeamento de viagens usando o Microsoft Agent Framework para .NET. O agente pode gerar automaticamente roteiros personalizados de excursões de um dia para destinos aleatórios em todo o mundo.
+Este exemplo demonstra como criar um agente inteligente de planeamento de viagens utilizando o Microsoft Agent Framework para .NET. O agente pode gerar automaticamente itinerários personalizados de viagens de um dia para destinos aleatórios em todo o mundo.
 
-### Capacidades Principais:
+### Principais capacidades:
 
-- 🎲 **Seleção Aleatória de Destinos**: Utiliza uma ferramenta personalizada para escolher locais de férias
-- 🗺️ **Planeamento Inteligente de Viagens**: Cria itinerários detalhados dia a dia
-- 🔄 **Streaming em Tempo Real**: Suporta respostas imediatas e em streaming
-- 🛠️ **Integração de Ferramentas Personalizadas**: Demonstra como ampliar as capacidades do agente
+- 🎲 **Seleção aleatória de destinos**: Utiliza uma ferramenta personalizada para escolher locais de férias
+- 🗺️ **Planeamento inteligente de viagens**: Cria itinerários detalhados, dia a dia
+- 🔄 **Transmissão em tempo real**: Suporta respostas imediatas e em fluxo
+- 🛠️ **Integração de ferramentas personalizadas**: Demonstra como expandir as capacidades do agente
 
-## 🔧 Arquitetura Técnica
+## 🔧 Arquitetura técnica
 
-### Tecnologias Principais
+### Tecnologias principais
 
-- **Microsoft Agent Framework**: Implementação mais recente para desenvolvimento de agentes IA em .NET
-- **Azure OpenAI (API de Respostas)**: Usa a API de Respostas do Azure OpenAI para inferência de modelos
-- **Azure Identity**: Autenticação segura via `AzureCliCredential` (`az login`)
-- **Configuração Segura**: Gestão de endpoints baseada no ambiente
+- **Microsoft Agent Framework**: Implementação .NET mais recente para o desenvolvimento de agentes de IA
+- **Microsoft Foundry (Responses API)**: Utiliza a Responses API do Microsoft Foundry para a inferência do modelo
+- **Azure Identity**: Início de sessão seguro através de `AzureCliCredential` (`az login`)
+- **Configuração segura**: Gestão de pontos finais baseada no ambiente
 
-### Componentes-Chave
+### Componentes principais
 
-1. **AIAgent**: O orquestrador principal que gere o fluxo da conversa
-2. **Ferramentas Personalizadas**: Função `GetRandomDestination()` disponível para o agente
-3. **Cliente de Respostas**: Interface de conversação baseada em Azure OpenAI Responses
-4. **Suporte a Streaming**: Capacidades de geração de respostas em tempo real
+1. **AIAgent**: O orquestrador principal do agente, que gere o fluxo da conversação
+2. **Ferramentas personalizadas**: Função `GetRandomDestination()` disponível para o agente
+3. **Cliente Responses**: Interface de conversação baseada no Microsoft Foundry Responses
+4. **Suporte a transmissão em fluxo**: Capacidades de geração de respostas em tempo real
 
-### Padrão de Integração
+### Padrão de integração
 
 ```mermaid
 graph LR
-    A[Pedido do Utilizador] --> B[Agente de IA]
-    B --> C[Azure OpenAI (API de Respostas)]
-    B --> D[Ferramenta GetRandomDestination]
-    C --> E[Itinerário de Viagem]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 Começar
+## 🚀 Como começar
+
+Os agentes deste exemplo são executados no processo. Chamam a API Responses do projeto para a inferência do modelo; não são versões de agentes registadas no Foundry. Os pacotes SDK fixados assinalam alguns tipos Responses e de ferramentas como experimentais; os exemplos ativam explicitamente esses diagnósticos.
 
 ### Pré-requisitos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ou superior
-- Uma [subscrição Azure](https://azure.microsoft.com/free/) com um recurso Azure OpenAI e um deployment de modelo
-- O [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — iniciar sessão com `az login`
+- Uma [subscrição do Azure](https://azure.microsoft.com/free/) com um projeto Microsoft Foundry e uma implementação de modelo compatível com Responses
+- A [CLI do Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — inicie sessão com `az login`
 
-### Variáveis de Ambiente Necessárias
+### Variáveis de ambiente necessárias
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Em seguida, inicie sessão para que o AzureCliCredential possa obter um token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Depois inicie sessão para que o AzureCliCredential possa obter um token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Código de Exemplo
+### Código de exemplo
 
 Para executar o exemplo de código,
 
@@ -74,102 +76,27 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Ou usar o dotnet CLI:
+Ou utilizando a CLI dotnet:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Veja [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) para o código completo.
+Consulte [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) para ver o código completo.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Principais conclusões
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
+1. **Arquitetura de agentes**: O Microsoft Agent Framework oferece uma abordagem clara e segura em termos de tipos para criar agentes de IA em .NET
+2. **Integração de ferramentas**: As funções decoradas com atributos `[Description]` ficam disponíveis como ferramentas para o agente
+3. **Gestão da configuração**: As variáveis de ambiente e a gestão segura de credenciais seguem as melhores práticas de .NET
+4. **Microsoft Foundry Responses API**: O agente utiliza a Microsoft Foundry Responses API através do SDK Azure.AI.Projects
 
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Conclusões Principais
-
-1. **Arquitetura do Agente**: O Microsoft Agent Framework oferece uma abordagem limpa e tipada para construir agentes IA em .NET
-2. **Integração de Ferramentas**: Funções decoradas com atributos `[Description]` tornam-se ferramentas disponíveis para o agente
-3. **Gestão de Configuração**: Variáveis de ambiente e tratamento seguro de credenciais seguem as melhores práticas .NET
-4. **Azure OpenAI Responses API**: O agente usa a API Azure OpenAI Responses através do SDK Azure.AI.OpenAI
-
-## 🔗 Recursos Adicionais
+## 🔗 Recursos adicionais
 
 - [Documentação do Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI no Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [SDKs do Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Aplicações .NET de Ficheiro Único](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Aplicações de ficheiro único .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

@@ -54,17 +54,47 @@ that combine these parts:
 | Orchestration | Routing work across tools, steps, or agents | A planner calls a search tool, then a summarizer |
 | Trust | Safety, security, evaluation, and observability | Logs tool calls and asks before high-impact actions |
 
-## Models and Providers
+## Models, Providers, and Sign-In
 
-The course code samples use the **Microsoft Agent Framework (MAF)** and target the **Azure OpenAI Responses API** — the recommended API going forward, which combines chat completions, tool calling, multimodal input, and stateful conversations in a single API surface. You connect either through a **Microsoft Foundry** project (with `FoundryChatClient`) or to Azure OpenAI directly (with `OpenAIChatClient`).
+Most cloud Python examples use the **Microsoft Agent Framework (MAF)** with
+`FoundryChatClient` and a model deployment in a **Microsoft Foundry** project.
+The agent code and tools run in your application or notebook kernel; calling
+`as_agent()` does not create a saved Foundry agent. A few lessons call Azure
+OpenAI directly through the Responses API, while Lesson 17 runs locally with
+Foundry Local. Follow each lesson's prerequisites and the [Course Setup](./00-course-setup/README.md).
 
-As you work through the lessons, you have a few provider options:
+For Foundry, sign in with `az login` in the same environment as your Jupyter
+kernel. A personal Microsoft account with an Azure subscription is supported;
+you do not need a work or school account or a new tenant. The Foundry project
+must be in the selected tenant and subscription, and the signed-in user needs
+the **Foundry User** role (formerly **Azure AI User**) or equivalent data-plane
+permissions on the project. Course Setup explains tenant selection, optional
+`AZURE_TENANT_ID`, role assignment, and setup verification.
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — the primary path used across the lessons. Sign in with `az login` for keyless Entra ID authentication.
-- **Foundry Local** — run models fully on-device through an OpenAI-compatible API (no cloud, no API keys). Ideal for offline or cost-free experimentation. See [Course Setup](./00-course-setup/README.md).
-- **MiniMax** — an OpenAI-compatible provider with large-context models, usable as a drop-in alternative.
+The course pins its core SDK dependencies in [`requirements.txt`](../../requirements.txt).
+Some lessons have separate prerequisites. For example, Lesson 11's workflow
+demonstrates in-process collaboration and does not require the A2A SDK; install
+the separately pinned [optional A2A requirements](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+only when connecting to a remote A2A agent.
 
-> **Note:** GitHub Models is deprecated (retiring July 2026) and does not support the Responses API. The samples have been updated to use Azure OpenAI / Microsoft Foundry instead.
+Choose a provider based on the lesson and your environment:
+
+- **Microsoft Foundry** — the primary cloud path for agent-framework notebooks.
+- **Azure OpenAI** — used directly by specific samples; its endpoint and deployment
+  settings are separate from the Foundry project settings.
+- **Foundry Local** — runs models on-device through an OpenAI-compatible API,
+  without a cloud project. See [Course Setup](./00-course-setup/README.md).
+- **MiniMax** — an optional OpenAI-compatible provider for selected samples.
+
+The course samples no longer use GitHub Models, which retired in July 2026 and
+does not support the Responses API. Historical release notes may still mention
+the migration.
+
+To compare **Foundry prompt agents**, **hosted agents**, and the optional
+**Microsoft Copilot harness** runtime, start with [Lesson 02's agent types
+overview](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+The harness is a runtime choice for a prompt agent, not a separate agent type;
+it remains a preview and is not recommended for production workloads.
 
 ## Choose Your Learning Path
 
@@ -91,16 +121,16 @@ vocabulary you will need for the rest of the course.
 | Lesson | What you learn | Try this after the lesson |
 |--------|----------------|---------------------------|
 | [01 - Intro to AI Agents](./01-intro-to-ai-agents/README.md) | What makes an agent different from a basic chatbot. | Explain your demo idea as an agent, not just a chat app. |
-| [02 - Agentic Frameworks](./02-explore-agentic-frameworks/README.md) | How frameworks help with models, tools, state, and workflows. | Identify which parts of your demo a framework would manage. |
+| [02 - Agentic Frameworks](./02-explore-agentic-frameworks/README.md) | How frameworks help with models, tools, state, workflows, and the differences between Microsoft agent types. | Choose whether your demo needs an in-process agent, a saved prompt agent, the preview harness runtime, or a hosted agent. |
 | [03 - Agentic Design Patterns](./03-agentic-design-patterns/README.md) | Common patterns for designing agent behavior. | Sketch the user journey before writing code. |
 | [04 - Tool Use](./04-tool-use/README.md) | How agents call tools to get data or take action. | Define one tool your demo agent would need. |
 | [05 - Agentic RAG](./05-agentic-rag/README.md) | How retrieval grounds agent answers in documents or data. | Decide what knowledge source your demo should search. |
 | [06 - Trustworthy Agents](./06-building-trustworthy-agents/README.md) | How to add guardrails, oversight, and safer behavior. | Add one rule for when the agent should ask the user first. |
 | [07 - Planning Design](./07-planning-design/README.md) | How agents break larger goals into smaller steps. | Write a three-step plan for your demo request. |
-| [08 - Multi-Agent Design](./08-multi-agent/README.md) | When to split work across specialized agents. | Decide whether your demo needs one agent or several. |
+| [08 - Multi-Agent Design](./08-multi-agent/README.md) | How sequential dependencies and concurrent fan-out/fan-in workflows coordinate specialized agents. | Decide whether agents can work independently or whether one must receive another's output. |
 | [09 - Metacognition](./09-metacognition/README.md) | How agents can review and improve their own output. | Add a final self-check before the agent responds. |
 | [10 - AI Agents in Production](./10-ai-agents-production/README.md) | What changes when an agent moves from demo to production. | List what you would monitor: quality, cost, latency, failures. |
-| [11 - Agentic Protocols](./11-agentic-protocols/README.md) | How protocols connect agents to tools and other agents. | Identify where a standard protocol could simplify integration. |
+| [11 - Agentic Protocols](./11-agentic-protocols/README.md) | How MCP, A2A, and NLWeb connect agents to tools, data, and other agents. The MCP examples use the current 2.x Python SDK; the notebook's workflow is in-process, and remote A2A dependencies are optional. | Identify where a standard protocol could simplify integration, and distinguish local collaboration from remote A2A communication. |
 | [12 - Context Engineering](./12-context-engineering/README.md) | How to select, trim, isolate, and manage context. | Decide what belongs in the prompt and what should stay out. |
 | [13 - Agent Memory](./13-agent-memory/README.md) | How agents can save useful information across interactions. | Choose one safe preference your demo could remember. |
 | [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Framework-specific building blocks for agents and workflows, plus hosting LangChain/LangGraph agents on Microsoft Foundry. | Map your demo steps to framework concepts. |

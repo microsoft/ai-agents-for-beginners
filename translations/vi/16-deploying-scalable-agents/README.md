@@ -1,90 +1,92 @@
-# Triển khai các tác nhân có khả năng mở rộng với Microsoft Foundry
+# Triển khai các tác tử có khả năng mở rộng với Microsoft Foundry
 
-![Deploying Scalable Agents](../../../translated_images/vi/lesson-16-thumbnail.d78cace536bc5d50.webp)
+![Triển khai các tác tử có khả năng mở rộng](../../../translated_images/vi/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Cho đến thời điểm này trong khóa học, bạn đã xây dựng các tác nhân chạy trên máy tính xách tay của bạn, bên trong một notebook, được điều khiển bằng `az login` và một vài biến môi trường. Đó chính xác là cách học đúng. Nhưng đó không phải là cách phù hợp để chạy một tác nhân mà hàng ngàn khách hàng phụ thuộc vào lúc 3 giờ sáng.
+Cho đến thời điểm này trong khóa học, bạn đã xây dựng các tác tử chạy trên máy tính xách tay của mình, bên trong notebook, được điều khiển bằng `az login` và một vài biến môi trường. Đó chính xác là cách học phù hợp. Nhưng đó không phải là cách phù hợp để vận hành một tác tử mà hàng nghìn khách hàng phụ thuộc vào lúc 3 giờ sáng.
 
-Bài học này nói về khoảng cách giữa "nó hoạt động trên máy của tôi" và "nó hoạt động một cách đáng tin cậy và hợp lý về chi phí trong môi trường sản xuất." Chúng ta thu hẹp khoảng cách đó bằng cách sử dụng **Microsoft Foundry** và **Dịch vụ Tác nhân Microsoft Foundry**, và chúng ta làm điều đó bằng cách xây dựng một tác nhân hỗ trợ khách hàng thực sự có các công cụ, tìm kiếm, bộ nhớ, đánh giá và giám sát.
+Bài học này nói về khoảng cách giữa “chạy được trên máy tôi” và “chạy ổn định, với chi phí hợp lý trong môi trường production”. Chúng ta thu hẹp khoảng cách đó bằng **Microsoft Foundry** và **Microsoft Foundry Agent Service**, thông qua việc xây dựng một tác tử hỗ trợ khách hàng thực tế có công cụ, khả năng truy xuất, bộ nhớ, đánh giá và giám sát.
 
 ## Giới thiệu
 
 Bài học này sẽ đề cập đến:
 
-- Sự khác biệt giữa một **tác nhân nguyên mẫu** và một **tác nhân đã triển khai**, và tại sao việc chuyển đổi chủ yếu liên quan đến mọi thứ *xung quanh* mô hình.
-- **Mô hình triển khai** cho các tác nhân: lưu trữ trên máy khách, lưu trữ dịch vụ (Tác nhân lưu trữ), và điều phối luồng công việc.
-- **Vòng đời tác nhân** trên Microsoft Foundry — tạo, phiên bản, triển khai, đánh giá, quan sát, nghỉ hưu.
-- **Chiến lược mở rộng**: định tuyến mô hình, lưu bộ nhớ đệm, xử lý đồng thời, và thiết kế không trạng thái.
-- **Khả năng quan sát** với OpenTelemetry và truy vết Foundry.
-- **Tối ưu hóa chi phí** thông qua lựa chọn mô hình, định tuyến và cổng đánh giá.
-- **Xem xét doanh nghiệp**: quản trị, phê duyệt con người, và vận hành máy chủ MCP an toàn trong môi trường sản xuất.
+- Sự khác biệt giữa **tác tử nguyên mẫu** và **tác tử đã triển khai**, và lý do quá trình chuyển đổi chủ yếu liên quan đến mọi thứ *xung quanh* mô hình.
+- **Các mẫu triển khai** cho tác tử: lưu trữ ở phía máy khách, lưu trữ ở phía dịch vụ (Hosted Agents) và điều phối bằng quy trình làm việc.
+- **Vòng đời của tác tử** trên Microsoft Foundry — tạo, tạo phiên bản, triển khai, đánh giá, quan sát, ngừng hoạt động.
+- **Chiến lược mở rộng quy mô**: định tuyến mô hình, bộ nhớ đệm, đồng thời và thiết kế phi trạng thái.
+- **Khả năng quan sát** bằng OpenTelemetry và tính năng theo dõi của Foundry.
+- **Tối ưu chi phí** thông qua lựa chọn mô hình, định tuyến và cổng đánh giá.
+- **Các cân nhắc dành cho doanh nghiệp**: quản trị, phê duyệt của con người và vận hành máy chủ MCP an toàn trong môi trường production.
 
 ## Mục tiêu học tập
 
 Sau khi hoàn thành bài học này, bạn sẽ biết cách:
 
-- Lựa chọn mô hình triển khai phù hợp cho khối lượng công việc tác nhân cụ thể.
-- Triển khai một tác nhân đến Dịch vụ Tác nhân Microsoft Foundry để nó được phiên bản hóa, quản trị và quan sát được.
-- Đo lường tác nhân cho việc truy vết và kết nối một quy trình đánh giá chạy trước mỗi lần phát hành.
-- Áp dụng định tuyến mô hình và lưu bộ nhớ đệm để giữ cho độ trễ và chi phí được kiểm soát ở quy mô lớn.
-- Thêm cổng phê duyệt con người cho các hành động có rủi ro cao và tích hợp máy chủ MCP một cách an toàn trong môi trường sản xuất.
+- Chọn mẫu triển khai phù hợp cho một khối lượng công việc tác tử nhất định.
+- Triển khai tác tử lên Microsoft Foundry Agent Service để tác tử được quản lý phiên bản, quản trị và có thể quan sát.
+- Gắn công cụ đo đạc cho tác tử để theo dõi và thiết lập quy trình đánh giá chạy trước mỗi lần phát hành.
+- Áp dụng định tuyến mô hình và bộ nhớ đệm để kiểm soát độ trễ và chi phí khi mở rộng quy mô.
+- Thêm cổng phê duyệt của con người cho các hành động rủi ro cao và tích hợp máy chủ MCP theo cách an toàn cho môi trường production.
 
-## Yêu cầu trước
+## Điều kiện tiên quyết
 
-Bài học này giả định bạn đã hoàn thành các bài học trước đó và thoải mái với:
+Bài học này giả định bạn đã hoàn thành các bài học trước và cảm thấy thoải mái với:
 
-- Xây dựng tác nhân với [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Bài học 14).
-- [Sử dụng Công cụ](../04-tool-use/README.md) (Bài học 4) và [Agentic RAG](../05-agentic-rag/README.md) (Bài học 5).
-- [Bộ nhớ Tác nhân](../13-agent-memory/README.md) (Bài học 13) và [Giao thức Agentic / MCP](../11-agentic-protocols/README.md) (Bài học 11).
-- [Khả năng quan sát và Đánh giá](../10-ai-agents-production/README.md) (Bài học 10) — bài học này xây dựng trực tiếp dựa trên đó.
+- Xây dựng tác tử bằng [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Bài học 14).
+- [Sử dụng công cụ](../04-tool-use/README.md) (Bài học 4) và [RAG dạng tác tử](../05-agentic-rag/README.md) (Bài học 5).
+- [Bộ nhớ của tác tử](../13-agent-memory/README.md) (Bài học 13) và [Giao thức tác tử / MCP](../11-agentic-protocols/README.md) (Bài học 11).
+- [Khả năng quan sát và đánh giá](../10-ai-agents-production/README.md) (Bài học 10) — bài học này được xây dựng trực tiếp dựa trên nội dung đó.
 
 Bạn cũng sẽ cần:
 
-- Một **đăng ký Azure** và một **dự án Microsoft Foundry** với ít nhất một mô hình trò chuyện đã triển khai.
-- **Azure CLI** đã xác thực (`az login`).
+- Một **gói đăng ký Azure** và một **dự án Microsoft Foundry** có ít nhất một mô hình trò chuyện đã triển khai.
+- **Azure CLI** đã đăng nhập vào thư mục của dự án, với vai trò **Foundry User** trong dự án. Hãy làm theo [các bước thiết lập khóa học và kiểm tra đăng nhập](../00-course-setup/README.md#verify-your-setup).
 - Python 3.12+ và các gói trong kho lưu trữ [`requirements.txt`](../../../requirements.txt).
 
-## Từ Nguyên mẫu đến Sản xuất: Điều gì Thực sự Thay đổi
+Chỉ cần một bản triển khai và dữ liệu chính sách trong bộ nhớ là đủ cho toàn bộ notebook. Để thử hai cấp định tuyến, hãy đặt `AZURE_AI_SMALL_MODEL` và `AZURE_AI_LARGE_MODEL` thành tên bản triển khai thực tế trong cùng một dự án. Để dùng Azure AI Search tùy chọn, hãy cung cấp cả `AZURE_SEARCH_SERVICE_ENDPOINT` và khóa truy vấn chỉ đọc trong `AZURE_SEARCH_API_KEY`. Chỉ mục hiện có (`contoso-policies` hoặc `AZURE_SEARCH_INDEX_NAME`) phải chứa văn bản chính sách có thể tìm kiếm và trả về văn bản đó trong trường `content` có thể truy xuất. Notebook truy vấn chỉ mục; không tạo hoặc điền dữ liệu vào chỉ mục.
 
-Một đại lý nguyên mẫu và một đại lý sản xuất chia sẻ cùng một vòng lặp cốt lõi — suy luận, gọi công cụ, phản hồi. Điều thay đổi là tất cả những gì bao quanh vòng lặp đó. Mô hình có thể chiếm khoảng 20% đại lý sản xuất; 80% còn lại là khung vận hành.
+## Từ nguyên mẫu đến production: Điều gì thực sự thay đổi
 
-| Mối quan tâm | Nguyên mẫu | Sản xuất |
+Tác tử nguyên mẫu và tác tử production có cùng vòng lặp cốt lõi — suy luận, gọi công cụ, phản hồi. Điều thay đổi là mọi thứ bao quanh vòng lặp đó. Mô hình có lẽ chỉ chiếm 20% trong một tác tử production; 80% còn lại là bộ khung vận hành.
+
+| Mối quan tâm | Nguyên mẫu | Production |
 | --- | --- | --- |
-| **Lưu trữ** | Chạy trong sổ tay của bạn | Chạy như dịch vụ lưu trữ, có phiên bản và được triển khai |
-| **Danh tính** | Mã thông báo `az login` của bạn | Danh tính được quản lý với RBAC có phạm vi |
-| **Trạng thái** | Trong bộ nhớ, mất khi khởi động lại | Lưu ngoài (cửa hàng luồng, dịch vụ bộ nhớ) |
-| **Thất bại** | Bạn thấy dấu vết lỗi | Thử lại, dự phòng, thư chết, cảnh báo |
-| **Chi phí** | "Chỉ vài xu" | Theo dõi theo yêu cầu, định tuyến, lưu cache, lập ngân sách |
-| **Chất lượng** | Bạn nhìn bằng mắt thường | Đánh giá tự động trước mỗi lần phát hành |
-| **Tin tưởng** | Bạn phê duyệt mọi hành động | Chính sách + con người tham gia cho các hành động rủi ro |
+| **Lưu trữ** | Chạy trong notebook của bạn | Chạy dưới dạng dịch vụ được lưu trữ, có quản lý phiên bản và triển khai theo từng đợt |
+| **Danh tính** | Mã thông báo `az login` của bạn | Danh tính được quản lý với RBAC giới hạn phạm vi |
+| **Trạng thái** | Trong bộ nhớ, mất khi khởi động lại | Được lưu trữ bên ngoài (kho luồng, dịch vụ bộ nhớ) |
+| **Lỗi** | Bạn thấy dấu vết lỗi | Thử lại, dự phòng, hàng đợi thư lỗi, cảnh báo |
+| **Chi phí** | “Chỉ tốn vài xu” | Được theo dõi theo từng yêu cầu, định tuyến, lưu vào bộ nhớ đệm, lập ngân sách |
+| **Chất lượng** | Bạn tự xem xét đầu ra | Được đánh giá tự động trước mỗi lần phát hành |
+| **Độ tin cậy** | Bạn phê duyệt mọi hành động | Chính sách + sự tham gia của con người đối với các hành động rủi ro |
 
-Hãy nhớ bảng này. Mỗi phần dưới đây tương ứng với một trong các hàng này.
+Hãy ghi nhớ bảng này. Mỗi phần bên dưới đều tương ứng với một hàng trong bảng.
 
-## Mẫu Triển khai Đại lý
+## Các mẫu triển khai tác tử
 
-Có ba mẫu bạn sẽ sử dụng, thường kết hợp với nhau.
+Có ba mẫu bạn sẽ sử dụng, thường là kết hợp với nhau.
 
-Trước khi chọn môi trường chạy sản xuất, so sánh [Các loại đại lý Microsoft nhìn tổng quan trong Bài học 02](../02-explore-agentic-frameworks/README.md#các-loại-đại-lý-microsoft-trong-nháy-mắt). Chọn đại lý prompt Foundry khi mô hình, hướng dẫn và công cụ đủ, hoặc đại lý được lưu trữ khi bạn cần khung riêng, trạng thái, phần mềm trung gian hoặc phối hợp đa đại lý. Đại lý prompt với công cụ Microsoft Copilot (xem trước) thêm các bước làm việc có quản lý đa bước với tập tin, công cụ, và kỹ năng, nhưng Microsoft không khuyến nghị bản xem trước này cho khối lượng công việc sản xuất. Công cụ này là lựa chọn môi trường chạy cho đại lý prompt, không phải loại đại lý riêng.
+Trước khi chọn môi trường chạy production, hãy xem [tổng quan nhanh các loại tác tử của Microsoft trong Bài học 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Chọn tác tử prompt của Foundry khi mô hình, hướng dẫn và công cụ là đủ; hoặc chọn Hosted Agent khi bạn cần framework, trạng thái, middleware hoặc khả năng điều phối nhiều tác tử của riêng mình. Tác tử prompt dùng bộ điều phối Microsoft Copilot (bản xem trước) bổ sung khả năng quản lý các tác vụ nhiều bước với tệp, công cụ và kỹ năng, nhưng Microsoft không khuyến nghị dùng bản xem trước này cho khối lượng công việc production. Bộ điều phối là lựa chọn môi trường chạy cho một tác tử prompt, không phải một loại tác tử riêng biệt.
 
-### 1. Đại lý Lưu trữ phía Khách hàng
+### 1. Tác tử lưu trữ ở phía máy khách
 
-Đối tượng đại lý sống bên trong tiến trình ứng dụng *của bạn*. Mã của bạn gọi trực tiếp nhà cung cấp mô hình; vòng lặp suy luận chạy trong dịch vụ của bạn. Đây là những gì mỗi bài học trước đã làm.
+Đối tượng tác tử nằm bên trong quy trình ứng dụng *của bạn*. Mã của bạn gọi trực tiếp nhà cung cấp mô hình; vòng lặp suy luận chạy trong dịch vụ của bạn. Đây là cách thực hiện trong mọi bài học trước.
 
-- **Sử dụng khi** bạn cần kiểm soát hoàn toàn vòng lặp, phần mềm trung gian tùy chỉnh, hoặc bạn nhúng đại lý vào backend hiện có.
-- **Đánh đổi**: bạn tự mình quản lý việc mở rộng, trạng thái và khả năng phục hồi.
+- **Dùng khi** bạn cần toàn quyền kiểm soát vòng lặp, middleware tùy chỉnh hoặc muốn nhúng tác tử vào một phần phụ trợ hiện có.
+- **Đánh đổi**: bạn tự chịu trách nhiệm mở rộng quy mô, trạng thái và khả năng phục hồi.
 
-### 2. Đại lý Được Lưu trữ (Dịch vụ Đại lý Foundry)
+### 2. Hosted Agents (Foundry Agent Service)
 
-Đóng gói mã và khung đại lý của bạn trong một container. Mã của bạn sở hữu vòng lặp suy luận và phối hợp; Foundry chạy container và cung cấp điểm cuối, danh tính, mở rộng và khả năng quan sát. Điều này khác với đại lý prompt, nơi Foundry cũng sở hữu việc phối hợp.
+Đóng gói mã tác tử và framework của riêng bạn vào một container. Mã của bạn sở hữu vòng lặp suy luận và việc điều phối; Foundry chạy container và cung cấp điểm cuối, danh tính, khả năng mở rộng quy mô và khả năng quan sát. Cách này khác với tác tử prompt, trong đó Foundry cũng đảm nhiệm việc điều phối.
 
-- **Sử dụng khi** bạn cần khung riêng, trạng thái, phần mềm trung gian, hoặc phối hợp đa đại lý với lưu trữ do Foundry quản lý.
-- **Đánh đổi**: bạn vẫn duy trì logic và phụ thuộc đại lý, dù Foundry quản lý lưu trữ.
+- **Dùng khi** bạn cần framework, trạng thái, middleware hoặc khả năng điều phối nhiều tác tử của riêng mình cùng dịch vụ lưu trữ do Foundry quản lý.
+- **Đánh đổi**: bạn vẫn duy trì logic tác tử và các phần phụ thuộc, dù Foundry quản lý dịch vụ lưu trữ.
 
-### 3. Luồng công việc của Đại lý
+### 3. Quy trình làm việc của tác tử
 
-Nhiều đại lý (và công cụ) được kết hợp thành một đồ thị với luồng điều khiển rõ ràng — các bước tuần tự, phân nhánh, nút phê duyệt con người, và các điểm kiểm soát bền bỉ có thể tạm dừng và tiếp tục. Đây là khả năng **Workflows** của Microsoft Agent Framework áp dụng ở quy mô triển khai.
+Nhiều tác tử (và công cụ) được kết hợp thành một đồ thị có luồng điều khiển rõ ràng — các bước tuần tự, phân nhánh, nút phê duyệt của con người và điểm kiểm tra bền vững có thể tạm dừng rồi tiếp tục. Đây là khả năng **Workflows** của Microsoft Agent Framework được áp dụng ở quy mô triển khai.
 
-- **Sử dụng khi** một nhiệm vụ đơn trải dài qua nhiều đại lý chuyên biệt hoặc cần bước phê duyệt ở giữa.
-- **Đánh đổi**: nhiều phần chuyển động hơn; cần khả năng quan sát cấp phối hợp.
+- **Dùng khi** một tác vụ đơn lẻ bao gồm nhiều tác tử chuyên biệt hoặc cần một bước phê duyệt ở giữa.
+- **Đánh đổi**: có nhiều thành phần cần xử lý hơn; cần khả năng quan sát ở cấp điều phối.
 
 ```mermaid
 flowchart TB
@@ -103,9 +105,9 @@ flowchart TB
     end
 ```
 
-## Chu trình vòng đời Đại lý trên Microsoft Foundry
+## Vòng đời của tác tử trên Microsoft Foundry
 
-Triển khai đại lý không phải là một `push` một lần. Đó là một vòng lặp, và nó rất giống chu trình phát hành phần mềm vì thực tế nó là như vậy.
+Triển khai tác tử không phải là việc `push` chỉ thực hiện một lần. Đó là một vòng lặp, trông rất giống chu kỳ phát hành phần mềm vì thực chất nó chính là như vậy.
 
 ```mermaid
 flowchart LR
@@ -119,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Ý tưởng chính, kế thừa từ [Bài học 10](../10-ai-agents-production/README.md): **đánh giá ngoại tuyến là cửa ải, không phải suy nghĩ muộn màng.** Phiên bản đại lý mới không phát hành trừ khi vượt qua ngưỡng đánh giá của bạn. Khả năng quan sát trực tuyến sau đó cho phản hồi sự cố thực tế vào bộ kiểm thử ngoại tuyến của bạn. Đó là toàn bộ vòng lặp.
+Ý tưởng then chốt, được tiếp nối từ [Bài học 10](../10-ai-agents-production/README.md): **đánh giá ngoại tuyến là một cổng kiểm soát, không phải việc làm sau cùng.** Phiên bản tác tử mới sẽ không được phát hành nếu chưa đạt các ngưỡng đánh giá của bạn. Sau đó, khả năng quan sát trực tuyến đưa các lỗi trong thực tế trở lại tập kiểm thử ngoại tuyến. Đó là toàn bộ vòng lặp.
 
-## Chiến lược Mở rộng
+## Chiến lược mở rộng quy mô
 
-Mở rộng một đại lý khác với mở rộng API web không trạng thái, vì mỗi yêu cầu có thể kích hoạt nhiều cuộc gọi mô hình và công cụ đắt tiền. Bốn kỹ thuật chịu phần lớn tải.
+Mở rộng quy mô tác tử khác với mở rộng một API web phi trạng thái, vì mỗi yêu cầu có thể kích hoạt nhiều lần gọi mô hình và công cụ tốn kém. Bốn kỹ thuật sẽ gánh phần lớn tải.
 
-**Xử lý yêu cầu không trạng thái.** Không giữ trạng thái người dùng trong bộ nhớ tiến trình của bạn. Lưu trữ các luồng hội thoại trong cửa hàng luồng Foundry hoặc dịch vụ bộ nhớ để bất kỳ phiên bản nào cũng có thể xử lý bất kỳ yêu cầu nào. Đây là yếu tố cho phép bạn mở rộng theo chiều ngang — thêm phiên bản, không cần phiên làm việc cố định.
+**Xử lý yêu cầu phi trạng thái.** Không lưu trạng thái của từng người dùng trong bộ nhớ quy trình. Lưu các luồng hội thoại vào kho luồng Foundry hoặc dịch vụ bộ nhớ để bất kỳ phiên bản nào cũng có thể xử lý bất kỳ yêu cầu nào. Nhờ vậy, bạn có thể mở rộng theo chiều ngang — thêm phiên bản mà không cần phiên dính.
 
-**Định tuyến mô hình.** Không phải yêu cầu nào cũng cần mô hình mạnh nhất (và đắt nhất). Định tuyến các yêu cầu đơn giản — phân loại ý định, trả lời ngắn các sự kiện — đến mô hình nhỏ, nhanh, và dành mô hình lớn cho suy luận thực sự. **Model Router** của Foundry có thể làm điều này cho bạn, hoặc bạn có thể tự xây dựng bộ phân loại nhẹ. Bạn sẽ xây phiên bản tự làm trong phòng thực hành.
+**Định tuyến mô hình.** Không phải yêu cầu nào cũng cần mô hình mạnh nhất (và đắt nhất) của bạn. Định tuyến các yêu cầu đơn giản — phân loại ý định, câu trả lời ngắn dựa trên dữ kiện — đến mô hình nhỏ, nhanh; dành mô hình lớn cho những yêu cầu thực sự cần suy luận. **Model Router** của Foundry có thể thực hiện việc này cho bạn, hoặc bạn có thể tự triển khai một bộ phân loại đơn giản. Bạn sẽ xây dựng phiên bản tự triển khai trong bài thực hành.
 
-**Lưu cache phản hồi.** Nhiều câu hỏi hỗ trợ gần như trùng lặp ("làm sao để đặt lại mật khẩu?"). Lưu câu trả lời cho các câu hỏi thường gặp và phục vụ mà không cần gọi mô hình. Tỷ lệ trúng cache dù nhỏ cũng giảm đáng kể chi phí và độ trễ.
+**Lưu câu trả lời vào bộ nhớ đệm.** Nhiều câu hỏi hỗ trợ gần như trùng lặp (“làm thế nào để đặt lại mật khẩu?”). Lưu câu trả lời cho các câu hỏi thường gặp vào bộ nhớ đệm và trả về chúng mà không cần gọi mô hình. Ngay cả tỷ lệ truy cập bộ nhớ đệm ở mức vừa phải cũng giúp giảm đáng kể chi phí và độ trễ.
 
-**Đồng thời và nghịch áp.** Nhà cung cấp mô hình có giới hạn tốc độ. Giới hạn đồng thời, dùng thử lại với lùi lại mũ, và thất bại một cách nhẹ nhàng (phản hồi xếp hàng "chúng tôi đang xử lý" tốt hơn lỗi 500).
+**Tính đồng thời và kiểm soát luồng ngược.** Nhà cung cấp mô hình có giới hạn tốc độ. Hãy giới hạn số yêu cầu đồng thời, dùng cơ chế thử lại với thời gian chờ tăng theo cấp số nhân và xử lý lỗi một cách ổn thỏa (phản hồi “chúng tôi đang xử lý” được đưa vào hàng đợi vẫn tốt hơn lỗi 500).
 
 ```mermaid
 flowchart LR
@@ -145,13 +147,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## Khả năng quan sát trong Sản xuất
+## Khả năng quan sát trong môi trường production
 
-Bạn không thể vận hành điều bạn không thể thấy. Như đã đề cập trong Bài 10, Microsoft Agent Framework phát ra **OpenTelemetry** traces nguyên gốc — mỗi cuộc gọi mô hình, gọi công cụ và bước phối hợp trở thành một khoảng thời gian. Trong sản xuất, bạn xuất các khoảng thời gian đó tới Microsoft Foundry (hoặc backend tương thích OTel) để có thể:
+Bạn không thể vận hành những gì mình không nhìn thấy. Như đã trình bày trong Bài học 10, Microsoft Agent Framework phát ra dấu vết **OpenTelemetry** theo cách tích hợp sẵn — mỗi lần gọi mô hình, gọi công cụ và bước điều phối đều trở thành một span. Trong môi trường production, bạn xuất các span đó sang Microsoft Foundry (hoặc bất kỳ phần phụ trợ nào tương thích với OTel) để có thể:
 
-- Theo dõi khiếu nại của khách hàng từ đầu đến cuối qua mọi cuộc gọi mô hình và công cụ.
-- Xem độ trễ p50/p95 và chi phí mỗi yêu cầu theo thời gian.
-- Cảnh báo khi có tăng đột biến lỗi và bất thường chi phí trước khi người dùng (hoặc nhóm tài chính) của bạn nhận thấy.
+- Theo dõi đầu cuối một khiếu nại của khách hàng qua mọi lần gọi mô hình và công cụ.
+- Theo dõi độ trễ p50/p95 và chi phí trên mỗi yêu cầu theo thời gian.
+- Cảnh báo khi tỷ lệ lỗi tăng đột biến và chi phí bất thường trước khi người dùng (hoặc nhóm tài chính) nhận ra.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -164,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Các thuộc tính như `customer.tier` và `routed.model` chính là thứ biến một bức tường dấu vết thành các câu hỏi trả lời được ("khách hàng doanh nghiệp có thường xuyên bị định tuyến sang mô hình nhỏ quá không?").
+Các thuộc tính như `customer.tier` và `routed.model` biến một bức tường dấu vết thành những câu hỏi có thể trả lời (“khách hàng doanh nghiệp có bị định tuyến đến mô hình nhỏ quá thường xuyên không?”).
 
-## Tối Ưu Chi Phí
+## Tối ưu chi phí
 
-Chi phí trong đại lý sản xuất chủ yếu là token. Ba đòn bẩy, theo thứ tự ảnh hưởng:
+Chi phí của tác tử production chủ yếu đến từ token. Ba đòn bẩy, theo thứ tự tác động:
 
-1. **Chọn kích thước mô hình phù hợp.** Mô hình nhỏ vượt qua cửa ải đánh giá thường rẻ hơn mô hình lớn cũng vượt qua. Dùng đánh giá để *chứng minh* mô hình nhỏ là đủ thay vì mặc định chọn mô hình lớn nhất để cẩn trọng.
-2. **Định tuyến theo độ phức tạp.** Như trên — chỉ trả giá mô hình lớn với yêu cầu cần suy luận mô hình lớn.
-3. **Lưu cache tích cực.** Cuộc gọi mô hình rẻ nhất là cuộc gọi bạn không phải thực hiện.
+1. **Chọn mô hình có kích thước phù hợp.** Mô hình nhỏ vượt qua cổng đánh giá của bạn hầu như luôn rẻ hơn mô hình lớn cũng vượt qua cổng đó. Hãy dùng đánh giá để *chứng minh* mô hình nhỏ là đủ tốt, thay vì vì thận trọng mà mặc định chọn mô hình lớn nhất.
+2. **Định tuyến theo độ phức tạp.** Như trên — chỉ trả chi phí của mô hình lớn cho những yêu cầu cần khả năng suy luận của mô hình lớn.
+3. **Tích cực sử dụng bộ nhớ đệm.** Lần gọi mô hình rẻ nhất là lần gọi mà bạn không cần thực hiện.
 
-Cửa ải đánh giá và kiểm soát chi phí là cùng một kỷ luật nhìn từ hai góc khác nhau: đánh giá cho bạn *mức chất lượng tối thiểu*, định tuyến và lưu cache giúp bạn giữ *chi phí* càng sát mức đó càng tốt.
+Cổng đánh giá và kiểm soát chi phí là cùng một nguyên tắc được nhìn từ hai góc độ: đánh giá cho bạn biết *mức chất lượng tối thiểu*, còn định tuyến và bộ nhớ đệm giúp bạn giữ *chi phí* sát mức tối thiểu đó nhất có thể.
 
-## Cân nhắc Triển khai Doanh nghiệp
+## Các cân nhắc khi triển khai cho doanh nghiệp
 
-**Quản trị.** Đại lý lưu trữ thừa hưởng RBAC, an toàn nội dung và ghi nhật ký kiểm tra của Foundry. Cấp cho mỗi đại lý một danh tính được quản lý với đặc quyền tối thiểu cần thiết — quyền đọc kiến thức, truy cập có phạm vi API hỗ trợ, không hơn.
+**Quản trị.** Hosted Agents kế thừa RBAC, tính năng an toàn nội dung và ghi nhật ký kiểm tra của Foundry. Cấp cho mỗi tác tử một danh tính được quản lý với đặc quyền tối thiểu cần thiết — quyền chỉ đọc đối với cơ sở tri thức, quyền truy cập giới hạn phạm vi vào API quản lý phiếu hỗ trợ, không cấp thêm quyền nào khác.
 
-**Con người trong vòng lặp.** Một số hành động quá quan trọng không thể tự động hóa hoàn toàn — hoàn tiền, xóa tài khoản, chuyển lên đội pháp lý. Microsoft Agent Framework hỗ trợ công cụ **cần phê duyệt**: đại lý đề xuất hành động, thực thi tạm dừng, con người phê duyệt hoặc từ chối, luồng công việc tiếp tục. Bạn thấy nguyên thủy này trong [Bài 6](../06-building-trustworthy-agents/README.md); giờ bạn triển khai nó.
+**Con người tham gia vào quy trình.** Một số hành động quá hệ trọng để tự động hóa hoàn toàn — hoàn tiền, xóa tài khoản, chuyển vụ việc lên nhóm pháp lý. Microsoft Agent Framework hỗ trợ các công cụ **yêu cầu phê duyệt**: tác tử đề xuất hành động, quá trình thực thi tạm dừng, một người phê duyệt hoặc từ chối, rồi quy trình làm việc tiếp tục. Bạn đã thấy thành phần cơ bản này trong [Bài học 6](../06-building-trustworthy-agents/README.md); ở đây, bạn sẽ triển khai nó.
 
-**MCP trong sản xuất.** [MCP](../11-agentic-protocols/README.md) cho phép đại lý của bạn tiêu thụ công cụ bên ngoài qua giao diện chuẩn. Trong sản xuất, coi mỗi máy chủ MCP là ranh giới không tin cậy: khoá phiên bản máy chủ, chạy với danh tính có phạm vi, xác thực kết quả, và không bao giờ tiết lộ bí mật. Máy chủ MCP là phụ thuộc, và phụ thuộc được cập nhật, kiểm toán và giới hạn tốc độ.
+**MCP trong môi trường production.** [MCP](../11-agentic-protocols/README.md) cho phép tác tử sử dụng các công cụ bên ngoài thông qua một giao diện tiêu chuẩn. Trong môi trường production, hãy coi mọi máy chủ MCP là một ranh giới không đáng tin cậy: cố định phiên bản máy chủ, chạy nó bằng danh tính có phạm vi giới hạn, xác thực đầu ra và không bao giờ để lộ bí mật cho máy chủ. Máy chủ MCP là một phần phụ thuộc, và các phần phụ thuộc cần được vá lỗi, kiểm tra và giới hạn tốc độ.
 
 ```mermaid
 flowchart TB
@@ -207,24 +209,24 @@ flowchart TB
     end
 ```
 
-Ba sơ đồ đó — phát triển, triển khai, chạy thời gian thực — là cùng một đại lý ở ba giai đoạn đời sống. Phòng thực hành tiếp theo sẽ hướng dẫn bạn xây dựng nó.
+Ba sơ đồ đó — phát triển, triển khai, thời gian chạy — là cùng một tác tử ở ba giai đoạn trong vòng đời. Bài thực hành tiếp theo sẽ hướng dẫn bạn xây dựng tác tử này.
 
-## Phòng Thực Hành: Đại Lý Hỗ Trợ Khách Hàng Sẵn Sàng Sản Xuất
+## Bài thực hành: Tác tử hỗ trợ khách hàng sẵn sàng cho production
 
-Mở [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) và làm theo từ đầu đến cuối. Bạn sẽ tập hợp một **đại lý hỗ trợ khách hàng Contoso** với mọi mối quan tâm sản xuất được tích hợp:
+Mở [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) và thực hiện từ đầu đến cuối. Bạn sẽ lắp ráp một **tác tử hỗ trợ khách hàng Contoso** với mọi mối quan tâm về production được tích hợp sẵn:
 
 1. **Gọi công cụ** — tra cứu trạng thái đơn hàng và mở phiếu hỗ trợ.
-2. **RAG** — trả lời câu hỏi chính sách từ cơ sở tri thức (Azure AI Search, với phương án dự phòng bộ nhớ để sổ tay chạy mà không cần tài nguyên Search).
-3. **Bộ nhớ** — nhớ khách hàng qua các lượt hội thoại.
-4. **Định tuyến mô hình** — bộ phân loại độ phức tạp định tuyến mỗi yêu cầu đến mô hình nhỏ hoặc lớn.
-5. **Lưu cache phản hồi** — câu hỏi lặp lại được phục vụ từ cache.
-6. **Phê duyệt con người** — hoàn tiền trên ngưỡng tạm dừng để phê duyệt.
-7. **Đường ống đánh giá** — bộ kiểm thử nhỏ ngoại tuyến đánh giá đại lý và làm cửa ải phát hành.
-8. **Khả năng quan sát** — theo dấu OpenTelemetry quanh mỗi yêu cầu.
+2. **RAG** — trả lời câu hỏi về chính sách từ cơ sở tri thức (Azure AI Search, kèm phương án dự phòng trong bộ nhớ để notebook chạy được mà không cần tài nguyên Search).
+3. **Bộ nhớ** — ghi nhớ khách hàng qua các lượt hội thoại.
+4. **Định tuyến mô hình** — bộ phân loại độ phức tạp định tuyến từng yêu cầu đến mô hình nhỏ hoặc lớn.
+5. **Lưu câu trả lời vào bộ nhớ đệm** — trả lời các câu hỏi lặp lại từ bộ nhớ đệm.
+6. **Phê duyệt của con người** — tạm dừng các khoản hoàn tiền vượt ngưỡng để chờ con người phê duyệt.
+7. **Quy trình đánh giá** — tập kiểm thử ngoại tuyến nhỏ chấm điểm tác tử và đóng vai trò là cổng phát hành.
+8. **Khả năng quan sát** — theo dõi OpenTelemetry cho mọi yêu cầu.
 
-### Hướng dẫn
+### Hướng dẫn thực hiện
 
-Sổ tay được tổ chức sao cho mỗi mối quan tâm sản xuất là một phần riêng biệt, có thể chạy được. Trọng tâm là bộ xử lý yêu cầu kèm định tuyến và lưu cache:
+Notebook được sắp xếp để mỗi mối quan tâm về production nằm trong một phần riêng, có thể chạy độc lập. Trọng tâm là trình xử lý yêu cầu kết hợp định tuyến và bộ nhớ đệm:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -247,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Cửa ải đánh giá bảo vệ một phát hành trông như thế này:
+Cổng đánh giá bảo vệ một lần phát hành trông như sau:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -261,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Đọc từng dòng — sổ tay giữ các nguyên thủy nhỏ để không có gì bị ẩn sau một cuộc gọi khung.
+Hãy đọc từng dòng — notebook cố ý giữ các thành phần cơ bản thật đơn giản để không có gì bị ẩn sau lời gọi framework.
 
-## Xác thực Đại lý Đã Triển khai bằng Kiểm thử Khói
+## Xác thực tác tử đã triển khai bằng kiểm thử smoke
 
-Cửa ải đánh giá ở trên chạy *ngoại tuyến* với đối tượng đại lý của bạn. Khi đại lý đã được triển khai như Đại lý Được Lưu trữ, bạn cần thêm một kiểm tra rẻ hơn: **điểm cuối triển khai có thực sự trả lời không?**
+Cổng đánh giá ở trên chạy *ngoại tuyến* trên đối tượng tác tử của bạn. Sau khi tác tử được triển khai dưới dạng Hosted Agent, bạn cần thêm một bước kiểm tra nữa, thậm chí còn rẻ hơn: **điểm cuối đã triển khai có thực sự trả lời hay không?**
 
-Triển khai "thành công" chỉ chứng minh mặt điều khiển chấp nhận định nghĩa — không chứng minh đại lý phản hồi. Một phụ thuộc mất, định tuyến mô hình lỗi, hoặc kết nối hết hạn có thể để lại một triển khai màu xanh nhưng không trả lời gì. Một **kiểm thử khói** phát hiện điều đó trong vài giây, mỗi lần triển khai, không tốn kém như đánh giá toàn bộ.
+Việc triển khai "thành công" chỉ chứng minh rằng mặt phẳng điều khiển đã chấp nhận định nghĩa — chứ không chứng minh tác tử phản hồi. Thiếu một phần phụ thuộc, định tuyến mô hình sai hoặc kết nối hết hạn có thể khiến bản triển khai hiển thị màu xanh nhưng không trả về gì. **Kiểm thử smoke** phát hiện điều đó chỉ trong vài giây, ở mỗi lần triển khai, mà không tốn chi phí cho một lượt đánh giá toàn diện.
 
-Kho lưu trữ này cung cấp một đường ống kiểm thử khói sẵn dùng trên GitHub Action [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test):
+Kho lưu trữ này cung cấp một quy trình kiểm thử smoke sẵn dùng được xây dựng trên [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
 
-- **Danh mục** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) chứa các lời nhắc và khẳng định cho đại lý hỗ trợ Contoso (câu trả lời chính sách dựa trên cơ sở, tra cứu đơn hàng, giữ chủ đề, và duy trì liên tục trong chuỗi đa lượt). Các danh mục cho các đại lý bài học khác được đặt cạnh nó — xem [`tests/README.md`](../tests/README.md).
-- **Quy trình làm việc** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) đăng nhập với Azure OIDC và gửi POST mỗi lời nhắc tới điểm cuối Responses của đại lý, thất bại công việc nếu có bất kỳ khẳng định nào không đúng.
+- **Danh mục** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) chứa các câu lệnh và xác nhận dành cho tác tử hỗ trợ Contoso (câu trả lời chính sách có căn cứ, tra cứu đơn hàng, duy trì đúng chủ đề và tính liên tục của hội thoại nhiều lượt). Danh mục dành cho tác tử của các bài học khác nằm cùng vị trí — xem [`tests/README.md`](../tests/README.md).
+- **Quy trình** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) đăng nhập bằng Azure OIDC và POST từng câu lệnh đến điểm cuối Responses của tác tử, đồng thời đánh dấu công việc thất bại nếu bất kỳ xác nhận nào không đạt.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -283,120 +285,120 @@ Kho lưu trữ này cung cấp một đường ống kiểm thử khói sẵn d�
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Chạy nó từ tab **Actions** sau khi đại lý của bạn được triển khai, cung cấp điểm cuối dự án Foundry và tên đại lý của bạn. Định danh liên kết cần vai trò **Azure AI User** ở phạm vi dự án Foundry. Hãy tưởng tượng các lớp như một kim tự tháp: kiểm tra khói (có thể tiếp cận và phản hồi?) chạy mỗi lần triển khai, đánh giá ngoại tuyến (đủ tốt để phát hành?) chạy trước khi thăng cấp, và đánh giá trực tuyến (hiệu quả ra sao khi sử dụng thực tế?) chạy liên tục.
+Chạy quy trình này từ thẻ **Actions** sau khi tác tử của bạn được triển khai, cung cấp điểm cuối dự án Foundry và tên tác tử. Danh tính liên kết gọi điểm cuối mà không sửa đổi tác tử: cấp cho danh tính đó quyền **Foundry Agent Consumer** trên tác tử hoặc trên dự án nếu muốn kiểm thử nhiều tác tử. Hãy hình dung các lớp như một kim tự tháp: kiểm thử smoke (có thể truy cập và phản hồi không?) chạy ở mỗi lần triển khai, đánh giá ngoại tuyến (đủ tốt để phát hành chưa?) chạy trước khi nâng cấp, và đánh giá trực tuyến (hoạt động trong thực tế ra sao?) chạy liên tục.
 
 ## Kiểm tra kiến thức
 
-Kiểm tra hiểu biết của bạn trước khi chuyển sang bài tập.
+Hãy kiểm tra mức độ hiểu của bạn trước khi chuyển sang bài tập.
 
-**1. Đại khái, "mô hình" chiếm bao nhiêu phần của đại lý sản xuất, và phần còn lại là gì?**
+**1. Ước tính, "mô hình" chiếm bao nhiêu phần trong một tác tử thực tế, và phần còn lại là gì?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Mô hình chỉ là phần nhỏ trong hệ thống — thường được trích dẫn khoảng 20%. Phần còn lại là bộ khung vận hành: lưu trữ và quản lý phiên bản, định danh và RBAC, trạng thái bên ngoài, xử lý lỗi, theo dõi chi phí, đánh giá, và kiểm soát người dùng can thiệp. Việc chuyển sang sản xuất chủ yếu liên quan đến xây dựng mọi thứ *xung quanh* vòng suy luận.
+Mô hình chỉ chiếm phần nhỏ trong hệ thống — thường được ước tính khoảng 20%. Phần còn lại là bộ khung vận hành: lưu trữ và quản lý phiên bản, danh tính và RBAC, trạng thái được lưu bên ngoài, xử lý lỗi, theo dõi chi phí, đánh giá và các cơ chế kiểm soát có sự tham gia của con người. Việc đưa vào môi trường thực tế chủ yếu là xây dựng mọi thứ *xung quanh* vòng lặp suy luận.
 </details>
 
-**2. Khi nào bạn chọn Đại lý được lưu trữ thay vì đại lý lưu trữ phía khách?**
+**2. Khi nào bạn nên chọn Hosted Agent thay vì tác tử được lưu trữ phía máy khách?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Chọn đại lý được lưu trữ khi bạn muốn giữ khung và vòng suy luận của riêng mình trong khi Foundry quản lý lưu trữ container, điểm cuối, mở rộng, định danh, và quan sát. Bạn vẫn duy trì mã và phụ thuộc. Chọn đại lý lưu trữ phía khách khi mã đó cần giữ trong tiến trình ứng dụng của bạn; chọn đại lý lời nhắc khi bạn muốn Foundry cũng điều phối.
+Chọn tác tử được lưu trữ khi bạn muốn giữ lại framework và vòng lặp suy luận của riêng mình, trong khi Foundry quản lý việc lưu trữ container, điểm cuối, khả năng mở rộng, danh tính và khả năng quan sát. Bạn vẫn duy trì mã và các phần phụ thuộc của mình. Chọn tác tử được lưu trữ phía máy khách khi mã đó cần nằm trong quy trình ứng dụng của riêng bạn; chọn tác tử prompt khi bạn muốn Foundry cũng quản lý việc điều phối.
 </details>
 
-**3. Tại sao một đại lý có thể mở rộng cần phải không trạng thái trong bộ nhớ tiến trình riêng của nó?**
+**3. Vì sao một tác tử có khả năng mở rộng phải không lưu trạng thái trong bộ nhớ quy trình của chính nó?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Để bất kỳ phiên bản nào cũng có thể xử lý bất kỳ yêu cầu nào, điều này cho phép mở rộng theo chiều ngang mà không cần phiên dính. Trạng thái cuộc trò chuyện theo người dùng được đưa ra ngoài lưu trữ chủ đề hoặc dịch vụ bộ nhớ. Nếu trạng thái nằm trong bộ nhớ tiến trình, bạn sẽ mất nó khi khởi động lại và không thể phân phối tải tự do.
+Nhờ vậy, mọi phiên bản đều có thể xử lý mọi yêu cầu, cho phép mở rộng theo chiều ngang mà không cần phiên cố định. Trạng thái hội thoại theo từng người dùng được lưu bên ngoài trong kho lưu trữ luồng hoặc dịch vụ bộ nhớ. Nếu trạng thái nằm trong bộ nhớ quy trình, bạn sẽ mất trạng thái đó khi khởi động lại và không thể tự do phân phối tải.
 </details>
 
-**4. Vấn đề gì mà định tuyến mô hình giải quyết, và nó liên quan thế nào đến đánh giá?**
+**4. Định tuyến mô hình giải quyết vấn đề gì và liên quan thế nào đến đánh giá?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Định tuyến gửi các yêu cầu đơn giản đến mô hình nhỏ, rẻ, nhanh và dành mô hình lớn cho việc suy luận thực thụ, kiểm soát cả độ trễ và chi phí. Nó liên quan đến đánh giá vì đánh giá là thứ *chứng minh* mô hình nhỏ đủ tốt cho một loại yêu cầu — định tuyến mà không có đánh giá là phỏng đoán.
+Định tuyến gửi các yêu cầu đơn giản đến mô hình nhỏ, rẻ và nhanh, đồng thời dành mô hình lớn cho các tác vụ suy luận thực sự, qua đó kiểm soát cả độ trễ lẫn chi phí. Việc này liên quan đến đánh giá vì đánh giá mới *chứng minh* mô hình nhỏ đủ tốt cho một nhóm yêu cầu — định tuyến mà không đánh giá chỉ là phỏng đoán.
 </details>
 
 **5. "Cổng đánh giá" là gì và nó nằm ở đâu trong vòng đời?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Cổng đánh giá chạy tập kiểm thử ngoại tuyến trên phiên bản đại lý mới và ngăn triển khai nếu tỷ lệ vượt qua không đạt ngưỡng. Nó nằm giữa "phiên bản" và "triển khai" trong vòng đời, biến chất lượng thành điều kiện tiên quyết để phát hành thay vì thứ bạn kiểm tra sau khi phát hành.
+Cổng đánh giá chạy một bộ kiểm thử ngoại tuyến với phiên bản tác tử mới và chặn triển khai trừ khi tỷ lệ đạt vượt qua ngưỡng. Cổng này nằm giữa "tạo phiên bản" và "triển khai" trong vòng đời, biến chất lượng thành điều kiện tiên quyết để phát hành thay vì điều chỉ được kiểm tra sau khi đưa vào sử dụng.
 </details>
 
-**6. Tại sao máy chủ MCP nên được coi là biên giới không tin cậy trong môi trường sản xuất?**
+**6. Vì sao nên xem máy chủ MCP là một ranh giới không đáng tin cậy trong môi trường thực tế?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Vì nó là một phụ thuộc bên ngoài mà đại lý của bạn gọi đến. Bạn nên cố định phiên bản của nó, chạy với định danh giới hạn, xác thực đầu ra, giới hạn tỷ lệ, và không bao giờ tiết lộ bí mật cho nó — kỷ luật tương tự như với bất kỳ phụ thuộc bên thứ ba nào. Đầu ra của nó ảnh hưởng đến suy luận của đại lý, nên tin tưởng không xác thực là rủi ro bảo mật.
+Vì đây là một phần phụ thuộc bên ngoài mà tác tử của bạn gọi đến. Bạn nên cố định phiên bản, chạy nó với danh tính có phạm vi quyền hạn hạn chế, xác thực đầu ra, giới hạn tốc độ và tuyệt đối không để lộ bí mật cho nó — áp dụng cùng một kỷ luật như với mọi phần phụ thuộc của bên thứ ba. Đầu ra của nó đi vào quá trình suy luận của tác tử, vì vậy tin tưởng mà không xác thực là một rủi ro bảo mật.
 </details>
 
-**7. Thay đổi đơn lẻ nào thường có tác động lớn nhất đến chi phí đại lý sản xuất, và tại sao?**
+**7. Thay đổi đơn lẻ nào thường có tác động lớn nhất đến chi phí của tác tử trong môi trường thực tế, và vì sao?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Kích thước mô hình phù hợp — sử dụng mô hình nhỏ nhất vẫn vượt qua cổng đánh giá của bạn. Chi phí chi phối bởi số token, và mô hình nhỏ hơn mà đạt chuẩn chất lượng gần như luôn rẻ hơn mô hình lớn. Bộ nhớ đệm và định tuyến sau đó giảm chi phí hơn nữa, nhưng chọn mô hình cơ sở phù hợp có ảnh hưởng lớn nhất ngay từ đầu.
+Chọn mô hình có kích thước phù hợp — dùng mô hình nhỏ nhất vẫn vượt qua cổng đánh giá của bạn. Chi phí chủ yếu do token quyết định, và một mô hình nhỏ hơn đáp ứng ngưỡng chất lượng hầu như luôn rẻ hơn mô hình lớn hơn. Bộ nhớ đệm và định tuyến sau đó tiếp tục giảm chi phí, nhưng chọn đúng mô hình cơ sở có tác động trực tiếp lớn nhất.
 </details>
 
-**8. Thuộc tính span như `customer.tier` và `routed.model` đóng vai trò gì trong quan sát?**
+**8. Các thuộc tính span như `customer.tier` và `routed.model` đóng vai trò gì trong khả năng quan sát?**
 
 <details>
-<summary>Trả lời</summary>
+<summary>Đáp án</summary>
 
-Chúng biến các truy vết thô thành các câu hỏi kinh doanh có thể trả lời. Không có thuộc tính bạn chỉ có một bức tường các spans; có thuộc tính bạn có thể hỏi "khách hàng doanh nghiệp có bị định tuyến quá nhiều đến mô hình nhỏ không?" hoặc "mô hình nào xử lý các yêu cầu chậm nhất của chúng ta?" Thuộc tính là cách bạn phân đoạn dữ liệu theo các chiều quan trọng với vận hành của bạn.
+Chúng biến các dấu vết thô thành những câu hỏi nghiệp vụ có thể trả lời. Không có thuộc tính, bạn chỉ có một bức tường các span; có chúng, bạn có thể hỏi "khách hàng doanh nghiệp có bị định tuyến đến mô hình nhỏ quá thường xuyên không?" hoặc "mô hình nào xử lý các yêu cầu chậm nhất của chúng ta?" Thuộc tính giúp phân tích dữ liệu đo từ xa theo những khía cạnh quan trọng đối với hoạt động của bạn.
 </details>
 
 ## Bài tập
 
-Lấy đại lý hỗ trợ khách hàng từ phòng lab và gia cố cho một kịch bản cụ thể: **một đại lý hỗ trợ thanh toán đăng ký cho một công ty SaaS.**
+Hãy lấy tác tử hỗ trợ khách hàng trong bài thực hành và củng cố nó cho một tình huống cụ thể: **tác tử hỗ trợ thanh toán thuê bao cho một công ty SaaS.**
 
-Bài nộp của bạn nên:
+Bài nộp của bạn cần:
 
-1. **Thay thế công cụ** bằng các công cụ liên quan đến thanh toán: `get_subscription_status`, `get_invoice`, và `issue_credit` (khoản tín dụng trên $50 yêu cầu phê duyệt con người).
-2. **Thêm ba tài liệu RAG** bao phủ chính sách hoàn tiền của công ty, chu kỳ thanh toán và chính sách hủy.
-3. **Mở rộng tập đánh giá** ít nhất tám trường hợp, bao gồm ít nhất hai trường hợp *nên* kích hoạt con đường phê duyệt con người, và xác nhận cổng đánh giá của bạn đúng khi cho phép hoặc không.
-4. **Thêm một báo cáo chi phí**: sau khi chạy mười truy vấn hỗn hợp qua đại lý, in ra bao nhiêu chuyển đến mô hình nhỏ, bao nhiêu đến mô hình lớn, và bao nhiêu được phục vụ từ bộ nhớ đệm.
+1. **Thay thế các công cụ** bằng những công cụ phù hợp với thanh toán: `get_subscription_status`, `get_invoice` và `issue_credit` (các khoản tín dụng trên $50 cần được con người phê duyệt).
+2. **Thêm ba tài liệu RAG** đề cập đến chính sách hoàn tiền, chu kỳ thanh toán và chính sách hủy của công ty.
+3. **Mở rộng tập đánh giá** lên ít nhất tám trường hợp, trong đó có ít nhất hai trường hợp *cần* kích hoạt quy trình phê duyệt của con người, đồng thời xác nhận rằng cổng đánh giá của bạn cho kết quả đạt hoặc không đạt chính xác.
+4. **Thêm một báo cáo chi phí**: sau khi chạy mười truy vấn hỗn hợp qua tác tử, hãy in số lượng truy vấn được gửi đến mô hình nhỏ, số lượng được gửi đến mô hình lớn và số lượng được phục vụ từ bộ nhớ đệm.
 
-Viết một đoạn văn ngắn (trong ô markdown) giải thích luật định tuyến mô hình bạn chọn và cách bạn xác thực nó với lưu lượng thực. Không có câu trả lời đúng duy nhất — bạn được đánh giá dựa trên việc các mối quan ngại sản xuất được liên kết đồng bộ.
+Viết một đoạn văn ngắn (trong ô markdown) giải thích quy tắc định tuyến mô hình bạn đã chọn và cách bạn sẽ xác thực quy tắc đó bằng lưu lượng thực tế. Không có câu trả lời duy nhất đúng — bạn sẽ được đánh giá dựa trên việc các mối quan tâm về môi trường thực tế được kết nối với nhau một cách mạch lạc hay không.
 
 ## Tóm tắt
 
-Trong bài học này, bạn đã chuyển một đại lý từ nguyên mẫu sang sản xuất với Microsoft Foundry:
+Trong bài học này, bạn đã chuyển một tác tử từ giai đoạn nguyên mẫu sang môi trường thực tế bằng Microsoft Foundry:
 
-- Việc chuyển sang sản xuất chủ yếu là về **khung vận hành** xung quanh mô hình — lưu trữ, định danh, trạng thái, xử lý lỗi, chi phí, chất lượng, và niềm tin.
-- Bạn đã học ba **mẫu triển khai** — lưu trữ phía khách, Đại lý được lưu trữ, và Quy trình Đại lý — và khi nào dùng từng loại.
-- Bạn đã đi qua **vòng đời đại lý**, nơi đánh giá ngoại tuyến **đóng vai trò cổng phát hành** và quan sát trực tuyến giúp đưa lỗi trở lại tập kiểm thử.
-- Bạn đã áp dụng **chiến lược mở rộng** — thiết kế không trạng thái, định tuyến mô hình, bộ nhớ đệm, và đồng thời giới hạn — và liên kết chúng với **tối ưu chi phí**.
-- Bạn đã kết nối **kiểm soát doanh nghiệp**: RBAC, phê duyệt người dùng can thiệp, và tích hợp MCP an toàn trong sản xuất.
-- Bạn đã xây dựng một **đại lý hỗ trợ khách hàng sẵn sàng sản xuất** liên kết tất cả các mối quan ngại này thành mã có thể chạy được.
+- Bước chuyển sang môi trường thực tế chủ yếu là xây dựng **bộ khung vận hành** xung quanh mô hình — lưu trữ, danh tính, trạng thái, xử lý lỗi, chi phí, chất lượng và độ tin cậy.
+- Bạn đã tìm hiểu ba **mô hình triển khai** — lưu trữ phía máy khách, Hosted Agents và Agent Workflows — cũng như thời điểm phù hợp để dùng từng mô hình.
+- Bạn đã tìm hiểu **vòng đời tác tử**, trong đó **đánh giá ngoại tuyến đóng vai trò cổng phát hành** và khả năng quan sát trực tuyến đưa các lỗi trở lại bộ kiểm thử.
+- Bạn đã áp dụng **các chiến lược mở rộng quy mô** — thiết kế không lưu trạng thái, định tuyến mô hình, lưu vào bộ nhớ đệm và giới hạn đồng thời — đồng thời kết nối chúng với **tối ưu hóa chi phí**.
+- Bạn đã tích hợp **các biện pháp kiểm soát cho doanh nghiệp**: RBAC, phê duyệt có sự tham gia của con người và tích hợp MCP an toàn cho môi trường thực tế.
+- Bạn đã xây dựng một **tác tử hỗ trợ khách hàng sẵn sàng cho môi trường thực tế**, kết nối tất cả những mối quan tâm này trong mã có thể chạy được.
 
-Bài học tiếp theo sẽ đi theo chiều ngược lại: thay vì mở rộng đại lý lên đám mây, bạn sẽ đưa chúng *xuống* một máy phát triển đơn và chạy hoàn toàn cục bộ.
+Bài học tiếp theo sẽ đi theo hành trình ngược lại: thay vì mở rộng tác tử lên đám mây, bạn sẽ đưa chúng *xuống* một máy tính duy nhất dành cho nhà phát triển và chạy hoàn toàn cục bộ.
 
 ## Tài nguyên bổ sung
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Tài liệu Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Tổng quan Dịch vụ Đại lý Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Khung Đại lý Microsoft</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Bộ định tuyến Mô hình trong Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Tài liệu Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Tổng quan về Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router trong Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
-- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">Hành động GitHub Kiểm tra Khói AI</a>
+- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">GitHub Action AI Smoke Test</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Giao thức Ngữ cảnh Mô hình (MCP)</a>
 
 ## Bài học trước
 
-[Xây dựng Đại lý Sử dụng Máy tính (CUA)](../15-browser-use/README.md)
+[Xây dựng tác tử điều khiển máy tính (CUA)](../15-browser-use/README.md)
 
 ## Bài học tiếp theo
 
-[Tạo Đại lý AI Cục bộ](../17-creating-local-ai-agents/README.md)
+[Tạo tác tử AI cục bộ](../17-creating-local-ai-agents/README.md)
 
 ---
 

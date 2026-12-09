@@ -1,135 +1,124 @@
-# 🔍 RAG Doanh nghiệp với Microsoft Foundry (.NET)
+# 🔍 RAG doanh nghiệp với Microsoft Foundry (.NET)
 
-## 📋 Mục Tiêu Học Tập
+## 📋 Mục tiêu học tập
 
-Sổ tay này trình bày cách xây dựng các hệ thống Tăng cường Truy xuất Thông tin (RAG) cấp doanh nghiệp sử dụng Microsoft Agent Framework trong .NET với Microsoft Foundry. Bạn sẽ học cách tạo các agent sẵn sàng sản xuất có thể tìm kiếm qua tài liệu và cung cấp câu trả lời chính xác, có ngữ cảnh với bảo mật và khả năng mở rộng cấp doanh nghiệp.
+Sử dụng Microsoft Agent Framework và một tác tử Microsoft Foundry đã tạo phiên bản để trả lời câu hỏi về bảo hiểm du lịch từ `document.md` được cung cấp.
 
-**Các Khả Năng RAG Doanh Nghiệp Bạn Sẽ Xây Dựng:**
-- 📚 **Trí Thông Minh Tài Liệu**: Xử lý tài liệu nâng cao với dịch vụ Azure AI
-- 🔍 **Tìm Kiếm Ngữ Nghĩa**: Tìm kiếm vector hiệu năng cao với các tính năng doanh nghiệp
-- 🛡️ **Tích Hợp Bảo Mật**: Truy cập dựa trên vai trò và các mô hình bảo vệ dữ liệu
-- 🏢 **Kiến Trúc Có Thể Mở Rộng**: Hệ thống RAG sẵn sàng sản xuất với giám sát
+- Tải tài liệu lên và chờ tài liệu hoàn tất lập chỉ mục trong kho vectơ.
+- Cấp cho tác tử công cụ File Search được giới hạn trong kho đó.
+- Yêu cầu câu trả lời có trích dẫn. Thử một câu hỏi không liên quan để xem tác tử có làm theo chỉ dẫn từ chối hay không.
+- Xóa tệp đã tải lên, kho và phiên bản tác tử sau bài thực hành.
 
-## 🎯 Kiến Trúc RAG Doanh Nghiệp
+## 🎯 Kiến trúc RAG doanh nghiệp
 
-### Các Thành Phần Cốt Lõi Doanh Nghiệp
-- **Microsoft Foundry**: Nền tảng AI doanh nghiệp được quản lý với bảo mật và tuân thủ
-- **Agents Bền Vững**: Agents có trạng thái với lịch sử hội thoại và quản lý ngữ cảnh
-- **Quản Lý Kho Vector**: Đánh chỉ mục và truy xuất tài liệu cấp doanh nghiệp
-- **Tích Hợp Định Danh**: Xác thực Azure AD và kiểm soát truy cập dựa trên vai trò
+### Các thành phần cốt lõi dành cho doanh nghiệp
+- **Microsoft Foundry**: Nền tảng AI doanh nghiệp được quản lý, tích hợp bảo mật và tuân thủ
+- **Tác tử có phiên bản**: Định nghĩa tác tử Foundry theo kiểu khai báo liên kết File Search với kho vectơ của lượt chạy này
+- **Quản lý kho vectơ**: Lập chỉ mục và truy xuất tài liệu cấp doanh nghiệp
+- **Tích hợp danh tính**: Xác thực Microsoft Entra ID và kiểm soát truy cập dựa trên vai trò
 
-### Lợi Ích .NET Doanh Nghiệp
-- **An Toàn Kiểu Dữ Liệu**: Xác thực lúc biên dịch cho các thao tác và cấu trúc dữ liệu RAG
-- **Hiệu Năng Bất Đồng Bộ**: Xử lý tài liệu và tìm kiếm không chặn
-- **Quản Lý Bộ Nhớ**: Sử dụng hiệu quả tài nguyên cho bộ sưu tập tài liệu lớn
-- **Mô Hình Tích Hợp**: Tích hợp dịch vụ Azure gốc với dependency injection
+### Lợi ích doanh nghiệp của .NET
+- **An toàn kiểu**: Kiểm tra xác thực lúc biên dịch cho các thao tác RAG và cấu trúc dữ liệu
+- **Hiệu năng bất đồng bộ**: Xử lý tài liệu và thao tác tìm kiếm không chặn
+- **Quản lý bộ nhớ**: Sử dụng tài nguyên hiệu quả cho các tập hợp tài liệu lớn
+- **Mẫu tích hợp**: Tích hợp dịch vụ Azure nguyên bản với tiêm phụ thuộc
 
-## 🏗️ Kiến Trúc Kỹ Thuật
+## 🏗️ Kiến trúc kỹ thuật
 
-### Chu Trình RAG Doanh Nghiệp
+### Quy trình RAG doanh nghiệp
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Các Thành Phần .NET Cốt Lõi
-- **Azure.AI.Agents.Persistent**: Quản lý agents doanh nghiệp với lưu trạng thái
-- **Azure.Identity**: Xác thực tích hợp để truy cập dịch vụ Azure an toàn
-- **Microsoft.Agents.AI.AzureAI**: Triển khai framework agent tối ưu cho Azure
-- **System.Linq.Async**: Các thao tác LINQ bất đồng bộ hiệu năng cao
+### Các thành phần cốt lõi của .NET
+- **Azure.AI.Projects**: Tạo tác tử có phiên bản và nhận các ứng dụng khách tệp, kho vectơ và Responses trong phạm vi dự án.
+- **Azure.Identity**: Sử dụng `AzureCliCredential` sau `az login`.
+- **Microsoft Agent Framework**: Chuyển đổi ứng dụng khách Responses gắn với phiên bản thành một `AIAgent` và đặt câu hỏi trong một `AgentSession`.
 
-## 🔧 Tính Năng & Lợi Ích Doanh Nghiệp
+## 🔧 Tính năng và lợi ích dành cho doanh nghiệp
 
-### Bảo Mật & Tuân Thủ
-- **Tích Hợp Azure AD**: Quản lý định danh và xác thực doanh nghiệp
-- **Truy Cập Dựa Trên Vai Trò**: Phân quyền truy cập và thao tác trên tài liệu chi tiết
-- **Bảo Vệ Dữ Liệu**: Mã hóa khi lưu và truyền tài liệu nhạy cảm
-- **Ghi Nhật Ký Kiểm Toán**: Theo dõi hoạt động toàn diện để đáp ứng yêu cầu tuân thủ
+Các phần về bảo mật, khả năng mở rộng và triển khai mô tả những điều cần cân nhắc khi mở rộng mẫu này, chứ không phải các biện pháp kiểm soát được bản minh họa triển khai.
 
-### Hiệu Năng & Khả Năng Mở Rộng
-- **Quản Lý Kết Nối**: Quản lý kết nối dịch vụ Azure hiệu quả
-- **Xử Lý Bất Đồng Bộ**: Các thao tác không chặn cho các kịch bản băng thông cao
-- **Chiến Lược Bộ Đệm**: Bộ đệm thông minh cho tài liệu truy cập thường xuyên
-- **Cân Bằng Tải**: Xử lý phân tán cho triển khai quy mô lớn
+### Bảo mật và tuân thủ
+- **Tích hợp Microsoft Entra ID**: Quản lý và xác thực danh tính doanh nghiệp
+- **Truy cập dựa trên vai trò**: Quyền chi tiết đối với hoạt động và quyền truy cập tài liệu
+- **Bảo vệ dữ liệu**: Mã hóa dữ liệu nhạy cảm khi lưu trữ và truyền tải
+- **Ghi nhật ký kiểm tra**: Theo dõi hoạt động toàn diện để đáp ứng yêu cầu tuân thủ
 
-### Quản Lý & Giám Sát
-- **Kiểm Tra Sức Khỏe**: Giám sát tích hợp cho các thành phần hệ thống RAG
-- **Chỉ Số Hiệu Năng**: Phân tích chi tiết về chất lượng tìm kiếm và thời gian phản hồi
-- **Xử Lý Lỗi**: Quản lý ngoại lệ toàn diện với chính sách thử lại
-- **Quản Lý Cấu Hình**: Cài đặt theo môi trường kèm xác thực
+### Hiệu năng và khả năng mở rộng
+- **Gộp kết nối**: Quản lý kết nối dịch vụ Azure hiệu quả
+- **Xử lý bất đồng bộ**: Các thao tác không chặn cho những tình huống cần thông lượng cao
+- **Chiến lược bộ nhớ đệm**: Bộ nhớ đệm thông minh cho tài liệu được truy cập thường xuyên
+- **Cân bằng tải**: Xử lý phân tán cho các triển khai quy mô lớn
 
-## ⚙️ Điều Kiện & Thiết Lập
+### Quản lý và giám sát
+- **Kiểm tra tình trạng**: Giám sát tích hợp sẵn cho các thành phần hệ thống RAG
+- **Số liệu hiệu năng**: Phân tích chi tiết chất lượng tìm kiếm và thời gian phản hồi
+- **Xử lý lỗi**: Quản lý ngoại lệ toàn diện cùng chính sách thử lại
+- **Quản lý cấu hình**: Cài đặt riêng theo môi trường cùng bước xác thực
 
-**Môi Trường Phát Triển:**
-- .NET 9.0 SDK trở lên
-- Visual Studio 2022 hoặc VS Code với phần mở rộng C#
-- Azure subscription có quyền truy cập Microsoft Foundry
+## ⚙️ Điều kiện tiên quyết và thiết lập
 
-**Gói NuGet Yêu Cầu:**
+Chạy từ `05-agentic-rag/code_samples` để `document.md` được phân giải. Sử dụng nhân C# (.NET Interactive) cho sổ ghi chép. Các gói SDK được ghim phiên bản đánh dấu một số kiểu Responses và công cụ là thử nghiệm; các ví dụ chủ động cho phép những chẩn đoán đó.
+
+**Môi trường phát triển:**
+- .NET 10 SDK trở lên
+- Visual Studio có hỗ trợ .NET 10 hoặc VS Code với phần mở rộng C#
+- Gói đăng ký Azure có quyền truy cập Microsoft Foundry
+
+**Các gói NuGet bắt buộc:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Thiết Lập Xác Thực Azure:**
-```bash
-# Cài đặt Azure CLI và xác thực
-az login
-az account set --subscription "your-subscription-id"
+**Môi trường và quyền:** Đăng nhập bằng `az login`. Danh tính của bạn cần có vai trò **Foundry User** trong dự án để tạo phiên bản tác tử và sử dụng File Search. Làm theo [Thiết lập khóa học](../../00-course-setup/README.md) để xác minh quyền truy cập dự án. Đặt các biến shell này hoặc đưa chúng vào tệp `.env` không được theo dõi:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Cấu Hình Môi Trường:**
-* Cấu hình Microsoft Foundry (tự động qua Azure CLI)
-* Đảm bảo bạn đã xác thực vào subscription Azure chính xác
+Mô hình triển khai phải hỗ trợ Responses và File Search. Ứng dụng chỉ tải lên `document.md` được cung cấp, chờ lập chỉ mục, sau đó truy vấn phiên bản mà ứng dụng đã tạo. Ứng dụng cố gắng xóa phiên bản đó, kho vectơ và tệp đã tải lên trong `finally`. Nếu lượt chạy bị gián đoạn, hãy kiểm tra dự án để tìm các tài nguyên còn sót lại.
 
-## 📊 Các Mô Hình RAG Doanh Nghiệp
+## 📊 Các mẫu RAG doanh nghiệp
 
-### Mô Hình Quản Lý Tài Liệu
-- **Tải Lên Hàng Loạt**: Xử lý hiệu quả bộ sưu tập tài liệu lớn
-- **Cập Nhật Từng Phần**: Thêm và chỉnh sửa tài liệu theo thời gian thực
-- **Kiểm Soát Phiên Bản**: Phiên bản hóa tài liệu và theo dõi thay đổi
-- **Quản Lý Metadata**: Thuộc tính phong phú và phân loại tài liệu
+### Mẫu quản lý tài liệu
+- **Tải lên hàng loạt**: Xử lý hiệu quả các tập hợp tài liệu lớn
+- **Cập nhật tăng dần**: Thêm và sửa đổi tài liệu theo thời gian thực
+- **Kiểm soát phiên bản**: Quản lý phiên bản tài liệu và theo dõi thay đổi
+- **Quản lý siêu dữ liệu**: Thuộc tính và hệ thống phân loại tài liệu phong phú
 
-### Mô Hình Tìm Kiếm & Truy Xuất
-- **Tìm Kiếm Lai**: Kết hợp tìm kiếm ngữ nghĩa và từ khóa cho kết quả tối ưu
-- **Tìm Kiếm Phân Lọc Đa Chiều**: Lọc và phân loại đa chiều
-- **Tùy Chỉnh Độ Liên Quan**: Thuật toán điểm hóa tùy chỉnh cho nhu cầu đặc thù
-- **Xếp Hạng Kết Quả**: Xếp hạng nâng cao tích hợp logic kinh doanh
+### Mẫu tìm kiếm và truy xuất
+- **Tìm kiếm kết hợp**: Kết hợp tìm kiếm ngữ nghĩa và từ khóa để có kết quả tối ưu
+- **Tìm kiếm theo khía cạnh**: Lọc và phân loại theo nhiều chiều
+- **Tinh chỉnh mức độ liên quan**: Thuật toán chấm điểm tùy chỉnh cho các nhu cầu đặc thù theo lĩnh vực
+- **Xếp hạng kết quả**: Xếp hạng nâng cao tích hợp logic nghiệp vụ
 
-### Mô Hình Bảo Mật
-- **Bảo Mật Cấp Tài Liệu**: Kiểm soát truy cập chi tiết theo từng tài liệu
-- **Phân Loại Dữ Liệu**: Gắn nhãn nhạy cảm và bảo vệ tự động
-- **Dấu Vết Kiểm Toán**: Ghi nhật ký đầy đủ các thao tác RAG
-- **Bảo Vệ Quyền Riêng Tư**: Phát hiện và làm mờ thông tin nhận dạng cá nhân (PII)
+### Mẫu bảo mật
+- **Bảo mật cấp tài liệu**: Kiểm soát truy cập chi tiết cho từng tài liệu
+- **Phân loại dữ liệu**: Tự động gắn nhãn và bảo vệ dữ liệu nhạy cảm
+- **Nhật ký kiểm tra**: Ghi nhật ký toàn diện mọi thao tác RAG
+- **Bảo vệ quyền riêng tư**: Khả năng phát hiện và che thông tin nhận dạng cá nhân
 
-## 🔒 Tính Năng Bảo Mật Doanh Nghiệp
+## 🔒 Tính năng bảo mật doanh nghiệp
 
-### Xác Thực & Ủy Quyền
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
+### Xác thực và ủy quyền
+`AIProjectClient` sử dụng danh tính Azure CLI của bạn. Việc chỉ định vai trò trong dự án, chứ không phải chỉ dẫn trong lời nhắc, quyết định ai có thể tạo tác tử hoặc đọc các tệp đã tải lên.
 
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### Bảo vệ dữ liệu
+- **Mã hóa**: Mã hóa đầu cuối cho tài liệu và chỉ mục tìm kiếm
+- **Kiểm soát truy cập**: Tích hợp Microsoft Entra ID để quản lý quyền của người dùng và nhóm
+- **Lưu trú dữ liệu**: Kiểm soát vị trí địa lý của dữ liệu để đáp ứng yêu cầu tuân thủ
+- **Sao lưu và khôi phục**: Khả năng sao lưu tự động và khôi phục sau thảm họa
 
-### Bảo Vệ Dữ Liệu
-- **Mã Hóa**: Mã hóa đầu cuối cho tài liệu và chỉ mục tìm kiếm
-- **Kiểm Soát Truy Cập**: Tích hợp Azure AD cho quyền người dùng và nhóm
-- **Dữ Liệu Lưu Trú**: Kiểm soát vị trí địa lý dữ liệu để tuân thủ
-- **Sao Lưu & Khôi Phục**: Khả năng sao lưu tự động và phục hồi thảm họa
+## 📈 Tối ưu hóa hiệu năng
 
-## 📈 Tối Ưu Hiệu Năng
-
-### Mô Hình Xử Lý Bất Đồng Bộ
+### Mẫu xử lý bất đồng bộ
 ```csharp
 // Efficient async document processing
 await foreach (var document in documentStream.AsAsyncEnumerable())
@@ -138,82 +127,82 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 }
 ```
 
-### Quản Lý Bộ Nhớ
-- **Xử Lý Streaming**: Xử lý tài liệu lớn mà không gặp vấn đề bộ nhớ
-- **Tái Sử Dụng Tài Nguyên**: Tái sử dụng hiệu quả tài nguyên đắt tiền
-- **Thu Gom Rác**: Mô hình cấp phát bộ nhớ tối ưu
-- **Quản Lý Kết Nối**: Vòng đời kết nối dịch vụ Azure đúng cách
+### Quản lý bộ nhớ
+- **Xử lý theo luồng**: Xử lý tài liệu lớn mà không gặp vấn đề về bộ nhớ
+- **Gộp tài nguyên**: Tái sử dụng hiệu quả các tài nguyên tốn kém
+- **Thu gom rác**: Các mẫu cấp phát bộ nhớ được tối ưu hóa
+- **Quản lý kết nối**: Quản lý vòng đời kết nối dịch vụ Azure đúng cách
 
-### Chiến Lược Bộ Đệm
-- **Bộ Đệm Truy Vấn**: Bộ đệm các truy vấn thực thi thường xuyên
-- **Bộ Đệm Tài Liệu**: Bộ đệm trong bộ nhớ cho tài liệu nóng
-- **Bộ Đệm Chỉ Mục**: Tối ưu bộ đệm vector index
-- **Bộ Đệm Kết Quả**: Bộ đệm thông minh cho phản hồi được tạo
+### Chiến lược bộ nhớ đệm
+- **Bộ nhớ đệm truy vấn**: Lưu bộ nhớ đệm cho các lượt tìm kiếm được thực hiện thường xuyên
+- **Bộ nhớ đệm tài liệu**: Lưu tài liệu thường dùng trong bộ nhớ
+- **Bộ nhớ đệm chỉ mục**: Lưu bộ nhớ đệm chỉ mục vectơ theo cách tối ưu
+- **Bộ nhớ đệm kết quả**: Lưu bộ nhớ đệm thông minh cho các phản hồi được tạo
 
-## 📊 Các Trường Hợp Sử Dụng Doanh Nghiệp
+## 📊 Các trường hợp sử dụng RAG doanh nghiệp
 
-### Quản Lý Kiến Thức
-- **Wiki Doanh Nghiệp**: Tìm kiếm thông minh qua các cơ sở kiến thức công ty
-- **Chính Sách & Thủ Tục**: Hướng dẫn tuân thủ và thủ tục tự động
-- **Tài Liệu Đào Tạo**: Hỗ trợ học tập và phát triển thông minh
-- **Cơ Sở Dữ Liệu Nghiên Cứu**: Hệ thống phân tích bài báo học thuật và nghiên cứu
+### Quản lý tri thức
+- **Wiki doanh nghiệp**: Tìm kiếm thông minh trên các kho tri thức của công ty
+- **Chính sách và quy trình**: Hướng dẫn tự động về tuân thủ và quy trình
+- **Tài liệu đào tạo**: Hỗ trợ học tập và phát triển thông minh
+- **Cơ sở dữ liệu nghiên cứu**: Hệ thống phân tích bài báo học thuật và nghiên cứu
 
-### Hỗ Trợ Khách Hàng
-- **Cơ Sở Kiến Thức Hỗ Trợ**: Phản hồi dịch vụ khách hàng tự động
-- **Tài Liệu Sản Phẩm**: Truy xuất thông tin sản phẩm thông minh
-- **Hướng Dẫn Khắc Phục Sự Cố**: Hỗ trợ giải quyết vấn đề theo ngữ cảnh
-- **Hệ Thống FAQ**: Tạo FAQ động từ bộ sưu tập tài liệu
+### Hỗ trợ khách hàng
+- **Cơ sở tri thức hỗ trợ**: Tự động tạo phản hồi dịch vụ khách hàng
+- **Tài liệu sản phẩm**: Truy xuất thông tin sản phẩm thông minh
+- **Hướng dẫn khắc phục sự cố**: Hỗ trợ giải quyết vấn đề theo ngữ cảnh
+- **Hệ thống FAQ**: Tạo FAQ linh hoạt từ các tập hợp tài liệu
 
-### Tuân Thủ Quy Định
-- **Phân Tích Tài Liệu Pháp Lý**: Trí tuệ hợp đồng và tài liệu pháp lý
-- **Giám Sát Tuân Thủ**: Kiểm tra tự động tuân thủ quy định
-- **Đánh Giá Rủi Ro**: Phân tích và báo cáo rủi ro dựa trên tài liệu
-- **Hỗ Trợ Kiểm Toán**: Tìm kiếm tài liệu thông minh cho kiểm toán
+### Tuân thủ quy định
+- **Phân tích tài liệu pháp lý**: Khai thác thông tin từ hợp đồng và tài liệu pháp lý
+- **Giám sát tuân thủ**: Tự động kiểm tra tuân thủ quy định
+- **Đánh giá rủi ro**: Phân tích và báo cáo rủi ro dựa trên tài liệu
+- **Hỗ trợ kiểm toán**: Tìm kiếm tài liệu thông minh phục vụ kiểm toán
 
-## 🚀 Triển Khai Sản Xuất
+## 🚀 Triển khai sản xuất
 
-### Giám Sát & Quan Sát
-- **Application Insights**: Thu thập dữ liệu và giám sát hiệu năng chi tiết
-- **Chỉ Số Tùy Chỉnh**: Theo dõi KPI và cảnh báo theo nghiệp vụ
-- **Phân Tích Phân Tán**: Theo dõi yêu cầu đầu-cuối qua các dịch vụ
-- **Bảng Điều Khiển Sức Khỏe**: Hiển thị trạng thái và hiệu năng hệ thống theo thời gian thực
+### Giám sát và khả năng quan sát
+- **Application Insights**: Đo từ xa chi tiết và giám sát hiệu năng
+- **Số liệu tùy chỉnh**: Theo dõi KPI và cảnh báo theo nhu cầu nghiệp vụ
+- **Theo dõi phân tán**: Theo dõi yêu cầu đầu cuối trên nhiều dịch vụ
+- **Bảng điều khiển tình trạng**: Trực quan hóa tình trạng và hiệu năng hệ thống theo thời gian thực
 
-### Khả Năng Mở Rộng & Độ Tin Cậy
-- **Tự Động Mở Rộng**: Mở rộng tự động dựa trên tải và chỉ số hiệu năng
-- **Sẵn Sàng Cao**: Triển khai đa vùng với khả năng chuyển đổi khi lỗi
-- **Kiểm Tra Tải**: Xác nhận hiệu năng dưới điều kiện tải doanh nghiệp
-- **Khôi Phục Thảm Họa**: Quy trình sao lưu và phục hồi tự động
+### Khả năng mở rộng và độ tin cậy
+- **Tự động mở rộng**: Tự động điều chỉnh quy mô dựa trên tải và số liệu hiệu năng
+- **Tính sẵn sàng cao**: Triển khai nhiều vùng cùng khả năng chuyển đổi dự phòng
+- **Kiểm thử tải**: Xác thực hiệu năng trong điều kiện tải doanh nghiệp
+- **Khôi phục sau thảm họa**: Quy trình sao lưu và khôi phục tự động
 
-Sẵn sàng xây dựng hệ thống RAG cấp doanh nghiệp có khả năng xử lý tài liệu nhạy cảm ở quy mô lớn? Hãy cùng kiến trúc các hệ thống kiến thức thông minh cho doanh nghiệp! 🏢📖✨
+Sẵn sàng xây dựng hệ thống RAG cấp doanh nghiệp có thể xử lý tài liệu nhạy cảm ở quy mô lớn chưa? Hãy cùng thiết kế các hệ thống tri thức thông minh cho doanh nghiệp! 🏢📖✨
 
-## Triển Khai Mã Nguồn
+## Triển khai mã
 
-Mẫu mã nguồn hoàn chỉnh cho bài học này có trong `05-dotnet-agent-framework.cs`.
+[Phiên bản sổ ghi chép](./05-dotnet-agent-framework.ipynb) · [Ứng dụng dựa trên tệp](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 Để chạy ví dụ:
 
 ```bash
-# Làm cho script có thể thực thi (Linux/macOS)
+# Make the script executable (Linux/macOS)
 chmod +x 05-dotnet-agent-framework.cs
 
-# Chạy ứng dụng .NET Single File
+# Run the .NET Single File App
 ./05-dotnet-agent-framework.cs
 ```
 
-Hoặc dùng lệnh `dotnet run` trực tiếp:
+Hoặc sử dụng trực tiếp `dotnet run`:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-Mã nguồn minh họa:
+Mã minh họa:
 
-1. **Cài Đặt Gói**: Cài đặt các gói NuGet cần thiết cho Azure AI Agents
-2. **Cấu Hình Môi Trường**: Tải endpoint và thiết lập mô hình Microsoft Foundry
-3. **Tải Lên Tài Liệu**: Tải tài liệu cho xử lý RAG
-4. **Tạo Kho Vector**: Tạo kho vector cho tìm kiếm ngữ nghĩa
-5. **Cấu Hình Agent**: Thiết lập agent AI có khả năng tìm kiếm file
-6. **Thực Thi Truy Vấn**: Thực thi truy vấn trên tài liệu đã tải lên
+1. **Cài đặt gói**: Cài đặt các gói NuGet cần thiết cho Azure AI Agents
+2. **Cấu hình môi trường**: Tải cài đặt điểm cuối và mô hình Microsoft Foundry
+3. **Tải tài liệu lên**: Tải tài liệu lên để xử lý RAG
+4. **Tạo kho vectơ**: Tạo kho vectơ để tìm kiếm ngữ nghĩa
+5. **Cấu hình tác tử**: Thiết lập tác tử AI có khả năng tìm kiếm tệp
+6. **Thực thi truy vấn**: Chạy truy vấn trên tài liệu đã tải lên
 
 ---
 

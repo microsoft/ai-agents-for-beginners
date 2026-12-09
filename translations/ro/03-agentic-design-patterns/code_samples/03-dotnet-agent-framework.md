@@ -1,151 +1,153 @@
-# 🎨 Tipare de Proiectare Agentice cu Azure OpenAI (Responses API) (.NET)
+# 🎨 Modele de proiectare agentică cu Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Obiective de Învățare
+## 📋 Obiective de învățare
 
-Acest exemplu demonstrează tipare de proiectare la nivel enterprise pentru construirea de agenți inteligenți folosind Microsoft Agent Framework în .NET cu integrarea Azure OpenAI (Responses API). Veți învăța tipare profesionale și abordări arhitecturale care fac agenții pregătiți pentru producție, ușor de întreținut și scalabili.
+Acest exemplu demonstrează modele de proiectare la nivel de întreprindere pentru crearea agenților inteligenți folosind Microsoft Agent Framework în .NET, cu integrare Microsoft Foundry (Responses API). Veți învăța modele profesionale și abordări arhitecturale care fac agenții pregătiți pentru producție, ușor de întreținut și scalabili.
 
-### Tipare de Proiectare Enterprise
+### Modele de proiectare pentru întreprinderi
 
-- 🏭 **Factory Pattern**: Crearea standardizată a agenților cu injecție de dependență
-- 🔧 **Builder Pattern**: Configurare și setup fluent al agentului
-- 🧵 **Tipare Thread-Safe**: Management concurent al conversațiilor
-- 📋 **Repository Pattern**: Management organizat al uneltelor și capabilităților
+- 🏭 **Model Fabrică**: Crearea standardizată a agenților cu injectarea dependențelor
+- 🔧 **Model Constructor**: Configurarea și configurarea fluentă a agenților
+- 🧵 **Modele sigure pentru fire de execuție**: Gestionarea concurentă a conversațiilor
+- 📋 **Model Depozit**: Gestionarea organizată a instrumentelor și capabilităților
 
-## 🎯 Beneficii Arhitecturale Specifice .NET
+## 🎯 Beneficiile arhitecturale specifice .NET
 
-### Funcționalități Enterprise
+### Funcționalități pentru întreprinderi
 
-- **Tipare puternice**: Validare la compilare și asistență IntelliSense
-- **Dependență prin Injecție**: Integrare nativă a containerului DI
-- **Managementul Configurației**: Pattern-uri IConfiguration și Options
-- **Async/Await**: Suport nativ pentru programare asincronă
+- **Tipizare strictă**: Validare la momentul compilării și suport IntelliSense
+- **Injectarea dependențelor**: Integrare cu containerul DI încorporat
+- **Gestionarea configurației**: Modelele IConfiguration și Options
+- **Async/Await**: Suport de primă clasă pentru programarea asincronă
 
-### Tipare pregătite pentru Producție
+### Modele pregătite pentru producție
 
-- **Integrare Logging**: Suport pentru ILogger și logging structurat
-- **Health Checks**: Monitorizare și diagnosticare integrate
-- **Validarea Configurației**: Tipare puternice cu adnotări de date
-- **Gestionarea Erorilor**: Management structurat al excepțiilor
+- **Integrarea jurnalizării**: Suport pentru ILogger și jurnalizare structurată
+- **Verificări de integritate**: Monitorizare și diagnosticare încorporate
+- **Validarea configurației**: Tipizare strictă cu adnotări de date
+- **Gestionarea erorilor**: Gestionarea structurată a excepțiilor
 
-## 🔧 Arhitectură Tehnică
+## 🔧 Arhitectura tehnică
 
-### Componente Cheie .NET
+### Componente de bază .NET
 
-- **Microsoft.Extensions.AI**: Abstracții unificate pentru servicii AI
-- **Microsoft.Agents.AI**: Framework de orchestrare a agenților enterprise
-- **Azure OpenAI (Responses API)**: Tipare de client API de înaltă performanță
-- **Sistemul de Configurație**: appsettings.json și integrare de mediu
+- **Microsoft.Extensions.AI**: Abstracții unificate pentru serviciile AI
+- **Microsoft.Agents.AI**: Cadru de orchestrare a agenților pentru întreprinderi
+- **Microsoft Foundry (Responses API)**: Modele de client API de înaltă performanță
+- **Sistemul de configurare**: Integrare cu appsettings.json și mediul
 
-### Implementarea Tiparelor de Proiectare
+### Implementarea modelelor de proiectare
 
 ```mermaid
 graph LR
-    A[IServiceCollection] --> B[Constructor Agent]
-    B --> C[Configurare]
-    C --> D[Registrul Instrumentelor]
-    D --> E[Agent AI]
+    A[IServiceCollection] --> B[Agent Builder]
+    B --> C[Configuration]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
 
-## 🏗️ Tipare Enterprise Demonstrate
+## 🏗️ Modele pentru întreprinderi demonstrate
 
-### 1. **Tipare Creationale**
+### 1. **Modele de creare**
 
-- **Agent Factory**: Crearea centralizată a agenților cu configurare consistentă
-- **Builder Pattern**: API fluent pentru configurări complexe ale agentului
-- **Singleton Pattern**: Resurse partajate și managementul configurației
-- **Dependență prin Injecție**: Decuplare slabă și testabilitate
+- **Fabrică de agenți**: Crearea centralizată a agenților cu o configurare consecventă
+- **Model Constructor**: API fluent pentru configurarea complexă a agenților
+- **Model Singleton**: Resurse partajate și gestionarea configurației
+- **Injectarea dependențelor**: Cuplare redusă și testabilitate
 
-### 2. **Tipare Comportamentale**
+### 2. **Modele comportamentale**
 
-- **Strategy Pattern**: Strategii de execuție a uneltelor schimbabile
-- **Command Pattern**: Operațiuni agent encapsulate cu undo/redo
-- **Observer Pattern**: Management eveniment-driven al ciclului de viață al agentului
-- **Template Method**: Fluxuri de lucru standardizate pentru execuția agentului
+- **Model Strategie**: Strategii interschimbabile de executare a instrumentelor
+- **Model Comandă**: Operațiuni ale agenților încapsulate, cu anulare/refacere
+- **Model Observator**: Gestionarea ciclului de viață al agenților bazată pe evenimente
+- **Metodă șablon**: Fluxuri de lucru standardizate pentru executarea agenților
 
-### 3. **Tipare Structurale**
+### 3. **Modele structurale**
 
-- **Adapter Pattern**: Strat de integrare Azure OpenAI (Responses API)
-- **Decorator Pattern**: Îmbunătățirea capabilităților agentului
-- **Facade Pattern**: Interfețe simplificate pentru interacțiunea cu agentul
-- **Proxy Pattern**: Încărcare leneșă și caching pentru performanță
+- **Model Adaptor**: Strat de integrare Microsoft Foundry (Responses API)
+- **Model Decorator**: Îmbunătățirea capabilităților agenților
+- **Model Fațadă**: Interfețe simplificate de interacțiune cu agenții
+- **Model Proxy**: Încărcare leneșă și memorare în cache pentru performanță
 
-## 📚 Principii de Proiectare .NET
+## 📚 Principii de proiectare .NET
 
 ### Principiile SOLID
 
-- **Single Responsibility**: Fiecare componentă are un singur scop clar
-- **Open/Closed**: Extensibil fără modificări
-- **Liskov Substitution**: Implementări ale uneltelor bazate pe interfețe
-- **Interface Segregation**: Interfețe concentrate și coerente
-- **Dependency Inversion**: Dependență de abstractizări, nu de concreții
+- **Responsabilitate unică**: Fiecare componentă are un scop clar
+- **Deschis/închis**: Extensibil fără modificări
+- **Substituția Liskov**: Implementări ale instrumentelor bazate pe interfețe
+- **Segregarea interfețelor**: Interfețe axate și coerente
+- **Inversarea dependențelor**: Depindeți de abstracții, nu de implementări concrete
 
-### Arhitectură Curată
+### Arhitectură curată
 
-- **Layer-ul Domain**: Abstracții de bază ale agenților și uneltelor
-- **Layer-ul Aplicație**: Orchestrarea agenților și fluxurile de lucru
-- **Layer-ul Infrastructură**: Integrarea Azure OpenAI (Responses API) și servicii externe
-- **Layer-ul Prezentare**: Interacțiunea cu utilizatorul și formatarea răspunsurilor
+- **Stratul de domeniu**: Abstracții de bază pentru agenți și instrumente
+- **Stratul aplicației**: Orchestrarea agenților și fluxurile de lucru
+- **Stratul de infrastructură**: Integrarea Microsoft Foundry (Responses API) și servicii externe
+- **Stratul de prezentare**: Interacțiunea cu utilizatorul și formatarea răspunsurilor
 
-## 🔒 Considerații Enterprise
+## 🔒 Aspecte de luat în considerare pentru întreprinderi
 
 ### Securitate
 
-- **Managementul Credentialelor**: Gestionarea securizată a cheilor API cu IConfiguration
-- **Validarea Inputului**: Tipare puternice și validarea adnotărilor de date
-- **Sanitizarea Outputului**: Procesare și filtrare securizată a răspunsurilor
-- **Audit Logging**: Urmărirea completă a operațiunilor
+- **Gestionarea acreditărilor**: Gestionarea securizată a cheilor API cu IConfiguration
+- **Validarea intrărilor**: Tipizare strictă și validare cu adnotări de date
+- **Igienizarea ieșirilor**: Procesarea și filtrarea securizată a răspunsurilor
+- **Jurnalizare de audit**: Urmărire cuprinzătoare a operațiunilor
 
 ### Performanță
 
-- **Tipare Async**: Operațiuni I/O neblocante
-- **Connection Pooling**: Management eficient al clientului HTTP
-- **Caching**: Cache pentru răspunsuri pentru performanță îmbunătățită
-- **Managementul Resurselor**: Tipare corecte de eliberare și curățare
+- **Modele asincrone**: Operațiuni I/O neblocante
+- **Gruparea conexiunilor**: Gestionarea eficientă a clientului HTTP
+- **Memorare în cache**: Memorarea în cache a răspunsurilor pentru performanță îmbunătățită
+- **Gestionarea resurselor**: Tipare corecte de eliberare și curățare
 
 ### Scalabilitate
 
-- **Siguranța pe Thread-uri**: Suport pentru execuție concurentă a agenților
-- **Pooling de Resurse**: Utilizare eficientă a resurselor
-- **Managementul Încărcării**: Limitarea ratei și gestionarea presiunii inverse
-- **Monitorizare**: Metrici de performanță și verificări de sănătate
+- **Siguranța firelor de execuție**: Suport pentru executarea concurentă a agenților
+- **Gruparea resurselor**: Utilizarea eficientă a resurselor
+- **Gestionarea încărcării**: Limitarea ratei și gestionarea contrapresiunii
+- **Monitorizare**: Indicatori de performanță și verificări de integritate
 
-## 🚀 Implementare în Producție
+## 🚀 Implementarea în producție
 
-- **Managementul Configurației**: Setări specifice mediului
-- **Strategie de Logging**: Logging structurat cu ID-uri de corelare
-- **Gestionarea Erorilor**: Gestionare globală a excepțiilor cu recuperare adecvată
-- **Monitorizare**: Application insights și contoare de performanță
-- **Testare**: Teste unitare, teste de integrare și tipare pentru testare de încărcare
+- **Gestionarea configurației**: Setări specifice mediului
+- **Strategia de jurnalizare**: Jurnalizare structurată cu ID-uri de corelare
+- **Gestionarea erorilor**: Gestionarea globală a excepțiilor cu recuperare adecvată
+- **Monitorizare**: Application Insights și contoare de performanță
+- **Testare**: Teste unitare, teste de integrare și modele de testare a încărcării
 
-Pregătit să construiți agenți inteligenți la nivel enterprise cu .NET? Hai să arhitecturăm ceva robust! 🏢✨
+Sunteți gata să creați agenți inteligenți la nivel de întreprindere cu .NET? Haideți să proiectăm ceva robust! 🏢✨
 
-## 🚀 Începutul
+## 🚀 Primii pași
 
-### Precondiții
+Agenții din acest exemplu rulează în proces. Ei apelează API-ul Responses al proiectului pentru inferența modelului; nu sunt versiuni de agenți înregistrate în Foundry. Pachetele SDK fixate marchează unele tipuri Responses și de instrumente ca fiind experimentale; exemplele acceptă explicit aceste diagnostice.
 
-- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) sau versiune superioară
-- Un [abonament Azure](https://azure.microsoft.com/free/) cu o resursă Azure OpenAI și o implementare de model
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — autentificare cu `az login`
+### Cerințe preliminare
 
-### Variabile de Mediu Necesare
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) sau o versiune ulterioară
+- Un [abonament Azure](https://azure.microsoft.com/free/) cu un proiect Microsoft Foundry și o implementare de model compatibilă cu Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — conectați-vă cu `az login`
+
+### Variabile de mediu necesare
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Apoi autentifică-te pentru ca AzureCliCredential să poată obține un token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Apoi autentifică-te pentru ca AzureCliCredential să poată obține un token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Cod Exemplu
+### Codul exemplului
 
 Pentru a rula exemplul de cod,
 
@@ -155,130 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Sau folosind CLI dotnet:
+Sau folosind dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Vezi [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) pentru codul complet.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Consultați [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) pentru codul complet.
 
 ---
 

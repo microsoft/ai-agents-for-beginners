@@ -1,36 +1,37 @@
-# 🎯 การวางแผน & รูปแบบการออกแบบกับ Azure OpenAI (Responses API) (.NET)
+# 🎯 รูปแบบการวางแผนและการออกแบบด้วย Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 วัตถุประสงค์การเรียนรู้
 
-โน้ตบุ๊คนี้แสดงตัวอย่างรูปแบบการวางแผนและออกแบบระดับองค์กรสำหรับการสร้างเอเยนต์อัจฉริยะโดยใช้ Microsoft Agent Framework ใน .NET กับ Azure OpenAI (Responses API) คุณจะได้เรียนรู้วิธีสร้างเอเยนต์ที่สามารถแยกปัญหาที่ซับซ้อน วางแผนวิธีแก้ไขแบบหลายขั้นตอน และดำเนินการเวิร์กโฟลว์ชั้นสูงด้วยคุณสมบัติระดับองค์กรของ .NET
+โน้ตบุ๊กนี้สาธิตรูปแบบการวางแผนและการออกแบบระดับองค์กรสำหรับการสร้างเอเจนต์อัจฉริยะโดยใช้ Microsoft Agent Framework ใน .NET ร่วมกับ Microsoft Foundry (Responses API) คุณจะได้เรียนรู้วิธีสร้างเอเจนต์ที่สามารถแยกปัญหาซับซ้อนออกเป็นส่วนย่อย วางแผนวิธีแก้ปปัญหาหลายขั้นตอน และดำเนินเวิร์กโฟลว์ที่ซับซ้อนด้วยฟีเจอร์ระดับองค์กรของ .NET
 
-## ⚙️ ข้อกำหนดเบื้องต้น & การตั้งค่า
+## ⚙️ ข้อกำหนดเบื้องต้นและการตั้งค่า
+
+เอเจนต์ในตัวอย่างนี้ทำงานภายในกระบวนการเดียวกัน โดยเรียกใช้ Responses API ของโปรเจกต์เพื่ออนุมานผลลัพธ์จากโมเดล และไม่ได้ลงทะเบียนเป็นเวอร์ชันเอเจนต์ใน Foundry แพ็กเกจ SDK ที่กำหนดเวอร์ชันไว้ระบุว่าประเภท Responses และ tool บางประเภทเป็นฟีเจอร์ทดลอง ตัวอย่างต่าง ๆ จึงเลือกเปิดใช้การวินิจฉัยเหล่านั้นอย่างชัดเจน
 
 **สภาพแวดล้อมการพัฒนา:**
-- .NET 9.0 SDK หรือเวอร์ชันที่สูงกว่า
-- Visual Studio 2022 หรือ VS Code พร้อมส่วนขยาย C#
-- บัญชี Azure ที่มีทรัพยากร Azure OpenAI และการปรับใช้โมเดล
+- .NET 10 SDK หรือสูงกว่า
+- Visual Studio ที่รองรับ .NET 10 หรือ VS Code ที่มีส่วนขยาย C#
+- การสมัครใช้งาน Azure ที่มีโปรเจกต์ Microsoft Foundry และการปรับใช้โมเดลที่รองรับ Responses
 - Azure CLI — ลงชื่อเข้าใช้ด้วย `az login`
 
-**ไลบรารีที่ต้องติดตั้ง:**
+**การขึ้นต่อกันที่จำเป็น:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**การกำหนดค่าสภาพแวดล้อม (.env ไฟล์):**
+**การกำหนดค่าสภาพแวดล้อม (ไฟล์ .env):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## การรันโค้ด
+## การเรียกใช้โค้ด
 
-บทเรียนนี้รวมตัวอย่างการใช้งาน .NET Single File App วิธีรัน:
+บทเรียนนี้ประกอบด้วยการใช้งานแอป .NET แบบไฟล์เดียว หากต้องการเรียกใช้:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -46,21 +47,21 @@ chmod +x 07-dotnet-agent-framework.cs
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## การเขียนโค้ด
+## การใช้งานโค้ด
 
-รหัสโค้ดที่สมบูรณ์สามารถดูได้ที่ `07-dotnet-agent-framework.cs` ซึ่งแสดงตัวอย่าง:
+การใช้งานฉบับสมบูรณ์อยู่ใน `07-dotnet-agent-framework.cs` ซึ่งสาธิตสิ่งต่อไปนี้:
 
 - การโหลดการกำหนดค่าสภาพแวดล้อมด้วย DotNetEnv
-- การกำหนดค่า Azure OpenAI client และการสร้างเอเยนต์ AI ด้วย `GetChatClient().AsAIAgent()`
-- การกำหนดแบบจำลองข้อมูล (Plan และ TravelPlan) ด้วยการแปลงข้อมูล JSON
-- การสร้างเอเยนต์ AI ที่มีผลลัพธ์แบบมีโครงสร้างโดยใช้ JSON schema
-- การดำเนินการคำขอวางแผนที่มีการตอบกลับแบบ type-safe
+- การกำหนดค่าไคลเอ็นต์ Microsoft Foundry และการสร้างเอเจนต์ AI โดยใช้ `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- การกำหนดโมเดลข้อมูลแบบมีโครงสร้าง (Plan และ TravelPlan) พร้อมการซีเรียลไลซ์ JSON
+- การสร้างเอเจนต์ AI ที่ให้ผลลัพธ์แบบมีโครงสร้างโดยใช้ JSON schema
+- การดำเนินคำขอวางแผนพร้อมการตอบกลับที่ปลอดภัยต่อชนิดข้อมูล
 
-## แนวคิดหลัก
+## แนวคิดสำคัญ
 
-### การวางแผนแบบมีโครงสร้างด้วยแบบจำลองแบบ type-safe
+### การวางแผนแบบมีโครงสร้างด้วยโมเดลที่ปลอดภัยต่อชนิดข้อมูล
 
-เอเยนต์ใช้คลาส C# เพื่อกำหนดโครงสร้างของผลลัพธ์การวางแผน:
+เอเจนต์ใช้คลาส C# เพื่อกำหนดโครงสร้างของผลลัพธ์การวางแผน:
 
 ```csharp
 public class Plan
@@ -84,7 +85,7 @@ public class TravelPlan
 
 ### JSON Schema สำหรับผลลัพธ์แบบมีโครงสร้าง
 
-เอเยนต์ถูกกำหนดค่าให้ส่งคืนคำตอบที่ตรงตาม schema TravelPlan:
+เอเจนต์ได้รับการกำหนดค่าให้ส่งกลับการตอบกลับที่ตรงกับ schema ของ TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### คำแนะนำสำหรับเอเยนต์วางแผน
+### คำแนะนำสำหรับเอเจนต์วางแผน
 
-ตัววางแผนได้รับคำแนะนำการทำงานผ่าน `ChatOptions.Instructions` และใช้คำแนะนำเหล่านั้นในการมอบหมายงานย่อยให้กับเอเยนต์ในรายการด้านล่าง
+ตัววางแผนรับคำแนะนำการกำหนดเส้นทางผ่าน `ChatOptions.Instructions` และใช้คำแนะนำเหล่านั้นเพื่อมอบหมายงานย่อยให้กับเอเจนต์ที่ระบุไว้ด้านล่าง
 
 - FlightBooking: สำหรับจองเที่ยวบินและให้ข้อมูลเที่ยวบิน
 - HotelBooking: สำหรับจองโรงแรมและให้ข้อมูลโรงแรม
-- CarRental: สำหรับจองรถและให้ข้อมูลการเช่ารถ
+- CarRental: สำหรับจองรถยนต์และให้ข้อมูลการเช่ารถ
 - ActivitiesBooking: สำหรับจองกิจกรรมและให้ข้อมูลกิจกรรม
 - DestinationInfo: สำหรับให้ข้อมูลเกี่ยวกับจุดหมายปลายทาง
 - DefaultAgent: สำหรับจัดการคำขอทั่วไป
 
 ## ผลลัพธ์ที่คาดหวัง
 
-เมื่อคุณรันเอเยนต์พร้อมคำขอวางแผนการเดินทาง มันจะวิเคราะห์คำขอและสร้างแผนแบบมีโครงสร้างพร้อมมอบหมายงานที่เหมาะสมให้กับเอเยนต์เฉพาะทาง ในรูปแบบ JSON ที่เป็นไปตาม schema TravelPlan
+เมื่อคุณเรียกใช้เอเจนต์ด้วยคำขอวางแผนการเดินทาง เอเจนต์จะวิเคราะห์คำขอและสร้างแผนแบบมีโครงสร้าง พร้อมมอบหมายงานที่เหมาะสมให้กับเอเจนต์เฉพาะทาง โดยจัดรูปแบบเป็น JSON ที่สอดคล้องกับ schema ของ TravelPlan
 
 ---
 

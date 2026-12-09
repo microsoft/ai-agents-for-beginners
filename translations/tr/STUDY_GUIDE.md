@@ -1,234 +1,267 @@
-# Yeni Başlayanlar İçin Yapay Zeka Ajanları - Çalışma Rehberi
+# Yeni Başlayanlar için Yapay Zekâ Ajanları - Çalışma Rehberi
 
-Bu rehberi, kurs boyunca ilerlerken pratik bir yoldaş olarak kullanın. Bu,
-derslerin yerini alması amaçlanmamıştır. Nereden başlayacağınıza, her dersle
-ne aramanız gerektiğine ve fikirleri küçük bir çalışan ajan demosunda nasıl birleştireceğinize
-karar vermeniz için yardımcı olur.
+Bu rehberi kurs boyunca pratik bir yardımcı olarak kullanın. Rehberin
+amacı derslerin yerini almak değildir. Nereden başlayacağınıza, her derste nelere
+dikkat edeceğinize ve fikirleri küçük, çalışan bir ajan
+demosunda nasıl birleştireceğinize karar vermenize yardımcı olur.
 
-Eğer buraya ilk kez geliyorsanız, basit başlayın:
+Buraya ilk kez geliyorsanız basitten başlayın:
 
-1. [Kurs Kurulumu](./00-course-setup/README.md)'nu okuyun.
-2. Ders 01-06'yı sırayla tamamlayın.
-3. Öğrenirken aklınızda küçük bir demo fikri tutun.
-4. Her dersten sonra sorun: "Ajanım şimdi önceden yapamadığı neyi yapabiliyor?"
+1. Şu bölümü okuyun: [Kurs Kurulumu](./00-course-setup/README.md).
+2. 01-06 derslerini sırayla tamamlayın.
+3. Öğrenirken aklınızda küçük bir demo fikri bulundurun.
+4. Her dersten sonra şunu sorun: "Ajanım artık daha önce
+   yapamadığı neyi yapabiliyor?"
 
-
-## Aklınızda Tutmanız Gereken Basit Bir Demo
+## Aklınızda Bulundurabileceğiniz Basit Bir Demo
 
 Ajanları öğrenmenin iyi bir yolu, kurs boyunca tek bir demo fikrini takip etmektir.
 
-Örnek demo: **bir kurs yardımcısı ajan**.
+Örnek demo: **bir kurs yardımcısı ajanı**.
 
 Kullanıcı sorar:
 
-> "Ajanların araçları nasıl kullandığını öğrenmek istiyorum. Doğru dersleri bul, önce
-> ne okumam gerektiğini özetle ve bana kısa bir uygulama görevi ver."
+> "Ajanların araçları nasıl kullandığını öğrenmek istiyorum. Doğru dersleri bul,
+> önce ne okumam gerektiğini özetle ve bana kısa bir alıştırma ver."
 
-Normal bir sohbet botu bildiğiyle cevap verebilir. Bir ajan ise daha fazlasını yapabilir:
+Sıradan bir sohbet botu zaten bildiklerine dayanarak yanıt verebilir. Bir ajan daha fazlasını yapabilir:
 
-1. **Doğru dersleri bulmak için kurs dosyalarını oku veya ara.**
-2. **Araçları kullanarak** ders bağlantılarını, örnekleri veya destekleyici materyali al.
-3. **Uzun bir cevap vermek yerine** kısa bir öğrenme yolu planla.
-4. **Mevcut sohbetin bağlamını kullan** ve öğrenenin hedefinde odaklan.
-5. Uygulama belleği destekliyorsa, **yararlı tercihleri hatırla.**
-6. Kullanıcının neler olduğunu anlaması için **izleri, alıntıları veya günlükleri göster.**
-7. Riskli eylemlerden veya hassas verilerden önce **koruyucu önlemler uygula.**
+1. **Kurs dosyalarını okuyabilir veya arayabilir** ve böylece doğru dersleri bulabilir.
+2. **Araçları kullanabilir** ve ders bağlantılarını, örnekleri veya destekleyici materyalleri getirebilir.
+3. **Plan yapabilir** ve tek bir uzun yanıt vermek yerine kısa bir öğrenme yolu oluşturabilir.
+4. **Bağlamı kullanabilir** ve mevcut konuşmadaki bilgilerle öğrencinin
+   hedefine odaklanabilir.
+5. **Faydalı tercihleri hatırlayabilir** eğer uygulama belleği destekliyorsa.
+6. **İzleri, kaynakları veya günlükleri gösterebilir** böylece kullanıcı ne olduğunu anlayabilir.
+7. **Koruyucu önlemler uygulayabilir** riskli eylemlerde bulunmadan veya hassas verileri kullanmadan önce.
 
+Her dersi çalışırken bu demoya dönün ve şunu sorun: Bu ders
+hangi yeni yeteneği eklerdi?
 
-eklerdi?
+## Neye Doğru İlerliyorsunuz?
 
+Kursun sonunda şu parçaları birleştiren ajan sistemlerini
+açıklayabilmeli ve oluşturabilmelisiniz:
 
-## Hedeflediğiniz Şey
-
-Kursun sonunda, şu parçalardan oluşan ajan sistemlerini açıklayabilmeli ve inşa
-edebilmelisiniz:
-
-| Parça | Günlük dilde anlamı | Demoda |
+| Parça | Basitçe anlamı | Demodaki karşılığı |
 |------|------------------------|-------------|
-| Model | Kullanıcının isteğini yorumlayan akıl yürütme motoru | Öğrenenin araç kullanımıyla ilgili dersler istediğini anlar |
-| Araçlar | Ajanın kullanabileceği fonksiyonlar, API’ler, dosyalar, tarayıcılar veya servisler | Depoyu arar veya ders içeriğini getirir |
-| Bilgi | Cevabı dayandırmak için kullanılan belgeler veya veriler | Kurs README dosyaları ve ders materyali |
-| Bağlam | Sonraki model çağrısına dahil edilen bilgi | Kullanıcının hedefi ve araç sonuçları |
-| Bellek | Sonraki kullanımlar için saklanan bilgi | Öğrenen rahat olması için Python örneklerini tercih eder |
-| Planlama | Daha büyük hedefi küçük adımlara bölme | Dersleri bul, özetle, pratik öner |
-| Orkestrasyon | İş yükünü araçlar, adımlar veya ajanlar arasında yönlendirme | Bir planlayıcı önce arama aracını, sonra özetleyiciyi çağırır |
-| Güven | Güvenlik, emniyet, değerlendirme ve gözlemlenebilirlik | Araç çağrılarını kaydeder ve yüksek riskli işlemler öncesi sorar |
+| Model | Kullanıcının isteğini yorumlayan akıl yürütme motoru | Öğrencinin araç kullanımıyla ilgili dersler istediğini anlar |
+| Araçlar | Ajanın kullanabileceği işlevler, API'ler, dosyalar, tarayıcılar veya hizmetler | Depoda arama yapar veya ders içeriğini getirir |
+| Bilgi | Yanıtı kaynaklara dayandırmak için kullanılan belgeler veya veriler | Kurs README dosyaları ve ders materyalleri |
+| Bağlam | Bir sonraki model çağrısına eklenen bilgiler | Kullanıcının hedefi ve araç sonuçları |
+| Bellek | Daha sonra kullanılmak üzere kaydedilen bilgiler | Öğrenci uygulamalı Python örneklerini tercih eder |
+| Planlama | Büyük bir hedefi küçük adımlara bölme | Dersleri bul, özetle, alıştırma öner |
+| Orkestrasyon | İşleri araçlar, adımlar veya ajanlar arasında yönlendirme | Bir planlayıcı önce arama aracını, ardından özetleyiciyi çağırır |
+| Güven | Emniyet, güvenlik, değerlendirme ve gözlemlenebilirlik | Araç çağrılarını günlüğe kaydeder ve etkisi büyük eylemlerden önce kullanıcıya sorar |
 
-## Modeller ve Sağlayıcılar
+## Modeller, Sağlayıcılar ve Oturum Açma
 
-Kurs kod örnekleri, **Microsoft Agent Framework (MAF)** kullanır ve hedef olarak
+Bulut tabanlı Python örneklerinin çoğu **Microsoft Agent Framework (MAF)** ile birlikte
+`FoundryChatClient` ve bir **Microsoft Foundry** projesindeki model dağıtımını kullanır.
+Ajan kodu ve araçları uygulamanızda veya notebook çekirdeğinde çalışır;
+`as_agent()` çağrısı kayıtlı bir Foundry ajanı oluşturmaz. Bazı dersler Azure
+OpenAI'yi doğrudan Responses API üzerinden çağırırken 17. Ders
+Foundry Local ile yerel olarak çalışır. Her dersin ön koşullarını ve şu bölümü takip edin: [Kurs Kurulumu](./00-course-setup/README.md).
 
-multimodal giriş ve durumlu sohbetleri tek bir API yüzeyinde birleştiren önerilen API.
+Foundry için Jupyter `az login` çekirdeğinizle aynı ortamda şu komutla oturum açın:
+Azure aboneliği olan kişisel bir Microsoft hesabı desteklenir;
+iş veya okul hesabına ya da yeni bir kiracıya ihtiyacınız yoktur. Foundry projesi
+seçilen kiracı ve abonelikte bulunmalı ve oturum açan kullanıcı
+projede **Foundry User** rolüne (önceki adıyla **Azure AI User**) veya eşdeğer veri düzlemi
+izinlerine sahip olmalıdır. Kurs Kurulumu bölümünde kiracı seçimi, isteğe bağlı
+`AZURE_TENANT_ID`, rol ataması ve kurulumun doğrulanması açıklanır.
 
-OpenAI (`OpenAIChatClient`) ile yapılır.
+Kurs, temel SDK bağımlılıklarını şu dosyada sabitler: [`requirements.txt`](../../requirements.txt).
+Bazı derslerin ayrı ön koşulları vardır. Örneğin 11. Dersin iş akışı
+işlem içi iş birliğini gösterir ve A2A SDK gerektirmez; ayrıca sabitlenmiş
+şu bağımlılıkları [isteğe bağlı A2A gereksinimleri](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+yalnızca uzak bir A2A ajanına bağlanırken yükleyin.
 
-Dersler boyunca birkaç sağlayıcı seçeneğiniz vardır:
+Derse ve ortamınıza göre bir sağlayıcı seçin:
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — derslerde kullanılan ana yol.
+- **Microsoft Foundry** — agent-framework notebook'ları için birincil bulut yolu.
+- **Azure OpenAI** — belirli örneklerde doğrudan kullanılır; uç nokta ve dağıtım
+  ayarları Foundry proje ayarlarından ayrıdır.
+- **Foundry Local** — modelleri OpenAI uyumlu bir API üzerinden cihazda çalıştırır,
+  bulut projesi gerektirmez. Bkz. [Kurs Kurulumu](./00-course-setup/README.md).
+- **MiniMax** — belirli örnekler için isteğe bağlı, OpenAI uyumlu bir sağlayıcı.
 
-- **Foundry Local** — modelleri tamamen cihazda, OpenAI uyumlu API ile çalıştırır (bulut ve
+Kurs örnekleri artık Temmuz 2026'da kullanımdan kaldırılan ve
+Responses API'yi desteklemeyen GitHub Models'ı kullanmıyor. Eski sürüm notlarında
+geçişten hâlâ söz ediliyor olabilir.
 
-- **MiniMax** — büyük bağlamlı modellerle OpenAI uyumlu alternatif sağlayıcı.
-
-
-Responses API’yi desteklemez. Örnekler Azure OpenAI / Microsoft Foundry ile güncellendi.
+Şunları karşılaştırmak için: **Foundry istem ajanları**, **barındırılan ajanlar**, ve isteğe bağlı
+**Microsoft Copilot harness** çalışma zamanı; şu bölümle başlayın: [02. Dersin ajan türlerine
+genel bakışı](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Harness, ayrı bir ajan türü değil, bir istem ajanı için çalışma zamanı seçeneğidir;
+hâlâ önizleme aşamasındadır ve üretim iş yükleri için önerilmez.
 
 ## Öğrenme Yolunuzu Seçin
 
-Kursun tamamını sırasıyla alabilir veya yapmak istediğinize göre bir yol seçebilirsiniz.
+Kursun tamamını sırayla alabilir veya oluşturmak istediğiniz şeye göre
+bir yola geçebilirsiniz.
 
-| Hedefiniz... | Şuradan başla | Sonra çalış |
+| Hedefiniz şunsa... | Bununla başlayın | Sonra bunları çalışın |
 |-----------------------|------------|------------|
 | Ajanların ne olduğunu anlamak | 01, 02, 03 | 04, 05, 06 |
-| Araç kullanan ajan inşa etmek | 04 | 05, 07, 14 |
-| RAG tabanlı ajan yapmak | 05 | 04, 06, 12 |
+| Araç kullanan bir ajan oluşturmak | 04 | 05, 07, 14 |
+| RAG tabanlı bir ajan oluşturmak | 05 | 04, 06, 12 |
+| Çok adımlı iş akışları tasarlamak | 07 | 08, 09, 14 |
 | Çok ajanlı sistemleri anlamak | 08 | 07, 09, 11 |
 | Ajanları üretime hazırlamak | 06, 10 | 12, 13, 16, 18 |
-| Yerel / çevrimdışı ajanlar inşa etmek | 17 | 04, 05, 11 |
+| Ajanları Foundry üzerinde dağıtmak ve ölçeklendirmek | 10, 16 | 06, 13, 18 |
+| Yerel / öncelikle çevrimdışı çalışan ajanlar oluşturmak | 17 | 04, 05, 11 |
+| Protokolleri ve tarayıcı otomasyonunu keşfetmek | 11, 15 | 10, 18 |
 
+İpucu: Ajanlara yeniyseniz 01-06 derslerini atlamayın. Bu dersler
+kursun geri kalanında ihtiyaç duyacağınız kavramları öğretir.
 
-İpucu: Ajanlarda yeniyseniz, Ders 01-06'yı atlamayın. Bu dersler geri kalan
-için gerekli kelime dağarcığını sağlar.
+## Ders Ders Rehber
 
-## Ders Ders Rehberi
-
-| Ders | Öğrenecekleriniz | Dersten sonra deneyin |
+| Ders | Ne öğreneceksiniz? | Dersten sonra bunu deneyin |
 |--------|----------------|---------------------------|
-| [01 - AI Ajanlarına Giriş](./01-intro-to-ai-agents/README.md) | Bir ajanı basit bir sohbet botundan ayıran özellikler. | Demo fikirinizi bir ajan olarak açıklayın, sadece sohbet uygulaması olarak değil. |
-| [02 - Ajanik Çerçeveler](./02-explore-agentic-frameworks/README.md) | Çerçevelerin modeller, araçlar, durum ve iş akışlarına nasıl yardımcı olduğu. | Demodaki hangi parçaların bir çerçeve tarafından yönetileceğini belirleyin. |
-| [03 - Ajanik Tasarım Desenleri](./03-agentic-design-patterns/README.md) | Ajan davranışını tasarlamak için yaygın desenler. | Kodu yazmadan önce kullanıcı yolculuğunu taslak olarak çıkarın. |
-| [04 - Araç Kullanımı](./04-tool-use/README.md) | Ajanların veri almak veya eylem yapmak için araçları nasıl çağırdığı. | Demo ajanınızın ihtiyacı olacak bir aracı tanımlayın. |
-| [05 - Ajanik RAG](./05-agentic-rag/README.md) | Geri çağırmanın ajan cevaplarını doküman veya veri temelli yapması. | Demoda hangi bilgi kaynağının aranacağını belirleyin. |
-| [06 - Güvenilir Ajanlar](./06-building-trustworthy-agents/README.md) | Koruyucu önlemler, denetim ve daha güvenli davranış ekleme. | Ajanın kullanıcıya önce sorması gereken bir kural ekleyin. |
-| [07 - Planlama Tasarımı](./07-planning-design/README.md) | Ajanların büyük hedefleri küçük adımlara bölmesi. | Demo isteğiniz için üç adımlı plan yazın. |
-| [08 - Çoklu Ajan Tasarımı](./08-multi-agent/README.md) | Uzman ajanlar arasında iş bölümü ne zaman yapılır. | Demoda bir veya birden fazla ajan gerekip gerekmediğine karar verin. |
-| [09 - Metakognisyon](./09-metacognition/README.md) | Ajanların kendi çıktısını gözden geçirip iyileştirmesi. | Ajan cevap vermeden önce son bir kendini kontrol ekleyin. |
-| [10 - Üretimde AI Ajanları](./10-ai-agents-production/README.md) | Bir ajanın demo aşamasından üretim aşamasına geçmesindeki değişiklikler. | İzleyeceğiniz şeyleri listeleyin: kalite, maliyet, gecikme, hatalar. |
-| [11 - Ajanik Protokoller](./11-agentic-protocols/README.md) | Protokollerin ajanları araçlar ve diğer ajanlara bağlaması. | Entegrasyonu basitleştirecek standart protokolü belirleyin. |
-| [12 - Bağlam Mühendisliği](./12-context-engineering/README.md) | Bağlamın seçilmesi, kesilmesi, izole edilmesi ve yönetilmesi. | İstek içine ne konmalı ve ne dışarda bırakılmalı karar verin. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Ajanlar ve iş akışları için çerçeveye özgü yapı taşları, Microsoft Foundry'de LangChain/LangGraph ajanlarının barındırılması. | Demo adımlarınızı çerçeve kavramlarına eşleyin. |
-| [16 - Ölçeklenebilir Ajanların Dağıtımı](./16-deploying-scalable-agents/README.md) | Bir ajanın prototipten ölçeklenebilir, izlenebilir üretim dağıtımına Microsoft Foundry üzerinde geçişi (barındırılan ajanlar, model yönlendirme, önbellekleme, değerlendirme kapıları, duman testleri). | Demo için hala gereken üretim kaygılarını listeleyin: barındırma, yönlendirme, maliyet, değerlendirme. |
-| [17 - Yerel AI Ajanları Oluşturma](./17-creating-local-ai-agents/README.md) | Foundry Local ve Qwen kullanarak tamamen makinanızda çalışan yerel ajanlar inşa etmek (yerel araçlar, yerel RAG, yerel MCP). | Demodaki hangi kısımların gizli kalması ve yerelde çalışması gerektiğine karar verin. |
-| [18 - AI Ajanlarını Güvence Altına Alma](./18-securing-ai-agents/README.md) | Ajan eylemlerini daha denetlenebilir ve değişiklik tespitine açık yapmak. | Demoda hangi eylemlerin kaydedilmesi veya makbuzlandırılması gerektiğine karar verin. |
+| [01 - Yapay Zekâ Ajanlarına Giriş](./01-intro-to-ai-agents/README.md) | Bir ajanı temel bir sohbet botundan farklı kılan özellikler. | Demo fikrinizi yalnızca bir sohbet uygulaması olarak değil, bir ajan olarak açıklayın. |
+| [02 - Ajan Çerçeveleri](./02-explore-agentic-frameworks/README.md) | Çerçevelerin modeller, araçlar, durum ve iş akışları konusunda nasıl yardımcı olduğu ve Microsoft ajan türleri arasındaki farklar. | Demonuzun işlem içi bir ajana, kayıtlı bir istem ajanına, önizleme aşamasındaki harness çalışma zamanına veya barındırılan bir ajana ihtiyacı olup olmadığını seçin. |
+| [03 - Ajan Tasarım Kalıpları](./03-agentic-design-patterns/README.md) | Ajan davranışı tasarlamak için yaygın kalıplar. | Kod yazmadan önce kullanıcı yolculuğunun taslağını çizin. |
+| [04 - Araç Kullanımı](./04-tool-use/README.md) | Ajanların veri almak veya eylemde bulunmak için araçları nasıl çağırdığı. | Demo ajanınızın ihtiyaç duyacağı bir araç tanımlayın. |
+| [05 - Ajan Tabanlı RAG](./05-agentic-rag/README.md) | Bilgi getirmenin ajan yanıtlarını belgelere veya verilere nasıl dayandırdığı. | Demonuzun hangi bilgi kaynağında arama yapması gerektiğine karar verin. |
+| [06 - Güvenilir Ajanlar](./06-building-trustworthy-agents/README.md) | Koruyucu önlemlerin, gözetimin ve daha güvenli davranışların nasıl ekleneceği. | Ajanın önce kullanıcıya ne zaman sorması gerektiğine dair bir kural ekleyin. |
+| [07 - Planlama Tasarımı](./07-planning-design/README.md) | Ajanların büyük hedefleri nasıl küçük adımlara böldüğü. | Demo isteğiniz için üç adımlı bir plan yazın. |
+| [08 - Çok Ajanlı Tasarım](./08-multi-agent/README.md) | Sıralı bağımlılıkların ve eş zamanlı dağıtma/toplama iş akışlarının uzmanlaşmış ajanları nasıl koordine ettiği. | Ajanların bağımsız çalışıp çalışamayacağına veya birinin diğerinin çıktısını alması gerekip gerekmediğine karar verin. |
+| [09 - Üstbiliş](./09-metacognition/README.md) | Ajanların kendi çıktılarını nasıl gözden geçirip iyileştirebildiği. | Ajan yanıt vermeden önce son bir öz denetim ekleyin. |
+| [10 - Üretimde Yapay Zekâ Ajanları](./10-ai-agents-production/README.md) | Bir ajan demodan üretime geçtiğinde nelerin değiştiği. | İzleyeceklerinizi listeleyin: kalite, maliyet, gecikme, hatalar. |
+| [11 - Ajan Protokolleri](./11-agentic-protocols/README.md) | MCP, A2A ve NLWeb'in ajanları araçlara, verilere ve diğer ajanlara nasıl bağladığı. MCP örnekleri güncel 2.x Python SDK'sını kullanır; notebook'un iş akışı işlem içindedir ve uzak A2A bağımlılıkları isteğe bağlıdır. | Standart bir protokolün entegrasyonu nerede basitleştirebileceğini belirleyin ve yerel iş birliğini uzak A2A iletişiminden ayırın. |
+| [12 - Bağlam Mühendisliği](./12-context-engineering/README.md) | Bağlamın nasıl seçileceği, kısaltılacağı, yalıtılacağı ve yönetileceği. | İstemde nelerin yer alması ve nelerin dışarıda kalması gerektiğine karar verin. |
+| [13 - Ajan Belleği](./13-agent-memory/README.md) | Ajanların etkileşimler arasında faydalı bilgileri nasıl kaydedebildiği. | Demonuzun hatırlayabileceği güvenli bir tercih seçin. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Ajanlar ve iş akışları için çerçeveye özgü yapı taşları ve LangChain/LangGraph ajanlarını Microsoft Foundry üzerinde barındırma. | Demo adımlarınızı çerçeve kavramlarıyla eşleştirin. |
+| [15 - Bilgisayar Kullanan Ajanlar](./15-browser-use/README.md) | Microsoft Project Opal gibi gerçek dünya örnekleri de dahil olmak üzere ajanların tarayıcı veya kullanıcı arayüzleriyle nasıl etkileşime girebildiği. | Yine de kullanıcı onayı gerektirmesi gereken bir tarayıcı görevi seçin. |
+| [16 - Ölçeklenebilir Ajanların Dağıtımı](./16-deploying-scalable-agents/README.md) | Bir ajanın prototipten Microsoft Foundry üzerinde ölçeklenebilir, gözlemlenebilir bir üretim dağıtımına nasıl taşınacağı (barındırılan ajanlar, model yönlendirme, önbelleğe alma, değerlendirme kapıları, duman testleri). | Demonuzun hâlâ ihtiyaç duyduğu üretim konularını listeleyin: barındırma, yönlendirme, maliyet, değerlendirme. |
+| [17 - Yerel Yapay Zekâ Ajanları Oluşturma](./17-creating-local-ai-agents/README.md) | Foundry Local ve Qwen ile tamamen kendi makinenizde çalışan yerel öncelikli ajanların nasıl oluşturulacağı (yerel araçlar, yerel RAG, yerel MCP). | Demonuzun hangi bölümlerinin gizli kalması ve yerel olarak çalışması gerektiğine karar verin. |
+| [18 - Yapay Zekâ Ajanlarının Güvenliğini Sağlama](./18-securing-ai-agents/README.md) | Ajan eylemlerinin nasıl daha denetlenebilir ve müdahaleyi belli eder hâle getirileceği. | Demonuzdaki hangi eylemlerin günlüğe kaydedilmesi veya belgelendirilmesi gerektiğine karar verin. |
 
-## Duman Testleri ile Dağıtılan Ajanları Doğrulama
+## Dağıtılan Ajanları Duman Testleriyle Doğrulama
 
-Bir ajan dağıttığınızda (Ders 16), **duman testi** dağıtımın gerçekten cevap verip
-vermediğini kontrol etmek için en ucuz ilk kontroldür. Bu depo, Ders 01, 04,
+Bir ajanı dağıttığınızda (16. Ders), bir **duman testi** dağıtımın gerçekten yanıt verdiğini kontrol etmenin
+en düşük maliyetli ilk yoludur. Bu depo, çalıştırılmaya hazır
+katalogları şu dizinde sunar: [tests/](./tests/README.md) Bu kataloglar
+01, 04, 05 ve 16. Derslerde dağıtılabilen ajanlar içindir ve şu eyleme bağlıdır:
+[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
+Action. Dersin ajanını dağıttıktan sonra bunları **Actions** sekmesinden çalıştırın.
+Duman testleri ilk kontrol aşamasıdır; çevrimdışı ve çevrimiçi değerlendirme (10. ve 16. Dersler)
+ajanın ne kadar *iyi* olduğunu gösterir.
 
-hazır kataloglar sağlar ve bunlar
-
-Eylemine bağlıdır. Dersi dağıttıktan sonra **Actions** sekmesinden çalıştırın.
-
-10 ve 16) size ajanın *ne kadar iyi* olduğunu söyler.
-
-## Yeni Başlayanlara Yönelik Önemli Fikirler
+## Temel Fikirler: Yeni Başlayanlar için Açıklamalar
 
 ### Araçlar
 
-Bir araç, ajanın modeli aşan işler için çağırabileceği bir şeydir. İyi bir araç açık
-bir ada, sınırlı bir işe, yazılı girişlere, öngörülebilir çıktıya ve güvenli bir hataya sahip olmalıdır.
+Araç, ajanın model dışında iş yapmak için çağırabileceği bir şeydir. İyi bir aracın
+açık bir adı, dar kapsamlı bir görevi, türleri belirlenmiş girdileri, öngörülebilir çıktısı ve
+güvenli bir hata verme biçimi vardır.
 
+Kurs yardımcısı demosu için bir araç şu olabilir:
 
-
-
+- `search_lessons(query)`
 - `read_lesson(path)`
 - `create_practice_task(topic)`
 
+### RAG ve Bilgi
 
+RAG, ajanın tahmin yürütmek yerine kaynak materyale dayanarak yanıt vermesine yardımcı olur. Bu
+kursta kaynak materyal ders README dosyaları, kod örnekleri veya derslerden bağlantı verilen harici
+kaynaklar olabilir.
 
-RAG ajanın tahmin etmek yerine kaynak materyalden cevap vermesini sağlar. Bu kursta,
-
-
-
+Yanıtın belgelere, verilere veya güncel
+proje dosyalarına dayanması gerektiğinde RAG kullanın.
 
 ### Planlama
 
-Planlama, istek birden fazla adımdan oluşuyorsa işe yarar. Planlar kısa ve geliştirici
+İstek birden fazla adım içerdiğinde planlama faydalıdır. Planları kısa tutun ve
+bir geliştiricinin veya kullanıcının inceleyebileceği kadar görünür kılın.
 
+Demo için bir plan şöyle olabilir:
 
-Demo için plan şöyle olabilir:
-
-
-2. En alakalı dersleri özetle.
-
+1. Araç kullanımıyla ilgili dersleri bulun.
+2. En ilgili dersleri özetleyin.
+3. Bir alıştırma önerin.
 
 ### Bağlam
 
+Bağlam, modelin o anda gördüğü şeydir. Çok az bağlam ajanın
+önemli ayrıntıları kaçırmasına neden olabilir. Çok fazla bağlam ise ajanı yavaşlatabilir, maliyetini artırabilir
+veya daha kolay yanılmasına yol açabilir.
 
-yol açabilir. Çok fazla bağlam ise ajanı yavaşlatabilir, maliyeti artırabilir veya karıştırabilir.
+İyi bağlam mühendisliği, bir sonraki model
+çağrısı için doğru bilgileri seçmek demektir.
 
+### Bellek
 
+Bellek, daha sonra kullanılmak üzere kaydedilen bilgilerdir. Her şeyi kaydetmeyin. Bilgileri
+yalnızca faydalı, güvenli ve güncellenmesi veya silinmesi kolay olduklarında kaydedin.
 
+Örneğin, "öğrenci Python örneklerini tercih ediyor" bilgisini hatırlamak faydalı olabilir.
+Hassas kişisel verileri hatırlamak genellikle iyi bir fikir değildir.
 
+### Değerlendirme ve Gözlemlenebilirlik
 
-Bellek, daha sonra kullanılmak üzere saklanan bilgidir. Her şeyi saklamayın. Bilgiyi
+Değerlendirme şu soruyu sorar: Ajan doğru şeyi yaptı mı?
 
+Gözlemlenebilirlik ise şu soruyu sorar: Bunun nasıl gerçekleştiğini görebiliyor muyuz?
 
-Örneğin, "öğrenenin Python örneklerini tercih ettiği" bilgisi yararlı olabilir.
+Üretim ortamındaki ajanlar için model çağrılarını, araç çağrılarını, getirilen bağlamı,
+gecikmeyi, maliyeti, hataları ve kullanıcı geri bildirimlerini takip edin.
 
+### Güven ve Güvenlik
 
+Güvenilir ajanlar, yardımcı bir istemden fazlasına ihtiyaç duyar. En az ayrıcalık ilkesine uygun araçlar kullanın,
+etkisi yüksek eylemler için insan onayı alın, gerektiğinde verileri anonimleştirin ve denetlenmesi
+gereken eylemler için günlükler veya makbuzlar tutun.
 
+## 15 Dakikalık Gözden Geçirme Rutini
 
+Her dersten sonra bu rutini uygulayın:
 
-
-
-
-Üretimdeki ajanlar için model çağrıları, araç çağrıları, alınan bağlam, gecikme, maliyet,
-
-
-
-
-Güvenilir ajanlar sadece faydalı bir istemden fazlasını gerektirir. En az ayrıcalıklı
-araçlar kullanın, yüksek etkili işlemler için insan onayı alın, gerekli yerlerde veri sansürleyin
-
-
-
-
-
-
-1. **Dersi bir cümlede özetleyin.**
-2. **Yeni ajan yeteneğini adlandırın.** Örneğin: araç kullanımı, geri çağırma,
+1. **Dersi tek cümleyle özetleyin.**
+2. **Yeni ajan yeteneğini belirtin.** Örneğin: araç kullanımı, bilgi getirme,
    planlama, bellek, gözlemlenebilirlik veya güvenlik.
-3. **Bunu kurs yardımcısı demoya ekleyin.** Demoda şimdi ne değişti?
-4. **Riskleri bulun.** Bu yetenek yanlış kullanılırsa ne olabilir?
+3. **Bunu kurs yardımcısı demosuna ekleyin.** Demoda şimdi ne değişiyor?
+4. **Riski bulun.** Bu yetenek kötüye kullanılırsa ne yanlış gidebilir?
+5. **Bir test sorusu yazın.** Ajanın iyi davrandığını nasıl kontrol edersiniz?
 
+## Hızlı Öz Değerlendirme
 
+Devam etmeden önce şu soruları yanıtlamaya çalışın:
 
-
-
-
-1. Bir ajan, normal bir sohbet botunun kendi başına yapamadığını ne yapabilir?
-2. Ajanınızın önce hangi araca ihtiyacı olur ve neden?
-3. Ajan cevabını hangi bilgi kaynağı desteklemeli?
-4. Sonraki model çağrısına hangi bağlam dahil edilmeli?
+1. Bir ajan, sıradan bir sohbet robotunun kendi başına yapamayacağı neyi yapabilir?
+2. Ajanınızın ilk olarak hangi araca ihtiyacı olur ve neden?
+3. Ajanın yanıtı hangi bilgi kaynağına dayanmalı?
+4. Bir sonraki model çağrısına hangi bağlam eklenmeli?
 5. Ajan neyi hatırlamalı ve neyi saklamaktan kaçınmalı?
 6. Ajan ne zaman insan onayı istemeli?
+7. Ajanın hata ayıklamasına veya daha sonra denetlenmesine hangi günlükler, izler ya da makbuzlar yardımcı olur?
+
+## Önerilen Bitirme Projesi Alıştırması
+
+Kursun sonunda, öğrenenlerin bu depoda gezinmesine yardımcı olan küçük bir ajan oluşturun.
 
 
-## Önerilen Bitirme Projesi
+Asgari sürüm:
 
-Kurs sonunda, öğrenen kişinin bu
-depoda gezinmesine yardımcı olan küçük bir ajan geliştirin.
+- Kullanıcıdan bir konu alın.
+- En ilgili dersleri bulun.
+- Önce ne okunacağını özetleyin.
+- Uygulamalı bir alıştırma görevi önerin.
+- Hangi ders dosyalarının veya bağlantıların kullanıldığını gösterin.
 
-Minimum sürüm:
+Gelişmiş sürüm:
 
-- Kullanıcıdan bir konu kabul et.
-- En alakalı dersleri bul.
-- Öncelikle ne okunacağını özetle.
-- Bir uygulamalı pratik görev öner.
-- Hangi ders dosyalarının veya bağlantıların kullanıldığını göster.
+- Öğrenenin tercih ettiği programlama dilini hatırlayın.
+- Yanıtlamadan önce basit bir plan kullanın.
+- Nihai yanıttan önce bir öz değerlendirme adımı ekleyin.
+- Araç çağrılarını ve getirilen kaynakları günlüğe kaydedin.
+- Tarayıcıyı açmadan veya kullanıcı arayüzü otomasyonu görevlerini gerçekleştirmeden önce onay isteyin.
 
-Geliştirilmiş sürüm:
-
-- Öğrenenin tercih ettiği programlama dilini hatırla.
-- Yanıt vermeden önce basit bir plan yap.
-- Nihai yanıttan önce kendini kontrol etme adımı ekle.
-- Araç çağrılarını ve alınan kaynakları kaydet.
-- Tarayıcıyı veya UI otomasyon görevlerini açmadan önce onay iste.
-
-Bu, araçları, RAG'ı, planlamayı,
-bağlamı, belleği, gözlemlenebilirliği ve güveni tek projede küçük ama gerçekçi bir şekilde pratiğe dökmeni sağlar.
+Bu, araçları, RAG'i, planlamayı,
+bağlamı, belleği, gözlemlenebilirliği ve güveni tek bir projede uygulamak için küçük ama gerçekçi bir yol sunar.
 
 ---
 

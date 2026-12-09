@@ -4,52 +4,52 @@
 
 # 规划设计
 
-## 介绍
+## 简介
 
-本课将涵盖
+本课将介绍
 
-* 明确定义整体目标和将复杂任务拆分成可管理的子任务。
-* 利用结构化输出实现更可靠且机器可读的响应。
-* 采用事件驱动方法处理动态任务和意外输入。
+* 定义清晰的总体目标，并将复杂任务拆解为易于管理的任务。
+* 利用结构化输出，获得更可靠且机器可读的响应。
+* 采用事件驱动的方法来处理动态任务和意外输入。
 
 ## 学习目标
 
-完成本课后，您将了解：
+完成本课后，你将了解如何：
 
-* 识别并设定AI代理的整体目标，确保其清晰知道需要完成的任务。
-* 将复杂任务拆解成可管理的子任务并按逻辑顺序组织。
-* 装备代理合适的工具（如搜索工具或数据分析工具），决定何时及如何使用，并处理意外情况。
-* 评估子任务结果，衡量性能，并迭代行动以提升最终输出。
+* 为 AI 智能体确定并设定总体目标，确保它清楚地知道需要实现什么。
+* 将复杂任务分解为易于管理的子任务，并按逻辑顺序组织这些子任务。
+* 为智能体配备合适的工具（例如搜索工具或数据分析工具），决定何时以及如何使用这些工具，并处理出现的意外情况。
+* 评估子任务结果、衡量性能，并通过迭代调整操作来改善最终输出。
 
-## 定义整体目标及拆解任务
+## 定义总体目标并拆解任务
 
-![定义目标与任务](../../../translated_images/zh-CN/defining-goals-tasks.d70439e19e37c47a.webp)
+![定义目标和任务](../../../translated_images/zh-CN/defining-goals-tasks.d70439e19e37c47a.webp)
 
-现实中的大多数任务过于复杂，无法通过一步完成。AI代理需要一个简明的目标来指导其规划和行动。例如，考虑这个目标：
+大多数现实世界中的任务都过于复杂，无法一步完成。AI 智能体需要一个简洁的目标来指导其规划和操作。例如，来看这个目标：
 
-    “生成一份三天的旅行行程。”
+    "Generate a 3-day travel itinerary."
 
-虽然这个目标简单，但仍需细化。目标越明确，代理（及任何人类协作者）就越能专注于实现正确的结果，比如创建包含航班选项、酒店推荐和活动建议的全面行程。
+虽然这个目标表述简单，但仍需进一步完善。目标越明确，智能体（以及任何人类协作者）就越能专注于实现正确的结果，例如制定一份包含航班选项、酒店推荐和活动建议的详尽行程。
 
-### 任务拆解
+### 任务分解
 
-将大型或复杂任务拆成更小的有目标子任务后，更易管理。
-对于旅行行程示例，可以将目标拆分为：
+将大型或复杂的任务拆分为以目标为导向的较小子任务后，就会更易于管理。
+对于旅行行程示例，你可以将目标分解为：
 
-* 机票预订
+* 航班预订
 * 酒店预订
 * 租车
 * 个性化定制
 
-每个子任务可以由专门的代理或流程处理。一个代理可能专门负责搜索最佳机票，另一个专注于酒店预订等。协调或“下游”代理可以将结果汇总成一份完整的行程提供给用户。
+随后，可以由专门的智能体或流程来处理每个子任务。一个智能体可以专门搜索最优惠的航班，另一个则负责酒店预订，以此类推。然后，由一个协调智能体或“下游”智能体将这些结果汇总成一份连贯的行程，提供给最终用户。
 
-这种模块化方法也便于逐步增强。例如，可以添加专门的美食推荐或本地活动建议代理，并随着时间推进行程优化。
+这种模块化方法还有助于逐步改进。例如，你可以添加专门提供美食推荐或当地活动建议的智能体，并随着时间推移不断完善行程。
 
 ### 结构化输出
 
-大语言模型（LLM）能够生成结构化输出（如JSON），使下游代理或服务更易解析和处理。这在多代理上下文中特别有用，我们可以在规划输出完成后执行相应任务。
+大语言模型（LLM）可以生成结构化输出（例如 JSON），方便下游智能体或服务解析和处理。在多智能体场景中，这尤其有用，因为我们可以在收到规划输出后执行这些任务。
 
-以下Python代码演示了一个简单的规划代理如何拆解目标为子任务并生成结构化计划：
+以下 Python 代码片段演示了一个简单的规划智能体如何将目标分解为子任务并生成结构化计划：
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# 旅行子任务模型
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # 我们想把任务分配给代理
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# 定义用户消息
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### 多代理编排的规划代理
+### 使用多智能体编排的规划智能体
 
-示例中，一个语义路由代理接收用户请求（例如，“我需要一份旅行酒店计划。”）。
+在此示例中，语义路由智能体会收到用户请求（例如，“我需要为我的旅行制定酒店计划。”）。
 
-然后规划者执行：
+然后，规划器会：
 
-* 接收酒店计划：规划者根据系统提示（含可用代理详情）处理用户消息，生成结构化的旅行计划。
-* 列出代理及其工具：代理注册表包含代理列表（如机票、酒店、租车和活动代理）及其功能或工具。
-* 路由计划给相应代理：根据子任务数量，规划者或将消息直接发给专门代理（单任务场景），或通过群聊管理器协调多代理协作。
-* 总结结果：最后规划者总结生成的计划以便清晰展示。
-以下Python代码示例展示了这些步骤：
+* 接收酒店计划请求：规划器接收用户的消息，并根据系统提示（包括可用智能体的详细信息）生成结构化的旅行计划。
+* 列出智能体及其工具：智能体注册表中包含智能体列表（例如负责航班、酒店、租车和活动的智能体），以及它们提供的函数或工具。
+* 将计划路由到相应的智能体：根据子任务的数量，规划器要么将消息直接发送给专用智能体（适用于单任务场景），要么通过群聊管理器进行协调，以实现多智能体协作。
+* 总结结果：最后，规划器会总结生成的计划，以便清晰呈现。
+以下 Python 代码示例演示了这些步骤：
 
 ```python
 
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# 旅行子任务模型
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # 我们想把任务分配给代理
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# 创建客户端
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# 定义用户信息
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# 加载为JSON后打印响应内容
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-接下来是上述代码的输出，您可以利用该结构化输出路由到`assigned_agent`，并向最终用户汇总旅行计划。
+以下是前述代码的输出，你可以使用此结构化输出将任务路由到 `assigned_agent`，并向最终用户总结旅行计划。
 
 ```json
 {
@@ -220,21 +220,21 @@ pprint(json.loads(response_content))
 }
 ```
 
-之前代码示例的笔记本可在[这里](./code_samples/07-python-agent-framework.ipynb)获取。
+完成[Foundry 笔记本设置](../00-course-setup/README.md#verify-your-setup)，然后运行[规划笔记本](./code_samples/07-python-agent-framework.ipynb)。其中的预订工具为模拟工具；无需旅行服务凭据。
 
 ### 迭代规划
 
-有些任务需要来回调整或重新规划，一个子任务的结果会影响下一个。例如，代理在预订机票时发现意外的数据格式，可能需先调整策略再进行酒店预订。
+有些任务需要来回交互或重新规划，其中一个子任务的结果会影响下一个子任务。例如，如果智能体在预订航班时发现意外的数据格式，它可能需要先调整策略，再继续预订酒店。
 
-此外，用户反馈（例如用户决定更早的航班）也会触发部分重新规划。这种动态迭代方法保证最终解决方案符合现实约束及不断变化的用户偏好。
+此外，用户反馈（例如，人类决定更喜欢较早的航班）可能会触发部分重新规划。这种动态迭代的方法可确保最终解决方案符合现实世界的限制条件，并适应不断变化的用户偏好。
 
-示例代码
+例如：示例代码
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. 与之前的代码相同，并传递用户历史记录、当前计划
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,30 +253,30 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. 重新规划并将任务发送给相应的代理
+# .. re-plan and send the tasks to respective agents
 ```
 
-若想实现更全面的规划，可查看<a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One 博文</a>，了解复杂任务解决方案。
+如需了解更全面的规划方法，请查看 Magnetic One 的<a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">博客文章</a>，了解如何解决复杂任务。
 
-## 小结
+## 总结
 
-本文示例了如何创建一个动态选择已定义代理的规划器。规划器输出分解任务并分配代理执行，假定代理可访问完成任务所需的函数/工具。除代理外，还可引入反思、总结和轮询聊天等模式以进一步定制。
+本文通过一个示例介绍了如何创建一个规划器，使其能够动态选择已定义的可用智能体。规划器的输出会分解任务并分配智能体，以便执行这些任务。我们假定智能体可以访问执行任务所需的函数/工具。除了智能体之外，你还可以加入反思、摘要器和轮询聊天等其他模式，以便进一步定制。
 
-## 额外资源
+## 其他资源
 
-Magnetic One - 一款通用多代理系统，用于解决复杂任务，在多个挑战性代理基准测试中取得出色成绩。参考：<a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>。此实现中，编排者创建特定任务计划并将任务委派给可用代理。除了规划外，编排者还采用跟踪机制监控任务进度并根据需要重新规划。
+Magentic One——一个用于解决复杂任务的通用多智能体系统，在多个具有挑战性的智能体基准测试中取得了令人瞩目的成果。参考：<a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>。在此实现中，编排器会创建针对具体任务的计划，并将这些任务委派给可用智能体。除了规划之外，编排器还采用跟踪机制来监控任务进度，并根据需要重新规划。
 
-### 有更多关于规划设计模式的问题吗？
+### 对规划设计模式还有更多疑问？
 
-加入[Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，与其他学习者交流，参加答疑时间，解决您的AI代理问题。
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，结识其他学习者、参加办公时间，并获得 AI 智能体相关问题的解答。
 
 ## 上一课
 
-[构建可信赖的AI代理](../06-building-trustworthy-agents/README.md)
+[构建值得信赖的 AI 智能体](../06-building-trustworthy-agents/README.md)
 
 ## 下一课
 
-[多代理设计模式](../08-multi-agent/README.md)
+[多智能体设计模式](../08-multi-agent/README.md)
 
 ---
 

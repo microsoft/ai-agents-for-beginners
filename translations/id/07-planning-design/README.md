@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/id/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Pola Desain Perencanaan](../../../translated_images/id/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
 > _(Klik gambar di atas untuk menonton video pelajaran ini)_
 
-# Perencanaan Desain
+# Desain Perencanaan
 
 ## Pendahuluan
 
 Pelajaran ini akan membahas
 
-* Mendefinisikan tujuan keseluruhan yang jelas dan memecah tugas kompleks menjadi tugas-tugas yang dapat dikelola.
-* Memanfaatkan output terstruktur untuk respons yang lebih dapat diandalkan dan dapat dibaca mesin.
-* Menerapkan pendekatan berbasis acara untuk menangani tugas dinamis dan input tak terduga.
+* Menetapkan tujuan keseluruhan yang jelas dan memecah tugas kompleks menjadi tugas-tugas yang dapat dikelola.
+* Memanfaatkan keluaran terstruktur untuk menghasilkan respons yang lebih andal dan dapat dibaca mesin.
+* Menerapkan pendekatan berbasis peristiwa untuk menangani tugas dinamis dan masukan tak terduga.
 
 ## Tujuan Pembelajaran
 
-Setelah menyelesaikan pelajaran ini, Anda akan memahami tentang:
+Setelah menyelesaikan pelajaran ini, Anda akan memahami:
 
-* Mengidentifikasi dan menetapkan tujuan keseluruhan untuk agen AI, memastikan agen tersebut tahu dengan jelas apa yang harus dicapai.
-* Memecah tugas kompleks menjadi subtugas yang dapat dikelola dan mengaturnya dalam urutan logis.
-* Melengkapi agen dengan alat yang tepat (misalnya, alat pencarian atau alat analitik data), memutuskan kapan dan bagaimana alat tersebut digunakan, serta menangani situasi tak terduga yang muncul.
-* Mengevaluasi hasil subtugas, mengukur performa, dan mengulang tindakan untuk meningkatkan output akhir.
+* Mengidentifikasi dan menetapkan tujuan keseluruhan bagi agen AI, serta memastikan agen memahami dengan jelas hal yang perlu dicapai.
+* Menguraikan tugas kompleks menjadi subtugas yang dapat dikelola dan menyusunnya dalam urutan yang logis.
+* Membekali agen dengan alat yang tepat (misalnya, alat pencarian atau analitik data), menentukan kapan dan bagaimana alat tersebut digunakan, serta menangani situasi tak terduga yang muncul.
+* Mengevaluasi hasil subtugas, mengukur kinerja, dan mengulangi tindakan untuk meningkatkan keluaran akhir.
 
-## Mendefinisikan Tujuan Keseluruhan dan Memecah Tugas
+## Menetapkan Tujuan Keseluruhan dan Memecah Tugas
 
-![Defining Goals and Tasks](../../../translated_images/id/defining-goals-tasks.d70439e19e37c47a.webp)
+![Menetapkan Tujuan dan Tugas](../../../translated_images/id/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Sebagian besar tugas dunia nyata terlalu kompleks untuk ditangani dalam satu langkah. Agen AI membutuhkan tujuan yang ringkas untuk memandu perencanaan dan tindakannya. Misalnya, pertimbangkan tujuan:
+Sebagian besar tugas di dunia nyata terlalu rumit untuk diselesaikan dalam satu langkah. Agen AI memerlukan tujuan ringkas untuk memandu perencanaan dan tindakannya. Sebagai contoh, pertimbangkan tujuan berikut:
 
-    "Buat rencana perjalanan selama 3 hari."
+    "Generate a 3-day travel itinerary."
 
-Meskipun sederhana untuk diucapkan, tujuan ini masih perlu diperjelas. Semakin jelas tujuan, semakin baik agen (dan kolaborator manusia) dapat fokus mencapai hasil yang tepat, seperti membuat rencana perjalanan komprehensif dengan opsi penerbangan, rekomendasi hotel, dan saran aktivitas.
+Meskipun mudah dinyatakan, tujuan tersebut tetap perlu disempurnakan. Semakin jelas tujuannya, semakin baik agen (dan kolaborator manusia mana pun) dapat berfokus untuk mencapai hasil yang tepat, seperti membuat rencana perjalanan komprehensif yang mencakup pilihan penerbangan, rekomendasi hotel, dan saran aktivitas.
 
-### Pemecahan Tugas
+### Dekomposisi Tugas
 
-Tugas besar atau rumit menjadi lebih mudah dikelola ketika dibagi menjadi subtugas yang lebih kecil dan berorientasi tujuan.
-Untuk contoh rencana perjalanan, Anda dapat memecah tujuan menjadi:
+Tugas besar atau rumit menjadi lebih mudah dikelola ketika dipecah menjadi subtugas yang lebih kecil dan berorientasi pada tujuan.
+Untuk contoh rencana perjalanan, Anda dapat menguraikan tujuan tersebut menjadi:
 
 * Pemesanan Penerbangan
 * Pemesanan Hotel
 * Penyewaan Mobil
 * Personalisasi
 
-Setiap subtugas kemudian dapat ditangani oleh agen atau proses khusus. Satu agen mungkin mengkhususkan diri dalam mencari penawaran penerbangan terbaik, agen lain fokus pada pemesanan hotel, dan seterusnya. Agen pengoordinasi atau “downstream” kemudian dapat menyusun hasil ini menjadi satu rencana perjalanan yang kohesif untuk pengguna akhir.
+Setiap subtugas kemudian dapat ditangani oleh agen atau proses khusus. Satu agen mungkin berfokus mencari penawaran penerbangan terbaik, agen lain berfokus pada pemesanan hotel, dan seterusnya. Agen koordinator atau “hilir” kemudian dapat menyatukan hasil-hasil ini menjadi satu rencana perjalanan yang koheren untuk pengguna akhir.
 
 Pendekatan modular ini juga memungkinkan peningkatan bertahap. Misalnya, Anda dapat menambahkan agen khusus untuk Rekomendasi Makanan atau Saran Aktivitas Lokal dan menyempurnakan rencana perjalanan dari waktu ke waktu.
 
-### Output Terstruktur
+### Keluaran terstruktur
 
-Model Bahasa Besar (LLM) dapat menghasilkan output terstruktur (misalnya JSON) yang lebih mudah untuk diurai dan diproses oleh agen atau layanan downstream. Ini sangat berguna dalam konteks multi-agen, di mana kita dapat menindaklanjuti tugas ini setelah menerima output perencanaan.
+Model Bahasa Besar (LLM) dapat menghasilkan keluaran terstruktur (misalnya, JSON) yang lebih mudah diuraikan dan diproses oleh agen atau layanan hilir. Hal ini sangat berguna dalam konteks multi-agen, ketika tugas-tugas ini dapat dijalankan setelah keluaran perencanaan diterima.
 
-Potongan kode Python berikut menunjukkan agen perencana sederhana yang memecah tujuan menjadi subtugas dan menghasilkan rencana terstruktur:
+Cuplikan Python berikut menunjukkan agen perencanaan sederhana yang menguraikan tujuan menjadi subtugas dan menghasilkan rencana terstruktur:
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model SubTugas Perjalanan
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # kami ingin menetapkan tugas kepada agen
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# Definisikan pesan pengguna
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Agen Perencana dengan Orkestrasi Multi-Agen
+### Agen Perencanaan dengan Orkestrasi Multi-Agen
 
-Dalam contoh ini, Agen Semantic Router menerima permintaan pengguna (misalnya, "Saya perlu rencana hotel untuk perjalanan saya.").
+Dalam contoh ini, Agen Semantic Router menerima permintaan pengguna (misalnya, "Saya memerlukan rencana hotel untuk perjalanan saya.").
 
-Kemudian perencana:
+Selanjutnya, perencana:
 
-* Menerima Rencana Hotel: Perencana mengambil pesan pengguna dan, berdasarkan prompt sistem (termasuk detail agen yang tersedia), menghasilkan rencana perjalanan terstruktur.
-* Mendaftar Agen dan Alatnya: Registri agen memegang daftar agen (misalnya untuk penerbangan, hotel, sewa mobil, dan aktivitas) beserta fungsi atau alat yang mereka tawarkan.
-* Mengarahkan Rencana ke Agen Terkait: Bergantung pada jumlah subtugas, perencana mengirim pesan langsung ke agen khusus (untuk skenario tugas tunggal) atau mengoordinasi melalui pengelola chat grup untuk kolaborasi multi-agen.
-* Merangkum Hasil: Akhirnya, perencana merangkum rencana yang dihasilkan untuk kejelasan.
-Contoh kode Python berikut menggambarkan langkah-langkah ini:
+* Menerima Rencana Hotel: Perencana menerima pesan pengguna dan, berdasarkan prompt sistem (termasuk detail agen yang tersedia), menghasilkan rencana perjalanan terstruktur.
+* Mencantumkan Agen dan Alatnya: Registri agen menyimpan daftar agen (misalnya, untuk penerbangan, hotel, penyewaan mobil, dan aktivitas) beserta fungsi atau alat yang mereka sediakan.
+* Meneruskan Rencana ke Agen Terkait: Bergantung pada jumlah subtugas, perencana mengirimkan pesan secara langsung ke agen khusus (untuk skenario dengan satu tugas) atau berkoordinasi melalui manajer obrolan grup untuk kolaborasi multi-agen.
+* Merangkum Hasil: Terakhir, perencana merangkum rencana yang dihasilkan agar lebih jelas.
+Contoh kode Python berikut menunjukkan langkah-langkah ini:
 
 ```python
 
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model SubTugas Perjalanan
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # kami ingin menetapkan tugas kepada agen
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Buat klien
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# Tentukan pesan pengguna
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Cetak konten respons setelah memuatnya sebagai JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Berikut adalah output dari kode sebelumnya dan Anda kemudian dapat menggunakan output terstruktur ini untuk mengarahkan ke `assigned_agent` dan merangkum rencana perjalanan kepada pengguna akhir.
+Berikut adalah keluaran dari kode sebelumnya, yang kemudian dapat Anda gunakan untuk meneruskan keluaran terstruktur ini ke `assigned_agent` dan merangkum rencana perjalanan bagi pengguna akhir.
 
 ```json
 {
@@ -220,21 +220,21 @@ Berikut adalah output dari kode sebelumnya dan Anda kemudian dapat menggunakan o
 }
 ```
 
-Notebook contoh dengan kode sebelumnya tersedia [di sini](./code_samples/07-python-agent-framework.ipynb).
+Selesaikan [penyiapan notebook Foundry](../00-course-setup/README.md#verify-your-setup), lalu jalankan [notebook perencanaan](./code_samples/07-python-agent-framework.ipynb). Alat pemesanannya disimulasikan; kredensial layanan perjalanan tidak diperlukan.
 
 ### Perencanaan Iteratif
 
-Beberapa tugas membutuhkan interaksi bolak-balik atau perencanaan ulang, di mana hasil dari satu subtugas memengaruhi berikutnya. Misalnya, jika agen menemukan format data tak terduga saat memesan penerbangan, ia mungkin perlu menyesuaikan strateginya sebelum melanjutkan ke pemesanan hotel.
+Beberapa tugas memerlukan proses bolak-balik atau perencanaan ulang, ketika hasil dari satu subtugas memengaruhi subtugas berikutnya. Misalnya, jika agen menemukan format data yang tidak terduga saat memesan penerbangan, agen mungkin perlu menyesuaikan strateginya sebelum melanjutkan ke pemesanan hotel.
 
-Selain itu, umpan balik pengguna (misalnya manusia memutuskan mereka lebih suka penerbangan lebih awal) dapat memicu perencanaan ulang sebagian. Pendekatan dinamis dan iteratif ini memastikan solusi akhir sesuai dengan kendala dunia nyata dan preferensi pengguna yang berkembang.
+Selain itu, umpan balik pengguna (misalnya, seseorang memutuskan bahwa ia lebih memilih penerbangan yang lebih awal) dapat memicu perencanaan ulang sebagian. Pendekatan dinamis dan iteratif ini memastikan solusi akhir selaras dengan batasan dunia nyata dan preferensi pengguna yang terus berkembang.
 
-contoh kode
+misalnya, contoh kode
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. sama seperti kode sebelumnya dan teruskan riwayat pengguna, rencana saat ini
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,28 +253,28 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. rencanakan ulang dan kirim tugas ke agen masing-masing
+# .. re-plan and send the tasks to respective agents
 ```
 
-Untuk perencanaan yang lebih komprehensif, lihat blog <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a> untuk menyelesaikan tugas kompleks.
+Untuk perencanaan yang lebih menyeluruh, lihat <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Artikel Blog</a> Magnetic One untuk menyelesaikan tugas kompleks.
 
 ## Ringkasan
 
-Dalam artikel ini kita telah melihat contoh bagaimana kita dapat membuat perencana yang dapat secara dinamis memilih agen yang tersedia yang telah didefinisikan. Output dari Perencana memecah tugas dan menetapkan agen sehingga mereka dapat dieksekusi. Diasumsikan agen memiliki akses ke fungsi/alat yang diperlukan untuk menjalankan tugas. Selain agen, Anda dapat memasukkan pola lain seperti refleksi, perangkum, dan chat round robin untuk menyesuaikan lebih lanjut.
+Dalam artikel ini, kita telah melihat contoh cara membuat perencana yang dapat memilih agen yang tersedia dan telah ditentukan secara dinamis. Keluaran perencana menguraikan tugas dan menetapkan agen agar tugas tersebut dapat dijalankan. Agen diasumsikan memiliki akses ke fungsi/alat yang diperlukan untuk menjalankan tugas. Selain agen, Anda dapat menyertakan pola lain seperti refleksi, peringkas, dan obrolan round robin untuk penyesuaian lebih lanjut.
 
 ## Sumber Daya Tambahan
 
-Magnetic One - Sistem multi-agen generalis untuk menyelesaikan tugas kompleks dan telah mencapai hasil mengesankan pada beberapa tolok ukur agentik yang menantang. Referensi: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>. Dalam implementasi ini, orkestrator membuat rencana khusus tugas dan mendelegasikan tugas-tugas ini ke agen yang tersedia. Selain perencanaan, orkestrator juga menggunakan mekanisme pelacakan untuk memantau kemajuan tugas dan merencanakan ulang jika diperlukan.
+Magentic One - Sistem multi-agen serbaguna untuk menyelesaikan tugas kompleks yang telah mencapai hasil mengesankan pada berbagai tolok ukur agen yang menantang. Referensi: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Dalam implementasi ini, orkestrator membuat rencana khusus tugas dan mendelegasikan tugas tersebut kepada agen yang tersedia. Selain perencanaan, orkestrator juga menggunakan mekanisme pelacakan untuk memantau kemajuan tugas dan merencanakan ulang sesuai kebutuhan.
 
-### Punya Pertanyaan Lebih Lanjut tentang Pola Perencanaan?
+### Masih Punya Pertanyaan tentang Pola Desain Perencanaan?
 
-Bergabunglah dengan [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pelajar lain, menghadiri jam kantor, dan mendapatkan jawaban atas pertanyaan tentang Agen AI Anda.
+Bergabunglah dengan [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pelajar lain, mengikuti sesi konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang Agen AI.
 
 ## Pelajaran Sebelumnya
 
-[Membangun Agen AI yang Dapat Dipercaya](../06-building-trustworthy-agents/README.md)
+[Membangun Agen AI yang Tepercaya](../06-building-trustworthy-agents/README.md)
 
-## Pelajaran Selanjutnya
+## Pelajaran Berikutnya
 
 [Pola Desain Multi-Agen](../08-multi-agent/README.md)
 

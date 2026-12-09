@@ -1,42 +1,42 @@
-# 🎨 Agentic Design Patterns wit Azure OpenAI (Responses API) (.NET)
+# 🎨 Design Pattern wey Agent dey Use wit Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Wetin You Go Learn
 
-Dis example dey show enterprise-level design patterns wey dem dey use build intelligent agents wit Microsoft Agent Framework for .NET plus Azure OpenAI (Responses API) integration. You go learn professional patterns and architecture ways wey fit make agents ready for production, easy to maintain, and fit grow well.
+Dis example dey show professional design pattern dem for build smart agent dem wit Microsoft Agent Framework for .NET, wey connect wit Microsoft Foundry (Responses API). You go learn professional pattern dem and architecture approach dem wey go make agent dem ready for production, easy to maintain, and able to grow.
 
-### Enterprise Design Patterns
+### Enterprise Design Pattern Dem
 
-- 🏭 **Factory Pattern**: Standard way to create agent wit dependency injection
-- 🔧 **Builder Pattern**: Fluent way to configure and set up agent
-- 🧵 **Thread-Safe Patterns**: How to manage concurrent conversation well
-- 📋 **Repository Pattern**: Organized tool and ability management
+- 🏭 **Factory Pattern**: Standard way to create agent dem wit dependency injection
+- 🔧 **Builder Pattern**: Easy way to configure and set up agent dem
+- 🧵 **Thread-Safe Pattern Dem**: Manage conversation dem wey dey happen at the same time
+- 📋 **Repository Pattern**: Arrange tool dem and wetin dem fit do
 
-## 🎯 .NET-Specific Architectural Benefits
+## 🎯 Special Architecture Benefit for .NET
 
-### Enterprise Features
+### Enterprise Feature Dem
 
-- **Strong Typing**: Compile-time check and IntelliSense support
-- **Dependency Injection**: Built-in DI container join
-- **Configuration Management**: IConfiguration and Options patterns
-- **Async/Await**: Correct support for asynchronous programming
+- **Strong Typing**: Check code as you dey compile am and support IntelliSense
+- **Dependency Injection**: E dey work wit built-in DI container
+- **Configuration Management**: IConfiguration and Options pattern dem
+- **Async/Await**: Full support for asynchronous programming
 
-### Production-Ready Patterns
+### Pattern Dem Wey Ready for Production
 
 - **Logging Integration**: ILogger and structured logging support
-- **Health Checks**: Built-in monitoring and diagnostic tools
-- **Configuration Validation**: Strong typing wit data annotations
-- **Error Handling**: Structured way to handle exceptions
+- **Health Checks**: Monitoring and diagnostics wey dey inside already
+- **Configuration Validation**: Strong typing wit data annotation dem
+- **Error Handling**: Manage exception dem in organized way
 
 ## 🔧 Technical Architecture
 
-### Core .NET Components
+### Main .NET Component Dem
 
-- **Microsoft.Extensions.AI**: Unified AI service abstractions
-- **Microsoft.Agents.AI**: Enterprise agent orchestration framework
-- **Azure OpenAI (Responses API)**: High-performance API client patterns
-- **Configuration System**: appsettings.json and environment join
+- **Microsoft.Extensions.AI**: One set of AI service abstraction dem
+- **Microsoft.Agents.AI**: Enterprise framework to arrange how agent dem work
+- **Microsoft Foundry (Responses API)**: Pattern dem for API client wey dey perform well
+- **Configuration System**: appsettings.json and environment connection
 
-### Design Pattern Implementation
+### How Dem Use Design Pattern
 
 ```mermaid
 graph LR
@@ -46,108 +46,110 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Enterprise Patterns Wey Dem Show
+## 🏗️ Enterprise Pattern Dem Wey Dis Show
 
-### 1. **Creational Patterns**
+### 1. **Creational Pattern Dem**
 
-- **Agent Factory**: Centralized agent creation wit consistent configuration
-- **Builder Pattern**: Fluent API for complex agent configuration
-- **Singleton Pattern**: Shared resources and configuration management
-- **Dependency Injection**: Loose coupling and easy to test
+- **Agent Factory**: One place to create agent dem wit consistent configuration
+- **Builder Pattern**: Fluent API to configure agent dem wey get plenty detail
+- **Singleton Pattern**: Manage shared resource dem and configuration
+- **Dependency Injection**: Loose coupling and easy testing
 
-### 2. **Behavioral Patterns**
+### 2. **Behavioral Pattern Dem**
 
-- **Strategy Pattern**: Different ways to run tools
-- **Command Pattern**: Encapsulated agent operations wit undo/redo
-- **Observer Pattern**: Event-driven agent lifecycle management
-- **Template Method**: Standard way to run agent workflows
+- **Strategy Pattern**: Different strategy dem wey you fit swap to run tool dem
+- **Command Pattern**: Agent work wey dey packaged and fit undo or redo
+- **Observer Pattern**: Manage agent life cycle wit event dem
+- **Template Method**: Standard way to run agent workflow dem
 
-### 3. **Structural Patterns**
+### 3. **Structural Pattern Dem**
 
-- **Adapter Pattern**: Azure OpenAI (Responses API) integration layer
-- **Decorator Pattern**: Agent ability enhancement
-- **Facade Pattern**: Simplified agent interaction interfaces
-- **Proxy Pattern**: Lazy loading and caching for better performance
+- **Adapter Pattern**: Microsoft Foundry (Responses API) connection layer
+- **Decorator Pattern**: Make agent fit do more thing
+- **Facade Pattern**: Make agent interaction interface dem simple
+- **Proxy Pattern**: Load and cache things only when dem need am, to improve performance
 
-## 📚 .NET Design Principles
+## 📚 .NET Design Principle Dem
 
-### SOLID Principles
+### SOLID Principle Dem
 
-- **Single Responsibility**: Each component get one clear job
-- **Open/Closed**: Fit extend without change the original code
-- **Liskov Substitution**: Interface-based tool implementations
-- **Interface Segregation**: Focused, cohesive interfaces
-- **Dependency Inversion**: Depend on abstractions, no concretes
+- **Single Responsibility**: Each component get one clear work
+- **Open/Closed**: You fit add new thing without changing wetin don dey
+- **Liskov Substitution**: Tool implementation dem wey dey use interface
+- **Interface Segregation**: Interface dem wey focus on related thing
+- **Dependency Inversion**: Depend on abstraction, no be concrete thing
 
 ### Clean Architecture
 
-- **Domain Layer**: Core agent and tool abstractions
-- **Application Layer**: Agent orchestration and workflows
-- **Infrastructure Layer**: Azure OpenAI (Responses API) integration and external services
-- **Presentation Layer**: User interaction and response formatting
+- **Domain Layer**: Main agent and tool abstraction dem
+- **Application Layer**: How agent dem dey arranged and workflow dem
+- **Infrastructure Layer**: Microsoft Foundry (Responses API) connection and outside service dem
+- **Presentation Layer**: How user dey interact and how response dem dey arranged
 
-## 🔒 Enterprise Things Wey You Go Need Consider
+## 🔒 Enterprise Matter Dem
 
 ### Security
 
-- **Credential Management**: Secure API key handling wit IConfiguration
-- **Input Validation**: Strong typing and data annotation check
-- **Output Sanitization**: Secure response processing and filtering
-- **Audit Logging**: Complete operation tracking
+- **Credential Management**: Handle API key dem securely wit IConfiguration
+- **Input Validation**: Strong typing and data annotation validation
+- **Output Sanitization**: Process and filter response dem securely
+- **Audit Logging**: Track operation dem well-well
 
 ### Performance
 
-- **Async Patterns**: Non-blocking I/O operations
-- **Connection Pooling**: Efficient HTTP client management
-- **Caching**: Response caching for better performance
-- **Resource Management**: Correct disposal and cleanup patterns
+- **Async Pattern Dem**: I/O operation dem wey no dey block
+- **Connection Pooling**: Manage HTTP client dem well
+- **Caching**: Cache response dem to improve performance
+- **Resource Management**: Dispose and clean up things the right way
 
 ### Scalability
 
-- **Thread Safety**: Support to run agents concurrently
-- **Resource Pooling**: Efficient resource use
-- **Load Management**: Rate limiting and backpressure handling
-- **Monitoring**: Performance metrics and health checks
+- **Thread Safety**: Support agent dem wey dey run at the same time
+- **Resource Pooling**: Use resource dem well
+- **Load Management**: Control request rate and handle backpressure
+- **Monitoring**: Performance measurement and health check dem
 
-## 🚀 Production Deployment
+## 🚀 Put Am for Production
 
-- **Configuration Management**: Environment-specific settings
-- **Logging Strategy**: Structured logging wit correlation IDs
-- **Error Handling**: Global exception handling wit proper recovery
-- **Monitoring**: Application insights and performance counters
-- **Testing**: Unit tests, integration tests, and load testing patterns
+- **Configuration Management**: Settings for different environment dem
+- **Logging Strategy**: Structured logging wit correlation ID dem
+- **Error Handling**: Handle exception dem everywhere and recover well
+- **Monitoring**: Application insights and performance counter dem
+- **Testing**: Unit test dem, integration test dem, and load testing pattern dem
 
-Ready to build enterprise-level intelligent agents wit .NET? Make we design something wey strong! 🏢✨
+You ready to build smart agent dem wey fit work for enterprise wit .NET? Make we design something wey strong! 🏢✨
 
 ## 🚀 How to Start
 
-### Wetin You Go Need First
+The agent dem for dis sample dey run inside the process. Dem dey call the project Responses API to make the model inference; dem no be agent version dem wey register for Foundry. The SDK package versions wey dem pin mark some Responses and tool type dem as experimental; the examples dey opt in to those diagnostics directly.
+
+### Wetin You Need First
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or newer
-- An [Azure subscription](https://azure.microsoft.com/free/) wit Azure OpenAI resource and model deployment
+- One [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and model deployment wey fit use Responses
 - The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in wit `az login`
 
-### Required Environment Variables
+### Environment Variable Dem Wey You Need
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Den sign in make AzureCliCredential fit get token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Den sign in make AzureCliCredential fit get token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Sample Code
 
-To run the example code,
+To run the code example,
 
 ```bash
 # zsh/bash
@@ -161,124 +163,7 @@ Or use the dotnet CLI:
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Check [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) for the full code.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Check [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) to see the complete code.
 
 ---
 

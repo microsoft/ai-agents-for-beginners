@@ -1,75 +1,77 @@
-# 🌍 মাইক্রোসফ্ট এজেন্ট ফ্রেমওয়ার্ক (.NET) সহ AI ট্রাভেল এজেন্ট
+# 🌍 Microsoft Agent Framework দিয়ে AI ট্রাভেল এজেন্ট (.NET)
 
 ## 📋 পরিস্থিতির সংক্ষিপ্ত বিবরণ
 
-এই উদাহরণটি দেখায় কিভাবে .NET এর জন্য মাইক্রোসফ্ট এজেন্ট ফ্রেমওয়ার্ক ব্যবহার করে একটি বুদ্ধিমান ভ্রমণ পরিকল্পনা এজেন্ট তৈরি করতে হয়। এজেন্টটি স্বয়ংক্রিয়ভাবে বিশ্বের বিভিন্ন এলাকা থেকে ব্যক্তিগতকৃত দৈনিক ভ্রমণ পরিকল্পনা তৈরি করতে পারে।
+এই উদাহরণে দেখানো হয়েছে কীভাবে .NET-এর জন্য Microsoft Agent Framework ব্যবহার করে একটি বুদ্ধিমান ভ্রমণ পরিকল্পনা এজেন্ট তৈরি করা যায়। এজেন্টটি বিশ্বের বিভিন্ন এলোমেলো গন্তব্যের জন্য স্বয়ংক্রিয়ভাবে ব্যক্তিগতকৃত দৈনিক ভ্রমণসূচি তৈরি করতে পারে।
 
-### মূল সক্ষমতাসমূহ:
+### প্রধান সক্ষমতা:
 
-- 🎲 **র‍্যান্ডম গন্তব্য নির্বাচন**: ছুটি কাটানোর জায়গা বেছে নিতে একটি কাস্টম টুল ব্যবহার করে
-- 🗺️ **বুদ্ধিমান ট্রিপ পরিকল্পনা**: বিস্তারিত দৈনিক পরিকল্পনা তৈরি করে
-- 🔄 **রিয়েল-টাইম স্ট্রিমিং**: তাত্ক্ষণিক এবং স্ট্রিমিং উভয় প্রতিক্রিয়া সমর্থন করে
-- 🛠️ **কাস্টম টুল ইন্টিগ্রেশন**: এজেন্টের সক্ষমতা বৃদ্ধির কিভাবে প্রদর্শন করা হয়
+- 🎲 **এলোমেলো গন্তব্য নির্বাচন**: ছুটি কাটানোর স্থান বেছে নিতে একটি কাস্টম টুল ব্যবহার করে
+- 🗺️ **বুদ্ধিমান ভ্রমণ পরিকল্পনা**: দিনভিত্তিক বিস্তারিত ভ্রমণসূচি তৈরি করে
+- 🔄 **রিয়েল-টাইম স্ট্রিমিং**: তাৎক্ষণিক ও স্ট্রিমিং উভয় ধরনের প্রতিক্রিয়া সমর্থন করে
+- 🛠️ **কাস্টম টুল ইন্টিগ্রেশন**: এজেন্টের সক্ষমতা কীভাবে বাড়ানো যায় তা দেখায়
 
-## 🔧 প্রযুক্তিগত স্থাপত্য
+## 🔧 প্রযুক্তিগত আর্কিটেকচার
 
 ### মূল প্রযুক্তি
 
-- **মাইক্রোসফ্ট এজেন্ট ফ্রেমওয়ার্ক**: AI এজেন্ট উন্নয়নের জন্য সর্বশেষ .NET ইমপ্লিমেন্টেশন
-- **Azure OpenAI (রেসপন্সেস API)**: মডেল অনুমানের জন্য Azure OpenAI Responses API ব্যবহার করে
-- **Azure Identity**: `AzureCliCredential` (`az login`) এর মাধ্যমে সুরক্ষিত সাইন ইন
-- **সুরক্ষিত কনফিগারেশন**: পরিবেশ-ভিত্তিক এন্ডপয়েন্ট পরিচালনা
+- **Microsoft Agent Framework**: AI এজেন্ট তৈরির জন্য সর্বশেষ .NET বাস্তবায়ন
+- **Microsoft Foundry (Responses API)**: মডেল ইনফারেন্সের জন্য Microsoft Foundry Responses API ব্যবহার করে
+- **Azure Identity**: নিরাপদ সাইন-ইনের জন্য ব্যবহার করা হয় `AzureCliCredential` (`az login`)
+- **নিরাপদ কনফিগারেশন**: এনভায়রনমেন্টভিত্তিক এন্ডপয়েন্ট ব্যবস্থাপনা
 
-### মূল উপাদানসমূহ
+### প্রধান উপাদান
 
-1. **AIAgent**: কথোপকথন প্রবাহ পরিচালনা করার মূল এজেন্ট অর্কেস্ট্রেটর
-2. **কাস্টম টুলস**: এজেন্টের জন্য উপলব্ধ `GetRandomDestination()` ফাংশন
-3. **রেসপন্সেস ক্লায়েন্ট**: Azure OpenAI Responses ভিত্তিক কথোপকথন ইন্টারফেস
-4. **স্ট্রিমিং সহায়তা**: রিয়েল-টাইম প্রতিক্রিয়া তৈরির সক্ষমতা
+1. **AIAgent**: মূল এজেন্ট অর্কেস্ট্রেটর, যা কথোপকথনের প্রবাহ পরিচালনা করে
+2. **কাস্টম টুল**: `GetRandomDestination()` এজেন্টের জন্য উপলব্ধ ফাংশন
+3. **Responses Client**: Microsoft Foundry Responses-ভিত্তিক কথোপকথন ইন্টারফেস
+4. **স্ট্রিমিং সমর্থন**: রিয়েল-টাইমে প্রতিক্রিয়া তৈরির সক্ষমতা
 
 ### ইন্টিগ্রেশন প্যাটার্ন
 
 ```mermaid
 graph LR
-    A[ব্যবহারকারীর অনুরোধ] --> B[এআই এজেন্ট]
-    B --> C[আজিউর ওপেনএআই (রেসপন্সেস এপিআই)]
-    B --> D[GetRandomDestination টুল]
-    C --> E[ভ্রমণ সূচিপত্র]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 যাত্রা শুরু করা
+## 🚀 শুরু করা
 
-### প্রয়োজনীয়তা
+এই নমুনার এজেন্টগুলো প্রক্রিয়ার মধ্যেই চলে। মডেল ইনফারেন্সের জন্য তারা প্রজেক্টের Responses API কল করে; এগুলো Foundry-তে নিবন্ধিত এজেন্ট সংস্করণ নয়। নির্দিষ্ট সংস্করণে পিন করা SDK প্যাকেজগুলো কিছু Responses ও টুল টাইপকে পরীক্ষামূলক হিসেবে চিহ্নিত করে; উদাহরণগুলোতে স্পষ্টভাবে সেই ডায়াগনস্টিকগুলো সক্রিয় করা হয়েছে।
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) বা এর ওপর
-- একটি [Azure সাবস্ক্রিপশন](https://azure.microsoft.com/free/) যার সাথে একটি Azure OpenAI রিসোর্স এবং একটি মডেল ডেপ্লয়মেন্ট আছে
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` দিয়ে সাইন ইন করুন
+### পূর্বশর্ত
 
-### প্রয়োজনীয় পরিবেশ ভেরিয়েবলস
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) বা তার পরবর্তী সংস্করণ
+- একটি [Azure সাবস্ক্রিপশন](https://azure.microsoft.com/free/) যাতে একটি Microsoft Foundry প্রজেক্ট ও Responses-সমর্থিত মডেল ডিপ্লয়মেন্ট রয়েছে
+- এই [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — সাইন ইন করুন এই কমান্ড দিয়ে: `az login`
+
+### প্রয়োজনীয় এনভায়রনমেন্ট ভেরিয়েবল
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# তারপর সাইন ইন করুন যাতে AzureCliCredential একটি টোকেন পেতে পারে
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# পাওয়ারশেল
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# তারপর সাইন ইন করুন যাতে AzureCliCredential একটি টোকেন পেতে পারে
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### নমুনা কোড
 
-কোড উদাহরণ চালানোর জন্য,
+কোডের উদাহরণটি চালাতে,
 
 ```bash
-# জেডএসএইচ/বাশ
+# zsh/bash
 chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
@@ -80,96 +82,21 @@ chmod +x ./01-dotnet-agent-framework.cs
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-সম্পূর্ণ কোডের জন্য দেখুন [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs)।
+দেখুন [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) সম্পূর্ণ কোডের জন্য।
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 মূল শিক্ষণীয় বিষয়
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
+1. **এজেন্ট আর্কিটেকচার**: Microsoft Agent Framework .NET-এ AI এজেন্ট তৈরির জন্য একটি পরিচ্ছন্ন, টাইপ-সুরক্ষিত পদ্ধতি প্রদান করে
+2. **টুল ইন্টিগ্রেশন**: যেসব ফাংশনে `[Description]` অ্যাট্রিবিউট যুক্ত করা হয়, সেগুলো এজেন্টের জন্য উপলব্ধ টুল হয়ে ওঠে
+3. **কনফিগারেশন ব্যবস্থাপনা**: এনভায়রনমেন্ট ভেরিয়েবল ও নিরাপদ ক্রেডেনশিয়াল ব্যবস্থাপনায় .NET-এর সর্বোত্তম অনুশীলন অনুসরণ করা হয়
+4. **Microsoft Foundry Responses API**: এজেন্টটি Azure.AI.Projects SDK-এর মাধ্যমে Microsoft Foundry Responses API ব্যবহার করে
 
-using System.ComponentModel;
+## 🔗 অতিরিক্ত রিসোর্স
 
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 গুরুত্বপূর্ণ শিক্ষা
-
-1. **এজেন্ট আর্কিটেকচার**: মাইক্রোসফ্ট এজেন্ট ফ্রেমওয়ার্ক .NET এ AI এজেন্ট তৈরির জন্য পরিষ্কার, টাইপ-সেফ পদ্ধতি প্রদান করে
-2. **টুল ইন্টিগ্রেশন**: `[Description]` অ্যাট্রিবিউট সহ ফাংশনগুলি এজেন্টের জন্য উপলব্ধ টুলে পরিণত হয়
-3. **কনফিগারেশন ম্যানেজমেন্ট**: পরিবেশ ভেরিয়েবল এবং সুরক্ষিত ক্রেডেনশিয়াল ব্যবস্থাপনা .NET-এর সেরা অনুশীলন অনুসরণ করে
-4. **Azure OpenAI Responses API**: এজেন্ট Azure.AI.OpenAI SDK-এর মাধ্যমে Azure OpenAI Responses API ব্যবহার করে
-
-## 🔗 অতিরিক্ত রিসোর্সেস
-
-- [মাইক্রোসফ্ট এজেন্ট ফ্রেমওয়ার্ক ডকুমেন্টেশন](https://learn.microsoft.com/agent-framework)
-- [মাইক্রোসফ্ট ফাউন্ড্রিতে Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Agent Framework ডকুমেন্টেশন](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET সিঙ্গল ফাইল অ্যাপস](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET একক ফাইল অ্যাপ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

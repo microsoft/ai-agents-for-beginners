@@ -1,107 +1,109 @@
-# 🛠️ Penggunaan Alat Lanjutan dengan Azure OpenAI (Responses API) (.NET)
+# 🛠️ Penggunaan Alat Lanjutan dengan Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Objektif Pembelajaran
 
-Buku nota ini menunjukkan corak integrasi alat tahap perusahaan menggunakan Microsoft Agent Framework dalam .NET dengan Azure OpenAI (Responses API). Anda akan belajar membina ejen canggih dengan pelbagai alat khusus, memanfaatkan jenis yang kuat C# dan ciri perusahaan .NET.
+Buku nota ini menunjukkan corak penyepaduan alat bertaraf perusahaan menggunakan Microsoft Agent Framework dalam .NET dengan Microsoft Foundry (Responses API). Anda akan belajar membina ejen canggih dengan berbilang alat khusus, memanfaatkan penaipan kukuh C# dan ciri perusahaan .NET.
 
 ### Keupayaan Alat Lanjutan yang Akan Anda Kuasai
 
-- 🔧 **Senibina Multi-Alat**: Membina ejen dengan pelbagai keupayaan khusus
+- 🔧 **Seni Bina Berbilang Alat**: Membina ejen dengan berbilang keupayaan khusus
 - 🎯 **Pelaksanaan Alat Selamat Jenis**: Memanfaatkan pengesahan masa kompilasi C#
-- 📊 **Corak Alat Perusahaan**: Reka bentuk alat siap produksi dan pengurusan ralat
-- 🔗 **Komposisi Alat**: Menggabungkan alat untuk aliran kerja perniagaan kompleks
+- 📊 **Corak Alat Perusahaan**: Reka bentuk alat sedia pengeluaran dan pengendalian ralat
+- 🔗 **Penggabungan Alat**: Menggabungkan alat untuk aliran kerja perniagaan yang kompleks
 
-## 🎯 Kelebihan Senibina Alat .NET
+## 🎯 Kelebihan Seni Bina Alat .NET
 
 ### Ciri Alat Perusahaan
 
-- **Pengesahan Masa Kompilasi**: Jenis kuat memastikan ketepatan parameter alat
-- **Suntikan Kebergantungan**: Integrasi bekas IoC untuk pengurusan alat
-- **Corak Async/Await**: Pelaksanaan alat tanpa blokir dengan pengurusan sumber yang betul
-- **Log Berstruktur**: Integrasi log terbina dalam untuk pemantauan pelaksanaan alat
+- **Pengesahan Masa Kompilasi**: Penaipan kukuh memastikan ketepatan parameter alat
+- **Suntikan Kebergantungan**: Penyepaduan bekas IoC untuk pengurusan alat
+- **Corak Async/Await**: Pelaksanaan alat tanpa sekatan dengan pengurusan sumber yang betul
+- **Pengelogan Berstruktur**: Penyepaduan pengelogan terbina dalam untuk pemantauan pelaksanaan alat
 
-### Corak Sedia Produksi
+### Corak Sedia Pengeluaran
 
-- **Pengurusan Pengecualian**: Pengurusan ralat menyeluruh dengan pengecualian berjenis
-- **Pengurusan Sumber**: Corak pelupusan yang betul dan pengurusan memori
-- **Pemantauan Prestasi**: Metrik terbina dalam dan penunjuk prestasi
+- **Pengendalian Pengecualian**: Pengurusan ralat menyeluruh dengan pengecualian bertip
+- **Pengurusan Sumber**: Corak pelupusan dan pengurusan memori yang betul
+- **Pemantauan Prestasi**: Metrik dan pembilang prestasi terbina dalam
 - **Pengurusan Konfigurasi**: Konfigurasi selamat jenis dengan pengesahan
 
-## 🔧 Senibina Teknikal
+## 🔧 Seni Bina Teknikal
 
-### Komponen Alat Teras .NET
+### Komponen Teras Alat .NET
 
-- **Microsoft.Extensions.AI**: Lapisan abstraksi alat bersatu
-- **Microsoft.Agents.AI**: Orkestrasi alat tahap perusahaan
-- **Azure OpenAI (Responses API)**: Klien API berprestasi tinggi dengan penyaluran sambungan
+- **Microsoft.Extensions.AI**: Lapisan abstraksi alat yang disatukan
+- **Microsoft.Agents.AI**: Pengorkestraan alat bertaraf perusahaan
+- **Microsoft Foundry (Responses API)**: Klien API berprestasi tinggi dengan pengumpulan sambungan
 
-### Saluran Pelaksanaan Alat
+### Saluran Paip Pelaksanaan Alat
 
 ```mermaid
 graph LR
-    A[Permintaan Pengguna] --> B[Analisis Ejen]
-    B --> C[Pemilihan Alat]
-    C --> D[Pengesahan Jenis]
-    B --> E[Pengikatan Parameter]
-    E --> F[Pelaksanaan Alat]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Pemprosesan Keputusan]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Respons]
+    G --> H[Response]
 ```
 
 ## 🛠️ Kategori & Corak Alat
 
 ### 1. **Alat Pemprosesan Data**
 
-- **Pengesahan Input**: Jenis kuat dengan anotasi data
-- **Operasi Transformasi**: Penukaran dan pemformatan data selamat jenis
+- **Pengesahan Input**: Penaipan kukuh dengan anotasi data
+- **Operasi Transformasi**: Penukaran dan pemformatan data yang selamat jenis
 - **Logik Perniagaan**: Alat pengiraan dan analisis khusus domain
 - **Pemformatan Output**: Penjanaan respons berstruktur
 
-### 2. **Alat Integrasi**
+### 2. **Alat Penyepaduan** 
 
-- **Penyambung API**: Integrasi perkhidmatan RESTful dengan HttpClient
-- **Alat Pangkalan Data**: Integrasi Entity Framework untuk akses data
-- **Operasi Fail**: Operasi sistem fail selamat dengan pengesahan
-- **Perkhidmatan Luaran**: Corak integrasi perkhidmatan pihak ketiga
+- **Penyambung API**: Penyepaduan perkhidmatan RESTful dengan HttpClient
+- **Alat Pangkalan Data**: Penyepaduan Entity Framework untuk akses data
+- **Operasi Fail**: Operasi sistem fail yang selamat dengan pengesahan
+- **Perkhidmatan Luaran**: Corak penyepaduan perkhidmatan pihak ketiga
 
 ### 3. **Alat Utiliti**
 
 - **Pemprosesan Teks**: Utiliti manipulasi dan pemformatan rentetan
-- **Operasi Tarikh/Masa**: Pengiraan tarikh/masa peka budaya
-- **Alat Matematik**: Pengiraan ketepatan dan operasi statistik
+- **Operasi Tarikh/Masa**: Pengiraan tarikh/masa yang peka budaya
+- **Alat Matematik**: Pengiraan ketepatan tinggi dan operasi statistik
 - **Alat Pengesahan**: Pengesahan peraturan perniagaan dan pengesahan data
 
-Sedia untuk membina ejen tahap perusahaan dengan keupayaan alat selamat jenis yang berkuasa dalam .NET? Mari kita rancang beberapa penyelesaian tahap profesional! 🏢⚡
+Bersedia untuk membina ejen bertaraf perusahaan dengan keupayaan alat yang berkuasa dan selamat jenis dalam .NET? Mari reka bentuk beberapa penyelesaian bertaraf profesional! 🏢⚡
 
 ## 🚀 Bermula
 
+Ejen dalam sampel ini berjalan dalam proses. Ejen tersebut memanggil API Responses projek untuk inferens model; ia bukan versi ejen berdaftar dalam Foundry. Pakej SDK yang dipinkan menandakan sesetengah jenis Responses dan alat sebagai percubaan; contoh ini memilih untuk mengaktifkan diagnostik tersebut secara jelas.
+
 ### Prasyarat
 
-- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) atau lebih tinggi
-- [Langganan Azure](https://azure.microsoft.com/free/) dengan sumber Azure OpenAI dan penyebaran model
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) atau lebih tinggi
+- [Langganan Azure](https://azure.microsoft.com/free/) dengan projek Microsoft Foundry dan penggunaan model yang menyokong Responses
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — log masuk dengan `az login`
 
-### Pembolehubah Persekitaran Diperlukan
+### Pemboleh Ubah Persekitaran yang Diperlukan
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Kemudian daftar masuk supaya AzureCliCredential boleh mendapatkan token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Kemudian log masuk supaya AzureCliCredential dapat memperoleh token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Kod Contoh
+### Kod Sampel
 
 Untuk menjalankan contoh kod,
 
@@ -118,123 +120,6 @@ dotnet run ./04-dotnet-agent-framework.cs
 ```
 
 Lihat [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) untuk kod lengkap.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
 
 ---
 

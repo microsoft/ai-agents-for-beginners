@@ -1,44 +1,44 @@
-[![Agenți AI de Încredere](../../../translated_images/ro/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Agenți AI de încredere](../../../translated_images/ro/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Apăsați pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
+> _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
 
-# Construirea Agenților AI de Încredere
+# Crearea unor agenți AI de încredere
 
 ## Introducere
 
-Această lecție va acoperi:
+Această lecție va aborda:
 
-- Cum să construiești și să implementezi agenți AI siguri și eficienți
-- Considerații importante de securitate în dezvoltarea agenților AI.
-- Cum să menții confidențialitatea datelor și a utilizatorilor în dezvoltarea agenților AI.
+- Cum să creați și să implementați agenți AI siguri și eficienți
+- Considerații importante privind securitatea în dezvoltarea agenților AI.
+- Cum să protejați datele și confidențialitatea utilizatorilor în dezvoltarea agenților AI.
 
-## Obiectivele Învățării
+## Obiective de învățare
 
-După finalizarea acestei lecții, veți ști cum să:
+După ce parcurgeți această lecție, veți ști cum să:
 
-- Identificați și să atenuați riscurile în crearea agenților AI.
-- Implementați măsuri de securitate pentru a asigura gestionarea corectă a datelor și accesului.
-- Creați agenți AI care mențin confidențialitatea datelor și oferă o experiență de utilizator de calitate.
+- Identificați și să atenuați riscurile la crearea agenților AI.
+- Implementați măsuri de securitate pentru a vă asigura că datele și accesul sunt gestionate corespunzător.
+- Creați agenți AI care protejează confidențialitatea datelor și oferă o experiență de calitate utilizatorilor.
 
 ## Siguranță
 
-Să începem prin a vedea cum să construim aplicații agentice sigure. Siguranța înseamnă că agentul AI funcționează conform proiectului. Ca dezvoltatori de aplicații agentice, avem metode și unelte pentru a maximiza siguranța:
+Mai întâi, să analizăm crearea unor aplicații agentice sigure. Siguranța înseamnă că agentul AI funcționează conform proiectării. În calitate de creatori ai aplicațiilor agentice, avem la dispoziție metode și instrumente pentru a maximiza siguranța:
 
-### Construirea unui Cadru de Mesaje de Sistem
+### Crearea unui cadru pentru mesajele de sistem
 
-Dacă ați construit vreodată o aplicație AI folosind Modele Mari de Limbaj (LLM-uri), știți importanța proiectării unui prompt robust de sistem sau a unui mesaj de sistem. Aceste prompturi stabilesc regulile meta, instrucțiunile și ghidurile pentru modul în care LLM-ul va interacționa cu utilizatorul și datele.
+Dacă ați creat vreodată o aplicație AI folosind modele lingvistice mari (LLM-uri), știți cât de important este să concepeți un prompt de sistem sau un mesaj de sistem robust. Aceste prompturi stabilesc metaregulile, instrucțiunile și îndrumările privind modul în care LLM-ul va interacționa cu utilizatorul și cu datele.
 
-Pentru agenții AI, promptul de sistem este și mai important deoarece agenții AI vor avea nevoie de instrucțiuni foarte specifice pentru a îndeplini sarcinile pe care le-am proiectat pentru ei.
+Pentru agenții AI, promptul de sistem este și mai important, deoarece agenții AI vor avea nevoie de instrucțiuni foarte specifice pentru a îndeplini sarcinile pe care le-am proiectat pentru ei.
 
-Pentru a crea prompturi de sistem scalabile, putem folosi un cadru de mesaje de sistem pentru a construi unul sau mai mulți agenți în aplicația noastră:
+Pentru a crea prompturi de sistem scalabile, putem folosi un cadru pentru mesaje de sistem ca să construim unul sau mai mulți agenți în aplicația noastră:
 
-![Construirea unui Cadru de Mesaje de Sistem](../../../translated_images/ro/system-message-framework.3a97368c92d11d68.webp)
+![Crearea unui cadru pentru mesajele de sistem](../../../translated_images/ro/system-message-framework.3a97368c92d11d68.webp)
 
-#### Pasul 1: Creați un Mesaj Meta de Sistem 
+#### Pasul 1: Creați un mesaj meta de sistem 
 
-Meta-promptul va fi folosit de un LLM pentru a genera prompturile de sistem pentru agenții pe care îi creăm. Îl proiectăm ca un șablon astfel încât să putem crea eficient mai mulți agenți dacă este nevoie.
+Promptul meta va fi folosit de un LLM pentru a genera prompturile de sistem pentru agenții pe care îi creăm. Îl concepem ca pe un șablon, astfel încât să putem crea eficient mai mulți agenți, dacă este necesar.
 
-Iată un exemplu de mesaj meta de sistem pe care l-am da LLM-ului:
+Iată un exemplu de mesaj meta de sistem pe care l-am furniza LLM-ului:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -49,7 +49,7 @@ To create the system prompt, be descriptive as possible and provide a structure 
 
 #### Pasul 2: Creați un prompt de bază
 
-Următorul pas este să creați un prompt de bază pentru a descrie Agentul AI. Ar trebui să includeți rolul agentului, sarcinile pe care agentul le va îndeplini și orice alte responsabilități ale agentului.
+Următorul pas este să creați un prompt de bază care să descrie agentul AI. Ar trebui să includeți rolul agentului, sarcinile pe care le va îndeplini și orice alte responsabilități ale acestuia.
 
 Iată un exemplu:
 
@@ -57,11 +57,11 @@ Iată un exemplu:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Pasul 3: Furnizați Mesajul de Sistem de Bază către LLM
+#### Pasul 3: Furnizați LLM-ului un mesaj de sistem de bază
 
-Acum putem optimiza acest mesaj de sistem oferind mesajul meta de sistem ca mesaj de sistem împreună cu mesajul nostru de sistem de bază.
+Acum putem optimiza acest mesaj de sistem furnizând mesajul meta de sistem ca mesaj de sistem, împreună cu mesajul nostru de sistem de bază.
 
-Acest lucru va produce un mesaj de sistem mai bine proiectat pentru a ghida agenții noștri AI:
+Astfel, vom obține un mesaj de sistem conceput mai bine pentru a ne ghida agenții AI:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,73 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Pasul 4: Iterați și Îmbunătățiți
+#### Pasul 4: Iterați și îmbunătățiți
 
-Valoarea acestui cadru de mesaje de sistem este capacitatea de a scala crearea mesajelor de sistem pentru mai mulți agenți mai ușor, precum și îmbunătățirea mesajelor de sistem în timp. Este rar să ai un mesaj de sistem care să funcționeze perfect de la prima încercare pentru cazul tău complet de utilizare. Posibilitatea de a face mici ajustări și îmbunătățiri schimbând mesajul de bază și rulându-l prin sistem îți va permite să compari și să evaluezi rezultatele.
+Avantajul acestui cadru pentru mesajele de sistem este că facilitează crearea mesajelor de sistem pentru mai mulți agenți la scară mai mare, precum și îmbunătățirea mesajelor de sistem în timp. Rareori un mesaj de sistem va funcționa de la prima încercare pentru întregul caz de utilizare. Posibilitatea de a face mici ajustări și îmbunătățiri, modificând mesajul de sistem de bază și rulându-l prin sistem, vă va permite să comparați și să evaluați rezultatele.
 
-## Înțelegerea Amenințărilor
+## Înțelegerea amenințărilor
 
-Pentru a construi agenți AI de încredere, este important să înțelegi și să atenuezi riscurile și amenințările la care este expus agentul tău AI. Să analizăm doar câteva dintre diferitele amenințări la adresa agenților AI și cum te poți planifica și pregăti mai bine pentru ele.
+Pentru a crea agenți AI de încredere, este important să înțelegeți și să atenuați riscurile și amenințările la adresa agentului AI. Să analizăm doar câteva dintre diferitele amenințări la adresa agenților AI și modul în care vă puteți planifica și pregăti mai bine pentru acestea.
 
-![Înțelegerea Amenințărilor](../../../translated_images/ro/understanding-threats.89edeada8a97fc0f.webp)
+![Înțelegerea amenințărilor](../../../translated_images/ro/understanding-threats.89edeada8a97fc0f.webp)
 
-### Sarcină și Instrucțiune
+### Sarcini și instrucțiuni
 
-**Descriere:** Atacanții încearcă să schimbe instrucțiunile sau obiectivele agentului AI prin prompting sau manipularea inputurilor.
+**Descriere:** Atacatorii încearcă să schimbe instrucțiunile sau obiectivele agentului AI prin prompturi sau prin manipularea intrărilor.
 
-**Atenuare**: Executați verificări de validare și filtre de intrare pentru a detecta prompturi potențial periculoase înainte ca acestea să fie procesate de Agentul AI. Deoarece aceste atacuri necesită, de obicei, o interacțiune frecventă cu Agentul, limitarea numărului de schimburi într-o conversație este o altă modalitate de a preveni astfel de atacuri.
+**Atenuare**: Efectuați verificări de validare și aplicați filtre pentru intrări, ca să detectați prompturile potențial periculoase înainte ca agentul AI să le proceseze. Deoarece aceste atacuri necesită, de obicei, interacțiuni frecvente cu agentul, limitarea numărului de ture dintr-o conversație este o altă modalitate de a preveni astfel de atacuri.
 
-### Acces la Sisteme Critice
+### Accesul la sistemele critice
 
 **Descriere**: Dacă un agent AI are acces la sisteme și servicii care stochează date sensibile, atacatorii pot compromite comunicarea dintre agent și aceste servicii. Acestea pot fi atacuri directe sau încercări indirecte de a obține informații despre aceste sisteme prin intermediul agentului.
 
-**Atenuare**: Agenții AI ar trebui să aibă acces la sisteme doar pe bază de necesitate pentru a preveni astfel de atacuri. Comunicarea dintre agent și sistem trebuie, de asemenea, să fie securizată. Implementarea autentificării și controlului accesului este o altă modalitate de a proteja aceste informații.
+**Atenuare**: Agenții AI ar trebui să aibă acces la sisteme doar atunci când este necesar, pentru a preveni astfel de atacuri. Comunicarea dintre agent și sistem ar trebui, de asemenea, să fie securizată. Implementarea autentificării și a controlului accesului este o altă modalitate de a proteja aceste informații.
 
-### Suprasolicitarea Resurselor și Serviciilor
+### Supraîncărcarea resurselor și serviciilor
 
-**Descriere:** Agenții AI pot accesa diferite unelte și servicii pentru a îndeplini sarcini. Atacanții pot folosi această abilitate pentru a ataca aceste servicii prin trimiterea unui volum mare de cereri prin intermediul Agentului AI, ceea ce poate duce la defectarea sistemelor sau la costuri ridicate.
+**Descriere:** Agenții AI pot accesa diverse instrumente și servicii pentru a îndeplini sarcini. Atacatorii pot folosi această capacitate pentru a ataca aceste servicii trimițând un volum mare de solicitări prin intermediul agentului AI, ceea ce poate duce la defecțiuni ale sistemului sau la costuri ridicate.
 
-**Atenuare:** Implementați politici pentru a limita numărul de cereri pe care un agent AI le poate face către un serviciu. Limitarea numărului de schimburi și cereri către agentul AI este o altă metodă de prevenire a acestor atacuri.
+**Atenuare:** Implementați politici care să limiteze numărul de solicitări pe care un agent AI le poate trimite unui serviciu. Limitarea numărului de ture de conversație și a solicitărilor adresate agentului AI este o altă modalitate de a preveni astfel de atacuri.
 
-### Înrâurirea Bazei de Cunoștințe
+### Otrăvirea bazei de cunoștințe
 
-**Descriere:** Acest tip de atac nu vizează direct agentul AI, ci baza de cunoștințe și alte servicii pe care agentul AI le utilizează. Aceasta poate implica coruperea datelor sau informațiilor pe care agentul AI le folosește pentru a îndeplini o sarcină, conducând la răspunsuri părtinitoare sau neintenționate către utilizator.
+**Descriere:** Acest tip de atac nu vizează direct agentul AI, ci baza de cunoștințe și alte servicii pe care le va folosi agentul AI. Atacul poate implica alterarea datelor sau a informațiilor pe care agentul AI le va folosi pentru a îndeplini o sarcină, ceea ce duce la răspunsuri părtinitoare sau neintenționate pentru utilizator.
 
-**Atenuare:** Efectuați verificări regulate ale datelor pe care agentul AI le folosește în fluxurile de lucru. Asigurați-vă că accesul la aceste date este securizat și că modificările sunt făcute doar de persoane de încredere pentru a evita acest tip de atac.
+**Atenuare:** Verificați periodic datele pe care agentul AI le va folosi în fluxurile sale de lucru. Asigurați-vă că accesul la aceste date este securizat și că ele pot fi modificate numai de persoane de încredere, pentru a evita acest tip de atac.
 
-### Erori în Cascadă
+### Erori în cascadă
 
-**Descriere:** Agenții AI accesează diverse unelte și servicii pentru a finaliza sarcini. Erorile cauzate de atacatori pot duce la defectarea altor sisteme la care agentul AI este conectat, determinând ca atacul să devină mai extins și mai greu de diagnosticat.
+**Descriere:** Agenții AI accesează diverse instrumente și servicii pentru a îndeplini sarcini. Erorile provocate de atacatori pot duce la defecțiuni ale altor sisteme la care este conectat agentul AI, extinzând atacul și îngreunând diagnosticarea problemelor.
 
-**Atenuare**: O metodă de a evita acest lucru este să aveți agentul AI să funcționeze într-un mediu limitat, cum ar fi efectuarea sarcinilor într-un container Docker, pentru a preveni atacurile directe asupra sistemului. Crearea unor mecanisme de rezervă și logica de reîncercare când anumite sisteme răspund cu o eroare este o altă metodă pentru a preveni defectarea sistemului pe scară largă.
+**Atenuare**: O metodă de a evita acest lucru este să operați agentul AI într-un mediu limitat, de exemplu, executând sarcinile într-un container Docker, pentru a preveni atacurile directe asupra sistemului. Crearea unor mecanisme de rezervă și a unei logici de reîncercare atunci când anumite sisteme răspund cu o eroare este o altă modalitate de a preveni defecțiunile majore ale sistemului.
 
-## Omul în Buclă
+## Intervenția omului în buclă
 
-O altă modalitate eficientă de a construi sisteme de agenți AI de încredere este utilizarea Omului în Buclă. Aceasta creează un flux în care utilizatorii pot oferi feedback agenților în timpul execuției. Utilizatorii acționează practic ca agenți într-un sistem multi-agent, oferind aprobarea sau oprirea procesului în desfășurare.
+O altă modalitate eficientă de a crea sisteme de agenți AI de încredere este utilizarea intervenției omului în buclă. Aceasta creează un flux în care utilizatorii pot oferi feedback agenților în timpul execuției. Utilizatorii acționează, în esență, ca agenți într-un sistem cu mai mulți agenți, aprobând sau încheind procesul aflat în desfășurare.
 
-![Omul în Buclă](../../../translated_images/ro/human-in-the-loop.5f0068a678f62f4f.webp)
+![Intervenția omului în buclă](../../../translated_images/ro/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Iată un fragment de cod care folosește Microsoft Agent Framework pentru a arăta cum este implementat acest concept:
+Iată un fragment de cod care folosește Microsoft Agent Framework și arată cum este implementat acest concept:
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Creează furnizorul cu aprobarea umană în proces
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Creează agentul cu un pas de aprobare umană
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Utilizatorul poate revizui și aproba răspunsul
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -190,31 +190,31 @@ else:
 
 ## Concluzie
 
-Construirea agenților AI de încredere necesită o proiectare atentă, măsuri robuste de securitate și iterare continuă. Prin implementarea sistemelor structurate de meta prompting, înțelegerea amenințărilor potențiale și aplicarea strategiilor de atenuare, dezvoltatorii pot crea agenți AI care sunt atât siguri, cât și eficienți. Mai mult, încorporarea unei abordări cu omul în buclă asigură că agenții AI rămân aliniați nevoilor utilizatorilor, reducând în același timp riscurile. Pe măsură ce AI continuă să evolueze, menținerea unei atitudini proactive în ceea ce privește securitatea, confidențialitatea și considerentele etice va fi cheia pentru a cultiva încrederea și fiabilitatea în sistemele conduse de AI.
+Crearea unor agenți AI de încredere necesită o proiectare atentă, măsuri de securitate solide și iterații continue. Prin implementarea unor sisteme structurate de prompturi meta, înțelegerea amenințărilor potențiale și aplicarea strategiilor de atenuare, dezvoltatorii pot crea agenți AI siguri și eficienți. În plus, adoptarea unei abordări bazate pe intervenția omului în buclă asigură faptul că agenții AI rămân aliniați la nevoile utilizatorilor, minimizând totodată riscurile. Pe măsură ce AI continuă să evolueze, o abordare proactivă în ceea ce privește securitatea, confidențialitatea și considerentele etice va fi esențială pentru a consolida încrederea și fiabilitatea sistemelor bazate pe AI.
 
-## Exemple de Cod
+## Exemple de cod
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Demonstrație pas cu pas a cadrului de mesaje de sistem cu meta prompt.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Porți de aprobare pre-acțiune, ierarhizarea riscurilor și înregistrarea auditului pentru agenți de încredere.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Demonstrație pas cu pas a cadrului pentru prompturi meta și mesaje de sistem.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Porți de aprobare înainte de acțiune, clasificarea riscurilor pe niveluri și jurnalizarea auditurilor pentru agenți de încredere.
 
-### Mai Aveți Întrebări despre Construirea Agenților AI de Încredere?
+### Aveți mai multe întrebări despre crearea unor agenți AI de încredere?
 
-Alăturați-vă [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la orele de consultanță și a primi răspunsuri la întrebările despre Agenții AI.
+Alăturați-vă comunității [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pentru a cunoaște alți cursanți, a participa la sesiuni de consultanță și a primi răspunsuri la întrebările despre agenții AI.
 
-## Resurse Suplimentare
+## Resurse suplimentare
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Prezentare generală a AI responsabil</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Evaluarea modelelor AI generative și a aplicațiilor AI</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Mesaje de siguranță pentru sistem</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Șablon pentru evaluarea riscurilor</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">AI responsabil pentru Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluare și observabilitate în Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Mesaje de sistem pentru siguranță</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Șablon de evaluare a riscurilor</a>
 
-## Lecția Anterioară
+## Lecția anterioară
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[RAG agentic](../05-agentic-rag/README.md)
 
-## Lecția Următoare
+## Lecția următoare
 
-[Pattern-ul de Proiectare pentru Planificare](../07-planning-design/README.md)
+[Model de proiectare pentru planificare](../07-planning-design/README.md)
 
 ---
 

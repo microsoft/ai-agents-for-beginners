@@ -2,7 +2,7 @@
 
 ## 📋 Objectifs d'apprentissage
 
-Ce carnet montre comment construire des systèmes multi-agents sophistiqués de qualité entreprise en utilisant le Microsoft Agent Framework dans .NET avec Azure OpenAI (API Responses). Vous apprendrez à orchestrer plusieurs agents spécialisés travaillant ensemble via des workflows structurés, en tirant parti des fonctionnalités d'entreprise de .NET pour des solutions prêtes pour la production.
+Ce notebook montre comment créer des systèmes multi-agents sophistiqués de niveau entreprise à l’aide de Microsoft Agent Framework en .NET avec Microsoft Foundry (API Responses). Vous apprendrez à orchestrer plusieurs agents spécialisés qui collaborent au sein de workflows structurés, en tirant parti des fonctionnalités d’entreprise de .NET pour créer des solutions prêtes pour la production.
 
 **Capacités multi-agents d'entreprise que vous allez construire :**
 - 👥 **Collaboration des agents** : Coordination d'agents typée avec validation à la compilation
@@ -12,23 +12,27 @@ Ce carnet montre comment construire des systèmes multi-agents sophistiqués de 
 
 ## ⚙️ Prérequis et configuration
 
+Les agents de cet exemple s’exécutent dans le processus. Ils appellent l’API Responses du projet pour l’inférence du modèle ; ils ne sont pas des versions d’agents enregistrées dans Foundry. Les packages SDK épinglés marquent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement ces diagnostics.
+
 **Environnement de développement :**
-- SDK .NET 9.0 ou supérieur
-- Visual Studio 2022 ou VS Code avec extension C#
-- Abonnement Azure (pour agents persistants)
+- SDK .NET 10 ou version ultérieure
+- Visual Studio prenant en charge .NET 10 ou VS Code avec l’extension C#
+- Projet Microsoft Foundry avec un déploiement de modèle compatible avec Responses ; connectez-vous avec `az login`
 
 **Packages NuGet requis :**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Configuration de l’environnement** (variables shell ou `.env` non suivi) :
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Exemple de code

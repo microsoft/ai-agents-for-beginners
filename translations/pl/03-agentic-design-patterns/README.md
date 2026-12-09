@@ -1,114 +1,116 @@
-[![Jak projektować dobre Agenty AI](../../../translated_images/pl/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![Jak projektować dobrych agentów AI](../../../translated_images/pl/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Kliknij powyższy obraz, aby obejrzeć wideo z tej lekcji)_
-# Zasady projektowania agentów AI
+> _(Kliknij powyższy obraz, aby obejrzeć film z tej lekcji)_
+# Zasady projektowania systemów agentowych AI
 
 ## Wprowadzenie
 
-Istnieje wiele sposobów myślenia o budowaniu systemów agentowych AI. Biorąc pod uwagę, że niejednoznaczność jest cechą, a nie błędem w projektowaniu Generative AI, inżynierom czasami trudno jest w ogóle zacząć. Stworzyliśmy zestaw ludzkocentrycznych zasad projektowania UX, aby umożliwić deweloperom tworzenie systemów agentowych skoncentrowanych na kliencie, które rozwiązują ich potrzeby biznesowe. Te zasady projektowania nie są narzuconą architekturą, lecz raczej punktem wyjścia dla zespołów definiujących i budujących doświadczenia agentowe.
+Istnieje wiele sposobów myślenia o tworzeniu systemów agentowych AI. Biorąc pod uwagę, że w projektowaniu generatywnej AI niejednoznaczność jest cechą, a nie błędem, inżynierom czasami trudno jest ustalić, od czego w ogóle zacząć. Stworzyliśmy zestaw skoncentrowanych na człowieku zasad projektowania UX, które umożliwiają programistom tworzenie skoncentrowanych na kliencie systemów agentowych, zaspokajających potrzeby biznesowe. Te zasady projektowania nie są narzuconą architekturą, lecz punktem wyjścia dla zespołów definiujących i rozwijających doświadczenia agentowe.
 
-Ogólnie rzecz biorąc, agenty powinny:
+Ogólnie rzecz biorąc, agenci powinni:
 
-- Poszerzać i zwiększać ludzkie możliwości (burze mózgów, rozwiązywanie problemów, automatyzacja itp.)
-- Wypełniać luki w wiedzy (zapewniać szybkie zaznajomienie się z obszarami wiedzy, tłumaczenie itd.)
-- Ułatwiać i wspierać współpracę w sposób, w jaki jako jednostki wolimy pracować z innymi
-- Sprawiać, że stajemy się lepszymi wersjami samych siebie (np. trener życia/koordynator zadań, pomagający uczyć się regulacji emocji i umiejętności uważności, budowanie odporności itd.)
+- Poszerzać i zwiększać ludzkie możliwości (burza mózgów, rozwiązywanie problemów, automatyzacja itp.)
+- Uzupełniać luki w wiedzy (pomagać mi zdobyć podstawową wiedzę w różnych dziedzinach, tłumaczyć itp.)
+- Ułatwiać i wspierać współpracę w sposób zgodny z preferowanym przez nas sposobem pracy z innymi
+- Pomagać nam stawać się lepszymi wersjami samych siebie (np. pełnić rolę trenera życiowego lub nadzorcy zadań, pomagać nam rozwijać umiejętności regulacji emocji i uważności, budować odporność itp.)
 
-## Ta lekcja obejmie
+## Tematy poruszane w tej lekcji
 
-- Czym są zasady projektowania agentów
-- Jakie wytyczne stosować podczas wdrażania tych zasad
+- Czym są zasady projektowania systemów agentowych
+- Jakich wskazówek należy przestrzegać podczas wdrażania tych zasad projektowania
 - Przykłady zastosowania zasad projektowania
 
 ## Cele nauki
 
-Po ukończeniu tej lekcji będziesz potrafił:
+Po ukończeniu tej lekcji będziesz umieć:
 
-1. Wyjaśnić, czym są zasady projektowania agentów
-2. Wyjaśnić wytyczne dotyczące stosowania zasad projektowania agentów
-3. Zrozumieć, jak zbudować agenta, korzystając z zasad projektowania agentów
+1. Wyjaśnić, czym są zasady projektowania systemów agentowych
+2. Wyjaśnić wskazówki dotyczące stosowania zasad projektowania systemów agentowych
+3. Zrozumieć, jak tworzyć agenta zgodnie z zasadami projektowania systemów agentowych
 
-## Zasady projektowania agentów
+## Zasady projektowania systemów agentowych
 
-![Zasady projektowania agentów](../../../translated_images/pl/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Zasady projektowania systemów agentowych](../../../translated_images/pl/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Agent (Przestrzeń)
+### Agent (przestrzeń)
 
-To jest środowisko, w którym agent działa. Te zasady pomagają projektować agentów do angażowania się w światy fizyczne i cyfrowe.
+To środowisko, w którym działa agent. Te zasady określają, jak projektować agentów do działania w świecie fizycznym i cyfrowym.
 
-- **Łączenie, nie zlewanie** – pomagają łączyć ludzi z innymi ludźmi, wydarzeniami i użyteczną wiedzą, aby umożliwić współpracę i kontakty.
-- Agenty pomagają łączyć wydarzenia, wiedzę i ludzi.
-- Agenty zbliżają ludzi do siebie. Nie są zaprojektowane, by zastępować lub umniejszać ludzi.
-- **Łatwo dostępny, a jednocześnie czasami niewidoczny** – agent działa głównie w tle i tylko delikatnie nas wspiera, gdy jest to istotne i odpowiednie.
-  - Agent jest łatwo dostępny i możliwy do znalezienia dla uprawnionych użytkowników na dowolnym urządzeniu lub platformie.
-  - Agent obsługuje wielomodalne wejścia i wyjścia (dźwięk, głos, tekst itd.).
-  - Agent może płynnie przechodzić między trybem pierwszego i drugiego planu; między proaktywnym a reaktywnym, w zależności od odczuwanych potrzeb użytkownika.
-  - Agent może działać w formie niewidocznej, jednak jego procesy tła i współpraca z innymi agentami są przejrzyste i kontrolowane przez użytkownika.
+- **Łączenie, a nie izolowanie** – pomagaj łączyć ludzi z innymi ludźmi, wydarzeniami i praktyczną wiedzą, aby umożliwiać współpracę i budowanie więzi.
+- Agenci pomagają łączyć wydarzenia, wiedzę i ludzi.
+- Agenci zbliżają ludzi do siebie. Nie są projektowani po to, by zastępować ludzi ani umniejszać ich znaczenie.
+- **Łatwy dostęp, choć czasami niewidoczny** – agent działa w dużej mierze w tle i sygnalizuje swoją obecność tylko wtedy, gdy jest to istotne i odpowiednie.
+  - Agent jest łatwy do znalezienia i dostępny dla upoważnionych użytkowników na dowolnym urządzeniu lub platformie.
+  - Agent obsługuje wielomodalne dane wejściowe i wyjściowe (dźwięk, głos, tekst itp.).
+  - Agent może płynnie przechodzić między pierwszym planem a tłem oraz między działaniem proaktywnym a reaktywnym, w zależności od tego, jakie potrzeby użytkownika wykryje.
+  - Agent może działać w sposób niewidoczny, ale ścieżka jego procesów działających w tle oraz współpraca z innymi agentami są przejrzyste dla użytkownika i podlegają jego kontroli.
 
-### Agent (Czas)
+### Agent (czas)
 
-To, jak agent działa w czasie. Te zasady pomagają projektować agentów współpracujących w przeszłości, teraźniejszości i przyszłości.
+Chodzi o to, jak agent działa w czasie. Te zasady określają, jak projektować agentów wchodzących w interakcję z przeszłością, teraźniejszością i przyszłością.
 
-- **Przeszłość**: Refleksja nad historią, obejmującą zarówno stan, jak i kontekst.
-  - Agent dostarcza bardziej trafne wyniki na podstawie analizy bogatszych danych historycznych wykraczających poza samą sytuację, ludzi czy stany.
-  - Agent tworzy powiązania z przeszłych zdarzeń i aktywnie korzysta z pamięci, aby angażować się w bieżące sytuacje.
-- **Teraz**: Delikatne wsparcie, nie tylko powiadamianie.
-  - Agent stosuje kompleksowe podejście do interakcji z ludźmi. Gdy zdarzy się jakieś wydarzenie, agent wykracza poza statyczne powiadomienie czy inną statyczną formalność. Agent może uprościć procesy lub dynamicznie generować wskazówki, aby skierować uwagę użytkownika w odpowiednim momencie.
-  - Agent dostarcza informacje oparte na kontekście środowiska, zmianach społecznych i kulturowych oraz dostosowane do intencji użytkownika.
-  - Interakcja z agentem może być stopniowa, rozwijająca się i rosnąca w złożoności, aby wzmacniać użytkowników na dłuższą metę.
-- **Przyszłość**: Adaptacja i ewolucja.
-  - Agent dostosowuje się do różnych urządzeń, platform i modalności.
-  - Agent dopasowuje się do zachowań użytkownika, potrzeb związanych z dostępnością i jest w pełni konfigurowalny.
-  - Agent kształtuje się i rozwija poprzez ciągłą interakcję z użytkownikiem.
+- **Przeszłość**: uwzględnianie historii obejmującej zarówno stan, jak i kontekst.
+  - Agent dostarcza bardziej trafne wyniki na podstawie analizy bogatszych danych historycznych, a nie tylko wydarzenia, osób lub stanów.
+  - Agent tworzy powiązania między przeszłymi wydarzeniami i aktywnie odwołuje się do pamięci, aby reagować na bieżące sytuacje.
+- **Teraźniejszość**: podpowiadanie zamiast samego powiadamiania.
+  - Agent stosuje kompleksowe podejście do interakcji z ludźmi. Gdy coś się wydarzy, agent nie ogranicza się do statycznego powiadomienia ani innej formalnej komunikacji. Może uprościć przebieg działań lub dynamicznie generować wskazówki, które w odpowiednim momencie skierują uwagę użytkownika.
+  - Agent dostarcza informacje uwzględniające kontekst otoczenia oraz zmiany społeczne i kulturowe, a także dopasowane do intencji użytkownika.
+  - Interakcja z agentem może przebiegać stopniowo, ewoluując i zwiększając swoją złożoność, aby wspierać użytkowników w dłuższej perspektywie.
+- **Przyszłość**: dostosowywanie się i ewolucja.
+  - Agent dostosowuje się do różnych urządzeń, platform i trybów interakcji.
+  - Agent dostosowuje się do zachowań użytkownika i jego potrzeb w zakresie dostępności oraz pozwala na dowolne dostosowywanie.
+  - Agent jest kształtowany i rozwija się dzięki ciągłej interakcji z użytkownikiem.
 
-### Agent (Rdzeń)
+### Agent (rdzeń)
 
-To są kluczowe elementy w rdzeniu projektu agenta.
+Są to kluczowe elementy stanowiące rdzeń projektu agenta.
 
 - **Akceptuj niepewność, ale buduj zaufanie**.
-  - Oczekuje się pewnego poziomu niepewności agenta. Niepewność jest kluczowym elementem projektowania agenta.
-  - Zaufanie i przejrzystość są fundamentem projektu agenta.
-  - Ludzie kontrolują, kiedy agent jest włączony/wyłączony, a status agenta jest zawsze wyraźnie widoczny.
+  - Należy oczekiwać pewnego poziomu niepewności agenta. Niepewność jest kluczowym elementem projektowania agentów.
+  - Zaufanie i przejrzystość stanowią podstawy projektowania agentów.
+  - Ludzie kontrolują, kiedy agent jest włączony lub wyłączony, a jego stan jest zawsze wyraźnie widoczny.
 
-## Wytyczne do wdrażania tych zasad
+## Wskazówki dotyczące wdrażania tych zasad
 
-Korzystając z powyższych zasad projektowania, stosuj następujące wytyczne:
+Stosując opisane wcześniej zasady projektowania, skorzystaj z następujących wskazówek:
 
-1. **Przejrzystość**: Informuj użytkownika o zaangażowaniu AI, jak działa (w tym działania przeszłe) oraz jak przekazywać opinię i modyfikować system.
-2. **Kontrola**: Umożliwiaj użytkownikowi dostosowanie, określanie preferencji i personalizację oraz kontrolę nad systemem i jego atrybutami (w tym możliwość zapomnienia).
-3. **Spójność**: Dąż do spójnych, wielomodalnych doświadczeń na różnych urządzeniach i punktach końcowych. Stosuj znane elementy UI/UX tam, gdzie to możliwe (np. ikona mikrofonu dla interakcji głosowej) i minimalizuj obciążenie poznawcze klienta (np. dąż do zwięzłych odpowiedzi, pomocy wizualnych i treści „Dowiedz się więcej”).
+1. **Przejrzystość**: Poinformuj użytkownika o zaangażowaniu AI, sposobie jej działania (w tym o wcześniejszych działaniach) oraz o tym, jak przekazywać opinie i modyfikować system.
+2. **Kontrola**: Umożliw użytkownikowi dostosowywanie systemu, określanie preferencji i personalizację, a także kontrolowanie systemu i jego atrybutów (w tym możliwość zapominania).
+3. **Spójność**: Dąż do zapewnienia spójnych, wielomodalnych doświadczeń na różnych urządzeniach i punktach końcowych. W miarę możliwości używaj znanych elementów UI/UX (np. ikony mikrofonu do interakcji głosowej) i maksymalnie ograniczaj obciążenie poznawcze klienta (np. staraj się udzielać zwięzłych odpowiedzi, używać pomocy wizualnych i treści „Dowiedz się więcej”).
 
-## Jak zaprojektować Agenta Podróży, korzystając z tych zasad i wytycznych
+## Jak zaprojektować agenta podróży zgodnie z tymi zasadami i wskazówkami
 
-Wyobraź sobie, że projektujesz Agenta Podróży, oto jak możesz podejść do wykorzystania Zasad Projektowania i Wytycznych:
+Wyobraź sobie, że projektujesz agenta podróży. Oto jak możesz podejść do stosowania zasad i wskazówek projektowych:
 
-1. **Przejrzystość** – Poinformuj użytkownika, że Agent Podróży jest agentem zasilanym AI. Podaj podstawowe instrukcje, jak rozpocząć (np. wiadomość „Witaj”, przykładowe polecenia). Wyraźnie udokumentuj to na stronie produktu. Pokaż listę poleceń, które użytkownik zadał wcześniej. Jasno pokaż, jak przekazywać opinię (kciuki w górę i w dół, przycisk „Wyślij opinię” itp.). Wyraźnie zaznacz, czy agent ma ograniczenia dotyczące użycia lub tematu.
-2. **Kontrola** – Upewnij się, że użytkownik wie, jak może modyfikować Agenta po jego utworzeniu, np. za pomocą Promptu Systemowego. Pozwól użytkownikowi wybrać, jak rozbudowany jest Agent, jego styl pisania i ewentualne zastrzeżenia dotyczące tematów, których Agent nie powinien poruszać. Pozwól użytkownikowi przeglądać i usuwać powiązane pliki lub dane, promptów i wcześniejszych rozmów.
-3. **Spójność** – Upewnij się, że ikony do udostępniania poleceń, dodawania plików lub zdjęć oraz oznaczania kogoś lub czegoś są standardowe i rozpoznawalne. Użyj ikony spinacza, aby wskazać przesyłanie/udostępnianie plików agentowi, a ikony obrazu do wskazania przesyłania grafiki.
+1. **Przejrzystość** – Poinformuj użytkownika, że agent podróży to agent oparty na AI. Podaj podstawowe instrukcje dotyczące rozpoczęcia pracy (np. wiadomość „Cześć” i przykładowe polecenia). Zamieść wyraźny opis na stronie produktu. Pokaż listę poleceń, które użytkownik wpisywał wcześniej. Wyjaśnij, jak przekazywać opinie (kciuk w górę i w dół, przycisk „Wyślij opinię” itp.). Jasno określ, czy agent podlega ograniczeniom dotyczącym użytkowania lub tematów.
+2. **Kontrola** – Upewnij się, że wiadomo, jak użytkownik może modyfikować agenta po jego utworzeniu, na przykład za pomocą monitu systemowego. Umożliw użytkownikowi wybór długości odpowiedzi agenta, jego stylu pisania oraz zastrzeżeń dotyczących tematów, których agent nie powinien poruszać. Pozwól użytkownikowi wyświetlać i usuwać powiązane pliki lub dane, polecenia i wcześniejsze rozmowy.
+3. **Spójność** – Upewnij się, że ikony udostępniania polecenia, dodawania pliku lub zdjęcia oraz oznaczania osoby lub elementu są standardowe i rozpoznawalne. Używaj ikony spinacza do oznaczania przesyłania lub udostępniania agentowi plików, a ikony obrazu do oznaczania przesyłania grafiki.
 
-## Przykładowe kody
+## Przykładowy kod
+
+Użyj tego samego logowania CLI, projektu Foundry i wdrożenia modelu co w lekcjach 01 i 02. Jeśli wystąpi błąd poświadczeń, przed zmianą kont sprawdź [dzierżawę, subskrypcję i rolę projektu](../00-course-setup/README.md#verify-your-setup).
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Masz więcej pytań dotyczących wzorców projektowania agentów AI?
+## Masz więcej pytań dotyczących wzorców projektowania systemów agentowych AI?
 
-Dołącz do [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), aby spotkać innych uczących się, uczestniczyć w dyżurach i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Dołącz do [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), aby poznać innych uczestników, wziąć udział w dyżurach konsultacyjnych i uzyskać odpowiedzi na pytania dotyczące agentów AI.
 
-## Dodatkowe zasoby
+## Dodatkowe materiały
 
-- <a href="https://openai.com" target="_blank">Praktyki zarządzania systemami AI Agentowymi | OpenAI</a>
-- <a href="https://microsoft.com" target="_blank">Projekt HAX Toolkit - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Odpowiedzialne narzędzia AI</a>
+- <a href="https://openai.com" target="_blank">Praktyki zarządzania systemami agentowej AI | OpenAI</a>
+- <a href="https://microsoft.com" target="_blank">Projekt HAX Toolkit — Microsoft Research</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Zestaw narzędzi odpowiedzialnej AI</a>
 
 ## Poprzednia lekcja
 
-[Eksplorowanie ram agentowych](../02-explore-agentic-frameworks/README.md)
+[Poznajemy struktury agentowe](../02-explore-agentic-frameworks/README.md)
 
 ## Następna lekcja
 
-[Wzorzec użycia narzędzi](../04-tool-use/README.md)
+[Wzorzec projektowy użycia narzędzi](../04-tool-use/README.md)
 
 ---
 

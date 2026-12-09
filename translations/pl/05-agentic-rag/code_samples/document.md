@@ -1,8 +1,26 @@
-- **Contoso Travel** oferuje luksusowe pakiety wakacyjne do egzotycznych miejsc na całym świecie.  
-- Nasze premium usługi turystyczne obejmują spersonalizowane planowanie planu podróży oraz całodobowe wsparcie konsjerża.  
-- Ubezpieczenie podróżne Contoso obejmuje nagłe wypadki medyczne, odwołania wycieczek oraz zagubiony bagaż.  
-- Popularne destynacje to Malediwy, Alpy Szwajcarskie oraz safari w Afryce.  
-- Contoso Travel zapewnia ekskluzywny dostęp do butikowych hoteli oraz prywatnych wycieczek z przewodnikiem.
+# Polisa ubezpieczenia podróżnego Contoso
 
-**Zastrzeżenie**:  
-Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mimo że dążymy do jak największej dokładności, prosimy mieć na uwadze, że tłumaczenia automatyczne mogą zawierać błędy lub nieścisłości. Oryginalny dokument w języku źródłowym powinien być uznawany za źródło autorytatywne. W przypadku informacji o kluczowym znaczeniu zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+Ta fikcyjna polisa stanowi materiał szkoleniowy do przykładowego kursu. Nie opisuje rzeczywistego produktu ubezpieczeniowego.
+
+## Nagłe wydatki medyczne
+
+Kwalifikujące się nagłe wydatki medyczne są objęte ochroną do kwoty 50 000 £ na podróżnego. Zachowaj szczegółowe rachunki i skontaktuj się z zespołem pomocy, gdy tylko będzie to bezpieczne.
+
+## Anulowanie podróży
+
+Anulowanie jest objęte ochroną do kwoty 2 000 £ na podróżnego, jeśli wymienione w polisie nieoczekiwane zdarzenie uniemożliwi podróż. Zmiana planów lub anulowanie spowodowane znanym zdarzeniem nie są objęte ochroną.
+
+## Wyłączenia
+
+Polisa nie obejmuje rutynowej opieki medycznej, bagażu pozostawionego bez nadzoru ani kosztów przekraczających określone tu limity.
+
+## Przykładowe dokumenty do zgłoszenia roszczenia
+
+Do zgłoszenia roszczenia dołącz dowód objętego ochroną zdarzenia, rachunki i dokumenty podróży. Ten przykład nie zawiera prawdziwego numeru polisy ani danych osobowych.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

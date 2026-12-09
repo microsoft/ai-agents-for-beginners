@@ -1,47 +1,51 @@
-# 🤝 Företags Multi-Agent Arbetsflödessystem (.NET)
+# 🤝 Företagsklassade system för arbetsflöden med flera agenter (.NET)
 
-## 📋 Läromål
+## 📋 Lärandemål
 
-Den här anteckningsboken visar hur man bygger sofistikerade företagsklassade multi-agent system med Microsoft Agent Framework i .NET med Azure OpenAI (Responses API). Du lär dig att orkestrera flera specialiserade agenter som samarbetar genom strukturerade arbetsflöden, och utnyttjar .NET:s företagsfunktioner för produktionsklara lösningar.
+Den här anteckningsboken visar hur du bygger avancerade system med flera agenter i företagsklass med hjälp av Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du får lära dig att orkestrera flera specialiserade agenter som samarbetar via strukturerade arbetsflöden och använda .NET:s företagsfunktioner för produktionsklara lösningar.
 
-**Företags Multi-Agent Möjligheter Du Kommer Att Bygga:**
-- 👥 **Agent-samarbete**: Typ-säker agentkoordinering med kompileringstid-validering
-- 🔄 **Arbetsflödesorkestrering**: Deklarativ arbetsflödesdefinition med .NET:s async-mönster
-- 🎭 **Rollspecialisering**: Stark typade agentpersonligheter och expertområden
+**Funktioner för flera agenter i företagsklass som du bygger:**
+- 👥 **Agentsamarbete**: Typsäker samordning av agenter med validering vid kompilering
+- 🔄 **Arbetsflödesorkestrering**: Deklarativ arbetsflödesdefinition med .NET:s asynkrona mönster
+- 🎭 **Rollspecialisering**: Starkt typade agentpersonligheter och kompetensområden
 - 🏢 **Företagsintegration**: Produktionsklara mönster med övervakning och felhantering
 
-## ⚙️ Förutsättningar & Installation
+## ⚙️ Förutsättningar och konfiguration
+
+Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för modellinferens; de är inte registrerade agentversioner i Foundry. De låsta SDK-paketen markerar vissa typer för Responses och verktyg som experimentella; exemplen väljer uttryckligen att tillåta dessa diagnostikmeddelanden.
 
 **Utvecklingsmiljö:**
-- .NET 9.0 SDK eller senare
-- Visual Studio 2022 eller VS Code med C#-extension
-- Azure-prenumeration (för permanenta agenter)
+- .NET 10 SDK eller senare
+- Visual Studio med stöd för .NET 10 eller VS Code med C#-tillägget
+- Microsoft Foundry-projekt med en modellinstallation som stöder Responses; logga in med `az login`
 
 **Nödvändiga NuGet-paket:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Miljökonfiguration** (skalmiljövariabler eller en ej versionshanterad `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Kodexempel
 
-Den kompletta fungerande koden för denna lektion finns i bifogade C#-filen: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Den fullständiga fungerande koden för den här lektionen finns i den tillhörande C#-filen: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-För att köra exemplet:
+Så här kör du exemplet:
 
 ```bash
-# Gör filen körbar (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Kör exemplet
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
@@ -51,32 +55,32 @@ Eller med .NET CLI:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Vad detta exempel visar
+## Vad det här exemplet visar
 
-Det här multi-agent arbetsflödessystemet skapar en hotellrese-rekommendationstjänst med två specialiserade agenter:
+Det här arbetsflödessystemet med flera agenter skapar en tjänst för hotell- och reserekommendationer med två specialiserade agenter:
 
-1. **FrontDesk Agent**: En reseagent som ger rekommendationer om aktiviteter och platser
-2. **Concierge Agent**: Granskar rekommendationerna för att säkerställa autentiska, icke-turistiga upplevelser
+1. **FrontDesk-agenten**: En reseagent som rekommenderar aktiviteter och platser
+2. **Concierge-agenten**: Granskar rekommendationer för att säkerställa autentiska upplevelser som inte är turistfällor
 
 Agenterna samarbetar i ett arbetsflöde där:
-- FrontDesk-agenten tar emot den initiala reseförfrågan
+- FrontDesk-agenten tar emot den ursprungliga reseförfrågan
 - Concierge-agenten granskar och förfinar rekommendationen
 - Arbetsflödet strömmar svar i realtid
 
-## Nyckelkoncept
+## Nyckelbegrepp
 
-### Agentkoordinering
-Exemplet demonstrerar typ-säker agentkoordinering med Microsoft Agent Framework och kompileringstid-validering.
+### Agentsamordning
+Exemplet visar typsäker agentsamordning med Microsoft Agent Framework och validering vid kompilering.
 
 ### Arbetsflödesorkestrering
-Använder deklarativ arbetsflödesdefinition med .NET:s async-mönster för att koppla samman flera agenter i en pipeline.
+Använder deklarativ arbetsflödesdefinition med .NET:s asynkrona mönster för att koppla samman flera agenter i en pipeline.
 
 ### Strömmande svar
-Implementerar realtidsströmning av agentsvar med async enumerables och händelsestyrd arkitektur.
+Implementerar strömning av agentsvar i realtid med asynkrona uppräkningar och händelsestyrd arkitektur.
 
 ### Företagsintegration
-Visar produktionsklara mönster inklusive:
-- Miljövariabelkonfiguration
+Visar produktionsklara mönster, bland annat:
+- Konfiguration med miljövariabler
 - Säker hantering av autentiseringsuppgifter
 - Felhantering
 - Asynkron händelsebearbetning

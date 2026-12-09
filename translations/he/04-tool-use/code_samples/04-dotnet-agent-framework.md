@@ -1,112 +1,114 @@
-# 🛠️ שימוש מתקדם בכלים עם Azure OpenAI (Responses API) (.NET)
+# 🛠️ שימוש מתקדם בכלים עם Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 יעדי הלמידה
 
-פנקס זה ממחיש דפוסי אינטגרציה של כלים ברמה ארגונית באמצעות Microsoft Agent Framework ב-.NET עם Azure OpenAI (Responses API). תלמד לבנות סוכנים מתקדמים עם כמה כלים מקצועיים, תוך ניצול הטיפוס החזק של C# ותכונות הארגון של .NET.
+מחברת זו מדגימה דפוסי שילוב כלים ברמה ארגונית באמצעות Microsoft Agent Framework ב-.NET עם Microsoft Foundry (Responses API). תלמדו לבנות סוכנים מתוחכמים עם כמה כלים ייעודיים, תוך ניצול הטיפוסיות החזקה של C# ויכולות הארגון של .NET.
 
-### יכולות כלים מתקדמות שתשלוט בהן
+### יכולות מתקדמות של כלים שתשלוט בהן
 
-- 🔧 **ארכיטקטורת כלים מרובים**: בניית סוכנים עם יכולות מיוחדות מרובות
-- 🎯 **הרצת כלים בטיחותית בטיפוסים**: ניצול אימות בזמן הידור ב-C#
-- 📊 **דפוסי כלים ארגוניים**: עיצוב כלים מוכנים לייצור וטיפול בשגיאות
-- 🔗 **הרכבת כלים**: שילוב כלים לזרימות עבודה עסקיות מורכבות
+- 🔧 **ארכיטקטורת ריבוי כלים**: בניית סוכנים עם כמה יכולות ייעודיות
+- 🎯 **הפעלת כלים בטוחה מבחינת טיפוסים**: ניצול אימות בזמן הידור של C#
+- 📊 **דפוסי כלים ארגוניים**: תכנון כלים מוכנים לייצור וטיפול בשגיאות
+- 🔗 **הרכבת כלים**: שילוב כלים לתהליכי עבודה עסקיים מורכבים
 
-## 🎯 יתרונות הארכיטקטורה של כלי .NET
+## 🎯 יתרונות ארכיטקטורת הכלים של .NET
 
-### תכונות כלים ארגוניות
+### תכונות של כלים ארגוניים
 
-- **אימות בזמן הידור**: טיפוס חזק מבטיח נכונות פרמטרי הכלי
-- **הזרקת תלות**: אינטגרציה עם מכולת IoC לניהול הכלים
-- **דפוסי Async/Await**: הרצת כלים לא חוסמת עם ניהול משאבים נכון
-- **לוג מבנה**: אינטגרציה מובנית ללוגים למעקב הרצת כלים
+- **אימות בזמן הידור**: טיפוסיות חזקה מבטיחה את תקינות הפרמטרים של הכלים
+- **הזרקת תלויות**: שילוב עם מכל IoC לניהול כלים
+- **דפוסי Async/Await**: הפעלת כלים ללא חסימה, עם ניהול תקין של משאבים
+- **רישום מובנה**: שילוב מובנה של רישום לצורך מעקב אחר הפעלת כלים
 
 ### דפוסים מוכנים לייצור
 
-- **טיפול בשגיאות**: ניהול שגיאות מקיף עם חריגים מטיפוס
-- **ניהול משאבים**: דפוסי סילוק נכונים וניהול זיכרון
-- **מעקב ביצועים**: מדדים ומונים מובנים
-- **ניהול תצורה**: תצורה בטיחותית בטיפוסים עם אימות
+- **טיפול בחריגות**: ניהול מקיף של שגיאות באמצעות חריגות מטיפוסים מוגדרים
+- **ניהול משאבים**: דפוסי שחרור תקינים וניהול זיכרון
+- **ניטור ביצועים**: מדדים ומוני ביצועים מובנים
+- **ניהול תצורה**: תצורה בטוחה מבחינת טיפוסים, עם אימות
 
 ## 🔧 ארכיטקטורה טכנית
 
-### רכיבי כלי ליבה ב-.NET
+### רכיבי הליבה של כלי .NET
 
-- **Microsoft.Extensions.AI**: שכבת הפשטה מאוחדת לכלים
+- **Microsoft.Extensions.AI**: שכבת הפשטה אחידה לכלים
 - **Microsoft.Agents.AI**: תזמור כלים ברמה ארגונית
-- **Azure OpenAI (Responses API)**: לקוח API ביצועים גבוהים עם בריכת חיבורים
+- **Microsoft Foundry (Responses API)**: לקוח API עתיר ביצועים עם איגום חיבורים
 
-### צינור הרצת כלים
+### צינור הפעלת הכלים
 
 ```mermaid
 graph LR
-    A[בקשת משתמש] --> B[ניתוח סוכן]
-    B --> C[בחירת כלי]
-    C --> D[אימות סוג]
-    B --> E[שיוך פרמטרים]
-    E --> F[ביצוע כלי]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[עיבוד תוצאה]
+    F --> G[Result Processing]
     D --> G
-    G --> H[תגובה]
+    G --> H[Response]
 ```
 
-## 🛠️ קטגוריות ודפוסי כלים
+## 🛠️ קטגוריות ודפוסים של כלים
 
-### 1. **כלי עיבוד נתונים**
+### 1. **כלים לעיבוד נתונים**
 
-- **אימות קלט**: טיפוס חזק עם הערות נתונים
-- **פעולות טרנספורמציה**: המרה ועיצוב נתונים בטיחותיים בטיפוסים
-- **לוגיקה עסקית**: כלי חישוב וניתוח ספציפיים לתחום
-- **עיצוב פלט**: יצירת תגובה מובנית
+- **אימות קלט**: טיפוסיות חזקה עם הערות נתונים
+- **פעולות המרה**: המרת נתונים ועיצובם באופן בטוח מבחינת טיפוסים
+- **לוגיקה עסקית**: כלי חישוב וניתוח ייעודיים לתחום
+- **עיצוב פלט**: יצירת תגובות מובנות
 
-### 2. **כלי אינטגרציה**
+### 2. **כלי אינטגרציה** 
 
-- **מחברי API**: אינטגרציית שירות RESTful עם HttpClient
-- **כלי מסדי נתונים**: אינטגרציית Entity Framework לגישה לנתונים
-- **פעולות קבצים**: פעולות מערכת קבצים אבטוחות עם אימות
-- **שירותים חיצוניים**: דפוסי אינטגרציה עם צד שלישי
+- **מחברי API**: שילוב שירותי RESTful באמצעות HttpClient
+- **כלי מסדי נתונים**: שילוב עם Entity Framework לגישה לנתונים
+- **פעולות קבצים**: פעולות מאובטחות במערכת הקבצים עם אימות
+- **שירותים חיצוניים**: דפוסים לשילוב שירותי צד שלישי
 
 ### 3. **כלי עזר**
 
-- **עיבוד טקסט**: מניפולציה ועיצוב מחרוזות
-- **פעולות תאריך/שעה**: חישובים מודעי תרבות של תאריך/שעה
+- **עיבוד טקסט**: כלי עזר לשינוי מחרוזות ולעיצובן
+- **פעולות תאריך/שעה**: חישובי תאריך/שעה המותאמים לתרבות
 - **כלים מתמטיים**: חישובים מדויקים ופעולות סטטיסטיות
-- **כלי אימות**: אימות חוקי עסק ואימות נתונים
+- **כלי אימות**: אימות כללים עסקיים ובדיקת נתונים
 
-מוכן לבנות סוכנים ברמת ארגון עם יכולות כלים חזקות ובטוחות טיפוסים ב-.NET? בוא נבנה כמה פתרונות מקצועיים! 🏢⚡
+מוכנים לבנות סוכנים ברמה ארגונית עם יכולות כלים עוצמתיות ובטוחות מבחינת טיפוסים ב-.NET? בואו נתכנן כמה פתרונות ברמה מקצועית! 🏢⚡
 
-## 🚀 התחלה מהירה
+## 🚀 תחילת העבודה
+
+הסוכנים בדוגמה זו פועלים בתוך התהליך. הם קוראים ל-Responses API של הפרויקט לצורך הסקת מודל; הם אינם גרסאות סוכן רשומות ב-Foundry. חבילות ה-SDK המקובעות מסמנות כמה מסוגי Responses והכלים כניסיוניים; בדוגמאות ניתנת הסכמה מפורשת לאבחונים אלה.
 
 ### דרישות מוקדמות
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) או גרסה גבוהה יותר
-- מינוי [Azure](https://azure.microsoft.com/free/) עם משאב Azure OpenAI ופריסת מודל
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — התחבר עם `az login`
+- [ערכת הפיתוח של .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) או גרסה מתקדמת יותר
+- [מינוי Azure](https://azure.microsoft.com/free/) עם פרויקט Microsoft Foundry ופריסת מודל התומכת ב-Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — היכנסו באמצעות `az login`
 
 ### משתני סביבה נדרשים
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# לאחר מכן היכנס כדי ש-AzureCliCredential יוכל לקבל אסימון
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# לאחר מכן היכנס כדי ש-AzureCliCredential יוכל לקבל אסימון
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### דוגמת קוד
+### קוד לדוגמה
 
-להריץ את דוגמת הקוד,
+כדי להריץ את דוגמת הקוד,
 
 ```bash
-# זש/באש
+# zsh/bash
 chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
@@ -117,124 +119,7 @@ chmod +x ./04-dotnet-agent-framework.cs
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-ראה [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) עבור הקוד המלא.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+לפרטים, ראו [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) לקבלת הקוד המלא.
 
 ---
 

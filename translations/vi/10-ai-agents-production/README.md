@@ -1,72 +1,72 @@
-# Các tác nhân AI trong sản xuất: Quan sát & Đánh giá
+# Tác nhân AI trong môi trường thực tế: Khả năng quan sát & Đánh giá
 
-[![AI Agents in Production](../../../translated_images/vi/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![Tác nhân AI trong môi trường thực tế](../../../translated_images/vi/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Khi các tác nhân AI chuyển từ nguyên mẫu thử nghiệm sang các ứng dụng thực tế, khả năng hiểu hành vi của chúng, giám sát hiệu suất và đánh giá hệ thống kết quả trở nên quan trọng.
+Khi các tác nhân AI chuyển từ nguyên mẫu thử nghiệm sang ứng dụng trong thế giới thực, khả năng hiểu hành vi, theo dõi hiệu suất và đánh giá có hệ thống đầu ra của chúng trở nên quan trọng.
 
 ## Mục tiêu học tập
 
-Sau khi hoàn thành bài học này, bạn sẽ biết cách/hiểu được:
+Sau khi hoàn thành bài học này, bạn sẽ biết cách/hiểu:
 - Các khái niệm cốt lõi về khả năng quan sát và đánh giá tác nhân
-- Các kỹ thuật cải thiện hiệu suất, chi phí và hiệu quả của các tác nhân
-- Cần đánh giá gì và làm thế nào để đánh giá các tác nhân AI của bạn một cách hệ thống
-- Cách kiểm soát chi phí khi triển khai tác nhân AI vào sản xuất
-- Cách đo đạc tác nhân được xây dựng với Microsoft Agent Framework
+- Các kỹ thuật cải thiện hiệu suất, chi phí và tính hiệu quả của tác nhân
+- Những gì cần đánh giá và cách đánh giá có hệ thống các tác nhân AI của bạn
+- Cách kiểm soát chi phí khi triển khai tác nhân AI vào môi trường thực tế
+- Cách thêm khả năng đo lường cho các tác nhân được xây dựng bằng Microsoft Agent Framework
 
-Mục tiêu là trang bị cho bạn kiến thức để biến các tác nhân "hộp đen" thành các hệ thống minh bạch, dễ quản lý và đáng tin cậy.
+Mục tiêu là trang bị cho bạn kiến thức để biến các tác nhân "hộp đen" thành những hệ thống minh bạch, dễ quản lý và đáng tin cậy.
 
-_**Lưu ý:** Việc triển khai các tác nhân AI an toàn và đáng tin cậy là rất quan trọng. Bạn cũng nên xem qua bài học [Xây dựng các tác nhân AI đáng tin cậy](../06-building-trustworthy-agents/README.md)._
+_**Lưu ý:** Điều quan trọng là triển khai các tác nhân AI an toàn và đáng tin cậy. Hãy xem thêm bài học [Xây dựng tác nhân AI đáng tin cậy](../06-building-trustworthy-agents/README.md)._
 
-## Dấu vết và Khoảng thời gian
+## Dấu vết và khoảng đo
 
-Các công cụ quan sát như [Langfuse](https://langfuse.com/) hoặc [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) thường thể hiện các lượt chạy của tác nhân dưới dạng dấu vết và khoảng thời gian.
+Các công cụ quan sát như [Langfuse](https://langfuse.com/) hoặc [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) thường biểu diễn các lần chạy của tác nhân dưới dạng dấu vết và khoảng đo.
 
-- **Dấu vết** đại diện cho một nhiệm vụ đầy đủ của tác nhân từ đầu đến cuối (như xử lý câu hỏi của người dùng).
-- **Khoảng thời gian** là các bước riêng lẻ trong dấu vết (như gọi mô hình ngôn ngữ hay truy xuất dữ liệu).
+- **Dấu vết** biểu thị toàn bộ tác vụ của tác nhân từ đầu đến cuối (chẳng hạn như xử lý truy vấn của người dùng).
+- **Khoảng đo** là các bước riêng lẻ trong dấu vết (chẳng hạn như gọi mô hình ngôn ngữ hoặc truy xuất dữ liệu).
 
 ![Cây dấu vết trong Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Nếu không có khả năng quan sát, một tác nhân AI có thể giống như một "hộp đen" - trạng thái bên trong và lý luận đều không minh bạch, khiến việc chẩn đoán sự cố hoặc tối ưu hóa hiệu suất khó khăn. Với khả năng quan sát, các tác nhân trở thành “hộp kính,” cung cấp sự minh bạch thiết yếu để xây dựng lòng tin và đảm bảo chúng hoạt động như mong muốn.
+Nếu không có khả năng quan sát, tác nhân AI có thể giống như một "hộp đen" - trạng thái nội bộ và quá trình suy luận của nó không rõ ràng, khiến việc chẩn đoán vấn đề hoặc tối ưu hóa hiệu suất trở nên khó khăn. Khi có khả năng quan sát, tác nhân trở thành "hộp kính", mang lại sự minh bạch thiết yếu để xây dựng lòng tin và đảm bảo chúng hoạt động như dự kiến.
 
-## Tại sao khả năng quan sát quan trọng trong môi trường sản xuất
+## Vì sao khả năng quan sát quan trọng trong môi trường thực tế
 
-Việc chuyển các tác nhân AI vào môi trường sản xuất đặt ra một bộ thách thức và yêu cầu mới. Khả năng quan sát không còn là "phụ kiện" mà là năng lực thiết yếu:
+Việc chuyển các tác nhân AI sang môi trường thực tế đặt ra một loạt thách thức và yêu cầu mới. Khả năng quan sát không còn là điều "nên có" mà đã trở thành một năng lực quan trọng:
 
-*   **Gỡ lỗi và Phân tích nguyên nhân gốc rễ**: Khi tác nhân thất bại hoặc cho ra kết quả bất ngờ, công cụ quan sát sẽ cung cấp dấu vết cần thiết để xác định nguồn lỗi. Điều này đặc biệt quan trọng trong các tác nhân phức tạp có thể bao gồm nhiều lần gọi LLM, tương tác công cụ và logic điều kiện.
-*   **Quản lý độ trễ và chi phí**: Các tác nhân AI thường dựa vào các LLM và các API bên ngoài tính phí theo token hoặc theo lượt gọi. Khả năng quan sát cho phép theo dõi chính xác các lần gọi này, giúp xác định các hoạt động quá chậm hoặc đắt đỏ. Điều này cho phép các nhóm tối ưu hóa lời nhắc, chọn mô hình hiệu quả hơn hoặc thiết kế lại quy trình để kiểm soát chi phí vận hành và đảm bảo trải nghiệm người dùng tốt.
-*   **Tin cậy, An toàn và Tuân thủ**: Trong nhiều ứng dụng, việc đảm bảo các tác nhân hoạt động an toàn và đạo đức là rất quan trọng. Khả năng quan sát cung cấp dấu vết kiểm toán các hành động và quyết định của tác nhân. Điều này có thể dùng để phát hiện và giảm thiểu các vấn đề như chèn lời nhắc, tạo nội dung có hại, hoặc xử lý sai thông tin cá nhân (PII). Ví dụ, bạn có thể kiểm tra dấu vết để hiểu tại sao tác nhân đưa ra phản hồi hoặc sử dụng công cụ cụ thể.
-*   **Vòng lặp cải tiến liên tục**: Dữ liệu quan sát là nền tảng của quy trình phát triển lặp. Bằng việc giám sát hiệu suất của tác nhân trong thế giới thực, các nhóm có thể xác định các điểm cần cải thiện, thu thập dữ liệu để tinh chỉnh mô hình và xác thực tác động của thay đổi. Đây là vòng phản hồi nơi các thông tin từ đánh giá trực tuyến trong sản xuất hỗ trợ cho thử nghiệm ngoại tuyến và tinh chỉnh, dẫn đến hiệu suất tác nhân ngày càng tốt hơn.
+*   **Gỡ lỗi và phân tích nguyên nhân gốc rễ**: Khi tác nhân gặp lỗi hoặc tạo ra đầu ra không như mong đợi, các công cụ quan sát cung cấp dấu vết cần thiết để xác định chính xác nguồn gốc của lỗi. Điều này đặc biệt quan trọng với các tác nhân phức tạp có thể liên quan đến nhiều lệnh gọi LLM, tương tác với công cụ và logic điều kiện.
+*   **Quản lý độ trễ và chi phí**: Tác nhân AI thường phụ thuộc vào LLM và các API bên ngoài khác được tính phí theo token hoặc theo lệnh gọi. Khả năng quan sát cho phép theo dõi chính xác các lệnh gọi này, giúp xác định những hoạt động quá chậm hoặc tốn kém. Nhờ đó, các nhóm có thể tối ưu hóa prompt, chọn mô hình hiệu quả hơn hoặc thiết kế lại quy trình để quản lý chi phí vận hành và đảm bảo trải nghiệm tốt cho người dùng.
+*   **Lòng tin, an toàn và tuân thủ**: Trong nhiều ứng dụng, điều quan trọng là đảm bảo tác nhân hoạt động an toàn và có đạo đức. Khả năng quan sát cung cấp dấu vết kiểm tra về hành động và quyết định của tác nhân. Dấu vết này có thể được dùng để phát hiện và giảm thiểu các vấn đề như tiêm prompt, tạo nội dung có hại hoặc xử lý sai thông tin nhận dạng cá nhân (PII). Ví dụ: bạn có thể xem lại dấu vết để hiểu vì sao tác nhân đưa ra một câu trả lời nhất định hoặc sử dụng một công cụ cụ thể.
+*   **Vòng lặp cải tiến liên tục**: Dữ liệu quan sát là nền tảng cho quy trình phát triển lặp đi lặp lại. Bằng cách theo dõi hiệu suất của tác nhân trong thực tế, các nhóm có thể xác định những lĩnh vực cần cải thiện, thu thập dữ liệu để tinh chỉnh mô hình và xác thực tác động của các thay đổi. Điều này tạo ra một vòng phản hồi trong đó thông tin chuyên sâu từ đánh giá trực tuyến trong môi trường thực tế cung cấp dữ liệu cho thử nghiệm và tinh chỉnh ngoại tuyến, giúp hiệu suất tác nhân ngày càng tốt hơn.
 
-## Các chỉ số quan trọng cần theo dõi
+## Các chỉ số chính cần theo dõi
 
-Để giám sát và hiểu hành vi của tác nhân, cần theo dõi nhiều chỉ số và tín hiệu. Mặc dù các chỉ số cụ thể có thể khác nhau tùy theo mục đích của tác nhân, nhưng một số chỉ số mang tính phổ quát quan trọng.
+Để theo dõi và hiểu hành vi của tác nhân, cần theo dõi nhiều chỉ số và tín hiệu. Dù các chỉ số cụ thể có thể khác nhau tùy theo mục đích của tác nhân, một số chỉ số có tầm quan trọng phổ quát.
 
-Dưới đây là một số chỉ số phổ biến mà các công cụ quan sát thường giám sát:
+Dưới đây là một số chỉ số phổ biến nhất mà các công cụ quan sát theo dõi:
 
-**Độ trễ:** Tác nhân phản hồi nhanh như thế nào? Thời gian chờ lâu ảnh hưởng tiêu cực tới trải nghiệm người dùng. Bạn nên đo độ trễ cho các nhiệm vụ và các bước riêng lẻ bằng cách theo dõi các lượt chạy tác nhân. Ví dụ, tác nhân mất 20 giây cho tất cả các lần gọi mô hình có thể được tăng tốc bằng cách sử dụng mô hình nhanh hơn hoặc chạy các lần gọi song song.
+**Độ trễ:** Tác nhân phản hồi nhanh đến mức nào? Thời gian chờ lâu ảnh hưởng tiêu cực đến trải nghiệm người dùng. Bạn nên đo độ trễ của các tác vụ và từng bước riêng lẻ bằng cách theo dõi dấu vết các lần chạy của tác nhân. Ví dụ: một tác nhân mất 20 giây cho tất cả các lệnh gọi mô hình có thể được tăng tốc bằng cách dùng mô hình nhanh hơn hoặc chạy các lệnh gọi mô hình song song.
 
-**Chi phí:** Chi phí cho mỗi lượt chạy tác nhân là bao nhiêu? Các tác nhân AI dựa trên các lần gọi LLM tính phí theo token hoặc API bên ngoài. Việc sử dụng công cụ thường xuyên hoặc nhiều lượt nhắc có thể làm tăng chi phí nhanh chóng. Ví dụ, nếu tác nhân gọi LLM năm lần để cải thiện chất lượng cận biên, bạn cần đánh giá liệu chi phí đó có xứng đáng hay có thể giảm số lần gọi hoặc dùng mô hình rẻ hơn. Việc giám sát thời gian thực cũng giúp xác định các đột biến bất ngờ (ví dụ lỗi gây vòng lặp API quá mức).
+**Chi phí:** Mỗi lần chạy tác nhân tốn bao nhiêu? Tác nhân AI phụ thuộc vào các lệnh gọi LLM được tính phí theo token hoặc các API bên ngoài. Việc sử dụng công cụ thường xuyên hoặc nhiều prompt có thể nhanh chóng làm tăng chi phí. Chẳng hạn, nếu một tác nhân gọi LLM năm lần để cải thiện chất lượng không đáng kể, bạn cần đánh giá xem chi phí đó có hợp lý không, hoặc liệu có thể giảm số lệnh gọi hay dùng mô hình rẻ hơn. Việc theo dõi theo thời gian thực cũng có thể giúp xác định các đợt tăng đột biến bất ngờ (ví dụ: lỗi khiến API bị gọi lặp quá nhiều).
 
-**Lỗi yêu cầu:** Có bao nhiêu yêu cầu tác nhân thất bại? Điều này có thể bao gồm lỗi API hoặc lỗi gọi công cụ. Để làm cho tác nhân mạnh mẽ hơn trong sản xuất, bạn có thể thiết lập các phương án dự phòng hoặc thử lại. Ví dụ, nếu nhà cung cấp LLM A bị lỗi, bạn chuyển sang nhà cung cấp LLM B làm dự phòng.
+**Lỗi yêu cầu:** Tác nhân không xử lý được bao nhiêu yêu cầu? Điều này có thể bao gồm lỗi API hoặc lệnh gọi công cụ thất bại. Để giúp tác nhân hoạt động ổn định hơn trước các lỗi này trong môi trường thực tế, bạn có thể thiết lập cơ chế dự phòng hoặc thử lại. Ví dụ: nếu nhà cung cấp LLM A gặp sự cố, bạn chuyển sang nhà cung cấp LLM B làm phương án dự phòng.
 
-**Phản hồi người dùng:** Việc triển khai đánh giá trực tiếp từ người dùng cung cấp thông tin giá trị. Có thể là đánh giá rõ ràng (👍 thích/👎 không thích, ⭐1-5 sao) hoặc bình luận văn bản. Phản hồi tiêu cực liên tục nên cảnh báo bạn, đây là dấu hiệu tác nhân không hoạt động như mong đợi.
+**Phản hồi của người dùng:** Việc triển khai đánh giá trực tiếp từ người dùng cung cấp thông tin chuyên sâu có giá trị. Phản hồi có thể bao gồm đánh giá rõ ràng (👍thích/👎không thích, ⭐1-5 sao) hoặc nhận xét bằng văn bản. Phản hồi tiêu cực lặp đi lặp lại cần cảnh báo bạn vì đây là dấu hiệu cho thấy tác nhân không hoạt động như mong đợi.
 
-**Phản hồi ngầm từ người dùng:** Hành vi người dùng cung cấp phản hồi gián tiếp ngay cả khi không có đánh giá rõ ràng. Ví dụ như việc hỏi lại câu hỏi ngay lập tức, truy vấn lặp lại hoặc bấm nút thử lại. Ví dụ, nếu bạn thấy người dùng hỏi cùng một câu hỏi nhiều lần, đây là dấu hiệu tác nhân không hoạt động như mong đợi.
+**Phản hồi ngầm từ người dùng:** Hành vi của người dùng cung cấp phản hồi gián tiếp ngay cả khi không có đánh giá rõ ràng. Có thể kể đến việc diễn đạt lại câu hỏi ngay lập tức, truy vấn lặp lại hoặc nhấp vào nút thử lại. Ví dụ: nếu bạn thấy người dùng liên tục hỏi cùng một câu hỏi, đây là dấu hiệu cho thấy tác nhân không hoạt động như mong đợi.
 
-**Độ chính xác:** Tác nhân tạo ra kết quả đúng hoặc mong muốn bao nhiêu phần trăm? Định nghĩa độ chính xác có thể khác nhau (ví dụ, độ chính xác giải quyết vấn đề, độ chính xác lấy thông tin, sự hài lòng của người dùng). Bước đầu là xác định thành công của tác nhân là gì. Bạn có thể theo dõi độ chính xác qua các kiểm tra tự động, điểm đánh giá hoặc nhãn hoàn thành nhiệm vụ. Ví dụ, đánh dấu dấu vết là "thành công" hoặc "thất bại".
+**Độ chính xác:** Tác nhân tạo ra đầu ra chính xác hoặc mong muốn thường xuyên đến mức nào? Định nghĩa về độ chính xác khác nhau tùy trường hợp (ví dụ: tính đúng đắn khi giải quyết vấn đề, độ chính xác khi truy xuất thông tin, mức độ hài lòng của người dùng). Bước đầu tiên là xác định thành công có ý nghĩa gì đối với tác nhân của bạn. Bạn có thể theo dõi độ chính xác thông qua các kiểm tra tự động, điểm đánh giá hoặc nhãn hoàn thành tác vụ. Ví dụ: đánh dấu dấu vết là "thành công" hoặc "thất bại".
 
-**Chỉ số đánh giá tự động:** Bạn cũng có thể thiết lập các đánh giá tự động. Ví dụ, dùng LLM để chấm điểm kết quả của tác nhân xem nó có hữu ích, chính xác hay không. Có nhiều thư viện mã nguồn mở giúp bạn chấm điểm các khía cạnh khác nhau của tác nhân. Ví dụ [RAGAS](https://docs.ragas.io/) cho tác nhân RAG hoặc [LLM Guard](https://github.com/protectai/llm-guard) để phát hiện ngôn ngữ có hại hoặc chèn lời nhắc.
+**Chỉ số đánh giá tự động:** Bạn cũng có thể thiết lập các bài đánh giá tự động. Chẳng hạn, bạn có thể dùng LLM để chấm điểm đầu ra của tác nhân, ví dụ như đánh giá đầu ra có hữu ích, chính xác hay không. Ngoài ra còn có một số thư viện mã nguồn mở giúp chấm điểm các khía cạnh khác nhau của tác nhân. Ví dụ: [RAGAS](https://docs.ragas.io/) dành cho tác nhân RAG hoặc [LLM Guard](https://github.com/protectai/llm-guard) để phát hiện ngôn từ có hại hoặc hành vi tiêm prompt.
 
-Trong thực tế, kết hợp các chỉ số này sẽ cung cấp bao phủ tốt nhất về sức khỏe của tác nhân AI. Trong [notebook ví dụ](./code_samples/10-expense_claim-demo.ipynb) của chương này, chúng tôi sẽ chỉ cho bạn cách những chỉ số này thể hiện trong các ví dụ thực tế nhưng trước hết, chúng ta hãy học cách một quy trình đánh giá điển hình diễn ra như thế nào.
+Trên thực tế, kết hợp các chỉ số này sẽ giúp đánh giá toàn diện nhất tình trạng của một tác nhân AI. Trong [sổ tay ví dụ](./code_samples/10-expense_claim-demo.ipynb) của chương này, chúng tôi sẽ cho bạn thấy các chỉ số này trông như thế nào qua những ví dụ thực tế, nhưng trước tiên, chúng ta sẽ tìm hiểu quy trình đánh giá điển hình.
 
-## Đo đạc tác nhân của bạn
+## Thêm khả năng đo lường cho tác nhân
 
-Để thu thập dữ liệu theo dõi, bạn cần đo đạc mã nguồn. Mục tiêu là đo đạc mã tác nhân để phát ra dấu vết và chỉ số có thể được thu thập, xử lý và hiển thị bởi nền tảng quan sát.
+Để thu thập dữ liệu theo dõi dấu vết, bạn cần thêm khả năng đo lường vào mã của mình. Mục tiêu là điều chỉnh mã tác nhân để phát ra dấu vết và chỉ số mà nền tảng quan sát có thể thu thập, xử lý và trực quan hóa.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) đã trở thành tiêu chuẩn ngành cho quan sát LLM. Nó cung cấp tập hợp API, SDK và công cụ để tạo, thu thập và xuất dữ liệu telemetry.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) đã trở thành tiêu chuẩn ngành về khả năng quan sát LLM. Nền tảng này cung cấp một tập hợp API, SDK và công cụ để tạo, thu thập và xuất dữ liệu đo lường từ xa.
 
-Có nhiều thư viện đo đạc bọc các framework tác nhân hiện có giúp xuất các khoảng thời gian OpenTelemetry vào công cụ quan sát một cách dễ dàng. Microsoft Agent Framework tích hợp natively với OpenTelemetry. Dưới đây là ví dụ đo đạc tác nhân MAF:
+Có nhiều thư viện đo lường bao bọc các khung tác nhân hiện có và giúp dễ dàng xuất các khoảng đo OpenTelemetry sang công cụ quan sát. Microsoft Agent Framework tích hợp sẵn OpenTelemetry. Dưới đây là ví dụ về cách thêm khả năng đo lường cho một tác nhân MAF:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -79,11 +79,11 @@ with tracer.start_as_current_span("agent_run"):
     pass
 ```
 
-[notebook ví dụ](./code_samples/10-expense_claim-demo.ipynb) trong chương này sẽ trình bày cách đo đạc tác nhân MAF của bạn.
+[Sổ tay ví dụ](./code_samples/10-expense_claim-demo.ipynb) trong chương này sẽ minh họa cách thêm khả năng đo lường cho tác nhân MAF của bạn.
 
-**Tạo Khoảng Thời Gian thủ công:** Trong khi các thư viện đo đạc cung cấp cơ bản tốt, thường có các trường hợp cần thông tin chi tiết hoặc tùy chỉnh hơn. Bạn có thể tạo khoảng thời gian thủ công để thêm logic ứng dụng riêng. Quan trọng hơn, bạn có thể thêm thuộc tính tùy chỉnh (hay còn gọi là thẻ metadata) cho các khoảng thời gian tạo tự động hoặc thủ công. Thuộc tính có thể bao gồm dữ liệu đặc thù doanh nghiệp, tính toán trung gian hoặc ngữ cảnh hữu ích cho gỡ lỗi hoặc phân tích, như `user_id`, `session_id`, hoặc `model_version`.
+**Tạo khoảng đo thủ công:** Mặc dù các thư viện đo lường cung cấp nền tảng tốt, thường có những trường hợp cần thông tin chi tiết hoặc tùy chỉnh hơn. Bạn có thể tạo khoảng đo thủ công để thêm logic ứng dụng tùy chỉnh. Quan trọng hơn, chúng có thể bổ sung các thuộc tính tùy chỉnh (còn gọi là thẻ hoặc siêu dữ liệu) vào các khoảng đo được tạo tự động hoặc thủ công. Các thuộc tính này có thể bao gồm dữ liệu đặc thù theo nghiệp vụ, phép tính trung gian hoặc bất kỳ ngữ cảnh nào hữu ích cho việc gỡ lỗi hoặc phân tích, chẳng hạn như `user_id`, `session_id` hoặc `model_version`.
 
-Ví dụ tạo dấu vết và các khoảng thời gian thủ công với [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3):
+Ví dụ về cách tạo dấu vết và khoảng đo thủ công bằng [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3):
 
 ```python
 from langfuse import get_client
@@ -97,79 +97,81 @@ span.end()
 
 ## Đánh giá tác nhân
 
-Khả năng quan sát cung cấp cho chúng ta các chỉ số, nhưng đánh giá là quá trình phân tích dữ liệu đó (và thực hiện các bài kiểm tra) để xác định tác nhân AI hoạt động hiệu quả thế nào và có thể cải thiện ra sao. Nói cách khác, khi bạn đã có dấu vết và chỉ số đó, làm thế nào để dùng chúng để đánh giá tác nhân và đưa ra quyết định?
+Khả năng quan sát cung cấp cho chúng ta các chỉ số, còn đánh giá là quá trình phân tích dữ liệu đó (và thực hiện kiểm thử) để xác định tác nhân AI hoạt động tốt đến đâu và có thể cải thiện như thế nào. Nói cách khác, khi đã có các dấu vết và chỉ số, bạn sẽ sử dụng chúng ra sao để đánh giá tác nhân và đưa ra quyết định?
 
-Đánh giá thường xuyên quan trọng vì các tác nhân AI thường phi định hướng và có thể phát triển (qua cập nhật hoặc sự dịch chuyển hành vi mô hình) – nếu không đánh giá, bạn sẽ không biết tác nhân "thông minh" của mình có thực sự làm tốt nhiệm vụ hay không hoặc có bị suy giảm.
+Đánh giá thường xuyên rất quan trọng vì tác nhân AI thường không mang tính xác định và có thể thay đổi (thông qua các bản cập nhật hoặc hành vi mô hình bị sai lệch) – nếu không đánh giá, bạn sẽ không biết liệu "tác nhân thông minh" của mình có thực sự hoàn thành tốt nhiệm vụ hay đang bị suy giảm hiệu suất.
 
-Có hai loại đánh giá cho tác nhân AI: **đánh giá trực tuyến** và **đánh giá ngoại tuyến**. Cả hai đều có giá trị và bổ trợ cho nhau. Chúng ta thường bắt đầu với đánh giá ngoại tuyến, vì đây là bước tối thiểu cần thiết trước khi triển khai bất kỳ tác nhân nào.
+Có hai loại đánh giá dành cho tác nhân AI: **đánh giá trực tuyến** và **đánh giá ngoại tuyến**. Cả hai đều có giá trị và bổ trợ cho nhau. Chúng ta thường bắt đầu bằng đánh giá ngoại tuyến, vì đây là bước tối thiểu cần thiết trước khi triển khai bất kỳ tác nhân nào.
 
 ### Đánh giá ngoại tuyến
 
-![Các mục dữ liệu trong Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Các mục trong tập dữ liệu trên Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Điều này liên quan đến đánh giá tác nhân trong môi trường kiểm soát, thường dùng bộ dữ liệu kiểm thử, không phải truy vấn người dùng thực tế. Bạn dùng các bộ dữ liệu được chuẩn bị trước, nơi bạn biết kết quả hoặc hành vi đúng mong đợi và chạy tác nhân trên đó.
+Quá trình này bao gồm đánh giá tác nhân trong một môi trường được kiểm soát, thường sử dụng tập dữ liệu kiểm thử thay vì truy vấn trực tiếp từ người dùng. Bạn sử dụng các tập dữ liệu được tuyển chọn, trong đó bạn biết đầu ra dự kiến hoặc hành vi đúng là gì, rồi chạy tác nhân trên các tập dữ liệu đó.
 
-Ví dụ, nếu bạn xây dựng tác nhân giải bài toán toán học dạng văn bản, bạn có thể có [bộ dữ liệu kiểm thử](https://huggingface.co/datasets/openai/gsm8k) gồm 100 bài toán với đáp án đã biết. Đánh giá ngoại tuyến thường được làm trong phát triển (và có thể là một phần của pipeline CI/CD) để kiểm tra cải tiến hoặc ngăn ngừa suy giảm. Ưu điểm là **có thể lặp lại và bạn có chỉ số độ chính xác rõ ràng vì có sự thật cơ sở**. Bạn cũng có thể giả lập truy vấn người dùng và đánh giá phản hồi của tác nhân so với câu trả lời lý tưởng hoặc dùng các chỉ số tự động như đã nói trên.
+Chẳng hạn, nếu xây dựng một tác nhân giải toán có lời văn, bạn có thể có một [tập dữ liệu kiểm thử](https://huggingface.co/datasets/openai/gsm8k) gồm 100 bài toán với đáp án đã biết. Đánh giá ngoại tuyến thường được thực hiện trong quá trình phát triển (và có thể là một phần của quy trình CI/CD) để kiểm tra các cải tiến hoặc ngăn ngừa suy giảm. Lợi ích là quá trình này **có thể lặp lại và cung cấp các chỉ số độ chính xác rõ ràng vì bạn có dữ liệu chuẩn để đối chiếu**. Bạn cũng có thể mô phỏng truy vấn của người dùng và so sánh phản hồi của tác nhân với câu trả lời lý tưởng, hoặc sử dụng các chỉ số tự động như đã mô tả ở trên.
 
-Thách thức chính với đánh giá ngoại tuyến là đảm bảo bộ dữ liệu kiểm thử toàn diện và luôn cập nhật – tác nhân có thể hoạt động tốt trên bộ kiểm thử cố định nhưng gặp phải truy vấn rất khác trong sản xuất. Do đó, bạn nên giữ bộ kiểm thử luôn được cập nhật với các trường hợp biên và ví dụ mới phản ánh các kịch bản thực tế. Hỗn hợp các bộ “smoke test” nhỏ và các bộ đánh giá lớn hơn rất hữu ích: bộ nhỏ để kiểm tra nhanh và bộ lớn để đo chỉ số hiệu suất rộng hơn.
+Thách thức chính của đánh giá ngoại tuyến là đảm bảo tập dữ liệu kiểm thử toàn diện và luôn phù hợp – tác nhân có thể hoạt động tốt trên một tập kiểm thử cố định nhưng gặp những truy vấn rất khác trong môi trường thực tế. Vì vậy, bạn nên cập nhật các tập kiểm thử bằng những trường hợp biên và ví dụ mới phản ánh các tình huống trong thế giới thực​. Sử dụng kết hợp các trường hợp “kiểm tra nhanh” nhỏ và các tập đánh giá lớn hơn sẽ hữu ích: tập nhỏ để kiểm tra nhanh, tập lớn hơn để đo lường hiệu suất toàn diện​.
 
 ### Đánh giá trực tuyến
 
-![Tổng quan các chỉ số quan sát](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Tổng quan về các chỉ số quan sát](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Đây là đánh giá tác nhân trong môi trường thực tế, tức là khi tác nhân được sử dụng trực tiếp trong sản xuất. Đánh giá trực tuyến gồm theo dõi hiệu suất tác nhân trên tương tác người dùng thực và phân tích kết quả liên tục.
+Đây là việc đánh giá tác nhân trong môi trường thực tế, tức là trong quá trình sử dụng thực tế ở môi trường triển khai. Đánh giá trực tuyến bao gồm việc theo dõi hiệu suất của tác nhân trong các tương tác thực với người dùng và liên tục phân tích kết quả.
 
-Ví dụ, bạn có thể theo dõi tỷ lệ thành công, điểm hài lòng của người dùng hoặc các chỉ số khác trên lưu lượng thực. Ưu điểm của đánh giá trực tuyến là **bắt được các tình huống mà bạn không lường trước trong phòng thí nghiệm** – bạn có thể quan sát sự dịch chuyển mô hình theo thời gian (nếu hiệu quả tác nhân giảm khi mẫu đầu vào thay đổi) và phát hiện truy vấn hoặc tình huống bất ngờ không có trong dữ liệu kiểm thử. Nó cung cấp bức tranh thực tế về hành vi tác nhân trong môi trường thực.
+Ví dụ: bạn có thể theo dõi tỷ lệ thành công, điểm hài lòng của người dùng hoặc các chỉ số khác trên lưu lượng truy cập trực tiếp. Ưu điểm của đánh giá trực tuyến là **nắm bắt được những điều bạn có thể không dự đoán trước trong môi trường thử nghiệm** – bạn có thể quan sát sự trôi dạt của mô hình theo thời gian (nếu hiệu quả của tác nhân giảm khi các mẫu đầu vào thay đổi) và phát hiện các truy vấn hoặc tình huống bất ngờ không có trong dữ liệu kiểm thử​. Phương pháp này cung cấp bức tranh chân thực về cách tác nhân hoạt động trong thực tế.
 
-Đánh giá trực tuyến thường thu thập phản hồi người dùng gián tiếp và rõ ràng, như đã đề cập, và có thể chạy thử nghiệm bóng tối hoặc A/B test (trong đó phiên bản mới của tác nhân chạy song song để so sánh với phiên bản cũ). Thách thức là khó có được nhãn hoặc điểm tin cậy cho các tương tác trực tiếp – bạn có thể dựa vào phản hồi người dùng hoặc chỉ số hạ nguồn (ví dụ người dùng có nhấp kết quả hay không).
+Đánh giá trực tuyến thường bao gồm việc thu thập phản hồi ngầm và rõ ràng từ người dùng như đã đề cập, đồng thời có thể chạy thử nghiệm bóng hoặc thử nghiệm A/B (trong đó phiên bản mới của tác nhân chạy song song để so sánh với phiên bản cũ). Thách thức là việc lấy nhãn hoặc điểm số đáng tin cậy cho các tương tác thực có thể khó khăn – bạn có thể phải dựa vào phản hồi của người dùng hoặc các chỉ số ở bước sau (chẳng hạn như người dùng có nhấp vào kết quả hay không).
 
-### Kết hợp hai phương pháp
+### Kết hợp cả hai
 
-Đánh giá trực tuyến và ngoại tuyến không loại trừ lẫn nhau; chúng bổ sung cho nhau rất tốt. Thông tin từ theo dõi trực tuyến (ví dụ, các loại truy vấn mới mà tác nhân xử lý kém) có thể dùng để tăng cường và cải thiện bộ dữ liệu kiểm thử ngoại tuyến. Ngược lại, các tác nhân làm tốt trong kiểm thử ngoại tuyến có thể được triển khai và giám sát trực tuyến với sự tự tin hơn.
+Đánh giá trực tuyến và ngoại tuyến không loại trừ lẫn nhau; chúng bổ trợ cho nhau rất tốt. Thông tin chuyên sâu từ hoạt động theo dõi trực tuyến (ví dụ: các loại truy vấn mới của người dùng mà tác nhân xử lý kém) có thể được dùng để bổ sung và cải thiện các tập dữ liệu kiểm thử ngoại tuyến. Ngược lại, các tác nhân hoạt động tốt trong kiểm thử ngoại tuyến có thể được triển khai và theo dõi trực tuyến với độ tin cậy cao hơn.
 
-Thực tế, nhiều nhóm áp dụng vòng lặp:
+Trên thực tế, nhiều nhóm áp dụng một vòng lặp:
 
-_đánh giá ngoại tuyến -> triển khai -> giám sát trực tuyến -> thu thập các trường hợp thất bại mới -> thêm vào bộ dữ liệu ngoại tuyến -> tinh chỉnh tác nhân -> lặp lại_.
+_đánh giá ngoại tuyến -> triển khai -> theo dõi trực tuyến -> thu thập các trường hợp lỗi mới -> thêm vào tập dữ liệu ngoại tuyến -> tinh chỉnh tác nhân -> lặp lại_.
 
 ## Các vấn đề thường gặp
 
-Khi bạn triển khai các tác nhân AI vào sản xuất, có thể gặp nhiều thách thức. Dưới đây là một số vấn đề phổ biến và giải pháp tiềm năng:
+Khi triển khai tác nhân AI vào môi trường thực tế, bạn có thể gặp nhiều thách thức. Dưới đây là một số vấn đề thường gặp và giải pháp tiềm năng:
 
 | **Vấn đề**    | **Giải pháp tiềm năng**   |
 | ------------- | ------------------ |
-| Tác nhân AI không thực hiện nhiệm vụ nhất quán | - Tinh chỉnh lời nhắc cho tác nhân AI; rõ ràng về mục tiêu.<br>- Xác định nơi cần chia nhỏ nhiệm vụ và phân phối cho nhiều tác nhân xử lý. |
-| Tác nhân AI rơi vào vòng lặp liên tục  | - Đảm bảo có điều kiện và quy tắc kết thúc rõ ràng để tác nhân biết khi nào dừng.<br>- Với nhiệm vụ phức tạp cần suy nghĩ và lập kế hoạch, dùng mô hình lớn hơn chuyên biệt cho suy luận. |
-| Các lần gọi công cụ của tác nhân AI không hiệu quả  | - Kiểm tra và xác thực kết quả công cụ bên ngoài hệ thống tác nhân.<br>- Tinh chỉnh tham số, lời nhắc và tên gọi công cụ.  |
-| Hệ thống đa tác nhân không hoạt động nhất quán | - Tinh chỉnh lời nhắc cho từng tác nhân để đảm bảo rõ ràng và khác biệt.<br>- Xây dựng hệ thống cấp bậc dùng tác nhân "định tuyến" hoặc điều khiển để xác định tác nhân phù hợp. |
+| Tác nhân AI không thực hiện nhiệm vụ một cách nhất quán | - Tinh chỉnh prompt cung cấp cho tác nhân AI; làm rõ các mục tiêu.<br>- Xác định những trường hợp có thể chia nhiệm vụ thành các nhiệm vụ con và giao cho nhiều tác nhân xử lý. |
+| Tác nhân AI rơi vào vòng lặp liên tục  | - Đảm bảo có các điều kiện và tiêu chí kết thúc rõ ràng để tác nhân biết khi nào cần dừng quy trình.<br>- Với các tác vụ phức tạp đòi hỏi suy luận và lập kế hoạch, hãy dùng mô hình lớn hơn chuyên về các tác vụ suy luận. |
+| Lệnh gọi công cụ của tác nhân AI hoạt động kém   | - Kiểm thử và xác thực đầu ra của công cụ bên ngoài hệ thống tác nhân.<br>- Tinh chỉnh các tham số, prompt và cách đặt tên công cụ đã xác định.  |
+| Hệ thống đa tác nhân hoạt động không nhất quán | - Tinh chỉnh prompt dành cho từng tác nhân để đảm bảo chúng cụ thể và khác biệt với nhau.<br>- Xây dựng hệ thống phân cấp bằng cách sử dụng tác nhân "định tuyến" hoặc tác nhân điều khiển để xác định tác nhân phù hợp. |
 
-Nhiều vấn đề này có thể được phát hiện hiệu quả hơn với khả năng quan sát. Dấu vết và chỉ số đã bàn giúp xác định chính xác vị trí trong quy trình tác nhân xảy ra sự cố, làm gỡ lỗi và tối ưu trở nên hiệu quả hơn nhiều.
+Khả năng quan sát có thể giúp xác định hiệu quả hơn nhiều vấn đề trong số này. Các dấu vết và chỉ số đã thảo luận trước đó giúp xác định chính xác vấn đề xảy ra ở đâu trong quy trình của tác nhân, nhờ đó việc gỡ lỗi và tối ưu hóa hiệu quả hơn nhiều.
 
 ## Quản lý chi phí
 
-Dưới đây là một số chiến lược quản lý chi phí khi triển khai tác nhân AI vào sản xuất:
+Dưới đây là một số chiến lược quản lý chi phí triển khai tác nhân AI vào môi trường thực tế:
 
-**Sử Dụng Các Mô Hình Nhỏ Hơn:** Các Mô Hình Ngôn Ngữ Nhỏ (SLMs) có thể hoạt động tốt trong một số trường hợp sử dụng có tính tác nhân và sẽ giảm đáng kể chi phí. Như đã đề cập trước đó, xây dựng một hệ thống đánh giá để xác định và so sánh hiệu suất so với các mô hình lớn hơn là cách tốt nhất để hiểu SLM sẽ hoạt động tốt như thế nào trên trường hợp sử dụng của bạn. Hãy cân nhắc sử dụng SLM cho các tác vụ đơn giản như phân loại ý định hoặc trích xuất tham số, trong khi dành các mô hình lớn hơn cho việc suy luận phức tạp.
+**Sử dụng các mô hình nhỏ hơn:** Các Mô hình Ngôn ngữ Nhỏ (SLM) có thể hoạt động hiệu quả trong một số trường hợp sử dụng tác tử nhất định và sẽ giảm đáng kể chi phí. Như đã đề cập trước đó, xây dựng một hệ thống đánh giá để xác định và so sánh hiệu suất với các mô hình lớn hơn là cách tốt nhất để hiểu SLM sẽ hoạt động tốt như thế nào trong trường hợp sử dụng của bạn. Hãy cân nhắc sử dụng SLM cho các tác vụ đơn giản hơn như phân loại ý định hoặc trích xuất tham số, đồng thời dành các mô hình lớn hơn cho việc suy luận phức tạp.
 
-**Sử Dụng Một Mô Hình Điều Hướng:** Một chiến lược tương tự là sử dụng đa dạng các mô hình và kích cỡ. Bạn có thể sử dụng một LLM/SLM hoặc hàm serverless để định tuyến các yêu cầu dựa trên độ phức tạp đến các mô hình phù hợp nhất. Điều này cũng sẽ giúp giảm chi phí đồng thời đảm bảo hiệu suất cho các tác vụ phù hợp. Ví dụ, định tuyến các truy vấn đơn giản đến các mô hình nhỏ hơn, nhanh hơn, và chỉ sử dụng các mô hình lớn đắt tiền cho các tác vụ suy luận phức tạp.
+**Sử dụng mô hình định tuyến:** Một chiến lược tương tự là sử dụng nhiều mô hình với các kích cỡ khác nhau. Bạn có thể dùng LLM/SLM hoặc hàm serverless để định tuyến yêu cầu dựa trên độ phức tạp đến các mô hình phù hợp nhất. Điều này cũng sẽ giúp giảm chi phí đồng thời đảm bảo hiệu suất cho các tác vụ phù hợp. Ví dụ: định tuyến các truy vấn đơn giản đến những mô hình nhỏ hơn, nhanh hơn và chỉ sử dụng các mô hình lớn, đắt tiền cho những tác vụ suy luận phức tạp.
 
-**Bộ Nhớ Đệm Phản Hồi:** Xác định các yêu cầu và tác vụ phổ biến và cung cấp phản hồi trước khi chúng đi qua hệ thống tác nhân của bạn là một cách tốt để giảm khối lượng các yêu cầu tương tự. Bạn thậm chí có thể triển khai một luồng để xác định mức độ tương đồng của một yêu cầu với các yêu cầu đã được lưu trong bộ nhớ đệm của bạn bằng cách sử dụng các mô hình AI cơ bản hơn. Chiến lược này có thể giảm đáng kể chi phí cho các câu hỏi thường gặp hoặc quy trình làm việc phổ biến.
+**Lưu vào bộ nhớ đệm các phản hồi:** Xác định các yêu cầu và tác vụ phổ biến, rồi cung cấp phản hồi trước khi chúng đi qua hệ thống tác tử của bạn là một cách tốt để giảm số lượng các yêu cầu tương tự. Bạn thậm chí có thể triển khai một luồng để xác định mức độ tương đồng giữa một yêu cầu với các yêu cầu đã lưu trong bộ nhớ đệm bằng cách sử dụng các mô hình AI cơ bản hơn. Chiến lược này có thể giảm đáng kể chi phí cho các câu hỏi thường gặp hoặc quy trình làm việc phổ biến.
 
-## Hãy xem cách điều này hoạt động trong thực tế
+## Hãy xem cách thức hoạt động trong thực tế
 
-Trong [sổ tay ví dụ của phần này](./code_samples/10-expense_claim-demo.ipynb), chúng ta sẽ xem các ví dụ về cách sử dụng công cụ quan sát để giám sát và đánh giá tác nhân của chúng ta.
+Để chạy [sổ tay đánh giá Foundry](./code_samples/10-python-agent-framework.ipynb), hãy hoàn tất [thiết lập khóa học](../00-course-setup/README.md#verify-your-setup). Bộ đánh giá của sổ tay này sử dụng cùng một triển khai mô hình và không yêu cầu dịch vụ đo từ xa bên ngoài.
+
+Trong [sổ tay ví dụ của phần này](./code_samples/10-expense_claim-demo.ipynb), chúng ta sẽ xem các ví dụ về cách sử dụng công cụ quan sát để theo dõi và đánh giá tác tử của mình.
 
 
-### Có Thêm Câu Hỏi về Các Tác Nhân AI Trong Sản Xuất?
+### Bạn còn câu hỏi nào về tác tử AI trong môi trường thực tế không?
 
-Tham gia [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ làm việc và nhận câu trả lời cho các câu hỏi về Tác Nhân AI của bạn.
+Tham gia [Discord của Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những học viên khác, tham dự giờ tư vấn và được giải đáp các câu hỏi về tác tử AI của bạn.
 
-## Bài Học Trước
+## Bài học trước
 
-[Mẫu Thiết Kế Metacognition](../09-metacognition/README.md)
+[Mẫu thiết kế siêu nhận thức](../09-metacognition/README.md)
 
-## Bài Học Tiếp Theo
+## Bài học tiếp theo
 
-[Giao Thức Tác Nhân](../11-agentic-protocols/README.md)
+[Các giao thức tác tử](../11-agentic-protocols/README.md)
 
 ---
 

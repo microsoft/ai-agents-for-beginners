@@ -2,174 +2,101 @@
 
 ## 📋 Преглед сценарија
 
-Овај пример показује како изградити интелигентног агента за планирање путовања користећи Microsoft Agent Framework за .NET. Агент може аутоматски да генерише персонализоване дневне планове путовања за случајне дестинације широм света.
+Овај пример показује како да направите интелигентног агента за планирање путовања помоћу Microsoft Agent Framework-а за .NET. Агент може аутоматски да генерише персонализоване планове једнодневних излета за насумично одабране дестинације широм света.
 
 ### Кључне могућности:
 
-- 🎲 **Избор случајне дестинације**: Користи прилагођени алат за избор туристичких дестинација
-- 🗺️ **Интелигентно планирање путовања**: Креира детаљне дневне планове
-- 🔄 **Стриминг у реалном времену**: Подржава и тренутне и струјне одговоре
-- 🛠️ **Интеграција прилагођених алата**: Приказује како проширити могућности агента
+- 🎲 **Избор насумичне дестинације**: Користи прилагођени алат за избор места за одмор
+- 🗺️ **Интелигентно планирање путовања**: Прави детаљне планове путовања по данима
+- 🔄 **Стримовање у реалном времену**: Подржава и тренутне и стримоване одговоре
+- 🛠️ **Интеграција прилагођених алата**: Показује како да проширите могућности агента
 
 ## 🔧 Техничка архитектура
 
-### Основне технологије
+### Кључне технологије
 
 - **Microsoft Agent Framework**: Најновија .NET имплементација за развој AI агената
-- **Azure OpenAI (Responses API)**: Користи Azure OpenAI Responses API за инференцију модела
-- **Azure Identity**: Безбедна пријава преко `AzureCliCredential` (`az login`)
-- **Безбедна конфигурација**: Управљање ендпоинтима по окружењу
+- **Microsoft Foundry (Responses API)**: Користи Microsoft Foundry Responses API за закључивање модела
+- **Azure Identity**: Безбедно пријављивање путем `AzureCliCredential` (`az login`)
+- **Безбедна конфигурација**: Управљање крајњим тачкама засновано на окружењу
 
 ### Кључне компоненте
 
-1. **AIAgent**: Главни управљач агента који контролише ток разговора
+1. **AIAgent**: Главни оркестратор агента који управља током разговора
 2. **Прилагођени алати**: Функција `GetRandomDestination()` доступна агенту
-3. **Responses Client**: Интерфејс за разговор који користи Azure OpenAI Responses
-4. **Подршка за стриминг**: Могућност генерисања одговора у реалном времену
+3. **Responses Client**: Интерфејс за разговоре заснован на Microsoft Foundry Responses
+4. **Подршка за стримовање**: Могућности генерисања одговора у реалном времену
 
 ### Образац интеграције
 
 ```mermaid
 graph LR
-    A[Кориснички захтев] --> B[AI агент]
-    B --> C[Azure OpenAI (Responses API)]
-    B --> D[Алатка GetRandomDestination]
-    C --> E[Путни план]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 Како почети
+## 🚀 Почетак рада
 
-### Захтеви
+Агенти у овом примеру покрећу се у оквиру процеса. Позивају пројектни Responses API за закључивање модела; они нису регистроване верзије агената у Foundry-ју. Закачени SDK пакети означавају неке типове Responses и алата као експерименталне; примери изричито прихватају те дијагностичке поруке.
+
+### Предуслови
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) или новији
-- [Azure претплата](https://azure.microsoft.com/free/) са Azure OpenAI ресурсом и распоређеним моделом
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — пријава са `az login`
+- [Azure претплата](https://azure.microsoft.com/free/) са Microsoft Foundry пројектом и применом модела који подржава Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — пријавите се помоћу `az login`
 
-### Потребне променљиве окружења
+### Обавезне променљиве окружења
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Затим се пријавите како би AzureCliCredential могао да добије токен
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Затим се пријавите да би AzureCliCredential могао да добије токен
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Пример кода
 
-За покретање примера кода,
+Да бисте покренули пример кода,
 
 ```bash
-# зш/баш
+# zsh/bash
 chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Или коришћењем dotnet CLI:
+Или помоћу dotnet CLI-ја:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Погледајте [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) за цео код.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Погледајте [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) за комплетан код.
 
 ## 🎓 Кључне поуке
 
-1. **Архитектура агента**: Microsoft Agent Framework пружа чист, типски безбедан приступ изградњи AI агената у .NET
-2. **Интеграција алата**: Функције украшене са `[Description]` атрибутима постају доступни алати за агента
-3. **Управљање конфигурацијом**: Променљиве окружења и безбедно руковање креденцијалима прате .NET најбоље праксе
-4. **Azure OpenAI Responses API**: Агент користи Azure OpenAI Responses API преко Azure.AI.OpenAI SDK
+1. **Архитектура агента**: Microsoft Agent Framework пружа јасан приступ са провером типова за прављење AI агената у .NET-у
+2. **Интеграција алата**: Функције означене атрибутима `[Description]` постају доступни алати за агента
+3. **Управљање конфигурацијом**: Променљиве окружења и безбедно руковање акредитивима у складу су са најбољим праксама за .NET
+4. **Microsoft Foundry Responses API**: Агент користи Microsoft Foundry Responses API путем Azure.AI.Projects SDK-а
 
 ## 🔗 Додатни ресурси
 
-- [Документација Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI у Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Документација за Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK-ови](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET апликације у једној датотеци](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

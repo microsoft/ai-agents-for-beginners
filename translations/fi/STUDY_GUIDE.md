@@ -1,237 +1,267 @@
-# AI-agentit aloittelijoille - Opas
+# Tekoälyagentit aloittelijoille – opinto-opas
 
-Käytä tätä opasta käytännön kumppanina kurssin aikana. Se ei
-ole tarkoitettu korvaamaan oppitunteja. Se auttaa sinua päättämään mistä aloittaa, mitä
-etsiä jokaisesta oppitunnista ja miten yhdistää ideat pieneksi toimivaksi agenttidemoksi.
-
+Käytä tätä opasta käytännön apuna kurssin edetessä. Sitä
+ei ole tarkoitettu korvaamaan oppitunteja. Se auttaa sinua päättämään, mistä aloittaa, mitä
+kullakin oppitunnilla kannattaa etsiä ja miten ideat yhdistetään pieneksi toimivaksi agentti-
+demoksi.
 
 Jos olet täällä ensimmäistä kertaa, aloita yksinkertaisesti:
 
-1. Lue [Kurssin aloitus](./00-course-setup/README.md).
-2. Suorita Oppitunnit 01-06 järjestyksessä.
-3. Pidä mielessäsi yksi pieni demointi-idea oppimisen aikana.
-4. Jokaisen oppitunnin jälkeen kysy: "Mitä agenttini osaa nyt, mitä se ei
-   osannut ennen?"
+1. Lue [Kurssin käyttöönotto](./00-course-setup/README.md).
+2. Suorita oppitunnit 01–06 järjestyksessä.
+3. Pidä oppiessasi mielessä yksi pieni demoidea.
+4. Kysy jokaisen oppitunnin jälkeen: ”Mitä agenttini osaa nyt, mitä se ei osannut
+   aiemmin?”
 
-## Yksinkertainen demo, joka kannattaa pitää mielessä
+## Yksinkertainen demo mielessä pidettäväksi
 
-Hyvä tapa oppia agentteja on seurata yhtä demo-ideaa koko kurssin ajan.
+Hyvä tapa oppia agenteista on seurata yhtä demoideaa koko kurssin ajan.
 
-Esimerkkidemo: **kurssiavustaja-agentti**.
+Esimerkkidemo: **kurssin apuagentti**.
 
 Käyttäjä kysyy:
 
-> "Haluan oppia, miten agentit käyttävät työkaluja. Löydä oikeat oppitunnit,
-> tiivistä, mitä minun pitäisi ensin lukea, ja anna minulle lyhyt harjoitustehtävä."
+> ”Haluan oppia, miten agentit käyttävät työkaluja. Etsi oikeat oppitunnit, tiivistä, mitä
+> minun kannattaa lukea ensin, ja anna lyhyt harjoitustehtävä.”
 
-Tavallinen chatbot voi vastata siitä, mitä se jo tietää. Agentti pystyy enemmän:
+Tavallinen keskustelubotti voi vastata ennestään tietämänsä perusteella. Agentti pystyy enempään:
 
-1. **Lue tai hae kurssitiedostoista** löytääksesi oikeat oppitunnit.
-2. **Käytä työkaluja** hakeaksesi oppituntien linkkejä, esimerkkejä tai tukimateriaalia.
-3. **Suunnittele** lyhyt oppimispolku yhden pitkän vastauksen sijaan.
-4. **Käytä kontekstia** nykyisestä keskustelusta pysyäksesi keskittyneenä oppijan
+1. **Lukea kurssin tiedostoja tai hakea niistä** löytääkseen oikeat oppitunnit.
+2. **Käyttää työkaluja** oppituntilinkkien, esimerkkien tai tukimateriaalin hakemiseen.
+3. **Suunnitella** lyhyen oppimispolun sen sijaan, että antaisi yhden pitkän vastauksen.
+4. **Hyödyntää kontekstia** nykyisestä keskustelusta pysyäkseen keskittyneenä oppijan
    tavoitteeseen.
-5. **Muista hyödylliset mieltymykset**, jos sovellus tukee muistia.
-6. **Näytä jäljet, lähteet tai lokit** jotta käyttäjä voi ymmärtää, mitä tapahtui.
-7. **Käytä suojaimia** ennen riskialttiita toimia tai arkaluonteisten tietojen käyttöä.
+5. **Muistaa hyödyllisiä mieltymyksiä** jos sovellus tukee muistia.
+6. **Näyttää suoritusjälkiä, lähdeviitteitä tai lokeja** jotta käyttäjä ymmärtää, mitä tapahtui.
+7. **Soveltaa turvarajoituksia** ennen riskialttiita toimia tai arkaluonteisten tietojen käyttöä.
 
-Kun opiskelet kutakin oppituntia, palaa tähän demoon ja kysy: mitä uutta
-ominaisuutta tämä oppitunti lisäisi?
+Palaa tähän demoon jokaisen oppitunnin aikana ja kysy: minkä uuden kyvyn
+tämä oppitunti lisäisi?
 
-## Mitä olet rakentamassa kohti
+## Mitä olet rakentamassa
 
-Kurssin loppuun mennessä sinun pitäisi pystyä selittämään ja rakentamaan agenttijärjestelmiä,
+Kurssin lopussa sinun pitäisi osata selittää ja rakentaa agenttijärjestelmiä,
 jotka yhdistävät nämä osat:
 
-| Osa | Arkikielinen merkitys | Demossa |
+| Osa | Merkitys selkokielellä | Demossa |
 |------|------------------------|-------------|
-| Malli | Päättelymoottori, joka tulkitsee käyttäjän pyyntöä | Ymmärtää, että oppija haluaa oppitunteja työkalujen käytöstä |
-| Työkalut | Funktiot, API:t, tiedostot, selaimet tai palvelut, joita agentti voi käyttää | Hakee reposta tai noutaa oppituntien sisältöä |
-| Tieto | Asiakirjat tai data, joita käytetään vastausten pohjana | Kurssin README-tiedostot ja oppimateriaali |
-| Konteksti | Se tieto, joka sisällytetään seuraavaan mallikutsuun | Käyttäjän tavoite ja työkalujen tulokset |
-| Muisti | Tallennettu tieto myöhempää käyttöä varten | Oppija suosii käytännön Python-esimerkkejä |
-| Suunnittelu | Suuremman tavoitteen jakaminen pienempiin askeliin | Löytää oppitunnit, tiivistää ne, ehdottaa harjoitusta |
-| Orkestrointi | Työn ohjaaminen työkalujen, askelten tai agenttien välillä | Suunnittelija kutsuu hakutyökalun, sitten tiivistäjän |
-| Luottamus | Turvallisuus, arviointi ja valvottavuus | Kirjaa työkalukutsut ja kysyy ennen suurvaikutteisia toimia |
+| Malli | Päättelymoottori, joka tulkitsee käyttäjän pyynnön | Ymmärtää, että oppija haluaa oppitunteja työkalujen käytöstä |
+| Työkalut | Funktiot, API-rajapinnat, tiedostot, selaimet tai palvelut, joita agentti voi käyttää | Hakee repositoriosta tai noutaa oppituntien sisältöä |
+| Tietopohja | Asiakirjat tai data, joihin vastaus perustetaan | Kurssin README-tiedostot ja oppituntien materiaalit |
+| Konteksti | Seuraavaan mallikutsuun sisällytetyt tiedot | Käyttäjän tavoite ja työkalujen tulokset |
+| Muisti | Myöhempää käyttöä varten tallennetut tiedot | Oppija suosii käytännönläheisiä Python-esimerkkejä |
+| Suunnittelu | Suuremman tavoitteen jakaminen pienempiin vaiheisiin | Etsi oppitunnit, tiivistä ne ja ehdota harjoitusta |
+| Orkestrointi | Työn ohjaaminen työkalujen, vaiheiden tai agenttien välillä | Suunnittelija kutsuu ensin hakutyökalua ja sitten tiivistäjää |
+| Luottamus | Turvallisuus, tietoturva, arviointi ja havainnoitavuus | Kirjaa työkalukutsut ja kysyy ennen merkittäviä toimia |
 
-## Malleja ja tarjoajia
+## Mallit, palveluntarjoajat ja kirjautuminen
 
-Kurssin koodiesimerkit käyttävät **Microsoft Agent Frameworkia (MAF)** ja kohdistuvat **Azure OpenAI Responses APIin** — suositeltuun APIin jatkossa, joka yhdistää keskustelun täydentämisen, työkalukutsut, multimodaalisen syötteen ja tilalliset keskustelut yhdeksi API-rajapinnaksi. Yhdistät joko **Microsoft Foundry** -projektiin (käyttäen `FoundryChatClient`) tai suoraan Azure OpenAI:hin (käyttäen `OpenAIChatClient`).
+Useimmissa pilvessä toimivissa Python-esimerkeissä käytetään **Microsoft Agent Framework (MAF)** -kehystä yhdessä seuraavan kanssa:
+`FoundryChatClient` sekä mallin käyttöönottoa **Microsoft Foundry** -projektissa.
+Agentin koodi ja työkalut toimivat sovelluksessasi tai muistikirjan kernelissä;
+`as_agent()` -kutsu ei luo tallennettua Foundry-agenttia. Muutamilla oppitunneilla kutsutaan Azure
+OpenAI -palvelua suoraan Responses API:n kautta, kun taas oppitunti 17 suoritetaan paikallisesti
+Foundry Local -ympäristössä. Noudata kunkin oppitunnin esitietovaatimuksia sekä ohjetta [Kurssin käyttöönotto](./00-course-setup/README.md).
 
-Opintojen aikana sinulla on muutama tarjoajavaihtoehto:
+Kirjaudu Foundryyn komennolla `az login` samassa ympäristössä kuin Jupyter
+kernel. Henkilökohtaista Microsoft-tiliä, jolla on Azure-tilaus, tuetaan;
+et tarvitse työpaikan tai oppilaitoksen tiliä tai uutta tenantia. Foundry-projektin
+on oltava valitussa tenantissa ja tilauksessa, ja kirjautuneella käyttäjällä on oltava
+projektissa **Foundry User** -rooli (aiemmin **Azure AI User**) tai vastaavat datatason
+käyttöoikeudet. Kurssin käyttöönotto -ohjeessa selitetään tenantin valinta, valinnainen
+`AZURE_TENANT_ID`, roolin määritys ja käyttöönoton varmistaminen.
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — pääasiallinen polku, jota käytetään kursseilla. Kirjaudu sisään `az login`-menetelmällä avaimettomaan Entra ID -tunnistukseen.
-- **Foundry Local** — suorita mallit kokonaan laitteellasi avoimen OpenAI-yhteensopivan API:n kautta (ei pilveä, ei API-avaimia). Ihanteellinen offline- tai ilmaiseksi kokeiluun. Katso [Kurssin asennus](./00-course-setup/README.md).
-- **MiniMax** — OpenAI-yhteensopiva tarjoaja laajakontekstisilla malleilla, käytettävissä korvaavana vaihtoehtona.
+Kurssin keskeisten SDK-riippuvuuksien versiot on lukittu tiedostossa [`requirements.txt`](../../requirements.txt).
+Joillakin oppitunneilla on erillisiä esitietovaatimuksia. Esimerkiksi oppitunnin 11 työnkulku
+havainnollistaa prosessin sisäistä yhteistyötä eikä vaadi A2A SDK:ta; asenna
+erikseen versiolukitut [valinnaiset A2A-riippuvuudet](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+vain, kun muodostat yhteyden etä-A2A-agenttiin.
 
-> **Huom:** GitHub Models on vanhentunut (lopetetaan heinäkuussa 2026) eikä tue Responses APIa. Esimerkit on päivitetty käyttämään Azure OpenAIta / Microsoft Foundrya sen sijaan.
+Valitse palveluntarjoaja oppitunnin ja ympäristösi mukaan:
+
+- **Microsoft Foundry** — agent-framework-muistikirjojen ensisijainen pilvivaihtoehto.
+- **Azure OpenAI** — tietyt esimerkit käyttävät sitä suoraan; sen päätepiste- ja käyttöönottoasetukset
+  ovat erillään Foundry-projektin asetuksista.
+- **Foundry Local** — suorittaa malleja laitteessa OpenAI-yhteensopivan API:n kautta
+  ilman pilviprojektia. Katso [Kurssin käyttöönotto](./00-course-setup/README.md).
+- **MiniMax** — valinnainen OpenAI-yhteensopiva palveluntarjoaja tietyille esimerkeille.
+
+Kurssin esimerkit eivät enää käytä GitHub Models -palvelua, joka poistui käytöstä heinäkuussa 2026
+eikä tue Responses API:a. Vanhoissa julkaisutiedoissa saatetaan edelleen mainita
+siirtyminen.
+
+Jos haluat vertailla seuraavia: **Foundry-kehoteagentit**, **isännöidyt agentit**, ja valinnainen
+**Microsoft Copilot harness** -suoritusympäristö, aloita tästä: [oppitunnin 02 agenttityyppien
+yleiskatsaus](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Harness on kehoteagentin suoritusympäristövaihtoehto, ei erillinen agenttityyppi;
+se on edelleen esikatseluvaiheessa eikä sitä suositella tuotantokäyttöön.
 
 ## Valitse oppimispolkusi
 
-Voit käydä koko kurssin läpi järjestyksessä tai hypätä suoraan polulle sen mukaan, mitä haluat
+Voit suorittaa koko kurssin järjestyksessä tai siirtyä polulle sen mukaan, mitä haluat
 rakentaa.
 
-| Jos tavoitteesi on... | Aloita kohteesta | Sitten opiskele |
+| Jos tavoitteenasi on... | Aloita näistä | Opiskele sitten |
 |-----------------------|------------|------------|
 | Ymmärtää, mitä agentit ovat | 01, 02, 03 | 04, 05, 06 |
-| Rakentaa agentti, joka käyttää työkaluja | 04 | 05, 07, 14 |
-| Rakentaa RAG-pohjaisen agentin | 05 | 04, 06, 12 |
+| Rakentaa työkaluja käyttävä agentti | 04 | 05, 07, 14 |
+| Rakentaa RAG-pohjainen agentti | 05 | 04, 06, 12 |
 | Suunnitella monivaiheisia työnkulkuja | 07 | 08, 09, 14 |
-| Ymmärtää moniesagenttijärjestelmät | 08 | 07, 09, 11 |
+| Ymmärtää usean agentin järjestelmiä | 08 | 07, 09, 11 |
 | Valmistella agentteja tuotantoon | 06, 10 | 12, 13, 16, 18 |
-| Ota agentit käyttöön ja skaalaa Foundryssä | 10, 16 | 06, 13, 18 |
-| Rakenna paikallisia / offline-ensimmäisiä agentteja | 17 | 04, 05, 11 |
-| Tutki protokollia ja selaimen automaatiota | 11, 15 | 10, 18 |
+| Ottaa agentteja käyttöön ja skaalata niitä Foundryssa | 10, 16 | 06, 13, 18 |
+| Rakentaa paikallisia / ensisijaisesti offline-tilassa toimivia agentteja | 17 | 04, 05, 11 |
+| Tutustua protokolliin ja selainautomaatioon | 11, 15 | 10, 18 |
 
-Vinkki: jos olet uusi agenteissa, älä ohita oppitunteja 01-06. Ne antavat sinulle
+Vinkki: jos agentit ovat sinulle uusia, älä ohita oppitunteja 01–06. Niistä saat
 sanaston, jota tarvitset kurssin loppuosassa.
 
-## Oppitunti oppitunnilta -opas
+## Oppituntikohtainen opas
 
-| Oppitunti | Mitä opit | Kokeile tämän jälkeen |
+| Oppitunti | Mitä opit | Kokeile tätä oppitunnin jälkeen |
 |--------|----------------|---------------------------|
-| [01 - Johdatus AI-agentteihin](./01-intro-to-ai-agents/README.md) | Mikä erottaa agentin tavallisesta chatbottista. | Selitä demon ideasi agenttina, ei pelkkänä keskustelusovelluksena. |
-| [02 - Agenttikehykset](./02-explore-agentic-frameworks/README.md) | Miten kehykset auttavat malleissa, työkaluissa, tilassa ja työnkuluissa. | Tunnista, mitkä osat demon hallinnasta olisi kehys hallitsemassa. |
-| [03 - Agenttisuunnittelumallit](./03-agentic-design-patterns/README.md) | Yleisiä malleja agentin käyttäytymisen suunnitteluun. | Laadi käyttäjämatka ennen koodin kirjoittamista. |
-| [04 - Työkalujen käyttö](./04-tool-use/README.md) | Miten agentit kutsuvat työkaluja saadakseen tietoa tai toimiakseen. | Määrittele yksi työkalu, jota demon agentti tarvitsee. |
-| [05 - Agenttinen RAG](./05-agentic-rag/README.md) | Miten haku perustaa agentin vastaukset dokumentteihin tai dataan. | Päätä, mitä tietolähdettä demon tulisi käyttää haussa. |
-| [06 - Luotettavat agentit](./06-building-trustworthy-agents/README.md) | Miten lisätään suojakaiteita, valvontaa ja turvallisempaa käyttäytymistä. | Lisää sääntö siitä, milloin agentin tulee kysyä ensin käyttäjältä. |
-| [07 - Suunnittelun rakenne](./07-planning-design/README.md) | Miten agentit pilkkovat suuremmat tavoitteet pienemmiksi askeliksi. | Laadi kolmen vaiheen suunnitelma demon pyynnölle. |
-| [08 - Moni-agenttisuunnittelu](./08-multi-agent/README.md) | Milloin työ jaetaan erikoistuneille agenteille. | Päätä, tarvitseeko demon agentti yhden vai useamman agentin. |
-| [09 - Metakognitio](./09-metacognition/README.md) | Miten agentit voivat arvioida ja parantaa omaa tuotostaan. | Lisää viimeinen itsearviointi ennen kuin agentti vastaa. |
-| [10 - AI-agentit tuotannossa](./10-ai-agents-production/README.md) | Mitä muuttuu, kun agentti siirtyy demonsta tuotantoon. | Listaa, mitä seuraat: laatu, kustannukset, viive, virheet. |
-| [11 - Agenttiprotocollet](./11-agentic-protocols/README.md) | Miten protokollat yhdistävät agentit työkaluihin ja muihin agentteihin. | Tunnista kohta, jossa vakio-protokolla helpottaisi integraatiota. |
-| [12 - Kontekstisuunnittelu](./12-context-engineering/README.md) | Miten valitaan, rajataan, eristetään ja hallitaan kontekstia. | Päätä, mikä kuuluu kehotteeseen ja mikä ei. |
-| [13 - Agentin muisti](./13-agent-memory/README.md) | Miten agentit voivat tallentaa hyödyllistä tietoa eri vuorovaikutuksissa. | Valitse yksi turvallinen mieltymys, jonka demo voisi muistaa. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Kehyskohtaisten rakennuspalikoiden käyttö agenteissa ja työnkuluissa sekä LangChain/LangGraph-agenttien hostaus Microsoft Foundryssä. | Sijoita demoaskelmat kehyskonsepteihin. |
-| [15 - Tietokonekäyttöagentit](./15-browser-use/README.md) | Miten agentit voivat olla vuorovaikutuksessa selaimen tai käyttöliittymän kanssa, mukaan lukien oikean maailman esimerkkejä kuten Microsoft Project Opal. | Valitse yksi selaintehtävä, joka vaatii edelleen käyttäjän vahvistuksen. |
-| [16 - Skaalautuvien agenttien käyttöönotto](./16-deploying-scalable-agents/README.md) | Miten agentti siirretään prototyypistä skaalautuvaan, havaittavaan tuotantokäyttöön Microsoft Foundryssä (isännöidyt agentit, mallin reititys, välimuisti, arviointipisteet, savutestit). | Listaa tuotantoon liittyvät asiat, joita demossasi vielä tarvitaan: hosting, reititys, kustannukset, arviointi. |
-| [17 - Paikallisten AI-agenttien luominen](./17-creating-local-ai-agents/README.md) | Miten rakentaa paikallisesti toimivia agentteja, jotka suoritetaan kokonaan koneellasi Foundry Localin ja Qwenin avulla (paikalliset työkalut, paikallinen RAG, paikallinen MCP). | Päätä, mitkä demon osat säilyvät yksityisinä ja toimivat paikallisesti. |
-| [18 - AI-agenttien suojaaminen](./18-securing-ai-agents/README.md) | Miten agenttitoimia tehdään helpommin auditoitaviksi ja manipulointia kestäviksi. | Päätä, mitkä demosi toimet tulisi lokittaa tai vastaanottaa. |
+| [01 - Johdatus tekoälyagentteihin](./01-intro-to-ai-agents/README.md) | Mikä erottaa agentin tavallisesta keskustelubotista. | Kuvaile demoideasi agenttina, ei vain keskustelusovelluksena. |
+| [02 - Agenttikehykset](./02-explore-agentic-frameworks/README.md) | Miten kehykset auttavat mallien, työkalujen, tilan ja työnkulkujen kanssa sekä miten Microsoftin agenttityypit eroavat toisistaan. | Valitse, tarvitseeko demosi prosessin sisäisen agentin, tallennetun kehoteagentin, esikatseluvaiheessa olevan harness-suoritusympäristön vai isännöidyn agentin. |
+| [03 - Agenttien suunnittelumallit](./03-agentic-design-patterns/README.md) | Yleisiä malleja agenttien toiminnan suunnitteluun. | Hahmottele käyttäjän polku ennen koodin kirjoittamista. |
+| [04 - Työkalujen käyttö](./04-tool-use/README.md) | Miten agentit kutsuvat työkaluja tiedon hakemiseksi tai toimintojen suorittamiseksi. | Määrittele yksi työkalu, jonka demoagenttisi tarvitsisi. |
+| [05 - Agenttipohjainen RAG](./05-agentic-rag/README.md) | Miten tiedonhaku perustaa agentin vastaukset asiakirjoihin tai dataan. | Päätä, mistä tietolähteestä demosi pitäisi hakea. |
+| [06 - Luotettavat agentit](./06-building-trustworthy-agents/README.md) | Miten lisätä turvarajoituksia, valvontaa ja turvallisempaa toimintaa. | Lisää yksi sääntö siitä, milloin agentin pitää kysyä ensin käyttäjältä. |
+| [07 - Suunnittelun suunnittelumallit](./07-planning-design/README.md) | Miten agentit jakavat suuremmat tavoitteet pienempiin vaiheisiin. | Kirjoita kolmivaiheinen suunnitelma demosi pyynnölle. |
+| [08 - Usean agentin järjestelmien suunnittelu](./08-multi-agent/README.md) | Miten peräkkäiset riippuvuudet ja rinnakkaiset haarautumis-/yhdistämistyönkulut koordinoivat erikoistuneita agentteja. | Päätä, voivatko agentit toimia itsenäisesti vai pitääkö yhden saada toisen tulos. |
+| [09 - Metakognitio](./09-metacognition/README.md) | Miten agentit voivat tarkistaa ja parantaa omia tuotoksiaan. | Lisää lopullinen itsetarkistus ennen agentin vastausta. |
+| [10 - Tekoälyagentit tuotannossa](./10-ai-agents-production/README.md) | Mikä muuttuu, kun agentti siirtyy demosta tuotantoon. | Listaa, mitä seuraisit: laatu, kustannukset, viive ja virheet. |
+| [11 - Agenttiprotokollat](./11-agentic-protocols/README.md) | Miten MCP, A2A ja NLWeb yhdistävät agentit työkaluihin, dataan ja muihin agentteihin. MCP-esimerkit käyttävät nykyistä 2.x Python SDK:ta; muistikirjan työnkulku toimii prosessin sisällä, ja etä-A2A-riippuvuudet ovat valinnaisia. | Tunnista, missä vakioprotokolla voisi yksinkertaistaa integraatiota, ja erota paikallinen yhteistyö etä-A2A-viestinnästä. |
+| [12 - Kontekstin suunnittelu](./12-context-engineering/README.md) | Miten kontekstia valitaan, rajataan, eristetään ja hallitaan. | Päätä, mitä kehotteeseen kuuluu ja mitä siitä pitäisi jättää pois. |
+| [13 - Agentin muisti](./13-agent-memory/README.md) | Miten agentit voivat tallentaa hyödyllistä tietoa vuorovaikutuskertojen välillä. | Valitse yksi turvallinen mieltymys, jonka demosi voisi muistaa. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Kehyskohtaiset rakennusosat agenteille ja työnkuluille sekä LangChain/LangGraph-agenttien isännöinti Microsoft Foundryssa. | Yhdistä demosi vaiheet kehyksen käsitteisiin. |
+| [15 - Tietokonetta käyttävät agentit](./15-browser-use/README.md) | Miten agentit voivat käyttää selainta tai käyttöliittymiä, mukaan lukien käytännön esimerkit kuten Microsoft Project Opal. | Valitse yksi selaintehtävä, jonka pitäisi edelleen vaatia käyttäjän vahvistus. |
+| [16 - Skaalautuvien agenttien käyttöönotto](./16-deploying-scalable-agents/README.md) | Miten agentti viedään prototyypistä skaalautuvaan ja havainnoitavaan tuotantokäyttöön Microsoft Foundryssa (isännöidyt agentit, mallien reititys, välimuistitus, arviointiportit, savutestit). | Listaa tuotantoon liittyvät asiat, jotka demosi tarvitsee vielä: isännöinti, reititys, kustannukset ja arviointi. |
+| [17 - Paikallisten tekoälyagenttien luominen](./17-creating-local-ai-agents/README.md) | Miten rakennetaan ensisijaisesti paikallisia agentteja, jotka toimivat kokonaan omalla koneellasi Foundry Localin ja Qwenin avulla (paikalliset työkalut, paikallinen RAG, paikallinen MCP). | Päätä, mitkä demosi osat pitäisi pitää yksityisinä ja suorittaa paikallisesti. |
+| [18 - Tekoälyagenttien suojaaminen](./18-securing-ai-agents/README.md) | Miten agenttien toimista tehdään helpommin auditoitavia ja niiden peukaloinnista havaittavaa. | Päätä, mitkä demosi toimet pitäisi kirjata lokiin tai joista pitäisi tuottaa kuitti. |
 
 ## Käyttöönotettujen agenttien validointi savutesteillä
 
-Kun otat agentin käyttöön (oppitunti 16), **savutesti** on halvin ensimmäinen
-tarkistus siitä, että käyttöönotto todella vastaa. Tämä repositorio sisältää valmiiksi ajettavat
-luettelot kansiossa [tests/](./tests/README.md) käyttöönotettaville agenteille oppitunneilla
-01, 04, 05 ja 16, jotka on liitetty
+Kun otat agentin käyttöön (oppitunti 16), **savutesti** on edullisin ensimmäinen
+tarkistus sen varmistamiseksi, että käyttöönotettu agentti todella vastaa. Tämä repositorio sisältää valmiiksi suoritettavia
+testikokoelmia hakemistossa [tests/](./tests/README.md) oppituntien
+01, 04, 05 ja 16 käyttöönotettaville agenteille. Ne on yhdistetty
 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
-Toimintoon. Suorita ne **Actions**-välilehdeltä oppitunnin agentin käyttöönoton jälkeen.
-Savutestit ovat ensimmäinen portti — offline- ja online-arviointi (oppitunnit 10 ja 16)
+Actioniin. Suorita ne **Actions** -välilehdeltä oppitunnin agentin käyttöönoton jälkeen.
+Savutestit ovat ensimmäinen tarkistusportti — offline- ja online-arviointi (oppitunnit 10 ja 16)
 kertovat, kuinka *hyvä* agentti on.
 
-## Tärkeitä ideoita aloittelijaystävällisesti
+## Keskeiset ideat aloittelijaystävällisesti
 
 ### Työkalut
 
-Työkalu on jotain, mitä agentti voi kutsua tehdäkseen töitä mallin ulkopuolella. Hyvällä työkalulla
-on selvä nimi, kapea tehtävä, tyypitetyt syötteet, ennustettava tulos ja turvallinen tapa
-epäonnistua.
+Työkalu on jotain, mitä agentti voi kutsua tehdäkseen työtä mallin ulkopuolella. Hyvällä työkalulla
+on selkeä nimi, rajattu tehtävä, tyypitetyt syötteet, ennakoitava tulos ja turvallinen tapa
+käsitellä virhetilanteita.
 
-Kurssiavustajan demon kohdalla työkalu voisi olla:
+Kurssin apuagenttidemossa työkalu voisi olla:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
 - `create_practice_task(topic)`
 
-### RAG ja tieto
+### RAG ja tietopohja
 
-RAG auttaa agenttia vastaamaan lähdemateriaalin perusteella arvaamisen sijaan. Tässä
-kurssissa lähdemateriaali voi olla oppituntien README-tiedostoja, koodiesimerkkejä tai ulkoisia
-resursseja, joihin viitataan oppitunneilla.
+RAG auttaa agenttia vastaamaan lähdemateriaalin perusteella arvaamisen sijaan. Tällä
+kurssilla lähdemateriaalia voisivat olla oppituntien README-tiedostot, koodiesimerkit tai ulkoiset
+resurssit, joihin oppitunneilta linkitetään.
 
-Käytä RAGia, kun vastaus tulisi perustua dokumentteihin, dataan tai ajankohtaisiin
+Käytä RAGia, kun vastauksen pitäisi perustua asiakirjoihin, dataan tai ajantasaisiin
 projektitiedostoihin.
 
 ### Suunnittelu
 
-Suunnittelu on hyödyllistä, kun pyyntöön liittyy useampia vaiheita. Pidä suunnitelmat lyhyinä ja
-riittävän näkyvinä kehittäjän tai käyttäjän tarkasteltavaksi.
+Suunnittelu on hyödyllistä, kun pyynnössä on useampi kuin yksi vaihe. Pidä suunnitelmat lyhyinä ja
+riittävän näkyvinä, jotta kehittäjä tai käyttäjä voi tarkistaa ne.
 
-Demon kohdalla suunnitelma voisi olla:
+Demossa suunnitelma voisi olla:
 
-1. Etsi oppitunnit, jotka käsittelevät työkalujen käyttöä.
-2. Tiivistä asiaankuuluvat oppitunnit.
-3. Suosittele yksi harjoitustehtävä.
+1. Etsi työkalujen käyttöön liittyvät oppitunnit.
+2. Tiivistä olennaisimmat oppitunnit.
+3. Suosittele yhtä harjoitustehtävää.
 
 ### Konteksti
 
-Konteksti on se, mitä malli näkee juuri nyt. Liian vähän kontekstia voi saada agentin
-missaamaan tärkeitä yksityiskohtia. Liian paljon kontekstia voi tehdä agentista hitaamman, kalliimman
-tai helpommin sekaisin menevän.
+Konteksti on se, mitä malli näkee juuri nyt. Liian vähäinen konteksti voi saada agentin
+sivuuttamaan tärkeitä yksityiskohtia. Liiallinen konteksti voi tehdä agentista hitaamman, kalliimman
+tai helpommin sekoitettavan.
 
-Hyvä kontekstisuunnittelu tarkoittaa oikean tiedon valitsemista seuraavaa mallikutsua varten.
+Hyvä kontekstin suunnittelu tarkoittaa oikeiden tietojen valitsemista seuraavaa malli-
+kutsua varten.
 
+### Muisti
 
+Muisti on myöhempää käyttöä varten tallennettua tietoa. Älä tallenna kaikkea. Tallenna tietoa
+vain, kun se on hyödyllistä, turvallista ja helppo päivittää tai poistaa.
 
+Esimerkiksi tiedon ”oppija suosii Python-esimerkkejä” muistaminen voi olla hyödyllistä.
+Arkaluonteisten henkilötietojen muistaminen ei yleensä ole.
 
-vain silloin kun se on hyödyllistä, turvallista ja helppoa päivittää tai poistaa.
+### Arviointi ja havainnoitavuus
 
+Arvioinnissa kysytään: toimiko agentti oikein?
 
-Henkilökohtaisten arkaluontoisten tietojen muistaminen yleensä ei ole.
+Havainnoitavuudessa kysytään: näemmekö, miten se tapahtui?
 
-
-
-
-
-
-
-
+Tuotantoagenttien kohdalla seuraa mallikutsuja, työkalukutsuja, haettua kontekstia,
 viivettä, kustannuksia, virheitä ja käyttäjäpalautetta.
 
+### Luottamus ja tietoturva
 
+Luotettavat agentit tarvitsevat muutakin kuin hyödyllisen kehotteen. Käytä vähimpien oikeuksien työkaluja,
+ihmisen hyväksyntää vaikuttaville toimille, tietojen peittämistä tarvittaessa sekä lokeja tai
+kuitteja toimista, jotka on voitava auditoida.
 
+## 15 minuutin kertausrutiini
 
-ihmisen hyväksyntää korkean vaikutuksen toimiin, tietojen suodatusta tarvittaessa, sekä lokitusta tai
-kuittauksia toimiin, jotka on auditoitava.
+Käytä tätä rutiinia jokaisen oppitunnin jälkeen:
 
+1. **Tiivistä oppitunti yhteen virkkeeseen.**
+2. **Nimeä agentin uusi kyvykkyys.** Esimerkiksi: työkalujen käyttö, tiedonhaku,
+   suunnittelu, muisti, havainnoitavuus tai tietoturva.
+3. **Lisää se kurssin apuagentin demoon.** Mikä demossa muuttuu nyt?
+4. **Tunnista riski.** Mikä voisi mennä pieleen, jos tätä kyvykkyyttä käytetään väärin?
+5. **Kirjoita yksi testikysymys.** Miten tarkistaisit, että agentti toimii hyvin?
 
+## Pikatesti
 
+Yritä vastata näihin kysymyksiin ennen kuin jatkat:
 
-
-
-2. **Nimeä uusi agenttikyky.** Esimerkiksi: työkalujen käyttö, haku,
-   suunnittelu, muisti, havaittavuus tai turvallisuus.
-3. **Lisää se kurssiavustajan demoon.** Mitä muutoksia demon toimintaan tulee nyt?
-4. **Löydä riski.** Mikä voisi mennä pieleen, jos tätä kykyä käytetään väärin?
-5. **Kirjoita yksi testikysymys.** Miten tarkistat, että agentti käyttäytyy hyvin?
-
-
-
-
-
-
-2. Mitä työkalua agenttisi tarvitsisi ensin ja miksi?
-3. Minkä tietolähteen pitäisi perustaa agentin vastaus?
-4. Mikä konteksti tulisi sisällyttää seuraavaan mallikutsuun?
-5. Mitä agentin pitäisi muistaa ja mitä sen tulisi välttää tallentamasta?
+1. Mitä agentti voi tehdä, mitä tavallinen chatbot ei voi tehdä itsenäisesti?
+2. Mitä työkalua agenttisi tarvitsee ensimmäiseksi ja miksi?
+3. Minkä tietolähteen pitäisi perustella agentin vastaus?
+4. Mitä kontekstia pitäisi sisällyttää seuraavaan mallikutsuun?
+5. Mitä agentin pitäisi muistaa ja mitä sen pitäisi välttää tallentamasta?
 6. Milloin agentin pitäisi pyytää ihmisen hyväksyntää?
-7. Mitkä lokit, jäljet tai kuitit auttaisivat sinua virheenetsinnässä tai auditoinnissa myöhemmin?
+7. Mitkä lokit, jäljet tai kuitit auttaisivat sinua myöhemmin virheiden selvittämisessä tai agentin auditoinnissa?
 
+## Ehdotettu loppuharjoitus
 
+Rakenna kurssin lopuksi pieni agentti, joka auttaa oppijaa tutustumaan tähän
+tietovarastoon.
 
-
-Kurssin lopussa rakenna pieni agentti, joka auttaa oppijaa navigoimaan tässä
-repositoriossa.
-
-Minimiversio:
+Vähimmäisversio:
 
 - Hyväksyy käyttäjältä aiheen.
-- Löytää aiheeseen relevanttimmat oppitunnit.
-- Tiivistää, mitä lukea ensin.
-- Ehdottaa yhden käytännön harjoitustehtävän.
+- Etsii aiheeseen liittyvimmät oppitunnit.
+- Tiivistää, mitä kannattaa lukea ensin.
+- Ehdottaa yhtä käytännön harjoitustehtävää.
 - Näyttää, mitä oppituntitiedostoja tai linkkejä käytettiin.
 
 Laajennettu versio:
 
-- Muistaa oppijan mieluisan ohjelmointikielen.
+- Muistaa oppijan suosiman ohjelmointikielen.
 - Käyttää yksinkertaista suunnitelmaa ennen vastaamista.
 - Lisää itsearviointivaiheen ennen lopullista vastausta.
 - Kirjaa työkalukutsut ja haetut lähteet.
-- Kysyy vahvistuksen ennen selaimen tai käyttöliittymäautomaation käynnistämistä.
+- Pyytää vahvistusta ennen selaimen avaamista tai käyttöliittymän automatisointitehtäviä.
 
-Tämä tarjoaa pienen mutta realistisen tavan harjoitella työkaluja, RAG:ia, suunnittelua,
-kontekstia, muistia, havainnointia ja luottamusta yhdessä projektissa.
+Näin saat pienen mutta realistisen tavan harjoitella työkaluja, RAG:ia, suunnittelua,
+kontekstia, muistia, havainnoitavuutta ja luottamusta yhdessä projektissa.
 
 ---
 

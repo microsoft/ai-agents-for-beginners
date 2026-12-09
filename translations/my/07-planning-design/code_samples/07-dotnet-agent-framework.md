@@ -1,36 +1,37 @@
-# 🎯 Azure OpenAI (Responses API) ဖြင့် စီမံကိန်းချမှတ်ခြင်းနှင့် ဒီဇိုင်းပုံစံများ (.NET)
+# 🎯 Microsoft Foundry (Responses API) (.NET) ဖြင့် အစီအစဉ်ရေးဆွဲခြင်းနှင့် ဒီဇိုင်းပုံစံများ
 
-## 📋 သင်ယူရန်ရည်ရွယ်ချက်များ
+## 📋 သင်ယူရမည့် ရည်မှန်းချက်များ
 
-ဒီ notebook မှာ Microsoft Agent Framework ကို အသုံးပြုကာ .NET ဖြင့် Azure OpenAI (Responses API) အသုံးပြု၍ ထိပ်တန်းအဆင့် စဉ်ဆက်မပြတ် စီမံကိန်းချမှုနှင့် ဒီဇိုင်းပုံစံများကို ဖော်ပြပေးသည်။ အခက်ခဲများကို ခွဲခြမ်းစိတ်ဖြာ၍ ပြတင်းပေါက်များစွာဖြင့် ဖြေရှင်းနိုင်သော agent များကို ဖန်တီးနိုင်ခြင်း၊ မျိုးစုံအဆင့်ဆင့် ဖြေရှင်းချက်များ စီမံကိန်းချခြင်းနှင့် .NET ၏ enterprise features များဖြင့် အချိုးကျစွာ လုပ်ဆောင်နိုင်စေရန် သင်တွေ့မြင်လိမ့်မည်။
+ဤမှတ်စုစာအုပ်တွင် Microsoft Foundry (Responses API) နှင့် .NET ရှိ Microsoft Agent Framework ကို အသုံးပြု၍ ဉာဏ်ရည်မြင့် အေးဂျင့်များ တည်ဆောက်ရာတွင် အသုံးပြုသည့် လုပ်ငန်းအဆင့်မီ အစီအစဉ်ရေးဆွဲမှုနှင့် ဒီဇိုင်းပုံစံများကို သရုပ်ပြထားသည်။ ရှုပ်ထွေးသော ပြဿနာများကို အပိုင်းခွဲခြင်း၊ အဆင့်များစွာပါသော ဖြေရှင်းချက်များကို စီစဉ်ခြင်းနှင့် .NET ၏ လုပ်ငန်းဆိုင်ရာ အင်္ဂါရပ်များဖြင့် ရှုပ်ထွေးဆန်းပြားသော လုပ်ငန်းစဉ်များကို လုပ်ဆောင်နိုင်သည့် အေးဂျင့်များ ဖန်တီးနည်းကို သင်ယူရမည်။
 
-## ⚙️ လိုအပ်ချက်များနှင့် တပ်ဆင်ခြင်း
+## ⚙️ လိုအပ်ချက်များနှင့် စနစ်ထည့်သွင်းခြင်း
 
-**ဖွံ့ဖြိုးတိုးတက်ထားသောပတ်ဝန်းကျင်:**
-- .NET 9.0 SDK သို့မဟုတ် မြင့်မားသော ဗားရှင်း
-- Visual Studio 2022 သို့မဟုတ် C# extension ပါရှိသည့် VS Code
-- Azure subscription တစ်ခု၊ Azure OpenAI resource နှင့် model deployment ပါဝင်ရမည်
-- Azure CLI — `az login` ဖြင့် ဝင်ရောက် ခွင့်ပြုသည်
+ဤနမူနာရှိ အေးဂျင့်များသည် လုပ်ငန်းစဉ်အတွင်းတွင် အလုပ်လုပ်သည်။ မော်ဒယ်အတွက် ကောက်ချက်ချခြင်းကို လုပ်ဆောင်ရန် ပရောဂျက်၏ Responses API ကို ခေါ်ဆိုကြပြီး၊ ၎င်းတို့သည် Foundry တွင် မှတ်ပုံတင်ထားသော အေးဂျင့်ဗားရှင်းများ မဟုတ်ပါ။ သတ်မှတ်ထားသော SDK ပက်ကေ့ဂျ်များတွင် Responses နှင့် tool အမျိုးအစားအချို့ကို စမ်းသပ်ဆဲအဖြစ် သတ်မှတ်ထားပြီး၊ ဥပမာများတွင် ထို diagnostic သတိပေးချက်များအတွက် ရှင်းလင်းစွာ ခွင့်ပြုထားသည်။
 
-**လိုအပ်သည့် dependencies:**
+**ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်:**
+- .NET 10 SDK သို့မဟုတ် ထို့ထက်မြင့်သောဗားရှင်း
+- .NET 10 ကို ပံ့ပိုးသော Visual Studio သို့မဟုတ် C# extension ပါသော VS Code
+- Microsoft Foundry ပရောဂျက်နှင့် Responses ကို ပံ့ပိုးသော မော်ဒယ် deployment တစ်ခုရှိသည့် Azure စာရင်းသွင်းမှု
+- Azure CLI — `az login` ဖြင့် ဝင်ရောက်ပါ
+
+**လိုအပ်သော မှီခိုမှုများ:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**ပတ်ဝန်းကျင် ဆက်တင် (.env ဖိုင်):**
+**ပတ်ဝန်းကျင် ပြင်ဆင်သတ်မှတ်ခြင်း (.env ဖိုင်):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## ကုဒ်ကို လည်ပတ်ခြင်း
+## ကုဒ်ကို လုပ်ဆောင်ခြင်း
 
-ဒီမိနစ်သင်ခန်းစာတွင် .NET Single File App တစ်ခုကို ဖေါ်ပြထားသည်။ လည်ပတ်ရန် -
+ဤသင်ခန်းစာတွင် .NET Single File App အကောင်အထည်ဖော်မှု ပါဝင်သည်။ ၎င်းကို လုပ်ဆောင်ရန်:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -40,27 +41,27 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-ဒါမှမဟုတ် dotnet run command ကို အသုံးပြုနိုင်သည်။
+သို့မဟုတ် dotnet run command ကို အသုံးပြုပါ:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## ကုဒ်အကောင်အထည်ဖော်ခြင်း
+## ကုဒ်အကောင်အထည်ဖော်မှု
 
-ပြည့်စုံသော အကောင်အထည်ဖော်ခြင်းကို `07-dotnet-agent-framework.cs` တွင်တွေ့နိုင်ပြီး၊ အောက်ဖော်ပြပါအချက်များကို ဖော်ပြသည်။
+အကောင်အထည်ဖော်မှု အပြည့်အစုံကို `07-dotnet-agent-framework.cs` တွင် ရရှိနိုင်ပြီး၊ ၎င်းတွင် အောက်ပါတို့ကို သရုပ်ပြထားသည်:
 
-- DotNetEnv ဖြင့် ပတ်ဝန်းကျင် ဆက်တင်များကို လူသိရှင်ကြား ပြုလုပ်ခြင်း
-- Azure OpenAI client ကို ပြင်ဆင်ခြင်းနှင့် `GetChatClient().AsAIAgent()` အသုံးပြုကာ AI agent ဖန်တီးခြင်း
-- JSON serialization ဖြင့် စနစ်တကျ အချက်အလက် မော်ဒယ်များ (Plan နှင့် TravelPlan) သတ်မှတ်ခြင်း
-- JSON schema အသုံးပြုကာ စနစ်တကျ ထွက်ရှိထားသော AI agent ဖန်တီးခြင်း
-- အမျိုးအစားလုံခြုံသော တုံ့ပြန်မှုများဖြင့် စီမံကိန်း တင်သွင်းမှုများ လုပ်ဆောင်ခြင်း
+- DotNetEnv ဖြင့် ပတ်ဝန်းကျင်ပြင်ဆင်မှုကို ဖွင့်ခြင်း
+- Microsoft Foundry client ကို ပြင်ဆင်သတ်မှတ်ခြင်းနှင့် `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` ကို အသုံးပြု၍ AI အေးဂျင့်တစ်ခု ဖန်တီးခြင်း
+- JSON serialization ဖြင့် ဖွဲ့စည်းပုံသတ်မှတ်ထားသော ဒေတာမော်ဒယ်များ (Plan နှင့် TravelPlan) ကို သတ်မှတ်ခြင်း
+- JSON schema ကို အသုံးပြု၍ ဖွဲ့စည်းပုံသတ်မှတ်ထားသော output ထုတ်ပေးသည့် AI အေးဂျင့်တစ်ခု ဖန်တီးခြင်း
+- အမျိုးအစားဘေးကင်းသော တုံ့ပြန်မှုများဖြင့် အစီအစဉ်ရေးဆွဲမှု တောင်းဆိုချက်များကို လုပ်ဆောင်ခြင်း
 
-## အဓိကအယူအဆများ
+## အဓိက သဘောတရားများ
 
-### အမျိုးအစားလုံခြုံသော မော်ဒယ်များဖြင့် စနစ်တကျ စီမံကိန်းချခြင်း
+### အမျိုးအစားဘေးကင်းသော မော်ဒယ်များဖြင့် ဖွဲ့စည်းပုံသတ်မှတ်ထားသော အစီအစဉ်ရေးဆွဲခြင်း
 
-agent သည် အမျိုးအစား ဖတ်နိုင်သော စီမံကိန်းထွက်ရှိမှုများကို သတ်မှတ်ရန် C# class များကို အသုံးပြုသည်။
+အစီအစဉ်ရေးဆွဲမှု output များ၏ ဖွဲ့စည်းပုံကို သတ်မှတ်ရန် အေးဂျင့်သည် C# class များကို အသုံးပြုသည်:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### စနစ်တကျ ထွက်ရှိမှုများအတွက် JSON Schema
+### ဖွဲ့စည်းပုံသတ်မှတ်ထားသော Output များအတွက် JSON Schema
 
-agent တွင် TravelPlan schema နှင့် ကိုက်ညီသော တုံ့ပြန်မှုများ ပြန်ပေးရန် ဖွဲ့စည်းထားသည်။
+TravelPlan schema နှင့် ကိုက်ညီသော တုံ့ပြန်မှုများ ပြန်ပေးရန် အေးဂျင့်ကို ပြင်ဆင်သတ်မှတ်ထားသည်:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### စီမံကိန်း agent အိတ္တိအချက်များ
+### အစီအစဉ်ရေးဆွဲသည့် အေးဂျင့်၏ ညွှန်ကြားချက်များ
 
-planner သည် `ChatOptions.Instructions` မှတဆင့် လမ်းညွှန်ချက်များရယူပြီး အောက်ပါ agent များအား အပိုင်းခွဲ တာဝန်များ ခန့်အပ်သည်။
+အစီအစဉ်ရေးဆွဲသူသည် `ChatOptions.Instructions` မှတစ်ဆင့် လမ်းကြောင်းသတ်မှတ်ပေးသည့် ညွှန်ကြားချက်များကို လက်ခံရရှိပြီး၊ အောက်တွင် ဖော်ပြထားသော အေးဂျင့်များထံ အလုပ်ခွဲဝေပေးရန် ၎င်းတို့ကို အသုံးပြုသည်။
 
-- FlightBooking: သွားလာလေယာဉ်လက်မှတ် ဝယ်ယူခြင်းနှင့် လေယာဉ်အချက်အလက် ပံ့ပိုးခြင်း
-- HotelBooking: ဟိုတယ် လက်မှတ် ဝယ်ယူခြင်းနှင့် ဟိုတယ်အချက်အလက်ပံ့ပိုးခြင်း
-- CarRental: မော်တော်ယာဉ် ငှားရမ်းခြင်းနှင့် အချက်အလက်ပံ့ပိုးခြင်း
-- ActivitiesBooking: လှုပ်ရှားမှုများ ဝယ်ယူခြင်းနှင့် လှုပ်ရှားမှုအချက်အလက် ပံ့ပိုးခြင်း
-- DestinationInfo: သွားရောက်မည့်နေရာအချက်အလက် ပေးပို့ခြင်း
-- DefaultAgent: ယေဘုယျ တုံ့ပြန်မှုများကို ကိုင်တွယ်ပေးခြင်း
+- FlightBooking: လေယာဉ်လက်မှတ်များ ဘွတ်ကင်လုပ်ရန်နှင့် လေယာဉ်ခရီးစဉ် အချက်အလက်များ ပေးရန်
+- HotelBooking: ဟိုတယ်များ ဘွတ်ကင်လုပ်ရန်နှင့် ဟိုတယ်အချက်အလက်များ ပေးရန်
+- CarRental: ကားများ ငှားရမ်းရန်နှင့် ကားငှားရမ်းမှု အချက်အလက်များ ပေးရန်
+- ActivitiesBooking: လှုပ်ရှားမှုများ ဘွတ်ကင်လုပ်ရန်နှင့် လှုပ်ရှားမှုဆိုင်ရာ အချက်အလက်များ ပေးရန်
+- DestinationInfo: ခရီးဆုံးနေရာများအကြောင်း အချက်အလက်များ ပေးရန်
+- DefaultAgent: အထွေထွေ တောင်းဆိုချက်များကို ကိုင်တွယ်ရန်
 
-## မျှော်မှန်းထားသော ထွက်ရှိမှု
+## မျှော်မှန်းထားသော ရလဒ်
 
-သွားရောက်စီမံကိန်း တောင်းဆိုမှုဖြင့် agent ကို လည်ပတ်သည့်အခါ၊ agent သည် တောင်းဆိုမှုကို ခွဲခြမ်းစိတ်ဖြာပြီး၊ ကျွမ်းကျင်သော agent များတင်ပြထားသော အလုပ်တာဝန်များနှင့် အညီ စနစ်တကျ စီမံကိန်းတစ်ခုကို TravelPlan schema အညီ JSON ပုံစံဖြင့် ထုတ်ပေးမည်။
+ခရီးသွားအစီအစဉ်ရေးဆွဲမှု တောင်းဆိုချက်တစ်ခုဖြင့် အေးဂျင့်ကို လုပ်ဆောင်သည့်အခါ၊ ၎င်းသည် တောင်းဆိုချက်ကို ခွဲခြမ်းစိတ်ဖြာပြီး TravelPlan schema နှင့် ကိုက်ညီသော JSON ပုံစံဖြင့်၊ သင့်လျော်သည့် အလုပ်တာဝန်များကို အထူးပြုအေးဂျင့်များထံ ခွဲဝေသတ်မှတ်ထားသော ဖွဲ့စည်းပုံပါ အစီအစဉ်တစ်ခုကို ထုတ်ပေးမည်။
 
 ---
 

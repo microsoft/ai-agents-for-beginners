@@ -1,53 +1,53 @@
-# ಅಜೂರ್ AI ಹುಡುಕಾಟ ಸೆಟ್ ಅಪ್ ಮಾರ್ಗದರ್ಶಿ
+# Foundry IQ (Azure AI Search) ಸೆಟಪ್ ಮಾರ್ಗದರ್ಶಿ
 
-ಈ ಮಾರ್ಗದರ್ಶಿ ಅದೃಶ್ಯ ಪೋರ್ಟಲ್ ಬಳಸಿ ಅಜೂರ್ AI ಹುಡುಕಾಟವನ್ನು ವ್ಯವಸ್ಥೆಗೊಳಿಸುವಲ್ಲಿ ನಿಮಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಅಜೂರ್ AI ಹುಡುಕಾಟ ಸೇವೆಯನ್ನು ಸೃಷ್ಟಿಸುವಾಗ ಮತ್ತು ಸಂರಚಿಸುವಾಗ ಕೆಳಗಿನ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ.
+ಈ ಮಾರ್ಗದರ್ಶಿಯು ಕೋರ್ಸ್‌ನ ನೇರ-ಹುಡುಕಾಟದ ಉದಾಹರಣೆಗಳಿಗಾಗಿ Azure AI Search ಸೇವೆ ಮತ್ತು ಸೂಚಿಯನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡುತ್ತದೆ. ಪ್ರಸ್ತುತ ಉತ್ಪನ್ನದ ಹೆಸರು **Foundry IQ (Azure AI Search)**. ಸೂಚಿಯನ್ನು ನಿರ್ವಹಿತ Foundry ಏಜೆಂಟ್ ಸಾಧನವಾಗಿ ಸಂಪರ್ಕಿಸುವುದು ಪ್ರತ್ಯೇಕ ಏಕೀಕರಣವಾಗಿದೆ; [Foundry IQ ಸಾಧನ ಮಾರ್ಗದರ್ಶಿ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search) ನೋಡಿ.
 
-## ಪೂರ್ವಾಪೇಕ್ಷೆಗಳು
+## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
-ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು, ನಿಮಗಾಗಿ ಕೆಳಗಿನವುಗಳು ಇದ್ದಾರೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ:
+ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು, ನಿಮ್ಮ ಬಳಿ ಈ ಕೆಳಗಿನವುಗಳಿವೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ:
 
-- ಅಜೂರ್ ಸಬ್ಸ್ಕ್ರಿಪ್ಷನ್. ನಿಮಗೆ ಅಜೂರ್ ಸಬ್ಸ್ಕ್ರಿಪ್ಷನ್ ಇಲ್ಲದಿದ್ದರೆ, [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) ನಲ್ಲಿ ಉಚಿತ ಖಾತೆಯನ್ನು ರಚಿಸಬಹುದು.
+- Azure ಚಂದಾದಾರಿಕೆ. ನಿಮ್ಮ ಬಳಿ Azure ಚಂದಾದಾರಿಕೆ ಇಲ್ಲದಿದ್ದರೆ, [Azure ಉಚಿತ ಖಾತೆ](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) ನಲ್ಲಿ ಉಚಿತ ಖಾತೆಯನ್ನು ರಚಿಸಬಹುದು.
 
-## ಹಂತ 1: ಅಜೂರ್ ಸ್ಟೋರೇಜ್ ಖಾತೆಯನ್ನು ರಚಿಸಿ
+## ಹಂತ 1: Azure Storage Account ರಚಿಸಿ
 
-1. ಈ ಸೂಚನೆಯನ್ನು ಅನುಸರಿಸಿ, [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), ಹೊಸ ಅಜೂರ್ ಸ್ಟೋರೇಜ್ ಖಾತೆಯನ್ನು ರಚಿಸಲು.
-   **ಗುರುತು**: ಸ್ಟೋರೇಜ್ ಖಾತೆಯ ಪ್ರಕಾರ ಸ್ಟ್ಯಾಂಡರ್ಡ್ ಜನರಲ್ ಪರ್ಪಸ್ V2 ಆಗಿರುವುದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
+1. ಹೊಸ Azure Storage Account ರಚಿಸಲು, [Azure storage account ರಚಿಸಿ](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ.
+   **ಸೂಚನೆ**: Storage Account ಪ್ರಕಾರ Standard General Purpose V2 ಆಗಿದೆಯೇ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
 
-## ಹಂತ 2: ಅಜೂರ್ AI ಹುಡುಕಾಟ ಸೇವೆಯನ್ನು ರಚಿಸಿ
+## ಹಂತ 2: Foundry IQ (Azure AI Search) ಸೇವೆಯನ್ನು ರಚಿಸಿ
 
-1. [ಆಜೂರ್ ಪೋರ್ಟಲ್](https://portal.azure.com/?wt.mc_id=studentamb_258691) ನಲ್ಲಿ ಲಾಗಿನ್ ಮಾಡಿ.
-2. ಎಡಹಸ್ತ ನ್ಯಾವಿಗೇಶನ್ ಪ್ಯಾನೆಲ್ನಲ್ಲಿ **Create a resource** ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.
-3. ಹುಡುಕಾಟ ಬಾಕ್ಸಿನಲ್ಲಿ "Azure AI Search" ಎಂದು ಟೈಪ್ ಮಾಡಿ ಮತ್ತು ಫಲಿತಾಂಶಗಳಲ್ಲಿ **Azure AI Search** ಆಯ್ಕೆಮಾಡಿ.
-4. **Create** ಬಟನ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.
-5. **Basics** ಟ್ಯಾಬ್ನಲ್ಲಿ ಕೆಳಗಿನ ಮಾಹಿತಿಗಳನ್ನು ಒದಗಿಸಿ:
-   - **Subscription**: ನಿಮ್ಮ ಅಜೂರ್ ಸಬ್ಸ್ಕ್ರಿಪ್ಷನ್ ಆಯ್ಕೆಮಾಡಿ.
-   - **Resource group**: ಹೊಸ ರಿಸೋರ್ಸ್ ಗುಂಪನ್ನು ರಚಿಸಿ ಅಥವಾ ಇತ್ತೀಚೆಗೆ ಇರುವುದನ್ನು ಆರಿಸಿ.
-   - **Resource name**: ನಿಮ್ಮ ಹುಡುಕಾಟ ಸೇವೆಗೆ ವಿಶಿಷ್ಟ ಹೆಸರು ನಮೂದಿಸಿ.
-   - **Region**: ನಿಮ್ಮ ಬಳಕೆದಾರರಿಗೆ 가장 ಸಮೀಪದ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
-   - **Pricing tier**: ನಿಮ್ಮ ಅಗತ್ಯಗಳಿಗಾಗಿ ಸೂಕ್ತವಾದ ಬೆಲೆಮಾಪನ ತಗುಲಿಸಿಕೊಳ್ಳಿ. ಪರೀಕ್ಷಿಗಾಗಿ ಉಚಿತ ತಗಲುವಿಕೆಯನ್ನು ಪ್ರಾರಂಭಿಸಬಹುದು.
-6. **Review + create** ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.
-7. ಸಂಯೋಜನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಹುಡುಕಾಟ ಸೇವೆಯನ್ನು ರಚಿಸಲು **Create** ಕ್ಲಿಕ್ ಮಾಡಿ.
+1. [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691) ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.
+2. ಎಡಭಾಗದ ನ್ಯಾವಿಗೇಶನ್ ಫಲಕದಲ್ಲಿ, **ಸಂಪನ್ಮೂಲವನ್ನು ರಚಿಸಿ** ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.
+3. ಹುಡುಕಾಟ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ "Azure AI Search" ಎಂದು ಟೈಪ್ ಮಾಡಿ ಮತ್ತು ಫಲಿತಾಂಶಗಳ ಪಟ್ಟಿಯಿಂದ **Azure AI Search** ಆಯ್ಕೆಮಾಡಿ.
+4. **ರಚಿಸಿ** ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ.
+5. **ಮೂಲಭೂತಗಳು** ಟ್ಯಾಬ್‌ನಲ್ಲಿ, ಈ ಕೆಳಗಿನ ಮಾಹಿತಿಯನ್ನು ಒದಗಿಸಿ:
+   - **ಚಂದಾದಾರಿಕೆ**: ನಿಮ್ಮ Azure ಚಂದಾದಾರಿಕೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+   - **ಸಂಪನ್ಮೂಲ ಗುಂಪು**: ಹೊಸ ಸಂಪನ್ಮೂಲ ಗುಂಪನ್ನು ರಚಿಸಿ ಅಥವಾ ಈಗಿರುವುದನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+   - **ಸಂಪನ್ಮೂಲದ ಹೆಸರು**: ನಿಮ್ಮ ಹುಡುಕಾಟ ಸೇವೆಗಾಗಿ ವಿಶಿಷ್ಟ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.
+   - **ಪ್ರದೇಶ**: ನಿಮ್ಮ ಬಳಕೆದಾರರಿಗೆ ಹತ್ತಿರವಿರುವ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+   - **ಬೆಲೆ ಶ್ರೇಣಿ**: ನಿಮ್ಮ ಅವಶ್ಯಕತೆಗಳಿಗೆ ಸೂಕ್ತವಾದ ಬೆಲೆ ಶ್ರೇಣಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಪರೀಕ್ಷೆಗಾಗಿ ಉಚಿತ ಶ್ರೇಣಿಯಿಂದ ಪ್ರಾರಂಭಿಸಬಹುದು.
+6. **ಪರಿಶೀಲಿಸಿ + ರಚಿಸಿ** ಕ್ಲಿಕ್ ಮಾಡಿ.
+7. ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಹುಡುಕಾಟ ಸೇವೆಯನ್ನು ರಚಿಸಲು **ರಚಿಸಿ** ಕ್ಲಿಕ್ ಮಾಡಿ.
 
-## ಹಂತ 3: ಅಜೂರ್ AI ಹುಡುಕಾಟವನ್ನು ಶುರುಮಾಡಿ
+## ಹಂತ 3: Foundry IQ (Azure AI Search) ನೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ
 
-1. ನಿಯೋಜನೆ ಪೂರ್ಣವಾದ ಮೇಲೆ, ಅಜೂರ್ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಹುಡುಕಾಟ ಸೇವೆ ಕಡೆಗೆ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ.
-2. ಹುಡುಕಾಟ ಸೇವೆ ಅವಲೋಕನ ಪ್ಯಾನ್ನಲ್ಲಿ URL ನಕಲಿಸಿ. ಇದು `https://<service-name>.search.windows.net` ಹಾಗಿರಬೇಕು.
-3. **(ಶಿಫಾರಸು)** ಮೈಕ್ರೋಸಾಫ್ಟ್ ಎಂಟ್ರಾ ಐಡಿ (RBAC) ಮೂಲಕ ಕೀಲಿಯಿಲ್ಲದ ಪ್ರವೇಶವನ್ನು ಹಿಗ್ಗಿಸಿ — ಯಾವುದೇ ಕೀಲಿಯ ಅವಶ್ಯಕತೆ ಇರುವುದಿಲ್ಲ. ಈ ಮಾರ್ಗದರ್ಶಿಯಲ್ಲಿನ ಮಾದರಿಗಳು ಸೂಚ್ಯಂಕಗಳನ್ನು ಸೃಷ್ಟಿಸುವುದು/ನವೀಕರಿಸುವುದು ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್ಗಳನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡುತ್ತವೆ, ಇವುಗಳಿಗೆ **Search Service Contributor** ಮತ್ತು **Search Index Data Contributor** ಪಾತ್ರಗಳು ಬೇಕು (ಅಥವಾ ಕೀ-ಆಧಾರಿತ ಪ್ರಮಾಣೀಕರಣಕ್ಕಾಗಿ, **ಪ್ರಾಥಮಿಕ ಆಡಳಿತ ಕೀ** — ಕ್ವೆರೀ ಕೀ ಅಲ್ಲ). ನೀವು RBAC ಬಳಸಲಾಗದಿದ್ದರೆ ಮಾತ್ರ **Settings > Keys** ಪರದೆ ತೆರೆದು **ಪ್ರಾಥಮಿಕ ಆಡಳಿತ ಕೀ** ನಕಲಿಸಿ.
-4. [Quickstart guide](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) ಪುಟದಲ್ಲಿನ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ, ಸೂಚ್ಯಂಕ ಸೃಷ್ಟಿಸಿ, ಡೇಟಾವನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಹುಡುಕಾಟ ಮಾಡಿ.
+1. ನಿಯೋಜನೆ ಪೂರ್ಣಗೊಂಡ ನಂತರ, Azure portal ನಲ್ಲಿ ನಿಮ್ಮ ಹುಡುಕಾಟ ಸೇವೆಗೆ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ.
+2. ಹುಡುಕಾಟ ಸೇವೆಯ ಅವಲೋಕನ ಫಲಕದಲ್ಲಿ, URL ಅನ್ನು ನಕಲಿಸಿ. ಅದು `https://<service-name>.search.windows.net` ರಂತೆ ಕಾಣಬೇಕು.
+3. **(ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)** ಕೆಳಗಿನ ಹಂತ 4 ರಲ್ಲಿ ತೋರಿಸಿರುವಂತೆ Microsoft Entra ID (RBAC) ಮೂಲಕ ಕೀ-ರಹಿತ ಪ್ರವೇಶವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ — ಕೀ ಅಗತ್ಯವಿಲ್ಲ. ಈ ಮಾರ್ಗದರ್ಶಿಯ ಮಾದರಿಗಳು ಸೂಚಿಗಳನ್ನು ರಚಿಸುತ್ತವೆ/ನವೀಕರಿಸುತ್ತವೆ ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡುತ್ತವೆ; ಇದಕ್ಕೆ **Search Service Contributor** ಮತ್ತು **Search Index Data Contributor** ಪಾತ್ರಗಳು (ಅಥವಾ, ಕೀ-ಆಧಾರಿತ ದೃಢೀಕರಣಕ್ಕಾಗಿ, **ಪ್ರಾಥಮಿಕ ನಿರ್ವಾಹಕ ಕೀ** — ಕ್ವೆರಿ ಕೀ ಅಲ್ಲ) ಅಗತ್ಯವಿದೆ. ನೀವು RBAC ಬಳಸಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ ಮಾತ್ರ, **ಸೆಟ್ಟಿಂಗ್‌ಗಳು > ಕೀಗಳು** ಫಲಕವನ್ನು ತೆರೆಯಿರಿ ಮತ್ತು **ಪ್ರಾಥಮಿಕ ನಿರ್ವಾಹಕ ಕೀ**ಯನ್ನು ನಕಲಿಸಿ.
+4. ಸೂಚಿಯನ್ನು ರಚಿಸಲು, ಡೇಟಾವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಮತ್ತು ಹುಡುಕಾಟ ನಡೆಸಲು [ತ್ವರಿತ ಪ್ರಾರಂಭ ಮಾರ್ಗದರ್ಶಿ](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) ಪುಟದಲ್ಲಿನ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ.
 
-## ಹಂತ 4: ಅಜೂರ್ AI ಹುಡುಕಾಟ ಉಪಕರಣಗಳನ್ನು ಬಳಸಿ
+## ಹಂತ 4: Azure AI Search ಸಾಧನಗಳನ್ನು ಬಳಸಿ
 
-ಅಜೂರ್ AI ಹುಡುಕಾಟ ವಿವಿಧ ಉಪಕರಣಗಳೊಂದಿಗೆ ಸಮನ್ವಯಗೊಳ್ಳುತ್ತದೆ ನಿಮ್ಮ ಹುಡುಕಾಟ ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಸುಧಾರಿಸಲು. ನೀವು ಅಜೂರ್ CLI, ಪೈಥಾನ್ SDK, .ನெட் SDK ಮತ್ತು ಇತರೆ ಉಪಕರಣಗಳನ್ನು ಸುಧಾರಿತ ಸಂರಚನೆಗಳು ಮತ್ತು ಕಾರ್ಯಾಚರಣೆಗಳಿಗಾಗಿ ಬಳಸಿ.
+Azure AI Search ನಿಮ್ಮ ಹುಡುಕಾಟ ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಹೆಚ್ಚಿಸಲು ವಿವಿಧ ಸಾಧನಗಳೊಂದಿಗೆ ಸಂಯೋಜನೆಗೊಳ್ಳುತ್ತದೆ. ಸುಧಾರಿತ ಕಾನ್ಫಿಗರೇಶನ್‌ಗಳು ಮತ್ತು ಕಾರ್ಯಾಚರಣೆಗಳಿಗಾಗಿ Azure CLI, Python SDK, .NET SDK ಮತ್ತು ಇತರ ಸಾಧನಗಳನ್ನು ಬಳಸಬಹುದು.
 
-### ಅಜೂರ್ CLI ಬಳಸಿ
+### Azure CLI ಬಳಸುವುದು
 
-1. [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) ಯಲ್ಲಿ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ ಅಜೂರ್ CLI ಅನ್ನು ಇನ್ಸ್ಟಾಲ್ ಮಾಡಿ.
-2. ಕೆಳಗಿನ ಕಮಾಂಡ್ ಬಳಸಿ ಅಜೂರ್ CLI ಯಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಿ:
+1. [Azure CLI ಸ್ಥಾಪಿಸಿ](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) ನಲ್ಲಿನ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ Azure CLI ಸ್ಥಾಪಿಸಿ.
+2. ಈ ಆಜ್ಞೆಯನ್ನು ಬಳಸಿ Azure CLI ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ:
 
    ```bash
    az login
    ```
-3. **(ಶಿಫಾರಸು) ಮೈಕ್ರೋಸಾಫ್ಟ್ ಎಂಟ್ರಾ ಐಡಿ (RBAC) ಮೂಲಕ ಕೀಲಿಯಿಲ್ಲದ ಪ್ರವೇಶವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ:**
+3. **(ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ) Microsoft Entra ID (RBAC) ಮೂಲಕ ಕೀ-ರಹಿತ ಪ್ರವೇಶವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ:**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    RBAC ಸಕ್ರಿಯಗೊಂಡಾಗ, ಕೆಳಗಿನ ಪೈಥಾನ್ ಮತ್ತು .ನೆಟ್ SDK ಮಾದರಿಗಳು `DefaultAzureCredential` ಮೂಲಕ ಪ್ರಮಾಣೀಕರಿಸುತ್ತವೆ, ಇದು ಸ್ಥಳೀಯ ಅಭಿವೃದ್ಧಿಯಲ್ಲಿ ನಿಮ್ಮ `az login` ಸೆಷನ್ ಬಳಸುತ್ತದೆ — ಯಾವುದೇ ಆಡಳಿತ ಕೀಲಿಯ ಅಗತ್ಯವಿಲ್ಲ. [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac) ನೋಡಿ.
+    RBAC ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ, ಕೆಳಗಿನ Python ಮತ್ತು .NET SDK ಮಾದರಿಗಳು `DefaultAzureCredential` ಬಳಸಿ ದೃಢೀಕರಿಸುತ್ತವೆ. ಸ್ಥಳೀಯ ಅಭಿವೃದ್ಧಿಯ ಸಮಯದಲ್ಲಿ ಇದು ನಿಮ್ಮ `az login` ಸೆಷನ್ ಅನ್ನು ಬಳಸುತ್ತದೆ — ನಿರ್ವಾಹಕ ಕೀ ಅಗತ್ಯವಿಲ್ಲ. [ಪಾತ್ರಗಳನ್ನು ಬಳಸಿಕೊಂಡು Azure AI Search ಗೆ ಸಂಪರ್ಕಿಸಿ](https://learn.microsoft.com/azure/search/search-security-rbac) ನೋಡಿ.
 
-4. **(ಬದಲಿ) ಕೀ-ಆಧಾರಿತ ಪ್ರಮಾಣೀಕರಣ** — RBAC ಬಳಸದಿದ್ದರೆ, ಆಡಳಿತ ಕೀಲಿಯನ್ನು ಕೂಡ ಸಂಗ್ರಹಿಸಿ:
+4. **(ಪರ್ಯಾಯ) ಕೀ-ಆಧಾರಿತ ದೃಢೀಕರಣ** — ನೀವು RBAC ಬಳಸಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ ಮಾತ್ರ, ನಿರ್ವಾಹಕ ಕೀಯನ್ನೂ ಸಂಗ್ರಹಿಸಿ:
 
-#### ಅಜೂರ್ AI ಹುಡುಕಾಟ ಉದಾಹರಣೆಗಾಗಿ ಎಂಡ್ಪಾಯಿಂಟ್ ಮತ್ತು API ಕೀಲಿಯನ್ನು ಪರಿಸರ ಬದಲಾವಣೆಗಳಾಗಿ ಸಂಗ್ರಹಿಸಿ.
+#### Azure AI Search ನಿದರ್ಶನದ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮತ್ತು API ಕೀ ಎರಡನ್ನೂ ಪರಿಸರ ವೇರಿಯೇಬಲ್‌ಗಳಲ್ಲಿ ಸಂಗ್ರಹಿಸಿ.
 
    * **zsh / bash**
      ```bash
@@ -77,15 +77,15 @@
      $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
      ```
 
-### ಪೈಥಾನ್ SDK ಬಳಸಿ
+### Python SDK ಬಳಸುವುದು
 
-1. ಅಜೂರ್ ಕಾಗ್ನಿಟಿವ್ ಹುಡುಕಾಟ ಕ್ಲೈಂಟ್ ಲೈಬ್ರರಿ ಮತ್ತು ಅಜೂರ್ ಐಡೆಂಟಿಟಿ ಪೈಥಾನ್ ಪ್ಯಾಕೇಜುಗಳನ್ನು ಇನ್ಸ್ಟಾಲ್ ಮಾಡಿ:
+1. Python ಗಾಗಿ Azure Cognitive Search ಕ್ಲೈಂಟ್ ಲೈಬ್ರರಿ ಮತ್ತು Azure Identity ಸ್ಥಾಪಿಸಿ:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. ಸೂಚ್ಯಂಕವನ್ನು ಸೃಷ್ಟಿಸಿ ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್ಗಳನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಲು ಕೆಳಗಿನ ಪೈಥಾನ್ ಕೋಡ್ ಉಪಯೋಗಿಸಿ:
+2. ಸೂಚಿಯನ್ನು ರಚಿಸಲು ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಈ ಕೆಳಗಿನ Python ಕೋಡ್ ಬಳಸಿ:
 
     ```python
     import os
@@ -124,74 +124,29 @@
     search_client.upload_documents(documents)
     ```
 
-### .ನೆಟ್ SDK ಬಳಸಿ
+### .NET SDK ಬಳಸುವುದು
 
-1. ಸೂಚ್ಯಂಕ ಸೃಷ್ಟಿಸಲು ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್ಗಳನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಲು ಕೆಳಗಿನ ಕಮಾಂಡ್ ಅನ್ನು ಚಲಾಯಿಸಿ:
+1. .NET 10 SDK ಬಳಸಿ, ಸೂಚಿಯನ್ನು ರಚಿಸಲು ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಈ ಕೆಳಗಿನ ಆಜ್ಞೆಯನ್ನು ಚಲಾಯಿಸಿ:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    ಕೆಳಗಿನ .ನೆಟ್ ಮಾದರಿ `DefaultAzureCredential` ಬಳಸುತ್ತದೆ, ಇದು ನಿಮ್ಮ ಅಜೂರ್ CLI ಸೈನ್ ಇನ್ ಅನ್ನು ಸ್ಥಳೀಯ ಅಭಿವೃದ್ಧಿಯಲ್ಲಿ `az login` ನಿಂದ ಬಳಸಬಹುದು.
+    .NET ಮಾದರಿಯು `DefaultAzureCredential` ಅನ್ನು ಬಳಸುತ್ತದೆ; ಸ್ಥಳೀಯ ಅಭಿವೃದ್ಧಿಯ ಸಮಯದಲ್ಲಿ ಇದು `az login` ನಿಂದ ನಿಮ್ಮ Azure CLI ಸೈನ್-ಇನ್ ಅನ್ನು ಬಳಸಬಹುದು.
 
-2. ಇದು `AzureSearch.cs` ನ .ನೆಟ್ ಕೋಡ್:
+ಪಿನ್ ಮಾಡಲಾದ ಪ್ಯಾಕೇಜ್‌ಗಳು, ಸೂಚಿ ಸ್ಕೀಮಾ, ಡಾಕ್ಯುಮೆಂಟ್ ಅಪ್‌ಲೋಡ್ ಮತ್ತು ಐಚ್ಛಿಕ ಕೀ-ಆಧಾರಿತ ದೃಢೀಕರಣಕ್ಕಾಗಿ [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) ನೋಡಿ.
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+ಹೆಚ್ಚು ವಿವರವಾದ ಮಾಹಿತಿಗಾಗಿ, ಈ ಕೆಳಗಿನ ದಸ್ತಾವೇಜನ್ನು ನೋಡಿ:
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
+- [Foundry IQ (Azure AI Search) ಸೇವೆಯನ್ನು ರಚಿಸಿ](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Foundry IQ (Azure AI Search) ನೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [ಏಜೆಂಟ್‌ಗಳಿಗಾಗಿ Foundry IQ (Azure AI Search) ಸಾಧನ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
+## ತೀರ್ಮಾನ
 
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
+Azure portal ಮತ್ತು ಸಂಯೋಜಿತ ಸಾಧನಗಳನ್ನು ಬಳಸಿಕೊಂಡು ನೀವು Azure AI Search ಅನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಹೊಂದಿಸಿದ್ದೀರಿ. ನಿಮ್ಮ ಹುಡುಕಾಟ ಪರಿಹಾರಗಳನ್ನು ಹೆಚ್ಚಿಸಲು, ಈಗ Azure AI Search ನ ಇನ್ನಷ್ಟು ಸುಧಾರಿತ ವೈಶಿಷ್ಟ್ಯಗಳು ಮತ್ತು ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಅನ್ವೇಷಿಸಬಹುದು.
 
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-ಹೆಚ್ಚಿನ ವಿವರಗಳಿಗೆ, ಕೆಳಗಿನ ಡಾಕ್ಯುಮೆಂಟೇಶನ್‌ಗೆ ಸಂಬಂದಿಸಿ:
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
-
-## ಸಾರಾಂಶ
-
-ನೀವು ಅಜೂರ್ ಪೋರ್ಟಲ್ ಬಳಸಿ ಅಜೂರ್ AI ಹುಡುಕಾಟವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸ್ಥಾಪಿಸಿ, ಮತ್ತು ಇಂಟಿಗ್ರೇಟೆಡ್ ಉಪಕರಣಗಳನ್ನು ಬಳಸಿ. ಈಗ ನೀವು ಅಜೂರ್ AI ಹುಡುಕಾಟದ ಹೆಚ್ಚಿನ ಸುಧಾರಿತ ವೈಶಿಷ್ಟ್ಯಗಳು ಮತ್ತು ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಅನ್ವೇಷಿಸಬಹುದು ನಿಮ್ಮ ಹುಡುಕಾಟ ಪರಿಹಾರಗಳನ್ನು ಇನ್ನೂ ಬೆಸುಗೆಮಾಡಲು.
-
-ಹೆಚ್ಚಿನ ಸಹಾಯಕ್ಕಾಗಿ, [Azure Cognitive Search documentation](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691) ಭೇಟಿ ನೀಡಿ.
+ಹೆಚ್ಚಿನ ಸಹಾಯಕ್ಕಾಗಿ, [Foundry IQ (Azure AI Search) ದಸ್ತಾವೇಜನ್ನು](https://learn.microsoft.com/azure/search/) ಗೆ ಭೇಟಿ ನೀಡಿ.
 
 ---
 

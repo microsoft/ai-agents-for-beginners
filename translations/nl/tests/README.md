@@ -1,69 +1,71 @@
-# Agent Smoke Tests
+# Smoketests voor agents
 
-Deze map bevat **smoke-test catalogi** voor de agents die je bouwt in de cursus.
-Een smoke test is een goedkope, snelle controle of een **gedeployde Microsoft Foundry gehoste
-agent** bereikbaar is, reageert en zich aan de meest basale prompt
-verwachtingen houdt. Het is een eerste poort — geen vervanging voor de volledige evaluatie
-pijplijn die je leert in [Les 10](../10-ai-agents-production/README.md) en
+Deze map bevat **smoketestcatalogi** voor de agents die je tijdens de cursus bouwt.
+Een smoketest is een goedkope, snelle controle om na te gaan of een **geïmplementeerde, door Microsoft Foundry gehoste
+agent** bereikbaar is, reageert en zich houdt aan de meest basale verwachtingen voor prompts.
+Het is een eerste controle — geen vervanging voor de volledige evaluatiepipeline
+die je leert in [Les 10](../10-ai-agents-production/README.md) en
 [Les 16](../16-deploying-scalable-agents/README.md).
 
-De catalogi worden gebruikt door de [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action via de [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-workflow.
+De catalogi worden gebruikt door de GitHub Action [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+via de workflow [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
 
-## Hoe te runnen
 
-1. **Deploy de agent uit de les** naar Microsoft Foundry als een gehoste agent (zie
-   Les 16 voor de deployment workflow). Noteer de **agentnaam** en je
-   **Foundry project endpoint**.
-2. Voeg deze repository secrets toe (Instellingen → Secrets en variabelen → Acties):
+## Uitvoeren
+
+1. **Implementeer de agent van de les** in Microsoft Foundry als gehoste agent (zie
+   Les 16 voor de implementatieworkflow). Noteer de **agentnaam** en het **Foundry-projecteindpunt**.
+
+2. Voeg deze geheimen toe aan de repository (Settings → Secrets and variables → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. De gefedereerde
-   identiteit heeft de **Azure AI User** rol nodig binnen de **Foundry project scope**.
-3. Ga naar de **Acties** tab, run **Smoke-test hosted agents** en kies het
-   `tests_file` voor de les, vul dan de bijpassende `agent_name` en
-   `project_endpoint` in.
+   identiteit roept alleen de geïmplementeerde agent aan; wijs **Foundry Agent Consumer**
+   toe op agentniveau, of op projectniveau als er meerdere agents worden getest. De identiteit
+   heeft de rol **Foundry User** van de ontwikkelaar niet nodig. Zie [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Voer vanuit het tabblad **Actions** **Smoke-test hosted agents** uit en kies de
+   `tests_file` voor de les. Geef vervolgens de bijbehorende `agent_name` en
+   `project_endpoint` op.
 
 ## Catalogus → les → agentnaam
 
-| Catalogus | Les | Agent deployen als |
+| Catalogus | Les | Agent implementeren als |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Intro tot AI Agents](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Tool gebruik](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Introductie tot AI-agents](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Tools gebruiken](../04-tool-use/README.md) | `TravelToolAgent` |
 | [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Deployen van schaalbare agents](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Schaalbare agents implementeren](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Welke lessen hebben smoke tests?
+## Welke lessen hebben smoketests?
 
-Smoke tests gelden voor lessen waarbij je **een agent deployt** wiens tekstuele antwoorden
-kunnen worden geverifieerd tegen bekende inhoud. Lessen die conceptueel zijn, alleen lokaal draaien,
-of niet-deterministische creatieve output opleveren worden opzettelijk uitgesloten:
+Smoketests zijn van toepassing op lessen waarin je **een agent implementeert** waarvan de tekstuele antwoorden
+kunnen worden gecontroleerd aan de hand van bekende inhoud. Lessen die conceptueel zijn, alleen lokaal worden uitgevoerd
+of niet-deterministische creatieve uitvoer produceren, zijn bewust uitgesloten:
 
-- **Les 17 (Lokale AI Agents maken)** draait volledig op je werkstation met
-  Foundry Local en biedt **geen** Foundry Responses endpoint, dus deze
-  actie is niet van toepassing. Valideer deze les door het notebook lokaal te draaien.
-- Design-patroon en theorie lessen (02, 03, 06, 07, 09, 12) leveren niet één
-  deploybare agent op om te smoke-testen.
+- **Les 17 (Lokale AI-agents maken)** wordt volledig op je werkstation uitgevoerd met
+  Foundry Local en biedt **geen** Foundry Responses-eindpunt, dus deze
+  actie is niet van toepassing. Valideer de les door het notebook lokaal uit te voeren.
+- Lessen over ontwerppatronen en theorie (02, 03, 06, 07, 09, 12) leveren geen enkele
+  implementeerbare agent om met een smoketest te testen.
 
-## Catalogus schema (korte referentie)
+## Catalogusschema (beknopt overzicht)
 
-Elke catalogus is een JSON-document met een bovenliggende `tests` array. Elke invoer doet een POST van
+Elke catalogus is een JSON-document met een array `tests` op het hoogste niveau. Elke invoer verstuurt met POST
 één prompt en controleert het antwoord:
 
 | Veld | Betekenis |
 |-------|---------|
-| `id` | Uniek stapidentificatie getoond in het log. |
-| `description` | Mens leesbaar doel. |
-| `prompt` | Het bericht verstuurd naar de agent. |
+| `id` | Unieke stap-ID die in het logboek wordt weergegeven. |
+| `description` | Doel, in leesbare tekst. |
+| `prompt` | Het bericht dat naar de agent wordt gestuurd. |
 | `assertions.status` | Verwachte HTTP-status (standaard 200). |
-| `assertions.contains_any` | Slaag als het antwoord een van deze deelstrings bevat. |
-| `assertions.contains_all` | Slaag als het antwoord elke deelstring bevat. |
-| `assertions.contains_none` | Slaag als het antwoord geen van deze deelstrings bevat. |
-| `save_response_id_as` | Bewaar het antwoord-ID voor een latere multi-turn stap. |
-| `use_previous_response_id` | Verstuur deze beurt gekoppeld aan een opgeslagen antwoord-ID. |
+| `assertions.contains_any` | Geslaagd als het antwoord een van deze deelstrings bevat. |
+| `assertions.contains_all` | Geslaagd als het antwoord alle deelstrings bevat. |
+| `assertions.contains_none` | Geslaagd als het antwoord geen van deze deelstrings bevat. |
+| `save_response_id_as` | Sla de antwoord-ID op voor een latere stap met meerdere beurten. |
+| `use_previous_response_id` | Verzend deze beurt gekoppeld aan een opgeslagen antwoord-ID. |
 
-Asserties zijn case-insensitieve substring controles. Zie de
-[actie documentatie](https://github.com/marketplace/actions/ai-smoke-test) voor
-het volledige schema, inclusief Foundry-beheerde conversatiebronnen.
+Controles op deelstrings zijn niet hoofdlettergevoelig. Zie de
+[documentatie van de actie](https://github.com/marketplace/actions/ai-smoke-test) voor
+het volledige schema, inclusief gespreksresources die door Foundry worden beheerd.
 
 ---
 

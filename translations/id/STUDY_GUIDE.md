@@ -1,136 +1,164 @@
 # Agen AI untuk Pemula - Panduan Belajar
 
-Gunakan panduan ini sebagai pendamping praktis saat Anda menjalani kursus. Ini
-tidak dimaksudkan untuk menggantikan pelajaran. Ini membantu Anda memutuskan dari mana memulai, apa yang harus
-dicari di setiap pelajaran, dan bagaimana menghubungkan ide-ide menjadi demo agen kecil yang berfungsi.
-
+Gunakan panduan ini sebagai pendamping praktis selama Anda mengikuti kursus.
+Panduan ini tidak dimaksudkan untuk menggantikan pelajaran. Panduan ini membantu Anda menentukan dari mana harus memulai, apa yang perlu
+diperhatikan dalam setiap pelajaran, dan bagaimana menghubungkan ide-idenya menjadi demo agen
+sederhana yang berfungsi.
 
 Jika ini pertama kalinya Anda di sini, mulailah dengan sederhana:
 
-1. Baca [Pengaturan Kursus](./00-course-setup/README.md).
+1. Baca [Penyiapan Kursus](./00-course-setup/README.md).
 2. Selesaikan Pelajaran 01-06 secara berurutan.
-3. Tetap pegang satu ide demo kecil saat Anda belajar.
-4. Setelah setiap pelajaran, tanyakan: "Apa yang sekarang bisa dilakukan agen saya yang sebelumnya tidak bisa?"
-
+3. Ingatlah satu ide demo sederhana saat Anda belajar.
+4. Setelah setiap pelajaran, tanyakan: "Apa yang sekarang dapat dilakukan agen saya yang tidak dapat dilakukannya
+   sebelumnya?"
 
 ## Demo Sederhana untuk Diingat
 
-Cara yang baik untuk belajar agen adalah mengikuti satu ide demo sepanjang kursus.
+Cara yang baik untuk mempelajari agen adalah mengikuti satu ide demo sepanjang kursus.
 
 Contoh demo: **agen pembantu kursus**.
 
 Pengguna bertanya:
 
-> "Saya ingin belajar bagaimana agen menggunakan alat. Temukan pelajaran yang tepat, ringkas apa yang
-> harus saya baca terlebih dahulu, dan berikan saya tugas latihan singkat."
+> "Saya ingin mempelajari cara agen menggunakan alat. Temukan pelajaran yang tepat, rangkum apa
+> yang harus saya baca terlebih dahulu, dan berikan tugas latihan singkat."
 
-Chatbot biasa dapat menjawab dari apa yang sudah diketahuinya. Agen bisa melakukan lebih:
+Chatbot biasa dapat menjawab berdasarkan apa yang sudah diketahuinya. Agen dapat melakukan lebih dari itu:
 
 1. **Membaca atau mencari file kursus** untuk menemukan pelajaran yang tepat.
-2. **Menggunakan alat** untuk mengambil tautan pelajaran, contoh, atau bahan pendukung.
-3. **Merencanakan** jalur pembelajaran singkat daripada memberikan jawaban panjang.
-4. **Menggunakan konteks** dari percakapan saat ini untuk tetap fokus pada tujuan pembelajar.
-5. **Mengingat preferensi berguna** jika aplikasi mendukung memori.
+2. **Menggunakan alat** untuk mengambil tautan pelajaran, contoh, atau materi pendukung.
+3. **Merencanakan** jalur belajar singkat alih-alih memberikan satu jawaban panjang.
+4. **Menggunakan konteks** dari percakapan saat ini agar tetap fokus pada
+   tujuan pelajar.
+5. **Mengingat preferensi yang berguna** jika aplikasi mendukung memori.
 6. **Menampilkan jejak, kutipan, atau log** agar pengguna dapat memahami apa yang terjadi.
-7. **Menerapkan batasan** sebelum mengambil tindakan berisiko atau menggunakan data sensitif.
+7. **Menerapkan pengaman** sebelum mengambil tindakan berisiko atau menggunakan data sensitif.
 
+Saat mempelajari setiap pelajaran, kembali ke demo ini dan tanyakan: kemampuan baru apa
+yang akan ditambahkan oleh pelajaran ini?
 
-Saat Anda mempelajari setiap pelajaran, kembalilah ke demo ini dan tanyakan: kemampuan baru apa
-yang akan ditambahkan pelajaran ini?
+## Apa yang Akan Anda Bangun
 
-## Apa yang Anda Bangun
-
-Pada akhir kursus, Anda harus bisa menjelaskan dan membangun sistem agen
+Pada akhir kursus, Anda diharapkan mampu menjelaskan dan membangun sistem agen
 yang menggabungkan bagian-bagian berikut:
 
 | Bagian | Arti dalam bahasa sederhana | Dalam demo |
 |------|------------------------|-------------|
-| Model | Mesin penalaran yang mengartikan permintaan pengguna | Memahami bahwa pembelajar ingin pelajaran tentang penggunaan alat |
-| Tools | Fungsi, API, file, browser, atau layanan yang dapat digunakan agen | Mencari di repo atau mengambil konten pelajaran |
-| Knowledge | Dokumen atau data yang digunakan sebagai dasar jawaban | File README kursus dan bahan pelajaran |
-| Context | Informasi yang disertakan dalam panggilan model berikutnya | Tujuan pengguna dan hasil alat |
-| Memory | Informasi yang disimpan untuk penggunaan nanti | Pembelajar lebih suka contoh Python langsung |
-| Planning | Memecah tujuan besar menjadi langkah kecil | Menemukan pelajaran, merangkum, menyarankan latihan |
-| Orchestration | Mengarahkan kerja di antara alat, langkah, atau agen | Perencana memanggil alat pencarian, lalu peringkas |
-| Trust | Keamanan, evaluasi, dan observabilitas | Mencatat panggilan alat dan bertanya sebelum tindakan berdampak tinggi |
+| Model | Mesin penalaran yang menafsirkan permintaan pengguna | Memahami bahwa pelajar menginginkan pelajaran tentang penggunaan alat |
+| Alat | Fungsi, API, file, browser, atau layanan yang dapat digunakan agen | Mencari di repo atau mengambil konten pelajaran |
+| Pengetahuan | Dokumen atau data yang digunakan sebagai dasar jawaban | File README kursus dan materi pelajaran |
+| Konteks | Informasi yang disertakan dalam pemanggilan model berikutnya | Tujuan pengguna dan hasil alat |
+| Memori | Informasi yang disimpan untuk digunakan nanti | Pelajar lebih menyukai contoh Python yang praktis |
+| Perencanaan | Memecah tujuan yang lebih besar menjadi langkah-langkah kecil | Menemukan pelajaran, merangkumnya, menyarankan latihan |
+| Orkestrasi | Mengarahkan pekerjaan ke berbagai alat, langkah, atau agen | Perencana memanggil alat pencarian, lalu peringkas |
+| Kepercayaan | Keselamatan, keamanan, evaluasi, dan observabilitas | Mencatat pemanggilan alat dan meminta izin sebelum tindakan berdampak besar |
 
-## Model dan Penyedia
+## Model, Penyedia, dan Masuk
 
-Contoh kode kursus menggunakan **Microsoft Agent Framework (MAF)** dan menargetkan **Azure OpenAI Responses API** — API yang direkomendasikan ke depan, yang menggabungkan chat completions, pemanggilan alat, input multimodal, dan percakapan berstatus dalam satu permukaan API. Anda terhubung baik melalui proyek **Microsoft Foundry** (dengan `FoundryChatClient`) atau langsung ke Azure OpenAI (dengan `OpenAIChatClient`).
+Sebagian besar contoh Python berbasis cloud menggunakan **Microsoft Agent Framework (MAF)** dengan
+`FoundryChatClient` dan deployment model dalam proyek **Microsoft Foundry** tersebut.
+Kode agen dan alat berjalan di aplikasi atau kernel notebook Anda; pemanggilan
+`as_agent()` tidak membuat agen Foundry yang tersimpan. Beberapa pelajaran memanggil Azure
+OpenAI secara langsung melalui Responses API, sedangkan Pelajaran 17 berjalan secara lokal dengan
+Foundry Local. Ikuti prasyarat setiap pelajaran dan [Penyiapan Kursus](./00-course-setup/README.md).
 
+Untuk Foundry, masuk menggunakan `az login` di lingkungan yang sama dengan kernel Jupyter
+Anda. Akun Microsoft pribadi dengan langganan Azure didukung;
+Anda tidak memerlukan akun kerja atau sekolah maupun tenant baru. Proyek Foundry
+harus berada di tenant dan langganan yang dipilih, dan pengguna yang masuk memerlukan
+peran **Foundry User** pada proyek (sebelumnya **Azure AI User**) atau izin data-plane
+yang setara. Penyiapan Kursus menjelaskan pemilihan tenant,
+`AZURE_TENANT_ID`opsional, penetapan peran, dan verifikasi penyiapan.
 
-Saat Anda mengerjakan pelajaran, Anda memiliki beberapa opsi penyedia:
+Kursus ini menetapkan versi dependensi SDK intinya dalam [`requirements.txt`](../../requirements.txt).
+Beberapa pelajaran memiliki prasyarat tersendiri. Misalnya, alur kerja Pelajaran 11
+menunjukkan kolaborasi dalam proses dan tidak memerlukan A2A SDK; instal
+dependensi yang ditetapkan versinya secara terpisah, yaitu [persyaratan A2A opsional](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+hanya saat terhubung ke agen A2A jarak jauh.
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — jalur utama yang digunakan di seluruh pelajaran. Masuk dengan `az login` untuk autentikasi Entra ID tanpa kunci.
-- **Foundry Local** — jalankan model sepenuhnya di perangkat melalui API kompatibel OpenAI (tanpa cloud, tanpa kunci API). Ideal untuk eksperimen offline atau tanpa biaya. Lihat [Course Setup](./00-course-setup/README.md).
-- **MiniMax** — penyedia kompatibel OpenAI dengan model konteks besar, dapat digunakan sebagai alternatif pengganti.
+Pilih penyedia berdasarkan pelajaran dan lingkungan Anda:
 
-> **Catatan:** GitHub Models sudah tidak digunakan lagi (akan dihentikan Juli 2026) dan tidak mendukung Responses API. Contoh telah diperbarui untuk menggunakan Azure OpenAI / Microsoft Foundry.
+- **Microsoft Foundry** — jalur cloud utama untuk notebook agent-framework.
+- **Azure OpenAI** — digunakan secara langsung oleh contoh tertentu; pengaturan endpoint dan deployment-nya
+  terpisah dari pengaturan proyek Foundry.
+- **Foundry Local** — menjalankan model pada perangkat melalui API yang kompatibel dengan OpenAI,
+  tanpa proyek cloud. Lihat [Penyiapan Kursus](./00-course-setup/README.md).
+- **MiniMax** — penyedia opsional yang kompatibel dengan OpenAI untuk contoh tertentu.
 
-## Pilih Jalur Pembelajaran Anda
+Contoh kursus tidak lagi menggunakan GitHub Models, yang dihentikan pada Juli 2026 dan
+tidak mendukung Responses API. Catatan rilis lama mungkin masih menyebutkan
+migrasi tersebut.
 
-Anda dapat mengikuti seluruh kursus secara berurutan, atau lompat ke jalur berdasarkan apa yang ingin Anda
-bangun.
+Untuk membandingkan **agen prompt Foundry**, **agen yang dihosting**, dan runtime
+**Microsoft Copilot harness** opsional, mulailah dengan [ikhtisar jenis agen
+di Pelajaran 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Harness adalah pilihan runtime untuk agen prompt, bukan jenis agen yang terpisah;
+fitur ini masih dalam tahap pratinjau dan tidak direkomendasikan untuk beban kerja produksi.
 
-| Jika tujuan Anda adalah... | Mulai dengan | Kemudian pelajari |
+## Pilih Jalur Belajar Anda
+
+Anda dapat mengikuti seluruh kursus secara berurutan atau langsung memilih jalur berdasarkan apa yang ingin
+Anda bangun.
+
+| Jika tujuan Anda adalah... | Mulai dengan | Lalu pelajari |
 |-----------------------|------------|------------|
 | Memahami apa itu agen | 01, 02, 03 | 04, 05, 06 |
 | Membangun agen yang menggunakan alat | 04 | 05, 07, 14 |
 | Membangun agen berbasis RAG | 05 | 04, 06, 12 |
-| Mendesain alur kerja multi-langkah | 07 | 08, 09, 14 |
-| Memahami sistem multi-agen | 08 | 07, 09, 11 |
-| Mempersiapkan agen untuk produksi | 06, 10 | 12, 13, 16, 18 |
-| Menyebarkan dan menskalakan agen di Foundry | 10, 16 | 06, 13, 18 |
-| Membangun agen lokal / pertama offline | 17 | 04, 05, 11 |
+| Merancang alur kerja multilangkah | 07 | 08, 09, 14 |
+| Memahami sistem multiagen | 08 | 07, 09, 11 |
+| Menyiapkan agen untuk produksi | 06, 10 | 12, 13, 16, 18 |
+| Men-deploy dan menskalakan agen di Foundry | 10, 16 | 06, 13, 18 |
+| Membangun agen lokal / yang mengutamakan operasi offline | 17 | 04, 05, 11 |
 | Menjelajahi protokol dan otomatisasi browser | 11, 15 | 10, 18 |
 
-Tip: jika Anda baru dengan agen, jangan lewatkan Pelajaran 01-06. Mereka memberikan
-kosa kata yang Anda perlukan untuk sisa kursus.
+Kiat: jika Anda baru mengenal agen, jangan lewatkan Pelajaran 01-06. Pelajaran ini memberikan
+kosakata yang Anda perlukan untuk mengikuti sisa kursus.
 
-## Panduan Per Pelajaran
+## Panduan Setiap Pelajaran
 
-| Pelajaran | Apa yang Anda pelajari | Coba ini setelah pelajaran |
+| Pelajaran | Yang Anda pelajari | Coba ini setelah pelajaran |
 |--------|----------------|---------------------------|
-| [01 - Intro to AI Agents](./01-intro-to-ai-agents/README.md) | Apa yang membuat agen berbeda dari chatbot dasar. | Jelaskan ide demo Anda sebagai agen, bukan hanya aplikasi obrolan. |
-| [02 - Agentic Frameworks](./02-explore-agentic-frameworks/README.md) | Bagaimana framework membantu dengan model, alat, status, dan alur kerja. | Identifikasi bagian mana dari demo Anda yang akan dikelola oleh framework. |
-| [03 - Agentic Design Patterns](./03-agentic-design-patterns/README.md) | Pola umum untuk merancang perilaku agen. | Rancang perjalanan pengguna sebelum menulis kode. |
-| [04 - Tool Use](./04-tool-use/README.md) | Bagaimana agen memanggil alat untuk mendapatkan data atau mengambil tindakan. | Definisikan satu alat yang akan diperlukan agen demo Anda. |
-| [05 - Agentic RAG](./05-agentic-rag/README.md) | Bagaimana retrieval mendasari jawaban agen pada dokumen atau data. | Putuskan sumber pengetahuan apa yang harus dicari demo Anda. |
-| [06 - Agen Terpercaya](./06-building-trustworthy-agents/README.md) | Cara menambahkan pembatas, pengawasan, dan perilaku yang lebih aman. | Tambahkan satu aturan kapan agen harus menanyakan pengguna terlebih dahulu. |
-| [07 - Desain Perencanaan](./07-planning-design/README.md) | Cara agen memecah tujuan besar menjadi langkah-langkah kecil. | Tulis rencana tiga langkah untuk permintaan demo Anda. |
-| [08 - Desain Multi-Agen](./08-multi-agent/README.md) | Kapan membagi pekerjaan ke agen yang terspesialisasi. | Tentukan apakah demo Anda membutuhkan satu agen atau beberapa. |
-| [09 - Metakognisi](./09-metacognition/README.md) | Bagaimana agen dapat meninjau dan memperbaiki output mereka sendiri. | Tambahkan pemeriksaan diri terakhir sebelum agen merespons. |
-| [10 - Agen AI dalam Produksi](./10-ai-agents-production/README.md) | Apa yang berubah saat agen berpindah dari demo ke produksi. | Daftar apa yang akan Anda pantau: kualitas, biaya, latency, kegagalan. |
-| [11 - Protokol Agentic](./11-agentic-protocols/README.md) | Bagaimana protokol menghubungkan agen ke alat dan agen lain. | Identifikasi di mana protokol standar dapat menyederhanakan integrasi. |
-| [12 - Rekayasa Konteks](./12-context-engineering/README.md) | Cara memilih, memangkas, mengisolasi, dan mengelola konteks. | Tentukan apa yang perlu ada di prompt dan apa yang harus dikeluarkan. |
-| [13 - Memori Agen](./13-agent-memory/README.md) | Bagaimana agen dapat menyimpan informasi berguna di berbagai interaksi. | Pilih satu preferensi aman yang demo Anda bisa ingat. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Blok bangunan khusus framework untuk agen dan alur kerja, plus hosting agen LangChain/LangGraph di Microsoft Foundry. | Petakan langkah demo Anda ke konsep framework. |
-| [15 - Agen Penggunaan Komputer](./15-browser-use/README.md) | Bagaimana agen dapat berinteraksi dengan browser atau antarmuka pengguna, termasuk contoh nyata seperti Microsoft Project Opal. | Pilih satu tugas browser yang masih harus memerlukan konfirmasi pengguna. |
-| [16 - Menyebarkan Agen yang Skalabel](./16-deploying-scalable-agents/README.md) | Cara membawa agen dari prototipe ke penyebaran produksi yang skalabel dan dapat diamati di Microsoft Foundry (agen yang dihosting, pengalihan model, caching, gerbang evaluasi, tes asap). | Daftar kekhawatiran produksi yang demo Anda masih perlukan: hosting, pengalihan, biaya, evaluasi. |
-| [17 - Membuat Agen AI Lokal](./17-creating-local-ai-agents/README.md) | Cara membangun agen lokal-pertama yang berjalan sepenuhnya di mesin Anda dengan Foundry Local dan Qwen (alat lokal, RAG lokal, MCP lokal). | Tentukan bagian mana dari demo Anda yang harus tetap privat dan berjalan secara lokal. |
-| [18 - Mengamankan Agen AI](./18-securing-ai-agents/README.md) | Cara membuat tindakan agen lebih dapat diaudit dan sulit dimanipulasi. | Tentukan tindakan apa dalam demo Anda yang harus dicatat atau diberi tanda terima. |
+| [01 - Pengantar Agen AI](./01-intro-to-ai-agents/README.md) | Apa yang membedakan agen dari chatbot dasar. | Jelaskan ide demo Anda sebagai agen, bukan sekadar aplikasi chat. |
+| [02 - Framework Agentik](./02-explore-agentic-frameworks/README.md) | Bagaimana framework membantu menangani model, alat, state, alur kerja, serta perbedaan antara jenis agen Microsoft. | Pilih apakah demo Anda memerlukan agen dalam proses, agen prompt yang tersimpan, runtime harness pratinjau, atau agen yang dihosting. |
+| [03 - Pola Desain Agentik](./03-agentic-design-patterns/README.md) | Pola umum untuk merancang perilaku agen. | Buat sketsa perjalanan pengguna sebelum menulis kode. |
+| [04 - Penggunaan Alat](./04-tool-use/README.md) | Bagaimana agen memanggil alat untuk mendapatkan data atau melakukan tindakan. | Tentukan satu alat yang dibutuhkan agen demo Anda. |
+| [05 - RAG Agentik](./05-agentic-rag/README.md) | Bagaimana pengambilan informasi menjadikan dokumen atau data sebagai dasar jawaban agen. | Tentukan sumber pengetahuan yang harus dicari oleh demo Anda. |
+| [06 - Agen Tepercaya](./06-building-trustworthy-agents/README.md) | Cara menambahkan pengaman, pengawasan, dan perilaku yang lebih aman. | Tambahkan satu aturan tentang kapan agen harus bertanya kepada pengguna terlebih dahulu. |
+| [07 - Desain Perencanaan](./07-planning-design/README.md) | Bagaimana agen memecah tujuan yang lebih besar menjadi langkah-langkah kecil. | Tulis rencana tiga langkah untuk permintaan demo Anda. |
+| [08 - Desain Multiagen](./08-multi-agent/README.md) | Bagaimana dependensi berurutan dan alur kerja fan-out/fan-in secara bersamaan mengoordinasikan agen khusus. | Tentukan apakah agen dapat bekerja secara mandiri atau satu agen harus menerima keluaran agen lain. |
+| [09 - Metakognisi](./09-metacognition/README.md) | Bagaimana agen dapat meninjau dan meningkatkan keluarannya sendiri. | Tambahkan pemeriksaan mandiri terakhir sebelum agen merespons. |
+| [10 - Agen AI dalam Produksi](./10-ai-agents-production/README.md) | Apa yang berubah ketika agen beralih dari demo ke produksi. | Buat daftar hal yang akan Anda pantau: kualitas, biaya, latensi, kegagalan. |
+| [11 - Protokol Agentik](./11-agentic-protocols/README.md) | Bagaimana MCP, A2A, dan NLWeb menghubungkan agen ke alat, data, dan agen lain. Contoh MCP menggunakan Python SDK 2.x terkini; alur kerja notebook berjalan dalam proses, dan dependensi A2A jarak jauh bersifat opsional. | Identifikasi bagian yang dapat disederhanakan integrasinya dengan protokol standar, dan bedakan kolaborasi lokal dari komunikasi A2A jarak jauh. |
+| [12 - Rekayasa Konteks](./12-context-engineering/README.md) | Cara memilih, memangkas, mengisolasi, dan mengelola konteks. | Tentukan apa yang perlu dimasukkan ke dalam prompt dan apa yang sebaiknya tidak dimasukkan. |
+| [13 - Memori Agen](./13-agent-memory/README.md) | Bagaimana agen dapat menyimpan informasi yang berguna di antara interaksi. | Pilih satu preferensi aman yang dapat diingat oleh demo Anda. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Komponen khusus framework untuk agen dan alur kerja, serta hosting agen LangChain/LangGraph di Microsoft Foundry. | Petakan langkah-langkah demo Anda ke konsep framework. |
+| [15 - Agen Pengguna Komputer](./15-browser-use/README.md) | Bagaimana agen dapat berinteraksi dengan browser atau antarmuka UI, termasuk contoh nyata seperti Microsoft Project Opal. | Pilih satu tugas browser yang tetap memerlukan konfirmasi pengguna. |
+| [16 - Men-deploy Agen yang Dapat Diskalakan](./16-deploying-scalable-agents/README.md) | Cara membawa agen dari prototipe ke deployment produksi yang dapat diskalakan dan diamati di Microsoft Foundry (agen yang dihosting, perutean model, caching, gerbang evaluasi, smoke test). | Buat daftar kebutuhan produksi yang masih diperlukan demo Anda: hosting, perutean, biaya, evaluasi. |
+| [17 - Membuat Agen AI Lokal](./17-creating-local-ai-agents/README.md) | Cara membangun agen yang mengutamakan operasi lokal dan berjalan sepenuhnya di mesin Anda dengan Foundry Local dan Qwen (alat lokal, RAG lokal, MCP lokal). | Tentukan bagian demo Anda yang harus tetap privat dan berjalan secara lokal. |
+| [18 - Mengamankan Agen AI](./18-securing-ai-agents/README.md) | Cara membuat tindakan agen lebih mudah diaudit dan menunjukkan bukti perubahan. | Tentukan tindakan dalam demo Anda yang harus dicatat atau diberi bukti. |
 
-## Memvalidasi Agen yang Disebarkan dengan Tes Asap
+## Memvalidasi Agen yang Di-deploy dengan Smoke Test
 
-Ketika Anda menyebarkan agen (Pelajaran 16), **tes asap** adalah pemeriksaan pertama yang paling murah
-untuk memastikan penyebaran benar-benar menjawab. Repositori ini menyediakan katalog siap pakai
-di bawah [tests/](./tests/README.md) untuk agen yang dapat disebarkan di Pelajaran
-01, 04, 05, dan 16, yang terhubung ke
-
-[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
-Action. Jalankan dari tab **Actions** setelah menerapkan agen pelajaran.
-Smoke test adalah gerbang pertama — evaluasi offline dan online (Pelajaran 10 dan 16)
+Saat Anda men-deploy agen (Pelajaran 16), **smoke test** adalah pemeriksaan awal paling murah
+untuk memastikan deployment benar-benar menjawab. Repo ini menyediakan katalog
+siap pakai di [tests/](./tests/README.md) untuk agen yang dapat di-deploy dalam Pelajaran
+01, 04, 05, dan 16, yang terhubung ke GitHub Action
+[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) tersebut.
+Jalankan dari tab **Actions** setelah men-deploy agen pelajaran tersebut.
+Smoke test adalah tahap pemeriksaan awal — evaluasi offline dan online (Pelajaran 10 dan 16)
 memberi tahu Anda seberapa *baik* agen tersebut.
 
-## Ide Utama Dalam Istilah Ramah Pemula
+## Konsep Utama dalam Istilah yang Mudah Dipahami Pemula
 
 ### Alat
 
-Sebuah alat adalah sesuatu yang dapat dipanggil oleh agen untuk melakukan pekerjaan di luar model. Alat yang baik
-memiliki nama yang jelas, pekerjaan yang sempit, input bertipe, output yang dapat diprediksi, dan cara gagal yang aman.
+Alat adalah sesuatu yang dapat dipanggil agen untuk melakukan pekerjaan di luar model. Alat yang baik
+memiliki nama yang jelas, tugas yang spesifik, input bertipe, output yang dapat diprediksi, dan cara yang aman
+untuk menangani kegagalan.
 
-
-Untuk demo pembantu kursus, alat mungkin:
+Untuk demo pembantu kursus, alatnya dapat berupa:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
@@ -138,22 +166,22 @@ Untuk demo pembantu kursus, alat mungkin:
 
 ### RAG dan Pengetahuan
 
-RAG membantu agen menjawab dari materi sumber daripada menebak. Dalam
-kursus ini, materi sumber itu bisa berupa README pelajaran, contoh kode, atau sumber daya eksternal
-yang terhubung dari pelajaran.
+RAG membantu agen menjawab berdasarkan materi sumber alih-alih menebak. Dalam
+kursus ini, materi sumber tersebut dapat berupa README pelajaran, contoh kode, atau sumber
+eksternal yang ditautkan dari pelajaran.
 
-Gunakan RAG ketika jawaban harus didasarkan pada dokumen, data, atau file proyek saat ini.
+Gunakan RAG ketika jawaban harus didasarkan pada dokumen, data, atau file
+proyek terkini.
 
+### Perencanaan
 
+Perencanaan berguna ketika permintaan memiliki lebih dari satu langkah. Buat rencana yang singkat dan
+cukup terlihat agar dapat diperiksa oleh pengembang atau pengguna.
 
+Untuk demo, rencananya dapat berupa:
 
-cukup terlihat agar pengembang atau pengguna dapat memeriksa.
-
-
-Untuk demo, rencana bisa berupa:
-
-1. Temukan pelajaran yang terkait dengan penggunaan alat.
-2. Ringkas pelajaran yang paling relevan.
+1. Temukan pelajaran yang berkaitan dengan penggunaan alat.
+2. Rangkum pelajaran yang paling relevan.
 3. Rekomendasikan satu tugas latihan.
 
 ### Konteks
@@ -162,80 +190,78 @@ Konteks adalah apa yang dilihat model saat ini. Konteks yang terlalu sedikit dap
 melewatkan detail penting. Konteks yang terlalu banyak dapat membuat agen lebih lambat, lebih mahal,
 atau lebih mudah bingung.
 
-Rekayasa konteks yang baik berarti memilih informasi yang tepat untuk panggilan model berikutnya.
+Rekayasa konteks yang baik berarti memilih informasi yang tepat untuk pemanggilan model
+berikutnya.
 
+### Memori
 
+Memori adalah informasi yang disimpan untuk nanti. Jangan simpan semuanya. Simpan informasi
+hanya jika berguna, aman, dan mudah diperbarui atau dihapus.
 
-
-hanya ketika berguna, aman, dan mudah diperbarui atau dihapus.
-
-
-Misalnya, mengingat "pelajar lebih suka contoh Python" mungkin berguna.
-Mengingat data pribadi yang sensitif biasanya tidak.
+Misalnya, mengingat bahwa "pelajar lebih menyukai contoh Python" dapat berguna.
+Mengingat data pribadi sensitif biasanya bukan hal yang perlu dilakukan.
 
 ### Evaluasi dan Observabilitas
 
-Evaluasi bertanya: apakah agen melakukan hal yang benar?
+Evaluasi menanyakan: apakah agen melakukan hal yang benar?
 
-Observabilitas bertanya: bisakah kita melihat bagaimana itu terjadi?
+Observabilitas menanyakan: dapatkah kita melihat bagaimana hal itu terjadi?
 
-Untuk agen produksi, catat panggilan model, panggilan alat, konteks yang diambil,
+Untuk agen produksi, lacak panggilan model, panggilan alat, konteks yang diambil,
 latensi, biaya, kegagalan, dan umpan balik pengguna.
 
 ### Kepercayaan dan Keamanan
 
-Agen yang dapat dipercaya membutuhkan lebih dari sekadar prompt yang membantu. Gunakan alat dengan hak istimewa paling rendah,
-persetujuan manusia untuk tindakan berdampak tinggi, redaksi data jika diperlukan, dan log atau
-tanda terima untuk tindakan yang harus diaudit.
+Agen tepercaya membutuhkan lebih dari sekadar prompt yang membantu. Gunakan alat dengan hak akses minimum,
+persetujuan manusia untuk tindakan berdampak tinggi, penyamaran data jika diperlukan, serta log atau
+bukti tindakan yang harus diaudit.
 
 ## Rutinitas Tinjauan 15 Menit
 
 Gunakan rutinitas ini setelah setiap pelajaran:
 
 1. **Ringkas pelajaran dalam satu kalimat.**
-2. **Sebutkan kemampuan agen baru.** Contoh: penggunaan alat, pengambilan,
+2. **Sebutkan kemampuan agen yang baru.** Contohnya: penggunaan alat, pengambilan informasi,
    perencanaan, memori, observabilitas, atau keamanan.
-3. **Tambahkan ke demo pembantu kursus.** Apa yang berubah di demo sekarang?
-4. **Cari risikonya.** Apa yang bisa salah jika kemampuan ini disalahgunakan?
-5. **Tulis satu pertanyaan uji.** Bagaimana Anda memeriksa bahwa agen berperilaku baik?
+3. **Tambahkan ke demo asisten kursus.** Apa yang kini berubah dalam demo?
+4. **Temukan risikonya.** Apa yang bisa salah jika kemampuan ini disalahgunakan?
+5. **Tulis satu pertanyaan pengujian.** Bagaimana Anda memeriksa apakah perilaku agen sudah baik?
 
-## Pemeriksaan Diri Cepat
+## Pemeriksaan Mandiri Singkat
 
-Sebelum melanjutkan, coba jawab pertanyaan ini:
+Sebelum melanjutkan, cobalah menjawab pertanyaan berikut:
 
-1. Apa yang dapat dilakukan agen yang tidak dapat dilakukan chatbot biasa sendiri?
-2. Alat apa yang paling dibutuhkan agen Anda, dan kenapa?
-3. Sumber pengetahuan apa yang harus mendasari jawaban agen?
-4. Konteks apa yang harus dimasukkan dalam panggilan model berikutnya?
+1. Apa yang dapat dilakukan agen yang tidak dapat dilakukan chatbot biasa dengan sendirinya?
+2. Alat apa yang pertama-tama dibutuhkan agen Anda, dan mengapa?
+3. Sumber pengetahuan apa yang seharusnya menjadi landasan jawaban agen?
+4. Konteks apa yang seharusnya disertakan dalam panggilan model berikutnya?
+5. Apa yang seharusnya diingat agen, dan apa yang sebaiknya tidak disimpan?
+6. Kapan agen seharusnya meminta persetujuan manusia?
+7. Log, jejak, atau bukti apa yang akan membantu Anda men-debug atau mengaudit agen nanti?
 
-5. Apa yang harus diingat oleh agen, dan apa yang harus dihindari untuk disimpan?
-6. Kapan agen harus meminta persetujuan manusia?
-7. Log, jejak, atau tanda terima apa yang akan membantu Anda dalam men-debug atau mengaudit agen nanti?
+## Latihan Proyek Akhir yang Disarankan
 
-
-## Latihan Capstone yang Disarankan
-
-Di akhir kursus, buatlah agen kecil yang membantu pembelajar menavigasi
+Di akhir kursus, buat agen kecil yang membantu peserta belajar menjelajahi
 repositori ini.
 
 Versi minimum:
 
 - Menerima topik dari pengguna.
 - Menemukan pelajaran yang paling relevan.
-- Merangkum apa yang harus dibaca terlebih dahulu.
+- Merangkum bacaan yang sebaiknya dibaca terlebih dahulu.
 - Menyarankan satu tugas praktik langsung.
-- Menampilkan file pelajaran atau tautan yang digunakan.
+- Menampilkan berkas pelajaran atau tautan yang digunakan.
 
-Versi lanjutan:
+Versi pengembangan:
 
-- Mengingat bahasa pemrograman favorit pembelajar.
+- Mengingat bahasa pemrograman pilihan peserta belajar.
 - Menggunakan rencana sederhana sebelum menjawab.
-- Menambahkan langkah pemeriksaan diri sebelum respons akhir.
-- Mencatat pemanggilan alat dan sumber yang diperoleh.
-- Meminta konfirmasi sebelum membuka browser atau tugas otomasi UI.
+- Menambahkan langkah pemeriksaan mandiri sebelum respons akhir.
+- Mencatat panggilan alat dan sumber yang diambil.
+- Meminta konfirmasi sebelum membuka tugas otomatisasi browser atau UI.
 
-Ini memberi Anda cara kecil namun realistis untuk melatih alat, RAG, perencanaan,
-konteks, memori, keterlihatan, dan kepercayaan dalam satu proyek.
+Ini memberi Anda cara sederhana tetapi realistis untuk berlatih menggunakan alat, RAG, perencanaan,
+konteks, memori, observabilitas, dan kepercayaan dalam satu proyek.
 
 ---
 

@@ -1,94 +1,108 @@
 ---
 name: deploying-scalable-agents
 license: MIT
+description: 'Převeďte funkční prototyp agenta na škálovatelné a monitorovatelné produkční
+  nasazení v Microsoft Foundry. Pokrývá vzory nasazení (hostované na straně klienta,
+  hostovaní agenti, pracovní postupy agentů), životní cyklus agenta, směrování modelů,
+  ukládání odpovědí do mezipaměti, evaluační brány, schvalování člověkem v procesu,
+  monitorovatelnost pomocí OpenTelemetry, optimalizaci nákladů a testování nasazených
+  agentů kouřovým testem pomocí akce AI Smoke Test. Vychází z lekce 16 kurzu AI Agents
+  for Beginners. POUŽIJTE PRO: nasazení agenta do produkce, škálování agenta, hostovaný
+  agent Microsoft Foundry, Foundry Agent Service, směrování modelů, ukládání odpovědí
+  do mezipaměti, evaluační bránu, bránu pro vydání, pracovní postup se schválením
+  člověkem, monitorovatelnost agenta, trasování agenta, optimalizaci nákladů agenta,
+  kouřový test hostovaného agenta, produkčního agenta zákaznické podpory. NEPOUŽÍVEJTE
+  PRO: vytvoření prvního agenta (začněte lekcí 01), spouštění agentů lokálně na zařízení
+  (použijte local-ai-agents / lekci 17), zřizování infrastruktury Azure nesouvisející
+  s agenty, cílová prostředí nasazení mimo Foundry.'
 ---
-# Nasazení škálovatelných agentů s Microsoft Foundry
+# Nasazování škálovatelných agentů pomocí Microsoft Foundry
 
-> Doplňková dovednost k [Lekci 16 – Nasazení škálovatelných agentů](../../../16-deploying-scalable-agents/README.md).
-> Použijte ji k pomoci studentovi přesunout agenta z prototypu do škálovatelného, 
-> pozorovatelného produkčního nasazení. Každé doporučení zakládejte na obsahu lekce a
-> spustitelném notebooku; nevymýšlejte API Foundry.
+> Doprovodná dovednost k [Lekci 16 – Nasazování škálovatelných agentů](../../../16-deploying-scalable-agents/README.md).
+> Pomozte s ní studentovi převést agenta z prototypu na škálovatelné a pozorovatelné
+> produkční nasazení. Každé doporučení opřete o obsah lekce a
+> spustitelný notebook; nevymýšlejte rozhraní API Foundry.
 
 ## Spouštěče
 
 Aktivujte tuto dovednost, když chce student:
-- Nasadit agenta do Microsoft Foundry jako **hostovaného agenta** a zajistit jeho verzování/pozorovatelnost.
-- Vybrat mezi nasazovacími vzory **client-hosted, hosted-agent a agent-workflow**.
-- Přidat **směrování modelů**, **cache odpovědí** nebo **omezenou paralelnost** pro kontrolu latence a nákladů.
-- Přidat **evaluační bránu**, aby se špatná verze agenta nemohla nasadit.
-- Přidat krok **schválení člověkem v procesu** pro akce s vysokým rizikem.
-- Instrumentovat agenta **OpenTelemetry** trasováním pro produkční pozorovatelnost.
-- Provést **smoke test** nasazeného agenta jako rychlou kontrolu po nasazení.
+- Nasadit agenta do Microsoft Foundry jako **hostovaného agenta** a zajistit jeho verzování a pozorovatelnost.
+- Vybrat si mezi vzory nasazení **hostovaného klientem, hostovaného agenta a pracovního postupu agenta**.
+- Přidat **směrování modelů**, **ukládání odpovědí do mezipaměti** nebo **omezenou souběžnost** pro řízení latence a nákladů.
+- Přidat **bránu vyhodnocení**, aby se nemohla nasadit špatná verze agenta.
+- Přidat krok **schválení člověkem** pro vysoce rizikové akce.
+- Instrumentovat agenta pomocí trasování **OpenTelemetry** pro pozorovatelnost v produkci.
+- **Otestovat nasazení** agenta rychlým testem po nasazení.
 
 ## Základní mentální model
 
-Produkční agent je z velké části provozní kostra *kolem* modelu (~80%),
-nikoli samotný model. Každé doporučení namapujte na jeden z těchto aspektů:
+Produkční agent tvoří převážně provozní kostra *kolem* modelu (~80 %),
+nikoli samotný model. Každé doporučení zařaďte k jedné z těchto oblastí:
 
-| Aspekt | Prototyp → Produkce |
-|---------|---------------------|
-| Hosting | notebook → verzovaná hostovaná služba |
-| Identita | váš `az login` → spravovaná identita + omezena RBAC |
+| Oblast | Prototyp → produkce |
+|---------|------------------------|
+| Hostování | notebook → verzovaná hostovaná služba |
+| Identita | vaše `az login` → spravovaná identita + RBAC s omezeným rozsahem |
 | Stav | v paměti → externí úložiště vláken/paměti |
-| Selhání | traceback → opakování, záložní mechanismy, upozornění |
-| Náklady | "několik centů" → sledované, směrované, cachované, rozpočtované |
-| Kvalita | odhadování okem → automatizovaná evaluační brána |
-| Důvěra | vy schvalujete → politika + člověk v procesu |
+| Selhání | trasování zásobníku volání → opakování, záložní řešení, upozornění |
+| Náklady | „pár centů“ → sledované, směrované, ukládané do mezipaměti, rozpočtované |
+| Kvalita | posuzování od oka → automatizovaná brána vyhodnocení |
+| Důvěra | schvalujete vy → zásady + zapojení člověka do procesu |
 
-## Nasazovací vzory (vyberte jeden, nebo kombinujte)
+## Vzory nasazení (vyberte jeden nebo je kombinujte)
 
-1. **Client-hosted** — smyčka rozumování běží ve vašem procesu. Maximální kontrola; vlastníte škálování/stav.
-2. **Hosted agent (Foundry Agent Service)** — Foundry hostuje smyčku, ukládá vlákna, vynucuje RBAC/bezpečnost obsahu, zobrazuje agenta v portálu. Méně kontroly, mnohem menší provozní povrch.
-3. **Agent workflow** — více agentů/nástrojů složených do grafu s větvením, schvalovacími uzly a trvalými kontrolními body.
+1. **Hostovaný klientem** — smyčka uvažování běží ve vašem procesu. Maximální kontrola; za škálování a stav odpovídáte vy.
+2. **Hostovaný agent (Foundry Agent Service)** — Foundry hostuje smyčku, ukládá vlákna, vynucuje RBAC/bezpečnost obsahu a zobrazuje agenta na portálu. Menší kontrola, ale mnohem menší provozní zátěž.
+3. **Pracovní postup agenta** — několik agentů/nástrojů je složeno do grafu s větvením, uzly schválení a trvalými kontrolními body.
 
-## Životní cyklus (smyčka, která agentovi umožňuje nasazení)
+## Životní cyklus (smyčka, která dovede agenta až k nasazení)
 
 `create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
-**Offline hodnocení je brána, nikoli dodatečná myšlenka** — verze se nenasazuje,
-pokud neprojde nastaveným prahem. Online pozorovatelnost vrací skutečná selhání
+**Offline vyhodnocení je brána, nikoli dodatečný krok** — verze se nenasadí,
+dokud nepřekročí stanovený práh. Online pozorovatelnost vrací skutečná selhání
 zpět do offline testovací sady.
 
-## Škálování a páky nákladů (v pořadí priority)
+## Nástroje pro škálování a řízení nákladů (v pořadí důležitosti)
 
-1. **Správná velikost modelu** — použijte nejmenší model, který projde evaluační bránou.
-2. **Směrování podle složitosti** — malý/rychlý model pro jednoduché požadavky, velký model pro skutečné rozumování (vlastní klasifikátor nebo Foundry Model Router).
-3. **Cache** — obsluhujte téměř duplicitní požadavky bez volání modelu.
-4. **Bezustavový design + omezená paralelnost** — externě uložte stav; opakujte se zpožděním.
+1. **Zvolte vhodnou velikost modelu** — použijte nejmenší model, který projde branou vyhodnocení.
+2. **Směrujte podle složitosti** — pro jednoduché požadavky použijte malý/rychlý model, pro skutečné uvažování velký model (vlastní klasifikátor nebo Foundry Model Router).
+3. **Ukládejte do mezipaměti** — obsluhujte téměř duplicitní požadavky bez volání modelu.
+4. **Bezstavový návrh + omezená souběžnost** — přesuňte stav do externího úložiště; opakujte pokus se zpožděním.
 
-## Klíčové vzory k reprodukci
+## Klíčové vzory k opětovnému použití
 
-Nasměrujte studenta k těmto z notebooku
+Ukažte studentovi tyto části z notebooku
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Obslužná funkce požadavků**: cache → směrování podle složitosti → trasovací span → spuštění → cache.
-- **Evaluační brána**: vyhodnotit offline testovací sadu; vrátit `pass_rate >= threshold` a nasadit pouze, pokud je pravda.
-- **Lidské schválení**: `@tool(approval_mode="always_require")` pro akce jako velké refundace.
-- **Trasování**: zabalte každý požadavek do `tracer.start_as_current_span(...)` a nastavte atributy jako `routed.model`, `customer.id`.
+- **Zpracování požadavku**: mezipaměť → směrování podle složitosti → rozsah trasování → spuštění → mezipaměť.
+- **Brána vyhodnocení**: ohodnoťte offline testovací sadu; vraťte `pass_rate >= threshold` a nasazujte pouze v případě, že je hodnota true.
+- **Schválení člověkem**: `@tool(approval_mode="always_require")` pro akce, jako jsou vysoké refundace.
+- **Trasování**: zabalte každý požadavek do `tracer.start_as_current_span(...)` a nastavte atributy, například `routed.model`, `customer.id`.
 
-## Smoke test nasazeného agenta
+## Testování nasazeného agenta
 
-Po nasazení ověřte, že endpoint opravdu odpovídá (zelené nasazení může být stále
-tiché). Použijte [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-akci přes [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-s katalogem v [`tests/`](../../../tests/README.md). Běhoun odesílá POST každého
-promptu na `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
-a kontroluje odpověď textu. Identita potřebuje roli **Azure AI User** v rámci
-rozsahu Foundry projektu; token audience musí být `https://ai.azure.com/`.
+Po nasazení ověřte, že koncový bod skutečně odpovídá (nasazení může být úspěšné, ale agent přesto
+nemusí reagovat). Použijte akci [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+prostřednictvím [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+s katalogem v [`tests/`](../../../tests/README.md). Spouštěč odešle POST pro každý
+prompt do `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+a ověří text odpovědi. U agenta použijte **Foundry Agent Consumer**, nebo
+u projektu, pokud máte více agentů. Vyžádejte si token pro cílovou skupinu Foundry.
 
-Naskládejte brány: **smoke test** (dosažitelnost/reakce, každý deploy) → **offline
-hodnocení** (dostatečně dobré k nasazení, před propagací) → **online hodnocení** (jak si vede v provozu, kontinuálně).
+Vrstvěte brány: **test nasazení** (dosažitelný/odpovídá, při každém nasazení) → **offline
+vyhodnocení** (dostatečně dobrý pro nasazení, před povýšením) → **online vyhodnocení** (jak
+si vede v reálném provozu, průběžně).
 
+## Podnikové řízení
 
-## Podnikové kontroly
+- **RBAC**: každému hostovanému agentovi přidělte spravovanou identitu s minimálními oprávněními.
+- **MCP v produkci**: s každým serverem MCP zacházejte jako s nedůvěryhodnou hranicí — připněte verzi, omezte rozsah jeho identity, ověřujte výstupy, omezujte frekvenci požadavků a nikdy nevystavujte tajné údaje.
 
-- **RBAC**: přiřaďte každému hostovanému agentovi spravovanou identitu s nejmenšími právy.
-- **MCP v produkci**: považujte každý MCP server za nedůvěryhodnou hranici — připněte verzi, omezte jeho identitu, ověřujte výstupy, omezujte rychlost, nikdy nezveřejňujte tajné údaje.
+## Ochranná pravidla pro asistenta
 
-## Bezpečnostní opatření pro asistenta
-
-- Preferujte kanonický vzor `FoundryChatClient(...)` + `provider.as_agent(...)` používaný napříč kurzem.
-- Neslibujte výsledky živého Azure, které jste neověřili; doporučte workflow smoke-testu k potvrzení nasazení.
-- Držte hodnocení a rady ohledně nákladů propojené: hodnocení určuje kvalitativní standard, směrování/cachování drží náklady poblíž této úrovně.
+- Upřednostňujte kanonický vzor `FoundryChatClient(...)` + `provider.as_agent(...)` používaný v celém kurzu.
+- Neslibujte výsledky z Azure v reálném čase, které jste neověřili; doporučte pracovní postup testování nasazení k potvrzení nasazení.
+- Doporučení ohledně vyhodnocování a nákladů vždy propojujte: vyhodnocení stanovuje minimální úroveň kvality, směrování a ukládání do mezipaměti pomáhají udržet náklady blízko této úrovně.
 
 ---
 

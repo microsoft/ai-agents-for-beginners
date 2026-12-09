@@ -1,126 +1,151 @@
-# Změny
+# Seznam změn
 
-Veškeré významné změny kurzu **AI Agents for Beginners** jsou zdokumentovány v tomto souboru.
+V tomto souboru jsou zdokumentovány všechny významné změny kurzu **AI Agents for Beginners**.
+
+## [Vydáno] — 2026-12-07
+
+### Přidáno
+
+- **Pokyny k přihlášení pomocí osobního účtu Azure** v [Nastavení kurzu](./00-course-setup/README.md), včetně výběru tenanta, volitelného připnutí tenanta, přístupu k projektu Foundry, ověření nastavení a řešení problémů s ověřováním.
+- **Spustitelné příklady agenta promptů Foundry a testovacího prostředí Copilot** v lekci 02 spolu s pokyny pro srovnání agentů založených na promptech, hostovaných agentů a dalších typů agentů Microsoftu.
+- **Volitelné vzdálené závislosti A2A** v [lekci 11](./11-agentic-protocols/README.md), oddělené od výchozí instalace kurzu, protože ukázkový poznámkový blok pro tento postup předvádí spolupráci v rámci jednoho procesu.
+- **Opravený souběžný příklad cestování v lekci 08**, aby plánovač fungoval nezávisle, každá streamovaná odpověď byla označena ID svého vykonavatele a příručka odpovídala grafu větvení v poznámkovém bloku a vysvětlovala, kdy použít sekvenční závislost.
+
+### Změněno
+
+- **Aktualizovaný přehled kurzu a studijní pokyny** v hlavním souboru README a [Studijní příručce](./STUDY_GUIDE.md), které objasňují možnosti Foundry, přímého Azure OpenAI a místních poskytovatelů a odkazují na předpoklady jednotlivých lekcí.
+- **Sjednocené ověřování pro poznámkové bloky Python Agent Framework využívající Foundry** pomocí přihlašovacích údajů Azure CLI s volitelným cílením na tenanta a užitečnými předběžnými kontrolami. Nejsou zahrnuta žádná aktivní nastavení ani přihlašovací údaje Azure.
+- **Aktualizované výchozí verze závislostí SDK** a samostatná dokumentace volitelného adaptéru A2A a SDK v `11-agentic-protocols/code_samples/requirements-a2a.txt`.
+- **Server MCP v lekci 11 převeden na API MCP SDK 2.x `MCPServer`**, přímý klient aktualizován pro `streamable_http_client` a sada závislostí MCP 1.x pro ukázku Chainlit izolována. Ukázka protokolu předvádí průběh a vyžádání vstupních údajů bez zastaralého vzorkování iniciovaného serverem nebo oznámení protokolování.
+- **Opravené pokyny k autorizaci pro testy smoke** používají pro identitu úlohy roli Foundry Agent Consumer namísto role Foundry User vývojáře.
+
+### Ověření a omezení
+
+- Aktuální kořenová sada závislostí a izolovaná sada pro Chainlit se úspěšně vyřešily pomocí `pip install --dry-run`; publikované indexy balíčků potvrdily, že připnuté verze Agent Framework, Azure a MCP jsou aktuální.
+- Prošlo šest testů úložiště událostí MCP. Integrační běh přes rozhraní loopback v MCP SDK 2.3.0 vypsal nástroje, přijal vyžádání vstupních údajů, spustil všechny tři serverové nástroje a obdržel zpětná volání průběhu; souběžný graf cestování rovněž prošel s Agent Framework Core 1.26.0 při použití místních testovacích agentů.
+- Dřívější živé ověření zahrnovalo deset základních poznámkových bloků Python Agent Framework a příklady agenta promptů a testovacího prostředí v lekci 02; úspěšně prošlo také pět cílených testů ověřování. Předchází aktuální aktualizaci závislostí a nedokládá, že všechny poznámkové bloky fungují s nynějšími připnutými verzemi.
+- Volitelná dvojice balíčků A2A prošla kontrolami závislostí i místním vytvořením klienta. Vzdálená interoperabilita A2A nebyla testována.
+- Přihlášení pomocí osobního účtu, spouštění hostovaného Foundry, běhy poznámkových bloků využívající Azure, postup připojení Bing v lekci 08 a nasazení hostovaného agenta nebyly živě testovány; postup lekce 08 byl ověřen pomocí místních testovacích agentů.
+- Nebyla přidána žádná aktivní nastavení projektu ani přihlašovací údaje a překladové soubory nebyly změněny.
 
 ## [Vydáno] — 2026-12-02
 
 ### Přidáno
 
-- **Přehled typů agentů Microsoft** v [Lekci 02](../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): srovnávací tabulky agentů Microsoft 365 Copilot deklarativního/vlastního enginu a agentů Microsoft Foundry založených na promptu, hlasovém promptu a hostovaných agentů; průvodce během Microsoft Copilot harness (ukázka); průvodce výběrem a tři otázky pro ověření znalostí.
-- **Křížové odkazy** z [Lekce 01](./01-intro-to-ai-agents/README.md), [Lekce 14](./14-microsoft-agent-framework/README.md) a [Lekce 16](./16-deploying-scalable-agents/README.md), plus odkazy na kontextové inženýrství a paměť v lekcích 12 a 13.
+- **Přehled typů agentů Microsoftu** v [lekci 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance): srovnávací tabulky deklarativních agentů Microsoft 365 Copilot a agentů s vlastním enginem, agentů promptů Microsoft Foundry, agentů promptů založených na hlasu a hostovaných agentů; pokyny k běhovému prostředí Microsoft Copilot harness (preview); průvodce výběrem a tři otázky pro ověření znalostí.
+- **Křížové odkazy** z [lekce 01](./01-intro-to-ai-agents/README.md), [lekce 14](./14-microsoft-agent-framework/README.md) a [lekce 16](./16-deploying-scalable-agents/README.md), a také odkazy na návrh kontextu a paměť v lekcích 12 a 13.
 
 ### Změněno
 
-- **Průvodce službou Lekce 02** nyní využívá Microsoft Foundry Agent Service (dříve Azure AI Agent Service), odstraňuje obecné tvrzení o veřejné ukázce, rozlišuje zásobník V2 kurzu od starších příkladů SDK thread/run a propojuje aktuální dokumentaci.
-- **Průvodce hostováním Lekce 16** nyní rozlišuje vlastnictví orchestrace v hostovaném agentu od orchestrace spravované Foundry v agentu s promptem. Náhled Microsoft Copilot harness se nedoporučuje pro produkční zátěže.
-- **Opravy aktuálního zdroje** zahrnují Work IQ Dev Tools jako doporučenou profesionální kódovou cestu pro podporované scénáře deklarativních agentů Microsoft 365 a možnost Copilot Studio vytvořit agenta poháněného harness z běžného harness agenta.
+- **Pokyny ke službě v lekci 02** nyní používají Microsoft Foundry Agent Service (dříve Azure AI Agent Service), odstraňují obecné tvrzení o veřejné verzi Preview, rozlišují zásobník V2 kurzu od starších příkladů SDK pro vlákna a běhy a odkazují na aktuální dokumentaci.
+- **Pokyny k hostování v lekci 16** nyní rozlišují mezi vlastním řízením orchestrace v hostovaném agentovi a orchestrací spravovanou Foundry v agentovi promptů. Preview testovacího prostředí Microsoft Copilot se nedoporučuje pro produkční úlohy.
+- **Opravy podle aktuálních zdrojů** zahrnují Work IQ Dev Tools jako doporučenou cestu pro profesionální vývoj v podporovaných scénářích deklarativních agentů Microsoft 365 a možnost Copilot Studia vytvářet agenta založeného na testovacím prostředí ze standardního agenta testovacího prostředí.
 
 ### Poznámky a známá omezení
 
-- Deklarativní workflow Foundry (ukázka) ukončeny dne **1. prosince 2026**; přehled odkazuje na kódově založenou orchestraci Microsoft Agent Framework a průvodce migrací.
-- Zdrojové materiály ověřeny dne **2. prosince 2026**. Kódové ukázky, sešity, závislosti a CI zůstávají nezměněny. Překlady a přeložené obrázky jsou po sloučení předány Co-op Translator.
+- Deklarativní pracovní postupy Foundry (preview) byly vyřazeny **1. prosince 2026**; přehled odkazuje na orchestraci založenou na kódu v Microsoft Agent Framework a pokyny k migraci.
+- Zdroje byly ověřeny **2. prosince 2026**. Ukázky kódu, poznámkové bloky, závislosti a CI zůstávají beze změny. Překlady a přeložené obrázky budou po sloučení zpracovány nástrojem Co-op Translator.
 
 ## [Vydáno] — 2026-07-14
 
-Toto vydání přesunulo kurz z dvou nově zastaralých modelů, migrovalo zbylé Lekce sešity na stabilní Microsoft Agent Framework API a ověřilo Python sešity proti nasazení Microsoft Foundry v reálném čase.
+Toto vydání převádí kurz ze dvou nově zastaralých modelů, migruje zbývající poznámkové bloky lekcí na stabilní API Microsoft Agent Framework a ověřuje poznámkové bloky Pythonu oproti aktivnímu nasazení Microsoft Foundry.
 
 ### Změněno
 
-- **Přesun z zastaralých modelů (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** Oba modely `gpt-4.1` a `gpt-4.1-mini` jsou nyní zastaralé (oficiální datum ukončení je **14. října 2026**). Nahrazeny všechny odkazy v kurzu (dokumentace, `.env.example`, Python/.NET sešity a příklady) novým, nezastaralým modelem `gpt-5-mini`. Příklad směrování modelů v Lekci 16 zachovává kontrast malý/velký pomocí `gpt-5-nano` (malý) a `gpt-5-mini` (velký). Zahrnuté externí soubory ([15-browser-use/llms.txt](../../15-browser-use/llms.txt)), historický text GitHub Models a poznámky schopností dovednosti `azure-openai-to-responses` byly záměrně ponechány beze změny.
-- **Sešit předání v Lekci 14 byl migrován na stabilní API.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) nyní používá `agent_framework.orchestrations.HandoffBuilder` s `.with_start_agent(...)`, `HandoffAgentUserRequest.create_response(...)`, proudové zpracování založené na `event.type` a `FoundryChatClient` (nahrazující odstraněné symboly `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent` před verzí 1.0).
-- **Sešit s lidským zapojením v Lekci 14 byl migrován na stabilní API.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) nyní přerušuje přes `ctx.request_info(...)` + `@response_handler` (nahrazující odstraněné `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse`), staví s `WorkflowBuilder(start_executor=..., output_executors=[...])`, vede strukturovaný výstup skrze `default_options={"response_format": ...}`, a používá skriptovanou odpověď, takže sešit běží automaticky (bez blokujícího `input()`).
-- **Konfigurace prostředí** ([.env.example](../../.env.example)): změněny názvy nasazení modelů na `gpt-5-mini`; přidáno `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (směrování v Lekci 16) a dříve chybějící `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` (pro použití v prohlížeči v Lekci 15).
-- **Závislosti** ([requirements.txt](../../requirements.txt)): připnuty verze `agent-framework`, `agent-framework-foundry` a `agent-framework-openai` na `~=1.10.0` pro samosprávný, ověřený set (verze 1.11.0 obsahuje experimentální nekompatibilní změny v rozhraní používaném v těchto lekcích).
+- **Přechod od zastaralých modelů (`gpt-4.1` / `gpt-4.1-mini` → `gpt-5-mini`).** Modely `gpt-4.1` i `gpt-4.1-mini` jsou nyní zastaralé (zveřejněné datum vyřazení je **14. října 2026**). Všechny zmínky v kurzu (dokumentace, `.env.example`, poznámkové bloky a ukázky Python/.NET) byly nahrazeny nezastaralým modelem `gpt-5-mini`. Příklad směrování modelů v lekci 16 zachovává kontrast malého a velkého modelu pomocí `gpt-5-nano` (malý) a `gpt-5-mini` (velký). Dodané soubory třetích stran ([15-browser-use/llms.txt](../../15-browser-use/llms.txt)), historický text GitHub Models a poznámky o možnostech dovednosti `azure-openai-to-responses` zůstaly záměrně beze změny.
+- **Poznámkový blok pro předání v lekci 14 převeden na stabilní API.** [14-handoff.ipynb](./14-microsoft-agent-framework/code-samples/14-handoff.ipynb) nyní používá `agent_framework.orchestrations.HandoffBuilder` s `.with_start_agent(...)`, streamováním založeným na `HandoffAgentUserRequest.create_response(...)` a `event.type` a také `FoundryChatClient` (nahrazuje odebrané symboly `HandoffBuilder`/`ChatMessage`/`RequestInfoEvent` z verzí před 1.0).
+- **Poznámkový blok human-in-the-loop v lekci 14 převeden na stabilní API.** [14-human-loop.ipynb](./14-microsoft-agent-framework/code-samples/14-human-loop.ipynb) se nyní pozastaví pomocí `ctx.request_info(...)` + `@response_handler` (nahrazuje odebrané `RequestInfoExecutor` / `RequestInfoMessage` / `RequestResponse`), sestaví se pomocí `WorkflowBuilder(start_executor=..., output_executors=[...])`, zpracuje strukturovaný výstup prostřednictvím `default_options={"response_format": ...}` a používá naprogramovanou odpověď, aby se poznámkový blok spustil bez obsluhy (bez blokujícího `input()`).
+- **Konfigurace prostředí** ([.env.example](../../.env.example)): názvy nasazení modelů byly změněny na `gpt-5-mini`; byly přidány `AZURE_AI_SMALL_MODEL` / `AZURE_AI_LARGE_MODEL` (směrování v lekci 16) a dříve chybějící `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` (použití prohlížeče v lekci 15).
+- **Závislosti** ([requirements.txt](../../requirements.txt)): verze `agent-framework`, `agent-framework-foundry` a `agent-framework-openai` byly připnuty na `~=1.10.0`, aby vznikla vzájemně kompatibilní a ověřená sada (verze 1.11.0 obsahuje experimentální zásadní změny rozhraní, která tyto lekce používají).
 
 ### Poznámky a známá omezení
 
-- **Ověřeno vůči živému Microsoft Foundry.** Python sešity byly spuštěny bez uživatelského rozhraní pomocí `nbconvert` proti Microsoft Foundry projektu s modelem `gpt-5-mini` (a `gpt-5-nano` pro směrování v Lekci 16). Ve vašem vlastním projektu nasaďte ekvivalentní nezastaralé modely; sešity čtou název nasazení z `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
-- **Některé lekce stále vyžadují dodatečné zdroje.** Lekce 05 potřebuje Azure AI Search; workflow Lekce 08 Bing grounding (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) potřebuje Bing připojení a hostované nástroje Microsoft Foundry Agent Service; Lekce 13 (Cognee) a Lekce 17 (Foundry Local) potřebují vlastní runtime.
+- **Ověřeno oproti aktivní službě Microsoft Foundry.** Poznámkové bloky Pythonu byly spuštěny bez grafického rozhraní pomocí `nbconvert` oproti projektu Microsoft Foundry s využitím `gpt-5-mini` (a `gpt-5-nano` pro směrování v lekci 16). Ve vlastním projektu nasaďte odpovídající nezastaralé modely; poznámkové bloky načítají název nasazení z `AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`.
+- **Některé lekce stále vyžadují další prostředky.** Lekce 05 potřebuje Azure AI Search; pracovní postup s ukotvením v Bingu v lekci 08 (`04.python-agent-framework-workflow-aifoundry-condition.ipynb`) potřebuje připojení k Bingu a hostované nástroje Microsoft Foundry Agent Service; lekce 13 (Cognee) a lekce 17 (Foundry Local) potřebují vlastní běhová prostředí.
 
 ## [Vydáno] — 2026-07-13
 
-Toto vydání přidává dvě nové lekce, které uzavírají nasazovací oblouk — škálování agentů do Microsoft Foundry a zpět na jedno stanoviště — plus testovací pipeline, aktualizováno navigování kurzu, nové schopnosti pro studenty a aktualizované značkování.
+Toto vydání přidává dvě nové lekce, které završují část kurzu věnovanou nasazení — škálování agentů až na Microsoft Foundry a jejich zmenšení až na jedinou pracovní stanici — a také kanál testů smoke, aktualizovanou navigaci kurzem, nové dovednosti pro studenty a aktualizovanou značku.
 
 ### Přidáno
 
-- **Lekce 16 — Nasazení škálovatelných agentů s Microsoft Foundry.** Nová lekce [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) a spustitelný sešit [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) stavějící produkčního zákaznického podpůrného agenta (nástroje, RAG, paměť, směrování modelů, ukládání odpovědí, lidské schválení, brána hodnocení a OpenTelemetry tracing), s vývojovými/nasazovacími/runtime diagramy v Mermaid, kontrolou znalostí, zadáním a výzvou.
-- **Lekce 17 — Vytváření lokálních AI agentů pomocí Foundry Local a Qwen.** Nová lekce [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) a sešit [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) stavějící plně on-device inženýrského asistenta (volání funkcí Qwen přes Foundry Local, sandboxované nástroje pro soubory, lokální RAG s Chromou, volitelný lokální MCP), s diagramy pouze pro lokální provoz / lokální RAG / volání nástrojů, kontrolou znalostí, zadáním a výzvou.
-- **Testovací pipeline.** Nový workflow [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) a katalogy pro každou lekci v [tests/](./tests/README.md) pro nasaditelné agenty v Lekcích 01, 04, 05 a 16, s indexovým README mapujícím každý katalog na lekci a jméno hostovaného agenta. Lekce 16 získává sekci "Ověření nasazeného agenta pomocí smoke testů"; Lekce 01/04/05 získávají nepovinný indikátor smoke testů.
-- **Schopnosti studenta.** Nové dovednosti agentů v `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (zahrnující pokyny z lekcí 16 a 17) a [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (jak ověřit příklady v sešitech proti živému Microsoft Foundry / Azure OpenAI nasazení).
-- **Spouštěč ověření sešitů.** Nový skript [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1), který spustí každý Python sešit bez uživatelského rozhraní pomocí `nbconvert` a vypíše matici PASS/FAIL (a `results.json`). Automaticky detekuje kořen repozitáře a Python, ve výchozím nastavení vynechá nesešitové adresáře (`.venv`, `site-packages`, `translations`, zdroje šablon dovedností) a `.NET` sešity, a podporuje parametry `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet` a `-Python`.
-- **Navigace kurzu.** Přidány odkazy Předchozí/Následující lekce do lekcí 11–15 (dříve chyběly), takže celý kurz nyní řetězí 00 → 18 v obou směrech.
-- **Nové miniatury.** Miniatury lekcí pro Lekce 16 a 17, plus obnovený sociální obrázek repozitáře [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (nyní propagující dvě nové lekce a URL `aka.ms/ai-agents-beginners`).
-- **Závislosti** ([requirements.txt](../../requirements.txt)): přidány `foundry-local-sdk` a `chromadb` pro Lekci 17.
+- **Lekce 16 — Nasazování škálovatelných agentů pomocí Microsoft Foundry.** Nová lekce [16-deploying-scalable-agents/README.md](./16-deploying-scalable-agents/README.md) a spustitelný poznámkový blok [16-python-agent-framework.ipynb](./16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb) vytvářejí produkčního agenta zákaznické podpory (nástroje, RAG, paměť, směrování modelů, ukládání odpovědí do mezipaměti, schvalování člověkem, vyhodnocovací brána a trasování OpenTelemetry) a obsahují diagramy Mermaid pro vývoj, nasazení a běh, ověření znalostí, úkol a výzvu.
+- **Lekce 17 — Vytváření místních agentů AI pomocí Foundry Local a Qwen.** Nová lekce [17-creating-local-ai-agents/README.md](./17-creating-local-ai-agents/README.md) a poznámkový blok [17-local-agent-foundry-local.ipynb](./17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb) vytvářejí plně lokálního technického asistenta (volání funkcí Qwen přes Foundry Local, nástroje pro práci se soubory v izolovaném prostředí, místní RAG s Chroma a volitelný místní MCP) a obsahují diagramy pouze pro místní provoz, místní RAG a volání nástrojů, ověření znalostí, úkol a výzvu.
+- **Kanál testů smoke.** Nový pracovní postup [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) [.github/workflows/smoke-test.yml](../../.github/workflows/smoke-test.yml) spolu s katalogy pro jednotlivé lekce v [tests/](./tests/README.md) pro nasaditelné agenty v lekcích 01, 04, 05 a 16 a s indexovým souborem README, který propojuje každý katalog s příslušnou lekcí a názvem hostovaného agenta. Lekce 16 přidává část „Ověření nasazeného agenta pomocí testů smoke“; lekce 01/04/05 přidávají volitelný odkaz na testy smoke.
+- **Dovednosti pro studenty.** Nové Agent Skills v `.agents/skills/`: [deploying-scalable-agents](./.agents/skills/deploying-scalable-agents/SKILL.md), [local-ai-agents](./.agents/skills/local-ai-agents/SKILL.md) (obsahující pokyny z lekcí 16 a 17) a [testing-course-samples](./.agents/skills/testing-course-samples/SKILL.md) (jak ověřovat ukázky v poznámkových blocích oproti aktivnímu nastavení Microsoft Foundry / Azure OpenAI).
+- **Nástroj pro ověřování poznámkových bloků.** Nový [scripts/validate-notebooks.ps1](../../scripts/validate-notebooks.ps1) spouští každý poznámkový blok Pythonu bez grafického rozhraní pomocí `nbconvert` a vypisuje matici PASS/FAIL (a také `results.json`). Automaticky rozpozná kořenový adresář repozitáře a Python, ve výchozím nastavení vyloučí poznámkové bloky mimo kurz (`.venv`, `site-packages`, `translations`, prostředky šablon dovedností) a poznámkové bloky `.NET` a podporuje `-Filter`, `-Timeout`, `-List`, `-IncludeDotnet` a `-Python`.
+- **Navigace kurzem.** Do lekcí 11–15 byly přidány odkazy na předchozí a následující lekci (dříve chyběly), takže celý kurz propojuje lekce 00 → 18 oběma směry.
+- **Nové miniatury.** Miniatury lekcí 16 a 17 a aktualizovaný obrázek pro sociální sítě repozitáře [images/repo-thumbnailv3.png](./images/repo-thumbnailv3.png) (nyní propaguje dvě nové lekce a adresu URL `aka.ms/ai-agents-beginners`).
+- **Závislosti** ([requirements.txt](../../requirements.txt)): pro lekci 17 byly přidány `foundry-local-sdk` a `chromadb`.
 
 ### Změněno
 
-- **Hlavní tabulka lekcí v [README.md](./README.md)**: Lekce 16 a 17 nyní odkazují na svůj obsah (dříve "Brzy k dispozici"); obrázek repozitáře aktualizován na `repo-thumbnailv3.png`.
-- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**: přidány Lekce 16 a 17 do průvodce lekce po lekci a do učebních cest, a sekce "Ověření nasazených agentů pomocí smoke testů".
-- **[AGENTS.md](./AGENTS.md)**: aktualizován počet/popis lekcí (00–18), přidána sekce pro validaci smoke testů a přidány příklady pojmenování vzorků pro Lekce 16/17.
-- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**: odkaz "Předchozí lekce" nyní ukazuje na Lekci 17 (původně Lekce 15), tím se uzavírá řetězec.
-- **Standardizované odkazy na modely na nezastaralé modely.** Nahrazeny všechny odkazy `gpt-4o` / `gpt-4o-mini` v kurzu (dokumentace, `.env.example`, Python/.NET sešity a příklady) modelem `gpt-4.1-mini` — `gpt-4o` (všechny verze) bude ukončen v roce 2026. Příklad směrování modelů v Lekci 16 zachovává kontrast malý/velký pomocí `gpt-4.1-mini` (malý) a `gpt-4.1` (velký). Python sešity nyní vybírají model z proměnných prostředí (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`) místo pevného zadání názvu modelu.
+- **Tabulka lekcí v hlavním souboru [README.md](./README.md)**: lekce 16 a 17 nyní odkazují na svůj obsah (dříve „Již brzy“); obrázek repozitáře byl aktualizován na `repo-thumbnailv3.png`.
+- **[STUDY_GUIDE.md](./STUDY_GUIDE.md)**: lekce 16 a 17 byly přidány do průvodce jednotlivými lekcemi i studijních cest a byla přidána část „Ověřování nasazených agentů pomocí testů smoke“.
+- **[AGENTS.md](./AGENTS.md)**: aktualizován počet a popis lekcí (00–18), přidána část o ověřování pomocí testů smoke a příklady pojmenování ukázek pro lekce 16 a 17.
+- **[18-securing-ai-agents/README.md](./18-securing-ai-agents/README.md)**: odkaz „Předchozí lekce“ nyní vede na lekci 17 (dříve na lekci 15), čímž se uzavírá návaznost.
+- **Sjednocení odkazů na nezastaralé modely.** Všechny odkazy na `gpt-4o` / `gpt-4o-mini` napříč kurzem (dokumentace, `.env.example`, poznámkové bloky a ukázky pro Python/.NET) byly nahrazeny odkazy na `gpt-4.1-mini` — `gpt-4o` (všechny verze) bude v roce 2026 vyřazen. Příklad směrování modelů v lekci 16 zachovává rozlišení mezi/velkým modelem pomocí `gpt-4.1-mini` (malý) a `gpt-4.1` (velký). Poznámkové bloky pro Python nyní vybírají model z proměnných prostředí (`AZURE_AI_MODEL_DEPLOYMENT_NAME` / `AZURE_OPENAI_DEPLOYMENT`) namísto pevně zadaného názvu modelu.
 
 ### Poznámky a známá omezení
 
-- **Neprověřeno proti živému Azure.** Nové sešity lekcí jsou ukázkové příklady; spusťte a ověřte je proti vlastnímu prostředí Microsoft Foundry / Foundry Local. Smoke-test workflow vyžaduje nasazení lekčního agenta a konfiguraci Azure OIDC tajemství (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) s rolí **Azure AI User** na úrovni projektu Foundry.
-- **Lekce 17 je pouze lokální.** Nemá endpoint Foundry Responses, proto na ni smoke-test akce neplatí; ověřte ji spuštěním sešitu na svém pracovním stanovišti.
+- **Autorizace ověřovacího testu.** Nakonfigurujte tajné údaje Azure OIDC (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) a přiřaďte identitě úlohy roli **Foundry Agent Consumer** u každého cílového agenta nebo na úrovni projektu při testování více agentů. Identita workflow nepotřebuje vývojářskou roli **Foundry User** . Viz [tests/README.md](./tests/README.md).
+- **Lekce 17 je pouze lokální.** Nemá koncový bod Foundry Responses, takže se na ni akce ověřovacího testu nevztahuje; ověřte ji spuštěním poznámkového bloku na své pracovní stanici.
 
-## [Vydáno] — 2026-07-06
+## [Released] — 2026-07-06
 
-Toto vydání migruje kurz na **Azure OpenAI Responses API**, standardizuje názvy produktů na **Microsoft Foundry** a **Microsoft Agent Framework (MAF)**, ukončuje GitHub Models, aktualizuje verze SDK a přidává nový obsah o lokálních modelech a hostování jiných frameworků na Foundry.
+Toto vydání migruje kurz na **Azure OpenAI Responses API**, sjednocuje názvy produktů na **Microsoft Foundry** a **Microsoft Agent Framework (MAF)**, vyřazuje GitHub Models, aktualizuje verze SDK a přidává nový obsah o lokálních modelech a hostování dalších frameworků ve Foundry.
 
 ### Přidáno
 
-- **Migrační dovednost** — Nainstalovaná Agent Skill [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) (z [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) pod `.agents/skills/`, včetně jeho odkazů a skenovacího skriptu.
-- **Foundry Local (spouštění modelů lokálně na zařízení)** — Nová sekce "Alternativní poskytovatel: Foundry Local" v [00-course-setup/README.md](./00-course-setup/README.md), pokrývající instalaci (`winget` / `brew`), `foundry model run`, `foundry-local-sdk` a propojení `FoundryLocalManager` s Microsoft Agent Framework přes `OpenAIChatClient`.
-- **Hostování agentů LangChain / LangGraph na Microsoft Foundry** — Nová sekce v [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) plus spustitelný příklad [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) používající `langchain-azure-ai[hosting]` a `ResponsesHostServer` (protokol `/responses`), založený na [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
-- **Microsoft Project Opal** — Nová sekce "Reálný příklad: Microsoft Project Opal" v [15-browser-use/README.md](./15-browser-use/README.md) uvádějící Opal jako agenta pro podnikové počítačové použití a mapující ho na koncepty kurzu (lidské zapojení, důvěra/bezpečnost, plánování, Dovednosti).
-- **Druhý Python příklad k Lekci 02** — Přidán [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (viz "Změněno" — migrováno ze starého Semantic Kernel sešitu) a propojen v README lekce.
-- Přidána sekce "Models and Providers" do [STUDY_GUIDE.md](./STUDY_GUIDE.md).
+- **Migrační dovednost** — Nainstalována dovednost agenta [`azure-openai-to-responses`](./.agents/skills/azure-openai-to-responses/SKILL.md) Agent Skill (z [Azure-Samples/azure-openai-to-responses](https://github.com/Azure-Samples/azure-openai-to-responses)) do `.agents/skills/`, včetně jejích referenčních materiálů a skenovacího skriptu.
+- **Foundry Local (spouštění modelů na zařízení)** — Nová část „Alternativní poskytovatel: Foundry Local“ v [00-course-setup/README.md](./00-course-setup/README.md) popisuje instalaci (`winget` / `brew`), `foundry model run`, `foundry-local-sdk`a propojení `FoundryLocalManager` s Microsoft Agent Framework pomocí `OpenAIChatClient`.
+- **Hostování agentů LangChain / LangGraph v Microsoft Foundry** — Nová část v [14-microsoft-agent-framework/README.md](./14-microsoft-agent-framework/README.md) a spustitelná ukázka [14-langchain-hosted-agent.py](../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) používající `langchain-azure-ai[hosting]` a `ResponsesHostServer` (protokol `/responses` pro komunikaci), na základě [Microsoft Learn](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+- **Microsoft Project Opal** — Nová část „Příklad z praxe: Microsoft Project Opal“ v [15-browser-use/README.md](./15-browser-use/README.md) představuje Opal jako podnikového agenta pro ovládání počítače a propojuje jej s koncepty kurzu (člověk v rozhodovacím procesu, důvěra/zabezpečení, plánování, dovednosti).
+- **Druhá ukázka pro Python v lekci 02** — Přidán [02-python-agent-framework-azure-openai.ipynb](./02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) (viz „Změněno“ — migrováno z původního poznámkového bloku Semantic Kernel) a odkaz na něj v souboru README lekce.
+- **Modely a poskytovatelé** — část přidána do [STUDY_GUIDE.md](./STUDY_GUIDE.md).
 
 ### Změněno
 
-- **Chat Completions → Responses API (Python).** Příklady, které volaly model přímo, byly migrovány z Chat Completions na Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`), s využitím `OpenAI` klienta proti stabilnímu Azure OpenAI `/openai/v1/` endpointu (bez `api_version`). Ovlivněné příklady zahrnují:
+- **Chat Completions → Responses API (Python).** Ukázky, které volaly model přímo, byly migrovány z Chat Completions na Responses API (`client.responses.create(input=..., store=False)`, `resp.output_text`)pomocí `OpenAI` klienta a stabilního koncového bodu Azure OpenAI `/openai/v1/` pro připojení (bez `api_version`). Mezi dotčené ukázky patří:
   - [06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb](./06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb)
   - [06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb](./06-building-trustworthy-agents/code_samples/06-human-in-the-loop.ipynb)
-  - [04-tool-use/README.md](./04-tool-use/README.md) — kompletní průvodce funkčním voláním (schéma nástrojů převedeno na formát Responses, výsledky nástrojů vráceny jako `function_call_output`, `max_output_tokens` atd.).
-
-- **GitHub Models → Azure OpenAI.** GitHub Models je zastaralý (ukončení **červenec 2026**) a nepodporuje Responses API. Všechny cesty kódu GitHub Models byly převedeny na Azure OpenAI / Microsoft Foundry v ukázkách pro Python a .NET:
-  - Python: poznámkové bloky workflow Lesson 08 (`01`–`03`), Lesson 14 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
-  - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` + doprovodné `.md` dokumenty a poznámkové bloky/`.md` workflow Lesson 08 dotNET (`01`–`03`) nyní používají `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` s `AzureCliCredential`.
+  - [04-tool-use/README.md](./04-tool-use/README.md) — kompletní průvodce voláním funkcí (schéma nástroje převedeno na plochý formát Responses, výsledky nástrojů vraceny jako `function_call_output`, `max_output_tokens`atd.).
+- **GitHub Models → Azure OpenAI.** GitHub Models je zastaralý (vyřazení v **červenci 2026**) a nepodporuje Responses API. Všechny části kódu používající GitHub Models byly převedeny na Azure OpenAI / Microsoft Foundry v ukázkách pro Python a .NET:
+  - Python: poznámkové bloky workflow v lekci 08 (`01`–`03`), lekce 14 (`14-handoff`, `14-human-loop`, `hotel_booking_workflow_sample.py`).
+  - .NET: `01`–`04`, `07`, `08` `*-dotnet-agent-framework.cs` + související `.md` dokumentace a poznámkové bloky workflow dotNET v lekci 08/`.md` (`01`–`03`) nyní používají `AzureOpenAIClient(...).GetOpenAIResponseClient(deployment).CreateAIAgent(...)` s `AzureCliCredential`.
 - **Semantic Kernel → Microsoft Agent Framework.** Původní `02-semantic-kernel.ipynb` byl přepsán pro použití Microsoft Agent Framework s Azure OpenAI (Responses API) a přejmenován na `02-python-agent-framework-azure-openai.ipynb`.
-- **Standardizováno na `FoundryChatClient` + `as_agent`.** Kód README a poznámkových bloků, který odkazoval na `AzureAIProjectAgentProvider`, byl standardizován na kanonický vzor použitý v Lesson 01 a vlastních ukázkách frameworku: `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` s `provider.as_agent(...)`. Aktualizováno v README a poznámkových blocích lekcí 02–14 (např. paměť Lesson 13, všechny poznámkové bloky Lesson 14, `11-agentic-protocols/code_samples/github-mcp/app.py`).
-- **Pojmenování produktu.** Přejmenováno napříč anglickým obsahem:
-  - "Azure AI Foundry" / "Azure AI Studio" → **Microsoft Foundry**
-  - "Azure AI Agent Service" → **Microsoft Foundry Agent Service**
-  - (Beze změny: "Azure OpenAI", "Azure AI Search", "Azure AI Inference" a názvy proměnných prostředí.)
+- **Sjednocení na `FoundryChatClient` + `as_agent`.** Kód v souborech README a poznámkových blocích, který odkazoval na `AzureAIProjectAgentProvider` byl sjednocen podle kanonického vzoru používaného v lekci 01 a ve vlastních ukázkách frameworku: `FoundryChatClient(project_endpoint=..., model=..., credential=AzureCliCredential())` s `provider.as_agent(...)`. Aktualizováno v souborech README a poznámkových blocích lekcí 02–14 (např. paměť v lekci 13, všechny poznámkové bloky lekce 14, `11-agentic-protocols/code_samples/github-mcp/app.py`).
+- **Názvy produktů.** Přejmenováno v celém anglickém obsahu:
+  - „Azure AI Foundry“ / „Azure AI Studio“ → **Microsoft Foundry**
+  - „Azure AI Agent Service“ → **Microsoft Foundry Agent Service**
+  - (Beze změny: „Azure OpenAI“, „Azure AI Search“, „Azure AI Inference“ a názvy proměnných prostředí.)
 - **Závislosti** ([requirements.txt](../../requirements.txt)):
-  - Stanoveny verze `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0`.
-  - Stanovena verze `openai>=1.108.1` (minimálně pro Responses API).
-  - Odebrán `azure-ai-inference` (byl používán pouze ve zmigrovaných ukázkách GitHub Models).
-- **Konfigurace prostředí** ([.env.example](../../.env.example)): odstraněny proměnné GitHub Models (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`); přidány `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT` a volitelně `AZURE_OPENAI_API_KEY`; aktualizováno pojmenování na Microsoft Foundry.
-- **Dokumentace** — aktualizovány [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md) a [STUDY_GUIDE.md](./STUDY_GUIDE.md) dle výše uvedeného (nastavení env proměnných, ověřovací útržek, doporučení poskytovatele, pojmenování).
+  - Pevně nastavena verze `agent-framework>=1.10.0`, `agent-framework-foundry>=1.10.0`, `agent-framework-openai>=1.10.0`.
+  - Pevně nastavena verze `openai>=1.108.1` (minimum pro Responses API).
+  - Odebráno `azure-ai-inference` (používalo se pouze v migrovaných ukázkách GitHub Models).
+- **Konfigurace prostředí** ([.env.example](../../.env.example)): odebrány proměnné GitHub Models (`GITHUB_TOKEN`, `GITHUB_ENDPOINT`, `GITHUB_MODEL_ID`); přidány `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`a volitelná proměnná `AZURE_OPENAI_API_KEY`; název aktualizován na Microsoft Foundry.
+- **Dokumentace** — Aktualizovány [00-course-setup/README.md](./00-course-setup/README.md), [AGENTS.md](./AGENTS.md), [README.md](./README.md)a [STUDY_GUIDE.md](./STUDY_GUIDE.md) v souvislosti s výše uvedenými změnami (proměnné prostředí pro nastavení, ověřovací úryvek kódu, pokyny k poskytovatelům, názvy).
 
-### Odstraněno
+### Odebráno
 
-- Krok zařazení GitHub Models a proměnné prostředí z instalačních dokumentů (nahrazeno Azure OpenAI / Microsoft Foundry).
+- Postup zprovoznění GitHub Models a proměnné prostředí z dokumentace k nastavení (nahrazeno Azure OpenAI / Microsoft Foundry).
 
-### Zabezpečení / Soukromí (vyčištění veřejného sdílení)
+### Zabezpečení / Ochrana soukromí (úpravy před veřejným sdílením)
 
-- Vyčištěny výstupy z Jupyter poznámkových bloků, které odhalovaly skutečné **ID Azure předplatného**, názvy resource-groups / zdrojů a Bing connection ID, a také vývojářské **místní cesty k souborům a uživatelská jména**, ve:
+- Vymazány výstupy spuštění poznámkových bloků Jupyter, které obsahovaly skutečné **ID předplatného Azure**, názvy skupin prostředků / prostředků a ID připojení Bing, a také vývojářské **lokální cesty k souborům a uživatelská jména**, v:
   - `08-multi-agent/code_samples/workflows-agent-framework/dotNET/04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb`
   - `08-multi-agent/code_samples/workflows-agent-framework/python/04.python-agent-framework-workflow-aifoundry-condition.ipynb`
   - `15-browser-use/15-browser-user.ipynb`
-- Ověřeno, že v sledovaném anglickém obsahu nezůstaly žádné API klíče, tokeny, ID předplatného ani osobní cesty (ze zbytků `GITHUB_TOKEN` jsou token GitHub Actions v pracovních postupech a GitHub MCP server PAT v nastavení Lekce 11 — oba legitimní a nesouvisející s GitHub Models).
+- Ověřeno, že ve sledovaném anglickém obsahu nezůstaly žádné klíče API, tokeny, ID předplatného ani osobní cesty (zbývající odkazy na `GITHUB_TOKEN` jsou token GitHub Actions ve workflows a PAT serveru GitHub MCP v nastavení lekce 11 — oba jsou legitimní a nesouvisejí s GitHub Models).
 
 ### Poznámky a známá omezení
 
-- **Nespouštěno/nesestavováno.** Jedná se o vzdělávací ukázky aktualizované pro správnost API/pojmenování; nebyly prováděny vůči živým Azure zdrojům a .NET ukázky v tomto prostředí nesestaveny. Ověřte na vlastní nasazení Microsoft Foundry / Azure OpenAI.
-- **Nasazení modelu musí podporovat Responses API.** Použijte nasazení jako `gpt-4.1-mini`, `gpt-4.1` nebo model `gpt-5.x`. Starší modely podporují základní funkcionalitu Responses, ale nikoli všechny funkce.
-- **Verze agent-frameworku.** Ukázky cílí na nejnovější MAF (`>=1.10.0`). Kanonické volání pro tvorbu agenta je `client.as_agent(...)`; API bylo ověřeno podle zveřejněné dokumentace frameworku a nainstalované sestavení. Pokud připnete jinou verzi, ověřte dostupnost metody (`as_agent` vs `create_agent`).
-- **Workflow poznámkový blok Lesson 08 04** záměrně zachovává `AzureAIAgentClient` (z `agent-framework-azure-ai`), protože používá nástroje hostované Microsoft Foundry Agent Service (Bing grounding, code interpreter); již je založený na Responses.
-- **.NET výchozí nasazení.** Dvě ukázky workflow Lesson 08 dotNET dříve pevně kódovaly konkrétní model; nyní defaultně používají `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`). Pokud ukázka spoléhá na multimodální/vizuální vstup, nastavte `AZURE_OPENAI_DEPLOYMENT` na vhodný model.
-- **Foundry Local** vystavuje OpenAI-kompatibilní endpoint **Chat Completions** a je určen pro lokální vývoj; pro plnou funkcionalitu Responses API použijte Azure OpenAI / Microsoft Foundry.
+- **Nespuštěno/nezkompilováno.** Jde o výukové ukázky aktualizované kvůli správnosti API/názvů; nebyly spuštěny proti skutečným prostředkům Azure a ukázky pro .NET nebyly v tomto prostředí zkompilovány. Ověřte je proti vlastnímu nasazení Microsoft Foundry / Azure OpenAI.
+- **Nasazení modelu musí podporovat Responses API.** Použijte nasazení, například `gpt-4.1-mini`, `gpt-4.1`nebo model `gpt-5.x` . Starší modely podporují základní funkce Responses, ale ne všechny možnosti.
+- **Verze frameworku pro agenty.** Ukázky jsou určeny pro nejnovější MAF (`>=1.10.0`). Kanonické volání pro vytvoření agenta je `client.as_agent(...)`; API byla ověřena podle zveřejněné dokumentace frameworku a nainstalovaného sestavení. Pokud pevně nastavíte jinou verzi, ověřte dostupnost metod (`as_agent` oproti `create_agent`).
+- **Poznámkový blok workflow 04 v lekci 08** záměrně zachovává `AzureAIAgentClient` (z `agent-framework-azure-ai`) protože používá hostované nástroje Microsoft Foundry Agent Service (uzemnění pomocí Bingu, interpret kódu); již je založen na Responses.
+- **.NET – výchozí nasazení.** Dvě ukázky workflow dotNET v lekci 08 dříve obsahovaly pevně zadaný konkrétní model; nyní jako výchozí používají `AZURE_OPENAI_DEPLOYMENT` (`gpt-4.1-mini`). Pokud ukázka využívá multimodální/obrazový vstup, nastavte `AZURE_OPENAI_DEPLOYMENT` na vhodný model.
+- **Foundry Local** poskytuje koncový bod kompatibilní s OpenAI pro **Chat Completions** a je určen pro lokální vývoj; pro úplnou sadu funkcí Responses API použijte Azure OpenAI / Microsoft Foundry.
 
 ---
 

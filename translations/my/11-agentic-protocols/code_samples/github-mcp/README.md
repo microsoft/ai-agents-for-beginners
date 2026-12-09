@@ -1,22 +1,35 @@
-# Github MCP Server Example
+# Github MCP Server ဥပမာ
 
 ## ဖော်ပြချက်
 
-ဤသည်ကို Microsoft Reactor မှ ဧည့်ခံပွဲဖြစ်သည့် AI Agents Hackathon အတွက် ဖန်တီးထားသော ဒေမိုတစ်ခုဖြစ်သည်။
+ဤသရုပ်ပြကို Microsoft Reactor မှ ကျင်းပသော AI Agents Hackathon အတွက် ဖန်တီးခဲ့သည်။
 
-ဤကိရိယာများကို အသုံးပြုပြီး အသုံးပြုသူ၏ Github repos အပေါ် မူတည်၍ hackathon ပရောဂျက်များကို အကြံပြုရန် သုံးသည်။ ဤသည်ကို အောက်ပါအတိုင်း လုပ်ဆောင်သည်။
+ဤကိရိယာများကို အသုံးပြုသူ၏ Github repository များအပေါ် အခြေခံ၍ hackathon ပရောဂျက်များကို အကြံပြုရန် အသုံးပြုသည်။
+ဤသို့ လုပ်ဆောင်သည်-
 
-1. **Github Agent** - Github MCP Server ကို အသုံးပြုပြီး repos များနှင့် ထို repos များဆိုင်ရာ သတင်းအချက်အလက်များကို ရယူသည်။
-2. **Hackathon Agent** - Github Agent မှ ပေးပို့သော ဒေတာကို ယူပြီး၊ အသုံးပြုသူ၏ project များ၊ အသုံးပြုသည့် ဘာသာစကားများနှင့် AI Agents hackathon အတွက် project track များကို အခြေခံ၍ ဖန်တီးမှုဆိုင်ရာ hackathon project အကြံအစည်များကို ထုတ်ပေးသည်။
-3. **Events Agent** - Hackathon Agent ၏ အကြံပြုချက်များအပေါ် အခြေခံကာ Events Agent သည် AI Agent Hackathon စီးရီးမှ သက်ဆိုင်ရာ ပွဲများကို အကြံပြုပါမည်။
+1. **Github Agent** - repository များနှင့် ၎င်းတို့အကြောင်း အချက်အလက်များကို ရယူရန် Github MCP Server ကို အသုံးပြုသည်။
+2. **Hackathon Agent** - Github Agent ထံမှ ဒေတာများကို ရယူပြီး ပရောဂျက်များ၊ အသုံးပြုသူ အသုံးပြုသည့် ပရိုဂရမ်းမင်းဘာသာစကားများနှင့် AI Agents hackathon အတွက် ပရောဂျက်ခေါင်းစဉ်များအပေါ် အခြေခံ၍ ဖန်တီးမှုရှိသော hackathon ပရောဂျက် စိတ်ကူးများကို ဖော်ထုတ်သည်။
+3. **Events Agent** - hackathon agent ၏ အကြံပြုချက်အပေါ် အခြေခံ၍ AI Agent Hackathon စီးရီးမှ သက်ဆိုင်ရာ ပွဲများကို events agent က အကြံပြုမည်။
+## ကုဒ်ကို လုပ်ဆောင်ခြင်း
 
-## ကုဒ်ကို လည်ပတ်ခြင်း
+### လိုအပ်သော dependency များကို ထည့်သွင်းခြင်း
 
-### ပတ်ဝန်းကျင် အပြင်အဆင် (Environment Variables)
+ဤရွေးချယ်နိုင်သော Chainlit UI သည် Chainlit ၏ built-in MCP integration ကို အသုံးပြုသည်။ Chainlit
+2.12.0 တွင် လက်ရှိ `mcp<2` လိုအပ်သော်လည်း၊ သင်ခန်းစာရှိ အခြား MCP နမူနာများတွင်
+MCP SDK 2.3.0 ကို အသုံးပြုသည်။ ဤသရုပ်ပြကို သီးခြား virtual environment တွင် ထားပါ-
 
-ဒီ ဒေမိုတွင် Microsoft Agent Framework၊ Azure OpenAI Service၊ Github MCP Server နှင့် Azure AI Search များကို အသုံးပြုထားသည်။
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-ဤကိရိယာများကို အသုံးပြုရန် သင့်တွင် သင့်လျော်သော ပတ်ဝန်းကျင် အပြင်အဆင်များ သတ်မှတ်ထားသောကြောင်း အတည်ပြုပါ။
+### ပတ်ဝန်းကျင် ကိန်းရှင်များ
+
+ဤသရုပ်ပြတွင် Microsoft Agent Framework၊ Azure OpenAI Service၊ Github MCP Server နှင့် Azure AI Search ကို အသုံးပြုသည်။
+
+ဤကိရိယာများကို အသုံးပြုနိုင်ရန် သင့်တွင် သင့်လျော်သော ပတ်ဝန်းကျင် ကိန်းရှင်များ သတ်မှတ်ထားကြောင်း သေချာပါစေ-
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -25,45 +38,45 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## Chainlit Server လည်ပတ်ခြင်း
+## Chainlit Server ကို လုပ်ဆောင်ခြင်း
 
-MCP server ထံ ဆက်သွယ်ရန် ဤဒေမိုတွင် chat အင်တာဖေ့စ်အဖြစ် Chainlit ကို အသုံးပြုထားသည်။
+MCP server သို့ ချိတ်ဆက်ရန် ဤသရုပ်ပြတွင် Chainlit ကို chat interface အဖြစ် အသုံးပြုသည်။
 
-server ကို လည်ပတ်ရန် terminal မှာ အောက်ပါ command ကို အသုံးပြုပါ။
+server ကို လုပ်ဆောင်ရန် သင့် terminal တွင် အောက်ပါ command ကို အသုံးပြုပါ-
 
 ```bash
 chainlit run app.py -w
 ```
 
-ဒါက သင့် Chainlit server ကို `localhost:8000` တွင် စတားပြီး သင့် Azure AI Search Index ကို `event-descriptions.md` အကြောင်းအရာဖြင့် ဖြည့်စွက်ပေးမည်ဖြစ်သည်။
+၎င်းသည် သင်၏ Chainlit server ကို `localhost:8000` တွင် စတင်ပေးမည်ဖြစ်ပြီး သင်၏ Azure AI Search Index ကို `event-descriptions.md` အကြောင်းအရာဖြင့် ဖြည့်သွင်းပေးမည်ဖြစ်သည်။
 
-## MCP Server ထံ ဆက်သွယ်ခြင်း
+## MCP Server သို့ ချိတ်ဆက်ခြင်း
 
-Github MCP Server သို့ ဆက်သွယ်ရန်၊ "plug" အိုင်ကွန်ကို "သင်၏မက်ဆေ့ခ််ကို ဤနေရာတွင် ရိုက်ထည့်ပါ.." ချက်ဘောက်အောက်မှ ရွေးပါ:
+Github MCP Server သို့ ချိတ်ဆက်ရန် chat box "Type your message here.." အောက်ရှိ "plug" icon ကို ရွေးပါ-
 
-![MCP ချိတ်ဆက်ခြင်း](../../../../../translated_images/my/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![MCP ချိတ်ဆက်ရန်](../../../../../translated_images/my/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-ယင်းနေရာမှ "MCP ချိတ်ဆက်ပါ" ကို နှိပ်၍ Github MCP Server သို့ ဆက်သွယ်ရန် command ကို ထည့်ပါ။
+ထို့နောက် Github MCP Server သို့ ချိတ်ဆက်ရန် command ကို ထည့်ရန် "Connect an MCP" ကို နှိပ်နိုင်သည်-
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Replace "[YOUR PERSONAL ACCESS TOKEN]" with your actual Personal Access Token. 
+"[YOUR PERSONAL ACCESS TOKEN]" ကို သင်၏ အမှန်တကယ် Personal Access Token ဖြင့် အစားထိုးပါ။
 
-ချိတ်ဆက်ပြီးနောက် plug အိုင်ကွန်အနီးတွင် (1) ကို မြင်ရမည်ဖြစ်ပြီး ၎င်းချိတ်ဆက်ပြီးဖြစ်ကြောင်း အတည်ပြုပါလိမ့်မည်။ မမြင်ရပါက `chainlit run app.py -w` ဖြင့် chainlit server ကို ပြန်စက်ထိန်းဖွင့်ကြည့်ပါ။
+ချိတ်ဆက်ပြီးနောက် ချိတ်ဆက်ထားကြောင်း အတည်ပြုရန် plug icon ဘေးတွင် (1) ကို တွေ့ရပါမည်။ မတွေ့ပါက `chainlit run app.py -w` ဖြင့် chainlit server ကို ပြန်လည်စတင်ကြည့်ပါ။
 
-## ဒေမိုကို အသုံးပြုခြင်း
+## သရုပ်ပြကို အသုံးပြုခြင်း
 
-hackathon project များအကြံပြုရန် agent workflow ကို စတင်ရန်၊ အောက်ပါကဲ့သို့ မက်ဆေ့ခ်် တစ်ခု ရိုက်ထည့်နိုင်သည်။ 
+hackathon ပရောဂျက်များကို အကြံပြုသည့် agent workflow ကို စတင်ရန် အောက်ပါကဲ့သို့ မက်ဆေ့ချ်တစ်ခု ရိုက်ထည့်နိုင်သည်-
 
-"Github user koreyspace အတွက် hackathon project များ အကြံပြုပါ"
+"Github အသုံးပြုသူ koreyspace အတွက် hackathon ပရောဂျက်များကို အကြံပြုပါ"
 
-Router Agent သည် သင့်တောင်းဆိုချက်ကို ဖြတ်သန်းစစ်ဆေးပြီး သင့်တောင်းဆိုမှုကို ကိုင်တွယ်ရန် အထိရောက်ဆုံးသော agent တွေ (GitHub, Hackathon, နှင့် Events) ပေါင်းစပ်မှုကို ဆုံးဖြတ်ပေးမည်။ အဆိုပါ agent များသည် GitHub repository သုံးသပ်ချက်၊ project ဖန်တီးမှု အတွေးများနှင့် သက်ဆိုင်ရာ နည်းပညာပွဲများအပေါ် အခြေခံ၍ တိကျစုံလင်သော အကြံပြုချက်များကို ပံ့ပိုးပေးမည်။
+Router Agent သည် သင့်တောင်းဆိုချက်ကို ဆန်းစစ်ပြီး သင့်မေးမြန်းချက်ကို ကိုင်တွယ်ရန် မည်သည့် agent များ (GitHub၊ Hackathon နှင့် Events) ပေါင်းစပ်မှုက အသင့်တော်ဆုံးဖြစ်သည်ကို ဆုံးဖြတ်မည်။ GitHub repository ခွဲခြမ်းစိတ်ဖြာမှု၊ ပရောဂျက်စိတ်ကူး ဖော်ထုတ်မှုနှင့် သက်ဆိုင်ရာ နည်းပညာပွဲများအပေါ် အခြေခံ၍ ပြည့်စုံသော အကြံပြုချက်များ ပေးရန် agent များ အတူတကွ လုပ်ဆောင်သည်။
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-သတိပေးချက်:
-ဒီစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုကို ကြိုးစားသော်လည်း အလိုအလျှောက် ပြုလုပ်သော ဘာသာပြန်ချက်များတွင် အမှားများ သို့မဟုတ် မှန်ကန်မှုချို့ယွင်းချက်များ ပါရှိနိုင်ကြောင်း သိရှိထားရပါသည်။ မူလစာတမ်းကို မူလဘာသာဖြင့်ရှိသော ခုခံအချက်အလက်အဖြစ် သတ်မှတ်၍ ကိုးကားသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်ကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုရာမှ ဖြစ်ပေါ်သည့် နားလည်မှုမှားယွင်းမှုများ သို့မဟုတ် အဓိပ္ပာယ်လွဲများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

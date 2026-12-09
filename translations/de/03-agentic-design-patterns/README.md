@@ -1,106 +1,108 @@
-[![Wie man gute KI-Agenten entwirft](../../../translated_images/de/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![So entwirfst du gute KI-Agenten](../../../translated_images/de/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Klicken Sie auf das obige Bild, um das Video zu dieser Lektion anzusehen)_
-# Prinzipien des agentischen Designs für KI
+> _(Klicke auf das Bild oben, um das Video zu dieser Lektion anzusehen)_
+# Prinzipien für agentisches KI-Design
 
 ## Einführung
 
-Es gibt viele Möglichkeiten, über den Aufbau von agentischen KI-Systemen nachzudenken. Da Mehrdeutigkeit eine Eigenschaft und kein Fehler im Design von generativer KI ist, fällt es Ingenieuren manchmal schwer, überhaupt einen Anfang zu finden. Wir haben eine Reihe von menschenzentrierten UX-Designprinzipien entwickelt, die Entwicklern ermöglichen, kundenorientierte agentische Systeme zu erstellen, um ihre Geschäftsanforderungen zu erfüllen. Diese Designprinzipien sind keine vorschreibende Architektur, sondern ein Ausgangspunkt für Teams, die agentische Erlebnisse definieren und aufbauen.
+Es gibt viele Möglichkeiten, über den Aufbau agentischer KI-Systeme nachzudenken. Da Mehrdeutigkeit beim Design generativer KI ein Merkmal und kein Fehler ist, fällt es Entwickler*innen manchmal schwer herauszufinden, wo sie überhaupt anfangen sollen. Wir haben eine Reihe menschenzentrierter UX-Designprinzipien entwickelt, die Entwickler*innen dabei helfen, kundenorientierte agentische Systeme zu entwickeln, die ihren geschäftlichen Anforderungen gerecht werden. Diese Designprinzipien sind keine präskriptive Architektur, sondern vielmehr ein Ausgangspunkt für Teams, die Agentenerlebnisse definieren und entwickeln.
 
-Generell sollten Agenten:
+Im Allgemeinen sollten Agenten:
 
-- Menschliche Fähigkeiten erweitern und skalieren (Brainstorming, Problemlösung, Automatisierung usw.)
-- Wissenslücken schließen (mich in Wissensbereiche einarbeiten, Übersetzungen usw.)
-- Zusammenarbeit auf die Weise erleichtern und unterstützen, wie wir als Einzelne am liebsten mit anderen arbeiten
-- Uns zu besseren Versionen unserer selbst machen (z. B. Lebensberater/Aufgabenmanager, uns helfen, emotionale Regulierung und Achtsamkeit zu erlernen, Resilienz aufzubauen usw.)
+- menschliche Fähigkeiten erweitern und skalieren (Brainstorming, Problemlösung, Automatisierung usw.)
+- Wissenslücken schließen (mich in Wissensgebiete einführen, Übersetzungen usw.)
+- Zusammenarbeit erleichtern und auf die Weise unterstützen, wie wir als Einzelne am liebsten mit anderen zusammenarbeiten
+- uns zu besseren Versionen unserer selbst machen (z. B. als Lebenscoach/Aufgabenmeister, indem sie uns helfen, Fähigkeiten zur Emotionsregulation und Achtsamkeit zu erlernen, Resilienz aufzubauen usw.)
 
-## Diese Lektion behandelt
+## In dieser Lektion geht es um
 
-- Was die Prinzipien des agentischen Designs sind
-- Welche Richtlinien beim Umsetzen dieser Designprinzipien zu beachten sind
-- Beispiele für die Anwendung der Designprinzipien
+- Was sind die Prinzipien für agentisches Design?
+- Welche Richtlinien sollten bei der Umsetzung dieser Designprinzipien befolgt werden?
+- Welche Beispiele gibt es für die Anwendung der Designprinzipien?
 
 ## Lernziele
 
-Nach Abschluss dieser Lektion werden Sie in der Lage sein:
+Nach Abschluss dieser Lektion kannst du:
 
-1. Erklären, was die Prinzipien des agentischen Designs sind
-2. Die Richtlinien für die Nutzung der Prinzipien des agentischen Designs erläutern
-3. Verstehen, wie man einen Agenten unter Verwendung der Prinzipien des agentischen Designs baut
+1. erklären, was die Prinzipien für agentisches Design sind
+2. die Richtlinien für die Anwendung der Prinzipien für agentisches Design erklären
+3. verstehen, wie sich ein Agent mithilfe der Prinzipien für agentisches Design entwickeln lässt
 
-## Die Prinzipien des agentischen Designs
+## Die Prinzipien für agentisches Design
 
-![Prinzipien des agentischen Designs](../../../translated_images/de/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Prinzipien für agentisches Design](../../../translated_images/de/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
 ### Agent (Raum)
 
-Dies ist die Umgebung, in der der Agent arbeitet. Diese Prinzipien bestimmen, wie wir Agenten für den Einsatz in physischen und digitalen Welten entwerfen.
+Dies ist die Umgebung, in der der Agent arbeitet. Diese Prinzipien geben vor, wie wir Agenten für den Einsatz in physischen und digitalen Welten gestalten.
 
-- **Verbinden, nicht ersetzen** – helfen, Menschen mit anderen Menschen, Ereignissen und umsetzbarem Wissen zu verbinden, um Zusammenarbeit und Vernetzung zu ermöglichen.
-- Agenten helfen, Ereignisse, Wissen und Menschen zu verbinden.
-- Agenten bringen Menschen näher zusammen. Sie sind nicht dafür geschaffen, Menschen zu ersetzen oder herabzusetzen.
-- **Leicht zugänglich, aber gelegentlich unsichtbar** – Der Agent arbeitet weitgehend im Hintergrund und signalisiert uns nur, wenn es relevant und angemessen ist.
-  - Der Agent ist für autorisierte Nutzer auf jedem Gerät oder jeder Plattform leicht auffindbar und zugänglich.
-  - Der Agent unterstützt multimodale Eingaben und Ausgaben (Ton, Stimme, Text usw.).
-  - Der Agent kann nahtlos zwischen Vorder- und Hintergrund wechseln; zwischen proaktiv und reaktiv, abhängig von der Wahrnehmung der Bedürfnisse des Nutzers.
-  - Der Agent kann unsichtbar operieren, doch sein Hintergrundprozesspfad und die Zusammenarbeit mit anderen Agenten sind für den Nutzer transparent und kontrollierbar.
+- **Verbinden statt verdrängen** – Menschen mit anderen Menschen, Ereignissen und umsetzbarem Wissen zusammenbringen, um Zusammenarbeit und Vernetzung zu ermöglichen.
+- Agenten helfen dabei, Ereignisse, Wissen und Menschen miteinander zu verbinden.
+- Agenten bringen Menschen einander näher. Sie sind nicht dafür gedacht, Menschen zu ersetzen oder herabzuwürdigen.
+- **Leicht zugänglich und dennoch gelegentlich unsichtbar** – der Agent arbeitet weitgehend im Hintergrund und gibt uns nur dann einen Hinweis, wenn dies relevant und angemessen ist.
+  - Der Agent ist für autorisierte Benutzer*innen auf jedem Gerät und jeder Plattform leicht auffindbar und zugänglich.
+  - Der Agent unterstützt multimodale Eingaben und Ausgaben (Ton, Sprache, Text usw.).
+  - Der Agent kann nahtlos zwischen Vorder- und Hintergrund sowie je nach Erkennung der Bedürfnisse der Benutzer*innen zwischen proaktivem und reaktivem Verhalten wechseln.
+  - Der Agent kann unsichtbar arbeiten, doch sein Hintergrundprozess und seine Zusammenarbeit mit anderen Agenten sind für die Benutzer*innen transparent und steuerbar.
 
 ### Agent (Zeit)
 
-So arbeitet der Agent über die Zeit. Diese Prinzipien bestimmen, wie wir Agenten gestalten, die mit Vergangenheit, Gegenwart und Zukunft interagieren.
+So arbeitet der Agent im Zeitverlauf. Diese Prinzipien geben vor, wie wir Agenten gestalten, die mit Vergangenheit, Gegenwart und Zukunft interagieren.
 
-- **Vergangenheit**: Reflektion über die Geschichte, die sowohl Zustand als auch Kontext umfasst.
-  - Der Agent liefert relevantete Ergebnisse basierend auf der Analyse umfangreicherer historischer Daten, die über das Ereignis, die Personen oder Zustände hinausgehen.
-  - Der Agent stellt Verbindungen zu vergangenen Ereignissen her und reflektiert aktiv die Erinnerung, um mit aktuellen Situationen umzugehen.
-- **Jetzt**: Anstoßen mehr als Benachrichtigen.
-  - Der Agent verkörpert einen umfassenden Ansatz zur Interaktion mit Menschen. Wenn ein Ereignis eintritt, geht der Agent über statische Benachrichtigungen oder andere statische Formalitäten hinaus. Der Agent kann Abläufe vereinfachen oder dynamisch Hinweise generieren, um die Aufmerksamkeit des Nutzers im richtigen Moment zu lenken.
-  - Der Agent liefert Informationen basierend auf dem kontextuellen Umfeld, sozialen und kulturellen Änderungen, maßgeschneidert auf die Absichten des Nutzers.
-  - Die Interaktion mit dem Agenten kann schrittweise erfolgen, sich entwickelnd/wachsend in der Komplexität, um Nutzer langfristig zu befähigen.
-- **Zukunft**: Anpassen und Entwickeln.
-  - Der Agent passt sich verschiedensten Geräten, Plattformen und Modalitäten an.
-  - Der Agent passt sich dem Nutzerverhalten, Anforderungen an Barrierefreiheit an und ist frei anpassbar.
-  - Der Agent wird durch kontinuierliche Nutzerinteraktion geprägt und entwickelt sich weiter.
+- **Vergangenheit**: Rückblick auf die Geschichte, einschließlich Zustand und Kontext.
+  - Der Agent liefert relevantere Ergebnisse auf Grundlage der Analyse umfangreicherer historischer Daten, die über das jeweilige Ereignis, die beteiligten Personen oder Zustände hinausgehen.
+  - Der Agent stellt Verbindungen zu vergangenen Ereignissen her und reflektiert aktiv gespeicherte Erinnerungen, um mit aktuellen Situationen umzugehen.
+- **Gegenwart**: Hinweise geben statt nur Benachrichtigungen zu senden.
+  - Der Agent verfolgt einen umfassenden Ansatz für die Interaktion mit Menschen. Wenn ein Ereignis eintritt, geht der Agent über statische Benachrichtigungen oder andere statische Formalitäten hinaus. Der Agent kann Abläufe vereinfachen oder dynamisch Hinweise erzeugen, um die Aufmerksamkeit der Benutzer*innen im richtigen Moment zu lenken.
+  - Der Agent stellt Informationen auf Grundlage des jeweiligen Kontexts, sozialer und kultureller Veränderungen sowie der Absicht der Benutzer*innen bereit.
+  - Die Interaktion mit dem Agenten kann schrittweise erfolgen und sich weiterentwickeln bzw. an Komplexität zunehmen, um Benutzer*innen langfristig zu befähigen.
+- **Zukunft**: Anpassung und Weiterentwicklung.
+  - Der Agent passt sich verschiedenen Geräten, Plattformen und Modalitäten an.
+  - Der Agent passt sich dem Verhalten und den Barrierefreiheitsanforderungen der Benutzer*innen an und lässt sich frei anpassen.
+  - Der Agent wird durch kontinuierliche Interaktion mit den Benutzer*innen geprägt und weiterentwickelt.
 
 ### Agent (Kern)
 
-Dies sind die Schlüsselelemente im Kern des Designs eines Agenten.
+Dies sind die Schlüsselelemente des Kerndesigns eines Agenten.
 
-- **Unsicherheit akzeptieren, aber Vertrauen schaffen**.
-  - Ein gewisses Maß an Unsicherheit beim Agenten wird erwartet. Unsicherheit ist ein zentrales Element im Agentendesign.
-  - Vertrauen und Transparenz sind fundamentale Schichten des Agentendesigns.
-  - Menschen kontrollieren, wann der Agent ein- oder ausgeschaltet ist, und der Agentenstatus ist jederzeit klar sichtbar.
+- **Unsicherheit zulassen, aber Vertrauen schaffen**.
+  - Ein gewisses Maß an Unsicherheit des Agenten ist zu erwarten. Unsicherheit ist ein Schlüsselelement des Agentendesigns.
+  - Vertrauen und Transparenz bilden die Grundlagen des Agentendesigns.
+  - Menschen haben die Kontrolle darüber, wann der Agent ein- oder ausgeschaltet ist, und der Status des Agenten ist jederzeit klar sichtbar.
 
 ## Richtlinien zur Umsetzung dieser Prinzipien
 
-Wenn Sie die vorherigen Designprinzipien anwenden, nutzen Sie die folgenden Richtlinien:
+Wenn du die vorherigen Designprinzipien anwendest, halte dich an die folgenden Richtlinien:
 
-1. **Transparenz**: Informieren Sie den Nutzer darüber, dass KI beteiligt ist, wie sie funktioniert (einschließlich vergangener Aktionen) und wie man Feedback gibt und das System anpasst.
-2. **Kontrolle**: Ermöglichen Sie dem Nutzer, Einstellungen anzupassen, Präferenzen und Personalisierung vorzunehmen und Kontrolle über das System und seine Attribute zu haben (einschließlich der Möglichkeit, Vergessen zu erzwingen).
-3. **Konsistenz**: Streben Sie ein konsistentes, multimodales Erlebnis über Geräte und Endpunkte an. Verwenden Sie bekannte UI/UX-Elemente, wo möglich (z. B. Mikrofon-Symbol für Sprachinteraktion), und reduzieren Sie die kognitive Belastung des Kunden so weit wie möglich (z. B. durch prägnante Antworten, visuelle Hilfen und „Mehr erfahren“-Inhalte).
+1. **Transparenz**: Informiere die Benutzer*innen darüber, dass KI zum Einsatz kommt, wie sie funktioniert (einschließlich früherer Aktionen) und wie sie Feedback geben und das System ändern können.
+2. **Kontrolle**: Ermögliche den Benutzer*innen, das System und seine Eigenschaften anzupassen, Präferenzen festzulegen und es zu personalisieren sowie die Kontrolle darüber zu behalten (einschließlich der Möglichkeit, etwas zu vergessen).
+3. **Konsistenz**: Strebe geräte- und endpunktübergreifend einheitliche multimodale Erlebnisse an. Verwende nach Möglichkeit vertraute UI/UX-Elemente (z. B. ein Mikrofonsymbol für Sprachinteraktionen) und reduziere die kognitive Belastung der Kund*innen so weit wie möglich (z. B. durch kurze Antworten, visuelle Hilfsmittel und Inhalte unter „Weitere Informationen“).
 
-## Wie man mit diesen Prinzipien und Richtlinien einen Reiseagenten entwirft
+## So entwirfst du mithilfe dieser Prinzipien und Richtlinien einen Reiseagenten
 
-Stellen Sie sich vor, Sie entwerfen einen Reiseagenten; so könnten Sie daran denken, die Designprinzipien und Richtlinien zu nutzen:
+Stell dir vor, du entwirfst einen Reiseagenten. So könntest du bei der Anwendung der Designprinzipien und Richtlinien vorgehen:
 
-1. **Transparenz** – Machen Sie dem Nutzer klar, dass der Reiseagent ein KI-gestützter Agent ist. Geben Sie einige grundlegende Anweisungen, wie man beginnt (z. B. eine „Hallo“-Nachricht, Beispiel-Prompts). Dokumentieren Sie dies klar auf der Produktseite. Zeigen Sie die Liste der Prompts, die ein Nutzer in der Vergangenheit verwendet hat. Erklären Sie deutlich, wie Feedback gegeben werden kann (Daumen hoch und runter, Feedback senden-Button usw.). Geben Sie klar an, ob der Agent Nutzungs- oder Themenrestriktionen hat.
-2. **Kontrolle** – Sorgen Sie dafür, dass klar ist, wie der Nutzer den Agenten nach der Erstellung beispielsweise mit dem System-Prompt modifizieren kann. Erlauben Sie dem Nutzer, die Ausführlichkeit, den Schreibstil und eventuelle Einschränkungen zu wählen, worüber der Agent nicht sprechen sollte. Ermöglichen Sie dem Nutzer, alle zugehörigen Dateien oder Daten, Prompts und vergangene Unterhaltungen einzusehen und zu löschen.
-3. **Konsistenz** – Stellen Sie sicher, dass die Symbole für Share Prompt, Datei- oder Foto hinzufügen und jemanden oder etwas markieren standardisiert und erkennbar sind. Verwenden Sie das Büroklammer-Symbol, um Datei-Upload/-Freigabe mit dem Agenten anzuzeigen, und ein Bildsymbol, um Grafik-Uploads anzuzeigen.
+1. **Transparenz** – Informiere die Benutzer*innen darüber, dass der Reiseagent ein KI-gestützter Agent ist. Stelle grundlegende Anweisungen für den Einstieg bereit (z. B. eine „Hallo“-Nachricht und Beispiel-Prompts). Dokumentiere dies klar auf der Produktseite. Zeige die Liste der Prompts an, die Benutzer*innen zuvor eingegeben haben. Erkläre klar, wie Feedback gegeben werden kann (Daumen hoch und runter, die Schaltfläche „Feedback senden“ usw.). Lege klar dar, ob es Nutzungs- oder Themenbeschränkungen für den Agenten gibt.
+2. **Kontrolle** – Stelle sicher, dass klar ist, wie Benutzer*innen den Agenten nach seiner Erstellung ändern können, etwa über den System-Prompt. Ermögliche den Benutzer*innen, die Ausführlichkeit und den Schreibstil des Agenten sowie mögliche Einschränkungen zu Themen festzulegen, über die der Agent nicht sprechen soll. Erlaube den Benutzer*innen, zugehörige Dateien oder Daten, Prompts und frühere Unterhaltungen anzusehen und zu löschen.
+3. **Konsistenz** – Stelle sicher, dass die Symbole für „Prompt teilen“, das Hinzufügen einer Datei oder eines Fotos sowie das Markieren einer Person oder Sache standardisiert und wiedererkennbar sind. Verwende das Büroklammersymbol, um das Hochladen und Teilen von Dateien mit dem Agenten anzuzeigen, und ein Bildsymbol, um das Hochladen von Grafiken zu kennzeichnen.
 
-## Beispielcodes
+## Beispielcode
 
-- Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
-- .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
+Verwende dieselbe CLI-Anmeldung, dasselbe Foundry-Projekt und dieselbe Modellbereitstellung wie in den Lektionen 01 und 02. Falls ein Anmeldefehler auftritt, überprüfe [Mandant, Abonnement und Projektrolle](../00-course-setup/README.md#verify-your-setup), bevor du das Konto wechselst.
+
+- Python: [Agent-Framework](./code_samples/03-python-agent-framework.ipynb)
+- .NET: [Agent-Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Haben Sie noch Fragen zu AI Agentic Design Patterns?
+## Hast du weitere Fragen zu Designmustern für agentische KI?
 
-Treten Sie dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende zu treffen, an Sprechstunden teilzunehmen und Ihre Fragen zu AI Agenten beantwortet zu bekommen.
+Tritt dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende kennenzulernen, an Sprechstunden teilzunehmen und Antworten auf deine Fragen zu KI-Agenten zu erhalten.
 
 ## Weitere Ressourcen
 
-- <a href="https://openai.com" target="_blank">Praktiken zur Steuerung agentischer KI-Systeme | OpenAI</a>
-- <a href="https://microsoft.com" target="_blank">Das HAX Toolkit Project - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Responsible AI Toolbox</a>
+- <a href="https://openai.com" target="_blank">Praktiken für die Steuerung agentischer KI-Systeme | OpenAI</a>
+- <a href="https://microsoft.com" target="_blank">Das HAX Toolkit-Projekt – Microsoft Research</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Toolkit für verantwortungsvolle KI</a>
 
 ## Vorherige Lektion
 
@@ -108,7 +110,7 @@ Treten Sie dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D
 
 ## Nächste Lektion
 
-[Werkzeugverwendung Design Pattern](../04-tool-use/README.md)
+[Designmuster für den Werkzeugeinsatz](../04-tool-use/README.md)
 
 ---
 

@@ -1,67 +1,67 @@
-# How To Create Local AI Agents Wit Microsoft Foundry Local and Qwen
+# How to Create Local AI Agents Using Microsoft Foundry Local and Qwen
 
-![How To Create Local AI Agents](../../../translated_images/pcm/lesson-17-thumbnail.f86434c595a408fc.webp)
+![How to Create Local AI Agents](../../../translated_images/pcm/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Di last lesson show how to scale agents *up* go cloud. Dis one na to bring dem *down* for one machine. By di end, you go get one working engineering assistant wey fit reason, call tools, read your files, and search your documents — **no need to call cloud inference even once.**
+The lesson before dis scale agents *up* go cloud. This one bring dem *down* come one machine. By the time you finish, you go get engineering assistant wey dey work, wey fit reason, call tools, read your files, and search your documentation — **without making even one cloud inference call.**
 
-Why you go want am? Dem get three important reasons wey dey always show for real engineering work:
+Why you go want am? Na three reasons wey dey come up plenty for real engineering work:
 
-- **Privacy.** Code and documents no go ever comot from di machine. No prompt, no snippet, no customer data go cross network boundary.
-- **Cost.** Local inference no get per-token bill. You fit dey iterate all day for just di price of electricity.
-- **Offline.** For plane, for secure facility, or during outage, di agent go still work.
+- **Privacy.** The code and documents no dey ever comot from the machine. No prompt, no snippet, no customer data go cross the network boundary.
+- **Cost.** Local inference no get bill per token. You fit dey try things all day, and na only electricity you go pay for.
+- **Offline.** For plane, secure place, or when network no dey work, the agent go still work.
 
-Di yawa na say you dey exchange one frontier cloud model for **Small Language Model (SLM)** wey dey run for your CPU, GPU, or NPU. Dis lesson na how to build agents wey dey *good* for dat kain limit instead of to pretend say di limit never dey.
+The catch be say you dey change frontier cloud model for **Small Language Model (SLM)** wey dey run for your CPU, GPU, or NPU. This lesson na about building agents wey *good* inside that limit, no be to pretend say the limit no dey.
 
 ## Introduction
 
-Dis lesson go cover:
+This lesson go cover:
 
-- **Small Language Models (SLMs)** — wetin dem be, where dem perform well, and where dem no perform well.
-- **Microsoft Foundry Local** — na runtime wey go download and serve models on your device using **OpenAI-compatible API**.
-- **Qwen function-calling models** — SLMs wey sabi produce tool calls correct, na wetin make local *agents* (no be only local chat) possible.
-- **Local tools, local RAG, and local MCP** — dem give di agent power without cloud.
-- **Hybrid patterns** — when make you keep am for local and when make you use cloud.
+- **Small Language Models (SLMs)** — wetin dem be, wetin dem dey do well, and wetin dem no dey do well.
+- **Microsoft Foundry Local** — runtime wey dey download and serve models for your device through **OpenAI-compatible API**.
+- **Qwen function-calling models** — SLMs wey dey produce tool calls wey reliable, wey make local *agents* (no be just local chat) possible.
+- **Local tools, local RAG, and local MCP** — how to give the agent ability without cloud.
+- **Hybrid patterns** — when to keep things local and when to use cloud.
 
 ## Learning Goals
 
-After you finish dis lesson, you go sabi how to:
+After you finish this lesson, you go sabi how to:
 
-- Explain di trade-offs of SLMs and choose correct local-agent use cases.
-- Serve Qwen model locally wit Foundry Local and connect to am through OpenAI-compatible endpoint.
-- Build tool-calling agent wey run complete for your workstation.
-- Add local RAG over you own documents using local vector database (Chroma).
-- Connect di agent to local MCP server and sabi hybrid local/cloud design.
+- Explain the trade-offs of SLMs and choose local-agent use cases wey fit.
+- Serve Qwen model locally with Foundry Local and connect to am through OpenAI-compatible endpoint.
+- Build tool-calling agent wey dey run completely for your workstation.
+- Add local RAG on top your own documents using local vector database (Chroma).
+- Connect the agent to local MCP server and reason about hybrid local/cloud designs.
 
 ## Prerequisites
 
-Dis lesson assume say you don finish di earlier lessons and you dey comfortable wit:
+This lesson assume say you don complete the earlier lessons and you dey comfortable with:
 
 - [Tool Use](../04-tool-use/README.md) (Lesson 4) and [Agentic RAG](../05-agentic-rag/README.md) (Lesson 5).
 - [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (Lesson 11).
-- Di [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lesson 14).
+- The [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lesson 14).
 
-You go still need:
+You go also need:
 
-- Developer workstation. **8 GB RAM na realistic minimum**; 16 GB+ dey comfortable. GPU or NPU dey help but no mandatory.
-- **Microsoft Foundry Local** wey you don install (check setup section below).
-- Python 3.12+ and packages for dis repo [`requirements.txt`](../../../requirements.txt), plus `foundry-local-sdk` (2.x), `openai`, and `chromadb` for dis lesson.
+- Developer workstation. **8 GB RAM na realistic minimum**; 16 GB+ go comfortable. GPU or NPU go help but no be must.
+- **Microsoft Foundry Local** don install (see setup section below).
+- Python 3.12+ and the packages for repository [`requirements.txt`](../../../requirements.txt), plus `foundry-local-sdk` (2.x), `openai`, and `chromadb` for this lesson.
 
-## Small Language Models: Di Best Tool For Local Work
+## Small Language Models: The Right Tool for Local Work
 
-Frontier cloud model get hundreds of billions parameters and data centre behind am. SLM get few billion parameters and e suppose fit for your laptop RAM. Dat difference na wetin fit set clear expectations.
+Frontier cloud model get hundreds of billions of parameters and data centre behind am. SLM get small billions of parameters and e need fit inside your laptop RAM. That difference set clear expectations.
 
-**SLMs dey good for:**
+**SLMs dey do well for:**
 
-- Structured, limited tasks — classification, extraction, summary of known doc.
-- **Tool calling** — to sabi which function to call and wetin arguments to use.
-- Fast, cheap, private iteration on your own data.
+- Tasks wey get clear structure and limit — classification, extraction, and summarisation of document wey you know.
+- **Tool calling** — decide which function to call and the arguments to use.
+- Fast, cheap, private testing with your own data.
 
-**SLMs dey weak for:**
+**SLMs no too strong for:**
 
-- Open-ended, multi-hop reasoning for big context.
-- Broad world knowledge (dem never see plenty, and dem dey forget quick).
+- Open-ended, multi-hop reasoning across plenty context.
+- General world knowledge (dem don see less things, and dem forget more).
 
-Best tori for local agents na: **make SLM orchestrate, make tools do di heavy work.** Di model no need to *know* your codebase — e need to know when to call `read_file` and `search_docs`. Dis one na di strong side of SLM.
+So the winning strategy for local agents be: **make the SLM coordinate the work, and make tools do the heavy lifting.** The model no need to *know* your codebase — e just need to know when to call `read_file` and `search_docs`. This use wetin SLM dey good at.
 
 ```mermaid
 flowchart LR
@@ -77,13 +77,13 @@ flowchart LR
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** na light runtime wey go download, manage, and serve models complete for your machine. Di most important tins for us na say e get **OpenAI-compatible HTTP endpoint** — dis mean say OpenAI SDK and Microsoft Agent Framework's OpenAI client fit work wit am if na only `base_url` you change. Everything you learn about to build agents go fit transfer well; na only di endpoint go move from cloud go `localhost`.
+**Microsoft Foundry Local** na lightweight runtime wey dey download, manage, and serve models completely for your machine. The most important feature for us be say e dey provide **OpenAI-compatible HTTP endpoint** — this mean say OpenAI SDK and Microsoft Agent Framework OpenAI client fit work with am if you only change `base_url`. Everything wey you learn about building agents still apply directly; na only the endpoint move from cloud go `localhost`.
 
-Foundry Local also sabi choose di best model version for your hardware — CPU build, CUDA/GPU build, or NPU build — so you no need to optimise per machine by hand.
+Foundry Local also dey automatically choose the best model build for your hardware — CPU build, CUDA/GPU build, or NPU build — so you no need to hand-optimise am for every machine.
 
 ### Setup
 
-Install Foundry Local (check di [documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) for your OS), then confirm say e dey work:
+Install Foundry Local (check the [documentation](https://learn.microsoft.com/azure/foundry-local/get-started) for your OS), then confirm say e dey work:
 
 ```bash
 # Install (example; follow the docs for your platform)
@@ -95,13 +95,13 @@ foundry model run qwen2.5-7b
 foundry service status
 ```
 
-After service don start, you get local OpenAI-compatible endpoint (typically `http://localhost:PORT/v1`). Di notebook go use `foundry-local-sdk` to download and load model and start di endpoint itself, then read the URL from SDK so you no go hard-code port.
+Once the service dey run, you get local, OpenAI-compatible endpoint (usually `http://localhost:PORT/v1`). The notebook dey use the `foundry-local-sdk` to download and load the model and start the endpoint itself, then e dey read the URL from the SDK, so you no need to hard-code the port.
 
-## Qwen Function Calling: Why E Important
+## Qwen Function Calling: Why E Matter
 
-Agent na agent only if e fit call tools. Plenty SLMs fit chat but dem dey give wrong or bad tool calls. **Qwen** models dem train am for function calling and dem dey produce correct tool-call structures steady — na wetin dey transform local chat model to local *agent*.
+Agent no be agent unless e fit call tools. Plenty SLMs fit chat but dem dey produce tool calls wey no reliable and get bad format. **Qwen** models train for function calling, and dem dey produce well-formed tool-call structures steady — na this one dey turn local chat model to local *agent*.
 
-Di flow na standard tool-calling loop wey you sabi, na only say e dey run on-device:
+The flow na the standard tool-calling loop wey you don sabi, but e dey run for the device:
 
 ```mermaid
 sequenceDiagram
@@ -118,9 +118,9 @@ sequenceDiagram
 
 ## Local RAG
 
-Documentation search na where local agents dey shine. Instead of to hope say SLM don memorise your framework docs, you fit embed docs inside **local vector database** and agent go fit find relevant parts whenever e need am.
+Na for documentation search local agents dey show their value. Instead of hoping say SLM don memorise your framework docs, you fit embed the docs inside **local vector database** and make the agent retrieve the relevant chunks whenever e need dem.
 
-We dey use **Chroma**, embedded vector store wey run inside process with no server to manage. Pipeline na full local: local embedding model → local vectors → local retrieval → local SLM.
+We dey use **Chroma**, embedded vector store wey dey run inside the process and no server dey required to manage. The whole pipeline dey local: local embedding model → local vectors → local retrieval → local SLM.
 
 ```mermaid
 flowchart TB
@@ -132,26 +132,26 @@ flowchart TB
     A --> Ans[Grounded answer]
 ```
 
-Dis na the same Agentic RAG wey from Lesson 5 — only difference na say all components dey run for your machine.
+Na the same Agentic RAG pattern from Lesson 5 — the only change be say every component dey run for your machine.
 
 ## Local MCP Servers
 
-[MCP](../11-agentic-protocols/README.md) na transport, no be cloud service. MCP server fit run as local process for `stdio`, e fit expose tools to your agent thru standard protocol. Dis means you fit use MCP servers wey dey grow — filesystem access, git operations, database queries — fully offline.
+[MCP](../11-agentic-protocols/README.md) na transport, e no be cloud service. MCP server fit run as local process for `stdio`, and e go expose tools to your agent through the standard protocol. This one let you reuse the MCP server ecosystem wey dey grow — filesystem access, git operations, database queries — completely offline.
 
-Security na different story from cloud, but no mean say e no get. Local MCP server dey run with your user permission, so scope wetin e fit access (project directory, no be your complete home folder) and treat outputs as input for validation.
+The security matter different from cloud, but e still dey: local MCP server still dey run with your user permissions, so limit wetin e fit touch (project directory, no be your whole home folder) and treat wetin e return as input wey you need validate.
 
 ## Hybrid Cloud-and-Local Patterns
 
-Local-first no mean say na only local e go stay. Mature systems dey route based on sensitivity and difficulty:
+Local-first no mean say na local only. Mature systems dey choose where to run things based on sensitivity and how difficult dem be:
 
 | Situation | Where e dey run |
 | --- | --- |
 | Sensitive code / data, or offline | **Local SLM** |
-| Simple, bounded task | **Local SLM** (cheap, fast) |
+| Simple task with clear limits | **Local SLM** (cheap, fast) |
 | Hard multi-hop reasoning on non-sensitive data | **Cloud model** |
-| Everything, during an outage | **Local SLM** (graceful degradation) |
+| Everything, when outage happen | **Local SLM** (graceful degradation) |
 
-Dis one na di **model routing** idea from Lesson 16 — only difference be say one of "models" na your own machine. Strong design go fallback to local if cloud no dey, so agent quality go reduce small small but e no fail sharply.
+This be like the **model routing** idea from Lesson 16 — but now one of the "models" na your own machine. Strong design dey switch to local when cloud no dey available, so the agent dey work less well instead of failing completely.
 
 ```mermaid
 flowchart LR
@@ -166,19 +166,19 @@ flowchart LR
 
 ## Hands-On Lab: Local Engineering Assistant
 
-Open [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) and work am. You go build **local engineering assistant** wey go run full time for your workstation and fit:
+Open [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) and work through am. You go build **local engineering assistant** wey go run completely for your workstation and fit:
 
-1. **Call tools** — through Qwen function calling using Foundry Local.
-2. **Perform local file operations** — list and read files for project directory.
-3. **Analyse code** — report basic metrics for source file.
-4. **Search documentation** — local RAG for docs folder with Chroma.
-5. **Use MCP** — connect to local MCP server (if no server configured e fit gracefully skip).
+1. **Call tools** — through Qwen function calling with Foundry Local.
+2. **Do local file operations** — list and read files inside project directory.
+3. **Analyse code** — report basic measurements about source file.
+4. **Search documentation** — local RAG over docs folder with Chroma.
+5. **Use MCP** — connect to local MCP server (and skip am properly if none dey configured).
 
-No cloud inference dey use any time.
+E no go use cloud inference at any time.
 
 ### Walkthrough
 
-Di assistant dey connect Foundry Local through OpenAI-compatible endpoint, so agent code almost the same like cloud lesson — na only client change:
+The assistant dey connect to Foundry Local through OpenAI-compatible endpoint, so the agent code dey look almost the same as the cloud lessons — na only the client change:
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -197,7 +197,7 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-Tools na normal Python functions wey dey scoped to project directory:
+The tools na ordinary Python functions wey get limit to project directory:
 
 ```python
 def read_file(path: str) -> str:
@@ -208,111 +208,111 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-Note di sandbox check — even locally, tool wey fit read any path na risk. Notebook dey keep every tool scoped to one project root.
+Notice the sandbox check — even for local machine, tool wey dey read any path fit cause wahala. The notebook dey limit every tool to one project root.
 
 ## Knowledge Check
 
-Test your understanding before you start assignment.
+Test wetin you sabi before you move to the assignment.
 
-**1. Give two strong reasons why you go run agent locally instead for cloud.**
+**1. Give two clear reasons why you go run agent locally instead of for cloud.**
 
 <details>
-<summary>Answer</summary>
+<summary>Ansa</summary>
 
-Any two from: **privacy** (code and data no ever leave machine), **cost** (no per-token inference bill), and **offline capability** (fit work without network — for plane, secure facility, or outage). Sometimes rules/compliance no allow to send data out device, dat na why privacy reason dey important.
+Any two of these: **privacy** (code and data no dey ever comot from the machine), **cost** (no inference bill per token), and **offline capability** (e dey work without network — for plane, secure place, or during outage). Rules and compliance requirements wey no allow data comot from device na common reason for privacy.
 </details>
 
-**2. How dem divide work between SLM and tools for local agent and why?**
+**2. How we recommend say SLM and its tools share work for local agent, and why?**
 
 <details>
-<summary>Answer</summary>
+<summary>Ansa</summary>
 
-Make SLM **orchestrate** (decide which tool to call and arguments) and make **tools do heavy work** (read files, find docs, compute results). SLMs strong for limited choices like tool selection but weak for broad knowledge and complex multi-hop reasoning, so tools fit make dem strong.
+Make SLM **coordinate the work** (decide which tool to call and the arguments to use) and make **tools do the heavy lifting** (read files, retrieve docs, calculate results). SLMs dey good at decisions with clear limits, like choosing tools, but dem no too strong at broad knowledge and long multi-hop reasoning. So using tools dey play to their strengths.
 </details>
 
-**3. Wetin make am possible to reuse cloud agent code wit Foundry Local?**
+**3. Wetin make am possible to reuse cloud agent code with Foundry Local?**
 
 <details>
-<summary>Answer</summary>
+<summary>Ansa</summary>
 
-Foundry Local get **OpenAI-compatible HTTP endpoint**. OpenAI SDK and Agent Framework's OpenAI client fit work on am just by changing `base_url` (and using local placeholder API key). Every other thing for agent code remain.
+Foundry Local dey provide **OpenAI-compatible HTTP endpoint**. OpenAI SDK and the Agent Framework OpenAI client fit work with am if you change only `base_url` (and use local placeholder API key). Everything else about the agent code remain the same.
 </details>
 
-**4. Why we dey use Qwen function-calling model instead of any SLM?**
+**4. Why we dey specifically use Qwen function-calling model instead of any SLM?**
 
 <details>
-<summary>Answer</summary>
+<summary>Ansa</summary>
 
-Because agent must produce reliable, well-formed **tool calls**. Plenty SLMs fit chat but dem go produce wrong or inconsistent tool calls. Qwen models dem train am for function calling and dem produce consistent tool calls, na the one wey fit turn local chat model to working local agent.
+Because agent must produce **tool calls** wey reliable and get correct format. Plenty SLMs fit chat but dem dey produce tool-call structures wey get bad format or no consistent. Qwen models train for function calling and dey produce tool calls wey consistent, and na this one dey turn local chat model to local agent wey dey work.
 </details>
 
-**5. For local RAG pipeline, which components dey run for machine?**
+**5. For local RAG pipeline, which parts dey run for the machine?**
 
 <details>
-<summary>Answer</summary>
+<summary>Ansa</summary>
 
-All of dem: embedding model, vector database (Chroma on disk), retrieval step, and SLM. Documents dey embedded local, stored local, retrieved local, and reasoned by local model — no one part dey touch cloud.
+All of dem: embedding model, vector database (Chroma, for disk), retrieval step, and SLM. Dem dey embed documents locally, store dem locally, retrieve dem locally, and local model dey reason with dem — no part touch cloud.
 </details>
 
-**6. Local MCP server dey run for your machine. E mean say e dey safe for sure? Which protection you go still take?**
+**6. Local MCP server dey run for your machine. This mean say e safe automatically? Which precaution you still need take?**
 
 <details>
-<summary>Answer</summary>
+<summary>Ansa</summary>
 
-No. Local MCP server dey run wit your user permission, so e fit touch anything wey you fit touch. Limit am to wetin e need access (like one project folder no be your whole home folder) and treat outputs as inputs for validation before action.
+No. Local MCP server dey run with your user permissions, so e fit touch anything wey you fit touch. Limit am to wetin e need (for example, one project directory instead of your whole home folder) and treat wetin e return as input to validate before you act on am.
 </details>
 
-**7. Describe one correct hybrid routing plan wey involve local model.**
+**7. Describe sensible hybrid routing rule wey include local model.**
 
 <details>
-<summary>Answer</summary>
+<summary>Ansa</summary>
 
-Route sensitive or offline requests to local SLM; route simple bounded tasks to local SLM for speed and low cost; route hard multi-hop reasoning on non-sensitive data to cloud model; fallback to local SLM if cloud no dey so agent reduce quality small small but no fail. Dis na model routing (Lesson 16) wey get local machine as one model.
+Send sensitive or offline requests to local SLM; send simple tasks with clear limits to local SLM for speed and lower cost; send difficult multi-hop reasoning on non-sensitive data to cloud model; and switch to local SLM if cloud no dey available, so agent go work less well instead of failing. This na model routing (Lesson 16) wey local machine be one of the models.
 </details>
 
-**8. Wetin be realistic minimum RAM to run local agent for dis lesson and wetin more RAM dey give you?**
+**8. Wetin be realistic minimum RAM for running the local agent for this lesson, and wetin more RAM go give you?**
 
 <details>
-<summary>Answer</summary>
+<summary>Ansa</summary>
 
-Around **8 GB** na realistic minimum; 16 GB+ dey comfortable. More RAM mean say you fit run bigger, better models and fit keep more context for memory. GPU or NPU dey speed inference but no necessary — Foundry Local go pick CPU build if no accelerator dey.
+Around **8 GB** na realistic minimum; 16 GB+ go comfortable. More RAM go let you run bigger models wey get more ability and keep more context for memory. GPU or NPU go make inference faster but no be must — Foundry Local go choose CPU build if accelerator no dey available.
 </details>
 
 ## Assignment
 
-Extend local engineering assistant to become **local documentation reviewer** for small project wey you choose (you fit use one of dis repo lesson folders if you want).
+Make the local engineering assistant become **local documentation reviewer** for small project wey you choose (you fit use one lesson folder for this repo if you like).
 
-Your submission go:
+Wetin you submit suppose:
 
-1. **Index real docs/code folder** inside Chroma (at least five files).
-2. **Add one `find_todos` tool** wey go scan project for `TODO`/`FIXME` comments and return dem wit file and line number — still dey keep the same sandbox check like `read_file`.
-3. **Ask the agent three questions** wey go make am combine tools: one pure RAG question, one wey need make e read one specific file, and one wey need make e find TODOs.
-4. **Measure am**: time each of the three answers and note dem for markdown cell. Talk whether the latency dey okay for how you want your workflow.
+1. **Put one real docs/code folder inside Chroma index** (at least five files).
+2. **Add one `find_todos` tool** wey go scan the project for `TODO`/`FIXME` comments and return them with file and line number — while e still dey use the same sandbox check as `read_file`.
+3. **Ask the agent three questions** wey go make am combine tools: one pure RAG question, one wey need am to read one particular file, and one wey need am to find TODOs.
+4. **Measure am**: check how long each of the three responses take, and write them down for one markdown cell. Talk about whether the time wey dem take dey okay for the kind work wey you wan do.
 
-Then write small paragraph on **wetin you go move go cloud and wetin you go keep local** for this reviewer, and why. Them go assess you based on whether the local parts connect well and whether your hybrid reasoning correct — no be model quality dem dey check.
+Then write one short paragraph about **wetin you go move go cloud and wetin you go keep for local** for this reviewer, and why. Dem go assess whether the local components connect together well and whether your hybrid reasoning make sense — no be model quality.
 
 ## Summary
 
-For this lesson you build agent wey run complete for your own machine:
+For this lesson, you build one agent wey dey run completely for your own machine:
 
-- **SLMs** dey trade big picture for privacy, cost, and offline work — and dem dey shine when dem **dey manage tools** instead make dem carry all the knowledge alone.
-- **Foundry Local** dey serve models on-device behind one **OpenAI-compatible endpoint**, so your cloud agent code fit transfer with just one line change.
-- **Qwen function-calling models** dey make local tool calling steady — and that one make local *agents* possible.
-- **Local RAG** (Chroma) and **local MCP** dey give the agent power without comot for the machine.
-- **Hybrid patterns** dey allow you route by sensitivity and difficulty, with local as better fallback.
+- **SLMs** give up breadth for privacy, cost, and offline operation — and dem dey shine when dem **coordinate tools** instead of carrying all the knowledge by demself.
+- **Foundry Local** dey serve models for the device through one **OpenAI-compatible endpoint**, so your cloud agent code go work with just one-line change.
+- **Qwen function-calling models** make local tool calling reliable — and so local *agents* — possible.
+- **Local RAG** (Chroma) and **local MCP** give the agent ability without e need to leave the machine.
+- **Hybrid patterns** make you fit route by sensitivity and difficulty, while local dey serve as fallback wey still work well.
 
-This one complete the deployment journey: Lesson 16 scale agents up into Microsoft Foundry, and this lesson scale dem down to just one workstation. The next lesson go talk about how to keep deployed agents secure.
+This complete the deployment journey: Lesson 16 scale agents up go Microsoft Foundry, and this lesson scale them down go one workstation. The next lesson go talk about how to keep deployed agents secure.
 
-## Additional Resources
+## Extra Resources
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Microsoft Foundry Local documentation</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry documentation</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Microsoft Foundry Local documentation</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry documentation</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
 - <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen function calling documentation</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 - <a href="https://docs.trychroma.com/" target="_blank">Chroma vector database</a>
 
-## Previous Lesson
+## Lesson Wey Don Pass
 
 [Deploying Scalable Agents](../16-deploying-scalable-agents/README.md)
 

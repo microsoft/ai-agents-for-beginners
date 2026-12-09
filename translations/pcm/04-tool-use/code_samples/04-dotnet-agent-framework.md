@@ -1,41 +1,41 @@
-# 🛠️ Advanced Tool Use wit Azure OpenAI (Responses API) (.NET)
+# 🛠️ Advanced Tool Use wit Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Wetin You Go Learn
 
-Dis notebook dey show how pipo fit integrate big-big tool dem wey use Microsoft Agent Framework for .NET wit Azure OpenAI (Responses API). You go sabi how to build better agent wey get many correct tools, plus how C# strong typing and .NET big-big features fit help you.
+Dis notebook dey show enterprise-level tool integration patterns wey dey use Microsoft Agent Framework for .NET wit Microsoft Foundry (Responses API). You go learn how to build sophisticated agents wey get plenty specialized tools, dey use C# strong typing and .NET enterprise features.
 
-### Advanced Tool Palava Wey You Go Master
+### Advanced Tool Skills Wey You Go Master
 
-- 🔧 **Multi-Tool Setup**: How to build agent wey get many special tools
-- 🎯 **Type-Safe Tool Running**: How C# dey check correct type before e run
-- 📊 **Enterprise Tool Patterns**: How to design tool wey ready for production plus how to handle error well-well
-- 🔗 **Tool Combination**: How to join tool dem for complicated business waka
+- 🔧 **Multi-Tool Architecture**: How to build agents wey get plenty specialized abilities
+- 🎯 **Type-Safe Tool Execution**: How to use C# compile-time validation
+- 📊 **Enterprise Tool Patterns**: Tool design and error handling wey ready for production
+- 🔗 **Tool Composition**: How to join tools together for complex business workflows
 
-## 🎯 Benefits of .NET Tool Setup
+## 🎯 Benefits of .NET Tool Architecture
 
 ### Enterprise Tool Features
 
-- **Compile-Time Check**: Strong typing make sure tool parameters correct
-- **Dependency Injection**: IoC container dey help manage tool dem
-- **Async/Await Patterns**: Tool run no go block system, plus e dey manage resources well
-- **Structured Logging**: Logging dey inside to monitor tool run
+- **Compile-Time Validation**: Strong typing dey make sure say tool parameters correct
+- **Dependency Injection**: IoC container integration to manage tools
+- **Async/Await Patterns**: Tool execution wey no dey block, wit proper resource management
+- **Structured Logging**: Logging integration wey dey inside to monitor tool execution
 
-### Production-Ready Patterns
+### Patterns Wey Ready for Production
 
-- **Exception Handling**: Error management wey get typed exceptions
-- **Resource Management**: Correct way to dispose and manage memory
-- **Performance Monitoring**: Metrics and performance counters inside
-- **Configuration Management**: Configuration wey get type-check plus validation
+- **Exception Handling**: Complete error management wit typed exceptions
+- **Resource Management**: Proper disposal patterns and memory management
+- **Performance Monitoring**: Metrics and performance counters wey dey inside
+- **Configuration Management**: Type-safe configuration wey get validation
 
 ## 🔧 Technical Architecture
 
-### Main .NET Tool Parts
+### Main .NET Tool Components
 
-- **Microsoft.Extensions.AI**: One-layer tool abstraction
-- **Microsoft.Agents.AI**: Enterprise level tool control
-- **Azure OpenAI (Responses API)**: High-performance API client with connection pooling
+- **Microsoft.Extensions.AI**: Unified tool abstraction layer
+- **Microsoft.Agents.AI**: Enterprise-level tool orchestration
+- **Microsoft Foundry (Responses API)**: High-performance API client wey get connection pooling
 
-### How Tool Run Pipeline Be
+### Tool Execution Pipeline
 
 ```mermaid
 graph LR
@@ -54,50 +54,52 @@ graph LR
 
 ### 1. **Data Processing Tools**
 
-- **Input Validation**: Strong typing wit data annotations
-- **Transform Operations**: Type-safe data change and formatting
-- **Business Logic**: Tools for domain-specific calculation and analysis
-- **Output Formatting**: Structured way wey e go generate response
+- **Input Validation**: Strong typing wey get data annotations
+- **Transform Operations**: Type-safe data conversion and formatting
+- **Business Logic**: Domain-specific calculation and analysis tools
+- **Output Formatting**: How to generate structured responses
 
 ### 2. **Integration Tools** 
 
-- **API Connectors**: RESTful service join wit HttpClient
-- **Database Tools**: Entity Framework run join for data access
-- **File Operations**: Safe file system work with validation
-- **External Services**: Third-party service join pattern dem
+- **API Connectors**: RESTful service integration wit HttpClient
+- **Database Tools**: Entity Framework integration for data access
+- **File Operations**: Secure file system operations wey get validation
+- **External Services**: Patterns for third-party service integration
 
 ### 3. **Utility Tools**
 
-- **Text Processing**: String wahala and formatting utilities
-- **Date/Time Operations**: Culture-aware date/time calculation
-- **Mathematical Tools**: Precision calculation and statistical work
-- **Validation Tools**: Business rule and data validation
+- **Text Processing**: String manipulation and formatting utilities
+- **Date/Time Operations**: Culture-aware date/time calculations
+- **Mathematical Tools**: Precise calculations and statistical operations
+- **Validation Tools**: Business rule validation and data verification
 
-Ready to build big-big enterprise-grade agents wit strong, type-safe tools for .NET? Make we architect pro-grade solution dem! 🏢⚡
+You ready to build enterprise-level agents wey get powerful, type-safe tool abilities for .NET? Make we design some professional-level solutions! 🏢⚡
 
-## 🚀 How To Start
+## 🚀 How to Start
 
-### Wetin You Go Need First
+The agents for dis sample dey run inside the process. Dem dey call the project Responses API for model inference; dem no be agent versions wey dem register for Foundry. The SDK packages wey get pinned versions mark some Responses and tool types as experimental; the examples opt in to those diagnostics directly.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or pass am
-- Azure subscription wey get Azure OpenAI resource and model deployment
-- The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — login wit `az login`
+### Wetin You Need Before You Start
 
-### Environment Variables We Need
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or higher
+- An [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and a model deployment wey fit use Responses
+- The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in wit `az login`
+
+### Environment Variables Wey You Need
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Den sign in make AzureCliCredential fit get token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Den sign in make AzureCliCredential fit get token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
@@ -111,130 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Or use dotnet CLI:
+Or use the dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-See [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) for the full code.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+See [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) for all the code.
 
 ---
 

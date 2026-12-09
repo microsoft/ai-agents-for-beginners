@@ -2,21 +2,20 @@
 
 ## 📋 Objectifs d'apprentissage
 
-Ce carnet montre comment construire des systèmes de génération augmentée par récupération (RAG) de qualité entreprise en utilisant le Microsoft Agent Framework en .NET avec Microsoft Foundry. Vous apprendrez à créer des agents prêts pour la production capables de rechercher dans des documents et de fournir des réponses précises, contextuelles, avec sécurité et scalabilité à l'échelle entreprise.
+Utilisez Microsoft Agent Framework et un agent Microsoft Foundry versionné pour répondre à une question d’assurance voyage à partir de `document.md` fourni.
 
-**Capacités RAG d'entreprise que vous allez développer :**
-- 📚 **Intelligence Documentaire** : Traitement avancé des documents avec les services Azure AI
-- 🔍 **Recherche Sémantique** : Recherche vectorielle haute performance avec fonctionnalités pour l'entreprise
-- 🛡️ **Intégration de la Sécurité** : Contrôle d'accès basé sur les rôles et modèles de protection des données
-- 🏢 **Architecture Scalables** : Systèmes RAG prêts pour la production avec surveillance
+- Téléversez le document et attendez la fin de son indexation dans un magasin vectoriel.
+- Donnez à l’agent un outil File Search associé à ce magasin.
+- Demandez une réponse avec des citations. Essayez une question sans rapport pour voir si l’agent suit l’instruction de refuser.
+- Supprimez le fichier téléversé, le magasin et la version de l’agent après l’exercice.
 
 ## 🎯 Architecture RAG d'entreprise
 
 ### Composants centraux d'entreprise
-- **Microsoft Foundry** : Plateforme IA d’entreprise managée avec sécurité et conformité
-- **Agents Persistants** : Agents à état avec historique de conversation et gestion du contexte
-- **Gestion du Stockage Vectoriel** : Indexation et récupération des documents à l’échelle entreprise
-- **Intégration d'Identité** : Authentification Azure AD et contrôle d’accès basé sur les rôles
+- **Microsoft Foundry** : plateforme d’IA d’entreprise gérée avec sécurité et conformité
+- **Agents versionnés** : une définition déclarative d’agent Foundry associe File Search au magasin vectoriel de cette exécution
+- **Gestion du magasin vectoriel** : indexation et récupération de documents de niveau entreprise
+- **Intégration des identités** : authentification Microsoft Entra ID et contrôle d’accès basé sur les rôles
 
 ### Avantages .NET pour l'entreprise
 - **Sûreté de Type** : Validation à la compilation pour les opérations RAG et structures de données
@@ -28,24 +27,24 @@ Ce carnet montre comment construire des systèmes de génération augmentée par
 
 ### Pipeline RAG d'entreprise
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
 ### Composants centraux .NET
-- **Azure.AI.Agents.Persistent** : Gestion des agents d’entreprise avec persistance d’état
-- **Azure.Identity** : Authentification intégrée pour un accès sécurisé aux services Azure
-- **Microsoft.Agents.AI.AzureAI** : Implémentation du framework agent optimisée pour Azure
-- **System.Linq.Async** : Opérations LINQ asynchrones haute performance
+- **Azure.AI.Projects** : créez un agent versionné et obtenez des clients de fichiers, de magasins vectoriels et de réponses associés au projet.
+- **Azure.Identity** : utilisez `AzureCliCredential` après `az login`.
+- **Microsoft Agent Framework** : adaptez le client Responses lié à la version à un `AIAgent` et posez la question dans un `AgentSession`.
 
 ## 🔧 Fonctionnalités et avantages d'entreprise
 
+Les sections sur la sécurité, la mise à l’échelle et le déploiement décrivent des éléments à prendre en compte pour étendre cet exemple, et non des contrôles mis en œuvre par la démo.
+
 ### Sécurité & conformité
-- **Intégration Azure AD** : Gestion de l'identité d'entreprise et authentification
-- **Contrôle d’Accès Basé sur les Rôles** : Permissions fines pour l’accès aux documents et opérations
-- **Protection des Données** : Chiffrement au repos et en transit pour les documents sensibles
-- **Journalisation d’Audit** : Suivi complet des activités pour exigences de conformité
+- **Intégration de Microsoft Entra ID** : Gestion des identités et authentification d'entreprise
+- **Contrôle d'accès basé sur les rôles** : Autorisations précises pour l'accès aux documents et les opérations
+- **Protection des données** : Chiffrement au repos et en transit des documents sensibles
+- **Journalisation d'audit** : Suivi exhaustif des activités pour répondre aux exigences de conformité
 
 ### Performance & Scalabilité
 - **Pooling de Connexions** : Gestion efficace des connexions aux services Azure
@@ -61,30 +60,30 @@ User Query → Authentication → Semantic Search → Context Ranking → AI Res
 
 ## ⚙️ Prérequis & configuration
 
+Exécutez depuis `05-agentic-rag/code_samples` afin que `document.md` soit résolu. Utilisez un noyau C# (.NET Interactive) pour le notebook. Les packages SDK épinglés marquent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement ces diagnostics.
+
 **Environnement de développement :**
-- SDK .NET 9.0 ou version supérieure
-- Visual Studio 2022 ou VS Code avec extension C#
-- Abonnement Azure avec accès Microsoft Foundry
+- SDK .NET 10 ou version ultérieure
+- Visual Studio avec prise en charge de .NET 10 ou VS Code avec l’extension C#
+- Abonnement Azure avec accès à Microsoft Foundry
 
 **Packages NuGet requis :**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Configuration d’authentification Azure :**
-```bash
-# Installer Azure CLI et s'authentifier
-az login
-az account set --subscription "your-subscription-id"
+**Environnement et autorisations :** Connectez-vous avec `az login`. Votre identité doit avoir le rôle **Foundry User** sur le projet pour créer la version de l’agent et utiliser File Search. Suivez [Configuration du cours](../../00-course-setup/README.md) pour vérifier l’accès au projet. Définissez ces variables d’environnement ou placez-les dans un fichier `.env` non suivi par Git :
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Configuration de l’environnement :**
-* Configuration Microsoft Foundry (gérée automatiquement via Azure CLI)
-* Assurez-vous d’être authentifié sur le bon abonnement Azure
+Le déploiement doit prendre en charge Responses et File Search. L’application téléverse uniquement le `document.md` fourni, attend la fin de l’indexation, puis interroge la version qu’elle a créée. Elle tente de supprimer cette version, le magasin vectoriel et le fichier téléversé dans `finally`. Si une exécution est interrompue, vérifiez s’il reste des éléments dans le projet.
 
 ## 📊 Modèles RAG d'entreprise
 
@@ -109,23 +108,13 @@ az account set --subscription "your-subscription-id"
 ## 🔒 Fonctionnalités de sécurité d’entreprise
 
 ### Authentification & Autorisation
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+`AIProjectClient` utilise votre identité Azure CLI. Les attributions de rôles du projet, et non les instructions de l’invite, déterminent qui peut créer des agents ou lire les fichiers téléversés.
 
 ### Protection des données
-- **Chiffrement** : Chiffrement de bout en bout des documents et des index de recherche
-- **Contrôles d’accès** : Intégration avec Azure AD pour permissions utilisateurs et groupes
-- **Résidence des données** : Contrôles géographiques de localisation des données pour conformité
-- **Sauvegarde & Récupération** : Capacités automatisées de sauvegarde et reprise après sinistre
+- **Chiffrement**: Chiffrement de bout en bout des documents et des index de recherche
+- **Contrôles d’accès**: Intégration à Microsoft Entra ID pour les autorisations des utilisateurs et des groupes
+- **Résidence des données**: Contrôles de l’emplacement géographique des données pour la conformité
+- **Sauvegarde et récupération**: Fonctionnalités automatisées de sauvegarde et de reprise après sinistre
 
 ## 📈 Optimisation de la performance
 
@@ -188,7 +177,7 @@ Prêt à construire des systèmes RAG d’entreprise capables de gérer des docu
 
 ## Implémentation du code
 
-Le code complet et fonctionnel de cette leçon est disponible dans `05-dotnet-agent-framework.cs`.
+[Édition Notebook](./05-dotnet-agent-framework.ipynb) · [Application basée sur des fichiers](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 Pour exécuter l’exemple :
 

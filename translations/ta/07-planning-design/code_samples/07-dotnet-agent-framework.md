@@ -1,36 +1,37 @@
-# 🎯 Azure OpenAI (Responses API) உடன் திட்டமிடல் மற்றும் வடிவமைப்புக் கட்டமைப்புகள் (.NET)
+# 🎯 Microsoft Foundry (Responses API) உடன் திட்டமிடல் மற்றும் வடிவமைப்பு முறைகள் (.NET)
 
-## 📋 கற்கும் நோக்கங்கள்
+## 📋 கற்றல் நோக்கங்கள்
 
-இந்த நோட்புக், .NET-இல் Azure OpenAI (Responses API) மற்றும் Microsoft Agent Framework ஆகியவற்றைப் பயன்படுத்தி நுண்ணறிவுள்ள முகவர்களை உருவாக்குவதற்கான நிறுவனத் தரத்திலான திட்டமிடல் மற்றும் வடிவமைப்பு முறைகளை விளக்குகிறது. சிக்கலான பிரச்சினைகளைச் சிறு பகுதிகளாகப் பிரிக்கவும், பல படிகளைக் கொண்ட தீர்வுகளைத் திட்டமிடவும், .NET-இன் நிறுவன அம்சங்களைப் பயன்படுத்திச் சிக்கலான பணிப்பாய்வுகளைச் செயல்படுத்தவும் கூடிய முகவர்களை உருவாக்கக் கற்றுக்கொள்வீர்கள்.
+Microsoft Foundry (Responses API) உடன் .NET-இல் Microsoft Agent Framework-ஐப் பயன்படுத்தி அறிவார்ந்த முகவர்களை உருவாக்குவதற்கான நிறுவனத் தர திட்டமிடல் மற்றும் வடிவமைப்பு முறைகளை இந்த நோட்புக் விளக்குகிறது. சிக்கலான சிக்கல்களைப் பிரிக்கவும், பல-படி தீர்வுகளைத் திட்டமிடவும், .NET-இன் நிறுவன அம்சங்களுடன் நுட்பமான பணிப்பாய்வுகளைச் செயல்படுத்தவும் கூடிய முகவர்களை உருவாக்க நீங்கள் கற்றுக்கொள்வீர்கள்.
 
-## ⚙️ முன்தேவைகளும் அமைப்பும்
+## ⚙️ முன்தேவைகள் மற்றும் அமைப்பு
 
-**ஆரம்பிக்கும் சூழல்:**
-- .NET 9.0 SDK அல்லது அதற்கு மேல்
-- Visual Studio 2022 அல்லது C# விரிவுக்கூட்டத்துடன் VS Code
-- Azure OpenAI வளத்துடன் Azure சந்தா மற்றும் மாடல் பிரிவு
-- Azure CLI — `az login` உடன் உள்நுழையவும்
+இந்த எடுத்துக்காட்டில் உள்ள முகவர்கள் செயல்முறைக்குள் இயங்குகின்றனர். மாதிரி ஊகத்திற்கு அவர்கள் திட்டத்தின் Responses API-ஐ அழைக்கின்றனர்; அவர்கள் Foundry-இல் பதிவுசெய்யப்பட்ட முகவர் பதிப்புகள் அல்ல. பின் செய்யப்பட்ட SDK தொகுப்புகள் சில Responses மற்றும் கருவி வகைகளைச் சோதனைநிலை எனக் குறிக்கின்றன; எடுத்துக்காட்டுகள் அந்தக் கண்டறிதல்களுக்குத் தெளிவாக ஒப்புதல் அளிக்கின்றன.
+
+**மேம்பாட்டுச் சூழல்:**
+- .NET 10 SDK அல்லது அதற்கு மேற்பட்டது
+- .NET 10 ஆதரவுள்ள Visual Studio அல்லது C# நீட்சியுடன் VS Code
+- Microsoft Foundry திட்டமும் Responses-ஐ ஆதரிக்கும் மாதிரி வரிசைப்படுத்தலும் கொண்ட Azure சந்தா
+- Azure CLI — `az login` மூலம் உள்நுழையவும்
 
 **தேவையான சார்புகள்:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**சூழல் கட்டமைப்பு (.env கோப்பு):**
+**சூழல் உள்ளமைவு (.env கோப்பு):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## குறியீட்டை இயக்குவது
+## குறியீட்டை இயக்குதல்
 
-இது .NET ஒற்றை கோப்பு பயன்பாட்டை கொண்ட பாடமாகும். இதை இயக்க:
+இந்தப் பாடத்தில் .NET Single File App செயலாக்கம் உள்ளது. இதை இயக்க:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -40,27 +41,27 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-அல்லது dotnet run கட்டளையை பயன்படுத்துங்கள்:
+அல்லது dotnet run கட்டளையைப் பயன்படுத்தவும்:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## குறியீட்டின் செயல்படுத்தல்
+## குறியீட்டு செயலாக்கம்
 
-முழு செயல்படுத்தல் `07-dotnet-agent-framework.cs` இல் கிடைக்கிறது, இதில்:
+முழுமையான செயலாக்கம் `07-dotnet-agent-framework.cs` இல் கிடைக்கிறது; இது பின்வருவனவற்றை விளக்குகிறது:
 
-- DotNetEnv கொண்டு சூழல் கட்டமைப்பை ஏற்றுதல்
-- Azure OpenAI கிளையன்டை தயார் செய்து `GetChatClient().AsAIAgent()` மூலம் AI முகவரியை உருவாக்குதல்
-- JSON தொடர் வடிவத்தில் கட்டமைக்கப்பட்ட தரவுக் மாதிரிகள் (Plan மற்றும் TravelPlan) வரையறுக்கல்
-- JSON திட்டத்துடன் கட்டமைக்கப்பட்ட வெளியீட்டுடன் AI முகவரியை உருவாக்குதல்
-- வகை-பாதுகாக்கப்பட்ட பதில்களுடன் திட்டமிடல் கோரிக்கைகளை செயல்படுத்துதல்
+- DotNetEnv மூலம் சூழல் உள்ளமைவை ஏற்றுதல்
+- Microsoft Foundry கிளையண்டை உள்ளமைத்து, `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` பயன்படுத்தி AI முகவரை உருவாக்குதல்
+- JSON வரிசைப்படுத்தலுடன் கட்டமைக்கப்பட்ட தரவு மாதிரிகளை (Plan மற்றும் TravelPlan) வரையறுத்தல்
+- JSON schema-ஐப் பயன்படுத்தி கட்டமைக்கப்பட்ட வெளியீட்டுடன் AI முகவரை உருவாக்குதல்
+- வகை-பாதுகாப்பான பதில்களுடன் திட்டமிடல் கோரிக்கைகளைச் செயல்படுத்துதல்
 
-## முக்கியக் கருத்துக்கள்
+## முக்கிய கருத்துகள்
 
-### வகை-பாதுகாக்கப்பட்ட மாதிரிகளுடன் கட்டமைக்கப்பட்ட திட்டமிடல்
+### வகை-பாதுகாப்பான மாதிரிகளுடன் கட்டமைக்கப்பட்ட திட்டமிடல்
 
-முகவரி திட்டமிடல் வெளியீட்டின் கட்டமைப்பை C# வகுப்புகளைப் பயன்படுத்தி வரையறுக்கிறது:
+திட்டமிடல் வெளியீடுகளின் கட்டமைப்பை வரையறுக்க முகவர் C# வகுப்புகளைப் பயன்படுத்துகிறார்:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### கட்டமைக்கப்பட்ட வெளியீடுகளுக்கான JSON திட்டம்
+### கட்டமைக்கப்பட்ட வெளியீடுகளுக்கான JSON Schema
 
-முகவரி TravelPlan திட்டத்துடன் பொருந்தும் பதில்களை திருப்பவும் அமைக்கப்பட்டுள்ளது:
+TravelPlan schema-வுடன் பொருந்தும் பதில்களை வழங்குமாறு முகவர் உள்ளமைக்கப்பட்டுள்ளார்:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### திட்டமிடல் முகவரி உத்தரவுகள்
+### திட்டமிடல் முகவர் வழிமுறைகள்
 
-திட்டமிடும் முகவர், பணிகளை எந்த முகவருக்கு அனுப்ப வேண்டும் என்பதற்கான வழிமுறைகளை `ChatOptions.Instructions` மூலம் பெறுகிறது. அவற்றின்படி கீழே பட்டியலிடப்பட்டுள்ள முகவர்களுக்குத் துணைப் பணிகளை ஒதுக்குகிறது.
+திட்டமிடுபவர் தனது வழிமாற்று வழிமுறைகளை `ChatOptions.Instructions` மூலம் பெறுகிறார்; கீழே பட்டியலிடப்பட்டுள்ள முகவர்களுக்குப் பணிகளை ஒதுக்க அவற்றைப் பயன்படுத்துகிறார்.
 
-- FlightBooking: விமானங்களை முன்பதிவு செய்து விமானத் தகவல்களை வழங்க
-- HotelBooking: ஹோட்டல்களை முன்பதிவு செய்து ஹோட்டல் தகவல்களை வழங்க
-- CarRental: கார்கள் வாடகைக்கு முன்பதிவு செய்து வாடகை தகவல்களை வழங்க
-- ActivitiesBooking: நடவடிக்கைகள் முன்பதிவு செய்து நடவடிக்கை தகவல்களை வழங்க
-- DestinationInfo: இலக்குகளைப் பற்றிய தகவல்களை வழங்க
-- DefaultAgent: பொதுவான கோரிக்கைகளை கையாள
+- FlightBooking: விமானங்களை முன்பதிவு செய்வதற்கும் விமானத் தகவல்களை வழங்குவதற்கும்
+- HotelBooking: விடுதிகளை முன்பதிவு செய்வதற்கும் விடுதி தகவல்களை வழங்குவதற்கும்
+- CarRental: கார்களை முன்பதிவு செய்வதற்கும் கார் வாடகைத் தகவல்களை வழங்குவதற்கும்
+- ActivitiesBooking: செயல்பாடுகளை முன்பதிவு செய்வதற்கும் செயல்பாடுகள் பற்றிய தகவல்களை வழங்குவதற்கும்
+- DestinationInfo: இலக்கிடங்கள் பற்றிய தகவல்களை வழங்குவதற்கு
+- DefaultAgent: பொதுவான கோரிக்கைகளைக் கையாள்வதற்கு
 
 ## எதிர்பார்க்கப்படும் வெளியீடு
 
-பயணத் திட்டமிடல் கோரிக்கையுடன் முகவரியை இயக்கும்போது, அது கோரிக்கையை பகுப்பாய்வு செய்து பயனுள்ள பணி ஒதுக்கீடாக்களுடன் கட்டமைக்கப்பட்ட திட்டத்தை உருவாக்கும், இது JSON வடிவில் TravelPlan திட்டத்துக்கு ஏற்ப இருக்கும்.
+பயணத் திட்டமிடல் கோரிக்கையுடன் முகவரை இயக்கும்போது, அது கோரிக்கையைப் பகுப்பாய்வு செய்து, சிறப்பு முகவர்களுக்குப் பொருத்தமான பணிகளை ஒதுக்கும் கட்டமைக்கப்பட்ட திட்டத்தை உருவாக்கும்; அது TravelPlan schema-வுக்கு இணங்கும் JSON வடிவத்தில் இருக்கும்.
 
 ---
 

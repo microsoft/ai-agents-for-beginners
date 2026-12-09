@@ -1,84 +1,88 @@
-# 🤝 エンタープライズマルチエージェントワークフローシステム (.NET)
+# 🤝 エンタープライズ向けマルチエージェントワークフローシステム (.NET)
 
 ## 📋 学習目標
 
-このノートブックでは、Azure OpenAI (Responses API) と .NET の Microsoft Agent Framework を使用して、洗練されたエンタープライズグレードのマルチエージェントシステムを構築する方法を示します。複数の専門化されたエージェントが連携して構造化されたワークフローを通じて動作し、.NET のエンタープライズ機能を活用して本番環境対応のソリューションを実現する方法を学びます。
+このノートブックでは、Microsoft Foundry (Responses API) を使用して、.NET の Microsoft Agent Framework で高度なエンタープライズグレードのマルチエージェントシステムを構築する方法を紹介します。構造化されたワークフローを通じて連携する複数の専門エージェントをオーケストレーションし、.NET のエンタープライズ機能を活用して本番環境に対応したソリューションを実現する方法を学びます。
 
-**構築するエンタープライズマルチエージェントの機能:**
-- 👥 <strong>エージェントコラボレーション</strong>: コンパイル時検証による型安全なエージェント調整
-- 🔄 <strong>ワークフローオーケストレーション</strong>: .NET の非同期パターンを用いた宣言的ワークフロー定義
-- 🎭 <strong>役割の専門化</strong>: 強い型付けされたエージェントのパーソナリティと専門領域
-- 🏢 <strong>エンタープライズ統合</strong>: 監視とエラーハンドリングを備えた本番対応パターン
+**構築するエンタープライズ向けマルチエージェント機能:**
+- 👥 <strong>エージェント連携</strong>: コンパイル時の検証を備えた、型安全なエージェント連携
+- 🔄 <strong>ワークフローのオーケストレーション</strong>: .NET の非同期パターンによる宣言的なワークフロー定義
+- 🎭 <strong>役割の専門化</strong>: 強い型付けによるエージェントの個性と専門分野
+- 🏢 <strong>エンタープライズ統合</strong>: 監視とエラー処理を備えた、本番環境対応のパターン
 
-## ⚙️ 前提条件 & セットアップ
+## ⚙️ 前提条件とセットアップ
+
+このサンプルのエージェントはプロセス内で実行されます。モデル推論にはプロジェクトの Responses API を呼び出します。Foundry に登録されたエージェントバージョンではありません。固定された SDK パッケージでは、一部の Responses とツールの型が実験的として指定されています。このサンプルでは、これらの診断に明示的にオプトインしています。
 
 **開発環境:**
-- .NET 9.0 SDK 以上
-- Visual Studio 2022 または C# 拡張機能付き VS Code
-- Azure サブスクリプション（永続エージェント用）
+- .NET 10 SDK 以降
+- .NET 10 をサポートする Visual Studio、または C# 拡張機能を備えた VS Code
+- Responses に対応したモデルのデプロイがある Microsoft Foundry プロジェクト。`az login` でサインインしてください
 
 **必要な NuGet パッケージ:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+<strong>環境構成</strong> (シェル変数または追跡対象外の `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## コードサンプル
 
-本レッスンの完全な動作コードは、添付の C# ファイル [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs) にあります。
+このレッスンの完全に動作するコードは、付属の C# ファイルで確認できます: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 サンプルを実行するには:
 
 ```bash
-# ファイルを実行可能にする（Linux/macOS）
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# サンプルを実行する
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-または .NET CLI を使用して:
+または .NET CLI を使用:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## このサンプルの説明内容
+## このサンプルで紹介する内容
 
-このマルチエージェントワークフローシステムは、2つの専門エージェントを備えたホテル旅行推奨サービスを作成します:
+このマルチエージェントワークフローシステムは、2 つの専門エージェントを備えたホテル旅行のおすすめサービスを作成します:
 
-1. **FrontDesk エージェント**: アクティビティとロケーションの推奨を提供する旅行エージェント
-2. **Concierge エージェント**: 推奨内容をレビューし、本物で観光地化されていない体験を確保
+1. **FrontDesk Agent**: アクティビティや場所をおすすめする旅行エージェント
+2. **Concierge Agent**: おすすめを確認し、本物らしく、観光客向けではない体験であることを保証します
 
-エージェントは以下の流れで連携します:
+エージェントは次のワークフローで連携します:
 - FrontDesk エージェントが最初の旅行リクエストを受け取る
-- Concierge エージェントが推奨内容をレビューして精緻化する
-- ワークフローがリアルタイムに応答をストリーミング配信する
+- Concierge エージェントがおすすめを確認し、改善する
+- ワークフローが応答をリアルタイムでストリーミングする
 
-## 重要なコンセプト
+## 主な概念
 
-### エージェント調整
-本サンプルは、Microsoft Agent Framework を用いた型安全なエージェント調整をコンパイル時検証と共に示しています。
+### エージェントの連携
+このサンプルでは、コンパイル時の検証を備えた Microsoft Agent Framework による型安全なエージェント連携を紹介します。
 
-### ワークフローオーケストレーション
-.NET の非同期パターンを用いた宣言的ワークフロー定義により複数のエージェントをパイプラインで接続します。
+### ワークフローのオーケストレーション
+.NET の非同期パターンを使用した宣言的なワークフロー定義により、複数のエージェントをパイプラインで接続します。
 
-### 応答のストリーミング
-非同期列挙子とイベント駆動アーキテクチャを用いたエージェント応答のリアルタイムストリーミングを実装しています。
+### ストリーミング応答
+非同期列挙可能オブジェクトとイベント駆動型アーキテクチャを使用して、エージェントの応答をリアルタイムでストリーミングします。
 
 ### エンタープライズ統合
-以下を含む本番対応パターンを示しています:
-- 環境変数設定
+次のような、本番環境に対応したパターンを紹介します:
+- 環境変数の構成
 - セキュアな資格情報管理
-- エラーハンドリング
+- エラー処理
 - 非同期イベント処理
 
 ---

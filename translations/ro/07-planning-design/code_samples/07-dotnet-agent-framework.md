@@ -1,36 +1,37 @@
-# 🎯 Planificare și Modele de Proiectare cu Azure OpenAI (API de Răspunsuri) (.NET)
+# 🎯 Modele de planificare și proiectare cu Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Obiective de Învățare
+## 📋 Obiective de învățare
 
-Acest caiet demonstrează modele de planificare și proiectare la nivel enterprise pentru construirea de agenți inteligenți folosind Microsoft Agent Framework în .NET cu Azure OpenAI (API de Răspunsuri). Veți învăța cum să creați agenți capabili să descompună probleme complexe, să planifice soluții în mai mulți pași și să execute fluxuri de lucru sofisticate cu funcționalitățile enterprise .NET.
+Acest notebook prezintă modele de planificare și proiectare de nivel enterprise pentru crearea de agenți inteligenți folosind Microsoft Agent Framework în .NET cu Microsoft Foundry (Responses API). Veți învăța să creați agenți care pot descompune probleme complexe, planifica soluții în mai mulți pași și executa fluxuri de lucru sofisticate cu funcționalitățile enterprise din .NET.
 
-## ⚙️ Cerințe Prealabile și Configurare
+## ⚙️ Cerințe preliminare și configurare
 
-**Mediul de Dezvoltare:**
-- .NET 9.0 SDK sau versiune superioară
-- Visual Studio 2022 sau VS Code cu extensia C#
-- Un abonament Azure cu o resursă Azure OpenAI și un model implementat
-- Azure CLI — autentificare cu `az login`
+Agenții din acest exemplu rulează în proces. Aceștia apelează API-ul Responses al proiectului pentru inferența modelului; nu sunt versiuni de agenți înregistrate în Foundry. Pachetele SDK fixate marchează unele tipuri Responses și de instrumente ca experimentale; exemplele acceptă explicit aceste diagnostice.
 
-**Dependențe Necesare:**
+**Mediu de dezvoltare:**
+- .NET 10 SDK sau o versiune ulterioară
+- Visual Studio cu suport pentru .NET 10 sau VS Code cu extensia C#
+- Un abonament Azure cu un proiect Microsoft Foundry și o implementare de model compatibilă cu Responses
+- Azure CLI — conectați-vă cu `az login`
+
+**Dependențe necesare:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Configurarea Mediului (.env):**
+**Configurarea mediului (fișierul .env):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Rularea Codului
+## Rularea codului
 
-Lecția include o implementare .NET Single File App. Pentru a o rula:
+Această lecție include o implementare .NET Single File App. Pentru a o rula:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -46,21 +47,21 @@ Sau folosiți comanda dotnet run:
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## Implementarea Codului
+## Implementarea codului
 
-Implementarea completă este disponibilă în `07-dotnet-agent-framework.cs`, care demonstrează:
+Implementarea completă este disponibilă în `07-dotnet-agent-framework.cs`, unde sunt prezentate:
 
 - Încărcarea configurației mediului cu DotNetEnv
-- Configurarea clientului Azure OpenAI și crearea unui agent AI folosind `GetChatClient().AsAIAgent()`
+- Configurarea clientului Microsoft Foundry și crearea unui agent AI folosind `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Definirea modelelor de date structurate (Plan și TravelPlan) cu serializare JSON
-- Crearea unui agent AI cu output structurat folosind schema JSON
-- Executarea cererilor de planificare cu răspunsuri tip-safe
+- Crearea unui agent AI cu ieșire structurată folosind schema JSON
+- Executarea solicitărilor de planificare cu răspunsuri sigure din punctul de vedere al tipurilor
 
-## Concepte Cheie
+## Concepte-cheie
 
-### Planificare Structurată cu Modele Tip-Sigure
+### Planificare structurată cu modele sigure din punctul de vedere al tipurilor
 
-Agentul folosește clase C# pentru a defini structura ieșirilor planificării:
+Agentul folosește clase C# pentru a defini structura rezultatelor de planificare:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### Schema JSON pentru Ieșiri Structurate
+### Schema JSON pentru rezultate structurate
 
-Agentul este configurat să returneze răspunsuri conforme cu schema TravelPlan:
+Agentul este configurat să returneze răspunsuri care corespund schemei TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Instrucțiuni pentru Agentul de Planificare
+### Instrucțiunile agentului de planificare
 
-Planificatorul primește instrucțiunile de rutare prin `ChatOptions.Instructions` și le folosește pentru a atribui subtask-uri agenților enumerați mai jos.
+Planificatorul primește instrucțiunile de rutare prin `ChatOptions.Instructions` și le folosește pentru a atribui sub-sarcini agenților enumerați mai jos.
 
-- FlightBooking: Pentru rezervarea zborurilor și oferirea de informații despre zboruri
-- HotelBooking: Pentru rezervarea hotelurilor și oferirea de informații despre hoteluri
-- CarRental: Pentru rezervarea mașinilor și oferirea de informații despre închirieri auto
-- ActivitiesBooking: Pentru rezervarea activităților și oferirea de informații despre activități
-- DestinationInfo: Pentru oferirea de informații despre destinații
-- DefaultAgent: Pentru gestionarea cererilor generale
+- FlightBooking: Pentru rezervarea zborurilor și furnizarea informațiilor despre zboruri
+- HotelBooking: Pentru rezervarea hotelurilor și furnizarea informațiilor despre hoteluri
+- CarRental: Pentru închirierea mașinilor și furnizarea informațiilor despre închirierea de mașini
+- ActivitiesBooking: Pentru rezervarea activităților și furnizarea informațiilor despre activități
+- DestinationInfo: Pentru furnizarea informațiilor despre destinații
+- DefaultAgent: Pentru gestionarea solicitărilor generale
 
-## Ieșirea Așteptată
+## Rezultatul așteptat
 
-Când rulați agentul cu o cerere de planificare a călătoriei, acesta va analiza cererea și va genera un plan structurat cu atribuiri de sarcini adecvate agenților specializați, formatat ca JSON conform schemei TravelPlan.
+Când rulați agentul cu o solicitare de planificare a unei călătorii, acesta va analiza solicitarea și va genera un plan structurat, cu atribuiri corespunzătoare de sarcini agenților specializați, formatat ca JSON conform schemei TravelPlan.
 
 ---
 

@@ -1,183 +1,183 @@
-## Jina la Tukio: Jenga programu yako ya kwanza kwa msimbo na Microsoft Foundry Agent Service (toleo la EMEA/US)
+## Jina la Tukio: Jenga programu yako ya code-first ukitumia Microsoft Foundry Agent Service (toleo la EMEA/US)
 
 ## Maelezo
 
-Huduma ya Wakala wa Microsoft Foundry ni mchanganyiko usio na mshono wa huduma na SDK ambayo inarahisisha maendeleo ya suluhisho thabiti zinazoendeshwa na AI. Katika kikao hiki, utajifunza jinsi ya kujenga wakala wako mwenye msimbo wa kwanza wa AI kwa kutumia Azure ambaye anaweza kujibu maswali, kufanya uchambuzi wa data, na kuunganisha vyanzo vya data vya nje. Pia utachunguza usanifu tata zaidi, ikiwa ni pamoja na mawakala wengi wakifanya kazi pamoja.
+Microsoft Foundry Agent Service ni muunganiko usio na mshono wa huduma na SDK unaorahisisha uundaji wa suluhisho thabiti zinazoendeshwa na AI. Katika kipindi hiki, utajifunza jinsi ya kujenga wakala wako wa AI wa code-first ukitumia Azure, anayeweza kujibu maswali, kuchanganua data na kuunganisha vyanzo vya data vya nje. Pia utachunguza usanifu changamano zaidi, ikiwemo mawakala wengi wanaofanya kazi pamoja.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Jina la Tukio: Kubadilisha Mchakato wa Biashara kwa AI wa Wakala Wengi kwa kutumia Semantic Kernel
+## Jina la Tukio: Kubadilisha Michakato ya Biashara kwa kutumia AI ya Mawakala Wengi na Semantic Kernel
 
 ## Maelezo
 
-Gundua nguvu ya mifumo ya AI ya mawakala wengi kupitia maonyesho ya moja kwa moja na mafunzo ya vitendo na mifano ikiwa ni pamoja na mazungumzo ya kikundi, tafakari, mteuzi, na kijito. Tumia Mfumo wa Mchakato wa Semantic Kernel kuendesha na kupanua michakato muhimu ya biashara, kutoka msaada wa wateja hadi usimamizi wa miradi kwa kutumia Python.
+Gundua uwezo wa mifumo ya AI ya mawakala wengi kupitia maonyesho ya moja kwa moja na mafunzo ya vitendo kuhusu miundo ikiwemo gumzo la kikundi, tafakari, kiteuzi na kundi la mawakala. Tumia Semantic Kernel Process Framework kuendesha kiotomatiki na kupanua michakato muhimu ya biashara, kuanzia usaidizi kwa wateja hadi usimamizi wa miradi kwa kutumia Python
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Jina la Tukio: Kujenga Programu za Wakala kwa kutumia AutoGen v0.4
+## Jina la Tukio: Kujenga Programu za Kiagentiki kwa kutumia AutoGen v0.4
 
 ## Maelezo
 
-Kuanzia kujenga mawakala na timu za mawakala wengi kwa kutumia AutoGen v0.4. Tutashughulikia muhtasari wa usanifu mpya wa AutoGen v0.4 na kukuongoza jinsi ya kujenga timu ya mawakala wengi yenye kiolesura cha mtumiaji cha wavuti.
+Anza kujifunza kujenga mawakala na timu za mawakala wengi kwa kutumia AutoGen v0.4. Tutatoa muhtasari wa usanifu mpya wa AutoGen v0.4 na kukuonyesha jinsi ya kujenga timu ya mawakala wengi yenye kiolesura cha mtumiaji kinachotegemea wavuti.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Jina la Tukio: Kujaribu Wakala wa AI kwa mfano wa GitHub
+## Jina la Tukio: Kutengeneza Mifano ya Mawakala wa AI kwa kutumia GitHub Models
 
 ## Maelezo
 
-Shukrani kwa Mfano za GitHub, unahitaji tu akaunti ya GitHub kujenga wakala wako wa kwanza wa AI! Mfano za GitHub zinajumuisha mifano yenye nguvu kama OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1, na zingine nyingi, tayari kujaribiwa kwenye uwanja wa michezo au katika msimbo wako.
-Katika kikao hiki, tutadhihirisha jinsi ya kuunganisha na Mfano za GitHub kutoka Python, na kisha kujenga mawakala kwa kutumia vifurushi maarufu vya Python kama PydanticAI, AutoGen, na Semantic Kernel.
-Unaweza kufuatilia moja kwa moja kwenye GitHub Codespaces, au jaribu mifano mwenyewe wakati wowote baada ya kikao.
+Shukrani kwa GitHub Models, unachohitaji ili kujenga Wakala wako wa kwanza wa AI ni akaunti ya GitHub! GitHub Models inajumuisha modeli zenye uwezo mkubwa kama OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 na nyingine nyingi, ambazo uko tayari kuzijaribu kwenye playground au kwenye msimbo wako.
+Katika kipindi hiki, tutaonyesha jinsi ya kuunganisha na GitHub Models kutoka Python, kisha kujenga mawakala kwa kutumia vifurushi maarufu vya Python kama PydanticAI, AutoGen na Semantic Kernel.
+Unaweza kufuatilia kipindi moja kwa moja kwenye GitHub Codespaces, au ujaribu mifano mwenyewe wakati wowote baada ya kipindi.
 
-> **Note:** Mfano za GitHub zimeachwa (zitakapoondolewa Julai 2026). Usitumie Mfano za GitHub kwa miradi mipya — tumia mifano ya **Microsoft Foundry** badala yake.
+> **Dokezo kuhusu rekodi iliyohifadhiwa:** GitHub Models ilisitishwa Julai 2026. Tukio hili linaelezea muunganisho wa kihistoria; tumia modeli za **Microsoft Foundry** kwa miradi ya sasa.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Jina la Tukio: Kujenga mawakala kwa jeshi la mifano kutoka kwenye katalogi ya modeli ya Azure AI
+## Jina la Tukio: Kujenga mawakala kwa kutumia jeshi la modeli kutoka katalogi ya modeli za Azure AI
 
 ## Maelezo
 
-Katalogi ya modeli ya Azure AI inatoa aina kubwa ya mifano, yenye ujuzi na uwezo tofauti. Wakati unapotumia mfano uliotengenezwa tayari kuanza, wakiwa waendelezaji wanapotumia mchakato tata zaidi, wanaweza kutumia mifano maalum kufanya kazi katika mfumo wao wa kuchagua. Katika uwasilishaji huu tunapitia katalogi ya modeli na jinsi unavyoweza kujenga mawakala wanaokaa juu ya jeshi la mifano - bila kukugharimu utajiri.
+Katalogi ya modeli za Azure AI inatoa aina nyingi za modeli zenye ujuzi na uwezo tofauti. Unapoanza kwa kutumia modeli inayopatikana tayari, kadri wasanidi programu wanavyotumia mtiririko wa kazi wa kisasa zaidi, wanaweza kutumia modeli maalum kutekeleza kazi katika mfumo wanaoupenda. Katika wasilisho hili tutapitia matoleo ya katalogi ya modeli na jinsi unavyoweza kujenga mawakala wanaotumia modeli nyingi—bila kukugharimu pesa nyingi.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Jina la Tukio: API ya Wakala Wengi na LangGraph na Azure Cosmos DB
+## Jina la Tukio: API ya Mawakala Wengi kwa kutumia LangGraph na Azure Cosmos DB
 
 ## Maelezo
 
-Kuibuka kwa programu za AI za mawakala wengi kunabadilisha jinsi tunavyojenga mifumo ya akili - lakini unaandaa vipi kwa upanuzi halisi na utendaji? Katika kikao hiki, tutachunguza kwa kina programu ya mawakala wengi ya daraja la uzalishaji iliyojengwa na LangGraph kwa uratibu wa mawakala, FastAPI kwa safu ya API, na Azure Cosmos DB kama mgongo wa usimamizi wa hali, uhifadhi wa vector, na data za muamala.
+Kuongezeka kwa programu za AI za mawakala wengi kunabadilisha jinsi tunavyojenga mifumo mahiri—lakini unawezaje kuisanifu ili iweze kupanuka na kufanya kazi vizuri katika matumizi halisi? Katika kipindi hiki, tutachunguza kwa kina programu ya mawakala wengi iliyo tayari kwa matumizi ya uzalishaji, iliyojengwa kwa LangGraph kwa uratibu wa mawakala, FastAPI kwa safu ya API, na Azure Cosmos DB kama msingi wa usimamizi wa hali, uhifadhi wa vekta na data ya miamala.
 
-Kupitia maelezo ya kina ya msimbo, utaona jinsi ya kubuni na kutekeleza mtiririko wa kazi unaoendeshwa na wakala unaounganisha kwa urahisi uanzishaji ulioungwa mkono na uenezaji (RAG), uhifadhi wa kumbukumbu, na mabadiliko ya hali ya mabadiliko. Tutashughulikia:
+Kupitia uchanganuzi wa kina wa msimbo, utaona jinsi ya kubuni na kutekeleza mtiririko wa kazi unaoendeshwa na mawakala unaounganisha kwa urahisi uzalishaji ulioboreshwa kwa urejeshaji (RAG), uhifadhi endelevu wa kumbukumbu na mabadiliko ya hali yanayobadilika. Tutajadili:
 
-Ushirikiano wa wakala na LangGraph kwa hoja iliyopangwa
-Kuhifadhi rekodi ya mazungumzo ya wakati halisi kwa kutumia Azure Cosmos DB - hifadhidata ile ile inayotumiwa kuhifadhi mazungumzo katika ChatGPT, programu ya wakala wa AI inayokua haraka zaidi katika historia
-Utafutaji wa vector kwa ajili ya kupata maarifa kwa msaada wa uingizaji wa asili wa Cosmos DB
-Uwezo wa async wa FastAPI kuweka mwingiliano usio na kuchelewa na unaopanuka
-Mwisho wa kikao hiki, utakuwa na ramani wazi ya jinsi ya kujenga na kuweka programu zako mwenyewe za mawakala wengi zinazopanuka na zinazotegemea wingu zinazotumia nguvu ya AI ya kisasa na miundombinu ya wingu. Iwe wewe ni mhandisi wa AI, mbunifu wa wingu, au mendelezaji wa Python, mazungumzo haya yatakupa maarifa ya vitendo na mifano iliyothibitishwa kujenga kizazi kijacho cha programu zinazoendeshwa na AI
+Ushirikiano wa mawakala kwa kutumia LangGraph kwa hoja zilizopangwa
+Uhifadhi wa historia ya gumzo kwa wakati halisi kwa kutumia Azure Cosmos DB—hifadhidata ileile inayotumia historia ya gumzo katika ChatGPT, programu ya mawakala wa AI inayokua kwa kasi zaidi katika historia
+Utafutaji wa vekta kwa ajili ya urejeshaji wa maarifa kwa kutumia usaidizi asilia wa embeddings wa Cosmos DB
+Uwezo wa async wa FastAPI ili kuweka mwingiliano kuwa wa haraka na unaoweza kupanuka
+Mwishoni mwa kipindi hiki, utakuwa na mwongozo dhahiri wa kujenga na kusambaza programu zako za mawakala wengi zinazoweza kupanuka na zinazotumia teknolojia za kisasa za wingu, zinazotumia uwezo wa AI ya kisasa na miundombinu ya wingu. Iwe wewe ni mhandisi wa AI, msanifu wa wingu au msanidi wa Python, mazungumzo haya yatakupa maarifa ya vitendo na miundo iliyojaribiwa ili ujenge kizazi kijacho cha programu zinazoendeshwa na AI
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## Jina la Tukio: Wakala wako wa Kwanza wa AI katika JS na Microsoft Foundry Agent Service
+## Jina la Tukio: Wakala Wako wa Kwanza wa AI katika JS kwa kutumia Microsoft Foundry Agent Service
 
 ## Maelezo
 
-Jifunze jinsi ya kujenga wakala wako wa kwanza wa AI ukitumia SDK ya JavaScript ya Microsoft Foundry Agent Service, jukwaa lililosimamiwa kabisa linalorahisisha maendeleo. Utaona jinsi ya kumsanidi, kuunganisha zana kama Azure AI Search, na kutuma wakala rahisi wa kujibu maswali. Kwa maonyesho ya moja kwa moja, utagundua jinsi upigiaji zana kiotomatiki na usimamizi wa hali unavyorahisisha mchakato. Kamili kwa wanaoanza, kikao hiki kinakupa hatua za vitendo na vidokezo kuanza safari yako ya wakala wa AI kwa ujasiri.
+Jifunze jinsi ya kujenga wakala wako wa kwanza wa AI kwa kutumia JavaScript SDK ya Microsoft Foundry Agent Service, jukwaa linalosimamiwa kikamilifu linalorahisisha uendelezaji. Utaona jinsi ya kuisanidi, kuunganisha zana kama Azure AI Search na kusambaza wakala rahisi wa kujibu maswali. Kupitia onyesho la moja kwa moja, utagundua jinsi upigaji simu wa zana kiotomatiki na usimamizi wa hali hurahisisha mchakato. Kipindi hiki kinafaa kwa wanaoanza na kinakupa hatua na vidokezo vya vitendo ili uanze safari yako ya kujenga mawakala wa AI kwa ujasiri.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Jina la Tukio: Kutoa Amri ni Kuandaa Msimbo Mpya: Kutana na GenAIScript
+## Jina la Tukio: Kuandika Vidokezo Ndiyo Kuandika Skripti Mpya: Kutana na GenAIScript
 
 ## Maelezo
 
-jQuery mara moja ilifanya maendeleo ya wavuti kuwa rahisi kwa kuficha ugumu, na kuwafanya waendelezaji kuzingatia ujenzi badala ya kupigana na matatizo ya kivinjari. Leo, maendeleo ya AI yanakutana na changamoto kama hiyo. Mifano mipya inazuka kwa kasi na kuendana nayo kunaweza kuwa mzito, hasa zana za AI—hasa zile za wakala—zikiwa zinaongezeka nguvu na ugumu. Je, ungeweza kutumia uwezo wa hali ya juu wa AI kuendesha kazi kwa urahisi, kwa kutumia abstractions rahisi na za kawaida za JavaScript? Ingia GenAIScript—njia ya kuingiza AI katika mchakato wako bila shida, ukitumia amri kama vipande vya msimbo vinavyoweza kutumika tena. Katika mazungumzo haya, tutaangazia jinsi GenAIScript inavyoifanya uendeshaji wa AI kuwa wa kawaida kama kuandika JavaScript, ikikusaidia kupunguza kazi za kurudia bila uhitaji wa utaalam wa kina wa AI.
+jQuery ilirahisisha uendelezaji wa wavuti kwa kuficha ugumu, na kuwawezesha wasanidi programu kulenga kujenga badala ya kupambana na tofauti za vivinjari. Leo, uendelezaji wa AI unakabiliwa na changamoto kama hiyo. Miundo mipya huibuka kila mara na kuifuatilia kunaweza kuwa kugumu, hasa kadri zana za AI—hasa zile za kiagentiki—zinavyokuwa na nguvu na ugumu zaidi. Je, ikiwa ungeweza kutumia uwezo wa kisasa wa AI kuendesha kazi kiotomatiki kwa kutumia vifupisho rahisi na vilivyozoeleka vya JavaScript? Hapo ndipo GenAIScript inapoingia—njia ya kuunganisha AI katika mtiririko wako wa kazi kwa urahisi, kwa kutumia vidokezo kama vipande vya msimbo vinavyoweza kutumiwa tena. Katika mazungumzo haya, tutachunguza jinsi GenAIScript inavyofanya mawakala wa uendeshaji kiotomatiki wa AI wawe rahisi kutumia kama kuandika JavaScript, na kukusaidia kurahisisha kazi zinazojirudia bila kuhitaji utaalamu wa kina wa AI.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Jina la Tukio: Wakala wanaoungwa mkono na Maarifa kwa kutumia LlamaIndex.TS
+## Jina la Tukio: Mawakala wanaoongezewa maarifa kwa kutumia LlamaIndex.TS
 
 ## Maelezo
 
-LlamaIndex inajulikana kwa kufanya iwe rahisi kujenga Uenezaji-Uliyoongezwa wa Uundaji (RAG), lakini mifumo yetu pia hurahisisha kujenga mawakala na mifumo ya mawakala wengi! Katika kikao hiki tutawasilisha Mitiririko ya Kazi, kitengo chetu cha msingi cha kujenga mifumo ya wakala, na kujenga wakala anayetumia RAG na zana nyingine.
+LlamaIndex inajulikana kwa kurahisisha ujenzi wa Retrieval-Augmented Generation (RAG), lakini mifumo yetu pia hurahisisha ujenzi wa mawakala na mifumo ya mawakala wengi! Katika kipindi hiki tutatambulisha Workflows, kijenzi chetu cha msingi cha mifumo ya kiagentiki, na kujenga wakala anayetumia RAG na zana nyingine.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## Jina la Tukio: Wakala wa AI kwa Java kwa kutumia Microsoft Foundry na GitHub Copilot
+## Jina la Tukio: Mawakala wa AI kwa Java kwa kutumia Microsoft Foundry na GitHub Copilot
 
 ## Maelezo
 
-Katika kikao hiki tutakuonyesha jinsi ya kuingiza uwezo wa hali ya juu wa Wakala wa AI katika programu zako za Java kwa kutumia Microsoft Foundry, ikiwa ni pamoja na kuweka malengo ya mradi na kujaribu mifano na kupeleka suluhisho zinazo tayari kwa usalama na kwa kiwango. Njiani, utajifunza jinsi GitHub Copilot (katika IntelliJ, VS Code, na Eclipse) inavyorahisisha uandishi wa msimbo na uundaji wa amri, huku mbinu bora za uchaguzi wa mfano, urekebishaji, na mitiririko ya kazi ya wakala zikihakikisha maendeleo yenye uwajibikaji na ufanisi. Iwe wewe ni mpya kwa mawakala wa AI au unatafuta mbinu za hali ya juu za ujenzi wa wakala, kikao hiki kitakupa maarifa ya vitendo kutoa uzoefu wa ngazi ya juu kwa zana unazozijua tayari.
+Katika kipindi hiki tutakuonyesha jinsi ya kupachika uwezo wa hali ya juu wa Wakala wa AI katika programu zako za Java kwa kutumia Microsoft Foundry, ikiwemo kuweka malengo ya mradi na kujaribu modeli, pamoja na kusambaza kwa usalama suluhisho zilizo tayari kwa matumizi ya uzalishaji kwa kiwango kikubwa. Katika mchakato huo, utajifunza jinsi GitHub Copilot (katika IntelliJ, VS Code na Eclipse) inavyoweza kurahisisha uandishi wa msimbo na uundaji wa vidokezo, huku mbinu bora za kuchagua modeli, kuiboresha na mtiririko wa kazi wa kiagentiki zikihakikisha uendelezaji unaowajibika na wenye ufanisi. Iwe wewe ni mgeni katika Mawakala wa AI au unatafuta mbinu za hali ya juu za kujenga mawakala, kipindi hiki kitakupa uwezo wa kuleta matumizi ya kiwango kinachofuata kwa kutumia zana unazozifahamu tayari.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Jina la Tukio: Kujenga Wakala wa AI wa Java kwa kutumia LangChain4j na Vikao vya Mabadiliko
+## Jina la Tukio: Kujenga Mawakala wa AI wa Java kwa kutumia LangChain4j na Dynamic Sessions
 
 ## Maelezo
 
-Fungua uwezo wa mawakala wa AI katika programu zako za Java kwa kuunganisha LangChain4j na vikao vya mabadiliko vya Azure Container Apps (ACA) vilivyounganishwa na huduma za Azure AI. Kikao hiki kinaonyesha mfano wa vitendo wa kujenga wakala aliye na uwezo wa kuingiliana na mazingira ya mbali, ikiwa ni pamoja na usimamizi wa faili. Jifunze jinsi ya kufafanua zana za kawaida, kuziweka katika mitiririko ya kazi ya wakala, na kutumia miundombinu ya Azure inayopanuka kuweka suluhisho zenye akili na zinazoendelea.
+Tumia kikamilifu uwezo wa Mawakala wa AI katika programu zako za Java kwa kuchanganya LangChain4j na vipindi vinavyobadilika vya Azure Container Apps (ACA) vilivyounganishwa na huduma za Azure AI. Kipindi hiki kinaonyesha mfano wa vitendo wa kujenga wakala anayeweza kuingiliana na mazingira ya mbali, ikiwemo usimamizi wa faili. Jifunze jinsi ya kufafanua zana maalum, kuziunganisha katika mtiririko wa kazi wa mawakala na kutumia miundombinu ya Azure inayoweza kupanuka ili kusambaza suluhisho mahiri na zinazobadilika.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Jina la Tukio: Wakala wa AI Wasiowajibika
+## Jina la Tukio: Mawakala wa AI Wasio Wajibikaji
 
 ## Maelezo
 
-Jiunge nasi tunapochunguza hatari zinazoletwa na mawakala wa AI na kushughulikia changamoto ya kuingiza maadili ya AI yaoaminifu katika majukwaa ya mazungumzo ya AI! Kikao hiki kinakagua kwa kina mifano ya mawakala wa AI wasiowajibika—kikionesha mifano ya kushangaza ya kushindwa kwa mifano, mbinu za kuvunja kanuni za usalama (jailbreaks), na hatari nyingine zinazopunguza uaminifu na ufuataji wa sheria.
+Jiunge nasi kuchunguza hatari zinazoweza kusababishwa na mawakala wa AI na kukabiliana na changamoto ya kupachika mbinu za AI inayoaminika katika majukwaa ya AI ya mazungumzo! Kipindi hiki kinachunguza kwa kina mifano ya mawakala wa AI wasio wajibikaji—kikionyesha mifano ya kushangaza ya hitilafu za modeli, mashambulizi ya jailbreak ya kimkakati na hatari nyingine zinazodhoofisha uaminifu na uzingatiaji wa kanuni.
 
-Tutachunguza zana za hali ya juu za Microsoft kwa AI ya kuaminika, ikiwa ni pamoja na vichujio vya maudhui, mikakati ya timu nyekundu, na tathmini—ikijumuisha maonyesho ya moja kwa moja ya mawakala wa AI wanaoonekana kwa njia ya uwajibikaji na kinyume cha uwajibikaji kwa njia ambazo hutashangaza.
+Tutachunguza zana za kisasa za Microsoft za AI inayoaminika, ikiwemo vichujio vya maudhui, mikakati ya red teaming na tathmini—pamoja na maonyesho ya moja kwa moja ya mawakala wa AI wanaotenda kwa uwajibikaji na bila uwajibikaji kwa njia ambazo hutaamini.
 
-🔥 Unachotoka nacho:
-✅ Jinsi ya kugundua na kupunguza hatari za AI kabla hazijatumiwa vibaya
-✅ Jinsi ya kutumia Azure AI Content Safety kugundua na kupunguza tabia hatarishi
-✅ Mbinu ya siri ya kufanya mawakala wa AI wawe wa kuaminika
+🔥 Mambo utakayojifunza:
+✅ Jinsi ya kutambua na kupunguza hatari za AI kabla hazijatumiwa vibaya
+✅ Jinsi ya kusambaza Azure AI Content Safety ili kugundua na kupunguza tabia hatarishi
+✅ Siri ya kufanya mawakala wa AI waaminike
 
-Jiandae kwa kikao kilichojaa msisimko, drama ya AI yenye viwango vya juu, na mikakati muhimu ya kujua kuhakikisha AI yako iko upande wa historia. Usijenge tu AI—jenge AI inayojali!
+Jiandae kwa kipindi kilichojaa msisimko, drama ya AI yenye matokeo makubwa na mikakati muhimu ya kuhakikisha AI yako inakuwa upande sahihi wa historia. Usijenge AI tu—jenga AI yenye maana!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Jina la Tukio: Jenga programu yako ya kwanza kwa msimbo na Microsoft Foundry Agent Service (.NET)
+## Jina la Tukio: Jenga programu yako ya code-first ukitumia Microsoft Foundry Agent Service (.NET)
 
 ## Maelezo
 
-Huduma ya Wakala wa Microsoft Foundry ni mchanganyiko usio na mshono wa huduma na SDK ambayo inarahisisha maendeleo ya suluhisho thabiti zinazoendeshwa na AI. Katika kikao hiki, utajifunza jinsi ya kujenga wakala wako mwenye msimbo wa kwanza wa AI kwa kutumia Azure na C# ambaye anaweza kujibu maswali, kufanya uchambuzi wa data, na kuunganisha vyanzo vya data vya nje. Pia utachunguza usanifu tata zaidi, ikiwa ni pamoja na mawakala wengi wakifanya kazi pamoja.
+Microsoft Foundry Agent Service ni muunganiko usio na mshono wa huduma na SDK unaorahisisha uundaji wa suluhisho thabiti zinazoendeshwa na AI. Katika kipindi hiki, utajifunza jinsi ya kujenga wakala wako wa AI wa code-first kwa kutumia Azure na C#, anayeweza kujibu maswali, kuchanganua data na kuunganisha vyanzo vya data vya nje. Pia utachunguza usanifu changamano zaidi, ikiwemo mawakala wengi wanaofanya kazi pamoja.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## Jina la Tukio: Wakala wa AI + Aspire
+## Jina la Tukio: Mawakala wa AI + Aspire
 
 ## Maelezo
 
-Katika kikao hiki tutashiriki baadhi ya maendeleo ya kusisimua zaidi kwenye jukwaa la .NET kuhusu Wakala. Gundua hali ya sasa ya .NET, ikiwa ni pamoja na vipengele vipya na uboreshaji wake. Chunguza uwezo mkubwa wa Wakala wa AI. Na tutafanya uandishi wa msimbo wa moja kwa moja na Wakala na Aspire.
+Katika kipindi hiki tutashiriki baadhi ya maendeleo ya kusisimua zaidi kuhusu Mawakala katika jukwaa la .NET. Gundua hali ya sasa ya .NET, ikiwemo vipengele na maboresho yake mapya. Chunguza uwezo mkubwa wa Mawakala wa AI. Pia tutafanya uandishi wa msimbo wa moja kwa moja kwa kutumia Mawakala na Aspire.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Jina la Tukio: Semantic Kernel na C# kujenga programu za AI za mawakala wengi zinazoendeshwa na Azure Cosmos
+## Jina la Tukio: Semantic Kernel kwa C# ya kujenga programu za AI za mawakala wengi zinazoendeshwa na Azure Cosmos
 
 ## Maelezo
 
-Tutakupeleka kupitia programu ya mawakala wengi kwa C# iliyojengwa juu ya mfumo wa Semantic Kernel. Utaelewa dhana nyuma ya programu za wakala, kuelewa maelezo ya utekelezaji na nuances, na kujifunza jinsi ya kuingiza Azure Cosmos DB kama hifadhidata kwa matumizi mbalimbali.
+Tutakuongoza katika programu ya mawakala wengi ya C# iliyojengwa juu ya mfumo wa Semantic Kernel. Utaelewa dhana za msingi za programu za kiagentiki, maelezo na vipengele vidogo vya utekelezaji wake, na kujifunza jinsi ya kuunganisha Azure Cosmos DB kama hifadhidata kwa matumizi mbalimbali.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>

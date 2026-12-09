@@ -1,22 +1,35 @@
-# Primer Github MCP strežnika
+# Primer strežnika Github MCP
 
 ## Opis
 
-To je bila predstavitvena različica ustvarjena za AI Agents Hackathon, ki ga je gostil Microsoft Reactor.
+To je predstavitveni projekt, ustvarjen za hekaton AI Agents, ki ga je organiziral Microsoft Reactor.
 
-Orodje se uporablja za priporočanje projektov za hackathon glede na uporabnikove Github repozitorije.
-To se izvaja z:
+Orodja priporočajo projekte za hekaton na podlagi uporabnikovih repozitorijev Github.
+To poteka tako:
 
-1. **Github Agent** - Uporaba Github MCP Serverja za pridobivanje repozitorijev in informacij o teh repozitorijih.
-2. **Hackathon Agent** - Prevzame podatke od Github Agenta in iz njih ustvari ustvarjalne ideje za hackathon projekte glede na projekte, jezike, ki jih uporablja uporabnik, in projektne smernice za AI Agents hackathon.
-3. **Events Agent** - Na podlagi predlogov hackathon agenta, events agent priporoči ustrezne dogodke iz serije AI Agent Hackathon.
+1. **Agent Github** - Uporablja strežnik Github MCP za pridobivanje repozitorijev in informacij o njih.
+2. **Agent za hekaton** - Prevzame podatke od agenta Github in pripravi ustvarjalne zamisli za projekte hekatona na podlagi projektov, jezikov, ki jih uporablja uporabnik, in tematskih sklopov hekatona AI Agents.
+3. **Agent za dogodke** - Na podlagi predloga agenta za hekaton agent za dogodke priporoči ustrezne dogodke iz serije hekatonov AI Agent.
 ## Zagon kode 
+
+### Namestitev odvisnosti
+
+Ta izbirni uporabniški vmesnik Chainlit uporablja Chainlitovo vgrajeno integracijo MCP. Chainlit
+2.12.0 trenutno zahteva `mcp<2`, medtem ko drugi vzorčni primeri MCP v tečaju uporabljajo
+MCP SDK 2.3.0. Ta predstavitveni projekt hranite v njegovem lastnem virtualnem okolju:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ### Spremenljivke okolja
 
-Ta demo uporablja Microsoft Agent Framework, Azure OpenAI Service, Github MCP Server in Azure AI Search.
+Ta predstavitveni projekt uporablja Microsoft Agent Framework, Azure OpenAI Service, strežnik Github MCP in Azure AI Search.
 
-Prepričajte se, da imate nastavljene ustrezne spremenljivke okolja za uporabo teh orodij:
+Prepričajte se, da so nastavljene ustrezne spremenljivke okolja za uporabo teh orodij:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -25,45 +38,45 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## Zagon Chainlit strežnika
+## Zagon strežnika Chainlit
 
-Za povezavo s MCP strežnikom ta demo uporablja Chainlit kot klepetalni vmesnik. 
+Za povezavo s strežnikom MCP ta predstavitveni projekt uporablja Chainlit kot vmesnik za klepet. 
 
-Za zagon strežnika uporabite naslednji ukaz v terminalu:
+Za zagon strežnika v terminalu uporabite naslednji ukaz:
 
 ```bash
 chainlit run app.py -w
 ```
 
-To bi moralo zagnati vaš Chainlit strežnik na `localhost:8000` in tudi napolniti vaš Azure AI Search Index z vsebino `event-descriptions.md`. 
+S tem bi se moral zagnati strežnik Chainlit na `localhost:8000`, prav tako pa bi se moral indeks Azure AI Search napolniti z vsebino `event-descriptions.md`. 
 
-## Povezava s MCP strežnikom
+## Povezovanje s strežnikom MCP
 
-Za povezavo s Github MCP Serverjem izberite ikono "vtič" pod vnosnim poljem za klepet "Type your message here..":
+Če se želite povezati s strežnikom Github MCP, izberite ikono »vtiča« pod poljem za klepet »Tukaj vnesite sporočilo..«:
 
 ![Povezava MCP](../../../../../translated_images/sl/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Od tam lahko kliknete na "Connect an MCP", da dodate ukaz za povezavo z Github MCP Serverjem:
+Nato lahko kliknete »Poveži MCP«, da dodate ukaz za povezavo s strežnikom Github MCP:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Zamenjajte "[YOUR PERSONAL ACCESS TOKEN]" z vašim dejanskim Personal Access Tokenom. 
+"[YOUR PERSONAL ACCESS TOKEN]" zamenjajte s svojim dejanskim žetonom za osebni dostop. 
 
-Po povezavi bi morali poleg ikone vtiča videti (1), kar potrjuje, da je povezava vzpostavljena. Če ne, poskusite znova zagnati chainlit strežnik z `chainlit run app.py -w`.
+Po vzpostavitvi povezave bi morali ob ikoni vtiča videti (1), kar potrjuje, da je povezava vzpostavljena. Če tega ne vidite, poskusite znova zagnati strežnik Chainlit z ukazom `chainlit run app.py -w`.
 
-## Uporaba demoja 
+## Uporaba predstavitvenega projekta 
 
-Za zagon delovnega toka agentov, ki priporočajo hackathon projekte, lahko vnesete sporočilo, kot na primer: 
+Če želite zagnati potek dela agenta, ki priporoča projekte za hekaton, lahko vnesete sporočilo, kot je: 
 
-"Recommend hackathon projects for the Github user koreyspace"
+»Priporoči projekte za hekaton za uporabnika Github koreyspace«
 
-Router Agent bo analiziral vašo zahtevo in določil, katera kombinacija agentov (GitHub, Hackathon in Events) je najbolj primerna za obravnavo vaše poizvedbe. Agenti sodelujejo, da zagotovijo obsežna priporočila na osnovi analize GitHub repozitorijev, idej za projekte in ustreznih tehnoloških dogodkov.
+Usmerjevalni agent bo analiziral vašo zahtevo in določil, katera kombinacija agentov (GitHub, hekaton in dogodki) je najprimernejša za obravnavo vaše poizvedbe. Agenti sodelujejo pri pripravi celovitih priporočil na podlagi analize repozitorijev GitHub, snovanja projektov in ustreznih tehnoloških dogodkov.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Izjava o omejitvi odgovornosti:
-Ta dokument je bil preveden s pomočjo storitve za prevajanje z uporabo umetne inteligence Co-op Translator (https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, upoštevajte, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v izvirnem jeziku velja za avtoritativni vir. Za kritične informacije priporočamo strokovni človeški prevod. Ne odgovarjamo za kakršnekoli nesporazume ali napačne interpretacije, ki bi izhajale iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

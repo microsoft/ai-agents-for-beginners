@@ -1,94 +1,109 @@
 ---
 name: deploying-scalable-agents
 license: MIT
+description: 'Duceți un prototip funcțional de agent la o implementare de producție
+  scalabilă și observabilă pe Microsoft Foundry. Acoperă modelele de implementare
+  (găzduire pe client, agenți găzduiți, fluxuri de lucru pentru agenți), ciclul de
+  viață al agentului, rutarea modelelor, memorarea în cache a răspunsurilor, porțile
+  de evaluare, aprobarea cu implicarea unui operator uman, observabilitatea cu OpenTelemetry,
+  optimizarea costurilor și testarea rapidă a agenților implementați cu acțiunea AI
+  Smoke Test. Se bazează pe Lecția 16 din AI Agents for Beginners. USE FOR: implementarea
+  unui agent în producție, scalarea unui agent, agent găzduit în Microsoft Foundry,
+  Foundry Agent Service, rutarea modelelor, memorarea în cache a răspunsurilor, poartă
+  de evaluare, poartă de lansare, flux de lucru pentru aprobarea de către un operator
+  uman, observabilitatea agenților, urmărirea agenților, optimizarea costurilor agenților,
+  testarea rapidă a unui agent găzduit, agent de asistență pentru clienți în producție.
+  DO NOT USE FOR: crearea primului agent (începeți cu Lecția 01), rularea agenților
+  local, pe dispozitiv (folosiți local-ai-agents / Lecția 17), furnizarea de infrastructură
+  Azure fără legătură cu agenții, ținte de implementare care nu sunt Foundry.'
 ---
 # Implementarea agenților scalabili cu Microsoft Foundry
 
-> Competență complementară pentru [Lecția 16 – Implementarea agenților scalabili](../../../16-deploying-scalable-agents/README.md).
-> Folosește-o pentru a ajuta un cursant să treacă un agent de la prototip la o implementare de producție scalabilă, observabilă.
-> Fundamentează fiecare recomandare pe conținutul lecției și
-> pe notebook-ul executabil; nu inventa API-uri Foundry.
+> Abilitate complementară pentru [Lecția 16 – Implementarea agenților scalabili](../../../16-deploying-scalable-agents/README.md).
+> Folosește-o pentru a ajuta un cursant să treacă un agent de la prototip la o
+> implementare în producție scalabilă și observabilă. Fundamentează fiecare recomandare pe conținutul lecției și
+> pe notebookul executabil; nu inventa API-uri Foundry.
 
-## Declanșatoare
+## Declanșatori
 
-Activează această competență când un cursant dorește să:
+Activează această abilitate când un cursant dorește să:
 - Implementeze un agent în Microsoft Foundry ca **agent găzduit** și să-l facă versionat/observabil.
-- Aleagă între modele de implementare **client-hosted, hosted-agent și agent-workflow**.
-- Adauge **routare de model**, **stocare în cache a răspunsurilor**, sau **concurență limitată** pentru a controla latența și costul.
-- Adauge o **poartă de evaluare** pentru ca o versiune proastă a agentului să nu fie livrată.
-- Adauge un pas de **aprobarea umană în buclă** pentru acțiuni cu risc ridicat.
-- Instrumentează un agent cu trasare **OpenTelemetry** pentru observabilitate în producție.
-- **Testare rapidă** (smoke-test) a unui agent implementat ca o poartă post-implementare rapidă.
+- Aleagă între modelele de implementare **găzduit de client, agent găzduit și flux de lucru pentru agenți**.
+- Adauge **rutarea modelelor**, **memorarea în cache a răspunsurilor** sau **concurența limitată** pentru a controla latența și costurile.
+- Adauge un **prag de evaluare** astfel încât o versiune necorespunzătoare a agentului să nu poată fi lansată.
+- Adauge un pas de **aprobare cu intervenție umană** pentru acțiuni cu risc ridicat.
+- Instrumenteze un agent cu trasare **OpenTelemetry** pentru observabilitate în producție.
+- **Testeze rapid** un agent implementat, ca verificare rapidă după implementare.
 
 ## Model mental de bază
 
-Un agent de producție este în cea mai mare parte scheletul operațional *în jurul* modelului (~80%),
-nu modelul în sine. Mapează fiecare recomandare la unul dintre aceste aspecte:
+Un agent de producție este în mare parte scheletul operațional *din jurul* modelului (~80%),
+nu modelul în sine. Asociază fiecare recomandare cu una dintre aceste preocupări:
 
-| Aspect | Prototip → Producție |
+| Preocupare | Prototip → Producție |
 |---------|------------------------|
-| Găzduire | notebook → serviciu găzduit versionat |
-| Identitate | `az login` → identitate gestionată + RBAC cu scop limitat |
-| Stare | în memorie → depozit de fire/memorie externalizat |
-| Eșec | traceback → retrieri, fallback-uri, alerte |
-| Cost | „câțiva cenți” → urmărit, rutat, cache-uit, bugetat |
-| Calitate | evaluare vizuală → poartă de evaluare automată |
-| Încredere | aprobare manuală → politică + om în buclă |
+| Găzduire | notebook → serviciu găzduit cu versiuni |
+| Identitate | propriul tău `az login` → identitate gestionată + RBAC cu domeniu de aplicare limitat |
+| Stare | în memorie → stocare externă pentru fire de conversație/memorie |
+| Eșec | traceback → reîncercări, soluții de rezervă, alerte |
+| Cost | „câțiva cenți” → urmărit, rutat, memorat în cache, bugetat |
+| Calitate | evaluare vizuală → prag de evaluare automatizat |
+| Încredere | aprobi tu → politică + intervenție umană |
 
-## Modele de implementare (alege unul sau combină)
+## Modele de implementare (alege unul sau combină-le)
 
-1. **Client-hosted** — bucla de raționament rulează în procesul tău. Control maxim; deții scalarea/gestionarea stării.
-2. **Agent găzduit (Foundry Agent Service)** — Foundry găzduiește bucla, stochează firele, impune RBAC/siguranța conținutului, afișează agentul în portal. Mai puțin control, suprafață operațională mult mai mică.
-3. **Flux de lucru agent** — mai mulți agenți/unelte compuse într-un graf cu ramificații, noduri de aprobare și puncte de verificare durabile.
+1. **Găzduit de client** — bucla de raționare rulează în procesul tău. Control maxim; tu gestionezi scalarea/starea.
+2. **Agent găzduit (Foundry Agent Service)** — Foundry găzduiește bucla, stochează firele de conversație, aplică RBAC/siguranța conținutului și afișează agentul în portal. Mai puțin control, mult mai puține operațiuni de gestionat.
+3. **Flux de lucru pentru agenți** — mai mulți agenți/instrumente compuși într-un graf cu ramificări, noduri de aprobare și puncte de control persistente.
 
-## Ciclu de viață (bucla care livrează un agent)
+## Ciclu de viață (bucla prin care se lansează un agent)
 
-`creare → versionare → evaluare (poartă) → implementare găzduită → observare online → colectare eșecuri → repetare`.
-**Evaluarea offline este o poartă, nu o idee secundară** — o versiune nu se livrează
-decât dacă trece pragul. Observabilitatea online alimentează eșecurile reale
+`create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
+**Evaluarea offline este un prag de trecere, nu un detaliu ulterior** — o versiune nu este lansată
+decât dacă depășește pragul. Observabilitatea online introduce eșecurile reale înapoi
 în setul de teste offline.
 
-## Pârghii de scalare și cost (în ordine de prioritate)
+## Pârghii pentru scalare și cost (în ordinea priorității)
 
-1. **Dimensionează corect modelul** — folosește cel mai mic model care trece poarta de evaluare.
-2. **Rutează după complexitate** — model mic/rapid pentru cereri simple, model mare pentru raționament real (clasificator DIY sau Foundry Model Router).
-3. **Cache-uiește** — servește cererile aproape duplicate fără apel la model.
-4. **Design fără stare + concurență limitată** — externalizează starea; încearcă retrieri cu backoff.
+1. **Alege dimensiunea potrivită a modelului** — folosește cel mai mic model care trece pragul de evaluare.
+2. **Rutează în funcție de complexitate** — model mic/rapid pentru cereri simple, model mare pentru raționamente complexe (clasificator DIY sau Foundry Model Router).
+3. **Memorează în cache** — procesează cereri aproape identice fără a apela un model.
+4. **Proiectare fără stare + concurență limitată** — stochează starea extern; reîncearcă cu pauze progresive.
 
-## Modele cheie de reprodus
+## Modele-cheie de reprodus
 
-Indică cursantului acestea din notebook-ul
+Orientează cursantul către acestea din notebook
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Handler-ul de cereri**: cache → rutare după complexitate → span de trasare → rulare → cache.
-- **Poarta de evaluare**: acordă un scor unui set de teste offline; returnează `pass_rate >= threshold` și implementează doar dacă este adevărat.
-- **Aprobare umană**: `@tool(approval_mode="always_require")` pentru acțiuni precum rambursări mari.
-- **Trasare**: învelește fiecare cerere în `tracer.start_as_current_span(...)` și setează atribute precum `routed.model`, `customer.id`.
+- **Gestionarea cererilor**: cache → rutare după complexitate → span de trasare → execuție → cache.
+- **Prag de evaluare**: evaluează un set de teste offline; returnează `pass_rate >= threshold` și implementează numai dacă valoarea este true.
+- **Aprobare umană**: `@tool(approval_mode="always_require")` pentru acțiuni precum rambursările mari.
+- **Trasare**: încadrează fiecare cerere în `tracer.start_as_current_span(...)` și setează atribute precum `routed.model`, `customer.id`.
 
-## Testare rapidă a unui agent implementat
+## Testarea rapidă a unui agent implementat
 
-După implementare, verifică dacă endpointul răspunde efectiv (o implementare verde poate fi încă
-tăcută). Folosește acțiunea [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+După implementare, verifică dacă punctul final răspunde efectiv (o implementare reușită poate totuși să
+nu răspundă). Folosește acțiunea [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
 prin [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-cu catalogul din [`tests/`](../../../tests/README.md). Runner-ul face POST la fiecare
-prompt către `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
-și verifică textul răspunsului. Identitatea are nevoie de rolul **Azure AI User** la
-nivelul proiectului Foundry; audiența token-ului trebuie să fie `https://ai.azure.com/`.
+cu catalogul din [`tests/`](../../../tests/README.md). Instrumentul de execuție trimite prin POST fiecare
+solicitare la `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+și verifică textul răspunsului. Folosește **Foundry Agent Consumer** pentru agent sau
+pentru proiect dacă există mai mulți agenți. Solicită un token pentru publicul Foundry.
 
-Stratifică porțile: **smoke test** (accesibil/răspunzător, la fiecare implementare) → **evaluare offline**
-(suficient de bun pentru a fi livrat, înainte de promovare) → **evaluare online** (cum
-se comportă în mediul real, continuu).
+Suprapune pragurile: **test rapid** (accesibil/răspunde, la fiecare implementare) → **evaluare
+offline** (suficient de bun pentru lansare, înainte de promovare) → **evaluare online** (cum
+se comportă în condiții reale, în mod continuu).
 
-## Controale în întreprinderi
+## Controale pentru întreprinderi
 
-- **RBAC**: oferă fiecărui agent găzduit o identitate gestionată cu cele mai mici privilegii.
-- **MCP în producție**: tratează fiecare server MCP ca o limită neîncredere — fixează versiunea, limitează identitatea, validează rezultatele, limitează rata, nu expune niciodată secrete.
+- **RBAC**: acordă fiecărui agent găzduit o identitate gestionată cu privilegiile minime necesare.
+- **MCP în producție**: tratează fiecare server MCP ca pe o limită de încredere nesigură — fixează versiunea, limitează domeniul de aplicare al identității, validează ieșirile, limitează rata și nu expune niciodată secrete.
 
-## Bariere de siguranță pentru asistent
+## Măsuri de protecție pentru asistent
 
-- Preferă modelul canonic `FoundryChatClient(...)` + `provider.as_agent(...)` folosit în tot cursul.
-- Nu promite rezultate live Azure pe care nu le-ai verificat; recomandă workflow-ul de testare rapidă pentru confirmarea unei implementări.
-- Păstrează sfatul privind evaluarea și costurile legate împreună: evaluarea stabilește nivelul de calitate, rutarea/cache-ul mențin costul aproape de acel nivel.
+- Preferă modelul canonic `FoundryChatClient(...)` + `provider.as_agent(...)` folosit în întregul curs.
+- Nu promite rezultate Azure în timp real pe care nu le-ai verificat; recomandă fluxul de lucru pentru testarea rapidă, ca să confirmi o implementare.
+- Leagă recomandările privind evaluarea de cele privind costurile: evaluarea stabilește nivelul minim de calitate, iar rutarea/memorarea în cache mențin costurile aproape de acel nivel.
 
 ---
 

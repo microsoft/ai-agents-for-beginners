@@ -1,274 +1,249 @@
-# Agentų tarpusavio komunikacijos sistemų kūrimas su MCP
+# Agentų tarpusavio komunikacijos sistemų kūrimas naudojant MCP
 
-> TL;DR - Ar galima sukurti Agent2Agent komunikaciją naudojant MCP? Taip!
+> Šiame pavyzdyje naudojamas MCP Python SDK 2.3.0, siekiant pademonstruoti Streamable HTTP, eigos atnaujinimus, žmogaus įvesties užklausas ir atmintyje saugomų įvykių saugyklą. Klientų sesijos neišsaugomos paleidus procesą iš naujo. Serverio inicijuojamas ėminių ėmimas nenaudojamas; kai serveriui reikia modelio sugeneruoto turinio, tiesiogiai prisijunkite prie modelio teikėjo.
 
-MCP smarkiai patobulėjo nuo pirminio tikslo „pateikti kontekstą LLM“. Pastarieji patobulinimai, įskaitant [pertraukiamus srautus](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [išgavimą](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [pavyzdžių ėmimą](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) ir pranešimus ([progreso](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) ir [išteklių](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), MCP dabar suteikia tvirtą pagrindą kurti sudėtingas agentų tarpusavio komunikacijos sistemas.
+MCP suteikia standartinį būdą pagrindinėms programoms prisijungti prie įrankių ir duomenų. Šiame pavyzdyje daugiausia dėmesio skiriama dabartiniams SDK šablonams, skirtiems Streamable HTTP, eigos pranešimams ir įvesties užklausoms. Dabartinių Agent Framework integravimo rekomendacijų ieškokite [MCP SDK 2.x perkėlimo vadove](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-## Agentų/instrumentų klaidingas supratimas
+Savarankiškas klientas naudoja `ClientSession`, kad tiesiogiai pademonstruotų protokolo lygmens eigos ir įvesties užklausų atgalinio iškvietimo funkcijas. Tai nėra tas pats, kas žemo lygmens sesijos perdavimas Agent Framework MCP įrankiui; sistemai valdomiems MCP įrankiams naudokite perkėlimo vadove aprašytą aukšto lygmens `mcp.Client` gyvavimo ciklą.
 
-Daugiau kūrėjų tiria agentinius įrankius (kurie veikia ilgai, gali reikėti papildomo įvesties vykdymo metu ir pan.), dažnai manoma, kad MCP netinka, nes ankstyvieji įrankių pavyzdžiai buvo paprasti užklausos-atsakymo modeliai.
+## Klaidinga nuomonė apie agentus ir įrankius
 
-Šis požiūris pasenęs. Per pastaruosius mėnesius MCP specifikacija smarkiai patobulinta funkcijomis, kurios užpildo spragą ilgalaikiams agentiniams veiksmams:
+Vis daugiau kūrėjų nagrinėjant įrankius, pasižyminčius agentiniu elgesiu (veikiančius ilgą laiką, galinčius vykdymo metu pareikalauti papildomos įvesties ir pan.), dažnai klaidingai manoma, kad MCP netinka visų pirma todėl, jog ankstyvuosiuose jo įrankių primityvų pavyzdžiuose daugiausia dėmesio buvo skiriama paprastiems užklausos ir atsakymo šablonams.
 
-- **Srautinimas ir dalinės rezultatų dalys**: Realiojo laiko pažangos atnaujinimai vykdymo metu
-- **Pertraukiamumas**: Klientai gali prisijungti iš naujo ir tęsti po atjungimo
-- **Patvarumas**: Rezultatai išlieka po serverio perkrovimo (pvz., naudojant išteklių nuorodas)
-- **Daugiapaskutiniai pokalbiai**: Interaktyvi įvestis vykdymo metu per išgavimą ir pavyzdžių ėmimą
+MCP įrankiai gali palaikyti ilgai veikiančių agentų elgseną, jei pagrindinė programa ir serveris įgyvendina atitinkamas protokolo funkcijas:
 
-Šios funkcijos gali būti derinamos, leidžiant sudėtingas agentų ir daugiagentines programas, visos veikiančios MCP protokole.
+- **Srautinis perdavimas ir daliniai rezultatai**: vykdymo metu realiuoju laiku pateikiami eigos atnaujinimai
+- **Įvykių atkūrimas**: serveris gali pateikti įvykių saugyklą palaikomiems pakartotinio prisijungimo srautams; šiame pavyzdyje naudojama saugykla yra atmintyje ir nėra patvari.
+- **Patvarumas**: patvarūs ištekliai gali išsaugoti užduoties būseną po serverio paleidimo iš naujo, jei naudojama patvari saugykla.
+- **Keli etapai**: įvesties užklausos leidžia serveriui paprašyti žmogaus įvesties. Modelio sugeneruotam turiniui gauti tiesiogiai iškvieskite teikėją, užuot pradėję naujas serverio inicijuojamo ėminių ėmimo integracijas.
 
-Nuorodai, agentas bus vadinamas „įrankiu“, prieinamu MCP serveryje. Tai reiškia, kad yra host aplikacija, kuri įdiegia MCP klientą, užmezga sesiją su MCP serveriu ir gali kviesti agentą.
+Šias funkcijas galima derinti kuriant sudėtingas agentines ir kelių agentų programas, veikiančias naudojant MCP protokolą.
 
-## Kas daro MCP įrankį „agentiniu“?
+Toliau agentą vadinsime „įrankiu“, pasiekiamu MCP serveryje. Tai reiškia, kad yra pagrindinė programa, įgyvendinanti MCP klientą, kuris užmezga sesiją su MCP serveriu ir gali iškviesti agentą.
 
-Prieš įgyvendinimą, nustatykime kokių infrastruktūros galimybių reikia ilgalaikiams agentams palaikyti.
+## Kas MCP įrankį paverčia „agentiniu“?
 
-> Agentą apibrėšime kaip subjekto vienetą, kuris gali autonomiškai veikti ilgesnį laiką, spręsdamas sudėtingas užduotis, kurios gali reikalauti daugelio sąveikų arba koregavimų pagal realiojo laiko grįžtamąjį ryšį.
+Prieš pradėdami nagrinėti įgyvendinimą, aptarkime, kokios infrastruktūros funkcijos reikalingos ilgai veikiantiems agentams palaikyti.
 
-### 1. Srautinimas ir dalinės rezultatų dalys
+> Agentą apibrėšime kaip esybę, galinčią savarankiškai veikti ilgą laiką ir atlikti sudėtingas užduotis, kurioms gali prireikti kelių sąveikų arba koregavimų pagal grįžtamąjį ryšį realiuoju laiku.
 
-Tradiciniai užklausos-atsakymo modeliai netinka ilgalaikėms užduotims. Agentai turi pateikti:
+### 1. Srautinis perdavimas ir daliniai rezultatai
 
-- Realiojo laiko pažangos atnaujinimus
+Tradiciniai užklausos ir atsakymo šablonai netinka ilgai trunkančioms užduotims. Agentai turi pateikti:
+
+- Eigos atnaujinimus realiuoju laiku
 - Tarpinius rezultatus
 
-**MCP palaikymas**: Išteklių atnaujinimų pranešimai leidžia transliuoti dalinius rezultatus, tačiau tai reikalauja atsargaus dizaino, kad nebūtų pažeista JSON-RPC 1:1 užklausa/atsakymo schema.
+**MCP palaikymas**: išteklių atnaujinimo pranešimai leidžia srautiniu būdu perduoti dalinius rezultatus, nors tam reikia kruopštaus projektavimo, kad būtų išvengta konfliktų su JSON-RPC 1:1 užklausos ir atsakymo modeliu.
 
-| Funkcija                  | Naudojimo atvejis                                                                                                                                                             | MCP palaikymas                                                                             |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Realiojo laiko pažanga    | Vartotojas prašo įvykdyti kodo bazės migracijos užduotį. Agentas transliuoja pažangą: „10% - analizuojamos priklausomybės... 25% - konvertuojami TypeScript failai... 50% - atnaujinami importai...“ | ✅ Progreso pranešimai                                                                     |
-| Daliniai rezultatai       | Užduotis „Sugeneruoti knygą“ transliuoja dalinius rezultatus, pvz., 1) Siužeto santrauka, 2) skyrių sąrašas, 3) kiekvienas skyrius kaip baigtas. Hostas gali bet kada peržiūrėti, atšaukti ar nukreipti. | ✅ Pranešimus galima „išplėsti“ įtraukiant dalinius rezultatus, žr. pasiūlymus PR 383, 776    |
+| Funkcija                    | Naudojimo atvejis                                                                                                                                                                       | MCP palaikymas                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Eigos atnaujinimai realiuoju laiku | Naudotojas pateikia užduotį perkelti kodų bazę. Agentas srautiniu būdu pateikia eigą: „10 % – analizuojamos priklausomybės... 25 % – konvertuojami TypeScript failai... 50 % – atnaujinami importai...“          | ✅ Eigos pranešimai                                                                  |
+| Daliniai rezultatai            | Užduoties „Sugeneruoti knygą“ daliniai rezultatai perduodami srautiniu būdu, pvz.: 1) siužeto santrauka, 2) skyrių sąrašas, 3) kiekvienas užbaigtas skyrius. Pagrindinė programa gali bet kuriame etape peržiūrėti, atšaukti arba nukreipti procesą. | ✅ Pranešimus galima „išplėsti“, kad juose būtų dalinių rezultatų; žr. pasiūlymus PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>1 pav.: </strong> Šis diagramas iliustruoja, kaip MCP agentas srautu perduoda realiojo laiko pažangos atnaujinimus ir dalinius rezultatus į host aplikaciją vykdant ilgalaikę užduotį, leidžiant vartotojui stebėti vykdymą realiu laiku.
+<strong>1 pav.:</strong> Diagramoje pavaizduota, kaip MCP agentas ilgai trunkančios užduoties metu pagrindinei programai srautiniu būdu perduoda eigos atnaujinimus ir dalinius rezultatus realiuoju laiku, kad naudotojas galėtų stebėti vykdymą realiuoju laiku.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Pagrindinė programa<br/>(MCP klientas)
-    participant Server as MCP serveris<br/>(Agentų įrankis)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Pradėti ilgą užduotį
-    Host->>Server: Iškvieti agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop Vykdymo pažanga
-        Server-->>Host: Pažanga + daliniai rezultatai
-        Host-->>User: Srautinių atnaujinimų gavimas
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ Galutinis rezultatas
-    Host-->>User: Baigta
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
-### 2. Pertraukiamumas
+### 2. Tęstinumas
 
-Agentai privalo tvarkyti tinklo trukdžius sklandžiai:
+Agentai turi sklandžiai tvarkytis su tinklo sutrikimais:
 
-- Prisijungti iš naujo po (kliento) atjungimo
-- Tęsti nuo paskutinio taško (pranešimų perdavimas iš naujo)
+- Prisijungti iš naujo po (kliento) atsijungimo
+- Tęsti nuo tos vietos, kurioje sustojo (pakartotinis pranešimų pristatymas)
 
-**MCP palaikymas**: MCP StreamableHTTP transportas šiuo metu palaiko sesijos atnaujinimą ir pranešimų perdavimą naudojant sesijos ID ir paskutinio įvykio ID. Svarbu, kad serveris turi įgyvendinti EventStore, leidžiantį įvykių atkūrimą prisijungus iš naujo.  
-Atkreipkite dėmesį, kad yra bendruomenės pasiūlymas (PR #975), nagrinėjantis transporto nepriklausomų pertraukiamų srautų galimybę.
+**MCP palaikymas**: Streamable HTTP gali atkurti išsaugotus įvykius, jei serveris pateikia įvykių saugyklą. Šios saugyklos `SimpleEventStore` duomenys saugomi atmintyje, todėl išnyksta serveriui sustojus. Čia pateikti SDK 2.x klientų pavyzdžiai apima aktyvius ryšius; jie neišsaugo klientų sesijų ID ir neatkuria kliento proceso po perkrovimo.
 
-| Funkcija        | Naudojimo atvejis                                                                                                                                                     | MCP palaikymas                                                             |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Pertraukiamumas | Klientas atjungiamas vykdant ilgalaikę užduotį. Prisijungus iš naujo, sesija tęsiasi su prarastų įvykių atkūrimu, toliau vykdoma be prarasto progreso.                  | ✅ StreamableHTTP transportas su sesijos ID, įvykių atkūrimu ir EventStore |
+| Funkcija      | Naudojimo atvejis                                                                                                                                                   | MCP palaikymas                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Įvykių atkūrimas | Klientas prisijungia iš naujo, kol serveris vis dar veikia, ir prašo įvykių, įvykusių po išsaugoto įvykio ID. | ✅ Streamable HTTP gali atkurti įvykius, kai sukonfigūruota įvykių saugykla; šiame pavyzdyje naudojama atminties saugykla. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>2 pav.: </strong> Šis diagramas rodo, kaip MCP StreamableHTTP transportas ir įvykių saugykla leidžia sklandžiai atnaujinti sesiją: kai klientas nutraukia ryšį, jis gali prisijungti iš naujo ir atkurti prarastus įvykius, tęsiant užduotį be praradimų.
+<strong>2 pav.:</strong> Diagramoje parodytas serverio pusėje taikomas įvykių atkūrimo šablonas. Pavyzdyje naudojama atminties saugykla neišlieka serverį paleidus iš naujo, o klientas neišsaugo sesijos būsenos.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Pagrindinė programa<br/>(MCP klientas)
-    participant Server as MCP serveris<br/>(Agentų įrankis)
-    participant Store as Įvykių saugykla
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: Pradėti užduotį
-    Host->>Server: Iškviesti įrankį [sesija: abc123]
-    Server->>Store: Išsaugoti įvykius
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 Ryšys prarastas
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: Prisijungti iš naujo [sesija: abc123]
-    Store-->>Server: Atkurti įvykius
-    Server-->>Host: Pasivyti + tęsti
-    Host-->>User: ✅ Užbaigta
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
 ### 3. Patvarumas
 
-Ilgalaikiai agentai reikalauja nuolatinės būsenos:
+Ilgai veikiantiems agentams reikia išsaugomos būsenos:
 
-- Rezultatai išlieka po serverio perkrovimų
-- Būsena gali būti patikrinama atskirai
-- Pažangos sekimas per kelias sesijas
+- Rezultatai išlieka serverį paleidus iš naujo
+- Būseną galima gauti nepriklausomai nuo pagrindinio proceso
+- Eigos stebėjimas įvairiose sesijose
 
-**MCP palaikymas**: MCP dabar palaiko Išteklių nuorodų grąžinimo tipą įrankių kvietimuose. Šiuo metu įprasta sukurti įrankį, kuris sukuria išteklių ir iškart grąžina nuorodą į jį. Įrankis gali tol toliau dirbti užduotį fone ir atnaujinti išteklių. Klientas gali rinktis apklausti šį išteklių dėl būsenos arba prenumeruoti atnaujinimų pranešimus.
+**MCP palaikymas**: MCP dabar palaiko įrankių iškvietimų grąžinimo tipą – ištekliaus nuorodą. Šiuo metu galima taikyti šabloną, pagal kurį suprojektuojamas įrankis, sukuriantis išteklių ir iš karto grąžinantis nuorodą į jį. Įrankis gali toliau apdoroti užduotį fone ir atnaujinti išteklių. Klientas gali pasirinkti periodiškai tikrinti šio ištekliaus būseną, kad gautų dalinius arba visus rezultatus (atsižvelgdamas į tai, kokius išteklių atnaujinimus pateikia serveris), arba užsiprenumeruoti išteklių atnaujinimo pranešimus.
 
-Vienas apribojimas yra tas, kad resursų apklausa arba prenumeravimas gali vartoti išteklius, turinčius pasekmių mastelyje. Yra atviras bendruomenės pasiūlymas (#992), nagrinėjantis galimybę įtraukti webhooks arba trigerius, kuriuos serveris galėtų kviesti informuodamas klientą/hostą apie atnaujinimus.
+Vienas iš apribojimų yra tai, kad išteklių būsenos tikrinimas arba atnaujinimų prenumerata gali naudoti skaičiavimo išteklius, o dideliu mastu tai gali turėti pasekmių. Šiuo metu svarstomas bendruomenės pasiūlymas (įskaitant #992), kuriame nagrinėjama galimybė įtraukti saityno kabliukus arba paleidiklius, kuriais serveris galėtų pranešti klientui ar pagrindinei programai apie atnaujinimus.
 
-| Funkcija    | Naudojimo atvejis                                                                                                                              | MCP palaikymas                                                      |
+| Funkcija    | Naudojimo atvejis                                                                                                                                        | MCP palaikymas                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Patvarumas | Serveris sugenda duomenų migracijos užduoties metu. Rezultatai ir pažanga išlieka perkrovus, klientas gali patikrinti būseną ir tęsti naudodamas išteklių. | ✅ Išteklių nuorodos su nuolatiniu saugojimu ir būsenos pranešimais |
+| Patvarumas | Serveris sugenda vykdant duomenų perkėlimo užduotį. Rezultatai ir eiga išlieka po paleidimo iš naujo, klientas gali patikrinti būseną ir tęsti darbą iš patvaraus ištekliaus. | ✅ Išteklių nuorodos su patvaria saugykla ir būsenos pranešimais |
 
-Šiandien įprasta, kad įrankis sukurtų išteklių ir iš karto grąžintų jo nuorodą. Įrankis fone dirba užduotį, siunčia išteklių pranešimus, kurie atlieka pažangos atnaujinimų arba dalinių rezultatų funkcijas, ir atnaujina ištekliaus turinį pagal poreikį.
+Šiuo metu dažnai taikomas šablonas – suprojektuoti įrankį, kuris sukuria išteklių ir iš karto grąžina nuorodą į jį. Įrankis gali apdoroti užduotį fone, siųsti išteklių pranešimus, kurie pateikia eigos atnaujinimus arba dalinius rezultatus, ir prireikus atnaujinti ištekliaus turinį.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>3 pav.: </strong> Šis diagramas demonstruoja, kaip MCP agentai naudoja nuolatinius išteklius ir būsenos pranešimus, kad ilgalaikės užduotys išliktų po serverio perkrovimų, leidžiant klientams patikrinti pažangą ir gauti rezultatus net po nesėkmių.
+<strong>3 pav.:</strong> Diagramoje parodyta, kaip MCP agentai naudoja patvarius išteklius ir būsenos pranešimus, kad ilgai trunkančios užduotys išliktų po serverio paleidimo iš naujo, todėl klientai gali tikrinti eigą ir gauti rezultatus net ir po gedimų.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Pagrindinė programa<br/>(MCP klientas)
-    participant Server as MCP serveris<br/>(Agentų įrankis)
-    participant DB as Nuolatinė atmintis
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
 
-    User->>Host: Pradėti užduotį
-    Host->>Server: Iškviesti įrankį
-    Server->>DB: Kurti išteklius + atnaujinimai
-    Server-->>Host: 🔗 Išteklių nuoroda
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 Serverio paleidimas iš naujo
+    Note over Server: 💥 Server restart
 
-    User->>Host: Patikrinti būseną
-    Host->>Server: Gauti išteklius
-    Server->>DB: Įkelti būseną
-    Server-->>Host: Esamas pažangumas
-    Server->>DB: Baigti + pranešti
-    Host-->>User: ✅ Užbaigta
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
-### 4. Daugiapaskutiniai pokalbiai
+### 4. Kelių etapų sąveika
 
-Agentai dažnai reikalauja papildomos įvesties vykdymo metu:
+Vykdymo metu agentams dažnai reikia papildomos įvesties:
 
-- Žmogaus aiškinimas arba patvirtinimas
-- Dirbtinio intelekto pagalba sudėtingiems sprendimams
-- Dinamiškas kintamųjų parametrai reguliavimas
+- Žmogaus paaiškinimo arba patvirtinimo
+- DI pagalbos priimant sudėtingus sprendimus
+- Dinaminio parametrų koregavimo
 
-**MCP palaikymas**: Visiškai palaikoma naudojant pavyzdžių ėmimą (AI įvestyje) ir išgavimą (žmogaus įvestyje).
+**MCP palaikymas**: įvesties užklausos leidžia gauti žmogaus įvestį. Agent Framework perkėlimo vadove nerekomenduojama kurti naujų serverio inicijuojamo ėminių ėmimo integracijų; kai reikia DI sugeneruoto turinio, iš serverio tiesiogiai iškvieskite modelio teikėją.
 
-| Funkcija                | Naudojimo atvejis                                                                                                                                           | MCP palaikymas                                            |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Daugiapaskutiniai pokalbiai | Kelionių agentas prašo vartotojo patvirtinti kainą, tada prašo AI apibendrinti kelionių duomenis prieš užbaigiant užsakymą.                                    | ✅ Išgavimas žmogaus įvesties, pavyzdžių ėmimas AI įvesties|
+| Funkcija                 | Naudojimo atvejis                                                                                                                                     | MCP palaikymas                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Kelių etapų sąveika | Kelionės užsakymo agentas prieš užbaigdamas užsakymo operaciją paprašo naudotojo patvirtinti kainą. | ✅ Įvesties užklausos žmogaus įvesčiai |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>4 pav.: </strong> Ši schema vaizduoja, kaip MCP agentai gali interaktyviai išgauti žmogaus įvestį arba prašyti AI pagalbos vykdymo metu, palaikydami sudėtingus, daugiapaskutinius darbo srautus, tokius kaip patvirtinimai ir dinamiški sprendimai.
+<strong>4 pav.:</strong> Diagramoje parodyta, kaip MCP serveris gali vykdymo metu paprašyti žmogaus įvesties; atsakomybė už modelio iškvietimus ir toliau tenka programai ar teikėjui.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Pagrindinė programa<br/>(MCP klientas)
-    participant Server as MCP serveris<br/>(Agentų įrankis)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Užsisakyti skrydį
-    Host->>Server: Skambinti kelionių agentui
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
 
-    Server->>Host: Išsiaiškinimas: „Patvirtinti 500 $?“
-    Note over Host: Išsiaiškinimo atgalinis skambutis (jei yra)
-    Host->>User: 💰 Patvirtinti kainą?
-    User->>Host: „Taip“
-    Host->>Server: Patvirtinta
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
 
-    Server->>Host: Imties ėmimas: „Apibendrinti duomenis“
-    Note over Host: DI atgalinis skambutis (jei yra)
-    Host->>Server: Ataskaitos santrauka
-
-    Server->>Host: ✅ Skrydis užsakytas
+    Server->>Host: ✅ Flight booked
 ```
 
-## Ilgalaikių agentų įgyvendinimas MCP - kodo apžvalga
+## Ilgai veikiančių agentų įgyvendinimas naudojant MCP – kodo apžvalga
 
-Šiame straipsnyje pateikiame [kodo saugyklą](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents), kuriame yra pilnas ilgalaikių agentų įgyvendinimas naudojant MCP Python SDK su StreamableHTTP transportu sesijos atnaujinimui ir pranešimų perdavimui. Įgyvendinimas demonstruoja, kaip MCP galimybes galima sujungti sudėtingiems agentiniams veiksmams.
+Šiame pavyzdyje naudojamas MCP Python SDK 2.3.0 su Streamable HTTP. Jame demonstruojami eigos pranešimai ir įvesties užklausos; serveryje taip pat yra atmintyje saugomų įvykių saugykla, skirta įvykių atkūrimui pademonstruoti. Interaktyvusis klientas neišsaugo sesijų ID ir neatkuria sesijos po proceso paleidimo iš naujo.
 
-Konkrečiai, įgyvendiname serverį su dviem pagrindiniais agentų įrankiais:
+Konkrečiai įgyvendinamas serveris su dviem pagrindiniais agentų įrankiais:
 
-- **Kelionių agentas** – Simuliuoja kelionių rezervavimo paslaugą su kainos patvirtinimu išgavimu
-- **Tyrimų agentas** – Atlieka tyrimų užduotis su AI padedamomis santraukomis per pavyzdžių ėmimą
+- **Kelionių agentas** – imituoja kelionių užsakymo paslaugą, kurioje kaina patvirtinama naudojant įvesties užklausą
+- **Tyrimų agentas** – imituoja tyrimų darbo eigą ir praneša, kad neužklausia šaltinių ar modelio
 
-Abu agentai demonstruoja realiojo laiko pažangos atnaujinimus, interaktyvius patvirtinimus ir pilną sesijos atnaujinimo galimybes.
+Abu įrankiai demonstruoja eigos atnaujinimus. Kelionių įrankis taip pat prašo žmogaus patvirtinimo naudodamas įvesties užklausą. Tyrimų įrankis sąmoningai nenaudoja serverio inicijuojamo ėminių ėmimo; gamybinėje aplinkoje serveriai turėtų tiesiogiai iškviesti savo modelio teikėją.
 
-### Pagrindinės įgyvendinimo koncepcijos
+### Pagrindinės įgyvendinimo sąvokos
 
-Toliau pateikiamos serverio pusės agento įgyvendinimo ir kliento pusės apdorojimo galimybės:
+Tolesniuose skyriuose pateikiamas serverio pusės agento įgyvendinimas ir kliento pusės pagrindinės programos veikimas kiekvienai funkcijai:
 
-#### Srautinimas ir pažangos atnaujinimai - realiojo laiko užduoties būsena
+#### Srautinis perdavimas ir eigos atnaujinimai – užduoties būsena realiuoju laiku
 
-Srautinimas leidžia agentams pateikti realiojo laiko pažangos atnaujinimus vykdant ilgalaikes užduotis, informuojant vartotojus apie užduoties būseną ir tarpinius rezultatus.
+Srautinis perdavimas leidžia agentams ilgai trunkančių užduočių metu pateikti eigos atnaujinimus realiuoju laiku, kad naudotojai žinotų užduoties būseną ir matytų tarpinius rezultatus.
 
-**Serverio įgyvendinimas (agentas siunčia progreso pranešimus):**
+**Serverio įgyvendinimas (agentas siunčia eigos pranešimus):**
 
 ```python
-# Iš server/server.py - Kelionių agentas siunčia pažangos atnaujinimus
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # Simuliuoti darbą
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
+```
 
-# Alternatyva: Registruoti pranešimus detaliems žingsnis po žingsnio atnaujinimams
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Kliento įgyvendinimas (pagrindinė programa gauna eigos atnaujinimus):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Kliento įgyvendinimas (hostas gauna progreso atnaujinimus):**
+#### Įvesties užklausos – naudotojo įvesties prašymas
 
-```python
-# Iš client/client.py - Klientas, tvarkantis realaus laiko pranešimus
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
-
-# Užregistruoti pranešimų apdorotoją, kai kuriama sesija
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Išgavimas - vartotojo įvesties prašymas
-
-Išgavimas leidžia agentams prašyti vartotojo įvesties vykdymo metu. Tai būtina patvirtinimams, paaiškinimams ar patvirtinimams per ilgalaikes užduotis.
+Įvesties užklausos leidžia agentams vykdymo metu prašyti naudotojo įvesties. Tai būtina norint gauti patvirtinimus, paaiškinimus ar pritarimą vykdant ilgai trunkančias užduotis.
 
 **Serverio įgyvendinimas (agentas prašo patvirtinimo):**
 
 ```python
-# Iš server/server.py - Kelionių agentas prašo kainos patvirtinimo
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # Tęsti rezervaciją
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # Atšaukti rezervaciją
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**Kliento įgyvendinimas (hostas teikia išgavimų atgalinį kvietimą):**
+**Kliento įgyvendinimas (pagrindinė programa pateikia įvesties užklausos atgalinio iškvietimo funkciją):**
 
 ```python
-# Iš client/client.py - Kliento užklausų apdorojimas
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# Užregistruoti atgalinį kvietimą kuriant sesiją
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### Pavyzdžių ėmimas - AI pagalbos prašymas
+#### Modelio iškvietimai
 
-Pavyzdžių ėmimas leidžia agentams prašyti LLM pagalbos sudėtingiems sprendimams ar turinio generavimui vykdymo metu. Tai leidžia hibridinius žmogaus ir AI darbo srautus.
+Šio pavyzdžio tyrimų įrankis yra protokolo demonstracija, o ne DI tyrėjas: jis imituoja eigą ir aiškiai praneša, kad neužklausė šaltinių ar modelio. Kai serveriui reikia modelio sugeneruoto turinio, tiesiogiai iškvieskite jo sukonfigūruotą teikėją. Dabartiniame Agent Framework perkėlimo vadove nerekomenduojama kurti naujų serverio inicijuojamo MCP ėminių ėmimo integracijų.
 
-**Serverio įgyvendinimas (agentas prašo AI pagalbos):**
+#### Įvykių atkūrimas naudojant įvykių saugyklą
 
-```python
-# Iš server/server.py - Tyrimų agentas prašo AI santraukos
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
-
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Kliento įgyvendinimas (hostas teikia pavyzdžių ėmimo atgalinį kvietimą):**
-
-```python
-# Iš client/client.py - Kliento užklausų apdorojimas dėl mėginių ėmimo
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # Tikroje programoje tai galėtų iškviesti LLM API
-    # Demonstraciniais tikslais pateikiame imitacinį atsakymą
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Užregistruoti atgalinio kvietimo funkciją kuriant sesiją
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Pertraukiamumas - sesijos tęstinumas po atjungimų
-
-Pertraukiamumas užtikrina, kad ilgalaikės agentų užduotys gali išlikti net praradus ryšį ir toliau sklandžiai tęstis prisijungus iš naujo. Tai įgyvendinama per įvykių saugyklas ir atnaujinimo žetonus.
+Serveris perduoda `EventStore` į `MCPServer.streamable_http_app`, kad transportas galėtų atkurti išsaugotus įvykius. `SimpleEventStore` saugomi atmintyje ir išlieka tik tol, kol veikia serverio procesas. Šio pavyzdžio SDK 2.x klientai neišsaugo sesijų ID ir neatkuria sesijos po kliento proceso paleidimo iš naujo.
 
 **Įvykių saugyklos įgyvendinimas (serveris saugo sesijos būseną):**
 
 ```python
-# Iš server/event_store.py - Paprasta atmintyje veikianti įvykių saugykla
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # Peržaiskite tik vėlesnius įvykius iš sesijos pradinio srauto.
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,141 +310,106 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# Iš server/server.py - Įvykių saugyklos perdavimas sesijos valdytojui
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Sukurkite sesijos valdytoją su įvykių saugykla tęsimui
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Įvykių saugykla leidžia tęsti sesiją
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# Naudojimas: Inicijuokite su įvykių saugykla
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Kliento meta duomenys su atnaujinimo žetonu (klientas jungiasi iš naujo naudodamas saugomą būseną):**
+Pagrindinė programa gali prisijungti iš naujo ir paprašyti atkurti įvykius, jei išsaugo reikiamą transporto būseną. Šiame pavyzdyje sąmoningai neįgyvendinamas kliento būsenos išsaugojimas; gamybinėse programose reikėtų naudoti dabartinį SDK gyvavimo ciklą ir patvarią užduočių saugyklą, o ne kopijuoti pasenusį žetonų failo šabloną.
 
-```python
-# Iš client/client.py - Kliento tęsinys su metaduomenimis
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Naudokite esamą tęsinio žetoną, kad tęstumėte nuo ten, kur baigėme
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Sukurkite atgalinį kvietimą, kad išsaugotumėte tęsinio žetoną, kai jis gaunamas
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Siųskite užklausą su tęsinio metaduomenimis
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Host aplikacija vietoje laiko sesijų ID ir atnaujinimo žetonus, leidžiančius prijungti prie esamų sesijų neprarandant progreso ar būsenos.
-
-### Kodo organizacija
+### Kodo struktūra
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>5 pav.: </strong> MCP pagrindu veikianti agentų sistemos architektūra
+<strong>5 pav.:</strong> MCP pagrįstos agentų sistemos architektūra
 </div>
 
 ```mermaid
 graph LR
-    User([Vartotojas]) -->|"Užduotis"| Host["Šeimininkas<br/>(MCP klientas)"]
-    Host -->|įrankių sąrašas| Server[MCP serveris]
-    Server -->|Eksponuoja| AgentsTools[Agentus kaip įrankius]
-    AgentsTools -->|Užduotis| AgentA[Kelionių agentas]
-    AgentsTools -->|Užduotis| AgentB[Tyrimų agentas]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Stebi| StateUpdates[Progreso ir būsenos atnaujinimus]
-    Server -->|Skelbia| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
     class Host,Server,StateUpdates core;
 ```
 
-**Svarbūs failai:**
+**Pagrindiniai failai:**
 
-- **`server/server.py`** - Pertraukiamas MCP serveris su kelionių ir tyrimų agentais, demonstruojančiais išgavimą, pavyzdžių ėmimą ir pažangos atnaujinimus
-- **`client/client.py`** - Interaktyvi host aplikacija su sesijos atnaujinimo palaikymu, atgalinių kvietimų apdorojimu ir žetonų valdymu
-- **`server/event_store.py`** - Įvykių saugyklos įgyvendinimas, leidžiantis sesijos atnaujinimą ir pranešimų perdavimą
+- **`server/server.py`** – MCP serveris su kelionių patvirtinimu, imituojamais tyrimais, eigos atnaujinimais ir pasirinktine įvykių saugykla
+- **`client/client.py`** – interaktyvus MCP SDK 2.x klientas su dabartinėmis Streamable HTTP, eigos ir įvesties užklausų API
+- **`client/long_running_client.py`** – neinteraktyvi eigos pranešimų demonstracija
+- **`server/event_store.py`** – atmintyje ir SQLite įgyvendintos įvykių saugyklos
 
-## Plečiant iki daugiagentinės komunikacijos su MCP
+## MCP pagrįstos kelių agentų komunikacijos išplėtimas
 
-Aukščiau pateiktą įgyvendinimą galima išplėsti į daugiagentines sistemas praplėčiant host aplikacijos intelektą ir aprėptį:
+Pirmiau pateiktą įgyvendinimą galima išplėsti iki kelių agentų sistemų, padidinant pagrindinės programos intelektą ir veikimo sritį:
 
-- **Išmanus užduočių skaidymas**: Hostas analizuoja kompleksiškas vartotojo užklausas ir išskaido jas į potaskius skirtingiems specializuotiems agentams
-- **Daugių serverių koordinacija**: Hostas palaiko ryšius su keliomis MCP serverių instancijomis, kiekvienas atskleidžia skirtingas agentų galimybes
-- **Užduočių būsenos valdymas**: Hostas seka pažangą per kelių agentų užduotis, tvarkydamas priklausomybes ir seką
-- **Atsparumas ir pakartotinis bandymas**: Hostas tvarko gedimus, įgyvendina bandymų logiką ir peradresuoja užduotis nepasiekiamiems agentams
-- **Rezultatų sintezė**: Hostas apjungia kelių agentų išvestis į nuoseklius galutinius rezultatus
+- **Išmanus užduočių skaidymas**: pagrindinė programa analizuoja sudėtingas naudotojų užklausas ir suskaido jas į po užduotis, kurias atlieka skirtingi specializuoti agentai
+- **Kelių serverių koordinavimas**: pagrindinė programa palaiko ryšius su keliais MCP serveriais, kurių kiekvienas pateikia skirtingų agentų galimybes
+- **Užduočių būsenos valdymas**: pagrindinė programa stebi kelių vienu metu vykdomų agentų užduočių eigą, tvarko priklausomybes ir seką
+- **Atsparumas ir pakartotiniai bandymai**: pagrindinė programa tvarko gedimus, įgyvendina pakartotinių bandymų logiką ir nukreipia užduotis iš naujo, kai agentai tampa nepasiekiami
+- **Rezultatų apibendrinimas**: pagrindinė programa sujungia kelių agentų rezultatus į nuoseklius galutinius atsakymus
 
-Hostas vystosi nuo paprasto kliento į intelektualų organizatorių, koordinuojantį išskirstytas agentų galimybes, tuo pat metu išlaikant MCP protokolo pagrindą.
+Pagrindinė programa iš paprasto kliento tampa išmaniuoju orkestratoriumi, koordinuojančiu paskirstytų agentų galimybes ir kartu naudojančiu tą patį MCP protokolo pagrindą.
 
 ## Išvada
 
-MCP patobulintos galimybės – išteklių pranešimai, išgavimas/pavyzdžių ėmimas, pertraukiami srautai ir nuolatiniai ištekliai – leidžia sudėtingas agentų tarpusavio sąveikas išlaikant paprastą protokolą.
+MCP įrankiai gali pateikti eigos informaciją ir prašyti naudotojo įvesties, neperimdami iš pagrindinės programos atsakomybės už modelio teikėją. Aiškiai apibrėžkite kliento ir serverio būseną, o kai užduotis turi išlikti po procesų paleidimo iš naujo, naudokite patvarią saugyklą.
 
 ## Pradžia
 
-Pasiruošę kurti savo agent2agent sistemą? Vykdykite šiuos veiksmus:
+Norite sukurti savo agentų tarpusavio sistemą? Atlikite šiuos veiksmus:
 
-### 1. Paleiskite demonstracinę versiją
+### 1. Paleiskite demonstraciją
 
 ```bash
-# Paleiskite serverį su įvykių saugykla tęsimui
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# Kitame terminale paleiskite interaktyvų klientą
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**Galimi komandų pasirinkimai interaktyviame režime:**
+**Interaktyviojo režimo galimos komandos:**
 
-- `travel_agent` – Rezervuoti keliones su kainos patvirtinimu per išgavimą
-- `research_agent` – Tyrinėti temas su AI pagalba santraukoms per pavyzdžių ėmimą
-- `list` – Rodyti visas galimas priemones
-- `clean-tokens` – Išvalyti sesijos atnaujinimo žetonus
-- `help` – Rodyti detalų komandų pagalbos meniu
-- `quit` – Išeiti iš kliento
+- `travel_agent` – užsakyti kelionę su kainos patvirtinimu naudojant įvesties užklausą
+- `research_agent` – imituoti tyrimų darbo eigą (šaltiniai ar modelis neužklausiami)
+- `list` – rodyti visus galimus įrankius
+- `help` – rodyti išsamią komandų pagalbą
+- `quit` – uždaryti klientą
 
-### 2. Išbandykite sesijos atnaujinimo galimybes
+Paleiskite trumpą eigos demonstraciją kitame terminale:
 
-- Pradėkite ilgai veikiančią agento užduotį (pvz., `travel_agent`)
-- Nutraukite klientą vykdymo metu (Ctrl+C)
-- Paleiskite klientą iš naujo - jis automatiškai atnaujins vykdymą nuo paskutinės būsenos
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Tyrinėkite ir plėtokite
+Atmintyje saugomi įvykių duomenys prarandami serveriui sustojus. Pavyzdyje klientas neatkuriamas po proceso paleidimo iš naujo.
 
-- **Tyrinėkite pavyzdžius**: Peržiūrėkite [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Prisijunkite prie bendruomenės**: Dalyvaukite MCP diskusijose GitHub
-- **Eksperimentuokite**: Pradėkite nuo paprastos ilgalaikės užduoties ir palaipsniui pridėkite srautinimą, pertraukiamumą ir daugiagentinę koordinaciją
+### 2. Išnagrinėkite ir išplėskite
 
-Tai demonstruoja, kaip MCP leidžia įgyvendinti išmanų agentų elgesį išlaikant įrankių paprastumą.
+- **Išnagrinėkite pavyzdžius**: peržiūrėkite šį [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Prisijunkite prie bendruomenės**: dalyvaukite MCP diskusijose „GitHub“
+- **Eksperimentuokite**: pradėkite nuo paprasto įrankio ir pridėkite eigos pranešimus, įvesties užklausas bei kelių agentų koordinavimą
 
-Apskritai MCP protokolo specifikacija sparčiai vystosi; skaitytojams rekomenduojama peržiūrėti oficialią dokumentacijos svetainę naujausioms naujienoms – https://modelcontextprotocol.io/introduction
+Tai parodo, kaip MCP įgalina išmaniųjų agentų elgseną, kartu išlaikydamas įrankiais pagrįstą paprastumą.
+
+Apskritai MCP protokolo specifikacija sparčiai kinta; skaitytojui rekomenduojama peržiūrėti oficialią dokumentacijos svetainę, kurioje pateikiami naujausi atnaujinimai - https://modelcontextprotocol.io/introduction
 
 ---
 

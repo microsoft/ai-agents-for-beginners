@@ -1,66 +1,70 @@
-# Daugiaagentinių programų kūrimas naudojant Microsoft Agent Framework Workflow
+# Kelių agentų programų kūrimas naudojant „Microsoft Agent Framework“ darbo eigą
 
-Šis pamokymas padės suprasti ir sukurti daugiaagentines programas naudojant Microsoft Agent Framework. Išnagrinėsime daugiaagentinių sistemų pagrindines sąvokas, panirsime į sistemos Workflow komponento architektūrą ir peržiūrėsime praktinius pavyzdžius tiek Python, tiek .NET kalbomis įvairiems procesų modeliams.
+Šiame vadove sužinosite, kaip suprasti ir kurti kelių agentų programas naudojant „Microsoft Agent Framework“. Aptarsime pagrindines kelių agentų sistemų sąvokas, išnagrinėsime sistemos komponento „Workflow“ architektūrą ir pateiksime praktinių skirtingų darbo eigos šablonų pavyzdžių su „Python“ ir .NET.
 
-## 1\. Daugiaagentinių sistemų supratimas
+### „Microsoft Foundry“ sąlyginės darbo eigos būtinosios sąlygos
 
-Dirbtinio intelekto agentas yra sistema, kuri viršija standartinio didelio kalbos modelio (LLM) gebėjimus. Jis gali suvokti savo aplinką, priimti sprendimus ir imtis veiksmų, siekdamas konkrečių tikslų. Daugiaagentinė sistema apima kelis tokius agentus, kurie bendradarbiauja spręsdami problemą, kurią būtų sunku ar neįmanoma išspręsti vienam agentui.
+8 pamokos sąlyginei darbo eigai reikalingas „Foundry“ projektas su diegimu, palaikančiu „Responses“ API, struktūrizuotą išvestį ir pavyzdyje integruotus įrankius. Taip pat projektas turi būti prijungtas prie mokamo **„Grounding with Bing Search“** ištekliaus. Prisijungusi tapatybė projekte turi turėti **„Foundry User“** vaidmenį ir leidimą naudoti „Bing“ ryšį. Paprašykite projekto administratoriaus, turinčio **„Foundry Project Manager“** vaidmenį, sukurti arba pakeisti ryšį. Vadovaukitės [kurso sąranka](../../../00-course-setup/README.md), kad prisijungtumėte prie „Azure“ ir sukonfigūruotumėte ryšį.
 
-### Dažni taikymo scenarijai
+## 1\. Kelių agentų sistemų supratimas
 
-  * **Sudėtingų problemų sprendimas**: Didelio užduoties (pvz., įmonės renginio planavimo) skaidymas į mažesnes dalis, kurias atlieka specializuoti agentai (pvz., biudžeto agentas, logistikos agentas, rinkodaros agentas).
-  * **Virtualūs asistentai**: Pagrindinis asistentas, deleguojantis užduotis, tokias kaip planavimas, tyrimai ir rezervacijos, kitiems specializuotiems agentams.
-  * **Automatizuotas turinio kūrimas**: Procesas, kur vienas agentas rengia turinį, kitas peržiūri tikslumą ir toną, o trečias jį publikuoja.
+DI agentas – tai sistema, kurios galimybės viršija įprasto didelio kalbos modelio (LLM) galimybes. Jis gali suvokti aplinką, priimti sprendimus ir atlikti veiksmus, kad pasiektų konkrečius tikslus. Kelių agentų sistemą sudaro keli tokie agentai, bendradarbiaujantys spręsdami problemą, kurią vienam agentui būtų sunku arba neįmanoma išspręsti savarankiškai.
 
-### Daugiaagentinio bendradarbiavimo modeliai
+### Įprasti taikymo scenarijai
 
-Daugiaagentinės sistemos gali būti organizuotos pagal kelis modelius, kurie nusako, kaip jie tarpusavyje sąveikauja:
+  * **Sudėtingų problemų sprendimas**: Didelė užduotis (pvz., visos įmonės renginio planavimas) suskaidoma į mažesnes užduotis, kurias atlieka specializuoti agentai (pvz., biudžeto, logistikos ir rinkodaros agentai).
+  * **Virtualieji asistentai**: Pagrindinis asistento agentas deleguoja tokias užduotis kaip tvarkaraščio sudarymas, tyrimai ir rezervavimas kitiems specializuotiems agentams.
+  * **Automatizuotas turinio kūrimas**: Darbo eiga, kurioje vienas agentas parengia turinio juodraštį, kitas patikrina jo tikslumą ir toną, o trečias jį paskelbia.
 
-  * **Sekvenčių modelis**: Agentai dirba iš anksto nustatyta tvarka, tarsi surinkimo linijoje. Vieno agento išvestis tampa kito įvestimi.
-  * **Lygiagretus modelis**: Agentai vienu metu dirba su skirtingomis užduoties dalimis, o jų rezultatai galiausiai apjungiami.
-  * **Sąlyginis modelis**: Procesas vyksta skirtingais keliais, priklausomai nuo agentų išvesties, panašiai kaip if-then-else struktūra.
+### Kelių agentų šablonai
 
-## 2\. Microsoft Agent Framework Workflow architektūra
+Kelių agentų sistemas galima organizuoti pagal kelis šablonus, kurie nusako jų sąveiką:
 
-Agent Framework workflow sistema yra pažangi orkestravimo sistema, skirta valdyti sudėtingas sąveikas tarp kelių agentų. Ji sukurta pagal grafų architektūrą, naudojančią [Pregel stiliaus vykdymo modelį](https://kowshik.github.io/JPregel/pregel_paper.pdf), kuriame apdorojimas vyksta sinchronizuotais žingsniais, vadinamais "supersteps".
+  * **Nuoseklus**: Agentai dirba iš anksto nustatyta tvarka, tarsi surinkimo linijoje. Vieno agento išvestis tampa kito agento įvestimi.
+  * **Lygiagretus**: Agentai lygiagrečiai dirba su skirtingomis užduoties dalimis, o jų rezultatai pabaigoje apjungiami.
+  * **Sąlyginis**: Darbo eiga pasirenka skirtingus kelius pagal agento išvestį, panašiai kaip sąlygoje „jei–tada–kitu atveju“.
+
+## 2\. „Microsoft Agent Framework“ darbo eigos architektūra
+
+„Agent Framework“ darbo eigos sistema yra pažangus orkestravimo mechanizmas, skirtas sudėtingoms kelių agentų sąveikoms valdyti. Ji sukurta pagal grafais pagrįstą architektūrą ir naudoja [„Pregel“ tipo vykdymo modelį](https://kowshik.github.io/JPregel/pregel_paper.pdf), kuriame apdorojimas vyksta sinchronizuotais žingsniais, vadinamais „superžingsniais“.
 
 ### Pagrindiniai komponentai
 
-Architektūra susideda iš trijų pagrindinių dalių:
+Architektūrą sudaro trys pagrindinės dalys:
 
-1.  **Executoriai**: Tai pagrindiniai apdorojimo vienetai. Mūsų pavyzdžiuose `Agent` yra executoriumo tipas. Kiekvienas executoriumi gali turėti kelis žinučių tvarkytuvus, kurie automatiškai kviečiami pagal gautos žinutės tipą.
-2.  **Briaunos (Edges)**: Nustato kelią, kuriuo žinutės keliauja tarp executoriumi. Briaunos gali turėti sąlygas, leidžiančias dinamiškai nukreipti informaciją per procesų grafą.
-3.  **Workflow**: Šis komponentas koordinuoja visą procesą, valdydamas executoriumi, briaunas ir bendrą vykdymo srautą. Užtikrina, kad žinutės būtų apdorojamos teisinga tvarka ir srautina įvykius stebėjimui.
+1.  **Vykdikliai**: Tai pagrindiniai apdorojimo vienetai. Mūsų pavyzdžiuose `Agent` yra vykdiklio tipas. Kiekvienas vykdiklis gali turėti kelias pranešimų apdorojimo funkcijas, kurios automatiškai iškviečiamos pagal gauto pranešimo tipą.
+2.  **Briaunos**: Jos apibrėžia kelią, kuriuo pranešimai keliauja tarp vykdiklių. Briaunos gali turėti sąlygas, leidžiančias dinamiškai nukreipti informaciją darbo eigos grafu.
+3.  **Darbo eiga**: Šis komponentas orkestruoja visą procesą – valdo vykdiklius, briaunas ir bendrą vykdymo eigą. Jis užtikrina, kad pranešimai būtų apdorojami tinkama tvarka, ir srautiniu būdu pateikia įvykius stebėsenai.
 
-*Diagrama, iliustruojanti pagrindinius workflow sistemos komponentus.*
+*Darbo eigos sistemos pagrindinius komponentus iliustruojanti diagrama.*
 
-Ši struktūra leidžia kurti patikimas ir horizontaliai išplečiamas programas, naudojant pagrindinius modelius, kaip sekos grandinės, fan-out/fan-in lygiagretų apdorojimą ir switch-case logiką sąlyginiams srautams.
+Ši struktūra leidžia kurti patikimas ir keičiamo mastelio programas, naudojant tokius pagrindinius šablonus kaip nuoseklios grandinės, išsišakojimas ir rezultatų sujungimas lygiagrečiam apdorojimui bei „switch-case“ logika sąlyginėms eigoms.
 
 ## 3\. Praktiniai pavyzdžiai ir kodo analizė
 
-Dabar pažiūrėkime, kaip įgyvendinti skirtingus workflow modelius naudojant šį framework. Peržiūrėsime tiek Python, tiek .NET pavyzdžius kiekvienam atvejui.
+Dabar panagrinėkime, kaip naudojant sistemą įgyvendinti skirtingus darbo eigos šablonus. Kiekvienam pavyzdžiui apžvelgsime „Python“ ir .NET kodą.
 
-### Atvejis 1: Pagrindinis sekveninis workflow
+### 1 atvejis: Pagrindinė nuosekli darbo eiga
 
-Tai paprasčiausias modelis, kai vieno agento išvestis perduodama tiesiogiai kitam. Mūsų scenarijuje yra viešbučio `FrontDesk` agentas, kuris pateikia kelionių rekomendaciją, o ją peržiūri `Concierge` agentas.
+Tai paprasčiausias šablonas, kai vieno agento išvestis tiesiogiai perduodama kitam. Mūsų scenarijuje viešbučio `FrontDesk` agentas pateikia kelionės rekomendaciją, kurią vėliau peržiūri `Concierge` agentas.
 
-*Diagrama, atvaizduojanti bazinį FrontDesk -> Concierge workflow.*
+*Pagrindinės „FrontDesk“ -> „Concierge“ darbo eigos diagrama.*
 
-#### Scenarijaus kontekstas
+#### Scenarijaus aprašymas
 
 Keliautojas prašo rekomendacijos Paryžiuje.
 
-1.  `FrontDesk` agentas, kuris siekia glaustumo, siūlo aplankyti Luvro muziejų.
-2.  `Concierge` agentas, kuris vertina autentiškas patirtis, gauna šį pasiūlymą. Jis peržiūri rekomendaciją ir pateikia atsiliepimą, siūlydamas labiau vietinį, mažiau turistinį variantą.
+1.  `FrontDesk` agentas, sukurtas glaustiems atsakymams teikti, pasiūlo aplankyti Luvro muziejų.
+2.  `Concierge` agentas, pirmenybę teikiantis autentiškoms patirtims, gauna šį pasiūlymą. Jis įvertina rekomendaciją ir pateikia atsiliepimą, pasiūlydamas vietiškesnę, mažiau turistinę alternatyvą.
 
-#### Python įgyvendinimo analizė
+#### „Python“ įgyvendinimo analizė
 
-Python pavyzdyje pirmiausia apibrėžiame ir sukuriame abu agentus su specifinėmis instrukcijomis.
+„Python“ pavyzdyje pirmiausia apibrėžiame ir sukuriame du agentus, kiekvienam pateikdami konkrečias instrukcijas.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# Apibrėžkite agentų vaidmenis ir nurodymus
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
@@ -71,7 +75,7 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# Sukurkite agentų egzempliorius
+# Create agent instances
 reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
@@ -83,7 +87,7 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Toliau naudojame `WorkflowBuilder` grafui sudaryti. `front_desk_agent` nustatomas kaip pradžios taškas, o briauna sujungiama jo išvestį su `reviewer_agent`.
+Tada grafui sudaryti naudojamas `WorkflowBuilder`. Kaip pradinis taškas nustatomas `front_desk_agent`, o jo išvestis sujungiama briauna su `reviewer_agent`.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -91,21 +95,21 @@ Toliau naudojame `WorkflowBuilder` grafui sudaryti. `front_desk_agent` nustatoma
 workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-Galiausiai workflow paleidžiamas su pradiniu vartotojo užklausos tekstu.
+Galiausiai darbo eiga vykdoma pateikus pradinę naudotojo užklausą.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# run vykdo darbo eigą; get_outputs() grąžina rezultato vykdytojo išvestį.
+# run executes the workflow; get_outputs() returns the output executor's result.
 events = await workflow.run('I would like to go to Paris.')
 outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C#) įgyvendinimo analizė
+#### .NET (C\#) įgyvendinimo analizė
 
-.NET įgyvendinimas seka labai panašią logiką. Pirmiausia apibrėžiami agentų vardai ir instrukcijos.
+.NET įgyvendinimo logika labai panaši. Pirmiausia apibrėžiamos agentų pavadinimų ir instrukcijų konstantos.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -115,19 +119,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Agentai kuriami naudojant `AzureOpenAIClient` (Responses API), o `WorkflowBuilder` apibrėžia sekveninį srautą pridedant briauną iš `frontDeskAgent` į `reviewerAgent`.
+.NET agentai naudojasi bendru, modeliu pagrįstu „Responses“ klientu iš „Microsoft Foundry“ projekto. `WorkflowBuilder` nukreipia registratūros rekomendaciją peržiūrėtojui.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Workflow paleidžiamas su vartotojo žinute, o rezultatai srautu grąžinami atgal.
+Tada darbo eiga paleidžiama su naudotojo pranešimu, o rezultatai pateikiami srautiniu būdu.
 
-### Atvejis 2: Daugiaslavio sekveninis workflow
+### 2 atvejis: Kelių etapų nuosekli darbo eiga
 
-Šis modelis išplečia bazinę seką, įtraukiant daugiau agentų. Tinka procesams, kuriems reikia kelių etapų apdorojimo ar transformacijos.
+Šis šablonas išplečia pagrindinę seką įtraukdamas daugiau agentų. Jis puikiai tinka procesams, kuriuose reikia kelių tobulinimo ar transformavimo etapų.
 
-#### Scenarijaus kontekstas
+#### Scenarijaus aprašymas
 
-Vartotojas pateikia svetainės vaizdą ir prašo baldų kainos pasiūlymo.
+Naudotojas pateikia svetainės kambario nuotrauką ir prašo baldų kainos pasiūlymo.
 
-1.  **Pardavimo agentas**: Nustato baldų elementus vaizde ir sudaro sąrašą.
-2.  **Kainų agentas**: Priima sąrašą ir pateikia detalią kainų struktūrą, įskaitant biudžetinį, vidutinės klasės ir premium variantus.
-3.  **Pasiūlymo agentas**: Gautą kainų sąrašą suformuoja į oficialų pasiūlymo dokumentą Markdown formatu.
+1.  **Pardavimo agentas**: Nuotraukoje atpažįsta baldus ir sudaro jų sąrašą.
+2.  **Kainų agentas**: Pagal pateiktą prekių sąrašą parengia išsamų kainų išskaidymą, įskaitant biudžetinius, vidutinės klasės ir aukščiausios klasės pasirinkimus.
+3.  **Pasiūlymo agentas**: Gauna sąrašą su kainomis ir suformatuoja jį kaip oficialų kainos pasiūlymo dokumentą „Markdown“ formatu.
 
-*Diagrama, atvaizduojanti Sales -> Price -> Quote workflow.*
+*„Pardavimas“ -> „Kaina“ -> „Pasiūlymas“ darbo eigos diagrama.*
 
-#### Python įgyvendinimo analizė
+#### „Python“ įgyvendinimo analizė
 
-Apibrėžiami trys agentai, kiekvienas su specialia funkcija. Workflow konstruojamas naudojant `add_edge` sukuriant grandinę: `sales_agent` -> `price_agent` -> `quote_agent`.
+Apibrėžiami trys agentai, kurių kiekvienas atlieka specializuotą vaidmenį. Darbo eiga sudaroma naudojant `add_edge` ir sukuriant grandinę: `sales_agent` -> `price_agent` -> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Sukurkite tris specializuotus agentus
+# Create three specialized agents
 sales_agent = chat_client.as_agent(...)
 price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
-# Sukurkite nuoseklų darbo srautą
+# Build the sequential workflow
 workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-Įvestis yra `ChatMessage`, apimanti tekstą ir vaizdo URI. Framework automatiškai perduoda kiekvieno agento išvestį į kitą sekoje, kol sugeneruojamas galutinis pasiūlymas.
+Įvestis yra `ChatMessage`, kurį sudaro tekstas ir vaizdo URI. Sistema perduoda kiekvieno agento išvestį kitam sekos agentui, kol sukuriamas galutinis pasiūlymas.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Vartotojo žinutėje yra ir tekstas, ir paveikslėlis
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,68 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# Vykdyti darbo eigą
+# Run the workflow
 events = await workflow.run(message)
 ```
 
-#### .NET (C#) įgyvendinimo analizė
+#### .NET (C\#) įgyvendinimo analizė
 
-.NET versija atitinka Python pavyzdį. Sukuriami trys agentai (`salesagent`, `priceagent`, `quoteagent`), o `WorkflowBuilder` juos sujungia sekveniniu būdu.
+.NET pavyzdys atitinka „Python“ versiją. Sukuriami trys agentai (`salesAgent`, `priceAgent`, `quoteAgent`). `WorkflowBuilder` juos sujungia nuosekliai.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-Vartotojo žinutė sudaryta iš vaizdo duomenų (baitais) ir teksto užklausos. Metodas `InProcessExecution.RunStreamingAsync` paleidžia workflow, o galutinė išvestis gaunama iš srauto.
+Naudotojo pranešimas sudaromas iš vaizdo duomenų (baitų pavidalu) ir teksto užklausos. `InProcessExecution.RunStreamingAsync` metodas paleidžia darbo eigą, o galutinė išvestis paimama iš srauto.
 
-### Atvejis 3: Lygiagretus workflow
+### 3 atvejis: Lygiagreti darbo eiga
 
-Šis modelis taikomas, kai užduotys gali būti vykdomos vienu metu siekiant taupyti laiką. Tai apima „fan-out“ keliems agentams ir „fan-in“ rezultatų sujungimą.
+Šis šablonas naudojamas, kai užduotis galima atlikti vienu metu ir taip sutaupyti laiko. Jį sudaro kelių agentų pasiekimas („fan-out“) ir rezultatų apibendrinimas („fan-in“).
 
-#### Scenarijaus kontekstas
+#### Scenarijaus aprašymas
 
-Vartotojas prašo suplanuoti kelionę į Seattlę.
+Naudotojas prašo suplanuoti kelionę į Sietlą.
 
-1.  **Dispečeris (Fan-Out)**: Vartotojo prašymas vienu metu nukreipiamas dviems agentams.
-2.  **Tyrimų agentas**: Atliekami tyrimai apie lankytinas vietas, orą ir svarbius aspektus kelionei į Seattlę gruodį.
-3.  **Plano agentas**: Nepriklausomai sudaro detalų dienos kelionės planą.
-4.  **Agregatorius (Fan-In)**: Surenkami abiejų agentų rezultatai ir pateikiami kaip galutinis atsakymas.
+1.  **Paskirstytojas (išsišakojimas)**: Naudotojo užklausa vienu metu siunčiama dviem agentams.
+2.  **Tyrėjo agentas**: Ieško informacijos apie lankytinas vietas, orus ir svarbiausius aspektus, į kuriuos reikėtų atsižvelgti keliaujant į Sietlą gruodį.
+3.  **Plano agentas**: Savarankiškai sudaro išsamų kelionės planą kiekvienai dienai.
+4.  **Apibendrintojas (sujungimas)**: Tyrėjo ir planuotojo rezultatai surenkami ir pateikiami kartu kaip galutinis atsakymas.
 
-*Diagrama, atvaizduojanti lygiagretų Researcher ir Planner workflow.*
+*Lygiagrečios tyrėjo ir planuotojo darbo eigos diagrama.*
 
-#### Python įgyvendinimo analizė
+#### „Python“ įgyvendinimo analizė
 
-`ConcurrentBuilder` supaprastina šio modelio kūrimą. Pakanka išvardinti dalyvaujančius agentus, ir builderis automatiškai sukuria reikalingą fan-out ir fan-in logiką.
+Užrašinėje naudojamas `InputDispatcher` vykdiklis, kad ta pati užklausa būtų išsiųsta abiem agentams. Tada `WorkflowBuilder` išsišakoja ir nurodo abu agentus kaip išvesties vykdiklius:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder valdo fan-out/fan-in logiką
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Vykdyti darbo eigą
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-Framework užtikrina, kad `research_agent` ir `plan_agent` vykdytųsi lygiagrečiai, o jų rezultatai sujungiami į sąrašą.
+Abu agentai nepriklausomai gauna pradinę užklausą. Planuotojas pagal ją sudaro kelionės planą; šiame grafe jis negali naudoti tyrėjo atsakymo. Srautu perduodamus darbo eigos išvesties įvykius naudokite, kad kiekvieną atsakymą pažymėtumėte jo `event.executor_id`; užbaigimo tvarka gali skirtis, todėl atsakymų pozicijoms nepriskirkite reikšmės.
 
-#### .NET (C#) įgyvendinimo analizė
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-.NET versijoje šį modelį reikia apibrėžti aiškiau. Sukuriami specialūs executoriumi (`ConcurrentStartExecutor` ir `ConcurrentAggregationExecutor`) fan-out ir fan-in logikai valdyti.
+Jei planuotojas turi naudoti tyrėjo išvadas, vietoj išsišakojimo naudokite nuoseklią briauną:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+Nuosekliame grafe tyrėjo išvestis perduodama planuotojui prieš jam pradedant darbą. Šį šabloną rasite [nuoseklios darbo eigos pavyzdyje](#case-2-multi-step-sequential-workflow).
+
+#### .NET (C\#) įgyvendinimo analizė
+
+.NET aplinkoje šį šabloną reikia apibrėžti aiškiau. Sukuriami pasirinktiniai vykdikliai (`ConcurrentStartExecutor` ir `ConcurrentAggregationExecutor`), kurie apdoroja išsišakojimo ir rezultatų sujungimo logiką.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -251,7 +278,7 @@ Framework užtikrina, kad `research_agent` ir `plan_agent` vykdytųsi lygiagreč
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,57 +304,57 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-Tada `WorkflowBuilder` naudoja `AddFanOutEdge` ir `AddFanInEdge`, kad sudarytų grafą su minėtais specialiais executoriumi ir agentais.
+Tada `WorkflowBuilder` naudoja `AddFanOutEdge` ir `AddFanInBarrierEdge`, kad sudarytų grafą su šiais pasirinktiniais vykdikliais ir agentais.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### Atvejis 4: Sąlyginis workflow
+### 4 atvejis: Sąlyginė darbo eiga
 
-Sąlyginiai workflow pritaiko šakų logiką, leidžiančią sistemai pasirinkti skirtingus kelius pagal tarpinį rezultatą.
+Sąlyginėse darbo eigose naudojamas šakojimasis, leidžiantis sistemai pasirinkti skirtingus kelius pagal tarpinius rezultatus.
 
-#### Scenarijaus kontekstas
+#### Scenarijaus aprašymas
 
-Šis workflow automatizuoja techninio pamokymo kūrimą ir publikavimą.
+Ši darbo eiga automatizuoja techninio vadovo kūrimą ir paskelbimą.
 
-1.  **Evangelistas-agentas**: Rašo pamokymo juodraštį pagal pateiktą planą ir nuorodas.
-2.  **Turinio peržiūros agentas**: Peržiūri juodraštį. Patikrina, ar žodžių skaičius viršija 200.
+1.  **Techninis evangelistas**: Pagal pateiktą planą ir URL adresus parengia vadovo juodraštį.
+2.  **Turinio peržiūros agentas**: Peržiūri juodraštį ir patikrina, ar jame yra daugiau nei 200 žodžių.
 3.  **Sąlyginė šaka**:
-      * **Jei patvirtinta („Taip“) :** workflow tęsiasi prie `Publisher-Agent`.
-      * **Jei atmesta („Ne“) :** workflow sustoja ir pateikia atmetimo priežastį.
-4.  **Publisher-Agent**: Jei juodraštis patvirtintas, šis agentas išsaugo turinį Markdown faile.
+      * **Jei patvirtinta (`Yes`)**: Darbo eiga tęsiama iki `Publisher-Agent`.
+      * **Jei atmesta (`No`)**: Darbo eiga sustabdoma ir pateikiama atmetimo priežastis.
+4.  **Skelbimo agentas**: Jei juodraštis patvirtintas, šis agentas išsaugo turinį „Markdown“ faile.
 
-#### Python įgyvendinimo analizė
+#### „Python“ įgyvendinimo analizė
 
-Šiame pavyzdyje naudojama vartotojo funkcija `select_targets`, įgyvendinanti sąlyginę logiką. Ši funkcija perduodama `add_multi_selection_edge_group` ir nukreipia workflow pagal `review_result` lauką iš reviewer agento išvesties.
+Šiame pavyzdyje sąlyginei logikai įgyvendinti naudojama pasirinktinė funkcija `select_targets`. Ji perduodama funkcijai `add_multi_selection_edge_group` ir nukreipia darbo eigą pagal peržiūrėtojo išvesties lauką `review_result`.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# Ši funkcija nustato kitą žingsnį pagal peržiūros rezultatą
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # Jei patvirtinta, tęskite prie vykdytojo 'save_draft'
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # Jei atmesta, tęskite prie vykdytojo 'handle_review', kad praneštumėte apie nesėkmę
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# Darbo eigos kūrėjas naudoja pasirinkimo funkciją maršrutizavimui
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # Daugiapakopė pasirinkimo briauna įgyvendina sąlyginę logiką
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -338,34 +365,31 @@ workflow = (
 )
 ```
 
-Specialūs executoriumi, tokie kaip `to_reviewer_result`, naudojami JSON išvesties iš agentų atskaitai ir konvertavimui į stipriai tipizuotus objektus, kuriuos funkicja gali analizuoti.
+Pasirinktiniai vykdikliai, tokie kaip `to_reviewer_result`, naudojami agentų JSON išvesčiai išanalizuoti ir paversti griežtai tipizuotais objektais, kuriuos gali tikrinti pasirinkimo funkcija.
 
-#### .NET (C#) įgyvendinimo analizė
+#### .NET (C\#) įgyvendinimo analizė
 
-.NET versija naudoja panašų metodą su sąlygos funkcija. Apibrėžiamas `Func<object?, bool>`, tikrinantis `ReviewResult` objekto `Result` savybę.
+.NET aplinkoje juodraščio rengėjas naudoja projekto „Grounding with Bing Search“ ryšį. Struktūrizuotas peržiūrėtojo atsakymas tampa `ReviewResult`; tipizuotos briaunų sąlygos parenka „Code Interpreter“ skelbėją arba pranešimą apie būtinybę pataisyti.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-Metodas `AddEdge` su `condition` parametru leidžia `WorkflowBuilder` sukurti šakotą kelią. Workflow eis per briauną į `publishExecutor` tik jei sąlyga `GetCondition(expectedResult: "Yes")` grąžina true. Kitu atveju keliu eis į `sendReviewerExecutor`.
+Tik `Yes` pasiekia `publishExecutor`; `No` grąžina priežastį ir juodraštį taisyti. Peržiūros vykdiklis atmeta bet kokią kitą reikšmę.
 
-## Išvados
+## Išvada
 
-Microsoft Agent Framework Workflow suteikia tvirtą ir lankstų pagrindą sudėtingų daugiaagentinių sistemų orkestravimui. Pasinaudojant grafinės architektūros ir pagrindinių komponentų galimybėmis, programuotojai gali kurti ir įgyvendinti sudėtingus procesus tiek Python, tiek .NET aplinkoje. Nesvarbu, ar jūsų programa reikalauja paprasto sekveninio apdorojimo, lygiagretaus vykdymo ar dinaminės sąlyginės logikos, šis framework’as siūlo įrankius galingiems, skalabiliems ir tipams saugiems DI sprendimams kurti.
+„Microsoft Agent Framework Workflow“ yra patikimas ir lankstus pagrindas sudėtingoms kelių agentų sistemoms orkestruoti. Pasitelkdami grafais pagrįstą architektūrą ir pagrindinius komponentus, kūrėjai gali projektuoti ir įgyvendinti sudėtingas darbo eigas „Python“ ir .NET aplinkose. Nesvarbu, ar programai reikia paprasto nuoseklaus apdorojimo, lygiagretaus vykdymo, ar dinaminės sąlyginės logikos, sistema suteikia įrankius galingiems, keičiamo mastelio ir saugiai tipizuotiems DI sprendimams kurti.
 
 ---
 

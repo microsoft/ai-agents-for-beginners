@@ -1,90 +1,92 @@
-# Skaalautuvien agenttien käyttöönotto Microsoft Foundryn avulla
+# Skaalautuvien agenttien käyttöönotto Microsoft Foundrylla
 
 ![Skaalautuvien agenttien käyttöönotto](../../../translated_images/fi/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Tähän asti kurssilla olet rakentanut agentteja, jotka toimivat kannettavassasi tietokoneessa, muistiinpanossa, joita ohjaa `az login` ja kourallinen ympäristömuuttujia. Tämä on juuri oikea tapa oppia. Se ei kuitenkaan ole oikea tapa ajaa agenttia, johon tuhannet asiakkaat luottavat aamuyöllä kello 3.
+Tähän mennessä kurssilla olet rakentanut agentteja, jotka toimivat kannettavallasi muistikirjan sisällä ja joita ohjaavat `az login` ja muutamat ympäristömuuttujat. Juuri näin kannattaa oppia. Tämä ei kuitenkaan ole oikea tapa käyttää agenttia, johon tuhannet asiakkaat luottavat aamuyöllä kello kolmelta.
 
-Tämä oppitunti käsittelee kuilua "se toimii koneellani" ja "se toimii luotettavasti ja edullisesti tuotannossa" välillä. Suljemme sen kuilun käyttämällä **Microsoft Foundrya** ja **Microsoft Foundryn Agenttipalvelua**, ja teemme sen rakentamalla todellisen asiakastukiedustajan, jolla on työkalut, haku, muisti, arviointi ja valvonta.
+Tässä oppitunnissa käsitellään kuilua ”toimii omalla koneellani” -tilanteen ja sen välillä, että ”toimii luotettavasti ja edullisesti tuotannossa”. Kuromme kuilun umpeen **Microsoft Foundryn** ja **Microsoft Foundry Agent Servicen** avulla rakentamalla oikean asiakastukiagentin, jossa on työkalut, haku, muisti, arviointi ja seuranta.
 
 ## Johdanto
 
-Tämä oppitunti käsittelee:
+Tässä oppitunnissa käsitellään seuraavia aiheita:
 
-- Erot **prototyyppi-agentin** ja **käyttöönottAgentin** välillä sekä miksi siirtymä koskee enimmäkseen kaikkea mallin *ympärillä olevaa*.
-- Agenttien **käyttöönotto-mallit**: klienttipalvelin, palvelin-isännöity (Isännöidyt agentit) ja työnkulun orkestroitu.
-- **Agentin elinkaaren** Microsoft Foundryssa — luo, versiota, ota käyttöön, arvioi, tarkkaile, eläköidy.
-- **Skaalausstrategiat**: mallin reititys, välimuisti, rinnakkaisuus ja tilaton suunnittelu.
-- **Havaittavuus** OpenTelemetryn ja Foundryn jäljityksen avulla.
-- **Kustannusten optimointi** mallin valinnan, reitityksen ja arviointiapujen avulla.
-- **Yritysjohdon näkökulmat**: hallinto, ihmisen hyväksyntä ja MCP-palvelimien turvallinen ajaminen tuotannossa.
+- **Prototyyppiagentin** ja **käyttöönotetun agentin** välinen ero sekä se, miksi siirtymässä on enimmäkseen kyse kaikesta siitä, mikä ympäröi mallia.
+- Agenttien **käyttöönottomallit**: asiakkaan isännöimät agentit, palvelun isännöimät agentit (Hosted Agents) ja työnkulkujen orkestrointi.
+- **Agentin elinkaari** Microsoft Foundryssa — luonti, versiointi, käyttöönotto, arviointi, havainnointi ja käytöstä poistaminen.
+- **Skaalausstrategiat**: mallien reititys, välimuisti, samanaikaisuus ja tilaton suunnittelu.
+- **Havainnoitavuus** OpenTelemetryn ja Foundry-jäljityksen avulla.
+- **Kustannusten optimointi** mallivalinnan, reitityksen ja arviointiporttien avulla.
+- **Yrityskäyttöön liittyvät seikat**: hallinta, ihmisen hyväksyntä ja MCP-palvelimien turvallinen käyttö tuotannossa.
 
 ## Oppimistavoitteet
 
-Tämän oppitunnin jälkeen osaat:
+Tämän oppitunnin suoritettuasi osaat:
 
-- Valita oikean käyttöönotto-mallin tietylle agentin kuormitukselle.
-- Ottaa agentin käyttöön Microsoft Foundryn Agenttipalvelussa siten, että se on versioitu, hallinnoitu ja havaittavissa.
-- Instrumentoida agentti jäljitystä varten ja kytkeä arviointiputki, joka suoritetaan ennen jokaista julkaisua.
-- Soveltaa mallin reititystä ja välimuistia pitämään viive ja kustannukset hallinnassa laajassa mittakaavassa.
-- Lisätä ihmisen hyväksyntäportti korkean riskin toimenpiteille ja integroida MCP-palvelin tuotantoturvallisesti.
+- Valita oikean käyttöönottomallin tietylle agenttikuormalle.
+- Ottaa agentin käyttöön Microsoft Foundry Agent Servicessä niin, että se on versioitu, hallittu ja havainnoitavissa.
+- Lisätä agenttiin jäljityksen ja määrittää arviointiputken, joka suoritetaan ennen jokaista julkaisua.
+- Käyttää mallien reititystä ja välimuistia viiveen ja kustannusten hallintaan mittakaavan kasvaessa.
+- Lisätä ihmisen hyväksyntäportin riskialttiille toiminnoille ja integroida MCP-palvelimen tuotantoturvallisesti.
 
-## Ennakkovaatimukset
+## Esitiedot
 
-Tämä oppitunti olettaa, että olet suorittanut aiemmat oppitunnit ja tunnet olosi mukavaksi:
+Tässä oppitunnissa oletetaan, että olet suorittanut aiemmat oppitunnit ja hallitset seuraavat asiat:
 
-- Rakentaa agentteja [Microsoft Agent Frameworkilla](../14-microsoft-agent-framework/README.md) (Oppitunti 14).
-- [Työkalujen käyttö](../04-tool-use/README.md) (Oppitunti 4) ja [Agentic RAG](../05-agentic-rag/README.md) (Oppitunti 5).
-- [Agentin muisti](../13-agent-memory/README.md) (Oppitunti 13) ja [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (Oppitunti 11).
-- [Havaittavuus ja arviointi](../10-ai-agents-production/README.md) (Oppitunti 10) — tämä oppitunti rakentuu suoraan sen päälle.
+- Agenttien rakentaminen [Microsoft Agent Frameworkilla](../14-microsoft-agent-framework/README.md) (oppitunti 14).
+- [Työkalujen käyttö](../04-tool-use/README.md) (oppitunti 4) ja [agenttinen RAG](../05-agentic-rag/README.md) (oppitunti 5).
+- [Agentin muisti](../13-agent-memory/README.md) (oppitunti 13) ja [agenttiset protokollat / MCP](../11-agentic-protocols/README.md) (oppitunti 11).
+- [Havainnoitavuus ja arviointi](../10-ai-agents-production/README.md) (oppitunti 10) — tämä oppitunti rakentuu suoraan sen varaan.
 
-Tarvitset myös:
+Tarvitset myös seuraavat:
 
-- **Azure-tilauksen** ja **Microsoft Foundry -projektin**, jossa on vähintään yksi otettu käyttöön chat-malli.
-- **Azure CLI:n** todennetun käyttöoikeuden (`az login`).
-- Python 3.12+ ja varaston paketit [`requirements.txt`](../../../requirements.txt).
+- **Azure-tilauksen** ja **Microsoft Foundry -projektin**, jossa on käytössä vähintään yksi chat-malli.
+- **Azure CLI:n**, joka on kirjautuneena projektin hakemistoon, ja projektiin määritetyn **Foundry User** -roolin. Noudata [kurssin käyttöönotto- ja kirjautumistarkistuksia](../00-course-setup/README.md#verify-your-setup).
+- Python 3.12+ ja repositoriossa [`requirements.txt`](../../../requirements.txt) luetellut paketit.
 
-## Prototyyppi tuottavaksi: mikä oikeastaan muuttuu
+Yksi käyttöönotto ja muistissa oleva käytäntötieto riittävät koko muistikirjaan. Jos haluat kokeilla kahta reititystasoa, määritä `AZURE_AI_SMALL_MODEL` ja `AZURE_AI_LARGE_MODEL` saman projektin todellisiksi käyttöönottotunnuksiksi. Jos haluat käyttää Azure AI Searchia, anna sekä `AZURE_SEARCH_SERVICE_ENDPOINT` että vain luku -käyttöön tarkoitettu kyselyavain kohdassa `AZURE_SEARCH_API_KEY`. Olemassa olevan indeksin (`contoso-policies` tai `AZURE_SEARCH_INDEX_NAME`) on sisällettävä haettavaa käytäntötekstiä ja palautettava se noudettavassa `content`-kentässä. Muistikirja tekee kyselyjä indeksille; se ei luo eikä täytä sitä.
 
-Prototyyppi-agentti ja tuotantoagentti jakavat saman ydinsilmukan — päättely, työkalujen kutsuminen, vastaaminen. Se, mikä muuttuu, on kaikki tuo silmukka ympäröivä. Malli on ehkä 20 % tuotantoagentista; muut 80 % on operatiivinen runko.
+## Prototyypistä tuotantoon: mikä oikeasti muuttuu
 
-| Huolenaihe | Prototyyppi | Tuotanto |
+Prototyyppiagentilla ja tuotantoagentilla on sama ydinprosessi — päättely, työkalujen kutsuminen ja vastaaminen. Muutos koskee kaikkea, mikä ympäröi tätä prosessia. Malli muodostaa ehkä 20 % tuotantoagentista; loput 80 % on operatiivista runkoa.
+
+| Huomioitava asia | Prototyyppi | Tuotanto |
 | --- | --- | --- |
-| **Isännöinti** | Ajetaan muistikirjassasi | Ajetaan isännöitynä palveluna, versioituna ja julkaistuna |
-| **Identiteetti** | Sinun `az login`-tunnisteesi | Hallinnoitu identiteetti rajatulla RBAC:lla |
-| **Tila** | Muistissa, katoaa uudelleenkäynnistyksessä | Ulkoistettu (keskustelulokipaikka, muistipalvelu) |
-| **Vikahallinta** | Näet virheenkäsittelyn jäljityksen | Uudelleenyritykset, varajärjestelmät, kuolleiden kirjeiden käsittely, hälytykset |
-| **Kustannukset** | "Se on vain muutama sentti" | Seurataan pyynnön mukaan, reititetään, välimuistitetaan, budjetoidaan |
-| **Laadun** | Arvioit tulosteen silmämääräisesti | Arvioidaan automaattisesti ennen jokaista julkaisua |
-| **Luottamus** | Hyväksyt jokaisen toimenpiteen | Politiikka + ihmisen hyväksyntä riskialttiille toimenpiteille |
+| **Isännöinti** | Toimii muistikirjassasi | Toimii isännöitynä palveluna, versioituna ja vaiheittain julkaistuna |
+| **Identiteetti** | Sinun `az login`-tunnuksesi | Hallittu identiteetti, jolla on rajattu RBAC-käyttöoikeus |
+| **Tila** | Muistissa, katoaa uudelleenkäynnistyksessä | Ulkoistettu (säikeiden tallennuspalvelu, muistipalvelu) |
+| **Virhetilanteet** | Näet jäljityksen | Uudelleenyritykset, varajärjestelyt, virheviestijono ja hälytykset |
+| **Kustannukset** | ”Se maksaa vain muutaman sentin” | Seurataan pyyntökohtaisesti, reititetään, välimuistitetaan ja budjetoidaan |
+| **Laatu** | Tarkistat tulosteen silmämääräisesti | Arvioidaan automaattisesti ennen jokaista julkaisua |
+| **Luotettavuus** | Hyväksyt jokaisen toiminnon | Käytännöt + ihmisen osallistuminen riskialttiissa toiminnoissa |
 
-Pidä tämä taulukko mielessä. Jokainen alla olevista osioista liittyy yhteen taulukon riviin.
+Pidä tämä taulukko mielessä. Jokainen alla oleva osio liittyy yhteen sen riveistä.
 
 ## Agenttien käyttöönottomallit
 
-On kolme mallia, joita käytät usein yhdessä.
+Käytössäsi on kolme mallia, joita usein yhdistellään.
 
-Ennen tuotantoympäristön suoritusajan valintaa vertaile [Microsoft-agenttityypit katsauksena oppitunnissa 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Valitse Foundry-kehotteeseen perustuva agentti, kun malli, ohjeet ja työkalut riittävät, tai isännöity agentti, kun tarvitset oman kehysrakenteen, tilan, välikerrokset tai monen agentin orkestroinnin. Kehotteeseen perustuva agentti, jossa on Microsoft Copilot harness (esikatselu), lisää hallitun monivaiheisen tiedostojen, työkalujen ja taitojen käsittelyn, mutta Microsoft ei suosittele tätä esikatselua tuotantokuormituksiin. Harness on ajonaikainen valinta kehotteeseen perustuvalla agentilla, ei erillinen agenttityyppi.
+Ennen tuotantoympäristön valintaa tutustu [Microsoftin agenttityyppeihin yhdellä silmäyksellä oppitunnilla 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Valitse Foundryn prompt-agentti, kun malli, ohjeet ja työkalut riittävät, tai isännöity agentti, kun tarvitset oman kehyksen, tilan, väliohjelmiston tai usean agentin orkestroinnin. Microsoft Copilot -suoritinympäristöllä varustettu prompt-agentti (esiversio) lisää hallitut monivaiheiset tiedosto-, työkalu- ja taitotoiminnot, mutta Microsoft ei suosittele tätä esiversiota tuotantokuormille. Suoritinympäristö on prompt-agentin valinta, ei erillinen agenttityyppi.
 
-### 1. Asiakas-isännöidyt agentit
+### 1. Asiakkaan isännöimät agentit
 
-Agentti-objekti sijaitsee *sovelluksessasi*. Koodisi kutsuu mallin tarjoajaa suoraan; päättelysilmukka pyörii palvelussasi. Tätä on kaikki aiemmat oppitunnit tehneet.
+Agenttiobjekti on *oman* sovelluksesi prosessin sisällä. Koodisi kutsuu suoraan mallipalveluntarjoajaa; päättelysilmukka suoritetaan palvelussasi. Näin on tehty jokaisessa aiemmassa oppitunnissa.
 
-- **Käytä sitä, kun** tarvitset täyden kontrollin silmukasta, mukautettua välikerrosta tai upotat agentin olemassa olevaan taustajärjestelmään.
-- **Kompromissi**: skaalautuminen, tila ja luotettavuus ovat sinun vastuullasi.
+- **Käytä tätä, kun** tarvitset silmukan täyden hallinnan, mukautetun väliohjelmiston tai upotat agentin olemassa olevaan taustajärjestelmään.
+- **Kompromissi**: vastaat itse skaalauksesta, tilasta ja vikasietoisuudesta.
 
 ### 2. Isännöidyt agentit (Foundry Agent Service)
 
-Pakkaa oma agenttikoodisi ja kehysrakenteesi konttiin. Koodisi hallitsee päättelysilmukkaa ja orkestrointia; Foundry suorittaa kontin ja tarjoaa päätepisteen, tunnistautumisen, skaalauksen ja havaittavuuden. Tämä eroaa kehotteeseen perustuvasta agentista, jossa Foundry myös hallitsee orkestroinnin.
+Paketoi oma agenttikoodisi ja kehys konttiin. Koodisi hallitsee päättelysilmukkaa ja orkestrointia; Foundry suorittaa kontin ja tarjoaa päätepisteen, identiteetin, skaalauksen ja havainnoitavuuden. Tämä eroaa prompt-agentista, jossa Foundry hallitsee myös orkestrointia.
 
-- **Käytä sitä, kun** tarvitset oman kehyksen, tilan, välikerrokset tai monen agentin orkestroinnin Foundryn hallinnoidulla isännöinnillä.
-- **Kompromissi**: pidät kuitenkin yllä agenttilogiikkaasi ja riippuvuuksiasi, vaikka Foundry hallinnoi isännöintiä.
+- **Käytä tätä, kun** tarvitset oman kehyksen, tilan, väliohjelmiston tai usean agentin orkestroinnin Foundryn hallinnoimassa ympäristössä.
+- **Kompromissi**: ylläpidät edelleen agenttilogiikkaasi ja riippuvuuksiasi, vaikka Foundry hallinnoi isännöintiä.
 
-### 3. Agenttien työnkulut
+### 3. Agenttityönkulut
 
-Useat agentit (ja työkalut) koostetaan graafiksi, jossa on eksplisiittinen ohjausvirtaus — peräkkäiset vaiheet, haarautuminen, ihmisen hyväksyntäsolmut ja kestävät tarkistuspisteet, jotka voivat tauottaa ja jatkaa. Tämä on Microsoft Agent Frameworkin **Työnkulut** -ominaisuus tuotannon mittakaavassa.
+Useita agentteja (ja työkaluja) yhdistetään graafiksi, jossa on eksplisiittinen ohjausvirta — peräkkäiset vaiheet, haarautuminen, ihmisen hyväksyntäsolmut ja pysyvät tarkistuspisteet, jotka voivat keskeyttää ja jatkaa suoritusta. Tämä on Microsoft Agent Frameworkin **Workflows**-ominaisuus käyttöönoton mittakaavassa.
 
-- **Käytä sitä, kun** yksittäinen tehtävä kattaa useita erikoistuneita agenteja tai vaatii hyväksyntävaiheen keskellä.
-- **Kompromissi**: useampi liikkuva osa; tarvitsee orkestroinnin tason havaittavuutta.
+- **Käytä tätä, kun** yksittäinen tehtävä kattaa useita erikoistuneita agentteja tai vaatii hyväksyntävaiheen kesken suorituksen.
+- **Kompromissi**: enemmän osia; vaatii orkestrointitason havainnoitavuutta.
 
 ```mermaid
 flowchart TB
@@ -103,9 +105,9 @@ flowchart TB
     end
 ```
 
-## Agentin elinkaari Microsoft Foundryssä
+## Agentin elinkaari Microsoft Foundryssa
 
-Agentin käyttöönotto ei ole kertaluonteinen `push`. Se on silmukka, joka muistuttaa paljon ohjelmistojulkaisusykliä, koska se on juuri sitä.
+Agentin käyttöönotto ei ole kertaluonteinen `push`. Se on silmukka, joka muistuttaa paljon ohjelmiston julkaisusykliä, koska juuri siitä on kyse.
 
 ```mermaid
 flowchart LR
@@ -119,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Keskeinen ajatus, joka on siirretty [Oppitunnista 10](../10-ai-agents-production/README.md): **offline-arviointi on portti, ei jälkeenpäin tehty ajatus.** Uusi agentin versio ei lähde jakeluun, ellei se läpäise arviointikynnysten. Online-havaittavuus syöttää sitten reaalimaailman virheet takaisin offline-testisettiin. Se on koko silmukka.
+Oppitunnilta [10](../10-ai-agents-production/README.md) tuttu keskeinen ajatus: **offline-arviointi on portti, ei jälkikäteen tehtävä lisäys.** Uutta agenttiversiota ei julkaista, ellei se läpäise arviointikynnyksiäsi. Verkossa tapahtuva havainnointi syöttää sitten todellisista virhetilanteista saadut tiedot takaisin offline-testijoukkoosi. Siinä koko silmukka.
 
 ## Skaalausstrategiat
 
-Agentin skaalaus eroaa tilattoman web-API:n skaalaamisesta, koska jokainen pyyntö voi käynnistää useita kalliita malli- ja työkalukutsuja. Neljä tekniikkaa kantaa suurimman osan kuormasta.
+Agentin skaalaaminen eroaa tilattoman verkko-API:n skaalaamisesta, koska jokainen pyyntö voi käynnistää useita kalliita malli- ja työkalukutsuja. Neljä tekniikkaa hoitaa suurimman osan kuormasta.
 
-**Tilaton pyyntöjen käsittely.** Älä säilytä käyttäjäkohtaista tilaa palveluprosessissa. Tallenna keskustelulangat Foundryn langan tallennuspaikkaan tai muistipalveluun, jotta mikä tahansa instanssi voi käsitellä minkä tahansa pyynnön. Tämä mahdollistaa horisontaalisen skaalaamisen — lisää instansseja, ei sitovia istuntoja.
+**Tilaton pyyntöjen käsittely.** Älä säilytä käyttäjäkohtaista tilaa prosessisi muistissa. Tallenna keskustelusäikeet Foundryn säikeiden tallennuspalveluun tai muistipalveluun, jotta mikä tahansa instanssi voi käsitellä minkä tahansa pyynnön. Näin voit skaalata vaakasuunnassa — lisää instansseja ilman istuntosidonnaisuutta.
 
-**Mallin reititys.** Kaikki pyynnöt eivät tarvitse kyvykkäintä (ja kalleinta) malliasi. Reititä yksinkertaiset pyynnöt — tarkoituksen luokittelu, lyhyet faktavastaukset — pienelle, nopealle mallille, ja varaa suuri malli aitoon päättelyyn. Foundryn **Model Router** voi tehdä tämän puolestasi, tai voit toteuttaa itse kevyen luokittelijan. Rakennat tee-se-itse-version laboratoriossa.
+**Mallien reititys.** Jokainen pyyntö ei tarvitse kyvykkäintä (ja kalleinta) malliasi. Ohjaa yksinkertaiset pyynnöt — tarkoituksen luokittelu ja lyhyet faktavastaukset — pieneen ja nopeaan malliin ja varaa suuri malli varsinaista päättelyä vaativiin tehtäviin. Foundryn **Model Router** voi tehdä tämän puolestasi, tai voit toteuttaa kevyen luokittelijan itse. Rakennat itse tehdyn version harjoituksessa.
 
-**Vastausten välimuisti.** Monet tukikyselyt ovat lähes identtisiä ("kuinka nollaan salasanani?"). Vältä mallikutsuja tavallisiin kysymyksiin vastaamalla välimuistista. Jopa kohtuullinen välimuistin osuma vähentää merkittävästi kustannuksia ja viivettä.
+**Vastausten välimuisti.** Monet tukikyselyt ovat lähes identtisiä (”miten vaihdan salasanani?”). Tallenna yleisten kysymysten vastaukset välimuistiin ja tarjoile ne ilman mallin kutsumista. Jo vaatimaton välimuistin osumaprosentti pienentää merkittävästi kustannuksia ja viivettä.
 
-**Rinnakkaisuus ja takapaine.** Mallin tarjoajilla on nopeusrajoituksia. Rajaa rinnakkaisuus, käytä eksponentiaalista takaisinkäyntiä uudelleenyrityksissä, ja epäonnistu siististi (jonotettu "hoidamme tätä" -vastaus on parempi kuin 500-virhe).
+**Samanaikaisuus ja vastapaine.** Mallipalveluntarjoajilla on nopeusrajoituksia. Rajoita samanaikaisuutta, käytä eksponentiaalista viivettä hyödyntäviä uudelleenyrityksiä ja käsittele virheet hallitusti (jonoon laitettu ”hoidamme asian” -vastaus on parempi kuin 500-virhe).
 
 ```mermaid
 flowchart LR
@@ -145,13 +147,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## Havaittavuus tuotannossa
+## Havainnoitavuus tuotannossa
 
-Et voi hallita sitä, mitä et näe. Kuten Oppitunnissa 10 käsiteltiin, Microsoft Agent Framework lähettää **OpenTelemetry**-jäljityksiä sisäänrakennetusti — jokainen malli-, työkalukutsu ja orkestrointivaihe muuttuu spaniksi. Tuotannossa viet nämä spanit Microsoft Foundryyn (tai mihin tahansa OTel-yhteensopivaan palvelimeen), jotta voit:
+Et voi ylläpitää sellaista, mitä et näe. Oppitunnilla 10 käsitellyn mukaisesti Microsoft Agent Framework tuottaa **OpenTelemetry**-jäljityksiä suoraan — jokaisesta mallikutsusta, työkalun kutsumisesta ja orkestrointivaiheesta syntyy span. Tuotannossa viet nämä spanit Microsoft Foundryyn (tai mihin tahansa OTel-yhteensopivaan taustajärjestelmään), jotta voit:
 
-- Jäljittää yhden asiakasvalituksen päästä päähän jokaisen malli- ja työkalukutsun yli.
-- Tarkkailla p50/p95-viivettä ja kustannusta per pyyntö ajan yli.
-- Hälyttää virheiden määrän piikeistä ja kustannuspoikkeamista ennen kuin käyttäjät (tai talousosasto) huomaavat ne.
+- Jäljittää yhden asiakasvalituksen päästä päähän kaikkien malli- ja työkalukutsujen läpi.
+- Seurata p50/p95-viivettä ja pyyntökohtaisia kustannuksia ajan mittaan.
+- Saada hälytyksen virheprosentin piikeistä ja kustannuspoikkeamista ennen kuin käyttäjät (tai talousosastosi) huomaavat ne.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -164,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Attribuutit kuten `customer.tier` ja `routed.model` muuttavat jättimäisen jäljityksen seinän kysyttäväksi ("osoittaako yritysasiakkaille varattu pieni malli liian usein?").
+Määritteet, kuten `customer.tier` ja `routed.model`, muuttavat jäljitysten massan kysymyksiksi, joihin voi vastata (”ohjataanko yritysasiakkaita liian usein pieneen malliin?”).
 
 ## Kustannusten optimointi
 
-Tuotantoagenttien kustannukset koostuvat lähinnä tokeista. Kolme vipua, tärkeysjärjestyksessä:
+Tuotantoagenttien kustannuksia hallitsevat tokenit. Kolme keinoa kustannusten pienentämiseen, vaikutuksen mukaisessa järjestyksessä:
 
-1. **Säädä mallin koko oikein.** Pieni malli, joka läpäisee arviointisi, on lähes aina halvempi kuin suuri malli, joka myös läpäisee. Käytä arviointia *todistaaksesi*, että pieni malli on tarpeeksi hyvä sen sijaan, että olet varovainen ja valitsisit oletusarvoisesti suurimman mallin.
-2. **Reititä monimutkaisuuden mukaan.** Kuten yllä — maksa suurimallin hinnat vain pyynnöistä, jotka tarvitsevat suurimallin päättelyä.
-3. **Välimuistita aggressiivisesti.** Halvin mallikutsu on se, mitä et koskaan tee.
+1. **Valitse mallin koko oikein.** Arviointiporttisi läpäisevä pieni malli on lähes aina halvempi kuin suuren mallin käyttäminen, vaikka sekin läpäisisi portin. Käytä arviointia *osoittamaan*, että pieni malli on riittävän hyvä, sen sijaan että valitsisit varmuuden vuoksi oletusarvoisesti suurimman mallin.
+2. **Reititä monimutkaisuuden mukaan.** Kuten edellä — maksa suuren mallin hinta vain pyynnöistä, jotka vaativat suuren mallin päättelykykyä.
+3. **Hyödynnä välimuistia tehokkaasti.** Halvin mallikutsu on se, jota ei koskaan tehdä.
 
-Arviointiportit ja kustannusten hallinta ovat saman kurinalaisuuden kaksi näkökulmaa: arviointi kertoo *laadun alarajan*, reititys ja välimuisti pitävät kustannukset mahdollisimman lähellä sitä rajaa.
+Arviointiportit ja kustannusten hallinta ovat saman toimintatavan kaksi puolta: arviointi määrittää *laadun alarajan*, ja reititys sekä välimuisti pitävät kustannukset mahdollisimman lähellä tätä *alarajaa*.
 
-## Yrityksen käyttöönottoon liittyvät näkökohdat
+## Yrityskäyttöön liittyviä käyttöönottoseikkoja
 
-**Hallinto.** Isännöidyt agentit perivät Foundryn RBAC:n, sisällön turvallisuuden ja auditointilokit. Anna jokaiselle agentille hallittu identiteetti, jolla on vähiten oikeuksia, joita se tarvitsee — vain lukuoikeus tietopohjaan, rajattu pääsy lippujen käsittelyrajapintaan, ei enempää.
+**Hallinta.** Isännöidyt agentit perivät Foundryn RBAC:n, sisällön turvallisuuden ja auditointilokituksen. Määritä kullekin agentille hallittu identiteetti, jolla on vain sen tarvitsemat vähimmät käyttöoikeudet — vain luku -käyttöoikeus tietämyskantaan, rajattu käyttöoikeus tikettienhallinnan APIin, eikä mitään muuta.
 
-**Ihmisen hyväksyntä.** Jotkin toimet ovat liian merkittäviä automatisoitavaksi kokonaan — hyvityksen myöntäminen, tilin poistaminen, asian eskaloiminen lakitiimille. Microsoft Agent Framework tukee **hyväksyntää vaativia** työkaluja: agentti ehdottaa toimenpidettä, suoritus taukoaa, ihminen hyväksyy tai hylkää, ja työnkulku jatkuu. Näit tämän primitiivin [Oppitunnissa 6](../06-building-trustworthy-agents/README.md); tässä otat sen käyttöön.
+**Ihmisen osallistuminen.** Joitakin toimintoja ei pidä automatisoida suoraan, koska niiden seuraukset ovat liian merkittäviä — hyvityksen myöntäminen, tilin poistaminen tai asian siirtäminen lakitiimille. Microsoft Agent Framework tukee **hyväksyntää vaativia** työkaluja: agentti ehdottaa toimintoa, suoritus keskeytetään, ihminen hyväksyy tai hylkää ehdotuksen ja työnkulku jatkuu. Näit tämän perusominaisuuden [oppitunnilla 6](../06-building-trustworthy-agents/README.md); tässä otat sen käyttöön.
 
-**MCP tuotannossa.** [MCP](../11-agentic-protocols/README.md) antaa agentillesi mahdollisuuden käyttää ulkopuolisia työkaluja standardirajapinnan kautta. Tuotannossa käsittele jokaista MCP-palvelinta epäluotettavana rajapintana: sidota palvelimen versio, aja rajatulla identiteetillä, validoi sen tulosteet, älä koskaan paljasta sille salaisuuksia. MCP-palvelin on riippuvuus, ja riippuvuudet korjataan, auditoidaan ja rajoitetaan.
+**MCP tuotannossa.** [MCP](../11-agentic-protocols/README.md) antaa agentillesi mahdollisuuden käyttää ulkoisia työkaluja vakiomuotoisen rajapinnan kautta. Tuotannossa jokaista MCP-palvelinta on käsiteltävä epäluotettavana rajana: lukitse palvelinversio, suorita palvelinta rajatulla identiteetillä, validoi sen tulosteet äläkä koskaan paljasta sille salaisuuksia. MCP-palvelin on riippuvuus, ja riippuvuudet on päivitettävä, auditoitava ja nopeusrajoitettava.
 
 ```mermaid
 flowchart TB
@@ -207,24 +209,24 @@ flowchart TB
     end
 ```
 
-Nuo kolme kaaviota — kehitys, käyttöönotto, suoritusaika — kuvaavat samaa agenttia sen kolmessa elämänvaiheessa. Seuraava laboratorio johdattaa sinut sen rakentamisessa.
+Nämä kolme kaaviota — kehitys, käyttöönotto ja suoritus — kuvaavat samaa agenttia sen elinkaaren kolmessa vaiheessa. Seuraavassa harjoituksessa rakennat agentin.
 
-## Käytännön laboratorio: tuotantovalmiin asiakastukiedustajan rakentaminen
+## Käytännön harjoitus: tuotantovalmis asiakastukiagentti
 
-Avaa [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) ja käy se läpi alusta loppuun. Kootaan **Contoso-asiakastukiedustaja**, jossa on kaikki tuotannon huolet kytkettyinä:
+Avaa [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) ja käy se läpi alusta loppuun. Kokoat **Contoso-asiakastukiagentin**, johon on kytketty kaikki tuotantokäytön edellyttämät ominaisuudet:
 
-1. **Työkalujen kutsuminen** — tilatilan tarkistus ja tukipyyntöjen avaaminen.
-2. **RAG** — vastaa politiikkakysymyksiin tietokannasta (Azure AI Search, muistinvarainen varajärjestelmä, jotta muistikirja toimii ilman Search-resurssia).
-3. **Muisti** — muistaa asiakkaan keskustelun eri vaiheissa.
-4. **Mallin reititys** — monimutkaisuusluokittelija reitittää jokaisen pyynnön pieneen tai suureen malliin.
-5. **Vastausten välimuisti** — toistuvat kysymykset palvellaan välimuistista.
-6. **Ihmisen hyväksyntä** — hyvitykset yli kynnyksen tauottuvat ihmisen vahvistusta varten.
-7. **Arviointiputki** — pieni offline-testisarja pisteyttää agentin ja toimii julkaisun porttina.
-8. **Havaittavuus** — OpenTelemetry-jäljitykset jokaisen pyynnön ympärillä.
+1. **Työkalujen kutsuminen** — tilauksen tilan tarkistus ja tukipyyntöjen avaaminen.
+2. **RAG** — käytäntökysymyksiin vastaaminen tietämyskannasta (Azure AI Search, ja muistissa oleva vararatkaisu, jonka ansiosta muistikirja toimii ilman Search-resurssia).
+3. **Muisti** — asiakkaan muistaminen keskustelun vuorojen välillä.
+4. **Mallien reititys** — monimutkaisuusluokittelija ohjaa jokaisen pyynnön pieneen tai suureen malliin.
+5. **Vastausten välimuisti** — toistuvat kysymykset vastataan välimuistista.
+6. **Ihmisen hyväksyntä** — tietyn rajan ylittävät hyvitykset keskeytetään ihmisen hyväksynnän ajaksi.
+7. **Arviointiputki** — pieni offline-testijoukko pisteyttää agentin ja toimii julkaisun porttina.
+8. **Havainnoitavuus** — OpenTelemetry-jäljitys jokaisen pyynnön ympärillä.
 
-### Läpikäynti
+### Vaiheittainen esittely
 
-Muistikirja on järjestetty siten, että jokainen tuotannon haaste on itsenäinen, suoritettava osio. Sen ydin on reititys- ja välimuistipyyntöjen käsittelijä:
+Muistikirja on järjestetty niin, että jokainen tuotantokäytön huomio on omassa itsenäisessä, suoritettavassa osiossaan. Sen keskiössä on reitityksen ja välimuistin yhdistävä pyyntökäsittelijä:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -247,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Julkaisua suojaava arviointiväylä näyttää tältä:
+Julkaisua valvova arviointiportti näyttää tältä:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -261,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Lue jokainen rivi — muistikirja pitää primitiivit tahallaan pieniä, jotta mikään ei jää kehysfunktion taakse piiloon.
+Lue jokainen rivi — muistikirjan perustoiminnot on tarkoituksella pidetty pieninä, jotta mikään ei jää piiloon kehyskutsun taakse.
 
 ## Käyttöönotetun agentin validointi savutesteillä
 
-Yllä oleva arviointiväylä ajetaan *offline*-tilassa agentti-objektiisi vastaan. Kun agentti on otettu käyttöön isännöitynä agenttina, tarvitset vielä yhden, vieläkin edullisemman tarkistuksen: **vastaaako otettu käyttöön oleva päätepiste todella?**
+Yllä oleva arviointiportti suoritetaan *offline-tilassa* agenttiobjektia vasten. Kun agentti on otettu käyttöön isännöitynä agenttina, tarvitset vielä yhden, entistä edullisemman tarkistuksen: **vastaako käyttöönotettu päätepiste oikeasti?**
 
-"Onnistunut" käyttöönotto todistaa vain, että ohjaustasolla hyväksyttiin määritelmä — se ei todista, että agentti vastaa. Puuttuva riippuvuus, väärä mallin reititys tai vanhentunut yhteys voi jättää vihreän käyttöönoton, joka ei palauta mitään. **Savutin testi** havaitsee tämän sekunneissa, jokaisella käyttöönotolla, ilman täyden arvioinnin kustannuksia.
+Onnistunut käyttöönotto osoittaa vain, että ohjaustaso hyväksyi määrityksen – se ei osoita agentin vastaavan. Puuttuva riippuvuus, virheellinen mallireititys tai vanhentunut yhteys voi johtaa siihen, että käyttöönotto näyttää onnistuneelta mutta agentti ei palauta mitään. **Savutesti** havaitsee tämän sekunneissa jokaisen käyttöönoton yhteydessä ilman täyden arvioinnin kustannuksia.
 
-Tämä varasto tarjoaa käyttövalmiin savutestin putken, joka perustuu [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub-toimintoon:
+Tämä repositorio sisältää käyttövalmiin savutestiputken, joka perustuu seuraavaan GitHub Actioniin: [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) Toimintoon kuuluvat:
 
-- **Katalogi** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) sisältää kehotteita ja väitteitä Contoso-tukiedustajalle (perustellut politiikkavastaukset, tilauksen tarkistus, aiheen pysyminen, usean kierroksen keskustelulangan jatkuvuus). Muiden oppituntien agenttien katalogit ovat vierekkäin — katso [`tests/README.md`](../tests/README.md).
-- **Työnkulku** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) kirjautuu sisään Azure OIDC:llä ja lähettää POST-pyynnön jokaiseen kehotteeseen agentin Responses-päätepisteelle, epäonnistuen työssä jokaisesta väitetyn virheestä.
+- **Luettelo** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) sisältää Contoson tukiajentille suunnatut kehotteet ja tarkistukset (käytäntöihin perustuvat vastaukset, tilaushaku, aiheessa pysyminen ja monivuoroisen keskusteluketjun jatkuvuus). Muiden oppituntien agenttien luettelot löytyvät sen rinnalta – katso [`tests/README.md`](../tests/README.md).
+- **Työnkulku** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) kirjautuu sisään Azure OIDC:llä ja lähettää jokaisen kehotteen POST-pyynnöllä agentin Responses-päätepisteeseen. Tehtävä epäonnistuu, jos yksikin tarkistus ei täyty.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -283,116 +285,116 @@ Tämä varasto tarjoaa käyttövalmiin savutestin putken, joka perustuu [AI Smok
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Suorita se **Actions**-välilehdeltä, kun agenttisi on otettu käyttöön, syöttämällä Foundry-projektin päätepiste ja agentin nimi. Hajautettu identiteetti tarvitsee **Azure AI User** -roolin Foundry-projektin laajuudessa. Ajattele kerroksia pyramidina: savutestit (saavutettavissa ja vastaavatko?) ajetaan jokaisen käyttöönoton yhteydessä, offline-arviointi (riittävän hyvä julkaistavaksi?) ajetaan ennen ylennystä ja online-arviointi (miten se pärjää luonnossa?) ajetaan jatkuvasti.
+Suorita se **Actions** -välilehdeltä, kun agentti on otettu käyttöön, ja anna Foundry-projektisi päätepiste ja agentin nimi. Federoitu identiteetti kutsuu päätepistettä muuttamatta agenttia: anna sille rooli **Foundry Agent Consumer** agentissa tai projektissa, jos haluat testata useita agentteja. Ajattele kerroksia pyramidina: savutestit (onko se tavoitettavissa ja vastaako se?) suoritetaan jokaisen käyttöönoton yhteydessä, offline-arviointi (onko se riittävän hyvä julkaistavaksi?) suoritetaan ennen siirtämistä seuraavaan vaiheeseen ja online-arviointi (miten se toimii todellisessa käytössä?) on jatkuvaa.
 
-## Tiedon tarkistus
+## Osaamisen tarkistus
 
-Testaa ymmärrystäsi ennen tehtävään siirtymistä.
+Testaa ymmärryksesi ennen kuin siirryt tehtävään.
 
-**1. Kuinka suuri osa tuotantoagentista on suunnilleen "malli" ja mitä muuta siinä on?**
+**1. Kuinka suuri osa tuotantoagentista on karkeasti arvioiden ”malli”, ja mistä loppu koostuu?**
 
 <details>
 <summary>Vastaus</summary>
 
-Malli on vähemmistönä järjestelmässä — usein mainitaan noin 20 %. Muuta on operatiivinen runko: isännöinti ja versiointi, identiteetti ja RBAC, ulkoistettu tila, virheenkäsittely, kustannusten seuranta, arviointi ja ihmisen osallistuminen ohjauksessa. Siirtyminen tuotantoon on pääasiassa kaiken rakentamista *järkisyklit* ympärille.
+Malli on pienempi osa järjestelmää – sen osuudeksi mainitaan usein noin 20 %. Loppu on operatiivista perusrakennetta: isännöintiä ja versiointia, identiteetin ja RBAC:n hallintaa, ulkoistettua tilaa, virheiden käsittelyä, kustannusten seurantaa, arviointia ja ihmisen osallistumista edellyttäviä kontrolleja. Tuotantoon siirtymisessä on enimmäkseen kyse kaiken rakentamisesta *päättelysilmukan* ympärille.
 </details>
 
-**2. Milloin valitsisit Hosted Agentin asiakasisännöidyn agentin sijaan?**
+**2. Milloin valitsisit Hosted Agentin asiakassovelluksen isännöimän agentin sijaan?**
 
 <details>
 <summary>Vastaus</summary>
 
-Valitse isännöity agentti, kun haluat säilyttää oman kehyksen ja päättelysilmukan, kun Foundry hallinnoi kontin isännöintiä, päätepistettä, skaalausta, tunnistautumista ja havaittavuutta. Pidät silti hallinnassasi koodisi ja riippuvuutesi. Valitse asiakas-isännöity, kun tuo koodi täytyy pysyä omassa sovellusprosessissasi; valitse kehotteeseen perustuva agentti, kun haluat, että Foundry hallitsee myös orkestroinnin.
+Valitse isännöity agentti, kun haluat säilyttää oman viitekehyksesi ja päättelysilmukkasi samalla, kun Foundry hallitsee säiliöiden isännöintiä, päätepistettä, skaalausta, identiteettiä ja havainnoitavuutta. Ylläpidät edelleen omaa koodiasi ja riippuvuuksiasi. Valitse asiakassovelluksen isännöimä agentti, kun koodin on pysyttävä oman sovelluksesi prosessissa. Valitse kehoteagentti, kun haluat Foundryn vastaavan myös orkestroinnista.
 </details>
 
-**3. Miksi skaalautuvan agentin tulee olla tilaton omassa prosessin muistissaan?**
+**3. Miksi skaalautuvan agentin on oltava tilaton oman prosessinsa muistissa?**
 
 <details>
 <summary>Vastaus</summary>
 
-Jotta mikä tahansa instanssi voi käsitellä minkä tahansa pyynnön, mikä mahdollistaa vaakasuoran skaalautumisen ilman istunnon kytkeytymistä tiettyyn palvelimeen. Käyttäjäkohtaista keskustelutilaa säilytetään ulkoistetussa säietiedostossa tai muistipalvelussa. Jos tila säilytettäisiin prosessimuistissa, se häviäisi uudelleenkäynnistyksen yhteydessä eikä kuormaa voisi vapaasti jakaa.
+Jotta mikä tahansa instanssi voi käsitellä minkä tahansa pyynnön, mikä mahdollistaa horisontaalisen skaalauksen ilman pysyviä istuntosidoksia. Käyttäjäkohtainen keskustelutila ulkoistetaan keskusteluketjujen tallennuspaikkaan tai muistipalveluun. Jos tila olisi prosessin muistissa, se katoaisi uudelleenkäynnistyksessä eikä kuormaa voisi jakaa vapaasti.
 </details>
 
-**4. Mikä ongelma mallien reititys ratkaisee ja miten se liittyy arviointiin?**
+**4. Minkä ongelman mallireititys ratkaisee, ja miten se liittyy arviointiin?**
 
 <details>
 <summary>Vastaus</summary>
 
-Reititys lähettää yksinkertaiset pyynnöt pieneen, halpaan, nopeaan malliin ja varaa suuren mallin aitoon päättelyyn, halliten sekä latenssia että kustannuksia. Se liittyy arviointiin, koska arviointi on se, mikä *todistaa*, että pieni malli on tarpeeksi hyvä tietylle pyyntöluokalle — reititys ilman arviointia on arvaamista.
+Reititys ohjaa yksinkertaiset pyynnöt pienelle, edulliselle ja nopealle mallille ja varaa suuren mallin varsinaista päättelyä varten, mikä hillitsee sekä viivettä että kustannuksia. Se liittyy arviointiin, koska arviointi *osoittaa* pienen mallin olevan riittävän hyvä tietynlaisille pyynnöille – reititys ilman arviointia on arvailua.
 </details>
 
-**5. Mikä on "arviointiloukku" ja missä se sijaitsee elinkaaressa?**
+**5. Mikä on ”arviointiportti” ja missä kohtaa elinkaarta se sijaitsee?**
 
 <details>
 <summary>Vastaus</summary>
 
-Arviointiloukku suorittaa offline-testisarjan uudelle agenttiversiolle ja estää käyttöönoton, ellei läpäisyprosentti ylitä kynnystä. Se sijaitsee "versio" ja "käyttöönotto" vaiheiden välillä elinkaaressa, tehden laadusta julkaisuvaatimuksen sen sijaan, että se tarkistettaisiin vasta julkaisun jälkeen.
+Arviointiportti suorittaa offline-testijoukon uudella agenttiversiolla ja estää käyttöönoton, ellei läpäisyaste ylitä kynnysarvoa. Se sijaitsee elinkaaressa versioinnin ja käyttöönoton välissä, joten laatu on julkaisun edellytys eikä asia, joka tarkistetaan vasta julkaisun jälkeen.
 </details>
 
-**6. Miksi MCP-palvelinta tulisi kohdella epäluotettavana rajapintana tuotannossa?**
+**6. Miksi MCP-palvelinta on tuotannossa pidettävä epäluotettavana rajapintana?**
 
 <details>
 <summary>Vastaus</summary>
 
-Koska se on ulkoinen riippuvuus, johon agenttisi tekee kutsuja. Sen version tulisi olla lukittu, sitä tulisi ajaa rajatulla identiteetillä, tehdään sen tulosten validointi, rajoitetaan sen käyttöä ja salaisuuksia ei koskaan paljasteta sille — sama kurinalaisuus kuin muihinkin kolmannen osapuolen riippuvuuksiin. Sen tuottamat tulokset vaikuttavat agentin päättelyyn, joten validoimaton luottamus on turvallisuusriski.
+Koska se on ulkoinen riippuvuus, jota agenttisi kutsuu. Sen versio on lukittava, sitä on ajettava rajatuilla oikeuksilla varustetulla identiteetillä, sen tuotokset on validoitava, sen kutsumäärää on rajoitettava eikä sille saa koskaan paljastaa salaisuuksia – aivan kuten minkä tahansa kolmannen osapuolen riippuvuuden kohdalla. Sen tuotokset vaikuttavat agenttisi päättelyyn, joten niiden luottaminen ilman validointia on turvallisuusriski.
 </details>
 
-**7. Mikä yksi muutos yleensä vaikuttaa eniten tuotantoagentin kustannuksiin ja miksi?**
+**7. Millä yksittäisellä muutoksella on yleensä suurin vaikutus tuotantoagentin kustannuksiin ja miksi?**
 
 <details>
 <summary>Vastaus</summary>
 
-Mallin oikea koko — käyttämällä pienintä mallia, joka silti läpäisee arviointiloukun. Kustannuksiin vaikuttavat eniten tokenit, ja pienempi malli, joka täyttää laatuvaatimukset, on lähes aina halvempi kuin suurempi. Välimuisti- ja reititysmekanismit vähentävät kustannuksia vielä lisää, mutta oikean perusmallin valinta on suurin yksittäinen tekijä.
+Mallin oikealla mitoituksella eli käyttämällä pienintä mallia, joka läpäisee arviointiportin. Kustannukset määräytyvät pääosin tokenien mukaan, ja laatuvaatimukset täyttävä pienempi malli on lähes aina edullisempi kuin suurempi. Välimuistin käyttö ja reititys vähentävät kustannuksia edelleen, mutta oikean perusmallin valinnalla on suurin välitön vaikutus.
 </details>
 
-**8. Millainen rooli `customer.tier` ja `routed.model` -tyyppisillä span-ominaisuuksilla on havaittavuudessa?**
+**8. Mikä rooli span-attribuuteilla, kuten `customer.tier` ja `routed.model` on havainnoitavuudessa?**
 
 <details>
 <summary>Vastaus</summary>
 
-Ne muuttavat raakajäljitykset vastausta vaativiksi liiketoimintakysymyksiksi. Ilman ominaisuuksia sinulla on vain möykky spaneja; niiden kanssa voit kysyä "kohdataanko yritysasiakkaat liian usein pienen mallin reititykseen?" tai "mikä malli käsittelee hitaimmat pyyntömme?" Ominaisuudet ovat keino pilkkoa telemetriaa niihin ulottuvuuksiin, jotka ovat toiminnallesi merkityksellisiä.
+Ne muuttavat raakajäljitteet liiketoimintakysymyksiksi, joihin voidaan vastata. Ilman attribuutteja käytössä on vain suuri määrä spaneja; niiden avulla voidaan kysyä esimerkiksi ”reititetäänkö yritysasiakkaat pienelle mallille liian usein?” tai ”mikä malli käsittelee hitaimmat pyyntömme?”. Attribuuttien avulla telemetriaa voidaan tarkastella toiminnan kannalta olennaisten ulottuvuuksien mukaan.
 </details>
 
 ## Tehtävä
 
-Ota laboratoriosta asiakastukagentti ja vahvista se tiettyä skenaariota varten: **tilauslaskutuksen asiakastukagentti SaaS-yritykselle.**
+Ota harjoituksen asiakastukiagentti ja vahvista se tiettyä käyttötapausta varten: **SaaS-yrityksen tilauslaskutuksen tukiagentiksi.**
 
-Tehtäväsi tulisi sisältää:
+Palautuksesi tulee sisältää seuraavat asiat:
 
-1. **Vaihda työkalut** laskutukseen liittyviin: `get_subscription_status`, `get_invoice` ja `issue_credit` (krediittien yli $50 vaatii ihmisen hyväksynnän).
-2. **Lisää kolme RAG-asiakirjaa**, jotka käsittelevät yrityksen hyvityskäytäntöä, laskutusjaksoa ja peruutusehtoja.
-3. **Laajenna arviointisarjaa** vähintään kahdeksaan tapaukseen, mukaan lukien vähintään kaksi, jotka *pitäisi* laukaista ihmisen hyväksyntäpolku, ja varmista, että arviointiloukku menee oikein läpi tai epäonnistuu.
-4. **Lisää yksi kustannusraportti**: kymmenen erilaista kyselyä ajettaessa agentin läpi, tulosta kuinka monta meni pieneen malliin, kuinka monta suureen malliin ja kuinka monta palvelettiin välimuistista.
+1. **Korvaa työkalut** laskutukseen liittyvillä työkaluilla: `get_subscription_status`, `get_invoice`ja `issue_credit` (yli $50:n hyvitykset vaativat ihmisen hyväksynnän).
+2. **Lisää kolme RAG-dokumenttia** joissa käsitellään yrityksen hyvityskäytäntöä, laskutussykliä ja peruutuskäytäntöä.
+3. **Laajenna arviointijoukkoa** vähintään kahdeksaan tapaukseen, joista vähintään kahden *tulee* käynnistää ihmisen hyväksyntää edellyttävä polku, ja varmista, että arviointiportti hyväksyy tai hylkää tapaukset oikein.
+4. **Lisää kustannusraportti**: kun olet suorittanut agentilla kymmenen erilaista kyselyä, tulosta, kuinka monta ohjattiin pienelle mallille, kuinka monta suurelle mallille ja kuinka moneen vastattiin välimuistista.
 
-Kirjoita lyhyt kappale (markdown-soluun), jossa selität, minkä mallien reitityssäännön valitsit ja kuinka validoisit sen todellisella liikenteellä. Ei ole yhtä ainoaa oikeaa vastausta — arvioinnin kohteena on, onko tuotantoon liittyvät asiat kytketty yhteen johdonmukaisesti.
+Kirjoita lyhyt kappale (Markdown-soluun) jossa kerrot, minkä mallireitityssäännön valitsit ja miten validoisit sen todellisella liikenteellä. Yhtä oikeaa vastausta ei ole – arvioinnissa tarkastellaan, oletko yhdistänyt tuotannon eri näkökohdat johdonmukaisesti.
 
 ## Yhteenveto
 
-Tässä oppitunnissa siirsit agentin prototyypistä tuotantoon Microsoft Foundryn avulla:
+Tällä oppitunnilla siirsit agentin prototyypistä tuotantoon Microsoft Foundryn avulla:
 
-- Siirtyminen tuotantoon koskee pääasiassa **operatiivista runkoa** mallin ympärillä — isännöinti, identiteetti, tila, virheenkäsittely, kustannukset, laatu ja luottamus.
-- Opit kolme **käyttöönottojen mallia** — asiakasisännöidyt, Hosted Agentit ja Agent Workflows — ja milloin kukin sopii.
-- Kävit läpi **agentin elinkaaren**, jossa offline-**arviointi toimii julkaisulukkona** ja online-näkyvyys palauttaa virheitä testisarjaan.
-- Käytit **skaalausstrategioita** — tilattomuus, mallin reititys, välimuisti ja rajattu samanaikaisuus — ja yhdistit ne **kustannusten optimointiin**.
-- Integroi mukaan **yrityshallintaa**: RBAC, ihmisen hyväksyntä ja tuotantoturvallinen MCP-integraatio.
-- Rakensit **tuotantovalmiin asiakastukiagentin**, joka yhdistää kaikki nämä asiat suoritettavaan koodiin.
+- Tuotantoon siirtymisessä on enimmäkseen kyse mallia ympäröivästä **operatiivisesta perusrakenteesta** – isännöinnistä, identiteetistä, tilasta, virheiden käsittelystä, kustannuksista, laadusta ja luottamuksesta.
+- Opit kolme **käyttöönottomallia** – asiakassovelluksen isännöimät agentit, Hosted Agents ja Agent Workflows – sekä sen, milloin kukin sopii käyttöön.
+- Kävit läpi **agentin elinkaaren**, jossa offline- **arviointi toimii julkaisuporttina** ja online-havainnoitavuus tuottaa tiedot virheistä takaisin testijoukkoon.
+- Sovelsit **skaalausstrategioita** – tilatonta suunnittelua, mallireititystä, välimuistin käyttöä ja rajattua rinnakkaisuutta – ja yhdistit ne **kustannusten optimointiin**.
+- Otit käyttöön **yritystason kontrollit**: RBAC:n, ihmisen tekemän hyväksynnän ja tuotantokäyttöön turvallisen MCP-integraation.
+- Rakensit **tuotantovalmiin asiakastukiagentin** joka yhdistää kaikki nämä näkökohdat suoritettavaksi koodiksi.
 
-Seuraava oppitunti tekee päinvastaisen matkan: skaalauksen sijaan pilveen, tuot niitä *alas* yhdelle kehittäjän koneelle ja ajat niitä kokonaan paikallisesti.
+Seuraavalla oppitunnilla kuljetaan päinvastaiseen suuntaan: sen sijaan, että skaalaisit agentteja pilveen, tuot ne *alas* yhdelle kehittäjän koneelle ja suoritat ne kokonaan paikallisesti.
 
 ## Lisäresurssit
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundryn dokumentaatio</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service - yleiskatsaus</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundryn dokumentaatio</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Servicen yleiskatsaus</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Mallien reititin Microsoft Foundryssä</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router Microsoft Foundryssa</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
 - <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
-- <a href="https://modelcontextprotocol.io/" target="_blank">Mallin kontekstiprotokolla (MCP)</a>
+- <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 
 ## Edellinen oppitunti
 
-[Tietokoneen käyttöagenttien rakennus (CUA)](../15-browser-use/README.md)
+[Tietokoneen käyttöön tarkoitettujen agenttien rakentaminen (CUA)](../15-browser-use/README.md)
 
 ## Seuraava oppitunti
 

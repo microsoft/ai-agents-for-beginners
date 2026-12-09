@@ -1,105 +1,64 @@
-# Développement du service Microsoft Foundry Agent
+# Créer un agent dans Microsoft Foundry
 
-Dans cet exercice, vous utilisez les outils Microsoft Foundry Agent Service dans le [portail Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) pour créer un agent de réservation de vols. L'agent pourra interagir avec les utilisateurs et fournir des informations sur les vols.
+Dans cet exercice, vous créez un agent de prompt dans un projet Microsoft Foundry et le testez avec des informations de vol fictives. Foundry stocke une version du modèle, les instructions et les outils, puis exécute la boucle de l’agent de prompt lorsque vous l’invoquez. Cet exercice ne se connecte pas à une vraie compagnie aérienne et ne réserve pas de vols.
 
 ## Prérequis
 
-Pour compléter cet exercice, vous avez besoin de :
-1. Un compte Azure avec un abonnement actif. [Créez un compte gratuitement](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Vous devez avoir les autorisations pour créer un hub Microsoft Foundry ou en faire créer un pour vous.
-    - Si votre rôle est Contributeur ou Propriétaire, vous pouvez suivre les étapes de ce tutoriel.
+- Un abonnement Azure et un projet Microsoft Foundry avec un modèle de conversation déployé.
+- Le rôle **Utilisateur Foundry** sur le projet. Suivez [Configuration du cours](../00-course-setup/README.md) pour vous connecter et vérifier l’accès.
+- Un déploiement de modèle disponible dans la région de votre projet. Les appels au modèle peuvent entraîner des frais.
 
-## Créez un hub Microsoft Foundry
+## Créer un agent de prompt
 
-> **Note :** Microsoft Foundry était auparavant connu sous le nom d'Azure AI Studio.
+1. Ouvrez [Microsoft Foundry](https://ai.azure.com) et sélectionnez votre projet.
+2. Sur la page d’accueil du projet, sous **Créer un agent**, sélectionnez **Créer un agent**.
+3. Saisissez un nom d’agent unique, tel que `flight-assistant-demo`.
+4. Choisissez un modèle déployé.
+5. Ajoutez des instructions telles que :
 
-1. Suivez ces directives du billet de blog [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) pour créer un hub Microsoft Foundry.
-2. Une fois votre projet créé, fermez les conseils affichés et examinez la page du projet dans le portail Microsoft Foundry, qui devrait ressembler à l'image suivante :
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Projet Microsoft Foundry](../../../translated_images/fr/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Déployer un modèle
+6. Sélectionnez **Créer** pour ouvrir le terrain de jeu de l’agent. Examinez et enregistrez la définition de l’agent si vous y êtes invité.
 
-1. Dans le volet gauche de votre projet, dans la section **Mes ressources**, sélectionnez la page **Modèles + points de terminaison**.
-2. Dans la page **Modèles + points de terminaison**, dans l’onglet **Déploiements de modèles**, dans le menu **+ Déployer un modèle**, sélectionnez **Déployer un modèle de base**.
-3. Recherchez le modèle `gpt-5-mini` dans la liste, puis sélectionnez-le et confirmez.
+## Tester une conversation à plusieurs tours
 
-    > **Note** : Réduire le TPM permet d’éviter une surutilisation du quota disponible dans l’abonnement que vous utilisez.
+1. Demander : `What time does Northstar 204 depart?`
+2. Poser une question de suivi : `Which cities does it connect?`
+3. Confirmer que l’agent répond à partir des instructions fictives et comprend la question de suivi dans la même conversation.
 
-    ![Modèle déployé](../../../translated_images/fr/model-deployment.3749c53fb81e18fd.webp)
+L’agent ne dispose pas de données de vol en temps réel. Ses réponses illustrent le comportement d’un agent conversationnel guidé par des instructions ; elles ne constituent pas des informations de voyage.
 
-## Créer un agent
+## Essayez l’aperçu du banc d’essai Microsoft Copilot
 
-Maintenant que vous avez déployé un modèle, vous pouvez créer un agent. Un agent est un modèle d’IA conversationnelle qui peut être utilisé pour interagir avec les utilisateurs.
+L’environnement d’exécution Microsoft Copilot est facultatif pour un **nouvel agent de prompt** ; il ne s’agit pas d’un type d’agent distinct. Pour l’essayer dans le portail, créez un autre agent de prompt et sélectionnez **Utiliser l’environnement d’exécution Microsoft Copilot** lors de sa création. Dans la version préliminaire actuelle, vous ne pouvez pas faire passer un agent existant à cet environnement d’exécution.
 
-1. Dans le volet gauche de votre projet, dans la section **Créer et personnaliser**, sélectionnez la page **Agents**.
-2. Cliquez sur **+ Créer un agent** pour créer un nouvel agent. Dans la boîte de dialogue **Configuration de l’agent** :
-    - Entrez un nom pour l’agent, par exemple `FlightAgent`.
-    - Assurez-vous que le déploiement du modèle `gpt-5-mini` que vous avez créé précédemment est sélectionné
-    - Définissez les **Instructions** selon l'invite que vous voulez que l’agent suive. Voici un exemple :
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Le projet doit se trouver dans une région prise en charge et disposer d’un modèle qui prend en charge le raisonnement et l’appel d’outils. L’aperçu active par défaut les outils d’espace de travail isolé, sous réserve des politiques du service et de l’organisation. Effectuez des tests avec des données fictives, consultez les limites de l’aperçu dans le [guide du harnais Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) et n’utilisez pas cet aperçu pour des charges de travail en production.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Pour le parcours SDK, consultez l’[exemple exécutable de banc d’essai prompt-agent](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Il crée un agent portant un nom unique, l’invoque via un point de terminaison Responses associé à l’agent, puis supprime la conversation et l’agent.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Pour une invite détaillée, vous pouvez consulter [ce dépôt](https://github.com/ShivamGoyal03/RoamMind) pour plus d’informations.
-    
-> De plus, vous pouvez ajouter une **Base de connaissances** et des **Actions** pour améliorer les capacités de l’agent afin de fournir plus d’informations et d’exécuter des tâches automatisées en fonction des demandes des utilisateurs. Pour cet exercice, vous pouvez ignorer ces étapes.
-    
-![Configuration de l’agent](../../../translated_images/fr/agent-setup.9bbb8755bf5df672.webp)
+## Choisissez un agent hébergé lorsque vous avez besoin de votre propre code
 
-3. Pour créer un nouvel agent multi-IA, cliquez simplement sur **Nouvel agent**. L’agent nouvellement créé s’affichera alors sur la page Agents.
+Un agent hébergé correspond à une autre méthode de déploiement : vous fournissez le code de l’application et le framework, et Foundry exécute le service obtenu. Le déploiement nécessite des autorisations de projet supplémentaires et la configuration du service ; une définition d’agent basé sur un prompt ou un simple `ResponsesHostServer` local ne déploie pas de code.
 
+Suivez le [guide de démarrage rapide des agents hébergés](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) et son [exemple Responses de Microsoft Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Il décrit les autorisations du projet, les prérequis concernant les modèles et le traçage, le déploiement, l’appel et le nettoyage. Pour comprendre la différence entre les agents locaux du framework et les agents déployés, consultez la [leçon 16](../16-deploying-scalable-agents/README.md).
 
-## Tester l’agent
+## Nettoyage
 
-Après avoir créé l’agent, vous pouvez le tester pour voir comment il répond aux requêtes des utilisateurs dans l’espace de jeu du portail Microsoft Foundry.
+Supprimez uniquement l’agent de démonstration que vous avez créé si vous n’en avez plus besoin. Conservez le projet partagé et le déploiement du modèle s’ils sont utilisés par d’autres leçons ou apprenants. L’exemple de banc d’essai du SDK supprime automatiquement la version et la conversation qu’il a créées.
 
-1. En haut du volet **Configuration** de votre agent, sélectionnez **Essayer dans l’espace de jeu**.
-2. Dans le volet **Espace de jeu**, vous pouvez interagir avec l’agent en tapant des requêtes dans la fenêtre de chat. Par exemple, vous pouvez demander à l’agent de rechercher des vols de Seattle à New York le 28.
+## Lectures complémentaires
 
-    > **Note** : L’agent peut ne pas fournir de réponses précises, car aucune donnée en temps réel n’est utilisée dans cet exercice. L’objectif est de tester la capacité de l’agent à comprendre et à répondre aux requêtes des utilisateurs en fonction des instructions fournies.
-
-    ![Espace de jeu de l’agent](../../../translated_images/fr/agent-playground.dc146586de715010.webp)
-
-3. Après avoir testé l’agent, vous pouvez le personnaliser davantage en ajoutant plus d’intentions, de données d’entraînement et d’actions pour améliorer ses capacités.
-
-## Nettoyer les ressources
-
-Une fois que vous avez terminé de tester l’agent, vous pouvez le supprimer pour éviter des coûts supplémentaires.
-1. Ouvrez le [portail Azure](https://portal.azure.com) et consultez le contenu du groupe de ressources où vous avez déployé les ressources du hub utilisées dans cet exercice.
-2. Dans la barre d’outils, sélectionnez **Supprimer le groupe de ressources**.
-3. Entrez le nom du groupe de ressources et confirmez que vous souhaitez le supprimer.
-
-## Ressources
-
-- [Documentation Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Portail Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Prise en main de Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Fondamentaux des agents IA sur Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Discord Azure AI](https://aka.ms/AzureAI/Discord)
+- [Créer un agent de prompt](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Agents de prompt dans Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Utiliser le harnais Microsoft Copilot avec des agents de prompt (préversion)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Déployer un agent hébergé](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Contrôle d’accès en fonction du rôle dans Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

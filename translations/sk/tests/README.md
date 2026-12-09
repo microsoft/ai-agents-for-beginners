@@ -1,69 +1,71 @@
-# Agentné Smoke testy
+# Dymové testy agentov
 
-Tento priečinok obsahuje **smoke-test katalógy** pre agentov, ktorých vytvárate v kurze.
-Smoke test je lacná, rýchla kontrola, či je **nasadený agent hosťovaný Microsoft Foundry**
-dostupný, odpovedá a dodržiava svoje najzákladnejšie očakávania v promptoch.
-Je to prvá brána — nie náhrada za úplný evaluačný
-proces, ktorý sa naučíte v [Lekcii 10](../10-ai-agents-production/README.md) a
+Tento priečinok obsahuje **katalógy dymových testov** pre agentov, ktorých vytvoríte v kurze.
+Dymový test je nenáročná a rýchla kontrola, či **nasadený hostovaný v Microsoft Foundry
+agent** je dostupný, odpovedá a dodržiava svoje najzákladnejšie promptové
+očakávania. Je to prvá brána — nie náhrada za úplný hodnotiaci
+kanál, ktorý sa naučíte v [Lekcii 10](../10-ai-agents-production/README.md) a
 [Lekcii 16](../16-deploying-scalable-agents/README.md).
 
-Katalógy sú využívané GitHub Action [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-cez workflow [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
-
+Katalógy používa [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+akcia GitHub Actions prostredníctvom [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+workflow.
 
 ## Ako spustiť
 
-1. **Nasadiť agenta lekcie** do Microsoft Foundry ako hosťovaného agenta (pozri Lekciu 16 pre nasadzovací workflow). Poznačte si **meno agenta** a váš
-   **Foundry projektový endpoint**.
-2. Pridajte tieto tajomstvá (Settings → Secrets and variables → Actions):
+1. **Nasaďte agenta z lekcie** do Microsoft Foundry ako hostovaného agenta (pozrite si
+   Lekciu 16, kde nájdete postup nasadenia). Poznačte si **názov agenta** a váš
+   **koncový bod projektu Foundry**.
+2. Pridajte tieto tajné hodnoty úložiska (Nastavenia → Tajné hodnoty a premenné → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Federovaná
-   identita potrebuje rolu **Azure AI User** v **Foundry project scope**.
-3. Zo záložky **Actions** spustite **Smoke-test hosted agents** a vyberte
-   `tests_file` pre lekciu, potom zadajte zodpovedajúce `agent_name` a
+   identita iba vyvoláva nasadeného agenta; priraďte jej rolu **Foundry Agent Consumer**
+   na úrovni agenta alebo projektu, ak testuje niekoľko agentov. Nepotrebuje
+   rolu vývojára **Foundry User** . Pozrite si [RBAC Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Na karte **Actions** spustite **Testovanie hostovaných agentov** a vyberte
+   `tests_file` pre danú lekciu, potom zadajte zodpovedajúci `agent_name` a
    `project_endpoint`.
 
-
-## Katalóg → lekcia → meno agenta
+## Katalóg → lekcia → názov nasadeného agenta
 
 | Katalóg | Lekcia | Nasadiť agenta ako |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Úvod do AI agentov](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Použitie nástrojov](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentický RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Úvod do agentov AI](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Používanie nástrojov](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
 | [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Nasadzovanie škálovateľných agentov](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Ktoré lekcie majú smoke testy?
+## Ktoré lekcie majú dymové testy?
 
-Smoke testy platia pre lekcie, kde **nasadzujete agenta**, ktorého textové odpovede je možné
-overiť podľa známeho obsahu. Lekcie, ktoré sú koncepčné, bežia iba lokálne,
-alebo produkujú nedeterministický kreatívny výstup, sú zámerne vynechané:
+Dymové testy sa používajú pri lekciách, v ktorých **nasadíte agenta** ktorého textové odpovede možno
+porovnať so známym obsahom. Zámerne sú vynechané lekcie, ktoré sú teoretické, prebiehajú iba lokálne
+alebo vytvárajú nedeterministický kreatívny výstup:
 
-- **Lekcia 17 (Vytváranie lokálnych AI agentov)** beží úplne na vašom počítači s
-  Foundry Local a **neposkytuje Foundry Responses endpoint**, takže táto
-  akcia sa na ňu nevzťahuje. Validujte ju spustením notebooku lokálne.
-- Lekcie o dizajnových vzoroch a teórii (02, 03, 06, 07, 09, 12) neobsahujú žiadne
-  nasaditeľné agentné pre smoke-test.
+- **Lekcia 17 (Vytváranie lokálnych agentov AI)** beží celá na vašej pracovnej stanici pomocou
+  Foundry Local a nesprístupňuje **žiadny** koncový bod Foundry Responses, takže táto
+  akcia sa na ňu nevzťahuje. Overte ju spustením notebooku lokálne.
+- Lekcie o návrhových vzoroch a teórii (02, 03, 06, 07, 09, 12) neobsahujú jedného
+  agenta, ktorého by bolo možné nasadiť a otestovať.
 
-## Schéma katalógu (rýchla referencia)
+## Schéma katalógu (stručná referencia)
 
-Každý katalóg je JSON dokument s poľom `tests` na najvyššej úrovni. Každý záznam
-POSTne jeden prompt a overuje odpoveď:
+Každý katalóg je dokument JSON s poľom najvyššej úrovne typu `tests` pole. Každá položka odošle požiadavku POST s
+jedným promptom a overí odpoveď:
 
 | Pole | Význam |
 |-------|---------|
-| `id` | Jedinečný identifikátor kroku vypísaný v logu. |
-| `description` | Čitateľný účel. |
+| `id` | Jedinečný identifikátor kroku zobrazený v protokole. |
+| `description` | Účel zrozumiteľný pre človeka. |
 | `prompt` | Správa odoslaná agentovi. |
-| `assertions.status` | Očakávaný HTTP status (predvolené 200). |
-| `assertions.contains_any` | Prejde, ak odpoveď obsahuje niektorý z týchto podreťazcov. |
-| `assertions.contains_all` | Prejde, ak odpoveď obsahuje všetky podreťazce. |
-| `assertions.contains_none` | Prejde, ak odpoveď neobsahuje žiadny z týchto podreťazcov. |
-| `save_response_id_as` | Uložiť id odpovede pre neskorší multi-turn krok. |
-| `use_previous_response_id` | Odoslať tento krok naviazaný na uložené id odpovede. |
+| `assertions.status` | Očakávaný stav HTTP (predvolene 200). |
+| `assertions.contains_any` | Test je úspešný, ak odpoveď obsahuje aspoň jeden z týchto podreťazcov. |
+| `assertions.contains_all` | Test je úspešný, ak odpoveď obsahuje každý z týchto podreťazcov. |
+| `assertions.contains_none` | Test je úspešný, ak odpoveď neobsahuje žiadny z týchto podreťazcov. |
+| `save_response_id_as` | Uloží ID odpovede na použitie v neskoršom kroku s viacerými ťahmi. |
+| `use_previous_response_id` | Odošle tento ťah nadväzujúci na uložené ID odpovede. |
 
-Overenia sú kontrolou podreťazcov nezávisle na veľkosti písmen. Viď
-[dokumentáciu akcie](https://github.com/marketplace/actions/ai-smoke-test) pre
-úplnú schému vrátane konverzačných zdrojov spravovaných Foundry.
+Overenia kontrolujú podreťazce bez rozlišovania veľkých a malých písmen. Pozrite si
+[dokumentáciu akcie](https://github.com/marketplace/actions/ai-smoke-test) kde nájdete
+úplnú schému vrátane konverzačných prostriedkov spravovaných Foundry.
 
 ---
 

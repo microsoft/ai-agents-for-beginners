@@ -1,53 +1,53 @@
-# ആസ്യൂർ AI സെർച്ച് സെറ്റ് അപ്പ് ഗൈഡ്
+# Foundry IQ (Azure AI Search) സജ്ജീകരണ ഗൈഡ്
 
-ഈ ഗൈഡ് ആസ്യൂർ പോർട്ടൽ ഉപയോഗിച്ച് ആസ്യൂർ AI സെർച്ച് സജ്ജമാക്കുന്നതിൽ സഹായിക്കും. താഴെ നൽകിയിരിക്കുന്ന ദശകഷണങ്ങൾ പിന്തുടർന്ന് നിങ്ങളുടെ ആസ്യൂർ AI സെർച്ച് സേവനം സൃഷ്ടിച്ച് കോൺഫിഗർ ചെയ്യുക.
+കോഴ്‌സിലെ ഡയറക്ട്-സെർച്ച് ഉദാഹരണങ്ങൾക്കായി ഒരു Azure AI Search സേവനവും ഇൻഡെക്സും ഈ ഗൈഡ് ക്രമീകരിക്കുന്നു. നിലവിലെ ഉൽപ്പന്നനാമം **Foundry IQ (Azure AI Search)** എന്നാണ്. ഒരു ഇൻഡെക്സിനെ നിയന്ത്രിത Foundry ഏജന്റ് ടൂളായി ബന്ധിപ്പിക്കുന്നത് വേറിട്ട സംയോജനമാണ്; [Foundry IQ ടൂൾ ഗൈഡ്](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search) കാണുക.
 
-## മുൻപുപോസണം
+## മുൻവ്യവസ്ഥകൾ
 
-ആരംഭിക്കുന്നതിന് മുമ്പ്, നിങ്ങൾക്ക് താഴെപ്പറയുന്നവ ഉണ്ടെന്ന് ഉറപ്പാക്കുക:
+ആരംഭിക്കുന്നതിന് മുമ്പ്, ഇനിപ്പറയുന്നവ ഉണ്ടെന്ന് ഉറപ്പാക്കുക:
 
-- ഒരു ആസ്യൂർ സബ്സ്ക്രിപ്ഷൻ. നിങ്ങൾക്ക് ആസ്യൂർ സബ്സ്ക്രിപ്ഷൻ ഇല്ലെങ്കിൽ, നിങ്ങൾക്ക് [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) ൽ സൗജന്യ അക്കൗണ്ട് സൃഷ്ടിക്കാം.
+- ഒരു Azure സബ്‌സ്‌ക്രിപ്‌ഷൻ. നിങ്ങൾക്ക് Azure സബ്‌സ്‌ക്രിപ്‌ഷൻ ഇല്ലെങ്കിൽ, [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) വഴി സൗജന്യ അക്കൗണ്ട് സൃഷ്ടിക്കാം.
 
-## ഘട്ടം 1: ആസ്യൂർ സ്റ്റോറേജ് അക്കൗണ്ട് സൃഷ്ടിക്കുക
+## ഘട്ടം 1: ഒരു Azure Storage Account സൃഷ്ടിക്കുക
 
-1. ഈ നിർദ്ദേശം പിന്തുടരുക, [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), പുതിയ ആസ്യൂർ സ്റ്റോറേജ് അക്കൗണ്ട് സൃഷ്ടിക്കാൻ.
-   **കുറിപ്പ്**: സ്റ്റോറേജ് അക്കൗണ്ട് തരം Standard General Purpose V2 ആകുന്നതായി ഉറപ്പാക്കുക.
+1. ഒരു പുതിയ Azure Storage Account സൃഷ്ടിക്കാൻ, ഈ നിർദ്ദേശം പിന്തുടരുക: [ഒരു Azure storage account സൃഷ്ടിക്കുക](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal).
+   **കുറിപ്പ്**: Storage Account തരം Standard General Purpose V2 ആണെന്ന് ഉറപ്പാക്കുക.
 
-## ഘട്ടം 2: ആസ്യൂർ AI സെർച്ച് സേവനം സൃഷ്ടിക്കുക
+## ഘട്ടം 2: ഒരു Foundry IQ (Azure AI Search) സേവനം സൃഷ്ടിക്കുക
 
-1. [ആസ്യൂർ പോർട്ടലിൽ സൈൻ ഇൻ](https://portal.azure.com/?wt.mc_id=studentamb_258691) ചെയ്യുക.
-2. ഇടതു നാവിക പശ്ചാത്തലത്തിൽ **Create a resource** ക്ലിക്ക് ചെയ്യുക.
-3. തിരയൽ ബോക്സ്‌യിൽ "Azure AI Search" എന്ന് ടൈപ്പ് ചെയ്ത് ഫലങ്ങളിലുള്ള **Azure AI Search** തിരഞ്ഞെടുക്കുക.
-4. **Create** ബട്ടൺ ക്ലിക്ക് ചെയ്യുക.
-5. **Basics** ടാബിൽ താഴെ പറയുന്ന വിവരങ്ങൾ നൽകുക:
-   - **Subscription**: നിങ്ങളുടെ ആസ്യൂർ സബ്സ്ക്രിപ്ഷൻ തിരഞ്ഞെടുക്കുക.
-   - **Resource group**: പുതിയത് സൃഷ്ടിക്കുക അല്ലെങ്കിൽ നിലവിലുള്ള ഒരു റിസോഴ്‌സ് ഗ്രൂപ്പ് തിരഞ്ഞെടുക്കുക.
-   - **Resource name**: നിങ്ങളുടെ സെർച്ച് സേവനത്തിന് ഇൻകോടയായ ഒരു പേര് നൽകുക.
-   - **Region**: ഉപയോക്താക്കളുടെ ഏറ്റവും അടുത്ത മേഖലയെ തെരഞ്ഞെടുക്കുക.
-   - **Pricing tier**: നിങ്ങളുടെ ആവശ്യങ്ങൾക്കനുസരിച്ച് ഒരു വിലനിരക്ക് തിരഞ്ഞെടുക്കുക. പരിശോധനയ്ക്കായി സൗജന്യ നിരക്ക് ആരംഭിക്കാം.
-6. **Review + create** ക്ലിക്ക് ചെയ്യുക.
-7. ക്രമീകരണങ്ങൾ പരിശോധിച്ച് **Create** ക്ലിക്ക് ചെയ്ത് സെർച്ച് സേവനം സൃഷ്ടിക്കുക.
+1. [Azure പോർട്ടലിൽ](https://portal.azure.com/?wt.mc_id=studentamb_258691) സൈൻ ഇൻ ചെയ്യുക.
+2. ഇടതുവശത്തെ നാവിഗേഷൻ പാളിയിൽ, **ഒരു റിസോഴ്‌സ് സൃഷ്ടിക്കുക** ക്ലിക്ക് ചെയ്യുക.
+3. തിരയൽ ബോക്സിൽ "Azure AI Search" എന്ന് ടൈപ്പ് ചെയ്ത് ഫലങ്ങളുടെ പട്ടികയിൽ നിന്ന് **Azure AI Search** തിരഞ്ഞെടുക്കുക.
+4. **സൃഷ്ടിക്കുക** ബട്ടൺ ക്ലിക്ക് ചെയ്യുക.
+5. **അടിസ്ഥാനങ്ങൾ** ടാബിൽ, ഇനിപ്പറയുന്ന വിവരങ്ങൾ നൽകുക:
+   - **സബ്‌സ്‌ക്രിപ്‌ഷൻ**: നിങ്ങളുടെ Azure സബ്‌സ്‌ക്രിപ്‌ഷൻ തിരഞ്ഞെടുക്കുക.
+   - **റിസോഴ്‌സ് ഗ്രൂപ്പ്**: ഒരു പുതിയ റിസോഴ്‌സ് ഗ്രൂപ്പ് സൃഷ്ടിക്കുക അല്ലെങ്കിൽ നിലവിലുള്ളത് തിരഞ്ഞെടുക്കുക.
+   - **റിസോഴ്‌സിന്റെ പേര്**: നിങ്ങളുടെ തിരയൽ സേവനത്തിന് തനതായ ഒരു പേര് നൽകുക.
+   - **മേഖല**: നിങ്ങളുടെ ഉപയോക്താക്കൾക്ക് ഏറ്റവും അടുത്തുള്ള മേഖല തിരഞ്ഞെടുക്കുക.
+   - **വിലനിർണ്ണയ നിര**: നിങ്ങളുടെ ആവശ്യങ്ങൾക്ക് അനുയോജ്യമായ ഒരു വിലനിർണ്ണയ നിര തിരഞ്ഞെടുക്കുക. പരിശോധനയ്ക്കായി Free നിരയിൽ നിന്ന് ആരംഭിക്കാം.
+6. **പരിശോധിക്കുക + സൃഷ്ടിക്കുക** ക്ലിക്ക് ചെയ്യുക.
+7. ക്രമീകരണങ്ങൾ പരിശോധിച്ച് തിരയൽ സേവനം സൃഷ്ടിക്കാൻ **സൃഷ്ടിക്കുക** ക്ലിക്ക് ചെയ്യുക.
 
-## ഘട്ടം 3: ആസ്യൂർ AI സെർച്ച് ഉപയോഗം ആരംഭിക്കുക
+## ഘട്ടം 3: Foundry IQ (Azure AI Search) ഉപയോഗിച്ച് ആരംഭിക്കുക
 
-1. ഡിപ്ലോയ്‌മെന്റ് പൂർത്തിയാകുമ്പോൾ, ആസ്യൂർ പോർട്ടലിലെ നിങ്ങളുടെ സെർച്ച് സേവനത്തിലേക്ക് പോവുക.
-2. സേർച്ച് സേവനത്തിന്റെ അവലോകന പേജ് തുറന്ന് URL പകർത്തുക. ഇത് `https://<service-name>.search.windows.net` പോലെയിരിക്കണം.
-3. **(പരാമർശിച്ചിരിക്കുന്നത്)** Microsoft Entra ID (RBAC) ഉപയോഗിച്ച് കീ ഇല്ലാത്ത ആക്‌സസ്സ് പ്രവർത്തിപ്പിക്കുക — കീ വേണ്ട. ഈ ഗൈഡിലെ ഉദാഹരണമോഡലുകൾ ഇൻഡെക്സുകൾ സൃഷ്ടിക്കുകയും അപ്‌ലോഡ് ഡോക്യുമെന്റുകളും ചെയ്യുകയും ചെയ്യുന്നു, ഇവയ്ക്ക് **Search Service Contributor** & **Search Index Data Contributor** റോളുകൾ ആവശ്യമാണ് (അല്ലെങ്കിൽ കീ അടിസ്ഥാനത്തിലുള്ള ഓത്ത് ഉപയോഗിക്കുന്നെങ്കിൽ **പ്രധാന അഡ്മിൻ കീ** — ക്വറി കീ അല്ല). RBAC ഉപയോഗിക്കാനാകാത്ത പക്ഷം മാത്രം **Settings > Keys** പേജ് തുറന്ന് **പ്രധാന അഡ്മിൻ കീ** പകർത്തുക.
-4. [Quickstart guide](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) ൽ പറയുന്നവ പാലിച്ച് ഇൻഡെക്സ് സൃഷ്ടിക്കുക, ഡാറ്റ അപ്‌ലോഡ് ചെയ്യുക, സെർച്ച് നടത്തുക.
+1. വിന്യാസം പൂർത്തിയായിക്കഴിഞ്ഞാൽ, Azure പോർട്ടലിൽ നിങ്ങളുടെ തിരയൽ സേവനത്തിലേക്ക് പോകുക.
+2. തിരയൽ സേവനത്തിന്റെ അവലോകന പാളിയിൽ, URL പകർത്തുക. അത് `https://<service-name>.search.windows.net` എന്നതുപോലെ കാണപ്പെടണം.
+3. **(ശുപാർശ ചെയ്യുന്നു)** താഴെയുള്ള ഘട്ടം 4-ൽ കാണിച്ചിരിക്കുന്നതുപോലെ Microsoft Entra ID (RBAC) ഉപയോഗിച്ച് കീ ഇല്ലാത്ത ആക്‌സസ് പ്രവർത്തനക്ഷമമാക്കുക — കീ ആവശ്യമില്ല. ഈ ഗൈഡിലെ സാമ്പിളുകൾ ഇൻഡെക്സുകൾ സൃഷ്ടിക്കുകയും/അപ്‌ഡേറ്റ് ചെയ്യുകയും ഡോക്യുമെന്റുകൾ അപ്‌ലോഡ് ചെയ്യുകയും ചെയ്യുന്നു; ഇതിന് **Search Service Contributor**, **Search Index Data Contributor** റോളുകൾ ആവശ്യമാണ് (അല്ലെങ്കിൽ കീ അടിസ്ഥാനമാക്കിയുള്ള ഓത്ത് ഉപയോഗിക്കുമ്പോൾ, ക്വറി കീ അല്ലാത്ത **പ്രാഥമിക അഡ്മിൻ കീ**). നിങ്ങൾക്ക് RBAC ഉപയോഗിക്കാൻ കഴിയാത്തപ്പോൾ മാത്രം, **ക്രമീകരണങ്ങൾ > കീകൾ** പാളി തുറന്ന് **പ്രാഥമിക അഡ്മിൻ കീ** പകർത്തുക.
+4. ഒരു ഇൻഡെക്സ് സൃഷ്ടിക്കാനും ഡാറ്റ അപ്‌ലോഡ് ചെയ്യാനും തിരയൽ നടത്താനും [ദ്രുതാരംഭ ഗൈഡ്](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) പേജിലെ ഘട്ടങ്ങൾ പിന്തുടരുക.
 
-## ഘട്ടം 4: ആസ്യൂർ AI സെർച്ച് ടൂളുകൾ ഉപയോഗിക്കുക
+## ഘട്ടം 4: Azure AI Search ടൂളുകൾ ഉപയോഗിക്കുക
 
-ആസ്യൂർ AI സെർച്ച് വിവിധ ടൂളുകളുമായി സമന്വയം പുലർത്തുന്നു, നിങ്ങളുടെ സെർച്ച് ശേഷി വർദ്ധിപ്പിക്കാൻ. ആസ്യൂർ CLI, Python SDK, .NET SDK തുടങ്ങി മറ്റു ടൂളുകൾ പരിഗണിuvan സഞ്ചാരണങ്ങൾക്കും പ്രവർത്തനങ്ങൾക്കും ഉപയോഗിക്കാം.
+നിങ്ങളുടെ തിരയൽ ശേഷികൾ മെച്ചപ്പെടുത്തുന്നതിനായി Azure AI Search വിവിധ ടൂളുകളുമായി സംയോജിക്കുന്നു. വിപുലമായ ക്രമീകരണങ്ങൾക്കും പ്രവർത്തനങ്ങൾക്കുമായി നിങ്ങൾക്ക് Azure CLI, Python SDK, .NET SDK, മറ്റ് ടൂളുകൾ എന്നിവ ഉപയോഗിക്കാം.
 
-### ആസ്യൂർ CLI ഉപയോഗിച്ച്
+### Azure CLI ഉപയോഗിക്കുന്നത്
 
-1. [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) ൽ കൊടുത്തിരിക്കുന്ന നിർദ്ദേശങ്ങൾ പാലിച്ചാണ് ആസ്യൂർ CLI ഇൻസ്റ്റാൾ ചെയ്യുക.
-2. താഴെയുള്ള കമാൻഡ് ഉപയോഗിച്ച് ആസ്യൂർ CLI ലേക്ക് സൈൻ ഇൻ ചെയ്യുക:
+1. [Azure CLI ഇൻസ്റ്റാൾ ചെയ്യുക](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) എന്നതിലെ നിർദ്ദേശങ്ങൾ പാലിച്ച് Azure CLI ഇൻസ്റ്റാൾ ചെയ്യുക.
+2. താഴെക്കൊടുത്തിരിക്കുന്ന കമാൻഡ് ഉപയോഗിച്ച് Azure CLI-യിൽ സൈൻ ഇൻ ചെയ്യുക:
 
    ```bash
    az login
    ```
-3. **(പരാമർശിച്ചിരിക്കുന്നത്) Microsoft Entra ID (RBAC) ഉപയോഗിച്ച് കീ ഇല്ലാത്ത ആക്‌സസ് പ്രവർത്തിക്കുക:**
+3. **(ശുപാർശ ചെയ്യുന്നു) Microsoft Entra ID (RBAC) ഉപയോഗിച്ച് കീ ഇല്ലാത്ത ആക്‌സസ് പ്രവർത്തനക്ഷമമാക്കുക:**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    RBAC പ്രവർത്തനക്ഷമമാകുമ്പോൾ, Python & .NET SDK ഉദാഹരണങ്ങൾ താഴെ പറയുന്ന `DefaultAzureCredential` ഉപയോഗിച്ച് ഓതന്റിക്കേറ്റ് ചെയ്യുന്നു, ഇത് നിങ്ങളുടെ `az login` സെഷന്‍ ലോക്കൽ ഡെവലപ്പ്മെന്റ് സമയത്ത് ഉപയോഗിക്കുന്നു — അഡ്മിൻ കീ ആവശ്യമില്ല. [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac) കാണുക.
+    RBAC പ്രവർത്തനക്ഷമമാക്കിയാൽ, താഴെയുള്ള Python, .NET SDK സാമ്പിളുകൾ `DefaultAzureCredential` ഉപയോഗിച്ച് ഓത്ത് ചെയ്യുന്നു; പ്രാദേശിക വികസനത്തിനിടെ ഇത് നിങ്ങളുടെ `az login` സെഷൻ ഉപയോഗിക്കുന്നു — അഡ്മിൻ കീ ആവശ്യമില്ല. [റോളുകൾ ഉപയോഗിച്ച് Azure AI Search-ലേക്ക് കണക്റ്റ് ചെയ്യുക](https://learn.microsoft.com/azure/search/search-security-rbac) കാണുക.
 
-4. **(ഫാൾബാക്ക്) കീ അടിസ്ഥാനത്തിലുള്ള ഓത്ത്** — RBAC ഉപയോഗിക്കാനാകാത്ത പക്ഷം മാത്രമേ, അഡ്മിൻ കീയും സൂക്ഷിക്കുക:
+4. **(പകരം) കീ അടിസ്ഥാനമാക്കിയുള്ള ഓത്ത്** — നിങ്ങൾക്ക് RBAC ഉപയോഗിക്കാൻ കഴിയാത്തപ്പോൾ മാത്രം, അഡ്മിൻ കീയും സംഭരിക്കുക:
 
-#### ആസ്യൂർ AI സെർച്ച് ഇൻസ്റ്റൻസിന്റെ എൻഡ്‌പോയിന്റും API കീയും പരിസ്ഥിതി വേരിയബിൾസ് ആയി സ്റ്റോർ ചെയ്യുക.
+#### Azure AI Search ഇൻസ്റ്റൻസിനായുള്ള എൻഡ്‌പോയിന്റും API കീയും പരിസ്ഥിതി വേരിയബിളുകളായി സംഭരിക്കുക.
 
    * **zsh / bash**
      ```bash
@@ -77,15 +77,15 @@
      $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
      ```
 
-### Python SDK ഉപയോഗിച്ച്
+### Python SDK ഉപയോഗിക്കുന്നത്
 
-1. Python-ക്കുള്ള ആസ്യൂർ കോഗ്നിറ്റീവ് സെർച്ച് ക്ലയന്റ് ലൈബ്രറിയും ആസ്യൂർ ഐഡന്റിറ്റിയും ഇൻസ്റ്റാൾ ചെയ്യുക:
+1. Python-നായി Azure Cognitive Search ക്ലയന്റ് ലൈബ്രറിയും Azure Identity-യും ഇൻസ്റ്റാൾ ചെയ്യുക:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. ഇൻഡെക്സ് സൃഷ്ടിച്ച് ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യാൻ താഴെക്കാണുന്ന Python കോഡ് ഉപയോഗിക്കുക:
+2. ഒരു ഇൻഡെക്സ് സൃഷ്ടിക്കാനും ഡോക്യുമെന്റുകൾ അപ്‌ലോഡ് ചെയ്യാനും താഴെക്കൊടുത്തിരിക്കുന്ന Python കോഡ് ഉപയോഗിക്കുക:
 
     ```python
     import os
@@ -124,74 +124,29 @@
     search_client.upload_documents(documents)
     ```
 
-### .NET SDK ഉപയോഗിച്ച്
+### .NET SDK ഉപയോഗിക്കുന്നത്
 
-1. ഇൻഡെക്സ് സൃഷ്ടിച്ച് ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യാൻ താഴെയുള്ള കമാൻഡ് റൺ ചെയ്യുക:
+1. .NET 10 SDK ഉപയോഗിച്ച്, ഒരു ഇൻഡെക്സ് സൃഷ്ടിക്കാനും ഡോക്യുമെന്റുകൾ അപ്‌ലോഡ് ചെയ്യാനും താഴെക്കൊടുത്തിരിക്കുന്ന കമാൻഡ് പ്രവർത്തിപ്പിക്കുക:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    താഴെപ്പറയുന്ന .NET ഉദാഹരണം `DefaultAzureCredential` ഉപയോഗിക്കുന്നു, ഇത് ലോക്കൽ ഡെവലപ്പ്മെന്റിൽ നിങ്ങളുടെ ആസ്യൂർ CLI സൈൻ ഇൻ അറിയിപ്പ് `az login` ഉപയോഗിക്കാം.
+    .NET സാമ്പിൾ `DefaultAzureCredential` ഉപയോഗിക്കുന്നു; പ്രാദേശിക വികസനത്തിനിടെ `az login`-ൽ നിന്നുള്ള നിങ്ങളുടെ Azure CLI സൈൻ-ഇൻ ഇത് ഉപയോഗിച്ചേക്കാം.
 
-2. `AzureSearch.cs` ന്റെ .NET കോഡ് ഇവിടെയാണ്:
+പിൻ ചെയ്‌ത പാക്കേജുകൾ, ഇൻഡെക്സ് സ്കീമ, ഡോക്യുമെന്റ് അപ്‌ലോഡ്, ഐച്ഛിക കീ അടിസ്ഥാനമാക്കിയുള്ള ഓത്ത് എന്നിവയ്ക്കായി [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) കാണുക.
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+കൂടുതൽ വിശദമായ വിവരങ്ങൾക്ക്, ഇനിപ്പറയുന്ന ഡോക്യുമെന്റേഷൻ കാണുക:
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
+- [ഒരു Foundry IQ (Azure AI Search) സേവനം സൃഷ്ടിക്കുക](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Foundry IQ (Azure AI Search) ഉപയോഗിച്ച് ആരംഭിക്കുക](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [ഏജന്റുകൾക്കായുള്ള Foundry IQ (Azure AI Search) ടൂൾ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
+## ഉപസംഹാരം
 
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
+Azure പോർട്ടലും സംയോജിത ടൂളുകളും ഉപയോഗിച്ച് നിങ്ങൾ Azure AI Search വിജയകരമായി സജ്ജീകരിച്ചു. നിങ്ങളുടെ തിരയൽ പരിഹാരങ്ങൾ മെച്ചപ്പെടുത്തുന്നതിനായി Azure AI Search-ന്റെ കൂടുതൽ വിപുലമായ സവിശേഷതകളും ശേഷികളും ഇപ്പോൾ നിങ്ങൾക്ക് പരിശോധിക്കാം.
 
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-കൂടുതൽ വിശദമായ വിവരങ്ങൾക്ക്, താഴെപ്പറയുന്ന ഡോക്യുമെന്റേഷൻ കാണുക:
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
-
-## സമാപനം
-
-നിങ്ങൾ ആസ്യൂർ പോർട്ടൽ ഉപയോഗിച്ച് ആസ്യൂർ AI സെർച്ച് വിജയകരമായി സജ്ജമാക്കി, സംയോജിത ടൂളുകൾ ഉപയോഗിച്ചും പ്രവർത്തിപ്പിച്ചു. ഇനി കൂടുതൽ മികവാർന്ന ഫീച്ചറുകളും കഴിവുകളുമായി നിങ്ങളുടെ സെർച്ച് പരിഹാരങ്ങൾ മെച്ചപ്പെടുത്തുവാനും പരീക്ഷിക്കാം.
-
-കൂടുതല് സഹായത്തിന്, [Azure Cognitive Search documentation](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691) സന്ദർശിക്കുക.
+കൂടുതൽ സഹായത്തിന്, [Foundry IQ (Azure AI Search) ഡോക്യുമെന്റേഷൻ](https://learn.microsoft.com/azure/search/) സന്ദർശിക്കുക.
 
 ---
 

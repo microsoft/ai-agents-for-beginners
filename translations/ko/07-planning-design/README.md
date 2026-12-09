@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/ko/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![계획 설계 패턴](../../../translated_images/ko/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(위 이미지를 클릭하면 이 강의의 동영상을 볼 수 있습니다)_
+> _(이 강의 동영상을 보려면 위 이미지를 클릭하세요)_
 
 # 계획 설계
 
 ## 소개
 
-이 강의에서는 다음 내용을 다룹니다
+이 강의에서는 다음 내용을 다룹니다.
 
-* 명확한 전체 목표 정의 및 복잡한 작업을 관리 가능한 작업으로 분해하기.
-* 더 신뢰할 수 있고 기계가 읽을 수 있는 응답을 위한 구조화된 출력 활용하기.
-* 동적 작업 및 예상치 못한 입력 처리를 위한 이벤트 기반 접근법 적용하기.
+* 명확한 전체 목표를 정의하고 복잡한 작업을 관리 가능한 작업으로 나누기.
+* 구조화된 출력을 활용하여 더욱 신뢰할 수 있고 기계가 읽을 수 있는 응답 생성하기.
+* 이벤트 기반 접근 방식을 적용하여 동적인 작업과 예상치 못한 입력 처리하기.
 
 ## 학습 목표
 
-이 강의를 완료하면 다음에 대해 이해하게 됩니다:
+이 강의를 마치면 다음 내용을 이해하게 됩니다.
 
-* AI 에이전트의 전체 목표를 식별하고 설정하여 달성해야 할 바를 명확히 알게 하는 방법.
-* 복잡한 작업을 관리 가능한 하위 작업으로 분해하여 논리적 순서로 조직하는 방법.
-* 에이전트에 적합한 도구(예: 검색 도구나 데이터 분석 도구)를 제공하고, 언제 어떻게 사용하는지 결정하며 예기치 못한 상황을 처리하는 방법.
-* 하위 작업 결과 평가, 성능 측정 그리고 최종 출력 향상을 위한 행동 반복.
+* AI 에이전트의 전체 목표를 식별하고 설정하여 달성해야 할 내용을 명확히 알도록 합니다.
+* 복잡한 작업을 관리 가능한 하위 작업으로 분해하고 논리적인 순서로 구성합니다.
+* 에이전트에 적절한 도구(예: 검색 도구 또는 데이터 분석 도구)를 제공하고, 사용 시기와 방법을 결정하며, 발생하는 예상치 못한 상황을 처리합니다.
+* 하위 작업의 결과를 평가하고, 성능을 측정하며, 최종 출력을 개선하기 위해 작업을 반복합니다.
 
 ## 전체 목표 정의 및 작업 분해
 
 ![목표 및 작업 정의](../../../translated_images/ko/defining-goals-tasks.d70439e19e37c47a.webp)
 
-대부분의 실제 작업은 한 번에 처리하기에는 너무 복잡합니다. AI 에이전트는 계획 및 행동을 안내할 간결한 목표가 필요합니다. 예를 들어, 다음과 같은 목표를 생각해보세요:
+대부분의 실제 작업은 한 번에 처리하기에는 너무 복잡합니다. AI 에이전트가 계획과 작업을 이끌어 나가려면 간결한 목표가 필요합니다. 예를 들어 다음 목표를 생각해 보세요.
 
-    "3일 여행 일정을 생성하라."
+    "Generate a 3-day travel itinerary."
 
-간단히 말할 수 있지만 여전히 구체화가 필요합니다. 목표가 명확할수록 에이전트(및 협력하는 사람들)는 항공편 옵션, 호텔 추천, 활동 제안을 포함하는 포괄적인 일정을 작성하는 등 올바른 결과에 집중할 수 있습니다.
+목표를 간단히 표현할 수는 있지만, 여전히 구체화가 필요합니다. 목표가 명확할수록 에이전트(및 협력하는 사람들)는 항공편 옵션, 호텔 추천, 활동 제안이 포함된 종합적인 여행 일정을 만드는 등 올바른 결과를 달성하는 데 더 집중할 수 있습니다.
 
 ### 작업 분해
 
-크거나 복잡한 작업은 더 작고 목표 지향적인 하위 작업으로 나누면 관리하기 쉬워집니다.
-여행 일정 예시에서는 다음과 같이 목표를 분해할 수 있습니다:
+크거나 복잡한 작업은 목표 지향적인 작은 하위 작업으로 나누면 더 쉽게 관리할 수 있습니다.
+여행 일정의 예에서는 목표를 다음과 같이 분해할 수 있습니다.
 
 * 항공편 예약
 * 호텔 예약
-* 자동차 렌트
-* 개인 맞춤화
+* 차량 렌트
+* 개인화
 
-각 하위 작업은 전용 에이전트나 프로세스가 처리할 수 있습니다. 하나의 에이전트는 최적 항공편 검색을, 다른 에이전트는 호텔 예약에 집중할 수 있습니다. 그리고 조정 역할을 하는 ‘하류’ 에이전트가 이 결과들을 하나의 일관된 일정으로 사용자에게 제공합니다.
+그런 다음 각 하위 작업을 전담 에이전트나 프로세스가 처리할 수 있습니다. 한 에이전트는 최적의 항공편 특가를 검색하고, 다른 에이전트는 호텔 예약에 집중하는 식입니다. 이후 조정 역할을 하는 "다운스트림" 에이전트가 이러한 결과를 취합하여 최종 사용자에게 일관된 하나의 여행 일정을 제공할 수 있습니다.
 
-이 모듈식 접근법은 점진적 개선도 가능하게 합니다. 예를 들어, 음식 추천이나 현지 활동 제안 전용 에이전트를 추가하고, 시간이 지남에 따라 일정을 수정할 수 있습니다.
+이 모듈식 접근 방식은 점진적인 개선도 가능하게 합니다. 예를 들어 음식 추천이나 현지 활동 제안을 위한 전문 에이전트를 추가하고 시간이 지나면서 일정을 다듬을 수 있습니다.
 
 ### 구조화된 출력
 
-대형 언어 모델(LLM)은 하류 에이전트나 서비스가 쉽게 파싱하고 처리할 수 있는 구조화된 출력(e.g. JSON)을 생성할 수 있습니다. 이는 계획 출력이 수신된 후 작업을 수행할 수 있는 다중 에이전트 환경에서 특히 유용합니다.
+대규모 언어 모델(LLM)은 다운스트림 에이전트나 서비스가 더 쉽게 구문 분석하고 처리할 수 있는 구조화된 출력(예: JSON)을 생성할 수 있습니다. 이는 계획 출력이 수신된 후 작업을 실행할 수 있는 다중 에이전트 환경에서 특히 유용합니다.
 
-다음 파이썬 코드 예시는 목표를 하위 작업으로 분해하고 구조화된 계획을 생성하는 간단한 계획 에이전트를 보여줍니다:
+다음 Python 코드 조각은 목표를 하위 작업으로 분해하고 구조화된 계획을 생성하는 간단한 계획 에이전트를 보여 줍니다.
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# 여행 하위 작업 모델
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # 작업을 에이전트에게 할당하려고 합니다
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# 사용자 메시지 정의
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### 다중 에이전트 조율이 포함된 계획 에이전트
+### 다중 에이전트 오케스트레이션을 사용하는 계획 에이전트
 
-이 예제에서 의미 라우터 에이전트는 사용자 요청(예: "여행을 위한 호텔 계획이 필요해요.")을 받습니다.
+이 예제에서 Semantic Router Agent는 사용자의 요청(예: "여행을 위한 호텔 계획이 필요해요.")을 받습니다.
 
-계획자는 다음을 수행합니다:
+그런 다음 계획 에이전트는 다음을 수행합니다.
 
-* 호텔 계획 수신: 사용자의 메시지를 받고 시스템 프롬프트(사용 가능한 에이전트 세부정보 포함)에 기반해 구조화된 여행 계획을 생성합니다.
-* 에이전트 및 도구 목록 작성: 에이전트 레지스트리는 항공편, 호텔, 자동차 렌탈, 활동 등 각 기능 또는 도구를 제공하는 에이전트 목록을 보유합니다.
-* 각 에이전트에 계획 전송: 하위 작업 수에 따라, 단일 작업 시나리오에서는 전용 에이전트에게 직접 메시지를 보내고, 다중 에이전트 협력 시에는 그룹 채팅 매니저를 통해 조율합니다.
-* 결과 요약: 마지막으로 생성된 계획을 명확히 요약합니다.
-다음 파이썬 코드 샘플은 이 단계를 보여줍니다:
+* 호텔 계획 수신: 계획 에이전트는 사용자의 메시지를 받고, 사용 가능한 에이전트 세부 정보를 포함한 시스템 프롬프트를 바탕으로 구조화된 여행 계획을 생성합니다.
+* 에이전트와 도구 목록 작성: 에이전트 레지스트리에는 에이전트(예: 항공편, 호텔, 차량 렌트, 활동 담당)와 각 에이전트가 제공하는 함수 또는 도구 목록이 포함되어 있습니다.
+* 해당 에이전트로 계획 전달: 하위 작업 수에 따라 계획 에이전트는 단일 작업 시나리오에서는 메시지를 전담 에이전트에 직접 보내고, 다중 에이전트 협업에서는 그룹 채팅 관리자를 통해 조정합니다.
+* 결과 요약: 마지막으로 계획 에이전트는 명확성을 위해 생성된 계획을 요약합니다.
+다음 Python 코드 샘플은 이러한 단계를 보여 줍니다.
 
 ```python
 
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# 여행 하위 작업 모델
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # 작업을 에이전트에게 할당하려고 합니다
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# 클라이언트 생성
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# 사용자 메시지 정의
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# 응답 내용을 JSON으로 로드한 후 출력하기
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-앞선 코드 출력 예시이며, 이를 `assigned_agent`로 라우팅하고 여행 계획을 최종 사용자에게 요약하는 데 사용할 수 있습니다.
+다음은 이전 코드의 출력입니다. 그런 다음 이 구조화된 출력을 사용하여 `assigned_agent`에 전달하고 최종 사용자에게 여행 계획을 요약할 수 있습니다.
 
 ```json
 {
@@ -220,21 +220,21 @@ pprint(json.loads(response_content))
 }
 ```
 
-이전 코드 샘플을 포함한 예제 노트북은 [여기](./code_samples/07-python-agent-framework.ipynb)에서 확인할 수 있습니다.
+[Foundry 노트북 설정](../00-course-setup/README.md#verify-your-setup)을 완료한 다음 [계획 노트북](./code_samples/07-python-agent-framework.ipynb)을 실행하세요. 예약 도구는 시뮬레이션되므로 여행 서비스 자격 증명이 필요하지 않습니다.
 
 ### 반복 계획
 
-일부 작업은 결과가 다음 작업에 영향을 주므로 상호작용이나 재계획이 필요합니다. 예를 들어, 에이전트가 항공편 예약 중 예상치 못한 데이터 형식을 발견하면 호텔 예약으로 넘어가기 전에 전략을 변경해야 할 수 있습니다.
+일부 작업은 주고받는 과정이나 재계획이 필요하며, 한 하위 작업의 결과가 다음 작업에 영향을 줍니다. 예를 들어 항공편을 예약하는 중에 예상치 못한 데이터 형식을 발견하면, 호텔 예약으로 넘어가기 전에 전략을 조정해야 할 수 있습니다.
 
-또한 사용자의 피드백(예: 인간이 더 이른 비행기를 선호한다고 결정)도 부분적 재계획을 유도할 수 있습니다. 이러한 동적이고 반복적인 접근법은 최종 솔루션이 현실 제약과 변화하는 사용자 선호도에 부합하도록 합니다.
+또한 사용자 피드백(예: 사용자가 더 이른 항공편을 선호한다고 결정하는 경우)에 따라 부분적인 재계획이 시작될 수 있습니다. 이러한 동적이고 반복적인 접근 방식은 최종 해결책이 실제 제약 조건과 변화하는 사용자 선호에 부합하도록 합니다.
 
-예시 코드
+예: 샘플 코드
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. 이전 코드와 동일하며 사용자 기록, 현재 계획을 전달합니다
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,22 +253,22 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. 재계획을 세우고 작업을 해당 에이전트에게 전송합니다
+# .. re-plan and send the tasks to respective agents
 ```
 
-복잡한 작업 해결을 위한 Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">블로그 포스트</a>도 참고해 보세요.
+더욱 포괄적인 계획을 위해 복잡한 작업 해결 방법을 다룬 Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">블로그 게시물</a>을 확인하세요.
 
 ## 요약
 
-이 글에서는 정의된 가용 에이전트를 동적으로 선택할 수 있는 계획자를 만드는 예를 살펴보았습니다. 계획자의 출력은 작업을 분해하고 에이전트에 할당하여 실행할 수 있게 합니다. 에이전트는 작업 수행에 필요한 함수/도구에 접근할 수 있다고 가정합니다. 에이전트 외에도 반성(reflection), 요약자(summarizer), 라운드 로빈 채팅과 같은 다른 패턴을 포함해 맞춤 설정할 수 있습니다.
+이 문서에서는 사용 가능한 정의된 에이전트를 동적으로 선택할 수 있는 계획 에이전트를 만드는 방법의 예를 살펴보았습니다. 계획 에이전트의 출력은 작업을 분해하고 에이전트를 할당하여 실행할 수 있도록 합니다. 에이전트가 작업 수행에 필요한 함수/도구에 액세스할 수 있다고 가정합니다. 에이전트 외에도 성찰, 요약, 라운드 로빈 채팅과 같은 다른 패턴을 포함하여 추가로 사용자 지정할 수 있습니다.
 
-## 추가 자료
+## 추가 리소스
 
-Magnetic One - 복잡한 작업 해결을 위한 일반 다중 에이전트 시스템으로, 여러 어려운 에이전트 벤치마크에서 인상적인 결과를 달성했습니다. 참고: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>. 이 구현에서 조율자는 작업별 계획을 수립하고 이를 가용 에이전트에 위임합니다. 조율자는 계획 외에도 작업 진행 상황을 모니터링하고 필요 시 재계획하는 추적 메커니즘을 사용합니다.
+Magentic One은 복잡한 작업을 해결하기 위한 범용 다중 에이전트 시스템으로, 여러 까다로운 에이전트 벤치마크에서 인상적인 결과를 달성했습니다. 참고 자료: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. 이 구현에서 오케스트레이터는 작업별 계획을 만들고 이러한 작업을 사용 가능한 에이전트에 위임합니다. 오케스트레이터는 계획뿐 아니라 작업 진행 상황을 모니터링하고 필요에 따라 계획을 다시 세우는 추적 메커니즘도 사용합니다.
 
-### 계획 설계 패턴에 대해 더 궁금한 점이 있으신가요?
+### 계획 설계 패턴에 대해 더 궁금한 점이 있나요?
 
-[Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)에 참여하여 다른 학습자들과 만나고, 오피스아워에 참석하며 AI 에이전트 관련 질문에 답변을 받아보세요.
+[Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)에 참여하여 다른 학습자들을 만나고, 오피스 아워에 참석하고, AI 에이전트에 관한 질문에 대한 답변을 받아 보세요.
 
 ## 이전 강의
 

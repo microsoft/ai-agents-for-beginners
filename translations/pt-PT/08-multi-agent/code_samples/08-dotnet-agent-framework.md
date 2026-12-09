@@ -1,51 +1,55 @@
-# 🤝 Sistemas Empresariais de Fluxo de Trabalho Multi-Agente (.NET)
+# 🤝 Sistemas Empresariais de Fluxos de Trabalho Multiagente (.NET)
 
 ## 📋 Objetivos de Aprendizagem
 
-Este caderno demonstra como construir sistemas multi-agente sofisticados de nível empresarial usando o Microsoft Agent Framework em .NET com Azure OpenAI (API de Respostas). Vai aprender a orquestrar múltiplos agentes especializados a trabalhar em conjunto através de fluxos de trabalho estruturados, aproveitando as funcionalidades empresariais do .NET para soluções prontas para produção.
+Este caderno demonstra como criar sistemas multiagente sofisticados e de nível empresarial utilizando o Microsoft Agent Framework em .NET com o Microsoft Foundry (Responses API). Vai aprender a orquestrar vários agentes especializados que trabalham em conjunto através de fluxos de trabalho estruturados, tirando partido das funcionalidades empresariais do .NET para criar soluções prontas para produção.
 
-**Capacidades Multi-Agente Empresariais que Vai Construir:**
-- 👥 **Colaboração entre Agentes**: Coordenação segura por tipo dos agentes com validação em tempo de compilação
-- 🔄 **Orquestração de Fluxos de Trabalho**: Definição declarativa de fluxos de trabalho com padrões async do .NET
-- 🎭 **Especialização de Funções**: Personalidades e domínios de especialização dos agentes fortemente tipados
+**Capacidades Multiagente Empresariais que Vai Criar:**
+- 👥 **Colaboração entre Agentes**: Coordenação de agentes com segurança de tipos e validação em tempo de compilação
+- 🔄 **Orquestração de Fluxos de Trabalho**: Definição declarativa de fluxos de trabalho com os padrões assíncronos do .NET
+- 🎭 **Especialização de Funções**: Personalidades e domínios de especialização de agentes fortemente tipados
 - 🏢 **Integração Empresarial**: Padrões prontos para produção com monitorização e tratamento de erros
 
 ## ⚙️ Pré-requisitos e Configuração
 
+Os agentes deste exemplo são executados no processo. Chamam a API Responses do projeto para a inferência do modelo; não são versões de agentes registadas no Foundry. Os pacotes SDK fixados assinalam alguns tipos de Responses e ferramentas como experimentais; os exemplos ativam explicitamente os diagnósticos correspondentes.
+
 **Ambiente de Desenvolvimento:**
-- SDK .NET 9.0 ou superior
-- Visual Studio 2022 ou VS Code com extensão C#
-- Subscrição Azure (para agentes persistentes)
+- SDK do .NET 10 ou superior
+- Visual Studio com suporte para .NET 10 ou VS Code com a extensão C#
+- Projeto Microsoft Foundry com uma implementação de modelo compatível com Responses; inicie sessão com `az login`
 
 **Pacotes NuGet Necessários:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Configuração do ambiente** (variáveis da shell ou um ficheiro `.env` não acompanhado pelo controlo de versões):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Exemplo de Código
 
-O código funcional completo desta lição está disponível no ficheiro C# acompanhante: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+O código completo e funcional desta lição está disponível no ficheiro C# que a acompanha: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Para executar o exemplo:
 
 ```bash
-# Torne o ficheiro executável (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Execute o exemplo
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-Ou usando a CLI do .NET:
+Ou utilizando a CLI do .NET:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
@@ -53,30 +57,30 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## O que Este Exemplo Demonstra
 
-Este sistema de fluxo de trabalho multi-agente cria um serviço de recomendação de viagens para hotéis com dois agentes especializados:
+Este sistema de fluxo de trabalho multiagente cria um serviço de recomendações de viagens e hotéis com dois agentes especializados:
 
-1. **Agente da Receção**: Um agente de viagens que fornece recomendações de atividades e locais
-2. **Agente Concierge**: Revê as recomendações para garantir experiências autênticas, não turísticas
+1. **Agente FrontDesk**: Um agente de viagens que fornece recomendações de atividades e locais
+2. **Agente Concierge**: Analisa as recomendações para garantir experiências autênticas e não turísticas
 
-Os agentes trabalham juntos num fluxo de trabalho onde:
-- O agente da Receção recebe o pedido inicial de viagem
-- O agente Concierge revê e aprimora a recomendação
-- O fluxo transmite respostas em tempo real
+Os agentes trabalham em conjunto num fluxo de trabalho em que:
+- O agente FrontDesk recebe o pedido de viagem inicial
+- O agente Concierge analisa e aperfeiçoa a recomendação
+- O fluxo de trabalho transmite respostas em tempo real
 
 ## Conceitos-Chave
 
 ### Coordenação de Agentes
-O exemplo demonstra coordenação segura por tipo dos agentes usando o Microsoft Agent Framework com validação em tempo de compilação.
+O exemplo demonstra a coordenação de agentes com segurança de tipos utilizando o Microsoft Agent Framework e validação em tempo de compilação.
 
 ### Orquestração de Fluxos de Trabalho
-Utiliza definição declarativa de fluxos de trabalho com padrões async do .NET para ligar múltiplos agentes numa pipeline.
+Utiliza a definição declarativa de fluxos de trabalho com os padrões assíncronos do .NET para ligar vários agentes num pipeline.
 
-### Transmissão em Streaming das Respostas
-Implementa transmissão em tempo real das respostas dos agentes usando enumeráveis async e arquitetura orientada a eventos.
+### Respostas em Fluxo
+Implementa a transmissão em tempo real das respostas dos agentes utilizando enumeráveis assíncronos e uma arquitetura orientada a eventos.
 
 ### Integração Empresarial
-Mostra padrões prontos para produção incluindo:
-- Configuração por variáveis de ambiente
+Apresenta padrões prontos para produção, incluindo:
+- Configuração de variáveis de ambiente
 - Gestão segura de credenciais
 - Tratamento de erros
 - Processamento assíncrono de eventos

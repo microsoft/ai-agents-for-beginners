@@ -1,195 +1,196 @@
-[![Multi-Agent Design](../../../translated_images/de/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Multi-Agenten-Design](../../../translated_images/de/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Klicken Sie auf das obige Bild, um das Video dieser Lektion anzusehen)_
+> _(Klicken Sie auf das Bild oben, um das Video zu dieser Lektion anzusehen)_
 
-# Multi-Agent-Designmuster
+# Multi-Agenten-Entwurfsmuster
 
-Sobald Sie mit einem Projekt arbeiten, das mehrere Agenten umfasst, müssen Sie das Multi-Agent-Designmuster berücksichtigen. Es ist jedoch nicht sofort klar, wann man zu Multi-Agenten wechseln sollte und welche Vorteile dies mit sich bringt.
+Sobald Sie mit der Arbeit an einem Projekt beginnen, an dem mehrere Agenten beteiligt sind, müssen Sie das Multi-Agenten-Entwurfsmuster berücksichtigen. Es ist jedoch möglicherweise nicht sofort klar, wann Sie zu mehreren Agenten wechseln sollten und welche Vorteile das bietet.
 
 ## Einführung
 
-In dieser Lektion wollen wir folgende Fragen beantworten:
+Das [Multi-Agenten-Notebook](./code_samples/08-python-agent-framework.ipynb) verwendet eine Foundry-Bereitstellung für alle Agenten. Schließen Sie die [Kurseinrichtung](../00-course-setup/README.md#verify-your-setup) ab; für dieses Notebook ist keine Bing-Verbindung erforderlich.
 
-- Für welche Szenarien sind Multi-Agenten anwendbar?
-- Welche Vorteile hat die Verwendung von Multi-Agenten gegenüber einem einzelnen Agenten, der mehrere Aufgaben erledigt?
-- Was sind die Bausteine zur Implementierung des Multi-Agent-Designmusters?
-- Wie erhalten wir Einblick darin, wie die mehreren Agenten miteinander interagieren?
+In dieser Lektion möchten wir die folgenden Fragen beantworten:
+
+- In welchen Szenarien sind mehrere Agenten sinnvoll?
+- Welche Vorteile hat der Einsatz mehrerer Agenten gegenüber einem einzelnen Agenten, der mehrere Aufgaben erledigt?
+- Aus welchen Bausteinen besteht die Implementierung des Multi-Agenten-Entwurfsmusters?
+- Wie können wir nachvollziehen, wie die mehreren Agenten miteinander interagieren?
 
 ## Lernziele
 
-Nach dieser Lektion sollten Sie in der Lage sein:
+Nach dieser Lektion sollten Sie Folgendes können:
 
-- Szenarien zu identifizieren, in denen Multi-Agenten anwendbar sind
-- Die Vorteile der Verwendung von Multi-Agenten gegenüber einem einzelnen Agenten zu erkennen.
-- Die Bausteine zur Implementierung des Multi-Agent-Designmusters zu verstehen.
+- Szenarien erkennen, in denen mehrere Agenten sinnvoll sind
+- Die Vorteile des Einsatzes mehrerer Agenten gegenüber einem einzelnen Agenten erkennen.
+- Die Bausteine der Implementierung des Multi-Agenten-Entwurfsmusters verstehen.
 
-Was ist das große Ganze?
+Was ist der größere Zusammenhang?
 
-*Multi-Agenten sind ein Designmuster, das es mehreren Agenten ermöglicht, zusammenzuarbeiten, um ein gemeinsames Ziel zu erreichen*.
+*Multi-Agenten-Systeme sind ein Entwurfsmuster, bei dem mehrere Agenten zusammenarbeiten, um ein gemeinsames Ziel zu erreichen*.
 
-Dieses Muster wird in vielen Bereichen eingesetzt, einschließlich Robotik, autonome Systeme und verteiltes Rechnen.
+Dieses Muster wird in vielen Bereichen eingesetzt, darunter Robotik, autonome Systeme und verteiltes Rechnen.
 
-## Szenarien, in denen Multi-Agenten anwendbar sind
+## Szenarien, in denen mehrere Agenten sinnvoll sind
 
-Welche Szenarien eignen sich also gut für den Einsatz von Multi-Agenten? Die Antwort ist, dass es viele Szenarien gibt, bei denen der Einsatz mehrerer Agenten besonders vorteilhaft ist, insbesondere in folgenden Fällen:
+In welchen Szenarien ist der Einsatz mehrerer Agenten also sinnvoll? Es gibt viele Szenarien, in denen der Einsatz mehrerer Agenten von Vorteil ist, insbesondere in den folgenden Fällen:
 
-- **Große Arbeitslasten**: Große Arbeitslasten können in kleinere Aufgaben aufgeteilt und verschiedenen Agenten zugewiesen werden, was parallele Verarbeitung und schnellere Fertigstellung ermöglicht. Ein Beispiel hierfür ist eine große Datenverarbeitungsaufgabe.
-- **Komplexe Aufgaben**: Komplexe Aufgaben, wie große Arbeitslasten, können in kleinere Teilaufgaben unterteilt und verschiedenen Agenten zugewiesen werden, die jeweils auf einen spezifischen Aspekt der Aufgabe spezialisiert sind. Ein gutes Beispiel hierfür sind autonome Fahrzeuge, bei denen verschiedene Agenten Navigation, Hinderniserkennung und Kommunikation mit anderen Fahrzeugen steuern.
-- **Vielfältige Expertise**: Verschiedene Agenten können über unterschiedliche Expertise verfügen, sodass sie verschiedene Aspekte einer Aufgabe effektiver bewältigen können als ein einzelner Agent. Ein gutes Beispiel hierfür ist der Gesundheitsbereich, in dem Agenten Diagnostik, Behandlungspläne und Patientenüberwachung verwalten können.
+- **Große Arbeitslasten**: Große Arbeitslasten können in kleinere Aufgaben unterteilt und verschiedenen Agenten zugewiesen werden. So ist eine parallele Verarbeitung und ein schnellerer Abschluss möglich. Ein Beispiel dafür ist eine umfangreiche Datenverarbeitungsaufgabe.
+- **Komplexe Aufgaben**: Komplexe Aufgaben können, ähnlich wie große Arbeitslasten, in kleinere Teilaufgaben unterteilt und verschiedenen Agenten zugewiesen werden, die sich jeweils auf einen bestimmten Aspekt der Aufgabe spezialisieren. Ein gutes Beispiel hierfür sind autonome Fahrzeuge, bei denen verschiedene Agenten Navigation, Hinderniserkennung und Kommunikation mit anderen Fahrzeugen übernehmen.
+- **Vielfältiges Fachwissen**: Verschiedene Agenten können über unterschiedliches Fachwissen verfügen und dadurch verschiedene Aspekte einer Aufgabe effektiver bearbeiten als ein einzelner Agent. Ein gutes Beispiel hierfür ist das Gesundheitswesen, in dem Agenten Diagnosen, Behandlungspläne und die Patientenüberwachung übernehmen können.
 
-## Vorteile der Verwendung von Multi-Agenten gegenüber einem einzelnen Agenten
+## Vorteile mehrerer Agenten gegenüber einem einzelnen Agenten
 
-Ein Ein-Agenten-System kann bei einfachen Aufgaben gut funktionieren, aber bei komplexeren Aufgaben bieten mehrere Agenten mehrere Vorteile:
+Ein System mit einem einzelnen Agenten kann bei einfachen Aufgaben gut funktionieren, aber bei komplexeren Aufgaben bietet der Einsatz mehrerer Agenten einige Vorteile:
 
-- **Spezialisierung**: Jeder Agent kann auf eine bestimmte Aufgabe spezialisiert sein. Fehlt die Spezialisierung bei einem einzelnen Agenten, haben Sie einen Agenten, der alles machen kann, aber möglicherweise verwirrt ist, wenn er mit einer komplexen Aufgabe konfrontiert wird. Er könnte zum Beispiel eine Aufgabe erledigen, für die er nicht am besten geeignet ist.
-- **Skalierbarkeit**: Es ist einfacher, Systeme zu skalieren, indem mehr Agenten hinzugefügt werden, als einen einzelnen Agenten zu überladen.
-- **Fehlertoleranz**: Wenn ein Agent ausfällt, können andere weiterhin funktionieren, wodurch die Systemzuverlässigkeit gewährleistet wird.
+- **Spezialisierung**: Jeder Agent kann auf eine bestimmte Aufgabe spezialisiert sein. Fehlt einem einzelnen Agenten die Spezialisierung, kann er zwar alles erledigen, aber bei einer komplexen Aufgabe möglicherweise nicht wissen, was zu tun ist. So kann er beispielsweise eine Aufgabe übernehmen, für die er nicht am besten geeignet ist.
+- **Skalierbarkeit**: Systeme lassen sich leichter skalieren, indem man weitere Agenten hinzufügt, anstatt einen einzelnen Agenten zu überlasten.
+- **Fehlertoleranz**: Wenn ein Agent ausfällt, können die anderen weiterhin arbeiten und so die Zuverlässigkeit des Systems sicherstellen.
 
-Nehmen wir ein Beispiel: Wir buchen eine Reise für einen Benutzer. Ein Ein-Agenten-System müsste alle Aspekte des Reisebuchungsprozesses verwalten, von der Flugsuche bis zur Buchung von Hotels und Mietwagen. Um dies mit einem einzelnen Agenten zu erreichen, müsste der Agent Werkzeuge zur Verwaltung all dieser Aufgaben besitzen. Dies könnte zu einem komplexen und monolithischen System führen, das schwer zu warten und zu skalieren ist. Ein Multi-Agent-System dagegen könnte verschiedene Agenten haben, die auf Flugsuche, Hotel- und Mietwagenbuchungen spezialisiert sind. Dies würde das System modularer, wartungsfreundlicher und skalierbar machen.
+Nehmen wir als Beispiel die Buchung einer Reise für einen Benutzer. Ein System mit einem einzelnen Agenten müsste alle Aspekte des Buchungsprozesses abdecken, von der Suche nach Flügen bis zur Buchung von Hotels und Mietwagen. Dafür müsste der einzelne Agent über Werkzeuge zur Bearbeitung all dieser Aufgaben verfügen. Dies könnte zu einem komplexen, monolithischen System führen, das schwer zu warten und zu skalieren ist. Ein Multi-Agenten-System könnte dagegen verschiedene Agenten umfassen, die auf die Suche nach Flügen, die Buchung von Hotels und die Buchung von Mietwagen spezialisiert sind. Dadurch wäre das System modularer, leichter zu warten und skalierbar.
 
-Vergleichen Sie dies mit einem Reisebüro, das als Familienbetrieb geführt wird, im Vergleich zu einem Franchise-Reisebüro. Das Familienreisebüro hätte einen einzigen Agenten, der alle Aspekte des Reisebuchungsprozesses verwaltet, während das Franchise verschiedene Agenten hätte, die unterschiedliche Aspekte des Prozesses verwalten.
+Vergleichen Sie dies mit einem Reisebüro, das als kleiner Familienbetrieb geführt wird, und einem Reisebüro, das als Franchiseunternehmen betrieben wird. Im kleinen Familienbetrieb würde ein einzelner Agent alle Aspekte des Buchungsprozesses übernehmen, während im Franchiseunternehmen verschiedene Agenten unterschiedliche Aspekte des Buchungsprozesses bearbeiten würden.
 
-## Bausteine zur Implementierung des Multi-Agent-Designmusters
+## Bausteine der Implementierung des Multi-Agenten-Entwurfsmusters
 
-Bevor Sie das Multi-Agent-Designmuster implementieren können, müssen Sie die Bausteine verstehen, die das Muster ausmachen.
+Bevor Sie das Multi-Agenten-Entwurfsmuster implementieren können, müssen Sie die Bausteine verstehen, aus denen das Muster besteht.
 
-Lassen Sie uns dies anhand des Beispiels der Reisebuchung für einen Benutzer konkretisieren. In diesem Fall umfassen die Bausteine:
+Konkretisieren wir das anhand des Beispiels, bei dem eine Reise für einen Benutzer gebucht wird. In diesem Fall gehören folgende Bausteine dazu:
 
-- **Agentenkommunikation**: Agenten für die Flugsuche, Hotel- und Mietwagenbuchung müssen kommunizieren und Informationen über die Präferenzen und Einschränkungen des Benutzers austauschen. Sie müssen die Protokolle und Methoden für diese Kommunikation festlegen. Konkret bedeutet dies, dass der Agent für Flugsuche mit dem Agenten für Hotelbuchungen kommunizieren muss, um sicherzustellen, dass das Hotel für die gleichen Daten wie der Flug gebucht wird. Das bedeutet, dass die Agenten Informationen über die Reisedaten des Benutzers teilen müssen, also müssen Sie entscheiden, *welche Agenten Informationen teilen und wie sie diese teilen*.
-- **Koordinationsmechanismen**: Agenten müssen ihre Aktionen koordinieren, um sicherzustellen, dass die Präferenzen und Einschränkungen des Benutzers erfüllt werden. Eine Benutzerpräferenz könnte sein, dass sie ein Hotel in Flughafennähe möchten, während eine Einschränkung sein könnte, dass Mietwagen nur am Flughafen verfügbar sind. Das bedeutet, dass der Agent für Hotelbuchungen mit dem Agenten für Mietwagenbuchung koordinieren muss, um sicherzustellen, dass die Präferenzen und Einschränkungen erfüllt werden. Sie müssen also entscheiden, *wie die Agenten ihre Aktionen koordinieren*.
-- **Agentenarchitektur**: Agenten müssen über eine interne Struktur verfügen, um Entscheidungen zu treffen und aus ihren Interaktionen mit dem Benutzer zu lernen. Das bedeutet, dass der Agent für Flugsuche eine interne Struktur besitzen muss, um Entscheidungen darüber zu treffen, welche Flüge dem Benutzer empfohlen werden. Sie müssen entscheiden, *wie die Agenten Entscheidungen treffen und aus ihren Interaktionen mit dem Benutzer lernen*. Beispiele dafür, wie ein Agent lernt und sich verbessert, könnten sein, dass der Flugsuche-Agent ein Machine-Learning-Modell verwendet, um dem Benutzer basierend auf dessen bisherigen Präferenzen Flüge zu empfehlen.
-- **Sichtbarkeit der Multi-Agent-Interaktionen**: Sie müssen Einblick darin haben, wie die mehreren Agenten miteinander interagieren. Sie benötigen Werkzeuge und Techniken zur Verfolgung von Agentenaktivitäten und -interaktionen. Dies könnte in Form von Protokollierungs- und Überwachungstools, Visualisierungstools und Leistungskennzahlen erfolgen.
-- **Multi-Agenten-Muster**: Es gibt verschiedene Muster zur Implementierung von Multi-Agent-Systemen, wie zentralisierte, dezentralisierte und Hybrid-Architekturen. Sie müssen das Muster auswählen, das am besten zu Ihrem Anwendungsfall passt.
-- **Mensch in der Schleife**: In den meisten Fällen wird ein Mensch in den Prozess eingebunden sein, und Sie müssen den Agenten Anweisungen geben, wann sie menschliches Eingreifen anfordern sollen. Dies kann in Form einer Nutzeranfrage für ein bestimmtes Hotel oder einen Flug erfolgen, den die Agenten nicht empfohlen haben, oder durch Anfordern einer Bestätigung vor der Buchung eines Fluges oder Hotels.
+- **Agentenkommunikation**: Die Agenten für die Suche nach Flügen, die Buchung von Hotels und die Buchung von Mietwagen müssen kommunizieren und Informationen über die Präferenzen und Einschränkungen des Benutzers austauschen. Sie müssen die Protokolle und Methoden für diese Kommunikation festlegen. Konkret bedeutet dies, dass der Agent für die Flugsuche mit dem Agenten für die Hotelbuchung kommunizieren muss, um sicherzustellen, dass das Hotel für dieselben Daten wie der Flug gebucht wird. Das bedeutet, dass die Agenten Informationen über die Reisedaten des Benutzers austauschen müssen. Sie müssen also festlegen, *welche Agenten Informationen austauschen und wie sie diese austauschen*.
+- **Koordinierungsmechanismen**: Die Agenten müssen ihre Aktionen koordinieren, um sicherzustellen, dass die Präferenzen und Einschränkungen des Benutzers berücksichtigt werden. Eine Präferenz des Benutzers könnte sein, dass er ein Hotel in Flughafennähe möchte, während eine Einschränkung sein könnte, dass Mietwagen nur am Flughafen verfügbar sind. Das bedeutet, dass der Agent für die Hotelbuchung sich mit dem Agenten für die Mietwagenbuchung abstimmen muss, damit die Präferenzen und Einschränkungen des Benutzers berücksichtigt werden. Sie müssen also festlegen, *wie die Agenten ihre Aktionen koordinieren*.
+- **Agentenarchitektur**: Die Agenten benötigen eine interne Struktur, die ihnen ermöglicht, Entscheidungen zu treffen und aus ihren Interaktionen mit dem Benutzer zu lernen. Das bedeutet, dass der Agent für die Flugsuche eine interne Struktur benötigt, um zu entscheiden, welche Flüge dem Benutzer empfohlen werden. Sie müssen also festlegen, *wie die Agenten Entscheidungen treffen und aus ihren Interaktionen mit dem Benutzer lernen*. Ein Beispiel dafür, wie ein Agent lernt und sich verbessert, wäre der Einsatz eines maschinellen Lernmodells durch den Agenten für die Flugsuche, um dem Benutzer anhand seiner bisherigen Präferenzen Flüge zu empfehlen.
+- **Einblick in die Interaktionen mehrerer Agenten**: Sie müssen nachvollziehen können, wie die mehreren Agenten miteinander interagieren. Dazu benötigen Sie Werkzeuge und Techniken, mit denen sich die Aktivitäten und Interaktionen der Agenten verfolgen lassen. Dies kann in Form von Protokollierungs- und Überwachungswerkzeugen, Visualisierungswerkzeugen und Leistungskennzahlen geschehen.
+- **Multi-Agenten-Muster**: Für die Implementierung von Multi-Agenten-Systemen gibt es verschiedene Muster, etwa zentralisierte, dezentralisierte und hybride Architekturen. Sie müssen das Muster auswählen, das am besten zu Ihrem Anwendungsfall passt.
+- **Einbindung von Menschen**: In den meisten Fällen ist ein Mensch in den Prozess eingebunden. Sie müssen den Agenten mitteilen, wann sie menschliches Eingreifen anfordern sollen. Dies kann beispielsweise der Fall sein, wenn ein Benutzer ein bestimmtes Hotel oder einen bestimmten Flug anfordert, das bzw. den die Agenten nicht empfohlen haben, oder wenn vor der Buchung eines Flugs oder Hotels eine Bestätigung erforderlich ist.
 
-## Sichtbarkeit der Multi-Agent-Interaktionen
+## Einblick in die Interaktionen mehrerer Agenten
 
-Es ist wichtig, dass Sie Einblick darin haben, wie die mehreren Agenten miteinander interagieren. Diese Sichtbarkeit ist entscheidend für das Debugging, die Optimierung und die Sicherstellung der Gesamteffektivität des Systems. Um dies zu erreichen, benötigen Sie Tools und Techniken zur Verfolgung von Agentenaktivitäten und -interaktionen. Dies kann in Form von Protokollierungs- und Überwachungstools, Visualisierungstools und Leistungskennzahlen geschehen.
+Es ist wichtig, nachvollziehen zu können, wie die mehreren Agenten miteinander interagieren. Dieser Einblick ist entscheidend für das Debugging, die Optimierung und die Sicherstellung der Wirksamkeit des Gesamtsystems. Dafür benötigen Sie Werkzeuge und Techniken, mit denen sich die Aktivitäten und Interaktionen der Agenten verfolgen lassen. Dies kann in Form von Protokollierungs- und Überwachungswerkzeugen, Visualisierungswerkzeugen und Leistungskennzahlen geschehen.
 
-Zum Beispiel könnten Sie im Falle der Reisebuchung für einen Benutzer ein Dashboard haben, das den Status jedes Agenten, die Präferenzen und Einschränkungen des Benutzers sowie die Interaktionen zwischen den Agenten anzeigt. Dieses Dashboard könnte die Reisedaten des Benutzers, die vom Flugsuche-Agent empfohlenen Flüge, die vom Hotel-Agent empfohlenen Hotels und die vom Mietwagen-Agent empfohlenen Mietwagen zeigen. Dies würde Ihnen eine klare Übersicht darüber geben, wie die Agenten miteinander interagieren und ob die Präferenzen und Einschränkungen des Benutzers erfüllt werden.
+Wenn beispielsweise eine Reise für einen Benutzer gebucht wird, könnten Sie ein Dashboard verwenden, das den Status jedes Agenten, die Präferenzen und Einschränkungen des Benutzers sowie die Interaktionen zwischen den Agenten anzeigt. Dieses Dashboard könnte die Reisedaten des Benutzers, die vom Flugagenten empfohlenen Flüge, die vom Hotelagenten empfohlenen Hotels und die vom Mietwagenagenten empfohlenen Mietwagen anzeigen. So erhalten Sie einen klaren Überblick darüber, wie die Agenten miteinander interagieren und ob die Präferenzen und Einschränkungen des Benutzers berücksichtigt werden.
 
-Schauen wir uns jeden dieser Aspekte noch genauer an.
+Sehen wir uns jeden dieser Aspekte genauer an.
 
-- **Protokollierungs- und Überwachungstools**: Sie möchten für jede Aktion eines Agenten eine Protokollierung haben. Ein Protokolleintrag könnte Informationen über den Agenten enthalten, der die Aktion ausgeführt hat, die ausgeführte Aktion, den Zeitpunkt der Aktion und das Ergebnis der Aktion. Diese Informationen können dann für Debugging, Optimierung und mehr genutzt werden.
+- **Protokollierungs- und Überwachungswerkzeuge**: Für jede von einem Agenten ausgeführte Aktion sollte eine Protokollierung erfolgen. Ein Protokolleintrag könnte Informationen über den Agenten, der die Aktion ausgeführt hat, die ausgeführte Aktion, den Zeitpunkt der Ausführung und das Ergebnis enthalten. Diese Informationen können dann zum Debugging, zur Optimierung und für weitere Zwecke verwendet werden.
 
-- **Visualisierungstools**: Visualisierungstools können Ihnen helfen, die Interaktionen zwischen Agenten anschaulicher darzustellen. Beispielsweise könnten Sie einen Graphen haben, der den Informationsfluss zwischen Agenten zeigt. Dies kann helfen, Engpässe, Ineffizienzen und andere Probleme im System zu erkennen.
+- **Visualisierungswerkzeuge**: Visualisierungswerkzeuge können helfen, die Interaktionen zwischen Agenten auf anschaulichere Weise darzustellen. Beispielsweise könnten Sie ein Diagramm verwenden, das den Informationsfluss zwischen Agenten zeigt. So lassen sich Engpässe, Ineffizienzen und andere Probleme im System erkennen.
 
-- **Leistungskennzahlen**: Leistungskennzahlen können Ihnen helfen, die Effektivität des Multi-Agenten-Systems zu verfolgen. Sie könnten beispielsweise die Zeit messen, die für die Erledigung einer Aufgabe benötigt wird, die Anzahl der erledigten Aufgaben pro Zeiteinheit und die Genauigkeit der von den Agenten abgegebenen Empfehlungen. Diese Informationen können Ihnen helfen, Verbesserungsbereiche zu identifizieren und das System zu optimieren.
+- **Leistungskennzahlen**: Mithilfe von Leistungskennzahlen können Sie die Wirksamkeit des Multi-Agenten-Systems verfolgen. Beispielsweise könnten Sie die für den Abschluss einer Aufgabe benötigte Zeit, die Anzahl der pro Zeiteinheit abgeschlossenen Aufgaben und die Genauigkeit der Empfehlungen der Agenten erfassen. Diese Informationen helfen Ihnen, Verbesserungspotenziale zu erkennen und das System zu optimieren.
 
 ## Multi-Agenten-Muster
 
-Werfen wir einen Blick auf einige konkrete Muster, die wir verwenden können, um Multi-Agenten-Apps zu erstellen. Hier sind einige interessante Muster, die es wert sind, betrachtet zu werden:
+Sehen wir uns einige konkrete Muster an, mit denen sich Multi-Agenten-Anwendungen erstellen lassen. Hier sind einige interessante Muster, die es zu berücksichtigen gilt:
 
 ### Gruppenchat
 
-Dieses Muster ist nützlich, wenn Sie eine Gruppenchat-Anwendung erstellen möchten, in der mehrere Agenten miteinander kommunizieren können. Typische Anwendungsfälle für dieses Muster sind Teamzusammenarbeit, Kundensupport und soziale Netzwerke.
+Dieses Muster eignet sich, wenn Sie eine Gruppenchat-Anwendung erstellen möchten, in der mehrere Agenten miteinander kommunizieren können. Typische Anwendungsfälle für dieses Muster sind die Zusammenarbeit im Team, der Kundensupport und soziale Netzwerke.
 
-In diesem Muster repräsentiert jeder Agent einen Benutzer im Gruppenchat, und Nachrichten werden zwischen den Agenten mittels eines Nachrichtenprotokolls ausgetauscht. Die Agenten können Nachrichten an den Gruppenchat senden, Nachrichten vom Gruppenchat empfangen und auf Nachrichten anderer Agenten antworten.
+Bei diesem Muster repräsentiert jeder Agent einen Benutzer im Gruppenchat, und Nachrichten werden mithilfe eines Nachrichtenprotokolls zwischen den Agenten ausgetauscht. Die Agenten können Nachrichten an den Gruppenchat senden, Nachrichten aus dem Gruppenchat empfangen und auf Nachrichten anderer Agenten antworten.
 
-Dieses Muster kann mit einer zentralisierten Architektur umgesetzt werden, bei der alle Nachrichten über einen zentralen Server geleitet werden, oder mit einer dezentralisierten Architektur, bei der Nachrichten direkt ausgetauscht werden.
+Dieses Muster kann mit einer zentralisierten Architektur implementiert werden, bei der alle Nachrichten über einen zentralen Server geleitet werden, oder mit einer dezentralisierten Architektur, bei der Nachrichten direkt ausgetauscht werden.
 
 ![Gruppenchat](../../../translated_images/de/multi-agent-group-chat.ec10f4cde556babd.webp)
 
 ### Übergabe
 
-Dieses Muster ist nützlich, wenn Sie eine Anwendung erstellen möchten, bei der mehrere Agenten Aufgaben aneinander übergeben können.
+Dieses Muster eignet sich, wenn Sie eine Anwendung erstellen möchten, in der mehrere Agenten Aufgaben aneinander übergeben können.
 
-Typische Anwendungsfälle für dieses Muster sind Kundensupport, Aufgabenmanagement und Workflow-Automatisierung.
+Typische Anwendungsfälle für dieses Muster sind Kundensupport, Aufgabenverwaltung und Workflow-Automatisierung.
 
-In diesem Muster repräsentiert jeder Agent eine Aufgabe oder einen Schritt in einem Workflow, und Agenten können Aufgaben basierend auf vordefinierten Regeln an andere Agenten übergeben.
+Bei diesem Muster repräsentiert jeder Agent eine Aufgabe oder einen Schritt in einem Workflow, und Agenten können Aufgaben anhand vordefinierter Regeln an andere Agenten übergeben.
 
 ![Übergabe](../../../translated_images/de/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### Kollaboratives Filtern
 
-Dieses Muster ist nützlich, wenn Sie eine Anwendung erstellen möchten, bei der mehrere Agenten zusammenarbeiten, um Empfehlungen für Benutzer zu geben.
+Dieses Muster eignet sich, wenn Sie eine Anwendung erstellen möchten, in der mehrere Agenten zusammenarbeiten, um Benutzern Empfehlungen zu geben.
 
-Der Grund, warum mehrere Agenten zusammenarbeiten sollten, ist, dass jeder Agent über unterschiedliche Kenntnisse verfügt und auf verschiedene Weise zum Empfehlungsprozess beitragen kann.
+Der Grund für die Zusammenarbeit mehrerer Agenten ist, dass jeder Agent über unterschiedliches Fachwissen verfügen und auf unterschiedliche Weise zum Empfehlungsprozess beitragen kann.
 
-Nehmen wir ein Beispiel, bei dem ein Benutzer eine Empfehlung für die beste Aktie auf dem Aktienmarkt erhalten möchte.
+Nehmen wir als Beispiel einen Benutzer, der eine Empfehlung für die beste Aktie zum Kauf an der Börse möchte.
 
-- **Branchenexperte**: Ein Agent könnte Experte für eine bestimmte Branche sein.
-- **Technische Analyse**: Ein weiterer Agent könnte Experte für technische Analysen sein.
-- **Fundamentalanalyse**: Und ein weiterer Agent könnte Experte für Fundamentalanalyse sein. Durch die Zusammenarbeit können diese Agenten umfassendere Empfehlungen für den Benutzer geben.
+- **Branchenexperte**:. Ein Agent könnte Experte in einer bestimmten Branche sein.
+- **Technische Analyse**: Ein anderer Agent könnte Experte für technische Analyse sein.
+- **Fundamentalanalyse**: Und ein weiterer Agent könnte Experte für Fundamentalanalyse sein. Durch ihre Zusammenarbeit können diese Agenten dem Benutzer eine umfassendere Empfehlung geben.
 
 ![Empfehlung](../../../translated_images/de/multi-agent-filtering.d959cb129dc9f608.webp)
 
 ## Szenario: Rückerstattungsprozess
 
-Betrachten Sie ein Szenario, in dem ein Kunde eine Rückerstattung für ein Produkt beantragt. Dabei können recht viele Agenten in diesen Prozess involviert sein, doch wir unterteilen sie in agentenspezifische für diesen Prozess und allgemeine Agenten, die in anderen Prozessen verwendet werden können.
+Stellen Sie sich ein Szenario vor, in dem ein Kunde eine Rückerstattung für ein Produkt beantragt. An diesem Prozess können mehrere Agenten beteiligt sein. Teilen wir sie jedoch in Agenten auf, die speziell für diesen Prozess zuständig sind, und allgemeine Agenten, die auch in anderen Prozessen eingesetzt werden können.
 
-**Agenten spezifisch für den Rückerstattungsprozess**:
+**Agenten, die speziell für den Rückerstattungsprozess zuständig sind**:
 
-Folgende Agenten könnten im Rückerstattungsprozess beteiligt sein:
+Im Folgenden sind einige Agenten aufgeführt, die am Rückerstattungsprozess beteiligt sein könnten:
 
-- **Kunden-Agent**: Dieser Agent repräsentiert den Kunden und ist verantwortlich für die Einleitung des Rückerstattungsprozesses.
-- **Verkäufer-Agent**: Dieser Agent repräsentiert den Verkäufer und ist verantwortlich für die Abwicklung der Rückerstattung.
-- **Zahlungs-Agent**: Dieser Agent repräsentiert den Zahlungsprozess und ist verantwortlich für die Rückerstattung der Zahlung an den Kunden.
-- **Lösungs-Agent**: Dieser Agent repräsentiert den Lösungsprozess und ist verantwortlich für die Behebung von Problemen, die während des Rückerstattungsprozesses auftreten.
-- **Compliance-Agent**: Dieser Agent repräsentiert den Compliance-Prozess und ist verantwortlich für die Einhaltung von Vorschriften und Richtlinien im Rückerstattungsprozess.
+- **Kundenagent**: Dieser Agent repräsentiert den Kunden und ist für die Einleitung des Rückerstattungsprozesses verantwortlich.
+- **Verkäuferagent**: Dieser Agent repräsentiert den Verkäufer und ist für die Bearbeitung der Rückerstattung verantwortlich.
+- **Zahlungsagent**: Dieser Agent repräsentiert den Zahlungsvorgang und ist für die Rückerstattung der Zahlung des Kunden verantwortlich.
+- **Lösungsagent**: Dieser Agent repräsentiert den Lösungsprozess und ist für die Behebung von Problemen verantwortlich, die während des Rückerstattungsprozesses auftreten.
+- **Compliance-Agent**: Dieser Agent repräsentiert den Compliance-Prozess und ist dafür verantwortlich, sicherzustellen, dass der Rückerstattungsprozess den Vorschriften und Richtlinien entspricht.
 
 **Allgemeine Agenten**:
 
-Diese Agenten können in anderen Geschäftsbereichen verwendet werden.
+Diese Agenten können auch in anderen Bereichen Ihres Unternehmens eingesetzt werden.
 
-- **Versand-Agent**: Dieser Agent repräsentiert den Versandprozess und ist verantwortlich für die Rücksendung des Produkts an den Verkäufer. Dieser Agent kann sowohl für den Rückerstattungsprozess als auch für den allgemeinen Versand eines Produkts, z.B. bei einem Kauf, verwendet werden.
-- **Feedback-Agent**: Dieser Agent repräsentiert den Feedback-Prozess und ist verantwortlich für das Sammeln von Kundenfeedback. Feedback kann jederzeit eingeholt werden und nicht nur während des Rückerstattungsprozesses.
-- **Eskaltions-Agent**: Dieser Agent repräsentiert den Eskalationsprozess und ist verantwortlich für die Eskalation von Problemen an eine höhere Supportebene. Sie können diesen Agenten für jeden Prozess verwenden, in dem eine Eskalation erforderlich ist.
-- **Benachrichtigungs-Agent**: Dieser Agent repräsentiert den Benachrichtigungsprozess und ist verantwortlich für das Senden von Benachrichtigungen an den Kunden während verschiedener Phasen des Rückerstattungsprozesses.
-- **Analyse-Agent**: Dieser Agent repräsentiert den Analyseprozess und ist verantwortlich für die Analyse von Daten im Zusammenhang mit dem Rückerstattungsprozess.
-- **Audit-Agent**: Dieser Agent repräsentiert den Prüfprozess und ist verantwortlich für die Prüfung des Rückerstattungsprozesses, um sicherzustellen, dass er korrekt durchgeführt wird.
-- **Berichts-Agent**: Dieser Agent repräsentiert den Berichtsprozess und ist verantwortlich für die Erstellung von Berichten über den Rückerstattungsprozess.
-- **Wissens-Agent**: Dieser Agent repräsentiert den Wissensprozess und ist verantwortlich für die Pflege einer Wissensdatenbank mit Informationen zum Rückerstattungsprozess. Dieser Agent könnte sowohl über Rückerstattungen als auch andere Bereiche Ihres Geschäfts Bescheid wissen.
-- **Sicherheits-Agent**: Dieser Agent repräsentiert den Sicherheitsprozess und ist verantwortlich für die Sicherheit des Rückerstattungsprozesses.
-- **Qualitäts-Agent**: Dieser Agent repräsentiert den Qualitätsprozess und ist verantwortlich für die Sicherstellung der Qualität des Rückerstattungsprozesses.
+- **Versandagent**: Dieser Agent repräsentiert den Versandprozess und ist dafür verantwortlich, das Produkt an den Verkäufer zurückzusenden. Dieser Agent kann sowohl für den Rückerstattungsprozess als auch beispielsweise für den allgemeinen Versand eines Produkts nach einem Kauf eingesetzt werden.
+- **Feedback-Agent**: Dieser Agent repräsentiert den Feedbackprozess und ist für das Einholen von Kundenfeedback verantwortlich. Feedback kann jederzeit eingeholt werden, nicht nur während des Rückerstattungsprozesses.
+- **Eskalationsagent**: Dieser Agent repräsentiert den Eskalationsprozess und ist dafür verantwortlich, Probleme an eine höhere Supportebene weiterzuleiten. Sie können diese Art von Agent in jedem Prozess einsetzen, in dem ein Problem eskaliert werden muss.
+- **Benachrichtigungsagent**: Dieser Agent repräsentiert den Benachrichtigungsprozess und ist dafür verantwortlich, den Kunden in verschiedenen Phasen des Rückerstattungsprozesses Benachrichtigungen zu senden.
+- **Analyseagent**: Dieser Agent repräsentiert den Analyseprozess und ist für die Analyse von Daten zum Rückerstattungsprozess verantwortlich.
+- **Audit-Agent**: Dieser Agent repräsentiert den Auditprozess und ist dafür verantwortlich, den Rückerstattungsprozess zu prüfen und sicherzustellen, dass er ordnungsgemäß durchgeführt wird.
+- **Berichtsagent**: Dieser Agent repräsentiert den Berichtsprozess und ist für die Erstellung von Berichten zum Rückerstattungsprozess verantwortlich.
+- **Wissensagent**: Dieser Agent repräsentiert den Wissensprozess und ist für die Pflege einer Wissensdatenbank mit Informationen zum Rückerstattungsprozess verantwortlich. Dieser Agent kann sowohl über Rückerstattungen als auch über andere Bereiche Ihres Unternehmens Bescheid wissen.
+- **Sicherheitsagent**: Dieser Agent repräsentiert den Sicherheitsprozess und ist dafür verantwortlich, die Sicherheit des Rückerstattungsprozesses zu gewährleisten.
+- **Qualitätsagent**: Dieser Agent repräsentiert den Qualitätsprozess und ist dafür verantwortlich, die Qualität des Rückerstattungsprozesses sicherzustellen.
 
-Es sind ziemlich viele Agenten aufgelistet, sowohl spezifisch für den Rückerstattungsprozess als auch allgemeine Agenten, die in anderen Teilen Ihres Geschäfts verwendet werden können. Hoffentlich gibt Ihnen das eine Vorstellung davon, wie Sie entscheiden können, welche Agenten Sie in Ihrem Multi-Agent-System verwenden.
+Zuvor wurden etliche Agenten aufgeführt, sowohl für den speziellen Rückerstattungsprozess als auch für allgemeine Aufgaben in anderen Bereichen Ihres Unternehmens. Hoffentlich gibt Ihnen dies eine Vorstellung davon, wie Sie entscheiden können, welche Agenten Sie in Ihrem Multi-Agenten-System einsetzen.
 
 ## Aufgabe
 
-Entwerfen Sie ein Multi-Agenten-System für einen Kundensupportprozess. Identifizieren Sie die im Prozess beteiligten Agenten, ihre Rollen und Verantwortlichkeiten sowie wie sie miteinander interagieren. Berücksichtigen Sie sowohl agentspezifische für den Kundensupportprozess als auch allgemeine Agenten, die in anderen Teilen Ihres Geschäfts verwendet werden können.
+Entwirf ein Multi-Agenten-System für einen Kundensupportprozess. Identifiziere die am Prozess beteiligten Agenten, ihre Rollen und Verantwortlichkeiten sowie ihre Interaktionen untereinander. Berücksichtige sowohl Agenten, die speziell für den Kundensupportprozess vorgesehen sind, als auch allgemeine Agenten, die in anderen Bereichen deines Unternehmens eingesetzt werden können.
 
+> Denke erst einmal darüber nach, bevor du die folgende Lösung liest. Möglicherweise brauchst du mehr Agenten, als du denkst.
 
-> Denken Sie nach, bevor Sie die folgende Lösung lesen, möglicherweise benötigen Sie mehr Agenten, als Sie denken.
-
-> TIPP: Denken Sie über die verschiedenen Phasen des Kunden-Support-Prozesses nach und berücksichtigen Sie auch Agenten, die für jedes System benötigt werden.
+> TIPP: Denke an die verschiedenen Phasen des Kundensupportprozesses und berücksichtige auch Agenten, die für jedes System benötigt werden.
 
 ## Lösung
 
 [Lösung](./solution/solution.md)
 
-## Wissensüberprüfungen
+## Wissensüberprüfung
 
 ### Frage 1
 
-Welches Szenario ist die beste Passform für ein Multi-Agenten-System?
+Welches Szenario eignet sich am besten für ein Multi-Agenten-System?
 
-- [ ] A1: Ein Support-Bot beantwortet häufig gestellte Fragen mit einer Wissensdatenbank und einem kleinen Satz von Werkzeugen.
-- [ ] A2: Ein Rückerstattungs-Workflow benötigt separate Rollen für Betrug, Zahlung und Compliance, jede mit eigenen Werkzeugen, und deren Ergebnisse müssen koordiniert werden.
-- [ ] A3: Dieselbe einfache Klassifizierungsanfrage kommt tausendfach pro Stunde an.
+- [ ] A1: Ein Support-Bot beantwortet häufig gestellte Fragen mithilfe einer Wissensdatenbank und einer kleinen Auswahl an Tools.
+- [ ] A2: Für einen Erstattungsprozess werden separate Rollen für Betrugsprüfung, Zahlung und Compliance benötigt, jede mit eigenen Tools, und ihre Ergebnisse müssen koordiniert werden.
+- [ ] A3: Dieselbe einfache Klassifizierungsanfrage geht jede Stunde tausende Male ein.
 
 ### Frage 2
 
 Wann ist ein einzelner Agent normalerweise die bessere Wahl?
 
-- [ ] A1: Die Aufgabe kann mit einem Satz von Anweisungen und Werkzeugen bewältigt werden, ohne Spezialistenübergaben.
-- [ ] A2: Der Agent hat Zugriff auf mehr als ein Werkzeug.
-- [ ] A3: Der Workflow erfordert separate Rollen mit unterschiedlichen Berechtigungen und unabhängigen Audit-Trails.
+- [ ] A1: Die Aufgabe lässt sich mit einem einzigen Satz von Anweisungen und Tools ohne Übergaben an Spezialisten erledigen.
+- [ ] A2: Der Agent hat Zugriff auf mehr als ein Tool.
+- [ ] A3: Der Workflow erfordert separate Rollen mit unterschiedlichen Berechtigungen und unabhängigen Prüfpfaden.
 
-[Lösung Quiz](./solution/solution-quiz.md)
+[Lösungsquiz](./solution/solution-quiz.md)
 
 ## Zusammenfassung
 
-In dieser Lektion haben wir uns das Multi-Agenten-Designmuster angesehen, einschließlich der Szenarien, bei denen Multi-Agenten anwendbar sind, der Vorteile der Verwendung von Multi-Agenten im Vergleich zu einem einzelnen Agenten, der Bausteine zur Implementierung des Multi-Agenten-Designmusters und wie man Einblick bekommt, wie die verschiedenen Agenten miteinander interagieren.
+In dieser Lektion haben wir uns mit dem Multi-Agenten-Entwurfsmuster befasst, einschließlich der Szenarien, in denen Multi-Agenten-Systeme geeignet sind, der Vorteile von Multi-Agenten-Systemen gegenüber einem einzelnen Agenten, der Bausteine zur Implementierung des Multi-Agenten-Entwurfsmusters und der Frage, wie sich die Interaktionen zwischen den mehreren Agenten nachvollziehen lassen.
 
-### Haben Sie noch mehr Fragen zum Multi-Agenten-Designmuster?
+### Noch Fragen zum Multi-Agenten-Entwurfsmuster?
 
-Treten Sie dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende zu treffen, an Sprechstunden teilzunehmen und Ihre Fragen zu AI-Agenten beantwortet zu bekommen.
+Tritt dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende kennenzulernen, an Sprechstunden teilzunehmen und Antworten auf deine Fragen zu KI-Agenten zu erhalten.
 
 ## Zusätzliche Ressourcen
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework Dokumentation</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentische Designmuster</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Dokumentation zum Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentische Entwurfsmuster</a>
 
 
 ## Vorherige Lektion

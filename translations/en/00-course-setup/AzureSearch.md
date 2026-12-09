@@ -1,6 +1,6 @@
-# Azure AI Search Setup Guide
+# Foundry IQ (Azure AI Search) Setup Guide
 
-This guide will help you set up Azure AI Search using the Azure portal. Follow the steps below to create and configure your Azure AI Search service.
+This guide configures an Azure AI Search service and index for the course's direct-search examples. The current product name is **Foundry IQ (Azure AI Search)**. Connecting an index as a managed Foundry agent tool is a separate integration; see the [Foundry IQ tool guide](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Prerequisites
 
@@ -13,7 +13,7 @@ Before you begin, ensure you have the following:
 1. Follow this instruction, [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), to create a new Azure Storage Account.
    **NOTE**: Make sure that the type of Storage Account is Standard General Purpose V2.
 
-## Step 2: Create an Azure AI Search Service
+## Step 2: Create a Foundry IQ (Azure AI Search) service
 
 1. Sign in to the [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691).
 2. In the left-hand navigation pane, click on **Create a resource**.
@@ -28,7 +28,7 @@ Before you begin, ensure you have the following:
 6. Click **Review + create**.
 7. Review the settings and click **Create** to create the search service.
 
-## Step 3: Get Started with Azure AI Search
+## Step 3: Get Started with Foundry IQ (Azure AI Search)
 
 1. Once the deployment is complete, navigate to your search service in the Azure portal.
 2. In the search service overview pane, copy the URL. It should look like `https://<service-name>.search.windows.net`.
@@ -126,72 +126,27 @@ Azure AI Search integrates with various tools to enhance your search capabilitie
 
 ### Using .NET SDK
 
-1. Run the following command to create an index and upload documents:
+1. With the .NET 10 SDK, run the following command to create an index and upload documents:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    The .NET sample below uses `DefaultAzureCredential`, which can use your Azure CLI sign-in from `az login` during local development.
+    The .NET sample uses `DefaultAzureCredential`, which can use your Azure CLI sign-in from `az login` during local development.
 
-2. Here's the .NET code of `AzureSearch.cs`:
-
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
-
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
-
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
-
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
+2. See [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) for the pinned packages, index schema, document upload, and optional key-based authentication.
 
 For more detailed information, refer to the following documentation:
 
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [Create a Foundry IQ (Azure AI Search) service](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Get started with Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search) tool for agents](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Conclusion
 
 You have successfully set up Azure AI Search using the Azure portal and integrated tools. You can now explore more advanced features and capabilities of Azure AI Search to enhance your search solutions.
 
-For further assistance, visit the [Azure Cognitive Search documentation](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691).
+For further assistance, visit the [Foundry IQ (Azure AI Search) documentation](https://learn.microsoft.com/azure/search/).
 
 ---
 

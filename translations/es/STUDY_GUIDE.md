@@ -54,18 +54,47 @@ que combinan estas partes:
 | Orquestación | Dirigir el trabajo entre herramientas, pasos o agentes | Un planificador llama a una herramienta de búsqueda, luego a un resumidor |
 | Confianza | Seguridad, evaluación y observabilidad | Registra llamadas a herramientas y pregunta antes de acciones de alto impacto |
 
-## Modelos y Proveedores
+## Modelos, proveedores e inicio de sesión
 
-Los ejemplos de código del curso usan el **Microsoft Agent Framework (MAF)** y están dirigidos a la **Azure OpenAI Responses API** — la API recomendada de ahora en adelante, que combina chat completions, llamadas a herramientas, entrada multimodal y conversaciones con estado en una sola superficie de API. Puedes conectarte ya sea a través de un proyecto **Microsoft Foundry** (con `FoundryChatClient`) o directamente a Azure OpenAI (con `OpenAIChatClient`).
+La mayoría de los ejemplos de Python en la nube usan **Microsoft Agent Framework (MAF)** con
+`FoundryChatClient` y una implementación de modelo en un proyecto de **Microsoft Foundry**.
+El código del agente y las herramientas se ejecutan en tu aplicación o kernel del notebook; llamar a
+`as_agent()` no crea un agente de Foundry guardado. Algunas lecciones llaman directamente a Azure
+OpenAI mediante la API Responses, mientras que la lección 17 se ejecuta localmente con
+Foundry Local. Sigue los requisitos previos de cada lección y la [Configuración del curso](./00-course-setup/README.md).
 
+Para Foundry, inicia sesión con `az login` en el mismo entorno que tu Jupyter
+kernel. Se admite una cuenta personal de Microsoft con una suscripción de Azure;
+no necesitas una cuenta profesional o educativa ni un inquilino nuevo. El proyecto de Foundry
+debe estar en el inquilino y la suscripción seleccionados, y el usuario que inició sesión necesita
+el **Foundry User** rol (anteriormente **Azure AI User**) o permisos equivalentes de plano de datos
+en el proyecto. La configuración del curso explica la selección del inquilino, opcional
+`AZURE_TENANT_ID`, la asignación de roles y la verificación de la configuración.
 
-A medida que avanzas en las lecciones, tienes algunas opciones de proveedor:
+El curso fija las dependencias principales del SDK en [`requirements.txt`](../../requirements.txt).
+Algunas lecciones tienen requisitos previos independientes. Por ejemplo, el flujo de trabajo de la lección 11
+demuestra la colaboración en proceso y no requiere el SDK de A2A; instala
+los [requisitos opcionales de A2A](../../11-agentic-protocols/code_samples/requirements-a2a.txt), fijados por separado,
+solo cuando te conectes a un agente A2A remoto.
 
-- **Microsoft Foundry / Azure OpenAI (API de Respuestas)** — el camino principal usado en las lecciones. Inicia sesión con `az login` para autenticación sin clave vía Entra ID.
-- **Foundry Local** — ejecuta modelos completamente en el dispositivo a través de una API compatible con OpenAI (sin nube, sin claves API). Ideal para experimentación sin conexión o sin costo. Ver [Configuración del Curso](./00-course-setup/README.md).
-- **MiniMax** — un proveedor compatible con OpenAI con modelos de contexto largo, usable como alternativa directa.
+Elige un proveedor según la lección y tu entorno:
 
-> **Nota:** GitHub Models está en desuso (se retirará en julio 2026) y no soporta la API de Respuestas. Las muestras se han actualizado para usar Azure OpenAI / Microsoft Foundry en su lugar.
+- **Microsoft Foundry** — la principal opción en la nube para los cuadernos de agent-framework.
+- **Azure OpenAI** — usado directamente por ejemplos específicos; su punto de conexión y la configuración
+  de implementación son independientes de la configuración del proyecto de Foundry.
+- **Foundry Local** — ejecuta modelos en el dispositivo mediante una API compatible con OpenAI,
+  sin un proyecto en la nube. Consulta [Configuración del curso](./00-course-setup/README.md).
+- **MiniMax** — un proveedor opcional compatible con OpenAI para ejemplos seleccionados.
+
+Los ejemplos del curso ya no usan GitHub Models, que se retiró en julio de 2026 y
+no es compatible con la API Responses. Las notas de versiones anteriores aún pueden mencionar
+la migración.
+
+Para comparar **agentes de prompt de Foundry**, **agentes hospedados**, y el entorno de ejecución opcional del
+**arnés de Microsoft Copilot** , empieza por [tipos de agente de la Lección 02
+resumen](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+El arnés es una opción de entorno de ejecución para un agente de prompt, no un tipo de agente independiente;
+sigue en versión preliminar y no se recomienda para cargas de trabajo de producción.
 
 ## Elige Tu Ruta de Aprendizaje
 
@@ -89,26 +118,26 @@ vocabulario que necesitarás para el resto del curso.
 
 ## Guía Lección por Lección
 
-| Lección | Qué aprendes | Intenta esto después de la lección |
+| Lección | Qué aprenderás | Prueba esto después de la lección |
 |--------|----------------|---------------------------|
-| [01 - Introducción a los Agentes AI](./01-intro-to-ai-agents/README.md) | Qué hace que un agente sea diferente de un chatbot básico. | Explica tu idea de demo como un agente, no sólo como una aplicación de chat. |
-| [02 - Frameworks Agénticos](./02-explore-agentic-frameworks/README.md) | Cómo los frameworks ayudan con modelos, herramientas, estado y flujos de trabajo. | Identifica qué partes de tu demo gestionaría un framework. |
-| [03 - Patrones de Diseño Agéntico](./03-agentic-design-patterns/README.md) | Patrones comunes para diseñar el comportamiento de agentes. | Esboza el viaje del usuario antes de escribir código. |
-| [04 - Uso de Herramientas](./04-tool-use/README.md) | Cómo los agentes llaman herramientas para obtener datos o actuar. | Define una herramienta que tu agente demo necesitaría. |
-| [05 - RAG Agéntico](./05-agentic-rag/README.md) | Cómo la recuperación fundamenta las respuestas del agente en documentos o datos. | Decide qué fuente de conocimiento debería buscar tu demo. |
-| [06 - Agentes Confiables](./06-building-trustworthy-agents/README.md) | Cómo añadir protecciones, supervisión y comportamientos más seguros. | Añade una regla para cuándo el agente debe preguntar al usuario primero. |
-| [07 - Diseño de Planificación](./07-planning-design/README.md) | Cómo los agentes descomponen objetivos grandes en pasos más pequeños. | Escribe un plan de tres pasos para tu solicitud de demo. |
-| [08 - Diseño Multi-Agente](./08-multi-agent/README.md) | Cuándo dividir el trabajo entre agentes especializados. | Decide si tu demo necesita un agente o varios. |
-| [09 - Metacognición](./09-metacognition/README.md) | Cómo los agentes pueden revisar y mejorar su propia salida. | Añade una auto-verificación final antes de que el agente responda. |
-| [10 - Agentes de IA en Producción](./10-ai-agents-production/README.md) | Qué cambia cuando un agente pasa de demo a producción. | Enumera lo que monitorizarías: calidad, coste, latencia, fallos. |
-| [11 - Protocolos Agénticos](./11-agentic-protocols/README.md) | Cómo los protocolos conectan agentes con herramientas y otros agentes. | Identifica dónde un protocolo estándar podría simplificar la integración. |
-| [12 - Ingeniería de Contexto](./12-context-engineering/README.md) | Cómo seleccionar, recortar, aislar y gestionar el contexto. | Decide qué pertenece al prompt y qué debería quedar fuera. |
-| [13 - Memoria de Agentes](./13-agent-memory/README.md) | Cómo los agentes pueden guardar información útil a lo largo de interacciones. | Elige una preferencia segura que tu demo podría recordar. |
-| [14 - Marco de Trabajo Microsoft Agent](./14-microsoft-agent-framework/README.md) | Bloques de construcción específicos para agentes y flujos de trabajo, más alojamiento de agentes LangChain/LangGraph en Microsoft Foundry. | Mapea los pasos de tu demo a los conceptos del marco. |
-| [15 - Agentes de Uso Informático](./15-browser-use/README.md) | Cómo los agentes pueden interactuar con navegadores o interfaces, incluyendo ejemplos reales como Microsoft Project Opal. | Elige una tarea del navegador que todavía debería requerir confirmación del usuario. |
-| [16 - Despliegue de Agentes Escalables](./16-deploying-scalable-agents/README.md) | Cómo pasar un agente de prototipo a un despliegue escalable y observable en producción en Microsoft Foundry (agentes alojados, enrutamiento de modelos, caching, puertas de evaluación, pruebas de humo). | Enumera las preocupaciones de producción que tu demo aún necesita: alojamiento, enrutamiento, coste, evaluación. |
-| [17 - Creación de Agentes de IA Locales](./17-creating-local-ai-agents/README.md) | Cómo construir agentes local-first que se ejecutan totalmente en tu máquina con Foundry Local y Qwen (herramientas locales, RAG local, MCP local). | Decide qué partes de tu demo deberían mantenerse privadas y ejecutarse localmente. |
-| [18 - Asegurando Agentes de IA](./18-securing-ai-agents/README.md) | Cómo hacer las acciones del agente más auditables y evidentes de manipulación. | Decide qué acciones en tu demo deberían ser registradas o recibidas. |
+| [01 - Introducción a los agentes de IA](./01-intro-to-ai-agents/README.md) | Qué diferencia a un agente de un chatbot básico. | Explica tu idea de demostración como un agente, no solo como una aplicación de chat. |
+| [02 - Marcos agentivos](./02-explore-agentic-frameworks/README.md) | Cómo ayudan los marcos con los modelos, las herramientas, el estado, los flujos de trabajo y las diferencias entre los tipos de agentes de Microsoft. | Elige si tu demostración necesita un agente en proceso, un agente con un prompt guardado, el entorno de ejecución del arnés de vista previa o un agente hospedado. |
+| [03 - Patrones de diseño agentivo](./03-agentic-design-patterns/README.md) | Patrones comunes para diseñar el comportamiento de los agentes. | Esboza el recorrido del usuario antes de escribir código. |
+| [04 - Uso de herramientas](./04-tool-use/README.md) | Cómo llaman los agentes a las herramientas para obtener datos o realizar acciones. | Define una herramienta que necesitaría tu agente de demostración. |
+| [05 - RAG agentivo](./05-agentic-rag/README.md) | Cómo la recuperación fundamenta las respuestas de los agentes en documentos o datos. | Decide qué fuente de conocimiento debería consultar tu demostración. |
+| [06 - Agentes confiables](./06-building-trustworthy-agents/README.md) | Cómo agregar límites de seguridad, supervisión y un comportamiento más seguro. | Agrega una regla para determinar cuándo el agente debería consultar primero al usuario. |
+| [07 - Diseño de planificación](./07-planning-design/README.md) | Cómo dividen los agentes los objetivos más grandes en pasos más pequeños. | Escribe un plan de tres pasos para la solicitud de tu demostración. |
+| [08 - Diseño multiagente](./08-multi-agent/README.md) | Cómo coordinan los flujos de trabajo con dependencias secuenciales y ramificación y convergencia simultáneas a agentes especializados. | Decide si los agentes pueden trabajar de forma independiente o si uno debe recibir el resultado de otro. |
+| [09 - Metacognición](./09-metacognition/README.md) | Cómo pueden los agentes revisar y mejorar sus propios resultados. | Agrega una autocomprobación final antes de que responda el agente. |
+| [10 - Agentes de IA en producción](./10-ai-agents-production/README.md) | Qué cambia cuando un agente pasa de la demostración a la producción. | Haz una lista de lo que supervisarías: calidad, costo, latencia y errores. |
+| [11 - Protocolos agentivos](./11-agentic-protocols/README.md) | Cómo conectan MCP, A2A y NLWeb a los agentes con herramientas, datos y otros agentes. Los ejemplos de MCP usan el SDK de Python 2.x actual; el flujo de trabajo del cuaderno se ejecuta en proceso y las dependencias remotas de A2A son opcionales. | Identifica dónde podría simplificar la integración un protocolo estándar y distingue la colaboración local de la comunicación remota de A2A. |
+| [12 - Ingeniería de contexto](./12-context-engineering/README.md) | Cómo seleccionar, reducir, aislar y administrar el contexto. | Decide qué debe incluirse en el prompt y qué debe quedar fuera. |
+| [13 - Memoria de agentes](./13-agent-memory/README.md) | Cómo pueden guardar los agentes información útil entre interacciones. | Elige una preferencia segura que tu demostración pudiera recordar. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Componentes básicos específicos del marco para agentes y flujos de trabajo, además del hospedaje de agentes de LangChain/LangGraph en Microsoft Foundry. | Asocia los pasos de tu demostración con los conceptos del marco. |
+| [15 - Agentes de uso de computadoras](./15-browser-use/README.md) | Cómo pueden interactuar los agentes con el navegador o las interfaces de usuario, incluidos ejemplos del mundo real como Microsoft Project Opal. | Elige una tarea del navegador que aún deba requerir la confirmación del usuario. |
+| [16 - Implementación de agentes escalables](./16-deploying-scalable-agents/README.md) | Cómo llevar un agente del prototipo a una implementación de producción escalable y observable en Microsoft Foundry (agentes hospedados, enrutamiento de modelos, almacenamiento en caché, controles de evaluación y pruebas de humo). | Haz una lista de los aspectos de producción que aún necesita tu demostración: hospedaje, enrutamiento, costo y evaluación. |
+| [17 - Creación de agentes de IA locales](./17-creating-local-ai-agents/README.md) | Cómo crear agentes con prioridad local que se ejecutan por completo en tu equipo con Foundry Local y Qwen (herramientas locales, RAG local y MCP local). | Decide qué partes de tu demostración deberían permanecer privadas y ejecutarse localmente. |
+| [18 - Protección de agentes de IA](./18-securing-ai-agents/README.md) | Cómo hacer que las acciones de los agentes sean más auditables y evidentes ante manipulaciones. | Decide qué acciones de tu demostración deberían registrarse o incluir un comprobante. |
 
 ## Validando Agentes Desplegados con Pruebas de Humo
 

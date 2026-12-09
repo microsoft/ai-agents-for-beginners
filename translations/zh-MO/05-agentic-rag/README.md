@@ -1,146 +1,147 @@
-[![Agentic RAG](../../../translated_images/zh-MO/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
+[![代理式 RAG](../../../translated_images/zh-MO/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
-> _(點擊上方圖片觀看本課程視頻)_
+> _(點擊上方圖片觀看本課程的影片)_
 
-# Agentic RAG
+# 代理式 RAG
 
-本課程全面介紹了Agentic檢索增強生成（Agentic RAG），這是一種新興的人工智能範式，其中大型語言模型（LLM）能自主規劃下一步行動，同時從外部來源拉取資訊。與靜態的先檢索再閱讀模式不同，Agentic RAG涉及對LLM的迭代調用，穿插工具或函數調用以及結構化輸出。系統會評估結果、優化查詢、在需要時調用額外工具，並持續此循環直到獲得滿意解決方案。
+本課程全面介紹代理式檢索增強生成（Agentic RAG），這是一種新興的 AI 範式，大型語言模型（LLM）會在從外部來源提取資訊的同時，自主規劃接下來的步驟。不同於靜態的「先檢索、後閱讀」模式，代理式 RAG 會反覆呼叫 LLM，並穿插工具或函式呼叫及結構化輸出。系統會評估結果、完善查詢、按需要調用其他工具，並持續此循環，直至達成令人滿意的解決方案。
 
-## 介紹
+## 簡介
+
+如要使用 [Python notebook](./code_samples/05-python-agent-framework.ipynb)，請完成 [Foundry notebook 設定](../00-course-setup/README.md#verify-your-setup)。其知識庫位於記憶體中：不需要 Azure AI Search 服務、索引或金鑰。
 
 本課程將涵蓋
 
-- **了解Agentic RAG：** 學習這種新興AI範式，其中大型語言模型（LLM）能自主規劃下一步行動，並從外部數據源提取資訊。
-- **掌握迭代製造-檢查風格：** 理解迭代調用LLM的循環，穿插工具或函數調用及結構化輸出，旨在提升正確性並處理格式錯誤的查詢。
-- **探索實際應用：** 確認Agentic RAG表現優異的場景，如以正確性優先的環境、複雜數據庫交互及長週期工作流程。
+- **了解代理式 RAG：**  認識 AI 中的新興範式，大型語言模型（LLM）會在從外部資料來源提取資訊的同時，自主規劃接下來的步驟。
+- **掌握迭代式製作者－檢查者模式：** 了解反覆呼叫 LLM 的循環，並穿插工具或函式呼叫及結構化輸出，藉此提升正確性並處理格式錯誤的查詢。
+- **探索實際應用：** 找出代理式 RAG 擅長處理的情境，例如以正確性為先的環境、複雜的資料庫互動，以及延伸工作流程。
 
 ## 學習目標
 
-完成本課程後，你將知道如何／理解：
+完成本課程後，你將懂得如何／了解：
 
-- **理解Agentic RAG：** 了解這種新興AI模式，其中大型語言模型（LLM）能自主計劃下一步行動，並從外部數據源提取資訊。
-- **迭代製造-檢查風格：** 掌握透過迭代調用LLM，並搭配工具或函數調用與結構化輸出的循環，以提升正確性和處理格式錯誤查詢的概念。
-- **掌控推理過程：** 理解系統自主掌控推理過程的能力，能自主決定如何處理問題，而非依賴預設路徑。
-- **工作流程：** 了解agentic模型如何獨立決定檢索市場趨勢報告、識別競爭對手數據、關聯內部銷售指標、綜合結論並評估策略。
-- **迭代循環、工具整合與記憶：** 了解系統依賴於循環互動模式，於多步驟中維持狀態與記憶，避免重複循環並作出明智決策。
-- **處理失敗模式與自我修正：** 探索系統強健的自我修正機制，包括迭代與重新查詢、使用診斷工具，以及依賴人工監督的備援機制。
-- **代理範疇界限：** 了解Agentic RAG的限制，專注於領域特定自主性、基礎設施依賴及守護措施的尊重。
-- **實際使用案例與價值：** 確認Agentic RAG在需要迭代精煉與精確性的場景中表現優異，如以正確性為先的環境、複雜資料庫交互與長工作流程。
-- **治理、透明度與信任：** 了解治理與透明度的重要性，包括可解釋推理、偏差控制與人工監督。
+- **了解代理式 RAG：** 認識 AI 中的新興範式，大型語言模型（LLM）會在從外部資料來源提取資訊的同時，自主規劃接下來的步驟。
+- **迭代式製作者－檢查者模式：** 掌握反覆呼叫 LLM 的循環概念，並穿插工具或函式呼叫及結構化輸出，藉此提升正確性並處理格式錯誤的查詢。
+- **掌控推理過程：** 了解系統如何掌控自身的推理過程，並在不依賴預先定義路徑的情況下，決定如何處理問題。
+- **工作流程：** 了解代理式模型如何獨立決定檢索市場趨勢報告、找出競爭對手資料、比對內部銷售指標、綜合調查結果，並評估策略。
+- **迭代循環、工具整合與記憶：** 了解系統如何依賴循環互動模式，在不同步驟間維持狀態和記憶，以避免重複循環並作出明智的決定。
+- **處理失效模式並自我修正：** 探索系統強大的自我修正機制，包括反覆迭代及重新查詢、使用診斷工具，以及在必要時由人類監督。
+- **自主性的界限：** 了解代理式 RAG 的限制，重點關注特定領域的自主性、對基礎架構的依賴，以及遵守防護措施。
+- **實際應用案例與價值：** 找出代理式 RAG 擅長處理的情境，例如以正確性為先的環境、複雜的資料庫互動，以及延伸工作流程。
+- **管治、透明度與信任：** 了解管治和透明度的重要性，包括可解釋的推理、偏差控制及人類監督。
 
-## 什麼是Agentic RAG？
+## 甚麼是代理式 RAG？
 
-Agentic檢索增強生成（Agentic RAG）是一種新興的人工智能範式，其中大型語言模型（LLM）能自主規劃下一步行動，同時從外部來源拉取資訊。與靜態的先檢索再閱讀模式不同，Agentic RAG涉及對LLM的迭代調用，穿插工具或函數調用以及結構化輸出。系統會評估結果、優化查詢、在需要時調用額外工具，並持續此循環直到獲得滿意解決方案。這種迭代的「製造-檢查」風格能提升正確性，處理格式錯誤的查詢，並確保高品質結果。
+代理式檢索增強生成（Agentic RAG）是一種新興的 AI 範式，大型語言模型（LLM）會在從外部來源提取資訊的同時，自主規劃接下來的步驟。不同於靜態的「先檢索、後閱讀」模式，代理式 RAG 會反覆呼叫 LLM，並穿插工具或函式呼叫及結構化輸出。系統會評估結果、完善查詢、按需要調用其他工具，並持續此循環，直至達成令人滿意的解決方案。這種迭代式的「製作者－檢查者」模式能提升正確性、處理格式錯誤的查詢，並確保結果具有高質素。
 
-系統積極掌控推理過程，重寫失敗查詢、選擇不同檢索方法、整合多種工具——例如Azure AI Search的向量搜索、SQL資料庫或自訂API——然後才最終給出答案。Agentic系統的區別特點是能完全掌控其推理過程。傳統RAG實現依賴預先定義的路徑，而agentic系統則會根據所獲信息的質量自主決定步驟順序。
+系統會主動掌控自身的推理過程，重寫失敗的查詢、選擇不同的檢索方法，並整合多種工具——例如 Azure AI Search 中的向量搜尋、SQL 資料庫或自訂 API——然後才敲定答案。代理式系統的顯著特點，在於能夠掌控自身的推理過程。傳統 RAG 實作依賴預先定義的路徑，但代理式系統會根據找到的資訊質素，自主決定步驟順序。
 
-## 定義Agentic檢索增強生成（Agentic RAG）
+## 定義代理式檢索增強生成（Agentic RAG）
 
-Agentic檢索增強生成（Agentic RAG）是AI開發中的一種新興範式，其中大型語言模型（LLM）不僅從外部數據源提取資訊，還能自主規劃下一步行動。它不同於靜態的檢索再讀取模式或精心編排的提示序列，Agentic RAG包含一個對LLM的迭代調用循環，穿插工具或函數調用及結構化輸出。在每個環節，系統評估已獲得的結果，決定是否優化查詢、調用更多工具，並持續迴圈直到達到滿意的解決方案。
+代理式檢索增強生成（Agentic RAG）是 AI 開發中的一種新興範式，LLM 不僅會從外部資料來源提取資訊，還會自主規劃接下來的步驟。不同於靜態的「先檢索、後閱讀」模式或精心編寫的提示序列，代理式 RAG 會反覆呼叫 LLM，並穿插工具或函式呼叫及結構化輸出。在每一輪中，系統都會評估已取得的結果，決定是否完善查詢、按需要調用其他工具，並持續此循環，直至達成令人滿意的解決方案。
 
-這種迭代的「製造-檢查」操作風格旨在提升正確性、處理針對結構化數據庫（如NL2SQL）的格式錯誤查詢，並確保結果的平衡與高質量。系統不僅依靠精心設計的提示鏈，而是主動掌控推理過程。它能重寫失敗的查詢、選擇不同的檢索方法、整合多項工具——例如Azure AI Search的向量搜索、SQL資料庫或自訂API——在最終給出答案前，移除了過度複雜的編排框架。相反，透過一個相對簡單的「LLM調用→工具使用→LLM調用→…」循環過程，即可產出複雜且有據可依的輸出。
+這種迭代式的「製作者－檢查者」運作模式，旨在提升正確性、處理對結構化資料庫的格式錯誤查詢（例如 NL2SQL），並確保結果平衡且具高質素。系統不會只依賴精心設計的提示鏈，而是會主動掌控自身的推理過程。它可以重寫失敗的查詢、選擇不同的檢索方法，並整合多種工具——例如 Azure AI Search 中的向量搜尋、SQL 資料庫或自訂 API——然後才敲定答案。這樣便無需使用過於複雜的協調框架。相反，一個相對簡單的「LLM 呼叫 → 使用工具 → LLM 呼叫 → …」循環，就能產生精密且有根據的輸出。
 
-![Agentic RAG Core Loop](../../../translated_images/zh-MO/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+![代理式 RAG 核心循環](../../../translated_images/zh-MO/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
 ## 掌控推理過程
 
-系統「agentic」的獨特品質就在於其掌控推理過程的能力。傳統RAG實作往往依賴人工事先定義模型的路徑：列出需要檢索的內容及時間的思考鏈。
-但真正的agentic系統會在內部決定如何處理問題。它不只是執行腳本，而是根據所獲資訊的質量自主決定步驟順序。
-例如，若被要求制定產品上市策略，它不會僅依賴提示中明確列出的整個研究與決策流程，而是agentic模型自主決定：
+令系統具備「代理式」特點的關鍵，在於它能掌控自身的推理過程。傳統 RAG 實作通常依賴人類預先為模型定義路徑：以思維鏈說明要檢索甚麼，以及何時檢索。
+但真正具備代理能力的系統，會在內部決定如何處理問題。它不只是執行指令碼，而是根據找到的資訊質素，自主決定步驟順序。
+例如，如果要求它制定產品推出策略，它不會只依賴一個詳述整個研究和決策工作流程的提示。相反，代理式模型會獨立決定：
 
-1. 使用Bing Web Grounding檢索當前市場趨勢報告
-2. 利用Azure AI Search識別相關競爭對手數據
-3. 使用Azure SQL Database關聯歷史內部銷售指標
-4. 通過Azure OpenAI Service綜合發現，製定連貫策略
-5. 評估策略中存在的漏洞或不一致，如有必要進行新一輪檢索
-所有這些步驟——優化查詢、選擇來源、持續迭代直到「滿意」答案——均由模型自主決定，而非人工預寫腳本。
+1. 使用 Bing Web Grounding 檢索最新的市場趨勢報告
+2. 使用 Azure AI Search 找出相關的競爭對手資料。
+3.	使用 Azure SQL Database 比對內部歷史銷售指標。
+4. 透過 Azure OpenAI Service 協調，綜合調查結果並制定連貫的策略。
+5.	評估策略是否存在缺漏或不一致之處，並在必要時再次檢索。
+所有這些步驟——完善查詢、選擇來源，以及反覆迭代直至對答案「滿意」——均由模型決定，而非由人類預先編寫指令碼。
 
 ## 迭代循環、工具整合與記憶
 
-![Tool Integration Architecture](../../../translated_images/zh-MO/tool-integration.0f569710b5c17c10.webp)
+![工具整合架構](../../../translated_images/zh-MO/tool-integration.0f569710b5c17c10.webp)
 
-Agentic系統依賴循環互動模式：
+代理式系統依賴循環互動模式：
 
-- **初始調用：** 將用戶目標（即用戶提示）提供給LLM。
-- **工具調用：** 若模型發現資訊不足或指令含糊，會選擇工具或檢索方法——如向量資料庫查詢（例如Azure AI Search對私有數據的混合搜索）或結構化SQL調用——以收集更多上下文。
-- **評估與優化：** 在審查回傳數據後，模型決定資訊是否充足。若不足，會優化查詢、嘗試其他工具或調整策略。
-- **反覆至滿意：** 此循環持續進行，直到模型判定已獲足夠清晰度和證據，可給出最終且推理完善的回應。
-- **記憶與狀態：** 由於系統在多步驟中維持狀態和記憶，它能回想先前嘗試與結果，避免重複循環並作出更明智決策。
+- **初始呼叫：** 向 LLM 提交使用者的目標（即使用者提示）。
+- **調用工具：** 如果模型發現資訊不足或指示含糊，便會選擇工具或檢索方法——例如查詢向量資料庫（例如使用 Azure AI Search Hybrid search 搜尋私人資料），或執行結構化 SQL 呼叫——以收集更多背景資訊。
+- **評估與完善：** 檢視傳回的資料後，模型會判斷資訊是否足夠。如果不足，便會完善查詢、嘗試不同的工具，或調整處理方式。
+- **重複直至滿意：** 持續此循環，直至模型判斷已有足夠的清晰度和證據，可提供最終且有充分理據支持的回應。
+- **記憶與狀態：** 由於系統會在不同步驟間維持狀態和記憶，因此能記起之前的嘗試及其結果，避免重複循環，並在過程中作出更明智的決定。
 
-時間推移中，這形塑出一種不斷演進的理解力，使模型能駕馭複雜多步任務，而不需人為持續介入或重塑提示。
+長此以往，這會營造出理解不斷深化的感覺，讓模型能處理複雜的多步驟任務，而無需人類不斷介入或重新調整提示。
 
-## 處理失敗模式與自我修正
+## 處理失效模式並自我修正
 
-Agentic RAG的自主性還包含強健的自我修正機制。當系統遇到死胡同，如檢索出無關文件或遇到格式錯誤的查詢時，它能：
+代理式 RAG 的自主性亦包括強大的自我修正機制。當系統陷入困境——例如檢索到不相關文件或遇到格式錯誤的查詢——它可以：
 
-- **迭代與重新查詢：** 模型不會返回低價值的回應，而是嘗試新的搜索策略，重寫資料庫查詢，或查看替代資料集。
-- **使用診斷工具：** 系統可能調用額外功能，協助調試推理步驟或確認檢索數據的正確性。Azure AI Tracing等工具對增強可觀察性和監控至關重要。
-- **依賴人工監督：** 對高風險或多次失敗的情況，模型可能標記不確定性並請求人工指導。當人類提供修正反饋後，模型可在後續中吸收該經驗。
+- **反覆嘗試並重新查詢：** 模型不會提供價值偏低的回應，而是會嘗試新的搜尋策略、重寫資料庫查詢，或查看其他資料集。
+- **使用診斷工具：** 系統可能會調用其他函式，以協助偵錯其推理步驟，或確認所檢索資料的正確性。Azure AI Tracing 等工具對實現穩健的可觀測性和監控十分重要。
+- **由人類監督作為後備：** 對於高風險或屢次失敗的情況，模型可能會標示不確定性並請求人類指引。人類提供修正意見後，模型便可在日後應用所學。
 
-此迭代且動態的方法讓模型持續提升，確保它不僅是一次性的系統，而是在該會話中從錯誤中學習。
+這種迭代式動態方法讓模型得以持續改進，確保它不只是一次性的系統，還能從當次工作階段中的失誤汲取經驗。
 
-![Self Correction Mechanism](../../../translated_images/zh-MO/self-correction.da87f3783b7f174b.webp)
+![自我修正機制](../../../translated_images/zh-MO/self-correction.da87f3783b7f174b.webp)
 
-## 代理範疇界限
+## 自主性的界限
 
-儘管在任務中具自主性，Agentic RAG並不等同於人工通用智能。其「agentic」能力僅限於由人工開發人員提供的工具、數據源和政策。它無法自創工具或跨越已設置的領域邊界，而是專長於動態協調現有資源。
-與更高級AI形式的主要區別包括：
+儘管代理式 RAG 在任務範圍內具備自主性，但它並不等同於人工通用智能。其「代理式」能力僅限於人類開發者提供的工具、資料來源和政策。它不能自行創造工具，也不能超越既定的領域界限，而是擅長動態協調現有資源。
+與更先進的 AI 形式相比，主要差異包括：
 
-1. **領域專屬自主性：** Agentic RAG系統聚焦於在已知範疇內達成用戶定義目標，採用如查詢重寫或工具選擇等策略改善結果。
-2. **基礎設施依賴性：** 系統能力依賴開發人員整合的工具和數據，無人工介入無法突破這些邊界。
-3. **尊重守護措施：** 倫理指南、合規規範與業務政策極其重要。agent的自由度始終受到安全措施與監督機制的限制（希望如此？）
+1. **特定領域的自主性：** 代理式 RAG 系統專注於在已知領域內達成使用者定義的目標，並運用重寫查詢或選擇工具等策略改善結果。
+2. **依賴基礎架構：** 系統的能力取決於開發者整合的工具和資料。沒有人工介入，它無法超越這些界限。
+3. **遵守防護措施：** 道德指引、合規規則和業務政策仍然十分重要。代理的自由始終受到安全措施和監督機制約束（但願如此？）
 
-## 實際使用案例與價值
+## 實際應用案例與價值
 
-Agentic RAG在需要迭代精煉與準確性的場景中表現出色：
+代理式 RAG 擅長處理需要反覆完善及高精確度的情境：
 
-1. **以正確性為先的環境：** 在合規檢查、法規分析或法律研究中，agentic模型能反覆驗證事實、諮詢多重來源並重寫查詢，直到產出徹底審核的答案。
-2. **複雜數據庫交互：** 面對結構化數據且查詢常失敗或需要調整時，系統能自主使用Azure SQL或Microsoft Fabric OneLake優化查詢，確保最終檢索結果符合用戶意圖。
-3. **長工作流程：** 長時間執行的會話隨著新資訊出現而演變。Agentic RAG能持續融合新數據，隨著對問題域的加深理解調整策略。
+1. **以正確性為先的環境：** 在合規檢查、監管分析或法律研究中，代理式模型可以反覆核實事實、查閱多個來源，並重寫查詢，直至產出經過全面審核的答案。
+2. **複雜的資料庫互動：** 處理結構化資料時，查詢可能經常失敗或需要調整，系統可使用 Azure SQL 或 Microsoft Fabric OneLake 自主完善查詢，確保最終檢索結果符合使用者意圖。
+3. **延伸工作流程：** 隨着新資訊出現，長時間執行的工作階段可能會不斷演變。代理式 RAG 能持續納入新資料，並隨着對問題領域的了解加深而調整策略。
 
-## 治理、透明度與信任
+## 管治、透明度與信任
 
-隨著這些系統在推理上的自主性提升，治理與透明度變得關鍵：
+隨着這些系統在推理方面變得更加自主，管治和透明度至關重要：
 
-- **可解釋推理：** 模型能提供查詢記錄、諮詢過的來源和推理步驟的審計軌跡。Azure AI Content Safety與Azure AI Tracing / GenAIOps等工具有助於維持透明度並降低風險。
-- **偏差控制與平衡檢索：** 開發者可以調整檢索策略，確保考慮平衡且具代表性的數據來源，並定期使用自訂模型在Azure Machine Learning環境中審核輸出，偵測偏差或失衡模式。
-- **人工監督與合規：** 對於敏感任務，人工審查依然必不可少。Agentic RAG不取代人在高風險決策中的判斷，而是透過提供更徹底審核的選項來輔助。
+- **可解釋的推理：** 模型可以提供查詢記錄、曾查閱的來源，以及得出結論時採取的推理步驟。Azure AI Content Safety 和 Azure AI Tracing / GenAIOps 等工具，有助維持透明度並降低風險。
+- **偏差控制與平衡檢索：** 開發者可以調整檢索策略，確保納入平衡且具代表性的資料來源，並定期審核輸出，以偵測偏差或傾斜模式；使用 Azure Machine Learning 的先進資料科學機構亦可使用自訂模型。
+- **人類監督與合規：** 對於敏感任務，人類審查仍然不可或缺。代理式 RAG 不會取代人類在高風險決策中的判斷，而是透過提供經過更全面審核的選項來輔助判斷。
 
-有能提供行為清晰記錄的工具至關重要。缺少這些，調試多步流程將非常困難。以下為Literal AI（Chainlit背後公司）提供的代理運行範例：
+擁有能清楚記錄操作的工具至關重要。沒有這些工具，偵錯多步驟流程會非常困難。以下是 Literal AI（Chainlit 背後的公司）提供的 Agent 執行範例：
 
-![AgentRunExample](../../../translated_images/zh-MO/AgentRunExample.471a94bc40cbdc0c.webp)
+![Agent 執行範例](../../../translated_images/zh-MO/AgentRunExample.471a94bc40cbdc0c.webp)
 
 ## 結論
 
-Agentic RAG代表了AI系統處理複雜、數據密集任務的自然演進。透過採用循環互動模式、自主選擇工具並持續優化查詢直到達成高品質結果，系統超越了靜態依提示執行，成為更具適應性、情境感知的決策者。雖仍受限於人為定義的基礎設施與道德指引，這些agentic能力讓企業和終端用戶獲得更豐富、更動態、也更實用的AI互動體驗。
+代理式 RAG 代表 AI 系統處理複雜且資料密集型任務的一種自然演進。透過採用循環互動模式、自主選擇工具，並不斷完善查詢直至取得高質素結果，系統得以超越靜態地遵循提示，成為更具適應力且了解背景資訊的決策者。儘管仍受人類定義的基礎架構和道德指引所限制，這些代理式能力仍能為企業和終端使用者帶來更豐富、更靈活，並且最終更實用的 AI 互動。
 
-### 對Agentic RAG有更多問題嗎？
+### 對代理式 RAG 還有更多疑問？
 
-加入[Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學員交流，參加辦公時間，並解答您的AI代理問題。
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學習者交流、參加辦公時間，並獲得有關 AI Agents 的問題解答。
 
-## 額外資源
+## 其他資源
 
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">使用Azure OpenAI服務實作檢索增強生成（RAG）：學習如何與Azure OpenAI服務一起使用您自己的數據。本Microsoft Learn模組提供實作RAG的全面指南</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">使用Microsoft Foundry評估生成式AI應用：本文涵蓋公開資料集上模型的評估與比較，包括Agentic AI應用和RAG架構</a>
-- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">什麼是Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG：基於代理的檢索增強生成完整指南 – generation RAG新聞</a>
-
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG：透過查詢重構和自我查詢加速你的 RAG！Hugging Face 開源 AI 食譜</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">向 RAG 添加代理層</a>
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">使用 Azure OpenAI Service 實作檢索增強生成（RAG）：了解如何在 Azure OpenAI Service 中使用自己的資料。此 Microsoft Learn 模組提供實作 RAG 的全面指南</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Microsoft Foundry 中的評估與可觀測性</a>
+- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">甚麼是代理式 RAG | Weaviate</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">代理式 RAG：基於代理的檢索增強生成完整指南 – generation RAG 最新消息</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">代理式 RAG：透過查詢改寫及自我查詢，全面提升 RAG 效能! Hugging Face 開源 AI 食譜</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">為 RAG 加入代理式層</a>
 - <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">知識助理的未來：Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">如何建立代理式 RAG 系統</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">使用 Microsoft Foundry 代理服務擴展你的 AI 代理</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">如何建構代理式 RAG 系統</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">使用 Microsoft Foundry Agent Service 擴展 AI 代理</a>
 
 ### 學術論文
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 自我精煉：帶有自我反饋的迭代精煉</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 反思：帶有語言強化學習的語言代理</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC：大型語言模型可通過工具互動批評自我糾正</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 代理檢索增強生成：代理式 RAG 調查</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine：透過自我反饋進行迭代改進</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion：運用語言反饋強化學習的語言代理</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC：大型語言模型可透過工具互動式批判自行糾錯</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 代理式檢索增強生成：代理式 RAG 調查</a>
 
-## 簡易測試此代理（可選）
+## 對此代理進行冒煙測試 (可選)
 
-在你學會如何在 [Lesson 16](../16-deploying-scalable-agents/README.md) 中部署代理後，可以使用 [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) 對本課的 `TravelRAGAgent` 進行簡易測試，檢查其回答是否依據知識庫。請參閱 [`tests/README.md`](../tests/README.md) 瞭解如何運行測試。
+在您學會於 [第 16 課](../16-deploying-scalable-agents/README.md)中部署代理後，您可以對本課的 `TravelRAGAgent` ——檢查其回答是否始終以知識庫為依據——，並透過 [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json)以及 [`tests/README.md`](../tests/README.md) 以了解如何執行。
 
 ## 上一課
 
@@ -148,7 +149,7 @@ Agentic RAG代表了AI系統處理複雜、數據密集任務的自然演進。�
 
 ## 下一課
 
-[建立可信賴的 AI 代理](../06-building-trustworthy-agents/README.md)
+[建構可信賴的 AI 代理](../06-building-trustworthy-agents/README.md)
 
 ---
 

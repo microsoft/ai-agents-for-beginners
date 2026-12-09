@@ -1,36 +1,37 @@
-# 🎯 الگوهای برنامه‌ریزی و طراحی با Azure OpenAI (API پاسخ‌ها) (.NET)
+# 🎯 الگوهای برنامه‌ریزی و طراحی با Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 اهداف یادگیری
 
-این دفترچه یادداشت الگوهای برنامه‌ریزی و طراحی در سطح سازمانی برای ساخت عوامل هوشمند با استفاده از چارچوب Agent مایکروسافت در .NET با Azure OpenAI (API پاسخ‌ها) را نشان می‌دهد. شما یاد خواهید گرفت چگونه عواملی بسازید که بتوانند مسائل پیچیده را تجزیه‌ و تحلیل کنند، راه‌حل‌های چندمرحله‌ای برنامه‌ریزی کنند و گردش‌کارهای پیشرفته را با ویژگی‌های سازمانی .NET اجرا کنند.
+این دفترچه، الگوهای برنامه‌ریزی و طراحی در سطح سازمانی را برای ساخت عامل‌های هوشمند با استفاده از Microsoft Agent Framework در .NET و Microsoft Foundry (Responses API) نشان می‌دهد. یاد می‌گیرید عامل‌هایی بسازید که بتوانند مسئله‌های پیچیده را به اجزای کوچک‌تر تقسیم کنند، راه‌حل‌های چندمرحله‌ای را برنامه‌ریزی کنند و گردش‌کارهای پیچیده را با قابلیت‌های سازمانی .NET اجرا کنند.
 
-## ⚙️ پیش‌نیازها و تنظیمات
+## ⚙️ پیش‌نیازها و راه‌اندازی
+
+عامل‌های این نمونه درون‌فرایندی اجرا می‌شوند. آن‌ها برای استنتاج مدل، API پروژه Responses را فراخوانی می‌کنند؛ این عامل‌ها نسخه‌های ثبت‌شدهٔ عامل در Foundry نیستند. بسته‌های SDK تثبیت‌شده برخی از انواع Responses و ابزارها را آزمایشی علامت‌گذاری می‌کنند؛ نمونه‌ها برای این تشخیص‌ها به‌صراحت ثبت‌نام می‌کنند.
 
 **محیط توسعه:**
-- SDK نسخه 9.0 یا بالاتر برای .NET
-- Visual Studio 2022 یا VS Code با افزونه C#
-- یک اشتراک Azure با یک منبع Azure OpenAI و یک استقرار مدل
-- Azure CLI — وارد شوید با `az login`
+- ‏.NET 10 SDK یا بالاتر
+- ‏Visual Studio با پشتیبانی از .NET 10 یا VS Code به‌همراه افزونهٔ C#
+- اشتراک Azure با پروژهٔ Microsoft Foundry و استقرار مدل سازگار با Responses
+- ‏Azure CLI — با `az login` وارد شوید
 
-**وابستگی‌های موردنیاز:**
+**وابستگی‌های لازم:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**تنظیمات محیط (.env):**
+**پیکربندی محیط (فایل .env):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## اجرای کد
 
-این درس شامل پیاده‌سازی برنامه تک فایلی .NET است. برای اجرای آن:
+این درس شامل پیاده‌سازی برنامهٔ تک‌فایلی .NET است. برای اجرای آن:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -48,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## پیاده‌سازی کد
 
-پیاده‌سازی کامل در `07-dotnet-agent-framework.cs` موجود است که نشان می‌دهد:
+پیاده‌سازی کامل در `07-dotnet-agent-framework.cs` موجود است و موارد زیر را نشان می‌دهد:
 
-- بارگذاری تنظیمات محیطی با DotNetEnv
-- پیکربندی کلاینت Azure OpenAI و ساخت یک عامل هوش مصنوعی با `GetChatClient().AsAIAgent()`
-- تعریف مدل‌های داده ساختاریافته (Plan و TravelPlan) با سریال‌سازی JSON
-- ساخت عامل هوش مصنوعی با خروجی ساختاریافته با استفاده از طرح JSON
-- اجرای درخواست‌های برنامه‌ریزی با پاسخ‌های نوع‌امن
+- بارگذاری پیکربندی محیط با DotNetEnv
+- پیکربندی کلاینت Microsoft Foundry و ایجاد عامل هوش مصنوعی با استفاده از `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- تعریف مدل‌های دادهٔ ساختاریافته (Plan و TravelPlan) با سریال‌سازی JSON
+- ایجاد عامل هوش مصنوعی با خروجی ساختاریافته و استفاده از شِمای JSON
+- اجرای درخواست‌های برنامه‌ریزی با پاسخ‌های ایمن از نظر نوع
 
 ## مفاهیم کلیدی
 
-### برنامه‌ریزی ساختاریافته با مدل‌های نوع‌امن
+### برنامه‌ریزی ساختاریافته با مدل‌های ایمن از نظر نوع
 
-عامل از کلاس‌های C# برای تعریف ساختار خروجی برنامه‌ریزی استفاده می‌کند:
+عامل از کلاس‌های C# برای تعریف ساختار خروجی‌های برنامه‌ریزی استفاده می‌کند:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### طرح JSON برای خروجی‌های ساختاریافته
+### شِمای JSON برای خروجی‌های ساختاریافته
 
-عامل برای بازگشت پاسخ‌هایی مطابق با طرح TravelPlan پیکربندی شده است:
+عامل طوری پیکربندی شده است که پاسخ‌هایی مطابق با شِمای TravelPlan برگرداند:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,7 +95,10 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
@@ -103,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### دستورالعمل‌های عامل برنامه‌ریز
 
-برنامه‌ریز دستورالعمل‌های تعیین مسیر خود را از طریق `ChatOptions.Instructions` دریافت می‌کند و از آنها برای تخصیص زیرکارها به عوامل فهرست‌شده زیر استفاده می‌کند.
+برنامه‌ریز دستورالعمل‌های مسیریابی خود را از طریق `ChatOptions.Instructions` دریافت می‌کند و از آن‌ها برای واگذاری زیروظیفه‌ها به عامل‌های فهرست‌شده در ادامه استفاده می‌کند.
 
-- FlightBooking: برای رزرو پروازها و ارائه اطلاعات پرواز
-- HotelBooking: برای رزرو هتل‌ها و ارائه اطلاعات هتل
-- CarRental: برای رزرو خودرو و ارائه اطلاعات اجاره خودرو
-- ActivitiesBooking: برای رزرو فعالیت‌ها و ارائه اطلاعات فعالیت‌ها
-- DestinationInfo: برای ارائه اطلاعات درباره مقاصد
+- FlightBooking: برای رزرو پرواز و ارائهٔ اطلاعات پرواز
+- HotelBooking: برای رزرو هتل و ارائهٔ اطلاعات هتل
+- CarRental: برای رزرو خودرو و ارائهٔ اطلاعات اجارهٔ خودرو
+- ActivitiesBooking: برای رزرو فعالیت‌ها و ارائهٔ اطلاعات مربوط به فعالیت‌ها
+- DestinationInfo: برای ارائهٔ اطلاعات دربارهٔ مقصدها
 - DefaultAgent: برای رسیدگی به درخواست‌های عمومی
 
 ## خروجی مورد انتظار
 
-وقتی عامل را با درخواست برنامه‌ریزی سفر اجرا کنید، درخواست را تحلیل می‌کند و یک برنامه ساختاریافته با تخصیص وظایف مناسب به عوامل تخصصی تولید می‌کند، که به فرمت JSON مطابق با طرح TravelPlan است.
+وقتی عامل را با یک درخواست برنامه‌ریزی سفر اجرا می‌کنید، درخواست را تحلیل می‌کند و طرحی ساختاریافته با واگذاری مناسب وظایف به عامل‌های تخصصی تولید می‌کند که به‌شکل JSON و مطابق با شِمای TravelPlan قالب‌بندی شده است.
 
 ---
 

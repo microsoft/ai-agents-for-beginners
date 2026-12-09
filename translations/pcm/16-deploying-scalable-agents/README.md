@@ -1,90 +1,92 @@
-# Deploying Scalable Agents wit Microsoft Foundry
+# How to Deploy Agents Wey Fit Scale with Microsoft Foundry
 
-![Deploying Scalable Agents](../../../translated_images/pcm/lesson-16-thumbnail.d78cace536bc5d50.webp)
+![Agents Wey Fit Scale](../../../translated_images/pcm/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Up to dis point for di course you don build agents wey dey run for your laptop, inside one notebook, wey `az login` and small small environment variables dey drive. Na di correct way be dis to learn. But e no be di correct way to run agent wey thousands customers dey depend on for 3 a.m.
+Up reach this point for the course, you don build agents wey dey run for your laptop, inside notebook, and `az login` plus small number of environment variables dey control am. Na correct way to learn be that. But e no be correct way to run agent wey thousands of customers depend on am for 3 a.m.
 
-Dis lesson na about di gap wey dey between "e dey work for my machine" and "e dey work well well, reliable and cheap, for production." We go close dat gap using **Microsoft Foundry** and **Microsoft Foundry Agent Service**, and we go do am by building real customer support agent wey get tools, retrieval, memory, evaluation, and monitoring.
+This lesson na about the gap between "e dey work for my machine" and "e dey work well and no cost too much for production." We go close that gap with **Microsoft Foundry** and **Microsoft Foundry Agent Service**, as we build real customer support agent wey get tools, retrieval, memory, evaluation, and monitoring.
 
 ## Introduction
 
-Dis lesson go talk about:
+This lesson go cover:
 
-- Di difference between **prototype agent** and **deployed agent**, and why di change dey mostly about everything *around* di model.
+- The difference between **prototype agent** and **deployed agent**, and why the change mostly concern everything *wey surround* the model.
 - **Deployment patterns** for agents: client-hosted, service-hosted (Hosted Agents), and workflow-orchestrated.
-- Di **agent lifecycle** for Microsoft Foundry — create, version, deploy, evaluate, observe, retire.
+- The **agent lifecycle** for Microsoft Foundry — create, version, deploy, evaluate, observe, retire.
 - **Scaling strategies**: model routing, caching, concurrency, and stateless design.
-- **Observability** wit OpenTelemetry and Foundry tracing.
+- **Observability** with OpenTelemetry and Foundry tracing.
 - **Cost optimisation** through model selection, routing, and evaluation gates.
-- **Enterprise considerations**: governance, human approval, and running MCP servers safely for production.
+- **Enterprise considerations**: governance, human approval, and how to run MCP servers safely for production.
 
-## Learning Goals
+## Wetin You Go Learn
 
-After you finish dis lesson, you go sabi how to:
+After you finish this lesson, you go sabi how to:
 
-- Choose di correct deployment pattern for one agent workload.
-- Deploy agent to di Microsoft Foundry Agent Service so e fit get version, governance, and observability.
-- Instrument agent for tracing and connect evaluation pipeline wey dey run before every release.
-- Use model routing and caching to control latency and cost as you scale.
-- Add human approval gate for actions wey get high risk and connect MCP server inside production-safe way.
+- Choose the correct deployment pattern for the agent workload wey you get.
+- Deploy agent to Microsoft Foundry Agent Service so e get version control, governance, and observability.
+- Instrument agent for tracing and connect evaluation pipeline wey go run before every release.
+- Use model routing and caching to control latency and cost when e dey scale.
+- Add human approval gate for high-risk actions and connect MCP server in production-safe way.
 
-## Prerequisites
+## Wetin You Need Before You Start
 
-Dis lesson dey assume say you don finish di earlier lessons and you sabi:
+This lesson expect say you don finish the earlier lessons and you dey comfortable with:
 
-- Build agents with [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lesson 14).
+- Building agents with the [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lesson 14).
 - [Tool Use](../04-tool-use/README.md) (Lesson 4) and [Agentic RAG](../05-agentic-rag/README.md) (Lesson 5).
 - [Agent Memory](../13-agent-memory/README.md) (Lesson 13) and [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (Lesson 11).
-- [Observability and Evaluation](../10-ai-agents-production/README.md) (Lesson 10) — dis lesson just dey build directly on top.
+- [Observability and Evaluation](../10-ai-agents-production/README.md) (Lesson 10) — this lesson build directly on top of am.
 
 You go also need:
 
-- One **Azure subscription** and one **Microsoft Foundry project** wey get at least one deployed chat model.
-- The **Azure CLI** authenticated (`az login`).
-- Python 3.12+ and di packages wey dey di repository [`requirements.txt`](../../../requirements.txt).
+- **Azure subscription** and **Microsoft Foundry project** wey get at least one deployed chat model.
+- **Azure CLI** wey don sign in to the project's directory, with **Foundry User** role for the project. Follow the [course setup and sign-in checks](../00-course-setup/README.md#verify-your-setup).
+- Python 3.12+ and the packages wey dey inside repository [`requirements.txt`](../../../requirements.txt).
 
-## From Prototype to Production: Wetin Actually Change
+One deployment and the in-memory policy data go do for the whole notebook. If you wan test two routing tiers, set `AZURE_AI_SMALL_MODEL` and `AZURE_AI_LARGE_MODEL` to deployment names wey really dey for the same project. For optional Azure AI Search, provide both `AZURE_SEARCH_SERVICE_ENDPOINT` and read-only query key for `AZURE_SEARCH_API_KEY`. The existing index (`contoso-policies`, or `AZURE_SEARCH_INDEX_NAME`) must get policy text wey people fit search, and return am inside a retrievable `content` field. The notebook dey query the index; e no dey create or put data inside am.
 
-Prototype agent and production agent get di same core loop — reason, call tools, respond. Wetin change na everything wey dey wrap dat loop. Di model fit be like 20% of production agent; di other 80% na di operational skeleton.
+## From Prototype to Production: Wetin Really Change
 
-| Concern | Prototype | Production |
+Prototype agent and production agent get the same main loop — reason, call tools, respond. Wetin change na everything wey surround that loop. The model fit make up maybe 20% of production agent; the other 80% na the operational framework.
+
+| Matter | Prototype | Production |
 | --- | --- | --- |
-| **Hosting** | E dey run inside your notebook | E dey run as hosted service, versioned and rolled out |
-| **Identity** | Your `az login` token | Managed identity wit scoped RBAC |
-| **State** | In-memory, e go lost if e restart | Externalised (thread store, memory service) |
-| **Failure** | You dey see di traceback | Retries, fallbacks, dead-letter, alerts |
-| **Cost** | "Na small cents" | Tracked per request, routed, cached, budgeted |
-| **Quality** | You dey eyeball output | E dey evaluated automatically before every release |
+| **Hosting** | E dey run for your notebook | E dey run as hosted service, with version control and rollout |
+| **Identity** | Your `az login` token | Managed identity with scoped RBAC |
+| **State** | In-memory, e dey lost when restart happen | Externalised (thread store, memory service) |
+| **Failure** | You dey see the traceback | Retries, fallbacks, dead-letter, alerts |
+| **Cost** | "Na few cents" | Dem dey track am for each request, route am, cache am, and set budget |
+| **Quality** | You dey check the output yourself | Dem dey evaluate am automatically before every release |
 | **Trust** | You dey approve every action | Policy + human-in-the-loop for risky actions |
 
-Keep dis table for mind. Every section wey dey below na one from dis rows.
+Keep this table for mind. Every section wey follow connect to one of these rows.
 
 ## Agent Deployment Patterns
 
-Three patterns dey wey you go dey use, plenty time for combination.
+You go use three patterns, and plenty times you go combine dem.
 
-Before you choose production runtime, compare [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-kain-dem-for-eye). Choose Foundry prompt agent if model, instructions, and tools dey enough, or hosted agent if you need your own framework, state, middleware, or multi-agent orchestration. Prompt agent wey get Microsoft Copilot harness (preview) fit add managed multi-step file, tool, and skill work, but Microsoft no recommend dis preview for production workloads. Di harness na runtime choice for prompt agent, no be separate agent type.
+Before you choose production runtime, compare [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Choose Foundry prompt agent if model, instructions, and tools go do, or hosted agent if you need your own framework, state, middleware, or multi-agent orchestration. Prompt agent with Microsoft Copilot harness (preview) add managed multi-step file, tool, and skill work, but Microsoft no dey recommend this preview for production workloads. The harness na runtime choice for prompt agent, e no be separate agent type.
 
 ### 1. Client-Hosted Agents
 
-Di agent object dey inside *your* application process. Your code dey call di model provider directly; di reasoning loop dey run inside your service. Na wetin every previous lesson don do be dis.
+The agent object dey inside *your* application process. Your code dey call the model provider directly; the reasoning loop dey run for your service. Na so all the previous lessons do am.
 
-- **Use am when** you need full control over di loop, custom middleware, or if you dey embed di agent inside existing backend.
-- **Trade-off**: you go maintain scaling, state, and resilience by yourself.
+- **Use am when** you need full control over the loop, custom middleware, or you dey put the agent inside existing backend.
+- **Trade-off**: na you go manage scaling, state, and resilience yourself.
 
 ### 2. Hosted Agents (Foundry Agent Service)
 
-Pack your own agent code and framework inside container. Your code dey own di reasoning loop and orchestration; Foundry dey run di container and provide endpoint, identity, scaling, and observability. Dis one different from prompt agent, where Foundry still dey own orchestration.
+Package your own agent code and framework inside container. Your code dey manage the reasoning loop and orchestration; Foundry dey run the container and provide endpoint, identity, scaling, and observability. E different from prompt agent, where Foundry dey also manage orchestration.
 
-- **Use am when** you need your own framework, state, middleware, or multi-agent orchestration wit Foundry-managed hosting.
-- **Trade-off**: you still dey maintain your agent logic and dependencies, even though Foundry dey manage hosting.
+- **Use am when** you need your own framework, state, middleware, or multi-agent orchestration with hosting wey Foundry dey manage.
+- **Trade-off**: you still need maintain your agent logic and dependencies, even though na Foundry dey manage the hosting.
 
 ### 3. Agent Workflows
 
-Plenty agents (and tools) dey join as graph wit explicit control flow — sequential steps, branching, human approval nodes, and checkpoint wey fit pause and resume. Dis na Microsoft Agent Framework **Workflows** ability wey dem apply for deployment scale.
+Dem dey arrange multiple agents (and tools) inside graph with clear control flow — steps wey follow one another, branches, human approval nodes, and durable checkpoints wey fit pause and continue later. Na Microsoft Agent Framework **Workflows** ability wey dem use at deployment scale.
 
-- **Use am when** single task dey span several specialised agents or e need approval step for middle.
-- **Trade-off**: more moving parts; need orchestration-level observability.
+- **Use am when** one task pass through several specialised agents or need approval step for the middle.
+- **Trade-off**: more moving parts; e need observability for orchestration level.
 
 ```mermaid
 flowchart TB
@@ -103,9 +105,9 @@ flowchart TB
     end
 ```
 
-## The Agent Lifecycle on Microsoft Foundry
+## The Agent Lifecycle for Microsoft Foundry
 
-Deploying agent no be one-time `push`. E be loop, e be like software release cycle because na wetin e be.
+Deploying agent no be one-time `push`. Na loop, and e dey look like software release cycle because na exactly wetin e be.
 
 ```mermaid
 flowchart LR
@@ -119,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Di main idea, wey we carry come from [Lesson 10](../10-ai-agents-production/README.md): **offline evaluation na gate, no be afterthought.** New agent version no go ship if e no pass your evaluation thresholds. Online observability dey feed real-world failures back into your offline test set. Na di full loop be dat.
+The main idea, wey we carry from [Lesson 10](../10-ai-agents-production/README.md): **offline evaluation na gate, no be afterthought.** New agent version no go ship unless e pass your evaluation thresholds. Online observability go then send real-world failures back to your offline test set. Na the whole loop be that.
 
-## Scaling Strategies
+## Strategies to Make Am Scale
 
-Scaling agent na different tin from scaling stateless web API, becos each request fit trigger many expensive model and tool calls. Four technique dey carry most load.
+Scaling agent different from scaling stateless web API, because each request fit cause several expensive model and tool calls. Four techniques dey do most of the work.
 
-**Stateless request handling.** No keep per-user state for your process memory. Persist conversation threads for Foundry thread store or memory service so any instance fit handle any request. Na dat one dey allow you scale horizontally — add instances, no need sticky sessions.
+**Handle requests without state.** No keep per-user state for your process memory. Save conversation threads for Foundry thread store or memory service so any instance fit handle any request. Na this one dey let you scale horizontally — add instances, no sticky sessions.
 
-**Model routing.** No every request need your most powerful (and most expensive) model. Route simple requests — intent classification, short factual answers — go small, fast model, keep large model for real reasoning. Foundry's **Model Router** fit do dis for you, or you fit build lightweight classifier yourself. You go build di DIY version for di lab.
+**Model routing.** No be every request need your most capable (and most expensive) model. Send simple requests — intent classification, short factual answers — to small, fast model, and keep the large model for real reasoning. Foundry's **Model Router** fit do this for you, or you fit build simple classifier yourself. You go build the DIY version for the lab.
 
-**Response caching.** Many support questions na near-duplicate ("how I go reset my password?"). Cache answers to common questions, serve dem without making model call. Even small cache hit rate fit reduce cost and latency well well.
+**Response caching.** Plenty support questions dey almost the same ("how I go reset my password?"). Cache answers for common questions and serve dem without calling the model at all. Even small cache hit rate fit reduce cost and latency well.
 
-**Concurrency and backpressure.** Model providers get rate limits. Limit your concurrency, use retries with exponential backoff, and fail gracefully (queued "we dey on am" response better pass 500 error).
+**Concurrency and backpressure.** Model providers get rate limits. Put limit on your concurrency, use retries with exponential backoff, and fail gently (queued "we dey work on am" response better pass 500).
 
 ```mermaid
 flowchart LR
@@ -145,13 +147,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## Observability in Production
+## Observability for Production
 
-You no fit operate wetin you no fit see. As lesson 10 talk, Microsoft Agent Framework dey emit **OpenTelemetry** traces natively — every model call, tool call, and orchestration step turn to span. For production you export those spans go Microsoft Foundry (or any OTel-compatible backend) so you fit:
+You no fit manage wetin you no fit see. As we discuss for Lesson 10, Microsoft Agent Framework dey emit **OpenTelemetry** traces by default — every model call, tool invocation, and orchestration step go become span. For production, you go export those spans to Microsoft Foundry (or any OTel-compatible backend) so you fit:
 
-- Trace one customer complaint end-to-end across every model and tool call.
-- Watch p50/p95 latency and cost per request over time.
-- Alert on error-rate spikes and cost anomalies before your users (or your finance team) see am.
+- Trace one customer complaint from beginning to end, across every model and tool call.
+- Watch p50/p95 latency and cost for each request as time dey pass.
+- Get alert for error-rate increase and strange cost before your users (or finance team) notice am.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -164,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Attributes like `customer.tier` and `routed.model` na wetin fit turn wall of traces into answerable questions ("are enterprise customers dey routed to small model too much?").
+Attributes like `customer.tier` and `routed.model` na wetin turn plenty traces into questions wey you fit answer ("enterprise customers dey get sent to the small model too often?").
 
-## Cost Optimisation
+## How to Reduce Cost
 
-Cost for production agents dey dominated by tokens. Three levels dey, ordered by impact:
+Tokens na the main thing wey dey drive cost for production agents. Three ways to control am, from biggest effect to smallest:
 
-1. **Right-size di model.** Small model wey pass your evaluation gate na usually cheaper pass large one wey also pass. Use evaluation to *prove* small model good enough instead of just choosing biggest model out of caution.
-2. **Route by complexity.** Like I talk — pay for big-model only for requests wey need big model reasoning.
-3. **Cache aggressively.** Di cheapest model call na di one wey you no make at all.
+1. **Choose model wey fit the job.** Small model wey pass your evaluation gate almost always cost less than large model wey also pass. Use evaluation to *prove* say small model dey good enough instead of choosing the biggest model because you dey fear.
+2. **Route according to complexity.** As we talk above — pay large-model price only for requests wey need large-model reasoning.
+3. **Cache plenty.** The model call wey cost the least na the one wey you no make at all.
 
-Evaluation gates and cost control na same discipline from two sides: evaluation dey tell you *quality floor*, routing and caching dey try keep your cost near dat floor.
+Evaluation gates and cost control na the same discipline wey you dey look from two sides: evaluation tell you the *minimum quality*, routing and caching keep you as close as possible to the *cost* of that minimum.
 
-## Enterprise Deployment Considerations
+## Things to Consider for Enterprise Deployment
 
-**Governance.** Hosted Agents inherit Foundry's RBAC, content safety, and audit logging. Give each agent managed identity with least privilege e need — read-only access to knowledge base, scoped access to ticketing API, nothing more.
+**Governance.** Hosted Agents inherit Foundry's RBAC, content safety, and audit logging. Give each agent managed identity with only the permissions wey e need — read-only access to knowledge base, limited access to ticketing API, nothing else.
 
-**Human-in-the-loop.** Some actions too important to automate direct — like refund, delete account, escalate to legal team. Microsoft Agent Framework support **approval-required** tools: agent go suggest action, execution go pause, human fit approve or reject, workflow go resume. You see primitive for [Lesson 6](../06-building-trustworthy-agents/README.md); here na where you deploy am.
+**Human-in-the-loop.** Some actions get too much consequence to automate straight — issue refund, delete account, send matter to legal team. Microsoft Agent Framework support **approval-required** tools: agent suggest the action, execution pause, human approve or reject am, and the workflow continue. You see the basic part for [Lesson 6](../06-building-trustworthy-agents/README.md); here you go deploy am.
 
-**MCP in production.** [MCP](../11-agentic-protocols/README.md) let your agent use external tools through standard interface. For production, treat every MCP server as untrusted boundary: pin server version, run am with scoped identity, validate outputs, and never expose secrets to am. MCP server na dependency, and dependencies dey patched, audited, and rate-limited.
+**MCP for production.** [MCP](../11-agentic-protocols/README.md) let your agent use external tools through standard interface. For production, treat every MCP server as boundary wey you no trust: lock the server version, run am with limited identity, check the output, and no ever show am secrets. MCP server na dependency, and people dey patch, audit, and rate-limit dependencies.
 
 ```mermaid
 flowchart TB
@@ -207,24 +209,24 @@ flowchart TB
     end
 ```
 
-Those three diagrams — development, deployment, runtime — na di same agent for three different life stages. Di lab wey dey follow go guide you build am.
+Those three diagrams — development, deployment, runtime — na the same agent for three stages of its life. The lab wey follow go show you how to build am.
 
-## Hands-On Lab: Production-Ready Customer Support Agent
+## Hands-On Lab: Build Customer Support Agent Wey Ready for Production
 
-Open [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) and work am from start to finish. You go build **Contoso customer support agent** wit every production concern connect:
+Open [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) and follow am from start reach end. You go put together **Contoso customer support agent** with every production concern connected:
 
 1. **Tool calling** — check order status and open support tickets.
-2. **RAG** — answer policy questions from knowledge base (Azure AI Search, wit in-memory fallback so notebook fit run without Search resource).
-3. **Memory** — remember customer across conversation turns.
-4. **Model routing** — complexity classifier dey route each request to small or big model.
-5. **Response caching** — repeat questions dey served from cache.
-6. **Human approval** — refunds wey pass threshold go pause for human sign-off.
-7. **Evaluation pipeline** — small offline test set dey score agent and act as release gate.
+2. **RAG** — answer policy questions from knowledge base (Azure AI Search, with in-memory fallback so notebook fit run without Search resource).
+3. **Memory** — remember the customer across different turns of conversation.
+4. **Model routing** — complexity classifier send each request to small or large model.
+5. **Response caching** — serve repeated questions from cache.
+6. **Human approval** — refunds wey pass a threshold go pause for human approval.
+7. **Evaluation pipeline** — small offline test set score the agent and act as release gate.
 8. **Observability** — OpenTelemetry tracing around every request.
 
 ### Walkthrough
 
-Notebook organize so every production concern na self-contained, runnable section. Di core na di routing-plus-caching request handler:
+Dem arrange the notebook so every production concern get its own section wey fit run. The main part na the request handler wey combine routing and caching:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -247,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Di evaluation gate wey dey guard release look like dis:
+This na how the evaluation gate wey protect release go look:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -261,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Read every line — notebook keep primitives small so nothing dey hide behind framework call.
+Read every line — the notebook keep the basic parts deliberately small so no framework call go hide anything.
 
-## Validating Deployed Agent wit Smoke Tests
+## How to Check Deployed Agent with Smoke Tests
 
-Di evaluation gate wey I talk before dey run *offline* against your agent object. Once agent deploy as Hosted Agent, you need one more, cheap check: **deployed endpoint really dey answer?**
+The evaluation gate above dey run *offline* against your agent object. After you deploy the agent as Hosted Agent, you need one more check wey cost even less: **the deployed endpoint really dey answer?**
 
-Deploying "successfully" just mean say control plane accept di definition — e no mean agent dey respond. Missing dependency, bad model routing, or expired connection fit cause green deployment wey no return anything. **Smoke test** fit catch dat one quick quick, on every deploy, no need full evaluation cost.
+Deploy am "successfully" na only proof say control plane don accept the definition — e no prove say agent dey respond. Missing dependency, bad model routing, or expired connection fit make deployment show green but e no return anything. **Smoke test** dey catch this within seconds, for every deploy, without the cost of full evaluation.
 
-Dis repository get ready-to-use smoke-test pipeline wey build on top of [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
+This repository get smoke-test pipeline wey you fit use straight away, built on the [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
 
-- **Catalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) get prompts and assertions for Contoso support agent (grounded policy answers, order lookup, staying on-topic, and multi-turn thread continuity). Catalogs for other lessons' agents dey for di side — see [`tests/README.md`](../tests/README.md).
-- **Workflow** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) dey login wit Azure OIDC and e dey POST each prompt go agent Responses endpoint, if any assertion miss, e go fail di job.
+- **Catalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) get prompts and assertions for the Contoso support agent (correct answers wey policy back up, order lookup, staying on-topic, and continuity across multi-turn threads). Catalogs for agents from other lessons dey beside am — see [`tests/README.md`](../tests/README.md).
+- **Workflow** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) dey log in with Azure OIDC and POST each prompt to the agent Responses endpoint, then fail the job if any assertion no pass.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -283,66 +285,66 @@ Dis repository get ready-to-use smoke-test pipeline wey build on top of [AI Smok
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Run am from di **Actions** tab once your agent don deploy, provide your Foundry project endpoint and agent name. Di federated identity need **Azure AI User** role for Foundry project scope. Think di layers as pyramid: smoke tests (fit reach and dey respond?) dey run for every deploy, offline evaluation (good enough to ship?) dey run before promotion, and online evaluation (how e dey for di wild?) dey run steady-steady.
+Run am from the **Actions** tab once you don deploy your agent, and provide your Foundry project endpoint and agent name. The federated identity dey call the endpoint without changing the agent: give am **Foundry Agent Consumer** permission for the agent, or for the project if you wan test plenty agents. Think of the layers like pyramid: smoke tests (e dey reachable and respond?) run for every deploy, offline evaluation (e good reach to ship?) run before promotion, and online evaluation (how e dey perform for real world?) run continuously.
 
 ## Knowledge Check
 
-Test your understanding before you move go di assignment.
+Test wetin you understand before you move go the assignment.
 
-**1. Roughly how much of a production agent na "di model," and wetin be di rest?**
+**1. Roughly, how much of a production agent na "the model," and wetin be the rest?**
 
 <details>
 <summary>Answer</summary>
 
-Di model na small part for di system — dem dey talk say e be like 20%. Di rest na operational skeleton: hosting and versioning, identity and RBAC, externalised state, failure handling, cost tracking, evaluation, and human-in-the-loop controls. To move go production na mostly to build everything *around* di reasoning loop.
+The model na small part of the system — people often talk say na around 20%. The rest na the operational skeleton: hosting and versioning, identity and RBAC, externalised state, failure handling, cost tracking, evaluation, and human-in-the-loop controls. Moving go production mostly mean say you build everything *around* the reasoning loop.
 </details>
 
-**2. Wen you go choose Hosted Agent pass client-hosted agent?**
+**2. When you go choose Hosted Agent instead of client-hosted agent?**
 
 <details>
 <summary>Answer</summary>
 
-Choose hosted agent if you want keep your own framework and reasoning loop but make Foundry manage container hosting, endpoint, scaling, identity, and observability. You go still maintain your code and dependencies. Choose client-hosted if that code must dey for your own app process; choose prompt agent if you want make Foundry own orchestration too.
+Choose hosted agent when you wan keep your own framework and reasoning loop while Foundry dey manage container hosting, endpoint, scaling, identity, and observability. You still dey maintain your code and dependencies. Choose client-hosted when that code need stay inside your own application process; choose prompt agent when you wan make Foundry manage orchestration too.
 </details>
 
-**3. Why scalable agent must dey stateless for im own process memory?**
+**3. Why scalable agent suppose be stateless inside the memory of its own process?**
 
 <details>
 <summary>Answer</summary>
 
-So dat any instance fit handle any request, dis na wetin allow horizontal scaling without sticky sessions. Per-user conversation state dey externalised go thread store or memory service. If state dey process memory, you go lose am on restart and no go fit distribute load freely.
+So any instance fit handle any request, and na that one dey allow horizontal scaling without sticky sessions. Per-user conversation state dey externalised to thread store or memory service. If state dey inside process memory, you go lose am when e restart and you no go fit share load freely.
 </details>
 
-**4. Wetin model routing solve, and how e relate to evaluation?**
+**4. Wetin model routing dey solve, and how e connect with evaluation?**
 
 <details>
 <summary>Answer</summary>
 
-Routing dey send simple requests to small, cheap, fast model and dey keep big model for correct reasoning, dis one control latency and cost. E relate to evaluation because na evaluation dey *prove* say small model good enough for some requests — routing without evaluation na just guessing.
+Routing dey send simple requests go small, cheap, fast model and save the big model for real reasoning, so e fit control both latency and cost. E connect with evaluation because na evaluation dey *prove* say the small model good reach for one type of requests — routing without evaluation na guesswork.
 </details>
 
-**5. Wetin be "evaluation gate" and where e dey lifecycle?**
+**5. Wetin be "evaluation gate" and where e dey inside the lifecycle?**
 
 <details>
 <summary>Answer</summary>
 
-Evaluation gate dey run offline test set for new agent version and e no go allow deployment unless pass rate pass threshold. E dey between "version" and "deploy" lifecycle, e make quality become condition before release, no be wetin you just check after shipping.
+Evaluation gate dey run offline test set against new agent version and block deployment unless the pass rate reach the threshold. E dey between "version" and "deploy" for the lifecycle, so quality go be condition for release instead of something wey you check after shipping.
 </details>
 
-**6. Why MCP server for production suppose be untrusted boundary?**
+**6. Why you suppose treat MCP server as boundary wey you no trust for production?**
 
 <details>
 <summary>Answer</summary>
 
-Because na external dependency your agent dey call. You for pin version, run am wit scoped identity, check outputs, rate-limit am, and no ever expose secrets to am — same discipline like any third-party dependency. E outputs dey enter your agent reasoning, so unvalidated trust na security risk.
+Because na external dependency wey your agent dey call. You suppose pin its version, run am with scoped identity, validate its outputs, rate-limit am, and never show am secrets — na the same discipline wey you use for any third-party dependency. Its outputs dey enter your agent reasoning, so trust wey you no validate na security risk.
 </details>
 
-**7. Wetin single change usually get biggest impact for production agent cost, and why?**
+**7. Which one change dey usually get the biggest effect on production agent cost, and why?**
 
 <details>
 <summary>Answer</summary>
 
-Right-sizing di model — use smallest model wey still pass your evaluation gate. Tokens dey dominate cost, and small model wey meet quality bar dey almost always cheaper than big one. Caching and routing go reduce cost more, but choosing correct base model get di largest first-order effect.
+Choose model wey size fit — use the smallest model wey still pass your evaluation gate. Tokens dey drive most of the cost, and smaller model wey meet the quality bar almost always cost less than bigger one. Caching and routing fit reduce cost more, but choosing the correct base model get the biggest first-order effect.
 </details>
 
 **8. Wetin span attributes like `customer.tier` and `routed.model` dey do for observability?**
@@ -350,41 +352,41 @@ Right-sizing di model — use smallest model wey still pass your evaluation gate
 <details>
 <summary>Answer</summary>
 
-Dem dey change raw traces into answerable business questions. Without attributes, you get wall of spans; wit them, you fit ask "na small model enterprise customers dey routed too often?" or "which model handle our slowest requests?" Attributes na how you slice telemetry by important dimensions for your operation.
+Dem dey turn raw traces into business questions wey you fit answer. Without attributes, you get plenty spans wey no get clear meaning; with dem, you fit ask "enterprise customers dey get routed to the small model too often?" or "which model dey handle our slowest requests?" Attributes na how you fit break telemetry down by the things wey matter to your operation.
 </details>
 
 ## Assignment
 
-Take di customer support agent from di lab and make am strong for one particular scenario: **subscription billing support agent for SaaS company.**
+Take the customer support agent from the lab and make am ready for one specific scenario: **subscription billing support agent for SaaS company.**
 
-Your submission suppose:
+Wetin you submit suppose:
 
-1. **Replace di tools** wit billing-relevant ones: `get_subscription_status`, `get_invoice`, and `issue_credit` (credits above $50 need human approval).
-2. **Add three RAG documents** wey cover company refund policy, billing cycle, and cancellation policy.
-3. **Extend evaluation set** to at least eight cases, including at least two wey *suppose* trigger human-approval path, and confirm your evaluation gate pass or fail correctly.
-4. **Add one cost report**: after you run ten mixed queries go through the agent, show how many go small model, how many go big model, and how many dem serve from cache.
+1. **Replace the tools** with ones wey concern billing: `get_subscription_status`, `get_invoice`, and `issue_credit` (credits wey pass $50 need human approval).
+2. **Add three RAG documents** wey cover the company refund policy, billing cycle, and cancellation policy.
+3. **Extend the evaluation set** reach at least eight cases, including at least two wey *suppose* trigger the human-approval path, and confirm say your evaluation gate dey pass or fail correctly.
+4. **Add one cost report**: after you run ten mixed queries through the agent, print how many go to the small model, how many go to the large model, and how many come from cache.
 
-Write short paragraph (for markdown cell) wey explain which model-routing rule you choose and how you go validate am wit real traffic. No be only one correct answer — dem dey assess if production concerns dem connect well.
+Write one short paragraph (inside a markdown cell) wey explain which model-routing rule you choose and how you go validate am with real traffic. No be only one answer dey correct — dem dey assess whether you connect the production concerns together in a sensible way.
 
 ## Summary
 
-For dis lesson you move agent from prototype to production wit Microsoft Foundry:
+For this lesson you move agent from prototype go production with Microsoft Foundry:
 
-- Di jump to production na mostly about **operational skeleton** around di model — hosting, identity, state, failure handling, cost, quality, and trust.
-- You learn di three **deployment patterns** — client-hosted, Hosted Agents, and Agent Workflows — and wen each fit.
-- You waka through **agent lifecycle**, where offline **evaluation dey act as release gate** and online observability dey feed failures back into test set.
+- The move go production mostly concern the **operational skeleton** around the model — hosting, identity, state, failure handling, cost, quality, and trust.
+- You learn the three **deployment patterns** — client-hosted, Hosted Agents, and Agent Workflows — and when each one dey make sense.
+- You follow the **agent lifecycle**, where offline **evaluation dey act as release gate** and online observability dey feed failures back into the test set.
 - You apply **scaling strategies** — stateless design, model routing, caching, and bounded concurrency — and connect dem to **cost optimisation**.
-- You wire in **enterprise controls**: RBAC, human-in-the-loop approval, and production-safe MCP integration.
-- You build **production-ready customer support agent** wey tie all these concerns together for runnable code.
+- You add **enterprise controls**: RBAC, human-in-the-loop approval, and MCP integration wey safe for production.
+- You build **customer support agent wey ready for production** and connect all these concerns together inside code wey you fit run.
 
-Next lesson go take opposite journey: instead of scaling agents go cloud, you go bring dem *down* to one developer machine and run dem locally complete.
+The next lesson go take the opposite journey: instead of scaling agents up into the cloud, you go bring dem *down* onto one developer machine and run dem completely locally.
 
 ## Additional Resources
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry documentation</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service overview</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry documentation</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service overview</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Model Router in Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router in Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
 - <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>

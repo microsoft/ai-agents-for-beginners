@@ -1,186 +1,191 @@
-# Utilizarea Protocoalelor Agentice (MCP, A2A și NLWeb)
+# Utilizarea protocoalelor agentice (MCP, A2A și NLWeb)
 
-[![Protocoale Agentice](../../../translated_images/ro/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Protocoale agentice](../../../translated_images/ro/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Faceți clic pe imaginea de mai sus pentru a viziona video-ul acestei lecții)_
+> _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
 
-Pe măsură ce utilizarea agenților AI crește, crește și necesitatea unor protocoale care să asigure standardizarea, securitatea și să sprijine inovația deschisă. În această lecție, vom acoperi 3 protocoale ce încearcă să răspundă acestei nevoi - Model Context Protocol (MCP), Agent to Agent (A2A) și Natural Language Web (NLWeb).
+Pe măsură ce utilizarea agenților AI crește, crește și nevoia de protocoale care să asigure standardizarea, securitatea și sprijinirea inovării deschise. În această lecție, vom prezenta 3 protocoale care urmăresc să răspundă acestei nevoi: Model Context Protocol (MCP), Agent to Agent (A2A) și Natural Language Web (NLWeb).
 
 ## Introducere
 
-În această lecție, vom acoperi:
+În această lecție, vom aborda:
 
-• Cum **MCP** permite agenților AI să acceseze instrumente externe și date pentru a îndeplini sarcinile utilizatorului.
+• Cum le permite **MCP** agenților AI să acceseze instrumente și date externe pentru a îndeplini sarcinile utilizatorilor.
 
-• Cum **A2A** facilitează comunicarea și colaborarea între diferiți agenți AI.
+• Cum facilitează **A2A** comunicarea și colaborarea între diferiți agenți AI.
 
-• Cum **NLWeb** aduce interfețe în limbaj natural pe orice site web, permițând agenților AI să descopere și să interacționeze cu conținutul.
+• Cum aduce **NLWeb** interfețe în limbaj natural pe orice site web, permițând agenților AI să descopere și să utilizeze conținutul.
 
-## Obiective de Învățare
+## Obiective de învățare
 
-• **Identificarea** scopului principal și beneficiilor MCP, A2A și NLWeb în contextul agenților AI.
+• **Identificați** scopul principal și beneficiile MCP, A2A și NLWeb în contextul agenților AI.
 
-• **Explicarea** modului în care fiecare protocol facilitează comunicarea și interacțiunea între LLM-uri, instrumente și alți agenți.
+• **Explicați** modul în care fiecare protocol facilitează comunicarea și interacțiunea dintre LLM-uri, instrumente și alți agenți.
 
-• **Recunoașterea** rolurilor distincte pe care fiecare protocol le joacă în construirea sistemelor agentice complexe.
+• **Recunoașteți** rolurile distincte pe care le are fiecare protocol în construirea unor sisteme agentice complexe.
 
 ## Model Context Protocol
 
-**Model Context Protocol (MCP)** este un standard deschis care oferă o modalitate standardizată pentru aplicații de a furniza context și instrumente către LLM-uri. Acest lucru permite un „adaptator universal” la diverse surse de date și instrumente la care agenții AI se pot conecta într-un mod consecvent.
+**Model Context Protocol (MCP)** este un standard deschis care oferă o modalitate standardizată prin care aplicațiile pot furniza context și instrumente LLM-urilor. Acesta permite conectarea agenților AI la diferite surse de date și instrumente printr-un „adaptor universal”, într-un mod consecvent.
 
-Să analizăm componentele MCP, beneficiile comparativ cu utilizarea directă a API-urilor și un exemplu despre cum ar putea agenții AI să folosească un server MCP.
+Să analizăm componentele MCP, beneficiile sale față de utilizarea directă a API-urilor și un exemplu despre cum ar putea agenții AI să folosească un server MCP.
 
-### Componentele de Bază ale MCP
+### Componentele de bază ale MCP
 
-MCP funcționează pe o **arhitectură client-server** iar componentele principale sunt:
+MCP funcționează pe baza unei **arhitecturi client-server**, iar componentele de bază sunt:
 
-• **Hosturi** sunt aplicații LLM (de exemplu un editor de cod precum VSCode) care inițiază conexiunile către un server MCP.
+• **Gazdele** sunt aplicații LLM (de exemplu, un editor de cod precum VSCode) care inițiază conexiunile la un server MCP.
 
-• **Clienți** sunt componente din cadrul aplicației host care mențin conexiuni unu-la-unu cu serverele.
+• **Clienții** sunt componente din aplicația gazdă care mențin conexiuni unu-la-unu cu serverele.
 
-• **Servere** sunt programe ușoare care expun capacități specifice.
+• **Serverele** sunt programe ușoare care expun capabilități specifice.
 
-În protocol sunt incluse trei primitive principale, care sunt capabilitățile unui server MCP:
+Protocolul include trei primitive de bază, care reprezintă capabilitățile unui server MCP:
 
-• **Instrumente**: Acestea sunt acțiuni sau funcții discrete pe care un agent AI le poate apela pentru a efectua o acțiune. De exemplu, un serviciu meteo ar putea expune un instrument „get weather” (obține vremea), sau un server de e-commerce ar putea expune un instrument „purchase product” (cumpără produs). Serverele MCP afișează numele fiecărui instrument, descrierea și schema de intrare/ieșire în lista lor de capacități.
+• **Instrumente**: Acestea sunt acțiuni sau funcții distincte pe care un agent AI le poate apela pentru a efectua o acțiune. De exemplu, un serviciu meteo ar putea expune un instrument „get weather”, iar un server de comerț electronic ar putea expune un instrument „purchase product”. Serverele MCP publică în lista capabilităților numele, descrierea și schema de intrare/ieșire a fiecărui instrument.
 
-• **Resurse**: Acestea sunt elemente de date sau documente doar pentru citire pe care un server MCP le poate furniza, iar clienții le pot prelua la cerere. Exemple includ conținutul fișierelor, înregistrări de baze de date sau fișiere de jurnal. Resursele pot fi text (precum cod sau JSON) sau binare (precum imagini sau PDF-uri).
+• **Resurse**: Acestea sunt elemente de date sau documente disponibile doar pentru citire pe care un server MCP le poate furniza, iar clienții le pot prelua la cerere. Exemplele includ conținutul fișierelor, înregistrări din baze de date sau fișiere jurnal. Resursele pot fi text (cum ar fi cod sau JSON) sau binare (cum ar fi imagini sau PDF-uri).
 
-• **Prompturi**: Acestea sunt șabloane predefinite care oferă prompturi sugerate, permițând fluxuri de lucru mai complexe.
+• **Prompturi**: Acestea sunt șabloane predefinite care oferă prompturi sugerate și permit fluxuri de lucru mai complexe.
 
 ### Beneficiile MCP
 
-MCP oferă avantaje semnificative pentru agenții AI:
+MCP oferă avantaje semnificative agenților AI:
 
-• **Descoperire Dinamică a Instrumentelor**: Agenții pot primi dinamic o listă a instrumentelor disponibile de la un server împreună cu descrierile lor. Acest lucru contrastează cu API-urile tradiționale, care adesea solicită codificare statică pentru integrări, ceea ce înseamnă că orice schimbare de API necesită actualizări de cod. MCP oferă o abordare „integrează o singură dată”, conducând la o adaptabilitate mai mare.
+• **Descoperirea dinamică a instrumentelor**: Agenții pot primi dinamic de la un server o listă a instrumentelor disponibile, împreună cu descrieri ale funcțiilor acestora. Acest lucru contrastează cu API-urile tradiționale, care necesită adesea integrarea prin cod static, ceea ce înseamnă că orice modificare a API-ului necesită actualizări ale codului. MCP oferă o abordare de tipul „integrează o singură dată”, ceea ce duce la o adaptabilitate mai mare.
 
-• **Interoperabilitate între LLM-uri**: MCP funcționează între diferite LLM-uri, oferind flexibilitatea de a schimba modelele de bază pentru a evalua performanțe mai bune.
+• **Interoperabilitate între LLM-uri**: MCP funcționează cu diferite LLM-uri, oferind flexibilitatea de a schimba modelele de bază pentru a le evalua și a obține performanțe mai bune.
 
-• **Securitate Standardizată**: MCP include o metodă standard de autentificare, îmbunătățind scalabilitatea la adăugarea accesului către servere MCP suplimentare. Este mai simplu decât gestionarea diferitelor chei și tipuri de autentificare pentru numeroasele API-uri tradiționale.
+• **Securitate standardizată**: MCP include o metodă standard de autentificare, ceea ce îmbunătățește scalabilitatea atunci când se adaugă accesul la servere MCP suplimentare. Acest lucru este mai simplu decât gestionarea unor chei și tipuri de autentificare diferite pentru diverse API-uri tradiționale.
 
 ### Exemplu MCP
 
 ![Diagramă MCP](../../../translated_images/ro/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Imaginați-vă că un utilizator dorește să rezerve un zbor folosind un asistent AI alimentat de MCP.
+Imaginați-vă că un utilizator dorește să rezerve un zbor folosind un asistent AI bazat pe MCP.
 
-1. **Conexiune**: Asistentul AI (clientul MCP) se conectează la un server MCP furnizat de o companie aeriană.
+1. **Conectare**: Asistentul AI (clientul MCP) se conectează la un server MCP furnizat de o companie aeriană.
 
-2. **Descoperirea Instrumentelor**: Clientul întreabă serverul MCP al companiei aeriene: „Ce instrumente aveți disponibile?” Serverul răspunde cu instrumente precum „search flights” (căutare zboruri) și „book flights” (rezervă zboruri).
+2. **Descoperirea instrumentelor**: Clientul întreabă serverul MCP al companiei aeriene: „Ce instrumente aveți disponibile?” Serverul răspunde cu instrumente precum „search flights” și „book flights”.
 
-3. **Invocarea Instrumentului**: Apoi îi cereți asistentului AI: „Te rog, caută un zbor de la Portland la Honolulu.” Asistentul AI, folosind LLM-ul său, identifică că trebuie să apeleze instrumentul „search flights” și transmite parametrii relevanți (plecare, destinație) serverului MCP.
+3. **Apelarea instrumentului**: Apoi îi cereți asistentului AI: „Te rog să cauți un zbor din Portland către Honolulu.” Asistentul AI, folosindu-și LLM-ul, identifică faptul că trebuie să apeleze instrumentul „search flights” și transmite parametrii relevanți (origine, destinație) serverului MCP.
 
-4. **Executare și Răspuns**: Serverul MCP, acționând ca un înveliș, face apelul efectiv către API-ul intern de rezervări al companiei aeriene. Apoi primește informațiile despre zbor (de exemplu, date JSON) și le trimite înapoi asistentului AI.
+4. **Executare și răspuns**: Serverul MCP, care acționează ca un înveliș, efectuează apelul propriu-zis către API-ul intern de rezervări al companiei aeriene. Apoi primește informațiile despre zbor (de exemplu, date JSON) și le trimite înapoi asistentului AI.
 
-5. **Interacțiune Ulterioară**: Asistentul AI prezintă opțiunile de zbor. Odată ce selectați un zbor, asistentul poate invoca instrumentul „book flight” pe același server MCP, finalizând rezervarea.
+5. **Interacțiune ulterioară**: Asistentul AI prezintă opțiunile de zbor. După ce selectați un zbor, asistentul poate apela instrumentul „book flight” de pe același server MCP, finalizând rezervarea.
 
-## Protocolul Agent-la-Agent (A2A)
+## Agent-to-Agent Protocol (A2A)
 
-În timp ce MCP se concentrează pe conectarea LLM-urilor la instrumente, **protocolul Agent-la-Agent (A2A)** face un pas mai departe, facilitând comunicarea și colaborarea între diferiți agenți AI. A2A conectează agenți AI din organizații, medii și tehnologii diferite pentru a finaliza o sarcină comună.
+În timp ce MCP se concentrează pe conectarea LLM-urilor la instrumente, protocolul **Agent-to-Agent (A2A)** merge un pas mai departe, permițând comunicarea și colaborarea între diferiți agenți AI. A2A conectează agenți AI din diferite organizații, medii și stive tehnologice, pentru a îndeplini o sarcină comună.
 
-Vom examina componentele și beneficiile A2A, împreună cu un exemplu despre cum ar putea fi aplicat în aplicația noastră de călătorii.
+Vom analiza componentele și beneficiile A2A, precum și un exemplu de aplicare în aplicația noastră de călătorii.
 
-### Componentele de Bază ale A2A
+[Notebookul travel-agent](./code_samples/11-a2a-agent-framework.ipynb) transmite mesaje între agenți în cadrul unui singur proces Python. Acesta folosește [configurația standard a cursului](../00-course-setup/README.md), nu un client sau server A2A.
 
-A2A se concentrează pe facilitarea comunicării între agenți și pe colaborarea lor pentru a îndeplini o sub-sarcină a utilizatorului. Fiecare componentă a protocolului contribuie la acest lucru:
+Pentru a vă conecta la un agent A2A la distanță, instalați în schimb [cerințele opționale pentru A2A](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) în același mediu. Din rădăcina depozitului, rulați `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Acest lucru instalează adaptorul `agent-framework-a2a` de previzualizare de la Microsoft și biblioteca de protocol compatibilă `a2a-sdk`. Consultați [Conectarea la un agent A2A](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) pentru un exemplu de client.
 
-#### Agent Card
+### Componentele de bază A2A
 
-Similar modului în care un server MCP partajează o listă de instrumente, un Agent Card conține:
-- Numele Agentului.
+A2A se concentrează pe facilitarea comunicării între agenți și pe colaborarea acestora pentru a finaliza o sarcină secundară a utilizatorului. Fiecare componentă a protocolului contribuie la acest lucru:
+
+#### Fișa agentului
+
+Similar modului în care un server MCP publică o listă de instrumente, o fișă a agentului conține:
+- Numele agentului.
 - O **descriere a sarcinilor generale** pe care le îndeplinește.
-- O **listă de abilități specifice** cu descrieri pentru a ajuta alți agenți (sau chiar utilizatori umani) să înțeleagă când și de ce ar dori să apeleze acel agent.
-- **URL-ul Endpoint curent** al agentului.
-- **Versiunea** și **capabilitățile** agentului, cum ar fi răspunsurile în timp real și notificările push.
+- O **listă de competențe specifice**, cu descrieri care îi ajută pe alți agenți (sau chiar pe utilizatorii umani) să înțeleagă când și de ce ar dori să apeleze agentul respectiv.
+- **URL-ul punctului final curent** al agentului
+- **Versiunea** și **capabilitățile** agentului, precum răspunsurile în flux și notificările push.
 
-#### Executorul Agentului
+#### Executorul agentului
 
-Executorul Agentului este responsabil pentru **transmiterea contextului conversației utilizatorului către agentul la distanță**, agentul la distanță având nevoie de acest context pentru a înțelege sarcina care trebuie îndeplinită. Într-un server A2A, un agent folosește propriul său Large Language Model (LLM) pentru a analiza cererile primite și a executa sarcini folosind propriile instrumente interne.
+Executorul agentului este responsabil de **transmiterea contextului conversației utilizatorului către agentul la distanță**; agentul la distanță are nevoie de acesta pentru a înțelege sarcina care trebuie îndeplinită. Într-un server A2A, un agent își folosește propriul model lingvistic de mari dimensiuni (LLM) pentru a analiza cererile primite și a executa sarcini folosind propriile instrumente interne.
 
-#### Artifact (Obiect)
+#### Artefact
 
-După ce agentul la distanță a finalizat sarcina solicitată, rezultatul muncii sale este creat ca un artifact. Un artifact **conține rezultatul muncii agentului**, o **descriere a ceea ce a fost finalizat** și **contextul text** transmis prin protocol. După ce artifactul este trimis, conexiunea cu agentul la distanță este închisă până când este nevoie din nou.
+După ce un agent la distanță a finalizat sarcina solicitată, produsul muncii sale este creat sub forma unui artefact. Un artefact **conține rezultatul activității agentului**, o **descriere a ceea ce a fost finalizat** și **contextul textual** transmis prin protocol. După trimiterea artefactului, conexiunea cu agentul la distanță este închisă până când este din nou necesară.
 
-#### Coada de Evenimente
+#### Coadă de evenimente
 
-Această componentă este folosită pentru **gestionarea actualizărilor și transmiterea mesajelor**. Este deosebit de importantă în producție pentru sistemele agentice, pentru a preveni închiderea conexiunii între agenți înainte de finalizarea sarcinii, mai ales când durata sarcinii poate fi mai lungă.
+Această componentă este utilizată pentru **gestionarea actualizărilor și transmiterea mesajelor**. Este deosebit de importantă în producție pentru sistemele agentice, pentru a împiedica închiderea conexiunii dintre agenți înainte ca o sarcină să fie finalizată, mai ales când finalizarea sarcinilor poate dura mai mult.
 
 ### Beneficiile A2A
 
-• **Colaborare Îmbunătățită**: Permite agenților de la diferiți furnizori și platforme să interacționeze, să partajeze context și să lucreze împreună, facilitând automatizarea perfectă între sisteme tradițional separate.
+• **Colaborare îmbunătățită**: Permite agenților de la diferiți furnizori și de pe diferite platforme să interacționeze, să partajeze context și să colaboreze, facilitând automatizarea fără întreruperi în sisteme care, în mod tradițional, nu sunt conectate.
 
-• **Flexibilitate în Alegerea Modelului**: Fiecare agent A2A poate decide ce LLM folosește pentru a-și procesa cererile, permițând modele optimizate sau specializate pentru fiecare agent, spre deosebire de o singură conexiune LLM în unele scenarii MCP.
+• **Flexibilitate în alegerea modelului**: Fiecare agent A2A poate decide ce LLM folosește pentru a-și procesa solicitările, permițând utilizarea unor modele optimizate sau ajustate fin pentru fiecare agent, spre deosebire de o singură conexiune LLM în unele scenarii MCP.
 
-• **Autentificare Încorporată**: Autentificarea este integrată direct în protocolul A2A, oferind un cadru robust de securitate pentru interacțiunile între agenți.
+• **Autentificare integrată**: Autentificarea este integrată direct în protocolul A2A, oferind un cadru robust de securitate pentru interacțiunile dintre agenți.
 
 ### Exemplu A2A
 
 ![Diagramă A2A](../../../translated_images/ro/A2A-Diagram.8666928d648acc26.webp)
 
-Să extindem scenariul nostru de rezervare de călătorii, dar de data aceasta folosind A2A.
+Să dezvoltăm scenariul rezervării unei călătorii, de data aceasta folosind A2A.
 
-1. **Cerere Utilizator către Multi-Agent**: Un utilizator interacționează cu un client/agent „Travel Agent” A2A, spunând, de exemplu, „Te rog să rezervi un întreg sejur la Honolulu pentru săptămâna viitoare, inclusiv zboruri, hotel și o mașină de închiriat”.
+1. **Solicitarea utilizatorului către mai mulți agenți**: Un utilizator interacționează cu un client/agent A2A „Travel Agent”, poate spunând: „Te rog să rezervi o călătorie completă la Honolulu pentru săptămâna viitoare, incluzând zboruri, un hotel și o mașină închiriată”.
 
-2. **Orchestrarea de către Travel Agent**: Travel Agent primește această cerere complexă. Folosește LLM-ul său pentru a raționa asupra sarcinii și stabilește că trebuie să interacționeze cu alți agenți specializați.
+2. **Orchestrarea de către agentul de călătorii**: Agentul de călătorii primește această solicitare complexă. Își folosește LLM-ul pentru a raționa asupra sarcinii și a stabili că trebuie să interacționeze cu alți agenți specializați.
 
-3. **Comunicare Inter-Agent**: Travel Agent folosește apoi protocolul A2A pentru a se conecta la agenți din aval, precum „Airline Agent”, „Hotel Agent” și „Car Rental Agent”, creați de companii diferite.
+3. **Comunicarea între agenți**: Agentul de călătorii folosește apoi protocolul A2A pentru a se conecta la agenții din aval, precum un „Airline Agent”, un „Hotel Agent” și un „Car Rental Agent”, creați de companii diferite.
 
-4. **Executarea Sarcinii Delegată**: Travel Agent trimite sarcini specifice acestor agenți specializați (ex. „Găsește zboruri către Honolulu”, „Rezervă un hotel”, „Închiriază o mașină”). Fiecare dintre acești agenți specializați, care rulează propriile LLM-uri și utilizează propriile instrumente (care ar putea fi ele însele servere MCP), își îndeplinește partea specifică a rezervării.
+4. **Executarea sarcinilor delegate**: Agentul de călătorii trimite sarcini specifice acestor agenți specializați (de exemplu, „Găsește zboruri către Honolulu”, „Rezervă un hotel”, „Închiriază o mașină”). Fiecare dintre acești agenți specializați, care rulează propriile LLM-uri și utilizează propriile instrumente (care ar putea fi chiar servere MCP), își îndeplinește partea specifică a rezervării.
 
-5. **Răspuns Consolidat**: Odată ce toți agenții din aval finalizează sarcinile, Travel Agent compilează rezultatele (detalii zbor, confirmare hotel, rezervare mașină) și trimite un răspuns complet, de tip conversație, utilizatorului.
+5. **Răspuns consolidat**: După ce toți agenții din aval își finalizează sarcinile, agentul de călătorii compilează rezultatele (detaliile zborului, confirmarea hotelului, rezervarea mașinii) și trimite utilizatorului un răspuns cuprinzător, în stil conversațional.
 
 ## Natural Language Web (NLWeb)
 
-Site-urile web au fost mult timp principalul mod pentru utilizatori de a accesa informații și date pe internet.
+De mult timp, site-urile web reprezintă principala modalitate prin care utilizatorii accesează informații și date pe internet.
 
-Să analizăm componentele diferite ale NLWeb, beneficiile NLWeb și un exemplu despre cum funcționează NLWeb urmărind aplicația noastră de călătorii.
+Să analizăm diferitele componente ale NLWeb, beneficiile NLWeb și un exemplu al modului în care funcționează NLWeb în aplicația noastră de călătorii.
 
 ### Componentele NLWeb
 
-- **Aplicația NLWeb (Codul Serviciului de Bază)**: Sistemul care procesează întrebările în limbaj natural. Leagă diferitele părți ale platformei pentru a crea răspunsuri. Poate fi văzut ca **motorul care alimentează funcțiile în limbaj natural** ale unui site web.
+- **Aplicația NLWeb (codul serviciului de bază)**: Sistemul care procesează întrebările în limbaj natural. Acesta conectează diferitele părți ale platformei pentru a crea răspunsuri. Îl puteți considera **motorul care alimentează funcțiile de limbaj natural** ale unui site web.
 
-- **Protocolul NLWeb**: Este un **set de reguli de bază pentru interacțiunea în limbaj natural** cu un site web. Trimite înapoi răspunsuri în format JSON (adesea folosind Schema.org). Scopul său este să creeze o fundație simplă pentru „Web-ul AI”, așa cum HTML a făcut posibilă partajarea documentelor online.
+- **Protocolul NLWeb**: Acesta este un **set de reguli de bază pentru interacțiunea în limbaj natural** cu un site web. Trimite răspunsuri în format JSON (adesea folosind Schema.org). Scopul său este să creeze o bază simplă pentru „webul AI”, la fel cum HTML a făcut posibilă partajarea documentelor online.
 
-- **Server MCP (Punct Final Model Context Protocol)**: Fiecare configurare NLWeb funcționează și ca **server MCP**. Aceasta înseamnă că poate **partaja instrumente (cum ar fi metoda „ask”) și date** cu alte sisteme AI. În practică, acest lucru face conținutul și funcționalitățile site-ului utilizabile de agenți AI, permițând site-ului să devină parte a unui „ecosistem agent”.
+- **Serverul MCP (punctul final Model Context Protocol)**: Fiecare configurare NLWeb funcționează și ca **server MCP**. Aceasta înseamnă că poate **partaja instrumente (precum o metodă „ask”) și date** cu alte sisteme AI. În practică, astfel conținutul și funcționalitățile site-ului web pot fi utilizate de agenți AI, permițând site-ului să devină parte a unui „ecosistem de agenți” mai larg.
 
-- **Modele de Embedding**: Aceste modele sunt folosite pentru a **converti conținutul site-ului în reprezentări numerice numite vectori** (embedding-uri). Acești vectori capturează semnificația într-un mod pe care computerele îl pot compara și căuta. Sunt stocați într-o bază de date specială, iar utilizatorii pot alege ce model embedding doresc să folosească.
+- **Modele de embedding**: Aceste modele sunt utilizate pentru a **converti conținutul site-ului web în reprezentări numerice numite vectori** (embeddinguri). Acești vectori surprind semnificația într-un mod pe care calculatoarele îl pot compara și căuta. Ei sunt stocați într-o bază de date specială, iar utilizatorii pot alege modelul de embedding pe care doresc să îl folosească.
 
-- **Baza de Date Vectorială (Mecanism de Recuperare)**: Această bază de date **stochează embedding-urile conținutului site-ului**. Când cineva pune o întrebare, NLWeb verifică baza vectorială pentru a găsi rapid cele mai relevante informații. Oferă o listă rapidă de posibile răspunsuri, ordonate după similaritate. NLWeb funcționează cu diferite sisteme de stocare vectorială precum Qdrant, Snowflake, Milvus, Azure AI Search și Elasticsearch.
+- **Baza de date vectorială (mecanism de regăsire)**: Această bază de date **stochează embeddingurile conținutului site-ului web**. Când cineva pune o întrebare, NLWeb verifică baza de date vectorială pentru a găsi rapid cele mai relevante informații. Aceasta oferă o listă rapidă de răspunsuri posibile, ordonate în funcție de similaritate. NLWeb funcționează cu diferite sisteme de stocare vectorială, precum Qdrant, Snowflake, Milvus, Azure AI Search și Elasticsearch.
 
-### NLWeb prin Exemplu
+### NLWeb printr-un exemplu
 
 ![NLWeb](../../../translated_images/ro/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Să luăm din nou site-ul nostru de rezervări de călătorii, dar de data aceasta este alimentat de NLWeb.
+Să revenim la site-ul nostru de rezervări pentru călătorii, dar de data aceasta acesta este bazat pe NLWeb.
 
-1. **Ingestia Datelor**: Cataloagele de produse existente ale site-ului de călătorii (de exemplu, liste de zboruri, descrieri de hoteluri, pachete turistice) sunt formate folosind Schema.org sau încărcate prin RSS feeduri. Instrumentele NLWeb încarcă aceste date structurate, creează embedding-uri și le stochează într-o bază de date vectorială locală sau la distanță.
+1. **Ingerarea datelor**: Cataloagele de produse existente ale site-ului de călătorii (de exemplu, liste de zboruri, descrieri de hoteluri, pachete turistice) sunt formatate folosind Schema.org sau încărcate prin fluxuri RSS. Instrumentele NLWeb ingerează aceste date structurate, creează embeddinguri și le stochează într-o bază de date vectorială locală sau la distanță.
 
-2. **Interogare în Limbaj Natural (Om)**: Un utilizator vizitează site-ul și, în loc să navigheze prin meniuri, tastează într-o interfață de chat: „Găsește-mi un hotel prietenos cu familiile în Honolulu cu o piscină pentru săptămâna viitoare”.
+2. **Interogare în limbaj natural (utilizator)**: Un utilizator accesează site-ul și, în loc să navigheze prin meniuri, scrie într-o interfață de chat: „Găsește-mi un hotel potrivit pentru familii, în Honolulu, cu piscină, pentru săptămâna viitoare”.
 
-3. **Procesarea NLWeb**: Aplicația NLWeb primește această interogare. O trimite către un LLM pentru înțelegere și, în același timp, caută în baza sa vectorială pentru listări relevante de hoteluri.
+3. **Procesarea NLWeb**: Aplicația NLWeb primește această interogare. O trimite unui LLM pentru interpretare și, în același timp, caută în baza sa de date vectorială anunțuri relevante de hoteluri.
 
-4. **Rezultate Precise**: LLM ajută la interpretarea rezultatelor din baza de date, identifică cele mai bune potriviri pe baza criteriilor „prietenos cu familiile”, „piscină” și „Honolulu”, apoi formulează un răspuns în limbaj natural. Important, răspunsul se referă la hoteluri reale din catalogul site-ului, evitând informațiile inventate.
+4. **Rezultate exacte**: LLM-ul ajută la interpretarea rezultatelor căutării din baza de date, identifică cele mai potrivite opțiuni pe baza criteriilor „potrivit pentru familii”, „piscină” și „Honolulu”, apoi formulează un răspuns în limbaj natural. Important este că răspunsul face referire la hoteluri reale din catalogul site-ului, evitând informațiile inventate.
 
-5. **Interacțiunea Agentului AI**: Deoarece NLWeb funcționează ca un server MCP, un agent AI extern de călătorii ar putea, de asemenea, să se conecteze la instanța NLWeb a acestui site. Agentul AI ar putea apoi folosi metoda MCP `ask` pentru a interoga direct site-ul: `ask("Există restaurante vegane recomandate de hotel în zona Honolulu?")`. Instanța NLWeb ar procesa aceasta, folosindu-se de baza sa de date cu informații despre restaurante (dacă sunt încărcate), și ar răspunde cu un răspuns structurat în JSON.
+5. **Interacțiunea cu agentul AI**: Deoarece NLWeb funcționează ca server MCP, un agent de călătorii AI extern s-ar putea conecta și la instanța NLWeb a acestui site. Agentul AI ar putea apoi utiliza metoda MCP `ask` pentru a interoga direct site-ul: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Instanța NLWeb ar procesa solicitarea, folosind baza sa de date cu informații despre restaurante (dacă a fost încărcată), și ar returna un răspuns JSON structurat.
 
-### Mai Aveți Întrebări despre MCP/A2A/NLWeb?
+### Mai aveți întrebări despre MCP/A2A/NLWeb?
 
-Alăturați-vă [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni de birou și a vă rezolva întrebările despre agenții AI.
+Alăturați-vă [serverului Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni de consultații și a primi răspunsuri la întrebările despre agenții AI.
 
 ## Resurse
 
-- [MCP pentru Începători](https://aka.ms/mcp-for-beginners)  
-- [Documentația MCP](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
-- [Repo NLWeb](https://github.com/nlweb-ai/NLWeb)
+- [MCP pentru începători](https://aka.ms/mcp-for-beginners)  
+- [Instrumente MCP pentru Agent Framework](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Migrarea la MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [Depozitul NLWeb](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
-## Lecția Anterioară
+## Lecția anterioară
 
-[Agenți AI în Producție](../10-ai-agents-production/README.md)
+[Agenți AI în producție](../10-ai-agents-production/README.md)
 
-## Lecția Următoare
+## Lecția următoare
 
-[Inginerie a Contextului pentru Agenți AI](../12-context-engineering/README.md)
+[Ingineria contextului pentru agenți AI](../12-context-engineering/README.md)
 
 ---
 

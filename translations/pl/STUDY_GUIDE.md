@@ -1,134 +1,164 @@
-# Agent AI dla początkujących - przewodnik do nauki
+# Agenci AI dla początkujących - przewodnik do nauki
 
-Używaj tego przewodnika jako praktycznego towarzysza podczas przechodzenia przez kurs. Nie jest on
-przeznaczony do zastąpienia lekcji. Pomaga zdecydować, od czego zacząć, na co zwrócić
-uwagę w każdej lekcji oraz jak połączyć pomysły w mały działający demo agenta.
+Korzystaj z tego przewodnika jako praktycznego uzupełnienia podczas realizacji kursu. Nie
+zastępuje on lekcji. Pomoże Ci zdecydować, od czego zacząć, na co
+zwracać uwagę w każdej lekcji i jak połączyć te pomysły w małą, działającą demonstrację
+agenta.
 
+Jeśli jesteś tu po raz pierwszy, zacznij od prostych kroków:
 
-Jeśli jesteś tu po raz pierwszy, zacznij prosto:
+1. Przeczytaj [Konfigurację kursu](./00-course-setup/README.md).
+2. Zrealizuj po kolei lekcje 01–06.
+3. Podczas nauki miej na uwadze jeden niewielki pomysł na demonstrację.
+4. Po każdej lekcji zadaj sobie pytanie: „Co potrafi teraz mój agent, czego wcześniej
+   nie potrafił?”
 
-1. Przeczytaj [Course Setup](./00-course-setup/README.md).
-2. Ukończ lekcje 01-06 w kolejności.
-3. Miej na uwadze jeden mały pomysł na demo podczas nauki.
-4. Po każdej lekcji zapytaj: „Co mój agent potrafi teraz, czego wcześniej nie potrafił?”
+## Prosta demonstracja, o której warto pamiętać
 
+Dobrym sposobem na naukę o agentach jest śledzenie jednego pomysłu na demonstrację w trakcie kursu.
 
-## Proste demo do zapamiętania
-
-Dobrym sposobem nauki agentów jest śledzenie jednego pomysłu na demo przez cały kurs.
-
-Przykładowe demo: **agent pomocnik kursu**.
+Przykładowa demonstracja: **agent pomagający w nauce**.
 
 Użytkownik pyta:
 
-> „Chcę się nauczyć, jak agenci wykorzystują narzędzia. Znajdź właściwe lekcje, podsumuj co
-> powinienem przeczytać najpierw i daj mi krótkie zadanie do praktyki.”
+> „Chcę się dowiedzieć, jak agenci korzystają z narzędzi. Znajdź odpowiednie lekcje, podsumuj, co
+> powinienem przeczytać najpierw, i zaproponuj krótkie zadanie praktyczne”.
 
-Zwykły chatbot odpowiada na podstawie tego, co już wie. Agent potrafi więcej:
+Zwykły chatbot może odpowiedzieć na podstawie tego, co już wie. Agent potrafi więcej:
 
-1. **Czyta lub wyszukuje pliki kursu**, aby znaleźć odpowiednie lekcje.
-2. **Używa narzędzi** do pobierania linków do lekcji, przykładów lub materiałów pomocniczych.
-3. **Planuje** krótki plan nauki zamiast dawać jedną długą odpowiedź.
-4. **Wykorzystuje kontekst** z bieżącej rozmowy, aby skupić się na celu ucznia.
-5. **Pamięta przydatne preferencje**, jeśli aplikacja obsługuje pamięć.
-6. **Pokazuje ślady, cytaty lub logi**, aby użytkownik mógł zrozumieć, co się wydarzyło.
-7. **Stosuje zabezpieczenia** przed podejmowaniem ryzykownych działań lub używaniem danych wrażliwych.
+1. **Czytać lub przeszukiwać pliki kursu**, aby znaleźć odpowiednie lekcje.
+2. **Korzystać z narzędzi**, aby pobierać linki do lekcji, przykłady lub materiały uzupełniające.
+3. **Planować** krótką ścieżkę nauki zamiast podawać jedną długą odpowiedź.
+4. **Korzystać z kontekstu** bieżącej rozmowy, aby skupić się na
+   celu osoby uczącej się.
+5. **Zapamiętywać przydatne preferencje**, jeśli aplikacja obsługuje pamięć.
+6. **Pokazywać ślady działania, cytowania lub dzienniki**, aby użytkownik mógł zrozumieć, co się wydarzyło.
+7. **Stosować zabezpieczenia**, zanim podejmie ryzykowne działania lub użyje poufnych danych.
 
-
+Podczas nauki każdej lekcji wróć do tej demonstracji i zadaj sobie pytanie: jaką nową funkcję
 dodałaby ta lekcja?
 
+## Do czego dążysz
 
-## Do czego zmierzasz
+Po ukończeniu kursu powinieneś umieć objaśniać i tworzyć systemy agentowe
+łączące następujące elementy:
 
-Pod koniec kursu powinieneś być w stanie wyjaśnić i zbudować systemy agentów,
-które łączą te części:
+| Element | Znaczenie prostymi słowami | W demonstracji |
+|------|------------------------|-------------|
+| Model | Silnik wnioskowania, który interpretuje prośbę użytkownika | Rozumie, że osoba ucząca się chce poznać lekcje dotyczące korzystania z narzędzi |
+| Narzędzia | Funkcje, interfejsy API, pliki, przeglądarki lub usługi, z których agent może korzystać | Przeszukuje repozytorium lub pobiera treść lekcji |
+| Wiedza | Dokumenty lub dane wykorzystywane do ugruntowania odpowiedzi | Pliki README kursu i materiały lekcyjne |
+| Kontekst | Informacje przekazywane w następnym wywołaniu modelu | Cel użytkownika i wyniki działania narzędzi |
+| Pamięć | Informacje zapisane do późniejszego wykorzystania | Osoba ucząca się preferuje praktyczne przykłady w Pythonie |
+| Planowanie | Podział większego celu na mniejsze kroki | Znajdź lekcje, podsumuj je i zaproponuj ćwiczenie |
+| Orkiestracja | Kierowanie pracą między narzędziami, krokami lub agentami | Planista wywołuje narzędzie wyszukiwania, a następnie podsumowujące |
+| Zaufanie | Bezpieczeństwo, ochrona, ocena i obserwowalność | Rejestruje wywołania narzędzi i pyta przed podjęciem działań o dużym wpływie |
 
-| Część | Znaczenie w prostych słowach | W demo |
-|------|-----------------------------|---------|
-| Model | Silnik rozumowania, który interpretuje zapytanie użytkownika | Rozumie, że uczeń chce lekcje o użyciu narzędzi |
-| Narzędzia | Funkcje, API, pliki, przeglądarki lub usługi, których agent może używać | Przeszukuje repozytorium lub pobiera treść lekcji |
-| Wiedza | Dokumenty lub dane używane do ugruntowania odpowiedzi | Pliki README kursu i materiały lekcyjne |
-| Kontekst | Informacje przekazane w kolejnym wywołaniu modelu | Cel użytkownika i wyniki narzędzi |
-| Pamięć | Informacje zapamiętane do późniejszego użycia | Uczeń preferuje praktyczne przykłady Pythona |
-| Planowanie | Podział większego celu na mniejsze kroki | Znajduje lekcje, podsumowuje, sugeruje zadanie praktyczne |
-| Orkiestracja | Kierowanie pracą między narzędziami, krokami lub agentami | Planista wywołuje narzędzie wyszukiwania, potem podsumowującego |
-| Zaufanie | Bezpieczeństwo, ocena i obserwowalność | Loguje wywołania narzędzi i pyta przed działaniami wysokiego ryzyka |
+## Modele, dostawcy i logowanie
 
-## Modele i dostawcy
+W większości przykładów w Pythonie korzystających z chmury używany jest **Microsoft Agent Framework (MAF)** wraz z
+`FoundryChatClient` i wdrożeniem modelu w projekcie **Microsoft Foundry**.
+Kod agenta i narzędzia działają w aplikacji lub jądrze notesu; wywołanie
+`as_agent()` nie tworzy zapisanego agenta Foundry. W kilku lekcjach bezpośrednio wywoływane jest Azure
+OpenAI za pośrednictwem interfejsu Responses API, natomiast lekcja 17 działa lokalnie z
+Foundry Local. Postępuj zgodnie z wymaganiami wstępnymi każdej lekcji i [Konfiguracją kursu](./00-course-setup/README.md).
 
-Przykłady kodu z kursu używają **Microsoft Agent Framework (MAF)** i celują w **Azure OpenAI Responses API** — zalecane API na przyszłość, które łączy czaty, wywoływanie narzędzi, multimodalne wejścia i rozmowy ze stanem w jednym interfejsie. Możesz połączyć się przez projekt **Microsoft Foundry** (z `FoundryChatClient`) lub bezpośrednio do Azure OpenAI (z `OpenAIChatClient`).
+Aby zalogować się do Foundry, użyj `az login` w tym samym środowisku, w którym działa jądro
+Jupyter. Obsługiwane jest osobiste konto Microsoft z subskrypcją Azure;
+nie potrzebujesz konta służbowego ani szkolnego ani nowego dzierżawcy. Projekt Foundry
+musi znajdować się w wybranym dzierżawcy i subskrypcji, a zalogowany użytkownik musi mieć
+rolę **Foundry User** (wcześniej **Azure AI User**) lub równoważne uprawnienia płaszczyzny danych
+w projekcie. Konfiguracja kursu opisuje wybór dzierżawcy, opcjonalne
+`AZURE_TENANT_ID`, przypisywanie ról i weryfikację konfiguracji.
 
-Podczas pracy z lekcjami masz kilka opcji dostawców:
+Kurs przypina podstawowe zależności zestawu SDK w pliku [`requirements.txt`](../../requirements.txt).
+Niektóre lekcje mają osobne wymagania wstępne. Na przykład przepływ pracy z lekcji 11
+demonstruje współpracę w ramach jednego procesu i nie wymaga zestawu SDK A2A; zainstaluj
+osobno przypięte [opcjonalne wymagania A2A](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+tylko wtedy, gdy łączysz się ze zdalnym agentem A2A.
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — główna ścieżka używana w lekcjach. Zaloguj się przez `az login` dla uwierzytelniania Entra ID bez klucza.
-- **Foundry Local** — uruchom modele całkowicie na urządzeniu przez zgodne API OpenAI (bez chmury, bez kluczy API). Idealne do eksperymentów offline lub bezkosztowych. Zobacz [Course Setup](./00-course-setup/README.md).
-- **MiniMax** — kompatybilny dostawca OpenAI z modelami dużego kontekstu, możliwy jako zamiennik "plug-and-play".
+Wybierz dostawcę w zależności od lekcji i swojego środowiska:
 
-> **Nota:** GitHub Models jest przestarzały (przestanie działać w lipcu 2026) i nie obsługuje Responses API. Przykłady zostały zaktualizowane, aby używać Azure OpenAI / Microsoft Foundry.
+- **Microsoft Foundry** — podstawowa ścieżka chmurowa dla notesów korzystających z platformy agentowej.
+- **Azure OpenAI** — używane bezpośrednio w wybranych przykładach; ustawienia punktu końcowego i wdrożenia
+  są odrębne od ustawień projektu Foundry.
+- **Foundry Local** — uruchamia modele na urządzeniu za pośrednictwem interfejsu API zgodnego z OpenAI,
+  bez projektu w chmurze. Zobacz [Konfigurację kursu](./00-course-setup/README.md).
+- **MiniMax** — opcjonalny dostawca zgodny z OpenAI, wykorzystywany w wybranych przykładach.
 
-## Wybierz swoją ścieżkę nauki
+Przykłady w kursie nie korzystają już z GitHub Models, którego działanie zakończono w lipcu 2026 r. i który
+nie obsługuje Responses API. W historycznych informacjach o wydaniach nadal mogą pojawiać się wzmianki
+o migracji.
 
-Możesz przejść cały kurs w kolejności lub wybrać ścieżkę na podstawie tego, co chcesz zbudować.
+Aby porównać **agentów promptów Foundry**, **agentów hostowanych** i opcjonalne
+środowisko uruchomieniowe **Microsoft Copilot harness**, zacznij od [omówienia typów agentów
+z lekcji 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Harness to wybór środowiska uruchomieniowego dla agenta promptów, a nie osobny typ agenta;
+nadal jest w wersji zapoznawczej i nie jest zalecany do obciążeń produkcyjnych.
 
+## Wybierz ścieżkę nauki
 
-| Jeśli Twoim celem jest... | Zacznij od | Następnie ucz się |
-|-------------------------|------------|--------------|
+Możesz zrealizować cały kurs po kolei albo przejść do ścieżki odpowiadającej temu, co chcesz
+zbudować.
+
+| Jeśli chcesz... | Zacznij od | Następnie poznaj |
+|-----------------------|------------|------------|
 | Zrozumieć, czym są agenci | 01, 02, 03 | 04, 05, 06 |
-| Zbudować agenta używającego narzędzi | 04 | 05, 07, 14 |
-| Zbudować agenta RAG | 05 | 04, 06, 12 |
-| Projektować wieloetapowe przepływy pracy | 07 | 08, 09, 14 |
-| Zrozumieć systemy multi-agentowe | 08 | 07, 09, 11 |
-| Przygotować agentów do produkcji | 06, 10 | 12, 13, 16, 18 |
-| Wdrożyć i skalować agentów na Foundry | 10, 16 | 06, 13, 18 |
-| Zbudować agentów lokalnych / offline-first | 17 | 04, 05, 11 |
-| Poznać protokoły i automatyzację w przeglądarce | 11, 15 | 10, 18 |
+| Zbudować agenta korzystającego z narzędzi | 04 | 05, 07, 14 |
+| Zbudować agenta opartego na RAG | 05 | 04, 06, 12 |
+| Projektować przepływy pracy z wieloma krokami | 07 | 08, 09, 14 |
+| Zrozumieć systemy wieloagentowe | 08 | 07, 09, 11 |
+| Przygotować agentów do środowiska produkcyjnego | 06, 10 | 12, 13, 16, 18 |
+| Wdrażać agentów w Foundry i skalować ich działanie | 10, 16 | 06, 13, 18 |
+| Tworzyć agentów lokalnych / działających w pierwszej kolejności offline | 17 | 04, 05, 11 |
+| Poznać protokoły i automatyzację przeglądarki | 11, 15 | 10, 18 |
 
-Wskazówka: jeśli jesteś nowy w agentach, nie pomijaj lekcji 01-06. Dostarczają
-słownictwa potrzebnego na resztę kursu.
+Wskazówka: jeśli dopiero zaczynasz przygodę z agentami, nie pomijaj lekcji 01–06. Poznasz w nich
+terminologię potrzebną w dalszej części kursu.
 
-## Przewodnik lekcja po lekcji
+## Przewodnik po lekcjach
 
-| Lekcja | Czego się uczysz | Spróbuj po lekcji |
-|--------|-----------------|------------------|
-| [01 - Wprowadzenie do agentów AI](./01-intro-to-ai-agents/README.md) | Co odróżnia agenta od podstawowego chatbota. | Wyjaśnij pomysł swojego demo jako agenta, nie tylko aplikacji czatu. |
-| [02 - Agentic Frameworks](./02-explore-agentic-frameworks/README.md) | Jak frameworki pomagają z modelami, narzędziami, stanem i przepływami pracy. | Zidentyfikuj, które części twojego demo zarządzałby framework. |
-| [03 - Agentic Design Patterns](./03-agentic-design-patterns/README.md) | Typowe wzorce projektowe dla zachowania agentów. | Nakreśl podróż użytkownika przed napisaniem kodu. |
-| [04 - Wykorzystanie narzędzi](./04-tool-use/README.md) | Jak agenci wywołują narzędzia, by uzyskać dane lub podjąć działanie. | Zdefiniuj jedno narzędzie, którego potrzebowałby twój agent demo. |
-| [05 - Agentic RAG](./05-agentic-rag/README.md) | Jak wyszukiwanie opiera odpowiedzi agenta na dokumentach lub danych. | Zdecyduj, jakie źródło wiedzy twoje demo powinno przeszukiwać. |
-| [06 - Zaufani agenci](./06-building-trustworthy-agents/README.md) | Jak dodać zabezpieczenia, nadzór i bezpieczne zachowanie. | Dodaj jedną regułę, gdy agent powinien najpierw zapytać użytkownika. |
-| [07 - Projektowanie planowania](./07-planning-design/README.md) | Jak agenci dzielą większe cele na mniejsze kroki. | Napisz trzyetapowy plan dla swojego zapytania demo. |
-| [08 - Projektowanie multi-agentowe](./08-multi-agent/README.md) | Kiedy rozdzielić pracę między specjalistycznych agentów. | Zdecyduj, czy twoje demo potrzebuje jednego agenta czy kilku. |
-| [09 - Metapoznanie](./09-metacognition/README.md) | Jak agenci mogą przeglądać i poprawiać własne wyniki. | Dodaj ostateczną kontrolę przed odpowiedzią agenta. |
-| [10 - Agenci AI w produkcji](./10-ai-agents-production/README.md) | Co się zmienia, gdy agent przechodzi z demo do produkcji. | Wymień, co byś monitorował: jakość, koszt, opóźnienia, błędy. |
-| [11 - Protokoły agentowe](./11-agentic-protocols/README.md) | Jak protokoły łączą agentów z narzędziami i innymi agentami. | Zidentyfikuj, gdzie standardowy protokół mógłby uprościć integrację. |
-| [12 - Inżynieria kontekstu](./12-context-engineering/README.md) | Jak wybierać, przycinać, izolować i zarządzać kontekstem. | Zdecyduj, co należy uwzględnić w prompt, a co wykluczyć. |
-| [13 - Pamięć agenta](./13-agent-memory/README.md) | Jak agenci mogą zapisywać przydatne informacje między interakcjami. | Wybierz jedną bezpieczną preferencję, którą twoje demo mogłoby zapamiętać. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Elementy frameworka do budowania agentów i przepływów, oraz hostowanie agentów LangChain/LangGraph na Microsoft Foundry. | Przyporządkuj kroki swojego demo do koncepcji frameworka. |
-| [15 - Agenci używający komputera](./15-browser-use/README.md) | Jak agenci mogą wchodzić w interakcję z przeglądarką lub UI, na przykład Microsoft Project Opal. | Wybierz jedno zadanie przeglądarki, które wciąż powinno wymagać potwierdzenia użytkownika. |
-| [16 - Wdrażanie skalowalnych agentów](./16-deploying-scalable-agents/README.md) | Jak przenieść agenta z prototypu do skalowalnego, obserwowalnego wdrożenia produkcyjnego na Microsoft Foundry (hostowanie agentów, routing modeli, cache, bramki oceny, testy dymne). | Wymień kwestie produkcyjne, które twoje demo wciąż potrzebuje: hostowanie, routing, koszt, ocena. |
-| [17 - Tworzenie lokalnych agentów AI](./17-creating-local-ai-agents/README.md) | Jak budować agentów lokalnych, którzy działają całkowicie na twoim komputerze z Foundry Local i Qwen (lokalne narzędzia, lokalny RAG, lokalny MCP). | Zdecyduj, które części twojego demo powinny pozostać prywatne i działać lokalnie. |
-| [18 - Zabezpieczanie agentów AI](./18-securing-ai-agents/README.md) | Jak uczynić działania agenta bardziej audytowalne i odporne na manipulacje. | Zdecyduj, które działania w twoim demo powinny być logowane lub potwierdzane. |
+| Lekcja | Czego się nauczysz | Wypróbuj po lekcji |
+|--------|----------------|---------------------------|
+| [01 - Wprowadzenie do agentów AI](./01-intro-to-ai-agents/README.md) | Czym agent różni się od podstawowego chatbota. | Wyjaśnij, dlaczego Twój pomysł na demonstrację jest agentem, a nie tylko aplikacją czatu. |
+| [02 - Platformy agentowe](./02-explore-agentic-frameworks/README.md) | Jak platformy pomagają w pracy z modelami, narzędziami, stanem i przepływami pracy oraz czym różnią się typy agentów Microsoft. | Wybierz, czy Twoja demonstracja wymaga agenta działającego w jednym procesie, zapisanego agenta promptów, środowiska uruchomieniowego harness w wersji zapoznawczej czy hostowanego agenta. |
+| [03 - Wzorce projektowe agentów](./03-agentic-design-patterns/README.md) | Typowe wzorce projektowania zachowania agentów. | Rozrysuj ścieżkę użytkownika, zanim napiszesz kod. |
+| [04 - Korzystanie z narzędzi](./04-tool-use/README.md) | Jak agenci wywołują narzędzia, aby pobierać dane lub wykonywać działania. | Określ jedno narzędzie potrzebne Twojemu agentowi demonstracyjnemu. |
+| [05 - RAG w systemach agentowych](./05-agentic-rag/README.md) | Jak wyszukiwanie ugruntowuje odpowiedzi agentów w dokumentach lub danych. | Zdecyduj, jakiego źródła wiedzy powinna szukać Twoja demonstracja. |
+| [06 - Wiarygodni agenci](./06-building-trustworthy-agents/README.md) | Jak dodawać zabezpieczenia, nadzór i bezpieczniejsze zachowanie. | Dodaj jedną regułę określającą, kiedy agent powinien najpierw zapytać użytkownika. |
+| [07 - Projektowanie planowania](./07-planning-design/README.md) | Jak agenci dzielą większe cele na mniejsze kroki. | Zapisz trzyetapowy plan realizacji prośby obsługiwanej przez Twoją demonstrację. |
+| [08 - Projektowanie systemów wieloagentowych](./08-multi-agent/README.md) | Jak zależności sekwencyjne oraz równoległe przepływy pracy typu rozgałęzienie/scalenie koordynują wyspecjalizowanych agentów. | Zdecyduj, czy agenci mogą pracować niezależnie, czy jeden musi otrzymać wynik pracy drugiego. |
+| [09 - Metapoznanie](./09-metacognition/README.md) | Jak agenci mogą sprawdzać i ulepszać własne wyniki. | Dodaj końcową samokontrolę przed udzieleniem odpowiedzi przez agenta. |
+| [10 - Agenci AI w środowisku produkcyjnym](./10-ai-agents-production/README.md) | Co się zmienia, gdy agent przechodzi z wersji demonstracyjnej do produkcyjnej. | Wypisz, co będziesz monitorować: jakość, koszt, opóźnienia i błędy. |
+| [11 - Protokoły agentowe](./11-agentic-protocols/README.md) | Jak MCP, A2A i NLWeb łączą agentów z narzędziami, danymi i innymi agentami. Przykłady MCP korzystają z aktualnego zestawu SDK Python w wersji 2.x; przepływ pracy w notesie działa w jednym procesie, a zdalne zależności A2A są opcjonalne. | Wskaż, gdzie standardowy protokół mógłby uprościć integrację, i rozróżnij lokalną współpracę od zdalnej komunikacji A2A. |
+| [12 - Inżynieria kontekstu](./12-context-engineering/README.md) | Jak wybierać, skracać, izolować i zarządzać kontekstem. | Zdecyduj, co powinno znaleźć się w promptcie, a co należy z niego wykluczyć. |
+| [13 - Pamięć agentów](./13-agent-memory/README.md) | Jak agenci mogą zapisywać przydatne informacje między interakcjami. | Wybierz jedną bezpieczną preferencję, którą Twoja demonstracja mogłaby zapamiętać. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Elementy platformy służące do tworzenia agentów i przepływów pracy oraz hostowanie agentów LangChain/LangGraph w Microsoft Foundry. | Przyporządkuj kroki swojej demonstracji do pojęć związanych z platformą. |
+| [15 - Agenci obsługujący komputer](./15-browser-use/README.md) | Jak agenci mogą wchodzić w interakcje z przeglądarką lub interfejsem użytkownika, w tym z rzeczywistymi przykładami, takimi jak Microsoft Project Opal. | Wybierz jedno zadanie w przeglądarce, które nadal powinno wymagać potwierdzenia użytkownika. |
+| [16 - Wdrażanie skalowalnych agentów](./16-deploying-scalable-agents/README.md) | Jak przejść od prototypu agenta do skalowalnego, obserwowalnego wdrożenia produkcyjnego w Microsoft Foundry (agenci hostowani, kierowanie do modeli, buforowanie, bramki ewaluacyjne, testy dymne). | Wypisz kwestie produkcyjne, którymi należy się jeszcze zająć w przypadku Twojej demonstracji: hosting, kierowanie, koszt, ewaluacja. |
+| [17 - Tworzenie lokalnych agentów AI](./17-creating-local-ai-agents/README.md) | Jak tworzyć agentów działających przede wszystkim lokalnie, w całości na Twoim komputerze, z użyciem Foundry Local i Qwen (lokalne narzędzia, lokalny RAG, lokalny MCP). | Zdecyduj, które części Twojej demonstracji powinny pozostać prywatne i działać lokalnie. |
+| [18 - Zabezpieczanie agentów AI](./18-securing-ai-agents/README.md) | Jak sprawić, by działania agentów można było łatwiej audytować i wykrywać ich modyfikacje. | Zdecyduj, które działania w Twojej demonstracji należy rejestrować lub potwierdzać pokwitowaniem. |
 
-## Weryfikacja wdrożonych agentów testami dymnymi
+## Weryfikowanie wdrożonych agentów za pomocą testów dymnych
 
-Gdy wdrażasz agenta (lekcja 16), **test dymny** to najtańsze pierwsze
-sprawdzenie, czy wdrożenie faktycznie odpowiada. To repozytorium zawiera gotowe do uruchomienia
-katalogi w [tests/](./tests/README.md) dla wdrażanych agentów z lekcji 01, 04, 05 i 16, podłączone do
-[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
-Action. Uruchom je z zakładki **Actions** po wdrożeniu agenta lekcji.
-Testy dymne to pierwsza brama — oceny offline i online (lekcje 10 i 16)
-mówią, jak *dobry* jest agent.
+Po wdrożeniu agenta (lekcja 16) **test dymny** jest najtańszym pierwszym
+sprawdzeniem, czy wdrożenie faktycznie odpowiada. To repozytorium zawiera gotowe do uruchomienia
+katalogi w [tests/](./tests/README.md) dla agentów możliwych do wdrożenia z lekcji
+01, 04, 05 i 16, połączone z
+[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) w GitHub
+Actions. Uruchom je na karcie **Actions** po wdrożeniu agenta z danej lekcji.
+Testy dymne to pierwsza bramka — ewaluacja offline i online (lekcje 10 i 16)
+pokaże Ci, *jak dobry* jest agent.
 
+## Kluczowe pojęcia objaśnione prostym językiem
 
+### Narzędzia
 
+Narzędzie to coś, co agent może wywołać, aby wykonać pracę poza modelem. Dobre narzędzie
+ma jasną nazwę, wąsko określone zadanie, typowane dane wejściowe, przewidywalne wyniki i bezpieczny sposób
+obsługi błędów.
 
-
-
-ma jasną nazwę, wąskie zadanie, typowane wejścia, przewidywalny wynik i bezpieczny sposób
-na obsługę błędów.
-
-
-Dla demo pomocnika kursu narzędzia mogą być:
+W demonstracji agenta pomagającego w nauce narzędziem mogłoby być:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
@@ -136,103 +166,102 @@ Dla demo pomocnika kursu narzędzia mogą być:
 
 ### RAG i wiedza
 
-RAG pomaga agentowi odpowiadać na podstawie źródłowych materiałów zamiast zgadywać. W
-tym kursie źródłem mogą być pliki README lekcji, przykłady kodu lub zewnętrzne
-zasoby powiązane z lekcjami.
+RAG pomaga agentowi odpowiadać na podstawie materiałów źródłowych, zamiast zgadywać. W tym
+kursie materiałami źródłowymi mogą być pliki README lekcji, przykłady kodu lub zewnętrzne
+zasoby, do których odsyłają lekcje.
 
-Używaj RAG, gdy odpowiedź powinna opierać się na dokumentach, danych lub aktualnych
+Korzystaj z RAG, gdy odpowiedź powinna być ugruntowana w dokumentach, danych lub aktualnych
 plikach projektu.
 
 ### Planowanie
 
-Planowanie jest przydatne, gdy zapytanie ma kilka kroków. Plany trzymaj krótkie i
-wystarczająco przejrzyste, by programista lub użytkownik mogli je sprawdzić.
+Planowanie jest przydatne, gdy prośba obejmuje więcej niż jeden krok. Plany powinny być krótkie i
+wystarczająco przejrzyste, aby programista lub użytkownik mógł je sprawdzić.
 
-Dla demo plan może wyglądać tak:
+Plan demonstracji mógłby wyglądać tak:
 
-1. Znajdź lekcje związane z używaniem narzędzi.
-2. Podsumuj najbardziej istotne lekcje.
+1. Znajdź lekcje dotyczące korzystania z narzędzi.
+2. Podsumuj najistotniejsze lekcje.
 3. Zaproponuj jedno zadanie praktyczne.
 
 ### Kontekst
 
-Kontekst to, co model widzi teraz. Za mało kontekstu może spowodować, że agent
-przegapi ważne detale. Za dużo kontekstu może sprawić, że agent będzie wolniejszy, droższy,
-lub łatwiej się pomyli.
+Kontekst to informacje, które model widzi w danej chwili. Zbyt mały kontekst może sprawić, że agent
+pominie istotne szczegóły. Nadmiar kontekstu może spowolnić agenta, zwiększyć jego koszt
+lub utrudnić mu skupienie się na zadaniu.
 
-Dobra inżynieria kontekstu oznacza wybór odpowiednich informacji do kolejnego wywołania modelu.
+Dobra inżynieria kontekstu polega na dobraniu właściwych informacji do następnego
+wywołania modelu.
 
+### Pamięć
 
+Pamięć to informacje zapisane do późniejszego wykorzystania. Nie zapisuj wszystkiego. Zapisuj informacje
+tylko wtedy, gdy są przydatne, bezpieczne i łatwe do zaktualizowania lub usunięcia.
 
+Na przykład zapamiętanie, że „osoba ucząca się preferuje przykłady w Pythonie”, może być przydatne.
+Zapamiętywanie wrażliwych danych osobowych zazwyczaj nie jest.
 
-tylko wtedy, gdy są użyteczne, bezpieczne i łatwe do aktualizacji lub usunięcia.
+### Ewaluacja i obserwowalność
 
+Ewaluacja odpowiada na pytanie: czy agent zrobił to, co należało?
 
-Na przykład, zapamiętanie, że „uczeń woli przykłady Pythona” może się przydać.
-Zapamiętywanie wrażliwych danych osobowych zazwyczaj nie jest wskazane.
+Obserwowalność odpowiada na pytanie: czy możemy zobaczyć, jak do tego doszło?
 
-### Ocena i obserwowalność
-
-Ocena pyta: czy agent zrobił to, co powinien?
-
-Obserwowalność pyta: czy możemy zobaczyć, jak to się stało?
-
-Dla agentów produkcyjnych monitoruj wywołania modeli, narzędzi, pobrany kontekst,
-opóźnienia, koszty, błędy oraz opinie użytkowników.
+W przypadku agentów produkcyjnych śledź wywołania modeli, wywołania narzędzi, pobrany kontekst,
+opóźnienia, koszty, błędy i opinie użytkowników.
 
 ### Zaufanie i bezpieczeństwo
 
-Godni zaufania agenci potrzebują więcej niż pomocnego promptu. Korzystaj z narzędzi o
-minimalnych uprawnieniach, zatwierdzania przez człowieka dla działań o dużym wpływie, redakcji danych, gdy trzeba, oraz logów lub
-potwierdzeń dla działań podlegających audytowi.
+Godne zaufania agenty potrzebują czegoś więcej niż pomocnego promptu. Korzystaj z narzędzi z minimalnymi uprawnieniami,
+wymagaj zatwierdzenia przez człowieka w przypadku działań o dużym wpływie, w razie potrzeby usuwaj dane
+i zapisuj działania w dziennikach lub potwierdzeniach, aby można je było poddać audytowi.
 
-## 15-minutowa rutyna przeglądu
+## 15-minutowa rutyna powtórkowa
 
-Używaj tej rutyny po każdej lekcji:
+Stosuj tę rutynę po każdej lekcji:
 
 1. **Podsumuj lekcję jednym zdaniem.**
-2. **Nazwij nową zdolność agenta.** Na przykład: użycie narzędzi, retrieval,
+2. **Nazwij nową funkcję agenta.** Na przykład: korzystanie z narzędzi, wyszukiwanie,
    planowanie, pamięć, obserwowalność lub bezpieczeństwo.
-3. **Dodaj ją do demo pomocnika kursu.** Co się zmienia w demo teraz?
-4. **Znajdź ryzyko.** Co mogłoby pójść nie tak, gdyby zdolność była nadużywana?
-5. **Napisz jedno pytanie testowe.** Jak byś sprawdził, czy agent zachowuje się dobrze?
+3. **Dodaj ją do demonstracyjnego pomocnika kursowego.** Co zmienia się teraz w demonstracji?
+4. **Znajdź ryzyko.** Co może pójść nie tak, jeśli ta funkcja zostanie niewłaściwie użyta?
+5. **Ułóż jedno pytanie testowe.** Jak sprawdzisz, czy agent zachowuje się prawidłowo?
 
-## Szybki auto-test
+## Szybki autotest
 
 Zanim przejdziesz dalej, spróbuj odpowiedzieć na te pytania:
 
-1. Co agent potrafi zrobić, czego zwykły chatbot sam nie potrafi?
-2. Jakiego narzędzia twój agent potrzebowałby najpierw i dlaczego?
+1. Co agent potrafi zrobić samodzielnie, czego zwykły chatbot nie potrafi?
+2. Jakiego narzędzia agent potrzebuje jako pierwszego i dlaczego?
 3. Jakie źródło wiedzy powinno stanowić podstawę odpowiedzi agenta?
-4. Jaki kontekst należy zawrzeć w kolejnym wywołaniu modelu?
-5. Co agent powinien zapamiętać, a czego unikać przechowywania?
-6. Kiedy agent powinien prosić o zatwierdzenie przez człowieka?
-7. Jakie logi, ślady lub potwierdzenia pozwoliłyby ci później debugować lub audytować agenta?
+4. Jaki kontekst należy uwzględnić w kolejnym wywołaniu modelu?
+5. Co agent powinien zapamiętywać, a czego nie powinien przechowywać?
+6. Kiedy agent powinien poprosić człowieka o zatwierdzenie?
+7. Jakie dzienniki, ślady lub potwierdzenia pomogłyby później debugować agenta lub przeprowadzić jego audyt?
 
+## Proponowane ćwiczenie końcowe
 
-## Proponowane zadanie finałowe
-
-Na koniec kursu stwórz małego agenta, który pomoże uczącemu się nawigować po tym
+Na koniec kursu zbuduj małego agenta, który pomaga osobie uczącej się poruszać po tym
 repozytorium.
 
-Wersja podstawowa:
+Wersja minimalna:
 
-- Przyjmij temat od użytkownika.
-- Znajdź najbardziej odpowiednie lekcje.
-- Podsumuj, co należy przeczytać najpierw.
-- Zaproponuj jedno praktyczne zadanie.
-- Pokaż, które pliki lekcji lub linki zostały użyte.
+- Przyjmuje temat od użytkownika.
+- Znajduje najbardziej istotne lekcje.
+- Podsumowuje, co przeczytać najpierw.
+- Proponuje jedno praktyczne ćwiczenie.
+- Pokazuje, które pliki lekcji lub linki zostały wykorzystane.
 
 Wersja rozszerzona:
 
-- Zapamiętaj preferowany język programowania uczącego się.
-- Użyj prostego planu przed odpowiedzią.
-- Dodaj krok samosprawdzenia przed ostateczną odpowiedzią.
-- Rejestruj wywołania narzędzi i pobrane źródła.
-- Poproś o potwierdzenie przed otwarciem przeglądarki lub uruchomieniem automatyzacji UI.
+- Zapamiętuje preferowany przez osobę uczącą się język programowania.
+- Korzysta z prostego planu przed udzieleniem odpowiedzi.
+- Dodaje etap autotestu przed odpowiedzią końcową.
+- Zapisuje wywołania narzędzi i pobrane źródła.
+- Prosi o potwierdzenie przed rozpoczęciem zadań z użyciem przeglądarki lub automatyzacji interfejsu użytkownika.
 
-To daje mały, ale realistyczny sposób na ćwiczenie narzędzi, RAG, planowania,
-kontekstu, pamięci, obserwowalności i zaufania w jednym projekcie.
+Dzięki temu możesz w ramach jednego projektu w niewielkim, ale realistycznym zakresie ćwiczyć korzystanie z narzędzi, RAG, planowanie,
+kontekst, pamięć, obserwowalność i zaufanie.
 
 ---
 

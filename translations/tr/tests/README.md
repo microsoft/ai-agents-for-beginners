@@ -1,69 +1,71 @@
-# Ajan Duman Testleri
+# Aracı Hızlı Testleri
 
-Bu klasör, kursta oluşturduğunuz ajanlar için **duman testi katalogları** içerir.
-Bir duman testi, **Microsoft Foundry barındırılan dağıtılmış ajanın** erişilebilir, yanıt verir durumda
-ve en temel istem beklentilerini takip ettiğini hızlı ve ucuz bir şekilde kontrol eden bir testtir.
-Bu, [Ders 10](../10-ai-agents-production/README.md) ve
-[Ders 16](../16-deploying-scalable-agents/README.md) öğrenilen tam değerlendirme sürecinin yerine geçmeyen ilk kapıdır.
+Bu klasör, kursta oluşturduğunuz aracılar için **hızlı test kataloglarını** içerir.
+Hızlı test, **dağıtılmış ve Microsoft Foundry tarafından barındırılan
+bir aracının** erişilebilir ve yanıt verir durumda olduğunu ve en temel istem
+beklentilerine uyduğunu doğrulayan düşük maliyetli, hızlı bir kontroldür. Bu, ilk aşamadaki bir kontroldür;
+şurada öğrendiğiniz tam değerlendirme sürecinin yerini almaz: [10. Ders](../10-ai-agents-production/README.md) ve
+[16. Ders](../16-deploying-scalable-agents/README.md).
 
-
-Kataloglar, [AI Duman Testi](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action tarafından [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-iş akışı aracılığıyla tüketilir.
+Kataloglar, [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+GitHub Action tarafından şu iş akışı üzerinden kullanılır: [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+iş akışı.
 
 ## Nasıl çalıştırılır
 
-1. **Ders ajanınını** Microsoft Foundry'de barındırılan ajana dağıtın (dağıtım iş akışı için
-   Ders 16'ya bakınız). **Ajan adını** ve
-   **Foundry proje uç noktanızı** not edin.
-2. Bu depo gizli anahtarlarını ekleyin (Ayarlar → Gizli anahtarlar ve değişkenler → Eylemler):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Federasyon kimliği,
-   **Foundry proje kapsamı** altında **Azure AI Kullanıcısı** rolüne ihtiyaç duyar.
-3. **Eylemler** sekmesinden, **Duman testi barındırılan ajanlar** iş akışını çalıştırın ve
-   ders için `tests_file` seçin, ardından eşleşen `agent_name` ve
-   `project_endpoint` sağlayın.
+1. **Dersin aracısını dağıtın** Microsoft Foundry üzerinde barındırılan bir aracı olarak (dağıtım iş akışı için
+   16. Derse bakın). Şunları not edin: **aracı adı** ve
+   **Foundry proje uç noktanız**.
+2. Şu depo gizli anahtarlarını ekleyin (Settings → Secrets and variables → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Federe
+   kimlik yalnızca dağıtılmış aracıyı çağırır; **Foundry Agent Consumer**
+   rolünü aracı kapsamında veya birden fazla aracıyı test ediyorsa proje kapsamında atayın. Geliştiricinin
+   kullandığı **Foundry User** rolüne ihtiyacı yoktur. Bkz. [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Şu sekmeden: **Actions** şu iş akışını çalıştırın: **Smoke-test hosted agents** ve ders için şu değeri seçin:
+   `tests_file` ardından eşleşen şu değerleri girin: `agent_name` ve
+   `project_endpoint`.
 
-## Katalog → ders → ajan adı
+## Katalog → ders → aracı adı
 
-| Katalog | Ders | Ajani olarak dağıt |
+| Katalog | Ders | Aracının dağıtım adı |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Yapay Zeka Ajanlarına Giriş](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – AI Aracılarına Giriş](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Araç Kullanımı](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Ajanik RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Ölçeklenebilir Ajanların Dağıtımı](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Aracı Tabanlı RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Ölçeklenebilir Aracıların Dağıtımı](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Hangi derslerde duman testleri var?
+## Hangi derslerde hızlı testler var?
 
-Duman testleri, **bir ajan dağıttığınız** ve metin yanıtlarının bilinen içerikle karşılaştırılabildiği
-derslere uygulanır. Kavramsal olan, yalnızca yerel çalışan,
-veya kararsız yaratıcı çıktı üreten dersler kasıtlı olarak hariç tutulmuştur:
+Hızlı testler, **bir aracı dağıttığınız** ve aracının metin yanıtlarının
+bilinen içerikle karşılaştırılarak doğrulanabildiği dersler için geçerlidir. Kavramsal olan, yalnızca yerel olarak çalışan
+veya belirlenimci olmayan yaratıcı çıktılar üreten dersler özellikle kapsam dışında bırakılmıştır:
 
-- **Ders 17 (Yerel AI Ajanları Oluşturma)** tamamen çalışma istasyonunuzda Foundry Local ile çalışır
-  ve Foundry Yanıtlar uç noktası açmaz, bu nedenle bu eylem uygulanmaz.
-  Yerel olarak defteri çalıştırarak doğrulayın.
-- Tasarım deseni ve teori dersleri (02, 03, 06, 07, 09, 12) tek bir
-  dağıtılabilir ajan sağlamadığından duman testi yoktur.
+- **17. Ders (Yerel AI Aracıları Oluşturma)** Foundry Local ile tamamen kendi iş istasyonunuzda çalışır
+  ve bir Foundry Responses uç noktası **sunmaz** bu nedenle bu
+  eylem uygulanamaz. Notebook'u yerel olarak çalıştırarak doğrulayın.
+- Tasarım kalıpları ve teori dersleri (02, 03, 06, 07, 09, 12) tek bir
+  hızlı teste uygun, dağıtılabilir aracı içermez.
 
-## Katalog şeması (hızlı referans)
+## Katalog şeması (hızlı başvuru)
 
-Her katalog, üst düzeyinde bir `tests` dizisi içeren bir JSON belgesidir. Her giriş
-bir istem gönderir ve yanıt üzerinde doğrulama yapar:
+Her katalog, en üst düzeyde bir `tests` dizisi içeren bir JSON belgesidir. Her giriş POST ile
+bir istem gönderir ve yanıtı doğrular:
 
 | Alan | Anlamı |
 |-------|---------|
-| `id` | Günlükte yazdırılan benzersiz adım tanımlayıcısı. |
+| `id` | Günlüğe yazdırılan benzersiz adım tanımlayıcısı. |
 | `description` | İnsan tarafından okunabilir amaç. |
-| `prompt` | Ajan'a gönderilen mesaj. |
-| `assertions.status` | Beklenen HTTP durumu (varsayılan 200). |
-| `assertions.contains_any` | Yanıt bu alt dizelerden herhangi birini içeriyorsa geçer. |
-| `assertions.contains_all` | Yanıt her alt dizeyi içeriyorsa geçer. |
-| `assertions.contains_none` | Yanıt bu alt dizelerin hiçbirini içermezse geçer. |
-| `save_response_id_as` | Daha sonra çok adımlı bir adım için yanıt kimliğini sakla. |
-| `use_previous_response_id` | Bu turu saklanan bir yanıt kimliğine zincirle. |
+| `prompt` | Aracıya gönderilen mesaj. |
+| `assertions.status` | Beklenen HTTP durum kodu (varsayılan 200). |
+| `assertions.contains_any` | Yanıt bu alt dizelerden herhangi birini içeriyorsa başarılı olur. |
+| `assertions.contains_all` | Yanıt tüm alt dizeleri içeriyorsa başarılı olur. |
+| `assertions.contains_none` | Yanıt bu alt dizelerin hiçbirini içermiyorsa başarılı olur. |
+| `save_response_id_as` | Yanıt kimliğini daha sonraki çok turlu bir adım için saklar. |
+| `use_previous_response_id` | Bu turu kaydedilmiş bir yanıt kimliğine zincirleyerek gönderir. |
 
-Doğrulamalar, büyük/küçük harf duyarsız alt dize kontrolleridir. Tam şema için,
-[eylem dokümantasyonuna](https://github.com/marketplace/actions/ai-smoke-test) bakın,
-Foundry tarafından yönetilen konuşma kaynakları dahil.
+Doğrulamalar, büyük/küçük harfe duyarsız alt dize kontrolleridir. Ayrıntılar için
+[eylem belgelerine](https://github.com/marketplace/actions/ai-smoke-test) bakın:
+Foundry tarafından yönetilen konuşma kaynakları dahil tam şema.
 
 ---
 

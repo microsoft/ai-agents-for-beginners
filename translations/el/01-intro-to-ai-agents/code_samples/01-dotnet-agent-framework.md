@@ -1,70 +1,72 @@
-# 🌍 Πράκτορας Ταξιδιών AI με το Microsoft Agent Framework (.NET)
+# 🌍 Ταξιδιωτικός πράκτορας AI με το Microsoft Agent Framework (.NET)
 
-## 📋 Επισκόπηση Σεναρίου
+## 📋 Επισκόπηση σεναρίου
 
-Αυτό το παράδειγμα δείχνει πώς να δημιουργήσετε έναν ευφυή πράκτορα προγραμματισμού ταξιδιών χρησιμοποιώντας το Microsoft Agent Framework για .NET. Ο πράκτορας μπορεί να δημιουργήσει αυτόματα εξατομικευμένα δρομολόγια ημερήσιων εκδρομών για τυχαίους προορισμούς ανά τον κόσμο.
+Αυτό το παράδειγμα δείχνει πώς να δημιουργήσετε έναν έξυπνο πράκτορα σχεδιασμού ταξιδιών χρησιμοποιώντας το Microsoft Agent Framework για .NET. Ο πράκτορας μπορεί να δημιουργεί αυτόματα εξατομικευμένα προγράμματα ημερήσιων εκδρομών για τυχαίους προορισμούς σε όλο τον κόσμο.
 
-### Κύριες Δυνατότητες:
+### Βασικές δυνατότητες:
 
-- 🎲 **Τυχαία Επιλογή Προορισμού**: Χρησιμοποιεί ένα προσαρμοσμένο εργαλείο για την επιλογή σημείων διακοπών
-- 🗺️ **Ευφυής Προγραμματισμός Ταξιδιών**: Δημιουργεί λεπτομερή δρομολόγια μέρα με τη μέρα
-- 🔄 **Ρεαλιστικός Streaming**: Υποστηρίζει άμεσες και ροές απαντήσεων
-- 🛠️ **Ενσωμάτωση Προσαρμοσμένων Εργαλείων**: Δείχνει πώς να επεκτείνετε τις δυνατότητες του πράκτορα
+- 🎲 **Επιλογή τυχαίου προορισμού**: Χρησιμοποιεί ένα προσαρμοσμένο εργαλείο για να επιλέγει μέρη διακοπών
+- 🗺️ **Έξυπνος σχεδιασμός ταξιδιού**: Δημιουργεί λεπτομερή προγράμματα ανά ημέρα
+- 🔄 **Ροή σε πραγματικό χρόνο**: Υποστηρίζει τόσο άμεσες αποκρίσεις όσο και αποκρίσεις σε ροή
+- 🛠️ **Ενσωμάτωση προσαρμοσμένων εργαλείων**: Δείχνει πώς να επεκτείνετε τις δυνατότητες του πράκτορα
 
-## 🔧 Τεχνική Αρχιτεκτονική
+## 🔧 Τεχνική αρχιτεκτονική
 
-### Βασικές Τεχνολογίες
+### Βασικές τεχνολογίες
 
-- **Microsoft Agent Framework**: Τελευταία υλοποίηση .NET για ανάπτυξη πρακτόρων AI
-- **Azure OpenAI (Responses API)**: Χρησιμοποιεί το Azure OpenAI Responses API για εκτέλεση μοντέλου
-- **Azure Identity**: Ασφαλής σύνδεση μέσω `AzureCliCredential` (`az login`)
-- **Ασφαλής Διαμόρφωση**: Διαχείριση endpoint με βάση το περιβάλλον
+- **Microsoft Agent Framework**: Η πιο πρόσφατη υλοποίηση .NET για ανάπτυξη πρακτόρων AI
+- **Microsoft Foundry (Responses API)**: Χρησιμοποιεί το Microsoft Foundry Responses API για την εξαγωγή συμπερασμάτων από το μοντέλο
+- **Azure Identity**: Ασφαλής σύνδεση μέσω του `AzureCliCredential` (`az login`)
+- **Ασφαλής ρύθμιση παραμέτρων**: Διαχείριση τελικών σημείων βάσει περιβάλλοντος
 
-### Κύρια Συστατικά
+### Βασικά στοιχεία
 
-1. **AIAgent**: Ο κύριος διαχειριστής του διαλόγου του πράκτορα
-2. **Προσαρμοσμένα Εργαλεία**: Συνάρτηση `GetRandomDestination()` διαθέσιμη στον πράκτορα
-3. **Πελάτης Responses**: Διάλογος βασισμένος στο Azure OpenAI Responses
-4. **Υποστήριξη Streaming**: Δυνατότητες παραγωγής απαντήσεων σε πραγματικό χρόνο
+1. **AIAgent**: Ο κύριος ενορχηστρωτής του πράκτορα που διαχειρίζεται τη ροή της συνομιλίας
+2. **Προσαρμοσμένα εργαλεία**: Η συνάρτηση `GetRandomDestination()` είναι διαθέσιμη στον πράκτορα
+3. **Πελάτης Responses**: Διεπαφή συνομιλίας που βασίζεται στο Microsoft Foundry Responses
+4. **Υποστήριξη ροής**: Δυνατότητες δημιουργίας αποκρίσεων σε πραγματικό χρόνο
 
-### Πρότυπο Ενσωμάτωσης
+### Μοτίβο ενσωμάτωσης
 
 ```mermaid
 graph LR
-    A[Αίτημα χρήστη] --> B[Πράκτορας ΤΝ]
-    B --> C[Azure OpenAI (API απαντήσεων)]
-    B --> D[Εργαλείο GetRandomDestination]
-    C --> E[Ταξιδιωτικό Δρομολόγιο]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
 ## 🚀 Ξεκινώντας
 
+Οι πράκτορες αυτού του δείγματος εκτελούνται εντός της διεργασίας. Καλούν το Responses API του έργου για την εξαγωγή συμπερασμάτων από το μοντέλο· δεν είναι καταχωρισμένες εκδόσεις πρακτόρων στο Foundry. Τα καρφιτσωμένα πακέτα SDK χαρακτηρίζουν ορισμένους τύπους Responses και εργαλείων ως πειραματικούς· τα παραδείγματα δηλώνουν ρητά τη συγκατάθεσή τους για αυτές τις διαγνωστικές ενδείξεις.
+
 ### Προαπαιτούμενα
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ή νεότερο
-- Μια [εγγραφή Azure](https://azure.microsoft.com/free/) με πόρο Azure OpenAI και ανάπτυξη μοντέλου
-- Το [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — είσοδος με `az login`
+- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) ή νεότερη έκδοση
+- Μια [συνδρομή Azure](https://azure.microsoft.com/free/) με ένα έργο Microsoft Foundry και μια ανάπτυξη μοντέλου που υποστηρίζει το Responses
+- Το [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — συνδεθείτε με το `az login`
 
-### Απαιτούμενες Μεταβλητές Περιβάλλοντος
+### Απαιτούμενες μεταβλητές περιβάλλοντος
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Στη συνέχεια συνδεθείτε ώστε το AzureCliCredential να μπορέσει να πάρει ένα token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Στη συνέχεια, συνδεθείτε ώστε το AzureCliCredential να μπορεί να πάρει ένα διακριτικό
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Παράδειγμα Κώδικα
+### Δείγμα κώδικα
 
 Για να εκτελέσετε το παράδειγμα κώδικα,
 
@@ -80,96 +82,21 @@ chmod +x ./01-dotnet-agent-framework.cs
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Δείτε το [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) για τον πλήρη κώδικα.
+Ανατρέξτε στο [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) για τον πλήρη κώδικα.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Βασικά συμπεράσματα
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
+1. **Αρχιτεκτονική πράκτορα**: Το Microsoft Agent Framework παρέχει μια καθαρή, ασφαλή ως προς τους τύπους προσέγγιση για τη δημιουργία πρακτόρων AI σε .NET
+2. **Ενσωμάτωση εργαλείων**: Οι συναρτήσεις που έχουν διακοσμηθεί με χαρακτηριστικά `[Description]` γίνονται διαθέσιμα εργαλεία για τον πράκτορα
+3. **Διαχείριση ρυθμίσεων**: Οι μεταβλητές περιβάλλοντος και ο ασφαλής χειρισμός διαπιστευτηρίων ακολουθούν τις βέλτιστες πρακτικές του .NET
+4. **Microsoft Foundry Responses API**: Ο πράκτορας χρησιμοποιεί το Microsoft Foundry Responses API μέσω του SDK Azure.AI.Projects
 
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Κύρια Συμπεράσματα
-
-1. **Αρχιτεκτονική Πράκτορα**: Το Microsoft Agent Framework παρέχει μία καθαρή, τύπου-ασφαλή προσέγγιση για την κατασκευή πρακτόρων AI σε .NET
-2. **Ενσωμάτωση Εργαλείων**: Οι συναρτήσεις με το χαρακτηριστικό `[Description]` γίνονται διαθέσιμα εργαλεία για τον πράκτορα
-3. **Διαχείριση Διαμόρφωσης**: Οι μεταβλητές περιβάλλοντος και η ασφαλής διαχείριση διαπιστευτηρίων ακολουθούν τις βέλτιστες πρακτικές .NET
-4. **Azure OpenAI Responses API**: Ο πράκτορας χρησιμοποιεί το Azure OpenAI Responses API μέσω του SDK Azure.AI.OpenAI
-
-## 🔗 Πρόσθετοι Πόροι
+## 🔗 Πρόσθετοι πόροι
 
 - [Τεκμηρίωση Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI στο Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [SDK Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Εφαρμογές μίας αρχείου .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Εφαρμογές .NET ενός αρχείου](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

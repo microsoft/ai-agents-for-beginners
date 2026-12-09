@@ -1,76 +1,76 @@
-[![Hvordan man designer gode AI-agenter](../../../translated_images/da/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Sådan designer du gode AI-agenter](../../../translated_images/da/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Klik på billedet ovenfor for at se video af denne lektion)_
+> _(Klik på billedet ovenfor for at se videoen til denne lektion)_
 
-# Designmønster for brug af værktøjer
+# Designmønsteret for værktøjsbrug
 
-Værktøjer er interessante, fordi de giver AI-agenter mulighed for at have en bredere rækkevidde af kapaciteter. I stedet for at agenten kun har et begrænset sæt handlinger, den kan udføre, kan agenten ved at tilføje et værktøj nu udføre en bred vifte af handlinger. I dette kapitel vil vi se på designmønstret for brug af værktøjer, som beskriver, hvordan AI-agenter kan bruge specifikke værktøjer for at nå deres mål.
+Værktøjer er interessante, fordi de giver AI-agenter et bredere udvalg af funktioner. I stedet for at agenten har et begrænset sæt handlinger, den kan udføre, kan den udføre en lang række handlinger ved at få tilføjet et værktøj. I dette kapitel ser vi på designmønsteret for værktøjsbrug, som beskriver, hvordan AI-agenter kan bruge bestemte værktøjer til at nå deres mål.
 
 ## Introduktion
 
-I denne lektion ønsker vi at besvare følgende spørgsmål:
+I denne lektion vil vi besvare følgende spørgsmål:
 
-- Hvad er designmønstret for brug af værktøjer?
+- Hvad er designmønsteret for værktøjsbrug?
 - Hvilke anvendelsestilfælde kan det bruges til?
-- Hvilke elementer/byggesten er nødvendige for at implementere designmønstret?
-- Hvilke særlige overvejelser er vigtige ved brug af designmønstret for brug af værktøjer til at bygge troværdige AI-agenter?
+- Hvad er de elementer/byggesten, der skal bruges til at implementere designmønsteret?
+- Hvilke særlige overvejelser skal man gøre sig for at bygge pålidelige AI-agenter med designmønsteret for værktøjsbrug?
 
 ## Læringsmål
 
-Efter at have gennemført denne lektion vil du kunne:
+Når du har gennemført denne lektion, kan du:
 
-- Definere designmønstret for brug af værktøjer og dets formål.
-- Identificere anvendelsestilfælde, hvor designmønstret for brug af værktøjer kan anvendes.
-- Forstå hovedkomponenterne der er nødvendige for at implementere designmønstret.
-- Genkende overvejelser, som sikrer troværdighed i AI-agenter, der bruger dette designmønster.
+- Definere designmønsteret for værktøjsbrug og dets formål.
+- Identificere anvendelsestilfælde, hvor designmønsteret for værktøjsbrug er relevant.
+- Forstå de vigtigste elementer, der skal bruges til at implementere designmønsteret.
+- Genkende de overvejelser, der er nødvendige for at sikre, at AI-agenter, som bruger dette designmønster, er pålidelige.
 
-## Hvad er designmønstret for brug af værktøjer?
+## Hvad er designmønsteret for værktøjsbrug?
 
-**Designmønstret for brug af værktøjer** fokuserer på at give LLM’er evnen til at interagere med eksterne værktøjer for at opnå specifikke mål. Værktøjer er kode, der kan udføres af en agent for at udføre handlinger. Et værktøj kan være en simpel funktion såsom en lommeregner eller et API-opkald til en tredjepartstjeneste som aktiekurser eller vejrudsigter. I forbindelse med AI-agenter er værktøjer designet til at blive udført af agenter som svar på **model-genererede funktionskald**.
+Designmønsteret **for værktøjsbrug** handler om at give LLM'er mulighed for at interagere med eksterne værktøjer for at nå bestemte mål. Værktøjer er kode, som en agent kan udføre for at foretage handlinger. Et værktøj kan være en simpel funktion, f.eks. en lommeregner, eller et API-kald til en tredjepartstjeneste, f.eks. opslag af aktiekurser eller vejrudsigter. I forbindelse med AI-agenter er værktøjer designet til at blive udført af agenter som svar på **funktionskald genereret af modellen**.
 
 ## Hvilke anvendelsestilfælde kan det bruges til?
 
-AI-agenter kan bruge værktøjer til at fuldføre komplekse opgaver, hente information eller træffe beslutninger. Designmønstret for brug af værktøjer bliver ofte brugt i scenarier, der kræver dynamisk interaktion med eksterne systemer, såsom databaser, webtjenester eller kodefortolkere. Denne evne er nyttig til en række forskellige anvendelsestilfælde, heriblandt:
+AI-agenter kan bruge værktøjer til at løse komplekse opgaver, hente oplysninger eller træffe beslutninger. Designmønsteret for værktøjsbrug bruges ofte i situationer, der kræver dynamisk interaktion med eksterne systemer, f.eks. databaser, webtjenester eller kodefortolkere. Denne mulighed er nyttig i en række forskellige anvendelsestilfælde, herunder:
 
-- **Dynamisk informationsindhentning:** Agenter kan forespørge eksterne APIs eller databaser for at hente opdaterede data (fx forespørgsel til en SQLite-database til dataanalyse, hente aktiekurser eller vejrinformation).
-- **Kodeudførelse og fortolkning:** Agenter kan udføre kode eller scripts for at løse matematiske problemer, generere rapporter eller udføre simuleringer.
-- **Automatisering af arbejdsgange:** Automatisere gentagne eller multitrin arbejdsgange ved at integrere værktøjer som opgaveplanlæggere, e-mailtjenester eller datapipelines.
-- **Kundesupport:** Agenter kan interagere med CRM-systemer, ticketingplatforme eller vidensbaser for at løse brugerforespørgsler.
-- **Indholdsgenerering og redigering:** Agenter kan bruge værktøjer som grammatikkontrollører, tekstopsummeringsværktøjer eller sikkerhedsvurderinger for indhold til at assistere med opgaver inden for indholdsskabelse.
+- **Dynamisk informationssøgning:** Agenter kan forespørge eksterne API'er eller databaser for at hente opdaterede data (f.eks. forespørgsel i en SQLite-database til dataanalyse eller hentning af aktiekurser og vejroplysninger).
+- **Udførelse og fortolkning af kode:** Agenter kan udføre kode eller scripts for at løse matematiske problemer, generere rapporter eller udføre simuleringer.
+- **Automatisering af arbejdsgange:** Automatisering af gentagne arbejdsgange eller arbejdsgange med flere trin ved at integrere værktøjer såsom opgaveplanlæggere, e-mailtjenester eller datapipelines.
+- **Kundesupport:** Agenter kan interagere med CRM-systemer, supportsystemer eller vidensbaser for at besvare brugernes spørgsmål.
+- **Oprettelse og redigering af indhold:** Agenter kan bruge værktøjer såsom grammatikkontrol, tekstopsummering eller evaluering af indholdssikkerhed til at hjælpe med opgaver inden for indholdsoprettelse.
 
-## Hvilke elementer/byggesten er nødvendige for at implementere designmønstret for brug af værktøjer?
+## Hvad er de elementer/og byggesten, der skal bruges til at implementere designmønsteret for værktøjsbrug?
 
-Disse byggesten tillader AI-agenten at udføre en bred vifte af opgaver. Lad os se på de vigtigste elementer, der er nødvendige for at implementere designmønstret for brug af værktøjer:
+Disse byggesten gør det muligt for AI-agenten at udføre en lang række opgaver. Lad os se på de vigtigste elementer, der skal bruges til at implementere designmønsteret for værktøjsbrug:
 
-- **Funktions-/værktøjsskemaer**: Detaljerede definitioner af tilgængelige værktøjer, inkl. funktionsnavn, formål, nødvendige parametre og forventede output. Disse skemaer gør det muligt for LLM at forstå, hvilke værktøjer der er tilgængelige, og hvordan man konstruerer gyldige anmodninger.
+- **Funktionsskemaer/værktøjsskemaer**: Detaljerede definitioner af de tilgængelige værktøjer, herunder funktionsnavn, formål, påkrævede parametre og forventede output. Disse skemaer gør det muligt for LLM'en at forstå, hvilke værktøjer der er tilgængelige, og hvordan den opretter gyldige anmodninger.
 
-- **Funktionsudførelseslogik**: Styrer, hvordan og hvornår værktøjer kaldes baseret på brugerens intention og samtalekontekst. Dette kan inkludere planlægningsmoduler, rutemekanismer eller betingede flows, der dynamisk bestemmer brugen af værktøjer.
+- **Logik for funktionsudførelse**: Styrer, hvordan og hvornår værktøjer aktiveres ud fra brugerens hensigt og samtalens kontekst. Det kan omfatte planlægningsmoduler, routingsmekanismer eller betingede forløb, der dynamisk bestemmer brugen af værktøjer.
 
-- **Beskedhåndteringssystem**: Komponenter der styrer samtaleforløbet mellem brugerinput, LLM-respons, værktøjskald og værktøjsoutput.
+- **System til meddelelseshåndtering**: Komponenter, der styrer samtaleforløbet mellem brugerinput, LLM-svar, værktøjskald og værktøjsoutput.
 
-- **Værktøjsintegrationsrammeværk**: Infrastruktur, der forbinder agenten til forskellige værktøjer, hvad enten de er simple funktioner eller komplekse eksterne tjenester.
+- **Framework til værktøjsintegration**: Infrastruktur, der forbinder agenten med forskellige værktøjer, uanset om de er simple funktioner eller komplekse eksterne tjenester.
 
-- **Fejlhåndtering og validering**: Mekanismer til at håndtere fejl i værktøjsudførelse, validere parametre og styre uventede svar.
+- **Fejlhåndtering og validering**: Mekanismer til håndtering af fejl i værktøjsudførelse, validering af parametre og håndtering af uventede svar.
 
-- **Tilstandsstyring**: Holder styr på samtalekontekst, tidligere værktøjsinteraktioner og persistent data for at sikre konsistens på tværs af flere samtalerunder.
+- **Tilstandsstyring**: Holder styr på samtalekontekst, tidligere værktøjsinteraktioner og vedvarende data for at sikre konsistens på tværs af samtaler med flere ture.
 
-Nu ser vi nærmere på funktions-/værktøjskald.
+Lad os nu se nærmere på/funktionskald med værktøjer.
  
 ### Funktions-/værktøjskald
 
-Funktionskald er den primære måde, hvorpå vi gør det muligt for store sprogmodeller (LLMs) at interagere med værktøjer. Du vil ofte se 'funktion' og 'værktøj' brugt om hinanden, fordi 'funktioner' (genanvendelige kodeblokke) er de 'værktøjer', som agenter bruger til at udføre opgaver. For at en funktionskode skal kunne aktiveres, skal en LLM sammenligne brugerens forespørgsel med funktionsbeskrivelsen. Til dette sendes et skema, der indeholder beskrivelser af alle tilgængelige funktioner, til LLM. LLM vælger herefter den mest passende funktion til opgaven og returnerer dens navn og argumenter. Den valgte funktion udføres, og dens svar sendes tilbage til LLM, som bruger oplysningerne til at besvare brugerens forespørgsel.
+Funktionskald er den primære måde, vi giver store sprogmodeller (LLM'er) mulighed for at interagere med værktøjer. Du vil ofte se ordene »funktion« og »værktøj« brugt i flæng, fordi »funktioner« (blokke med genanvendelig kode) er de »værktøjer«, som agenter bruger til at udføre opgaver. For at en funktions kode kan blive udført, skal en LLM sammenholde brugerens anmodning med beskrivelsen af funktionen. Det gør den ved at få tilsendt et skema med beskrivelser af alle tilgængelige funktioner. LLM'en vælger derefter den funktion, der passer bedst til opgaven, og returnerer dens navn og argumenter. Den valgte funktion aktiveres, og dens svar sendes tilbage til LLM'en, som bruger oplysningerne til at besvare brugerens anmodning.
 
-For udviklere, der vil implementere funktionskald for agenter, skal du bruge:
+Hvis udviklere skal implementere funktionskald for agenter, skal de bruge:
 
 1. En LLM-model, der understøtter funktionskald
-2. Et skema, der indeholder funktionsbeskrivelser
-3. Kode til hver funktion beskrevet
+2. Et skema med funktionsbeskrivelser
+3. Koden til hver beskrevet funktion
 
-Lad os bruge eksemplet med at få den aktuelle tid i en by for at illustrere:
+Lad os bruge eksemplet med at hente det aktuelle klokkeslæt i en by som illustration:
 
 1. **Initialiser en LLM, der understøtter funktionskald:**
 
-    Ikke alle modeller understøtter funktionskald, så det er vigtigt at tjekke, at den LLM, du bruger, gør det. <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> understøtter funktionskald. Vi kan starte med at initiere OpenAI-klienten mod Azure OpenAI **Responses API** (den stabile `/openai/v1/` endpoint — ingen `api_version` nødvendig). 
+    Ikke alle modeller understøtter funktionskald, så det er vigtigt at kontrollere, at den LLM, du bruger, gør det.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> understøtter funktionskald. Vi kan begynde med at initialisere OpenAI-klienten mod Azure OpenAI **Responses API** (det stabile `/openai/v1/` endpoint – ingen `api_version` påkrævet). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -83,8 +83,8 @@ Lad os bruge eksemplet med at få den aktuelle tid i en by for at illustrere:
 
 1. **Opret et funktionsskema**:
 
-    Dernæst definerer vi et JSON-skema, der indeholder funktionsnavn, beskrivelse af hvad funktionen gør, samt navne og beskrivelser af funktionsparametrene.
-    Vi vil derefter tage dette skema og sende det til den klient, der blev oprettet tidligere, sammen med brugerens anmodning om at finde tiden i San Francisco. Det, der er vigtigt at bemærke, er, at et **værktøjskald** er det, der returneres, **ikke** det endelige svar på spørgsmålet. Som nævnt tidligere returnerer LLM navnet på den funktion, den har valgt til opgaven, og de argumenter, der skal videregives til den.
+    Dernæst definerer vi et JSON-skema, der indeholder funktionsnavnet, en beskrivelse af, hvad funktionen gør, samt navnene og beskrivelserne på funktionens parametre.
+    Derefter sender vi dette skema til den klient, vi oprettede tidligere, sammen med brugerens anmodning om at finde klokkeslættet i San Francisco. Det er vigtigt at bemærke, at det returnerede er et **værktøjskald** og **ikke** det endelige svar på spørgsmålet. Som nævnt tidligere returnerer LLM'en navnet på den funktion, den har valgt til opgaven, og de argumenter, der skal sendes til den.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -135,10 +135,10 @@ Lad os bruge eksemplet med at få den aktuelle tid i en by for at illustrere:
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Funktionskoden, der kræves for at udføre opgaven:**
+1. **Den funktionskode, der skal bruges til at udføre opgaven:**
 
-    Nu hvor LLM har valgt, hvilken funktion der skal køres, skal koden, der udfører opgaven, implementeres og køres.
-    Vi kan implementere koden til at få den aktuelle tid i Python. Vi skal også skrive koden til at udtrække navn og argumenter fra svarbeskeden for at få det endelige resultat.
+    Nu, hvor LLM'en har valgt, hvilken funktion der skal køres, skal koden, der udfører opgaven, implementeres og køres.
+    Vi kan implementere koden til at hente det aktuelle klokkeslæt i Python. Vi skal også skrive koden til at udtrække navnet og argumenterne fra response_message for at hente det endelige resultat.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Lad os bruge eksemplet med at få den aktuelle tid i en by for at illustrere:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Funktionskald er kernen i det meste, hvis ikke al, agentbaseret brug af værktøjer, men det kan nogle gange være udfordrende at implementere det fra bunden.
-Som vi lærte i [Lektion 2](../../../02-explore-agentic-frameworks), giver agentiske frameworks os forbyggede byggesten til at implementere brug af værktøjer.
+Funktionskald er kernen i de fleste, hvis ikke alle, designmønstre for brug af værktøjer i agenter, men det kan nogle gange være udfordrende at implementere dem fra bunden.
+Som vi lærte i [lektion 2](../../../02-explore-agentic-frameworks) giver agentbaserede frameworks os færdigbyggede byggesten til at implementere brug af værktøjer.
  
-## Eksempler på brug af værktøjer med agentiske frameworks
+## Eksempler på brug af værktøjer med agentbaserede frameworks
 
-Her er nogle eksempler på, hvordan du kan implementere designmønstret for brug af værktøjer ved hjælp af forskellige agentiske frameworks:
+Her er nogle eksempler på, hvordan du kan implementere designmønsteret for værktøjsbrug ved hjælp af forskellige agentbaserede frameworks:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> er et open source AI-framework til at bygge AI-agenter. Det forenkler processen med funktionskald ved at lade dig definere værktøjer som Python-funktioner med `@tool` dekoratøren. Frameworket håndterer kommunikationsforløbet frem og tilbage mellem modellen og din kode. Det giver også adgang til forbyggede værktøjer som Fil-søgning og Kodefortolker via `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> er et AI-framework med åben kildekode til udvikling af AI-agenter. Det forenkler brugen af funktionskald ved at lade dig definere værktøjer som Python-funktioner med `@tool` decoratoren. Frameworket håndterer kommunikationen frem og tilbage mellem modellen og din kode. Det giver også adgang til færdigbyggede værktøjer som File Search og Code Interpreter via `FoundryChatClient`.
 
 Følgende diagram illustrerer processen for funktionskald med Microsoft Agent Framework:
 
 ![funktionskald](../../../translated_images/da/functioncalling-diagram.a84006fc287f6014.webp)
 
-I Microsoft Agent Framework defineres værktøjer som dekorerede funktioner. Vi kan konvertere `get_current_time` funktionen, vi så tidligere, til et værktøj ved at bruge `@tool` dekoratøren. Frameworket serialiserer automatisk funktionen og dens parametre, og opretter skemaet, som sendes til LLM.
+I Microsoft Agent Framework defineres værktøjer som funktioner med decorators. Vi kan konvertere den `get_current_time` funktion, vi så tidligere, til et værktøj ved at bruge `@tool` decoratoren. Frameworket serialiserer automatisk funktionen og dens parametre og opretter dermed det skema, der skal sendes til LLM'en.
 
 ```python
 import os
@@ -240,9 +240,9 @@ response = await agent.run("What time is it?")
 
 #### Værktøjer fra en MCP-server
 
-Værktøjer behøver ikke være funktioner i din egen kode. En server, der taler Model Context Protocol (MCP, dækket i [Lektion 11](../11-agentic-protocols/README.md)) udgiver sine værktøjer sammen med deres skemaer, og frameworket kan indlæse dem på samme måde, som det serialiserer en dekoreret funktion. `MCPStreamableHTTPTool` forbinder til en sådan server via HTTP, læser værktøjsskemaerne og tilbyder dem til modellen sammen med eventuelle lokale værktøjer.
+Værktøjer behøver ikke at være funktioner i din egen kode. En server, der understøtter Model Context Protocol (MCP, som gennemgås i [lektion 11](../11-agentic-protocols/README.md)) udstiller sine værktøjer sammen med deres skemaer, og frameworket kan indlæse dem på samme måde, som det serialiserer en funktion med en decorator. `MCPStreamableHTTPTool` opretter forbindelse til en sådan server via HTTP, læser værktøjsskemaerne og præsenterer dem for modellen sammen med eventuelle lokale værktøjer.
 
-Eksemplet nedenfor bruger websøgningsserveren hostet af <a href="https://keenable.ai" target="_blank">Keenable</a>. Den er gratis at bruge uden konto eller API-nøgle (forespørgsler er ratebegrænset pr. IP), så de eneste legitimationsoplysninger, du behøver, er dem til din model. Som med ethvert eksternt værktøj sendes de forespørgsler, modellen skriver, til den server.
+Eksemplet nedenfor bruger websøgningsserveren, der hostes af <a href="https://keenable.ai" target="_blank">Keenable</a>. Den er gratis at bruge uden en konto eller API-nøgle (anmodninger hastighedsbegrænses pr. IP-adresse), så de eneste legitimationsoplysninger, du skal bruge, er dem til din model. Som med ethvert eksternt værktøj sendes de forespørgsler, modellen skriver, til den pågældende server.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,102 +263,71 @@ async with web_search:
     print(response.text)
 ```
 
-Serveren udgiver to værktøjer, `search_web_pages` og `fetch_page_content`. Når et spørgsmål kræver aktuel information, kalder modellen `search_web_pages`, modtager titler, URL’er og tekstuddrag tilbage, og skriver sit svar ud fra dem, den samme løkke som i `get_current_time` eksemplet ovenfor.
+Serveren udstiller to værktøjer, `search_web_pages` og `fetch_page_content`. Når et spørgsmål kræver aktuelle oplysninger, kalder modellen `search_web_pages`, modtager titler, URL'er og tekstuddrag og formulerer sit svar ud fra dem. Det er den samme fremgangsmåde som i `get_current_time` eksemplet ovenfor.
   
 ### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> er et nyere agentisk framework designet til at gøre det muligt for udviklere sikkert at bygge, implementere og skalere AI-agenter med høj kvalitet og udvidelsesmuligheder uden at skulle administrere de underliggende compute- og lagringsressourcer. Det er særligt nyttigt til virksomhedsapplikationer, da det er en fuldt administreret tjeneste med enterprise-grade sikkerhed.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) er en administreret tjeneste, ikke et separat agentframework. Det har betydning, hvor et værktøj kører: Foundry udfører hostede værktøjer såsom Code Interpreter, mens din applikation selv skal udføre et brugerdefineret funktionskald og returnere resultatet. En samtale kan gemme historikken på tværs af ture; den klassiske tråd-/run-API er ikke nødvendig.
 
-Sammenlignet med udvikling direkte via LLM API, tilbyder Microsoft Foundry Agent Service nogle fordele, herunder:
+Forestil dig en salgsanalytiker hos Contoso. En lokal funktion kan hente autoriserede salgstal. Et hostet værktøj kan derefter analysere tallene uden at køre kode genereret af modellen på analytikerens arbejdsstation.
 
-- Automatisk værktøjskald – du behøver ikke parse et værktøjskald, kalde værktøjet og håndtere svaret; alt dette sker nu server-side
-- Sikkert administrerede data – i stedet for selv at styre samtalestatus, kan du stole på tråde til at gemme alle de oplysninger, du har brug for
-- Værktøjer klar til brug – værktøjer som du kan bruge til at interagere med dine datakilder, såsom Bing, Azure AI Search og Azure Functions.
+![Agenttjenesten i praksis](../../../translated_images/da/agent-service-in-action.34fb465c9a84659e.webp)
 
-Værktøjerne, der er tilgængelige i Microsoft Foundry Agent Service, kan opdeles i to kategorier:
+Følgende eksempel isolerer analysetrinnet ved hjælp af syntetiske tal. Det kalder projektets Responses API direkte uden at oprette en vedvarende agent. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) kræver en understøttet model og region og kan medføre et særskilt gebyr for containeren. Det er **ikke** påkrævet til denne lektions notesbog.
 
-1. Viden-værktøjer:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Grounding med Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Fil-søgning</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Handling-værktøjer:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Funktionskald</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Kodefortolker</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI-definerede værktøjer</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service gør det muligt at bruge disse værktøjer sammen som en `toolset`. Den bruger også `threads`, som holder styr på historikken af beskeder i en bestemt samtale.
-
-Forestil dig, at du er salgsagent hos et firma kaldet Contoso. Du ønsker at udvikle en samtaleagent, som kan besvare spørgsmål om dine salgsdata.
-
-Følgende billede illustrerer, hvordan du kunne bruge Microsoft Foundry Agent Service til at analysere dine salgsdata:
-
-![Agentic Service i aktion](../../../translated_images/da/agent-service-in-action.34fb465c9a84659e.webp)
-
-For at bruge nogle af disse værktøjer med servicen kan vi oprette en klient og definere et værktøj eller værktøjssæt. For at implementere dette praktisk kan vi bruge følgende Python-kode. LLM vil kunne kigge på værktøjssættet og beslutte, om den vil bruge den brugerdefinerede funktion, `fetch_sales_data_using_sqlite_query`, eller den forbyggede kodefortolker, afhængigt af brugerens forespørgsel.
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query function which can be found in a fetch_sales_data_functions.py file.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Initialize toolset
-toolset = ToolSet()
-
-# Initialize function calling agent with the fetch_sales_data_using_sqlite_query function and adding it to the toolset
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Initialize Code Interpreter tool and adding it to the toolset. 
-code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## Hvilke særlige overvejelser er vigtige ved brug af designmønstret for brug af værktøjer til at bygge troværdige AI-agenter?
+## Hvilke særlige overvejelser skal man gøre sig for at bygge pålidelige AI-agenter med designmønsteret for værktøjsbrug?
 
-En almindelig bekymring med dynamisk genereret SQL af LLM’er er sikkerhed, især risikoen for SQL-injektion eller ondsindede handlinger såsom sletning eller manipulation af databasen. Selvom disse bekymringer er legitime, kan de effektivt afhjælpes ved korrekt konfiguration af databaseadgangstilladelser. For de fleste databaser indebærer dette at konfigurere databasen som skrivebeskyttet. For databaseservices som PostgreSQL eller Azure SQL bør appen tildeles en skrivebeskyttet (SELECT) rolle.
+En almindelig bekymring ved SQL, der genereres dynamisk af LLM'er, er sikkerhed, især risikoen for SQL-injektion eller skadelige handlinger, såsom at slette eller manipulere databasen. Selvom disse bekymringer er berettigede, kan de effektivt afhjælpes ved at konfigurere adgangstilladelserne til databasen korrekt. For de fleste databaser indebærer det, at databasen konfigureres som skrivebeskyttet. For databasetjenester såsom PostgreSQL eller Azure SQL skal appen tildeles en skrivebeskyttet (SELECT) rolle.
 
-Kørsel af appen i et sikkert miljø øger yderligere beskyttelsen. I virksomhedsscenarier bliver data typisk ekstraheret og transformeret fra driftssystemer til en skrivebeskyttet database eller datalager med et brugervenligt skema. Denne tilgang sikrer, at data er sikre, optimeret til ydeevne og tilgængelighed, samt at appen har begrænset, skrivebeskyttet adgang.
+Hvis appen også køres i et sikkert miljø, øges beskyttelsen yderligere. I virksomhedsscenarier udtrækkes og transformeres data typisk fra driftssystemer til en skrivebeskyttet database eller et datalager med et brugervenligt skema. Denne fremgangsmåde sikrer, at dataene er beskyttede og optimeret med hensyn til ydeevne og tilgængelighed, og at appen har begrænset, skrivebeskyttet adgang.
 
-## Eksempelkoder
+## Eksempelkode
+
+Gennemfør konfigurationen af [Foundry-notesbogen](../00-course-setup/README.md#verify-your-setup). Python-notesbogen bruger lokale værktøjsfunktioner; den kræver hverken en ekstern værktøjsserver eller en model-API-nøgle.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Har du flere spørgsmål om designmønstrene for brug af værktøjer?
+## Har du flere spørgsmål om designmønstre for værktøjsbrug?
 
-Deltag i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for at møde andre lærende, deltage i kontortid og få svar på dine AI-agent-spørgsmål.
+Deltag i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for at møde andre kursister, deltage i spørgetimer og få svar på dine spørgsmål om AI-agenter.
 
 ## Yderligere ressourcer
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework Oversigt</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Workshop om Azure AI Agents Service</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Workshop om Contoso Creative Writer med flere agenter</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Oversigt over Microsoft Agent Framework</a>
 
-## Røgtjek af denne agent (valgfrit)
+## Røgtest af denne agent (Valgfrit)
 
-Efter du har lært at implementere agenter i [Lesson 16](../16-deploying-scalable-agents/README.md), kan du røgtjekke denne lektions `TravelToolAgent` (fungerer den stadig med sine værktøjer og svarer?) med [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Se [`tests/README.md`](../tests/README.md) for hvordan man kører den.
+Når du har lært at udrulle agenter i [lektion 16](../16-deploying-scalable-agents/README.md), kan du røgteste lektionens `TravelToolAgent` (kalder den stadig sine værktøjer og svarer den?) med [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Se [`tests/README.md`](../tests/README.md) for at få oplysninger om, hvordan du kører den.
 
 ## Forrige lektion
 
-[Forstå Agentiske Designmønstre](../03-agentic-design-patterns/README.md)
+[Forståelse af agentbaserede designmønstre](../03-agentic-design-patterns/README.md)
 
 ## Næste lektion
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[Agentbaseret RAG](../05-agentic-rag/README.md)
 
 ---
 

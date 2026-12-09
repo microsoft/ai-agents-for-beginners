@@ -1,135 +1,124 @@
-# 🔍 Enterprise RAG med Microsoft Foundry (.NET)
+# 🔍 Enterprise-RAG med Microsoft Foundry (.NET)
 
 ## 📋 Læringsmål
 
-Denne notesbog demonstrerer, hvordan man bygger enterprise-grade Retrieval-Augmented Generation (RAG) systemer ved hjælp af Microsoft Agent Framework i .NET med Microsoft Foundry. Du vil lære at skabe produktionsklare agenter, der kan søge gennem dokumenter og give præcise, kontekstbevidste svar med enterprise-sikkerhed og skalerbarhed.
+Brug Microsoft Agent Framework og en versionsstyret Microsoft Foundry-agent til at besvare et spørgsmål om rejseforsikring ud fra den medfølgende `document.md`.
 
-**Enterprise RAG-funktioner, du vil bygge:**
-- 📚 **Dokumentintelligens**: Avanceret dokumentbehandling med Azure AI-tjenester
-- 🔍 **Semantisk søgning**: Højtydende vektorsøgning med enterprise-funktioner
-- 🛡️ **Sikkerhedsintegration**: Rollebaseret adgang og databeskyttelsesmønstre
-- 🏢 **Skalerbar arkitektur**: Produktionsklare RAG-systemer med overvågning
+- Upload dokumentet, og vent, indtil det er færdigindekseret i et vektorlager.
+- Giv agenten et File Search-værktøj, der er afgrænset til dette lager.
+- Bed om et svar med kildehenvisninger. Prøv et uvedkommende spørgsmål for at se, om agenten følger sin instruktion om at afvise det.
+- Fjern den uploadede fil, lageret og agentversionen efter øvelsen.
 
-## 🎯 Enterprise RAG Arkitektur
+## 🎯 Enterprise-RAG-arkitektur
 
-### Kernekomponenter for Enterprise
-- **Microsoft Foundry**: Administreret enterprise AI-platform med sikkerhed og overholdelse
-- **Vedvarende agenter**: Stateful agenter med samtalehistorik og kontekststyring
-- **Vector Store Management**: Enterprise-grade dokumentindeksering og hentning
-- **Identitetsintegration**: Azure AD-autentifikation og rollebaseret adgangskontrol
+### Centrale enterprise-komponenter
+- **Microsoft Foundry**: Administreret AI-platform til virksomheder med sikkerhed og overholdelse af regler
+- **Versionsstyrede agenter**: En deklarativ Foundry-agentdefinition knytter File Search til dette kørsels vektorlager
+- **Administration af vektorlager**: Dokumentindeksering og -hentning i enterprise-klassen
+- **Identitetsintegration**: Microsoft Entra ID-godkendelse og rollebaseret adgangskontrol
 
-### .NET Enterprise-fordele
-- **Typesikkerhed**: Kompileringstid validering for RAG-operationer og datastrukturer
-- **Async ydeevne**: Ikke-blokerende dokumentbehandling og søgeoperationer
-- **Memory Management**: Effektiv ressourceudnyttelse til store dokumentsamlinger
-- **Integrationsmønstre**: Indbygget Azure tjenesteintegration med dependency injection
+### Fordele ved .NET til virksomheder
+- **Typesikkerhed**: Validering på kompileringstidspunktet af RAG-handlinger og datastrukturer
+- **Asynkron ydeevne**: Ikke-blokerende dokumentbehandling og søgehandlinger
+- **Hukommelsesadministration**: Effektiv ressourceudnyttelse til store dokumentsamlinger
+- **Integrationsmønstre**: Indbygget integration med Azure-tjenester ved hjælp af afhængighedsinjektion
 
 ## 🏗️ Teknisk arkitektur
 
-### Enterprise RAG Pipeline
+### Enterprise-RAG-pipeline
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Kerne .NET komponenter
-- **Azure.AI.Agents.Persistent**: Enterprise agentstyring med tilstandsparring
-- **Azure.Identity**: Integreret autentifikation til sikker Azure tjenesteadgang
-- **Microsoft.Agents.AI.AzureAI**: Azure-optimeret agent framework-implementering
-- **System.Linq.Async**: Højtydende asynkrone LINQ-operationer
+### Centrale .NET-komponenter
+- **Azure.AI.Projects**: Opret en versionsstyret agent, og få projektomfattede klienter til filer, vektorlager og Responses.
+- **Azure.Identity**: Brug `AzureCliCredential` efter `az login`.
+- **Microsoft Agent Framework**: Tilpas den versionsbundne Responses-klient til en `AIAgent`, og stil spørgsmålet i en `AgentSession`.
 
-## 🔧 Enterprise-funktioner & fordele
+## 🔧 Enterprise-funktioner og -fordele
 
-### Sikkerhed & Overholdelse
-- **Azure AD-integration**: Enterprise identitetsstyring og autentifikation
-- **Rollebaseret adgang**: Finmasket tilladelse til dokumentadgang og operationer
-- **Databeskyttelse**: Kryptering i hvile og under transmission for følsomme dokumenter
-- **Audit-logning**: Omfattende aktivitetsregistrering for compliance krav
+Afsnittene om sikkerhed, skalering og udrulning beskriver overvejelser om udvidelse af dette eksempel, ikke kontroller, der er implementeret af demoen.
 
-### Ydeevne & Skalerbarhed
-- **Forbindelsespuljer**: Effektiv Azure tjenesteforbindelsesstyring
-- **Async behandling**: Ikke-blokerende operationer for høj gennemløbsscenarier
-- **Caching-strategier**: Intelligent caching for ofte tilgåede dokumenter
-- **Load balancing**: Distribueret behandling til storskala implementeringer
+### Sikkerhed og overholdelse af regler
+- **Microsoft Entra ID-integration**: Identitetsadministration og godkendelse til virksomheder
+- **Rollebaseret adgang**: Finkornede tilladelser til dokumentadgang og -handlinger
+- **Databeskyttelse**: Kryptering af følsomme dokumenter i hvile og under overførsel
+- **Revisionslogning**: Omfattende aktivitetssporing, der opfylder krav til overholdelse af regler
 
-### Administration & Overvågning
-- **Helbredstjek**: Indbygget overvågning for RAG-systemets komponenter
+### Ydeevne og skalerbarhed
+- **Forbindelsespooling**: Effektiv administration af forbindelser til Azure-tjenester
+- **Asynkron behandling**: Ikke-blokerende handlinger til scenarier med høj gennemstrømning
+- **Cachelagringsstrategier**: Intelligent cachelagring af ofte tilgåede dokumenter
+- **Belastningsfordeling**: Distribueret behandling til udrulninger i stor skala
+
+### Administration og overvågning
+- **Tilstandskontroller**: Indbygget overvågning af RAG-systemkomponenter
 - **Ydeevnemålinger**: Detaljeret analyse af søgekvalitet og svartider
-- **Fejlhåndtering**: Omfattende undtagelseshåndtering med retry-politikker
-- **Konfigurationsstyring**: Miljøspecifikke indstillinger med validering
+- **Fejlhåndtering**: Omfattende undtagelseshåndtering med politikker for genforsøg
+- **Konfigurationsadministration**: Miljøspecifikke indstillinger med validering
 
-## ⚙️ Forudsætninger & Opsætning
+## ⚙️ Forudsætninger og opsætning
+
+Kør fra `05-agentic-rag/code_samples`, så `document.md` kan slås op. Brug en C#-kerne (.NET Interactive) til notesbogen. De fastlåste SDK-pakker markerer nogle Responses- og værktøjstyper som eksperimentelle; eksemplerne tilvælger eksplicit disse diagnostikmeddelelser.
 
 **Udviklingsmiljø:**
-- .NET 9.0 SDK eller højere
-- Visual Studio 2022 eller VS Code med C# udvidelse
-- Azure abonnement med Microsoft Foundry adgang
+- .NET 10 SDK eller nyere
+- Visual Studio med understøttelse af .NET 10 eller VS Code med C#-udvidelsen
+- Azure-abonnement med adgang til Microsoft Foundry
 
 **Påkrævede NuGet-pakker:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Azure autentifikationsopsætning:**
-```bash
-# Installer Azure CLI og godkend
-az login
-az account set --subscription "your-subscription-id"
+**Miljø og tilladelser:** Log på med `az login`. Din identitet skal have rollen **Foundry User** på projektet for at kunne oprette agentversionen og bruge File Search. Følg [Kursusopsætning](../../00-course-setup/README.md) for at bekræfte projektadgangen. Angiv disse shellvariabler, eller læg dem i en ikke-sporet `.env`:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Miljøkonfiguration:**
-* Microsoft Foundry konfiguration (håndteres automatisk via Azure CLI)
-* Sørg for, at du er autentificeret til det korrekte Azure abonnement
+Udrulningen skal understøtte Responses og File Search. Appen uploader kun den medfølgende `document.md`, venter på indeksering og forespørger derefter den version, den har oprettet. Den forsøger at slette denne version, vektorlageret og den uploadede fil i `finally`. Hvis en kørsel afbrydes, skal du kontrollere projektet for efterladte elementer.
 
-## 📊 Enterprise RAG-mønstre
+## 📊 Enterprise-RAG-mønstre
 
-### Dokumentstyringsmønstre
-- **Bulk Upload**: Effektiv behandling af store dokumentsamlinger
-- **Inkrementelle opdateringer**: Real-time tilføjelse og ændring af dokumenter
-- **Versionskontrol**: Dokumentversionering og ændringssporing
-- **Metadata Management**: Rige dokumentattributter og taksonomi
+### Mønstre for dokumentadministration
+- **Masseupload**: Effektiv behandling af store dokumentsamlinger
+- **Trinvise opdateringer**: Tilføjelse og ændring af dokumenter i realtid
+- **Versionsstyring**: Dokumentversionering og ændringssporing
+- **Metadataadministration**: Omfattende dokumentattributter og taksonomi
 
-### Søge- & Hentningsmønstre
-- **Hybrid søgning**: Kombination af semantisk og søgeordssøgning for optimale resultater
-- **Facetteret søgning**: Multi-dimensionel filtrering og kategorisering
-- **Relevanstilpasning**: Tilpassede scoringsalgoritmer til domænespecifikke behov
-- **Resultat-rangering**: Avanceret rangering med forretningslogik-integration
+### Mønstre for søgning og hentning
+- **Hybridsøgning**: Kombination af semantisk søgning og søgning efter nøgleord for at opnå optimale resultater
+- **Facetsøgning**: Filtrering og kategorisering i flere dimensioner
+- **Relevansjustering**: Brugerdefinerede scoringsalgoritmer til domænespecifikke behov
+- **Resultatrangering**: Avanceret rangering med integration af forretningslogik
 
 ### Sikkerhedsmønstre
-- **Dokumentniveau-sikkerhed**: Finmasket adgangskontrol pr. dokument
-- **Dataklassifikation**: Automatisk følsomhedsmærkning og beskyttelse
-- **Audit Trails**: Omfattende logning af alle RAG-operationer
-- **Privatlivsbeskyttelse**: PII-detektion og redigeringsmuligheder
+- **Sikkerhed på dokumentniveau**: Finkornet adgangskontrol for hvert dokument
+- **Dataklassificering**: Automatisk følsomhedsmærkning og -beskyttelse
+- **Revisionsspor**: Omfattende logning af alle RAG-handlinger
+- **Beskyttelse af personlige oplysninger**: Muligheder for registrering og redigering af personhenførbare oplysninger
 
 ## 🔒 Enterprise-sikkerhedsfunktioner
 
-### Autentifikation & Autorisation
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### Godkendelse og autorisation
+`AIProjectClient` bruger din Azure CLI-identitet. Tildeling af projektroller, ikke instruktionerne i prompten, afgør, hvem der kan oprette agenter eller læse uploadede filer.
 
 ### Databeskyttelse
-- **Kryptering**: End-to-end kryptering for dokumenter og søgeindekser
-- **Adgangskontroller**: Integration med Azure AD til bruger- og gruppetilladelser
-- **Dataresidens**: Geografisk datalokationskontrol for overholdelse
-- **Backup & Recovery**: Automatiserede backup- og katastrofegenopretningsfunktioner
+- **Kryptering**: Ende-til-ende-kryptering af dokumenter og søgeindekser
+- **Adgangskontroller**: Integration med Microsoft Entra ID for bruger- og gruppetilladelser
+- **Datalokalitet**: Kontrol af geografisk placering af data af hensyn til overholdelse af regler
+- **Sikkerhedskopiering og gendannelse**: Automatiseret sikkerhedskopiering og katastrofeberedskab
 
-## 📈 Ydeevneoptimering
+## 📈 Optimering af ydeevne
 
-### Async-behandlingsmønstre
+### Mønstre for asynkron behandling
 ```csharp
 // Efficient async document processing
 await foreach (var document in documentStream.AsAsyncEnumerable())
@@ -138,65 +127,65 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 }
 ```
 
-### Hukommelsesstyring
-- **Streamingbehandling**: Håndter store dokumenter uden hukommelsesproblemer
-- **Ressourcepooling**: Effektiv genbrug af dyre ressourcer
-- **Garbage Collection**: Optimerede hukommelsesallokeringsmønstre
-- **Forbindelsesstyring**: Korrekt Azure tjenesterforbindelses livscyklus
+### Hukommelsesadministration
+- **Streamingbehandling**: Håndtering af store dokumenter uden hukommelsesproblemer
+- **Ressourcepooling**: Effektiv genbrug af ressourcekrævende ressourcer
+- **Garbage collection**: Optimerede mønstre for hukommelsesallokering
+- **Forbindelsesadministration**: Korrekt livscyklusstyring af forbindelser til Azure-tjenester
 
-### Caching-strategier
-- **Forespørgselscaching**: Cache ofte udførte søgninger
-- **Dokumentcaching**: In-memory caching for varme dokumenter
-- **Indexcaching**: Optimeret vektorindekscaching
-- **Resultatcaching**: Intelligent caching af genererede svar
+### Cachelagringsstrategier
+- **Forespørgselscache**: Cachelagring af ofte udførte søgninger
+- **Dokumentcache**: Cachelagring af populære dokumenter i hukommelsen
+- **Indekscache**: Optimeret cachelagring af vektorindekser
+- **Resultatcache**: Intelligent cachelagring af genererede svar
 
-## 📊 Enterprise Use Cases
+## 📊 Enterprise-anvendelsestilfælde
 
-### Vidensstyring
-- **Virksomheds-wiki**: Intelligent søgning på tværs af virksomhedsvidensbaser
-- **Politikker & Procedurer**: Automatiseret compliance og procedurevejledning
-- **Træningsmaterialer**: Intelligente lærings- og udviklingsassistenter
-- **Forskningsdatabaser**: Akademisk og forskningspapiranalyse systemer
+### Vidensadministration
+- **Virksomhedswiki**: Intelligent søgning på tværs af virksomhedens vidensbaser
+- **Politikker og procedurer**: Automatiseret vejledning om overholdelse af regler og procedurer
+- **Undervisningsmaterialer**: Intelligent hjælp til læring og udvikling
+- **Forskningsdatabaser**: Analysesystemer til akademiske artikler og forskningsartikler
 
 ### Kundesupport
-- **Supportvidensbase**: Automatiserede kundeserviceresponser
-- **Produktdokumentation**: Intelligent informationshentning for produkter
-- **Fejlfindingvejledninger**: Kontekstuel problemløsningsassistance
-- **FAQ-systemer**: Dynamisk FAQ-generering fra dokumentsamlinger
+- **Supportvidensbase**: Automatiserede kundeservicesvar
+- **Produktdokumentation**: Intelligent hentning af produktoplysninger
+- **Fejlfindingsvejledninger**: Kontekstuel hjælp til problemløsning
+- **FAQ-systemer**: Dynamisk generering af ofte stillede spørgsmål ud fra dokumentsamlinger
 
-### Regulatorisk overholdelse
-- **Juridisk dokumentanalyse**: Kontrakt- og juridisk dokumentintelligens
-- **Overvågning af compliance**: Automatiseret kontrol af regulatorisk overholdelse
-- **Risikovurdering**: Dokumentbaseret risikoanalyse og rapportering
+### Overholdelse af lovgivning
+- **Analyse af juridiske dokumenter**: Intelligens til kontrakter og juridiske dokumenter
+- **Overvågning af overholdelse**: Automatiseret kontrol af overholdelse af lovgivning
+- **Risikovurdering**: Dokumentbaseret risikoanalyse og -rapportering
 - **Revisionsstøtte**: Intelligent dokumentsøgning til revisioner
 
-## 🚀 Produktionsimplementering
+## 🚀 Produktionsudrulning
 
-### Overvågning & Observabilitet
-- **Application Insights**: Detaljeret telemetri og ydeevneovervågning
-- **Tilpassede metrics**: Forretningsspecifik KPI-overvågning og alarmer
-- **Distribueret tracing**: End-to-end forespørgsels-sporing på tværs af services
-- **Helbredsoversigter**: Realtids visualisering af systemsundhed og ydeevne
+### Overvågning og observerbarhed
+- **Application Insights**: Detaljeret telemetri og overvågning af ydeevne
+- **Brugerdefinerede målepunkter**: Sporing og alarmering for virksomhedsspecifikke KPI'er
+- **Distribueret sporing**: Sporing af anmodninger fra ende til ende på tværs af tjenester
+- **Tilstandsdashboards**: Visualisering af systemtilstand og ydeevne i realtid
 
-### Skalerbarhed & Pålidelighed
-- **Auto-skalering**: Automatisk skalering baseret på belastning og ydeevnemetri
-- **Høj tilgængelighed**: Multiregion-implementering med failover-funktionalitet
-- **Loadtestning**: Ydeevnevalidering under enterprise belastningsforhold
-- **Katastrofegenopretning**: Automatiserede backup- og gendannelsesprocedurer
+### Skalerbarhed og pålidelighed
+- **Automatisk skalering**: Automatisk skalering baseret på belastning og ydeevnemålinger
+- **Høj tilgængelighed**: Udrulning i flere regioner med failover-funktioner
+- **Belastningstest**: Validering af ydeevne under belastningsforhold i enterprise-klassen
+- **Katastrofeberedskab**: Automatiserede procedurer for sikkerhedskopiering og gendannelse
 
-Klar til at bygge enterprise-grade RAG-systemer, der kan håndtere følsomme dokumenter i stor skala? Lad os arkitektere intelligente videnssystemer til enterprise! 🏢📖✨
+Klar til at bygge RAG-systemer i enterprise-klassen, der kan håndtere følsomme dokumenter i stor skala? Lad os designe intelligente videnssystemer til virksomheder! 🏢📖✨
 
 ## Kodeimplementering
 
-Det komplette fungerende kodeeksempel til denne lektion findes i `05-dotnet-agent-framework.cs`. 
+[Notesbogsudgave](./05-dotnet-agent-framework.ipynb) · [Filbaseret app](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
-For at køre eksemplet:
+Sådan kører du eksemplet:
 
 ```bash
-# Gør scriptet eksekverbart (Linux/macOS)
+# Make the script executable (Linux/macOS)
 chmod +x 05-dotnet-agent-framework.cs
 
-# Kør .NET Single File App
+# Run the .NET Single File App
 ./05-dotnet-agent-framework.cs
 ```
 
@@ -208,12 +197,12 @@ dotnet run 05-dotnet-agent-framework.cs
 
 Koden demonstrerer:
 
-1. **Pakkeinstallation**: Installation af nødvendige NuGet-pakker til Azure AI Agenter
-2. **Miljøkonfiguration**: Indlæsning af Microsoft Foundry endpoint- og modelindstillinger
+1. **Pakkeinstallation**: Installation af de påkrævede NuGet-pakker til Azure AI Agents
+2. **Miljøkonfiguration**: Indlæsning af indstillinger for Microsoft Foundry-slutpunkt og model
 3. **Dokumentupload**: Upload af et dokument til RAG-behandling
-4. **Vector Store oprettelse**: Oprettelse af en vektorbutik til semantisk søgning
-5. **Agentkonfiguration**: Opsætning af en AI-agent med fil-søgefunktioner
-6. **Forespørgselsudførelse**: Kørsel af forespørgsler mod det uploadede dokument
+4. **Oprettelse af vektorlager**: Oprettelse af et vektorlager til semantisk søgning
+5. **Agentkonfiguration**: Opsætning af en AI-agent med funktioner til filsøgning
+6. **Udførelse af forespørgsler**: Kørsel af forespørgsler mod det uploadede dokument
 
 ---
 

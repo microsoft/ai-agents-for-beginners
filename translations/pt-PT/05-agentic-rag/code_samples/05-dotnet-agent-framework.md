@@ -1,135 +1,124 @@
-# 🔍 RAG Empresarial com Microsoft Foundry (.NET)
+# 🔍 RAG empresarial com Microsoft Foundry (.NET)
 
-## 📋 Objetivos de Aprendizagem
+## 📋 Objetivos de aprendizagem
 
-Este notebook demonstra como construir sistemas de Geração Aumentada por Recuperação (RAG) a nível empresarial, utilizando o Microsoft Agent Framework em .NET com Microsoft Foundry. Aprenderá a criar agentes prontos para produção que podem pesquisar documentos e fornecer respostas precisas, contextualmente relevantes, com segurança e escalabilidade empresariais.
+Utilize o Microsoft Agent Framework e um agente versionado do Microsoft Foundry para responder a uma pergunta sobre seguros de viagem com base no `document.md` fornecido.
 
-**Capacidades Empresariais de RAG que irá Construir:**
-- 📚 **Inteligência de Documentos**: Processamento avançado de documentos com serviços Azure AI
-- 🔍 **Pesquisa Semântica**: Pesquisa vetorial de alto desempenho com funcionalidades empresariais
-- 🛡️ **Integração de Segurança**: Acesso baseado em papéis e padrões de proteção de dados
-- 🏢 **Arquitetura Escalável**: Sistemas RAG prontos para produção com monitorização
+- Carregue o documento e aguarde até que a indexação num arquivo vetorial esteja concluída.
+- Atribua ao agente uma ferramenta File Search com âmbito limitado a esse arquivo.
+- Peça uma resposta com citações. Experimente uma pergunta não relacionada para verificar se o agente segue a instrução para recusar.
+- Remova o ficheiro carregado, o arquivo e a versão do agente após o exercício.
 
-## 🎯 Arquitetura Empresarial RAG
+## 🎯 Arquitetura de RAG empresarial
 
-### Componentes Empresariais Principais
-- **Microsoft Foundry**: Plataforma empresarial de IA gerida com segurança e conformidade
-- **Agentes Persistentes**: Agentes com estado, histórico de conversação e gestão de contexto
-- **Gestão de Armazenamento Vetorial**: Indexação e recuperação de documentos de nível empresarial
-- **Integração de Identidade**: Autenticação Azure AD e controlo de acesso baseado em papéis
+### Componentes empresariais principais
+- **Microsoft Foundry**: Plataforma de IA empresarial gerida com segurança e conformidade
+- **Agentes versionados**: Uma definição declarativa de agente do Foundry associa o File Search ao arquivo vetorial desta execução
+- **Gestão de arquivos vetoriais**: Indexação e recuperação de documentos de nível empresarial
+- **Integração de identidade**: Autenticação com Microsoft Entra ID e controlo de acesso baseado em funções
 
-### Benefícios do .NET Empresarial
-- **Segurança de Tipos**: Validação em tempo de compilação para operações e estruturas de dados RAG
-- **Desempenho Async**: Processamento e pesquisa de documentos não bloqueantes
-- **Gestão de Memória**: Utilização eficiente de recursos para grandes coleções de documentos
-- **Padrões de Integração**: Integração nativa de serviços Azure com injeção de dependências
+### Vantagens empresariais do .NET
+- **Segurança de tipos**: Validação em tempo de compilação para operações RAG e estruturas de dados
+- **Desempenho assíncrono**: Processamento de documentos e operações de pesquisa sem bloqueios
+- **Gestão de memória**: Utilização eficiente de recursos para grandes coleções de documentos
+- **Padrões de integração**: Integração nativa com serviços do Azure através de injeção de dependências
 
-## 🏗️ Arquitetura Técnica
+## 🏗️ Arquitetura técnica
 
-### Pipeline RAG Empresarial
+### Pipeline de RAG empresarial
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Componentes Core .NET
-- **Azure.AI.Agents.Persistent**: Gestão de agentes empresariais com persistência de estado
-- **Azure.Identity**: Autenticação integrada para acesso seguro a serviços Azure
-- **Microsoft.Agents.AI.AzureAI**: Implementação do framework de agentes otimizado para Azure
-- **System.Linq.Async**: Operações LINQ assíncronas de alto desempenho
+### Componentes principais do .NET
+- **Azure.AI.Projects**: Crie um agente versionado e obtenha clientes de ficheiros, arquivos vetoriais e Responses com âmbito de projeto.
+- **Azure.Identity**: Utilize `AzureCliCredential` depois de `az login`.
+- **Microsoft Agent Framework**: Adapte o cliente Responses associado à versão a um `AIAgent` e faça a pergunta num `AgentSession`.
 
-## 🔧 Funcionalidades e Benefícios Empresariais
+## 🔧 Funcionalidades e vantagens empresariais
 
-### Segurança e Conformidade
-- **Integração Azure AD**: Gestão de identidade empresarial e autenticação
-- **Acesso Baseado em Papéis**: Permissões granulares para acesso e operações em documentos
-- **Proteção de Dados**: Encriptação em repouso e em trânsito para documentos sensíveis
-- **Registo de Auditoria**: Monitorização abrangente para requisitos de conformidade
+As secções sobre segurança, escalabilidade e implementação descrevem aspetos a considerar para expandir este exemplo, e não controlos implementados pela demonstração.
 
-### Desempenho e Escalabilidade
-- **Pooling de Conexões**: Gestão eficiente de conexões a serviços Azure
-- **Processamento Assíncrono**: Operações não bloqueantes para cenários de alto débito
-- **Estratégias de Cache**: Cache inteligente para documentos acedidos frequentemente
-- **Balanceamento de Carga**: Processamento distribuído para implantações em grande escala
+### Segurança e conformidade
+- **Integração com Microsoft Entra ID**: Gestão de identidade e autenticação empresarial
+- **Acesso baseado em funções**: Permissões granulares para acesso a documentos e operações
+- **Proteção de dados**: Encriptação de documentos sensíveis em repouso e em trânsito
+- **Registo de auditoria**: Acompanhamento abrangente da atividade para cumprir os requisitos de conformidade
 
-### Gestão e Monitorização
-- **Verificações de Saúde**: Monitorização integrada dos componentes do sistema RAG
-- **Métricas de Desempenho**: Análises detalhadas sobre qualidade de pesquisa e tempos de resposta
-- **Gestão de Erros**: Gestão abrangente de exceções com políticas de repetição
-- **Gestão de Configuração**: Definições específicas por ambiente com validação
+### Desempenho e escalabilidade
+- **Agrupamento de ligações**: Gestão eficiente das ligações aos serviços do Azure
+- **Processamento assíncrono**: Operações sem bloqueios para cenários de elevado débito
+- **Estratégias de colocação em cache**: Cache inteligente para documentos acedidos frequentemente
+- **Balanceamento de carga**: Processamento distribuído para implementações de grande escala
 
-## ⚙️ Pré-requisitos e Configuração
+### Gestão e monitorização
+- **Verificações de estado**: Monitorização integrada dos componentes do sistema RAG
+- **Métricas de desempenho**: Análise detalhada da qualidade das pesquisas e dos tempos de resposta
+- **Gestão de erros**: Gestão abrangente de exceções com políticas de repetição
+- **Gestão de configuração**: Definições específicas do ambiente com validação
 
-**Ambiente de Desenvolvimento:**
-- SDK .NET 9.0 ou superior
-- Visual Studio 2022 ou VS Code com extensão C#
-- Subscrição Azure com acesso ao Microsoft Foundry
+## ⚙️ Pré-requisitos e configuração
 
-**Pacotes NuGet Requeridos:**
+Execute a partir de `05-agentic-rag/code_samples` para que `document.md` seja resolvido. Utilize um kernel C# (.NET Interactive) para o notebook. Os pacotes SDK fixados assinalam alguns tipos de Responses e de ferramentas como experimentais; os exemplos permitem explicitamente esses diagnósticos.
+
+**Ambiente de desenvolvimento:**
+- SDK do .NET 10 ou superior
+- Visual Studio com suporte para .NET 10 ou VS Code com a extensão C#
+- Subscrição do Azure com acesso ao Microsoft Foundry
+
+**Pacotes NuGet necessários:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Configuração de Autenticação Azure:**
-```bash
-# Instale o Azure CLI e autentique-se
-az login
-az account set --subscription "your-subscription-id"
+**Ambiente e permissões:** Inicie sessão com `az login`. A sua identidade precisa da função **Foundry User** no projeto para criar a versão do agente e utilizar o File Search. Siga [Configuração do curso](../../00-course-setup/README.md) para verificar o acesso ao projeto. Defina estas variáveis de shell ou coloque-as num ficheiro `.env` não controlado pelo controlo de versões:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Configuração do Ambiente:**
-* Configuração Microsoft Foundry (gerida automaticamente via Azure CLI)
-* Certifique-se de que está autenticado na subscrição correta do Azure
+A implementação tem de suportar Responses e File Search. A aplicação carrega apenas o `document.md` fornecido, aguarda pela indexação e, em seguida, consulta a versão que criou. Tenta eliminar essa versão, o arquivo vetorial e o ficheiro carregado em `finally`. Se uma execução for interrompida, verifique se existem elementos residuais no projeto.
 
-## 📊 Padrões RAG Empresariais
+## 📊 Padrões de RAG empresarial
 
-### Padrões de Gestão de Documentos
-- **Upload em Massa**: Processamento eficiente de grandes coleções de documentos
-- **Atualizações Incrementais**: Adição e modificação de documentos em tempo real
-- **Gestão de Versões**: Versionamento de documentos e rastreio de alterações
-- **Gestão de Metadados**: Atributos ricos de documentos e taxonomia
+### Padrões de gestão de documentos
+- **Carregamento em massa**: Processamento eficiente de grandes coleções de documentos
+- **Atualizações incrementais**: Adição e modificação de documentos em tempo real
+- **Controlo de versões**: Versionamento de documentos e acompanhamento de alterações
+- **Gestão de metadados**: Atributos e taxonomia de documentos abrangentes
 
-### Padrões de Pesquisa e Recuperação
-- **Pesquisa Híbrida**: Combinação de pesquisa semântica e por palavras-chave para resultados ótimos
-- **Pesquisa Facetada**: Filtragem multidimensional e categorização
-- **Ajuste de Relevância**: Algoritmos de pontuação customizados para necessidades específicas de domínio
-- **Ranking de Resultados**: Ordenação avançada com integração de lógica de negócio
+### Padrões de pesquisa e recuperação
+- **Pesquisa híbrida**: Combinação de pesquisa semântica e por palavras-chave para obter resultados ideais
+- **Pesquisa facetada**: Filtragem e categorização multidimensionais
+- **Ajuste de relevância**: Algoritmos de classificação personalizados para necessidades específicas do domínio
+- **Ordenação de resultados**: Ordenação avançada com integração da lógica empresarial
 
-### Padrões de Segurança
-- **Segurança ao Nível de Documento**: Controlo de acesso granulado por documento
-- **Classificação de Dados**: Rotulagem automática de sensibilidade e proteção
-- **Traços de Auditoria**: Registo completo de todas as operações RAG
-- **Proteção de Privacidade**: Capacidades de deteção e anonimização de dados pessoais
+### Padrões de segurança
+- **Segurança ao nível do documento**: Controlo de acesso granular por documento
+- **Classificação de dados**: Identificação automática do nível de sensibilidade e proteção
+- **Registos de auditoria**: Registo abrangente de todas as operações RAG
+- **Proteção da privacidade**: Funcionalidades de deteção e ocultação de informações de identificação pessoal
 
-## 🔒 Funcionalidades de Segurança Empresarial
+## 🔒 Funcionalidades de segurança empresarial
 
-### Autenticação e Autorização
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
+### Autenticação e autorização
+`AIProjectClient` utiliza a sua identidade da CLI do Azure. As atribuições de funções do projeto, e não as instruções no pedido, determinam quem pode criar agentes ou ler ficheiros carregados.
 
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### Proteção de dados
+- **Encriptação**: Encriptação ponto a ponto de documentos e índices de pesquisa
+- **Controlos de acesso**: Integração com o Microsoft Entra ID para permissões de utilizadores e grupos
+- **Residência dos dados**: Controlos da localização geográfica dos dados para conformidade
+- **Cópia de segurança e recuperação**: Funcionalidades automatizadas de cópia de segurança e recuperação após desastre
 
-### Proteção de Dados
-- **Encriptação**: Encriptação fim-a-fim para documentos e índices de pesquisa
-- **Controlo de Acessos**: Integração com Azure AD para permissões de utilizadores e grupos
-- **Residência de Dados**: Controlo geográfico da localização dos dados para conformidade
-- **Backup e Recuperação**: Capacidades automáticas de backup e recuperação de desastres
+## 📈 Otimização do desempenho
 
-## 📈 Otimização de Desempenho
-
-### Padrões de Processamento Assíncrono
+### Padrões de processamento assíncrono
 ```csharp
 // Efficient async document processing
 await foreach (var document in documentStream.AsAsyncEnumerable())
@@ -138,69 +127,69 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 }
 ```
 
-### Gestão de Memória
-- **Processamento em Streaming**: Gerir documentos grandes sem problemas de memória
-- **Pooling de Recursos**: Reutilização eficiente de recursos dispendiosos
-- **Gestão de Lixo**: Padrões otimizados de alocação de memória
-- **Gestão de Conexões**: Ciclo de vida adequado das conexões aos serviços Azure
+### Gestão de memória
+- **Processamento em fluxo**: Processamento de documentos grandes sem problemas de memória
+- **Agrupamento de recursos**: Reutilização eficiente de recursos dispendiosos
+- **Recolha de lixo**: Padrões otimizados de alocação de memória
+- **Gestão de ligações**: Gestão adequada do ciclo de vida das ligações aos serviços do Azure
 
-### Estratégias de Cache
-- **Cache de Consultas**: Cache de pesquisas realizadas frequentemente
-- **Cache de Documentos**: Cache na memória para documentos "quentes"
-- **Cache de Índice**: Cache otimizado de índices vetoriais
-- **Cache de Resultados**: Cache inteligente das respostas geradas
+### Estratégias de colocação em cache
+- **Cache de consultas**: Colocação em cache de pesquisas executadas frequentemente
+- **Cache de documentos**: Cache em memória para documentos acedidos frequentemente
+- **Cache de índices**: Cache otimizada de índices vetoriais
+- **Cache de resultados**: Colocação inteligente em cache das respostas geradas
 
-## 📊 Casos de Uso Empresariais
+## 📊 Casos de utilização empresariais
 
-### Gestão do Conhecimento
-- **Wiki Corporativa**: Pesquisa inteligente através das bases de conhecimento da empresa
-- **Políticas e Procedimentos**: Cumprimento automático e orientação de procedimentos
-- **Materiais de Formação**: Assistência inteligente ao aprendizado e desenvolvimento
-- **Bases de Dados de Investigação**: Sistemas de análise de artigos académicos e de investigação
+### Gestão do conhecimento
+- **Wiki empresarial**: Pesquisa inteligente em bases de conhecimento da empresa
+- **Políticas e procedimentos**: Orientação automatizada sobre conformidade e procedimentos
+- **Materiais de formação**: Apoio inteligente à aprendizagem e ao desenvolvimento
+- **Bases de dados de investigação**: Sistemas de análise de artigos académicos e de investigação
 
-### Suporte ao Cliente
-- **Base de Conhecimento de Suporte**: Respostas automatizadas ao cliente
-- **Documentação de Produto**: Recuperação inteligente de informações de produto
-- **Guias de Resolução de Problemas**: Assistência contextual para resolução de problemas
-- **Sistemas FAQ**: Geração dinâmica de FAQ a partir de coleções de documentos
+### Apoio ao cliente
+- **Base de conhecimento de suporte**: Respostas automatizadas do serviço de apoio ao cliente
+- **Documentação de produtos**: Recuperação inteligente de informações sobre produtos
+- **Guias de resolução de problemas**: Assistência contextual para resolução de problemas
+- **Sistemas de perguntas frequentes**: Geração dinâmica de perguntas frequentes a partir de coleções de documentos
 
-### Conformidade Regulamentar
-- **Análise de Documentos Legais**: Inteligência para contratos e documentos legais
-- **Monitorização de Conformidade**: Verificação automática da conformidade regulatória
-- **Avaliação de Risco**: Análise e reporte de risco baseado em documentos
-- **Suporte a Auditorias**: Descoberta inteligente de documentos para auditorias
+### Conformidade regulamentar
+- **Análise de documentos jurídicos**: Análise inteligente de contratos e documentos jurídicos
+- **Monitorização da conformidade**: Verificação automatizada da conformidade regulamentar
+- **Avaliação de riscos**: Análise e elaboração de relatórios de risco com base em documentos
+- **Apoio à auditoria**: Descoberta inteligente de documentos para auditorias
 
-## 🚀 Implantação em Produção
+## 🚀 Implementação em produção
 
-### Monitorização e Observabilidade
-- **Application Insights**: Telemetria detalhada e monitorização de desempenho
-- **Métricas Customizadas**: Monitorização e alertas para KPIs de negócio específicos
-- **Rastreamento Distribuído**: Monitorização fim-a-fim de pedidos entre serviços
-- **Dashboards de Saúde**: Visualização em tempo real da saúde e desempenho do sistema
+### Monitorização e observabilidade
+- **Application Insights**: Telemetria detalhada e monitorização do desempenho
+- **Métricas personalizadas**: Acompanhamento e alertas de KPI específicos da empresa
+- **Rastreio distribuído**: Acompanhamento de pedidos de ponta a ponta entre serviços
+- **Painéis de estado**: Visualização em tempo real do estado e desempenho do sistema
 
-### Escalabilidade e Fiabilidade
-- **Auto-Escala**: Escalão automático baseado na carga e métricas de desempenho
-- **Alta Disponibilidade**: Implantação multi-região com capacidades de failover
-- **Teste de Carga**: Validação de desempenho sob condições de carga empresarial
-- **Recuperação de Desastres**: Procedimentos automáticos de backup e recuperação
+### Escalabilidade e fiabilidade
+- **Dimensionamento automático**: Dimensionamento automático com base na carga e nas métricas de desempenho
+- **Elevada disponibilidade**: Implementação em várias regiões com capacidades de ativação pós-falha
+- **Testes de carga**: Validação do desempenho em condições de carga empresarial
+- **Recuperação após desastre**: Procedimentos automatizados de cópia de segurança e recuperação
 
-Pronto para construir sistemas RAG a nível empresarial capazes de lidar com documentos sensíveis em escala? Vamos arquitetar sistemas inteligentes de conhecimento para a empresa! 🏢📖✨
+Pronto para criar sistemas RAG de nível empresarial capazes de processar documentos sensíveis em grande escala? Vamos conceber sistemas inteligentes de gestão do conhecimento para empresas! 🏢📖✨
 
-## Implementação de Código
+## Implementação do código
 
-O exemplo completo e funcional de código para esta lição está disponível em `05-dotnet-agent-framework.cs`. 
+[Edição para notebook](./05-dotnet-agent-framework.ipynb) · [Aplicação baseada em ficheiros](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 Para executar o exemplo:
 
 ```bash
-# Torne o script executável (Linux/macOS)
+# Make the script executable (Linux/macOS)
 chmod +x 05-dotnet-agent-framework.cs
 
-# Execute a aplicação .NET de ficheiro único
+# Run the .NET Single File App
 ./05-dotnet-agent-framework.cs
 ```
 
-Ou use `dotnet run` diretamente:
+Ou utilize diretamente `dotnet run`:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
@@ -208,12 +197,12 @@ dotnet run 05-dotnet-agent-framework.cs
 
 O código demonstra:
 
-1. **Instalação de Pacotes**: Instalar os pacotes NuGet necessários para Azure AI Agents
-2. **Configuração do Ambiente**: Carregar o endpoint Microsoft Foundry e definições do modelo
-3. **Upload de Documento**: Enviar um documento para processamento RAG
-4. **Criação do Armazenamento Vetorial**: Criar um armazenamento vetorial para pesquisa semântica
-5. **Configuração do Agente**: Configurar um agente AI com capacidades de pesquisa de ficheiros
-6. **Execução de Consultas**: Executar consultas contra o documento carregado
+1. **Instalação de pacotes**: Instalação dos pacotes NuGet necessários para o Azure AI Agents
+2. **Configuração do ambiente**: Carregamento do ponto final do Microsoft Foundry e das definições do modelo
+3. **Carregamento de documentos**: Carregamento de um documento para processamento RAG
+4. **Criação de um arquivo vetorial**: Criação de um arquivo vetorial para pesquisa semântica
+5. **Configuração do agente**: Configuração de um agente de IA com capacidades de pesquisa de ficheiros
+6. **Execução de consultas**: Execução de consultas sobre o documento carregado
 
 ---
 

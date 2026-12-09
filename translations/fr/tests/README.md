@@ -14,14 +14,16 @@ via le workflow [`.github/workflows/smoke-test.yml`](../../../.github/workflows/
 ## Comment exécuter
 
 1. **Déployez l’agent de la leçon** sur Microsoft Foundry en tant qu’agent hébergé (voir
-   la Leçon 16 pour le workflow de déploiement). Notez le **nom de l’agent** et votre
-   **point de terminaison de projet Foundry**.
-2. Ajoutez ces secrets de dépôt (Paramètres → Secrets et variables → Actions) :
+   la leçon 16 pour le processus de déploiement). Notez le **nom de l’agent** et le
+   **point de terminaison du projet Foundry**.
+2. Ajoutez ces secrets du dépôt (Paramètres → Secrets et variables → Actions) :
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. L’identité fédérée
-   doit avoir le rôle **Azure AI User** au **niveau du projet Foundry**.
-3. Depuis l’onglet **Actions**, lancez **Smoke-test hosted agents** et choisissez le
-   `tests_file` correspondant à la leçon, puis fournissez le `agent_name`
-   et le `project_endpoint` correspondants.
+   appelle uniquement l’agent déployé ; attribuez le rôle **Consommateur d’agent Foundry**
+   au niveau de l’agent, ou au niveau du projet s’il teste plusieurs agents. Elle n’a pas
+   besoin du rôle **Utilisateur Foundry** du développeur. Voir [Contrôle d’accès en fonction du rôle dans Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Dans l’onglet **Actions**, exécutez **Tester les agents hébergés** et choisissez le
+   `tests_file` de la leçon, puis fournissez les valeurs correspondantes de `agent_name` et
+   `project_endpoint`.
 
 ## Catalogue → leçon → nom de l’agent
 

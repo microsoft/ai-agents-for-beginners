@@ -2,142 +2,142 @@
 
 > _(Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın)_
 
-# Yapay Zeka Ajanlarına ve Ajan Kullanım Alanlarına Giriş
+# Yapay Zeka Ajanlarına ve Kullanım Alanlarına Giriş
 
-**Yapay Zeka Ajanlarına Yeni Başlayanlar için** kursuna hoş geldiniz! Bu kurs, yapay zeka ajanlarını sıfırdan inşa etmeye başlamanız için temel bilgileri — ve gerçek çalışan kodları — sunar.
+... kursuna hoş geldiniz: **Yeni Başlayanlar İçin Yapay Zeka Ajanları** kursu! Bu kurs, Yapay Zeka Ajanlarını sıfırdan oluşturmaya başlamanız için gereken temel bilgileri ve çalışan gerçek kodları sunar.
 
-<a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord Topluluğu</a>'nda bize selam vermeye gelin — burası, soruları yanıtlamaktan memnun olan öğrenenler ve yapay zeka geliştiricileri ile dolu.
+Şuraya uğrayın: <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord Topluluğu</a> — soruları yanıtlamaktan mutluluk duyan öğrenciler ve yapay zeka geliştiricileriyle dolu.
 
-İnşa etmeye başlamadan önce, gerçekten bir Yapay Zeka Ajanının *ne olduğunu* ve ne zaman kullanmanın anlamlı olduğunu iyice anlayalım.
+Uygulamaları oluşturmaya geçmeden önce, bir Yapay Zeka Ajanının ne *olduğunu* ve ne zaman kullanmanın mantıklı olduğunu gerçekten anladığımızdan emin olalım.
 
 ---
 
 ## Giriş
 
-Bu ders şunları kapsar:
+Bu derste ele alınacaklar:
 
-- Yapay Zeka Ajanlarının ne olduğu ve var olan farklı türleri
+- Yapay Zeka Ajanlarının ne olduğu ve hangi türlerinin bulunduğu
 - Yapay Zeka Ajanlarının en uygun olduğu görev türleri
-- Bir Ajanik çözüm tasarlarken kullanacağınız temel yapı taşları
+- Ajan tabanlı bir çözüm tasarlarken kullanacağınız temel yapı taşları
 
 ## Öğrenme Hedefleri
 
-Bu dersin sonunda şunları yapabilmelisiniz:
+Bu dersin sonunda şunları yapabiliyor olmalısınız:
 
-- Bir Yapay Zeka Ajanının ne olduğunu ve normal bir yapay zeka çözümünden nasıl farklı olduğunu açıklamak
-- Ne zaman bir Yapay Zeka Ajanına başvurulacağını (ve ne zaman başvurulmaması gerektiğini) bilmek
-- Gerçek bir dünya problemi için temel bir ajanik çözüm tasarımı taslağı hazırlamak
+- Bir Yapay Zeka Ajanının ne olduğunu ve sıradan bir yapay zeka çözümünden nasıl farklılaştığını açıklamak
+- Yapay Zeka Ajanını ne zaman kullanacağınızı bilmek (ve ne zaman kullanmayacağınızı)
+- Gerçek dünyadaki bir sorun için temel bir ajan tabanlı çözüm taslağı hazırlamak
 
 ---
 
-## Yapay Zeka Ajanlarını Tanımlama ve Yapay Zeka Ajan Türleri
+## Yapay Zeka Ajanlarını ve Türlerini Tanımlama
 
 ### Yapay Zeka Ajanları Nedir?
 
-İşte basit bir şekilde düşünmek:
+Bunu basitçe şöyle düşünebilirsiniz:
 
-> **Yapay Zeka Ajanları, Büyük Dil Modellerinin (LLM'lerin) gerçekten *bir şeyler yapmasını* sağlayan sistemlerdir — onlara sadece komutlara yanıt vermek yerine dünyada harekete geçmeleri için araçlar ve bilgi sunarlar.**
+> **Yapay Zeka Ajanları, Büyük Dil Modellerinin (BDM'lerin) gerçekten *iş yapmasını* sağlayan sistemlerdir — onlara yalnızca istemlere yanıt vermek yerine dünyada eyleme geçmeleri için araçlar ve bilgi sunarlar.**
 
 Bunu biraz açalım:
 
-- **Sistem** — Bir Yapay Zeka Ajanı sadece tek bir şey değildir. Bir arada çalışan parçalardan oluşan bir bütündür. Temelinde, her ajanın üç parçası vardır:
-  - **Ortam** — Ajanın çalıştığı alan. Bir seyahat rezervasyon ajanı için, rezervasyon platformunun kendisi olur.
-  - **Sensörler** — Ajanın ortamın mevcut durumunu okuma biçimi. Seyahat ajanımız otel müsaitliğini veya uçuş fiyatlarını kontrol edebilir.
-  - **Eyleyiciler (Aktüatörler)** — Ajanın eylem alma biçimi. Seyahat ajanı bir oda rezerve edebilir, onay gönderir veya rezervasyonu iptal edebilir.
+- **Sistem** — Yapay Zeka Ajanı tek bir şeyden ibaret değildir. Birlikte çalışan parçalardan oluşur. Her ajanın temelinde üç bileşen bulunur:
+  - **Ortam** — Ajanın çalıştığı alan. Bir seyahat rezervasyonu ajanı için bu, rezervasyon platformunun kendisidir.
+  - **Sensörler** — Ajanın ortamının mevcut durumunu nasıl okuduğu. Seyahat ajanımız otel müsaitliğini veya uçak bileti fiyatlarını kontrol edebilir.
+  - **Eyleyiciler** — Ajanın nasıl eyleme geçtiği. Seyahat ajanı oda rezervasyonu yapabilir, onay gönderebilir veya rezervasyonu iptal edebilir.
 
 ![Yapay Zeka Ajanları Nedir?](../../../translated_images/tr/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-- **Büyük Dil Modelleri** — Ajanlar LLM'lerden önce de vardı, ancak LLM'ler modern ajanları çok güçlü kılar. Doğal dili anlayabilir, bağlam üzerinde akıl yürütebilir ve belirsiz bir kullanıcı isteğini somut bir eylem planına dönüştürebilirler.
+- **Büyük Dil Modelleri** — Ajanlar BDM'lerden önce de vardı, ancak modern ajanları bu kadar güçlü kılan BDM'lerdir. Doğal dili anlayabilir, bağlam üzerinde akıl yürütebilir ve belirsiz bir kullanıcı isteğini somut bir eylem planına dönüştürebilirler.
 
-- **Eylemde Bulunmak** — Bir ajan sistemi olmadan LLM sadece metin üretir. Ajan sistemi içinde, LLM gerçekten *adımları yürütür* — bir veritabanında arama yapabilir, bir API arayabilir, mesaj gönderebilir.
+- **Eylemleri Gerçekleştirme** — Bir ajan sistemi olmadan BDM yalnızca metin üretir. Bir ajan sisteminin içindeyse BDM gerçekten *uygulayabilir* adımları — veritabanında arama yapmak, API çağırmak veya ileti göndermek gibi.
 
-- **Araçlara Erişim** — Ajanın kullanabileceği araçlar, (1) çalıştığı ortama ve (2) geliştiricinin ona verdiği yeteneklere bağlıdır. Bir seyahat ajanı uçuşları arayabilir ama müşteri kayıtlarını düzenleyemez — her şey sizin ona bağladıklarınıza bağlıdır.
+- **Araçlara Erişim** — Ajanın kullanabileceği araçlar, (1) çalıştığı ortama ve (2) geliştiricinin ona vermeyi seçtiği araçlara bağlıdır. Bir seyahat ajanı uçuş arayabilir ancak müşteri kayıtlarını düzenleyemeyebilir — her şey sizin sisteme neleri bağladığınıza bağlıdır.
 
-- **Hafıza + Bilgi** — Ajanların kısa süreli hafızası (mevcut konuşma) ve uzun süreli hafızası (müşteri veritabanı, önceki etkileşimler) olabilir. Seyahat ajanı sizin pencere kenarı koltuğu tercih ettiğinizi "hatırlayabilir".
+- **Bellek + Bilgi** — Ajanlar kısa süreli belleğe (mevcut konuşma) ve uzun süreli belleğe (bir müşteri veritabanı, geçmiş etkileşimler)sahip olabilir. Seyahat ajanı, pencere kenarı koltuklarını tercih ettiğinizi “hatırlayabilir”.
 
 ---
 
 ### Yapay Zeka Ajanlarının Farklı Türleri
 
-Bütün ajanlar aynı şekilde inşa edilmez. İşte temel türlerin seyahat rezervasyon ajanı örneğiyle açıklaması:
+Tüm ajanlar aynı şekilde oluşturulmaz. Örnek olarak bir seyahat rezervasyonu ajanını kullanarak başlıca türleri inceleyelim:
 
-| **Ajan Türü** | **Yaptığı İş** | **Seyahat Ajanı Örneği** |
+| **Ajan Türü** | **Ne Yapar** | **Seyahat Ajanı Örneği** |
 |---|---|---|
-| **Basit Refleks Ajanları** | Sert kodlanmış kuralları izler — hafıza yok, planlama yok. | Bir şikayet e-postası görür → müşteri hizmetlerine iletir. Hepsi bu. |
-| **Model Tabanlı Refleks Ajanları** | Dünyanın dahili bir modelini tutar ve değişikliklere göre günceller. | Tarihsel uçuş fiyatlarını takip eder ve aniden pahalı olan rotaları işaretler. |
-| **Amaç Odaklı Ajanlar** | Aklında bir hedef vardır ve ona adım adım ulaşmayı hesaplar. | Mevcut konumunuzdan varış noktanıza tam bir seyahat (uçuşlar, araç, otel) rezervasyonu yapar. |
-| **Fayda Odaklı Ajanlar** | Sadece *bir* çözüm bulmaz — en *iyi* olanı, ödünleri tartarak bulur. | Maliyet ile rahatlık arasında denge kurarak tercihlerinize en yüksek puanı alan seyahati bulur. |
-| **Öğrenen Ajanlar** | Geri bildirimlerden öğrenerek zaman içinde daha iyi olur. | Gezi sonrası anket sonuçlarına göre gelecekteki rezervasyon önerilerini ayarlar. |
-| **Hiyerarşik Ajanlar** | Yüksek seviyeli ajan işleri alt görevlere ayırır ve alt ajanlara devreder. | "Seyahati iptal et" talebi: uçuş iptali, otel iptali, araç kiralama iptali alt ajanlar tarafından ayrı ayrı ele alınır. |
-| **Çoklu Ajan Sistemleri (MAS)** | Birden çok bağımsız ajan birlikte (veya rekabet ederek) çalışır. | İş birliği: ayrı ajanlar otelleri, uçuşları ve eğlenceyi yönetir. Rekabet: birden çok ajan otel odalarını en iyi fiyatla doldurmak için yarışır. |
+| **Basit Refleks Ajanları** | Sabit kodlanmış kuralları izler — belleği ve planlaması yoktur. | Bir şikâyet e-postası görür → müşteri hizmetlerine iletir. Hepsi bu. |
+| **Model Tabanlı Refleks Ajanları** | Dünyanın dahili bir modelini tutar ve koşullar değiştikçe bunu günceller. | Geçmiş uçuş fiyatlarını izler ve aniden pahalılaşan rotaları işaretler. |
+| **Hedef Tabanlı Ajanlar** | Bir hedef belirler ve ona adım adım nasıl ulaşacağını bulur. | Bulunduğunuz yerden hedefinize ulaşmanız için (uçuş, araç, otel içeren) tam bir seyahat planı oluşturur. |
+| **Fayda Tabanlı Ajanlar** | Yalnızca *bir* çözüm bulmakla kalmaz — ödünleşimleri değerlendirerek *en iyi* çözümü bulur. | Tercihlerinize göre en yüksek puanı alan seyahati bulmak için maliyet ile kolaylık arasında denge kurar. |
+| **Öğrenen Ajanlar** | Geri bildirimlerden öğrenerek zamanla daha iyi hâle gelir. | Seyahat sonrası anket sonuçlarına göre gelecekteki rezervasyon önerilerini ayarlar. |
+| **Hiyerarşik Ajanlar** | Üst düzey bir ajan işi alt görevlere böler ve bunları daha alt düzeydeki ajanlara devreder. | “Seyahati iptal et” isteği; uçuşu, oteli ve araç kiralamayı iptal etme görevlerine bölünür ve her biri bir alt ajan tarafından ele alınır. |
+| **Çoklu Ajan Sistemleri (MAS)** | Birlikte çalışan birden fazla bağımsız ajan (ya da rekabet eden). | İş birliğine dayalı: Ayrı ajanlar otelleri, uçuşları ve eğlence seçeneklerini ele alır. Rekabete dayalı: Birden fazla ajan, otel odalarını en iyi fiyata ayarlamak için yarışır. |
 
-Microsoft platformları ayrıca ajanları orkestrasyonu kimin yürüttüğüne göre sınıflandırır — hangi adımın sonraki olacağına karar veren mantık. Bu platform seçimleri, yukarıdaki davranışa dayalı türlerden ayrıdır: seyahat asistanınız Microsoft'un orkestrasyonunu veya kendi kodunuzu kullanabilir. Seçenekleri [Ders 02'de Microsoft ajan türlerine genel bakış](../02-explore-agentic-frameworks/README.md#microsoft-ajan-türlerine-genel-bakış) bölümünde karşılaştırın.
-
----
-
-## Yapay Zeka Ajanlarını Ne Zaman Kullanmalı
-
-Sadece *kullanabilirsiniz* diye her zaman *kullanmalısınız* anlamına gelmez. İşte ajanların gerçekten parladığı durumlar:
-
-![Yapay Zeka Ajanları Ne Zaman Kullanılır?](../../../translated_images/tr/when-to-use-ai-agents.54becb3bed74a479.webp)
-
-- **Açık Uçlu Problemler** — Bir problemi çözmek için adımlar önceden programlanamaz. LLM'nin yolu dinamik olarak bulması gerekir.
-- **Çok Adımlı Süreçler** — Tek bir arama veya üretim değil, birden fazla adımda araç kullanmayı gerektiren görevler.
-- **Zamanla İyileşme** — Sistemin kullanıcı geri bildirimleri veya çevresel sinyallerle daha akıllı hale gelmesini istediğinizde.
-
-Dersin ilerleyen bölümlerinde, **Güvenilir Yapay Zeka Ajanları İnşa Etmek** dersinde, yapay zeka ajanlarını ne zaman (ve ne zaman *kullanılmaması* gerektiğini) daha derinlemesine inceleyeceğiz.
+Microsoft platformları, ajanları orkestre eden sistemi — bir sonraki adımın hangisi olacağına karar veren mantığı — kimin çalıştırdığına göre de sınıflandırır. Bu platform seçenekleri, yukarıdaki davranış temelli türlerden ayrıdır: Seyahat asistanınız Microsoft'un orkestrasyonunu ya da kendi kodunuzu kullanabilir. Seçenekleri [02. Derste Microsoft ajan türlerine genel bakış](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 
-## Ajanik Çözümlerin Temelleri
+## Yapay Zeka Ajanları Ne Zaman Kullanılmalı?
+
+Bir Yapay Zeka Ajanı *kullanabiliyor* olmanız, onu her zaman *kullanmanız*. gerektiği anlamına gelmez. Ajanların gerçekten öne çıktığı durumlar şunlardır:
+
+![Yapay Zeka Ajanları ne zaman kullanılmalı?](../../../translated_images/tr/when-to-use-ai-agents.54becb3bed74a479.webp)
+
+- **Ucu Açık Sorunlar** — Bir sorunu çözme adımları önceden programlanamıyorsa. İzlenecek yolu dinamik olarak belirlemesi için BDM'ye ihtiyaç duyarsınız.
+- **Çok Adımlı Süreçler** — Tek bir sorgulama veya içerik üretiminin ötesinde, birkaç tur boyunca araçların kullanılmasını gerektiren görevler.
+- **Zaman İçinde İyileşme** — Sistemin kullanıcı geri bildirimlerine veya çevresel sinyallere göre daha akıllı hâle gelmesini istediğinizde.
+
+Yapay Zeka Ajanlarının ne zaman kullanılacağını (ve ne zaman *kullanılmayacağını*) daha ayrıntılı olarak kursun ilerleyen bölümlerindeki **Güvenilir Yapay Zeka Ajanları Oluşturma** dersinde ele alacağız.
+
+---
+
+## Ajan Tabanlı Çözümlerin Temelleri
 
 ### Ajan Geliştirme
 
-Bir ajan inşa ettiğinizde ilk yapacağınız şey, *neler yapabileceğini* tanımlamaktır — onun araçları, eylemleri ve davranışları.
+Bir ajan oluştururken yapacağınız ilk şey, onun *neler yapabileceğini* — araçlarını, eylemlerini ve davranışlarını — tanımlamaktır.
 
-Bu kursta, ana platform olarak **Microsoft Foundry Agent Servisi**ni kullanıyoruz. Destekler:
+Bu kursta ana platformumuz olarak **Microsoft Foundry Agent Service'i** kullanıyoruz. Bu platform şunları destekler:
 
-- OpenAI, Mistral, Meta (Llama) gibi sağlayıcılardan modeller
-- Tripadvisor gibi sağlayıcılardan lisanslı veriler
-- Standardize edilmiş OpenAPI 3.0 araç tanımları
+- OpenAI, Mistral ve Meta gibi sağlayıcıların modelleri (Llama)
+- Tripadvisor gibi sağlayıcıların lisanslı verileri
+- Standartlaştırılmış OpenAPI 3.0 araç tanımları
 
-### Ajanik Desenler
+### Ajan Tabanlı Örüntüler
 
-LLM'lerle iletişim kurarken istemler (prompt) kullanırsınız. Ajanlarda her istemi elle hazırlamanız her zaman mümkün olmaz — ajan birden fazla adımda harekete geçmelidir. İşte burada **Ajanik Desenler** devreye girer. Bunlar, LLM'leri daha ölçeklenebilir ve güvenilir biçimde yönlendirmek ve düzenlemek için yeniden kullanılabilir stratejilerdir.
+BDM'lerle istemler aracılığıyla iletişim kurarsınız. Ajanlarda her istemi elle hazırlamanız her zaman mümkün değildir — ajanın birçok adım boyunca eyleme geçmesi gerekir. İşte bu noktada **Ajan Tabanlı Örüntüler** devreye girer. Bunlar, BDM'leri daha ölçeklenebilir ve güvenilir bir şekilde istemek ve orkestre etmek için kullanılabilecek, yeniden kullanılabilir stratejilerdir.
 
-Bu kurs en yaygın ve faydalı ajanik desenler etrafında yapılandırılmıştır.
+Bu kurs, en yaygın ve yararlı ajan tabanlı örüntüler etrafında yapılandırılmıştır.
 
-### Ajanik Çerçeveler
+### Ajan Tabanlı Çerçeveler
 
-Ajanik Çerçeveler, geliştiricilere ajanlar inşa etmek için hazır şablonlar, araçlar ve altyapı sağlar. Şunları kolaylaştırırlar:
+Ajan tabanlı çerçeveler, geliştiricilere ajan oluşturmak için kullanıma hazır şablonlar, araçlar ve altyapı sunar. Şunları kolaylaştırırlar:
 
-- Araçları ve yetenekleri bağlamak
-- Ajanın ne yaptığını gözlemlemek (ve yanlış gittiğinde hata ayıklamak)
-- Birden fazla ajan arasında iş birliği yapmak
+- Araçları ve yetenekleri bağlamayı
+- Ajanın ne yaptığını gözlemlemeyi (ve işler ters gittiğinde hata ayıklamayı)
+- Birden fazla ajan arasında iş birliği kurmayı
 
-Bu kursta, üretime hazır ajanlar inşa etmek için **Microsoft Agent Framework (MAF)** üzerine odaklanıyoruz.
+Bu kursta, üretime hazır ajanlar oluşturmak için **Microsoft Agent Framework ((MAF))** üzerinde duruyoruz.
 
 ---
 
 ## Kod Örnekleri
 
-Çalışırken görmek ister misiniz? İşte bu ders için kod örnekleri:
+Python not defterini çalıştırmadan önce [kurs kurulumunu tamamlayın ve oturum açma kontrollerini yapın](../00-course-setup/README.md#verify-your-setup). Foundry projesine erişimi olan kişisel bir Microsoft hesabı yeterlidir.
 
 - 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
 - 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
 
 ---
 
-## Sorularınız mı Var?
+## Sorularınız mı var?
 
-Diğer öğrenenlerle bağlantı kurmak, ofis saatlerine katılmak ve topluluktan Yapay Zeka Ajanı sorularınızı yanıtlatmak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)'a katılın.
+Diğer öğrencilerle bağlantı kurmak, çalışma saatlerine katılmak ve Yapay Zeka Ajanlarıyla ilgili sorularınıza topluluktan yanıt almak için [Microsoft Foundry Discord'a](https://discord.com/invite/ATgtXmAS5D) katılın.
 
 
 ---
 
-## Bu Ajanı Hızlı Test Etme (İsteğe Bağlı)
+## Bu Ajanı Hızlıca Test Etme (İsteğe bağlı)
 
-[Ders 16’da](../16-deploying-scalable-agents/README.md) ajan dağıtmayı öğrendiğinizde, bu dersin `TravelAgent`'ı için hazır katalog [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) ile hızlı bir dağıtım sonrası sağlık kontrolü ekleyebilirsiniz. Nasıl çalıştırılacağını `tests/README.md` dosyasında görebilirsiniz.
+Ajanları dağıtmayı öğrendikten sonra [16. Derste](../16-deploying-scalable-agents/README.md), bu derse ait `TravelAgent` hazır kataloğu kullanarak dağıtım sonrası hızlı bir sağlık kontrolü ekleyebilirsiniz [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json)Nasıl yapılacağını öğrenmek için şu kaynağa bakın: [`tests/README.md`](../tests/README.md) çalıştırma yönergeleri.
 
 ---
 
@@ -147,7 +147,7 @@ Diğer öğrenenlerle bağlantı kurmak, ofis saatlerine katılmak ve toplulukta
 
 ## Sonraki Ders
 
-[Ajanik Çerçeveleri Keşfetmek](../02-explore-agentic-frameworks/README.md)
+[Ajan Tabanlı Çerçeveleri Keşfetme](../02-explore-agentic-frameworks/README.md)
 
 ---
 

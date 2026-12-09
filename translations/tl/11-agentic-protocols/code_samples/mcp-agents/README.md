@@ -1,274 +1,249 @@
-# Pagtatayo ng Mga Sistema ng Komunikasyon ng Ahente-sa-Ahente gamit ang MCP
+# Pagbuo ng mga Sistema ng Komunikasyon ng Ahente-sa-Ahente gamit ang MCP
 
-> TL;DR - Maaari Ka Bang Gumawa ng Agent2Agent Communication sa MCP? Oo!
+> Ginagamit ng halimbawang ito ang MCP Python SDK 2.3.0 upang ipakita ang Streamable HTTP, mga update sa progreso, paghingi ng input mula sa tao, at isang event store na nasa memorya. Hindi nito pinananatili ang mga session ng client kapag nag-restart ang proseso. Hindi ginagamit ang sampling na pinasimulan ng server; direktang kumonekta sa isang model provider kapag kailangan ng server ng content na binuo ng modelo.
 
-Malaki na ang pag-unlad ng MCP mula sa orihinal nitong layunin na "magbigay ng konteksto sa LLMs". Sa mga kamakailang pagpapahusay kabilang ang [resumable streams](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [elicitation](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling), at mga notification ([progress](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) at [resources](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), ang MCP ngayon ay nagbibigay ng matibay na pundasyon para sa pagtatayo ng masalimuot na mga sistema ng komunikasyon ng ahente-sa-ahente.
+Nagbibigay ang MCP ng pamantayang paraan para makakonekta ang mga host sa mga tool at data. Nakatuon ang halimbawang ito sa mga kasalukuyang pattern ng SDK para sa Streamable HTTP, mga notification sa progreso, at paghingi ng input. Para sa kasalukuyang gabay sa integrasyon ng Agent Framework, tingnan ang [gabay sa paglipat sa MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-## Ang Maling Pananaw Tungkol sa Ahente/Kagamitan
+Ginagamit ng standalone client ang `ClientSession` upang direktang ipakita ang mga callback sa progreso at paghingi ng input sa antas ng protocol. Hiwalay ito sa pag-inject ng low-level session sa isang MCP tool ng Agent Framework; para sa mga MCP tool na pinamamahalaan ng framework, gamitin ang high-level na lifecycle na `mcp.Client` na inilalarawan sa gabay sa paglipat.
 
-Habang mas maraming mga developer ang sumusubok sa mga kagamitan na may mga katangian ng ahente (tumakbo nang matagal, maaaring mangailangan ng karagdagang input habang tumatakbo, atbp.), isang karaniwang maling paniniwala na hindi angkop ang MCP dahil sa mga unang halimbawa na ang mga kagamitan ay nakatuon lamang sa simpleng request-response na mga pattern.
+## Maling Pagkakaunawa sa Ahente/Tool
 
-Luma na ang pananaw na ito. Ang espesipikasyon ng MCP ay malaki na ang na-update sa nakalipas na mga buwan na may mga kakayahan na nagpapatigil sa agwat para sa pagtatayo ng mga ahenteng tumatakbo nang matagal:
+Habang mas maraming developer ang nagsisiyasat ng mga tool na may mga agentic na gawi (matagal tumatakbo, maaaring mangailangan ng karagdagang input habang isinasagawa, atbp.), karaniwang maling pagkaunawa na hindi angkop ang MCP, pangunahin dahil nakatuon ang mga unang halimbawa ng primitive nito para sa mga tool sa mga simpleng pattern ng request-response.
 
-- **Streaming at Bahagyang Mga Resulta**: Real-time na mga update ng progreso habang tumatakbo
-- **Resumability**: Maaaring muling kumonekta ang mga kliyente at magpatuloy pagkatapos ng pagkakahiwalay
-- **Durability**: Nananatili ang mga resulta kahit may restart ang server (hal. sa pamamagitan ng mga link na resource)
-- **Multi-turn**: Interactive na input habang tumatakbo sa pamamagitan ng elicitation at sampling
+Kayang suportahan ng mga MCP tool ang matagal na tumatakbong gawi ng ahente kapag ipinatupad ng host at server ang mga kaugnay na feature ng protocol:
 
-Maaaring pagsamahin ang mga tampok na ito upang payagan ang masalimuot na mga aplikasyon na ahente o multi-agent, lahat ay nakabase sa MCP protocol.
+- **Streaming at mga Bahagyang Resulta**: Mga update sa progreso nang real-time habang isinasagawa
+- **Muling pag-play ng mga event**: Maaaring magbigay ang server ng event store para sa mga sinusuportahang daloy ng muling pagkonekta; nasa memorya ang store ng halimbawang ito at hindi ito nananatili.
+- **Pagpapanatili ng datos**: Kayang magpanatili ng mga persistent resource ng estado ng gawain sa mga pag-restart ng server kapag sinusuportahan ng durable storage.
+- **Maraming palitan ng mensahe**: Nagbibigay-daan ang paghingi ng input sa server na humingi ng input mula sa tao. Para sa content na binuo ng modelo, direktang tumawag sa provider sa halip na magsimula ng mga bagong integrasyon ng sampling na pinasimulan ng server.
 
-Para sa sanggunian, tatawagin nating "tool" ang isang ahente na available sa isang MCP server. Nangangahulugan ito ng pagkakaroon ng host application na nagpapatupad ng MCP client na nagtatatag ng session sa MCP server at maaaring tumawag sa ahente.
+Maaaring pagsama-samahin ang mga feature na ito upang makabuo ng mga kumplikadong agentic at multi-agent na application, na lahat ay naka-deploy sa MCP protocol.
 
-## Ano ang Ginagawa ng MCP Tool na "Agentic"?
+Para sa sanggunian, tatawagin nating "tool" ang ahenteng available sa isang MCP server. Ipinahihiwatig nito ang pagkakaroon ng host application na nagpapatupad ng MCP client na nagtatatag ng session sa MCP server at maaaring tumawag sa ahente.
 
-Bago pumasok sa implementasyon, itakda natin kung anong mga kakayahan sa imprastruktura ang kailangan para suportahan ang mga ahenteng tumatakbo nang matagal.
+## Ano ang Nagiging Dahilan para Maging "Agentic" ang isang MCP Tool?
 
-> Ituturing natin ang ahente bilang isang entidad na maaaring kumilos nang autonomous sa mahabang panahon, kaya nitong hawakan ang mga komplikadong gawain na maaaring mangailangan ng maraming pakikipag-ugnayan o pagsasaayos batay sa real-time na feedback.
+Bago talakayin ang pagpapatupad, tukuyin muna natin ang mga kakayahan ng imprastraktura na kailangan upang masuportahan ang mga ahenteng matagal tumatakbo.
 
-### 1. Streaming at Bahagyang Mga Resulta
+> Tutukuyin natin ang ahente bilang isang entidad na kayang gumana nang nagsasarili sa loob ng mahabang panahon, at kayang humawak ng mga kumplikadong gawain na maaaring mangailangan ng maraming pakikipag-ugnayan o pagbabago batay sa feedback na natatanggap nang real-time.
 
-Hindi epektibo ang tradisyunal na mga pattern ng request-response para sa mga long-running na gawain. Kailangan ng mga ahente na magbigay ng:
+### 1. Streaming at mga Bahagyang Resulta
 
-- Real-time na mga update ng progreso
-- Mga panandaliang resulta
+Hindi angkop ang mga tradisyonal na pattern ng request-response para sa mga gawaing matagal tumakbo. Kailangang makapagbigay ang mga ahente ng:
 
-**Suporta ng MCP**: Pinapayagan ng mga notification ng pag-update ng resource ang streaming ng bahagyang mga resulta, ngunit nangangailangan ito ng maingat na disenyo upang maiwasan ang mga salungatan sa modelo ng JSON-RPC na 1:1 na request/response.
+- Mga update sa progreso nang real-time
+- Mga pansamantalang resulta
 
-| Tampok                    | Kaso ng Paggamit                                                                                                                                                                | Suporta ng MCP                                                                            |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Real-time Progress Updates | Humihiling ang user ng gawain sa paglipat ng codebase. Nagsi-stream ang ahente ng progreso: "10% - Sinusuri ang mga dependencies... 25% - Kinokopya ang mga TypeScript files... 50% - Ina-update ang mga imports..." | ✅ Mga notification ng progreso                                                           |
-| Partial Results            | "Mag-generate ng libro" na gawain ay nag-stream ng bahagyang mga resulta, hal. 1) Balangkas ng kwento, 2) Listahan ng mga kabanata, 3) Bawat kabanata kapag tapos na. Maaaring tignan, kanselahin, o baguhin ng host anumang oras. | ✅ Maaaring "palawakin" ang mga notification upang isama ang bahagyang mga resulta, tingnan ang mga panukala sa PR 383, 776 |
+**Suporta ng MCP**: Nagbibigay-daan ang mga notification sa pag-update ng resource para mag-stream ng mga bahagyang resulta, bagama't kailangan itong planuhin nang maingat upang maiwasan ang mga salungatan sa 1:1 na modelo ng request/response ng JSON-RPC.
+
+| Feature                    | Gamit                                                                                                                                                                       | Suporta ng MCP                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Mga Update sa Progreso nang Real-time | Humihiling ang user ng gawain para mag-migrate ng codebase. Nag-i-stream ang ahente ng progreso: "10% - Sinusuri ang mga dependency... 25% - Kino-convert ang mga TypeScript file... 50% - Ina-update ang mga import..."          | ✅ Mga notification sa progreso                                                                  |
+| Mga Bahagyang Resulta            | Nag-i-stream ng mga bahagyang resulta ang gawaing "Bumuo ng aklat", hal., 1) Balangkas ng takbo ng kuwento, 2) Listahan ng mga kabanata, 3) Bawat kabanata kapag nakumpleto. Maaaring suriin, kanselahin, o baguhin ng host ang direksyon sa anumang yugto. | ✅ Maaaring "palawakin" ang mga notification upang magsama ng mga bahagyang resulta; tingnan ang mga proposal sa PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Larawan 1:</strong> Ipinapakita ng diagram na ito kung paano nagsi-stream ang MCP agent ng mga real-time na update ng progreso at bahagyang mga resulta sa host application habang tumatakbo ang mahaba-habang gawain, na nagbibigay-daan sa user na subaybayan ang pagtakbo sa real time.
+<strong>Larawan 1:</strong> Ipinapakita ng diagram na ito kung paano nag-i-stream ang isang MCP agent ng mga update sa progreso at bahagyang resulta nang real-time papunta sa host application habang isinasagawa ang isang gawaing matagal tumakbo, upang masubaybayan ng user ang pagpapatupad nang real-time.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Host App<br/>(Kliyente ng MCP)
-    participant Server as MCP Server<br/>(Kagamitan ng Ahente)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Simulan ang mahabang gawain
-    Host->>Server: Tawagin ang agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop Mga Update sa Progreso
-        Server-->>Host: Progreso + bahagyang mga resulta
-        Host-->>User: I-stream ang mga update
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ Panghuling resulta
-    Host-->>User: Kumpleto
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
-### 2. Resumability
+### 2. Kakayahang Magpatuloy
 
-Kailangan ng mga ahente na harapin nang maayos ang mga pagkaantala sa network:
+Kailangang maayos na makahawak ang mga ahente ng mga pagkaantala sa network:
 
-- Muling kumonekta pagkatapos ng pagkahiwalay ng kliyente
-- Magpatuloy mula sa huling natapos (muling paghahatid ng mensahe)
+- Muling kumonekta pagkatapos madiskonekta ang (client)
+- Magpatuloy mula sa puntong pinaghintuan (muling paghahatid ng mensahe)
 
-**Suporta ng MCP**: Sinusuportahan ngayon ng MCP StreamableHTTP transport ang session resumption at message redelivery gamit ang mga session ID at huling event ID. Mahalaga na ang server ay dapat magpatupad ng EventStore na nagpapahintulot ng event replays kapag muling kumokonekta ang client.  
-Tandaan na may panukalang pang-komunidad (PR #975) na sumusuri sa transport-agnostic na resumable streams.
+**Suporta ng MCP**: Kayang i-replay ng Streamable HTTP ang mga nakaimbak na event kapag nagbibigay ang server ng event store. Nasa memorya ang `SimpleEventStore` ng repositoryong ito, kaya nawawala ang laman nito kapag huminto ang server. Sumasaklaw ang mga halimbawa ng client ng SDK 2.x dito sa mga aktibong koneksyon; hindi nila pinananatili ang mga session ID ng client o ipinagpapatuloy ang proseso ng client pagkatapos mag-restart.
 
-| Tampok      | Kaso ng Paggamit                                                                                                                                            | Suporta ng MCP                                                          |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Resumability | Naka-disconnect ang kliyente sa kalagitnaan ng mahaba-habang gawain. Sa muling pagkonekta, nagpapatuloy ang session na may mga na-miss na event na nire-replay, na tuloy-tuloy na nagpapatuloy mula sa huling punto. | ✅ StreamableHTTP transport na may session IDs, event replay, at EventStore |
+| Feature      | Gamit                                                                                                                                                   | Suporta ng MCP                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Muling pag-play ng mga event | Muling kumokonekta ang isang client habang tumatakbo pa ang server at humihiling ng mga event pagkatapos ng nakaimbak na event ID. | ✅ Kayang i-replay ng Streamable HTTP ang mga event kapag may naka-configure na event store; gumagamit ang halimbawang ito ng imbakan sa memorya. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Larawan 2:</strong> Ipinapakita ng diagram na ito kung paano pinapayagan ng StreamableHTTP transport at event store ng MCP ang seamless session resumption: kung magdi-disconnect ang kliyente, maaari itong muling kumonekta at ire-replay ang mga na-miss na event, nagpapatuloy ang gawain nang hindi nawawala ang progreso.
+<strong>Larawan 2:</strong> Ipinapakita ng diagram na ito ang pattern ng muling pag-play ng mga event sa panig ng server. Hindi nananatili ang store sa memorya ng halimbawa kapag nag-restart ang server, at hindi pinananatili ng client nito ang estado ng session.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Host App<br/>(Kliyente ng MCP)
-    participant Server as Server ng MCP<br/>(Kagamitan ng Ahente)
-    participant Store as Tindahan ng Kaganapan
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: Simulan ang gawain
-    Host->>Server: Tawagan ang kagamitan [sesyon: abc123]
-    Server->>Store: I-save ang mga kaganapan
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 Nawalang koneksyon
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: Muling kumonekta [sesyon: abc123]
-    Store-->>Server: I-play muli ang mga kaganapan
-    Server-->>Host: Habulin + magpatuloy
-    Host-->>User: ✅ Kumpleto
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
-### 3. Durability
+### 3. Pagpapanatili ng Datos
 
-Kailangan ng mga mahaba-habang ahente ang persistenteng estado:
+Nangangailangan ng persistent na estado ang mga ahenteng matagal tumatakbo:
 
-- Nananatili ang mga resulta kahit magkaroon ng restart ang server
-- Maaaring kunin ang status nang hiwalay
-- Pagsubaybay ng progreso sa iba't ibang session
+- Nananatili ang mga resulta kahit mag-restart ang server
+- Maaaring kunin ang status sa ibang paraan
+- Pagsubaybay sa progreso sa iba't ibang session
 
-**Suporta ng MCP**: Sinusuportahan na ngayon ng MCP ang Resource link na uri ng return para sa tawag sa tool. Ngayon, isang posibleng pattern ay magdisenyo ng tool na lumilikha ng resource at agad na nagbabalik ng resource link. Maaari pang ipagpatuloy ng tool ang gawain sa background at i-update ang resource. Sa kabilang banda, maaaring piliin ng kliyente na i-poll ang estado ng resource para makuha ang bahagyang o kompletong resulta (batay sa mga update na ibinibigay ng server) o mag-subscribe para sa mga notification ng update.
+**Suporta ng MCP**: Sinusuportahan na ngayon ng MCP ang uri ng return na Resource link para sa mga pagtawag sa tool. Sa kasalukuyan, isang posibleng pattern ang pagdisenyo ng tool na lumilikha ng resource at agad na nagbabalik ng resource link. Maaari pa ring ipagpatuloy ng tool ang gawain sa background at i-update ang resource. Maaari namang piliin ng client na paulit-ulit na suriin ang estado ng resource na ito upang makakuha ng mga bahagya o kumpletong resulta (batay sa mga update ng resource na ibinibigay ng server), o mag-subscribe sa resource para makatanggap ng mga notification sa update.
 
-Isang limitasyon dito ay ang pag-poll sa mga resource o pag-subscribe para sa mga update ay maaaring kumonsumo ng mga resource na may epekto sa malawakang paggamit. May bukas na panukalang pang-komunidad (kasama ang #992) na sumusuri sa posibilidad ng pagsasama ng mga webhook o trigger na maaaring tawagan ng server upang ipaalam sa client/host application ang mga update.
+Isang limitasyon dito na maaaring gumamit ng mga resource ang paulit-ulit na pagsuri sa mga ito o pag-subscribe para sa mga update, na may mga epekto sa malawakang paggamit. May bukas na panukala mula sa komunidad (kabilang ang #992) na nagsisiyasat sa posibilidad ng pagsasama ng mga webhook o trigger na maaaring tawagin ng server upang abisuhan ang client/host application tungkol sa mga update.
 
-| Tampok    | Kaso ng Paggamit                                                                                                                                  | Suporta ng MCP                                                    |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Durability | Nag-crash ang server habang ginagawa ang data migration task. Nanatili ang mga resulta at progreso pagkatapos ng restart, maaaring tingnan ng client ang status at magpatuloy mula sa persistent na resource. | ✅ Resource links na may persistent storage at status notifications |
+| Feature    | Gamit                                                                                                                                        | Suporta ng MCP                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Pagpapanatili ng datos | Nagka-crash ang server habang isinasagawa ang gawain sa paglipat ng data. Nananatili ang mga resulta at progreso pagkatapos mag-restart; maaaring tingnan ng client ang status at magpatuloy mula sa persistent resource. | ✅ Mga resource link na may persistent storage at mga notification sa status |
 
-Ngayon, isang karaniwang pattern ay magdisenyo ng tool na lumilikha ng resource at agad na nagbabalik ng resource link. Maaari patuloy na pagtrabahuan ng tool sa background ang gawain, magbigay ng mga notification ng resource na nagsisilbing mga update ng progreso o isama ang bahagyang mga resulta, at i-update ang nilalaman ng resource kung kinakailangan.
+Sa kasalukuyan, karaniwang pattern ang pagdisenyo ng tool na lumilikha ng resource at agad na nagbabalik ng resource link. Maaari nitong ipagpatuloy ang gawain sa background, magpadala ng mga notification sa resource na nagsisilbing mga update sa progreso o naglalaman ng mga bahagyang resulta, at mag-update ng content sa resource kung kinakailangan.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Larawan 3:</strong> Ipinakikita ng diagram na ito kung paano ginagamit ng mga MCP agent ang mga persistent na resource at mga notification ng status upang matiyak na ang mga mahaba-habang gawain ay nananatili kahit may restart ng server, na nagpapahintulot sa mga kliyente na tingnan ang progreso at kunin ang mga resulta kahit matapos ang mga pagkabigo.
+<strong>Larawan 3:</strong> Ipinapakita ng diagram na ito kung paano gumagamit ang mga MCP agent ng mga persistent resource at notification sa status upang matiyak na nagpapatuloy ang mga gawaing matagal tumakbo kahit mag-restart ang server. Dahil dito, maaaring tingnan ng mga client ang progreso at kunin ang mga resulta kahit matapos ang mga pagkabigo.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Host App<br/>(Kliyente ng MCP)
-    participant Server as MCP Server<br/>(Kagamitan ng Ahente)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
     participant DB as Persistent Storage
 
-    User->>Host: Simulan ang gawain
-    Host->>Server: Tawagan ang kagamitan
-    Server->>DB: Lumikha ng mapagkukunan + mga update
-    Server-->>Host: 🔗 Link ng mapagkukunan
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 Muling simulan ang server
+    Note over Server: 💥 Server restart
 
-    User->>Host: Suriin ang kalagayan
-    Host->>Server: Kuhanin ang mapagkukunan
-    Server->>DB: I-load ang estado
-    Server-->>Host: Kasalukuyang progreso
-    Server->>DB: Kumpleto + ipaalam
-    Host-->>User: ✅ Kumpleto
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
-### 4. Multi-Turn Interactions
+### 4. Mga Pakikipag-ugnayang Maraming Palitan
 
-Kalimitang kailangan ng mga ahente ang karagdagang input habang tumatakbo:
+Madalas mangailangan ng karagdagang input ang mga ahente habang isinasagawa ang gawain:
 
-- Paglilinaw o pag-apruba mula sa tao
-- Tulong mula sa AI para sa mga komplikadong desisyon
-- Dinamikong pagsasaayos ng mga parametro
+- Paglilinaw o pag-apruba ng tao
+- Tulong ng AI para sa mga kumplikadong desisyon
+- Dinamikong pagbabago ng mga parameter
 
-**Suporta ng MCP**: Ganap na sinusuportahan sa pamamagitan ng sampling (para sa input ng AI) at elicitation (para sa input ng tao).
+**Suporta ng MCP**: Sinusuportahan ng paghingi ng input ang pagkuha ng input mula sa tao. Hindi na inirerekomenda ng gabay sa paglipat ng Agent Framework ang mga bagong integrasyon ng sampling na pinasimulan ng server; direktang tawagan ang model provider mula sa server kapag kailangan ng content na binuo ng AI.
 
-| Tampok                  | Kaso ng Paggamit                                                                                                                                     | Suporta ng MCP                                            |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Multi-Turn Interactions | Ang travel booking agent ay humihiling ng kumpirmasyon ng presyo mula sa user, pagkatapos ay humihingi ng AI na ibuod ang data ng paglalakbay bago tapusin ang booking transaction. | ✅ Elicitation para sa input ng tao, sampling para sa input ng AI |
+| Feature                 | Gamit                                                                                                                                     | Suporta ng MCP                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Mga Pakikipag-ugnayang Maraming Palitan | Humihingi ng kumpirmasyon sa presyo mula sa user ang travel booking agent bago kumpletuhin ang transaksiyon sa pagbu-book. | ✅ Paghingi ng input mula sa tao |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Larawan 4:</strong> Ipinapakita ng diagram na ito kung paano maaaring interactive na humiling ang mga MCP agent ng input mula sa tao o humingi ng tulong mula sa AI habang tumatakbo, na sumusuporta sa mga komplikadong workflow na multi-turn tulad ng mga kumpirmasyon at dinamikong paggawa ng desisyon.
+<strong>Larawan 4:</strong> Ipinapakita ng diagram na ito kung paano maaaring humingi ang MCP server ng input mula sa tao habang isinasagawa ang gawain; nananatiling responsibilidad ng application/provider ang mga pagtawag sa modelo.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Host App<br/>(Kliyente ng MCP)
-    participant Server as MCP Server<br/>(Kagamitan ng Ahente)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Mag-book ng flight
-    Host->>Server: Tawagan ang travel_agent
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
 
-    Server->>Host: Elicitation: "Kumpirmahin ang $500?"
-    Note over Host: Elicitation callback (kung available)
-    Host->>User: 💰 Kumpirmahin ang presyo?
-    User->>Host: "Oo"
-    Host->>Server: Nakumpirma
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
 
-    Server->>Host: Sampling: "Ibuod ang data"
-    Note over Host: AI callback (kung available)
-    Host->>Server: Ulat ng buod
-
-    Server->>Host: ✅ Flight na na-book
+    Server->>Host: ✅ Flight booked
 ```
 
-## Pagpapatupad ng Mga Mahabang Tumakbong Ahente sa MCP - Pangkalahatang Tanaw ng Code
+## Pagpapatupad ng mga Ahenteng Matagal Tumakbo sa MCP - Pangkalahatang-ideya ng Code
 
-Bilang bahagi ng artikulong ito, nagbibigay kami ng isang [code repository](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) na naglalaman ng kumpletong implementasyon ng mga mahaba-habang tumakbong ahente gamit ang MCP Python SDK na may StreamableHTTP transport para sa session resumption at message redelivery. Ipinapakita ng implementasyon kung paano maaaring pagsamahin ang mga kakayahan ng MCP upang magpayagan ng masalimuot na pag-uugali na parang ahente.
+Ginagamit ng halimbawang ito ang MCP Python SDK 2.3.0 kasama ang Streamable HTTP. Ipinapakita nito ang mga notification sa progreso at paghingi ng input; mayroon ding event store sa memorya ang server upang ipakita ang muling pag-play ng mga event. Hindi pinananatili ng interactive client ang mga session ID o nagpapatuloy pagkatapos mag-restart ng proseso.
 
-Partikular, nagpapatupad kami ng server na may dalawang pangunahing tool na ahente:
+Partikular na ipinapatupad natin ang isang server na may dalawang pangunahing tool ng ahente:
 
-- **Travel Agent** - Nagsasagawa ng simulasyon ng serbisyo sa pag-book ng biyahe na may kumpirmasyon ng presyo gamit ang elicitation
-- **Research Agent** - Nagsasagawa ng mga gawain sa pananaliksik na may AI-assisted summaries gamit ang sampling
+- **Travel Agent** - Ginagaya ang serbisyo ng pagbu-book ng biyahe na humihingi ng kumpirmasyon sa presyo
+- **Research Agent** - Ginagaya ang daloy ng pananaliksik at nag-uulat na hindi ito nagtatanong sa mga source o modelo
 
-Parehong ipinapakita ng mga ahenteng ito ang mga real-time na update ng progreso, mga interactive na kumpirmasyon, at mga ganap na kakayahan sa session resumption.
+Ipinapakita ng dalawang tool ang mga update sa progreso. Humihingi rin ang travel tool ng kumpirmasyon mula sa tao sa pamamagitan ng paghingi ng input. Sadyang iniiwasan ng research tool ang sampling na pinasimulan ng server; dapat direktang tawagan ng mga production server ang kanilang model provider.
 
-### Mga Pangunahing Konsepto sa Implementasyon
+### Mahahalagang Konsepto sa Pagpapatupad
 
-Ipinapakita ng mga sumusunod na seksyon ang implementasyon ng ahente sa server-side at ang paghawak ng host sa client-side para sa bawat kakayahan:
+Ipinapakita ng mga sumusunod na seksyon ang pagpapatupad ng ahente sa panig ng server at ang pangangasiwa ng host sa panig ng client para sa bawat kakayahan:
 
-#### Streaming at Mga Update ng Progreso - Real-time na Katayuan ng Gawain
+#### Streaming at mga Update sa Progreso - Status ng Gawain nang Real-time
 
-Pinapayagan ng streaming ang mga ahente na magbigay ng mga real-time na update ng progreso habang tumatakbo ang mga mahahabang gawain, na nagpapanatili sa mga user na may kaalaman sa katayuan ng gawain at mga panandaliang resulta.
+Nagbibigay-daan ang streaming sa mga ahente na magbigay ng mga update sa progreso nang real-time habang isinasagawa ang mga gawaing matagal tumakbo, upang malaman ng mga user ang status ng gawain at mga pansamantalang resulta.
 
-**Implementasyon ng Server (nagpapadala ng mga notification ng progreso ang ahente):**
+**Pagpapatupad sa Server (nagpapadala ang ahente ng mga notification sa progreso):**
 
 ```python
-# Mula sa server/server.py - Ahente ng paglalakbay na nagpapadala ng mga update sa progreso
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # Gawin ang trabaho nang ipinalalagay
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
+```
 
-# Alternatibo: I-log ang mga mensahe para sa detalyadong hakbang-hakbang na mga update
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Pagpapatupad sa Client (tumatanggap ang host ng mga update sa progreso):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Implementasyon ng Client (tumanggap ang host ng mga update ng progreso):**
+#### Paghingi ng Input - Paghiling ng Input mula sa User
+
+Nagbibigay-daan ang paghingi ng input sa mga ahente na humingi ng input mula sa user habang isinasagawa ang gawain. Mahalaga ito para sa mga kumpirmasyon, paglilinaw, o pag-apruba habang isinasagawa ang mga gawaing matagal tumakbo.
+
+**Pagpapatupad sa Server (humihingi ng kumpirmasyon ang ahente):**
 
 ```python
-# Mula sa client/client.py - Kliyenteng humahawak ng real-time na mga abiso
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
-
-# Magrehistro ng tagapangasiwa ng mensahe kapag lumilikha ng sesyon
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Elicitation - Humihiling ng Input ng User
-
-Pinapayagan ng elicitation ang mga ahente na humiling ng input ng user habang tumatakbo. Mahalaga ito para sa mga kumpirmasyon, paglilinaw, o pag-apruba sa mga mahahabang gawain.
-
-**Implementasyon ng Server (ang ahente ay humihiling ng kumpirmasyon):**
-
-```python
-# Mula sa server/server.py - Ahente ng paglalakbay na humihiling ng kumpirmasyon ng presyo
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # Magpatuloy sa pag-book
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # I-cancel ang booking
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**Implementasyon ng Client (nagbibigay ang host ng elicitation callback):**
+**Pagpapatupad sa Client (nagbibigay ang host ng callback para sa paghingi ng input):**
 
 ```python
-# Mula sa client/client.py - Paghawak ng kliyente sa mga kahilingan ng elicitation
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# Irehistro ang callback kapag lumilikha ng session
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### Sampling - Humihiling ng Tulong mula sa AI
+#### Mga pagtawag sa modelo
 
-Pinapayagan ng sampling ang mga ahente na humiling ng tulong mula sa LLM para sa mga komplikadong desisyon o pagbuo ng nilalaman habang tumatakbo. Nagpapahintulot ito ng hybrid na workflow ng tao at AI.
+Ang research tool sa halimbawang ito ay pagpapakita ng protocol, hindi AI researcher: ginagaya nito ang progreso at tahasang iniuulat na hindi ito nagtanong sa mga source o modelo. Kapag kailangan ng server ng content na binuo ng modelo, direktang tawagan ang naka-configure nitong provider. Hindi na inirerekomenda ng kasalukuyang gabay sa paglipat ng Agent Framework ang mga bagong integrasyon ng MCP sampling na pinasimulan ng server.
 
-**Implementasyon ng Server (ang ahente ay humihiling ng tulong mula sa AI):**
+#### Muling pag-play ng mga event gamit ang event store
 
-```python
-# Mula sa server/server.py - Ahente ng pananaliksik na humihiling ng buod mula sa AI
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+Ipinapasa ng server ang `EventStore` sa `MCPServer.streamable_http_app` upang mai-replay ng transport ang mga nakaimbak na event. Nasa memorya ang `SimpleEventStore` at tumatagal lamang habang tumatakbo ang proseso ng server. Hindi pinananatili ng mga client ng SDK 2.x sa halimbawang ito ang mga session ID o nagpapatuloy pagkatapos mag-restart ng proseso ng client.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Implementasyon ng Client (nagbibigay ang host ng sampling callback):**
+**Pagpapatupad ng Event Store (pinananatili ng server ang estado ng session):**
 
 ```python
-# Mula sa client/client.py - Pag-handle ng client ng mga kahilingan sa sampling
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # Sa isang totoong aplikasyon, ito ay maaaring tumawag sa isang LLM API
-    # Para sa layunin ng demonstrasyon, nagbibigay kami ng isang mock na tugon
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Irehistro ang callback kapag gumagawa ng session
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Resumability - Patuloy na Session Sa Kabila ng mga Pagkawala ng Koneksyon
-
-Tinitiyak ng resumability na ang mga mahahabang gawain ng ahente ay makakaligtas sa mga pagka-disconnect ng client at maipagpapatuloy nang tuluy-tuloy kapag muling nakonekta. Ipinapatupad ito sa pamamagitan ng event stores at mga resumption token.
-
-**Implementasyon ng Event Store (hawak ng server ang session na estado):**
-
-```python
-# Mula sa server/event_store.py - Simpleng in-memory na imbakan ng mga pangyayari
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # I-replay lamang ang mga kaganapang nangyari matapos sa orihinal na stream ng sesyon.
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,141 +310,106 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# Mula sa server/server.py - Ipinapasa ang imbakan ng pangyayari sa tagapamahala ng sesyon
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Gumawa ng tagapamahala ng sesyon gamit ang imbakan ng pangyayari para sa pagpapatuloy
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Pinapagana ng imbakan ng pangyayari ang pagpapatuloy ng sesyon
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# Paggamit: I-initialize gamit ang imbakan ng pangyayari
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Metadata ng Client na may Resumption Token (muling kumonekta ang client gamit ang nakaimbak na estado):**
+Maaaring muling kumonekta ang host application at humiling ng muling pag-play kapag pinananatili nito ang kinakailangang estado ng transport. Sadyang hindi ipinapatupad ng halimbawang ito ang pagpapanatili ng estado sa panig ng client; dapat gumamit ang mga production application ng kasalukuyang lifecycle ng SDK at durable task store sa halip na kopyahin ang dating pattern ng token file.
 
-```python
-# Mula sa client/client.py - Pagpapatuloy ng kliyente gamit ang metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Gamitin ang umiiral na token ng pagpapatuloy upang ipagpatuloy kung saan tayo huminto
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Gumawa ng callback upang i-save ang token ng pagpapatuloy kapag natanggap
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Magpadala ng kahilingan gamit ang metadata ng pagpapatuloy
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Pinapanatili ng host application ang mga session ID at mga resumption token nang lokal, na nagpapahintulot dito na muling kumonekta sa mga umiiral na session nang hindi nawawala ang progreso o estado.
-
-### Organisasyon ng Code
+### Pagkakaayos ng Code
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Larawan 5:</strong> Arkitektura ng sistema ng ahente na nakabase sa MCP
+<strong>Larawan 5:</strong> Arkitektura ng sistemang ahenteng batay sa MCP
 </div>
 
 ```mermaid
 graph LR
-    User([Gumagamit]) -->|"Gawain"| Host["Host<br/>(MCP Kliyente)"]
-    Host -->|listahan ng mga gamit| Server[MCP Server]
-    Server -->|Inilalantad| AgentsTools[Mga Ahente bilang mga Gamit]
-    AgentsTools -->|Gawain| AgentA[Ahente sa Paglalakbay]
-    AgentsTools -->|Gawain| AgentB[Ahente sa Pananaliksik]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Binabantayan| StateUpdates[Mga Pag-unlad at Mga Update sa Estado]
-    Server -->|Ipinapahayag| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
     class Host,Server,StateUpdates core;
 ```
 
-**Pangunahing Mga File:**
+**Mahahalagang File:**
 
-- **`server/server.py`** - Resumable MCP server na may travel at research agents na naglalaman ng elicitation, sampling, at mga update ng progreso
-- **`client/client.py`** - Interactive na host application na may suporta sa resumption, mga callback handler, at pamamahala ng token
-- **`server/event_store.py`** - Implementasyon ng event store na nagpapahintulot ng session resumption at message redelivery
+- **`server/server.py`** - MCP server na may kumpirmasyon sa pagbiyahe, ginagayang pananaliksik, mga update sa progreso, at opsyonal na pag-iimbak ng event
+- **`client/client.py`** - Interactive na MCP SDK 2.x client na gumagamit ng kasalukuyang mga API para sa Streamable HTTP, progreso, at paghingi ng input
+- **`client/long_running_client.py`** - Demo ng mga notification sa progreso na hindi interactive
+- **`server/event_store.py`** - Mga implementasyon ng event store na nasa memorya at SQLite
 
-## Pagpapalawak sa Multi-Agent Communication sa MCP
+## Pagpapalawak sa Komunikasyon ng Maramihang Ahente sa MCP
 
-Maaaring palawakin ang nasa itaas na implementasyon sa mga multi-agent system sa pamamagitan ng pagpapahusay sa katalinuhan at lawak ng host application:
+Maaaring palawakin ang implementasyon sa itaas para sa mga multi-agent system sa pamamagitan ng pagpapahusay sa katalinuhan at saklaw ng host application:
 
-- **Intelligent Task Decomposition**: Sinusuri ng host ang mga komplikadong hiling ng user at hinahati ito sa mga subtask para sa iba’t ibang specialized agents
-- **Multi-Server Coordination**: Pinapanatili ng host ang koneksyon sa maraming MCP server, bawat isa ay may iba't ibang kakayahan ng agent
-- **Task State Management**: Sinusubaybayan ng host ang progreso sa maraming kasabay na agent task, pinangangasiwaan ang mga dependencies at sequencing
-- **Resilience at Pag-uulit**: Pinamamahalaan ng host ang mga pagkabigo, nagpapatupad ng retry logic, at nire-reroute ang mga gawain kapag hindi available ang mga ahente
-- **Result Synthesis**: Pinagsasama ng host ang mga output mula sa maraming ahente upang makabuo ng magkakaugnay na panghuling resulta
+- **Matalinong Pagbubuo ng mga Subgawain**: Sinusuri ng host ang mga kumplikadong kahilingan ng user at hinahati ang mga ito sa mga subgawain para sa iba't ibang espesyalisadong ahente
+- **Koordinasyon ng Maramihang Server**: Pinananatili ng host ang mga koneksyon sa maraming MCP server, na bawat isa ay naglalantad ng magkakaibang kakayahan ng ahente
+- **Pamamahala sa Estado ng Gawain**: Sinusubaybayan ng host ang progreso ng maraming sabay-sabay na gawain ng ahente, at pinangangasiwaan ang mga dependency at pagkakasunod-sunod
+- **Katatagan at mga Muling Pagsubok**: Pinangangasiwaan ng host ang mga pagkabigo, nagpapatupad ng lohika sa muling pagsubok, at inililipat ang mga gawain kapag hindi available ang mga ahente
+- **Pagsasama-sama ng mga Resulta**: Pinagsasama ng host ang mga output mula sa maraming ahente upang makabuo ng magkakaugnay na panghuling resulta
 
-Ang host ay umuunlad mula sa simpleng kliyente tungo sa isang matalinong tagapamahala, na nakikipag-coordinate sa mga distributed na kakayahan ng ahente habang pinapanatili ang parehong pundasyon ng MCP protocol.
+Nagbabago ang host mula sa isang simpleng client tungo sa isang matalinong tagapag-ugnay, na nagko-coordinate ng mga ipinamahaging kakayahan ng ahente habang pinananatili ang parehong pundasyon ng MCP protocol.
 
 ## Konklusyon
 
-Ang mga pinahusay na kakayahan ng MCP - mga notification ng resource, elicitation/sampling, resumable streams, at persistent resources - ay nagpapahintulot ng masalimuot na pakikipag-ugnayan ng ahente-sa-ahente habang pinapanatili ang pagiging simple ng protocol.
+Kayang maglantad ng progreso at humingi ng input ng user ang mga MCP tool nang hindi inaako ang mga responsibilidad ng host sa model provider. Gawing tahasan ang estado ng client/server, at gumamit ng durable storage kapag kailangang manatili ang isang gawain kahit mag-restart ang proseso.
 
 ## Pagsisimula
 
-Handa ka nang gumawa ng sarili mong agent2agent system? Sundin ang mga hakbang na ito:
+Handa ka na bang bumuo ng sarili mong agent2agent system? Sundin ang mga hakbang na ito:
 
 ### 1. Patakbuhin ang Demo
 
 ```bash
-# Simulan ang server na may event store para sa pagpapatuloy
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# Sa isa pang terminal, patakbuhin ang interactive client
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**Mga magagamit na utos sa interactive na mode:**
+**Mga available na command sa interactive mode:**
 
-- `travel_agent` - Mag-book ng biyahe na may kumpirmasyon ng presyo gamit ang elicitation
-- `research_agent` - Magsagawa ng pananaliksik na may AI-assisted summaries gamit ang sampling
-- `list` - Ipakita ang lahat ng available na tools
-- `clean-tokens` - Alisin ang mga resumption token
-- `help` - Ipakita ang detalyadong tulong sa utos
-- `quit` - Lumabas sa client
+- `travel_agent` - Mag-book ng biyahe na may kumpirmasyon sa presyo sa pamamagitan ng paghingi ng input
+- `research_agent` - Gayahin ang daloy ng pananaliksik (walang source o modelong tinatanong)
+- `list` - Ipakita ang lahat ng available na tool
+- `help` - Ipakita ang detalyadong tulong sa mga command
+- `quit` - Isara ang client
 
-### 2. Subukan ang Mga Kakayahan sa Resumption
+Patakbuhin ang maikling demo ng progreso sa ibang terminal gamit ang:
 
-- Magsimula ng mahaba-habang tumakbong ahente (hal. `travel_agent`)
-- Putulin ang client habang tumatakbo (Ctrl+C)
-- I-restart ang client - awtomatiko itong magpapatuloy mula sa huling hinto
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Tuklasin at Palawakin pa
+Nawawala ang event store na nasa memorya kapag huminto ang server. Hindi ipinagpapatuloy ng halimbawang ito ang client pagkatapos mag-restart ng proseso.
 
-- **Suriin ang mga halimbawa**: Tingnan ang [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Sumali sa komunidad**: Makilahok sa mga talakayan ng MCP sa GitHub
-- **Magsimula**: Magsimula sa isang simpleng mahaba-habang gawain at unti-unting idagdag ang streaming, resumability, at multi-agent na koordinasyon
+### 2. Siyasatin at Palawakin
 
-Ipinapakita nito kung paano pinapayagan ng MCP ang matalinong pag-uugali ng agent habang pinapanatili ang pagiging simple ng tool-based.
+- **Siyasatin ang mga halimbawa**: Tingnan ang [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Sumali sa komunidad**: Makilahok sa mga talakayan tungkol sa MCP sa GitHub
+- **Mag-eksperimento**: Magsimula sa isang simpleng tool at magdagdag ng mga notification sa progreso, paghingi ng input, at koordinasyon ng maraming ahente
 
-Sa kabuuan, mabilis ang pag-unlad ng MCP protocol spec; hinihikayat ang mambabasa na suriin ang opisyal na website ng dokumentasyon para sa pinakabagong mga update - https://modelcontextprotocol.io/introduction
+Ipinapakita nito kung paano pinapagana ng MCP ang matatalinong gawi ng ahente habang pinananatili ang pagiging simple na nakabatay sa mga tool.
+
+Sa kabuuan, mabilis na umuunlad ang espesipikasyon ng protocol ng MCP; hinihikayat ang mambabasa na suriin ang opisyal na website ng dokumentasyon para sa mga pinakabagong update - https://modelcontextprotocol.io/introduction
 
 ---
 

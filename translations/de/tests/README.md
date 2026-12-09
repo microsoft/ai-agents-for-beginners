@@ -1,69 +1,71 @@
-# Agent Smoke Tests
+# Agent-Rauchtests
 
-Dieser Ordner enthält **Smoke-Test-Kataloge** für die Agenten, die Sie im Kurs entwickeln.
-Ein Smoke-Test ist eine kostengünstige, schnelle Überprüfung, dass ein **bereitgestellter Microsoft Foundry gehosteter
-Agent** erreichbar ist, reagiert und seinen grundlegendsten Aufforderungserwartungen folgt. Es ist das erste Tor — kein Ersatz für die vollständige Bewertungs-
-pipeline, die Sie in [Lesson 10](../10-ai-agents-production/README.md) und
-[Lesson 16](../16-deploying-scalable-agents/README.md) erlernen.
+Dieser Ordner enthält **Rauchtest-Kataloge** für die Agents, die Sie im Kurs erstellen.
+Ein Rauchtest ist eine kostengünstige, schnelle Prüfung, ob ein **bereitgestellter, von Microsoft Foundry gehosteter
+Agent** erreichbar ist, antwortet und seine grundlegendsten Prompt-
+erwartungen erfüllt. Er ist eine erste Hürde — kein Ersatz für die vollständige Evaluierungs-
+pipeline, die Sie in [Lektion 10](../10-ai-agents-production/README.md) und
+[Lektion 16](../16-deploying-scalable-agents/README.md) kennenlernen.
 
-
-Die Kataloge werden von der [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action über den Workflow [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+Die Kataloge werden von der GitHub Action [AI-Rauchtest](https://github.com/marketplace/actions/ai-smoke-test)
+über den Workflow [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
 verwendet.
 
-## Wie man ausführt
+## Ausführen
 
-1. **Stellen Sie den Agenten der Lektion** als gehosteten Agenten bei Microsoft Foundry bereit (siehe
-   Lektion 16 für den Bereitstellungs-Workflow). Beachten Sie den **Agentennamen** und Ihren
-   **Foundry Projekt-Endpunkt**.
-2. Fügen Sie diese Repository-Secrets hinzu (Einstellungen → Secrets und Variablen → Aktionen):
+1. **Stellen Sie den Agent der Lektion** in Microsoft Foundry als gehosteten Agent bereit (siehe
+   Lektion 16 für den Bereitstellungs-Workflow). Notieren Sie sich den **Agent-Namen** und Ihren
+   **Foundry-Projektendpunkt**.
+2. Fügen Sie diese Repository-Geheimnisse hinzu (Settings → Secrets and variables → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Die föderierte
-   Identität benötigt die Rolle **Azure AI User** im **Foundry-Projektbereich**.
-3. Führen Sie unter dem Tab **Actions** die Aktion **Smoke-test hosted agents** aus und wählen Sie die
-   `tests_file` der Lektion aus, geben Sie dann den passenden `agent_name` und
+   Identität ruft nur den bereitgestellten Agent auf; weisen Sie **Foundry Agent Consumer**
+   auf Agent-Ebene zu oder auf Projektebene, wenn mehrere Agents getestet werden. Sie
+   benötigt nicht die Rolle **Foundry User** des Entwicklers. Siehe [Foundry-RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Starten Sie auf der Registerkarte **Actions** den Workflow **Gehostete Agents rauchtesten** und wählen Sie den
+   `tests_file` für die Lektion aus. Geben Sie anschließend das passende `agent_name` und
    `project_endpoint` an.
 
-## Katalog → Lektion → Agentenname
+## Katalog → Lektion → Agent-Name
 
 | Katalog | Lektion | Agent bereitstellen als |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Einführung in KI-Agenten](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Werkzeugnutzung](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Einführung in AI-Agents](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Tool-Nutzung](../04-tool-use/README.md) | `TravelToolAgent` |
 | [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Bereitstellung skalierbarer Agenten](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Skalierbare Agents bereitstellen](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Welche Lektionen haben Smoke-Tests?
+## Für welche Lektionen gibt es Rauchtests?
 
-Smoke-Tests gelten für Lektionen, in denen Sie einen **Agenten bereitstellen**, dessen Textantworten
-gegen bekannten Inhalt geprüft werden können. Lektionen, die konzeptionell sind, nur lokal ausgeführt werden
-oder nicht-deterministische kreative Ausgaben erzeugen, sind absichtlich ausgeschlossen:
+Rauchtests sind für Lektionen vorgesehen, in denen Sie einen **Agent bereitstellen**, dessen Textantworten
+anhand bekannter Inhalte überprüft werden können. Lektionen, die konzeptionell sind, nur lokal ausgeführt werden
+oder nichtdeterministische kreative Ausgaben erzeugen, sind bewusst ausgeschlossen:
 
-- **Lektion 17 (Erstellung lokaler KI-Agenten)** läuft vollständig auf Ihrem Rechner mit
-  Foundry Local und stellt **keinen** Foundry Responses-Endpunkt zur Verfügung, daher ist diese
-  Aktion nicht anwendbar. Validieren Sie sie, indem Sie das Notebook lokal ausführen.
-- Design-Patterns und Theorie-Lektionen (02, 03, 06, 07, 09, 12) liefern keinen einzigen
-  bereitstellbaren Agenten für Smoke-Tests.
+- **Lektion 17 (Lokale AI-Agents erstellen)** wird vollständig auf Ihrer Workstation mit
+  Foundry Local ausgeführt und stellt **keinen** Foundry Responses-Endpunkt bereit. Daher ist diese
+  Action nicht anwendbar. Überprüfen Sie die Funktion, indem Sie das Notebook lokal ausführen.
+- Lektionen zu Entwurfsmustern und Theorie (02, 03, 06, 07, 09, 12) enthalten keinen einzelnen
+  bereitstellbaren Agent, der rauchgetestet werden könnte.
 
-## Katalogschema (kurze Referenz)
+## Katalogschema (Kurzübersicht)
 
-Jeder Katalog ist ein JSON-Dokument mit einem obersten `tests`-Array. Jeder Eintrag sendet per POST
-eine Eingabeaufforderung und prüft die Antwort:
+Jeder Katalog ist ein JSON-Dokument mit einem Array auf oberster Ebene `tests`. Jeder Eintrag sendet per POST
+einen Prompt und überprüft die Antwort:
 
 | Feld | Bedeutung |
 |-------|---------|
-| `id` | Eindeutige Schritt-ID, die im Protokoll angezeigt wird. |
+| `id` | Eindeutige Schrittkennung, die im Protokoll ausgegeben wird. |
 | `description` | Für Menschen lesbarer Zweck. |
-| `prompt` | Die an den Agenten gesendete Nachricht. |
-| `assertions.status` | Erwarteter HTTP-Status (Standard 200). |
-| `assertions.contains_any` | Besteht, wenn die Antwort eines dieser Teilstrings enthält. |
-| `assertions.contains_all` | Besteht, wenn die Antwort jeden Teilstring enthält. |
-| `assertions.contains_none` | Besteht, wenn die Antwort keinen dieser Teilstrings enthält. |
-| `save_response_id_as` | Speichert die Antwort-ID für einen späteren Mehrschritt. |
-| `use_previous_response_id` | Sendet diese Eingabe verkettet an eine gespeicherte Antwort-ID. |
+| `prompt` | Die an den Agent gesendete Nachricht. |
+| `assertions.status` | Erwarteter HTTP-Status (Standardwert 200). |
+| `assertions.contains_any` | Bestanden, wenn die Antwort eine dieser Teilzeichenfolgen enthält. |
+| `assertions.contains_all` | Bestanden, wenn die Antwort jede dieser Teilzeichenfolgen enthält. |
+| `assertions.contains_none` | Bestanden, wenn die Antwort keine dieser Teilzeichenfolgen enthält. |
+| `save_response_id_as` | Speichert die Antwort-ID für einen späteren Schritt mit mehreren Gesprächsrunden. |
+| `use_previous_response_id` | Sendet diese Gesprächsrunde verkettet mit einer gespeicherten Antwort-ID. |
 
-Assertions sind groß-/kleinschreibungsunabhängige Teilstring-Prüfungen. Siehe die
-[Action-Dokumentation](https://github.com/marketplace/actions/ai-smoke-test) für
-das vollständige Schema, einschließlich Foundry verwalteter Konversationsressourcen.
+Bei den Überprüfungen handelt es sich um nicht zwischen Groß- und Kleinschreibung unterscheidende Teilzeichenfolgenvergleiche. Siehe die
+[Dokumentation der Action](https://github.com/marketplace/actions/ai-smoke-test) für
+das vollständige Schema, einschließlich von Foundry verwalteter Konversationsressourcen.
 
 ---
 

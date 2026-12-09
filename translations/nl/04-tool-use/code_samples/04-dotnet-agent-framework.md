@@ -1,109 +1,111 @@
-# 🛠️ Geavanceerd gereedschapgebruik met Azure OpenAI (Responses API) (.NET)
+# 🛠️ Geavanceerd toolgebruik met Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Leerdoelen
 
-Deze notebook demonstreert enterprise-klasse integratiepatronen voor gereedschap met het Microsoft Agent Framework in .NET en Azure OpenAI (Responses API). Je leert geavanceerde agenten bouwen met meerdere gespecialiseerde gereedschappen, gebruikmakend van C#'s sterke typecontrole en .NET's enterprise functies.
+Dit notebook demonstreert integratiepatronen voor tools op ondernemingsniveau met behulp van het Microsoft Agent Framework in .NET met Microsoft Foundry (Responses API). Je leert geavanceerde agents te bouwen met meerdere gespecialiseerde tools, waarbij je gebruikmaakt van de sterke typering van C# en de enterprise-functies van .NET.
 
-### Geavanceerde gereedschapsmogelijkheden die je zult beheersen
+### Geavanceerde mogelijkheden van tools die je onder de knie krijgt
 
-- 🔧 **Multi-Gereedschap Architectuur**: Agenten bouwen met meerdere gespecialiseerde mogelijkheden
-- 🎯 **Type-Veilige Gereedschapsuitvoering**: Gebruik maken van C#'s compile-tijd validatie
-- 📊 **Enterprise Gereedschappatronen**: Gereedschapontwerp en foutafhandeling klaar voor productie
-- 🔗 **Samenstelling van Gereedschap**: Gereedschappen combineren voor complexe bedrijfsworkflows
+- 🔧 **Architectuur met meerdere tools**: Agents bouwen met meerdere gespecialiseerde mogelijkheden
+- 🎯 **Typeveilige uitvoering van tools**: Gebruikmaken van de compile-time-validatie van C#
+- 📊 **Toolpatronen voor ondernemingen**: Productiegerichte toolontwerpen en foutafhandeling
+- 🔗 **Compositie van tools**: Tools combineren voor complexe bedrijfsworkflows
 
-## 🎯 Voordelen van .NET Gereedschapsarchitectuur
+## 🎯 Voordelen van de .NET-toolarchitectuur
 
-### Enterprise Gereedschapskenmerken
+### Toolfuncties voor ondernemingen
 
-- **Compile-tijd Validatie**: Sterke typing garandeert correctheid van gereedschapsparameters
-- **Dependency Injection**: IoC-container integratie voor gereedschapsbeheer
-- **Async/Await Patronen**: Niet-blokkerende uitvoering van gereedschap met correcte resourcebeheer
-- **Gestructureerde Logging**: Ingebouwde loggingintegratie voor monitoring van gereedschapsuitvoering
+- **Compile-time-validatie**: Sterke typering garandeert de juistheid van toolparameters
+- **Dependency-injectie**: Integratie van IoC-containers voor toolbeheer
+- **Async/await-patronen**: Niet-blokkerende uitvoering van tools met correct resourcebeheer
+- **Gestructureerde logging**: Ingebouwde loggingintegratie voor het bewaken van de uitvoering van tools
 
-### Productieklaarpatronen
+### Productiegerichte patronen
 
-- **Exception Handling**: Uitgebreide foutafhandeling met getypte uitzonderingen
-- **Resourcebeheer**: Juiste disposal-patronen en geheugenbeheer
-- **Prestatiemonitoring**: Ingebouwde metrics en prestatie-tellers
-- **Configuratiebeheer**: Type-veilige configuratie met validatie
+- **Uitzonderingsafhandeling**: Uitgebreid foutbeheer met getypeerde uitzonderingen
+- **Resourcebeheer**: Correcte vrijgavepatronen en geheugenbeheer
+- **Prestatiebewaking**: Ingebouwde metrieken en prestatiemeters
+- **Configuratiebeheer**: Typeveilige configuratie met validatie
 
-## 🔧 Technische Architectuur
+## 🔧 Technische architectuur
 
-### Kerncomponenten van .NET Gereedschap
+### Kernonderdelen van .NET-tools
 
-- **Microsoft.Extensions.AI**: Geünificeerde gereedschap abstractielaag
-- **Microsoft.Agents.AI**: Enterprise-klasse gereedschapsorkestratie
-- **Azure OpenAI (Responses API)**: High-performance API client met connection pooling
+- **Microsoft.Extensions.AI**: Uniforme abstractielaag voor tools
+- **Microsoft.Agents.AI**: Toolorkestratie op ondernemingsniveau
+- **Microsoft Foundry (Responses API)**: Hoogwaardige API-client met connection pooling
 
-### Gereedschap Uitvoeringspijplijn
+### Uitvoeringspijplijn voor tools
 
 ```mermaid
 graph LR
-    A[Gebruikersverzoek] --> B[Agentanalyse]
-    B --> C[Hulpmiddelkeuze]
-    C --> D[Typevalidatie]
-    B --> E[Parameterbinding]
-    E --> F[Hulpmiddeluitvoering]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Resultaatverwerking]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Respons]
+    G --> H[Response]
 ```
 
-## 🛠️ Gereedschapcategorieën & Patronen
+## 🛠️ Toolcategorieën en -patronen
 
-### 1. **Dataverwerkingsgereedschappen**
+### 1. **Tools voor gegevensverwerking**
 
-- **Inputvalidatie**: Sterke typing met data-annotaties
-- **Transformatieoperaties**: Type-veilige dataconversie en formatting
-- **Business Logic**: Domeinspecifieke reken- en analysegereedschappen
-- **Outputformatering**: Gestructureerde responsgeneratie
+- **Invoervalidatie**: Sterke typering met data-annotaties
+- **Transformatiebewerkingen**: Typeveilige gegevensconversie en -opmaak
+- **Bedrijfslogica**: Domeinspecifieke tools voor berekeningen en analyses
+- **Uitvoeropmaak**: Gestructureerde responsgeneratie
 
-### 2. **Integratiegereedschappen**
+### 2. **Integratietools** 
 
-- **API-Connectoren**: RESTful service integratie met HttpClient
-- **Databasegereedschappen**: Entity Framework integratie voor data toegang
-- **Bestandsoperaties**: Veilige bestandssysteem operaties met validatie
-- **Externe Services**: Derdepartij service integratiepatronen
+- **API-connectors**: Integratie van RESTful-services met HttpClient
+- **Databasetools**: Entity Framework-integratie voor gegevenstoegang
+- **Bestandsbewerkingen**: Veilige bestandssysteembewerkingen met validatie
+- **Externe services**: Integratiepatronen voor services van derden
 
 ### 3. **Hulpmiddelen**
 
-- **Tekstverwerking**: Stringmanipulatie en formatteringshulpmiddelen
-- **Datum/Tijd Operaties**: Cultuurbewuste datum/tijd berekeningen
-- **Wiskundige Gereedschappen**: Precisieberekeningen en statistische operaties
-- **Validatiegereedschappen**: Validatie van bedrijfsregels en dataverificatie
+- **Tekstverwerking**: Hulpprogramma's voor tekenreeksmanipulatie en -opmaak
+- **Datum-/tijdsbewerkingen**: Cultuurbewuste datum-/tijdsb berekeningen
+- **Wiskundige tools**: Nauwkeurige berekeningen en statistische bewerkingen
+- **Validatietools**: Validatie van bedrijfsregels en gegevenscontrole
 
-Klaar om enterprise-klasse agenten te bouwen met krachtige, type-veilige gereedschapsmogelijkheden in .NET? Laten we professionele oplossingen architectureren! 🏢⚡
+Klaar om agents op ondernemingsniveau te bouwen met krachtige, typeveilige toolmogelijkheden in .NET? Laten we professionele oplossingen ontwerpen! 🏢⚡
 
 ## 🚀 Aan de slag
+
+De agents in dit voorbeeld worden binnen het proces uitgevoerd. Ze gebruiken de Responses API van het project voor modelinferentie; het zijn geen geregistreerde agentversies in Foundry. De vastgezette SDK-pakketten markeren sommige Responses- en tooltypen als experimenteel; in de voorbeelden wordt expliciet ingestemd met deze diagnostische meldingen.
 
 ### Vereisten
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) of hoger
-- Een [Azure-abonnement](https://azure.microsoft.com/free/) met een Azure OpenAI resource en een modeluitrol
-- De [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — aanmelden met `az login`
+- Een [Azure-abonnement](https://azure.microsoft.com/free/) met een Microsoft Foundry-project en een modelimplementatie die Responses ondersteunt
+- De [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — meld je aan met `az login`
 
-### Vereiste Omgevingsvariabelen
+### Vereiste omgevingsvariabelen
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Log vervolgens in zodat AzureCliCredential een token kan verkrijgen
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Log dan in zodat AzureCliCredential een token kan krijgen
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Voorbeeldcode
 
-Om het codevoorbeeld uit te voeren,
+Voer het codevoorbeeld als volgt uit:
 
 ```bash
 # zsh/bash
@@ -111,130 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Of met de dotnet CLI:
+Of gebruik de dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Zie [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) voor de complete code.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Zie [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) voor de volledige code.
 
 ---
 

@@ -1,110 +1,112 @@
-[![Hvordan designe gode AI-agenter](../../../translated_images/no/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![Slik designer du gode AI-agenter](../../../translated_images/no/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Klikk på bildet over for å se video av denne leksjonen)_
-# Prinsipper for AI-agentisk design
+> _(Klikk på bildet ovenfor for å se videoen av denne leksjonen)_
+# Designprinsipper for AI-agenter
 
 ## Introduksjon
 
-Det finnes mange måter å tenke på når man bygger AI-agentiske systemer. Siden tvetydighet er en egenskap og ikke en feil i generativ AI-design, kan det noen ganger være vanskelig for ingeniører å finne ut hvor de skal begynne. Vi har laget et sett med menneskesentrerte UX-designprinsipper for å hjelpe utviklere med å bygge kundeorienterte agentiske systemer som løser deres forretningsbehov. Disse designprinsippene er ikke en forskriftsmessig arkitektur, men snarere et utgangspunkt for team som definerer og bygger ut agentopplevelser.
+Det finnes mange måter å tenke på når man skal bygge AI-agentsystemer. Ettersom tvetydighet er en egenskap, ikke en feil, ved generativ AI-design, er det noen ganger vanskelig for ingeniører å finne ut hvor de skal begynne. Vi har laget et sett med menneskesentrerte UX-designprinsipper som gjør det mulig for utviklere å bygge kundesentrerte agentsystemer som løser forretningsbehovene deres. Disse designprinsippene er ikke en forskriftsmessig arkitektur, men snarere et utgangspunkt for team som definerer og utvikler agentopplevelser.
 
 Generelt bør agenter:
 
 - Utvide og skalere menneskelige evner (idémyldring, problemløsning, automatisering osv.)
-- Fylle inn kunnskapshull (gjøre meg oppdatert på kunnskapsdomener, oversettelse osv.)
-- Legge til rette for og støtte samarbeid på de måtene vi som individer foretrekker å jobbe med andre
-- Gjøre oss til bedre versjoner av oss selv (f.eks. livscoach/oppgaveleder, hjelpe oss å lære emosjonell regulering og mindfulness-ferdigheter, bygge motstandskraft osv.)
+- Fylle kunnskapshull (hjelpe meg med å bli oppdatert innen kunnskapsområder, oversettelse osv.)
+- Legge til rette for og støtte samarbeid på de måtene vi som enkeltpersoner foretrekker å jobbe med andre på
+- Gjøre oss til bedre utgaver av oss selv (f.eks. livsveileder/oppgavemester, hjelpe oss med å lære emosjonell regulering og oppmerksomt nærvær, bygge motstandskraft osv.)
 
-## Denne leksjonen vil dekke
+## Denne leksjonen dekker
 
-- Hva agentiske designprinsipper er
-- Noen retningslinjer for implementering av disse designprinsippene
-- Eksempler på bruk av designprinsippene
+- Hva designprinsippene for agenter er
+- Hvilke retningslinjer du bør følge når du implementerer disse designprinsippene
+- Noen eksempler på bruk av designprinsippene
 
 ## Læringsmål
 
-Etter å ha fullført denne leksjonen vil du kunne:
+Etter at du har fullført denne leksjonen, kan du:
 
-1. Forklare hva agentiske designprinsipper er
-2. Forklare retningslinjene for bruk av agentiske designprinsipper
-3. Forstå hvordan man bygger en agent ved å bruke agentiske designprinsipper
+1. Forklare hva designprinsippene for agenter er
+2. Forklare retningslinjene for bruk av designprinsippene for agenter
+3. Forstå hvordan du bygger en agent ved hjelp av designprinsippene for agenter
 
-## Agentiske designprinsipper
+## Designprinsippene for agenter
 
-![Agentiske designprinsipper](../../../translated_images/no/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Designprinsipper for agenter](../../../translated_images/no/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Agent (Rom)
+### Agent (rom)
 
-Dette er miljøet agenten opererer i. Disse prinsippene veileder hvordan vi designer agenter for å delta i fysiske og digitale verdener.
+Dette er miljøet agenten opererer i. Disse prinsippene gir føringer for hvordan vi designer agenter for bruk i fysiske og digitale verdener.
 
-- **Koble sammen, ikke kollapse** – hjelp til med å koble mennesker til andre mennesker, hendelser og handlingsrettet kunnskap for å muliggjøre samarbeid og tilknytning.
-- Agenter hjelper med å koble hendelser, kunnskap og mennesker.
-- Agenter bringer folk nærmere hverandre. De er ikke designet for å erstatte eller nedvurdere mennesker.
-- **Lett tilgjengelig, men av og til usynlig** – agenten opererer stort sett i bakgrunnen og guider oss bare når det er relevant og passende.
-  - Agenten er lett å finne og tilgjengelig for autoriserte brukere på alle enheter eller plattformer.
-  - Agenten støtter multimodale inn- og utdata (lyd, tale, tekst osv.).
-  - Agenten kan sømløst veksle mellom forgrunn og bakgrunn; mellom proaktiv og reaktiv, avhengig av hvordan den oppfatter brukerbehov.
-  - Agenten kan operere i usynlig form, men dens bakgrunnsprosess og samarbeid med andre agenter er transparente og styrbare for brukeren.
+- **Koble sammen, ikke slå sammen** – hjelp med å koble mennesker til andre mennesker, hendelser og handlingsrettet kunnskap for å legge til rette for samarbeid og kontakt.
+- Agenter bidrar til å koble sammen hendelser, kunnskap og mennesker.
+- Agenter bringer mennesker nærmere hverandre. De er ikke utformet for å erstatte eller nedvurdere mennesker.
+- **Lett tilgjengelig, men av og til usynlig** – agenten opererer stort sett i bakgrunnen og gir oss bare et lite hint når det er relevant og hensiktsmessig.
+  - Agenten er enkel å finne og tilgjengelig for autoriserte brukere på alle enheter og plattformer.
+  - Agenten støtter multimodale inndata og utdata (lyd, tale, tekst osv.).
+  - Agenten kan sømløst veksle mellom forgrunn og bakgrunn, og mellom proaktiv og reaktiv modus, avhengig av hvordan den oppfatter brukerens behov.
+  - Agenten kan operere usynlig, men prosessene i bakgrunnen og samarbeidet med andre agenter er transparente for brukeren og kan styres av brukeren.
 
-### Agent (Tid)
+### Agent (tid)
 
-Dette beskriver hvordan agenten opererer over tid. Disse prinsippene veileder hvordan vi designer agenter som samhandler på tvers av fortid, nåtid og fremtid.
+Dette handler om hvordan agenten opererer over tid. Disse prinsippene gir føringer for hvordan vi designer agenter som samhandler på tvers av fortid, nåtid og framtid.
 
-- **Fortid**: Reflektere over historie som inkluderer både tilstand og kontekst.
-  - Agenten gir mer relevante resultater basert på analyse av rikere historiske data utover bare hendelsen, menneskene eller tilstandene.
-  - Agenten skaper forbindelser fra tidligere hendelser og reflekterer aktivt over minnet for å engasjere seg i nåværende situasjoner.
-- **Nå**: Veilede mer enn å varsle.
-  - Agenten embodies en omfattende tilnærming til samhandling med mennesker. Når en hendelse skjer, går agenten utover statisk varsling eller annen statisk formalitet. Agenten kan forenkle prosesser eller dynamisk generere signaler for å rette brukerens oppmerksomhet til rett tid.
-  - Agenten leverer informasjon basert på kontekstuell miljø, sosiale og kulturelle endringer og tilpasset brukerens intensjon.
-  - Agentens interaksjon kan være gradvis, utvikle/vokse i kompleksitet for å styrke brukerne over tid.
-- **Fremtid**: Tilpasse og utvikle seg.
+- **Fortid**: Reflektere over historikken, som omfatter både tilstand og kontekst.
+  - Agenten gir mer relevante resultater basert på analyse av rikere historiske data, ikke bare om hendelsen, personene eller tilstandene.
+  - Agenten knytter sammen tidligere hendelser og reflekterer aktivt over minner for å engasjere seg i aktuelle situasjoner.
+- **Nåtid**: Gi små hint fremfor bare varsler.
+  - Agenten har en helhetlig tilnærming til samhandling med mennesker. Når noe skjer, gjør agenten mer enn å sende et statisk varsel eller bruke en annen statisk formalitet. Agenten kan forenkle arbeidsflyter eller generere signaler dynamisk for å rette brukerens oppmerksomhet mot det rette i riktig øyeblikk.
+  - Agenten leverer informasjon basert på konteksten i omgivelsene og sosiale og kulturelle endringer, og tilpasset brukerens hensikt.
+  - Samhandlingen med agenten kan være gradvis og utvikle seg eller bli mer kompleks over tid for å gi brukerne økt mestring på lang sikt.
+- **Framtid**: Tilpasse og utvikle seg.
   - Agenten tilpasser seg ulike enheter, plattformer og modaliteter.
-  - Agenten tilpasser seg brukeradferd, tilgjengelighetsbehov og er fritt tilpassbar.
-  - Agenten formes av og utvikler seg gjennom kontinuerlig brukerinteraksjon.
+  - Agenten tilpasser seg brukerens atferd og tilgjengelighetsbehov, og kan tilpasses fritt.
+  - Agenten formes av og utvikler seg gjennom kontinuerlig samhandling med brukeren.
 
-### Agent (Kjerne)
+### Agent (kjerne)
 
-Dette er nøkkel elementene i kjernen av agentens design.
+Dette er de viktigste elementene i kjernen av agentens design.
 
-- **Omfavn usikkerhet, men etabler tillit**.
-  - Et visst nivå av usikkerhet hos agenten er forventet. Usikkerhet er et sentralt element i agentdesign.
+- **Godta usikkerhet, men skap tillit**.
+  - En viss grad av usikkerhet hos agenten er forventet. Usikkerhet er et sentralt element i agentdesign.
   - Tillit og åpenhet er grunnleggende lag i agentdesign.
-  - Mennesker har kontroll over når agenten er på/av og agentens status er tydelig synlig til enhver tid.
+  - Mennesker har kontroll over når agenten er på eller av, og agentens status er alltid tydelig synlig.
 
 ## Retningslinjer for å implementere disse prinsippene
 
-Når du bruker de foregående designprinsippene, følg disse retningslinjene:
+Når du bruker de foregående designprinsippene, følger du disse retningslinjene:
 
-1. **Åpenhet**: Informer brukeren om at AI er involvert, hvordan den fungerer (inkludert tidligere handlinger) og hvordan gi tilbakemeldinger og endre systemet.
-2. **Kontroll**: Gi brukeren mulighet til å tilpasse, spesifisere preferanser og personalisere, samt ha kontroll over systemet og dets egenskaper (inkludert mulighet til å glemme).
-3. **Konsistens**: Sikre konsistente, multimodale opplevelser på tvers av enheter og endepunkter. Bruk kjente UI/UX-elementer der det er mulig (f.eks. mikrofonikon for taleinteraksjon) og reduser brukerens kognitive belastning så mye som mulig (f.eks. kortfattede svar, visuelle hjelpemidler og 'Lær mer'-innhold).
+1. **Åpenhet**: Informer brukeren om at AI er involvert, hvordan det fungerer (inkludert tidligere handlinger), og hvordan brukeren kan gi tilbakemelding og endre systemet.
+2. **Kontroll**: Gjør det mulig for brukeren å tilpasse systemet, angi preferanser og gjøre det personlig, samt ha kontroll over systemet og egenskapene det har (inkludert muligheten til å glemme).
+3. **Konsistens**: Sikt mot konsistente, multimodale opplevelser på tvers av enheter og endepunkter. Bruk kjente UI/UX-elementer der det er mulig (f.eks. et mikrofonikon for taleinteraksjon), og reduser kundens kognitive belastning så mye som mulig (f.eks. ved å sikte mot konsise svar, visuelle hjelpemidler og innhold under «Les mer»).
 
-## Hvordan designe en reiseagent ved å bruke disse prinsippene og retningslinjene
+## Slik designer du en reiseagent ved hjelp av disse prinsippene og retningslinjene
 
-Tenk deg at du designer en reiseagent, her er hvordan du kan tenke om bruk av designprinsippene og retningslinjene:
+Tenk deg at du designer en reiseagent. Slik kan du tenke på bruken av designprinsippene og retningslinjene:
 
-1. **Åpenhet** – La brukeren vite at reiseagenten er en AI-aktivert agent. Gi noen grunnleggende instruksjoner om hvordan komme i gang (f.eks. en "Hei"-melding, eksempelspørsmål). Dokumenter dette tydelig på produktsiden. Vis listen over spørsmål brukeren har stilt tidligere. Gjør det klart hvordan man gir tilbakemeldinger (tommel opp og ned, Send tilbakemeldingsknapp osv.). Klargjør eventuelle bruks- eller tema-restriksjoner for agenten.
-2. **Kontroll** – Sørg for at det er klart hvordan brukeren kan endre agenten etter at den er opprettet, med ting som System Prompt. La brukeren velge hvor detaljert agenten skal være, dens skrivestil og eventuelle forbehold om hva agenten ikke skal snakke om. La brukeren se og slette tilknyttede filer eller data, spørsmål og tidligere samtaler.
-3. **Konsistens** – Sørg for at ikonene for Del spørsmål, legge til fil eller bilde og merke noen eller noe er standard og lett gjenkjennelige. Bruk bindersikonet for å indikere filopplasting/deling med agenten, og et bildeikon for å indikere grafikkopplasting.
+1. **Åpenhet** – Fortell brukeren at reiseagenten er en AI-drevet agent. Gi noen grunnleggende instruksjoner om hvordan man kommer i gang (f.eks. en «Hei»-melding eller eksempelmeldinger). Dokumenter dette tydelig på produktsiden. Vis listen over meldinger brukeren har sendt tidligere. Gjør det tydelig hvordan brukeren kan gi tilbakemelding (tommel opp og ned, en knapp for å sende tilbakemelding osv.). Forklar tydelig om agenten har begrensninger knyttet til bruk eller temaer.
+2. **Kontroll** – Sørg for at det er tydelig hvordan brukeren kan endre agenten etter at den er opprettet, for eksempel ved hjelp av systemmeldingen. Gjør det mulig for brukeren å velge hvor utfyllende agenten skal være, skrivestilen og eventuelle begrensninger for hva agenten ikke skal snakke om. La brukeren vise og slette tilknyttede filer eller data, meldinger og tidligere samtaler.
+3. **Konsistens** – Sørg for at ikonene for Del melding, legg til en fil eller et bilde og tagg noen eller noe, er standardiserte og gjenkjennelige. Bruk bindersikonet for å angi opplasting eller deling av filer med agenten, og et bildeikon for å angi opplasting av grafikk.
 
-## Eksempelkoder
+## Eksempelkode
+
+Bruk samme CLI-pålogging, Foundry-prosjekt og modelldistribusjon som i leksjon 01 og 02. Hvis det oppstår en legitimasjonsfeil, bør du kontrollere [tenant-, abonnements- og prosjekttilgangen](../00-course-setup/README.md#verify-your-setup) før du bytter konto.
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Har du flere spørsmål om AI-agentiske designmønstre?
+## Flere spørsmål om designmønstre for AI-agenter?
 
-Bli med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for å møte andre lærende, delta på kontortid og få svar på dine AI-agentspørsmål.
+Bli med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for å møte andre som lærer, delta på kontortid og få svar på spørsmålene dine om AI-agenter.
 
-## Ekstra ressurser
+## Flere ressurser
 
-- <a href="https://openai.com" target="_blank">Praksiser for styring av agentiske AI-systemer | OpenAI</a>
-- <a href="https://microsoft.com" target="_blank">HAX Toolkit Project - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Responsible AI Toolbox</a>
+- <a href="https://openai.com" target="_blank">Praksis for styring av agentiske AI-systemer | OpenAI</a>
+- <a href="https://microsoft.com" target="_blank">Prosjektet HAX Toolkit – Microsoft Research</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Verktøykasse for ansvarlig AI</a>
 
 ## Forrige leksjon
 
-[Utforske agentiske rammeverk](../02-explore-agentic-frameworks/README.md)
+[Utforskning av agentrammeverk](../02-explore-agentic-frameworks/README.md)
 
 ## Neste leksjon
 

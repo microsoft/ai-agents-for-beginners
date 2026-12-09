@@ -1,72 +1,72 @@
-[![Prozkoumávání rámců AI agentů](../../../translated_images/cs/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![Průzkum frameworků pro AI agenty](../../../translated_images/cs/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(Kliknutím na obrázek výše si můžete prohlédnout video této lekce)_
+> _(Kliknutím na obrázek výše zobrazíte video k této lekci)_
 
-# Prozkoumejte rámce AI agentů
+# Prozkoumejte frameworky pro AI agenty
 
-Rámce AI agentů jsou softwarové platformy navržené k usnadnění tvorby, nasazení a správy AI agentů. Tyto rámce poskytují vývojářům předpřipravené komponenty, abstrakce a nástroje, které zjednodušují vývoj složitých AI systémů.
+Frameworky pro AI agenty jsou softwarové platformy navržené ke zjednodušení tvorby, nasazování a správy AI agentů. Poskytují vývojářům předpřipravené komponenty, abstrakce a nástroje, které usnadňují vývoj komplexních systémů AI.
 
-Tyto rámce pomáhají vývojářům zaměřit se na jedinečné aspekty jejich aplikací tím, že poskytují standardizované přístupy k běžným výzvám ve vývoji AI agentů. Zlepšují škálovatelnost, přístupnost a efektivitu při budování AI systémů.
+Tyto frameworky pomáhají vývojářům soustředit se na jedinečné aspekty jejich aplikací tím, že poskytují standardizované postupy pro běžné problémy při vývoji AI agentů. Zlepšují škálovatelnost, dostupnost a efektivitu tvorby systémů AI.
 
-## Úvod
+## Úvod 
 
-Tato lekce bude obsahovat:
+Tato lekce se věnuje následujícím tématům:
 
-- Co jsou rámce AI agentů a čeho umožňují vývojářům dosáhnout?
-- Jak týmy mohou tyto rámce využít k rychlému prototypování, iteraci a zlepšování schopností svého agenta?
-- Jaké jsou rozdíly mezi rámci a nástroji vytvořenými společností Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> a <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
-- Mohu integrovat své existující nástroje ekosystému Azure přímo, nebo potřebuji samostatná řešení?
-- Co je Microsoft Foundry Agent Service a jak mi to pomáhá?
-- Které typy Microsoft agentů vyhovují vašim potřebám a jak Microsoft Copilot harness (náhled) mění runtime?
+- Co jsou frameworky pro AI agenty a čeho díky nim mohou vývojáři dosáhnout?
+- Jak je mohou týmy využít k rychlé tvorbě prototypů, iterativnímu vývoji a zlepšování schopností svých agentů?
+- Jaké jsou rozdíly mezi frameworky a nástroji vytvořenými společností Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> a <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- Mohu přímo integrovat své stávající nástroje z ekosystému Azure, nebo potřebuji samostatná řešení?
+- Co je Microsoft Foundry Agent Service a jak mi pomáhá?
+- Které typy agentů Microsoft vyhovují vašim potřebám a jak Microsoft Copilot harness (verze Preview) mění běhové prostředí?
 
-## Cíle učení
+## Cíle výuky
 
 Cílem této lekce je pomoci vám pochopit:
 
-- roli rámců AI agentů ve vývoji AI.
-- jak využívat rámce AI agentů k tvorbě inteligentních agentů.
-- klíčové schopnosti umožněné rámci AI agentů.
-- rozdíly mezi Microsoft Agent Framework a Microsoft Foundry Agent Service.
-- jak vybírat typy Microsoft agentů podle toho, kdo vlastní orchestraci a runtime a odlišovat typ agenta od Microsoft Copilot harness (náhled).
+- Úlohu frameworků pro AI agenty při vývoji AI.
+- Jak využívat frameworky pro AI agenty k tvorbě inteligentních agentů.
+- Klíčové schopnosti, které frameworky pro AI agenty umožňují.
+- Rozdíly mezi Microsoft Agent Framework a Microsoft Foundry Agent Service.
+- Jak vybírat typy agentů Microsoft podle toho, kdo řídí orchestraci a běhové prostředí, a jak odlišit typ agenta od Microsoft Copilot harness (verze Preview).
 
-## Co jsou rámce AI agentů a co vývojářům umožňují dělat?
+## Co jsou frameworky pro AI agenty a co umožňují vývojářům dělat?
 
-Tradiční rámce AI vám pomohou integrovat AI do vašich aplikací a zlepšit tyto aplikace následujícími způsoby:
+Tradiční frameworky pro AI vám mohou pomoci integrovat AI do aplikací a vylepšit je následujícími způsoby:
 
-- **Personalizace**: AI může analyzovat chování a preference uživatelů, aby poskytovalo personalizovaná doporučení, obsah a zážitky.
-Příklad: Streamingové služby jako Netflix používají AI k doporučování filmů a pořadů na základě historie sledování, čímž zvyšují zapojení a spokojenost uživatelů.
-- **Automatizace a efektivita**: AI může automatizovat opakující se úkoly, zjednodušovat pracovní postupy a zlepšit provozní efektivitu.
-Příklad: Aplikace zákaznické podpory používají chatboty poháněné AI k řešení běžných dotazů, čímž se zkracují doby odezvy a uvolňuje lidský personál pro náročnější problémy.
-- **Zlepšený uživatelský zážitek**: AI může zlepšit celkový uživatelský zážitek poskytováním inteligentních funkcí, jako je rozpoznávání hlasu, zpracování přirozeného jazyka a prediktivní text.
-Příklad: Virtuální asistenti jako Siri a Google Assistant používají AI k porozumění a odpovědím na hlasové příkazy, což usnadňuje uživatelům interakci se zařízeními.
+- **Personalizace**: AI dokáže analyzovat chování a preference uživatelů a poskytovat jim personalizovaná doporučení, obsah a zážitky.
+Příklad: Streamovací služby jako Netflix využívají AI k doporučování filmů a pořadů na základě historie sledování, čímž zvyšují zapojení a spokojenost uživatelů.
+- **Automatizace a efektivita**: AI dokáže automatizovat opakující se úkoly, zefektivňovat pracovní postupy a zvyšovat provozní efektivitu.
+Příklad: Aplikace zákaznické podpory využívají chatboty s AI k vyřizování běžných dotazů, čímž zkracují dobu odezvy a uvolňují pracovníkům čas na složitější problémy.
+- **Lepší uživatelská zkušenost**: AI může zlepšit celkovou uživatelskou zkušenost pomocí inteligentních funkcí, jako je rozpoznávání hlasu, zpracování přirozeného jazyka a prediktivní psaní.
+Příklad: Virtuální asistenti jako Siri a Google Assistant využívají AI k porozumění hlasovým příkazům a reakci na ně, což uživatelům usnadňuje ovládání zařízení.
 
-### To vše zní skvěle, tak proč potřebujeme rámec AI agentů?
+### To všechno zní skvěle, že? Proč tedy potřebujeme framework pro AI agenty?
 
-Rámce AI agentů představují něco víc než jen AI rámce. Jsou navrženy tak, aby umožnily tvorbu inteligentních agentů, kteří mohou komunikovat s uživateli, jinými agenty a prostředím, aby dosáhli konkrétních cílů. Tito agenti mohou vykazovat autonomní chování, rozhodovat se a přizpůsobovat se měnícím se podmínkám. Podívejme se na některé klíčové schopnosti umožněné rámci AI agentů:
+Frameworky pro AI agenty představují něco víc než jen frameworky pro AI. Jsou navrženy tak, aby umožňovaly vytvářet inteligentní agenty, kteří mohou komunikovat s uživateli, jinými agenty a prostředím a dosahovat konkrétních cílů. Tito agenti se mohou chovat autonomně, rozhodovat se a přizpůsobovat měnícím se podmínkám. Podívejme se na některé klíčové schopnosti, které frameworky pro AI agenty umožňují:
 
-- **Spolupráce a koordinace agentů**: Umožňují tvorbu více AI agentů, kteří spolu mohou pracovat, komunikovat a koordinovat se při řešení složitých úkolů.
-- **Automatizace a správa úkolů**: Poskytují mechanismy pro automatizaci více krokových pracovních postupů, delegování úkolů a dynamickou správu úkolů mezi agenty.
-- **Kontextuální porozumění a adaptace**: Vybavují agenty schopností chápat kontext, přizpůsobovat se měnícím se podmínkám a rozhodovat se na základě aktuálních informací.
+- **Spolupráce a koordinace agentů**: Umožňují vytvářet více AI agentů, kteří mohou spolupracovat, komunikovat a koordinovat se při řešení složitých úkolů.
+- **Automatizace a správa úkolů**: Poskytují mechanismy pro automatizaci vícekrokových pracovních postupů, delegování úkolů a jejich dynamickou správu mezi agenty.
+- **Porozumění kontextu a přizpůsobení**: Vybavují agenty schopností porozumět kontextu, přizpůsobovat se měnícímu se prostředí a rozhodovat se na základě informací v reálném čase.
 
-Zjednodušeně řečeno, agenti vám umožňují dělat více, posunout automatizaci na vyšší úroveň a vytvářet inteligentnější systémy, které se mohou přizpůsobovat a učit ze svého prostředí.
+Stručně řečeno, agenti vám umožňují dosáhnout více, posunout automatizaci na další úroveň a vytvářet inteligentnější systémy, které se dokážou přizpůsobovat svému prostředí a učit se z něj.
 
-## Jak rychle prototypovat, iterovat a zlepšovat schopnosti agenta?
+## Jak rychle vytvářet prototypy, iterovat a zlepšovat schopnosti agenta?
 
-Toto je dynamicky se měnící oblast, ale jsou zde některé věci, které jsou společné pro většinu rámců AI agentů a mohou vám pomoci rychle prototypovat a iterovat, hlavně modulární komponenty, kolaborativní nástroje a učení v reálném čase. Pojďme se na to podívat podrobněji:
+Tato oblast se rychle vyvíjí, ale většina frameworků pro AI agenty má společné prvky, které mohou pomoci s rychlou tvorbou prototypů a iterativním vývojem: modulární komponenty, nástroje pro spolupráci a učení v reálném čase. Podívejme se na ně podrobněji:
 
-- **Používejte modulární komponenty**: AI SDK nabízejí předpřipravené komponenty, jako jsou AI a paměťové konektory, volání funkcí pomocí přirozeného jazyka nebo pluginy, šablony výzev a další.
-- **Využívejte kolaborativní nástroje**: Navrhujte agenty s konkrétními rolemi a úkoly, což jim umožní testovat a zlepšovat spolupráci ve workflow.
-- **Učte se v reálném čase**: Implementujte smyčky zpětné vazby, kde se agenti učí z interakcí a dynamicky upravují své chování.
+- **Používejte modulární komponenty**: Sady SDK pro AI nabízejí předpřipravené komponenty, například konektory k AI a paměti, volání funkcí pomocí přirozeného jazyka nebo kódových pluginů, šablony promptů a další.
+- **Využívejte nástroje pro spolupráci**: Navrhujte agenty s konkrétními rolemi a úkoly, aby mohli testovat a zdokonalovat pracovní postupy založené na spolupráci.
+- **Učte se v reálném čase**: Implementujte smyčky zpětné vazby, v nichž se agenti učí z interakcí a dynamicky upravují své chování.
 
 ### Používejte modulární komponenty
 
-SDK jako Microsoft Agent Framework nabízejí předpřipravené komponenty jako AI konektory, definice nástrojů a správu agentů.
+Sady SDK, jako je Microsoft Agent Framework, nabízejí předpřipravené komponenty, například konektory k AI, definice nástrojů a správu agentů.
 
-**Jak týmy mohou tyto komponenty využít**: Týmy mohou rychle sestavit tyto komponenty k vytvoření funkčního prototypu bez nutnosti začínat od nuly, což umožňuje rychlé experimentování a iteraci.
+**Jak je mohou týmy využít**: Týmy mohou tyto komponenty rychle sestavit do funkčního prototypu, aniž by začínaly od nuly, což umožňuje rychlé experimentování a iterativní vývoj.
 
-**Jak to funguje v praxi**: Můžete použít předpřipravený parser k extrakci informací z uživatelského vstupu, paměťový modul k ukládání a načítání dat a generátor výzev k interakci s uživateli, to vše bez nutnosti stavět tyto komponenty od nuly.
+**Jak to funguje v praxi**: Můžete použít předpřipravený parser k získání informací ze vstupu uživatele, paměťový modul k ukládání a načítání dat a generátor promptů k interakci s uživateli, a to vše bez nutnosti vytvářet tyto komponenty od nuly.
 
-**Ukázka kódu**. Podívejme se na příklad, jak můžete použít Microsoft Agent Framework s `FoundryChatClient`, aby model odpověděl na uživatelský vstup s voláním nástroje:
+**Příklad kódu**. Podívejme se na příklad, jak lze Microsoft Agent Framework použít s `FoundryChatClient` aby model reagoval na vstup uživatele pomocí volání nástrojů:
 
 ``` python
 # Microsoft Agent Framework Python Example
@@ -107,17 +107,17 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Co z tohoto příkladu vidíte, je jak můžete využít předpřipravený parser k extrakci klíčových informací z uživatelského vstupu, jako je odlet, cíl a datum žádosti o rezervaci letu. Tento modulární přístup vám umožňuje zaměřit se na logiku na vyšší úrovni.
+Tento příklad ukazuje, jak lze využít předpřipravený parser k získání klíčových informací ze vstupu uživatele, například místa odletu, cíle a data v požadavku na rezervaci letu. Tento modulární přístup vám umožňuje soustředit se na logiku vyšší úrovně.
 
-### Využívejte kolaborativní nástroje
+### Využívejte nástroje pro spolupráci
 
-Rámce jako Microsoft Agent Framework usnadňují tvorbu více agentů, kteří spolu mohou pracovat.
+Frameworky jako Microsoft Agent Framework usnadňují vytváření více agentů, kteří mohou spolupracovat.
 
-**Jak týmy mohou tyto nástroje využít**: Týmy mohou navrhovat agenty s konkrétními rolemi a úkoly, což jim umožňuje testovat a zdokonalovat spolupráci v pracovních postupech a zlepšovat celkovou efektivitu systému.
+**Jak je mohou týmy využít**: Týmy mohou navrhovat agenty s konkrétními rolemi a úkoly, což jim umožňuje testovat a zdokonalovat pracovní postupy založené na spolupráci a zvyšovat celkovou efektivitu systému.
 
-**Jak to funguje v praxi**: Můžete vytvořit tým agentů, kde každý agent má specializovanou funkci, například získávání dat, analýzu nebo rozhodování. Tito agenti mohou komunikovat a sdílet informace, aby dosáhli společného cíle, jako je odpověď na uživatelský dotaz nebo dokončení úkolu.
+**Jak to funguje v praxi**: Můžete vytvořit tým agentů, v němž každý agent zastává specializovanou funkci, například získávání dat, analýzu nebo rozhodování. Tito agenti mohou komunikovat a sdílet informace, aby dosáhli společného cíle, například odpověděli na dotaz uživatele nebo dokončili úkol.
 
-**Ukázka kódu (Microsoft Agent Framework)**:
+**Příklad kódu (Microsoft Agent Framework)**:
 
 ```python
 # Creating multiple agents that work together using the Microsoft Agent Framework
@@ -152,34 +152,34 @@ analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result
 print(analysis_result)
 ```
 
-Co vidíte v předchozím kódu, je jak můžete vytvořit úkol zahrnující více agentů pracujících společně na analýze dat. Každý agent vykonává specifickou funkci a úkol je realizován koordinací agentů k dosažení požadovaného výsledku. Vytvářením dedikovaných agentů s specializovanými rolemi můžete zlepšit efektivitu a výkon úkolu.
+Předchozí kód ukazuje, jak vytvořit úkol, při němž více agentů spolupracuje na analýze dat. Každý agent vykonává určitou funkci a úkol je proveden koordinací agentů za účelem dosažení požadovaného výsledku. Vytvářením vyhrazených agentů se specializovanými rolemi můžete zvýšit efektivitu a výkon při plnění úkolů.
 
 ### Učte se v reálném čase
 
-Pokročilé rámce poskytují schopnosti pro porozumění kontextu a adaptaci v reálném čase.
+Pokročilé frameworky poskytují schopnosti pro porozumění kontextu a přizpůsobení v reálném čase.
 
-**Jak týmy mohou tyto schopnosti využít**: Týmy mohou implementovat smyčky zpětné vazby, kde se agenti učí z interakcí a dynamicky upravují své chování, což vede k nepřetržitému zlepšování a zdokonalování schopností.
+**Jak je mohou týmy využít**: Týmy mohou implementovat smyčky zpětné vazby, v nichž se agenti učí z interakcí a dynamicky upravují své chování, což vede k průběžnému zlepšování a zdokonalování jejich schopností.
 
-**Jak to funguje v praxi**: Agenti mohou analyzovat uživatelskou zpětnou vazbu, data o prostředí a výsledky úkolů, aby aktualizovali svůj znalostní základ, upravili algoritmy rozhodování a zlepšili výkon v čase. Tento iterativní proces učení umožňuje agentům přizpůsobovat se změnám a preferencím uživatelů, čímž se zvyšuje celková efektivita systému.
+**Jak to funguje v praxi**: Agenti mohou analyzovat zpětnou vazbu uživatelů, data z prostředí a výsledky úkolů, aby aktualizovali svou znalostní bázi, upravovali rozhodovací algoritmy a postupně zlepšovali svůj výkon. Tento iterativní proces učení umožňuje agentům přizpůsobovat se měnícím se podmínkám a preferencím uživatelů, a zvyšovat tak celkovou účinnost systému.
 
 ## Jaké jsou rozdíly mezi Microsoft Agent Framework a Microsoft Foundry Agent Service?
 
-Existuje mnoho způsobů, jak tyto přístupy porovnat, ale podívejme se na některé klíčové rozdíly z hlediska jejich designu, schopností a cílových případů použití:
+Tyto přístupy lze porovnávat mnoha způsoby, ale podívejme se na některé klíčové rozdíly v jejich návrhu, schopnostech a cílových scénářích použití:
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Framework poskytuje zjednodušené SDK pro tvorbu AI agentů pomocí `FoundryChatClient`. Umožňuje vývojářům vytvářet agenty, kteří využívají Azure OpenAI modely s vestavěným voláním nástrojů, správou konverzace a podnikové bezpečností prostřednictvím identity Azure.
+Microsoft Agent Framework poskytuje sady SDK pro vytváření agentů a pracovních postupů s více agenty. `FoundryChatClient` připojuje vaši aplikaci k nasazenému modelu v projektu Foundry; nevytváří ani nepublikuje agenta spravovaného službou Foundry. Kód a nástroje běží ve volajícím procesu a Azure Identity poskytuje přístup bez použití klíčů.
 
-**Případy použití**: Tvorba produkčně připravených AI agentů s používáním nástrojů, více krokovými workflow a scénáři integrace do podniku.
+**Případy použití**: Vytváření AI agentů připravených pro produkční provoz s využitím nástrojů, vícekrokových pracovních postupů a scénářů podnikové integrace.
 
-Následují některé důležité klíčové koncepty Microsoft Agent Framework:
+Zde jsou některé důležité základní koncepty Microsoft Agent Framework:
 
-- **Agenti**. Agent je vytvořen pomocí `FoundryChatClient` a nakonfigurován se jménem, instrukcemi a nástroji. Agent může:
-  - **Zpracovávat uživatelské zprávy** a generovat odpovědi pomocí Azure OpenAI modelů.
-  - **Automaticky volat nástroje** na základě kontextu konverzace.
-  - **Udržovat stav konverzace** přes několik interakcí.
+- **Agenti**. `FoundryChatClient` je klient modelu. Volání `provider.as_agent()` vytvoří ve vaší aplikaci agenta Agent Framework s nastaveným názvem, instrukcemi a nástroji. Agent dokáže:
+  - **Zpracovávat zprávy uživatelů** a generovat odpovědi pomocí nasazeného modelu ve vašem projektu Foundry.
+  - **Volat nástroje** automaticky na základě kontextu konverzace.
+  - **Pokračovat v konverzaci** když vaše aplikace znovu použije stejné vlákno.
 
-  Zde je ukázka kódu, jak vytvořit agenta:
+  Zde je ukázka kódu, která ukazuje, jak vytvořit agenta:
 
     ```python
     import os
@@ -196,11 +196,15 @@ Následují některé důležité klíčové koncepty Microsoft Agent Framework:
         instructions="You are a helpful assistant.",
     )
 
-    response = await agent.run("Hello, World!")
-    print(response)
+    thread = agent.get_new_thread()
+    response = await agent.run("Hello, World!", thread=thread)
+    print(response.text)
+
+    follow_up = await agent.run("Can you expand on that?", thread=thread)
+    print(follow_up.text)
     ```
 
-- **Nástroje**. Rámec podporuje definici nástrojů jako Python funkcí, které agent může automaticky vyvolávat. Nástroje jsou registrovány při vytváření agenta:
+- **Nástroje**. Framework podporuje definování nástrojů jako funkcí Pythonu, které může agent automaticky volat. Nástroje se registrují při vytváření agenta:
 
     ```python
     def get_weather(location: str) -> str:
@@ -214,7 +218,7 @@ Následují některé důležité klíčové koncepty Microsoft Agent Framework:
     )
     ```
 
-- **Koordinace více agentů**. Můžete vytvořit několik agentů se specializacemi a koordinovat jejich práci:
+- **Koordinace více agentů**. Můžete vytvořit více agentů s různými specializacemi a koordinovat jejich práci:
 
     ```python
     planner = provider.as_agent(
@@ -232,234 +236,191 @@ Následují některé důležité klíčové koncepty Microsoft Agent Framework:
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Integrace Azure Identity**. Rámec používá `AzureCliCredential` (nebo `DefaultAzureCredential`) pro bezpečnou autentizaci bez potřeby správy API klíčů.
+- **Integrace s Azure Identity**. Framework používá `AzureCliCredential` (nebo `DefaultAzureCredential`) k bezpečnému ověřování bez použití klíčů, takže není nutné přímo spravovat klíče API.
 
 ## Microsoft Foundry Agent Service
 
-Microsoft Foundry Agent Service (dříve Azure AI Agent Service) je spravovaná platforma pro tvorbu, nasazení a škálování agentů. Podporuje prompt agenty, hlasové prompt agenty a hostované agenty s podporou modelů a nástrojů z Microsoft Foundry.
+Microsoft Foundry Agent Service (dříve Azure AI Agent Service) je spravovaná platforma pro vytváření, nasazování a škálování agentů. Podporuje promptové agenty, hlasové promptové agenty a hostované agenty s podporovanými modely a nástroji z Microsoft Foundry.
 
-Foundry zajišťuje identitu, škálování a sledovatelnost. Volba typu agenta určuje, zda Foundry spravuje orchestraci, nebo zda provozujete vlastní agentní kód.
+Foundry zajišťuje identitu, škálování a pozorovatelnost. Volba typu agenta určuje, zda Foundry spravuje orchestraci, nebo spouští váš vlastní kód agenta.
 
-Tento kurz používá Microsoft Agent Framework s Foundry Agent Service V2. Nasazujte svůj kód rámce jako hostovaného agenta, když chcete hosting spravovaný Foundry.
+Hlavní poznámkový blok Pythonu spouští agenta ve vašem kernelu a odesílá požadavky do projektového Responses API. Chcete-li agenta místo toho spouštět ve Foundry, vytvořte spravovaného promptového agenta nebo nasaďte kód svého frameworku jako hostovaného agenta.
 
-Stav náhledu závisí na schopnosti. Microsoft Copilot harness (náhled) je volitelný runtime, nikoli stav celé služby.
+### Vytvoření spravovaného promptového agenta
 
-Ukázky SDK a koncepty thread/run níže představují starší Agent Service API, nikoli V2 Responses API stack kurzu. Pro tento model použijte propojenou [aktuální dokumentaci prompt-agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents). Starší příklad vytváří agenta s uživatelem definovaným nástrojem:
+Na rozdíl od `provider.as_agent()`, `project.agents.create_version()` ukládá verzovanou definici do vašeho projektu. Tento příklad používá konfiguraci z části [Nastavení kurzu](../00-course-setup/README.md). Položí asistentovi pro výběr z menu dvě otázky v jedné konverzaci a poté odstraní konverzaci i vytvořenou verzi.
 
 ```python
-import asyncio
-from azure.identity import DefaultAzureCredential
+import os
+from uuid import uuid4
+
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-# Define tool functions
-def get_specials() -> str:
-    """Provides a list of specials from the menu."""
-    return """
-    Special Soup: Clam Chowder
-    Special Salad: Cobb Salad
-    Special Drink: Chai Tea
-    """
-
-def get_item_price(menu_item: str) -> str:
-    """Provides the price of the requested menu item."""
-    return "$9.99"
-
-
-async def main() -> None:
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient.from_connection_string(
-        credential=credential,
-        conn_str="your-connection-string",
+load_dotenv()
+tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f"menu-host-{uuid4().hex[:8]}",
+        definition=PromptAgentDefinition(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            instructions="Answer questions about today's menu: clam chowder, Cobb salad and chai tea.",
+        ),
     )
-
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="Host",
-        instructions="Answer questions about the menu.",
-        tools=[get_specials, get_item_price],
-    )
-
-    thread = project_client.agents.create_thread()
-
-    user_inputs = [
-        "Hello",
-        "What is the special soup?",
-        "How much does that cost?",
-        "Thank you",
-    ]
-
-    for user_input in user_inputs:
-        print(f"# User: '{user_input}'")
-        message = project_client.agents.create_message(
-            thread_id=thread.id,
-            role="user",
-            content=user_input,
-        )
-        run = project_client.agents.create_and_process_run(
-            thread_id=thread.id, agent_id=agent.id
-        )
-        messages = project_client.agents.list_messages(thread_id=thread.id)
-        print(f"# Agent: {messages.data[0].content[0].text.value}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in ("What is today's soup?", "Which drink goes with it?"):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
 ```
 
-### Klíčové koncepty
+### Vytvoření promptového agenta s Microsoft Copilot harness (verze Preview)
 
-Microsoft Foundry Agent Service má následující klíčové koncepty:
+Harness je volitelné běhové prostředí pro **nového promptového agenta**, nikoli další typ agenta. Z kořenového adresáře repozitáře spusťte [ukázku vytvoření a volání harness](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) po dokončení části [Nastavení kurzu](../00-course-setup/README.md). Ukázka používá koncový bod projektu a nasazený model uvedené v `.env`, vytvoří promptového agenta s jedinečným názvem, zavolá jej prostřednictvím klienta Responses s rozsahem agenta a poté odstraní konverzaci i agenta.
 
-- **Agent**. Microsoft Foundry Agent Service se integruje s Microsoft Foundry. V rámci Microsoft Foundry AI agent funguje jako „chyrá“ mikroslužba, která může odpovídat na dotazy (RAG), vykonávat akce nebo kompletně automatizovat workflow. Dosahuje toho kombinací síly generativních AI modelů s nástroji, které mu umožňují přistupovat k reálným datovým zdrojům a interagovat s nimi. Zde je příklad agenta:
+Ukázka požádá harness, aby ve svém izolovaném pracovním prostoru vytvořil a přečetl fiktivní itinerář. Vestavěné nástroje pracovního prostoru jsou ve výchozím nastavení zapnuté, ale dostupnost modelů a nástrojů závisí na oblasti projektu a zásadách služby. Projekt vyžaduje roli **Foundry User**, a model musí podporovat uvažování a volání nástrojů v oblasti, která podporuje harness. Funkce ve verzi Preview se mohou měnit a Microsoft nedoporučuje používat verzi Preview Foundry harness v produkčním prostředí. Harness vyžaduje explicitní konverzaci a koncový bod s rozsahem agenta; nenahrazujte jej koncovým bodem Responses na úrovni projektu ani `previous_response_id`.
 
-    ```python
-    agent = project_client.agents.create_agent(
-        model="gpt-5-mini",
-        name="my-agent",
-        instructions="You are helpful agent",
-        tools=code_interpreter.definitions,
-        tool_resources=code_interpreter.resources,
-    )
-    ```
+### Nasazení hostovaného agenta
 
-    V tomto příkladu je agent vytvořen s modelem `gpt-5-mini`, jménem `my-agent` a instrukcemi `You are helpful agent`. Agent je vybaven nástroji a zdroji pro úlohy interpretace kódu.
+Hostovaný agent spouští váš kód frameworku ve Foundry. Na rozdíl od výše uvedeného příkladu promptového agenta tento postup sestavuje a nasazuje aplikační kód a vyžaduje roli **Foundry Project Manager** kompatibilní projekt/model a předpoklady pro hostovaného agenta, jako je Application Insights. Postupujte podle [rychlého průvodce hostovaným agentem](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) a jeho [ukázky Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) kde najdete aktuální kompletní postup vytvoření, nasazení, volání a úklidu.
 
-- **Vlákno a zprávy**. Vlákno je další důležitý koncept. Reprezentuje konverzaci nebo interakci mezi agentem a uživatelem. Vlákna mohou sloužit k sledování pokroku konverzace, ukládání kontextových informací a správě stavu interakce. Zde je příklad vlákna:
+Existující [hostitel LangGraph Responses z lekce 14](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) ukazuje, jak může kód frameworku lokálně obsluhovat protokol Responses; sám o sobě však nepředstavuje nasazení ve Foundry. Vzory produkčního nasazení najdete v [lekci 16](../16-deploying-scalable-agents/README.md) .
 
-    ```python
-    thread = project_client.agents.create_thread()
-    message = project_client.agents.create_message(
-        thread_id=thread.id,
-        role="user",
-        content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
-    )
-    
-    # Ask the agent to perform work on the thread
-    run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
-    
-    # Fetch and log all messages to see the agent's response
-    messages = project_client.agents.list_messages(thread_id=thread.id)
-    print(f"Messages: {messages}")
-    ```
+### Základní koncepty
 
-    V předchozím kódu je vytvořeno vlákno. Následně je do vlákna odeslána zpráva. Voláním `create_and_process_run` je agent požádán, aby na vláknu vykonal práci. Nakonec jsou zprávy načteny a zaznamenány pro zobrazení odpovědi agenta. Zprávy indikují průběh konverzace mezi uživatelem a agentem. Je také důležité pochopit, že zprávy mohou být různých typů, jako je text, obrázek nebo soubor, což je výsledkem práce agenta, například obrázek nebo textová odpověď. Jako vývojář pak můžete tyto informace dále zpracovat nebo je prezentovat uživateli.
+- **Verze agenta**: model, instrukce a nástroje uložené ve Foundry. Odkazování na agenta jménem umožňuje službě použít tuto definici v každém tahu.
+- **Konverzace**: historie na straně služby sdílená oběma voláními. Opakované použití jejího ID umožňuje asistentovi pro výběr z menu pochopit, k čemu odkazuje výraz „to“.
+- **Odpověď**: výsledek jednoho tahu, který může zahrnovat text a volání nástrojů. Pro textovou odpověď přečtěte `output_text` .
 
-- **Integrace s Microsoft Agent Framework**. Microsoft Foundry Agent Service pracuje bezproblémově s Microsoft Agent Framework, což znamená, že můžete vytvářet agenty pomocí `FoundryChatClient` a nasazovat je přes Agent Service pro produkční scénáře.
+Podívejte se na [rychlého průvodce promptovým agentem Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) kde najdete životní cyklus služby a příklady v dalších jazycích.
 
-**Případy použití**: Microsoft Foundry Agent Service je navržen pro podnikové aplikace vyžadující bezpečné, škálovatelné a flexibilní nasazení AI agentů.
+**Případy použití**: Microsoft Foundry Agent Service je určen pro podnikové aplikace, které vyžadují bezpečné, škálovatelné a flexibilní nasazení AI agentů.
 
-## Jaký je rozdíl mezi těmito přístupy?
+## Jaký je mezi těmito přístupy rozdíl?
  
-Zdá se, že se překrývají, ale existují některé klíčové rozdíly v designu, schopnostech a cílových případech použití:
+Zdá se, že se tyto přístupy překrývají, ale existují mezi nimi klíčové rozdíly v návrhu, schopnostech a cílových scénářích použití:
  
-- **Microsoft Agent Framework (MAF)**: Je produkčně připravené SDK pro vytváření AI agentů. Poskytuje zjednodušené API pro tvorbu agentů s voláním nástrojů, správou konverzace a integrací Azure identity.
-- **Microsoft Foundry Agent Service**: Je platforma a nasazovací služba v Microsoft Foundry pro agenty. Nabízí vestavěnou konektivitu ke službám jako Azure OpenAI, Azure AI Search, Bing Search a spouštění kódu.
+- **Microsoft Agent Framework (MAF)**: Je sada SDK připravená pro produkční provoz, určená k vytváření AI agentů. Poskytuje přehledné API pro vytváření agentů s voláním nástrojů, správou konverzací a integrací s Azure Identity.
+- **Microsoft Foundry Agent Service**: Je platforma a služba pro nasazování agentů v Microsoft Foundry. Nabízí vestavěné připojení ke službám jako Azure OpenAI, Azure AI Search a Bing Search i spouštění kódu.
  
-Stále si nejste jistí, kterou možnost zvolit?
+Stále si nejste jisti, co zvolit?
 
 ### Případy použití
  
-Podívejme se, jestli vám pomůžeme projít některé běžné případy použití:
+Zkusme vám pomoci tím, že projdeme některé běžné případy použití:
  
-> Otázka: Vytvářím produkční AI agentní aplikace a chci začít rychle
+> Otázka: Vytvářím aplikace s AI agenty pro produkční provoz a chci rychle začít.
 >
 
-> Odpověď: Microsoft Agent Framework je skvělá volba. Poskytuje jednoduché, pythonické API přes `FoundryChatClient`, které vám umožní definovat agenty s nástroji a instrukcemi v několika řádcích kódu.
+>Odpověď: Microsoft Agent Framework je skvělá volba. Poskytuje jednoduché API odpovídající zvyklostem Pythonu prostřednictvím `FoundryChatClient` které vám umožní definovat agenty s nástroji a instrukcemi v několika řádcích kódu.
 
-> Otázka: Potřebuji podnikové nasazení s integracemi Azure jako Search a spouštění kódu
+>Otázka: Potřebuji nasazení na podnikové úrovni s integracemi Azure, jako je Search a spouštění kódu.
 >
-> Odpověď: Microsoft Foundry Agent Service je nejlepší volba. Je to platformová služba, která poskytuje vestavěné schopnosti pro více modelů, Azure AI Search, Bing Search a Azure Functions. Umožňuje snadno vytvářet agenty ve Foundry Portálu a nasazovat je ve velkém měřítku.
+> A: Microsoft Foundry Agent Service je nejvhodnější volba. Jde o platformní službu, která nabízí integrované funkce pro více modelů, Azure AI Search, Bing Search a Azure Functions. Usnadňuje vytváření agentů na portálu Foundry a jejich nasazování ve velkém měřítku.
  
-> Otázka: Jsem stále zmatený, dejte mi jen jednu možnost
+> Q: Pořád v tom mám zmatek, dej mi prostě jednu možnost
 >
-> Odpověď: Začněte s Microsoft Agent Framework k tvorbě agentů a poté použijte Microsoft Foundry Agent Service, když je potřebujete nasadit a škálovat v produkci. Tento přístup vám umožní rychle iterovat na logice agentů a mít jasnou cestu k podnikové produkci.
+> A: Začněte vytvářet agenty pomocí Microsoft Agent Framework a pak použijte Microsoft Foundry Agent Service, až je budete potřebovat nasadit a škálovat v produkčním prostředí. Tento přístup vám umožní rychle iterovat logiku agenta a zároveň mít jasnou cestu k podnikovému nasazení.
  
-Shrňme hlavní rozdíly v tabulce:
+Shrňme si hlavní rozdíly v tabulce:
 
-| Rámec | Zaměření | Klíčové koncepty | Případy použití |
+| Framework | Zaměření | Základní koncepty | Případy použití |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | Zjednodušené SDK agenta s voláním nástrojů | Agenti, Nástroje, Azure Identity | Tvorba AI agentů, využívání nástrojů, vícefázové pracovní postupy |
-| Microsoft Foundry Agent Service | Flexibilní modely, podniková bezpečnost, generování kódu, volání nástrojů | Modularita, Spolupráce, Orchestrace procesů | Bezpečné, škálovatelné a flexibilní nasazení AI agentů |
+| Microsoft Agent Framework | Zjednodušená sada SDK pro agenty s voláním nástrojů | Agenti, nástroje, Azure Identity | Vytváření AI agentů, používání nástrojů, vícekrokové pracovní postupy |
+| Microsoft Foundry Agent Service | Flexibilní modely, zabezpečení pro podniky, generování kódu, volání nástrojů | Modularita, spolupráce, orchestrace procesů | Zabezpečené, škálovatelné a flexibilní nasazení AI agentů |
 
-## Rychlý přehled typů agentů Microsoft
+## Typy agentů Microsoftu v kostce
 
-Microsoft klasifikuje agenty podle platformy, proto stejný pojem může popisovat různé možnosti. Začněte jednou otázkou: **kdo vlastní orchestrace a runtime — Microsoft nebo vy?** Orchestrace znamená rozhodování, co se stane dále: zavolat model, použít nástroj nebo delegovat práci. Runtime je prostředí, které tyto kroky vykonává.
+Microsoft rozděluje agenty podle platformy, takže stejné slovo může označovat různé možnosti. Začněte jednou otázkou: **kdo zajišťuje orchestraci a běhové prostředí — Microsoft, nebo vy?** Orchestrace znamená rozhodování o tom, co se stane dál: zavolání modelu, použití nástroje nebo delegování práce. Běhové prostředí je prostředí, které tyto kroky provádí.
 
-Tuto otázku oddělte od typů agentů založených na chování v Lekci 01. Cestovní asistent založený na cíli může používat několik různých Microsoft platforem. Zde vybíráte, jak jej vytvořit a provozovat, nikoliv měníte jeho cíl. Nejprve rozhodněte, kolik z vykonávání agenta potřebujete vlastnit, a pak porovnejte možnosti platforem.
+Tuto otázku nezaměňujte s typy agentů podle jejich chování z Lekce 01. Cestovní asistent založený na cílech může využívat několik různých platforem Microsoftu. V této části vybíráte způsob, jak ho vytvořit a spouštět, nikoli změnu jeho cíle. Nejprve se rozhodněte, jakou část vykonávání agenta potřebujete mít pod kontrolou, a pak porovnejte možnosti platforem.
 
 ### Microsoft 365 Copilot
 
-Pokud vaši uživatelé pracují v Microsoft 365 Copilot, vyberte mezi rozšířením vlastní Copilot engine nebo propojením agenta s vlastním enginem. Oba přístupy mohou agenta umístit tam, kde lidé pracují; důležitý rozdíl je, kdo ovládá jeho modely a orchestraci.
+Pokud vaši uživatelé pracují v Microsoft 365 Copilotu, můžete si vybrat mezi rozšířením vlastního modulu Copilotu a připojením agenta s vlastním modulem. Oba přístupy umožňují umístit agenta tam, kde lidé pracují; důležitý rozdíl spočívá v tom, kdo řídí jeho modely a orchestraci.
 
-| Typ | Co to je | Kdo jej provozuje | Stavba s |
+| Typ | Co to je | Kdo ho spouští | Vytvářejte pomocí |
 | --- | --- | --- | --- |
-| Deklarativní agent | Přidává vaše instrukce, znalosti a akce do Copilot orchestrátoru a modelů. Dědí bezpečnost, shodu a požadavky Responsible AI Microsoft 365. | Microsoft provozuje engine v Microsoft 365. Není potřeba další hosting agenta. | Agent Builder nebo Copilot Studio; Work IQ Dev Tools jsou aktuálně doporučeny pro podporované scénáře s pro-kódem. |
-| Agent s vlastním enginem | Umožňuje zvolit modely, orchestraci, znalosti a dovednosti pro komplexní, autonomní nebo scénáře agent-agent. | Vámi zvolený engine běží mimo vestavěnou orchestraci Copilot. Vlastní řešení vyžadují hosting mimo Microsoft 365; Copilot Studio poskytuje spravovanou možnost. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+| Deklarativní agent | Přidává vaše pokyny, znalosti a akce do orchestrátoru a modelů Copilotu. Přebírá požadavky Microsoftu 365 na zabezpečení, dodržování předpisů a zodpovědnou AI. | Microsoft spouští modul v Microsoft 365. Není potřeba další hosting agenta. | Agent Builder nebo Copilot Studio; Work IQ Dev Tools je aktuálně doporučovanou volbou pro podporované scénáře profesionálního programování. |
+| Agent s vlastním modulem | Umožňuje vám vybrat modely, orchestraci, znalosti a dovednosti pro složité, autonomní scénáře nebo scénáře spolupráce agentů. | Vámi zvolený modul běží mimo integrovanou orchestraci Copilotu. Vlastní řešení vyžadují hosting mimo Microsoft 365; Copilot Studio nabízí spravovanou možnost. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
 
-Nevybírejte pouze podle aplikace, kde agent vystupuje. Zkušenost v Teams nebo Outlook automaticky neznamená deklarativního agenta. Pokud potřebujete vlastní modely a orchestraci za touto zkušeností, zvažte raději agenta s vlastním enginem. U vlastního enginu nesete i odpovědnost za zajištění bezpečnosti, shody a požadavků Responsible AI vašeho řešení.
+Nevybírejte pouze podle aplikace, ve které se agent zobrazuje. Prostředí v Teams nebo Outlooku automaticky neznamená, že jde o deklarativního agenta. Pokud pro toto prostředí potřebujete vlastní modely a orchestraci, zvažte raději agenta s vlastním modulem. U vlastního modulu také odpovídáte za to, že vaše řešení splňuje požadavky na zabezpečení, dodržování předpisů a zodpovědnou AI.
 
 ### Microsoft Foundry Agent Service
 
-V Azure nabízí Foundry Agent Service podobný výběr mezi konfigurací a kódem. Zvolte prompt agenta, pokud instrukce, model a nástroje popisují, co potřebujete. Zvolte hostovaného agenta, pokud vaše aplikace potřebuje dodat framework a orchestraci.
+V Azure nabízí Foundry Agent Service podobnou volbu mezi konfigurací a kódem. Zvolte agenta s promptem, pokud vaše potřeby vystihují pokyny, model a nástroje. Zvolte hostovaného agenta, pokud vaše aplikace potřebuje dodat framework a orchestraci.
 
-| Typ | Co to je | Kdo jej provozuje | Vyberte, když |
+| Typ | Co to je | Kdo ho spouští | Zvolte ho, když |
 | --- | --- | --- | --- |
-| Prompt agent | Verzionovaná konfigurace modelu, instrukcí a nástrojů, volaná přes Responses API. | Foundry provozuje orchestraci a runtime. | Chcete nejrychlejší cestu bez nasazování kódu orchestrací. |
-| Hlasový prompt agent | Agent s hlasovým projevem v reálném čase připojený přes Voice Live. | Foundry řídí hlasovou orchestraci. | Potřebujete mluvené interakce bez hostování hlasové orchestrace. |
-| Hostovaný agent | Váš kód a framework, například Microsoft Agent Framework nebo LangGraph, běžící v kontejneru. | Vlastníte logiku agenta; Foundry poskytuje endpoint, identitu, škálování a pozorovatelnost. | Potřebujete vlastní framework, stav, middleware nebo orchestraci více agentů. Toto je cesta nasazení kódu Agent Framework kurzu. |
+| Agent s promptem | Verzovaná konfigurace modelu, pokynů a nástrojů, vyvolávaná prostřednictvím Responses API. | Foundry zajišťuje orchestraci a běhové prostředí. | Chcete nejrychlejší cestu bez nasazování kódu pro orchestraci. |
+| Agent s promptem a Microsoft Copilot harness (preview) | Stejný typ agenta s promptem, s volitelným spravovaným běhovým prostředím harness. | Foundry spouští harness a jeho izolovaný pracovní prostor. | Potřebujete podporovanou vícekrokovou práci se soubory, nástroji nebo dovednostmi a přijímáte omezení verze preview. |
+| Hlasový agent s promptem | Hlasový agent v reálném čase připojený prostřednictvím Voice Live. | Foundry zajišťuje orchestraci hlasu. | Potřebujete hlasovou interakci bez hostování orchestrace hlasu. |
+| Hostovaný agent | Váš kód a framework, například Microsoft Agent Framework nebo LangGraph, spuštěný v kontejneru. | Vlastníte logiku agenta; Foundry poskytuje koncový bod, identitu, škálování a pozorovatelnost. | Potřebujete vlastní framework, stav, middleware nebo orchestraci více agentů. Toto je cesta nasazení pro kód Agent Framework v kurzu. |
 
-Volání Foundry nevyžaduje uloženého agenta. Zavolejte přímo Responses API, pokud vaše aplikace dodává model, instrukce a nástroje v každém požadavku. Tuto možnost oddělte od uloženého prompt agenta: definice agenta žije ve vaší aplikaci, nikoliv ve verzovaném Foundry zdroji agenta.
+Volání Foundry nevyžaduje uloženého agenta. Pokud vaše aplikace při každém požadavku dodává model, pokyny a nástroje, volejte přímo Responses API. Tuto možnost nezaměňujte s uloženým agentem s promptem: definice agenta je součástí vaší aplikace, nikoli verzovaným prostředkem agenta ve Foundry.
 
 > [!NOTE]
-> Deklarativní workflowy Foundry (preview) byly ukončeny 1. prosince 2026. Místo nich použijte kódovou orchestraci s Microsoft Agent Frameworkem. Toto ukončení neovlivňuje kódovou orchestraci v hostovaných agentech. Viz [guidance pro migraci workflow](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+> Deklarativní pracovní postupy Foundry (preview) byly vyřazeny 1. prosince 2026. Místo nich použijte orchestraci založenou na kódu pomocí Microsoft Agent Framework. Toto vyřazení nemá vliv na orchestraci založenou na kódu u hostovaných agentů. Viz [pokyny k migraci pracovních postupů](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
 
-### Microsoft Copilot harness — runtime, ne nový typ agenta
+### Microsoft Copilot harness — běhové prostředí, nikoli nový typ agenta
 
-Harness je engine kolem modelu, který řídí agentní smyčku. **Microsoft Copilot harness (preview)** rozhoduje o dalším kroku za běhu, volá nástroje, aplikuje dovednosti, pracuje se soubory v sandboxu a deleguje úkoly subagentům. Microsoft provozuje tuto smyčku a sandbox; vy dodáváte znalosti, dovednosti a nástroje.
+Harness je modul kolem modelu, který spouští cyklus agenta. **Microsoft Copilot harness (preview)** rozhoduje za běhu o dalším kroku, volá nástroje, používá dovednosti, pracuje se soubory v izolovaném prostředí a deleguje úkoly podřízeným agentům. Microsoft spouští tento cyklus a izolované prostředí; vy dodáváte znalosti, dovednosti a nástroje.
 
-**Ve Foundry (veřejné preview)**, oznámené 28. října 2026, je harness nepovinný runtime pro prompt agenty. Váš zdroj zůstává prompt agentem a stále jej voláte přes Responses API. Volba tohoto runtime agentovi nemění ho na hostovaného agenta.
+**Ve Foundry (public preview)**, představeném 28. října 2026, je harness volitelným běhovým prostředím pro agenty s promptem. Váš prostředek zůstává agentem s promptem a stále ho vyvoláváte prostřednictvím Responses API. Výběrem tohoto běhového prostředí se z vašeho agenta nestane hostovaný agent.
 
-Přidává zabudované nástroje pro souborový systém, shell, web-fetch a subagenty, vedle podporovaných MCP nástrojů a znovupoužitelných dovedností zabalených jako složky s `SKILL.md`. Každý konverzace má oddělený sandboxovaný pracovní prostor. Toto spojte s [context engineering v Lekci 12](../12-context-engineering/README.md): dovednosti dávají agentovi znovupoužitelné postupy a podpůrný kontext pro práci.
+Přidává integrované nástroje pro práci se souborovým systémem, shell, načítání webového obsahu a podřízené agenty, vedle podporovaných nástrojů MCP a opakovaně použitelných dovedností zabalených jako složky s `SKILL.md`. Každá konverzace získá samostatný izolovaný pracovní prostor. Propojte tuto myšlenku s [inženýrstvím kontextu v Lekci 12](../12-context-engineering/README.md): dovednosti agentovi poskytují opakovaně použitelné postupy a podpůrný kontext pro jeho práci.
 
-**V Copilot Studio (preview)** je harness alternativou ke standardnímu harnessu. Popis agenta v přirozeném jazyce namísto vytváření explicitních konverzačních témat. Dovednosti nahrazují prompt nástroje, hooks nahrazují témata a zabudovaný je interpreter kódu. Memory (preview) přidává kontext z předchozích interakcí; prostudujte [Lekci 13](../13-agent-memory/README.md) pro základní koncepty paměti. Vytváření, testování, vyhodnocování a používání těchto agentů může přes využití účtování spotřebovávat Copilot Credits.
+**V Copilot Studio (preview)** je harness alternativou ke standardnímu harness. Agenta popisujete přirozeným jazykem, místo abyste vytvářeli explicitní témata konverzace. Dovednosti nahrazují nástroje promptu, háčky nahrazují témata a interpret kódu je integrovaný. Paměť (preview) doplňuje kontext z předchozích interakcí; základní koncepty paměti najdete v [Lekci 13](../13-agent-memory/README.md). Vytváření, testování, vyhodnocování a používání těchto agentů může v rámci účtování podle využití spotřebovávat Copilot Credits.
 
-Před výběrem zkontrolujte hranice preview. Ve Foundry vyberte harness pouze při tvorbě agenta; nelze přepnout u existujícího agenta a bring-your-own-model není podporováno. V Copilot Studio také vybíráte při tvorbě, ale současná dokumentace podporuje vytvoření harness-powered agenta ze standardního harness agenta; přenos zpět není podporován. Nepředpokládejte, že obě platformy mají identické možnosti migrace. Microsoft nedoporučuje Foundry harness preview pro produkční zátěže.
+Než tuto možnost zvolíte, ověřte si omezení verze preview. Ve Foundry vyberte harness pouze při vytváření agenta; existujícího agenta přepnout nemůžete a použití vlastního modelu není podporováno. V Copilot Studio jej také vybíráte při vytváření, ale aktuální dokumentace podporuje vytvoření agenta s harness na základě agenta se standardním harness; přechod zpět není podporován. Nepředpokládejte, že obě platformy nabízejí stejné možnosti migrace. Microsoft nedoporučuje používat verzi preview harness ve Foundry pro produkční úlohy.
 
-### Co mám vybrat?
+### Kterou možnost mám zvolit?
 
-> Q: Můj agent žije v Teams nebo Outlook a chci, aby Microsoft provozoval vše.
+> Q: Můj agent je v Teams nebo Outlooku a chci, aby všechno zajišťoval Microsoft.
 >
-> A: Zvolte deklarativního agenta používajícího engine Microsoft 365 Copilot.
+> A: Zvolte deklarativního agenta využívajícího modul Microsoft 365 Copilotu.
 
-> Q: Chci nejrychlejší spravovaného agenta v Azure.
+> Q: Chci co nejrychleji vytvořit řízeného agenta v Azure.
 >
-> A: Začněte s prompt agentem Foundry.
+> A: Začněte agentem s promptem ve Foundry.
 
-> Q: Můj prompt agent potřebuje vícefázovou práci se soubory, nástroji a dovednostmi, preview je v pořádku.
+> Q: Můj agent s promptem potřebuje vícekrokovou práci se soubory, nástroji a dovednostmi a verze preview mi nevadí.
 >
-> A: Zvažte prompt agenta s Microsoft Copilot harness (preview).
+> A: Zvažte agenta s promptem a Microsoft Copilot harness (preview).
 
 > Q: Potřebuji vlastní framework, stav, middleware nebo orchestraci více agentů.
 >
-> A: Zvolte hostovaného agenta Foundry.
+> A: Zvolte hostovaného agenta ve Foundry.
 
-> Q: Potřebuji vlastní modely a orchestraci, ale uživatelé potkávají agenta v Microsoft 365 Copilot.
+> Q: Potřebuji vlastní modely a orchestraci, ale uživatelé se s agentem setkávají v Microsoft 365 Copilotu.
 >
-> A: Zvolte agenta s vlastním enginem.
+> A: Zvolte agenta s vlastním modulem.
 
-Pravidlo: **Chcete, aby Microsoft řídil "mozek"? Deklarativní nebo prompt agent. Chcete vlastnit "mozek"? Agent s vlastním enginem nebo hostovaný agent.** Zde "mozek" znamená orchestraci, ne jen výběr modelu.
+Praktické pravidlo: **Chcete, aby Microsoft zajišťoval „mozek“? Zvolte deklarativního agenta nebo agenta s promptem. Potřebujete mít „mozek“ pod kontrolou? Zvolte vlastního nebo hostovaného agenta.** „Mozkem“ se zde myslí orchestrace, nikoli pouhý výběr modelu.
 
-### Kontrola znalostí
+### Ověření znalostí
 
 **1. Je Microsoft Copilot harness nový typ agenta?**
 
 <details>
 <summary>Odpověď</summary>
 
-Ne. Je to volba runtime; Foundry prompt agent zůstává prompt agentem.
+Ne. Jde o volbu běhového prostředí; agent s promptem ve Foundry zůstává agentem s promptem.
 </details>
 
-**2. Který typ agenta Foundry nasazuje kód Microsoft Agent Framework?**
+**2. Který typ agenta ve Foundry nasazuje kód Microsoft Agent Framework?**
 
 <details>
 <summary>Odpověď</summary>
@@ -467,7 +428,7 @@ Ne. Je to volba runtime; Foundry prompt agent zůstává prompt agentem.
 Hostovaný agent.
 </details>
 
-**3. Který typ agenta Microsoft 365 používá vlastní orchestrátor Copilot?**
+**3. Který typ agenta Microsoft 365 používá vlastní orchestrátor Copilotu?**
 
 <details>
 <summary>Odpověď</summary>
@@ -475,39 +436,46 @@ Hostovaný agent.
 Deklarativní agent.
 </details>
 
-## Mohu integrovat své stávající nástroje Azure ekosystému přímo, nebo potřebuji samostatná řešení?
+## Můžu přímo integrovat své stávající nástroje z ekosystému Azure, nebo potřebuji samostatná řešení?
 
-Odpověď je ano, můžete integrovat své stávající nástroje Azure ekosystému přímo zejména s Microsoft Foundry Agent Service, protože je navržen tak, aby plynule spolupracoval s dalšími službami Azure. Můžete například integrovat Bing, Azure AI Search a Azure Functions. Existuje také hluboká integrace s Microsoft Foundry.
+Odpověď zní ano: své stávající nástroje z ekosystému Azure můžete přímo integrovat zejména s Microsoft Foundry Agent Service, protože byla vytvořena tak, aby bezproblémově spolupracovala s dalšími službami Azure. Můžete například integrovat Bing, Azure AI Search a Azure Functions. K dispozici je také úzká integrace s Microsoft Foundry.
 
-Microsoft Agent Framework také integruje služby Azure přes `FoundryChatClient` a Azure identity, což umožňuje volat Azure služby přímo z nástrojů vašeho agenta.
+Microsoft Agent Framework se také integruje se službami Azure prostřednictvím `FoundryChatClient` a Azure identity, takže můžete volat služby Azure přímo z nástrojů svého agenta.
 
-## Ukázkové kódy
+## Ukázkový kód
 
+U poznámkového bloku Foundry proveďte [nastavení kurzu a kontroly přihlášení](../00-course-setup/README.md#verify-your-setup). Samostatný poznámkový blok Azure OpenAI volá model přímo; úspěšné spuštění v něm neověřuje přístup k vašemu projektu Foundry.
+
+- Cvičení na portálu: [Vytvoření agenta v Microsoft Foundry](./azure-ai-foundry-agent-creation.md)
 - Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
+- Python: [Vytvoření a vyvolání agenta s promptem ve Foundry a Copilot harness (preview)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [Nasazení hostovaného agenta Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
 - Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Máte další otázky o AI Agent Framework?
+## Máte další otázky ohledně frameworků AI agentů?
 
-Připojte se k [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), setkejte se s ostatními studenty, navštěvujte úřední hodiny a získejte odpovědi na otázky ohledně vašich AI agentů.
+Připojte se k [Microsoft Foundry Discordu](https://discord.com/invite/ATgtXmAS5D), kde se můžete seznámit s dalšími studenty, zúčastnit se konzultačních hodin a získat odpovědi na otázky týkající se AI agentů.
 
-## Reference
+## Odkazy
 
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Přehled Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Porovnání deklarativních a vlastních engine agentů Microsoft 365 Copilot</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Porovnání deklarativních agentů a agentů s vlastním modulem v Microsoft 365 Copilotu</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Přehled Microsoft Foundry Agent Service</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Prompt agenti v Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Použijte Microsoft Copilot harness s prompt agenty (preview)</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Agenti s promptem v Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Nasazení hostovaného agenta</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Ukázka hostovaného agenta Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Použití Microsoft Copilot harness s agenty s promptem (preview)</a>
 - <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Oznámení Microsoft Copilot harness ve Foundry (28. října 2026)</a>
 - <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness v Copilot Studio (preview)</a>
 
 ## Předchozí lekce
 
-[Úvod do AI agentů a jejich případů užití](../01-intro-to-ai-agents/README.md)
+[Úvod do AI agentů a jejich případů použití](../01-intro-to-ai-agents/README.md)
 
-## Následující lekce
+## Další lekce
 
-[Porozumění agentním návrhovým vzorům](../03-agentic-design-patterns/README.md)
+[Porozumění návrhovým vzorům agentů](../03-agentic-design-patterns/README.md)
 
 ---
 

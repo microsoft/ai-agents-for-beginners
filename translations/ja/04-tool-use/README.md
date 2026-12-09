@@ -1,76 +1,76 @@
-[![優れたAIエージェントを設計する方法](../../../translated_images/ja/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![優れたAIエージェントの設計方法](../../../translated_images/ja/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(上の画像をクリックすると、このレッスンのビデオが表示されます)_
+> _(上の画像をクリックすると、このレッスンの動画を視聴できます)_
 
-# ツール使用デザインパターン
+# ツール使用の設計パターン
 
-ツールは、AIエージェントにより広範な能力を持たせることができるため、興味深いものです。エージェントが実行できるアクションが限られている代わりに、ツールを追加することで、エージェントは幅広いアクションを実行できるようになります。この章では、AIエージェントが特定のツールを利用して目標を達成する方法を説明するツール使用デザインパターンについて見ていきます。
+ツールが興味深いのは、AIエージェントの能力の幅を広げられるからです。エージェントが実行できるアクションが限られていても、ツールを追加すれば、幅広いアクションを実行できるようになります。この章では、AIエージェントが特定のツールを使って目標を達成する方法を説明する、ツール使用の設計パターンを見ていきます。
 
 ## はじめに
 
-このレッスンでは以下の質問に答えることを目指します:
+このレッスンでは、次の疑問に答えていきます。
 
-- ツール使用デザインパターンとは何ですか？
-- どのようなユースケースに適用できますか？
-- デザインパターンを実装するために必要な要素／構成要素は何ですか？
-- 信頼できるAIエージェントを構築するためにツール使用デザインパターンを使う際の特別な考慮事項は何ですか？
+- ツール使用の設計パターンとは何か
+- どのようなユースケースに適用できるか
+- どのような要素/設計パターンの実装に必要な構成要素があるか
+- 信頼できるAIエージェントを構築するために、ツール使用の設計パターンを用いる際に考慮すべき特別な点は何か
 
 ## 学習目標
 
-このレッスンを修了すると、以下ができるようになります:
+このレッスンを終えると、次のことができるようになります。
 
-- ツール使用デザインパターンとその目的を定義する。
-- ツール使用デザインパターンが適用可能なユースケースを認識する。
-- デザインパターンを実装するために必要な主要な要素を理解する。
-- このデザインパターンを使用するAIエージェントの信頼性を確保するための考慮事項を認識する。
+- ツール使用の設計パターンとその目的を定義する。
+- ツール使用の設計パターンを適用できるユースケースを特定する。
+- 設計パターンの実装に必要な主な要素を理解する。
+- この設計パターンを使うAIエージェントの信頼性を確保するための考慮事項を認識する。
 
-## ツール使用デザインパターンとは何か？
+## ツール使用の設計パターンとは何か
 
-<strong>ツール使用デザインパターン</strong>は、LLMに外部ツールと連携して特定の目標を達成する能力を与えることに焦点を当てています。ツールとは、エージェントが実行できるアクションを行うために用いるコードのことです。ツールは、計算機のような単純な関数であったり、株価照会や天気予報のようなサードパーティサービスのAPI呼び出しであったりします。AIエージェントの文脈では、ツールは<strong>モデルが生成した関数呼び出し</strong>に応じてエージェントにより実行されるよう設計されています。
+この <strong>ツール使用の設計パターン</strong> は、特定の目標を達成するために、LLMが外部ツールとやり取りできるようにすることに重点を置いています。ツールとは、エージェントがアクションを実行するために実行できるコードです。ツールには、計算機のような単純な関数や、株価検索や天気予報などのサードパーティサービスへのAPI呼び出しがあります。AIエージェントの文脈では、ツールはエージェントが次の要求に応じて実行するよう設計されています。 <strong>モデルが生成した関数呼び出し</strong>.
 
-## 適用できるユースケースは何か？
+## どのようなユースケースに適用できるか
 
-AIエージェントはツールを活用して複雑なタスクの完遂、情報の取得、意思決定を行うことができます。ツール使用デザインパターンは、データベース、ウェブサービス、コードインタプリタなどの外部システムと動的にやり取りする必要があるシナリオでよく使われます。この能力は、以下の多様なユースケースで有用です:
+AIエージェントはツールを活用して、複雑なタスクの完了、情報の取得、意思決定を行えます。ツール使用の設計パターンは、データベース、Webサービス、コードインタープリターなどの外部システムとの動的なやり取りが必要な場面でよく使われます。この機能は、次のようなさまざまなユースケースで役立ちます。
 
-- **動的情報取得:** エージェントは外部APIやデータベースに問い合わせて最新データを取得できる（例：SQLiteデータベースへの問い合わせによるデータ解析、株価や天気情報の取得）。
-- **コード実行と解釈:** エージェントはコードやスクリプトを実行して数学的問題を解いたり、レポートを生成したり、シミュレーションを行ったりできる。
-- **ワークフロー自動化:** タスクスケジューラーやメールサービス、データパイプラインなどのツールと連携して反復的または多段階のワークフローを自動化する。
-- **カスタマーサポート:** エージェントはCRMシステム、チケッティングプラットフォーム、ナレッジベースと連携し、ユーザーの問い合わせを解決する。
-- **コンテンツ生成と編集:** 文法チェッカー、テキスト要約機、コンテンツ安全評価ツールなどを活用してコンテンツ作成支援を行う。
+- **動的な情報取得:** エージェントは外部APIやデータベースに問い合わせて、最新のデータを取得できます (例: データ分析のためにSQLiteデータベースに問い合わせる、株価や天気情報を取得する).
+- **コードの実行と解釈:** エージェントはコードやスクリプトを実行して、数学の問題を解いたり、レポートを作成したり、シミュレーションを実行したりできます。
+- **ワークフローの自動化:** タスクスケジューラー、メールサービス、データパイプラインなどのツールを統合して、反復的なワークフローや複数ステップからなるワークフローを自動化します。
+- **カスタマーサポート:** エージェントはCRMシステム、チケット管理プラットフォーム、ナレッジベースとやり取りして、ユーザーからの問い合わせを解決できます。
+- **コンテンツの生成と編集:** エージェントは文法チェッカー、テキスト要約ツール、コンテンツ安全性評価ツールなどを活用して、コンテンツ作成タスクを支援できます。
 
-## ツール使用デザインパターンを実装するために必要な要素／構成要素は何か？
+## ツール使用の設計パターンの実装に必要な要素/構成要素とは何か
 
-これらの構成要素により、AIエージェントは幅広いタスクを実行できます。ツール使用デザインパターンを実装するために必要な主要な要素を見てみましょう:
+これらの構成要素によって、AIエージェントは幅広いタスクを実行できます。ツール使用の設計パターンの実装に必要な主な要素を見ていきましょう。
 
-- **関数／ツールスキーマ**: 利用可能なツールの詳細な定義。関数名、目的、必要なパラメーター、期待する出力を含みます。これによりLLMが利用可能なツールを理解し、有効なリクエストを構築できるようになります。
+- **関数/ツールスキーマ**: 関数名、目的、必須パラメーター、期待される出力など、利用可能なツールの詳細な定義です。これらのスキーマにより、LLMはどのツールが利用可能か、そして有効なリクエストをどのように構築するかを理解できます。
 
-- <strong>関数実行ロジック</strong>: ユーザーの意図や会話の文脈に基づき、ツールがどのようにいつ呼び出されるかを制御します。プランナー・モジュール、ルーティング機構、条件付きフローなどが含まれ、動的にツールの使用を決定します。
+- <strong>関数実行ロジック</strong>: ユーザーの意図や会話の文脈に基づいて、ツールをいつどのように呼び出すかを制御します。ツールの使用を動的に決定するプランナーモジュール、ルーティングの仕組み、条件分岐などが含まれる場合があります。
 
-- <strong>メッセージ処理システム</strong>: ユーザー入力、LLMの応答、ツール呼び出し、ツール出力間の会話の流れを管理するコンポーネント。
+- <strong>メッセージ処理システム</strong>: ユーザー入力、LLMの応答、ツール呼び出し、ツール出力の間の会話の流れを管理するコンポーネントです。
 
-- <strong>ツール統合フレームワーク</strong>: エージェントを単純な関数や複雑な外部サービスなど様々なツールと接続するためのインフラ。
+- <strong>ツール統合フレームワーク</strong>: 単純な関数から複雑な外部サービスまで、エージェントをさまざまなツールに接続するインフラストラクチャです。
 
-- <strong>エラー処理と検証</strong>: ツール実行の失敗を処理し、パラメーターを検証し、予期しない応答に対処する仕組み。
+- <strong>エラー処理と検証</strong>: ツール実行時の失敗への対処、パラメーターの検証、予期しない応答の管理を行う仕組みです。
 
-- <strong>状態管理</strong>: 会話の文脈、以前のツールとのやり取り、永続的データを追跡して、多ターンの対話の一貫性を保証します。
+- <strong>状態管理</strong>: 複数ターンにわたるやり取りの一貫性を保つため、会話の文脈、過去のツールとのやり取り、永続データを追跡します。
 
-次に、関数／ツール呼び出しについて詳しく見てみましょう。
+次に、関数/ツール呼び出しについて詳しく見ていきましょう。
  
-### 関数／ツール呼び出し
+### 関数/ツール呼び出し
 
-関数呼び出しは、大規模言語モデル（LLM）がツールと連携するための主な方法です。『関数』と『ツール』はしばしば同義で使われます。なぜなら、『関数』は再利用可能なコードのブロックであり、エージェントがタスクに用いる『ツール』だからです。関数のコードを呼び出すには、LLMがユーザーのリクエストを関数の説明と照合する必要があります。このために、利用可能な全関数の説明を含むスキーマがLLMに送られます。LLMはタスクに最適な関数を選択して、その関数名と引数を返します。選ばれた関数が呼び出され、その応答がLLMに戻され、それをもとにユーザーへの応答が生成されます。
+関数呼び出しは、大規模言語モデル (LLM) がツールとやり取りできるようにする主な方法です。「関数」と「ツール」は、しばしば同じ意味で使われます。「関数」とは (再利用可能なコードのまとまり) であり、エージェントがタスクを実行するために使う「ツール」です。関数のコードを呼び出すには、LLMがユーザーのリクエストと関数の説明を照合する必要があります。そのために、利用可能なすべての関数の説明を含むスキーマをLLMに送信します。次にLLMは、タスクに最も適した関数を選択し、その名前と引数を返します。選択された関数が呼び出され、その応答がLLMに返されます。LLMはその情報を使って、ユーザーのリクエストに応答します。
 
-エージェントの関数呼び出しを実装する開発者に必要なものは以下の通りです:
+エージェントで関数呼び出しを実装するには、次のものが必要です。
 
 1. 関数呼び出しをサポートするLLMモデル
 2. 関数の説明を含むスキーマ
-3. 各関数のコード
+3. 説明されている各関数のコード
 
-例として都市の現在時刻を取得する方法を説明しましょう:
+例として、ある都市の現在時刻を取得する方法を見てみましょう。
 
 1. **関数呼び出しをサポートするLLMを初期化する:**
 
-    すべてのモデルが関数呼び出しをサポートしているわけではないため、利用しているLLMが対応しているか確認が重要です。<a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a>は関数呼び出しをサポートしています。Azure OpenAIの<strong>Responses API</strong>（安定版の`/openai/v1/`エンドポイント、`api_version`は不要）に対してOpenAIクライアントを初期化して始めることができます。 
+    すべてのモデルが関数呼び出しをサポートしているわけではないため、使用するLLMが対応しているか確認することが重要です。     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> は関数呼び出しをサポートしています。まず、Azure OpenAIに対してOpenAIクライアントを初期化します。 **Responses API** (安定版の `/openai/v1/` エンドポイントです。 `api_version` 不要です). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -81,10 +81,10 @@ AIエージェントはツールを活用して複雑なタスクの完遂、情
     deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **関数スキーマを作成する:**
+1. <strong>関数スキーマを作成する</strong>:
 
-    次に、関数名、関数の役割、関数パラメーターの名前と説明を含むJSONスキーマを定義します。
-    そのスキーマを先に作成したクライアントに、ユーザーの「サンフランシスコの時間を知りたい」というリクエストとともに渡します。重要なのは、<strong>ツール呼び出し</strong>が返されることであり、質問への最終回答ではないことです。先述の通り、LLMはタスクのために選択した関数名と引数を返します。
+    次に、関数名、関数の動作の説明、関数パラメーターの名前と説明を含むJSONスキーマを定義します。
+    次に、このスキーマを、サンフランシスコの時刻を取得するというユーザーのリクエストとともに、先ほど作成したクライアントに渡します。重要なのは、返されるのは <strong>ツール呼び出し</strong> であって、 <strong>質問への</strong> 最終回答ではないということです。前述のとおり、LLMはタスクに選んだ関数の名前と、その関数に渡す引数を返します。
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -135,10 +135,10 @@ AIエージェントはツールを活用して複雑なタスクの完遂、情
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **タスクを実行するための関数コード:**
+1. **タスクの実行に必要な関数コード:**
 
-    LLMがどの関数を実行するか決めたら、そのタスクを実行するためのコードを実装し呼び出す必要があります。
-    Pythonで現在時刻を取得するコードを実装します。また、レスポンスメッセージから関数名と引数を抽出して最終結果を得るコードも必要です。
+    LLMが実行する関数を選んだら、タスクを実行するコードを実装して実行する必要があります。
+    Pythonで現在時刻を取得するコードを実装できます。また、 response_message から名前と引数を抽出して最終結果を得るコードも記述する必要があります。
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ AIエージェントはツールを活用して複雑なタスクの完遂、情
       The current time in San Francisco is 09:24 AM.
      ```
 
-関数呼び出しはほとんど、あるいはすべてのエージェントのツール使用設計の根幹ですが、ゼロから実装するのは時に難しい場合があります。
-[レッスン 2](../../../02-explore-agentic-frameworks)で学んだように、エージェントフレームワークはツール使用の実装に役立つ既成の構成要素を提供します。
+関数呼び出しは、ほとんど、あるいはすべてのエージェントのツール使用設計の中核ですが、ゼロから実装するのは難しい場合があります。
+レッスン2で学んだように、 [レッスン2](../../../02-explore-agentic-frameworks) エージェントフレームワークには、ツール使用を実装するための構成要素があらかじめ用意されています。
  
 ## エージェントフレームワークを使ったツール使用の例
 
-以下は、さまざまなエージェントフレームワークを利用してツール使用デザインパターンを実装する例です:
+さまざまなエージェントフレームワークを使って、ツール使用の設計パターンを実装する例を紹介します。
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a>はAIエージェントを構築するためのオープンソースフレームワークです。`@tool`デコレーターを使ってツールをPython関数として定義することで、関数呼び出しのプロセスを簡素化します。このフレームワークはモデルとコード間の双方向通信を処理し、`FoundryChatClient`を通じてファイル検索やコードインタプリタなどの既成ツールにもアクセス可能です。
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> は、AIエージェントを構築するためのオープンソースAIフレームワークです。Python関数をツールとして定義できるため、関数呼び出しのプロセスが簡単になります。 `@tool` デコレーターを使います。このフレームワークは、モデルとコード間のやり取りを処理します。また、File SearchやCode Interpreterなどの組み込みツールも利用できます。 `FoundryChatClient`.
 
-以下の図はMicrosoft Agent Frameworkでの関数呼び出しの流れを示しています:
+次の図は、Microsoft Agent Frameworkでの関数呼び出しの流れを示しています。
 
-![function calling](../../../translated_images/ja/functioncalling-diagram.a84006fc287f6014.webp)
+![関数呼び出し](../../../translated_images/ja/functioncalling-diagram.a84006fc287f6014.webp)
 
-Microsoft Agent Frameworkでは、ツールはデコレートされた関数として定義されます。先に示した`get_current_time`関数を`@tool`デコレーターでラップしてツールに変換できます。フレームワークは関数とパラメーターを自動的にシリアライズし、LLMに送るスキーマを生成します。
+Microsoft Agent Frameworkでは、ツールはデコレーターを付けた関数として定義します。先ほどの `get_current_time` 関数は、 `@tool` デコレーターを使ってツールに変換できます。このフレームワークは関数とそのパラメーターを自動的にシリアル化し、LLMに送信するスキーマを作成します。
 
 ```python
 import os
@@ -238,11 +238,11 @@ agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to
 response = await agent.run("What time is it?")
 ```
 
-#### MCPサーバーからのツール
+#### MCPサーバーのツール
 
-ツールは自分のコードの関数である必要はありません。モデルコンテキストプロトコル（MCP、[レッスン11](../11-agentic-protocols/README.md)で解説）対応のサーバーはツールとスキーマを公開し、フレームワークはデコレート関数のようにシリアライズして読み込めます。`MCPStreamableHTTPTool`はHTTP経由でそのようなサーバーに接続し、ツールスキーマを読み取り、ローカルツールと共にモデルに提供します。
+ツールは必ずしも独自コード内の関数である必要はありません。Model Context Protocolを使用するサーバー（ (MCP。 [レッスン11](../11-agentic-protocols/README.md)) で説明）も、スキーマとともにツールを公開します。フレームワークは、デコレーター付き関数をシリアル化するのと同じ方法で、これらのツールを読み込めます。 `MCPStreamableHTTPTool` は、このようなサーバーにHTTPで接続し、ツールスキーマを読み込んで、ローカルツールとともにモデルに提示します。
 
-以下の例は<a href="https://keenable.ai" target="_blank">Keenable</a>がホストするウェブ検索サーバーを使用しています。アカウントやAPIキー不要で無料で利用でき（IPごとにリクエスト制限あり）、モデルの認証情報のみ必要です。リモートツールのため、モデルが生成するクエリはサーバーへ送られます。
+次の例では、次のサービスがホストするWeb検索サーバーを使用します。 <a href="https://keenable.ai" target="_blank">Keenable</a>。アカウントやAPIキーなしで無料で利用できます (リクエストにはIPごとのレート制限があります)そのため、必要な認証情報はモデル用のものだけです。ほかのリモートツールと同様に、モデルが作成したクエリはそのサーバーに送信されます。
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,102 +263,71 @@ async with web_search:
     print(response.text)
 ```
 
-サーバーは`search_web_pages`と`fetch_page_content`という2つのツールを公開しています。最新情報が必要な質問にはモデルが`search_web_pages`を呼び出し、タイトル、URL、テキストスニペットを受け取り、回答を作成します。先述の`get_current_time`の例と同様のループです。
+このサーバーは2つのツール、 `search_web_pages` と `fetch_page_content`を公開しています。最新情報が必要な質問では、モデルが `search_web_pages`を呼び出し、タイトル、URL、テキストの抜粋を受け取り、それらをもとに回答を作成します。これは上の `get_current_time` 例と同じ流れです。
   
 ### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a>は、開発者が基盤の計算資源・ストレージ管理を気にせずに、安全に質の高い拡張可能なAIエージェントを構築・展開・スケールできるよう設計された最新のエージェントフレームワークです。特にエンタープライズアプリケーションに適し、企業グレードのセキュリティを備えた完全管理サービスです。
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) はマネージドサービスであり、別のエージェントフレームワークではありません。ツールがどこで実行されるかが重要です。FoundryはCode Interpreterなどのホスト型ツールを実行しますが、カスタム関数呼び出しはアプリケーション側で実行し、その結果を返す必要があります。会話には複数ターンにわたる履歴を保存できます。従来のスレッド/実行APIは不要です。
 
-LLM APIを直接使った開発に比べ、Microsoft Foundry Agent Serviceは以下の利点があります:
+Contosoの営業アナリストを想像してください。ローカル関数を使って、アクセスが許可された売上データを取得できます。その後、ホスト型ツールを使って、アナリストのワークステーションでモデル生成コードを実行せずに、そのデータを分析できます。
 
-- 自動ツール呼び出し — ツール呼び出しの解析、実行、応答処理が不要で、サーバー側で自動処理される
-- 安全なデータ管理 — 会話状態管理を自前で行う代わりに、スレッドに必要なすべての情報を格納できる
-- すぐに使えるツール — Bing、Azure AI Search、Azure Functionsなどのデータソースと連携可能なツールを利用できる
+![Agentic Serviceの実例](../../../translated_images/ja/agent-service-in-action.34fb465c9a84659e.webp)
 
-Microsoft Foundry Agent Serviceで利用可能なツールは2つのカテゴリに分かれます:
+次の例では、合成データを使って分析の手順だけを示します。永続的なエージェントは作成せず、プロジェクトのResponses APIを直接呼び出します。 [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) の利用には、対応するモデルとリージョンが必要で、別途コンテナー料金が発生する場合があります。これは <strong>必須では</strong> ありません。このレッスンのノートブックでは必要ありません。
 
-1. 知識ツール:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Bing検索によるグラウンディング</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">ファイル検索</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI検索</a>
-
-2. アクションツール:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">関数呼び出し</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">コードインタプリタ</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI定義ツール</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Serviceはこれらのツールを`toolset`としてまとめて利用可能にします。また、特定の会話履歴を追跡する`threads`も活用します。
-
-あなたがContoso社の営業担当者で、販売データに関して質問に答えられる会話型エージェントを開発するとしましょう。
-
-以下の図は、Microsoft Foundry Agent Serviceを使って販売データを分析する方法を示しています:
-
-![Agentic Service In Action](../../../translated_images/ja/agent-service-in-action.34fb465c9a84659e.webp)
-
-サービスでこれらのツールを使うには、クライアントの作成とツールまたはツールセットの定義を行います。実装には以下のPythonコードを参考にできます。LLMはツールセットを参照して、ユーザーのリクエストに応じてユーザー作成関数`fetch_sales_data_using_sqlite_query`か、組み込みのコードインタプリタを利用するかを決定します。
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query function which can be found in a fetch_sales_data_functions.py file.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Initialize toolset
-toolset = ToolSet()
-
-# Initialize function calling agent with the fetch_sales_data_using_sqlite_query function and adding it to the toolset
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Initialize Code Interpreter tool and adding it to the toolset. 
-code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## ツール使用デザインパターンを利用して信頼できるAIエージェントを構築する際の特別な考慮事項は？
+## 信頼できるAIエージェントを構築するために、ツール使用の設計パターンを用いる際に考慮すべき特別な点は何か
 
-LLMによって動的に生成されるSQLに対する一般的な懸念はセキュリティであり、特にSQLインジェクションやデータベースの破壊・改ざんのリスクです。これらの懸念は、データベースアクセス権限を適切に設定することで効果的に軽減できます。多くのデータベースでは読み取り専用に設定することが含まれます。PostgreSQLやAzure SQLなどのデータベースサービスでは、アプリに読み取り専用（SELECT）ロールを割り当てるべきです。
+LLMが動的に生成するSQLに関する一般的な懸念はセキュリティであり、特にSQLインジェクションや、データベースの削除・改ざんなどの悪意ある操作のリスクが挙げられます。こうした懸念は妥当ですが、データベースのアクセス権限を適切に設定すれば効果的に軽減できます。ほとんどのデータベースでは、データベースを読み取り専用として設定します。PostgreSQLやAzure SQLなどのデータベースサービスでは、アプリに読み取り専用の (SELECT) ロールを割り当てます。
 
-アプリを安全な環境で実行することも保護を強化します。エンタープライズ環境では、通常は運用システムからデータを抽出・変換して、ユーザーフレンドリーなスキーマの読み取り専用データベースまたはデータウェアハウスに格納します。この方法により、データの安全性、性能やアクセス性の最適化、アプリへの制限された読み取り専用アクセスが保証されます。
+アプリを安全な環境で実行すれば、保護をさらに強化できます。エンタープライズ環境では通常、運用システムからデータを抽出して変換し、使いやすいスキーマを備えた読み取り専用データベースやデータウェアハウスに格納します。この方法なら、データを安全に保ち、パフォーマンスとアクセス性を最適化できるうえ、アプリのアクセスを制限して読み取り専用にできます。
 
 ## サンプルコード
+
+まず、 [Foundryノートブックのセットアップ](../00-course-setup/README.md#verify-your-setup)を完了してください。このPythonノートブックはローカルのツール関数を使用するため、リモートツールサーバーやモデルAPIキーは必要ありません。
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## ツール使用デザインパターンについてさらに質問がありますか？
+## ツール使用の設計パターンについて、ほかに質問がありますか？
 
-[Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)に参加して、他の学習者と交流し、オフィスアワーに参加してAIエージェントの質問を解決しましょう。
+ぜひ参加してください: [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 他の学習者と交流したり、オフィスアワーに参加したり、AIエージェントに関する質問への回答を得たりできます。
 
-## 追加リソース
+## その他のリソース
 
 - <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service ワークショップ</a>
 - <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer マルチエージェント ワークショップ</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent フレームワーク概要</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework の概要</a>
 
-## このエージェントのスモークテスト（任意）
+## このエージェントのスモークテスト (任意)
 
-[Lesson 16](../16-deploying-scalable-agents/README.md)でエージェントのデプロイ方法を学習した後、このレッスンの`TravelToolAgent`（まだツールを呼び出し、応答するか？）を [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json)でスモークテストできます。実行方法は [`tests/README.md`](../tests/README.md)を参照してください。
+レッスン16でエージェントのデプロイ方法を学んだ後、 [レッスン16](../16-deploying-scalable-agents/README.md)このレッスンのエージェントが引き続き `TravelToolAgent` (ツールを呼び出して応答するかどうかを、) 使ってスモークテストできます [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json)。実行方法については、 [`tests/README.md`](../tests/README.md) をご覧ください。
 
 ## 前のレッスン
 
-[エージェントデザインパターンの理解](../03-agentic-design-patterns/README.md)
+[エージェント設計パターンを理解する](../03-agentic-design-patterns/README.md)
 
 ## 次のレッスン
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[エージェント型RAG](../05-agentic-rag/README.md)
 
 ---
 

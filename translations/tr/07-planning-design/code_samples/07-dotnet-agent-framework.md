@@ -1,36 +1,37 @@
-# 🎯 Azure OpenAI (Responses API) ile Planlama ve Tasarım Desenleri (.NET)
+# 🎯 Microsoft Foundry (Responses API) ile Planlama ve Tasarım Desenleri (.NET)
 
 ## 📋 Öğrenme Hedefleri
 
-Bu not defteri, Azure OpenAI (Responses API) ile .NET'te Microsoft Agent Framework kullanarak akıllı ajanlar oluşturmak için kurumsal düzeyde planlama ve tasarım desenlerini göstermektedir. Karmaşık sorunları parçalara ayırabilen, çok adımlı çözümler planlayabilen ve .NET'in kurumsal özellikleriyle gelişmiş iş akışlarını yürütebilen ajanlar oluşturmayı öğreneceksiniz.
+Bu not defteri, Microsoft Foundry (Responses API) ile .NET'te Microsoft Agent Framework kullanarak akıllı aracılar oluşturmak için kurumsal düzeyde planlama ve tasarım desenlerini gösterir. Karmaşık problemleri parçalara ayırabilen, çok adımlı çözümler planlayabilen ve .NET'in kurumsal özellikleriyle gelişmiş iş akışlarını yürütebilen aracılar oluşturmayı öğreneceksiniz.
 
-## ⚙️ Önkoşullar ve Kurulum
+## ⚙️ Ön Koşullar ve Kurulum
+
+Bu örnekteki aracılar işlem içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı aracı sürümleri değildirler. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneysel olarak işaretlenmiştir; örnekler bu tanılamaları açıkça etkinleştirir.
 
 **Geliştirme Ortamı:**
-- .NET 9.0 SDK veya üzeri
-- Visual Studio 2022 veya C# uzantılı VS Code
-- Azure OpenAI kaynağı ve model dağıtımı olan bir Azure aboneliği
+- .NET 10 SDK veya üzeri
+- .NET 10 desteğine sahip Visual Studio veya C# uzantısıyla VS Code
+- Microsoft Foundry projesi ve Responses destekli model dağıtımı bulunan bir Azure aboneliği
 - Azure CLI — `az login` ile oturum açın
 
 **Gerekli Bağımlılıklar:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
 **Ortam Yapılandırması (.env dosyası):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Kodu Çalıştırmak
+## Kodu Çalıştırma
 
-Bu derste bir .NET Tek Dosya Uygulaması uygulaması bulunmaktadır. Çalıştırmak için:
+Bu ders, .NET Single File App uygulaması içerir. Çalıştırmak için:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -48,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Kod Uygulaması
 
-Tam uygulama `07-dotnet-agent-framework.cs` içinde mevcuttur ve şunları göstermektedir:
+Tam uygulama, aşağıdakileri gösteren `07-dotnet-agent-framework.cs` içinde bulunabilir:
 
 - DotNetEnv ile ortam yapılandırmasının yüklenmesi
-- Azure OpenAI istemcisi yapılandırılması ve `GetChatClient().AsAIAgent()` kullanarak bir AI ajanı oluşturulması
-- JSON serileştirmesi ile yapılandırılmış veri modellerinin (Plan ve TravelPlan) tanımlanması
-- JSON şeması kullanarak yapılandırılmış çıktı veren bir AI ajanı oluşturulması
+- Microsoft Foundry istemcisinin yapılandırılması ve `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` kullanılarak bir AI aracısı oluşturulması
+- JSON serileştirmesiyle yapılandırılmış veri modellerinin (Plan ve TravelPlan) tanımlanması
+- JSON şeması kullanarak yapılandırılmış çıktı veren bir AI aracısı oluşturulması
 - Tür güvenli yanıtlarla planlama isteklerinin yürütülmesi
 
 ## Temel Kavramlar
 
 ### Tür Güvenli Modellerle Yapılandırılmış Planlama
 
-Ajan, planlama çıktılarının yapısını tanımlamak için C# sınıflarını kullanır:
+Aracı, planlama çıktılarının yapısını tanımlamak için C# sınıflarını kullanır:
 
 ```csharp
 public class Plan
@@ -84,7 +85,7 @@ public class TravelPlan
 
 ### Yapılandırılmış Çıktılar için JSON Şeması
 
-Ajan, TravelPlan şemasına uygun yanıtlar döndürmek üzere yapılandırılmıştır:
+Aracı, TravelPlan şemasıyla eşleşen yanıtlar döndürecek şekilde yapılandırılmıştır:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Planlama Ajanı Talimatları
+### Planlama Aracısı Talimatları
 
-Planlayıcı, rota talimatlarını `ChatOptions.Instructions` üzerinden alır ve bunları aşağıda listelenen ajanalara alt görevler atamak için kullanır.
+Planlayıcı, yönlendirme talimatlarını `ChatOptions.Instructions` aracılığıyla alır ve aşağıda listelenen aracılara alt görevler atamak için bu talimatları kullanır.
 
-- FlightBooking: Uçuş rezervasyonları ve uçuş bilgileri sağlamak için
-- HotelBooking: Otel rezervasyonları ve otel bilgileri sağlamak için
-- CarRental: Araç kiralama rezervasyonları ve araç kiralama bilgileri sağlamak için
-- ActivitiesBooking: Aktiviteler için rezervasyon ve bilgi sağlamak için
+- FlightBooking: Uçuş rezervasyonu yapmak ve uçuş bilgileri sağlamak için
+- HotelBooking: Otel rezervasyonu yapmak ve otel bilgileri sağlamak için
+- CarRental: Araç rezervasyonu yapmak ve araç kiralama bilgileri sağlamak için
+- ActivitiesBooking: Etkinlik rezervasyonu yapmak ve etkinlik bilgileri sağlamak için
 - DestinationInfo: Destinasyonlar hakkında bilgi sağlamak için
-- DefaultAgent: Genel istekleri işlemek için
+- DefaultAgent: Genel istekleri ele almak için
 
 ## Beklenen Çıktı
 
-Ajanı bir seyahat planlama talebiyle çalıştırdığınızda, isteği analiz edecek ve TravelPlan şemasına uygun JSON formatında, uzman ajanlara uygun görev atamaları içeren yapılandırılmış bir plan oluşturacaktır.
+Aracıyı bir seyahat planlama isteğiyle çalıştırdığınızda, isteği analiz eder ve uzmanlaşmış aracılara uygun görev atamaları içeren, TravelPlan şemasına uygun JSON biçiminde yapılandırılmış bir plan oluşturur.
 
 ---
 

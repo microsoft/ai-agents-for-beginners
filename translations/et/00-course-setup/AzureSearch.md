@@ -1,53 +1,53 @@
-# Azure AI Search seadistamise juhend
+# Foundry IQ (Azure AI Search) häälestusjuhend
 
-See juhend aitab sul seadistada Azure AI Searchi Azure portaalis. Järgi alltoodud samme, et luua ja konfigureerida oma Azure AI Search teenus.
+Selles juhendis seadistatakse Azure AI Searchi teenus ja register kursuse otseotsingu näidete jaoks. Toote praegune nimi on **Foundry IQ (Azure AI Search)**. Registri ühendamine hallatava Foundry agendi tööriistana on eraldi integratsioon; vaadake [Foundry IQ tööriista juhendit](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Eeltingimused
 
-Enne alustamist veendu, et sul oleks olemas järgmised asjad:
+Enne alustamist veenduge, et teil on järgmine:
 
-- Azure tellimus. Kui sul pole Azure tellimust, saad tasuta konto luua aadressil [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Azure’i tellimus. Kui teil pole Azure’i tellimust, saate luua tasuta konto lehel [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## Samm 1: Loo Azure Storage konto
+## 1. samm: Azure Storage Accounti loomine
 
-1. Järgi juhist, [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), et luua uus Azure Storage konto.
-   **MÄRKUS**: Veendu, et Storage konto tüüp on Standard General Purpose V2.
+1. Järgige uut Azure Storage Accounti luues juhist [Azure’i salvestuskonto loomine](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal).
+   **MÄRKUS**: veenduge, et Storage Accounti tüüp oleks Standard General Purpose V2.
 
-## Samm 2: Loo Azure AI Search teenus
+## 2. samm: Foundry IQ (Azure AI Search) teenuse loomine
 
-1. Logi sisse [Azure portaalis](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. Vasaku navigeerimispaneeli menüüs klõpsa **Create a resource**.
-3. Otsi tekstikastis "Azure AI Search" ja vali tulemuste seast **Azure AI Search**.
-4. Klõpsa nuppu **Create**.
-5. Vahekaardil **Basics** esita järgmine info:
-   - **Subscription**: Vali oma Azure tellimus.
-   - **Resource group**: Loo uus või vali olemasolev ressursirühm.
-   - **Resource name**: Sisesta otsimisteenuse ainulaadne nimi.
-   - **Region**: Vali kasutajatele lähim piirkond.
-   - **Pricing tier**: Vali hinnaklass vastavalt vajadusele. Katsetamiseks võid alustada tasuta paketist.
-6. Klõpsa **Review + create**.
-7. Vaata üle seaded ja klõpsa **Create**, et teenus luua.
+1. Logige sisse [Azure’i portaali](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. Klõpsake vasakpoolses navigeerimispaanis valikul **Loo ressurss**.
+3. Tippige otsinguväljale „Azure AI Search” ja valige tulemite loendist **Azure AI Search**.
+4. Klõpsake nuppu **Loo**.
+5. Sisestage vahekaardil **Põhiteave** järgmised andmed:
+   - **Tellimus**: valige oma Azure’i tellimus.
+   - **Ressursirühm**: looge uus ressursirühm või valige olemasolev.
+   - **Ressursi nimi**: sisestage otsinguteenuse kordumatu nimi.
+   - **Piirkond**: valige oma kasutajatele lähim piirkond.
+   - **Hinnatase**: valige oma vajadustele vastav hinnatase. Testimiseks võite alustada tasuta tasemega.
+6. Klõpsake **Vaata üle ja loo**.
+7. Vaadake sätted üle ja klõpsake otsinguteenuse loomiseks nuppu **Loo**.
 
-## Samm 3: Azure AI Search kasutuselevõtt
+## 3. samm: Foundry IQ (Azure AI Search) kasutamise alustamine
 
-1. Pärast juurutamise lõpetamist liigu Azure portaalis oma otsimisteenuse lehele.
-2. Otsimisteenuse ülevaate paneelil kopeeri URL. See peaks välja nägema nagu `https://<service-name>.search.windows.net`.
-3. **(Soovitatav)** Luba ilma võtit kasutamata ligipääs Microsoft Entra ID-ga (RBAC), nagu näidatud samm 4 allpool — võtit pole vaja. Sellised näited nagu selles juhendis loovad/täiustavad indekseid ja laadivad üles dokumente, mis nõuavad rolle **Search Service Contributor** ja **Search Index Data Contributor** (või võtmetega autentimisel **esmane admin võtme** — mitte päringuvõtit). Ainult juhul, kui sa ei saa RBAC-i kasutada, ava **Settings > Keys** paneel ja kopeeri **esmane admin võti**.
-4. Järgi [Kiire alguse juhendi](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) samme, et luua indeks, üles laadida andmeid ja otsinguid teha.
+1. Kui juurutamine on lõpule jõudnud, avage Azure’i portaalis oma otsinguteenus.
+2. Kopeerige otsinguteenuse ülevaatepaanilt URL. See peaks välja nägema nii: `https://<service-name>.search.windows.net`.
+3. **(Soovitatav)** Lubage võtmeta juurdepääs Microsoft Entra ID (RBAC) abil, nagu näidatud allpool 4. sammus — võtit pole vaja. Selle juhendi näidised loovad ja värskendavad registreid ning laadivad üles dokumente, milleks on vaja rolle **Search Service Contributor** ja **Search Index Data Contributor** (võtmel põhineva autentimise korral aga **primary admin key** — mitte päringuvõtit). Avage paan **Sätted > Võtmed** ja kopeerige **primary admin key** ainult siis, kui te ei saa RBAC-i kasutada.
+4. Järgige lehel [Kiirjuhend](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) olevaid juhiseid registri loomiseks, andmete üleslaadimiseks ja otsingu tegemiseks.
 
-## Samm 4: Kasuta Azure AI Search tööriistu
+## 4. samm: Azure AI Searchi tööriistade kasutamine
 
-Azure AI Search integreerub mitmete tööriistadega, et täiustada otsinguvõimalusi. Sa saad kasutada Azure CLI, Python SDK, .NET SDK ja teisi tööriistu edasise konfiguratsiooni ja operatsioonide jaoks.
+Azure AI Search integreerub mitmesuguste tööriistadega, et täiustada otsinguvõimalusi. Täpsemate konfiguratsioonide ja toimingute jaoks saate kasutada Azure CLI-d, Python SDK-d, .NET SDK-d ja muid tööriistu.
 
 ### Azure CLI kasutamine
 
-1. Paigalda Azure CLI, järgides juhiseid aadressil [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
-2. Logi Azure CLI sisse käsuga:
+1. Installige Azure CLI, järgides juhiseid lehel [Azure CLI installimine](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. Logige Azure CLI-sse sisse käsuga:
 
    ```bash
    az login
    ```
-3. **(Soovitatav) Võtmeta ligipääsu lubamine Microsoft Entra ID-ga (RBAC):**
+3. **(Soovitatav) Lubage võtmeta juurdepääs Microsoft Entra ID (RBAC) abil:**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI Search integreerub mitmete tööriistadega, et täiustada otsinguvõima
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    RBAC lubamisega autentivad allolevad Python ja .NET SDK näited `DefaultAzureCredential` abil, mis kasutab sinu `az login` sessiooni kohaliku arendamise ajal — admin võtme vajadus puudub. Vaata lähemalt [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Kui RBAC on lubatud, kasutavad allolevad Python ja .NET SDK näidised autentimiseks `DefaultAzureCredential`, mis kasutab kohaliku arenduse ajal teie `az login` seanssi — administraatorivõtit pole vaja. Vt [Azure AI Searchiga ühenduse loomine rollide abil](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Varuplaan) Võtmega autentimine** — ainult juhul, kui sa ei saa RBAC-i kasutada, salvesta admin võti ka:
+4. **(Varuvariant) Võtmel põhinev autentimine** — salvestage administraatorivõti samuti ainult siis, kui te ei saa RBAC-i kasutada:
 
-#### Salvesta nii lõpp-punkt kui ka API võti Azure AI Searchi näite jaoks keskkonnamuutujatesse.
+#### Azure AI Searchi eksemplari lõpp-punkti ja API-võtme salvestamine keskkonnamuutujatesse.
 
    * **zsh / bash**
      ```bash
@@ -79,13 +79,13 @@ Azure AI Search integreerub mitmete tööriistadega, et täiustada otsinguvõima
 
 ### Python SDK kasutamine
 
-1. Paigalda Azure Cognitive Search klienditeek ja Azure Identity Pythonile:
+1. Installige Azure Cognitive Searchi klienditeek ja Azure Identity for Python:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. Kasuta järgmist Python koodi indeksi loomiseks ja dokumentide üleslaadimiseks:
+2. Kasutage registri loomiseks ja dokumentide üleslaadimiseks järgmist Pythoni koodi:
 
     ```python
     import os
@@ -126,72 +126,27 @@ Azure AI Search integreerub mitmete tööriistadega, et täiustada otsinguvõima
 
 ### .NET SDK kasutamine
 
-1. Käivita järgmine käsk indeksi loomiseks ja dokumentide üleslaadimiseks:
+1. Registri loomiseks ja dokumentide üleslaadimiseks käivitage .NET 10 SDK-ga järgmine käsk:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    Allpool olev .NET näide kasutab `DefaultAzureCredential`, mis saab kasutada sinu Azure CLI sisselogimist aadressilt `az login` kohaliku arendamise ajal.
+    .NET-i näidis kasutab `DefaultAzureCredential`, mis saab kohaliku arenduse ajal kasutada teie Azure CLI sisselogimist allikast `az login`.
 
-2. Siin on `AzureSearch.cs` .NET kood:
+2. Kinnitatud pakettide, registri skeemi, dokumentide üleslaadimise ja valikulise võtmel põhineva autentimise kohta leiate teavet failist [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs).
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+Üksikasjalikumat teavet leiate järgmisest dokumentatsioonist:
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
-
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
-
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-Täpsema info saamiseks vaata järgmist dokumentatsiooni:
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [Foundry IQ (Azure AI Search) teenuse loomine](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Foundry IQ (Azure AI Search) kasutamise alustamine](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search) tööriist agentide jaoks](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Kokkuvõte
 
-Oled edukalt seadistanud Azure AI Searchi Azure portaali ja integreeritud tööriistade abil. Nüüd saad uurida Azure AI Searchi edasisi funktsioone ja võimalusi, et täiustada oma otsingulahendusi.
+Olete Azure’i portaali ja integreeritud tööriistade abil Azure AI Searchi edukalt häälestanud. Nüüd saate uurida Azure AI Searchi täpsemaid funktsioone ja võimalusi, et täiustada oma otsingulahendusi.
 
-Lisatuge saamiseks külasta [Azure Cognitive Search dokumentatsiooni](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691).
+Lisateabe saamiseks külastage [Foundry IQ (Azure AI Search) dokumentatsiooni](https://learn.microsoft.com/azure/search/).
 
 ---
 

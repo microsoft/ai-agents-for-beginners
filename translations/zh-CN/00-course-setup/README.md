@@ -1,46 +1,46 @@
 # 课程设置
 
-## 介绍
+## 简介
 
-本课将介绍如何运行本课程的代码示例。
+本课程将介绍如何运行课程中的代码示例。
 
 ## 加入其他学习者并获取帮助
 
-在开始克隆你的代码库之前，请加入[AI Agents For Beginners Discord 频道](https://aka.ms/ai-agents/discord)以获取设置帮助、课程相关问题或与其他学习者交流。
+开始克隆仓库之前，请加入 [AI Agents For Beginners Discord 频道](https://aka.ms/ai-agents/discord) 以获取设置帮助、提出课程相关问题，或与其他学习者交流。
 
-## 克隆或派生此代码库
+## 克隆或派生此仓库
 
-首先，请克隆或派生 GitHub 仓库。这将生成你自己的课程材料版本，以便你能运行、测试和调整代码！
+首先，请克隆或派生 GitHub 仓库。这样就会创建一份属于你自己的课程材料副本，你可以运行、测试和修改其中的代码!
 
-可以点击链接 <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">派生仓库</a>
+你可以点击此链接 <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">派生此仓库</a>
 
-现在你应该拥有本课程的派生版本，链接如下：
+现在，你应该可以通过以下链接访问自己派生的课程副本：
 
-![Forked Repo](../../../translated_images/zh-CN/forked-repo.33f27ca1901baa6a.webp)
+![派生的仓库](../../../translated_images/zh-CN/forked-repo.33f27ca1901baa6a.webp)
 
-### 浅克隆（推荐用于工作坊 / Codespaces）
+### 浅克隆 (推荐用于研讨会 / Codespaces)
 
-  > 当你下载完整历史记录和所有文件时，完整仓库可能很大（约 3 GB）。如果你只参加工作坊或只需要部分课程序号，浅克隆（或稀疏克隆）将下载更少内容。
+  >完整仓库可能很大 (~3 GB) 如果下载完整历史记录和所有文件，仓库可能会占用这么多空间。如果你只参加研讨会，或者只需要几个课程文件夹，可以使用浅克隆 (或稀疏克隆) 来大幅减少下载量。
 
-#### 快速浅克隆 —— 最小历史记录，含全部文件
+#### 快速浅克隆 — 最少历史记录，包含所有文件
 
-将下面命令中的 `<your-username>` 替换为你的派生 URL（或者上游 URL，如果你愿意）。
+将以下命令中的 `<your-username>` 替换为你的派生仓库 URL (或者，如果你愿意，也可以使用上游仓库 URL).
 
-只克隆最新提交历史（下载量小）：
+仅克隆最新提交历史记录 (小体积下载):
 
 ```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-克隆特定分支：
+克隆指定分支：
 
 ```bash
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### 部分（稀疏）克隆 — 最小 blobs + 仅选定文件夹
+#### 部分 (稀疏) 克隆 — 最少对象，仅包含选定文件夹
 
-这使用部分克隆和稀疏检出（需要 Git 2.25+，推荐使用支持部分克隆的现代 Git）：
+这会使用部分克隆和稀疏检出 (需要 Git 2.25+；建议使用支持部分克隆的现代 Git 版本):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
@@ -52,13 +52,13 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-usernam
 cd ai-agents-for-beginners
 ```
 
-然后指定你想要的文件夹（以下示例展示了两个文件夹）：
+然后指定你需要的文件夹 (以下示例展示了两个文件夹):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-克隆并确认文件后，如果你只需要文件且想释放空间（无 git 历史），请删除仓库元数据（💀不可逆——你将失去所有 Git 功能）：
+克隆并验证文件后，如果你只需要文件并想释放空间 (不保留 Git 历史记录)，请删除仓库元数据 (💀不可撤销 — 你将失去所有 Git 功能):
 
 ```bash
 # zsh/bash
@@ -70,33 +70,33 @@ rm -rf .git
 Remove-Item -Recurse -Force .git
 ```
 
-#### 使用 GitHub Codespaces（推荐以避免本地大文件下载）
+#### 使用 GitHub Codespaces (建议这样做，以避免在本地下载大型文件)
 
-- 通过 [GitHub UI](https://github.com/codespaces) 为此仓库创建新的 Codespace。
+- 通过以下方式为此仓库创建新的 Codespace： [GitHub 界面](https://github.com/codespaces).  
 
-- 在新创建的 Codespace 终端中，运行上述浅克隆/稀疏克隆命令之一，将你需要的课程序号文件夹带入 Codespace 工作区。
-- 可选：在 Codespaces 内克隆后，删除 .git 以回收额外空间（见上方删除命令）。
-- 注意：如果你选择直接在 Codespaces 中打开仓库（无额外克隆），请注意Codespaces会构建devcontainer环境，可能仍然会配置超过你所需。
+- 在新建的 Codespace 终端中，运行上面的浅克隆或稀疏克隆命令之一/将你需要的课程文件夹下载到 Codespace 工作区。
+- 可选：在 Codespaces 中克隆后，删除 .git 以释放额外空间 (参见上面的删除命令).
+- 注意：如果你更愿意直接在 Codespaces 中打开仓库 (而不进行额外克隆)，请注意，Codespaces 会构建 devcontainer 环境，可能仍会配置超出你所需的资源。
 
 #### 提示
 
-- 如果想编辑/提交代码，始终将克隆 URL 替换为你的派生地址。
-- 如果以后需要更多历史或文件，可以拉取或调整稀疏检出以包含额外文件夹。
+- 如果你想要编辑并提交更改，请务必将克隆 URL 替换为你派生的仓库 URL/。
+- 如果之后需要更多历史记录或文件，可以获取这些内容，或调整稀疏检出设置以包含其他文件夹。
 
 ## 运行代码
 
-本课程提供一系列 Jupyter 笔记本，让你通过实践体验构建 AI Agents。
+本课程提供一系列 Jupyter 笔记本，你可以运行它们，亲自动手构建 AI 代理。
 
-示例代码使用 **Microsoft Agent Framework (MAF)** 和 `FoundryChatClient`，通过 **Microsoft Foundry** 连接到 **Microsoft Foundry Agent Service V2**（Responses API）。
+Foundry 笔记本使用 **Microsoft Agent Framework (MAF)**. `FoundryChatClient` 向你的 Foundry 项目中的 **Responses API 发送请求**. 代理及其 Python 工具在内核中运行；调用 `as_agent()` 不会发布托管代理。
 
-所有 Python 笔记本命名均为 `*-python-agent-framework.ipynb`。
+以下说明适用于 `*-python-agent-framework.ipynb` 笔记本。其他 Python 示例，包括单独的 Azure OpenAI 和本地模型笔记本，均有各自的先决条件。
 
 ## 要求
 
 - Python 3.12+
-  - <strong>注意</strong>：如果你没安装 Python 3.12，请务必安装。然后使用 python3.12 创建虚拟环境，确保从 requirements.txt 文件安装正确版本。
+  - <strong>注意</strong>: 如果尚未安装 Python3.12，请先安装。然后使用 python3.12 创建虚拟环境，以确保从 requirements.txt 文件安装正确的版本。
   
-    > 示例
+    >示例
 
     创建 Python 虚拟环境目录：
 
@@ -104,7 +104,7 @@ Remove-Item -Recurse -Force .git
     python -m venv venv
     ```
 
-    然后激活虚拟环境：
+    然后激活以下环境：
 
     ```bash
     # zsh/bash
@@ -116,19 +116,19 @@ Remove-Item -Recurse -Force .git
     venv\Scripts\activate
     ```
 
-- .NET 10+：对于使用 .NET 的示例代码，确保安装 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)或更高版本。然后检查已安装的 .NET SDK 版本：
+- .NET 10+：对于使用 .NET 的示例代码，请确保安装 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 或更高版本。然后检查已安装的 .NET SDK 版本：
 
     ```bash
     dotnet --list-sdks
     ```
 
-- **Azure CLI** — 认证所需。安装地址 [aka.ms/installazurecli](https://aka.ms/installazurecli)。
+- **Azure CLI** — 身份验证所需。从以下位置安装： [aka.ms/installazurecli](https://aka.ms/installazurecli).
 - **Azure 订阅** — 用于访问 Microsoft Foundry 和 Microsoft Foundry Agent Service。
-- **Microsoft Foundry 项目** — 具有已部署模型的项目（例如 `gpt-5-mini`）。参见下文[步骤 1](#步骤-1：创建-microsoft-foundry-项目)。
+- **Microsoft Foundry 项目** — 一个已部署模型的项目 (例如， `gpt-5-mini`)。参见下文的 [第 1 步](#step-1-create-a-microsoft-foundry-project) 。
 
-本库根目录包含 `requirements.txt` 文件，列出了运行示例代码所需的所有 Python 包。
+我们在此仓库的根目录中提供了一个 `requirements.txt` 文件，其中包含运行代码示例所需的所有 Python 包。
 
-你可以在代码库根目录终端运行以下命令安装：
+你可以在仓库根目录的终端中运行以下命令来安装这些包：
 
 ```bash
 pip install -r requirements.txt
@@ -138,59 +138,60 @@ pip install -r requirements.txt
 
 ## 设置 VSCode
 
-确保 VSCode 中使用的是正确的 Python 版本。
+请确保在 VSCode 中使用正确的 Python 版本。
 
-![image](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
+![图片](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
 ## 设置 Microsoft Foundry 和 Microsoft Foundry Agent Service
 
-### 步骤 1：创建 Microsoft Foundry 项目
+### 第 1 步：创建 Microsoft Foundry 项目
 
-您需要一个带有已部署模型的 Microsoft Foundry **项目** 才能运行笔记本。请直接在当前 Microsoft Foundry 体验中创建项目。无需创建中心（Hub）。
+你需要一个 Microsoft Foundry <strong>项目</strong> 并在其中部署模型，才能运行笔记本。如果你已经有权访问这样的项目，请跳至第 2 步。否则，请在当前的 Microsoft Foundry 体验中创建项目；无需创建中心。
 
-1. 访问 [ai.azure.com](https://ai.azure.com) 并使用你的 Azure 账号登录。
-2. 选择 **创建项目** 并按照提示创建您的项目。
-3. 在项目中，从 **模型 + 端点** → **部署模型** 部署一个模型（例如 `gpt-5-mini`）。
+1. 前往 [ai.azure.com](https://ai.azure.com) 并使用 Azure 帐户登录。
+2. 选择 <strong>创建项目</strong> 并按照提示创建项目。
+3. 在项目中，前往 <strong>生成</strong> → <strong>模型</strong>, 选择一个受支持的模型并部署。
 
-### 步骤 2：获取你的项目端点和模型部署名称
+### 第 2 步：获取项目终结点和模型部署名称
 
-登录 Microsoft Foundry 门户，进入你的项目：
+在 Microsoft Foundry 门户中打开你的项目：
 
-- <strong>项目端点</strong> —— 转到 **Overview** 页面，复制端点 URL。
+- <strong>项目终结点</strong> — 前往 <strong>概述</strong> 页面并复制终结点 URL。
 
-![Project Connection String](../../../translated_images/zh-CN/project-endpoint.8cf04c9975bbfbf1.webp)
+![项目连接字符串](../../../translated_images/zh-CN/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- <strong>模型部署名称</strong> —— 转到 **Models + Endpoints**，选择已部署的模型，记录 **Deployment name**（如 `gpt-5-mini`）。
+- <strong>模型部署名称</strong> — 前往 <strong>生成</strong> → <strong>模型</strong>, 选择已部署的模型并记下其部署名称。
 
-### 步骤 3：通过 `az login` 登录 Azure
+### 第 3 步：使用以下方式登录 Azure： `az login`
 
-大多数笔记本通过你的 **Azure CLI 登录** 认证 —— 使用 `azure-identity` 包的 `AzureCliCredential` 或 `DefaultAzureCredential`（两者都拾取你的 `az login` 会话） —— 因此它们不需要 API 密钥。一些课程和可选集成使用 API 密钥；请检查各课的前置条件了解是否需要额外环境变量。此步骤要求通过 Azure CLI 登录。
+在终端中运行 `az login` 在终端中 **在运行 Jupyter 内核的计算机或 Codespace 上**. 选择包含第 1 步中项目的订阅。
 
-1. **安装 Azure CLI**（如果尚未安装）：[aka.ms/installazurecli](https://aka.ms/installazurecli)
+#### 个人 Microsoft 帐户
 
-2. <strong>登录</strong>，运行：
+个人 Microsoft 帐户 (例如 `@hotmail.com` 或 `@outlook.com`) 使用 Azure 免费订阅或即用即付订阅的帐户可以使用这些笔记本。你 <strong>不</strong> 需要工作或学校帐户，也不需要新租户。你的订阅已关联到 Microsoft Entra 租户，通常称为 <strong>默认目录</strong>. 你仍然需要可用的模型部署和配额；调用模型可能会产生费用。
 
-    ```bash
-    az login
-    ```
+在 Azure 门户中，切换到包含你订阅的目录，并复制 **Microsoft Entra ID → 概述 → 租户 ID**. 如果 CLI 已选择正确的订阅， `az account show --query tenantId -o tsv` 会返回相同的 ID。替换下面的占位符 (包括尖括号):
 
-    如果你在无浏览器的远程或 Codespace 环境中：
+```azurecli
+az login --tenant "<tenant-id>"
+az account set --subscription "<subscription-id>"
+```
 
-    ```bash
-    az login --use-device-code
-    ```
+> **为什么 `az login`?** 这些笔记本使用 `AzureCliCredential` 因此会使用你选择的 CLI 身份，而不是编辑器缓存的其他帐户身份。无需模型 API 密钥。通常你不需要 <strong>不</strong> 传递 `--scope`：SDK 会为服务请求令牌。如果 CLI 明确要求你重新登录以访问 Foundry 受众，请使用 `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`。保留 `https://` 前缀。
 
-3. **如果提示，选择订阅** —— 选择包含你的 Foundry 项目的订阅。
+#### 授予学习者访问项目的权限
 
-4. <strong>验证</strong>是否已登录：
+若要使用现有部署运行这些笔记本，请使用 **Foundry 用户** (以前称为 **Azure AI 用户**) 角色，并将其分配到 **Foundry 项目**, 或通过其父资源继承的等效数据平面权限。此角色支持项目推理和代理构建。仅有查看或管理 Azure 资源的权限，并不自动授予数据平面访问权限。第 1 步中的创建项目和部署模型是单独的管理任务。
 
-    ```bash
-    az account show
-    ```
+在项目的 **访问控制 (IAM)**, 中，先检查学习者是否已有访问权限，再添加角色。如有需要，请让有权在该范围分配角色的人 (例如 <strong>所有者</strong> 角色的持有人) 运行以下命令。请使用学习者的 **该项目租户中的用户对象 ID**, 而非其电子邮件、租户 ID 或订阅 ID。学习者登录后可以使用 `az ad signed-in-user show --query id -o tsv`获取该 ID。复制项目的完整 Azure **资源 ID** (其结尾为 `/accounts/<account>/projects/<project>`) ，可在门户属性中找到；它 <strong>不是</strong> HTTPS 终结点。
 
-> **为何使用 `az login`？** 笔记本使用 `azure-identity` 包的 `AzureCliCredential`（或 `DefaultAzureCredential`，也拾取 Azure CLI 登录）认证。这意味着你的 Azure CLI 会话提供凭据 —— `.env` 文件中无需 API 密钥或机密。这是[安全最佳实践](https://learn.microsoft.com/azure/developer/ai/keyless-connections)。
+```azurecli
+az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
+```
 
-### 步骤 4：创建你的 `.env` 文件
+这是 [Microsoft Learn：Foundry 基于角色的访问控制](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)中推荐的稳定角色 ID。新分配的权限可能需要几分钟才会生效。
+
+### 第 4 步：创建你的 `.env` 文件
 
 复制示例文件：
 
@@ -207,130 +208,137 @@ Copy-Item .env.example .env
 打开 `.env` 并填写以下两个值：
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-project>.services.ai.azure.com/api/projects/<your-project-id>
+AZURE_AI_PROJECT_ENDPOINT=https://<your-foundry-account>.services.ai.azure.com/api/projects/<your-project-name>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 ```
 
-| 变量 | 来源 |
+| 变量 | 查找位置 |
 |----------|-----------------|
-| `AZURE_AI_PROJECT_ENDPOINT` | Foundry 门户 → 你的项目 → **Overview** 页面 |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry 门户 → **Models + Endpoints** → 已部署的模型名称 |
+| `AZURE_AI_PROJECT_ENDPOINT` | Foundry 门户 → 你的项目 → <strong>概述</strong> 页面 |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry 门户 → <strong>生成</strong> → <strong>模型</strong> → 已部署模型的部署名称 |
+| `AZURE_TENANT_ID` (可选) | 设置为第 3 步中的租户 ID，以便将令牌请求固定到项目所在的目录。留空则使用当前 CLI 目录。 |
 
-大多数课程就这样完成！笔记本会自动通过你的 `az login` 会话进行认证。
+大多数课程到这里就设置完成了! 笔记本会通过你的 `az login` 会话自动进行身份验证。
 
-### 步骤 5：安装 Python 依赖
+### 第 5 步：安装 Python 依赖项
 
 ```bash
 pip install -r requirements.txt
 ```
 
-我们建议在你先前创建的虚拟环境内运行此命令。
+在之前创建的虚拟环境中运行此命令，然后将该环境选为笔记本的 Jupyter 内核。
 
-## 可选设置：Azure AI Search（第 5 和第 16 课）
+### 验证设置
 
-第 5 课（Agentic RAG）和第 16 课的笔记本默认使用<strong>内存中知识库</strong> —— 无需额外 Azure 资源。如果想用真实的<strong>Azure AI 搜索</strong>索引支持它们，请注意<strong>第 16 课笔记本当前使用基于密钥的认证</strong>：只有在同时设置了 `AZURE_SEARCH_SERVICE_ENDPOINT` 和 `AZURE_SEARCH_API_KEY` 时，才会从内存搜索切换到 Azure AI 搜索，否则保持内存搜索 —— 因此要连接真实索引，你必须同时设置管理密钥。基于 Microsoft Entra ID（RBAC）的无密钥认证是推荐用于你自己生产代码的方式，与课程中其它部分使用的 `az login` 流一致。
+- [ ] 运行 `az account show` 在内核环境中。检查 `tenantId` 以及订阅 `id` 是否与 Azure 门户中 Foundry 项目显示的目录和订阅一致。
+- [ ] 运行 `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`。如果显示时间戳，说明 Entra 已颁发 Foundry 令牌；此查询不会打印令牌本身。但这 <strong>不</strong> 会测试项目权限。
+- [ ] 打开该订阅中的 Foundry 资源和项目。将其 **概述 → 项目终结点** 与 `AZURE_AI_PROJECT_ENDPOINT` 在你的 `.env`中进行对比，包括帐户主机名和 `/api/projects/<project-name>`。检查同一项目中的部署名称。仅凭 URL 无法识别订阅或租户。
+- [ ] 完成 `az login`, `az account set` 或 `.env` 编辑后，重启 Jupyter 内核，然后从第一个单元格开始运行笔记本。预检会检查配置和令牌获取；首次运行代理时会检查服务访问权限。寻求帮助时，请勿分享令牌或未经删节的帐户输出。
 
-以下 RBAC 步骤适用于本设置指南示例及你自己的代码。但不能使第 16 课笔记本实现无密钥认证；第 16 课仍然需要端点和管理密钥才能使用 Azure AI 搜索。
+## 可选设置：Foundry IQ (Azure AI Search；第 5 和第 16 课)
 
-1. **在你的搜索服务上启用基于角色的访问控制：**
+第 5 和第 16 课默认使用 <strong>内存知识库</strong> 。第 5 课不会连接 Search 服务。只有在 <strong>两者</strong> `AZURE_SEARCH_SERVICE_ENDPOINT` 和 `AZURE_SEARCH_API_KEY` 均已设置时，第 16 课才会切换到现有索引。它只会查询索引，因此请使用 <strong>查询密钥</strong>, 而不是管理员密钥。参见 [第 16 课先决条件](../16-deploying-scalable-agents/README.md#prerequisites) 了解索引字段。
+
+以下 RBAC 步骤适用于单独的索引创建指南和你自己的代码。课程笔记本无需执行这些步骤；这些步骤不会为第 16 课启用无密钥 Search。
+
+1. <strong>启用基于角色的访问控制</strong> 并将其应用于你的搜索服务：
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     ```
 
-2. <strong>为自己分配所需角色</strong>（创建/加载索引和查询权限）：
+2. <strong>为自己分配所需角色</strong> (创建/和加载索引并进行查询):
 
     ```bash
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     ```
 
-3. **将端点添加到你的 `.env` 文件：**
+3. <strong>添加终结点</strong> 到你的 `.env` 文件中：
 
-| 变量 | 来源 |
+| 变量 | 查找位置 |
 |----------|-----------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure 门户 → 你的 **Azure AI Search** 资源 → **Overview** → URL |
-| `AZURE_SEARCH_API_KEY` | 必需（搭配端点），启用第 16 课笔记本中的 Azure AI 搜索，使用基于密钥认证。Azure 门户 → <strong>设置</strong> → <strong>密钥</strong> → 主管理密钥 |
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure 门户 → 你的 **Azure AI Search** 资源 → <strong>概述</strong> → URL |
+| `AZURE_SEARCH_API_KEY` | 对于可选的第 16 课集成：Azure 门户 → 你的搜索服务 → <strong>设置</strong> → <strong>密钥</strong> → <strong>管理查询密钥</strong> |
 
-> **为何使用无密钥？** 管理密钥授予对搜索服务的完全写入权限，且可能通过 `.env` 文件泄露。通过 RBAC，改用你的 `az login` 身份 —— 即课程笔记本使用的无密钥 Entra ID 模式（通过 `AzureCliCredential` / `DefaultAzureCredential`）。见[使用角色连接 Azure AI 搜索](https://learn.microsoft.com/azure/search/search-security-rbac)。
+> **为什么要使用无密钥身份验证?** 管理员密钥授予对搜索服务的完整写入权限，并且可能通过 `.env` 文件泄露。使用 RBAC 时，会改用你的 `az login` 身份——这与课程笔记本使用的 Entra ID 无密钥模式相同 (通过 `AzureCliCredential` / `DefaultAzureCredential`)。参见 [使用角色连接到 Azure AI Search](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-详情请参见[Azure AI 搜索设置指南](./AzureSearch.md)，内含 Python 与 .NET 的索引创建示例。
+请参阅 [Azure AI Search 设置指南](./AzureSearch.md) 了解 Python 和 .NET 中完整的索引创建示例。
 
-## 直接调用 Azure OpenAI 的额外设置（第 6 和第 8 课）
+## 直接调用 Azure OpenAI 的笔记本的其他设置
 
-第 6 和第 8 课中的某些笔记本直接调用<strong>Azure OpenAI</strong>（使用 **Responses API**），而非通过 Microsoft Foundry 项目。这些示例以前使用 GitHub Models，现已弃用且不支持 Responses API。请将以下变量添加到你的 `.env` 文件：
+第二课中的 Azure OpenAI 变体和第六课中的系统消息笔记本直接调用 **Azure OpenAI** ，而不是通过 Foundry 项目调用。仅为使用这些变量的示例设置以下变量；它们并非必需。 `*-python-agent-framework.ipynb`.
 
-| 变量 | 来源 |
+| 变量 | 查找位置 |
 |----------|-----------------|
-| `AZURE_OPENAI_ENDPOINT` | Azure 门户 → 你的 **Azure OpenAI** 资源 → <strong>密钥和端点</strong> → 端点（例如 `https://<your-resource>.openai.azure.com`） |
-| `AZURE_OPENAI_DEPLOYMENT` | 你已部署的支持 Responses API 的模型名称（例如 `gpt-5-mini`） |
-| `AZURE_OPENAI_API_KEY` | 可选 — 仅在你使用基于密钥认证而非 `az login` / Entra ID 时需要 |
+| `AZURE_OPENAI_ENDPOINT` | Azure 门户 → 你的 **Azure OpenAI** 资源 → <strong>密钥和终结点</strong> → 终结点 (例如 `https://<your-resource>.openai.azure.com`) |
+| `AZURE_OPENAI_DEPLOYMENT` | 已部署模型的名称 (例如 `gpt-5-mini`) 且支持 Responses API |
+| `AZURE_OPENAI_API_KEY` | 可选 — 仅在使用基于密钥的身份验证而非 `az login` / Entra ID |
 
-> Responses API 使用稳定的 `/openai/v1/` 端点，无需 `api-version`。请使用 `az login` 登录以实现无密钥 Entra ID 认证。
+> Responses API 使用稳定的 `/openai/v1/` 终结点，因此不需要 `api-version` 。使用 `az login` 进行无密钥的 Entra ID 身份验证。
 
-## 替代提供商：MiniMax（兼容 OpenAI）
+## 替代提供商：MiniMax (OpenAI 兼容)
 
-[MiniMax](https://platform.minimaxi.com/) 通过兼容 OpenAI 的 API 提供大上下文模型（最大支持 204K 令牌）。由于 Microsoft Agent Framework 的 `OpenAIChatClient` 可与任何兼容 OpenAI 的端点一起使用，你可以将 MiniMax 作为 `OpenAIChatClient` 使用的课程中的替代选项。
+[MiniMax](https://platform.minimaxi.com/) 提供大上下文窗口模型 (最多 204K 个令牌) ，并通过 OpenAI 兼容 API 提供服务。由于 Microsoft Agent Framework 的 `OpenAIChatClient` 适用于任何 OpenAI 兼容终结点，因此你可以将 MiniMax 作为使用 `OpenAIChatClient`.
 
-将以下变量添加到你的 `.env` 文件：
+将这些变量添加到你的 `.env` 文件中：
 
-| 变量 | 来源 |
+| 变量 | 查找位置 |
 |----------|-----------------|
-| `MINIMAX_API_KEY` | [MiniMax Platform](https://platform.minimaxi.com/) → API 密钥 |
-| `MINIMAX_BASE_URL` | 使用 `https://api.minimax.io/v1`（默认值） |
-| `MINIMAX_MODEL_ID` | 使用的模型名称（例如 `MiniMax-M3`） |
+| `MINIMAX_API_KEY` | [MiniMax Platform](https://platform.minimaxi.com/) → API Keys |
+| `MINIMAX_BASE_URL` | 使用 `https://api.minimax.io/v1` (默认值) |
+| `MINIMAX_MODEL_ID` | 要使用的模型名称 (例如， `MiniMax-M3`) |
 
-<strong>示例模型</strong>：`MiniMax-M3`（推荐）、`MiniMax-M2.7`、`MiniMax-M2.7-highspeed`（更快响应）。模型名称和可用性随时间变化，访问权限可能依帐户而异。
+<strong>示例模型</strong>: `MiniMax-M3` (推荐), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (响应更快)。模型名称和可用性可能会随时间变化，能否访问特定模型也可能取决于你的账户。
 
-使用 `OpenAIChatClient` 的代码示例（如第 14 课酒店预订流程）将在设置了 `MINIMAX_API_KEY` 时自动检测并使用你的 MiniMax 配置。
+使用 `OpenAIChatClient` (（例如，第 14 课的酒店预订工作流）) 会在设置 `MINIMAX_API_KEY` 后自动检测并使用你的 MiniMax 配置。
 
+## 替代提供商：Novita AI (OpenAI 兼容)
 
-## 替代提供商：Novita AI（兼容 OpenAI）
+[Novita AI](https://novita.ai/llm-api) 为开源和前沿 LLM 提供 OpenAI 兼容 API (DeepSeek、Llama、Qwen 等)。由于 Microsoft Agent Framework 的 `OpenAIChatClient` 适用于任何 OpenAI 兼容终结点，因此你可以将 Novita AI 作为 Azure OpenAI 或 OpenAI 的直接替代方案。
 
-[Novita AI](https://novita.ai/llm-api) 提供一个兼容 OpenAI 的 API，支持开源及前沿的 LLM（DeepSeek、Llama、Qwen 等）。由于 Microsoft Agent Framework 的 `OpenAIChatClient` 可与任何兼容 OpenAI 的端点配合使用，您可以将 Novita AI 用作 Azure OpenAI 或 OpenAI 的直接替代方案。
+将这些变量添加到你的 `.env` 文件中：
 
-将以下变量添加到您的 `.env` 文件中：
-
-| 变量 | 位置 |
+| 变量 | 查找位置 |
 |----------|-----------------|
-| `NOVITA_API_KEY` | [Novita AI 控制面板](https://novita.ai/settings/key-management) → API 密钥 |
-| `NOVITA_BASE_URL` | 使用 `https://api.novita.ai/openai/v1`（默认值） |
-| `NOVITA_MODEL_ID` | 要使用的模型名（例如 `moonshotai/kimi-k3`） |
+| `NOVITA_API_KEY` | [Novita AI Dashboard](https://novita.ai/settings/key-management) → API Keys |
+| `NOVITA_BASE_URL` | 使用 `https://api.novita.ai/openai/v1` (默认值) |
+| `NOVITA_MODEL_ID` | 要使用的模型名称 (例如， `moonshotai/kimi-k3`) |
 
-<strong>示例模型</strong>：`moonshotai/kimi-k3`、`zai-org/glm-5.2`、`deepseek/deepseek-v4-flash-0731`。Novita AI 还托管许多其他开源模型系列（Llama、Qwen、GLM 等）— 请查阅 [Novita AI 模型库](https://novita.ai/llm-api) 获取当前可用模型列表及其模型 ID。
+<strong>示例模型</strong>: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`。Novita AI 还托管许多其他开源模型系列 (Llama、Qwen、GLM 等) — 请查看 [Novita AI 模型库](https://novita.ai/llm-api) 以获取当前可用模型及其模型 ID 列表。
 
-当前示例不会自动使用 `NOVITA_*` 变量。要使用 Novita AI，请在构造您运行的示例中的 `OpenAIChatClient` 时显式传递这些值。
+当前示例不会自动读取 `NOVITA_*` 变量。若要使用 Novita AI，请在构造 `OpenAIChatClient` 时，将这些值显式传入你正在运行的示例。
 
-## 替代提供商：Foundry Local（设备上运行模型）
+## 替代提供商：Foundry Local (在设备上运行模型)
 
-[Foundry Local](https://foundrylocal.ai) 是一个轻量级运行时，能够通过兼容 OpenAI 的 API <strong>完全在您自己的机器上</strong> 下载、管理和服务语言模型— 无需云服务。
+[Foundry Local](https://foundrylocal.ai) 是一个轻量级运行时，可下载、管理并提供语言模型服务 <strong>完全在你自己的计算机上</strong> ，通过 OpenAI 兼容 API 提供服务——无需云端。
 
-由于 Microsoft Agent Framework 的 `OpenAIChatClient` 可用于任何兼容 OpenAI 的端点，Foundry Local 是 Azure OpenAI 的本地直接替代方案。
+由于 Microsoft Agent Framework 的 `OpenAIChatClient` 适用于任何 OpenAI 兼容终结点，因此 Foundry Local 是 Azure OpenAI 的本地直接替代方案。
 
 **1. 安装 Foundry Local**
 
 ```bash
-# Windows 系统
+# Windows
 winget install Microsoft.FoundryLocal
 
-# macOS 系统
+# macOS
 brew install foundrylocal
 ```
 
-**2. 下载并运行模型**（这也会启动本地服务）：
+**2. 下载并运行模型** (（这也会启动本地服务）):
 
 ```bash
-foundry model list          # 查看可用模型
+foundry model list          # see available models
 foundry model run phi-4-mini
 ```
 
-**3. 安装用于加载模型和启动本地端点的 Python SDK**：
+**3. 安装 Python SDK** ，用于加载模型并启动本地终结点：
 
 ```bash
 pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
-**4. 指向 Microsoft Agent Framework 使用您的本地模型：**
+**4. 将 Microsoft Agent Framework 指向本地模型:**
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -358,71 +366,77 @@ agent = chat_client.as_agent(
 )
 ```
 
-> **注意：** Foundry Local 暴露了一个兼容 OpenAI 的 <strong>聊天补全</strong> 端点，适合本地开发和离线场景。完整的 **响应 API** 功能集（包含有状态对话等）请使用 Azure OpenAI 或 Microsoft Foundry 项目。
+> **注意:** Foundry Local 提供兼容 OpenAI 的 <strong>聊天补全</strong> 终结点。请将其用于本地开发和离线场景。若要使用完整的 **Responses API** 功能集 (（有状态对话等）)，请使用 Azure OpenAI 或 Microsoft Foundry 项目。
 
-## 课时8 额外设置（Bing 绑定工作流）
+## 第 8 课的其他设置 (Bing Grounding 工作流)
 
-课时8的条件工作流笔记本通过 Microsoft Foundry 使用 **Bing 绑定**。如果您计划运行该示例，请将此变量添加到您的 `.env` 文件中：
+第 8 课中的条件工作流示例使用 **Bing 搜索 Grounding**. 它需要一个单独付费的 Bing 资源，并将其连接到 Foundry 项目，还需要部署支持该工具的模型。请项目管理员预配并连接该资源；日常使用笔记本的用户只需拥有使用现有项目连接的权限。请参阅 [使用 Bing 搜索工具构建 Grounding 代理](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) 以查看当前设置步骤。
 
-| 变量 | 位置 |
+如果计划运行此示例，请在 `.env` 中设置此变量：
+
+| 变量 | 查找位置 |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | Microsoft Foundry 门户 → 您的项目 → <strong>管理</strong> → <strong>已连接资源</strong> → 您的 Bing 连接 → 复制连接 ID |
+| `BING_CONNECTION_ID` | 在 Foundry 项目中，打开 <strong>连接</strong>, 选择 Bing 搜索连接，并复制其完整的项目连接 ID。请参阅 [Bing 搜索设置指南](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
 
 ## 故障排除
 
+### “针对租户的身份验证失败”或 AADSTS 错误
+
+检查项目的目录，然后运行 `az login --tenant "<tenant-id>"` 并重新选择其订阅。如果设置了 `AZURE_TENANT_ID`，它必须匹配。完成任何交互式 MFA 或许可提示。如果错误仍然存在，请使用具体的 AADSTS 代码进行诊断；创建新目录不会授予对现有项目的访问权限。
+
+### 401 或 403 PermissionDenied
+
+401 **401** 通常表示服务未接受令牌：请检查登录状态、租户、项目终结点和令牌受众 [验证设置](#verify-your-setup)。 **403** 在成功获取令牌后通常表示已登录主体缺少该项目上的 **Foundry 用户** 角色。重试前，请检查有效分配、范围和传播时间。直接调用 Azure OpenAI 模型成功，并不能证明有权访问 Foundry Agent Service。
+
+### 终端可用，但笔记本不可用
+
+在 VS Code 中，使用 <strong>选择内核</strong> 以选择安装了 `requirements.txt`的 Python 环境。如果不确定，请在笔记本中检查 `import sys; print(sys.executable)` 。本地终端、远程内核和 Codespace 可能各自使用不同的 CLI 会话。请在内核运行的位置登录，并检查是否有过期的 shell 变量覆盖 `.env`，然后重启内核并从第一个单元格重新运行。VS Code Azure 账户可能与 `az account show`不同；这些笔记本有意使用后者。
+
+如果另一个示例使用 `DefaultAzureCredential`, [其凭据链](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) 可能会在 CLI 之前选择通过环境配置的服务主体、托管标识或缓存的 VS Code 标识。请检查哪个标识拥有项目角色。对于基于本地 CLI 的练习，请使用 `AzureCliCredential` 而不是向非预期标识分配权限。
+
+### Windows 上登录窗口失败或无法远程打开
+
+对于 Windows Web Account Manager (WAM) 错误，请尝试浏览器登录：运行 `az config set core.enable_broker_on_windows=false`，然后运行 `az login --tenant "<tenant-id>"`。将选项设回 `true` 以恢复 WAM。对于 Codespaces、SSH 或其他没有浏览器的环境，请运行 `az login --tenant "<tenant-id>" --use-device-code` <strong>在远程终端中</strong> 并按其说明操作。请参阅 [交互式 Azure CLI 登录](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
+
 ### macOS 上的 SSL 证书验证错误
 
-如果您在 macOS 上遇到类似错误：
+如果你使用 macOS 并遇到类似错误：
 
 ```plaintext
 ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
 ```
 
-这是 macOS 上 Python 的已知问题，系统 SSL 证书未自动信任。请按顺序尝试以下解决方案：
+这是 macOS 上 Python 的一个已知问题：系统 SSL 证书不会自动受到信任。请按以下顺序尝试解决方案：
 
-**选项1：运行 Python 的安装证书脚本（推荐）**
+**选项 1：运行 Python 的 Install Certificates 脚本 (推荐)**
 
 ```bash
-# 将 3.XX 替换为你安装的 Python 版本（例如，3.12 或 3.13）：
+# Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**选项2：在您的笔记本中使用 `connection_verify=False`（仅适用于 GitHub Models 笔记本）**
-
-在第6课的笔记本（`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`）中，已经包含了注释掉的解决方法。遇到证书错误时取消注释 `connection_verify=False`：
-
-```python
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-    connection_verify=False,  # 如果遇到证书错误，请禁用 SSL 验证
-)
-```
-
-> **⚠️ 警告：** 禁用 SSL 验证 (`connection_verify=False`) 会跳过证书验证，从而降低安全性。仅在开发环境作为临时解决方案使用，切勿在生产环境中使用。
-
-**选项3：安装并使用 `truststore`**
+**选项 2：安装并使用 `truststore`**
 
 ```bash
 pip install truststore
 ```
 
-然后在您的笔记本或脚本顶部调用网络请求前添加以下内容：
+然后，在进行任何网络调用之前，将以下内容添加到笔记本或脚本的顶部：
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## 卡住了？
+## 遇到问题了？
 
-如果您在运行此设置时遇到任何问题，请加入我们的 <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI 社区 Discord</a> 或 <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">提交问题</a>。
+如果运行此设置时遇到问题，欢迎加入我们的 <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> 或 <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">创建问题</a>.
 
 ## 下一课
 
-您现在已准备好运行本课程的代码。祝您在 AI 代理世界中学习愉快！
+现在，你已准备好运行本课程的代码。祝你继续探索 AI Agent 世界，学习愉快! 
 
-[AI 代理介绍及应用场景](../01-intro-to-ai-agents/README.md)
+[AI Agent 简介及 Agent 用例](../01-intro-to-ai-agents/README.md)
 
 ---
 

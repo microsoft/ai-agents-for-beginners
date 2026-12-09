@@ -1,109 +1,111 @@
-# 🛠️ Advanced Tool Use with Azure OpenAI (Responses API) (.NET)
+# 🛠️ Advanced na Paggamit ng Tool sa Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Mga Layunin sa Pag-aaral
+## 📋 Mga Layunin sa Pagkatuto
 
-Ipinapakita ng notebook na ito ang mga pattern ng enterprise-grade tool integration gamit ang Microsoft Agent Framework sa .NET kasama ang Azure OpenAI (Responses API). Matututuhan mong bumuo ng mga sopistikadong ahente na may maraming espesyal na kasangkapan, gamit ang malakas na type ng C# at mga tampok sa enterprise ng .NET.
+Ipinapakita ng notebook na ito ang mga pattern ng integrasyon ng tool na pang-enterprise gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong bumuo ng mga sopistikadong agent na may maraming espesyalisadong tool, gamit ang malakas na pagta-type ng C# at mga feature ng .NET para sa enterprise.
 
-### Mga Advanced na Kakayahan sa Tool na Iyong Mahahawakan
+### Mga Advanced na Kakayahan ng Tool na Matututuhan Mo
 
-- 🔧 **Multi-Tool Architecture**: Pagbuo ng mga ahente na may maraming espesyal na kakayahan
-- 🎯 **Type-Safe Tool Execution**: Paggamit ng compile-time validation ng C#
-- 📊 **Enterprise Tool Patterns**: Disenyo ng production-ready na tool at pamamahala ng error
-- 🔗 **Tool Composition**: Pagsamahin ang mga tool para sa kumplikadong mga workflow ng negosyo
+- 🔧 **Arkitekturang Multi-Tool**: Pagbuo ng mga agent na may maraming espesyalisadong kakayahan
+- 🎯 **Type-Safe na Pagpapatakbo ng Tool**: Paggamit sa compile-time validation ng C#
+- 📊 **Mga Pattern ng Tool para sa Enterprise**: Disenyo ng tool na handa para sa produksyon at pangangasiwa ng error
+- 🔗 **Komposisyon ng Tool**: Pagsasama-sama ng mga tool para sa masalimuot na mga daloy ng trabaho sa negosyo
 
-## 🎯 Mga Benepisyo ng .NET Tool Architecture
+## 🎯 Mga Benepisyo ng Arkitektura ng Tool sa .NET
 
-### Mga Tampok ng Enterprise Tool
+### Mga Feature ng Tool para sa Enterprise
 
-- **Compile-Time Validation**: Matibay na typing para matiyak ang katumpakan ng parameter ng tool
+- **Pagpapatunay sa Compile Time**: Tinitiyak ng malakas na pagta-type ang kawastuhan ng mga parameter ng tool
 - **Dependency Injection**: Integrasyon ng IoC container para sa pamamahala ng tool
-- **Async/Await Patterns**: Hindi nakaka-block na pagpapatupad ng tool na may tamang pamamahala ng resources
-- **Structured Logging**: Naka-built in na logging para sa pagsubaybay ng pagpapatupad ng tool
+- **Mga Pattern ng Async/Await**: Hindi humaharang na pagpapatakbo ng tool na may wastong pamamahala ng mga resource
+- **Structured Logging**: Built-in na integrasyon ng logging para sa pagsubaybay sa pagpapatakbo ng tool
 
-### Mga Pattern na Handang-Gamitin sa Produksyon
+### Mga Pattern na Handa para sa Produksyon
 
-- **Exception Handling**: Komprehensibong pamamahala ng error gamit ang typed exceptions
-- **Resource Management**: Mga wastong pattern ng disposal at pamamahala ng memorya
-- **Performance Monitoring**: Naka-built in na metrics at performance counters
-- **Configuration Management**: Type-safe na configuration na may validation
+- **Pangangasiwa ng Exception**: Komprehensibong pamamahala ng error gamit ang mga naka-type na exception
+- **Pamamahala ng Resource**: Wastong mga pattern ng disposal at pamamahala ng memory
+- **Pagsubaybay sa Performance**: Built-in na mga metric at performance counter
+- **Pamamahala ng Configuration**: Type-safe na configuration na may validation
 
 ## 🔧 Teknikal na Arkitektura
 
-### Mga Pangunahing Komponent ng .NET Tool
+### Mga Pangunahing Bahagi ng Tool sa .NET
 
-- **Microsoft.Extensions.AI**: Nagkakaisang abstraction layer para sa tool
-- **Microsoft.Agents.AI**: Enterprise-grade na tool orchestration
-- **Azure OpenAI (Responses API)**: Mataas na performance na API client na may connection pooling
+- **Microsoft.Extensions.AI**: Pinag-isang layer ng abstraksiyon ng tool
+- **Microsoft.Agents.AI**: Orkestrasiyon ng tool na pang-enterprise
+- **Microsoft Foundry (Responses API)**: API client na may mataas na performance at connection pooling
 
-### Pipeline ng Pagpapatupad ng Tool
+### Pipeline ng Pagpapatakbo ng Tool
 
 ```mermaid
 graph LR
-    A[Kahilingan ng Gumagamit] --> B[Pagsusuri ng Ahente]
-    B --> C[Pagpili ng Kasangkapan]
-    C --> D[Pagpapatunay ng Uri]
-    B --> E[Pagbubuklod ng Parameter]
-    E --> F[Pagsasagawa ng Kasangkapan]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Pagproseso ng Resulta]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Tugon]
+    G --> H[Response]
 ```
 
 ## 🛠️ Mga Kategorya at Pattern ng Tool
 
 ### 1. **Mga Tool sa Pagproseso ng Data**
 
-- **Input Validation**: Matibay na typing gamit ang data annotations
-- **Transform Operations**: Type-safe na konbersyon at pag-format ng data
-- **Business Logic**: Mga tool sa espesipikong kalkulasyon at pagsusuri ng domain
-- **Output Formatting**: Naka-istrukturang paggawa ng tugon
+- **Pagpapatunay ng Input**: Malakas na pagta-type gamit ang mga data annotation
+- **Mga Operasyon sa Pagbabago**: Type-safe na conversion at pag-format ng data
+- **Lohika ng Negosyo**: Mga tool sa pagkalkula at pagsusuri na partikular sa domain
+- **Pag-format ng Output**: Pagbuo ng nakaayos na tugon
 
-### 2. **Mga Tool sa Integrasyon**
+### 2. **Mga Tool sa Integrasyon** 
 
-- **API Connectors**: Integrasyon ng RESTful na serbisyo gamit ang HttpClient
-- **Database Tools**: Integrasyon ng Entity Framework para sa pag-access ng data
-- **File Operations**: Ligtas na mga operasyon sa file system na may validation
-- **External Services**: Mga pattern para sa integrasyon ng third-party na serbisyo
+- **Mga API Connector**: Integrasyon ng serbisyong RESTful gamit ang HttpClient
+- **Mga Tool sa Database**: Integrasyon ng Entity Framework para sa pag-access ng data
+- **Mga Operasyon sa File**: Mga ligtas na operasyon sa file system na may validation
+- **Mga Panlabas na Serbisyo**: Mga pattern ng integrasyon ng serbisyo mula sa third party
 
 ### 3. **Mga Utility Tool**
 
-- **Text Processing**: Mga utility para sa pagmanipula at pag-format ng string
-- **Date/Time Operations**: Mga kalkulasyon ng petsa/oras na may kaalaman sa kultura
-- **Mathematical Tools**: Mga tumpak na kalkulasyon at estadistikang operasyon
-- **Validation Tools**: Pag-validate ng mga patakaran sa negosyo at beripikasyon ng data
+- **Pagproseso ng Teksto**: Mga utility sa pagmamanipula at pag-format ng string
+- **Mga Operasyon sa Petsa/Oras**: Mga pagkalkula ng petsa/oras na isinasaalang-alang ang kultura
+- **Mga Kasangkapang Matematika**: Mga kalkulasyong may katumpakan at mga operasyong pang-estadistika
+- **Mga Tool sa Validation**: Pagpapatunay ng mga tuntunin sa negosyo at beripikasyon ng data
 
-Handa ka na bang bumuo ng mga enterprise-grade na ahente na may makapangyarihan at type-safe na mga kakayahan sa tool sa .NET? Gawin nating arkitektura ang mga propesyonal na solusyon! 🏢⚡
+Handa ka na bang bumuo ng mga agent na pang-enterprise na may makapangyarihan at type-safe na mga kakayahan ng tool sa .NET? Magdisenyo tayo ng ilang propesyonal na solusyon! 🏢⚡
 
 ## 🚀 Pagsisimula
 
+Tumatakbo ang mga agent sa sample na ito sa loob ng proseso. Tinatawag nila ang Responses API ng proyekto para sa inference ng modelo; hindi sila mga bersyon ng agent na nakarehistro sa Foundry. Minamarkahan ng mga naka-pin na SDK package na experimental ang ilang uri ng Responses at tool; tahasang pinapahintulutan ng mga halimbawa ang mga diagnostic na iyon.
+
 ### Mga Kinakailangan
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) o mas mataas pa
-- Isang [Azure subscription](https://azure.microsoft.com/free/) na may Azure OpenAI resource at model deployment
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) o mas bago
+- Isang [Azure subscription](https://azure.microsoft.com/free/) na may proyekto sa Microsoft Foundry at deployment ng modelong may kakayahang gumamit ng Responses
 - Ang [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — mag-sign in gamit ang `az login`
 
-### Kinakailangang Mga Variable sa Kapaligiran
+### Mga Kinakailangang Environment Variable
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Mag-sign in muna upang makakuha ng token ang AzureCliCredential
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Mag-sign in muna upang makakuha ng token ang AzureCliCredential
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### Halimbawang Code
+### Sample na Code
 
-Upang patakbuhin ang halimbawa ng code,
+Para patakbuhin ang halimbawa ng code,
 
 ```bash
 # zsh/bash
@@ -117,124 +119,7 @@ O gamit ang dotnet CLI:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Tingnan ang [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) para sa kompletong code.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Tingnan ang [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) para sa kumpletong code.
 
 ---
 

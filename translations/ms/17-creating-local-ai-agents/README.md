@@ -1,67 +1,67 @@
-# Mewujudkan Ejen AI Tempatan Menggunakan Microsoft Foundry Local dan Qwen
+# Mencipta Ejen AI Tempatan Menggunakan Microsoft Foundry Local dan Qwen
 
-![Mewujudkan Ejen AI Tempatan](../../../translated_images/ms/lesson-17-thumbnail.f86434c595a408fc.webp)
+![Mencipta Ejen AI Tempatan](../../../translated_images/ms/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Pelajaran sebelum ini meningkatkan ejen *ke atas* ke awan. Yang ini membawanya *turun* ke mesin tunggal. Pada akhir pelajaran anda akan mempunyai pembantu kejuruteraan yang berfungsi yang berfikir, memanggil alat, membaca fail anda, dan mencari dokumentasi anda — **tanpa satu panggilan inferens awan pun.**
+Pelajaran sebelumnya mengembangkan ejen *ke atas* ke awan. Pelajaran ini membawanya *ke bawah* ke satu mesin. Pada penghujungnya, anda akan mempunyai pembantu kejuruteraan yang berfungsi, yang menaakul, memanggil alat, membaca fail anda dan mencari dokumentasi anda — **tanpa satu pun panggilan inferens awan.**
 
-Kenapa anda mahu begitu? Tiga sebab yang sering muncul dalam kerja kejuruteraan sebenar:
+Mengapa anda mahukan perkara itu? Tiga sebab yang kerap timbul dalam kerja kejuruteraan sebenar:
 
-- **Privasi.** Kod dan dokumen tidak pernah meninggalkan mesin. Tiada arahan, tiada petikan, tiada data pelanggan melintasi sempadan rangkaian.
-- **Kos.** Inferens tempatan tiada bil per token. Anda boleh mengulangi sepanjang hari dengan harga elektrik sahaja.
-- **Luar talian.** Dalam kapal terbang, di kemudahan selamat, atau semasa gangguan, ejen masih berfungsi.
+- **Privasi.** Kod dan dokumen tidak pernah meninggalkan mesin. Tiada prompt, tiada cebisan kod, tiada data pelanggan merentasi sempadan rangkaian.
+- **Kos.** Inferens tempatan tiada bil setiap token. Anda boleh mengulang proses sepanjang hari dengan kos elektrik sahaja.
+- **Luar talian.** Di dalam kapal terbang, kemudahan selamat atau semasa gangguan perkhidmatan, ejen masih berfungsi.
 
-Penangkapan adalah anda menukar model awan frontier untuk **Model Bahasa Kecil (SLM)** yang dijalankan pada CPU, GPU, atau NPU anda. Pelajaran ini berkisar tentang membina ejen yang *baik* dalam kekangan itu dan bukannya berpura-pura kekangan itu tiada.
+Perkaranya ialah anda menukar model awan termaju dengan **Model Bahasa Kecil (SLM)** yang berjalan pada CPU, GPU atau NPU anda. Pelajaran ini membincangkan cara membina ejen yang *bagus* dalam kekangan tersebut, dan bukannya berpura-pura kekangan itu tiada.
 
 ## Pengenalan
 
 Pelajaran ini akan merangkumi:
 
-- **Model Bahasa Kecil (SLM)** — apa mereka, di mana mereka hebat, dan di mana mereka tidak.
-- **Microsoft Foundry Local** — suatu runtime yang memuat turun dan menyajikan model di peranti melalui **API yang serasi OpenAI**.
-- **Model panggil fungsi Qwen** — SLM yang menghasilkan panggilan alat dengan boleh dipercayai, yang menjadikan *ejen* tempatan (bukan hanya sembang tempatan) mungkin.
-- **Alat tempatan, RAG tempatan, dan MCP tempatan** — memberi keupayaan kepada ejen tanpa awan.
-- **Corak hibrid** — bila hendak kekal tempatan dan bila hendak capai ke awan.
+- **Model Bahasa Kecil (SLM)** — apakah model ini, perkara yang dilakukannya dengan baik dan perkara yang tidak.
+- **Microsoft Foundry Local** — masa jalan yang memuat turun dan menyediakan model pada peranti melalui **API serasi OpenAI**.
+- **Model panggilan fungsi Qwen** — SLM yang menghasilkan panggilan alat dengan andal, yang membolehkan *ejen* tempatan (bukan sekadar sembang tempatan).
+- **Alat tempatan, RAG tempatan dan MCP tempatan** — memberikan keupayaan kepada ejen tanpa awan.
+- **Corak hibrid** — bila perlu mengekalkan perkara secara tempatan dan bila perlu menggunakan awan.
 
 ## Matlamat Pembelajaran
 
-Setelah menamatkan pelajaran ini, anda akan tahu bagaimana untuk:
+Selepas melengkapkan pelajaran ini, anda akan tahu cara untuk:
 
-- Menerangkan pertukaran SLM dan memilih kes penggunaan ejen tempatan yang sesuai.
-- Menyajikan model Qwen secara tempatan dengan Foundry Local dan menyambung ke situ melalui titik akhir serasi OpenAI.
-- Membina ejen panggil alat yang beroperasi sepenuhnya di stesen kerja anda.
-- Menambah RAG tempatan ke atas dokumen anda sendiri menggunakan pangkalan data vektor tempatan (Chroma).
-- Menyambungkan ejen kepada server MCP tempatan dan berfikir tentang reka bentuk hibrid tempatan/awan.
+- Menjelaskan pertukaran SLM dan memilih kes penggunaan ejen tempatan yang sesuai.
+- Menyediakan model Qwen secara tempatan dengan Foundry Local dan menyambung kepadanya melalui titik akhir serasi OpenAI.
+- Membina ejen panggilan alat yang berjalan sepenuhnya pada stesen kerja anda.
+- Menambah RAG tempatan pada dokumen anda sendiri menggunakan pangkalan data vektor tempatan (Chroma).
+- Menyambungkan ejen kepada pelayan MCP tempatan dan membuat penaakulan tentang reka bentuk hibrid tempatan/awan.
 
 ## Prasyarat
 
-Pelajaran ini mengandaikan anda telah menamatkan pelajaran sebelum ini dan selesa dengan:
+Pelajaran ini mengandaikan anda telah melengkapkan pelajaran terdahulu dan selesa dengan:
 
-- [Penggunaan Alat](../04-tool-use/README.md) (Pelajaran 4) dan [Agentic RAG](../05-agentic-rag/README.md) (Pelajaran 5).
-- [Protokol Agentic / MCP](../11-agentic-protocols/README.md) (Pelajaran 11).
-- [Rangka Kerja Ejen Microsoft](../14-microsoft-agent-framework/README.md) (Pelajaran 14).
+- [Penggunaan Alat](../04-tool-use/README.md) (Pelajaran 4) dan [RAG Agen](../05-agentic-rag/README.md) (Pelajaran 5).
+- [Protokol Ejen / MCP](../11-agentic-protocols/README.md) (Pelajaran 11).
+- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Pelajaran 14).
 
 Anda juga memerlukan:
 
-- Stesen kerja pembangun. **8 GB RAM adalah minimum yang realistik**; 16 GB+ lebih selesa. GPU atau NPU membantu tetapi tidak diwajibkan.
-- **Microsoft Foundry Local** dipasang (lihat bahagian penyediaan di bawah).
-- Python 3.12+ dan pakej dalam repositori [`requirements.txt`](../../../requirements.txt), juga `foundry-local-sdk` (2.x), `openai`, dan `chromadb` untuk pelajaran ini.
+- Stesen kerja pembangun. **RAM 8 GB ialah minimum yang realistik**; 16 GB+ memberikan keselesaan. GPU atau NPU membantu tetapi tidak diwajibkan.
+- **Microsoft Foundry Local** yang telah dipasang (lihat bahagian persediaan di bawah).
+- Python 3.12+ dan pakej dalam repositori [`requirements.txt`](../../../requirements.txt), serta `foundry-local-sdk` (2.x), `openai` dan `chromadb` untuk pelajaran ini.
 
-## Model Bahasa Kecil: Alat Sesuai untuk Kerja Tempatan
+## Model Bahasa Kecil: Alat yang Tepat untuk Kerja Tempatan
 
-Model awan frontier mempunyai ratusan bilion parameter dan pusat data di belakangnya. SLM mempunyai beberapa bilion parameter dan perlu muat dalam RAM komputer riba anda. Perbezaan itu menetapkan jangkaan yang jelas.
+Model awan termaju mempunyai beratus-ratus bilion parameter dan pusat data di belakangnya. SLM mempunyai beberapa bilion parameter dan perlu muat dalam RAM komputer riba anda. Perbezaan itu menetapkan jangkaan yang jelas.
 
 **SLM bagus untuk:**
 
-- Tugasan terstruktur dan terhad — pengkelasan, ekstraksi, ringkasan dokumen yang diketahui.
-- **Panggilan alat** — memutuskan fungsi mana yang dipanggil dan dengan hujah apa.
-- Iterasi pantas, murah, dan privasi atas data anda sendiri.
+- Tugas berstruktur dan terbatas — pengelasan, pengekstrakan, peringkasan dokumen yang diketahui.
+- **Panggilan alat** — menentukan fungsi yang perlu dipanggil dan dengan argumen apa.
+- Pengulangan pantas, murah dan peribadi menggunakan data anda sendiri.
 
-**SLM kurang baik untuk:**
+**SLM lebih lemah dalam:**
 
-- Penalaran terbuka dan berbilang lompatan merentasi konteks besar.
-- Pengetahuan dunia yang luas (mereka melihat lebih sedikit, dan lupa lebih banyak).
+- Penaakulan berbilang langkah yang terbuka merentas konteks yang besar.
+- Pengetahuan dunia yang luas (model ini telah melihat lebih sedikit perkara dan lebih banyak yang dilupakannya).
 
-Strategi kemenangan untuk ejen tempatan adalah: **biarkan SLM mengatur, dan biarkan alat melakukan kerja berat.** Model tidak perlu *tahu* kod anda — ia perlu tahu bila untuk memanggil `read_file` dan `search_docs`. Ini langsung memainkan kekuatan SLM.
+Oleh itu, strategi yang berkesan untuk ejen tempatan ialah: **biarkan SLM menyelaraskan, dan biarkan alat melakukan tugas yang berat.** Model itu tidak perlu *mengetahui* pangkalan kod anda — ia perlu tahu bila hendak memanggil `read_file` dan `search_docs`. Strategi ini memanfaatkan kekuatan SLM secara langsung.
 
 ```mermaid
 flowchart LR
@@ -77,13 +77,13 @@ flowchart LR
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** ialah runtime ringan yang memuat turun, mengurus, dan menyajikan model sepenuhnya pada mesin anda. Ciri paling penting bagi kami ialah ia mendedahkan **titik akhir HTTP yang serasi OpenAI** — yang bermaksud SDK OpenAI dan klien OpenAI Framework Ejen Microsoft berfungsi dengannya dengan hanya menukar `base_url`. Semua yang anda pelajari tentang membina ejen terus digunakan; hanya titik akhir berpindah dari awan ke `localhost`.
+**Microsoft Foundry Local** ialah masa jalan ringan yang memuat turun, mengurus dan menyediakan model sepenuhnya pada mesin anda. Ciri terpentingnya untuk kita ialah ia mendedahkan **titik akhir HTTP serasi OpenAI** — ini bermakna SDK OpenAI dan klien OpenAI Microsoft Agent Framework boleh menggunakannya dengan hanya menukar `base_url`. Segala yang anda pelajari tentang membina ejen boleh digunakan secara langsung; hanya titik akhirnya beralih dari awan ke `localhost`.
 
-Foundry Local juga memilih binaan model terbaik untuk perkakasan anda secara automatik — binaan CPU, binaan CUDA/GPU, atau binaan NPU — jadi anda tidak perlu mengoptimum secara manual per mesin.
+Foundry Local juga memilih binaan model yang terbaik untuk perkakasan anda secara automatik — binaan CPU, binaan CUDA/GPU atau binaan NPU — jadi anda tidak perlu mengoptimumkannya secara manual untuk setiap mesin.
 
-### Penyediaan
+### Persediaan
 
-Pasang Foundry Local (lihat [dokumentasi](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) untuk OS anda), kemudian sahkan ia berfungsi:
+Pasang Foundry Local (lihat [dokumentasi](https://learn.microsoft.com/azure/foundry-local/get-started) untuk OS anda), kemudian sahkan ia berfungsi:
 
 ```bash
 # Install (example; follow the docs for your platform)
@@ -95,13 +95,13 @@ foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Setelah perkhidmatan berjalan, anda mempunyai titik akhir tempatan yang serasi OpenAI (biasanya `http://localhost:PORT/v1`). Buku nota menggunakan `foundry-local-sdk` untuk memuat turun dan memuat model serta memulakan titik akhir itu sendiri, kemudian membaca URL dari SDK, supaya anda tidak perlu mengkod-kan port secara keras.
+Setelah perkhidmatan berjalan, anda mempunyai titik akhir tempatan yang serasi dengan OpenAI (biasanya `http://localhost:PORT/v1`). Buku nota menggunakan `foundry-local-sdk` untuk memuat turun dan memuatkan model serta memulakan titik akhir itu sendiri, kemudian membaca URL daripada SDK, jadi anda tidak perlu menetapkan port secara manual.
 
-## Panggilan Fungsi Qwen: Kenapa Ia Penting
+## Panggilan Fungsi Qwen: Sebab Ia Penting
 
-Ejen hanya agen jika ia boleh memanggil alat. Banyak SLM boleh berbual tapi menghasilkan panggilan alat yang tidak boleh dipercayai dan cacat. Model **Qwen** dilatih untuk panggilan fungsi dan mengeluarkan struktur panggilan alat yang berstruktur dengan konsisten — yang menjadikan model sembang tempatan menjadi *ejen* tempatan.
+Ejen hanya dianggap ejen jika ia boleh memanggil alat. Banyak SLM boleh bersembang tetapi menghasilkan panggilan alat yang tidak boleh diharap atau tidak sah. Model **Qwen** dilatih untuk panggilan fungsi dan menghasilkan struktur panggilan alat yang terbentuk dengan baik secara konsisten — inilah yang menjadikan model sembang tempatan sebagai *ejen* tempatan.
 
-Aliran itu adalah gelung panggilan alat standard yang anda sudah tahu, hanya dijalankan di peranti:
+Aliran ini ialah gelung panggilan alat standard yang sudah anda ketahui, cuma berjalan pada peranti:
 
 ```mermaid
 sequenceDiagram
@@ -118,9 +118,9 @@ sequenceDiagram
 
 ## RAG Tempatan
 
-Carian dokumentasi adalah tempat ejen tempatan membuktikan kegunaan mereka. Daripada berharap SLM menghafal dokumen rangka kerja anda, anda menyemat (embed) dokumen itu ke dalam **pangkalan data vektor tempatan** dan membiarkan ejen mengambil bahagian relevan atas permintaan.
+Carian dokumentasi ialah tempat ejen tempatan menunjukkan kegunaannya. Daripada berharap SLM telah menghafal dokumentasi rangka kerja anda, anda membenamkan dokumentasi itu ke dalam **pangkalan data vektor tempatan** dan membiarkan ejen mendapatkan cebisan yang berkaitan apabila diperlukan.
 
-Kami menggunakan **Chroma**, stor vektor terpaut yang dijalankan dalam proses tanpa pelayan untuk diuruskan. Saluran itu sepenuhnya tempatan: model embed tempatan → vektor tempatan → pencarian tempatan → SLM tempatan.
+Kami menggunakan **Chroma**, stor vektor terbenam yang berjalan dalam proses tanpa pelayan untuk diurus. Saluran paip ini sepenuhnya tempatan: model pembenaman tempatan → vektor tempatan → dapatan semula tempatan → SLM tempatan.
 
 ```mermaid
 flowchart TB
@@ -132,26 +132,26 @@ flowchart TB
     A --> Ans[Grounded answer]
 ```
 
-Ini adalah corak Agentic RAG yang sama dari Pelajaran 5 — satu-satunya perubahan ialah setiap komponen dijalankan pada mesin anda.
+Ini ialah corak RAG Agen yang sama daripada Pelajaran 5 — satu-satunya perbezaan ialah setiap komponen berjalan pada mesin anda.
 
-## Server MCP Tempatan
+## Pelayan MCP Tempatan
 
-[MCP](../11-agentic-protocols/README.md) adalah pengangkutan, bukan perkhidmatan awan. Server MCP boleh dijalankan sebagai proses tempatan pada `stdio`, mendedahkan alat kepada ejen anda melalui protokol standard. Ini membolehkan anda menggunakan kembali ekosistem server MCP yang semakin berkembang — akses sistem fail, operasi git, pertanyaan pangkalan data — sepenuhnya luar talian.
+[MCP](../11-agentic-protocols/README.md) ialah protokol pengangkutan, bukan perkhidmatan awan. Pelayan MCP boleh berjalan sebagai proses tempatan pada `stdio`, dengan mendedahkan alat kepada ejen anda melalui protokol standard. Ini membolehkan anda menggunakan semula ekosistem pelayan MCP yang semakin berkembang — akses sistem fail, operasi git, pertanyaan pangkalan data — sepenuhnya luar talian.
 
-Sikap keselamatan berbeza dengan awan, tapi tidak tiada: server MCP tempatan masih berjalan dengan kebenaran pengguna anda, jadi hadkan apa yang ia boleh sentuh (direktori projek, bukan keseluruhan folder rumah anda) dan anggap hasil keluarannya sebagai input untuk disahkan.
+Postur keselamatannya berbeza daripada awan, tetapi masih perlu diberi perhatian: pelayan MCP tempatan masih berjalan dengan keizinan pengguna anda, jadi hadkan perkara yang boleh diaksesnya (direktori projek, bukannya seluruh folder rumah anda) dan anggap outputnya sebagai input yang perlu disahkan.
 
-## Corak Hibrid Awan-dan-Tempatan
+## Corak Hibrid Awan dan Tempatan
 
-Tempatan dahulu tidak bermakna hanya tempatan. Sistem matang menghala berdasarkan sensitiviti dan kesukaran:
+Mengutamakan tempatan tidak bermakna tempatan sahaja. Sistem matang menghala berdasarkan sensitiviti dan kesukaran:
 
-| Situasi | Di mana ia berjalan |
+| Situasi | Tempat ia berjalan |
 | --- | --- |
-| Kod/data sensitif, atau luar talian | **SLM Tempatan** |
-| Tugasan mudah dan terhad | **SLM Tempatan** (murah, pantas) |
-| Penalaran berbilang lompatan sukar atas data tidak sensitif | **Model Awan** |
-| Segalanya, semasa gangguan | **SLM Tempatan** (penurunan berkualiti yang teratur) |
+| Kod / data sensitif, atau luar talian | **SLM Tempatan** |
+| Tugas ringkas dan terbatas | **SLM Tempatan** (murah, pantas) |
+| Penaakulan berbilang langkah yang sukar pada data tidak sensitif | **Model awan** |
+| Segala-galanya semasa gangguan perkhidmatan | **SLM Tempatan** (kemerosotan beransur-ansur) |
 
-Ini mencerminkan idea **penghalaan model** dari Pelajaran 16 — kecuali salah satu "model" kini adalah mesin anda sendiri. Reka bentuk kukuh fallback ke tempatan apabila awan tidak tersedia, supaya ejen merosot kualiti dan bukan terus gagal.
+Ini mencerminkan idea **penghalaan model** daripada Pelajaran 16 — bezanya, salah satu “model” kini ialah mesin anda sendiri. Reka bentuk yang teguh akan beralih kepada model tempatan apabila awan tidak tersedia, supaya kualiti ejen merosot dan bukannya gagal sepenuhnya.
 
 ```mermaid
 flowchart LR
@@ -166,19 +166,19 @@ flowchart LR
 
 ## Makmal Amali: Pembantu Kejuruteraan Tempatan
 
-Buka [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) dan ikuti. Anda akan membina **pembantu kejuruteraan tempatan** yang berjalan sepenuhnya di stesen kerja anda dan boleh:
+Buka [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) dan ikuti langkah-langkahnya. Anda akan membina **pembantu kejuruteraan tempatan** yang berjalan sepenuhnya pada stesen kerja anda dan boleh:
 
-1. **Memanggil alat** — melalui panggilan fungsi Qwen melalui Foundry Local.
+1. **Memanggil alat** — melalui panggilan fungsi Qwen dengan Foundry Local.
 2. **Melakukan operasi fail tempatan** — menyenaraikan dan membaca fail dalam direktori projek.
-3. **Menganalisa kod** — melaporkan metrik asas pada fail sumber.
-4. **Mencari dokumentasi** — RAG tempatan atas folder dokumen dengan Chroma.
-5. **Menggunakan MCP** — sambung ke server MCP tempatan (dengan langkau teratur jika tiada dikonfigurasi).
+3. **Menganalisis kod** — melaporkan metrik asas bagi fail sumber.
+4. **Mencari dokumentasi** — RAG tempatan pada folder dokumen dengan Chroma.
+5. **Menggunakan MCP** — menyambung kepada pelayan MCP tempatan (dengan pilihan untuk melangkau langkah ini jika tiada pelayan dikonfigurasikan).
 
 Tiada inferens awan digunakan pada bila-bila masa.
 
-### Panduan
+### Panduan Langkah demi Langkah
 
-Pembantu menyambung ke Foundry Local melalui titik akhir serasi OpenAI, jadi kod ejen kelihatan hampir sama seperti pelajaran awan — hanya pelanggan bertukar:
+Pembantu ini bersambung kepada Foundry Local melalui titik akhir serasi OpenAI, jadi kod ejen kelihatan hampir sama dengan pelajaran awan — hanya klien yang berubah:
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -197,7 +197,7 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-Alat adalah fungsi Python biasa yang dibatasi kepada direktori projek:
+Alat-alat ini ialah fungsi Python biasa yang dihadkan kepada direktori projek:
 
 ```python
 def read_file(path: str) -> str:
@@ -208,117 +208,117 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-Perhatikan pemeriksaan sandbox — walaupun secara tempatan, alat yang membaca laluan sebarang adalah risiko. Buku nota memastikan setiap alat terbatas kepada satu akar projek.
+Perhatikan semakan kotak pasir — walaupun secara tempatan, alat yang membaca laluan sewenang-wenangnya boleh mendatangkan risiko. Buku nota ini memastikan setiap alat dihadkan kepada satu akar projek.
 
-## Ujian Pengetahuan
+## Uji Pengetahuan
 
-Uji pemahaman anda sebelum beralih ke tugasan.
+Uji pemahaman anda sebelum beralih kepada tugasan.
 
-**1. Berikan dua sebab konkrit untuk menjalankan ejen secara tempatan dan bukan di awan.**
+**1. Berikan dua sebab konkrit untuk menjalankan ejen secara tempatan dan bukannya di awan.**
 
 <details>
 <summary>Jawapan</summary>
 
-Mana-mana dua daripada: **privasi** (kod dan data tidak pernah meninggalkan mesin), **kos** (tiada bil inferens per token), dan **keupayaan luar talian** (berfungsi tanpa rangkaian — dalam kapal terbang, di kemudahan selamat, atau semasa gangguan). Kekangan peraturan/pematuhan yang melarang penghantaran data keluar peranti adalah pendorong biasa alasan privasi.
+Mana-mana dua daripada: **privasi** (kod dan data tidak pernah meninggalkan mesin), **kos** (tiada bil inferens setiap token) dan **keupayaan luar talian** (berfungsi tanpa rangkaian — di dalam kapal terbang, kemudahan selamat atau semasa gangguan perkhidmatan). Kekangan peraturan/pematuhan yang melarang penghantaran data keluar daripada peranti ialah pendorong lazim bagi sebab privasi.
 </details>
 
-**2. Apakah pembahagian kerja yang disyorkan antara SLM dan alatnya dalam ejen tempatan, dan kenapa?**
+**2. Apakah pembahagian tugas yang disarankan antara SLM dengan alatnya dalam ejen tempatan, dan mengapa?**
 
 <details>
 <summary>Jawapan</summary>
 
-Biarkan SLM **mengatur** (memutuskan alat mana hendak dipanggil dan dengan hujah apa) dan biarkan **alat melakukan kerja berat** (membaca fail, mengambil dokumen, mengira hasil). SLM kuat dalam keputusan terhad seperti pemilihan alat tetapi lemah dalam pengetahuan luas dan penalaran berbilang lompatan panjang, jadi bergantung pada alat memainkan kekuatan mereka.
+Biarkan SLM **menyelaraskan** (menentukan alat yang perlu dipanggil dan argumen yang perlu digunakan) dan biarkan **alat melakukan tugas yang berat** (membaca fail, mendapatkan dokumentasi, mengira hasil). SLM kuat dalam keputusan terbatas seperti pemilihan alat tetapi lebih lemah dalam pengetahuan luas dan penaakulan berbilang langkah yang panjang, maka bergantung pada alat memanfaatkan kekuatannya.
 </details>
 
-**3. Apakah yang membolehkan kod ejen awan digunakan semula dengan Foundry Local?**
+**3. Apakah yang membolehkan penggunaan semula kod ejen awan dengan Foundry Local?**
 
 <details>
 <summary>Jawapan</summary>
 
-Foundry Local mendedahkan **titik akhir HTTP yang serasi OpenAI**. SDK OpenAI dan klien OpenAI Framework Ejen berfungsi dengannya dengan menukar hanya `base_url` (dan menggunakan kunci API tempatan). Semua yang lain dalam kod ejen kekal sama.
+Foundry Local mendedahkan **titik akhir HTTP serasi OpenAI**. SDK OpenAI dan klien OpenAI Agent Framework boleh menggunakannya dengan hanya menukar `base_url` (dan menggunakan kunci API pemegang tempat tempatan). Perkara lain dalam kod ejen kekal sama.
 </details>
 
-**4. Kenapa kita khusus menggunakan model panggil fungsi Qwen dan bukan mana-mana SLM?**
+**4. Mengapakah kita menggunakan model panggilan fungsi Qwen secara khusus dan bukannya sebarang SLM?**
 
 <details>
 <summary>Jawapan</summary>
 
-Kerana ejen mesti menghasilkan panggilan **alat** yang boleh dipercayai dan berstruktur baik. Banyak SLM boleh berbual tetapi menghasilkan struktur panggilan alat yang cacat atau tidak konsisten. Model Qwen dilatih untuk panggilan fungsi dan menghasilkan panggilan alat yang konsisten, yang menjadikan model sembang tempatan menjadi ejen tempatan yang berfungsi.
+Kerana ejen mesti menghasilkan **panggilan alat** yang andal dan terbentuk dengan baik. Banyak SLM boleh bersembang tetapi menghasilkan struktur panggilan alat yang tidak sah atau tidak konsisten. Model Qwen dilatih untuk panggilan fungsi dan menghasilkan panggilan alat yang konsisten, yang menjadikan model sembang tempatan sebagai ejen tempatan yang berfungsi.
 </details>
 
-**5. Dalam saluran RAG tempatan, komponen mana yang berjalan pada mesin?**
+**5. Dalam saluran paip RAG tempatan, komponen manakah yang berjalan pada mesin?**
 
 <details>
 <summary>Jawapan</summary>
 
-Semua: model embed, pangkalan data vektor (Chroma, di cakera), langkah pencarian, dan SLM. Dokumen disemat secara tempatan, disimpan secara tempatan, diambil secara tempatan, dan dirasional oleh model tempatan — tiada komponen yang menyentuh awan.
+Kesemuanya: model pembenaman, pangkalan data vektor (Chroma, pada cakera), langkah dapatan semula dan SLM. Dokumen dibenamkan secara tempatan, disimpan secara tempatan, didapatkan semula secara tempatan dan dimanfaatkan untuk penaakulan oleh model tempatan — tiada komponen berhubung dengan awan.
 </details>
 
-**6. Server MCP tempatan berjalan pada mesin anda. Adakah ia secara automatik selamat? Apakah langkah berjaga-jaga yang harus anda ambil?**
+**6. Pelayan MCP tempatan berjalan pada mesin anda. Adakah ini menjadikannya selamat secara automatik? Apakah langkah berjaga-jaga yang masih perlu anda ambil?**
 
 <details>
 <summary>Jawapan</summary>
 
-Tidak. Server MCP tempatan berjalan dengan kebenaran pengguna anda, jadi ia boleh menyentuh apa sahaja yang anda boleh. Hadkan ia kepada apa yang diperlukan (contohnya, direktori projek tunggal bukan keseluruhan folder rumah anda) dan anggap hasil keluarannya sebagai input yang perlu disahkan sebelum bertindak.
+Tidak. Pelayan MCP tempatan berjalan dengan keizinan pengguna anda, jadi ia boleh mengakses apa-apa yang boleh anda akses. Hadkannya kepada perkara yang diperlukan (contohnya, satu direktori projek dan bukannya seluruh folder rumah anda) dan anggap outputnya sebagai input yang perlu disahkan sebelum mengambil tindakan.
 </details>
 
-**7. Terangkan peraturan penghalaan hibrid yang masuk akal yang termasuk model tempatan.**
+**7. Huraikan peraturan penghalaan hibrid yang munasabah dan merangkumi model tempatan.**
 
 <details>
 <summary>Jawapan</summary>
 
-Hantar permintaan sensitif atau luar talian ke SLM tempatan; hantar tugasan mudah terhad ke SLM tempatan untuk kelajuan dan kos; hantar penalaran berbilang lompatan sukar atas data tidak sensitif ke model awan; dan fallback ke SLM tempatan jika awan tidak tersedia supaya ejen menurun dengan teratur dan bukan gagal terus. Ini penghalaan model (Pelajaran 16) dengan mesin tempatan sebagai salah satu model.
+Halakan permintaan sensitif atau luar talian kepada SLM tempatan; halakan tugas ringkas dan terbatas kepada SLM tempatan demi kelajuan dan kos; halakan penaakulan berbilang langkah yang sukar pada data tidak sensitif kepada model awan; dan beralih kepada SLM tempatan jika awan tidak tersedia supaya ejen merosot secara beransur-ansur dan bukannya gagal. Ini ialah penghalaan model (Pelajaran 16) dengan mesin tempatan sebagai salah satu model.
 </details>
 
-**8. Apakah jumlah minimum RAM yang realistik untuk menjalankan ejen tempatan dalam pelajaran ini, dan apa faedah memiliki RAM yang lebih banyak?**
+**8. Berapakah jumlah minimum RAM yang realistik untuk menjalankan ejen tempatan dalam pelajaran ini, dan apakah manfaat RAM yang lebih besar?**
 
 <details>
 <summary>Jawapan</summary>
 
-Sekitar **8 GB** adalah minimum yang realistik; 16 GB+ selesa. RAM lebih banyak membolehkan anda menjalankan model lebih besar dan lebih mampan serta mengekalkan lebih banyak konteks dalam memori. GPU atau NPU mempercepat inferens tetapi tidak diwajibkan — Foundry Local memilih binaan CPU apabila tiada pemecut tersedia.
+Kira-kira **8 GB** ialah jumlah minimum yang realistik; 16 GB+ memberikan keselesaan. RAM yang lebih besar membolehkan anda menjalankan model yang lebih besar dan lebih berkeupayaan serta menyimpan lebih banyak konteks dalam memori. GPU atau NPU mempercepat inferens tetapi tidak diwajibkan — Foundry Local memilih binaan CPU apabila pemecut tidak tersedia.
 </details>
 
 ## Tugasan
 
-Luaskan pembantu kejuruteraan tempatan menjadi **penilai dokumentasi tempatan** untuk projek kecil pilihan anda (gunakan salah satu folder pelajaran dalam repo ini jika mahu).
+Kembangkan pembantu kejuruteraan tempatan menjadi **penyemak dokumentasi tempatan** untuk projek kecil pilihan anda (gunakan salah satu folder pelajaran dalam repositori ini jika anda mahu).
 
-Penyerahan anda harus:
+Penyerahan anda hendaklah:
 
-1. **Indeks folder dokumen/kod sebenar** ke dalam Chroma (paling tidak lima fail).
-2. **Tambah alat `find_todos`** yang mengimbas projek untuk komen `TODO`/`FIXME` dan mengembalikannya dengan fail dan nombor baris — mengekalkan pemeriksaan sandbox yang sama seperti `read_file`.
-3. **Tanya agen tiga soalan** yang memaksanya untuk menggabungkan alat: satu soalan RAG tulen, satu yang memerlukan membaca fail tertentu, dan satu yang memerlukan mencari TODO.
-4. **Ukur ia**: masa setiap satu daripada tiga respons dan catatkannya dalam sel markdown. Beri komen sama ada kelewatan itu boleh diterima untuk aliran kerja yang anda rancangkan.
+1. **Mengindekskan folder dokumentasi/kod sebenar** ke dalam Chroma (sekurang-kurangnya lima fail).
+2. **Tambah alat `find_todos`** yang mengimbas projek untuk mencari komen `TODO`/`FIXME` dan memulangkannya bersama fail dan nombor baris — dengan mengekalkan pemeriksaan kotak pasir yang sama seperti `read_file`.
+3. **Ajukan tiga soalan kepada ejen** yang memaksanya menggabungkan alat: satu soalan RAG tulen, satu soalan yang memerlukan pembacaan fail tertentu, dan satu soalan yang memerlukan pencarian TODO.
+4. **Ukur prestasinya**: catat masa bagi setiap satu daripada tiga respons dan tuliskannya dalam sel markdown. Nyatakan sama ada latensinya boleh diterima untuk aliran kerja yang anda inginkan.
 
-Kemudian tulis perenggan ringkas tentang **apa yang anda akan pindahkan ke awan dan apa yang akan anda simpan secara tempatan** untuk penilai ini, dan mengapa. Anda dinilai berdasarkan sama ada komponen tempatan disambungkan dengan betul dan sama ada penalaran hibrid anda kukuh — bukan berdasarkan kualiti model.
+Kemudian tulis perenggan ringkas tentang **perkara yang akan anda pindahkan ke awan dan perkara yang akan anda kekalkan setempat** untuk penyemak ini, serta sebabnya. Penilaian dibuat berdasarkan sama ada komponen setempat disambungkan dengan betul dan sama ada penaakulan hibrid anda kukuh — bukan berdasarkan kualiti model.
 
 ## Ringkasan
 
-Dalam pelajaran ini anda membina agen yang berjalan sepenuhnya pada mesin anda sendiri:
+Dalam pelajaran ini, anda membina ejen yang berjalan sepenuhnya pada mesin anda sendiri:
 
-- **SLM** menukar keluasan untuk privasi, kos, dan operasi luar talian — dan bersinar apabila mereka **mengatur alat** dan bukannya membawa semua pengetahuan sendiri.
-- **Foundry Local** menyediakan model pada peranti di belakang **endpoint yang serasi dengan OpenAI**, jadi kod agen awan anda boleh dipindah dengan satu baris perubahan.
-- **Model pemanggilan fungsi Qwen** menjadikan pemanggilan alat tempatan yang boleh dipercayai — dan oleh itu *agen* tempatan — boleh dilakukan.
-- **RAG Tempatan** (Chroma) dan **MCP tempatan** memberikan agen keupayaan tanpa meninggalkan mesin.
-- **Corak hibrid** membolehkan anda menghala mengikut sensitiviti dan kesukaran, dengan tempatan sebagai sandaran yang baik.
+- **SLM** mengorbankan keluasan demi privasi, kos dan operasi luar talian — dan menyerlah apabila **mengatur alat** dan bukannya menyimpan sendiri semua pengetahuan.
+- **Foundry Local** menyediakan model pada peranti melalui **titik akhir yang serasi dengan OpenAI**, jadi kod ejen awan anda boleh digunakan semula dengan perubahan satu baris.
+- **Model Qwen yang menyokong panggilan fungsi** menjadikan panggilan alat setempat yang boleh diharap — dan seterusnya *ejen* setempat — satu kemungkinan.
+- **RAG setempat** (Chroma) dan **MCP setempat** memberikan keupayaan kepada ejen tanpa meninggalkan mesin.
+- **Corak hibrid** membolehkan anda menghalakan permintaan mengikut sensitiviti dan kesukaran, dengan sistem setempat sebagai pilihan sandaran yang lancar.
 
-Ini melengkapkan lengkung pelaksanaan: Pelajaran 16 mengembangkan agen ke Microsoft Foundry, dan pelajaran ini mengecilkannya ke satu stesen kerja. Pelajaran seterusnya membincangkan memastikan agen yang dilaksanakan selamat.
+Ini melengkapkan rangkaian pelaksanaan: Pelajaran 16 meningkatkan skala ejen dengan Microsoft Foundry, manakala pelajaran ini mengecilkan skalanya supaya berjalan pada satu stesen kerja. Pelajaran seterusnya membincangkan cara memastikan ejen yang telah dilaksanakan kekal selamat.
 
 ## Sumber Tambahan
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Dokumentasi Microsoft Foundry Local</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Dokumentasi Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Rangka Kerja Agen Microsoft</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Dokumentasi pemanggilan fungsi Qwen</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Dokumentasi Microsoft Foundry Local</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentasi Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Dokumentasi panggilan fungsi Qwen</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 - <a href="https://docs.trychroma.com/" target="_blank">Pangkalan data vektor Chroma</a>
 
 ## Pelajaran Sebelumnya
 
-[Menyebarkan Agen Boleh Skala](../16-deploying-scalable-agents/README.md)
+[Melaksanakan Ejen Berskala](../16-deploying-scalable-agents/README.md)
 
 ## Pelajaran Seterusnya
 
-[Mengamankan Agen AI](../18-securing-ai-agents/README.md)
+[Melindungi Ejen AI](../18-securing-ai-agents/README.md)
 
 ---
 

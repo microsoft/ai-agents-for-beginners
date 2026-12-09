@@ -1,184 +1,184 @@
-# Paglikha ng Lokal na AI Agents Gamit ang Microsoft Foundry Local at Qwen
+# Paggawa ng mga Lokal na AI Agent Gamit ang Microsoft Foundry Local at Qwen
 
-![Paglikha ng Lokal na AI Agents](../../../translated_images/tl/lesson-17-thumbnail.f86434c595a408fc.webp)
+![Paggawa ng mga Lokal na AI Agent](../../../translated_images/tl/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Ang nakaraang aralin ay nag-scale ng mga agent *pataas* sa ulap. Ang araling ito ay nagdadala sa kanila *pababa* sa isang solong makina. Sa pagtatapos, magkakaroon ka ng gumaganang engineering assistant na nagrereason, tumatawag ng mga tool, nagbabasa ng iyong mga file, at naghahanap sa iyong dokumentasyon — **nang walang kahit isang ulap na inference call.**
+Pinalawak ng nakaraang aralin ang mga agent *pataas* patungo sa cloud. Sa araling ito, ibinababa naman ang mga ito *pababa* sa isang makina. Sa pagtatapos, magkakaroon ka ng gumaganang engineering assistant na nangangatuwiran, tumatawag ng mga tool, nagbabasa ng iyong mga file, at naghahanap sa iyong dokumentasyon — **nang walang kahit isang cloud inference call.**
 
-Bakit mo iyon gusto? Tatlong dahilan na madalas lumitaw sa tunay na gawaing engineering:
+Bakit mo gugustuhin iyon? Narito ang tatlong dahilan na palaging lumilitaw sa aktuwal na gawaing pang-engineering:
 
-- **Pagkapribado.** Hindi nalalabas sa makina ang code at mga dokumento. Walang prompt, snippet, o datos ng customer na lumalampas sa hangganan ng network.
-- **Gastos.** Walang singil bawat token sa lokal na inference. Puwede kang mag-iterate buong araw sa kapangyarihan ng kuryente lamang.
-- **Offline.** Sa eroplano, sa isang secure na pasilidad, o panahon ng outage, gumagana pa rin ang agent.
+- **Privacy.** Hindi umaalis sa makina ang code at mga dokumento. Walang prompt, snippet, o data ng customer na tumatawid sa hangganan ng network.
+- **Gastos.** Walang bayad kada token ang lokal na inference. Maaari kang mag-iterate buong araw sa halaga lamang ng kuryente.
+- **Offline.** Sa eroplano, sa isang secure na pasilidad, o kapag may outage, gumagana pa rin ang agent.
 
-Ang kapalit ay ang pagpapalitan ng isang frontier cloud model para sa isang **Small Language Model (SLM)** na tumatakbo sa iyong CPU, GPU, o NPU. Ang araling ito ay tungkol sa paggawa ng mga agent na *magaling* sa ilalim ng ganitong limitasyon sa halip na magpanggap na wala ang limitasyong iyon.
+Ang kapalit nito ay ipagpapalit mo ang isang frontier cloud model sa isang **Small Language Model (SLM)** na tumatakbo sa iyong CPU, GPU, o NPU. Ang araling ito ay tungkol sa paggawa ng mga agent na *mahusay* sa loob ng limitasyong iyon sa halip na magkunwaring wala ito.
 
 ## Panimula
 
-Tatalakayin ng araling ito ang mga sumusunod:
+Saklaw ng araling ito ang:
 
-- **Small Language Models (SLMs)** — kung ano ang mga ito, saan sila magaling, at saan hindi.
-- **Microsoft Foundry Local** — isang runtime na nagda-download at nagseserbisyo ng mga modelo sa device sa pamamagitan ng isang **OpenAI-compatible API**.
-- **Qwen function-calling models** — mga SLM na maaasahang gumagawa ng mga tool call, na siyang nagpapagana sa mga lokal na *agent* (hindi lang lokal na chat).
-- **Lokal na mga tool, lokal na RAG, at lokal na MCP** — nagbibigay sa agent ng kakayahan nang walang ulap.
-- **Hybrid patterns** — kung kailan panatilihin sa lokal at kailan abutin ang ulap.
+- **Small Language Models (SLMs)** — kung ano ang mga ito, saan sila mahusay, at saan hindi.
+- **Microsoft Foundry Local** — isang runtime na nagda-download at nagseserbisyo ng mga model sa mismong device sa pamamagitan ng isang **API na compatible sa OpenAI**.
+- **Mga Qwen model para sa function calling** — mga SLM na maaasahang gumagawa ng mga tool call, kaya nagiging posible ang mga lokal na *agent* (hindi lamang lokal na chat) .
+- **Mga lokal na tool, lokal na RAG, at lokal na MCP** — pagbibigay ng mga kakayahan sa agent nang hindi gumagamit ng cloud.
+- **Mga hybrid na pattern** — kung kailan pananatilihing lokal ang mga bagay at kung kailan gagamit ng cloud.
 
 ## Mga Layunin sa Pagkatuto
 
-Pagkatapos tapusin ang araling ito, malalaman mo kung paano:
+Pagkatapos ng araling ito, malalaman mo kung paano:
 
-- Ipaliwanag ang mga trade-off ng SLM at pumili ng tamang kaso ng paggamit para sa lokal na agent.
-- Maglingkod ng Qwen model nang lokal gamit ang Foundry Local at kumonekta dito sa pamamagitan ng OpenAI-compatible endpoint.
-- Gumawa ng isang tool-calling agent na tumatakbo nang buo sa iyong workstation.
-- Magdagdag ng lokal na RAG sa iyong sariling mga dokumento gamit ang lokal na vector database (Chroma).
-- Ikonekta ang agent sa isang lokal na MCP server at mag-reason tungkol sa hybrid na lokal/ulap na disenyo.
+- Ipaliwanag ang mga trade-off ng SLM at pumili ng mga angkop na gamit para sa lokal na agent.
+- Magsilbi ng Qwen model nang lokal gamit ang Foundry Local at kumonekta rito sa pamamagitan ng endpoint na compatible sa OpenAI.
+- Gumawa ng agent na tumatawag ng mga tool at ganap na tumatakbo sa iyong workstation.
+- Magdagdag ng lokal na RAG para sa sarili mong mga dokumento gamit ang lokal na vector database (Chroma).
+- Ikonekta ang agent sa isang lokal na MCP server at pag-isipan ang mga hybrid na disenyong lokal/cloud.
 
 ## Mga Kinakailangan
 
-Ipinapalagay ng araling ito na natapos mo na ang mga naunang aralin at komportable ka sa:
+Ipinapalagay ng araling ito na natapos mo na ang mga naunang aralin at pamilyar ka sa:
 
-- [Tool Use](../04-tool-use/README.md) (Aralin 4) at [Agentic RAG](../05-agentic-rag/README.md) (Aralin 5).
-- [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (Aralin 11).
+- [Paggamit ng Tool](../04-tool-use/README.md) (Aralin 4) at [Agentic RAG](../05-agentic-rag/README.md) (Aralin 5).
+- [Mga Agentic Protocol / MCP](../11-agentic-protocols/README.md) (Aralin 11).
 - Ang [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Aralin 14).
 
-Kailangan mo rin ng:
+Kakailanganin mo rin ang:
 
-- Isang developer workstation. **8 GB RAM ang realistic na minimum**; mas kumportable ang 16 GB pataas. Nakakatulong ang GPU o NPU ngunit hindi kinakailangan.
+- Isang developer workstation. **Ang 8 GB RAM ay isang makatotohanang minimum**; komportable ang 16 GB pataas. Nakakatulong ang GPU o NPU ngunit hindi kinakailangan.
 - **Microsoft Foundry Local** na naka-install (tingnan ang seksyon ng setup sa ibaba).
-- Python 3.12+ at mga pakete sa repository [`requirements.txt`](../../../requirements.txt), pati ang `foundry-local-sdk` (2.x), `openai`, at `chromadb` para sa araling ito.
+- Python 3.12+ at ang mga package sa repository [`requirements.txt`](../../../requirements.txt), kasama ang `foundry-local-sdk` (2.x), `openai`, at `chromadb` para sa araling ito.
 
-## Small Language Models: Ang Tamang Kasangkapan para sa Lokal na Trabaho
+## Small Language Models: Ang Tamang Tool para sa Lokal na Gawain
 
-Ang isang frontier cloud model ay may daan-daang bilyong mga parameter at isang data centre sa likod nito. Ang isang SLM ay may ilang bilyong parameter at kailangang magkasya sa RAM ng iyong laptop. Ang pagkakaibang ito ay nagtatakda ng malinaw na inaasahan.
+Ang isang frontier cloud model ay may daan-daang bilyong parameter at sinusuportahan ng isang data center. Ang isang SLM ay may ilang bilyong parameter at kailangang magkasya sa RAM ng iyong laptop. Dahil sa pagkakaibang iyon, malinaw kung ano ang dapat asahan.
 
-**Magaling ang mga SLM sa:**
+**Mahusay ang mga SLM sa:**
 
-- Mga nakaayos at may hangganang gawain — classification, extraction, pagsubaybay ng buod ng isang kilalang dokumento.
-- **Pagtawag ng tool** — pagpapasya kung aling function ang tatawagin at sa anong mga argumento.
-- Mabilis, mura, pribadong pag-uulit gamit ang iyong sariling datos.
+- Mga nakaayos at may limitasyong gawain — pag-uuri, pagkuha ng impormasyon, at pagbubuod ng isang kilalang dokumento.
+- **Pagtawag ng tool** — pagpapasya kung aling function ang tatawagin at kung anong mga argument ang gagamitin.
+- Mabilis, mura, at pribadong pag-iiterate gamit ang sarili mong data.
 
-**Mahina ang mga SLM sa:**
+**Mas mahina ang mga SLM sa:**
 
-- Bukas na pagsusuri na maraming hakbang sa malaking konteksto.
-- Malawak na kaalaman sa mundo (mas kaunti ang nakita nila, at mas madalas makalimutan).
+- Bukas at multi-hop na pangangatwiran sa malaking konteksto.
+- Malawak na kaalaman tungkol sa mundo (mas kaunti ang nakita nila at mas marami silang nakakalimutan).
 
-Kaya ang tamang estratehiya para sa mga lokal na agent ay: **hayaan ang SLM ang mag-orchestrate, at hayaang gawin ng mga tool ang mabibigat na gawain.** Hindi kailangang *alam* ng modelo ang iyong codebase — kailangan lamang nitong malaman kung kailan tatawagin ang `read_file` at `search_docs`. Ito ay direktang naaayon sa lakas ng SLM.
+Kaya ang epektibong estratehiya para sa mga lokal na agent ay: **hayaang mag-orkestra ang SLM at ipaubaya sa mga tool ang mabibigat na gawain.** Hindi kailangang *malaman* ng model ang iyong codebase — kailangan nitong malaman kung kailan tatawagin ang `read_file` at `search_docs`. Direktang sinasamantala nito ang mga kalakasan ng isang SLM.
 
 ```mermaid
 flowchart LR
-    U[Developer] --> A[Lokal na Ahente ng SLM]
-    A -->|nagdedesisyon kung aling kasangkapan| T1[basahin_file]
-    A -->|nagdedesisyon kung aling kasangkapan| T2[maghanap_dok RAG]
-    A -->|nagdedesisyon kung aling kasangkapan| T3[suriin_code]
+    U[Developer] --> A[Local SLM Agent]
+    A -->|decides which tool| T1[read_file]
+    A -->|decides which tool| T2[search_docs RAG]
+    A -->|decides which tool| T3[analyze_code]
     T1 --> A
     T2 --> A
     T3 --> A
-    A --> R[Sagot, buong-buo sa aparato]
+    A --> R[Answer, fully on-device]
 ```
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** ay isang magaan na runtime na nagda-download, namamahala, at nagseserbisyo ng mga modelo nang buo sa iyong makina. Ang pinakamahalagang tampok para sa atin ay naipapakita nito ang isang **OpenAI-compatible HTTP endpoint** — na nangangahulugan na ang OpenAI SDK at Microsoft Agent Framework's OpenAI client ay gumagana dito sa pamamagitan ng iisang pagbabago sa `base_url`. Lahat ng iyong natutunan tungkol sa paggawa ng mga agent ay direktang maililipat; ang endpoint lang ang lumilipat mula sa ulap papuntang `localhost`.
+**Microsoft Foundry Local** ay isang magaan na runtime na nagda-download, namamahala, at nagseserbisyo ng mga model nang ganap sa iyong makina. Ang pinakamahalagang feature nito para sa atin ay nagbibigay ito ng isang **HTTP endpoint na compatible sa OpenAI** — na nangangahulugang gumagana rito ang OpenAI SDK at ang OpenAI client ng Microsoft Agent Framework sa pamamagitan lamang ng pagpapalit ng `base_url`. Direktang magagamit ang lahat ng natutunan mo tungkol sa paggawa ng mga agent; ang endpoint lamang ang lilipat mula sa cloud patungo sa `localhost`.
 
-Pinipili rin ng Foundry Local ang pinakamagandang build ng modelo para sa iyong hardware nang awtomatiko — CPU build, CUDA/GPU build, o NPU build — kaya hindi mo kailangang mano-manong i-optimize para sa bawat makina.
+Awtomatikong pinipili rin ng Foundry Local ang pinakamahusay na build ng isang model para sa iyong hardware — isang CPU build, isang CUDA/GPU build, o isang NPU build — kaya hindi mo na kailangang manu-manong mag-optimize para sa bawat makina.
 
 ### Setup
 
-I-install ang Foundry Local (tingnan ang [dokumentasyon](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) para sa iyong OS), pagkatapos kumpirmahin na gumagana ito:
+I-install ang Foundry Local (tingnan ang [dokumentasyon](https://learn.microsoft.com/azure/foundry-local/get-started) para sa iyong OS), pagkatapos ay tiyaking gumagana ito:
 
 ```bash
-# I-install (halimbawa; sundin ang mga dokumento para sa iyong plataporma)
+# Install (example; follow the docs for your platform)
 winget install Microsoft.FoundryLocal      # Windows
 # brew install microsoft/foundrylocal/foundrylocal   # macOS
 
-# I-download at patakbuhin ang isang Qwen na modelo, pagkatapos simulan ang lokal na serbisyo
+# Download and run a Qwen model, then start the local service
 foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Kapag tumatakbo na ang serbisyo, mayroon kang lokal na endpoint na compatible sa OpenAI (karaniwan ay `http://localhost:PORT/v1`). Ginagamit ng notebook ang `foundry-local-sdk` upang i-download at i-load ang modelo at upang simulan mismo ang endpoint, pagkatapos ay binabasa ang URL mula sa SDK, kaya hindi mo na kailangang i-hard-code ang port.
+Kapag tumatakbo na ang serbisyo, mayroon ka nang lokal na endpoint na compatible sa OpenAI (karaniwan ay `http://localhost:PORT/v1`). Ginagamit ng notebook ang `foundry-local-sdk` para i-download at i-load ang model at simulan ang endpoint mismo, pagkatapos ay binabasa ang URL mula sa SDK, kaya hindi mo kailangang i-hard-code ang port.
 
 ## Qwen Function Calling: Bakit Ito Mahalaga
 
-Isa lang ang agent kung kaya nitong tumawag ng mga tool. Maraming SLM ang puwedeng mag-chat ngunit naglalabas ng mga hindi maaasahan o maling format na tool calls. Ang mga **Qwen** na modelo ay sinanay para sa function calling at palagiang naglalabas ng maayos na mga tool-call structure — na siyang nagpapa–local chat model maging lokal na *agent*.
+Agent lamang ang isang agent kung kaya nitong tumawag ng mga tool. Maraming SLM ang kayang makipag-chat ngunit gumagawa ng hindi maaasahan at maling pagkakabuo ng mga tool call. **Qwen** na mga model ay sinanay para sa function calling at palaging gumagawa ng mga tool-call structure na tama ang pagkakabuo — na siyang nagpapabago sa isang lokal na chat model upang maging lokal na *agent*.
 
-Ang daloy ay ang karaniwang tool-calling loop na alam mo na, pero tumatakbo sa device:
+Ang daloy ay ang pamilyar mo nang karaniwang tool-calling loop, na tumatakbo lamang sa mismong device:
 
 ```mermaid
 sequenceDiagram
     participant U as User
-    participant A as Ahente ng Qwen (lokal)
-    participant T as Lokal na Kasangkapan
-    U->>A: "Ano ang ginagawa ng auth.py?"
-    A->>A: Magpasya: tawagan ang read_file
+    participant A as Qwen Agent (local)
+    participant T as Local Tool
+    U->>A: "What does auth.py do?"
+    A->>A: Decide: call read_file
     A->>T: read_file("auth.py")
-    T-->>A: nilalaman ng file
-    A->>A: Mag-isip gamit ang nilalaman
-    A-->>U: Paliwanag
+    T-->>A: file contents
+    A->>A: Reason over contents
+    A-->>U: Explanation
 ```
 
 ## Lokal na RAG
 
-Ang paghahanap sa dokumentasyon ang pinanggagalingan ng halaga ng mga lokal na agent. Sa halip na umaasa na natandaan ng SLM ang dokumentasyon ng iyong framework, ini-embed mo ang mga dokumentong iyon sa isang **lokal na vector database** at pinapayagan ang agent na kunin ang mga kaukulang bahagi kapag kailangan.
+Sa paghahanap ng dokumentasyon nasusulit ang mga lokal na agent. Sa halip na umasang kabisado ng SLM ang mga dokumento ng iyong framework, ginagawa mong embedding ang mga ito sa isang **lokal na vector database** at hinahayaan ang agent na kunin ang mga nauugnay na bahagi kapag kailangan.
 
-Ginagamit natin ang **Chroma**, isang embedded vector store na tumatakbo nang sama-sama sa proseso nang walang server na kailangang pamahalaan. Ang pipeline ay ganap na lokal: lokal na embedding model → lokal na vectors → lokal na retrieval → lokal na SLM.
+Ginagamit natin ang **Chroma**, isang embedded vector store na tumatakbo sa loob ng proseso at walang server na kailangang pamahalaan. Ganap na lokal ang pipeline: lokal na embedding model → lokal na mga vector → lokal na pagkuha → lokal na SLM.
 
 ```mermaid
 flowchart TB
-    D[Ang iyong mga dokumento / code] --> E[Lokal na embedding na modelo]
-    E --> V[(Chroma vector DB - nasa disk)]
-    Q[Query ng ahente] --> QE[I-embed ang query nang lokal]
+    D[Your docs / code] --> E[Local embedding model]
+    E --> V[(Chroma vector DB - on disk)]
+    Q[Agent query] --> QE[Embed query locally]
     QE --> V
-    V -->|mga nangungunang-k chunks| A[Ahenteng Qwen]
-    A --> Ans[Naka-ground na sagot]
+    V -->|top-k chunks| A[Qwen agent]
+    A --> Ans[Grounded answer]
 ```
 
-Ito ang parehong Agentic RAG na pattern mula sa Aralin 5 — ang nag-iisang pagbabago ay lahat ng bahagi ay tumatakbo sa iyong makina.
+Ito rin ang Agentic RAG pattern mula sa Aralin 5 — ang pagkakaiba lamang ay tumatakbo ang bawat bahagi sa iyong makina.
 
-## Lokal na MCP Servers
+## Mga Lokal na MCP Server
 
-Ang [MCP](../11-agentic-protocols/README.md) ay isang transport, hindi isang cloud service. Ang isang MCP server ay puwedeng tumakbo bilang lokal na proseso sa `stdio`, na nag-eexpose ng mga tool sa iyong agent sa pamamagitan ng standard na protocol. Pinapayagan kang muling gamitin ang lumalawak na ecosystem ng mga MCP server — filesystem access, git operations, database queries — nang ganap na offline.
+[MCP](../11-agentic-protocols/README.md) ay isang transport, hindi isang cloud service. Ang isang MCP server ay maaaring tumakbo bilang lokal na proseso sa `stdio`, na nagbibigay ng mga tool sa iyong agent sa pamamagitan ng karaniwang protocol. Nagbibigay-daan ito upang magamit mong muli ang lumalaking ecosystem ng mga MCP server — access sa filesystem, mga git operation, at mga database query — nang ganap na offline.
 
-Iba ang security posture dito kumpara sa ulap, ngunit hindi ito nawawala: ang lokal na MCP server ay tumatakbo gamit ang permiso ng iyong user, kaya dapat kontrolin mo kung ano lang ang kaya nitong pasukin (halimbawa, isang project directory lang, hindi ang buong home folder mo) at i-validate ang outputs nito bago gamitin.
+Iba ang kalagayan ng seguridad kaysa sa cloud, ngunit hindi ito nawawala: ang isang lokal na MCP server ay tumatakbo pa rin gamit ang mga pahintulot ng iyong user, kaya limitahan kung ano ang maaari nitong galawin (isang project directory, hindi ang iyong buong home folder) at ituring ang mga output nito bilang mga input na kailangang i-validate.
 
-## Hybrid Cloud-and-Local Patterns
+## Mga Hybrid na Cloud-at-Lokal na Pattern
 
-Ang local-first ay hindi nangangahulugang local-only. Ang mga matured na sistema ay nagro-route base sa sensitivity at hirap:
+Ang lokal muna ay hindi nangangahulugang lokal lamang. Ang mga mature na sistema ay nagruruta batay sa pagiging sensitibo at hirap:
 
 | Sitwasyon | Saan ito tumatakbo |
 | --- | --- |
 | Sensitibong code / data, o offline | **Lokal na SLM** |
-| Simpleng hangganang gawain | **Lokal na SLM** (murang, mabilis) |
-| Mahirap na multi-hop reasoning sa hindi sensitibong data | **Cloud model** |
-| Lahat ng bagay, habang may outage | **Lokal na SLM** (maayos na pagbagsak) |
+| Simple at limitadong gawain | **Lokal na SLM** (mura, mabilis) |
+| Mahirap na multi-hop na pangangatwiran sa hindi sensitibong data | **Cloud model** |
+| Lahat ng gawain, kapag may outage | **Lokal na SLM** (maayos na pagbaba ng kakayahan) |
 
-Ito ay kahalintulad ng ideya ng **model routing** mula sa Aralin 16 — pero isa sa mga "modelo" ay ang sarili mong makina. Ang matibay na disenyo ay bumabalik sa lokal kapag hindi available ang ulap, kaya ang agent ay bumabagsak nang maayos sa kalidad sa halip na total na pumalya.
+Sinasalamin nito ang konsepto ng **model routing** mula sa Aralin 16 — maliban na ang isa sa mga "model" ay ang sarili mong makina. Ang isang matatag na disenyo ay bumabalik sa lokal kapag hindi available ang cloud, kaya bumababa lamang ang kalidad ng agent sa halip na ganap itong pumalya.
 
 ```mermaid
 flowchart LR
-    Q[Kahilingan] --> S{Sensitibo o offline?}
-    S -->|oo| L[Lokal na SLM]
-    S -->|hindi| C{Kailangan ba ng malalim na pag-iisip?}
-    C -->|hindi| L
-    C -->|oo| Cloud[Modelong Cloud]
-    L --> Out[Tugon]
+    Q[Request] --> S{Sensitive or offline?}
+    S -->|yes| L[Local SLM]
+    S -->|no| C{Needs deep reasoning?}
+    C -->|no| L
+    C -->|yes| Cloud[Cloud model]
+    L --> Out[Response]
     Cloud --> Out
 ```
 
-## Hands-On Lab: Lokal na Engineering Assistant
+## Hands-On Lab: Isang Lokal na Engineering Assistant
 
-Buksan ang [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) at gawin ito. Gagawa ka ng isang **lokal na engineering assistant** na tumatakbo nang buo sa iyong workstation at puwedeng:
+Buksan ang [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) at sundin ang mga hakbang dito. Gagawa ka ng isang **lokal na engineering assistant** na ganap na tumatakbo sa iyong workstation at kayang:
 
 1. **Tumawag ng mga tool** — sa pamamagitan ng Qwen function calling gamit ang Foundry Local.
-2. **Gumawa ng lokal na file operations** — maglista at magbasa ng mga file sa isang project directory.
-3. **Mag-analisa ng code** — mag-ulat ng mga pangunahing sukatan sa isang source file.
-4. **Maghanap ng dokumentasyon** — lokal na RAG sa isang docs folder gamit ang Chroma.
-5. **Gumamit ng MCP** — kumonekta sa isang lokal na MCP server (na may maayos na pagskip kung wala).
+2. **Magsagawa ng mga lokal na file operation** — ilista at basahin ang mga file sa isang project directory.
+3. **Magsuri ng code** — mag-ulat ng mga batayang metric sa isang source file.
+4. **Maghanap sa dokumentasyon** — lokal na RAG sa isang docs folder gamit ang Chroma.
+5. **Gumamit ng MCP** — kumonekta sa isang lokal na MCP server (na may maayos na paglaktaw kung walang naka-configure).
 
-Walang ulap na inference ang ginagamit sa kahit anong punto.
+Walang cloud inference na ginagamit sa anumang yugto.
 
-### Gabay sa Pagsunod
+### Walkthrough
 
-Kumokonekta ang assistant sa Foundry Local sa pamamagitan ng OpenAI-compatible endpoint, kaya halos pareho lang ang code ng agent sa mga aralin sa ulap — ang nagbabago lang ay ang client:
+Kumokonekta ang assistant sa Foundry Local sa pamamagitan ng endpoint na compatible sa OpenAI, kaya halos kapareho ng sa mga cloud lesson ang agent code — ang client lamang ang nagbabago:
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -197,7 +197,7 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-Ang mga tool ay mga ordinaryong Python function na naka-scope sa isang project directory:
+Ang mga tool ay mga ordinaryong Python function na limitado sa isang project directory:
 
 ```python
 def read_file(path: str) -> str:
@@ -208,118 +208,117 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-Pansinin ang sandbox check — kahit sa lokal, ang tool na nagbabasa ng mga arbitrary path ay isang panganib. Pinananatili ng notebook na naka-scope ang bawat tool sa iisang project root.
+Pansinin ang sandbox check — kahit lokal, isang panganib ang tool na nagbabasa ng anumang path. Nililimitahan ng notebook ang bawat tool sa isang project root.
 
-## Pagsusulit sa Kaalaman
+## Pagsusuri ng Kaalaman
 
-Subukan ang iyong pag-unawa bago lumipat sa takdang-aralin.
+Subukan ang iyong pag-unawa bago magpatuloy sa takdang-aralin.
 
-**1. Magbigay ng dalawang kongkretong dahilan kung bakit patakbuhin ang agent nang lokal kaysa sa ulap.**
+**1. Magbigay ng dalawang kongkretong dahilan upang patakbuhin ang isang agent nang lokal sa halip na sa cloud.**
 
 <details>
 <summary>Sagot</summary>
 
-Bawat isa sa mga sumusunod: **pagkapribado** (hindi lumalabas sa makina ang code at datos), **gastos** (walang singil bawat token sa inference), at **offline capability** (gumagana kahit walang network — sa eroplano, secure na pasilidad, o panahon ng outage). Ang mga regulasyon o compliance na nagbabawal magpadala ng datos sa labas ng device ay karaniwang pwersa ng dahilan sa privacy.
+Alinman sa dalawa sa mga ito: **privacy** (hindi umaalis sa makina ang code at data), **gastos** (walang bayad kada token para sa inference), at **kakayahang gumana nang offline** (gumagana nang walang network — sa eroplano, sa isang secure na pasilidad, o kapag may outage). Ang mga limitasyon sa regulasyon/pagsunod na nagbabawal sa pagpapadala ng data palabas ng device ay karaniwang dahilan para sa privacy.
 </details>
 
-**2. Ano ang inirerekomendang pamamahagi ng gawain sa pagitan ng SLM at mga tool nito sa isang lokal na agent, at bakit?**
+**2. Ano ang inirerekomendang paghahati ng gawain sa pagitan ng isang SLM at ng mga tool nito sa isang lokal na agent, at bakit?**
 
 <details>
 <summary>Sagot</summary>
 
-Hayaan ang SLM ang **mag-orchestrate** (pagpili kung anong tool ang tatawagin at sa anong mga argumento) at hayaan ang mga **tool ang gumawa ng mabibigat na gawain** (pagbasa ng file, pagkuha ng docs, pagkalkula ng resulta). Malakas ang SLM sa mga hangganang desisyon tulad ng pagpili ng tool ngunit mahina sa malawak na kaalaman at mahahabang multi-hop na pagsusuri, kaya ang pagdepende sa mga tool ay nagpapalakas sa kanila.
+Hayaang **mag-orkestra** (magpasya kung aling tool ang tatawagin at kung anong mga argument ang gagamitin) ang SLM at hayaang **gawin ng mga tool ang mabibigat na gawain** (pagbasa ng mga file, pagkuha ng mga dokumento, pagkuwenta ng mga resulta). Mahusay ang mga SLM sa mga limitadong desisyon tulad ng pagpili ng tool ngunit mas mahina sa malawak na kaalaman at mahabang multi-hop na pangangatwiran, kaya ang pag-asa sa mga tool ay sumasamantala sa kanilang mga kalakasan.
 </details>
 
-**3. Ano ang nagpapahintulot na magamit muli ang cloud agent code gamit ang Foundry Local?**
+**3. Ano ang nagbibigay-daan upang magamit muli ang cloud agent code sa Foundry Local?**
 
 <details>
 <summary>Sagot</summary>
 
-Nag-eexpose ang Foundry Local ng isang **OpenAI-compatible HTTP endpoint**. Gumagana ang OpenAI SDK at Agent Framework's OpenAI client dito sa pamamagitan ng pagbabago lang ng `base_url` (at paggamit ng lokal na placeholder API key). Ang lahat ng iba pa tungkol sa code ng agent ay pareho pa rin.
+Nagbibigay ang Foundry Local ng isang **HTTP endpoint na compatible sa OpenAI**. Gumagana rito ang OpenAI SDK at ang OpenAI client ng Agent Framework sa pamamagitan lamang ng pagpapalit ng `base_url` (at paggamit ng lokal na placeholder API key). Nananatiling pareho ang lahat ng iba pa sa agent code.
 </details>
 
-**4. Bakit partikular na ginagamit ang Qwen function-calling model sa halip na alinmang SLM?**
+**4. Bakit partikular tayong gumagamit ng Qwen function-calling model sa halip na anumang SLM?**
 
 <details>
 <summary>Sagot</summary>
 
-Dahil ang isang agent ay kailangang makagawa ng maaasahan, maayos ang porma na **tool calls**. Maraming SLM ay kaya mag-chat ngunit naglalabas ng mali o hindi pare-parehong tool-call na mga istruktura. Ang mga Qwen model ay sinanay para sa function calling at palaging naglalabas ng consistent na tool call, na siyang nagpapagana sa isang lokal na chat model na maging isang lokal na agent.
+Dahil ang isang agent ay kailangang gumawa ng maaasahan at tama ang pagkakabuo na mga **tool call**. Maraming SLM ang kayang makipag-chat ngunit gumagawa ng mali ang pagkakabuo o hindi pare-parehong mga tool-call structure. Ang mga Qwen model ay sinanay para sa function calling at gumagawa ng pare-parehong mga tool call, na siyang nagpapabago sa isang lokal na chat model upang maging isang gumaganang lokal na agent.
 </details>
 
-**5. Sa lokal na RAG pipeline, alin sa mga bahagi ang tumatakbo sa makina?**
+**5. Sa lokal na RAG pipeline, aling mga bahagi ang tumatakbo sa makina?**
 
 <details>
 <summary>Sagot</summary>
 
-Lahat: ang embedding model, ang vector database (Chroma, sa disk), ang retrieval step, at ang SLM. Ang mga dokumento ay ini-embed nang lokal, iniimbak nang lokal, kinukuha nang lokal, at iniisipan ng lokal na modelo — walang komponente ang humahawak sa ulap.
+Lahat ng ito: ang embedding model, ang vector database (Chroma, sa disk), ang hakbang ng pagkuha, at ang SLM. Ginagawang embedding, iniimbak, at kinukuha nang lokal ang mga dokumento, at sinusuri ang mga ito ng isang lokal na model — walang bahaging gumagamit ng cloud.
 </details>
 
-**6. Ang isang lokal na MCP server ay tumatakbo sa iyong makina. Ibig sabihin ba nito na awtomatikong ligtas ito? Anong pag-iingat ang dapat mong gawin?**
+**6. Ang isang lokal na MCP server ay tumatakbo sa iyong makina. Awtomatiko ba itong ligtas dahil doon? Anong pag-iingat ang dapat mo pa ring gawin?**
 
 <details>
 <summary>Sagot</summary>
 
-Hindi. Ang isang lokal na MCP server ay tumatakbo gamit ang permiso ng iyong user, kaya kaya nitong pasukin kahit anong kaya mong pasukin. Limitahan ito sa kung ano ang kailangan (halimbawa, iisang project directory lang sa halip na buong home folder mo) at ituring ang outputs nito bilang inputs na dapat suriin bago aksyunan.
+Hindi. Tumatakbo ang isang lokal na MCP server gamit ang mga pahintulot ng iyong user, kaya maaari nitong galawin ang anumang maaari mong galawin. Limitahan ito sa kailangan nito (halimbawa, isang project directory sa halip na ang iyong buong home folder) at ituring ang mga output nito bilang mga input na kailangang i-validate bago gamitin.
 </details>
 
-**7. Ilahad ang isang makatwirang hybrid routing rule na kasama ang lokal na modelo.**
+**7. Ilarawan ang isang makatwirang hybrid routing rule na may kasamang lokal na model.**
 
 <details>
 <summary>Sagot</summary>
 
-I-route ang sensitibo o offline na mga kahilingan sa lokal na SLM; i-route ang simpleng hangganang gawain sa lokal na SLM para sa bilis at gastos; i-route ang mahirap na multi-hop na reasoning sa hindi sensitibong data sa ulap na modelo; at bumalik sa lokal na SLM kung hindi available ang ulap upang ang agent ay bumagsak nang maayos sa kalidad imbis na pumalya nang tuluyan. Ito ang model routing (Aralin 16) kung saan ang lokal na makina ay isa sa mga modelo.
+Iruta ang sensitibo o offline na mga request sa lokal na SLM; iruta ang mga simple at limitadong gawain sa lokal na SLM para sa bilis at mababang gastos; iruta ang mahirap na multi-hop na pangangatwiran sa hindi sensitibong data sa isang cloud model; at bumalik sa lokal na SLM kung hindi available ang cloud upang maayos na bumaba ang kakayahan ng agent sa halip na pumalya. Ito ay model routing (Aralin 16) na ang lokal na makina ay isa sa mga model.
 </details>
 
-**8. Ano ang realistic na minimum na RAM para patakbuhin ang lokal na agent sa araling ito, at ano ang nakukuha mo kapag mas marami ang RAM?**
+**8. Ano ang makatotohanang minimum na RAM para patakbuhin ang lokal na agent sa araling ito, at ano ang pakinabang ng mas malaking RAM?**
 
 <details>
 <summary>Sagot</summary>
 
-Mga humigit-kumulang **8 GB** ang realistic na minimum; mas kumportable ang 16 GB pataas. Mas maraming RAM ay nagbibigay-daan na patakbuhin ang mas malalaki, mas may kakayahang mga modelo at panatilihin ang mas maraming konteksto sa memorya. Ang GPU o NPU ay nagpapabilis ng inference ngunit hindi kinakailangan — pinipili ng Foundry Local ang CPU build kapag walang accelerator.
+Humigit-kumulang **8 GB** ang makatotohanang minimum; komportable ang 16 GB pataas. Sa mas malaking RAM, maaari kang magpatakbo ng mas malalaki at mas mahuhusay na model at magpanatili ng mas maraming konteksto sa memory. Pinapabilis ng GPU o NPU ang inference ngunit hindi ito kinakailangan — pumipili ang Foundry Local ng CPU build kapag walang available na accelerator.
 </details>
 
 ## Takdang-Aralin
 
-Palawakin ang lokal na engineering assistant sa isang **lokal na tagasuri ng dokumentasyon** para sa isang maliit na proyekto na pipiliin mo (maaaring gamitin ang isa sa mga lesson folder ng repo kung nais mo).
+Palawakin ang lokal na engineering assistant upang maging isang **lokal na tagasuri ng dokumentasyon** para sa isang maliit na proyektong gusto mo (maaari mong gamitin ang isa sa mga lesson folder ng repo na ito).
 
-Ang iyong isusumite ay dapat:
+Dapat gawin ng iyong isusumite ang mga sumusunod:
 
-1. **I-index ang isang totoong docs/code folder** sa Chroma (hindi bababa sa limang file).
-2. **Magdagdag ng `find_todos` tool** na nag-scan sa proyekto para sa mga `TODO`/`FIXME` na comment at ibalik ang mga ito kasama ang file at line number — panatilihin ang parehong sandbox check gaya ng sa `read_file`.
+1. **Mag-index ng isang aktuwal na docs/code folder** sa Chroma (hindi bababa sa limang file).
+2. **Magdagdag ng `find_todos` tool** na mag-i-scan sa proyekto para sa mga komentong `TODO`/`FIXME` at ibabalik ang mga ito kasama ang file at numero ng linya — habang pinananatili ang parehong sandbox check gaya ng `read_file`.
+3. **Magtanong sa agent ng tatlong tanong** na mag-uutos dito na pagsamahin ang mga tool: isang purong tanong sa RAG, isang nangangailangan ng pagbasa sa isang partikular na file, at isang nangangailangan ng paghahanap ng mga TODO.
+4. **Sukatin ito**: orasan ang bawat isa sa tatlong tugon at itala ang mga ito sa isang markdown cell. Magkomento kung katanggap-tanggap ang latency para sa nilalayong workflow mo.
 
-3. **Magtanong ng tatlong katanungan sa ahente** na pumipilit dito na pagsamahin ang mga kagamitan: isang purong RAG na tanong, isang nangangailangan ng pagbabasa ng isang partikular na file, at isang nangangailangan ng paghahanap ng mga TODO.
-4. **Sukatin ito**: sukatin ang bawat isa sa tatlong sagot at itala ito sa isang markdown cell. Magkomento kung ang latency ay katanggap-tanggap para sa iyong inaasahang daloy ng trabaho.
-
-Pagkatapos ay sumulat ng isang maikling talata tungkol sa **ano ang iyong ililipat sa cloud at ano ang iyong panatilihin lokal** para sa tagasuri na ito, at bakit. Ikaw ay susuriin kung ang mga lokal na bahagi ay tama ang pagkakakonekta at kung ang iyong hybrid na pangangatwiran ay matibay — hindi sa kalidad ng modelo.
+Pagkatapos ay sumulat ng maikling talata tungkol sa **kung ano ang ililipat mo sa cloud at kung ano ang pananatilihin mong lokal** para sa reviewer na ito, at kung bakit. Susukatin ka batay sa kung tama ang pagkakakabit ng mga lokal na bahagi at kung matibay ang hybrid na pangangatwiran mo — hindi batay sa kalidad ng modelo.
 
 ## Buod
 
-Sa araling ito nagtayo ka ng isang ahente na tumatakbo nang ganap sa iyong sariling makina:
+Sa araling ito, bumuo ka ng agent na tumatakbo nang buo sa sarili mong makina:
 
-- **Ang SLMs** ay nagpapalit ng lawak para sa privacy, halaga, at offline na operasyon — at nangingibabaw kapag sila ay **nagsasaayos ng mga kagamitan** kaysa buo nilang dalhin ang lahat ng kaalaman.
-- **Ang Foundry Local** ay nagsisilbi ng mga modelo sa device sa likod ng isang **OpenAI-compatible endpoint**, kaya ang iyong cloud agent code ay naililipat sa isang linya lang ng pagbabago.
-- **Ang mga Qwen function-calling models** ay nagpapagana ng maaasahang lokal na pagtawag sa kagamitan — kaya nagiging posible ang mga lokal na *agents*.
-- **Ang Local RAG** (Chroma) at **lokal na MCP** ay nagbibigay kakayahan sa ahente nang hindi umaalis sa makina.
-- **Hybrid patterns** ay nagpapahintulot sa iyo na mag-route base sa sensitivity at kahirapan, na may lokal bilang isang magalang na fallback.
+- **Ipinagpapalit ng mga SLM** ang lawak ng kakayahan kapalit ng privacy, gastos, at offline na operasyon — at pinakamabisa ang mga ito kapag **nag-oorkestrate ng mga tool** sa halip na sila mismo ang magtaglay ng lahat ng kaalaman.
+- Nagbibigay ang **Foundry Local** ng mga modelo sa mismong device sa likod ng isang **endpoint na tugma sa OpenAI**, kaya maililipat ang code ng cloud agent mo sa pamamagitan ng isang linyang pagbabago.
+- Ginagawang posible ng **mga modelo ng Qwen na tumatawag ng function** ang maaasahang pagtawag ng mga lokal na tool — at samakatuwid, ang mga lokal na *agent*.
+- Nagbibigay ang **lokal na RAG** (Chroma) at **lokal na MCP** ng mga kakayahan sa agent nang hindi umaalis sa makina.
+- Hinahayaan ka ng **mga hybrid na pattern** na magruta batay sa pagiging sensitibo at hirap, habang nagsisilbing maayos na fallback ang lokal na opsyon.
 
-Naitapos nito ang deployment arc: Ang Aralin 16 ay nagpalawak ng mga ahente papunta sa Microsoft Foundry, at ang araling ito ay nagpaliit sa kanila patungo sa isang workstation. Ang susunod na aralin ay tumutok sa pagpapanatiling ligtas ang mga deployed agents.
+Kinukumpleto nito ang takbo ng deployment: pinalawak ng Aralin 16 ang mga agent hanggang Microsoft Foundry, at pinaliit naman ng araling ito ang mga ito upang tumakbo sa iisang workstation. Tatalakayin sa susunod na aralin ang pagpapanatiling ligtas ng mga na-deploy na agent.
 
-## Karagdagang Mga Sanggunian
+## Karagdagang Sanggunian
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Microsoft Foundry Local documentation</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry documentation</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Dokumentasyon ng Microsoft Foundry Local</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentasyon ng Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen function calling documentation</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Dokumentasyon ng pagtawag ng function ng Qwen</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 - <a href="https://docs.trychroma.com/" target="_blank">Chroma vector database</a>
 
 ## Nakaraang Aralin
 
-[Deploying Scalable Agents](../16-deploying-scalable-agents/README.md)
+[Pag-deploy ng mga Nasusukat na Agent](../16-deploying-scalable-agents/README.md)
 
 ## Susunod na Aralin
 
-[Securing AI Agents](../18-securing-ai-agents/README.md)
+[Pag-secure ng mga AI Agent](../18-securing-ai-agents/README.md)
 
 ---
 

@@ -1,274 +1,249 @@
-# Xây dựng Hệ thống Giao tiếp Tác nhân với Tác nhân bằng MCP
+# Xây dựng hệ thống giao tiếp tác tử-với-tác tử bằng MCP
 
-> Tóm tắt - Bạn có thể xây dựng giao tiếp Agent2Agent trên MCP không? Có thể!
+> Ví dụ này sử dụng MCP Python SDK 2.3.0 để minh họa Streamable HTTP, cập nhật tiến độ, yêu cầu người dùng cung cấp thông tin và kho sự kiện trong bộ nhớ. Ví dụ không lưu các phiên máy khách qua những lần khởi động lại tiến trình. Không sử dụng lấy mẫu do máy chủ khởi tạo; hãy kết nối trực tiếp với nhà cung cấp mô hình khi máy chủ cần nội dung do mô hình tạo ra.
 
-MCP đã phát triển vượt xa mục tiêu ban đầu của nó là "cung cấp ngữ cảnh cho LLM". Với những cải tiến gần đây bao gồm [luồng có thể tiếp tục](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [gợi ý](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [lấy mẫu](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling), và thông báo ([tiến trình](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) và [tài nguyên](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), MCP hiện cung cấp một nền tảng vững chắc để xây dựng các hệ thống giao tiếp phức tạp giữa các tác nhân.
+MCP cung cấp một phương thức tiêu chuẩn để các máy chủ kết nối với công cụ và dữ liệu. Ví dụ này tập trung vào các mẫu SDK hiện tại cho Streamable HTTP, thông báo tiến độ và yêu cầu người dùng cung cấp thông tin. Để xem hướng dẫn tích hợp Agent Framework hiện tại, hãy tham khảo [hướng dẫn di chuyển MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-## Nhận thức Sai lầm về Tác nhân/Công cụ
+Máy khách độc lập sử dụng `ClientSession` để minh họa trực tiếp các lệnh gọi lại tiến độ và yêu cầu người dùng cung cấp thông tin ở cấp giao thức. Cách này khác với việc đưa một phiên cấp thấp vào công cụ MCP của Agent Framework; đối với các công cụ MCP do framework quản lý, hãy sử dụng vòng đời cấp cao `mcp.Client` được mô tả trong hướng dẫn di chuyển.
 
-Khi nhiều nhà phát triển khám phá các công cụ với hành vi tác nhân (chạy trong thời gian dài, có thể yêu cầu đầu vào bổ sung giữa chừng, v.v.), một nhận thức phổ biến là MCP không phù hợp chủ yếu vì các ví dụ ban đầu về công cụ của nó tập trung vào các mẫu yêu cầu-phản hồi đơn giản.
+## Quan niệm sai lầm về tác tử/công cụ
 
-Quan điểm này đã lỗi thời. Đặc tả MCP đã được cải tiến đáng kể trong vài tháng qua với các khả năng lấp đầy khoảng trống để xây dựng hành vi tác nhân chạy lâu dài:
+Khi ngày càng nhiều nhà phát triển tìm hiểu các công cụ có hành vi kiểu tác tử (chạy trong thời gian dài, có thể cần thêm thông tin đầu vào giữa chừng khi thực thi, v.v.), một quan niệm sai lầm phổ biến là MCP không phù hợp, chủ yếu vì các ví dụ ban đầu về thành phần nguyên thủy công cụ của MCP tập trung vào các mẫu yêu cầu-phản hồi đơn giản.
 
-- **Phát trực tuyến & Kết quả phần**: Cập nhật tiến trình theo thời gian thực trong khi thực thi
-- **Khả năng tiếp tục**: Khách hàng có thể kết nối lại và tiếp tục sau khi mất kết nối
-- **Độ bền**: Kết quả tồn tại qua các lần khởi động lại máy chủ (ví dụ, qua các liên kết tài nguyên)
-- **Đa lượt**: Nhập tương tác giữa chừng qua gợi ý và lấy mẫu
+Công cụ MCP có thể hỗ trợ hành vi tác tử chạy lâu khi máy chủ và máy khách triển khai các tính năng giao thức liên quan:
 
-Các tính năng này có thể được kết hợp để cho phép các ứng dụng tác nhân phức tạp và đa tác nhân, tất cả được triển khai trên giao thức MCP.
+- **Luồng dữ liệu và kết quả từng phần**: Cập nhật tiến độ theo thời gian thực trong quá trình thực thi
+- **Phát lại sự kiện**: Máy chủ có thể cung cấp một kho sự kiện cho các luồng kết nối lại được hỗ trợ; kho trong ví dụ này nằm trong bộ nhớ và không bền vững.
+- **Tính bền vững**: Tài nguyên bền vững có thể lưu giữ trạng thái tác vụ qua các lần khởi động lại máy chủ khi được hỗ trợ bởi bộ nhớ lưu trữ bền vững.
+- **Nhiều lượt**: Tính năng yêu cầu người dùng cung cấp thông tin cho phép máy chủ yêu cầu con người nhập dữ liệu. Đối với nội dung do mô hình tạo ra, hãy gọi trực tiếp nhà cung cấp thay vì bắt đầu tích hợp lấy mẫu do máy chủ khởi tạo.
 
-Để tham khảo, chúng ta sẽ gọi một tác nhân là một "công cụ" có sẵn trên máy chủ MCP. Điều này ngụ ý tồn tại một ứng dụng chủ mà triển khai một khách hàng MCP thiết lập một phiên với máy chủ MCP và có thể gọi tác nhân đó.
+Có thể kết hợp những tính năng này để hỗ trợ các ứng dụng tác tử phức tạp và đa tác tử, tất cả đều được triển khai trên giao thức MCP.
 
-## Điều gì làm cho Công cụ MCP trở nên "Tác nhân"?
+Để tiện tham khảo, chúng ta sẽ gọi một tác tử là một "công cụ" có sẵn trên máy chủ MCP. Điều này hàm ý sự tồn tại của một ứng dụng máy chủ triển khai máy khách MCP, thiết lập phiên với máy chủ MCP và có thể gọi tác tử.
 
-Trước khi đi sâu vào triển khai, hãy xác định những khả năng hạ tầng cần thiết để hỗ trợ các tác nhân chạy lâu dài.
+## Điều gì khiến một công cụ MCP có tính "tác tử"?
 
-> Chúng ta sẽ định nghĩa một tác nhân là một thực thể có thể hoạt động tự chủ trong khoảng thời gian dài, có khả năng xử lý các nhiệm vụ phức tạp có thể cần nhiều tương tác hoặc điều chỉnh dựa trên phản hồi thời gian thực.
+Trước khi đi sâu vào cách triển khai, hãy xác định những khả năng hạ tầng cần thiết để hỗ trợ các tác tử chạy lâu.
 
-### 1. Phát trực tuyến & Kết quả phần
+> Chúng ta sẽ định nghĩa tác tử là một thực thể có thể hoạt động tự chủ trong thời gian dài, có khả năng xử lý các tác vụ phức tạp vốn có thể cần nhiều lượt tương tác hoặc điều chỉnh dựa trên phản hồi theo thời gian thực.
 
-Các mẫu yêu cầu-phản hồi truyền thống không hiệu quả cho các nhiệm vụ chạy lâu dài. Các tác nhân cần cung cấp:
+### 1. Luồng dữ liệu và kết quả từng phần
 
-- Cập nhật tiến trình theo thời gian thực
+Các mẫu yêu cầu-phản hồi truyền thống không phù hợp với tác vụ chạy lâu. Tác tử cần cung cấp:
+
+- Cập nhật tiến độ theo thời gian thực
 - Kết quả trung gian
 
-**Hỗ trợ MCP**: Thông báo cập nhật tài nguyên cho phép phát trực tuyến kết quả phần, mặc dù điều này đòi hỏi thiết kế cẩn thận để tránh xung đột với mô hình yêu cầu/phản hồi 1:1 của JSON-RPC.
+**Hỗ trợ của MCP**: Thông báo cập nhật tài nguyên cho phép truyền luồng kết quả từng phần, tuy nhiên cần thiết kế cẩn thận để tránh xung đột với mô hình yêu cầu/phản hồi 1:1 của JSON-RPC.
 
-| Tính năng                 | Trường hợp sử dụng                                                                                                                                                | Hỗ trợ MCP                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Cập nhật tiến trình thời gian thực | Người dùng yêu cầu nhiệm vụ di cư mã nguồn. Tác nhân phát trực tuyến tiến trình: "10% - Phân tích phụ thuộc... 25% - Chuyển đổi file TypeScript... 50% - Cập nhật import..." | ✅ Thông báo tiến trình                                                                     |
-| Kết quả phần             | Nhiệm vụ "Tạo một cuốn sách" phát trực tuyến kết quả phần, ví dụ: 1) Phác thảo cốt truyện, 2) Danh sách chương, 3) Mỗi chương khi hoàn thành. Chủ có thể kiểm tra, hủy hoặc chuyển hướng bất kỳ lúc nào. | ✅ Thông báo có thể "mở rộng" để bao gồm kết quả phần xem các đề xuất trong PR 383, 776       |
+| Tính năng                    | Trường hợp sử dụng                                                                                                                                                              | Hỗ trợ của MCP                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Cập nhật tiến độ theo thời gian thực | Người dùng yêu cầu tác vụ di chuyển cơ sở mã. Tác tử truyền luồng tiến độ: "10% - Đang phân tích các phần phụ thuộc... 25% - Đang chuyển đổi các tệp TypeScript... 50% - Đang cập nhật các lệnh nhập..."          | ✅ Thông báo tiến độ                                                                  |
+| Kết quả từng phần            | Tác vụ "Tạo một cuốn sách" truyền luồng kết quả từng phần, ví dụ: 1) Dàn ý cốt truyện, 2) Danh sách chương, 3) Từng chương sau khi hoàn thành. Máy chủ có thể kiểm tra, hủy hoặc định hướng lại ở bất kỳ giai đoạn nào. | ✅ Có thể "mở rộng" thông báo để bao gồm kết quả từng phần; xem các đề xuất trong PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Hình 1:</strong> Sơ đồ này minh họa cách một tác nhân MCP phát trực tuyến cập nhật tiến trình thời gian thực và kết quả phần cho ứng dụng chủ trong quá trình thực hiện nhiệm vụ dài hạn, cho phép người dùng theo dõi tiến trình thực hiện ngay lập tức.
+<strong>Hình 1:</strong> Sơ đồ này minh họa cách một tác tử MCP truyền luồng cập nhật tiến độ theo thời gian thực và kết quả từng phần đến ứng dụng máy chủ trong khi thực hiện tác vụ chạy lâu, giúp người dùng theo dõi quá trình thực thi theo thời gian thực.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Ứng dụng máy chủ<br/>(Khách hàng MCP)
-    participant Server as Máy chủ MCP<br/>(Công cụ tác nhân)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Bắt đầu nhiệm vụ dài
-    Host->>Server: Gọi agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop Cập nhật tiến độ
-        Server-->>Host: Tiến độ + kết quả một phần
-        Host-->>User: Cập nhật luồng
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ Kết quả cuối cùng
-    Host-->>User: Hoàn thành
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
-### 2. Khả năng Tiếp tục
+### 2. Khả năng tiếp tục
 
-Các tác nhân phải xử lý gián đoạn mạng một cách mượt mà:
+Tác tử phải xử lý ổn thỏa các gián đoạn mạng:
 
-- Kết nối lại sau khi (khách hàng) bị ngắt kết nối
-- Tiếp tục từ nơi đã dừng lại (phân phối lại thông điệp)
+- Kết nối lại sau khi máy khách ngắt kết nối
+- Tiếp tục từ nơi đã dừng lại (gửi lại thông điệp)
 
-**Hỗ trợ MCP**: Giao thức StreamableHTTP của MCP hiện nay hỗ trợ tiếp tục phiên và phân phối lại thông điệp với ID phiên và ID sự kiện cuối cùng. Lưu ý quan trọng là máy chủ phải triển khai một Kho Sự kiện cho phép phát lại sự kiện khi khách hàng kết nối lại.  
-Lưu ý rằng có một đề xuất cộng đồng (PR #975) đang khám phá luồng có thể tiếp tục độc lập với giao thức truyền tải.
+**Hỗ trợ của MCP**: Streamable HTTP có thể phát lại các sự kiện đã lưu khi máy chủ cung cấp kho sự kiện. `SimpleEventStore` của kho mã này nằm trong bộ nhớ, vì vậy nội dung sẽ mất khi máy chủ dừng. Các ví dụ máy khách SDK 2.x ở đây bao quát các kết nối đang hoạt động; chúng không lưu mã định danh phiên máy khách hoặc tiếp tục tiến trình máy khách sau khi khởi động lại.
 
-| Tính năng       | Trường hợp sử dụng                                                                                                                                           | Hỗ trợ MCP                                                               |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| Khả năng Tiếp tục | Khách hàng bị ngắt kết nối trong khi thực hiện tác vụ dài. Khi kết nối lại, phiên được tiếp tục với các sự kiện bị bỏ lỡ được phát lại, tiếp tục liền mạch từ nơi đã dừng. | ✅ Giao thức StreamableHTTP với ID phiên, phát lại sự kiện và Kho Sự kiện |
+| Tính năng      | Trường hợp sử dụng                                                                                                                                                   | Hỗ trợ của MCP                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Phát lại sự kiện | Máy khách kết nối lại trong khi máy chủ vẫn đang chạy và yêu cầu các sự kiện sau mã định danh sự kiện đã lưu. | ✅ Streamable HTTP có thể phát lại sự kiện khi đã cấu hình kho sự kiện; ví dụ này dùng bộ nhớ trong. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Hình 2:</strong> Sơ đồ này cho thấy cách giao thức StreamableHTTP của MCP và kho sự kiện cho phép tiếp tục phiên mượt mà: nếu khách hàng ngắt kết nối, nó có thể kết nối lại và phát lại các sự kiện bị bỏ lỡ, tiếp tục tác vụ mà không mất tiến trình.
+<strong>Hình 2:</strong> Sơ đồ này cho thấy mẫu phát lại sự kiện phía máy chủ. Kho lưu trữ trong bộ nhớ của ví dụ không tồn tại sau khi máy chủ khởi động lại, và máy khách không lưu trạng thái phiên.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Ứng dụng chủ<br/>(Khách hàng MCP)
-    participant Server as Máy chủ MCP<br/>(Công cụ đại lý)
-    participant Store as Kho sự kiện
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: Bắt đầu nhiệm vụ
-    Host->>Server: Gọi công cụ [phiên: abc123]
-    Server->>Store: Lưu sự kiện
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 Mất kết nối
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: Kết nối lại [phiên: abc123]
-    Store-->>Server: Phát lại sự kiện
-    Server-->>Host: Bắt kịp + tiếp tục
-    Host-->>User: ✅ Hoàn thành
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
-### 3. Độ bền
+### 3. Tính bền vững
 
-Các tác nhân chạy lâu dài cần trạng thái tồn tại:
+Tác tử chạy lâu cần trạng thái bền vững:
 
-- Kết quả tồn tại qua các lần khởi động lại máy chủ
-- Trạng thái có thể được truy xuất ngoài băng thông (out-of-band)
-- Theo dõi tiến trình qua các phiên
+- Kết quả vẫn còn sau khi máy chủ khởi động lại
+- Có thể truy xuất trạng thái từ bên ngoài
+- Theo dõi tiến độ qua các phiên
 
-**Hỗ trợ MCP**: MCP hiện hỗ trợ kiểu trả về liên kết tài nguyên cho các cuộc gọi công cụ. Hiện nay, một mẫu phổ biến là thiết kế công cụ tạo một tài nguyên và trả về ngay một liên kết tài nguyên. Công cụ có thể tiếp tục xử lý tác vụ ở nền và cập nhật tài nguyên. Khách hàng có thể chọn truy vấn trạng thái tài nguyên để nhận kết quả phần hoặc đầy đủ (dựa trên các cập nhật tài nguyên mà máy chủ cung cấp) hoặc đăng ký nhận thông báo cập nhật từ tài nguyên.
+**Hỗ trợ của MCP**: MCP hiện hỗ trợ kiểu trả về Resource link cho các lệnh gọi công cụ. Hiện nay, một mẫu khả thi là thiết kế công cụ tạo tài nguyên rồi lập tức trả về liên kết tài nguyên. Công cụ có thể tiếp tục xử lý tác vụ trong nền và cập nhật tài nguyên. Khi đó, máy khách có thể chọn thăm dò trạng thái của tài nguyên này để nhận kết quả từng phần hoặc toàn bộ (tùy thuộc vào các bản cập nhật tài nguyên mà máy chủ cung cấp), hoặc đăng ký nhận thông báo cập nhật tài nguyên.
 
-Một hạn chế ở đây là việc truy vấn tài nguyên hoặc đăng ký nhận cập nhật có thể tiêu tốn tài nguyên với các tác động ở quy mô lớn. Có một đề xuất cộng đồng mở (bao gồm #992) khám phá khả năng bao gồm webhook hoặc trigger mà máy chủ có thể gọi để thông báo cho khách hàng/ứng dụng chủ về các cập nhật.
+Một hạn chế ở đây là việc thăm dò tài nguyên hoặc đăng ký nhận cập nhật có thể tiêu tốn tài nguyên, gây ảnh hưởng khi mở rộng quy mô. Có một đề xuất cộng đồng đang được thảo luận (bao gồm #992), xem xét khả năng bổ sung webhook hoặc trình kích hoạt để máy chủ có thể gọi và thông báo cho ứng dụng máy khách/máy chủ về các cập nhật.
 
-| Tính năng  | Trường hợp sử dụng                                                                                                                               | Hỗ trợ MCP                                                      |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Độ bền     | Máy chủ bị sự cố trong quá trình di cư dữ liệu. Kết quả và tiến trình tồn tại qua lần khởi động lại, khách hàng có thể kiểm tra trạng thái và tiếp tục từ tài nguyên tồn tại. | ✅ Liên kết tài nguyên với lưu trữ bền và thông báo trạng thái     |
+| Tính năng    | Trường hợp sử dụng                                                                                                                                        | Hỗ trợ của MCP                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Tính bền vững | Máy chủ gặp sự cố trong lúc di chuyển dữ liệu. Kết quả và tiến độ vẫn được giữ lại sau khi khởi động lại; máy khách có thể kiểm tra trạng thái và tiếp tục từ tài nguyên bền vững. | ✅ Liên kết tài nguyên với bộ nhớ lưu trữ bền vững và thông báo trạng thái |
 
-Hiện nay, một mẫu phổ biến là thiết kế công cụ tạo tài nguyên và trả về ngay liên kết tài nguyên. Công cụ có thể ở nền giải quyết tác vụ, phát đi thông báo tài nguyên làm cập nhật tiến trình hoặc bao gồm kết quả phần, và cập nhật nội dung trong tài nguyên khi cần.
+Hiện nay, một mẫu phổ biến là thiết kế công cụ tạo tài nguyên rồi lập tức trả về liên kết tài nguyên. Công cụ có thể xử lý tác vụ trong nền, gửi thông báo tài nguyên dùng làm cập nhật tiến độ hoặc chứa kết quả từng phần, rồi cập nhật nội dung trong tài nguyên khi cần.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Hình 3:</strong> Sơ đồ này minh họa cách các tác nhân MCP sử dụng tài nguyên tồn tại và thông báo trạng thái để đảm bảo các tác vụ chạy dài tồn tại qua các lần khởi động lại máy chủ, cho phép khách hàng kiểm tra tiến trình và lấy kết quả ngay cả sau khi có sự cố.
+<strong>Hình 3:</strong> Sơ đồ này minh họa cách các tác tử MCP sử dụng tài nguyên bền vững và thông báo trạng thái để đảm bảo các tác vụ chạy lâu vẫn tồn tại sau khi máy chủ khởi động lại, cho phép máy khách kiểm tra tiến độ và truy xuất kết quả ngay cả sau sự cố.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Ứng dụng chủ<br/>(Khách hàng MCP)
-    participant Server as Máy chủ MCP<br/>(Công cụ đại lý)
-    participant DB as Lưu trữ lâu dài
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
 
-    User->>Host: Bắt đầu nhiệm vụ
-    Host->>Server: Gọi công cụ
-    Server->>DB: Tạo tài nguyên + cập nhật
-    Server-->>Host: 🔗 Liên kết tài nguyên
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 Khởi động lại máy chủ
+    Note over Server: 💥 Server restart
 
-    User->>Host: Kiểm tra trạng thái
-    Host->>Server: Lấy tài nguyên
-    Server->>DB: Tải trạng thái
-    Server-->>Host: Tiến trình hiện tại
-    Server->>DB: Hoàn thành + thông báo
-    Host-->>User: ✅ Hoàn tất
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
-### 4. Tương Tác Đa Lượt
+### 4. Tương tác nhiều lượt
 
-Các tác nhân thường cần đầu vào bổ sung giữa chừng:
+Tác tử thường cần thêm thông tin đầu vào giữa chừng khi thực thi:
 
-- Làm rõ hoặc phê duyệt của con người
+- Yêu cầu con người làm rõ hoặc phê duyệt
 - Hỗ trợ AI cho các quyết định phức tạp
-- Điều chỉnh tham số động
+- Điều chỉnh tham số linh hoạt
 
-**Hỗ trợ MCP**: Được hỗ trợ đầy đủ qua lấy mẫu (để lấy đầu vào AI) và gợi ý (để lấy đầu vào con người).
+**Hỗ trợ của MCP**: Tính năng yêu cầu người dùng cung cấp thông tin hỗ trợ việc nhập dữ liệu từ con người. Hướng dẫn di chuyển Agent Framework không còn khuyến nghị các tích hợp lấy mẫu do máy chủ khởi tạo mới; hãy gọi trực tiếp nhà cung cấp mô hình từ máy chủ khi cần nội dung do AI tạo ra.
 
-| Tính năng              | Trường hợp sử dụng                                                                                                                        | Hỗ trợ MCP                                             |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Tương tác đa lượt      | Đại lý đặt chuyến du lịch yêu cầu xác nhận giá từ người dùng, rồi yêu cầu AI tóm tắt dữ liệu du lịch trước khi hoàn tất giao dịch đặt chỗ. | ✅ Gợi ý cho đầu vào con người, lấy mẫu cho đầu vào AI  |
+| Tính năng                 | Trường hợp sử dụng                                                                                                                                     | Hỗ trợ của MCP                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Tương tác nhiều lượt | Tác tử đặt vé du lịch yêu cầu người dùng xác nhận giá trước khi hoàn tất giao dịch đặt vé. | ✅ Tính năng yêu cầu người dùng cung cấp thông tin |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Hình 4:</strong> Sơ đồ này mô tả cách các tác nhân MCP có thể tương tác để gợi ý đầu vào con người hoặc yêu cầu hỗ trợ AI giữa chừng, hỗ trợ các quy trình làm việc đa lượt phức tạp như xác nhận và ra quyết định động.
+<strong>Hình 4:</strong> Sơ đồ này mô tả cách máy chủ MCP có thể yêu cầu người dùng nhập thông tin giữa chừng khi thực thi; các lệnh gọi mô hình vẫn thuộc trách nhiệm của ứng dụng/nhà cung cấp.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Ứng dụng chính<br/>(Khách MCP)
-    participant Server as Máy chủ MCP<br/>(Công cụ đại lý)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Đặt vé máy bay
-    Host->>Server: Gọi đại lý du lịch
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
 
-    Server->>Host: Khai thác: "Xác nhận $500?"
-    Note over Host: Phản hồi khai thác (nếu có)
-    Host->>User: 💰 Xác nhận giá?
-    User->>Host: "Có"
-    Host->>Server: Đã xác nhận
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
 
-    Server->>Host: Lấy mẫu: "Tóm tắt dữ liệu"
-    Note over Host: Phản hồi AI (nếu có)
-    Host->>Server: Báo cáo tóm tắt
-
-    Server->>Host: ✅ Vé máy bay đã được đặt
+    Server->>Host: ✅ Flight booked
 ```
 
-## Triển khai Tác nhân Chạy dài trên MCP - Tổng quan mã nguồn
+## Triển khai tác tử chạy lâu trên MCP - Tổng quan mã
 
-Trong bài viết này, chúng tôi cung cấp một [kho mã nguồn](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) chứa triển khai đầy đủ các tác nhân chạy dài sử dụng SDK Python MCP với giao thức StreamableHTTP cho tiếp tục phiên và phân phối lại thông điệp. Triển khai này minh họa cách các khả năng MCP được kết hợp để tạo ra hành vi giống tác nhân tinh vi.
+Ví dụ này sử dụng MCP Python SDK 2.3.0 với Streamable HTTP. Ví dụ minh họa thông báo tiến độ và yêu cầu người dùng cung cấp thông tin; máy chủ cũng có kho sự kiện trong bộ nhớ để minh họa việc phát lại sự kiện. Máy khách tương tác không lưu mã định danh phiên hoặc tiếp tục sau khi tiến trình khởi động lại.
 
-Cụ thể, chúng tôi triển khai một máy chủ với hai công cụ tác nhân chính:
+Cụ thể, chúng ta triển khai một máy chủ với hai công cụ tác tử chính:
 
-- **Đại lý Du lịch** - Mô phỏng dịch vụ đặt chuyến du lịch với xác nhận giá thông qua gợi ý
-- **Đại lý Nghiên cứu** - Thực hiện các tác vụ nghiên cứu với tóm tắt hỗ trợ AI qua lấy mẫu
+- **Tác tử Du lịch** - Mô phỏng dịch vụ đặt vé du lịch với xác nhận giá thông qua tính năng yêu cầu người dùng cung cấp thông tin
+- **Tác tử Nghiên cứu** - Mô phỏng quy trình nghiên cứu và thông báo rằng nó không truy vấn nguồn hoặc mô hình nào
 
-Cả hai tác nhân đều trình diễn cập nhật tiến trình thời gian thực, xác nhận tương tác, và khả năng tiếp tục phiên đầy đủ.
+Cả hai công cụ đều minh họa cập nhật tiến độ. Công cụ du lịch cũng yêu cầu người dùng xác nhận thông qua tính năng yêu cầu người dùng cung cấp thông tin. Công cụ nghiên cứu chủ động không sử dụng lấy mẫu do máy chủ khởi tạo; máy chủ dùng trong môi trường sản xuất nên gọi trực tiếp nhà cung cấp mô hình của mình.
 
-### Các Khái niệm triển khai chính
+### Các khái niệm triển khai chính
 
-Các phần dưới đây trình bày triển khai tác nhân phía máy chủ và xử lý ở phía ứng dụng chủ cho từng khả năng:
+Các phần sau trình bày cách triển khai tác tử phía máy chủ và cách xử lý phía máy khách/máy chủ cho từng khả năng:
 
-#### Phát trực tuyến & Cập nhật tiến trình - Trạng thái tác vụ theo thời gian thực
+#### Luồng dữ liệu và cập nhật tiến độ - Trạng thái tác vụ theo thời gian thực
 
-Phát trực tuyến cho phép các tác nhân cung cấp cập nhật tiến trình theo thời gian thực trong khi thực hiện các tác vụ dài, giúp người dùng nắm bắt trạng thái và kết quả trung gian.
+Luồng dữ liệu cho phép tác tử cung cấp cập nhật tiến độ theo thời gian thực trong khi thực hiện các tác vụ chạy lâu, giúp người dùng nắm được trạng thái tác vụ và kết quả trung gian.
 
-**Triển khai máy chủ (tác nhân gửi thông báo tiến trình):**
+**Triển khai phía máy chủ (tác tử gửi thông báo tiến độ):**
 
 ```python
-# Từ server/server.py - Đại lý du lịch gửi cập nhật tiến trình
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # Mô phỏng công việc
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
+```
 
-# Thay thế: Ghi nhật ký thông báo để cập nhật chi tiết từng bước
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Triển khai phía máy khách (máy chủ nhận cập nhật tiến độ):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Triển khai khách hàng (ứng dụng chủ nhận cập nhật tiến trình):**
+#### Yêu cầu người dùng cung cấp thông tin - Yêu cầu dữ liệu đầu vào từ người dùng
+
+Tính năng yêu cầu người dùng cung cấp thông tin cho phép tác tử yêu cầu người dùng nhập dữ liệu giữa chừng khi thực thi. Đây là điều thiết yếu để xác nhận, làm rõ hoặc phê duyệt trong các tác vụ chạy lâu.
+
+**Triển khai phía máy chủ (tác tử yêu cầu xác nhận):**
 
 ```python
-# Từ client/client.py - Khách hàng xử lý thông báo thời gian thực
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
-
-# Đăng ký trình xử lý tin nhắn khi tạo phiên làm việc
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Gợi ý - Yêu cầu đầu vào người dùng
-
-Gợi ý cho phép tác nhân yêu cầu đầu vào người dùng giữa chừng thực thi. Điều này cần thiết cho xác nhận, làm rõ, hoặc phê duyệt trong các tác vụ chạy dài.
-
-**Triển khai máy chủ (tác nhân yêu cầu xác nhận):**
-
-```python
-# Từ server/server.py - Đại lý du lịch yêu cầu xác nhận giá
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # Tiếp tục với đặt chỗ
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # Hủy đặt chỗ
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**Triển khai khách hàng (ứng dụng chủ cung cấp callback gợi ý):**
+**Triển khai phía máy khách (máy chủ cung cấp lệnh gọi lại yêu cầu người dùng nhập thông tin):**
 
 ```python
-# Từ client/client.py - Xử lý các yêu cầu khám phá của khách hàng
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# Đăng ký callback khi tạo phiên làm việc
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### Lấy mẫu - Yêu cầu hỗ trợ AI
+#### Lệnh gọi mô hình
 
-Lấy mẫu cho phép tác nhân yêu cầu trợ giúp từ mô hình ngôn ngữ lớn cho các quyết định phức tạp hoặc tạo nội dung trong lúc thực thi. Điều này cho phép các quy trình làm việc kết hợp giữa con người và AI.
+Công cụ nghiên cứu trong ví dụ này là bản minh họa giao thức, không phải nhà nghiên cứu AI: công cụ mô phỏng tiến độ và thông báo rõ rằng nó không truy vấn nguồn hay mô hình nào. Khi máy chủ cần nội dung do mô hình tạo ra, hãy gọi trực tiếp nhà cung cấp đã cấu hình. Hướng dẫn di chuyển Agent Framework hiện tại không còn khuyến nghị các tích hợp lấy mẫu MCP do máy chủ khởi tạo mới.
 
-**Triển khai máy chủ (tác nhân yêu cầu hỗ trợ AI):**
+#### Phát lại sự kiện bằng kho sự kiện
 
-```python
-# Từ server/server.py - Tác nhân nghiên cứu yêu cầu tóm tắt AI
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+Máy chủ truyền `EventStore` cho `MCPServer.streamable_http_app` để tầng truyền tải có thể phát lại các sự kiện đã lưu. `SimpleEventStore` nằm trong bộ nhớ và chỉ tồn tại trong vòng đời tiến trình máy chủ. Các máy khách SDK 2.x trong ví dụ này không lưu mã định danh phiên hoặc tiếp tục sau khi tiến trình máy khách khởi động lại.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Triển khai khách hàng (ứng dụng chủ cung cấp callback lấy mẫu):**
+**Triển khai kho sự kiện (máy chủ lưu trạng thái phiên):**
 
 ```python
-# Từ client/client.py - Xử lý yêu cầu lấy mẫu từ client
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # Trong ứng dụng thực tế, điều này có thể gọi API LLM
-    # Cho mục đích demo, chúng tôi cung cấp phản hồi giả lập
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Đăng ký callback khi tạo phiên làm việc
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Khả năng Tiếp tục - Duy trì phiên qua các kết nối lại
-
-Khả năng tiếp tục đảm bảo các tác vụ tác nhân chạy lâu dài có thể vượt qua các lần ngắt kết nối của khách hàng và tiếp tục liền mạch khi kết nối lại. Điều này được thực hiện qua kho sự kiện và token tiếp tục.
-
-**Triển khai Kho Sự kiện (máy chủ giữ trạng thái phiên):**
-
-```python
-# Từ server/event_store.py - Kho sự kiện đơn giản trong bộ nhớ
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # Chỉ phát lại các sự kiện sau từ luồng gốc của phiên.
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,141 +310,106 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# Từ server/server.py - Truyền kho sự kiện cho quản lý phiên
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Tạo quản lý phiên với kho sự kiện để tiếp tục
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Kho sự kiện cho phép tiếp tục phiên
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# Sử dụng: Khởi tạo với kho sự kiện
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Metadata khách hàng với token tiếp tục (khách hàng kết nối lại sử dụng trạng thái lưu):**
+Ứng dụng máy chủ có thể kết nối lại và yêu cầu phát lại khi lưu giữ trạng thái truyền tải cần thiết. Ví dụ này chủ ý không triển khai việc lưu trạng thái phía máy khách; các ứng dụng dùng trong môi trường sản xuất nên sử dụng vòng đời SDK hiện tại và kho tác vụ bền vững thay vì sao chép mẫu tệp token cũ.
 
-```python
-# Từ client/client.py - Khách hàng tiếp tục với siêu dữ liệu
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Sử dụng token tiếp tục hiện có để tiếp tục từ chỗ đã dừng
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Tạo hàm gọi lại để lưu token tiếp tục khi nhận được
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Gửi yêu cầu kèm theo siêu dữ liệu tiếp tục
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Ứng dụng chủ duy trì ID phiên và token tiếp tục tại chỗ, giúp nó kết nối lại các phiên hiện có mà không mất tiến trình hay trạng thái.
-
-### Tổ chức mã nguồn
+### Tổ chức mã
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Hình 5:</strong> Kiến trúc hệ thống tác nhân dựa trên MCP
+<strong>Hình 5:</strong> Kiến trúc hệ thống tác tử dựa trên MCP
 </div>
 
 ```mermaid
 graph LR
-    User([Người dùng]) -->|"Nhiệm vụ"| Host["Máy chủ<br/>(Khách MCP)"]
-    Host -->|liệt kê công cụ| Server[Máy chủ MCP]
-    Server -->|Cung cấp| AgentsTools[Đại lý như Công cụ]
-    AgentsTools -->|Nhiệm vụ| AgentA[Đại lý Du lịch]
-    AgentsTools -->|Nhiệm vụ| AgentB[Đại lý Nghiên cứu]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Giám sát| StateUpdates[Tiến trình & Cập nhật trạng thái]
-    Server -->|Xuất bản| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
     class Host,Server,StateUpdates core;
 ```
 
-**Các tập tin chính:**
+**Các tệp chính:**
 
-- **`server/server.py`** - Máy chủ MCP có thể tiếp tục cho các tác nhân du lịch và nghiên cứu trình diễn gợi ý, lấy mẫu, và cập nhật tiến trình
-- **`client/client.py`** - Ứng dụng chủ tương tác với hỗ trợ tiếp tục phiên, các trình xử lý callback, và quản lý token
-- **`server/event_store.py`** - Triển khai kho sự kiện cho phép tiếp tục phiên và phân phối lại thông điệp
+- **`server/server.py`** - Máy chủ MCP với xác nhận du lịch, mô phỏng nghiên cứu, cập nhật tiến độ và lưu trữ sự kiện tùy chọn
+- **`client/client.py`** - Máy khách MCP SDK 2.x tương tác với các API Streamable HTTP, tiến độ và yêu cầu người dùng cung cấp thông tin hiện tại
+- **`client/long_running_client.py`** - Bản minh họa thông báo tiến độ không tương tác
+- **`server/event_store.py`** - Các cách triển khai kho sự kiện trong bộ nhớ và SQLite
 
-## Mở rộng đến Giao tiếp Đa Tác nhân trên MCP
+## Mở rộng sang giao tiếp đa tác tử trên MCP
 
-Triển khai trên có thể mở rộng cho các hệ thống đa tác nhân bằng cách nâng cao trí thông minh và phạm vi của ứng dụng chủ:
+Có thể mở rộng cách triển khai trên thành các hệ thống đa tác tử bằng cách nâng cao năng lực và phạm vi của ứng dụng máy chủ:
 
-- **Phân rã Nhiệm vụ Thông minh**: Ứng dụng chủ phân tích các yêu cầu phức tạp của người dùng và chia nhỏ thành các tác vụ phụ cho các tác nhân chuyên biệt khác nhau
-- **Phối hợp Đa máy chủ**: Ứng dụng chủ duy trì kết nối tới nhiều máy chủ MCP, mỗi máy chủ cung cấp các khả năng tác nhân khác nhau
-- **Quản lý Trạng thái Nhiệm vụ**: Ứng dụng chủ theo dõi tiến trình qua nhiều tác vụ tác nhân đồng thời, xử lý phụ thuộc và thứ tự thực hiện
-- **Khả năng chống chịu & Thử lại**: Ứng dụng chủ quản lý các lỗi, thực hiện logic thử lại, và định tuyến lại nhiệm vụ khi các tác nhân không khả dụng
-- **Tổng hợp Kết quả**: Ứng dụng chủ kết hợp đầu ra từ nhiều tác nhân thành kết quả cuối cùng hợp lý
+- **Phân rã tác vụ thông minh**: Máy chủ phân tích các yêu cầu phức tạp của người dùng và chia chúng thành các tác vụ con cho những tác tử chuyên biệt khác nhau
+- **Điều phối nhiều máy chủ**: Máy chủ duy trì kết nối đến nhiều máy chủ MCP, mỗi máy chủ cung cấp các năng lực tác tử khác nhau
+- **Quản lý trạng thái tác vụ**: Máy chủ theo dõi tiến độ của nhiều tác vụ tác tử đồng thời, xử lý các phần phụ thuộc và sắp xếp thứ tự
+- **Khả năng phục hồi và thử lại**: Máy chủ quản lý lỗi, triển khai logic thử lại và chuyển hướng tác vụ khi tác tử không khả dụng
+- **Tổng hợp kết quả**: Máy chủ kết hợp đầu ra từ nhiều tác tử thành kết quả cuối cùng mạch lạc
 
-Ứng dụng chủ tiến hóa từ một khách hàng đơn giản thành một trình điều phối thông minh, phối hợp các khả năng tác nhân phân tán trong khi vẫn duy trì nền tảng giao thức MCP.
+Máy chủ phát triển từ một máy khách đơn giản thành một bộ điều phối thông minh, phối hợp các năng lực tác tử phân tán trong khi vẫn duy trì nền tảng giao thức MCP như cũ.
 
 ## Kết luận
 
-Các khả năng được cải tiến của MCP - thông báo tài nguyên, gợi ý/lấy mẫu, luồng có thể tiếp tục, và tài nguyên tồn tại - cho phép các tương tác phức tạp giữa các tác nhân trong khi giữ sự đơn giản của giao thức.
+Công cụ MCP có thể cung cấp tiến độ và yêu cầu người dùng nhập thông tin mà không đảm nhận trách nhiệm của máy chủ về nhà cung cấp mô hình. Hãy xác định rõ trạng thái máy khách/máy chủ và sử dụng bộ nhớ lưu trữ bền vững khi tác vụ cần tồn tại qua các lần khởi động lại tiến trình.
 
 ## Bắt đầu
 
 Sẵn sàng xây dựng hệ thống agent2agent của riêng bạn? Hãy làm theo các bước sau:
 
-### 1. Chạy bản demo
+### 1. Chạy bản minh họa
 
 ```bash
-# Khởi động máy chủ với kho sự kiện để tiếp tục
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# Trong một terminal khác, chạy client tương tác
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**Các lệnh có sẵn ở chế độ tương tác:**
+**Các lệnh có sẵn trong chế độ tương tác:**
 
-- `travel_agent` - Đặt chuyến du lịch với xác nhận giá qua gợi ý
-- `research_agent` - Nghiên cứu chủ đề với tóm tắt hỗ trợ AI qua lấy mẫu
-- `list` - Hiển thị tất cả công cụ có sẵn
-- `clean-tokens` - Xóa token tiếp tục
-- `help` - Hiển thị trợ giúp lệnh chi tiết
-- `quit` - Thoát khỏi khách hàng
+- `travel_agent` - Đặt vé du lịch với xác nhận giá thông qua tính năng yêu cầu người dùng cung cấp thông tin
+- `research_agent` - Mô phỏng quy trình nghiên cứu (không truy vấn nguồn hoặc mô hình nào)
+- `list` - Hiển thị tất cả công cụ hiện có
+- `help` - Hiển thị trợ giúp chi tiết về lệnh
+- `quit` - Thoát khỏi máy khách
 
-### 2. Kiểm tra khả năng tiếp tục
+Chạy bản minh họa tiến độ ngắn trong một cửa sổ dòng lệnh khác bằng lệnh:
 
-- Bắt đầu một tác nhân chạy dài (ví dụ `travel_agent`)
-- Gián đoạn khách hàng trong khi thực thi (Ctrl+C)
-- Khởi động lại khách hàng - tự động tiếp tục từ nơi đã dừng lại
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Khám phá và Mở rộng
+Kho sự kiện trong bộ nhớ sẽ mất khi máy chủ dừng. Ví dụ này không tiếp tục máy khách sau khi tiến trình khởi động lại.
 
-- **Khám phá ví dụ**: Xem ví dụ trong [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Tham gia cộng đồng**: Tham gia thảo luận MCP trên GitHub
-- **Thử nghiệm**: Bắt đầu với nhiệm vụ chạy dài đơn giản và dần thêm phát trực tuyến, khả năng tiếp tục, và phối hợp đa tác nhân
+### 2. Khám phá và mở rộng
 
-Điều này cho thấy MCP cho phép các hành vi tác nhân thông minh mà vẫn giữ được sự đơn giản dựa trên công cụ.
+- **Khám phá các ví dụ**: Xem [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) này
+- **Tham gia cộng đồng**: Tham gia thảo luận về MCP trên GitHub
+- **Thử nghiệm**: Bắt đầu với một công cụ đơn giản rồi thêm thông báo tiến độ, yêu cầu người dùng cung cấp thông tin và điều phối đa tác tử
 
-Tổng thể, đặc tả giao thức MCP đang phát triển nhanh chóng; độc giả được khuyến khích xem trang tài liệu chính thức để cập nhật mới nhất - https://modelcontextprotocol.io/introduction
+Điều này cho thấy MCP cho phép các tác nhân hoạt động thông minh trong khi vẫn giữ được sự đơn giản dựa trên công cụ.
+
+Nhìn chung, đặc tả giao thức MCP đang phát triển nhanh chóng; người đọc được khuyến khích xem lại trang web tài liệu chính thức để cập nhật những thông tin mới nhất - https://modelcontextprotocol.io/introduction
 
 ---
 

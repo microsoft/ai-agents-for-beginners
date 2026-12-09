@@ -1,22 +1,35 @@
-# Mfano wa Github MCP Server
+# Mfano wa Seva ya Github MCP
 
 ## Maelezo
 
-Hii ilikuwa demo iliyotengenezwa kwa ajili ya AI Agents Hackathon iliyoandaliwa kupitia Microsoft Reactor.
+Hii ilikuwa onyesho lililoundwa kwa ajili ya Hackathon ya Mawakala wa AI iliyoandaliwa kupitia Microsoft Reactor.
 
-Zana hizi zinatumika kupendekeza miradi ya hackathon kulingana na repos za Github za mtumiaji.
-Hii inafanywa kwa njia zifuatazo:
+Zana hii hutumika kupendekeza miradi ya hackathon kulingana na hazina za Github za mtumiaji.
+Hili hufanywa kwa:
 
-1. **Github Agent** - Kutumia Github MCP Server kupata repos na taarifa kuhusu repos hizo.
-2. **Hackathon Agent** - Huchukua data kutoka kwa Github Agent na kuja na mawazo ya ubunifu ya miradi ya hackathon kulingana na miradi, lugha ambazo mtumiaji ametumia, na njia za mradi za AI Agents hackathon.
-3. **Events Agent** - Kulingana na mapendekezo ya Hackathon Agent, Events Agent atapendekeza matukio yanayofaa kutoka katika mfululizo wa AI Agent Hackathon.
-## Kukimbia msimbo 
+1. **Wakala wa Github** - Hutumia Seva ya Github MCP kupata hazina na taarifa kuzihusu.
+2. **Wakala wa Hackathon** - Huchukua data kutoka kwa Wakala wa Github na kubuni mawazo bunifu ya miradi ya hackathon kulingana na miradi, lugha zilizotumiwa na mtumiaji na makundi ya miradi ya hackathon ya Mawakala wa AI.
+3. **Wakala wa Matukio** - Kulingana na pendekezo la mawakala wa hackathon, wakala wa matukio atapendekeza matukio yanayofaa kutoka kwenye mfululizo wa Hackathon ya Mawakala wa AI.
+## Kuendesha msimbo 
+
+### Sakinisha vitegemezi
+
+Kiolesura hiki cha hiari cha Chainlit hutumia muunganisho wa MCP uliojengewa ndani wa Chainlit. Chainlit
+2.12.0 kwa sasa inahitaji `mcp<2`, ilhali mifano mingine ya MCP ya kozi hutumia
+MCP SDK 2.3.0. Weka onyesho hili katika mazingira yake pepe:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ### Vigezo vya Mazingira
 
-Demo hii inatumia Microsoft Agent Framework, Azure OpenAI Service, Github MCP Server na Azure AI Search.
+Onyesho hili hutumia Microsoft Agent Framework, Azure OpenAI Service, Seva ya Github MCP na Azure AI Search.
 
-Hakikisha kwamba umeweka vigezo vya mazingira vinavyofaa ili kutumia zana hizi:
+Hakikisha kuwa umeweka vigezo sahihi vya mazingira ili kutumia zana hizi:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -25,9 +38,9 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## Kukimbia seva ya Chainlit
+## Kuendesha Seva ya Chainlit
 
-Ili kuungana na MCP server, demo hii inatumia Chainlit kama kiolesura cha mazungumzo. 
+Ili kuunganisha kwenye seva ya MCP, onyesho hili hutumia Chainlit kama kiolesura cha mazungumzo. 
 
 Ili kuendesha seva, tumia amri ifuatayo kwenye terminal yako:
 
@@ -35,35 +48,35 @@ Ili kuendesha seva, tumia amri ifuatayo kwenye terminal yako:
 chainlit run app.py -w
 ```
 
-Hii inapaswa kuanza seva yako ya Chainlit kwenye `localhost:8000` pamoja na kujaza Index ya Azure AI Search na yaliyomo ya `event-descriptions.md`. 
+Hii inapaswa kuwasha seva yako ya Chainlit kwenye `localhost:8000` na pia kujaza Fahirisi yako ya Azure AI Search kwa maudhui ya `event-descriptions.md`. 
 
-## Kuungana na MCP Server
+## Kuunganisha kwenye Seva ya MCP
 
-Ili kuungana na Github MCP Server, chagua ikoni ya "plug" chini ya kisanduku cha mazungumzo cha "Andika ujumbe wako hapa..":
+Ili kuunganisha kwenye Seva ya Github MCP, chagua ikoni ya "plug" iliyo chini ya kisanduku cha mazungumzo cha "Andika ujumbe wako hapa..":
 
 ![Unganisha MCP](../../../../../translated_images/sw/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Kutoka hapo unaweza kubofya "Unganisha MCP" ili kuongeza amri ya kuunganishwa na Github MCP Server:
+Kuanzia hapo unaweza kubofya "Unganisha MCP" ili kuongeza amri ya kuunganisha kwenye Seva ya Github MCP:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Replace "[YOUR PERSONAL ACCESS TOKEN]" with your actual Personal Access Token. 
+Badilisha "[TOKENI YAKO BINAFSI YA UFIKIAJI]" kwa Tokeni yako halisi ya Ufikiaji Binafsi. 
 
-Baada ya kuunganisha, unapaswa kuona (1) karibu na ikoni ya plug kuthibitisha kuwa imeunganishwa. Ikiwa sivyo, jaribu kuzindua tena seva ya chainlit kwa kutumia `chainlit run app.py -w`.
+Baada ya kuunganisha, unapaswa kuona (1) karibu na ikoni ya plug ili kuthibitisha kuwa imeunganishwa. Ikiwa sivyo, jaribu kuwasha upya seva ya chainlit kwa kutumia `chainlit run app.py -w`.
 
-## Kutumia Demo 
+## Kutumia Onyesho 
 
-Ili kuanza mtiririko wa wakala wa kupendekeza miradi ya hackathon, unaweza kuandika ujumbe kama: 
+Ili kuanzisha mtiririko wa kazi wa wakala wa kupendekeza miradi ya hackathon, unaweza kuandika ujumbe kama: 
 
 "Pendekeza miradi ya hackathon kwa mtumiaji wa Github koreyspace"
 
-Wakala wa Router atachambua ombi lako na kuamua ni mchanganyiko gani wa wakala (GitHub, Hackathon, na Events) unaofaa zaidi kushughulikia ombi lako. Wakala hao hufanya kazi pamoja kutoa mapendekezo ya kina yanayotokana na uchambuzi wa repos za GitHub, ubunifu wa miradi, na matukio ya teknolojia yanayofaa.
+Wakala wa Kielekezaji atachanganua ombi lako na kubaini mchanganyiko wa mawakala (GitHub, Hackathon na Matukio) unaofaa zaidi kushughulikia swali lako. Mawakala hushirikiana kutoa mapendekezo ya kina yanayotegemea uchanganuzi wa hazina za GitHub, ubunifu wa mawazo ya miradi na matukio husika ya teknolojia.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Taarifa ya kutokuhusika**:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya kutafsiri inayotumia akili bandia [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuwa sahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Nyaraka ya asili katika lugha yake inapaswa kuchukuliwa kama chanzo chenye mamlaka. Kwa taarifa muhimu, inapendekezwa kutumia huduma za mtafsiri mtaalamu wa kibinadamu. Hatuwajibiki kwa kutokuelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

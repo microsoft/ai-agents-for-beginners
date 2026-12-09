@@ -1,75 +1,75 @@
-## Názov podujatia: Postavte svoju aplikáciu s prístupom code-first pomocou Microsoft Foundry Agent Service (ponuka EMEA/USA)
+## Názov podujatia: Vytvorte aplikáciu založenú na kóde pomocou Microsoft Foundry Agent Service (ponuka pre EMEA/USA)
 
 ## Popis
 
-Microsoft Foundry Agent Service je bezproblémová kombinácia služby a SDK, ktorá zjednodušuje vývoj robustných riešení poháňaných AI. V tejto relácii sa naučíte, ako si vybudovať vlastného AI agenta s prístupom code-first pomocou Azure, ktorý dokáže odpovedať na otázky, vykonávať analýzu dát a integrovať externé zdroje dát. Tiež preskúmate zložitejšie architektúry, vrátane viacerých agentov pracujúcich spolu.
+Microsoft Foundry Agent Service je bezproblémovým spojením služby a súpravy SDK, ktoré zjednodušuje vývoj robustných riešení založených na umelej inteligencii. Na tejto prednáške sa dozviete, ako pomocou Azure vytvoriť vlastného AI agenta založeného na kóde, ktorý dokáže odpovedať na otázky, analyzovať údaje a integrovať externé zdroje údajov. Preskúmate aj zložitejšie architektúry vrátane spolupráce viacerých agentov.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Názov podujatia: Transformácia podnikových procesov s Multi-Agent AI pomocou Semantic Kernel
+## Názov podujatia: Transformácia podnikových procesov pomocou multiagentovej umelej inteligencie a nástroja Semantic Kernel
 
 ## Popis
 
-Objavte silu multi-agentných AI systémov prostredníctvom živých ukážok a praktického učenia sa s vzormi vrátane skupinového chatu, reflexie, selektorov a rojenia. Využite rámec Semantic Kernel Process na automatizáciu a škálovanie kritických podnikových procesov, od zákazníckej podpory až po riadenie projektov pomocou Pythonu.
+Spoznajte možnosti multiagentových systémov umelej inteligencie prostredníctvom živých ukážok a praktického učenia sa vzorov, ako sú skupinový chat, reflexia, výber a roj. Využite rámec Semantic Kernel Process Framework na automatizáciu a škálovanie kľúčových podnikových procesov – od zákazníckej podpory až po projektový manažment – pomocou Pythonu.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Názov podujatia: Budovanie agentických aplikácií s AutoGen v0.4
+## Názov podujatia: Vývoj agentových aplikácií pomocou AutoGen v0.4
 
 ## Popis
 
-Začnite budovať agentov a multi-agentné tímy pomocou AutoGen v0.4. Pokryjeme prehľad novej architektúry AutoGen v0.4 a prevedieme vás, ako postaviť multi-agentný tím s webovým používateľským rozhraním.
+Začíname s vytváraním agentov a tímov viacerých agentov pomocou AutoGen v0.4. Predstavíme prehľad novej architektúry AutoGen v0.4 a ukážeme vám, ako vytvoriť tím viacerých agentov s webovým používateľským rozhraním.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Názov podujatia: Prototypovanie AI agentov s GitHub Models
+## Názov podujatia: Prototypovanie AI agentov pomocou GitHub Models
 
 ## Popis
 
-Vďaka GitHub Models vám stačí len GitHub účet na vytvorenie vášho prvého AI agenta! GitHub Models obsahuje výkonné modely ako OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 a mnoho ďalších, pripravené na vyskúšanie na ihrisku alebo vo vašom kóde.
-V tejto relácii ukážeme, ako sa pripojiť k GitHub Models z Pythonu a následne vytvoriť agentov pomocou populárnych Python knižníc ako PydanticAI, AutoGen a Semantic Kernel.
-Môžete sledovať živé vysielanie v GitHub Codespaces alebo si príklady skúsiť sami kedykoľvek po relácii.
+Vďaka GitHub Models potrebujete na vytvorenie svojho prvého AI agenta iba účet GitHub! GitHub Models ponúka výkonné modely, ako sú OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 a mnohé ďalšie, ktoré si môžete hneď vyskúšať v testovacom prostredí alebo vo svojom kóde.
+Na tejto prednáške ukážeme, ako sa z Pythonu pripojiť k GitHub Models a potom vytvárať agentov pomocou obľúbených balíkov pre Python, ako sú PydanticAI, AutoGen a Semantic Kernel.
+Môžete nás sledovať naživo v GitHub Codespaces alebo si príklady kedykoľvek po prednáške vyskúšať sami.
 
-> **Poznámka:** GitHub Models je zastaraný (ukončený v júli 2026). Nepoužívajte GitHub Models pre nové projekty — použite modely **Microsoft Foundry**.
+> **Poznámka k archívnej nahrávke:** GitHub Models bol v júli 2026 ukončený. Toto podujatie opisuje historickú integráciu; v súčasných projektoch používajte modely **Microsoft Foundry**.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Názov podujatia: Budovanie agentov s armádou modelov z katalógu Azure AI
+## Názov podujatia: Vytváranie agentov s armádou modelov z katalógu modelov Azure AI
 
 ## Popis
 
-Katalóg Azure AI modelov ponúka veľké množstvo modelov s rôznymi schopnosťami a zručnosťami. Pri použití modelu ihneď k nasadeniu môžu vývojári používať sofistikovanejšie pracovné procesy a nasadzovať špecializované modely na uľahčenie práce v ich preferovanom rámci. V tejto prezentácii prejdeme ponuku katalógu modelov a ukážeme, ako môžete vybudovať agentov, ktorí stoja na vrchole armády modelov - a pritom vás to nebude stáť majland.
+Katalóg modelov Azure AI ponúka široký výber modelov s rôznymi zručnosťami a možnosťami. Vývojári môžu začať s hotovým modelom a pri práci so zložitejšími postupmi využiť špecializované modely, ktoré im pomôžu pracovať v rámci ich preferovaného rámca. V tejto prezentácii si prejdeme ponuku katalógu modelov a ukážeme, ako vytvárať agentov, ktorí využívajú celú armádu modelov – a pritom vás to nebude stáť majland.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Názov podujatia: Multi-agentné API s LangGraph a Azure Cosmos DB
+## Názov podujatia: Multiagentové API s LangGraph a Azure Cosmos DB
 
 ## Popis
 
-Nárast multi-agentných AI aplikácií mení spôsob, akým stavame inteligentné systémy - ale ako ich architekturovať pre škálovateľnosť a výkon v reálnom svete? V tejto relácii sa hlboko ponoríme do produkčnej multi-agentnej aplikácie postavenej s LangGraph na orchestráciu agentov, FastAPI pre API vrstvu a Azure Cosmos DB ako základ pre správu stavu, ukladanie vektorov a transakčné dáta.
+Rozmach multiagentových aplikácií umelej inteligencie mení spôsob, akým vytvárame inteligentné systémy – ako ich však navrhnúť tak, aby sa dali škálovať a dosahovali vysoký výkon v reálnom svete? Na tejto prednáške sa podrobne pozrieme na produkčnú multiagentovú aplikáciu vytvorenú pomocou LangGraph na orchestráciu agentov, FastAPI pre vrstvu API a Azure Cosmos DB ako základ pre správu stavu, ukladanie vektorov a transakčné údaje.
 
-Prostredníctvom detailného prechodu kódom uvidíte, ako navrhnúť a implementovať pracovný tok riadený agentmi, ktorý hladko integruje retrieval-augmented generation (RAG), perzistenciu pamäte a dynamické prechody stavov. Pokryjeme:
+V podrobnom prechode kódom uvidíte, ako navrhnúť a implementovať pracovný postup riadený agentmi, ktorý bezproblémovo integruje generovanie podporené vyhľadávaním (RAG), trvalé uchovávanie pamäte a dynamické prechody stavov. Preberieme:
 
-Spoluprácu agentov s LangGraph pre štruktúrované uvažovanie
-Ukladanie histórie chatu v reálnom čase pomocou Azure Cosmos DB - rovnakej databázy, ktorá poháňa históriu chatu v ChatGPT, najrýchlejšie rastúcej AI agentnej aplikácii v histórii
-Vyhľadávanie vektorov pre získavanie znalostí s natívnou podporou embeddings v Cosmos DB
-Asynchrónne schopnosti FastAPI na udržanie interakcií responzívnych a škálovateľných
-Na konci tejto relácie budete mať jasný plán na vybudovanie a nasadenie vlastných škálovateľných, cloud-native multi-agentných aplikácií, ktoré využívajú silu moderného AI a cloudovej infraštruktúry. Či už ste AI inžinier, cloud architekt alebo Python vývojár, tento rozhovor vám poskytne praktické poznatky a overené vzory pre tvorbu ďalšej generácie aplikácií poháňaných AI.
+Spoluprácu agentov pomocou LangGraph na štruktúrované uvažovanie
+Ukladanie histórie chatu v reálnom čase pomocou Azure Cosmos DB – rovnakej databázy, ktorá uchováva históriu chatov v ChatGPT, najrýchlejšie rastúcej aplikácii agentov umelej inteligencie v histórii
+Vektorové vyhľadávanie na získavanie znalostí s natívnou podporou vkladania vektorov v Cosmos DB
+Asynchrónne možnosti FastAPI na zaistenie pohotových a škálovateľných interakcií
+Na konci tejto prednášky budete mať jasný plán na vytváranie a nasadzovanie vlastných škálovateľných cloudových natívnych multiagentových aplikácií, ktoré využívajú silu modernej umelej inteligencie a cloudovej infraštruktúry. Či už ste inžinier umelej inteligencie, cloudový architekt alebo vývojár v Pythone, táto prednáška vám poskytne praktické poznatky a overené vzory na vytváranie novej generácie aplikácií poháňaných umelou inteligenciou.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
@@ -80,29 +80,29 @@ Na konci tejto relácie budete mať jasný plán na vybudovanie a nasadenie vlas
 
 ## Popis
 
-Naučte sa, ako postaviť svoj prvý AI agent pomocou JavaScript SDK pre Microsoft Foundry Agent Service, plne spravovanú platformu, ktorá vývoj uľahčuje. Uvidíte, ako ju nastaviť, prepojiť nástroje ako Azure AI Search a nasadiť jednoduchého agenta na odpovedanie na otázky. S živou ukážkou zistíte, ako automatické volanie nástrojov a spravovaný stav zjednodušujú proces. Perfektné pre začiatočníkov, táto relácia vám poskytne praktické kroky a tipy, ako s istotou začať svoju AI agentnú cestu.
+Naučte sa vytvoriť svojho prvého AI agenta pomocou súpravy JavaScript SDK pre Microsoft Foundry Agent Service, plne spravovanú platformu, ktorá zjednodušuje vývoj. Uvidíte, ako ju nastaviť, pripojiť nástroje, ako je Azure AI Search, a nasadiť jednoduchého agenta na zodpovedanie otázok. Vďaka živej ukážke zistíte, ako automatické volanie nástrojov a spravovaný stav zjednodušujú celý proces. Táto prednáška je ideálna pre začiatočníkov a ponúkne vám praktické kroky a tipy, vďaka ktorým môžete s istotou začať svoju cestu k vytvoreniu AI agenta.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Názov podujatia: Promptovanie je nový skriptovací jazyk: spoznaj GenAIScript
+## Názov podujatia: Promptovanie je nové skriptovanie: Zoznámte sa s GenAIScript
 
 ## Popis
 
-jQuery kedysi výrazne zjednodušil webový vývoj tým, že abstrahoval zložité časti, čím umožnil vývojárom sústrediť sa na tvorbu namiesto boja s prehliadačovými zvláštnosťami. Dnes stojí vývoj AI pred podobnou výzvou. Neustále sa objavujú nové vzory a držať krok môže byť preťažením, zvlášť keď AI nástroje - najmä agentné - sa stávajú silnejšími a zložitejšími. Čo ak by ste mohli využiť špičkové AI schopnosti na automatizáciu úloh pomocou jednoduchých, známych abstrakcií JavaScriptu? Predstavujeme GenAIScript - spôsob, ako bez námahy integrovať AI do vášho pracovného toku, pričom promptom umožňuje fungovať ako znovupoužiteľným kusom kódu. V tejto prednáške preskúmame, ako GenAIScript robí AI automatizačné agentky také intuitívne ako písanie JavaScriptu, pomáha vám zefektívniť opakujúcu sa prácu bez potreby hlbších znalostí AI.
+jQuery kedysi zjednodušilo vývoj webových aplikácií tým, že skrylo zložitosť a umožnilo vývojárom sústrediť sa na tvorbu namiesto zápasu so zvláštnosťami prehliadačov. Dnes čelí podobnej výzve vývoj umelej inteligencie. Neustále vznikajú nové vzory a držať s nimi krok môže byť náročné, najmä keď sa nástroje umelej inteligencie – a predovšetkým agentové nástroje – stávajú výkonnejšími a zložitejšími. Čo keby ste mohli využívať špičkové možnosti umelej inteligencie na automatizáciu úloh pomocou jednoduchých, známych abstrakcií JavaScriptu? Predstavujeme GenAIScript – spôsob, ako bez námahy integrovať umelú inteligenciu do pracovného postupu a pracovať s promptmi ako s opakovane použiteľnými úryvkami kódu. Na tejto prednáške preskúmame, ako GenAIScript umožňuje vytvárať automatizačných agentov umelej inteligencie rovnako intuitívne, ako keď píšete JavaScript, a pomáha vám zefektívniť opakujúcu sa prácu bez potreby hlbokých znalostí umelej inteligencie.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Názov podujatia: Agenti s rozšírenými znalosťami pomocou LlamaIndex.TS
+## Názov podujatia: Agenti obohatení o znalosti pomocou LlamaIndex.TS
 
 ## Popis
 
-LlamaIndex je známy tým, že uľahčuje budovanie Retrieval-Augmented Generation (RAG), ale naše frameworky tiež uľahčujú tvorbu agentov a multi-agentných systémov! V tejto relácii predstavíme Workflows, náš základný stavebný blok pre tvorbu agentných systémov, a zostavíme agenta, ktorý používa RAG a ďalšie nástroje.
+LlamaIndex je známy tým, že uľahčuje vytváranie riešení generovania podporeného vyhľadávaním (RAG), no naše rámce zjednodušujú aj tvorbu agentov a multiagentových systémov! Na tejto prednáške predstavíme Workflows, náš základný stavebný blok na tvorbu agentových systémov, a vytvoríme agenta, ktorý používa RAG a ďalšie nástroje.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
@@ -113,49 +113,49 @@ LlamaIndex je známy tým, že uľahčuje budovanie Retrieval-Augmented Generati
 
 ## Popis
 
-V tejto relácii vám ukážeme, ako vložiť pokročilé schopnosti AI agentov do vašich Java aplikácií pomocou Microsoft Foundry, vrátane nastavovania cieľov projektu, experimentovania s modelmi a bezpečného nasadenia produkčných riešení vo veľkom meradle. Počas toho sa naučíte, ako vám GitHub Copilot (v IntelliJ, VS Code a Eclipse) môže uľahčiť písanie kódu a tvorbu promptov, zatiaľ čo osvedčené postupy v oblasti výberu modelov, doladenia a agentných pracovných procesov zaisťujú zodpovedný a efektívny vývoj. Či už ste nováčik v AI agentoch alebo hľadáte pokročilé techniky ich tvorby, táto relácia vás vybaví na dodanie ďalšej úrovne zážitkov pomocou nástrojov, ktoré už poznáte.
+Na tejto prednáške vám ukážeme, ako do aplikácií Java začleniť pokročilé možnosti AI agentov pomocou Microsoft Foundry, vrátane stanovovania cieľov projektov, experimentovania s modelmi a bezpečného nasadzovania produkčných riešení vo veľkom rozsahu. Popri tom sa dozviete, ako môže GitHub Copilot (v IntelliJ, VS Code a Eclipse) zefektívniť písanie kódu a tvorbu promptov, zatiaľ čo osvedčené postupy pri výbere modelov, dolaďovaní a agentových pracovných postupoch zabezpečia zodpovedný a efektívny vývoj. Či už s AI agentmi len začínate alebo hľadáte pokročilé techniky na ich tvorbu, táto prednáška vám pomôže vytvárať špičkové zážitky pomocou nástrojov, ktoré už poznáte.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Názov podujatia: Budovanie Java AI agentov pomocou LangChain4j a dynamických relácií
+## Názov podujatia: Vytváranie AI agentov v Jave pomocou LangChain4j a dynamických relácií
 
 ## Popis
 
-Objavte potenciál AI agentov vo vašich Java aplikáciách kombinovaním LangChain4j s dynamickými reláciami Azure Container Apps (ACA) prepojenými na Azure AI služby. Táto relácia predstaví praktický príklad budovania agenta schopného interakcie s diaľkovým prostredím, vrátane správy súborov. Naučíte sa definovať vlastné nástroje, integrovať ich do agentných pracovných procesov a využiť škálovateľnú infraštruktúru Azure na nasadenie inteligentných, dynamických riešení.
+Využite potenciál AI agentov vo svojich aplikáciách Java kombináciou LangChain4j a dynamických relácií Azure Container Apps (ACA) pripojených k službám Azure AI. Táto prednáška predstavuje praktický príklad vytvorenia agenta schopného pracovať so vzdialeným prostredím vrátane správy súborov. Naučte sa definovať vlastné nástroje, integrovať ich do pracovných postupov agentov a využívať škálovateľnú infraštruktúru Azure na nasadzovanie inteligentných a dynamických riešení.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Názov podujatia: Nekompetentní AI agenti
+## Názov podujatia: Nezodpovední AI agenti
 
 ## Popis
 
-Pridajte sa k nám pri skúmaní možných rizík AI agentov a riešení výzvy začlenenia dôveryhodných AI praktík do konverzačných AI platforiem! Táto relácia sa hlboko venovať príkladom nezodpovedných AI agentov — predvedenie šokujúcich príkladov zlyhaní modelov, protivníckych jailbreakov a ďalších rizík, ktoré podkopávajú dôveru a súlad.
+Pridajte sa k nám a preskúmajte potenciálne riziká AI agentov a výzvu, ktorou je začlenenie dôveryhodných postupov umelej inteligencie do platforiem konverzačnej umelej inteligencie! Na tejto prednáške sa podrobne pozrieme na príklady nezodpovedných AI agentov – vrátane ohromujúcich zlyhaní modelov, adversárnych jailbreakov a ďalších rizík, ktoré narúšajú dôveru a súlad s predpismi.
 
-Preskúmame najmodernejšie nástroje Microsoftu pre dôveryhodnú AI, vrátane filtrov obsahu, stratégií red teamingu a vyhodnotení — s živými ukážkami správania AI agentov zodpovedne aj nezodpovedne spôsobmi, ktorým nebudete veriť.
+Preskúmame špičkové nástroje spoločnosti Microsoft na zaistenie dôveryhodnosti umelej inteligencie vrátane filtrov obsahu, stratégií red teamingu a hodnotení. Súčasťou budú živé ukážky AI agentov, ktorí sa správajú zodpovedne aj nezodpovedne spôsobmi, ktorým nebudete veriť.
 
-🔥 Čo si z relácie odnesiete:
-✅ Ako odhaliť a zmierniť AI riziká skôr, než môžu byť zneužité
-✅ Ako nasadiť Azure AI Content Safety na detekciu a zmiernenie rizikového správania
-✅ Tajnú ingredienciu, ktorá robí AI agentov dôveryhodnými
+🔥 Čo si z prednášky odnesiete:
+✅ Ako rozpoznať a zmierniť riziká umelej inteligencie skôr, než ich niekto zneužije
+✅ Ako nasadiť Azure AI Content Safety na zisťovanie a zmierňovanie rizikového správania
+✅ Tajomstvo dôveryhodných AI agentov
 
-Pripravte sa na reláciu plnú vzrušenia, dramatických momentov AI a nevyhnutných stratégií, ako udržať svoju AI na správnej strane dejín. Nekonštruujte len AI – konštruujte AI, ktorá záleží!
+Pripravte sa na prednášku nabitú veľkými očakávaniami, napínavou drámou umelej inteligencie a nevyhnutnými stratégiami, vďaka ktorým bude vaša umelá inteligencia na správnej strane dejín. Nestačí len vytvárať umelú inteligenciu – vytvárajte takú, na ktorej záleží!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Názov podujatia: Postavte svoju aplikáciu s prístupom code-first pomocou Microsoft Foundry Agent Service (.NET)
+## Názov podujatia: Vytvorte aplikáciu založenú na kóde pomocou Microsoft Foundry Agent Service (.NET)
 
 ## Popis
 
-Microsoft Foundry Agent Service je bezproblémová kombinácia služby a SDK, ktorá zjednodušuje vývoj robustných riešení poháňaných AI. V tejto relácii sa naučíte, ako si vybudovať vlastného AI agenta s prístupom code-first pomocou Azure a C#, ktorý dokáže odpovedať na otázky, vykonávať analýzu dát a integrovať externé zdroje dát. Tiež preskúmate zložitejšie architektúry, vrátane viacerých agentov pracujúcich spolu.
+Microsoft Foundry Agent Service je bezproblémovým spojením služby a súpravy SDK, ktoré zjednodušuje vývoj robustných riešení založených na umelej inteligencii. Na tejto prednáške sa dozviete, ako pomocou Azure a C# vytvoriť vlastného AI agenta založeného na kóde, ktorý dokáže odpovedať na otázky, analyzovať údaje a integrovať externé zdroje údajov. Preskúmate aj zložitejšie architektúry vrátane spolupráce viacerých agentov.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
@@ -166,18 +166,18 @@ Microsoft Foundry Agent Service je bezproblémová kombinácia služby a SDK, kt
 
 ## Popis
 
-V tejto relácii zdieľame niektoré z najvzrušujúcejších vývojov na platforme .NET okolo agentov. Objavte aktuálny stav .NET, vrátane jeho nových funkcií a vylepšení. Preskúmajte silné schopnosti AI agentov. A ukážeme si živé kódovanie s agentmi a Aspire.
+Na tejto prednáške predstavíme niektoré z najzaujímavejších noviniek týkajúcich sa agentov na platforme .NET. Spoznajte aktuálny stav platformy .NET vrátane jej nových funkcií a vylepšení. Preskúmajte výkonné možnosti AI agentov. A spoločne si napíšeme kód s agentmi a nástrojom Aspire.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Názov podujatia: Semantic Kernel s C# na budovanie multi-agentných AI aplikácií poháňaných Azure Cosmos
+## Názov podujatia: Semantic Kernel v C# na vytváranie multiagentových aplikácií umelej inteligencie poháňaných službou Azure Cosmos
 
 ## Popis
 
-Prevedieme vás multi-agentnou aplikáciou v C#, ktorá je postavená na rámci Semantic Kernel. Pochopíte koncepty aplikácií s agentmi, pochopíte detaily implementácie a nuansy a naučíte sa, ako integrovať Azure Cosmos DB ako databázu pre rôzne prípady použitia.
+Predstavíme vám multiagentovú aplikáciu v C#, ktorá je vytvorená na základe rámca Semantic Kernel. Spoznáte princípy agentových aplikácií, podrobnosti a úskalia ich implementácie a naučíte sa integrovať Azure Cosmos DB ako databázu pre rôzne prípady použitia.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>

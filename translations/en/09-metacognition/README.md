@@ -5,6 +5,8 @@
 
 ## Introduction
 
+The [Python notebook](./code_samples/09-python-agent-framework.ipynb) runs in a Foundry project using your CLI sign-in. Follow the [course setup](../00-course-setup/README.md#verify-your-setup); the API key shown in a separate example below is not required for the notebook.
+
 Welcome to the lesson on metacognition in AI agents! This chapter is designed for beginners who are curious about how AI agents can think about their own thinking processes. By the end of this lesson, you'll understand key concepts and be equipped with practical examples to apply metacognition in AI agent design.
 
 ## Learning Goals
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Example usage within a booking request
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -401,7 +403,6 @@ print("Updated Itinerary:", new_itinerary)
 
 ### Pre-emptive Context Load
 
-
 Pre-emptive Context Load involves loading relevant context or background information into the model before processing a query. This means the model has access to this information from the start, which can help it generate more informed responses without needing to retrieve additional data during the process.
 
 Here's a simplified example of how a pre-emptive context load might look for a travel agent application in Python:
@@ -490,7 +491,7 @@ class TravelAgent:
     def calculate_cost(self, plan, new_destination):
         return sum(destination['cost'] for destination in plan) + new_destination['cost']
 
-# Exemplo de uso
+# Example usage
 destinations = [
     {"name": "Paris", "cost": 1000, "activity": "sightseeing"},
     {"name": "Tokyo", "cost": 1200, "activity": "shopping"},
@@ -904,7 +905,6 @@ Let's take Travel Agent as an example to see how searching with intent can be im
    ```
 
 3. **Context Awareness**
-
 
    ```python
    def analyze_context(query, user_history):
@@ -1323,9 +1323,9 @@ A data analysis agent:
 
 By leveraging SQL as part of the Retrieval-Augmented Generation (RAG) technique, AI agents like Travel Agent can dynamically retrieve and utilize relevant data to provide accurate and personalized recommendations.
 
-### Example of Metacognition
+### Example of Metacongition
 
-So to demonstrate an implementation of metacognition, let's create a simple agent that *reflects on its decision-making process* while solving a problem. For this example, we'll build a system where an agent tries to optimize the choice of a hotel, but then evaluates its own reasoning and adjusts its strategy when it makes errors or suboptimal choices.
+So to demonstrate an implementation of metacongition, let's create a simple agent that *reflects on its decision-making process* while solving a problem. For this example, we'll build a system where an agent tries to optimize the choice of a hotel, but then evaluates its own reasoning and adjusts its strategy when it makes errors or suboptimal choices.
 
 We'll simulate this using a basic example where the agent selects hotels based on a combination of price and quality, but it will "reflect" on its decisions and adjust accordingly.
 

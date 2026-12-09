@@ -1,44 +1,44 @@
-[![Patikimi DI Agentai](../../../translated_images/lt/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Patikimi DI agentai](../../../translated_images/lt/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte vaizdo įrašą apie šią pamoką)_
+> _(Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
 
-# Patikimų DI Agentų kūrimas
+# Patikimų DI agentų kūrimas
 
 ## Įvadas
 
-Šioje pamokoje bus aptariama:
+Šioje pamokoje aptarsime:
 
-- Kaip sukurti ir diegti saugius ir efektyvius DI Agentus
-- Svarbūs saugumo aspektai kuriant DI Agentus.
-- Kaip užtikrinti duomenų ir vartotojų privatumą kuriant DI Agentus.
+- Kaip kurti ir diegti saugius bei veiksmingus DI agentus
+- Svarbius saugumo aspektus kuriant DI agentus.
+- Kaip užtikrinti duomenų ir naudotojų privatumą kuriant DI agentus.
 
 ## Mokymosi tikslai
 
 Baigę šią pamoką, žinosite, kaip:
 
-- Nustatyti ir sumažinti rizikas kuriant DI Agentus.
-- Įgyvendinti saugumo priemones, kad duomenys ir prieiga būtų tinkamai valdomi.
-- Kurti DI Agentus, kurie palaiko duomenų privatumo apsaugą ir suteikia kokybišką vartotojo patirtį.
+- Nustatyti ir mažinti riziką kuriant DI agentus.
+- Įgyvendinti saugumo priemones, užtikrinančias tinkamą duomenų ir prieigos valdymą.
+- Kurti DI agentus, kurie užtikrina duomenų privatumą ir kokybišką naudotojo patirtį.
 
 ## Saugumas
 
-Pirmiausia pažvelkime į saugių agentinių programų kūrimą. Saugumas reiškia, kad DI agentas veikia pagal numatytą paskirtį. Kaip agentinių programų kūrėjai, turime metodus ir įrankius saugumui maksimizuoti:
+Pirmiausia panagrinėkime, kaip kurti saugias agentines programas. Saugumas reiškia, kad DI agentas veikia taip, kaip numatyta. Kurdami agentines programas, galime pasitelkti metodus ir įrankius saugumui maksimaliai padidinti:
 
-### Sisteminės žinutės struktūros kūrimas
+### Sistemos pranešimų sistemos kūrimas
 
-Jei kada nors kūrėte DI programą, naudodami didelius kalbos modelius (LLM), žinote, kokia svarbi yra patikima sistemos užklausa arba sistemos žinutė. Šios užklausos nustato meta taisykles, nurodymus ir gaires, kaip LLM bendraus su vartotoju ir duomenimis.
+Jei kada nors kūrėte DI programą naudodami didelius kalbos modelius (LLM), žinote, kaip svarbu sukurti patikimą sistemos raginimą arba sistemos pranešimą. Šie raginimai nustato meta taisykles, instrukcijas ir gaires, pagal kurias LLM sąveikauja su naudotoju ir duomenimis.
 
-DI Agentams sistemos užklausa yra dar svarbesnė, nes agentams reikės labai specifinių nurodymų, kad jie įvykdytų mums skirtas užduotis.
+DI agentams sistemos raginimas dar svarbesnis, nes jiems reikės labai konkrečių instrukcijų, kad galėtų atlikti jiems numatytas užduotis.
 
-Norėdami sukurti mastelio sistemines užklausas, galime naudoti sistemos žinučių struktūros sistemą, skirtą vienam ar daugiau agentų kurti mūsų programoje:
+Norėdami kurti keičiamo masto sistemos raginimus, savo programoje vienam ar keliems agentams galime naudoti sistemos pranešimų kūrimo sistemą:
 
-![Sistemos žinutės struktūros kūrimas](../../../translated_images/lt/system-message-framework.3a97368c92d11d68.webp)
+![Sistemos pranešimų sistemos kūrimas](../../../translated_images/lt/system-message-framework.3a97368c92d11d68.webp)
 
-#### 1 žingsnis: Sukurkite meta sistemos žinutę
+#### 1 veiksmas: sukurkite meta sistemos pranešimą 
 
-Meta užklausa bus naudojama LLM generuoti sistemos užklausoms agentams, kuriuos kuriame. Ją suprojektuojame kaip šabloną, kad galėtume efektyviai kurti kelis agentus, jei reikia.
+Meta raginimą LLM naudos mūsų kuriamų agentų sistemos raginimams sugeneruoti. Jį kuriame kaip šabloną, kad prireikus galėtume efektyviai sukurti kelis agentus.
 
-Štai pavyzdys meta sistemos žinutės, kurią suteiktume LLM:
+Štai meta sistemos pranešimo, kurį pateiktume LLM, pavyzdys:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### 2 žingsnis: Sukurkite pagrindinę užklausą
+#### 2 veiksmas: sukurkite pagrindinį raginimą
 
-Kitas žingsnis yra sukurti pagrindinę užklausą, apibūdinančią DI Agentą. Reikėtų įtraukti agento vaidmenį, užduotis, kurias agentas atliks, ir kitas agento atsakomybes.
+Kitas žingsnis – sukurti pagrindinį raginimą DI agentui apibūdinti. Turėtumėte nurodyti agento vaidmenį, užduotis, kurias jis atliks, ir kitas jo atsakomybes.
 
 Štai pavyzdys:
 
@@ -57,11 +57,11 @@ Kitas žingsnis yra sukurti pagrindinę užklausą, apibūdinančią DI Agentą.
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### 3 žingsnis: Pateikite pagrindinę sistemos žinutę LLM
+#### 3 veiksmas: pateikite LLM pagrindinį sistemos pranešimą
 
-Dabar galime optimizuoti šią sistemos žinutę, pateikdami meta sistemos žinutę kaip sistemos žinutę ir mūsų pagrindinę sistemos žinutę.
+Dabar galime optimizuoti šį sistemos pranešimą pateikdami meta sistemos pranešimą kaip sistemos pranešimą ir pridėdami savo pagrindinį sistemos pranešimą.
 
-Tai sukurs geriau pritaikytą sistemos žinutę, skirtą vadovauti mūsų DI agentams:
+Taip gausime sistemos pranešimą, geriau pritaikytą mūsų DI agentams valdyti:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,73 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### 4 žingsnis: Kartokite ir tobulinkite
+#### 4 veiksmas: kartokite ir tobulinkite
 
-Šios sistemos žinučių struktūros vertė yra ta, kad galime mastelio keisti sistemines žinutes iš kelių agentų ir laikui bėgant jas tobulinti. Retai pasitaiko, kad sistemos žinutė iš karto veiktų jūsų visiškam naudojimo atvejui. Galimybė atlikti mažus patikslinimus ir tobulinimus keičiant pagrindinę sistemos žinutę ir ją praleidžiant per sistemą leis palyginti ir įvertinti rezultatus.
+Ši sistemos pranešimų kūrimo sistema leidžia lengviau kurti sistemos pranešimus keliems agentams ir laikui bėgant juos tobulinti. Retai pasitaiko, kad sistemos pranešimas iš pirmo karto tiktų visam jūsų naudojimo atvejui. Galimybė atlikti nedidelius pakeitimus ir patobulinimus redaguojant pagrindinį sistemos pranešimą ir paleidžiant jį per sistemą leis palyginti ir įvertinti rezultatus.
 
 ## Grėsmių supratimas
 
-Norint sukurti patikimus DI agentus, svarbu suprasti ir sumažinti rizikas bei grėsmes jūsų DI agentui. Pažvelkime į kelias grėsmes DI agentams ir kaip galite geriau suplanuoti bei pasiruošti joms.
+Norint kurti patikimus DI agentus, svarbu suprasti ir mažinti riziką bei grėsmes, kylančias jūsų DI agentui. Aptarkime tik kai kurias iš įvairių DI agentams kylančių grėsmių ir kaip galite geriau joms pasiruošti.
 
 ![Grėsmių supratimas](../../../translated_images/lt/understanding-threats.89edeada8a97fc0f.webp)
 
-### Užduotis ir nurodymai
+### Užduotys ir instrukcijos
 
-**Aprašymas:** Užpuolikai bando pakeisti DI agento nurodymus ar tikslus per užklausas arba manipuliuodami įėjimais.
+**Aprašymas:** užpuolikai bando pakeisti DI agento instrukcijas arba tikslus, pateikdami raginimus ar manipuliuodami įvestimis.
 
-**Sumažinimas:** Atlikite patikrinimus ir įėjimų filtrus, kad aptiktumėte galimai pavojingas užklausas prieš jas apdorojant DI Agentui. Kadangi tokie atakai dažnai reikalauja dažnos sąveikos su Agentu, apribojant pokalbio etapų skaičių, galima užkirsti kelią tokioms atakoms.
+**Rizikos mažinimas**: atlikite patikros veiksmus ir filtruokite įvestis, kad aptiktumėte potencialiai pavojingus raginimus prieš juos apdorojant DI agentui. Kadangi šiems išpuoliams paprastai reikia dažnai sąveikauti su agentu, dar vienas būdas jų išvengti – apriboti pokalbio ėjimų skaičių.
 
-### Prieiga prie kritinių sistemų
+### Prieiga prie svarbių sistemų
 
-**Aprašymas:** Jei DI agentas turi prieigą prie sistemų ir paslaugų, kuriose saugomi jautrūs duomenys, užpuolikai gali pažeisti ryšį tarp agento ir šių paslaugų. Tai gali būti tiesioginės atakos arba netiesioginės bandymai gauti informaciją apie šias sistemas per agentą.
+**Aprašymas**: jei DI agentas turi prieigą prie sistemų ir paslaugų, kuriose saugomi slapti duomenys, užpuolikai gali pažeisti ryšį tarp agento ir šių paslaugų. Tai gali būti tiesioginiai išpuoliai arba netiesioginiai bandymai per agentą gauti informacijos apie šias sistemas.
 
-**Sumažinimas:** DI agentai turėtų turėti prieigą prie sistemų tik pagal poreikį, kad būtų išvengta tokių atakų. Ryšys tarp agento ir sistemos taip pat turėtų būti saugus. Autentifikacijos ir prieigos valdymo įgyvendinimas yra dar vienas būdas apsaugoti šią informaciją.
+**Rizikos mažinimas**: siekiant išvengti tokių išpuolių, DI agentams prieiga prie sistemų turėtų būti suteikiama tik tada, kai jos reikia. Ryšys tarp agento ir sistemos taip pat turėtų būti saugus. Dar vienas būdas apsaugoti šią informaciją – įdiegti autentifikavimą ir prieigos kontrolę.
 
 ### Išteklių ir paslaugų perkrova
 
-**Aprašymas:** DI agentai gali naudotis įvairiais įrankiais ir paslaugomis užduotims atlikti. Užpuolikai gali išnaudoti šią galimybę atakuodami šias paslaugas siųsdami didelį užklausų kiekį per DI Agentą, kas gali sukelti sistemos gedimus arba dideles išlaidas.
+**Aprašymas:** DI agentai gali naudotis įvairiais įrankiais ir paslaugomis užduotims atlikti. Užpuolikai gali pasinaudoti šia galimybe ir atakuoti šias paslaugas, siųsdami per DI agentą daug užklausų, dėl kurių gali sutrikti sistemos veikimas arba išaugti išlaidos.
 
-**Sumažinimas:** Įgyvendinkite taisykles, ribojančias užklausų, kurias DI agentas gali siųsti paslaugai, skaičių. Pokalbio etapų skaičiaus ir užklausų apribojimas jūsų DI agentui yra dar vienas būdas užkirsti kelią tokioms atakoms.
+**Rizikos mažinimas:** nustatykite strategijas, ribojančias užklausų, kurias DI agentas gali siųsti paslaugai, skaičių. Dar vienas būdas išvengti tokių išpuolių – apriboti pokalbio ėjimų ir užklausų jūsų DI agentui skaičių.
 
-### Žinių bazės užteršimas
+### Žinių bazės užnuodijimas
 
-**Aprašymas:** Šio tipo ataka tiesiogiai nepuola DI agento, bet taikosi į žinių bazę ir kitas paslaugas, kurias agentas naudos. Tai gali apimti duomenų ar informacijos sugadinimą, kurią DI agentas naudos užduočiai atlikti, o tai lemia šališkus ar netikėtus atsakymus vartotojui.
+**Aprašymas:** šio tipo išpuolis nukreiptas ne tiesiogiai į DI agentą, o į žinių bazę ir kitas paslaugas, kuriomis naudosis DI agentas. Tai gali reikšti duomenų ar informacijos, kuriuos DI agentas naudos užduočiai atlikti, sugadinimą, dėl kurio naudotojui gali būti pateikti šališki arba nenumatyti atsakymai.
 
-**Sumažinimas:** Reguliariai tikrinkite duomenis, kuriuos DI agentas naudos savo veikloje. Užtikrinkite, kad prieiga prie šių duomenų būtų saugi ir juos keistų tik patikimi asmenys, kad išvengtumėte tokių atakų.
+**Rizikos mažinimas:** reguliariai tikrinkite duomenis, kuriuos DI agentas naudos savo darbo eigose. Užtikrinkite, kad prieiga prie šių duomenų būtų apsaugota ir juos keistų tik patikimi asmenys, kad būtų išvengta tokio tipo išpuolių.
 
-### Sekančios klaidos
+### Kaskadinės klaidos
 
-**Aprašymas:** DI agentai pasiekia įvairius įrankius ir paslaugas vykdydami užduotis. Užpuolikų sukeltos klaidos gali sukelti kitų su agentu susijusių sistemų gedimus, dėl ko ataka išplinta ir tampa sunkiau aptinkama bei taisoma.
+**Aprašymas:** DI agentai užduotims atlikti naudoja įvairius įrankius ir paslaugas. Užpuolikų sukeltos klaidos gali sutrikdyti kitų sistemų, prie kurių prijungtas DI agentas, veikimą, todėl išpuolis gali išplisti plačiau ir jį gali būti sunkiau pašalinti.
 
-**Sumažinimas:** Vienas būdas to išvengti – leisti DI Agentui veikti ribotoje aplinkoje, pavyzdžiui, vykdyti užduotis Docker konteineryje, kad būtų išvengta tiesioginių sistemų atakų. Sukurkite atsarginio veikimo mechanizmus ir pakartotino bandymo logiką, kai tam tikros sistemos atsako klaidomis, tai padės užkirsti kelią didesniems sistemos gedimams.
+**Rizikos mažinimas**: vienas iš būdų to išvengti – vykdyti DI agentą ribotoje aplinkoje, pavyzdžiui, atlikti užduotis „Docker“ konteineryje, kad būtų išvengta tiesioginių sistemos išpuolių. Atsarginių mechanizmų ir pakartotinio bandymo logikos kūrimas tais atvejais, kai tam tikros sistemos pateikia klaidą, yra dar vienas būdas išvengti didesnių sistemos sutrikimų.
 
-## Žmogus cikle
+## Žmogaus įtraukimas į procesą
 
-Dar vienas veiksmingas būdas kurti patikimus DI Agentų sistemas yra naudoti žmogiškąją sąsają (human-in-the-loop). Tai sukuria srautą, kuriame vartotojai gali pateikti atsiliepimus Agentams vykdymo metu. Vartotojai iš esmės veikia kaip agentai daugiaagentėje sistemoje, patvirtindami arba nutraukdami vykdomą procesą.
+Kitas veiksmingas būdas kurti patikimas DI agentų sistemas – įtraukti žmogų į procesą. Taip sukuriama eiga, kurioje naudotojai gali pateikti agentams atsiliepimus jiems veikiant. Naudotojai iš esmės veikia kaip agentai kelių agentų sistemoje: jie gali patvirtinti vykdomą procesą arba jį nutraukti.
 
-![Žmogus cikle](../../../translated_images/lt/human-in-the-loop.5f0068a678f62f4f.webp)
+![Žmogaus įtraukimas į procesą](../../../translated_images/lt/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Čia yra kodo fragmentas, naudojantis Microsoft Agent Framework, parodydamas, kaip įgyvendinama ši koncepcija:
+Štai kodo fragmentas, kuriame naudojama „Microsoft Agent Framework“ ir parodoma, kaip įgyvendinama ši koncepcija:
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Sukurkite paslaugų teikėją su žmogaus patvirtinimo žingsniu
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Sukurkite agentą su žmogaus patvirtinimo žingsniu
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Vartotojas gali peržiūrėti ir patvirtinti atsakymą
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -190,31 +190,31 @@ else:
 
 ## Išvada
 
-Patikimų DI agentų kūrimas reikalauja atidžios projektavimo, tvirtų saugumo priemonių ir nuolatinio tobulinimo. Įgyvendindami struktūruotas meta užklausų sistemas, suprasdami galimas grėsmes ir taikydami jų mažinimo strategijas, kūrėjai gali sukurti saugius ir veiksmingus DI agentus. Be to, įtraukdami žmogų cikle užtikrina, kad DI agentai išliktų suderinti su vartotojų poreikiais ir sumažintų rizikas. Kadangi DI toliau vystosi, aktyvus požiūris į saugumą, privatumą ir etinius aspektus bus esminis kuriant pasitikėjimą ir patikimumą DI valdomose sistemose.
+Patikimiems DI agentams kurti reikia kruopštaus projektavimo, patikimų saugumo priemonių ir nuolatinio tobulinimo. Įgyvendindami struktūruotas meta raginimų sistemas, suprasdami galimas grėsmes ir taikydami rizikos mažinimo strategijas, kūrėjai gali kurti saugius ir veiksmingus DI agentus. Be to, įtraukus žmogų į procesą užtikrinama, kad DI agentai atitiktų naudotojų poreikius ir kartu būtų kuo labiau sumažinta rizika. DI toliau tobulėjant, aktyvus dėmesys saugumui, privatumui ir etiniams aspektams bus itin svarbus siekiant stiprinti DI pagrįstų sistemų patikimumą.
 
 ## Kodo pavyzdžiai
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Metaužklausų sistemos žinučių struktūros žingsnis po žingsnio demonstracija.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Veiksmų patvirtinimo vartai, rizikos lyginimas ir veiklos audito registravimas patikimiems agentams.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Meta raginimų ir sistemos pranešimų sistemos nuoseklus demonstravimas.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Veiksmų patvirtinimo užkardos, rizikos kategorijos ir patikimų agentų audito žurnalai.
 
 ### Turite daugiau klausimų apie patikimų DI agentų kūrimą?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), susitikite su kitais besimokančiais, dalyvaukite biuro valandomis ir gaukite atsakymus į savo DI Agentų klausimus.
+Prisijunkite prie [„Microsoft Foundry“ „Discord“](https://discord.com/invite/ATgtXmAS5D), susipažinkite su kitais besimokančiaisiais, dalyvaukite konsultacijų valandose ir gaukite atsakymus į klausimus apie DI agentus.
 
 ## Papildomi ištekliai
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Atsakingo DI apžvalga</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Generatyvių DI modelių ir DI programų vertinimas</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Saugumo sistemos žinutės</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Atsakingas DI „Microsoft Foundry“</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Vertinimas ir stebimumas „Microsoft Foundry“</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Saugumo sistemos pranešimai</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Rizikos vertinimo šablonas</a>
 
 ## Ankstesnė pamoka
 
-[Agentinė RAG](../05-agentic-rag/README.md)
+[Agentinis RAG](../05-agentic-rag/README.md)
 
-## Kitoji pamoka
+## Kita pamoka
 
-[Planavimo dizaino šablonas](../07-planning-design/README.md)
+[Planavimo projektavimo šablonas](../07-planning-design/README.md)
 
 ---
 

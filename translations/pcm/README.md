@@ -1,8 +1,8 @@
-# AI Agents for Beginners - Kurs
+# AI Agents for Beginners - Wan Kurs
 
 ![AI Agents for Beginners](../../translated_images/pcm/repo-thumbnailv3.917487e234b90100.webp)
 
-## Kurs wey dey teach everytin wey you need sabi to start build AI Agents
+## Kurs wey dey teach you everything wey you need know to start dey build AI Agents
 
 [![GitHub license](https://img.shields.io/github/license/microsoft/ai-agents-for-beginners.svg)](https://github.com/microsoft/ai-agents-for-beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
 [![GitHub contributors](https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
@@ -10,16 +10,16 @@
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
-### 🌐 Multi-Language Support
+### 🌐 Support for Plenty Languages
 
-#### Translations wey dem dey maintain wit [Co-op Translator](https://github.com/Azure/co-op-translator)
+#### Translations wey [Co-op Translator](https://github.com/Azure/co-op-translator) dey maintain
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](./README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Naija Pidgin](./README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
 
-> **You wan Clone am for your side?**
+> **You prefer to Clone am for your Computer?**
 >
-> Dis repository get over 50 language translations wey go make di download size big pass. If you wan clone without di translations, use sparse checkout:
+> This repository get more than 50 language translations wey dey make the download file plenty. To clone am without translations, use sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -35,10 +35,10 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Dis one go give you everytin wey you need to finish di kurs wit faster download.
+> This one go give you everything wey you need to finish the kurs, and the download go fast well-well.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**For more language options, check [Co-op Translator's supported languages](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
+**For more language options, see [languages wey Co-op Translator dey support](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
 
 [![GitHub watchers](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
 [![GitHub forks](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
@@ -49,53 +49,55 @@
 
 ## 🌱 How to Start
 
-Dis kurs get lessons wey cover di basics of building AI Agents. Every lesson dey talk about one topic so you fit start for anywhere wey you want!
+This kurs get lessons wey cover the basic things for building AI Agents. Each lesson cover one topic, so start from anywhere wey you like!
 
-Dis kurs get support for plenty languages. Check our [available languages here](#-multi-language-support).
+Dem fit teach this kurs for plenty languages. Go [here to see di languages wey dey available](#-multi-language-support). 
 
-If dis na your first time wey you dey build wit Generative AI models, try our [Generative AI For Beginners](https://aka.ms/genai-beginners) kurs wey get 21 lessons on how to build wit GenAI.
+If you want make person suggest learning path for you and give you questions to review after each lesson, see the [Study Guide](./STUDY_GUIDE.md).
 
-No forget to [star (🌟) dis repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) and [fork dis repo](https://github.com/microsoft/ai-agents-for-beginners/fork) so you fit run di code.
+If na your first time wey you dey build with Generative AI models, check our [Generative AI For Beginners](https://aka.ms/genai-beginners) kurs, wey get 21 lessons about how to build with GenAI.
 
-### Meet Other Learners, Ask Your Questions
+No forget to [star (🌟) this repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) and [fork this repo](https://github.com/microsoft/ai-agents-for-beginners/fork) to run the code.
 
-If you stuck or get any question about how to build AI Agents, join our special Discord Channel for [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord).
+### Meet Other Learners, Get Answers to Your Questions
 
-### Wetin You Need
+If you stuck or get any questions about how to build AI Agents, join our special Discord Channel for [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord).
 
-Every lesson inside dis kurs get code examples wey dey inside di code_samples folder. You fit [fork dis repo](https://github.com/microsoft/ai-agents-for-beginners/fork) to create your own copy.
+### Wetin You Need 
 
-Di code examples inside these exercises dey use Microsoft Agent Framework wit Microsoft Foundry Agent Service V2:
+Each lesson for this kurs get code examples, wey you fit find inside code_samples folder. You fit [fork this repo](https://github.com/microsoft/ai-agents-for-beginners/fork) to create your own copy.  
 
-- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) - Need Azure Account
+The main Python notebooks dey run Microsoft Agent Framework agents inside your Jupyter kernel, and dem dey call the Responses API for one Microsoft Foundry project. If you run notebook, e no dey deploy agent. Later lessons go cover managed prompt agents and how to deploy your own code as hosted agent.
 
-Dis kurs dey use dis AI Agent frameworks dem and services from Microsoft:
+- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — you need Azure subscription for the cloud examples. You fit use personal Microsoft account; you no need work or school account or new tenant. See [Course Setup](./00-course-setup/README.md) for how to sign in and access project.
+
+This kurs dey use these AI Agent frameworks and services from Microsoft:
 
 - [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/agent-framework/overview/)
-- [Microsoft Foundry Agent Service V2](https://aka.ms/ai-agents-beginners/ai-agent-service)
+- [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 
-Some code samples still dey support other OpenAI-compatible providers like [MiniMax](https://platform.minimaxi.com/), wey get large-context models (up to 204K tokens). Check di [Course Setup](./00-course-setup/README.md) for configuration details.
+Some code samples fit also work with other OpenAI-compatible providers like [MiniMax](https://platform.minimaxi.com/), wey get models wey fit handle plenty context (reach 204K tokens). See [Course Setup](./00-course-setup/README.md) for how to configure am.
 
-For more info on how to run di code for dis kurs, go check di [Course Setup](./00-course-setup/README.md).
+To get more information about how to run the code for this kurs, go to [Course Setup](./00-course-setup/README.md).
 
-## 🙏 You want help?
+## 🙏 You wan help?
 
-You get any suggestions or you see any spelling or code errors? [Raise an issue](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) or [Create a pull request](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
+You get any suggestion or you find spelling or code mistakes? [Raise an issue](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) or [Create a pull request](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 
 
-## 📂 Every lesson get
+## 📂 Wetin each lesson get
 
-- Written lesson wey dey for README and short video
-- Python code samples wey dey use Microsoft Agent Framework wit Microsoft Foundry
-- Links to more resources to help you learn more
+- Lesson wey dem write for im README, plus video if e dey available
+- Python and/or .NET code samples; most cloud Python examples dey use Microsoft Agent Framework with Microsoft Foundry
+- Links to extra resources to continue your learning
 
 
 ## 🗃️ Lessons
 
 | **Lesson**                                   | **Text & Code**                                    | **Video**                                                  | **Extra Learning**                                                                     |
 |----------------------------------------------|----------------------------------------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| Intro to AI Agents and Agent Use Cases       | [Link](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Introduction to AI Agents and Agent Use Cases       | [Link](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Exploring AI Agentic Frameworks              | [Link](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Understanding AI Agentic Design Patterns     | [Link](./03-agentic-design-patterns/README.md)     | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Tool Use Design Pattern                      | [Link](./04-tool-use/README.md)                    | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
@@ -110,13 +112,13 @@ You get any suggestions or you see any spelling or code errors? [Raise an issue]
 | Managing Agentic Memory                      | [Link](./13-agent-memory/README.md)     |      [Video](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
 | Exploring Microsoft Agent Framework                         | [Link](./14-microsoft-agent-framework/README.md)                            |                                                            |                                                                                        |
 | Building Computer Use Agents (CUA)           | [Link](./15-browser-use/README.md)     |                                                            | [Link](https://docs.browser-use.com/examples/templates/playwright-integration)         |
-| Deploying Scalable Agents                    | [Link](./16-deploying-scalable-agents/README.md) |                                                    | [Link](https://learn.microsoft.com/azure/ai-foundry/agents/overview)                   |
-| Creating Local AI Agents                     | [Link](./17-creating-local-ai-agents/README.md)  |                                                    | [Link](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)                    |
+| Deploying Scalable Agents                    | [Link](./16-deploying-scalable-agents/README.md) |                                                    | [Link](https://learn.microsoft.com/azure/foundry/agents/overview)                      |
+| Creating Local AI Agents                     | [Link](./17-creating-local-ai-agents/README.md)  |                                                    | [Link](https://learn.microsoft.com/azure/foundry-local/get-started)                   |
 | Securing AI Agents                           | [Link](./18-securing-ai-agents/README.md)  |                                                            | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 
-## 🎒 Other Kurses
+## 🎒 Other Courses
 
-Our team dey produce other kurs dem! Check dis ones:
+Our team dey produce other kurs too! Check dem:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -141,7 +143,7 @@ Our team dey produce other kurs dem! Check dis ones:
 
 ---
  
-### Core Learning
+### Main Learning
 [![ML for Beginners](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Data Science for Beginners](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI for Beginners](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
@@ -158,40 +160,40 @@ Our team dey produce other kurs dem! Check dis ones:
 [![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## 🌟 Community Thanks
+## 🌟 Thanks to Community
 
-Tank you to [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) for to help put important code samples wey show how Agentic RAG dey work. 
+Thanks to [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) for contributing important code samples wey dey show Agentic RAG. 
 
-## Contributing
+## How to Contribute
 
-Dis project dey welcome help and suggestions. Most contributions need say you gree to one
-Contributor License Agreement (CLA) wey talk say you get di right, and you really gats to give us
-di rights to use your wok. For details, check <https://cla.opensource.microsoft.com>.
+This project welcome contributions and suggestions.  Most contributions need make you agree to one
+Contributor License Agreement (CLA) wey talk say you get right to give us, and you really dey give us,
+the rights to use your contribution. For details, visit <https://cla.opensource.microsoft.com>.
 
-When you submit pull request, one CLA bot go automatically check whether you need give
-one CLA and im go put di correct style for di PR (like status check, comment). Just follow the instructions
-wey di bot talk. You go only need do dis one time for all repos wey use our CLA.
+When you submit one pull request, one CLA bot go automatically check whether you need to provide
+one CLA and mark the PR well (for example, status check, comment). Just follow the instructions
+wey the bot give. You go only need do am once for all repos wey dey use our CLA.
 
-Dis project don adopt di [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-For more info see di [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or
-contact [opencode@microsoft.com](mailto:opencode@microsoft.com) if you get any other questions or talk.
+This project don adopt the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
+For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or
+contact [opencode@microsoft.com](mailto:opencode@microsoft.com) if you get any more questions or comments.
 
 ## Trademarks
 
-Dis project fit get trademarks or logos for projects, products, or services. Authorized use of Microsoft
-trademarks or logos gats follow
+This project fit get trademarks or logos for projects, products, or services. Any authorized use of Microsoft
+trademarks or logos must follow
 [Microsoft's Trademark & Brand Guidelines](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
-Use of Microsoft trademarks or logos for modified versions of dis project no suppose make people confuse or make dem think Microsoft dey sponsor am.
-Any use of third-party trademarks or logos gots follow their own policies.
+If you use Microsoft trademarks or logos for modified versions of this project, e no suppose cause confusion or make people think say Microsoft sponsor am.
+Any use of third-party trademarks or logos must follow the policies of those third parties.
 
-## Getting Help
+## How to Get Help
 
 
-If you jam wahala or get any question about how to build AI apps, join:
+If you stuck or get any questions about building AI apps, join:
 
 [![Microsoft Foundry Discord](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
 
-If you get product feedback or meet error while you dey build, visit:
+If you get product feedback or encounter errors while building, visit:
 
 [![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 

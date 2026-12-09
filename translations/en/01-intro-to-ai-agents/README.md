@@ -121,7 +121,7 @@ In this course, we focus on the **Microsoft Agent Framework (MAF)** for building
 
 ## Code Samples
 
-Ready to see it in action? Here are the code samples for this lesson:
+Before running the Python notebook, complete the [course setup and sign-in checks](../00-course-setup/README.md#verify-your-setup). A personal Microsoft account with access to the Foundry project is sufficient.
 
 - 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
 - 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)

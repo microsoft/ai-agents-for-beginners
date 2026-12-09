@@ -2,30 +2,30 @@
 
 ## Projekto apžvalga
 
-Ši saugykla yra „AI Agentai pradedantiesiems“ – išsamus edukacinis kursas, mokantis visko, kas reikalinga AI agentų kūrimui. Kursą sudaro 18 pamokų (numeruotos nuo 00 iki 18), apimančių pagrindus, projektavimo šablonus, karkasus, gamybinį diegimą, vietinius/įrenginyje veikiančius agentus ir AI agentų saugumą.
+Šioje saugykloje pateikiamas „AI Agents for Beginners“ – išsamus mokomasis kursas, kuriame mokoma visko, ko reikia norint kurti DI agentus. Kursą sudaro 18 pamokų (sunumeruotų nuo 00 iki 18), kuriose aptariami pagrindai, projektavimo šablonai, karkasai, diegimas gamybinėje aplinkoje, vietiniai ir įrenginyje veikiantys agentai bei DI agentų sauga.
 
 **Pagrindinės technologijos:**
 - Python 3.12+
-- Jupyter užrašų knygelės interaktyviam mokymuisi
-- AI karkasai: Microsoft Agent Framework (MAF)
-- Azure AI paslaugos: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Jupyter užrašinės interaktyviajam mokymuisi
+- DI karkasai: Microsoft Agent Framework (MAF)
+- Debesijos platforma: Microsoft Foundry ir Microsoft Foundry Agent Service
 
 **Architektūra:**
-- Pamokų pagrindu struktūrizuota (00-18 katalogai)
-- Kiekviena pamoka turi: README dokumentaciją, kodo pavyzdžius (Jupyter užrašų knygeles) ir paveikslėlius
-- Daugiakalbė palaikymas automatizuotos vertimo sistemos dėka
-- Po vieną Python užrašų knygelę kiekvienai pamokai, naudojant Microsoft Agent Framework
+- Pamokomis pagrįsta struktūra (katalogai 00–18)
+- Kiekvienoje pamokoje yra: README dokumentacija, kodo pavyzdžiai (Jupyter užrašinės) ir vaizdai
+- Kelių kalbų palaikymas naudojant automatinio vertimo sistemą
+- Visose pamokose pateikiamos Python užrašinės; debesijos pavyzdžiuose daugiausia naudojama Microsoft Agent Framework, išskyrus konkretiems teikėjams skirtas ir vietinės vykdymo aplinkos išimtis
 
 ## Sąrankos komandos
 
-### Reikalavimai
+### Būtinosios sąlygos
 - Python 3.12 arba naujesnė versija
-- Azure prenumerata (Microsoft Foundry)
-- Azure CLI įdiegtas ir autentifikuotas (`az login`)
+- Azure prenumerata (skirta Microsoft Foundry)
+- Įdiegta ir autentifikuota Azure CLI (`az login`)
 
-### Pradinis nustatymas
+### Pradinė sąranka
 
-1. **Klonuokite arba sukite saugyklą:**
+1. **Klonuokite saugyklą arba sukurkite jos šakotąją kopiją:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
    # OR
@@ -33,7 +33,7 @@
    cd ai-agents-for-beginners
    ```
 
-2. **Sukurkite ir aktyvuokite Python virtualią aplinką:**
+2. **Sukurkite ir suaktyvinkite Python virtualiąją aplinką:**
    ```bash
    python3 -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
@@ -47,26 +47,27 @@
 4. **Nustatykite aplinkos kintamuosius:**
    ```bash
    cp .env.example .env
-   # Edit .env with your API keys and endpoints
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
 ### Būtini aplinkos kintamieji
 
-Microsoft Foundry (būtina):
-- `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry projekto galinis taškas
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Modelio diegimo pavadinimas (pvz., gpt-5-mini)
+**Microsoft Foundry** (būtina):
+- `AZURE_AI_PROJECT_ENDPOINT` – Microsoft Foundry projekto galinis punktas
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` – Modelio diegimo pavadinimas (pvz., gpt-5-mini)
 
-Azure AI Search (Pamoka 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search galinis taškas
-- `AZURE_SEARCH_API_KEY` - Azure AI Search API raktas
+**Pasirenkamajai paieškos integracijai 16-oje pamokoje**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` – Foundry IQ (Azure AI Search) paslaugos galinis punktas
+- `AZURE_SEARCH_API_KEY` – Esamo indekso užklausos raktas. 05-os pamokos Python užrašinėje naudojami atmintyje saugomi duomenys.
 
-Autentifikacija: paleiskite `az login` prieš paleisdami užrašų knygeles (naudoja `AzureCliCredential`).
+Autentifikavimas: prieš paleisdami užrašines vykdykite `az login` (naudojama `AzureCliCredential`).
 
-## Vystymo darbo eiga
+## Kūrimo darbo eiga
 
-### Jupyter užrašų knygelių paleidimas
+### Jupyter užrašinių vykdymas
 
-Kiekviena pamoka turi keletą Jupyter užrašų knygelių, skirtų skirtingiems karkasams:
+Kiekvienoje pamokoje yra kelios Jupyter užrašinės, skirtos skirtingiems karkasams:
 
 1. **Paleiskite Jupyter:**
    ```bash
@@ -75,21 +76,21 @@ Kiekviena pamoka turi keletą Jupyter užrašų knygelių, skirtų skirtingiems 
 
 2. **Eikite į pamokos katalogą** (pvz., `01-intro-to-ai-agents/code_samples/`)
 
-3. **Atidarykite ir paleiskite užrašų knygeles:**
-   - `*-python-agent-framework.ipynb` - Naudojant Microsoft Agent Framework (Python)
-   - `*-dotnet-agent-framework.ipynb` - Naudojant Microsoft Agent Framework (.NET)
+3. **Atidarykite ir vykdykite užrašines:**
+   - `*-python-agent-framework.ipynb` – naudojant Microsoft Agent Framework (Python)
+   - `*-dotnet-agent-framework.ipynb` – naudojant Microsoft Agent Framework (.NET)
 
 ### Darbas su Microsoft Agent Framework
 
-Microsoft Agent Framework + Microsoft Foundry:
+**Microsoft Agent Framework + Microsoft Foundry:**
 - Reikalinga Azure prenumerata
-- Naudoja `FoundryChatClient` Agent Service V2 (agentai matomi Foundry portale)
-- Gamybai paruošta su įmontuotu stebėjimu
+- Projekto Responses API naudojamas `FoundryChatClient`; `as_agent()` sukuria procese veikiantį agentą, o ne portalo išteklių.
+- Parengta naudoti gamybinėje aplinkoje, įdiegtos stebimumo funkcijos
 - Failų šablonas: `*-python-agent-framework.ipynb`
 
 ## Testavimo instrukcijos
 
-Tai edukacinė saugykla su pavyzdiniu kodu, o ne gamybinis kodas su automatizuotais testais. Norėdami patikrinti savo sąranką ir pakeitimus:
+Tai mokomoji saugykla su kodo pavyzdžiais, o ne gamybinio kodo saugykla su automatiniais testais. Norėdami patikrinti sąranką ir pakeitimus:
 
 ### Rankinis testavimas
 
@@ -99,7 +100,7 @@ Tai edukacinė saugykla su pavyzdiniu kodu, o ne gamybinis kodas su automatizuot
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Patikrinkite užrašų knygelių vykdymą:**
+2. **Patikrinkite užrašinės vykdymą:**
    ```bash
    # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
@@ -110,35 +111,35 @@ Tai edukacinė saugykla su pavyzdiniu kodu, o ne gamybinis kodas su automatizuot
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Atskirų užrašų knygelių paleidimas
+### Atskirų užrašinių vykdymas
 
-Atidarykite užrašų knygeles Jupyter ir vykdykite langelius iš eilės. Kiekviena užrašų knygelė yra savarankiška ir apima:
-- Importavimo teiginius
-- Konfigūracijos įkėlimą
-- Pavyzdinius agentų įgyvendinimus
-- Numatomus rezultatus markdown langeliuose
+Atidarykite užrašines Jupyter aplinkoje ir vykdykite langelius iš eilės. Kiekviena užrašinė yra savarankiška ir joje yra:
+- Importavimo sakiniai
+- Konfigūracijos įkėlimas
+- Agentų įgyvendinimo pavyzdžiai
+- Tikėtini rezultatai „Markdown“ langeliuose
 
-### Išdėstytų agentų vardiklio testavimas
+### Įdiegtų agentų dūminis testavimas
 
-Pamokose, kuriose agentas diegiamas kaip Microsoft Foundry talpinamas agentas (01, 04, 05, 16), saugykla turi vardiklio testų katalogus `tests/`, kurie vykdomi `.github/workflows/smoke-test.yml` darbo eigos per [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) veiksmą. Tai lengvi po diegimo išankstiniai patikrinimai (ar agentas pasiekiamas ir ar atitinka pagrindinius užklausų lūkesčius?), papildantys vertinimo procesą pamokose 10 ir 16. Žr. [tests/README.md](./tests/README.md) dėl katalogo-pamokos-agentų atitikimo. Pamoka 17 paleidžiama vietoje su Foundry Local ir neturi talpinamo galinio taško, todėl ji validuojama tiesiogiai paleidžiant jos užrašų knygelę.
+Pamokose, kuriose agentas įdiegiamas kaip Microsoft Foundry priglobtas agentas (01, 04, 05, 16), saugykloje pateikiami dūminio testavimo katalogai, esantys `tests/`. Juos vykdo `.github/workflows/smoke-test.yml` darbo eiga, naudodama [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) veiksmą. Tai lengvas patikrinimas po diegimo (ar agentas pasiekiamas ir laikosi pagrindinių raginimų lūkesčių?), papildantis 10-os ir 16-os pamokų vertinimo konvejerį. Katalogo, pamokos ir agento atitiktį žr. [tests/README.md](./tests/README.md). 17-oje pamokoje naudojama vietinė Foundry Local aplinka ir nėra priglobto galinio punkto, todėl ji tikrinama tiesiogiai paleidžiant jos užrašinę.
 
 ## Kodo stilius
 
 ### Python konvencijos
 
 - **Python versija**: 3.12+
-- **Kodo stilius**: Laikykitės standartinių Python PEP 8 konvencijų
-- **Užrašų knygelės**: Naudokite aiškius markdown langelius koncepcijoms paaiškinti
-- **Importai**: Grupėkite pagal standartinę biblioteką, trečiųjų šalių ir vietinius importus
+- **Kodo stilius**: laikykitės standartinių Python PEP 8 konvencijų
+- **Užrašinės**: naudokite aiškius „Markdown“ langelius sąvokoms paaiškinti
+- **Importai**: grupuokite standartinės bibliotekos, trečiųjų šalių ir vietinius importus
 
-### Jupyter užrašų knygelių konvencijos
+### Jupyter užrašinių konvencijos
 
-- Įtraukite aprašomuosius markdown langelius prieš kodo langelius
-- Užrašų knygelėse pridėkite pavyzdinius išėjimus
-- Naudokite aiškius kintamųjų pavadinimus, atitinkančius pamokos koncepcijas
-- Išlaikykite užrašų knygelės vykdymo tvarką nuoseklią (langelis 1 → 2 → 3...)
+- Prieš kodo langelius įtraukite aprašomuosius „Markdown“ langelius
+- Užrašinėse pridėkite rezultatų pavyzdžių, kuriais būtų galima remtis
+- Naudokite aiškius kintamųjų pavadinimus, atitinkančius pamokos sąvokas
+- Užrašinės langelius vykdykite nuosekliai (1 langelis → 2 → 3...)
 
-### Failų organizavimas
+### Failų struktūra
 
 ```
 <lesson-number>-<lesson-name>/
@@ -150,53 +151,53 @@ Pamokose, kuriose agentas diegiamas kaip Microsoft Foundry talpinamas agentas (0
     └── *.png
 ```
 
-## Kūrimas ir diegimas
+## Komponavimas ir diegimas
 
 ### Dokumentacijos kūrimas
 
-Ši saugykla naudoja Markdown dokumentacijai:
-- README.md failai kiekviename pamokos kataloge
-- Pagrindinis README.md saugyklos šaknyje
-- Automatizuota vertimo sistema per GitHub Actions
+Dokumentacijai šioje saugykloje naudojamas Markdown:
+- README.md failai kiekvienos pamokos aplanke
+- Pagrindinis README.md saugyklos šakniniame kataloge
+- Automatinio vertimo sistema, naudojanti GitHub Actions
 
-### CI/CD srautas
+### CI/CD konvejeris
 
-Vieta: `.github/workflows/`:
+Yra aplanke `.github/workflows/`:
 
-1. **co-op-translator.yml** - Automatinis vertimas į 50+ kalbų
-2. **welcome-issue.yml** - Sveikina naujus problemų kūrėjus
-3. **welcome-pr.yml** - Sveikina naujus pull request bendradarbius
+1. **co-op-translator.yml** – automatinis vertimas į daugiau nei 50 kalbų
+2. **welcome-issue.yml** – pasveikina naujų problemų pranešimų kūrėjus
+3. **welcome-pr.yml** – pasveikina naujus įnašus teikiančius pull request kūrėjus
 
 ### Diegimas
 
-Tai edukacinė saugykla – nėra diegimo proceso. Vartotojai:
-1. Klonuoja arba sukuria saugyklos forką
-2. Paleidžia užrašų knygeles vietoje arba GitHub Codespaces aplinkoje
-3. Mokosi modifikuodami ir eksperimentuodami su pavyzdžiais
+Tai mokomoji saugykla – diegimo proceso nėra. Naudotojai:
+1. Sukuria saugyklos šakotąją kopiją arba ją klonuoja
+2. Paleidžia užrašines vietoje arba GitHub Codespaces aplinkoje
+3. Mokosi keisdami pavyzdžius ir eksperimentuodami su jais
 
-## Pull Request (PR) gairės
+## Pull request gairės
 
 ### Prieš pateikiant
 
-1. **Išbandykite savo pakeitimus:**
-   - Paleiskite paveiktas užrašų knygeles pilnai
-   - Patikrinkite, kad visi langeliai vyksta be klaidų
-   - Įsitikinkite, kad rezultatai yra teisingi
+1. **Išbandykite pakeitimus:**
+   - Iki galo paleiskite paveiktas užrašines
+   - Patikrinkite, ar visi langeliai vykdomi be klaidų
+   - Patikrinkite, ar rezultatai tinkami
 
 2. **Dokumentacijos atnaujinimai:**
-   - Atnaujinkite README.md, jei pridedate naujas sąvokas
-   - Pridėkite komentarus užrašų knygelėse dėl sudėtingo kodo
-   - Įsitikinkite, kad markdown langeliai paaiškina paskirtį
+   - Atnaujinkite README.md, jei pridedate naujų sąvokų
+   - Sudėtingam kodui užrašinėse pridėkite komentarų
+   - Įsitikinkite, kad „Markdown“ langeliai paaiškina paskirtį
 
 3. **Failų pakeitimai:**
-   - Venkite įsipareigojimų `.env` failams (naudokite `.env.example`)
-   - Neišsaugokite `venv/` ar `__pycache__/` katalogų
-   - Išlaikykite užrašų knygelių išėjimus, kai jie demonstruoja sąvokas
-   - Pašalinkite laikinuosius failus ir atsargines užrašų knygeles (`*-backup.ipynb`)
+   - Venkite įtraukti į pakeitimų rinkinį `.env` failus (naudokite `.env.example`)
+   - Neįtraukite į pakeitimų rinkinį `venv/` arba `__pycache__/` katalogų
+   - Palikite užrašinių rezultatus, kai jie padeda paaiškinti sąvokas
+   - Pašalinkite laikinus failus ir atsargines užrašines (`*-backup.ipynb`)
 
-### PR antraštės formatas
+### PR pavadinimo formatas
 
-Naudokite aprašomas antraštes:
+Naudokite aprašomuosius pavadinimus:
 - `[Lesson-XX] Add new example for <concept>`
 - `[Fix] Correct typo in lesson-XX README`
 - `[Update] Improve code sample in lesson-XX`
@@ -204,111 +205,113 @@ Naudokite aprašomas antraštes:
 
 ### Būtini patikrinimai
 
-- Užrašų knygelės turi vykdyti be klaidų
+- Užrašinės turi būti vykdomos be klaidų
 - README failai turi būti aiškūs ir tikslūs
-- Vadovaukitės esamais kodo šablonais saugykloje
-- Išlaikykite nuoseklumą su kitomis pamokomis
+- Laikykitės esamų saugyklos kodo šablonų
+- Išlaikykite kitų pamokų nuoseklumą
 
 ## Papildomos pastabos
 
 ### Dažnos klaidos
 
 1. **Python versijų neatitikimas:**
-   - Naudokite Python 3.12+ versiją
-   - Kai kurios bibliotekos gali neveikti su senesnėmis versijomis
-   - Naudokite `python3 -m venv`, kad nurodytumėte Python versiją tiksliai
+   - Įsitikinkite, kad naudojama Python 3.12 ar naujesnė versija
+   - Kai kurie paketai gali neveikti su senesnėmis versijomis
+   - Naudokite `python3 -m venv`, kad aiškiai nurodytumėte Python versiją
 
 2. **Aplinkos kintamieji:**
-   - Visada kurkite `.env` iš `.env.example`
-   - Neišsaugokite `.env` failo (jis yra `.gitignore`)
-   - Autentifikuokitės naudodami `az login` be rakto Entra ID autentifikacijai
+   - Visada sukurkite `.env` iš `.env.example`
+   - Neįtraukite į pakeitimų rinkinį `.env` failo (jis nurodytas `.gitignore`)
+   - Prisijunkite naudodami `az login`, kad autentifikuotumėtės Entra ID be raktų
 
-3. **Paketo konfliktai:**
-   - Naudokite švarią virtualią aplinką
+3. **Paketų konfliktai:**
+   - Naudokite naują virtualiąją aplinką
    - Įdiekite iš `requirements.txt`, o ne atskirus paketus
-   - Kai kurios užrašų knygelės gali reikalauti papildomų paketų, minimų jų markdown langeliuose
+   - Kai kurioms užrašinėms gali reikėti papildomų paketų, nurodytų jų „Markdown“ langeliuose
 
 4. **Azure paslaugos:**
-   - Azure AI paslaugos reikalauja aktyvios prenumeratos
+   - Azure AI paslaugoms būtina aktyvi prenumerata
    - Kai kurios funkcijos priklauso nuo regiono
    - Įsitikinkite, kad jūsų Azure OpenAI modelio diegimas palaiko Responses API
 
 ### Mokymosi kelias
 
-Rekomenduojama sesijų tvarka:
-1. **00-course-setup** - pradžia su aplinkos nustatymu
-2. **01-intro-to-ai-agents** - Supažindinimas su AI agentų pagrindais
-3. **02-explore-agentic-frameworks** - Susipažinimas su skirtingais karkasais
-4. **03-agentic-design-patterns** - Pagrindiniai projektavimo šablonai
-5. Toliau pereikite per pamokas nuosekliai pagal numeraciją
+Rekomenduojama pamokų eiga:
+1. **00-course-setup** – pradėkite čia, kad nustatytumėte aplinką
+2. **01-intro-to-ai-agents** – susipažinkite su DI agentų pagrindais
+3. **02-explore-agentic-frameworks** – sužinokite apie įvairius karkasus
+4. **03-agentic-design-patterns** – pagrindiniai projektavimo šablonai
+5. Tęskite mokytis nuosekliai pagal sunumeruotas pamokas
 
 ### Karkaso pasirinkimas
 
-Pasirinkite karkasą pagal tikslus:
-- **Visos pamokos**: Microsoft Agent Framework (MAF) su `FoundryChatClient`
-- **Agentai registruojasi serveryje** Microsoft Foundry Agent Service V2 ir matomi Foundry portale
+Rinkitės karkasą ir vykdymo aplinką pagal savo tikslus:
+- **Daugumai debesijos Python pavyzdžių**: Microsoft Agent Framework (MAF) su `FoundryChatClient`; `as_agent()` sukuria procese veikiantį agentą.
+- **Išimtys**: kai kuriuose pavyzdžiuose tiesiogiai iškviečiama Azure OpenAI, o 17-oje pamokoje naudojama Foundry Local. Būtinas sąlygas rasite pamokos README faile.
+- **Serverio pusės raginimų agentams** būtina aiškiai iškviesti agento versijos kūrimą. Karkaso kodo priegloba yra atskiras diegimo etapas; žr. 02-ą ir 16-ą pamokas.
 
-### Pagalba
+### Pagalbos gavimas
 
 - Prisijunkite prie [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Peržiūrėkite pamokų README failus dėl konkrečių nurodymų
-- Patikrinkite pagrindinį [README.md](./README.md) dėl kurso apžvalgos
-- Žr. [Course Setup](./00-course-setup/README.md) dėl detalių sąrankos instrukcijų
+- Daugiau konkrečių nurodymų rasite pamokų README failuose
+- Kurso apžvalgą rasite pagrindiniame [README.md](./README.md)
+- Išsamias sąrankos instrukcijas rasite puslapyje [Course Setup](./00-course-setup/README.md)
 
 ### Prisidėjimas
 
-Tai atviras edukacinis projektas. Kviečiame prisidėti:
+Tai atviras mokomasis projektas. Kviečiame prisidėti:
 - Tobulinti kodo pavyzdžius
-- Taisyti rašybos klaidas arba klaidas
-- Pridėti paaiškinančius komentarus
-- Siūlyti naujas pamokų temas
+- Taisyti rašybos klaidas ir netikslumus
+- Pridėti paaiškinamųjų komentarų
+- Siūlyti naujų pamokų temų
 - Versti į kitas kalbas
 
-Žr. [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) dėl esamų poreikių.
+Žr. [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues), kur nurodyti dabartiniai poreikiai.
 
-## Projekto specifinis kontekstas
+## Konkreti projekto informacija
 
-### Daugiakalbė palaikymas
+### Kelių kalbų palaikymas
 
-Ši saugykla naudoja automatizuotą vertimo sistemą:
+Šioje saugykloje naudojama automatinio vertimo sistema:
 - Palaikoma daugiau nei 50 kalbų
-- Vertimai saugomi `/translations/<lang-code>/` kataloguose
-- GitHub Actions darbo eiga tvarko vertimų atnaujinimus
-- Šaltinio failai yra anglų kalba saugyklos šaknyje
+- Vertimai pateikiami `/translations/<lang-code>/` kataloguose
+- „GitHub Actions“ darbo eiga tvarko vertimų atnaujinimus
+- Šaltinio failai saugyklos šakniniame kataloge pateikiami anglų kalba
 
-### Pamokos struktūra
+### Pamokų struktūra
 
-Kiekviena pamoka laikosi nuoseklaus šablono:
-1. Vaizdo miniatiūra su nuoroda
-2. Rašytinė pamokos medžiaga (README.md)
-3. Kodo pavyzdžiai keliuose karkasuose
-4. Mokymosi tikslai ir reikalavimai
-5. Papildomi mokymosi ištekliai su nuorodomis
+Visose pamokose laikomasi nuoseklios struktūros:
+1. Vaizdo įrašo miniatiūra su nuoroda
+2. Rašytinis pamokos turinys (README.md)
+3. Kodo pavyzdžiai, skirti keliems karkasams
+4. Mokymosi tikslai ir būtinosios sąlygos
+5. Nuorodos į papildomus mokymosi išteklius
 
 ### Kodo pavyzdžių pavadinimai
 
 Formatas: `<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - Pamoka 1, MAF Python
-- `14-sequential.ipynb` - Pamoka 14, MAF pažangūs šablonai
-- `16-python-agent-framework.ipynb` - Pamoka 16, gamybinis klientų aptarnavimo agentas
-- `17-local-agent-foundry-local.ipynb` - Pamoka 17, vietinis agentas su Foundry Local + Qwen
+- `01-python-agent-framework.ipynb` – 1-oji pamoka, MAF Python
+- `14-sequential.ipynb` – 14-oji pamoka, pažangūs MAF šablonai
+- `16-python-agent-framework.ipynb` – 16-oji pamoka, gamybinis klientų aptarnavimo agentas
+- `17-local-agent-foundry-local.ipynb` – 17-oji pamoka, vietinis agentas su Foundry Local + Qwen
 
 ### Specialūs katalogai
 
-- `translated_images/` - Vietiniai paveikslėliai vertimams
-- `images/` - Originalūs paveikslėliai anglų turiniui
-- `.devcontainer/` - VS Code vystymo konteinerio konfigūracija
-- `.github/` - GitHub Actions darbo eigos ir šablonai
+- `translated_images/` – lokalizuoti vertimų vaizdai
+- `images/` – originalūs vaizdai angliškam turiniui
+- `.devcontainer/` – VS Code kūrimo konteinerio konfigūracija
+- `.github/` – „GitHub Actions“ darbo eigos ir šablonai
 
 ### Priklausomybės
 
 Pagrindiniai paketai iš `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Agentų tarpusavio protokolo palaikymas
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI paslaugos
-- `azure-identity` - Azure autentifikacija (AzureCliCredential)
-- `azure-search-documents` - Azure AI Search integracija
-- `mcp[cli]` - Modelio konteksto protokolo palaikymas
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` – Microsoft Agent Framework ir kurso integracijos
+- `azure-ai-projects` – Microsoft Foundry projektai ir agentų versijos
+- `azure-identity` – Azure autentifikavimas (AzureCliCredential)
+- `azure-search-documents` – Azure AI Search integracija
+- `mcp[cli]` – Model Context Protocol palaikymas
+
+Pasirenkamieji nuotoliniai A2A klientai naudoja `agent-framework-a2a` ir `a2a-sdk`; jų versijos atskirai užfiksuotos faile `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 

@@ -1,22 +1,35 @@
-# Przykład serwera MCP Github
+# Przykład serwera Github MCP
 
 ## Opis
 
-To była demonstracja stworzona na Hackathon AI Agents organizowany przez Microsoft Reactor.
+To demo zostało stworzone na potrzeby hackathonu AI Agents organizowanego przez Microsoft Reactor.
 
-Narzędzie służy do rekomendowania projektów hackathonowych na podstawie repozytoriów użytkownika na Github.
-Osiąga się to poprzez:
+Narzędzia służą do rekomendowania projektów hackathonowych na podstawie repozytoriów GitHub użytkownika.
+Odbywa się to w następujący sposób:
 
-1. **Agent Github** - Korzysta z serwera MCP Github, aby pobrać repozytoria i informacje o tych repozytoriach.
-2. **Agent Hackathon** - Analizuje dane od Agenta Github i wymyśla kreatywne pomysły na projekty hackathonowe bazując na repozytoriach, językach używanych przez użytkownika oraz ścieżkach projektów na hackathon AI Agents.
-3. **Agent Wydarzeń** - Na podstawie sugestii agenta hackathonowego, agent wydarzeń poleca odpowiednie wydarzenia z serii hackathonów AI Agent.
+1. **Agent GitHub** - Korzysta z serwera Github MCP, aby pobierać repozytoria i informacje na ich temat.
+2. **Agent hackathonowy** - Pobiera dane od agenta GitHub i opracowuje kreatywne pomysły na projekty hackathonowe na podstawie projektów, języków używanych przez użytkownika i ścieżek tematycznych hackathonu AI Agents.
+3. **Agent wydarzeń** - Na podstawie sugestii agenta hackathonowego agent wydarzeń poleca odpowiednie wydarzenia z serii AI Agent Hackathon.
 ## Uruchamianie kodu 
+
+### Instalowanie zależności
+
+Ten opcjonalny interfejs Chainlit UI korzysta z wbudowanej integracji MCP Chainlit. Chainlit
+2.12.0 obecnie wymaga `mcp<2`, podczas gdy inne przykłady MCP z kursu korzystają z
+MCP SDK 2.3.0. Uruchamiaj to demo we własnym środowisku wirtualnym:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ### Zmienne środowiskowe
 
-Ta demonstracja wykorzystuje Microsoft Agent Framework, Azure OpenAI Service, serwer MCP Github oraz Azure AI Search.
+To demo korzysta z Microsoft Agent Framework, Azure OpenAI Service, serwera Github MCP i Azure AI Search.
 
-Upewnij się, że masz ustawione odpowiednie zmienne środowiskowe do korzystania z tych narzędzi:
+Upewnij się, że ustawiono odpowiednie zmienne środowiskowe, aby korzystać z tych narzędzi:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -27,43 +40,43 @@ AZURE_SEARCH_API_KEY=""
 
 ## Uruchamianie serwera Chainlit
 
-Aby połączyć się z serwerem MCP, ta demonstracja używa Chainlit jako interfejsu czatu. 
+Aby połączyć się z serwerem MCP, to demo korzysta z Chainlit jako interfejsu czatu. 
 
-Aby uruchomić serwer, użyj następującego polecenia w terminalu:
+Aby uruchomić serwer, użyj w terminalu następującego polecenia:
 
 ```bash
 chainlit run app.py -w
 ```
 
-To powinno uruchomić twój serwer Chainlit na `localhost:8000` oraz wypełnić twój indeks wyszukiwania Azure AI treścią z `event-descriptions.md`.
+Spowoduje to uruchomienie serwera Chainlit pod adresem `localhost:8000` oraz wypełnienie indeksu Azure AI Search zawartością `event-descriptions.md`. 
 
 ## Łączenie się z serwerem MCP
 
-Aby połączyć się z serwerem MCP Github, wybierz ikonę "wtyczki" pod polem czatu "Wpisz wiadomość tutaj..":
+Aby połączyć się z serwerem Github MCP, kliknij ikonę „wtyczki” pod polem czatu „Wpisz tutaj wiadomość..”:
 
-![MCP Connect](../../../../../translated_images/pl/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![Połączenie MCP](../../../../../translated_images/pl/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Następnie możesz kliknąć na "Połącz MCP", aby dodać polecenie łączące się z serwerem MCP Github:
+Następnie możesz kliknąć „Połącz z MCP”, aby dodać polecenie łączenia się z serwerem Github MCP:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Zamień "[YOUR PERSONAL ACCESS TOKEN]" na swój rzeczywisty Token Dostępu Osobistego.
+Zastąp „[YOUR PERSONAL ACCESS TOKEN]” swoim rzeczywistym tokenem dostępu osobistego. 
 
-Po połączeniu powinieneś zobaczyć (1) obok ikony wtyczki, co potwierdza połączenie. Jeśli nie, spróbuj ponownie uruchomić serwer chainlit poleceniem `chainlit run app.py -w`.
+Po połączeniu obok ikony wtyczki powinna pojawić się liczba (1), potwierdzająca nawiązanie połączenia. Jeśli tak się nie stanie, spróbuj ponownie uruchomić serwer Chainlit za pomocą `chainlit run app.py -w`.
 
-## Korzystanie z demonstracji 
+## Korzystanie z demo 
 
-Aby rozpocząć działanie agenta rekomendującego projekty hackathonowe, możesz wpisać wiadomość taką jak:
+Aby rozpocząć przepływ pracy agentów polecających projekty hackathonowe, możesz wpisać wiadomość, taką jak: 
 
-"Zaproponuj projekty hackathonowe dla użytkownika Github koreyspace"
+„Poleć projekty hackathonowe dla użytkownika GitHub koreyspace”
 
-Agent Router przeanalizuje twoje zapytanie i zdecyduje, która kombinacja agentów (Github, Hackathon i Wydarzenia) jest najlepiej dopasowana do obsługi twojego zapytania. Agenci współpracują, aby dostarczyć kompleksowe rekomendacje oparte na analizie repozytoriów Github, generowaniu pomysłów na projekty i odpowiednich wydarzeniach technologicznych.
+Agent routera przeanalizuje Twoje zapytanie i ustali, która kombinacja agentów (GitHub, hackathonowy i wydarzeń) najlepiej się nim zajmie. Agenci współpracują ze sobą, aby przedstawić kompleksowe rekomendacje oparte na analizie repozytoriów GitHub, tworzeniu pomysłów na projekty i odpowiednich wydarzeniach technologicznych.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrzeczenie się odpowiedzialności**:
-Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy pamiętać, że tłumaczenia automatyczne mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym powinien być uważany za źródło autorytatywne. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

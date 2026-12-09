@@ -1,274 +1,249 @@
 # Membangun Sistem Komunikasi Agen-ke-Agen dengan MCP
 
-> TL;DR - Bisakah Anda Membangun Komunikasi Agent2Agent di MCP? Bisa!
+> Contoh ini menggunakan MCP Python SDK 2.3.0 untuk mendemonstrasikan Streamable HTTP, pembaruan progres, elisitasi manusia, dan penyimpanan peristiwa dalam memori. Contoh ini tidak mempertahankan sesi klien saat proses dimulai ulang. Sampling yang diprakarsai server tidak digunakan; hubungkan penyedia model secara langsung saat server memerlukan konten yang dihasilkan model.
 
-MCP telah berkembang pesat melampaui tujuan awalnya yaitu "memberikan konteks kepada LLM". Dengan peningkatan terbaru termasuk [streaming yang dapat dilanjutkan](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [elicitation](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling), dan notifikasi ([progress](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) dan [resources](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), MCP kini menyediakan fondasi yang kuat untuk membangun sistem komunikasi agen-ke-agen yang kompleks.
+MCP menyediakan cara standar bagi host untuk terhubung ke alat dan data. Contoh ini berfokus pada pola SDK terkini untuk Streamable HTTP, notifikasi progres, dan elisitasi. Untuk panduan integrasi Agent Framework terkini, lihat [panduan migrasi MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
+
+Klien mandiri menggunakan `ClientSession` untuk mendemonstrasikan callback progres dan elisitasi tingkat protokol secara langsung. Ini terpisah dari penyuntikan sesi tingkat rendah ke alat MCP Agent Framework; untuk alat MCP yang dikelola framework, gunakan siklus hidup `mcp.Client` tingkat tinggi yang dijelaskan dalam panduan migrasi.
 
 ## Kesalahpahaman tentang Agen/Alat
 
-Seiring semakin banyak pengembang mengeksplorasi alat dengan perilaku agen (berjalan dalam waktu lama, mungkin memerlukan masukan tambahan di tengah eksekusi, dan lain-lain), kesalahpahaman umum adalah bahwa MCP tidak cocok terutama karena contoh awal dari alat yang primitif hanya berfokus pada pola permintaan-tanggapan sederhana.
+Seiring makin banyak pengembang menjelajahi alat dengan perilaku agentik (berjalan dalam waktu lama, mungkin memerlukan masukan tambahan saat sedang berjalan, dll.), kesalahpahaman umum adalah bahwa MCP pada dasarnya tidak cocok karena contoh awal primitif alatnya berfokus pada pola permintaan-respons sederhana.
 
-Persepsi ini sudah usang. Spesifikasi MCP telah ditingkatkan secara signifikan dalam beberapa bulan terakhir dengan kemampuan yang menutup celah untuk membangun perilaku agen yang berjalan lama:
+Alat MCP dapat mendukung perilaku agen yang berjalan lama ketika host dan server menerapkan fitur protokol yang relevan:
 
-- **Streaming & Hasil Parsial**: Pembaruan progres secara real-time selama eksekusi  
-- **Kemampuan Dilanjutkan**: Klien bisa menyambung kembali dan melanjutkan setelah terputus  
-- **Ketahanan**: Hasil bertahan setelah restart server (misalnya melalui tautan sumber daya)  
-- **Multi-giliran**: Input interaktif di tengah eksekusi melalui elicitation dan sampling  
+- **Streaming & Hasil Parsial**: Pembaruan progres waktu nyata selama eksekusi
+- **Pemutaran ulang peristiwa**: Server dapat menyediakan penyimpanan peristiwa untuk alur penyambungan ulang yang didukung; penyimpanan dalam contoh ini berada di memori dan tidak persisten.
+- **Durabilitas**: Sumber daya persisten dapat menyimpan status tugas selama server dimulai ulang jika didukung penyimpanan durable.
+- **Multi-giliran**: Elisitasi memungkinkan server meminta masukan manusia. Untuk konten yang dihasilkan model, panggil penyedia secara langsung alih-alih memulai integrasi sampling baru yang diprakarsai server.
 
-Fitur-fitur ini dapat dikombinasikan untuk memungkinkan aplikasi agenik dan multi-agen yang kompleks, semuanya dijalankan di atas protokol MCP.
+Fitur-fitur ini dapat dirangkai untuk memungkinkan aplikasi agentik dan multi-agen yang kompleks, semuanya diterapkan di atas protokol MCP.
 
-Sebagai referensi, kita akan menyebut agen sebagai "alat" yang tersedia di server MCP. Ini mengimplikasikan adanya aplikasi host yang mengimplementasikan klien MCP yang membuat sesi dengan server MCP dan dapat memanggil agen tersebut.
+Sebagai acuan, kita akan menyebut agen sebagai "alat" yang tersedia di server MCP. Ini mengandaikan adanya aplikasi host yang menerapkan klien MCP, yang membuat sesi dengan server MCP dan dapat memanggil agen tersebut.
 
-## Apa yang Membuat Alat MCP “Agenik”?
+## Apa yang Membuat Alat MCP Bersifat "Agentik"?
 
-Sebelum masuk ke implementasi, mari kita tetapkan kemampuan infrastruktur apa yang dibutuhkan untuk mendukung agen berjalan lama.
+Sebelum membahas implementasi, mari kita tetapkan kapabilitas infrastruktur yang diperlukan untuk mendukung agen yang berjalan lama.
 
-> Kita akan mendefinisikan agen sebagai entitas yang dapat beroperasi secara otonom dalam jangka waktu yang lama, sanggup menangani tugas kompleks yang mungkin memerlukan banyak interaksi atau penyesuaian berdasarkan umpan balik real-time.
+> Kita akan mendefinisikan agen sebagai entitas yang dapat beroperasi secara mandiri dalam jangka waktu panjang, mampu menangani tugas kompleks yang mungkin memerlukan beberapa interaksi atau penyesuaian berdasarkan umpan balik waktu nyata.
 
 ### 1. Streaming & Hasil Parsial
 
-Pola permintaan-tanggapan tradisional tidak bekerja untuk tugas yang berjalan lama. Agen perlu menyediakan:
+Pola permintaan-respons tradisional tidak cocok untuk tugas yang berjalan lama. Agen perlu menyediakan:
 
-- Pembaruan progres secara real-time  
-- Hasil antara  
+- Pembaruan progres waktu nyata
+- Hasil sementara
 
-**Dukungan MCP**: Notifikasi pembaruan sumber daya memungkinkan streaming hasil parsial, meskipun ini memerlukan desain hati-hati agar tidak bertentangan dengan model permintaan/tanggapan 1:1 JSON-RPC.
+**Dukungan MCP**: Notifikasi pembaruan sumber daya memungkinkan streaming hasil parsial, meskipun hal ini memerlukan perancangan yang cermat untuk menghindari konflik dengan model permintaan/respons 1:1 JSON-RPC.
 
-| Fitur                     | Kasus Penggunaan                                                                                                                                                | Dukungan MCP                                                                             |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Pembaruan Progres Real-time | Pengguna meminta tugas migrasi kode. Agen streaming progres: "10% - Menganalisis dependensi... 25% - Mengonversi berkas TypeScript... 50% - Memperbarui impor..." | ✅ Notifikasi progres                                                                    |
-| Hasil Parsial             | Tugas "Membuat buku" streaming hasil parsial, misalnya 1) Rangkuman alur cerita, 2) Daftar bab, 3) Setiap bab selesai. Host dapat memeriksa, membatalkan, atau mengalihkan kapan saja. | ✅ Notifikasi dapat “diperluas” untuk mencakup hasil parsial lihat proposal di PR 383, 776 |
+| Fitur                    | Kasus Penggunaan                                                                                                                                                                  | Dukungan MCP                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Pembaruan Progres Waktu Nyata | Pengguna meminta tugas migrasi codebase. Agen mengalirkan progres: "10% - Menganalisis dependensi... 25% - Mengonversi file TypeScript... 50% - Memperbarui impor..."          | ✅ Notifikasi progres                                                                  |
+| Hasil Parsial            | Tugas "Buat sebuah buku" mengalirkan hasil parsial, misalnya, 1) Garis besar alur cerita, 2) Daftar bab, 3) Setiap bab setelah selesai. Host dapat memeriksa, membatalkan, atau mengarahkan ulang pada tahap apa pun. | ✅ Notifikasi dapat "diperluas" untuk menyertakan hasil parsial; lihat proposal di PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Gambar 1:</strong> Diagram ini menggambarkan bagaimana agen MCP melakukan streaming pembaruan progres real-time dan hasil parsial ke aplikasi host selama tugas yang berjalan lama, memungkinkan pengguna memantau eksekusi secara langsung.
+<strong>Gambar 1:</strong> Diagram ini mengilustrasikan bagaimana agen MCP mengalirkan pembaruan progres waktu nyata dan hasil parsial ke aplikasi host selama tugas yang berjalan lama, sehingga pengguna dapat memantau eksekusi secara waktu nyata.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Aplikasi Host<br/>(Klien MCP)
-    participant Server as Server MCP<br/>(Alat Agen)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Mulai tugas panjang
-    Host->>Server: Panggil agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop Pembaruan Progres
-        Server-->>Host: Progres + hasil parsial
-        Host-->>User: Alirkan pembaruan
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ Hasil akhir
-    Host-->>User: Selesai
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
-### 2. Kemampuan Dilanjutkan
+### 2. Dapat Dilanjutkan
 
-Agen harus dapat menangani gangguan jaringan dengan baik:
+Agen harus menangani gangguan jaringan dengan baik:
 
-- Menyambung kembali setelah (klien) terputus  
-- Melanjutkan dari titik terakhir (pengiriman ulang pesan)  
+- Menyambung kembali setelah terputusnya koneksi (klien)
+- Melanjutkan dari titik terakhir (pengiriman ulang pesan)
 
-**Dukungan MCP**: Transport StreamableHTTP MCP saat ini mendukung lanjutan sesi dan pengiriman ulang pesan dengan ID sesi dan ID acara terakhir. Catatan penting di sini adalah server harus mengimplementasikan EventStore yang memungkinkan pemutaran ulang acara saat klien tersambung kembali.  
-Perlu dicatat ada proposal komunitas (PR #975) yang mengeksplorasi streaming yang dapat dilanjutkan secara transport-agnostik.
+**Dukungan MCP**: Streamable HTTP dapat memutar ulang peristiwa yang tersimpan saat server menyediakan penyimpanan peristiwa. `SimpleEventStore` dalam repositori ini berada di memori, sehingga isinya hilang saat server berhenti. Contoh klien SDK 2.x di sini mencakup koneksi aktif; contoh-contoh tersebut tidak mempertahankan ID sesi klien atau melanjutkan proses klien setelah dimulai ulang.
 
-| Fitur       | Kasus Penggunaan                                                                                                                                            | Dukungan MCP                                                               |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Kemampuan Dilanjutkan | Klien terputus di tengah tugas jangka panjang. Saat tersambung kembali, sesi berlanjut dengan pemutaran ulang acara yang terlewat, melanjutkan tanpa hambatan dari tempat terakhir. | ✅ Transport StreamableHTTP dengan ID sesi, pemutaran ulang acara, dan EventStore |
+| Fitur      | Kasus Penggunaan                                                                                                                                                  | Dukungan MCP                                                               |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Pemutaran ulang peristiwa | Klien menyambung kembali saat server masih berjalan dan meminta peristiwa setelah ID peristiwa yang tersimpan. | ✅ Streamable HTTP dapat memutar ulang peristiwa saat penyimpanan peristiwa dikonfigurasi; contoh ini menggunakan penyimpanan dalam memori. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Gambar 2:</strong> Diagram ini menunjukkan bagaimana transport StreamableHTTP MCP dan penyimpanan acara memungkinkan lanjutan sesi yang mulus: jika klien terputus, ia dapat menyambung kembali dan memutar ulang acara yang terlewat, melanjutkan tugas tanpa kehilangan progres.
+<strong>Gambar 2:</strong> Diagram ini menunjukkan pola pemutaran ulang peristiwa di sisi server. Penyimpanan dalam memori pada contoh ini tidak bertahan saat server dimulai ulang, dan kliennya tidak mempertahankan status sesi.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Aplikasi Host<br/>(Klien MCP)
-    participant Server as Server MCP<br/>(Alat Agen)
-    participant Store as Penyimpanan Acara
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: Mulai tugas
-    Host->>Server: Panggil alat [sesi: abc123]
-    Server->>Store: Simpan acara
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 Koneksi terputus
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: Sambungkan kembali [sesi: abc123]
-    Store-->>Server: Putar ulang acara
-    Server-->>Host: Kejar ketertinggalan + lanjutkan
-    Host-->>User: ✅ Selesai
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
-### 3. Ketahanan
+### 3. Durabilitas
 
-Agen yang berjalan lama membutuhkan status yang persistens:
+Agen yang berjalan lama memerlukan status persisten:
 
-- Hasil bertahan setelah restart server  
-- Status dapat diperoleh secara terpisah  
-- Pelacakan progres antar sesi  
+- Hasil tetap ada setelah server dimulai ulang
+- Status dapat diambil melalui jalur terpisah
+- Pelacakan progres di berbagai sesi
 
-**Dukungan MCP**: MCP kini mendukung tipe pengembalian tautan Resource untuk panggilan alat. Saat ini, pola yang mungkin adalah merancang alat yang membuat sumber daya dan langsung mengembalikan tautan sumber daya. Alat dapat terus menangani tugas di latar belakang dan memperbarui sumber daya. Sementara itu, klien dapat memilih untuk memeriksa status sumber daya ini demi memperoleh hasil parsial atau penuh (berdasarkan pembaruan yang diberikan server) atau berlangganan ke sumber daya untuk notifikasi pembaruan.
+**Dukungan MCP**: MCP kini mendukung jenis nilai kembalian tautan Resource untuk pemanggilan alat. Saat ini, salah satu pola yang mungkin adalah merancang alat yang membuat resource dan langsung mengembalikan tautan resource. Alat tersebut dapat terus menangani tugas di latar belakang dan memperbarui resource. Selanjutnya, klien dapat memilih untuk melakukan polling status resource ini guna memperoleh hasil parsial atau lengkap (bergantung pada pembaruan resource yang disediakan server), atau berlangganan resource untuk menerima notifikasi pembaruan.
 
-Satu keterbatasan di sini adalah bahwa polling sumber daya atau berlangganan pembaruan dapat mengonsumsi sumber daya dengan implikasi pada skala besar. Ada proposal komunitas terbuka (termasuk #992) yang mengeksplorasi kemungkinan menyertakan webhook atau pemicu yang dapat dipanggil server untuk memberitahu klien/aplikasi host tentang pembaruan.
+Salah satu keterbatasan di sini adalah polling resource atau berlangganan pembaruan dapat menghabiskan sumber daya dan berdampak pada skala. Ada proposal komunitas terbuka (termasuk #992) yang menjajaki kemungkinan menyertakan webhook atau pemicu yang dapat dipanggil server untuk memberi tahu klien/aplikasi host tentang pembaruan.
 
-| Fitur       | Kasus Penggunaan                                                                                                                              | Dukungan MCP                                                   |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Ketahanan  | Server crash selama tugas migrasi data. Hasil dan progres bertahan setelah restart, klien dapat memeriksa status dan melanjutkan dari sumber daya persisten. | ✅ Tautan sumber daya dengan penyimpanan persisten dan notifikasi status |
+| Fitur    | Kasus Penggunaan                                                                                                                                     | Dukungan MCP                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Durabilitas | Server mengalami crash selama tugas migrasi data. Hasil dan progres tetap ada setelah server dimulai ulang, klien dapat memeriksa status dan melanjutkan dari resource persisten. | ✅ Tautan resource dengan penyimpanan persisten dan notifikasi status |
 
-Saat ini, pola umum adalah merancang alat yang membuat sumber daya dan langsung mengembalikan tautan sumber daya. Alat dapat menyelesaikan tugas secara latar belakang, mengeluarkan notifikasi sumber daya yang berfungsi sebagai pembaruan progres atau menyertakan hasil parsial, dan memperbarui konten dalam sumber daya sesuai kebutuhan.
+Saat ini, pola yang umum adalah merancang alat yang membuat resource dan langsung mengembalikan tautan resource. Alat tersebut dapat menangani tugas di latar belakang, mengirimkan notifikasi resource yang berfungsi sebagai pembaruan progres atau menyertakan hasil parsial, serta memperbarui konten dalam resource sesuai kebutuhan.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Gambar 3:</strong> Diagram ini menunjukkan bagaimana agen MCP menggunakan sumber daya persisten dan notifikasi status untuk memastikan tugas berjalan lama bertahan setelah restart server, memungkinkan klien memeriksa progres dan mengambil hasil bahkan setelah kegagalan.
+<strong>Gambar 3:</strong> Diagram ini menunjukkan bagaimana agen MCP menggunakan resource persisten dan notifikasi status untuk memastikan tugas yang berjalan lama tetap ada setelah server dimulai ulang, sehingga klien dapat memeriksa progres dan mengambil hasil bahkan setelah terjadi kegagalan.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Host App<br/>(Klien MCP)
-    participant Server as Server MCP<br/>(Alat Agen)
-    participant DB as Penyimpanan Permanen
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
 
-    User->>Host: Mulai tugas
-    Host->>Server: Panggil alat
-    Server->>DB: Buat sumber daya + pembaruan
-    Server-->>Host: 🔗 Tautan sumber daya
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 Mulai ulang server
+    Note over Server: 💥 Server restart
 
-    User->>Host: Periksa status
-    Host->>Server: Dapatkan sumber daya
-    Server->>DB: Muat status
-    Server-->>Host: Kemajuan saat ini
-    Server->>DB: Selesai + beri tahu
-    Host-->>User: ✅ Selesai
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
 ### 4. Interaksi Multi-Giliran
 
-Agen sering memerlukan masukan tambahan di tengah eksekusi:
+Agen sering kali memerlukan masukan tambahan saat sedang berjalan:
 
-- Klarifikasi atau persetujuan manusia  
-- Bantuan AI untuk keputusan kompleks  
-- Penyesuaian parameter dinamis  
+- Klarifikasi atau persetujuan manusia
+- Bantuan AI untuk keputusan kompleks
+- Penyesuaian parameter dinamis
 
-**Dukungan MCP**: Mendukung penuh melalui sampling (untuk input AI) dan elicitation (untuk input manusia).
+**Dukungan MCP**: Elisitasi mendukung masukan manusia. Panduan migrasi Agent Framework tidak menganjurkan integrasi sampling baru yang diprakarsai server; panggil penyedia model secara langsung dari server saat konten yang dihasilkan AI diperlukan.
 
-| Fitur                  | Kasus Penggunaan                                                                                                                               | Dukungan MCP                                            |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Interaksi Multi-Giliran | Agen pemesanan perjalanan meminta konfirmasi harga dari pengguna, lalu meminta AI merangkum data perjalanan sebelum menyelesaikan transaksi. | ✅ Elicitation untuk input manusia, sampling untuk input AI |
+| Fitur                 | Kasus Penggunaan                                                                                                                                    | Dukungan MCP                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Interaksi Multi-Giliran | Agen pemesanan perjalanan meminta konfirmasi harga dari pengguna sebelum menyelesaikan transaksi pemesanan. | ✅ Elisitasi untuk masukan manusia |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Gambar 4:</strong> Diagram ini menggambarkan bagaimana agen MCP dapat secara interaktif meminta input manusia atau bantuan AI di tengah eksekusi, mendukung alur kerja multi-giliran yang kompleks seperti konfirmasi dan pengambilan keputusan dinamis.
+<strong>Gambar 4:</strong> Diagram ini menggambarkan bagaimana server MCP dapat meminta masukan manusia saat eksekusi berlangsung; pemanggilan model tetap menjadi tanggung jawab aplikasi/penyedia.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Aplikasi Host<br/>(Klien MCP)
-    participant Server as Server MCP<br/>(Alat Agen)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Pesan penerbangan
-    Host->>Server: Panggil travel_agent
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
 
-    Server->>Host: Elicitasi: "Konfirmasi $500?"
-    Note over Host: Callback elicitasi (jika tersedia)
-    Host->>User: 💰 Konfirmasi harga?
-    User->>Host: "Ya"
-    Host->>Server: Dikonfirmasi
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
 
-    Server->>Host: Sampling: "Ringkas data"
-    Note over Host: Callback AI (jika tersedia)
-    Host->>Server: Ringkasan laporan
-
-    Server->>Host: ✅ Penerbangan dipesan
+    Server->>Host: ✅ Flight booked
 ```
 
-## Mengimplementasikan Agen Berjalan Lama di MCP - Tinjauan Kode
+## Menerapkan Agen yang Berjalan Lama di MCP - Ikhtisar Kode
 
-Sebagai bagian dari artikel ini, kami menyediakan [repository kode](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) yang berisi implementasi penuh agen yang berjalan lama menggunakan SDK MCP Python dengan transport StreamableHTTP untuk lanjutan sesi dan pengiriman ulang pesan. Implementasi ini menunjukkan bagaimana kemampuan MCP dapat dikomposisikan untuk memungkinkan perilaku seperti agen yang canggih.
+Contoh ini menggunakan MCP Python SDK 2.3.0 dengan Streamable HTTP. Contoh ini mendemonstrasikan notifikasi progres dan elisitasi; server juga menyertakan penyimpanan peristiwa dalam memori untuk mengilustrasikan pemutaran ulang peristiwa. Klien interaktif tidak mempertahankan ID sesi atau melanjutkan setelah proses dimulai ulang.
 
-Secara khusus, kami mengimplementasikan server dengan dua alat agen utama:
+Secara khusus, kami menerapkan server dengan dua alat agen utama:
 
-- **Travel Agent** - Mensimulasikan layanan pemesanan perjalanan dengan konfirmasi harga melalui elicitation  
-- **Research Agent** - Melakukan tugas riset dengan ringkasan berbantuan AI melalui sampling  
+- **Agen Perjalanan** - Menyimulasikan layanan pemesanan perjalanan dengan konfirmasi harga melalui elisitasi
+- **Agen Riset** - Menyimulasikan alur kerja riset dan melaporkan bahwa sumber maupun model tidak dikueri
 
-Kedua agen menunjukkan pembaruan progres real-time, konfirmasi interaktif, dan kemampuan lanjutan sesi penuh.
+Kedua alat mendemonstrasikan pembaruan progres. Alat perjalanan juga meminta konfirmasi manusia melalui elisitasi. Alat riset sengaja menghindari sampling yang diprakarsai server; server produksi sebaiknya memanggil penyedia modelnya secara langsung.
 
-### Konsep Implementasi Kunci
+### Konsep Implementasi Utama
 
-Bagian-bagian berikut menunjukkan implementasi agen sisi server dan penanganan host klien untuk setiap kemampuan:
+Bagian berikut menunjukkan implementasi agen di sisi server dan penanganan host di sisi klien untuk setiap kapabilitas:
 
-#### Streaming & Pembaruan Progres - Status Tugas Real-time
+#### Streaming & Pembaruan Progres - Status Tugas Waktu Nyata
 
-Streaming memungkinkan agen memberikan pembaruan progres secara real-time selama tugas berjalan lama, menjaga pengguna tetap mendapat informasi tentang status tugas dan hasil antara.
+Streaming memungkinkan agen memberikan pembaruan progres waktu nyata selama tugas yang berjalan lama, sehingga pengguna tetap mendapatkan informasi tentang status tugas dan hasil sementara.
 
 **Implementasi Server (agen mengirim notifikasi progres):**
 
 ```python
-# Dari server/server.py - Agen perjalanan mengirimkan pembaruan kemajuan
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # Simulasikan pekerjaan
-
-# Alternatif: Catat pesan untuk pembaruan langkah demi langkah yang rinci
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
-)
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
 ```
 
 **Implementasi Klien (host menerima pembaruan progres):**
 
 ```python
-# Dari client/client.py - Klien yang menangani notifikasi waktu nyata
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
 
-# Daftarkan penangan pesan saat membuat sesi
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
+)
 ```
 
-#### Elicitation - Meminta Masukan Pengguna
+#### Elisitasi - Meminta Masukan Pengguna
 
-Elicitation memungkinkan agen meminta masukan pengguna di tengah eksekusi. Ini penting untuk konfirmasi, klarifikasi, atau persetujuan selama tugas yang berjalan lama.
+Elisitasi memungkinkan agen meminta masukan pengguna saat eksekusi berlangsung. Ini penting untuk konfirmasi, klarifikasi, atau persetujuan selama tugas yang berjalan lama.
 
 **Implementasi Server (agen meminta konfirmasi):**
 
 ```python
-# Dari server/server.py - Agen perjalanan meminta konfirmasi harga
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # Lanjutkan dengan pemesanan
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # Batalkan pemesanan
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**Implementasi Klien (host menyediakan callback elicitation):**
+**Implementasi Klien (host menyediakan callback elisitasi):**
 
 ```python
-# Dari client/client.py - Penanganan permintaan elicitation klien
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# Daftarkan callback saat membuat sesi
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### Sampling - Meminta Bantuan AI
+#### Pemanggilan model
 
-Sampling memungkinkan agen meminta bantuan LLM untuk keputusan kompleks atau pembuatan konten selama eksekusi. Ini mendukung alur kerja hibrida manusia-AI.
+Alat riset dalam contoh ini adalah demo protokol, bukan peneliti AI: alat ini menyimulasikan progres dan secara eksplisit melaporkan bahwa sumber maupun model tidak dikueri. Saat server memerlukan konten yang dihasilkan model, panggil penyedia yang dikonfigurasikan secara langsung. Panduan migrasi Agent Framework terkini tidak menganjurkan integrasi sampling MCP baru yang diprakarsai server.
 
-**Implementasi Server (agen meminta bantuan AI):**
+#### Pemutaran ulang peristiwa dengan penyimpanan peristiwa
 
-```python
-# Dari server/server.py - Agen riset meminta ringkasan AI
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+Server meneruskan `EventStore` ke `MCPServer.streamable_http_app` agar transport dapat memutar ulang peristiwa yang tersimpan. `SimpleEventStore` berada di memori dan hanya bertahan selama proses server berjalan. Klien SDK 2.x dalam contoh ini tidak mempertahankan ID sesi atau melanjutkan setelah proses klien dimulai ulang.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Implementasi Klien (host menyediakan callback sampling):**
+**Implementasi Penyimpanan Peristiwa (server menyimpan status sesi):**
 
 ```python
-# Dari client/client.py - Penanganan klien untuk permintaan sampling
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # Dalam aplikasi nyata, ini bisa memanggil API LLM
-    # Untuk tujuan demo, kami menyediakan respons tiruan
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Daftarkan callback saat membuat sesi
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Kemampuan Dilanjutkan - Kontinuitas Sesi Saat Terputus
-
-Kemampuan dilanjutkan memastikan bahwa tugas agen berjalan lama bisa bertahan saat klien terputus dan melanjutkan mulus saat tersambung kembali. Ini diimplementasikan melalui penyimpanan acara dan token lanjutan.
-
-**Implementasi Penyimpanan Acara (server menyimpan status sesi):**
-
-```python
-# Dari server/event_store.py - Penyimpanan event sederhana dalam memori
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # Putar ulang hanya event yang lebih baru dari stream asli sesi.
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,141 +310,106 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# Dari server/server.py - Mengoper penyimpanan event ke manajer sesi
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Buat manajer sesi dengan penyimpanan event untuk kelanjutan
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Penyimpanan event memungkinkan kelanjutan sesi
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# Penggunaan: Inisialisasi dengan penyimpanan event
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Metadata Klien dengan Token Lanjutan (klien menyambung kembali pakai status tersimpan):**
-
-```python
-# Dari client/client.py - Pelanjutan klien dengan metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Gunakan token pelanjutan yang ada untuk melanjutkan dari tempat terakhir
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Buat callback untuk menyimpan token pelanjutan saat diterima
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Kirim permintaan dengan metadata pelanjutan
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Aplikasi host menyimpan ID sesi dan token lanjutan secara lokal, memungkinkan ia menyambung kembali ke sesi yang ada tanpa kehilangan progres atau status.
+Aplikasi host dapat menyambung kembali dan meminta pemutaran ulang jika menyimpan status transport yang diperlukan. Contoh ini sengaja tidak menerapkan persistensi status di sisi klien; aplikasi produksi sebaiknya menggunakan siklus hidup SDK terkini dan penyimpanan tugas durable alih-alih menyalin pola file token lama.
 
 ### Organisasi Kode
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Gambar 5:</strong> Arsitektur sistem agen berbasis MCP  
+<strong>Gambar 5:</strong> Arsitektur sistem agen berbasis MCP
 </div>
 
 ```mermaid
 graph LR
-    User([Pengguna]) -->|"Tugas"| Host["Host<br/>(Klien MCP)"]
-    Host -->|daftar alat| Server[Server MCP]
-    Server -->|Menyediakan| AgentsTools[Agen sebagai Alat]
-    AgentsTools -->|Tugas| AgentA[Agen Perjalanan]
-    AgentsTools -->|Tugas| AgentB[Agen Penelitian]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Memantau| StateUpdates[Pembaruan Kemajuan & Status]
-    Server -->|Menerbitkan| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
     class Host,Server,StateUpdates core;
 ```
 
-**Berkas Kunci:**
+**File Utama:**
 
-- **`server/server.py`** - Server MCP yang dapat dilanjutkan dengan agen travel dan research yang menunjukkan elicitation, sampling, dan pembaruan progres  
-- **`client/client.py`** - Aplikasi host interaktif dengan dukungan lanjutan, handler callback, dan manajemen token  
-- **`server/event_store.py`** - Implementasi penyimpanan acara yang memungkinkan lanjutan sesi dan pengiriman ulang pesan  
+- **`server/server.py`** - Server MCP dengan konfirmasi perjalanan, simulasi riset, pembaruan progres, dan penyimpanan peristiwa opsional
+- **`client/client.py`** - Klien interaktif MCP SDK 2.x dengan API Streamable HTTP, progres, dan elisitasi terkini
+- **`client/long_running_client.py`** - Demo notifikasi progres noninteraktif
+- **`server/event_store.py`** - Implementasi penyimpanan peristiwa dalam memori dan SQLite
 
 ## Memperluas ke Komunikasi Multi-Agen di MCP
 
 Implementasi di atas dapat diperluas ke sistem multi-agen dengan meningkatkan kecerdasan dan cakupan aplikasi host:
 
-- **Dekompisi Tugas Cerdas**: Host menganalisis permintaan kompleks pengguna dan memecahnya menjadi subtugas untuk agen khusus berbeda  
-- **Koordinasi Multi-Server**: Host mempertahankan koneksi ke banyak server MCP, masing-masing menawarkan kemampuan agen berbeda  
-- **Manajemen Status Tugas**: Host melacak progres di banyak tugas agen simultan, menangani ketergantungan dan urutan  
-- **Ketahanan & Pengulangan**: Host menangani kegagalan, mengimplementasikan logika pengulangan, dan mengalihkan tugas saat agen tidak tersedia  
-- **Sintesis Hasil**: Host menggabungkan output dari banyak agen menjadi hasil akhir yang koheren  
+- **Dekomposisi Tugas Cerdas**: Host menganalisis permintaan pengguna yang kompleks dan memecahnya menjadi subtugas untuk berbagai agen khusus
+- **Koordinasi Multi-Server**: Host mempertahankan koneksi ke beberapa server MCP, yang masing-masing mengekspos kapabilitas agen yang berbeda
+- **Manajemen Status Tugas**: Host melacak progres di berbagai tugas agen yang berjalan serentak, serta menangani dependensi dan pengurutan
+- **Ketahanan & Percobaan Ulang**: Host mengelola kegagalan, menerapkan logika percobaan ulang, dan mengalihkan tugas saat agen tidak tersedia
+- **Sintesis Hasil**: Host menggabungkan keluaran dari beberapa agen menjadi hasil akhir yang koheren
 
-Host berkembang dari klien sederhana menjadi orkestrator cerdas, mengoordinasikan kemampuan agen terdistribusi sambil mempertahankan fondasi protokol MCP yang sama.
+Host berkembang dari klien sederhana menjadi orkestrator cerdas, mengoordinasikan kapabilitas agen terdistribusi sekaligus mempertahankan fondasi protokol MCP yang sama.
 
 ## Kesimpulan
 
-Kemampuan MCP yang diperluas - notifikasi sumber daya, elicitation/sampling, streaming yang dapat dilanjutkan, dan sumber daya persisten - memungkinkan interaksi agen-ke-agen yang kompleks sambil menjaga kesederhanaan protokol.
+Alat MCP dapat mengekspos progres dan meminta masukan pengguna tanpa mengambil alih tanggung jawab host atas penyedia model. Tetapkan status klien/server secara eksplisit, dan gunakan penyimpanan durable saat tugas harus tetap ada setelah proses dimulai ulang.
 
 ## Memulai
 
-Siap membangun sistem agent2agent Anda sendiri? Ikuti langkah-langkah berikut:
+Siap membangun sistem agen-ke-agen Anda sendiri? Ikuti langkah-langkah berikut:
 
 ### 1. Jalankan Demo
 
 ```bash
-# Mulai server dengan penyimpanan event untuk pelanjutan
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# Di terminal lain, jalankan klien interaktif
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
 **Perintah yang tersedia dalam mode interaktif:**
 
-- `travel_agent` - Pesan perjalanan dengan konfirmasi harga via elicitation  
-- `research_agent` - Teliti topik dengan ringkasan berbantuan AI melalui sampling  
-- `list` - Tampilkan semua alat yang tersedia  
-- `clean-tokens` - Hapus token lanjutan  
-- `help` - Tampilkan bantuan perintah secara detail  
-- `quit` - Keluar dari klien  
+- `travel_agent` - Pesan perjalanan dengan konfirmasi harga melalui elisitasi
+- `research_agent` - Simulasikan alur kerja riset (sumber maupun model tidak dikueri)
+- `list` - Tampilkan semua alat yang tersedia
+- `help` - Tampilkan bantuan perintah terperinci
+- `quit` - Keluar dari klien
 
-### 2. Uji Kemampuan Lanjutan
+Jalankan demo progres singkat di terminal lain dengan:
 
-- Mulai agen yang berjalan lama (misal, `travel_agent`)  
-- Ganggu klien saat eksekusi (Ctrl+C)  
-- Mulai ulang klien - secara otomatis melanjutkan dari tempat terakhir   
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Jelajahi dan Perluas
+Penyimpanan peristiwa dalam memori akan hilang saat server berhenti. Contoh ini tidak melanjutkan klien setelah proses dimulai ulang.
 
-- **Jelajahi contoh**: Cek [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) ini  
-- **Bergabung dengan komunitas**: Ikut diskusi MCP di GitHub  
-- **Ber eksperimen**: Mulai dengan tugas panjang sederhana dan tambahkan streaming, kemampuan dilanjutkan, dan koordinasi multi-agen secara bertahap  
+### 2. Jelajahi dan Kembangkan
+
+- **Jelajahi contoh-contohnya**: Lihat [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) ini
+- **Bergabung dengan komunitas**: Ikut serta dalam diskusi MCP di GitHub
+- **Bereksperimen**: Mulai dengan alat sederhana, lalu tambahkan notifikasi progres, elisitasi, dan koordinasi multi-agen
 
 Ini menunjukkan bagaimana MCP memungkinkan perilaku agen cerdas sambil mempertahankan kesederhanaan berbasis alat.
 
-Secara keseluruhan, spesifikasi protokol MCP berkembang cepat; pembaca disarankan untuk meninjau situs dokumentasi resmi untuk pembaruan terbaru - https://modelcontextprotocol.io/introduction
+Secara keseluruhan, spesifikasi protokol MCP berkembang pesat; pembaca disarankan untuk meninjau situs web dokumentasi resmi guna mendapatkan pembaruan terbaru - https://modelcontextprotocol.io/introduction
 
 ---
 

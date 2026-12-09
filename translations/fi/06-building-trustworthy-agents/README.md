@@ -1,44 +1,44 @@
 [![Luotettavat tekoälyagentit](../../../translated_images/fi/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Napsauta yllä olevaa kuvaa nähdäksesi tämän oppitunnin videon)_
+> _(Napsauta yllä olevaa kuvaa katsoaksesi tämän oppitunnin videon)_
 
 # Luotettavien tekoälyagenttien rakentaminen
 
 ## Johdanto
 
-Tämä oppitunti kattaa:
+Tässä oppitunnissa käsitellään seuraavia aiheita:
 
-- Kuinka rakentaa ja ottaa käyttöön turvallisia ja tehokkaita tekoälyagentteja
-- Tärkeät tietoturvaseikat tekoälyagenttien kehittämisessä.
-- Kuinka ylläpitää tietojen ja käyttäjien yksityisyyttä tekoälyagentteja kehittäessäsi.
+- Turvallisten ja tehokkaiden tekoälyagenttien rakentaminen ja käyttöönotto
+- Tärkeitä tietoturvaan liittyviä näkökohtia tekoälyagentteja kehitettäessä.
+- Tietojen ja käyttäjien yksityisyyden suojaaminen tekoälyagentteja kehitettäessä.
 
 ## Oppimistavoitteet
 
-Oppitunnin suorittamisen jälkeen osaat:
+Tämän oppitunnin suoritettuasi osaat:
 
-- Tunnistaa ja vähentää riskejä tekoälyagentteja luodessasi.
-- Toteuttaa tietoturvatoimenpiteitä varmistaaksesi, että tiedot ja käyttöoikeudet ovat asianmukaisesti hallinnassa.
-- Luoda tekoälyagentteja, jotka ylläpitävät tietosuojaa ja tarjoavat laadukkaan käyttäjäkokemuksen.
+- Tunnistaa ja lieventää riskejä tekoälyagentteja luotaessa.
+- Toteuttaa tietoturvatoimia varmistaaksesi tietojen ja käyttöoikeuksien asianmukaisen hallinnan.
+- Luoda tekoälyagentteja, jotka suojaavat tietojen yksityisyyttä ja tarjoavat laadukkaan käyttökokemuksen.
 
 ## Turvallisuus
 
-Tarkastellaan ensin turvallisten agenttisovellusten rakentamista. Turvallisuus tarkoittaa, että tekoälyagentti toimii suunnitellusti. Agenttisovellusten rakentajina meillä on menetelmiä ja työkaluja turvallisuuden maksimoimiseksi:
+Tarkastellaan ensin turvallisten agenttipohjaisten sovellusten rakentamista. Turvallisuus tarkoittaa sitä, että tekoälyagentti toimii suunnitellulla tavalla. Agenttipohjaisten sovellusten rakentajina meillä on käytössämme menetelmiä ja työkaluja turvallisuuden maksimoimiseksi:
 
 ### Järjestelmäviestikehyksen rakentaminen
 
-Jos olet koskaan rakentanut tekoälysovellusta käyttäen suuria kielimalleja (LLM), tiedät kuinka tärkeää on suunnitella vankka järjestelmäkehotus tai järjestelmäviesti. Nämä kehotteet määrittelevät metarajat, ohjeet ja säännöt siitä, miten LLM toimii käyttäjän ja datan kanssa.
+Jos olet joskus rakentanut tekoälysovelluksen suurilla kielimalleilla (LLM), tiedät vankan järjestelmäkehotteen eli järjestelmäviestin suunnittelun tärkeyden. Nämä kehotteet määrittävät metatason säännöt, ohjeet ja suuntaviivat sille, miten LLM on vuorovaikutuksessa käyttäjän ja tietojen kanssa.
 
-Tekoälyagenteille järjestelmäkehotus on vieläkin tärkeämpi, sillä agenttien täytyy saada hyvin täsmälliset ohjeet suorittaakseen heidän tehtävänsä.
+Tekoälyagenttien tapauksessa järjestelmäkehote on vieläkin tärkeämpi, sillä tekoälyagentit tarvitsevat hyvin tarkat ohjeet suunnittelemiemme tehtävien suorittamiseen.
 
-Luodaksemme skaalautuvia järjestelmäkehotuksia voimme käyttää järjestelmäviestikehystä, jolla rakennamme yhden tai useamman agentin sovellukseemme:
+Skaalautuvien järjestelmäkehotteiden luomiseksi voimme käyttää järjestelmäviestikehystä sovelluksemme yhden tai useamman agentin rakentamiseen:
 
 ![Järjestelmäviestikehyksen rakentaminen](../../../translated_images/fi/system-message-framework.3a97368c92d11d68.webp)
 
-#### Vaihe 1: Luo metajärjestelmäviesti
+#### Vaihe 1: Luo metatason järjestelmäviesti 
 
-Meta-kehotusta käyttää LLM luodakseen järjestelmäkehotukset agenteille, joita luomme. Suunnittelemme sen malliksi, jotta voimme tehokkaasti luoda useita agentteja tarvittaessa.
+LLM käyttää metakehotetta luomiemme agenttien järjestelmäkehotteiden tuottamiseen. Suunnittelemme sen malliksi, jotta voimme tarvittaessa luoda tehokkaasti useita agentteja.
 
-Tässä on esimerkki meta-järjestelmäviestistä, jonka antaisimme LLM:lle:
+Tässä on esimerkki metatason järjestelmäviestistä, jonka antaisimme LLM:lle:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Vaihe 2: Luo peruskehotus
+#### Vaihe 2: Luo peruskehote
 
-Seuraava vaihe on luoda peruskehotus, joka kuvaa tekoälyagentin. Sen tulisi sisältää agentin rooli, agentin suorittamat tehtävät ja muut agentin vastuut.
+Seuraavaksi luodaan peruskehote tekoälyagentin kuvaamiseksi. Siihen kannattaa sisällyttää agentin rooli, sen suorittamat tehtävät sekä agentin muut vastuualueet.
 
 Tässä on esimerkki:
 
@@ -57,11 +57,11 @@ Tässä on esimerkki:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Vaihe 3: Anna perusjärjestelmäviesti LLM:lle
+#### Vaihe 3: Anna LLM:lle perusjärjestelmäviesti
 
-Nyt voimme optimoida tämän järjestelmäviestin antamalla meta-järjestelmäviestin järjestelmäviestinä yhdessä perusjärjestelmäviestin kanssa.
+Nyt voimme optimoida tämän järjestelmäviestin antamalla metatason järjestelmäviestin järjestelmäviestiksi ja lisäämällä mukaan perusjärjestelmäviestimme.
 
-Tämä tuottaa paremmin suunnitellun järjestelmäviestin opastamaan tekoälyagenttejamme:
+Näin saadaan järjestelmäviesti, joka on suunniteltu paremmin ohjaamaan tekoälyagenttejamme:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -115,71 +115,71 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 #### Vaihe 4: Toista ja paranna
 
-Tämän järjestelmäviestikehyksen arvo on siinä, että voit helpommin skaalata useiden agenttien järjestelmäviestien luomista sekä parantaa viestejäsi ajan myötä. Harvoin sinulla on järjestelmäviesti, joka toimii täydellisesti ensimmäisellä kerralla koko käyttötapaukseesi. Pienet muutokset ja parannukset perusjärjestelmäviestiin, jonka jälkeen suoritat järjestelmän kautta, antavat sinun vertailla ja arvioida tuloksia.
+Tämän järjestelmäviestikehyksen avulla järjestelmäviestien luomista useille agenteille on helpompi skaalata, ja järjestelmäviestejä voi myös parantaa ajan mittaan. Harvoin järjestelmäviesti toimii ensimmäisellä kerralla täydellisesti koko käyttötapauksessasi. Pienet muutokset ja parannukset perusjärjestelmäviestiin sekä sen käyttäminen järjestelmän kautta auttavat vertailemaan ja arvioimaan tuloksia.
 
-## Uhkien ymmärtäminen
+## Uhkiin tutustuminen
 
-Rakentaaksesi luotettavia tekoälyagentteja on tärkeää ymmärtää ja vähentää riskejä ja uhkia tekoälyagentillesi. Katsotaan joitain erilaisia uhkia tekoälyagenteille ja kuinka voit paremmin suunnitella ja varautua niihin.
+Luotettavien tekoälyagenttien rakentamiseksi on tärkeää ymmärtää tekoälyagenttiin kohdistuvat riskit ja uhat sekä lieventää niitä. Tarkastellaan vain joitakin tekoälyagentteihin kohdistuvista erilaisista uhista ja sitä, miten voit suunnitella ja varautua niihin paremmin.
 
-![Uhkien ymmärtäminen](../../../translated_images/fi/understanding-threats.89edeada8a97fc0f.webp)
+![Uhkiin tutustuminen](../../../translated_images/fi/understanding-threats.89edeada8a97fc0f.webp)
 
-### Tehtävän ja ohjeen manipulointi
+### Tehtävät ja ohjeet
 
-**Kuvaus:** Hyökkääjät yrittävät muuttaa tekoälyagentin ohjeita tai tavoitteita kehotteiden tai syötteiden manipuloinnin kautta.
+**Kuvaus:** Hyökkääjät yrittävät muuttaa tekoälyagentin ohjeita tai tavoitteita kehottamalla tai manipuloimalla syötteitä.
 
-**Ehkäisy:** Suorita validointitarkastuksia ja syötteen suodattimia tunnistaaksesi mahdollisesti vaaralliset kehotteet ennen kuin tekoälyagentti käsittelee niitä. Koska nämä hyökkäykset vaativat yleensä toistuvaa vuorovaikutusta agentin kanssa, keskustelukertojen rajoittaminen on toinen tapa estää tällaisia hyökkäyksiä.
+**Lieventäminen**: Suorita validointitarkistuksia ja käytä syötesuodattimia mahdollisesti vaarallisten kehotteiden havaitsemiseksi ennen kuin tekoälyagentti käsittelee ne. Koska nämä hyökkäykset edellyttävät yleensä toistuvaa vuorovaikutusta agentin kanssa, keskustelun vuorojen määrän rajoittaminen on toinen tapa estää tällaiset hyökkäykset.
 
 ### Pääsy kriittisiin järjestelmiin
 
-**Kuvaus:** Jos tekoälyagentilla on pääsy järjestelmiin ja palveluihin, jotka tallentavat arkaluontoista tietoa, hyökkääjät voivat vaarantaa viestinnän agentin ja näiden palveluiden välillä. Nämä voivat olla suoria hyökkäyksiä tai epäsuoria yrityksiä saada tietoa näistä järjestelmistä agentin kautta.
+**Kuvaus**: Jos tekoälyagentilla on pääsy arkaluonteisia tietoja tallentaviin järjestelmiin ja palveluihin, hyökkääjät voivat vaarantaa agentin ja näiden palveluiden välisen viestinnän. Hyökkäykset voivat olla suoria tai epäsuoria yrityksiä saada agentin kautta tietoja näistä järjestelmistä.
 
-**Ehkäisy:** Tekoälyagenttien pääsy järjestelmiin tulisi rajoittaa vain tarpeelliseen, jotta tällaiset hyökkäykset estetään. Myös viestinnän agentin ja järjestelmän välillä tulisi olla turvallista. Todentaminen ja käyttöoikeuksien hallinta ovat lisäkeinoja suojata näitä tietoja.
+**Lieventäminen**: Tekoälyagenteille tulisi antaa pääsy järjestelmiin vain tarpeen mukaan tällaisten hyökkäysten estämiseksi. Myös agentin ja järjestelmän välisen viestinnän tulisi olla suojattua. Tietojen suojaamiseen voidaan käyttää myös todennusta ja käyttöoikeuksien hallintaa.
 
 ### Resurssien ja palveluiden ylikuormitus
 
-**Kuvaus:** Tekoälyagentit voivat käyttää erilaisia työkaluja ja palveluita tehtävien suorittamiseen. Hyökkääjät voivat käyttää tätä kykyä hyökätäkseen näihin palveluihin lähettämällä suuren määrän pyyntöjä tekoälyagentin kautta, mikä voi johtaa järjestelmän kaatumisiin tai korkeisiin kustannuksiin.
+**Kuvaus:** Tekoälyagentit voivat käyttää erilaisia työkaluja ja palveluita tehtävien suorittamiseen. Hyökkääjät voivat hyödyntää tätä kykyä hyökkäämällä näihin palveluihin lähettämällä tekoälyagentin kautta suuren määrän pyyntöjä, mikä voi johtaa järjestelmähäiriöihin tai suuriin kustannuksiin.
 
-**Ehkäisy:** Ota käyttöön käytännöt, jotka rajoittavat tekoälyagentin tekemien pyyntöjen määrää palvelulle. Keskustelukertojen ja tekoälyagentille tehtyjen pyyntöjen rajoittaminen on toinen tapa estää tällaiset hyökkäykset.
+**Lieventäminen:** Ota käyttöön käytäntöjä, joilla rajoitetaan tekoälyagentin palvelulle tekemien pyyntöjen määrää. Keskusteluvuorojen ja tekoälyagentille lähetettävien pyyntöjen määrän rajoittaminen on toinen tapa estää tällaiset hyökkäykset.
 
-### Tietokannan myrkytys
+### Tietämyskannan myrkyttäminen
 
-**Kuvaus:** Tämä hyökkäys ei kohdistu suoraan tekoälyagenttiin vaan tietokantaan ja muihin palveluihin, joita agentti käyttää. Se voi tarkoittaa datan tai informaation korruptiota, jota agentti käyttää tehtävänsä suorittamiseen, mikä johtaa puolueellisiin tai ei-toivottuihin vastauksiin käyttäjälle.
+**Kuvaus:** Tämäntyyppinen hyökkäys ei kohdistu suoraan tekoälyagenttiin vaan tietämyskantaan ja muihin palveluihin, joita tekoälyagentti käyttää. Hyökkäykseen voi kuulua tekoälyagentin tehtävän suorittamiseen käyttämien tietojen turmeleminen, mikä johtaa käyttäjälle annettaviin puolueellisiin tai ei-toivottuihin vastauksiin.
 
-**Ehkäisy:** Tarkasta säännöllisesti data, jota tekoälyagentti käyttää työnkuluissaan. Varmista, että pääsy tähän dataan on turvallinen ja että muutokset tekee vain luotetut henkilöt estääksesi tämän tyyppiset hyökkäykset.
+**Lieventäminen:** Tarkista säännöllisesti tiedot, joita tekoälyagentti käyttää työnkuluissaan. Varmista, että näiden tietojen käyttöoikeudet ovat suojattuja ja että vain luotetut henkilöt voivat muuttaa tietoja, jotta tällaiset hyökkäykset voidaan välttää.
 
-### Virheketjuuntuminen
+### Kaskadivirheet
 
-**Kuvaus:** Tekoälyagentit käyttävät erilaisia työkaluja ja palveluita tehtävien suorittamiseen. Hyökkääjien aiheuttamat virheet voivat johtaa muiden agenttiin kytkettyjen järjestelmien vikoihin, laajentaen hyökkäystä ja vaikeuttaen ongelmien ratkaisemista.
+**Kuvaus:** Tekoälyagentit käyttävät tehtävien suorittamiseen erilaisia työkaluja ja palveluita. Hyökkääjien aiheuttamat virheet voivat johtaa muiden tekoälyagenttiin yhdistettyjen järjestelmien toimintahäiriöihin, jolloin hyökkäys leviää laajemmalle ja sen vianmääritys vaikeutuu.
 
-**Ehkäisy:** Yksi keino välttää tämä on saada tekoälyagentti toimimaan rajatussa ympäristössä, kuten tehtävä Docker-kontissa, jotta suorat järjestelmähyökkäykset estetään. Varakeinot ja yrityslogiikka virheisiin vastaamiseksi ovat myös keinoja estää laajempia järjestelmävikojärjestelmiä.
+**Lieventäminen**: Yksi tapa välttää tämä on käyttää tekoälyagenttia rajatussa ympäristössä, esimerkiksi suorittaa tehtävät Docker-säilössä, jotta suorat järjestelmähyökkäykset voidaan estää. Varamekanismien ja uudelleenyrityslogiikan luominen tilanteisiin, joissa tietyt järjestelmät palauttavat virheen, on toinen tapa estää laajemmat järjestelmähäiriöt.
 
-## Ihminen silmukassa
+## Ihminen mukana prosessissa
 
-Toinen tehokas tapa rakentaa luotettavia tekoälyagenttijärjestelmiä on käyttää ihmistä silmukassa. Tämä luo prosessin, jossa käyttäjät voivat antaa palautetta agenteille suoritusvaiheen aikana. Käyttäjät toimivat ikään kuin agenteina monen agentin järjestelmässä ja voivat hyväksyä tai keskeyttää käynnissä olevan prosessin.
+Toinen tehokas tapa rakentaa luotettavia tekoälyagenttijärjestelmiä on ottaa ihminen mukaan prosessiin. Näin käyttäjät voivat antaa agenteille palautetta ajon aikana. Käyttäjät toimivat tällöin käytännössä monen agentin järjestelmän agentteina ja voivat hyväksyä käynnissä olevan prosessin tai keskeyttää sen.
 
-![Ihminen silmukassa](../../../translated_images/fi/human-in-the-loop.5f0068a678f62f4f.webp)
+![Ihminen mukana prosessissa](../../../translated_images/fi/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Tässä on koodiesimerkki Microsoft Agent Frameworkista, joka näyttää kuinka tämä konsepti toteutetaan:
+Tässä on koodikatkelma, joka havainnollistaa tämän käsitteen toteuttamista Microsoft Agent Frameworkin avulla:
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Luo tarjoaja, jossa on ihmisen hyväksyntävaihe
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Luo agentti, jossa on ihmisen hyväksyntävaihe
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Käyttäjä voi tarkistaa ja hyväksyä vastauksen
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -190,27 +190,27 @@ else:
 
 ## Yhteenveto
 
-Luotettavien tekoälyagenttien rakentaminen vaatii huolellista suunnittelua, vahvoja tietoturvatoimia ja jatkuvaa kehitystä. Rakentamalla rakenteellisia meta-kehotsusjärjestelmiä, ymmärtämällä mahdolliset uhat ja soveltamalla ehkäisystrategioita kehittäjät voivat luoda turvallisia ja tehokkaita tekoälyagentteja. Lisäksi ihmisen silmukassa -lähestymistavan käyttöönotto varmistaa, että tekoälyagentit pysyvät käyttäjien tarpeiden mukaisina samalla kun riskit minimoidaan. Tekoälyn kehittyessä ennakoivan tietoturvan, yksityisyyden ja eettisten näkökulmien ylläpitäminen on avain luottamuksen ja luotettavuuden edistämiseen tekoälyä hyödyntävissä järjestelmissä.
+Luotettavien tekoälyagenttien rakentaminen edellyttää huolellista suunnittelua, vankkoja tietoturvatoimia ja jatkuvaa kehittämistä. Rakenteisia metakehotejärjestelmiä toteuttamalla, mahdolliset uhat ymmärtämällä ja lieventämisstrategioita soveltamalla kehittäjät voivat luoda tekoälyagentteja, jotka ovat sekä turvallisia että tehokkaita. Lisäksi ihmisen ottaminen mukaan prosessiin varmistaa, että tekoälyagentit vastaavat edelleen käyttäjien tarpeisiin ja riskit pysyvät mahdollisimman pieninä. Tekoälyn kehittyessä ennakoiva suhtautuminen tietoturvaan, yksityisyyteen ja eettisiin näkökohtiin on avainasemassa luottamuksen ja luotettavuuden edistämisessä tekoälypohjaisissa järjestelmissä.
 
 ## Koodiesimerkit
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Askel askeleelta -esittely meta-kehotsusjärjestelmäviestikehyksestä.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Toiminnan edeltävät hyväksyntäportit, riskiluokittelu ja auditointilokit luotettaville agenteille.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Vaiheittainen esittely metakehotteen ja järjestelmäviestin kehyksestä.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Luotettavien agenttien toimia edeltävät hyväksyntäportit, riskiluokittelu ja tarkastusloki.
 
 ### Onko sinulla lisää kysymyksiä luotettavien tekoälyagenttien rakentamisesta?
 
-Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D) tavata muita oppijoita, osallistua ajanvarausistuntoihin ja saada vastauksia tekoälyagenttikysymyksiisi.
+Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D) tapaamaan muita oppijoita, osallistumaan vastaanottoaikoihin ja saamaan vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 
 ## Lisäresurssit
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Vastuullisen tekoälyn yleiskatsaus</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Generatiivisten tekoälymallien ja tekoälysovellusten arviointi</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Turvallisuusjärjestelmäviestit</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Vastuullinen tekoäly Microsoft Foundryssa</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Arviointi ja havainnoitavuus Microsoft Foundryssa</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Turvallisuutta koskevat järjestelmäviestit</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Riskinarviointimalli</a>
 
 ## Edellinen oppitunti
 
-[Agenttinen RAG](../05-agentic-rag/README.md)
+[Agenttipohjainen RAG](../05-agentic-rag/README.md)
 
 ## Seuraava oppitunti
 

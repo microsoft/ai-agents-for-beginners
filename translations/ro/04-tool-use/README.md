@@ -1,76 +1,76 @@
 [![Cum să proiectezi agenți AI buni](../../../translated_images/ro/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
+> _(Fă clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
 
-# Pattern-ul de design pentru utilizarea uneltelor
+# Tiparul de proiectare pentru utilizarea instrumentelor
 
-Uneltele sunt interesante deoarece permit agenților AI să aibă o gamă mai largă de capabilități. În loc ca agentul să aibă un set limitat de acțiuni pe care le poate efectua, prin adăugarea unei unelte, agentul poate acum să realizeze o gamă largă de acțiuni. În acest capitol, vom analiza Pattern-ul de Design pentru utilizarea uneltelor, care descrie cum pot agenții AI să folosească unelte specifice pentru a-și atinge obiectivele.
+Instrumentele sunt interesante deoarece le oferă agenților AI o gamă mai largă de capabilități. În loc să aibă un set limitat de acțiuni pe care le poate efectua, agentul poate realiza o gamă largă de acțiuni prin adăugarea unui instrument. În acest capitol, vom analiza tiparul de proiectare pentru utilizarea instrumentelor, care descrie modul în care agenții AI pot folosi instrumente specifice pentru a-și atinge obiectivele.
 
 ## Introducere
 
-În această lecție, căutăm să răspundem următoarelor întrebări:
+În această lecție, ne propunem să răspundem la următoarele întrebări:
 
-- Ce este pattern-ul de design pentru utilizarea uneltelor?
+- Ce este tiparul de proiectare pentru utilizarea instrumentelor?
 - În ce cazuri de utilizare poate fi aplicat?
-- Care sunt elementele/blocurile de construcție necesare pentru implementarea pattern-ului de design?
-- Care sunt considerațiile speciale pentru folosirea pattern-ului de design pentru utilizarea uneltelor în construcția agenților AI de încredere?
+- Care sunt elementele/componentele necesare pentru implementarea tiparului de proiectare?
+- Care sunt aspectele speciale de luat în considerare atunci când folosim tiparul de proiectare pentru utilizarea instrumentelor pentru a construi agenți AI de încredere?
 
 ## Obiective de învățare
 
-După finalizarea acestei lecții, veți putea:
+După finalizarea acestei lecții, vei putea să:
 
-- Defini pattern-ul de design pentru utilizarea uneltelor și scopul său.
-- Identifica cazurile de utilizare în care pattern-ul de design pentru utilizarea uneltelor este aplicabil.
-- Înțelege elementele cheie necesare pentru implementarea pattern-ului de design.
-- Recunoaște considerațiile pentru asigurarea încrederii în agenții AI ce folosesc acest pattern de design.
+- Definești tiparul de proiectare pentru utilizarea instrumentelor și scopul acestuia.
+- Identifici cazurile de utilizare în care se aplică tiparul de proiectare pentru utilizarea instrumentelor.
+- Înțelegi elementele esențiale necesare pentru implementarea tiparului de proiectare.
+- Recunoști aspectele care contribuie la asigurarea fiabilității agenților AI care folosesc acest tipar de proiectare.
 
-## Ce este pattern-ul de design pentru utilizarea uneltelor?
+## Ce este tiparul de proiectare pentru utilizarea instrumentelor?
 
-**Pattern-ul de Design pentru Utilizarea Uneltelor** se concentrează pe oferirea LLM-urilor abilitatea de a interacționa cu unelte externe pentru a atinge scopuri specifice. Uneltele sunt cod care poate fi executat de un agent pentru a efectua acțiuni. O unealtă poate fi o funcție simplă, cum ar fi un calculator, sau un apel API la un serviciu terț, cum ar fi căutarea prețurilor de pe stocuri sau prognoza meteo. În contextul agenților AI, uneltele sunt proiectate să fie executate de agenți ca răspuns la **apeluri de funcție generate de model**.
+Tiparul numit **tiparul de proiectare pentru utilizarea instrumentelor** se concentrează pe oferirea posibilității ca modelele LLM să interacționeze cu instrumente externe pentru a atinge obiective specifice. Instrumentele sunt secvențe de cod pe care un agent le poate executa pentru a efectua acțiuni. Un instrument poate fi o funcție simplă, precum un calculator, sau un apel API către un serviciu terț, precum cel de căutare a prețurilor acțiunilor sau de prognoză meteo. În contextul agenților AI, instrumentele sunt concepute pentru a fi executate de agenți ca răspuns la **apeluri de funcții generate de model**.
 
 ## În ce cazuri de utilizare poate fi aplicat?
 
-Agenții AI pot folosi unelte pentru a finaliza sarcini complexe, a recupera informații sau a lua decizii. Pattern-ul de design pentru utilizarea uneltelor este adesea folosit în scenarii care necesită interacțiune dinamică cu sisteme externe, cum ar fi baze de date, servicii web sau interpretoare de cod. Această capacitate este utilă pentru o serie de cazuri de utilizare diferite, inclusiv:
+Agenții AI pot folosi instrumente pentru a finaliza sarcini complexe, a prelua informații sau a lua decizii. Tiparul de proiectare pentru utilizarea instrumentelor este folosit frecvent în scenarii care necesită interacțiune dinamică cu sisteme externe, precum baze de date, servicii web sau interpretoare de cod. Această capacitate este utilă în numeroase cazuri de utilizare, printre care:
 
-- **Recuperare Dinamică a Informațiilor:** Agenții pot interoga API-uri externe sau baze de date pentru a obține date actualizate (de exemplu, interogarea unei baze SQLite pentru analiză de date, colectarea prețurilor acțiunilor sau a informațiilor meteo).
-- **Executarea și Interpretarea Codului:** Agenții pot executa cod sau scripturi pentru a rezolva probleme matematice, a genera rapoarte sau a efectua simulări.
-- **Automatizarea Fluxurilor de Lucru:** Automatizarea fluxurilor repetitive sau cu mai mulți pași prin integrarea uneltelor precum programatoare de sarcini, servicii de email sau conducte de date.
-- **Suport pentru Clienți:** Agenții pot interacționa cu sisteme CRM, platforme de ticketing sau baze de cunoștințe pentru a rezolva întrebările utilizatorilor.
-- **Generare și Editare de Conținut:** Agenții pot folosi unelte precum verificatoare gramaticale, rezumatoare de text sau evaluatoare de siguranță a conținutului pentru a asista în crearea de conținut.
+- **Preluarea dinamică a informațiilor:** Agenții pot interoga API-uri externe sau baze de date pentru a prelua date actualizate (de exemplu, interogarea unei baze de date SQLite pentru analiza datelor, preluarea prețurilor acțiunilor sau a informațiilor meteo).
+- **Executarea și interpretarea codului:** Agenții pot executa cod sau scripturi pentru a rezolva probleme matematice, a genera rapoarte sau a efectua simulări.
+- **Automatizarea fluxurilor de lucru:** Automatizarea fluxurilor de lucru repetitive sau cu mai multe etape prin integrarea unor instrumente precum planificatoare de sarcini, servicii de e-mail sau fluxuri de date.
+- **Asistență pentru clienți:** Agenții pot interacționa cu sisteme CRM, platforme de gestionare a tichetelor sau baze de cunoștințe pentru a soluționa solicitările utilizatorilor.
+- **Generarea și editarea conținutului:** Agenții pot folosi instrumente precum verificatoare gramaticale, instrumente de rezumare a textului sau evaluatoare ale siguranței conținutului pentru a ajuta la crearea de conținut.
 
-## Care sunt elementele/blocurile de construcție necesare pentru a implementa pattern-ul de design pentru utilizarea uneltelor?
+## Care sunt elementele/componentele necesare pentru implementarea tiparului de proiectare pentru utilizarea instrumentelor?
 
-Aceste blocuri de construcție permit agentului AI să realizeze o gamă largă de sarcini. Haideți să privim elementele cheie necesare pentru a implementa Pattern-ul de Design pentru Utilizarea Uneltelor:
+Aceste componente îi permit agentului AI să efectueze o gamă largă de sarcini. Să analizăm elementele esențiale necesare pentru implementarea tiparului de proiectare pentru utilizarea instrumentelor:
 
-- **Scheme Funcții/Unelte**: Definiții detaliate ale uneltelor disponibile, inclusiv numele funcției, scopul, parametrii necesari și rezultatele așteptate. Aceste scheme permit LLM să înțeleagă ce unelte sunt disponibile și cum să construiască cereri valide.
+- **Scheme de funcții/instrumente**: Definiții detaliate ale instrumentelor disponibile, inclusiv numele și scopul funcției, parametrii necesari și rezultatele așteptate. Aceste scheme îi permit modelului LLM să înțeleagă ce instrumente sunt disponibile și cum să construiască cereri valide.
 
-- **Logica Execuției Funcțiilor**: Guvernează cum și când sunt invocate uneltele pe baza intenției utilizatorului și contextului conversației. Aceasta poate include module de planificare, mecanisme de rutare sau fluxuri condiționale care determină utilizarea dinamică a uneltelor.
+- **Logica de executare a funcțiilor**: Guvernează modul și momentul invocării instrumentelor în funcție de intenția utilizatorului și de contextul conversației. Aceasta poate include module de planificare, mecanisme de rutare sau fluxuri condiționale care determină dinamic utilizarea instrumentelor.
 
-- **Sistem de Gestionare a Mesajelor**: Componente care gestionează fluxul conversațional între intrările utilizatorului, răspunsurile LLM, apelurile către unelte și output-urile uneltelor.
+- **Sistem de gestionare a mesajelor**: Componente care gestionează fluxul conversației între intrările utilizatorului, răspunsurile modelului LLM, apelurile instrumentelor și rezultatele acestora.
 
-- **Cadru de Integrare a Uneltelor**: Infrastructură care conectează agentul la diverse unelte, fie că sunt funcții simple sau servicii externe complexe.
+- **Cadru de integrare a instrumentelor**: Infrastructură care conectează agentul la diverse instrumente, fie că sunt funcții simple sau servicii externe complexe.
 
-- **Gestionarea Erorilor și Validarea**: Mecanisme pentru a gestiona eșecurile în execuția uneltelor, validate parametrii și a gestiona răspunsurile neașteptate.
+- **Gestionarea erorilor și validarea**: Mecanisme pentru gestionarea erorilor de executare a instrumentelor, validarea parametrilor și tratarea răspunsurilor neașteptate.
 
-- **Gestionarea Stării**: Urmărește contextul conversației, interacțiunile anterioare cu uneltele și datele persistente pentru a asigura consistența pe durata interacțiunilor multiple.
+- **Gestionarea stării**: Urmărește contextul conversației, interacțiunile anterioare cu instrumentele și datele persistente pentru a asigura consecvența interacțiunilor cu mai multe schimburi de mesaje.
 
-Următorul pas este să analizăm apelarea de funcții/unelte în detaliu.
+În continuare, să analizăm mai detaliat apelarea funcțiilor/instrumentelor.
  
-### Apelarea Funcțiilor/Uneltelor
+### Apelarea funcțiilor/instrumentelor
 
-Apelarea funcțiilor este modul principal prin care permit LLM-urilor să interacționeze cu uneltele. Veți vedea adesea 'Funcție' și 'Unealtă' folosite interschimbabil deoarece 'funcțiile' (blocuri de cod reutilizabil) sunt 'uneltele' pe care agenții le folosesc pentru a îndeplini sarcini. Pentru ca codul unei funcții să fie invocat, un LLM trebuie să compare cererea utilizatorului cu descrierea funcțiilor. Pentru asta, o schemă care conține descrierile tuturor funcțiilor disponibile este trimisă la LLM. LLM selectează apoi funcția cea mai potrivită pentru sarcină și returnează numele și argumentele acesteia. Funcția selectată este invocată, răspunsul său este trimis înapoi la LLM, care folosește informația pentru a răspunde cererii utilizatorului.
+Apelarea funcțiilor este principala modalitate prin care le permitem modelelor lingvistice mari (LLM) să interacționeze cu instrumente. Vei vedea adesea că termenii „funcție” și „instrument” sunt folosiți interschimbabil, deoarece „funcțiile” (blocuri de cod reutilizabil) sunt „instrumentele” pe care agenții le folosesc pentru a îndeplini sarcini. Pentru a invoca codul unei funcții, un model LLM trebuie să compare cererea utilizatorului cu descrierea funcției. În acest scop, modelului LLM i se trimite o schemă care conține descrierile tuturor funcțiilor disponibile. Modelul LLM selectează apoi funcția cea mai potrivită pentru sarcină și returnează numele și argumentele acesteia. Funcția selectată este invocată, iar răspunsul ei este trimis înapoi modelului LLM, care folosește informațiile pentru a răspunde cererii utilizatorului.
 
-Pentru dezvoltatori, implementarea apelării funcțiilor pentru agenți necesită:
+Pentru a implementa apelarea funcțiilor pentru agenți, dezvoltatorii au nevoie de:
 
-1. Un model LLM care suportă apelarea funcțiilor
-2. O schemă care conține descrieri ale funcțiilor
+1. Un model LLM care acceptă apelarea funcțiilor
+2. O schemă care conține descrierile funcțiilor
 3. Codul pentru fiecare funcție descrisă
 
-Haideți să folosim exemplul obținerii orei curente într-un oraș pentru a ilustra:
+Să folosim exemplul obținerii orei curente dintr-un oraș pentru a ilustra acest lucru:
 
-1. **Inițializați un LLM care suportă apelarea funcțiilor:**
+1. **Inițializează un model LLM care acceptă apelarea funcțiilor:**
 
-    Nu toate modelele suportă apelarea funcțiilor, așa că este important să verificați dacă LLM-ul pe care îl folosiți o face. <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> suportă apelarea funcțiilor. Putem începe prin a iniția clientul OpenAI împotriva Azure OpenAI **Responses API** (endpoint-ul stabil `/openai/v1/` – nu este nevoie de `api_version`). 
+    Nu toate modelele acceptă apelarea funcțiilor, așadar este important să verifici dacă modelul LLM pe care îl folosești acceptă această funcționalitate.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> acceptă apelarea funcțiilor. Putem începe prin inițializarea clientului OpenAI pentru Azure OpenAI **Responses API** (endpointul stabil `/openai/v1/` — nu este necesar `api_version` pentru a-l folosi). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -81,10 +81,10 @@ Haideți să folosim exemplul obținerii orei curente într-un oraș pentru a il
     deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Creați o Schematizare Funcție:**
+1. **Creează o schemă de funcție**:
 
-    Următorul pas este să definim o schemă JSON care conține numele funcției, descrierea a ceea ce face funcția și numele plus descrierea parametrilor funcției.
-    Apoi vom transmite această schemă clientului creat anterior, împreună cu cererea utilizatorului pentru a afla ora în San Francisco. Ceea ce este important de menționat este că este returnat **un apel de unealtă**, **nu** răspunsul final la întrebare. Așa cum am menționat anterior, LLM returnează numele funcției pe care a selectat-o pentru sarcină și argumentele care vor fi transmise acesteia.
+    În continuare, vom defini o schemă JSON care conține numele funcției, o descriere a ceea ce face aceasta, precum și numele și descrierile parametrilor funcției.
+    Vom prelua apoi această schemă și o vom transmite clientului creat anterior, împreună cu cererea utilizatorului de a afla ora din San Francisco. Este important de observat că se returnează un **apel de instrument** și **nu** răspunsul final la întrebare. Așa cum am menționat anterior, modelul LLM returnează numele funcției selectate pentru sarcină și argumentele care îi vor fi transmise.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -135,10 +135,10 @@ Haideți să folosim exemplul obținerii orei curente într-un oraș pentru a il
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Codul funcției necesar pentru a îndeplini sarcina:**
+1. **Codul funcției necesar pentru îndeplinirea sarcinii:**
 
-    Acum că LLM a ales care funcție trebuie rulată, codul care execută sarcina trebuie implementat și executat.
-    Putem implementa codul pentru a obține ora curentă în Python. De asemenea, trebuie să scriem codul pentru a extrage numele și argumentele din response_message pentru a obține rezultatul final.
+    Acum că modelul LLM a ales funcția care trebuie rulată, codul care îndeplinește sarcina trebuie implementat și executat.
+    Putem implementa în Python codul pentru obținerea orei curente. De asemenea, va trebui să scriem codul pentru a extrage numele și argumentele din response_message pentru a obține rezultatul final.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Haideți să folosim exemplul obținerii orei curente într-un oraș pentru a il
       The current time in San Francisco is 09:24 AM.
      ```
 
-Apelarea Funcțiilor este în centrul majorității, dacă nu tuturor, design-urilor de utilizare a uneltelor pentru agenți, însă implementarea de la zero poate fi uneori provocatoare.
-După cum am învățat în [Lecția 2](../../../02-explore-agentic-frameworks), cadrele agentice ne oferă blocuri preconstruite pentru a implementa utilizarea uneltelor.
+Apelarea funcțiilor se află în centrul majorității, dacă nu al tuturor proiectelor de utilizare a instrumentelor de către agenți, însă implementarea sa de la zero poate fi uneori dificilă.
+Așa cum am învățat în [Lecția 2](../../../02-explore-agentic-frameworks) cadrele pentru agenți ne oferă componente predefinite pentru implementarea utilizării instrumentelor.
  
-## Exemple de utilizare a uneltelor cu cadre agentice
+## Exemple de utilizare a instrumentelor cu cadre pentru agenți
 
-Iată câteva exemple de cum puteți implementa Pattern-ul de Design pentru Utilizarea Uneltelor folosind cadre agentice diferite:
+Iată câteva exemple despre cum poți implementa tiparul de proiectare pentru utilizarea instrumentelor folosind diferite cadre pentru agenți:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> este un cadru AI open-source pentru construirea agenților AI. Simplifică procesul de utilizare a apelării funcțiilor permițându-vă să definiți uneltele ca funcții Python cu decoratoarele `@tool`. Cadrul gestionează comunicarea între model și codul dvs. De asemenea, oferă acces la unelte preconstruite, cum ar fi Căutarea în Fișiere și Interpretorul de Cod prin `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> este un cadru AI open-source pentru construirea agenților AI. Simplifică procesul de apelare a funcțiilor, permițându-ți să definești instrumentele ca funcții Python cu ajutorul decoratorului `@tool` . Cadrul gestionează comunicarea în ambele sensuri dintre model și codul tău. De asemenea, oferă acces la instrumente predefinite precum File Search și Code Interpreter prin `FoundryChatClient`.
 
 Diagrama următoare ilustrează procesul de apelare a funcțiilor cu Microsoft Agent Framework:
 
 ![apelarea funcțiilor](../../../translated_images/ro/functioncalling-diagram.a84006fc287f6014.webp)
 
-În Microsoft Agent Framework, uneltele sunt definite ca funcții decorate. Putem converti funcția `get_current_time` pe care am văzut-o anterior într-o unealtă folosind decoratorul `@tool`. Cadrul va serializa automat funcția și parametrii săi, creând schema care va fi trimisă la LLM.
+În Microsoft Agent Framework, instrumentele sunt definite ca funcții decorate. Putem transforma funcția `get_current_time` pe care am văzut-o anterior într-un instrument folosind decoratorul `@tool` . Cadrul va serializa automat funcția și parametrii acesteia, creând schema care va fi trimisă modelului LLM.
 
 ```python
 import os
@@ -238,11 +238,11 @@ agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to
 response = await agent.run("What time is it?")
 ```
 
-#### Unelte de la un server MCP
+#### Instrumente de pe un server MCP
 
-Uneltele nu trebuie să fie funcții din codul propriu. Un server care vorbește Model Context Protocol (MCP, discutat în [Lecția 11](../11-agentic-protocols/README.md)) publică uneltele împreună cu schemele acestora, iar cadrul le poate încărca la fel cum serializa o funcție decorată. `MCPStreamableHTTPTool` se conectează la un astfel de server prin HTTP, citește schemele uneltelor și le oferă modelului alături de orice unelte locale.
+Instrumentele nu trebuie să fie neapărat funcții din propriul cod. Un server care utilizează Model Context Protocol (MCP, prezentat în [Lecția 11](../11-agentic-protocols/README.md)) își publică instrumentele împreună cu schemele lor, iar cadrul le poate încărca în același mod în care serializează o funcție decorată. `MCPStreamableHTTPTool` se conectează la un astfel de server prin HTTP, citește schemele instrumentelor și le oferă modelului alături de orice instrumente locale.
 
-Exemplul de mai jos folosește serverul de căutare web găzduit de <a href="https://keenable.ai" target="_blank">Keenable</a>. Este gratuit fără cont sau cheie API (cererile sunt limitate pe IP), deci singurele acreditări necesare sunt cele ale modelului dvs. Ca orice unealtă la distanță, interogările pe care le scrie modelul sunt trimise la acel server.
+Exemplul de mai jos folosește serverul de căutare web găzduit de <a href="https://keenable.ai" target="_blank">Keenable</a>. Acesta poate fi folosit gratuit, fără cont sau cheie API (numărul de cereri este limitat pentru fiecare adresă IP), așadar singurele date de autentificare necesare sunt cele pentru modelul tău. Ca în cazul oricărui instrument la distanță, interogările scrise de model sunt trimise către acel server.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,102 +263,71 @@ async with web_search:
     print(response.text)
 ```
 
-Serverul publică două unelte, `search_web_pages` și `fetch_page_content`. Când o întrebare necesită informații actuale, modelul apelează `search_web_pages`, primește titluri, URL-uri și fragmente de text și scrie răspunsul pornind de la ele, același ciclu ca în exemplul `get_current_time` de mai sus.
+Serverul publică două instrumente, `search_web_pages` și `fetch_page_content`. Când o întrebare necesită informații actualizate, modelul apelează `search_web_pages`, primește titluri, URL-uri și fragmente de text și își formulează răspunsul pe baza acestora, urmând același ciclu ca în exemplul `get_current_time` de mai sus.
   
 ### Microsoft Foundry Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> este un cadru agentic mai nou, proiectat să permită dezvoltatorilor să construiască, implementeze și să scaleze în siguranță agenți AI de înaltă calitate și extensibili fără a gestiona resursele de calcul și stocare subiacente. Este util mai ales în aplicații enterprise deoarece este un serviciu complet gestionat cu securitate de nivel enterprise.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) este un serviciu gestionat, nu un al doilea cadru pentru agenți. Locul în care rulează un instrument contează: Foundry execută instrumente găzduite precum Code Interpreter, în timp ce aplicația ta trebuie să execute apelul unei funcții personalizate și să returneze rezultatul. O conversație poate păstra istoricul între schimburile de mesaje; API-ul clasic thread/run nu este necesar.
 
-Comparativ cu dezvoltarea directă cu API-ul LLM, Microsoft Foundry Agent Service oferă câteva avantaje, inclusiv:
+Imaginează-ți un analist de vânzări la Contoso. O funcție locală ar putea prelua cifrele de vânzări autorizate. Un instrument găzduit ar putea apoi să analizeze acele cifre fără a rula cod generat de model pe stația de lucru a analistului.
 
-- Apelare automată a uneltelor – nu este nevoie să analizați un apel de unealtă, să o invocați și să gestionați răspunsul; toate acestea se fac acum pe server
-- Date gestionate în siguranță – în loc să gestionați proprie starea conversațională, puteți folosi fire pentru a stoca toate informațiile necesare
-- Unelte gata de utilizat – unelte pe care le puteți folosi pentru a interacționa cu sursele dvs. de date, precum Bing, Azure AI Search și Azure Functions.
+![Serviciul pentru agenți în acțiune](../../../translated_images/ro/agent-service-in-action.34fb465c9a84659e.webp)
 
-Uneltele disponibile în Microsoft Foundry Agent Service pot fi împărțite în două categorii:
+Exemplul următor izolează etapa de analiză folosind cifre sintetice. Acesta apelează direct Responses API al proiectului, fără a crea un agent persistent. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) necesită un model și o regiune acceptate și poate genera o taxă separată pentru container. Acesta **nu** este necesar pentru notebookul lecției.
 
-1. Unelte de cunoaștere:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Sprijin cu Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Căutare în fișiere</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Unelte de acțiune:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Apelare Funcție</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Interpret de Cod</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">Unelte definite OpenAPI</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service ne permite să folosim aceste unelte împreună ca un `toolset`. De asemenea, utilizează `threads` care urmăresc istoria mesajelor dintr-o conversație anume.
-
-Imaginați-vă că sunteți un agent de vânzări la o companie numită Contoso. Doriți să dezvoltați un agent conversațional care să poată răspunde la întrebări despre datele dvs. de vânzări.
-
-Imaginea de mai jos ilustrează cum ați putea folosi Microsoft Foundry Agent Service pentru a analiza datele dvs. de vânzări:
-
-![Serviciul Agentic în Acțiune](../../../translated_images/ro/agent-service-in-action.34fb465c9a84659e.webp)
-
-Pentru a folosi oricare dintre aceste unelte cu serviciul, putem crea un client și defini o unealtă sau un set de unelte. Pentru a implementa acest lucru practic, putem folosi următorul cod Python. LLM va putea să analizeze setul de unelte și să decidă dacă folosește funcția creată de utilizator, `fetch_sales_data_using_sqlite_query`, sau interpretorul de cod predefinit, în funcție de cererea utilizatorului.
-
-```python 
+```python
 import os
+
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query function which can be found in a fetch_sales_data_functions.py file.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
-)
-
-# Initialize toolset
-toolset = ToolSet()
-
-# Initialize function calling agent with the fetch_sales_data_using_sqlite_query function and adding it to the toolset
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Initialize Code Interpreter tool and adding it to the toolset. 
-code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-5-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
 ```
 
-## Care sunt considerațiile speciale pentru folosirea Pattern-ului de Design pentru Utilizarea Uneltelor în construcția agenților AI de încredere?
+## Care sunt aspectele speciale de luat în considerare atunci când folosim tiparul de proiectare pentru utilizarea instrumentelor pentru a construi agenți AI de încredere?
 
-O preocupare frecventă privind SQL-ul generat dinamic de LLM-uri este securitatea, în special riscul de injecție SQL sau acțiuni malițioase, cum ar fi ștergerea sau manipularea bazei de date. Deși aceste preocupări sunt valide, ele pot fi efectiv atenuate prin configurarea corectă a permisiunilor de acces la baza de date. Pentru majoritatea bazelor de date, aceasta presupune configurarea bazei ca read-only. Pentru servicii de baze de date precum PostgreSQL sau Azure SQL, aplicația ar trebui să fie atribuită unui rol read-only (SELECT).
+O preocupare frecventă legată de instrucțiunile SQL generate dinamic de modelele LLM este securitatea, în special riscul de injecție SQL sau de acțiuni rău intenționate, precum ștergerea ori modificarea neautorizată a bazei de date. Deși aceste preocupări sunt justificate, ele pot fi atenuate eficient prin configurarea corespunzătoare a permisiunilor de acces la baza de date. Pentru majoritatea bazelor de date, aceasta presupune configurarea accesului doar pentru citire. Pentru servicii de baze de date precum PostgreSQL sau Azure SQL, aplicației ar trebui să i se atribuie un rol numai pentru citire (SELECT) .
 
-Rularea aplicației într-un mediu securizat sporește și mai mult protecția. În scenarii enterprise, datele sunt de obicei extrase și transformate din sistemele operaționale într-o bază de date read-only sau un depozit de date cu o schemă prietenoasă cu utilizatorul. Această abordare asigură că datele sunt sigure, optimizate pentru performanță și accesibilitate, iar aplicația are acces restricționat, doar în citire.
+Rularea aplicației într-un mediu securizat îmbunătățește și mai mult protecția. În scenariile de întreprindere, datele sunt de obicei extrase și transformate din sistemele operaționale într-o bază de date numai pentru citire sau într-un depozit de date cu o schemă ușor de utilizat. Această abordare asigură securitatea datelor, optimizarea lor pentru performanță și accesibilitate, precum și accesul restricționat, numai pentru citire, al aplicației.
 
-## Coduri Exemplu
+## Exemple de cod
+
+Finalizează [configurarea notebookului Foundry](../00-course-setup/README.md#verify-your-setup). Notebookul Python folosește funcții locale ca instrumente; nu are nevoie de un server de instrumente la distanță sau de o cheie API pentru model.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Aveți mai multe întrebări despre Pattern-urile de Design pentru Utilizarea Uneltelor?
+## Mai ai întrebări despre tiparele de proiectare pentru utilizarea instrumentelor?
 
-Alăturați-vă [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la ore de program și a primi răspunsuri la întrebările despre Agenții AI.
+Alătură-te comunității [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pentru a cunoaște alți cursanți, a participa la sesiuni de întrebări și răspunsuri și a primi răspunsuri la întrebările tale despre agenții AI.
 
 ## Resurse suplimentare
 
 - <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Atelier Azure AI Agents Service</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Atelier Multi-Agent Contoso Creative Writer</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Prezentare Generală a Microsoft Agent Framework</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Atelier Contoso Creative Writer pentru sisteme multi-agent</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Prezentare generală Microsoft Agent Framework</a>
 
-## Testare Rapidă a Acestui Agent (Opțional)
+## Testarea preliminară a acestui agent (Opțional)
 
-După ce înveți cum să implementezi agenți în [Lecția 16](../16-deploying-scalable-agents/README.md), poți testa rapid `TravelToolAgent` din această lecție (apelează încă uneltele și răspunde?) cu [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Vezi [`tests/README.md`](../tests/README.md) pentru modul de rulare.
+După ce înveți să implementezi agenți în [Lecția 16](../16-deploying-scalable-agents/README.md), poți testa preliminar agentul acestei lecții, `TravelToolAgent` (își mai apelează instrumentele și oferă răspunsuri?) cu [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Consultă [`tests/README.md`](../tests/README.md) pentru a afla cum să îl rulezi.
 
-## Lecția Anterioară
+## Lecția anterioară
 
-[Înțelegerea Modelelor de Design Agentic](../03-agentic-design-patterns/README.md)
+[Înțelegerea tiparelor de proiectare pentru agenți](../03-agentic-design-patterns/README.md)
 
-## Lecția Următoare
+## Lecția următoare
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[RAG agentic](../05-agentic-rag/README.md)
 
 ---
 

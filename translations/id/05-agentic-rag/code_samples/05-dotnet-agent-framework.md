@@ -1,135 +1,124 @@
-# 🔍 Enterprise RAG dengan Microsoft Foundry (.NET)
+# 🔍 RAG Enterprise dengan Microsoft Foundry (.NET)
 
 ## 📋 Tujuan Pembelajaran
 
-Notebook ini menunjukkan cara membangun sistem Retrieval-Augmented Generation (RAG) kelas enterprise menggunakan Microsoft Agent Framework di .NET dengan Microsoft Foundry. Anda akan belajar membuat agen siap produksi yang dapat mencari melalui dokumen dan memberikan respons yang akurat dan sadar konteks dengan keamanan dan skalabilitas enterprise.
+Gunakan Microsoft Agent Framework dan agen Microsoft Foundry berversi untuk menjawab pertanyaan asuransi perjalanan dari `document.md` yang disediakan.
 
-**Kemampuan Enterprise RAG yang Akan Anda Bangun:**
-- 📚 **Intelijen Dokumen**: Proses dokumen tingkat lanjut dengan layanan Azure AI
-- 🔍 **Pencarian Semantik**: Pencarian vektor berkinerja tinggi dengan fitur enterprise
-- 🛡️ **Integrasi Keamanan**: Akses berbasis peran dan pola perlindungan data
-- 🏢 **Arsitektur Skalabel**: Sistem RAG siap produksi dengan pemantauan
+- Unggah dokumen dan tunggu hingga pengindeksannya selesai di penyimpanan vektor.
+- Berikan alat File Search kepada agen yang cakupannya terbatas pada penyimpanan tersebut.
+- Minta jawaban yang disertai kutipan. Coba ajukan pertanyaan yang tidak terkait untuk melihat apakah agen mengikuti instruksinya untuk menolak.
+- Hapus file yang diunggah, penyimpanan, dan versi agen setelah latihan.
 
-## 🎯 Arsitektur Enterprise RAG
+## 🎯 Arsitektur RAG Enterprise
 
-### Komponen Utama Enterprise
-- **Microsoft Foundry**: Platform AI enterprise yang dikelola dengan keamanan dan kepatuhan
-- **Agen Persisten**: Agen stateful dengan riwayat percakapan dan manajemen konteks
-- **Manajemen Penyimpanan Vektor**: Pengindeksan dan pengambilan dokumen kelas enterprise
-- **Integrasi Identitas**: Autentikasi Azure AD dan kontrol akses berbasis peran
+### Komponen Inti Enterprise
+- **Microsoft Foundry**: Platform AI enterprise terkelola dengan keamanan dan kepatuhan
+- **Agen berversi**: Definisi agen Foundry deklaratif mengikat File Search ke penyimpanan vektor untuk eksekusi ini
+- **Pengelolaan Penyimpanan Vektor**: Pengindeksan dan pengambilan dokumen kelas enterprise
+- **Integrasi Identitas**: Autentikasi Microsoft Entra ID dan kontrol akses berbasis peran
 
-### Manfaat .NET Enterprise
-- **Keamanan Tipe**: Validasi waktu kompilasi untuk operasi dan struktur data RAG
-- **Kinerja Async**: Pemrosesan dokumen dan operasi pencarian non-blokir
-- **Manajemen Memori**: Pemanfaatan sumber daya yang efisien untuk koleksi dokumen besar
-- **Pola Integrasi**: Integrasi layanan Azure asli dengan dependency injection
+### Manfaat .NET untuk Enterprise
+- **Keamanan Tipe**: Validasi waktu kompilasi untuk operasi RAG dan struktur data
+- **Performa Asinkron**: Pemrosesan dokumen dan operasi pencarian yang tidak memblokir
+- **Pengelolaan Memori**: Pemanfaatan sumber daya yang efisien untuk koleksi dokumen besar
+- **Pola Integrasi**: Integrasi layanan Azure bawaan dengan injeksi dependensi
 
 ## 🏗️ Arsitektur Teknis
 
-### Pipeline Enterprise RAG
+### Alur RAG Enterprise
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Komponen .NET Inti
-- **Azure.AI.Agents.Persistent**: Pengelolaan agen enterprise dengan persistence state
-- **Azure.Identity**: Autentikasi terintegrasi untuk akses layanan Azure yang aman
-- **Microsoft.Agents.AI.AzureAI**: Implementasi kerangka agen yang dioptimalkan untuk Azure
-- **System.Linq.Async**: Operasi LINQ asinkron berkinerja tinggi
+### Komponen Inti .NET
+- **Azure.AI.Projects**: Buat agen berversi dan dapatkan klien file, penyimpanan vektor, dan Responses yang tercakup pada proyek.
+- **Azure.Identity**: Gunakan `AzureCliCredential` setelah `az login`.
+- **Microsoft Agent Framework**: Adaptasikan klien Responses yang terikat pada versi menjadi `AIAgent` dan ajukan pertanyaan dalam `AgentSession`.
 
 ## 🔧 Fitur & Manfaat Enterprise
 
+Bagian tentang keamanan, penskalaan, dan deployment menjelaskan pertimbangan untuk mengembangkan contoh ini, bukan kontrol yang diterapkan oleh demo.
+
 ### Keamanan & Kepatuhan
-- **Integrasi Azure AD**: Manajemen identitas dan autentikasi enterprise
-- **Akses Berbasis Peran**: Izin granular untuk akses serta operasi dokumen
-- **Perlindungan Data**: Enkripsi saat istirahat dan saat transit untuk dokumen sensitif
-- **Audit Logging**: Pelacakan aktivitas komprehensif untuk kebutuhan kepatuhan
+- **Integrasi Microsoft Entra ID**: Manajemen identitas dan autentikasi enterprise
+- **Akses Berbasis Peran**: Izin terperinci untuk akses dokumen dan operasi
+- **Perlindungan Data**: Enkripsi saat tidak digunakan dan saat dikirim untuk dokumen sensitif
+- **Pencatatan Audit**: Pelacakan aktivitas menyeluruh untuk kebutuhan kepatuhan
 
-### Kinerja & Skalabilitas
-- **Connection Pooling**: Manajemen koneksi layanan Azure yang efisien
-- **Pemrosesan Async**: Operasi non-blokir untuk skenario throughput tinggi
+### Performa & Skalabilitas
+- **Pengumpulan Koneksi**: Pengelolaan koneksi layanan Azure yang efisien
+- **Pemrosesan Asinkron**: Operasi yang tidak memblokir untuk skenario dengan throughput tinggi
 - **Strategi Caching**: Caching cerdas untuk dokumen yang sering diakses
-- **Load Balancing**: Pemrosesan terdistribusi untuk deployment skala besar
+- **Penyeimbangan Beban**: Pemrosesan terdistribusi untuk deployment skala besar
 
-### Manajemen & Pemantauan
-- **Health Checks**: Pemantauan bawaan untuk komponen sistem RAG
-- **Metrik Kinerja**: Analitik rinci mengenai kualitas pencarian dan waktu respons
-- **Penanganan Error**: Manajemen exception komprehensif dengan kebijakan pengulangan
-- **Manajemen Konfigurasi**: Pengaturan lingkungan khusus dengan validasi
+### Pengelolaan & Pemantauan
+- **Pemeriksaan Kesehatan**: Pemantauan bawaan untuk komponen sistem RAG
+- **Metrik Performa**: Analitik terperinci tentang kualitas pencarian dan waktu respons
+- **Penanganan Kesalahan**: Pengelolaan pengecualian menyeluruh dengan kebijakan percobaan ulang
+- **Pengelolaan Konfigurasi**: Pengaturan khusus lingkungan dengan validasi
 
-## ⚙️ Prasyarat & Pengaturan
+## ⚙️ Prasyarat & Penyiapan
+
+Jalankan dari `05-agentic-rag/code_samples` agar `document.md` dapat diresolusikan. Gunakan kernel C# (.NET Interactive) untuk notebook. Paket SDK yang dipatok menandai beberapa tipe Responses dan alat sebagai eksperimental; contoh secara eksplisit mengaktifkan diagnostik tersebut.
 
 **Lingkungan Pengembangan:**
-- SDK .NET 9.0 atau lebih tinggi
-- Visual Studio 2022 atau VS Code dengan ekstensi C#
+- .NET 10 SDK atau yang lebih baru
+- Visual Studio dengan dukungan .NET 10 atau VS Code dengan ekstensi C#
 - Langganan Azure dengan akses Microsoft Foundry
 
 **Paket NuGet yang Diperlukan:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Pengaturan Autentikasi Azure:**
-```bash
-# Instal Azure CLI dan autentikasi
-az login
-az account set --subscription "your-subscription-id"
+**Lingkungan dan izin:** Masuk dengan `az login`. Identitas Anda memerlukan peran **Foundry User** pada proyek untuk membuat versi agen dan menggunakan File Search. Ikuti [Penyiapan Kursus](../../00-course-setup/README.md) untuk memverifikasi akses proyek. Tetapkan variabel shell ini atau masukkan ke dalam `.env` yang tidak dilacak:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Konfigurasi Lingkungan:**
-* Konfigurasi Microsoft Foundry (ditangani otomatis melalui Azure CLI)
-* Pastikan Anda sudah autentikasi ke langganan Azure yang benar
+Deployment harus mendukung Responses dan File Search. Aplikasi hanya mengunggah `document.md` yang disediakan, menunggu pengindeksan, lalu mengajukan kueri ke versi yang dibuatnya. Aplikasi mencoba menghapus versi tersebut, penyimpanan vektor, dan file yang diunggah dalam `finally`. Jika eksekusi terhenti, periksa proyek untuk mencari sisa-sisa yang tertinggal.
 
-## 📊 Pola Enterprise RAG
+## 📊 Pola RAG Enterprise
 
-### Pola Manajemen Dokumen
-- **Unggah Massal**: Pemrosesan efisien koleksi dokumen besar
+### Pola Pengelolaan Dokumen
+- **Unggahan Massal**: Pemrosesan koleksi dokumen besar yang efisien
 - **Pembaruan Bertahap**: Penambahan dan modifikasi dokumen secara real-time
-- **Kontrol Versi**: Versi dokumen dan pelacakan perubahan
-- **Manajemen Metadata**: Atribut dokumen yang kaya dan taksonomi
+- **Kontrol Versi**: Pembuatan versi dokumen dan pelacakan perubahan
+- **Pengelolaan Metadata**: Atribut dan taksonomi dokumen yang kaya
 
 ### Pola Pencarian & Pengambilan
-- **Pencarian Hibrid**: Menggabungkan pencarian semantik dan kata kunci untuk hasil optimal
-- **Pencarian Berfased**: Penyaringan dan kategorisasi multi-dimensi
-- **Penyetelan Relevansi**: Algoritma skor kustom untuk kebutuhan domain spesifik
-- **Peringkat Hasil**: Peringkat lanjutan dengan integrasi logika bisnis
+- **Pencarian Hibrida**: Menggabungkan pencarian semantik dan kata kunci untuk hasil optimal
+- **Pencarian Berfaset**: Pemfilteran dan kategorisasi multidimensi
+- **Penyetelan Relevansi**: Algoritma penilaian khusus untuk kebutuhan spesifik domain
+- **Pemeringkatan Hasil**: Pemeringkatan tingkat lanjut dengan integrasi logika bisnis
 
 ### Pola Keamanan
-- **Keamanan Tingkat Dokumen**: Kontrol akses granular per dokumen
-- **Klasifikasi Data**: Pelabelan sensitivitas otomatis dan perlindungan
-- **Audit Trails**: Logging komprehensif semua operasi RAG
-- **Perlindungan Privasi**: Deteksi dan penghapusan data pribadi (PII)
+- **Keamanan Tingkat Dokumen**: Kontrol akses terperinci untuk setiap dokumen
+- **Klasifikasi Data**: Pelabelan sensitivitas dan perlindungan otomatis
+- **Jejak Audit**: Pencatatan menyeluruh atas semua operasi RAG
+- **Perlindungan Privasi**: Kemampuan deteksi dan penyamaran PII
 
 ## 🔒 Fitur Keamanan Enterprise
 
 ### Autentikasi & Otorisasi
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+`AIProjectClient` menggunakan identitas Azure CLI Anda. Penetapan peran proyek, bukan instruksi dalam prompt, menentukan siapa yang dapat membuat agen atau membaca file yang diunggah.
 
 ### Perlindungan Data
-- **Enkripsi**: Enkripsi ujung-ke-ujung untuk dokumen dan indeks pencarian
-- **Kontrol Akses**: Integrasi dengan Azure AD untuk izin pengguna dan grup
-- **Residensi Data**: Kontrol lokasi data geografis untuk kepatuhan
-- **Backup & Recovery**: Kemampuan backup otomatis dan pemulihan bencana
+- **Enkripsi**: Enkripsi menyeluruh untuk dokumen dan indeks pencarian
+- **Kontrol Akses**: Integrasi dengan Microsoft Entra ID untuk izin pengguna dan grup
+- **Residensi Data**: Kontrol lokasi geografis data untuk kepatuhan
+- **Pencadangan & Pemulihan**: Kemampuan pencadangan otomatis dan pemulihan bencana
 
-## 📈 Optimasi Kinerja
+## 📈 Optimalisasi Performa
 
-### Pola Pemrosesan Async
+### Pola Pemrosesan Asinkron
 ```csharp
 // Efficient async document processing
 await foreach (var document in documentStream.AsAsyncEnumerable())
@@ -138,82 +127,82 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 }
 ```
 
-### Manajemen Memori
+### Pengelolaan Memori
 - **Pemrosesan Streaming**: Menangani dokumen besar tanpa masalah memori
-- **Pooling Sumber Daya**: Pemakaian ulang sumber daya mahal yang efisien
+- **Pengumpulan Sumber Daya**: Penggunaan kembali sumber daya mahal secara efisien
 - **Pengumpulan Sampah**: Pola alokasi memori yang dioptimalkan
-- **Manajemen Koneksi**: Siklus hidup koneksi layanan Azure yang tepat
+- **Pengelolaan Koneksi**: Siklus hidup koneksi layanan Azure yang tepat
 
 ### Strategi Caching
-- **Caching Query**: Cache pencarian yang sering dieksekusi
-- **Caching Dokumen**: Caching di memori untuk dokumen panas
+- **Caching Kueri**: Menyimpan hasil pencarian yang sering dijalankan
+- **Caching Dokumen**: Caching dalam memori untuk dokumen yang sering diakses
 - **Caching Indeks**: Caching indeks vektor yang dioptimalkan
-- **Caching Hasil**: Caching cerdas dari respons yang dihasilkan
+- **Caching Hasil**: Caching cerdas untuk respons yang dihasilkan
 
-## 📊 Kasus Penggunaan Enterprise
+## 📊 Kasus Penggunaan RAG Enterprise
 
 ### Manajemen Pengetahuan
-- **Wiki Perusahaan**: Pencarian cerdas di basis pengetahuan perusahaan
-- **Kebijakan & Prosedur**: Kepatuhan otomatis dan panduan prosedur
-- **Materi Pelatihan**: Bantuan pembelajaran dan pengembangan cerdas
-- **Basis Data Riset**: Sistem analisis makalah akademik dan riset
+- **Wiki Perusahaan**: Pencarian cerdas di seluruh basis pengetahuan perusahaan
+- **Kebijakan & Prosedur**: Panduan kepatuhan dan prosedur otomatis
+- **Materi Pelatihan**: Bantuan pembelajaran dan pengembangan yang cerdas
+- **Basis Data Riset**: Sistem analisis makalah akademis dan riset
 
 ### Dukungan Pelanggan
 - **Basis Pengetahuan Dukungan**: Respons layanan pelanggan otomatis
-- **Dokumentasi Produk**: Pengambilan informasi produk cerdas
+- **Dokumentasi Produk**: Pengambilan informasi produk yang cerdas
 - **Panduan Pemecahan Masalah**: Bantuan pemecahan masalah kontekstual
-- **Sistem FAQ**: Generasi FAQ dinamis dari koleksi dokumen
+- **Sistem FAQ**: Pembuatan FAQ dinamis dari koleksi dokumen
 
 ### Kepatuhan Regulasi
-- **Analisis Dokumen Hukum**: Intelijen kontrak dan dokumen hukum
+- **Analisis Dokumen Hukum**: Kecerdasan dokumen kontrak dan hukum
 - **Pemantauan Kepatuhan**: Pemeriksaan kepatuhan regulasi otomatis
-- **Penilaian Risiko**: Analisis risiko berbasis dokumen dan pelaporan
+- **Penilaian Risiko**: Analisis dan pelaporan risiko berbasis dokumen
 - **Dukungan Audit**: Penemuan dokumen cerdas untuk audit
 
-## 🚀 Deploy Produksi
+## 🚀 Deployment Produksi
 
 ### Pemantauan & Observabilitas
-- **Application Insights**: Telemetri rinci dan pemantauan kinerja
-- **Metrik Kustom**: Pelacakan dan pengingat KPI spesifik bisnis
-- **Distributed Tracing**: Pelacakan permintaan ujung ke ujung antar layanan
-- **Dashboard Kesehatan**: Visualisasi waktu nyata kesehatan dan kinerja sistem
+- **Application Insights**: Telemetri terperinci dan pemantauan performa
+- **Metrik Kustom**: Pelacakan dan pemberian peringatan KPI khusus bisnis
+- **Pelacakan Terdistribusi**: Pelacakan permintaan menyeluruh di seluruh layanan
+- **Dasbor Kesehatan**: Visualisasi kesehatan dan performa sistem secara real-time
 
 ### Skalabilitas & Keandalan
-- **Auto-Scaling**: Skala otomatis berdasarkan beban dan metrik kinerja
-- **High Availability**: Deployment multi-wilayah dengan kemampuan failover
-- **Load Testing**: Validasi kinerja dalam kondisi beban enterprise
-- **Disaster Recovery**: Prosedur backup dan pemulihan otomatis
+- **Penskalaan Otomatis**: Penskalaan otomatis berdasarkan beban dan metrik performa
+- **Ketersediaan Tinggi**: Deployment multiwilayah dengan kemampuan failover
+- **Pengujian Beban**: Validasi performa dalam kondisi beban enterprise
+- **Pemulihan Bencana**: Prosedur pencadangan dan pemulihan otomatis
 
-Siap membangun sistem RAG kelas enterprise yang dapat menangani dokumen sensitif dalam skala besar? Mari arsitek sistem pengetahuan cerdas untuk enterprise! 🏢📖✨
+Siap membangun sistem RAG kelas enterprise yang dapat menangani dokumen sensitif dalam skala besar? Mari rancang sistem pengetahuan cerdas untuk enterprise! 🏢📖✨
 
 ## Implementasi Kode
 
-Contoh kode lengkap untuk pelajaran ini tersedia di `05-dotnet-agent-framework.cs`. 
+[Edisi notebook](./05-dotnet-agent-framework.ipynb) · [Aplikasi berbasis file](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
-Untuk menjalankan contohnya:
+Untuk menjalankan contoh:
 
 ```bash
-# Jadikan skrip dapat dijalankan (Linux/macOS)
+# Make the script executable (Linux/macOS)
 chmod +x 05-dotnet-agent-framework.cs
 
-# Jalankan Aplikasi File Tunggal .NET
+# Run the .NET Single File App
 ./05-dotnet-agent-framework.cs
 ```
 
-Atau gunakan `dotnet run` langsung:
+Atau gunakan `dotnet run` secara langsung:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-Kode ini mendemonstrasikan:
+Kode ini menunjukkan:
 
 1. **Instalasi Paket**: Menginstal paket NuGet yang diperlukan untuk Azure AI Agents
 2. **Konfigurasi Lingkungan**: Memuat endpoint Microsoft Foundry dan pengaturan model
 3. **Unggah Dokumen**: Mengunggah dokumen untuk pemrosesan RAG
 4. **Pembuatan Penyimpanan Vektor**: Membuat penyimpanan vektor untuk pencarian semantik
 5. **Konfigurasi Agen**: Menyiapkan agen AI dengan kemampuan pencarian file
-6. **Eksekusi Query**: Menjalankan query terhadap dokumen yang diunggah
+6. **Eksekusi Kueri**: Menjalankan kueri terhadap dokumen yang diunggah
 
 ---
 

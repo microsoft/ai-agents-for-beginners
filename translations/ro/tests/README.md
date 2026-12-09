@@ -1,67 +1,69 @@
-# Teste Smoke pentru Agenti
+# Teste rapide pentru agenți
 
-Acest dosar conține **cataloge de teste smoke** pentru agenții pe care îi construiești în curs.
-Un test smoke este o verificare ieftină și rapidă că un **agent găzduit Microsoft Foundry
-implementat** este accesibil, răspunde și respectă cele mai de bază așteptări ale promptului său.
-Este o poartă inițială - nu un înlocuitor pentru întregul proces de evaluare
-pe care îl înveți în [Lecția 10](../10-ai-agents-production/README.md) și
+Acest folder conține **cataloage de teste rapide** pentru agenții pe care îi creați în cadrul cursului.
+Un test rapid este o verificare simplă și rapidă prin care se confirmă că un **agent găzduit
+și implementat în Microsoft Foundry** este accesibil, răspunde și respectă cele mai elementare
+așteptări privind prompturile. Este o primă etapă de verificare — nu înlocuiește întregul flux de
+evaluare pe care îl învățați în [Lecția 10](../10-ai-agents-production/README.md) și
 [Lecția 16](../16-deploying-scalable-agents/README.md).
 
-Catalogele sunt utilizate de [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action prin intermediul workflow-ului [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
+Cataloagele sunt utilizate de acțiunea GitHub [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+prin fluxul de lucru [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
 
 
-## Cum să rulezi
+## Cum se rulează
 
-1. **Deplasează agentul lecției** către Microsoft Foundry ca agent găzduit (vezi
-   Lecția 16 pentru workflow-ul de implementare). Reține **numele agentului** și
-   **endpoint-ul proiectului Foundry**.
-2. Adaugă aceste secrete în repository (Setări → Secrete și variabile → Acțiuni):
+1. **Implementați agentul lecției** în Microsoft Foundry ca agent găzduit (consultați
+   Lecția 16 pentru fluxul de lucru de implementare). Notați **numele agentului** și
+   **punctul final al proiectului Foundry**.
+2. Adăugați aceste secrete în depozit (Settings → Secrets and variables → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Identitatea federată
-   are nevoie de rolul **Azure AI User** la **nivel de proiect Foundry**.
-3. Din fila **Acțiuni**, rulează **Smoke-test hosted agents** și alege
-   fișierul `tests_file` pentru lecție, apoi furnizează `agent_name` și
-   `project_endpoint` corespunzătoare.
+   invocă doar agentul implementat; atribuiți rolul **Foundry Agent Consumer**
+   la nivelul agentului sau la nivelul proiectului dacă testează mai mulți agenți. Nu
+   are nevoie de rolul **Foundry User** al dezvoltatorului. Consultați [RBAC în Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Din fila **Actions**, rulați **Smoke-test hosted agents** și alegeți
+   `tests_file` pentru lecție, apoi furnizați valorile corespunzătoare pentru `agent_name` și
+   `project_endpoint`.
 
 ## Catalog → lecție → numele agentului
 
-| Catalog | Lecție | Deplasează agentul ca |
-|---------|--------|---------------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Intro la Agenți AI](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Utilizarea Instrumentelor](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Implementarea Agenților Scalabili](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| Catalog | Lecție | Implementați agentul cu numele |
+|---------|--------|-----------------|
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Introducere în agenții AI](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Utilizarea instrumentelor](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – RAG agentic](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Implementarea agenților scalabili](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Ce lecții au teste smoke?
+## Pentru ce lecții există teste rapide?
 
-Testele smoke se aplică lecțiilor în care **deplasezi un agent** ale cărui răspunsuri text pot
-fi verificate față de conținut cunoscut. Lecțiile conceptuale, care rulează numai local,
-sau care produc un output creativ nedeterminist sunt excluse intenționat:
+Testele rapide se aplică lecțiilor în care **implementați un agent** ale cărui răspunsuri text pot
+fi verificate în raport cu un conținut cunoscut. Lecțiile care sunt conceptuale, se execută doar local
+sau generează rezultate creative nedeterministe sunt excluse în mod intenționat:
 
-- **Lecția 17 (Crearea Agenților AI Locali)** rulează integral pe statia ta de lucru cu
-  Foundry Local și **nu** expune un endpoint Foundry Responses, deci această
-  acțiune nu se aplică. Validează prin rularea notebook-ului local.
-- Lecțiile despre modele de design și teorie (02, 03, 06, 07, 09, 12) nu furnizează niciun
-  agent de implementat pentru testare smoke.
+- **Lecția 17 (Crearea agenților AI locali)** se desfășoară integral pe stația dvs. de lucru cu
+  Foundry Local și nu expune un punct final Foundry Responses, așa că această
+  acțiune nu se aplică. Validați-o rulând notebookul local.
+- Lecțiile despre tipare de proiectare și teorie (02, 03, 06, 07, 09, 12) nu includ un singur
+  agent care să poată fi implementat și testat rapid.
 
 ## Schema catalogului (referință rapidă)
 
-Fiecare catalog este un document JSON cu un array principal `tests`. Fiecare intrare face POST
+Fiecare catalog este un document JSON cu un tablou `tests` la nivelul superior. Fiecare intrare trimite o cerere POST
 cu un prompt și verifică răspunsul:
 
 | Câmp | Semnificație |
-|-------|------------|
-| `id` | Identificator unic al pasului, tipărit în jurnal. |
-| `description` | Scop lizibil pentru om. |
+|-------|---------|
+| `id` | Identificator unic al pasului, afișat în jurnal. |
+| `description` | Scop exprimat într-un limbaj ușor de înțeles. |
 | `prompt` | Mesajul trimis agentului. |
-| `assertions.status` | Status HTTP așteptat (implicit 200). |
-| `assertions.contains_any` | Trece dacă răspunsul conține oricare dintre aceste subșiruri. |
-| `assertions.contains_all` | Trece dacă răspunsul conține fiecare subșir. |
-| `assertions.contains_none` | Trece dacă răspunsul nu conține niciunul dintre aceste subșiruri. |
-| `save_response_id_as` | Salvează id-ul răspunsului pentru un pas ulterior cu mai multe interacțiuni. |
-| `use_previous_response_id` | Trimite acest pas legat de un id de răspuns salvat anterior. |
+| `assertions.status` | Codul de stare HTTP așteptat (implicit 200). |
+| `assertions.contains_any` | Reușește dacă răspunsul conține oricare dintre aceste subșiruri. |
+| `assertions.contains_all` | Reușește dacă răspunsul conține fiecare subșir. |
+| `assertions.contains_none` | Reușește dacă răspunsul nu conține niciunul dintre aceste subșiruri. |
+| `save_response_id_as` | Stochează ID-ul răspunsului pentru un pas ulterior cu mai multe ture. |
+| `use_previous_response_id` | Trimite această tură legată de un ID de răspuns salvat. |
 
-Verificările sunt căutări de subșiruri insensibile la majuscule. Vezi
+Verificările aserțiunilor nu țin cont de majuscule și minuscule și caută subșiruri. Consultați
 [documentația acțiunii](https://github.com/marketplace/actions/ai-smoke-test) pentru
 schema completă, inclusiv resursele de conversație gestionate de Foundry.
 

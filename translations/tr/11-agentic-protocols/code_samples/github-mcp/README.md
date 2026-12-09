@@ -1,22 +1,35 @@
-# Github MCP Server Örneği
+# GitHub MCP Sunucusu Örneği
 
 ## Açıklama
 
-Bu, Microsoft Reactor aracılığıyla düzenlenen AI Agents Hackathon için oluşturulmuş bir demoydu.
+Bu demo, Microsoft Reactor tarafından düzenlenen AI Agents Hackathon için oluşturuldu.
 
-Bu araç, bir kullanıcının Github depolarına dayanarak hackathon projeleri önermek için kullanılır. Bu şu şekilde yapılır:
+Bu araçlar, kullanıcının GitHub depolarına göre hackathon projeleri önermek için kullanılır.
+Bu işlem şu şekilde gerçekleştirilir:
 
-1. **Github Agent** - Github MCP Server'ı kullanarak depoları ve bu depolara ait bilgileri almak.
-2. **Hackathon Agent** - Github Agent'ten alınan verileri kullanır ve projelere, kullanıcının kullandığı dillere ve AI Agents hackathonunun proje kategorilerine dayanarak yaratıcı hackathon proje fikirleri üretir.
-3. **Events Agent** - Hackathon agentinin önerilerine dayanarak, Events Agent AI Agent Hackathon serisinden ilgili etkinlikleri önerir.
+1. **GitHub Agent** - Depoları ve bu depolarla ilgili bilgileri almak için GitHub MCP Sunucusunu kullanır.
+2. **Hackathon Agent** - GitHub Agent'tan aldığı verileri kullanarak projelere, kullanıcının kullandığı dillere ve AI Agents hackathon'unun proje kategorilerine dayalı yaratıcı hackathon proje fikirleri üretir.
+3. **Events Agent** - Hackathon Agent'ın önerisine dayanarak etkinlik agent'ı, AI Agent Hackathon serisinden ilgili etkinlikleri önerir.
+## Kodu çalıştırma 
 
-## Kodu Çalıştırma 
+### Bağımlılıkları yükleme
+
+Bu isteğe bağlı Chainlit arayüzü, Chainlit'in yerleşik MCP entegrasyonunu kullanır. Chainlit
+2.12.0 şu anda `mcp<2` gerektirirken kurstaki diğer MCP örnekleri
+MCP SDK 2.3.0 kullanır. Bu demoyu ayrı bir sanal ortamda tutun:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ### Ortam Değişkenleri
 
-Bu demo Microsoft Agent Framework, Azure OpenAI Service, Github MCP Server ve Azure AI Search kullanır.
+Bu demo, Microsoft Agent Framework, Azure OpenAI Service, GitHub MCP Sunucusu ve Azure AI Search kullanır.
 
-Bu araçları kullanmak için uygun ortam değişkenlerinin ayarlandığından emin olun:
+Bu araçları kullanmak için uygun ortam değişkenlerini ayarladığınızdan emin olun:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -35,35 +48,35 @@ Sunucuyu çalıştırmak için terminalinizde aşağıdaki komutu kullanın:
 chainlit run app.py -w
 ```
 
-Bu, Chainlit sunucunuzu `localhost:8000` üzerinde başlatmalı ve ayrıca Azure AI Search İndeksinizi `event-descriptions.md` içeriği ile doldurmalıdır. 
+Bu işlem, Chainlit sunucunuzu `localhost:8000` adresinde başlatmalı ve Azure AI Search dizininizi `event-descriptions.md` içeriğiyle doldurmalıdır. 
 
 ## MCP Sunucusuna Bağlanma
 
-Github MCP Server'a bağlanmak için, sohbet kutusunun altındaki "plug" simgesini seçin:
+GitHub MCP Sunucusuna bağlanmak için sohbet kutusunun altındaki "fiş" simgesini seçin:
 
 ![MCP Bağlantısı](../../../../../translated_images/tr/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Oradan, Github MCP Sunucusuna bağlanma komutunu eklemek için "Connect an MCP"e tıklayabilirsiniz:
+Buradan, GitHub MCP Sunucusuna bağlanma komutunu eklemek için "Bir MCP'ye bağlan"a tıklayabilirsiniz:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-"[YOUR PERSONAL ACCESS TOKEN]" ifadesini gerçek Personal Access Token'ınız ile değiştirin. 
+"[YOUR PERSONAL ACCESS TOKEN]" metnini gerçek Kişisel Erişim Belirtecinizle değiştirin. 
 
-Bağlandıktan sonra, bağlı olduğunu doğrulamak için plug simgesinin yanında (1) görmelisiniz. Eğer görmüyorsanız, chainlit sunucusunu `chainlit run app.py -w` ile yeniden başlatmayı deneyin.
+Bağlandıktan sonra, bağlantının kurulduğunu doğrulamak için fiş simgesinin yanında (1) görmeniz gerekir. Görmüyorsanız, Chainlit sunucusunu `chainlit run app.py -w` ile yeniden başlatmayı deneyin.
 
 ## Demoyu Kullanma 
 
-Hackathon projeleri önermeye yönelik ajan iş akışını başlatmak için şu tür bir mesaj yazabilirsiniz: 
+Hackathon projeleri öneren agent iş akışını başlatmak için şöyle bir mesaj yazabilirsiniz: 
 
-"Github kullanıcısı koreyspace için hackathon projeleri öner"
+"GitHub kullanıcısı koreyspace için hackathon projeleri öner"
 
-Router Agent isteğinizi analiz edecek ve sorgunuzu ele almak için hangi ajan kombinasyonunun (GitHub, Hackathon, ve Events) en uygun olduğunu belirleyecektir. Ajanlar, GitHub depo analizi, proje fikirleri ve ilgili teknoloji etkinliklerine dayalı kapsamlı öneriler sağlamak için birlikte çalışır.
+Router Agent isteğinizi analiz eder ve sorgunuzu yanıtlamak için hangi agent bileşiminin (GitHub, Hackathon ve Events) en uygun olduğunu belirler. Agent'lar, GitHub deposu analizi, proje fikirleri geliştirme ve ilgili teknoloji etkinliklerine dayalı kapsamlı öneriler sunmak için birlikte çalışır.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Feragatname:
-Bu belge, Co-op Translator (https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk konusunda titiz olsak da, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belge, kendi dilindeki metni esas alınarak yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan herhangi bir yanlış anlama veya yanlış yorumdan sorumlu değiliz.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

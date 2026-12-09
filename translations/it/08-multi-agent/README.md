@@ -1,156 +1,157 @@
-[![Multi-agent Design](../../../translated_images/it/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Progettazione multi-agente](../../../translated_images/it/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Clicca sull'immagine sopra per vedere il video di questa lezione)_
+> _(Fai clic sull'immagine qui sopra per guardare il video di questa lezione)_
 
-# Pattern di design multi-agente
+# Modelli di progettazione multi-agente
 
-Appena inizi a lavorare su un progetto che coinvolge più agenti, dovrai considerare il pattern di design multi-agente. Tuttavia, potrebbe non essere immediatamente chiaro quando passare ai multi-agenti e quali sono i vantaggi.
+Non appena inizi a lavorare a un progetto che coinvolge più agenti, dovrai considerare il modello di progettazione multi-agente. Tuttavia, potrebbe non essere subito chiaro quando passare a più agenti e quali siano i vantaggi.
 
 ## Introduzione
 
-In questa lezione, cerchiamo di rispondere alle seguenti domande:
+Il [notebook multi-agente](./code_samples/08-python-agent-framework.ipynb) usa una distribuzione Foundry per tutti gli agenti. Completa la [configurazione del corso](../00-course-setup/README.md#verify-your-setup); per questo notebook non è necessaria una connessione Bing.
 
-- Quali sono gli scenari in cui i multi-agenti sono applicabili?
-- Quali sono i vantaggi di usare più agenti rispetto a un singolo agente che svolge più compiti?
-- Quali sono i blocchi di costruzione per implementare il pattern di design multi-agente?
-- Come possiamo avere visibilità su come i vari agenti interagiscono tra loro?
+In questa lezione cercheremo di rispondere alle seguenti domande:
 
-## Obiettivi didattici
+- In quali scenari è possibile applicare gli agenti multipli?
+- Quali sono i vantaggi dell'utilizzo di più agenti rispetto a un singolo agente che svolge più attività?
+- Quali sono gli elementi costitutivi dell'implementazione del modello di progettazione multi-agente?
+- Come possiamo sapere in che modo i diversi agenti interagiscono tra loro?
 
-Dopo questa lezione, dovresti essere in grado di:
+## Obiettivi di apprendimento
 
-- Identificare gli scenari in cui i multi-agenti sono applicabili
-- Riconoscere i vantaggi dell’uso di più agenti rispetto a un agente singolo.
-- Comprendere i blocchi di costruzione per implementare il pattern di design multi-agente.
+Al termine di questa lezione, dovresti essere in grado di:
+
+- Individuare gli scenari in cui è possibile applicare gli agenti multipli
+- Riconoscere i vantaggi dell'utilizzo di più agenti rispetto a un singolo agente.
+- Comprendere gli elementi costitutivi dell'implementazione del modello di progettazione multi-agente.
 
 Qual è il quadro generale?
 
-*I multi-agenti sono un pattern di design che permette a più agenti di lavorare insieme per raggiungere un obiettivo comune*.
+*Gli agenti multipli sono un modello di progettazione che consente a più agenti di collaborare per raggiungere un obiettivo comune*.
 
-Questo pattern è ampiamente usato in vari campi, tra cui robotica, sistemi autonomi e calcolo distribuito.
+Questo modello è ampiamente utilizzato in vari ambiti, tra cui la robotica, i sistemi autonomi e il calcolo distribuito.
 
-## Scenari in cui i multi-agenti sono applicabili
+## Scenari in cui è possibile applicare gli agenti multipli
 
-Quali scenari sono adatti per l’uso dei multi-agenti? La risposta è che ci sono molti scenari in cui impiegare più agenti è vantaggioso, specialmente nei casi seguenti:
+Quali scenari si prestano all'uso di più agenti? La risposta è che ci sono molti scenari in cui è vantaggioso impiegare più agenti, in particolare nei seguenti casi:
 
-- **Grandi carichi di lavoro**: I grandi carichi di lavoro possono essere suddivisi in compiti più piccoli e assegnati a diversi agenti, permettendo un'elaborazione parallela e un completamento più rapido. Un esempio è un grande compito di elaborazione dati.
-- **Compiti complessi**: Come per i grandi carichi di lavoro, i compiti complessi possono essere suddivisi in sotto-compiti affidati a diversi agenti, ognuno specializzato in un aspetto specifico. Un buon esempio sono i veicoli autonomi in cui diversi agenti gestiscono la navigazione, il rilevamento ostacoli e la comunicazione con altri veicoli.
-- **Competenze diverse**: Diversi agenti possono avere competenze diverse, permettendo loro di gestire aspetti differenti di un compito in modo più efficace rispetto a un singolo agente. Un buon esempio è nel settore sanitario dove agenti possono gestire diagnosi, piani di trattamento e monitoraggio del paziente.
+- **Carichi di lavoro elevati**: i carichi di lavoro elevati possono essere suddivisi in attività più piccole e assegnati ad agenti diversi, consentendo l'elaborazione parallela e un completamento più rapido. Un esempio è un'attività di elaborazione di grandi quantità di dati.
+- **Attività complesse**: le attività complesse, come i carichi di lavoro elevati, possono essere suddivise in sottoattività più piccole e assegnate ad agenti diversi, ciascuno specializzato in un aspetto specifico dell'attività. Un buon esempio sono i veicoli autonomi, in cui agenti diversi gestiscono la navigazione, il rilevamento degli ostacoli e la comunicazione con altri veicoli.
+- **Competenze diverse**: agenti diversi possono avere competenze diverse, consentendo loro di gestire i vari aspetti di un'attività in modo più efficace rispetto a un singolo agente. Un buon esempio è l'assistenza sanitaria, in cui gli agenti possono gestire diagnosi, piani di trattamento e monitoraggio dei pazienti.
 
-## Vantaggi dell'uso di multi-agenti rispetto a un singolo agente
+## Vantaggi dell'utilizzo di più agenti rispetto a un singolo agente
 
-Un sistema con un singolo agente può funzionare bene per compiti semplici, ma per quelli più complessi l'uso di più agenti può fornire vari vantaggi:
+Un sistema con un singolo agente può funzionare bene per attività semplici, ma per quelle più complesse l'utilizzo di più agenti può offrire diversi vantaggi:
 
-- **Specializzazione**: Ogni agente può essere specializzato per un compito specifico. La mancanza di specializzazione in un singolo agente significa che l'agente può fare tutto ma potrebbe confondersi di fronte a compiti complessi, svolgendo magari un compito per cui non è il più adatto.
-- **Scalabilità**: È più facile scalare sistemi aggiungendo più agenti piuttosto che sovraccaricare un singolo agente.
-- **Tolleranza ai guasti**: Se un agente fallisce, gli altri possono continuare a funzionare, garantendo l'affidabilità del sistema.
+- **Specializzazione**: ogni agente può essere specializzato in un'attività specifica. La mancanza di specializzazione in un singolo agente significa che si ha un agente in grado di fare tutto, ma che potrebbe confondersi su cosa fare di fronte a un'attività complessa. Ad esempio, potrebbe finire per svolgere un'attività per cui non è il più adatto.
+- **Scalabilità**: è più facile scalare i sistemi aggiungendo altri agenti invece di sovraccaricarne uno solo.
+- **Tolleranza ai guasti**: se un agente si guasta, gli altri possono continuare a funzionare, garantendo l'affidabilità del sistema.
 
-Facciamo un esempio: prenotiamo un viaggio per un utente. Un sistema con un solo agente dovrebbe gestire tutti gli aspetti della prenotazione del viaggio, dalla ricerca dei voli alla prenotazione di hotel e auto a noleggio. Per farlo, l’agente dovrebbe avere strumenti per gestire tutti questi compiti, portando a un sistema complesso e monolitico, difficile da mantenere e scalare. Un sistema multi-agente, invece, potrebbe avere diversi agenti specializzati nella ricerca di voli, prenotazione di hotel e auto a noleggio. Questo renderebbe il sistema più modulare, più facile da mantenere e scalabile.
+Facciamo un esempio: prenotare un viaggio per un utente. Un sistema con un singolo agente dovrebbe gestire tutti gli aspetti del processo di prenotazione, dalla ricerca dei voli alla prenotazione di hotel e auto a noleggio. Per riuscirci con un singolo agente, quest'ultimo dovrebbe disporre di strumenti per gestire tutte queste attività. Ciò potrebbe portare a un sistema complesso e monolitico, difficile da mantenere e scalare. Un sistema multi-agente, invece, potrebbe avere agenti diversi specializzati nella ricerca dei voli e nella prenotazione di hotel e auto a noleggio. Il sistema sarebbe così più modulare, più facile da mantenere e scalabile.
 
-Confronta questo con un'agenzia di viaggi gestita come un negozio di quartiere rispetto a una gestita come una catena. Il negozio di quartiere avrebbe un singolo agente che gestisce tutti gli aspetti della prenotazione, mentre la catena avrebbe diversi agenti che si occupano di aspetti diversi della prenotazione.
+Confrontiamo questo esempio con un'agenzia di viaggi a conduzione familiare e un'agenzia gestita in franchising. L'agenzia a conduzione familiare avrebbe un singolo agente che gestisce tutti gli aspetti del processo di prenotazione, mentre l'agenzia in franchising avrebbe agenti diversi che gestiscono aspetti diversi del processo.
 
-## Blocchi di costruzione per implementare il pattern di design multi-agente
+## Elementi costitutivi dell'implementazione del modello di progettazione multi-agente
 
-Prima di poter implementare il pattern multi-agente, devi comprendere i blocchi di costruzione che compongono il pattern.
+Prima di poter implementare il modello di progettazione multi-agente, è necessario comprendere gli elementi costitutivi che lo compongono.
 
-Rendi concreto questo concetto tornando all’esempio della prenotazione di un viaggio per un utente. In questo caso, i blocchi di costruzione includerebbero:
+Rendiamo il concetto più concreto tornando all'esempio della prenotazione di un viaggio per un utente. In questo caso, gli elementi costitutivi includerebbero:
 
-- **Comunicazione tra agenti**: Gli agenti per la ricerca voli, la prenotazione hotel e auto a noleggio devono comunicare e condividere informazioni sulle preferenze e vincoli dell’utente. Devi decidere i protocolli e i metodi per questa comunicazione. Concretamente, l’agente per la ricerca voli deve comunicare con quello per la prenotazione hotel per garantire che l’hotel sia prenotato per le stesse date del volo. Ciò significa che gli agenti devono condividere informazioni sulle date di viaggio dell’utente, quindi devi decidere *quali agenti condividono informazioni e come le condividono*.
-- **Meccanismi di coordinamento**: Gli agenti devono coordinare le loro azioni per assicurare che le preferenze e i vincoli dell’utente siano rispettati. Una preferenza dell’utente potrebbe essere un hotel vicino all’aeroporto mentre un vincolo potrebbe essere che le auto a noleggio siano disponibili solo in aeroporto. Ciò significa che l’agente per la prenotazione hotel deve coordinarsi con quello per l’auto a noleggio per soddisfare le preferenze e i vincoli. Devi decidere *come gli agenti coordinano le loro azioni*.
-- **Architettura degli agenti**: Gli agenti devono avere una struttura interna per prendere decisioni e imparare dalle loro interazioni con l’utente. Ciò significa che l’agente per la ricerca voli deve avere una struttura per decidere quali voli consigliare all’utente. Devi decidere *come gli agenti prendono decisioni e apprendono dalle loro interazioni con l’utente*. Un esempio potrebbe essere che l’agente per la ricerca voli usa un modello di machine learning per consigliare voli basati sulle preferenze passate dell’utente.
-- **Visibilità nelle interazioni multi-agente**: Devi avere visibilità su come i molteplici agenti interagiscono tra loro. Ciò implica disporre di strumenti e tecniche per tracciare le attività e le interazioni degli agenti. Potrebbe trattarsi di strumenti di logging e monitoraggio, strumenti di visualizzazione e metriche di performance.
-- **Pattern multi-agente**: Esistono diversi pattern per implementare sistemi multi-agente, come architetture centralizzate, decentralizzate e ibride. Devi scegliere il pattern che meglio si adatta al tuo caso d’uso.
-- **Intervento umano**: Nella maggior parte dei casi, avrai un umano nel loop e devi istruire gli agenti su quando richiedere l’intervento umano. Questo potrebbe essere sotto forma di una richiesta dell’utente per un hotel o volo specifico che gli agenti non hanno raccomandato o una richiesta di conferma prima di prenotare volo o hotel.
+- **Comunicazione tra agenti**: gli agenti che cercano voli e prenotano hotel e auto a noleggio devono comunicare e condividere informazioni sulle preferenze e sui vincoli dell'utente. È necessario decidere i protocolli e i metodi per questa comunicazione. In concreto, ciò significa che l'agente che cerca i voli deve comunicare con l'agente che prenota gli hotel per assicurarsi che l'hotel venga prenotato per le stesse date del volo. Ciò significa che gli agenti devono condividere informazioni sulle date del viaggio dell'utente: occorre quindi decidere *quali agenti condividono le informazioni e come le condividono*.
+- **Meccanismi di coordinamento**: gli agenti devono coordinare le proprie azioni per assicurarsi che vengano rispettate le preferenze e i vincoli dell'utente. Una preferenza dell'utente potrebbe essere quella di volere un hotel vicino all'aeroporto, mentre un vincolo potrebbe essere che le auto a noleggio siano disponibili solo in aeroporto. Ciò significa che l'agente che prenota gli hotel deve coordinarsi con l'agente che prenota le auto a noleggio per assicurarsi che vengano rispettate le preferenze e i vincoli dell'utente. Ciò significa che è necessario decidere *come gli agenti coordinano le proprie azioni*.
+- **Architettura degli agenti**: gli agenti devono avere una struttura interna che consenta loro di prendere decisioni e imparare dalle interazioni con l'utente. Ciò significa che l'agente che cerca i voli deve avere una struttura interna che gli permetta di decidere quali voli consigliare all'utente. È quindi necessario decidere *come gli agenti prendono decisioni e imparano dalle interazioni con l'utente*. Un esempio di come un agente può imparare e migliorare è l'utilizzo, da parte dell'agente che cerca i voli, di un modello di apprendimento automatico per consigliare all'utente dei voli in base alle sue preferenze passate.
+- **Visibilità sulle interazioni tra agenti**: è necessario poter vedere come i diversi agenti interagiscono tra loro. Ciò significa che servono strumenti e tecniche per monitorare le attività e le interazioni degli agenti. Potrebbero essere strumenti di registrazione e monitoraggio, strumenti di visualizzazione e metriche delle prestazioni.
+- **Modelli multi-agente**: esistono diversi modelli per implementare sistemi multi-agente, come le architetture centralizzate, decentralizzate e ibride. È necessario scegliere il modello più adatto al proprio caso d'uso.
+- **Intervento umano**: nella maggior parte dei casi, sarà previsto l'intervento di una persona e dovrai indicare agli agenti quando chiedere l'intervento umano. Ad esempio, un utente potrebbe chiedere un hotel o un volo specifico che gli agenti non hanno consigliato, oppure chiedere una conferma prima di prenotare un volo o un hotel.
 
-## Visibilità nelle interazioni multi-agente
+## Visibilità sulle interazioni tra agenti
 
-È importante avere visibilità su come i molteplici agenti interagiscono tra loro. Questa visibilità è essenziale per il debug, l’ottimizzazione e per assicurare l’efficacia complessiva del sistema. Per ottenere questo, devi avere strumenti e tecniche per tracciare le attività e le interazioni degli agenti. Potrebbe essere sotto forma di strumenti di logging e monitoraggio, strumenti di visualizzazione e metriche di performance.
+È importante poter vedere come i diversi agenti interagiscono tra loro. Questa visibilità è essenziale per eseguire il debug, ottimizzare e garantire l'efficacia complessiva del sistema. Per ottenerla, servono strumenti e tecniche per monitorare le attività e le interazioni degli agenti. Potrebbero essere strumenti di registrazione e monitoraggio, strumenti di visualizzazione e metriche delle prestazioni.
 
-Per esempio, quando si prenota un viaggio per un utente, potresti avere una dashboard che mostra lo stato di ciascun agente, le preferenze e i vincoli dell’utente e le interazioni tra agenti. Questa dashboard potrebbe mostrare le date del viaggio dell’utente, i voli raccomandati dall’agente voli, gli hotel consigliati dall’agente hotel e le auto a noleggio raccomandate dall’agente auto. Ciò ti darebbe una chiara visione di come gli agenti stanno interagendo e se le preferenze e i vincoli dell’utente vengono rispettati.
+Ad esempio, per la prenotazione di un viaggio per un utente, si potrebbe avere un dashboard che mostra lo stato di ogni agente, le preferenze e i vincoli dell'utente e le interazioni tra gli agenti. Il dashboard potrebbe mostrare le date del viaggio dell'utente, i voli consigliati dall'agente dei voli, gli hotel consigliati dall'agente degli hotel e le auto a noleggio consigliate dall'agente delle auto a noleggio. In questo modo si avrebbe una visione chiara di come gli agenti interagiscono tra loro e di quanto vengano rispettate le preferenze e i vincoli dell'utente.
 
-Esaminiamo ognuno di questi aspetti più in dettaglio.
+Esaminiamo più nel dettaglio ciascuno di questi aspetti.
 
-- **Strumenti di logging e monitoraggio**: Vuoi che ogni azione presa da un agente venga registrata. Una voce di log potrebbe contenere informazioni sull’agente che ha compiuto l’azione, l’azione stessa, il momento in cui è stata fatta e il risultato. Queste informazioni possono essere usate per il debug, l’ottimizzazione e altro.
+- **Strumenti di registrazione e monitoraggio**: è opportuno registrare ogni azione compiuta da un agente. Una voce del registro potrebbe contenere informazioni sull'agente che ha compiuto l'azione, sull'azione svolta, sull'ora in cui è stata svolta e sul suo esito. Queste informazioni possono poi essere utilizzate per eseguire il debug, ottimizzare e altro ancora.
 
-- **Strumenti di visualizzazione**: Gli strumenti di visualizzazione possono aiutarti a vedere le interazioni tra agenti in modo più intuitivo. Ad esempio, potresti avere un grafo che mostra il flusso di informazioni tra gli agenti. Questo può aiutarti a individuare colli di bottiglia, inefficienze e altri problemi nel sistema.
+- **Strumenti di visualizzazione**: gli strumenti di visualizzazione possono aiutare a vedere le interazioni tra gli agenti in modo più intuitivo. Ad esempio, si potrebbe avere un grafico che mostra il flusso di informazioni tra gli agenti. Ciò potrebbe aiutare a individuare colli di bottiglia, inefficienze e altri problemi nel sistema.
 
-- **Metriche di performance**: Le metriche di performance possono aiutarti a monitorare l’efficacia del sistema multi-agente. Per esempio, potresti tracciare il tempo impiegato per completare un compito, il numero di compiti completati nell’unità di tempo e l’accuratezza delle raccomandazioni fornite dagli agenti. Queste informazioni possono aiutarti a identificare aree di miglioramento e ottimizzare il sistema.
+- **Metriche delle prestazioni**: le metriche delle prestazioni possono aiutare a monitorare l'efficacia del sistema multi-agente. Ad esempio, si potrebbe monitorare il tempo necessario per completare un'attività, il numero di attività completate per unità di tempo e la precisione dei consigli forniti dagli agenti. Queste informazioni possono aiutare a individuare aree da migliorare e a ottimizzare il sistema.
 
-## Pattern multi-agente
+## Modelli multi-agente
 
-Esploriamo alcuni pattern concreti che possiamo usare per creare app multi-agente. Ecco alcuni pattern interessanti da considerare:
+Approfondiamo alcuni modelli concreti che possiamo usare per creare app multi-agente. Ecco alcuni modelli interessanti da prendere in considerazione:
 
 ### Chat di gruppo
 
-Questo pattern è utile quando vuoi creare un’applicazione di chat di gruppo dove più agenti possono comunicare tra loro. Gli usi tipici includono collaborazione in team, supporto clienti e social networking.
+Questo modello è utile quando si vuole creare un'applicazione di chat di gruppo in cui più agenti possono comunicare tra loro. I casi d'uso tipici includono la collaborazione in team, l'assistenza clienti e i social network.
 
-In questo pattern, ogni agente rappresenta un utente nella chat di gruppo e i messaggi vengono scambiati tra agenti usando un protocollo di messaggistica. Gli agenti possono inviare messaggi alla chat di gruppo, ricevere messaggi dalla chat e rispondere ai messaggi di altri agenti.
+In questo modello, ogni agente rappresenta un utente della chat di gruppo e i messaggi vengono scambiati tra gli agenti tramite un protocollo di messaggistica. Gli agenti possono inviare messaggi alla chat di gruppo, riceverne e rispondere ai messaggi degli altri agenti.
 
-Questo pattern può essere implementato usando un’architettura centralizzata dove tutti i messaggi passano attraverso un server centrale, oppure un’architettura decentralizzata dove i messaggi sono scambiati direttamente.
+Questo modello può essere implementato con un'architettura centralizzata, in cui tutti i messaggi passano attraverso un server centrale, oppure con un'architettura decentralizzata, in cui i messaggi vengono scambiati direttamente.
 
-![Group chat](../../../translated_images/it/multi-agent-group-chat.ec10f4cde556babd.webp)
+![Chat di gruppo](../../../translated_images/it/multi-agent-group-chat.ec10f4cde556babd.webp)
 
 ### Passaggio di consegne
 
-Questo pattern è utile quando vuoi creare un’applicazione in cui più agenti possono passarsi compiti l’un l’altro.
+Questo modello è utile quando si vuole creare un'applicazione in cui più agenti possono passarsi le attività.
 
-Gli usi tipici includono supporto clienti, gestione di compiti e automazione di workflow.
+I casi d'uso tipici includono l'assistenza clienti, la gestione delle attività e l'automazione dei flussi di lavoro.
 
-In questo pattern, ogni agente rappresenta un compito o una fase in un workflow, e gli agenti possono passarsi compiti sulla base di regole predefinite.
+In questo modello, ogni agente rappresenta un'attività o una fase di un flusso di lavoro e gli agenti possono passare le attività ad altri agenti in base a regole predefinite.
 
-![Hand off](../../../translated_images/it/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Passaggio di consegne](../../../translated_images/it/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### Filtraggio collaborativo
 
-Questo pattern è utile quando vuoi creare un’applicazione in cui più agenti collaborano per fare raccomandazioni agli utenti.
+Questo modello è utile quando si vuole creare un'applicazione in cui più agenti collaborano per fornire consigli agli utenti.
 
-Il motivo per cui vuoi che più agenti collaborino è che ogni agente può avere competenze diverse e contribuire al processo di raccomandazione in modi differenti.
+La collaborazione tra più agenti è utile perché ciascun agente può avere competenze diverse e contribuire in modi diversi al processo di raccomandazione.
 
-Prendiamo l’esempio di un utente che desidera un suggerimento sul miglior titolo azionario da acquistare in borsa.
+Consideriamo un esempio in cui un utente desidera un consiglio sul titolo migliore da acquistare in borsa.
 
-- **Esperto del settore**: Un agente potrebbe essere esperto in uno specifico settore.
-- **Analisi tecnica**: Un altro agente potrebbe essere esperto in analisi tecnica.
-- **Analisi fondamentale**: Un altro agente potrebbe essere esperto in analisi fondamentale. Collaborando, questi agenti possono fornire una raccomandazione più completa all’utente.
+- **Esperto del settore**:. Un agente potrebbe essere esperto di un settore specifico.
+- **Analisi tecnica**: un altro agente potrebbe essere esperto di analisi tecnica.
+- **Analisi fondamentale**: e un altro agente potrebbe essere esperto di analisi fondamentale. Collaborando, questi agenti possono fornire all'utente un consiglio più completo.
 
-![Recommendation](../../../translated_images/it/multi-agent-filtering.d959cb129dc9f608.webp)
+![Consiglio](../../../translated_images/it/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Scenario: Processo di rimborso
+## Scenario: procedura di rimborso
 
-Considera uno scenario in cui un cliente cerca di ottenere un rimborso per un prodotto; possono essere coinvolti diversi agenti in questo processo, ma dividiamoli in agenti specifici per questo processo e agenti generali che possono essere usati in altri processi.
+Consideriamo uno scenario in cui un cliente cerca di ottenere il rimborso di un prodotto: in questo processo possono essere coinvolti diversi agenti, ma suddividiamoli tra agenti specifici per questa procedura e agenti generali, utilizzabili anche in altri processi.
 
-**Agenti specifici per il processo di rimborso**:
+**Agenti specifici per la procedura di rimborso**:
 
-Ecco alcuni agenti che potrebbero essere coinvolti nel processo di rimborso:
+Di seguito sono elencati alcuni agenti che potrebbero essere coinvolti nella procedura di rimborso:
 
-- **Agente cliente**: Questo agente rappresenta il cliente ed è responsabile di iniziare il processo di rimborso.
-- **Agente venditore**: Questo agente rappresenta il venditore ed è responsabile dell’elaborazione del rimborso.
-- **Agente pagamento**: Questo agente rappresenta il processo di pagamento ed è responsabile di rimborsare il pagamento del cliente.
-- **Agente risoluzione**: Questo agente rappresenta il processo di risoluzione ed è responsabile di risolvere eventuali problemi che sorgono durante il processo di rimborso.
-- **Agente conformità**: Questo agente rappresenta il processo di conformità ed è responsabile di garantire che il processo di rimborso rispetti regolamenti e politiche.
+- **Agente del cliente**: questo agente rappresenta il cliente ed è responsabile dell'avvio della procedura di rimborso.
+- **Agente del venditore**: questo agente rappresenta il venditore ed è responsabile dell'elaborazione del rimborso.
+- **Agente dei pagamenti**: questo agente rappresenta la procedura di pagamento ed è responsabile del rimborso del pagamento del cliente.
+- **Agente di risoluzione**: questo agente rappresenta la procedura di risoluzione ed è responsabile della risoluzione di eventuali problemi che si presentano durante la procedura di rimborso.
+- **Agente di conformità**: questo agente rappresenta la procedura di conformità ed è responsabile di garantire che la procedura di rimborso rispetti le normative e le politiche.
 
 **Agenti generali**:
 
-Questi agenti possono essere usati da altre parti del tuo business.
+Questi agenti possono essere utilizzati da altre parti dell'azienda.
 
-- **Agente spedizione**: Questo agente rappresenta il processo di spedizione ed è responsabile di spedire il prodotto indietro al venditore. Può essere usato sia per il processo di rimborso che per la spedizione generale di un prodotto tramite un acquisto.
-- **Agente feedback**: Questo agente rappresenta il processo di raccolta feedback e si occupa di raccogliere opinioni dal cliente. Il feedback può essere richiesto in qualsiasi momento, non solo durante il rimborso.
-- **Agente escalation**: Questo agente rappresenta il processo di escalation e si occupa di portare problemi a un livello superiore di supporto. Puoi usare questo tipo di agente per ogni processo in cui è necessario un’escalation.
-- **Agente notifiche**: Questo agente rappresenta il processo di notifica ed è responsabile dell’invio di notifiche al cliente nelle varie fasi del processo di rimborso.
-- **Agente analisi**: Questo agente rappresenta il processo di analisi ed è responsabile di analizzare i dati relativi al processo di rimborso.
-- **Agente audit**: Questo agente rappresenta il processo di audit ed è responsabile di verificare che il processo di rimborso sia svolto correttamente.
-- **Agente report**: Questo agente rappresenta il processo di reportistica ed è responsabile di generare report sul processo di rimborso.
-- **Agente conoscenza**: Questo agente rappresenta il processo di gestione della conoscenza ed è responsabile del mantenimento di una base di conoscenze relativa ai rimborsi. Potrebbe avere conoscenze sia sui rimborsi che su altre parti del tuo business.
-- **Agente sicurezza**: Questo agente rappresenta il processo di sicurezza ed è responsabile di garantire la sicurezza del processo di rimborso.
-- **Agente qualità**: Questo agente rappresenta il processo di qualità ed è responsabile di assicurare la qualità del processo di rimborso.
+- **Agente delle spedizioni**: questo agente rappresenta la procedura di spedizione ed è responsabile della spedizione del prodotto al venditore. Può essere utilizzato sia per la procedura di rimborso sia, ad esempio, per le spedizioni ordinarie di un prodotto acquistato.
+- **Agente dei feedback**: questo agente rappresenta la procedura di raccolta dei feedback ed è responsabile della raccolta dei feedback dei clienti. I feedback possono essere raccolti in qualsiasi momento, non solo durante la procedura di rimborso.
+- **Agente di escalation**: questo agente rappresenta la procedura di escalation ed è responsabile dell'inoltro dei problemi a un livello di assistenza superiore. È possibile usare questo tipo di agente per qualsiasi procedura in cui sia necessario inoltrare un problema.
+- **Agente di notifica**: questo agente rappresenta la procedura di notifica ed è responsabile dell'invio di notifiche al cliente nelle varie fasi della procedura di rimborso.
+- **Agente di analisi**: questo agente rappresenta la procedura di analisi ed è responsabile dell'analisi dei dati relativi alla procedura di rimborso.
+- **Agente di audit**: questo agente rappresenta la procedura di audit ed è responsabile della verifica della procedura di rimborso per assicurarsi che venga eseguita correttamente.
+- **Agente di reportistica**: questo agente rappresenta la procedura di reportistica ed è responsabile della generazione di report sulla procedura di rimborso.
+- **Agente della conoscenza**: questo agente rappresenta la gestione delle conoscenze ed è responsabile della manutenzione di una base di conoscenze contenente informazioni relative alla procedura di rimborso. Può avere competenze sia sui rimborsi sia su altre parti dell'azienda.
+- **Agente di sicurezza**: questo agente rappresenta la procedura di sicurezza ed è responsabile di garantire la sicurezza della procedura di rimborso.
+- **Agente della qualità**: questo agente rappresenta la procedura di qualità ed è responsabile di garantire la qualità della procedura di rimborso.
 
-Ci sono molti agenti elencati precedentemente, sia per il processo specifico di rimborso che per gli agenti generali che possono essere usati in altre parti del tuo business. Speriamo che questo ti dia un’idea su come decidere quali agenti utilizzare nel tuo sistema multi-agente.
+In precedenza abbiamo elencato parecchi agenti, sia quelli specifici per la procedura di rimborso sia quelli generali, utilizzabili in altre parti dell'azienda. Ci auguriamo che questo ti dia un'idea di come decidere quali agenti usare nel tuo sistema multi-agente.
 
-## Compito
+## Esercizio
 
-Progetta un sistema multi-agente per un processo di supporto clienti. Identifica gli agenti coinvolti nel processo, i loro ruoli e responsabilità, e come interagiscono tra loro. Considera sia agenti specifici per il processo di supporto clienti sia agenti generali che possono essere usati in altre parti del tuo business.
+Progetta un sistema multi-agente per un processo di assistenza clienti. Individua gli agenti coinvolti nel processo, i loro ruoli e le loro responsabilità e il modo in cui interagiscono tra loro. Considera sia gli agenti specifici del processo di assistenza clienti sia gli agenti generali che possono essere utilizzati in altre aree della tua attività.
 
-
-> Rifletti prima di leggere la seguente soluzione, potresti aver bisogno di più agenti di quanto pensi.
+> Rifletti prima di leggere la soluzione seguente: potresti aver bisogno di più agenti di quanto pensi.
 
 > SUGGERIMENTO: Pensa alle diverse fasi del processo di assistenza clienti e considera anche gli agenti necessari per qualsiasi sistema.
 
@@ -158,47 +159,47 @@ Progetta un sistema multi-agente per un processo di supporto clienti. Identifica
 
 [Soluzione](./solution/solution.md)
 
-## Verifiche di conoscenza
+## Verifica delle conoscenze
 
 ### Domanda 1
 
-Quale scenario è il più adatto per un sistema multi-agente?
+Quale scenario si presta maggiormente a un sistema multi-agente?
 
-- [ ] A1: Un bot di supporto risponde a domande comuni usando una base di conoscenza e un piccolo set di strumenti.
-- [ ] A2: Un flusso di lavoro per i rimborsi necessita di ruoli separati per frode, pagamento e conformità, ognuno con i propri strumenti, e i loro risultati devono essere coordinati.
-- [ ] A3: La stessa semplice richiesta di classificazione arriva migliaia di volte all’ora.
+- [ ] A1: Un bot di assistenza risponde alle domande più comuni utilizzando un'unica base di conoscenze e un piccolo insieme di strumenti.
+- [ ] A2: Un flusso di lavoro per i rimborsi richiede ruoli distinti per le frodi, i pagamenti e la conformità, ciascuno con i propri strumenti, e i risultati devono essere coordinati.
+- [ ] A3: La stessa semplice richiesta di classificazione arriva migliaia di volte all'ora.
 
 ### Domanda 2
 
-Quando un singolo agente è solitamente la scelta migliore?
+Quando è generalmente preferibile un singolo agente?
 
-- [ ] A1: Il compito può essere gestito con un solo set di istruzioni e strumenti, senza passaggi tra specialisti.
-- [ ] A2: L’agente ha accesso a più di uno strumento.
-- [ ] A3: Il flusso di lavoro richiede ruoli separati con permessi differenti e tracciamenti di audit indipendenti.
+- [ ] A1: L'attività può essere gestita con un unico insieme di istruzioni e strumenti, senza passaggi di consegne a specialisti.
+- [ ] A2: L'agente ha accesso a più di uno strumento.
+- [ ] A3: Il flusso di lavoro richiede ruoli distinti con autorizzazioni diverse e tracce di controllo indipendenti.
 
-[Soluzione quiz](./solution/solution-quiz.md)
+[Quiz con soluzione](./solution/solution-quiz.md)
 
 ## Riepilogo
 
-In questa lezione, abbiamo esaminato il pattern di progettazione multi-agente, inclusi gli scenari in cui i multi-agenti sono applicabili, i vantaggi di usare più agenti rispetto a un singolo agente, i blocchi costitutivi per implementare il pattern multi-agente e come avere visibilità su come i molteplici agenti interagiscono tra di loro.
+In questa lezione abbiamo esaminato il modello di progettazione multi-agente, compresi gli scenari in cui è applicabile, i vantaggi dell'utilizzo di più agenti rispetto a un singolo agente, i componenti fondamentali per implementare il modello di progettazione multi-agente e come ottenere visibilità sulle interazioni tra i diversi agenti.
 
-### Hai altre domande sul pattern di progettazione Multi-Agente?
+### Hai altre domande sul modello di progettazione multi-agente?
 
-Unisciti al [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) per incontrare altri studenti, partecipare alle ore d’ufficio e ricevere risposte alle tue domande sugli Agenti AI.
+Unisciti al [Discord di Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) per incontrare altri studenti, partecipare agli orari di ricevimento e ricevere risposte alle tue domande sugli agenti IA.
 
 ## Risorse aggiuntive
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Documentazione Microsoft Agent Framework</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Pattern di progettazione Agentic</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Documentazione di Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Modelli di progettazione agentica</a>
 
 
 ## Lezione precedente
 
-[Pianificazione della progettazione](../07-planning-design/README.md)
+[Progettazione della pianificazione](../07-planning-design/README.md)
 
 ## Lezione successiva
 
-[Metacognizione negli agenti AI](../09-metacognition/README.md)
+[Metacognizione negli agenti IA](../09-metacognition/README.md)
 
 ---
 

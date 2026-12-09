@@ -1,105 +1,64 @@
-# Microsoft Foundry एजेंट सेवा विकास
+# Microsoft Foundry में एजेंट बनाएँ
 
-इस अभ्यास में, आप [Microsoft Foundry पोर्टल](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) में Microsoft Foundry एजेंट सेवा टूल्स का उपयोग कर Flight Booking के लिए एक एजेंट बनाएंगे। एजेंट उपयोगकर्ताओं के साथ बातचीत करने और उड़ानों के बारे में जानकारी प्रदान करने में सक्षम होगा।
+इस अभ्यास में, आप Microsoft Foundry प्रोजेक्ट में एक प्रॉम्प्ट एजेंट बनाते हैं और काल्पनिक उड़ान जानकारी के साथ उसका परीक्षण करते हैं। Foundry मॉडल का एक संस्करण, निर्देश और टूल संग्रहीत करता है, फिर आपके उसे चलाने पर प्रॉम्प्ट-एजेंट लूप चलाता है। यह अभ्यास किसी वास्तविक एयरलाइन से कनेक्ट नहीं होता और न ही उड़ानें बुक करता है।
 
-## आवश्यकताएँ
+## पूर्वापेक्षाएँ
 
-इस अभ्यास को पूरा करने के लिए, आपके पास निम्नलिखित होने चाहिए:
-1. एक Azure खाता जिसमें एक सक्रिय सदस्यता हो। [मुफ्त में खाता बनाएं](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)।
-2. आपके पास Microsoft Foundry हब बनाने की अनुमति हो या आपके लिए एक बनाया गया हो।
-    - यदि आपकी भूमिका Contributor या Owner है, तो आप इस ट्यूटोरियल में दिए चरणों का पालन कर सकते हैं।
+- Azure सदस्यता और परिनियोजित चैट मॉडल वाला Microsoft Foundry प्रोजेक्ट।
+- प्रोजेक्ट पर **Foundry User** भूमिका। साइन इन करने और पहुँच की पुष्टि करने के लिए [कोर्स सेटअप](../00-course-setup/README.md) का पालन करें।
+- आपके प्रोजेक्ट के क्षेत्र में उपलब्ध मॉडल परिनियोजन। मॉडल कॉल पर शुल्क लग सकता है।
 
-## Microsoft Foundry हब बनाएं
+## प्रॉम्प्ट एजेंट बनाएँ
 
-> **टिप्पणी:** Microsoft Foundry पहले Azure AI Studio के नाम से जाना जाता था।
+1. [Microsoft Foundry](https://ai.azure.com) खोलें और अपना प्रोजेक्ट चुनें।
+2. प्रोजेक्ट के होम पेज पर, **Build an agent** के अंतर्गत, **Create an agent** चुनें।
+3. एजेंट का कोई विशिष्ट नाम दर्ज करें, जैसे `flight-assistant-demo`।
+4. कोई परिनियोजित मॉडल चुनें।
+5. इस तरह के निर्देश जोड़ें:
 
-1. Microsoft Foundry हब बनाने के लिए [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) ब्लॉग पोस्ट से इन निर्देशों का पालन करें।
-2. जब आपका प्रोजेक्ट बन जाए, तो प्रदर्शित किसी भी टिप्स को बंद करें और Microsoft Foundry पोर्टल में प्रोजेक्ट पेज की समीक्षा करें, जो निम्न छवि के समान दिखना चाहिए:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/hi/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## एक मॉडल तैनात करें
+6. एजेंट प्लेग्राउंड खोलने के लिए **Create** चुनें। यदि कहा जाए, तो एजेंट की परिभाषा की समीक्षा करें और उसे सहेजें।
 
-1. अपने प्रोजेक्ट के बाएँ पेन में, **My assets** अनुभाग में, **Models + endpoints** पेज चुनें।
-2. **Models + endpoints** पेज में, **Model deployments** टैब में, **+ Deploy model** मेनू से **Deploy base model** चुनें।
-3. सूची में `gpt-5-mini` मॉडल खोजें, फिर इसे चुनें और पुष्टि करें।
+## कई चरणों वाली बातचीत का परीक्षण करें
 
-    > **टिप्पणी**: TPM कम करने से आप उपयोग की जा रही सदस्यता में उपलब्ध कोटा का अत्यधिक उपयोग करने से बच सकते हैं।
+1. पूछें: `What time does Northstar 204 depart?`
+2. आगे का सवाल पूछें: `Which cities does it connect?`
+3. पुष्टि करें कि एजेंट काल्पनिक निर्देशों के आधार पर जवाब देता है और उसी बातचीत में आगे के सवाल को समझता है।
 
-    ![Model Deployed](../../../translated_images/hi/model-deployment.3749c53fb81e18fd.webp)
+एजेंट के पास उड़ानों का रीयल-टाइम डेटा नहीं है। इसके जवाब यह दिखाते हैं कि निर्देशों पर आधारित प्रॉम्प्ट एजेंट कैसे व्यवहार करता है; ये यात्रा-संबंधी जानकारी नहीं हैं।
 
-## एक एजेंट बनाएं
+## Microsoft Copilot harness पूर्वावलोकन आज़माएँ
 
-अब जब आपने एक मॉडल तैनात कर लिया है, तो आप एक एजेंट बना सकते हैं। एजेंट एक वार्तालाप AI मॉडल है जिसे उपयोगकर्ताओं के साथ बातचीत के लिए उपयोग किया जाता है।
+Microsoft Copilot harness एक **नए प्रॉम्प्ट एजेंट** के लिए वैकल्पिक रनटाइम है, एजेंट का कोई अलग प्रकार नहीं। पोर्टल में इसे आज़माने के लिए, एक और प्रॉम्प्ट एजेंट बनाएँ और निर्माण के दौरान **Use the Microsoft Copilot harness** चुनें। मौजूदा पूर्वावलोकन में आप किसी मौजूदा एजेंट को इस रनटाइम पर स्विच नहीं कर सकते।
 
-1. अपने प्रोजेक्ट के बाएँ पेन में, **Build & Customize** अनुभाग में, **Agents** पेज चुनें।
-2. नया एजेंट बनाने के लिए **+ Create agent** पर क्लिक करें। **Agent Setup** संवाद बॉक्स में:
-    - एजेंट के लिए एक नाम दर्ज करें, जैसे `FlightAgent`।
-    - सुनिश्चित करें कि आपने पहले जो `gpt-5-mini` मॉडल तैनात किया था, वह चयनित हो।
-    - एजेंट को पालन करने के लिए निर्देश (Instructions) अपने अनुसार सेट करें। यहाँ एक उदाहरण है:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+प्रोजेक्ट किसी समर्थित क्षेत्र में होना चाहिए और उसमें तर्क-क्षमता तथा टूल कॉलिंग का समर्थन करने वाला मॉडल होना चाहिए। सेवा और संगठन की नीति के अधीन, पूर्वावलोकन में डिफ़ॉल्ट रूप से पृथक कार्यस्थान टूल सक्षम होते हैं। काल्पनिक डेटा के साथ परीक्षण करें, [Copilot harness मार्गदर्शिका](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) में पूर्वावलोकन की सीमाएँ देखें, और उत्पादन वर्कलोड के लिए इस पूर्वावलोकन का उपयोग न करें।
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK के तरीके के लिए, चलाए जा सकने वाले [प्रॉम्प्ट-एजेंट harness नमूने](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) को देखें। यह विशिष्ट नाम वाला एजेंट बनाता है, एजेंट-स्कोप्ड Responses एंडपॉइंट के ज़रिए उसे चलाता है और बातचीत तथा एजेंट को हटाता है।
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> अधिक विस्तृत प्रॉम्प्ट के लिए, आप [इस रिपॉजिटरी](https://github.com/ShivamGoyal03/RoamMind) को देख सकते हैं।
-    
-> इसके अलावा, आप एजेंट की क्षमताओं को बढ़ाने के लिए **Knowledge Base** और **Actions** जोड़ सकते हैं ताकि वह अधिक जानकारी प्रदान कर सके और उपयोगकर्ता के अनुरोधों के अनुसार स्वचालित कार्य कर सके। इस अभ्यास के लिए, आप इन चरणों को छोड़ सकते हैं।
-    
-![Agent Setup](../../../translated_images/hi/agent-setup.9bbb8755bf5df672.webp)
+## जब आपको अपना कोड चाहिए, तब होस्टेड एजेंट चुनें
 
-3. नया मल्टी-AI एजेंट बनाने के लिए सीधे **New Agent** पर क्लिक करें। नया बनाया गया एजेंट Agents पेज पर दिखाई देगा।
+होस्टेड एजेंट एक अलग परिनियोजन तरीका है: आप एप्लिकेशन कोड और फ़्रेमवर्क देते हैं, और Foundry उससे बनी सेवा चलाता है। परिनियोजन के लिए अतिरिक्त प्रोजेक्ट अनुमतियों और सेवा सेटअप की आवश्यकता होती है; केवल प्रॉम्प्ट-एजेंट परिभाषा या स्थानीय `ResponsesHostServer` से कोड परिनियोजित नहीं होता।
 
+मौजूदा [होस्टेड-एजेंट क्विकस्टार्ट](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) और उसका [Microsoft Agent Framework Responses नमूना](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) अपनाएँ। इसमें प्रोजेक्ट अनुमतियाँ, मॉडल और ट्रेसिंग की पूर्वापेक्षाएँ, परिनियोजन, चलाना और सफ़ाई करना बताया गया है। स्थानीय फ़्रेमवर्क एजेंट और परिनियोजित एजेंट के बीच अंतर के लिए, [पाठ 16](../16-deploying-scalable-agents/README.md) देखें।
 
-## एजेंट का परीक्षण करें
+## सफ़ाई करें
 
-एजेंट बनाने के बाद, आप Microsoft Foundry पोर्टल के playground में परीक्षण कर सकते हैं कि वह उपयोगकर्ता प्रश्नों का कैसे उत्तर देता है।
+यदि आपको बनाए गए डेमो एजेंट की अब ज़रूरत नहीं है, तो केवल उसी को हटाएँ। साझा प्रोजेक्ट और मॉडल परिनियोजन को बनाए रखें, यदि अन्य पाठ या शिक्षार्थी उनका उपयोग कर रहे हों। SDK harness नमूना अपने बनाए गए संस्करण और बातचीत को अपने-आप हटा देता है।
 
-1. अपने एजेंट के **Setup** पेन के शीर्ष पर, **Try in playground** चुनें।
-2. **Playground** पेन में, आप चैट विंडो में प्रश्न टाइप करके एजेंट से बातचीत कर सकते हैं। उदाहरण के लिए, आप एजेंट से 28 तारीख को सिएटल से न्यूयॉर्क की उड़ानें खोजने को कह सकते हैं।
+## आगे पढ़ें
 
-    > **टिप्पणी**: एजेंट सटीक उत्तर नहीं दे सकता है क्योंकि इस अभ्यास में वास्तविक समय का डेटा उपयोग नहीं किया जा रहा है। उद्देश्य एजेंट की उपयोगकर्ता प्रश्नों को समझने और दिए गए निर्देशों के अनुसार उत्तर देने की क्षमता का परीक्षण करना है।
-
-    ![Agent Playground](../../../translated_images/hi/agent-playground.dc146586de715010.webp)
-
-3. एजेंट का परीक्षण करने के बाद, आप इसे और बेहतर बनाने के लिए अधिक intents, प्रशिक्षण डेटा और actions जोड़ सकते हैं।
-
-## संसाधनों को साफ़ करें
-
-एजेंट का परीक्षण पूरा होने पर, अतिरिक्त लागत से बचने के लिए आप इसे हटा सकते हैं।
-1. [Azure पोर्टल](https://portal.azure.com) खोलें और उस रिसोर्स ग्रुप की सामग्री देखें जहाँ आपने इस अभ्यास में हब संसाधन तैनात किए हैं।
-2. टूलबार में, **Delete resource group** चुनें।
-3. संसाधन समूह का नाम दर्ज करें और पुष्टि करें कि आप इसे हटाना चाहते हैं।
-
-## संसाधन
-
-- [Microsoft Foundry प्रलेखन](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry पोर्टल](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry के साथ शुरूआत](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azure पर AI एजेंटों के मूल सिद्धांत](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [प्रॉम्प्ट एजेंट बनाएँ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry में प्रॉम्प्ट एजेंट](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [प्रॉम्प्ट एजेंट के साथ Microsoft Copilot harness का उपयोग करें (पूर्वावलोकन)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [होस्टेड एजेंट परिनियोजित करें](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry भूमिका-आधारित अभिगम नियंत्रण](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

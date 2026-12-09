@@ -1,72 +1,72 @@
-# AI agenti v produkciji: opazovanje in ocenjevanje
+# Agenti umetne inteligence v produkciji: opazljivost in vrednotenje
 
-[![AI Agents in Production](../../../translated_images/sl/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![Agenti umetne inteligence v produkciji](../../../translated_images/sl/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Ko AI agenti prehajajo iz eksperimentalnih prototipov v realne uporabe, postaja pomembno razumeti njihovo vedenje, spremljati njihovo učinkovitost in sistematično vrednotiti njihove rezultate.
+Ko se agenti umetne inteligence iz eksperimentalnih prototipov razvijajo v aplikacije za resnični svet, postane pomembno, da lahko razumemo njihovo vedenje, spremljamo njihovo delovanje in sistematično vrednotimo njihove rezultate.
 
 ## Cilji učenja
 
-Po zaključku te lekcije boste znali/razumeli:
-- Osnovne pojme opazovanja in ocenjevanja agentov
-- Tehnike za izboljšanje učinkovitosti, stroškov in učinkovitosti agentov
-- Kaj in kako sistematično ocenjevati svoje AI agente
-- Kako nadzorovati stroške pri uvajanju AI agentov v produkcijo
-- Kako instrumentirati agente, zgrajene z Microsoft Agent Frameworkom
+Po zaključku te lekcije boste znali razumeti:
+- osnovne koncepte opazljivosti in vrednotenja agentov
+- tehnike za izboljšanje delovanja, stroškovne učinkovitosti in uspešnosti agentov
+- kaj in kako sistematično vrednotiti pri svojih agentih umetne inteligence
+- kako nadzorovati stroške pri uvajanju agentov umetne inteligence v produkcijo
+- kako instrumentirati agente, zgrajene z ogrodjem Microsoft Agent Framework
 
-Cilj je opremiti vas z znanjem, kako pretvoriti svoje "črne skrinjice" agente v pregledne, obvladljive in zanesljive sisteme.
+Cilj je, da pridobite znanje za preoblikovanje svojih agentov, ki so »črne skrinjice«, v pregledne, obvladljive in zanesljive sisteme.
 
-_**Opomba:** Pomembno je uvajati AI agente, ki so varni in zaupanja vredni. Oglejte si tudi lekcijo [Building Trustworthy AI Agents](../06-building-trustworthy-agents/README.md)._
+_**Opomba:** Pomembno je uvajati varne in zaupanja vredne agente umetne inteligence. Oglejte si tudi lekcijo [Gradnja zaupanja vrednih agentov umetne inteligence](../06-building-trustworthy-agents/README.md)._
 
 ## Sledi in razponi
 
-Orodja za opazovanje, kot sta [Langfuse](https://langfuse.com/) ali [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry), običajno predstavljajo zagone agentov kot sledi in razpone.
+Orodja za opazljivost, kot sta [Langfuse](https://langfuse.com/) in [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry), izvajanja agentov običajno predstavljajo kot sledi in razpone.
 
-- **Sled** predstavlja celotno nalogo agenta od začetka do konca (na primer obdelava uporabniškega poizvedovanja).
+- **Sled** predstavlja celotno nalogo agenta od začetka do konca (na primer obravnavo uporabniške poizvedbe).
 - **Razponi** so posamezni koraki znotraj sledi (na primer klic jezikovnega modela ali pridobivanje podatkov).
 
-![Trace tree in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Drevo sledi v Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Brez opazovanja se AI agent lahko zdi kot "črna skrinjica" - njegovo notranje stanje in razmišljanje sta neprozorna, zaradi česar je težko diagnosticirati težave ali optimizirati delovanje. Z opazovanjem agent postane "steklena skrinjica", ki nudi preglednost, pomembno za gradnjo zaupanja in zagotavljanje, da deluje kot je bilo predvideno.
+Brez opazljivosti je agent umetne inteligence lahko videti kot »črna skrinjica« – njegovo notranje stanje in sklepanje sta neprosojna, zato je težko diagnosticirati težave ali optimizirati delovanje. Z opazljivostjo agenti postanejo »steklene skrinjice«, ki omogočajo preglednost, ključno za vzpostavljanje zaupanja in zagotavljanje, da delujejo po pričakovanjih.
 
-## Zakaj je opazovanje pomembno v produkcijskih okoljih
+## Zakaj je opazljivost pomembna v produkcijskih okoljih
 
-Prehod AI agentov v produkcijska okolja prinaša nov nabor izzivov in zahtev. Opazovanje ni več "lep dodatek", temveč ključna zmogljivost:
+Prehod agentov umetne inteligence v produkcijska okolja prinaša nov nabor izzivov in zahtev. Opazljivost ni več le »nekaj, kar je lepo imeti«, temveč ključna zmožnost:
 
-*   **Razhroščevanje in analiza osnovnega vzroka:** Ko agent ne uspe ali ustvari nepričakovan rezultat, orodja za opazovanje zagotovijo sledi, potrebne za natančno določitev izvora napake. To je še posebej pomembno pri kompleksnih agentih, ki lahko vključujejo več klicev LLM, interakcije z orodji in pogojno logiko.
-*   **Upravljanje latence in stroškov:** AI agenti pogosto temeljijo na LLM-jih in drugih zunanjih API-jih, ki se zaračunavajo na token ali klic. Opazovanje omogoča natančno sledenje tem klicem, kar pomaga prepoznati operacije, ki so prepočasi ali predrage. To ekipam omogoča optimizacijo pozivov, izbiro učinkovitejših modelov ali prenovo delovnih tokov za obvladovanje operativnih stroškov in zagotavljanje dobre uporabniške izkušnje.
-*   **Zaupanje, varnost in skladnost:** Pri mnogih aplikacijah je pomembno zagotoviti, da agenti delujejo varno in etično. Opazovanje zagotavlja revizijsko sled delovanja in odločitev agenta. To se lahko uporabi za zaznavanje in ublažitev težav, kot so injekcija pozivov, ustvarjanje škodljive vsebine ali neustrezno ravnanje z osebnimi podatki (PII). Na primer, lahko pregledate sledi, da razumete, zakaj je agent podal določen odgovor ali uporabil določeno orodje.
-*   **Zanke nenehnega izboljševanja:** Podatki o opazovanju so osnova iterativnega razvojnega procesa. Z spremljanjem, kako agenti delujejo v resničnem svetu, lahko ekipe prepoznajo področja za izboljšave, zberejo podatke za natančno prilagajanje modelov in potrdijo učinek sprememb. To ustvarja povratno zanko, kjer produkcijski vpogledi iz spletne ocene vplivajo na eksperimentiranje in izboljšave brez povezave, kar vodi do postopoma boljše učinkovitosti agentov.
+*   **Odpravljanje napak in analiza temeljnega vzroka**: Ko agent odpove ali ustvari nepričakovan rezultat, orodja za opazljivost zagotovijo sledi, potrebne za določitev izvora napake. To je še posebej pomembno pri kompleksnih agentih, ki lahko vključujejo več klicev LLM, interakcije z orodji in pogojno logiko.
+*   **Upravljanje zakasnitve in stroškov**: Agenti umetne inteligence se pogosto zanašajo na LLM-je in druge zunanje API-je, ki se obračunavajo na žeton ali klic. Opazljivost omogoča natančno sledenje tem klicem in pomaga prepoznati operacije, ki so pretirano počasne ali drage. Tako lahko ekipe optimizirajo pozive, izberejo učinkovitejše modele ali preoblikujejo poteke dela, da obvladujejo operativne stroške in zagotovijo dobro uporabniško izkušnjo.
+*   **Zaupanje, varnost in skladnost**: V številnih aplikacijah je pomembno zagotoviti, da se agenti vedejo varno in etično. Opazljivost zagotavlja revizijsko sled dejanj in odločitev agenta. Z njo je mogoče zaznati in ublažiti težave, kot so vbrizgavanje pozivov, ustvarjanje škodljive vsebine ali neustrezno ravnanje z osebnimi podatki (PII). S pregledom sledi lahko na primer ugotovite, zakaj je agent podal določen odgovor ali uporabil določeno orodje.
+*   **Zanke nenehnega izboljševanja**: Podatki o opazljivosti so temelj iterativnega razvojnega procesa. S spremljanjem delovanja agentov v resničnem svetu lahko ekipe prepoznajo področja za izboljšave, zberejo podatke za fino prilagajanje modelov in preverijo učinek sprememb. Tako nastane povratna zanka, v kateri spoznanja iz produkcije, pridobljena z vrednotenjem v živo, usmerjajo eksperimentiranje in izpopolnjevanje brez povezave, kar postopoma izboljšuje delovanje agentov.
 
-## Ključni merljivi podatki za sledenje
+## Ključne metrike za spremljanje
 
-Za spremljanje in razumevanje vedenja agenta bi morali slediti različnim meritvam in signalom. Čeprav se lahko specifične meritve razlikujejo glede na namen agenta, so nekatere univerzalno pomembne.
+Za spremljanje in razumevanje vedenja agentov je treba spremljati različne metrike in signale. Čeprav se posamezne metrike lahko razlikujejo glede na namen agenta, so nekatere pomembne za vse.
 
-Tukaj je nekaj najpogostejših meritev, ki jih orodja za opazovanje spremljajo:
+Tukaj je nekaj najpogostejših metrik, ki jih spremljajo orodja za opazljivost:
 
-**Latenca:** Kako hitro agent odgovori? Dolge čakalne dobe negativno vplivajo na uporabniško izkušnjo. Latenco za naloge in posamezne korake morate meriti s sledenjem zagonom agenta. Na primer, agent, ki za vse klice modela potrebuje 20 sekund, bi lahko pohitrili z uporabo hitrejšega modela ali s paralelnim izvajanjem klicev modela.
+**Zakasnitev:** Kako hitro se agent odzove? Dolgo čakanje negativno vpliva na uporabniško izkušnjo. Zakasnitev opravil in posameznih korakov merite s sledenjem izvajanjem agentov. Če na primer agent za vse klice modela porabi 20 sekund, ga lahko pohitrite z uporabo hitrejšega modela ali vzporednim izvajanjem klicev modela.
 
-**Stroški:** Kakšni so stroški na posamezen zagon agenta? AI agenti temeljijo na klicih LLM, ki se zaračunavajo na token ali zunanji API-ji. Pogosta uporaba orodij ali več pozivov lahko hitro poveča stroške. Na primer, če agent LLM kliče petkrat za manjšo izboljšavo kakovosti, morate oceniti, ali so stroški upravičeni ali bi lahko zmanjšali število klicev ali uporabili cenejši model. Spremljanje v realnem času lahko pomaga tudi pri odkrivanju nepričakovanih skokov (npr. napake, ki povzročajo pretirano število klicev API).
+**Stroški:** Kolikšen je strošek posameznega izvajanja agenta? Agenti umetne inteligence se zanašajo na klice LLM, ki se obračunavajo na žeton, ali zunanje API-je. Pogosta uporaba orodij ali več pozivov lahko hitro poveča stroške. Če na primer agent petkrat pokliče LLM zaradi le majhnega izboljšanja kakovosti, morate oceniti, ali je strošek upravičen ali pa bi lahko zmanjšali število klicev oziroma uporabili cenejši model. Spremljanje v realnem času lahko pomaga prepoznati tudi nepričakovane skoke (npr. napake, ki povzročijo prekomerno število klicev API-ja).
 
-**Napake zahtevkov:** Koliko zahtevkov je agent neuspešno obdelal? To lahko vključuje napake API ali neuspešne klice orodij. Da naredite svojega agenta bolj robustnega proti tem težavam v produkciji, lahko nastavite rezervne možnosti ali ponovitve. Npr. če LLM ponudnik A ne deluje, preklopite na LLM ponudnika B kot rezervno možnost.
+**Napake zahtev:** Koliko zahtev agent ni uspešno obdelal? To lahko vključuje napake API-ja ali neuspele klice orodij. Da bo vaš agent v produkciji odpornejši na te napake, lahko nato nastavite nadomestne možnosti ali ponovne poskuse. Npr., če ponudnik LLM A ne deluje, preklopite na ponudnika LLM B kot rezervno možnost.
 
-**Povratne informacije uporabnikov:** Direktne ocene uporabnikov nudijo dragocene vpoglede. To lahko vključuje eksplicitne ocene (👍všeč/👎ne, ⭐1-5 zvezdic) ali besedilne komentarje. Konsistentne negativne povratne informacije naj bi vas opozorile, saj je to znak, da agent ne deluje po pričakovanjih.
+**Povratne informacije uporabnikov:** Zbiranje neposrednih ocen uporabnikov zagotavlja dragocene vpoglede. To lahko vključuje izrecne ocene (👍palec gor/👎dol, ⭐1–5 zvezdic) ali besedilne komentarje. Stalne negativne povratne informacije bi vas morale opozoriti, saj kažejo, da agent ne deluje po pričakovanjih.
 
-**Implicitne povratne informacije uporabnikov:** Vedenje uporabnikov zagotavlja neposredne povratne informacije tudi brez eksplicitnih ocen. To lahko vključuje takojšnje ponovne formulacije vprašanj, ponavljajoče se poizvedbe ali klik na gumb za ponovni poskus. Npr. če opazite, da uporabniki večkrat zastavljajo isto vprašanje, je to znak, da agent ne deluje po pričakovanjih.
+**Posredne povratne informacije uporabnikov:** Vedenje uporabnikov zagotavlja posredne povratne informacije tudi brez izrecnih ocen. To lahko vključuje takojšnje preoblikovanje vprašanja, ponavljajoče se poizvedbe ali klik gumba za ponovni poskus. Npr., če opazite, da uporabniki večkrat zastavijo isto vprašanje, to kaže, da agent ne deluje po pričakovanjih.
 
-**Natančnost:** Kako pogosto agent proizvaja pravilne ali zaželene rezultate? Definicije natančnosti se razlikujejo (npr. pravilnost reševanja problemov, natančnost pridobivanja informacij, zadovoljstvo uporabnikov). Prvi korak je definirati, kaj pomeni uspeh za vašega agenta. Natančnost lahko spremljate preko avtomatiziranih preverjanj, ocen evalvacije ali oznak dokončanih nalog. Na primer, označevanje sledi kot "uspešno" ali "neuspešno".
+**Natančnost:** Kako pogosto agent ustvari pravilne ali zaželene rezultate? Opredelitve natančnosti se razlikujejo (npr. pravilnost reševanja problemov, natančnost iskanja informacij, zadovoljstvo uporabnikov). Najprej opredelite, kaj za vašega agenta pomeni uspeh. Natančnost lahko spremljate z avtomatiziranimi preverjanji, ocenami vrednotenja ali oznakami dokončanja opravil. Sledi lahko na primer označite kot »uspešne« ali »neuspešne«.
 
-**Avtomatizirane metrike ocenjevanja:** Lahko nastavite tudi avtomatizirane ocene. Na primer, lahko uporabite LLM za oceno izhoda agenta, npr. ali je koristen, natančen ali ne. Na voljo je tudi več odprtokodnih knjižnic, ki vam pomagajo oceniti različne vidike agenta. Na primer [RAGAS](https://docs.ragas.io/) za RAG agente ali [LLM Guard](https://github.com/protectai/llm-guard) za zaznavanje škodljivega jezika ali injekcije pozivov.
+**Metrike avtomatiziranega vrednotenja:** Nastavite lahko tudi avtomatizirano vrednotenje. Rezultat agenta lahko na primer oceni LLM, denimo glede na to, ali je koristen, natančen ali ne. Na voljo je tudi več odprtokodnih knjižnic, ki pomagajo oceniti različne vidike agenta. Npr. [RAGAS](https://docs.ragas.io/) za agente RAG ali [LLM Guard](https://github.com/protectai/llm-guard) za zaznavanje škodljivega jezika ali vbrizgavanja pozivov.
 
-V praksi kombinacija teh meritev nudi najboljši pregled nad stanjem AI agenta. V tem poglavju vas bomo s pomočjo [primernega zvezka](./code_samples/10-expense_claim-demo.ipynb) vodili, kako te meritve izgledajo v resničnih primerih, najprej pa se bomo naučili, kako poteka tipičen proces ocenjevanja.
+V praksi kombinacija teh metrik najbolje zajame stanje agenta umetne inteligence. V [vzorčnem zvezku](./code_samples/10-expense_claim-demo.ipynb) tega poglavja vam bomo pokazali, kako so te metrike videti na resničnih primerih, najprej pa bomo spoznali, kako je videti običajen potek vrednotenja.
 
-## Instrumentirajte svojega agenta
+## Instrumentiranje agenta
 
-Za zbiranje podatkov sledenja boste morali instrumentirati svojo kodo. Cilj je instrumentirati kodo agenta, da oddaja sledi in meritve, ki jih lahko zajema, obdela in vizualizira platforma za opazovanje.
+Za zbiranje podatkov o sledenju morate instrumentirati svojo kodo. Cilj je instrumentirati kodo agenta, da ustvari sledi in metrike, ki jih lahko platforma za opazljivost zajame, obdela in prikaže.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) je postal industrijski standard za opazovanje LLM. Nudi nabor API-jev, SDK-jev in orodij za generiranje, zbiranje in izvoz telemetričnih podatkov.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) je postal industrijski standard za opazljivost LLM. Zagotavlja nabor API-jev, SDK-jev in orodij za ustvarjanje, zbiranje in izvažanje telemetričnih podatkov.
 
-Obstaja veliko instrumentacijskih knjižnic, ki ovijejo obstoječe agentne okvire in olajšajo izvoz OpenTelemetry razponov v orodje za opazovanje. Microsoft Agent Framework se nativno integrira z OpenTelemetry. Spodaj je primer instrumentiranja MAF agenta:
+Številne knjižnice za instrumentiranje ovijejo obstoječa ogrodja agentov in olajšajo izvažanje razponov OpenTelemetry v orodje za opazljivost. Microsoft Agent Framework ima vgrajeno integracijo z OpenTelemetry. Spodaj je primer instrumentiranja agenta MAF:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -79,9 +79,9 @@ with tracer.start_as_current_span("agent_run"):
     pass
 ```
 
-V [primerju zvezka](./code_samples/10-expense_claim-demo.ipynb) v tem poglavju bomo prikazali, kako instrumentirati vaš MAF agent.
+[Vzorčni zvezek](./code_samples/10-expense_claim-demo.ipynb) v tem poglavju bo prikazal, kako instrumentirati agenta MAF.
 
-**Ročno ustvarjanje razponov:** Čeprav instrumentacijske knjižnice nudijo dobro osnovo, so pogosto potrebni bolj podrobni ali prilagojeni podatki. Lahko ročno ustvarite razpone za dodajanje prilagojene aplikativne logike. Pomembneje je, da lahko avtomatsko ali ročno ustvarjeni razponi bogatijo lastnosti (znane tudi kot oznake ali metapodatki). Te lastnosti lahko vključujejo podatke specifične za poslovanje, vmesne izračune ali kateri koli kontekst, ki je lahko uporaben pri razhroščevanju ali analizi, kot so `user_id`, `session_id` ali `model_version`.
+**Ročno ustvarjanje razponov:** Čeprav knjižnice za instrumentiranje zagotavljajo dobro osnovo, so pogosto potrebne podrobnejše informacije ali informacije po meri. Razpone lahko ustvarite ročno in tako dodate logiko aplikacije po meri. Še pomembneje pa je, da lahko samodejno ali ročno ustvarjene razpone obogatite z atributi po meri (imenovanimi tudi oznake ali metapodatki). Ti atributi lahko vključujejo podatke, specifične za poslovanje, vmesne izračune ali kontekst, uporaben za odpravljanje napak ali analizo, na primer `user_id`, `session_id` ali `model_version`.
 
 Primer ročnega ustvarjanja sledi in razponov z [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3):
 
@@ -95,81 +95,83 @@ span = langfuse.start_span(name="my-span")
 span.end()
 ```
 
-## Ocenjevanje agenta
+## Vrednotenje agentov
 
-Opazovanje nam daje meritve, ocenjevanje pa je proces analize teh podatkov (in izvajanja testov), da določimo, kako dobro agent deluje in kako ga lahko izboljšamo. Z drugimi besedami, ko imate te sledi in meritve, kako jih uporabite za presojo agenta in sprejemanje odločitev?
+Opazljivost nam zagotavlja metrike, vrednotenje pa je postopek analiziranja teh podatkov (in izvajanja preizkusov), s katerim ugotavljamo, kako dobro agent umetne inteligence deluje in kako ga je mogoče izboljšati. Z drugimi besedami, ko imate te sledi in metrike, kako jih uporabite za oceno agenta in sprejemanje odločitev?
 
-Redno ocenjevanje je pomembno, ker so AI agenti pogosto nedeterministični in se lahko razvijajo (prek posodobitev ali spreminjanja vedenja modela) – brez ocenjevanja ne bi vedeli, ali vaš "pameten agent" dejansko opravlja svoje delo dobro ali se je poslabšal.
+Redno vrednotenje je pomembno, ker so agenti umetne inteligence pogosto nedeterministični in se lahko spreminjajo (zaradi posodobitev ali spreminjanja vedenja modela) – brez vrednotenja ne bi vedeli, ali vaš »pametni agent« dobro opravlja svoje delo ali pa se je njegovo delovanje poslabšalo.
 
-Obstajata dve kategoriji ocenjevanj za AI agente: **spletno ocenjevanje** in **brez povezave ocenjevanje**. Obe sta dragoceni in se dopolnjujeta. Običajno začnemo z ocenjevanjem brez povezave, saj je to minimalni potrebni korak pred uvajanjem katerega koli agenta.
+Pri vrednotenju agentov umetne inteligence ločimo dve kategoriji: **vrednotenje brez povezave** in **sprotno vrednotenje**. Obe sta koristni in se dopolnjujeta. Običajno začnemo z vrednotenjem brez povezave, saj je to najmanjši nujni korak pred uvedbo katerega koli agenta.
 
-### Ocenjevanje brez povezave
+### Vrednotenje brez povezave
 
-![Dataset items in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Elementi nabora podatkov v Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-To vključuje ocenjevanje agenta v kontroliranem okolju, običajno z uporabo testnih podatkovnih nizov, ne z živimi uporabniškimi poizvedbami. Uporabite skrbno izbrane podatke, kjer veste, kakšen je pričakovani izhod ali pravilno vedenje, nato pa na njih zaženete agenta.
+Pri tem agenta vrednotimo v nadzorovanem okolju, običajno z uporabo testnih naborov podatkov in ne poizvedb uporabnikov v živo. Uporabite izbrane nabore podatkov, za katere poznate pričakovani rezultat ali pravilno vedenje, nato pa na njih preizkusite svojega agenta.
 
-Na primer, če ste zgradili matematičnega agenta za besedilne probleme, imate morda [testni podatkovni niz](https://huggingface.co/datasets/openai/gsm8k) s 100 problemi z znanimi odgovori. Ocenjevanje brez povezave se pogosto izvaja med razvojem (in je lahko del CI/CD procesov) za preverjanje izboljšav ali zaščito pred poslabšanji. Prednost je, da je **ponovljivo in lahko dobite jasne meritve natančnosti, saj imate osnovno resnico**. Prav tako lahko simulirate uporabniške poizvedbe in merite odzive agenta glede na idealne odgovore ali uporabite avtomatizirane meritve, kot je opisano zgoraj.
+Če ste na primer izdelali agenta za besedilne matematične naloge, lahko pripravite [testni nabor podatkov](https://huggingface.co/datasets/openai/gsm8k) s 100 nalogami z znanimi odgovori. Vrednotenje brez povezave se pogosto izvaja med razvojem (in je lahko del cevovodov CI/CD) za preverjanje izboljšav ali preprečevanje nazadovanja. Njegova prednost je, da je **ponovljivo in omogoča pridobitev jasnih metrik natančnosti, saj imate na voljo pravilne odgovore**. Simulirate lahko tudi uporabniške poizvedbe in primerjate odzive agenta z idealnimi odgovori ali uporabite zgoraj opisane avtomatizirane metrike.
 
-Glavni izziv pri ocenjevanju brez povezave je zagotoviti, da je vaš testni podatkovni niz celovit in ostaja relevanten – agent morda dobro deluje na fiksnem testnem naboru, a se v produkciji srečuje z zelo drugačnimi poizvedbami. Zato bi morali testne nize redno posodabljati z novimi robnimi primeri in primeri, ki odražajo scenarije iz resničnega sveta. Koristna je kombinacija majhnih "hitrih testov" in večjih ocenjevalnih nizov: majhnih za hitre preverbe in večjih za širše metrike učinkovitosti.
+Ključni izziv vrednotenja brez povezave je zagotoviti, da je testni nabor podatkov celovit in ostaja relevanten – agent se lahko dobro obnese na nespremenjenem testnem naboru, v produkciji pa naleti na povsem drugačne poizvedbe. Zato posodabljajte testne nabore z novimi robnimi primeri in primeri, ki odražajo resnične okoliščine​. Koristna je kombinacija majhnih primerov za »dimni preizkus« in večjih naborov za vrednotenje: majhni nabori za hitra preverjanja, večji pa za širše metrike delovanja​.
 
-### Spletno ocenjevanje
+### Sprotno vrednotenje
 
-![Observability metrics overview](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Pregled metrik opazljivosti](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-To pomeni ocenjevanje agenta v živo, v realnem okolju, torej med dejansko uporabo v produkciji. Spletno ocenjevanje vključuje spremljanje učinkovitosti agenta na dejanskih uporabniških interakcijah in stalno analizo rezultatov.
+To pomeni vrednotenje agenta v okolju v živo in resničnem svetu, tj. med dejansko uporabo v produkciji. Sprotno vrednotenje vključuje spremljanje delovanja agenta pri resničnih interakcijah z uporabniki in nenehno analiziranje rezultatov.
 
-Na primer, lahko spremljate stopnje uspešnosti, ocene zadovoljstva uporabnikov ali druge meritve na živi prometni obremenitvi. Prednost spletnega ocenjevanja je, da **ujame stvari, ki jih v laboratorijskem okolju ne bi pričakovali** – lahko opazite drsenje modela skozi čas (če učinkovitost agenta upada zaradi sprememb vzorcev vhodnih podatkov) in zaznate nepričakovane poizvedbe ali situacije, ki jih v testnih podatkih ni bilo. Zagotavlja resnično sliko, kako agent deluje v naravnem okolju.
+Spremljate lahko na primer stopnje uspešnosti, ocene zadovoljstva uporabnikov ali druge metrike v živem prometu. Prednost sprotnega vrednotenja je, da **zajame stvari, ki jih v laboratorijskih pogojih morda ne bi predvideli** – opazujete lahko spreminjanje modela skozi čas (če se učinkovitost agenta poslabša zaradi sprememb vhodnih vzorcev) ter zaznate nepričakovane poizvedbe ali okoliščine, ki jih ni bilo v vaših testnih podatkih​. Tako dobite resnično sliko vedenja agenta v praksi.
 
-Spletno ocenjevanje pogosto vključuje zbiranje implicitnih in eksplicitnih povratnih informacij uporabnikov, kot smo že omenili, in morda izvajanje sence testov ali A/B testov (kjer nova verzija agenta deluje vzporedno s staro za primerjavo). Izziv je, da je lahko težko pridobiti zanesljive etikete ali ocene za žive interakcije – lahko se zanesete na povratne informacije uporabnikov ali spodnje meritve (npr. ali je uporabnik kliknil rezultat).
+Sprotno vrednotenje pogosto vključuje zbiranje posrednih in izrecnih povratnih informacij uporabnikov, kot je opisano, ter po možnosti izvajanje preskusov v senci ali A/B-preskusov (pri katerih nova različica agenta deluje vzporedno s staro, da ju lahko primerjate). Izziv je v tem, da je za interakcije v živo težko pridobiti zanesljive oznake ali ocene – morda se boste morali zanesti na povratne informacije uporabnikov ali nadaljnje metrike (na primer, ali je uporabnik kliknil rezultat).
 
-### Združevanje obeh
+### Združevanje obeh pristopov
 
-Spletna in brez povezave ocenjevanja nista izključujoči se; sta zelo dopolnjujoči. Vpoglede iz spletnega spremljanja (npr. nove vrste uporabniških poizvedb, kjer agent slabo deluje) je mogoče uporabiti za izboljšanje in nadgradnjo testnih nizov brez povezave. Nasprotno pa lahko agente, ki dobro delujejo v testih brez povezave, z večjim zaupanjem uvajamo in spremljamo v spletu.
+Sprotno vrednotenje in vrednotenje brez povezave se ne izključujeta, temveč se odlično dopolnjujeta. Spoznanja iz sprotnega spremljanja (npr. nove vrste uporabniških poizvedb, pri katerih je agent neuspešen) lahko uporabimo za dopolnitev in izboljšanje testnih naborov podatkov za vrednotenje brez povezave. Nasprotno pa lahko agente, ki se dobro obnesejo pri preskusih brez povezave, z večjim zaupanjem uvedemo in spremljamo v živo.
 
-Pravzaprav mnoge ekipe sprejmejo zanko:
+Številne ekipe dejansko uporabljajo takšno zanko:
 
-_oceni brez povezave -> uvajaj -> spremljaj spletno -> zbiraj nove primere napak -> dodaj v testni niz brez povezave -> izpopolni agenta -> ponovi_.
+_vrednotenje brez povezave -> uvedba -> sprotno spremljanje -> zbiranje novih primerov napak -> dodajanje v nabor podatkov za vrednotenje brez povezave -> izpopolnjevanje agenta -> ponovitev_.
 
 ## Pogoste težave
 
-Ko uvajate AI agente v produkcijo, se lahko srečate z različnimi izzivi. Tukaj so nekatere pogoste težave in njihove potencialne rešitve:
+Pri uvajanju agentov umetne inteligence v produkcijo lahko naletite na različne izzive. Tukaj je nekaj pogostih težav in njihovih možnih rešitev:
 
-| **Težava**    | **Potencialna rešitev**   |
+| **Težava**    | **Možna rešitev**   |
 | ------------- | ------------------ |
-| AI agent naloge ne izvaja dosledno | - Izpopolnite poziv, dan AI agentu; bodite jasni glede ciljev.<br>- Prepoznajte, kje razdelitev nalog na podnaloge, ki jih obravnava več agentov, lahko pomaga. |
-| AI agent ujame nenehne zanke  | - Poskrbite za jasne pogoje za prekinitev, da agent ve, kdaj ustaviti proces.<br>- Za kompleksne naloge, ki zahtevajo razumevanje in načrtovanje, uporabite večji model, specializiran za te naloge. |
-| Klici orodij AI agenta ne delujejo dobro   | - Testirajte in preverite izhod orodja izven sistema agenta.<br>- Izboljšajte definirane parametre, pozive in poimenovanja orodij.  |
-| Sistem z več agenti ne deluje dosledno | - Izpopolnite pozive za vsak agent, da bodo specifični in različni med seboj.<br>- Zgradite hierarhični sistem z "usmerjevalnim" ali krmilnim agentom, ki določi, kateri agent je pravi. |
+| Agent umetne inteligence nalog ne izvaja dosledno | - Izboljšajte poziv, dan agentu umetne inteligence; jasno opredelite cilje.<br>- Ugotovite, kje bi bilo koristno naloge razdeliti na podnaloge in jih dodeliti več agentom. |
+| Agent umetne inteligence se ujame v neskončne zanke  | - Poskrbite za jasne pogoje in merila za zaključek, da bo agent vedel, kdaj naj ustavi postopek.<br>- Pri kompleksnih nalogah, ki zahtevajo sklepanje in načrtovanje, uporabite večji model, specializiran za naloge sklepanja. |
+| Klici orodij agenta umetne inteligence niso uspešni   | - Preizkusite in preverite rezultat orodja zunaj sistema agenta.<br>- Izboljšajte določene parametre, pozive in poimenovanja orodij.  |
+| Sistem več agentov ne deluje dosledno | - Izboljšajte pozive za vsakega agenta, da bodo specifični in med seboj različni.<br>- Vzpostavite hierarhični sistem, ki uporablja agenta za »usmerjanje« ali krmilnega agenta za določanje, kateri agent je najprimernejši. |
 
-Veliko teh težav je mogoče bolje prepoznati z vzpostavljenim opazovanjem. Sledi in meritve, o katerih smo govorili, pomagajo natančno določiti, kje v delovnem toku agenta se težave pojavljajo, kar bistveno olajša razhroščevanje in optimizacijo.
+Številne od teh težav je mogoče učinkoviteje prepoznati z vzpostavljeno opazljivostjo. Sledi in metrike, ki smo jih obravnavali prej, pomagajo natančno določiti, kje v poteku dela agenta prihaja do težav, zato sta odpravljanje napak in optimizacija veliko učinkovitejša.
 
 ## Upravljanje stroškov
 
-Tukaj je nekaj strategij za obvladovanje stroškov uvajanja AI agentov v produkcijo:
+Tukaj je nekaj strategij za upravljanje stroškov uvajanja agentov umetne inteligence v produkcijo:
 
-**Uporaba manjših modelov:** Majhni jezikovni modeli (SLM) lahko dobro delujejo pri določenih agentskih primerih uporabe in bodo znatno znižali stroške. Kot smo že omenili, je gradnja evaluacijskega sistema za določanje in primerjavo zmogljivosti v primerjavi z večjimi modeli najboljši način, da razumete, kako dobro bo SLM deloval za vaš primer uporabe. Razmislite o uporabi SLM za preprostejše naloge, kot so klasifikacija namenov ali izvleček parametrov, medtem ko večje modele rezervirajte za kompleksno razmišljanje.
+**Uporaba manjših modelov:** Majhni jezikovni modeli (SLM) se lahko dobro obnesejo pri nekaterih agentskih primerih uporabe in znatno zmanjšajo stroške. Kot smo že omenili, je izdelava sistema za vrednotenje, s katerim lahko določite in primerjate zmogljivost z večjimi modeli, najboljši način, da ugotovite, kako dobro se bo SLM odrezal pri vašem primeru uporabe. Razmislite o uporabi SLM-jev za preprostejša opravila, kot sta klasifikacija namere ali pridobivanje parametrov, večje modele pa prihranite za kompleksno sklepanje.
 
-**Uporaba usmerjevalnega modela:** Podobna strategija je uporaba različnih modelov in velikosti. Za usmerjanje zahtev na modele, ki so najprimernejši glede na zahtevnost, lahko uporabite LLM/SLM ali funkcijo brez strežnika. To bo prav tako pomagalo zmanjšati stroške, hkrati pa zagotoviti zmogljivost pri pravih nalogah. Na primer, preproste poizvedbe usmerite na manjše, hitrejše modele, drage velike modele pa uporabite le za zahtevnejše naloge razmišljanja.
+**Uporaba usmerjevalnega modela:** Podobna strategija je uporaba različnih modelov in velikosti. Za usmerjanje zahtev glede na njihovo kompleksnost k najprimernejšim modelom lahko uporabite LLM/SLM ali funkcijo brez strežnika. To bo pomagalo zmanjšati stroške in hkrati zagotoviti ustrezno zmogljivost pri pravih opravilih. Preproste poizvedbe na primer usmerite k manjšim in hitrejšim modelom, drage velike modele pa uporabite samo za kompleksna opravila sklepanja.
 
-**Predpomnjenje odzivov:** Prepoznavanje pogostih zahtev in nalog ter zagotavljanje odgovorov, še preden gredo skozi vaš agentski sistem, je dober način za zmanjšanje količine podobnih zahtev. Lahko celo izvedete potek za ugotavljanje, kako podobna je zahteva vašim predpomnjenim zahtevam, z uporabo osnovnejših modelov AI. Ta strategija lahko znatno zmanjša stroške pri pogosto zastavljenih vprašanjih ali pogostih potekih dela.
+**Predpomnjenje odgovorov:** Dober način za zmanjšanje števila podobnih zahtev je prepoznavanje pogostih zahtev in opravil ter priprava odgovorov nanje, še preden gredo skozi vaš agentski sistem. Uvedete lahko celo potek dela, ki z uporabo preprostejših modelov umetne inteligence ugotavlja, kako podobna je zahteva tistim v predpomnilniku. Ta strategija lahko znatno zmanjša stroške pri pogosto zastavljenih vprašanjih ali običajnih potekih dela.
 
 ## Poglejmo, kako to deluje v praksi
 
-V [primerku zapiskov tega razdelka](./code_samples/10-expense_claim-demo.ipynb) si bomo ogledali primere, kako lahko uporabimo orodja za opazovanje za spremljanje in ocenjevanje našega agenta.
+Za zagon [zvezka za vrednotenje Foundry](./code_samples/10-python-agent-framework.ipynb) dokončajte [nastavitev tečaja](../00-course-setup/README.md#verify-your-setup). Njegov ocenjevalnik uporablja isto uvedbo modela in ne potrebuje zunanje storitve telemetrije.
+
+V [vzorčnem zvezku tega razdelka](./code_samples/10-expense_claim-demo.ipynb) si bomo ogledali primere uporabe orodij za opazljivost za spremljanje in vrednotenje našega agenta.
 
 
-### Imate še več vprašanj o AI agentih v produkciji?
+### Imate še vprašanja o agentih umetne inteligence v produkciji?
 
-Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), da spoznate druge udeležence, obiskujete uradne ure in dobite odgovore na svoja vprašanja o AI agentih.
+Pridružite se [strežniku Microsoft Foundry na Discordu](https://discord.com/invite/ATgtXmAS5D), kjer se lahko srečate z drugimi udeleženci, se udeležite ur za vprašanja in odgovore ter dobite odgovore na svoja vprašanja o agentih umetne inteligence.
 
 ## Prejšnja lekcija
 
-[Vzorec načrtovanja metakognicije](../09-metacognition/README.md)
+[Oblika načrtovanja metakognicije](../09-metacognition/README.md)
 
 ## Naslednja lekcija
 
-[Agentni protokoli](../11-agentic-protocols/README.md)
+[Agentski protokoli](../11-agentic-protocols/README.md)
 
 ---
 

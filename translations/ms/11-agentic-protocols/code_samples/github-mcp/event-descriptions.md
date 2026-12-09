@@ -1,183 +1,183 @@
-## Nama Acara: Bina aplikasi kod-pertama anda dengan Microsoft Foundry Agent Service (penawaran EMEA/AS)
+## Nama Acara: Bina aplikasi berasaskan kod anda dengan Microsoft Foundry Agent Service (tawaran EMEA/US)
 
-## Penerangan
+## Perihalan
 
-Microsoft Foundry Agent Service merupakan gabungan lancar antara perkhidmatan dan SDK yang mempermudah pembangunan penyelesaian AI yang kukuh. Dalam sesi ini, anda akan belajar cara membina agen AI kod-pertama anda sendiri dengan Azure yang boleh menjawab soalan, melakukan analisis data, dan mengintegrasikan sumber data luar. Anda juga akan meneroka seni bina yang lebih kompleks, termasuk pelbagai agen yang bekerja bersama.
+Microsoft Foundry Agent Service ialah gabungan perkhidmatan dan SDK yang lancar, yang memudahkan pembangunan penyelesaian teguh berasaskan AI. Dalam sesi ini, anda akan belajar cara membina ejen AI berasaskan kod anda sendiri dengan Azure yang boleh menjawab soalan, menjalankan analisis data dan mengintegrasikan sumber data luaran. Anda juga akan meneroka seni bina yang lebih kompleks, termasuk berbilang ejen yang bekerjasama.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Nama Acara: Transformasi Proses Perniagaan dengan Multi-Agen AI menggunakan Semantic Kernel
+## Nama Acara: Mengubah Proses Perniagaan dengan AI Berbilang Ejen menggunakan Semantic Kernel
 
-## Penerangan
+## Perihalan
 
-Temui kuasa sistem AI berbilang-agen melalui demonstrasi langsung dan pembelajaran amali dengan corak termasuk sembang berkumpulan, refleksi, pemilih, dan swarm. Manfaatkan Semantic Kernel Process Framework untuk mengautomasikan dan menskalakan proses perniagaan kritikal, dari sokongan pelanggan hingga pengurusan projek menggunakan Python.
+Temui kehebatan sistem AI berbilang ejen melalui demonstrasi langsung dan pembelajaran secara amali dengan corak yang merangkumi sembang kumpulan, refleksi, pemilih dan swarm. Manfaatkan Rangka Kerja Proses Semantic Kernel untuk mengautomatikkan dan meningkatkan skala proses perniagaan yang penting, daripada sokongan pelanggan hingga pengurusan projek menggunakan Python
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Nama Acara: Membina Aplikasi Agentic dengan AutoGen v0.4
+## Nama Acara: Membina Aplikasi Beragen dengan AutoGen v0.4
 
-## Penerangan
+## Perihalan
 
-Memulakan pembinaan agen dan pasukan multi-agen menggunakan AutoGen v0.4. Kami akan merangkumi gambaran keseluruhan seni bina baru AutoGen v0.4 dan membawa anda melalui cara membina pasukan multi-agen dengan antara muka pengguna berasaskan web.
+Mulakan langkah membina ejen dan pasukan berbilang ejen menggunakan AutoGen v0.4. Kami akan membincangkan gambaran keseluruhan seni bina AutoGen v0.4 yang baharu dan menunjukkan cara membina pasukan berbilang ejen dengan antara muka pengguna berasaskan web.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Nama Acara: Prototip Agen AI dengan Model GitHub
+## Nama Acara: Membuat Prototaip Ejen AI dengan GitHub Models
 
-## Penerangan
+## Perihalan
 
-Terima kasih kepada Model GitHub, apa yang anda perlukan untuk membina Agen AI pertama anda adalah akaun GitHub! Model GitHub merangkumi model berkuasa seperti OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1, dan banyak lagi, sedia untuk dicuba di playground atau dalam kod anda.
-Dalam sesi ini, kami akan menunjukkan cara menyambung ke Model GitHub dari Python, dan kemudian membina agen menggunakan pakej Python popular seperti PydanticAI, AutoGen, dan Semantic Kernel.
-Anda boleh ikut secara langsung dalam GitHub Codespaces, atau cuba contoh sendiri bila-bila masa selepas sesi.
+Dengan GitHub Models, yang anda perlukan untuk membina Ejen AI pertama anda hanyalah akaun GitHub! GitHub Models merangkumi model berkuasa seperti OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 dan banyak lagi, yang sedia untuk dicuba di playground atau dalam kod anda.
+Dalam sesi ini, kami akan menunjukkan cara menyambung kepada GitHub Models daripada Python, kemudian membina ejen menggunakan pakej Python yang popular seperti PydanticAI, AutoGen dan Semantic Kernel.
+Anda boleh mengikuti sesi secara langsung dalam GitHub Codespaces, atau mencuba sendiri contoh-contoh tersebut pada bila-bila masa selepas sesi.
 
-> **Nota:** Model GitHub sudah tidak disokong (berhenti pada Julai 2026). Jangan gunakan Model GitHub untuk projek baru — gunakan model **Microsoft Foundry** sebaliknya.
+> **Nota rakaman arkib:** GitHub Models ditamatkan pada Julai 2026. Acara ini menerangkan integrasi yang telah digunakan pada masa lalu; gunakan model **Microsoft Foundry** untuk projek semasa.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Nama Acara: Membina agen dengan tentera model dari katalog model Azure AI
+## Nama Acara: Membina ejen dengan pelbagai model daripada katalog model Azure AI
 
-## Penerangan
+## Perihalan
 
-Katalog model Azure AI menawarkan pelbagai model, dengan kemahiran dan keupayaan yang berbeza. Walaupun menggunakan model siap pakai untuk memulakan, apabila pembangun menggunakan aliran kerja lebih canggih, mereka boleh memanfaatkan model khusus untuk menjadikan kerja dalam rangka pilihan mereka. Dalam pembentangan ini kami merangkumi tawaran katalog model, dan bagaimana anda boleh membina agen yang duduk di atas tentera model - sambil tidak membebankan kos anda.
+Katalog model Azure AI menawarkan pelbagai jenis model dengan kemahiran dan keupayaan yang berbeza. Anda boleh bermula dengan model sedia guna, tetapi apabila pembangun menggunakan aliran kerja yang lebih canggih, mereka boleh memanfaatkan model khusus untuk melaksanakan tugas dalam rangka kerja pilihan mereka. Dalam pembentangan ini, kami akan menerangkan tawaran katalog model dan cara anda boleh membina ejen yang memanfaatkan pelbagai model — tanpa membebankan kos.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Nama Acara: API Multi-Agen dengan LangGraph dan Azure Cosmos DB
+## Nama Acara: API Berbilang Ejen dengan LangGraph dan Azure Cosmos DB
 
-## Penerangan
+## Perihalan
 
-Kebangkitan aplikasi multi-agen AI sedang mengubah cara kita membina sistem pintar - tetapi bagaimana anda mereka bentuknya untuk skala dan prestasi dunia sebenar? Dalam sesi ini, kami akan menyelami aplikasi multi-agen gred produksi dibina dengan LangGraph untuk orkestrasi agen, FastAPI untuk lapisan API, dan Azure Cosmos DB sebagai tulang belakang untuk pengurusan keadaan, penyimpanan vektor, dan data transaksi.
+Kemunculan aplikasi AI berbilang ejen sedang mengubah cara kita membina sistem pintar — tetapi bagaimanakah anda mereka bentuk seni binanya supaya dapat diskalakan dan berprestasi dalam dunia sebenar? Dalam sesi ini, kita akan mengkaji secara mendalam aplikasi berbilang ejen bertaraf produksi yang dibina dengan LangGraph untuk penyelarasan ejen, FastAPI sebagai lapisan API dan Azure Cosmos DB sebagai tunjang pengurusan keadaan, storan vektor dan data transaksi.
 
-Melalui tinjauan kod terperinci, anda akan melihat cara mereka bentuk dan melaksanakan aliran kerja dipacu agen yang mengintegrasikan dengan lancar penjanaan berpemulihan (RAG), ketekalan memori, dan peralihan keadaan dinamik. Kami akan merangkumi:
+Melalui panduan kod yang terperinci, anda akan melihat cara mereka bentuk dan melaksanakan aliran kerja berasaskan ejen yang mengintegrasikan penjanaan terimbuh carian (RAG), pengekalan memori dan peralihan keadaan dinamik dengan lancar. Kita akan membincangkan:
 
-Kerjasama agen dengan LangGraph untuk pemikiran berstruktur
-Penyimpanan sejarah sembang masa nyata menggunakan Azure Cosmos DB - pangkalan data yang sama yang menyokong sejarah sembang dalam ChatGPT, aplikasi agen AI dengan pertumbuhan terpantas dalam sejarah
-Carian vektor untuk pengambilan pengetahuan dengan sokongan penanaman asli Cosmos DB
-Keupayaan async FastAPI untuk memastikan interaksi responsif dan berskala
-Pada akhir sesi ini, anda akan mempunyai cetak biru jelas untuk membina dan menyebarkan aplikasi multi-agen asli awan yang berskala yang memanfaatkan kuasa AI moden dan infrastruktur awan. Sama ada anda jurutera AI, arkitek awan, atau pembangun Python, ceramah ini akan melengkapkan anda dengan wawasan praktikal dan corak yang telah terbukti untuk membina generasi berikut aplikasi berkuasa AI.
+Kerjasama ejen dengan LangGraph untuk penaakulan berstruktur
+Penyimpanan sejarah sembang masa nyata menggunakan Azure Cosmos DB — pangkalan data yang sama yang menyokong sejarah sembang dalam ChatGPT, aplikasi ejen AI yang berkembang paling pesat dalam sejarah
+Carian vektor untuk mendapatkan semula pengetahuan dengan sokongan benaman natif Cosmos DB
+Keupayaan tak segerak FastAPI untuk memastikan interaksi responsif dan boleh diskalakan
+Pada penghujung sesi ini, anda akan mempunyai pelan tindakan yang jelas untuk membina dan menggunakan aplikasi berbilang ejen natif awan anda sendiri yang boleh diskalakan serta memanfaatkan kuasa AI moden dan infrastruktur awan. Sama ada anda jurutera AI, arkitek awan atau pembangun Python, ceramah ini akan melengkapkan anda dengan pandangan praktikal dan corak yang terbukti untuk membina generasi seterusnya aplikasi berkuasa AI
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## Nama Acara: Agen AI pertama anda dalam JS dengan Microsoft Foundry Agent Service
+## Nama Acara: Ejen AI Pertama Anda dalam JS dengan Microsoft Foundry Agent Service
 
-## Penerangan
+## Perihalan
 
-Pelajari cara membina agen AI pertama anda menggunakan SDK JavaScript untuk Microsoft Foundry Agent Service, platform terurus sepenuhnya yang memudahkan pembangunan. Anda akan melihat cara menyediakannya, menyambungkan alat seperti Azure AI Search, dan menyebarkan agen soal jawab ringkas. Dengan demo langsung, anda akan mengetahui cara pemanggilan alat automatik dan keadaan terurus mempermudah proses. Sesuai untuk pemula, sesi ini memberi anda langkah praktikal dan petua untuk memulakan perjalanan agen AI anda dengan yakin.
+Ketahui cara membina ejen AI pertama anda menggunakan JavaScript SDK untuk Microsoft Foundry Agent Service, platform terurus sepenuhnya yang memudahkan pembangunan. Anda akan melihat cara menyediakan platform ini, menyambungkan alat seperti Azure AI Search dan menggunakan ejen soal jawab yang ringkas. Melalui demo langsung, anda akan mengetahui cara panggilan alat automatik dan keadaan terurus memudahkan proses ini. Sesuai untuk pemula, sesi ini memberikan langkah dan petua praktikal untuk memulakan perjalanan anda membina ejen AI dengan yakin.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Nama Acara: Prompting adalah Skrip Baru: Kenali GenAIScript
+## Nama Acara: Prompt ialah Skrip Baharu: Kenali GenAIScript
 
-## Penerangan
+## Perihalan
 
-jQuery pernah memudahkan pembangunan web dengan mengabstrakkan kerumitan, membolehkan pembangun fokus pada pembinaan dan bukan berjuang dengan keanehan pelayar. Hari ini, pembangunan AI menghadapi cabaran serupa. Corak baru sentiasa muncul dan mengekori boleh menjadi luar biasa, terutama kerana alat AI—terutamanya agenik—semakin berkuasa dan kompleks. Bagaimana jika anda boleh memanfaatkan keupayaan AI terkini untuk mengautomasikan tugas menggunakan abstraksi JavaScript mudah dan biasa? Masuklah GenAIScript—cara mengintegrasi AI ke dalam aliran kerja anda dengan mudah, menganggap prompt seperti potongan kod yang boleh digunakan semula. Dalam ceramah ini, kami akan meneroka bagaimana GenAIScript menjadikan agen automasi AI semudah menulis JavaScript, membantu anda memudahkan kerja berulang tanpa memerlukan kepakaran AI mendalam.
+jQuery pernah memudahkan pembangunan web dengan menyembunyikan kerumitan, membolehkan pembangun menumpukan perhatian pada pembinaan dan bukannya bergelut dengan keanehan pelayar. Kini, pembangunan AI menghadapi cabaran yang serupa. Corak baharu sentiasa muncul dan mengikutinya boleh terasa membebankan, khususnya apabila alat AI — terutamanya alat beragen — semakin berkuasa dan kompleks. Bagaimana jika anda boleh memanfaatkan keupayaan AI terkini untuk mengautomatikkan tugas menggunakan abstraksi JavaScript yang ringkas dan biasa? Perkenalkan GenAIScript — cara untuk mengintegrasikan AI ke dalam aliran kerja anda dengan mudah, menggunakan prompt seperti cebisan kod yang boleh digunakan semula. Dalam ceramah ini, kita akan meneroka cara GenAIScript menjadikan ejen automasi AI terasa semudah menulis JavaScript, sekali gus membantu anda memperkemas kerja berulang tanpa memerlukan kepakaran AI yang mendalam.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Nama Acara: Agen dipertingkatkan pengetahuan dengan LlamaIndex.TS
+## Nama Acara: Ejen diperkaya pengetahuan dengan LlamaIndex.TS
 
-## Penerangan
+## Perihalan
 
-LlamaIndex dikenali kerana memudahkan pembinaan Penjanaan Berpemulihan (RAG), tetapi kerangka kerja kami juga memudahkan pembinaan agen dan sistem multi-agen! Dalam sesi ini kami akan memperkenalkan Workflows, blok binaan asas kami untuk membina sistem agenik, dan membina agen yang menggunakan RAG dan alat lain.
+LlamaIndex terkenal kerana memudahkan pembinaan Penjanaan Terimbuh Carian (RAG), tetapi rangka kerja kami juga memudahkan pembinaan ejen dan sistem berbilang ejen! Dalam sesi ini, kami akan memperkenalkan Workflows, blok binaan asas kami untuk membina sistem beragen, dan membina ejen yang menggunakan RAG serta alat lain.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## Nama Acara: Agen AI untuk Java menggunakan Microsoft Foundry dan GitHub Copilot
+## Nama Acara: Ejen AI untuk Java menggunakan Microsoft Foundry dan GitHub Copilot
 
-## Penerangan
+## Perihalan
 
-Dalam sesi ini kami akan menunjukkan cara memasukkan keupayaan Agen AI canggih ke dalam aplikasi Java anda menggunakan Microsoft Foundry, termasuk menetapkan matlamat projek dan mencuba model serta menyebarkan penyelesaian siap produksi secara selamat dan berskala. Sepanjang jalan, anda akan belajar bagaimana GitHub Copilot (dalam IntelliJ, VS Code, dan Eclipse) boleh mempercepat pengekodan dan penciptaan prompt, sementara amalan terbaik dalam pemilihan model, penalaan halus, dan aliran kerja agenik memastikan pembangunan bertanggungjawab dan cekap. Sama ada anda baru kepada Agen AI atau mencari teknik pembinaan agen lanjutan, sesi ini akan melengkapkan anda untuk menyediakan pengalaman tahap seterusnya dengan alat yang sudah anda kenal.
+Dalam sesi ini, kami akan menunjukkan cara menyematkan keupayaan Ejen AI yang canggih ke dalam aplikasi Java anda menggunakan Microsoft Foundry, termasuk menetapkan matlamat projek, bereksperimen dengan model dan menggunakan penyelesaian sedia produksi secara selamat pada skala besar. Sepanjang sesi, anda akan belajar cara GitHub Copilot (dalam IntelliJ, VS Code dan Eclipse) dapat memperkemas pengekodan dan penciptaan prompt, sementara amalan terbaik dalam pemilihan model, penalaan halus dan aliran kerja beragen memastikan pembangunan yang bertanggungjawab dan cekap. Sama ada anda baru mengenali Ejen AI atau mencari teknik lanjutan untuk membina ejen, sesi ini akan melengkapkan anda untuk menyampaikan pengalaman peringkat seterusnya menggunakan alatan yang sudah anda kenali.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Nama Acara: Membina Agen AI Java menggunakan LangChain4j dan Sesi Dinamik
+## Nama Acara: Membina Ejen AI Java menggunakan LangChain4j dan Sesi Dinamik
 
-## Penerangan
+## Perihalan
 
-Bebaskan potensi Agen AI dalam aplikasi Java anda dengan menggabungkan LangChain4j dengan sesi dinamik Azure Container Apps (ACA) yang disambungkan ke perkhidmatan Azure AI. Sesi ini mempamerkan contoh praktikal membina agen yang mampu berinteraksi dengan persekitaran jauh, termasuk pengurusan fail. Belajar cara mentakrifkan alat khusus, mengintegrasikannya ke dalam aliran kerja agen, dan memanfaatkan infrastruktur berskala Azure untuk menyebarkan penyelesaian pintar dan dinamik.
+Manfaatkan potensi Ejen AI dalam aplikasi Java anda dengan menggabungkan LangChain4j bersama sesi dinamik Azure Container Apps (ACA) yang disambungkan kepada perkhidmatan Azure AI. Sesi ini memaparkan contoh praktikal membina ejen yang mampu berinteraksi dengan persekitaran jauh, termasuk pengurusan fail. Ketahui cara mentakrifkan alat tersuai, mengintegrasikannya ke dalam aliran kerja ejen dan memanfaatkan infrastruktur Azure yang boleh diskalakan untuk menggunakan penyelesaian pintar dan dinamik.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Nama Acara: Agen AI Tidak Bertanggungjawab
+## Nama Acara: Ejen AI yang Tidak Bertanggungjawab
 
-## Penerangan
+## Perihalan
 
-Sertai kami meneroka risiko berpotensi agen AI dan menangani cabaran menyematkan amalan AI yang boleh dipercayai ke dalam platform AI perbualan! Sesi ini menyelami contoh agen AI tidak bertanggungjawab—memperlihatkan contoh kegagalan model yang mengejutkan, jailbreak adversarial, dan risiko lain yang merosakkan kepercayaan dan pematuhan.
+Sertai kami untuk meneroka potensi risiko ejen AI dan menangani cabaran menyepadukan amalan AI yang boleh dipercayai ke dalam platform AI perbualan! Sesi ini meneliti contoh ejen AI yang tidak bertanggungjawab secara mendalam — memaparkan contoh kegagalan model yang mengejutkan, jailbreak adversari dan risiko lain yang menjejaskan kepercayaan serta pematuhan.
 
-Kami akan meneroka alat terkini Microsoft untuk AI boleh dipercayai, termasuk penapis kandungan, strategi red teaming, dan penilaian—menampilkan demo langsung agen AI yang berkelakuan bertanggungjawab dan tidak bertanggungjawab dengan cara yang anda tidak akan percaya.
+Kami akan meneroka alat canggih Microsoft untuk AI yang boleh dipercayai, termasuk penapis kandungan, strategi red teaming dan penilaian — dengan demo langsung ejen AI yang berkelakuan secara bertanggungjawab dan tidak bertanggungjawab dalam cara yang sukar dipercayai.
 
-🔥 Apa yang akan anda peroleh:
-✅ Cara mengenal pasti dan mengurangkan risiko AI sebelum ia dieksploitasi
-✅ Cara menyebarkan Azure AI Content Safety untuk mengesan dan mengurangkan tingkah laku berisiko
-✅ Rahsia untuk menjadikan agen AI boleh dipercayai
+🔥 Perkara yang akan anda pelajari:
+✅ Cara mengenal pasti dan mengurangkan risiko AI sebelum risiko tersebut dieksploitasi
+✅ Cara menggunakan Azure AI Content Safety untuk mengesan dan mengurangkan tingkah laku berisiko
+✅ Rahsia untuk menjadikan ejen AI boleh dipercayai
 
-Bersiaplah untuk sesi penuh dengan sensasi, drama AI berisiko tinggi, dan strategi penting untuk memastikan AI anda berada di sisi sejarah yang betul. Jangan hanya bina AI—bina AI yang bermakna!
+Bersedialah untuk sesi yang penuh dengan keterujaan, drama AI berisiko tinggi dan strategi penting yang perlu diketahui untuk memastikan AI anda berada di pihak sejarah yang betul. Jangan sekadar membina AI — bina AI yang membawa perubahan!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Nama Acara: Bina aplikasi kod-pertama anda dengan Microsoft Foundry Agent Service (.NET)
+## Nama Acara: Bina aplikasi berasaskan kod anda dengan Microsoft Foundry Agent Service (.NET)
 
-## Penerangan
+## Perihalan
 
-Microsoft Foundry Agent Service merupakan gabungan lancar antara perkhidmatan dan SDK yang mempermudah pembangunan penyelesaian AI yang kukuh. Dalam sesi ini, anda akan belajar cara membina agen AI kod-pertama anda sendiri dengan Azure dan C# yang boleh menjawab soalan, melakukan analisis data, dan mengintegrasikan sumber data luar. Anda juga akan meneroka seni bina yang lebih kompleks, termasuk pelbagai agen yang bekerja bersama.
+Microsoft Foundry Agent Service ialah gabungan perkhidmatan dan SDK yang lancar, yang memudahkan pembangunan penyelesaian teguh berasaskan AI. Dalam sesi ini, anda akan belajar cara membina ejen AI berasaskan kod anda sendiri dengan Azure dan C# yang boleh menjawab soalan, menjalankan analisis data dan mengintegrasikan sumber data luaran. Anda juga akan meneroka seni bina yang lebih kompleks, termasuk berbilang ejen yang bekerjasama.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## Nama Acara: Agen AI + Aspire
+## Nama Acara: Ejen AI + Aspire
 
-## Penerangan
+## Perihalan
 
-Dalam sesi ini kami akan berkongsi beberapa perkembangan paling menarik pada platform .NET berkaitan Agen. Terokai status terkini .NET, termasuk ciri baru dan penambahbaikan. Jelajahi keupayaan Agen AI yang hebat. Dan kami akan melakukan beberapa pengekodan langsung dengan Agen dan Aspire.
+Dalam sesi ini, kami akan berkongsi beberapa perkembangan paling menarik berkaitan Ejen pada platform .NET. Ketahui status semasa .NET, termasuk ciri dan penambahbaikannya yang baharu. Terokai keupayaan Ejen AI yang hebat. Kami juga akan melakukan pengekodan langsung dengan Ejen dan Aspire.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Nama Acara: Semantic Kernel dengan C# untuk membina aplikasi AI multi-agen dipacu oleh Azure Cosmos
+## Nama Acara: Menggunakan Semantic Kernel dengan C# untuk membina aplikasi AI berbilang ejen yang dikuasakan oleh Azure Cosmos
 
-## Penerangan
+## Perihalan
 
-Kami akan membawa anda melalui aplikasi multi-agen dalam C# yang dibina di atas rangka kerja Semantic Kernel. Anda akan memahami konsep di sebalik aplikasi agenik, memahami butiran dan nuansa pelaksanaan, dan belajar cara mengintegrasikan Azure Cosmos DB sebagai pangkalan data untuk pelbagai kegunaan.
+Kami akan menunjukkan kepada anda aplikasi berbilang ejen dalam C# yang dibina berasaskan rangka kerja Semantic Kernel. Anda akan memahami konsep di sebalik aplikasi beragen, butiran pelaksanaan dan selok-beloknya, serta mempelajari cara mengintegrasikan Azure Cosmos DB sebagai pangkalan data untuk pelbagai kes penggunaan.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>

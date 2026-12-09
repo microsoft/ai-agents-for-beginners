@@ -1,131 +1,120 @@
-# 🔍 使用 Microsoft Foundry (.NET) 构建企业级 RAG
+# 🔍 使用 Microsoft Foundry 构建企业级 RAG (.NET)
 
 ## 📋 学习目标
 
-本笔记演示如何使用 Microsoft Foundry 中的 Microsoft Agent Framework 在 .NET 中构建企业级检索增强生成（RAG）系统。您将学习如何创建可投入生产的代理，这些代理能够搜索文档并提供准确且具上下文感知的响应，同时具备企业级的安全性和可扩展性。
+使用 Microsoft Agent Framework 和一个版本化的 Microsoft Foundry 代理，根据提供的 `document.md`.
 
-**您将构建的企业级 RAG 功能：**
-- 📚 <strong>文档智能</strong>：利用 Azure AI 服务进行高级文档处理
-- 🔍 <strong>语义搜索</strong>：具企业功能的高性能向量搜索
-- 🛡️ <strong>安全集成</strong>：基于角色的访问控制和数据保护模式
-- 🏢 <strong>可扩展架构</strong>：具监控功能的生产级 RAG 系统
+- 上传文档，并等待其在向量存储中完成索引。
+- 为代理配置一个限定于该存储的 File Search 工具。
+- 请求一个附带引用的回答。再尝试一个无关的问题，看看代理是否会遵循指令拒绝回答。
+- 练习结束后，删除已上传的文件、存储和代理版本。
 
 ## 🎯 企业级 RAG 架构
 
 ### 核心企业组件
-- **Microsoft Foundry**：具安全和合规性的托管企业 AI 平台
-- <strong>持久化代理</strong>：带有会话历史和上下文管理的有状态代理
-- <strong>向量存储管理</strong>：企业级文档索引和检索
-- <strong>身份集成</strong>：Azure AD 认证和基于角色的访问控制
+- **Microsoft Foundry**: 具备安全性与合规性的托管企业 AI 平台
+- <strong>版本化代理</strong>: 声明式 Foundry 代理定义将 File Search 绑定到本次运行的向量存储
+- <strong>向量存储管理</strong>: 企业级文档索引与检索
+- <strong>身份集成</strong>: Microsoft Entra ID 身份验证和基于角色的访问控制
 
-### .NET 企业优势
-- <strong>类型安全</strong>：对 RAG 操作和数据结构的编译时验证
-- <strong>异步性能</strong>：非阻塞文档处理和搜索操作
-- <strong>内存管理</strong>：高效利用资源处理大型文档集合
-- <strong>集成模式</strong>：与 Azure 服务的原生集成及依赖注入
+### .NET 企业级优势
+- <strong>类型安全</strong>: 对 RAG 操作和数据结构进行编译时验证
+- <strong>异步性能</strong>: 非阻塞式文档处理和搜索操作
+- <strong>内存管理</strong>: 高效利用资源来处理大型文档集合
+- <strong>集成模式</strong>: 通过依赖注入原生集成 Azure 服务
 
 ## 🏗️ 技术架构
 
-### 企业级 RAG 流水线
+### 企业级 RAG 流程
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
 ### 核心 .NET 组件
-- **Azure.AI.Agents.Persistent**：具状态持久化的企业代理管理
-- **Azure.Identity**：集成认证保障 Azure 服务访问安全
-- **Microsoft.Agents.AI.AzureAI**：针对 Azure 优化的代理框架实现
-- **System.Linq.Async**：高性能异步 LINQ 操作
+- **Azure.AI.Projects**: 创建版本化代理，并获取项目范围内的文件、向量存储和 Responses 客户端。
+- **Azure.Identity**: 使用 `AzureCliCredential` 之后 `az login`.
+- **Microsoft Agent Framework**: 将绑定到版本的 Responses 客户端适配为 `AIAgent` 并在其中提出问题 `AgentSession`.
 
-## 🔧 企业功能与优势
+## 🔧 企业级功能与优势
+
+安全性、扩展和部署部分介绍的是扩展示例时需要考虑的事项，并非此演示实际实现的控制措施。
 
 ### 安全与合规
-- **Azure AD 集成**：企业身份管理与认证
-- <strong>基于角色的访问</strong>：针对文档访问和操作的细粒度权限
-- <strong>数据保护</strong>：对敏感文档的静态和传输加密
-- <strong>审计日志</strong>：全面的活动跟踪以满足合规要求
+- **Microsoft Entra ID 集成**: 企业身份管理与身份验证
+- <strong>基于角色的访问</strong>: 对文档访问和操作进行精细化权限控制
+- <strong>数据保护</strong>: 对敏感文档进行静态和传输加密
+- <strong>审计日志记录</strong>: 全面跟踪活动，以满足合规要求
 
 ### 性能与可扩展性
-- <strong>连接池</strong>：高效管理 Azure 服务连接
-- <strong>异步处理</strong>：非阻塞操作以支持高吞吐场景
-- <strong>缓存策略</strong>：智能缓存频繁访问的文档
-- <strong>负载均衡</strong>：分布式处理支持大规模部署
+- <strong>连接池</strong>: 高效管理 Azure 服务连接
+- <strong>异步处理</strong>: 适用于高吞吐量场景的非阻塞操作
+- <strong>缓存策略</strong>: 对频繁访问的文档进行智能缓存
+- <strong>负载均衡</strong>: 用于大规模部署的分布式处理
 
 ### 管理与监控
-- <strong>健康检查</strong>：内建监控 RAG 系统组件状态
-- <strong>性能指标</strong>：详尽分析搜索质量和响应时间
-- <strong>错误处理</strong>：全面异常管理及重试策略
-- <strong>配置管理</strong>：环境特定设置及验证
+- <strong>运行状况检查</strong>: 内置 RAG 系统组件监控
+- <strong>性能指标</strong>: 关于搜索质量和响应时间的详细分析
+- <strong>错误处理</strong>: 全面的异常管理与重试策略
+- <strong>配置管理</strong>: 经过验证的环境专属设置
 
 ## ⚙️ 先决条件与设置
 
-**开发环境：**
-- .NET 9.0 SDK 或更高版本
-- Visual Studio 2022 或安装 C# 扩展的 VS Code
+从 `05-agentic-rag/code_samples` 以便 `document.md` 能够解析。使用 C# (.NET Interactive) 内核运行笔记本。固定版本的 SDK 包将某些 Responses 和工具类型标记为实验性；示例会明确选择启用这些诊断。
+
+**开发环境:**
+- .NET 10 SDK 或更高版本
+- 支持 .NET 10 的 Visual Studio，或搭配 C# 扩展的 VS Code
 - 拥有 Microsoft Foundry 访问权限的 Azure 订阅
 
-**必需的 NuGet 包：**
+**所需的 NuGet 包:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Azure 认证设置：**
-```bash
-# 安装 Azure CLI 并进行身份验证
-az login
-az account set --subscription "your-subscription-id"
+**环境与权限:** 使用 `az login`登录。你的身份需要在项目中拥有 **Foundry User** 角色，才能创建代理版本并使用 File Search。请按照 [课程设置](../../00-course-setup/README.md) 验证项目访问权限。设置这些 shell 变量，或将其放入未跟踪的 `.env`:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**环境配置：**
-* Microsoft Foundry 配置（通过 Azure CLI 自动处理）
-* 确保您已认证到正确的 Azure 订阅
+部署必须支持 Responses 和 File Search。应用只会上传提供的 `document.md`，等待索引完成，然后查询其创建的版本。应用会尝试删除该版本、向量存储和已上传的文件，删除操作在 `finally`中执行。如果运行中断，请检查项目中是否有遗留资源。
 
-## 📊 企业 RAG 模式
+## 📊 企业级 RAG 模式
 
 ### 文档管理模式
-- <strong>批量上传</strong>：高效处理大型文档集合
-- <strong>增量更新</strong>：实时添加和修改文档
-- <strong>版本控制</strong>：文档版本及变更跟踪
-- <strong>元数据管理</strong>：丰富的文档属性和分类体系
+- <strong>批量上传</strong>: 高效处理大型文档集合
+- <strong>增量更新</strong>: 实时添加和修改文档
+- <strong>版本控制</strong>: 文档版本管理与变更跟踪
+- <strong>元数据管理</strong>: 丰富的文档属性和分类体系
 
 ### 搜索与检索模式
-- <strong>混合搜索</strong>：结合语义与关键词搜索，实现最佳效果
-- <strong>分面搜索</strong>：多维过滤与分类
-- <strong>相关性调优</strong>：针对特定领域的自定义评分算法
-- <strong>结果排名</strong>：集成业务逻辑的高级排名
+- <strong>混合搜索</strong>: 结合语义搜索与关键词搜索，以获得最佳结果
+- <strong>分面搜索</strong>: 多维筛选与分类
+- <strong>相关性调优</strong>: 针对特定领域需求的自定义评分算法
+- <strong>结果排序</strong>: 集成业务逻辑的高级排序
 
 ### 安全模式
-- <strong>文档级安全</strong>：针对单个文档的细粒度访问控制
-- <strong>数据分类</strong>：自动敏感度标注与保护
-- <strong>审计轨迹</strong>：全面记录所有 RAG 操作
-- <strong>隐私保护</strong>：个人身份信息检测与脱敏功能
+- <strong>文档级安全</strong>: 针对每份文档的精细化访问控制
+- <strong>数据分类</strong>: 自动敏感度标记与保护
+- <strong>审计跟踪</strong>: 全面记录所有 RAG 操作
+- <strong>隐私保护</strong>: PII 检测与脱敏功能
 
-## 🔒 企业安全功能
+## 🔒 企业级安全功能
 
-### 认证与授权
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### 身份验证与授权
+`AIProjectClient` 使用你的 Azure CLI 身份。谁可以创建代理或读取已上传的文件，由项目角色分配决定，而非提示中的指令。
 
 ### 数据保护
-- <strong>加密</strong>：文档和搜索索引的端到端加密
-- <strong>访问控制</strong>：与 Azure AD 集成的用户与组权限管理
-- <strong>数据驻留</strong>：符合法规要求的地理数据位置控制
-- <strong>备份与恢复</strong>：自动备份及灾难恢复功能
+- <strong>加密</strong>: 对文档和搜索索引进行端到端加密
+- <strong>访问控制</strong>: 与 Microsoft Entra ID 集成，以管理用户和组权限
+- <strong>数据驻留</strong>: 用于满足合规要求的地理位置数据控制
+- <strong>备份与恢复</strong>: 自动备份与灾难恢复功能
 
 ## 📈 性能优化
 
@@ -139,81 +128,81 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### 内存管理
-- <strong>流式处理</strong>：处理大型文档时避免内存问题
-- <strong>资源池化</strong>：高效重用昂贵资源
-- <strong>垃圾回收</strong>：优化的内存分配模式
-- <strong>连接管理</strong>：合理的 Azure 服务连接生命周期管理
+- <strong>流式处理</strong>: 处理大型文档，避免内存问题
+- <strong>资源池化</strong>: 高效复用开销较大的资源
+- <strong>垃圾回收</strong>: 优化内存分配模式
+- <strong>连接管理</strong>: 妥善管理 Azure 服务连接的生命周期
 
 ### 缓存策略
-- <strong>查询缓存</strong>：缓存频繁执行的搜索
-- <strong>文档缓存</strong>：内存中缓存热点文档
-- <strong>索引缓存</strong>：优化的向量索引缓存
-- <strong>结果缓存</strong>：智能缓存生成的响应
+- <strong>查询缓存</strong>: 缓存频繁执行的搜索
+- <strong>文档缓存</strong>: 对热点文档进行内存缓存
+- <strong>索引缓存</strong>: 优化向量索引缓存
+- <strong>结果缓存</strong>: 智能缓存生成的响应
 
-## 📊 企业使用场景
+## 📊 企业级应用场景
 
 ### 知识管理
-- <strong>企业维基</strong>：跨公司知识库的智能搜索
-- <strong>政策与流程</strong>：自动合规与流程指导
-- <strong>培训材料</strong>：智能学习与发展辅助
-- <strong>研究数据库</strong>：学术与研究论文分析系统
+- **企业 Wiki**: 在公司知识库中进行智能搜索
+- <strong>政策与流程</strong>: 自动提供合规与流程指导
+- <strong>培训材料</strong>: 智能学习与发展辅助
+- <strong>研究数据库</strong>: 学术与研究论文分析系统
 
 ### 客户支持
-- <strong>支持知识库</strong>：自动化的客户服务响应
-- <strong>产品文档</strong>：智能产品信息检索
-- <strong>故障排除指南</strong>：上下文相关的问题解决辅助
-- **FAQ 系统**：从文档集合动态生成常见问题解答
+- <strong>支持知识库</strong>: 自动生成客户服务答复
+- <strong>产品文档</strong>: 智能检索产品信息
+- <strong>故障排除指南</strong>: 情境化问题解决辅助
+- <strong>常见问题系统</strong>: 从文档集合动态生成常见问题
 
 ### 法规合规
-- <strong>法律文档分析</strong>：合同和法律文档智能处理
-- <strong>合规监控</strong>：自动化法规合规检测
-- <strong>风险评估</strong>：基于文档的风险分析与报告
-- <strong>审计支持</strong>：智能文档发现助力审计
+- <strong>法律文档分析</strong>: 合同与法律文档智能分析
+- <strong>合规监控</strong>: 自动检查法规合规情况
+- <strong>风险评估</strong>: 基于文档的风险分析与报告
+- <strong>审计支持</strong>: 用于审计的智能文档发现
 
-## 🚀 生产部署
+## 🚀 生产环境部署
 
 ### 监控与可观测性
-- **Application Insights**：详尽的遥测与性能监控
-- <strong>自定义指标</strong>：业务关键指标跟踪与告警
-- <strong>分布式追踪</strong>：跨服务的端到端请求跟踪
-- <strong>健康仪表盘</strong>：实时系统健康与性能可视化
+- **Application Insights**: 详细的遥测数据与性能监控
+- <strong>自定义指标</strong>: 针对业务的关键绩效指标跟踪与警报
+- <strong>分布式跟踪</strong>: 跨服务端到端跟踪请求
+- <strong>运行状况仪表板</strong>: 实时可视化系统运行状况与性能
 
 ### 可扩展性与可靠性
-- <strong>自动扩展</strong>：基于负载和性能指标的自动扩缩
-- <strong>高可用性</strong>：多区域部署及故障转移能力
-- <strong>负载测试</strong>：企业负载条件下的性能验证
-- <strong>灾难恢复</strong>：自动备份与恢复流程
+- <strong>自动缩放</strong>: 根据负载和性能指标自动缩放
+- <strong>高可用性</strong>: 具备故障转移能力的多区域部署
+- <strong>负载测试</strong>: 在企业级负载条件下验证性能
+- <strong>灾难恢复</strong>: 自动备份与恢复流程
 
-准备好构建能在大规模处理敏感文档的企业级 RAG 系统了吗？让我们一起为企业设计智能知识系统吧！🏢📖✨
+准备好构建能够大规模处理敏感文档的企业级 RAG 系统了吗？让我们为企业设计智能知识系统! 🏢📖✨
 
 ## 代码实现
 
-本课的完整示例代码可在 `05-dotnet-agent-framework.cs` 中找到。
+[笔记本版本](./05-dotnet-agent-framework.ipynb) · [基于文件的应用](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 运行示例：
 
 ```bash
-# 使脚本可执行（Linux/macOS）
+# Make the script executable (Linux/macOS)
 chmod +x 05-dotnet-agent-framework.cs
 
-# 运行 .NET 单文件应用程序
+# Run the .NET Single File App
 ./05-dotnet-agent-framework.cs
 ```
 
-或直接使用 `dotnet run`：
+或者直接使用 `dotnet run` ：
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-代码演示了：
+代码演示了以下内容：
 
-1. <strong>包安装</strong>：安装 Azure AI Agents 所需的 NuGet 包
-2. <strong>环境配置</strong>：加载 Microsoft Foundry 终结点和模型设置
-3. <strong>文档上传</strong>：上传文档进行 RAG 处理
-4. <strong>向量存储创建</strong>：为语义搜索创建向量存储
-5. <strong>代理配置</strong>：设置具备文件搜索能力的 AI 代理
-6. <strong>查询执行</strong>：针对上传文档执行查询
+1. <strong>安装包</strong>: 安装 Azure AI Agents 所需的 NuGet 包
+2. <strong>环境配置</strong>: 加载 Microsoft Foundry 终结点和模型设置
+3. <strong>文档上传</strong>: 上传文档以进行 RAG 处理
+4. <strong>创建向量存储</strong>: 创建用于语义搜索的向量存储
+5. <strong>代理配置</strong>: 设置具备文件搜索功能的 AI 代理
+6. <strong>查询执行</strong>: 针对已上传的文档运行查询
 
 ---
 

@@ -2,89 +2,91 @@
 
 ![Distribuere skalerbare agenter](../../../translated_images/no/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Frem til dette punktet i kurset har du bygget agenter som kjører på din egen bærbare datamaskin, inne i en notatbok, styrt av `az login` og en håndfull miljøvariabler. Det er akkurat den riktige måten å lære på. Det er ikke den riktige måten å kjøre en agent som tusenvis av kunder er avhengige av klokken 3 på natten.
+Så langt i kurset har du bygget agenter som kjører på den bærbare datamaskinen din, i en notatbok, drevet av `az login` og en håndfull miljøvariabler. Det er akkurat slik man bør lære. Men det er ikke slik man bør kjøre en agent som tusenvis av kunder er avhengige av klokken tre om natten.
 
-Denne leksjonen handler om gapet mellom «det fungerer på min maskin» og «det fungerer, pålitelig og rimelig, i produksjon.» Vi lukker dette gapet ved å bruke **Microsoft Foundry** og **Microsoft Foundry Agent Service**, og vi gjør det ved å bygge en ekte kundesupport-agent som har verktøy, henting, minne, evaluering og overvåkning.
+Denne leksjonen handler om avstanden mellom «det fungerer på maskinen min» og «det fungerer pålitelig og rimelig i produksjon». Vi lukker dette gapet ved hjelp av **Microsoft Foundry** og **Microsoft Foundry Agent Service**, og gjør det ved å bygge en ekte kundestøtteagent med verktøy, gjenfinning, minne, evaluering og overvåking.
 
-## Introduksjon
+## Innledning
 
-Denne leksjonen vil dekke:
+Denne leksjonen tar for seg:
 
-- Forskjellen mellom en **prototype-agent** og en **distribuert agent**, og hvorfor overgangen hovedsakelig handler om alt *rundt* modellen.
-- **Distribusjonsmønstre** for agenter: klient-hostet, tjeneste-hostet (Hosted Agents), og arbeidsflyt-orchestrert.
-- **Agentens livssyklus** på Microsoft Foundry — opprett, versjoner, distribuer, evaluer, observer, pensjoner.
-- **Skaleringsstrategier**: modellruting, caching, samtidighet og statsløs design.
-- **Observerbarhet** med OpenTelemetry og Foundry-tracing.
+- Forskjellen mellom en **prototypeagent** og en **distribuert agent**, og hvorfor overgangen først og fremst handler om alt *rundt* modellen.
+- **Distribusjonsmønstre** for agenter: klientvertet, tjenestevertet (Hosted Agents) og arbeidsflytorkestrert.
+- **Agentens livssyklus** i Microsoft Foundry — opprette, versjonere, distribuere, evaluere, observere og avvikle.
+- **Skaleringsstrategier**: ruting av modeller, mellomlagring, samtidighet og tilstandsløst design.
+- **Observerbarhet** med OpenTelemetry og sporing i Foundry.
 - **Kostnadsoptimalisering** gjennom modellvalg, ruting og evalueringsporter.
-- **Virksomhetsvurderinger**: styring, menneskelig godkjenning, og sikker kjøring av MCP-servere i produksjon.
+- **Hensyn for bedrifter**: styring, menneskelig godkjenning og sikker drift av MCP-servere i produksjon.
 
 ## Læringsmål
 
-Etter å ha fullført denne leksjonen vil du vite hvordan du:
+Når du har fullført denne leksjonen, vet du hvordan du kan:
 
-- Velger riktig distribusjonsmønster for en gitt agent-arbeidsmengde.
-- Distribuerer en agent til Microsoft Foundry Agent Service slik at den versjoneres, styres og kan observeres.
-- Instrumenterer en agent for sporing og kobler en evaluerings-pipeline som kjører før hver utgivelse.
-- Anvender modellruting og caching for å holde ventetid og kostnad under kontroll i skala.
-- Legger til en menneskelig godkjenningsport for høyrisiko handlinger og integrerer en MCP-server på en produksjonssikker måte.
+- Velge riktig distribusjonsmønster for en gitt agentarbeidsbelastning.
+- Distribuere en agent til Microsoft Foundry Agent Service slik at den er versjonert, styrt og observerbar.
+- Instrumentere en agent for sporing og sette opp en evalueringspipeline som kjøres før hver utgivelse.
+- Bruke modellruting og mellomlagring for å holde styr på ventetid og kostnader i stor skala.
+- Legge til en menneskelig godkjenningsport for handlinger med høy risiko og integrere en MCP-server på en produksjonssikker måte.
 
 ## Forutsetninger
 
-Denne leksjonen forutsetter at du har fullført tidligere leksjoner og er komfortabel med:
+Denne leksjonen forutsetter at du har fullført de tidligere leksjonene og er fortrolig med:
 
-- Å bygge agenter med [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Leksjon 14).
-- [Verktøybruk](../04-tool-use/README.md) (Leksjon 4) og [Agentic RAG](../05-agentic-rag/README.md) (Leksjon 5).
-- [Agentminne](../13-agent-memory/README.md) (Leksjon 13) og [Agentiske protokoller / MCP](../11-agentic-protocols/README.md) (Leksjon 11).
-- [Observerbarhet og evaluering](../10-ai-agents-production/README.md) (Leksjon 10) — denne leksjonen bygger direkte på den.
+- Å bygge agenter med [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (leksjon 14).
+- [Bruk av verktøy](../04-tool-use/README.md) (leksjon 4) og [agentisk RAG](../05-agentic-rag/README.md) (leksjon 5).
+- [Agentminne](../13-agent-memory/README.md) (leksjon 13) og [agentprotokoller / MCP](../11-agentic-protocols/README.md) (leksjon 11).
+- [Observerbarhet og evaluering](../10-ai-agents-production/README.md) (leksjon 10) — denne leksjonen bygger direkte videre på det.
 
-Du vil også trenge:
+Du trenger også:
 
-- Et **Azure-abonnement** og et **Microsoft Foundry-prosjekt** med minst én distribuert chat-modell.
-- **Azure CLI** autentisert (`az login`).
-- Python 3.12+ og pakkene i depotet [`requirements.txt`](../../../requirements.txt).
+- Et **Azure-abonnement** og et **Microsoft Foundry-prosjekt** med minst én distribuert chatmodell.
+- **Azure CLI** logget på prosjektets katalog, med **Foundry User** på prosjektet. Følg [kursets oppsett- og påloggingskontroller](../00-course-setup/README.md#verify-your-setup).
+- Python 3.12+ og pakkene i repositoriets [`requirements.txt`](../../../requirements.txt).
 
-## Fra prototype til produksjon: Hva faktisk endres
+Én distribusjon og policydataene i minnet er nok for hele notatboken. Hvis du vil prøve to rutingnivåer, angir du `AZURE_AI_SMALL_MODEL` og `AZURE_AI_LARGE_MODEL` som faktiske distribusjonsnavn i samme prosjekt. Hvis du vil bruke Azure AI Search som et valgfritt tillegg, angir du både `AZURE_SEARCH_SERVICE_ENDPOINT` og en skrivebeskyttet spørringsnøkkel i `AZURE_SEARCH_API_KEY`. Den eksisterende indeksen (`contoso-policies` eller `AZURE_SEARCH_INDEX_NAME`) må inneholde søkbar policytekst og returnere den i et felt som kan hentes, `content`. Notatboken spør i indeksen; den oppretter eller fyller ikke ut indeksen.
 
-En prototype-agent og en produksjonsagent deler samme kjerneløkke — tenke, kalle verktøy, svare. Det som endres er alt rundt den løkken. Modellen er kanskje 20 % av en produksjonsagent; de andre 80 % er det operative skjelettet.
+## Fra prototype til produksjon: Hva endres egentlig?
 
-| Bekymring | Prototype | Produksjon |
+En prototypeagent og en produksjonsagent har samme kjerneløkke — resonnere, kalle verktøy, svare. Det som endres, er alt som omgir denne løkken. Modellen utgjør kanskje 20 % av en produksjonsagent; de resterende 80 % er det operative skjelettet.
+
+| Hensyn | Prototype | Produksjon |
 | --- | --- | --- |
-| **Hosting** | Kjører i notatboken din | Kjører som en hostet tjeneste, versjonert og utrullet |
-| **Identitet** | Din `az login` token | Administrert identitet med scopet RBAC |
-| **Tilstand** | I minnet, går tapt ved omstart | Eksternalisert (trådlagring, minnetjeneste) |
-| **Feil** | Du ser tracebacken | Retry, fallback, dead-letter, varsler |
-| **Kostnad** | «Det er noen få cent» | Sporet per forespørsel, rutet, cachet, budgettert |
-| **Kvalitet** | Du vurderer utdataen visuelt | Evaluert automatisk før hver utgivelse |
-| **Tillitt** | Du godkjenner hver handling | Policy + menneskelig i løkken for risikofylte handlinger |
+| **Vertstjeneste** | Kjører i notatboken din | Kjører som en vertstjeneste, versjonert og rullet ut |
+| **Identitet** | `az login`-tokenet ditt | Administrert identitet med avgrenset RBAC |
+| **Tilstand** | I minnet, går tapt ved omstart | Ekstern lagring (trådlagring, minnetjeneste) |
+| **Feil** | Du ser sporingsinformasjonen | Ny forsøk, reservealternativer, dead-letter-kø og varsler |
+| **Kostnad** | «Det koster bare noen øre» | Sporingsført per forespørsel, rutet, mellomlagret og budsjettert |
+| **Kvalitet** | Du vurderer resultatet selv | Evalueres automatisk før hver utgivelse |
+| **Tillit** | Du godkjenner hver handling | Policy + menneskelig kontroll for risikofylte handlinger |
 
-Ha dette tabellen i tankene. Hver seksjon nedenfor svarer til en av disse radene.
+Ha denne tabellen i bakhodet. Hver del nedenfor tilsvarer én av radene.
 
-## Agentdistribusjonsmønstre
+## Distribusjonsmønstre for agenter
 
-Det er tre mønstre du vil bruke, ofte i kombinasjon.
+Det finnes tre mønstre du kommer til å bruke, ofte i kombinasjon.
 
-Før du velger et produksjons-runtime, sammenlign [Microsoft agenttyper på et øyeblikk i Leksjon 02](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Velg en Foundry prompt-agent når modell, instruksjoner og verktøy er tilstrekkelig, eller en hostet agent når du trenger ditt eget rammeverk, tilstand, mellomvare, eller multi-agent orkestrering. En prompt-agent med Microsoft Copilot-harness (forhåndsvisning) legger til administrert flertrinns fil-, verktøy- og ferdighetsarbeid, men Microsoft anbefaler ikke denne forhåndsvisningen for produksjonsarbeidsmengder. Harness er et runtime-valg for en prompt-agent, ikke en separat agenttype.
+Før du velger et produksjonskjøremiljø, bør du sammenligne [Microsoft-agenttypene i korte trekk i leksjon 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Velg en Foundry-promptagent når modell, instruksjoner og verktøy er tilstrekkelig, eller en vertet agent når du trenger ditt eget rammeverk, tilstand, mellomvare eller orkestrering av flere agenter. En promptagent med Microsoft Copilot-harnessen (forhåndsversjon) legger til administrert flertrinnsarbeid med filer, verktøy og ferdigheter, men Microsoft anbefaler ikke denne forhåndsversjonen for produksjonsarbeidsbelastninger. Harnessen er et valg av kjøremiljø for en promptagent, ikke en separat agenttype.
 
-### 1. Klient-hostede agenter
+### 1. Klientvertede agenter
 
-Agent-objektet lever inne i *din* applikasjonsprosess. Koden din kaller modelltilbyderen direkte; tenkeløkken kjører i din tjeneste. Dette er det alle tidligere leksjoner har gjort.
+Agentobjektet ligger inne i prosessen til *din* applikasjon. Koden din kaller modelltilbyderen direkte; resonnementsløkken kjører i tjenesten din. Dette er fremgangsmåten i alle de foregående leksjonene.
 
-- **Bruk det når** du trenger full kontroll over løkka, tilpasset mellomvare, eller du integrerer agenten inne i et eksisterende backend.
-- **Avveining**: du eier skalering, tilstand og robusthet selv.
+- **Bruk når** du trenger full kontroll over løkken, tilpasset mellomvare, eller bygger inn agenten i en eksisterende backend.
+- **Avveining**: Du er selv ansvarlig for skalering, tilstand og robusthet.
 
-### 2. Hostede agenter (Foundry Agent Service)
+### 2. Vertede agenter (Foundry Agent Service)
 
-Pakker din egen agentkode og rammeverk i en beholder. Koden din eier tenkeløkken og orkestrering; Foundry kjører beholderen og tilbyr endepunkt, identitet, skalering og observerbarhet. Dette er annerledes enn en prompt-agent, hvor Foundry også eier orkestreringen.
+Pakk din egen agentkode og ditt eget rammeverk i en container. Koden din eier resonnementsløkken og orkestreringen; Foundry kjører containeren og tilbyr endepunkt, identitet, skalering og observerbarhet. Dette er annerledes enn en promptagent, der Foundry også eier orkestreringen.
 
-- **Bruk det når** du trenger ditt eget rammeverk, tilstand, mellomvare, eller multi-agent orkestrering med Foundry-administrert hosting.
-- **Avveining**: du vedlikeholder fortsatt agentlogikk og avhengigheter selv om Foundry administrerer hosting.
+- **Bruk når** du trenger ditt eget rammeverk, tilstand, mellomvare eller orkestrering av flere agenter med Foundry-administrert vertstjeneste.
+- **Avveining**: Du vedlikeholder fortsatt agentlogikken og avhengighetene dine, selv om Foundry administrerer vertstjenesten.
 
-### 3. Agent-arbeidsflyter
+### 3. Agentarbeidsflyter
 
-Flere agenter (og verktøy) settes sammen i en graf med eksplisitt kontrollflyt — sekvensielle steg, grenvalg, menneskelig godkjenningsnoder, og varige sjekkpunkter som kan pause og gjenoppta. Dette er Microsoft Agent Framework **Workflows**-funksjonalitet anvendt i produksjonsskala.
+Flere agenter (og verktøy) settes sammen i en graf med eksplisitt kontrollflyt — sekvensielle trinn, forgreninger, noder for menneskelig godkjenning og varige kontrollpunkter som kan stanse og gjenoppta kjøringen. Dette er Microsoft Agent Framework-funksjonen **Workflows**, brukt i distribusjonsskala.
 
-- **Bruk det når** en enkelt oppgave strekker seg over flere spesialiserte agenter eller krever et godkjenningssteg midt i.
-- **Avveining**: flere bevegelige deler; trenger orkestreringsnivå observerbarhet.
+- **Bruk når** én oppgave omfatter flere spesialiserte agenter eller krever et godkjenningstrinn underveis.
+- **Avveining**: Flere bevegelige deler; krever observerbarhet på orkestreringsnivå.
 
 ```mermaid
 flowchart TB
@@ -103,9 +105,9 @@ flowchart TB
     end
 ```
 
-## Agentens livssyklus på Microsoft Foundry
+## Agentens livssyklus i Microsoft Foundry
 
-Å distribuere en agent er ikke en engangs `push`. Det er en løkke, og den ligner mye på en programvareutgivelsessyklus fordi det er akkurat det det er.
+Å distribuere en agent er ikke en engangsoperasjon av typen `push`. Det er en løkke, og den ligner mye på en programvareutgivelsessyklus fordi det er akkurat det den er.
 
 ```mermaid
 flowchart LR
@@ -119,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Hovedideen, overført fra [Leksjon 10](../10-ai-agents-production/README.md): **offline evaluering er en port, ikke en ettertanke.** En ny agentversjon sendes ikke ut med mindre den klarer dine evalueringsgrenser. Online observerbarhet mater deretter virkelige feil tilbake til ditt offline testsett. Det er hele løkka.
+Hovedideen, videreført fra [leksjon 10](../10-ai-agents-production/README.md): **Offline-evaluering er en port, ikke noe man tar seg av i etterkant.** En ny agentversjon utgis ikke med mindre den oppfyller evalueringsgrensene dine. Observerbarhet på nett sender deretter feil fra den virkelige verden tilbake til det frakoblede testsettet ditt. Det er hele løkken.
 
 ## Skaleringsstrategier
 
-Å skalere en agent er annerledes enn å skalere en statsløs web-API, fordi hver forespørsel kan trigge flere kostbare modell- og verktøykall. Fire teknikker bærer mesteparten av belastningen.
+Skalering av en agent skiller seg fra skalering av et tilstandsløst web-API, fordi hver forespørsel kan utløse flere kostbare modell- og verktøykall. Fire teknikker gjør det meste av jobben.
 
-**Statsløs håndtering av forespørsler.** Oppbevar ingen per-bruker tilstand i prosessminnet ditt. Persister samtaletråder i Foundry trådlagring eller en minnetjeneste slik at enhver instans kan håndtere enhver forespørsel. Dette er det som lar deg skalere horisontalt — legg til instanser, ingen sticky sessions.
+**Tilstandsløs håndtering av forespørsler.** Ikke lagre tilstand per bruker i prosessminnet. Lagre samtaletråder i Foundry-trådlageret eller en minnetjeneste, slik at enhver forekomst kan håndtere enhver forespørsel. Dette gjør horisontal skalering mulig — legg til forekomster uten klebrige økter.
 
-**Modellruting.** Ikke alle forespørsler trenger din mest kapable (og dyreste) modell. Rute enkle forespørsler — intensjonsklassifisering, korte faktasvar — til en liten, rask modell, og reserver den store modellen for ekte resonnering. Foundrys **Model Router** kan gjøre dette for deg, eller du kan implementere en lettvektsklassifisierer selv. Du vil bygge DIY-versjonen i laben.
+**Modellruting.** Ikke alle forespørsler trenger den mest kapable (og dyreste) modellen din. Ruting av enkle forespørsler — intensjonsklassifisering, korte faktasvar — til en liten, rask modell gjør at du kan reservere den store modellen for reell resonnering. Foundrys **Model Router** kan gjøre dette for deg, eller du kan implementere en enkel klassifikator selv. Du bygger DIY-versjonen i laboratorieoppgaven.
 
-**Caching av svar.** Mange supportspørsmål er nesten duplikater («hvordan tilbakestiller jeg passordet mitt?»). Cache svar på vanlige spørsmål og tjen dem uten å treffe modellen i det hele tatt. Selv en beskjeden cache-hit-rate kutter kostnad og ventetid betydelig.
+**Mellomlagring av svar.** Mange støtteforespørsler ligner hverandre svært mye («hvordan tilbakestiller jeg passordet mitt?»). Mellomlagre svar på vanlige spørsmål og lever dem uten å kalle modellen i det hele tatt. Selv en moderat treffrate i mellomlageret reduserer kostnader og ventetid merkbart.
 
-**Samtidighet og backpressure.** Modelltilbydere har ratelimits. Begrens samtidighet, bruk retries med eksponentiell tilbakeoff, og feile grasiøst (et kølagt «vi jobber med det»-svar er bedre enn en 500).
+**Samtidighet og tilbakestrømningskontroll.** Modelltilbydere har hastighetsbegrensninger. Begrens samtidigheten, bruk nye forsøk med eksponentiell tilbakekobling, og håndter feil på en kontrollert måte (et køsvar som «vi jobber med saken» er bedre enn en 500-feil).
 
 ```mermaid
 flowchart LR
@@ -147,11 +149,11 @@ flowchart LR
 
 ## Observerbarhet i produksjon
 
-Du kan ikke drifte det du ikke kan se. Som dekket i Leksjon 10, emitterer Microsoft Agent Framework **OpenTelemetry** traces nativt — hvert modellkall, verktøysvingning og orkestreringssteg blir til en spenning. I produksjon eksporterer du disse spenningene til Microsoft Foundry (eller hvilken som helst OTel-kompatibel backend) slik at du kan:
+Du kan ikke drifte noe du ikke kan se. Som omtalt i leksjon 10 sender Microsoft Agent Framework **OpenTelemetry**-spor naturlig — hvert modellkall, verktøykall og orkestreringstrinn blir et spenn. I produksjon eksporterer du disse spennene til Microsoft Foundry (eller en hvilken som helst OTel-kompatibel backend) slik at du kan:
 
-- Spore en enkelt kundeklage fra start til slutt over hvert modell- og verktøys kall.
-- Overvåke p50/p95 ventetid og kostnad per forespørsel over tid.
-- Varsle om feilrateøkninger og kostnadsavvik før dine brukere (eller økonomiteamet ditt) legger merke til det.
+- Spore én enkelt kundeklage fra start til slutt gjennom hvert modell- og verktøykall.
+- Følge med på p50-/p95-ventetid og kostnad per forespørsel over tid.
+- Varsles om økning i feilrate og kostnadsavvik før brukerne (eller økonomiavdelingen) oppdager dem.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -164,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Attributter som `customer.tier` og `routed.model` er det som forvandler en vegg av traces til besvarbare spørsmål («blir bedriftskunder for ofte rutet til den lille modellen?»).
+Attributter som `customer.tier` og `routed.model` gjør at du kan stille konkrete spørsmål i stedet for å måtte lete gjennom en vegg av spor («rutes bedriftskunder for ofte til den lille modellen?»).
 
 ## Kostnadsoptimalisering
 
-Kostnader i produksjonsagenter domineres av tokens. Tre spaker, i rekkefølge etter innvirkning:
+I produksjonsagenter drives kostnadene først og fremst av antall tokener. Tre virkemidler, rangert etter effekt:
 
-1. **Gi modellen riktig størrelse.** En liten modell som passerer evalueringsporten din er nesten alltid billigere enn en stor som også passerer. Bruk evaluering for å *bevise* at den lille modellen er god nok i stedet for å som standard velge den største modellen av forsiktighet.
-2. **Rut etter kompleksitet.** Som over — betal stor-modellpris bare for forespørsler som trenger resonnering med stor modell.
-3. **Cache aggressivt.** Det billigste modellkallet er det du aldri gjør.
+1. **Velg en modell med riktig størrelse.** En liten modell som består evalueringsporten din, er nesten alltid billigere enn en stor modell som også består. Bruk evaluering til å *bevise* at den lille modellen er god nok, i stedet for å velge den største modellen av forsiktighet.
+2. **Ruting etter kompleksitet.** Som nevnt ovenfor — betal for store modeller bare for forespørsler som trenger resonnering med en stor modell.
+3. **Bruk mellomlagring aktivt.** Det billigste modellkallet er det du aldri foretar.
 
-Evalueringsporter og kostnadskontroll er samme disiplin sett fra to vinkler: evaluering forteller deg *kvalitetsgulvet*, ruting og caching holder deg så nær gulvets *kostnad* som mulig.
+Evalueringsporter og kostnadskontroll er den samme disiplinen sett fra to vinkler: evaluering forteller deg *kvalitetsgulvet*, mens ruting og mellomlagring holder kostnaden så nær dette gulvet som mulig.
 
-## Virksomhetsdistribusjonsvurderinger
+## Hensyn ved distribusjon i bedrifter
 
-**Styring.** Hosted Agents arver Foundrys RBAC, innholdssikkerhet og revisjonslogging. Gi hver agent en administrert identitet med minst privilegier den trenger — skrivebeskyttet tilgang til kunnskapsbasen, scoped tilgang til billett-API, ikke mer.
+**Styring.** Vertede agenter arver Foundrys RBAC, innholdssikkerhet og revisjonslogging. Gi hver agent en administrert identitet med minst mulig tilgang — skrivebeskyttet tilgang til kunnskapsbasen, avgrenset tilgang til API-et for saksbehandling, og ikke noe mer.
 
-**Menneskelig i løkken.** Noen handlinger er for alvorlige til å automatiseres direkte — utstede refusjon, slette konto, eskalere til juridisk team. Microsoft Agent Framework støtter **godkjenning-påkrevd** verktøy: agenten foreslår handlingen, utførelse pauses, et menneske godkjenner eller avviser, og arbeidsflyten gjenopptas. Du så primitivet i [Leksjon 6](../06-building-trustworthy-agents/README.md); her distribuerer du det.
+**Menneskelig kontroll.** Noen handlinger er for betydningsfulle til å automatiseres fullstendig — utstede en refusjon, slette en konto eller eskalere til juridisk avdeling. Microsoft Agent Framework støtter verktøy som **krever godkjenning**: agenten foreslår handlingen, kjøringen settes på pause, et menneske godkjenner eller avviser, og arbeidsflyten fortsetter. Du så grunnfunksjonen i [leksjon 6](../06-building-trustworthy-agents/README.md); her distribuerer du den.
 
-**MCP i produksjon.** [MCP](../11-agentic-protocols/README.md) lar agenten din konsumere eksterne verktøy gjennom en standard grensesnitt. I produksjon behandles hver MCP-server som en ikke-tillitssone: fest serverversjonen, kjør den med scoped identitet, valider utdata, og eksponer aldri hemmeligheter til den. En MCP-server er en avhengighet, og avhengigheter blir patch'et, revidert og rate-begrenset.
+**MCP i produksjon.** [MCP](../11-agentic-protocols/README.md) lar agenten bruke eksterne verktøy gjennom et standardgrensesnitt. I produksjon må du behandle hver MCP-server som en ikke-klarert grense: lås serverversjonen, kjør den med en avgrenset identitet, valider utdataene, og eksponer den aldri for hemmeligheter. En MCP-server er en avhengighet, og avhengigheter må oppdateres, revideres og få hastigheten begrenset.
 
 ```mermaid
 flowchart TB
@@ -207,24 +209,24 @@ flowchart TB
     end
 ```
 
-De tre diagrammene — utvikling, distribusjon, runtime — er samme agent i tre stadier av livet. Laben som følger tar deg gjennom å bygge den.
+Disse tre diagrammene — utvikling, distribusjon og kjøretid — viser den samme agenten på tre stadier av livssyklusen. Laboratorieoppgaven som følger, veileder deg gjennom byggingen.
 
-## Praktisk lab: En produksjonsklar kundesupport-agent
+## Praktisk laboratorieoppgave: En produksjonsklar kundestøtteagent
 
-Åpne [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) og gå gjennom den fra start til slutt. Du vil sette sammen en **Contoso kundesupport-agent** med alle produksjonshensyn koblet inn:
+Åpne [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) og arbeid deg gjennom den fra start til slutt. Du setter sammen en **Contoso-kundestøtteagent** med alle produksjonshensynene på plass:
 
-1. **Verktøysamtaler** — slå opp ordrestatus og åpne supportbilletter.
-2. **RAG** — svar på policyspørsmål fra en kunnskapsbase (Azure AI Search, med en minnefallback så notatboken kjører uten en Search-ressurs).
-3. **Minne** — husk kunden gjennom samtaleomganger.
-4. **Modellruting** — en kompleksitetsklassifisierer ruter hver forespørsel til liten eller stor modell.
-5. **Cachesvar** — gjentatte spørsmål serveres fra cache.
-6. **Menneskelig godkjenning** — refusjoner over en terskel pause for menneskelig sign-off.
-7. **Evalueringspipeline** — et lite offline testsett scorer agenten og fungerer som en utgivelsesport.
+1. **Verktøykall** — slå opp ordrestatus og opprett kundestøttesaker.
+2. **RAG** — svar på policyspørsmål fra en kunnskapsbase (Azure AI Search, med et reservealternativ i minnet slik at notatboken kjører uten en Search-ressurs).
+3. **Minne** — husk kunden gjennom flere turer i samtalen.
+4. **Modellruting** — en kompleksitetsklassifikator ruter hver forespørsel til en liten eller stor modell.
+5. **Mellomlagring av svar** — gjentatte spørsmål besvares fra mellomlageret.
+6. **Menneskelig godkjenning** — refusjoner over en terskel settes på pause til et menneske har godkjent dem.
+7. **Evalueringspipeline** — et lite frakoblet testsett vurderer agenten og fungerer som en utgivelsesport.
 8. **Observerbarhet** — OpenTelemetry-sporing rundt hver forespørsel.
 
 ### Gjennomgang
 
-Notatboken er organisert slik at hvert produksjonshensyn er en selvstendig, kjørbar seksjon. Hjertet av den er ruting-pluss-caching forespørselshåndtereren:
+Notatboken er organisert slik at hvert produksjonshensyn behandles i en egen, kjørbar del. Kjernen er forespørselshåndtereren som kombinerer ruting og mellomlagring:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -247,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Evalueringsporten som vokter en utgivelse ser slik ut:
+Evalueringsporten som beskytter en utgivelse, ser slik ut:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -261,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Les hver linje — notatboken holder primitivene bevisst små så ingenting skjules bak et rammeverkskall.
+Les hver linje — notatboken holder grunnfunksjonene med vilje små, slik at ingenting er skjult bak et rammeverkskall.
 
-## Validere en distribuert agent med røyktester
+## Validering av en distribuert agent med røyktester
 
-Evalueringsporten ovenfor kjører *offline* mot agentobjektet ditt. Når agenten er distribuert som Hosted Agent, trenger du en sjekk til, enda billigere: **svarer det distribuerte endepunktet faktisk?**
+Evalueringsporten ovenfor kjøres *frakoblet* mot agentobjektet ditt. Når agenten er distribuert som en vertet agent, trenger du én kontroll til, som er enda billigere: **svarer det distribuerte endepunktet faktisk?**
 
-Å distribuere «suksessfullt» beviser bare at kontrollplanet aksepterte definisjonen — det beviser ikke at agenten svarer. En manglende avhengighet, dårlig modellruting, eller en utløpt forbindelse kan gi en grønn distribusjon som ikke returnerer noe. En **røyktest** fanger dette på sekunder, ved hver distribusjon, uten kostnaden av full evaluering.
+Å distribuere «vellykket» beviser bare at kontrollplanet godtok definisjonen — det beviser ikke at agenten svarer. En manglende avhengighet, feil ruting av modellen eller en utløpt tilkobling kan føre til en grønn distribusjon som ikke returnerer noe. En **røyketest** avslører dette på få sekunder ved hver distribusjon, uten kostnaden ved en full evaluering.
 
-Dette depotet leverer en klar-til-bruk røyktest-pipeline bygget på [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
+Dette repositoriet inneholder en ferdig røyketestpipeline bygget på [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
 
-- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) inneholder prompts og utsagn for Contoso supportagenten (grunnlagte policy-svar, en ordreoppslag, hold deg til tema, og kontinuitet i flere runder). Kataloger for andre leksjoners agenter lever ved siden av den — se [`tests/README.md`](../tests/README.md).
-- **Arbeidsflyt** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) logger inn med Azure OIDC og POST-er hver prompt til agentens Responses-endepunkt, og feiler jobben ved ethvert utsagn som ikke holder.
+- **Katalogen** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) inneholder ledetekster og påstander for Contoso-støtteagenten (policybaserte svar, oppslag av bestillinger, å holde seg til temaet og kontinuitet på tvers av flere meldinger i en tråd). Kataloger for agentene i andre leksjoner ligger ved siden av den — se [`tests/README.md`](../tests/README.md).
+- **Arbeidsflyten** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) logger på med Azure OIDC og sender en POST-forespørsel med hver ledetekst til agentens Responses-endepunkt. Jobben mislykkes hvis en påstand ikke holder.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -283,120 +285,120 @@ Dette depotet leverer en klar-til-bruk røyktest-pipeline bygget på [AI Smoke T
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Kjør den fra **Actions**-fanen når agenten din er distribuert, og oppgi ditt Foundry prosjekt-endepunkt og agentnavn. Den fødererte identiteten trenger **Azure AI User**-rollen på Foundry prosjektomfang. Tenk på lagene som en pyramide: røyktester (er den tilgjengelig og svarer?) kjøres ved hver deploy, offline evaluering (godt nok til å sende?) kjøres før promotering, og online evaluering (hvordan klarer den seg i felt?) kjøres kontinuerlig.
+Kjør den fra **Actions** -fanen når agenten er distribuert, og oppgi Foundry-prosjektendepunktet og agentnavnet. Den federerte identiteten kaller endepunktet uten å endre agenten: gi den rollen **Foundry Agent Consumer** for agenten, eller for prosjektet hvis du vil teste flere agenter. Tenk på lagene som en pyramide: røyktester (er den tilgjengelig og svarer?) kjøres ved hver distribusjon, offline-evaluering (er den god nok til å sendes ut?) kjøres før godkjenning, og online-evaluering (hvordan fungerer den i praksis?) kjøres kontinuerlig.
 
 ## Kunnskapstest
 
-Test din forståelse før du går videre til oppgaven.
+Test forståelsen din før du går videre til oppgaven.
 
-**1. Ca hvor mye av en produksjonsagent er "modellen," og hva er resten?**
+**1. Omtrent hvor stor del av en produksjonsagent er «modellen», og hva består resten av?**
 
 <details>
 <summary>Svar</summary>
 
-Modellen er en minoritet av systemet — ofte nevnt som rundt 20 %. Resten er det operative skjelettet: hosting og versjonering, identitet og RBAC, ekstern tilstand, feilbehandling, kostnadssporing, evaluering og menneske-i-løkken-kontroller. Overgangen til produksjon handler mest om å bygge *rundt* resonnementsløkken.
+Modellen utgjør en mindre del av systemet — ofte anslått til rundt 20 %. Resten er det operasjonelle rammeverket: hosting og versjonering, identitet og RBAC, eksternlagret tilstand, feilhåndtering, kostnadssporing, evaluering og kontroller med menneskelig medvirkning. Å ta løsningen i produksjon handler for det meste om å bygge alt *rundt* resonneringssløyfen.
 </details>
 
-**2. Når ville du valgt en Hosted Agent fremfor en klient-hostet agent?**
+**2. Når bør du velge en Hosted Agent fremfor en agent som driftes av klienten?**
 
 <details>
 <summary>Svar</summary>
 
-Velg en hosted agent når du ønsker å beholde ditt eget rammeverk og resonnementsløkke mens Foundry håndterer container-hosting, endepunkt, skalering, identitet og observabilitet. Du vedlikeholder fortsatt din kode og avhengigheter. Velg klient-hostet når koden må forbli i din egen applikasjonsprosess; velg en prompt-agent når du vil at Foundry også skal eie orkestreringen.
+Velg en Hosted Agent når du vil beholde ditt eget rammeverk og din egen resonneringssløyfe, mens Foundry håndterer containerhosting, endepunktet, skalering, identitet og observerbarhet. Du vedlikeholder fortsatt koden og avhengighetene dine. Velg en agent som driftes av klienten når koden må bli i din egen applikasjonsprosess. Velg en promptagent når du også vil at Foundry skal håndtere orkestreringen.
 </details>
 
-**3. Hvorfor må en skalerbar agent være stateless i sin egen prosessminne?**
+**3. Hvorfor må en skalerbar agent være tilstandsløs i prosessminnet sitt?**
 
 <details>
 <summary>Svar</summary>
 
-Slik at hvilken som helst instans kan håndtere hvilken som helst forespørsel, noe som muliggjør horisontal skalering uten sticky sessions. Per-brukersamtaletilstand blir eksternalisert til en tråd-lagring eller minnetjeneste. Hvis tilstanden bodde i prosessminnet, ville du mistet den ved omstart og kunne ikke distribuere last fritt.
+Da kan enhver instans håndtere enhver forespørsel, noe som gjør horisontal skalering mulig uten sesjonsbinding. Samtalestatus per bruker lagres eksternt i en trådlagring eller minnetjeneste. Hvis tilstanden lå i prosessminnet, ville du mistet den ved omstart og ikke kunnet fordele belastningen fritt.
 </details>
 
-**4. Hvilket problem løser modellruting, og hvordan henger det sammen med evaluering?**
+**4. Hvilket problem løser ruting av modeller, og hvordan henger det sammen med evaluering?**
 
 <details>
 <summary>Svar</summary>
 
-Ruting sender enkle forespørsler til en liten, billig, rask modell og reserverer den store modellen for genuin resonnering, som kontrollerer både ventetid og kostnad. Det henger sammen med evaluering fordi evaluering er det som *beviser* at den lille modellen er god nok for en klasse av forespørsler — ruting uten evaluering er gjetting.
+Ruting sender enkle forespørsler til en liten, billig og rask modell, og reserverer den store modellen for reelle resonneringsoppgaver. Slik kontrolleres både forsinkelse og kostnad. Dette henger sammen med evaluering fordi evalueringen *beviser* at den lille modellen er god nok for en bestemt klasse forespørsler — ruting uten evaluering er gjetting.
 </details>
 
-**5. Hva er en "evalueringport" og hvor i livssyklusen sitter den?**
+**5. Hva er en «evalueringsport», og hvor i livssyklusen befinner den seg?**
 
 <details>
 <summary>Svar</summary>
 
-En evalueringport kjører et offline testsett mot en ny agentversjon og blokkerer distribusjon med mindre gjennomføringsgraden klarer en terskel. Den sitter mellom "versjon" og "deploy" i livssyklusen, og gjør kvalitet til en forutsetning for utgivelse fremfor noe du sjekker etter levering.
+En evalueringsport kjører et offline-testsett mot en ny versjon av agenten og blokkerer distribusjonen med mindre beståttandelen overskrider en terskel. Den ligger mellom «versjon» og «distribuer» i livssyklusen, slik at kvalitet blir et krav før utgivelse i stedet for noe du kontrollerer etter lansering.
 </details>
 
-**6. Hvorfor bør en MCP-server behandles som en uautorisert grense i produksjon?**
+**6. Hvorfor bør en MCP-server behandles som en ikke-klarert grense i produksjon?**
 
 <details>
 <summary>Svar</summary>
 
-Fordi det er en ekstern avhengighet agenten din kaller inn i. Du bør fastlåse dens versjon, kjøre den med en avgrenset identitet, validere dens utdata, rate-limitere den, og aldri eksponere hemmeligheter for den — samme disiplin som du bruker på enhver tredjepartsavhengighet. Dens utdata flyter inn i agentens resonnering, så uvalidert tillit er en sikkerhetsrisiko.
+Fordi den er en ekstern avhengighet som agenten kaller. Du bør låse versjonen, kjøre den med en begrenset identitet, validere resultatene, begrense forespørselsraten og aldri eksponere hemmeligheter for den — samme praksis som du bruker for alle tredjepartsavhengigheter. Resultatene påvirker agentens resonnering, så tillit uten validering utgjør en sikkerhetsrisiko.
 </details>
 
-**7. Hvilken enkelt endring har vanligvis størst påvirkning på kostnaden for en produksjonsagent, og hvorfor?**
+**7. Hvilken enkeltendring har vanligvis størst innvirkning på kostnadene for en produksjonsagent, og hvorfor?**
 
 <details>
 <summary>Svar</summary>
 
-Å dimensjonere modellen riktig — bruke den minste modellen som fortsatt passerer evalueringsporten din. Kostnaden domineres av tokens, og en mindre modell som møter kvalitetskravet er nesten alltid billigere enn en større. Caching og ruting reduserer kostnadene ytterligere, men valg av riktig basismodell har den største førsteordenseffekten.
+Velg en modell med riktig størrelse — bruk den minste modellen som fortsatt består evalueringsporten. Kostnadene domineres av antall tokener, og en mindre modell som oppfyller kvalitetskravene, er nesten alltid billigere enn en større. Bufring og ruting reduserer kostnadene ytterligere, men valg av riktig grunnmodell har størst umiddelbar effekt.
 </details>
 
-**8. Hvilken rolle spiller span-attributter som `customer.tier` og `routed.model` i observabilitet?**
+**8. Hvilken rolle spiller span-attributter som `customer.tier` og `routed.model` for observerbarhet?**
 
 <details>
 <summary>Svar</summary>
 
-De forvandler rå sporinger til svarbare forretningsspørsmål. Uten attributter har du en vegg av spans; med dem kan du spørre "blir bedriftskunder routet til den lille modellen for ofte?" eller "hvilken modell håndterer våre tregeste forespørsler?" Attributter er hvordan du skjærer telemetri etter dimensjonene som betyr noe for driften.
+De gjør rå spor om til spørsmål om virksomheten som kan besvares. Uten attributter har du en vegg av spans. Med dem kan du spørre «blir bedriftskunder for ofte rutet til den lille modellen?» eller «hvilken modell håndterer de tregeste forespørslene våre?» Attributter lar deg dele opp telemetridata etter dimensjonene som er viktige for driften.
 </details>
 
 ## Oppgave
 
-Ta kundesupportagenten fra laben og gjør den robust for et spesifikt scenario: **en abonnementsfaktureringssupportagent for et SaaS-selskap.**
+Ta kundestøtteagenten fra laboratorieøvelsen og gjør den robust for et bestemt scenario: **en agent for abonnementsfakturering hos et SaaS-selskap.**
 
-Din innlevering skal:
+Innleveringen skal:
 
-1. **Erstatte verktøyene** med faktureringsrelevante: `get_subscription_status`, `get_invoice`, og `issue_credit` (kreditter over $50 krever menneskelig godkjenning).
-2. **Legge til tre RAG-dokumenter** som dekker selskapets refusjonspolicy, faktureringssyklus og avbestillingspolicy.
-3. **Utvide evalueringssettet** til minst åtte tilfeller, inkludert minst to som *bør* utløse menneskelig godkjenningsvei, og bekreft at evalueringsporten din riktig godkjenner eller feiler.
-4. **Legge til én kostnadsrapport**: etter å ha kjørt ti blandede forespørsler gjennom agenten, skriv ut hvor mange gikk til den lille modellen, hvor mange til den store modellen, og hvor mange som ble servert fra cache.
+1. **Bytte ut verktøyene** med verktøy som er relevante for fakturering: `get_subscription_status`, `get_invoice`, og `issue_credit` (kreditter over $50 krever godkjenning fra et menneske).
+2. **Legge til tre RAG-dokumenter** som dekker selskapets retningslinjer for refusjon, faktureringssyklus og kansellering.
+3. **Utvide evalueringssettet** til minst åtte tilfeller, inkludert minst to som *skal* utløse godkjenningsløpet med menneskelig medvirkning, og bekrefte at evalueringsporten består eller feiler som forventet.
+4. **Legge til én kostnadsrapport**: etter at du har kjørt ti ulike forespørsler gjennom agenten. Skriv ut hvor mange som ble sendt til den lille modellen, hvor mange til den store modellen, og hvor mange som ble besvart fra hurtigbufferen.
 
-Skriv et kort avsnitt (i en markdown-celle) som forklarer hvilken modellruterregel du valgte og hvordan du ville validere den med reell trafikk. Det finnes ikke ett riktig svar — du vurderes på om produksjonsbekymringene er sammenkoblet koherent.
+Skriv et kort avsnitt (i en Markdown-celle) som forklarer hvilken regel for modellruting du valgte, og hvordan du ville validert den med ekte trafikk. Det finnes ikke ett riktig svar — vurderingen handler om hvorvidt produksjonshensynene er koblet sammen på en gjennomtenkt måte.
 
 ## Sammendrag
 
-I denne leksjonen flyttet du en agent fra prototype til produksjon med Microsoft Foundry:
+I denne leksjonen tok du en agent fra prototype til produksjon med Microsoft Foundry:
 
-- Overgangen til produksjon handler mest om **det operative skjelettet** rundt modellen — hosting, identitet, tilstand, feilbehandling, kostnad, kvalitet og tillit.
-- Du lærte de tre **distribusjonsmønstrene** — klient-hostet, Hosted Agents, og Agent Workflows — og når hver passer.
-- Du gjennomgikk **agentlivssyklusen**, hvor offline **evaluering fungerer som en utgivelsesport** og online observabilitet mater feil tilbake til testsettet.
-- Du anvendte **skaleringsstrategier** — stateless design, modellruting, caching og begrenset samtidighet — og koblet dem til **kostnadsoptimalisering**.
-- Du koblet inn **virksomhetskontroller**: RBAC, menneske-i-løkken-godkjenning, og produksjonssikker MCP-integrasjon.
-- Du bygde en **produksjonsklar kundesupportagent** som binder alle disse bekymringene sammen i kjørbar kode.
+- Overgangen til produksjon handler for det meste om **det operasjonelle rammeverket** rundt modellen — hosting, identitet, tilstand, feilhåndtering, kostnad, kvalitet og tillit.
+- Du lærte om de tre **distribusjonsmønstrene** — klientdriftede agenter, Hosted Agents og Agent Workflows — og når hvert av dem passer.
+- Du gikk gjennom **agentens livssyklus**, der offline- **evaluering fungerer som en utgivelsesport** og online-observerbarhet fører feil tilbake til testsettet.
+- Du tok i bruk **skaleringsstrategier** — tilstandsløst design, ruting av modeller, bufring og begrenset samtidighet — og knyttet dem til **kostnadsoptimalisering**.
+- Du la inn **kontroller for virksomhetsbruk**: RBAC, godkjenning med menneskelig medvirkning og produksjonssikker MCP-integrasjon.
+- Du bygde en **produksjonsklar kundestøtteagent** som samler alle disse hensynene i kjørbar kode.
 
-Neste leksjon tar motsatt reise: istedenfor å skalere agenter opp i skyen, vil du ta dem *ned* på en enkelt utviklermaskin og kjøre dem helt lokalt.
+I neste leksjon går du motsatt vei: I stedet for å skalere agenter opp i skyen, tar du dem *ned* til én enkelt utviklermaskin og kjører dem helt lokalt.
 
-## Tilleggsressurser
+## Flere ressurser
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry-dokumentasjon</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Oversikt over Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentasjon for Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Oversikt over Microsoft Foundry Agent Service</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Model Router i Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router i Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
 - <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 
-## Forrige Leksjon
+## Forrige leksjon
 
-[Bygge Computer Use Agents (CUA)](../15-browser-use/README.md)
+[Bygge agenter som kan bruke datamaskinen (CUA)](../15-browser-use/README.md)
 
-## Neste Leksjon
+## Neste leksjon
 
-[Opprette Lokale AI-agenter](../17-creating-local-ai-agents/README.md)
+[Opprette lokale AI-agenter](../17-creating-local-ai-agents/README.md)
 
 ---
 

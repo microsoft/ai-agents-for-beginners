@@ -80,6 +80,10 @@ Tandis que MCP se concentre sur la connexion des LLM aux outils, le **protocole 
 
 Nous examinerons les composants et avantages d’A2A ainsi qu’un exemple d’application dans notre scénario de voyage.
 
+Le [notebook de l’agent de voyage](./code_samples/11-a2a-agent-framework.ipynb) transmet des messages entre agents dans un seul processus Python. Il utilise la [configuration standard du cours](../00-course-setup/README.md), et non un client ou un serveur A2A.
+
+Pour vous connecter à la place à un agent A2A distant, installez les [dépendances A2A facultatives](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) dans le même environnement. À la racine du dépôt, exécutez `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Cela installe l’adaptateur `agent-framework-a2a` en préversion de Microsoft et la bibliothèque de protocole compatible `a2a-sdk`. Consultez [Se connecter à un agent A2A](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) pour voir un exemple de client.
+
 ### Composants principaux d’A2A
 
 A2A se concentre sur la communication entre agents et leur collaboration pour réaliser une sous-tâche de l’utilisateur. Chaque composant du protocole contribue à cela :
@@ -169,10 +173,11 @@ Rejoignez le [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) 
 
 ## Ressources
 
-- [MCP pour débutants](https://aka.ms/mcp-for-beginners)  
-- [Documentation MCP](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
+- [MCP pour les débutants](https://aka.ms/mcp-for-beginners)  
+- [Outils MCP d’Agent Framework](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Migrer vers MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
 - [Dépôt NLWeb](https://github.com/nlweb-ai/NLWeb)
-- [Framework Microsoft Agent](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
+- [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Leçon précédente
 

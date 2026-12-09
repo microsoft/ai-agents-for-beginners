@@ -1,85 +1,89 @@
-# 🤝 Įmonių daugiaagentės darbo eigos sistemos (.NET)
+# 🤝 Įmonių kelių agentų darbo eigos sistemos (.NET)
 
 ## 📋 Mokymosi tikslai
 
-Šiame užraše parodyta, kaip sukurti pažangias įmonėms skirtas daugiaagentės sistemas, naudojant Microsoft Agent Framework .NET aplinkoje kartu su Azure OpenAI (Responses API). Išmoksite organizuoti kelis specializuotus agentus, veikiančius kartu struktūrizuotose darbo eigos srautose, pasinaudodami .NET įmoninėmis funkcijomis kuriant gamybinio lygio sprendimus.
+Šiame užrašų sąsiuvinyje parodoma, kaip naudojant „Microsoft Agent Framework“ .NET aplinkoje ir „Microsoft Foundry“ („Responses API“) kurti sudėtingas, įmonėms skirtas kelių agentų sistemas. Sužinosite, kaip koordinuoti kelių specializuotų agentų, bendradarbiaujančių vykdant struktūrizuotas darbo eigas, veiklą ir pasitelkti įmonėms skirtas .NET galimybes gamybai parengtiems sprendimams kurti.
 
-**Įmonių daugiaagentės galimybės, kurias išmoksite kurti:**
-- 👥 **Agentų bendradarbiavimas**: Tipiškai saugi agentų koordinacija su kompiliavimo metu atliekama tikrinimu
-- 🔄 **Darbo eigos srauto valdymas**: Deklaratyvus darbo eigos apibrėžimas naudojant .NET asinchroninius šablonus
-- 🎭 **Rolės specializacija**: Griežtai tipizuotos agentų asmenybės ir ekspertų sritys
-- 🏢 **Įmonių integracija**: Gamybiniai šablonai su stebėsena ir klaidų valdymu
+**Kursite šias kelių agentų sistemas įmonėms:**
+- 👥 **Agentų bendradarbiavimas**: Tipų sauga pagrįstas agentų koordinavimas su patikra kompiliavimo metu
+- 🔄 **Darbo eigos orkestravimas**: Deklaratyvus darbo eigos apibrėžimas naudojant .NET asinchroninius šablonus
+- 🎭 **Vaidmenų specializacija**: Stipriai tipizuoti agentų vaidmenys ir kompetencijų sritys
+- 🏢 **Integracija įmonių sistemose**: Gamybai paruošti šablonai su stebėjimu ir klaidų apdorojimu
 
-## ⚙️ Reikalavimai ir įrengimas
+## ⚙️ Būtinosios sąlygos ir sąranka
 
-**Vystymo aplinka:**
-- .NET 9.0 SDK arba naujesnė versija
-- Visual Studio 2022 arba VS Code su C# plėtiniu
-- Azure prenumerata (nuolatiniams agentams)
+Šiame pavyzdyje agentai veikia tame pačiame procese. Modelio išvadoms jie iškviečia projekto „Responses API“; tai nėra „Foundry“ užregistruotos agentų versijos. Prisegtose SDK paketų versijose kai kurie „Responses“ ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose šie diagnostikos pranešimai aiškiai leidžiami.
 
-**Reikalingos NuGet bibliotekos:**
+**Kūrimo aplinka:**
+- .NET 10 SDK arba naujesnė versija
+- „Visual Studio“ su .NET 10 palaikymu arba „VS Code“ su C# plėtiniu
+- „Microsoft Foundry“ projektas su „Responses“ palaikančiu modelio diegimu; prisijunkite naudodami `az login`
+
+**Būtini „NuGet“ paketai:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Aplinkos konfigūracija** (apvalkalo kintamieji arba į versijų kontrolę neįtrauktas `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Kodo pavyzdys
 
-Pilnas veikiančio kodo pavyzdys pateiktas kartu su C# failu: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Visas veikiantis šios pamokos kodas pateiktas pridedamame C# faile: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Norėdami paleisti pavyzdį:
+Kaip paleisti pavyzdį:
 
 ```bash
-# Padarykite failą vykdomu (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Vykdyti pavyzdį
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-Arba naudodami .NET CLI:
+Arba naudojant .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Ką šis pavyzdys iliustruoja
+## Ką parodo šis pavyzdys
 
-Ši daugiaagentė darbo eigos sistema sukuria viešbučio kelionių rekomendacijų paslaugą su dviem specializuotais agentais:
+Ši kelių agentų darbo eigos sistema sukuria viešbučių kelionių rekomendacijų paslaugą, kurioje naudojami du specializuoti agentai:
 
-1. **FrontDesk agentas**: kelionių agentas, teikiantis pasiūlymus apie užsiėmimus ir vietas
-2. **Concierge agentas**: peržiūri rekomendacijas, užtikrindamas autentiškas, ne turistines patirtis
+1. **FrontDesk agentas**: kelionių agentas, teikiantis veiklų ir vietovių rekomendacijas
+2. **Concierge agentas**: peržiūri rekomendacijas ir užtikrina, kad patirtys būtų autentiškos, o ne turistinės
 
-Agentai bendradarbiauja darbo eigoje, kur:
-- FrontDesk agentas gauna pradinį kelionės užklausimą
-- Concierge agentas peržiūri ir patobulina rekomendaciją
-- Darbo eiga tiesiogiai transliuoja atsakymus realiuoju laiku
+Agentai bendradarbiauja darbo eigoje, kurioje:
+- „FrontDesk“ agentas gauna pradinę kelionės užklausą
+- „Concierge“ agentas peržiūri ir patikslina rekomendaciją
+- Darbo eiga realiuoju laiku perduoda atsakymus srautu
 
 ## Pagrindinės sąvokos
 
 ### Agentų koordinavimas
-Pavyzdyje demonstruojama tipiškai saugi agentų koordinacija naudojant Microsoft Agent Framework ir kompiliavimo metu atliekamą tikrinimą.
+Pavyzdyje parodomas tipų sauga pagrįstas agentų koordinavimas naudojant „Microsoft Agent Framework“ ir patikrą kompiliavimo metu.
 
-### Darbo eigos valdymas
-Naudojamas deklaratyvus darbo eigos apibrėžimas su .NET asinchroniniais šablonais, jungiant kelis agentus į srautą.
+### Darbo eigos orkestravimas
+Naudojamas deklaratyvus darbo eigos apibrėžimas su .NET asinchroniniais šablonais, siekiant sujungti kelis agentus į grandinę.
 
-### Atsakymų transliacija
-Įgyvendina agentų atsakymų realaus laiko transliaciją naudojant asinchroninius skaitinius ir įvykių pagrindu veikiančią architektūrą.
+### Srautiniai atsakymai
+Įgyvendinamas agentų atsakymų perdavimas srautu realiuoju laiku, naudojant asinchroninius enumeratorius ir įvykiais pagrįstą architektūrą.
 
-### Įmonių integracija
-Parodo gamybinius šablonus, tokius kaip:
-- Aplinkos kintamųjų konfigūracija
-- Saugus įgaliojimų valdymas
-- Klaidų valdymas
-- Asinchroninis įvykių apdorojimas
+### Integracija įmonių sistemose
+Parodomi gamybai paruošti šablonai, įskaitant:
+- Aplinkos kintamųjų konfigūravimą
+- Saugų kredencialų valdymą
+- Klaidų apdorojimą
+- Asinchroninį įvykių apdorojimą
 
 ---
 

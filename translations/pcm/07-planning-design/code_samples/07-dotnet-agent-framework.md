@@ -1,34 +1,35 @@
-# 🎯 Planning & Design Patterns wit Azure OpenAI (Responses API) (.NET)
+# 🎯 Planing & Design Patterns wit Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Wetin You Go Learn
 
-Dis notebook dey show how to plan and design beta beta system for build smart agents wey dey use Microsoft Agent Framework inside .NET with Azure OpenAI (Responses API). You go sabi how to make agents wey fit break down hard wahala, plan step by step solution, plus run correct koko workflow with .NET enterprise features.
+Dis notebook dey show enterprise-level planing and design patterns wey you fit use build intelligent agents wit Microsoft Agent Framework for .NET and Microsoft Foundry (Responses API). You go learn how to create agents wey fit break complex problems into smaller parts, plan solutions wey get plenty steps, and carry out sophisticated workflows wit .NET enterprise features.
 
-## ⚙️ Wetin You Need & How To Setup
+## ⚙️ Wetin You Need & Setup
 
-**Wetin You Need for Development:**
-- .NET 9.0 SDK or any beta version wey pass am
-- Visual Studio 2022 or VS Code wey get C# extension
-- An Azure subscription wey get Azure OpenAI resource and model deployment
-- The Azure CLI — make sure you sign in with `az login`
+The agents for dis sample dey run inside di process. Dem dey call di project Responses API to infer model results; dem no be agent versions wey register for Foundry. Some Responses and tool types for di SDK packages wey get fixed versions dey marked as experimental; di examples explicitly opt in to those diagnostics.
 
-**Dependencies wey dem need:**
+**Development Environment:**
+- .NET 10 SDK or higher
+- Visual Studio wey support .NET 10 or VS Code wit C# extension
+- Azure subscription wey get Microsoft Foundry project and model deployment wey support Responses
+- Azure CLI — sign in wit `az login`
+
+**Dependencies Wey You Need:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Environment Setup (.env file):**
+**Environment Configuration (.env file):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## How To Run The Code
+## How to Run the Code
 
 Dis lesson get .NET Single File App implementation. To run am:
 
@@ -40,27 +41,27 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Or you fit use dotnet run command:
+Or use di dotnet run command:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## How We Take Do The Code
+## Code Implementation
 
-Full implementation dey for `07-dotnet-agent-framework.cs`, wey dey show:
+You fit see di complete implementation for `07-dotnet-agent-framework.cs`, wey dey show:
 
-- How to load environment setup with DotNetEnv
-- How to configure Azure OpenAI client and create AI agent with `GetChatClient().AsAIAgent()`
-- How to define structured data models (Plan and TravelPlan) with JSON serialization
-- How to create AI agent wey get structured output using JSON schema
-- How to run planning requests wey get type-safe responses
+- How to load environment configuration wit DotNetEnv
+- How to configure Microsoft Foundry client and create AI agent wit `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- How to define structured data models (Plan and TravelPlan) wit JSON serialization
+- How to create AI agent wey dey use JSON schema for structured output
+- How to carry out planning requests wit type-safe responses
 
-## Important Concepts
+## Important Ideas
 
 ### Structured Planning wit Type-Safe Models
 
-The agent dey use C# classes to define how planning outputs go be:
+Di agent dey use C# classes to define di structure of planning outputs:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema Wey Dey Arrange Di Output
+### JSON Schema for Structured Outputs
 
-Agent dey configured to return response wey follow TravelPlan schema:
+Dem configure di agent to return responses wey match di TravelPlan schema:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Planning Agent Instructions
+### Instructions for Planning Agent
 
-Planner dey get im routing instructions through `ChatOptions.Instructions` and e go use am to divide small small task to agents wey dem list below.
+Di planner dey get instructions on how to route requests through `ChatOptions.Instructions`, and e dey use dem assign subtasks to di agents wey dey list below.
 
-- FlightBooking: For booking flights and giving flight info
-- HotelBooking: For booking hotels and giving hotel info
-- CarRental: For booking car and giving car rental info
-- ActivitiesBooking: For booking activities and giving activity info
+- FlightBooking: For booking flights and giving flight information
+- HotelBooking: For booking hotels and giving hotel information
+- CarRental: For booking cars and giving car rental information
+- ActivitiesBooking: For booking activities and giving activity information
 - DestinationInfo: For giving information about destinations
-- DefaultAgent: For handling general request dem
+- DefaultAgent: For handling general requests
 
-## Wetin You Fit Expect Make E Show
+## Wetin You Go See
 
-When you run the agent with travel planning request, e go check the request well well, then e go generate structured plan with correct task assignment to specialized agents, wey go format as JSON wey match the TravelPlan schema.
+When you run di agent wit travel planning request, e go analyze di request and create structured plan wey assign tasks to di correct specialized agents, formatted as JSON wey follow di TravelPlan schema.
 
 ---
 

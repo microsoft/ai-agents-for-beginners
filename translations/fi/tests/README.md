@@ -1,69 +1,71 @@
-# Agentin savutestit
+# Agenttien savutestit
 
-Tämä kansio sisältää **savutestiluettelot** agenteille, jotka rakennat kurssin aikana.
-Savutesti on nopea ja halpa tarkistus, jolla varmistetaan, että **Microsoft Foundryssa isännöity
-agentti** on saavutettavissa, vastaa ja noudattaa perustavanlaatuisimpia kehotuksensa
-odotuksia. Se on ensimmäinen portti — ei korvaus koko arviointiputkelle, jonka opit
-[Luvussa 10](../10-ai-agents-production/README.md) ja [Luvussa 16](../16-deploying-scalable-agents/README.md).
-
+Tässä kansiossa on **savutestiluetteloita** kurssilla rakentamillesi agenteille.
+Savutesti on edullinen ja nopea tarkistus, jolla varmistetaan, että **Microsoft Foundryyn käyttöönotettu isännöity
+agentti** on tavoitettavissa, vastaa ja noudattaa kehotteiden perusodotuksia.
+Se on ensimmäinen tarkistusvaihe — ei korvaa koko arviointia
+työnkulkua, jonka opit oppitunnilla [Oppitunti 10](../10-ai-agents-production/README.md) ja
+[Oppitunti 16](../16-deploying-scalable-agents/README.md).
 
 Luetteloita käyttää [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub-toiminto [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+GitHub Actions -toiminto tämän [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
 työnkulun kautta.
 
-## Kuinka ajaa
+## Suorittaminen
 
-1. **Ota tunnin agentti käyttöön** Microsoft Foundryssa isännöitynä agenttina (katso
-   Luku 16 käyttöönoton työnkulku). Merkitse muistiin **agentin nimi** ja
-   **Foundryn projektin päätepiste**.
-2. Lisää nämä arkiston salaisuudet (Asetukset → Salaisuudet ja muuttujat → Toiminnot):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Liitetyn
-   identiteetin tulee olla **Azure AI User** -roolissa **Foundryn projektin laajuudessa**.
-3. Valitse **Toiminnot**-välilehdeltä **Smoke-test hosted agents** ja valitse
-   kyseisen tunnin `tests_file`, syötä sitten vastaavat `agent_name` ja
+1. **Ota oppitunnin agentti käyttöön** Microsoft Foundryssa isännöitynä agenttina (katso
+   oppitunnista 16 käyttöönoton työnkulku). Merkitse muistiin **agentin nimi** sekä
+   **Foundry-projektin päätepiste**.
+2. Lisää nämä repositorion salaisuudet (Asetukset → Salaisuudet ja muuttujat → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Federated
+   identiteetti kutsuu vain käyttöönotettua agenttia; määritä rooli **Foundry Agent Consumer**
+   agentin tasolla tai projektin tasolla, jos se testaa useita agentteja. Se ei
+   tarvitse kehittäjän **Foundry User** roolia. Katso [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Valitse **Actions** -välilehdellä suorita **Isännöityjen agenttien savutestaus** ja valitse
+   `tests_file` oppitunnille ja anna sitä vastaava `agent_name` ja
    `project_endpoint`.
 
-## Luettelo → tunti → agentin nimi
+## Luettelo → oppitunti → agentin nimi
 
-| Luettelo | Tunti | Ota agentti käyttöön nimellä |
+| Luettelo | Oppitunti | Ota agentti käyttöön muodossa |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Johdatus AI-agenteihin](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Työkalun käyttö](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agenttipohjainen RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Johdatus AI-agentteihin](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Työkalujen käyttö](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agenttinen RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
 | [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Skaalautuvien agenttien käyttöönotto](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Missä tunneissa on savutestit?
+## Millä oppitunneilla on savutestejä?
 
-Savutestit koskevat tunteja, joissa **oto agentti käyttöön**, jonka tekstivastauksia voidaan
-verrata tunnettuun sisältöön. Tunnit, jotka ovat konseptuaalisia, toimivat vain paikallisesti
-tai tuottavat ei-determinististä luovaa sisältöä, on tarkoituksella jätetty pois:
+Savutestit soveltuvat oppitunneille, joilla **otetaan agentti käyttöön** jonka tekstivastauksia voidaan
+verrata tunnettuun sisältöön. Oppitunnit, jotka ovat käsitteellisiä tai suoritetaan vain paikallisesti,
+tai tuottavat epädeterminististä luovaa sisältöä, on tarkoituksella jätetty pois:
 
-- **Tunti 17 (Paikallisten AI-agenttien luominen)** ajetaan kokonaan työasemallasi
-  Foundry Localin kanssa ja se **ei** tarjoa Foundry Responses -päätepistettä, joten
-  tätä toimintoa ei sovelleta. Tarkista se ajamalla muistikirja paikallisesti.
-- Suunnittelumallit ja teoriaosuudet (02, 03, 06, 07, 09, 12) eivät sisällä yhtään
-  käyttöön otettavaa agenttia savutestiin.
+- **Oppitunti 17 (Paikallisten AI-agenttien luominen)** suoritetaan kokonaan työasemallasi käyttäen
+  Foundry Localia, eikä se **ei** tarjoa Foundry Responses -päätepistettä, joten tämä
+  toiminto ei sovellu siihen. Vahvista toiminta suorittamalla muistikirja paikallisesti.
+- Suunnittelumalli- ja teoriapainotteiset oppitunnit (02, 03, 06, 07, 09, 12) eivät sisällä yhtä ainoaa
+  käyttöönotettavaa agenttia savutestattavaksi.
 
-## Luettelon skeema (nopea viite)
+## Luettelon skeema (pikaopas)
 
-Jokainen luettelo on JSON-dokumentti, jonka pääkutena on `tests`-taulukko. Kukin merkintä lähettää
-yhden kehotteen ja tarkistaa vastauksen:
+Jokainen luettelo on JSON-dokumentti, jossa on ylimmän tason `tests` taulukko. Kukin merkintä lähettää POST-pyynnöllä
+yhden kehotteen ja tarkistaa vastauksesta:
 
 | Kenttä | Merkitys |
 |-------|---------|
-| `id` | Yksilöllinen vaiheiden tunniste, joka tulostetaan lokiin. |
-| `description` | Ihmisen luettava tarkoitus. |
-| `prompt` | Agentille lähetetty viesti. |
-| `assertions.status` | Odotettu HTTP-tila (oletus 200). |
-| `assertions.contains_any` | Läpäisee, jos vastaus sisältää jonkin näistä alimerkkijonoista. |
-| `assertions.contains_all` | Läpäisee, jos vastaus sisältää jokaisen alimerkkijonon. |
-| `assertions.contains_none` | Läpäisee, jos vastaus ei sisällä mitään näistä alimerkkijonoista. |
-| `save_response_id_as` | Tallentaa vastauksen id:n myöhempää monikertaisuutta varten. |
-| `use_previous_response_id` | Lähettää tämän vuoron ketjutettuna tallennettuun vastaus-id:hen. |
+| `id` | Yksilöllinen vaihetunniste, joka tulostetaan lokiin. |
+| `description` | Ihmisluettava tarkoitus. |
+| `prompt` | Agentille lähetettävä viesti. |
+| `assertions.status` | Odotettu HTTP-tila (oletusarvoisesti 200). |
+| `assertions.contains_any` | Hyväksytään, jos vastaus sisältää jonkin näistä osamerkkijonoista. |
+| `assertions.contains_all` | Hyväksytään, jos vastaus sisältää kaikki osamerkkijonot. |
+| `assertions.contains_none` | Hyväksytään, jos vastaus ei sisällä mitään näistä osamerkkijonoista. |
+| `save_response_id_as` | Tallenna vastauksen tunnus myöhempää monivuoroista vaihetta varten. |
+| `use_previous_response_id` | Lähetä tämä vuoro ketjutettuna tallennettuun vastauksen tunnukseen. |
 
-Tarkastukset ovat kirjainkoon unohtavia alimerkkijonotarkistuksia. Katso
-[toiminnon dokumentaatio](https://github.com/marketplace/actions/ai-smoke-test) täydellisestä skeemasta,
-mukaan lukien Foundryn hallinnoimat keskusteluresurssit.
+Tarkistuksissa etsitään osamerkkijonoja kirjainkoosta riippumatta. Katso
+[toiminnon dokumentaatiosta](https://github.com/marketplace/actions/ai-smoke-test) lisätietoja
+koko skeemasta, mukaan lukien Foundryn hallinnoimat keskusteluresurssit.
 
 ---
 

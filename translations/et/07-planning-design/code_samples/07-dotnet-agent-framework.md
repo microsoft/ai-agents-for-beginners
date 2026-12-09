@@ -1,36 +1,37 @@
-# 🎯 Planeerimine ja disainimustrid Azure OpenAI-ga (Responses API) (.NET)
+# 🎯 Microsoft Foundry (Responses API) planeerimis- ja disainimustrid (.NET)
 
 ## 📋 Õpieesmärgid
 
-See märkmik demonstreerib ettevõtte taseme planeerimis- ja disainimustreid intelligentsete agentide loomiseks, kasutades Microsoft Agent Frameworki .NET-is koos Azure OpenAI (Responses API)-ga. Õpid looma agente, kes suudavad lahendada keerukaid probleeme, planeerida mitmeastmelisi lahendusi ja täita keerukaid töövooge, kasutades .NET ettevõtte funktsioone.
+Selles märkmikus tutvustatakse ettevõttekvaliteediga planeerimis- ja disainimustreid intelligentsete agentide loomiseks, kasutades .NET-is Microsoft Agent Frameworki ja Microsoft Foundryt (Responses API). Õpid looma agente, mis suudavad keerukaid probleeme osadeks jaotada, kavandada mitmeetapilisi lahendusi ning käivitada keerukaid töövooge .NET-i ettevõtetele mõeldud funktsioonide abil.
 
 ## ⚙️ Eeltingimused ja seadistamine
 
+Selle näite agendid töötavad protsessi sees. Mudeli järelduste tegemiseks kutsuvad nad projekti Responses API-t; need pole Foundrys registreeritud agendiversioonid. Lukustatud SDK paketid märgivad mõned Responses- ja tööriistatüübid eksperimentaalseteks; näidetes lubatakse nende diagnostika selgesõnaliselt.
+
 **Arenduskeskkond:**
-- .NET 9.0 SDK või uuem
-- Visual Studio 2022 või VS Code koos C# laiendusega
-- Azure tellimus, millel on Azure OpenAI ressurss ja mudeli juurutus
-- Azure CLI — logi sisse `az login` abil
+- .NET 10 SDK või uuem
+- Visual Studio .NET 10 toega või VS Code koos C# laiendiga
+- Azure'i tellimus Microsoft Foundry projektiga ja Responsesi toega mudelijuurutusega
+- Azure CLI — logi sisse käsuga `az login`
 
 **Nõutavad sõltuvused:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Keskkonna konfiguratsioon (.env fail):**
+**Keskkonna konfigureerimine (.env-fail):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Koodi käivitamine
 
-See õppetund sisaldab .NET ühe faili rakenduse implementatsiooni. Käivitamiseks:
+See õppetund sisaldab .NET Single File Appi teostust. Selle käivitamiseks:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -46,17 +47,17 @@ Või kasuta käsku dotnet run:
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## Koodi implementatsioon
+## Koodi teostus
 
-Täielik implementatsioon on saadaval failis `07-dotnet-agent-framework.cs`, mis demonstreerib:
+Täielik teostus on saadaval failis `07-dotnet-agent-framework.cs`, mis näitab järgmist:
 
-- Keskkonna konfiguratsiooni laadimist DotNetEnv abil
-- Azure OpenAI kliendi seadistamist ja AI agendi loomist, kasutades `GetChatClient().AsAIAgent()`
-- Struktureeritud andmemudelite (Plan ja TravelPlan) määratlemist JSON serialiseerimisega
-- AI agendi loomist struktureeritud väljundiga, kasutades JSON skeemi
-- Planeerimisnõuete täitmist tüübikindlate vastustega
+- Keskkonna konfiguratsiooni laadimine DotNetEnv abil
+- Microsoft Foundry kliendi konfigureerimine ja tehisintellekti agendi loomine, kasutades `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Struktureeritud andmemudelite (Plan ja TravelPlan) määratlemine JSON-i serialiseerimisega
+- Struktureeritud väljundiga tehisintellekti agendi loomine JSON-skeemi abil
+- Planeerimispäringute käivitamine tüübikindlate vastustega
 
-## Põhikontseptsioonid
+## Põhimõisted
 
 ### Struktureeritud planeerimine tüübikindlate mudelitega
 
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON skeem struktureeritud väljundite jaoks
+### JSON-skeem struktureeritud väljundite jaoks
 
-Agent on konfigureeritud tagastama vastuseid, mis vastavad TravelPlan skeemile:
+Agent on konfigureeritud tagastama TravelPlan-skeemile vastavaid vastuseid:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,7 +95,10 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
@@ -103,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Planeerimisagendi juhised
 
-Planeerija saab oma marsruudi juhised `ChatOptions.Instructions` kaudu ja kasutab neid allülesannete määramiseks allpool loetletud agentidele.
+Planeerija saab marsruutimisjuhised `ChatOptions.Instructions` kaudu ja kasutab neid allpool loetletud agentidele alamülesannete määramiseks.
 
-- FlightBooking: lendude broneerimiseks ja lennuinfo andmiseks
-- HotelBooking: hotellide broneerimiseks ja hotelliinfo andmiseks
-- CarRental: autode rentimiseks ja autorendiinfo andmiseks
-- ActivitiesBooking: tegevuste broneerimiseks ja tegevuste info andmiseks
-- DestinationInfo: sihtkohtade info andmiseks
+- FlightBooking: lendude broneerimiseks ja lennuinfo esitamiseks
+- HotelBooking: hotellide broneerimiseks ja hotellide kohta teabe esitamiseks
+- CarRental: autode broneerimiseks ja autorendi kohta teabe esitamiseks
+- ActivitiesBooking: tegevuste broneerimiseks ja tegevuste kohta teabe esitamiseks
+- DestinationInfo: sihtkohtade kohta teabe esitamiseks
 - DefaultAgent: üldiste päringute käsitlemiseks
 
-## Oodatav väljund
+## Eeldatav väljund
 
-Kui käivitad agendi reisi planeerimise päringuga, analüüsib see taotluse ja genereerib struktureeritud plaani sobivate ülesannete määramisega spetsialiseerunud agentidele, vormindatuna JSON-ina, mis vastab TravelPlan skeemile.
+Kui käivitad agendi reisi planeerimise päringuga, analüüsib see päringut ja koostab struktureeritud plaani, määrates ülesanded sobivatele spetsialiseerunud agentidele. Plaan vormindatakse JSON-ina, mis vastab TravelPlan-skeemile.
 
 ---
 

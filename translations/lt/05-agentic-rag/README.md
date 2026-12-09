@@ -1,154 +1,155 @@
-[![Agentic RAG](../../../translated_images/lt/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
+[![Agentinis RAG](../../../translated_images/lt/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
-> _(Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
+> _(Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
 
-# Agentic RAG
+# Agentinis RAG
 
-Ši pamoka suteikia išsamų Agentic Retrieval-Augmented Generation (Agentic RAG) apžvalgą – naują AI paradigmą, kurioje dideli kalbos modeliai (LLM) savarankiškai planuoja savo kitus veiksmus, tuo pačiu traukdami informaciją iš išorinių šaltinių. Skirtingai nei statiniai paieškos-tada-skaitymo modeliai, Agentic RAG apima iteratyvius LLM kvietimus, pertraukiamus įrankių ar funkcijų kvietimais ir struktūrizuotais rezultatais. Sistema vertina rezultatus, tobulina užklausas, jei reikia – iškviečia papildomus įrankius ir tęsia šį ciklą, kol pasiekia patenkinamą sprendimą.
+Šioje pamokoje išsamiai apžvelgiamas agentinis paieška papildytas generavimas (agentinis RAG) – nauja dirbtinio intelekto paradigma, pagal kurią dideli kalbos modeliai (LLM) savarankiškai planuoja tolesnius veiksmus ir ieško informacijos išoriniuose šaltiniuose. Skirtingai nuo statiškų paieškos ir skaitymo modelių, agentinis RAG apima pasikartojančius kreipinius į LLM, įterpiant į juos įrankių arba funkcijų iškvietimus ir struktūrizuotus rezultatus. Sistema įvertina rezultatus, patikslina užklausas, prireikus iškviečia papildomų įrankių ir tęsia šį ciklą, kol pasiekiamas patenkinamas sprendimas.
 
 ## Įvadas
 
-Ši pamoka apims
+Jei norite naudoti [Python užrašinę](./code_samples/05-python-agent-framework.ipynb), atlikite [Foundry užrašinės sąranką](../00-course-setup/README.md#verify-your-setup). Jos žinių bazė yra atmintyje: nereikia nei Azure AI Search tarnybos, nei indekso, nei rakto.
 
-- **Suprasti Agentic RAG:** Sužinokite apie naują AI paradigmą, kurioje dideli kalbos modeliai (LLM) savarankiškai planuoja savo kitus veiksmus, traukdami informaciją iš išorinių duomenų šaltinių.
-- **Įsisavinti Iteratyvų Maker-Checker stilių:** Suprasti iteratyvių LLM kvietimų ciklą, pertraukiamą įrankių ar funkcijų kvietimais ir struktūrizuotais rezultatais, skirtą tikslumo gerinimui ir klaidų užklausose tvarkymui.
-- **Ištirti praktines taikymo sritis:** Nustatyti scenarijus, kuriuose Agentic RAG ypač efektyvus, kaip taisyklių pirmumo aplinkos, sudėtingos duomenų bazės interakcijos ir išplėstiniai darbo procesai.
+Šioje pamokoje:
+
+- **Suprasite agentinį RAG:**  sužinosite apie naują dirbtinio intelekto paradigmą, pagal kurią dideli kalbos modeliai (LLM) savarankiškai planuoja tolesnius veiksmus ir ieško informacijos išoriniuose duomenų šaltiniuose.
+- **Perprasite iteracinį kūrėjo ir tikrintojo modelį:** suprasite pasikartojančių kreipinių į LLM ciklą, įterpiant į jį įrankių arba funkcijų iškvietimus ir struktūrizuotus rezultatus, kuris skirtas tikslumui didinti ir netaisyklingoms užklausoms tvarkyti.
+- **Susipažinsite su praktiniais taikymais:** nustatysite scenarijus, kuriuose agentinis RAG ypač naudingas, pavyzdžiui, aplinkose, kuriose svarbiausia tikslumas, sudėtingai sąveikaujant su duomenų bazėmis ir vykdant ilgai trunkančias darbo eigas.
 
 ## Mokymosi tikslai
 
-Baigę šią pamoką, jūs sugebėsite / suprasite:
+Baigę šią pamoką, žinosite, kaip / suprasite:
 
-- **Agentic RAG supratimas:** Sužinoti apie naują AI paradigmą, kurioje dideli kalbos modeliai (LLM) savarankiškai planuoja savo kitus veiksmus, traukdami informaciją iš išorinių duomenų šaltinių.
-- **Iteratyvus Maker-Checker stilius:** Suprasti iteratyvių LLM kvietimų ciklo koncepciją, pertraukiamą įrankių ar funkcijų kvietimais ir struktūrizuotais rezultatais, skirtą tikslumo gerinimui ir klaidų užklausose tvarkymui.
-- **Mąstymo proceso valdymas:** Suprasti sistemos gebėjimą valdyti savo mąstymo procesą, savarankiškai spręsti, kaip spręsti problemas, nenaudojant iš anksto apibrėžtų kelių.
-- **Darbo eiga:** Suprasti, kaip agentinis modelis savarankiškai nusprendžia gauti rinkos tendencijų ataskaitas, identifikuoti konkurentų duomenis, susieti vidinius pardavimų rodiklius, sintetinti išvadas ir įvertinti strategiją.
-- **Iteratyvūs ciklai, įrankių integracija ir atmintis:** Sužinoti apie sistemos priklausomybę nuo ciklinio sąveikos modelio su būsena ir atmintimi, vengiant kartojimosi ir priimant pagrįstus sprendimus.
-- **Gedimų valdymas ir savikorekcija:** Ištirti sistemos tvirtas savikorekcijos priemones, įskaitant iteracijas ir pakartotinį užklausų siuntimą, diagnostinių įrankių naudojimą bei žmonių priežiūrą.
-- **Agentūros ribos:** Suprasti Agentic RAG apribojimus, sutelkiant dėmesį į srities specifinę autonomiją, infrastruktūros priklausomybę ir apsaugos priemonių laikymąsi.
-- **Praktinės taikymo sritys ir vertė:** Nustatyti scenarijus, kuriuose Agentic RAG išsiskiria, kaip tikslumo pirmumo aplinkos, sudėtingos duomenų bazės interakcijos ir ilgalaikiai darbo procesai.
-- **Valdymas, skaidrumas ir pasitikėjimas:** Sužinoti apie valdymo ir skaidrumo svarbą, įskaitant paaiškinamą mąstymą, šališkumo kontrolę ir žmonių priežiūrą.
+- **Agentinio RAG samprata:** sužinosite apie naują dirbtinio intelekto paradigmą, pagal kurią dideli kalbos modeliai (LLM) savarankiškai planuoja tolesnius veiksmus ir ieško informacijos išoriniuose duomenų šaltiniuose.
+- **Iteracinis kūrėjo ir tikrintojo modelis:** perprasite pasikartojančių kreipinių į LLM ciklo koncepciją, įterpiant į jį įrankių arba funkcijų iškvietimus ir struktūrizuotus rezultatus, kuris skirtas tikslumui didinti ir netaisyklingoms užklausoms tvarkyti.
+- **Samprotavimo proceso valdymas:** suprasite sistemos gebėjimą savarankiškai valdyti samprotavimo procesą ir spręsti, kaip spręsti problemas, nesiremiant iš anksto nustatytais keliais.
+- **Darbo eiga:** suprasite, kaip agentinis modelis savarankiškai nusprendžia gauti rinkos tendencijų ataskaitas, nustatyti konkurentų duomenis, susieti vidinius pardavimo rodiklius, apibendrinti išvadas ir įvertinti strategiją.
+- **Iteraciniai ciklai, įrankių integravimas ir atmintis:** sužinosite apie sistemos naudojamą ciklinės sąveikos modelį ir būsenos bei atminties išsaugojimą tarp žingsnių, kad būtų išvengta pasikartojančių ciklų ir priimami pagrįsti sprendimai.
+- **Klaidų scenarijų tvarkymas ir savikorekcija:** susipažinsite su patikimais sistemos savikorekcijos mechanizmais, įskaitant iteravimą ir pakartotinį užklausų teikimą, diagnostikos įrankių naudojimą ir galimybę pasitelkti žmogaus priežiūrą.
+- **Agentinio veikimo ribos:** suprasite agentinio RAG apribojimus, daugiausia dėmesio skirdami konkrečios srities autonomijai, priklausomybei nuo infrastruktūros ir apsauginių apribojimų laikymuisi.
+- **Praktiniai naudojimo atvejai ir vertė:** nustatysite scenarijus, kuriuose agentinis RAG ypač naudingas, pavyzdžiui, aplinkose, kuriose svarbiausia tikslumas, sudėtingai sąveikaujant su duomenų bazėmis ir vykdant ilgai trunkančias darbo eigas.
+- **Valdymas, skaidrumas ir pasitikėjimas:** sužinosite apie valdymo ir skaidrumo svarbą, įskaitant paaiškinamą samprotavimą, šališkumo kontrolę ir žmogaus priežiūrą.
 
-## Kas yra Agentic RAG?
+## Kas yra agentinis RAG?
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) yra nauja AI paradigma, kurioje dideli kalbos modeliai (LLM) savarankiškai planuoja savo žingsnius, tuo pat metu traukdami informaciją iš išorinių šaltinių. Skirtingai nuo statinių paieškos-tada-skaitymo modelių, Agentic RAG apima iteratyvius LLM kvietimus, pertraukiamus įrankių ar funkcijų kvietimais ir struktūrizuotais rezultatais. Sistema vertina rezultatus, tobulina užklausas, iškviečia papildomus įrankius, jei reikia, ir tęsia šį ciklą tol, kol pasiekia patenkinamą sprendimą. Šis iteratyvus “maker-checker” stilius gerina tikslumą, tvarko klaidingas užklausas ir užtikrina aukštos kokybės rezultatus.
+Agentinis paieška papildytas generavimas (agentinis RAG) – tai nauja dirbtinio intelekto paradigma, pagal kurią dideli kalbos modeliai (LLM) savarankiškai planuoja tolesnius veiksmus ir ieško informacijos išoriniuose šaltiniuose. Skirtingai nuo statiškų paieškos ir skaitymo modelių, agentinis RAG apima pasikartojančius kreipinius į LLM, įterpiant į juos įrankių arba funkcijų iškvietimus ir struktūrizuotus rezultatus. Sistema įvertina rezultatus, patikslina užklausas, prireikus iškviečia papildomų įrankių ir tęsia šį ciklą, kol pasiekiamas patenkinamas sprendimas. Šis iteracinis „kūrėjo ir tikrintojo“ modelis didina tikslumą, padeda tvarkyti netaisyklingas užklausas ir užtikrina aukštos kokybės rezultatus.
 
-Sistema aktyviai valdo savo mąstymo procesą, perrašo nepavykusias užklausas, pasirenka skirtingus paieškos metodus ir integruoja kelis įrankius – tokius kaip vektorinė paieška Azure AI Search, SQL duomenų bazės ar pasirinktinius API, prieš pabaigdama atsakymą. Agentinės sistemos išskirtinumas yra gebėjimas valdyti savo mąstymo procesą. Tradiciniai RAG įgyvendinimai remiasi iš anksto apibrėžtais keliais, o agentinė sistema savarankiškai nustato veiksmų seką pagal rastos informacijos kokybę.
+Sistema aktyviai valdo savo samprotavimo procesą: perrašo nepavykusias užklausas, pasirenka kitus paieškos metodus ir integruoja kelis įrankius, pavyzdžiui, vektorinę paiešką Azure AI Search, SQL duomenų bazes arba pasirinktines API, prieš pateikdama galutinį atsakymą. Agentinę sistemą išskiria jos gebėjimas savarankiškai valdyti samprotavimo procesą. Tradiciniai RAG diegimai remiasi iš anksto nustatytais keliais, o agentinė sistema savarankiškai nustato veiksmų seką pagal rastos informacijos kokybę.
 
-## Agentic Retrieval-Augmented Generation (Agentic RAG) apibrėžimas
+## Agentinio paieška papildyto generavimo (agentinio RAG) apibrėžimas
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) yra nauja AI kūrimo paradigma, kurioje LLM ne tik traukia informaciją iš išorinių duomenų šaltinių, bet ir savarankiškai planuoja savo kitus veiksmus. Skirtingai nuo statinių paieškos-tada-skaitymo modelių ar kruopščiai suplanuotų užklausų sekų, Agentic RAG apima iteratyvių LLM kvietimų ciklą, pertraukiamą įrankių ar funkcijų kvietimais bei struktūrizuotais rezultatais. Kiekviename žingsnyje sistema įvertina gautus rezultatus, nusprendžia, ar reikalinga tobulinti užklausas, iškviečia papildomus įrankius, jei reikia, ir tęsia šį ciklą, kol pasiekia patenkinamą sprendimą.
+Agentinis paieška papildytas generavimas (agentinis RAG) – tai nauja dirbtinio intelekto kūrimo paradigma, pagal kurią LLM ne tik ieško informacijos išoriniuose duomenų šaltiniuose, bet ir savarankiškai planuoja tolesnius veiksmus. Skirtingai nuo statiškų paieškos ir skaitymo modelių ar kruopščiai suprogramuotų raginimų sekų, agentinis RAG apima pasikartojančių kreipinių į LLM ciklą, įterpiant į jį įrankių arba funkcijų iškvietimus ir struktūrizuotus rezultatus. Kiekviename žingsnyje sistema įvertina gautus rezultatus, nusprendžia, ar reikia patikslinti užklausas, prireikus iškviečia papildomų įrankių ir tęsia šį ciklą, kol pasiekia patenkinamą sprendimą.
 
-Šis iteratyvus “maker-checker” veikimo stilius skirtas gerinti tikslumą, tvarkyti klaidingas užklausas į struktūrizuotas duomenų bazes (pvz., NL2SQL) ir užtikrinti subalansuotus, aukštos kokybės rezultatus. Vietoj to, kad remtųsi vien tik kruopščiai sukurtomis užklausų grandinėmis, sistema aktyviai valdo savo mąstymo procesą. Ji gali perrašyti nepavykusias užklausas, pasirinkti kitus paieškos metodus ir integruoti kelis įrankius – tokius kaip vektorinė paieška Azure AI Search, SQL duomenų bazės ar pasirinktinius API – prieš galutinai pateikdama atsakymą. Tai pašalina pernelyg sudėtingų sąrankos sistemų poreikį. Vietoje to, paprastas “LLM kvietimas → įrankio naudojimas → LLM kvietimas → …” ciklas gali duoti pažangius ir gerai pagrįstus rezultatus.
+Šis iteracinis „kūrėjo ir tikrintojo“ veikimo modelis skirtas tikslumui didinti, netaisyklingoms užklausoms į struktūrines duomenų bazes (pvz., NL2SQL) tvarkyti ir subalansuotiems, aukštos kokybės rezultatams užtikrinti. Užuot pasikliovusi vien kruopščiai sukurtais raginimų grandiniais, sistema aktyviai valdo savo samprotavimo procesą. Ji gali perrašyti nepavykusias užklausas, pasirinkti kitus paieškos metodus ir integruoti kelis įrankius, pavyzdžiui, vektorinę paiešką Azure AI Search, SQL duomenų bazes arba pasirinktines API, prieš pateikdama galutinį atsakymą. Taip nebereikia pernelyg sudėtingų orkestravimo sistemų. Vietoj jų palyginti paprastas ciklas „LLM kreipinys → įrankio naudojimas → LLM kreipinys → …“ gali pateikti sudėtingus ir patikimais pagrindais paremtus rezultatus.
 
-![Agentic RAG Core Loop](../../../translated_images/lt/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+![Pagrindinis agentinio RAG ciklas](../../../translated_images/lt/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-## Mąstymo proceso valdymas
+## Samprotavimo proceso valdymas
 
-Unikali savybė, daranti sistemą „agentine“, yra jos gebėjimas valdyti savo mąstymo procesą. Tradiciniai RAG įgyvendinimai dažnai priklauso nuo žmonių, iš anksto apibrėžiančių modelio veiksmų seką: mąstymo grandinę, kuri nurodo, ką ir kada traukti.
-Tačiau kai sistema iš tikrųjų yra agentinė, ji viduje savarankiškai nusprendžia, kaip spręsti problemą. Ji ne tik vykdo scenarijų, bet savarankiškai nustato tavo žingsnių seką pagal rastos informacijos kokybę.
-Pavyzdžiui, jei jos prašoma sukurti produkto paleidimo strategiją, ji neapsiriboja vien tik užklausa, kurioje aprašomas visas tyrimo ir sprendimų priėmimo procesas. Vietoje to agentinis modelis savarankiškai nusprendžia:
+Agentinę sistemą išskiria gebėjimas savarankiškai valdyti savo samprotavimo procesą. Tradiciniai RAG diegimai dažnai priklauso nuo žmonių, iš anksto nustatančių modelio veiksmų kelią: samprotavimo grandinę, kurioje nurodoma, ko ir kada ieškoti.
+Tačiau tikrai agentinė sistema pati nusprendžia, kaip spręsti problemą. Ji ne tik vykdo scenarijų, bet ir savarankiškai nustato veiksmų seką pagal rastos informacijos kokybę.
+Pavyzdžiui, paprašyta sukurti produkto pristatymo strategiją, ji nepasikliauja vien raginimu, kuriame išdėstyta visa tyrimo ir sprendimų priėmimo darbo eiga. Vietoj to agentinis modelis savarankiškai nusprendžia:
 
-1. Gautis dabartines rinkos tendencijų ataskaitas naudojant Bing Web Grounding
-2. Identifikuoti aktualius konkurentų duomenis naudojant Azure AI Search.
-3. Susieti istorinius vidinius pardavimų rodiklius, naudodamas Azure SQL duomenų bazę.
-4. Sintetinti išvadas į vieningą strategiją, kurią organizuoja Azure OpenAI Service.
-5. Įvertinti strategiją dėl spragų ar neatitikimų ir, jei reikia, atlikti dar vieną paieškos etapą.
-Visi šie žingsniai – užklausų tobulinimas, šaltinių pasirinkimas, iteravimas tol, kol modelis „džiaugiasi“ atsakymu – yra modelio sprendžiami, o ne iš anksto žmogaus užrašyti.
+1. Gauti dabartinių rinkos tendencijų ataskaitas naudojant Bing Web Grounding
+2. Nustatyti svarbius konkurentų duomenis naudojant Azure AI Search.
+3.	Susieti istorinius vidinius pardavimo rodiklius naudojant Azure SQL Database.
+4. Apibendrinti išvadas į vientisą strategiją, orkestruojamą per Azure OpenAI Service.
+5.	Įvertinti strategiją, ar joje nėra spragų ar prieštaravimų, ir prireikus pradėti kitą paieškos etapą.
+Visus šiuos veiksmus – užklausų tikslinimą, šaltinių pasirinkimą ir kartojimą, kol atsakymas bus „tinkamas“ – nustato modelis, o ne iš anksto scenarijų sukūręs žmogus.
 
-## Iteratyvūs ciklai, įrankių integracija ir atmintis
+## Iteraciniai ciklai, įrankių integravimas ir atmintis
 
-![Tool Integration Architecture](../../../translated_images/lt/tool-integration.0f569710b5c17c10.webp)
+![Įrankių integravimo architektūra](../../../translated_images/lt/tool-integration.0f569710b5c17c10.webp)
 
-Agentinė sistema remiasi cikline sąveikos schema:
+Agentinė sistema remiasi cikline sąveika:
 
-- **Pradinis kvietimas:** Naudotojo tikslas (naudotojo užklausa) pateikiamas LLM.
-- **Įrankių iškvietimas:** Jei modelis nustato trūkstamą informaciją ar neaiškias instrukcijas, jis pasirenka įrankį arba paieškos metodą – pvz., vektorinės duomenų bazės užklausą (pvz., Azure AI Search hibridinę paiešką per privačius duomenis) arba struktūrizuotą SQL užklausą – kad surinktų daugiau konteksto.
-- **Vertinimas ir tobulinimas:** Peržiūrėjęs gautus duomenis modelis nusprendžia, ar informacijos pakanka. Jei ne, jis tobulina užklausą, bando kitą įrankį arba keičia požiūrį.
-- **Kartojimas, kol patenkinama:** Šis ciklas tęsiasi tol, kol modelis nustato, kad turi pakankamai aiškumo ir įrodymų galutiniam, gerai pagrįstam atsakymui pateikti.
-- **Atmintis ir būsena:** Kadangi sistema palaiko būseną ir atmintį žingsnių metu, ji gali prisiminti ankstesnius bandymus ir jų rezultatus, vengdama pasikartojančių ciklų ir priimdama pagrįstus sprendimus, vykdydama užduotį.
+- **Pradinis kreipinys:** naudotojo tikslas (t. y. naudotojo raginimas) pateikiamas LLM.
+- **Įrankio iškvietimas:** jei modelis nustato, kad trūksta informacijos arba instrukcijos dviprasmiškos, jis pasirenka įrankį arba paieškos metodą, pavyzdžiui, užklausą vektorių duomenų bazėje (pvz., Azure AI Search hibridinę privačių duomenų paiešką) arba struktūrizuotą SQL užklausą, kad surinktų daugiau konteksto.
+- **Vertinimas ir tikslinimas:** peržiūrėjęs grąžintus duomenis, modelis nusprendžia, ar informacijos pakanka. Jei ne, jis patikslina užklausą, išbando kitą įrankį arba pakoreguoja savo metodą.
+- **Kartojimas, kol bus patenkintas:** ciklas tęsiamas tol, kol modelis nusprendžia, kad turi pakankamai aiškumo ir įrodymų galutiniam, gerai pagrįstam atsakymui pateikti.
+- **Atmintis ir būsena:** kadangi sistema išsaugo būseną ir atmintį tarp žingsnių, ji gali prisiminti ankstesnius bandymus ir jų rezultatus, išvengti pasikartojančių ciklų ir priimti labiau pagrįstus sprendimus tęsdama darbą.
 
-Bėgant laikui tai sukuria nuolatinio supratimo jausmą, leidžiant modeliui naviguoti sudėtingas, daugžingsnes užduotis be nuolatinės žmogaus intervencijos ar užklausos pertvarkymo.
+Ilgainiui tai sukuria besivystančio supratimo įspūdį ir leidžia modeliui atlikti sudėtingas, kelių žingsnių užduotis, nereikalaujant, kad žmogus nuolat įsikištų ar keistų raginimą.
 
-## Gedimų valdymas ir savikorekcija
+## Klaidų scenarijų tvarkymas ir savikorekcija
 
-Agentic RAG autonomija taip pat apima tvirtas savikorekcijos mechanizmus. Kai sistema susiduria su aklavietėmis – pavyzdžiui, grąžina nereikšmingus dokumentus arba gauna klaidingas užklausas – ji gali:
+Agentinio RAG autonomija taip pat apima patikimus savikorekcijos mechanizmus. Patekęs į aklavietę, pavyzdžiui, gavęs nesusijusių dokumentų arba susidūręs su netaisyklingomis užklausomis, modelis gali:
 
-- **Iteruoti ir pakartotinai užklausti:** Vietoje žemos vertės atsakymų modelis bando naujas paieškos strategijas, perrašo duomenų bazės užklausas arba ieško alternatyvių duomenų rinkinių.
-- **Naudoti diagnostinius įrankius:** Sistema gali iškviesti papildomas funkcijas, skirtas padėti tikrinti mąstymo žingsnius arba patvirtinti surinktų duomenų teisingumą. Įrankiai, tokie kaip Azure AI Tracing, bus svarbūs užtikrinant tvirtą stebimą priežiūrą ir monitoringo galimybes.
-- **Pasileisti žmogaus priežiūrą:** Aukštos svarbos arba kartojančiai nesėkmingose situacijose modelis gali pažymėti neaiškumą ir prašyti žmogaus nurodymų. Kai žmogus pateikia korekcinį grįžtamąjį ryšį, modelis gali įtraukti šią pamoką į savo veikimą ateityje.
+- **Kartoti ir pateikti užklausą iš naujo:** užuot pateikęs menkavertį atsakymą, modelis išbando naujas paieškos strategijas, perrašo duomenų bazės užklausas arba ieško alternatyviuose duomenų rinkiniuose.
+- **Naudoti diagnostikos įrankius:** sistema gali iškviesti papildomų funkcijų, skirtų padėti derinti samprotavimo žingsnius arba patvirtinti gautų duomenų tikslumą. Tokie įrankiai kaip Azure AI Tracing bus svarbūs, norint užtikrinti patikimą stebimumą ir stebėseną.
+- **Pasitelkti žmogaus priežiūrą:** didelės rizikos arba pakartotinai nesėkmingais atvejais modelis gali pažymėti neapibrėžtumą ir paprašyti žmogaus pagalbos. Žmogui pateikus korekcinių pastabų, modelis gali į jas atsižvelgti ateityje.
 
-Šis iteratyvus ir dinamiškas požiūris leidžia modeliui nuolat tobulėti, užtikrindamas, kad tai nėra vienkartinis sprendimas, bet sistema, mokanti iš savo klaidų per sesiją.
+Šis iteracinis ir dinamiškas metodas leidžia modeliui nuolat tobulėti, todėl jis nėra vienkartinio atsakymo sistema – ji gali mokytis iš savo klaidų per konkrečią sesiją.
 
-![Self Correction Mechanism](../../../translated_images/lt/self-correction.da87f3783b7f174b.webp)
+![Savikorekcijos mechanizmas](../../../translated_images/lt/self-correction.da87f3783b7f174b.webp)
 
-## Agentūros ribos
+## Agentinio veikimo ribos
 
-Nepaisant savarankiškumo užduotyje, Agentic RAG nėra analogiškas Dirbtiniam Bendrajam Intelektui. Jo „agentinės“ galimybės ribojasi įrankiais, duomenų šaltiniais ir politika, kurias teikia žmonių kūrėjai. Sistema negali sugalvoti savo įrankių ar išeiti už nustatytų sričių ribų. Vietoje to, ji puikiai organizuoja turimus išteklius dinamiškai.
-Pagrindiniai skirtumai nuo pažangesnių AI formų yra:
+Nors agentinis RAG gali veikti savarankiškai vykdydamas užduotį, jis neprilygsta dirbtiniam bendram intelektui. Jo „agentinės“ galimybės apsiriboja žmogaus kūrėjų pateiktais įrankiais, duomenų šaltiniais ir strategijomis. Jis negali sukurti savo įrankių ar peržengti nustatytų srities ribų. Tačiau jis puikiai geba dinamiškai koordinuoti turimus išteklius.
+Pagrindiniai skirtumai nuo pažangesnių dirbtinio intelekto formų:
 
-1. **Srities specializuotas savarankiškumas:** Agentic RAG sistemos koncentruojasi į naudotojo apibrėžtų tikslų pasiekimą žinomoje srityje, naudojant strategijas, tokias kaip užklausų perrašymas ar įrankių pasirinkimas tikslui gerinti.
-2. **Priklausomybė nuo infrastruktūros:** Sistemos galimybės priklauso nuo kūrėjų integruotų įrankių ir duomenų. Ji negali peržengti šių ribų be žmogaus intervencijos.
-3. **Pagarba taisyklių riboms:** Etikos gairės, atitikties taisyklės ir verslo politika išlieka labai svarbios. Agenčio laisvė visada yra ribojama saugumo priemonių ir priežiūros mechanizmų (tikimės?).
+1. **Konkrečios srities autonomija:** agentinės RAG sistemos siekia naudotojo nustatytų tikslų žinomoje srityje ir taiko tokias strategijas kaip užklausų perrašymas arba įrankių pasirinkimas, kad pagerintų rezultatus.
+2. **Priklausomybė nuo infrastruktūros:** sistemos galimybės priklauso nuo kūrėjų integruotų įrankių ir duomenų. Be žmogaus įsikišimo ji negali peržengti šių ribų.
+3. **Apsauginių apribojimų laikymasis:** etikos gairės, atitikties taisyklės ir verslo strategijos išlieka labai svarbios. Agento laisvę visuomet riboja saugos priemonės ir priežiūros mechanizmai (tikiuosi?)
 
-## Praktinės taikymo sritys ir vertė
+## Praktiniai naudojimo atvejai ir vertė
 
-Agentic RAG ypač vertingas scenarijuose, kuriems reikalingas iteratyvus tobulinimas ir tikslumas:
+Agentinis RAG ypač naudingas scenarijuose, kuriems reikia iteracinio tikslinimo ir tikslumo:
 
-1. **Tikslumo pirmumo aplinkos:** Atitikties patikrinimuose, reguliavimo analizėje ar teisės tyrimuose agentinis modelis gali pakartotinai tikrinti faktus, konsultuotis su keliais šaltiniais ir perrašinėti užklausas, kol pateikia kruopščiai patikrintą atsakymą.
-2. **Sudėtingos duomenų bazės interakcijos:** Dirbant su struktūrizuotais duomenimis, kur užklausos dažnai nepavyksta arba jas reikia koreguoti, sistema gali savarankiškai tikslinti užklausas naudodama Azure SQL arba Microsoft Fabric OneLake, užtikrindama, kad galutinis rezultatas atitinka naudotojo tikslą.
-3. **Išplėstiniai darbo procesai:** Ilgesnės sesijos gali vystytis, kai atsiranda naujos informacijos. Agentic RAG nuolat įtraukia naujus duomenis, keičia strategijas, kai mokosi daugiau apie problemos sritį.
+1. **Aplinkos, kuriose svarbiausia tikslumas:** atliekant atitikties patikras, reguliavimo analizę ar teisinius tyrimus, agentinis modelis gali pakartotinai tikrinti faktus, konsultuotis su keliais šaltiniais ir perrašyti užklausas, kol pateiks išsamiai patikrintą atsakymą.
+2. **Sudėtinga sąveika su duomenų bazėmis:** dirbdama su struktūriniais duomenimis, kurių užklausos dažnai gali nepavykti arba jas reikia koreguoti, sistema gali savarankiškai tikslinti užklausas naudodama Azure SQL arba Microsoft Fabric OneLake ir užtikrinti, kad galutiniai paieškos rezultatai atitiktų naudotojo ketinimus.
+3. **Ilgai trunkančios darbo eigos:** ilgų sesijų eiga gali keistis atsirandant naujai informacijai. Agentinis RAG gali nuolat įtraukti naujus duomenis ir keisti strategijas, kai sužino daugiau apie nagrinėjamą problemą.
 
 ## Valdymas, skaidrumas ir pasitikėjimas
 
-Kadangi šios sistemos tampa vis savarankiškesnės savo mąstyme, valdymas ir skaidrumas yra labai svarbūs:
+Šioms sistemoms tampant vis savarankiškesnėms samprotaujant, valdymas ir skaidrumas yra itin svarbūs:
 
-- **Paaiškinamas mąstymas:** Modelis gali pateikti audito kelią, nurodydamas, kokias užklausas jis atliko, kokius šaltinius konsultavosi ir kokius mąstymo žingsnius atliko, kad pasiektų išvadą. Įrankiai, tokie kaip Azure AI Content Safety ir Azure AI Tracing / GenAIOps, padeda palaikyti skaidrumą ir mažinti rizikas.
-- **Šališkumo kontrolė ir subalansuota paieška:** Kūrėjai gali reguliuoti paieškos strategijas, kad būtų užtikrintas subalansuotų, reprezentatyvių duomenų šaltinių svarstymas, taip pat reguliariai tikrinti rezultatus, siekiant aptikti šališkumą ar iškreiptas tendencijas, naudojant pasirinktuosius modelius pažangiems duomenų mokslo organizacijoms, naudojančioms Azure Machine Learning.
-- **Žmonių priežiūra ir atitiktis:** Jautriems uždaviniams būtina žmogaus apžvalga. Agentic RAG nepakeičia žmogaus sprendimo aukštos svarbos situacijose – jis jį papildo, pateikdamas kruopštų patikrintų variantų.
+- **Paaiškinamas samprotavimas:** modelis gali pateikti audito seką, kurioje nurodytos jo pateiktos užklausos, šaltiniai, kuriais jis rėmėsi, ir samprotavimo žingsniai, kuriais remdamasis padarė išvadą. Tokie įrankiai kaip Azure AI Content Safety ir Azure AI Tracing / GenAIOps gali padėti užtikrinti skaidrumą ir sumažinti riziką.
+- **Šališkumo kontrolė ir subalansuota paieška:** kūrėjai gali koreguoti paieškos strategijas, kad būtų atsižvelgiama į subalansuotus, reprezentatyvius duomenų šaltinius, ir reguliariai tikrinti rezultatus, kad aptiktų šališkumą ar iškreiptus dėsningumus, naudodami pasirinktinius modelius, skirtus pažangias duomenų mokslo funkcijas naudojančioms organizacijoms su Azure Machine Learning.
+- **Žmogaus priežiūra ir atitiktis:** atliekant jautrias užduotis, žmogaus peržiūra išlieka būtina. Agentinis RAG nepakeičia žmogaus sprendimo priimant didelės rizikos sprendimus – jis jį papildo pateikdamas kruopščiau patikrintas galimybes.
 
-Turėti įrankius, kurie suteikia aiškią veiksmų įrašo seką, yra esminis dalykas. Be jų, daugžingsnio proceso derinimas gali būti labai sudėtingas. Žr. šį Literal AI pavyzdį (įmonės, kuri sukūrė Chainlit) apie Agentų vykdymą:
+Būtina turėti įrankius, kurie aiškiai registruoja veiksmus. Be jų kelių žingsnių procesą derinti gali būti labai sunku. Toliau pateikiamas įmonės Literal AI (kuri sukūrė Chainlit) agento vykdymo pavyzdys:
 
 ![AgentRunExample](../../../translated_images/lt/AgentRunExample.471a94bc40cbdc0c.webp)
 
 ## Išvada
 
-Agentic RAG reiškia natūralią evoliuciją, kaip AI sistemos tvarko sudėtingas, duomenų intensyvumo užduotis. Priimdama ciklinio sąveikos modelio principą, savarankiškai pasirinkdama įrankius ir iteratyviai tobulindama užklausas, kol pasiekia aukštos kokybės rezultatą, sistema žengia už statinio užklausų vykdymo ribų į labiau adaptyvų, kontekstu pagrįstą sprendimų priėmėją. Nors vis dar ribojamą žmogaus apibrėžtų infrastruktūrų ir etikos gairių, šios agentinės galimybės leidžia sukurti turtingesnę, dinamiškesnę ir galiausiai naudingesnę AI sąveiką tiek įmonėms, tiek galutiniams vartotojams.
+Agentinis RAG yra natūrali dirbtinio intelekto sistemų, skirtų sudėtingoms, daug duomenų reikalaujančioms užduotims atlikti, raida. Taikydama ciklinės sąveikos modelį, savarankiškai pasirinkdama įrankius ir tikslindama užklausas, kol pasiekiamas aukštos kokybės rezultatas, sistema peržengia statiško raginimų vykdymo ribas ir tampa adaptyvesne, kontekstą suprantančia sprendimų priėmimo sistema. Nors jos galimybes vis dar riboja žmogaus nustatyta infrastruktūra ir etikos gairės, agentinės funkcijos suteikia įmonėms ir galutiniams naudotojams galimybę naudotis įvairesne, dinamiškesne ir galiausiai naudingesne dirbtinio intelekto sąveika.
 
-### Turite daugiau klausimų apie Agentic RAG?
+### Turite daugiau klausimų apie agentinį RAG?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ir susipažinkite su kitais besimokančiais, dalyvaukite konsultacijose ir gaukite atsakymus į klausimus apie savo AI agentus.
+Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), susipažinkite su kitais besimokančiaisiais, dalyvaukite konsultacijų valandomis ir gaukite atsakymus į klausimus apie dirbtinio intelekto agentus.
 
 ## Papildomi ištekliai
 
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Agentinės Retrieval-Augmented Generation (RAG) įgyvendinimas su Azure OpenAI Service: sužinokite, kaip naudoti savo duomenis su Azure OpenAI Service. Šis Microsoft Learn modulis suteikia išsamų vadovą apie RAG įgyvendinimą</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Generatyvivės AI taikomųjų programų vertinimas su Microsoft Foundry: straipsnyje aptariamas modelių vertinimas ir palyginimas su viešai prieinamais duomenų rinkiniais, įskaitant Agentic AI taikymus ir RAG architektūras</a>
-- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Kas yra Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: išsamus vadovas apie agentais pagrįstą Retrieval-Augmented Generation – Naujienos iš generation RAG</a>
-
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentinis RAG: pagreitinkite savo RAG naudodami užklausų pertvarkymą ir savęs užklausimą! Hugging Face atvirojo kodo AI receptų knyga</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Agentinių sluoksnių pridėjimas prie RAG</a>
-- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Žinių Asistentų ateitis: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Kaip sukurti agentinius RAG sistemus</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Kaip naudoti Microsoft Foundry Agent Service, kad mastelizuotumėte savo AI agentus</a>
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Paieška papildyto generavimo (RAG) įgyvendinimas naudojant Azure OpenAI Service: sužinokite, kaip naudoti savo duomenis su Azure OpenAI Service. Šiame Microsoft Learn modulyje pateikiamas išsamus RAG įgyvendinimo vadovas</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Vertinimas ir stebimumas Microsoft Foundry</a>
+- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Kas yra agentinis RAG | Weaviate</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentinis RAG: išsamus vadovas apie agentais pagrįstą paieška papildytą generavimą – RAG kartos naujienos</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentinis RAG: paspartinkite savo RAG naudodami užklausų performulavimą ir savarankiškas užklausas! „Hugging Face“ atvirojo kodo DI receptų knyga</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Agentinių sluoksnių įtraukimas į RAG</a>
+- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Žinių asistentų ateitis: Jerry Liu</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Kaip kurti agentines RAG sistemas</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Kaip naudojant „Microsoft Foundry Agent Service“ plėsti savo DI agentų mastą</a>
 
 ### Akademiniai straipsniai
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iteratyvus tobulinimas su savistabos grįžtamuoju ryšiu</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Kalbos agentai su žodžiu pagrįstu stiprinamuoju mokymusi</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Didieji kalbos modeliai gali savikoreguotis naudodami įrankiais pagrįstą kritikos metodą</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentinė ieškomoji generacija: apžvalga apie agentinį RAG</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Savęs tobulinimas: iteratyvus tobulinimas naudojant grįžtamąjį ryšį iš savęs</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Refleksija: kalbos agentai, taikantys žodinį mokymąsi pastiprinimu</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: didieji kalbos modeliai gali patys taisyti klaidas, pasitelkdami interaktyvų kritikavimą su įrankiais</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentinis generavimas, papildytas paieška: agentinio RAG apžvalga</a>
 
-## Šio agento dūmų testavimas (pasirinktinai)
+## Šio agento pirminis patikrinimas (nebūtina)
 
-Kai išmoksite diegti agentus [16 pamokoje](../16-deploying-scalable-agents/README.md), galite atlikti šioje pamokoje aptariamo `TravelRAGAgent` dūmų testą — patikrinti, ar jo atsakymai lieka pagrįsti žinių baze — naudodami [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Peržiūrėkite [`tests/README.md`](../tests/README.md), kaip jį paleisti.
+Išmokę diegti agentus [16 pamokoje](../16-deploying-scalable-agents/README.md), galite atlikti šios pamokos `TravelRAGAgent` pirminį patikrinimą — patikrinti, ar jo atsakymai tebėra pagrįsti žinių baze, — naudodami [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Kaip tai paleisti, žr. [`tests/README.md`](../tests/README.md).
 
 ## Ankstesnė pamoka
 
-[Įrankių naudojimo dizaino šablonas](../04-tool-use/README.md)
+[Įrankių naudojimo projektavimo šablonas](../04-tool-use/README.md)
 
-## Kitas pamoka
+## Kita pamoka
 
-[Patikimų AI agentų kūrimas](../06-building-trustworthy-agents/README.md)
+[Patikimų DI agentų kūrimas](../06-building-trustworthy-agents/README.md)
 
 ---
 

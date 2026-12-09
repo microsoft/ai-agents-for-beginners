@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/pt-PT/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Padrão de Design de Planeamento](../../../translated_images/pt-PT/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Clique na imagem acima para assistir ao vídeo desta aula)_
+> _(Clique na imagem acima para ver o vídeo desta lição)_
 
-# Planeamento de Design
+# Design de Planeamento
 
 ## Introdução
 
-Esta aula irá abordar
+Esta lição irá abordar
 
-* Definir um objetivo geral claro e decompor uma tarefa complexa em tarefas geríveis.
-* Aproveitar a saída estruturada para respostas mais fiáveis e legíveis por máquina.
-* Aplicar uma abordagem orientada a eventos para lidar com tarefas dinâmicas e entradas inesperadas.
+* Definir um objetivo global claro e dividir uma tarefa complexa em tarefas geríveis.
+* Tirar partido de resultados estruturados para obter respostas mais fiáveis e legíveis por máquina.
+* Aplicar uma abordagem orientada por eventos para lidar com tarefas dinâmicas e entradas inesperadas.
 
 ## Objetivos de Aprendizagem
 
-Após concluir esta aula, irá compreender:
+Após concluir esta lição, terá conhecimentos sobre como:
 
-* Identificar e definir um objetivo global para um agente de IA, garantindo que sabe claramente o que precisa ser alcançado.
+* Identificar e definir um objetivo global para um agente de IA, garantindo que este sabe claramente o que precisa de alcançar.
 * Decompor uma tarefa complexa em subtarefas geríveis e organizá-las numa sequência lógica.
-* Equipar agentes com as ferramentas certas (por ex., ferramentas de pesquisa ou análise de dados), decidir quando e como são usadas, e lidar com situações inesperadas que surgem.
-* Avaliar os resultados das subtarefas, medir o desempenho e iterar nas ações para melhorar o resultado final.
+* Equipar os agentes com as ferramentas adequadas (por exemplo, ferramentas de pesquisa ou de análise de dados), decidir quando e como são utilizadas e lidar com situações inesperadas.
+* Avaliar os resultados das subtarefas, medir o desempenho e iterar sobre as ações para melhorar o resultado final.
 
-## Definir o Objetivo Geral e Decompor uma Tarefa
+## Definir o Objetivo Global e Dividir uma Tarefa
 
-![Defining Goals and Tasks](../../../translated_images/pt-PT/defining-goals-tasks.d70439e19e37c47a.webp)
+![Definir Objetivos e Tarefas](../../../translated_images/pt-PT/defining-goals-tasks.d70439e19e37c47a.webp)
 
-A maioria das tarefas do mundo real é demasiado complexa para ser abordada num único passo. Um agente de IA necessita de um objetivo conciso para guiar o seu planeamento e ações. Por exemplo, considere o objetivo:
+A maioria das tarefas do mundo real é demasiado complexa para ser abordada num único passo. Um agente de IA precisa de um objetivo conciso para orientar o seu planeamento e as suas ações. Por exemplo, considere o objetivo:
 
-    "Gerar um itinerário de viagem de 3 dias."
+    "Generate a 3-day travel itinerary."
 
-Embora seja simples de enunciar, ainda precisa de refinamento. Quanto mais claro for o objetivo, melhor o agente (e quaisquer colaboradores humanos) podem focar-se em alcançar o resultado correto, como criar um itinerário abrangente com opções de voos, recomendações de hotéis e sugestões de atividades.
+Embora seja simples de enunciar, ainda precisa de ser aperfeiçoado. Quanto mais claro for o objetivo, melhor o agente (e quaisquer colaboradores humanos) se poderá concentrar em alcançar o resultado certo, como criar um itinerário abrangente com opções de voos, recomendações de hotéis e sugestões de atividades.
 
 ### Decomposição de Tarefas
 
-Tarefas grandes ou complexas tornam-se mais geríveis quando divididas em subtarefas menores, orientadas por objetivos.
-Para o exemplo do itinerário de viagem, pode decompor o objetivo em:
+As tarefas grandes ou complexas tornam-se mais geríveis quando são divididas em subtarefas mais pequenas e orientadas para objetivos.
+Para o exemplo do itinerário de viagem, poderia decompor o objetivo em:
 
-* Reserva de Voos
-* Reserva de Hotéis
-* Aluguer de Carros
+* Reserva de voos
+* Reserva de hotel
+* Aluguer de automóvel
 * Personalização
 
-Cada subtarefa pode depois ser tratada por agentes ou processos dedicados. Um agente pode especializar-se em procurar as melhores ofertas de voos, outro foca-se nas reservas de hotéis, e assim sucessivamente. Um agente coordenador ou “a jusante” pode então compilar estes resultados num itinerário coeso para o utilizador final.
+Cada subtarefa pode então ser tratada por agentes ou processos dedicados. Um agente poderá especializar-se na pesquisa das melhores ofertas de voos, outro poderá concentrar-se nas reservas de hotéis, e assim sucessivamente. Um agente coordenador ou «a jusante» poderá então reunir estes resultados num itinerário coeso para o utilizador final.
 
-Esta abordagem modular permite igualmente melhorias incrementais. Por exemplo, pode adicionar agentes especializados para Recomendações Alimentares ou Sugestões de Atividades Locais e refinar o itinerário ao longo do tempo.
+Esta abordagem modular também permite melhorias incrementais. Por exemplo, poderia adicionar agentes especializados em recomendações de restaurantes ou sugestões de atividades locais e aperfeiçoar o itinerário ao longo do tempo.
 
-### Saída estruturada
+### Resultados estruturados
 
-Os Modelos de Linguagem Grande (LLMs) podem gerar uma saída estruturada (ex. JSON) que é mais fácil para agentes ou serviços subsequentes analisarem e processarem. Isso é especialmente útil num contexto de multi-agente, onde podemos executar estas tarefas após receber a saída do planeamento.
+Os Grandes Modelos de Linguagem (LLM) podem gerar resultados estruturados (por exemplo, JSON) que são mais fáceis de analisar e processar por agentes ou serviços a jusante. Isto é especialmente útil num contexto multiagente, no qual podemos executar estas tarefas após receber o resultado do planeamento.
 
-O seguinte trecho de Python demonstra um agente de planeamento simples a decompor um objetivo em subtarefas e gerar um plano estruturado:
+O seguinte excerto de Python demonstra um agente de planeamento simples que decompõe um objetivo em subtarefas e gera um plano estruturado:
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Modelo de Subtarefa de Viagem
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # queremos atribuir a tarefa ao agente
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# Definir a mensagem do utilizador
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,16 +111,16 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Agente de Planeamento com Orquestração Multi-Agente
+### Agente de Planeamento com Orquestração Multiagente
 
-Neste exemplo, um Agente Roteador Semântico recebe um pedido do utilizador (ex., "Preciso de um plano de hotel para a minha viagem.").
+Neste exemplo, um Agente de Encaminhamento Semântico recebe um pedido do utilizador (por exemplo, «Preciso de um plano de alojamento para a minha viagem.»).
 
-O planeador então:
+O planeador:
 
-* Recebe o Plano de Hotel: O planeador pega na mensagem do utilizador e, com base num prompt de sistema (incluindo detalhes dos agentes disponíveis), gera um plano de viagem estruturado.
-* Lista os Agentes e as Suas Ferramentas: O registo de agentes contém uma lista de agentes (ex., para voos, hotéis, aluguer de carros, e atividades) juntamente com as funções ou ferramentas que oferecem.
-* Encaminha o Plano para os Agentes Respetivos: Dependendo do número de subtarefas, o planeador envia a mensagem diretamente a um agente dedicado (para cenários de tarefa única) ou coordena via um gestor de chat de grupo para colaboração multi-agente.
-* Resume o Resultado: Finalmente, o planeador resume o plano gerado para clarificação.
+* Recebe o plano de alojamento: o planeador recebe a mensagem do utilizador e, com base num pedido de sistema (que inclui os detalhes dos agentes disponíveis), gera um plano de viagem estruturado.
+* Lista os agentes e as respetivas ferramentas: o registo de agentes contém uma lista de agentes (por exemplo, para voos, hotéis, aluguer de automóveis e atividades), juntamente com as funções ou ferramentas que disponibilizam.
+* Encaminha o plano para os agentes correspondentes: consoante o número de subtarefas, o planeador envia a mensagem diretamente para um agente dedicado (em cenários com uma única tarefa) ou coordena a colaboração multiagente através de um gestor de conversação de grupo.
+* Resume o resultado: por fim, o planeador resume o plano gerado para maior clareza.
 O seguinte exemplo de código Python ilustra estes passos:
 
 ```python
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Modelo de SubTarefa de Viagem
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # queremos atribuir a tarefa ao agente
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Criar o cliente
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# Definir a mensagem do utilizador
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Imprimir o conteúdo da resposta após carregá-lo como JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-O que se segue é a saída do código anterior e pode então utilizar esta saída estruturada para encaminhar para `assigned_agent` e resumir o plano de viagem para o utilizador final.
+A seguir, é apresentado o resultado do código anterior; pode então utilizar este resultado estruturado para encaminhar para `assigned_agent` e resumir o plano de viagem para o utilizador final.
 
 ```json
 {
@@ -220,21 +220,21 @@ O que se segue é a saída do código anterior e pode então utilizar esta saíd
 }
 ```
 
-Um notebook de exemplo com o código anterior está disponível [aqui](./code_samples/07-python-agent-framework.ipynb).
+Conclua a [configuração do bloco de notas do Foundry](../00-course-setup/README.md#verify-your-setup) e, em seguida, execute o [bloco de notas de planeamento](./code_samples/07-python-agent-framework.ipynb). As ferramentas de reserva são simuladas; não são necessárias credenciais de serviços de viagem.
 
 ### Planeamento Iterativo
 
-Algumas tarefas requerem um vai-e-volta ou replaneamento, onde o resultado de uma subtarefa influencia a seguinte. Por exemplo, se o agente descobrir um formato de dados inesperado ao reservar voos, poderá precisar adaptar a sua estratégia antes de avançar para reservas de hotéis.
+Algumas tarefas exigem um processo iterativo ou um novo planeamento, em que o resultado de uma subtarefa influencia a seguinte. Por exemplo, se o agente descobrir um formato de dados inesperado durante a reserva de voos, poderá ter de adaptar a sua estratégia antes de avançar para as reservas de hotéis.
 
-Além disso, o feedback do utilizador (ex. um humano decidir que prefere um voo mais cedo) pode desencadear um replaneamento parcial. Esta abordagem dinâmica e iterativa assegura que a solução final está alinhada com as restrições do mundo real e preferências do utilizador em evolução.
+Além disso, o feedback do utilizador (por exemplo, uma pessoa que decide que prefere um voo mais cedo) pode desencadear um novo planeamento parcial. Esta abordagem dinâmica e iterativa garante que a solução final está alinhada com as restrições do mundo real e com a evolução das preferências do utilizador.
 
-ex. código de exemplo
+por exemplo, código de amostra
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. igual ao código anterior e passar o histórico do utilizador, plano atual
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,30 +253,30 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. replanejar e enviar as tarefas aos respetivos agentes
+# .. re-plan and send the tasks to respective agents
 ```
 
-Para um planeamento mais abrangente consulte o Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogpost</a> para resolução de tarefas complexas.
+Para um planeamento mais abrangente, consulte a <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">publicação no blogue</a> sobre o Magnetic One, destinada à resolução de tarefas complexas.
 
-## Sumário
+## Resumo
 
-Neste artigo vimos um exemplo de como criar um planeador capaz de seleccionar dinamicamente os agentes disponíveis definidos. A saída do Planeador decompõe as tarefas e atribui os agentes para que possam ser executadas. Assume-se que os agentes têm acesso às funções/ferramentas necessárias para realizar a tarefa. Para além dos agentes pode incluir outros padrões como reflexão, sumarizador e chat round robin para personalizar ainda mais.
+Neste artigo, vimos um exemplo de como podemos criar um planeador que seleciona dinamicamente os agentes disponíveis definidos. O resultado do Planeador decompõe as tarefas e atribui os agentes para que estas possam ser executadas. Parte-se do princípio de que os agentes têm acesso às funções/ferramentas necessárias para realizar a tarefa. Além dos agentes, pode incluir outros padrões, como reflexão, sumarização e conversação round robin, para personalizar ainda mais a solução.
 
 ## Recursos Adicionais
 
-Magnetic One - Um sistema multi-agente generalista para resolver tarefas complexas que obteve resultados impressionantes em múltiplos benchmarks agentic desafiantes. Referência: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>. Nesta implementação o orquestrador cria planos específicos para tarefas e delega essas tarefas aos agentes disponíveis. Para além do planeamento, o orquestrador também utiliza um mecanismo de acompanhamento para monitorizar o progresso da tarefa e replaneia conforme necessário.
+Magentic One - Um sistema multiagente generalista para resolver tarefas complexas, que alcançou resultados impressionantes em vários benchmarks desafiantes de agentes. Referência: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Nesta implementação, o orquestrador cria planos específicos para as tarefas e delega-as nos agentes disponíveis. Além do planeamento, o orquestrador também utiliza um mecanismo de acompanhamento para monitorizar o progresso da tarefa e voltar a planear conforme necessário.
 
-### Tem Mais Perguntas sobre o Padrão de Design de Planeamento?
+### Tem mais perguntas sobre o Padrão de Design de Planeamento?
 
-Junte-se ao [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para conhecer outros aprendizes, participar em horas de atendimento e esclarecer dúvidas sobre Agentes de IA.
+Junte-se ao [Discord do Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para conhecer outros formandos, participar em sessões de esclarecimento e obter respostas às suas perguntas sobre agentes de IA.
 
-## Aula Anterior
+## Lição Anterior
 
-[Construir Agentes de IA Confiáveis](../06-building-trustworthy-agents/README.md)
+[Criar Agentes de IA Fiáveis](../06-building-trustworthy-agents/README.md)
 
-## Próxima Aula
+## Lição Seguinte
 
-[Padrão de Design Multi-Agente](../08-multi-agent/README.md)
+[Padrão de Design Multiagente](../08-multi-agent/README.md)
 
 ---
 

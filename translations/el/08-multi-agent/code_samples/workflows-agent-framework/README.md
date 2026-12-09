@@ -1,66 +1,70 @@
-# Δημιουργία Εφαρμογών Πολλαπλών Πρακτόρων με το Microsoft Agent Framework Workflow
+# Δημιουργία εφαρμογών πολλαπλών πρακτόρων με το Microsoft Agent Framework Workflow
 
-Αυτό το σεμινάριο θα σας καθοδηγήσει στην κατανόηση και δημιουργία εφαρμογών πολλαπλών πρακτόρων χρησιμοποιώντας το Microsoft Agent Framework. Θα εξερευνήσουμε τις βασικές έννοιες των συστημάτων πολλαπλών πρακτόρων, θα εμβαθύνουμε στην αρχιτεκτονική του συστατικού Workflow του πλαισίου και θα περιηγηθούμε σε πρακτικά παραδείγματα σε Python και .NET για διαφορετικά πρότυπα ροής εργασιών.
+Αυτό το σεμινάριο θα σας καθοδηγήσει στην κατανόηση και τη δημιουργία εφαρμογών πολλαπλών πρακτόρων με χρήση του Microsoft Agent Framework. Θα εξερευνήσουμε τις βασικές έννοιες των συστημάτων πολλαπλών πρακτόρων, θα εμβαθύνουμε στην αρχιτεκτονική του στοιχείου Workflow του framework και θα παρουσιάσουμε πρακτικά παραδείγματα τόσο σε Python όσο και σε .NET για διάφορα μοτίβα ροών εργασίας.
 
-## 1\. Κατανόηση των Συστημάτων Πολλαπλών Πρακτόρων
+### Προαπαιτούμενα του Microsoft Foundry για τη ροή εργασίας υπό συνθήκη
 
-Ένας Πράκτορας Τεχνητής Νοημοσύνης είναι ένα σύστημα που υπερβαίνει τις δυνατότητες ενός τυπικού Μεγάλου Μοντέλου Γλώσσας (LLM). Μπορεί να αντιλαμβάνεται το περιβάλλον του, να λαμβάνει αποφάσεις και να εκτελεί ενέργειες για να επιτύχει συγκεκριμένους στόχους. Ένα σύστημα πολλαπλών πρακτόρων περιλαμβάνει αρκετούς από αυτούς τους πράκτορες που συνεργάζονται για να επιλύσουν ένα πρόβλημα που θα ήταν δύσκολο ή αδύνατο να χειριστεί ένας μόνος πράκτορας.
+Η ροή εργασίας υπό συνθήκη του μαθήματος 8 απαιτεί ένα έργο Foundry με μια ανάπτυξη που υποστηρίζει το Responses API, δομημένη έξοδο και τα ενσωματωμένα εργαλεία του δείγματος. Απαιτεί επίσης έναν επί πληρωμή πόρο **Grounding with Bing Search** συνδεδεμένο με το έργο. Η συνδεδεμένη ταυτότητα χρειάζεται τον ρόλο **Foundry User** στο έργο και δικαιώματα χρήσης της σύνδεσης Bing. Ζητήστε από έναν διαχειριστή έργου με τον ρόλο **Foundry Project Manager** να δημιουργήσει ή να αλλάξει τη σύνδεση. Ακολουθήστε τις οδηγίες του [Course Setup](../../../00-course-setup/README.md) για τη σύνδεση στο Azure και τη ρύθμιση της σύνδεσης.
 
-### Συνήθη Σενάρια Εφαρμογών
+## 1\. Κατανόηση των συστημάτων πολλαπλών πρακτόρων
 
-  * **Πολύπλοκη Επίλυση Προβλημάτων**: Διαχωρισμός ενός μεγάλου έργου (π.χ. οργάνωση εταιρικής εκδήλωσης) σε μικρότερα υπο-έργα που ανατίθενται σε εξειδικευμένους πράκτορες (π.χ. πράκτορας προϋπολογισμού, πράκτορας logistics, πράκτορας marketing).
-  * **Εικονικοί Βοηθοί**: Ένας κύριος βοηθός-πράκτορας αναθέτει εργασίες όπως προγραμματισμό, έρευνα και κρατήσεις σε άλλους εξειδικευμένους πράκτορες.
-  * **Αυτοματοποιημένη Δημιουργία Περιεχομένου**: Μια ροή εργασίας όπου ένας πράκτορας συντάσσει περιεχόμενο, ένας άλλος το ελέγχει για ακρίβεια και τόνο, και ένας τρίτος το δημοσιεύει.
+Ένας πράκτορας τεχνητής νοημοσύνης είναι ένα σύστημα που υπερβαίνει τις δυνατότητες ενός τυπικού Μεγάλου Γλωσσικού Μοντέλου (LLM). Μπορεί να αντιλαμβάνεται το περιβάλλον του, να λαμβάνει αποφάσεις και να εκτελεί ενέργειες για την επίτευξη συγκεκριμένων στόχων. Ένα σύστημα πολλαπλών πρακτόρων περιλαμβάνει αρκετούς τέτοιους πράκτορες που συνεργάζονται για να επιλύσουν ένα πρόβλημα το οποίο θα ήταν δύσκολο ή αδύνατο να αντιμετωπίσει μόνος του ένας πράκτορας.
 
-### Πρότυπα Πολλαπλών Πρακτόρων
+### Συνήθη σενάρια εφαρμογών
 
-Τα συστήματα πολλαπλών πρακτόρων μπορούν να οργανωθούν σε διάφορα πρότυπα, που καθορίζουν τον τρόπο αλληλεπίδρασής τους:
+  * **Επίλυση σύνθετων προβλημάτων**: Διάσπαση μιας μεγάλης εργασίας (π.χ. σχεδιασμός μιας εκδήλωσης για ολόκληρη την εταιρεία) σε μικρότερες επιμέρους εργασίες που αναλαμβάνουν εξειδικευμένοι πράκτορες (π.χ. ένας πράκτορας προϋπολογισμού, ένας πράκτορας εφοδιαστικής, ένας πράκτορας μάρκετινγκ).
+  * **Εικονικοί βοηθοί**: Ένας κύριος πράκτορας-βοηθός αναθέτει εργασίες όπως τον προγραμματισμό, την έρευνα και τις κρατήσεις σε άλλους εξειδικευμένους πράκτορες.
+  * **Αυτοματοποιημένη δημιουργία περιεχομένου**: Μια ροή εργασίας στην οποία ένας πράκτορας συντάσσει περιεχόμενο, ένας άλλος το ελέγχει ως προς την ακρίβεια και τον τόνο και ένας τρίτος το δημοσιεύει.
 
-  * **Ακολουθιακό**: Οι πράκτορες εργάζονται με προκαθορισμένη σειρά, σαν γραμμή συναρμολόγησης. Το αποτέλεσμα ενός πράκτορα γίνεται η είσοδος για τον επόμενο.
-  * **Ταυτόχρονο**: Οι πράκτορες εργάζονται παράλληλα σε διαφορετικά μέρη μιας εργασίας, και τα αποτελέσματά τους συγκεντρώνονται στο τέλος.
-  * **Υπό Συνθήκη**: Η ροή εργασίας ακολουθεί διαφορετικές διαδρομές με βάση την έξοδο ενός πράκτορα, παρόμοια με μια δήλωση if-then-else.
+### Μοτίβα πολλαπλών πρακτόρων
 
-## 2\. Αρχιτεκτονική του Microsoft Agent Framework Workflow
+Τα συστήματα πολλαπλών πρακτόρων μπορούν να οργανωθούν με διάφορα μοτίβα, τα οποία καθορίζουν τον τρόπο με τον οποίο αλληλεπιδρούν:
 
-Το σύστημα ροής εργασιών του Agent Framework είναι ένας προηγμένος μηχανισμός ορχήστρωσης σχεδιασμένος για τη διαχείριση σύνθετων αλληλεπιδράσεων μεταξύ πολλαπλών πρακτόρων. Βασίζεται σε μια αρχιτεκτονική βασισμένη σε γράφο που χρησιμοποιεί ένα [εκτελεστικό μοντέλο τύπου Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), όπου η επεξεργασία γίνεται σε συγχρονισμένα βήματα που ονομάζονται «supersteps».
+  * **Ακολουθιακό**: Οι πράκτορες εργάζονται με προκαθορισμένη σειρά, όπως σε μια γραμμή συναρμολόγησης. Η έξοδος ενός πράκτορα γίνεται είσοδος για τον επόμενο.
+  * **Ταυτόχρονο**: Οι πράκτορες εργάζονται παράλληλα σε διαφορετικά μέρη μιας εργασίας και τα αποτελέσματά τους συγκεντρώνονται στο τέλος.
+  * **Υπό συνθήκη**: Η ροή εργασίας ακολουθεί διαφορετικές διαδρομές ανάλογα με την έξοδο ενός πράκτορα, παρόμοια με μια δήλωση if-then-else.
 
-### Κύρια Συστατικά
+## 2\. Η αρχιτεκτονική Workflow του Microsoft Agent Framework
 
-Η αρχιτεκτονική αποτελείται από τρία βασικά μέρη:
+Το σύστημα ροών εργασίας του Agent Framework είναι μια προηγμένη μηχανή ενορχήστρωσης, σχεδιασμένη για τη διαχείριση σύνθετων αλληλεπιδράσεων μεταξύ πολλών πρακτόρων. Βασίζεται σε μια αρχιτεκτονική γραφήματος που χρησιμοποιεί ένα [μοντέλο εκτέλεσης τύπου Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), όπου η επεξεργασία πραγματοποιείται σε συγχρονισμένα βήματα που ονομάζονται «supersteps».
 
-1.  **Εκτελεστές**: Αυτοί είναι οι θεμελιώδεις μονάδες επεξεργασίας. Στα παραδείγματά μας, ένας `Agent` είναι τύπος εκτελεστή. Κάθε εκτελεστής μπορεί να έχει πολλούς χειριστές μηνυμάτων που καλούνται αυτόματα ανάλογα με τον τύπο του λαμβανόμενου μηνύματος.
-2.  **Άκρες**: Αυτές ορίζουν τη διαδρομή που ακολουθούν τα μηνύματα μεταξύ των εκτελεστών. Οι άκρες μπορούν να έχουν προϋποθέσεις, επιτρέποντας δυναμική δρομολόγηση της πληροφορίας μέσα στον γράφο ροής εργασίας.
-3.  **Ροή Εργασίας**: Αυτό το συστατικό ορχηστρώνει ολόκληρη τη διαδικασία, διαχειρίζεται τους εκτελεστές, τις άκρες και τη συνολική ροή εκτέλεσης. Εξασφαλίζει ότι τα μηνύματα επεξεργάζονται με τη σωστή σειρά και μεταδίδει γεγονότα για την παρατηρησιμότητα.
+### Βασικά στοιχεία
 
-*Διάγραμμα που απεικονίζει τα κύρια συστατικά του συστήματος ροής εργασίας.*
+Η αρχιτεκτονική αποτελείται από τρία κύρια μέρη:
 
-Αυτή η δομή επιτρέπει τη δημιουργία ανθεκτικών και κλιμακούμενων εφαρμογών χρησιμοποιώντας βασικά πρότυπα όπως ακολουθιακές αλυσίδες, fan-out/fan-in για παράλληλη επεξεργασία και λογική switch-case για υπό συνθήκη ροές.
+1.  **Εκτελεστές**: Αυτές είναι οι θεμελιώδεις μονάδες επεξεργασίας. Στα παραδείγματά μας, ένα `Agent` είναι ένας τύπος εκτελεστή. Κάθε εκτελεστής μπορεί να έχει πολλούς χειριστές μηνυμάτων, οι οποίοι ενεργοποιούνται αυτόματα ανάλογα με τον τύπο του μηνύματος που λαμβάνεται.
+2.  **Ακμές**: Καθορίζουν τη διαδρομή που ακολουθούν τα μηνύματα μεταξύ των εκτελεστών. Οι ακμές μπορούν να έχουν συνθήκες, επιτρέποντας τη δυναμική δρομολόγηση πληροφοριών μέσα από το γράφημα της ροής εργασίας.
+3.  **Ροή εργασίας**: Αυτό το στοιχείο ενορχηστρώνει ολόκληρη τη διαδικασία, διαχειρίζεται τους εκτελεστές, τις ακμές και τη συνολική ροή εκτέλεσης. Διασφαλίζει ότι τα μηνύματα επεξεργάζονται με τη σωστή σειρά και μεταδίδει συμβάντα για παρατηρησιμότητα.
 
-## 3\. Πρακτικά Παραδείγματα και Ανάλυση Κώδικα
+*Διάγραμμα που απεικονίζει τα βασικά στοιχεία του συστήματος ροών εργασίας.*
 
-Ας εξερευνήσουμε τώρα πώς να υλοποιήσουμε διαφορετικά πρότυπα ροής εργασίας χρησιμοποιώντας το πλαίσιο. Θα δούμε τόσο κώδικα Python όσο και .NET για κάθε παράδειγμα.
+Αυτή η δομή επιτρέπει τη δημιουργία ανθεκτικών και επεκτάσιμων εφαρμογών με χρήση θεμελιωδών μοτίβων, όπως ακολουθιακές αλυσίδες, fan-out/fan-in για παράλληλη επεξεργασία και λογική switch-case για ροές υπό συνθήκη.
 
-### Περίπτωση 1: Βασική Ακολουθιακή Ροή Εργασίας
+## 3\. Πρακτικά παραδείγματα και ανάλυση κώδικα
 
-Αυτό είναι το απλούστερο πρότυπο, όπου η έξοδος ενός πράκτορα μεταβιβάζεται απευθείας σε άλλον. Το σενάριό μας περιλαμβάνει έναν πράκτορα ξενοδοχείου `FrontDesk` που κάνει μια σύσταση ταξιδιού, η οποία στη συνέχεια εξετάζεται από έναν πράκτορα `Concierge`.
+Τώρα, ας εξερευνήσουμε πώς να υλοποιήσουμε διαφορετικά μοτίβα ροών εργασίας με χρήση του framework. Θα εξετάσουμε κώδικα τόσο σε Python όσο και σε .NET για κάθε παράδειγμα.
 
-*Διάγραμμα της βασικής ροής εργασίας FrontDesk -> Concierge.*
+### Περίπτωση 1: Βασική ακολουθιακή ροή εργασίας
 
-#### Ιστορικό Σεναρίου
+Αυτό είναι το απλούστερο μοτίβο, στο οποίο η έξοδος ενός πράκτορα μεταβιβάζεται απευθείας σε έναν άλλο. Το σενάριό μας αφορά έναν πράκτορα ξενοδοχείου `FrontDesk` που κάνει μια ταξιδιωτική πρόταση, η οποία στη συνέχεια αξιολογείται από έναν πράκτορα `Concierge`.
 
-Ένας ταξιδιώτης ζητά μια σύσταση για το Παρίσι.
+*Διάγραμμα της βασικής ροής εργασίας FrontDesk -\> Concierge.*
 
-1.  Ο πράκτορας `FrontDesk`, σχεδιασμένος για συνοπτικότητα, προτείνει την επίσκεψη στο Μουσείο του Λούβρου.
-2.  Ο πράκτορας `Concierge`, που προτεραιοποιεί αυθεντικές εμπειρίες, λαμβάνει αυτή την πρόταση. Την εξετάζει και παρέχει σχόλια, προτείνοντας μια πιο τοπική, λιγότερο τουριστική εναλλακτική.
+#### Υπόβαθρο σεναρίου
 
-#### Ανάλυση Υλοποίησης Python
+Ένας ταξιδιώτης ζητά μια πρόταση για το Παρίσι.
 
-Στο παράδειγμα Python, ορίζουμε και δημιουργούμε πρώτα τους δύο πράκτορες, ο καθένας με συγκεκριμένες οδηγίες.
+1.  Ο πράκτορας `FrontDesk`, σχεδιασμένος να είναι σύντομος, προτείνει επίσκεψη στο Μουσείο του Λούβρου.
+2.  Ο πράκτορας `Concierge`, ο οποίος δίνει προτεραιότητα στις αυθεντικές εμπειρίες, λαμβάνει αυτή την πρόταση. Την αξιολογεί και παρέχει σχόλια, προτείνοντας μια πιο τοπική, λιγότερο τουριστική εναλλακτική.
+
+#### Ανάλυση υλοποίησης σε Python
+
+Στο παράδειγμα Python, πρώτα ορίζουμε και δημιουργούμε τους δύο πράκτορες, καθέναν με συγκεκριμένες οδηγίες.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# Ορίστε ρόλους και οδηγίες πρακτόρων
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
@@ -71,7 +75,7 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# Δημιουργήστε στιγμιότυπα πρακτόρων
+# Create agent instances
 reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
@@ -83,7 +87,7 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Στη συνέχεια, χρησιμοποιείται ο `WorkflowBuilder` για να κατασκευάσουμε τον γράφο. Ο `front_desk_agent` ορίζεται ως το σημείο εκκίνησης και δημιουργείται μια άκρη που συνδέει την έξοδό του με τον `reviewer_agent`.
+Στη συνέχεια, χρησιμοποιείται το `WorkflowBuilder` για την κατασκευή του γραφήματος. Το `front_desk_agent` ορίζεται ως σημείο εκκίνησης και δημιουργείται μια ακμή που συνδέει την έξοδό του με το `reviewer_agent`.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -91,21 +95,21 @@ front_desk_agent = chat_client.as_agent(
 workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-Τέλος, εκτελείται η ροή εργασίας με το αρχικό μήνυμα του χρήστη.
+Τέλος, η ροή εργασίας εκτελείται με την αρχική προτροπή του χρήστη.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# Το run εκτελεί τη ροή εργασίας· το get_outputs() επιστρέφει το αποτέλεσμα του εκτελεστή εξόδου.
+# run executes the workflow; get_outputs() returns the output executor's result.
 events = await workflow.run('I would like to go to Paris.')
 outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Ανάλυση Υλοποίησης .NET (C#)
+#### Ανάλυση υλοποίησης σε .NET (C\#)
 
-Η υλοποίηση .NET ακολουθεί πολύ παρόμοια λογική. Πρώτα ορίζονται σταθερές για τα ονόματα και τις οδηγίες των πρακτόρων.
+Η υλοποίηση σε .NET ακολουθεί πολύ παρόμοια λογική. Αρχικά, ορίζονται σταθερές για τα ονόματα και τις οδηγίες των πρακτόρων.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -115,19 +119,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Οι πράκτορες δημιουργούνται χρησιμοποιώντας έναν `AzureOpenAIClient` (API Απαντήσεων), και μετά ο `WorkflowBuilder` ορίζει τη ακολουθιακή ροή προσθέτοντας μια άκρη από τον `frontDeskAgent` προς τον `reviewerAgent`.
+Οι πράκτορες .NET χρησιμοποιούν από κοινού ένα πρόγραμμα-πελάτη Responses που βασίζεται σε μοντέλο από το έργο Microsoft Foundry. Το `WorkflowBuilder` δρομολογεί την πρόταση της ρεσεψιόν στον αξιολογητή.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Η ροή εργασίας εκτελείται με το μήνυμα του χρήστη και τα αποτελέσματα ρέουν πίσω σε πραγματικό χρόνο.
+Στη συνέχεια, η ροή εργασίας εκτελείται με το μήνυμα του χρήστη και τα αποτελέσματα μεταδίδονται πίσω.
 
-### Περίπτωση 2: Ακολουθιακή Ροή Εργασίας Πολλαπλών Βημάτων
+### Περίπτωση 2: Πολυσταδιακή ακολουθιακή ροή εργασίας
 
-Αυτό το πρότυπο επεκτείνει την βασική ακολουθία για να συμπεριλάβει περισσότερους πράκτορες. Είναι ιδανικό για διαδικασίες που απαιτούν πολλαπλά στάδια βελτίωσης ή μετασχηματισμού.
+Αυτό το μοτίβο επεκτείνει τη βασική ακολουθία ώστε να περιλαμβάνει περισσότερους πράκτορες. Είναι ιδανικό για διαδικασίες που απαιτούν πολλαπλά στάδια βελτίωσης ή μετασχηματισμού.
 
-#### Ιστορικό Σεναρίου
+#### Υπόβαθρο σεναρίου
 
 Ένας χρήστης παρέχει μια εικόνα σαλονιού και ζητά μια προσφορά επίπλων.
 
-1.  **Πράκτορας Πωλήσεων**: Αναγνωρίζει τα έπιπλα στην εικόνα και δημιουργεί μια λίστα.
-2.  **Πράκτορας Τιμών**: Λαμβάνει τη λίστα αντικειμένων και παρέχει αναλυτική ανάλυση τιμών, συμπεριλαμβανομένων επιλογών προϋπολογισμού, μέσης κατηγορίας και premium.
-3.  **Πράκτορας Προσφοράς**: Λαμβάνει τη λίστα με τιμές και την μορφοποιεί σε επίσημο έγγραφο προσφοράς σε Markdown.
+1.  **Sales-Agent**: Εντοπίζει τα έπιπλα στην εικόνα και δημιουργεί μια λίστα.
+2.  **Price-Agent**: Λαμβάνει τη λίστα των αντικειμένων και παρέχει αναλυτική διάσπαση τιμών, συμπεριλαμβανομένων οικονομικών, μεσαίων και premium επιλογών.
+3.  **Quote-Agent**: Λαμβάνει τη λίστα με τις τιμές και τη μορφοποιεί ως επίσημο έγγραφο προσφοράς σε Markdown.
 
-*Διάγραμμα της ροής εργασίας Sales -> Price -> Quote.*
+*Διάγραμμα της ροής εργασίας Sales -\> Price -\> Quote.*
 
-#### Ανάλυση Υλοποίησης Python
+#### Ανάλυση υλοποίησης σε Python
 
-Ορίζονται τρεις πράκτορες, καθένας με εξειδικευμένο ρόλο. Η ροή εργασίας κατασκευάζεται χρησιμοποιώντας `add_edge` για να δημιουργηθεί μια αλυσίδα: `sales_agent` -> `price_agent` -> `quote_agent`.
+Ορίζονται τρεις πράκτορες, καθένας με εξειδικευμένο ρόλο. Η ροή εργασίας κατασκευάζεται με χρήση του `add_edge` για τη δημιουργία μιας αλυσίδας: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Δημιουργήστε τρεις εξειδικευμένους πράκτορες
+# Create three specialized agents
 sales_agent = chat_client.as_agent(...)
 price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
-# Δημιουργήστε τη διαδοχική ροή εργασίας
+# Build the sequential workflow
 workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-Η είσοδος είναι ένα `ChatMessage` που περιλαμβάνει τόσο κείμενο όσο και το URI της εικόνας. Το πλαίσιο διαχειρίζεται τη μεταφορά της εξόδου κάθε πράκτορα στον επόμενο στη σειρά μέχρι να παραχθεί η τελική προσφορά.
+Η είσοδος είναι ένα `ChatMessage` που περιλαμβάνει τόσο κείμενο όσο και το URI της εικόνας. Το framework αναλαμβάνει να μεταβιβάζει την έξοδο κάθε πράκτορα στον επόμενο της ακολουθίας, μέχρι να δημιουργηθεί η τελική προσφορά.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Το μήνυμα του χρήστη περιέχει τόσο κείμενο όσο και μια εικόνα
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,68 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# Εκτέλεση της ροής εργασίας
+# Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Ανάλυση Υλοποίησης .NET (C#)
+#### Ανάλυση υλοποίησης σε .NET (C\#)
 
-Το παράδειγμα .NET αντικατοπτρίζει την έκδοση Python. Δημιουργούνται τρεις πράκτορες (`salesagent`, `priceagent`, `quoteagent`). Ο `WorkflowBuilder` τους συνδέει ακολουθιακά.
+Το παράδειγμα .NET αντικατοπτρίζει την έκδοση Python. Δημιουργούνται τρεις πράκτορες (`salesAgent`, `priceAgent`, `quoteAgent`). Το `WorkflowBuilder` τους συνδέει διαδοχικά.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-Το μήνυμα του χρήστη κατασκευάζεται με δεδομένα εικόνας (ως bytes) και το κείμενο προτροπής. Η μέθοδος `InProcessExecution.RunStreamingAsync` ξεκινά τη ροή εργασίας και η τελική έξοδος λαμβάνεται από το ρεύμα.
+Το μήνυμα του χρήστη κατασκευάζεται με τα δεδομένα της εικόνας (ως bytes) και την προτροπή κειμένου. Η μέθοδος `InProcessExecution.RunStreamingAsync` ξεκινά τη ροή εργασίας και η τελική έξοδος καταγράφεται από τη ροή.
 
-### Περίπτωση 3: Ταυτόχρονη Ροή Εργασίας
+### Περίπτωση 3: Ταυτόχρονη ροή εργασίας
 
-Αυτό το πρότυπο χρησιμοποιείται όταν οι εργασίες μπορούν να εκτελεστούν ταυτόχρονα για εξοικονόμηση χρόνου. Περιλαμβάνει ένα «fan-out» σε πολλούς πράκτορες και «fan-in» για τη συγκέντρωση των αποτελεσμάτων.
+Αυτό το μοτίβο χρησιμοποιείται όταν οι εργασίες μπορούν να εκτελεστούν ταυτόχρονα για εξοικονόμηση χρόνου. Περιλαμβάνει «fan-out» προς πολλούς πράκτορες και «fan-in» για τη συγκέντρωση των αποτελεσμάτων.
 
-#### Ιστορικό Σεναρίου
+#### Υπόβαθρο σεναρίου
 
-Ένας χρήστης ζητά να σχεδιάσει ένα ταξίδι στο Σιάτλ.
+Ένας χρήστης ζητά να σχεδιαστεί ένα ταξίδι στο Σιάτλ.
 
 1.  **Διανομέας (Fan-Out)**: Το αίτημα του χρήστη αποστέλλεται ταυτόχρονα σε δύο πράκτορες.
-2.  **Πράκτορας Ερευνών**: Ερευνά αξιοθέατα, καιρό και βασικά ζητήματα για ένα ταξίδι στο Σιάτλ τον Δεκέμβριο.
-3.  **Πράκτορας Σχεδιασμού**: Δημιουργεί ανεξάρτητα ένα αναλυτικό ημερήσιο πρόγραμμα ταξιδιού.
-4.  **Συγκεντρωτής (Fan-In)**: Συλλέγει και παρουσιάζει τα αποτελέσματα από τον ερευνητή και τον σχεδιαστή ως τελικό αποτέλεσμα.
+2.  **Πράκτορας-Ερευνητής**: Ερευνά αξιοθέατα, τον καιρό και σημαντικά ζητήματα για ένα ταξίδι στο Σιάτλ τον Δεκέμβριο.
+3.  **Πράκτορας-Σχεδιαστής**: Δημιουργεί ανεξάρτητα ένα λεπτομερές ταξιδιωτικό πρόγραμμα ανά ημέρα.
+4.  **Συγκεντρωτής (Fan-In)**: Οι έξοδοι τόσο του ερευνητή όσο και του σχεδιαστή συλλέγονται και παρουσιάζονται μαζί ως το τελικό αποτέλεσμα.
 
-*Διάγραμμα της ταυτόχρονης ροής ερευνητή και σχεδιαστή.*
+*Διάγραμμα της ταυτόχρονης ροής εργασίας του Ερευνητή και του Σχεδιαστή.*
 
-#### Ανάλυση Υλοποίησης Python
+#### Ανάλυση υλοποίησης σε Python
 
-Ο `ConcurrentBuilder` απλοποιεί τη δημιουργία αυτού του προτύπου. Απλώς παραθέτετε τους συμμετέχοντες πράκτορες, και ο builder δημιουργεί αυτόματα τη λογική fan-out και fan-in.
+Το notebook χρησιμοποιεί έναν εκτελεστή `InputDispatcher` για να στείλει το ίδιο αίτημα και στους δύο πράκτορες. Στη συνέχεια, το `WorkflowBuilder` διανέμει αυτό το μήνυμα και ορίζει και τους δύο πράκτορες ως εκτελεστές εξόδου:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# Το ConcurrentBuilder χειρίζεται τη λογική fan-out/fan-in
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Εκτέλεση της ροής εργασίας
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-Το πλαίσιο εξασφαλίζει ότι οι `research_agent` και `plan_agent` εκτελούνται παράλληλα, και οι τελικές εξόδους τους συλλέγονται σε λίστα.
+Και οι δύο πράκτορες λαμβάνουν ανεξάρτητα το αρχικό αίτημα. Ο σχεδιαστής δημιουργεί ένα πρόγραμμα από αυτό το αίτημα· δεν μπορεί να χρησιμοποιήσει την απάντηση του ερευνητή σε αυτό το γράφημα. Μεταδώστε τα συμβάντα εξόδου της ροής εργασίας για να επισημάνετε κάθε απάντηση με το `event.executor_id` της· η σειρά ολοκλήρωσης μπορεί να διαφέρει, επομένως μην αποδίδετε σημασία με βάση τη θέση της απάντησης.
 
-#### Ανάλυση Υλοποίησης .NET (C#)
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-Στο .NET, αυτό το πρότυπο απαιτεί πιο ρητό ορισμό. Δημιουργούνται προσαρμοσμένοι εκτελεστές (`ConcurrentStartExecutor` και `ConcurrentAggregationExecutor`) για τη διαχείριση της λογικής fan-out και fan-in.
+Αν ο σχεδιαστής πρέπει να χρησιμοποιήσει τα ευρήματα του ερευνητή, χρησιμοποιήστε μια ακολουθιακή ακμή αντί για fan-out:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+Το ακολουθιακό γράφημα μεταβιβάζει την έξοδο του ερευνητή στον σχεδιαστή πριν ξεκινήσει η εκτέλεσή του. Ανατρέξτε στο [παράδειγμα ακολουθιακής ροής εργασίας](#case-2-multi-step-sequential-workflow) για το σχετικό μοτίβο.
+
+#### Ανάλυση υλοποίησης σε .NET (C\#)
+
+Σε .NET, αυτό το μοτίβο απαιτεί πιο ρητό ορισμό. Δημιουργούνται προσαρμοσμένοι εκτελεστές (`ConcurrentStartExecutor` και `ConcurrentAggregationExecutor`) για τη διαχείριση της λογικής fan-out και fan-in.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -251,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,57 +304,57 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-Ο `WorkflowBuilder` χρησιμοποιεί στη συνέχεια `AddFanOutEdge` και `AddFanInEdge` για να κατασκευάσει τον γράφο με αυτούς τους προσαρμοσμένους εκτελεστές και τους πράκτορες.
+Στη συνέχεια, το `WorkflowBuilder` χρησιμοποιεί τα `AddFanOutEdge` και `AddFanInBarrierEdge` για να κατασκευάσει το γράφημα με αυτούς τους προσαρμοσμένους εκτελεστές και τους πράκτορες.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### Περίπτωση 4: Υπό Συνθήκη Ροή Εργασίας
+### Περίπτωση 4: Ροή εργασίας υπό συνθήκη
 
-Οι υπό συνθήκη ροές εργασίας εισάγουν διακλαδώσεις λογικής, επιτρέποντας στο σύστημα να ακολουθήσει διαφορετικές διαδρομές βασισμένες σε ενδιάμεσα αποτελέσματα.
+Οι ροές εργασίας υπό συνθήκη εισάγουν λογική διακλάδωσης, επιτρέποντας στο σύστημα να ακολουθεί διαφορετικές διαδρομές ανάλογα με τα ενδιάμεσα αποτελέσματα.
 
-#### Ιστορικό Σεναρίου
+#### Υπόβαθρο σεναρίου
 
-Αυτή η ροή εργασίας αυτοματοποιεί τη δημιουργία και δημοσίευση ενός τεχνικού σεμιναρίου.
+Αυτή η ροή εργασίας αυτοματοποιεί τη δημιουργία και τη δημοσίευση ενός τεχνικού σεμιναρίου.
 
-1.  **Πράκτορας Ευαγγελισμού**: Γράφει ένα προσχέδιο του σεμιναρίου βάσει δομής και URLs.
-2.  **Πράκτορας Επανεξέτασης Περιεχομένου**: Επανεξετάζει το προσχέδιο. Ελέγχει αν ο αριθμός λέξεων υπερβαίνει τις 200.
-3.  **Υπό Συνθήκη Διακλάδωση**:
-      * **Εάν Εγκριθεί (`Ναι`)**: Η ροή συνεχίζει προς τον `Publisher-Agent`.
-      * **Εάν Απορριφθεί (`Όχι`)**: Η ροή σταματά και επιστρέφει τον λόγο απόρριψης.
-4.  **Πράκτορας Δημοσίευσης**: Εάν το προσχέδιο εγκριθεί, αυτός ο πράκτορας αποθηκεύει το περιεχόμενο σε αρχείο Markdown.
+1.  **Evangelist-Agent**: Συντάσσει ένα προσχέδιο του σεμιναρίου με βάση ένα δοσμένο περίγραμμα και διευθύνσεις URL.
+2.  **ContentReviewer-Agent**: Ελέγχει το προσχέδιο. Ελέγχει αν ο αριθμός λέξεων υπερβαίνει τις 200.
+3.  **Διακλάδωση υπό συνθήκη**:
+      * **Αν εγκριθεί (`Yes`)**: Η ροή εργασίας συνεχίζεται προς το `Publisher-Agent`.
+      * **Αν απορριφθεί (`No`)**: Η ροή εργασίας διακόπτεται και εμφανίζεται ο λόγος απόρριψης.
+4.  **Publisher-Agent**: Αν εγκριθεί το προσχέδιο, αυτός ο πράκτορας αποθηκεύει το περιεχόμενο σε ένα αρχείο Markdown.
 
-#### Ανάλυση Υλοποίησης Python
+#### Ανάλυση υλοποίησης σε Python
 
-Αυτό το παράδειγμα χρησιμοποιεί μια προσαρμοσμένη συνάρτηση, `select_targets`, για να υλοποιήσει τη λογική υπό συνθήκη. Αυτή η συνάρτηση περνά στο `add_multi_selection_edge_group` και κατευθύνει τη ροή βάσει του πεδίου `review_result` της εξόδου του αναθεωρητή.
+Αυτό το παράδειγμα χρησιμοποιεί μια προσαρμοσμένη συνάρτηση, `select_targets`, για την υλοποίηση της λογικής υπό συνθήκη. Αυτή η συνάρτηση μεταβιβάζεται στο `add_multi_selection_edge_group` και κατευθύνει τη ροή εργασίας με βάση το πεδίο `review_result` από την έξοδο του αξιολογητή.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# Αυτή η συνάρτηση καθορίζει το επόμενο βήμα βάσει του αποτελέσματος της αξιολόγησης
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # Εάν εγκριθεί, προχωρήστε στον εκτελεστή 'save_draft'
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # Εάν απορριφθεί, προχωρήστε στον εκτελεστή 'handle_review' για να αναφέρετε αποτυχία
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# Ο κατασκευαστής ροής εργασιών χρησιμοποιεί τη συνάρτηση επιλογής για δρομολόγηση
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # Η πολλαπλή επιλογή άκρου υλοποιεί τη συνθηκηκή λογική
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -338,34 +365,31 @@ workflow = (
 )
 ```
 
-Χρησιμοποιούνται προσαρμοσμένοι εκτελεστές όπως `to_reviewer_result` για να αναλύσουν την έξοδο JSON των πρακτόρων και να τη μετατρέψουν σε αντικείμενα ισχυρού τύπου που μπορεί να εξετάσει η συνάρτηση επιλογής.
+Προσαρμοσμένοι εκτελεστές όπως το `to_reviewer_result` χρησιμοποιούνται για την ανάλυση της εξόδου JSON από τους πράκτορες και τη μετατροπή της σε αντικείμενα ισχυρού τύπου, τα οποία μπορεί να εξετάσει η συνάρτηση επιλογής.
 
-#### Ανάλυση Υλοποίησης .NET (C#)
+#### Ανάλυση υλοποίησης σε .NET (C\#)
 
-Η έκδοση .NET χρησιμοποιεί παρόμοια προσέγγιση με συνάρτηση συνθήκης. Ορίζεται μια `Func<object?, bool>` για να ελέγχει την ιδιότητα `Result` του αντικειμένου `ReviewResult`.
+Σε .NET, ο συντάκτης χρησιμοποιεί μια σύνδεση έργου Grounding with Bing Search. Η δομημένη απόκριση του αξιολογητή γίνεται `ReviewResult`· οι συνθήκες ακμών με τύπους επιλέγουν τον εκδότη Code Interpreter ή την ειδοποίηση για αναθεώρηση.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-Η παράμετρος `condition` της μεθόδου `AddEdge` επιτρέπει στο `WorkflowBuilder` να δημιουργήσει διακλαδώμενη διαδρομή. Η ροή εργασίας θα ακολουθήσει την άκρη προς τον `publishExecutor` μόνο αν η συνθήκη `GetCondition(expectedResult: "Yes")` επιστρέψει true. Διαφορετικά, θα ακολουθήσει τη διαδρομή προς τον `sendReviewerExecutor`.
+Μόνο το `Yes` φτάνει στο `publishExecutor`· το `No` στέλνει τον λόγο και το προσχέδιο πίσω για αναθεώρηση. Ο εκτελεστής αξιολόγησης απορρίπτει οποιαδήποτε άλλη τιμή.
 
 ## Συμπέρασμα
 
-Το Microsoft Agent Framework Workflow παρέχει μια ισχυρή και ευέλικτη βάση για την ορχήστρωση σύνθετων συστημάτων πολλαπλών πρακτόρων. Εκμεταλλευόμενοι την αρχιτεκτονική βασισμένη σε γράφους και τα κύρια συστατικά, οι προγραμματιστές μπορούν να σχεδιάσουν και να υλοποιήσουν εξελιγμένες ροές εργασιών τόσο σε Python όσο και σε .NET. Είτε η εφαρμογή σας απαιτεί απλή ακολουθιακή επεξεργασία, παράλληλη εκτέλεση ή δυναμική υπό συνθήκη λογική, το πλαίσιο προσφέρει τα εργαλεία για να δημιουργήσετε ισχυρές, κλιμακούμενες και τύπου-ασφαλείς λύσεις με τεχνητή νοημοσύνη.
+Το Microsoft Agent Framework Workflow παρέχει μια ανθεκτική και ευέλικτη βάση για την ενορχήστρωση σύνθετων συστημάτων πολλαπλών πρακτόρων. Αξιοποιώντας την αρχιτεκτονική γραφήματος και τα βασικά του στοιχεία, οι προγραμματιστές μπορούν να σχεδιάζουν και να υλοποιούν προηγμένες ροές εργασίας τόσο σε Python όσο και σε .NET. Είτε η εφαρμογή σας απαιτεί απλή ακολουθιακή επεξεργασία, παράλληλη εκτέλεση ή δυναμική λογική υπό συνθήκη, το framework προσφέρει τα εργαλεία για τη δημιουργία ισχυρών, επεκτάσιμων λύσεων τεχνητής νοημοσύνης με ασφάλεια τύπων.
 
 ---
 

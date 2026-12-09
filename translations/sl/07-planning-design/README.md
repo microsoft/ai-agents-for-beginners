@@ -1,55 +1,55 @@
-[![Načrtovanje oblikovalskega vzorca](../../../translated_images/sl/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Vzorec zasnove načrtovanja](../../../translated_images/sl/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Kliknite na zgornjo sliko za ogled videa tega učnega gradiva)_
+> _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-# Načrtovanje oblikovalskega vzorca
+# Zasnova načrtovanja
 
 ## Uvod
 
-V tej lekciji bomo obravnavali
+Ta lekcija obravnava
 
-* Določitev jasnega splošnega cilja in razdelitev kompleksne naloge na obvladljive podnaloge.
-* Izrabo strukturiranega izhoda za bolj zanesljive in strojno berljive odzive.
-* Uporabo dogodkovno vodenega pristopa za obravnavo dinamičnih nalog in nepričakovanih vhodov.
+* Opredelitev jasnega splošnega cilja in razčlenitev zapletene naloge na obvladljive naloge.
+* Izkoriščanje strukturiranega izhoda za zanesljivejše in strojno berljive odgovore.
+* Uporabo pristopa, ki temelji na dogodkih, za obravnavo dinamičnih nalog in nepričakovanih vhodnih podatkov.
 
-## Cilji učenja
+## Učni cilji
 
-Po končani lekciji boste razumeli:
+Po zaključku te lekcije boste razumeli:
 
-* Kako prepoznati in določiti splošni cilj za AI agenta, da jasno ve, kaj je treba doseči.
-* Kako razstaviti kompleksno nalogo na obvladljive podnaloge in jih organizirati v logičen zaporedje.
-* Opremljanje agentov s pravimi orodji (npr. orodji za iskanje ali orodji za analitiko podatkov), odločanje, kdaj in kako jih uporabiti, ter obvladovanje nepričakovanih situacij, ki se pojavijo.
-* Oceno rezultatov podnalog, merjenje uspešnosti ter ponavljanje akcij za izboljšanje končnega izida.
+* Kako prepoznati in določiti splošni cilj agenta umetne inteligence ter zagotoviti, da jasno ve, kaj mora doseči.
+* Kako razčleniti zapleteno nalogo na obvladljive podnaloge in jih razvrstiti v logično zaporedje.
+* Kako agente opremiti z ustreznimi orodji (npr. orodji za iskanje ali analizo podatkov), določiti, kdaj in kako se uporabljajo, ter obravnavati nepričakovane situacije.
+* Kako ovrednotiti rezultate podnalog, izmeriti zmogljivost in ponavljati dejanja za izboljšanje končnega izhoda.
 
-## Določanje splošnega cilja in razčlenitev naloge
+## Opredelitev splošnega cilja in razčlenitev naloge
 
-![Določanje ciljev in nalog](../../../translated_images/sl/defining-goals-tasks.d70439e19e37c47a.webp)
+![Opredelitev ciljev in nalog](../../../translated_images/sl/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Večina nalog v resničnem svetu je preveč kompleksna, da bi jih rešili v enem koraku. AI agent potrebuje jedrnat cilj, ki usmerja njegovo načrtovanje in dejanja. Na primer, razmislimo o cilju:
+Večina nalog iz resničnega sveta je preveč zapletenih, da bi jih lahko opravili v enem koraku. Agent umetne inteligence potrebuje jedrnat cilj, ki usmerja njegovo načrtovanje in dejanja. Za primer si oglejmo cilj:
 
-    "Ustvari tridnevni potovalni načrt."
+    "Generate a 3-day travel itinerary."
 
-Čeprav je preprost za izražanje, potrebuje še dopolnitev. Bolj jasen ko je cilj, bolje se lahko agent (in vsi sodelujoči ljudje) osredotočijo na doseganje pravilnega izida, na primer izdelavo celovitega itinerarja z možnostmi letov, priporočili za hotele in predlogi aktivnosti.
+Čeprav ga je preprosto izraziti, ga je treba še izpopolniti. Jasnejši ko je cilj, bolje se lahko agent (in vsi človeški sodelavci) osredotoči na doseganje ustreznega rezultata, na primer na pripravo celovitega načrta potovanja z možnostmi letov, priporočili za hotele in predlogi dejavnosti.
 
 ### Razčlenitev naloge
 
-Velike ali zapletene naloge postanejo bolj obvladljive, ko jih razdelimo na manjše, ciljno usmerjene podnaloge.
-Za primer potovalnega načrta lahko cilj razčlenite na:
+Velike ali zapletene naloge postanejo obvladljivejše, če jih razdelimo na manjše podnaloge, usmerjene k cilju.
+Pri primeru načrta potovanja lahko cilj razčlenite na:
 
 * Rezervacija leta
 * Rezervacija hotela
 * Najem avtomobila
-* Personalizacija
+* Prilagoditev posamezniku
 
-Vsako podnalogo lahko obravnavajo namenski agenti ali procesi. En agent se lahko specializira za iskanje najboljših letalskih ponudb, drugi za rezervacije hotelov in tako naprej. Koordinacijski ali »spodnji« agent lahko nato združi te rezultate v enoten načrt za končnega uporabnika.
+Vsako podnalogo lahko nato obravnavajo namenski agenti ali procesi. En agent se lahko specializira za iskanje najboljših ponudb letov, drugi se osredotoči na hotelske rezervacije in tako naprej. Koordinacijski agent ali agent »v naslednji fazi« lahko nato združi te rezultate v skladen načrt potovanja za končnega uporabnika.
 
-Ta modularni pristop omogoča tudi postopne izboljšave. Na primer, lahko dodate specializirane agente za priporočila hrane ali lokalne aktivnosti in postopoma izpopolnite načrt.
+Ta modularni pristop omogoča tudi postopne izboljšave. Dodate lahko na primer specializirane agente za priporočila restavracij ali predloge lokalnih dejavnosti ter sčasoma izpopolnjujete načrt potovanja.
 
-### Strukturiran izhod
+### Strukturirani izhod
 
-Veliki jezikovni modeli (LLM) lahko ustvarijo strukturiran izhod (npr. JSON), ki ga je lažje razčleniti in obdelati za spodnje agente ali storitve. To je še posebej uporabno v kontekstu več agentov, kjer lahko te naloge izvedemo po prejemu izhoda načrtovanja.
+Veliki jezikovni modeli (LLM) lahko ustvarijo strukturiran izhod (npr. JSON), ki ga lahko nadaljnji agenti ali storitve lažje razčlenijo in obdelajo. To je še posebej uporabno v kontekstu več agentov, kjer lahko te naloge izvedemo po prejemu izhoda načrtovanja.
 
-Naslednji Python izsek prikazuje preprost načrtovalni agent, ki razčleni cilj na podnaloge in ustvari strukturiran načrt:
+Naslednji delček kode Python prikazuje preprostega agenta za načrtovanje, ki cilj razčleni na podnaloge in ustvari strukturiran načrt:
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model potovalne podnaloge
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # želimo dodeliti nalogo agentu
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# Določite sporočilo uporabnika
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Načrtovalni agent z večagentno orkestracijo
+### Agent za načrtovanje z orkestracijo več agentov
 
-V tem primeru Semantic Router Agent prejme uporabniški zahtevek (npr. "Potrebujem načrt hotela za svoje potovanje.").
+V tem primeru agent usmerjevalnika Semantic Router prejme uporabniško zahtevo (npr. »Potrebujem načrt za hotel za svoje potovanje.«).
 
-Nato načrtovalec:
+Načrtovalnik nato:
 
-* Prejme načrt hotela: Načrtovalec vzame uporabniško sporočilo in na podlagi sistemskega poziva (vključno s podatki o razpoložljivih agentih) ustvari strukturiran potovalni načrt.
-* Našteje agente in njihova orodja: Register agentov vsebuje seznam agentov (npr. za letalske prevoze, hotele, najem avtomobila in aktivnosti) skupaj s funkcijami ali orodji, ki jih ponujajo.
-* Pošlje načrt pripadajočim agentom: Glede na število podnalog načrtovalec ali neposredno pošlje sporočilo namenskem agentu (za enonamenske scenarije) ali koordinira prek upravljavca skupinskega klepeta za sodelovanje več agentov.
-* Povzame izid: Na koncu načrtovalec povzame ustvarjeni načrt za jasnost.
-Naslednji primerek kode v Pythonu prikazuje te korake:
+* Prejme načrt za hotel: Načrtovalnik prevzame uporabnikovo sporočilo in na podlagi sistemskega poziva (vključno s podrobnostmi o razpoložljivih agentih) ustvari strukturiran načrt potovanja.
+* Navede agente in njihova orodja: Register agentov vsebuje seznam agentov (npr. za lete, hotele, najem avtomobilov in dejavnosti) ter funkcije ali orodja, ki jih ponujajo.
+* Usmeri načrt k ustreznim agentom: Glede na število podnalog načrtovalnik sporočilo pošlje neposredno namenskem agentu (v primeru ene naloge) ali pa koordinira prek upravitelja skupinskega klepeta za sodelovanje več agentov.
+* Povzame rezultat: Na koncu načrtovalnik povzame ustvarjeni načrt, da je jasnejši.
+Naslednji vzorec kode Python prikazuje te korake:
 
 ```python
 
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model poti podnaloge
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # Želimo dodeliti nalogo agentu
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Ustvari odjemalca
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# Določi uporabnikovo sporočilo
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Natisni vsebino odgovora po nalaganju v JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Sledi izhod prejšnje kode, ki ga nato lahko uporabite za usmerjanje na `assigned_agent` in povzetek potovalnega načrta za končnega uporabnika.
+Sledi izhod prejšnje kode. Ta strukturirani izhod lahko nato uporabite za usmerjanje k `assigned_agent` in povzemanje načrta potovanja za končnega uporabnika.
 
 ```json
 {
@@ -220,13 +220,13 @@ Sledi izhod prejšnje kode, ki ga nato lahko uporabite za usmerjanje na `assigne
 }
 ```
 
-Primer zvezka s prejšnjim primerom kode je na voljo [tukaj](./code_samples/07-python-agent-framework.ipynb).
+Dokončajte [nastavitev zvezka Foundry](../00-course-setup/README.md#verify-your-setup), nato zaženite [zvezek za načrtovanje](./code_samples/07-python-agent-framework.ipynb). Njegova orodja za rezervacije so simulirana; poverilnice za potovalne storitve niso potrebne.
 
 ### Iterativno načrtovanje
 
-Nekatere naloge zahtevajo naprej-nazaj ali ponovni načrt, kjer izid ene podnaloge vpliva na naslednjo. Na primer, če agent med rezervacijo letov odkrije nepričakovano obliko podatkov, se mora morda prilagoditi, preden nadaljuje z rezervacijo hotela.
+Nekatere naloge zahtevajo izmenjavo sporočil ali ponovno načrtovanje, pri čemer rezultat ene podnaloge vpliva na naslednjo. Če agent na primer med rezervacijo letov odkrije nepričakovan format podatkov, bo morda moral prilagoditi svojo strategijo, preden nadaljuje z rezervacijo hotelov.
 
-Poleg tega lahko povratne informacije uporabnika (npr. človek, ki se odloči za zgodnejši let) sprožijo delno ponovni načrt. Ta dinamični, iterativni pristop zagotavlja, da končna rešitev ustreza resničnim omejitvam in spreminjajočim se uporabniškim željam.
+Poleg tega lahko povratne informacije uporabnika (npr. če se človek odloči, da ima raje zgodnejši let) sprožijo delno ponovno načrtovanje. Ta dinamični, iterativni pristop zagotavlja, da je končna rešitev usklajena z omejitvami resničnega sveta in spreminjajočimi se željami uporabnika.
 
 npr. vzorčna koda
 
@@ -234,7 +234,7 @@ npr. vzorčna koda
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. enako kot prejšnja koda in posreduj zgodovino uporabnika, trenutni načrt
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,30 +253,30 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. ponovno načrtuj in pošlji naloge ustreznim agentom
+# .. re-plan and send the tasks to respective agents
 ```
 
-Za bolj celovito načrtovanje si oglejte Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogpost</a> za reševanje kompleksnih nalog.
+Za celovitejše načrtovanje si oglejte <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">objavo v spletnem dnevniku</a> o sistemu Magnetic One za reševanje zapletenih nalog.
 
 ## Povzetek
 
-V tem članku smo si ogledali primer, kako lahko ustvarimo načrtovalca, ki lahko dinamično izbere razpoložljive agente. Izhod načrtovalca razčleni naloge in dodeli agente, da jih izvedejo. Predpostavlja se, da imajo agenti dostop do funkcij/orodij, potrebnih za izvedbo naloge. Poleg agentov lahko vključite tudi druge vzorce, kot so refleksija, povzemalnik in krožna komunikacija za nadaljnjo prilagoditev.
+V tem članku smo si ogledali primer ustvarjanja načrtovalnika, ki lahko dinamično izbere določene razpoložljive agente. Izhod načrtovalnika razčleni naloge in dodeli agente, da jih lahko izvedejo. Predpostavlja se, da imajo agenti dostop do funkcij/orodij, potrebnih za izvedbo naloge. Poleg agentov lahko vključite tudi druge vzorce, kot so refleksija, povzemalnik in krožni klepet, da še dodatno prilagodite rešitev.
 
 ## Dodatni viri
 
-Magnetic One - generalni multi-agentni sistem za reševanje kompleksnih nalog, ki je dosegel impresivne rezultate na več zahtevnih agentskih merilih. Referenca: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>. V tej implementaciji orkestrator ustvarja načrte za specifične naloge in dodeljuje te naloge razpoložljivim agentom. Poleg načrtovanja orkestrator uporablja tudi mehanizem za sledenje napredku naloge in po potrebi ponovno načrtuje.
+Magentic One – splošnonamenski sistem z več agenti za reševanje zapletenih nalog, ki je dosegel izjemne rezultate na več zahtevnih primerjalnih preizkusih za agentske sisteme. Referenca: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. V tej izvedbi orkestrator ustvari načrte za posamezne naloge in jih dodeli razpoložljivim agentom. Poleg načrtovanja orkestrator uporablja tudi mehanizem za sledenje, s katerim spremlja napredek naloge in po potrebi znova načrtuje.
 
-### Imate več vprašanj o načrtovanju oblikovalskega vzorca?
+### Imate še vprašanja o vzorcu zasnove načrtovanja?
 
-Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), da se povežete z drugimi učenci, se udeležite pisarnkih ur in dobite odgovore na vaša vprašanja o AI agentih.
+Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kjer boste spoznali druge učence, se udeležili ur za vprašanja in odgovore ter dobili odgovore na vprašanja o agentih umetne inteligence.
 
 ## Prejšnja lekcija
 
-[Gradnja zaupanja vrednih AI agentov](../06-building-trustworthy-agents/README.md)
+[Ustvarjanje zaupanja vrednih agentov umetne inteligence](../06-building-trustworthy-agents/README.md)
 
 ## Naslednja lekcija
 
-[Večagentni oblikovalski vzorec](../08-multi-agent/README.md)
+[Vzorec zasnove več agentov](../08-multi-agent/README.md)
 
 ---
 

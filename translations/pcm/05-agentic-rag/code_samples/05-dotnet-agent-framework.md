@@ -1,131 +1,120 @@
 # 🔍 Enterprise RAG wit Microsoft Foundry (.NET)
 
-## 📋 Wetin you go learn
+## 📋 Wetin You Go Learn
 
-Dis notebook dey show how to build enterprise-level Retrieval-Augmented Generation (RAG) systems using Microsoft Agent Framework for .NET wit Microsoft Foundry. You go learn how to create production-ready agents wey fit search documents and give correct, context-aware answers plus enterprise security and scalability.
+Use Microsoft Agent Framework and one versioned Microsoft Foundry agent to answer question about travel insurance from the supplied `document.md`.
 
-**Enterprise RAG Things wey You Go Build:**
-- 📚 **Document Intelligence**: Advanced document processing wit Azure AI services
-- 🔍 **Semantic Search**: High-performance vector search wit enterprise features
-- 🛡️ **Security Integration**: Role-based access and data protection style
-- 🏢 **Scalable Architecture**: Production-ready RAG systems wit monitoring
+- Upload the document and wait make e finish indexing for vector store.
+- Give the agent one File Search tool wey fit use only that store.
+- Ask for answer wey get citations. Try question wey no relate to am to see whether the agent go follow instruction to decline.
+- Remove the uploaded file, store and agent version after the exercise.
 
 ## 🎯 Enterprise RAG Architecture
 
-### Core Enterprise Components
-- **Microsoft Foundry**: Managed enterprise AI platform wit security and compliance
-- **Persistent Agents**: Stateful agents wit conversation history and context management
-- **Vector Store Management**: Enterprise-grade document indexing and retrieval
-- **Identity Integration**: Azure AD authentication and role-based access control
+### Main Enterprise Components
+- **Microsoft Foundry**: Managed enterprise AI platform wey get security and compliance
+- **Versioned agents**: One declarative Foundry agent definition connect File Search to the vector store for this run
+- **Vector Store Management**: Document indexing and retrieval wey meet enterprise standards
+- **Identity Integration**: Microsoft Entra ID authentication and access control wey depend on role
 
-### .NET Enterprise Benefits
-- **Type Safety**: Compile-time validation for RAG operations and data structures
-- **Async Performance**: Non-blocking document processing and search operations
-- **Memory Management**: Efficient resource utilization for large document collections
-- **Integration Patterns**: Native Azure service integration wit dependency injection
+### Benefits of .NET for Enterprise
+- **Type Safety**: Validation during compilation for RAG operations and data structures
+- **Async Performance**: Document processing and search operations wey no block
+- **Memory Management**: Efficient use of resources for large document collections
+- **Integration Patterns**: Native integration wit Azure services through dependency injection
 
 ## 🏗️ Technical Architecture
 
 ### Enterprise RAG Pipeline
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Core .NET Components
-- **Azure.AI.Agents.Persistent**: Enterprise agent management wit state persistence
-- **Azure.Identity**: Integrated authentication for secure Azure service access
-- **Microsoft.Agents.AI.AzureAI**: Azure-optimized agent framework implementation
-- **System.Linq.Async**: High-performance asynchronous LINQ operations
+### Main .NET Components
+- **Azure.AI.Projects**: Create one versioned agent and get project-scoped clients for files, vector stores, and Responses.
+- **Azure.Identity**: Use `AzureCliCredential` after `az login`.
+- **Microsoft Agent Framework**: Adapt the version-bound Responses client to an `AIAgent` and ask the question inside an `AgentSession`.
 
 ## 🔧 Enterprise Features & Benefits
 
+The sections about security, scaling and deployment talk about things to consider when you extend this sample; dem no be controls wey the demo implement.
+
 ### Security & Compliance
-- **Azure AD Integration**: Enterprise identity management and authentication
-- **Role-Based Access**: Fine-grained permissions for document access and operations
-- **Data Protection**: Encryption at rest and in transit for sensitive documents
-- **Audit Logging**: Comprehensive activity tracking for compliance requirements
+- **Microsoft Entra ID Integration**: Enterprise identity management and authentication
+- **Role-Based Access**: Detailed permissions for document access and operations
+- **Data Protection**: Encryption for sensitive documents when dem dey stored and when dem dey sent
+- **Audit Logging**: Full tracking of activities to meet compliance requirements
 
 ### Performance & Scalability
-- **Connection Pooling**: Efficient Azure service connection management
-- **Async Processing**: Non-blocking operations for high-throughput scenarios
-- **Caching Strategies**: Intelligent caching for frequently accessed documents
-- **Load Balancing**: Distributed processing for large-scale deployments
+- **Connection Pooling**: Efficient management of Azure service connections
+- **Async Processing**: Operations wey no block for situations wey need high throughput
+- **Caching Strategies**: Smart caching for documents people dey access often
+- **Load Balancing**: Processing wey spread across systems for large deployments
 
 ### Management & Monitoring
-- **Health Checks**: Built-in monitoring for RAG system components
-- **Performance Metrics**: Detailed analytics on search quality and response times
-- **Error Handling**: Comprehensive exception management wit retry policies
-- **Configuration Management**: Environment-specific settings wit validation
+- **Health Checks**: Monitoring wey dey inside for RAG system components
+- **Performance Metrics**: Detailed analysis of search quality and response times
+- **Error Handling**: Full exception management with retry policies
+- **Configuration Management**: Settings for each environment with validation
 
-## ⚙️ Prerequisites & Setup
+## ⚙️ Wetin You Need & Setup
+
+Run am from `05-agentic-rag/code_samples` so `document.md` go fit resolve. Use C# (.NET Interactive) kernel for the notebook. The SDK packages wey dem pin mark some Responses and tool types as experimental; the examples explicitly opt in to those diagnostics.
 
 **Development Environment:**
-- .NET 9.0 SDK or higher
-- Visual Studio 2022 or VS Code wit C# extension
-- Azure subscription wit Microsoft Foundry access
+- .NET 10 SDK or higher
+- Visual Studio wey support .NET 10 or VS Code with C# extension
+- Azure subscription wey get Microsoft Foundry access
 
-**Required NuGet Packages:**
+**NuGet Packages You Need:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Azure Authentication Setup:**
-```bash
-# Install Azure CLI and sign in
-az login
-az account set --subscription "your-subscription-id"
+**Environment and permissions:** Sign in with `az login`. Your identity need the **Foundry User** role for the project to create the agent version and use File Search. Follow [Course Setup](../../00-course-setup/README.md) to confirm say you get access to the project. Set these shell variables or put dem inside one `.env` wey no dey tracked:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Environment Configuration:**
-* Microsoft Foundry configuration (automatically handled via Azure CLI)
-* Make sure say you authenticate to correct Azure subscription
+The deployment must support Responses and File Search. The app only uploads the supplied `document.md`, waits for indexing, then asks the version wey e create. E go try delete that version, vector store and uploaded file inside `finally`. If the run stop halfway, check the project for leftover files.
 
 ## 📊 Enterprise RAG Patterns
 
 ### Document Management Patterns
-- **Bulk Upload**: Efficient processing of big document collections
-- **Incremental Updates**: Real-time document addition and modification
-- **Version Control**: Document versioning and change tracking
-- **Metadata Management**: Rich document attributes and taxonomy
+- **Bulk Upload**: Process large document collections efficiently
+- **Incremental Updates**: Add and modify documents in real time
+- **Version Control**: Document versioning and tracking of changes
+- **Metadata Management**: Detailed document attributes and taxonomy
 
 ### Search & Retrieval Patterns
-- **Hybrid Search**: Combining semantic and keyword search for best results
-- **Faceted Search**: Multi-dimensional filtering and categorization
-- **Relevance Tuning**: Custom scoring algorithms for domain-specific needs
-- **Result Ranking**: Advanced ranking wit business logic integration
+- **Hybrid Search**: Combine semantic search and keyword search to get the best results
+- **Faceted Search**: Filter and group things across many dimensions
+- **Relevance Tuning**: Custom scoring algorithms for needs wey specific to one field
+- **Result Ranking**: Advanced ranking wey business logic join
 
 ### Security Patterns
-- **Document-Level Security**: Fine-grained access control per document
+- **Document-Level Security**: Detailed access control for each document
 - **Data Classification**: Automatic sensitivity labeling and protection
-- **Audit Trails**: Comprehensive logging of all RAG operations
-- **Privacy Protection**: PII detection and redaction capabilities
+- **Audit Trails**: Full logging of all RAG operations
+- **Privacy Protection**: Ability to detect and redact PII
 
 ## 🔒 Enterprise Security Features
 
 ### Authentication & Authorization
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+`AIProjectClient` dey use your Azure CLI identity. Project role assignments—not instructions for the prompt—control who fit create agents or read uploaded files.
 
 ### Data Protection
 - **Encryption**: End-to-end encryption for documents and search indices
-- **Access Controls**: Integration wit Azure AD for user and group permissions
-- **Data Residency**: Geographic data location controls for compliance
-- **Backup & Recovery**: Automated backup and disaster recovery capabilities
+- **Access Controls**: Integration wit Microsoft Entra ID for user and group permissions
+- **Data Residency**: Controls for where data dey located geographically to meet compliance
+- **Backup & Recovery**: Automatic backup and disaster recovery abilities
 
 ## 📈 Performance Optimization
 
@@ -139,68 +128,68 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Memory Management
-- **Streaming Processing**: Handle big documents without memory wahala
-- **Resource Pooling**: Efficient reuse of expensive resources
-- **Garbage Collection**: Optimized memory allocation patterns
-- **Connection Management**: Proper Azure service connection lifecycle
+- **Streaming Processing**: Handle large documents without memory problems
+- **Resource Pooling**: Reuse expensive resources efficiently
+- **Garbage Collection**: Optimized ways to allocate memory
+- **Connection Management**: Manage the lifecycle of Azure service connections well
 
 ### Caching Strategies
-- **Query Caching**: Cache frequently executed searches
-- **Document Caching**: In-memory caching for hot documents
-- **Index Caching**: Optimized vector index caching
-- **Result Caching**: Intelligent caching of generated responses
+- **Query Caching**: Cache searches wey people run often
+- **Document Caching**: Cache popular documents in memory
+- **Index Caching**: Cache vector indices in an optimized way
+- **Result Caching**: Smart caching of generated responses
 
 ## 📊 Enterprise Use Cases
 
 ### Knowledge Management
-- **Corporate Wiki**: Intelligent search across company knowledge bases
-- **Policy & Procedures**: Automated compliance and procedure guidance
-- **Training Materials**: Intelligent learning and development assistance
-- **Research Databases**: Academic and research paper analysis systems
+- **Corporate Wiki**: Smart search across company knowledge bases
+- **Policy & Procedures**: Automatic compliance and guidance on procedures
+- **Training Materials**: Smart help with learning and development
+- **Research Databases**: Systems to analyze academic and research papers
 
 ### Customer Support
-- **Support Knowledge Base**: Automated customer service responses
-- **Product Documentation**: Intelligent product information retrieval
-- **Troubleshooting Guides**: Contextual problem-solving assistance
-- **FAQ Systems**: Dynamic FAQ generation from document collections
+- **Support Knowledge Base**: Automatic responses for customer service
+- **Product Documentation**: Smart retrieval of product information
+- **Troubleshooting Guides**: Help to solve problems based on context
+- **FAQ Systems**: Create FAQs dynamically from document collections
 
 ### Regulatory Compliance
-- **Legal Document Analysis**: Contract and legal document intelligence
-- **Compliance Monitoring**: Automated regulatory compliance checking
-- **Risk Assessment**: Document-based risk analysis and reporting
-- **Audit Support**: Intelligent document discovery for audits
+- **Legal Document Analysis**: Smart analysis of contracts and legal documents
+- **Compliance Monitoring**: Automatic checking of regulatory compliance
+- **Risk Assessment**: Risk analysis and reporting based on documents
+- **Audit Support**: Smart document discovery for audits
 
 ## 🚀 Production Deployment
 
 ### Monitoring & Observability
 - **Application Insights**: Detailed telemetry and performance monitoring
-- **Custom Metrics**: Business-specific KPI tracking and alerting
-- **Distributed Tracing**: End-to-end request tracking across services
-- **Health Dashboards**: Real-time system health and performance visualization
+- **Custom Metrics**: Tracking and alerts for business-specific KPIs
+- **Distributed Tracing**: Track requests from beginning to end across services
+- **Health Dashboards**: Show system health and performance in real time
 
 ### Scalability & Reliability
-- **Auto-Scaling**: Automatic scaling based on load and performance metrics
-- **High Availability**: Multi-region deployment with failover capabilities
-- **Load Testing**: Performance validation under enterprise load conditions
-- **Disaster Recovery**: Automated backup and recovery procedures
+- **Auto-Scaling**: Scale automatically based on load and performance metrics
+- **High Availability**: Deploy across multiple regions with failover abilities
+- **Load Testing**: Check performance under enterprise load conditions
+- **Disaster Recovery**: Automatic backup and recovery procedures
 
-Ready to build enterprise-grade RAG systems wey fit handle sensitive documents at scale? Make we architect intelligent knowledge systems for the enterprise! 🏢📖✨
+You ready to build enterprise-grade RAG systems wey fit handle sensitive documents at scale? Make we design smart knowledge systems for enterprise! 🏢📖✨
 
 ## Code Implementation
 
-The correct working code sample for dis lesson dey for `05-dotnet-agent-framework.cs`.
+[Notebook version](./05-dotnet-agent-framework.ipynb) · [App wey use files](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 To run the example:
 
 ```bash
-# Make di script fit run (Linux/macOS)
+# Make the script executable (Linux/macOS)
 chmod +x 05-dotnet-agent-framework.cs
 
-# Run di .NET Single File App
+# Run the .NET Single File App
 ./05-dotnet-agent-framework.cs
 ```
 
-Or use `dotnet run` straight:
+Or use `dotnet run` directly:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
@@ -208,12 +197,12 @@ dotnet run 05-dotnet-agent-framework.cs
 
 The code dey show:
 
-1. **Package Installation**: Installing required NuGet packages for Azure AI Agents
-2. **Environment Configuration**: Loading Microsoft Foundry endpoint and model settings
-3. **Document Upload**: Uploading document for RAG processing
-4. **Vector Store Creation**: Creating vector store for semantic search
-5. **Agent Configuration**: Setting up AI agent wit file search tori
-6. **Query Execution**: Running query against uploaded document
+1. **Package Installation**: Install the NuGet packages wey Azure AI Agents need
+2. **Environment Configuration**: Load Microsoft Foundry endpoint and model settings
+3. **Document Upload**: Upload one document for RAG processing
+4. **Vector Store Creation**: Create one vector store for semantic search
+5. **Agent Configuration**: Set up one AI agent wey fit search files
+6. **Query Execution**: Run queries against the document wey you upload
 
 ---
 

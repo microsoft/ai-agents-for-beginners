@@ -1,69 +1,71 @@
-# Agendi suitsutestid
+# Agentide suitsutestid
 
-See kaust sisaldab **suitsutesti katalooge** agentide jaoks, mida te kursuse jooksul ehitate.
-Suitsutest on odav ja kiire kontroll, kas **Microsoft Foundry majutatud agent**, mis on välja pandud,
-on ligipääsetav, reageerib ja järgib oma kõige põhilisemaid prompti
-ootusi. See on esimene värav — mitte täieliku hindamis-
-protsessi asendaja, mida õpite [Õppetükk 10-s](../10-ai-agents-production/README.md) ja
-[Õppetükk 16-s](../16-deploying-scalable-agents/README.md).
+See kaust sisaldab **suitsutestide katalooge** kursusel loodavate agentide jaoks.
+Suitsutest on odav ja kiire kontroll, millega veendutakse, et **Microsoft Foundrys hostitud juurutatud
+agent** on kättesaadav, vastab ning järgib viiba kõige põhilisemaid
+ootusi. See on esimene kontrollvärav, mitte täieliku hindamise töövoo
+asendus, mida õpid jaotistes [Õppetund 10](../10-ai-agents-production/README.md) ja
+[Õppetund 16](../16-deploying-scalable-agents/README.md).
 
-Katalooge kasutab [AI suitsutest](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action kaudu [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-töövoog.
+Katalooge kasutab [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+GitHubi toimingut [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+töövoo kaudu.
 
 ## Kuidas käivitada
 
-1. **Deploy agent õppetükist** Microsoft Foundrys majutatud agendina (vt
-   Õppetükk 16 deploy töövoogu). Pane tähele **agendi nime** ja oma
+1. **Juuruta õppetunni agent** Microsoft Foundrys hostitud agendina (vaata
+   Õppetund 16 juurutamise töövoogu). Pane tähele **agendi nime** ja oma
    **Foundry projekti lõpp-punkti**.
-2. Lisa need repositooriumi saladused (Settings → Secrets and variables → Actions):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Föderaalne
-   identiteet vajab **Azure AI User** rolli **Foundry projekti ulatuses**.
-3. Vali vaheleht **Actions**, käivita **Smoke-test hosted agents** ja vali õppetüki
-   `tests_file`, seejärel anna sobiv `agent_name` ja
+2. Lisa need hoidla saladused (Seaded → Saladused ja muutujad → Toimingud):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Föderatiivne
+   identiteet kutsub ainult juurutatud agenti; määra sellele **Foundry Agent Consumer**
+   agendi tasemel või projekti tasemel, kui testitakse mitut agenti. See ei
+   vaja arendaja **Foundry User** rolli. Vt [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Vahekaardil **Actions** käivita **Smoke-test hosted agents** ning vali
+   `tests_file` õppetunni jaoks sobiv `agent_name` ning
    `project_endpoint`.
 
-## Kataloog → õppetükk → agendi nimi
+## Kataloog → õppetund → agendi nimi
 
-| Kataloog | Õppetükk | Deploy agentina |
-|---------|----------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Intro AI Agentidesse](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| Kataloog | Õppetund | Juuruta agent kui |
+|---------|--------|-----------------|
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Sissejuhatus tehisintellekti agentidesse](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Tööriistade kasutamine](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Skalaarsete agentide deployimine](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentne RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Skaleeritavate agentide juurutamine](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
 ## Millistel õppetundidel on suitsutestid?
 
-Suitsutestid kehtivad õppetundidele, kus sa **deployid agenti**, kelle tekstivastuseid saab
-teadaoleva sisuga kontrollida. Õppetunnid, mis on kontseptuaalsed, töötavad vaid lokaalselt
-või annavad mitte-determineeritavaid loomingulisi tulemusi, on tahtlikult välistatud:
+Suitsutestid kehtivad õppetundidele, kus **juurutad agendi** mille tekstivastuseid saab
+võrrelda teadaoleva sisuga. Mõistepõhised, ainult lokaalselt käivitatavad
+või mittedeterministlikku loomingulist väljundit andvad õppetunnid on teadlikult välja jäetud:
 
-- **Õppetükk 17 (Kohalike AI agentide loomine)** töötab täielikult sinu tööjaamas koos
-  Foundry Localiga ja ei avalda Foundry Responses lõpp-punkti, seega see
-  tegevus ei kehti. Kontrolli seda lokaalselt sülearvuti abil.
-- Disainimustrite ja teooria õppetunnid (02, 03, 06, 07, 09, 12) ei paku deploy agenti,
-  mida võiks suitsutesti jaoks kasutada.
+- **Õppetund 17 (Kohalike tehisintellekti agentide loomine)** töötab täielikult sinu tööjaamas, kasutades
+  Foundry Locali ning **ei** avalda Foundry Responsesi lõpp-punkti, seega see
+  toiming ei kehti. Valideeri see, käivitades märkmiku lokaalselt.
+- Disaini- ja teooriaõppetunnid (02, 03, 06, 07, 09, 12) ei sisalda ühtainsat
+  juurutatavat agenti suitsutestimiseks.
 
-## Kataloogi skeem (kiire viide)
+## Kataloogi skeem (kiirviide)
 
-Iga kataloog on JSON dokument, mille tipp-tasemel on `tests` massiiv. Iga kirje POSTib
-ühe prompti ja kontrollib vastust:
+Iga kataloog on JSON-dokument, mille ülatasemel on `tests` massiiv. Iga kirje saadab POST-päringuga
+ühe viiba ja kontrollib vastust:
 
 | Väli | Tähendus |
 |-------|---------|
-| `id` | Unikaalne sammu identifikaator, mis trükitakse logisse. |
+| `id` | Logis kuvatav kordumatu sammu identifikaator. |
 | `description` | Inimloetav eesmärk. |
-| `prompt` | Agentile saadetud sõnum. |
-| `assertions.status` | Oodatud HTTP staatus (vaikimisi 200). |
-| `assertions.contains_any` | Läbib, kui vastus sisaldab mõnda neist alamstringidest. |
-| `assertions.contains_all` | Läbib, kui vastus sisaldab kõiki alamstringe. |
-| `assertions.contains_none` | Läbib, kui vastus ei sisalda ühtegi neist alamstringidest. |
-| `save_response_id_as` | Salvestab vastuse ID hilisemaks mitme pöörde sammuks. |
-| `use_previous_response_id` | Saadab selle pöörde seotuna salvestatud vastuse ID-ga. |
+| `prompt` | Agendile saadetav sõnum. |
+| `assertions.status` | Oodatav HTTP olek (vaikimisi 200). |
+| `assertions.contains_any` | Läbitud, kui vastus sisaldab mõnda neist alamstringidest. |
+| `assertions.contains_all` | Läbitud, kui vastus sisaldab kõiki alamstringe. |
+| `assertions.contains_none` | Läbitud, kui vastus ei sisalda ühtegi neist alamstringidest. |
+| `save_response_id_as` | Salvesta vastuse ID hilisema mitmevoorulise sammu jaoks. |
+| `use_previous_response_id` | Saada see voor salvestatud vastuse ID-ga aheldatult. |
 
-Kontrollid on tõstutundlikkust ignoreerivad alamstringi otsingud. Vaata
-[tegevuse dokumentatsiooni](https://github.com/marketplace/actions/ai-smoke-test) täielikku skeemi,
-sealhulgas Foundry hallatavaid vestlusressursse.
+Kontrollid on tõstutundetud alamstringi kontrollid. Vt
+[toimingu dokumentatsiooni](https://github.com/marketplace/actions/ai-smoke-test) täieliku
+skeemi kohta, sh Foundry hallatavad vestlusressursid.
 
 ---
 

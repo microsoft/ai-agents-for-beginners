@@ -1,90 +1,92 @@
-# Microsoft Foundry ile Ölçeklenebilir Ajanlar Dağıtmak
+# Microsoft Foundry ile Ölçeklenebilir Aracıları Dağıtma
 
-![Ölçeklenebilir Ajanlar Dağıtmak](../../../translated_images/tr/lesson-16-thumbnail.d78cace536bc5d50.webp)
+![Ölçeklenebilir Aracıları Dağıtma](../../../translated_images/tr/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Bu noktaya kadar kursta, `az login` ve birkaç ortam değişkeni tarafından yönlendirilen, dizüstü bilgisayarınızda, bir not defteri içinde çalışan ajanlar oluşturdunuz. Bu, öğrenmek için tam olarak doğru yoldur. Ancak binlerce müşterinin 3 sabah saatinde bağımlı olduğu bir ajanı çalıştırmak için doğru yol değildir.
+Kursun bu noktasına kadar dizüstü bilgisayarınızda, bir not defterinin içinde, `az login` ve bir avuç ortam değişkeniyle çalışan aracılar oluşturdunuz. Öğrenmek için bu tam da doğru yöntemdir. Ancak sabah 3'te binlerce müşterinin güvendiği bir aracıyı çalıştırmak için doğru yöntem değildir.
 
-Bu ders, "kendi makinemde çalışıyor" ile "prodüksiyonda güvenilir ve uygun maliyetli şekilde çalışıyor" arasındaki boşluktan bahseder. Bu boşluğu **Microsoft Foundry** ve **Microsoft Foundry Agent Service** kullanarak kapatıyoruz ve araçlar, getirme, bellek, değerlendirme ve izleme özelliklerine sahip gerçek bir müşteri destek ajanı inşa ediyoruz.
+Bu ders, "makinemde çalışıyor" ile "üretimde güvenilir ve uygun maliyetli şekilde çalışıyor" arasındaki farkı ele alıyor. Bu farkı **Microsoft Foundry** ve **Microsoft Foundry Agent Service** kullanarak kapatacağız ve bunu araçlara, getirmeye, belleğe, değerlendirmeye ve izlemeye sahip gerçek bir müşteri destek aracısı oluşturarak yapacağız.
 
 ## Giriş
 
-Bu ders şunları kapsayacak:
+Bu derste şunları ele alacağız:
 
-- Bir **prototip ajan** ile bir **dağıtılmış ajan** arasındaki fark ve geçişin çoğunlukla modelin *çevresindekilerle* ilgili olması.
-- Ajanlar için **dağıtım desenleri**: istemci barındırmalı, hizmet barındırmalı (Barındırılan Ajanlar) ve iş akışı düzenlemeli.
-- Microsoft Foundry'de **ajan yaşam döngüsü** — oluşturma, sürüm verme, dağıtma, değerlendirme, gözlemleme, emekliye ayırma.
-- **Ölçeklendirme stratejileri**: model yönlendirme, önbellekleme, eşzamanlılık ve durumsuz tasarım.
-- OpenTelemetry ve Foundry izleme ile **gözlemlenebilirlik**.
-- Model seçimi, yönlendirme ve değerlendirme kapıları ile **maliyet optimizasyonu**.
-- Kurumsal ihtiyaçlar: yönetişim, insan onayı ve MCP sunucularının prodüksiyonda güvenli çalıştırılması.
+- **Prototip aracısı** ile **dağıtılmış aracı** arasındaki farkı ve geçişin neden çoğunlukla modelin *çevresindeki* her şeyle ilgili olduğunu.
+- Aracılar için **dağıtım kalıplarını**: istemcide barındırılan, hizmette barındırılan (Hosted Agents) ve iş akışıyla düzenlenen.
+- Microsoft Foundry'deki **aracı yaşam döngüsünü** — oluşturma, sürümleme, dağıtma, değerlendirme, gözlemleme, kullanımdan kaldırma.
+- **Ölçeklendirme stratejilerini**: model yönlendirme, önbelleğe alma, eşzamanlılık ve durum bilgisi tutmayan tasarım.
+- OpenTelemetry ve Foundry izleme ile **gözlemlenebilirliği**.
+- Model seçimi, yönlendirme ve değerlendirme kapıları aracılığıyla **maliyet optimizasyonunu**.
+- **Kurumsal konuları**: yönetişim, insan onayı ve MCP sunucularını üretimde güvenli şekilde çalıştırma.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra şunları bileceksiniz:
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-- Belirli bir ajan iş yükü için doğru dağıtım modelini seçmek.
-- Bir ajanı Microsoft Foundry Agent Service'e dağıtarak sürümlendirilmiş, yönetilen ve gözlemlenebilir hale getirmek.
-- Bir ajanı izleme için donatmak ve her sürüm öncesi çalışan bir değerlendirme hattı kurmak.
-- Ölçekte gecikme ve maliyeti kontrol altında tutmak için model yönlendirme ve önbellekleme uygulamak.
-- Yüksek riskli işlemler için insan onay kapısı eklemek ve prodüksiyon ortamında MCP sunucusunu entegre etmek.
+- Belirli bir aracı iş yükü için doğru dağıtım kalıbını seçmek.
+- Sürümlenmiş, yönetilen ve gözlemlenebilir olması için bir aracıyı Microsoft Foundry Agent Service'e dağıtmak.
+- Bir aracıyı izleme için yapılandırmak ve her sürümden önce çalışan bir değerlendirme hattını devreye almak.
+- Ölçek büyüdükçe gecikme ve maliyeti denetim altında tutmak için model yönlendirme ve önbelleğe alma uygulamak.
+- Yüksek riskli eylemler için insan onayı kapısı eklemek ve bir MCP sunucusunu üretimde güvenli bir şekilde tümleştirmek.
 
-## Ön Gereksinimler
+## Önkoşullar
 
-Bu dersin önceki derslerin tamamlandığını ve şu konularda rahat olduğunuzu varsayar:
+Bu ders, önceki dersleri tamamladığınızı ve şu konularda rahat olduğunuzu varsayar:
 
-- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) ile ajan oluşturma (Ders 14).
+- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) ile aracı oluşturma (Ders 14).
 - [Araç Kullanımı](../04-tool-use/README.md) (Ders 4) ve [Agentic RAG](../05-agentic-rag/README.md) (Ders 5).
-- [Ajan Belleği](../13-agent-memory/README.md) (Ders 13) ve [Agentic Protokoller / MCP](../11-agentic-protocols/README.md) (Ders 11).
-- [Gözlemlenebilirlik ve Değerlendirme](../10-ai-agents-production/README.md) (Ders 10) — bu ders doğrudan üzerine inşa edilmiştir.
+- [Aracı Belleği](../13-agent-memory/README.md) (Ders 13) ve [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (Ders 11).
+- [Gözlemlenebilirlik ve Değerlendirme](../10-ai-agents-production/README.md) (Ders 10) — bu ders doğrudan bunların üzerine kuruludur.
 
-Ayrıca ihtiyacınız olacak:
+Ayrıca şunlara ihtiyacınız olacak:
 
-- En az bir dağıtılmış sohbet modeline sahip bir **Azure aboneliği** ve **Microsoft Foundry projesi**.
-- Kimlik doğrulaması yapılmış **Azure CLI** (`az login`).
-- Python 3.12+ ve depo içindeki paketler [`requirements.txt`](../../../requirements.txt).
+- En az bir dağıtılmış sohbet modelinin bulunduğu bir **Azure aboneliği** ve bir **Microsoft Foundry projesi**.
+- Projenin dizininde oturum açmış **Azure CLI** ve projede **Foundry User** rolü. [Kurs kurulumu ve oturum açma denetimlerini](../00-course-setup/README.md#verify-your-setup) izleyin.
+- Python 3.12+ ve depodaki [`requirements.txt`](../../../requirements.txt) paketleri.
 
-## Prototipten Prodüksiyona: Gerçekten Neler Değişir
+Not defterinin tamamı için tek bir dağıtım ve bellekteki ilke verileri yeterlidir. İki yönlendirme katmanını denemek için `AZURE_AI_SMALL_MODEL` ve `AZURE_AI_LARGE_MODEL` değişkenlerini aynı projedeki gerçek dağıtım adlarına ayarlayın. İsteğe bağlı Azure AI Search için hem `AZURE_SEARCH_SERVICE_ENDPOINT` hem de `AZURE_SEARCH_API_KEY` içinde salt okunur bir sorgu anahtarı sağlayın. Mevcut dizin (`contoso-policies` veya `AZURE_SEARCH_INDEX_NAME`), aranabilir ilke metni içermeli ve bunu alınabilir bir `content` alanında döndürmelidir. Not defteri dizinde sorgu çalıştırır; dizini oluşturmaz veya doldurmaz.
 
-Bir prototip ajan ile prodüksiyon ajanı aynı temel döngüyü paylaşır — mantık yürütme, araç çağırma, yanıt verme. Değişen, o döngünün etrafında sarılı olan her şeydir. Model, prodüksiyon ajanının yaklaşık %20'sidir; kalan %80 ise operasyonel iskelettir.
+## Prototipten Üretime: Gerçekte Neler Değişir?
 
-| Konu | Prototip | Prodüksiyon |
+Bir prototip aracısı ile üretim aracısı aynı temel döngüyü paylaşır — akıl yürütme, araçları çağırma, yanıt verme. Değişen, bu döngünün etrafındaki her şeydir. Model, üretim aracısının belki %20'sidir; diğer %80'lik kısmı operasyonel iskelettir.
+
+| Konu | Prototip | Üretim |
 | --- | --- | --- |
-| **Barındırma** | Dizüstünüzde çalışır | Barındırılan bir hizmet olarak çalışır, sürümlenir ve dağıtılır |
-| **Kimlik** | Kendi `az login` jetonunuz | Kapsamlı RBAC ile yönetilen kimlik |
-| **Durum** | Bellekte, yeniden başlatmada kaybolur | Harici (thread deposu, bellek servisi) |
-| **Hata** | Hata izlerini görürsünüz | Yeniden deneme, geri dönüşler, ölü mektup, uyarılar |
-| **Maliyet** | "Birkaç sent" | İstek başına takip edilir, yönlendirilir, önbelleğe alınır, bütçelenir |
-| **Kalite** | Çıktıyı gözle kontrol edersiniz | Her sürüm öncesi otomatik olarak değerlendirilir |
-| **Güven** | Her işlemi onaylarsınız | Politika + riskli işlemler için insan aracı |
+| **Barındırma** | Not defterinizde çalışır | Barındırılan bir hizmet olarak çalışır, sürümlenir ve kullanıma sunulur |
+| **Kimlik** | `az login` belirteciniz | Kapsamı belirlenmiş RBAC'ye sahip yönetilen kimlik |
+| **Durum** | Bellekte, yeniden başlatıldığında kaybolur | Harici olarak saklanır (iş parçacığı deposu, bellek hizmeti) |
+| **Hata** | Hata izini görürsünüz | Yeniden denemeler, geri dönüş seçenekleri, başarısız ileti kuyruğu, uyarılar |
+| **Maliyet** | "Birkaç kuruş tutuyor" | İstek başına izlenir, yönlendirilir, önbelleğe alınır, bütçelenir |
+| **Kalite** | Çıktıyı gözden geçirirsiniz | Her sürümden önce otomatik olarak değerlendirilir |
+| **Güven** | Her eylemi siz onaylarsınız | Riskli eylemler için ilke + insan denetimi |
 
-Bu tabloyu aklınızda tutun. Aşağıdaki her bölüm bunlardan birine karşılık gelir.
+Bu tabloyu aklınızda tutun. Aşağıdaki her bölüm bu satırlardan biriyle eşleşir.
 
-## Ajan Dağıtım Desenleri
+## Aracı Dağıtım Kalıpları
 
-Sık sık birlikte kullanacağınız üç desen vardır.
+Sıklıkla birlikte kullanacağınız üç kalıp vardır.
 
-Üretim çalışma zamanı seçmeden önce [Ders 02'de Microsoft ajan türlerine genel bakış](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) karşılaştırın. Model, talimatlar ve araçlar yeterliyse Foundry prompt aracını seçin, kendi çerçevenize, duruma, ara yazılıma veya çoklu ajan orkestrasyonuna ihtiyacınız varsa barındırılan bir ajan seçin. Microsoft Copilot harness (önizleme) ile bir prompt ajanı, yönetilen çok adımlı dosya, araç ve beceri işleri ekler, ancak Microsoft bu önizlemeyi üretim iş yükleri için önermemektedir. Harness, ayrı bir ajan türü değil, bir prompt ajanı çalışma zamanı seçimidir.
+Bir üretim çalışma zamanı seçmeden önce [Ders 02'de Microsoft aracı türlerine genel bakış](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) bölümünü karşılaştırın. Model, talimatlar ve araçlar yeterliyse Foundry prompt agent'ı; kendi çerçevenize, durumunuza, ara katman yazılımınıza veya çoklu aracı düzenlemesine ihtiyacınız varsa barındırılan bir aracı seçin. Microsoft Copilot harness (önizleme) kullanan bir prompt agent, yönetilen çok adımlı dosya, araç ve beceri işlemleri ekler; ancak Microsoft bu önizlemeyi üretim iş yükleri için önermez. Harness, prompt agent için bir çalışma zamanı tercihidir; ayrı bir aracı türü değildir.
 
-### 1. İstemci Barındırmalı Ajanlar
+### 1. İstemcide Barındırılan Aracılar
 
-Ajan nesnesi *kendi* uygulama sürecinizin içindedir. Kodunuz model sağlayıcıyı doğrudan çağırır; mantık döngüsü servisinizde çalışır. Önceki tüm derslerde bu yöntem kullanıldı.
+Aracı nesnesi *sizin* uygulama sürecinizde bulunur. Kodunuz doğrudan model sağlayıcısını çağırır; akıl yürütme döngüsü hizmetinizde çalışır. Önceki derslerin tamamında yaptığımız budur.
 
-- **Ne zaman kullanılır**: Döngü üzerinde tam kontrol gerektiğinde, özel arakatmanlar varsa veya ajan mevcut bir arka uca gömülü ise.
-- **Dezavantajı**: ölçeklendirme, durum ve dayanıklılığı kendiniz yönetirsiniz.
+- **Şu durumlarda kullanın:** Döngü üzerinde tam denetime, özel ara katman yazılımına ihtiyacınız varsa veya aracıyı mevcut bir arka uca yerleştiriyorsanız.
+- **Ödünleşim**: Ölçeklendirme, durum ve dayanıklılığın sorumluluğu size aittir.
 
-### 2. Barındırılan Ajanlar (Foundry Agent Service)
+### 2. Barındırılan Aracılar (Foundry Agent Service)
 
-Kendi ajan kodunuzu ve çerçevenizi bir konteyner içine paketleyin. Kodunuz muhakeme döngüsüne ve orkestrasyona sahiptir; Foundry konteynerı çalıştırır ve uç nokta, kimlik, ölçeklendirme ve gözlemlenebilirlik sağlar. Bu, Foundry'nin orkestrasyona da sahip olduğu prompt ajanından farklıdır.
+Kendi aracı kodunuzu ve çerçevenizi bir kapsayıcıya paketleyin. Akıl yürütme döngüsünün ve düzenlemenin sahibi kodunuzdur; Foundry kapsayıcıyı çalıştırır ve uç nokta, kimlik, ölçeklendirme ve gözlemlenebilirlik sağlar. Bu, düzenlemeyi Foundry'nin de üstlendiği bir prompt agent'tan farklıdır.
 
-- **Ne zaman kullanılır**: Foundry tarafından yönetilen barındırma ile kendi çerçevenize, duruma, ara yazılıma veya çoklu ajan orkestrasyonuna ihtiyacınız olduğunda.
-- **Dezavantajı**: Foundry barındırmayı yönetiyor olsa da, yine de ajan mantığınızı ve bağımlılıklarınızı koruyorsunuz.
+- **Şu durumlarda kullanın:** Foundry tarafından yönetilen barındırma ile kendi çerçevenize, durumunuza, ara katman yazılımınıza veya çoklu aracı düzenlemesine ihtiyacınız varsa.
+- **Ödünleşim**: Barındırmayı Foundry yönetse de aracı mantığınızı ve bağımlılıklarınızı yine siz sürdürürsünüz.
 
-### 3. Ajan İş Akışları
+### 3. Aracı İş Akışları
 
-Birden çok ajan (ve araç) açık kontrol akışıyla bir grafik halinde birleşir — sıralı adımlar, dallanma, insan onay düğümleri ve duraklatılabilen ve devam ettirilebilen dayanıklı kontrol noktaları. Bu, Microsoft Agent Framework'ün **İş Akışları** özelliğinin dağıtım ölçeğinde uygulamasıdır.
+Birden çok aracı (ve araç), açık bir kontrol akışıyla bir grafikte birleştirilir — sıralı adımlar, dallanma, insan onayı düğümleri ve duraklatılıp sürdürülebilen kalıcı denetim noktaları. Bu, Microsoft Agent Framework **Workflows** özelliğinin dağıtım ölçeğinde uygulanmasıdır.
 
-- **Ne zaman kullanılır**: Tek bir görev birkaç uzmanlaşmış ajanı kapsıyorsa veya ortasında bir onay adımı gerektiriyorsa.
-- **Dezavantajı**: daha fazla hareketli parça; düzenleme seviyesinde gözlemlenebilirlik gerekir.
+- **Şu durumlarda kullanın:** Tek bir görev birkaç uzmanlaşmış aracı kapsıyorsa veya ortada bir onay adımı gerektiriyorsa.
+- **Ödünleşim**: Daha fazla hareketli parça vardır; düzenleme düzeyinde gözlemlenebilirlik gerekir.
 
 ```mermaid
 flowchart TB
@@ -103,9 +105,9 @@ flowchart TB
     end
 ```
 
-## Microsoft Foundry'de Ajan Yaşam Döngüsü
+## Microsoft Foundry'de Aracı Yaşam Döngüsü
 
-Bir ajan dağıtmak tek seferlik bir `push` değildir. Bir döngüdür ve yazılım sürüm döngüsü gibidir çünkü aslında odur.
+Bir aracıyı dağıtmak tek seferlik bir `push` değildir. Bu bir döngüdür ve yazılım sürüm döngüsüne çok benzer; çünkü tam olarak öyledir.
 
 ```mermaid
 flowchart LR
@@ -119,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Önemli fikir, [Ders 10](../10-ai-agents-production/README.md) dan alınmıştır: **çevrimdışı değerlendirme bir kapıdır, sonradan düşünülmez.** Yeni bir ajan sürümü değerlendirme eşiklerinizi geçmeden dağıtılmaz. Çevrimiçi gözlemlenebilirlik gerçek dünya hatalarını çevrimdışı test setinize geri besler. İşte tüm döngü budur.
+[Ders 10](../10-ai-agents-production/README.md) konusundan aktarılan temel fikir şudur: **çevrimdışı değerlendirme sonradan akla gelen bir şey değil, bir geçittir.** Yeni bir aracı sürümü, değerlendirme eşiklerinizi aşmadığı sürece yayımlanmaz. Çevrimiçi gözlemlenebilirlik de gerçek dünyadaki hataları çevrimdışı test kümenize geri taşır. Döngünün tamamı budur.
 
 ## Ölçeklendirme Stratejileri
 
-Bir ajanı ölçeklendirmek, durumsuz bir web API'sini ölçeklendirmekten farklıdır çünkü her istek birden çok pahalı model ve araç çağrısı tetikleyebilir. Yükün çoğunu taşıyan dört teknik vardır.
+Bir aracıyı ölçeklendirmek, durum bilgisi tutmayan bir web API'sini ölçeklendirmekten farklıdır; çünkü her istek birden çok maliyetli model ve araç çağrısını tetikleyebilir. Yükün büyük bölümünü dört teknik karşılar.
 
-**Durumsuz istek işleme.** İşlem belleğinde kullanıcıya özel durum tutmayın. Konuşma threadlerini Foundry thread deposunda veya bir bellek servisi içinde saklayın, böylece herhangi bir örnek herhangi bir isteği işleyebilir. Bu yatay ölçeklendirmeyi mümkün kılar — örnek ekleyin, yapışkan oturumlara gerek yok.
+**Durum bilgisi tutmayan istek işleme.** Süreç belleğinizde kullanıcı başına durum tutmayın. Konuşma iş parçacıklarını Foundry iş parçacığı deposunda veya bir bellek hizmetinde kalıcı hâle getirin; böylece her örnek her isteği işleyebilir. Yatay ölçeklendirmeyi sağlayan şey budur — örnek ekleyin, yapışkan oturumlara gerek kalmasın.
 
-**Model yönlendirme.** Her istek en yetenekli (ve en pahalı) modelinizi gerektirmez. Basit istekleri — niyet sınıflandırması, kısa gerçekçi cevaplar — küçük, hızlı bir modele yönlendirin ve büyük modeli gerçek mantık yürütme için ayırın. Foundry'nin **Model Router** bunu sizin için yapabilir veya hafif bir sınıflandırıcıyı kendiniz uygulayabilirsiniz. Labda bu DIY versiyonunu inşa edeceksiniz.
+**Model yönlendirme.** Her istek en yetenekli (ve en pahalı) modelinizi gerektirmez. Basit istekleri — amaç sınıflandırması, kısa ve olgusal yanıtlar — küçük ve hızlı bir modele yönlendirin; büyük modeli gerçek akıl yürütme gerektiren durumlar için ayırın. Foundry'nin **Model Router** özelliği bunu sizin için yapabilir veya kendiniz hafif bir sınıflandırıcı uygulayabilirsiniz. Laboratuvarda kendin yap sürümünü oluşturacaksınız.
 
-**Yanıt önbellekleme.** Birçok destek sorgusu neredeyse tekrarlanan sorulardır ("şifremi nasıl sıfırlarım?"). Yaygın soruların cevaplarını önbelleğe alın ve model çağrısı yapmadan servis edin. Orta derecede bir önbellek isabet oranı anlamlı olarak maliyet ve gecikmeyi düşürür.
+**Yanıtları önbelleğe alma.** Birçok destek sorgusu birbirine çok benzer ("parolamı nasıl sıfırlarım?"). Sık sorulan soruların yanıtlarını önbelleğe alın ve modele hiç gitmeden sunun. Mütevazı bir önbellek isabet oranı bile maliyeti ve gecikmeyi anlamlı ölçüde azaltır.
 
-**Eşzamanlılık ve geri basınç.** Model sağlayıcılar oran limitlerine sahiptir. Eşzamanlılığı sınırlandırın, üssel geri çekilme ile yeniden denemeler kullanın ve nazikçe başarısız olun (sıraya alınmış "üzerinde çalışıyoruz" yanıtı 500 hatasından iyidir).
+**Eşzamanlılık ve geri basınç.** Model sağlayıcılarının hız sınırları vardır. Eşzamanlılığınızı sınırlayın, üstel geri çekilmeyle yeniden denemeler kullanın ve hataları zarifçe yönetin (sıraya alınmış bir "üzerinde çalışıyoruz" yanıtı, 500 hatasından iyidir).
 
 ```mermaid
 flowchart LR
@@ -145,13 +147,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## Prodüksiyonda Gözlemlenebilirlik
+## Üretimde Gözlemlenebilirlik
 
-Göremediğinizi yönetemezsiniz. Ders 10'da anlatıldığı gibi, Microsoft Agent Framework **OpenTelemetry** izlerini doğal olarak yayımlar — her model çağrısı, araç çağrısı ve düzenleme adımı bir iz aralığı olur. Prodüksiyonda bu aralıkları Microsoft Foundry'e (ya da herhangi bir OTel uyumlu arka uca) aktarırsınız, böylece:
+Göremediğiniz bir şeyi işletemezsiniz. Ders 10'da ele alındığı gibi Microsoft Agent Framework, **OpenTelemetry** izlerini yerel olarak oluşturur — her model çağrısı, araç çağrısı ve düzenleme adımı bir span hâline gelir. Üretimde bu span'leri Microsoft Foundry'ye (veya OTel uyumlu başka bir arka uca) aktarırsınız; böylece şunları yapabilirsiniz:
 
-- Tek bir müşteri şikayetini model ve araç çağrıları boyunca uçtan uca izleyebilirsiniz.
-- Zaman içinde p50/p95 gecikme ve istek başına maliyeti izleyebilirsiniz.
-- Hata oranı artışları ve maliyet anomalileri için kullanıcılarınız (veya finans ekibiniz) fark etmeden önce uyarı alabilirsiniz.
+- Tek bir müşteri şikâyetini tüm model ve araç çağrıları boyunca baştan sona izlemek.
+- p50/p95 gecikmesini ve istek başına maliyeti zaman içinde izlemek.
+- Kullanıcılarınız (veya finans ekibiniz) fark etmeden önce hata oranındaki ani artışlar ve anormal maliyetler için uyarı oluşturmak.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -164,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-`customer.tier` ve `routed.model` gibi özellikler, iz duvarını cevap verilebilir sorulara dönüştürür ("kurumsal müşteriler küçük modele çok sık mı yönlendiriliyor?").
+`customer.tier` ve `routed.model` gibi öznitelikler, izlerle dolu bir yığını yanıtlanabilir sorulara ("kurumsal müşteriler küçük modele çok sık mı yönlendiriliyor?") dönüştüren şeydir.
 
 ## Maliyet Optimizasyonu
 
-Prodüksiyon ajanlarındaki maliyet en çok tokenlardan kaynaklanır. Etkiye göre sıralanmış üç kaldıraç:
+Üretim aracıları için maliyeti belirleyen başlıca unsur belirteçlerdir. Etki sırasına göre üç kaldıraç:
 
-1. **Modeli doğru boyutlandırın.** Değerlendirme kapısından geçen küçük bir model, genellikle geçen büyük bir modelden daha ucuzdur. Küçük modelin yeterince iyi olduğunu kanıtlamak için değerlendirmeyi kullanın, en büyük modeli varsayılan olarak seçmek yerine.
-2. **Karmaşıklığa göre yönlendirme yapın.** Yukarıdaki gibi — büyük-model mantığı gerektiren isteklere yalnızca büyük model fiyatı ödeyin.
-3. **Agresif önbellekleme yapın.** En ucuz model çağrısı, hiç yapmadığınız çağrıdır.
+1. **Modeli doğru boyutlandırın.** Değerlendirme kapınızı geçen küçük bir model, neredeyse her zaman kapıyı geçen büyük bir modelden daha ucuzdur. Tedbiren en büyük modeli varsayılan olarak kullanmak yerine, küçük modelin yeterince iyi olduğunu *kanıtlamak* için değerlendirmeyi kullanın.
+2. **Karmaşıklığa göre yönlendirin.** Yukarıda belirtildiği gibi — büyük modelin akıl yürütmesini gerektiren isteklerde yalnızca büyük model fiyatını ödeyin.
+3. **Yoğun biçimde önbelleğe alın.** En ucuz model çağrısı, hiç yapmadığınız çağrıdır.
 
-Değerlendirme kapıları ve maliyet kontrolü aynı disiplindir, iki farklı açıdan: değerlendirme size *kalite tabanını* söyler, yönlendirme ve önbellekleme sizi o tabanın *maliyetine* mümkün olduğunca yakın tutar.
+Değerlendirme kapıları ve maliyet denetimi, aynı disiplini iki farklı açıdan ele alır: değerlendirme size *kalite tabanını* söyler; yönlendirme ve önbelleğe alma ise bu tabanın *maliyetine* olabildiğince yaklaşmanızı sağlar.
 
-## Kurumsal Dağıtım Dikkatleri
+## Kurumsal Dağıtım Konuları
 
-**Yönetişim.** Barındırılan Ajanlar Foundry'nin RBAC'sini, içerik güvenliğini ve denetim kayıtlarını devralır. Her ajan için en az ayrıcalığa sahip yönetilen bir kimlik verin — bilgi tabanına salt okuma erişimi, bilet API'sine kapsamlı erişim, başka bir şey değil.
+**Yönetişim.** Barındırılan Aracılar Foundry'nin RBAC, içerik güvenliği ve denetim günlüğü özelliklerini devralır. Her aracıya yalnızca ihtiyaç duyduğu en düşük ayrıcalığa sahip bir yönetilen kimlik verin — bilgi tabanına salt okunur erişim, bilet API'sine kapsamı belirlenmiş erişim, fazlası değil.
 
-**İnsan aracı.** Bazı işlemler doğrudan otomatikleştirilemeyecek kadar önemlidir — geri ödeme yapma, hesap silme, hukuk ekibine yükseltme gibi. Microsoft Agent Framework **onay gerektiren** araçları destekler: ajan işlemi önerir, yürütme duraklar, insan onaylar veya reddeder ve iş akışı devam eder. Bu temel yapıyı [Ders 6](../06-building-trustworthy-agents/README.md) 'da gördünüz; burada dağıtıyorsunuz.
+**İnsan denetimi.** Bazı eylemler doğrudan otomatikleştirilemeyecek kadar ciddi sonuçlar doğurur — para iadesi yapmak, hesabı silmek, hukuk ekibine iletmek. Microsoft Agent Framework, **onay gerektiren** araçları destekler: aracı eylemi önerir, yürütme duraklatılır, bir insan onaylar veya reddeder ve iş akışı sürdürülür. Bu temel bileşeni [Ders 6](../06-building-trustworthy-agents/README.md) içinde gördünüz; burada onu dağıtacaksınız.
 
-**Prodüksiyonda MCP.** [MCP](../11-agentic-protocols/README.md), ajanınızın harici araçları standart bir arayüzle kullanmasını sağlar. Prodüksiyonda her MCP sunucusunu güvensiz bir sınır olarak ele alın: sunucu sürümünü sabitleyin, kapsamlı kimlikle çalıştırın, çıktılarını doğrulayın ve asla sırları ona açmayın. MCP sunucu bir bağımlılıktır; bağımlılıklar yamalanır, denetlenir ve oran sınırına tabi tutulur.
+**Üretimde MCP.** [MCP](../11-agentic-protocols/README.md), aracınızın standart bir arayüz üzerinden harici araçları kullanmasına olanak tanır. Üretimde her MCP sunucusunu güvenilmeyen bir sınır olarak ele alın: sunucu sürümünü sabitleyin, kapsamı belirlenmiş bir kimlikle çalıştırın, çıktılarını doğrulayın ve ona asla sırlarınızı açmayın. MCP sunucusu bir bağımlılıktır; bağımlılıklara yama uygulanır, bağımlılıklar denetlenir ve hız sınırları belirlenir.
 
 ```mermaid
 flowchart TB
@@ -207,24 +209,24 @@ flowchart TB
     end
 ```
 
-Bu üç diyagram — geliştirme, dağıtım, çalışma zamanı — ajanın yaşamının üç aşamasındaki aynı halidir. Ardından gelen lab size bunu inşa ettirir.
+Bu üç diyagram — geliştirme, dağıtım, çalışma zamanı — bir aracının yaşamının üç aşamasındaki aynı aracıyı gösterir. Sonraki laboratuvar, onu oluşturma sürecinde size yol gösterecek.
 
-## Uygulamalı Lab: Prodüksiyona Hazır Bir Müşteri Destek Ajanı
+## Uygulamalı Laboratuvar: Üretime Hazır Bir Müşteri Destek Aracısı
 
-[`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) dosyasını açın ve baştan sona ilerleyin. Her prodüksiyon konusu iç içe olan bir **Contoso müşteri destek ajanı** oluşturacaksınız:
+[`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) dosyasını açın ve baştan sona uygulayın. Üretimle ilgili tüm konuların devreye alındığı bir **Contoso müşteri destek aracısı** oluşturacaksınız:
 
-1. **Araç çağırma** — sipariş durumu sorgulama ve destek ticketları açma.
-2. **RAG** — bilgi tabanından politika sorularına cevap ver (Azure AI Search, dizüstü çalışması için önbelleklİ bir yedek ile, böylece Search kaynağı olmadan çalışır).
-3. **Bellek** — konuşma turu boyunca müşteriyi hatırla.
-4. **Model yönlendirme** — bir karmaşıklık sınıflandırıcısı her isteği küçük veya büyük modele gönderir.
-5. **Yanıt önbellekleme** — tekrar eden sorular önbellekten servis edilir.
-6. **İnsan onayı** — eşiğin üzerindeki geri ödemeler insan onayı bekler.
-7. **Değerlendirme hattı** — küçük çevrimdışı test seti ajanı puanlar ve sürüm kapısı olarak görev yapar.
+1. **Araç çağırma** — sipariş durumunu sorgulama ve destek bileti açma.
+2. **RAG** — bir bilgi tabanındaki ilkelerle ilgili soruları yanıtlama (Azure AI Search; not defterinin Search kaynağı olmadan da çalışabilmesi için bellek içi yedek seçenek).
+3. **Bellek** — konuşma turları boyunca müşteriyi hatırlama.
+4. **Model yönlendirme** — bir karmaşıklık sınıflandırıcısı her isteği küçük veya büyük bir modele yönlendirir.
+5. **Yanıtları önbelleğe alma** — yinelenen sorular önbellekten yanıtlanır.
+6. **İnsan onayı** — eşiğin üzerindeki para iadeleri, insan onayı için duraklatılır.
+7. **Değerlendirme hattı** — küçük bir çevrimdışı test kümesi aracıyı puanlar ve sürüm kapısı görevi görür.
 8. **Gözlemlenebilirlik** — her isteğin çevresinde OpenTelemetry izleme.
 
-### Adım Adım
+### Uygulama Adımları
 
-Dizüstü, her prodüksiyon konusu için kendi içinde çalıştırılabilir bölüm olacak şekilde düzenlenmiştir. Kalbi yönlendirme-artı-önbellekleme istek işlemcisidir:
+Not defteri, üretimle ilgili her konunun kendi başına çalışan bir bölüm olacağı şekilde düzenlenmiştir. İşin merkezinde yönlendirme ve önbelleğe alma kullanan istek işleyicisi bulunur:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -247,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Sürümü koruyan değerlendirme kapısı şöyle görünür:
+Sürümü koruyan değerlendirme kapısı şu şekilde görünür:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -261,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Her satırı okuyun — dizüstü, hiçbir şeyin bir framework çağrısının arkasına saklanmaması için primitifleri kasıtlı olarak küçük tutar.
+Her satırı okuyun — not defterindeki temel bileşenler kasıtlı olarak küçük tutulmuştur; böylece hiçbir şey bir çerçeve çağrısının ardına gizlenmez.
 
-## Dağıtılmış Ajanı Duman Testleri ile Doğrulama
+## Dağıtılmış Bir Aracıyı Duman Testleriyle Doğrulama
 
-Yukarıdaki değerlendirme kapısı ajan nesnenize *çevrimdışı* çalışır. Bir Ajan Barındırılan Ajan olarak dağıtıldıktan sonra, bir tane daha, hatta daha ucuz bir kontrol gerekir: **dağıtılan uç nokta gerçekten cevap veriyor mu?**
+Yukarıdaki değerlendirme kapısı, aracı nesnenize karşı *çevrimdışı* çalışır. Aracı bir Hosted Agent olarak dağıtıldığında, bir kontrol daha gerekir; bu kontrol daha da ucuzdur: **dağıtılmış uç nokta gerçekten yanıt veriyor mu?**
 
-"Başarıyla" dağıtmak sadece kontrol düzleminin tanımı kabul ettiğini kanıtlar — ajan yanıt verdiğini kanıtlamaz. Eksik bir bağımlılık, yanlış model yönlendirme veya süresi dolmuş bir bağlantı, hiçbir şey döndürmeyen yeşil bir dağıtıma yol açabilir. Bir **duman testi**, tam değerlendirme maliyetine katlanmadan saniyeler içinde, her dağıtımda bunu yakalar.
+“Başarıyla” dağıtım yapmak, yalnızca kontrol düzleminin tanımı kabul ettiğini kanıtlar; aracının yanıt verdiğini kanıtlamaz. Eksik bir bağımlılık, hatalı bir model yönlendirmesi veya süresi dolmuş bir bağlantı, yeşil görünen ama hiçbir şey döndürmeyen bir dağıtımla sonuçlanabilir. Her dağıtımda, tam bir değerlendirmenin maliyetine katlanmadan bunu saniyeler içinde yakalayan bir **duman testi** bu sorunu yakalar.
 
-Bu depo, [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action üzerinde inşa edilmiş kullanıma hazır bir duman testi hattı sağlar:
+Bu depoda, şu temele dayanan, kullanıma hazır bir duman testi işlem hattı bulunur: [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
 
-- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json), Contoso destek ajanı için istemleri ve doğrulamaları içerir (temellendirilmiş politika cevapları, sipariş sorgulama, konu dışına çıkmama ve çok turlu thread sürekliliği). Diğer derslerin ajan katalogları onun yanındadır — bkz. [`tests/README.md`](../tests/README.md).
-- **İş Akışı** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) Azure OIDC ile giriş yapar ve her istemi ajanın Yanıtlar uç noktasına POST eder, herhangi bir doğrulama başarısızlığında işi başarısız sayar.
+- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) Contoso destek aracısı için istemleri ve doğrulamaları içerir (politika yanıtlarının kaynaklara dayanması, sipariş sorgulama, konudan sapmama ve çok turlu konuşma sürekliliği). Diğer derslerdeki araçlar için kataloglar da yanında bulunur; bkz. [`tests/README.md`](../tests/README.md).
+- **İş akışı** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) Azure OIDC ile oturum açar ve her istemi aracının Responses uç noktasına POST eder; herhangi bir doğrulama başarısız olursa işi başarısız sayar.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -283,108 +285,108 @@ Bu depo, [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) G
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Ajanınız dağıtıldıktan sonra **Actions** sekmesinden çalıştırın, Foundry proje uç noktanızı ve ajan adınızı sağlayarak. Federated identity, Foundry proje kapsamı için **Azure AI User** rolüne ihtiyaç duyar. Katmanları bir piramit olarak düşünün: her dağıtımdan sonra çalışan duman testleri (erişilebilir ve yanıt veriyor mu?), terfi öncesi çalışan çevrimdışı değerlendirme (gönderime uygun mu?) ve sürekli çalışan çevrimiçi değerlendirme (gerçek ortamda nasıl çalışıyor?).
+Aracınızı dağıttıktan sonra bunu **Actions** sekmesinden çalıştırın; Foundry proje uç noktanızı ve aracının adını girin. Birleşik kimlik, aracıyı değiştirmeden uç noktayı çağırır: aracıya **Foundry Agent Consumer** rolünü verin ya da birden fazla aracı test etmek için bu rolü projeye verin. Katmanları bir piramit gibi düşünün: duman testleri (erişilebilir ve yanıt veriyor mu?) her dağıtımda çalışır; çevrimdışı değerlendirme (yayına almaya yetecek kadar iyi mi?) yükseltmeden önce çalışır; çevrimiçi değerlendirme ise (gerçek kullanımda nasıl performans gösteriyor?) sürekli çalışır.
 
 ## Bilgi Kontrolü
 
-Ödeve geçmeden önce anlayışınızı test edin.
+Ödeve geçmeden önce anladıklarınızı sınayın.
 
-**1. Üretim ajanının yaklaşık ne kadarı "model"dir ve geri kalanı nedir?**
+**1. Üretim ortamındaki bir aracının yaklaşık ne kadarı “model”dir, geri kalanı nedir?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Model, sistemin azınlığıdır — genellikle yaklaşık %20 olarak belirtilir. Geri kalanı operasyonel iskelettir: barındırma ve sürümleme, kimlik ve RBAC, dışa aktarılmış durum, hata yönetimi, maliyet takibi, değerlendirme ve insan etkileşimli kontroller. Üretime geçmek, çoğunlukla akıl yürütme döngüsünün *çevresinde* her şeyi inşa etmektir.
+Model, sistemin küçük bir bölümünü oluşturur; genellikle yaklaşık %20 olduğu belirtilir. Geri kalanı operasyonel iskelettir: barındırma ve sürüm oluşturma, kimlik ve RBAC, harici duruma aktarma, hata yönetimi, maliyet takibi, değerlendirme ve insan denetimli kontroller. Üretime geçmek, çoğunlukla akıl yürütme döngüsünün *çevresinde* geri kalan her şeyi oluşturmaktır.
 </details>
 
-**2. Ne zaman bir Hosted Agent yerine istemci barındırılan ajan tercih edersiniz?**
+**2. İstemci tarafından barındırılan bir aracı yerine hangi durumlarda Hosted Agent tercih edersiniz?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Kendi çerçevenizi ve muhakeme döngünüzü korumak, Foundry'nin konteyner barındırmayı, uç noktayı, ölçeklendirmeyi, kimliği ve gözlemlenebilirliği yönetmesini istiyorsanız barındırılan bir ajan seçin. Yine de kodunuzu ve bağımlılıklarınızı muhafaza edersiniz. O kodun kendi uygulama sürecinizde kalması gerekiyorsa istemci tarafından barındırılanı seçin; Foundry'nin orkestrasyona da sahip olmasını istiyorsanız prompt ajanı seçin.
+Kendi çerçevenizi ve akıl yürütme döngünüzü korurken kapsayıcı barındırma, uç nokta, ölçeklendirme, kimlik ve gözlemlenebilirliği Foundry'nin yönetmesini istiyorsanız Hosted Agent'ı tercih edin. Kodunuzun ve bağımlılıklarınızın bakımını yine siz yaparsınız. Kodun kendi uygulama sürecinizde kalması gerekiyorsa istemci tarafından barındırılanı; orkestrasyonu da Foundry'nin üstlenmesini istiyorsanız istem aracısını tercih edin.
 </details>
 
-**3. Ölçeklenebilir bir ajanın kendi işlem belleğinde durumsuz olması neden zorunludur?**
+**3. Ölçeklenebilir bir aracının kendi süreç belleğinde durumsuz olması neden gerekir?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Böylece herhangi bir örnek herhangi bir isteği işleyebilir, bu da yapışkan oturum olmadan yatay ölçeklenmeye izin verir. Kullanıcı başına konuşma durumu bir iş parçacığı deposuna veya bellek servisine dışa aktarılır. Durum işlem belleğinde olsaydı, yeniden başlatmada kaybolur ve yükü serbestçe dağıtamazsınız.
+Böylece her örnek her isteği işleyebilir ve yapışkan oturumlara ihtiyaç duymadan yatay ölçeklendirme yapılabilir. Kullanıcı başına konuşma durumu, bir iş parçacığı deposuna veya bellek hizmetine harici olarak aktarılır. Durum süreç belleğinde olsaydı, yeniden başlatmada kaybolur ve yükü serbestçe dağıtamazdınız.
 </details>
 
-**4. Model yönlendirmesi hangi problemi çözer ve değerlendirme ile ilişkisi nedir?**
+**4. Model yönlendirme hangi sorunu çözer ve değerlendirmeyle nasıl ilişkilidir?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Yönlendirme, basit istekleri küçük, ucuz ve hızlı modele gönderir ve büyük modeli gerçek akıl yürütme için ayırır; böylece gecikmeyi ve maliyeti kontrol eder. Değerlendirme ile ilişkili çünkü değerlendirme, küçük modelin belirli bir istek türü için yeterince iyi olduğunu *kanıtlar* — değerlendirme olmadan yönlendirme tahmin yürütmektir.
+Yönlendirme, basit istekleri küçük, ucuz ve hızlı bir modele gönderirken büyük modeli gerçek akıl yürütme gerektiren durumlara ayırarak hem gecikmeyi hem maliyeti kontrol eder. Değerlendirmeyle bağlantılıdır; çünkü küçük modelin bir istek sınıfı için yeterince iyi olduğunu *kanıtlayan* şey değerlendirmedir; değerlendirme olmadan yönlendirme yapmak tahminde bulunmaktır.
 </details>
 
-**5. "Değerlendirme geçidi" nedir ve yaşam döngüsünde nerededir?**
+**5. “Değerlendirme kapısı” nedir ve yaşam döngüsünün neresinde yer alır?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Bir değerlendirme geçidi, yeni ajan sürümüne karşı çevrimdışı bir test seti çalıştırır ve geçiş oranı eşik değeri aşılmadan dağıtımı engeller. Yaşam döngüsünde "sürüm" ile "dağıtım" arasında yer alır, kaliteyi yayımdan sonra kontrol etmek yerine çıkış için önkoşul yapar.
+Değerlendirme kapısı, yeni bir aracı sürümüne karşı çevrimdışı bir test kümesi çalıştırır ve geçme oranı belirlenen eşiği aşmadıkça dağıtımı engeller. Yaşam döngüsünde “sürüm” ile “dağıtım” arasında yer alır; böylece kalite, dağıtımdan sonra kontrol edilecek bir şey değil, sürümün yayımlanması için ön koşul olur.
 </details>
 
-**6. Üretimde bir MCP sunucusu neden güvenilmeyen bir sınır olarak değerlendirilmelidir?**
+**6. Bir MCP sunucusu üretimde neden güvenilmeyen bir sınır olarak ele alınmalıdır?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Çünkü ajanınızın bağlandığı harici bir bağımlılıktır. Versiyonunu sabitlemeli, sınırlı kimlik ile çalıştırmalı, çıktılarını doğrulamalı, hız sınırı koymalı ve asla sırları ifşa etmemelisiniz — herhangi bir üçüncü taraf bağımlılığa uyguladığınız disiplindir bu. Çıktıları ajanınızın akıl yürütmesine akar, bu yüzden doğrulanmamış güvenlik riski oluşturur.
+Çünkü aracınızın çağırdığı harici bir bağımlılıktır. Sürümünü sabitlemeli, kapsamı sınırlandırılmış bir kimlikle çalıştırmalı, çıktılarının doğruluğunu denetlemeli, hızını sınırlamalı ve ona asla gizli bilgileri açmamalısınız; üçüncü taraf herhangi bir bağımlılığa uyguladığınız disiplinin aynısı. Çıktıları aracınızın akıl yürütme sürecine dahil olduğundan, doğrulamadan güvenmek bir güvenlik riskidir.
 </details>
 
-**7. Genellikle üretim ajanı maliyetine en büyük etkiyi yapan tek değişiklik nedir ve neden?**
+**7. Üretimde aracının maliyetini genellikle en çok etkileyen tek değişiklik nedir ve neden?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Modelin doğru boyutlandırılması — değerlendirme geçidini geçen en küçük modeli kullanmak. Maliyet, tokenlarla belirlenir ve kaliteyi karşılayan küçük bir model genellikle daha büyük bir modelden daha ucuzdur. Ön belleğe alma ve yönlendirme maliyeti daha da düşürür, ama doğru temel model seçimi en büyük birinci derece etkidir.
+Model boyutunu doğru seçmek; yani değerlendirme kapınızı hâlâ geçebilen en küçük modeli kullanmak. Maliyeti belirleyen esas unsur belirteçlerdir ve kalite eşiğini karşılayan küçük bir model, neredeyse her zaman büyük bir modelden daha ucuzdur. Önbelleğe alma ve yönlendirme maliyeti daha da düşürür; ancak en büyük ilk etkiyi doğru temel modeli seçmek yaratır.
 </details>
 
-**8. `customer.tier` ve `routed.model` gibi span özniteliklerinin gözlemlenebilirlikte rolü nedir?**
+**8. Gözlemlenebilirlikte aşağıdakiler gibi aralık öznitelikleri ne işe yarar: `customer.tier` ve `routed.model` ??**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Ham izleri yanıtlanabilir iş sorularına dönüştürürler. Öznitelikler olmadan elinizde sadece span yığını vardır; onlarla "kurumsal müşteriler küçük modele çok sık yönlendiriliyor mu?" ya da "en yavaş isteklerimizi hangi model işliyor?" sorularını sorabilirsiniz. Öznitelikler, telemetrileri operasyonunuz için önemli boyutlara göre dilimlemenin yoludur.
+Ham izleri, yanıtlanabilir iş sorularına dönüştürürler. Öznitelikler olmadan elinizde yalnızca bir yığın aralık olur; onlarla “Kurumsal müşteriler çok sık küçük modele mi yönlendiriliyor?” veya “En yavaş isteklerimizi hangi model işliyor?” diye sorabilirsiniz. Öznitelikler, telemetriyi operasyonunuz için önemli boyutlara göre ayırmanızı sağlar.
 </details>
 
 ## Ödev
 
-Laboratuvardaki müşteri destek ajanını alın ve belirli bir senaryo için güçlendirin: **bir SaaS şirketi için abonelik faturalama destek ajanı.**
+Laboratuvardaki müşteri destek aracısını alın ve belirli bir senaryo için sağlamlaştırın: **bir SaaS şirketinin abonelik faturalandırma destek aracısı.**
 
-Teslimatınız şunları içermelidir:
+Gönderiniz şunları içermelidir:
 
-1. **Araçları** faturalama ile ilgili olanlarla değiştirin: `get_subscription_status`, `get_invoice`, ve `issue_credit` (50$ üzeri kredi insan onayı gerektirir).
-2. Şirketin iade politikası, faturalama döngüsü ve iptal politikası hakkında üç RAG belgesi **ekleyin**.
-3. En az iki insan onay yolu tetikleyen en az sekiz vaka içeren **değerlendirme setini genişletin** ve değerlendirme geçidinizin doğru geçtiğini ya da geçmediğini doğrulayın.
-4. Bir maliyet raporu **ekleyin**: ajana on karışık sorgu gönderdikten sonra, kaç tanesinin küçük modele, kaç tanesinin büyük modele, ve kaç tanesinin önbellekten verildiğini yazdırın.
+1. **Araçları** faturalandırmayla ilgili araçlarla değiştirin: `get_subscription_status`, `get_invoice`, ve `issue_credit` (üzerindeki krediler $50 insan onayı gerektirsin).
+2. **Üç RAG belgesi ekleyin** şirketin iade politikasını, faturalandırma dönemini ve iptal politikasını kapsayan.
+3. **Değerlendirme kümesini** en az sekiz örneğe çıkarın; bunlardan en az ikisi *tetiklemesi* gereken insan onayı akışını içersin ve değerlendirme kapınızın doğru biçimde geçme ya da kalma kararı verdiğini doğrulayın.
+4. **Bir maliyet raporu ekleyin**: aracı üzerinden karma on sorgu çalıştırdıktan sonra küçük modele giden, büyük modele giden ve önbellekten karşılanan sorgu sayılarını yazdırın.
 
-Kısa bir paragraf (markdown hücresinde) yazarak hangi model yönlendirme kuralını seçtiğinizi ve gerçek trafikle nasıl doğrulayacağınızı açıklayın. Tek bir doğru cevap yoktur — değerlendirmeniz, üretimle ilgili endişelerin birlikte mantıklı bağlandığına dayalıdır.
+Kısa bir paragraf yazın (bir Markdown hücresinde) seçtiğiniz model yönlendirme kuralını ve bunu gerçek trafikle nasıl doğrulayacağınızı açıklayan. Tek bir doğru yanıt yoktur; üretimle ilgili unsurların tutarlı biçimde bir araya getirilip getirilmediğine göre değerlendirileceksiniz.
 
 ## Özet
 
-Bu derste Microsoft Foundry ile bir ajanı prototipten üretime taşıdınız:
+Bu derste, Microsoft Foundry'yi kullanarak bir aracıyı prototipten üretime taşıdınız:
 
-- Üretime geçiş çoğunlukla modelin etrafındaki **operasyonel iskelet** hakkındadır — barındırma, kimlik, durum, hata yönetimi, maliyet, kalite ve güven.
-- Üç **dağıtım kalıbını** öğrendiniz — istemci barındırılan, Hosted Agents ve Agent Workflows — ve her birinin ne zaman uygun olduğunu.
-- **Ajan yaşam döngüsünde** çevrimdışı **değerlendirme bir yayımlama kapısı olarak işlev görür** ve çevrimiçi gözlemlenebilirlik hataları test setine geri besler.
-- **Ölçeklendirme stratejileri** uyguladınız — durumsuz tasarım, model yönlendirme, önbellekleme ve sınırlandırılmış eşzamanlılık — ve bunları **maliyet optimizasyonuna** bağladınız.
-- **Kurumsal kontrolleri** bağladınız: RBAC, insan arayüzü onayı ve üretim güvenli MCP entegrasyonu.
-- Tüm bu endişeleri çalıştırılabilir koda bağlayan **üretim hazır müşteri destek ajanı** oluşturdunuz.
+- Üretime geçiş, çoğunlukla modelin çevresindeki **operasyonel iskeleyi** — barındırma, kimlik, durum, hata yönetimi, maliyet, kalite ve güven — kurmakla ilgilidir.
+- Üç **dağıtım modelini** — istemci tarafından barındırılan, Hosted Agents ve Agent Workflows — ve her birinin ne zaman uygun olduğunu öğrendiniz.
+- Aracı **yaşam döngüsünü**, incelediniz; çevrimdışı **değerlendirmenin bir sürüm yayımlama kapısı işlevi gördüğü** ve çevrimiçi gözlemlenebilirliğin hataları test kümesine geri beslediği bu süreci ele aldınız.
+- Şunları uyguladınız: **ölçeklendirme stratejilerini** — durumsuz tasarım, model yönlendirme, önbelleğe alma ve sınırlı eşzamanlılık — ve bunları **maliyet optimizasyonuyla**.
+- ilişkilendirdiniz. Ayrıca şu kontrolleri **devreye aldınız:**: RBAC, insan denetimli onay ve üretim için güvenli MCP tümleştirmesi.
+- Şunları oluşturdunuz: **üretime hazır bir müşteri destek aracısı** ve tüm bu unsurları çalıştırılabilir kodda bir araya getirdiniz.
 
-Bir sonraki ders zıt bir yolculuğu anlatır: ajanları buluta ölçeklendirmek yerine, onları *aşağı* indirip tamamen yerel olarak bir geliştirici makinesinde çalıştıracaksınız.
+Sonraki derste bunun tam tersi yönde ilerleyeceksiniz: aracıları buluta ölçeklendirmek yerine onları *indirip* tek bir geliştirici makinesine taşıyacak ve tamamen yerel olarak çalıştıracaksınız.
 
 ## Ek Kaynaklar
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry dokümantasyonu</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/agents/overview" target="_blank">Microsoft Foundry Ajan Servisi genel bakış</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry belgeleri</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service'e genel bakış</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router" target="_blank">Microsoft Foundry’de Model Yönlendirici</a>
+- <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Microsoft Foundry'de Model Router</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
 - <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
@@ -392,11 +394,11 @@ Bir sonraki ders zıt bir yolculuğu anlatır: ajanları buluta ölçeklendirmek
 
 ## Önceki Ders
 
-[Computer Use Agents (CUA) Oluşturma](../15-browser-use/README.md)
+[Bilgisayar Kullanım Aracıları Oluşturma (CUA)](../15-browser-use/README.md)
 
 ## Sonraki Ders
 
-[Yerel AI Ajanları Oluşturma](../17-creating-local-ai-agents/README.md)
+[Yerel Yapay Zekâ Aracıları Oluşturma](../17-creating-local-ai-agents/README.md)
 
 ---
 

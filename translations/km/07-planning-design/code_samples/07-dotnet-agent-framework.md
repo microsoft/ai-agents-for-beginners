@@ -1,36 +1,37 @@
-# 🎯 ការធ្វើផែនការ និងរចនានិយមជាមួយ Azure OpenAI (Responses API) (.NET)
+# 🎯 លំនាំរៀបចំផែនការ និងរចនាជាមួយ Microsoft Foundry (Responses API) (.NET)
 
-## 📋 គោលهدف​ការ​រៀន
+## 📋 គោលបំណងនៃការសិក្សា
 
-សៀវភៅកត់ត្រានេះបង្ហាញពីគំនិតផែនការលំដាប់សហគ្រាសនិងរចនានិយមសម្រាប់កសាងភ្នាក់ងារចៃដន្យដោយប្រើ Microsoft Agent Framework នៅក្នុង .NET ជាមួយ Azure OpenAI (Responses API)។ អ្នកនឹងរៀនបង្កើតភ្នាក់ងារដែលអាចបំបែកបញ្ហាស្មុគស្មាញ, ផ្តល់ផែនការដំណោះស្រាយប៉ុន្មានជំហាន, និងអនុវត្តវីវរណៈស្មុគស្មាញជាមួយលក្ខណៈសហគ្រាសរបស់ .NET។
+សៀវភៅកត់ត្រានេះបង្ហាញពីលំនាំរៀបចំផែនការ និងរចនាកម្រិតសហគ្រាសសម្រាប់ការបង្កើតភ្នាក់ងារឆ្លាតវៃ ដោយប្រើ Microsoft Agent Framework ក្នុង .NET ជាមួយ Microsoft Foundry (Responses API)។ អ្នកនឹងរៀនបង្កើតភ្នាក់ងារដែលអាចបំបែកបញ្ហាស្មុគស្មាញ រៀបចំផែនការដំណោះស្រាយច្រើនជំហាន និងប្រតិបត្តិលំហូរការងារស្មុគ្រស្មាញដោយប្រើមុខងារកម្រិតសហគ្រាសរបស់ .NET។
 
-## ⚙️ លក្ខខណ្ឌ និង ការតំឡើង
+## ⚙️ តម្រូវការជាមុន និងការរៀបចំ
 
-**បរិយាកាសអភិវឌ្ឍន៍:**
-- .NET 9.0 SDK ឬខ្ពស់ជាងនេះ
-- Visual Studio 2022 ឬ VS Code ជាមួយផ្នែកបន្ថែម C#
-- ការជាវ Azure មួយដែលមានធនធាន Azure OpenAI និងការចែកចាយម៉ូដែល
-- Azure CLI — ចូលដោយប្រើ `az login`
+ភ្នាក់ងារនៅក្នុងឧទាហរណ៍នេះដំណើរការក្នុងដំណើរការ។ ពួកវាហៅ project Responses API ដើម្បីធ្វើការសន្និដ្ឋានដោយប្រើម៉ូដែល។ ពួកវាមិនមែនជាកំណែភ្នាក់ងារដែលបានចុះឈ្មោះក្នុង Foundry ទេ។ កញ្ចប់ SDK ដែលបានកំណត់ជាក់លាក់បង្ហាញថាប្រភេទ Responses និង tool មួយចំនួនជាប្រភេទពិសោធន៍។ ឧទាហរណ៍ទាំងនេះជ្រើសរើសចូលប្រើការវិនិច្ឆ័យទាំងនោះយ៉ាងច្បាស់។
 
-**ការពឹងផ្អែកចាំបាច់:**
+**បរិស្ថានអភិវឌ្ឍន៍៖**
+- .NET 10 SDK ឬខ្ពស់ជាងនេះ
+- Visual Studio ដែលគាំទ្រ .NET 10 ឬ VS Code ដែលមានផ្នែកបន្ថែម C#
+- ការជាវ Azure ដែលមាន project Microsoft Foundry និងការដាក់ពង្រាយម៉ូដែលដែលអាចប្រើ Responses
+- Azure CLI — ចូលគណនីដោយប្រើ `az login`
+
+**Dependencies ដែលត្រូវការ៖**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**ការកំណត់បរិយាកាស (.env file):**
+**ការកំណត់រចនាសម្ព័ន្ធបរិស្ថាន (ឯកសារ .env)៖**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## រត់កូដ
+## ដំណើរការកូដ
 
-មេរៀននេះរួមបញ្ចូលការអនុវត្ត .NET Single File App ។ ដើម្បីរត់វាៈ
+មេរៀននេះរួមបញ្ចូលការអនុវត្តជា .NET Single File App។ ដើម្បីដំណើរការវា៖
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -40,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-ឬប្រើពាក្យបញ្ជា dotnet run ៖
+ឬប្រើពាក្យបញ្ជា dotnet run៖
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -48,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## ការអនុវត្តកូដ
 
-ការអនុវត្តពេញលេញអាចរកបាននៅក្នុង `07-dotnet-agent-framework.cs` ដែលបង្ហាញៈ
+ការអនុវត្តពេញលេញមាននៅក្នុង `07-dotnet-agent-framework.cs` ដែលបង្ហាញពី៖
 
-- ការ​ដំឡើង​ការកំណត់បរិយាកាសជា DotNetEnv
-- ការកំណត់អតិថិជន Azure OpenAI និងបង្កើតភ្នាក់ងារ AI ដោយប្រើ `GetChatClient().AsAIAgent()`
-- ការបញ្ជាក់ម៉ូដែលទិន្នន័យរចនាសម្ព័ន្ធ (Plan និង TravelPlan) ជាមួយការស៊េរីយ៉ាល់ JSON
-- ការបង្កើតភ្នាក់ងារ AI ជាមួយលទ្ធផលរចនាសម្ព័ន្ធដោយប្រើ JSON schema
-- ការអនុវត្តការសំណើរផែនការជាមួយចម្លើយប្រភេទសុវត្ថិភាព
+- ការផ្ទុកការកំណត់រចនាសម្ព័ន្ធបរិស្ថានដោយប្រើ DotNetEnv
+- ការកំណត់រចនាសម្ព័ន្ធ Microsoft Foundry client និងការបង្កើតភ្នាក់ងារ AI ដោយប្រើ `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- ការកំណត់ម៉ូដែលទិន្នន័យមានរចនាសម្ព័ន្ធ (Plan និង TravelPlan) ជាមួយការស៊េរៀលីសេ JSON
+- ការបង្កើតភ្នាក់ងារ AI ដែលមានលទ្ធផលមានរចនាសម្ព័ន្ធដោយប្រើ JSON schema
+- ការប្រតិបត្តិសំណើរៀបចំផែនការជាមួយការឆ្លើយតបដែលមានប្រភេទច្បាស់លាស់
 
-## គំនិតសំខាន់ៗ
+## គោលគំនិតសំខាន់ៗ
 
-### ការធ្វើផែនការដោយរចនាសម្ព័ន្ធជាមួយម៉ូដែលប្រភេទសុវត្ថិភាព
+### ការរៀបចំផែនការមានរចនាសម្ព័ន្ធជាមួយម៉ូដែលដែលមានប្រភេទច្បាស់លាស់
 
-ភ្នាក់ងារប្រើថ្នាក់ C# ដើម្បីកំណត់រចនាសម្ព័ន្ធលទ្ធផលផែនការៈ
+ភ្នាក់ងារប្រើថ្នាក់ C# ដើម្បីកំណត់រចនាសម្ព័ន្ធនៃលទ្ធផលរៀបចំផែនការ៖
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema សម្រាប់លទ្ធផលដែលមានរចនាសម្ព័ន្ធ
+### JSON Schema សម្រាប់លទ្ធផលមានរចនាសម្ព័ន្ធ
 
-ភ្នាក់ងារត្រូវបានកំណត់ឲ្យតបសំណួរដែលផ្គូផ្គងនឹង TravelPlan schema ៖
+ភ្នាក់ងារត្រូវបានកំណត់រចនាសម្ព័ន្ធឱ្យត្រឡប់ការឆ្លើយតបដែលត្រូវនឹង TravelPlan schema៖
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### សេចក្ដីណែនាំភ្នាក់ងារផែនការ
+### សេចក្តីណែនាំសម្រាប់ភ្នាក់ងាររៀបចំផែនការ
 
-អ្នកធ្វើផែនការទទួលការណែនាំផ្លូវរបស់ខ្លួនតាមរយៈ `ChatOptions.Instructions` ហើយប្រើវាទៅផ្ទុកកិច្ចការជាផ្នែកតូចទៅភ្នាក់ងារដែលបានរាយនាមខាងក្រោម។
+អ្នករៀបចំផែនការទទួលសេចក្តីណែនាំអំពីការបញ្ជូនតាមរយៈ `ChatOptions.Instructions` ហើយប្រើវាដើម្បីចាត់តាំងកិច្ចការរងទៅឱ្យភ្នាក់ងារដែលមានរាយខាងក្រោម។
 
-- FlightBooking: សំរាប់ការកក់សំបុត្រយានយន្តហោះ និងផ្តល់ព័ត៌មានបង្ហាញសំបុត្រយានយន្តហោះ
-- HotelBooking: សំរាប់ការកក់សណ្ឋាគារ និងផ្តល់ព័ត៌មានសណ្ឋាគារ
-- CarRental: សំរាប់ការជួលរថយន្ត និងផ្តល់ព័ត៌មានជួលរថយន្ត
-- ActivitiesBooking: សំរាប់ការកក់សកម្មភាព និងផ្តល់ព័ត៌មានសកម្មភាព
-- DestinationInfo: សំរាប់ផ្តល់ព័ត៌មានអំពីគោលដៅ
-- DefaultAgent: សំរាប់ដោះស្រាយសំណើទូទៅ
+- FlightBooking: សម្រាប់កក់ជើងហោះហើរ និងផ្តល់ព័ត៌មានអំពីជើងហោះហើរ
+- HotelBooking: សម្រាប់កក់សណ្ឋាគារ និងផ្តល់ព័ត៌មានអំពីសណ្ឋាគារ
+- CarRental: សម្រាប់កក់រថយន្ត និងផ្តល់ព័ត៌មានអំពីការជួលរថយន្ត
+- ActivitiesBooking: សម្រាប់កក់សកម្មភាព និងផ្តល់ព័ត៌មានអំពីសកម្មភាព
+- DestinationInfo: សម្រាប់ផ្តល់ព័ត៌មានអំពីគោលដៅ
+- DefaultAgent: សម្រាប់ដោះស្រាយសំណើទូទៅ
 
-## លទ្ធផលដែលរំពឹងទុក
+## លទ្ធផលរំពឹងទុក
 
-នៅពេលអ្នករត់ភ្នាក់ងារជាមួយសំណើរ​ផែនការធ្វើដំណើរ វានឹងវិភាគសំណើនោះ និងបង្កើតផែនការដែលមានរចនាសម្ព័ន្ធជាមួយការចាត់ចែងកិច្ចការដូចត្រូវទៅភ្នាក់ងារបច្ចេកជំនាញ ដែលមានទ្រង់ទ្រង់ដោយ JSON ដែលផ្គូផ្គងនឹង TravelPlan schema។
+នៅពេលអ្នកដំណើរការភ្នាក់ងារជាមួយសំណើរៀបចំផែនការធ្វើដំណើរ វានឹងវិភាគសំណើ និងបង្កើតផែនការមានរចនាសម្ព័ន្ធដែលមានការចាត់តាំងកិច្ចការសមស្របទៅឱ្យភ្នាក់ងារឯកទេស ដោយធ្វើទ្រង់ទ្រាយជា JSON ដែលអនុលោមតាម TravelPlan schema។
 
 ---
 

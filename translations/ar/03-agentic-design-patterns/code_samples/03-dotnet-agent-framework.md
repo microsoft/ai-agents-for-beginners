@@ -1,284 +1,169 @@
-# 🎨 أنماط التصميم الوكيلية مع Azure OpenAI (واجهات برمجة استجابات) (.NET)
+# 🎨 أنماط التصميم الوكيلة باستخدام Microsoft Foundry (Responses API) (.NET)
 
-## 📋 أهداف التعلم
+## 📋 أهداف التعلّم
 
-يوضح هذا المثال أنماط تصميم على مستوى المؤسسات لبناء وكلاء أذكياء باستخدام إطار عمل Microsoft Agent في .NET مع تكامل Azure OpenAI (واجهات برمجة استجابات). ستتعلم أنماطًا احترافية ونهجًا معماريًا تجعل الوكلاء جاهزين للإنتاج، وقابلين للصيانة، وقابلين للتوسع.
+يوضّح هذا المثال أنماط تصميم بمستوى المؤسسات لبناء وكلاء أذكياء باستخدام Microsoft Agent Framework في .NET مع تكامل Microsoft Foundry (Responses API). ستتعرّف على الأنماط الاحترافية والنهج المعمارية التي تجعل الوكلاء جاهزين للإنتاج، وسهلَي الصيانة، وقابلين للتوسّع.
 
-### أنماط التصميم المؤسسية
+### أنماط تصميم المؤسسات
 
-- 🏭 **نمط المصنع**: إنشاء وكيل موحد مع حقن التبعيات
-- 🔧 **نمط الباني**: إعداد وتكوين وكيل بطريقة متسلسلة
-- 🧵 **أنماط السلامة في الخيوط**: إدارة المحادثات المتزامنة
-- 📋 **نمط المستودع**: تنظيم أدوات وإدارة القدرات
+- 🏭 **نمط المصنع**: إنشاء موحّد للوكلاء باستخدام حقن التبعيات
+- 🔧 **نمط المنشئ**: تهيئة الوكلاء وضبط إعداداتهم باستخدام واجهة سلسة
+- 🧵 **أنماط آمنة للخيوط**: إدارة المحادثات المتزامنة
+- 📋 **نمط المستودع**: تنظيم إدارة الأدوات والقدرات
 
-## 🎯 فوائد معمارية محددة لـ .NET
+## 🎯 مزايا معمارية خاصة بـ .NET
 
 ### ميزات المؤسسات
 
-- **الكتابة القوية**: التحقق في وقت الترجمة ودعم IntelliSense
-- **حقن التبعيات**: تكامل حاوية DI المدمجة
-- **إدارة التكوين**: أنماط IConfiguration والخيارات
-- **Async/Await**: دعم البرمجة اللامتزامنة من الدرجة الأولى
+- **الأنواع القوية**: التحقق وقت الترجمة ودعم IntelliSense
+- **حقن التبعيات**: تكامل مضمّن مع حاوية DI
+- **إدارة التكوين**: أنماط IConfiguration وOptions
+- **Async/Await**: دعم أساسي للبرمجة غير المتزامنة
 
 ### أنماط جاهزة للإنتاج
 
-- **تكامل التسجيل**: دعم ILogger والتسجيل الهيكلي
-- **فحوصات الصحة**: المراقبة والتشخيص المدمجين
-- **التحقق من التكوين**: الكتابة القوية مع تعليقات البيانات
-- **معالجة الأخطاء**: إدارة الاستثناءات بشكل منظم
+- **تكامل التسجيل**: دعم ILogger والتسجيل المنظّم
+- **فحوصات السلامة**: مراقبة وتشخيص مضمّنان
+- **التحقق من التكوين**: أنواع قوية مع تعليقات توضيحية للبيانات
+- **معالجة الأخطاء**: إدارة منظّمة للاستثناءات
 
-## 🔧 العمارة التقنية
+## 🔧 البنية التقنية
 
 ### مكونات .NET الأساسية
 
-- **Microsoft.Extensions.AI**: تجريدات موحدة لخدمات الذكاء الاصطناعي
-- **Microsoft.Agents.AI**: إطار عمل تنظيم الوكلاء للمؤسسات
-- **Azure OpenAI (واجهات برمجة الاستجابات)**: أنماط عملاء API عالية الأداء
-- **نظام التكوين**: appsettings.json والتكامل مع البيئة
+- **Microsoft.Extensions.AI**: تجريدات موحّدة لخدمات الذكاء الاصطناعي
+- **Microsoft.Agents.AI**: إطار تنسيق الوكلاء للمؤسسات
+- **Microsoft Foundry (Responses API)**: أنماط عميل API عالية الأداء
+- **نظام التكوين**: تكامل appsettings.json والبيئة
 
-### تنفيذ نمط التصميم
+### تنفيذ أنماط التصميم
 
 ```mermaid
 graph LR
-    A[مجموعة خدمات IIService] --> B[منشئ الوكيل]
-    B --> C[الإعدادات]
-    C --> D[سجل الأدوات]
-    D --> E[وكيل الذكاء الاصطناعي]
+    A[IServiceCollection] --> B[Agent Builder]
+    B --> C[Configuration]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
 
-## 🏗️ أنماط المؤسسات المطبقة
+## 🏗️ أنماط المؤسسات الموضّحة
 
-### 1. **أنماط إنشائية**
+### 1. **الأنماط الإنشائية**
 
-- **مصنع الوكلاء**: إنشاء مركزي للوكلاء مع تكوين متناسق
-- **نمط الباني**: API متسلسلة لتكوين الوكيل المعقد
-- **نمط المفرد**: مشاركة الموارد وإدارة التكوين
-- **حقن التبعيات**: فصل مرن وقابلية الاختبار
+- **مصنع الوكلاء**: إنشاء مركزي للوكلاء مع إعدادات متسقة
+- **نمط المنشئ**: واجهة برمجية سلسة لتهيئة الوكلاء المعقدة
+- **نمط المفرد**: الموارد المشتركة وإدارة التكوين
+- **حقن التبعيات**: اقتران ضعيف وقابلية للاختبار
 
-### 2. **أنماط سلوكية**
+### 2. **الأنماط السلوكية**
 
-- **نمط الإستراتيجية**: استراتيجيات تنفيذ أدوات قابلة للتبديل
-- **نمط الأمر**: عمليات وكيل مغلفة مع التراجع/الإعادة
-- **نمط المراقب**: إدارة دورة حياة الوكيل بالحدث
-- **طريقة القالب**: سير عمل تنفيذ وكيل موحد
+- **نمط الاستراتيجية**: استراتيجيات قابلة للتبديل لتنفيذ الأدوات
+- **نمط الأمر**: عمليات وكلاء مغلّفة مع التراجع/الإعادة
+- **نمط المراقب**: إدارة دورة حياة الوكلاء المعتمدة على الأحداث
+- **النمط القالب**: سير عمل موحّد لتنفيذ الوكلاء
 
-### 3. **أنماط هيكلية**
+### 3. **الأنماط الهيكلية**
 
-- **نمط المحول**: طبقة تكامل Azure OpenAI (واجهات برمجة الاستجابات)
-- **نمط الزخرفة**: تعزيز قدرات الوكيل
-- **نمط الواجهة الأمامية**: تبسيط واجهات تفاعل الوكيل
-- **نمط الوكيل الوكيل**: التحميل الكسول والتخزين المؤقت للأداء
+- **نمط المحوّل**: طبقة تكامل Microsoft Foundry (Responses API)
+- **نمط المزيّن**: تعزيز قدرات الوكلاء
+- **نمط الواجهة**: واجهات مبسّطة للتفاعل مع الوكلاء
+- **نمط الوكيل البديل**: التحميل الكسول والتخزين المؤقت لتحسين الأداء
 
-## 📚 مبادئ تصميم .NET
+## 📚 مبادئ التصميم في .NET
 
 ### مبادئ SOLID
 
-- **المسؤولية الفردية**: كل مكون له هدف واضح واحد
-- **الفتح/الإغلاق**: القابلية للتوسعة بدون تعديل
-- **استبدال ليسكوف**: تنفيذات الأدوات القائمة على الواجهات
-- **تقسيم الواجهات**: واجهات مركزة ومتناسقة
-- **انعكاس التبعيات**: الاعتماد على التجريدات، لا على التفاصيل
+- **المسؤولية الواحدة**: لكل مكوّن غرض واضح واحد
+- **الانفتاح/الإغلاق**: قابلية التوسّع دون تعديل
+- **إحلال ليسكوف**: تنفيذ الأدوات بالاستناد إلى الواجهات
+- **فصل الواجهات**: واجهات مركّزة ومتماسكة
+- **عكس التبعية**: الاعتماد على التجريدات لا على التطبيقات الملموسة
 
-### العمارة النظيفة
+### البنية النظيفة
 
-- **طبقة النطاق**: التجريدات الأساسية للوكلاء والأدوات
-- **طبقة التطبيق**: تنظيم الوكلاء وسير العمل
-- **طبقة البنية التحتية**: تكامل Azure OpenAI (واجهات برمجة الاستجابات) والخدمات الخارجية
+- **طبقة المجال**: التجريدات الأساسية للوكلاء والأدوات
+- **طبقة التطبيق**: تنسيق الوكلاء وسير العمل
+- **طبقة البنية التحتية**: تكامل Microsoft Foundry (Responses API) والخدمات الخارجية
 - **طبقة العرض**: تفاعل المستخدم وتنسيق الاستجابات
 
 ## 🔒 اعتبارات المؤسسات
 
 ### الأمان
 
-- **إدارة بيانات الاعتماد**: التعامل الآمن مع مفتاح API باستخدام IConfiguration
-- **التحقق من الإدخال**: الكتابة القوية والتحقق بتعليقات البيانات
-- **تنقية الإخراج**: معالجة وتصفية الاستجابات بأمان
-- **تسجيل التدقيق**: تتبع شامل للعمليات
+- **إدارة بيانات الاعتماد**: معالجة آمنة لمفاتيح API باستخدام IConfiguration
+- **التحقق من الإدخال**: التحقق من الأنواع القوية وتعليقات البيانات التوضيحية
+- **تنقية المخرجات**: معالجة الاستجابات وتصفيتها بأمان
+- **سجلات التدقيق**: تتبّع شامل للعمليات
 
 ### الأداء
 
-- **أنماط اللامزامنة**: عمليات I/O غير محجوزة
-- **تجميع الاتصالات**: إدارة فعالة لعميل HTTP
-- **التخزين المؤقت**: تخزين الاستجابات لتحسين الأداء
-- **إدارة الموارد**: أنماط التخلص والتنظيف المناسبة
+- **الأنماط غير المتزامنة**: عمليات إدخال/إخراج غير حاجبة
+- **تجميع الاتصالات**: إدارة فعّالة لعملاء HTTP
+- **التخزين المؤقت**: تخزين الاستجابات مؤقتًا لتحسين الأداء
+- **إدارة الموارد**: أنماط سليمة للتخلّص من الموارد وتنظيفها
 
-### القابلية للتوسع
+### قابلية التوسّع
 
-- **سلامة الخيوط**: دعم تنفيذ الوكلاء المتزامن
-- **تجميع الموارد**: استخدام الموارد بكفاءة
-- **إدارة الحمل**: تحديد السرعة والتعامل مع الضغط الخلفي
-- **المراقبة**: مؤشرات الأداء وفحوصات الصحة
+- **أمان الخيوط**: دعم تنفيذ الوكلاء بالتزامن
+- **تجميع الموارد**: استخدام فعّال للموارد
+- **إدارة الحمل**: تحديد المعدل ومعالجة الضغط العكسي
+- **المراقبة**: مقاييس الأداء وفحوصات السلامة
 
-## 🚀 النشر للإنتاج
+## 🚀 النشر في بيئة الإنتاج
 
-- **إدارة التكوين**: إعدادات خاصة بالبيئة
-- **استراتيجية التسجيل**: تسجيل هيكلي بمعرفات الترابط
-- **معالجة الأخطاء**: التعامل مع الاستثناءات العالمي مع استرداد مناسب
-- **المراقبة**: رؤى التطبيقات ومؤشرات الأداء
-- **الاختبار**: اختبارات الوحدة، الاختبارات التكاملية، وأنماط اختبار الحمل
+- **إدارة التكوين**: إعدادات خاصة بكل بيئة
+- **استراتيجية التسجيل**: تسجيل منظّم مع معرّفات الارتباط
+- **معالجة الأخطاء**: معالجة شاملة للاستثناءات مع استرداد ملائم
+- **المراقبة**: Application Insights وعدّادات الأداء
+- **الاختبار**: اختبارات الوحدات والتكامل وأنماط اختبار التحميل
 
-هل أنت مستعد لبناء وكلاء أذكياء على مستوى المؤسسات مع .NET؟ هيا لنصمم شيئًا قويًا! 🏢✨
+هل أنت مستعد لبناء وكلاء أذكياء بمستوى المؤسسات باستخدام .NET؟ لِنصمّم بنية متينة! 🏢✨
 
 ## 🚀 البدء
 
-### المتطلبات المسبقة
+تعمل الوكلاء في هذا النموذج ضمن العملية نفسها. وهي تستدعي Responses API للمشروع لاستدلال النموذج؛ وليست إصدارات وكلاء مسجّلة في Foundry. تصنّف حزم SDK المثبّتة بعض أنواع Responses والأدوات على أنها تجريبية؛ وتصرّح الأمثلة صراحةً باشتراكها في هذه التشخيصات.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) أو أحدث
-- [اشتراك Azure](https://azure.microsoft.com/free/) مع مورد Azure OpenAI ونشر نموذج
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — قم بتسجيل الدخول باستخدام `az login`
+### المتطلبات الأساسية
 
-### المتغيرات البيئية المطلوبة
+- [حزمة تطوير البرامج .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) أو أحدث
+- [اشتراك Azure](https://azure.microsoft.com/free/) يتضمن مشروع Microsoft Foundry وعمليات نشر لنموذج يدعم Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — سجّل الدخول باستخدام `az login`
+
+### متغيرات البيئة المطلوبة
 
 ```bash
-# زد شيل/باش
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# ثم قم بتسجيل الدخول حتى يتمكن AzureCliCredential من الحصول على رمز مميز
+# zsh/bash
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# باور شيل
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# ثم قم بتسجيل الدخول حتى يتمكن AzureCliCredential من الحصول على رمز مميز
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### مثال على الكود
+### نموذج التعليمة البرمجية
 
-لتشغيل مثال الكود،
+لتشغيل مثال التعليمة البرمجية،
 
 ```bash
-# زي شيل / باش
+# zsh/bash
 chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-أو باستخدام CLI دوت نت:
+أو باستخدام dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-راجع [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) للكود الكامل.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+اطّلع على [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) للاطلاع على التعليمة البرمجية كاملة.
 
 ---
 

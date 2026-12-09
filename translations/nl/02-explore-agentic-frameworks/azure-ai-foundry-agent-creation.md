@@ -1,105 +1,64 @@
-# Microsoft Foundry Agent Service Ontwikkeling
+# Een agent maken in Microsoft Foundry
 
-In deze oefening gebruik je de Microsoft Foundry Agent Service-tools in het [Microsoft Foundry-portaal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) om een agent te maken voor Vluchtboeking. De agent kan communiceren met gebruikers en informatie over vluchten verstrekken.
+In deze oefening maak je een promptagent in een Microsoft Foundry-project en test je deze met fictieve vluchtinformatie. Foundry slaat een versie van het model, instructies en hulpprogramma's op en voert vervolgens de promptagentlus uit wanneer je deze aanroept. Deze oefening maakt geen verbinding met een echte luchtvaartmaatschappij en boekt geen vluchten.
 
 ## Vereisten
 
-Om deze oefening te voltooien heb je het volgende nodig:
-1. Een Azure-account met een actieve abonnement. [Maak gratis een account aan](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Je hebt toestemming nodig om een Microsoft Foundry-hub te maken of er moet een voor je gemaakt zijn.
-    - Als je rol Contributor of Owner is, kun je de stappen in deze tutorial volgen.
+- Een Azure-abonnement en een Microsoft Foundry-project met een geïmplementeerd chatmodel.
+- De rol **Foundry User** in het project. Volg [Cursus instellen](../00-course-setup/README.md) om je aan te melden en de toegang te controleren.
+- Een modelimplementatie die beschikbaar is in de regio van je project. Voor modelaanroepen kunnen kosten in rekening worden gebracht.
 
-## Maak een Microsoft Foundry-hub
+## Een promptagent maken
 
-> **Opmerking:** Microsoft Foundry stond voorheen bekend als Azure AI Studio.
+1. Open [Microsoft Foundry](https://ai.azure.com) en selecteer je project.
+2. Selecteer op de startpagina van het project onder **Een agent bouwen** de optie **Een agent maken**.
+3. Voer een unieke agentnaam in, zoals `flight-assistant-demo`.
+4. Kies een geïmplementeerd model.
+5. Voeg instructies toe, zoals:
 
-1. Volg deze richtlijnen uit het [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) blogartikel voor het maken van een Microsoft Foundry-hub.
-2. Wanneer je project is gemaakt, sluit dan eventuele tips die worden weergegeven en bekijk de projectpagina in het Microsoft Foundry-portaal, die er ongeveer zo uit zou moeten zien als de volgende afbeelding:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/nl/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Implementeer een model
+6. Selecteer **Maken** om de agentplayground te openen. Controleer en sla de agentdefinitie op als daarom wordt gevraagd.
 
-1. Selecteer in het linker paneel van je project in de sectie **Mijn activa** de pagina **Modellen + eindpunten**.
-2. Op de pagina **Modellen + eindpunten**, selecteer het tabblad **Modelimplementaties**, klik in het menu **+ Model implementeren** op **Basis model implementeren**.
-3. Zoek in de lijst naar het model `gpt-5-mini` en selecteer en bevestig het.
+## Een gesprek met meerdere beurten testen
 
-    > **Opmerking**: Het verlagen van de TPM helpt om overmatig gebruik van de beschikbare quota in het abonnement te voorkomen.
+1. Vraag: `What time does Northstar 204 depart?`
+2. Stel een vervolgvraag: `Which cities does it connect?`
+3. Controleer of de agent antwoordt op basis van de fictieve instructies en de vervolgvraag in hetzelfde gesprek begrijpt.
 
-    ![Model Implementeerd](../../../translated_images/nl/model-deployment.3749c53fb81e18fd.webp)
+De agent heeft geen realtime vluchtgegevens. De antwoorden laten zien hoe een promptagent op basis van instructies zich gedraagt; het is geen reisinformatie.
 
-## Maak een agent
+## Probeer de preview van de Microsoft Copilot-harnas
 
-Nu je een model hebt geïmplementeerd, kun je een agent maken. Een agent is een conversatie-AI-model dat kan worden gebruikt om met gebruikers te communiceren.
+De Microsoft Copilot-harnas is een optionele runtime voor een **nieuwe promptagent**, geen afzonderlijk agenttype. Als je deze wilt uitproberen in de portal, maak je een andere promptagent en selecteer je tijdens het maken **De Microsoft Copilot-harnas gebruiken**. In de huidige preview kun je een bestaande agent niet naar deze runtime overschakelen.
 
-1. Selecteer in het linker paneel van je project in de sectie **Bouwen & Aanpassen** de pagina **Agents**.
-2. Klik op **+ Agent maken** om een nieuwe agent te maken. In het dialoogvenster **Agent Instellen**:
-    - Voer een naam in voor de agent, zoals `FlightAgent`.
-    - Zorg ervoor dat de eerder gemaakte `gpt-5-mini` modelimplementatie is geselecteerd.
-    - Stel de **Instructies** in volgens de aanwijzingen die je wilt dat de agent volgt. Hier is een voorbeeld:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Het project moet zich in een ondersteunde regio bevinden en een model hebben dat redeneren en het aanroepen van hulpprogramma's ondersteunt. De preview schakelt standaard hulpprogramma's voor geïsoleerde werkruimten in, onder voorbehoud van service- en organisatiebeleid. Test met fictieve gegevens, bekijk de beperkingen van de preview in de [Copilot-harnashandleiding](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) en gebruik deze preview niet voor productieworkloads.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Zie voor het SDK-traject het uitvoerbare [voorbeeld van de promptagent-harnas](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Dit maakt een agent met een unieke naam, roept deze aan via een Responses-eindpunt dat aan de agent is gekoppeld en verwijdert het gesprek en de agent.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Voor een gedetailleerde prompt kun je deze [repository](https://github.com/ShivamGoyal03/RoamMind) raadplegen voor meer informatie.
-    
-> Daarnaast kun je een **Kennisbasis** en **Acties** toevoegen om de mogelijkheden van de agent uit te breiden om meer informatie te verstrekken en geautomatiseerde taken uit te voeren op basis van gebruikersverzoeken. Voor deze oefening kun je deze stappen overslaan.
-    
-![Agent Instellen](../../../translated_images/nl/agent-setup.9bbb8755bf5df672.webp)
+## Kies een gehoste agent wanneer je je eigen code nodig hebt
 
-3. Klik op **Nieuwe Agent** om een nieuwe multi-AI agent te maken. De nieuw gemaakte agent wordt vervolgens weergegeven op de pagina Agents.
+Een gehoste agent is een ander implementatietraject: je levert de toepassingscode en het framework aan, en Foundry voert de resulterende service uit. Voor implementatie zijn aanvullende projectmachtigingen en service-instellingen vereist; een promptagentdefinitie of alleen een lokale `ResponsesHostServer` implementeert geen code.
 
+Volg de actuele [snelstartgids voor gehoste agents](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) en het [Microsoft Agent Framework Responses-voorbeeld](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Hierin worden projectmachtigingen, vereisten voor modellen en tracering, implementatie, aanroepen en opschonen beschreven. Zie [Les 16](../16-deploying-scalable-agents/README.md) voor het verschil tussen lokale frameworkagents en geïmplementeerde agents.
 
-## Test de agent
+## Opschonen
 
-Na het maken van de agent kun je deze testen om te zien hoe hij reageert op gebruikersvragen in de Microsoft Foundry-portaal speeltuin.
+Verwijder alleen de demo-agent die je hebt gemaakt als je deze niet meer nodig hebt. Behoud het gedeelde project en de modelimplementatie als deze door andere lessen of cursisten worden gebruikt. Het SDK-harnasvoorbeeld verwijdert automatisch de versie en het gesprek dat het heeft gemaakt.
 
-1. Selecteer bovenaan het **Instellen** paneel voor je agent **Proberen in speeltuin**.
-2. In het **Speeltuin** paneel kun je met de agent communiceren door vragen in het chatvenster te typen. Je kunt bijvoorbeeld aan de agent vragen zoeken naar vluchten van Seattle naar New York op de 28e.
+## Verder lezen
 
-    > **Opmerking**: De agent kan mogelijk geen accurate antwoorden geven, omdat er geen real-time data wordt gebruikt in deze oefening. Het doel is om de mogelijkheid van de agent te testen om gebruikersvragen te begrijpen en te beantwoorden op basis van de gegeven instructies.
-
-    ![Agent Speeltuin](../../../translated_images/nl/agent-playground.dc146586de715010.webp)
-
-3. Nadat je de agent hebt getest, kun je hem verder aanpassen door meer intenties, trainingsgegevens en acties toe te voegen om zijn mogelijkheden te vergroten.
-
-## Opruimen van bronnen
-
-Als je klaar bent met het testen van de agent, kun je deze verwijderen om extra kosten te voorkomen.
-1. Open de [Azure-portal](https://portal.azure.com) en bekijk de inhoud van de resourcegroep waar je de hub-bronnen hebt geïmplementeerd die in deze oefening zijn gebruikt.
-2. Selecteer in de werkbalk **Resourcegroep verwijderen**.
-3. Voer de naam van de resourcegroep in en bevestig dat je deze wilt verwijderen.
-
-## Bronnen
-
-- [Microsoft Foundry documentatie](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portaal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Aan de slag met Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Fundamentals van AI-agents op Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Een promptagent maken](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Promptagents in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [De Microsoft Copilot-harnas gebruiken met promptagents (preview)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Een gehoste agent implementeren](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Op rollen gebaseerd toegangsbeheer in Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

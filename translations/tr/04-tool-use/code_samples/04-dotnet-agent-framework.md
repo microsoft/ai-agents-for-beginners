@@ -1,109 +1,111 @@
-# 🛠️ Azure OpenAI ile Gelişmiş Araç Kullanımı (Yanıtlar API) (.NET)
+# 🛠️ Microsoft Foundry ile Gelişmiş Araç Kullanımı (Responses API) (.NET)
 
 ## 📋 Öğrenme Hedefleri
 
-Bu not defteri, Azure OpenAI (Yanıtlar API) ile .NET'te Microsoft Agent Framework kullanarak kurumsal düzeyde araç entegrasyon desenlerini gösterir. C#'ın güçlü tip sistemini ve .NET'in kurumsal özelliklerini kullanarak birden çok özel araç içeren gelişmiş ajanlar oluşturmayı öğreneceksiniz.
+Bu not defteri, Microsoft Foundry (Responses API) ile .NET'te Microsoft Agent Framework kullanarak kurumsal düzeyde araç tümleştirme kalıplarını gösterir. C#'ın güçlü tür sisteminden ve .NET'in kurumsal özelliklerinden yararlanarak birden fazla uzmanlaşmış araca sahip gelişmiş aracıları nasıl oluşturacağınızı öğreneceksiniz.
 
 ### Ustalaşacağınız Gelişmiş Araç Yetenekleri
 
-- 🔧 **Çoklu Araç Mimarisi**: Birden çok özel yeteneğe sahip ajanlar oluşturma
-- 🎯 **Tip Güvenli Araç Çalıştırma**: C#'ın derleme zamanı doğrulamasını kullanma
-- 📊 **Kurumsal Araç Desenleri**: Üretime hazır araç tasarımı ve hata yönetimi
+- 🔧 **Çok Araçlı Mimari**: Birden fazla uzmanlaşmış yeteneğe sahip aracılar oluşturma
+- 🎯 **Tür Güvenli Araç Yürütme**: C#'ın derleme zamanı doğrulamasından yararlanma
+- 📊 **Kurumsal Araç Kalıpları**: Üretime hazır araç tasarımı ve hata işleme
 - 🔗 **Araç Bileşimi**: Karmaşık iş akışları için araçları birleştirme
 
-## 🎯 .NET Araç Mimarisi Avantajları
+## 🎯 .NET Araç Mimarisinin Avantajları
 
 ### Kurumsal Araç Özellikleri
 
-- **Derleme Zamanı Doğrulaması**: Güçlü tip denetimi ile araç parametre doğruluğu
-- **Bağımlılık Enjeksiyonu**: Araç yönetimi için IoC konteyner entegrasyonu
-- **Async/Await Desenleri**: Kaynak yönetimiyle engellemeyen araç çalıştırma
-- **Yapılandırılmış Günlükleme**: Araç çalıştırma takibi için entegre günlükleme
+- **Derleme Zamanı Doğrulaması**: Güçlü tür sistemi, araç parametrelerinin doğruluğunu güvence altına alır
+- **Bağımlılık Ekleme**: Araç yönetimi için IoC kapsayıcısı tümleştirmesi
+- **Async/Await Kalıpları**: Uygun kaynak yönetimiyle engelleyici olmayan araç yürütme
+- **Yapılandırılmış Günlük Kaydı**: Araç yürütme izlemesi için yerleşik günlük kaydı tümleştirmesi
 
-### Üretime Hazır Desenler
+### Üretime Hazır Kalıplar
 
-- **İstisna Yönetimi**: Tipli istisnalarla kapsamlı hata yönetimi
-- **Kaynak Yönetimi**: Doğru bellek ve kaynak atma desenleri
-- **Performans İzleme**: Yerleşik metrikler ve performans sayaçları
-- **Yapılandırma Yönetimi**: Doğrulamalı tip güvenli yapılandırma
+- **Özel Durum İşleme**: Türlendirilmiş özel durumlarla kapsamlı hata yönetimi
+- **Kaynak Yönetimi**: Uygun kaynakları serbest bırakma kalıpları ve bellek yönetimi
+- **Performans İzleme**: Yerleşik ölçümler ve performans sayaçları
+- **Yapılandırma Yönetimi**: Doğrulamalı, tür güvenli yapılandırma
 
 ## 🔧 Teknik Mimari
 
 ### Temel .NET Araç Bileşenleri
 
 - **Microsoft.Extensions.AI**: Birleşik araç soyutlama katmanı
-- **Microsoft.Agents.AI**: Kurumsal düzeyde araç orkestrasyonu
-- **Azure OpenAI (Yanıtlar API)**: Bağlantı havuzlama özellikli yüksek performanslı API istemcisi
+- **Microsoft.Agents.AI**: Kurumsal düzeyde araç düzenleme
+- **Microsoft Foundry (Responses API)**: Bağlantı havuzlamasıyla yüksek performanslı API istemcisi
 
-### Araç Çalıştırma Boru Hattı
+### Araç Yürütme İşlem Hattı
 
 ```mermaid
 graph LR
-    A[Kullanıcı Talebi] --> B[Ajan Analizi]
-    B --> C[Araç Seçimi]
-    C --> D[Tür Doğrulama]
-    B --> E[Parametre Bağlama]
-    E --> F[Araç Çalıştırma]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Sonuç İşleme]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Yanıt]
+    G --> H[Response]
 ```
 
-## 🛠️ Araç Kategorileri & Desenler
+## 🛠️ Araç Kategorileri ve Kalıpları
 
 ### 1. **Veri İşleme Araçları**
 
-- **Girdi Doğrulaması**: Veri açıklamalarıyla güçlü tip denetimi
-- **Dönüşüm Operasyonları**: Tip güvenli veri dönüştürme ve biçimlendirme
-- **İş Mantığı**: Alan özel hesaplama ve analiz araçları
+- **Girdi Doğrulama**: Veri ek açıklamalarıyla güçlü tür sistemi
+- **Dönüştürme İşlemleri**: Tür güvenli veri dönüştürme ve biçimlendirme
+- **İş Mantığı**: Etki alanına özgü hesaplama ve analiz araçları
 - **Çıktı Biçimlendirme**: Yapılandırılmış yanıt oluşturma
 
-### 2. **Entegrasyon Araçları**
+### 2. **Tümleştirme Araçları** 
 
-- **API Bağlayıcıları**: HttpClient ile RESTful servis entegrasyonu
-- **Veri Tabanı Araçları**: Veri erişimi için Entity Framework entegrasyonu
-- **Dosya İşlemleri**: Doğrulamalı güvenli dosya sistemi işlemleri
-- **Harici Servisler**: Üçüncü taraf servis entegrasyon desenleri
+- **API Bağlayıcıları**: HttpClient ile RESTful hizmet tümleştirmesi
+- **Veritabanı Araçları**: Veri erişimi için Entity Framework tümleştirmesi
+- **Dosya İşlemleri**: Doğrulamayla güvenli dosya sistemi işlemleri
+- **Dış Hizmetler**: Üçüncü taraf hizmet tümleştirme kalıpları
 
 ### 3. **Yardımcı Araçlar**
 
-- **Metin İşleme**: Dize manipülasyonu ve biçimlendirme araçları
+- **Metin İşleme**: Dize işleme ve biçimlendirme yardımcı programları
 - **Tarih/Saat İşlemleri**: Kültüre duyarlı tarih/saat hesaplamaları
 - **Matematik Araçları**: Hassas hesaplamalar ve istatistiksel işlemler
-- **Doğrulama Araçları**: İş kuralı doğrulama ve veri denetimi
+- **Doğrulama Araçları**: İş kurallarını doğrulama ve verileri doğrulama
 
-.NET'te güçlü, tip güvenli araç yetenekleriyle kurumsal düzeyde ajanlar oluşturmak için hazır mısınız? Haydi profesyonel çözümler tasarlayalım! 🏢⚡
+.NET'te güçlü, tür güvenli araç yeteneklerine sahip kurumsal düzeyde aracılar oluşturmaya hazır mısınız? Profesyonel düzeyde çözümler tasarlayalım! 🏢⚡
 
-## 🚀 Başlarken
+## 🚀 Başlangıç
+
+Bu örnekteki aracılar süreç içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı aracı sürümleri değildirler. Sabitlenmiş SDK paketleri, bazı Responses ve araç türlerini deneysel olarak işaretler; örnekler bu tanılamaları açıkça etkinleştirir.
 
 ### Ön Koşullar
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) veya üzeri
-- Azure OpenAI kaynağı ve model dağıtımı içeren bir [Azure aboneliği](https://azure.microsoft.com/free/)
-- `az login` ile oturum açılmış [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
+- Microsoft Foundry projesi ve Responses destekli model dağıtımı içeren bir [Azure aboneliği](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ile oturum açın
 
 ### Gerekli Ortam Değişkenleri
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Ardından AzureCliCredential bir belirteç alabilmesi için oturum açın
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# AzureCliCredential bir token alabilmesi için ardından oturum açın
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Örnek Kod
 
-Örnek kodu çalıştırmak için,
+Kod örneğini çalıştırmak için,
 
 ```bash
 # zsh/bash
@@ -111,130 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Veya dotnet CLI kullanarak:
+Veya dotnet CLI'yi kullanarak:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Tam kod için bkz. [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Kodun tamamı için [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) bölümüne bakın.
 
 ---
 

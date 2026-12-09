@@ -1,26 +1,28 @@
-# Agent Smoke Tests
+# Agent Smoke Test Dem
 
-Dis folder dey hold **smoke-test catalogs** for di agents wey you build for di course.
-Smoke test na cheap, fast check wey dey confirm say **deployed Microsoft Foundry hosted
-agent** fit reachable, dey answer, and dey follow im basic prompt
-expectations dem. Na first gate — e no be like full evaluation
+Dis folder get **smoke-test catalogs** for di agents wey you build for di course.
+Smoke test na quick, cheap check wey show say **deployed Microsoft Foundry hosted
+agent** dey reachable, dey respond, and dey follow im most basic prompt
+expectations. Na di first gate — e no replace di full evaluation
 pipeline wey you go learn for [Lesson 10](../10-ai-agents-production/README.md) and
 [Lesson 16](../16-deploying-scalable-agents/README.md).
 
-The catalogs dey use by [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action thru di [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+Di [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+GitHub Action dey use di catalogs through di [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
 workflow.
 
-## How to run
+## How to run am
 
-1. **Deploy the lesson's agent** go Microsoft Foundry as hosted agent (see
+1. **Deploy di lesson agent** to Microsoft Foundry as hosted agent (see
    Lesson 16 for di deployment workflow). Note di **agent name** and your
    **Foundry project endpoint**.
-2. Add dis repository secrets (Settings → Secrets and variables → Actions):
+2. Add these repository secrets (Settings → Secrets and variables → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Di federated
-   identity need di **Azure AI User** role for **Foundry project scope**.
+   identity dey only invoke di deployed agent; assign **Foundry Agent Consumer**
+   for agent scope, or project scope if e dey test plenty agents. E no
+   need di developer **Foundry User** role. See [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
 3. From di **Actions** tab, run **Smoke-test hosted agents** and choose di
-   `tests_file` for di lesson, den supply di matching `agent_name` and
+   `tests_file` for di lesson, then provide di matching `agent_name` and
    `project_endpoint`.
 
 ## Catalog → lesson → agent name
@@ -34,36 +36,36 @@ workflow.
 
 ## Which lessons get smoke tests?
 
-Smoke tests dey apply to lessons wey you **deploy agent** wey im text replies fit
-fit be checked against known content. Lessons wey dey conceptual, dey only run local,
-or wey dem produce non-deterministic creative output no dey inside dis:
+Smoke tests dey apply to lessons wey you **deploy agent** wey person fit check im text replies
+against known content. Lessons wey na concept only, dey run only locally,
+or dey produce creative output wey no dey predictable, we intentionally leave dem out:
 
-- **Lesson 17 (Creating Local AI Agents)** dey run fully for your workstation with
-  Foundry Local and e no dey expose Foundry Responses endpoint, so this
-  action no concern am. You fit test am by running di notebook locally.
-- Design-pattern and theory lessons (02, 03, 06, 07, 09, 12) no get any deployable
-  agent wey dem fit do smoke-test.
+- **Lesson 17 (Creating Local AI Agents)** dey run completely for your workstation with
+  Foundry Local and e **no** expose Foundry Responses endpoint, so dis
+  action no apply. Check am by running di notebook locally.
+- Design-pattern and theory lessons (02, 03, 06, 07, 09, 12) no get one
+  deployable agent wey person fit smoke-test.
 
 ## Catalog schema (quick reference)
 
-Each catalog na JSON document wey get top-level `tests` array. Each entry POSTs
+Each catalog na JSON document wey get top-level `tests` array. Each entry dey POST
 one prompt and check di reply:
 
 | Field | Meaning |
 |-------|---------|
-| `id` | Unique step identifier wey dem print for di log. |
-| `description` | Human-readable purpose. |
-| `prompt` | Di message wey dem send go di agent. |
-| `assertions.status` | Di expected HTTP status (default na 200). |
-| `assertions.contains_any` | Pass if di reply get any of dis substrings. |
+| `id` | Unique step identifier wey dey show for di log. |
+| `description` | Purpose wey person fit understand. |
+| `prompt` | Di message wey dem send to di agent. |
+| `assertions.status` | Expected HTTP status (default 200). |
+| `assertions.contains_any` | Pass if di reply get any of these substrings. |
 | `assertions.contains_all` | Pass if di reply get every substring. |
-| `assertions.contains_none` | Pass if di reply no get any of dis substrings. |
-| `save_response_id_as` | Store di reply id for later multi-turn step. |
-| `use_previous_response_id` | Send dis turn wey join to saved reply id. |
+| `assertions.contains_none` | Pass if di reply no get any of these substrings. |
+| `save_response_id_as` | Save di reply id make dem use am for later multi-turn step. |
+| `use_previous_response_id` | Send dis turn join saved reply id. |
 
-Assertions na case-insensitive substring checks. See di
+Assertions dey check substring without minding uppercase or lowercase. See di
 [action documentation](https://github.com/marketplace/actions/ai-smoke-test) for
-di full schema, including Foundry-managed conversation resources.
+di full schema, including conversation resources wey Foundry manage.
 
 ---
 

@@ -1,105 +1,64 @@
-# Microsoft Foundry Agent Service Udvikling
+# Opret en agent i Microsoft Foundry
 
-I denne øvelse bruger du Microsoft Foundry Agent Service værktøjerne i [Microsoft Foundry-portalen](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) til at oprette en agent til Flybookning. Agenten vil kunne interagere med brugere og give information om fly.
+I denne øvelse opretter du en prompt-agent i et Microsoft Foundry-projekt og tester den med fiktive flyoplysninger. Foundry gemmer en version af modellen, instruktioner og værktøjer og kører derefter prompt-agentens løkke, når du kalder den. Denne øvelse opretter ikke forbindelse til et rigtigt flyselskab eller booker fly.
 
 ## Forudsætninger
 
-For at gennemføre denne øvelse skal du bruge følgende:
-1. En Azure-konto med et aktivt abonnement. [Opret en konto gratis](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Du skal have tilladelser til at oprette et Microsoft Foundry-hub eller have et oprettet for dig.
-    - Hvis din rolle er Contributor eller Owner, kan du følge trinnene i denne vejledning.
+- Et Azure-abonnement og et Microsoft Foundry-projekt med en udrullet chatmodel.
+- Rollen **Foundry User** på projektet. Følg [Kursusopsætning](../00-course-setup/README.md) for at logge på og bekræfte adgangen.
+- En modelinstallation, der er tilgængelig i projektets region. Modelkald kan medføre gebyrer.
 
-## Opret et Microsoft Foundry-hub
+## Opret en prompt-agent
 
-> **Bemærk:** Microsoft Foundry hed tidligere Azure AI Studio.
+1. Åbn [Microsoft Foundry](https://ai.azure.com), og vælg dit projekt.
+2. Vælg **Opret en agent** under **Byg en agent** på projektets startside.
+3. Angiv et entydigt agentnavn, f.eks. `flight-assistant-demo`.
+4. Vælg en udrullet model.
+5. Tilføj instruktioner som:
 
-1. Følg disse retningslinjer fra [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) blogindlægget for at oprette et Microsoft Foundry-hub.
-2. Når dit projekt er oprettet, luk eventuelle tips, der vises, og gennemgå projektets side i Microsoft Foundry-portalen, som bør ligne følgende billede:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/da/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Udrul en model
+6. Vælg **Opret** for at åbne agentens legeplads. Gennemse og gem agentdefinitionen, hvis du bliver bedt om det.
 
-1. I panelet til venstre for dit projekt, i sektionen **My assets**, vælg siden **Models + endpoints**.
-2. På siden **Models + endpoints**, under fanen **Model deployments**, vælg i menuen **+ Deploy model** indstillingen **Deploy base model**.
-3. Søg efter `gpt-5-mini` modellen på listen, og vælg og bekræft den derefter.
+## Test en samtale med flere ture
 
-    > **Bemærk**: At reducere TPM hjælper med at undgå overforbrug af det kvote, der er tilgængeligt i det abonnement, du bruger.
+1. Spørg: `What time does Northstar 204 depart?`
+2. Stil et opfølgende spørgsmål: `Which cities does it connect?`
+3. Bekræft, at agenten svarer ud fra de fiktive instruktioner og forstår det opfølgende spørgsmål i den samme samtale.
 
-    ![Model Deployed](../../../translated_images/da/model-deployment.3749c53fb81e18fd.webp)
+Agenten har ingen flydata i realtid. Dens svar demonstrerer, hvordan en instruktionsbaseret prompt-agent opfører sig; de er ikke rejseoplysninger.
 
-## Opret en agent
+## Prøv forhåndsvisningen af Microsoft Copilot-harnessen
 
-Nu hvor du har udrullet en model, kan du oprette en agent. En agent er en samtale-AI-model, der kan bruges til at interagere med brugere.
+Microsoft Copilot-harnessen er et valgfrit kørselsmiljø for en **ny prompt-agent**, ikke en separat agenttype. Hvis du vil prøve den i portalen, skal du oprette en anden prompt-agent og vælge **Brug Microsoft Copilot-harnessen** under oprettelsen. I den aktuelle forhåndsvisning kan du ikke skifte en eksisterende agent til dette kørselsmiljø.
 
-1. I panelet til venstre for dit projekt, i sektionen **Build & Customize**, vælg siden **Agents**.
-2. Klik på **+ Create agent** for at oprette en ny agent. Under dialogboksen **Agent Setup**:
-    - Indtast et navn til agenten, f.eks. `FlightAgent`.
-    - Sørg for, at den `gpt-5-mini` modeludrulning, du tidligere oprettede, er valgt.
-    - Indstil **Instructions** i henhold til den prompt, du ønsker, at agenten skal følge. Her er et eksempel:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Projektet skal være i en understøttet region og have en model, der understøtter ræsonnering og værktøjskald. Forhåndsvisningen aktiverer som standard værktøjer til isolerede arbejdsområder, underlagt tjenestens og organisationens politik. Test med fiktive data, gennemgå begrænsningerne for forhåndsvisningen i [vejledningen til Copilot-harnessen](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), og brug ikke denne forhåndsvisning til produktionsbelastninger.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Se det kørbare [eksempel på en prompt-agent-harness](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) for SDK-metoden. Det opretter en agent med et entydigt navn, kalder den via et Responses-slutpunkt, der er afgrænset til agenten, og fjerner samtalen og agenten.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> For en detaljeret prompt kan du tjekke [dette repository](https://github.com/ShivamGoyal03/RoamMind) for mere information.
-    
-> Desuden kan du tilføje **Knowledge Base** og **Actions** for at forbedre agentens evner til at give mere information og udføre automatiserede opgaver baseret på brugerforespørgsler. Til denne øvelse kan du springe disse trin over.
-    
-![Agent Setup](../../../translated_images/da/agent-setup.9bbb8755bf5df672.webp)
+## Vælg en hostet agent, når du har brug for din egen kode
 
-3. For at oprette en ny multi-AI agent skal du blot klikke på **New Agent**. Den nyligt oprettede agent vises derefter på Agents-siden.
+En hostet agent er en anden udrulningsmetode: Du leverer programkoden og rammeværket, og Foundry kører den resulterende tjeneste. Udrulning kræver yderligere projekttilladelser og tjenesteopsætning; en prompt-agentdefinition eller en lokal `ResponsesHostServer` alene udruller ikke kode.
 
+Følg den aktuelle [hurtigstart til hostede agenter](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) og dens [eksempel på Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Den beskriver projekttilladelser, forudsætninger for modeller og sporing, udrulning, kald og oprydning. Se [Lektion 16](../16-deploying-scalable-agents/README.md) for at få oplysninger om forskellen mellem lokale framework-agenter og udrullede agenter.
 
-## Test agenten
+## Ryd op
 
-Efter at have oprettet agenten, kan du teste den for at se, hvordan den reagerer på brugerforespørgsler i Microsoft Foundry portalens legeplads.
+Slet kun demoagenten, du oprettede, hvis du ikke længere har brug for den. Behold det delte projekt og modelinstallationen, hvis de bruges af andre lektioner eller kursister. SDK-harness-eksemplet fjerner automatisk den version og samtale, det oprettede.
 
-1. Øverst i **Setup**-panelet for din agent, vælg **Try in playground**.
-2. I **Playground**-panelet kan du interagere med agenten ved at skrive forespørgsler i chatvinduet. For eksempel kan du bede agenten om at søge efter fly fra Seattle til New York den 28.
+## Yderligere læsning
 
-    > **Bemærk**: Agenten giver muligvis ikke nøjagtige svar, da der ikke anvendes realtidsdata i denne øvelse. Formålet er at teste agentens evne til at forstå og svare på brugerforespørgsler baseret på de givne instruktioner.
-
-    ![Agent Playground](../../../translated_images/da/agent-playground.dc146586de715010.webp)
-
-3. Efter test af agenten kan du yderligere tilpasse den ved at tilføje flere intents, træningsdata og handlinger for at forbedre dens evner.
-
-## Ryd op i ressourcer
-
-Når du er færdig med at teste agenten, kan du slette den for at undgå yderligere omkostninger.
-1. Åbn [Azure-portalen](https://portal.azure.com) og se indholdet af den ressourcegruppe, hvor du har udrullet hub-ressourcerne, der bruges i denne øvelse.
-2. På værktøjslinjen vælg **Delete resource group**.
-3. Indtast navnet på ressourcegruppen, og bekræft, at du ønsker at slette den.
-
-## Ressourcer
-
-- [Microsoft Foundry dokumentation](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Kom godt i gang med Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Grundlæggende om AI-agenter på Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Opret en prompt-agent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Prompt-agenter i Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Brug Microsoft Copilot-harnessen med prompt-agenter (forhåndsvisning)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Udrul en hostet agent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Rollebaseret adgangskontrol i Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

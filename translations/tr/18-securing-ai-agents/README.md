@@ -1,55 +1,55 @@
-[Ders videosunu izleyin&#58; Yapay Zekâ Aracılarını Kriptografik Makbuzlarla Güvenceye Alma](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Ders videosunu izleyin: AI Aracılarını Kriptografik Makbuzlarla Güvence Altına Alma](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Ders videosu ve küçük resmi, birleştirme sonrasında Microsoft içerik ekibi tarafından 14 / 15&#46; ders düzenine uygun olarak eklenecektir&#46;)_
+> _(Ders videosu ve küçük resmi, 14 / 15. ders örüntüsüne uygun olarak birleştirme sonrasında Microsoft içerik ekibi tarafından eklenecektir.)_
 
-# Yapay Zekâ Aracılarını Kriptografik Makbuzlarla Güvenceye Alma
+# AI Aracılarını Kriptografik Makbuzlarla Güvence Altına Alma
 
 ## Giriş
 
-Bu derste şunlar ele alınacaktır&#58;
+Bu derste şunlar ele alınacaktır:
 
-- Yapay zekâ aracılarının denetim izlerinin uyumluluk, hata ayıklama ve güven açısından neden önemli olduğu&#46;
-- Kriptografik makbuzun ne olduğu ve imzasız bir günlük satırından nasıl farklılaştığı&#46;
-- Bir aracının araç çağrısı için yalnızca Python kullanarak imzalı makbuzun nasıl üretileceği&#46;
-- Bir makbuzun çevrimdışı olarak nasıl doğrulanacağı ve kurcalamanın nasıl tespit edileceği&#46;
-- Bir makbuzun kaldırılması veya sırasının değiştirilmesi zinciri bozacak şekilde makbuzların nasıl zincirleneceği&#46;
-- Makbuzların neyi kanıtladığı ve açıkça neyi kanıtlamadığı&#46;
+- AI aracıları için denetim izlerinin uyumluluk, hata ayıklama ve güven açısından neden önemli olduğu.
+- Kriptografik makbuzun ne olduğu ve imzasız bir günlük satırından nasıl farklılaştığı.
+- Python ile bir aracının araç çağrısı için imzalı makbuzun nasıl oluşturulacağı.
+- Bir makbuzun çevrimdışı olarak nasıl doğrulanacağı ve kurcalamanın nasıl tespit edileceği.
+- Makbuzların nasıl zincirleneceği; böylece birini kaldırmanın veya sırasını değiştirmenin zinciri bozması.
+- Makbuzların neyi kanıtladığı ve özellikle neyi kanıtlamadığı.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra şunları nasıl yapacağınızı bileceksiniz&#58;
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-- Aracı eylemleri için kriptografik kaynak doğrulamasını gerekli kılan hata türlerini belirlemek&#46;
-- Kanonik bir JSON yükü üzerinde Ed25519 ile imzalanmış bir makbuz üretmek&#46;
-- Yalnızca imzalayanın açık anahtarını kullanarak bir makbuzu bağımsız olarak doğrulamak&#46;
-- Değiştirilmiş bir makbuz üzerinde doğrulamayı yeniden çalıştırarak kurcalamayı tespit etmek&#46;
-- Karma değerleriyle zincirlenmiş bir makbuz dizisi oluşturmak ve zincirin neden önemli olduğunu açıklamak&#46;
-- Makbuzların kanıtladıkları (anahtara atıf, bütünlük, sıralama) ile kanıtlamadıkları arasındaki sınırı tanımak (eylemin doğruluğu, politikanın sağlamlığı).
+- Aracı eylemleri için kriptografik kaynak bilgisini gerekli kılan hata türlerini belirlemek.
+- Kanonik bir JSON yükü üzerinde Ed25519 imzalı bir makbuz oluşturmak.
+- Yalnızca imzalayanın açık anahtarını kullanarak bir makbuzu bağımsız şekilde doğrulamak.
+- Değiştirilmiş bir makbuz üzerinde doğrulamayı yeniden çalıştırarak kurcalamayı tespit etmek.
+- Makbuzlardan karma zincirli bir dizi oluşturmak ve zincirin neden önemli olduğunu açıklamak.
+- Makbuzların kanıtladıkları (atfetme, bütünlük, sıralama) ile kanıtlamadıkları (eylemin doğruluğu, politikanın sağlamlığı) arasındaki sınırı tanımak.
 
-## Sorun&#58; Aracınızın Denetim İzi
+## Sorun: Aracınızın Denetim İzi
 
-Contoso Travel için bir yapay zekâ aracısı dağıttığınızı düşünün&#46; Aracı müşteri taleplerini okur, seçenekleri aramak için bir uçuş API&#39;sini çağırır ve müşteri adına koltuk rezervasyonu yapar&#46; Geçen çeyrekte aracı 50&#46;000 rezervasyon işledi&#46;
+Contoso Travel için bir AI aracısı devreye aldığınızı düşünün. Aracı müşteri isteklerini okuyor, seçenekleri bulmak için bir uçuş API'sini çağırıyor ve müşteri adına koltuk rezervasyonu yapıyor. Geçen çeyrekte aracı 50.000 rezervasyon gerçekleştirdi.
 
-Bugün bir denetçi geliyor&#46; Basit bir soru soruyor&#58; &#34;Aracınızın ne yaptığını gösterin&#46;&#34;
+Bugün bir denetçi geliyor. Basit bir soru soruyor: "Aracınızın ne yaptığını gösterin."
 
-Günlük dosyalarınızı teslim ediyorsunuz&#46; Denetçi bunlara bakıp daha zor bir soru soruyor&#58; &#34;Bu günlüklerin değiştirilmediğini nereden bileceğim?&#34;
+Günlük dosyalarınızı teslim ediyorsunuz. Denetçi onlara bakıp daha zor bir soru soruyor: "Bu günlüklerin değiştirilmediğini nereden bilebilirim?"
 
-Denetim izi sorunu budur&#46; Günümüzde dağıtılan aracıların çoğu şunlara dayanır&#58;
+Denetim izi sorunu budur. Günümüzdeki aracı dağıtımlarının çoğu şunlara dayanıyor:
 
-- **Uygulama günlükleri**: aracının kendisi tarafından yazılır ve dosya sistemine erişimi olan herkes tarafından değiştirilebilir&#46;
-- **Bulut günlükleme hizmetleri**: platform düzeyinde kurcalamayı belli eder, ancak yalnızca denetçi platform işletmecisine güveniyorsa&#46;
-- **Veritabanı işlem günlükleri**: veritabanı değişiklikleri için uygundur, ancak rastgele araç çağrıları için uygun değildir&#46;
+- **Uygulama günlükleri**: aracının kendisi tarafından yazılır, dosya sistemine erişimi olan herkes tarafından düzenlenebilir.
+- **Bulut günlük hizmetleri**: platform düzeyinde kurcalamaya karşı dayanıklıdır, ancak yalnızca denetçi platform işletmecisine güveniyorsa.
+- **Veritabanı işlem günlükleri**: veritabanı değişiklikleri için uygundur, ancak keyfi araç çağrıları için değil.
 
-Bunların hiçbiri, denetçinin birine güvenmesini gerektirmeden sorusunu yanıtlayamaz (size, bulut sağlayıcınıza veya veritabanı tedarikçinize)&#46; Kurum içi kullanımda bu güven çoğu zaman kabul edilebilir&#46; Düzenlemeye tabi iş yüklerinde ise (finans, sağlık hizmetleri, AB Yapay Zekâ Yasası kapsamındaki her şey)kabul edilemez&#46;
+Bunların hiçbiri, denetçinin birine (size, bulut sağlayıcınıza veya veritabanı satıcınıza) güvenmesini gerektirmeden sorusuna yanıt veremez. Dahili kullanım için bu güven çoğu zaman kabul edilebilir. Düzenlemeye tabi iş yüklerinde (finans, sağlık, AB Yapay Zekâ Yasası kapsamındaki her şey) ise kabul edilemez.
 
-Kriptografik makbuzlar, imzalı bir ifadenin bağımsız olarak
-doğrulanabilmesini sağlayarak bu sorunun kapsamını daraltır&#46; Denetçinin yine de imzalama anahtarına ve
-ifadeyi üreten bileşene güvenmek için bant dışı bir nedene ihtiyacı vardır&#46; Gömülü bir anahtar, ihraççının kimliğini veya
-uygulama mekanizmasının konumunu değil, yalnızca iç tutarlılığı kanıtlar&#46;
+Kriptografik makbuzlar, imzalı bir beyanı bağımsız olarak
+doğrulanabilir hâle getirerek bu sorunu daraltır. Denetçinin yine de imzalama anahtarına ve
+beyanı üreten bileşene güvenmek için bant dışı bir gerekçeye ihtiyacı vardır. Gömülü bir anahtar,
+verenin kimliğini veya uygulama noktasını değil, öz tutarlılığı kanıtlar.
 
 ## Kriptografik Makbuz Nedir?
 
-Makbuz, bir aracının ne yaptığını kaydeden ve dijital imzayla imzalanmış bir JSON nesnesidir&#46;
+Makbuz, bir aracının ne yaptığını kaydeden ve dijital imzayla imzalanmış bir JSON nesnesidir.
 
 ```mermaid
 flowchart LR
@@ -63,7 +63,7 @@ flowchart LR
     H -- no --> J[Receipt rejected]
 ```
 
-Asgari bir makbuz şöyle görünür&#58;
+En basit hâliyle bir makbuz şöyle görünür:
 
 ```json
 {
@@ -84,25 +84,25 @@ Asgari bir makbuz şöyle görünür&#58;
 }
 ```
 
-Bunu üç özellik sağlar&#58;
+İşlevi yerine getiren üç özellik vardır:
 
-1. **İmza**. Makbuz, aracının ağ geçidi tarafından bir Ed25519 özel anahtarı kullanılarak imzalanır&#46; Karşılık gelen açık anahtara sahip herkes imzayı çevrimdışı doğrulayabilir&#46; Doğrulamaya dayanan taraf, bu anahtarı sabitlemeli veya makbuzun dışındaki güvenilir bir kayıt sisteminden edinmelidir&#46; İmzalanmış herhangi bir alanın kurcalanması imzayı geçersiz kılar&#46;
+1. **İmza**. Makbuz, aracının ağ geçidi tarafından Ed25519 özel anahtarı kullanılarak imzalanır. İlgili açık anahtara sahip herkes imzayı çevrimdışı doğrulayabilir. Güvenen taraf bu anahtarı sabitlemeli veya makbuzun dışındaki güvenilir bir kayıt defterinden çözümlemelidir. İmzalı herhangi bir alanın kurcalanması imzayı geçersiz kılar.
 
-2. **Kanonik kodlama**. Makbuz, imzalanmadan önce JSON Canonicalization Scheme kullanılarak serileştirilir (JCS, RFC 8785)&#46; Bu, mantıksal olarak aynı makbuzu üreten iki uygulamanın bayt düzeyinde aynı çıktıyı üretmesini sağlar&#46; Kanonikleştirme yapılmazsa farklı JSON serileştiricileri aynı içerik için farklı imzalar üretir&#46;
+2. **Kanonik kodlama**. Makbuz, imzalanmadan önce JSON Canonicalization Scheme (JCS, RFC 8785) kullanılarak serileştirilir. Bu, aynı mantıksal makbuzu üreten iki uygulamanın bayt düzeyinde özdeş çıktı üretmesini sağlar. Kanonikleştirme olmadan farklı JSON serileştiricileri aynı içerik için farklı imzalar üretir.
 
-3. **Karma zincirleme**. Her makbuzu kendisinden öncekine bağlayan alan `previous_receipt_hash` alanıdır&#46; Bir makbuzun kaldırılması veya sırasının değiştirilmesi sunulan diziyi bozar&#46; Dizinin sonunun kesilmesini veya imzalayanın kontrolündeki bir yeniden yazımı tespit etmek için ayrıca sabitlenmiş bir güncel zincir başı, bağımsız olarak tanıklık edilmiş bir kontrol noktası veya kimliği doğrulanmış bir kapalı küme taahhüdü gerekir&#46;
+3. **Karma zincirleme**. `previous_receipt_hash` alanı her makbuzu bir öncekine bağlar. Bir makbuzun kaldırılması veya sırasının değiştirilmesi sunulan diziyi bozar. Kesilmeyi ya da imzalayan tarafından kontrol edilen bir yeniden yazımı tespit etmek için ayrıca sabitlenmiş güncel bir zincir başlığı, bağımsız olarak tanıklık edilmiş bir kontrol noktası veya kimliği doğrulanmış kapalı bir popülasyon taahhüdü gerekir.
 
-Bu özellikler birlikte üç güvence sağlar&#58;
+Birlikte bu özellikler üç güvence sağlar:
 
-- **Anahtara atıf**: bu anahtar, bu içeriği imzalamıştır&#46; Kurumsal veya insan kimliği için güvenilir bir anahtar eşleştirmesi gerekir&#46;
-- **Bütünlük**: içerik imzalandığından beri değişmemiştir&#46;
-- **Doğrulanmış dizi içinde sıralama**: bu makbuz, belirtilen önceki makbuza bağlanır&#46;
+- **Bir anahtara atfetme**: bu içerik bu anahtar tarafından imzalanmıştır. Kurumsal veya kişisel kimlik için güvenilir bir anahtar bağı gerekir.
+- **Bütünlük**: içerik imzalandığından beri değişmemiştir.
+- **Doğrulanmış dizi içindeki sıralama**: bu makbuz, belirtilen önceki makbuza bağlanır.
 
-## Python&#39;da Makbuz Üretme
+## Python'da Makbuz Oluşturma
 
-Makbuz üretmek için özel bir kitaplığa ihtiyacınız yoktur&#46; Kriptografik temel işlemler yaygın olarak kullanılabilir ve mantık birkaç düzine Python satırından ibarettir&#46;
+Makbuz oluşturmak için özel bir kitaplığa ihtiyacınız yoktur. Kriptografik ilkeller yaygın olarak kullanılabilir ve mantık birkaç düzine Python satırından ibarettir.
 
-Şuradaki uygulamalı alıştırmalar&#58; `code_samples/18-signed-receipts.ipynb` tüm akışı adım adım gösterir&#46; Kaynak kontrolündeki `code_samples/18-signed-receipts.execution-receipt.json` dersin kaydedilmiş çıktılarını değiştirmeden, son temiz çalıştırmanın tam not defteri karma değerini, Python ortamını, hücre sayısını ve kontrollerini kaydeder&#46; Özet sürüm&#58;
+`code_samples/18-signed-receipts.ipynb` içindeki uygulamalı alıştırmalar tüm akışı adım adım açıklar. Kaynak denetimindeki `code_samples/18-signed-receipts.execution-receipt.json`, dersin kayıtlı çıktılarını değiştirmeden son temiz çalıştırmadaki tam not defteri karmasını, Python ortamını, hücre sayısını ve denetimleri kaydeder. Özet sürümü:
 
 ```python
 import json
@@ -154,11 +154,11 @@ receipt = {
 }
 ```
 
-İmzalama işlem hattının tamamı bundan ibarettir&#46; Not defterindeki alıştırmalar her adımı açıklar&#46;
+İmzalama işlem hattının tamamı budur. Not defterindeki alıştırmalar her adımı açıklar.
 
 ## Makbuzu Doğrulama ve Kurcalamayı Tespit Etme
 
-Doğrulama, ters işlemdir&#58;
+Doğrulama, işlemin tersidir:
 
 ```python
 import base64
@@ -206,22 +206,22 @@ def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
         return False
 ```
 
-Bu işlev bir makbuz ve ihraççının açık anahtarını alır; imza geçerliyse `True` geçersizse `False` döndürür; hatalı biçimlendirilmiş girdi de buna dahildir&#46; Ağ çağrısı veya doğrulama hizmeti gerekmez&#58; İhraççının anahtarına sahip olduğunuzda doğrulama tamamen yerel ve çevrimdışıdır&#46; Yine de gereken şey, makbuzun kendisi dışındaki bir yerden edinilmiş bu anahtardır&#46;
+Bu işlev bir makbuzla verenin açık anahtarını alır ve imza geçerliyse `True`, hatalı biçimlendirilmiş girdi dâhil diğer durumlarda `False` döndürür. Ağ çağrısı veya doğrulama hizmeti gerekmez: verenin anahtarına sahip olduğunuzda doğrulama tamamen yerel ve çevrimdışıdır. Yine de gereken, makbuzun kendisi dışındaki bir kaynaktan edinilmiş bu anahtardır.
 
-Kurcalama tespitini çalışırken görmek için not defterinde şu adımlar gösterilir&#58;
+Kurcalama tespitini iş başında görmek için not defteri şu adımları izler:
 
-1. Geçerli bir makbuz üretmek ve doğrulandığını teyit etmek&#46;
-2. Şu alanın bir baytını değiştirmek&#58; `tool_args_hash` alanı&#46;
-3. Doğrulamayı yeniden çalıştırmak ve başarısız olduğunu görmek&#46;
-4. Yeniden kurcalamak, ancak bu kez saldırganın oluşturduğu bir anahtarla tekrar imzalayıp bu anahtarı makbuza gömmek&#46;
+1. Geçerli bir makbuz oluşturup doğrulamadan geçtiğini onaylama.
+2. `tool_args_hash` alanının bir baytını değiştirme.
+3. Doğrulamayı yeniden çalıştırıp başarısız olduğunu görme.
+4. Yeniden kurcalama, ancak bu kez saldırganın oluşturduğu bir anahtarla yeniden imzalayıp o anahtarı makbuza gömme.
 
-Üzerinde düşünülmesi gereken adım 4&#46; adımdır&#46; Bu makbuz kendi içinde tutarlıdır&#58; İmzası, içeriği ve taşıdığı anahtar için gerçektir; dolayısıyla içindeki anahtarla doğrulanır&#46; Yalnızca ihraççının gerçek anahtarıyla kontrol edildiğinde doğrulama başarısız olur&#46; 2&#46; ve 3&#46; adımlar yeniden imzalama zahmetine girmeyen saldırganı, 4&#46; adım ise bunu yapanı yakalar&#46;
+Üzerinde durmaya değer olan 4. adımdır. Bu makbuz kendi içinde tutarlıdır: imzası hem içeriği hem de taşıdığı anahtar için gerçektir; dolayısıyla içindeki anahtara göre doğrulamadan geçer. Yalnızca verenin gerçek anahtarına göre kontrol edildiğinde başarısız olur. 2. ve 3. adımlar yeniden imzalama zahmetine girmeyen saldırganı yakalar; 4. adım ise yeniden imzalayan saldırganı yakalar.
 
-Bu, makbuzların kurcalamayı belli ettiğinin pratik gösterimidir&#58; Saldırganın sağlamadığı bir anahtarla doğrulama yaptığınız sürece imzalı bir alandaki her değişiklik imzayı bozar&#46; Şu nesne&#58; `signature` nesnenin kendisi imzalanan baytların dışındadır; bu nedenle doğrulamada kullandığınız anahtarın makbuz dışındaki bir yerden gelmesi gerekir&#46;
+Bu, makbuzların kurcalamaya karşı dayanıklı olduğunun pratik gösterimidir: saldırganın sağlamadığı bir anahtara göre doğrulama yaptığınız sürece imzalı bir alandaki her değişiklik imzayı bozar. `signature` nesnesinin kendisi imzalı baytların dışındadır; doğruladığınız anahtarın makbuzun kendisi dışındaki bir kaynaktan gelmesi bu yüzden gerekir.
 
 ## Çok Adımlı Aracılar için Makbuzları Zincirleme
 
-Tek bir imzalı makbuz bir eylemi korur&#46; Bir makbuz zinciri ise bir diziyi korur&#46;
+Tek bir imzalı makbuz bir eylemi korur. Makbuz zinciri ise bir eylem dizisini korur.
 
 ```mermaid
 flowchart LR
@@ -233,199 +233,199 @@ flowchart LR
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Her makbuz, kendisinden önceki makbuzun karma değerini kaydeder&#46; Saldırganın 2&#46; makbuzu fark edilmeden kaldırmak için şunlardan birini yapması gerekir&#58;
+Her makbuz kendisinden önceki makbuzun karmasını kaydeder. 2. makbuzu sessizce kaldırmak için saldırganın şunlardan birini yapması gerekir:
 
-- 3&#46; makbuzun şu alanını değiştirmek&#58; `previous_receipt_hash` alanı (3&#46; makbuzun imzasını geçersiz kılar)VEYA
-- Değiştirilmiş 3&#46; makbuz için yeni bir imza sahtelemek (aracının özel anahtarını gerektirir).
+- 3. makbuzun `previous_receipt_hash` alanını değiştirmek (3. makbuzun imzasını bozar), VEYA
+- Değiştirilmiş 3. makbuz için yeni bir imza üretmek (aracının özel anahtarını gerektirir).
 
-Özel anahtar bir donanım anahtar kasasındaysa ve doğrulayıcılar her makbuzu bağımsız olarak edinilmiş ihraççının açık anahtarıyla kontrol ediyorsa (yayımlanmış bir JWK Set veya sabitlenmiş bir yapılandırma değeri)bu saldırıların hiçbiri tespit edilmeden gerçekleştirilemez&#46; Anahtarı her makbuzun içinde yayımlamak yeterli değildir&#58; Saldırgan kendi anahtarıyla yeniden imzalayıp onun yerine bu anahtarı gömebilir; bu da şu test örneğidir&#58; `04_resigned_receipt.json`.
+Özel anahtar bir donanım anahtar kasasındaysa ve doğrulayıcılar her makbuzu bağımsız olarak edinilmiş verenin açık anahtarına göre kontrol ediyorsa (yayımlanmış bir JWK Set veya sabitlenmiş bir yapılandırma değeri), tespit edilmeden bu saldırıların hiçbiri gerçekleştirilemez. Anahtarı her makbuza eklemek yeterli değildir: saldırgan kendi anahtarıyla yeniden imzalayıp onun yerine bu anahtarı gömebilir; bu da `04_resigned_receipt.json` fikstürüdür.
 
-Not defterinde şu adımlar gösterilir&#58;
+Not defteri şu adımları izler:
 
-1. Üç makbuzdan oluşan bir zincir oluşturmak&#46;
-2. Her makbuzun şu değerinin&#58; `previous_receipt_hash` önceki makbuzun gerçek karma değeriyle eşleştiğini doğrulamak&#46;
-3. Ortadaki makbuzlardan birini kurcalamak ve zincirin tam o noktada koptuğunu görmek&#46;
+1. Üç makbuzdan oluşan bir zincir oluşturma.
+2. Her makbuzun `previous_receipt_hash` değerinin, önceki makbuzun gerçek karmasıyla eşleştiğini doğrulama.
+3. Ortadaki makbuzlardan birini kurcalayıp zincirin tam o noktada bozulduğunu görme.
 
-Dış bir denetçinin, değiştirilebilir günlük deponuza güvenmeden kendi
-sabitlediği ihraççı anahtarları ve zincir kontrol noktalarıyla doğrulayabileceği bir denetim izi bu şekilde üretilir&#46;
+Harici bir denetçinin kendi
+sabitlenmiş veren anahtarları ve zincir kontrol noktalarını kullanarak, değiştirilebilir günlük deponuza güvenmeden doğrulayabileceği bir denetim izini bu şekilde oluşturursunuz.
 
 ## Makbuzların Kanıtladıkları (ve Kanıtlamadıkları)
 
-Bu, dersin en önemli bölümüdür&#46; Makbuzlar güçlüdür, ancak güçlerinin sınırları vardır&#46;
+Bu, dersin en önemli bölümüdür. Makbuzlar güçlüdür, ancak güçlerinin sınırları vardır.
 
 **Makbuzlar üç şeyi kanıtlar:**
 
-1. **Atıf**: belirli bir anahtar belirli bir yükü imzalamıştır&#46;
-2. **Bütünlük**: yük imzalandığından beri değişmemiştir&#46;
-3. **Sunulan ve doğrulanan bir dizi içinde sıralama**: bu makbuz, belirtilen önceki makbuza bağlanır&#46;
+1. **Atfetme**: belirli bir anahtar belirli bir yükü imzalamıştır.
+2. **Bütünlük**: yük imzalandığından beri değişmemiştir.
+3. **Sunulmuş, doğrulanmış bir dizi içindeki sıralama**: bu makbuz, belirtilen önceki makbuza bağlanır.
 
-**Makbuzların kanıtlamadıkları:**
+**Makbuzlar şunları kanıtlamaz:**
 
-1. **Doğruluk**: aracının eyleminin doğru eylem olduğu&#46; Yanlış bir yanıt için de doğru bir yanıt için olduğu kadar sorunsuz bir şekilde makbuz imzalanabilir&#46;
-2. **Politikaya uyum**: şurada başvurulan politikanın&#58; `policy_id` gerçekten değerlendirildiği veya kontrol edilseydi bu eyleme izin vereceği&#46; Makbuz, neyin uygulandığını değil, neyin iddia edildiğini kaydeder&#46;
-3. **Anahtarın ötesindeki kimlik**: makbuz &#34;bu anahtar bu içeriği imzaladı&#34; der&#46; &#34;Bu insan buna yetki verdi&#34; demez&#46; Bir anahtarı bir kişiye veya kuruluşa bağlamak ayrı bir kimlik altyapısı gerektirir (bir dizin, açık anahtar kayıt sistemi vb&#46;).
-4. **Girdilerin doğruluğu**: aracı manipüle edilmiş bir istem alıp buna göre hareket ederse makbuz eylemi aslına sadık biçimde kaydeder&#46; Makbuzlar girdi doğrulamasından sonra gelir; onun yerine geçmez&#46;
-5. **Yürütme veya gerçek dünyadaki etki**: çağrı sonrası makbuz, ihraççısının gerçekleştiğini iddia ettiği şeyi kaydeder&#46; İşleme kabulü kanıtlamak veya dış bir etkiyi doğrulamak, gerçek yürütücüden veya sağlayıcı sınırından kanıt gerektirir&#46;
-6. **Eksiksizlik**: eksik bir makbuz, işlemin engellendiği, atlandığı, kaybolduğu veya izleme kapsamına alınmadığı anlamına gelebilir&#46; Yokluk, yalnızca kimliği doğrulanmış kapalı bir küme içinde kanıt hâline gelir&#46;
-7. **Güvenilir zaman**: imzalı bir zaman damgası, değerin doğru olduğunu değil, imzalayanın bu değeri taşıdığını kanıtlar&#46; Güvenilir zaman, ayrı bir zaman otoritesi veya tanıklık edilmiş bir kontrol noktası gerektirir&#46;
+1. **Doğruluk**: aracının eyleminin doğru eylem olduğunu. Yanlış bir yanıt için de doğru bir yanıt kadar kolayca makbuz imzalanabilir.
+2. **Politika uyumluluğu**: `policy_id` içinde belirtilen politikanın gerçekten değerlendirilmiş olduğunu veya kontrol edilseydi bu eyleme izin vereceğini. Makbuz, neyin uygulandığını değil, neyin iddia edildiğini kaydeder.
+3. **Anahtarın ötesinde kimlik**: makbuz "bu anahtar bu içeriği imzaladı" der. "Bu kişiye yetki verildi" demez. Bir anahtarı kişiyle veya kuruluşla ilişkilendirmek için ayrı bir kimlik altyapısı (dizin, açık anahtar kayıt defteri vb.) gerekir.
+4. **Girdilerin doğruluğu**: aracı manipüle edilmiş bir istem alıp buna göre hareket ederse makbuz eylemi doğru şekilde kaydeder. Makbuzlar girdi doğrulamasından sonra gelir; onun yerine geçmez.
+5. **Gerçekleştirme veya gerçek dünyadaki etki**: çağrı sonrası bir makbuz, verenin gerçekleştiğini iddia ettiği şeyi kaydeder. Kabulü kanıtlamak veya harici bir etkiyi uzlaştırmak için gerçek yürütücüden ya da sağlayıcı sınırından kanıt gerekir.
+6. **Eksiksizlik**: bir makbuzun bulunmaması eylemin engellendiği, atlandığı, kaybolduğu veya enstrümante edilmediği anlamına gelebilir. Yokluk ancak kimliği doğrulanmış kapalı bir popülasyon içinde kanıt niteliği kazanır.
+7. **Güvenilir zaman**: imzalı zaman damgası, imzalayanın bu değeri taşıdığını kanıtlar; değerin doğru olduğunu değil. Güvenilir zaman için ayrı bir zaman otoritesi veya tanıklık edilmiş bir kontrol noktası gerekir.
 
-**Makbuzdaki anahtar, doğrulamada kullanacağınız anahtar değildir.** Bu, 3&#46; maddeden çıkar ve ayrımın yalnızca anlayışınızı değil, kodunuzu da değiştirmesi gereken tek yerdir&#46; Yukarıdaki örnekteki `public_key` örneğin kendi kendine yeterli olması için bulunur&#46; Doğrulayıcı buna asla güvenmemelidir&#46; Herkes bir makbuzu alıp değiştirebilir, kendi oluşturduğu bir anahtarla imzalayabilir ve bu anahtarı makbuza gömebilir; sonuç kendi içindeki anahtarla kusursuz biçimde doğrulanır&#46; Bu, şu test örneğidir&#58; `04_resigned_receipt.json` şu dosyada&#58; `sample_receipts/`ve bu nedenle `verify_receipt` yukarıda anahtarı makbuzdan okumak yerine argüman olarak alır&#46; İhraççının anahtarını aşağıdaki Üretim Kontrol Listesi&#39;ndeki JWK Set&#39;ten veya önceden sabitlediğiniz başka bir güven dayanağından bağımsız olarak edinin ve doğrulamayı bununla yapın&#46; Aynı zarfın içinde gelen bir anahtarla kontrol edilen imza, yalnızca zarfın kendi içinde tutarlı olduğunu kanıtlar&#46;
+**Makbuzdaki anahtar, doğrulama yaptığınız anahtar değildir.** Bu, 3. maddeden çıkar ve anlamanızdan ziyade kodunuzu değiştirmeniz gereken tek noktadır. Yukarıdaki örnekteki `public_key`, örneğin kendi içinde yeterli olması için bulunur. Bir doğrulayıcı ona asla güvenmemelidir. Herkes bir makbuzu alıp değiştirebilir, kendi oluşturduğu bir anahtarla imzalayabilir ve o anahtarı gömebilir; sonuç kendi içinde kusursuz biçimde doğrulanır. `04_resigned_receipt.json` içindeki `sample_receipts/` fikstürü bunu gösterir ve yukarıdaki `verify_receipt` işlevinin anahtarı makbuzdan okumak yerine bağımsız bir bağımsız değişken olarak almasının nedeni budur. Verenin anahtarını bağımsız olarak, aşağıdaki Üretim Kontrol Listesi'ndeki JWK Set'ten veya önceden sabitlediğiniz başka bir güven kökünden edinin ve doğrulamayı bu anahtara göre yapın. Aynı zarfın içinden gelen bir anahtarla kontrol edilen imza, yalnızca zarfın kendi içinde tutarlı olduğunu kanıtlar.
 
-Bu sınır iki nedenle önemlidir&#58;
+Bu sınır iki nedenle önemlidir:
 
-- Makbuzların ne işe yaradığını gösterir&#58; Aracı davranışını, kuruluş sınırları arasında bile denetlenebilir ve kurcalamayı belli eder hâle getirmek&#46;
-- Hâlâ hangi ek katmanlara ihtiyacınız olduğunu gösterir&#58; girdi doğrulama (Ders 6), politika uygulaması (aşağıda kısaca ele alınmıştır)ve kimlik altyapısı (bu dersin kapsamı dışındadır).
+- Makbuzların ne işe yaradığını gösterir: kurumsal sınırlar arasında bile aracı davranışını denetlenebilir ve kurcalamaya karşı dayanıklı hâle getirmek.
+- Hâlâ hangi ek katmanlara ihtiyaç duyduğunuzu gösterir: girdi doğrulama (6. Ders), politika uygulama (aşağıda kısaca ele alınmıştır) ve kimlik altyapısı (bu dersin kapsamı dışındadır).
 
-&#34;Makbuzlarımız var&#34; ifadesinin &#34;yönetişimimiz var&#34; anlamına geldiğini varsaymak yaygın bir hatadır&#46; Öyle değildir&#46; Makbuzlar bir temeldir&#46; Yönetişim, bunun üzerine kurduğunuz sistemdir&#46;
+Yaygın bir hata, "makbuzlarımız var" ifadesinin "yönetişimimiz var" anlamına geldiğini varsaymaktır. Böyle değildir. Makbuzlar bir temeldir. Yönetişim, bu temel üzerine kurduğunuz sistemdir.
 
-## Onaylayıcının İmzasını Tam Eyleme Bağlama
+## Onaylayanın İmzasını Tam Eyleme Bağlama
 
-Yukarıdaki 3&#46; madde kendi başına bir bölümü hak ediyor&#58; Bir eylem makbuzu &#34;bu anahtar bu içeriği imzaladı&#34; der, asla &#34;bir insan buna yetki verdi&#34; demez&#46; Yüksek riskli eylemler için (para iadeleri, silme işlemleri, banka havaleleri)ayrı bir onaylayıcı imzası tam eylemi bağlayabilir&#46; Bu anahtarı bir insana bağlamak ve insanın varlığını kontrol etmek ayrı sorumluluklar olmaya devam eder&#46;
+Yukarıdaki 3. madde kendi bölümünü hak ediyor: bir eylem makbuzu "bu anahtar bu içeriği imzaladı" der; asla "bir insan yetki verdi" demez. Yüksek riskli eylemler (para iadeleri, silme işlemleri, banka havaleleri) için ayrı bir onaylayıcı imzası tam eylemi bağlayabilir. Bu anahtarı bir kişiyle ilişkilendirmek ve kişinin hazır bulunduğunu kontrol etmek ayrı sorumluluklar olmaya devam eder.
 
-Devam niteliğindeki şu not defteri&#58; `code_samples/human-authorization-receipts.ipynb` ikinci bir makbuz türü ekler&#58; `human.approval.v1`bu tür, dersin makbuzlarıyla aynı zarf biçimini kullanır (kanonik JCS baytları üzerinde Ed25519 ile imzalanmış, türü belirtilmiş bir yük; şu nesne&#58; `signature` nesnesi imzalanan baytların dışındadır)&#46; Bir onaylayıcı anahtarı şunları imzalar&#58; **kanonik eylemin tamamı ve onun özeti**; bir aracı anahtarı ise şunu taşıyan bir iddiayı imzalar&#58; **aynı eylem özeti** ve şu değer&#58; `parent_approval_ref`, yani onayın `receipt_hash` yukarıda oluşturduğunuz zincirdeki şu değerle aynı kurala göre&#58; `previous_receipt_hash` &#46; Tek bir `verify_chain` her iki yapıyı da şu kayıt sistemleriyle inceler&#58; **ayrı ayrı sabitlenmiş anahtar kayıt sistemleri** (onaylayıcı anahtarları ve aracı anahtarları)böylece kod yolu ortak kullanılır, ancak yetkiler hiçbir zaman ortak kullanılmaz&#46;
+Devam niteliğindeki `code_samples/human-authorization-receipts.ipynb` not defteri, dersin makbuzlarıyla aynı zarf biçiminde ikinci bir makbuz türü olan `human.approval.v1` ekler (kanonik JCS baytları üzerinde Ed25519 ile imzalanmış, türü belirtilmiş bir yük; `signature` nesnesi imzalı baytların dışındadır). Bir onaylayıcı anahtarı **eylemin tamamını ve özetini** imzalar; bir aracı anahtarı **aynı eylem özetini** ve `parent_approval_ref`, onayın `receipt_hash` değerini taşıyan bir iddiayı imzalar; bu, yukarıda oluşturduğunuz zincirdeki `previous_receipt_hash` ile aynı kuraldır. Tek bir `verify_chain`, her iki yapıyı da **ayrı sabitlenmiş anahtar kayıt defterleri** (onaylayıcı anahtarları ve aracı anahtarları) üzerinden işler; böylece kod yolu ortaktır, ancak yetkililer asla aynı değildir.
 
-Bunun sağladığı özellik, dikkatle ifade edilirse şudur&#58; *sabitlenmiş onaylayıcı anahtarı tam olarak bu
-eylemi imzalamış ve aracı anahtarı daha sonra aynı eylem özetini taşıyan bir ifade imzalamıştır.*
-Bu yararlı bir kanıttır, ancak tek başına eylemin yürütüldüğünün kanıtı değildir&#46;
-Yürütmeyi kontrol etmek için tam onay ayrıca gerçek yürütücü sınırında
-ayrılmalı ve bir kez kullanılmalıdır; sağlayıcının bilinmeyen sonuçları,
-körlemesine yeniden denenmek yerine bilinmeyen olarak kalmalıdır&#46; Not defterindeki ret test örnekleri makbuz zinciri katmanını sınar&#58;
+Bunun sağladığı özellik dikkatlice ifade edilirse şöyledir: *sabitlenmiş onaylayıcı anahtarı bu tam
+eylemi imzaladı ve aracı anahtarı daha sonra aynı eylem özetini taşıyan bir beyan imzaladı.*
+Bu yararlı bir kanıttır, ancak tek başına eylemin gerçekleştirildiğini kanıtlamaz. Yürütmeyi
+kontrol etmek için tam onay, gerçek yürütücü sınırında ayrıca ayrılmalı ve bir kez
+kullanılmalıdır; sağlayıcıdan gelen bilinmeyen sonuçlar, körü körüne
+yeniden denenmek yerine bilinmeyen olarak kalmalıdır. Not defterindeki ret fikstürleri, makbuz zinciri katmanını sınar:
 
-- kurcalama, şaşkın vekil, her iki tarafta sahte anahtarlar ve hatalı biçimlendirilmiş girdi;
-- **geçerliliğini yitirmiş yetki**: politika sürümü değiştiği, onaylayıcı anahtarı sabitlenmiş kayıt sisteminden çıkarıldığı veya onayın süresi verilen doğrulama zamanından önce dolduğu için hâlâ doğrulanan bir imzanın yine de reddedilmesi;
-- **özet değiştirme**: şunu gösteren, geçerli şekilde imzalanmış bir eylem makbuzu&#58; *gerçek* ancak şu tür bir onayı bağlayan&#58; *farklı* kanonik eylem&#46;
+- kurcalama, yetkileri karıştırılmış vekil, her iki taraftaki sahte anahtarlar ve hatalı biçimlendirilmiş girdi;
+- **geçerliliğini yitirmiş yetki**: hâlâ doğrulamadan geçen, ancak politika sürümü değiştiği, onaylayıcı anahtarı sabitlenmiş kayıt defterinden çıkarıldığı veya sağlanan doğrulama zamanından önce onayın süresi dolduğu için yine de reddedilen imza;
+- **özet ikamesi**: farklı bir kanonik eylemi bağlayan *gerçek* bir onayı işaret eden, geçerli biçimde imzalanmış bir eylem makbuzu.
 
-Her başarısızlık farklı bir nedenle reddedilir; böylece bir reddi okuyan denetçi, yetkinin geçerliliğini mi yitirdiğini yoksa iddia edilen eylemin mi değiştiğini anlayabilir&#46; Doğrulama salt okunurdur ve tekrarlanabilir&#58; Onayı kullanmaz veya bir sağlayıcıyı çağırmaz&#46; Ayrı bir yürütücü, kalıcı ve atomik tekrar oynatma korumasına ve açık başarı, başarısızlık ve belirsiz sonuçlara ihtiyaç duyar&#46; İnsan onayı makbuzu, bu ders tarafından tanımlanan eğitsel bir bileşimdir; şu sistemin tanımladığı bir makbuz türü değildir&#58; `draft-farley-acta-signed-receipts`.
+Her hata, farklı bir nedenle ret yanıtı verir; böylece reddi inceleyen bir denetçi yetkinin mi geçersiz hâle geldiğini, yoksa iddia edilen eylemin mi değiştiğini anlayabilir. Doğrulama salt okunur ve tekrarlanabilirdir: onayı tüketmez veya bir sağlayıcıyı çağırmaz. Ayrı bir yürütücüde kalıcı, atomik yeniden oynatma koruması ile açık başarı, başarısızlık ve belirsizlik sonuçları gerekir. İnsan onayı makbuzu, bu dersin tanımladığı eğitsel bir bileşimdir; `draft-farley-acta-signed-receipts` tarafından tanımlanmış bir makbuz türü değildir.
 
-## Üretim Referansları
+## Üretim Kaynakları
 
-Bu dersteki Python kodu, her satırı okuyup tam olarak neler olduğunu anlayabilmeniz için bilerek olabildiğince yalın tutulmuştur. Üretim ortamında iki seçeneğiniz var:
+Bu dersteki Python kodu, her satırı okuyup tam olarak neler olduğunu anlayabilmeniz için bilinçli olarak olabildiğince basit tutulmuştur. Üretim ortamında iki seçeneğiniz vardır:
 
-1. **Doğrudan kriptografik ilkelleri kullanarak geliştirin.** Yukarıda gördüğünüz 50 satır birçok kullanım senaryosu için yeterlidir. PyNaCl (Ed25519) ve `jcs` paketi (kanonik JSON) bakımı iyi yapılan ve denetlenmiş kütüphanelerdir.
+1. **Doğrudan kriptografik temel bileşenleri kullanarak geliştirin.** Yukarıda gördüğünüz 50 satır, birçok kullanım senaryosu için yeterlidir. PyNaCl (Ed25519) ve `jcs` paketi (canonical JSON), bakımı iyi yapılan ve denetlenmiş kütüphanelerdir.
 
-2. **Üretime hazır bir makbuz kütüphanesi kullanın.** Açık kaynaklı birkaç proje, anahtar rotasyonu, toplu doğrulama, JWK Set dağıtımı ve ilke motorlarıyla entegrasyon gibi ek özelliklerle aynı modeli uygular:
-   - İmzalama hattı, bağımsız bir IETF İnternet Taslağı'ndaki JCS ve imza kapsamı kurallarını kullanır ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), 02. sürüm). Bu dersteki yalın eğitim amaçlı makbuz, taslağın `{payload, signature}` zarfından farklıdır ve taslağa uygun bir uygulama olarak sunulmamaktadır. Taslak, kablo biçimini hedefleyen uygulamalar için ortak bir uygunluk test paketi ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) yayımlar.
-   - Microsoft Agent Governance Toolkit, makbuzları Cedar tabanlı ilke kararlarıyla birleştirir; uçtan uca bir örnek için bu depodaki 33. Öğretici'ye bakın.
-   - `protect-mcp` (npm) ve `@veritasacta/verify` (npm) paketleri, herhangi bir MCP sunucusunu kurcalamaya karşı kanıt sunan bir denetim iziyle sarmalamak üzere, makbuz imzalama ve çevrimdışı doğrulama için Node tabanlı bir uygulama sunar. Buna, duraklatılmış bir eylemin eylem özetiyle ilişkilendirilmiş bir onay makbuzu oluşturduğu bekletmeli ortak imza akışı (masaüstü akışında WebAuthn destekli) da dahildir; bu, yukarıdaki insan yetkilendirme not defterindeki onay makbuzu modeliyle aynıdır.
-   - **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK'sı (`pip install nobulex`), yayımlanmış çapraz doğrulama test vektörleri ve [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210) aracılığıyla katkı sunulan bir uyumluluk eşlemesi de dahil olmak üzere, LangChain ve CrewAI entegrasyonlarıyla aynı Ed25519 + JCS imzalama modelini Python'da sunar.
-   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** tamamlayıcı ve kesin eylem uygulama katmanı sunar: çevrimdışı doğrulanabilir onay makbuzları, sabitlenmiş WebAuthn veya eşik yeter sayısı yetkisi, yürütücü sınırında tek seferlik tüketim ve açık bir belirsiz sonuç yolu. Çerçeve bağdaştırıcıları makbuzu, harici bir etkinin gerçekleştiğinin kanıtı olarak değil, gerekli bir delil olarak ele alır.
+2. **Üretim ortamına uygun bir makbuz kütüphanesi kullanın.** Birkaç açık kaynaklı proje, aynı örüntüyü ek özelliklerle (anahtar döndürme, toplu doğrulama, JWK Set dağıtımı, ilke motorlarıyla entegrasyon) uygular:
+   - İmzalama işlem hattı, bağımsız bir IETF Internet-Draft'taki JCS ve imza kapsamı kurallarını kullanır ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revizyon 02). Bu dersin düz, eğitsel makbuzu, taslağın `{payload, signature}` zarfından farklıdır ve taslağa uygun bir uygulama olarak sunulmamıştır. Taslak, kablo biçimini hedefleyen uygulamalar için ortak bir uygunluk test paketi ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) yayımlar.
+   - Microsoft Agent Governance Toolkit, makbuzları Cedar tabanlı ilke kararlarıyla birleştirir; uçtan uca bir örnek için bu depodaki 33. Öğreticiye bakın.
+   - `protect-mcp` (npm) ve `@veritasacta/verify` (npm) paketleri, herhangi bir MCP sunucusunu kurcalamaya karşı kanıt sunan bir denetim iziyle sarmalamak amacıyla tasarlanmış, Node tabanlı bir makbuz imzalama ve çevrimdışı doğrulama uygulaması sağlar. Bu, duraklatılmış bir eylemin eylem özetine bağlı bir onay makbuzu oluşturduğu, onay için bekletme akışını da kapsar (masaüstü akışında WebAuthn destekli); yukarıdaki insan yetkilendirme not defterindekiyle aynı onay makbuzu örüntüsüdür.
+   - **[nobulex](https://github.com/arian-gogani/nobulex)** Python SDK'sı (`pip install nobulex`), yayımlanmış çapraz doğrulama test vektörleri ve [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210) aracılığıyla katkıda bulunulan bir uyumluluk eşlemesi dâhil olmak üzere, LangChain ve CrewAI entegrasyonlarıyla aynı Ed25519 + JCS imzalama örüntüsünü Python'da sağlar.
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** tamamlayıcı bir kesin eylem uygulama katmanı sunar: çevrimdışı doğrulanabilir onay makbuzları, sabitlenmiş WebAuthn veya yeter sayı yetkisi, yürütücü sınırında tek seferlik tüketim ve açıkça belirtilmiş bir belirsiz sonuç yolu. Çerçeve bağdaştırıcıları, makbuzu harici bir etkinin gerçekleştiğinin kanıtı olarak değil, gerekli bir delil olarak ele alır.
 
-Kendi çözümünüzü geliştirmekle bir kütüphane kullanmak arasındaki karar, kendi JWT kütüphanenizi yazmakla test edilmiş bir kütüphane kullanmak arasındaki karara benzer: ikisi de makuldür; kütüphane zaman kazandırır ve denetim kapsamını daraltır; sıfırdan geliştirme yaklaşımı ise her ilkel yapıyı anlamanızı sağlar. Bu ders, her iki seçeneğin de temelini oluşturabilmeniz için sıfırdan geliştirme yolunu öğretir.
+Kendi çözümünüzü yazma ile bir kütüphane kullanma arasındaki karar, kendi JWT kütüphanenizi yazma ile test edilmiş bir kütüphane kullanma arasındaki karara benzer: ikisi de makul seçeneklerdir; kütüphane zaman kazandırır ve denetim kapsamını azaltır; sıfırdan geliştirme yaklaşımı ise her temel bileşeni anlamanızı sağlar. Bu ders, her iki seçeneğin de temelini oluşturması için sıfırdan geliştirme yolunu öğretir.
 
 ## Bilgi Kontrolü
 
 Alıştırmaya geçmeden önce anlayışınızı sınayın.
 
-**1. Bir makbuz, aracının Ed25519 özel anahtarıyla imzalanır. Denetçinin yalnızca açık anahtarı vardır. Denetçi makbuzu çevrimdışı doğrulayabilir mi?**
+**1. Bir makbuz, aracının özel Ed25519 anahtarıyla imzalanır. Denetçinin yalnızca açık anahtarı vardır. Denetçi makbuzu çevrimdışı doğrulayabilir mi?**
 
 <details>
 <summary>Yanıt</summary>
 
-Evet, kriptografik doğrulama için yalnızca açık anahtar ve imzalanmış baytlar gerekir. Denetçi,
-kabul edilen açık anahtarı makbuzdan bağımsız olarak edinmeli ve sabitlemelidir.
-Bu güven yapılandırması oluşturulduktan sonra ağ çağrısı gerekmez.
+Evet, kriptografik doğrulama için yalnızca açık anahtar ve imzalı baytlar gerekir. Denetçi
+kabul edilen açık anahtarı yine de makbuzdan bağımsız olarak edinip sabitlemelidir.
+Bu güven yapılandırması oluşturulduktan sonra ağ bağlantısı gerekmez.
 </details>
 
-**2. Bir saldırgan, daha izin verici bir ilkenin geçerli olduğunu öne sürmek için makbuzun `policy_id` alanını değiştiriyor. İmza özgün yük üzerinden oluşturulmuş. Doğrulama sırasında ne olur?**
+**2. Bir saldırgan, daha izin verici bir ilkenin uygulandığını iddia etmek için makbuzun `policy_id` alanını değiştirir. İmza özgün yük üzerinden oluşturulmuştur. Doğrulama sırasında ne olur?**
 
 <details>
 <summary>Yanıt</summary>
 
-Doğrulama başarısız olur. İmza, özgün yükün kanonik baytları üzerinden hesaplanmıştır; yükteki herhangi bir alanın değiştirilmesi bu baytları değiştirir ve imzayı geçersiz kılar. Saldırganın yeni ve geçerli bir imza oluşturmak için özel anahtara ihtiyacı vardır; ancak bu anahtar onda yoktur.
+Doğrulama başarısız olur. İmza, özgün yükün kurallı baytları üzerinden hesaplanmıştır; herhangi bir yük alanının değiştirilmesi bu baytları değiştirir ve imzayı geçersiz kılar. Saldırganın yeni ve geçerli bir imza üretmek için özel anahtara ihtiyacı olur; ancak bu anahtar elinde yoktur.
 </details>
 
-**3. Makbuzda, ham bağımsız değişkenler ve sonuç yerine neden `tool_args_hash` ve `result_hash` bulunur?**
+**3. Makbuzda ham bağımsız değişkenler ve sonuç yerine neden bir `tool_args_hash` ve `result_hash` bulunur?**
 
 <details>
 <summary>Yanıt</summary>
 
-İki nedeni var. Birincisi, ham içeriğin (kişisel olarak tanımlanabilir bilgiler, iş verileri) açığa çıkmasının sorun yaratacağı ortamlarda makbuzun arşivlenmesi veya iletilmesi gerekebilir. Özetleme, makbuzu küçük ve içeriği gizli tutar; denetçi, özetin gerçek içeriğin ayrı olarak saklanan bir kopyasıyla eşleştiğini doğrular. İkincisi, özetlerin boyutu sabittir; özet içeren bir makbuzun boyutu, girdi ve çıktıların ne kadar büyük olduğundan bağımsız olarak sınırlı kalır.
+İki nedeni vardır. Birincisi, ham içeriğin (kişisel olarak tanımlanabilir bilgiler, ticari veriler) açığa çıkmasının sorun olduğu ortamlarda makbuzun arşivlenmesi veya iletilmesi gerekebilir. Özetleme, makbuzu küçük ve içeriği gizli tutar; denetçi, özetin gerçek içeriğin ayrı olarak saklanan bir kopyasıyla eşleştiğini doğrular. İkincisi, özetlerin boyutu sabittir; özet içeren bir makbuz, girdi ve çıktılar ne kadar büyük olursa olsun sınırlı boyutta kalır.
 </details>
 
-**4. `previous_receipt_hash` alanı her makbuzu bir önceki makbuza bağlar. Bir saldırgan zincirin ortasındaki bir makbuzu sessizce silerse ne geçersiz hâle gelir?**
+**4. `previous_receipt_hash` alanı her makbuzu önceki makbuza bağlar. Bir saldırgan zincirin ortasından bir makbuzu sessizce silerse ne geçersiz hâle gelir?**
 
 <details>
 <summary>Yanıt</summary>
 
-Silinen makbuzdan sonraki tüm makbuzlar. `previous_receipt_hash` alanları artık gerçek zincirle eşleşmez (başvurdukları makbuz artık mevcut olmadığından veya zincir artık farklı bir önceki makbuza bağlandığından). Silme işlemini gizlemek için saldırganın sonraki her makbuzu yeniden imzalaması gerekir; bunun için düzenleyenin özel anahtarı gerekir. Başka bir anahtarla atılan imza, düzenleyenin anahtarıyla denetlendiğinde başarısız olur.
+Silinen makbuzdan sonra gelen her makbuz. Bunların `previous_receipt_hash` alanları artık gerçek zincirle eşleşmez (çünkü başvurdukları makbuz artık yoktur ya da zincir artık farklı bir önceki makbuza işaret eder). Silme işlemini gizlemek için saldırganın sonraki tüm makbuzları yeniden imzalaması gerekir; bunun için de düzenleyicinin özel anahtarı gerekir. Başka bir anahtarla atılan imza, düzenleyicinin anahtarıyla denetlendiğinde başarısız olur.
 </details>
 
-**5. Bir makbuz doğrulamayı başarıyla geçiyor. Bu, aracının eyleminin doğru, sağlam veya ilkeye uygun olduğunu kanıtlar mı?**
+**5. Bir makbuz doğrulamadan başarıyla geçiyor. Bu, aracının eyleminin doğru, sağlam veya ilkeye uygun olduğunu kanıtlar mı?**
 
 <details>
 <summary>Yanıt</summary>
 
-Hayır. Sabitlenmiş bir anahtar ve zincir bağlamı altında geçerli bir makbuz; imzanın kime atfedildiğini,
-içeriğin bütünlüğünü ve sunulan önceki makbuza bağlantıyı kanıtlar. Eylemin doğru olduğunu veya yürütüldüğünü,
-ilkenin değerlendirildiğini, zaman damgasının güvenilir olduğunu ya da kayıt kümesinin
-eksiksiz olduğunu KANITLAMAZ. Bu, dersteki en önemli sınırdır.
+Hayır. Sabitlenmiş bir anahtar ve zincir bağlamı altında geçerli bir makbuz; imza atfını,
+içerik bütünlüğünü ve sunulan önceki makbuza bağlantıyı kanıtlar. Eylemin doğru olduğunu veya
+yürütüldüğünü, ilkenin değerlendirildiğini, zaman damgasının güvenilir olduğunu ya da
+kayıt kümesinin eksiksiz olduğunu KANITLAMAZ. Dersteki en önemli sınır budur.
 </details>
 
 ## Alıştırma
 
-`code_samples/18-signed-receipts.ipynb` dosyasını açın ve dört bölümün tamamını bitirin:
+`code_samples/18-signed-receipts.ipynb` dosyasını açın ve dört bölümün tamamını tamamlayın:
 
 1. **Bölüm 1**: İlk makbuzunuzu imzalayıp doğrulayın.
-2. **Bölüm 2**: Makbuzu kurcalayın ve doğrulamanın başarısız olduğunu gözlemleyin.
-3. **Bölüm 3**: Üç makbuzdan oluşan bir zincir oluşturup zincirin bütünlüğünü doğrulayın.
-4. **Bölüm 4**: Bu modeli Microsoft Agent Framework ile oluşturulmuş bir araca uygulayın: bir araç çağrısını makbuz imzalamayla sarmalayın ve ardından makbuzu bağımsız olarak doğrulayın.
+2. **Bölüm 2**: Makbuzda değişiklik yapın ve doğrulamanın başarısız olduğunu gözlemleyin.
+3. **Bölüm 3**: Üç makbuzdan oluşan bir zincir oluşturun ve zincir bütünlüğünü doğrulayın.
+4. **Bölüm 4**: Örüntüyü Microsoft Agent Framework ile oluşturulmuş bir araca uygulayın: bir araç çağrısını makbuz imzalamayla sarmalayın, ardından makbuzu bağımsız olarak doğrulayın.
 
-**Ek zorluk 1:** Makbuz şemasını kendi seçeceğiniz ek bir alanla genişletin (örneğin izleme için bir istek kimliği), bu alanı da içerecek şekilde kanonik imzalama mantığını güncelleyin ve makbuzun doğrulama sürecinden geçerken hâlâ gidiş dönüş yapabildiğini onaylayın. Ardından imzalama sonrasında alanı değiştirip doğrulamanın başarısız olduğunu onaylayın. Böylece kanonik kodlamadaki her baytın imzaya nasıl katkıda bulunduğunu anlamanız gerekir.
+**Ek çalışma 1:** Makbuz şemasını kendi seçtiğiniz ek bir alanla genişletin (örneğin izleme için bir istek kimliği), bu alanı içerecek şekilde kurallı imzalama mantığını güncelleyin ve makbuzun doğrulama sürecinden başarıyla geçip geri döndüğünü doğrulayın. Ardından imzalama sonrasında alanı değiştirin ve doğrulamanın başarısız olduğunu onaylayın. Böylece kurallı kodlamadaki her baytın imzaya nasıl katkıda bulunduğunu anlamak zorunda kalırsınız.
 
-**Ek zorluk 2:** Makbuzlarınızdan ikisini SHA-256 ile özetleyin (kanonik baytlarını belirleyici bir sırayla birleştirerek) ve ortaya çıkan özeti imzalamadan önce üçüncü bir makbuza yeni bir alan olarak ekleyin. Üç makbuzun da doğrulama sürecinden hâlâ gidiş dönüş yapabildiğini doğrulayın. Az önce tek adımlı bir dahil edilme kanıtı oluşturdunuz: üçüncü makbuza sahip olan herkes, içeriklerini açıklamadan ilk iki makbuzun imzalandığı sırada mevcut olduğunu kanıtlayabilir. Seçici açıklama yapan makbuzların büyük ölçekte kullandığı model budur (Merkle taahhütleri, RFC 6962).
+**Ek çalışma 2:** Makbuzlarınızdan ikisini SHA-256 ile özetleyin (kurallı baytlarını belirleyici bir sırayla birleştirerek) ve ortaya çıkan özeti imzalamadan önce üçüncü bir makbuza yeni bir alan olarak ekleyin. Üç makbuzun da doğrulama sürecinden başarıyla geçip geri döndüğünü doğrulayın. Böylece tek adımlı bir üyelik kanıtı oluşturmuş olursunuz: üçüncü makbuza sahip olan herkes, içeriklerini açıklamadan ilk ikisinin imzalandıkları sırada mevcut olduğunu kanıtlayabilir. Seçici açıklamalı makbuzların büyük ölçekte kullandığı örüntü budur (Merkle taahhütleri, RFC 6962).
 
 ## Sonuç
 
 Kriptografik makbuzlar, yapay zekâ aracılarına şu özelliklere sahip bir denetim izi sağlar:
 
-- **Sabitlenmiş güven altında bağımsız olarak doğrulanabilir**: Kabul edilen açık anahtarlara ve imzalanmış baytlara sahip bir taraf, bir hizmete bağlı olmadan doğrulama yapabilir.
-- **Kurcalamaya karşı kanıt sunar**: Herhangi bir değişiklik imzayı geçersiz kılar.
-- **Taşınabilirdir**: Makbuz küçük bir JSON dosyasıdır; arşivlenebilir, iletilebilir ve her yerde doğrulanabilir.
-- **Standartlarla uyumludur**: Ed25519 (RFC 8032), JCS (RFC 8785) ve SHA-256 üzerine kuruludur; bunların tümü yaygın olarak kullanılan ilkel yapılardır.
+- **Sabitlenmiş güven altında bağımsız olarak doğrulanabilir**: kabul edilmiş açık anahtarlara ve imzalı baytlara sahip bir taraf, bir hizmete bağımlı olmadan doğrulama yapabilir.
+- **Kurcalamaya karşı kanıt sunar**: herhangi bir değişiklik imzayı geçersiz kılar.
+- **Taşınabilirdir**: makbuz küçük bir JSON dosyasıdır; arşivlenebilir, iletilebilir ve her yerde doğrulanabilir.
+- **Standartlarla uyumludur**: Ed25519 (RFC 8032), JCS (RFC 8785) ve SHA-256 üzerine kuruludur; bunların tümü yaygın olarak kullanılan temel bileşenlerdir.
 
-Bunlar girdi doğrulamanın, ilke uygulamasının, yürütücü kabulünün,
+Bunlar; girdi doğrulamanın, ilke uygulamanın, yürütücü kabulünün,
 sonuç kanıtlarının, eksiksizlik denetimlerinin veya kimlik altyapısının yerini tutmaz. Bu katmanlar
-için bir temel oluştururlar. Düzenlemeye tabi veya birden çok kuruluşu kapsayan iş akışlarında makbuzlar,
-belirli düzenleyici beyanlarının denetçinin kendi güven yapılandırması altında bağımsız olarak denetlenebilmesini sağlar.
+için bir temel oluştururlar. Düzenlemeye tabi veya birden fazla kuruluşu içeren iş akışlarında makbuzlar,
+düzenleyici beyanlarının denetçinin kendi güven yapılandırması altında bağımsız olarak denetlenmesini sağlar.
 
-En önemli çıkarım şudur: Makbuzlar, belirli bir anahtarın belirli bir
-içeriği imzaladığını kanıtlar. Ayrı olarak zaman tasdiki yapılmadıkça, makbuzdaki zaman damgası imzalayanın beyanıdır. Bir
+En önemli çıkarım şudur: Makbuzlar, belirli bir anahtarın belirli bir içeriği imzaladığını kanıtlar.
+İmzayla taşınan bir zaman damgası, ayrı olarak zaman damgası tasdikine tabi tutulmadıkça imzalayanın beyanıdır. Bir
 makbuz, içeriğinin doğru olduğunu, bir eylemin yürütüldüğünü veya
-kayıt kümesinin eksiksiz olduğunu kanıtlamaz. Bu ayrımları kesinlikle göz önünde bulundurun.
+kayıt kümesinin eksiksiz olduğunu kanıtlamaz. Bu ayrımları dikkatle gözetin.
 
-## Üretim Kontrol Listesi
+## Üretim Ortamına Geçiş Kontrol Listesi
 
-Bu dersten çıkıp gerçek bir ortamda makbuz imzalayan aracıları kullanıma almaya hazır olduğunuzda:
+Bu dersten çıkıp makbuz imzalayan aracıları gerçek bir ortamda kullanmaya hazır olduğunuzda:
 
-- [ ] **İmzalama anahtarını geliştirici dizüstü bilgisayarından çıkarın.** Azure Key Vault, AWS KMS veya bir donanım güvenlik modülü kullanın. Makbuzlarınızı imzalayan özel anahtar asla kaynak denetiminde veya uygulama makinelerinde açık metin olarak bulunmamalıdır.
-- [ ] **Doğrulayıcı anahtarlarına yönelik güveni tesis edin.** Anahtarları bir JWK Set veya kayıt defteri üzerinden yayımlayın; ardından güvenen tarafların kabul edilen düzenleyici kimliğini, anahtar kümesini ve rotasyon ilkesini tek tek makbuzların dışında sabitlemesini sağlayın. Tek başına satır içi bir anahtar, güven kökü değildir.
-- [ ] **Zinciri harici olarak sabitleyin.** Harici bir tarafın "bu zincir bu zamanda vardı" bilgisini doğrulayabilmesi için en son zincir başlığı özetini belirli aralıklarla bir şeffaflık günlüğüne (Sigstore Rekor, RFC 3161 zaman damgası yetkilisi veya ikinci bir iç sistem) yazın.
-- [ ] **Makbuzları değiştirilemez şekilde saklayın.** Yalnızca sona eklemeye izin veren blob depolama (değiştirilemezlik ilkeleriyle Azure Storage, AWS S3 Object Lock), içeriden birinin depolama katmanında geçmişi yeniden yazmasını önler.
-- [ ] **Saklama süresine karar verin.** Birçok uyumluluk rejimi, verilerin yıllarca saklanmasını gerektirir. Makbuz sayısındaki artışı planlayın (her makbuz ~500 bayttır; günde 10 bin çağrı yapan bir aracı yılda ~1,8 GB veri üretir).
-- [ ] **Makbuzların neleri kapsamadığını belgeleyin.** Makbuzlar atfı, bütünlüğü ve sıralamayı kanıtlar. Operasyon kılavuzunuzda, yönetişim yaklaşımınızda makbuzların yanında yer alan ek denetimleri (girdi doğrulama, ilke uygulama, hız sınırlama, kimlik altyapısı) açıkça listeleyin.
+- [ ] **İmzalama anahtarını geliştirici dizüstü bilgisayarından taşıyın.** Azure Key Vault, AWS KMS veya bir donanım güvenlik modülü kullanın. Makbuzlarınızı imzalayan özel anahtar hiçbir zaman kaynak denetiminde veya uygulama makinelerinde düz metin olarak bulunmamalıdır.
+- [ ] **Doğrulayıcı anahtarları için güven tesis edin.** Anahtarları bir JWK Set veya kayıt defteri aracılığıyla yayımlayın, ardından güvenen tarafların kabul edilen düzenleyici kimliğini, anahtar kümesini ve döndürme ilkesini tek tek makbuzların dışında sabitlemesini sağlayın. Tek başına satır içi bir anahtar, güven çıpası değildir.
+- [ ] **Zinciri harici olarak sabitleyin.** Zincirin en güncel başlık özetini düzenli aralıklarla bir şeffaflık günlüğüne (Sigstore Rekor, RFC 3161 zaman damgası yetkilisi veya ikinci bir dahili sistem) yazın; böylece harici bir taraf “bu zincir şu tarihte mevcuttu” ifadesini doğrulayabilir.
+- [ ] **Makbuzları değiştirilemez biçimde saklayın.** Yalnızca ekleme yapılabilen blob depolama (değişmezlik ilkeleriyle Azure Storage, AWS S3 Object Lock), bir içeriden kişinin depolama katmanındaki geçmişi yeniden yazmasını önler.
+- [ ] **Saklama süresine karar verin.** Birçok uyumluluk rejimi, verilerin yıllarca saklanmasını gerektirir. Makbuzların artışını planlayın (her makbuz yaklaşık 500 bayttır; günde 10 bin çağrı yapan bir aracı yılda yaklaşık 1,8 GB veri üretir).
+- [ ] **Makbuzların neleri kapsamadığını belgeleyin.** Makbuzlar atfı, bütünlüğü ve sıralamayı kanıtlar. Çalıştırma kılavuzunuzda, makbuzların yanında yönetim yaklaşımınızın bir parçası olan ek denetimleri (girdi doğrulama, ilke uygulama, hız sınırlama, kimlik altyapısı) açıkça listeleyin.
 
-### Yapay Zekâ Ajanlarının Güvenliğini Sağlama Hakkında Daha Fazla Sorunuz mu Var?
+### Yapay Zekâ Aracılarının Güvenliğini Sağlama Hakkında Başka Sorularınız mı Var?
 
-Diğer öğrenenlerle tanışmak, çevrim içi danışma saatlerine katılmak ve yapay zekâ aracıları hakkındaki sorularınıza yanıt almak için [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) sunucusuna katılın.
+Diğer öğrencilerle tanışmak, ofis saatlerine katılmak ve Yapay Zekâ Aracıları hakkındaki sorularınıza yanıt almak için [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) topluluğuna katılın.
 
 ## Bu Dersin Ötesinde
 
-Bu ders, tekil makbuz imzalamayı ve özetlerle zincirlenmiş dizileri ele alır. Yönetişim yaklaşımınız olgunlaştıkça karşılaşabileceğiniz daha gelişmiş birkaç modelde de aynı ilkel yapılar bir araya getirilebilir:
+Bu ders tek makbuz imzalamayı ve özet zincirleri oluşturmayı ele alır. Yönetim yaklaşımınız olgunlaştıkça karşılaşabileceğiniz daha gelişmiş birkaç örüntü, aynı temel bileşenlerin bir araya getirilmesiyle oluşturulur:
 
-- **Seçici açıklama.** Bir makbuzun alanları bağımsız olarak taahhüt edildiğinde (RFC 6962 tarzı Merkle ağacı), belirli alanları belirli denetçilere açıklayabilir ve diğer alanları ifşa etmeden bunların değişmediğini kanıtlayabilirsiniz. Aynı makbuzun hem kapsamlı bir denetimi (eksiksizlik isteyen) hem de GDPR gibi veri minimizasyonu düzenlemelerini (denetçinin yalnızca gerektiği kadarını görmesini isteyen) karşılaması gerektiğinde kullanışlıdır.
-- **Makbuz iptali.** Bir imzalama anahtarı ele geçirilirse, bu anahtarla imzalanan tüm makbuzları belirli bir zamandan itibaren güvenilmez olarak işaretlemenin bir yoluna ihtiyacınız olur. Yaygın modeller: yayımlanmış bir iptal listesiyle birlikte kısa ömürlü imzalama anahtarları veya iptal kayıtları içeren bir şeffaflık günlüğü.
-- **İkili / bölünmüş imzalı makbuzlar.** Bazı uygulamalar imzalı yükü, bağımsız imzalara sahip yürütme öncesi (`authorization_*`) ve yürütme sonrası (`result_*`) bölümlere ayırır. Bu, yetkilendirme kararının ve gözlemlenen sonucun farklı aktörler tarafından veya farklı zamanlarda üretildiği durumlarda kullanışlıdır. Bu model, bu derste öğretilen makbuz biçiminin üzerine eklenebilir.
-- **Yük bileşimi.** Makbuz, `result_hash` içine koyduğunuz tüm baytları mühürler. Gerçek dünya yükleri genellikle tek bir araç çağrısının sonucundan daha zengindir: karar öncesi akıl yürütme (model tahmini, değerlendirilen seçenekler, kanıt ve eksiksizliği, risk duruşu, hesap verebilirlik zinciri, eşik sonucu) tek bir makbuzla mühürlenerek yükün içinde yer alabilir. Bu, yük şemalarının alana göre gelişmesine olanak tanırken makbuz biçimini yalın tutar.
-- **Uygulamalar arası uygunluk.** Aynı makbuz biçiminin birden çok bağımsız uygulaması (Python, TypeScript, Rust, Go), ortak test vektörleriyle birbirlerini doğrular. Kendi uygulamanızı geliştiriyorsanız, yayımlanmış vektörlerle doğrulama yapmak kablo biçimiyle uyumluluğu teyit eder.
-- **Kuantu sonrası geçiş.** Ed25519 bugün yaygın olarak kullanılmaktadır ancak kuantum saldırılarına dayanıklı değildir. Tek başına bir `alg` etiketi geçiş anlamına gelmez: bir profil, ML-DSA anahtar kodlamasını, kanonik imzalı baytları, doğrulamayı, güvenen taraf ilkelerini, geriye düşürme saldırılarına karşı korumayı ve geçiş semantiğini tanımlamalıdır. Uyumluluk iddialarında bulunmadan önce ortak vektörlerle ikili imza geçişini planlayıp test edin.
+- **Seçici açıklama.** Bir makbuzun alanları bağımsız olarak taahhüt edildiğinde (RFC 6962 tarzı Merkle ağacı), belirli alanları belirli denetçilere açıklayabilir ve geri kalan alanları açığa çıkarmadan değişmediklerini kanıtlayabilirsiniz. Aynı makbuzun hem kapsamlı bir denetimi (eksiksizlik isteyen) hem de GDPR gibi, denetçinin yalnızca gerektiği kadar az şey görmesini isteyen veri minimizasyonu düzenlemelerini karşılaması gerektiğinde kullanışlıdır.
+- **Makbuz iptali.** Bir imzalama anahtarı ele geçirilirse, o anahtarla imzalanmış tüm makbuzları belirli bir andan itibaren güvenilmez olarak işaretlemenin bir yoluna ihtiyacınız olur. Standart örüntüler: yayımlanmış iptal listesiyle birlikte kısa ömürlü imzalama anahtarları veya iptal girdileri içeren bir şeffaflık günlüğü.
+- **İki taraflı / bölünmüş imzalı makbuzlar.** Bazı uygulamalar imzalı yükü, bağımsız imzalarla yürütme öncesi (`authorization_*`) ve yürütme sonrası (`result_*`) bölümlere ayırır. Yetkilendirme kararını ve gözlemlenen sonucu farklı aktörlerin veya farklı zamanlarda ürettiği durumlarda bu kullanışlıdır. Bu yaklaşım, bu derste öğretilen makbuz biçimine ek olarak uygulanabilir.
+- **Yük bileşimi.** Bir makbuz, `result_hash` içine koyduğunuz baytları mühürler. Gerçek dünya yükleri genellikle tek bir araç çağrısının sonucundan daha zengindir: karar öncesi muhakeme (model tahmini, değerlendirilen seçenekler, kanıt ve eksiksizliği, risk duruşu, hesap verebilirlik zinciri, geçit sonucu) tek bir makbuzla mühürlenmiş olarak yükün içinde yer alabilir. Böylece makbuz biçimi yalın kalırken yük şemaları alana göre gelişebilir.
+- **Uygulamalar arası uygunluk.** Aynı makbuz biçiminin birbirinden bağımsız birden fazla uygulaması (Python, TypeScript, Rust, Go), ortak test vektörlerine göre karşılıklı doğrulanır. Kendi uygulamanızı geliştiriyorsanız yayımlanmış vektörlere göre doğrulama yapmak, kablo uyumluluğunu teyit eder.
+- **Kuantum sonrası geçiş.** Ed25519 bugün yaygın biçimde kullanılsa da kuantuma dayanıklı değildir. Tek başına bir `alg` etiketi geçiş anlamına gelmez: bir profil; ML-DSA anahtar kodlamasını, kurallı imzalı baytları, doğrulamayı, güvenen taraf ilkesini, sürüm düşürme direncini ve geçiş anlamlarını tanımlamalıdır. Uyumluluk iddialarında bulunmadan önce ortak vektörlere göre çift imzalı bir geçiş planlayıp test edin.
 
 ## Ek Kaynaklar
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF İnternet Taslağı: Makineler Arası Erişim Denetimi için İmzalı Karar Makbuzları</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Sorumlu Yapay Zekâ'ya Genel Bakış (Azure AI)</a>
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Makineden Makineye Erişim Denetimi için İmzalı Karar Makbuzları</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Microsoft Foundry için Sorumlu Yapay Zekâ</a>
 - <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Edwards Eğrisi Dijital İmza Algoritması (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON Kanonikleştirme Şeması (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Sertifika Şeffaflığı</a> (seçici açıklama yapan makbuzlarda kullanılan Merkle ağacı yapısı)
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON Kurallılaştırma Şeması (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Sertifika Şeffaflığı</a> (seçici açıklamalı makbuzlarda kullanılan Merkle ağacı oluşturma yöntemi)
 - <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Öğretici 33: Çevrimdışı Doğrulanabilir Karar Makbuzları</a>
 - <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Bu derste kullanılan makbuz biçimi için uygulamalar arası uygunluk test vektörleri</a> (Apache-2.0)
 - <a href="https://pynacl.readthedocs.io/" target="_blank">PyNaCl belgeleri</a> (Python'da Ed25519)

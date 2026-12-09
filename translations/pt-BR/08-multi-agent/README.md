@@ -1,158 +1,159 @@
-[![Multi-Agent Design](../../../translated_images/pt-BR/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Design Multiagente](../../../translated_images/pt-BR/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Clique na imagem acima para ver o vídeo desta lição)_
+> _(Clique na imagem acima para assistir ao vídeo desta lição)_
 
 # Padrões de design multiagente
 
-Assim que você começar a trabalhar em um projeto que envolve múltiplos agentes, será necessário considerar o padrão de design multiagente. No entanto, pode não ficar imediatamente claro quando trocar para multiagentes e quais são as vantagens.
+Assim que você começar a trabalhar em um projeto que envolva vários agentes, será necessário considerar o padrão de design multiagente. No entanto, talvez não fique imediatamente claro quando passar a usar vários agentes e quais são as vantagens.
 
 ## Introdução
 
-Nesta lição, buscamos responder às seguintes perguntas:
+O [notebook multiagente](./code_samples/08-python-agent-framework.ipynb) usa uma implantação do Foundry para todos os agentes. Conclua a [configuração do curso](../00-course-setup/README.md#verify-your-setup); nenhuma conexão do Bing é necessária para este notebook.
 
-- Quais são os cenários em que multiagentes são aplicáveis?
-- Quais são as vantagens de usar multiagentes em vez de apenas um agente único fazendo múltiplas tarefas?
-- Quais são os blocos de construção para implementar o padrão de design multiagente?
-- Como temos visibilidade de como os múltiplos agentes estão interagindo entre si?
+Nesta lição, vamos responder às seguintes perguntas:
 
-## Objetivos de aprendizado
+- Em quais cenários o uso de vários agentes é aplicável?
+- Quais são as vantagens de usar vários agentes em vez de um único agente realizando várias tarefas?
+- Quais são os componentes básicos para implementar o padrão de design multiagente?
+- Como podemos ter visibilidade sobre a interação entre os vários agentes?
+
+## Objetivos de aprendizagem
 
 Após esta lição, você deverá ser capaz de:
 
-- Identificar cenários onde multiagentes são aplicáveis
-- Reconhecer as vantagens de usar multiagentes sobre um agente singular.
-- Compreender os blocos de construção para implementar o padrão de design multiagente.
+- Identificar cenários em que o uso de vários agentes é aplicável
+- Reconhecer as vantagens de usar vários agentes em vez de um único agente.
+- Compreender os componentes básicos para implementar o padrão de design multiagente.
 
 Qual é o panorama geral?
 
-*Multiagentes são um padrão de design que permite que múltiplos agentes trabalhem juntos para alcançar um objetivo comum*.
+*Vários agentes são um padrão de design que permite que vários agentes trabalhem juntos para atingir um objetivo comum*.
 
-Este padrão é amplamente utilizado em vários campos, incluindo robótica, sistemas autônomos e computação distribuída.
+Esse padrão é amplamente usado em vários campos, incluindo robótica, sistemas autônomos e computação distribuída.
 
-## Cenários onde multiagentes são aplicáveis
+## Cenários em que o uso de vários agentes é aplicável
 
-Então, quais cenários são um bom caso de uso para usar multiagentes? A resposta é que há muitos cenários onde empregar múltiplos agentes é benéfico, especialmente nos seguintes casos:
+Então, em quais cenários o uso de vários agentes é uma boa opção? A resposta é que há muitos cenários em que o uso de vários agentes é benéfico, especialmente nos seguintes casos:
 
-- **Grandes cargas de trabalho**: Grandes cargas de trabalho podem ser divididas em tarefas menores e atribuídas a diferentes agentes, permitindo processamento paralelo e conclusão mais rápida. Um exemplo disso é no caso de uma grande tarefa de processamento de dados.
-- **Tarefas complexas**: Tarefas complexas, assim como grandes cargas de trabalho, podem ser divididas em subtarefas menores e atribuídas a diferentes agentes, cada um especializado em um aspecto específico da tarefa. Um bom exemplo disso é no caso de veículos autônomos, onde diferentes agentes gerenciam navegação, detecção de obstáculos e comunicação com outros veículos.
-- **Expertise diversa**: Diferentes agentes podem ter expertise diversa, permitindo que lidem com diferentes aspectos de uma tarefa de forma mais eficaz do que um único agente. Nesse caso, um bom exemplo é na área de saúde, onde agentes podem gerenciar diagnósticos, planos de tratamento e monitoramento de pacientes.
+- **Grandes cargas de trabalho**: Grandes cargas de trabalho podem ser divididas em tarefas menores e atribuídas a diferentes agentes, permitindo o processamento paralelo e uma conclusão mais rápida. Um exemplo disso é uma tarefa de processamento de grandes volumes de dados.
+- **Tarefas complexas**: Tarefas complexas, assim como grandes cargas de trabalho, podem ser divididas em subtarefas menores e atribuídas a diferentes agentes, cada um especializado em um aspecto específico da tarefa. Um bom exemplo disso são os veículos autônomos, nos quais diferentes agentes gerenciam a navegação, a detecção de obstáculos e a comunicação com outros veículos.
+- **Conhecimentos especializados diversos**: Diferentes agentes podem ter conhecimentos especializados diversos, o que lhes permite lidar com diferentes aspectos de uma tarefa com mais eficiência do que um único agente. Um bom exemplo desse caso é a área da saúde, na qual os agentes podem gerenciar diagnósticos, planos de tratamento e monitoramento de pacientes.
 
-## Vantagens de usar multiagentes em vez de um agente singular
+## Vantagens de usar vários agentes em vez de um único agente
 
-Um sistema com um único agente pode funcionar bem para tarefas simples, mas para tarefas mais complexas, usar múltiplos agentes pode oferecer várias vantagens:
+Um sistema com um único agente pode funcionar bem para tarefas simples, mas, para tarefas mais complexas, o uso de vários agentes pode oferecer várias vantagens:
 
-- **Especialização**: Cada agente pode ser especializado para uma tarefa específica. A falta de especialização em um agente único significa que você tem um agente que pode fazer de tudo, mas pode ficar confuso sobre o que fazer quando enfrenta uma tarefa complexa. Ele pode, por exemplo, acabar fazendo uma tarefa para a qual não é o mais adequado.
-- **Escalabilidade**: É mais fácil escalar sistemas adicionando mais agentes do que sobrecarregar um único agente.
-- **Tolerância a falhas**: Se um agente falhar, outros podem continuar funcionando, garantindo a confiabilidade do sistema.
+- **Especialização**: Cada agente pode ser especializado em uma tarefa específica. A falta de especialização em um único agente significa que você tem um agente capaz de fazer tudo, mas que pode ficar confuso sobre o que fazer ao se deparar com uma tarefa complexa. Por exemplo, ele pode acabar realizando uma tarefa para a qual não é o mais adequado.
+- **Escalabilidade**: É mais fácil dimensionar sistemas adicionando mais agentes do que sobrecarregando um único agente.
+- **Tolerância a falhas**: Se um agente falhar, os outros poderão continuar funcionando, garantindo a confiabilidade do sistema.
 
-Vamos tomar um exemplo, vamos reservar uma viagem para um usuário. Um sistema com um único agente teria que lidar com todos os aspectos do processo de reserva da viagem, desde encontrar voos até reservar hotéis e carros de aluguel. Para conseguir isso com um único agente, o agente precisaria ter ferramentas para lidar com todas essas tarefas. Isso poderia levar a um sistema complexo e monolítico, difícil de manter e escalar. Um sistema multiagente, por outro lado, poderia ter diferentes agentes especializados em encontrar voos, reservar hotéis e carros de aluguel. Isso tornaria o sistema mais modular, mais fácil de manter e escalável.
+Vamos considerar um exemplo: reservar uma viagem para um usuário. Um sistema com um único agente teria que lidar com todos os aspectos do processo de reserva da viagem, desde encontrar voos até reservar hotéis e carros de aluguel. Para fazer isso com um único agente, ele precisaria ter ferramentas para lidar com todas essas tarefas. Isso poderia resultar em um sistema complexo e monolítico, difícil de manter e dimensionar. Por outro lado, um sistema multiagente poderia ter agentes diferentes, especializados em encontrar voos, reservar hotéis e carros de aluguel. Isso tornaria o sistema mais modular, fácil de manter e escalável.
 
-Compare isso a uma agência de viagens operada como uma loja pequena versus uma agência de viagens operada como uma franquia. A loja pequena teria um agente único lidando com todos os aspectos do processo de reserva da viagem, enquanto a franquia teria diferentes agentes cuidando de diferentes aspectos do processo de reserva da viagem.
+Compare isso a uma agência de viagens administrada como uma pequena empresa familiar com uma agência de viagens administrada como uma franquia. A pequena empresa familiar teria um único agente cuidando de todos os aspectos do processo de reserva da viagem, enquanto a franquia teria diferentes agentes cuidando de diferentes aspectos desse processo.
 
-## Blocos de construção para implementar o padrão de design multiagente
+## Componentes básicos para implementar o padrão de design multiagente
 
-Antes de você poder implementar o padrão de design multiagente, é necessário entender os blocos de construção que compõem o padrão.
+Antes de implementar o padrão de design multiagente, você precisa entender os componentes básicos que compõem esse padrão.
 
-Vamos tornar isso mais concreto novamente olhando para o exemplo de reservar uma viagem para um usuário. Neste caso, os blocos de construção incluiriam:
+Vamos tornar isso mais concreto observando novamente o exemplo de reservar uma viagem para um usuário. Nesse caso, os componentes básicos incluiriam:
 
-- **Comunicação entre agentes**: Agentes para encontrar voos, reservar hotéis e carros de aluguel precisam se comunicar e compartilhar informações sobre as preferências e restrições do usuário. Você precisa decidir os protocolos e métodos para essa comunicação. Isso significa concretamente que o agente responsável por encontrar voos precisa se comunicar com o agente de reserva de hotéis para garantir que o hotel seja reservado para as mesmas datas do voo. Isso significa que os agentes precisam compartilhar informações sobre as datas de viagem do usuário, o que implica que você precisa decidir *quais agentes estão compartilhando informações e como estão compartilhando*.
-- **Mecanismos de coordenação**: Os agentes precisam coordenar suas ações para garantir que as preferências e restrições do usuário sejam atendidas. Uma preferência do usuário poderia ser que ele queira um hotel próximo ao aeroporto, enquanto uma restrição poderia ser que carros de aluguel só estão disponíveis no aeroporto. Isso significa que o agente responsável pela reserva do hotel precisa coordenar com o agente de reserva de carros para garantir que as preferências e restrições do usuário sejam atendidas. Isso significa que você precisa decidir *como os agentes estão coordenando suas ações*.
-- **Arquitetura do agente**: Os agentes precisam ter a estrutura interna para tomar decisões e aprender com suas interações com o usuário. Isso significa que o agente para encontrar voos precisa ter a estrutura interna para tomar decisões sobre quais voos recomendar ao usuário. Isso significa que você precisa decidir *como os agentes estão tomando decisões e aprendendo com suas interações com o usuário*. Exemplos de como um agente aprende e melhora poderiam ser que o agente para encontrar voos poderia usar um modelo de aprendizado de máquina para recomendar voos ao usuário com base em suas preferências passadas.
-- **Visibilidade nas interações multiagente**: Você precisa ter visibilidade de como múltiplos agentes estão interagindo entre si. Isso significa que você precisa ter ferramentas e técnicas para rastrear as atividades e interações dos agentes. Isso pode estar na forma de ferramentas de registro e monitoramento, ferramentas de visualização e métricas de desempenho.
-- **Padrões multiagente**: Existem diferentes padrões para implementar sistemas multiagente, como arquiteturas centralizadas, descentralizadas e híbridas. Você precisa decidir qual padrão se encaixa melhor no seu caso de uso.
-- **Humano no loop**: Na maioria dos casos, você terá um humano no loop e precisa instruir os agentes sobre quando pedir intervenção humana. Isso pode ser na forma de um usuário pedindo por um hotel ou voo específico que os agentes não recomendaram ou pedindo confirmação antes de reservar um voo ou hotel.
+- **Comunicação entre agentes**: Os agentes responsáveis por encontrar voos, reservar hotéis e carros de aluguel precisam se comunicar e compartilhar informações sobre as preferências e restrições do usuário. Você precisa decidir quais protocolos e métodos serão usados para essa comunicação. Concretamente, isso significa que o agente responsável por encontrar voos precisa se comunicar com o agente responsável por reservar hotéis para garantir que o hotel seja reservado para as mesmas datas do voo. Isso significa que os agentes precisam compartilhar informações sobre as datas da viagem do usuário; ou seja, você precisa decidir *quais agentes compartilharão informações e como farão esse compartilhamento*.
+- **Mecanismos de coordenação**: Os agentes precisam coordenar suas ações para garantir que as preferências e restrições do usuário sejam atendidas. Uma preferência do usuário poderia ser querer um hotel perto do aeroporto, enquanto uma restrição poderia ser que os carros de aluguel só estivessem disponíveis no aeroporto. Isso significa que o agente responsável por reservar hotéis precisa se coordenar com o agente responsável por reservar carros de aluguel para garantir que as preferências e restrições do usuário sejam atendidas. Isso significa que você precisa decidir *como os agentes coordenarão suas ações*.
+- **Arquitetura dos agentes**: Os agentes precisam ter uma estrutura interna que lhes permita tomar decisões e aprender com as interações com o usuário. Isso significa que o agente responsável por encontrar voos precisa ter uma estrutura interna para decidir quais voos recomendar ao usuário. Isso significa que você precisa decidir *como os agentes tomarão decisões e aprenderão com as interações com o usuário*. Um exemplo de como um agente aprende e melhora seria o agente responsável por encontrar voos usar um modelo de aprendizado de máquina para recomendar voos ao usuário com base em suas preferências anteriores.
+- **Visibilidade das interações multiagente**: Você precisa ter visibilidade sobre a interação entre os vários agentes. Isso significa que você precisa de ferramentas e técnicas para acompanhar as atividades e interações dos agentes. Isso pode incluir ferramentas de registro em log e monitoramento, ferramentas de visualização e métricas de desempenho.
+- **Padrões multiagente**: Há diferentes padrões para implementar sistemas multiagente, como arquiteturas centralizadas, descentralizadas e híbridas. Você precisa decidir qual padrão é mais adequado ao seu caso de uso.
+- **Humano no circuito**: Na maioria dos casos, haverá um humano no circuito, e você precisará instruir os agentes sobre quando solicitar intervenção humana. Isso pode ocorrer quando um usuário solicita um hotel ou voo específico que os agentes não recomendaram, ou pede confirmação antes de reservar um voo ou hotel.
 
-## Visibilidade nas interações multiagente
+## Visibilidade das interações multiagente
 
-É importante que você tenha visibilidade de como múltiplos agentes estão interagindo entre si. Essa visibilidade é essencial para depuração, otimização e garantia da eficácia geral do sistema. Para conseguir isso, você precisa ter ferramentas e técnicas para rastrear as atividades e interações dos agentes. Isso pode estar na forma de ferramentas de registro e monitoramento, ferramentas de visualização e métricas de desempenho.
+É importante ter visibilidade sobre a interação entre os vários agentes. Essa visibilidade é essencial para depurar, otimizar e garantir a eficácia geral do sistema. Para isso, você precisa de ferramentas e técnicas para acompanhar as atividades e interações dos agentes. Isso pode incluir ferramentas de registro em log e monitoramento, ferramentas de visualização e métricas de desempenho.
 
-Por exemplo, no caso de reservar uma viagem para um usuário, você poderia ter um painel que mostra o status de cada agente, as preferências e restrições do usuário, e as interações entre os agentes. Este painel poderia mostrar as datas de viagem do usuário, os voos recomendados pelo agente de voos, os hotéis recomendados pelo agente de hotéis, e os carros de aluguel recomendados pelo agente de carros. Isso lhe daria uma visão clara de como os agentes estão interagindo uns com os outros e se as preferências e restrições do usuário estão sendo atendidas.
+Por exemplo, ao reservar uma viagem para um usuário, você poderia ter um painel que mostrasse o status de cada agente, as preferências e restrições do usuário e as interações entre os agentes. Esse painel poderia mostrar as datas da viagem do usuário, os voos recomendados pelo agente de voos, os hotéis recomendados pelo agente de hotéis e os carros de aluguel recomendados pelo agente de carros de aluguel. Isso daria uma visão clara de como os agentes estão interagindo e se as preferências e restrições do usuário estão sendo atendidas.
 
 Vamos analisar cada um desses aspectos com mais detalhes.
 
-- **Ferramentas de registro e monitoramento**: Você quer ter registros feitos para cada ação tomada por um agente. Uma entrada de registro poderia armazenar informações sobre o agente que tomou a ação, a ação tomada, o horário em que a ação foi tomada e o resultado da ação. Essas informações podem então ser usadas para depuração, otimização e mais.
+- **Ferramentas de registro em log e monitoramento**: Você deve registrar cada ação realizada por um agente. Uma entrada de log poderia armazenar informações sobre o agente que realizou a ação, a ação realizada, quando ela foi realizada e seu resultado. Essas informações podem então ser usadas para depurar, otimizar e muito mais.
 
-- **Ferramentas de visualização**: Ferramentas de visualização podem ajudar você a ver as interações entre agentes de uma forma mais intuitiva. Por exemplo, você poderia ter um gráfico que mostra o fluxo de informações entre os agentes. Isso poderia ajudá-lo a identificar pontos de estrangulamento, ineficiências e outros problemas no sistema.
+- **Ferramentas de visualização**: As ferramentas de visualização podem ajudar você a ver as interações entre os agentes de uma forma mais intuitiva. Por exemplo, você poderia ter um gráfico que mostrasse o fluxo de informações entre os agentes. Isso poderia ajudar a identificar gargalos, ineficiências e outros problemas no sistema.
 
-- **Métricas de desempenho**: Métricas de desempenho podem ajudar você a acompanhar a eficácia do sistema multiagente. Por exemplo, você pode acompanhar o tempo levado para completar uma tarefa, o número de tarefas concluídas por unidade de tempo, e a precisão das recomendações feitas pelos agentes. Essas informações podem ajudar a identificar áreas para melhoria e otimizar o sistema.
+- **Métricas de desempenho**: As métricas de desempenho podem ajudar você a acompanhar a eficácia do sistema multiagente. Por exemplo, você poderia acompanhar o tempo necessário para concluir uma tarefa, o número de tarefas concluídas por unidade de tempo e a precisão das recomendações feitas pelos agentes. Essas informações podem ajudar a identificar áreas que precisam de melhorias e otimizar o sistema.
 
 ## Padrões multiagente
 
-Vamos mergulhar em alguns padrões concretos que podemos usar para criar aplicativos multiagente. Aqui estão alguns padrões interessantes a considerar:
+Vamos explorar alguns padrões concretos que podemos usar para criar aplicativos multiagente. Veja alguns padrões interessantes que vale a pena considerar:
 
 ### Bate-papo em grupo
 
-Este padrão é útil quando você quer criar um aplicativo de bate-papo em grupo onde múltiplos agentes podem se comunicar entre si. Casos típicos de uso para este padrão incluem colaboração em equipe, suporte ao cliente e redes sociais.
+Esse padrão é útil quando você quer criar um aplicativo de bate-papo em grupo no qual vários agentes possam se comunicar entre si. Os casos de uso típicos desse padrão incluem colaboração em equipe, suporte ao cliente e redes sociais.
 
-Nesse padrão, cada agente representa um usuário no bate-papo em grupo, e as mensagens são trocadas entre agentes usando um protocolo de mensagens. Os agentes podem enviar mensagens para o grupo, receber mensagens do grupo e responder a mensagens de outros agentes.
+Nesse padrão, cada agente representa um usuário no bate-papo em grupo, e as mensagens são trocadas entre os agentes usando um protocolo de mensagens. Os agentes podem enviar mensagens para o bate-papo em grupo, receber mensagens dele e responder às mensagens de outros agentes.
 
-Este padrão pode ser implementado usando uma arquitetura centralizada, onde todas as mensagens são roteadas através de um servidor central, ou uma arquitetura descentralizada, onde as mensagens são trocadas diretamente.
+Esse padrão pode ser implementado usando uma arquitetura centralizada, na qual todas as mensagens são encaminhadas por um servidor central, ou uma arquitetura descentralizada, na qual as mensagens são trocadas diretamente.
 
-![Group chat](../../../translated_images/pt-BR/multi-agent-group-chat.ec10f4cde556babd.webp)
+![Bate-papo em grupo](../../../translated_images/pt-BR/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-### Transferência de tarefas
+### Transferência
 
-Este padrão é útil quando você quer criar um aplicativo onde múltiplos agentes podem transferir tarefas entre si.
+Esse padrão é útil quando você quer criar um aplicativo no qual vários agentes possam transferir tarefas uns para os outros.
 
-Casos típicos de uso para este padrão incluem suporte ao cliente, gestão de tarefas e automação de fluxos de trabalho.
+Os casos de uso típicos desse padrão incluem suporte ao cliente, gerenciamento de tarefas e automação de fluxo de trabalho.
 
-Nesse padrão, cada agente representa uma tarefa ou um passo em um fluxo de trabalho, e agentes podem transferir tarefas para outros agentes com base em regras predefinidas.
+Nesse padrão, cada agente representa uma tarefa ou uma etapa de um fluxo de trabalho, e os agentes podem transferir tarefas para outros agentes com base em regras predefinidas.
 
-![Hand off](../../../translated_images/pt-BR/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Transferência](../../../translated_images/pt-BR/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### Filtragem colaborativa
 
-Este padrão é útil quando você quer criar um aplicativo onde múltiplos agentes podem colaborar para fazer recomendações aos usuários.
+Esse padrão é útil quando você quer criar um aplicativo no qual vários agentes possam colaborar para fazer recomendações aos usuários.
 
-Por que você gostaria que múltiplos agentes colaborassem? Porque cada agente pode ter expertise diferente e pode contribuir para o processo de recomendação de formas diversas.
+A razão para querer vários agentes colaborando é que cada agente pode ter conhecimentos especializados diferentes e contribuir de maneiras distintas para o processo de recomendação.
 
-Vamos tomar um exemplo onde um usuário quer uma recomendação sobre a melhor ação para comprar no mercado de ações.
+Vamos considerar um exemplo em que um usuário quer uma recomendação sobre a melhor ação para comprar no mercado de ações.
 
-- **Especialista da indústria**: Um agente pode ser especialista em um setor específico.
-- **Análise técnica**: Outro agente pode ser especialista em análise técnica.
-- **Análise fundamentalista**: e outro agente pode ser especialista em análise fundamentalista. Ao colaborar, esses agentes podem fornecer uma recomendação mais abrangente para o usuário.
+- **Especialista do setor**:. Um agente poderia ser especialista em um setor específico.
+- **Análise técnica**: Outro agente poderia ser especialista em análise técnica.
+- **Análise fundamentalista**: e outro agente poderia ser especialista em análise fundamentalista. Ao colaborar, esses agentes podem fornecer uma recomendação mais abrangente ao usuário.
 
-![Recommendation](../../../translated_images/pt-BR/multi-agent-filtering.d959cb129dc9f608.webp)
+![Recomendação](../../../translated_images/pt-BR/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Cenário: Processo de reembolso
+## Cenário: processo de reembolso
 
-Considere um cenário onde um cliente está tentando obter um reembolso por um produto, pode haver diversos agentes envolvidos nesse processo, mas vamos dividir entre agentes específicos para este processo e agentes gerais que podem ser usados em outros processos.
+Considere um cenário em que um cliente está tentando obter o reembolso de um produto. Pode haver vários agentes envolvidos nesse processo, mas vamos dividi-los entre agentes específicos para esse processo e agentes gerais que podem ser usados em outros processos.
 
-**Agentes específicos para o processo de reembolso**:
+**Agentes específicos do processo de reembolso**:
 
-A seguir estão alguns agentes que poderiam estar envolvidos no processo de reembolso:
+Veja a seguir alguns agentes que poderiam estar envolvidos no processo de reembolso:
 
-- **Agente cliente**: Este agente representa o cliente e é responsável por iniciar o processo de reembolso.
-- **Agente vendedor**: Este agente representa o vendedor e é responsável por processar o reembolso.
-- **Agente pagamento**: Este agente representa o processo de pagamento e é responsável por reembolsar o pagamento do cliente.
-- **Agente resolução**: Este agente representa o processo de resolução e é responsável por resolver quaisquer problemas que surgirem durante o processo de reembolso.
-- **Agente conformidade**: Este agente representa o processo de conformidade e é responsável por garantir que o processo de reembolso esteja em conformidade com regulamentações e políticas.
+- **Agente do cliente**: Esse agente representa o cliente e é responsável por iniciar o processo de reembolso.
+- **Agente do vendedor**: Esse agente representa o vendedor e é responsável por processar o reembolso.
+- **Agente de pagamento**: Esse agente representa o processo de pagamento e é responsável por reembolsar o pagamento do cliente.
+- **Agente de resolução**: Esse agente representa o processo de resolução e é responsável por resolver quaisquer problemas que surjam durante o processo de reembolso.
+- **Agente de conformidade**: Esse agente representa o processo de conformidade e é responsável por garantir que o processo de reembolso esteja em conformidade com regulamentos e políticas.
 
 **Agentes gerais**:
 
-Esses agentes podem ser usados por outras partes do seu negócio.
+Esses agentes podem ser usados por outras partes da sua empresa.
 
-- **Agente de envio**: Este agente representa o processo de envio e é responsável por enviar o produto de volta para o vendedor. Este agente pode ser usado tanto para o processo de reembolso quanto para envio geral de um produto via compra, por exemplo.
-- **Agente de feedback**: Este agente representa o processo de feedback e é responsável por coletar feedback do cliente. Feedback pode ser coletado a qualquer momento e não apenas durante o processo de reembolso.
-- **Agente de escalonamento**: Este agente representa o processo de escalonamento e é responsável por escalar problemas para um nível superior de suporte. Você pode usar esse tipo de agente para qualquer processo onde precisa escalar um problema.
-- **Agente de notificação**: Este agente representa o processo de notificação e é responsável por enviar notificações ao cliente em várias etapas do processo de reembolso.
-- **Agente de analytics**: Este agente representa o processo de análise e é responsável por analisar dados relacionados ao processo de reembolso.
-- **Agente de auditoria**: Este agente representa o processo de auditoria e é responsável por auditar o processo de reembolso para garantir que está sendo realizado corretamente.
-- **Agente de relatórios**: Este agente representa o processo de relatórios e é responsável por gerar relatórios sobre o processo de reembolso.
-- **Agente de conhecimento**: Este agente representa o processo de conhecimento e é responsável por manter uma base de conhecimento de informações relacionadas ao processo de reembolso. Este agente poderia ter conhecimento tanto sobre reembolsos quanto sobre outras partes do seu negócio.
-- **Agente de segurança**: Este agente representa o processo de segurança e é responsável por garantir a segurança do processo de reembolso.
-- **Agente de qualidade**: Este agente representa o processo de qualidade e é responsável por garantir a qualidade do processo de reembolso.
+- **Agente de envio**: Esse agente representa o processo de envio e é responsável por enviar o produto de volta ao vendedor. Esse agente pode ser usado tanto no processo de reembolso quanto no envio geral de um produto, por exemplo, após uma compra.
+- **Agente de feedback**: Esse agente representa o processo de feedback e é responsável por coletar feedback do cliente. O feedback pode ser coletado a qualquer momento, não apenas durante o processo de reembolso.
+- **Agente de escalonamento**: Esse agente representa o processo de escalonamento e é responsável por encaminhar problemas para um nível de suporte mais alto. Você pode usar esse tipo de agente em qualquer processo no qual seja necessário escalonar um problema.
+- **Agente de notificação**: Esse agente representa o processo de notificação e é responsável por enviar notificações ao cliente em várias etapas do processo de reembolso.
+- **Agente de análise**: Esse agente representa o processo de análise e é responsável por analisar dados relacionados ao processo de reembolso.
+- **Agente de auditoria**: Esse agente representa o processo de auditoria e é responsável por auditar o processo de reembolso para garantir que ele esteja sendo realizado corretamente.
+- **Agente de relatórios**: Esse agente representa o processo de geração de relatórios e é responsável por gerar relatórios sobre o processo de reembolso.
+- **Agente de conhecimento**: Esse agente representa o processo de gestão do conhecimento e é responsável por manter uma base de conhecimento com informações relacionadas ao processo de reembolso. Esse agente pode ter conhecimento tanto sobre reembolsos quanto sobre outras partes da sua empresa.
+- **Agente de segurança**: Esse agente representa o processo de segurança e é responsável por garantir a segurança do processo de reembolso.
+- **Agente de qualidade**: Esse agente representa o processo de qualidade e é responsável por garantir a qualidade do processo de reembolso.
 
-Há muitos agentes listados anteriormente tanto para o processo específico de reembolso quanto para os agentes gerais que podem ser usados em outras partes do seu negócio. Esperamos que isso lhe dê uma ideia de como decidir quais agentes usar no seu sistema multiagente.
+Há vários agentes listados anteriormente, tanto para o processo específico de reembolso quanto entre os agentes gerais que podem ser usados em outras partes da sua empresa. Esperamos que isso dê uma ideia de como decidir quais agentes usar no seu sistema multiagente.
 
-## Exercício
+## Tarefa
 
-Projete um sistema multiagente para um processo de suporte ao cliente. Identifique os agentes envolvidos no processo, seus papéis e responsabilidades, e como eles interagem entre si. Considere tanto agentes específicos para o processo de suporte ao cliente quanto agentes gerais que podem ser usados em outras partes do seu negócio.
+Projete um sistema multiagente para um processo de suporte ao cliente. Identifique os agentes envolvidos no processo, suas funções e responsabilidades e como eles interagem entre si. Considere tanto os agentes específicos do processo de suporte ao cliente quanto os agentes gerais que podem ser usados em outras áreas da sua empresa.
 
+> Pense um pouco antes de ler a solução a seguir; talvez você precise de mais agentes do que imagina.
 
-> Reflita um pouco antes de ler a solução a seguir, você pode precisar de mais agentes do que imagina.
-
-> DICA: Pense nas diferentes etapas do processo de suporte ao cliente e também considere os agentes necessários para qualquer sistema.
+> DICA: Pense nas diferentes etapas do processo de suporte ao cliente e considere também os agentes necessários para qualquer sistema.
 
 ## Solução
 
@@ -164,41 +165,41 @@ Projete um sistema multiagente para um processo de suporte ao cliente. Identifiq
 
 Qual cenário é o mais adequado para um sistema multiagente?
 
-- [ ] A1: Um bot de suporte responde perguntas comuns usando uma base de conhecimento e um pequeno conjunto de ferramentas.
-- [ ] A2: Um fluxo de trabalho de reembolso precisa de funções separadas de fraude, pagamento e conformidade, cada uma com suas próprias ferramentas, e seus resultados devem ser coordenados.
+- [ ] A1: Um bot de suporte responde a perguntas comuns usando uma única base de conhecimento e um pequeno conjunto de ferramentas.
+- [ ] A2: Um fluxo de trabalho de reembolso precisa de funções separadas para fraude, pagamentos e conformidade, cada uma com suas próprias ferramentas, e os resultados precisam ser coordenados.
 - [ ] A3: A mesma solicitação simples de classificação chega milhares de vezes por hora.
 
 ### Pergunta 2
 
-Quando um agente único geralmente é a melhor escolha?
+Quando um agente único costuma ser a melhor opção?
 
-- [ ] A1: A tarefa pode ser realizada com um conjunto de instruções e ferramentas, sem transferências para especialistas.
+- [ ] A1: A tarefa pode ser realizada com um único conjunto de instruções e ferramentas, sem transferências para especialistas.
 - [ ] A2: O agente tem acesso a mais de uma ferramenta.
-- [ ] A3: O fluxo de trabalho exige funções separadas com permissões diferentes e trilhas de auditoria independentes.
+- [ ] A3: O fluxo de trabalho exige funções separadas, com permissões diferentes e trilhas de auditoria independentes.
 
-[Solução do questionário](./solution/solution-quiz.md)
+[Questionário da solução](./solution/solution-quiz.md)
 
 ## Resumo
 
-Nesta lição, examinamos o padrão de design multiagente, incluindo os cenários em que multiagentes são aplicáveis, as vantagens de usar multiagentes em vez de um agente singular, os blocos de construção para implementar o padrão de design multiagente, e como ter visibilidade de como os múltiplos agentes estão interagindo entre si.
+Nesta lição, analisamos o padrão de design multiagente, incluindo os cenários em que os sistemas multiagentes são aplicáveis, as vantagens de usar vários agentes em vez de um único agente, os elementos básicos para implementar o padrão de design multiagente e como ter visibilidade sobre a interação entre os vários agentes.
 
-### Tem mais perguntas sobre o Padrão de Design Multiagente?
+### Tem mais dúvidas sobre o padrão de design multiagente?
 
-Junte-se ao [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para encontrar outros aprendizes, participar de horários de atendimento e tirar suas dúvidas sobre Agentes de IA.
+Entre no [Discord do Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para conhecer outros alunos, participar de sessões de atendimento e obter respostas às suas dúvidas sobre agentes de IA.
 
 ## Recursos adicionais
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Documentação do Microsoft Agent Framework</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Padrões de design agentic</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Documentação do Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Padrões de design agêntico</a>
 
 
 ## Lição anterior
 
-[Planejamento de Design](../07-planning-design/README.md)
+[Design de planejamento](../07-planning-design/README.md)
 
 ## Próxima lição
 
-[Metacognição em Agentes de IA](../09-metacognition/README.md)
+[Metacognição em agentes de IA](../09-metacognition/README.md)
 
 ---
 

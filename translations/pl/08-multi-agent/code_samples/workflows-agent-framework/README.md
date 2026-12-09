@@ -1,66 +1,70 @@
-# Tworzenie aplikacji wieloagentowych z użyciem Microsoft Agent Framework Workflow
+# Tworzenie aplikacji wieloagentowych z użyciem Workflow Microsoft Agent Framework
 
-Ten samouczek przeprowadzi Cię przez zrozumienie i budowanie aplikacji wieloagentowych przy użyciu Microsoft Agent Framework. Poznamy podstawowe koncepcje systemów wieloagentowych, zagłębimy się w architekturę komponentu Workflow frameworka oraz przejdziemy przez praktyczne przykłady w Python i .NET dla różnych wzorców przepływu pracy.
+Ten samouczek poprowadzi Cię przez zagadnienia związane z rozumieniem i tworzeniem aplikacji wieloagentowych z użyciem Microsoft Agent Framework. Omówimy podstawowe koncepcje systemów wieloagentowych, przyjrzymy się architekturze komponentu Workflow platformy oraz przeanalizujemy praktyczne przykłady różnych wzorców przepływu pracy w językach Python i .NET.
 
-## 1\. Zrozumienie systemów wieloagentowych
+### Wymagania wstępne Microsoft Foundry dotyczące warunkowego przepływu pracy
 
-Agent AI to system wykraczający poza możliwości standardowego dużego modelu językowego (LLM). Potrafi on postrzegać swoje otoczenie, podejmować decyzje i działać w celu osiągnięcia określonych celów. System wieloagentowy obejmuje kilku takich agentów współpracujących, aby rozwiązać problem, który byłby trudny lub niemożliwy do rozwiązania przez pojedynczego agenta.
+Warunkowy przepływ pracy z lekcji 8 wymaga projektu Foundry z wdrożeniem obsługującym interfejs Responses API, ustrukturyzowane dane wyjściowe oraz wbudowane narzędzia używane w przykładzie. Wymaga również płatnego zasobu **Grounding with Bing Search** połączonego z projektem. Zalogowana tożsamość musi mieć rolę **Foundry User** w projekcie oraz uprawnienia do korzystania z połączenia Bing. Poproś administratora projektu z rolą **Foundry Project Manager** o utworzenie lub zmianę połączenia. Postępuj zgodnie z instrukcjami w sekcji [Konfiguracja kursu](../../../00-course-setup/README.md), aby zalogować się do platformy Azure i skonfigurować połączenie.
+
+## 1\. Poznawanie systemów wieloagentowych
+
+Agent AI to system, który wykracza poza możliwości standardowego dużego modelu językowego (LLM). Może postrzegać swoje środowisko, podejmować decyzje i wykonywać działania, aby osiągać konkretne cele. System wieloagentowy składa się z kilku takich agentów, które współpracują, aby rozwiązać problem trudny lub niemożliwy do samodzielnego rozwiązania przez pojedynczego agenta.
 
 ### Typowe scenariusze zastosowań
 
-  * **Rozwiązywanie złożonych problemów**: Rozbicie dużego zadania (np. planowanie wydarzenia firmowego) na mniejsze podzadania obsługiwane przez wyspecjalizowanych agentów (np. agent budżetu, agent logistyki, agent marketingu).
-  * **Wirtualni asystenci**: Główny agent asystent delegujący zadania takie jak planowanie, badania czy rezerwacje do innych wyspecjalizowanych agentów.
-  * **Zautomatyzowane tworzenie treści**: Przepływ pracy, w którym jeden agent tworzy szkic treści, inny go weryfikuje pod kątem dokładności i tonu, a trzeci publikuje.
+  * **Rozwiązywanie złożonych problemów**: Podział dużego zadania (np. planowania wydarzenia dla całej firmy) na mniejsze podzadania, które wykonują wyspecjalizowani agenci (np. agent ds. budżetu, agent ds. logistyki, agent ds. marketingu).
+  * **Wirtualni asystenci**: Główny agent-asystent deleguje zadania, takie jak planowanie harmonogramu, wyszukiwanie informacji i rezerwacje, innym wyspecjalizowanym agentom.
+  * **Zautomatyzowane tworzenie treści**: Przepływ pracy, w którym jeden agent przygotowuje treść, drugi sprawdza jej dokładność i ton, a trzeci ją publikuje.
 
 ### Wzorce wieloagentowe
 
-Systemy wieloagentowe mogą być organizowane w różnych wzorcach, które określają sposób ich interakcji:
+Systemy wieloagentowe można organizować według kilku wzorców, które określają sposób interakcji agentów:
 
-  * **Sekwencyjny**: Agenci pracują w określonej kolejności, jak na linii montażowej. Wyjście jednego agenta staje się wejściem dla następnego.
-  * **Równoległy**: Agenci pracują jednocześnie nad różnymi częściami zadania, a ich wyniki są zbierane na końcu.
-  * **Warunkowy**: Przepływ pracy podąża różnymi ścieżkami w oparciu o wynik agenta, podobnie jak instrukcja if-then-else.
+  * **Sekwencyjny**: Agenci pracują w określonej kolejności, podobnie jak na linii montażowej. Dane wyjściowe jednego agenta stają się danymi wejściowymi następnego.
+  * **Równoległy**: Agenci pracują równolegle nad różnymi częściami zadania, a ich wyniki są na końcu agregowane.
+  * **Warunkowy**: Przepływ pracy podąża różnymi ścieżkami w zależności od danych wyjściowych agenta, podobnie jak w instrukcji if-then-else.
 
-## 2\. Architektura Microsoft Agent Framework Workflow
+## 2\. Architektura Workflow w Microsoft Agent Framework
 
-System workflow frameworka Agent Framework to zaawansowany silnik orkiestracji zaprojektowany do zarządzania złożonymi interakcjami między wieloma agentami. Opiera się na architekturze grafowej wykorzystującej [model wykonania w stylu Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), w której przetwarzanie odbywa się w zsynchronizowanych krokach zwanych "supersteps".
+System przepływu pracy w Agent Framework to zaawansowany mechanizm orkiestracji zaprojektowany do zarządzania złożonymi interakcjami między wieloma agentami. Opiera się na architekturze grafowej wykorzystującej [model wykonywania w stylu Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), w którym przetwarzanie odbywa się w zsynchronizowanych etapach nazywanych „superkrokami”.
 
-### Główne komponenty
+### Główne składniki
 
 Architektura składa się z trzech głównych części:
 
-1.  **Wykonawcy (Executors)**: To podstawowe jednostki przetwarzające. W naszych przykładach `Agent` jest typem wykonawcy. Każdy wykonawca może mieć wiele obsługujących komunikaty handlerów, które są wywoływane automatycznie w zależności od typu odebranego komunikatu.
-2.  **Krawędzie (Edges)**: Definiują ścieżkę, którą podążają komunikaty między wykonawcami. Krawędzie mogą mieć warunki, co pozwala na dynamiczne kierowanie informacji w grafie przepływu pracy.
-3.  **Workflow**: Ten komponent orkiestruje cały proces, zarządzając wykonawcami, krawędziami i całym przebiegiem wykonania. Zapewnia, że komunikaty są przetwarzane w prawidłowej kolejności i strumieniuje zdarzenia dla obserwowalności.
+1.  **Wykonawcy**: To podstawowe jednostki przetwarzania. W naszych przykładach `Agent` jest typem wykonawcy. Każdy wykonawca może mieć wiele programów obsługi komunikatów, które są automatycznie wywoływane w zależności od typu otrzymanej wiadomości.
+2.  **Krawędzie**: Określają ścieżkę, którą wiadomości pokonują między wykonawcami. Krawędzie mogą mieć warunki, co pozwala na dynamiczne kierowanie informacji przez graf przepływu pracy.
+3.  **Workflow**: Ten składnik orkiestruje cały proces, zarządzając wykonawcami, krawędziami i ogólnym przebiegiem wykonywania. Zapewnia przetwarzanie wiadomości we właściwej kolejności i strumieniowe przesyłanie zdarzeń na potrzeby obserwowalności.
 
-*Diagram ilustrujący główne komponenty systemu workflow.*
+*Diagram przedstawiający główne składniki systemu przepływu pracy.*
 
-Ta struktura pozwala na budowanie solidnych i skalowalnych aplikacji wykorzystujących podstawowe wzorce takie jak łańcuchy sekwencyjne, fan-out/fan-in do przetwarzania równoległego oraz logikę switch-case do przepływów warunkowych.
+Ta struktura umożliwia tworzenie niezawodnych i skalowalnych aplikacji z wykorzystaniem podstawowych wzorców, takich jak łańcuchy sekwencyjne, rozdzielanie i łączenie przepływów na potrzeby przetwarzania równoległego oraz logika switch-case dla przepływów warunkowych.
 
 ## 3\. Praktyczne przykłady i analiza kodu
 
-Teraz przyjrzyjmy się, jak zaimplementować różne wzorce workflow z użyciem frameworka. Omówimy przykłady kodu w Python i .NET dla każdego przypadku.
+Przyjrzyjmy się teraz, jak zaimplementować różne wzorce przepływu pracy z użyciem platformy. Dla każdego przykładu omówimy kod w językach Python i .NET.
 
-### Przypadek 1: Podstawowy sekwencyjny workflow
+### Przypadek 1: Podstawowy sekwencyjny przepływ pracy
 
-To najprostszy wzorzec, w którym wyjście jednego agenta jest przekazywane bezpośrednio kolejnemu. Nasz scenariusz to agent hotelowy `FrontDesk` rekomendujący podróż, która jest następnie recenzowana przez agenta `Concierge`.
+To najprostszy wzorzec, w którym dane wyjściowe jednego agenta są bezpośrednio przekazywane innemu. W naszym scenariuszu agent hotelowy `FrontDesk` poleca atrakcję turystyczną, a następnie jego rekomendację sprawdza agent `Concierge`.
 
-*Diagram podstawowego przepływu FrontDesk -> Concierge.*
+*Diagram podstawowego przepływu pracy FrontDesk -\> Concierge.*
 
 #### Tło scenariusza
 
 Podróżny prosi o rekomendację w Paryżu.
 
-1.  Agent `FrontDesk`, zaprojektowany zwięźle, proponuje odwiedzenie Muzeum Luwru.
-2.  Agent `Concierge`, który stawia na autentyczne doświadczenia, otrzymuje tę sugestię. Przegląda rekomendację i udziela opinii, proponując bardziej lokalną, mniej turystyczną alternatywę.
+1.  Agent `FrontDesk`, zaprojektowany z myślą o zwięzłości, sugeruje wizytę w Luwrze.
+2.  Agent `Concierge`, który stawia na autentyczne doświadczenia, otrzymuje tę sugestię. Sprawdza rekomendację i przekazuje opinię, sugerując bardziej lokalną, mniej turystyczną alternatywę.
 
-#### Analiza implementacji w Python
+#### Analiza implementacji w Pythonie
 
-W przykładzie Python najpierw definiujemy i tworzymy dwóch agentów, każdy z określonymi instrukcjami.
+W przykładzie w Pythonie najpierw definiujemy i tworzymy dwóch agentów, z których każdy ma konkretne instrukcje.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# Zdefiniuj role agentów i instrukcje
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
@@ -71,7 +75,7 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# Utwórz instancje agentów
+# Create agent instances
 reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
@@ -83,7 +87,7 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Następnie `WorkflowBuilder` służy do konstrukcji grafu. `front_desk_agent` jest ustawiony jako punkt startowy, a krawędź tworzy połączenie z `reviewer_agent`.
+Następnie używamy `WorkflowBuilder` do skonstruowania grafu. Ustawiamy `front_desk_agent` jako punkt początkowy i tworzymy krawędź łączącą jego dane wyjściowe z `reviewer_agent`.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -91,21 +95,21 @@ Następnie `WorkflowBuilder` służy do konstrukcji grafu. `front_desk_agent` je
 workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-W końcu workflow jest wykonywany z początkowym zapytaniem użytkownika.
+Na koniec uruchamiamy przepływ pracy z początkowym poleceniem użytkownika.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# run wykonuje przepływ pracy; get_outputs() zwraca wynik wykonawcy wyjścia.
+# run executes the workflow; get_outputs() returns the output executor's result.
 events = await workflow.run('I would like to go to Paris.')
 outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Analiza implementacji w .NET (C#)
+#### Analiza implementacji w .NET (C\#)
 
-Implementacja .NET stosuje bardzo podobną logikę. Najpierw definiowane są stałe z nazwami i instrukcjami agentów.
+Implementacja w .NET opiera się na bardzo podobnej logice. Najpierw definiujemy stałe dla nazw i instrukcji agentów.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -115,19 +119,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Agenci są tworzeni przy użyciu `AzureOpenAIClient` (API Responses), a następnie `WorkflowBuilder` definiuje sekwencyjny przepływ, dodając krawędź od `frontDeskAgent` do `reviewerAgent`.
+Agenci .NET współdzielą klienta Responses opartego na modelu z projektu Microsoft Foundry. `WorkflowBuilder` kieruje rekomendację recepcji do recenzenta.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Workflow jest wykonywany za pomocą wiadomości użytkownika, a wyniki są przesyłane strumieniowo.
+Następnie uruchamiamy przepływ pracy z wiadomością użytkownika i strumieniowo przesyłamy wyniki.
 
-### Przypadek 2: Wieloetapowy sekwencyjny workflow
+### Przypadek 2: Wieloetapowy sekwencyjny przepływ pracy
 
-Ten wzorzec rozszerza podstawową sekwencję o większą liczbę agentów. Jest idealny dla procesów wymagających wielu etapów udoskonaleń lub transformacji.
+Ten wzorzec rozszerza podstawową sekwencję o kolejnych agentów. Idealnie sprawdza się w procesach wymagających wielu etapów udoskonalania lub przekształcania.
 
 #### Tło scenariusza
 
 Użytkownik przesyła zdjęcie salonu i prosi o wycenę mebli.
 
-1.  **Sales-Agent**: Identyfikuje meble na zdjęciu i tworzy listę.
-2.  **Price-Agent**: Przyjmuje listę i podaje szczegółowy podział cenowy, w tym opcje budżetowe, średniopółkowe i premium.
-3.  **Quote-Agent**: Otrzymuje wycenioną listę i formatuje ją do formalnego dokumentu oferty w Markdown.
+1.  **Sales-Agent**: Rozpoznaje meble na zdjęciu i tworzy ich listę.
+2.  **Price-Agent**: Przygotowuje szczegółową wycenę na podstawie listy mebli, uwzględniając opcje budżetowe, ze średniej półki i premium.
+3.  **Quote-Agent**: Otrzymuje wycenioną listę i formatuje ją jako formalną ofertę w Markdown.
 
-*Diagram przepływu Sales -> Price -> Quote.*
+*Diagram przepływu pracy Sales -\> Price -\> Quote.*
 
-#### Analiza implementacji w Python
+#### Analiza implementacji w Pythonie
 
-Definiujemy trzech agentów, każdy z wyspecjalizowaną rolą. Workflow budowany jest z użyciem `add_edge`, tworząc łańcuch: `sales_agent` -> `price_agent` -> `quote_agent`.
+Definiujemy trzech agentów, z których każdy pełni wyspecjalizowaną rolę. Konstruujemy przepływ pracy przy użyciu `add_edge`, aby utworzyć łańcuch: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Utwórz trzech wyspecjalizowanych agentów
+# Create three specialized agents
 sales_agent = chat_client.as_agent(...)
 price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
-# Zbuduj sekwencyjny przepływ pracy
+# Build the sequential workflow
 workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-Wejściem jest `ChatMessage`, które zawiera zarówno tekst, jak i URI obrazu. Framework obsługuje przekazywanie wyjścia każdego agenta do następnego w kolejności aż do wygenerowania końcowej oferty.
+Dane wejściowe to `ChatMessage` zawierający zarówno tekst, jak i URI obrazu. Platforma przekazuje dane wyjściowe każdego agenta kolejnemu w sekwencji aż do wygenerowania końcowej oferty.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Wiadomość użytkownika zawiera zarówno tekst, jak i obraz
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,68 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# Uruchom przepływ pracy
+# Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Analiza implementacji w .NET (C#)
+#### Analiza implementacji w .NET (C\#)
 
-Przykład .NET jest odpowiednikiem wersji Python. Tworzy trzech agentów (`salesagent`, `priceagent`, `quoteagent`). `WorkflowBuilder` łączy je sekwencyjnie.
+Przykład w .NET odzwierciedla wersję w Pythonie. Tworzymy trzech agentów (`salesAgent`, `priceAgent`, `quoteAgent`). `WorkflowBuilder` łączy ich sekwencyjnie.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-Wiadomość użytkownika zawiera dane obrazu (jako bajty) oraz tekstowy prompt. Metoda `InProcessExecution.RunStreamingAsync` rozpoczyna workflow, a wynik końcowy jest przechwytywany ze strumienia.
+Wiadomość użytkownika jest konstruowana zarówno z danych obrazu (w postaci bajtów), jak i z tekstowego polecenia. Metoda `InProcessExecution.RunStreamingAsync` rozpoczyna przepływ pracy, a końcowe dane wyjściowe są pobierane ze strumienia.
 
-### Przypadek 3: Równoległy workflow
+### Przypadek 3: Równoległy przepływ pracy
 
-Ten wzorzec stosowany jest, gdy zadania mogą być wykonywane jednocześnie, aby zaoszczędzić czas. Polega na "fan-out" do wielu agentów oraz "fan-in" agregującym wyniki.
+Ten wzorzec stosuje się, gdy zadania można wykonywać jednocześnie, aby oszczędzić czas. Polega on na rozdzieleniu przepływu na wielu agentów i połączeniu go w celu agregacji wyników.
 
 #### Tło scenariusza
 
 Użytkownik prosi o zaplanowanie podróży do Seattle.
 
-1.  **Dispatcher (Fan-Out)**: Prośba użytkownika jest wysyłana do dwóch agentów jednocześnie.
-2.  **Researcher-Agent**: Bada atrakcje, pogodę i kluczowe kwestie podróży do Seattle w grudniu.
-3.  **Plan-Agent**: Niezależnie tworzy szczegółowy, dzienny plan podróży.
-4.  **Aggregator (Fan-In)**: Wyniki od badacza i planisty są zbierane i prezentowane łącznie jako efekt końcowy.
+1.  **Dispatcher (rozdzielenie przepływu)**: Żądanie użytkownika jest jednocześnie wysyłane do dwóch agentów.
+2.  **Researcher-Agent**: Wyszukuje informacje o atrakcjach, pogodzie i ważnych kwestiach związanych z podróżą do Seattle w grudniu.
+3.  **Plan-Agent**: Niezależnie tworzy szczegółowy plan podróży na każdy dzień.
+4.  **Aggregator (połączenie przepływu)**: Dane wyjściowe badacza i planisty są zbierane i przedstawiane razem jako końcowy wynik.
 
-*Diagram równoległego przepływu Researcher i Planner.*
+*Diagram równoległego przepływu pracy Researcher i Planner.*
 
-#### Analiza implementacji w Python
+#### Analiza implementacji w Pythonie
 
-`ConcurrentBuilder` upraszcza tworzenie tego wzorca. Wystarczy wymienić uczestniczących agentów, a builder automatycznie tworzy potrzebną logikę fan-out i fan-in.
+W notatniku użyto wykonawcy `InputDispatcher`, aby wysłać to samo żądanie do obu agentów. `WorkflowBuilder` rozdziela tę wiadomość i wskazuje obu agentów jako wykonawców wyjściowych:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder obsługuje logikę rozgałęzienia/złączenia
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Uruchom przepływ pracy
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-Framework zapewnia, że `research_agent` i `plan_agent` wykonują się równolegle, a ich końcowe wyjścia są zbierane do listy.
+Obaj agenci niezależnie otrzymują oryginalne żądanie. Planista tworzy na jego podstawie plan podróży; w tym grafie nie może korzystać z odpowiedzi badacza. Strumieniowo przesyłaj zdarzenia wyjściowe przepływu pracy, aby oznaczyć każdą odpowiedź jej `event.executor_id`; kolejność ukończenia może się różnić, więc nie przypisuj znaczenia na podstawie pozycji odpowiedzi.
 
-#### Analiza implementacji w .NET (C#)
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-W .NET ten wzorzec wymaga bardziej wyraźnej definicji. Tworzone są niestandardowe wykonawcy (`ConcurrentStartExecutor` i `ConcurrentAggregationExecutor`), którzy obsługują logikę fan-out i fan-in.
+Jeśli planista ma korzystać z ustaleń badacza, zamiast rozdzielać przepływ, użyj krawędzi sekwencyjnej:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+Graf sekwencyjny przekazuje dane wyjściowe badacza planiście, zanim ten rozpocznie pracę. Wzorzec opisano w [przykładzie sekwencyjnego przepływu pracy](#case-2-multi-step-sequential-workflow).
+
+#### Analiza implementacji w .NET (C\#)
+
+W .NET ten wzorzec wymaga bardziej jawnej definicji. Tworzy się niestandardowe wykonawcy (`ConcurrentStartExecutor` i `ConcurrentAggregationExecutor`), które obsługują logikę rozdzielania i łączenia przepływu.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -251,7 +278,7 @@ W .NET ten wzorzec wymaga bardziej wyraźnej definicji. Tworzone są niestandard
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,57 +304,57 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` następnie używa `AddFanOutEdge` i `AddFanInEdge` do budowy grafu z tymi niestandardowymi wykonawcami i agentami.
+Następnie `WorkflowBuilder` używa `AddFanOutEdge` i `AddFanInBarrierEdge` do skonstruowania grafu z tymi niestandardowymi wykonawcami i agentami.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### Przypadek 4: Warunkowy workflow
+### Przypadek 4: Warunkowy przepływ pracy
 
-Workflow warunkowy wprowadza logikę rozgałęziającą, pozwalając systemowi podążać różnymi ścieżkami w oparciu o wyniki pośrednie.
+Warunkowe przepływy pracy wprowadzają logikę rozgałęzień, umożliwiając systemowi wybór różnych ścieżek w zależności od wyników pośrednich.
 
 #### Tło scenariusza
 
-Ten workflow automatyzuje tworzenie i publikację technicznego samouczka.
+Ten przepływ pracy automatyzuje tworzenie i publikowanie samouczka technicznego.
 
-1.  **Evangelist-Agent**: Pisze szkic samouczka na podstawie podanego zarysu i URL.
-2.  **ContentReviewer-Agent**: Recenzuje szkic. Sprawdza, czy liczba słów przekracza 200.
+1.  **Evangelist-Agent**: Pisze wersję roboczą samouczka na podstawie podanego konspektu i adresów URL.
+2.  **ContentReviewer-Agent**: Sprawdza wersję roboczą. Weryfikuje, czy liczba słów przekracza 200.
 3.  **Rozgałęzienie warunkowe**:
-      * **Jeśli zatwierdzony (`Tak`)**: Workflow przechodzi do `Publisher-Agent`.
-      * **Jeśli odrzucony (`Nie`)**: Workflow zatrzymuje się i zwraca powód odrzucenia.
-4.  **Publisher-Agent**: Jeśli szkic jest zatwierdzony, agent zapisuje zawartość do pliku Markdown.
+      * **Jeśli zatwierdzono (`Yes`)**: Przepływ pracy przechodzi do `Publisher-Agent`.
+      * **Jeśli odrzucono (`No`)**: Przepływ pracy zostaje zatrzymany i wyświetla przyczynę odrzucenia.
+4.  **Publisher-Agent**: Jeśli wersja robocza zostanie zatwierdzona, ten agent zapisuje jej treść w pliku Markdown.
 
-#### Analiza implementacji w Python
+#### Analiza implementacji w Pythonie
 
-Ten przykład używa niestandardowej funkcji `select_targets`, aby zaimplementować logikę warunkową. Funkcja ta jest przekazana do `add_multi_selection_edge_group` i kieruje workflow na podstawie pola `review_result` w wyjściu recenzenta.
+W tym przykładzie do zaimplementowania logiki warunkowej użyto niestandardowej funkcji `select_targets`. Funkcja ta jest przekazywana do `add_multi_selection_edge_group` i kieruje przepływem pracy na podstawie pola `review_result` z danych wyjściowych recenzenta.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# Ta funkcja określa następny krok na podstawie wyniku recenzji
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # Jeśli zatwierdzono, przejdź do wykonawcy 'save_draft'
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # Jeśli odrzucono, przejdź do wykonawcy 'handle_review', aby zgłosić niepowodzenie
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# Konstruktor workflow używa funkcji wyboru do routingu
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # Krawędź wielokrotnego wyboru implementuje logikę warunkową
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -338,34 +365,31 @@ workflow = (
 )
 ```
 
-Niestandardowe wykonawcy jak `to_reviewer_result` służą do parsowania JSON-owego wyjścia agentów i konwertowania go na typowane obiekty, które funkcja selekcyjna może analizować.
+Niestandardowe wykonawcy, takie jak `to_reviewer_result`, służą do analizowania danych wyjściowych agentów w formacie JSON i konwertowania ich na obiekty o silnie określonych typach, które funkcja wyboru może sprawdzać.
 
-#### Analiza implementacji w .NET (C#)
+#### Analiza implementacji w .NET (C\#)
 
-W wersji .NET stosuje się podobne podejście z funkcją warunkową. Definiuje się `Func<object?, bool>`, która sprawdza właściwość `Result` obiektu `ReviewResult`.
+W .NET autor wersji roboczej korzysta z połączenia Grounding with Bing Search projektu. Ustrukturyzowana odpowiedź recenzenta staje się obiektem `ReviewResult`; warunki krawędzi z określonymi typami wybierają wydawcę korzystającego z Code Interpreter albo powiadomienie o konieczności poprawy.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-Metoda `AddEdge` z parametrem `condition` pozwala `WorkflowBuilder` stworzyć rozgałęzioną ścieżkę. Workflow podąży krawędzią do `publishExecutor` tylko jeśli warunek `GetCondition(expectedResult: "Yes")` zwróci prawdę. W przeciwnym razie zostanie wybrana ścieżka do `sendReviewerExecutor`.
+Tylko `Yes` prowadzi do `publishExecutor`; `No` przesyła przyczynę i wersję roboczą do poprawy. Wykonawca recenzujący odrzuca każdą inną wartość.
 
 ## Podsumowanie
 
-Microsoft Agent Framework Workflow dostarcza solidną i elastyczną podstawę do orkiestracji złożonych systemów wieloagentowych. Wykorzystując jego architekturę grafową i główne komponenty, deweloperzy mogą projektować i implementować zaawansowane workflowy zarówno w Python, jak i .NET. Niezależnie od tego, czy Twoja aplikacja wymaga prostego przetwarzania sekwencyjnego, wykonania równoległego czy dynamicznej logiki warunkowej, framework oferuje narzędzia do budowy potężnych, skalowalnych i typowanych rozwiązań AI.
+Microsoft Agent Framework Workflow zapewnia niezawodne i elastyczne podstawy do orkiestracji złożonych systemów wieloagentowych. Wykorzystując architekturę grafową i jej główne składniki, programiści mogą projektować i implementować zaawansowane przepływy pracy zarówno w języku Python, jak i .NET. Niezależnie od tego, czy aplikacja wymaga prostego przetwarzania sekwencyjnego, wykonywania równoległego, czy dynamicznej logiki warunkowej, platforma oferuje narzędzia do tworzenia wydajnych, skalowalnych i bezpiecznych pod względem typów rozwiązań opartych na sztucznej inteligencji.
 
 ---
 

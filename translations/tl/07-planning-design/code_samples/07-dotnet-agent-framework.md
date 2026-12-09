@@ -1,36 +1,37 @@
-# 🎯 Mga Pattern sa Pagpaplano at Disenyo gamit ang Azure OpenAI (Responses API) (.NET)
+# 🎯 Mga Pattern sa Pagpaplano at Disenyo gamit ang Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Mga Layunin sa Pagkatuto
 
-Ipinapakita ng notebook na ito ang mga enterprise-grade na pattern sa pagpaplano at disenyo para sa paggawa ng matatalinong mga ahente gamit ang Microsoft Agent Framework sa .NET kasama ang Azure OpenAI (Responses API). Matututuhan mong gumawa ng mga ahente na kayang hatiin ang komplikadong mga problema, magplano ng mga multi-step na solusyon, at magsagawa ng masalimuot na mga workflow gamit ang mga enterprise na tampok ng .NET.
+Ipinapakita ng notebook na ito ang mga pattern sa pagpaplano at disenyo na pang-enterprise para sa pagbuo ng mga matatalinong ahente gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong gumawa ng mga ahenteng kayang maghati-hati ng mga kumplikadong problema, magplano ng mga solusyong may maraming hakbang, at magsagawa ng mga sopistikadong workflow gamit ang mga enterprise feature ng .NET.
 
-## ⚙️ Mga Kinakailangan at Setup
+## ⚙️ Mga Kinakailangan at Pag-setup
 
-**Kapaligid sa Pag-develop:**
-- .NET 9.0 SDK o mas mataas pa
-- Visual Studio 2022 o VS Code na may C# extension
-- Isang Azure subscription na may Azure OpenAI resource at model deployment
+Tumatakbo ang mga ahente sa sample na ito sa loob ng proseso. Tinatawag nila ang project Responses API para sa inference ng modelo; hindi sila mga bersyon ng ahenteng nakarehistro sa Foundry. Minamarkahan ng mga naka-pin na SDK package na eksperimental ang ilang uri ng Responses at tool; tahasang nag-o-opt in ang mga halimbawa sa mga diagnostic na iyon.
+
+**Kapaligiran sa Pag-develop:**
+- .NET 10 SDK o mas bago
+- Visual Studio na may suporta sa .NET 10 o VS Code na may C# extension
+- Isang Azure subscription na may Microsoft Foundry project at deployment ng modelong may suporta sa Responses
 - Ang Azure CLI — mag-sign in gamit ang `az login`
 
-**Mga Kailangan na Dependencies:**
+**Mga Kinakailangang Dependency:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Konfigurasyon ng Kapaligiran (file na .env):**
+**Configuration ng Kapaligiran (.env file):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Pagpapatakbo ng Code
 
-Kasama sa leksyong ito ang isang .NET Single File App na implementasyon. Para patakbuhin ito:
+May implementasyong .NET Single File App ang araling ito. Para patakbuhin ito:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -40,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-O gamitin ang dotnet run na utos:
+O gamitin ang dotnet run command:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -48,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementasyon ng Code
 
-Ang buong implementasyon ay makikita sa `07-dotnet-agent-framework.cs`, na nagpapakita ng:
+Makikita ang kumpletong implementasyon sa `07-dotnet-agent-framework.cs`, na nagpapakita ng:
 
-- Paglo-load ng konfigurasyon ng kapaligiran gamit ang DotNetEnv
-- Pag-configure ng Azure OpenAI client at paggawa ng AI agent gamit ang `GetChatClient().AsAIAgent()`
-- Pagde-define ng mga istrukturadong data models (Plan at TravelPlan) gamit ang JSON serialization
-- Paglikha ng AI agent na may istrukturadong output gamit ang JSON schema
-- Pagsasagawa ng mga kahilingan sa pagpaplano na may type-safe na mga tugon
+- Paglo-load ng configuration ng kapaligiran gamit ang DotNetEnv
+- Pag-configure sa Microsoft Foundry client at paggawa ng AI agent gamit ang `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Pagtukoy sa mga modelo ng structured data (Plan at TravelPlan) gamit ang JSON serialization
+- Paggawa ng AI agent na may structured output gamit ang JSON schema
+- Pagsasagawa ng mga kahilingan sa pagpaplano gamit ang mga type-safe na tugon
 
 ## Mga Pangunahing Konsepto
 
-### Istrukturadong Pagpaplano gamit ang Type-Safe na mga Modelo
+### Structured na Pagpaplano gamit ang mga Type-Safe na Modelo
 
-Ginagamit ng ahente ang mga klase ng C# para tukuyin ang istruktura ng mga output ng pagpaplano:
+Gumagamit ang ahente ng mga C# class para tukuyin ang istruktura ng mga output sa pagpaplano:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema para sa Istrukturadong mga Output
+### JSON Schema para sa mga Structured na Output
 
-Nakakonfigura ang ahente para magbalik ng mga tugon na tumutugma sa TravelPlan schema:
+Naka-configure ang ahente na magbalik ng mga tugong tumutugma sa TravelPlan schema:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Mga Instruksyon para sa Planning Agent
+### Mga Tagubilin para sa Ahente sa Pagpaplano
 
-Tinatanggap ng planner ang mga ruta nitong instruksyon sa pamamagitan ng `ChatOptions.Instructions` at ginagamit ito para magtalaga ng mga subtasks sa mga nakalistang ahente sa ibaba.
+Natatanggap ng planner ang mga tagubilin nito sa pagruruta sa pamamagitan ng `ChatOptions.Instructions` at ginagamit ang mga ito para magtalaga ng mga subtask sa mga ahenteng nakalista sa ibaba.
 
 - FlightBooking: Para sa pag-book ng mga flight at pagbibigay ng impormasyon tungkol sa flight
 - HotelBooking: Para sa pag-book ng mga hotel at pagbibigay ng impormasyon tungkol sa hotel
-- CarRental: Para sa pag-book ng mga sasakyan at pagbibigay ng impormasyon tungkol sa pag-upa ng sasakyan
-- ActivitiesBooking: Para sa pag-book ng mga aktibidad at pagbibigay ng impormasyon tungkol sa aktibidad
+- CarRental: Para sa pag-book ng mga sasakyan at pagbibigay ng impormasyon tungkol sa pag-upa ng kotse
+- ActivitiesBooking: Para sa pag-book ng mga aktibidad at pagbibigay ng impormasyon tungkol sa mga aktibidad
 - DestinationInfo: Para sa pagbibigay ng impormasyon tungkol sa mga destinasyon
-- DefaultAgent: Para sa paghawak ng pangkalahatang mga kahilingan
+- DefaultAgent: Para sa paghawak ng mga pangkalahatang kahilingan
 
 ## Inaasahang Output
 
-Kapag pinatakbo mo ang ahente gamit ang isang kahilingan sa pagpaplano ng paglalakbay, ito ay susuriin ang kahilingan at gagawa ng istrukturadong plano na may angkop na pagtatalaga ng mga gawain sa mga espesyalisadong ahente, na nakasaayos bilang JSON na sumusunod sa TravelPlan schema.
+Kapag pinatakbo mo ang ahente gamit ang kahilingan sa pagpaplano ng paglalakbay, susuriin nito ang kahilingan at bubuo ng structured na plano na may mga angkop na pagtatalaga ng gawain sa mga espesyalisadong ahente, na naka-format bilang JSON na sumusunod sa TravelPlan schema.
 
 ---
 

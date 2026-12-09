@@ -13,15 +13,17 @@ a través del flujo de trabajo [`.github/workflows/smoke-test.yml`](../../../.gi
 
 ## Cómo ejecutar
 
-1. **Despliega el agente de la lección** como un agente alojado en Microsoft Foundry (consulta
-   la Lección 16 para el flujo de trabajo de despliegue). Anota el **nombre del agente** y el
-   **endpoint del proyecto Foundry**.
-2. Añade estos secretos al repositorio (Configuración → Secretos y variables → Acciones):
+1. **Implementa el agente de la lección** en Microsoft Foundry como agente hospedado (consulta
+   la lección 16 para ver el flujo de implementación). Anota el **nombre del agente** y el
+   **punto de conexión del proyecto de Foundry**.
+2. Añade estos secretos del repositorio (Settings → Secrets and variables → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. La identidad federada
-   necesita el rol de **Usuario de Azure AI** a nivel de **ámbito del proyecto Foundry**.
-3. Desde la pestaña **Acciones**, ejecuta **Pruebas de humo para agentes alojados** y selecciona el
-   `tests_file` correspondiente a la lección, luego proporciona el `agent_name` y
-   `project_endpoint` correspondientes.
+   solo invoca al agente implementado; asígnale **Foundry Agent Consumer**
+   en el ámbito del agente, o en el ámbito del proyecto si prueba varios agentes. No
+   necesita el rol **Foundry User** del desarrollador. Consulta [RBAC de Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. En la pestaña **Actions**, ejecuta **Smoke-test hosted agents** y elige el
+   `tests_file` de la lección; luego proporciona los valores correspondientes de `agent_name` y
+   `project_endpoint`.
 
 ## Catálogo → lección → nombre del agente
 

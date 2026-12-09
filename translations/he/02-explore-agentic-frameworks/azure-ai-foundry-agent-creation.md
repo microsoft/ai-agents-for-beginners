@@ -1,105 +1,64 @@
-# פיתוח שירות סוכן Microsoft Foundry  
+# יצירת סוכן ב-Microsoft Foundry
 
-בתרגיל זה, תשתמש בכלי Microsoft Foundry Agent Service ב-[פורטל Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) כדי ליצור סוכן להזמנת טיסות. הסוכן יוכל לתקשר עם משתמשים ולספק מידע על טיסות.  
+בתרגיל הזה תיצרו סוכן הנחיות בפרויקט Microsoft Foundry ותבדקו אותו באמצעות מידע בדיוני על טיסות. Foundry מאחסן גרסה של המודל, הנחיות וכלים, ולאחר מכן מפעיל את לולאת סוכן ההנחיות כשמפעילים אותו. התרגיל הזה אינו מתחבר לחברת תעופה אמיתית ואינו מזמין טיסות.
 
-## דרישות מוקדמות  
+## דרישות מוקדמות
 
-כדי להשלים את התרגיל, אתה זקוק לדברים הבאים:  
-1. חשבון Azure עם מנוי פעיל. [צור חשבון בחינם](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).  
-2. הרשאות ליצירת מרכז Microsoft Foundry או שמישהו ייצור עבורך אחד.  
-    - אם התפקיד שלך הוא Contributor או Owner, תוכל לעקוב אחר השלבים במדריך זה.  
+- מנוי Azure ופרויקט Microsoft Foundry עם מודל צ'אט שנפרס.
+- התפקיד **Foundry User** בפרויקט. פעלו לפי [הגדרת הקורס](../00-course-setup/README.md) כדי להיכנס ולאמת את הגישה.
+- פריסת מודל זמינה באזור הפרויקט שלכם. קריאות למודל עשויות להיות כרוכות בתשלום.
 
-## יצירת מרכז Microsoft Foundry  
+## יצירת סוכן הנחיות
 
-> **הערה:** Microsoft Foundry נקרא בעבר Azure AI Studio.  
+1. פתחו את [Microsoft Foundry](https://ai.azure.com) ובחרו את הפרויקט שלכם.
+2. בדף הבית של הפרויקט, תחת **Build an agent**, בחרו **Create an agent**.
+3. הזינו שם ייחודי לסוכן, כגון `flight-assistant-demo`.
+4. בחרו מודל שנפרס.
+5. הוסיפו הנחיות, למשל:
 
-1. עקוב אחרי ההנחיות בפוסט הבלוג של [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) ליצירת מרכז Microsoft Foundry.  
-2. כאשר הפרויקט שלך נוצר, סגור כל טיפים שמופיעים ועיין בדף הפרויקט בפורטל Microsoft Foundry, שיראה דומה לתמונה הבאה:  
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![פרויקט Microsoft Foundry](../../../translated_images/he/azure-ai-foundry.88d0c35298348c2f.webp)  
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## פריסת מודל  
+6. בחרו **Create** כדי לפתוח את סביבת הניסוי של הסוכן. בדקו ושמרו את הגדרת הסוכן, אם תתבקשו.
 
-1. בפאנל השמאלי של הפרויקט שלך, בקטגוריית **הנכסים שלי**, בחר בדף **מודלים + נקודות קצה**.  
-2. בדף **מודלים + נקודות קצה**, בכרטיסיית **פריסות מודלים**, בתפריט **+ פריסת מודל**, בחר **פריסת מודל בסיסי**.  
-3. חפש את המודל `gpt-5-mini` ברשימה, ואז בחר ואשר אותו.  
+## בדיקת שיחה מרובת פניות
 
-    > **הערה**: הקטנת TPM עוזרת למנוע שימוש יתר במכסת השימוש הזמינה במנוי שבו אתה משתמש.  
+1. שאלו: `What time does Northstar 204 depart?`
+2. שאלו שאלת המשך: `Which cities does it connect?`
+3. ודאו שהסוכן משיב על סמך ההנחיות הבדיוניות ומבין את שאלת ההמשך באותה שיחה.
 
-    ![מודל הופשר](../../../translated_images/he/model-deployment.3749c53fb81e18fd.webp)  
+לסוכן אין נתוני טיסות בזמן אמת. התשובות שלו מדגימות את אופן הפעולה של סוכן הנחיות שמבוסס על הוראות; הן אינן מידע על נסיעות.
 
-## יצירת סוכן  
+## התנסות בתצוגה המקדימה של סביבת ההרצה של Microsoft Copilot
 
-כעת כשפרסת מודל, תוכל ליצור סוכן. סוכן הוא מודל שיחה מבוסס בינה מלאכותית שניתן להשתמש בו לתקשורת עם המשתמשים.  
+סביבת ההרצה של Microsoft Copilot היא סביבת הרצה אופציונלית עבור **סוכן הנחיות חדש**, ולא סוג סוכן נפרד. כדי לנסות אותה בפורטל, צרו סוכן הנחיות נוסף ובחרו **Use the Microsoft Copilot harness** במהלך היצירה. בתצוגה המקדימה הנוכחית אי אפשר להעביר סוכן קיים לסביבת הרצה זו.
 
-1. בפאנל השמאלי של הפרויקט שלך, בקטגוריית **בנה והתאמה אישית**, בחר בדף **סוכנים**.  
-2. לחץ על **+ צור סוכן** כדי ליצור סוכן חדש. בתיבת הדו-שיח **הגדרת סוכן**:  
-    - הזן שם לסוכן, כמו `FlightAgent`.  
-    - ודא שהפריסה של המודל `gpt-5-mini` שיצרת קודם נבחרה.  
-    - הגדר את **ההוראות** בהתאם להנחיות שברצונך שהסוכן יעקוב אחריהן. הנה דוגמה:  
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+הפרויקט חייב להיות באזור נתמך ולכלול מודל שתומך בהסקה ובקריאה לכלים. התצוגה המקדימה מפעילה כברירת מחדל כלי סביבת עבודה מבודדת, בכפוף למדיניות השירות והארגון. בדקו עם נתונים בדיוניים, עיינו במגבלות התצוגה המקדימה ב-[מדריך סביבת ההרצה של Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), ואל תשתמשו בתצוגה המקדימה לעומסי עבודה של ייצור.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+למסלול SDK, עיינו ב-[דוגמה להרצת סוכן הנחיות](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). היא יוצרת סוכן בעל שם ייחודי, מפעילה אותו דרך נקודת קצה של Responses המוגדרת לסוכן, ומסירה את השיחה ואת הסוכן.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]  
-> עבור הנחיית פרומפט מפורטת, תוכל לעיין ב-[מאגר זה](https://github.com/ShivamGoyal03/RoamMind) למידע נוסף.  
-    
-> בנוסף, ניתן להוסיף **בסיס ידע** ו**פעולות** כדי לשפר את יכולות הסוכן לספק מידע נוסף ולבצע משימות אוטומטיות המבוססות על בקשות משתמש. לתרגיל זה תוכל לדלג על שלבים אלו.  
-    
-![הגדרת סוכן](../../../translated_images/he/agent-setup.9bbb8755bf5df672.webp)  
+## בחירת סוכן מתארח כשנדרש לכם קוד משלכם
 
-3. כדי ליצור סוכן עם מספר בינה מלאכותית, פשוט לחץ על **סוכן חדש**. הסוכן שנוצר יוצג אז בדף הסוכנים.  
+סוכן מתארח הוא מסלול פריסה שונה: אתם מספקים את קוד היישום ואת המסגרת, ו-Foundry מפעיל את השירות שנוצר. הפריסה דורשת הרשאות פרויקט נוספות והגדרת שירות; הגדרה של סוכן הנחיות או `ResponsesHostServer` מקומי לבדם אינם פורסים קוד.
 
+פעלו לפי [המדריך המהיר הנוכחי לסוכן מתארח](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ולפי [דוגמת Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). התיעוד מפרט הרשאות פרויקט, דרישות מוקדמות למודל ולמעקב, פריסה, הפעלה וניקוי. להבדל בין סוכני מסגרת מקומיים לסוכנים שנפרסו, עיינו ב-[שיעור 16](../16-deploying-scalable-agents/README.md).
 
-## בדיקת הסוכן  
+## ניקוי
 
-לאחר יצירת הסוכן, תוכל לבדוק כיצד הוא מגיב לשאילתות משתמשים במחולל הפורטל Microsoft Foundry.  
+מחקו רק את סוכן ההדגמה שיצרתם אם אינכם זקוקים לו עוד. השאירו את הפרויקט המשותף ואת פריסת המודל אם שיעורים אחרים או לומדים אחרים משתמשים בהם. דוגמת סביבת ההרצה של SDK מסירה אוטומטית את הגרסה ואת השיחה שיצרה.
 
-1. בראש הפאנל **הגדרה** של הסוכן, בחר ב**נסה במגרש המשחקים**.  
-2. בפאנל **מגרש המשחקים** תוכל לתקשר עם הסוכן על ידי הקלדת שאילתות בחלון הצ’אט. לדוגמה, תוכל לבקש מהסוכן לחפש טיסות מסיאטל לניו יורק בתאריך 28.  
+## קריאה נוספת
 
-    > **הערה**: ייתכן שהסוכן לא יספק תגובות מדויקות, מאחר שבתרגיל זה לא נעשה שימוש בנתונים בזמן אמת. המטרה היא לבדוק את יכולת הסוכן להבין ולהגיב לבקשות המשתמש על פי ההוראות שניתנו.  
-
-    ![מגרש משחקים של סוכן](../../../translated_images/he/agent-playground.dc146586de715010.webp)  
-
-3. לאחר בדיקת הסוכן, תוכל להמשיך להתאים אותו על ידי הוספת כוונות, נתוני אימון ופעולות נוספות כדי לשפר את יכולותיו.  
-
-## ניקוי משאבים  
-
-לאחר שסיימת לבדוק את הסוכן, תוכל למחוק אותו כדי למנוע עלויות נוספות.  
-1. פתח את [פורטל Azure](https://portal.azure.com) וצפה בתוכן קבוצת המשאבים שבה פרסת את משאבי המרכז שהשתמשת בהם בתרגיל זה.  
-2. בסרגל הכלים, בחר **מחק קבוצת משאבים**.  
-3. הזן את שם קבוצת המשאבים ואשר את רצונך למחוק אותה.  
-
-## משאבים  
-
-- [תיעוד Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)  
-- [פורטל Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)  
-- [התחלה עם Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)  
-- [יסודות סוכני בינה מלאכותית ב-Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)  
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)  
+- [יצירת סוכן הנחיות](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [סוכני הנחיות ב-Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [שימוש בסביבת ההרצה של Microsoft Copilot עם סוכני הנחיות (תצוגה מקדימה)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [פריסת סוכן מתארח](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [בקרת גישה מבוססת תפקידים של Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

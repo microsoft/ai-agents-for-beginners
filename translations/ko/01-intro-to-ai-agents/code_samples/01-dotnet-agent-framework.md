@@ -1,72 +1,74 @@
-# 🌍 Microsoft Agent Framework (.NET)을 활용한 AI 여행 에이전트
+# 🌍 Microsoft Agent Framework를 활용한 AI 여행 에이전트 (.NET)
 
 ## 📋 시나리오 개요
 
-이 예제는 .NET용 Microsoft Agent Framework를 사용하여 지능형 여행 계획 에이전트를 구축하는 방법을 보여줍니다. 이 에이전트는 전 세계의 랜덤 목적지에 대해 개인화된 당일 여행 일정을 자동으로 생성할 수 있습니다.
+이 예제에서는 .NET용 Microsoft Agent Framework를 사용해 지능형 여행 계획 에이전트를 만드는 방법을 보여 줍니다. 에이전트는 전 세계의 무작위 여행지를 골라 개인별 맞춤 당일 여행 일정을 자동으로 생성할 수 있습니다.
 
 ### 주요 기능:
 
-- 🎲 **랜덤 목적지 선택**: 맞춤형 도구를 사용하여 휴가지 선택
-- 🗺️ **지능형 여행 계획**: 상세한 일별 여행 일정 생성
-- 🔄 **실시간 스트리밍**: 즉시 및 스트리밍 응답 모두 지원
-- 🛠️ **커스텀 도구 통합**: 에이전트 기능 확장 방법 시연
+- 🎲 **무작위 여행지 선택**: 사용자 지정 도구를 사용해 휴가지 선택
+- 🗺️ **지능형 여행 계획**: 날짜별 상세 일정 생성
+- 🔄 **실시간 스트리밍**: 즉시 응답과 스트리밍 응답 모두 지원
+- 🛠️ **사용자 지정 도구 통합**: 에이전트 기능을 확장하는 방법을 보여 줌
 
 ## 🔧 기술 아키텍처
 
 ### 핵심 기술
 
-- **Microsoft Agent Framework**: AI 에이전트 개발을 위한 최신 .NET 구현체
-- **Azure OpenAI (Responses API)**: 모델 추론에 Azure OpenAI Responses API 사용
-- **Azure Identity**: `AzureCliCredential`(`az login`)를 통한 안전한 로그인
-- **보안 구성**: 환경 기반 엔드포인트 관리
+- **Microsoft Agent Framework**: AI 에이전트 개발을 위한 최신 .NET 구현
+- **Microsoft Foundry (Responses API)**: 모델 추론에 Microsoft Foundry Responses API 사용
+- **Azure Identity**: 다음을 통한 보안 로그인 `AzureCliCredential` (`az login`)
+- **안전한 구성**: 환경 기반 엔드포인트 관리
 
-### 주요 구성 요소
+### 핵심 구성 요소
 
-1. **AIAgent**: 대화 흐름을 관리하는 주요 에이전트 관리자
-2. **커스텀 도구**: 에이전트가 사용할 수 있는 `GetRandomDestination()` 함수
-3. **Responses 클라이언트**: Azure OpenAI Responses 기반 대화 인터페이스
+1. **AIAgent**: 대화 흐름을 처리하는 기본 에이전트 오케스트레이터
+2. **사용자 지정 도구**: `GetRandomDestination()` 에이전트에서 사용할 수 있는 함수
+3. **Responses 클라이언트**: Microsoft Foundry Responses 기반 대화 인터페이스
 4. **스트리밍 지원**: 실시간 응답 생성 기능
 
 ### 통합 패턴
 
 ```mermaid
 graph LR
-    A[사용자 요청] --> B[AI 에이전트]
-    B --> C[Azure OpenAI (응답 API)]
-    B --> D[무작위 목적지 얻기 도구]
-    C --> E[여행 일정표]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
 ## 🚀 시작하기
 
-### 필요 조건
+이 샘플의 에이전트는 프로세스 내에서 실행됩니다. 모델 추론을 위해 프로젝트의 Responses API를 호출하며, Foundry에 등록된 에이전트 버전은 아닙니다. 버전이 고정된 SDK 패키지에서는 일부 Responses 및 도구 유형이 실험적임을 표시하며, 예제에서는 해당 진단을 명시적으로 허용합니다.
+
+### 필수 조건
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 이상
-- Azure OpenAI 리소스와 모델 배포가 포함된 [Azure 구독](https://azure.microsoft.com/free/)
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login`으로 로그인
+- 다음이 필요합니다: [Azure 구독](https://azure.microsoft.com/free/) Microsoft Foundry 프로젝트와 Responses를 지원하는 모델 배포가 포함된
+- 다음도 필요합니다: [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 에 로그인하세요 `az login`
 
 ### 필수 환경 변수
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# 그런 다음 AzureCliCredential이 토큰을 얻을 수 있도록 로그인하세요
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# 그런 다음 AzureCliCredential가 토큰을 가져올 수 있도록 로그인합니다
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### 샘플 코드
 
-코드를 실행하려면,
+코드 예제를 실행하려면
 
 ```bash
 # zsh/bash
@@ -74,100 +76,25 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-또는 dotnet CLI를 사용하여:
+또는 dotnet CLI를 사용하려면:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-전체 코드는 [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs)를 참조하세요.
+전체 코드는 [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) 를 참조하세요.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 핵심 요점
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
+1. **에이전트 아키텍처**: Microsoft Agent Framework는 .NET에서 AI 에이전트를 구축할 때 깔끔하고 형식 안전한 접근 방식을 제공합니다.
+2. **도구 통합**: 다음으로 데코레이션된 함수 `[Description]` 특성을 사용하면 에이전트에서 도구로 사용할 수 있습니다.
+3. **구성 관리**: 환경 변수와 안전한 자격 증명 처리는 .NET 모범 사례를 따릅니다.
+4. **Microsoft Foundry Responses API**: 에이전트는 Azure.AI.Projects SDK를 통해 Microsoft Foundry Responses API를 사용합니다.
 
-using System.ComponentModel;
+## 🔗 추가 리소스
 
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 주요 시사점
-
-1. **에이전트 아키텍처**: Microsoft Agent Framework는 .NET에서 AI 에이전트를 구축할 수 있는 깔끔하고 타입 안전한 접근법을 제공합니다.
-2. **도구 통합**: `[Description]` 특성이 지정된 함수는 에이전트가 사용할 수 있는 도구가 됩니다.
-3. **구성 관리**: 환경 변수와 안전한 자격 증명 처리는 .NET 최선 사례를 따릅니다.
-4. **Azure OpenAI Responses API**: 에이전트는 Azure.AI.OpenAI SDK를 통해 Azure OpenAI Responses API를 사용합니다.
-
-## 🔗 추가 자료
-
-- [Microsoft Agent Framework 문서](https://learn.microsoft.com/agent-framework)
-- [Microsoft Foundry의 Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Microsoft Agent Framework 설명서](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
 - [.NET 단일 파일 앱](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 

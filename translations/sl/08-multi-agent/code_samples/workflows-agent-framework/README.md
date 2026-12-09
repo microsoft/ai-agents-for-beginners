@@ -1,66 +1,70 @@
-# Izgradnja večagentnih aplikacij z Microsoft Agent Framework Workflow
+# Izdelava aplikacij z več agenti z Microsoft Agent Framework Workflow
 
-Ta vodič vas bo popeljal skozi razumevanje in izgradnjo večagentnih aplikacij z uporabo Microsoft Agent Framework. Raziščemo osnovne koncepte večagentnih sistemov, se poglobimo v arhitekturo komponent Workflow tega ogrodja in predstavimo praktične primere v Pythonu in .NET za različne vzorce workflowa.
+V tej vadnici boste spoznali in izdelali aplikacije z več agenti z uporabo Microsoft Agent Framework. Raziskali bomo temeljne koncepte sistemov z več agenti, podrobneje spoznali arhitekturo komponente Workflow ter si ogledali praktične primere različnih vzorcev poteka dela v Pythonu in .NET.
 
-## 1\. Razumevanje večagentnih sistemov
+### Predpogoji za Microsoft Foundry za pogojni potek dela
 
-AI agent je sistem, ki presega zmogljivosti običajnega velikega jezikovnega modela (LLM). Lahko zaznava svoje okolje, sprejema odločitve in izvaja dejanja za doseganje specifičnih ciljev. Večagentni sistem vključuje več teh agentov, ki sodelujejo pri reševanju problema, ki bi bil za enega samega agenta težaven ali nemogoč.
+Pogojni potek dela iz lekcije 8 zahteva projekt Foundry z uvedbo, ki podpira Responses API, strukturirani izhod in vgrajena orodja v vzorcu. Zahteva tudi plačljiv **Grounding with Bing Search** vir, povezan s projektom. Prijavljena identiteta potrebuje vlogo **Foundry User** v projektu in dovoljenje za uporabo povezave Bing. Za ustvarjanje ali spreminjanje povezave prosite skrbnika projekta z vlogo **Foundry Project Manager** . Upoštevajte navodila v razdelku [Nastavitev tečaja](../../../00-course-setup/README.md) za prijavo v Azure in nastavitev povezave.
 
-### Pogoste scenarije uporabe
+## 1\. Razumevanje sistemov z več agenti
 
-  * **Reševanje kompleksnih problemov**: Razdelitev velike naloge (npr. načrtovanje dogodka za celotno podjetje) na manjše podnaloge, ki jih obvladujejo specializirani agenti (npr. agent za proračun, agent za logistiko, agent za marketing).
-  * **Virtualni pomočniki**: Glavni agent-pomočnik delegira naloge, kot so načrtovanje, raziskave in rezervacije, drugim specializiranim agentom.
-  * **Samodejna ustvaritev vsebin**: Workflow, kjer en agent oblikuje vsebino, drugi jo pregleda zaradi točnosti in tona, tretji pa jo objavi.
+Agent UI je sistem, ki presega zmožnosti običajnega velikega jezikovnega modela (LLM). Zaznava lahko svoje okolje, sprejema odločitve in izvaja dejanja za doseganje določenih ciljev. Sistem z več agenti vključuje več agentov, ki sodelujejo pri reševanju problema, ki bi ga en sam agent težko ali sploh ne bi mogel rešiti.
 
-### Vzorci večagentnih sistemov
+### Pogosti scenariji uporabe
 
-Večagentni sistemi so lahko organizirani v več vzorcev, ki določajo, kako medsebojno delujejo:
+  * **Reševanje zapletenih problemov**: Razčlenitev obsežnega opravila ((npr. načrtovanje dogodka za celotno podjetje)) na manjša podopravila, ki jih izvajajo specializirani agenti ((npr. agent za proračun, agent za logistiko, agent za trženje)).
+  * **Navidezni pomočniki**: Glavni agent pomočnika, ki druga specializirana agenta pooblasti za opravila, kot so načrtovanje terminov, raziskovanje in rezervacije.
+  * **Samodejno ustvarjanje vsebine**: Potek dela, v katerem en agent pripravi osnutek vsebine, drugi preveri njegovo točnost in ton, tretji pa ga objavi.
 
-  * **Zaporedni**: Agenti delajo v predhodno določenem vrstnem redu, kot na tekočem traku. Izhod enega agenta postane vhod za naslednjega.
-  * **Vzporedni**: Agenti delajo vzporedno na različnih delih naloge, na koncu pa se njihovi rezultati združijo.
-  * **Pogojni**: Workflow sledi različnim potezam na podlagi izhoda agenta, podobno kot stavek če-potem-drugače.
+### Vzorci sistemov z več agenti
 
-## 2\. Arhitektura Microsoft Agent Framework Workflow
+Sisteme z več agenti lahko organiziramo po več vzorcih, ki določajo, kako agenti medsebojno delujejo:
 
-Workflow sistem v Agent Frameworku je napreden orkestracijski mehanizem, zasnovan za upravljanje kompleksnih interakcij med več agenti. Zgrajen je na arhitekturi, osnovani na grafu, ki uporablja [Pregel-style execution model](https://kowshik.github.io/JPregel/pregel_paper.pdf), kjer se procesiranje izvaja v sinhroniziranih korakih, imenovanih "superkoraki."
+  * **Zaporedni**: Agenti delujejo v vnaprej določenem vrstnem redu, kot na tekočem traku. Izhod enega agenta postane vhod za naslednjega.
+  * **Sočasni**: Agenti vzporedno obravnavajo različne dele opravila, njihovi rezultati pa se na koncu združijo.
+  * **Pogojni**: Potek dela sledi različnim potem glede na izhod agenta, podobno kot pri stavku if-then-else.
+
+## 2\. Arhitektura poteka dela v Microsoft Agent Framework
+
+Sistem poteka dela v Agent Framework je napreden mehanizem za orkestracijo, namenjen upravljanju zapletenih interakcij med več agenti. Zasnovan je na arhitekturi na podlagi grafa, ki uporablja [izvedbeni model v slogu Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), pri katerem obdelava poteka v usklajenih korakih, imenovanih »superkoraki«.
 
 ### Osnovne komponente
 
-Arhitektura je sestavljena iz treh glavnih delov:
+Arhitekturo sestavljajo trije glavni deli:
 
-1.  **Izvajalci (Executors)**: To so osnovne enote procesiranja. V naših primerih je `Agent` tip izvajalca. Vsak izvajalec lahko ima več upravljavcev sporočil, ki se samodejno kličejo glede na vrsto prejetega sporočila.
-2.  **Povezave (Edges)**: Opredeljujejo pot, po kateri sporočila potujejo med izvajalci. Povezave lahko imajo pogoje, ki omogočajo dinamično usmerjanje informacij skozi graf workflowa.
-3.  **Workflow**: Ta komponenta orkestrira celoten proces, upravlja izvajalce, povezave in celoten potek izvajanja. Zagotavlja, da se sporočila obdelujejo v pravilnem vrstnem redu in pretaka dogodke za opazovanje.
+1.  **Izvajalniki**: To so osnovne enote za obdelavo. V naših primerih je `Agent` vrsta izvajalnika. Vsak izvajalnik ima lahko več obravnavalnikov sporočil, ki se samodejno prikličejo glede na vrsto prejetega sporočila.
+2.  **Povezave**: Določajo pot, po kateri sporočila potujejo med izvajalniki. Povezave imajo lahko pogoje, ki omogočajo dinamično usmerjanje informacij po grafu poteka dela.
+3.  **Potek dela**: Ta komponenta orkestrira celoten postopek ter upravlja izvajalnike, povezave in celotni potek izvajanja. Zagotavlja pravilni vrstni red obdelave sporočil in pretaka dogodke za spremljanje delovanja.
 
-*Diagram, ki prikazuje osnovne komponente workflow sistema.*
+*Diagram osnovnih komponent sistema poteka dela.*
 
-Ta struktura omogoča gradnjo robustnih in skalabilnih aplikacij z uporabo osnovnih vzorcev, kot so zaporedne verige, fan-out/fan-in za vzporedno procesiranje in preklopna logika za pogojne poti.
+Ta struktura omogoča izdelavo zanesljivih in prilagodljivih aplikacij z uporabo temeljnih vzorcev, kot so zaporedne verige, razpošiljanje/in zbiranje za vzporedno obdelavo ter logika switch-case za pogojne poteke.
 
 ## 3\. Praktični primeri in analiza kode
 
-Sedaj si oglejmo, kako implementirati različne vzorce workflowa z uporabo ogrodja. Ogledali si bomo primere kode v Pythonu in .NET.
+Zdaj si oglejmo, kako s tem ogrodjem implementirati različne vzorce poteka dela. Za vsak primer bomo pregledali kodo v Pythonu in .NET.
 
-### Primer 1: Osnovni zaporedni workflow
+### Primer 1: Osnovni zaporedni potek dela
 
-To je najpreprostejši vzorec, kjer se izhod enega agenta neposredno predaja drugemu. Naš primer vključuje hotelskega agenta `FrontDesk`, ki poda priporočilo za potovanje, ki ga nato pregleda agent `Concierge`.
+To je najpreprostejši vzorec, pri katerem se izhod enega agenta neposredno posreduje drugemu. V našem scenariju hotelski `FrontDesk` agent poda priporočilo za potovanje, ki ga nato pregleda agent `Concierge` .
 
-*Diagram osnovnega workflowa FrontDesk -\> Concierge.*
+*Diagram osnovnega poteka dela med recepcijo in\> vratarjem.*
 
-#### Ozadje primera
+#### Ozadje scenarija
 
-Potnik zaprosi za priporočilo v Parizu.
+Popotnik prosi za priporočilo v Parizu.
 
-1.  Agent `FrontDesk`, zasnovan za jedrnatost, predlaga obisk muzeja Louvre.
-2.  Agent `Concierge`, ki ceni pristne izkušnje, prejme to priporočilo. Pregleda ga in da povratno informacijo, predlagajoč bolj lokalno, manj turistično alternativo.
+1.  Agent `FrontDesk` predlaga obisk muzeja Louvre; zasnovan je tako, da odgovarja na kratko.
+2.  Agent `Concierge` , ki daje prednost pristnim doživetjem, prejme predlog. Pregleda priporočilo in poda povratne informacije ter predlaga bolj lokalno, manj turistično možnost.
 
 #### Analiza implementacije v Pythonu
 
-V Python primeru najprej definiramo in ustvarimo dva agenta, vsak s specifičnimi navodili.
+V primeru v Pythonu najprej določimo in ustvarimo oba agenta, vsakega s posebnimi navodili.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# Določite vloge agentov in navodila
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
@@ -71,7 +75,7 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# Ustvarite primere agentov
+# Create agent instances
 reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
@@ -83,29 +87,29 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Nato se uporabi `WorkflowBuilder` za izgradnjo grafa. `front_desk_agent` je nastavljen kot izhodišče, ustvarjena pa je povezava, ki njegov izhod poveže z `reviewer_agent`.
+Nato se `WorkflowBuilder` uporabi za izdelavo grafa. Kot začetna točka je določen `front_desk_agent` , nato pa je ustvarjena povezava, ki poveže njegov izhod z `reviewer_agent`.
 
 ```python
-# 01.python-agent-framework-potek-dela-ghmodel-osnovno.ipynb
+# 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-Na koncu se workflow izvede z začetnim uporabniškim pozivom.
+Na koncu se potek dela izvede z začetnim pozivom uporabnika.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# run izvede potek dela; get_outputs() vrne rezultat izvajalca izhoda.
+# run executes the workflow; get_outputs() returns the output executor's result.
 events = await workflow.run('I would like to go to Paris.')
 outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Analiza implementacije v .NET (C#)
+#### .NET (C\#) — analiza implementacije
 
-Implementacija v .NET sledi zelo podobni logiki. Najprej se definirajo konstante za imena agentov in navodila.
+Implementacija v .NET sledi zelo podobni logiki. Najprej določimo konstante za imena agentov in njihova navodila.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -115,19 +119,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Agenti se ustvarijo z uporabo `AzureOpenAIClient` (Responses API), nato pa `WorkflowBuilder` definira zaporedni potek z dodajanjem povezave iz `frontDeskAgent` do `reviewerAgent`.
+Agenti .NET uporabljajo isti odjemalec Responses, podprt z modelom iz projekta Microsoft Foundry. `WorkflowBuilder` usmeri priporočilo recepcije k pregledovalcu.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Workflow se nato izvaja z uporabnikovim sporočilom, rezultati pa se pretakajo nazaj.
+Potek dela se nato zažene s sporočilom uporabnika, rezultati pa se pretakajo nazaj.
 
-### Primer 2: Zaporedni workflow z več koraki
+### Primer 2: Večstopenjski zaporedni potek dela
 
-Ta vzorec razširja osnovni zaporedni potek, da vključuje več agentov. Primeren je za postopke, ki zahtevajo več stopenj izpopolnjevanja ali transformacije.
+Ta vzorec razširi osnovno zaporedje z dodatnimi agenti. Primeren je za postopke, ki zahtevajo več stopenj izboljšave ali preoblikovanja.
 
-#### Ozadje primera
+#### Ozadje scenarija
 
-Uporabnik poda sliko dnevne sobe in zaprosi za ponudbo pohištva.
+Uporabnik priloži sliko dnevne sobe in prosi za ponudbo pohištva.
 
-1.  **Prodajni agent**: Prepozna pohištvo na sliki in naredi seznam.
-2.  **Agent za cene**: Prevzame seznam in poda podrobno cenovno razčlenitev, vključno z izbirami v proračunu, srednjem razredu in premiumu.
-3.  **Agent za ponudbo**: Prejme cenjeni seznam in ga oblikuje v uradni dokument s ponudbo v Markdownu.
+1.  **Prodajni agent**: Prepozna kose pohištva na sliki in pripravi njihov seznam.
+2.  **Cenovni agent**: Na podlagi seznama pripravi podrobno razčlenitev cen, ki vključuje cenovno ugodne, srednje drage in vrhunske možnosti.
+3.  **Agent za ponudbe**: Prejme seznam s cenami in ga oblikuje v uradni dokument ponudbe v Markdownu.
 
-*Diagram workflowa Sales -\> Price -\> Quote.*
+*Diagram poteka dela Prodaja –\> Cena –\> Ponudba.*
 
 #### Analiza implementacije v Pythonu
 
-Definiramo tri agente, vsak s specializirano vlogo. Workflow se sestavi z uporabo `add_edge` za ustvarjanje verige: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Določeni so trije agenti, vsak s svojo specializirano vlogo. Potek dela je sestavljen z uporabo `add_edge` za izdelavo verige: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Ustvarite tri specializirane agente
+# Create three specialized agents
 sales_agent = chat_client.as_agent(...)
 price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
-# Zgradite zaporedni potek dela
+# Build the sequential workflow
 workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-Vhod je `ChatMessage`, ki vključuje tako besedilo kot URI slike. Ogrodje skrbi za prenašanje izhoda vsakega agenta naslednjemu v zaporedju, dokler se ne ustvari končna ponudba.
+Vhod je `ChatMessage` ki vsebuje besedilo in URI slike. Ogrodje posreduje izhod vsakega agenta naslednjemu v zaporedju, dokler ni ustvarjena končna ponudba.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# Uporabniško sporočilo vsebuje tako besedilo kot sliko
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,68 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# Zaženi potek dela
+# Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Analiza implementacije v .NET (C#)
+#### .NET (C\#) — analiza implementacije
 
-.NET primer se ujema s Python različico. Ustvarjeni so trije agenti (`salesagent`, `priceagent`, `quoteagent`). `WorkflowBuilder` jih zaporedno poveže.
+Primer v .NET posnema različico v Pythonu. Ustvarjeni so trije agenti (`salesAgent`, `priceAgent`, `quoteAgent`) . Zaporedno jih poveže `WorkflowBuilder` .
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-Uporabnikovo sporočilo vsebuje tako binarne podatke slike kot tekstovni poziv. Metoda `InProcessExecution.RunStreamingAsync` zažene workflow, končni izhod pa je zajet iz pretoka.
+Sporočilo uporabnika je sestavljeno iz podatkov slike (v obliki bajtov) in besedilnega poziva. Metoda `InProcessExecution.RunStreamingAsync` zažene potek dela, končni izhod pa se zajame iz toka.
 
-### Primer 3: Vzporedni workflow
+### Primer 3: Sočasni potek dela
 
-Ta vzorec se uporablja, ko se naloge lahko izvajajo vzporedno za prihranek časa. Vključuje "fan-out" k več agentom in "fan-in" za združevanje rezultatov.
+Ta vzorec uporabimo, kadar lahko opravila potekajo hkrati in tako prihranimo čas. Vključuje »razpošiljanje« več agentom in »zbiranje« rezultatov.
 
-#### Ozadje primera
+#### Ozadje scenarija
 
-Uporabnik zaprosi za načrtovanje poti v Seattle.
+Uporabnik prosi za načrtovanje potovanja v Seattle.
 
-1.  **Razporejevalec (Fan-Out)**: Uporabnikov zahtevek je poslan dvema agentoma hkrati.
-2.  **Raziskovalni agent**: Razišče atrakcije, vreme in ključne dejavnike za potovanje v Seattle decembra.
-3.  **Agent za načrtovanje**: Neodvisno ustvari podroben dnevni načrt potovanja.
-4.  **Združevalec (Fan-In)**: Izvide obeh agentov, raziskovalnega in načrtovalnega, zbere skupaj in jih predstavi kot končni rezultat.
+1.  **Razpošiljevalnik (Razpošiljanje)**: Zahteva uporabnika se hkrati pošlje dvema agentoma.
+2.  **Raziskovalni agent**: Razišče znamenitosti, vreme in ključne vidike potovanja v Seattle decembra.
+3.  **Agent za načrtovanje**: Samostojno pripravi podroben načrt potovanja po dnevih.
+4.  **Združevalnik (Zbiranje)**: Izhoda raziskovalca in načrtovalca se zbereta in skupaj predstavita kot končni rezultat.
 
-*Diagram vzporednega workflowa Raziskovalec in Načrtovalec.*
+*Diagram sočasnega poteka dela z raziskovalcem in načrtovalcem.*
 
 #### Analiza implementacije v Pythonu
 
-`ConcurrentBuilder` poenostavi ustvarjanje tega vzorca. Preprosto navedete sodelujoče agente in builder samodejno ustvari potrebno logiko fan-out in fan-in.
+Beležnica uporablja `InputDispatcher` izvajalnik za pošiljanje iste zahteve obema agentoma. `WorkflowBuilder` Nato to sporočilo razpošlje in oba agenta določi kot izhodna izvajalnika:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder upravlja logiko razvejanja/združevanja
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Zaženi potek dela
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-Ogrodje zagotovi, da se `research_agent` in `plan_agent` izvajata vzporedno, njihove končne izhode pa zbere v seznam.
+Oba agenta neodvisno prejmeta izvirno zahtevo. Načrtovalec na njeni podlagi pripravi načrt potovanja; v tem grafu ne more uporabiti odgovora raziskovalca. Izhodne dogodke poteka dela pretakajte tako, da vsak odgovor označite z njegovim `event.executor_id`; vrstni red dokončanja se lahko razlikuje, zato odgovorov ne označujte glede na njihov položaj.
 
-#### Analiza implementacije v .NET (C#)
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-V .NET je ta vzorec potrebno bolj eksplicitno definirati. Ustvarjeni so po meri izvajalci (`ConcurrentStartExecutor` in `ConcurrentAggregationExecutor`) za upravljanje fan-out in fan-in logike.
+Če mora načrtovalec uporabiti ugotovitve raziskovalca, namesto razpošiljanja uporabite zaporedno povezavo:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+Zaporedni graf posreduje izhod raziskovalca načrtovalcu, preden se ta zažene. Vzorec si oglejte v [primeru zaporednega poteka dela](#case-2-multi-step-sequential-workflow) .
+
+#### .NET (C\#) — analiza implementacije
+
+V .NET ta vzorec zahteva izrecnejšo definicijo. Ustvarita se izvajalnika po meri (`ConcurrentStartExecutor` in `ConcurrentAggregationExecutor`) za obravnavo logike razpošiljanja in zbiranja.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -251,7 +278,7 @@ V .NET je ta vzorec potrebno bolj eksplicitno definirati. Ustvarjeni so po meri 
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,57 +304,57 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-Nato `WorkflowBuilder` uporabi `AddFanOutEdge` in `AddFanInEdge` za sestavo grafa s temi prilagojenimi izvajalci in agenti.
+Nato `WorkflowBuilder` uporabi `AddFanOutEdge` in `AddFanInBarrierEdge` za izdelavo grafa s tema izvajalnikoma po meri in agentoma.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### Primer 4: Pogojni workflow
+### Primer 4: Pogojni potek dela
 
-Pogojni workflow uvaja vejno logiko, ki sistemu omogoča, da izbere različne poti na podlagi vmesnih rezultatov.
+Pogojni poteki dela uvedejo razvejano logiko, ki sistemu omogoča izbiranje različnih poti na podlagi vmesnih rezultatov.
 
-#### Ozadje primera
+#### Ozadje scenarija
 
-Ta workflow avtomatizira ustvarjanje in objavo tehničnega vodiča.
+Ta potek dela avtomatizira ustvarjanje in objavo tehnične vadnice.
 
-1.  **Evangelist-Agent**: Napiše osnutek vodiča glede na dane smernice in URL-je.
-2.  **ContentReviewer-Agent**: Pregleda osnutek. Preveri, ali je število besed večje od 200.
+1.  **Agent za tehnično evangelizacijo**: Na podlagi podane zasnove in URL-jev napiše osnutek vadnice.
+2.  **Agent za pregled vsebine**: Pregleda osnutek in preveri, ali vsebuje več kot 200 besed.
 3.  **Pogojna veja**:
-      * **Če je odobreno (`Da`)**: Workflow nadaljuje do `Publisher-Agent`.
-      * **Če je zavrnjeno (`Ne`)**: Workflow se ustavi in izpiše razlog zavrnitve.
-4.  **Publisher-Agent**: Če je osnutek odobren, ta agent shrani vsebino v Markdown datoteko.
+      * **Če je odobreno (`Yes`)**: Potek dela nadaljuje do `Publisher-Agent`.
+      * **Če je zavrnjeno (`No`)**: Potek dela se ustavi in poda razlog za zavrnitev.
+4.  **Agent za objavo**: Če je osnutek odobren, ta agent shrani vsebino v datoteko Markdown.
 
 #### Analiza implementacije v Pythonu
 
-Ta primer uporablja prilagojeno funkcijo `select_targets` za implementacijo pogojne logike. Funkcija se posreduje v `add_multi_selection_edge_group` in usmerja workflow na podlagi polja `review_result` v izhodu recenzenta.
+Ta primer uporablja funkcijo po meri, `select_targets`za implementacijo pogojne logike. Ta funkcija se posreduje `add_multi_selection_edge_group` in usmerja potek dela glede na polje `review_result` iz izhoda pregledovalca.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# Ta funkcija določi naslednji korak glede na rezultat pregleda
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # Če je odobreno, nadaljuj z izvajalcem 'save_draft'
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # Če je zavrnjeno, nadaljuj z izvajalcem 'handle_review', da poročaš o neuspehu
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# Graditelj poteka dela uporablja izbirno funkcijo za usmerjanje
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # Večkratna izbira robu implementira pogojno logiko
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -338,34 +365,31 @@ workflow = (
 )
 ```
 
-Prilagojeni izvajalci, kot je `to_reviewer_result`, se uporabljajo za razčlenitev JSON izhoda agentov in njegovo pretvorbo v močno tipizirane objekte, ki jih lahko funkcija za izbor pregleda.
+Za razčlenitev izhoda JSON agentov in pretvorbo v strogo tipizirane objekte, ki jih izbirna funkcija lahko preveri, se uporabljajo izvajalniki po meri, kot je `to_reviewer_result` .
 
-#### Analiza implementacije v .NET (C#)
+#### .NET (C\#) — analiza implementacije
 
-.NET različica uporablja podoben pristop s pogojevalno funkcijo. Definirana je `Func<object?, bool>`, ki preveri lastnost `Result` objekta `ReviewResult`.
+V .NET osnutek pripravi agent, ki uporablja povezavo Grounding with Bing Search v projektu. Strukturirani odgovor pregledovalca postane `ReviewResult`; tipizirani pogoji povezav izberejo založnika Code Interpreter ali obvestilo o popravku.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-Parameter `condition` metode `AddEdge` omogoča `WorkflowBuilderju`, da ustvari vejo poti. Workflow bo sledil povezavi do `publishExecutor` samo, če pogoj `GetCondition(expectedResult: "Yes")` vrne true. V nasprotnem primeru bo sledil poti do `sendReviewerExecutor`.
+Samo `Yes` doseže `publishExecutor`; `No` pošlje razlog in osnutek nazaj v popravek. Pregledovalni izvajalnik zavrne vse druge vrednosti.
 
-## Zaključek
+## Sklep
 
-Microsoft Agent Framework Workflow omogoča robustno in prilagodljivo osnovo za orkestracijo kompleksnih večagentnih sistemov. Z uporabo njegove arhitekture na osnovi grafov in osnovnih komponent lahko razvijalci načrtujejo in implementirajo zahtevne workflowe tako v Pythonu kot v .NET. Ne glede na to, ali vaša aplikacija zahteva preprosto zaporedno procesiranje, vzporedno izvajanje ali dinamično pogojno logiko, ogrodje ponuja orodja za izgradnjo zmogljivih, skalabilnih in tipno varnih AI-podprtih rešitev.
+Microsoft Agent Framework Workflow zagotavlja zanesljivo in prilagodljivo osnovo za orkestracijo zapletenih sistemov z več agenti. Z uporabo njegove arhitekture na podlagi grafov in osnovnih komponent lahko razvijalci načrtujejo in implementirajo napredne poteke dela v Pythonu in .NET. Ne glede na to, ali vaša aplikacija potrebuje preprosto zaporedno obdelavo, vzporedno izvajanje ali dinamično pogojno logiko, ogrodje ponuja orodja za izdelavo zmogljivih, prilagodljivih in tipsko varnih rešitev, ki jih poganja umetna inteligenca.
 
 ---
 

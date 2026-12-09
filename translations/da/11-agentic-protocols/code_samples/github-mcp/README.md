@@ -1,22 +1,35 @@
-# Github MCP Server Example
+# Eksempel på Github MCP-server
 
-## Description
+## Beskrivelse
 
-Dette var en demo oprettet til AI Agents Hackathonet afholdt gennem Microsoft Reactor.
+Dette var en demo, der blev oprettet til AI Agents Hackathon, som blev afholdt gennem Microsoft Reactor.
 
-Værktøjet bruges til at anbefale hackathonprojekter baseret på en brugers Github-repos.
-Dette gøres ved:
+Værktøjerne bruges til at anbefale hackathonprojekter baseret på en brugers Github-repositorier.
+Dette gøres ved at:
 
-1. **Github Agent** - Ved at bruge Github MCP Serveren til at hente repositories og information om disse repositories.
-2. **Hackathon Agent** - Tager data fra Github Agenten og finder på kreative hackathon-projektidéer baseret på projekterne, de sprog brugeren benytter, og projektsporene for AI Agents hackathonet.
-3. **Events Agent** - Baseret på Hackathon Agentens forslag anbefaler Events Agent relevante events fra AI Agent Hackathon-serien.
-## Running the code 
+1. **Github-agent** - Bruger Github MCP-serveren til at hente repositorier og oplysninger om dem.
+2. **Hackathon-agent** - Modtager data fra Github-agenten og finder på kreative idéer til hackathonprojekter baseret på projekterne, de sprog brugeren anvender, og projektsporene for AI Agents Hackathon.
+3. **Event-agent** - Baseret på hackathon-agentens forslag anbefaler event-agenten relevante events fra AI Agent Hackathon-serien.
+## Kørsel af koden 
 
-### Environment Variables
+### Installer afhængigheder
 
-Denne demo bruger Microsoft Agent Framework, Azure OpenAI Service, Github MCP Serveren og Azure AI Search.
+Denne valgfrie Chainlit-brugergrænseflade bruger Chainlits indbyggede MCP-integration. Chainlit
+2.12.0 kræver i øjeblikket `mcp<2`, mens kursets øvrige MCP-eksempler bruger
+MCP SDK 2.3.0. Kør denne demo i sit eget virtuelle miljø:
 
-Sørg for, at du har de korrekte miljøvariabler sat for at bruge disse værktøjer:
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### Miljøvariabler
+
+Denne demo bruger Microsoft Agent Framework, Azure OpenAI Service, Github MCP-serveren og Azure AI Search.
+
+Sørg for, at de korrekte miljøvariabler er angivet, så du kan bruge disse værktøjer:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -25,45 +38,45 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## Running the Chainlit Server
+## Kørsel af Chainlit-serveren
 
-For at oprette forbindelse til MCP-serveren bruger denne demo Chainlit som en chatgrænseflade. 
+For at oprette forbindelse til MCP-serveren bruger denne demo Chainlit som chatgrænseflade. 
 
-For at køre serveren skal du bruge følgende kommando i din terminal:
+Kør serveren med følgende kommando i din terminal:
 
 ```bash
 chainlit run app.py -w
 ```
 
-Dette burde starte din Chainlit-server på `localhost:8000` samt udfylde din Azure AI Search Index med indholdet fra `event-descriptions.md`. 
+Dette bør starte din Chainlit-server på `localhost:8000` og samtidig udfylde dit Azure AI Search-indeks med indholdet fra `event-descriptions.md`. 
 
-## Connecting to the MCP Server
+## Opret forbindelse til MCP-serveren
 
-For at oprette forbindelse til Github MCP Serveren skal du vælge "stik"-ikonet under chatboksen "Type your message here..":
+For at oprette forbindelse til Github MCP-serveren skal du vælge ikonet med "stikket" under chatfeltet "Skriv din besked her..":
 
-![MCP-forbindelse](../../../../../translated_images/da/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![MCP Connect](../../../../../translated_images/da/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Derfra kan du klikke på "Connect an MCP" for at tilføje kommandoen til at forbinde til Github MCP Serveren:
+Derfra kan du klikke på "Connect an MCP" for at tilføje kommandoen, der opretter forbindelse til Github MCP-serveren:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Erstat "[YOUR PERSONAL ACCESS TOKEN]" med dit faktiske Personal Access Token. 
+Erstat "[YOUR PERSONAL ACCESS TOKEN]" med dit faktiske personlige adgangstoken. 
 
-Efter tilslutning bør du se et (1) ved siden af stik-ikonet for at bekræfte, at det er forbundet. Hvis ikke, så prøv at genstarte chainlit-serveren med `chainlit run app.py -w`.
+Når du har oprettet forbindelse, bør du se et (1) ved siden af stikikonet som bekræftelse på, at forbindelsen er oprettet. Hvis ikke, kan du prøve at genstarte Chainlit-serveren med `chainlit run app.py -w`.
 
-## Using the Demo 
+## Brug af demoen 
 
-For at starte agentworkflowet med at anbefale hackathonprojekter kan du skrive en besked som for eksempel: 
+For at starte agentarbejdsgangen, der anbefaler hackathonprojekter, kan du skrive en besked som: 
 
-"Anbefal hackathonprojekter for Github-brugeren koreyspace"
+"Anbefal hackathonprojekter til Github-brugeren koreyspace"
 
-Router Agenten vil analysere din forespørgsel og afgøre, hvilken kombination af agenter (GitHub, Hackathon og Events) der er bedst egnet til at håndtere din forespørgsel. Agentene arbejder sammen for at give omfattende anbefalinger baseret på analyse af GitHub-repositories, idéudvikling til projekter og relevante teknologiske events.
+Router-agenten analyserer din anmodning og afgør, hvilken kombination af agenter (GitHub, Hackathon og Events) der er bedst egnet til at håndtere din forespørgsel. Agenterne arbejder sammen om at give omfattende anbefalinger baseret på analyse af GitHub-repositorier, idéudvikling til projekter og relevante teknologibegivenheder.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Ansvarsfraskrivelse:
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten Co-op Translator (https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, bedes du være opmærksom på, at automatiske oversættelser kan indeholde fejl eller unøjagtigheder. Det oprindelige dokument på originalsproget bør betragtes som den autoritative kilde. For kritiske oplysninger anbefales en professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå ved brug af denne oversættelse.
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -88,6 +88,8 @@ Imaginez que vous concevez un agent de voyage, voici comment vous pourriez pense
 
 ## Exemples de codes
 
+Utilisez la même connexion CLI, le même projet Foundry et le même déploiement de modèle que dans les leçons 01 et 02. En cas d’erreur d’identification, vérifiez le [locataire, l’abonnement et le rôle du projet](../00-course-setup/README.md#verify-your-setup) avant de changer de compte.
+
 - Python : [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET : [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 

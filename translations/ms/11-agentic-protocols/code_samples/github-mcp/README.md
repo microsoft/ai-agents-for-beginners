@@ -1,22 +1,35 @@
-# Contoh Pelayan Github MCP
+# Contoh Pelayan MCP Github
 
 ## Penerangan
 
-Ini adalah demo yang dibuat untuk AI Agents Hackathon yang dianjurkan melalui Microsoft Reactor.
+Ini ialah demo yang dicipta untuk Hackathon Ejen AI yang dianjurkan melalui Microsoft Reactor.
 
 Alat ini digunakan untuk mencadangkan projek hackathon berdasarkan repositori Github pengguna.
-Ini dilakukan dengan:
+Caranya:
 
-1. **Agen Github** - Menggunakan Pelayan Github MCP untuk mendapatkan repositori dan maklumat mengenai repositori tersebut.
-2. **Agen Hackathon** - Mengambil data dari Agen Github dan menghasilkan idea projek hackathon kreatif berdasarkan projek, bahasa yang digunakan oleh pengguna dan trek projek untuk hackathon AI Agents.
-3. **Agen Acara** - Berdasarkan cadangan agen hackathon, agen acara akan mencadangkan acara yang berkaitan dari siri AI Agent Hackathon.
-## Menjalankan kod
+1. **Ejen Github** - Menggunakan Pelayan MCP Github untuk mendapatkan repositori dan maklumat tentang repositori tersebut.
+2. **Ejen Hackathon** - Mengambil data daripada Ejen Github dan menghasilkan idea projek hackathon yang kreatif berdasarkan projek, bahasa yang digunakan oleh pengguna dan trek projek untuk hackathon Ejen AI.
+3. **Ejen Acara** - Berdasarkan cadangan ejen hackathon, ejen acara akan mengesyorkan acara yang berkaitan daripada siri Hackathon Ejen AI.
+## Menjalankan kod 
 
-### Pembolehubah Persekitaran
+### Memasang kebergantungan
 
-Demo ini menggunakan Microsoft Agent Framework, Azure OpenAI Service, Pelayan Github MCP dan Azure AI Search.
+UI Chainlit pilihan ini menggunakan integrasi MCP terbina dalam Chainlit. Chainlit
+2.12.0 pada masa ini memerlukan `mcp<2`, manakala sampel MCP kursus yang lain menggunakan
+MCP SDK 2.3.0. Jalankan demo ini dalam persekitaran maya tersendiri:
 
-Pastikan anda telah menetapkan pembolehubah persekitaran yang betul untuk menggunakan alat ini:
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### Pemboleh Ubah Persekitaran
+
+Demo ini menggunakan Microsoft Agent Framework, Azure OpenAI Service, Pelayan MCP Github dan Azure AI Search.
+
+Pastikan anda telah menetapkan pemboleh ubah persekitaran yang betul untuk menggunakan alat ini:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -27,43 +40,43 @@ AZURE_SEARCH_API_KEY=""
 
 ## Menjalankan Pelayan Chainlit
 
-Untuk berhubung dengan pelayan MCP, demo ini menggunakan Chainlit sebagai antara muka sembang.
+Untuk menyambung ke pelayan MCP, demo ini menggunakan Chainlit sebagai antara muka sembang. 
 
-Untuk menjalankan pelayan, gunakan arahan berikut dalam terminal anda:
+Untuk menjalankan pelayan, gunakan perintah berikut dalam terminal anda:
 
 ```bash
 chainlit run app.py -w
 ```
 
-Ini akan memulakan pelayan Chainlit anda pada `localhost:8000` serta mengisi Indeks Cari AI Azure anda dengan kandungan `event-descriptions.md`.
+Ini sepatutnya memulakan pelayan Chainlit anda pada `localhost:8000` serta mengisi Indeks Azure AI Search anda dengan kandungan `event-descriptions.md`. 
 
-## Berhubung dengan Pelayan MCP
+## Menyambung ke Pelayan MCP
 
-Untuk berhubung dengan Pelayan Github MCP, pilih ikon "plug" di bawah kotak sembang "Taip mesej anda di sini..":
+Untuk menyambung ke Pelayan MCP Github, pilih ikon "palam" di bawah kotak sembang "Taip mesej anda di sini..":
 
-![MCP Connect](../../../../../translated_images/ms/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![Sambungan MCP](../../../../../translated_images/ms/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Dari situ anda boleh klik pada "Connect an MCP" untuk menambah arahan untuk berhubung dengan Pelayan Github MCP:
+Dari situ, anda boleh mengklik "Sambungkan MCP" untuk menambah perintah bagi menyambung ke Pelayan MCP Github:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Gantikan "[YOUR PERSONAL ACCESS TOKEN]" dengan Token Akses Peribadi anda yang sebenar.
+Gantikan "[YOUR PERSONAL ACCESS TOKEN]" dengan Token Akses Peribadi sebenar anda. 
 
-Selepas berhubung, anda harus melihat (1) di sebelah ikon plug untuk mengesahkan ia telah berhubung. Jika tidak, cuba mulakan semula pelayan chainlit dengan `chainlit run app.py -w`.
+Selepas menyambung, anda sepatutnya melihat angka (1) di sebelah ikon palam untuk mengesahkan bahawa sambungan telah dibuat. Jika tidak, cuba mulakan semula pelayan chainlit dengan `chainlit run app.py -w`.
 
-## Menggunakan Demo
+## Menggunakan Demo 
 
-Untuk memulakan aliran kerja agen bagi mencadangkan projek hackathon, anda boleh menaip mesej seperti:
+Untuk memulakan aliran kerja ejen yang mengesyorkan projek hackathon, anda boleh menaip mesej seperti: 
 
-"Cadangkan projek hackathon untuk pengguna Github koreyspace"
+"Syorkan projek hackathon untuk pengguna Github koreyspace"
 
-Agen Router akan menganalisis permintaan anda dan menentukan kombinasi agen (GitHub, Hackathon, dan Acara) yang paling sesuai untuk mengendalikan pertanyaan anda. Agen-agen ini bekerjasama untuk memberikan cadangan menyeluruh berdasarkan analisis repositori GitHub, idea projek, dan acara teknologi yang berkaitan.
+Ejen Penghala akan menganalisis permintaan anda dan menentukan gabungan ejen (GitHub, Hackathon dan Acara) yang paling sesuai untuk mengendalikan pertanyaan anda. Ejen-ejen ini bekerjasama untuk memberikan cadangan menyeluruh berdasarkan analisis repositori GitHub, pencetusan idea projek dan acara teknologi yang berkaitan.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau tafsiran yang salah yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

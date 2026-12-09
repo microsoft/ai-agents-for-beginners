@@ -1,36 +1,37 @@
-# 🎯 Načrtovanje in vzorci načrtovanja z Azure OpenAI (Responses API) (.NET)
+# 🎯 Načrtovanje in oblikovalski vzorci z Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Cilji učenja
 
-Ta zvezek prikazuje načrte in vzorce načrtovanja na ravni podjetja za gradnjo inteligentnih agentov z uporabo Microsoft Agent Framework v .NET z Azure OpenAI (Responses API). Naučili se boste ustvarjati agente, ki lahko razdelijo kompleksne probleme, načrtujejo večstopenjske rešitve in izvajajo zapletene delovne tokove z uporabo funkcij .NET za podjetja.
+Ta zvezek prikazuje vzorce načrtovanja in oblikovanja za poslovno okolje pri gradnji inteligentnih agentov z ogrodjem Microsoft Agent Framework v .NET z Microsoft Foundry (Responses API). Naučili se boste ustvariti agente, ki lahko razčlenijo zapletene težave, načrtujejo večstopenjske rešitve in izvajajo izpopolnjene poteke dela s poslovnimi funkcijami okolja .NET.
 
 ## ⚙️ Pogoji in nastavitev
 
+Agenti v tem vzorcu se izvajajo v procesu. Za sklepanje modela kličejo projektni API Responses; v Foundryju niso registrirane različice agentov. Nekatere vrste Responses in orodij so v pripetih paketih SDK označene kot eksperimentalne; primeri se za te diagnostične funkcije izrecno odločijo.
+
 **Razvojno okolje:**
-- .NET 9.0 SDK ali novejši
-- Visual Studio 2022 ali VS Code z razširitvijo C#
-- Azure naročnina z virom Azure OpenAI in nameščeno modelno različico
+- .NET 10 SDK ali novejša različica
+- Visual Studio s podporo za .NET 10 ali VS Code z razširitvijo C#
+- Naročnina Azure s projektom Microsoft Foundry in uvedbo modela, ki podpira Responses
 - Azure CLI — prijavite se z `az login`
 
 **Zahtevane odvisnosti:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Konfiguracija okolja (.env datoteka):**
+**Konfiguracija okolja (datoteka .env):**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Zagon kode
 
-Ta lekcija vključuje implementacijo .NET Single File App. Za zagon:
+Ta lekcija vključuje izvedbo .NET Single File App. Za zagon:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -40,27 +41,27 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Ali uporabite ukaz dotnet run:
+Lahko pa uporabite ukaz dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## Implementacija kode
+## Izvedba kode
 
-Celotna implementacija je na voljo v `07-dotnet-agent-framework.cs`, ki prikazuje:
+Celotna izvedba je na voljo v `07-dotnet-agent-framework.cs` in prikazuje:
 
 - Nalaganje konfiguracije okolja z DotNetEnv
-- Konfiguracija Azure OpenAI odjemalca in ustvarjanje AI agenta z uporabo `GetChatClient().AsAIAgent()`
-- Definicija strukturiranih podatkovnih modelov (Plan in TravelPlan) z JSON serializacijo
-- Ustvarjanje AI agenta s strukturiranim izhodom preko JSON sheme
-- Izvajanje načrtovalnih zahtevkov z varnimi tipi odgovorov
+- Konfiguriranje odjemalca Microsoft Foundry in ustvarjanje agenta AI z uporabo `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Določanje strukturiranih podatkovnih modelov (Plan in TravelPlan) s serializacijo JSON
+- Ustvarjanje agenta AI s strukturiranim izhodom z uporabo sheme JSON
+- Izvajanje zahtev za načrtovanje z odzivi, varnimi glede na tip
 
-## Ključni pojmi
+## Ključni koncepti
 
-### Strukturirano načrtovanje z varnimi tipi modelov
+### Strukturirano načrtovanje z modeli, varnimi glede na tip
 
-Agent uporablja C# razrede za opredelitev strukture načrtovalnih izhodov:
+Agent uporablja razrede C# za določanje strukture izhodov načrtovanja:
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON shema za strukturirane izhode
+### Shema JSON za strukturirane izhode
 
-Agent je konfiguriran, da vrača odzive, ki ustrezajo TravelPlan shemi:
+Agent je konfiguriran tako, da vrača odzive, skladne s shemo TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Navodila za načrtovalnega agenta
+### Navodila za agenta za načrtovanje
 
-Načrtovalec prejme svoja navodila o usmerjanju prek `ChatOptions.Instructions` in jih uporablja za dodeljevanje podnalog spodaj naštetim agentom.
+Načrtovalec prejme navodila za usmerjanje prek `ChatOptions.Instructions` in jih uporabi za dodeljevanje podopravil spodaj navedenim agentom.
 
-- FlightBooking: za rezervacijo letov in dajanje informacij o letih
-- HotelBooking: za rezervacijo hotelov in dajanje informacij o hotelih
-- CarRental: za najem avtomobilov in dajanje informacij o najemu avtomobilov
-- ActivitiesBooking: za rezervacijo aktivnosti in dajanje informacij o aktivnostih
-- DestinationInfo: za zagotavljanje informacij o destinacijah
+- FlightBooking: za rezervacijo letov in podajanje informacij o letih
+- HotelBooking: za rezervacijo hotelov in podajanje informacij o hotelih
+- CarRental: za najem avtomobilov in podajanje informacij o najemu avtomobilov
+- ActivitiesBooking: za rezervacijo dejavnosti in podajanje informacij o dejavnostih
+- DestinationInfo: za podajanje informacij o destinacijah
 - DefaultAgent: za obravnavo splošnih zahtev
 
-## Pričakovani izhod
+## Pričakovani rezultat
 
-Ko zaženete agenta z zahtevo za načrtovanje potovanja, bo analiziral zahtevo in ustvaril strukturiran načrt s primernim dodeljevanjem nalog specializiranim agentom, oblikovan kot JSON, ki ustreza TravelPlan shemi.
+Ko agenta zaženete z zahtevo za načrtovanje potovanja, bo analiziral zahtevo in ustvaril strukturiran načrt z ustreznimi dodelitvami nalog specializiranim agentom, oblikovan kot JSON, skladen s shemo TravelPlan.
 
 ---
 

@@ -1,105 +1,64 @@
-# Vývoj služby Microsoft Foundry Agent
+# Vytvorenie agenta v Microsoft Foundry
 
-V tomto cvičení použijete nástroje služby Microsoft Foundry Agent Service v [Microsoft Foundry portáli](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) na vytvorenie agenta pre rezerváciu letov. Agent bude schopný komunikovať s používateľmi a poskytovať informácie o letoch.
+V tomto cvičení vytvoríte promptového agenta v projekte Microsoft Foundry a otestujete ho pomocou fiktívnych informácií o letoch. Foundry uloží verziu modelu, pokyny a nástroje a pri jeho vyvolaní spustí cyklus promptového agenta. Toto cvičenie sa nepripája k skutočnej leteckej spoločnosti ani nerezervuje lety.
 
-## Predpoklady
+## Požiadavky
 
-Na dokončenie tohto cvičenia potrebujete:
-1. Azure účet s aktívnym predplatným. [Vytvorte si účet zadarmo](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Potrebujete oprávnenia na vytvorenie Microsoft Foundry hubu alebo mať jeden vytvorený pre vás.
-    - Ak je vaša rola Prispievateľ alebo Vlastník, môžete postupovať podľa krokov v tomto návode.
+- Predplatné Azure a projekt Microsoft Foundry s nasadeným chatovacím modelom.
+- Rola **Foundry User** v projekte. Podľa pokynov v časti [Nastavenie kurzu](../00-course-setup/README.md) sa prihláste a overte si prístup.
+- Nasadenie modelu dostupné v oblasti vášho projektu. Volania modelu môžu byť spoplatnené.
 
-## Vytvorenie Microsoft Foundry hubu
+## Vytvorenie promptového agenta
 
-> **Poznámka:** Microsoft Foundry bol predtým známy ako Azure AI Studio.
+1. Otvorte [Microsoft Foundry](https://ai.azure.com) a vyberte svoj projekt.
+2. Na domovskej stránke projektu v časti **Vytvorenie agenta** vyberte **Vytvoriť agenta**.
+3. Zadajte jedinečný názov agenta, napríklad `flight-assistant-demo`.
+4. Vyberte nasadený model.
+5. Pridajte pokyny, napríklad:
 
-1. Postupujte podľa týchto pokynov z [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) blogového príspevku na vytvorenie Microsoft Foundry hubu.
-2. Keď je váš projekt vytvorený, zatvorte všetky zobrazené tipy a prejdite stránku projektu v Microsoft Foundry portáli, ktorá by mala vyzerať podobne ako na nasledujúcom obrázku:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/sk/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Nasadenie modelu
+6. Výberom možnosti **Vytvoriť** otvorte testovacie prostredie agenta. Ak sa zobrazí výzva, skontrolujte a uložte definíciu agenta.
 
-1. V ľavom paneli vášho projektu, v sekcii **My assets**, vyberte stránku **Models + endpoints**.
-2. Na stránke **Models + endpoints**, na záložke **Model deployments**, v menu **+ Deploy model** vyberte **Deploy base model**.
-3. Vyhľadajte model `gpt-5-mini` v zozname, potom ho vyberte a potvrďte.
+## Testovanie viacnásobnej konverzácie
 
-    > **Poznámka:** Zníženie TPM pomáha predísť nadmernému využívaniu kvóty dostupnej v predplatnom, ktoré používate.
+1. Opýtajte sa: `What time does Northstar 204 depart?`
+2. Položte doplňujúcu otázku: `Which cities does it connect?`
+3. Overte, či agent odpovedá na základe fiktívnych pokynov a rozumie doplňujúcej otázke v rámci tej istej konverzácie.
 
-    ![Model Deployed](../../../translated_images/sk/model-deployment.3749c53fb81e18fd.webp)
+Agent nemá údaje o letoch v reálnom čase. Jeho odpovede ukazujú, ako sa správa promptový agent riadený pokynmi; nejde o informácie o cestovaní.
 
-## Vytvorenie agenta
+## Vyskúšanie ukážky prostredia Microsoft Copilot
 
-Keďže ste už nasadili model, môžete vytvoriť agenta. Agent je konverzačný AI model, ktorý dokáže komunikovať s používateľmi.
+Prostredie Microsoft Copilot je voliteľné runtime prostredie pre **nového promptového agenta**, nie samostatný typ agenta. Ak ho chcete vyskúšať na portáli, vytvorte ďalšieho promptového agenta a počas vytvárania vyberte možnosť **Použiť prostredie Microsoft Copilot**. V aktuálnej ukážkovej verzii nemožno existujúceho agenta prepnúť na toto runtime prostredie.
 
-1. V ľavom paneli vášho projektu, v sekcii **Build & Customize**, vyberte stránku **Agents**.
-2. Kliknite na **+ Create agent** na vytvorenie nového agenta. V dialógovom okne **Agent Setup**:
-    - Zadajte názov agenta, napríklad `FlightAgent`.
-    - Uistite sa, že je vybrané nasadenie modelu `gpt-5-mini`, ktoré ste vytvorili predtým.
-    - Nastavte **Instructions** podľa pokynov, ktoré chcete, aby agent nasledoval. Tu je príklad:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Projekt musí byť v podporovanej oblasti a musí obsahovať model, ktorý podporuje uvažovanie a volanie nástrojov. Ukážková verzia predvolene povoľuje nástroje v izolovanom pracovnom priestore v závislosti od zásad služby a organizácie. Testujte s fiktívnymi údajmi, oboznámte sa s obmedzeniami ukážkovej verzie v [príručke k prostrediu Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) a nepoužívajte túto ukážkovú verziu v produkčnej prevádzke.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Pokyny na použitie súpravy SDK nájdete v spustiteľnej [ukážke prostredia promptového agenta](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Vytvorí agenta s jedinečným názvom, vyvolá ho prostredníctvom koncového bodu Responses určeného pre agenta a odstráni konverzáciu aj agenta.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Pre podrobný prompt si môžete pozrieť [tento repozitár](https://github.com/ShivamGoyal03/RoamMind) pre viac informácií.
-    
-> Okrem toho môžete pridať **Knowledge Base** a **Actions** na rozšírenie možností agenta poskytovať viac informácií a vykonávať automatizované úlohy na základe požiadaviek používateľa. Pre toto cvičenie môžete tieto kroky preskočiť.
-    
-![Agent Setup](../../../translated_images/sk/agent-setup.9bbb8755bf5df672.webp)
+## Kedy zvoliť hosťovaného agenta, ak potrebujete vlastný kód
 
-3. Ak chcete vytvoriť nového multi-AI agenta, jednoducho kliknite na **New Agent**. Novovytvorený agent sa potom zobrazí na stránke Agents.
+Hosťovaný agent používa odlišný spôsob nasadenia: dodáte kód aplikácie a architektúru a Foundry spustí výslednú službu. Nasadenie vyžaduje ďalšie povolenia projektu a nastavenie služby; samotná definícia promptového agenta ani lokálny `ResponsesHostServer` nenasadí kód.
 
+Postupujte podľa aktuálnej [stručnej príručky pre hosťovaných agentov](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) a jej [ukážky Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Opisuje povolenia projektu, požiadavky na model a sledovanie, nasadenie, vyvolanie aj vyčistenie. Rozdiel medzi lokálnymi agentmi architektúry a nasadenými agentmi nájdete v [lekcii 16](../16-deploying-scalable-agents/README.md).
 
-## Testovanie agenta
+## Vyčistenie
 
-Po vytvorení agenta ho môžete otestovať, ako reaguje na dotazy používateľov v Microsoft Foundry portáli v playgrounde.
+Ak už vytvoreného ukážkového agenta nepotrebujete, odstráňte iba jeho. Zdieľaný projekt a nasadenie modelu ponechajte, ak ich používajú iné lekcie alebo účastníci kurzu. Ukážka prostredia súpravy SDK automaticky odstráni vytvorenú verziu a konverzáciu.
 
-1. Na vrchu panelu **Setup** pre vášho agenta vyberte **Try in playground**.
-2. V paneli **Playground** môžete komunikovať s agentom písaním dotazov do chatovacieho okna. Napríklad sa môžete opýtať agenta, aby vyhľadal lety zo Seattle do New Yorku 28. dňa.
+## Ďalšie informácie
 
-    > **Poznámka:** Agent nemusí poskytnúť presné odpovede, pretože v tomto cvičení nie sú používané dáta v reálnom čase. Cieľom je otestovať schopnosť agenta rozumieť a reagovať na dotazy používateľov na základe poskytnutých pokynov.
-
-    ![Agent Playground](../../../translated_images/sk/agent-playground.dc146586de715010.webp)
-
-3. Po testovaní agenta ho môžete ďalej prispôsobiť pridaním viacerých zámerov, tréningových dát a akcií na rozšírenie jeho možností.
-
-## Vyčistenie zdrojov
-
-Keď dokončíte testovanie agenta, môžete ho vymazať, aby sa predišlo ďalším nákladom.
-1. Otvorte [Azure portál](https://portal.azure.com) a prejdite na obsah skupiny zdrojov, kde ste nasadili hubové zdroje použité v tomto cvičení.
-2. Na paneli s nástrojmi vyberte **Delete resource group**.
-3. Zadajte názov skupiny zdrojov a potvrďte, že ju chcete vymazať.
-
-## Zdroje
-
-- [Dokumentácia Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portál](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Začíname s Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Základy AI agentov na Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Vytvorenie promptového agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Promptoví agenti v Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Používanie prostredia Microsoft Copilot s promptovými agentmi (ukážková verzia)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Nasadenie hosťovaného agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Riadenie prístupu na základe rolí vo Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

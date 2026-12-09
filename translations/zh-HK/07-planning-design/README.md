@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/zh-HK/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![規劃設計模式](../../../translated_images/zh-HK/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(點擊上方圖片觀看本課堂影片)_
+> _(按一下上方圖片以觀看本課程的影片)_
 
 # 規劃設計
 
-## 介紹
+## 簡介
 
 本課程將涵蓋
 
-* 定義明確的整體目標並將複雜任務拆解為可管理的任務。
-* 利用結構化輸出以獲得更可靠且機器可讀的回應。
-* 採用事件驅動方式應對動態任務和意外輸入。
+* 定義清晰的整體目標，並將複雜任務分解成可管理的任務。
+* 善用結構化輸出，以取得更可靠且機器可讀的回應。
+* 採用事件驅動的方法，處理動態任務及意外輸入。
 
 ## 學習目標
 
 完成本課程後，你將了解：
 
-* 識別並設定 AI 代理的整體目標，確保其清楚了解需要達成的事項。
-* 將複雜任務拆分為可管理的子任務並將其組織為合邏輯的順序。
-* 為代理配備適當的工具（如搜尋工具或數據分析工具），並決定其使用時機與方式，且應對意外狀況。
-* 評估子任務成果、衡量效能，並對行動進行迭代以提升最終輸出。
+* 為 AI 代理識別及設定整體目標，確保它清楚知道需要達成甚麼。
+* 將複雜任務分解成可管理的子任務，並按邏輯順序排列。
+* 為代理配備合適的工具（例如搜尋工具或數據分析工具），決定何時及如何使用這些工具，並處理出現的意外情況。
+* 評估子任務成果、衡量表現，並反覆改進行動，以改善最終輸出。
 
-## 定義整體目標與任務拆解
+## 定義整體目標及拆解任務
 
-![定義目標與任務](../../../translated_images/zh-HK/defining-goals-tasks.d70439e19e37c47a.webp)
+![定義目標和任務](../../../translated_images/zh-HK/defining-goals-tasks.d70439e19e37c47a.webp)
 
-大多數現實任務過於複雜，無法一步完成。AI 代理需要一個簡明的目標來指導其規劃與行動。例如，考慮目標：
+大多數現實世界的任務都過於複雜，無法一步完成。AI 代理需要一個簡潔的目標，以指引其規劃和行動。例如，請考慮以下目標：
 
-    "產生一個三天的旅遊行程。"
+    "Generate a 3-day travel itinerary."
 
-雖然敘述簡單，但仍需細化。目標越清晰，代理（及任何人類協作者）越能專注於達成正確成果，例如建立包含航班選項、住宿推薦和活動建議的完整行程。
+雖然這個目標簡單易述，但仍需要進一步完善。目標越清晰，代理（以及任何人類協作者）就越能專注於達成合適的成果，例如制定一份詳盡的行程表，包含航班選項、酒店推薦及活動建議。
 
-### 任務拆解
+### 任務分解
 
-大型或複雜任務透過拆解為較小、以目標為導向的子任務，可以更易於管理。
-以旅遊行程為例，你可以將目標拆解為：
+將大型或複雜的任務拆分成較小、以目標為導向的子任務，便會更容易管理。
+以旅遊行程為例，你可以將目標分解為：
 
-* 航班預訂
-* 酒店預訂
+* 預訂機票
+* 預訂酒店
 * 租車
-* 個人化需求
+* 個人化設定
 
-然後每個子任務可由專責代理或流程處理。有代理專注於搜尋最佳航班優惠，另一個負責酒店預訂，以此類推。一個協調或「下游」代理則整合這些結果，向最終使用者呈現一個完整行程。
+然後可由專門的代理或程序處理每項子任務。一個代理可以專門搜尋最優惠的機票，另一個則專注於酒店預訂，依此類推。之後，協調代理或「下游」代理可以將這些結果整合成一份連貫的行程，提供給最終使用者。
 
-此模組化方法也允許逐步增強。例如，你可以新增專門的代理負責美食推薦或本地活動建議，並隨時間調整行程。
+這種模組化方法亦有助逐步完善。例如，你可以加入專門提供美食推薦或本地活動建議的代理，並隨時間推移完善行程。
 
 ### 結構化輸出
 
-大型語言模型（LLMs）可產生結構化輸出（例如 JSON），下游代理或服務更易分析與處理。這在多代理場景中特別有用，我們可在取得規劃輸出後立即執行相關任務。
+大型語言模型（LLM）可以產生結構化輸出（例如 JSON），方便下游代理或服務剖析及處理。這在多代理情境中特別有用，因為收到規劃輸出後，我們便可以執行這些任務。
 
-以下 Python 範例展示了一個簡單規劃代理將目標拆解為子任務並產生結構化計劃的流程：
+以下 Python 程式碼片段展示一個簡單的規劃代理如何將目標分解成子任務，並產生結構化計劃：
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# 旅行子任務模型
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # 我們想將任務分配給代理
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# 定義用戶信息
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### 多代理協調的規劃代理
+### 採用多代理協調的規劃代理
 
-在此範例中，語意路由代理接收使用者需求（例如「我需要一份旅遊酒店計劃。」）。
+在此例中，語義路由器代理會收到使用者的請求（例如：「我需要為我的旅程安排酒店。」）。
 
-規劃者接著：
+規劃器接着會：
 
-* 接收酒店計劃：規劃者根據系統提示（包含可用代理細節）生成結構化旅遊計劃。
-* 列出代理與其工具：代理註冊表包含代理清單（如航班、酒店、租車與活動）及其功能或工具。
-* 路由計劃給對應代理：依子任務數量，規劃者或直接發送訊息給專責代理（單任務情境），或透過群組聊天管理員協調多代理合作。
-* 彙整結果：最終，規劃者對產生計劃進行摘要說明以增進清晰度。
-以下 Python 範例程式碼示範這些步驟：
+* 接收酒店計劃：規劃器會接收使用者的訊息，並根據系統提示（包括可用代理的詳細資料）產生結構化的旅遊計劃。
+* 列出代理及其工具：代理登錄表會列出各個代理（例如負責航班、酒店、租車及活動的代理），以及它們提供的函式或工具。
+* 將計劃路由至相應代理：視乎子任務的數量，規劃器會將訊息直接傳送至專責代理（適用於單一任務情境），或透過群組聊天管理器協調多代理協作。
+* 概述結果：最後，規劃器會概述產生的計劃，讓內容更清晰。
+以下 Python 程式碼範例展示這些步驟：
 
 ```python
 
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# 旅遊子任務模型
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # 我們想將任務分配給代理
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# 建立客戶端
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# 定義用戶訊息
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# 在將回應內容載入為 JSON 後列印出來
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-接下來是上一段程式的輸出，你可以使用此結構化輸出將任務分派給 `assigned_agent` 並向最終用戶總結旅遊計劃。
+以下是執行上述程式碼後的輸出，你可以接着使用這項結構化輸出將內容路由至 `assigned_agent`，並向最終使用者概述旅遊計劃。
 
 ```json
 {
@@ -220,21 +220,21 @@ pprint(json.loads(response_content))
 }
 ```
 
-先前程式範例的筆記本示例可於[此處](./code_samples/07-python-agent-framework.ipynb)取得。
+完成 [Foundry 筆記本設定](../00-course-setup/README.md#verify-your-setup)，然後執行[規劃筆記本](./code_samples/07-python-agent-framework.ipynb)。其預訂工具是模擬工具；無需旅遊服務憑證。
 
-### 迭代規劃
+### 反覆規劃
 
-某些任務需要來回溝通或重新規劃，其中一個子任務結果會影響下一步。例如，代理在預訂航班時發現意外的資料格式，可能得先調整策略，才能繼續安排酒店預訂。
+有些任務需要來回溝通或重新規劃，因為一項子任務的結果會影響下一項任務。例如，如果代理在預訂航班時發現意料之外的數據格式，可能需要調整策略，然後才繼續預訂酒店。
 
-此外，使用者回饋（如有人決定偏好較早航班）也會觸發部分重新規劃。這種動態、迭代方法可確保最終方案符合現實限制與不斷變化的使用者偏好。
+此外，使用者的意見（例如有人決定較喜歡較早的航班）亦可能觸發局部重新規劃。這種動態、反覆進行的方法可確保最終方案符合現實限制及不斷變化的使用者偏好。
 
-例如範例程式碼
+例如程式碼範例
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. 同以前嘅代碼一樣，並傳遞用戶歷史、當前計劃
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,26 +253,26 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. 重新計劃並將任務發送到相應嘅代理
+# .. re-plan and send the tasks to respective agents
 ```
 
-若需更全面的規劃，請參見 Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">部落格文章</a>，介紹其用於解決複雜任務的系統。
+如要進行更全面的規劃，請參閱 Magnetic One 的<a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">網誌文章</a>，了解如何解決複雜任務。
 
-## 小結
+## 摘要
 
-本文展示了如何創建一個能動態選擇已定義代理的規劃器。規劃器的輸出將任務拆解並分派給代理執行，前提是假設代理具備執行任務所需功能／工具。除代理外，你還能結合反思模式、摘要器和循環聊天等方式進一步自訂。
+在本文中，我們探討了一個範例，說明如何建立規劃器，動態選取已定義的可用代理。規劃器的輸出會分解任務並指派代理，以便執行這些任務。本文假設代理可以存取執行任務所需的函式／工具。除了代理之外，你還可以加入反思、摘要器及循環聊天等其他模式，進一步自訂流程。
 
-## 附加資源
+## 其他資源
 
-Magnetic One - 一個通用多代理系統，用於解決複雜任務，在多個挑戰性代理基準測試中取得傑出成果。參考資料：<a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>。本實作的協調者會創建特定任務計劃並將任務委派給可用代理。此外，協調者還會採用追蹤機制監控任務進度並按需重新規劃。
+Magentic One 是一個通用多代理系統，用於解決複雜任務，並在多個具挑戰性的代理基準測試中取得出色成果。參考資料：<a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>。在此實作中，協調器會建立特定任務的計劃，並將這些任務委派給可用代理。除了規劃之外，協調器亦會採用追蹤機制監察任務進度，並按需要重新規劃。
 
-### 對規劃設計模式有更多問題嗎？
+### 對規劃設計模式有更多疑問？
 
-加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學習者交流，參加辦公時間，並獲得 AI 代理相關問題的解答。
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學員交流、參加辦公時間，並獲得 AI 代理相關問題的解答。
 
 ## 上一課
 
-[打造可信賴的 AI 代理](../06-building-trustworthy-agents/README.md)
+[建立值得信賴的 AI 代理](../06-building-trustworthy-agents/README.md)
 
 ## 下一課
 

@@ -1,8 +1,26 @@
-- **Contoso Travel** menawarkan pakej percutian mewah ke destinasi eksotik di seluruh dunia.  
-- Perkhidmatan perjalanan premium kami termasuk perancangan jadual perjalanan yang diperibadikan dan sokongan concierge 24/7.  
-- Insurans perjalanan Contoso meliputi kecemasan perubatan, pembatalan perjalanan, dan kehilangan bagasi.  
-- Destinasi popular termasuk Maldives, Swiss Alps, dan safari Afrika.  
-- Contoso Travel menyediakan akses eksklusif ke hotel butik dan lawatan berpandu peribadi.
+# Polisi insurans perjalanan Contoso
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+Polisi fiksyen ini ialah data latihan untuk sampel kursus. Polisi ini tidak menerangkan produk insurans sebenar.
+
+## Perbelanjaan perubatan kecemasan
+
+Perbelanjaan perubatan kecemasan yang layak dilindungi sehingga £50,000 bagi setiap pengembara. Simpan resit terperinci dan hubungi pasukan bantuan sebaik sahaja keadaan selamat untuk berbuat demikian.
+
+## Pembatalan perjalanan
+
+Pembatalan dilindungi sehingga £2,000 bagi setiap pengembara apabila kejadian tidak dijangka yang disenaraikan menghalang perjalanan. Perubahan rancangan atau pembatalan yang disebabkan oleh kejadian yang diketahui tidak dilindungi.
+
+## Pengecualian
+
+Polisi ini tidak melindungi penjagaan perubatan rutin, bagasi yang ditinggalkan tanpa pengawasan atau kos yang melebihi had yang dinyatakan di sini.
+
+## Contoh dokumen tuntutan
+
+Sertakan bukti kejadian yang dilindungi, resit dan dokumen perjalanan bersama tuntutan. Contoh ini tidak mengandungi nombor polisi sebenar atau maklumat peribadi.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

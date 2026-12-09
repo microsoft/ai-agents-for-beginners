@@ -8,6 +8,8 @@ Tan pronto como comiences a trabajar en un proyecto que involucre múltiples age
 
 ## Introducción
 
+El [cuaderno multiagente](./code_samples/08-python-agent-framework.ipynb) utiliza una implementación de Foundry para todos los agentes. Completa la [configuración del curso](../00-course-setup/README.md#verify-your-setup); este cuaderno no requiere una conexión de Bing.
+
 En esta lección, buscamos responder las siguientes preguntas:
 
 - ¿Cuáles son los escenarios en los que los multi-agentes son aplicables?
@@ -188,8 +190,8 @@ En esta lección, hemos explorado el patrón de diseño multiagente, incluyendo 
 
 ## Recursos adicionales
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Documentación del Microsoft Agent Framework</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Patrones de diseño agenticos</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Documentación de Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Patrones de diseño agéntico</a>
 
 
 ## Lección anterior

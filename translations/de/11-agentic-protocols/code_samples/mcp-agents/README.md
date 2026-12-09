@@ -1,163 +1,48 @@
-# Aufbau von Agent-zu-Agent-Kommunikationssystemen mit MCP
+# Kommunikationssysteme von Agent zu Agent mit MCP erstellen
 
-> Kurzfassung - Kann man Agent2Agent-Kommunikation auf MCP aufbauen? Ja!
+> Dieses Beispiel verwendet das MCP-Python-SDK 2.3.0, um Streamable HTTP, Fortschrittsaktualisierungen, menschliche Rückfragen und einen In-Memory-Ereignisspeicher zu demonstrieren. Es speichert keine Client-Sitzungen über Prozessneustarts hinweg. Serverseitiges Sampling wird nicht verwendet; verbinden Sie direkt einen Modellanbieter, wenn der Server vom Modell generierte Inhalte benötigt.
 
-MCP hat sich erheblich weiterentwickelt über sein ursprüngliches Ziel hinaus, "LLMs Kontext bereitzustellen". Mit jüngsten Erweiterungen wie [fortsetzbaren Streams](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [Elicitierung](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [Sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) und Benachrichtigungen ([Fortschritt](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) und [Ressourcen](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)) bietet MCP jetzt eine robuste Grundlage für den Aufbau komplexer Agent-zu-Agent-Kommunikationssysteme.
+MCP bietet Hosts eine standardisierte Möglichkeit, eine Verbindung zu Tools und Daten herzustellen. Dieses Beispiel konzentriert sich auf aktuelle SDK-Muster für Streamable HTTP, Fortschrittsbenachrichtigungen und Rückfragen. Aktuelle Hinweise zur Integration in das Agent Framework finden Sie in der [Migrationsanleitung für MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-## Das Missverständnis zu Agent/Tool
+Der eigenständige Client verwendet `ClientSession`, um Protokollfortschritt und Rückfragen direkt über Callbacks zu demonstrieren. Dies ist etwas anderes als das Einfügen einer Sitzung niedriger Ebene in ein MCP-Tool des Agent Framework; für vom Framework verwaltete MCP-Tools verwenden Sie den in der Migrationsanleitung beschriebenen Lebenszyklus von `mcp.Client` auf hoher Ebene.
 
-Da immer mehr Entwickler Tools mit agentischen Verhaltensweisen erkunden (laufen über lange Zeiträume, benötigen möglicherweise während der Ausführung zusätzliche Eingaben usw.), besteht ein gängiges Missverständnis darin, dass MCP ungeeignet sei, hauptsächlich weil frühe Beispiele seiner Tool-Primitives sich auf einfache Anfrage-Antwort-Muster konzentrierten.
+## Das Missverständnis rund um Agenten und Tools
 
-Diese Wahrnehmung ist veraltet. Die MCP-Spezifikation wurde in den letzten Monaten erheblich erweitert mit Fähigkeiten, die die Lücke für den Aufbau lang laufender agentischer Verhaltensweisen schließen:
+Da immer mehr Entwickler Tools mit agentenähnlichem Verhalten untersuchen (lange Laufzeiten, möglicherweise erforderliche zusätzliche Eingaben während der Ausführung usw.), herrscht häufig das Missverständnis, MCP sei vor allem deshalb ungeeignet, weil sich frühe Beispiele für seine Tool-Primitive auf einfache Anfrage-Antwort-Muster konzentrierten.
 
-- **Streaming & Teilergebnisse**: Echtzeit-Fortschrittsaktualisierungen während der Ausführung
-- **Fortsetzbarkeit**: Clients können sich nach einer Trennung wieder verbinden und fortfahren
-- **Persistenz**: Ergebnisse überstehen Server-Neustarts (z. B. über Ressourcenlinks)
-- **Mehrschrittigkeit**: Interaktive Eingaben während der Ausführung durch Elicitierung und Sampling
+MCP-Tools können lang laufendes Agentenverhalten unterstützen, wenn Host und Server die entsprechenden Protokollfunktionen implementieren:
 
-Diese Funktionen können kombiniert werden, um komplexe agentische und Multi-Agent-Anwendungen zu ermöglichen, die alle auf dem MCP-Protokoll basieren.
+- **Streaming und Teilergebnisse**: Echtzeit-Fortschrittsaktualisierungen während der Ausführung
+- **Ereigniswiedergabe**: Ein Server kann einen Ereignisspeicher für unterstützte Wiederverbindungsabläufe bereitstellen; der Speicher dieses Beispiels befindet sich im Arbeitsspeicher und ist nicht dauerhaft.
+- **Dauerhaftigkeit**: Persistente Ressourcen können den Aufgabenstatus über Serverneustarts hinweg speichern, wenn sie durch dauerhaften Speicher gesichert sind.
+- **Mehrere Interaktionen**: Rückfragen ermöglichen es einem Server, menschliche Eingaben anzufordern. Für vom Modell generierte Inhalte rufen Sie direkt einen Anbieter auf, anstatt neue serverseitig initiierte Sampling-Integrationen zu starten.
 
-Zur Referenz werden wir einen Agenten als ein "Tool" bezeichnen, das auf einem MCP-Server verfügbar ist. Dies impliziert die Existenz einer Host-Anwendung, die einen MCP-Client implementiert, der eine Sitzung mit dem MCP-Server herstellt und den Agenten aufrufen kann.
+Diese Funktionen lassen sich kombinieren, um komplexe agentenbasierte und Multi-Agent-Anwendungen zu ermöglichen, die alle über das MCP-Protokoll bereitgestellt werden.
 
-## Was macht ein MCP-Tool „Agentisch“?
+Der Einfachheit halber bezeichnen wir einen Agenten als ein „Tool“, das auf einem MCP-Server verfügbar ist. Dies setzt eine Host-Anwendung voraus, die einen MCP-Client implementiert, eine Sitzung mit dem MCP-Server aufbaut und den Agenten aufrufen kann.
 
-Bevor wir mit der Implementierung beginnen, wollen wir die infrastrukturellen Fähigkeiten festlegen, die benötigt werden, um lang laufende Agenten zu unterstützen.
+## Was macht ein MCP-Tool „agentenbasiert“?
 
-> Wir definieren einen Agenten als eine Entität, die autonom über längere Zeiträume operieren kann und in der Lage ist, komplexe Aufgaben zu bewältigen, die mehrere Interaktionen oder Anpassungen basierend auf Echtzeit-Feedback erfordern können.
+Bevor wir uns mit der Implementierung befassen, legen wir fest, welche Infrastruktur erforderlich ist, um lang laufende Agenten zu unterstützen.
 
-### 1. Streaming & Teilergebnisse
+> Wir definieren einen Agenten als eine Entität, die über längere Zeiträume autonom arbeiten kann und in der Lage ist, komplexe Aufgaben zu bewältigen, die mehrere Interaktionen oder Anpassungen auf Grundlage von Echtzeit-Feedback erfordern können.
 
-Traditionelle Anfrage-Antwort-Muster funktionieren nicht für lang laufende Aufgaben. Agenten müssen bieten:
+### 1. Streaming und Teilergebnisse
+
+Herkömmliche Anfrage-Antwort-Muster eignen sich nicht für lang laufende Aufgaben. Agenten müssen Folgendes bereitstellen:
 
 - Echtzeit-Fortschrittsaktualisierungen
 - Zwischenergebnisse
 
-**MCP-Unterstützung**: Ressourcenaktualisierungsbenachrichtigungen ermöglichen das Streaming von Teilergebnissen, erfordern jedoch ein sorgfältiges Design, um Konflikte mit dem JSON-RPC 1:1 Anfrage/Antwort-Modell zu vermeiden.
+**MCP-Unterstützung**: Ressourcenaktualisierungsbenachrichtigungen ermöglichen das Streaming von Teilergebnissen. Dafür ist jedoch eine sorgfältige Gestaltung erforderlich, um Konflikte mit dem 1:1-Anfrage-Antwort-Modell von JSON-RPC zu vermeiden.
 
-| Funktion                   | Anwendungsfall                                                                                                                                                                   | MCP-Unterstützung                                                                          |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Echtzeit-Fortschrittsupdates | Nutzer fordert eine Codebasis-Migrationsaufgabe an. Der Agent streamt Fortschritt: „10 % - Abhängigkeiten analysieren... 25 % - TypeScript-Dateien konvertieren... 50 % - Importe aktualisieren...“ | ✅ Fortschrittsbenachrichtigungen                                                          |
-| Teilergebnisse             | „Buch generieren“-Aufgabe streamt Teilergebnisse, z. B. 1) Handlungsbogen-Übersicht, 2) Kapitel-Liste, 3) Jedes Kapitel nach Abschluss. Host kann jederzeit inspizieren, abbrechen oder umleiten. | ✅ Benachrichtigungen können „erweitert“ werden, um Teilergebnisse einzuschließen, siehe Vorschläge in PR 383, 776 |
-
-<div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Abbildung 1:</strong> Dieses Diagramm zeigt, wie ein MCP-Agent Echtzeit-Fortschrittsaktualisierungen und Teilergebnisse an die Host-Anwendung während einer lang laufenden Aufgabe streamt, wodurch der Nutzer die Ausführung in Echtzeit verfolgen kann.
-</div>
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant Host as Host-App<br/>(MCP-Client)
-    participant Server as MCP-Server<br/>(Agent-Tool)
-
-    User->>Host: Langer Task starten
-    Host->>Server: Agent_tool() aufrufen
-
-    loop Fortschritts-Updates
-        Server-->>Host: Fortschritt + Teilergebnisse
-        Host-->>User: Updates streamen
-    end
-
-    Server-->>Host: ✅ Endergebnis
-    Host-->>User: Fertig
-```
-
-### 2. Fortsetzbarkeit
-
-Agenten müssen Netzwerkunterbrechungen elegant behandeln:
-
-- Wiederverbindung nach (Client-)Verbindungstrennung
-- Fortführung ab dem Punkt, an dem sie aufgehört haben (Nachlieferung von Nachrichten)
-
-**MCP-Unterstützung**: Der StreamableHTTP-Transport von MCP unterstützt heute Sitzung-Fortsetzung und Nachlieferung von Nachrichten mit Sitzungs-IDs und letzten Ereignis-IDs. Wichtig ist hier, dass der Server einen EventStore implementieren muss, der Event-Replays bei Client-Wiederverbindung ermöglicht.  
-Beachten Sie, dass es einen Community-Vorschlag (PR #975) gibt, der transport-agnostische fortsetzbare Streams untersucht.
-
-| Funktion      | Anwendungsfall                                                                                                                                                   | MCP-Unterstützung                                                          |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Fortsetzbarkeit | Client trennt Verbindung während einer lang laufenden Aufgabe. Nach Wiederverbindung wird die Sitzung mit den verpassten Ereignissen wiederhergestellt und nahtlos fortgesetzt. | ✅ StreamableHTTP-Transport mit Sitzungs-IDs, Event-Replay und EventStore |
+| Funktion                   | Anwendungsfall                                                                                                                                                               | MCP-Unterstützung                                                                         |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Echtzeit-Fortschrittsaktualisierungen | Ein Benutzer fordert eine Codebase-Migration an. Der Agent streamt den Fortschritt: „10 % – Abhängigkeiten werden analysiert... 25 % – TypeScript-Dateien werden konvertiert... 50 % – Importe werden aktualisiert...“          | ✅ Fortschrittsbenachrichtigungen                                                                  |
+| Teilergebnisse             | Bei der Aufgabe „Buch generieren“ werden Teilergebnisse gestreamt, z. B. 1) Handlungsbogen, 2) Kapitelübersicht, 3) jedes Kapitel nach Fertigstellung. Der Host kann jede Phase prüfen, abbrechen oder umleiten. | ✅ Benachrichtigungen können um Teilergebnisse „erweitert“ werden; siehe Vorschläge in PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Abbildung 2:</strong> Dieses Diagramm zeigt, wie MCPs StreamableHTTP-Transport und Event Store eine nahtlose Sitzungsfortsetzung ermöglichen: Bei Client-Trennung kann er sich wieder verbinden und verpasste Ereignisse erneut abspielen, sodass die Aufgabe ohne Fortschrittsverlust fortgeführt wird.
-</div>
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant Host as Host-Anwendung<br/>(MCP-Client)
-    participant Server as MCP-Server<br/>(Agenten-Tool)
-    participant Store as Ereignisspeicher
-
-    User->>Host: Aufgabe starten
-    Host->>Server: Tool aufrufen [Sitzung: abc123]
-    Server->>Store: Ereignisse speichern
-
-    Note over Host,Server: 💥 Verbindung verloren
-
-    Host->>Server: Wiederverbinden [Sitzung: abc123]
-    Store-->>Server: Ereignisse erneut abspielen
-    Server-->>Host: Aufholen + fortsetzen
-    Host-->>User: ✅ Abgeschlossen
-```
-
-### 3. Persistenz
-
-Lang laufende Agenten benötigen einen persistenten Zustand:
-
-- Ergebnisse überdauern Server-Neustarts
-- Status kann out-of-band abgefragt werden
-- Fortschrittsverfolgung über Sitzungen hinweg
-
-**MCP-Unterstützung**: MCP unterstützt jetzt einen Resource-Link Rückgabetyp für Tool-Aufrufe. Heute ist ein mögliches Muster, ein Tool zu entwerfen, das eine Ressource erstellt und sofort einen Ressourcenlink zurückgibt. Das Tool kann im Hintergrund die Aufgabe weiter bearbeiten und die Ressource aktualisieren. Der Client kann dann wählen, den Zustand dieser Ressource zu pollieren, um Teilergebnisse oder vollständige Ergebnisse zu erhalten (abhängig davon, welche Ressourcenaktualisierungen der Server bereitstellt) oder sich für Ressourcenaktualisierungsbenachrichtigungen anmelden.
-
-Eine Einschränkung hierbei ist, dass das Polling von Ressourcen oder das Abonnieren von Updates Ressourcen verbrauchen kann, was bei großem Umfang Auswirkungen hat. Es gibt einen offenen Community-Vorschlag (einschließlich #992), der die Möglichkeit untersucht, Webhooks oder Trigger einzubinden, die vom Server aufgerufen werden können, um den Client/die Host-Anwendung über Aktualisierungen zu benachrichtigen.
-
-| Funktion    | Anwendungsfall                                                                                                                                        | MCP-Unterstützung                                                  |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Persistenz | Server stürzt während einer Datenmigrationsaufgabe ab. Ergebnisse und Fortschritt überdauern Neustart, Client kann Status überprüfen und mit persistenter Ressource weitermachen. | ✅ Ressourcenlinks mit persistenter Speicherung und Statusbenachrichtigungen |
-
-Heute ist ein typisches Muster, ein Tool zu entwerfen, das eine Ressource erstellt und sofort einen Ressourcenlink zurückgibt. Das Tool kann im Hintergrund die Aufgabe bearbeiten, Ressourcenbenachrichtigungen ausgeben, die als Fortschrittsupdates oder Teilergebnisse dienen, und den Inhalt der Ressource nach Bedarf aktualisieren.
-
-<div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Abbildung 3:</strong> Dieses Diagramm zeigt, wie MCP-Agenten persistente Ressourcen und Statusbenachrichtigungen verwenden, um sicherzustellen, dass lang laufende Aufgaben Server-Neustarts überleben, sodass Clients Fortschritte überprüfen und Ergebnisse auch nach Ausfällen abrufen können.
-</div>
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant Host as Host-App<br/>(MCP-Client)
-    participant Server as MCP-Server<br/>(Agenten-Tool)
-    participant DB as Persistenter Speicher
-
-    User->>Host: Aufgabe starten
-    Host->>Server: Tool aufrufen
-    Server->>DB: Ressource erstellen + aktualisieren
-    Server-->>Host: 🔗 Ressourcenlink
-
-    Note over Server: 💥 Server-Neustart
-
-    User->>Host: Status prüfen
-    Host->>Server: Ressource abrufen
-    Server->>DB: Zustand laden
-    Server-->>Host: Aktueller Fortschritt
-    Server->>DB: Abschließen + benachrichtigen
-    Host-->>User: ✅ Abgeschlossen
-```
-
-### 4. Mehrschrittige Interaktionen
-
-Agenten benötigen oft zusätzliche Eingaben während der Ausführung:
-
-- Menschliche Klarstellungen oder Zustimmungen
-- KI-Unterstützung für komplexe Entscheidungen
-- Dynamische Parameteranpassungen
-
-**MCP-Unterstützung**: Vollständig unterstützt durch Sampling (für KI-Eingaben) und Elicitierung (für menschliche Eingaben).
-
-| Funktion                 | Anwendungsfall                                                                                                                                    | MCP-Unterstützung                                        |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Mehrschrittige Interaktionen | Reisebuchungsagent fordert Preisbestätigung vom Nutzer an, fragt dann KI, um Reisedaten zusammenzufassen, bevor die Buchung abgeschlossen wird. | ✅ Elicitierung für menschliche Eingaben, Sampling für KI-Eingaben |
-
-<div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Abbildung 4:</strong> Dieses Diagramm veranschaulicht, wie MCP-Agenten interaktiv menschliche Eingaben erfragen oder KI-Unterstützung während der Ausführung anfordern können, um komplexe, mehrstufige Workflows wie Bestätigungen und dynamische Entscheidungen zu unterstützen.
+<strong>Abbildung 1:</strong> Dieses Diagramm veranschaulicht, wie ein MCP-Agent der Host-Anwendung während einer lang laufenden Aufgabe Echtzeit-Fortschrittsaktualisierungen und Teilergebnisse streamt, sodass der Benutzer die Ausführung in Echtzeit überwachen kann.
 </div>
 
 ```mermaid
@@ -166,109 +51,199 @@ sequenceDiagram
     participant Host as Host App<br/>(MCP Client)
     participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Flug buchen
-    Host->>Server: Reisebüro anrufen
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    Server->>Host: Erhebung: "500 $ bestätigen?"
-    Note over Host: Erhebungs-Rückruf (falls verfügbar)
-    Host->>User: 💰 Preis bestätigen?
-    User->>Host: "Ja"
-    Host->>Server: Bestätigt
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
+    end
 
-    Server->>Host: Stichprobe: "Daten zusammenfassen"
-    Note over Host: KI-Rückruf (falls verfügbar)
-    Host->>Server: Berichtszusammenfassung
-
-    Server->>Host: ✅ Flug gebucht
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
-## Implementierung lang laufender Agenten auf MCP – Codeübersicht
+### 2. Fortsetzbarkeit
 
-Im Rahmen dieses Artikels stellen wir ein [Code-Repository](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) bereit, das eine vollständige Implementierung lang laufender Agenten unter Verwendung des MCP Python SDK mit StreamableHTTP-Transport für Sitzungsfortsetzung und Nachrichten-Nachlieferung enthält. Die Implementierung zeigt, wie MCP-Fähigkeiten kombiniert werden können, um ausgefeilte agentenähnliche Verhaltensweisen zu ermöglichen.
+Agenten müssen Netzwerkunterbrechungen zuverlässig bewältigen:
 
-Konkret implementieren wir einen Server mit zwei primären Agententools:
+- Wiederverbindung nach einer Trennung des Clients
+- Fortfahren an der Stelle, an der sie aufgehört haben (erneute Nachrichtenzustellung)
 
-- **Reise-Agent** - Simuliert einen Reisebuchungsservice mit Preiskonfirmation via Elicitierung
-- **Forschungs-Agent** - Führt Forschung durch mit KI-unterstützten Zusammenfassungen via Sampling
+**MCP-Unterstützung**: Streamable HTTP kann gespeicherte Ereignisse erneut abspielen, wenn der Server einen Ereignisspeicher bereitstellt. `SimpleEventStore` dieses Repositorys befindet sich im Arbeitsspeicher; seine Inhalte gehen verloren, wenn der Server beendet wird. Die Beispiele für SDK-2.x-Clients behandeln hier aktive Verbindungen; sie speichern keine Client-Sitzungs-IDs und setzen einen Clientprozess nach einem Neustart nicht fort.
 
-Beide Agenten demonstrieren Echtzeit-Fortschrittsupdates, interaktive Bestätigungen und volle Sitzungsfortsetzungsmöglichkeiten.
+| Funktion     | Anwendungsfall                                                                                                                                             | MCP-Unterstützung                                                               |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Ereigniswiedergabe | Ein Client stellt die Verbindung wieder her, während der Server noch läuft, und fordert Ereignisse nach einer gespeicherten Ereignis-ID an. | ✅ Streamable HTTP kann Ereignisse wiedergeben, wenn ein Ereignisspeicher konfiguriert ist; dieses Beispiel verwendet einen Speicher im Arbeitsspeicher. |
 
-### Wichtige Implementierungskonzepte
+<div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
+<strong>Abbildung 2:</strong> Dieses Diagramm zeigt das serverseitige Muster zur Ereigniswiedergabe. Der In-Memory-Speicher des Beispiels bleibt nach einem Serverneustart nicht erhalten, und der Client speichert den Sitzungsstatus nicht dauerhaft.
+</div>
 
-Die folgenden Abschnitte zeigen serverseitige Agentenimplementierung und clientseitiges Host-Handling für jede Fähigkeit:
+```mermaid
+sequenceDiagram
+    participant User
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-#### Streaming & Fortschrittsupdates – Echtzeit-Aufgabenstatus
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-Streaming ermöglicht es Agenten, während lang laufender Aufgaben Echtzeit-Fortschrittsupdates zu bieten, sodass Nutzer über Aufgabestatus und Zwischenergebnisse informiert bleiben.
+    Note over Host,Server: 💥 Connection lost
 
-**Server-Implementierung (Agent sendet Fortschrittsbenachrichtigungen):**
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
+```
+
+### 3. Dauerhaftigkeit
+
+Lang laufende Agenten benötigen einen persistenten Status:
+
+- Ergebnisse bleiben über Serverneustarts hinweg erhalten
+- Der Status kann außerhalb des ursprünglichen Ablaufs abgerufen werden
+- Fortschrittsverfolgung über Sitzungen hinweg
+
+**MCP-Unterstützung**: MCP unterstützt jetzt einen Resource-Link-Rückgabetyp für Tool-Aufrufe. Derzeit besteht ein mögliches Muster darin, ein Tool so zu gestalten, dass es eine Ressource erstellt und sofort einen Resource-Link zurückgibt. Das Tool kann die Aufgabe im Hintergrund weiterbearbeiten und die Ressource aktualisieren. Der Client kann dann den Status dieser Ressource abfragen, um Teilergebnisse oder vollständige Ergebnisse zu erhalten (je nachdem, welche Ressourcenaktualisierungen der Server bereitstellt), oder die Ressource abonnieren, um Aktualisierungsbenachrichtigungen zu erhalten.
+
+Eine Einschränkung besteht darin, dass das Abfragen von Ressourcen oder das Abonnieren von Aktualisierungen Ressourcen beanspruchen kann, was sich bei großem Umfang auswirkt. Ein offener Community-Vorschlag (einschließlich #992) untersucht die Möglichkeit, Webhooks oder Trigger einzubeziehen, mit denen der Server die Client-/Host-Anwendung über Aktualisierungen benachrichtigen kann.
+
+| Funktion     | Anwendungsfall                                                                                                                                  | MCP-Unterstützung                                                   |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Dauerhaftigkeit | Der Server stürzt während einer Datenmigration ab. Ergebnisse und Fortschritt bleiben nach dem Neustart erhalten; der Client kann den Status prüfen und die Arbeit anhand der persistenten Ressource fortsetzen. | ✅ Resource-Links mit persistentem Speicher und Statusbenachrichtigungen |
+
+Heute ist es üblich, ein Tool so zu gestalten, dass es eine Ressource erstellt und sofort einen Resource-Link zurückgibt. Das Tool kann die Aufgabe im Hintergrund bearbeiten, Ressourcenbenachrichtigungen als Fortschrittsaktualisierungen oder mit Teilergebnissen ausgeben und den Inhalt der Ressource bei Bedarf aktualisieren.
+
+<div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
+<strong>Abbildung 3:</strong> Dieses Diagramm zeigt, wie MCP-Agenten persistente Ressourcen und Statusbenachrichtigungen verwenden, damit lang laufende Aufgaben Serverneustarts überstehen und Clients auch nach Ausfällen den Fortschritt prüfen und Ergebnisse abrufen können.
+</div>
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
+
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
+
+    Note over Server: 💥 Server restart
+
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
+```
+
+### 4. Interaktionen mit mehreren Gesprächsrunden
+
+Agenten benötigen während der Ausführung häufig zusätzliche Eingaben:
+
+- Klärung oder Genehmigung durch einen Menschen
+- KI-Unterstützung bei komplexen Entscheidungen
+- Dynamische Anpassung von Parametern
+
+**MCP-Unterstützung**: Rückfragen unterstützen menschliche Eingaben. Die Migrationsanleitung für das Agent Framework rät von neuen serverseitig initiierten Sampling-Integrationen ab; rufen Sie den Modellanbieter direkt vom Server aus auf, wenn KI-generierte Inhalte benötigt werden.
+
+| Funktion                   | Anwendungsfall                                                                                                                                | MCP-Unterstützung                                    |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Interaktionen mit mehreren Gesprächsrunden | Ein Reisebuchungsagent bittet den Benutzer um eine Preisbestätigung, bevor er die Buchung abschließt. | ✅ Rückfragen für menschliche Eingaben |
+
+<div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
+<strong>Abbildung 4:</strong> Dieses Diagramm zeigt, wie ein MCP-Server während der Ausführung menschliche Eingaben anfordern kann; Modellaufrufe bleiben in der Verantwortung der Anwendung bzw. des Anbieters.
+</div>
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
+
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
+
+    Server->>Host: ✅ Flight booked
+```
+
+## Implementierung lang laufender Agenten mit MCP – Codeübersicht
+
+Dieses Beispiel verwendet das MCP-Python-SDK 2.3.0 mit Streamable HTTP. Es demonstriert Fortschrittsbenachrichtigungen und Rückfragen; der Server enthält außerdem einen In-Memory-Ereignisspeicher, um die Ereigniswiedergabe zu veranschaulichen. Der interaktive Client speichert keine Sitzungs-IDs und wird nach einem Prozessneustart nicht fortgesetzt.
+
+Konkret implementieren wir einen Server mit zwei zentralen Agenten-Tools:
+
+- **Reiseagent** – Simuliert einen Reisbuchungsdienst mit Preisbestätigung per Rückfrage
+- **Rechercheagent** – Simuliert einen Rechercheablauf und meldet, dass keine Quellen oder kein Modell abgefragt werden
+
+Beide Tools demonstrieren Fortschrittsaktualisierungen. Das Reisetool fordert außerdem über eine Rückfrage eine menschliche Bestätigung an. Das Recherchetool verzichtet bewusst auf serverseitig initiiertes Sampling; Produktionsserver sollten ihren Modellanbieter direkt aufrufen.
+
+### Zentrale Implementierungskonzepte
+
+In den folgenden Abschnitten werden die serverseitige Agentenimplementierung und die clientseitige Host-Verarbeitung für die einzelnen Funktionen gezeigt:
+
+#### Streaming und Fortschrittsaktualisierungen – Echtzeit-Aufgabenstatus
+
+Streaming ermöglicht es Agenten, während lang laufender Aufgaben Echtzeit-Fortschrittsaktualisierungen bereitzustellen, damit Benutzer über den Aufgabenstatus und Zwischenergebnisse informiert bleiben.
+
+**Serverimplementierung (Agent sendet Fortschrittsbenachrichtigungen):**
 
 ```python
-# Vom Server/server.py - Reiseveranstalter sendet Fortschrittsupdates
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # Arbeit simulieren
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
+```
 
-# Alternative: Log-Nachrichten für detaillierte Schritt-für-Schritt-Updates
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Clientimplementierung (Host empfängt Fortschrittsaktualisierungen):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Client-Implementierung (Host empfängt Fortschrittsupdates):**
+#### Rückfragen – Benutzereingaben anfordern
+
+Rückfragen ermöglichen es Agenten, während der Ausführung Benutzereingaben anzufordern. Dies ist bei Bestätigungen, Klärungen oder Genehmigungen während lang laufender Aufgaben unerlässlich.
+
+**Serverimplementierung (Agent fordert eine Bestätigung an):**
 
 ```python
-# Aus client/client.py - Client, der Echtzeitbenachrichtigungen verwaltet
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
-
-# Registrieren des Nachrichtenhandlers beim Erstellen der Sitzung
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Elicitierung – Anfordern von Nutzereingaben
-
-Elicitierung ermöglicht Agenten, während der Ausführung Nutzereingaben anzufordern. Dies ist essentiell für Bestätigungen, Klarstellungen oder Zustimmungen bei lang laufenden Aufgaben.
-
-**Server-Implementierung (Agent fordert Bestätigung an):**
-
-```python
-# Vom Server/server.py - Reisebüro fordert Preisbestätigung an
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # Mit der Buchung fortfahren
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # Die Buchung stornieren
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**Client-Implementierung (Host stellt Elicitierungs-Callback bereit):**
+**Clientimplementierung (Host stellt einen Rückfrage-Callback bereit):**
 
 ```python
-# Aus client/client.py - Client-Verwaltung von Anforderungsabfragen
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# Registrieren Sie den Callback beim Erstellen der Sitzung
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### Sampling – Anfordern von KI-Unterstützung
+#### Modellaufrufe
 
-Sampling erlaubt Agenten, für komplexe Entscheidungen oder Inhaltserzeugung während der Ausführung LLM-Unterstützung anzufordern. Dies ermöglicht hybride Mensch-KI-Workflows.
+Das Recherchetool in diesem Beispiel ist eine Protokolldemo und kein KI-Rechercheagent: Es simuliert Fortschritt und meldet ausdrücklich, dass keine Quellen oder kein Modell abgefragt wurden. Wenn ein Server vom Modell generierte Inhalte benötigt, sollte er den konfigurierten Anbieter direkt aufrufen. Die aktuelle Migrationsanleitung für das Agent Framework rät von neuen serverseitig initiierten MCP-Sampling-Integrationen ab.
 
-**Server-Implementierung (Agent fordert KI-Unterstützung an):**
+#### Ereigniswiedergabe mit einem Ereignisspeicher
 
-```python
-# Von server/server.py - Forschungsagent fordert KI-Zusammenfassung an
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+Der Server übergibt ein `EventStore` an `MCPServer.streamable_http_app`, damit der Transport gespeicherte Ereignisse wiedergeben kann. `SimpleEventStore` befindet sich im Arbeitsspeicher und ist nur für die Dauer des Serverprozesses verfügbar. Die SDK-2.x-Clients in diesem Beispiel speichern keine Sitzungs-IDs und werden nach einem Neustart des Clientprozesses nicht fortgesetzt.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Client-Implementierung (Host stellt Sampling-Callback bereit):**
+**Implementierung des Ereignisspeichers (Server hält den Sitzungsstatus vor):**
 
 ```python
-# Von client/client.py - Client zur Bearbeitung von Stichprobenanfragen
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # In einer realen Anwendung könnte dies eine LLM-API aufrufen
-    # Für Demonstrationszwecke stellen wir eine simulierte Antwort bereit
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Registriere den Callback beim Erstellen der Sitzung
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Fortsetzbarkeit – Sitzungsfortsetzung bei Verbindungsunterbrechungen
-
-Fortsetzbarkeit stellt sicher, dass lang laufende Agentenaufgaben Client-Trennungen überleben und bei Wiederverbindung nahtlos fortgesetzt werden können. Dies wird durch Event Stores und Fortsetzungs-Token implementiert.
-
-**Event Store Implementierung (Server hält Sitzungszustand):**
-
-```python
-# Aus server/event_store.py - Einfache Ereignisspeicherung im Speicher
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # Nur spätere Ereignisse aus dem ursprünglichen Stream der Sitzung abspielen.
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,60 +310,23 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# Aus server/server.py - Übergabe des Ereignisspeichers an den Sitzungsmanager
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Sitzungsmanager mit Ereignisspeicher für Wiederaufnahme erstellen
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Ereignisspeicher ermöglicht Sitzungswiederaufnahme
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# Verwendung: Mit Ereignisspeicher initialisieren
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Client-Metadaten mit Fortsetzungs-Token (Client verbindet sich mit gespeichertem Zustand erneut):**
+Die Host-Anwendung kann die Verbindung wiederherstellen und eine Wiedergabe anfordern, wenn sie den erforderlichen Transportstatus beibehält. Dieses Beispiel implementiert bewusst keine clientseitige Zustandspersistenz; Produktionsanwendungen sollten den aktuellen SDK-Lebenszyklus und einen dauerhaften Aufgabenspeicher verwenden, anstatt ein veraltetes Muster mit Token-Dateien zu übernehmen.
 
-```python
-# Vom client/client.py - Client-Fortsetzung mit Metadaten
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Verwenden Sie vorhandenen Fortsetzungs-Token, um dort fortzufahren, wo wir aufgehört haben
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Erstellen Sie einen Callback, um den Fortsetzungs-Token zu speichern, wenn er empfangen wird
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Anfrage mit Fortsetzungs-Metadaten senden
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Die Host-Anwendung verwaltet lokal Sitzungs-IDs und Fortsetzungs-Token, wodurch sie sich zu bestehenden Sitzungen verbinden kann, ohne Fortschritt oder Zustand zu verlieren.
-
-### Code-Organisation
+### Codeorganisation
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
 <strong>Abbildung 5:</strong> Architektur eines MCP-basierten Agentensystems
@@ -447,14 +334,14 @@ Die Host-Anwendung verwaltet lokal Sitzungs-IDs und Fortsetzungs-Token, wodurch 
 
 ```mermaid
 graph LR
-    User([Benutzer]) -->|"Aufgabe"| Host["Host<br/>(MCP-Client)"]
-    Host -->|Werkzeuge auflisten| Server[MCP-Server]
-    Server -->|Stellt bereit| AgentsTools[Agenten als Werkzeuge]
-    AgentsTools -->|Aufgabe| AgentA[Reiseagent]
-    AgentsTools -->|Aufgabe| AgentB[Rechercheagent]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Überwacht| StateUpdates[Fortschritt & Statusaktualisierungen]
-    Server -->|Veröffentlicht| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
@@ -463,64 +350,66 @@ graph LR
 
 **Wichtige Dateien:**
 
-- **`server/server.py`** - Fortsetzbarer MCP-Server mit Reise- und Forschungsagenten, die Elicitierung, Sampling und Fortschrittsupdates demonstrieren
-- **`client/client.py`** - Interaktive Host-Anwendung mit Wiederaufnahmeunterstützung, Callback-Handlern und Tokenverwaltung
-- **`server/event_store.py`** - Event-Store-Implementierung, die Sitzungsfortsetzung und Nachrichten-Nachlieferung ermöglicht
+- **`server/server.py`** – MCP-Server mit Reisebestätigung, simulierter Recherche, Fortschrittsaktualisierungen und optionaler Ereignisspeicherung
+- **`client/client.py`** – Interaktiver MCP-SDK-2.x-Client mit aktuellen APIs für Streamable HTTP, Fortschritt und Rückfragen
+- **`client/long_running_client.py`** – Nicht interaktive Demo für Fortschrittsbenachrichtigungen
+- **`server/event_store.py`** – In-Memory- und SQLite-Implementierungen des Ereignisspeichers
 
-## Erweiterung zu Multi-Agent-Kommunikation auf MCP
+## Erweiterung auf Multi-Agent-Kommunikation mit MCP
 
-Die obige Implementierung kann zu Multi-Agent-Systemen erweitert werden, indem die Intelligenz und der Umfang der Host-Anwendung verbessert werden:
+Die oben gezeigte Implementierung lässt sich durch eine Erweiterung der Intelligenz und des Zuständigkeitsbereichs der Host-Anwendung auf Multi-Agent-Systeme ausweiten:
 
-- **Intelligente Aufgabenzerlegung**: Host analysiert komplexe Nutzeranfragen und zerlegt sie in Unteraufgaben für verschiedene spezialisierte Agenten
-- **Multi-Server-Koordination**: Host hält Verbindungen zu mehreren MCP-Servern, die unterschiedliche Agentenfähigkeiten bereitstellen
-- **Aufgabenstatusverwaltung**: Host verfolgt Fortschritte über mehrere parallele Agentenaufgaben, verwaltet Abhängigkeiten und Reihenfolge
-- **Resilienz & Wiederholungen**: Host verwaltet Ausfälle, implementiert Wiederholungslogik und leitet Aufgaben um, wenn Agenten nicht verfügbar sind
-- **Ergebnissynthese**: Host kombiniert Ausgaben mehrerer Agenten zu kohärenten Endergebnissen
+- **Intelligente Aufgabenzerlegung**: Der Host analysiert komplexe Benutzeranfragen und zerlegt sie in Teilaufgaben für verschiedene spezialisierte Agenten
+- **Koordination mehrerer Server**: Der Host hält Verbindungen zu mehreren MCP-Servern aufrecht, von denen jeder unterschiedliche Agentenfunktionen bereitstellt
+- **Aufgabenstatusverwaltung**: Der Host verfolgt den Fortschritt mehrerer gleichzeitig laufender Agentenaufgaben und verwaltet Abhängigkeiten und Reihenfolgen
+- **Ausfallsicherheit und Wiederholungsversuche**: Der Host verwaltet Fehler, implementiert Wiederholungslogik und leitet Aufgaben um, wenn Agenten nicht verfügbar sind
+- **Ergebnissynthese**: Der Host fügt die Ausgaben mehrerer Agenten zu konsistenten Endergebnissen zusammen
 
-Der Host entwickelt sich von einem einfachen Client zu einem intelligenten Orchestrator, der verteilte Agentenfähigkeiten koordiniert und dabei die gleiche MCP-Protokollbasis beibehält.
+Der Host entwickelt sich von einem einfachen Client zu einem intelligenten Orchestrator, der verteilte Agentenfunktionen koordiniert und dabei dieselbe MCP-Protokollgrundlage beibehält.
 
 ## Fazit
 
-Die erweiterten Fähigkeiten von MCP – Ressourcenbenachrichtigungen, Elicitierung/Sampling, fortsetzbare Streams und persistente Ressourcen – ermöglichen komplexe Agent-zu-Agent-Interaktionen bei gleichzeitiger Protokollvereinfachung.
+MCP-Tools können Fortschritt anzeigen und Benutzereingaben anfordern, ohne die Zuständigkeit des Hosts für Modellanbieter zu übernehmen. Halten Sie den Status von Client und Server explizit fest und verwenden Sie dauerhaften Speicher, wenn eine Aufgabe Prozessneustarts überstehen muss.
 
 ## Erste Schritte
 
-Bereit, Ihr eigenes agent2agent-System zu bauen? Folgen Sie diesen Schritten:
+Möchten Sie Ihr eigenes Agent-zu-Agent-System entwickeln? Folgen Sie diesen Schritten:
 
 ### 1. Demo ausführen
 
 ```bash
-# Starten Sie den Server mit Event Store zur Wiederaufnahme
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# Führen Sie in einem anderen Terminal den interaktiven Client aus
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
 **Verfügbare Befehle im interaktiven Modus:**
 
-- `travel_agent` - Reise buchen mit Preiskonfirmation via Elicitierung
-- `research_agent` - Recherche zu Themen mit KI-unterstützten Zusammenfassungen via Sampling
-- `list` - Zeigt alle verfügbaren Tools an
-- `clean-tokens` - Löscht Fortsetzungs-Token
-- `help` - Zeigt detaillierte Befehls-Hilfe an
-- `quit` - Beendet den Client
+- `travel_agent` – Reise mit Preisbestätigung per Rückfrage buchen
+- `research_agent` – Einen Rechercheablauf simulieren (es werden keine Quellen oder kein Modell abgefragt)
+- `list` – Alle verfügbaren Tools anzeigen
+- `help` – Detaillierte Hilfe zu Befehlen anzeigen
+- `quit` – Client beenden
 
-### 2. Fortsetzungsfähigkeiten testen
+Führen Sie die kurze Fortschrittsdemo in einem anderen Terminal mit folgendem Befehl aus:
 
-- Starten Sie einen lang laufenden Agenten (z. B. `travel_agent`)
-- Unterbrechen Sie den Client während der Ausführung (Ctrl+C)
-- Starten Sie den Client neu – er setzt automatisch am letzten Punkt fort
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Erkunden und erweitern
+Der In-Memory-Ereignisspeicher geht verloren, wenn der Server beendet wird. Das Beispiel setzt einen Client nach einem Prozessneustart nicht fort.
 
-- **Beispiele erkunden**: Schauen Sie sich dieses [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) an
-- **Community beitreten**: Nehmen Sie an MCP-Diskussionen auf GitHub teil
-- **Experimentieren**: Beginnen Sie mit einer einfachen lang laufenden Aufgabe und fügen Sie schrittweise Streaming, Fortsetzbarkeit und Multi-Agent-Koordination hinzu
+### 2. Erkunden und erweitern
 
-Dies zeigt, wie MCP intelligente Agentenverhalten ermöglicht und dabei Werkzeug-basierte Einfachheit wahrt.
+- **Beispiele erkunden**: Sehen Sie sich dieses [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) an
+- **Der Community beitreten**: Beteiligen Sie sich an MCP-Diskussionen auf GitHub
+- **Experimentieren**: Beginnen Sie mit einem einfachen Tool und ergänzen Sie Fortschrittsbenachrichtigungen, Rückfragen und Multi-Agent-Koordination
 
-Insgesamt entwickelt sich die MCP-Protokollspezifikation schnell; der Leser wird ermutigt, die offizielle Dokumentationsseite für die neuesten Updates zu besuchen – https://modelcontextprotocol.io/introduction
+Dies veranschaulicht, wie MCP intelligente Agentenverhaltensweisen ermöglicht und zugleich die Einfachheit werkzeugbasierter Ansätze bewahrt.
+
+Insgesamt entwickelt sich die MCP-Protokollspezifikation rasant weiter; dem Leser wird empfohlen, die offizielle Dokumentationswebsite zu besuchen, um sich über die neuesten Aktualisierungen zu informieren - https://modelcontextprotocol.io/introduction
 
 ---
 

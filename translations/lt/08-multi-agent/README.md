@@ -1,204 +1,205 @@
-[![Daugelio agentų dizainas](../../../translated_images/lt/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Daugiagentė architektūra](../../../translated_images/lt/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Spustelėkite aukščiau esantį paveikslėlį norėdami peržiūrėti šio pamokos vaizdo įrašą)_
+> _(Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
 
-# Daugelio agentų dizaino šablonai
+# Daugiagentės architektūros šablonai
 
-Kai tik pradėsite dirbti su projektu, kuriame dalyvauja keli agentai, reikės apsvarstyti daugiaagentinį dizaino modelį. Tačiau iš karto gali būti neaišku, kada pereiti prie daugelio agentų ir kokie yra privalumai.
+Kai tik pradėsite dirbti su projektu, kuriame naudojami keli agentai, turėsite apsvarstyti daugiagentės architektūros šabloną. Tačiau ne visada iš karto aišku, kada pereiti prie kelių agentų ir kokie yra jų pranašumai.
 
 ## Įvadas
 
-Šioje pamokoje mes siekiame atsakyti į šiuos klausimus:
+[Daugiagentėje užrašų knygelėje](./code_samples/08-python-agent-framework.ipynb) visiems agentams naudojamas vienas Foundry diegimas. Atlikite [kurso sąranką](../00-course-setup/README.md#verify-your-setup); šiai užrašų knygelei Bing ryšys nereikalingas.
 
-- Kokios situacijos yra tinkamos naudoti daugelio agentų sistemą?
-- Kokie yra daugelio agentų naudojimo pranašumai, palyginti su vienu agentu, atliekant kelių užduočių vykdymą?
-- Kokios yra pagrindinės daugelio agentų dizaino modelio realizavimo sudedamosios dalys?
-- Kaip galime turėti matomumą, kaip keli agentai sąveikauja tarpusavyje?
+Šioje pamokoje siekiame atsakyti į šiuos klausimus:
+
+- Kokiais atvejais tinka naudoti kelis agentus?
+- Kokie yra kelių agentų naudojimo pranašumai, palyginti su vienu agentu, atliekančiu kelias užduotis?
+- Kokie yra daugiagentės architektūros šablono įgyvendinimo pagrindiniai elementai?
+- Kaip stebėti, kaip keli agentai sąveikauja tarpusavyje?
 
 ## Mokymosi tikslai
 
-Po šios pamokos turėtumėte sugebėti:
+Baigę šią pamoką, turėtumėte gebėti:
 
-- Nustatyti situacijas, kuriose tinka naudoti daugelio agentų sistemą
-- Pripažinti daugelio agentų naudojimo pranašumus, palyginti su vienu agentu.
-- Suprasti daugelio agentų dizaino modelio realizavimo sudedamąsias dalis.
+- Nustatyti atvejus, kai tinka naudoti kelis agentus
+- Atpažinti kelių agentų naudojimo pranašumus, palyginti su vienu agentu.
+- Suprasti daugiagentės architektūros šablono įgyvendinimo pagrindinius elementus.
 
-Kokia yra platesnė prasmė?
+Koks platesnis kontekstas?
 
-*Daugelio agentų modelis yra dizaino šablonas, leidžiantis keliems agentams dirbti kartu siekiant bendro tikslo*.
+*Keli agentai – tai architektūros šablonas, leidžiantis keliems agentams kartu siekti bendro tikslo*.
 
-Šis modelis plačiai naudojamas įvairiose srityse, įskaitant robotiką, autonomines sistemas ir paskirstytą skaičiavimą.
+Šis šablonas plačiai naudojamas įvairiose srityse, įskaitant robotiką, autonomines sistemas ir paskirstytąjį skaičiavimą.
 
-## Situacijos, kuriose tinka naudoti daugelio agentų sistemas
+## Atvejai, kai tinka naudoti kelis agentus
 
-Kokios situacijos yra geras daugelio agentų naudojimo pavyzdys? Atsakymas yra toks, kad yra daug situacijų, kuriomis naudinga naudoti kelis agentus, ypač šiais atvejais:
+Taigi, kokiais atvejais verta naudoti kelis agentus? Atsakymas – yra daug atvejų, kai naudinga pasitelkti kelis agentus, ypač šiais atvejais:
 
-- **Didelės apimties darbai**: Dideles užduotis galima suskaidyti į mažesnes ir paskirti skirtingiems agentams, leidžiant atlikti veiksmus lygiagrečiai ir greičiau užbaigti. Pavyzdys būtų didelis duomenų apdorojimo uždavinys.
-- **Sudėtingos užduotys**: Sudėtingas užduotis, kaip ir didelės apimties darbus, galima skaidyti į mažesnes užduočių dalis ir paskirti skirtingiems agentams, kurių kiekvienas specializuojasi konkrečioje užduoties dalyje. Geras pavyzdys yra autonominiai automobiliai, kur skirtingi agentai valdo navigaciją, kliūčių aptikimą ir komunikaciją su kitais automobiliais.
-- **Įvairi ekspertizė**: Skirtingi agentai gali turėti skirtingų žinių, leidžiančių jiems efektyviau tvarkyti skirtingus užduoties aspektus nei vienas agentas. Šiuo atveju geras pavyzdys yra sveikatos priežiūra, kur agentai gali valdyti diagnostiką, gydymo planus ir pacientų stebėseną.
+- **Didelės apimties darbo krūviai**: didelės apimties darbo krūvius galima suskaidyti į mažesnes užduotis ir priskirti skirtingiems agentams, taip sudarant sąlygas lygiagrečiai jas apdoroti ir greičiau užbaigti. Pavyzdžiui, tai tinka didelės apimties duomenų apdorojimo užduočiai.
+- **Sudėtingos užduotys**: kaip ir didelės apimties darbo krūvius, sudėtingas užduotis galima suskaidyti į mažesnes užduotis ir priskirti skirtingiems agentams, kurių kiekvienas specializuojasi tam tikroje užduoties srityje. Geras pavyzdys – autonominės transporto priemonės, kuriose skirtingi agentai valdo navigaciją, kliūčių aptikimą ir ryšį su kitomis transporto priemonėmis.
+- **Įvairiapusė patirtis**: skirtingi agentai gali turėti įvairių sričių patirties, todėl gali veiksmingiau nei vienas agentas tvarkyti skirtingus užduoties aspektus. Pavyzdžiui, sveikatos priežiūros srityje agentai gali valdyti diagnostiką, gydymo planus ir pacientų stebėjimą.
 
-## Daugelio agentų naudojimo pranašumai prieš vieną agentą
+## Kelių agentų naudojimo pranašumai, palyginti su vienu agentu
 
-Vieno agente sistemos gali tinkamai veikti paprastoms užduotims, tačiau sudėtingesnėms užduotims daugelio agentų naudojimas suteikia keletą pranašumų:
+Vieno agento sistema gali puikiai tikti paprastoms užduotims, tačiau sudėtingesnėms užduotims kelių agentų naudojimas gali suteikti keletą pranašumų:
 
-- **Specializacija**: Kiekvienas agentas gali būti specializuotas konkrečiai užduočiai. Vieno agento nespecializavimas reiškia, kad agentas bando atlikti viską, bet gali susipainioti sudėtingos užduoties metu. Jis gali, pavyzdžiui, atlikti užduotį, kuriai nėra geriausiai pritaikytas.
-- **Išplečiamumas**: Sistemą lengviau išplėsti tiesiog pridėjus daugiau agentų, o ne apkraunant vieną agentą.
-- **Atsparumas klaidoms**: Jei vienas agentas sugestų, kiti gali tęsti darbą, užtikrindami sistemos patikimumą.
+- **Specializacija**: kiekvieną agentą galima specializuoti konkrečiai užduočiai. Jei vienas agentas nėra specializuotas, jis gali atlikti viską, bet susidūręs su sudėtinga užduotimi gali sutrikti ir nežinoti, ką daryti. Pavyzdžiui, jis gali imtis užduoties, kuriai nėra tinkamiausias.
+- **Mastelio keitimas**: paprasčiau keisti sistemos mastelį pridedant daugiau agentų, o ne perkraunant vieną agentą.
+- **Atsparumas gedimams**: sugedus vienam agentui, kiti gali toliau veikti, taip užtikrindami sistemos patikimumą.
 
-Paimkime pavyzdį - užsakyti kelionę vartotojui. Vieno agento sistema turėtų tvarkyti visas kelionės užsakymo dalis – nuo skrydžių paieškos iki viešbučių ir automobilių nuomos užsakymo. Tai reikštų, kad agentas turėtų turėti įrankius visoms šioms užduotims atlikti. Tai gali sukurti sudėtingą, monolitinę sistemą, kurią sunku prižiūrėti ir plečiant. Daugelio agentų sistema galėtų turėti skirtingus agentus, specializuotus skrydžių ieškojimo, viešbučių ir automobilių nuomos užsakymų srityse. Tai padarytų sistemą moduline, lengviau prižiūrimą ir plečiamą.
+Pateikime pavyzdį: užsakykime naudotojui kelionę. Vieno agento sistema turėtų pasirūpinti visais kelionės užsakymo aspektais – nuo skrydžių paieškos iki viešbučių ir nuomojamų automobilių užsakymo. Kad tai atliktų vienas agentas, jam reikėtų turėti įrankius visoms šioms užduotims vykdyti. Dėl to sistema galėtų tapti sudėtinga ir monolitine, ją būtų sunku prižiūrėti ir keisti jos mastelį. Kita vertus, daugiagentėje sistemoje galėtų veikti atskiri agentai, specializuojantys skrydžių paieškoje, viešbučių užsakyme ir nuomojamų automobilių užsakyme. Taip sistema taptų modulinė, ją būtų lengviau prižiūrėti ir keisti jos mastelį.
 
-Palyginkite tai su kelionių biuru, veikiančiu kaip mažas šeimos verslas, ir kelionių biuru kaip franšizės. Mažas šeimos verslas turėtų vieną agentą, kuris tvarko visus kelionės užsakymo aspektus, o franšizėje skirtingi agentai tvarko skirtingas užsakymo dalis.
+Palyginkime tai su kelionių agentūra, veikiančia kaip šeimos verslas, ir kelionių agentūra, veikiančia kaip franšizė. Šeimos versle vienas agentas rūpintųsi visais kelionės užsakymo aspektais, o franšizėje skirtingi agentai tvarkytų skirtingus kelionės užsakymo aspektus.
 
-## Daugelio agentų dizaino modelio realizavimo sudedamosios dalys
+## Daugiagentės architektūros šablono įgyvendinimo pagrindiniai elementai
 
-Prieš pradėdami realizuoti daugelio agentų dizaino modelį, turite suprasti jo sudedamąsias dalis.
+Prieš įgyvendindami daugiagentės architektūros šabloną, turite suprasti pagrindinius jį sudarančius elementus.
 
-Pavyzdžiui, vėl pažiūrėkime į kelionės užsakymo vartotojui pavyzdį. Šiuo atveju sudedamosios dalys būtų:
+Konkretizuokime tai ir vėl panagrinėkime naudotojui skirtos kelionės užsakymo pavyzdį. Šiuo atveju pagrindiniai elementai būtų šie:
 
-- **Agentų komunikacija**: Agentai, ieškantys skrydžių, užsakantys viešbučius ir automobilių nuomą, turi tarpusavyje bendrauti ir dalytis informacija apie vartotojo pageidavimus ir apribojimus. Reikia nuspręsti, kokias protokolus ir metodus naudoti komunikacijai. Tai konkrečiai reiškia, kad skrydžių ieškojimo agentas turi bendrauti su viešbučių užsakymo agentu, kad viešbutis būtų užsakytas tuo pačiu laikotarpiu kaip ir skrydis. Tai reiškia, kad agentai turi dalytis informacija apie vartotojo kelionės datas, o jūs turite nuspręsti, *kokie agentai dalijasi informacija ir kaip tai vyksta*.
-- **Koordinacijos mechanizmai**: Agentai turi suderinti savo veiksmus, kad būtų patenkinti vartotojo pageidavimai ir apribojimai. Pavyzdžiui, vartotojas gali norėti viešbučio netoli oro uosto, o apribojimas gali būti, kad automobilių nuoma prieinama tik oro uoste. Tai reiškia, kad viešbučių užsakymo agentas turi derinti veiksmus su automobilių nuomos agentu, kad būtų įgyvendinti vartotojo pageidavimai ir apribojimai. Reikia nuspręsti, *kaip agentai koordinuoja savo veiksmus*.
-- **Agentų architektūra**: Agentai turi turėti vidinę struktūrą, leidžiančią priimti sprendimus ir mokytis iš sąveikos su vartotoju. Tai reiškia, kad skrydžių ieškojimo agentas turi turėti vidinę struktūrą sprendimų priėmimui apie rekomenduojamus skrydžius vartotojui. Reikia nuspręsti, *kaip agentai priima sprendimus ir mokosi iš sąveikos su vartotoju*. Pavyzdžiui, skrydžių ieškojimo agentas galėtų naudoti mašininio mokymosi modelį, kad rekomenduotų skrydžius pagal vartotojo ankstesnius pageidavimus.
-- **Matomumas daugiaagentinėje sąveikoje**: Turite matyti, kaip keli agentai sąveikauja tarpusavyje. Tam reikia turėti įrankius ir metodikas agentų veiksmų ir sąveikos sekimui. Tai gali būti žurnalai ir stebėjimo įrankiai, vizualizacijos priemonės ir našumo metrikos.
-- **Daugelio agentų šablonai**: Yra skirtingi daugelio agentų sistemų kūrimo šablonai, tokie kaip centralizuota, decentralizuota ir mišri architektūros. Reikia pasirinkti tinkamiausią jūsų naudojimo atvejui.
-- **Žmogus grandinėje**: Daugeliu atvejų yra žmogus grandinėje, ir reikia nurodyti agentams, kada prašyti žmogaus įsikišimo. Tai gali būti vartotojo užklausa dėl konkretaus viešbučio ar skrydžio, kurio agentai nerekomendavo, arba patvirtinimo prašymas prieš užsakant skrydį ar viešbutį.
+- **Agentų tarpusavio ryšys**: skrydžių paieškos, viešbučių užsakymo ir nuomojamų automobilių agentai turi bendrauti ir dalytis informacija apie naudotojo pageidavimus bei apribojimus. Turite nuspręsti, kokius protokolus ir metodus naudoti šiam ryšiui. Konkrečiai, skrydžių paieškos agentas turi susisiekti su viešbučių užsakymo agentu, kad viešbutis būtų užsakytas tomis pačiomis datomis kaip ir skrydis. Tai reiškia, kad agentai turi dalytis informacija apie naudotojo kelionės datas, todėl turite nuspręsti, *kurie agentai dalijasi informacija ir kaip jie ja dalijasi*.
+- **Koordinavimo mechanizmai**: agentai turi koordinuoti savo veiksmus, kad būtų atsižvelgta į naudotojo pageidavimus ir apribojimus. Pavyzdžiui, naudotojas gali pageidauti viešbučio netoli oro uosto, o nuomojamus automobilius gali būti galima pasiimti tik oro uoste. Todėl viešbučių užsakymo agentas turi koordinuoti veiksmus su nuomojamų automobilių užsakymo agentu, kad būtų atsižvelgta į naudotojo pageidavimus ir apribojimus. Tai reiškia, kad turite nuspręsti, *kaip agentai koordinuos savo veiksmus*.
+- **Agentų architektūra**: agentų vidinė struktūra turi leisti priimti sprendimus ir mokytis iš sąveikos su naudotoju. Tai reiškia, kad skrydžių paieškos agento vidinė struktūra turi leisti priimti sprendimus, kokius skrydžius rekomenduoti naudotojui. Todėl turite nuspręsti, *kaip agentai priims sprendimus ir mokysis iš sąveikos su naudotoju*. Pavyzdžiui, agentas gali mokytis ir tobulėti naudodamas mašininio mokymosi modelį, kuris rekomenduoja skrydžius pagal ankstesnius naudotojo pageidavimus.
+- **Daugiagentės sąveikos stebėjimas**: turite stebėti, kaip keli agentai sąveikauja tarpusavyje. Tam reikia turėti įrankių ir metodų agentų veiklai bei sąveikai sekti. Tai gali būti registravimo ir stebėjimo įrankiai, vizualizavimo įrankiai bei našumo metrikos.
+- **Daugiagentės architektūros šablonai**: daugiagentėms sistemoms įgyvendinti galima naudoti įvairius šablonus, pavyzdžiui, centralizuotą, decentralizuotą ir hibridinę architektūrą. Turite pasirinkti šabloną, kuris geriausiai tinka jūsų naudojimo atvejui.
+- **Žmogaus dalyvavimas procese**: daugeliu atvejų procese dalyvaus žmogus, todėl agentams reikia nurodyti, kada prašyti žmogaus įsikišimo. Pavyzdžiui, naudotojas gali paprašyti konkretaus viešbučio ar skrydžio, kurio agentai nerekomendavo, arba prieš užsakant skrydį ar viešbutį paprašyti patvirtinimo.
 
-## Matomumas daugiaagentinėje sąveikoje
+## Daugiagentės sąveikos stebėjimas
 
-Svarbu turėti matomumą, kaip keli agentai sąveikauja tarpusavyje. Šis matomumas yra būtinas klaidų taisymui, optimizavimui ir bendram sistemos efektyvumui užtikrinti. Norint sukurti tokį matomumą, reikia naudoti įrankius ir metodikas agentų veiksmams ir sąveikai stebėti. Tai gali apimti žurnalų įrašymo ir stebėjimo įrankius, vizualizavimo įrankius bei našumo rodiklius.
+Svarbu stebėti, kaip keli agentai sąveikauja tarpusavyje. Šis stebėjimas būtinas norint šalinti triktis, optimizuoti sistemą ir užtikrinti bendrą jos veiksmingumą. Tam reikia turėti įrankių ir metodų agentų veiklai bei sąveikai sekti. Tai gali būti registravimo ir stebėjimo įrankiai, vizualizavimo įrankiai bei našumo metrikos.
 
-Pavyzdžiui, užsakant kelionę vartotojui, galėtumėte turėti informacijos suvestinę, rodytų kiekvieno agente būseną, vartotojo pageidavimus ir apribojimus bei agentų sąveiką. Ši suvestinė galėtų rodyti vartotojo kelionės datas, skrydžių rekomendacijas iš skrydžių agento, viešbučius iš viešbučių agento ir automobilių nuomą iš atitinkamo agento. Tai suteiktų aiškų vaizdą, kaip agentai bendrauja ir ar vartotojo pageidavimai bei apribojimai yra įgyvendinami.
+Pavyzdžiui, užsakant naudotojui kelionę galima turėti valdymo skydą, kuriame rodoma kiekvieno agento būsena, naudotojo pageidavimai ir apribojimai bei agentų tarpusavio sąveika. Šiame skydelyje galėtų būti rodomos naudotojo kelionės datos, skrydžių agento rekomenduojami skrydžiai, viešbučių agento rekomenduojami viešbučiai ir automobilių nuomos agento rekomenduojami nuomojami automobiliai. Taip galėtumėte aiškiai matyti, kaip agentai sąveikauja tarpusavyje ir ar atsižvelgiama į naudotojo pageidavimus bei apribojimus.
 
-Pažvelkime į kiekvieną iš šių aspektų detaliau.
+Išsamiau panagrinėkime kiekvieną iš šių aspektų.
 
-- **Žurnalo įrašymo ir stebėjimo įrankiai**: Norite užfiksuoti kiekvieną agento atliekamą veiksmą. Žurnalo įrašas gali saugoti informaciją apie agentą, kuris atliko veiksmą, veiksmą, laiką, kada veiksmas buvo atliktas, ir jo rezultatą. Šią informaciją galima naudoti klaidų taisymui, optimizavimui ir kitais tikslais.
+- **Registravimo ir stebėjimo įrankiai**: reikėtų registruoti kiekvieną agento atliekamą veiksmą. Žurnalo įraše galėtų būti saugoma informacija apie veiksmą atlikusį agentą, atliktą veiksmą, jo atlikimo laiką ir rezultatą. Šią informaciją galima panaudoti trikčių šalinimui, optimizavimui ir kitiems tikslams.
 
-- **Vizualizacijos įrankiai**: Vizualizacijos įrankiai gali padėti kur kas intuityviau matyti agentų sąveikas. Pavyzdžiui, galite turėti grafiką, rodančią informacijos srautą tarp agentų. Tai gali padėti nustatyti sistemos „kamuoliukus“, neefektyvumą ir kitas problemas.
+- **Vizualizavimo įrankiai**: jie gali padėti intuityviau matyti agentų tarpusavio sąveiką. Pavyzdžiui, galima naudoti diagramą, kurioje pavaizduotas informacijos srautas tarp agentų. Ji galėtų padėti nustatyti sistemos kliūtis, neefektyvumą ir kitas problemas.
 
-- **Našumo rodikliai**: Našumo rodikliai leidžia stebėti daugelio agentų sistemos efektyvumą. Pavyzdžiui, galite sekti užduoties įvykdymo laiką, užduočių skaičių per vienetą laiko ir agentų pateiktų rekomendacijų tikslumą. Tai padeda nustatyti tobulinimo sritis ir optimizuoti sistemą.
+- **Našumo metrikos**: jos gali padėti stebėti daugiagentės sistemos veiksmingumą. Pavyzdžiui, galima stebėti, kiek laiko užtrunka atlikti užduotį, kiek užduočių atliekama per tam tikrą laiką ir kiek tikslios agentų rekomendacijos. Ši informacija gali padėti nustatyti tobulintinas sritis ir optimizuoti sistemą.
 
-## Daugelio agentų šablonai
+## Daugiagentės architektūros šablonai
 
-Pažvelkime į konkrečius šablonus, kuriuos galime naudoti kuriant daugelio agentų programas. Štai keli įdomūs modeliai, kuriuos verta apsvarstyti:
+Panagrinėkime konkrečius šablonus, kuriuos galime naudoti daugiagentėms programoms kurti. Štai keletas įdomių šablonų, kuriuos verta apsvarstyti:
 
-### Grupės pokalbis
+### Grupinis pokalbis
 
-Šis modelis naudingas, kai norite sukurti grupės pokalbių programą, kurioje keli agentai gali bendrauti tarpusavyje. Tipiniai šio modelio panaudojimo atvejai apima komandų bendradarbiavimą, klientų aptarnavimą ir socialinius tinklus.
+Šis šablonas tinka kuriant grupinio pokalbio programą, kurioje keli agentai gali bendrauti tarpusavyje. Įprasti jo naudojimo atvejai – komandinis bendradarbiavimas, klientų aptarnavimas ir socialiniai tinklai.
 
-Šiame modelyje kiekvienas agentas atstovauja grupės pokalbio vartotoją, o žinutės keičiasi tarp agentų naudojant pranešimų protokolą. Agentai gali siųsti žinutes į grupės pokalbį, gauti žinutes iš jo ir reaguoti į kitų agentų žinutes.
+Taikant šį šabloną, kiekvienas agentas atstovauja grupinio pokalbio naudotojui, o pranešimai tarp agentų siunčiami naudojant pranešimų protokolą. Agentai gali siųsti pranešimus į grupinį pokalbį, gauti iš jo pranešimus ir atsakyti į kitų agentų pranešimus.
 
-Šį modelį galima įgyvendinti naudojant centralizuotą architektūrą, kai visos žinutės nukreipiamos per centrinį serverį, arba decentralizuotą architektūrą, kai žinutės keičiasi tiesiogiai.
+Šį šabloną galima įgyvendinti taikant centralizuotą architektūrą, kurioje visi pranešimai nukreipiami per centrinį serverį, arba decentralizuotą architektūrą, kurioje pranešimais keičiamasi tiesiogiai.
 
-![Grupės pokalbis](../../../translated_images/lt/multi-agent-group-chat.ec10f4cde556babd.webp)
+![Grupinis pokalbis](../../../translated_images/lt/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-### Užduoties perdavimas (Hand-off)
+### Perdavimas
 
-Šis modelis naudingas, kai norite sukurti programą, kurioje keli agentai gali perduoti užduotis vienas kitam.
+Šis šablonas tinka kuriant programą, kurioje keli agentai gali perduoti užduotis vieni kitiems.
 
-Tipiniai šio modelio panaudojimo atvejai yra klientų aptarnavimas, užduočių valdymas ir darbo srautų automatizavimas.
+Įprasti šio šablono naudojimo atvejai – klientų aptarnavimas, užduočių valdymas ir darbo eigos automatizavimas.
 
-Šiame modelyje kiekvienas agentas atstovauja užduotį arba darbo srauto žingsnį, o agentai gali perduoti užduotis kitiems agentams pagal iš anksto nustatytas taisykles.
+Taikant šį šabloną, kiekvienas agentas atstovauja užduočiai arba darbo eigos žingsniui, o agentai gali perduoti užduotis kitiems agentams pagal iš anksto nustatytas taisykles.
 
-![Užduoties perdavimas](../../../translated_images/lt/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Perdavimas](../../../translated_images/lt/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
-### Bendradarbiavimas rekomendacijoms (Collaborative filtering)
+### Bendradarbiavimo filtravimas
 
-Šis modelis naudingas, kai norite sukurti programą, kurioje keli agentai bendradarbiauja teikdami rekomendacijas vartotojams.
+Šis šablonas tinka kuriant programą, kurioje keli agentai gali bendradarbiauti ir teikti naudotojams rekomendacijas.
 
-Kodėl verta keliems agentams bendradarbiauti? Nes kiekvienas agentas gali turėti skirtingų žinių ir skirtingai prisidėti prie rekomendacijų proceso.
+Keli agentai turėtų bendradarbiauti todėl, kad kiekvienas jų gali turėti skirtingų sričių patirties ir skirtingai prisidėti prie rekomendacijų teikimo.
 
-Paimkime pavyzdį, kai vartotojas nori rekomendacijos dėl geriausios akcijos pirkti akcijų rinkoje.
+Pateikime pavyzdį: naudotojas nori rekomendacijos, kokias akcijas geriausia pirkti vertybinių popierių rinkoje.
 
-- **Pramonės ekspertas**: Vienas agentas gali būti konkrečios pramonės srities ekspertas.
-- **Techninė analizė**: Kitas agentas gali būti techninės analizės ekspertas.
-- **Fundamentali analizė**: O dar kitas agentas gali būti fundamentali analizės ekspertas. Bendradarbiaudami šie agentai gali suteikti vartotojui platesnę ir išsamesnę rekomendaciją.
+- **Pramonės ekspertas**:. Vienas agentas galėtų būti konkrečios pramonės šakos ekspertas.
+- **Techninė analizė**: kitas agentas galėtų būti techninės analizės ekspertas.
+- **Fundamentali analizė**: dar vienas agentas galėtų būti fundamentaliosios analizės ekspertas. Bendradarbiaudami šie agentai galėtų pateikti naudotojui išsamesnę rekomendaciją.
 
-![Rekomendacijos](../../../translated_images/lt/multi-agent-filtering.d959cb129dc9f608.webp)
+![Rekomendacija](../../../translated_images/lt/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Situacija: grąžinimo procesas
+## Scenarijus: pinigų grąžinimo procesas
 
-Apsvarstykite situaciją, kai klientas bando gauti prekių grąžinimą; šiame procese gali dalyvauti nemažai agentų, tačiau padalinkime juos į konkrečius agentus šiam procesui ir bendruosius agentus, naudojamus kitose veiklose.
+Įsivaizduokime situaciją, kai klientas bando susigrąžinti pinigus už produktą. Šiame procese gali dalyvauti nemažai agentų, tačiau suskirstykime juos į šiam procesui skirtus agentus ir bendruosius agentus, kuriuos galima naudoti kituose procesuose.
 
-**Agentai, skirti grąžinimo procesui**:
+**Pinigų grąžinimo procesui skirti agentai**:
 
-Toliau pateikti kai kurie agentai, galintys dalyvauti grąžinimo procese:
+Toliau pateikiami keli agentai, galintys dalyvauti pinigų grąžinimo procese:
 
-- **Kliento agentas**: Šis agentas atstovauja klientui ir yra atsakingas už grąžinimo proceso inicijavimą.
-- **Pardavėjo agentas**: Šis agentas atstovauja pardavėjui ir yra atsakingas už grąžinimo tvarkymą.
-- **Mokėjimo agentas**: Šis agentas atstovauja mokėjimo procesą ir yra atsakingas už kliento pinigų grąžinimą.
-- **Sprendimų agentas**: Šis agentas tvarko problemų sprendimus, kilusius grąžinimo metu.
-- **Atitikties agentas**: Šis agentas užtikrina, kad grąžinimo procesas atitiktų reglamentus ir politiką.
+- **Kliento agentas**: šis agentas atstovauja klientui ir yra atsakingas už pinigų grąžinimo proceso inicijavimą.
+- **Pardavėjo agentas**: šis agentas atstovauja pardavėjui ir yra atsakingas už pinigų grąžinimo tvarkymą.
+- **Mokėjimo agentas**: šis agentas atstovauja mokėjimo procesui ir yra atsakingas už klientui sumokėtų pinigų grąžinimą.
+- **Problemų sprendimo agentas**: šis agentas atstovauja problemų sprendimo procesui ir yra atsakingas už pinigų grąžinimo proceso metu iškilusių problemų sprendimą.
+- **Atitikties agentas**: šis agentas atstovauja atitikties procesui ir yra atsakingas už tai, kad pinigų grąžinimo procesas atitiktų teisės aktus ir politikos nuostatas.
 
 **Bendrieji agentai**:
 
-Šie agentai gali būti naudojami ir kitose jūsų verslo srityse.
+Šiuos agentus galima naudoti kitose jūsų verslo srityse.
 
-- **Siuntimo agentas**: Atsakingas už prekės grąžinimą pardavėjui. Gali būti naudojamas ir grąžinimo procese, ir bendrai prekių siuntimui, pvz., pirkimams.
-- **Atsiliepimų agentas**: Rinkti klientų atsiliepimus. Atsiliepimus galima rinkti bet kuriuo metu, ne tik grąžinimo metu.
-- **Eskaltacijos agentas**: Atsakingas už problemų eskalavimą aukštesniam klientų aptarnavimo lygiui. Gali būti naudojamas bet kuriame procese, kur reikia eskalacijos.
-- **Pranešimų agentas**: Atsakingas už pranešimų siuntimą klientui įvairiais grąžinimo proceso etapais.
-- **Analitikos agentas**: Analizuoja su grąžinimo procesu susijusius duomenis.
-- **Audito agentas**: Atlieka grąžinimo proceso auditą, užtikrindamas jo teisingumą.
-- **Ataskaitų agentas**: Rengia ataskaitas apie grąžinimo procesą.
-- **Žinių agentas**: Palaiko žinių bazę apie grąžinimų procesą. Gali turėti žinių tiek apie grąžinimus, tiek apie kitas verslo sritis.
-- **Saugumo agentas**: Užtikrina grąžinimo proceso saugumą.
-- **Kokybės agentas**: Užtikrina grąžinimo proceso kokybę.
+- **Siuntimo agentas**: šis agentas atstovauja siuntimo procesui ir yra atsakingas už produkto išsiuntimą atgal pardavėjui. Šį agentą galima naudoti ir pinigų grąžinimo procese, ir bendrajam produkto siuntimui, pavyzdžiui, jį įsigijus.
+- **Atsiliepimų agentas**: šis agentas atstovauja atsiliepimų rinkimo procesui ir yra atsakingas už kliento atsiliepimų rinkimą. Atsiliepimus galima rinkti bet kuriuo metu, ne tik pinigų grąžinimo proceso metu.
+- **Eskalavimo agentas**: šis agentas atstovauja eskalavimo procesui ir yra atsakingas už problemų perdavimą aukštesnio lygio palaikymo tarnybai. Tokio tipo agentą galima naudoti bet kuriame procese, kai reikia eskaluoti problemą.
+- **Pranešimų agentas**: šis agentas atstovauja pranešimų siuntimo procesui ir yra atsakingas už pranešimų siuntimą klientui įvairiais pinigų grąžinimo proceso etapais.
+- **Analitikos agentas**: šis agentas atstovauja analitikos procesui ir yra atsakingas už su pinigų grąžinimo procesu susijusių duomenų analizę.
+- **Audito agentas**: šis agentas atstovauja audito procesui ir yra atsakingas už pinigų grąžinimo proceso auditą, siekiant užtikrinti, kad jis būtų vykdomas tinkamai.
+- **Ataskaitų agentas**: šis agentas atstovauja ataskaitų rengimo procesui ir yra atsakingas už pinigų grąžinimo proceso ataskaitų rengimą.
+- **Žinių agentas**: šis agentas atstovauja žinių valdymo procesui ir yra atsakingas už su pinigų grąžinimo procesu susijusios informacijos žinių bazės priežiūrą. Šis agentas gali turėti žinių tiek apie pinigų grąžinimą, tiek apie kitas jūsų verslo sritis.
+- **Saugumo agentas**: šis agentas atstovauja saugumo procesui ir yra atsakingas už pinigų grąžinimo proceso saugumo užtikrinimą.
+- **Kokybės agentas**: šis agentas atstovauja kokybės procesui ir yra atsakingas už pinigų grąžinimo proceso kokybės užtikrinimą.
 
-Ankstesniame sąraše yra nemažai agentų, tiek specifinių grąžinimo procesui, tiek bendrųjų, naudojamų kitose verslo srityse. Tikimės, kad tai padeda susidaryti vaizdą apie tai, kaip galite pasirinkti agentus savo daugelio agentų sistemoje.
+Anksčiau išvardyta nemažai agentų – tiek konkrečiam pinigų grąžinimo procesui skirtų, tiek bendrųjų, kuriuos galima naudoti kitose jūsų verslo srityse. Tikimės, kad tai padės suprasti, kaip nuspręsti, kuriuos agentus naudoti daugiagentėje sistemoje.
 
 ## Užduotis
 
-Sukurkite daugelio agentų sistemą klientų aptarnavimo procesui. Nustatykite procese dalyvaujančius agentus, jų vaidmenis ir atsakomybes bei kaip jie tarpusavyje sąveikauja. Apsvarstykite tiek agentus, specifinius klientų aptarnavimo procesui, tiek bendruosius agentus, naudojamus kitose verslo srityse.
+Sukurkite kelių agentų sistemą klientų aptarnavimo procesui. Nustatykite šiame procese dalyvaujančius agentus, jų vaidmenis ir atsakomybes bei tai, kaip jie sąveikauja tarpusavyje. Apsvarstykite ir agentus, skirtus konkrečiai klientų aptarnavimo procesui, ir bendruosius agentus, kuriuos galima naudoti kitose jūsų verslo srityse.
 
+> Prieš skaitydami toliau pateiktą sprendimą, gerai pagalvokite – jums gali prireikti daugiau agentų, nei manote.
 
-> Pagalvokite prieš skaitydami toliau pateiktą sprendimą, jums gali prireikti daugiau agentų nei galvojate.
-
-> PATARIMAS: Pagalvokite apie skirtingus klientų aptarnavimo proceso etapus ir taip pat apsvarstykite agentus, reikalingus bet kuriai sistemai.
+> PATARIMAS: Apgalvokite skirtingus klientų aptarnavimo proceso etapus ir taip pat apsvarstykite agentus, kurių reikia bet kuriai sistemai.
 
 ## Sprendimas
 
 [Sprendimas](./solution/solution.md)
 
-## Žinių patikrinimai
+## Žinių patikrinimas
 
-### Klausimas 1
+### 1 klausimas
 
-Kuris scenarijus geriausiai tinka daugiaagentinei sistemai?
+Kuris scenarijus geriausiai tinka kelių agentų sistemai?
 
-- [ ] A1: Pagalbai skirtas botas atsako į įprastus klausimus naudodamas vieną žinių bazę ir nedidelį įrankių rinkinį.
-- [ ] A2: Pinigų grąžinimo procesui reikalingos atskiros sukčiavimo, mokėjimų ir atitikties funkcijos, kiekviena su savo įrankiais, o jų rezultatai turi būti koordinuojami.
-- [ ] A3: Ta pati paprasta klasifikavimo užklausa pasikartoja tūkstančius kartų per valandą.
+- [ ] A1: Pagalbos robotas atsako į dažniausiai užduodamus klausimus naudodamas vieną žinių bazę ir nedidelį įrankių rinkinį.
+- [ ] A2: Grąžinimo procesui reikia atskirų sukčiavimo prevencijos, mokėjimų ir atitikties vaidmenų, kurių kiekvienas turi savo įrankius, o jų rezultatus reikia koordinuoti.
+- [ ] A3: Tas pats paprastas klasifikavimo prašymas pateikiamas tūkstančius kartų per valandą.
 
-### Klausimas 2
+### 2 klausimas
 
-Kada vienas agentas paprastai yra geresnis pasirinkimas?
+Kada paprastai geriau rinktis vieną agentą?
 
-- [ ] A1: Užduotį galima atlikti naudojant vieną instrukcijų ir įrankių rinkinį, be specialistų perdavimo.
+- [ ] A1: Užduotį galima atlikti naudojant vieną instrukcijų ir įrankių rinkinį, neperduodant jos specialistams.
 - [ ] A2: Agentas turi prieigą prie daugiau nei vieno įrankio.
-- [ ] A3: Darbo eiga reikalauja atskirų vaidmenų su skirtingais leidimais ir nepriklausomais audito įrašais.
+- [ ] A3: Darbo eigai reikalingi atskiri vaidmenys su skirtingais leidimais ir nepriklausomais audito įrašais.
 
-[Quiz sprendimas](./solution/solution-quiz.md)
+[Sprendimų testas](./solution/solution-quiz.md)
 
 ## Santrauka
 
-Šiame pamokų cikle apžvelgėme daugiaagentės architektūros šabloną, įskaitant scenarijus, kur daugiaagentinės sistemos yra tinkamos, daugiaagentinės sistemos pranašumus palyginti su vienu agentu, daugiaagentės architektūros įgyvendinimo pagrindus ir kaip stebėti agentų tarpusavio sąveiką.
+Šioje pamokoje aptarėme kelių agentų projektavimo šabloną: scenarijus, kuriuose tinka naudoti kelis agentus, kelių agentų pranašumus, palyginti su vienu agentu, pagrindinius kelių agentų projektavimo šablono įgyvendinimo elementus ir tai, kaip stebėti kelių agentų tarpusavio sąveiką.
 
-### Turite daugiau klausimų apie daugiaagentės architektūros šabloną?
+### Turite daugiau klausimų apie kelių agentų projektavimo šabloną?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), susitikite su kitais besimokančiais, dalyvaukite konsultacijose ir gaukite atsakymus į klausimus apie AI agentus.
+Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kad susipažintumėte su kitais besimokančiaisiais, dalyvautumėte konsultacijų valandomis ir gautumėte atsakymus į klausimus apie DI agentus.
 
 ## Papildomi ištekliai
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework dokumentacija</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentų architektūros šablonai</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework dokumentacija</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentinio projektavimo šablonai</a>
 
 
 ## Ankstesnė pamoka
 
-[Dizaino planavimas](../07-planning-design/README.md)
+[Planavimo projektavimas](../07-planning-design/README.md)
 
 ## Kita pamoka
 
-[Metakognicija AI agentuose](../09-metacognition/README.md)
+[Metakognicija DI agentuose](../09-metacognition/README.md)
 
 ---
 

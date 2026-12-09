@@ -1,53 +1,53 @@
-# Azure AI Search Setup Guide
+# Foundry IQ (Azure AI Search) Guide for Setup
 
-Dis guide go help you set up Azure AI Search using the Azure portal. Follow di steps wey dey below to create and configure your Azure AI Search service.
+Dis guide dey configure Azure AI Search service and index for the direct-search examples for di course. Di product name now na **Foundry IQ (Azure AI Search)**. To connect index as managed Foundry agent tool na separate integration; see di [Foundry IQ tool guide](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
-## Prerequisites
+## Wetin You Need Before You Start
 
-Before you start, make sure say you get dis one:
+Before you start, make sure say you get these things:
 
-- Azure subscription. If you never get Azure subscription, you fit create free account for [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Azure subscription. If you no get Azure subscription, you fit create free account for [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## Step 1: Create an Azure Storage Account
+## Step 1: Create Azure Storage Account
 
 1. Follow dis instruction, [Create an Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), to create new Azure Storage Account.
    **NOTE**: Make sure say di type of Storage Account na Standard General Purpose V2.
 
-## Step 2: Create an Azure AI Search Service
+## Step 2: Create Foundry IQ (Azure AI Search) Service
 
-1. Sign in to the [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. For di left-hand navigation pane, click **Create a resource**.
-3. For di search box, type "Azure AI Search" and select **Azure AI Search** from di list of results.
+1. Sign in to di [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. For di navigation pane for left side, click **Create a resource**.
+3. For di search box, type "Azure AI Search" and choose **Azure AI Search** from di list of results.
 4. Click di **Create** button.
-5. For di **Basics** tab, put di following information:
-   - **Subscription**: Select your Azure subscription.
-   - **Resource group**: Create new resource group or select one wey dey.
+5. For di **Basics** tab, provide dis information:
+   - **Subscription**: Choose your Azure subscription.
+   - **Resource group**: Create new resource group or choose one wey don dey already.
    - **Resource name**: Enter unique name for your search service.
-   - **Region**: Select di region wey near your users.
-   - **Pricing tier**: Choose pricing tier wey suit your needs. You fit start with Free tier for testing.
+   - **Region**: Choose di region wey dey nearest to your users.
+   - **Pricing tier**: Choose pricing tier wey fit wetin you need. You fit start with di Free tier for testing.
 6. Click **Review + create**.
-7. Review di settings then click **Create** to create di search service.
+7. Check di settings and click **Create** to create di search service.
 
-## Step 3: Get Started with Azure AI Search
+## Step 3: Start to Use Foundry IQ (Azure AI Search)
 
-1. When deployment finish, waka go your search service for Azure portal.
-2. For di search service overview pane, copy di URL. E go be like `https://<service-name>.search.windows.net`.
-3. **(Recommended)** Enable keyless access with Microsoft Entra ID (RBAC) like e show for Step 4 below—no key dey needed. Di samples for dis guide go create/update indexes and upload documents, wey need **Search Service Contributor** and **Search Index Data Contributor** roles (or, if na key-based auth, di **primary admin key** — no be di query key). If you no fit use RBAC, open **Settings > Keys** pane and copy **primary admin key**.
-4. Follow di steps for the [Quickstart guide](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) page to create index, upload data, and do search.
+1. After di deployment don complete, go to your search service for di Azure portal.
+2. For di search service overview pane, copy di URL. E suppose look like `https://<service-name>.search.windows.net`.
+3. **(Recommended)** Turn on keyless access with Microsoft Entra ID (RBAC) as e show for Step 4 below — you no need key. Di samples for dis guide dey create/update indexes and upload documents, wey need di **Search Service Contributor** and **Search Index Data Contributor** roles (or, if na key-based auth, di **primary admin key** — no be di query key). Only if you no fit use RBAC, open di **Settings > Keys** pane and copy di **primary admin key**.
+4. Follow di steps for di [Quickstart guide](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) page to create index, upload data, and do search.
 
 ## Step 4: Use Azure AI Search Tools
 
-Azure AI Search dey work with different tools to make your search beta. You fit use Azure CLI, Python SDK, .NET SDK and other tools for advanced setup and actions.
+Azure AI Search dey work with different tools to improve wetin your search fit do. You fit use Azure CLI, Python SDK, .NET SDK and other tools for advanced configurations and operations.
 
-### Using Azure CLI
+### Use Azure CLI
 
-1. Install Azure CLI by following instructions for [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
-2. Sign in to Azure CLI with this command:
+1. Install Azure CLI by following di instructions for [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. Sign in to Azure CLI with dis command:
 
    ```bash
    az login
    ```
-3. **(Recommended) Enable keyless access with Microsoft Entra ID (RBAC):**
+3. **(Recommended) Turn on keyless access with Microsoft Entra ID (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI Search dey work with different tools to make your search beta. You fit 
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    When you enable RBAC, Python and .NET SDK samples for below go authenticate with `DefaultAzureCredential`, wey dey use your `az login` session during local development—no admin key required. See [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac).
+    When RBAC dey on, di Python and .NET SDK samples below dey authenticate with `DefaultAzureCredential`, wey dey use your `az login` session during local development — you no need admin key. See [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Fallback) Key-based auth** — na only if you no fit use RBAC, store admin key also:
+4. **(Fallback) Key-based auth** — only if you no fit use RBAC, save di admin key too:
 
-#### Store both endpoint and API key for Azure AI Search instance into environment variables.
+#### Save both endpoint and API key for Azure AI Search instance as environment variables.
 
    * **zsh / bash**
      ```bash
@@ -77,7 +77,7 @@ Azure AI Search dey work with different tools to make your search beta. You fit 
      $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
      ```
 
-### Using Python SDK
+### Use Python SDK
 
 1. Install Azure Cognitive Search client library and Azure Identity for Python:
 
@@ -124,74 +124,29 @@ Azure AI Search dey work with different tools to make your search beta. You fit 
     search_client.upload_documents(documents)
     ```
 
-### Using .NET SDK
+### Use .NET SDK
 
-1. Run dis command to create index and upload documents:
+1. With .NET 10 SDK, run dis command to create index and upload documents:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    .NET sample for below dey use `DefaultAzureCredential`, wey fit use your Azure CLI sign-in from `az login` during local development.
+    Di .NET sample dey use `DefaultAzureCredential`, wey fit use your Azure CLI sign-in from `az login` during local development.
 
-2. Here na di .NET code for `AzureSearch.cs`:
+2. See [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) for di packages wey don pin, index schema, document upload, and optional key-based authentication.
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:package Azure.Identity@1.21.0
-    #:property PublishAot=false
+For more detailed information, check dis documentation:
 
-    using Azure;
-    using Azure.Identity;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
-
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var indexName = "sample-index";
-
-    // Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
-    // Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
-    var credential = new DefaultAzureCredential();
-    // Fallback (key-based auth): the `using Azure;` directive above already imports
-    // AzureKeyCredential; replace the credential line above with:
-    // var credential = new AzureKeyCredential(Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-For more detailed information, check di following documentation:
-
-- [Create an Azure Cognitive Search service](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Get started with Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search Tools](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [Create a Foundry IQ (Azure AI Search) service](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Start to use Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search) tool for agents](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Conclusion
 
-You don successfully set up Azure AI Search using Azure portal and other integrated tools. Now you fit explore more advanced features and things wey Azure AI Search get to make your search better.
+You don successfully set up Azure AI Search with Azure portal and integrated tools. Now you fit explore more advanced features and capabilities of Azure AI Search to improve your search solutions.
 
-If you need more help, visit [Azure Cognitive Search documentation](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691).
+If you need more help, visit di [Foundry IQ (Azure AI Search) documentation](https://learn.microsoft.com/azure/search/).
 
 ---
 

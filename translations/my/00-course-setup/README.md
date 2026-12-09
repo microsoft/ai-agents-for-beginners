@@ -1,64 +1,64 @@
-# သင်တန်း စတင်ပြင်ဆင်ခြင်း
+# သင်တန်းအတွက် ပြင်ဆင်ခြင်း
 
-## နိဒါန်း
+## မိတ်ဆက်
 
-ဒီသင်ခန်းစာမှာ ဒီသင်တန်းရဲ့ ကုဒ်နမူနာတွေကို ဘယ်လို run မယ်ဆိုတာ ဖော်ပြပါမယ်။
+ဤသင်ခန်းစာတွင် သင်တန်း၏ နမူနာကုဒ်များကို မည်သို့ run ရမည်ကို လေ့လာပါမည်။
 
-## အခြားသင်ယူသူတွေနဲ့ ပူးပေါင်းကူညီမှုရယူခြင်း
+## အခြားသင်ယူသူများနှင့် ပူးပေါင်းပြီး အကူအညီရယူပါ
 
-သင့် GitHub repo ကို clone မလုပ်မီ၊ [AI Agents For Beginners Discord ချန်နယ်](https://aka.ms/ai-agents/discord) မှာ ဝင်ရောက်ပြီး စတင်ပြင်ဆင်မှုနဲ့ ပတ်သက်တဲ့ ကူညီမှုများ၊ သင်တန်းဆိုင်ရာ မေးခွန်းများ မေးမြန်းနိုင်ရန်၊ နှင့် အခြားသင်ယူသူများနှင့် ဆက်သွယ်နိုင်ရန် လိုအပ်ပါသည်။
+သင့် repo ကို clone မလုပ်မီ [AI Agents For Beginners Discord channel](https://aka.ms/ai-agents/discord) သို့ ဝင်ရောက်၍ ပြင်ဆင်မှုဆိုင်ရာ အကူအညီ၊ သင်တန်းနှင့်ပတ်သက်သော မေးခွန်းများအတွက် အဖြေများ ရယူနိုင်ပြီး အခြားသင်ယူသူများနှင့်လည်း ဆက်သွယ်နိုင်ပါသည်။
 
-## Repo ကို Clone သို့ Fork ပြုလုပ်ပါ
+## ဤ repo ကို clone သို့မဟုတ် fork လုပ်ပါ
 
-စတင်ရန်အတွက် GitHub Repository ကို clone သို့မဟုတ် fork ပြုလုပ်ပါ။ ဒါကြောင့် သင်တန်းထဲပါ ကုဒ် နမူနာများကို ကိုယ်တိုင်လည်ပတ်၊ စမ်းသပ် နှင့် ပြင်ဆင်နိုင်မှာဖြစ်ပါတယ်။
+စတင်ရန် GitHub Repository ကို clone သို့မဟုတ် fork လုပ်ပါ။ ထိုသို့လုပ်ခြင်းဖြင့် ကုဒ်ကို run၊ စမ်းသပ်၊ ပြင်ဆင်နိုင်ရန် သင်တန်းအကြောင်းအရာ၏ သင့်ကိုယ်ပိုင်ဗားရှင်းကို ရရှိပါမည်!
 
-ဒီကိုလည်း <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">repo ကို fork ပြုလုပ်ရန်</a>ကလစ်ခြယ်ချနိုင်ပါတယ်။
+ဤအရာကို အောက်ပါလင့်ခ်မှ <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">repo ကို fork လုပ်ခြင်း</a>
 
-သင်ယခုသင်တန်းရဲ့ ကိုယ်ပိုင် forked ဗားရှင်းကို အောက်ပါလင့်에게 ရရှိထားပြီဖြစ်သည်။
+ယခု အောက်ပါလင့်ခ်တွင် ဤသင်တန်း၏ သင် fork လုပ်ထားသော ကိုယ်ပိုင်ဗားရှင်း ရှိနေသင့်ပါသည်။
 
-![Forked Repo](../../../translated_images/my/forked-repo.33f27ca1901baa6a.webp)
+![Fork လုပ်ထားသော repo](../../../translated_images/my/forked-repo.33f27ca1901baa6a.webp)
 
-### Shallow Clone (workshop / Codespaces အတွက် အကြံပြု)
+### Shallow clone (workshop အတွက် အကြံပြုထားသည် / Codespaces)
 
-  > အပြည့်အစုံ repo မှာ ဖိုင်တွေကောင်း အင်္ဂါရပ်တွေကြီးကြီး (~3 GB) ရှိနိုင်ပါတယ်။ workshop သို့တက်ရောက်မယ်ဆို၊ သို့မဟုတ် သင်ခန်းစာ ဖိုလ်ဒါသေးသေးသာ လိုအပ်မယ်ဆို shallow clone (သို့မဟုတ် sparse clone) သာကြောင့် အနည်းငယ်သာ download လုပ်ရမှာ ဖြစ်ပါတယ်။
+  >repository အပြည့်အစုံသည် ကြီးမားနိုင်သည် (~3 GB) history နှင့် ဖိုင်အားလုံးကို ဒေါင်းလုဒ်လုပ်သည့်အခါ ဖြစ်သည်။ Workshop သို့သာ တက်ရောက်မည် သို့မဟုတ် သင်ခန်းစာဖိုင်တွဲ အနည်းငယ်သာ လိုအပ်ပါက shallow clone (သို့မဟုတ် sparse clone) သည် ဒေါင်းလုဒ်လုပ်ရသည့် ပမာဏကို များစွာ လျှော့ချပေးသည်။
 
-#### ယူဆောင်မယ့် shallow clone — သမိုင်းကြောင်းနည်း၊ ဖိုင်အားလုံးပါ
+#### အမြန် shallow clone — history အနည်းဆုံး၊ ဖိုင်အားလုံး
 
-အောက်ကမီရှင်းတွေမှာ `<your-username>` ကို သင့်ရဲ့ fork URL (သို့မဟုတ် upstream URL ကို သင်ကြိုက်နှစ်သက်တယ်ဆို) ဖြင့် အစားထိုးပါ။
+အောက်ပါ command များရှိ `<your-username>` ကို သင့် fork URL ဖြင့် အစားထိုးပါ (ကြိုက်နှစ်သက်ပါက upstream URL ကိုလည်း သုံးနိုင်သည်).
 
-နောက်ဆုံး commit history ကိုသာ clone လုပ်ချင်တယ်ဆိုလျှင် (ဒေါင်းလုဒ် သေးငယ်သည်):
+နောက်ဆုံး commit history ကိုသာ clone လုပ်ရန် (ဒေါင်းလုဒ်ပမာဏ နည်းသည်):
 
 ```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-အထူး branch တစ်ခု clone လုပ်ချင်ရင်:
+သတ်မှတ်ထားသော branch ကို clone လုပ်ရန်-
 
 ```bash
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### နည်းလမ်းအချို့ (partial sparse) clone — နည်းနည်းသော blob များနှင့် ရွေးချယ်ထားတဲ့ဖိုလ်ဒါတွေကိုသာ clone
+#### Partial (sparse) clone — blob အနည်းဆုံးနှင့် ရွေးချယ်ထားသော ဖိုင်တွဲများသာ
 
-ဒါက partial clone နဲ့ sparse-checkout ကိုသုံးသောနည်းဖြင့် (Git 2.25+ လိုအပ်ပြီး partial clone ကိုထောက်ပံ့တဲ့ကြီးမားသော Git version များ အကြံပြုသည်။)
+ဤနည်းလမ်းသည် partial clone နှင့် sparse-checkout ကို အသုံးပြုသည် (Git 2.25+ လိုအပ်ပြီး partial clone ကို ပံ့ပိုးသည့် ခေတ်မီ Git ဗားရှင်းကို အကြံပြုသည်):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-Repo folder ထဲကို ဝင်ပါ။
+repo ဖိုင်တွဲထဲသို့ ဝင်ပါ-
 
 ```bash
 cd ai-agents-for-beginners
 ```
 
-ထို့နောက် သင်လိုချင်သောဖိုလ်ဒါတွေကို သတ်မှတ်ပါ ( အောက်ပါဥပမာတွင် ဖိုလ်ဒါနှစ်ခုပါဝင်သည်)။
+ထို့နောက် လိုချင်သော ဖိုင်တွဲများကို သတ်မှတ်ပါ (အောက်ပါဥပမာတွင် ဖိုင်တွဲနှစ်ခုကို ပြထားသည်):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-Clone ပြီးလျှင် ဖိုင်တွေ အတည်ပြုပြီး နေရာလွတ်ချင်လျှင် (Git သမိုင်း မလိုလျှင်) ဤ Repo metadata ကို ဖျက်ပစ်ပါ (💀မပြန်ဖွင့်နိုင်။ Git ဂဲ့ာကုပ်ဘ်အလုပ်ပိတ်မိပါလိမ့်မယ်)။
+clone လုပ်ပြီး ဖိုင်များကို စစ်ဆေးပြီးနောက် ဖိုင်များသာ လိုအပ်ပြီး နေရာလွတ် ပြန်ရယူလိုပါက (git history မပါ)၊ repository metadata ကို ဖျက်ပါ (💀ပြန်လည်ပြင်ဆင်၍မရပါ — Git လုပ်ဆောင်ချက်အားလုံး ဆုံးရှုံးမည်):
 
 ```bash
 # zsh/bash
@@ -70,41 +70,41 @@ rm -rf .git
 Remove-Item -Recurse -Force .git
 ```
 
-#### GitHub Codespaces သုံးခြင်း (ဒေါင်းလုဒ် ကြီးမားမှုကို ရှောင်တခင် အကြံပြု)
+#### GitHub Codespaces ကို အသုံးပြုခြင်း (စက်တွင်းသို့ ပမာဏများစွာ ဒေါင်းလုဒ်လုပ်ရခြင်းကို ရှောင်ရန် အကြံပြုသည်)
 
-- ဒီ repo အတွက် [GitHub UI](https://github.com/codespaces) မှာ Codespace အသစ် တစ်ခု ဖန်တီးပါ။
+- ဤ repo အတွက် Codespace အသစ်တစ်ခုကို ဖန်တီးရန် [GitHub UI](https://github.com/codespaces).  
 
-- ဒါဆိုပြီး Codespace ရဲ့ terminal မှာ အထက်ပါ shallow / sparse clone commands တစ်ခုခု run ပြီး သင့်လိုချင်တဲ့ သင်ခန်းစာ ဖိုလ်ဒါတွေကို Codespace workspace ထဲ ဆွဲနိုင်ပါသည်။
-- ရွေးချယ်စရာ: Codespaces အတွင်း cloned လုပ်ပြီးနောက် `.git` ဖိုင်ကို ဖျက်ပစ်၍ နေရာလွတ်နိုင်သည် (အပေါ်က ဖျက်ပစ်မှု ကုတ်ကြောင်းကို ကြည့်ပါ)။
-- သတိပြုရန်၊ repo ကို Codespaces တွင် တိုက်ရိုက်ဖွင့်ချင်တယ်ဆို၊ ဒါဟာ Codespaces အတွက် devcontainer ပတ်ဝန်းကျင်တွေကို ဖန်တီးသွားမှာဖြစ်ပြီး သင်လိုချင်သတာထက် ပိုမို provision လုပ်ပေးနိုင်သည်။
+- အသစ်ဖန်တီးထားသော codespace ၏ terminal တွင် အထက်ပါ shallow/sparse clone command များထဲမှ တစ်ခုကို run ပြီး သင်လိုအပ်သော သင်ခန်းစာဖိုင်တွဲများကိုသာ Codespace workspace ထဲသို့ ထည့်ပါ။
+- လိုအပ်ပါက Codespaces အတွင်း clone လုပ်ပြီးနောက် နေရာလွတ် ထပ်မံရယူရန် .git ကို ဖယ်ရှားပါ (အထက်ပါ ဖယ်ရှားရန် command များကို ကြည့်ပါ).
+- မှတ်ချက်- repo ကို Codespaces တွင် တိုက်ရိုက်ဖွင့်လိုပါက (ထပ်မံ clone မလုပ်ဘဲ)၊ Codespaces သည် devcontainer environment ကို တည်ဆောက်မည်ဖြစ်ပြီး သင်လိုအပ်သည်ထက် ပိုမိုသော resource များကို ပြင်ဆင်ပေးနိုင်ကြောင်း သတိပြုပါ။
 
 #### အကြံပြုချက်များ
 
-- ဟိုကလုံ URL ကို အမြဲသင့် fork URL ဖြင့် အစားထိုးပါ (ပြင်ဆိုင်ရန်/ commit တင်ရန်လိုလျှင်)။
-- နောက်ပြီးတွင် သမိုင်းကြောင်း (history) ပိုမိုလိုအပ်လာပါက ဖိုလ်ဒါများကို sparse-checkout ဖြင့် ထပ်မံ ထည့်သွင်း fetch လုပ်နိုင်ပါသည်။
+- ပြင်ဆင်လိုပါက clone URL ကို သင့် fork ဖြင့် အမြဲအစားထိုးပါ/commit လုပ်ရန်။
+- နောက်ပိုင်းတွင် history သို့မဟုတ် ဖိုင်များ ပိုလိုအပ်လာပါက ၎င်းတို့ကို fetch လုပ်နိုင်သည်၊ သို့မဟုတ် နောက်ထပ်ဖိုင်တွဲများ ပါဝင်စေရန် sparse-checkout ကို ပြင်ဆင်နိုင်သည်။
 
-## ကုဒ် run ပြုလုပ်ခြင်း
+## ကုဒ်ကို run ခြင်း
 
-ဒီသင်တန်းမှာ AI Agents တည်ဆောက်ရာ Jupyter Notebooks စီးရီးများကို တိုက်ရိုက် အတွေ့အကြုံရရှိရန် run လုပ်နိုင်ပါသည်။
+ဤသင်တန်းတွင် AI Agent များ တည်ဆောက်ခြင်းကို လက်တွေ့လေ့ကျင့်ရန် run နိုင်သော Jupyter Notebook များ ပါဝင်သည်။
 
-ကုဒ်နမူနာများမှာ **Microsoft Agent Framework (MAF)** ကို `FoundryChatClient` နဲ့ အသုံးပြုပြီး **Microsoft Foundry Agent Service V2** (Responses API) ကို **Microsoft Foundry** မှ တဆင့် ဆက်သွယ်သည်။
+Foundry notebook များသည် အောက်ပါတို့ကို အသုံးပြုသည်- **Microsoft Agent Framework (MAF)**. `FoundryChatClient` သည် request များကို အောက်ပါနေရာသို့ ပို့သည်- **သင့် Foundry project ရှိ Responses API**. agent နှင့် ၎င်း၏ Python tool များသည် kernel ထဲတွင် run သည်။ `as_agent()` ကို ခေါ်ခြင်းသည် hosted agent ကို publish လုပ်ခြင်း မဟုတ်ပါ။
 
-Python notebook အားလုံးကို `*-python-agent-framework.ipynb` လို label ထားသည်။
+အောက်ပါညွှန်ကြားချက်များသည် `*-python-agent-framework.ipynb` notebook များအတွက် ဖြစ်သည်။ သီးခြား Azure OpenAI နှင့် local-model notebook များအပါအဝင် အခြား Python နမူနာများတွင် ကိုယ်ပိုင်လိုအပ်ချက်များ ရှိသည်။
 
 ## လိုအပ်ချက်များ
 
-- Python 3.12+ အကြောင်း
-  - **သတိပေးချက်**: သင် Python 3.12 မရှိသေးလျှင် install ပြုလုပ်ပါ။ ပြီးနောက် python3.12 ဖြင့် venv ကိုဖန်တီးကာ requirements.txt မှ အမှန်တကယ်လိုအပ်သော version များကို စစ်ဆေးထည့်သွင်းပါ။
+- Python 3.12+
+  - **မှတ်ချက်**: Python3.12 ကို ထည့်သွင်းမထားပါက ထည့်သွင်းပါ။ ထို့နောက် requirements.txt ဖိုင်မှ မှန်ကန်သောဗားရှင်းများ ထည့်သွင်းနိုင်ရန် python3.12 ဖြင့် သင့် venv ကို ဖန်တီးပါ။
   
     >ဥပမာ
 
-    Python venv directory ဖန်တီးခြင်း
+    Python venv directory ကို ဖန်တီးပါ-
 
     ```bash
     python -m venv venv
     ```
 
-    ထိုပြီးနောက် venv environment ကို ဖွင့်ပါ
+    ထို့နောက် အောက်ပါအတွက် venv environment ကို activate လုပ်ပါ-
 
     ```bash
     # zsh/bash
@@ -116,83 +116,84 @@ Python notebook အားလုံးကို `*-python-agent-framework.ipynb` 
     venv\Scripts\activate
     ```
 
-- .NET 10+: .NET ဖြင့် စမ်းသပ်ကုဒ်များအတွက် [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) သို့မဟုတ် နောက်ထပ်version ကို install လုပ်ပါ။ ထိုပြီးနောက် .NET SDK version ကို စစ်ဆေးပါ။
+- .NET 10+: .NET အသုံးပြုသော နမူနာကုဒ်များအတွက် အောက်ပါတို့ကို ထည့်သွင်းပါ- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) သို့မဟုတ် ၎င်းထက်နောက်ကျသောဗားရှင်း။ ထို့နောက် ထည့်သွင်းထားသော .NET SDK ဗားရှင်းကို စစ်ဆေးပါ-
 
     ```bash
     dotnet --list-sdks
     ```
 
-- **Azure CLI** — အတည်ပြုရန်လိုအပ်သည်။ [aka.ms/installazurecli](https://aka.ms/installazurecli) မှ install လုပ်ပါ။
-- **Azure Subscription** — Microsoft Foundry နှင့် Microsoft Foundry Agent Service သုံးရန်။
-- **Microsoft Foundry Project** — မော်ဒယ်တစ်ခု deploy ပြီးသော project ဖြစ်သည် (ဥပမာ `gpt-5-mini`) ။ [အဆင့် ၁](#အဆင့်-၁-microsoft-foundry-project-ဖန်တီးခြင်း) ကိုကြည့်ပါ။
+- **Azure CLI** — အထောက်အထားစစ်ဆေးရန် လိုအပ်သည်။ အောက်ပါနေရာမှ ထည့်သွင်းပါ- [aka.ms/installazurecli](https://aka.ms/installazurecli).
+- **Azure Subscription** — Microsoft Foundry နှင့် Microsoft Foundry Agent Service ကို အသုံးပြုရန်။
+- **Microsoft Foundry Project** — deploy လုပ်ထားသော model ပါဝင်သည့် project (ဥပမာ၊ `gpt-5-mini`)။ အောက်ပါ [အဆင့် ၁](#step-1-create-a-microsoft-foundry-project) ကို ကြည့်ပါ။
 
-ဒီ repo ရဲ့ root folder ထဲမှာ `requirements.txt` ဖိုင်ပါရှိပြီး ကုဒ်နမူနာတွေ run ဖို့လိုအပ်တဲ့ Python package အားလုံး ပါဝင်သည်။
+ဤ repository ၏ root တွင် `requirements.txt` ဖိုင်တစ်ခု ပါဝင်ပြီး နမူနာကုဒ်များကို run ရန် လိုအပ်သော Python package အားလုံး ပါဝင်သည်။
 
-ရှိနေသော terminal မှာ အောက်ဖော်ပြထားသော command ကို run လုပ်ကာ ထည့်သွင်းနိုင်ပါသည်။
+repository ၏ root ရှိ terminal တွင် အောက်ပါ command ကို run ၍ ၎င်းတို့ကို ထည့်သွင်းနိုင်သည်-
 
 ```bash
 pip install -r requirements.txt
 ```
 
-conflict မဖြစ်အောင် Python virtual environment တစ်ခု ဖန်တီးရန် အကြံပြုပါသည်။
+ပဋိပက္ခများနှင့် ပြဿနာများကို ရှောင်ရှားရန် Python virtual environment တစ်ခု ဖန်တီးရန် အကြံပြုသည်။
 
-## VSCode Setup ပြုလုပ်ခြင်း
+## VSCode ကို ပြင်ဆင်ခြင်း
 
-VSCode မှာမှန်ကန်တဲ့ Python version ကို သုံးနေခြင်းကို သေချာစေပါ။
+VSCode တွင် မှန်ကန်သော Python ဗားရှင်းကို အသုံးပြုနေကြောင်း သေချာစေပါ။
 
-![image](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
+![ပုံ](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
-## Microsoft Foundry နဲ့ Microsoft Foundry Agent Service ကို စတင်ပြင်ဆင်ခြင်း
+## Microsoft Foundry နှင့် Microsoft Foundry Agent Service ကို ပြင်ဆင်ခြင်း
 
-### အဆင့် ၁: Microsoft Foundry Project ဖန်တီးခြင်း
+### အဆင့် ၁- Microsoft Foundry Project တစ်ခု ဖန်တီးပါ
 
-စာအုပ်မှတ်တမ်းများကို အလုပ်လုပ်ရန် Microsoft Foundry **ပရောဂျက်** တစ်ခုရှိပြီး မော်ဒယ်တစ်ခု အမှုဆောင်ထားရမည်။ လတ်တလော Microsoft Foundry အတွေ့အကြုံတွင် တိုက်ရိုက် ပရောဂျက်ကို ဖန်တီးပါ။ hub လိုအပ်ခြင်း မရှိပါ။
+notebook များကို run ရန် deploy လုပ်ထားသော model ပါဝင်သည့် Microsoft Foundry **project** တစ်ခု လိုအပ်သည်။ အသုံးပြုခွင့်ရှိပြီးသားဖြစ်ပါက အဆင့် ၂ သို့ ကျော်သွားပါ။ မဟုတ်ပါက လက်ရှိ Microsoft Foundry တွင် project ကို ဖန်တီးပါ။ hub မလိုအပ်ပါ။
 
-1. [ai.azure.com](https://ai.azure.com) သို့ဝင်၍ Azure အကောင့်ဖြင့် login ဝင်ပါ။
-2. **ပရောဂျက်ဖန်တီးရန်** ကို ရွေးချယ်ပြီး ပရောဂျက်ဖန်တီးရန် လမ်းညွှန်ချက်များကို လိုက်နာပါ။
-3. ပရောဂျက်အတွင်း **မော်ဒယ်များ + အသုံးပြုမှုများ** → **မော်ဒယ် အမှုဆောင်** မှ `gpt-5-mini` စသည့် မော်ဒယ်တစ်ခုကို အမှုဆောင်ပါ။
+1. အောက်ပါနေရာသို့ သွားပါ- [ai.azure.com](https://ai.azure.com) ထို့နောက် သင့် Azure account ဖြင့် sign in ဝင်ပါ။
+2. အောက်ပါတို့ကို ရွေးပါ- **Create project** ထို့နောက် ညွှန်ကြားချက်များအတိုင်း သင့် project ကို ဖန်တီးပါ။
+3. project ထဲတွင် အောက်ပါနေရာသို့ သွားပါ- **Build** → **Models**, ထို့နောက် ပံ့ပိုးထားသော model တစ်ခုကို ရွေးပြီး deploy လုပ်ပါ။
 
-### အဆင့် ၂: Project Endpoint နဲ့ Model Deployment Name ရယူခြင်း
+### အဆင့် ၂- သင့် Project Endpoint နှင့် Model Deployment Name ကို ရယူပါ
 
-Microsoft Foundry portal မှ သင့် project ထဲမှာ:
+Microsoft Foundry portal ရှိ သင့် project မှ-
 
-- **Project Endpoint** — **Overview** စာမျက်နှာသို့သွားပြီး endpoint URL ကို ကူးယူပါ။
+- **Project Endpoint** — အောက်ပါစာမျက်နှာသို့ သွားပါ- **Overview** ထို့နောက် endpoint URL ကို ကူးယူပါ။
 
 ![Project Connection String](../../../translated_images/my/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **Model Deployment Name** — **Models + Endpoints** သွားပြီး deploy ထားသော မော်ဒယ်ကို ရွေးယူပြီး **Deployment name** (ဥပမာ `gpt-5-mini`) ကို မှတ်သားပါ။
+- **Model Deployment Name** — အောက်ပါနေရာသို့ သွားပါ- **Build** → **Models**, ထို့နောက် deploy လုပ်ထားသော model ကို ရွေးပြီး ၎င်း၏ deployment name ကို မှတ်ထားပါ။
 
-### အဆင့် ၃: `az login` ဖြင့် Azure တွင် လက်မှတ်ထိုးဝင်ရောက်ခြင်း
+### အဆင့် ၃- အောက်ပါတို့ဖြင့် Azure သို့ sign in ဝင်ပါ- `az login`
 
-Jupyter notebook များသည် သင့် **Azure CLI sign-in** စနစ်ဖြင့် အတည်ပြုမှုများ ပြုလုပ်သည် — `AzureCliCredential` သို့မဟုတ် `DefaultAzureCredential` (အောက်ပါ `az login` session ကို ဖမ်းယူသည်) ကို `azure-identity` package မှ အသုံးပြုသည် — အတည်ပြုရန် API key မလိုအပ်ဘဲ လည်ပတ်ပါတယ်။ တချို့ သင်ခန်းစာများနှင့် ထည့်သွင်းမှုများတွင် API keys ဖြင့် အတည်ပြုမှု လိုအပ်နိုင်သောကြောင့် သင်ခန်းစာစာရင်းမှုအနေဖြင့် environment variables စစ်ဆေးပါ။ CLI ဖြင့် လက်မှတ်ထိုးဝင်ထားကြောင်းလိုအပ်သည်။
+အောက်ပါတို့ကို run ပါ- `az login` terminal တစ်ခုတွင် **သင့် Jupyter kernel ကို run နေသော စက် သို့မဟုတ် Codespace ပေါ်တွင်**. အဆင့် ၁ မှ project ပါဝင်သည့် subscription ကို ရွေးပါ။
 
-1. **Azure CLI ကို install လုပ်ပါ** (မရှိသေးလျှင်): [aka.ms/installazurecli](https://aka.ms/installazurecli)
+#### ကိုယ်ပိုင် Microsoft account များ
 
-2. **လက်မှတ်ထိုးဝင်ရန်** အောက်ပါအတိုင်း run ပါ:
+ကိုယ်ပိုင် Microsoft account တစ်ခု (ဥပမာ `@hotmail.com` သို့မဟုတ် `@outlook.com`) သည် Azure free သို့မဟုတ် pay-as-you-go subscription ရှိပါက ဤ notebook များကို အသုံးပြုနိုင်သည်။ အလုပ် သို့မဟုတ် ကျောင်း account သို့မဟုတ် tenant အသစ် **မလိုအပ်** ပါ။ သင့် subscription သည် Microsoft Entra tenant တစ်ခုနှင့် ချိတ်ဆက်ပြီးဖြစ်သည်။ ၎င်းကို မကြာခဏ အောက်ပါအတိုင်း ခေါ်သည်- **Default Directory**. အသုံးပြုနိုင်သော model deployment နှင့် quota တို့ လိုအပ်ဆဲဖြစ်သည်။ model ခေါ်ဆိုမှုများအတွက် အခကြေးငွေ ကောက်ခံနိုင်သည်။
 
-    ```bash
-    az login
-    ```
+Azure portal တွင် သင့် subscription ပါဝင်သော directory သို့ ပြောင်းပြီး အောက်ပါတို့ကို ကူးယူပါ- **Microsoft Entra ID → Overview → Tenant ID**. CLI တွင် မှန်ကန်သော subscription ကို ရွေးထားပြီးဖြစ်ပါက `az account show --query tenantId -o tsv` သည် တူညီသော ID ကို ပြပေးသည်။ အောက်ပါ placeholder များကို အစားထိုးပါ (ထောင့်ကွင်းများအပါအဝင်):
 
-    browser မဲ့ remote/Codespace ပတ်ဝန်းကျင်တွင်ပါက:
+```azurecli
+az login --tenant "<tenant-id>"
+az account set --subscription "<subscription-id>"
+```
 
-    ```bash
-    az login --use-device-code
-    ```
+> **အဘယ်ကြောင့် `az login`?** ဤ notebook များသည် အောက်ပါတို့ကို အသုံးပြုသည်- `AzureCliCredential` ထို့ကြောင့် editor တွင် cache လုပ်ထားသော အခြား account မဟုတ်ဘဲ သင်ရွေးထားသော CLI identity ကို အသုံးပြုသည်။ model API key မလိုအပ်ပါ။ ပုံမှန်အားဖြင့် သင်သည် **မလို** ပါ၊ အောက်ပါတို့ကို ထည့်ပေးရန်- `--scope`။ SDK သည် service အတွက် token တောင်းခံသည်။ CLI က Foundry audience အတွက် ထပ်မံ sign in ဝင်ရန် အတိအလင်း တောင်းဆိုပါက အောက်ပါတို့ကို အသုံးပြုပါ- `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`။ အောက်ပါ `https://` prefix ကို ထိန်းသိမ်းပါ။
 
-3. **သင့် Subscription ကို ရွေးချယ်ပါ** — သင့် Foundry project ပါဝင်သော subscription ကိုရွေးပါ။
+#### သင်ယူသူအား project သို့ အသုံးပြုခွင့်ပေးပါ
 
-4. **လက်မှတ်ထိုးဝင်မှု အတည်ပြုပါ**:
+ဤ notebook များကို ရှိပြီးသား deployment နှင့် တွဲဖက် run ရန် အောက်ပါ role ကို အသုံးပြုပါ- **Foundry User** (ယခင်အမည် **Azure AI User**) အောက်ပါနေရာတွင်- **Foundry project**, သို့မဟုတ် ၎င်း၏ parent resource မှ အမွေဆက်ခံထားသော ညီမျှသည့် data-plane ခွင့်ပြုချက်များကို အသုံးပြုပါ။ ဤ role သည် project inference နှင့် agent တည်ဆောက်ခြင်းကို ပံ့ပိုးသည်။ Azure resource ကို ကြည့်ရှုရန် သို့မဟုတ် စီမံရန် ခွင့်ပြုချက်တစ်ခုတည်းဖြင့် data-plane အသုံးပြုခွင့် မရပါ။ အဆင့် ၁ တွင် project ဖန်တီးခြင်းနှင့် model deploy လုပ်ခြင်းသည် သီးခြားစီမံခန့်ခွဲရေး လုပ်ငန်းများ ဖြစ်သည်။
 
-    ```bash
-    az account show
-    ```
+project ၏ အောက်ပါနေရာတွင်- **Access control (IAM)**, role မထည့်မီ သင်ယူသူ၏ အသုံးပြုခွင့်ကို စစ်ဆေးပါ။ လိုအပ်ပါက ထို scope တွင် role သတ်မှတ်ခွင့်ရှိသူကို တောင်းဆိုပါ (ဥပမာ ထိုနေရာရှိ **Owner** တစ်ဦး) အောက်ပါ command ကို run ရန်။ သင်ယူသူ၏ အောက်ပါတို့ကို အသုံးပြုပါ- **project ၏ tenant ရှိ user object ID**, အီးမေးလ်၊ tenant ID သို့မဟုတ် subscription ID မဟုတ်ပါ။ သင်ယူသူသည် sign in ဝင်ပြီးနောက် အောက်ပါတို့ဖြင့် ရယူနိုင်သည်- `az ad signed-in-user show --query id -o tsv`။ project ၏ Azure **resource ID** (အောက်ပါတို့ဖြင့် အဆုံးသတ်သည်- `/accounts/<account>/projects/<project>`) အပြည့်အစုံကို portal properties မှ ကူးယူပါ။ ၎င်းသည် **မဟုတ်** ပါ၊ HTTPS endpoint မဟုတ်ပါ။
 
-> **ဘာကြောင့် `az login` လဲ?** notebooks များသည် `azure-identity` package မှ `AzureCliCredential` (သို့မဟုတ် `DefaultAzureCredential` ကို အသုံးပြု၍ သင့် Azure CLI လက်မှတ်ထိုးစက်ရှင်ကို ဖမ်းယူပြီး) အသုံးပြုပါသည်။ ထို့ကြောင့် API keys သို့မဟုတ် အရေးကြီးသော secret များ `.env` ဖိုင်တွင် မသွင်းရပါ။ ဒါဟာ [လုံခြုံရေးအတွက် အကောင်းဆုံး လမ်းညွှန်ချက်](https://learn.microsoft.com/azure/developer/ai/keyless-connections) ဖြစ်ပါသည်။
+```azurecli
+az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
+```
 
-### အဆင့် ၄: သင့် `.env` ဖိုင် ကိုဖန်တီးပါ
+ဤသည် အောက်ပါနေရာတွင် အကြံပြုထားသော တည်ငြိမ်သည့် role ID ဖြစ်သည်- [Microsoft Learn: Foundry အတွက် role-based access control](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)။ သတ်မှတ်မှုအသစ် အကျိုးသက်ရောက်ရန် မိနစ်အနည်းငယ် စောင့်ပါ။
 
-ဥပမာဖိုင်ကို ကူးယူပါ:
+### အဆင့် ၄- သင့် `.env` ဖိုင်ကို ဖန်တီးပါ
+
+ဥပမာဖိုင်ကို ကူးယူပါ-
 
 ```bash
 # zsh/bash
@@ -204,110 +205,117 @@ cp .env.example .env
 Copy-Item .env.example .env
 ```
 
-`.env` ဖိုင်ကို ဖွင့်ပြီး အောက်ပါတန်ဖိုးများ ဖြည့်စွက်ပါ
+အောက်ပါတို့ကို ဖွင့်ပါ- `.env` ထို့နောက် ဤတန်ဖိုးနှစ်ခုကို ဖြည့်ပါ-
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-project>.services.ai.azure.com/api/projects/<your-project-id>
+AZURE_AI_PROJECT_ENDPOINT=https://<your-foundry-account>.services.ai.azure.com/api/projects/<your-project-name>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 ```
 
-| အပြောင်းအလဲ | ရှာဖွေရာနေရာ |
+| Variable | ရှာဖွေရမည့်နေရာ |
 |----------|-----------------|
-| `AZURE_AI_PROJECT_ENDPOINT` | Foundry portal → သင့် project → **Overview** စာမျက်နှာ |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portal → **Models + Endpoints** → သင် deploy ထားသော မော်ဒယ်အမည် |
+| `AZURE_AI_PROJECT_ENDPOINT` | Foundry portal → သင့် project → **Overview** စာမျက်နှာ |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portal → **Build** → **Models** → deploy လုပ်ထားသော model ၏ deployment name |
+| `AZURE_TENANT_ID` (မဖြစ်မနေ မလိုအပ်) | token request များကို project ၏ directory တွင်သာ သတ်မှတ်ရန် အဆင့် ၃ မှ tenant ID ကို ထည့်ပါ။ လက်ရှိအသုံးပြုနေသော CLI directory ကို သုံးရန် မသတ်မှတ်ဘဲ ထားပါ။ |
 
-ဒီအထိ လုပ်ပါမယ်ဆိုရင် သင်ခန်းစာအများစုအတွက် ကောင်းမွန်ပါပြီ။ notebooks များသည် သင့် `az login` session ဖြင့် အလိုအလျောက် အတည်ပြုမှု ပြုလုပ်ပါလိမ့်မယ်။
+သင်ခန်းစာအများစုအတွက် ဒါဆို ပြီးပါပြီ! notebook များသည် သင့်အောက်ပါ session မှတစ်ဆင့် အလိုအလျောက် အထောက်အထားစစ်ဆေးမည်- `az login` session။
 
-### အဆင့် ၅: Python Dependencies များ ထည့်သွင်းပါ
+### အဆင့် ၅- Python Dependency များကို ထည့်သွင်းပါ
 
 ```bash
 pip install -r requirements.txt
 ```
 
-သင်ဖန်တီးထားသော virtual environment ထဲတွင် သုံးရန် အကြံပြုသည်။
+၎င်းကို အစောပိုင်းတွင် ဖန်တီးထားသော virtual environment အတွင်း run ပြီး ထို environment ကို notebook ၏ Jupyter kernel အဖြစ် ရွေးပါ။
 
-## စိတ်ကြိုက်တပ်ဆင်ခြင်း: Azure AI Search (သင်ခန်းစာ ၅ နှင့် ၁၆)
+### ပြင်ဆင်မှုကို စစ်ဆေးပါ
 
-သင်ခန်းစာ ၅ (Agentic RAG) နှင့် သင်ခန်းစာ ၁၆ ဖိုင်များမှာ မည်သည့်အပို resource အသုံးမပြုဘဲ **in-memory knowledge base** ဖြင့် တိုက်ရိုက် run နိုင်သည်။ သင့်ရဲ့နောက်ခံအနေနဲ့ တကယ့် **Azure AI Search** index အသုံးပြုချင်သော်လည်း သင်ခန်းစာ ၁၆ notebook သည် ယခုအခါ key-based authentication ကိုသာ သုံးသည်။ အဲဒါက `AZURE_SEARCH_SERVICE_ENDPOINT` နဲ့ `AZURE_SEARCH_API_KEY` နှစ်ခုလုံး သတ်မှတ်ထားမှသာ memory-based search မှ Azure AI Search သို့ ပြောင်းသွားပြီး၊ မဟုတ်လျှင် အမြဲ memory search ကို သုံးပါသည်။ ထို့ကြောင့် တကယ် index ကို အသုံးပြုရန် admin key ကိုလည်း သတ်မှတ်ထားရန်လိုပါသည်။ keyless authentication ကို Microsoft Entra ID (RBAC) ဖြင့် သုံးရန် သင့်ရဲ့ production code တွင် အကြံပြုသည်။ ဒီသင်တန်းရဲ့ အခြားနေရာများတွင် အသုံးပြုထားသော `az login` လမ်းကြောင်းနှင့် ကိုက်ညီသည်။
+- [ ] အောက်ပါတို့ကို run ပါ- `az account show` kernel ၏ environment တွင်။ အောက်ပါတို့ကို စစ်ဆေးပါ- `tenantId` နှင့် subscription `id` တို့ကို Azure portal ရှိ Foundry project အတွက် ပြထားသော directory နှင့် subscription တို့နှင့် တိုက်ဆိုင်စစ်ဆေးပါ။
+- [ ] အောက်ပါတို့ကို run ပါ- `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`။ timestamp တစ်ခု ပြလာခြင်းသည် Entra က Foundry token ထုတ်ပေးခဲ့ကြောင်း ဆိုလိုသည်။ query သည် token ကိုယ်တိုင်ကို မပြသစေရန် ရှောင်ထားသည်။ ၎င်းသည် project ခွင့်ပြုချက်များကို **မစမ်းသပ်** ပါ။
+- [ ] ထို subscription ၏ Foundry resource နှင့် project ကို ဖွင့်ပါ။ ၎င်း၏ **Overview → Project endpoint** ကို အောက်ပါတို့နှင့် နှိုင်းယှဉ်ပါ- `AZURE_AI_PROJECT_ENDPOINT` သင့်အောက်ပါနေရာရှိ- `.env`၊ account hostname နှင့် အောက်ပါတို့အပါအဝင်- `/api/projects/<project-name>`။ ထို project ရှိ deployment name ကိုလည်း စစ်ဆေးပါ။ URL တစ်ခုတည်းဖြင့် subscription သို့မဟုတ် tenant ကို ခွဲခြား၍မရပါ။
+- [ ] အောက်ပါတို့ပြီးနောက်- `az login`, `az account set` သို့မဟုတ် အောက်ပါတို့ကို `.env` ပြင်ဆင်ပြီးနောက် Jupyter kernel ကို restart လုပ်ပြီး notebook ကို ပထမ cell မှစ၍ run ပါ။ preflight သည် configuration နှင့် token ရယူနိုင်မှုကို စစ်ဆေးသည်။ ပထမဆုံး agent run သည် service အသုံးပြုခွင့်ကို စစ်ဆေးသည်။ အကူအညီတောင်းသည့်အခါ token များ သို့မဟုတ် အရေးကြီးအချက်အလက်များ မဖုံးကွယ်ထားသော account output ကို မမျှဝေပါနှင့်။
 
-အောက်ပါ RBAC အဆင့်များသည် setup-guide နမူနာများနှင့် သင့်ကိုယ်ပိုင်ကုဒ်များအတွက်လည်း သက်ဆိုင်သည်။ သင်ခန်းစာ ၁၆ notebook မှာ keyless auth ကို မရရှိစေ; သင်ခန်းစာ ၁၆ ကမ်းလှမ်းမှုအတွက် endpoint နဲ့ admin key နှစ်ခုလုံး လိုအပ်သေးသည်။
+## ရွေးချယ်နိုင်သော ပြင်ဆင်မှု- Foundry IQ (Azure AI Search; သင်ခန်းစာ ၅ နှင့် ၁၆)
 
-1. သင်၏ search service တွင် role-based access ကို ခွင့်ပြုပါ။
+သင်ခန်းစာ ၅ နှင့် ၁၆ သည် **in-memory knowledge base** ကို မူလအတိုင်း အသုံးပြုသည်။ သင်ခန်းစာ ၅ သည် Search service ကို လုံးဝ ဆက်သွယ်ခြင်းမရှိပါ။ သင်ခန်းစာ ၁၆ သည် အောက်ပါတို့ **နှစ်ခုလုံး** `AZURE_SEARCH_SERVICE_ENDPOINT` နှင့် `AZURE_SEARCH_API_KEY` ကို သတ်မှတ်ထားမှသာ ရှိပြီးသား index သို့ ပြောင်းသည်။ ၎င်းသည် index ကို query လုပ်ရုံသာ ဖြစ်သောကြောင့် **query key**, ကို အသုံးပြုပါ၊ admin key ကို မသုံးပါနှင့်။ index field များအတွက် အောက်ပါတို့ကို ကြည့်ပါ- [သင်ခန်းစာ ၁၆ ၏ ကြိုတင်လိုအပ်ချက်များ](../16-deploying-scalable-agents/README.md#prerequisites) ။
+
+အောက်ပါ RBAC အဆင့်များသည် သီးခြား index ဖန်တီးခြင်းလမ်းညွှန်နှင့် သင့်ကိုယ်ပိုင်ကုဒ်အတွက် ဖြစ်သည်။ သင်ခန်းစာ notebook များအတွက် ၎င်းတို့ကို ကျော်ပါ။ ၎င်းတို့သည် သင်ခန်းစာ ၁၆ တွင် keyless Search ကို ဖွင့်ပေးခြင်း မဟုတ်ပါ။
+
+1. **role-based access ကို ဖွင့်ပါ** သင့် search service တွင်-
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     ```
 
-2. လိုအပ်သော အခန်းကဏ္ဍများ (index ဖန်တီးခြင်း၊ load လုပ်ခြင်း နှင့် မေးမြန်းခြင်း) ကို ကိုယ်ပိုင် ရယူပါ။
+2. **လိုအပ်သော role များကို သင့်ကိုယ်သင် သတ်မှတ်ပေးပါ** (ဖန်တီးရန်/index များကို load လုပ်ရန်နှင့် query လုပ်ရန်):
 
     ```bash
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     ```
 
-3. `.env` ဖိုင်အတွင်း endpoint ကို ထည့်သွင်းပါ။
+3. **endpoint ကို ထည့်ပါ** သင့်အောက်ပါနေရာသို့- `.env` ဖိုင်-
 
-| အပြောင်းအလဲ | ရှာဖွေရာနေရာ |
+| Variable | ရှာဖွေရမည့်နေရာ |
 |----------|-----------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure portal → သင့် **Azure AI Search** resource → **Overview** → URL |
-| `AZURE_SEARCH_API_KEY` | လက်ရှိ key-based auth ဖြင့် အသုံးပြုရန်လိုရှိသော Azure AI Search အတွက် လိုအပ်သည်။ Azure portal → **Settings** → **Keys** → primary admin key |
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure portal → သင့် **Azure AI Search** resource → **Overview** → URL |
+| `AZURE_SEARCH_API_KEY` | ရွေးချယ်နိုင်သော သင်ခန်းစာ ၁၆ ပေါင်းစပ်အသုံးပြုမှုအတွက်- Azure portal → သင့် search service → **Settings** → **Keys** → **Manage query keys** |
 
-> **ဘာကြောင့် keyless?** Admin keys များသည် သင့် search service တွင် အပြည့်အဝ စာရေးခွင့် ထောက်ပံ့ပြီး .env ဖိုင်မှ ဖြန့်ဝေခြင်းဖြစ်နိုင်သည်။ RBAC ဖြင့် သင့် `az login` အချက်အလက်ကိုအသုံးပြုသည်။ ဒီဟာက သင့်ရဲ့သင်ခန်းစာ notebooks များထဲမှာ အသုံးပြုထားသော keyless Entra ID နမူနာဖြစ်သည် (`AzureCliCredential` / `DefaultAzureCredential`)။ [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac) ကို ကြည့်ပါ။
+> **အဘယ်ကြောင့် keyless သုံးရသနည်း?** Admin key များသည် သင့် search service သို့ အပြည့်အဝ ရေးသားခွင့်ပေးပြီး အောက်ပါတို့မှတစ်ဆင့် ပေါက်ကြားနိုင်သည်- `.env` ဖိုင်များ။ RBAC ဖြင့် သင့် `az login` identity ကို အစားထိုးအသုံးပြုသည် — သင်တန်း notebook များ အသုံးပြုသည့် keyless Entra ID ပုံစံနှင့် တူညီသည် (အောက်ပါတို့မှတစ်ဆင့်- `AzureCliCredential` / `DefaultAzureCredential`)။ အောက်ပါတို့ကို ကြည့်ပါ- [role များအသုံးပြု၍ Azure AI Search သို့ ချိတ်ဆက်ခြင်း](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-Python နဲ့ .NET မှာ index ဖန်တီးနမူနာများအတွက် [Azure AI Search setup guide](./AzureSearch.md) ကိုကြည့်ပါ။
+အောက်ပါတို့ကို ကြည့်ပါ- [Azure AI Search ပြင်ဆင်မှုလမ်းညွှန်](./AzureSearch.md) Python နှင့် .NET ရှိ index ဖန်တီးခြင်း နမူနာအပြည့်အစုံအတွက်။
 
-## Azure OpenAI ကို တိုက်ရိုက်ခေါ်သုံးသည့် သင်ခန်းစာများအတွက် အပိုပြင်ဆင်မှု (သင်ခန်းစာ ၆ နှင့် ၈)
+## Azure OpenAI ကို တိုက်ရိုက်ခေါ်သော Notebook များအတွက် ထပ်ဆောင်းပြင်ဆင်မှု
 
-သင်ခန်းစာ ၆ နှင့် ၈ အချို့ notebooks တွင် **Azure OpenAI** ကို တိုက်ရိုက် (Responses API အသုံးပြု၍) Microsoft Foundry အသုံးမပြုဘဲခေါ်သုံးသည်။ ဒီနမူနာများဟာ ယခင်က GitHub Models ကို အသုံးပြုခဲ့ပြီး အဲဒါဟာ deprecated ဖြစ်ပြီး Responses API ကို မထောက်ပံ့တော့ဘူး။ အောက်ပါ variable များကို `.env` ဖိုင်ထဲထည့်ပါ။
+သင်ခန်းစာ ၂ ရှိ Azure OpenAI မူကွဲနှင့် သင်ခန်းစာ ၆ ရှိ system-message notebook တို့သည် ခေါ်ဆိုမှုများကို **Azure OpenAI** Foundry project မှတစ်ဆင့် မသွားဘဲ တိုက်ရိုက်ပြုလုပ်သည်။ ၎င်းတို့ကို အသုံးပြုသည့် နမူနာများအတွက်သာ အောက်ပါ variable များကို သတ်မှတ်ပါ။ ၎င်းတို့သည် `*-python-agent-framework.ipynb`.
 
-| အပြောင်းအလဲ | ရှာဖွေရာနေရာ |
+| Variable | ရှာတွေ့နိုင်သည့်နေရာ |
 |----------|-----------------|
-| `AZURE_OPENAI_ENDPOINT` | Azure portal → သင့် **Azure OpenAI** resource → **Keys and Endpoint** → Endpoint (ဥပမာ `https://<your-resource>.openai.azure.com`) |
-| `AZURE_OPENAI_DEPLOYMENT` | သင် deploy ထားသော မော်ဒယ်အမည် (ဥပမာ `gpt-5-mini`) သည် Responses API ကို ထောက်ပံ့သည် |
-| `AZURE_OPENAI_API_KEY` | ရွေးချယ်စရာ — `az login` / Entra ID မလိုဘဲ key-based auth သုံးချင်လျှင်သာ |
+| `AZURE_OPENAI_ENDPOINT` | Azure portal → သင့် **Azure OpenAI** resource → **Keys and Endpoint** → Endpoint (ဥပမာ `https://<your-resource>.openai.azure.com`) |
+| `AZURE_OPENAI_DEPLOYMENT` | သင် deploy လုပ်ထားသော model ၏အမည် (ဥပမာ `gpt-5-mini`) Responses API ကို ပံ့ပိုးသော |
+| `AZURE_OPENAI_API_KEY` | အသုံးပြုပါကသာ ရွေးချယ်နိုင်သည် — key-based auth ကို အသုံးပြုသည့်အခါ `az login` / Entra ID |
 
-> Responses API သည် `/openai/v1/` stable endpoint ကို အသုံးပြုတဲ့အတွက် `api-version` မလိုအပ်ပါ။ Keyless Entra ID auth ကိုအသုံးပြုရန် `az login` ဖြင့် လက်မှတ်ထိုးဝင်ပါ။
+> Responses API သည် တည်ငြိမ်သော `/openai/v1/` endpoint ကို အသုံးပြုသောကြောင့် `api-version` မလိုအပ်ပါ။ ဝင်ရောက်အသုံးပြုရန် `az login` ဖြင့် sign in လုပ်ပြီး key မလိုသော Entra ID authentication ကို အသုံးပြုပါ။
 
 ## အခြား Provider: MiniMax (OpenAI-Compatible)
 
-[MiniMax](https://platform.minimaxi.com/) သည် OpenAI-Compatible API မှတဆင့် 204K token အထိ ရနိုင်သော large-context မော်ဒယ်များကို ပံ့ပိုးသည်။ Microsoft Agent Framework ရဲ့ `OpenAIChatClient` သည် OpenAI-compatible endpoint များနှင့် လက်တွဲလုပ်နိုင်သောကြောင့် MiniMax ကို lessons တွေရဲ့ `OpenAIChatClient` အသုံးပြုမှုအတွက် အစားထိုးဖြစ်အောင် သုံးနိုင်သည်။
+[MiniMax](https://platform.minimaxi.com/) context အရွယ်အစားကြီးသော model များကို ပံ့ပိုးပေးသည် (token 204K အထိ) OpenAI-compatible API မှတစ်ဆင့်။ Microsoft Agent Framework ၏ `OpenAIChatClient` သည် မည်သည့် OpenAI-compatible endpoint နှင့်မဆို အလုပ်လုပ်သောကြောင့်၊ အသုံးပြုသည့် သင်ခန်းစာများအတွက် အစားထိုးအနေဖြင့် MiniMax ကို တိုက်ရိုက်အသုံးပြုနိုင်သည် `OpenAIChatClient`.
 
-အောက်ပါ variables များကို `.env` ထဲထည့်ပါ။
+သင့် `.env` ဖိုင်ထဲသို့ ဤ variable များကို ထည့်ပါ။
 
-| အပြောင်းအလဲ | ရှာဖွေရာနေရာ |
+| Variable | ရှာတွေ့နိုင်သည့်နေရာ |
 |----------|-----------------|
 | `MINIMAX_API_KEY` | [MiniMax Platform](https://platform.minimaxi.com/) → API Keys |
-| `MINIMAX_BASE_URL` | `https://api.minimax.io/v1` (Default တန်ဖိုး) အသုံးပြုပါ |
-| `MINIMAX_MODEL_ID` | အသုံးပြုမယ့် model အမည် (ဥပမာ `MiniMax-M3`) |
+| `MINIMAX_BASE_URL` | အသုံးပြုပါ `https://api.minimax.io/v1` (မူလတန်ဖိုး) |
+| `MINIMAX_MODEL_ID` | အသုံးပြုမည့် model အမည် (ဥပမာ၊ `MiniMax-M3`) |
 
-**ဥပမာမော်ဒယ်များ** — `MiniMax-M3` (အကြံပြု), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (တုံ့ပြန်မှု မြန်) မော်ဒယ်အမည်များ နှင့် ရရှိနိုင်မှုများကာလအလိုက် ပြောင်းလဲနိုင်ပြီး သင့်အကောင့်အပေါ် မူတည်သည်။
+**ဥပမာ model များ**: `MiniMax-M3` (အကြံပြုထားသည်), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (တုံ့ပြန်မှု ပိုမြန်သည်)။ Model အမည်များနှင့် ရရှိနိုင်မှုများသည် အချိန်နှင့်အမျှ ပြောင်းလဲနိုင်ပြီး၊ သတ်မှတ်ထားသော model တစ်ခုကို အသုံးပြုခွင့်ရရှိမှုသည် သင့်အကောင့်ပေါ် မူတည်နိုင်သည်။
 
-`OpenAIChatClient` ကို အသုံးပြုသည့် ကုဒ်နမူနာများ (ဥပမာ သင်ခန်းစာ ၁၄ ဟိုတယ် booking workflow) သည် `MINIMAX_API_KEY` သတ်မှတ်ထားသောအခါ သင့် MiniMax configuration ကို အလိုအလျောက် တွေ့ရှိပြီး သုံးပါလိမ့်မယ်။
+အသုံးပြုသည့် code နမူနာများ `OpenAIChatClient` (ဥပမာ၊ သင်ခန်းစာ ၁၄ ရှိ ဟိုတယ်ဘွတ်ကင် workflow) သတ်မှတ်ထားပါက သင်၏ MiniMax configuration ကို အလိုအလျောက် ရှာဖွေပြီး အသုံးပြုလိမ့်မည်။ `MINIMAX_API_KEY` ကို သတ်မှတ်ထားသည်။
 
+## အခြား Provider: Novita AI (OpenAI-Compatible)
 
-## အခြားရွေးချယ်စရာ ပံ့ပိုးသူ: Novita AI (OpenAI-နှိုင်းယှဉ်မှု ပါဝင်သည်)
+[Novita AI](https://novita.ai/llm-api) open-source နှင့် နောက်ဆုံးပေါ် LLM များအတွက် OpenAI-compatible API ကို ပံ့ပိုးပေးသည် (DeepSeek၊ Llama၊ Qwen နှင့် အခြားများ)။ Microsoft Agent Framework ၏ `OpenAIChatClient` သည် မည်သည့် OpenAI-compatible endpoint နှင့်မဆို အလုပ်လုပ်သောကြောင့် Azure OpenAI သို့မဟုတ် OpenAI အစား Novita AI ကို တိုက်ရိုက်အသုံးပြုနိုင်သည်။
 
-[Novita AI](https://novita.ai/llm-api) သည် open-source နှင့် frontier LLM များ (DeepSeek, Llama, Qwen စသည်ဖြင့်) အတွက် OpenAI-နှိုင်းယှဉ်နိုင်သော API ကို ပံ့ပိုးပေးသည်။ Microsoft Agent Framework ရဲ့ `OpenAIChatClient` သည် OpenAI-နှိုင်းယှဉ်မှုရှိသည့် endpoint များနှင့် အလုပ်လုပ်နိုင်သောကြောင့် Novita AI ကို Azure OpenAI သို့မဟုတ် OpenAI အစား အလွယ်တကူ အသုံးပြုနိုင်သည်။
+သင့် `.env` ဖိုင်ထဲသို့ ဤ variable များကို ထည့်ပါ။
 
-သင်၏ `.env` ဖိုင်တွင် အောက်ပါ variable များကို ထည့်သွင်းပါ။
-
-| Variable | သွားရှာရမည့်နေရာ |
+| Variable | ရှာတွေ့နိုင်သည့်နေရာ |
 |----------|-----------------|
 | `NOVITA_API_KEY` | [Novita AI Dashboard](https://novita.ai/settings/key-management) → API Keys |
-| `NOVITA_BASE_URL` | `https://api.novita.ai/openai/v1` (ပုံမှန်တန်ဖိုး) ကို အသုံးပြုပါ |
-| `NOVITA_MODEL_ID` | အသုံးပြုမည့် model အမည် (ဥပမာ `moonshotai/kimi-k3`) |
+| `NOVITA_BASE_URL` | အသုံးပြုပါ `https://api.novita.ai/openai/v1` (မူလတန်ဖိုး) |
+| `NOVITA_MODEL_ID` | အသုံးပြုမည့် model အမည် (ဥပမာ၊ `moonshotai/kimi-k3`) |
 
-**ဥပမာ model များ**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`။ Novita AI သည် Llama, Qwen, GLM စသည့် အခြား open-source model များကိုလည်း ပံ့ပိုးသည်။ လက်ရှိ မော်ဒယ်စာရင်းနှင့် model ID များသည် [Novita AI model library](https://novita.ai/llm-api) တွင် ကြည့်ရှုနိုင်ပါသည်။
+**ဥပမာ model များ**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`။ Novita AI တွင် အခြား open-source model မျိုးရိုးများစွာကိုလည်း လက်ခံထားသည် (Llama၊ Qwen၊ GLM နှင့် အခြားများ) — လက်ရှိ [Novita AI model library](https://novita.ai/llm-api) တွင် ရရှိနိုင်သော model များနှင့် ၎င်းတို့၏ model ID များစာရင်းကို ကြည့်ပါ။
 
-လက်ရှိ ဥပမာများတွင် `NOVITA_*` variable များကို အလိုအလျောက် အသုံးမပြုပါ။ Novita AI ကို အသုံးပြုလိုပါက `OpenAIChatClient` ကို တည်ဆောက်စဉ် အထက်ဖော်ပြထားသည့်တန်ဖိုးများကို ဖော်ပြပါ။
+လက်ရှိနမူနာများသည် `NOVITA_*` variable များကို အလိုအလျောက် အသုံးမပြုပါ။ Novita AI ကို အသုံးပြုရန် သင်လုပ်ဆောင်နေသော နမူနာရှိ `OpenAIChatClient` ကို တည်ဆောက်သည့်အခါ ဤတန်ဖိုးများကို ကိုယ်တိုင်ပေးပို့ပါ။
 
-## အခြားရွေးချယ်စရာ ပံ့ပိုးသူ: Foundry Local (မော်ဒယ်များကို စက်ပေါ်တွင် ပေးဆောင်ခြင်း)
+## အခြား Provider: Foundry Local (Model များကို စက်ပေါ်တွင် လုပ်ဆောင်ပါ)
 
-[Foundry Local](https://foundrylocal.ai) သည် သက်သေလွယ်ကူပြီး မိမိစက်ပေါ်တွင် OpenAI-နှိုင်းယှဉ်နိုင်သည့် API ဖြင့် ဘာသာစကားမော်ဒယ်များကို ဒေါင်းလုပ် ဆွဲ၊ စီမံခန့်ခွဲ၍ ဆော့ဖ်ဝဲဝန်ဆောင်မှု ထောက်ပံ့ပေးသည်။ cloud မလိုအပ်ပါ။
+[Foundry Local](https://foundrylocal.ai) သည် language model များကို ဒေါင်းလုဒ်လုပ်ခြင်း၊ စီမံခန့်ခွဲခြင်းနှင့် ဝန်ဆောင်မှုပေးခြင်းတို့ကို လုပ်ဆောင်သည့် ပေါ့ပါးသော runtime တစ်ခုဖြစ်သည် **သင့်ကိုယ်ပိုင်စက်ပေါ်တွင် အပြည့်အဝ** OpenAI-compatible API မှတစ်ဆင့် — cloud မလိုအပ်ပါ။
 
-Microsoft Agent Framework ရဲ့ `OpenAIChatClient` သည် OpenAI-နှိုင်းယှဉ်မှုရှိသည့် endpoint များနှင့် အလုပ်လုပ်နိုင်သဖြင့် Foundry Local ကို local မော်ဒယ်အနေဖြင့် Azure OpenAI အစား လွယ်ကူစွာ အသုံးပြုနိုင်ပါသည်။
+Microsoft Agent Framework ၏ `OpenAIChatClient` သည် မည်သည့် OpenAI-compatible endpoint နှင့်မဆို အလုပ်လုပ်သောကြောင့် Foundry Local သည် Azure OpenAI အစား စက်တွင်းတွင် အသုံးပြုနိုင်သော အစားထိုးတစ်ခုဖြစ်သည်။
 
-**1. Foundry Local ကို ထည့်သွင်းပါ**
+**၁။ Foundry Local ကို ထည့်သွင်းပါ**
 
 ```bash
 # Windows
@@ -317,20 +325,20 @@ winget install Microsoft.FoundryLocal
 brew install foundrylocal
 ```
 
-**2. မော်ဒယ်တစ်ခုကို ဒေါင်းလုပ်ဆွဲပြီး စက်ပေါ်တွင် စတင်အလုပ်လုပ်ရန် (ဒီအဆင့်တွင် local ဝန်ဆောင်မှု စတင်သည်)**
+**၂။ Model တစ်ခုကို ဒေါင်းလုဒ်လုပ်ပြီး လုပ်ဆောင်ပါ** (ဤလုပ်ဆောင်မှုက စက်တွင်းဝန်ဆောင်မှုကိုလည်း စတင်ပေးသည်):
 
 ```bash
-foundry model list          # ရနိုင်သော မော်ဒယ်များ ကြည့်ပါ
+foundry model list          # see available models
 foundry model run phi-4-mini
 ```
 
-**3. မော်ဒယ်ကို တင်ရန်နှင့် ဒေသတွင်း endpoint စတင်ရန် အသုံးပြုသော Python SDK ကို ထည့်သွင်းပါ**:
+**၃။ Python SDK ကို ထည့်သွင်းပါ** model ကို ဖွင့်ပြီး စက်တွင်း endpoint ကို စတင်ရန် အသုံးပြုသည်။
 
 ```bash
 pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
-**4. Microsoft Agent Framework ကို သင်၏ local model သို့ ဖွင့်ချိန်**
+**၄။ Microsoft Agent Framework ကို သင့်စက်တွင်း model သို့ ချိတ်ဆက်ပါ:**
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -358,71 +366,77 @@ agent = chat_client.as_agent(
 )
 ```
 
-> **မှတ်ချက်:** Foundry Local သည် OpenAI-compatible **Chat Completions** endpoint ကို ထံပေးသည်။ local စမ်းသပ်မှုနှင့် အော့ဖ်လိုင်းအခြေအနေများတွင် အသုံးပြုပါ။ အပြည့်အစုံ **Responses API** လုပ်ဆောင်ချက်များအတွက် (ဖွဲ့စည်းသိမ်းဆည်းထားသော ပြောဆိုဆက်သွယ်မှု စသည်တို့) Azure OpenAI သို့မဟုတ် Microsoft Foundry စီမံကိန်းကိုအသုံးပြုပါ။
+> **မှတ်ချက်:** Foundry Local သည် OpenAI-compatible **Chat Completions** endpoint ကို ပံ့ပိုးပေးသည်။ ၎င်းကို စက်တွင်းဖွံ့ဖြိုးရေးနှင့် offline အခြေအနေများတွင် အသုံးပြုပါ။ အပြည့်အစုံ **Responses API** လုပ်ဆောင်ချက်များ — (အခြေအနေကို မှတ်သားထားသော စကားဝိုင်းများ စသည်တို့ — ကို အသုံးပြုရန်)Azure OpenAI သို့မဟုတ် Microsoft Foundry project ကို အသုံးပြုပါ။
 
-## သင်ခန်းစာ ၈ (Bing Grounding Workflow) အတွက် နောက်ထပ် ပြင်ဆင်မှုများ
+## သင်ခန်းစာ ၈ အတွက် ထပ်ဆောင်းတပ်ဆင်မှု (Bing Grounding Workflow)
 
-သင်ခန်းစာ ၈ တွင် conditional workflow notebook သည် Microsoft Foundry မှာ ဖြင့်ထားသော **Bing grounding** ကို အသုံးပြုထားသည်။ ထိုနမူနာကို လုပ်ဆောင်လိုပါက သင်၏ `.env` ဖိုင်တွင် အောက်ပါ variable ကို ထည့်သွင်းပါ။
+သင်ခန်းစာ ၈ ရှိ conditional workflow နမူနာသည် **Bing Search ဖြင့် Grounding**. ကို အသုံးပြုသည်။ ၎င်းအတွက် Foundry project နှင့် ချိတ်ဆက်ထားသော သီးခြား အခကြေးငွေပေးရသည့် Bing resource တစ်ခုနှင့် tool ကို ပံ့ပိုးသော model deployment တစ်ခု လိုအပ်သည်။ Resource ကို စီစဉ်ပေးပြီး ချိတ်ဆက်ပေးရန် project administrator ကို တောင်းဆိုပါ။ နေ့စဉ် notebook အသုံးပြုသူများသည် ရှိပြီးသား project connection ကို အသုံးပြုခွင့်သာ လိုအပ်သည်။ ကြည့်ရန် [Bing Search tools ဖြင့် grounding agent များ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) လက်ရှိတပ်ဆင်မှု အဆင့်များကို ကြည့်ပါ။
 
-| Variable | သွားရှာရမည့်နေရာ |
+ဤ variable ကို `.env` တွင် သတ်မှတ်ပြီး နမူနာကို လုပ်ဆောင်ရန် စီစဉ်ထားပါက အသုံးပြုပါ။
+
+| Variable | ရှာတွေ့နိုင်သည့်နေရာ |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | Microsoft Foundry ဝဘ်ဆိုဒ် → သင်၏စီမံကိန်း → **Management** → **Connected resources** → သင်၏ Bing connection → connection ID ကို မိတ္တူထုတ်ပါ |
+| `BING_CONNECTION_ID` | သင့် Foundry project တွင် **Connections**, ကို ဖွင့်ပြီး Bing Search connection ကို ရွေးကာ ၎င်း၏ project connection ID အပြည့်အစုံကို ကူးယူပါ။ ကြည့်ရန် [Bing Search တပ်ဆင်မှုလမ်းညွှန်](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
 
-## ပြဿနာဖြေရှင်းမှု
+## ပြဿနာဖြေရှင်းခြင်း
 
-### macOS ပေါ်တွင် SSL Certificate စစ်ဆေးမှု အမှားများ
+### “Authentication failed against tenant” သို့မဟုတ် AADSTS အမှားများ
 
-မိမိသည် macOS နှင့် အလုပ်လုပ်ပြီး အောက်ပါအမှားမျိုးတွေ့လျှင် -
+Project ၏ directory ကို စစ်ဆေးပြီးနောက် `az login --tenant "<tenant-id>"` ကို လုပ်ဆောင်ကာ ၎င်း၏ subscription ကို ထပ်မံရွေးချယ်ပါ။ သင် `AZURE_TENANT_ID`ကို သတ်မှတ်ထားပါက ၎င်းသည် ကိုက်ညီရမည်။ MFA သို့မဟုတ် consent အတွက် အပြန်အလှန်လုပ်ဆောင်ရသည့် prompt များကို အပြီးသတ်ပါ။ အမှားဆက်ဖြစ်နေပါက သက်ဆိုင်ရာ AADSTS ကုဒ်ကို အသုံးပြုပြီး ရှာဖွေစစ်ဆေးပါ။ directory အသစ်တစ်ခု ဖန်တီးခြင်းဖြင့် ရှိပြီးသား project ကို အသုံးပြုခွင့် မရနိုင်ပါ။
+
+### 401 သို့မဟုတ် 403 PermissionDenied
+
+A **401** ဆိုသည်မှာ ပုံမှန်အားဖြင့် ဝန်ဆောင်မှုက token ကို လက်မခံကြောင်း ဆိုလိုသည်။ [သင့်တပ်ဆင်မှုကို စစ်ဆေးပါ](#verify-your-setup)တွင် sign-in၊ tenant၊ project endpoint နှင့် token audience တို့ကို စစ်ဆေးပါ။ **403** token ကို အောင်မြင်စွာ ရယူပြီးနောက် ဖြစ်ပါက ပုံမှန်အားဖြင့် sign-in လုပ်ထားသော principal တွင် **Foundry User** role မရှိခြင်းကို ဆိုလိုသည်။ ထပ်မံကြိုးစားမီ ထိရောက်သော assignment၊ scope နှင့် အကျိုးသက်ရောက်ရန် ကြာချိန်တို့ကို စစ်ဆေးပါ။ Azure OpenAI model ကို တိုက်ရိုက်ခေါ်ဆိုမှု အောင်မြင်ခြင်းသည် Foundry Agent Service ကို အသုံးပြုခွင့်ရှိကြောင်း သက်သေမပြပါ။
+
+### terminal အလုပ်လုပ်သော်လည်း notebook အလုပ်မလုပ်ပါ
+
+VS Code တွင် **Select Kernel** ကို အသုံးပြုပြီး `requirements.txt`ထည့်သွင်းထားသော Python ပတ်ဝန်းကျင်ကို ရွေးချယ်ပါ။ မသေချာပါက notebook ထဲရှိ `import sys; print(sys.executable)` ကို စစ်ဆေးပါ။ စက်တွင်း terminal၊ remote kernel နှင့် Codespace တို့တွင် CLI session မတူညီနိုင်သည်။ Kernel လည်ပတ်နေသည့်နေရာတွင် sign in လုပ်ပြီး၊ `.env`ကို အစားထိုးသတ်မှတ်နေသော shell variable အဟောင်းများ ရှိမရှိ စစ်ဆေးပါ။ ထို့နောက် kernel ကို ပြန်စတင်ပြီး ပထမဆုံး cell မှ ပြန်လည်လုပ်ဆောင်ပါ။ VS Code Azure အကောင့်သည် `az account show`နှင့် ကွဲပြားနိုင်သည်။ ဤ notebook များသည် နောက်ဆုံးဖော်ပြထားသည့်အရာကို ရည်ရွယ်ချက်ရှိရှိ အသုံးပြုသည်။
+
+အခြားနမူနာတစ်ခုက `DefaultAzureCredential`, [၎င်း၏ credential chain](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) ကို အသုံးပြုပါက CLI ထက် ဦးစွာ environment တွင်သတ်မှတ်ထားသော service principal၊ managed identity သို့မဟုတ် သိမ်းဆည်းထားသော VS Code identity ကို ရွေးချယ်နိုင်သည်။ Project role ရရှိထားသည့် identity ကို စစ်ဆေးပါ။ စက်တွင်း CLI အခြေပြု လေ့ကျင့်ခန်းအတွက် `AzureCliCredential` မရည်ရွယ်ထားသော identity တစ်ခုကို ခွင့်ပြုချက်ပေးမည့်အစား ၎င်းကို အသုံးပြုပါ။
+
+### Windows တွင် sign-in ပြတင်းပေါက် အလုပ်မလုပ်ခြင်း သို့မဟုတ် အဝေးမှ ဖွင့်မရခြင်း
+
+Windows Web Account Manager (WAM) အမှားဖြစ်ပါက browser မှ sign in လုပ်ကြည့်ပါ။ `az config set core.enable_broker_on_windows=false`ကို လုပ်ဆောင်ပြီးနောက် `az login --tenant "<tenant-id>"`သို့ ပြန်သတ်မှတ်ပါ `true` WAM ကို ပြန်လည်အသုံးပြုနိုင်ရန်။ Codespaces၊ SSH သို့မဟုတ် browser မရှိသော အခြားပတ်ဝန်းကျင်တွင် `az login --tenant "<tenant-id>" --use-device-code` **ကို remote terminal တွင်** လုပ်ဆောင်ပြီး ညွှန်ကြားချက်များကို လိုက်နာပါ။ ကြည့်ရန် [အပြန်အလှန်လုပ်ဆောင်သည့် Azure CLI sign-in](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
+
+### macOS တွင် SSL Certificate Verification အမှားများ
+
+macOS အသုံးပြုနေစဉ် အောက်ပါကဲ့သို့ အမှားတစ်ခု ကြုံတွေ့ပါက၊
 
 ```plaintext
 ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
 ```
 
-သည် macOS ပေါ်တွင် Python နှင့် လုပ်ဆောင်ရာတွင် စနစ် SSL certificates များကို အလိုအလျောက် ယုံကြည်မှုမပြုဘဲ ဖြစ်သော ပြဿနာတစ်ခုဖြစ်သည်။ အောက်ပါ နည်းလမ်းများကို လိုက်လံ လုပ်ဆောင်ကြည့်ပါ။
+ဤသည်မှာ macOS ပေါ်ရှိ Python တွင် ဖြစ်လေ့ရှိသော ပြဿနာဖြစ်ပြီး စနစ်၏ SSL certificate များကို အလိုအလျောက် ယုံကြည်မှုမပြုခြင်းကြောင့် ဖြစ်သည်။ အောက်ပါဖြေရှင်းနည်းများကို အစဉ်လိုက် စမ်းကြည့်ပါ။
 
-**ရွေးချယ်စရာ ၁: Python Install Certificates script ကို လုပ်ဆောင်ပါ (အကြံပြု)**
+**ရွေးချယ်စရာ ၁- Python ၏ Install Certificates script ကို လုပ်ဆောင်ပါ (အကြံပြုထားသည်)**
 
 ```bash
-# သင့်တပ်ဆင်ထားသော Python ဗားရှင်းဖြင့် 3.XX ကို အစားထိုးပါ (ဥပမာ၊ 3.12 သို့မဟုတ် 3.13):
+# Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**ရွေးချယ်စရာ ၂: သင့် notebook တွင် `connection_verify=False` ကို အသုံးပြုပါ (GitHub Models notebooks အတွက်သာ)**
-
-Lesson 6 notebook (`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`) တွင် ပါရှိသော မှတ်ချက်ထည့်ထားသော workaround ကို အသုံးပြုနိုင်သည်။ certificate error တွေ့လျှင် `connection_verify=False` ကို uncomment ပြုလုပ်ပါ။
-
-```python
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-    connection_verify=False,  # စာရွက်ပြားမှားယွင်းမှုများဖြစ်ပါက SSL အတည်ပြုခြင်းကို ပိတ်ရန်
-)
-```
-
-> **⚠️ သတိပြုရန်:** SSL စစ်ဆေးမှုကို ပိတ်ထားခြင်း (`connection_verify=False`) သည် လုံခြုံမှုကို လျော့ပါးစေပြီး certificate အတည်ပြုမှုကို ကျော်လွှားသွားမည်ဖြစ်သည်။ development ပတ်ဝန်းကျင်တွင် ယာယီ ဖြေရှင်းနည်းအနေဖြင့်သာ အသုံးပြုပါ။ production အတွက် မသုံးသင့်ပါ။
-
-**ရွေးချယ်စရာ ၃: `truststore` ကို ထည့်သွင်းပြီး အသုံးပြုပါ**
+**ရွေးချယ်စရာ ၂- `truststore`**
 
 ```bash
 pip install truststore
 ```
 
-ထို့နောက် network call သည်မပြုမီ သင်၏ notebook သို့မဟုတ် script အပေါ်မျက်နှာပြင်တွင် အောက်ပါ အတိုင်း ထည့်ပါ။
+ကို ထည့်သွင်းပြီး အသုံးပြုပါ။ ထို့နောက် ကွန်ရက်ခေါ်ဆိုမှုများ မပြုလုပ်မီ သင့် notebook သို့မဟုတ် script ၏ အပေါ်ဆုံးတွင် အောက်ပါတို့ကို ထည့်ပါ။
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## တခြားပြဿနာတစ်ခုခု ပါသလား?
+## ဘယ်နေရာမှာ အခက်အခဲရှိနေပါသလဲ။
 
-ဒီ setup ကို မည်သည့်ပြဿနာကိုမဆို တွေ့ကြုံပါက ကျွန်ုပ်တို့၏ <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> သို့မဟုတ် <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">issue ဖန်တီးရန်</a> ဝင်ရောက် ဆက်သွယ်နိုင်ပါသည်။
+ဤတပ်ဆင်မှုကို လုပ်ဆောင်ရာတွင် အခက်အခဲရှိပါက ကျွန်ုပ်တို့၏ <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> သို့ ဝင်လာပါ၊ သို့မဟုတ် <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">ပြဿနာတစ်ခု ဖွင့်ပါ</a>.
 
-## နောက်တစ်ခေါက်စာသင်ခန်းစာ
+## နောက်သင်ခန်းစာ
 
-ဒါဖြင့် သင်နေသော သင်ခန်းစာအတွက် ကုဒ်များကို လုပ်ဆောင်ရန် ပြင်ဆင်ပြီး ဖြစ်ပါပြီ။ AI Agents ၏ ကမ္ဘာကြီးကို ပိုမိုသိရှိလေ့လာဖို့ ပျော်ရွှင်စွာ သင်ယူပါ။
+ယခုအခါ ဤသင်တန်းအတွက် code ကို လုပ်ဆောင်ရန် အသင့်ဖြစ်ပါပြီ။ AI Agent များအကြောင်း ပိုမိုလေ့လာရင်း ပျော်ရွှင်ပါစေ! 
 
-[AI Agents နှင့် Agent အသုံးပြုမှုများ စတင်ခြင်း](../01-intro-to-ai-agents/README.md)
+[AI Agent များနှင့် Agent အသုံးပြုမှုအခြေအနေများ မိတ်ဆက်ခြင်း](../01-intro-to-ai-agents/README.md)
 
 ---
 

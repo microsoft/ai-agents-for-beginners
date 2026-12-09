@@ -1,66 +1,70 @@
-# การสร้างแอปพลิเคชันหลายตัวแทนด้วย Microsoft Agent Framework Workflow
+# การสร้างแอปพลิเคชันหลายเอเจนต์ด้วย Microsoft Agent Framework Workflow
 
-บทช่วยสอนนี้จะแนะนำคุณเกี่ยวกับความเข้าใจและการสร้างแอปพลิเคชันหลายตัวแทนโดยใช้ Microsoft Agent Framework เราจะสำรวจแนวคิดพื้นฐานของระบบหลายตัวแทน ดำดิ่งสู่สถาปัตยกรรมของส่วนประกอบ Workflow ของเฟรมเวิร์ก และเดินผ่านตัวอย่างใช้งานจริงในทั้ง Python และ .NET สำหรับรูปแบบ workflow ที่แตกต่างกัน
+บทช่วยสอนนี้จะแนะนำให้คุณทำความเข้าใจและสร้างแอปพลิเคชันหลายเอเจนต์โดยใช้ Microsoft Agent Framework เราจะสำรวจแนวคิดหลักของระบบหลายเอเจนต์ เจาะลึกสถาปัตยกรรมของคอมโพเนนต์ Workflow ของเฟรมเวิร์ก และดูตัวอย่างเชิงปฏิบัติทั้งใน Python และ .NET สำหรับรูปแบบเวิร์กโฟลว์ต่าง ๆ
 
-## 1\. การเข้าใจระบบหลายตัวแทน
+### ข้อกำหนดเบื้องต้นของ Microsoft Foundry สำหรับเวิร์กโฟลว์แบบมีเงื่อนไข
 
-ตัวแทน AI คือระบบที่มีความสามารถเกินกว่าระบบ Large Language Model (LLM) แบบมาตรฐาน มันสามารถรับรู้สภาพแวดล้อมของมัน ตัดสินใจ และดำเนินการเพื่อให้บรรลุเป้าหมายที่กำหนด ระบบหลายตัวแทนเกี่ยวข้องกับตัวแทนเหล่านี้หลายตัวที่ทำงานร่วมกันเพื่อแก้ปัญหาที่ยากหรือเป็นไปไม่ได้สำหรับตัวแทนเดียวที่จะจัดการได้เอง
+เวิร์กโฟลว์แบบมีเงื่อนไขในบทเรียนที่ 8 ต้องใช้โปรเจ็กต์ Foundry ที่มีการปรับใช้ซึ่งรองรับ Responses API, structured output และเครื่องมือในตัวของตัวอย่าง นอกจากนี้ยังต้องมีทรัพยากรแบบชำระเงิน **Grounding with Bing Search** ที่เชื่อมต่อกับโปรเจ็กต์ด้วย บัญชีผู้ใช้ที่ลงชื่อเข้าใช้ต้องมีบทบาท **Foundry User** ในโปรเจ็กต์ และมีสิทธิ์ใช้การเชื่อมต่อ Bing โปรดขอให้ผู้ดูแลโปรเจ็กต์ที่มีบทบาท **Foundry Project Manager** สร้างหรือเปลี่ยนการเชื่อมต่อ ดูคำแนะนำใน [การตั้งค่าหลักสูตร](../../../00-course-setup/README.md) สำหรับการลงชื่อเข้าใช้ Azure และการตั้งค่าการเชื่อมต่อ
+
+## 1\. ทำความเข้าใจระบบหลายเอเจนต์
+
+เอเจนต์ AI เป็นระบบที่มีขีดความสามารถเกินกว่าระบบ Large Language Model มาตรฐาน (LLM)โดยสามารถรับรู้สภาพแวดล้อม ตัดสินใจ และดำเนินการเพื่อบรรลุเป้าหมายที่กำหนด ระบบหลายเอเจนต์ประกอบด้วยเอเจนต์หลายตัวที่ทำงานร่วมกันเพื่อแก้ปัญหาซึ่งเอเจนต์ตัวเดียวอาจจัดการได้ยากหรือเป็นไปไม่ได้
 
 ### สถานการณ์การใช้งานทั่วไป
 
-  * **การแก้ปัญหาที่ซับซ้อน**: แบ่งงานขนาดใหญ่ (เช่น การวางแผนกิจกรรมทั่วทั้งบริษัท) ออกเป็นงานย่อยเล็ก ๆ ที่ตัวแทนเฉพาะทางแต่ละตัวจัดการ (เช่น ตัวแทนงบประมาณ ตัวแทนโลจิสติกส์ ตัวแทนการตลาด)
-  * **ผู้ช่วยเสมือน**: ตัวแทนผู้ช่วยหลักที่มอบหมายงานเช่น การนัดหมาย การค้นคว้า และการจองให้กับตัวแทนเฉพาะทางอื่น ๆ
-  * **การสร้างเนื้อหาอัตโนมัติ**: workflow ที่ตัวแทนหนึ่งร่างเนื้อหา ตัวแทนอีกรับผิดชอบตรวจสอบความถูกต้องและโทนเสียง และตัวแทนที่สามเผยแพร่เนื้อหา
+  * **การแก้ปัญหาที่ซับซ้อน**: การแบ่งงานขนาดใหญ่ (เช่น การวางแผนงานทั่วทั้งบริษัท) ออกเป็นงานย่อยที่จัดการโดยเอเจนต์เฉพาะทาง (เช่น เอเจนต์ด้านงบประมาณ เอเจนต์ด้านโลจิสติกส์ และเอเจนต์ด้านการตลาด).
+  * **ผู้ช่วยเสมือน**: เอเจนต์ผู้ช่วยหลักมอบหมายงานต่าง ๆ เช่น การจัดตารางเวลา การค้นคว้า และการจอง ให้เอเจนต์เฉพาะทางตัวอื่น
+  * **การสร้างเนื้อหาอัตโนมัติ**: เวิร์กโฟลว์ที่เอเจนต์ตัวหนึ่งร่างเนื้อหา อีกตัวตรวจสอบความถูกต้องและน้ำเสียง และตัวที่สามเผยแพร่เนื้อหา
 
-### รูปแบบหลายตัวแทน
+### รูปแบบหลายเอเจนต์
 
-ระบบหลายตัวแทนสามารถจัดระเบียบในหลายรูปแบบ ซึ่งกำหนดวิธีที่พวกมันโต้ตอบกัน:
+ระบบหลายเอเจนต์สามารถจัดระเบียบได้หลายรูปแบบ ซึ่งกำหนดวิธีที่เอเจนต์โต้ตอบกัน:
 
-  * **แบบลำดับ**: ตัวแทนทำงานตามลำดับที่กำหนดไว้ เช่น สายประกอบ ผลลัพธ์ของตัวแทนหนึ่งกลายเป็นอินพุตของตัวถัดไป
-  * **แบบพร้อมกัน**: ตัวแทนทำงานขนานกันในส่วนต่าง ๆ ของงาน และรวบรวมผลลัพธ์เมื่อสิ้นสุด
-  * **แบบมีเงื่อนไข**: workflow เดินตามเส้นทางต่าง ๆ ขึ้นอยู่กับผลลัพธ์ของตัวแทน คล้ายกับคำสั่ง if-then-else
+  * **ตามลำดับ**: เอเจนต์ทำงานตามลำดับที่กำหนดไว้ล่วงหน้าเหมือนสายการผลิต ผลลัพธ์จากเอเจนต์ตัวหนึ่งจะกลายเป็นอินพุตของตัวถัดไป
+  * **พร้อมกัน**: เอเจนต์ทำงานขนานกันในส่วนต่าง ๆ ของงาน แล้วรวบรวมผลลัพธ์เมื่อเสร็จสิ้น
+  * **แบบมีเงื่อนไข**: เวิร์กโฟลว์ดำเนินไปตามเส้นทางต่าง ๆ โดยขึ้นอยู่กับผลลัพธ์จากเอเจนต์ คล้ายคำสั่ง if-then-else
 
 ## 2\. สถาปัตยกรรม Workflow ของ Microsoft Agent Framework
 
-ระบบ workflow ของ Agent Framework เป็นเอนจินออร์เคสตราชั้นสูงที่ออกแบบมาเพื่อจัดการปฏิสัมพันธ์ซับซ้อนระหว่างตัวแทนหลายตัว มันถูกสร้างบนสถาปัตยกรรมแบบกราฟโดยใช้ [Pregel-style execution model](https://kowshik.github.io/JPregel/pregel_paper.pdf) ซึ่งการประมวลผลเกิดขึ้นในขั้นตอนที่ซิงโครไนซ์เรียกว่า "supersteps"
+ระบบเวิร์กโฟลว์ของ Agent Framework เป็นเอนจินการจัดการลำดับงานขั้นสูงที่ออกแบบมาเพื่อจัดการปฏิสัมพันธ์ที่ซับซ้อนระหว่างเอเจนต์หลายตัว โดยสร้างขึ้นบนสถาปัตยกรรมแบบกราฟที่ใช้ [รูปแบบการดำเนินการแบบ Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf)ซึ่งการประมวลผลจะเกิดขึ้นเป็นขั้นตอนที่ซิงโครไนซ์กัน เรียกว่า “supersteps”
 
-### ส่วนประกอบหลัก
+### คอมโพเนนต์หลัก
 
-สถาปัตยกรรมประกอบด้วยสามส่วนหลัก:
+สถาปัตยกรรมนี้ประกอบด้วยส่วนหลักสามส่วน:
 
-1.  **Executors**: เป็นหน่วยประมวลผลพื้นฐาน ในตัวอย่างของเรา `Agent` เป็นประเภทของ executor แต่ละ executor สามารถมีตัวจัดการข้อความหลายตัวที่ถูกเรียกโดยอัตโนมัติตามประเภทของข้อความที่ได้รับ
-2.  **Edges**: กำหนดเส้นทางที่ข้อความเดินทางระหว่าง executors ขอบเขตสามารถมีเงื่อนไข เพื่อให้การเดินทางข้อมูลผ่านกราฟ workflow เป็นแบบไดนามิก
-3.  **Workflow**: ส่วนประกอบนี้ออร์เคสตราทั้งหมด จัดการ executors, edges และลำดับการทำงานโดยรวม มันรับประกันว่าข้อความถูกประมวลผลตามลำดับที่ถูกต้องและส่งเหตุการณ์สำหรับการสังเกตการณ์
+1.  **ตัวประมวลผล**: หน่วยเหล่านี้เป็นหน่วยประมวลผลพื้นฐาน ในตัวอย่างของเรา `Agent` เป็นตัวประมวลผลประเภทหนึ่ง ตัวประมวลผลแต่ละตัวมีตัวจัดการข้อความได้หลายตัว ซึ่งจะถูกเรียกใช้โดยอัตโนมัติตามชนิดของข้อความที่ได้รับ
+2.  **เส้นเชื่อม**: เส้นเชื่อมเหล่านี้กำหนดเส้นทางที่ข้อความใช้ระหว่างตัวประมวลผล โดยสามารถกำหนดเงื่อนไขให้เส้นเชื่อม เพื่อให้จัดเส้นทางข้อมูลผ่านกราฟเวิร์กโฟลว์ได้แบบไดนามิก
+3.  **เวิร์กโฟลว์**: คอมโพเนนต์นี้ทำหน้าที่ควบคุมกระบวนการทั้งหมด โดยจัดการตัวประมวลผล เส้นเชื่อม และลำดับการดำเนินงานโดยรวม ทั้งยังทำให้มั่นใจว่าข้อความจะได้รับการประมวลผลตามลำดับที่ถูกต้อง และส่งสตรีมเหตุการณ์เพื่อให้สังเกตการณ์การทำงานได้
 
-*แผนภาพแสดงส่วนประกอบหลักของระบบ workflow*
+*แผนภาพแสดงคอมโพเนนต์หลักของระบบเวิร์กโฟลว์.*
 
-โครงสร้างนี้ช่วยให้สร้างแอปพลิเคชันที่ทนทานและขยายตัวได้โดยใช้รูปแบบพื้นฐาน เช่น โซ่ลำดับ ฟัน-ออก/ฟัน-อิน สำหรับประมวลผลคู่ขนาน และตรรกะสวิตช์-เคสสำหรับการไหลแบบมีเงื่อนไข
+โครงสร้างนี้ช่วยให้สร้างแอปพลิเคชันที่แข็งแกร่งและปรับขนาดได้ โดยใช้รูปแบบพื้นฐานอย่างลำดับการทำงานแบบต่อเนื่อง การกระจายงานออก/และการรวมผลสำหรับการประมวลผลแบบขนาน รวมถึงตรรกะแบบ switch-case สำหรับโฟลว์ที่มีเงื่อนไข
 
-## 3\. ตัวอย่างใช้งานจริงและการวิเคราะห์โค้ด
+## 3\. ตัวอย่างเชิงปฏิบัติและการวิเคราะห์โค้ด
 
-ตอนนี้ เรามาสำรวจวิธีการใช้งานรูปแบบ workflow ที่แตกต่างกันโดยใช้เฟรมเวิร์กนี้ เราจะดูโค้ดทั้งใน Python และ .NET สำหรับแต่ละตัวอย่าง
+ต่อไปเราจะมาดูวิธีใช้เฟรมเวิร์กในการติดตั้งใช้งานรูปแบบเวิร์กโฟลว์ต่าง ๆ โดยพิจารณาโค้ดทั้งใน Python และ .NET สำหรับแต่ละตัวอย่าง
 
-### กรณีที่ 1: Workflow ลำดับขั้นพื้นฐาน
+### กรณีที่ 1: เวิร์กโฟลว์ตามลำดับขั้นพื้นฐาน
 
-นี่คือรูปแบบง่ายที่สุด โดยที่ผลลัพธ์ของตัวแทนหนึ่งจะถูกส่งต่อโดยตรงไปยังอีกตัว เรามีสถานการณ์กับตัวแทนโรงแรม `FrontDesk` ที่แนะนำการเดินทาง ซึ่งจะถูกตรวจสอบโดยตัวแทน `Concierge`
+นี่คือรูปแบบที่ง่ายที่สุด ซึ่งส่งผลลัพธ์จากเอเจนต์ตัวหนึ่งไปยังอีกตัวหนึ่งโดยตรง สถานการณ์ของเราเกี่ยวข้องกับโรงแรมและเอเจนต์ `FrontDesk` ที่ให้คำแนะนำการเดินทาง จากนั้นเอเจนต์ดังกล่าวจะได้รับการตรวจทานโดย `Concierge` เอเจนต์
 
-*แผนภาพ Workflow แบบพื้นฐานระหว่าง FrontDesk -> Concierge*
+*แผนภาพเวิร์กโฟลว์ FrontDesk -\> Concierge ขั้นพื้นฐาน.*
 
-#### ภูมิหลังสถานการณ์
+#### ที่มาของสถานการณ์
 
-นักเดินทางขอคำแนะนำในปารีส
+นักเดินทางขอคำแนะนำเกี่ยวกับสถานที่ในปารีส
 
-1.  ตัวแทน `FrontDesk` ซึ่งถูกออกแบบให้สั้นกระชับ แนะนำให้ไปเยือนพิพิธภัณฑ์ลูฟวร์
-2.  ตัวแทน `Concierge` ที่เน้นประสบการณ์แท้จริงได้รับคำแนะนำนี้ ตรวจสอบคำแนะนำและให้ข้อเสนอแนะโดยแนะนำทางเลือกที่เป็นท้องถิ่นมากกว่าและไม่ใช่แหล่งท่องเที่ยวหลัก
+1.  เอเจนต์ `FrontDesk` ซึ่งออกแบบมาให้ตอบสั้น ๆ แนะนำให้ไปชมพิพิธภัณฑ์ลูฟวร์
+2.  เอเจนต์ `Concierge` ซึ่งให้ความสำคัญกับประสบการณ์แบบท้องถิ่น ได้รับคำแนะนำนี้แล้วตรวจทาน พร้อมให้ข้อเสนอแนะโดยแนะนำทางเลือกที่เป็นสถานที่ท้องถิ่นมากกว่าและไม่เน้นการท่องเที่ยวมากนัก
 
-#### การวิเคราะห์การใช้งานใน Python
+#### การวิเคราะห์การติดตั้งใช้งานใน Python
 
-ในตัวอย่าง Python เราจะกำหนดและสร้างตัวแทนสองตัวแรก โดยแต่ละตัวมีคำสั่งเฉพาะตัว
+ในตัวอย่าง Python เราจะกำหนดและสร้างเอเจนต์สองตัวก่อน โดยแต่ละตัวมีคำสั่งเฉพาะของตนเอง
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# กำหนดบทบาทและคำแนะนำของตัวแทน
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
@@ -71,7 +75,7 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# สร้างอินสแตนซ์ของตัวแทน
+# Create agent instances
 reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
@@ -83,7 +87,7 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-จากนั้น `WorkflowBuilder` ถูกใช้สร้างกราฟ กำหนด `front_desk_agent` เป็นจุดเริ่มต้น และสร้าง edge เชื่อมผลลัพธ์ของมันไปยัง `reviewer_agent`
+จากนั้นใช้ `WorkflowBuilder` เพื่อสร้างกราฟ โดยกำหนดให้ `front_desk_agent` เป็นจุดเริ่มต้น และสร้างเส้นเชื่อมเพื่อส่งผลลัพธ์ของตัวดังกล่าวไปยัง `reviewer_agent`.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -91,21 +95,21 @@ front_desk_agent = chat_client.as_agent(
 workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-สุดท้าย รัน workflow โดยใช้อินพุตข้อความเริ่มต้นจากผู้ใช้
+สุดท้าย เรียกใช้เวิร์กโฟลว์ด้วยพรอมป์ต์เริ่มต้นจากผู้ใช้
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# run ดำเนินการตาม workflow; get_outputs() ส่งคืนผลลัพธ์ของตัวประมวลผลผลลัพธ์.
+# run executes the workflow; get_outputs() returns the output executor's result.
 events = await workflow.run('I would like to go to Paris.')
 outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### การวิเคราะห์การใช้งานใน .NET (C#)
+#### .NET (C\#) การวิเคราะห์การติดตั้งใช้งาน
 
-การใช้งานใน .NET ใช้ตรรกะที่คล้ายกันมาก กำหนดค่าคงที่สำหรับชื่อและคำสั่งของตัวแทนก่อน
+การติดตั้งใช้งานใน .NET ใช้ตรรกะที่คล้ายกันมาก โดยเริ่มจากกำหนดค่าคงที่สำหรับชื่อและคำสั่งของเอเจนต์
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -115,19 +119,20 @@ const string ReviewerAgentInstructions = @"
     You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-สร้างตัวแทนด้วย `AzureOpenAIClient` (Responses API) แล้ว `WorkflowBuilder` กำหนดลำดับโดยเพิ่ม edge จาก `frontDeskAgent` ไปยัง `reviewerAgent`
+เอเจนต์ใน .NET ใช้ไคลเอ็นต์ Responses ที่เชื่อมกับโมเดลจากโปรเจ็กต์ Microsoft Foundry ร่วมกัน `WorkflowBuilder` ส่งคำแนะนำจากแผนกต้อนรับไปยังผู้ตรวจทาน
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = azureClient.GetChatClient(deployment).AsAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = azureClient.GetChatClient(deployment).AsAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-จากนั้นรัน workflow ด้วยข้อความของผู้ใช้ และสตรีมผลลัพธ์กลับ
+จากนั้นเรียกใช้เวิร์กโฟลว์ด้วยข้อความของผู้ใช้ และสตรีมผลลัพธ์กลับมา
 
-### กรณีที่ 2: Workflow ลำดับหลายขั้นตอน
+### กรณีที่ 2: เวิร์กโฟลว์ตามลำดับหลายขั้นตอน
 
-รูปแบบนี้ขยายโซ่ลำดับขั้นพื้นฐานให้มีตัวแทนมากขึ้น เหมาะสำหรับกระบวนการที่ต้องการหลายขั้นตอนของการปรับแต่งหรือแปลงข้อมูล
+รูปแบบนี้ขยายลำดับพื้นฐานให้มีเอเจนต์เพิ่มขึ้น เหมาะกับกระบวนการที่ต้องปรับปรุงหรือแปลงข้อมูลหลายขั้นตอน
 
-#### ภูมิหลังสถานการณ์
+#### ที่มาของสถานการณ์
 
 ผู้ใช้ส่งภาพห้องนั่งเล่นและขอใบเสนอราคาสำหรับเฟอร์นิเจอร์
 
-1.  **Sales-Agent**: ระบุรายการเฟอร์นิเจอร์ในภาพและสร้างรายการ
-2.  **Price-Agent**: รับรายการเฟอร์นิเจอร์และให้รายละเอียดราคาที่แตกต่าง เช่น งบประมาณ ห้องกลาง และพรีเมียม
-3.  **Quote-Agent**: รับรายการที่มีราคาและจัดรูปแบบเป็นเอกสารใบเสนอราคาอย่างเป็นทางการในรูปแบบ Markdown
+1.  **Sales-Agent**: ระบุรายการเฟอร์นิเจอร์ในภาพและสร้างเป็นรายการ
+2.  **Price-Agent**: นำรายการสินค้าไปแจกแจงราคาอย่างละเอียด โดยมีตัวเลือกระดับประหยัด ระดับกลาง และระดับพรีเมียม
+3.  **Quote-Agent**: รับรายการสินค้าที่มีราคาแล้วจัดรูปแบบเป็นเอกสารใบเสนอราคาอย่างเป็นทางการใน Markdown
 
-*แผนภาพ Workflow Sales -> Price -> Quote*
+*แผนภาพเวิร์กโฟลว์ Sales -\> Price -\> Quote.*
 
-#### การวิเคราะห์การใช้งานใน Python
+#### การวิเคราะห์การติดตั้งใช้งานใน Python
 
-กำหนดตัวแทนสามตัวโดยแต่ละตัวมีบทบาทเฉพาะเจาะจง สร้าง workflow โดยใช้ `add_edge` ต่อโซ่: `sales_agent` -> `price_agent` -> `quote_agent`
+กำหนดเอเจนต์สามตัว โดยแต่ละตัวมีบทบาทเฉพาะ จากนั้นสร้างเวิร์กโฟลว์โดยใช้ `add_edge` เพื่อสร้างลำดับการทำงาน: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# สร้างตัวแทนเฉพาะสามตัว
+# Create three specialized agents
 sales_agent = chat_client.as_agent(...)
 price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
-# สร้างเวิร์กโฟลว์แบบเรียงลำดับ
+# Build the sequential workflow
 workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-อินพุตคืข้อความ `ChatMessage` ที่รวมทั้งข้อความและแหล่งที่อยู่รูปภาพ เฟรมเวิร์กจะจัดการส่งผลลัพธ์ของแต่ละตัวแทนไปยังตัวถัดไปตามลำดับจนกระทั่งใบเสนอราคาสุดท้ายถูกสร้าง
+อินพุตเป็น `ChatMessage` ที่มีทั้งข้อความและ URI ของภาพ เฟรมเวิร์กจะจัดการส่งผลลัพธ์จากเอเจนต์แต่ละตัวไปยังตัวถัดไปตามลำดับ จนกว่าจะสร้างใบเสนอราคาฉบับสุดท้ายเสร็จ
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# ข้อความของผู้ใช้ประกอบด้วยทั้งข้อความและภาพ
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,68 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# เรียกใช้โฟลว์เวิร์ก
+# Run the workflow
 events = await workflow.run(message)
 ```
 
-#### การวิเคราะห์การใช้งานใน .NET (C#)
+#### .NET (C\#) การวิเคราะห์การติดตั้งใช้งาน
 
-ตัวอย่างใน .NET สะท้อนเวอร์ชั่น Python โดยสร้างตัวแทนสามตัว (`salesagent`, `priceagent`, `quoteagent`) และ `WorkflowBuilder` เชื่อมต่อพวกเขาแบบลำดับ
+ตัวอย่าง .NET ทำงานสอดคล้องกับเวอร์ชัน Python โดยสร้างเอเจนต์สามตัว (`salesAgent`, `priceAgent`, `quoteAgent`) ขึ้นมา ส่วน `WorkflowBuilder` จะเชื่อมเอเจนต์เหล่านี้ตามลำดับ
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent priceagent  = azureClient.GetChatClient(deployment).AsAIAgent(...);
-AIAgent quoteagent = azureClient.GetChatClient(deployment).AsAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-ข้อความของผู้ใช้ถูกสร้างด้วยข้อมูลภาพ (ในรูปแบบไบต์) และข้อความคำสั่ง Method `InProcessExecution.RunStreamingAsync` เริ่ม workflow และจับผลลัพธ์สุดท้ายจากสตรีม
+สร้างข้อความของผู้ใช้โดยใช้ทั้งข้อมูลภาพ (ในรูปแบบไบต์) และพรอมป์ต์ข้อความ เมธอด `InProcessExecution.RunStreamingAsync` จะเริ่มต้นเวิร์กโฟลว์ และรวบรวมผลลัพธ์สุดท้ายจากสตรีม
 
-### กรณีที่ 3: Workflow พร้อมกัน
+### กรณีที่ 3: เวิร์กโฟลว์พร้อมกัน
 
-รูปแบบนี้ใช้เมื่อภารกิจสามารถทำงานพร้อมกันเพื่อประหยัดเวลา มีการ "fan-out" ไปยังตัวแทนหลายตัวและ "fan-in" เพื่อรวบรวมผลลัพธ์
+รูปแบบนี้ใช้เมื่องานสามารถดำเนินการพร้อมกันเพื่อประหยัดเวลา โดยกระจายงานออกไปยังเอเจนต์หลายตัว แล้วรวมผลลัพธ์เข้าด้วยกัน
 
-#### ภูมิหลังสถานการณ์
+#### ที่มาของสถานการณ์
 
-ผู้ใช้ขอวางแผนการเดินทางไปซีแอตเทิล
+ผู้ใช้ขอให้วางแผนการเดินทางไปซีแอตเทิล
 
-1.  **Dispatcher (Fan-Out)**: ส่งคำขอผู้ใช้ไปยังตัวแทนสองตัวพร้อมกัน
-2.  **Researcher-Agent**: ศึกษาสถานที่ท่องเที่ยว สภาพอากาศ และพิจารณาสำคัญสำหรับการเดินทางซีแอตเทิลในเดือนธันวาคม
-3.  **Plan-Agent**: สร้างแผนการเดินทางอย่างละเอียดวันต่อวันอย่างอิสระ
-4.  **Aggregator (Fan-In)**: รวบรวมผลลัพธ์จากทั้งนักวิจัยและผู้วางแผนและนำเสนอเป็นผลลัพธ์สุดท้าย
+1.  **ตัวกระจายงาน (การกระจายงานออก)**: ส่งคำขอของผู้ใช้ไปยังเอเจนต์สองตัวพร้อมกัน
+2.  **Researcher-Agent**: ค้นคว้าสถานที่ท่องเที่ยว สภาพอากาศ และข้อควรพิจารณาสำคัญสำหรับการเดินทางไปซีแอตเทิลในเดือนธันวาคม
+3.  **Plan-Agent**: สร้างกำหนดการเดินทางโดยละเอียดแบบแยกวันอย่างอิสระ
+4.  **ตัวรวบรวมผล (การรวมผล)**: รวบรวมผลลัพธ์จากทั้งนักวิจัยและผู้วางแผน แล้วนำเสนอร่วมกันเป็นผลลัพธ์สุดท้าย
 
-*แผนภาพ Workflow พร้อมกันระหว่างนักวิจัยและผู้วางแผน*
+*แผนภาพเวิร์กโฟลว์พร้อมกันของ Researcher และ Planner.*
 
-#### การวิเคราะห์การใช้งานใน Python
+#### การวิเคราะห์การติดตั้งใช้งานใน Python
 
-`ConcurrentBuilder` ช่วยให้สร้างรูปแบบนี้ง่ายขึ้น เพียงแค่ระบุตัวแทนที่เข้าร่วม แล้วบิวเดอร์จะสร้างฟัน-เอาต์และฟัน-อินให้โดยอัตโนมัติ
+โน้ตบุ๊กใช้ `InputDispatcher` ตัวประมวลผลเพื่อส่งคำขอเดียวกันไปยังเอเจนต์ทั้งสองตัว `WorkflowBuilder` จากนั้นจะกระจายข้อความนั้นไปยังทั้งสองตัว และกำหนดให้เอเจนต์ทั้งคู่เป็นตัวประมวลผลเอาต์พุต:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.as_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.as_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder จัดการตรรกะ fan-out/fan-in
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# เรียกใช้ workflow
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-เฟรมเวิร์กรับประกันว่า `research_agent` และ `plan_agent` จะทำงานคู่ขนาน และรวบรวมผลลัพธ์สุดท้ายเป็นรายการ
+เอเจนต์ทั้งสองตัวได้รับคำขอต้นฉบับอย่างอิสระต่อกัน โดย Planner จะสร้างกำหนดการเดินทางจากคำขอนั้น แต่ในกราฟนี้จะใช้คำตอบของ Researcher ไม่ได้ ให้สตรีมเหตุการณ์เอาต์พุตของเวิร์กโฟลว์เพื่อระบุคำตอบแต่ละรายการด้วย `event.executor_id`ลำดับการเสร็จสิ้นอาจเปลี่ยนแปลงได้ ดังนั้นอย่าตีความจากตำแหน่งของคำตอบ
 
-#### การวิเคราะห์การใช้งานใน .NET (C#)
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-ใน .NET รูปแบบนี้ต้องการการกำหนดที่ชัดเจนมากขึ้น สร้าง custom executors (`ConcurrentStartExecutor` และ `ConcurrentAggregationExecutor`) เพื่อจัดการฟัน-เอาต์และฟัน-อิน
+หาก Planner จำเป็นต้องใช้ผลการค้นคว้าของ Researcher ให้ใช้เส้นเชื่อมแบบลำดับแทนการกระจายงานออก:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+กราฟแบบลำดับจะส่งผลลัพธ์จาก Researcher ไปยัง Planner ก่อนที่ Planner จะเริ่มทำงาน ดู [ตัวอย่างเวิร์กโฟลว์ตามลำดับ](#case-2-multi-step-sequential-workflow) เพื่อดูรูปแบบการทำงาน
+
+#### .NET (C\#) การวิเคราะห์การติดตั้งใช้งาน
+
+ใน .NET รูปแบบนี้ต้องกำหนดรายละเอียดชัดเจนยิ่งขึ้น โดยสร้างตัวประมวลผลแบบกำหนดเอง (`ConcurrentStartExecutor` และ `ConcurrentAggregationExecutor`) เพื่อจัดการตรรกะการกระจายงานออกและการรวมผล
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -251,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -264,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -277,57 +304,57 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` ใช้ `AddFanOutEdge` และ `AddFanInEdge` เพื่อสร้างกราฟพร้อม executors แบบกำหนดเองและตัวแทน
+จากนั้น `WorkflowBuilder` จะใช้ `AddFanOutEdge` และ `AddFanInBarrierEdge` เพื่อสร้างกราฟโดยใช้ตัวประมวลผลแบบกำหนดเองและเอเจนต์เหล่านี้
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### กรณีที่ 4: Workflow แบบมีเงื่อนไข
+### กรณีที่ 4: เวิร์กโฟลว์แบบมีเงื่อนไข
 
-Workflow แบบมีเงื่อนไขเพิ่มตรรกะการแยกสาขา ทำให้ระบบเดินตามทางเลือกที่ต่างกันตามผลลัพธ์ระหว่างทาง
+เวิร์กโฟลว์แบบมีเงื่อนไขเพิ่มตรรกะการแยกแขนง ทำให้ระบบเลือกเส้นทางต่าง ๆ ได้ตามผลลัพธ์ระหว่างดำเนินการ
 
-#### ภูมิหลังสถานการณ์
+#### ที่มาของสถานการณ์
 
-Workflow นี้อัตโนมัติการสร้างและเผยแพร่บทช่วยสอนทางเทคนิค
+เวิร์กโฟลว์นี้ทำให้การสร้างและเผยแพร่บทช่วยสอนด้านเทคนิคเป็นแบบอัตโนมัติ
 
-1.  **Evangelist-Agent**: เขียนร่างบทช่วยสอนจากโครงร่างและ URL ที่กำหนด
-2.  **ContentReviewer-Agent**: ตรวจสอบร่าง โดยเช็คว่าคำเกิน 200 คำหรือไม่
+1.  **Evangelist-Agent**: ร่างบทช่วยสอนจากโครงร่างและ URL ที่กำหนด
+2.  **ContentReviewer-Agent**: ตรวจทานฉบับร่าง โดยตรวจสอบว่ามีจำนวนคำเกิน 200 คำหรือไม่
 3.  **สาขาแบบมีเงื่อนไข**:
-      * **ถ้าอนุมัติ (`Yes`)**: workflow ดำเนินการต่อไปที่ `Publisher-Agent`
-      * **ถ้าไม่อนุมัติ (`No`)**: workflow หยุดและแสดงเหตุผลการปฏิเสธ
-4.  **Publisher-Agent**: หากร่างได้รับการอนุมัติ ตัวแทนนี้บันทึกเนื้อหาเป็นไฟล์ Markdown
+      * **หากอนุมัติ (`Yes`)**: เวิร์กโฟลว์จะดำเนินต่อไปยัง `Publisher-Agent`.
+      * **หากไม่อนุมัติ (`No`)**: เวิร์กโฟลว์จะหยุดและแสดงเหตุผลที่ไม่อนุมัติ
+4.  **Publisher-Agent**: หากฉบับร่างได้รับอนุมัติ เอเจนต์ตัวนี้จะบันทึกเนื้อหาเป็นไฟล์ Markdown
 
-#### การวิเคราะห์การใช้งานใน Python
+#### การวิเคราะห์การติดตั้งใช้งานใน Python
 
-ตัวอย่างนี้ใช้ฟังก์ชันกำหนดเอง `select_targets` เพื่อใช้งานตรรกะเงื่อนไข ฟังก์ชันนี้ถูกส่งให้กับ `add_multi_selection_edge_group` เพื่อกำหนด workflow ตามฟิลด์ `review_result` จากผลของผู้ตรวจสอบ
+ตัวอย่างนี้ใช้ฟังก์ชันแบบกำหนดเอง `select_targets`เพื่อใช้ตรรกะแบบมีเงื่อนไข โดยส่งฟังก์ชันนี้ไปยัง `add_multi_selection_edge_group` และกำหนดทิศทางของเวิร์กโฟลว์ตามฟิลด์ `review_result` จากผลลัพธ์ของผู้ตรวจทาน
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# ฟังก์ชันนี้กำหนดขั้นตอนถัดไปตามผลการตรวจสอบ
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # หากอนุมัติ ให้ดำเนินการต่อที่ตัวจัดการ 'save_draft'
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # หากถูกปฏิเสธ ให้ดำเนินการต่อที่ตัวจัดการ 'handle_review' เพื่อรายงานความล้มเหลว
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# ตัวสร้าง workflow ใช้ฟังก์ชันการเลือกสำหรับเส้นทาง
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # ขอบหลายตัวเลือกใช้ตรรกะเงื่อนไขในการดำเนินการ
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -338,34 +365,31 @@ workflow = (
 )
 ```
 
-ใช้ custom executors อย่าง `to_reviewer_result` เพื่อแปลงผล JSON จากตัวแทนเป็นอ็อบเจ็กต์ที่มีชนิดแน่นอนซึ่งฟังก์ชันเลือกสามารถตรวจสอบได้
+ตัวประมวลผลแบบกำหนดเอง เช่น `to_reviewer_result` ใช้แยกวิเคราะห์ผลลัพธ์ JSON จากเอเจนต์และแปลงเป็นออบเจ็กต์ที่มีชนิดข้อมูลชัดเจน ซึ่งฟังก์ชันเลือกเส้นทางสามารถตรวจสอบได้
 
-#### การวิเคราะห์การใช้งานใน .NET (C#)
+#### .NET (C\#) การวิเคราะห์การติดตั้งใช้งาน
 
-เวอร์ชัน .NET ใช้วิธีคล้ายกันกับฟังก์ชันเงื่อนไข กำหนด `Func<object?, bool>` เพื่อตรวจสอบสมบัติ `Result` ของอ็อบเจ็กต์ `ReviewResult`
+ใน .NET ตัวร่างใช้การเชื่อมต่อ Grounding with Bing Search ของโปรเจ็กต์ ส่วนการตอบกลับแบบมีโครงสร้างจากผู้ตรวจทานจะกลายเป็น `ReviewResult`โดยเงื่อนไขของเส้นเชื่อมที่ระบุชนิดข้อมูลจะเลือกตัวเผยแพร่ที่ใช้ Code Interpreter หรือข้อความแจ้งให้แก้ไข
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-พารามิเตอร์ `condition` ของเมธอด `AddEdge` อนุญาตให้ `WorkflowBuilder` สร้างเส้นทางแยก สายงานจะเดินตาม edge ไปยัง `publishExecutor` ก็ต่อเมื่อเงื่อนไข `GetCondition(expectedResult: "Yes")` คืนค่า true มิฉะนั้นจะไปเส้นทาง `sendReviewerExecutor`
+เฉพาะ `Yes` เท่านั้นที่จะไปถึง `publishExecutor`; `No` จะส่งเหตุผลและฉบับร่างกลับไปเพื่อแก้ไข ตัวประมวลผลตรวจทานจะปฏิเสธค่าอื่นทั้งหมด
 
-## สรุป
+## บทสรุป
 
-Microsoft Agent Framework Workflow มอบพื้นฐานที่แข็งแกร่งและยืดหยุ่นสำหรับการออร์เคสตราระบบหลายตัวแทนที่ซับซ้อน ด้วยการใช้สถาปัตยกรรมแบบกราฟและส่วนประกอบหลัก นักพัฒนาสามารถออกแบบและสร้าง workflow ที่ซับซ้อนในทั้ง Python และ .NET ไม่ว่าจะเป็นการประมวลผลแบบลำดับง่าย ๆ การทำงานพร้อมกัน หรือตรรกะเงื่อนไขแบบไดนามิก เฟรมเวิร์กก็มีเครื่องมือที่จะสร้างโซลูชัน AI ที่ทรงพลัง ขยายตัวได้ และปลอดภัยด้วยชนิดข้อมูล
+Microsoft Agent Framework Workflow เป็นพื้นฐานที่ยืดหยุ่นและแข็งแกร่งสำหรับควบคุมระบบหลายเอเจนต์ที่ซับซ้อน นักพัฒนาสามารถออกแบบและติดตั้งใช้งานเวิร์กโฟลว์ที่ซับซ้อนได้ทั้งใน Python และ .NET โดยใช้ประโยชน์จากสถาปัตยกรรมแบบกราฟและคอมโพเนนต์หลัก ไม่ว่าแอปพลิเคชันของคุณจะต้องประมวลผลตามลำดับอย่างง่าย ดำเนินการแบบขนาน หรือตรรกะแบบมีเงื่อนไขที่ปรับเปลี่ยนได้ เฟรมเวิร์กนี้ก็มีเครื่องมือสำหรับสร้างโซลูชันที่ขับเคลื่อนด้วย AI ซึ่งทรงประสิทธิภาพ ปรับขนาดได้ และปลอดภัยด้านชนิดข้อมูล
 
 ---
 

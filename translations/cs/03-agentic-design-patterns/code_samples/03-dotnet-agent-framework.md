@@ -1,153 +1,155 @@
-# 🎨 Agentní návrhové vzory s Azure OpenAI (Responses API) (.NET)
+# 🎨 Návrhové vzory agentních systémů s Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Výukové cíle
+## 📋 Cíle výuky
 
-Tento příklad ukazuje podnikové návrhové vzory pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s integrací Azure OpenAI (Responses API). Naučíte se profesionální vzory a architektonické přístupy, které činí agenty připravenými pro produkci, udržovatelnými a škálovatelnými.
+Tento příklad představuje návrhové vzory na podnikové úrovni pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s integrací Microsoft Foundry (Responses API). Seznámíte se s profesionálními vzory a architektonickými přístupy, díky nimž budou agenti připraveni pro produkční prostředí, snadno udržovatelní a škálovatelní.
 
 ### Podnikové návrhové vzory
 
-- 🏭 **Factory Pattern**: Standardizované vytváření agentů s injektáží závislostí
-- 🔧 **Builder Pattern**: Fluent konfigurace a nastavení agentů
-- 🧵 **Thread-Safe Patterns**: Současná správa konverzací
-- 📋 **Repository Pattern**: Organizované spravování nástrojů a schopností
+- 🏭 **Vzorec Factory**: Standardizovaná tvorba agentů s vkládáním závislostí
+- 🔧 **Vzorec Builder**: Plynulá konfigurace a nastavení agentů
+- 🧵 **Vzory bezpečné pro vlákna**: Správa souběžných konverzací
+- 📋 **Vzorec Repository**: Organizovaná správa nástrojů a schopností
 
 ## 🎯 Architektonické výhody specifické pro .NET
 
 ### Podnikové funkce
 
-- **Silné typování**: Validace během překladu a podpora IntelliSense
-- **Injektáž závislostí**: Integrovaný DI kontejner
-- **Správa konfigurace**: IConfiguration a vzory Options
+- **Silné typování**: Ověřování při kompilaci a podpora IntelliSense
+- **Vkládání závislostí**: Integrace vestavěného kontejneru DI
+- **Správa konfigurace**: Vzory IConfiguration a Options
 - **Async/Await**: Plnohodnotná podpora asynchronního programování
 
-### Vzory připravené pro produkci
+### Vzory připravené pro produkční prostředí
 
-- **Integrace logování**: ILogger a podpora strukturovaného logování
-- **Health Checks**: Vestavěné monitorování a diagnostika
-- **Validace konfigurace**: Silné typování s datovými anotacemi
-- **Zpracování chyb**: Strukturované řízení výjimek
+- **Integrace protokolování**: Podpora ILogger a strukturovaného protokolování
+- **Kontroly stavu**: Vestavěné monitorování a diagnostika
+- **Ověřování konfigurace**: Silné typování s atributy dat
+- **Zpracování chyb**: Strukturovaná správa výjimek
 
 ## 🔧 Technická architektura
 
 ### Základní komponenty .NET
 
-- **Microsoft.Extensions.AI**: Unified AI service abstrakce
-- **Microsoft.Agents.AI**: Podnikový rámec pro orchestraci agentů
-- **Azure OpenAI (Responses API)**: Vysokovýkonné vzory klienta API
-- **Konfigurační systém**: appsettings.json a integrace prostředí
+- **Microsoft.Extensions.AI**: Sjednocené abstrakce služeb AI
+- **Microsoft.Agents.AI**: Podnikový framework pro orchestraci agentů
+- **Microsoft Foundry (Responses API)**: Vzory vysoce výkonného klienta API
+- **Systém konfigurace**: Integrace appsettings.json a prostředí
 
 ### Implementace návrhových vzorů
 
 ```mermaid
 graph LR
-    A[IServiceCollection] --> B[Tvůrce agenta]
-    B --> C[Konfigurace]
-    C --> D[Registr nástrojů]
-    D --> E[AI agent]
+    A[IServiceCollection] --> B[Agent Builder]
+    B --> C[Configuration]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
 
-## 🏗️ Ukázané podnikové vzory
+## 🏗️ Představené podnikové vzory
 
-### 1. **Tvořící vzory**
+### 1. **Vzory pro vytváření**
 
-- **Agent Factory**: Centralizované vytváření agentů s konzistentní konfigurací
-- **Builder Pattern**: Fluent API pro složitou konfiguraci agentů
-- **Singleton Pattern**: Sdílené zdroje a správa konfigurace
-- **Injektáž závislostí**: Volné vazby a testovatelnost
+- **Továrna agentů**: Centralizovaná tvorba agentů s jednotnou konfigurací
+- **Vzorec Builder**: Plynulé API pro komplexní konfiguraci agentů
+- **Vzorec Singleton**: Sdílené prostředky a správa konfigurace
+- **Vkládání závislostí**: Volná provázanost a testovatelnost
 
-### 2. **Chování vzory**
+### 2. **Behaviorální vzory**
 
-- **Strategy Pattern**: Zaměnitelné strategie provádění nástrojů
-- **Command Pattern**: Zapouzdřené operace agenta s undo/redo
-- **Observer Pattern**: Událostmi řízená správa životního cyklu agenta
-- **Template Method**: Standardizované pracovní postupy spuštění agenta
+- **Vzorec Strategy**: Zaměnitelné strategie spouštění nástrojů
+- **Vzorec Command**: Zapouzdřené operace agentů s možností vrácení a opakování
+- **Vzorec Observer**: Správa životního cyklu agentů řízená událostmi
+- **Metoda Template**: Standardizované pracovní postupy spouštění agentů
 
 ### 3. **Strukturální vzory**
 
-- **Adapter Pattern**: Vrstva integrace Azure OpenAI (Responses API)
-- **Decorator Pattern**: Vylepšení schopností agenta
-- **Facade Pattern**: Zjednodušené rozhraní pro interakci s agentem
-- **Proxy Pattern**: Lazy loading a cache pro výkon
+- **Vzorec Adapter**: Integrační vrstva Microsoft Foundry (Responses API)
+- **Vzorec Decorator**: Rozšíření schopností agentů
+- **Vzorec Facade**: Zjednodušená rozhraní pro interakci s agenty
+- **Vzorec Proxy**: Líné načítání a ukládání do mezipaměti pro vyšší výkon
 
-## 📚 Principy návrhu .NET
+## 📚 Návrhové principy .NET
 
 ### Principy SOLID
 
-- **Single Responsibility**: Každá komponenta má jeden jasný účel
-- **Open/Closed**: Rozšiřitelný bez úprav
-- **Liskov Substitution**: Implementace nástrojů na základě rozhraní
-- **Interface Segregation**: Zaměřená, koherentní rozhraní
-- **Dependency Inversion**: Závislost na abstrakcích, ne na konkrétních třídách
+- **Jedna odpovědnost**: Každá komponenta má jeden jasný účel
+- **Otevřenost/uzavřenost**: Rozšiřitelnost bez úprav
+- **Liskovova substituce**: Implementace nástrojů založené na rozhraních
+- **Oddělení rozhraní**: Úzce zaměřená a soudržná rozhraní
+- **Obrácení závislostí**: Závislost na abstrakcích, nikoli na konkrétních implementacích
 
 ### Čistá architektura
 
-- **Doménová vrstva**: Základní abstrakce agenta a nástrojů
+- **Doménová vrstva**: Základní abstrakce agentů a nástrojů
 - **Aplikační vrstva**: Orchestrace agentů a pracovní postupy
-- **Infrastrukturní vrstva**: Integrace Azure OpenAI (Responses API) a externí služby
-- **Prezentační vrstva**: Uživatelská interakce a formátování odpovědí
+- **Infrastrukturní vrstva**: Integrace Microsoft Foundry (Responses API) a externí služby
+- **Prezentační vrstva**: Interakce s uživatelem a formátování odpovědí
 
-## 🔒 Podnikové úvahy
+## 🔒 Podniková hlediska
 
-### Bezpečnost
+### Zabezpečení
 
-- **Správa přihlašovacích údajů**: Bezpečná správa API klíčů s IConfiguration
-- **Validace vstupů**: Silné typování a validace datovými anotacemi
-- **Sanitizace výstupu**: Bezpečné zpracování a filtrování odpovědí
-- **Auditní logování**: Komplexní sledování operací
+- **Správa přihlašovacích údajů**: Bezpečné zpracování klíčů API pomocí IConfiguration
+- **Ověřování vstupů**: Silné typování a ověřování atributů dat
+- **Sanitizace výstupů**: Bezpečné zpracování a filtrování odpovědí
+- **Protokolování auditu**: Komplexní sledování operací
 
 ### Výkon
 
-- **Async vzory**: Neblokující I/O operace
-- **Pooling připojení**: Efektivní správa HTTP klienta
-- **Caching**: Kešování odpovědí pro lepší výkon
-- **Správa zdrojů**: Správné uvolňování a úklid vzorů
+- **Asynchronní vzory**: Neblokující operace I/O
+- **Sdružování připojení**: Efektivní správa klientů HTTP
+- **Ukládání do mezipaměti**: Ukládání odpovědí do mezipaměti pro vyšší výkon
+- **Správa prostředků**: Správné vzory uvolňování a čištění prostředků
 
 ### Škálovatelnost
 
-- **Bezpečnost vláken**: Podpora souběžného spuštění agentů
-- **Pooling zdrojů**: Efektivní využití zdrojů
-- **Řízení zátěže**: Omezení rychlosti a zpracování zpětného tlaku
-- **Monitorování**: Výkonové metriky a kontroly stavu
+- **Bezpečnost vláken**: Podpora souběžného spouštění agentů
+- **Sdružování prostředků**: Efektivní využívání prostředků
+- **Správa zátěže**: Omezení rychlosti požadavků a zpracování zpětného tlaku
+- **Monitorování**: Metriky výkonu a kontroly stavu
 
-## 🚀 Nasazení do produkce
+## 🚀 Nasazení do produkčního prostředí
 
-- **Správa konfigurace**: Nastavení specifická pro prostředí
-- **Strategie logování**: Strukturované logování s korelačními ID
-- **Zpracování chyb**: Globální zpracování výjimek s řádným zotavením
-- **Monitorování**: Application insights a výkonnostní čítače
-- **Testování**: Jednotkové testy, integrační testy a vzory zátěžového testování
+- **Správa konfigurace**: Nastavení specifická pro jednotlivá prostředí
+- **Strategie protokolování**: Strukturované protokolování s ID korelace
+- **Zpracování chyb**: Globální zpracování výjimek se správným obnovením
+- **Monitorování**: Application Insights a čítače výkonu
+- **Testování**: Vzory pro jednotkové, integrační a zátěžové testy
 
-Připraveno postavit podnikově kvalitní inteligentní agenty s .NET? Navrhněme něco robustního! 🏢✨
+Jste připraveni vytvářet inteligentní agenty na podnikové úrovni s .NET? Navrhněme něco robustního! 🏢✨
 
 ## 🚀 Začínáme
+
+Agenti v tomto příkladu běží v procesu. Pro inferenci modelu volají projektové Responses API; nejde o registrované verze agentů ve Foundry. Verze balíčků SDK jsou pevně připnuté a některé typy Responses a nástrojů označují jako experimentální; příklady výslovně povolují příslušná diagnostická upozornění.
 
 ### Požadavky
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) nebo vyšší
-- Předplatné [Azure](https://azure.microsoft.com/free/) s Azure OpenAI zdrojem a nasazením modelu
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — přihlášení pomocí `az login`
+- [Předplatné Azure](https://azure.microsoft.com/free/) s projektem Microsoft Foundry a nasazeným modelem podporujícím Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — přihlaste se pomocí `az login`
 
 ### Požadované proměnné prostředí
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Přihlaste se, aby AzureCliCredential mohl získat token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Poté se přihlaste, aby AzureCliCredential mohl získat token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Ukázkový kód
 
-Pro spuštění příkladu kódu,
+Chcete-li spustit ukázku kódu,
 
 ```bash
 # zsh/bash
@@ -155,130 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Nebo s využitím dotnet CLI:
+Nebo pomocí rozhraní příkazového řádku dotnet:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Podívejte se na [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) pro kompletní kód.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Úplný kód najdete v souboru [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
 
 ---
 

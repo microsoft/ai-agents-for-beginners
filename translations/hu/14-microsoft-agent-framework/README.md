@@ -4,55 +4,55 @@
 
 ### Bevezetés
 
-Ez az óra a következőket fogja lefedni:
+Ebben a leckében a következőket vesszük át:
 
-- A Microsoft Agent Framework megértése: kulcsfontosságú jellemzők és előnyök  
-- A Microsoft Agent Framework kulcsfontosságú fogalmainak feltárása
-- Fejlett MAF minták: munkafolyamatok, köztes szoftver és memória
+- A Microsoft Agent Framework megismerése: főbb funkciók és érték  
+- A Microsoft Agent Framework alapfogalmainak felfedezése
+- Haladó MAF-minták: munkafolyamatok, middleware és memória
 
 ## Tanulási célok
 
-A lecke befejezése után tudni fogod, hogyan kell:
+A lecke elvégzése után tudni fogod, hogyan:
 
-- Gyártásra kész MI ügynököket építeni a Microsoft Agent Framework használatával
-- Alkalmazni a Microsoft Agent Framework alapvető jellemzőit az ügynökös felhasználási esetekre
-- Haladó mintákat alkalmazni, beleértve a munkafolyamatokat, köztes szoftvert és megfigyelhetőséget
+- Hozz létre éles használatra kész AI-ügynököket a Microsoft Agent Framework használatával
+- Alkalmazd a Microsoft Agent Framework alapvető funkcióit az agentalapú felhasználási eseteidre
+- Használj haladó mintákat, többek között munkafolyamatokat, middleware-t és megfigyelhetőséget
 
-## Kódminták
+## Kódminták 
 
-A [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) kódmintái elérhetőek ebben a tárházban az `xx-python-agent-framework` és `xx-dotnet-agent-framework` fájlok alatt.
+A [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) kódmintái ebben a tárolóban, a `xx-python-agent-framework` és `xx-dotnet-agent-framework` fájlokban találhatók.
 
-## A Microsoft Agent Framework megértése
+## A Microsoft Agent Framework megismerése
 
-![Framework Intro](../../../translated_images/hu/framework-intro.077af16617cf130c.webp)
+![A keretrendszer bemutatása](../../../translated_images/hu/framework-intro.077af16617cf130c.webp)
 
-A [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) a Microsoft egységes keretrendszere MI ügynökök építéséhez. Rugalmasságot kínál az ügynökös felhasználási esetek sokféleségének kezelésére mind gyártási, mind kutatási környezetben, beleértve:
+A [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) a Microsoft egységes keretrendszere AI-ügynökök létrehozásához. Rugalmasságot biztosít az éles és kutatási környezetekben egyaránt előforduló agentalapú felhasználási esetek széles körének kezeléséhez, többek között:
 
-- **Szekvenciális ügynökközvetítést** olyan esetekben, amikor lépésenkénti munkafolyamatokra van szükség.
-- **Párhuzamos közvetítést** olyan esetekben, amikor az ügynököknek egyszerre kell feladatokat elvégezniük.
-- **Csoportos csevegés-közvetítést** olyan esetekben, amikor az ügynökök egy feladaton együttműködve dolgoznak.
-- **Átadás-közvetítést** olyan esetekben, amikor az ügynökök átadják egymásnak a feladatot, amint az alfeladatok elkészülnek.
-- **Mágneses közvetítést** olyan esetekben, amikor egy felügyelő ügynök létrehoz és módosít egy feladatlistát, és kezeli az alügynökök koordinációját a feladat végrehajtásához.
+- **Szekvenciális ügynökvezénylés** olyan helyzetekben, ahol lépésről lépésre haladó munkafolyamatokra van szükség.
+- **Párhuzamos vezénylés** olyan helyzetekben, ahol az ügynököknek egyidejűleg kell elvégezniük a feladatokat.
+- **Csoportos csevegés vezénylése** olyan helyzetekben, ahol az ügynökök közösen dolgozhatnak egy feladaton.
+- **Feladatátadásos vezénylés** olyan helyzetekben, ahol az ügynökök átadják egymásnak a feladatot, ahogy az alfeladatok elkészülnek.
+- **Mágneses vezénylés** olyan helyzetekben, ahol egy vezető ügynök létrehozza és módosítja a feladatlistát, valamint koordinálja az alügynököket a feladat elvégzéséhez.
 
-Az MI ügynökök gyártási szintű kiszállításához a MAF tartalmazza továbbá a következő jellemzőket:
+Az AI-ügynökök éles környezetben történő biztosításához a MAF a következő funkciókat is tartalmazza:
 
-- **Megfigyelhetőség** az OpenTelemetry használatával, ahol az MI ügynök minden műveletét, beleértve az eszköz-hívásokat, közvetítési lépéseket, érvelési folyamatokat és teljesítmény-ellenőrzést a Microsoft Foundry műszerfalain keresztül rögzítjük.
-- **Biztonság** azzal, hogy az ügynökök natívan a Microsoft Foundry-n futnak, amely tartalmaz biztonsági vezérlőket, mint például szerepalapú hozzáférés, privát adatok kezelése és beépített tartalombiztonság.
-- **Tartósság** mivel az ügynök szálak és munkafolyamatok szüneteltethetők, folytathatók és hiba esetén helyreállíthatók, ami lehetővé teszi a hosszabb folyamatos működést.
-- **Ellenőrzés** olyan emberi részvételt támogató munkafolyamatokkal, ahol a feladatokat emberi jóváhagyás szükségességével jelölik.
+- **Megfigyelhetőség** az OpenTelemetry használatával, amely lehetővé teszi az AI-ügynök minden műveletének nyomon követését, beleértve az eszközök meghívását, a vezénylési lépéseket, a gondolatmeneteket és a teljesítmény figyelését a Microsoft Foundry irányítópultjain keresztül.
+- **Biztonság** az ügynökök natív Microsoft Foundry-környezetben történő üzemeltetésével, amely olyan biztonsági vezérlőket foglal magában, mint a szerepköralapú hozzáférés, a privát adatok kezelése és a beépített tartalombiztonság.
+- **Tartósság**, mivel az ügynökszálak és munkafolyamatok szüneteltethetők, folytathatók és helyreállíthatók a hibákból, ami hosszabb ideig futó folyamatokat tesz lehetővé.
+- **Felügyelet**, mivel támogatottak azok a folyamatok, amelyekben egyes feladatok emberi jóváhagyást igénylőként vannak megjelölve.
 
-A Microsoft Agent Framework az interoperabilitásra is fókuszál a következők által:
+A Microsoft Agent Framework az együttműködési képességre is összpontosít:
 
-- **Felhőfüggetlenség** - Az ügynökök futhatnak konténerekben, helyszínen és több különböző felhőn keresztül.
-- **Szolgáltatófüggetlenség** - Az ügynökök létrehozhatók a kedvenc SDK-d használatával, beleértve az Azure OpenAI és OpenAI-t.
-- **Nyílt szabványok integrálása** - Az ügynökök használhatnak olyan protokollokat, mint az Agent-to-Agent (A2A) és a Model Context Protocol (MCP), hogy felfedezzék és használják más ügynököket és eszközöket.
-- **Bővítmények és csatlakozók** - Kapcsolódások hozhatók létre adat- és memória szolgáltatásokhoz, mint a Microsoft Fabric, SharePoint, Pinecone és Qdrant.
+- **Felhőfüggetlenség** - Az ügynökök konténerekben, helyszíni környezetben és többféle felhőben is futtathatók.
+- **Szolgáltatófüggetlenség** - Az ügynökök az általad előnyben részesített SDK-val hozhatók létre, többek között az Azure OpenAI és az OpenAI használatával
+- **Nyílt szabványok integrálása** - Az ügynökök olyan protokollokat használhatnak, mint az Agent-to-Agent(A2A) és a Model Context Protocol (MCP), más ügynökök és eszközök felderítésére és használatára.
+- **Bővítmények és csatlakozók** - Kapcsolatok létesíthetők olyan adat- és memóriaszolgáltatásokhoz, mint a Microsoft Fabric, a SharePoint, a Pinecone és a Qdrant.
 
-Nézzük meg, hogyan alkalmazzák ezeket a jellemzőket a Microsoft Agent Framework néhány alapvető fogalmára.
+Nézzük meg, hogyan alkalmazhatók ezek a funkciók a Microsoft Agent Framework néhány alapvető fogalmára.
 
-Futtassa a Microsoft Agent Framework kódját helyileg, telepítse Microsoft Foundry-ba hosztolt ügynökként, vagy csatlakoztassa egy Foundry prompt ügynökhöz. Egy prompt ügynöknél a Foundry futtatja az ügynök vezérlését. Hosztolt ügynöknél a kódja birtokolja a vezérlést, míg a Foundry kezeli a hosztolást. Tekintse át a [Microsoft ügynök típusok áttekintése a 02. leckében](../../../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) tartalmat, hogy elkülönítse a keretrendszer választását a futtatási és hosztolási lehetőségektől.
+Futtasd a Microsoft Agent Framework-kódodat helyben, telepítsd a Microsoft Foundryba üzemeltetett ügynökként, vagy csatlakoztasd egy Foundry-utasításügynökhöz. Utasításügynök használatakor a Foundry futtatja az ügynök vezénylését; üzemeltetett ügynök telepítésekor a kódod felel a vezénylésért, a Foundry pedig az üzemeltetést kezeli. Tekintsd át a [Microsoft-ügynöktípusok áttekintését a 02. leckében](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance), hogy különválaszd a keretrendszer kiválasztását a futtatókörnyezeti és üzemeltetési lehetőségektől.
 
-## A Microsoft Agent Framework kulcsfogalmai
+## A Microsoft Agent Framework alapfogalmai
 
 ### Ügynökök
 
@@ -60,8 +60,11 @@ Futtassa a Microsoft Agent Framework kódját helyileg, telepítse Microsoft Fou
 
 **Ügynökök létrehozása**
 
-Az ügynök létrehozása az inferencia szolgáltatás (LLM szolgáltató), az AI ügynök számára követendő utasítások és egy hozzárendelt `name` megadásával történik.
-Telepítse a kurzusfüggőségeket és konfigurálja Microsoft Foundry projektjét a [kurzus telepítési útmutató](../00-course-setup/README.md) használatával, mielőtt futtatná ezeket a példákat.
+Az ügynök létrehozásához meg kell határozni a következtetési szolgáltatást (LLM-szolgáltatót), az AI-ügynök számára követendő
+utasítások készletét és egy hozzárendelt `name` értéket.
+A példák futtatása előtt telepítsd a kurzus függőségeit, és konfiguráld a Microsoft Foundry-projektedet
+a [kurzus beállítási útmutatója](../00-course-setup/README.md) alapján.
+
 
 ```python
 import os
@@ -83,7 +86,9 @@ agent = client.as_agent(
 )
 ```
 
-Egyszerű Azure OpenAI végpont esetén tekintse meg a [2. lecke Azure OpenAI példa](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) tartalmat. Ha OpenAI-t is használ, állítsa be az `OPENAI_API_KEY` környezeti változót. Az `OpenAIChatClient` a Responses API-t használja, míg az `OpenAIChatCompletionClient` a Chat Completions API-t.
+Önálló Azure OpenAI-végponthoz lásd a [2. lecke Azure OpenAI-mintáját](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+Ha OpenAI-t is használsz, állítsd be a `OPENAI_API_KEY` változót a környezetedben. A `OpenAIChatClient`
+a Responses API-t, a `OpenAIChatCompletionClient` pedig a Chat Completions API-t használja.
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
@@ -96,7 +101,8 @@ chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
 )
 ```
 
-OpenAI-kompatibilis Chat Completions végpont esetén adja meg alap URL-jét és modelljét. Ez a [MiniMax](https://platform.minimaxi.com/) példa szintén megköveteli a `MINIMAX_API_KEY` használatát.
+OpenAI-kompatibilis Chat Completions-végponthoz add meg az alap-URL-t és a modellt.
+Ehhez a [MiniMax](https://platform.minimaxi.com/)-példához a `MINIMAX_API_KEY` is szükséges.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -106,11 +112,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Távoli ügynökök A2A protokoll használatával esetén tekintse meg a [11. lecke A2A példa](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) tartalmat.
+Az A2A-protokollt használó távoli ügynökökről lásd a [11. lecke A2A-mintáját](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **Ügynökök futtatása**
 
-Használja az `agent.run()` függvényt a teljes válaszhoz. Az érkező frissítések fogadásához iteráljon az `agent.run(..., stream=True)` felett.
+Teljes válaszhoz használd a `agent.run()` elemet. A beérkezésük sorrendjében történő frissítések fogadásához
+iterálj a `agent.run(..., stream=True)` elemein.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -123,13 +130,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-Minden ügynök futtatásához opcionálisan megadhatók paraméterek, mint például az ügynök által használt `max_tokens`, a hívható `tools` és maga az ügynök által használt `model`.
+Minden ügynökfuttatáshoz testre szabhatók az olyan paraméterek is, mint az ügynök által használt `max_tokens`, az általa meghívható `tools`, sőt még maga az ügynökhöz használt `model` is.
 
-Ez hasznos olyan esetekben, amikor specifikus modellekre vagy eszközökre van szükség a felhasználói feladat elvégzéséhez.
+Ez akkor hasznos, ha egy felhasználó feladatának elvégzéséhez meghatározott modellekre vagy eszközökre van szükség.
 
 **Eszközök**
 
-Az eszközök definiálhatók az ügynök definiálásakor:
+Az eszközök meghatározhatók az ügynök definiálásakor:
 
 ```python
 from typing import Annotated
@@ -160,9 +167,11 @@ result = await agent.run("What's the best place to visit in Seattle?", tools=[ge
 print(result.text)
 ```
 
-**Ügynök munkamenetek**
+**Ügynökmunkamenetek**
 
-Az `agent.create_session()` használatával hozzon létre munkamenetet, és adja át ugyanazt a futtatásoknak a beszélgetési állapot megőrzéséhez. Munkamenet nélküli futtatás nem osztja a kontextust a későbbi futtatásokkal.
+Használd a `agent.create_session()` elemet, és add át ugyanazt a munkamenetet minden futtatásnak, hogy a
+beszélgetés állapota megmaradjon a fordulók között. A munkamenet nélküli futtatás nem oszt meg kontextust
+egy későbbi futtatással.
 
 ```python
 session = agent.create_session()
@@ -171,7 +180,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-Ezt követően sorosíthatja a munkamenetet későbbi használatra való tároláshoz:
+Ezután szerializálhatod a munkamenetet, hogy későbbi használatra eltárold:
 
 ```python
 from agent_framework import AgentSession
@@ -180,15 +189,15 @@ saved_session = session.to_dict()
 resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**Ügynök köztes szoftver**
+**Ügynök-middleware**
 
-Az ügynökök eszközökkel és LLM-ekkel lépnek interakcióba a felhasználói feladatok elvégzéséhez. Bizonyos esetekben szeretnénk köztes műveleteket végrehajtani vagy nyomon követni ezeket az interakciókat. Az ügynök köztes szoftver lehetővé teszi ezt:
+Az ügynökök eszközökkel és LLM-ekkel lépnek kapcsolatba a felhasználói feladatok elvégzéséhez. Bizonyos helyzetekben a köztük zajló interakciók során műveleteket szeretnénk végrehajtani vagy nyomon követni. Az ügynök-middleware ezt teszi lehetővé a következőkkel:
 
-*Funkció köztes szoftver*
+*Függvény-middleware*
 
-Ez a köztes szoftver lehetővé teszi, hogy egy műveletet hajtsunk végre az ügynök és a hívott funkció/eszköz között. Például naplózást végezhetünk a funkcióhíváson.
+Ez a middleware lehetővé teszi, hogy műveletet hajtsunk végre az ügynök és az általa meghívandó függvény/eszköz között. Ilyen például, ha naplózni szeretnénk a függvényhívást.
 
-A következő kódban a `next` határozza meg, hogy a következő köztes szoftver vagy a tényleges funkció hívódjon meg.
+Az alábbi kódban a `next` határozza meg, hogy a következő middleware-t vagy magát a függvényt kell-e meghívni.
 
 ```python
 async def logging_function_middleware(
@@ -196,21 +205,21 @@ async def logging_function_middleware(
     next: Callable[[FunctionInvocationContext], Awaitable[None]],
 ) -> None:
     """Function middleware that logs function execution."""
-    # Előfeldolgozás: Naplózás a függvény végrehajtása előtt
+    # Pre-processing: Log before function execution
     print(f"[Function] Calling {context.function.name}")
 
-    # Folytatás a következő middleware vagy függvény végrehajtásához
+    # Continue to next middleware or function execution
     await next(context)
 
-    # Utófeldolgozás: Naplózás a függvény végrehajtása után
+    # Post-processing: Log after function execution
     print(f"[Function] {context.function.name} completed")
 ```
 
-*Chat köztes szoftver*
+*Csevegési middleware*
 
-Ez a köztes szoftver lehetővé teszi, hogy műveleteket hajtsunk végre vagy naplózzunk az ügynök és a LLM közötti kérések között.
+Ez a middleware lehetővé teszi, hogy műveletet hajtsunk végre vagy naplózzunk az ügynök és az LLM-nek küldött kérések között.
 
-Ez tartalmaz fontos információkat, például az AI szolgáltatásnak küldött `messages`.
+Fontos információkat tartalmaz, például az AI-szolgáltatásnak küldött `messages` értékeket.
 
 ```python
 async def logging_chat_middleware(
@@ -218,38 +227,38 @@ async def logging_chat_middleware(
     next: Callable[[ChatContext], Awaitable[None]],
 ) -> None:
     """Chat middleware that logs AI interactions."""
-    # Előfeldolgozás: Naplózás az AI hívás előtt
+    # Pre-processing: Log before AI call
     print(f"[Chat] Sending {len(context.messages)} messages to AI")
 
-    # Folytatás a következő middleware vagy AI szolgáltatás felé
+    # Continue to next middleware or AI service
     await next(context)
 
-    # Utófeldolgozás: Naplózás az AI válasz után
+    # Post-processing: Log after AI response
     print("[Chat] AI response received")
 
 ```
 
-**Ügynök memória**
+**Ügynökmemória**
 
-Ahogy az `Agentic Memory` leckében áttekintettük, a memória fontos elem az ügynök számára, hogy különböző kontextusokban tudjon működni. A MAF több memória típust kínál:
+Ahogy a `Agentic Memory` leckében is szó volt róla, a memória fontos szerepet játszik abban, hogy az ügynök különböző kontextusokban is működhessen. A MAF többféle memóriatípust kínál:
 
-*Memória a futásidő alatt (In-Memory Storage)*
+*Memóriaalapú tárolás*
 
-Ez az alkalmazás futása alatt a munkamenetekben tárolt memória.
+Ez az alkalmazás futása során a munkamenetekben tárolt memória.
 
 ```python
 session = agent.create_session()
 response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
-*Tartós üzenetek (Persistent Messages)*
+*Tartós üzenetek*
 
-Ez a memória a beszélgetés előzményeinek tárolására szolgál különböző munkamenetek között. A `chat_message_store_factory` használatával definiáljuk:
+Ez a memória a különböző munkamenetek beszélgetési előzményeinek tárolására szolgál. A `chat_message_store_factory` használatával határozható meg:
 
 ```python
 from agent_framework import ChatMessageStore
 
-# Egyedi üzenettár létrehozása
+# Create a custom message store
 def create_message_store():
     return ChatMessageStore()
 
@@ -261,14 +270,14 @@ agent = ChatAgent(
 
 ```
 
-*Dinamikus memória (Dynamic Memory)*
+*Dinamikus memória*
 
-Ez a memória az ügynökök futtatása előtt kerül hozzáadásra a kontextushoz. Ezeket mem0-szerű külső szolgáltatásokban lehet tárolni:
+Ez a memória az ügynökök futtatása előtt kerül a kontextusba. Az ilyen memóriák külső szolgáltatásokban, például a mem0-ban is tárolhatók:
 
 ```python
 from agent_framework.mem0 import Mem0Provider
 
-# Mem0 használata fejlett memóriafunkciókhoz
+# Using Mem0 for advanced memory capabilities
 memory_provider = Mem0Provider(
     api_key="your-mem0-api-key",
     user_id="user_123",
@@ -283,9 +292,9 @@ agent = ChatAgent(
 
 ```
 
-**Ügynök megfigyelhetőség**
+**Ügynökök megfigyelhetősége**
 
-A megfigyelhetőség fontos a megbízható és karbantartható ügynökrendszerek építéséhez. A MAF integrál az OpenTelemetry-vel, hogy jobb megfigyelhetőséget biztosítson követés és mérőszámok formájában.
+A megfigyelhetőség fontos a megbízható és könnyen karbantartható agentalapú rendszerek létrehozásához. A MAF az OpenTelemetryvel integrálva biztosít nyomkövetést és metrikákat a jobb megfigyelhetőség érdekében.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -293,7 +302,7 @@ from agent_framework.observability import get_tracer, get_meter
 tracer = get_tracer()
 meter = get_meter()
 with tracer.start_as_current_span("my_custom_span"):
-    # csinálj valamit
+    # do something
     pass
 counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
@@ -301,21 +310,21 @@ counter.add(1, {"key": "value"})
 
 ### Munkafolyamatok
 
-A MAF előre definiált munkafolyamatokat kínál, amelyek lépéseket tartalmaznak egy feladat végrehajtásához, és MI ügynököket építenek be az egyes lépések összetevőjeként.
+A MAF előre meghatározott lépésekből álló munkafolyamatokat kínál egy feladat elvégzéséhez, amelyekben az AI-ügynökök e lépések összetevőiként szerepelnek.
 
-A munkafolyamatok különböző komponensekből állnak, amelyek jobb vezérlési áramlást tesznek lehetővé. A munkafolyamatok támogatják a **több ügynökös közvetítést** és a **mentési pontokat (checkpointing)** a munkafolyamat állapotainak megőrzéséhez.
+A munkafolyamatok különböző összetevőkből épülnek fel, amelyek jobb vezérlést tesznek lehetővé. A munkafolyamatok emellett **többügynökös vezénylést** és **ellenőrzőpontok használatát** is lehetővé teszik a munkafolyamat állapotának mentéséhez.
 
-A munkafolyamat kulcskomponensei:
+A munkafolyamat alapvető összetevői:
 
-**Végrehajtók (Executors)**
+**Végrehajtók**
 
-A végrehajtók bemeneti üzeneteket kapnak, végrehajtják a kijelölt feladatokat, majd kimeneti üzenetet állítanak elő. Ez továbbviszi a munkafolyamatot a nagyobb feladat véghezvitele felé. A végrehajtók AI ügynökök vagy egyedi logika lehet.
+A végrehajtók bemeneti üzeneteket fogadnak, elvégzik a rájuk bízott feladatokat, majd kimeneti üzenetet állítanak elő. Ezzel továbbviszik a munkafolyamatot a nagyobb feladat elvégzése felé. A végrehajtók lehetnek AI-ügynökök vagy egyéni logikák.
 
-**Élek (Edges)**
+**Élek**
 
-Az élek a munkafolyamat üzenetáramlását határozzák meg. Ezek lehetnek:
+Az élek a munkafolyamaton belüli üzenetáramlás meghatározására szolgálnak. Ezek lehetnek:
 
-*Közvetlen élek* - Egyszerű egy az egyhez kapcsolatok a végrehajtók között:
+*Közvetlen élek* - Egyszerű, egy-egyhez típusú kapcsolatok a végrehajtók között:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -326,67 +335,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Feltételes élek* - Akkor aktiválódnak, amikor egy adott feltétel teljesül. Például, ha nincs elérhető szállodai szoba, a végrehajtó más lehetőségeket javasolhat.
+*Feltételes élek* - Egy adott feltétel teljesülésekor aktiválódnak. Például, ha a szállodai szobák nem elérhetők, egy végrehajtó más lehetőségeket javasolhat.
 
-*Váltó-élek (Switch-case Edges)* - Az üzeneteket különböző végrehajtókhoz irányítják előre meghatározott feltételek alapján. Például, ha az utazó vásárló prioritással rendelkezik, a feladatait egy másik munkafolyamat kezeli.
+*Switch-case élek* - Meghatározott feltételek alapján különböző végrehajtókhoz irányítják az üzeneteket. Például, ha egy utazási ügyfél kiemelt hozzáféréssel rendelkezik, a feladatait egy másik munkafolyamat kezelheti.
 
-*Fan-out élek* - Egy üzenetet több célhoz küld.
+*Szétosztó élek* - Egy üzenetet több célponthoz küldenek.
 
-*Fan-in élek* - Több üzenetet gyűjtenek össze különböző végrehajtóktól és egy célhoz küldenek.
+*Összegyűjtő élek* - Különböző végrehajtóktól több üzenetet gyűjtenek össze, majd egyetlen célponthoz küldik őket.
 
 **Események**
 
-A jobb megfigyelhetőség érdekében a MAF beépített futtatási eseményeket kínál, például:
+A munkafolyamatok jobb megfigyelhetősége érdekében a MAF beépített végrehajtási eseményeket kínál, többek között:
 
-- `WorkflowStartedEvent`  - Munkafolyamat futtatás kezdete
-- `WorkflowOutputEvent` - Munkafolyamat kimenet készül
-- `WorkflowErrorEvent` - Hiba történik a munkafolyamatban
-- `ExecutorInvokeEvent`  - Végrehajtó elindul
-- `ExecutorCompleteEvent`  - Végrehajtó befejezte a futtatást
-- `RequestInfoEvent` - Kérés történt
+- `WorkflowStartedEvent`  - Megkezdődik a munkafolyamat végrehajtása
+- `WorkflowOutputEvent` - A munkafolyamat kimenetet állít elő
+- `WorkflowErrorEvent` - A munkafolyamat hibába ütközik
+- `ExecutorInvokeEvent`  - A végrehajtó megkezdi a feldolgozást
+- `ExecutorCompleteEvent`  -  A végrehajtó befejezi a feldolgozást
+- `RequestInfoEvent` - Kérés érkezik
 
-## Haladó MAF minták
+## Haladó MAF-minták
 
-A fentiekben a Microsoft Agent Framework kulcsfogalmait vettük át. Ahogy összetettebb ügynököket építesz, íme néhány haladó minta, amit érdemes figyelembe venni:
+A fenti részek a Microsoft Agent Framework alapfogalmait mutatják be. Összetettebb ügynökök építésekor érdemes figyelembe venni a következő haladó mintákat:
 
-- **Köztes szoftver kompozíció**: Több köztes szoftver kezelőt láncolhatsz össze (naplózás, autentikáció, sebességkorlátozás) funkció és chat köztes szoftverrel az ügynök viselkedés finomhangolásához.
-- **Munkafolyamat mentési pontok**: Használj munkafolyamat eseményeket és sorosítást a hosszú futású ügynök folyamatok mentésére és folytatására.
-- **Dinamikus eszközválasztás**: Kombináld az eszközleírások RAG-ját a MAF eszközregisztrációval, hogy csak a lekérdezésnek megfelelő eszközöket mutassa.
-- **Több ügynök átadása**: Használj munkafolyamat éleket és feltételes irányítást a specializált ügynökök közti átadások koordinálásához.
+- **Middleware-összeállítás**: Fűzz össze több middleware-kezelőt (naplózás, hitelesítés, sebességkorlátozás) függvény- és csevegési middleware használatával, hogy pontosan szabályozhasd az ügynök viselkedését.
+- **Munkafolyamatok ellenőrzőpontjai**: Használj munkafolyamat-eseményeket és szerializálást a hosszú ideig futó ügynökfolyamatok mentéséhez és folytatásához.
+- **Dinamikus eszközválasztás**: Kombináld az eszközleírásokon végzett RAG-ot a MAF eszközregisztrációjával, hogy minden lekérdezéshez csak a releváns eszközöket jelenítsd meg.
+- **Többügynökös feladatátadás**: Használj munkafolyamat-éleket és feltételes útválasztást a specializált ügynökök közötti feladatátadások vezényléséhez.
 
-## LangChain / LangGraph ügynökök hosztolása Microsoft Foundry-n
+## LangChain / LangGraph-ügynökök üzemeltetése a Microsoft Foundryban
 
-A Microsoft Agent Framework **keretrendszer-interoperábilis** — nem vagy korlátozva csak MAF-fel írt ügynökökre. Ha már van egy ügynököd, ami **LangChain**-nel vagy **LangGraph**-gal készült, futtathatod azt **Microsoft Foundry hosztolt ügynökként**, így Foundry kezeli a futtatókörnyezetet, munkameneteket, méretezést, identitást és protokoll végpontokat, miközben az ügynök logikád LangGraph-ban marad.
+A Microsoft Agent Framework **keretrendszer-szinten együttműködő** — nem vagy csak a MAF-fal írt ügynökökre korlátozva. Ha már van **LangChainnel** vagy **LangGraphfal** létrehozott ügynököd, **Microsoft Foundry által üzemeltetett ügynökként** futtathatod, így a Foundry kezeli helyetted a futtatókörnyezetet, a munkameneteket, a skálázást, az identitást és a protokollvégpontokat, miközben az ügynök logikája továbbra is LangGraphban marad.
 
-Ez a `langchain_azure_ai.agents.hosting` csomag segítségével valósítható meg, amely egy LangGraph gráfot hoz létre ugyanazokon a protokollokon keresztül, amelyeket a Foundry hosztolt ügynökök használnak.
+Ehhez a `langchain_azure_ai.agents.hosting` csomagot kell használni, amely egy lefordított LangGraph-gráfot tesz elérhetővé a Foundry által üzemeltetett ügynökök által használt protokollokon keresztül.
 
-**1. Telepítsd a hosting extrát:**
+**1. Telepítsd az üzemeltetési kiegészítőt:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-A `hosting` extra telepíti a Foundry protokoll könyvtárakat: `azure-ai-agentserver-responses` (az OpenAI-kompatibilis `/responses` végpont) és `azure-ai-agentserver-invocations` (az általános `/invocations` végpont).
+A `hosting` kiegészítő telepíti a Foundry protokollkönyvtárait: a `azure-ai-agentserver-responses` könyvtárat (az OpenAI-kompatibilis `/responses` végponthoz) és a `azure-ai-agentserver-invocations` könyvtárat (az általános `/invocations` végponthoz).
 
-**2. Válassz egy hosting protokollt:**
+**2. Válassz üzemeltetési protokollt:**
 
-| Protokoll | Hoszt osztály | Végpont | Használat esetén |
-|----------|---------------|---------|-----------------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Ha OpenAI-kompatibilis chat, streaming, válaszelőzmények és beszélgetés szálazás szükséges — ez az ajánlott alapértelmezett konverzációs ügynökökhöz. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Ha egyedi JSON formára, webhook-stílusú végpontra vagy nem-konverzációs feldolgozásra van szükség. |
+| Protokoll | Üzemeltető osztály | Végpont | Mikor használd |
+|----------|-----------|----------|----------|
+| **Responses** | `ResponsesHostServer` | `/responses` | Ha OpenAI-kompatibilis csevegésre, adatfolyam-kezelésre, válaszelőzményekre és beszélgetési szálakra van szükséged — ez az ajánlott alapértelmezés beszélgető ügynökök esetén. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Ha egyéni JSON-struktúrára, webhook jellegű végpontra vagy nem beszélgetésalapú feldolgozásra van szükséged. |
 
-Mivel a **Responses API a fő API az ügynök-stílusú fejlesztéshez Foundry-ban**, a legtöbb ügynöknél a `ResponsesHostServer`-rel kezdjük.
+Mivel a **Responses API a Foundryban az ügynökalapú fejlesztés elsődleges API-ja**, a legtöbb ügynök esetén kezdd a `ResponsesHostServer` elemmel.
 
-**3. Konfiguráld a környezeti változókat** (`az login` előtte, hogy a `DefaultAzureCredential` tudjon hitelesíteni):
+**3. Konfiguráld a környezeti változókat** (először a `az login` értékét, hogy a `DefaultAzureCredential` hitelesíteni tudjon):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Amikor az ügynök később Foundry hosztolt ügynökként fut, a platform automatikusan befecskendezi a `FOUNDRY_PROJECT_ENDPOINT` értéket.
+Amikor az ügynök később üzemeltetett ügynökként fut a Foundryban, a platform automatikusan beállítja a `FOUNDRY_PROJECT_ENDPOINT` változót.
 
-**4. Tegyél elérhetővé egy LangGraph ügynököt a Responses protokollon keresztül:**
+**4. Tegyél elérhetővé egy LangGraph-ügynököt a Responses protokollon keresztül:**
 
 ```python
 import os
@@ -408,7 +417,7 @@ def build_chat_model() -> ChatOpenAI:
     openai_client = project.get_openai_client()
     token_provider = get_bearer_token_provider(credential, _AZURE_AI_SCOPE)
 
-    # A ChatOpenAI itt a Foundry projekt OpenAI-kompatibilis (Válaszok) végpontját célozza meg.
+    # ChatOpenAI here targets the Foundry project's OpenAI-compatible (Responses) endpoint.
     return ChatOpenAI(
         model=deployment,
         base_url=str(openai_client.base_url),
@@ -426,30 +435,30 @@ if __name__ == "__main__":
     main()
 ```
 
-Futtasd helyileg a `python main.py` parancsal, majd küldj egy Responses kérést a `http://localhost:8088/responses` címre.
+Futtasd helyben a `python main.py` paranccsal, majd küldj egy Responses-kérést a `http://localhost:8088/responses` címre.
 
-**Kulcsfontosságú viselkedések:**
+**Fontos viselkedések:**
 
-- **Beszélgetések**: A kliensek folytatják a beszélgetést úgy, hogy megadják a `previous_response_id`-t vagy egy `conversation` azonosítót. Ha a gráf LangGraph mentővel van összeállítva, Foundry a beszélgetés állapotát a mentési ponthoz köti (gyártásban tartós mentőt használj, helyi teszteléshez a `MemorySaver` megfelel).
-- **Emberi beavatkozás (Human-in-the-loop)**: Ha a gráf LangGraph `interrupt()`-ot használ, a `ResponsesHostServer` a függőben lévő megszakítást egy Responses `function_call` / `mcp_approval_request` elemként jeleníti meg, és a kliensek folytatják egy megfeleltetett `function_call_output` / `mcp_approval_response`-szal.
-- **Kiadás Foundry-ra**: Használd az Azure Developer CLI-t — `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (helyi, Docker kell hozzá), majd `azd provision` és `azd deploy`. A hosztolt ügynökök telepítéséhez a **Foundry Project Manager** szerepkör szükséges.
+- **Beszélgetések**: Az ügyfelek a `previous_response_id` vagy egy `conversation` azonosító átadásával folytathatják a beszélgetést. Ha a gráf LangGraph-ellenőrzőpontozóval van lefordítva, a Foundry az ellenőrzőponthoz rendeli a beszélgetés állapotát (éles környezetben használj tartós ellenőrzőpontozót; a `MemorySaver` megfelelő a helyi teszteléshez).
+- **Ember bevonása a folyamatba**: Ha a gráfod LangGraph `interrupt()` elemet használ, a `ResponsesHostServer` függőben lévő megszakításként jeleníti meg a Responses `function_call` / `mcp_approval_request` elemet, az ügyfelek pedig a megfelelő `function_call_output` / `mcp_approval_response` elemmel folytathatják.
+- **Telepítés a Foundryba**: Ez a helyi `ResponsesHostServer` példa önmagában nem Foundry-telepítési sablon. Valódi telepítéshez kövesd az aktuális [üzemeltetett ügynökök gyorsútmutatóját](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), válaszd ki a LangChain/LangGraph útvonalat, és használd a karbantartott [Foundry üzemeltetett ügynökmintát](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). A telepítéshez **Foundry Project Manager** szerepkör és további projekt-előfeltételek szükségesek; az erőforrások létrehozása előtt tekintsd át a sablont.
 
-Egy futtatható verziója ennek a példának itt található: [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). A teljes útmutató (Invocations protokoll, egyedi kérelemsémák és hibakeresés) elérhető a [Host LangGraph agents as Foundry hosted agents](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents) oldalon.
+Ennek a példának egy futtatható helyi változata a [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) fájlban található. A LangGraph Foundry által üzemeltetett agentként való futtatásának teljes útmutatójáért, beleértve az Invocations protokollt, az egyéni kérés-sémákat és a hibaelhárítást, lásd: [LangGraph-agentek üzemeltetése Foundry által üzemeltetett agentként](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
-## Kódminták
+## Kódminták 
 
-A Microsoft Agent Framework kódmintái megtalálhatók ebben a tárházban az `xx-python-agent-framework` és `xx-dotnet-agent-framework` fájlok alatt.
+A Microsoft Agent Framework kódmintái ebben a tárházban, a `xx-python-agent-framework` és a `xx-dotnet-agent-framework` fájlokban találhatók.
 
-## Van több kérdésed a Microsoft Agent Frameworkről?
+## További kérdései vannak a Microsoft Agent Frameworkről?
 
-Csatlakozz a [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) közösséghez, hogy találkozz más tanulókkal, részt vegyél az ügyfélfogadó órákon és választ kapj az MI ügynökök kérdéseidre.
+Csatlakozzon a [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) közösséghez, ahol megismerkedhet más tanulókkal, részt vehet fogadóórákon, és választ kaphat az AI-agentekkel kapcsolatos kérdéseire.
 ## Előző lecke
 
-[Memória MI ügynökök számára](../13-agent-memory/README.md)
+[Memória AI-agentek számára](../13-agent-memory/README.md)
 
 ## Következő lecke
 
-[Számítógép-használó Ügynökök építése (CUA)](../15-browser-use/README.md)
+[Számítógép-használó agentek készítése (CUA)](../15-browser-use/README.md)
 
 ---
 

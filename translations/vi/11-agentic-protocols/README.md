@@ -1,186 +1,191 @@
-# Sử dụng Giao thức Agentic (MCP, A2A và NLWeb)
+# Sử dụng các giao thức tác tử (MCP, A2A và NLWeb)
 
-[![Agentic Protocols](../../../translated_images/vi/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Các giao thức tác tử](../../../translated_images/vi/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Nhấp vào hình ảnh trên để xem video bài học này)_
+> _(Nhấp vào hình ảnh phía trên để xem video của bài học này)_
 
-Khi việc sử dụng các tác nhân AI ngày càng tăng, nhu cầu về các giao thức đảm bảo chuẩn hóa, bảo mật và hỗ trợ đổi mới mở cũng tăng theo. Trong bài học này, chúng ta sẽ tìm hiểu 3 giao thức nhằm đáp ứng nhu cầu đó - Giao thức Ngữ cảnh Mô hình (MCP), Agent to Agent (A2A) và Natural Language Web (NLWeb).
+Khi việc sử dụng các tác tử AI ngày càng tăng, nhu cầu về các giao thức đảm bảo tính chuẩn hóa, bảo mật và hỗ trợ đổi mới mở cũng tăng theo. Trong bài học này, chúng ta sẽ tìm hiểu 3 giao thức nhằm đáp ứng nhu cầu đó - Model Context Protocol (MCP), Agent to Agent (A2A) và Natural Language Web (NLWeb).
 
 ## Giới thiệu
 
 Trong bài học này, chúng ta sẽ tìm hiểu:
 
-• Làm thế nào **MCP** cho phép các tác nhân AI truy cập công cụ và dữ liệu bên ngoài để hoàn thành các nhiệm vụ người dùng.
+• Cách **MCP** cho phép các tác tử AI truy cập công cụ và dữ liệu bên ngoài để hoàn thành tác vụ của người dùng.
 
-• Làm thế nào **A2A** hỗ trợ giao tiếp và hợp tác giữa các tác nhân AI khác nhau.
+•  Cách **A2A** cho phép các tác tử AI khác nhau giao tiếp và cộng tác với nhau.
 
-• Làm thế nào **NLWeb** mang giao diện ngôn ngữ tự nhiên đến bất kỳ trang web nào, cho phép các tác nhân AI khám phá và tương tác với nội dung.
+• Cách **NLWeb** đưa giao diện ngôn ngữ tự nhiên lên mọi trang web, cho phép các tác tử AI khám phá và tương tác với nội dung.
 
 ## Mục tiêu học tập
 
-• **Nhận diện** mục đích cốt lõi và lợi ích của MCP, A2A, và NLWeb trong bối cảnh các tác nhân AI.
+• **Xác định** mục đích cốt lõi và lợi ích của MCP, A2A và NLWeb trong bối cảnh các tác tử AI.
 
-• **Giải thích** cách mỗi giao thức hỗ trợ giao tiếp và tương tác giữa LLM, công cụ và các tác nhân khác.
+• **Giải thích** cách mỗi giao thức hỗ trợ việc giao tiếp và tương tác giữa các LLM, công cụ và tác tử khác.
 
-• **Nhận biết** vai trò riêng biệt của từng giao thức trong việc xây dựng các hệ thống tác nhân phức tạp.
+• **Nhận biết** vai trò riêng biệt của từng giao thức trong việc xây dựng các hệ thống tác tử phức tạp.
 
-## Giao thức Ngữ cảnh Mô hình
+## Model Context Protocol
 
-**Giao thức Ngữ cảnh Mô hình (MCP)** là một chuẩn mở cung cấp cách tiêu chuẩn cho các ứng dụng cung cấp ngữ cảnh và công cụ tới LLM. Điều này cho phép một "bộ chuyển đổi phổ quát" đến các nguồn dữ liệu và công cụ khác nhau mà các tác nhân AI có thể kết nối một cách nhất quán.
+**Model Context Protocol (MCP)** là một tiêu chuẩn mở cung cấp cách thức chuẩn hóa để các ứng dụng cung cấp ngữ cảnh và công cụ cho LLM. Điều này tạo ra một “bộ chuyển đổi phổ quát” cho các nguồn dữ liệu và công cụ khác nhau mà các tác tử AI có thể kết nối theo một cách nhất quán.
 
-Hãy xem xét các thành phần của MCP, lợi ích so với việc sử dụng API trực tiếp, và một ví dụ về cách các tác nhân AI có thể sử dụng một máy chủ MCP.
+Hãy cùng tìm hiểu các thành phần của MCP, lợi ích so với việc sử dụng API trực tiếp và một ví dụ về cách các tác tử AI có thể sử dụng máy chủ MCP.
 
 ### Các thành phần cốt lõi của MCP
 
-MCP hoạt động trên kiến trúc **client-server** và các thành phần cốt lõi là:
+MCP hoạt động theo **kiến trúc máy khách-máy chủ** và có các thành phần cốt lõi sau:
 
-• **Hosts** là các ứng dụng LLM (ví dụ một trình soạn mã như VSCode) khởi tạo kết nối tới Máy chủ MCP.
+• **Máy chủ lưu trữ** là các ứng dụng LLM (ví dụ: trình soạn thảo mã như VSCode) khởi tạo kết nối với máy chủ MCP.
 
-• **Clients** là các thành phần bên trong ứng dụng host duy trì kết nối một-một với các máy chủ.
+• **Máy khách** là các thành phần bên trong ứng dụng máy chủ lưu trữ, duy trì kết nối một-một với các máy chủ.
 
-• **Servers** là các chương trình nhẹ cung cấp các khả năng cụ thể.
+• **Máy chủ** là các chương trình gọn nhẹ cung cấp những khả năng cụ thể.
 
-Bao gồm trong giao thức là ba nguyên thủy cốt lõi, vốn là các khả năng của Máy chủ MCP:
+Giao thức này bao gồm ba nguyên thủy cốt lõi, chính là các khả năng của máy chủ MCP:
 
-• **Tools**: Đây là các hành động hoặc chức năng riêng biệt mà tác nhân AI có thể gọi để thực hiện một hành động. Ví dụ, dịch vụ thời tiết có thể cung cấp công cụ "lấy thông tin thời tiết", hoặc một máy chủ thương mại điện tử có thể cung cấp công cụ "mua sản phẩm". Các máy chủ MCP quảng cáo tên công cụ, mô tả và sơ đồ đầu vào/đầu ra trong danh sách khả năng của mình.
+• **Công cụ**: Đây là các hành động hoặc hàm riêng biệt mà tác tử AI có thể gọi để thực hiện một hành động. Ví dụ: dịch vụ thời tiết có thể cung cấp công cụ “get weather” hoặc máy chủ thương mại điện tử có thể cung cấp công cụ “purchase product”. Máy chủ MCP công bố tên, mô tả và lược đồ đầu vào/đầu ra của từng công cụ trong danh sách khả năng của mình.
 
-• **Resources**: Đây là các mục dữ liệu hay tài liệu chỉ đọc mà máy chủ MCP có thể cung cấp, và các client có thể truy xuất theo nhu cầu. Ví dụ bao gồm nội dung file, bản ghi cơ sở dữ liệu, hoặc file nhật ký. Resources có thể là văn bản (như mã hoặc JSON) hoặc nhị phân (như ảnh hoặc PDF).
+• **Tài nguyên**: Đây là các mục dữ liệu hoặc tài liệu chỉ đọc mà máy chủ MCP có thể cung cấp và máy khách có thể truy xuất theo yêu cầu. Ví dụ bao gồm nội dung tệp, bản ghi cơ sở dữ liệu hoặc tệp nhật ký. Tài nguyên có thể là văn bản (như mã hoặc JSON) hoặc dữ liệu nhị phân (như hình ảnh hoặc PDF).
 
-• **Prompts**: Đây là các mẫu định sẵn cung cấp các gợi ý nhắc, cho phép các luồng công việc phức tạp hơn.
+• **Lời nhắc**: Đây là các mẫu được xác định trước, cung cấp những lời nhắc đề xuất, cho phép thực hiện các quy trình phức tạp hơn.
 
 ### Lợi ích của MCP
 
-MCP mang lại lợi ích lớn cho các tác nhân AI:
+MCP mang lại những lợi ích đáng kể cho các tác tử AI:
 
-• **Khám phá Công cụ Động**: Các tác nhân có thể nhận danh sách các công cụ có sẵn từ máy chủ cùng với mô tả về chức năng của chúng. Điều này khác với các API truyền thống, thường yêu cầu mã hóa tĩnh cho việc tích hợp, nghĩa là bất kỳ thay đổi API nào cũng đòi hỏi cập nhật mã. MCP cung cấp phương pháp "kết nối một lần", dẫn đến khả năng thích ứng cao hơn.
+• **Khám phá công cụ linh hoạt**: Các tác tử có thể nhận động danh sách các công cụ hiện có từ máy chủ cùng với mô tả về chức năng của chúng. Điều này khác với API truyền thống, vốn thường yêu cầu lập trình tích hợp cố định, nghĩa là mọi thay đổi API đều cần cập nhật mã. MCP cung cấp phương pháp “tích hợp một lần”, giúp tăng khả năng thích ứng.
 
-• **Tính Tương tác Giữa Các LLM**: MCP hoạt động trên các LLM khác nhau, cho phép linh hoạt thay đổi mô hình cốt lõi để đánh giá hiệu suất tốt hơn.
+• **Khả năng tương tác giữa các LLM**: MCP hoạt động với nhiều LLM khác nhau, cho phép linh hoạt chuyển đổi các mô hình cốt lõi để đánh giá và tìm ra hiệu suất tốt hơn.
 
-• **Bảo mật Chuẩn hóa**: MCP bao gồm phương pháp xác thực tiêu chuẩn, cải thiện khả năng mở rộng khi thêm truy cập vào các máy chủ MCP khác. Điều này đơn giản hơn so với việc quản lý các khóa và kiểu xác thực khác nhau cho các API truyền thống.
+• **Bảo mật được chuẩn hóa**: MCP có phương thức xác thực tiêu chuẩn, giúp cải thiện khả năng mở rộng khi bổ sung quyền truy cập vào các máy chủ MCP khác. Cách này đơn giản hơn việc quản lý nhiều khóa và kiểu xác thực khác nhau cho các API truyền thống.
 
 ### Ví dụ về MCP
 
-![MCP Diagram](../../../translated_images/vi/mcp-diagram.e4ca1cbd551444a1.webp)
+![Sơ đồ MCP](../../../translated_images/vi/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Hãy tưởng tượng một người dùng muốn đặt chuyến bay qua trợ lý AI được cung cấp bởi MCP.
+Hãy tưởng tượng một người dùng muốn đặt vé máy bay bằng trợ lý AI chạy trên MCP.
 
-1. **Kết nối**: Trợ lý AI (client MCP) kết nối đến máy chủ MCP do một hãng hàng không cung cấp.
+1. **Kết nối**: Trợ lý AI (máy khách MCP) kết nối với máy chủ MCP do một hãng hàng không cung cấp.
 
-2. **Khám phá Công cụ**: Client hỏi máy chủ MCP của hãng hàng không, "Bạn có công cụ gì?" Máy chủ phản hồi với danh sách công cụ như "tìm kiếm chuyến bay" và "đặt chuyến bay".
+2. **Khám phá công cụ**: Máy khách hỏi máy chủ MCP của hãng hàng không: “Bạn có những công cụ nào?” Máy chủ trả lời với các công cụ như “search flights” và “book flights”.
 
-3. **Gọi Công cụ**: Người dùng nói với trợ lý AI, "Vui lòng tìm chuyến bay từ Portland đến Honolulu." Trợ lý AI, sử dụng LLM của mình, xác định cần gọi công cụ "tìm kiếm chuyến bay" và truyền các tham số liên quan (nơi khởi hành, điểm đến) cho máy chủ MCP.
+3. **Gọi công cụ**: Sau đó, bạn yêu cầu trợ lý AI: “Vui lòng tìm chuyến bay từ Portland đến Honolulu.” Trợ lý AI sử dụng LLM của mình để xác định cần gọi công cụ “search flights” và truyền các tham số liên quan (điểm đi, điểm đến) đến máy chủ MCP.
 
-4. **Thực thi và Phản hồi**: Máy chủ MCP đóng vai trò như một lớp bao bọc, gọi thực tế API đặt chỗ nội bộ của hãng hàng không. Sau đó nhận thông tin chuyến bay (ví dụ dữ liệu JSON) và gửi lại cho trợ lý AI.
+4. **Thực thi và phản hồi**: Máy chủ MCP, đóng vai trò là lớp bao bọc, thực hiện lệnh gọi thực tế đến API đặt vé nội bộ của hãng hàng không. Sau đó, máy chủ nhận thông tin chuyến bay (ví dụ: dữ liệu JSON) và gửi lại cho trợ lý AI.
 
-5. **Tương tác Thêm**: Trợ lý AI trình bày các lựa chọn chuyến bay. Khi người dùng chọn một chuyến bay, trợ lý có thể gọi công cụ "đặt chuyến bay" trên cùng máy chủ MCP, hoàn tất đặt chỗ.
+5. **Tương tác tiếp theo**: Trợ lý AI trình bày các lựa chọn chuyến bay. Khi bạn chọn một chuyến, trợ lý có thể gọi công cụ “book flight” trên cùng máy chủ MCP để hoàn tất việc đặt vé.
 
 ## Giao thức Agent-to-Agent (A2A)
 
-Trong khi MCP tập trung kết nối LLM với công cụ, **giao thức Agent-to-Agent (A2A)** tiến thêm một bước khi cho phép giao tiếp và hợp tác giữa các tác nhân AI khác nhau. A2A kết nối các tác nhân AI giữa các tổ chức, môi trường và hạ tầng công nghệ khác nhau để hoàn thành một nhiệm vụ chung.
+Trong khi MCP tập trung vào việc kết nối LLM với các công cụ, **giao thức Agent-to-Agent (A2A)** tiến thêm một bước bằng cách cho phép các tác tử AI khác nhau giao tiếp và cộng tác. A2A kết nối các tác tử AI giữa các tổ chức, môi trường và nền tảng công nghệ khác nhau để hoàn thành một tác vụ chung.
 
-Chúng ta sẽ xem xét thành phần và lợi ích của A2A, cùng với một ví dụ về cách có thể áp dụng trong ứng dụng du lịch của chúng ta.
+Chúng ta sẽ xem xét các thành phần và lợi ích của A2A, cùng với ví dụ về cách áp dụng giao thức này trong ứng dụng du lịch.
+
+[Sổ tay travel-agent](./code_samples/11-a2a-agent-framework.ipynb) chuyển tiếp thông điệp giữa các tác tử trong một tiến trình Python. Sổ tay này sử dụng [thiết lập khóa học tiêu chuẩn](../00-course-setup/README.md), không phải máy khách hay máy chủ A2A.
+
+Để thay vào đó kết nối với một tác tử A2A từ xa, hãy cài đặt [các yêu cầu A2A tùy chọn](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) trong cùng môi trường. Từ thư mục gốc của kho lưu trữ, chạy `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Thao tác này cài đặt bộ chuyển đổi xem trước `agent-framework-a2a` của Microsoft và thư viện giao thức tương thích `a2a-sdk`. Xem [Kết nối với tác tử A2A](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) để biết ví dụ về máy khách.
 
 ### Các thành phần cốt lõi của A2A
 
-A2A tập trung vào việc cho phép giao tiếp giữa các tác nhân và để họ làm việc cùng nhau hoàn thành các nhiệm vụ phụ của người dùng. Mỗi thành phần giao thức đóng góp vào điều này:
+A2A tập trung vào việc hỗ trợ giao tiếp giữa các tác tử và giúp chúng phối hợp để hoàn thành một tác vụ phụ của người dùng. Mỗi thành phần của giao thức đều góp phần vào việc này:
 
-#### Agent Card
+#### Thẻ tác tử
 
-Tương tự như cách máy chủ MCP chia sẻ danh sách công cụ, Agent Card có:
-- Tên của tác nhân.
-- Một **mô tả về các nhiệm vụ chung** mà tác nhân hoàn thành.
-- Một **danh sách các kỹ năng cụ thể** kèm mô tả giúp các tác nhân khác (hoặc người dùng) hiểu khi nào và tại sao họ muốn gọi tác nhân đó.
-- **URL Điểm cuối hiện tại** của tác nhân.
-- **Phiên bản** và **khả năng** của tác nhân như phản hồi streaming và thông báo đẩy.
+Tương tự như cách máy chủ MCP chia sẻ danh sách công cụ, Thẻ tác tử có:
+- Tên của tác tử .
+- **Mô tả các tác vụ tổng quát** mà tác tử thực hiện.
+- **Danh sách các kỹ năng cụ thể** cùng mô tả để giúp các tác tử khác (hoặc cả người dùng) hiểu khi nào và vì sao họ muốn gọi tác tử đó.
+- **URL điểm cuối hiện tại** của tác tử
+- **Phiên bản** và **khả năng** của tác tử, chẳng hạn như phản hồi dạng luồng và thông báo đẩy.
 
-#### Agent Executor
+#### Bộ thực thi tác tử
 
-Agent Executor chịu trách nhiệm **truyền ngữ cảnh cuộc trò chuyện của người dùng tới tác nhân từ xa**, tác nhân từ xa cần điều này để hiểu nhiệm vụ phải hoàn thành. Trong server A2A, một tác nhân sử dụng LLM riêng của mình để phân tích yêu cầu đến và thực hiện nhiệm vụ bằng các công cụ nội bộ của nó.
+Bộ thực thi tác tử chịu trách nhiệm **chuyển ngữ cảnh cuộc trò chuyện của người dùng đến tác tử từ xa**; tác tử từ xa cần ngữ cảnh này để hiểu nhiệm vụ cần hoàn thành. Trong máy chủ A2A, tác tử sử dụng Mô hình Ngôn ngữ Lớn (LLM) của riêng mình để phân tích các yêu cầu đến và thực hiện tác vụ bằng các công cụ nội bộ của nó.
 
-#### Artifact
+#### Tạo phẩm
 
-Khi tác nhân từ xa đã hoàn thành nhiệm vụ yêu cầu, sản phẩm công việc của nó được tạo thành một artifact. Một artifact **chứa kết quả công việc của tác nhân**, **mô tả những gì đã hoàn thành**, và **ngữ cảnh văn bản** được truyền qua giao thức. Sau khi gửi artifact, kết nối với tác nhân từ xa được đóng cho đến khi cần lại.
+Sau khi tác tử từ xa hoàn thành tác vụ được yêu cầu, sản phẩm công việc của tác tử được tạo thành một tạo phẩm. Tạo phẩm **chứa kết quả công việc của tác tử**, **mô tả những gì đã hoàn thành** và **ngữ cảnh văn bản** được gửi qua giao thức. Sau khi tạo phẩm được gửi đi, kết nối với tác tử từ xa sẽ đóng cho đến khi cần dùng lại.
 
-#### Event Queue
+#### Hàng đợi sự kiện
 
-Thành phần này dùng cho **xử lý cập nhật và truyền tải tin nhắn**. Nó đặc biệt quan trọng trong môi trường sản xuất cho các hệ thống tác nhân để ngăn chặn việc đóng kết nối giữa các tác nhân trước khi hoàn thành nhiệm vụ, đặc biệt khi thời gian hoàn thành có thể kéo dài.
+Thành phần này được dùng để **xử lý các cập nhật và chuyển tiếp thông điệp**. Thành phần này đặc biệt quan trọng trong môi trường sản xuất, giúp các hệ thống tác tử ngăn kết nối giữa các tác tử bị đóng trước khi tác vụ hoàn thành, nhất là khi thời gian hoàn thành tác vụ có thể kéo dài.
 
 ### Lợi ích của A2A
 
-• **Hợp tác nâng cao**: Cho phép các tác nhân từ nhà cung cấp và nền tảng khác nhau tương tác, chia sẻ ngữ cảnh, và làm việc cùng nhau, tạo điều kiện tự động hóa mượt mà giữa các hệ thống vốn tách rời.
+• **Tăng cường cộng tác**: Cho phép các tác tử từ những nhà cung cấp và nền tảng khác nhau tương tác, chia sẻ ngữ cảnh và phối hợp làm việc, hỗ trợ tự động hóa liền mạch giữa các hệ thống vốn không kết nối với nhau.
 
-• **Linh hoạt chọn mô hình**: Mỗi tác nhân A2A có thể quyết định LLM sử dụng để phục vụ yêu cầu của mình, cho phép tối ưu hoặc tinh chỉnh mô hình riêng cho từng tác nhân, khác với việc kết nối LLM đơn lẻ trong một số trường hợp MCP.
+• **Linh hoạt trong lựa chọn mô hình**: Mỗi tác tử A2A có thể quyết định LLM nào sẽ xử lý các yêu cầu của mình, cho phép tối ưu hóa hoặc tinh chỉnh mô hình cho từng tác tử, khác với việc chỉ kết nối một LLM trong một số tình huống MCP.
 
-• **Xác thực tích hợp sẵn**: Xác thực được tích hợp trực tiếp trong giao thức A2A, cung cấp khung bảo mật vững chắc cho tương tác giữa các tác nhân.
+• **Xác thực tích hợp sẵn**: Xác thực được tích hợp trực tiếp vào giao thức A2A, cung cấp một khuôn khổ bảo mật vững chắc cho các tương tác giữa tác tử.
 
 ### Ví dụ về A2A
 
-![A2A Diagram](../../../translated_images/vi/A2A-Diagram.8666928d648acc26.webp)
+![Sơ đồ A2A](../../../translated_images/vi/A2A-Diagram.8666928d648acc26.webp)
 
-Hãy mở rộng kịch bản đặt chuyến đi của chúng ta, nhưng lần này sử dụng A2A.
+Hãy mở rộng tình huống đặt chuyến du lịch của chúng ta, nhưng lần này sử dụng A2A.
 
-1. **Yêu cầu Người dùng tới Tác nhân Đa tác nhân**: Một người dùng tương tác với tác nhân khách hàng "Travel Agent" A2A, có thể bằng cách nói, "Vui lòng đặt một chuyến đi toàn bộ đến Honolulu cho tuần tới, bao gồm vé máy bay, khách sạn và thuê xe."
+1. **Yêu cầu của người dùng gửi đến hệ thống đa tác tử**: Người dùng tương tác với một máy khách/tác tử A2A “Travel Agent”, chẳng hạn bằng cách nói: “Vui lòng đặt trọn chuyến đi đến Honolulu vào tuần tới, bao gồm vé máy bay, khách sạn và xe thuê”.
 
-2. **Điều phối bởi Travel Agent**: Travel Agent nhận yêu cầu phức tạp này. Nó dùng LLM của mình để suy luận về nhiệm vụ và xác định cần tương tác với các tác nhân chuyên biệt khác.
+2. **Travel Agent điều phối**: Travel Agent nhận yêu cầu phức tạp này. Tác tử sử dụng LLM để suy luận về tác vụ và xác định cần tương tác với các tác tử chuyên biệt khác.
 
-3. **Giao tiếp giữa các tác nhân**: Travel Agent sau đó sử dụng giao thức A2A để kết nối với các tác nhân hạ nguồn, như "Airline Agent", "Hotel Agent", và "Car Rental Agent" do các công ty khác nhau tạo ra.
+3. **Giao tiếp giữa các tác tử**: Sau đó, Travel Agent sử dụng giao thức A2A để kết nối với các tác tử phụ trợ, chẳng hạn như “Airline Agent”, “Hotel Agent” và “Car Rental Agent” do các công ty khác nhau tạo ra.
 
-4. **Ủy quyền thực hiện nhiệm vụ**: Travel Agent gửi các nhiệm vụ cụ thể cho các tác nhân chuyên biệt này (ví dụ, "Tìm chuyến bay đến Honolulu," "Đặt khách sạn," "Thuê xe"). Mỗi tác nhân chuyên biệt này, chạy các LLM riêng và sử dụng công cụ riêng của mình (có thể là các máy chủ MCP), thực hiện phần công việc đặt chỗ của riêng mình.
+4. **Thực thi tác vụ được ủy quyền**: Travel Agent gửi các tác vụ cụ thể đến những tác tử chuyên biệt này (ví dụ: “Tìm chuyến bay đến Honolulu”, “Đặt khách sạn”, “Thuê xe”). Mỗi tác tử chuyên biệt này, chạy LLM riêng và sử dụng các công cụ riêng (có thể chính là các máy chủ MCP), sẽ thực hiện phần việc cụ thể của mình trong quá trình đặt chuyến đi.
 
-5. **Phản hồi Tổng hợp**: Khi tất cả các tác nhân hạ nguồn hoàn thành nhiệm vụ, Travel Agent tổng hợp kết quả (chi tiết chuyến bay, xác nhận khách sạn, đặt xe) và gửi phản hồi toàn diện theo phong cách chat lại cho người dùng.
+5. **Phản hồi tổng hợp**: Sau khi tất cả tác tử phụ trợ hoàn thành nhiệm vụ, Travel Agent tổng hợp kết quả (chi tiết chuyến bay, xác nhận khách sạn, đặt xe thuê) rồi gửi lại cho người dùng một phản hồi toàn diện theo dạng hội thoại.
 
 ## Natural Language Web (NLWeb)
 
-Các trang web từ lâu đã là cách chính giúp người dùng truy cập thông tin và dữ liệu trên internet.
+Từ lâu, các trang web đã là phương thức chủ yếu để người dùng truy cập thông tin và dữ liệu trên internet.
 
-Hãy xem các thành phần khác nhau của NLWeb, lợi ích của NLWeb và ví dụ về cách NLWeb hoạt động qua ứng dụng du lịch của chúng ta.
+Hãy cùng tìm hiểu các thành phần và lợi ích của NLWeb, cũng như xem ví dụ về cách NLWeb hoạt động thông qua ứng dụng du lịch của chúng ta.
 
 ### Các thành phần của NLWeb
 
-- **Ứng dụng NLWeb (Mã dịch vụ lõi)**: Hệ thống xử lý các câu hỏi ngôn ngữ tự nhiên. Nó kết nối các phần khác nhau của nền tảng để tạo phản hồi. Bạn có thể nghĩ đây như là **động cơ hỗ trợ các tính năng ngôn ngữ tự nhiên của trang web**.
+- **Ứng dụng NLWeb (mã dịch vụ cốt lõi)**: Hệ thống xử lý các câu hỏi bằng ngôn ngữ tự nhiên. Hệ thống kết nối các phần khác nhau của nền tảng để tạo phản hồi. Bạn có thể hình dung đây là **động cơ vận hành các tính năng ngôn ngữ tự nhiên** của một trang web.
 
-- **Giao thức NLWeb**: Đây là **bộ quy tắc cơ bản cho tương tác ngôn ngữ tự nhiên với website**. Nó gửi trả phản hồi ở định dạng JSON (thường dùng Schema.org). Mục tiêu là tạo nền tảng đơn giản cho "AI Web," tương tự như HTML đã mở ra khả năng chia sẻ tài liệu trực tuyến.
+- **Giao thức NLWeb**: Đây là **bộ quy tắc cơ bản để tương tác bằng ngôn ngữ tự nhiên** với một trang web. Giao thức trả về phản hồi ở định dạng JSON (thường sử dụng Schema.org). Mục đích của giao thức là tạo nền tảng đơn giản cho “Web AI”, tương tự như cách HTML giúp chia sẻ tài liệu trực tuyến.
 
-- **Máy chủ MCP (Điểm cuối Giao thức Ngữ cảnh Mô hình)**: Mỗi thiết lập NLWeb cũng hoạt động như một **máy chủ MCP**. Điều này có nghĩa là nó có thể **chia sẻ công cụ (như phương pháp "ask") và dữ liệu** với các hệ thống AI khác. Thực tế, điều này khiến nội dung và năng lực của website có thể sử dụng bởi các tác nhân AI, giúp website trở thành một phần của “hệ sinh thái tác nhân” rộng lớn hơn.
+- **Máy chủ MCP (điểm cuối Model Context Protocol)**: Mỗi thiết lập NLWeb cũng hoạt động như một **máy chủ MCP**. Điều này có nghĩa là hệ thống có thể **chia sẻ công cụ (như phương thức “ask”) và dữ liệu** với các hệ thống AI khác. Trên thực tế, nhờ đó, các tác tử AI có thể sử dụng nội dung và khả năng của trang web, giúp trang web trở thành một phần của “hệ sinh thái tác tử” rộng lớn hơn.
 
-- **Mô hình Embedding**: Các mô hình này dùng để **chuyển nội dung website thành các biểu diễn số gọi là vector** (embedding). Các vector này nắm giữ ý nghĩa theo cách máy tính có thể so sánh và tìm kiếm. Chúng được lưu trữ trong cơ sở dữ liệu đặc biệt, và người dùng có thể chọn mô hình embedding muốn dùng.
+- **Mô hình nhúng**: Các mô hình này được dùng để **chuyển đổi nội dung trang web thành các biểu diễn số gọi là vectơ** (các nhúng). Những vectơ này nắm bắt ý nghĩa theo cách mà máy tính có thể so sánh và tìm kiếm. Chúng được lưu trữ trong một cơ sở dữ liệu đặc biệt, và người dùng có thể chọn mô hình nhúng mình muốn sử dụng.
 
-- **Cơ sở dữ liệu Vector (Cơ chế truy xuất)**: Cơ sở dữ liệu này **lưu trữ các embedding của nội dung trang web**. Khi ai đó đặt câu hỏi, NLWeb kiểm tra cơ sở dữ liệu vector để nhanh chóng tìm thông tin phù hợp nhất. Nó cung cấp danh sách các câu trả lời khả thi, xếp theo độ tương đồng. NLWeb làm việc với các hệ thống lưu trữ vector khác nhau như Qdrant, Snowflake, Milvus, Azure AI Search và Elasticsearch.
+- **Cơ sở dữ liệu vectơ (cơ chế truy xuất)**: Cơ sở dữ liệu này **lưu trữ các nhúng của nội dung trang web**. Khi có người đặt câu hỏi, NLWeb kiểm tra cơ sở dữ liệu vectơ để nhanh chóng tìm thông tin phù hợp nhất. Hệ thống đưa ra danh sách câu trả lời tiềm năng một cách nhanh chóng, xếp hạng theo độ tương đồng. NLWeb hoạt động với nhiều hệ thống lưu trữ vectơ như Qdrant, Snowflake, Milvus, Azure AI Search và Elasticsearch.
 
-### Ví dụ về NLWeb
+### NLWeb qua ví dụ
 
 ![NLWeb](../../../translated_images/vi/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Hãy xem lại trang web đặt chuyến đi của chúng ta, nhưng lần này, nó được cung cấp bởi NLWeb.
+Hãy xem lại trang web đặt chuyến du lịch của chúng ta, nhưng lần này trang web được vận hành bằng NLWeb.
 
-1. **Nhập dữ liệu**: Các danh mục sản phẩm hiện tại của trang du lịch (ví dụ, danh sách chuyến bay, mô tả khách sạn, các gói tour) được định dạng theo Schema.org hoặc tải qua các nguồn RSS. Công cụ NLWeb nhập dữ liệu có cấu trúc này, tạo embedding và lưu chúng vào cơ sở dữ liệu vector cục bộ hoặc từ xa.
+1. **Nhập dữ liệu**: Danh mục sản phẩm hiện có của trang web du lịch (ví dụ: danh sách chuyến bay, mô tả khách sạn, gói tham quan) được định dạng bằng Schema.org hoặc tải qua nguồn cấp dữ liệu RSS. Các công cụ của NLWeb nhập dữ liệu có cấu trúc này, tạo nhúng và lưu trữ chúng trong cơ sở dữ liệu vectơ cục bộ hoặc từ xa.
 
-2. **Truy vấn Ngôn ngữ Tự nhiên (Người dùng)**: Người dùng truy cập trang web và thay vì điều hướng menu, gõ vào giao diện chat: "Tìm khách sạn thân thiện với gia đình ở Honolulu có bể bơi cho tuần tới."
+2. **Truy vấn bằng ngôn ngữ tự nhiên (con người)**: Người dùng truy cập trang web và thay vì điều hướng qua các menu, họ nhập vào giao diện trò chuyện: “Tìm giúp tôi một khách sạn phù hợp cho gia đình ở Honolulu có hồ bơi vào tuần tới”.
 
-3. **Xử lý NLWeb**: Ứng dụng NLWeb nhận truy vấn này. Nó gửi truy vấn đến LLM để hiểu và đồng thời tìm kiếm trong cơ sở dữ liệu vector các khách sạn có liên quan.
+3. **Xử lý bằng NLWeb**: Ứng dụng NLWeb nhận truy vấn này. Ứng dụng gửi truy vấn đến LLM để hiểu nội dung, đồng thời tìm kiếm trong cơ sở dữ liệu vectơ để tìm các danh sách khách sạn phù hợp.
 
-4. **Kết quả chính xác**: LLM hỗ trợ diễn giải kết quả tìm kiếm từ cơ sở dữ liệu, xác định các kết quả tốt nhất dựa trên tiêu chí "thân thiện với gia đình," "bể bơi," và "Honolulu," rồi tạo phản hồi bằng ngôn ngữ tự nhiên. Quan trọng là phản hồi tham chiếu đến khách sạn thật từ danh mục trang web, tránh thông tin bịa đặt.
+4. **Kết quả chính xác**: LLM giúp diễn giải kết quả tìm kiếm từ cơ sở dữ liệu, xác định các kết quả phù hợp nhất dựa trên tiêu chí “phù hợp cho gia đình”, “hồ bơi” và “Honolulu”, rồi định dạng phản hồi bằng ngôn ngữ tự nhiên. Quan trọng là phản hồi đề cập đến các khách sạn thực sự có trong danh mục của trang web, tránh đưa ra thông tin bịa đặt.
 
-5. **Tương tác với Tác nhân AI**: Vì NLWeb hoạt động như một máy chủ MCP, một tác nhân du lịch AI bên ngoài cũng có thể kết nối với phiên bản NLWeb của trang này. Tác nhân AI có thể sử dụng phương pháp `ask` của MCP để truy vấn trực tiếp website: `ask("Có nhà hàng chay nào được khách sạn ở khu vực Honolulu khuyên không?")`. Phiên bản NLWeb sẽ xử lý, tận dụng cơ sở dữ liệu nhà hàng (nếu đã tải) và trả về phản hồi JSON có cấu trúc.
+5. **Tương tác với tác tử AI**: Vì NLWeb hoạt động như một máy chủ MCP, một tác tử du lịch AI bên ngoài cũng có thể kết nối với phiên bản NLWeb của trang web này. Sau đó, tác tử AI có thể sử dụng phương thức MCP `ask` để truy vấn trực tiếp trang web: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Phiên bản NLWeb sẽ xử lý yêu cầu này, tận dụng cơ sở dữ liệu thông tin nhà hàng (nếu đã được tải) và trả về phản hồi JSON có cấu trúc.
 
 ### Còn câu hỏi nào về MCP/A2A/NLWeb?
 
-Tham gia [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ các học viên khác, tham dự giờ văn phòng và nhận giải đáp cho các câu hỏi về Tác nhân AI.
+Tham gia [Discord của Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ hỗ trợ và được giải đáp thắc mắc về các tác tử AI.
 
 ## Tài nguyên
 
-- [MCP cho người mới bắt đầu](https://aka.ms/mcp-for-beginners)  
-- [Tài liệu MCP](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
-- [Kho mã NLWeb](https://github.com/nlweb-ai/NLWeb)
+- [MCP dành cho người mới bắt đầu](https://aka.ms/mcp-for-beginners)  
+- [Các công cụ MCP của Agent Framework](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Chuyển sang MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [Kho lưu trữ NLWeb](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Bài học trước
 
-[AI Agents in Production](../10-ai-agents-production/README.md)
+[Các tác nhân AI trong môi trường sản xuất](../10-ai-agents-production/README.md)
 
 ## Bài học tiếp theo
 
-[Kỹ thuật Ngữ cảnh cho Tác nhân AI](../12-context-engineering/README.md)
+[Kỹ thuật ngữ cảnh cho tác nhân AI](../12-context-engineering/README.md)
 
 ---
 

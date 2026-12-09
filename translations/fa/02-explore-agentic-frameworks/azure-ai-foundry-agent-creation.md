@@ -1,105 +1,64 @@
-# توسعه سرویس Microsoft Foundry Agent
+# ساخت یک عامل در Microsoft Foundry
 
-در این تمرین، از ابزارهای سرویس Microsoft Foundry Agent در [پرتال Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) برای ایجاد یک عامل برای رزرو پرواز استفاده می‌کنید. این عامل قادر خواهد بود با کاربران تعامل کند و اطلاعاتی درباره پروازها ارائه دهد.
+در این تمرین، یک عامل پرامپت در یک پروژه Microsoft Foundry می‌سازید و آن را با اطلاعات پرواز ساختگی آزمایش می‌کنید. Foundry نسخه‌ای از مدل، دستورالعمل‌ها و ابزارها را ذخیره می‌کند و سپس هنگام فراخوانی عامل، چرخهٔ عامل پرامپت را اجرا می‌کند. این تمرین به یک شرکت هواپیمایی واقعی متصل نمی‌شود و پروازی رزرو نمی‌کند.
 
 ## پیش‌نیازها
 
-برای تکمیل این تمرین به موارد زیر نیاز دارید:
-1. یک حساب Azure با اشتراک فعال. [ایجاد حساب رایگان](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. شما باید مجوز ایجاد یک هاب Microsoft Foundry را داشته باشید یا یکی برای شما ایجاد شده باشد.
-    - اگر نقش شما Contributor یا Owner است، می‌توانید مراحل این آموزش را دنبال کنید.
+- یک اشتراک Azure و یک پروژه Microsoft Foundry با یک مدل چت مستقرشده.
+- نقش **کاربر Foundry** در پروژه. برای ورود به سیستم و تأیید دسترسی، [راه‌اندازی دوره](../00-course-setup/README.md) را دنبال کنید.
+- یک استقرار مدل که در منطقهٔ پروژهٔ شما در دسترس باشد. فراخوانی‌های مدل ممکن است هزینه داشته باشند.
 
-## ایجاد یک هاب Microsoft Foundry
+## ساخت یک عامل پرامپت
 
-> **توجه:** Microsoft Foundry قبلاً با نام Azure AI Studio شناخته می‌شد.
+1. [Microsoft Foundry](https://ai.azure.com) را باز کنید و پروژهٔ خود را انتخاب کنید.
+2. در صفحهٔ اصلی پروژه، در بخش **ساخت یک عامل**، گزینهٔ **ساخت یک عامل** را انتخاب کنید.
+3. یک نام منحصربه‌فرد برای عامل وارد کنید، مانند `flight-assistant-demo`.
+4. یک مدل مستقرشده انتخاب کنید.
+5. دستورالعمل‌هایی مانند موارد زیر اضافه کنید:
 
-1. این دستورالعمل‌ها را از پست وبلاگ [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) برای ایجاد یک هاب Microsoft Foundry دنبال کنید.
-2. پس از ایجاد پروژه خود، هر نکته‌ای که نمایش داده می‌شود را ببندید و صفحه پروژه را در پرتال Microsoft Foundry بررسی کنید که باید شبیه تصویر زیر باشد:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/fa/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## استقرار یک مدل
+6. برای باز کردن محیط آزمایش عامل، **ایجاد** را انتخاب کنید. در صورت درخواست، تعریف عامل را بازبینی و ذخیره کنید.
 
-1. در پنل سمت چپ پروژه خود، در بخش **My assets** صفحه **Models + endpoints** را انتخاب کنید.
-2. در صفحه **Models + endpoints**، در تب **Model deployments**، در منوی **+ Deploy model**، گزینه **Deploy base model** را انتخاب کنید.
-3. مدل `gpt-5-mini` را در فهرست جستجو کنید، سپس آن را انتخاب و تأیید کنید.
+## آزمایش یک گفت‌وگوی چندمرحله‌ای
 
-    > **توجه**: کاهش TPM به جلوگیری از استفاده بیش از حد از سهمیه اشتراک استفاده‌شده کمک می‌کند.
+1. بپرسید: `What time does Northstar 204 depart?`
+2. پرسش تکمیلی بپرسید: `Which cities does it connect?`
+3. تأیید کنید که عامل بر اساس دستورالعمل‌های ساختگی پاسخ می‌دهد و پرسش تکمیلی را در همان گفت‌وگو درک می‌کند.
 
-    ![Model Deployed](../../../translated_images/fa/model-deployment.3749c53fb81e18fd.webp)
+عامل به داده‌های پروازِ بلادرنگ دسترسی ندارد. پاسخ‌های آن نشان می‌دهند که یک عامل پرامپت متکی بر دستورالعمل چگونه عمل می‌کند؛ این پاسخ‌ها اطلاعات سفر نیستند.
 
-## ایجاد یک عامل
+## پیش‌نمایش هارنس Microsoft Copilot را امتحان کنید
 
-اکنون که مدل را مستقر کرده‌اید، می‌توانید یک عامل ایجاد کنید. عامل یک مدل هوش مصنوعی مکالمه‌ای است که می‌تواند برای تعامل با کاربران استفاده شود.
+هارنس Microsoft Copilot یک محیط اجرایی اختیاری برای **عامل پرامپت جدید** است، نه نوع جداگانه‌ای از عامل. برای امتحان‌کردن آن در درگاه، عامل پرامپت دیگری بسازید و هنگام ساخت، **استفاده از هارنس Microsoft Copilot** را انتخاب کنید. در پیش‌نمایش فعلی نمی‌توانید یک عامل موجود را به این محیط اجرایی تغییر دهید.
 
-1. در پنل سمت چپ پروژه خود، در بخش **Build & Customize** صفحه **Agents** را انتخاب کنید.
-2. برای ایجاد یک عامل جدید، روی **+ Create agent** کلیک کنید. در کادر گفتگوی **Agent Setup**:
-    - نامی برای عامل وارد کنید، مانند `FlightAgent`.
-    - اطمینان حاصل کنید که استقرار مدل `gpt-5-mini` که قبلاً ایجاد کردید انتخاب شده باشد.
-    - دستورالعمل‌ها را مطابق با درخواست مورد نظر برای عامل تنظیم کنید. در اینجا یک نمونه آمده است:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+پروژه باید در منطقه‌ای پشتیبانی‌شده باشد و مدلی داشته باشد که از استدلال و فراخوانی ابزار پشتیبانی کند. این پیش‌نمایش به‌طور پیش‌فرض ابزارهای فضای کاری ایزوله را فعال می‌کند که تابع سیاست‌های سرویس و سازمان هستند. با داده‌های ساختگی آزمایش کنید، محدودیت‌های پیش‌نمایش را در [راهنمای هارنس Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) بررسی کنید و از این پیش‌نمایش برای بارهای کاری عملیاتی استفاده نکنید.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+برای مسیر SDK، به [نمونهٔ قابل‌اجرا از هارنس عامل پرامپت](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) مراجعه کنید. این نمونه عاملی با نامی منحصربه‌فرد ایجاد می‌کند، آن را از طریق یک نقطهٔ پایانی Responses در محدودهٔ عامل فراخوانی می‌کند و گفت‌وگو و عامل را حذف می‌کند.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> برای دریافت جزئیات بیشتر در مورد درخواست، می‌توانید به [این مخزن](https://github.com/ShivamGoyal03/RoamMind) مراجعه کنید.
-    
-> همچنین می‌توانید **پایگاه دانش** و **اقدامات** را برای افزایش قابلیت‌های عامل به منظور ارائه اطلاعات بیشتر و انجام وظایف خودکار مبتنی بر درخواست‌های کاربر اضافه کنید. برای این تمرین می‌توانید این مراحل را رد کنید.
-    
-![Agent Setup](../../../translated_images/fa/agent-setup.9bbb8755bf5df672.webp)
+## وقتی به کد خودتان نیاز دارید، یک عامل میزبانی‌شده انتخاب کنید
 
-3. برای ایجاد یک عامل چندهوش مصنوعی جدید، کافیست روی **New Agent** کلیک کنید. عامل تازه ایجاد شده سپس در صفحه Agents نمایش داده می‌شود.
+عامل میزبانی‌شده مسیر استقرار متفاوتی دارد: شما کد برنامه و چارچوب را ارائه می‌کنید و Foundry سرویس حاصل را اجرا می‌کند. استقرار به مجوزهای اضافی پروژه و راه‌اندازی سرویس نیاز دارد؛ تعریف عامل پرامپت یا یک `ResponsesHostServer` محلی به‌تنهایی کد را مستقر نمی‌کند.
 
+[راهنمای شروع سریع عامل میزبانی‌شده](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) و [نمونهٔ Responses در Microsoft Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) را دنبال کنید. این منابع مجوزهای پروژه، پیش‌نیازهای مدل و ردیابی، استقرار، فراخوانی و پاک‌سازی را مستند می‌کنند. برای تفاوت میان عامل‌های چارچوب محلی و عامل‌های مستقرشده، به [درس ۱۶](../16-deploying-scalable-agents/README.md) مراجعه کنید.
 
-## آزمایش عامل
+## پاک‌سازی
 
-پس از ایجاد عامل، می‌توانید آن را آزمایش کنید تا ببینید چگونه به پرسش‌های کاربران در محیط پرتال Microsoft Foundry پاسخ می‌دهد.
+اگر دیگر به عامل نمایشی ساخته‌شده نیاز ندارید، فقط همان را حذف کنید. پروژهٔ مشترک و استقرار مدل را در صورتی که درس‌ها یا یادگیرندگان دیگر از آن‌ها استفاده می‌کنند، نگه دارید. نمونهٔ هارنس SDK نسخه و گفت‌وگویی را که ایجاد کرده است به‌طور خودکار حذف می‌کند.
 
-1. در بالای پنل **Setup** عامل خود، گزینه **Try in playground** را انتخاب کنید.
-2. در پنل **Playground**، می‌توانید با تایپ پرس و جو در پنجره چت با عامل تعامل کنید. به عنوان مثال، می‌توانید از عامل بخواهید برای پروازها از سیاتل به نیویورک در ۲۸ام جستجو کند.
+## مطالعهٔ بیشتر
 
-    > **توجه**: عامل ممکن است پاسخ‌های دقیقی ارائه ندهد چون در این تمرین از داده‌های زمان واقعی استفاده نمی‌شود. هدف، آزمایش توانایی عامل در درک و پاسخ به پرسش‌های کاربر بر اساس دستورالعمل‌های داده شده است.
-
-    ![Agent Playground](../../../translated_images/fa/agent-playground.dc146586de715010.webp)
-
-3. پس از آزمایش عامل، می‌توانید با افزودن نمایش نیت بیشتر، داده‌های آموزشی و اقدامات، آن را بیشتر سفارشی کنید تا قابلیت‌هایش بهتر شود.
-
-## پاک‌سازی منابع
-
-پس از پایان آزمایش عامل، می‌توانید آن را حذف کنید تا از بروز هزینه‌های اضافی جلوگیری شود.
-1. وارد [پرتال Azure](https://portal.azure.com) شوید و محتوای گروه منابعی که در آن هاب را مستقر کرده‌اید که منابع استفاده شده در این تمرین است را مشاهده کنید.
-2. در نوار ابزار، گزینه **Delete resource group** را انتخاب کنید.
-3. نام گروه منابع را وارد کنید و تأیید کنید که می‌خواهید آن را حذف کنید.
-
-## منابع
-
-- [مستندات Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [پرتال Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [شروع کار با Microsoft Foundry](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [مبانی عوامل هوش مصنوعی در Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [ساخت یک عامل پرامپت](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [عامل‌های پرامپت در Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [استفاده از هارنس Microsoft Copilot با عامل‌های پرامپت (پیش‌نمایش)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [استقرار یک عامل میزبانی‌شده](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [کنترل دسترسی مبتنی بر نقش در Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

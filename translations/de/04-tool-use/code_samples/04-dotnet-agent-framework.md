@@ -1,103 +1,105 @@
-# 🛠️ Erweiterte Werkzeugnutzung mit Azure OpenAI (Responses API) (.NET)
+# 🛠️ Erweiterte Tool-Nutzung mit Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Lernziele
 
-Dieses Notebook demonstriert unternehmensgerechte Werkzeug-Integrationsmuster unter Verwendung des Microsoft Agent Frameworks in .NET mit Azure OpenAI (Responses API). Sie lernen, komplexe Agenten mit mehreren spezialisierten Werkzeugen zu erstellen und dabei die starke Typisierung von C# sowie die Unternehmensfunktionen von .NET zu nutzen.
+Dieses Notebook demonstriert unternehmensgerechte Muster für die Tool-Integration mit dem Microsoft Agent Framework in .NET und Microsoft Foundry (Responses API). Sie lernen, anspruchsvolle Agents mit mehreren spezialisierten Tools zu erstellen und dabei die starke Typisierung von C# sowie die Enterprise-Funktionen von .NET zu nutzen.
 
-### Erweiterte Werkzeugfähigkeiten, die Sie meistern werden
+### Erweiterte Tool-Funktionen, die Sie meistern werden
 
-- 🔧 **Mehrfach-Werkzeug-Architektur**: Aufbau von Agenten mit mehreren spezialisierten Fähigkeiten
-- 🎯 **Typsichere Werkzeugausführung**: Nutzung der Compile-Zeit-Validierung von C#
-- 📊 **Enterprise-Werkzeugmuster**: Produktionsreifes Werkzeugdesign und Fehlerbehandlung
-- 🔗 **Werkzeugkomposition**: Kombination von Werkzeugen für komplexe Geschäftsabläufe
+- 🔧 **Multi-Tool-Architektur**: Agents mit mehreren spezialisierten Funktionen erstellen
+- 🎯 **Typsichere Tool-Ausführung**: Die Validierung zur Kompilierzeit von C# nutzen
+- 📊 **Enterprise-Tool-Muster**: Produktionsreifes Tool-Design und Fehlerbehandlung
+- 🔗 **Tool-Komposition**: Tools für komplexe Geschäftsabläufe kombinieren
 
-## 🎯 Vorteile der .NET-Werkzeugarchitektur
+## 🎯 Vorteile der .NET-Tool-Architektur
 
-### Enterprise-Werkzeugfunktionen
+### Enterprise-Tool-Funktionen
 
-- **Compile-Zeit-Validierung**: Starke Typisierung sichert die Korrektheit der Werkzeugparameter
-- **Dependency Injection**: IoC-Container-Integration für Werkzeugverwaltung
-- **Async/Await-Muster**: Nicht blockierende Werkzeugausführung mit ordnungsgemäßer Ressourcenverwaltung
-- **Strukturierte Protokollierung**: Eingebaute Protokollierungsintegration zur Überwachung der Werkzeugausführung
+- **Validierung zur Kompilierzeit**: Starke Typisierung stellt die Korrektheit von Tool-Parametern sicher
+- **Dependency Injection**: Integration des IoC-Containers für die Tool-Verwaltung
+- **Async/Await-Muster**: Nicht blockierende Tool-Ausführung mit ordnungsgemäßer Ressourcenverwaltung
+- **Strukturiertes Logging**: Integrierte Logging-Integration zur Überwachung der Tool-Ausführung
 
 ### Produktionsreife Muster
 
-- **Ausnahmebehandlung**: Umfassendes Fehlermanagement mit typisierten Ausnahmen
-- **Ressourcenverwaltung**: Korrekte Disposal-Muster und Speicherverwaltung
-- **Leistungsüberwachung**: Eingebaute Metriken und Performance-Counter
-- **Konfigurationsmanagement**: Typsichere Konfiguration mit Validierung
+- **Ausnahmebehandlung**: Umfassende Fehlerverwaltung mit typisierten Ausnahmen
+- **Ressourcenverwaltung**: Ordnungsgemäße Freigabemuster und Speicherverwaltung
+- **Leistungsüberwachung**: Integrierte Metriken und Leistungsindikatoren
+- **Konfigurationsverwaltung**: Typsichere Konfiguration mit Validierung
 
 ## 🔧 Technische Architektur
 
-### Kernkomponenten der .NET-Werkzeuge
+### Zentrale .NET-Tool-Komponenten
 
-- **Microsoft.Extensions.AI**: Vereinheitlichte Abstraktionsschicht für Werkzeuge
-- **Microsoft.Agents.AI**: Unternehmensgerechte Orchestrierung von Werkzeugen
-- **Azure OpenAI (Responses API)**: Hochleistungs-API-Client mit Verbindungspool
+- **Microsoft.Extensions.AI**: Einheitliche Abstraktionsebene für Tools
+- **Microsoft.Agents.AI**: Orchestrierung von Tools auf Enterprise-Niveau
+- **Microsoft Foundry (Responses API)**: Hochleistungs-API-Client mit Verbindungspooling
 
-### Werkzeug-Ausführungspipeline
+### Tool-Ausführungspipeline
 
 ```mermaid
 graph LR
-    A[Benutzeranfrage] --> B[Analyse des Agenten]
-    B --> C[Werkzeugauswahl]
-    C --> D[Typvalidierung]
-    B --> E[Parameterbindung]
-    E --> F[Werkzeugaustführung]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Ergebnisverarbeitung]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Antwort]
+    G --> H[Response]
 ```
 
-## 🛠️ Werkzeugkategorien & Muster
+## 🛠️ Tool-Kategorien und -Muster
 
-### 1. **Datenverarbeitungswerkzeuge**
+### 1. **Datenverarbeitungstools**
 
-- **Eingabevalidierung**: Starke Typisierung mit Datenannotation
-- **Transformationsoperationen**: Typsichere Datenkonvertierung und Formatierung
-- **Geschäftslogik**: Domänenspezifische Berechnungs- und Analysewerkzeuge
-- **Ausgabeformatierung**: Strukturierte Antwortgenerierung
+- **Eingabevalidierung**: Starke Typisierung mit Datenannotationen
+- **Transformationsvorgänge**: Typsichere Datenkonvertierung und -formatierung
+- **Geschäftslogik**: Domänenspezifische Berechnungs- und Analysetools
+- **Ausgabeformatierung**: Erzeugung strukturierter Antworten
 
-### 2. **Integrationswerkzeuge**
+### 2. **Integrationstools** 
 
-- **API-Connectoren**: RESTful-Service-Integration mit HttpClient
-- **Datenbankwerkzeuge**: Entity Framework Integration für Datenzugriff
-- **Dateioperationen**: Sichere Dateisystemoperationen mit Validierung
+- **API-Konnektoren**: Integration von RESTful-Diensten mit HttpClient
+- **Datenbanktools**: Entity-Framework-Integration für den Datenzugriff
+- **Dateivorgänge**: Sichere Dateisystemvorgänge mit Validierung
 - **Externe Dienste**: Integrationsmuster für Dienste von Drittanbietern
 
-### 3. **Hilfswerkzeuge**
+### 3. **Dienstprogrammtools**
 
-- **Textverarbeitung**: String-Manipulation und Formatierungswerkzeuge
-- **Datum/Uhrzeit-Operationen**: Kulturbewusste Datum/Uhrzeit-Berechnungen
-- **Mathematische Werkzeuge**: Präzisionsberechnungen und statistische Operationen
-- **Validierungswerkzeuge**: Geschäftliche Regelvalidierung und Datenprüfung
+- **Textverarbeitung**: Dienstprogramme zur Zeichenfolgenmanipulation und -formatierung
+- **Datums-/Uhrzeitvorgänge**: Kulturabhängige Datums-/Uhrzeitberechnungen
+- **Mathematische Tools**: Präzisionsberechnungen und statistische Vorgänge
+- **Validierungstools**: Validierung von Geschäftsregeln und Datenüberprüfung
 
-Bereit, unternehmensgerechte Agenten mit leistungsfähigen, typsicheren Werkzeugfunktionen in .NET zu bauen? Lassen Sie uns professionelle Lösungen entwerfen! 🏢⚡
+Bereit, in .NET Agents auf Enterprise-Niveau mit leistungsstarken, typsicheren Tool-Funktionen zu erstellen? Entwickeln wir einige professionelle Lösungen! 🏢⚡
 
 ## 🚀 Erste Schritte
+
+Die Agents in diesem Beispiel werden prozessintern ausgeführt. Für die Modellinferenz rufen sie die Responses API des Projekts auf; sie sind keine registrierten Agent-Versionen in Foundry. Die angehefteten SDK-Pakete kennzeichnen einige Responses- und Tool-Typen als experimentell; in den Beispielen wird diesen Diagnosen ausdrücklich zugestimmt.
 
 ### Voraussetzungen
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) oder höher
-- Ein [Azure-Abonnement](https://azure.microsoft.com/free/) mit einer Azure OpenAI-Ressource und einem Modellausstoß
-- Die [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — Anmeldung mit `az login`
+- Ein [Azure-Abonnement](https://azure.microsoft.com/free/) mit einem Microsoft Foundry-Projekt und einer Responses-fähigen Model-Bereitstellung
+- Die [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — anmelden mit `az login`
 
 ### Erforderliche Umgebungsvariablen
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Melden Sie sich dann an, damit AzureCliCredential ein Token erhalten kann
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Melden Sie sich dann an, damit AzureCliCredential ein Token erhalten kann
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
@@ -117,124 +119,7 @@ Oder mit der dotnet-CLI:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Siehe [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) für den vollständigen Code.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-await using var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Den vollständigen Code finden Sie unter [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
 
 ---
 

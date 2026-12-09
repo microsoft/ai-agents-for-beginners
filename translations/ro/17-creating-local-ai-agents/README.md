@@ -1,67 +1,67 @@
-# Crearea Aganților AI Locali folosind Microsoft Foundry Local și Qwen
+# Crearea de agenți AI locali folosind Microsoft Foundry Local și Qwen
 
-![Crearea Aganților AI Locali](../../../translated_images/ro/lesson-17-thumbnail.f86434c595a408fc.webp)
+![Crearea de agenți AI locali](../../../translated_images/ro/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Lecția precedentă a scalat agenții *în sus* în cloud. Aceasta îi aduce *în jos* pe o singură mașină. La final vei avea un asistent ingineresc funcțional care raționează, apelează unelte, citește fișierele tale și caută în documentația ta — **fără niciun apel de inferență în cloud.**
+Lecția anterioară a dus agenții *în sus*, în cloud. Aceasta îi aduce *în jos*, pe o singură mașină. Până la final, vei avea un asistent de inginerie funcțional, care raționează, apelează instrumente, îți citește fișierele și caută în documentația ta — **fără niciun apel de inferență în cloud.**
 
-De ce ai vrea asta? Trei motive care apar constant în munca ingineriei reale:
+De ce ai vrea asta? Trei motive care apar constant în munca reală de inginerie:
 
-- **Confidențialitate.** Codul și documentele nu părăsesc niciodată mașina. Niciun prompt, niciun fragment, niciun dată a clientului nu trece granița rețelei.
-- **Cost.** Inferența locală nu are facturare pe token. Poți itera toată ziua la prețul electricității.
-- **Offline.** Pe avion, într-o locație securizată sau în timpul unei pene, agentul încă funcționează.
+- **Confidențialitate.** Codul și documentele nu părăsesc niciodată mașina. Niciun prompt, fragment de cod sau date despre clienți nu traversează limita rețelei.
+- **Cost.** Inferența locală nu are un cost per token. Poți itera toată ziua pentru prețul energiei electrice.
+- **Offline.** Într-un avion, într-o unitate securizată sau în timpul unei întreruperi, agentul funcționează în continuare.
 
-Problema este că faci un schimb între un model frontieră în cloud și un **Model Mic de Limbaj (SLM)** care rulează pe CPU-ul, GPU-ul sau NPU-ul tău. Această lecție se referă la construirea de agenți care sunt *buni* în această limitare, în loc să pretindem că limita nu există.
+Compromisul este că înlocuiești un model cloud de ultimă generație cu un **model lingvistic mic (SLM)** care rulează pe CPU, GPU sau NPU. Această lecție se referă la construirea unor agenți care sunt *buni* în aceste condiții, nu la pretinderea că aceste condiții nu există.
 
 ## Introducere
 
-Această lecție va acoperi:
+Această lecție va aborda:
 
-- **Modele Mici de Limbaj (SLM-uri)** — ce sunt, unde excelează și unde nu.
-- **Microsoft Foundry Local** — un runtime care descarcă și servește modele pe dispozitiv printr-un **API compatibil OpenAI**.
-- **Modele Qwen care apelează funcții** — SLM-uri care produc apeluri către unelte fiabil, ceea ce face posibili agenți locali (nu doar chat local).
-- **Unelte locale, RAG local și MCP local** — oferind capabilități agentului fără cloud.
-- **Modele hibride** — când să păstrezi local și când să apelezi la cloud.
+- **Modele lingvistice mici (SLM-uri)** — ce sunt, unde excelează și unde nu.
+- **Microsoft Foundry Local** — un mediu de execuție care descarcă și servește modele pe dispozitiv printr-un **API compatibil cu OpenAI**.
+- **Modele Qwen cu apelare de funcții** — SLM-uri care generează în mod fiabil apeluri de instrumente, ceea ce face posibili *agenții* locali (nu doar conversațiile locale).
+- **Instrumente locale, RAG local și MCP local** — oferirea de capabilități agentului fără cloud.
+- **Modele hibride** — când să păstrezi lucrurile local și când să apelezi la cloud.
 
 ## Obiective de învățare
 
-După ce vei termina această lecție, vei ști să:
+După parcurgerea acestei lecții, vei ști cum să:
 
-- Explici compromisurile SLM-urilor și să alegi cazurile de utilizare potrivite pentru agenți locali.
-- Servești un model Qwen local cu Foundry Local și să te conectezi la el prin endpoint-ul compatibil OpenAI.
-- Construiești un agent care apelează unelte și rulează complet pe stația ta de lucru.
-- Adaugi RAG local peste propriile tale documente folosind o bază de date vectorială locală (Chroma).
-- Conectezi agentul la un server MCP local și să raționezi despre designuri hibride local/cloud.
+- Explici compromisurile SLM-urilor și să alegi cazuri de utilizare adecvate pentru agenții locali.
+- Servești local un model Qwen cu Foundry Local și să te conectezi la acesta prin endpointul compatibil cu OpenAI.
+- Construiești un agent cu apelare de instrumente care rulează în întregime pe stația ta de lucru.
+- Adaugi RAG local peste propriile documente folosind o bază de date vectorială locală (Chroma).
+- Conectezi agentul la un server MCP local și să raționezi despre arhitecturi hibride locale/cloud.
 
 ## Cerințe preliminare
 
-Această lecție presupune că ai terminat lecțiile anterioare și ești comfortabil cu:
+Această lecție presupune că ai parcurs lecțiile anterioare și că te simți confortabil cu:
 
-- [Utilizarea uneltelor](../04-tool-use/README.md) (Lecția 4) și [Agentic RAG](../05-agentic-rag/README.md) (Lecția 5).
+- [Utilizarea instrumentelor](../04-tool-use/README.md) (Lecția 4) și [RAG agentic](../05-agentic-rag/README.md) (Lecția 5).
 - [Protocoale agentice / MCP](../11-agentic-protocols/README.md) (Lecția 11).
 - [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lecția 14).
 
 De asemenea, vei avea nevoie de:
 
-- O stație de dezvoltare. **8 GB RAM este un minim realist**; 16 GB+ este confortabil. Un GPU sau NPU ajută, dar nu este necesar.
-- **Microsoft Foundry Local** instalat (vezi secțiunea de configurare mai jos).
-- Python 3.12+ și pachetele din depozitul [`requirements.txt`](../../../requirements.txt), plus `foundry-local-sdk` (2.x), `openai`, și `chromadb` pentru această lecție.
+- O stație de lucru pentru dezvoltare. **8 GB de RAM reprezintă un minim realist**; 16 GB+ oferă confort. Un GPU sau NPU ajută, dar nu este necesar.
+- **Microsoft Foundry Local** instalat (vezi secțiunea de configurare de mai jos).
+- Python 3.12+ și pachetele din depozitul [`requirements.txt`](../../../requirements.txt), plus `foundry-local-sdk` (2.x), `openai` și `chromadb` pentru această lecție.
 
-## Modele Mici de Limbaj: Unealta Potrivită pentru Munca Locală
+## Modele lingvistice mici: instrumentul potrivit pentru lucrul local
 
-Un model frontieră în cloud are sute de miliarde de parametri și un centru de date în spate. Un SLM are câteva miliarde de parametri și trebuie să încapă în RAM-ul laptopului tău. Această diferență stabilește așteptări clare.
+Un model cloud de ultimă generație are sute de miliarde de parametri și un centru de date în spate. Un SLM are câteva miliarde de parametri și trebuie să încapă în memoria RAM a laptopului tău. Această diferență stabilește așteptări clare.
 
 **SLM-urile sunt bune la:**
 
-- Sarcini structurate și limitate — clasificare, extragere, sumarizare a unui document cunoscut.
-- **Apelarea uneltelor** — decizia care funcție să fie apelată și cu ce argumente.
-- Iterații rapide, ieftine și private pe propriile tale date.
+- Sarcini structurate și bine delimitate — clasificare, extragere, rezumarea unui document cunoscut.
+- **Apelarea instrumentelor** — alegerea funcției de apelat și a argumentelor de transmis.
+- Iterare rapidă, ieftină și privată pe propriile date.
 
 **SLM-urile sunt mai slabe la:**
 
-- Raționamente deschise, multi-hop pe context mare.
-- Cunoștințe largi despre lume (au văzut mai puțin și uită mai mult).
+- Raționament deschis, cu mai mulți pași, pe un context amplu.
+- Cunoștințe generale vaste (au văzut mai puține lucruri și uită mai multe).
 
-Strategia câștigătoare pentru agenți locali este deci: **lasă SLM-ul să orchestreze și lasă uneltele să facă treaba grea.** Modelul nu trebuie să *cunoască* codul tău — trebuie să știe când să apeleze `read_file` și `search_docs`. Asta se potrivește direct punctelor forte ale unui SLM.
+Prin urmare, strategia câștigătoare pentru agenții locali este: **lasă SLM-ul să orchestreze, iar instrumentele să facă munca grea.** Modelul nu trebuie să *cunoască* baza ta de cod — trebuie să știe când să apeleze `read_file` și `search_docs`. Asta valorifică direct punctele forte ale unui SLM.
 
 ```mermaid
 flowchart LR
@@ -77,13 +77,13 @@ flowchart LR
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** este un runtime ușor care descarcă, gestionează și servește modele complet pe mașina ta. Caracteristica cea mai importantă pentru noi este că expune un **endpoint HTTP compatibil OpenAI** — ceea ce înseamnă că SDK-ul OpenAI și clientul OpenAI al Microsoft Agent Framework funcționează împotriva lui cu doar o modificare a `base_url`. Tot ceea ce ai învățat despre construirea agenților se transferă direct; doar endpoint-ul se mută din cloud în `localhost`.
+**Microsoft Foundry Local** este un mediu de execuție ușor, care descarcă, gestionează și servește modele în întregime pe mașina ta. Cea mai importantă caracteristică pentru noi este că expune un **endpoint HTTP compatibil cu OpenAI** — ceea ce înseamnă că SDK-ul OpenAI și clientul OpenAI din Microsoft Agent Framework funcționează cu acesta doar prin schimbarea lui `base_url`. Tot ce ai învățat despre construirea agenților se transferă direct; se schimbă doar endpointul, din cloud în `localhost`.
 
-Foundry Local selectează automat cea mai bună versiune a unui model pentru hardware-ul tău — o versiune CPU, CUDA/GPU sau NPU — deci nu trebuie să optimizezi manual pentru fiecare mașină.
+Foundry Local alege automat și cea mai potrivită versiune a unui model pentru hardware-ul tău — o versiune pentru CPU, una pentru CUDA/GPU sau una pentru NPU — astfel încât să nu fie nevoie să optimizezi manual fiecare mașină.
 
 ### Configurare
 
-Instalează Foundry Local (vezi [documentația](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) pentru sistemul tău de operare), apoi confirmă că merge:
+Instalează Foundry Local (consultă [documentația](https://learn.microsoft.com/azure/foundry-local/get-started) pentru sistemul tău de operare), apoi confirmă că funcționează:
 
 ```bash
 # Install (example; follow the docs for your platform)
@@ -95,13 +95,13 @@ foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Odată ce serviciul rulează, ai un endpoint local compatibil OpenAI (de obicei `http://localhost:PORT/v1`). Notebook-ul folosește `foundry-local-sdk` pentru a descărca și încărca modelul și pentru a porni endpoint-ul, apoi citește URL-ul din SDK, deci nu trebuie să hard-codezi portul.
+După ce serviciul rulează, ai un endpoint local compatibil cu OpenAI (de regulă `http://localhost:PORT/v1`). Notebookul folosește `foundry-local-sdk` pentru a descărca și încărca modelul și pentru a porni endpointul, apoi citește URL-ul din SDK, astfel încât să nu fie nevoie să fixezi portul în cod.
 
-## Apelarea Funcțiilor Qwen: De ce Contează
+## Apelarea funcțiilor în Qwen: de ce contează
 
-Un agent este agent doar dacă poate apela unelte. Multe SLM-uri pot conversa, dar produc apeluri către unelte nesigure și malformate. Modelele **Qwen** sunt antrenate pentru apelarea funcțiilor și emit structuri de apel bine formate consecvent — exact ceea ce transformă un model de chat local într-un *agent* local.
+Un agent este agent doar dacă poate apela instrumente. Multe SLM-uri pot purta conversații, dar generează apeluri de instrumente nesigure sau incorect formatate. Modelele **Qwen** sunt antrenate pentru apelarea funcțiilor și emit în mod consecvent structuri de apelare a instrumentelor bine formate — exact ceea ce transformă un model de conversație local într-un *agent* local.
 
-Fluxul este bucla standard de apelare unelte pe care o cunoști deja, doar că rulează local:
+Fluxul este bucla standard de apelare a instrumentelor pe care o cunoști deja, doar că rulează pe dispozitiv:
 
 ```mermaid
 sequenceDiagram
@@ -118,9 +118,9 @@ sequenceDiagram
 
 ## RAG local
 
-Căutarea în documentație este locul unde agenții locali își justifică folosirea. În loc să speri că SLM-ul a memorat documentația framework-ului tău, încorporezi acele documente într-o **bază de date vectorială locală** și îi permiți agentului să recupereze fragmentele relevante la cerere.
+Căutarea în documentație este locul în care agenții locali își dovedesc utilitatea. În loc să speri că SLM-ul a memorat documentația cadrului tău de lucru, încorporezi documentele într-o **bază de date vectorială locală** și lași agentul să recupereze fragmentele relevante la cerere.
 
-Folosim **Chroma**, un magazin vectorial încorporat care rulează în proces fără niciun server de gestionat. Pipeline-ul este complet local: modelul de embedding local → vectorii locali → recuperarea locală → SLM local.
+Folosim **Chroma**, un depozit vectorial încorporat care rulează în proces, fără a necesita gestionarea unui server. Întregul flux este local: model de încorporare local → vectori locali → recuperare locală → SLM local.
 
 ```mermaid
 flowchart TB
@@ -132,26 +132,26 @@ flowchart TB
     A --> Ans[Grounded answer]
 ```
 
-Este același model Agentic RAG din Lecția 5 — singura schimbare este că fiecare componentă rulează pe mașina ta.
+Acesta este același model RAG agentic din Lecția 5 — singura schimbare este că fiecare componentă rulează pe mașina ta.
 
 ## Servere MCP locale
 
-[MCP](../11-agentic-protocols/README.md) este un transport, nu un serviciu cloud. Un server MCP poate rula ca un proces local pe `stdio`, expunând unelte agentului tău prin protocolul standard. Astfel poți reutiliza ecosistemul în creștere de servere MCP: accesul la sistemul de fișiere, operații git, interogări baze de date — toate complet offline.
+[MCP](../11-agentic-protocols/README.md) este un mecanism de transport, nu un serviciu cloud. Un server MCP poate rula ca proces local pe `stdio`, expunând instrumente agentului tău prin protocolul standard. Astfel poți reutiliza ecosistemul în continuă creștere de servere MCP — acces la sistemul de fișiere, operații Git, interogări de baze de date — în întregime offline.
 
-Postura de securitate este diferită față de cloud, dar nu absentă: un server MCP local încă rulează cu permisiunile utilizatorului tău, deci limitează ce poate accesa (un director de proiect, nu tot folderul home) și tratează ieșirile lui ca intrări pe care să le validezi.
+Măsurile de securitate sunt diferite față de cloud, dar nu lipsesc: un server MCP local rulează în continuare cu permisiunile utilizatorului tău, așadar limitează ceea ce poate accesa (un director de proiect, nu întregul dosar personal) și tratează rezultatele sale ca intrări care trebuie validate.
 
-## Modele hibride Cloud și Local
+## Modele hibride cloud și locale
 
-Local-first nu înseamnă doar local. Sistemele mature direcționează pe baza sensibilității și dificultății:
+Local-first nu înseamnă doar local. Sistemele mature direcționează cererile în funcție de sensibilitate și dificultate:
 
 | Situație | Unde rulează |
 | --- | --- |
-| Cod / date sensibile, sau offline | **SLM local** |
-| Sarcină simplă și limitată | **SLM local** (ieftin, rapid) |
-| Raționamente multi-hop complexe pe date nesensibile | **Model cloud** |
-| Totul, în timpul unei pene | **SLM local** (degradare grațioasă) |
+| Cod/date sensibile sau lucru offline | **SLM local** |
+| Sarcină simplă și bine delimitată | **SLM local** (ieftin, rapid) |
+| Raționament dificil, cu mai mulți pași, pe date nesensibile | **Model cloud** |
+| Orice, în timpul unei întreruperi | **SLM local** (degradare controlată) |
 
-Aceasta reflectă ideea de **rutare a modelului** din Lecția 16 — cu excepția faptului că unul dintre "modele" este acum propria ta mașină. Un design robust cade pe local când cloud-ul nu este disponibil, deci agentul se degradează în calitate în loc să eșueze complet.
+Aceasta reflectă ideea de **rutare a modelelor** din Lecția 16 — cu excepția faptului că unul dintre „modele” este acum chiar mașina ta. O arhitectură robustă revine la modelul local când cloudul nu este disponibil, astfel încât calitatea agentului să scadă, în loc ca acesta să eșueze complet.
 
 ```mermaid
 flowchart LR
@@ -164,21 +164,21 @@ flowchart LR
     Cloud --> Out
 ```
 
-## Laborator Practic: Un Asistent Ingineresc Local
+## Laborator practic: un asistent local de inginerie
 
-Deschide [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) și parcurge-l. Vei construi un **asistent ingineresc local** care rulează complet pe stația ta de lucru și poate:
+Deschide [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) și parcurge-l. Vei construi un **asistent local de inginerie** care rulează în întregime pe stația ta de lucru și poate:
 
-1. **Apela unelte** — prin apelarea funcțiilor Qwen folosind Foundry Local.
-2. **Efectua operațiuni locale pe fișiere** — lista și citire fișiere dintr-un director de proiect.
-3. **Analiza cod** — raportează metrici de bază despre un fișier sursă.
-4. **Căuta documentație** — RAG local peste un dosar de documentație cu Chroma.
-5. **Utiliza MCP** — conectare la un server MCP local (cu o săritură grațioasă dacă nu este configurat).
+1. **Apela instrumente** — folosind apelarea funcțiilor Qwen prin Foundry Local.
+2. **Efectua operații locale asupra fișierelor** — lista și citi fișiere dintr-un director de proiect.
+3. **Analiza codul** — raporta indicatori de bază pentru un fișier sursă.
+4. **Căuta în documentație** — RAG local peste un dosar cu documente, folosind Chroma.
+5. **Folosi MCP** — se conecta la un server MCP local (cu omiterea controlată a acestui pas dacă nu este configurat niciun server).
 
-Nu este folosită nicio inferență în cloud în niciun moment.
+Inferența în cloud nu este folosită în niciun moment.
 
-### Parcurgere
+### Ghid pas cu pas
 
-Asistentul se conectează la Foundry Local prin endpoint-ul compatibil OpenAI, deci codul agentului arată aproape identic cu lecțiile cloud — doar clientul se schimbă:
+Asistentul se conectează la Foundry Local prin endpointul compatibil cu OpenAI, astfel încât codul agentului arată aproape identic cu cel din lecțiile despre cloud — se schimbă doar clientul:
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -197,7 +197,7 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-Uneltele sunt funcții Python obișnuite limitate la un director de proiect:
+Instrumentele sunt funcții Python obișnuite, limitate la un director de proiect:
 
 ```python
 def read_file(path: str) -> str:
@@ -208,117 +208,117 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-Observă verificarea sandbox — chiar și local, o unealtă care citește căi arbitrare este o responsabilitate. Notebook-ul păstrează fiecare unealtă limitată la un singur director rădăcină de proiect.
+Observă verificarea sandboxului — chiar și local, un instrument care citește căi arbitrare reprezintă un risc. Notebookul limitează fiecare instrument la o singură rădăcină de proiect.
 
-## Test de Cunoștințe
+## Verificarea cunoștințelor
 
-Testează-ți înțelegerea înainte de a trece la temă.
+Testează-ți cunoștințele înainte de a trece la temă.
 
-**1. Dă două motive concrete să rulezi un agent local în loc de în cloud.**
+**1. Oferă două motive concrete pentru a rula un agent local, în loc să îl rulezi în cloud.**
 
 <details>
 <summary>Răspuns</summary>
 
-Oricare două dintre: **confidențialitate** (codul și datele nu părăsesc mașina), **cost** (fără facturare pe token în inferență) și **capabilitate offline** (funcționează fără rețea — pe avion, într-o locație securizată sau în timpul unei pene). Constrângerile de reglementare/compliance care interzic trimiterea datelor off-device sunt un motiv frecvent pentru confidențialitate.
+Oricare două dintre: **confidențialitate** (codul și datele nu părăsesc niciodată mașina), **cost** (fără factură de inferență per token) și **capacitate offline** (funcționează fără rețea — într-un avion, într-o unitate securizată sau în timpul unei întreruperi). Restricțiile de reglementare/conformitate care interzic trimiterea datelor în afara dispozitivului sunt un motiv frecvent pentru preocuparea legată de confidențialitate.
 </details>
 
-**2. Care este diviziunea de muncă recomandată între un SLM și uneltele lui într-un agent local și de ce?**
+**2. Care este împărțirea recomandată a sarcinilor între un SLM și instrumentele sale într-un agent local și de ce?**
 
 <details>
 <summary>Răspuns</summary>
 
-Lasă SLM-ul să **orchestraeze** (să decidă ce unealtă să apeleze și cu ce argumente) și lasă **uneltele să facă treaba grea** (citirea fișierelor, recuperarea docurilor, calculul rezultatelor). SLM-urile sunt puternice în decizii limitate precum selecția uneltei, dar mai slabe în cunoștințe largi și raționament multi-hop lung, deci să te bazezi pe unelte le joacă în punctele forte.
+Lasă SLM-ul să **orches treze** (să decidă ce instrument să apeleze și cu ce argumente), iar **instrumentele să facă munca grea** (să citească fișiere, să recupereze documente și să calculeze rezultate). SLM-urile sunt bune la decizii bine delimitate, precum selectarea instrumentelor, dar sunt mai slabe la cunoștințe generale și la raționament îndelungat, cu mai mulți pași, așa că folosirea instrumentelor le valorifică punctele forte.
 </details>
 
-**3. Ce face posibilă reutilizarea codului de agenți cloud cu Foundry Local?**
+**3. Ce permite reutilizarea codului pentru agenți cloud cu Foundry Local?**
 
 <details>
 <summary>Răspuns</summary>
 
-Foundry Local expune un **endpoint HTTP compatibil OpenAI**. SDK-ul OpenAI și clientul OpenAI din Agent Framework îl folosesc schimbând doar `base_url` (și folosind o cheie API locală de tip placeholder). Tot restul codului agentului rămâne la fel.
+Foundry Local expune un **endpoint HTTP compatibil cu OpenAI**. SDK-ul OpenAI și clientul OpenAI din Agent Framework funcționează cu acesta prin schimbarea doar a lui `base_url` (și folosirea unei chei API locale fictive). Tot restul codului agentului rămâne la fel.
 </details>
 
-**4. De ce folosim specific un model Qwen pentru apelarea funcțiilor, în loc de orice SLM?**
+**4. De ce folosim în mod specific un model Qwen cu apelare de funcții, în locul oricărui SLM?**
 
 <details>
 <summary>Răspuns</summary>
 
-Pentru că un agent trebuie să producă apeluri **unelte** fiabile și bine formate. Multe SLM-uri pot conversa dar emit structuri de apel deformate sau inconsistente. Modelele Qwen sunt antrenate pentru apelare funcții și produc apeluri consistente de unelte, ceea ce transformă un model chat local într-un agent local funcțional.
+Pentru că un agent trebuie să genereze **apeluri de instrumente** fiabile și bine formatate. Multe SLM-uri pot purta conversații, dar emit structuri de apelare a instrumentelor incorect formatate sau inconsecvente. Modelele Qwen sunt antrenate pentru apelarea funcțiilor și generează apeluri de instrumente consecvente, ceea ce transformă un model de conversație local într-un agent local funcțional.
 </details>
 
-**5. În pipeline-ul RAG local, care componente rulează pe mașină?**
+**5. În fluxul RAG local, ce componente rulează pe mașină?**
 
 <details>
 <summary>Răspuns</summary>
 
-Toate: modelul de embedding, baza de date vectorială (Chroma, pe disc), pasul de recuperare și SLM-ul. Documentele sunt încorporate local, stocate local, recuperate local și raționate de un model local — niciun component nu atinge cloud-ul.
+Toate: modelul de încorporare, baza de date vectorială (Chroma, pe disc), etapa de recuperare și SLM-ul. Documentele sunt încorporate local, stocate local, recuperate local și analizate de un model local — nicio componentă nu interacționează cu cloudul.
 </details>
 
-**6. Un server MCP local rulează pe mașina ta. Îl face asta automat sigur? Ce precauție ar trebui să iei în continuare?**
+**6. Un server MCP local rulează pe mașina ta. Asta îl face automat sigur? Ce măsură de precauție ar trebui să iei în continuare?**
 
 <details>
 <summary>Răspuns</summary>
 
-Nu. Un server MCP local rulează cu permisiunile utilizatorului tău, deci poate accesa orice poți și tu. Limitează-l la ce are nevoie (de exemplu, un singur director de proiect în loc întregul folder home) și tratează ieșirile lui ca intrări pe care să le validezi înainte să acționezi pe baza lor.
+Nu. Un server MCP local rulează cu permisiunile utilizatorului tău, deci poate accesa orice poți accesa și tu. Limitează-l la ceea ce îi trebuie (de exemplu, un singur director de proiect, nu întregul dosar personal) și tratează rezultatele sale ca intrări care trebuie validate înainte de a acționa pe baza lor.
 </details>
 
-**7. Descrie o regulă de rutare hibridă rezonabilă care să includă un model local.**
+**7. Descrie o regulă de rutare hibridă rezonabilă care include un model local.**
 
 <details>
 <summary>Răspuns</summary>
 
-Direcționează cererile sensibile sau offline către SLM-ul local; sarcinile simple limitate către SLM local pentru viteză și cost; raționamente multi-hop dificile pe date nesensibile către un model cloud; iar în lipsa cloud-ului, revino la SLM local astfel încât agentul să se degradeze grațios în loc să eșueze. Aceasta este rutarea modelului (Lecția 16) cu propria mașină ca unul dintre modele.
+Direcționează cererile sensibile sau offline către SLM-ul local; direcționează sarcinile simple și bine delimitate către SLM-ul local, pentru viteză și cost redus; direcționează raționamentul dificil, cu mai mulți pași, pe date nesensibile către un model cloud; și revino la SLM-ul local dacă cloudul nu este disponibil, astfel încât agentul să se degradeze controlat în loc să eșueze. Aceasta este rutarea modelelor (Lecția 16), cu mașina locală drept unul dintre modele.
 </details>
 
-**8. Care este o valoare realistă minimă de RAM pentru rularea agentului local din această lecție și ce îți aduce mai mult RAM?**
+**8. Care este o valoare minimă realistă a memoriei RAM pentru rularea agentului local din această lecție și ce îți oferă mai multă RAM?**
 
 <details>
 <summary>Răspuns</summary>
 
-În jur de **8 GB** este un minim realist; 16 GB+ este confortabil. Mai mult RAM îți permite să rulezi modele mai mari, mai capabile și să păstrezi mai mult context în memorie. Un GPU sau NPU accelerează inferența, dar nu este necesar — Foundry Local selectează o versiune CPU când nu există accelerator disponibil.
+Aproximativ **8 GB** reprezintă un minim realist; 16 GB+ oferă confort. Mai multă RAM îți permite să rulezi modele mai mari și mai capabile și să păstrezi mai mult context în memorie. Un GPU sau NPU accelerează inferența, dar nu este necesar — Foundry Local selectează o versiune pentru CPU atunci când nu este disponibil niciun accelerator.
 </details>
 
 ## Temă
 
-Extinde asistentul ingineresc local într-un **recenzor local de documentație** pentru un proiect mic ales de tine (folosește unul dintre folderele de lecții din acest repo dacă vrei).
+Extinde asistentul local de inginerie într-un **recenzor local de documentație** pentru un proiect mic, la alegerea ta (poți folosi unul dintre dosarele cu lecții din acest depozit).
 
-Predarea ta ar trebui să:
+Proiectul tău trebuie să:
 
-1. **Indexeze un folder real docs/cod** în Chroma (cel puțin cinci fișiere).
-2. **Adaugă un instrument `find_todos`** care scanează proiectul pentru comentarii `TODO`/`FIXME` și le returnează cu numele fișierului și numărul liniei — păstrând aceeași verificare sandbox ca `read_file`.
-3. **Pune agentului trei întrebări** care îl forțează să combine instrumentele: o întrebare pur RAG, una care necesită citirea unui fișier specific și una care necesită găsirea TODO-urilor.
-4. **Măsoară-l**: cronometrează fiecare dintre cele trei răspunsuri și notează-le într-o celulă markdown. Comentează dacă latența este acceptabilă pentru fluxul tău de lucru vizat.
+1. **Indexeze un dosar real cu documentație/cod** în Chroma (cel puțin cinci fișiere).
+2. **Adaugă un instrument `find_todos`** care scanează proiectul după comentarii `TODO`/`FIXME` și le returnează împreună cu fișierul și numărul liniei — păstrând aceeași verificare a sandboxului ca `read_file`.
+3. **Adresează-i agentului trei întrebări** care îl obligă să combine instrumente: una care folosește exclusiv RAG, una care necesită citirea unui anumit fișier și una care necesită găsirea elementelor TODO.
+4. **Măsoară**: cronometrează fiecare dintre cele trei răspunsuri și notează timpii într-o celulă Markdown. Comentează dacă latența este acceptabilă pentru fluxul de lucru avut în vedere.
 
-Apoi scrie un paragraf scurt despre **ce ai muta în cloud și ce ai păstra local** pentru acest evaluator și de ce. Ești evaluat pe baza faptului dacă componentele locale sunt conectate corect și dacă raționamentul tău hibrid este solid — nu pe calitatea modelului.
+Apoi scrie un paragraf scurt despre **ce ai muta în cloud și ce ai păstra local** pentru acest agent de revizuire și de ce. Evaluarea se bazează pe corectitudinea conectării componentelor locale și pe soliditatea raționamentului hibrid — nu pe calitatea modelului.
 
 ## Rezumat
 
-În această lecție ai construit un agent care rulează integral pe mașina ta:
+În această lecție ai construit un agent care rulează în întregime pe propriul tău dispozitiv:
 
-- **SLM-urile** schimbă amplitudinea în favoarea confidențialității, costului și funcționării offline — și excelează când **orchestratează instrumente** în loc să dețină tot cunoștințele.
-- **Foundry Local** deservește modele pe dispozitiv în spatele unui **endpoint compatibil OpenAI**, astfel încât codul agentului tău din cloud se transferă cu o schimbare de o singură linie.
-- **Modelele Qwen pentru apelarea funcțiilor** fac posibil un apel local de instrumente fiabil — și prin urmare *agenții* locali.
-- **RAG local** (Chroma) și **MCP local** oferă agentului capacitate fără a părăsi mașina.
-- **Modelele hibride** îți permit să direcționezi după sensibilitate și dificultate, cu localul ca soluție de rezervă elegantă.
+- **SLM-urile** sacrifică acoperirea în favoarea confidențialității, costului și funcționării offline — și excelează atunci când **orchesrează instrumente**, în loc să dețină ele însele toate cunoștințele.
+- **Foundry Local** oferă modele direct pe dispozitiv printr-un **endpoint compatibil cu OpenAI**, astfel încât codul agentului tău din cloud se transferă printr-o modificare de un singur rând.
+- **Modelele Qwen cu apelare de funcții** fac posibilă apelarea fiabilă a instrumentelor local — și, prin urmare, crearea de *agenți* locali.
+- **RAG local** (Chroma) și **MCP local** îi oferă agentului capabilități fără ca datele să părăsească dispozitivul.
+- **Modelele hibride** îți permit să direcționezi în funcție de sensibilitate și dificultate, păstrând localul ca soluție de rezervă eficientă.
 
-Aceasta încheie arcul de implementare: Lecția 16 a scalat agenții în Microsoft Foundry, iar această lecție i-a scalat înapoi pe o singură stație de lucru. Lecția următoare se concentrează pe menținerea siguranței agenților implementați.
+Astfel se încheie parcursul implementării: Lecția 16 a extins agenții la Microsoft Foundry, iar această lecție i-a restrâns la o singură stație de lucru. Lecția următoare se concentrează pe securizarea agenților implementați.
 
 ## Resurse suplimentare
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Documentația Microsoft Foundry Local</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Documentația Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Documentația Microsoft Foundry Local</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Documentația Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
 - <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Documentația pentru apelarea funcțiilor Qwen</a>
-- <a href="https://modelcontextprotocol.io/" target="_blank">Protocolul de Context al Modelului (MCP)</a>
+- <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 - <a href="https://docs.trychroma.com/" target="_blank">Baza de date vectorială Chroma</a>
 
-## Lecția precedentă
+## Lecția anterioară
 
 [Implementarea agenților scalabili](../16-deploying-scalable-agents/README.md)
 
 ## Lecția următoare
 
-[Asigurarea agenților AI](../18-securing-ai-agents/README.md)
+[Securizarea agenților AI](../18-securing-ai-agents/README.md)
 
 ---
 

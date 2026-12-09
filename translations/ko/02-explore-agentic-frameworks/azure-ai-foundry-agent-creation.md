@@ -1,105 +1,64 @@
-# Microsoft Foundry 에이전트 서비스 개발
+# Microsoft Foundry에서 에이전트 만들기
 
-이번 연습에서는 [Microsoft Foundry 포털](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)의 Microsoft Foundry 에이전트 서비스 도구를 사용하여 항공권 예약을 위한 에이전트를 만듭니다. 이 에이전트는 사용자와 상호작용하고 항공편 정보를 제공할 수 있습니다.
+이 실습에서는 Microsoft Foundry 프로젝트에서 프롬프트 에이전트를 만들고 가상의 항공편 정보로 테스트합니다. Foundry는 모델 버전, 지침 및 도구를 저장한 다음, 에이전트를 호출할 때 프롬프트 에이전트 루프를 실행합니다. 이 실습은 실제 항공사에 연결하거나 항공편을 예약하지 않습니다.
 
-## 사전 조건
+## 필수 조건
 
-이 연습을 완료하려면 다음이 필요합니다.
-1. 활성 구독이 있는 Azure 계정. [무료로 계정 만들기](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Microsoft Foundry 허브를 생성할 수 있는 권한이 있거나 대신 생성된 허브가 있어야 합니다.
-    - 역할이 Contributor 또는 Owner인 경우 이 튜토리얼의 단계를 따라 진행할 수 있습니다.
+- Azure 구독 및 배포된 채팅 모델이 있는 Microsoft Foundry 프로젝트.
+- 프로젝트의 **Foundry 사용자** 역할. 로그인하고 액세스를 확인하려면 [과정 설정](../00-course-setup/README.md)을 따릅니다.
+- 프로젝트 지역에서 사용할 수 있는 모델 배포. 모델을 호출하면 요금이 발생할 수 있습니다.
 
-## Microsoft Foundry 허브 만들기
+## 프롬프트 에이전트 만들기
 
-> **참고:** Microsoft Foundry는 이전에 Azure AI Studio로 알려져 있었습니다.
+1. [Microsoft Foundry](https://ai.azure.com)를 열고 프로젝트를 선택합니다.
+2. 프로젝트 홈 페이지의 **에이전트 빌드** 아래에서 <strong>에이전트 만들기</strong>를 선택합니다.
+3. `flight-assistant-demo`와 같이 고유한 에이전트 이름을 입력합니다.
+4. 배포된 모델을 선택합니다.
+5. 다음과 같은 지침을 추가합니다.
 
-1. Microsoft Foundry 허브를 만드는 방법에 대해서는 [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) 블로그 게시물의 지침을 따릅니다.
-2. 프로젝트가 생성되면 표시되는 팁을 닫고 Microsoft Foundry 포털의 프로젝트 페이지를 검토합니다. 다음 이미지와 유사해야 합니다:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/ko/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## 모델 배포
+6. <strong>만들기</strong>를 선택하여 에이전트 플레이그라운드를 엽니다. 메시지가 표시되면 에이전트 정의를 검토하고 저장합니다.
 
-1. 프로젝트 왼쪽 창에서 **내 자산** 섹션의 **모델 + 엔드포인트** 페이지를 선택합니다.
-2. **모델 + 엔드포인트** 페이지의 **모델 배포** 탭에서 **+ 모델 배포** 메뉴를 클릭하고 <strong>기본 모델 배포</strong>를 선택합니다.
-3. 목록에서 `gpt-5-mini` 모델을 검색한 다음 선택하고 확인합니다.
+## 여러 차례 대화 테스트
 
-    > <strong>참고</strong>: TPM을 줄이면 사용 중인 구독에 할당된 쿼터를 과다 사용하지 않도록 할 수 있습니다.
+1. 질문합니다. `What time does Northstar 204 depart?`
+2. 후속 질문을 합니다. `Which cities does it connect?`
+3. 에이전트가 가상의 지침을 바탕으로 답변하고 같은 대화에서 후속 질문을 이해하는지 확인합니다.
 
-    ![Model Deployed](../../../translated_images/ko/model-deployment.3749c53fb81e18fd.webp)
+에이전트에는 실시간 항공편 데이터가 없습니다. 에이전트의 답변은 지침을 기반으로 하는 프롬프트 에이전트의 동작을 보여 주며, 여행 정보가 아닙니다.
 
-## 에이전트 생성
+## Microsoft Copilot 하네스 미리 보기 사용해 보기
 
-모델을 배포했으므로 이제 에이전트를 만들 수 있습니다. 에이전트는 사용자와 상호작용할 수 있는 대화형 AI 모델입니다.
+Microsoft Copilot 하네스는 별도의 에이전트 유형이 아니라 <strong>새 프롬프트 에이전트</strong>를 위한 선택적 런타임입니다. 포털에서 사용해 보려면 다른 프롬프트 에이전트를 만들고 생성 중에 <strong>Microsoft Copilot 하네스 사용</strong>을 선택합니다. 현재 미리 보기에서는 기존 에이전트를 이 런타임으로 전환할 수 없습니다.
 
-1. 프로젝트 왼쪽 창의 **빌드 및 사용자 지정** 섹션에서 <strong>에이전트</strong> 페이지를 선택합니다.
-2. <strong>+ 에이전트 생성</strong>을 클릭하여 새 에이전트를 만듭니다. **에이전트 설정** 대화 상자에서:
-    - 에이전트 이름으로 `FlightAgent` 같은 이름을 입력합니다.
-    - 이전에 만든 `gpt-5-mini` 모델 배포가 선택되어 있는지 확인합니다.
-    - 에이전트가 따를 프롬프트에 따라 <strong>지침</strong>을 설정합니다. 예시는 다음과 같습니다:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+프로젝트는 지원되는 지역에 있어야 하며 추론 및 도구 호출을 지원하는 모델이 있어야 합니다. 미리 보기에서는 서비스 및 조직 정책에 따라 격리된 작업 영역 도구가 기본적으로 사용 설정됩니다. 가상 데이터를 사용해 테스트하고 [Copilot 하네스 가이드](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)에서 미리 보기의 제한 사항을 확인하며, 프로덕션 워크로드에는 이 미리 보기를 사용하지 마세요.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK 경로는 실행 가능한 [프롬프트 에이전트 하네스 샘플](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)을 참조하세요. 이 샘플은 고유한 이름의 에이전트를 만들고, 에이전트 범위의 Responses 엔드포인트를 통해 호출한 다음, 대화와 에이전트를 제거합니다.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> 자세한 프롬프트는 [이 저장소](https://github.com/ShivamGoyal03/RoamMind)를 참고하세요.
-    
-> 또한, <strong>지식 베이스</strong>와 <strong>작업</strong>을 추가하여 에이전트가 사용자 요청에 따라 더 많은 정보 제공과 자동화 작업을 할 수 있게 할 수 있습니다. 이번 연습에서는 이 단계를 건너뛸 수 있습니다.
-    
-![Agent Setup](../../../translated_images/ko/agent-setup.9bbb8755bf5df672.webp)
+## 자체 코드가 필요한 경우 호스팅 에이전트 선택
 
-3. 새 다중 AI 에이전트를 만들려면 단순히 <strong>새 에이전트</strong>를 클릭하면 됩니다. 새로 생성된 에이전트가 에이전트 페이지에 표시됩니다.
+호스팅 에이전트는 다른 배포 경로입니다. 애플리케이션 코드와 프레임워크를 제공하면 Foundry가 결과 서비스를 실행합니다. 배포에는 추가 프로젝트 권한과 서비스 설정이 필요하며, 프롬프트 에이전트 정의나 로컬 `ResponsesHostServer`만으로는 코드를 배포할 수 없습니다.
 
+현재 [호스팅 에이전트 빠른 시작](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)과 해당 [Microsoft Agent Framework Responses 샘플](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)을 따릅니다. 여기에는 프로젝트 권한, 모델 및 추적 필수 조건, 배포, 호출 및 정리에 대한 설명이 있습니다. 로컬 프레임워크 에이전트와 배포된 에이전트의 차이는 [16과](../16-deploying-scalable-agents/README.md)을 참조하세요.
 
-## 에이전트 테스트
+## 정리
 
-에이전트를 만든 후 Microsoft Foundry 포털의 플레이그라운드에서 사용자 쿼리에 어떻게 응답하는지 테스트할 수 있습니다.
+더 이상 필요하지 않다면 직접 만든 데모 에이전트만 삭제합니다. 다른 강의나 학습자가 공유 프로젝트와 모델 배포를 사용하고 있다면 그대로 유지합니다. SDK 하네스 샘플은 생성한 버전과 대화를 자동으로 제거합니다.
 
-1. 에이전트의 <strong>설정</strong> 창 상단에서 <strong>플레이그라운드에서 시도</strong>를 선택합니다.
-2. <strong>플레이그라운드</strong> 창에서 채팅창에 쿼리를 입력하여 에이전트와 상호작용할 수 있습니다. 예를 들어, 28일에 시애틀에서 뉴욕으로 가는 항공편을 검색하도록 요청할 수 있습니다.
+## 추가 자료
 
-    > <strong>참고</strong>: 이 연습에서는 실시간 데이터가 사용되지 않아 에이전트가 정확한 답변을 제공하지 않을 수 있습니다. 이 연습은 주어진 지침에 따라 사용자의 쿼리를 이해하고 응답하는 능력을 테스트하는 목적입니다.
-
-    ![Agent Playground](../../../translated_images/ko/agent-playground.dc146586de715010.webp)
-
-3. 에이전트를 테스트한 후에는 더 많은 인텐트, 학습 데이터, 작업을 추가하여 기능을 향상시킬 수 있습니다.
-
-## 리소스 정리
-
-에이전트 테스트를 마친 후 추가 비용 발생을 막기 위해 에이전트를 삭제할 수 있습니다.
-1. [Azure 포털](https://portal.azure.com)을 열고 이 연습에서 사용한 허브 리소스가 배포된 리소스 그룹 내용을 봅니다.
-2. 도구 모음에서 <strong>리소스 그룹 삭제</strong>를 선택합니다.
-3. 리소스 그룹 이름을 입력하고 삭제를 확인합니다.
-
-## 리소스
-
-- [Microsoft Foundry 문서](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry 포털](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry 시작하기](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azure의 AI 에이전트 기초](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [프롬프트 에이전트 만들기](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry의 프롬프트 에이전트](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [프롬프트 에이전트에서 Microsoft Copilot 하네스 사용(미리 보기)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [호스팅 에이전트 배포](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry 역할 기반 액세스 제어](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

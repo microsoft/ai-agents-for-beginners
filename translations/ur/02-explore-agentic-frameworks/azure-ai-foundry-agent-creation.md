@@ -1,105 +1,64 @@
-# مائیکروسافٹ فانڈری ایجنٹ سروس کی ترقی
+# مائیکروسافٹ فاؤنڈری میں ایک ایجنٹ بنائیں
 
-اس مشق میں، آپ مائیکروسافٹ فانڈری ایجنٹ سروس کے آلات استعمال کرتے ہوئے [مائیکروسافٹ فانڈری پورٹل](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) میں فلائٹ بکنگ کے لیے ایک ایجنٹ بنائیں گے۔ یہ ایجنٹ صارفین سے بات چیت کر سکے گا اور پروازوں کے متعلق معلومات فراہم کرے گا۔
+اس مشق میں، آپ مائیکروسافٹ فاؤنڈری پروجیکٹ میں ایک پرامپٹ ایجنٹ بنائیں گے اور فرضی پرواز کی معلومات کے ساتھ اسے آزمائیں گے۔ فاؤنڈری ماڈل، ہدایات اور ٹولز کا ایک ورژن محفوظ کرتی ہے، پھر آپ کے اسے چلانے پر پرامپٹ ایجنٹ کا لوپ چلاتی ہے۔ یہ مشق کسی حقیقی ایئرلائن سے منسلک نہیں ہوتی اور نہ ہی پروازیں بک کرتی ہے۔
 
 ## ضروریات
 
-اس مشق کو مکمل کرنے کے لیے آپ کو درج ذیل چیزوں کی ضرورت ہے:
-1. ایک Azure اکاؤنٹ جس میں ایک فعال سبسکرپشن ہو۔ [مفت اکاؤنٹ بنائیں](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)۔
-2. آپ کو مائیکروسافٹ فانڈری ہب بنانے کی اجازت ہونی چاہیے یا کوئی ہب آپ کے لیے بنایا گیا ہو۔
-    - اگر آپ کا کردار Contributor یا Owner ہے تو، آپ اس ٹیوٹوریل میں دی گئی ہدایات پر عمل کر سکتے ہیں۔
+- ایک Azure سبسکرپشن اور تعینات کردہ چیٹ ماڈل والا مائیکروسافٹ فاؤنڈری پروجیکٹ۔
+- پروجیکٹ پر **Foundry User** کا کردار۔ سائن اِن کرنے اور رسائی کی تصدیق کے لیے [کورس سیٹ اپ](../00-course-setup/README.md) پر عمل کریں۔
+- آپ کے پروجیکٹ کے ریجن میں دستیاب ماڈل کی تعیناتی۔ ماڈل کالز پر چارجز عائد ہو سکتے ہیں۔
 
-## مائیکروسافٹ فانڈری ہب بنائیں
+## پرامپٹ ایجنٹ بنائیں
 
-> **نوٹ:** مائیکروسافٹ فانڈری پہلے Azure AI اسٹوڈیو کے نام سے جانا جاتا تھا۔
+1. [مائیکروسافٹ فاؤنڈری](https://ai.azure.com) کھولیں اور اپنا پروجیکٹ منتخب کریں۔
+2. پروجیکٹ کے ہوم صفحے پر، **Build an agent** کے تحت، **Create an agent** منتخب کریں۔
+3. ایجنٹ کا کوئی منفرد نام درج کریں، مثلاً `flight-assistant-demo`۔
+4. تعینات کردہ ماڈل منتخب کریں۔
+5. اس طرح کی ہدایات شامل کریں:
 
-1. مائیکروسافٹ فانڈری بلاگ پوسٹ میں موجود [ہدایات](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) کے مطابق مائیکروسافٹ فانڈری ہب بنائیں۔
-2. جب آپ کا پروجیکٹ بن جائے، تو جو بھی ٹپس ظاہر ہوں انہیں بند کریں اور مائیکروسافٹ فانڈری پورٹل میں پروجیکٹ صفحہ کا جائزہ لیں، جو مندرجہ ذیل تصویر کے مشابہ ہونا چاہیے:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/ur/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## ماڈل تعینات کریں
+6. ایجنٹ پلے گراؤنڈ کھولنے کے لیے **Create** منتخب کریں۔ اگر کہا جائے تو ایجنٹ کی تعریف کا جائزہ لیں اور اسے محفوظ کریں۔
 
-1. اپنے پروجیکٹ کے لیے بائیں جانب پین میں، **My assets** سیکشن میں، **Models + endpoints** صفحہ منتخب کریں۔
-2. **Models + endpoints** صفحہ میں، **Model deployments** ٹیب میں، **+ Deploy model** مینو کے تحت، **Deploy base model** منتخب کریں۔
-3. فہرست میں `gpt-5-mini` ماڈل تلاش کریں، پھر اسے منتخب کریں اور تصدیق کریں۔
+## کئی مراحل پر مشتمل گفتگو آزمائیں
 
-    > **نوٹ**: TPM کو کم کرنا آپ کے سبسکرپشن میں دستیاب کوٹہ کے زیادہ استعمال سے بچاتا ہے۔
+1. پوچھیں: `What time does Northstar 204 depart?`
+2. ایک ضمنی سوال پوچھیں: `Which cities does it connect?`
+3. تصدیق کریں کہ ایجنٹ فرضی ہدایات کی بنیاد پر جواب دیتا ہے اور اسی گفتگو میں ضمنی سوال کو سمجھتا ہے۔
 
-    ![Model Deployed](../../../translated_images/ur/model-deployment.3749c53fb81e18fd.webp)
+ایجنٹ کے پاس پروازوں کا حقیقی وقت کا ڈیٹا نہیں ہے۔ اس کے جوابات یہ دکھاتے ہیں کہ ہدایات پر مبنی پرامپٹ ایجنٹ کس طرح کام کرتا ہے؛ یہ سفر سے متعلق معلومات نہیں ہیں۔
 
-## ایجنٹ بنائیں
+## مائیکروسافٹ کوپائلٹ ہارنس کا پیش نظارہ آزمائیں
 
-اب جب کہ آپ نے ماڈل تعینات کر لیا ہے، آپ ایک ایجنٹ بنا سکتے ہیں۔ ایجنٹ ایک مکالماتی AI ماڈل ہے جو صارفین سے بات چیت کے لیے استعمال کیا جا سکتا ہے۔
+مائیکروسافٹ کوپائلٹ ہارنس ایک **نئے پرامپٹ ایجنٹ** کے لیے ایک اختیاری رن ٹائم ہے، الگ ایجنٹ کی قسم نہیں۔ پورٹل میں اسے آزمانے کے لیے، ایک اور پرامپٹ ایجنٹ بنائیں اور تخلیق کے دوران **Use the Microsoft Copilot harness** منتخب کریں۔ موجودہ پیش نظارہ میں آپ کسی موجودہ ایجنٹ کو اس رن ٹائم پر منتقل نہیں کر سکتے۔
 
-1. اپنے پروجیکٹ کے لیے بائیں جانب پین میں، **Build & Customize** سیکشن میں، **Agents** صفحہ منتخب کریں۔
-2. **+ Create agent** پر کلک کریں تاکہ ایک نیا ایجنٹ بنایا جا سکے۔ **Agent Setup** ڈائیلاگ باکس میں:
-    - ایجنٹ کے لیے کوئی نام درج کریں، جیسے `FlightAgent`۔
-    - یقینی بنائیں کہ پہلے سے بنایا گیا `gpt-5-mini` ماڈل ڈیپلائمنٹ منتخب ہے۔
-    - **Instructions** کو اس پرامپٹ کے مطابق سیٹ کریں جو آپ چاہتے ہیں کہ ایجنٹ پر عمل کرے۔ مثال کے طور پر:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+پروجیکٹ کسی معاون ریجن میں ہونا چاہیے اور اس میں ایسا ماڈل ہونا چاہیے جو استدلال اور ٹول کالنگ کو سپورٹ کرتا ہو۔ پیش نظارہ میں الگ تھلگ ورک اسپیس ٹولز طے شدہ طور پر فعال ہوتے ہیں، جو سروس اور ادارے کی پالیسی کے تابع ہیں۔ فرضی ڈیٹا کے ساتھ آزمائیں، [کوپائلٹ ہارنس گائیڈ](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) میں پیش نظارہ کی حدود دیکھیں، اور اس پیش نظارہ کو پروڈکشن ورک لوڈز کے لیے استعمال نہ کریں۔
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK کے طریقۂ کار کے لیے، قابلِ اجرا [پرامپٹ ایجنٹ ہارنس نمونہ](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) دیکھیں۔ یہ منفرد نام والا ایجنٹ بناتا ہے، ایجنٹ کے دائرۂ کار والے Responses اینڈ پوائنٹ کے ذریعے اسے چلاتا ہے، اور گفتگو اور ایجنٹ کو ہٹا دیتا ہے۔
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> ایک تفصیلی پرامپٹ کے لیے، آپ [اس ریپوزیٹری](https://github.com/ShivamGoyal03/RoamMind) کو مزید معلومات کے لیے دیکھ سکتے ہیں۔
-    
-> مزید برآں، آپ ایجنٹ کی صلاحیتوں کو بڑھانے کے لیے **Knowledge Base** اور **Actions** بھی شامل کر سکتے ہیں تاکہ یہ زیادہ معلومات فراہم کرے اور صارف کی درخواستوں کی بنیاد پر خودکار کام کر سکے۔ اس مشق کے لیے، آپ یہ مراحل چھوڑ سکتے ہیں۔
-    
-![Agent Setup](../../../translated_images/ur/agent-setup.9bbb8755bf5df672.webp)
+## جب آپ کو اپنا کوڈ درکار ہو تو ہوسٹ کردہ ایجنٹ منتخب کریں
 
-3. نیا ملٹی-AI ایجنٹ بنانے کے لیے، بس **New Agent** پر کلک کریں۔ تازہ بنایا گیا ایجنٹ پھر Agents صفحہ پر ظاہر ہوگا۔
+ہوسٹ کردہ ایجنٹ تعیناتی کا ایک مختلف طریقۂ کار ہے: آپ ایپلیکیشن کا کوڈ اور فریم ورک فراہم کرتے ہیں، اور فاؤنڈری اس سے بننے والی سروس چلاتی ہے۔ تعیناتی کے لیے پروجیکٹ کی اضافی اجازتوں اور سروس کے سیٹ اپ کی ضرورت ہوتی ہے؛ صرف پرامپٹ ایجنٹ کی تعریف یا مقامی `ResponsesHostServer` کوڈ کو تعینات نہیں کرتا۔
 
+موجودہ [ہوسٹ کردہ ایجنٹ کی فوری شروعات](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) اور اس کے [مائیکروسافٹ ایجنٹ فریم ورک Responses نمونے](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) پر عمل کریں۔ اس میں پروجیکٹ کی اجازتوں، ماڈل اور ٹریسنگ کی ضروریات، تعیناتی، اجرا اور صفائی کی دستاویز موجود ہے۔ مقامی فریم ورک ایجنٹس اور تعینات کردہ ایجنٹس کے فرق کے لیے، [سبق 16](../16-deploying-scalable-agents/README.md) دیکھیں۔
 
-## ایجنٹ کا امتحان کریں
+## صفائی کریں
 
-ایجنٹ بنانے کے بعد، آپ اس کا امتحان کر سکتے ہیں کہ یہ Microsoft Foundry پورٹل کے پلے گراؤنڈ میں صارف کی سوالات پر کیسے ردعمل دیتا ہے۔
+اگر بنائے گئے ڈیمو ایجنٹ کی مزید ضرورت نہ ہو تو صرف اسے حذف کریں۔ مشترکہ پروجیکٹ اور ماڈل کی تعیناتی برقرار رکھیں، اگر دوسرے اسباق یا سیکھنے والے انہیں استعمال کرتے ہوں۔ SDK ہارنس نمونہ اپنے بنائے ہوئے ورژن اور گفتگو کو خودکار طور پر ہٹا دیتا ہے۔
 
-1. اپنے ایجنٹ کے لیے **Setup** پین کے اوپر، **Try in playground** منتخب کریں۔
-2. **Playground** پین میں، آپ چیٹ ونڈو میں سوالات ٹائپ کرکے ایجنٹ سے بات چیت کر سکتے ہیں۔ مثال کے طور پر، آپ ایجنٹ سے پوچھ سکتے ہیں کہ وہ 28 تاریخ کو سیئٹل سے نیو یارک کے لیے پروازیں تلاش کرے۔
+## مزید مطالعہ
 
-    > **نوٹ**: ایجنٹ درست جوابات فراہم نہ کر سکے کیونکہ اس مشق میں کوئی حقیقی وقت کا ڈیٹا استعمال نہیں کیا جا رہا ہے۔ مقصد یہ ہے کہ ایجنٹ کی صلاحیت کو جانچا جائے کہ وہ فراہم کردہ ہدایات کی بنیاد پر صارف کے سوالات کو سمجھ اور جواب دے سکے۔
-
-    ![Agent Playground](../../../translated_images/ur/agent-playground.dc146586de715010.webp)
-
-3. ایجنٹ کا امتحان کرنے کے بعد، آپ اسے مزید اہداف، تربیتی ڈیٹا، اور ایکشنز شامل کرکے اس کی صلاحیتوں کو بڑھا سکتے ہیں۔
-
-## وسائل کی صفائی کریں
-
-جب آپ نے ایجنٹ کا امتحان مکمل کر لیا ہو تو اضافی لاگت سے بچنے کے لیے اسے حذف کر سکتے ہیں۔
-1. [Azure پورٹل](https://portal.azure.com) کھولیں اور اس ریسورس گروپ کا مواد دیکھیں جہاں آپ نے اس مشق میں استعمال ہونے والے ہب کے وسائل تعینات کیے تھے۔
-2. ٹول بار پر، **Delete resource group** منتخب کریں۔
-3. ریسورس گروپ کا نام درج کریں اور حذف کرنے کی تصدیق کریں۔
-
-## وسائل
-
-- [مائیکروسافٹ فانڈری دستاویزیات](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [مائیکروسافٹ فانڈری پورٹل](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [مائیکروسافٹ فانڈری کے ساتھ آغاز](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azure پر AI ایجنٹس کی بنیادی باتیں](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [پرامپٹ ایجنٹ بنائیں](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [مائیکروسافٹ فاؤنڈری میں پرامپٹ ایجنٹس](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [پرامپٹ ایجنٹس کے ساتھ مائیکروسافٹ کوپائلٹ ہارنس استعمال کریں (پیش نظارہ)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [ہوسٹ کردہ ایجنٹ تعینات کریں](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [فاؤنڈری میں کردار پر مبنی رسائی کا کنٹرول](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

@@ -1,105 +1,64 @@
-# Microsoft Foundry Ajan Hizmeti Geliştirme
+# Microsoft Foundry'de bir aracı oluşturma
 
-Bu egzersizde, [Microsoft Foundry portalı](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) içindeki Microsoft Foundry Ajan Hizmeti araçlarını kullanarak Uçuş Rezervasyonu için bir ajan oluşturacaksınız. Ajan, kullanıcılarla etkileşim kurabilecek ve uçuşlar hakkında bilgi sağlayabilecektir.
+Bu alıştırmada, bir Microsoft Foundry projesinde istem aracısı oluşturup kurgusal uçuş bilgileriyle test edeceksiniz. Foundry, modelin, yönergelerin ve araçların bir sürümünü depolar; ardından siz çağırdığınızda istem aracısı döngüsünü çalıştırır. Bu alıştırma gerçek bir hava yolu şirketine bağlanmaz veya uçak bileti ayırtmaz.
 
-## Ön koşullar
+## Önkoşullar
 
-Bu egzersizi tamamlamak için aşağıdaki gereksinimlere ihtiyacınız vardır:
-1. Aktif aboneliğe sahip bir Azure hesabı. [Ücretsiz bir hesap oluşturun](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Bir Microsoft Foundry hub’ı oluşturmak için izinlere sahip olmanız ya da sizin için birinin oluşturmuş olması gerekir.
-    - Rolünüz Katkıda Bulunan veya Sahip ise, bu öğreticideki adımları takip edebilirsiniz.
+- Bir Azure aboneliği ve dağıtılmış bir sohbet modeline sahip bir Microsoft Foundry projesi.
+- Projede **Foundry Kullanıcısı** rolü. Oturum açmak ve erişimi doğrulamak için [Kurs Kurulumu](../00-course-setup/README.md) yönergelerini izleyin.
+- Projenizin bölgesinde kullanılabilir bir model dağıtımı. Model çağrıları ücrete tabi olabilir.
 
-## Microsoft Foundry hub oluşturun
+## İstem aracısı oluşturma
 
-> **Not:** Microsoft Foundry önceden Azure AI Studio olarak bilinmekteydi.
+1. [Microsoft Foundry](https://ai.azure.com) sayfasını açın ve projenizi seçin.
+2. Proje ana sayfasında, **Bir aracı oluştur** bölümünün altında **Aracı oluştur**'u seçin.
+3. `flight-assistant-demo` gibi benzersiz bir aracı adı girin.
+4. Dağıtılmış bir model seçin.
+5. Aşağıdakine benzer yönergeler ekleyin:
 
-1. Microsoft Foundry hub oluşturmak için [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) blog yazısındaki kılavuzları takip edin.
-2. Projeniz oluşturulduğunda, görüntülenen ipuçlarını kapatın ve Microsoft Foundry portalındaki proje sayfasını inceleyin; sayfa aşağıdaki görsele benzer olmalıdır:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/tr/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Bir model dağıtın
+6. Aracı oyun alanını açmak için **Oluştur**'u seçin. İstenirse aracı tanımını gözden geçirip kaydedin.
 
-1. Projenizin sol panelinde, **Varlıklarım** bölümünde, **Modeller + uç noktalar** sayfasını seçin.
-2. **Modeller + uç noktalar** sayfasında, **Model dağıtımları** sekmesinde, **+ Model dağıt** menüsünden **Temel modeli dağıt** seçeneğini seçin.
-3. Listeden `gpt-5-mini` modelini arayın, sonra seçin ve onaylayın.
+## Birden çok turlu konuşmayı test etme
 
-    > **Not**: TPM'yi düşürmek, kullandığınız abonelikteki kota aşımını önlemeye yardımcı olur.
+1. Şunu sorun: `What time does Northstar 204 depart?`
+2. Bir takip sorusu sorun: `Which cities does it connect?`
+3. Aracının kurgusal yönergelerden yanıt verdiğini ve aynı konuşmadaki takip sorusunu anladığını doğrulayın.
 
-    ![Model Deployed](../../../translated_images/tr/model-deployment.3749c53fb81e18fd.webp)
+Aracının gerçek zamanlı uçuş verileri yoktur. Yanıtları, yönergelerle desteklenen bir istem aracısının nasıl davrandığını gösterir; seyahat bilgisi değildir.
 
-## Bir ajan oluşturun
+## Microsoft Copilot harness önizlemesini deneme
 
-Model dağıttıktan sonra bir ajan oluşturabilirsiniz. Ajan, kullanıcılarla etkileşim kurmak için kullanılan konuşma tabanlı bir yapay zeka modelidir.
+Microsoft Copilot harness, ayrı bir aracı türü değil, **yeni bir istem aracısı** için isteğe bağlı bir çalışma zamanıdır. Portalda denemek için başka bir istem aracısı oluşturun ve oluşturma sırasında **Microsoft Copilot harness'i kullan**'ı seçin. Geçerli önizlemede mevcut bir aracıyı bu çalışma zamanına geçiremezsiniz.
 
-1. Projenizin sol panelinde, **Oluştur & Özelleştir** bölümünde, **Ajanlar** sayfasını seçin.
-2. Yeni bir ajan oluşturmak için **+ Ajan oluştur** butonuna tıklayın. **Ajan Kurulumu** iletişim kutusunda:
-    - Ajana bir ad girin, örneğin `FlightAgent`.
-    - Daha önce oluşturduğunuz `gpt-5-mini` model dağıtımının seçili olduğundan emin olun.
-    - Ajana uyulacak talimatları **Talimatlar** bölümüne girin. İşte bir örnek:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Projenin desteklenen bir bölgede bulunması ve akıl yürütmeyi ve araç çağırmayı destekleyen bir modele sahip olması gerekir. Önizlemede, hizmet ve kuruluş ilkelerine tabi olarak yalıtılmış çalışma alanı araçları varsayılan olarak etkinleştirilir. Kurgusal verilerle test edin, [Copilot harness kılavuzu](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) içindeki önizleme sınırlamalarını inceleyin ve bu önizlemeyi üretim iş yüklerinde kullanmayın.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK yoluyla ilgili olarak, çalıştırılabilir [istem aracısı harness örneğine](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) bakın. Bu örnek benzersiz adla bir aracı oluşturur, aracı kapsamında bir Responses uç noktası üzerinden çağırır ve konuşmayı ve aracıyı kaldırır.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Daha detaylı bir talimat için, [bu depoyu](https://github.com/ShivamGoyal03/RoamMind) inceleyebilirsiniz.
-    
-> Ayrıca, ajanın kullanıcı isteklerine göre daha fazla bilgi sunmasını ve otomatik görevler yapmasını sağlamak için **Bilgi Tabanı** ve **Eylemler** ekleyebilirsiniz. Bu egzersizde bu adımlar atlanabilir.
-    
-![Agent Setup](../../../translated_images/tr/agent-setup.9bbb8755bf5df672.webp)
+## Kendi kodunuza ihtiyacınız olduğunda barındırılan aracı seçme
 
-3. Yeni bir çoklu yapay zekâ ajanı oluşturmak için sadece **Yeni Ajan** butonuna tıklayın. Oluşturulan ajan Ajanlar sayfasında görünecektir.
+Barındırılan aracı, farklı bir dağıtım yoludur: uygulama kodunu ve çerçevesini siz sağlarsınız, Foundry ise ortaya çıkan hizmeti çalıştırır. Dağıtım için ek proje izinleri ve hizmet kurulumu gerekir; bir istem aracısı tanımı veya tek başına yerel bir `ResponsesHostServer` kod dağıtmaz.
 
+Güncel [barındırılan aracı hızlı başlangıç kılavuzunu](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ve [Microsoft Agent Framework Responses örneğini](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) izleyin. Bu kaynaklarda proje izinleri, model ve izleme önkoşulları, dağıtım, çağırma ve temizleme adımları belgelenmiştir. Yerel çerçeve aracıları ile dağıtılmış aracılar arasındaki fark için [16. Ders](../16-deploying-scalable-agents/README.md) bölümüne bakın.
 
-## Ajanı test edin
+## Temizleme
 
-Ajanı oluşturduktan sonra, Microsoft Foundry portalının oyun alanında kullanıcı sorgularına nasıl yanıt verdiğini test edebilirsiniz.
+Artık ihtiyacınız yoksa yalnızca oluşturduğunuz demo aracısını silin. Diğer derslerde veya öğrenciler tarafından kullanılıyorsa paylaşılan projeyi ve model dağıtımını koruyun. SDK harness örneği, oluşturduğu sürümü ve konuşmayı otomatik olarak kaldırır.
 
-1. Ajanınız için **Kurulum** panelinin üstünde, **Oyun alanında dene** seçeneğini seçin.
-2. **Oyun alanı** panelinde, sohbet penceresine sorgular yazarak ajanla etkileşimde bulunabilirsiniz. Örneğin, ajan’dan 28’inde Seattle’dan New York’a uçuş aramasını isteyebilirsiniz.
+## Ek okuma
 
-    > **Not**: Bu egzersizde gerçek zamanlı veri kullanılmadığından ajan doğru yanıtlar vermeyebilir. Amaç, ajanın verilen talimatlara dayanarak kullanıcı sorgularını anlayıp yanıt verme yeteneğini test etmektir.
-
-    ![Agent Playground](../../../translated_images/tr/agent-playground.dc146586de715010.webp)
-
-3. Ajanı test ettikten sonra, daha fazla niyet, eğitim verisi ve eylem ekleyerek yeteneklerini geliştirebilirsiniz.
-
-## Kaynakları temizleyin
-
-Ajanı test etmeyi bitirdiğinizde, ek maliyetlerden kaçınmak için silebilirsiniz.
-1. [Azure portalını](https://portal.azure.com) açın ve bu egzersizde kullandığınız hub kaynaklarını dağıttığınız kaynak grubunun içeriğine bakın.
-2. Araç çubuğunda, **Kaynak grubunu sil** seçeneğini seçin.
-3. Kaynak grubu adını girin ve silmek istediğinizi onaylayın.
-
-## Kaynaklar
-
-- [Microsoft Foundry dokümantasyonu](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portalı](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry ile Başlarken](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azure’daki AI ajanlarının Temelleri](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [İstem aracısı oluşturma](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry'de istem aracıları](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [İstem aracılarıyla Microsoft Copilot harness'i kullanma (önizleme)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Barındırılan bir aracı dağıtma](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry rol tabanlı erişim denetimi](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

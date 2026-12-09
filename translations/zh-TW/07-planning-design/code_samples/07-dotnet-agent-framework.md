@@ -1,36 +1,37 @@
-# 🎯 使用 Azure OpenAI (Responses API) 進行規劃與設計模式 (.NET)
+# 🎯 使用 Microsoft Foundry（Responses API）進行規劃與設計模式（.NET）
 
 ## 📋 學習目標
 
-本筆記本演示了使用 .NET 和 Azure OpenAI (Responses API) 以及 Microsoft Agent Framework 建構智能代理的企業級規劃與設計模式。您將學習如何建立能分解複雜問題、規劃多步驟解決方案，並利用 .NET 企業功能執行複雜工作流程的代理。
+本筆記本示範如何使用 .NET 中的 Microsoft Agent Framework 搭配 Microsoft Foundry（Responses API），建置智慧代理程式的企業級規劃與設計模式。您將學習如何建立能夠拆解複雜問題、規劃多步驟解決方案，並運用 .NET 的企業功能執行複雜工作流程的代理程式。
 
 ## ⚙️ 先決條件與設定
 
+此範例中的代理程式會在處理程序內執行。它們會呼叫專案 Responses API 進行模型推論；它們並非 Foundry 中註冊的代理程式版本。固定版本的 SDK 套件會將部分 Responses 和工具類型標示為實驗性；範例會明確啟用這些診斷。
+
 **開發環境：**
-- .NET 9.0 SDK 或更高版本
-- Visual Studio 2022 或附有 C# 擴充功能的 VS Code
-- 具有 Azure OpenAI 資源及模型部署的 Azure 訂閱
+- .NET 10 SDK 或更新版本
+- 支援 .NET 10 的 Visual Studio，或搭配 C# 擴充功能的 VS Code
+- 具有 Microsoft Foundry 專案和支援 Responses 的模型部署的 Azure 訂用帳戶
 - Azure CLI — 使用 `az login` 登入
 
-**必要相依套件：**
+**必要相依性：**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="Microsoft.Agents.AI" Version="1.*-*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
-<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-<PackageReference Include="Azure.Identity" Version="1.13.1" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**環境設定 (.env 檔案)：**
+**環境設定（.env 檔案）：**
 ```env
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## 執行程式碼
 
-本課程包含 .NET 單一檔案應用程式實作。執行方法：
+本課程包含 .NET 單一檔案應用程式實作。執行方式如下：
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -40,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-或使用 dotnet run 指令：
+或使用 dotnet run 命令：
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -48,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## 程式碼實作
 
-完整實作位於 `07-dotnet-agent-framework.cs`，示範了：
+完整實作位於 `07-dotnet-agent-framework.cs`，示範以下內容：
 
 - 使用 DotNetEnv 載入環境設定
-- 設定 Azure OpenAI 客戶端並利用 `GetChatClient().AsAIAgent()` 建立 AI 代理
-- 以 JSON 序列化定義結構化資料模型（Plan 和 TravelPlan）
-- 使用 JSON Schema 建立具結構化輸出的 AI 代理
-- 執行具有型別安全回應的規劃請求
+- 設定 Microsoft Foundry 用戶端，並使用 `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` 建立 AI 代理程式
+- 使用 JSON 序列化定義結構化資料模型（Plan 和 TravelPlan）
+- 使用 JSON 結構描述建立具備結構化輸出功能的 AI 代理程式
+- 使用型別安全的回應執行規劃要求
 
-## 重要概念
+## 核心概念
 
 ### 使用型別安全模型進行結構化規劃
 
-代理使用 C# 類別定義規劃輸出的結構：
+代理程式使用 C# 類別定義規劃輸出的結構：
 
 ```csharp
 public class Plan
@@ -82,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### 用於結構化輸出的 JSON Schema
+### 結構化輸出的 JSON 結構描述
 
-代理配置為回傳符合 TravelPlan 架構的回應：
+代理程式已設定為傳回符合 TravelPlan 結構描述的回應：
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -94,27 +95,30 @@ ChatClientAgentOptions agentOptions = new()
     {
         Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### 規劃代理指示
+### 規劃代理程式指示
 
-規劃者透過 `ChatOptions.Instructions` 接收路由指示，並用以分派子任務給以下代理：
+規劃器會透過 `ChatOptions.Instructions` 接收路由指示，並使用這些指示將子工作指派給下方列出的代理程式。
 
-- FlightBooking：負責訂機票及提供航班資訊
-- HotelBooking：負責訂飯店及提供飯店資訊
-- CarRental：負責訂租車及提供租車資訊
-- ActivitiesBooking：負責訂活動及提供活動資訊
+- FlightBooking：負責預訂航班並提供航班資訊
+- HotelBooking：負責預訂飯店並提供飯店資訊
+- CarRental：負責預訂汽車並提供租車資訊
+- ActivitiesBooking：負責預訂活動並提供活動資訊
 - DestinationInfo：負責提供目的地資訊
-- DefaultAgent：負責處理一般請求
+- DefaultAgent：負責處理一般要求
 
 ## 預期輸出
 
-執行代理處理旅遊規劃請求時，代理會分析請求並產生結構化規劃，將適當任務分派給專門代理，並以符合 TravelPlan 架構的 JSON 格式返回。
+使用旅遊規劃要求執行代理程式時，它會分析要求並產生結構化計畫，將適當的工作指派給專門代理程式，並以符合 TravelPlan 結構描述的 JSON 格式呈現。
 
 ---
 

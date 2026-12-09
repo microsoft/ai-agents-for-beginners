@@ -1,274 +1,249 @@
-# Kujenga Mifumo ya Mawasiliano ya Wakala kwa Wakala kutumia MCP
+# Kujenga Mifumo ya Mawasiliano ya Wakala-kwa-Wakala kwa kutumia MCP
 
-> TL;DR - Je, Unaweza Kujenga Mawasiliano ya Agent2Agent kwenye MCP? Ndiyo!
+> Mfano huu unatumia MCP Python SDK 2.3.0 kuonyesha Streamable HTTP, masasisho ya maendeleo, uombaji wa taarifa kutoka kwa binadamu, na hifadhi ya matukio iliyo kwenye kumbukumbu. Haihifadhi vipindi vya mteja baada ya michakato kuwashwa upya. Sampuli iliyoanzishwa na seva haitumiki; unganisha mtoa huduma wa modeli moja kwa moja wakati seva inahitaji maudhui yanayozalishwa na modeli.
 
-MCP imeendelea sana zaidi ya lengo lake la awali la "kutoa muktadha kwa LLMs". Kwa maboresho ya hivi karibuni ikiwa ni pamoja na [mitiririko inayoweza kuendelea](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [ulazaji](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [uchanganuzi](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling), na taarifa ([maendeleo](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) na [rasilimali](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), MCP sasa hutoa msingi imara wa kujenga mifumo tata ya mawasiliano ya wakala kwa wakala.
+MCP hutoa njia sanifu kwa wapangishi kuunganishwa na zana na data. Sampuli hii inalenga mifumo ya sasa ya SDK ya Streamable HTTP, arifa za maendeleo, na uombaji wa taarifa. Kwa mwongozo wa sasa wa ujumuishaji wa Agent Framework, tazama [mwongozo wa uhamishaji wa MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-## Dhana Potofu ya Wakala/Vifaa
+Mteja huru anatumia `ClientSession` kuonyesha moja kwa moja miito ya mrejesho ya maendeleo na uombaji wa taarifa katika kiwango cha itifaki. Hii ni tofauti na kuingiza kipindi cha kiwango cha chini kwenye zana ya MCP ya Agent Framework; kwa zana za MCP zinazosimamiwa na mfumo, tumia mzunguko wa maisha wa kiwango cha juu wa `mcp.Client` ulioelezwa kwenye mwongozo wa uhamishaji.
 
-Wakati wa waendelezaji wengi wanapochunguza zana zenye tabia za wakala (kuzidi muda mrefu, huenda zikahitaji maingilio zaidi katikati ya utekelezaji, n.k.), dhana potofu ya kawaida ni kwamba MCP haifai hasa kwa sababu mifano ya awali ya zana zake ilizingatia mifumo rahisi ya ombi-jawabisho.
+## Dhana Potofu Kuhusu Wakala/Zana
 
-Mtazamo huu umepita. Maelezo ya MCP yameboreshwa sana katika miezi michache iliyopita kwa uwezo ambao unaondoa pengo la kujenga tabia ya wakala inayodumu kwa muda mrefu:
+Kadiri watengenezaji wengi zaidi wanavyochunguza zana zenye tabia za kiwakala (huendeshwa kwa muda mrefu, huenda zikahitaji ingizo la ziada wakati wa utekelezaji, n.k.), dhana potofu ya kawaida ni kwamba MCP haifai, hasa kwa sababu mifano ya awali ya kipengele cha zana zake ililenga mifumo rahisi ya ombi-jibu.
 
-- **Utoaji wa Matiririko & Matokeo Sehemu**: Taarifa za maendeleo ya wakati halisi wakati wa utekelezaji
-- **Uwezo wa Kuendelezwa**: Wateja wanaweza kuunganishwa tena na kuendelea baada ya kutengana
-- **Uhimili**: Matokeo hutunzwa hata baada ya kuanzishwa upya kwa seva (mfano, kupitia viungo vya rasilimali)
-- **Mzunguko wa Nyingi**: Uingizaji wa maingilio ya mwingiliano katikati ya utekelezaji kupitia ulazaji na uchanganuzi
+Zana za MCP zinaweza kusaidia tabia za wakala zinazotekelezwa kwa muda mrefu ikiwa mpangishi na seva zitatekeleza vipengele husika vya itifaki:
 
-Vipengele hivi vinaweza kuunganishwa kuwezesha programu ngumu za wakala na wakala wengi, zote zikitumia itifaki ya MCP.
+- **Utiririshaji na Matokeo ya Sehemu**: Masasisho ya maendeleo ya wakati halisi wakati wa utekelezaji
+- **Uchezaji upya wa matukio**: Seva inaweza kutoa hifadhi ya matukio kwa mtiririko wa uunganishaji upya unaotumika; hifadhi ya sampuli hii iko kwenye kumbukumbu na si ya kudumu.
+- **Uendelevu**: Rasilimali za kudumu zinaweza kuhifadhi hali ya kazi katika kuwashwa upya kwa seva zinapotegemezwa na hifadhi ya kudumu.
+- **Mizunguko mingi ya mazungumzo**: Uombaji wa taarifa huruhusu seva kuomba ingizo kutoka kwa binadamu. Kwa maudhui yanayozalishwa na modeli, ita mtoa huduma moja kwa moja badala ya kuanzisha miunganisho mipya ya sampuli iliyoanzishwa na seva.
 
-Kwa marejeleo, tutamuita wakala "kifaa" kinachopatikana kwenye seva ya MCP. Hii ina maana ya kuwepo kwa programu mwenyeji inayotekeleza mteja wa MCP anayezindua kikao na seva ya MCP na anaweza kuita wakala.
+Vipengele hivi vinaweza kuunganishwa ili kuwezesha programu changamano za kiwakala na za mawakala wengi, zote zikitumwa kwenye itifaki ya MCP.
 
-## Nini Hufanya Kifaa cha MCP Kuwa "Mwakala"?
+Kwa marejeleo, tutauita wakala "zana" inayopatikana kwenye seva ya MCP. Hii inamaanisha kuwepo kwa programu pangishi inayotekeleza mteja wa MCP, ambayo huanzisha kipindi na seva ya MCP na inaweza kuiita wakala.
 
-Kabla ya kuingia katika utekelezaji, wacha tutae uwezo wa miundombinu unaohitajika kuunga mkono mawakala wanaodumu kwa muda mrefu.
+## Ni Nini Hufanya Zana ya MCP Iwe ya "Kiwakala"?
 
-> Tutataja wakala kama kiumbe kinachoweza kufanya kazi kwa uhuru kwa vipindi virefu, chenye uwezo wa kushughulikia kazi ngumu zinazoweza kuhitaji mwingiliano au marekebisho kulingana na maoni ya wakati halisi.
+Kabla ya kuingia kwenye utekelezaji, hebu tubainishe uwezo wa miundombinu unaohitajika ili kusaidia mawakala wanaotekelezwa kwa muda mrefu.
 
-### 1. Utoaji wa Matiririko & Matokeo Sehemu
+> Tutafafanua wakala kama huluki inayoweza kufanya kazi kwa uhuru kwa muda mrefu, na inayoweza kushughulikia kazi changamano zinazoweza kuhitaji mwingiliano au marekebisho mengi kulingana na mrejesho wa wakati halisi.
 
-Mifumo ya kawaida ya ombi-jawabu haifanyi kazi kwa kazi zinazomilikiwa kwa muda mrefu. Wakala wanahitaji kutoa:
+### 1. Utiririshaji na Matokeo ya Sehemu
 
-- Taarifa za maendeleo ya wakati halisi
+Mifumo ya kawaida ya ombi-jibu haifai kwa kazi zinazotekelezwa kwa muda mrefu. Mawakala wanahitaji kutoa:
+
+- Masasisho ya maendeleo ya wakati halisi
 - Matokeo ya kati
 
-**Msaada wa MCP**: Taarifa za masasisho ya rasilimali zinawezesha utoaji wa matokeo ya sehemu kwa mtiririko, ingawa hii inahitaji muundo makini ili kuepuka migongano na modeli ya ombi/jawabu ya JSON-RPC 1:1.
+**Usaidizi wa MCP**: Arifa za masasisho ya rasilimali huwezesha kutiririsha matokeo ya sehemu, ingawa hili linahitaji usanifu makini ili kuepuka migongano na muundo wa ombi/jibu wa JSON-RPC wa 1:1.
 
-| Kipengele                  | Matumizi                                                                                                                                                                      | Msaada wa MCP                                                                             |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Taarifa za Maendeleo ya Wakati Halisi | Mtumiaji anaomba kazi ya uhamishaji wa msimbo wa programu. Wakala anatiririsha maendeleo: "10% - Kuchambua utegemezi... 25% - Kubadilisha faili za TypeScript... 50% - Kusasisha uingizaji..." | ✅ Taarifa za maendeleo                                                                     |
-| Matokeo Sehemu            | Kazi ya "Tengeneza kitabu" inatiririsha matokeo ya sehemu, mfano, 1) Muhtasari wa hadithi, 2) Orodha ya sura, 3) Kila sura ikimalizika. Mwenyeji anaweza kuchunguza, kufuta, au kuelekeza tena katika hatua yoyote. | ✅ Taarifa zinaweza "kuongezwa" kujumuisha matokeo ya sehemu angalia mapendekezo kwenye PR 383, 776 |
+| Kipengele                    | Matumizi                                                                                                                                                                       | Usaidizi wa MCP                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Masasisho ya Maendeleo ya Wakati Halisi | Mtumiaji anaomba kazi ya kuhamisha codebase. Wakala hutiririsha maendeleo: "10% - Inachanganua vitegemezi... 25% - Inabadilisha faili za TypeScript... 50% - Inasasisha uingizaji..."          | ✅ Arifa za maendeleo                                                                  |
+| Matokeo ya Sehemu            | Kazi ya "Tengeneza kitabu" hutiririsha matokeo ya sehemu, k.m., 1) Muhtasari wa mtiririko wa hadithi, 2) Orodha ya sura, 3) Kila sura inapokamilika. Mpangishi anaweza kukagua, kughairi, au kuelekeza upya katika hatua yoyote. | ✅ Arifa zinaweza "kuongezwa" ili kujumuisha matokeo ya sehemu; tazama mapendekezo kwenye PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Mchoro 1:</strong> Mchoro huu unaonyesha jinsi wakala wa MCP anavyotiririsha taarifa za maendeleo ya wakati halisi na matokeo ya sehemu kwa programu mwenyeji wakati wa kazi inayochukua muda mrefu, kuwezesha mtumiaji kufuatilia utekelezaji kwa wakati halisi.
+<strong>Mchoro 1:</strong> Mchoro huu unaonyesha jinsi wakala wa MCP hutiririsha masasisho ya maendeleo ya wakati halisi na matokeo ya sehemu kwa programu pangishi wakati wa kazi inayotekelezwa kwa muda mrefu, na kumwezesha mtumiaji kufuatilia utekelezaji kwa wakati halisi.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Programu mwenyeji<br/>(Mteja MCP)
-    participant Server as Server MCP<br/>(Chombo cha Wakala)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Anzisha kazi ndefu
-    Host->>Server: Piga agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop Sasisho za maendeleo
-        Server-->>Host: Maendeleo + matokeo ya sehemu
-        Host-->>User: Mtiririko wa sasisho
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ Matokeo ya mwisho
-    Host-->>User: Maliza
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
-### 2. Uwezo wa Kuendelezwa
+### 2. Uwezo wa Kuendelea
 
-Wakala wanapaswa kushughulikia kukatika kwa mtandao kwa hila:
+Mawakala lazima washughulikie kukatizwa kwa mtandao kwa njia thabiti:
 
-- Kuunganishwa tena baada ya kutenganishwa (mtekoji)
-- Kuendelea kutoka walipoacha (kuratibishwa upya kwa ujumbe)
+- Kuunganisha upya baada ya kukatika kwa muunganisho wa (mteja)
+- Kuendelea pale walipoishia (utoaji upya wa ujumbe)
 
-**Msaada wa MCP**: Usafiri wa MCP StreamableHTTP leo unaunga mkono kuendelea kwa kikao na kuratibishwa upya kwa ujumbe kwa kutumia vitambulisho vya kikao na matukio ya mwisho. Kumbuka hapa ni kwamba seva lazima itekeleze EventStore inayowezesha kurudisha matukio wakati mteja anapounganishwa tena.  
-Kumbuka kwamba kuna pendekezo la jamii (PR #975) linalochunguza mitiririko inayoweza kuendelezwa isiyojali usafiri.
+**Usaidizi wa MCP**: Streamable HTTP inaweza kucheza upya matukio yaliyohifadhiwa ikiwa seva itatoa hifadhi ya matukio. `SimpleEventStore` ya hazina hii iko kwenye kumbukumbu, kwa hivyo yaliyomo hupotea seva inaposimama. Mifano ya wateja ya SDK 2.x hapa inashughulikia miunganisho inayotumika; haihifadhi vitambulisho vya vipindi vya mteja wala kuendelea na mchakato wa mteja baada ya kuwashwa upya.
 
-| Kipengele      | Matumizi                                                                                                                                                   | Msaada wa MCP                                                               |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Uendelezaji   | Mteja anatenganishwa wakati wa kazi inayochukua muda mrefu. Anapounganishwa tena, kikao kinaendelea na matukio yaliyokosa kurudishwa, inaendelea bila mshono kutoka walipoacha. | ✅ Usafiri wa StreamableHTTP na vitambulisho vya kikao, kurudisha matukio, na EventStore |
+| Kipengele      | Matumizi                                                                                                                                                   | Usaidizi wa MCP                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Uchezaji upya wa matukio | Mteja huunganisha upya wakati seva bado inaendesha na kuomba matukio baada ya kitambulisho cha tukio kilichohifadhiwa. | ✅ Streamable HTTP inaweza kucheza upya matukio hifadhi ya matukio inapowekwa; sampuli hii hutumia hifadhi ya kumbukumbu. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Mchoro 2:</strong> Mchoro huu unaonyesha jinsi usafiri wa MCP StreamableHTTP na hifadhi ya matukio vinavyowezesha kuendelezwa kwa kikao bila shida: ikiwa mteja anakatika, anaweza kuunganishwa tena na kurudisha matukio yaliyokosa, kuendelea na kazi bila kupoteza maendeleo.
+<strong>Mchoro 2:</strong> Mchoro huu unaonyesha muundo wa uchezaji upya wa matukio upande wa seva. Hifadhi ya kumbukumbu ya sampuli haihifadhi data baada ya seva kuwashwa upya, na mteja wake hauhifadhi hali ya kipindi.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as App mwenyeji<br/>(Mteja wa MCP)
-    participant Server as Seva ya MCP<br/>(Chombo cha Wakala)
-    participant Store as Hifadhi ya Matukio
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: Anzisha kazi
-    Host->>Server: Piga simu chombo [kipindi: abc123]
-    Server->>Store: Hifadhi matukio
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 Muunganisho umepotea
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: Unganisha tena [kipindi: abc123]
-    Store-->>Server: Rudia matukio
-    Server-->>Host: Fikia + endelea
-    Host-->>User: ✅ Imekamilika
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
-### 3. Uhimili
+### 3. Uendelevu
 
-Wakala wanaodumu kwa muda mrefu wanahitaji hali ya kudumu:
+Mawakala wanaotekelezwa kwa muda mrefu wanahitaji hali ya kudumu:
 
-- Matokeo hudumu hata baada ya kuanzishwa upya kwa seva
-- Hali inaweza kupatikana bila kuingilia kazi kuu
-- Kufuatilia maendeleo katika vikao vingi
+- Matokeo hudumu seva inapowashwa upya
+- Hali inaweza kupatikana nje ya mkondo wa kawaida
+- Ufuatiliaji wa maendeleo katika vipindi mbalimbali
 
-**Msaada wa MCP**: MCP sasa unaunga mkono aina ya marejeleo ya rasilimali kwa simu za zana. Leo, mtindo wa kawaida ni kubuni kifaa kinachotengeneza rasilimali na mara moja kurudisha kiungo cha rasilimali. Kifaa kinaweza kuendelea kushughulikia kazi kwa nyuma na kusasisha rasilimali. Kwa upande mwingine, mteja anaweza kuchagua kuangalia hali ya rasilimali hii kupata matokeo ya sehemu au kamili (kulingana na masasisho ya rasilimali yanayotolewa na seva) au kujiandikisha kwa rasilimali kwa taarifa za masasisho.
+**Usaidizi wa MCP**: Sasa MCP inasaidia aina ya marejesho ya kiungo cha Rasilimali kwa miito ya zana. Kwa sasa, muundo unaowezekana ni kubuni zana inayounda rasilimali na kurudisha kiungo cha rasilimali mara moja. Zana inaweza kuendelea kushughulikia kazi hiyo chinichini na kusasisha rasilimali. Kisha, mteja anaweza kuchagua kupiga kura ili kuangalia hali ya rasilimali hii na kupata matokeo ya sehemu au kamili (kutegemea masasisho ya rasilimali yanayotolewa na seva), au kujisajili kupokea arifa za masasisho ya rasilimali.
 
-Kizuizi kimoja hapa ni kwamba kuangalia mara kwa mara rasilimali au kujiandikisha kwa masasisho kunaweza kutumia rasilimali na kuleta athari kwa wingi. Kuna pendekezo la jamii linaloendelea (likijumuisha #992) linalochunguza uwezekano wa kujumuisha webhooks au vichocheo ambavyo seva inaweza kuita kuwajulisha mteja/programu mwenyeji kuhusu masasisho.
+Kizuizi kimoja hapa ni kwamba kupiga kura kwa rasilimali au kujisajili kupokea masasisho kunaweza kutumia rasilimali nyingi, hasa kwa kiwango kikubwa. Kuna pendekezo la wazi la jumuiya (linalojumuisha #992) linalochunguza uwezekano wa kujumuisha webhook au vichochezi ambavyo seva inaweza kuita ili kuarifu mteja/programu pangishi kuhusu masasisho.
 
-| Kipengele    | Matumizi                                                                                                                                        | Msaada wa MCP                                                        |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Uhimili     | Seva inadondoka wakati wa kazi ya uhamishaji data. Matokeo na maendeleo hudumu baada ya kuanzishwa upya, mteja anaweza kuangalia hali na kuendelea kutumia rasilimali ya kudumu. | ✅ Viungo vya rasilimali vyenye uhifadhi wa kudumu na taarifa za hali |
+| Kipengele    | Matumizi                                                                                                                                        | Usaidizi wa MCP                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Uendelevu | Seva inaanguka wakati wa kazi ya kuhamisha data. Matokeo na maendeleo hudumu baada ya kuwasha upya, mteja anaweza kuangalia hali na kuendelea kutoka kwenye rasilimali ya kudumu. | ✅ Viungo vya rasilimali vyenye hifadhi ya kudumu na arifa za hali |
 
-Leo, mtindo wa kawaida ni kubuni kifaa kinachotengeneza rasilimali na mara moja kurudisha kiungo cha rasilimali. Kifaa kinaweza kushughulikia kazi kwa nyuma, kutoa taarifa za rasilimali kama masasisho ya maendeleo au kujumuisha matokeo ya sehemu, na kusasisha maudhui ya rasilimali inapohitajika.
+Kwa sasa, muundo wa kawaida ni kubuni zana inayounda rasilimali na kurudisha kiungo cha rasilimali mara moja. Zana inaweza kushughulikia kazi hiyo chinichini, kutuma arifa za rasilimali zinazotumika kama masasisho ya maendeleo au kujumuisha matokeo ya sehemu, na kusasisha maudhui kwenye rasilimali inapohitajika.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Mchoro 3:</strong> Mchoro huu unaonyesha jinsi mawakala wa MCP wanavyotumia rasilimali za kudumu na taarifa za hali kuhakikisha kazi za muda mrefu hudumu hata baada ya kuanzishwa upya kwa seva, kuruhusu wateja kuangalia maendeleo na kupata matokeo hata baada ya makosa.
+<strong>Mchoro 3:</strong> Mchoro huu unaonyesha jinsi mawakala wa MCP hutumia rasilimali za kudumu na arifa za hali kuhakikisha kuwa kazi zinazotekelezwa kwa muda mrefu hudumu baada ya seva kuwashwa upya, na kuwaruhusu wateja kuangalia maendeleo na kupata matokeo hata baada ya hitilafu.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Programu Mwenyeji<br/>(Mteja wa MCP)
-    participant Server as Seva ya MCP<br/>(Zana ya Wakala)
-    participant DB as Uhifadhi Endelevu
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
 
-    User->>Host: Anza kazi
-    Host->>Server: Piga simu zana
-    Server->>DB: Unda rasilimali + masasisho
-    Server-->>Host: 🔗 Kiungo cha rasilimali
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 Anzisha seva upya
+    Note over Server: 💥 Server restart
 
-    User->>Host: Angalia hali
-    Host->>Server: Pata rasilimali
-    Server->>DB: Pakia hali
-    Server-->>Host: Maendeleo ya sasa
-    Server->>DB: Maliza + tuma arifa
-    Host-->>User: ✅ Imekamilika
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
-### 4. Mwingiliano wa Mzunguko Nyingi
+### 4. Mwingiliano wa Mizunguko Mingi
 
-Wakala mara nyingi wanahitaji maingilio zaidi katikati ya utekelezaji:
+Mara nyingi mawakala huhitaji ingizo la ziada wakati wa utekelezaji:
 
-- Ufafanuzi au idhini ya binadamu
-- Msaada wa AI kwa maamuzi magumu
+- Ufafanuzi au idhini kutoka kwa binadamu
+- Usaidizi wa AI kwa maamuzi changamano
 - Marekebisho ya vigezo kwa nguvu
 
-**Msaada wa MCP**: Unaungwa mkono kabisa kupitia uchanganuzi (kwa maingilio ya AI) na ulazaji (kwa maingilio ya binadamu).
+**Usaidizi wa MCP**: Uombaji wa taarifa unasaidia kupata ingizo kutoka kwa binadamu. Mwongozo wa uhamishaji wa Agent Framework unapendekeza kutoanzisha miunganisho mipya ya sampuli ya MCP iliyoanzishwa na seva; ita mtoa huduma wa modeli moja kwa moja kutoka kwa seva wakati maudhui yanayozalishwa na AI yanapohitajika.
 
-| Kipengele                | Matumizi                                                                                                                                | Msaada wa MCP                                           |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Mwingiliano wa Mzunguko Nyingi | Wakala wa uhifadhi wa safari anaomba uthibitisho wa bei kutoka kwa mtumiaji, halafu anaomba AI ifupishe data za safari kabla ya kukamilisha muamala wa kuhifadhi. | ✅ Ulazaji kwa maingilio ya binadamu, uchanganuzi kwa maingilio ya AI |
+| Kipengele                 | Matumizi                                                                                                                                     | Usaidizi wa MCP                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Mwingiliano wa Mizunguko Mingi | Wakala wa kuweka nafasi za safari huomba mtumiaji athibitishe bei kabla ya kukamilisha shughuli ya kuweka nafasi. | ✅ Uombaji wa taarifa kwa ingizo kutoka kwa binadamu |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Mchoro 4:</strong> Mchoro huu unaonyesha jinsi mawakala wa MCP wanavyoweza kuomba maingilio ya binadamu au msaada wa AI kwa mwingiliano katikati ya utekelezaji, kusaidia mitiririko tata ya mizunguko mingi kama uthibitisho na maamuzi ya nguvu.
+<strong>Mchoro 4:</strong> Mchoro huu unaonyesha jinsi seva ya MCP inavyoweza kuomba ingizo kutoka kwa binadamu wakati wa utekelezaji; miito ya modeli inabaki kuwa jukumu la programu/mtoa huduma.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Programu Mwenyeji<br/>(Mteja MCP)
-    participant Server as Seva ya MCP<br/>(Chombo cha Wakala)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Hifadhi ndege
-    Host->>Server: Piga simu kwa wakala_safiri
+    User->>Host: Book flight
+    Host->>Server: Call travel_agent
 
-    Server->>Host: Kuomba taarifa: "Thibitisha $500?"
-    Note over Host: Mwito wa arifa (kama upo)
-    Host->>User: 💰 Thibitisha bei?
-    User->>Host: "Ndiyo"
-    Host->>Server: Imethibitishwa
+    Server->>Host: Elicitation: "Confirm $500?"
+    Note over Host: Elicitation callback (if available)
+    Host->>User: 💰 Confirm price?
+    User->>Host: "Yes"
+    Host->>Server: Confirmed
 
-    Server->>Host: Sampuli: "Fupisha data"
-    Note over Host: Mwito wa AI (kama upo)
-    Host->>Server: Ripoti muhtasari
-
-    Server->>Host: ✅ Ndege imetakiwa akili
+    Server->>Host: ✅ Flight booked
 ```
 
-## Utekelezaji wa Wakala Wanaodumu kwa Muda Mrefu Juu ya MCP - Muhtasari wa Msimbo
+## Utekelezaji wa Mawakala Wanaotekelezwa kwa Muda Mrefu kwenye MCP - Muhtasari wa Msimbo
 
-Kama sehemu ya makala hii, tunatoa [ghala la msimbo](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) linaloonyesha utekelezaji kamili wa mawakala wanaodumu kwa muda mrefu kwa kutumia MCP Python SDK na usafiri wa StreamableHTTP kwa kuendelea kwa kikao na kuratibishwa upya kwa ujumbe. Utekelezaji unaonyesha jinsi uwezo wa MCP unaweza kuunganishwa kuwezesha tabia changamano za wakala.
+Sampuli hii hutumia MCP Python SDK 2.3.0 pamoja na Streamable HTTP. Inaonyesha arifa za maendeleo na uombaji wa taarifa; seva pia inajumuisha hifadhi ya matukio iliyo kwenye kumbukumbu ili kuonyesha uchezaji upya wa matukio. Mteja shirikishi hauhifadhi vitambulisho vya vipindi wala kuendelea baada ya mchakato kuwashwa upya.
 
 Hasa, tunatekeleza seva yenye zana mbili kuu za wakala:
 
-- **Wakala wa Safari** - Anasimulia huduma ya kuhifadhi safari na uthibitisho wa bei kupitia ulazaji
-- **Wakala wa Utafiti** - Hufanya kazi za utafiti na muhtasari wa msaada wa AI kupitia uchanganuzi
+- **Wakala wa Usafiri** - Huiga huduma ya kuweka nafasi za safari yenye uthibitishaji wa bei kupitia uombaji wa taarifa
+- **Wakala wa Utafiti** - Huiga mtiririko wa kazi ya utafiti na kuripoti kuwa hauulizi vyanzo au modeli
 
-Wakala wote wawili wanaonyesha taarifa za maendeleo ya wakati halisi, uthibitisho wa mwingiliano, na uwezo kamili wa kuendelea kwa kikao.
+Zana zote mbili zinaonyesha masasisho ya maendeleo. Zana ya usafiri pia huomba uthibitisho kutoka kwa binadamu kupitia uombaji wa taarifa. Zana ya utafiti huepuka kwa makusudi sampuli iliyoanzishwa na seva; seva za uzalishaji zinapaswa kuita mtoa huduma wao wa modeli moja kwa moja.
 
-### Misingi Muhimu ya Utekelezaji
+### Dhana Muhimu za Utekelezaji
 
-Sehemu zifuatazo zinaonyesha utekelezaji wa wakala upande wa seva na usimamizi wa mwenyeji upande wa mteja kwa kila uwezo:
+Sehemu zifuatazo zinaonyesha utekelezaji wa wakala upande wa seva na ushughulikiaji wa mpangishi upande wa mteja kwa kila uwezo:
 
-#### Utoaji wa Matiririko & Taarifa za Maendeleo - Hali ya Kazi ya Wakati Halisi
+#### Utiririshaji na Masasisho ya Maendeleo - Hali ya Kazi ya Wakati Halisi
 
-Utoaji wa matiririko unawawezesha mawakala kutoa taarifa za maendeleo ya wakati halisi wakati wa kazi zinazochukua muda mrefu, kuwajulisha watumiaji kuhusu hali ya kazi na matokeo ya kati.
+Utiririshaji huwawezesha mawakala kutoa masasisho ya maendeleo ya wakati halisi wakati wa kazi zinazotekelezwa kwa muda mrefu, na kuwafahamisha watumiaji kuhusu hali ya kazi na matokeo ya kati.
 
-**Utekelezaji wa Seva (wakala anatumia taarifa za maendeleo):**
+**Utekelezaji wa Seva (wakala hutuma arifa za maendeleo):**
 
 ```python
-# Kutoka server/server.py - Wakala wa usafiri akituma taarifa za maendeleo
+# From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
-    await anyio.sleep(2)  # Kuiga kazi
+    await ctx.report_progress(i * 25, 100, step)
+    await anyio.sleep(2)  # Simulate work
+```
 
-# Mbadala: Andika ujumbe kwa taarifa za hatua kwa hatua kwa undani zaidi
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Utekelezaji wa Mteja (mpangishi hupokea masasisho ya maendeleo):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Utekelezaji wa Mteja (mwenyeji anapokea taarifa za maendeleo):**
+#### Uombaji wa Taarifa - Kuomba Ingizo la Mtumiaji
+
+Uombaji wa taarifa huwawezesha mawakala kuomba ingizo la mtumiaji wakati wa utekelezaji. Hili ni muhimu kwa uthibitisho, ufafanuzi au idhini wakati wa kazi zinazotekelezwa kwa muda mrefu.
+
+**Utekelezaji wa Seva (wakala huomba uthibitisho):**
 
 ```python
-# Kutoka client/client.py - Mteja anayeendesha arifa za wakati halisi
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
-
-# Sajili mshughulikiaji wa ujumbe wakati wa kuunda kikao
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Ulazaji - Kuomba Maingilio kutoka kwa Mtumiaji
-
-Ulazaji unamuwezesha wakala kuomba maingilio ya mtumiaji katikati ya utekelezaji. Hii ni muhimu kwa uthibitisho, ufafanuzi, au idhini wakati wa kazi zinazochukua muda mrefu.
-
-**Utekelezaji wa Seva (wakala anaomba uthibitisho):**
-
-```python
-# Kutoka server/server.py - Wakala wa usafiri akiomba uthibitisho wa bei
-elicit_result = await ctx.session.elicit(
+# From server/server.py - Travel agent requesting price confirmation
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
-    # Endelea na uhifadhi
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
-    # Ghairi uhifadhi
+if elicit_result.action == "accept":
+    # Continue with booking
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
+    # Cancel the booking
     booking_cancelled = True
 ```
 
-**Utekelezaji wa Mteja (mwenyeji anatoa kijitoa cha ulazaji):**
+**Utekelezaji wa Mteja (mpangishi hutoa mrejesho wa uombaji wa taarifa):**
 
 ```python
-# Kutoka client/client.py - Kushughulikia maombi ya uelekezi wa mteja
+# From client/client.py - Client handling elicitation requests
 async def elicitation_callback(context, params):
     console.print(f"💬 Server is asking for confirmation:")
     console.print(f"   {params.message}")
@@ -281,78 +256,27 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
-# Sajili callback unapotengeneza kikao
+# Register the callback when creating the session
 async with ClientSession(
     read_stream, write_stream,
     elicitation_callback=elicitation_callback
 ) as session:
 ```
 
-#### Uchanganuzi - Kuomba Msaada wa AI
+#### Miito ya modeli
 
-Uchanganuzi unawawezesha mawakala kuomba msaada kutoka kwa AI kwa maamuzi magumu au uzalishaji wa maudhui wakati wa utekelezaji. Hii inawezesha mitiririko mseto ya binadamu-AI.
+Zana ya utafiti katika sampuli hii ni onyesho la itifaki, si mtafiti wa AI: huiga maendeleo na kuripoti wazi kuwa haikuuliza vyanzo au modeli. Seva inapohitaji maudhui yanayozalishwa na modeli, ita mtoa huduma wake aliyesanidiwa moja kwa moja. Mwongozo wa sasa wa uhamishaji wa Agent Framework unapendekeza kutoanzisha miunganisho mipya ya sampuli ya MCP iliyoanzishwa na seva.
 
-**Utekelezaji wa Seva (wakala anaomba msaada wa AI):**
+#### Uchezaji upya wa matukio kwa kutumia hifadhi ya matukio
 
-```python
-# Kutoka server/server.py - Wakala wa utafiti akiomba muhtasari wa AI
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+Seva hupitisha `EventStore` kwa `MCPServer.streamable_http_app` ili usafirishaji uweze kucheza upya matukio yaliyohifadhiwa. `SimpleEventStore` iko kwenye kumbukumbu na hudumu kwa kipindi cha mchakato wa seva pekee. Wateja wa SDK 2.x katika sampuli hii hawahifadhi vitambulisho vya vipindi wala kuendelea baada ya mchakato wa mteja kuwashwa upya.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Utekelezaji wa Mteja (mwenyeji anatoa kijitoa cha uchanganuzi):**
+**Utekelezaji wa Hifadhi ya Matukio (seva huhifadhi hali ya kipindi):**
 
 ```python
-# Kutoka kwa client/client.py - Mteja anashughulikia maombi ya sampuli
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # Katika programu halisi, hii inaweza kuita API ya LLM
-    # Kwa madhumuni ya maonyesho, tunatoa jibu la bandia
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Sajili callback wakati wa kuunda kikao
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Uendelezaji - Kuendelea kwa Kikao Hata Baada ya Kutenganishwa
-
-Uendelezaji unahakikisha kwamba kazi za wakala zinazochukua muda mrefu zinaweza kupona matatizo ya kutenganishwa kwa mteja na kuendelea bila kitu kupotea baada ya kuunganishwa tena. Hii inatekelezwa kupitia hifadhi za matukio na tokens za kuendelezwa.
-
-**Utekelezaji wa Hifadhi ya Matukio (seva inahifadhi hali ya kikao):**
-
-```python
-# Kutoka server/event_store.py - Hifadhi rahisi ya matukio katika kumbukumbu
+# From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
         self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
@@ -378,7 +302,7 @@ class SimpleEventStore(EventStore):
         if start_index is None:
             return None
 
-        # Rudia matukio ya baadaye tu kutoka kwenye mto wa awali wa kikao.
+        # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
             if event_stream_id != stream_id:
                 continue
@@ -386,75 +310,38 @@ class SimpleEventStore(EventStore):
 
         return stream_id
 
-# Kutoka server/server.py - Kupitisha hifadhi ya matukio kwa msimamizi wa kikao
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Unda msimamizi wa kikao unaotumia hifadhi ya matukio kwa ajili ya kuendelea na kikao
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Hifadhi ya matukio inaruhusu kuendelea na kikao
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
 
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
-
-# Matumizi: Anzisha kwa kutumia hifadhi ya matukio
+# Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Metadata ya Mteja na Token ya Kuendelezwa (mteja aunganishwa tena kwa kutumia hali iliyohifadhiwa):**
+Programu pangishi inaweza kuunganisha upya na kuomba uchezaji upya ikiwa itahifadhi hali ya usafirishaji inayohitajika. Sampuli hii haitekelezi kwa makusudi uhifadhi wa hali upande wa mteja; programu za uzalishaji zinapaswa kutumia mzunguko wa sasa wa maisha wa SDK na hifadhi ya kudumu ya kazi badala ya kunakili muundo wa zamani wa faili ya tokeni.
 
-```python
-# Kutoka client/client.py - Kuendelea kwa mteja na metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Tumia tokeni ya kuendelea iliyopo kuendelea kutoka tulipoisha
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Unda callback kuhifadhi tokeni ya kuendelea inaporipotiwa
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Tuma ombi na metadata ya kuendelea
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Programu mwenyeji inatunza vitambulisho vya kikao na tokens za kuendelezwa kama vitu vya ndani, ikiruhusu kuunganishwa tena kwa vikao vilivyo hai bila kupoteza maendeleo au hali.
-
-### Muundo wa Msimbo
+### Mpangilio wa Msimbo
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Mchoro 5:</strong> Usanifu wa mfumo wa wakala unaotegemea MCP
+<strong>Mchoro 5:</strong> Usanifu wa mfumo wa wakala unaotumia MCP
 </div>
 
 ```mermaid
 graph LR
-    User([Mtumiaji]) -->|"Kazi"| Host["Mwenyeji<br/>(MCP Mteja)"]
-    Host -->|orodha ya zana| Server[MCP Seva]
-    Server -->|Inaonyesha| AgentsTools[Wakala kama Zana]
-    AgentsTools -->|Kazi| AgentA[Wakala wa Safari]
-    AgentsTools -->|Kazi| AgentB[Wakala wa Utafiti]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Hufuatilia| StateUpdates[Maendeleo & Sasisho za Hali]
-    Server -->|Huchapisha| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
@@ -463,64 +350,66 @@ graph LR
 
 **Faili Muhimu:**
 
-- **`server/server.py`** - Seva ya MCP inayoweza kuendelezwa na mawakala wa safari na utafiti wanaoonyesha ulazaji, uchanganuzi, na taarifa za maendeleo
-- **`client/client.py`** - Programu mwenyeji yenye mwingiliano na msaada wa kuendelezwa kwa kikao, mashughuri ya kijitoa, na usimamizi wa tokens
-- **`server/event_store.py`** - Utekelezaji wa hifadhi ya matukio unaowezesha kuendelezwa kwa kikao na kuratibishwa upya kwa ujumbe
+- **`server/server.py`** - Seva ya MCP yenye uthibitisho wa usafiri, utafiti ulioigwa, masasisho ya maendeleo, na hifadhi ya hiari ya matukio
+- **`client/client.py`** - Mteja shirikishi wa MCP SDK 2.x mwenye API za sasa za Streamable HTTP, maendeleo na uombaji wa taarifa
+- **`client/long_running_client.py`** - Onyesho lisilo shirikishi la arifa za maendeleo
+- **`server/event_store.py`** - Utekelezaji wa hifadhi ya matukio ya kumbukumbu na SQLite
 
-## Kupanua kwa Mawasiliano ya Wakala Wengi kwenye MCP
+## Kupanua hadi Mawasiliano ya Mawakala Wengi kwenye MCP
 
-Utekelezaji uliotajwa unaweza kupanuliwa kwa mifumo ya mawakala wengi kwa kuboresha akili na wigo wa programu mwenyeji:
+Utekelezaji ulio hapo juu unaweza kupanuliwa hadi mifumo ya mawakala wengi kwa kuimarisha akili na wigo wa programu pangishi:
 
-- **Ugawaji wa Kazi kwa Akili**: Mwenyeji anachambua maombi magumu na kuyaiga kuwa kazi ndogo ndogo kwa mawakala mbalimbali maalum
-- **Uongozi wa Seva Nyingi**: Mwenyeji anatunza muunganisho kwa seva nyingi za MCP, kila moja ikiwasilisha uwezo tofauti wa wakala
-- **Usimamizi wa Hali ya Kazi**: Mwenyeji anafuatilia maendeleo katika kazi za wakala wengi zinazoendelea kwa wakati mmoja, akishughulikia utegemezi na mfululizo
-- **Uvumilivu na Jaribio Jipya**: Mwenyeji anasimamia kushindwa, kutekeleza mantiki ya jaribio jipya, na kupeleka tena kazi pale mawakala wanapokosa kupatikana
-- **Muunganiko wa Matokeo**: Mwenyeji anakusanya mazao kutoka kwa mawakala wengi na kuyakusanya kuwa matokeo ya mwisho yaliyoeleweka
+- **Mgawanyo Akili wa Kazi**: Mpangishi huchanganua maombi changamano ya mtumiaji na kuyagawanya katika kazi ndogo kwa mawakala maalumu tofauti
+- **Uratibu wa Seva Nyingi**: Mpangishi hudumisha miunganisho kwa seva nyingi za MCP, kila moja ikifichua uwezo tofauti wa mawakala
+- **Usimamizi wa Hali ya Kazi**: Mpangishi hufuatilia maendeleo katika kazi nyingi za wakala zinazoendeshwa sambamba, na kushughulikia vitegemezi na mpangilio
+- **Ustahimilivu na Majaribio Upya**: Mpangishi hudhibiti hitilafu, hutekeleza mantiki ya kujaribu tena, na kuelekeza upya kazi mawakala wanapokosekana
+- **Uchanganuzi wa Matokeo**: Mpangishi huunganisha matokeo kutoka kwa mawakala wengi kuwa matokeo ya mwisho yaliyo thabiti
 
-Mwenyeji hubadilika kutoka mteja rahisi hadi mpangiliaji mwerevu, akiratibu uwezo wa wakala waliogeuzwa wakati wote akidumisha msingi huo huo wa itifaki ya MCP.
+Mpangishi hubadilika kutoka kwa mteja rahisi na kuwa mratibu mahiri, akiratibu uwezo wa mawakala wanaosambazwa huku akidumisha msingi uleule wa itifaki ya MCP.
 
 ## Hitimisho
 
-Uwezo ulioboreshwa wa MCP - taarifa za rasilimali, ulazaji/uchanganuzi, mitiririko inayoweza kuendelezwa, na rasilimali za kudumu - vinawezesha mwingiliano tata wa wakala kwa wakala huku vikidumisha urahisi wa itifaki.
+Zana za MCP zinaweza kufichua maendeleo na kuomba ingizo la mtumiaji bila kuchukua majukumu ya mpangishi kuhusu mtoa huduma wa modeli. Weka hali ya mteja/seva wazi, na utumie hifadhi ya kudumu wakati kazi inapaswa kuendelea baada ya michakato kuwashwa upya.
 
-## Kuanzisha
+## Kuanza
 
-Tayari kuanza kujenga mfumo wako wa agent2agent? Fuata hatua hizi:
+Uko tayari kujenga mfumo wako wa agent2agent? Fuata hatua hizi:
 
 ### 1. Endesha Onyesho
 
 ```bash
-# Anzisha seva na hifadhi ya matukio kwa ajili ya kuendelea
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
-# Katika terminali nyingine, endesha mteja wa mwingiliano
+# In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**Amri zilizopatikana katika hali ya mwingiliano:**
+**Amri zinazopatikana katika hali shirikishi:**
 
-- `travel_agent` - Kagua usafiri na uthibitisho wa bei kupitia ulazaji
-- `research_agent` - Fanya tafiti na muhtasari wa msaada wa AI kupitia uchanganuzi
-- `list` - Onyesha zana zote zilizopo
-- `clean-tokens` - Futa tokens za kuendelezwa
-- `help` - Onyesha msaada wa amri kwa undani
-- `quit` - Toka kwa mteja
+- `travel_agent` - Weka nafasi ya safari kwa uthibitisho wa bei kupitia uombaji wa taarifa
+- `research_agent` - Iga mtiririko wa kazi ya utafiti (hakuna vyanzo au modeli vinavyoulizwa)
+- `list` - Onyesha zana zote zinazopatikana
+- `help` - Onyesha usaidizi wa kina wa amri
+- `quit` - Ondoka kwenye mteja
 
-### 2. Jaribu Uwezo wa Kuendelezwa
+Endesha onyesho fupi la maendeleo kwenye kituo kingine kwa:
 
-- Anza wakala anayefanya kazi kwa muda mrefu (mfano, `travel_agent`)
-- Katiza mteja wakati wa utekelezaji (Ctrl+C)
-- Washa upya mteja - utaendelea moja kwa moja kutoka pa ulipoacha
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Chunguza na Panua
+Hifadhi ya matukio iliyo kwenye kumbukumbu hupotea seva inaposimama. Sampuli hii haiendelei na mteja baada ya mchakato kuwashwa upya.
 
-- **Chunguza mifano**: Angalia hii [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Jiunge na jamii**: Shiriki mijadala ya MCP kwenye GitHub
-- **Jaribu**: Anza na kazi rahisi inayochukua muda mrefu kisha ongeza polepole kufuatilia matiririko, kuendelezwa, na uratibu wa mawakala wengi
+### 2. Chunguza na Panua
 
-Hii inaonyesha jinsi MCP inavyowezesha tabia za wakala werevu huku ikidumisha urahisi wa zana
+- **Chunguza mifano**: Tazama [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Jiunge na jumuiya**: Shiriki katika mijadala ya MCP kwenye GitHub
+- **Fanya majaribio**: Anza na zana rahisi na uongeze arifa za maendeleo, uombaji wa taarifa, na uratibu wa mawakala wengi
 
-Kwa ujumla, itifaki ya MCP inaendelea kwa haraka; msomaji anahimizwa kupitia tovuti rasmi ya hati kwa masasisho ya hivi karibuni - https://modelcontextprotocol.io/introduction
+Hii inaonyesha jinsi MCP inavyowezesha tabia za mawakala wenye akili huku ikidumisha urahisi unaotegemea zana.
+
+Kwa ujumla, vipimo vya itifaki ya MCP vinabadilika kwa kasi; msomaji anahimizwa kupitia tovuti rasmi ya nyaraka ili kupata masasisho ya hivi karibuni zaidi - https://modelcontextprotocol.io/introduction
 
 ---
 
