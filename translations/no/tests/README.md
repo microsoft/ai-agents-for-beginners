@@ -1,69 +1,71 @@
-# Agent Røyktester
+# Røyketester for agenter
 
-Denne mappen inneholder **røyktestkataloger** for agentene du bygger i kurset.
-En røyktest er en billig, rask sjekk for at en **utplassert Microsoft Foundry-hostet
-agent** er tilgjengelig, responderer og følger sine mest grunnleggende prompt
-forventninger. Det er en første port — ikke en erstatning for hele evaluerings-
-prosessen du lærer i [Leksjon 10](../10-ai-agents-production/README.md) og
-[Leksjon 16](../16-deploying-scalable-agents/README.md).
+Denne mappen inneholder **røyketestkataloger** for agentene du bygger i kurset.
+En røyketest er en enkel og rask kontroll av at en **utrullet Microsoft Foundry-vertet
+agent** er tilgjengelig, svarer og følger de mest grunnleggende forventningene til
+instruksjoner. Den er en første kontroll — ikke en erstatning for den fullstendige evaluerings-
+pipelinen du lærer om i [leksjon 10](../10-ai-agents-production/README.md) og
+[leksjon 16](../16-deploying-scalable-agents/README.md).
 
-Katalogene brukes av [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action via [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-arbeidsflyten.
+Katalogene brukes av GitHub-handlingen [AI-røyketest](https://github.com/marketplace/actions/ai-smoke-test)
+via arbeidsflyten [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
 
-## Hvordan kjøre
 
-1. **Distribuer leksjonens agent** til Microsoft Foundry som en hostet agent (se
-   Leksjon 16 for distribusjonsarbeidsflyt). Merk deg **agentnavnet** og ditt
-   **Foundry-prosjektendepunkt**.
-2. Legg til disse repositoryhemmelighetene (Innstillinger → Hemmeligheter og variabler → Actions):
+## Slik kjører du
+
+1. **Distribuer agenten fra leksjonen** til Microsoft Foundry som en vertet agent (se
+   leksjon 16 for distribusjonsarbeidsflyten). Noter deg **agentnavnet** og
+   **Foundry-prosjektendepunktet** ditt.
+2. Legg til disse hemmelighetene i repositoriet (Settings → Secrets and variables → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. Den fødererte
-   identiteten trenger rollen **Azure AI User** i **Foundry prosjektomfang**.
-3. Fra **Actions**-fanen, kjør **Smoke-test hosted agents** og velg
-   `tests_file` for leksjonen, og legg inn det matchende `agent_name` og
+   identiteten kaller bare den utrullede agenten; tilordne **Foundry Agent Consumer**
+   på agentomfang, eller på prosjektomfang hvis den tester flere agenter. Den trenger ikke
+   utviklerens **Foundry User**-rolle. Se [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Kjør **Røyketest av vertede agenter** fra fanen **Actions**, og velg
+   `tests_file` for leksjonen. Oppgi deretter tilhørende `agent_name` og
    `project_endpoint`.
 
 ## Katalog → leksjon → agentnavn
 
-| Katalog | Leksjon | Distribuer agent som |
-|---------|--------|---------------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Intro til AI-agenter](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| Katalog | Leksjon | Distribuer agenten som |
+|---------|--------|-----------------|
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Introduksjon til AI-agenter](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Bruk av verktøy](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Distribuere skalerbare agenter](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentisk RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Distribusjon av skalerbare agenter](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Hvilke leksjoner har røyktester?
+## Hvilke leksjoner har røyketester?
 
-Røyktester gjelder for leksjoner hvor du **distribuerer en agent** hvor tekstsvar
-kan påberopes mot kjent innhold. Leksjoner som er konseptuelle, kun kjører lokalt,
-eller produserer ikke-deterministisk kreativt innhold er bevisst ekskludert:
+Røyketester brukes for leksjoner der du **distribuerer en agent** med tekstsvar som kan
+kontrolleres mot kjent innhold. Leksjoner som er konseptuelle, bare kjøres lokalt
+eller gir ikke-deterministiske, kreative resultater, er bevisst utelatt:
 
-- **Leksjon 17 (Opprette lokale AI-agenter)** kjører helt på din arbeidsstasjon med
+- **Leksjon 17 (Oppretting av lokale AI-agenter)** kjøres utelukkende på arbeidsstasjonen din med
   Foundry Local og eksponerer **ikke** et Foundry Responses-endepunkt, så denne
-  handlingen gjelder ikke. Valider den ved å kjøre notebooken lokalt.
-- Designmønster- og teorileksjoner (02, 03, 06, 07, 09, 12) leverer ikke en eneste
-  distribuerbar agent for røyktesting.
+  handlingen gjelder ikke. Valider den ved å kjøre notatblokken lokalt.
+- Leksjoner om designmønstre og teori (02, 03, 06, 07, 09, 12) leveres ikke med én enkelt
+  agent som kan distribueres og røyketestes.
 
-## Katalogskjema (rask referanse)
+## Katalogskjema (hurtigreferanse)
 
-Hver katalog er et JSON-dokument med et øverste nivå `tests` array. Hver oppføring POSTer
-ett prompt og påberoper svaret:
+Hver katalog er et JSON-dokument med en `tests`-matrise på øverste nivå. Hver oppføring sender
+én instruksjon og kontrollerer svaret:
 
 | Felt | Betydning |
-|-------|----------|
-| `id` | Unik stegidentifikator skrevet i loggen. |
-| `description` | Menneskelesbar hensikt. |
-| `prompt` | Meldingen sendt til agenten. |
-| `assertions.status` | Forventet HTTP-status (standard 200). |
-| `assertions.contains_any` | Passer hvis svaret inneholder noen av disse delstrengene. |
-| `assertions.contains_all` | Passer hvis svaret inneholder alle delstrenger. |
-| `assertions.contains_none` | Passer hvis svaret ikke inneholder noen av disse delstrengene. |
-| `save_response_id_as` | Lagre svar-id for et senere flertrinns-trinn. |
-| `use_previous_response_id` | Send denne turen lenket til en lagret svar-id. |
+|-------|---------|
+| `id` | Unik trinnidentifikator som vises i loggen. |
+| `description` | Formål beskrevet i klartekst. |
+| `prompt` | Meldingen som sendes til agenten. |
+| `assertions.status` | Forventet HTTP-status (standardverdi 200). |
+| `assertions.contains_any` | Bestått hvis svaret inneholder en av disse delstrengene. |
+| `assertions.contains_all` | Bestått hvis svaret inneholder alle delstrengene. |
+| `assertions.contains_none` | Bestått hvis svaret ikke inneholder noen av disse delstrengene. |
+| `save_response_id_as` | Lagre svar-ID-en for et senere trinn med flere turer. |
+| `use_previous_response_id` | Send denne turen i en kjede med en lagret svar-ID. |
 
-Påberopelser er ikke-sakssensitive delstrengsjekker. Se
-[handlingsdokumentasjonen](https://github.com/marketplace/actions/ai-smoke-test) for
-fullt skjema, inkludert Foundry-administrerte samtaleressurser.
+Kontroller av delstrenger skiller ikke mellom store og små bokstaver. Se
+[dokumentasjonen for handlingen](https://github.com/marketplace/actions/ai-smoke-test) for
+hele skjemaet, inkludert samtaleressurser som administreres av Foundry.
 
 ---
 

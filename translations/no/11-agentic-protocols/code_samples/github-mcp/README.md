@@ -1,23 +1,35 @@
-# Github MCP Server Eksempel
+# Eksempel på Github MCP Server
 
 ## Beskrivelse
 
-Dette var en demo laget for AI Agents Hackathon arrangert gjennom Microsoft Reactor.
+Dette var en demo laget for AI Agents Hackathon, arrangert gjennom Microsoft Reactor.
 
-Verktøyet brukes til å anbefale hackathon-prosjekter basert på en brukers Github-repositorier.  
-Dette gjøres ved:
+Verktøyene brukes til å anbefale hackathon-prosjekter basert på en brukers Github-repoer.
+Dette gjøres ved å:
 
-1. **Github Agent** - Bruke Github MCP Server til å hente repositorier og informasjon om disse repositoriene.  
-2. **Hackathon Agent** - Tar dataene fra Github Agent og kommer opp med kreative hackathon-prosjektideer basert på prosjektene, språkene brukt av brukeren og prosjektspesifikasjonene for AI Agents hackathon.  
-3. **Events Agent** - Basert på hackathon-agentens forslag, vil events-agenten anbefale relevante arrangementer fra AI Agent Hackathon-serien.  
+1. **Github-agent** - Bruker Github MCP Server til å hente repoer og informasjon om dem.
+2. **Hackathon-agent** - Henter dataene fra Github-agenten og utarbeider kreative ideer til hackathon-prosjekter basert på prosjektene, språkene brukeren benytter og prosjektsporene for AI Agents Hackathon.
+3. **Arrangementsagent** - Basert på hackathon-agentens forslag anbefaler arrangementsagenten relevante arrangementer fra AI Agent Hackathon-serien.
+## Kjøre koden 
 
-## Kjøre koden
+### Installere avhengigheter
+
+Dette valgfrie Chainlit-grensesnittet bruker Chainlits innebygde MCP-integrasjon. Chainlit
+2.12.0 krever for øyeblikket `mcp<2`, mens de andre MCP-eksemplene i kurset bruker
+MCP SDK 2.3.0. Kjør denne demoen i sitt eget virtuelle miljø:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ### Miljøvariabler
 
 Denne demoen bruker Microsoft Agent Framework, Azure OpenAI Service, Github MCP Server og Azure AI Search.
 
-Sørg for at du har riktige miljøvariabler satt for å bruke disse verktøyene:
+Sørg for at du har angitt de riktige miljøvariablene for å bruke disse verktøyene:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -26,48 +38,45 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
+## Kjøre Chainlit-serveren
 
-## Kjøre Chainlit Server
+For å koble til MCP-serveren bruker denne demoen Chainlit som chatgrensesnitt. 
 
-For å koble til MCP-serveren, bruker denne demoen Chainlit som en chatte-grensesnitt.
-
-For å kjøre serveren, bruk følgende kommando i terminalen:
+Kjør følgende kommando i terminalen for å starte serveren:
 
 ```bash
 chainlit run app.py -w
 ```
 
+Dette skal starte Chainlit-serveren på `localhost:8000` og fylle Azure AI Search-indeksen med innholdet i `event-descriptions.md`. 
 
-Dette skal starte Chainlit-serveren din på `localhost:8000` og samtidig fylle Azure AI Search-indeksen din med innholdet fra `event-descriptions.md`.
+## Koble til MCP-serveren
 
-## Koble til MCP Server
+For å koble til Github MCP Server velger du «plugg»-ikonet under chatfeltet «Skriv meldingen din her..»:
 
-For å koble til Github MCP Server, velg "plug"-ikonet under chatteboksen med teksten "Type your message here..":
+![MCP-tilkobling](../../../../../translated_images/no/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-![MCP Connect](../../../../../translated_images/no/mcp-chainlit-1.7ed66d648e3cfb28.webp)
-
-Derfra kan du klikke på "Connect an MCP" for å legge til kommandoen for å koble til Github MCP Server:
+Derfra kan du klikke på «Connect an MCP» for å legge til kommandoen som kobler til Github MCP Server:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
+Erstatt «[YOUR PERSONAL ACCESS TOKEN]» med ditt faktiske Personal Access Token. 
 
-Bytt ut "[YOUR PERSONAL ACCESS TOKEN]" med din faktiske Personal Access Token.
+Etter tilkoblingen skal du se et (1) ved siden av pluggikonet som bekreftelse på at du er tilkoblet. Hvis ikke, kan du prøve å starte chainlit-serveren på nytt med `chainlit run app.py -w`.
 
-Etter tilkobling skal du se en (1) ved siden av plug-ikonet for å bekrefte at det er koblet til. Hvis ikke, prøv å starte chainlit-serveren på nytt med `chainlit run app.py -w`.
+## Bruke demoen 
 
-## Bruke demoen
+For å starte agentarbeidsflyten som anbefaler hackathon-prosjekter, kan du skrive en melding som: 
 
-For å starte agent-arbeidsflyten for å anbefale hackathon-prosjekter, kan du skrive en melding som:
+«Anbefal hackathon-prosjekter for Github-brukeren koreyspace»
 
-"Recommend hackathon projects for the Github user koreyspace"
-
-Router Agent vil analysere forespørselen din og bestemme hvilken kombinasjon av agenter (GitHub, Hackathon og Events) som er best egnet til å håndtere etterspørselen. Agentene samarbeider for å gi omfattende anbefalinger basert på analyse av GitHub-repositorier, prosjektideer og relevante teknologiske arrangementer.
+Ruteragenten analyserer forespørselen din og avgjør hvilken kombinasjon av agenter (GitHub, Hackathon og arrangementer) som passer best til å håndtere den. Agentene samarbeider for å gi omfattende anbefalinger basert på analyse av GitHub-repoer, idéutvikling for prosjekter og relevante teknologiar­rangementer.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfraskrivelse**:
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på det opprinnelige språket skal anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,30 +2,30 @@
 
 ## Projektin yleiskatsaus
 
-Tämä repositorio sisältää "AI Agents for Beginners" -oppimateriaalin, joka on kattava koulutuskokonaisuus, joka opettaa kaiken tarvittavan AI-agenttien rakentamiseen. Kurssi koostuu 18 oppitunnista (numeroitu 00-18), jotka kattavat perusteet, suunnittelumallit, kehykset, tuotantoon vienti, paikalliset/laitteella toimivat agentit ja AI-agenttien turvallisuuden.
+Tämä repositorio sisältää kurssin "AI-agentit aloittelijoille" – kattavan koulutuskurssin, joka opettaa kaiken AI-agenttien rakentamiseen tarvittavan. Kurssi koostuu 18 oppitunnista (numerot 00–18), jotka käsittelevät perusteita, suunnittelumalleja, viitekehyksiä, tuotantoon käyttöönottoa, paikallisia/laitteessa toimivia agentteja sekä AI-agenttien tietoturvaa.
 
 **Keskeiset teknologiat:**
 - Python 3.12+
-- Jupyter-muistiinpanot vuorovaikutteiseen oppimiseen
-- AI-kehykset: Microsoft Agent Framework (MAF)
-- Azure AI -palvelut: Microsoft Foundry, Microsoft Foundry Agent Service V2
+- Jupyter Notebookit vuorovaikutteiseen oppimiseen
+- AI-viitekehykset: Microsoft Agent Framework (MAF)
+- Pilvialusta: Microsoft Foundry ja Microsoft Foundry Agent Service
 
 **Arkkitehtuuri:**
-- Oppituntipohjainen rakenne (00-18-kansiot)
-- Jokainen oppitunti sisältää: README-dokumentaation, koodiesimerkkejä (Jupyter-muistiinpanot) ja kuvia
-- Monikielinen tuki automaattisen käännösjärjestelmän kautta
-- Yksi Python-muistiinpano per oppitunti käyttäen Microsoft Agent Frameworkia
+- Oppitunteihin perustuva rakenne (hakemistot 00–18)
+- Kukin oppitunti sisältää: README-dokumentaation, koodiesimerkkejä (Jupyter Notebookit) ja kuvia
+- Monikielinen tuki automatisoidun käännösjärjestelmän avulla
+- Python-notebookeja eri oppitunneilla. Pilviesimerkeissä käytetään pääasiassa Microsoft Agent Frameworkia, mutta mukana on myös palveluntarjoajakohtaisia ja paikallisen ajonaikaisen ympäristön poikkeuksia
 
 ## Asennuskomennot
 
-### Esivaatimukset
+### Edellytykset
 - Python 3.12 tai uudempi
-- Azure-tilaus (Microsoft Foundrylle)
-- Azure CLI asennettuna ja autentikoituna (`az login`)
+- Azure-tilaus (Microsoft Foundryta varten)
+- Azure CLI asennettuna ja todennettuna (`az login`)
 
-### Alkutoimet
+### Alkuasennus
 
-1. **Kloonaa tai tee fork repositoriosta:**
+1. **Kloonaa tai haarauta repositorio:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
    # OR
@@ -44,52 +44,53 @@ Tämä repositorio sisältää "AI Agents for Beginners" -oppimateriaalin, joka 
    pip install -r requirements.txt
    ```
 
-4. **Aseta ympäristömuuttujat:**
+4. **Määritä ympäristömuuttujat:**
    ```bash
    cp .env.example .env
-   # Edit .env with your API keys and endpoints
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Vaaditut ympäristömuuttujat
+### Pakolliset ympäristömuuttujat
 
-Microsoft Foundrylle (vaadittu):
+**Microsoft Foundryta** varten (pakollinen):
 - `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry -projektin päätepiste
 - `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Mallin käyttöönoton nimi (esim. gpt-5-mini)
 
-Azure AI Searchille (Oppitunti 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search -päätepiste
-- `AZURE_SEARCH_API_KEY` - Azure AI Search API-avain
+**Oppitunnin 16 valinnaista hakuintegraatiota** varten:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ:n (Azure AI Search) palvelun päätepiste
+- `AZURE_SEARCH_API_KEY` - Kyselyavain olemassa olevalle indeksille. Oppitunnin 05 Python-notebook käyttää muistissa olevaa dataa.
 
-Autentikointi: Suorita `az login` ennen muistiinpanojen ajamista (käyttää `AzureCliCredential`).
+Todentaminen: Suorita `az login` ennen notebookien suorittamista (käyttää kohdetta `AzureCliCredential`).
 
-## Kehitysprosessi
+## Kehitystyönkulku
 
-### Jupyter-muistiinpanojen suorittaminen
+### Jupyter Notebookien suorittaminen
 
-Jokainen oppitunti sisältää useita Jupyter-muistiinpanoja eri kehyksille:
+Kukin oppitunti sisältää useita Jupyter Notebookeja eri viitekehyksiä varten:
 
 1. **Käynnistä Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Siirry oppituntikansioon** (esim. `01-intro-to-ai-agents/code_samples/`)
+2. **Siirry oppitunnin hakemistoon** (esim. `01-intro-to-ai-agents/code_samples/`)
 
-3. **Avaa ja suorita muistiinpanot:**
-   - `*-python-agent-framework.ipynb` - Käyttäen Microsoft Agent Frameworkia (Python)
-   - `*-dotnet-agent-framework.ipynb` - Käyttäen Microsoft Agent Frameworkia (.NET)
+3. **Avaa ja suorita notebookit:**
+   - `*-python-agent-framework.ipynb` - Microsoft Agent Frameworkin käyttö (Python)
+   - `*-dotnet-agent-framework.ipynb` - Microsoft Agent Frameworkin käyttö (.NET)
 
-### Työskentely Microsoft Agent Frameworkin kanssa
+### Microsoft Agent Frameworkin käyttäminen
 
-Microsoft Agent Framework + Microsoft Foundry:
-- Vaatii Azure-tilauksen
-- Käyttää `FoundryChatClient` Agent Service V2:lle (agentit näkyvissä Foundry-portaalissa)
-- Tuotantovalmius sisäänrakennetulla havaittavuudella
-- Tiedostokuvio: `*-python-agent-framework.ipynb`
+**Microsoft Agent Framework + Microsoft Foundry:**
+- Edellyttää Azure-tilausta
+- Käyttää kohdetta `FoundryChatClient` projektin Responses APIa varten; `as_agent()` luo prosessin sisäisen agentin, ei portaalin resurssia.
+- Tuotantokäyttöön valmis, sisäänrakennettu havainnoitavuus
+- Tiedostomalli: `*-python-agent-framework.ipynb`
 
 ## Testausohjeet
 
-Tämä on opetuksellinen repositorio, joka sisältää esimerkkikoodia, ei tuotantokoodia automaattisilla testeillä. Varmistaaksesi asennuksesi ja muutokset:
+Tämä on koulutusrepositorio, joka sisältää esimerkkikoodia automaattisesti testatun tuotantokoodin sijaan. Voit tarkistaa asennuksen ja muutokset seuraavasti:
 
 ### Manuaalinen testaus
 
@@ -99,44 +100,44 @@ Tämä on opetuksellinen repositorio, joka sisältää esimerkkikoodia, ei tuota
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Testaa muistiinpanojen suoritus:**
+2. **Testaa notebookien suoritus:**
    ```bash
    # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **Varmista ympäristömuuttujat:**
+3. **Tarkista ympäristömuuttujat:**
    ```bash
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Yksittäisten muistiinpanojen suorittaminen
+### Yksittäisten notebookien suorittaminen
 
-Avaa muistiinpanot Jupyterissa ja suorita solut peräkkäin. Jokainen muistiinpano on itsenäinen ja sisältää:
-- Tuontilauseet
-- Konfiguraation lataamisen
-- Esimerkkitoimintojen toteutukset
+Avaa notebookit Jupyterissa ja suorita solut järjestyksessä. Kukin notebook on itsenäinen ja sisältää:
+- Import-lauseet
+- Kokoonpanon lataamisen
+- Esimerkkejä agenttien toteutuksista
 - Odotetut tulosteet markdown-soluissa
 
-### Räkätestaus käyttöön otetuilla agenteilla
+### Käyttöönotettujen agenttien savutestaus
 
-Oppitunneilla, joissa agentti on käyttöön otettu Microsoft Foundryn isännöimänä agenttina (01, 04, 05, 16), repositorio sisältää räkätestauskatalogit `tests/`-kansiossa, joita suorittaa `.github/workflows/smoke-test.yml`-työnkulku AI Smoke Test -toiminnon ([AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)) avulla. Nämä ovat kevyitä julkaisuportteja (onko agenttiin yhteys ja noudattaako se peruskehotemalleja?), jotka täydentävät arviointiputkea oppitunneilla 10 ja 16. Katso [tests/README.md](./tests/README.md) katalogin, oppitunnin ja agentin välinen vastaavuus. Oppitunti 17 ajetaan paikallisesti Foundry Localin kanssa eikä sillä ole isännöityä päätepistettä, joten sitä validoidaan suorittamalla sen muistiinpano suoraan.
+Oppitunneilla, joilla agentti otetaan käyttöön Microsoft Foundryn isännöimänä agenttina (01, 04, 05, 16), repositoriossa on savutestiluetteloita kohteessa `tests/`. `.github/workflows/smoke-test.yml`-työnkulku suorittaa ne [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) -toiminnon avulla. Ne ovat kevyt käyttöönoton jälkeinen tarkistus (onko agentti tavoitettavissa ja noudattaako se kehotteiden perusodotuksia?), joka täydentää oppituntien 10 ja 16 arviointiputkea. Katso tiedostosta [tests/README.md](./tests/README.md) luettelon, oppitunnin ja agentin vastaavuudet. Oppitunti 17 toimii paikallisesti Foundry Localilla, eikä sillä ole isännöityä päätepistettä, joten sen toimivuus tarkistetaan suorittamalla sen notebook suoraan.
 
 ## Koodityyli
 
 ### Python-käytännöt
 
-- Python-versio: 3.12+
-- Koodityyli: Noudata tavallisia Python PEP 8 -käytäntöjä
-- Muistiinpanot: Käytä selkeitä markdown-soluja konseptien selittämiseen
-- Tuodut kirjastot: Ryhmittele standardikirjasto, kolmannen osapuolen ja paikalliset tuonnit
+- **Python-versio**: 3.12+
+- **Koodityyli**: Noudata Pythonin vakiomuotoisia PEP 8 -käytäntöjä
+- **Notebookit**: Selitä käsitteet selkeillä markdown-soluilla
+- **Importit**: Ryhmittele standardikirjaston, kolmannen osapuolen ja paikalliset importit
 
-### Jupyter-muistiinpanojen käytännöt
+### Jupyter Notebook -käytännöt
 
-- Sisällytä kuvailevia markdown-soluja ennen koodisoluja
-- Lisää lähtöesimerkkejä muistiinpanoihin viitteeksi
-- Käytä selkeitä muuttujien nimiä, jotka vastaavat oppitunnin käsitteitä
-- Pidä muistiinpanojen suoritusjärjestys lineaarisena (solu 1 → 2 → 3...)
+- Lisää koodisoluja ennen kuvaavia markdown-soluja
+- Lisää notebookeihin tulostusesimerkkejä viitteeksi
+- Käytä selkeitä muuttujanimiä, jotka vastaavat oppitunnin käsitteitä
+- Pidä notebookin suoritusjärjestys lineaarisena (solu 1 → 2 → 3...)
 
 ### Tiedostojen järjestely
 
@@ -150,49 +151,49 @@ Oppitunneilla, joissa agentti on käyttöön otettu Microsoft Foundryn isännöi
     └── *.png
 ```
 
-## Kääntäminen ja käyttöönotto
+## Koonti ja käyttöönotto
 
-### Dokumentaation rakentaminen
+### Dokumentaation luominen
 
-Tämä repositorio käyttää Markdown-muotoa dokumentaatiossa:
-- README.md -tiedostot kussakin oppituntikansiossa
-- Pää-README.md repositorion juuressa
-- Automaattinen käännösjärjestelmä GitHub Actionsin kautta
+Tässä repositoriossa dokumentaatio kirjoitetaan Markdown-muodossa:
+- README.md-tiedostot kunkin oppitunnin kansiossa
+- README.md-tiedosto repositorion juuressa
+- Automatisoitu käännösjärjestelmä GitHub Actionsin kautta
 
 ### CI/CD-putki
 
-Sijaitsee `.github/workflows/`-kansiossa:
+Sijainti: `.github/workflows/`:
 
 1. **co-op-translator.yml** - Automaattinen käännös yli 50 kielelle
-2. **welcome-issue.yml** - Tervehtii uusia issueiden tekijöitä
-3. **welcome-pr.yml** - Tervehtii uusia pull request -tekijöitä
+2. **welcome-issue.yml** - Tervetulotoivotus uusille ongelmailmoituksen tekijöille
+3. **welcome-pr.yml** - Tervetulotoivotus uusille pull request -osallistujille
 
 ### Käyttöönotto
 
-Tämä on opetuksellinen repositorio - ei käyttöönottoprosessia. Käyttäjät:
-1. Forkkaa tai kloonaa repositorio
-2. Aja muistiinpanot paikallisesti tai GitHub Codespacesissa
-3. Opiskele muokkaamalla ja kokeilemalla esimerkkejä
+Tämä on koulutusrepositorio – käyttöönottoa ei ole. Käyttäjät:
+1. Haarauttavat tai kloonaavat repositorion
+2. Suorittavat notebookit paikallisesti tai GitHub Codespacesissa
+3. Oppivat muokkaamalla ja kokeilemalla esimerkkejä
 
 ## Pull request -ohjeet
 
 ### Ennen lähettämistä
 
-1. **Testaa muutokset:**
-   - Suorita vaikutusalueen muistiinpanot kokonaan
-   - Tarkista, että kaikki solut suorittuvat ilman virheitä
-   - Varmista, että tulosteet ovat sopivia
+1. **Testaa muutoksesi:**
+   - Suorita kokonaan kaikki muutosten kohteena olevat notebookit
+   - Varmista, että kaikki solut suoritetaan virheittä
+   - Tarkista, että tulosteet ovat asianmukaisia
 
 2. **Dokumentaation päivitykset:**
    - Päivitä README.md, jos lisäät uusia käsitteitä
-   - Lisää kommentteja muistiinpanoihin monimutkaisesta koodista
+   - Lisää notebookeihin kommentteja monimutkaisesta koodista
    - Varmista, että markdown-solut selittävät tarkoituksen
 
 3. **Tiedostomuutokset:**
-   - Vältä `.env`-tiedostojen commitoimista (käytä `.env.example`)
-   - Älä commitoi `venv/` tai `__pycache__/` -kansioita
-   - Säilytä muistiinpanojen tulosteet, kun ne havainnollistavat käsitteitä
-   - Poista väliaikaiset tiedostot ja varakopiot (`*-backup.ipynb`)
+   - Vältä `.env`-tiedostojen committaamista (käytä kohdetta `.env.example`)
+   - Älä committaa hakemistoja `venv/` tai `__pycache__/`
+   - Säilytä notebookien tulosteet, kun ne havainnollistavat käsitteitä
+   - Poista väliaikaistiedostot ja varmuuskopio-notebookit (`*-backup.ipynb`)
 
 ### PR-otsikon muoto
 
@@ -202,113 +203,115 @@ Käytä kuvaavia otsikoita:
 - `[Update] Improve code sample in lesson-XX`
 - `[Docs] Update setup instructions`
 
-### Vaaditut tarkastukset
+### Vaaditut tarkistukset
 
-- Muistiinpanojen tulee suorittua ilman virheitä
-- README-tiedostojen tulee olla selkeitä ja tarkkoja
-- Noudata olemassa olevia koodimalleja repositoriossa
-- Säilytä yhtenäisyys muiden oppituntien kanssa
+- Notebookien tulee suorittua virheittä
+- README-tiedostojen tulee olla selkeitä ja paikkansapitäviä
+- Noudata repositoriossa käytössä olevia koodikäytäntöjä
+- Säilytä yhdenmukaisuus muiden oppituntien kanssa
 
-## Lisätietoja
+## Lisähuomioita
 
 ### Yleisiä sudenkuoppia
 
-1. **Python-version ristiriita:**
+1. **Python-versioiden ristiriita:**
    - Varmista, että käytössä on Python 3.12+
-   - Jotkut paketit eivät välttämättä toimi vanhemmilla versioilla
-   - Käytä `python3 -m venv` määritelläksesi Python-version eksplisiittisesti
+   - Jotkin paketit eivät välttämättä toimi vanhemmilla versioilla
+   - Määritä Python-versio erikseen käyttämällä kohdetta `python3 -m venv`
 
 2. **Ympäristömuuttujat:**
-   - Luo aina `.env` tiedostosta `.env.example`
-   - Älä commitoi `.env` tiedostoa (se on `.gitignore`-kansiossa)
-   - Kirjaudu sisään `az login` avulla avaimesidonnaiseen Entra ID -autentikointiin
+   - Luo aina `.env` kohteesta `.env.example`
+   - Älä committaa tiedostoa `.env` (se on kohteessa `.gitignore`)
+   - Kirjaudu sisään komennolla `az login` salasanattomaan Entra ID -todentamiseen
 
-3. **Paketin ristiriidat:**
+3. **Pakettiristiriidat:**
    - Käytä uutta virtuaaliympäristöä
-   - Asenna `requirements.txt` kautta, älä yksittäisiä paketteja
-   - Joissakin muistiinpanoissa saattaa vaatia lisäpaketteja, jotka mainitaan niiden markdown-soluissa
+   - Asenna kohteesta `requirements.txt` yksittäisten pakettien sijaan
+   - Jotkin notebookit saattavat edellyttää lisäpaketteja, jotka mainitaan niiden markdown-soluissa
 
 4. **Azure-palvelut:**
-   - Azure AI -palvelut vaativat aktiivisen tilauksen
-   - Jotkut ominaisuudet ovat aluekohtaisia
-   - Varmista, että Azure OpenAI -mallin käyttöönotto tukee Responses APIa
+   - Azure AI -palvelut edellyttävät aktiivista tilausta
+   - Jotkin ominaisuudet ovat aluekohtaisia
+   - Varmista, että Azure OpenAI -mallisi käyttöönotto tukee Responses APIa
 
 ### Oppimispolku
 
-Suositeltu eteneminen oppituntien läpi:
-1. **00-course-setup** - Aloita täältä ympäristön asennukseen
-2. **01-intro-to-ai-agents** - Ymmärrä AI-agenttien perusteet
-3. **02-explore-agentic-frameworks** - Tutustu erilaisiin kehyksiin
+Suositeltu etenemisjärjestys oppituntien läpi:
+1. **00-course-setup** - Aloita tästä ympäristön asennusta varten
+2. **01-intro-to-ai-agents** - Tutustu AI-agenttien perusteisiin
+3. **02-explore-agentic-frameworks** - Tutustu eri viitekehyksiin
 4. **03-agentic-design-patterns** - Keskeiset suunnittelumallit
-5. Jatka numeroidusti peräkkäin oppitunneissa
+5. Jatka numeroituja oppitunteja järjestyksessä
 
-### Kehyksen valinta
+### Viitekehyksen valinta
 
-Valitse kehys tavoitteidesi perusteella:
-- Kaikissa oppitunneissa: Microsoft Agent Framework (MAF) käyttäen `FoundryChatClient`
-- Agentit rekisteröityvät palvelinpuolella Microsoft Foundry Agent Service V2:ssa ja näkyvät Foundry-portaalissa
+Valitse viitekehys ja ajonaikainen ympäristö tavoitteidesi mukaan:
+- **Useimmat Python-pilviesimerkit**: Microsoft Agent Framework (MAF) kohteen `FoundryChatClient` kanssa; `as_agent()` luo prosessin sisäisen agentin.
+- **Poikkeukset**: Jotkin esimerkit kutsuvat Azure OpenAIta suoraan, ja oppitunnissa 17 käytetään Foundry Localia. Tarkista oppitunnin README-tiedostosta sen edellytykset.
+- **Palvelinpuolen kehoteagentit** edellyttävät erillistä agenttiversion luontikutsua. Viitekehyksen koodin isännöinti on erillinen käyttöönottovaihe; katso oppitunnit 02 ja 16.
 
 ### Avun saaminen
 
 - Liity [Microsoft Foundry Community Discordiin](https://aka.ms/ai-agents/discord)
-- Tutustu oppituntien README-tiedostoihin saadaksesi tarkempia ohjeita
-- Katso pää-README.md (./README.md) kurssin yleiskatsaukseen
-- Katso [Course Setup](./00-course-setup/README.md) yksityiskohtaiset asennusohjeet
+- Katso tarkemmat ohjeet oppituntien README-tiedostoista
+- Katso kurssin yleiskatsaus päätiedostosta [README.md](./README.md)
+- Katso yksityiskohtaiset asennusohjeet kohdasta [Kurssin asennus](./00-course-setup/README.md)
 
 ### Osallistuminen
 
-Tämä on avoin koulutusprojekti. Osallistumista otetaan vastaan:
+Tämä on avoin koulutusprojekti. Osallistuminen on tervetullutta:
 - Paranna koodiesimerkkejä
 - Korjaa kirjoitusvirheitä tai virheitä
 - Lisää selventäviä kommentteja
-- Ehdota uusia oppitunteja
-- Käännä lisäkielille
+- Ehdota uusia oppituntiaiheita
+- Käännä lisää kieliä
 
-Katso [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) tämänhetkisiin tarpeisiin.
+Katso ajankohtaiset tarpeet kohdasta [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues).
 
 ## Projektikohtainen konteksti
 
 ### Monikielinen tuki
 
-Tämä repositorio käyttää automaattista käännösjärjestelmää:
-- Yli 50 kieltä tuettuna
-- Käännökset sijaitsevat `/translations/<lang-code>/` -kansioissa
-- GitHub Actions -työnkulku huolehtii käännöspäivityksistä
+Tässä repositoriossa käytetään automatisoitua käännösjärjestelmää:
+- Yli 50 tuettua kieltä
+- Käännökset `/translations/<lang-code>/`-hakemistoissa
+- GitHub Actions -työnkulku käsittelee käännösten päivitykset
 - Lähdetiedostot ovat englanniksi repositorion juuressa
 
-### Oppituntirakenne
+### Oppituntien rakenne
 
-Jokainen oppitunti noudattaa johdonmukaista rakennetta:
-1. Video-thumbnail-linkki
-2. Kirjallinen oppituntisisältö (README.md)
-3. Koodiesimerkit eri kehyksissä
-4. Oppimistavoitteet ja esivaatimukset
-5. Lisäoppimateriaalit linkitettyinä
+Kaikki oppitunnit noudattavat samaa rakennetta:
+1. Videon pikkukuva linkkeineen
+2. Oppitunnin kirjallinen sisältö (README.md)
+3. Koodiesimerkkejä useilla viitekehyksillä
+4. Oppimistavoitteet ja edellytykset
+5. Linkkejä lisäoppimateriaaleihin
 
 ### Koodiesimerkkien nimeäminen
 
 Muoto: `<lesson-number>-python-agent-framework.ipynb`
 - `01-python-agent-framework.ipynb` - Oppitunti 1, MAF Python
-- `14-sequential.ipynb` - Oppitunti 14, MAF edistyneet mallit
-- `16-python-agent-framework.ipynb` - Oppitunti 16, tuotantotason asiakastukitoiminto
+- `14-sequential.ipynb` - Oppitunti 14, MAF:n edistyneet mallit
+- `16-python-agent-framework.ipynb` - Oppitunti 16, tuotantokäyttöön tarkoitettu asiakastukiagentti
 - `17-local-agent-foundry-local.ipynb` - Oppitunti 17, paikallinen agentti Foundry Localilla + Qwenillä
 
-### Erikoiskansiot
+### Erikoishakemistot
 
-- `translated_images/` - Paikallistetut kuvat käännöksille
-- `images/` - Alkuperäiset kuvat englanninkieliselle sisällölle
-- `.devcontainer/` - VS Code -kehityssäiliön asetukset
+- `translated_images/` - Käännettyjen kuvien lokalisoidut versiot
+- `images/` - Englanninkielisen sisällön alkuperäiset kuvat
+- `.devcontainer/` - VS Coden kehityssäilön kokoonpano
 - `.github/` - GitHub Actions -työnkulut ja -mallit
 
 ### Riippuvuudet
 
-Keskeiset paketit `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Agenttien välinen protokollatuki
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI -palvelut
-- `azure-identity` - Azure-autentikointi (AzureCliCredential)
+Keskeiset paketit kohteesta `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework ja kurssi-integraatiot
+- `azure-ai-projects` - Microsoft Foundry -projektit ja agenttiversiot
+- `azure-identity` - Azure-todentaminen (AzureCliCredential)
 - `azure-search-documents` - Azure AI Search -integraatio
 - `mcp[cli]` - Model Context Protocol -tuki
+
+Valinnaiset etä-A2A-asiakasohjelmat käyttävät kohteita `agent-framework-a2a` ja `a2a-sdk`, jotka on kiinnitetty erikseen kohteessa `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 

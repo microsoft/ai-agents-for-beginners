@@ -1,51 +1,55 @@
-# 🤝 Foretaks Multi-Agent Arbeidsflytsystemer (.NET)
+# 🤝 Multiagentsystemer for virksomheter (.NET)
 
 ## 📋 Læringsmål
 
-Denne notatboken demonstrerer hvordan man bygger sofistikerte fleragent-systemer i bedriftsklasse ved hjelp av Microsoft Agent Framework i .NET med Azure OpenAI (Responses API). Du vil lære å orkestrere flere spesialiserte agenter som jobber sammen gjennom strukturerte arbeidsflyter, og utnytte .NETs bedriftsfunksjoner for produksjonsklare løsninger.
+Denne notatboken demonstrerer hvordan du bygger avanserte multiagentsystemer på bedriftsnivå ved hjelp av Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer å koordinere flere spesialiserte agenter som samarbeider gjennom strukturerte arbeidsflyter, og utnytter .NETs funksjoner for virksomheter til å lage produksjonsklare løsninger.
 
-**Multi-agent kapasiteter for bedriftsbruk du vil bygge:**
-- 👥 **Agent-samarbeid**: Typesikker agentkoordinering med kompileringstid-validering
-- 🔄 **Arbeidsflyt-orkestrering**: Deklarativ arbeidsflytdefinisjon med .NETs asynkrone mønstre
-- 🎭 **Rolle-spesialisering**: Sterkt typede agent-personligheter og ekspertisedomener
-- 🏢 **Foretaksintegrasjon**: Produksjonsklare mønstre med overvåking og feilhåndtering
+**Funksjoner for multiagentsystemer for virksomheter som du skal bygge:**
+- 👥 **Agentsamarbeid**: Typesikker koordinering av agenter med validering ved kompilering
+- 🔄 **Arbeidsflytorkestrering**: Deklarativ definisjon av arbeidsflyt med .NETs asynkrone mønstre
+- 🎭 **Spesialisering av roller**: Sterkt typede agentpersonligheter og ekspertiseområder
+- 🏢 **Integrering for virksomheter**: Produksjonsklare mønstre med overvåking og feilbehandling
 
 ## ⚙️ Forutsetninger og oppsett
 
+Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De fastlåste SDK-pakkene markerer enkelte Responses- og verktøytyper som eksperimentelle; eksemplene aktiverer uttrykkelig disse diagnostikkmeldingene.
+
 **Utviklingsmiljø:**
-- .NET 9.0 SDK eller nyere
-- Visual Studio 2022 eller VS Code med C#-utvidelse
-- Azure-abonnement (for vedvarende agenter)
+- .NET 10 SDK eller nyere
+- Visual Studio med støtte for .NET 10 eller VS Code med C#-utvidelsen
+- Microsoft Foundry-prosjekt med en Responses-kompatibel modelldistribusjon; logg på med `az login`
 
 **Nødvendige NuGet-pakker:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.*" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.10" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.*" />
-<PackageReference Include="OpenTelemetry.Api" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.*" />
-<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.*-*" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-## Eksempelkode
+**Miljøkonfigurasjon** (skallvariabler eller en fil som ikke spores av versjonskontroll, `.env`):
 
-Den komplette fungerende koden for denne leksjonen er tilgjengelig i den medfølgende C#-filen: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+```
 
-For å kjøre eksemplet:
+## Kodeeksempel
+
+Den komplette, fungerende koden for denne leksjonen finnes i den tilhørende C#-filen: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+
+Slik kjører du eksemplet:
 
 ```bash
-# Gjør filen kjørbar (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Kjør eksempelet
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-Eller bruke .NET CLI:
+Eller ved hjelp av .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
@@ -53,32 +57,32 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Hva dette eksemplet demonstrerer
 
-Dette fleragentarbeidsflytsystemet lager en hotellreiseanbefalingstjeneste med to spesialiserte agenter:
+Dette systemet for arbeidsflyt med flere agenter oppretter en tjeneste for hotellanbefalinger med to spesialiserte agenter:
 
-1. **FrontDesk Agent**: En reiseagent som gir anbefalinger om aktiviteter og steder
-2. **Concierge Agent**: Gjennomgår anbefalingene for å sikre autentiske, ikke-turistifiserte opplevelser
+1. **FrontDesk-agent**: En reiseagent som anbefaler aktiviteter og steder
+2. **Concierge-agent**: Gjennomgår anbefalinger for å sikre autentiske opplevelser uten typiske turistattraksjoner
 
-Agentene jobber sammen i en arbeidsflyt der:
-- FrontDesk-agenten mottar den innledende reiseforespørselen
-- Concierge-agenten gjennomgår og finjusterer anbefalingen
-- Arbeidsflyten streamer svarene i sanntid
+Agentene samarbeider i en arbeidsflyt der:
+- FrontDesk-agenten mottar den opprinnelige reiseforespørselen
+- Concierge-agenten gjennomgår og forbedrer anbefalingen
+- Arbeidsflyten strømmer svar i sanntid
 
-## Nøkkelkonsepter
+## Nøkkelbegreper
 
 ### Agentkoordinering
-Eksemplet demonstrerer typesikker agentkoordinering ved bruk av Microsoft Agent Framework med kompileringstid-validering.
+Eksemplet demonstrerer typesikker agentkoordinering ved hjelp av Microsoft Agent Framework, med validering ved kompilering.
 
 ### Arbeidsflytorkestrering
-Bruker deklarativ arbeidsflytdefinisjon med .NETs asynkrone mønstre for å koble flere agenter i en pipe.
+Bruker en deklarativ definisjon av arbeidsflyt med .NETs asynkrone mønstre for å koble sammen flere agenter i en pipeline.
 
-### Streaming av svar
-Implementerer sanntidsstreaming av agentsvar ved bruk av asynkrone enumerabler og hendelsesdrevet arkitektur.
+### Strømming av svar
+Implementerer strømming av agentsvar i sanntid ved hjelp av asynkrone enumerables og hendelsesdrevet arkitektur.
 
-### Foretaksintegrasjon
-Viser produksjonsklare mønstre inkludert:
-- Konfigurasjon via miljøvariabler
-- Sikker administrasjon av legitimasjon
-- Feilhåndtering
+### Integrering for virksomheter
+Viser produksjonsklare mønstre, inkludert:
+- Konfigurasjon med miljøvariabler
+- Sikker håndtering av legitimasjon
+- Feilbehandling
 - Asynkron hendelsesbehandling
 
 ---

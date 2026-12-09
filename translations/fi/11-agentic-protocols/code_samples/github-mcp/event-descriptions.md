@@ -1,183 +1,183 @@
-## Tapahtuman nimi: Rakenna koodipohjainen sovelluksesi Microsoft Foundry Agent Servicen avulla (EMEA/US -tarjous)
+## Tapahtuman nimi: Rakenna koodilähtöinen sovelluksesi Microsoft Foundry Agent Servicellä (EMEA/US-tarjonta)
 
 ## Kuvaus
 
-Microsoft Foundry Agent Service on saumaton yhdistelmä palvelua ja SDK:ta, joka yksinkertaistaa vankkojen, tekoälypohjaisten ratkaisujen kehittämistä. Tässä sessiossa opit rakentamaan oman koodipohjaisen tekoälyagenttisi Azuren avulla, jonka avulla voi vastata kysymyksiin, suorittaa data-analyysiä ja integroida ulkoisia tietolähteitä. Tutustut myös monimutkaisempiin arkkitehtuureihin, mukaan lukien useiden agenttien yhteistyöhön.
+Microsoft Foundry Agent Service yhdistää saumattomasti palvelun ja SDK:n, mikä yksinkertaistaa vankkojen tekoälypohjaisten ratkaisujen kehittämistä. Tässä istunnossa opit rakentamaan Azurella oman koodilähtöisen tekoälyagentin, joka voi vastata kysymyksiin, analysoida dataa ja integroida ulkoisia tietolähteitä. Tutustut myös monimutkaisempiin arkkitehtuureihin, joissa useat agentit työskentelevät yhdessä.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Tapahtuman nimi: Liiketoimintaprosessien muuntaminen monen agentin tekoälyllä käyttäen Semantic Kernelia
+## Tapahtuman nimi: Liiketoimintaprosessien muuttaminen usean agentin tekoälyn avulla Semantic Kernelillä
 
 ## Kuvaus
 
-Tutustu monen agentin tekoälyjärjestelmien voimaan live-esitysten ja käytännön oppimisen kautta käyttäen malleja kuten ryhmäkeskustelu, reflektio, valitsin ja parvi. Hyödynnä Semantic Kernel Process Frameworkia liiketoimintaprosessien kriittiseen automatisointiin ja skaalaamiseen, asiakastuesta projektinhallintaan Pythonilla.
+Tutustu usean agentin tekoälyjärjestelmien tehoon live-esittelyiden ja käytännön harjoittelun avulla. Esittelemme ryhmäkeskustelu-, reflektio-, valitsin- ja parvimallit. Hyödynnä Semantic Kernel Process Frameworkia kriittisten liiketoimintaprosessien automatisointiin ja skaalaamiseen asiakastuesta projektinhallintaan Pythonilla.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Tapahtuman nimi: Agenttisovellusten rakentaminen AutoGen v0.4 -versiolla
+## Tapahtuman nimi: Agenttisovellusten rakentaminen AutoGen v0.4:llä
 
 ## Kuvaus
 
-Aloita agenttien ja monen agentin tiimien rakentaminen käyttämällä AutoGen v0.4 -versiota. Käymme läpi uuden AutoGen v0.4 -arkkitehtuurin yleiskatsauksen ja ohjaamme sinua rakentamaan monen agentin tiimin web-pohjaisen käyttöliittymän avulla.
+Aloita agenttien ja usean agentin tiimien rakentaminen AutoGen v0.4:llä. Käymme läpi uuden AutoGen v0.4 -arkkitehtuurin ja näytämme, kuinka rakennetaan usean agentin tiimi verkkopohjaisella käyttöliittymällä.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Tapahtuman nimi: Tekoälyagenttien prototypointi GitHub-malleilla
+## Tapahtuman nimi: Tekoälyagenttien prototypointi GitHub Modelsilla
 
 ## Kuvaus
 
-Kiitos GitHub Modelsin, tarvitset ensimmäisen tekoälyagenttisi rakentamiseen vain GitHub-tilin! GitHub Models sisältää tehokkaita malleja kuten OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 ja monia muita, valmiina kokeiltavaksi leikkikentällä tai koodissasi.
-Tässä sessiossa näytämme miten yhdistää GitHub Models Pythonista, ja rakennamme agentteja suosittujen Python-pakettien kuten PydanticAI, AutoGen ja Semantic Kernel avulla.
-Voit seurata live-esitystä GitHub Codespacesissa tai kokeilla esimerkkejä itse milloin tahansa session jälkeen.
+GitHub Modelsin ansiosta ensimmäisen tekoälyagenttisi rakentamiseen tarvitset vain GitHub-tilin! GitHub Models sisältää tehokkaita malleja, kuten OpenAI gpt-4.1, DeepSeek-R1 ja Llama-3.1, sekä monia muita, joita voit kokeilla leikkikentällä tai omassa koodissasi.
+Tässä istunnossa näytämme, miten GitHub Modelsiin yhdistetään Pythonista ja miten rakennetaan agentteja suosituilla Python-paketeilla, kuten PydanticAI, AutoGen ja Semantic Kernel.
+Voit seurata esitystä livenä GitHub Codespacesissa tai kokeilla esimerkkejä itse milloin tahansa istunnon jälkeen.
 
-> **Huom:** GitHub Models on vanhentumassa (poistuu käytöstä heinäkuussa 2026). Älä käytä GitHub Modelsia uusissa projekteissa — käytä sen sijaan **Microsoft Foundry** -malleja.
+> **Tallenteen arkistointia koskeva huomautus:** GitHub Models poistui käytöstä heinäkuussa 2026. Tässä tapahtumassa esitellään historiallinen integraatio; käytä nykyisissä projekteissa **Microsoft Foundry** -malleja.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Tapahtuman nimi: Agenttien rakentaminen armeijalla malleja Azure AI malliluettelosta
+## Tapahtuman nimi: Agenttien rakentaminen Azure AI -mallivalikoiman malliarmeijalla
 
 ## Kuvaus
 
-Azure AI malliluettelo tarjoaa laajan valikoiman malleja, eri taidoilla ja kyvyillä. Aloittamalla valmismallilla pääset nopeasti alkuun, ja kehittäjät voivat käyttää kehittyneempiä työnkulkuja hyödyntääkseen erikoistuneita malleja suosikkikehyksessään. Tässä esityksessä käymme läpi malliluettelon tarjontaa ja kuinka voit rakentaa agentteja, jotka toimivat monen mallin armeijan päällä - eikä se maksa omaisuutta.
+Azure AI -mallivalikoima tarjoaa suuren valikoiman malleja, joilla on erilaisia taitoja ja ominaisuuksia. Valmiilla mallilla pääsee alkuun, mutta kehittäjät voivat hyödyntää erikoistuneita malleja monimutkaisempia työnkulkuja varten ja käyttää niitä valitsemassaan kehyksessä. Tässä esityksessä tutustumme mallivalikoiman tarjontaan ja siihen, miten voit rakentaa agentteja, jotka hyödyntävät malliarmeijaa – ilman, että se maksaa omaisuuksia.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Tapahtuman nimi: Monen agentin API LangGraphilla ja Azure Cosmos DB:llä
+## Tapahtuman nimi: Usean agentin API LangGraphilla ja Azure Cosmos DB:llä
 
 ## Kuvaus
 
-Monen agentin tekoälysovellusten nousu muuttaa tapaa, jolla rakennamme älykkäitä järjestelmiä — mutta miten suunnittelet ne todellisen maailman skaalautuvuutta ja suorituskykyä varten? Tässä sessiossa sukellamme tuotantotason monen agentin sovellukseen, joka on rakennettu LangGraphilla agenttien orkestrointiin, FastAPI:lla API-kerrokseksi ja Azure Cosmos DB:llä tilanhallinnan, vektorisäilytyksen ja transaktiodatan selkärangaksi.
+Usean agentin tekoälysovellusten yleistyminen muuttaa tapaa, jolla rakennamme älykkäitä järjestelmiä – mutta miten niiden arkkitehtuuri suunnitellaan niin, että ne skaalautuvat ja toimivat tehokkaasti todellisissa käyttötapauksissa? Tässä istunnossa syvennymme tuotantovalmiiseen usean agentin sovellukseen, joka on rakennettu LangGraphilla agenttien orkestrointiin, FastAPIlla API-kerrokseen ja Azure Cosmos DB:llä tilanhallinnan, vektoritallennuksen ja tapahtumatietojen perustaksi.
 
-Yksityiskohtaisen koodikävelyn kautta näet, miten suunnitella ja toteuttaa agenttivetoista työnkulkua, joka saumattomasti yhdistää retrieval-augmented generationin (RAG), muistipersistenssin ja dynaamiset tilasiirtymät. Käymme läpi:
+Käymme koodin yksityiskohtaisesti läpi ja näytämme, miten suunnitellaan ja toteutetaan agenttivetoinen työnkulku, joka yhdistää saumattomasti hakua hyödyntävän generoinnin (RAG), muistin pysyvyyden ja dynaamiset tilasiirtymät. Käsittelemme seuraavia aiheita:
 
-Agenttien yhteistyö LangGraphin avulla jäsennettyyn päättelyyn
-Reaaliaikainen chat-historian tallennus Azure Cosmos DB:llä — sama tietokanta, joka mahdollistaa ChatGPT:n chat-historian, historian nopeimmin kasvavan tekoälyagenttisovelluksen
-Vektorihaut tiedonhakuun Cosmos DB:n natiivilla upotustuesta
-FastAPI:n asynkroniset ominaisuudet pitämään vuorovaikutukset responsiivisina ja skaalautuvina
-Session lopussa sinulla on selkeä suunnitelma oman skaalautuvan, pilvessä toimivan monen agentin sovelluksesi rakentamiseen ja käyttöönottoon, hyödyntäen modernin tekoälyn ja pilvi-infrastruktuurin voimaa. Olitpa tekoälyinsinööri, pilviarkkitehti tai Python-kehittäjä, tämä puhe antaa sinulle käytännöllisiä oivalluksia ja kokeneita malleja seuraavan sukupolven tekoälyllä varustettujen sovellusten rakentamiseen.
+Agenttien yhteistyö LangGraphilla jäsenneltyä päättelyä varten
+Chat-historian reaaliaikainen tallennus Azure Cosmos DB:llä – samalla tietokannalla, joka tallentaa ChatGPT:n chat-historian, historian nopeimmin kasvavassa tekoälyagenttisovelluksessa
+Vektorihaku tietojen noutamiseen Cosmos DB:n natiivilla upotustukitoiminnolla
+FastAPI:n asynkroniset ominaisuudet, jotka pitävät vuorovaikutuksen nopeana ja skaalautuvana
+Istunnon päätteeksi sinulla on selkeä suunnitelma omien skaalautuvien, pilvinatiivien usean agentin sovellusten rakentamiseen ja käyttöönottoon hyödyntäen modernin tekoälyn ja pilvi-infrastruktuurin tehoa. Oletpa tekoälyinsinööri, pilviarkkitehti tai Python-kehittäjä, tämä esitys tarjoaa käytännön näkemyksiä ja hyväksi havaittuja toimintamalleja seuraavan sukupolven tekoälypohjaisten sovellusten rakentamiseen.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## Tapahtuman nimi: Ensimmäinen tekoälyagenttisi JS:llä Microsoft Foundry Agent Servicen avulla
+## Tapahtuman nimi: Ensimmäinen tekoälyagenttisi JavaScriptillä Microsoft Foundry Agent Servicen avulla
 
 ## Kuvaus
 
-Opettele rakentamaan ensimmäinen tekoälyagenttisi JavaScript SDK:lla Microsoft Foundry Agent Servicelle, täysin hallinnoidulle alustalle, joka tekee kehittämisestä helppoa. Näet, miten sen voi määrittää, yhdistää työkalut kuten Azure AI Search, ja ottaa käyttöön yksinkertainen kysymys-vastaus-agentti. Live-demo näyttää, miten automaattinen työkalukutsu ja hallittu tila yksinkertaistavat prosessia. Täydellinen aloittelijoille, tämä sessio antaa käytännön vaiheet ja vinkit tekoälyagenttisi aloittamiseen luottavaisin mielin.
+Opi rakentamaan ensimmäinen tekoälyagenttisi Microsoft Foundry Agent Servicen JavaScript-SDK:lla. Se on täysin hallinnoitu alusta, joka tekee kehittämisestä helppoa. Näet, miten se määritetään, miten siihen yhdistetään työkaluja, kuten Azure AI Search, ja miten otetaan käyttöön yksinkertainen kysymyksiin vastaava agentti. Live-esittelyssä opit, miten automaattinen työkalujen kutsuminen ja hallittu tila yksinkertaistavat prosessia. Tämä aloittelijoille sopiva istunto tarjoaa käytännön ohjeita ja vinkkejä tekoälyagenttien rakentamisen aloittamiseen luottavaisin mielin.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Tapahtuman nimi: Prompttaus on uusi skriptien kirjoitus: Tutustu GenAIScriptiin
+## Tapahtuman nimi: Kehotteet ovat uutta skriptausta: tutustu GenAIScriptiin
 
 ## Kuvaus
 
-jQuery teki aikoinaan web-kehityksen helpommaksi abstraktoimalla monimutkaisuudet pois, sallien kehittäjien keskittyä rakentamiseen selainten outouksien sijaan. Nykyään tekoälyn kehitys kohtaa saman haasteen. Uusia malleja syntyy jatkuvasti ja pysyminen mukana voi olla ylivoimaista, etenkin kun tekoäly työkalut — erityisesti agenttityyppiset — muuttuvat tehokkaammiksi ja monimutkaisemmiksi. Entä jos voisit hyödyntää huipputeknologiaa tehtävien automatisointiin käyttämällä yksinkertaisia, tuttuja JavaScript-abstraktioita? Esittelemme GenAIScriptin — tavan integroida tekoäly työnkulkuusi vaivattomasti, kohtelemalla promtteja uudelleenkäytettävinä koodinpätkinä. Tässä puheessa tutkimme, miten GenAIScript tekee tekoälyautomaatiosta yhtä intuitiivista kuin JavaScriptin kirjoittamisesta, auttaen sinua virtaviivaistamaan toistuvaa työtä ilman syvällistä tekoälyosaamista.
+jQuery helpotti aikoinaan verkkokehitystä abstrahoimalla monimutkaisuuksia ja antamalla kehittäjien keskittyä rakentamiseen selainten oikkujen kanssa kamppailun sijaan. Nykyään tekoälyn kehittämisessä on samankaltainen haaste. Uusia malleja syntyy jatkuvasti, ja niiden perässä pysyminen voi olla uuvuttavaa – etenkin kun tekoälytyökalut, varsinkin agenttipohjaiset, kehittyvät yhä tehokkaammiksi ja monimutkaisemmiksi. Entä jos voisit hyödyntää huippuluokan tekoälyominaisuuksia tehtävien automatisointiin yksinkertaisilla, tutuilla JavaScript-abstraktioilla? Tässä apuun tulee GenAIScript – tapa integroida tekoäly vaivattomasti työnkulkuusi ja käsitellä kehotteita uudelleenkäytettävinä koodinpätkinä. Tässä esityksessä tutustumme siihen, miten GenAIScript tekee tekoälyn automaatioagenteista yhtä intuitiivisia kuin JavaScriptin kirjoittaminen ja auttaa sujuvoittamaan toistuvaa työtä ilman syvällistä tekoälyosaamista.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Tapahtuman nimi: Tiedolla rikastetut agentit LlamaIndex.TS:n avulla
+## Tapahtuman nimi: Tietoa hyödyntävät agentit LlamaIndex.TS:llä
 
 ## Kuvaus
 
-LlamaIndex tunnetaan siitä, että se tekee Retrieval-Augmented Generationin (RAG) rakentamisesta helppoa, mutta meidän kehykset tekevät myös agenttien ja monen agentin järjestelmien rakentamisesta vaivatonta! Tässä sessiossa esittelemme Workflowsin, perusrakennuspalikkamme agenttisysteemien rakentamiseen, ja rakennamme agentin, joka käyttää RAG:ia ja muita työkaluja.
+LlamaIndex tunnetaan siitä, että sen avulla on helppo rakentaa hakua hyödyntävää generointia (RAG), mutta kehyksemme tekevät myös agenttien ja usean agentin järjestelmien rakentamisesta helppoa! Tässä istunnossa esittelemme Workflowsin, agenttipohjaisten järjestelmien perusrakennuspalikkamme, ja rakennamme agentin, joka käyttää RAGia ja muita työkaluja.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## Tapahtuman nimi: Tekoälyagentit Javaa varten Microsoft Foundry ja GitHub Copilotilla
+## Tapahtuman nimi: Java-agentit Microsoft Foundryn ja GitHub Copilotin avulla
 
 ## Kuvaus
 
-Tässä sessiossa näytämme, miten edistyneet tekoälyagenttitoiminnot upotetaan Java-sovelluksiisi Microsoft Foundryn avulla, mukaan lukien projektitavoitteiden asettaminen, mallien kokeilu ja tuotantovalmiiden ratkaisujen turvallinen käyttöönotto suuressa mittakaavassa. Opit samalla, miten GitHub Copilot (IntelliJ:ssä, VS Codessa ja Eclipseissä) voi tehostaa koodausta ja prompttien luontia, kun taas parhaat käytännöt mallin valinnassa, hienosäädössä ja agenttiprosesseissa takaavat vastuullisen ja tehokkaan kehityksen. Olitpa uusi tekoälyagenttien kanssa tai etsit edistyneitä agenttirakentamisen tekniikoita, tämä sessio antaa sinulle työkalut seuraavan tason kokemusten tuottamiseen jo tuntemillasi välineillä.
+Tässä istunnossa näytämme, kuinka Java-sovelluksiin voidaan upottaa edistyneitä tekoälyagenttien ominaisuuksia Microsoft Foundryn avulla. Opit muun muassa asettamaan projektin tavoitteita, kokeilemaan malleja ja ottamaan turvallisesti käyttöön tuotantovalmiita ratkaisuja laajassa mittakaavassa. Samalla opit, miten GitHub Copilot (IntelliJissä, VS Codessa ja Eclipsessä) voi nopeuttaa koodaamista ja kehotteiden luomista, ja miten parhaat käytännöt mallien valinnassa, hienosäädössä ja agenttipohjaisissa työnkuluissa varmistavat vastuullisen ja tehokkaan kehityksen. Oletpa uusi tekoälyagenttien parissa tai etsimässä edistyneitä tekniikoita agenttien rakentamiseen, tämä istunto auttaa sinua luomaan uudenlaisia elämyksiä jo tuntemillasi työkaluilla.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Tapahtuman nimi: Java-tekoälyagenttien rakentaminen LangChain4j:llä ja dynaamisilla sessioilla
+## Tapahtuman nimi: Java-tekoälyagenttien rakentaminen LangChain4j:llä ja dynaamisilla istunnoilla
 
 ## Kuvaus
 
-Vapauta tekoälyagenttien potentiaali Java-sovelluksissasi yhdistämällä LangChain4j Azure Container Appsin (ACA) dynaamisiin sessioihin, jotka on yhdistetty Azure AI -palveluihin. Tässä sessiossa esitellään käytännön esimerkki agentin rakentamisesta, joka kykenee vuorovaikuttamaan etäympäristön kanssa, mukaan lukien tiedostonhallinta. Opit määrittelemään mukautettuja työkaluja, integroimaan ne agenttien työnkulkuihin ja hyödyntämään Azuren skaalautuvaa infrastruktuuria älykkäiden, dynaamisten ratkaisujen käyttöönotossa.
+Hyödynnä Java-sovellustesi tekoälyagenttien potentiaali yhdistämällä LangChain4j Azure Container Apps (ACA) -dynaamisiin istuntoihin, jotka on yhdistetty Azure AI -palveluihin. Istunnossa esitellään käytännön esimerkki agentin rakentamisesta. Agentti pystyy toimimaan vuorovaikutuksessa etäympäristön kanssa ja hallitsemaan esimerkiksi tiedostoja. Opi määrittämään mukautettuja työkaluja, integroimaan ne agenttien työnkulkuihin ja hyödyntämään Azuren skaalautuvaa infrastruktuuria älykkäiden ja dynaamisten ratkaisujen käyttöönottoon.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Tapahtuman nimi: Vastuuton tekoälyagentti
+## Tapahtuman nimi: Vastuuttomat tekoälyagentit
 
 ## Kuvaus
 
-Liity mukaan tutkimaan tekoälyagenttien mahdollisia riskejä ja haasteita vastuullisen tekoälyn käytäntöjen upottamisessa keskustelevaan tekoälyalustaan! Tässä sessiossa sukellamme syvälle esimerkkeihin vastuuttomista tekoälyagenteista — esitellen häkellyttäviä tapauksia mallivirheistä, vihamielisistä jailbreakauksista ja muista riskeistä, jotka heikentävät luottamusta ja vaatimustenmukaisuutta.
+Tule mukaan tutkimaan tekoälyagenttien mahdollisia riskejä ja pohtimaan, miten luotettavan tekoälyn käytännöt saadaan osaksi keskustelevan tekoälyn alustoja! Tässä istunnossa tarkastellaan syvällisesti esimerkkejä vastuuttomista tekoälyagenteista – luvassa on hämmästyttäviä esimerkkejä mallien virheistä, vastustajien tekemistä suojauksien ohituksista ja muista riskeistä, jotka heikentävät luottamusta ja vaatimustenmukaisuutta.
 
-Tutkimme Microsoftin huippuluokan työkaluja luotettavan tekoälyn tueksi, mukaan lukien sisällön suodattimet, red teaming -strategiat ja arvioinnit — ja esittelemme live-demoja tekoälyagenteista, jotka käyttäytyvät sekä vastuullisesti että vastuuttomasti tavoilla, joita et uskoisi.
+Tutustumme Microsoftin huippuluokan luotettavan tekoälyn työkaluihin, kuten sisältösuodattimiin, red teaming -strategioihin ja arviointeihin. Näemme live-esittelyissä tekoälyagenttien vastuullista ja vastuutonta toimintaa tavalla, jota on vaikea uskoa.
 
-🔥 Mitä saat täältä mukaasi:
-✅ Kuinka tunnistaa ja lieventää tekoälyriskejä ennen kuin niitä voidaan hyväksikäyttää
-✅ Kuinka ottaa käyttöön Azure AI Content Safety havaitsemaan ja lieventämään riskikäyttäytymistä
-✅ Salaiset konstit tekoälyagenttien luotettavuuden takaamiseksi
+🔥 Mitä opit:
+✅ Miten tunnistat ja minimoit tekoälyriskit ennen kuin niitä voidaan hyödyntää
+✅ Miten otat käyttöön Azure AI Content Safetyn riskialttiin toiminnan havaitsemiseen ja hillitsemiseen
+✅ Miten tekoälyagenteista tehdään luotettavia
 
-Valmistaudu sessioon, joka on täynnä jännitystä, korkeita panoksia tekoälydramatiikassa ja pakollisia strategioita pitääksesi tekoälysi historiankirjoituksen oikealla puolella. Älä vain rakenna tekoälyä — rakenna merkityksellistä tekoälyä!
+Valmistaudu istuntoon, joka on täynnä hypetystä, tekoälyn suuria panoksia ja tärkeitä strategioita, joiden avulla pidät tekoälyn historian oikealla puolella. Älä vain rakenna tekoälyä – rakenna tekoälyä, jolla on merkitystä!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Tapahtuman nimi: Rakenna koodipohjainen sovelluksesi Microsoft Foundry Agent Servicen avulla (.NET)
+## Tapahtuman nimi: Rakenna koodilähtöinen sovelluksesi Microsoft Foundry Agent Servicellä (.NET)
 
 ## Kuvaus
 
-Microsoft Foundry Agent Service on saumaton yhdistelmä palvelua ja SDK:ta, joka yksinkertaistaa vankkojen tekoälypohjaisten ratkaisujen kehittämistä. Tässä sessiossa opit rakentamaan oman koodipohjaisen tekoälyagenttisi Azurella ja C#:llä, jonka avulla voi vastata kysymyksiin, tehdä data-analyysiä ja integroida ulkoisia tietolähteitä. Tutustut myös monimutkaisempiin arkkitehtuureihin, mukaan lukien useiden agenttien yhteistyöhön.
+Microsoft Foundry Agent Service yhdistää saumattomasti palvelun ja SDK:n, mikä yksinkertaistaa vankkojen tekoälypohjaisten ratkaisujen kehittämistä. Tässä istunnossa opit rakentamaan Azurella ja C#:lla oman koodilähtöisen tekoälyagentin, joka voi vastata kysymyksiin, analysoida dataa ja integroida ulkoisia tietolähteitä. Tutustut myös monimutkaisempiin arkkitehtuureihin, joissa useat agentit työskentelevät yhdessä.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## Tapahtuman nimi: AI Agents + Aspire
+## Tapahtuman nimi: Tekoälyagentit + Aspire
 
 ## Kuvaus
 
-Tässä sessiossa jaamme joitakin jännittävimmistä kehityksistä .NET-alustalla agenttien ympärillä. Tutustu .NET:n tämänhetkiseen tilaan, mukaan lukien sen uudet ominaisuudet ja parannukset. Tutki voimakkaita tekoälyagentin kykyjä. Ja teemme live-koodausta agenttien ja Aspire:n kanssa.
+Tässä istunnossa jaamme joitakin jännittävimpiä .NET-alustan agentteihin liittyviä kehitysaskelia. Tutustu .NETin nykytilaan sekä sen uusiin ominaisuuksiin ja parannuksiin. Tutki tehokkaita tekoälyagenttien ominaisuuksia. Lisäksi koodaamme livenä agentteja ja Aspirea käyttäen.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Tapahtuman nimi: Semantic Kernel C#:llä monen agentin tekoälysovellusten rakentamiseen, Azuren Cosmosin voimin
+## Tapahtuman nimi: Semantic Kernel C#:lla Azure Cosmosin tukemien usean agentin tekoälysovellusten rakentamiseen
 
 ## Kuvaus
 
-Käymme läpi C#:llä rakennettua monen agentin sovellusta, joka perustuu Semantic Kernel -kehykseen. Ymmärrät agenttisten sovellusten taustalla olevat käsitteet, toteutuksen yksityiskohdat ja vivahteet, ja opit kuinka integroida Azure Cosmos DB tietokannaksi erilaisiin käyttötarkoituksiin.
+Esittelemme sinulle Semantic Kernel -kehyksen päälle rakennetun usean agentin C#-sovelluksen. Opit agenttipohjaisten sovellusten taustalla olevat käsitteet ja toteutuksen yksityiskohdat vivahteineen sekä sen, miten Azure Cosmos DB integroidaan eri käyttötapausten tietokannaksi.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>

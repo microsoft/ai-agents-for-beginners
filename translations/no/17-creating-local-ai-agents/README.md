@@ -1,67 +1,67 @@
-# Lage lokale AI-agenter med Microsoft Foundry Local og Qwen
+# Oppretting av lokale AI-agenter med Microsoft Foundry Local og Qwen
 
-![Lage lokale AI-agenter](../../../translated_images/no/lesson-17-thumbnail.f86434c595a408fc.webp)
+![Oppretting av lokale AI-agenter](../../../translated_images/no/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Den forrige leksjonen skalerte agenter *opp* til skyen. Denne tar dem *ned* på en enkelt maskin. Til slutt vil du ha en fungerende ingeniørassistent som resonerer, kaller verktøy, leser filene dine og søker i dokumentasjonen din — **uten en eneste skybasert inferensforespørsel.**
+Forrige leksjon skalerte agenter *opp* i skyen. Denne flytter dem *ned* til én enkelt maskin. Når du er ferdig, har du en fungerende ingeniørassistent som resonerer, kaller verktøy, leser filene dine og søker i dokumentasjonen din — **uten et eneste inferenskall til skyen.**
 
-Hvorfor vil du ha det? Tre grunner som stadig dukker opp i ekte ingeniørarbeid:
+Hvorfor vil du ha det? Her er tre grunner som stadig dukker opp i reelt ingeniørarbeid:
 
-- **Personvern.** Koden og dokumentene forlater aldri maskinen. Ingen prompt, ingen utdrag, ingen kundedata krysser nettverksgrensen.
-- **Kostnad.** Lokale inferenser har ingen kostnad per token. Du kan iterere hele dagen for prisen av elektrisitet.
-- **Frakoblet.** På et fly, i en sikker installasjon eller under strømbrudd fungerer agenten fortsatt.
+- **Personvern.** Koden og dokumentene forlater aldri maskinen. Ingen prompt, kodebit eller kundedata krysser nettverksgrensen.
+- **Kostnad.** Lokal inferens har ingen kostnad per token. Du kan iterere hele dagen for prisen av strømmen.
+- **Frakoblet.** På et fly, i et sikkert anlegg eller under et strømbrudd fungerer agenten fortsatt.
 
-Ulempen er at du bytter en toppmoderne sky-modell mot en **Small Language Model (SLM)** som kjører på CPU, GPU eller NPU. Denne leksjonen handler om å bygge agenter som er *gode* innenfor denne begrensningen fremfor å late som den ikke eksisterer.
+Ulempen er at du bytter ut en grensemodell i skyen med en **liten språkmodell (SLM)** som kjører på CPU-en, GPU-en eller NPU-en din. Denne leksjonen handler om å bygge agenter som er *gode* innenfor denne begrensningen, i stedet for å late som om begrensningen ikke finnes.
 
-## Introduksjon
+## Innledning
 
-Denne leksjonen vil dekke:
+Denne leksjonen tar for seg:
 
-- **Small Language Models (SLMs)** — hva de er, hvor de fungerer best, og hvor de ikke gjør det.
-- **Microsoft Foundry Local** — en runtime som laster ned og server modeller på enheten via en **OpenAI-kompatibel API**.
-- **Qwen function-calling modeller** — SLM-er som pålitelig produserer verktøysanrop, som gjør lokale *agenter* (ikke bare lokal chat) mulig.
-- **Lokale verktøy, lokal RAG og lokal MCP** — gir agenten kapasitet uten skyen.
-- **Hybride mønstre** — når ting bør holdes lokalt og når man skal bruke skyen.
+- **Små språkmodeller (SLM-er)** — hva de er, hva de egner seg godt til, og hva de ikke egner seg til.
+- **Microsoft Foundry Local** — et kjøretidsmiljø som laster ned og kjører modeller på enheten via et **OpenAI-kompatibelt API**.
+- **Qwen-modeller med funksjonskall** — SLM-er som produserer pålitelige verktøykall, noe som gjør lokale *agenter* (ikke bare lokal chat) mulig.
+- **Lokale verktøy, lokal RAG og lokal MCP** — gir agenten funksjonalitet uten skyen.
+- **Hybridmønstre** — når du bør holde ting lokalt, og når du bør bruke skyen.
 
 ## Læringsmål
 
-Etter å ha fullført denne leksjonen vil du kunne:
+Etter å ha fullført denne leksjonen vet du hvordan du kan:
 
-- Forklare kompromissene ved SLM-er og velge passende bruksområder for lokale agenter.
-- Servere en Qwen-modell lokalt med Foundry Local og koble til den via den OpenAI-kompatible endepunktet.
-- Bygge en verktøy-kallende agent som kjører helt på din arbeidsstasjon.
-- Legge til lokal RAG over egne dokumenter ved hjelp av en lokal vektordatabase (Chroma).
-- Koble agenten til en lokal MCP-server og resonnere om hybride lokal-/sky-design.
+- Forklare avveiningene ved SLM-er og velge passende bruksområder for lokale agenter.
+- Kjøre en Qwen-modell lokalt med Foundry Local og koble til via det OpenAI-kompatible endepunktet.
+- Bygge en agent med verktøykall som kjører utelukkende på arbeidsstasjonen din.
+- Legge til lokal RAG over dine egne dokumenter ved hjelp av en lokal vektordatabase (Chroma).
+- Koble agenten til en lokal MCP-server og vurdere hybride lokale/skyløsninger.
 
-## Forutsetninger
+## Forkunnskaper
 
-Denne leksjonen antar at du har fullført tidligere leksjoner og er komfortabel med:
+Denne leksjonen forutsetter at du har fullført de tidligere leksjonene og er komfortabel med:
 
-- [Bruk av verktøy](../04-tool-use/README.md) (Leksjon 4) og [Agentic RAG](../05-agentic-rag/README.md) (Leksjon 5).
-- [Agentic Protocols / MCP](../11-agentic-protocols/README.md) (Leksjon 11).
-- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Leksjon 14).
+- [Bruk av verktøy](../04-tool-use/README.md) (leksjon 4) og [agentisk RAG](../05-agentic-rag/README.md) (leksjon 5).
+- [Agentiske protokoller / MCP](../11-agentic-protocols/README.md) (leksjon 11).
+- [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (leksjon 14).
 
 Du trenger også:
 
-- En utviklerarbeidsstasjon. **8 GB RAM er en realistisk minimum**; 16 GB+ er behagelig. En GPU eller NPU hjelper, men er ikke påkrevd.
-- **Microsoft Foundry Local** installert (se oppsettseksjonen nedenfor).
-- Python 3.12+ og pakkene i depotet [`requirements.txt`](../../../requirements.txt), samt `foundry-local-sdk` (2.x), `openai`, og `chromadb` for denne leksjonen.
+- En utviklerarbeidsstasjon. **8 GB RAM er et realistisk minimum**; 16 GB+ er komfortabelt. En GPU eller NPU er til hjelp, men ikke nødvendig.
+- **Microsoft Foundry Local** installert (se installasjonsdelen nedenfor).
+- Python 3.12+ og pakkene i repoet [`requirements.txt`](../../../requirements.txt), i tillegg til `foundry-local-sdk` (2.x), `openai` og `chromadb` for denne leksjonen.
 
-## Small Language Models: Det rette verktøyet for lokalt arbeid
+## Små språkmodeller: Det rette verktøyet for lokalt arbeid
 
-En toppmoderne sky-modell har hundrevis av milliarder parametere og er støttet av et datasenter. En SLM har noen få milliarder parametere og må passe i laptopens RAM. Den forskjellen setter klare forventninger.
+En grensemodell i skyen har hundrevis av milliarder parametere og et datasenter bak seg. En SLM har noen få milliarder parametere og må få plass i RAM-en på den bærbare datamaskinen din. Denne forskjellen gir tydelige forventninger.
 
-**SLMer er gode på:**
+**SLM-er er gode på:**
 
-- Strukturerte, avgrensede oppgaver — klassifisering, ekstraksjon, oppsummering av et kjent dokument.
-- **Verktøysanrop** — beslutningen om hvilken funksjon som skal kalles og med hvilke argumenter.
-- Rask, billig, privat iterasjon på dine egne data.
+- Strukturerte, avgrensede oppgaver — klassifisering, uttrekk og oppsummering av et kjent dokument.
+- **Verktøykall** — å avgjøre hvilken funksjon som skal kalles, og med hvilke argumenter.
+- Rask, rimelig og privat iterering på egne data.
 
-**SLMer er svakere på:**
+**SLM-er er svakere på:**
 
-- Åpent, flertrinns resonnering over stor kontekst.
-- Bred verdenskunnskap (de har sett mindre, og glemmer mer).
+- Åpen resonnering i flere trinn på tvers av en stor kontekst.
+- Bred allmennkunnskap (de har sett mindre og glemmer mer).
 
-Vinnende strategi for lokale agenter er derfor: **la SLM orkestrere, og la verktøyene gjøre det tunge arbeidet.** Modellen trenger ikke *kjenne* kodebasen din — den trenger å vite når den skal kalle `read_file` og `search_docs`. Det spiller direkte på styrkene til en SLM.
+Den beste strategien for lokale agenter er derfor: **la SLM-en orkestrere, og la verktøyene gjøre det tunge arbeidet.** Modellen trenger ikke å *kjenne* kodebasen din — den trenger å vite når den skal kalle `read_file` og `search_docs`. Det utnytter styrkene til en SLM direkte.
 
 ```mermaid
 flowchart LR
@@ -77,13 +77,13 @@ flowchart LR
 
 ## Microsoft Foundry Local
 
-**Microsoft Foundry Local** er en lettvekts runtime som laster ned, håndterer og server modeller helt på din maskin. Den viktigste funksjonen for oss er at den eksponerer en **OpenAI-kompatibel HTTP-endepunkt** — som betyr at OpenAI SDK og Microsoft Agent Frameworks OpenAI-klient fungerer mot den med bare en endring av `base_url`. Alt du lærte om å bygge agenter overføres direkte; bare endepunktet flytter seg fra skyen til `localhost`.
+**Microsoft Foundry Local** er et lettvekts kjøretidsmiljø som laster ned, administrerer og kjører modeller fullstendig på maskinen din. Den viktigste funksjonen for oss er at det tilbyr et **OpenAI-kompatibelt HTTP-endepunkt** — det betyr at OpenAI SDK og OpenAI-klienten i Microsoft Agent Framework fungerer med det, med bare en endring av `base_url`. Alt du har lært om å bygge agenter, kan overføres direkte; det eneste som flyttes, er endepunktet fra skyen til `localhost`.
 
-Foundry Local velger også automatisk den beste byggevarianten av en modell for din maskinvare — CPU, CUDA/GPU, eller NPU — så du slipper å optimalisere per maskin.
+Foundry Local velger også automatisk den beste modellversjonen for maskinvaren din — en CPU-versjon, en CUDA/GPU-versjon eller en NPU-versjon — slik at du slipper å optimalisere manuelt for hver maskin.
 
 ### Oppsett
 
-Installer Foundry Local (se [dokumentasjonen](https://learn.microsoft.com/azure/ai-foundry/foundry-local/) for ditt OS), og bekreft at det fungerer:
+Installer Foundry Local (se [dokumentasjonen](https://learn.microsoft.com/azure/foundry-local/get-started) for operativsystemet ditt), og kontroller deretter at det fungerer:
 
 ```bash
 # Install (example; follow the docs for your platform)
@@ -95,13 +95,13 @@ foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Når tjenesten kjører har du et lokalt, OpenAI-kompatibelt endepunkt (typisk `http://localhost:PORT/v1`). Notatblokken bruker `foundry-local-sdk` for å laste ned og laste modellen, og starte endepunktet selv, og henter URL-en fra SDK-en slik at du slipper å hardkode porten.
+Når tjenesten kjører, har du et lokalt, OpenAI-kompatibelt endepunkt (vanligvis `http://localhost:PORT/v1`). Notatboken bruker `foundry-local-sdk` til å laste ned og laste inn modellen og starte selve endepunktet, og henter deretter URL-en fra SDK-et, så du trenger ikke å hardkode porten.
 
-## Qwen Function Calling: Hvorfor det er viktig
+## Qwen-funksjonskall: Hvorfor det er viktig
 
-En agent er bare en agent hvis den kan kalle verktøy. Mange SLM-er kan chatte men produserer upålitelige, feilformaterte verktøysanrop. **Qwen**-modeller er trent for funksjonsanrop og produserer godt formede verktøysanrop konsekvent — noe som gjør nettopp lokale chatmodeller til lokale *agenter*.
+En agent er bare en agent hvis den kan kalle verktøy. Mange SLM-er kan chatte, men produserer upålitelige eller feilformaterte verktøykall. **Qwen**-modeller er trent for funksjonskall og sender ut velformaterte verktøykallstrukturer pålitelig — og det er nettopp det som gjør en lokal chatmodell til en lokal *agent*.
 
-Flyten er det standard verktøysanrop-loopen du allerede kjenner, bare at den kjører på enheten:
+Flyten følger den vanlige løkken for verktøykall som du allerede kjenner, bare på enheten:
 
 ```mermaid
 sequenceDiagram
@@ -118,9 +118,9 @@ sequenceDiagram
 
 ## Lokal RAG
 
-Dokumentasjonssøk er der lokale agenter virkelig spiller på lag. I stedet for å håpe at SLM-en har memorert rammeverkets dokumentasjon, innebygger du de dokumentene i en **lokal vektordatabase** og lar agenten hente relevante biter på forespørsel.
+Dokumentsøk er der lokale agenter virkelig gjør nytte for seg. I stedet for å håpe at SLM-en har lært dokumentasjonen til rammeverket ditt utenat, kan du bygge inn dokumentasjonen i en **lokal vektordatabase** og la agenten hente relevante tekstbiter ved behov.
 
-Vi bruker **Chroma**, en innebygd vektorbutikk som kjører i-prosess uten server å styre. Pipenlinjen er helt lokal: lokal innebyggingsmodell → lokale vektorer → lokal gjenfinning → lokal SLM.
+Vi bruker **Chroma**, et innebygd vektorlager som kjører i samme prosess og ikke krever noen serveradministrasjon. Hele prosessen er lokal: lokal innebyggingsmodell → lokale vektorer → lokalt søk → lokal SLM.
 
 ```mermaid
 flowchart TB
@@ -132,26 +132,26 @@ flowchart TB
     A --> Ans[Grounded answer]
 ```
 
-Dette er samme Agentic RAG-mønster som i Leksjon 5 — eneste forskjell er at alle komponenter kjører på din maskin.
+Dette er det samme agentiske RAG-mønsteret fra leksjon 5 — den eneste forskjellen er at alle komponentene kjører på maskinen din.
 
 ## Lokale MCP-servere
 
-[MCP](../11-agentic-protocols/README.md) er et transportlag, ikke en skytjeneste. En MCP-server kan kjøre som en lokal prosess på `stdio`, og eksponere verktøy til agenten din via standardprotokollen. Dette lar deg gjenbruke det økende økosystemet av MCP-servere — filsystemtilgang, git-operasjoner, database-spørringer — helt frakoblet.
+[MCP](../11-agentic-protocols/README.md) er en transportmekanisme, ikke en skytjeneste. En MCP-server kan kjøre som en lokal prosess på `stdio` og gjøre verktøy tilgjengelige for agenten din via standardprotokollen. Dermed kan du bruke det stadig voksende økosystemet av MCP-servere — tilgang til filsystemet, git-operasjoner og databaseforespørsler — helt uten nett.
 
-Sikkerhetsbildet er annerledes enn i skyen, men ikke fraværende: en lokal MCP-server kjører fortsatt med brukerens tillatelser, så begrens hva den kan nå (en prosjektmappe, ikke hjemmemappen) og behandle utdata som inndata som må valideres.
+Sikkerhetsbildet er annerledes enn i skyen, men det betyr ikke at det ikke finnes: En lokal MCP-server kjører fortsatt med rettighetene til brukeren din. Begrens derfor hva den kan få tilgang til (en prosjektmappe, ikke hele hjemmemappen din), og behandle resultatene som data som må valideres.
 
-## Hybride sky- og lokal-mønstre
+## Hybride mønstre for sky og lokalt
 
-Lokal-først betyr ikke bare lokal. Modne systemer ruter basert på sensitivitet og vanskelighetsgrad:
+Lokal først betyr ikke bare lokalt. Modne systemer ruter etter sensitivitet og vanskelighetsgrad:
 
-| Situasjon | Hvor den kjører |
+| Situasjon | Hvor det kjøres |
 | --- | --- |
-| Sensitiv kode / data, eller frakoblet | **Lokal SLM** |
-| Enkel, avgrenset oppgave | **Lokal SLM** (billig, rask) |
-| Vanskelig flertrinns resonnering på ikke-sensitiv data | **Sky-modell** |
-| Alt, under strømbrudd | **Lokal SLM** (gradvis degradert) |
+| Sensitiv kode / data eller frakoblet bruk | **Lokal SLM** |
+| Enkel, avgrenset oppgave | **Lokal SLM** (rimelig, rask) |
+| Vanskelig resonnering i flere trinn på ikke-sensitive data | **Skymodell** |
+| Alt, under et tjenesteavbrudd | **Lokal SLM** (smidig degradering) |
 
-Dette gjenspeiler **modellruting**-ideen fra Leksjon 16 — bortsett fra at en av "modellene" nå er din egen maskin. En robust design faller tilbake til lokal når skyen er utilgjengelig, så agenten degraderes i kvalitet i stedet for å feile helt.
+Dette gjenspeiler ideen om **modellruting** fra leksjon 16 — bortsett fra at en av «modellene» nå er din egen maskin. Et robust design går over til lokal kjøring når skyen ikke er tilgjengelig, slik at kvaliteten på agenten svekkes i stedet for at den slutter å fungere helt.
 
 ```mermaid
 flowchart LR
@@ -166,19 +166,19 @@ flowchart LR
 
 ## Praktisk lab: En lokal ingeniørassistent
 
-Åpne [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) og følg med. Du skal bygge en **lokal ingeniørassistent** som kjører helt på din arbeidsstasjon og kan:
+Åpne [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) og følg oppgavene. Du skal bygge en **lokal ingeniørassistent** som kjører utelukkende på arbeidsstasjonen din og kan:
 
-1. **Kalle verktøy** — via Qwen funksjonsanrop gjennom Foundry Local.
+1. **Kalle verktøy** — via Qwen-funksjonskall gjennom Foundry Local.
 2. **Utføre lokale filoperasjoner** — liste opp og lese filer i en prosjektmappe.
-3. **Analysere kode** — rapportere grunnleggende målinger på en kildefil.
-4. **Søke dokumentasjon** — lokal RAG over en dokumentasjonsmappe med Chroma.
-5. **Bruke MCP** — koble til en lokal MCP-server (med en grasiøs hopp over om ingen er konfigurert).
+3. **Analysere kode** — rapportere grunnleggende måltall for en kildefil.
+4. **Søke i dokumentasjon** — lokal RAG over en dokumentasjonsmappe med Chroma.
+5. **Bruke MCP** — koble til en lokal MCP-server (med et ryddig hopp over trinnet hvis ingen er konfigurert).
 
-Ingen skybasert inferens brukes på noe tidspunkt.
+Ingen inferens i skyen brukes på noe tidspunkt.
 
 ### Gjennomgang
 
-Assistenten kobler til Foundry Local gjennom det OpenAI-kompatible endepunktet, så agentkoden ser nesten identisk ut med sky-leksjonene — bare klienten endres:
+Assistenten kobler til Foundry Local via det OpenAI-kompatible endepunktet, så agentkoden ser nesten identisk ut med koden fra skybaserte leksjoner — det er bare klienten som endres:
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -197,7 +197,7 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-Verktøyene er vanlige Python-funksjoner avgrenset til en prosjektmappe:
+Verktøyene er vanlige Python-funksjoner som er avgrenset til en prosjektmappe:
 
 ```python
 def read_file(path: str) -> str:
@@ -208,117 +208,117 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-Merk sandkasse-sjekken — selv lokalt er et verktøy som leser tilfeldige stier en risiko. Notatblokken holder hvert verktøy avgrenset til en enkelt prosjektsrot.
+Legg merke til sandkassesjekken — selv lokalt er et verktøy som leser vilkårlige filbaner en risiko. Notatboken begrenser hvert verktøy til én enkelt prosjektrot.
 
-## Kunnskapssjekk
+## Kunnskapstest
 
 Test forståelsen din før du går videre til oppgaven.
 
-**1. Nevn to konkrete grunner til å kjøre en agent lokalt i stedet for i skyen.**
+**1. Oppgi to konkrete grunner til å kjøre en agent lokalt i stedet for i skyen.**
 
 <details>
 <summary>Svar</summary>
 
-To av følgende: **personvern** (kode og data forlater aldri maskinen), **kostnad** (ingen kostnad per token til inferens), og **frakoblet evne** (fungerer uten nett — på fly, i sikker installasjon eller under strømbrudd). Regulatoriske eller samsvarsrestriksjoner som forbyr sending av data utenfor enheten er en vanlig årsak til personverngrunnen.
+To av følgende: **personvern** (kode og data forlater aldri maskinen), **kostnad** (ingen inferenskostnad per token) og **mulighet for frakoblet bruk** (fungerer uten nettverk — på et fly, i et sikkert anlegg eller under et tjenesteavbrudd). Regelverks- eller samsvarskrav som forbyr å sende data bort fra enheten, er en vanlig årsak til personvernhensynet.
 </details>
 
-**2. Hva er den anbefalte arbeidsdelingen mellom en SLM og dens verktøy i en lokal agent, og hvorfor?**
+**2. Hva er den anbefalte arbeidsdelingen mellom en SLM og verktøyene dens i en lokal agent, og hvorfor?**
 
 <details>
 <summary>Svar</summary>
 
-La SLM-en **orkestrere** (bestemme hvilket verktøy som kalles og med hvilke argumenter) og la **verktøyene gjøre det tunge arbeidet** (å lese filer, hente dokumentasjon, beregne resultater). SLM-er er sterke på avgrensede beslutninger som valg av verktøy, men svakere på bred kunnskap og lang flertrinns resonnering, så å stole på verktøyene spiller på deres styrker.
+La SLM-en **orkestrere** (bestemme hvilket verktøy som skal kalles og med hvilke argumenter), og la **verktøyene gjøre det tunge arbeidet** (lese filer, hente dokumenter, beregne resultater). SLM-er er gode på avgrensede beslutninger som valg av verktøy, men svakere på bred kunnskap og lang resonnering i flere trinn. Å lene seg på verktøy utnytter derfor styrkene deres.
 </details>
 
-**3. Hva gjør det mulig å gjenbruke sky-agentkode med Foundry Local?**
+**3. Hva gjør det mulig å gjenbruke agentkode fra skyen med Foundry Local?**
 
 <details>
 <summary>Svar</summary>
 
-Foundry Local eksponerer et **OpenAI-kompatibelt HTTP-endepunkt**. OpenAI SDK og Agent Frameworks OpenAI-klient fungerer mot det ved bare å endre `base_url` (og bruke en lokal plassholder API-nøkkel). Alt annet i agentkoden forblir det samme.
+Foundry Local tilbyr et **OpenAI-kompatibelt HTTP-endepunkt**. OpenAI SDK og OpenAI-klienten i Agent Framework fungerer med det ved å endre bare `base_url` (og bruke en lokal plassholder-API-nøkkel). Alt annet i agentkoden forblir det samme.
 </details>
 
-**4. Hvorfor bruker vi spesielt en Qwen funksjonskallmodell fremfor hvilken som helst SLM?**
+**4. Hvorfor bruker vi spesifikt en Qwen-modell med funksjonskall i stedet for en hvilken som helst SLM?**
 
 <details>
 <summary>Svar</summary>
 
-Fordi en agent må produsere pålitelige, velformede **verktøysanrop**. Mange SLM-er kan chatte, men produserer feilformede eller inkonsistente verktøysanropsstrukturer. Qwen-modeller er trent for funksjonsanrop og produserer konsekvente verktøysanrop, noe som gjør en lokal chatmodell til en fungerende lokal agent.
+Fordi en agent må produsere pålitelige, velformaterte **verktøykall**. Mange SLM-er kan chatte, men sender ut feilformaterte eller inkonsekvente verktøykallstrukturer. Qwen-modeller er trent for funksjonskall og produserer konsistente verktøykall, noe som gjør en lokal chatmodell til en fungerende lokal agent.
 </details>
 
-**5. Hvilke komponenter i lokal RAG-pipeline kjører på maskinen?**
+**5. Hvilke komponenter i den lokale RAG-prosessen kjører på maskinen?**
 
 <details>
 <summary>Svar</summary>
 
-Alle: innebyggingsmodellen, vektordatabasen (Chroma, på disk), hentetrinnet og SLM-en. Dokumenter innebygges lokalt, lagres lokalt, hentes lokalt, og resonnement skjer på en lokal modell — ingen komponent berører skyen.
+Alle sammen: innebyggingsmodellen, vektordatabasen (Chroma, på disk), søketrinnet og SLM-en. Dokumenter bygges inn lokalt, lagres lokalt, hentes lokalt og behandles av en lokal modell — ingen komponent er i kontakt med skyen.
 </details>
 
-**6. En lokal MCP-server kjører på maskinen din. Gjør det den automatisk trygg? Hvilket forholdsregel bør du fortsatt ta?**
+**6. En lokal MCP-server kjører på maskinen din. Gjør det den automatisk trygg? Hvilke forholdsregler bør du fortsatt ta?**
 
 <details>
 <summary>Svar</summary>
 
-Nei. En lokal MCP-server kjører med brukerens tillatelser, så den kan nå alt du kan. Begrens den til hva den trenger (for eksempel en enkelt prosjektmappe i stedet for hele hjemmemappen) og behandle dens utdata som inndata som må valideres før handling.
+Nei. En lokal MCP-server kjører med rettighetene til brukeren din, så den kan få tilgang til alt du selv kan. Begrens tilgangen til det den trenger (for eksempel én enkelt prosjektmappe i stedet for hele hjemmemappen din), og behandle resultatene som data som må valideres før du handler på dem.
 </details>
 
-**7. Beskriv en fornuftig hybrid ruteregler som inkluderer en lokal modell.**
+**7. Beskriv en fornuftig rutingsregel som inkluderer en lokal modell.**
 
 <details>
 <summary>Svar</summary>
 
-Ruter sensitive eller frakoblede forespørsler til lokal SLM; rut simple, avgrensede oppgaver til lokal SLM for hastighet og kostnad; rut hard flertrinns resonnering på ikke-sensitiv data til en skymodell; og fall tilbake til lokal SLM hvis skyen er utilgjengelig, slik at agenten degraderes grasiøst i stedet for å feile. Dette er modellruting (Leksjon 16) med lokal maskin som en av modellene.
+Rute sensitive forespørsler eller forespørsler uten nett til den lokale SLM-en; rute enkle, avgrensede oppgaver til den lokale SLM-en for hastighet og lav kostnad; rute krevende resonnering i flere trinn på ikke-sensitive data til en skymodell; og gå tilbake til den lokale SLM-en hvis skyen ikke er tilgjengelig, slik at agenten degraderes på en smidig måte i stedet for å slutte å fungere. Dette er modellruting (leksjon 16), med den lokale maskinen som en av modellene.
 </details>
 
-**8. Hva er en realistisk minimum RAM for å kjøre lokal agent i denne leksjonen, og hva gir mer RAM deg?**
+**8. Hva er et realistisk minimum for RAM når du kjører den lokale agenten i denne leksjonen, og hva får du med mer RAM?**
 
 <details>
 <summary>Svar</summary>
 
-Rundt **8 GB** er realistisk minimum; 16 GB+ er behagelig. Mer RAM lar deg kjøre større, mer kapable modeller og beholde mer kontekst i minnet. GPU eller NPU akselererer inferens men er ikke påkrevd — Foundry Local velger CPU-versjon når ingen akselerator er tilgjengelig.
+Rundt **8 GB** er et realistisk minimum; 16 GB+ er komfortabelt. Med mer RAM kan du kjøre større og mer kapable modeller og ha mer kontekst i minnet. En GPU eller NPU gir raskere inferens, men er ikke nødvendig — Foundry Local velger en CPU-versjon når ingen akselerator er tilgjengelig.
 </details>
 
 ## Oppgave
 
-Utvid den lokale ingeniørassistenten til en **lokal dokumentasjonsgjennomgår** for et lite prosjekt du velger (bruk en av leksjonsmappene i dette depotet om ønskelig).
+Utvid den lokale ingeniørassistenten til en **lokal dokumentasjonsgjennomgår** for et lite prosjekt du velger (bruk gjerne en av leksjonsmappene i dette repoet).
 
-Innleveringen bør:
+Innleveringen skal:
 
 1. **Indeksere en ekte dokumentasjons-/kodemappe** i Chroma (minst fem filer).
-2. **Legg til et `find_todos` verktøy** som skanner prosjektet for `TODO`/`FIXME` kommentarer og returnerer dem med fil- og linjenummer — med samme sandbox-sjekk som `read_file`.
-3. **Still agenten tre spørsmål** som tvinger den til å kombinere verktøy: ett rent RAG-spørsmål, ett som krever å lese en spesifikk fil, og ett som krever å finne TODOer.
-4. **Mål det**: tidsfest hvert av de tre svarene og noter dem i en markdown-celle. Kommenter på om ventetiden er akseptabel for din tiltenkte arbeidsflyt.
+2. **Legg til et `find_todos`-verktøy** som skanner prosjektet etter kommentarer av typen `TODO`/`FIXME` og returnerer dem med fil- og linjenummer — med samme sandkassekontroll som `read_file`.
+3. **Still agenten tre spørsmål** som tvinger den til å kombinere verktøy: ett rent RAG-spørsmål, ett som krever at den leser en bestemt fil, og ett som krever at den finner TODO-er.
+4. **Mål det**: Ta tiden på hvert av de tre svarene, og noter dem i en markdown-celle. Kommenter om responstiden er akseptabel for arbeidsflyten du har tenkt deg.
 
-Skriv deretter et kort avsnitt om **hva du ville flyttet til skyen og hva du ville beholdt lokalt** for denne gjennomgangen, og hvorfor. Du blir vurdert på om de lokale komponentene er riktig koblet sammen og om ditt hybride resonnement er solid — ikke på modellkvalitet.
+Skriv deretter et kort avsnitt om **hva du ville flyttet til skyen, og hva du ville beholdt lokalt** for denne kodegjennomgangsagenten, og hvorfor. Du vurderes ut fra om de lokale komponentene er koblet riktig sammen, og om hybridresonnementet ditt er godt — ikke ut fra modellkvalitet.
 
-## Sammendrag
+## Oppsummering
 
-I denne leksjonen bygget du en agent som kjører helt på din egen maskin:
+I denne leksjonen bygde du en agent som kjører utelukkende på din egen maskin:
 
-- **SLMer** bytter omfang mot personvern, kostnad og offline drift — og skinner når de **orkestrerer verktøy** i stedet for å ha all kunnskap selv.
-- **Foundry Local** server modeller på enheten bak en **OpenAI-kompatibel endepunkt**, slik at koden til skyagenten din kan overføres med en enkel linjeendring.
-- **Qwen funksjonskallmodeller** gjør pålitelig lokal verktøykalling — og dermed lokale *agenter* — mulig.
-- **Lokal RAG** (Chroma) og **lokal MCP** gir agenten evne uten å forlate maskinen.
-- **Hybridmønstre** lar deg rute etter sensitivitet og vanskelighetsgrad, med lokalt som en smidig reserve.
+- **SLM-er** bytter bredde mot personvern, kostnader og frakoblet bruk — og utmerker seg når de **orkestrerer verktøy** i stedet for å inneholde all kunnskapen selv.
+- **Foundry Local** kjører modeller på enheten via et **OpenAI-kompatibelt endepunkt**, slik at agentkoden din for skyen kan overføres med én linje endret.
+- **Qwen-modeller med funksjonskall** gjør pålitelig lokal bruk av verktøy mulig — og dermed også lokale *agenter*.
+- **Lokal RAG** (Chroma) og **lokal MCP** gir agenten funksjonalitet uten at noe forlater maskinen.
+- **Hybridmønstre** lar deg rute etter sensitivitet og vanskelighetsgrad, med lokal kjøring som en smidig reserve.
 
-Dette fullfører distribusjonsbuen: Leksjon 16 skalerte agenter opp i Microsoft Foundry, og denne leksjonen skalerte dem ned til en enkelt arbeidsstasjon. Neste leksjon handler om å holde distribuerte agenter sikre.
+Dette fullfører utrullingsløpet: Leksjon 16 skalerte agenter opp til Microsoft Foundry, og denne leksjonen skalerte dem ned til én enkelt arbeidsstasjon. Neste leksjon handler om å holde utrullede agenter sikre.
 
-## Ekstra ressurser
+## Ytterligere ressurser
 
-- <a href="https://learn.microsoft.com/azure/ai-foundry/foundry-local/" target="_blank">Microsoft Foundry Local dokumentasjon</a>
-- <a href="https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry" target="_blank">Microsoft Foundry dokumentasjon</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Dokumentasjon for Microsoft Foundry Local</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentasjon for Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen funksjonskall dokumentasjon</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Dokumentasjon for Qwen-funksjonskall</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
-- <a href="https://docs.trychroma.com/" target="_blank">Chroma vektordatabse</a>
+- <a href="https://docs.trychroma.com/" target="_blank">Chroma-vektordatabase</a>
 
 ## Forrige leksjon
 
-[Distribuere skalerbare agenter](../16-deploying-scalable-agents/README.md)
+[Utrulling av skalerbare agenter](../16-deploying-scalable-agents/README.md)
 
 ## Neste leksjon
 
-[Sikre AI-agenter](../18-securing-ai-agents/README.md)
+[Sikring av AI-agenter](../18-securing-ai-agents/README.md)
 
 ---
 

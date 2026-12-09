@@ -1,132 +1,161 @@
-# AI-agenter for nybegynnere - Studieguide
+# AI-agenter for nybegynnere – studieguide
 
 Bruk denne guiden som en praktisk følgesvenn mens du går gjennom kurset. Den er
-ikke ment å erstatte leksjonene. Den hjelper deg med å bestemme hvor du skal starte, hva du skal
+ikke ment å erstatte leksjonene. Den hjelper deg med å bestemme hvor du skal begynne, hva du skal
 se etter i hver leksjon, og hvordan du kan koble ideene sammen til en liten fungerende agent-
 demo.
 
-Hvis dette er din første gang her, start enkelt:
+Hvis dette er første gang du er her, bør du begynne enkelt:
 
-1. Les [Course Setup](./00-course-setup/README.md).
+1. Les [Kursoppsett](./00-course-setup/README.md).
 2. Fullfør leksjonene 01-06 i rekkefølge.
 3. Ha én liten demoidé i tankene mens du lærer.
-4. Etter hver leksjon, spør: "Hva kan agenten min gjøre nå som den ikke kunne gjøre
-   før?"
+4. Etter hver leksjon kan du spørre: «Hva kan agenten min gjøre nå som den ikke kunne gjøre
+   før?»
 
 ## En enkel demo å ha i tankene
 
 En god måte å lære om agenter på er å følge én demoidé gjennom kurset.
 
-Eksempeldemo: **en assistentagent for kurset**.
+Eksempel på demo: **en kursassistentagent**.
 
 Brukeren spør:
 
-> "Jeg vil lære hvordan agenter bruker verktøy. Finn de riktige leksjonene, oppsummer hva
-> jeg bør lese først, og gi meg en kort oppgave til praksis."
+> «Jeg vil lære hvordan agenter bruker verktøy. Finn de riktige leksjonene, oppsummer hva
+> jeg bør lese først, og gi meg en kort øvingsoppgave.»
 
 En vanlig chatbot kan svare ut fra det den allerede vet. En agent kan gjøre mer:
 
-1. **Les eller søk i kursfiler** for å finne de riktige leksjonene.
-2. **Bruk verktøy** for å hente leksjonslenker, eksempler eller støttemateriale.
-3. **Planlegg** en kort læringssti i stedet for å gi ett langt svar.
-4. **Bruk kontekst** fra den nåværende samtalen for å holde fokus på elevens
+1. **Lese eller søke i kursfiler** for å finne de riktige leksjonene.
+2. **Bruke verktøy** for å hente leksjonslenker, eksempler eller støttemateriale.
+3. **Planlegge** en kort læringssti i stedet for å gi ett langt svar.
+4. **Bruke kontekst** fra den pågående samtalen for å holde fokus på elevens
    mål.
-5. **Husk nyttige preferanser** hvis applikasjonen støtter minne.
-6. **Vis spor, referanser eller logger** slik at brukeren kan forstå hva som skjedde.
-7. **Bruk sikkerhetsbarrierer** før du tar risikable handlinger eller bruker sensitiv data.
+5. **Huske nyttige preferanser** hvis applikasjonen støtter minne.
+6. **Vise spor, kildehenvisninger eller logger** slik at brukeren kan forstå hva som skjedde.
+7. **Bruke sikkerhetstiltak** før den utfører risikable handlinger eller bruker sensitive data.
 
-Når du studerer hver leksjon, kom tilbake til denne demoen og spør: hvilken ny evne
-vil denne leksjonen legge til?
+Når du studerer hver leksjon, kan du gå tilbake til denne demoen og spørre: Hvilken ny funksjon
+ville denne leksjonen legge til?
 
-## Hva du bygger mot
+## Hva du jobber mot å bygge
 
-Innen slutten av kurset bør du kunne forklare og bygge agentsystemer
+Når kurset er fullført, bør du kunne forklare og bygge agentsystemer
 som kombinerer disse delene:
 
-| Del | Enkelt forklart | I demoen |
+| Del | Forklaring i vanlig språk | I demoen |
 |------|------------------------|-------------|
-| Modell | Resonneringsmotoren som tolker brukerens forespørsel | Forstår at læreren ønsker leksjoner om verktøybruk |
-| Verktøy | Funksjoner, APIer, filer, nettlesere eller tjenester agenten kan bruke | Søker i depotet eller henter leksjonsinnhold |
-| Kunnskap | Dokumenter eller data som underbygger svaret | Kurs-README-filer og leksjonsmateriale |
-| Kontekst | Informasjon som inkluderes i neste modellkall | Brukerens mål og resultatene fra verktøyene |
-| Minne | Informasjon lagret for senere bruk | Læreren foretrekker praktiske Python-eksempler |
-| Planlegging | Å dele opp et større mål i mindre steg | Finne leksjoner, oppsummere dem, foreslå øving |
-| Orkestrering | Ruting av arbeid over verktøy, steg eller agenter | En planlegger kaller et søkeverktøy, så en oppsummerer |
-| Tillit | Sikkerhet, evaluering og observasjon | Logger verktøysamtaler og spør før handlinger med stor påvirkning |
+| Modell | Resonneringsmotoren som tolker brukerens forespørsel | Forstår at eleven ønsker leksjoner om bruk av verktøy |
+| Verktøy | Funksjoner, API-er, filer, nettlesere eller tjenester agenten kan bruke | Søker i repoet eller henter leksjonsinnhold |
+| Kunnskap | Dokumenter eller data som brukes som grunnlag for svaret | README-filer og leksjonsmateriale for kurset |
+| Kontekst | Informasjon som inkluderes i det neste modellkallet | Brukerens mål og verktøyresultatene |
+| Minne | Informasjon som lagres for senere bruk | Eleven foretrekker praktiske Python-eksempler |
+| Planlegging | Å dele et større mål opp i mindre trinn | Finne leksjoner, oppsummere dem, foreslå øving |
+| Orkestrering | Å fordele arbeid mellom verktøy, trinn eller agenter | En planlegger kaller et søkeverktøy og deretter en oppsummerer |
+| Tillit | Sikkerhet, beskyttelse, evaluering og observerbarhet | Logger verktøykall og spør før handlinger med stor påvirkning |
 
-## Modeller og tilbydere
+## Modeller, leverandører og pålogging
 
-Kodeeksemplene i kurset bruker **Microsoft Agent Framework (MAF)** og retter seg mot **Azure OpenAI Responses API** — den anbefalte API-en fremover, som kombinerer chat-svar, verktøysamtaler, multimodal input og tilstandsbevarende samtaler i ett API-grensesnitt. Du kobler enten gjennom et **Microsoft Foundry**-prosjekt (med `FoundryChatClient`) eller direkte til Azure OpenAI (med `OpenAIChatClient`).
+De fleste skybaserte Python-eksemplene bruker **Microsoft Agent Framework (MAF)** med
+`FoundryChatClient` og en modelldistribusjon i et **Microsoft Foundry**-prosjekt.
+Agentkoden og verktøyene kjører i applikasjonen eller Jupyter-kjernen din; et kall til
+`as_agent()` oppretter ikke en lagret Foundry-agent. Noen få leksjoner kaller Azure
+OpenAI direkte via Responses API, mens leksjon 17 kjører lokalt med
+Foundry Local. Følg forutsetningene for hver leksjon og [Kursoppsett](./00-course-setup/README.md).
 
-Mens du jobber deg gjennom leksjonene, har du noen tilbydere å velge mellom:
+For Foundry logger du på med `az login` i samme miljø som Jupyter-
+kjernen din. En personlig Microsoft-konto med et Azure-abonnement støttes;
+du trenger ikke en jobb- eller skolekonto eller en ny tenant. Foundry-prosjektet
+må være i den valgte tenanten og det valgte abonnementet, og den påloggede brukeren trenger
+rollen **Foundry User** (tidligere **Azure AI User**) eller tilsvarende dataplattform-
+tillatelser på prosjektet. Kursoppsettet forklarer valg av tenant, valgfri bruk av
+`AZURE_TENANT_ID`, rolletildeling og verifisering av oppsettet.
 
-- **Microsoft Foundry / Azure OpenAI (Responses API)** — hovedveien brukt i leksjonene. Logg inn med `az login` for nøkkelfri Entra ID-autentisering.
-- **Foundry Local** — kjør modeller helt på enheten gjennom et OpenAI-kompatibelt API (ingen skytjenester, ingen API-nøkler). Ideelt for offline eller kostnadsfrie eksperimenter. Se [Course Setup](./00-course-setup/README.md).
-- **MiniMax** — en OpenAI-kompatibel tilbyder med modeller for stor kontekst, kan brukes som en drop-in-alternativ.
+Kurset låser versjonene av SDK-avhengighetene sine i [`requirements.txt`](../../requirements.txt).
+Noen leksjoner har egne forutsetninger. Arbeidsflyten i leksjon 11
+viser for eksempel samarbeid i samme prosess og krever ikke A2A SDK; installer
+de separat versjonslåste [valgfrie A2A-kravene](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+bare når du kobler til en ekstern A2A-agent.
 
-> **Merk:** GitHub Models er utfaset (pensjoneres i juli 2026) og støtter ikke Responses API. Eksemplene er oppdatert til å bruke Azure OpenAI / Microsoft Foundry i stedet.
+Velg en leverandør ut fra leksjonen og miljøet ditt:
 
-## Velg din læringssti
+- **Microsoft Foundry** — den primære skybaserte løsningen for agent-framework-notatbøker.
+- **Azure OpenAI** — brukes direkte av bestemte eksempler; endepunkt- og distribusjons-
+  innstillingene er separate fra innstillingene for Foundry-prosjektet.
+- **Foundry Local** — kjører modeller på enheten via et OpenAI-kompatibelt API,
+  uten et skyprosjekt. Se [Kursoppsett](./00-course-setup/README.md).
+- **MiniMax** — en valgfri OpenAI-kompatibel leverandør for utvalgte eksempler.
 
-Du kan ta hele kurset i rekkefølge, eller hoppe til en sti basert på hva du ønsker
+Kurseksemplene bruker ikke lenger GitHub Models, som ble avviklet i juli 2026 og
+ikke støtter Responses API. Eldre versjonsnotater kan fortsatt omtale
+overgangen.
+
+Hvis du vil sammenligne **Foundry-promptagenter**, **hostede agenter** og den valgfrie
+kjøretidsløsningen **Microsoft Copilot harness**, kan du begynne med [oversikten over agenttyper i
+leksjon 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Harness er et kjøretidsvalg for en promptagent, ikke en egen agenttype;
+den er fortsatt i forhåndsversjon og anbefales ikke for produksjonsbelastninger.
+
+## Velg læringssti
+
+Du kan ta hele kurset i rekkefølge eller hoppe til en sti basert på hva du ønsker
 å bygge.
 
-| Hvis målet ditt er å... | Start med | Så studer |
+| Hvis målet ditt er å... | Begynn med | Studer deretter |
 |-----------------------|------------|------------|
 | Forstå hva agenter er | 01, 02, 03 | 04, 05, 06 |
 | Bygge en agent som bruker verktøy | 04 | 05, 07, 14 |
 | Bygge en RAG-basert agent | 05 | 04, 06, 12 |
-| Designe arbeidsflyter med flere steg | 07 | 08, 09, 14 |
-| Forstå multi-agent systemer | 08 | 07, 09, 11 |
-| Forberede agenter for produksjon | 06, 10 | 12, 13, 16, 18 |
+| Utforme arbeidsflyter med flere trinn | 07 | 08, 09, 14 |
+| Forstå multiagentsystemer | 08 | 07, 09, 11 |
+| Klargjøre agenter for produksjon | 06, 10 | 12, 13, 16, 18 |
 | Distribuere og skalere agenter på Foundry | 10, 16 | 06, 13, 18 |
 | Bygge lokale / offline-første agenter | 17 | 04, 05, 11 |
 | Utforske protokoller og nettleserautomatisering | 11, 15 | 10, 18 |
 
-Tips: hvis du er ny til agenter, ikke hopp over leksjonene 01-06. De gir deg
-vokabularet du trenger for resten av kurset.
+Tips: Hvis du er ny til agenter, bør du ikke hoppe over leksjonene 01-06. De gir deg
+begrepene du trenger for resten av kurset.
 
-## Leksjon-for-leksjon guide
+## Veiledning leksjon for leksjon
 
-| Leksjon | Hva du lærer | Prøv dette etter leksjonen |
+| Leksjon | Dette lærer du | Prøv dette etter leksjonen |
 |--------|----------------|---------------------------|
-| [01 - Intro til AI-agenter](./01-intro-to-ai-agents/README.md) | Hva som gjør en agent annerledes enn en vanlig chatbot. | Forklar demoideen din som en agent, ikke bare en chatteapp. |
-| [02 - Agentiske rammeverk](./02-explore-agentic-frameworks/README.md) | Hvordan rammeverk hjelper med modeller, verktøy, tilstand og arbeidsflyter. | Identifiser hvilke deler av demoen din et rammeverk ville håndtere. |
-| [03 - Agentiske designmønstre](./03-agentic-design-patterns/README.md) | Vanlige mønstre for å designe agentoppførsel. | Skissér brukerreisen før du skriver kode. |
-| [04 - Bruk av verktøy](./04-tool-use/README.md) | Hvordan agenter kaller verktøy for å hente data eller utføre handlinger. | Definer ett verktøy agentdemoen din ville trengt. |
-| [05 - Agentisk RAG](./05-agentic-rag/README.md) | Hvordan innhenting fundamenterer agentsvar i dokumenter eller data. | Bestem hvilken kunnskapskilde demoen din bør søke i. |
-| [06 - Pålitelige agenter](./06-building-trustworthy-agents/README.md) | Hvordan legge til sikkerhetsmekanismer, tilsyn og tryggere oppførsel. | Legg til en regel for når agenten skal spørre brukeren først. |
-| [07 - Planleggingsdesign](./07-planning-design/README.md) | Hvordan agenter deler opp større mål i mindre steg. | Skriv en tre-trinns plan for demoforespørselen din. |
-| [08 - Design for flere agenter](./08-multi-agent/README.md) | Når man bør fordele arbeid på tvers av spesialiserte agenter. | Bestem om demoen din trenger én agent eller flere. |
-| [09 - Metakognisjon](./09-metacognition/README.md) | Hvordan agenter kan gjennomgå og forbedre egen output. | Legg til en siste egenkontroll før agenten svarer. |
+| [01 - Introduksjon til AI-agenter](./01-intro-to-ai-agents/README.md) | Hva som skiller en agent fra en enkel chatbot. | Forklar demoideen din som en agent, ikke bare en chatteapp. |
+| [02 - Agentiske rammeverk](./02-explore-agentic-frameworks/README.md) | Hvordan rammeverk hjelper med modeller, verktøy, tilstand og arbeidsflyter, og forskjellene mellom Microsofts agenttyper. | Velg om demoen din trenger en agent i samme prosess, en lagret promptagent, kjøretidsmiljøet med forhåndsversjon av harness eller en hostet agent. |
+| [03 - Designmønstre for agenter](./03-agentic-design-patterns/README.md) | Vanlige mønstre for utforming av agentatferd. | Skisser brukerreisen før du skriver kode. |
+| [04 - Bruk av verktøy](./04-tool-use/README.md) | Hvordan agenter kaller verktøy for å hente data eller utføre handlinger. | Definer ett verktøy demoagenten din trenger. |
+| [05 - Agentisk RAG](./05-agentic-rag/README.md) | Hvordan gjenfinning forankrer agentsvar i dokumenter eller data. | Bestem hvilken kunnskapskilde demoen din bør søke i. |
+| [06 - Pålitelig AI](./06-building-trustworthy-agents/README.md) | Hvordan du legger til sikkerhetstiltak, tilsyn og tryggere atferd. | Legg til én regel for når agenten først bør spørre brukeren. |
+| [07 - Design av planlegging](./07-planning-design/README.md) | Hvordan agenter deler større mål opp i mindre trinn. | Skriv en plan på tre trinn for demoforespørselen din. |
+| [08 - Design av multiagentsystemer](./08-multi-agent/README.md) | Hvordan avhengigheter i rekkefølge og samtidige fan-out/fan-in-arbeidsflyter koordinerer spesialiserte agenter. | Bestem om agentene kan jobbe uavhengig, eller om én må motta resultatet fra en annen. |
+| [09 - Metakognisjon](./09-metacognition/README.md) | Hvordan agenter kan gjennomgå og forbedre sine egne resultater. | Legg til en siste egenkontroll før agenten svarer. |
 | [10 - AI-agenter i produksjon](./10-ai-agents-production/README.md) | Hva som endrer seg når en agent går fra demo til produksjon. | List opp hva du ville overvåket: kvalitet, kostnad, ventetid, feil. |
-| [11 - Agentiske protokoller](./11-agentic-protocols/README.md) | Hvordan protokoller kobler agenter til verktøy og andre agenter. | Identifiser hvor en standardprotokoll kan forenkle integrasjonen. |
-| [12 - Kontekst-engineering](./12-context-engineering/README.md) | Hvordan velge, trimme, isolere og håndtere kontekst. | Bestem hva som hører hjemme i prompten og hva som bør holdes utenfor. |
-| [13 - Agentminne](./13-agent-memory/README.md) | Hvordan agenter kan lagre nyttig informasjon på tvers av interaksjoner. | Velg ett sikkert preferansepunkt demoen din kan huske. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Rammeverksspesifikke byggeklosser for agenter og arbeidsflyter, pluss hosting av LangChain/LangGraph-agenter på Microsoft Foundry. | Kartlegg demoens steg til rammeverkskonsepter. |
-| [15 - Agenter for databruk](./15-browser-use/README.md) | Hvordan agenter kan interagere med nettleser- eller UI-flater, inkludert virkelige eksempler som Microsoft Project Opal. | Velg én nettleseroppgave som fortsatt bør kreve brukergodkjenning. |
-| [16 - Distribuering av skalerbare agenter](./16-deploying-scalable-agents/README.md) | Hvordan ta en agent fra prototype til en skalerbar, observerbar produksjonsdistribuering på Microsoft Foundry (hostede agenter, modellruting, caching, evalueringsporter, røyktester). | List produksjonsutfordringer demoen din fortsatt trenger: hosting, ruting, kostnad, evaluering. |
-| [17 - Lage lokale AI-agenter](./17-creating-local-ai-agents/README.md) | Hvordan bygge lokal-første agenter som kjører helt på din maskin med Foundry Local og Qwen (lokale verktøy, lokal RAG, lokal MCP). | Bestem hvilke deler av demoen som bør forbli private og kjøre lokalt. |
-| [18 - Sikring av AI-agenter](./18-securing-ai-agents/README.md) | Hvordan gjøre agenthandlinger mer reviderbare og manipulasjonssikre. | Bestem hvilke handlinger i demoen som bør logges eller kvitteres. |
+| [11 - Agentprotokoller](./11-agentic-protocols/README.md) | Hvordan MCP, A2A og NLWeb kobler agenter til verktøy, data og andre agenter. MCP-eksemplene bruker den gjeldende 2.x Python SDK-en; arbeidsflyten i notatboken kjører i samme prosess, og eksterne A2A-avhengigheter er valgfrie. | Finn ut hvor en standardprotokoll kan forenkle integreringen, og skill mellom lokalt samarbeid og ekstern A2A-kommunikasjon. |
+| [12 - Kontekstteknikk](./12-context-engineering/README.md) | Hvordan du velger, forkorter, isolerer og håndterer kontekst. | Bestem hva som hører hjemme i ledeteksten, og hva som bør holdes utenfor. |
+| [13 - Agentminne](./13-agent-memory/README.md) | Hvordan agenter kan lagre nyttig informasjon mellom interaksjoner. | Velg én trygg preferanse demoen din kan huske. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Rammeverksspesifikke byggeklosser for agenter og arbeidsflyter, samt hvordan LangChain-/LangGraph-agenter hostes på Microsoft Foundry. | Knytt trinnene i demoen din til rammeverksbegreper. |
+| [15 - Agenter som bruker datamaskinen](./15-browser-use/README.md) | Hvordan agenter kan samhandle med nettlesere eller brukergrensesnitt, inkludert eksempler fra virkeligheten, som Microsoft Project Opal. | Velg én nettleseroppgave som fortsatt bør kreve bekreftelse fra brukeren. |
+| [16 - Distribusjon av skalerbare agenter](./16-deploying-scalable-agents/README.md) | Hvordan du tar en agent fra prototype til en skalerbar, observerbar produksjonsdistribusjon på Microsoft Foundry (hostede agenter, modellruting, hurtigbufring, evalueringsporter, røykprøver). | List opp produksjonsbehovene demoen din fortsatt har: hosting, ruting, kostnad, evaluering. |
+| [17 - Oppretting av lokale AI-agenter](./17-creating-local-ai-agents/README.md) | Hvordan du bygger lokale agenter som kjører helt på maskinen din med Foundry Local og Qwen (lokale verktøy, lokal RAG, lokal MCP). | Bestem hvilke deler av demoen din som bør forbli private og kjøre lokalt. |
+| [18 - Sikring av AI-agenter](./18-securing-ai-agents/README.md) | Hvordan du gjør agenthandlinger mer etterprøvbare og manipulasjonssikre. | Bestem hvilke handlinger i demoen din som bør loggføres eller kvitteres for. |
 
-## Validere distribuerte agenter med røyktester
+## Validering av distribuerte agenter med røykprøver
 
-Når du distribuerer en agent (Leksjon 16), er en **røyktest** den billigste første
-sjekken for at distribusjonen faktisk svarer. Dette depotet leverer kjøreklare
-kataloger under [tests/](./tests/README.md) for de deployerbare agentene i Leksjonene
-01, 04, 05, og 16, koblet til
-
-[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
-Handling. Kjør dem fra **Actions**-fanen etter å ha distribuert leksonens agent.
-Røyktester er en første port — offline- og online-evaluering (Leksjoner 10 og 16)
+Når du distribuerer en agent (leksjon 16), er en **røykprøve** den billigste første
+kontrollen for å bekrefte at distribusjonen faktisk svarer. Dette repoet inneholder ferdige kataloger
+under [tests/](./tests/README.md) for agentene som kan distribueres i leksjonene
+01, 04, 05 og 16, koblet til
+[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub-
+handlingen. Kjør dem fra fanen **Actions** etter at du har distribuert agenten fra leksjonen.
+Røykprøver er en første port — evaluering uten nett og på nett (leksjon 10 og 16)
 forteller deg hvor *god* agenten er.
 
-## Nøkkelideer på nybegynnervennlig språk
+## Viktige ideer forklart for nybegynnere
 
 ### Verktøy
 
 Et verktøy er noe agenten kan kalle for å gjøre arbeid utenfor modellen. Et godt verktøy
-har et klart navn, et smalt oppdrag, typede inndata, forutsigbart utdata og en trygg måte
+har et tydelig navn, en avgrenset oppgave, typede inndata, forutsigbare utdata og en trygg måte
 å feile på.
 
 For kursassistentdemoen kan et verktøy være:
@@ -138,103 +167,101 @@ For kursassistentdemoen kan et verktøy være:
 ### RAG og kunnskap
 
 RAG hjelper agenten med å svare ut fra kildemateriale i stedet for å gjette. I dette
-kurset kan det kildematerialet være leksjons-README-filer, kodeeksempler eller eksterne
-ressurser lenket fra leksjonene.
+kurset kan kildematerialet være README-filer for leksjoner, kodeeksempler eller eksterne
+ressurser som det lenkes til fra leksjonene.
 
 Bruk RAG når svaret bør være forankret i dokumenter, data eller gjeldende
 prosjektfiler.
 
 ### Planlegging
 
-Planlegging er nyttig når forespørselen har mer enn ett steg. Hold planer korte og
-synlige nok til at en utvikler eller bruker kan inspisere dem.
+Planlegging er nyttig når forespørselen har mer enn ett trinn. Hold planene korte og
+tydelige nok til at en utvikler eller bruker kan undersøke dem.
 
-For demoen kan en plan være:
+For demoen kan en plan se slik ut:
 
-1. Finn leksjoner relatert til bruk av verktøy.
+1. Finn leksjoner som handler om bruk av verktøy.
 2. Oppsummer de mest relevante leksjonene.
-3. Anbefal en øvingsoppgave.
+3. Anbefal én øvingsoppgave.
 
 ### Kontekst
 
-Kontekst er det modellen ser akkurat nå. For lite kontekst kan gjøre at agenten
-mister viktige detaljer. For mye kontekst kan gjøre agenten tregere, dyrere,
-eller lettere forvirret.
+Kontekst er det modellen ser akkurat nå. For lite kontekst kan føre til at agenten
+overser viktige detaljer. For mye kontekst kan gjøre agenten tregere, dyrere
+eller lettere å forvirre.
 
-God kontekstdesign betyr å velge riktig informasjon for neste modellkall.
-
+God kontekstteknikk handler om å velge riktig informasjon for det neste modell-
+kallet.
 
 ### Minne
 
-Minne er informasjon lagret for senere. Ikke lagre alt. Lagre informasjon
-bare når det er nyttig, trygt og enkelt å oppdatere eller slette.
+Minne er informasjon som lagres for senere bruk. Ikke lagre alt. Lagre informasjon
+bare når den er nyttig, trygg og enkel å oppdatere eller slette.
 
-For eksempel kan det være nyttig å huske at "brukeren foretrekker Python-eksempler".
-Å huske sensitiv personlig informasjon er vanligvis ikke lurt.
+Det kan for eksempel være nyttig å huske at «eleven foretrekker Python-eksempler».
+Å huske sensitive personopplysninger er som regel ikke det.
 
 ### Evaluering og observerbarhet
 
-Evaluering spør: gjorde agenten det rette?
+Evaluering spør: gjorde agenten det riktige?
 
 Observerbarhet spør: kan vi se hvordan det skjedde?
 
-For produksjonsagenter, følg med på modellkall, verktøykall, hentet kontekst,
-latens, kostnad, feil og brukerfeedback.
+For agenter i produksjon bør du holde oversikt over modellkall, verktøykall, hentet kontekst,
+forsinkelse, kostnader, feil og tilbakemeldinger fra brukerne.
 
 ### Tillit og sikkerhet
 
-Pålitelige agenter trenger mer enn en hjelpsom prompt. Bruk minst mulig privilegerte verktøy,
-menneskelig godkjenning for handlinger med stor innvirkning, dataredigering der det trengs, og logger eller
-kvitteringer for handlinger som må revideres.
+Pålitelige agenter trenger mer enn en hjelpsom instruks. Bruk verktøy med minst mulige privilegier,
+menneskelig godkjenning for handlinger med stor påvirkning, avidentifisering av data der det trengs, og logger eller
+kvitteringer for handlinger som må kunne revideres.
 
 ## En 15-minutters gjennomgangsrutine
 
 Bruk denne rutinen etter hver leksjon:
 
 1. **Oppsummer leksjonen i én setning.**
-2. **Navngi den nye agentkapasiteten.** For eksempel: verktøybruk, henting,
+2. **Nevn den nye agentfunksjonen.** For eksempel: bruk av verktøy, informasjonsinnhenting,
    planlegging, minne, observerbarhet eller sikkerhet.
-3. **Legg den til kursassistentdemoen.** Hva endrer seg i demoen nå?
-4. **Finn risikoen.** Hva kan gå galt hvis denne kapasiteten misbrukes?
-5. **Skriv ett testspørsmål.** Hvordan ville du sjekke at agenten oppfører seg bra?
+3. **Legg den til i demonstrasjonen av kursassistenten.** Hva endres nå i demonstrasjonen?
+4. **Finn risikoen.** Hva kan gå galt hvis denne funksjonen misbrukes?
+5. **Skriv ett testspørsmål.** Hvordan ville du sjekket at agenten oppfører seg godt?
 
-## Rask egenkontroll
+## Rask egenvurdering
 
 Før du går videre, prøv å svare på disse spørsmålene:
 
-1. Hva kan en agent gjøre som en vanlig chatbot ikke kan gjøre alene?
+1. Hva kan en agent gjøre på egen hånd som en vanlig chatbot ikke kan?
 2. Hvilket verktøy trenger agenten din først, og hvorfor?
-3. Hvilken kunnskapskilde bør forankre agentens svar?
+3. Hvilken kunnskapskilde bør ligge til grunn for agentens svar?
 4. Hvilken kontekst bør inkluderes i neste modellkall?
-
 5. Hva bør agenten huske, og hva bør den unngå å lagre?
-6. Når bør agenten be om godkjenning fra et menneske?
-7. Hvilke logger, spor eller kvitteringer vil hjelpe deg med å feilsøke eller revidere agenten senere?
+6. Når bør agenten be om menneskelig godkjenning?
+7. Hvilke logger, spor eller kvitteringer kan hjelpe deg med å feilsøke eller revidere agenten senere?
 
+## Forslag til avsluttende prosjektøvelse
 
-## Foreslått avsluttende oppgave
+Bygg en liten agent som hjelper en elev med å finne fram i dette
+repositoriet mot slutten av kurset.
 
-På slutten av kurset, lag en liten agent som hjelper en lærende med å navigere i dette
-depotet.
-
-Minimum versjon:
+Minimumsversjon:
 
 - Ta imot et emne fra brukeren.
 - Finn de mest relevante leksjonene.
-- Oppsummer hva som skal leses først.
+- Oppsummer hva brukeren bør lese først.
 - Foreslå én praktisk oppgave.
 - Vis hvilke leksjonsfiler eller lenker som ble brukt.
 
 Utvidet versjon:
 
-- Husk brukerens foretrukne programmeringsspråk.
+- Husk elevens foretrukne programmeringsspråk.
 - Bruk en enkel plan før du svarer.
-- Legg til et selvkontrollsteg før det endelige svaret.
-- Loggfør verktøysanrop og hentede kilder.
-- Be om bekreftelse før du åpner nettleser eller UI-automatiseringsoppgaver.
+- Legg til et trinn for egenkontroll før det endelige svaret.
+- Loggfør verktøykall og hentede kilder.
+- Be om bekreftelse før nettleser- eller UI-automatiseringsoppgaver startes.
 
 Dette gir deg en liten, men realistisk måte å øve på verktøy, RAG, planlegging,
-kontekst, hukommelse, overvåking og tillit i ett prosjekt.
+kontekst, minne, observerbarhet og tillit i ett prosjekt.
 
 ---
 

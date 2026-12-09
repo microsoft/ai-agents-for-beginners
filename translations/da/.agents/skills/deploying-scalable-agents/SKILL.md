@@ -2,93 +2,93 @@
 name: deploying-scalable-agents
 license: MIT
 ---
-# Udrulning af skalerbare agenter med Microsoft Foundry
+# Implementering af skalerbare agenter med Microsoft Foundry
 
-> Følgesvendskompetence til [Lektion 16 – Udrulning af skalerbare agenter](../../../16-deploying-scalable-agents/README.md).
-> Brug den til at hjælpe en lærende med at flytte en agent fra prototype til en skalerbar, observerbar
-> produktionsudrulning. Underbyg hver anbefaling med lektionens indhold og
-> den kørende notesbog; opfind ikke Foundry-API'er.
+> Supplerende færdighed til [Lektion 16 – Implementering af skalerbare agenter](../../../16-deploying-scalable-agents/README.md).
+> Brug den til at hjælpe en kursist med at flytte en agent fra prototype til en
+> skalerbar produktionsimplementering med observerbarhed. Forankr alle anbefalinger i lektionens indhold og
+> den kørbare notebook; opfind ikke Foundry-API'er.
 
-## Triggere
+## Udløsere
 
-Aktivér denne færdighed, når en lærende ønsker at:
-- Udrulle en agent til Microsoft Foundry som en **hostet agent** og gøre den versionsstyret/observerbar.
-- Vælge mellem **klient-hostet, hostet agent og agent-workflow** udrulningsmønstre.
-- Tilføje **modelruting**, **respons-caching** eller **begrænset samtidighed** for at styre latenstid og omkostninger.
-- Tilføje en **evalueringsport** så en dårlig agentversion ikke kan udgives.
-- Tilføje et **menneske-i-loop-godkendelsestrin** for højrisikohandlinger.
-- Instrumentere en agent med **OpenTelemetry** tracing til produktionsobserverbarhed.
-- **Røgt-test** en udrullet agent som en hurtig port efter udrulning.
+Aktivér denne færdighed, når en kursist vil:
+- Implementere en agent i Microsoft Foundry som en **hostet agent** og gøre den versionsstyret og observerbar.
+- Vælge mellem implementeringsmønstrene **klienthostet, hostet agent og agentarbejdsforløb**.
+- Tilføje **modelrouting**, **responscaching** eller **begrænset samtidighed** for at styre latenstid og omkostninger.
+- Tilføje en **evalueringsport**, så en dårlig agentversion ikke kan sættes i drift.
+- Tilføje et trin med **menneskelig godkendelse** for handlinger med høj risiko.
+- Instrumentere en agent med **OpenTelemetry**-sporing for observerbarhed i produktion.
+- **Smoke-teste** en implementeret agent som en hurtig kontrol efter implementeringen.
 
-## Kerne-mindre model
+## Grundlæggende mental model
 
-En produktionsagent er mest det operationelle skelet *omkring* modellen (~80%),
-ikke selve modellen. Kortlæg hver anbefaling til en af disse bekymringer:
+En produktionsagent består for det meste af det operationelle skelet *omkring* modellen (~80 %),
+ikke af selve modellen. Knyt hver anbefaling til et af disse hensyn:
 
-| Bekymring | Prototype → Produktion |
+| Hensyn | Prototype → Produktion |
 |---------|------------------------|
-| Hosting | notesbog → versionsstyret hostet tjeneste |
-| Identitet | din `az login` → administreret identitet + scoped RBAC |
-| Status | in-memory → eksternt tråd-/hukommelseslager |
-| Fejl | traceback → genforsøg, backoffs, alarmer |
-| Omkostning | "et par cent" → sporet, rutet, cached, budgetteret |
-| Kvalitet | øjekast → automatiseret evalueringsport |
-| Tillid | du godkender → politik + menneske-i-loop |
+| Hosting | notebook → versionsstyret hostet tjeneste |
+| Identitet | din `az login` → administreret identitet + begrænset RBAC |
+| Tilstand | i hukommelsen → eksternaliseret tråd-/hukommelseslager |
+| Fejl | traceback → gentagne forsøg, reserver, alarmer |
+| Omkostninger | "et par cent" → sporet, routet, cachet, budgetteret |
+| Kvalitet | vurdering med øjemål → automatiseret evalueringsport |
+| Tillid | du godkender → politik + menneskelig kontrol |
 
-## Udrulningsmønstre (vælg et, eller kombinér)
+## Implementeringsmønstre (vælg ét, eller kombinér)
 
-1. **Klient-hostet** — ræsonneringssløjfen kører i din proces. Maks kontrol; du ejer skalering/status.
-2. **Hostet agent (Foundry Agent Service)** — Foundry hoster sløjfen, gemmer tråde, håndhæver RBAC/indholdssikkerhed, viser agenten i portalen. Mindre kontrol, langt mindre operationsflade.
-3. **Agent-workflow** — flere agenter/værktøjer sammensat til en graf med forgreninger, godkendelsesnoder og holdbare checkpoints.
+1. **Klienthostet** — ræsonneringsløkken kører i din proces. Maksimal kontrol; du står for skalering/tilstand.
+2. **Hostet agent (Foundry Agent Service)** — Foundry hoster løkken, gemmer tråde, håndhæver RBAC/sikkerhed for indhold og viser agenten i portalen. Mindre kontrol, langt mindre operationelt arbejde.
+3. **Agentarbejdsforløb** — flere agenter/værktøjer sammensat i en graf med forgreninger, godkendelsesnoder og holdbare kontrolpunkter.
 
-## Livscyklus (sløjfen der leverer en agent)
+## Livscyklus (løkken, der sætter en agent i drift)
 
-`opret → versioner → evaluer (port) → udrul hostet → observer online → indsamle fejl → gentag`.
-**Offline evaluering er en port, ikke en eftertanke** — en version udgives ikke
-medmindre den klarer tærsklen. Online observerbarhed fodrer rigtige fejl tilbage
-til den offline testsæt.
+`create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
+**Offlineevaluering er en port, ikke noget, der kommer bagefter** — en version sættes ikke i drift,
+medmindre den klarer tærsklen. Onlineobserverbarhed sender faktiske fejl tilbage
+til offline-testdatasættet.
 
-## Skalerings- og omkostningshåndtag (i prioriteret rækkefølge)
+## Greb til skalering og omkostninger (i prioriteret rækkefølge)
 
-1. **Vælg modelstørrelse korrekt** — brug den mindste model der passerer evalueringsporten.
-2. **Ruter efter kompleksitet** — lille/hurtig model til simple forespørgsler, stor model til ægte ræsonnering (DIY klassifikator eller Foundry Model Router).
-3. **Cache** — betjen næsten-duplikat-forespørgsler uden modelopkald.
-4. **Stateless design + begrænset samtidighed** — eksternaliser status; genforsøg med udskydelse.
+1. **Tilpas modellens størrelse** — brug den mindste model, der klarer evalueringsporten.
+2. **Rout efter kompleksitet** — lille/hurtig model til simple anmodninger, stor model til egentlig ræsonnering (DIY-klassifikator eller Foundry Model Router).
+3. **Cache** — håndter næsten identiske anmodninger uden et modelkald.
+4. **Tilstandsfuldt design + begrænset samtidighed** — eksternaliser tilstand; gentag forsøget med eksponentiel ventetid.
 
-## Nøglemønstre der skal genskabes
+## Vigtige mønstre, der skal genskabes
 
-Peg den lærende hen imod disse fra notesbogen
+Henvis kursisten til disse fra notebooken
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Forespørgselsbehandler**: cache → rute efter kompleksitet → trace span → kør → cache.
-- **Evalueringsport**: score et offline testsæt; returnér `pass_rate >= threshold` og udrul kun hvis sandt.
-- **Menneskelig godkendelse**: `@tool(approval_mode="always_require")` til handlinger som store refunderinger.
-- **Tracing**: indpak hver forespørgsel i `tracer.start_as_current_span(...)` og sæt attributter som `routed.model`, `customer.id`.
+- **Anmodningshandler**: cache → rout efter kompleksitet → sporingsspan → kør → cache.
+- **Evalueringsport**: bedøm et offline-testdatasæt; returnér `pass_rate >= threshold` og implementér kun, hvis værdien er sand.
+- **Menneskelig godkendelse**: `@tool(approval_mode="always_require")` for handlinger som store tilbagebetalinger.
+- **Sporing**: pak hver anmodning ind i `tracer.start_as_current_span(...)`, og angiv attributter som `routed.model`, `customer.id`.
 
-## Røg-test af en udrullet agent
+## Smoke-test af en implementeret agent
 
-Efter udrulning, bekræft at endpoint rent faktisk svarer (en grøn udrulning kan stadig være
-stille). Brug [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-handlen via [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-med kataloget i [`tests/`](../../../tests/README.md). Køreren POST'er hver
-prompt til `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
-og tjekker svarets tekst. Identiteten har brug for rollen **Azure AI User** på
-Foundry projektomfang; token-auditoriet skal være `https://ai.azure.com/`.
+Efter implementeringen skal du kontrollere, at slutpunktet faktisk svarer (en grøn implementering kan stadig være
+tavs). Brug handlingen [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+via [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+med kataloget i [`tests/`](../../../tests/README.md). Testprogrammet sender hvert
+prompt med POST til `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+og kontrollerer svarteksten. Brug **Foundry Agent Consumer** på agenten eller
+på projektet for flere agenter. Anmod om et token til Foundry-målgruppen.
 
-Læg portene lagvis: **røgtest** (tilgængelig/svarende, ved hver udrulning) → **offline
-evaluering** (god nok til udrulning, før forfremmelse) → **online evaluering** (hvordan
-går det "derude", kontinuerligt).
+Lag kontrollerne: **smoke-test** (kan nås/svarer, ved hver implementering) → **offline-
+evaluering** (god nok til at blive sat i drift, før promovering) → **onlineevaluering** (hvordan
+klarer den sig i virkeligheden, løbende).
 
-## Enterprise-kontroller
+## Virksomhedskontroller
 
-- **RBAC**: giv hver hostet agent en administreret identitet med mindst privilegium.
-- **MCP i produktion**: behandl hver MCP-server som en ikke-pålidelig grænse — fastlås version, afgræns identitet, valider output, rate-limiting, udsæt aldrig hemmeligheder.
+- **RBAC**: giv hver hostet agent en administreret identitet med mindst mulige rettigheder.
+- **MCP i produktion**: betragt hver MCP-server som en ikke-betroet grænse — fastlås versionen, begræns dens identitet, valider output, begræns anmodningsraten, og eksponér aldrig hemmeligheder.
 
-## Vogtere for assistenten
+## Sikkerhedsforanstaltninger for assistenten
 
-- Foretræk det kanoniske `FoundryChatClient(...)` + `provider.as_agent(...)` mønster brugt gennem kurset.
-- Lov ikke levende-Azure resultater, du ikke har verificeret; anbefal røgt-test workflowen for at bekræfte en udrulning.
-- Hold evaluering og omkostningsråd bundet sammen: evaluering sætter kvalitetsgulvet, routing/caching holder omkostningerne tæt ved det gulv.
+- Foretræk det kanoniske mønster `FoundryChatClient(...)` + `provider.as_agent(...)`, der bruges på tværs af kurset.
+- Lov ikke resultater fra Azure i realtid, som du ikke har verificeret; anbefal smoke-test-arbejdsgangen for at bekræfte en implementering.
+- Knyt altid råd om evaluering og omkostninger sammen: evaluering fastsætter kvalitetsniveauet, mens routing/caching holder omkostningerne tæt på dette niveau.
 
 ---
 

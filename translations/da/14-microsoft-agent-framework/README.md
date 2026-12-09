@@ -1,56 +1,56 @@
-# Undersøgelse af Microsoft Agent Framework
+# Udforsk Microsoft Agent Framework
 
 ![Agent Framework](../../../translated_images/da/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
 ### Introduktion
 
-Denne lektion vil dække:
+Denne lektion gennemgår:
 
-- Forstå Microsoft Agent Framework: Nøglefunktioner og værdi  
-- Undersøgelse af nøglebegreber i Microsoft Agent Framework
-- Avancerede MAF-mønstre: Workflows, middleware og hukommelse
+- Forståelse af Microsoft Agent Framework: Nøglefunktioner og værdi  
+- Udforskning af nøglebegreberne i Microsoft Agent Framework
+- Avancerede MAF-mønstre: arbejdsgange, middleware og hukommelse
 
 ## Læringsmål
 
-Efter at have gennemført denne lektion ved du, hvordan du:
+Når du har gennemført denne lektion, ved du, hvordan du:
 
 - Bygger produktionsklare AI-agenter ved hjælp af Microsoft Agent Framework
-- Anvender kernefunktionerne i Microsoft Agent Framework på dine agentrelaterede anvendelsestilfælde
-- Bruger avancerede mønstre inklusive workflows, middleware og observerbarhed
+- Anvender kernefunktionerne i Microsoft Agent Framework til dine agentbaserede brugsscenarier
+- Bruger avancerede mønstre, herunder arbejdsgange, middleware og observerbarhed
 
 ## Kodeeksempler 
 
-Kodeeksempler for [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) kan findes i dette repository under filerne `xx-python-agent-framework` og `xx-dotnet-agent-framework`.
+Kodeeksempler til [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) findes i dette repository i filerne `xx-python-agent-framework` og `xx-dotnet-agent-framework`.
 
 ## Forståelse af Microsoft Agent Framework
 
 ![Framework Intro](../../../translated_images/da/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) er Microsofts samlede framework til at bygge AI-agenter. Det tilbyder fleksibilitet til at imødekomme den brede vifte af agentrelaterede anvendelser, der ses i både produktions- og forskningsmiljøer, herunder:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) er Microsofts samlede framework til at bygge AI-agenter. Det giver fleksibilitet til at håndtere den brede vifte af agentbaserede brugsscenarier, der ses i både produktions- og forskningsmiljøer, herunder:
 
-- **Sekventiel agentorkestrering** i scenarier hvor trin-for-trin workflows er nødvendige.
-- **Samtidig orkestrering** i scenarier hvor agenter skal fuldføre opgaver samtidigt.
-- **Gruppechat orkestrering** i scenarier hvor agenter kan samarbejde om én opgave.
-- **Overdragelsesorkestrering** i scenarier hvor agenter afleverer opgaven til hinanden, efterhånden som underopgaverne bliver fuldført.
-- **Magnetisk orkestrering** i scenarier hvor en lederagent skaber og ændrer en opgaveliste og håndterer koordineringen af underagenter til at fuldføre opgaven.
+- **Orkestrering af sekventielle agenter** i scenarier, hvor arbejdsgange trin for trin er nødvendige.
+- **Samtidig orkestrering** i scenarier, hvor agenter skal fuldføre opgaver på samme tid.
+- **Orkestrering af gruppechat** i scenarier, hvor agenter kan samarbejde om én opgave.
+- **Overdragelsesorkestrering** i scenarier, hvor agenter overdrager opgaven til hinanden, efterhånden som underopgaverne fuldføres.
+- **Magnetisk orkestrering** i scenarier, hvor en manager-agent opretter og ændrer en opgaveliste og koordinerer underagenterne, så opgaven fuldføres.
 
-For at levere AI-agenter i produktion har MAF også inkluderet funktioner til:
+For at levere AI-agenter i produktion indeholder MAF også funktioner til:
 
-- **Observerbarhed** gennem brug af OpenTelemetry, hvor hver handling fra AI-agenten inklusive værktøjsindkaldelse, orkestreringstrin, ræsonnement og ydelsesovervågning gennem Microsoft Foundry dashboards.
-- **Sikkerhed** ved at hoste agenter nativt på Microsoft Foundry, som inkluderer sikkerhedskontroller såsom rollebaseret adgang, privat databehandling og indbygget indholdssikkerhed.
-- **Holdbarhed** da agenttråde og workflows kan pause, genoptage og gendanne fra fejl, hvilket muliggør længere kørende processer.
-- **Kontrol** da human-in-the-loop workflows understøttes, hvor opgaver markeres som krævende menneskelig godkendelse.
+- **Observerbarhed** via brug af OpenTelemetry, hvor alle AI-agentens handlinger, herunder værktøjskald, orkestreringstrin og ræsonnement, spores, og ydeevnen overvåges via Microsoft Foundry-dashboards.
+- **Sikkerhed** ved at hoste agenterne direkte på Microsoft Foundry, som omfatter sikkerhedskontroller såsom rollebaseret adgang, håndtering af private data og indbygget indholdssikkerhed.
+- **Robusthed** da agenttråde og arbejdsgange kan sættes på pause, genoptages og gendannes efter fejl, hvilket muliggør længerevarende processer.
+- **Kontrol** da arbejdsgange med menneskelig indblanding understøttes, hvor opgaver markeres som krævende menneskelig godkendelse.
 
-Microsoft Agent Framework fokuserer også på at være interoperabel ved at:
+Microsoft Agent Framework fokuserer også på interoperabilitet ved at:
 
-- **Være cloud-agnostisk** - Agenter kan køre i containere, on-premises og på tværs af flere forskellige clouds.
-- **Være leverandøruafhængig** - Agenter kan oprettes gennem dit foretrukne SDK, inklusiv Azure OpenAI og OpenAI
-- **Integrere åbne standarder** - Agenter kan bruge protokoller som Agent-til-Agent (A2A) og Model Context Protocol (MCP) til at opdage og bruge andre agenter og værktøjer.
-- **Plugins og connectorer** - Forbindelser kan laves til data- og hukommelsestjenester som Microsoft Fabric, SharePoint, Pinecone og Qdrant.
+- **Være clouduafhængigt** - Agenter kan køre i containere, lokalt og på tværs af flere forskellige clouds.
+- **Være udbyderuafhængigt** - Agenter kan oprettes via dit foretrukne SDK, herunder Azure OpenAI og OpenAI
+- **Integrere åbne standarder** - Agenter kan bruge protokoller som Agent-to-Agent(A2A) og Model Context Protocol (MCP) til at finde og bruge andre agenter og værktøjer.
+- **Plugins og forbindelser** - Der kan oprettes forbindelser til data- og hukommelsestjenester såsom Microsoft Fabric, SharePoint, Pinecone og Qdrant.
 
-Lad os se på, hvordan disse funktioner anvendes på nogle af kernebegreberne i Microsoft Agent Framework.
+Lad os se på, hvordan disse funktioner anvendes i nogle af kernebegreberne i Microsoft Agent Framework.
 
-Kør din Microsoft Agent Framework-kode lokalt, deployér den til Microsoft Foundry som en hostet agent, eller forbind den til en Foundry prompt-agent. Ved at bruge en prompt-agent kører Foundry den agents orkestrering; ved at deployere en hostet agent ejer din kode orkestreringen, mens Foundry håndterer hosting. Gennemgå [Microsoft agent typer på et øjeblik i Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agenttyper-på-et-øjeblik) for at skelne dit frameworkvalg fra dine runtime- og hostingvalg.
+Kør din Microsoft Agent Framework-kode lokalt, udrul den til Microsoft Foundry som en hostet agent, eller forbind den til en Foundry-promptagent. Når du bruger en promptagent, kører Foundry agentens orkestrering; når du udruller en hostet agent, styrer din kode orkestreringen, mens Foundry håndterer hosting. Se [Microsoft-agenttyper på et øjeblik i lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) for at skelne dit valg af framework fra dine valg af runtime og hosting.
 
 ## Nøglebegreber i Microsoft Agent Framework
 
@@ -60,10 +60,10 @@ Kør din Microsoft Agent Framework-kode lokalt, deployér den til Microsoft Foun
 
 **Oprettelse af agenter**
 
-Agentoprettelse sker ved at definere inferencetjenesten (LLM-udbyder), et
-sæt instruktioner, som AI-agenten skal følge, og et tildelt `name`.
-Installer kursusafhængighederne og konfigurer dit Microsoft Foundry-projekt
-ved hjælp af [kursusopsætningsguiden](../00-course-setup/README.md) inden du kører
+Agenter oprettes ved at definere inferenstjenesten (LLM-udbyderen), et
+sæt instruktioner, som AI-agenten skal følge, og en tildelt `name`.
+Installer kursets afhængigheder, og konfigurer dit Microsoft Foundry-projekt
+ved hjælp af [kursets opsætningsvejledning](../00-course-setup/README.md), før du kører
 disse eksempler.
 
 ```python
@@ -86,9 +86,9 @@ agent = client.as_agent(
 )
 ```
 
-For et standalone Azure OpenAI-endpoint, se [Lektion 2 Azure OpenAI-eksempel](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-Hvis du også bruger OpenAI, sæt `OPENAI_API_KEY` i dit miljø. `OpenAIChatClient`
-bruger Responses API'en og `OpenAIChatCompletionClient` bruger Chat Completions API'en.
+Se [Azure OpenAI-eksemplet fra lektion 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) for et selvstændigt Azure OpenAI-slutpunkt.
+Hvis du også bruger OpenAI, skal du angive `OPENAI_API_KEY` i dit miljø. `OpenAIChatClient`
+bruger Responses API, og `OpenAIChatCompletionClient` bruger Chat Completions API.
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
@@ -101,8 +101,8 @@ chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
 )
 ```
 
-For et OpenAI-kompatibelt Chat Completions-endpoint, angiv dets base-URL og model.
-Dette [MiniMax](https://platform.minimaxi.com/) eksempel kræver også `MINIMAX_API_KEY`.
+Angiv basis-URL'en og modellen for et Chat Completions-slutpunkt, der er kompatibelt med OpenAI.
+Dette [MiniMax](https://platform.minimaxi.com/)-eksempel kræver også `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -112,12 +112,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-For fjerne agenter, der bruger A2A-protokollen, se [Lektion 11 A2A-eksempel](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+Se [A2A-eksemplet fra lektion 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) for fjernagenter, der bruger A2A-protokollen.
 
 **Kørsel af agenter**
 
-Brug `agent.run()` for et komplet svar. For at modtage opdateringer efterhånden som de kommer,
-iterér over `agent.run(..., stream=True)`.
+Brug `agent.run()` for at få et komplet svar. Hvis du vil modtage opdateringer, efterhånden som de kommer,
+skal du gennemløbe `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,13 +130,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-Hver agenekørsel kan også have muligheder for at tilpasse parametre som `max_tokens`, der bruges af agenten, `tools`, som agenten kan kalde, og endda selve `model`, der bruges af agenten.
+Hver agentkørsel kan også have indstillinger til at tilpasse parametre såsom `max_tokens`, som agenten bruger, `tools`, som agenten kan kalde, og endda selve `model`, der bruges til agenten.
 
-Dette er nyttigt i tilfælde, hvor specifikke modeller eller værktøjer kræves for at fuldføre en brugers opgave.
+Dette er nyttigt i tilfælde, hvor der kræves bestemte modeller eller værktøjer for at fuldføre en brugers opgave.
 
 **Værktøjer**
 
-Værktøjer kan defineres både ved oprettelse af agenten:
+Værktøjer kan defineres både, når agenten defineres:
 
 ```python
 from typing import Annotated
@@ -160,17 +160,17 @@ agent_with_tools = client.as_agent(
 )
 ```
 
-og også ved kørsel af agenten:
+og når agenten køres:
 
 ```python
 result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
 print(result.text)
 ```
 
-**Agent-sessioner**
+**Agentsessioner**
 
-Brug `agent.create_session()` og aflever den samme session til hver kørsel for at bevare
-samtalestatus på tværs af omgange. En kørsel uden session deler ikke kontekst
+Brug `agent.create_session()`, og send den samme session til hver kørsel for at bevare
+samtaletilstanden på tværs af ture. En kørsel uden en session deler ikke kontekst
 med en senere kørsel.
 
 ```python
@@ -189,15 +189,15 @@ saved_session = session.to_dict()
 resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**Agent-middleware**
+**Agentmiddleware**
 
-Agenter interagerer med værktøjer og LLM'er for at fuldføre brugerens opgaver. I visse scenarier ønsker vi at udføre eller registrere noget midt i disse interaktioner. Agent-middleware gør det muligt gennem:
+Agenter interagerer med værktøjer og LLM'er for at fuldføre brugernes opgaver. I visse scenarier vil vi gerne udføre handlinger eller spore det, der sker imellem disse interaktioner. Agentmiddleware gør det muligt via:
 
 *Funktionsmiddleware*
 
-Denne middleware tillader os at udføre en handling mellem agenten og en funktion/værktøj, som den vil kalde. Et eksempel på brug er, når man ønsker at logge funktionskaldet.
+Denne middleware giver os mulighed for at udføre en handling mellem agenten og en funktion/et værktøj, som den skal kalde. Et eksempel på, hvornår det kan bruges, er, hvis du vil logge funktionskaldet.
 
-I koden nedenfor definerer `next` om den næste middleware eller den faktiske funktion skal kaldes.
+I koden nedenfor afgør `next`, om den næste middleware eller selve funktionen skal kaldes.
 
 ```python
 async def logging_function_middleware(
@@ -215,11 +215,11 @@ async def logging_function_middleware(
     print(f"[Function] {context.function.name} completed")
 ```
 
-*Chat Middleware*
+*Chatmiddleware*
 
-Denne middleware tillader os at udføre eller logge en handling mellem agenten og anmodningerne til LLM'en.
+Denne middleware giver os mulighed for at udføre en handling eller logge den mellem agenten og forespørgslerne til LLM'en.
 
-Dette indeholder vigtige oplysninger såsom `messages`, som sendes til AI-tjenesten.
+Den indeholder vigtige oplysninger såsom de `messages`, der sendes til AI-tjenesten.
 
 ```python
 async def logging_chat_middleware(
@@ -240,18 +240,18 @@ async def logging_chat_middleware(
 
 **Agenthukommelse**
 
-Som dækket i `Agentic Memory` lektionen, er hukommelse et vigtigt element for at gøre agenten i stand til at operere over forskellige kontekster. MAF tilbyder flere forskellige typer hukommelser:
+Som gennemgået i lektionen `Agentic Memory` er hukommelse et vigtigt element, der gør agenten i stand til at arbejde på tværs af forskellige kontekster. MAF tilbyder flere forskellige typer hukommelse:
 
-*In-Memory Storage*
+*Hukommelse i hukommelsen*
 
-Dette er hukommelsen, der lagres i sessioner under applikationens runtime.
+Dette er den hukommelse, der gemmes i sessioner under programmets kørsel.
 
 ```python
 session = agent.create_session()
 response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
-*Vedvarende beskeder*
+*Vedvarende meddelelser*
 
 Denne hukommelse bruges til at gemme samtalehistorik på tværs af forskellige sessioner. Den defineres ved hjælp af `chat_message_store_factory` :
 
@@ -272,7 +272,7 @@ agent = ChatAgent(
 
 *Dynamisk hukommelse*
 
-Denne hukommelse tilføjes konteksten, før agenter køres. Disse hukommelser kan lagres i eksterne tjenester som mem0:
+Denne hukommelse føjes til konteksten, før agenterne køres. Disse hukommelser kan gemmes i eksterne tjenester såsom mem0:
 
 ```python
 from agent_framework.mem0 import Mem0Provider
@@ -292,9 +292,9 @@ agent = ChatAgent(
 
 ```
 
-**Agent-observerbarhed**
+**Observerbarhed for agenter**
 
-Observerbarhed er vigtigt for at bygge pålidelige og vedligeholdbare agentbaserede systemer. MAF integreres med OpenTelemetry for at levere tracing og målinger for bedre observerbarhed.
+Observerbarhed er vigtig for at bygge pålidelige og vedligeholdelsesvenlige agentbaserede systemer. MAF integreres med OpenTelemetry for at levere sporing og målinger, der giver bedre observerbarhed.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -308,23 +308,23 @@ counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
 ```
 
-### Workflows
+### Arbejdsgange
 
-MAF tilbyder workflows, som er prædefinerede trin til at fuldføre en opgave og inkluderer AI-agenter som komponenter i disse trin.
+MAF tilbyder arbejdsgange med foruddefinerede trin til at fuldføre en opgave, hvor AI-agenter indgår som komponenter i trinnene.
 
-Workflows består af forskellige komponenter, der tillader bedre kontrolflow. Workflows muliggør også **multi-agent orkestrering** og **checkpointing** for at gemme workflow-tilstande.
+Arbejdsgange består af forskellige komponenter, der giver bedre kontrol over flowet. Arbejdsgange muliggør også **orkestrering af flere agenter** og **kontrolpunkter**, så arbejdsgangens tilstande kan gemmes.
 
-Kernekomponenterne i et workflow er:
+Kernekomponenterne i en arbejdsgang er:
 
-**Udførere**
+**Eksekutorer**
 
-Udførere modtager inputbeskeder, udfører deres tildelte opgaver og producerer derefter en outputbesked. Dette bevæger workflowet frem mod at fuldføre den større opgave. Udførere kan være enten AI-agent eller brugerdefineret logik.
+Eksekutorer modtager inputmeddelelser, udfører deres tildelte opgaver og producerer derefter en outputmeddelelse. Dette fører arbejdsgangen videre mod fuldførelsen af den overordnede opgave. Eksekutorer kan enten være AI-agenter eller brugerdefineret logik.
 
 **Kanter**
 
-Kanter bruges til at definere flowet af beskeder i et workflow. Disse kan være:
+Kanter bruges til at definere meddelelsesflowet i en arbejdsgang. De kan være:
 
-*Direkte kanter* - Simple én-til-én forbindelse mellem udførere:
+*Direkte kanter* - Enkle forbindelser én til én mellem eksekutorer:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -335,67 +335,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Betingede kanter* - Aktiveres efter at en bestemt betingelse er opfyldt. For eksempel når hotelværelser ikke er tilgængelige, kan en udfører foreslå andre muligheder.
+*Betingede kanter* - Aktiveres, når en bestemt betingelse er opfyldt. Hvis hotelværelserne f.eks. ikke er ledige, kan en eksekutor foreslå andre muligheder.
 
-*Switch-case kanter* - Leder beskeder til forskellige udførere baseret på definerede betingelser. For eksempel, hvis en rejsekunde har prioriteret adgang, vil deres opgaver blive håndteret gennem et andet workflow.
+*Switch-case-kanter* - Dirigerer meddelelser til forskellige eksekutorer baseret på definerede betingelser. Hvis en rejsende kunde f.eks. har prioritetsadgang, håndteres vedkommendes opgaver i en anden arbejdsgang.
 
-*Fan-out kanter* - Sender én besked til flere mål.
+*Fan-out-kanter* - Sender én meddelelse til flere mål.
 
-*Fan-in kanter* - Samler flere beskeder fra forskellige udførere og sender til ét mål.
+*Fan-in-kanter* - Indsamler flere meddelelser fra forskellige eksekutorer og sender dem til ét mål.
 
-**Begivenheder**
+**Hændelser**
 
-For at skabe bedre observerbarhed i workflows tilbyder MAF indbyggede begivenheder for eksekvering, herunder:
+For at give bedre observerbarhed af arbejdsgange tilbyder MAF indbyggede hændelser for udførelse, herunder:
 
-- `WorkflowStartedEvent`  - Workflow-eksekvering begynder
-- `WorkflowOutputEvent` - Workflow producerer et output
-- `WorkflowErrorEvent` - Workflow møder en fejl
-- `ExecutorInvokeEvent`  - Udfører starter behandling
-- `ExecutorCompleteEvent`  -  Udfører færdiggør behandling
-- `RequestInfoEvent` - En forespørgsel afgives
+- `WorkflowStartedEvent`  - Udførelsen af arbejdsgangen begynder
+- `WorkflowOutputEvent` - Arbejdsgangen producerer et output
+- `WorkflowErrorEvent` - Der opstår en fejl i arbejdsgangen
+- `ExecutorInvokeEvent`  - Eksekutoren begynder behandlingen
+- `ExecutorCompleteEvent`  - Eksekutoren afslutter behandlingen
+- `RequestInfoEvent` - En anmodning sendes
 
 ## Avancerede MAF-mønstre
 
-Sektionerne ovenfor dækker nøglebegreberne i Microsoft Agent Framework. Når du bygger mere komplekse agenter, er her nogle avancerede mønstre at overveje:
+Afsnittene ovenfor gennemgår nøglebegreberne i Microsoft Agent Framework. Når du bygger mere komplekse agenter, er her nogle avancerede mønstre, du kan overveje:
 
-- **Middleware-sammensætning**: Kæd flere middleware-håndteringer (logning, godkendelse, hastighedsbegrænsning) ved hjælp af funktions- og chatmiddleware for finmasket kontrol over agentadfærd.
-- **Workflow checkpointing**: Brug workflow-begivenheder og serialisering til at gemme og genoptage langvarige agentprocesser.
-- **Dynamisk værktøjsvalg**: Kombiner RAG over værktøjsbeskrivelser med MAF's værktøjsregistrering for kun at præsentere relevante værktøjer pr. forespørgsel.
-- **Multi-agent overdragelse**: Brug workflow-kanter og betinget routing til at orkestrere overdragelser mellem specialiserede agenter.
+- **Sammensætning af middleware**: Kæd flere middleware-behandlere (logning, godkendelse, hastighedsbegrænsning) sammen ved hjælp af funktions- og chatmiddleware for at styre agentens adfærd mere præcist.
+- **Kontrolpunkter i arbejdsgange**: Brug hændelser fra arbejdsgange og serialisering til at gemme og genoptage langvarige agentprocesser.
+- **Dynamisk valg af værktøjer**: Kombinér RAG over værktøjsbeskrivelser med MAF's værktøjsregistrering, så kun relevante værktøjer vises for hver forespørgsel.
+- **Overdragelse mellem flere agenter**: Brug kanter i arbejdsgange og betinget dirigering til at orkestrere overdragelser mellem specialiserede agenter.
 
-## Hosting af LangChain / LangGraph-agenter på Microsoft Foundry
+## Hosting af LangChain- / LangGraph-agenter på Microsoft Foundry
 
-Microsoft Agent Framework er **framework-interoperabelt** — du er ikke begrænset til agenter skrevet med MAF. Hvis du allerede har en agent bygget med **LangChain** eller **LangGraph**, kan du køre den som en **Microsoft Foundry-hostet agent**, så Foundry administrerer runtime, sessioner, skalering, identitet og protokolendpoints for dig, mens din agentlogik forbliver i LangGraph.
+Microsoft Agent Framework er **kompatibelt med andre frameworks** — du er ikke begrænset til agenter, der er skrevet med MAF. Hvis du allerede har bygget en agent med **LangChain** eller **LangGraph**, kan du køre den som en **hostet Microsoft Foundry-agent**, så Foundry håndterer runtime, sessioner, skalering, identitet og protokolslutpunkter for dig, mens agentens logik forbliver i LangGraph.
 
-Dette sker med `langchain_azure_ai.agents.hosting` pakken, som eksponerer en kompileret LangGraph-graf over de samme protokoller, som Foundry-hostede agenter bruger.
+Dette gøres med pakken `langchain_azure_ai.agents.hosting`, som eksponerer en kompileret LangGraph-graf via de samme protokoller, som hostede Foundry-agenter bruger.
 
-**1. Installer hosting-udvidelsen:**
+**1. Installér hosting-ekstraudstyret:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-`hosting` udvidelsen installerer Foundry-protokollibraries: `azure-ai-agentserver-responses` (det OpenAI-kompatible `/responses` endpoint) og `azure-ai-agentserver-invocations` (det generiske `/invocations` endpoint).
+Ekstraudstyret `hosting` installerer Foundry-protokolbibliotekerne: `azure-ai-agentserver-responses` (det OpenAI-kompatible `/responses`-slutpunkt) og `azure-ai-agentserver-invocations` (det generiske `/invocations`-slutpunkt).
 
-**2. Vælg en hosting-protokol:**
+**2. Vælg en hostingprotokol:**
 
-| Protokol | Hostklasse | Endpoint | Brug når |
+| Protokol | Hostklasse | Slutpunkt | Bruges når |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Du ønsker OpenAI-kompatibel chat, streaming, respons-historik og samtaletråding — den anbefalede standard for konverserende agenter. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Du har brug for et brugerdefineret JSON-format, et webhook-style endpoint eller ikke-konverserende behandling. |
+| **Responses** | `ResponsesHostServer` | `/responses` | Du ønsker OpenAI-kompatibel chat, streaming, svarhistorik og samtaletråde — det anbefalede standardvalg for samtaleagenter. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Du har brug for en brugerdefineret JSON-struktur, et webhook-lignende slutpunkt eller ikke-samtalebaseret behandling. |
 
-Da **Responses API er den primære API for agentstiludvikling i Foundry**, start med `ResponsesHostServer` for de fleste agenter.
+Da **Responses API er den primære API til agentbaseret udvikling i Foundry**, bør du starte med `ResponsesHostServer` til de fleste agenter.
 
-**3. Konfigurer miljøvariabler** (`az login` først, så `DefaultAzureCredential` kan godkende):
+**3. Konfigurér miljøvariabler** (`az login` først, så `DefaultAzureCredential` kan godkende):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Når agenten senere kører som hostet agent i Foundry, indsætter platformen automatisk `FOUNDRY_PROJECT_ENDPOINT`.
+Når agenten senere kører som en hostet agent i Foundry, indsætter platformen automatisk `FOUNDRY_PROJECT_ENDPOINT`.
 
-**4. Eksponer en LangGraph-agent over Responses-protokollen:**
+**4. Eksponér en LangGraph-agent via Responses-protokollen:**
 
 ```python
 import os
@@ -435,30 +435,30 @@ if __name__ == "__main__":
     main()
 ```
 
-Kør den lokalt med `python main.py`, og send så en Responses-forespørgsel til `http://localhost:8088/responses`.
+Kør den lokalt med `python main.py`, og send derefter en Responses-anmodning til `http://localhost:8088/responses`.
 
-**Nøgleadfærd:**
+**Vigtig adfærd:**
 
-- **Samtaler**: Klienter fortsætter en samtale ved at sende `previous_response_id` eller et `conversation`-ID. Hvis din graf er kompileret med en LangGraph-checkpointer, nøgleordner Foundry samtalestatus til checkpointet (brug en holdbar checkpointer i produktion; `MemorySaver` er fint til lokal test).
-- **Human-in-the-loop**: Hvis din graf bruger LangGraph `interrupt()`, fremviser `ResponsesHostServer` den afventende afbrydelse som et Responses `function_call` / `mcp_approval_request` element, og klienter genoptager med et matchende `function_call_output` / `mcp_approval_response`.
-- **Deploy til Foundry**: Brug Azure Developer CLI — `azd ext install azure.ai.agents`, `azd ai agent init -m <manifest>`, `azd ai agent run` (lokalt, kræver Docker), derefter `azd provision` og `azd deploy`. Hosting af hostet-agent kræver **Foundry Project Manager**-rollen.
+- **Samtaler**: Klienter fortsætter en samtale ved at sende `previous_response_id` eller et `conversation`-ID. Hvis din graf er kompileret med en LangGraph-checkpointer, knytter Foundry samtaletilstanden til kontrolpunktet (brug en vedvarende checkpointer i produktion; `MemorySaver` er fint til lokal test).
+- **Menneskelig indblanding**: Hvis din graf bruger LangGraph `interrupt()`, viser `ResponsesHostServer` den afventende afbrydelse som et Responses `function_call` / `mcp_approval_request`-element, og klienter genoptager med et tilsvarende `function_call_output` / `mcp_approval_response`.
+- **Udrulning til Foundry**: Dette lokale `ResponsesHostServer`-eksempel er ikke i sig selv en skabelon til Foundry-udrulning. Følg den aktuelle [hurtigstart til hostede agenter](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent) for en faktisk udrulning, vælg dens LangChain/LangGraph-forløb, og brug det vedligeholdte [Foundry-eksempel på en hostet agent](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Udrulning kræver rollen **Foundry Project Manager** og yderligere projektforudsætninger; gennemgå skabelonen, før du klargør ressourcer.
 
-En kørbar version af dette eksempel findes i [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). For den fulde gennemgang (Invocations-protokol, brugerdefinerede anmodningsskemaer og fejlfinding), se [Host LangGraph agents as Foundry hosted agents](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+En version af dette eksempel, der kan køres lokalt, findes i [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Se [Host LangGraph agents as Foundry hosted agents](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents) for en komplet gennemgang af hosting af LangGraph, herunder Invocations-protokollen, brugerdefinerede anmodningsskemaer og fejlfinding.
 
 ## Kodeeksempler 
 
-Kodeeksempler til Microsoft Agent Framework kan findes i dette lager under `xx-python-agent-framework` og `xx-dotnet-agent-framework` filer.
+Kodeeksempler til Microsoft Agent Framework findes i dette repository under filerne `xx-python-agent-framework` og `xx-dotnet-agent-framework`.
 
 ## Har du flere spørgsmål om Microsoft Agent Framework?
 
-Deltag i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for at møde andre elever, deltage i kontortimer og få svar på dine spørgsmål om AI Agents.
+Deltag i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for at møde andre, der er i gang med at lære, deltage i spørgetimer og få svar på dine spørgsmål om AI-agenter.
 ## Forrige lektion
 
-[Hukommelse for AI Agents](../13-agent-memory/README.md)
+[Hukommelse til AI-agenter](../13-agent-memory/README.md)
 
 ## Næste lektion
 
-[Opbygning af Computer Use Agents (CUA)](../15-browser-use/README.md)
+[Opbygning af agenter, der kan bruge computere (CUA)](../15-browser-use/README.md)
 
 ---
 

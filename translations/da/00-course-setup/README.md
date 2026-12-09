@@ -2,63 +2,63 @@
 
 ## Introduktion
 
-Denne lektion vil dække, hvordan du kører kodeeksemplerne i dette kursus.
+Denne lektion gennemgår, hvordan du kører kursets kodeeksempler.
 
-## Deltag i andre lærende og få hjælp
+## Mød andre deltagere og få hjælp
 
-Før du begynder at klone dit repo, kan du tilslutte dig [AI Agents For Beginners Discord-kanalen](https://aka.ms/ai-agents/discord) for at få hjælp til opsætning, stille spørgsmål om kurset eller for at forbinde med andre lærende.
+Før du begynder at klone dit repo, kan du deltage i [Discord-kanalen AI Agents For Beginners](https://aka.ms/ai-agents/discord) for at få hjælp til opsætningen, stille spørgsmål om kurset eller komme i kontakt med andre deltagere.
 
-## Klon eller Fork dette Repo
+## Klon eller lav en fork af dette repo
 
-For at begynde, bedes du klone eller forke GitHub-repositoriet. Dette laver din egen version af kursusmaterialet, så du kan køre, teste og tilpasse koden!
+Begynd med at klone eller lave en fork af GitHub-repositoriet. Så får du din egen version af kursusmaterialet, hvor du kan køre, teste og tilpasse koden!
 
-Dette kan gøres ved at klikke på linket til <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">at forke repoen</a>
+Det kan du gøre ved at klikke på linket til at <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">lave en fork af repoet</a>
 
-Du skulle nu have din egen forkede version af dette kursus på følgende link:
+Du bør nu have din egen fork af dette kursus på følgende link:
 
-![Forked Repo](../../../translated_images/da/forked-repo.33f27ca1901baa6a.webp)
+![Fork af repoet](../../../translated_images/da/forked-repo.33f27ca1901baa6a.webp)
 
-### Shallow Clone (anbefalet til workshop / Codespaces)
+### Overfladisk klon (anbefales til workshoppen / Codespaces)
 
-  >Det fulde repository kan være stort (~3 GB) når du downloader hele historien og alle filer. Hvis du kun deltager i workshoppen eller kun behøver nogle få lektionmapper, downloader en shallow clone (eller en sparse clone) meget mindre.
+  >Hele repositoriet kan være stort (~3 GB) når du downloader hele historikken og alle filer. Hvis du kun deltager i workshoppen eller kun har brug for nogle få lektionsmapper, vil en overfladisk klon (eller en sparse-klon) downloade langt mindre.
 
-#### Hurtig shallow clone — minimal historik, alle filer
+#### Hurtig overfladisk klon — minimal historik, alle filer
 
-Erstat `<your-username>` i kommandoerne nedenfor med din fork-URL (eller upstream URL, hvis du foretrækker det).
+Erstat `<your-username>` i kommandoerne nedenfor med URL'en til din fork (eller URL'en til det oprindelige repo, hvis du foretrækker det).
 
-For kun at klone den seneste commit-historik (lille download):
+Sådan kloner du kun den seneste commit (lille download):
 
 ```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-For at klone en specifik gren:
+Sådan kloner du en bestemt branch:
 
 ```bash
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### Delvis (sparse) clone — minimale blobs + kun udvalgte mapper
+#### Delvis (sparse) klon — minimale blobs og kun udvalgte mapper
 
-Dette bruger partial clone og sparse-checkout (kræver Git 2.25+ og anbefalet moderne Git med partial clone support):
+Dette bruger delvis kloning og sparse-checkout (kræver Git 2.25+ og helst en nyere Git-version med understøttelse af delvis kloning):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-Gå ind i repo-mappen:
+Gå til repoets mappe:
 
 ```bash
 cd ai-agents-for-beginners
 ```
 
-Angiv så hvilke mapper du ønsker (eksemplet nedenfor viser to mapper):
+Angiv derefter, hvilke mapper du vil have (eksemplet nedenfor viser to mapper):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-Efter kloning og verifikation af filerne, hvis du kun behøver filerne og vil frigøre plads (ingen git-historik), så slet repository metadata (💀irreversibelt — du mister al Git-funktionalitet):
+Når du har klonet og kontrolleret filerne, kan du frigøre plads, hvis du kun har brug for filerne (ingen git-historik), ved at slette repositoriets metadata (💀kan ikke fortrydes — du mister al Git-funktionalitet):
 
 ```bash
 # zsh/bash
@@ -70,41 +70,41 @@ rm -rf .git
 Remove-Item -Recurse -Force .git
 ```
 
-#### Brug af GitHub Codespaces (anbefalet for at undgå lokale store downloads)
+#### Brug af GitHub Codespaces (anbefales for at undgå store lokale downloads)
 
-- Opret et nyt Codespace for dette repo via [GitHub UI](https://github.com/codespaces).  
+- Opret et nyt Codespace til dette repo via [GitHub-grænsefladen](https://github.com/codespaces).  
 
-- I terminalen i det nyskabte Codespace, kør en af de ovenstående shallow/sparse clone kommandoer for kun at bringe de lektionmapper, du har brug for, ind i Codespace arbejdsmiljøet.
-- Valgfrit: efter kloning inden for Codespaces, fjern .git for at genvinde ekstra plads (se fjernelseskommandoerne ovenfor).
-- Bemærk: Hvis du foretrækker at åbne repoen direkte i Codespaces (uden ekstra kloning), vær opmærksom på at Codespaces vil konstruere devcontainer miljøet og kan stadig provisionere mere end du har behov for.
+- Kør en af kommandoerne til overfladisk kloning/sparse-kloning ovenfor i terminalen i det nyoprettede Codespace for kun at hente de lektionsmapper, du har brug for, til Codespace-arbejdsområdet.
+- Valgfrit: Fjern .git efter kloning i Codespaces for at frigøre yderligere plads (se kommandoerne til fjernelse ovenfor).
+- Bemærk: Hvis du foretrækker at åbne repoet direkte i Codespaces (uden en ekstra klon), skal du være opmærksom på, at Codespaces opretter devcontainer-miljøet og muligvis stadig klargør mere, end du har brug for.
 
 #### Tips
 
-- Udskift altid clone URL med din fork, hvis du ønsker at redigere/committe.
-- Hvis du senere har brug for mere historik eller filer, kan du hente dem eller justere sparse-checkout til at inkludere yderligere mapper.
+- Erstat altid klonings-URL'en med URL'en til din fork, hvis du vil redigere/foretage commits.
+- Hvis du senere har brug for mere historik eller flere filer, kan du hente dem eller justere sparse-checkout, så flere mapper medtages.
 
-## Køre koden
+## Kørsel af koden
 
-Dette kursus tilbyder en serie Jupyter Notebooks, som du kan køre for at få praktisk erfaring med at bygge AI-agenter.
+Dette kursus indeholder en række Jupyter Notebooks, som du kan køre for at få praktisk erfaring med at bygge AI-agenter.
 
-Kodeeksemplerne bruger **Microsoft Agent Framework (MAF)** med `FoundryChatClient`, som forbinder til **Microsoft Foundry Agent Service V2** (Responses API) gennem **Microsoft Foundry**.
+Foundry-notebooks bruger **Microsoft Agent Framework (MAF)**. `FoundryChatClient` sender anmodninger til **Responses API i dit Foundry-projekt**. Agenten og dens Python-værktøjer kører i kernelen; et kald til `as_agent()` udgiver ikke en hostet agent.
 
-Alle Python-notebooks er mærket `*-python-agent-framework.ipynb`.
+Vejledningen nedenfor gælder for `*-python-agent-framework.ipynb` notebooks. Andre Python-eksempler, herunder de separate notebooks til Azure OpenAI og lokale modeller, har deres egne forudsætninger.
 
 ## Krav
 
 - Python 3.12+
-  - **BEMÆRK**: Hvis du ikke har Python3.12 installeret, sørg for at installere det. Opret derefter dit venv med python3.12 for at sikre de korrekte versioner installeres fra requirements.txt filen.
+  - **BEMÆRK**: Hvis du ikke har Python3.12 installeret, skal du installere det. Opret derefter dit venv med python3.12 for at sikre, at de korrekte versioner installeres fra filen requirements.txt.
   
     >Eksempel
 
-    Opret Python venv-mappe:
+    Opret en Python-venv-mappe:
 
     ```bash
     python -m venv venv
     ```
 
-    Aktiver derefter venv-miljøet for:
+    Aktivér derefter venv-miljøet for:
 
     ```bash
     # zsh/bash
@@ -116,83 +116,84 @@ Alle Python-notebooks er mærket `*-python-agent-framework.ipynb`.
     venv\Scripts\activate
     ```
 
-- .NET 10+: For eksempel-koder der bruger .NET, sørg for at installere [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller nyere. Tjek derefter din installerede .NET SDK version:
+- .NET 10+: Sørg for at installere [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller nyere til kodeeksemplerne med .NET. Kontrollér derefter den installerede version af .NET SDK:
 
     ```bash
     dotnet --list-sdks
     ```
 
-- **Azure CLI** — Påkrævet for autentificering. Installer fra [aka.ms/installazurecli](https://aka.ms/installazurecli).
-- **Azure Subscription** — For adgang til Microsoft Foundry og Microsoft Foundry Agent Service.
-- **Microsoft Foundry Project** — Et projekt med en deployeret model (fx `gpt-5-mini`). Se [Trin 1](#step-1-create-a-microsoft-foundry-project) nedenfor.
+- **Azure CLI** — Påkrævet til godkendelse. Installér fra [aka.ms/installazurecli](https://aka.ms/installazurecli).
+- **Azure-abonnement** — Til adgang til Microsoft Foundry og Microsoft Foundry Agent Service.
+- **Microsoft Foundry-projekt** — Et projekt med en udrullet model (f.eks. `gpt-5-mini`). Se [Trin 1](#step-1-create-a-microsoft-foundry-project) nedenfor.
 
-Vi har inkluderet en `requirements.txt` fil i roden af dette repository, som indeholder alle krævede Python-pakker til kørsel af kodeeksemplerne.
+Vi har inkluderet en `requirements.txt` fil i roden af dette repositorium, som indeholder alle de Python-pakker, der kræves for at køre kodeeksemplerne.
 
-Du kan installere dem ved at køre følgende kommando i din terminal i roden af repositoryet:
+Du kan installere dem ved at køre følgende kommando i din terminal fra roden af repositoriet:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Vi anbefaler at oprette et Python virtuelt miljø for at undgå konflikter og problemer.
+Vi anbefaler at oprette et virtuelt Python-miljø for at undgå konflikter og problemer.
 
-## Opsæt VSCode
+## Opsætning af VSCode
 
-Sørg for at du bruger den rigtige version af Python i VSCode.
+Sørg for, at du bruger den rigtige version af Python i VSCode.
 
-![image](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
+![billede](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
 ## Opsæt Microsoft Foundry og Microsoft Foundry Agent Service
 
-### Trin 1: Opret et Microsoft Foundry Projekt
+### Trin 1: Opret et Microsoft Foundry-projekt
 
-Du skal bruge et Microsoft Foundry **projekt** med en deployeret model for at køre notebooks. Opret projektet direkte i den nuværende Microsoft Foundry oplevelse; et hub er ikke nødvendigt.
+Du skal bruge et Microsoft Foundry- **projekt** med en udrullet model for at køre notebooks. Hvis du allerede har adgang til et, kan du gå videre til trin 2. Ellers skal du oprette projektet i den nuværende Microsoft Foundry-grænseflade; en hub er ikke påkrævet.
 
 1. Gå til [ai.azure.com](https://ai.azure.com) og log ind med din Azure-konto.
-2. Vælg **Create project** og følg instruktionerne for at oprette dit projekt.
-3. I projektet deployer du en model (fx `gpt-5-mini`) fra **Models + Endpoints** → **Deploy model**.
+2. Vælg **Create project** og følg anvisningerne for at oprette dit projekt.
+3. Gå i projektet til **Build** → **Models**, vælg en understøttet model, og udrul den.
 
-### Trin 2: Hent din projekts endepunkt og model deployment navn
+### Trin 2: Find dit projektendpoint og modellens udrulningsnavn
 
-Fra dit projekt i Microsoft Foundry portalen:
+Fra dit projekt i Microsoft Foundry-portalen:
 
-- **Project Endpoint** — Gå til siden **Overview** og kopier endpoint URL.
+- **Projektendpoint** — Gå til siden **Overview** og kopiér endpointets URL.
 
-![Project Connection String](../../../translated_images/da/project-endpoint.8cf04c9975bbfbf1.webp)
+![Projektets forbindelsesstreng](../../../translated_images/da/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **Model Deployment Name** — Gå til **Models + Endpoints**, vælg din deployerede model, og notér **Deployment name** (fx `gpt-5-mini`).
+- **Modellens udrulningsnavn** — Gå til **Build** → **Models**, vælg din udrullede model, og notér dens udrulningsnavn.
 
-### Trin 3: Log ind i Azure med `az login`
+### Trin 3: Log ind på Azure med `az login`
 
-De fleste notebooks autentificerer via din **Azure CLI log-ind** — ved brug af `AzureCliCredential` eller `DefaultAzureCredential` (begge bruger din `az login` session) fra `azure-identity` pakken — så de kræver ikke API-nøgler. Nogle få lektioner og valgfrie integrationer bruger API-nøgler; tjek hver lektion for forudsætninger for eventuelle ekstra miljøvariabler. Dette kræver, at du er logget ind via Azure CLI.
+Kør `az login` i en terminal **på den maskine eller i det Codespace, der kører din Jupyter-kernel**. Vælg det abonnement, der indeholder projektet fra trin 1.
 
-1. **Installer Azure CLI** hvis du ikke allerede har det: [aka.ms/installazurecli](https://aka.ms/installazurecli)
+#### Personlige Microsoft-konti
 
-2. **Log ind** ved at køre:
+En personlig Microsoft-konto (såsom `@hotmail.com` eller `@outlook.com`) med et gratis Azure-abonnement eller et forbrugsbaseret abonnement kan bruges til disse notebooks. Du har **ikke** brug for en arbejds- eller skolekonto eller en ny tenant. Dit abonnement er allerede knyttet til en Microsoft Entra-tenant, som ofte kaldes **Default Directory**. Du har stadig brug for en tilgængelig modeludrulning og kvote; modelkald kan medføre omkostninger.
 
-    ```bash
-    az login
-    ```
+Skift i Azure-portalen til den mappe, der indeholder dit abonnement, og kopiér **Microsoft Entra ID → Overview → Tenant ID**. Hvis det rigtige abonnement allerede er valgt i CLI'en, giver `az account show --query tenantId -o tsv` det samme ID. Erstat pladsholderne nedenfor (inklusive vinkelparenteserne):
 
-    Eller hvis du er i et remote/Codespace miljø uden browser:
+```azurecli
+az login --tenant "<tenant-id>"
+az account set --subscription "<subscription-id>"
+```
 
-    ```bash
-    az login --use-device-code
-    ```
+> **Hvorfor `az login`?** Disse notebooks bruger `AzureCliCredential` så de bruger den CLI-identitet, du valgte, og ikke en anden konto, som din editor har gemt i cachen. Der kræves ingen API-nøgle til modellen. Normalt skal du **ikke** angive `--scope`: SDK'et anmoder om et token til tjenesten. Hvis CLI'en udtrykkeligt beder dig om at logge ind igen til Foundry-målgruppen, skal du bruge `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. Behold `https://` som præfiks.
 
-3. **Vælg dit abonnement** hvis du bliver bedt om det — vælg det der indeholder dit Foundry projekt.
+#### Giv kursisten adgang til projektet
 
-4. **Bekræft** at du er logget ind:
+For at køre disse notebooks mod en eksisterende udrulning skal du bruge **Foundry User** (tidligere **Azure AI User**) på **Foundry-projektet**, eller tilsvarende dataplantilladelser, der er nedarvet fra den overordnede ressource. Denne rolle understøtter inferens i projektet og opbygning af agenter. Tilladelse til at se eller administrere Azure-ressourcen giver ikke i sig selv adgang til dataplanet. Oprettelse af et projekt og udrulning af en model i trin 1 er separate administrative opgaver.
 
-    ```bash
-    az account show
-    ```
+Under projektets **Access control (IAM)**, skal du kontrollere kursistens adgang, før du tilføjer en rolle. Bed om nødvendigt en person med tilladelse til at tildele roller på dette omfang (for eksempel en **Owner** på dette niveau) om at køre følgende kommando. Brug kursistens **brugerobjekt-ID i projektets tenant**, ikke vedkommendes e-mail, tenant-ID eller abonnements-ID. Kursisten kan hente det efter login med `az ad signed-in-user show --query id -o tsv`. Kopiér projektets fulde Azure- **ressource-ID** (som slutter på `/accounts/<account>/projects/<project>`) fra dets egenskaber i portalen; det er **ikke** HTTPS-endpointet.
 
-> **Hvorfor `az login`?** Notebooks autentificerer ved hjælp af `AzureCliCredential` (eller `DefaultAzureCredential` som også bruger din Azure CLI log-ind) fra `azure-identity` pakken. Det betyder, at din Azure CLI session leverer legitimationsoplysningerne — ingen API-nøgler eller hemmeligheder i din `.env` fil. Dette er en [sikkerhedspraksis](https://learn.microsoft.com/azure/developer/ai/keyless-connections).
+```azurecli
+az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
+```
+
+Dette er det stabile rolle-ID, der anbefales i [Microsoft Learn: rollebaseret adgangskontrol for Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry). Vent et par minutter, indtil en ny tildeling træder i kraft.
 
 ### Trin 4: Opret din `.env` fil
 
-Kopiér eksempel-filen:
+Kopiér eksempelfilen:
 
 ```bash
 # zsh/bash
@@ -207,30 +208,38 @@ Copy-Item .env.example .env
 Åbn `.env` og udfyld disse to værdier:
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-project>.services.ai.azure.com/api/projects/<your-project-id>
+AZURE_AI_PROJECT_ENDPOINT=https://<your-foundry-account>.services.ai.azure.com/api/projects/<your-project-name>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 ```
 
-| Variabel | Hvor findes den |
+| Variabel | Hvor du finder den |
 |----------|-----------------|
-| `AZURE_AI_PROJECT_ENDPOINT` | Foundry portal → dit projekt → **Overview** side |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portal → **Models + Endpoints** → navnet på din deployerede model |
+| `AZURE_AI_PROJECT_ENDPOINT` | Foundry-portalen → dit projekt → **Overview** -siden |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry-portalen → **Build** → **Models** → udrulningsnavnet for din udrullede model |
+| `AZURE_TENANT_ID` (valgfri) | Angiv tenant-ID'et fra trin 3 for at knytte tokenanmodninger til projektets mappe. Lad den være udeladt for at bruge den aktive CLI-mappe. |
 
-Det er det for de fleste lektioner! Notebooks vil autentificere automatisk gennem din `az login` session.
+Det er alt for de fleste lektioner! Notebooks godkendes automatisk via din `az login` session.
 
-### Trin 5: Installer Python-afhængigheder
+### Trin 5: Installér Python-afhængigheder
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Vi anbefaler at køre dette inde i det virtuelle miljø, du oprettede tidligere.
+Kør dette i det virtuelle miljø, du oprettede tidligere, og vælg derefter miljøet som notebookens Jupyter-kernel.
 
-## Valgfri opsætning: Azure AI Search (Lektion 5 og 16)
+### Kontrollér din opsætning
 
-Lektion 5 (Agentic RAG) og Lektion 16 notebooks kører direkte med en **in-memory knowledge base** — ingen ekstra Azure-ressourcer nødvendige. Hvis du vil understøtte dem med en rigtig **Azure AI Search** indeks, bemærk at **Lektion 16-notebooken bruger i øjeblikket key-baseret autentificering**: den skifter fra in-memory search til Azure AI Search kun når **både** `AZURE_SEARCH_SERVICE_ENDPOINT` **og** `AZURE_SEARCH_API_KEY` er sat, og ellers forbliver ved in-memory søgning — så for at køre den mod et rigtigt indeks skal du også sætte admin-nøglen. Keyless autentificering med Microsoft Entra ID (RBAC) er den anbefalede metode til din egen produktionskode i overensstemmelse med `az login` flowet brugt i resten af kurset.
+- [ ] Kør `az account show` i kernelens miljø. Kontrollér `tenantId` og abonnementet `id` mod den mappe og det abonnement, der vises for Foundry-projektet i Azure-portalen.
+- [ ] Kør `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`. Et tidsstempel betyder, at Entra har udstedt et Foundry-token; forespørgslen undlader at udskrive selve tokenet. Dette tester **ikke** projekttilladelser.
+- [ ] Åbn abonnementets Foundry-ressource og -projekt. Sammenlign projektets **Overview → Project endpoint** med `AZURE_AI_PROJECT_ENDPOINT` i din `.env`, inklusive kontoens værtsnavn og `/api/projects/<project-name>`. Kontrollér udrulningsnavnet i samme projekt. URL'en alene identificerer ikke abonnementet eller tenanten.
+- [ ] Efter `az login`, `az account set` eller en redigering af `.env` skal du genstarte Jupyter-kernelen og derefter køre notebooken fra den første celle. Den indledende kontrol undersøger konfigurationen og hentning af token; den første agentkørsel kontrollerer adgangen til tjenesten. Del ikke tokens eller kontooplysninger uden sløring, når du beder om hjælp.
 
-RBAC-trinene nedenfor gælder for opsætningsguide-eksemplerne og din egen kode. De aktiverer ikke keyless autentificering i Lektion 16-notebooken; Lektion 16 kræver stadig både endpoint og admin-nøgle for at bruge Azure AI Search.
+## Valgfri opsætning: Foundry IQ (Azure AI Search; lektion 5 og 16)
+
+Lektion 5 og 16 bruger som standard en **vidensbase i hukommelsen** . Lektion 5 kontakter aldrig en søgetjeneste. Lektion 16 skifter kun til et eksisterende indeks, når **både** `AZURE_SEARCH_SERVICE_ENDPOINT` og `AZURE_SEARCH_API_KEY` er angivet. Den forespørger kun indekset, så brug en **forespørgselsnøgle**, ikke en administratornøgle. Se [forudsætningerne for lektion 16](../16-deploying-scalable-agents/README.md#prerequisites) for indeksfelterne.
+
+RBAC-trinnene nedenfor gælder for den separate vejledning til oprettelse af indekser og din egen kode. Spring dem over for lektionernes notebooks; de aktiverer ikke nøglefri Search i lektion 16.
 
 1. **Aktivér rollebaseret adgang** på din søgetjeneste:
 
@@ -238,73 +247,73 @@ RBAC-trinene nedenfor gælder for opsætningsguide-eksemplerne og din egen kode.
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     ```
 
-2. **Tildel dig selv de nødvendige roller** (opret/indlæs indeks og søg):
+2. **Tildel dig selv de nødvendige roller** (opret/indlæs indekser og forespørg):
 
     ```bash
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     ```
 
-3. **Tilføj endpoint** til din `.env` fil:
+3. **Tilføj endpointet** til din `.env` fil:
 
-| Variabel | Hvor findes den |
+| Variabel | Hvor du finder den |
 |----------|-----------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure portal → din **Azure AI Search** ressource → **Overview** → URL |
-| `AZURE_SEARCH_API_KEY` | Krævet (sammen med endpoint) for at aktivere Azure AI Search i Lektion 16-notebook, som bruger nøglebaseret autentificering. Azure portal → **Settings** → **Keys** → primær admin-nøgle |
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure-portalen → din **Azure AI Search** -ressource → **Overview** → URL |
+| `AZURE_SEARCH_API_KEY` | Til den valgfri integration i lektion 16: Azure-portalen → din søgetjeneste → **Settings** → **Keys** → **Manage query keys** |
 
-> **Hvorfor keyless?** Admin-nøgler giver fuld skriveadgang til din søgetjeneste og kan lække via `.env` filer. Med RBAC bruges i stedet din `az login` identitet — samme keyless Entra ID mønster som kursusnotebooks bruger (via `AzureCliCredential` / `DefaultAzureCredential`). Se [Connect to Azure AI Search using roles](https://learn.microsoft.com/azure/search/search-security-rbac).
+> **Hvorfor nøglefri?** Administratornøgler giver fuld skriveadgang til din søgetjeneste og kan blive lækket via `.env` filer. Med RBAC bruges din `az login` identitet i stedet — det samme nøglefri Entra ID-mønster, som kursets notebooks bruger (via `AzureCliCredential` / `DefaultAzureCredential`). Se [Opret forbindelse til Azure AI Search ved hjælp af roller](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-Se [Azure AI Search opsætningsguide](./AzureSearch.md) for fulde indeksoprettelses-eksempler i Python og .NET.
+Se [opsætningsvejledningen til Azure AI Search](./AzureSearch.md) for komplette eksempler på oprettelse af indekser i Python og .NET.
 
-## Yderligere opsætning for lektioner der kalder Azure OpenAI direkte (Lektion 6 og 8)
+## Yderligere opsætning for notebooks, der kalder Azure OpenAI direkte
 
-Nogle notebooks i lektion 6 og 8 kalder **Azure OpenAI** direkte (bruges **Responses API**) i stedet for at gå igennem et Microsoft Foundry projekt. Disse eksempler brugte tidligere GitHub Models, som er udfaset og ikke understøtter Responses API. Tilføj disse variabler i din `.env` fil:
+Azure OpenAI-varianten i lektion 2 og notesbogen med systemmeddelelser i lektion 6 kalder **Azure OpenAI** direkte i stedet for at gå gennem et Foundry-projekt. Angiv kun følgende variabler for eksempler, der bruger dem; de er ikke påkrævet for `*-python-agent-framework.ipynb`.
 
-| Variabel | Hvor findes den |
+| Variabel | Hvor finder du den? |
 |----------|-----------------|
-| `AZURE_OPENAI_ENDPOINT` | Azure portal → din **Azure OpenAI** ressource → **Keys and Endpoint** → Endpoint (fx `https://<your-resource>.openai.azure.com`) |
-| `AZURE_OPENAI_DEPLOYMENT` | Navnet på din deployerede model (fx `gpt-5-mini`) som understøtter Responses API |
-| `AZURE_OPENAI_API_KEY` | Valgfri — kun hvis du bruger nøglebaseret autentificering i stedet for `az login` / Entra ID |
+| `AZURE_OPENAI_ENDPOINT` | Azure-portalen → din **Azure OpenAI**-ressource → **Keys and Endpoint** → Endpoint (f.eks. `https://<your-resource>.openai.azure.com`) |
+| `AZURE_OPENAI_DEPLOYMENT` | Navnet på din udrullede model (f.eks. `gpt-5-mini`), som understøtter Responses API |
+| `AZURE_OPENAI_API_KEY` | Valgfrit — kun hvis du bruger nøglebaseret godkendelse i stedet for `az login` / Entra ID |
 
-> Responses API bruger det stabile `/openai/v1/` endpoint, så ingen `api-version` er nødvendig. Log ind med `az login` for at bruge keyless Entra ID autentificering.
+> Responses API bruger det stabile `/openai/v1/`-endpoint, så der kræves ikke noget `api-version`. Log på med `az login` for at bruge nøglefri Entra ID-godkendelse.
 
-## Alternativ leverandør: MiniMax (OpenAI-kompatibel)
+## Alternativ udbyder: MiniMax (kompatibel med OpenAI)
 
-[MiniMax](https://platform.minimaxi.com/) leverer store-kontekst modeller (op til 204K tokens) gennem en OpenAI-kompatibel API. Fordi Microsoft Agent Frameworks `OpenAIChatClient` fungerer med enhver OpenAI-kompatibel endpoint, kan du bruge MiniMax som er plug-and-play alternativ for lektioner der bruger `OpenAIChatClient`.
+[MiniMax](https://platform.minimaxi.com/) leverer modeller med stor kontekst (op til 204K tokens) via et OpenAI-kompatibelt API. Da Microsoft Agent Frameworks `OpenAIChatClient` fungerer med ethvert OpenAI-kompatibelt endpoint, kan du bruge MiniMax som en direkte erstatning i lektioner, der bruger `OpenAIChatClient`.
 
-Tilføj disse variabler til din `.env` fil:
+Føj disse variabler til din `.env`-fil:
 
-| Variabel | Hvor findes den |
+| Variabel | Hvor finder du den? |
 |----------|-----------------|
 | `MINIMAX_API_KEY` | [MiniMax Platform](https://platform.minimaxi.com/) → API Keys |
 | `MINIMAX_BASE_URL` | Brug `https://api.minimax.io/v1` (standardværdi) |
-| `MINIMAX_MODEL_ID` | Modelnavn der skal bruges (fx `MiniMax-M3`) |
+| `MINIMAX_MODEL_ID` | Modelnavn, der skal bruges (f.eks. `MiniMax-M3`) |
 
-**Eksempelmodeller**: `MiniMax-M3` (anbefalet), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (hurtigere svar). Modelnavne og tilgængelighed kan ændre sig over tid, og adgangen til en given model kan afhænge af din konto.
+**Eksempelmodeller**: `MiniMax-M3` (anbefalet), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (hurtigere svar). Modelnavne og tilgængelighed kan ændre sig over tid, og adgang til en given model kan afhænge af din konto.
 
-Kodeeksemplerne der bruger `OpenAIChatClient` (fx Lektion 14 hotelbooking workflow) vil automatisk detektere og bruge din MiniMax konfiguration, når `MINIMAX_API_KEY` er sat.
+Kodeeksemplerne, der bruger `OpenAIChatClient` (f.eks. arbejdsgangen til hotelbooking i lektion 14), registrerer og bruger automatisk din MiniMax-konfiguration, når `MINIMAX_API_KEY` er angivet.
 
-## Alternativ leverandør: Novita AI (OpenAI-kompatibel)
+## Alternativ udbyder: Novita AI (kompatibel med OpenAI)
 
-[Novita AI](https://novita.ai/llm-api) tilbyder en OpenAI-kompatibel API til open source og grænseflade-LLM'er (DeepSeek, Llama, Qwen og flere). Da Microsoft Agent Frameworks `OpenAIChatClient` fungerer med enhver OpenAI-kompatibel endpoint, kan du bruge Novita AI som et plug-and-play-alternativ til Azure OpenAI eller OpenAI.
+[Novita AI](https://novita.ai/llm-api) leverer et OpenAI-kompatibelt API til open source- og frontier-LLM'er (DeepSeek, Llama, Qwen m.fl.). Da Microsoft Agent Frameworks `OpenAIChatClient` fungerer med ethvert OpenAI-kompatibelt endpoint, kan du bruge Novita AI som en direkte erstatning for Azure OpenAI eller OpenAI.
 
-Tilføj disse variabler til din `.env`-fil:
+Føj disse variabler til din `.env`-fil:
 
-| Variabel | Hvor du finder den |
-|----------|-------------------|
-| `NOVITA_API_KEY` | [Novita AI Dashboard](https://novita.ai/settings/key-management) → API-nøgler |
+| Variabel | Hvor finder du den? |
+|----------|-----------------|
+| `NOVITA_API_KEY` | [Novita AI Dashboard](https://novita.ai/settings/key-management) → API Keys |
 | `NOVITA_BASE_URL` | Brug `https://api.novita.ai/openai/v1` (standardværdi) |
 | `NOVITA_MODEL_ID` | Modelnavn, der skal bruges (f.eks. `moonshotai/kimi-k3`) |
 
-**Eksempelm™odeller**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI huser også mange andre open source-modelfamilier (Llama, Qwen, GLM og flere) — se [Novita AI modelbiblioteket](https://novita.ai/llm-api) for den aktuelle liste over tilgængelige modeller og deres model-ID'er.
+**Eksempelmodeller**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI er også vært for mange andre open source-modelserier (Llama, Qwen, GLM m.fl.) — se [Novita AI-modelbiblioteket](https://novita.ai/llm-api) for den aktuelle liste over tilgængelige modeller og deres model-id'er.
 
-De nuværende eksempler bruger ikke automatisk `NOVITA_*`-variabler. For at bruge Novita AI, giv disse værdier eksplicit, når du opretter `OpenAIChatClient` i den prøve, du kører.
+De aktuelle eksempler bruger ikke automatisk `NOVITA_*`-variabler. Hvis du vil bruge Novita AI, skal du angive disse værdier eksplicit, når du opretter `OpenAIChatClient` i det eksempel, du kører.
 
-## Alternativ udbyder: Foundry Local (Kør modeller på enheden)
+## Alternativ udbyder: Foundry Local (kør modeller på enheden)
 
-[Foundry Local](https://foundrylocal.ai) er en let runtime, der downloader, administrerer og servicerer sprogmodeller **helt på din egen maskine** via en OpenAI-kompatibel API — ingen sky nødvendig.
+[Foundry Local](https://foundrylocal.ai) er et letvægtsruntime, der downloader, administrerer og betjener sprogmodeller **udelukkende på din egen maskine** via et OpenAI-kompatibelt API — ingen sky kræves.
 
-Fordi Microsoft Agent Frameworks `OpenAIChatClient` fungerer med enhver OpenAI-kompatibel endpoint, er Foundry Local et plug-and-play lokalt alternativ til Azure OpenAI.
+Da Microsoft Agent Frameworks `OpenAIChatClient` fungerer med ethvert OpenAI-kompatibelt endpoint, er Foundry Local et direkte lokalt alternativ til Azure OpenAI.
 
 **1. Installer Foundry Local**
 
@@ -316,14 +325,14 @@ winget install Microsoft.FoundryLocal
 brew install foundrylocal
 ```
 
-**2. Download og kør en model** (dette starter også den lokale service):
+**2. Download og kør en model** (dette starter også den lokale tjeneste):
 
 ```bash
 foundry model list          # see available models
 foundry model run phi-4-mini
 ```
 
-**3. Installer Python SDK'en** brugt til at indlæse modellen og starte den lokale endpoint:
+**3. Installer Python-SDK'et**, der bruges til at indlæse modellen og starte det lokale endpoint:
 
 ```bash
 pip install "foundry-local-sdk>=2.0.1,<3"
@@ -357,71 +366,77 @@ agent = chat_client.as_agent(
 )
 ```
 
-> **Bemærk:** Foundry Local eksponerer en OpenAI-kompatibel **Chat Completions**-endpoint. Brug den til lokal udvikling og offline-scenarier. For det fulde **Responses API** funktionssæt (tilstandsholdte samtaler osv.), brug Azure OpenAI eller et Microsoft Foundry-projekt.
+> **Bemærk:** Foundry Local eksponerer et OpenAI-kompatibelt **Chat Completions**-endpoint. Brug det til lokal udvikling og scenarier uden internetforbindelse. Hvis du vil bruge det fulde funktionssæt i **Responses API** (tilstandsbevarende samtaler osv.), skal du bruge Azure OpenAI eller et Microsoft Foundry-projekt.
 
-## Yderligere opsætning for lektion 8 (Bing Grounding Workflow)
+## Yderligere opsætning til lektion 8 (arbejdsgang med Bing-grounding)
 
-Den betingede workflow-notebook i lektion 8 bruger **Bing grounding** via Microsoft Foundry. Hvis du planlægger at køre det eksempel, tilføj denne variabel til din `.env`-fil:
+Eksemplet på betinget arbejdsgang i lektion 8 bruger **Grounding with Bing Search**. Det kræver en separat, betalt Bing-ressource, der er forbundet med dit Foundry-projekt, samt en modeludrulning, der understøtter værktøjet. Bed en projektadministrator om at klargøre og forbinde ressourcen; brugere af notesbogen behøver kun tilladelse til at bruge den eksisterende projektforbindelse. Se [Grounding agents with Bing Search tools](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) for de aktuelle opsætningstrin.
 
-| Variabel | Hvor du finder den |
-|----------|-------------------|
-| `BING_CONNECTION_ID` | Microsoft Foundry-portal → dit projekt → **Management** → **Connected resources** → din Bing-forbindelse → kopier forbindelses-ID |
+Angiv denne variabel i `.env`, hvis du planlægger at køre eksemplet:
+
+| Variabel | Hvor finder du den? |
+|----------|-----------------|
+| `BING_CONNECTION_ID` | Åbn **Connections** i dit Foundry-projekt, vælg Bing Search-forbindelsen, og kopiér dens fulde projektforbindelses-id. Se [vejledningen til opsætning af Bing Search](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
 
 ## Fejlfinding
 
-### SSL-certifikatvalideringsfejl på macOS
+### “Authentication failed against tenant” eller AADSTS-fejl
 
-Hvis du bruger macOS og støder på en fejl som:
+Kontrollér projektets mappe, kør derefter `az login --tenant "<tenant-id>"`, og vælg abonnementet igen. Hvis du har angivet `AZURE_TENANT_ID`, skal det stemme overens. Gennemfør eventuelle interaktive MFA- eller samtykkeprompter. Hvis fejlen fortsætter, skal du bruge den specifikke AADSTS-kode til at diagnosticere den; oprettelse af en ny mappe giver ikke adgang til det eksisterende projekt.
+
+### 401 eller 403 PermissionDenied
+
+En **401** betyder som regel, at tjenesten ikke accepterede tokenet: kontrollér logon, tenant, projektets endpoint og tokenets målgruppe under [Bekræft din opsætning](#verify-your-setup). En **403** efter vellykket hentning af tokenet betyder som regel, at den indloggede principal mangler rollen **Foundry User** på projektet. Kontrollér den gældende tildeling, dens omfang og udbredelsestid, før du prøver igen. Et vellykket direkte Azure OpenAI-modelkald beviser ikke, at du har adgang til Foundry Agent Service.
+
+### Terminalen virker, men notesbogen gør ikke
+
+I VS Code skal du bruge **Select Kernel** til at vælge det Python-miljø, hvor du installerede `requirements.txt`. Kontrollér `import sys; print(sys.executable)` i notesbogen, hvis du er i tvivl. En lokal terminal, en fjernkerne og et Codespace kan hver have forskellige CLI-sessioner. Log på dér, hvor kernen kører, kontrollér, om forældede shellvariabler tilsidesætter `.env`, genstart kernen, og kør igen fra den første celle. Azure-kontoen i VS Code kan være en anden end `az account show`; disse notesbøger bruger bevidst sidstnævnte.
+
+Hvis et andet eksempel bruger `DefaultAzureCredential`, kan [dets legitimationskæde](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) vælge en miljøkonfigureret tjenesteprincipal, en administreret identitet eller en cachelagret VS Code-identitet før CLI'en. Kontrollér, hvilken identitet der har projekttildelingen. Brug `AzureCliCredential` til en lokal øvelse baseret på CLI i stedet for at tildele tilladelser til en utilsigtet identitet.
+
+### Logonvinduet fejler i Windows eller kan ikke åbnes eksternt
+
+Prøv browserlogon ved fejl med Windows Web Account Manager (WAM): kør `az config set core.enable_broker_on_windows=false` og derefter `az login --tenant "<tenant-id>"`. Sæt indstillingen tilbage til `true` for at genaktivere WAM. Kør `az login --tenant "<tenant-id>" --use-device-code` **i den eksterne terminal**, og følg vejledningen, hvis du bruger Codespaces, SSH eller et andet miljø uden en browser. Se [interaktivt logon med Azure CLI](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
+
+### Fejl ved bekræftelse af SSL-certifikat på macOS
+
+Hvis du bruger macOS og støder på en fejl som denne:
 
 ```plaintext
 ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
 ```
 
-Dette er et kendt problem med Python på macOS, hvor systemets SSL-certifikater ikke automatisk bliver tillid til. Prøv følgende løsninger i rækkefølge:
+Dette er et kendt problem med Python på macOS, hvor systemets SSL-certifikater ikke automatisk betragtes som betroede. Prøv følgende løsninger i rækkefølge:
 
-**Mulighed 1: Kør Pythons Install Certificates-script (anbefalet)**
+**Mulighed 1: Kør Pythons script til installation af certifikater (anbefalet)**
 
 ```bash
 # Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**Mulighed 2: Brug `connection_verify=False` i din notebook (kun for GitHub Models-notebooks)**
-
-I Lesson 6-notebooken (`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`) er en kommenteret løsning allerede inkluderet. Fjern kommenteringen af `connection_verify=False`, når du rammer certifikatfejl:
-
-```python
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-    connection_verify=False,  # Disable SSL verification if you encounter certificate errors
-)
-```
-
-> **⚠️ Advarsel:** Deaktivering af SSL-verifikation (`connection_verify=False`) reducerer sikkerheden ved at springe certifikatvalidering over. Brug dette kun som en midlertidig løsning i udviklingsmiljøer. Brug det aldrig i produktion.
-
-**Mulighed 3: Installer og brug `truststore`**
+**Mulighed 2: Installer og brug `truststore`**
 
 ```bash
 pip install truststore
 ```
 
-Tilføj derefter følgende øverst i din notebook eller script, før du foretager netværksopkald:
+Tilføj derefter følgende øverst i din notesbog eller dit script, før du foretager netværkskald:
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## Sidder du fast et sted?
+## Kørt fast?
 
-Hvis du har problemer med at køre denne opsætning, så hop ind i vores <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> eller <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">opret en sag</a>.
+Hvis du har problemer med at køre denne opsætning, kan du hoppe ind på vores <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> eller <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">oprette en sag</a>.
 
 ## Næste lektion
 
-Du er nu klar til at køre koden til dette kursus. God fornøjelse med at lære mere om AI-agenternes verden!
+Du er nu klar til at køre koden til dette kursus. God fornøjelse med at lære mere om AI-agenternes verden! 
 
-[Introduktion til AI-agenter og agentanvendelsestilfælde](../01-intro-to-ai-agents/README.md)
+[Introduktion til AI-agenter og anvendelsesområder for agenter](../01-intro-to-ai-agents/README.md)
 
 ---
 

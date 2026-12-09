@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/no/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Planleggingsdesignmønster](../../../translated_images/no/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Klikk på bildet over for å se video av denne leksjonen)_
+> _(Klikk på bildet ovenfor for å se videoen av denne leksjonen)_
 
-# Planning Design
+# Planleggingsdesign
 
 ## Introduksjon
 
-Denne leksjonen vil dekke
+Denne leksjonen tar for seg
 
-* Å definere et klart overordnet mål og bryte ned en kompleks oppgave i håndterbare deloppgaver.
-* Å utnytte strukturert output for mer pålitelige og maskinlesbare svar.
-* Å anvende en hendelsesdrevet tilnærming for å håndtere dynamiske oppgaver og uventede input.
+* Å definere et tydelig overordnet mål og dele en kompleks oppgave inn i håndterbare deloppgaver.
+* Å utnytte strukturert utdata for å få mer pålitelige og maskinlesbare svar.
+* Å bruke en hendelsesdrevet tilnærming for å håndtere dynamiske oppgaver og uventede inndata.
 
 ## Læringsmål
 
-Etter å ha gjennomført denne leksjonen vil du ha forståelse for:
+Etter å ha fullført denne leksjonen vil du forstå hvordan du kan:
 
-* Identifisere og sette et overordnet mål for en AI-agent, slik at den tydelig vet hva som skal oppnås.
+* Identifisere og sette et overordnet mål for en KI-agent, slik at den vet tydelig hva som skal oppnås.
 * Dele opp en kompleks oppgave i håndterbare deloppgaver og organisere dem i en logisk rekkefølge.
-* Utstyre agenter med riktige verktøy (f.eks. søkeverktøy eller dataanalyseverktøy), bestemme når og hvordan de brukes, og håndtere uventede situasjoner som oppstår.
-* Evaluere resultatene av deloppgaver, måle ytelse og iterere på handlinger for å forbedre sluttresultatet.
+* Utstyre agenter med de riktige verktøyene (f.eks. søkeverktøy eller dataanalyseverktøy), bestemme når og hvordan de skal brukes, og håndtere uventede situasjoner som oppstår.
+* Evaluere resultatene av deloppgavene, måle ytelsen og gjenta handlinger for å forbedre det endelige resultatet.
 
-## Definere det overordnede målet og bryte ned en oppgave
+## Definere det overordnede målet og dele opp en oppgave
 
-![Defining Goals and Tasks](../../../translated_images/no/defining-goals-tasks.d70439e19e37c47a.webp)
+![Definere mål og oppgaver](../../../translated_images/no/defining-goals-tasks.d70439e19e37c47a.webp)
 
-De fleste oppgaver i den virkelige verden er for komplekse til å løses i et enkelt steg. En AI-agent trenger et konsist mål for å styre planlegging og handlinger. For eksempel, vurder målet:
+De fleste oppgaver i den virkelige verden er for komplekse til å løses i ett trinn. En KI-agent trenger et kortfattet mål som veileder planleggingen og handlingene dens. Tenk for eksempel på målet:
 
-    "Generer en reiserute for 3 dager."
+    "Generate a 3-day travel itinerary."
 
-Selv om det er enkelt å uttrykke, krever det fortsatt presisering. Jo klarere målet er, desto bedre kan agenten (og eventuelle menneskelige samarbeidspartnere) fokusere på å oppnå riktig resultat, som å lage en omfattende reiserute med flyalternativer, hotellanbefalinger og aktivitetsforslag.
+Selv om det er enkelt å formulere, må det fortsatt presiseres. Jo tydeligere målet er, desto bedre kan agenten (og eventuelle menneskelige samarbeidspartnere) fokusere på å oppnå det riktige resultatet, for eksempel ved å lage en omfattende reiserute med flyalternativer, hotellforslag og aktivitetsforslag.
 
-### Oppgavedeling
+### Oppgavedekomponering
 
-Store eller kompliserte oppgaver blir mer håndterbare når de deles opp i mindre, målrettede deloppgaver.
-For eksemplet med reiseruten kan du dele opp målet i:
+Store eller kompliserte oppgaver blir enklere å håndtere når de deles opp i mindre, målrettede deloppgaver.
+For eksempelet med reiseruten kan du dele opp målet i:
 
 * Flybestilling
 * Hotellbestilling
 * Bilutleie
 * Personalisering
 
-Hver deloppgave kan deretter håndteres av dedikerte agenter eller prosesser. En agent kan spesialisere seg på å finne de beste flytilbudene, en annen fokuserer på hotellbestillinger, og så videre. En koordinerende eller «nedstrøms» agent kan deretter samle disse resultatene til én sammenhengende reiserute for sluttbrukeren.
+Hver deloppgave kan deretter håndteres av egne agenter eller prosesser. Én agent kan spesialisere seg på å søke etter de beste flytilbudene, en annen kan fokusere på hotellbestillinger, og så videre. En koordinerende agent, eller en «nedstrømsagent», kan deretter sette sammen disse resultatene til én helhetlig reiserute for sluttbrukeren.
 
-Denne modulære tilnærmingen tillater også trinnvise forbedringer. For eksempel kan du legge til spesialiserte agenter for matanbefalinger eller lokale aktivitetsforslag og forbedre reiseruten over tid.
+Denne modulære tilnærmingen gjør det også mulig å gjøre trinnvise forbedringer. Du kan for eksempel legge til spesialiserte agenter for matanbefalinger eller forslag til lokale aktiviteter og forbedre reiseruten over tid.
 
-### Strukturert output
+### Strukturert utdata
 
-Store språkmodeller (LLMs) kan generere strukturert output (f.eks. JSON) som er enklere for nedstrøms agenter eller tjenester å tolke og behandle. Dette er spesielt nyttig i en multi-agent kontekst, der vi kan iverksette oppgaver etter at planleggingsoutput er mottatt.
+Store språkmodeller (LLM-er) kan generere strukturert utdata (f.eks. JSON) som er enklere for nedstrømsagenter eller tjenester å analysere og behandle. Dette er spesielt nyttig i en fleragentsammenheng, der vi kan utføre disse oppgavene når planleggingsresultatet er mottatt.
 
-Følgende Python-eksempel viser en enkel planleggingsagent som bryter ned et mål i deloppgaver og genererer en strukturert plan:
+Følgende Python-kodeeksempel viser en enkel planleggingsagent som deler opp et mål i deloppgaver og genererer en strukturert plan:
 
 ```python
 from pydantic import BaseModel
@@ -71,10 +71,10 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Reise deloppgave modell
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # vi ønsker å tilordne oppgaven til agenten
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -87,7 +87,7 @@ provider = FoundryChatClient(
     credential=AzureCliCredential(),
 )
 
-# Definer brukermeldingen
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -111,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Planleggingsagent med multi-agent orkestrering
+### Planleggingsagent med orkestrering av flere agenter
 
-I dette eksempelet mottar en Semantisk Rutingsagent en brukerforespørsel (f.eks. "Jeg trenger en hotellplan for reisen min.").
+I dette eksempelet mottar en semantisk rutingsagent en brukerforespørsel (f.eks. «Jeg trenger en hotellplan for reisen min.»).
 
-Planleggeren gjør deretter:
+Planleggeren gjør deretter følgende:
 
-* Mottar Hotellplanen: Planleggeren tar brukerens melding og, basert på et systemprompt (inkludert tilgjengelige agentdetaljer), genererer en strukturert reiseplan.
-* Lister opp agenter og deres verktøy: Agentregisteret inneholder en liste over agenter (f.eks. for fly, hotell, bilutleie og aktiviteter) sammen med funksjoner eller verktøy de tilbyr.
-* Ruter planen til respektive agenter: Avhengig av antall deloppgaver sender planleggeren meldingen direkte til en dedikert agent (for enkel-oppgave scenarier) eller koordinerer via en gruppekontakt for multi-agent samarbeid.
-* Oppsummerer resultatet: Til slutt oppsummerer planleggeren den genererte planen for klarhet.
-Følgende Python-kode viser disse trinnene:
+* Mottar hotellplanen: Planleggeren tar brukerens melding og genererer, basert på en systemforespørsel (som inneholder informasjon om tilgjengelige agenter), en strukturert reiseplan.
+* Lister opp agenter og verktøyene deres: Agentregisteret inneholder en liste over agenter (f.eks. for flyreiser, hoteller, bilutleie og aktiviteter), sammen med funksjonene eller verktøyene de tilbyr.
+* Ruter planen til de aktuelle agentene: Avhengig av antallet deloppgaver sender planleggeren enten meldingen direkte til en egen agent (for scenarioer med én oppgave) eller koordinerer via en gruppechatbehandler for samarbeid mellom flere agenter.
+* Oppsummerer resultatet: Til slutt oppsummerer planleggeren den genererte planen for å gjøre den tydelig.
+Følgende Python-kodeeksempel illustrerer disse trinnene:
 
 ```python
 
@@ -139,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Reise deloppgavemodell
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # vi ønsker å tildele oppgaven til agenten
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -156,7 +156,7 @@ from typing import Optional
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Opprett klienten
+# Create the client
 
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
@@ -166,7 +166,7 @@ provider = FoundryChatClient(
 
 from pprint import pprint
 
-# Definer brukermeldingen
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -184,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Skriv ut svarets innhold etter å ha lastet det som JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Det som følger er output fra forrige kode, og du kan deretter bruke denne strukturerte outputen til å rute til `assigned_agent` og oppsummere reiseplanen for sluttbrukeren.
+Nedenfor ser du utdataene fra den forrige koden. Du kan deretter bruke disse strukturerte utdataene til å rute til `assigned_agent` og oppsummere reiseplanen for sluttbrukeren.
 
 ```json
 {
@@ -220,21 +220,21 @@ Det som følger er output fra forrige kode, og du kan deretter bruke denne struk
 }
 ```
 
-Et eksempel-notatbok med forrige kodeeksempel er tilgjengelig [her](./code_samples/07-python-agent-framework.ipynb).
+Fullfør [oppsettet av Foundry-notatblokken](../00-course-setup/README.md#verify-your-setup), og kjør deretter [planleggingsnotatblokken](./code_samples/07-python-agent-framework.ipynb). Bestillingsverktøyene er simulert; det er ikke nødvendig med påloggingsinformasjon for reisetjenester.
 
 ### Iterativ planlegging
 
-Noen oppgaver krever fram-og-tilbake eller omplanlegging, der utfallet av én deloppgave påvirker neste. For eksempel, hvis agenten oppdager et uventet dataformat under flybestilling, kan den måtte tilpasse strategien før den fortsetter med hotellbestillinger.
+Noen oppgaver krever at man går frem og tilbake eller planlegger på nytt, fordi resultatet av én deloppgave påvirker den neste. Hvis agenten for eksempel oppdager et uventet dataformat under bestilling av flyreiser, må den kanskje tilpasse strategien før den går videre til hotellbestillinger.
 
-I tillegg kan brukerfeedback (f.eks. en person som bestemmer seg for at de foretrekker en tidligere flyvning) utløse en delvis omplanlegging. Denne dynamiske, iterative tilnærmingen sikrer at sluttløsningen samsvarer med virkelige begrensninger og utviklende brukerpreferanser.
+Tilbakemeldinger fra brukeren (f.eks. at en person bestemmer seg for at hen foretrekker en tidligere flyavgang) kan også utløse en delvis ny planlegging. Denne dynamiske, iterative tilnærmingen sikrer at den endelige løsningen samsvarer med begrensninger i den virkelige verden og brukerens skiftende preferanser.
 
-f.eks. eksempel kode
+f.eks. kodeeksempel
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. samme som forrige kode og videresend brukerhistorikk, gjeldende plan
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -253,30 +253,30 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. planlegg på nytt og send oppgavene til respektive agenter
+# .. re-plan and send the tasks to respective agents
 ```
 
-For mer omfattende planlegging kan du sjekke ut Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogginnlegg</a> for å løse komplekse oppgaver.
+For mer omfattende planlegging kan du se gjennom <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogginnlegget</a> om Magnetic One for å løse komplekse oppgaver.
 
-## Oppsummering
+## Sammendrag
 
-I denne artikkelen har vi sett på et eksempel på hvordan vi kan lage en planlegger som dynamisk kan velge tilgjengelige agenter definert. Outputen fra planleggeren deler oppgavene og tildeler agentene slik at de kan utføres. Det antas at agentene har tilgang til funksjonene/verktøyene som kreves for å utføre oppgaven. I tillegg til agentene kan du inkludere andre mønstre som refleksjon, oppsummerer, og rundtom-chat for ytterligere tilpasning.
+I denne artikkelen har vi sett på et eksempel på hvordan vi kan lage en planlegger som dynamisk kan velge blant de tilgjengelige agentene som er definert. Utdataene fra planleggeren deler oppgavene inn og tildeler agenter, slik at oppgavene kan utføres. Det forutsettes at agentene har tilgang til funksjonene/verktøyene som trengs for å utføre oppgaven. I tillegg til agentene kan du inkludere andre mønstre, som refleksjon, oppsummering og rundebasert chat, for å tilpasse løsningen ytterligere.
 
-## Ytterligere ressurser
+## Flere ressurser
 
-Magnetic One - Et generalist multi-agent system for å løse komplekse oppgaver og har oppnådd imponerende resultater på flere krevende agentiske benchmarks. Referanse: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magnetic One</a>. I denne implementeringen skaper orkestratoren oppgave-spesifikke planer og delegerer disse oppgavene til tilgjengelige agenter. I tillegg til planlegging benytter orkestratoren også en sporingsmekanisme for å overvåke fremdriften i oppgaven og omplanlegge etter behov.
+Magentic One – et generalistisk fleragentsystem for å løse komplekse oppgaver, som har oppnådd imponerende resultater på flere krevende agentbaserte referansetester. Referanse: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. I denne implementeringen lager orkestratoren oppgavebaserte planer og delegerer oppgavene til de tilgjengelige agentene. I tillegg til planlegging bruker orkestratoren også en sporingsmekanisme for å følge med på fremdriften i oppgaven og planlegge på nytt etter behov.
 
-### Har du flere spørsmål om Planning Design Pattern?
+### Har du flere spørsmål om planleggingsdesignmønsteret?
 
-Bli med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for å møte andre lærende, delta på kontortid og få svar på dine AI Agents-spørsmål.
+Bli med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for å møte andre som lærer, delta på spørretimer og få svar på spørsmålene dine om KI-agenter.
 
 ## Forrige leksjon
 
-[Building Trustworthy AI Agents](../06-building-trustworthy-agents/README.md)
+[Bygging av pålitelige KI-agenter](../06-building-trustworthy-agents/README.md)
 
 ## Neste leksjon
 
-[Multi-Agent Design Pattern](../08-multi-agent/README.md)
+[Designmønster for flere agenter](../08-multi-agent/README.md)
 
 ---
 

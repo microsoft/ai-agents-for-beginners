@@ -1,72 +1,74 @@
-# 🌍 AI Reiseagent med Microsoft Agent Framework (.NET)
+# 🌍 AI-reiseagent med Microsoft Agent Framework (.NET)
 
 ## 📋 Scenariooversikt
 
-Dette eksempelet demonstrerer hvordan bygge en intelligent reiseplanleggingsagent ved bruk av Microsoft Agent Framework for .NET. Agenten kan automatisk generere personlige dagsreiseplaner for tilfeldige reisemål rundt om i verden.
+Dette eksemplet viser hvordan du bygger en intelligent reiseplanleggingsagent ved hjelp av Microsoft Agent Framework for .NET. Agenten kan automatisk generere personlige reiseruter for dagsturer til tilfeldige reisemål rundt om i verden.
 
-### Nøkkelfunksjoner:
+### Viktige funksjoner:
 
-- 🎲 **Tilfeldig reisemålsvalg**: Bruker et tilpasset verktøy for å velge feriesteder
-- 🗺️ **Intelligent reiseplanlegging**: Lager detaljerte dagsplaner
-- 🔄 **Sanntidsstrømming**: Støtter både umiddelbare og strømmede svar
-- 🛠️ **Integrering av tilpassede verktøy**: Demonstrerer hvordan utvide agentens funksjoner
+- 🎲 **Valg av tilfeldig reisemål**: Bruker et tilpasset verktøy til å velge feriesteder
+- 🗺️ **Intelligent reiseplanlegging**: Lager detaljerte reiseruter dag for dag
+- 🔄 **Strømming i sanntid**: Støtter både umiddelbare svar og strømmende svar
+- 🛠️ **Integrasjon av tilpassede verktøy**: Viser hvordan du kan utvide agentens funksjoner
 
 ## 🔧 Teknisk arkitektur
 
-### Kjerne-teknologier
+### Kjerneteknologier
 
-- **Microsoft Agent Framework**: Nyeste .NET-implementasjon for utvikling av AI-agenter
-- **Azure OpenAI (Responses API)**: Benytter Azure OpenAI Responses API til modellinferens
+- **Microsoft Agent Framework**: Den nyeste .NET-implementasjonen for utvikling av AI-agenter
+- **Microsoft Foundry (Responses API)**: Bruker Microsoft Foundry Responses API til modellinferens
 - **Azure Identity**: Sikker pålogging via `AzureCliCredential` (`az login`)
-- **Sikker konfigurasjon**: Endepunktstyring basert på miljøvariabler
+- **Sikker konfigurasjon**: Miljøbasert håndtering av endepunkter
 
-### Nøkkelkomponenter
+### Viktige komponenter
 
-1. **AIAgent**: Hovedagenten som orkestrerer samtaleforløpet
-2. **Tilpassede verktøy**: `GetRandomDestination()` funksjon tilgjengelig for agenten
-3. **Responses Client**: Samtalegrensesnitt basert på Azure OpenAI Responses
-4. **Støtte for strømming**: Muligheter for generering av svar i sanntid
+1. **AIAgent**: Hovedorkestratoren for agenten som håndterer samtaleflyten
+2. **Tilpassede verktøy**: `GetRandomDestination()`-funksjon som er tilgjengelig for agenten
+3. **Responses-klient**: Samtalegrensesnitt basert på Microsoft Foundry Responses
+4. **Støtte for strømming**: Mulighet for å generere svar i sanntid
 
 ### Integrasjonsmønster
 
 ```mermaid
 graph LR
-    A[Brukerforespørsel] --> B[AI-agent]
-    B --> C[Azure OpenAI (Respons-API)]
-    B --> D[Verktøy for tilfeldig destinasjon]
-    C --> E[Reiseplan]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 Komme i gang
+## 🚀 Kom i gang
+
+Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De fastlåste SDK-pakkene merker noen Responses- og verktøytyper som eksperimentelle; eksemplene aktiverer eksplisitt disse diagnostikkmeldingene.
 
 ### Forutsetninger
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller nyere
-- Et [Azure-abonnement](https://azure.microsoft.com/free/) med en Azure OpenAI-ressurs og en modellutrulling
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logg inn med `az login`
+- Et [Azure-abonnement](https://azure.microsoft.com/free/) med et Microsoft Foundry-prosjekt og en modelldistribusjon som støtter Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logg på med `az login`
 
 ### Nødvendige miljøvariabler
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Logg deretter inn slik at AzureCliCredential kan få et token
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Logg deretter inn slik at AzureCliCredential kan få en token
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Eksempelkode
 
-For å kjøre kodeeksemplet,
+Slik kjører du kodeeksemplet:
 
 ```bash
 # zsh/bash
@@ -74,102 +76,27 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Eller ved å bruke dotnet CLI:
+Eller ved hjelp av dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Se [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) for fullstendig kode.
+Se [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) for den fullstendige koden.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Viktige læringspunkter
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Viktige punkter
-
-1. **Agentarkitektur**: Microsoft Agent Framework tilbyr en ryddig, typetrygg tilnærming til bygging av AI-agenter i .NET
+1. **Agentarkitektur**: Microsoft Agent Framework gir en ryddig, typesikker tilnærming til å bygge AI-agenter i .NET
 2. **Verktøyintegrasjon**: Funksjoner dekorert med `[Description]`-attributter blir tilgjengelige verktøy for agenten
-3. **Konfigurasjonsstyring**: Miljøvariabler og sikker håndtering av legitimasjon følger .NET beste praksis
-4. **Azure OpenAI Responses API**: Agenten bruker Azure OpenAI Responses API via Azure.AI.OpenAI SDK
+3. **Konfigurasjonsadministrasjon**: Miljøvariabler og sikker håndtering av legitimasjon følger anbefalte fremgangsmåter for .NET
+4. **Microsoft Foundry Responses API**: Agenten bruker Microsoft Foundry Responses API gjennom Azure.AI.Projects SDK
 
-## 🔗 Ytterligere ressurser
+## 🔗 Flere ressurser
 
-- [Microsoft Agent Framework Dokumentasjon](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI i Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [Dokumentasjon for Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK-er](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET-apper med én fil](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
