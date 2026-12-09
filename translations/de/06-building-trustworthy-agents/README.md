@@ -1,42 +1,42 @@
 [![Vertrauenswürdige KI-Agenten](../../../translated_images/de/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Klicken Sie auf das Bild oben, um das Video zu dieser Lektion anzusehen)_
+> _(Klicken Sie auf das obige Bild, um das Video zu dieser Lektion anzusehen)_
 
 # Vertrauenswürdige KI-Agenten entwickeln
 
 ## Einführung
 
-Diese Lektion behandelt:
+In dieser Lektion geht es um:
 
-- Wie man sichere und effektive KI-Agenten entwickelt und bereitstellt
+- So entwickeln und implementieren Sie sichere und effektive KI-Agenten
 - Wichtige Sicherheitsaspekte bei der Entwicklung von KI-Agenten.
-- Wie man Datenschutz und Privatsphäre bei der Entwicklung von KI-Agenten wahrt.
+- So schützen Sie Daten und die Privatsphäre der Nutzer bei der Entwicklung von KI-Agenten.
 
 ## Lernziele
 
 Nach Abschluss dieser Lektion wissen Sie, wie Sie:
 
 - Risiken bei der Erstellung von KI-Agenten erkennen und mindern.
-- Sicherheitsmaßnahmen implementieren, um zu gewährleisten, dass Daten und Zugriffe ordnungsgemäß verwaltet werden.
-- KI-Agenten erstellen, die Datenschutz gewährleisten und eine hochwertige Nutzererfahrung bieten.
+- Sicherheitsmaßnahmen implementieren, um eine ordnungsgemäße Verwaltung von Daten und Zugriffsrechten sicherzustellen.
+- KI-Agenten erstellen, die den Datenschutz wahren und ein hochwertiges Nutzererlebnis bieten.
 
 ## Sicherheit
 
-Schauen wir uns zunächst den Aufbau sicherer agentischer Anwendungen an. Sicherheit bedeutet, dass der KI-Agent wie vorgesehen funktioniert. Als Entwickler agentischer Anwendungen stehen uns Methoden und Werkzeuge zur Verfügung, um die Sicherheit zu maximieren:
+Sehen wir uns zunächst an, wie man sichere agentische Anwendungen entwickelt. Sicherheit bedeutet, dass der KI-Agent wie vorgesehen funktioniert. Als Entwickler agentischer Anwendungen stehen uns Methoden und Tools zur Verfügung, um die Sicherheit zu maximieren:
 
-### Aufbau eines Systemnachrichten-Frameworks
+### Ein Framework für Systemnachrichten erstellen
 
-Wenn Sie schon einmal eine KI-Anwendung mit großen Sprachmodellen (LLMs) gebaut haben, kennen Sie die Bedeutung eines robusten System-Prompts oder einer Systemnachricht. Diese Prompts legen die Metaregeln, Anweisungen und Richtlinien dafür fest, wie das LLM mit dem Nutzer und den Daten interagiert.
+Wenn Sie schon einmal eine KI-Anwendung mit Large Language Models (LLMs) entwickelt haben, wissen Sie, wie wichtig es ist, einen robusten System-Prompt oder eine robuste Systemnachricht zu entwerfen. Diese Prompts legen die übergeordneten Regeln, Anweisungen und Richtlinien dafür fest, wie das LLM mit dem Nutzer und den Daten interagiert.
 
-Für KI-Agenten ist der System-Prompt noch wichtiger, da die KI-Agenten sehr spezifische Anweisungen benötigen, um die von uns vorgesehenen Aufgaben zu erfüllen.
+Bei KI-Agenten ist der System-Prompt noch wichtiger, da die KI-Agenten sehr spezifische Anweisungen benötigen, um die für sie vorgesehenen Aufgaben zu erledigen.
 
-Um skalierbare System-Prompts zu erstellen, können wir ein Systemnachrichten-Framework verwenden, um einen oder mehrere Agenten in unserer Anwendung zu erstellen:
+Um skalierbare System-Prompts zu erstellen, können wir ein Framework für Systemnachrichten verwenden, um einen oder mehrere Agenten in unserer Anwendung zu entwickeln:
 
-![Aufbau eines Systemnachrichten-Frameworks](../../../translated_images/de/system-message-framework.3a97368c92d11d68.webp)
+![Ein Framework für Systemnachrichten erstellen](../../../translated_images/de/system-message-framework.3a97368c92d11d68.webp)
 
-#### Schritt 1: Erstellen einer Meta-Systemnachricht
+#### Schritt 1: Eine Meta-Systemnachricht erstellen 
 
-Das Meta-Prompt wird von einem LLM verwendet, um die System-Prompts für die von uns erstellten Agenten zu erzeugen. Wir gestalten es als Vorlage, damit wir bei Bedarf effizient mehrere Agenten erstellen können.
+Der Meta-Prompt wird von einem LLM verwendet, um die System-Prompts für die von uns erstellten Agenten zu generieren. Wir entwerfen ihn als Vorlage, damit wir bei Bedarf effizient mehrere Agenten erstellen können.
 
 Hier ist ein Beispiel für eine Meta-Systemnachricht, die wir dem LLM geben würden:
 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Schritt 2: Erstellen eines einfachen Prompts
+#### Schritt 2: Einen einfachen Prompt erstellen
 
-Der nächste Schritt ist das Erstellen eines einfachen Prompts zur Beschreibung des KI-Agenten. Sie sollten die Rolle des Agenten, die Aufgaben, die er erfüllen wird, und weitere Verantwortlichkeiten einschließen.
+Im nächsten Schritt erstellen Sie einen einfachen Prompt, der den KI-Agenten beschreibt. Er sollte die Rolle des Agenten, die Aufgaben, die er erledigen wird, und alle weiteren Verantwortlichkeiten des Agenten enthalten.
 
 Hier ist ein Beispiel:
 
@@ -57,11 +57,11 @@ Hier ist ein Beispiel:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Schritt 3: Bereitstellen der Basis-Systemnachricht an das LLM
+#### Schritt 3: Dem LLM eine einfache Systemnachricht bereitstellen
 
-Jetzt können wir diese Systemnachricht optimieren, indem wir die Meta-Systemnachricht als Systemnachricht und unsere Basis-Systemnachricht bereitstellen.
+Jetzt können wir diese Systemnachricht optimieren, indem wir die Meta-Systemnachricht als Systemnachricht und unsere einfache Systemnachricht bereitstellen.
 
-Dies erzeugt eine Systemnachricht, die besser darauf ausgelegt ist, unsere KI-Agenten zu leiten:
+So erhalten wir eine Systemnachricht, die besser darauf ausgelegt ist, unsere KI-Agenten anzuleiten:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,73 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Schritt 4: Iterieren und Verbessern
+#### Schritt 4: Iterieren und verbessern
 
-Der Wert dieses Systemnachrichten-Frameworks liegt darin, das Erstellen von Systemnachrichten mehrerer Agenten leichter zu skalieren und Ihre Systemnachrichten im Laufe der Zeit zu verbessern. Es ist selten, dass Sie die perfekte Systemnachricht direkt beim ersten Mal für Ihren kompletten Anwendungsfall haben. Kleine Anpassungen und Verbesserungen durch Änderung der Basis-Systemnachricht und deren Wiederholung im System ermöglichen es Ihnen, Ergebnisse zu vergleichen und zu bewerten.
+Der Vorteil dieses Frameworks für Systemnachrichten besteht darin, dass sich Systemnachrichten für mehrere Agenten leichter skalierbar erstellen lassen und Sie Ihre Systemnachrichten im Laufe der Zeit verbessern können. Selten funktioniert eine Systemnachricht beim ersten Versuch für den gesamten Anwendungsfall. Kleine Anpassungen und Verbesserungen an der einfachen Systemnachricht und deren erneute Verarbeitung durch das System ermöglichen es Ihnen, Ergebnisse zu vergleichen und zu bewerten.
 
 ## Bedrohungen verstehen
 
-Um vertrauenswürdige KI-Agenten zu entwickeln, ist es wichtig, die Risiken und Bedrohungen für Ihren KI-Agenten zu verstehen und zu mindern. Schauen wir uns einige der verschiedenen Bedrohungen für KI-Agenten an und wie Sie besser planen und vorbereiten können.
+Um vertrauenswürdige KI-Agenten zu entwickeln, ist es wichtig, die Risiken und Bedrohungen für Ihren KI-Agenten zu verstehen und zu mindern. Sehen wir uns einige der verschiedenen Bedrohungen für KI-Agenten an und überlegen wir, wie Sie sich besser darauf vorbereiten können.
 
 ![Bedrohungen verstehen](../../../translated_images/de/understanding-threats.89edeada8a97fc0f.webp)
 
-### Aufgabe und Anweisung
+### Aufgaben und Anweisungen
 
-**Beschreibung:** Angreifer versuchen, die Anweisungen oder Ziele des KI-Agenten durch Prompts oder Manipulation der Eingaben zu ändern.
+**Beschreibung:** Angreifer versuchen, die Anweisungen oder Ziele des KI-Agenten durch Prompts oder manipulierte Eingaben zu verändern.
 
-**Minderung:** Führen Sie Validierungsprüfungen und Eingabefilter durch, um potenziell gefährliche Prompts zu erkennen, bevor sie vom KI-Agenten verarbeitet werden. Da diese Angriffe typischerweise häufige Interaktionen mit dem Agenten erfordern, ist eine Begrenzung der Gesprächsrunden eine weitere Möglichkeit, diese Angriffe zu verhindern.
+**Gegenmaßnahmen**: Führen Sie Validierungsprüfungen durch und setzen Sie Eingabefilter ein, um potenziell gefährliche Prompts zu erkennen, bevor sie vom KI-Agenten verarbeitet werden. Da für diese Angriffe in der Regel häufige Interaktionen mit dem Agenten erforderlich sind, ist eine Begrenzung der Gesprächsrunden eine weitere Möglichkeit, solche Angriffe zu verhindern.
 
 ### Zugriff auf kritische Systeme
 
-**Beschreibung:** Wenn ein KI-Agent Zugriff auf Systeme und Dienste hat, die sensible Daten speichern, können Angreifer die Kommunikation zwischen dem Agenten und diesen Diensten kompromittieren. Dies können direkte Angriffe oder indirekte Versuche sein, Informationen über diese Systeme durch den Agenten zu erhalten.
+**Beschreibung**: Wenn ein KI-Agent Zugriff auf Systeme und Dienste hat, in denen sensible Daten gespeichert sind, können Angreifer die Kommunikation zwischen dem Agenten und diesen Diensten kompromittieren. Dies kann durch direkte Angriffe oder durch indirekte Versuche geschehen, über den Agenten Informationen über diese Systeme zu erhalten.
 
-**Minderung:** KI-Agenten sollten nur bedarfsorientierten Zugriff auf Systeme haben, um solche Angriffe zu verhindern. Die Kommunikation zwischen Agent und System sollte ebenfalls sicher sein. Die Implementierung von Authentifizierung und Zugangskontrolle schützt diese Informationen zusätzlich.
+**Gegenmaßnahmen**: KI-Agenten sollten nur dann Zugriff auf Systeme haben, wenn dieser für ihre Aufgaben erforderlich ist, um solche Angriffe zu verhindern. Auch die Kommunikation zwischen dem Agenten und dem System sollte sicher sein. Die Implementierung von Authentifizierung und Zugriffskontrollen ist eine weitere Möglichkeit, diese Informationen zu schützen.
 
 ### Überlastung von Ressourcen und Diensten
 
-**Beschreibung:** KI-Agenten können verschiedene Werkzeuge und Dienste nutzen, um Aufgaben zu erfüllen. Angreifer können diese Fähigkeit nutzen, um Dienste durch eine hohe Anzahl von Anfragen über den KI-Agenten zu attackieren, was zu Systemausfällen oder hohen Kosten führen kann.
+**Beschreibung:** KI-Agenten können auf verschiedene Tools und Dienste zugreifen, um Aufgaben zu erledigen. Angreifer können diese Fähigkeit nutzen, um die Dienste anzugreifen, indem sie über den KI-Agenten eine große Anzahl von Anfragen senden. Dies kann zu Systemausfällen oder hohen Kosten führen.
 
-**Minderung:** Implementieren Sie Richtlinien, um die Anzahl der Anfragen, die ein KI-Agent an einen Dienst stellen kann, zu begrenzen. Die Begrenzung der Gesprächsrunden und der Anfragen an Ihren KI-Agenten ist eine weitere Methode, solche Angriffe zu verhindern.
+**Gegenmaßnahmen:** Implementieren Sie Richtlinien, die die Anzahl der Anfragen begrenzen, die ein KI-Agent an einen Dienst senden kann. Die Begrenzung der Gesprächsrunden und der Anfragen an Ihren KI-Agenten ist eine weitere Möglichkeit, solche Angriffe zu verhindern.
 
-### Vergiftung der Wissensbasis
+### Vergiftung der Wissensdatenbank
 
-**Beschreibung:** Diese Art von Angriff zielt nicht direkt auf den KI-Agenten ab, sondern auf die Wissensbasis und andere Dienste, die der KI-Agent verwendet. Dies kann das Korrumpieren der Daten oder Informationen beinhalten, die der KI-Agent zur Erfüllung einer Aufgabe nutzt, was zu verzerrten oder unbeabsichtigten Antworten an den Nutzer führt.
+**Beschreibung:** Diese Art von Angriff richtet sich nicht direkt gegen den KI-Agenten, sondern gegen die Wissensdatenbank und andere Dienste, die der KI-Agent verwenden wird. Dabei können die Daten oder Informationen, die der KI-Agent zur Erledigung einer Aufgabe nutzt, verfälscht werden, was zu verzerrten oder unbeabsichtigten Antworten für den Nutzer führt.
 
-**Minderung:** Führen Sie regelmäßige Überprüfungen der Daten durch, die der KI-Agent in seinen Workflows verwendet. Stellen Sie sicher, dass der Zugang zu diesen Daten sicher ist und nur von vertrauenswürdigen Personen geändert wird, um diese Art von Angriff zu vermeiden.
+**Gegenmaßnahmen:** Überprüfen Sie regelmäßig die Daten, die der KI-Agent in seinen Workflows verwenden wird. Stellen Sie sicher, dass der Zugriff auf diese Daten sicher ist und sie nur von vertrauenswürdigen Personen geändert werden können, um diese Art von Angriff zu vermeiden.
 
 ### Kaskadierende Fehler
 
-**Beschreibung:** KI-Agenten greifen auf verschiedene Werkzeuge und Dienste zu, um Aufgaben zu erfüllen. Fehler, die durch Angreifer verursacht werden, können dazu führen, dass auch andere Systeme, die mit dem KI-Agenten verbunden sind, ausfallen, wodurch sich der Angriff ausbreitet und die Fehlerbehebung erschwert wird.
+**Beschreibung:** KI-Agenten greifen auf verschiedene Tools und Dienste zu, um Aufgaben zu erledigen. Durch Angreifer verursachte Fehler können zu Ausfällen anderer Systeme führen, mit denen der KI-Agent verbunden ist. Dadurch kann sich der Angriff weiter ausbreiten und schwieriger zu beheben sein.
 
-**Minderung:** Eine Methode zur Vermeidung besteht darin, dass der KI-Agent in einer begrenzten Umgebung arbeitet, beispielsweise indem Aufgaben in einem Docker-Container ausgeführt werden, um direkte Systemangriffe zu verhindern. Die Erstellung von Fallback-Mechanismen und Wiederholungslogiken bei Systemfehlern ist eine weitere Möglichkeit, größere Systemausfälle zu vermeiden.
+**Gegenmaßnahmen**: Eine Möglichkeit, dies zu vermeiden, besteht darin, den KI-Agenten in einer eingeschränkten Umgebung auszuführen, etwa indem Aufgaben in einem Docker-Container ausgeführt werden, um direkte Systemangriffe zu verhindern. Auch die Einrichtung von Ausweichmechanismen und Wiederholungslogik für den Fall, dass bestimmte Systeme mit einem Fehler antworten, kann größere Systemausfälle verhindern.
 
-## Mensch in der Schleife (Human-in-the-Loop)
+## Mensch in der Schleife
 
-Eine weitere effektive Methode, vertrauenswürdige KI-Agentensysteme zu bauen, ist die Verwendung eines Mensch-in-der-Schleife-Ansatzes. Dies schafft einen Ablauf, bei dem Nutzer Feedback an die Agenten während des Laufs geben können. Nutzer fungieren im Grunde als Agenten in einem Multi-Agenten-System, indem sie die Ausführung genehmigen oder beenden.
+Eine weitere wirksame Möglichkeit, vertrauenswürdige KI-Agentensysteme zu entwickeln, ist der Einsatz eines Menschen in der Schleife. Dabei können Nutzer den Agenten während der Ausführung Feedback geben. Nutzer fungieren im Wesentlichen als Agenten in einem Multi-Agenten-System, indem sie den laufenden Prozess genehmigen oder beenden.
 
 ![Mensch in der Schleife](../../../translated_images/de/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Hier ist ein Codeausschnitt, der mit dem Microsoft Agent Framework zeigt, wie dieses Konzept implementiert wird:
+Hier ist ein Codeausschnitt, der zeigt, wie dieses Konzept mit dem Microsoft Agent Framework umgesetzt wird:
 
 ```python
 import os
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Erstellen Sie den Anbieter mit menschlicher Einbindung zur Genehmigung
+# Create the provider with human-in-the-loop approval
 provider = FoundryChatClient(
     project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
     model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Erstellen Sie den Agenten mit einem menschlichen Genehmigungsschritt
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Der Benutzer kann die Antwort überprüfen und genehmigen
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -190,31 +190,31 @@ else:
 
 ## Fazit
 
-Vertrauenswürdige KI-Agenten zu bauen, erfordert sorgfältiges Design, robuste Sicherheitsmaßnahmen und kontinuierliche Iteration. Durch die Implementierung strukturierter Meta-Prompting-Systeme, das Verständnis potenzieller Bedrohungen und die Anwendung von Gegenmaßnahmen können Entwickler KI-Agenten schaffen, die sowohl sicher als auch effektiv sind. Zusätzlich stellt der Ansatz Mensch-in-der-Schleife sicher, dass KI-Agenten mit den Bedürfnissen der Nutzer übereinstimmen und Risiken minimiert werden. Da KI sich weiterentwickelt, wird eine proaktive Haltung bezüglich Sicherheit, Datenschutz und ethischer Überlegungen entscheidend sein, um Vertrauen und Zuverlässigkeit in KI-gesteuerten Systemen zu fördern.
+Die Entwicklung vertrauenswürdiger KI-Agenten erfordert sorgfältiges Design, robuste Sicherheitsmaßnahmen und kontinuierliche Weiterentwicklung. Durch die Implementierung strukturierter Meta-Prompting-Systeme, das Verständnis potenzieller Bedrohungen und die Anwendung von Gegenmaßnahmen können Entwickler KI-Agenten erstellen, die sowohl sicher als auch effektiv sind. Darüber hinaus stellt ein Ansatz mit einem Menschen in der Schleife sicher, dass KI-Agenten auf die Bedürfnisse der Nutzer abgestimmt bleiben und gleichzeitig Risiken minimiert werden. Da sich KI ständig weiterentwickelt, ist eine proaktive Haltung zu Sicherheit, Datenschutz und ethischen Aspekten entscheidend, um Vertrauen und Zuverlässigkeit in KI-gestützten Systemen zu fördern.
 
-## Code-Beispiele
+## Codebeispiele
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Schritt-für-Schritt-Demonstration des Meta-Prompt-Systemnachrichten-Frameworks.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Genehmigungstore vor Aktionen, Risikostufung und Prüfprotokollierung für vertrauenswürdige Agenten.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Schrittweise Anleitung zum Framework für Meta-Prompts und Systemnachrichten.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Genehmigungsschranken vor Aktionen, Risikoeinstufung und Audit-Protokollierung für vertrauenswürdige Agenten.
 
-### Haben Sie weitere Fragen zum Aufbau vertrauenswürdiger KI-Agenten?
+### Haben Sie noch Fragen zur Entwicklung vertrauenswürdiger KI-Agenten?
 
-Treten Sie dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende zu treffen, an Sprechstunden teilzunehmen und Ihre Fragen zu KI-Agenten beantwortet zu bekommen.
+Treten Sie dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende kennenzulernen, an Sprechstunden teilzunehmen und Antworten auf Ihre Fragen zu KI-Agenten zu erhalten.
 
 ## Zusätzliche Ressourcen
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Überblick über verantwortungsbewusste KI</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Bewertung generativer KI-Modelle und KI-Anwendungen</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Sicherheits-Systemnachrichten</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Vorlage zur Risikoabschätzung</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Verantwortungsvolle KI für Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluierung und Beobachtbarkeit in Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Sicherheitssystemnachrichten</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Vorlage zur Risikobewertung</a>
 
 ## Vorherige Lektion
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[Agentisches RAG](../05-agentic-rag/README.md)
 
 ## Nächste Lektion
 
-[Planungs-Designmuster](../07-planning-design/README.md)
+[Planungsmuster](../07-planning-design/README.md)
 
 ---
 

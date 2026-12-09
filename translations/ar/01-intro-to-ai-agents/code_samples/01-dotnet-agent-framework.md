@@ -1,175 +1,102 @@
-# 🌍 عميل سفر ذكي باستخدام Microsoft Agent Framework (.NET)
+# 🌍 وكيل سفر بالذكاء الاصطناعي باستخدام Microsoft Agent Framework (.NET)
 
 ## 📋 نظرة عامة على السيناريو
 
-يوضح هذا المثال كيفية بناء وكيل تخطيط سفر ذكي باستخدام Microsoft Agent Framework لـ .NET. يمكن للوكيل إنشاء جداول رحلات يومية مخصصة تلقائيًا لوجهات عشوائية حول العالم.
+يوضح هذا المثال كيفية إنشاء وكيل ذكي لتخطيط السفر باستخدام Microsoft Agent Framework لـ .NET. يمكن للوكيل إنشاء برامج رحلات يومية مخصصة تلقائيًا لوجهات عشوائية حول العالم.
 
-### القدرات الرئيسية:
+### الإمكانات الرئيسية:
 
-- 🎲 **اختيار الوجهة العشوائية**: يستخدم أداة مخصصة لاختيار مواقع العطلات
-- 🗺️ **تخطيط الرحلات الذكي**: ينشئ جداول تفصيلية يومية للرحلات
-- 🔄 **البث المباشر في الوقت الحقيقي**: يدعم الاستجابات الفورية والبث المباشر
-- 🛠️ **دمج أدوات مخصصة**: يوضح كيفية توسيع قدرات الوكيل
+- 🎲 **اختيار وجهة عشوائية**: يستخدم أداة مخصصة لاختيار وجهات العطلات
+- 🗺️ **تخطيط ذكي للرحلات**: ينشئ برامج رحلات مفصلة يومًا بيوم
+- 🔄 **بث في الوقت الفعلي**: يدعم الاستجابات الفورية واستجابات البث
+- 🛠️ **تكامل الأدوات المخصصة**: يوضح كيفية توسيع إمكانات الوكيل
 
 ## 🔧 البنية التقنية
 
 ### التقنيات الأساسية
 
-- **Microsoft Agent Framework**: أحدث تنفيذ لـ .NET لتطوير وكلاء الذكاء الاصطناعي
-- **Azure OpenAI (استجابات API)**: يستخدم Azure OpenAI Responses API للاستدلال بالنموذج
+- **Microsoft Agent Framework**: أحدث تطبيق لـ .NET لتطوير وكلاء الذكاء الاصطناعي
+- **Microsoft Foundry (Responses API)**: يستخدم واجهة Responses API الخاصة بـ Microsoft Foundry للاستدلال بالنموذج
 - **Azure Identity**: تسجيل دخول آمن عبر `AzureCliCredential` (`az login`)
-- **تكوين آمن**: إدارة نقاط النهاية بناءً على البيئة
+- **تكوين آمن**: إدارة نقاط النهاية بالاعتماد على البيئة
 
 ### المكونات الرئيسية
 
-1. **AIAgent**: المنسق الرئيسي للوكيل الذي يتعامل مع سير المحادثة
-2. **أدوات مخصصة**: دالة `GetRandomDestination()` متاحة للوكيل
-3. **عميل الاستجابات**: واجهة محادثة تعتمد على Azure OpenAI Responses
-4. **دعم البث**: قدرات توليد الاستجابات في الوقت الحقيقي
+1. **AIAgent**: المنسق الرئيسي للوكيل الذي يتولى إدارة تدفق المحادثة
+2. **الأدوات المخصصة**: دالة `GetRandomDestination()` المتاحة للوكيل
+3. **Responses Client**: واجهة محادثة تستند إلى Microsoft Foundry Responses
+4. **دعم البث**: إمكانات إنشاء الاستجابات في الوقت الفعلي
 
-### نمط الدمج
+### نمط التكامل
 
 ```mermaid
 graph LR
-    A[طلب المستخدم] --> B[وكيل الذكاء الاصطناعي]
-    B --> C[أزور أوبن إيه آي (واجهة برمجة التطبيقات للاستجابات)]
-    B --> D[أداة الحصول على وجهة عشوائية]
-    C --> E[جدول الرحلة]
+    A[User Request] --> B[AI Agent]
+    B --> C[Microsoft Foundry (Responses API)]
+    B --> D[GetRandomDestination Tool]
+    C --> E[Travel Itinerary]
     D --> E
 ```
 
 ## 🚀 بدء الاستخدام
 
+تعمل الوكلاء في هذه العينة داخل العملية. وهي تستدعي واجهة Responses API الخاصة بالمشروع للاستدلال بالنموذج؛ وليست إصدارات وكلاء مسجلة في Foundry. تشير حزم SDK المثبتة إلى أن بعض أنواع Responses والأدوات تجريبية؛ وتسمح الأمثلة باستخدام هذه التشخيصات صراحةً.
+
 ### المتطلبات الأساسية
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) أو إصدار أعلى
-- اشتراك في [Azure](https://azure.microsoft.com/free/) مع مورد Azure OpenAI ونشر نموذج
-- أداة [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — تسجيل الدخول باستخدام `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) أو إصدار أحدث
+- [اشتراك Azure](https://azure.microsoft.com/free/) مع مشروع Microsoft Foundry وعمليات نشر لنموذج يدعم Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — سجّل الدخول باستخدام `az login`
 
-### المتغيرات البيئية المطلوبة
+### متغيرات البيئة المطلوبة
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# ثم قم بتسجيل الدخول حتى يتمكن AzureCliCredential من الحصول على رمز مميز
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
-# باورشيل
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# ثم سجّل الدخول حتى يتمكن AzureCliCredential من الحصول على رمز مميز
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
-### مثال على الكود
+### نموذج التعليمات البرمجية
 
-لتشغيل مثال الكود،
+لتشغيل مثال التعليمات البرمجية،
 
 ```bash
-# زد شل/باش
+# zsh/bash
 chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-أو باستخدام أداة dotnet CLI:
+أو باستخدام dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-انظر [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) للكود الكامل.
+راجع [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) للاطلاع على التعليمات البرمجية كاملةً.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 أبرز النقاط
 
-#:package Microsoft.Extensions.AI@10.4.1
-#:package Microsoft.Agents.AI.OpenAI@1.1.0
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Create AI Agent with Travel Planning Capabilities
-// Get the Responses client for the specified deployment and create the AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 النقاط الرئيسية المستفادة
-
-1. **بنية الوكيل**: يوفر Microsoft Agent Framework نهجًا نظيفًا وآمن النوع لبناء وكلاء الذكاء الاصطناعي في .NET
-2. **دمج الأدوات**: الوظائف المزينة بـ `[Description]` تصبح أدوات متاحة للوكيل
-3. **إدارة التكوين**: تتبع المتغيرات البيئية والتعامل الآمن مع بيانات الاعتماد أفضل الممارسات في .NET
-4. **Azure OpenAI Responses API**: يستخدم الوكيل Azure OpenAI Responses API عبر Azure.AI.OpenAI SDK
+1. **بنية الوكيل**: يوفر Microsoft Agent Framework نهجًا واضحًا وآمنًا من حيث الأنواع لإنشاء وكلاء الذكاء الاصطناعي في .NET
+2. **تكامل الأدوات**: تصبح الدوال المزينة بسمات `[Description]` أدوات متاحة للوكيل
+3. **إدارة التكوين**: تتبع متغيرات البيئة والتعامل الآمن مع بيانات الاعتماد أفضل ممارسات .NET
+4. **Microsoft Foundry Responses API**: يستخدم الوكيل واجهة Microsoft Foundry Responses API عبر Azure.AI.Projects SDK
 
 ## 🔗 موارد إضافية
 
-- [توثيق Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [Azure OpenAI في Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/)
+- [وثائق Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
+- [حزم SDK الخاصة بـ Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [تطبيقات .NET أحادية الملف](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

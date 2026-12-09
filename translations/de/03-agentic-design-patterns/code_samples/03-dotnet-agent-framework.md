@@ -1,153 +1,155 @@
-# 🎨 Agentische Designmuster mit Azure OpenAI (Responses API) (.NET)
+# 🎨 Agentische Entwurfsmuster mit Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Lernziele
 
-Dieses Beispiel zeigt unternehmensgerechte Designmuster zum Aufbau intelligenter Agenten unter Verwendung des Microsoft Agent Frameworks in .NET mit Azure OpenAI (Responses API) Integration. Sie lernen professionelle Muster und architektonische Ansätze kennen, die Agenten produktionsreif, wartbar und skalierbar machen.
+Dieses Beispiel zeigt Designmuster auf Enterprise-Niveau für die Entwicklung intelligenter Agents mit dem Microsoft Agent Framework in .NET und der Integration von Microsoft Foundry (Responses API). Sie lernen professionelle Muster und Architekturansätze kennen, die Agents produktionsreif, wartbar und skalierbar machen.
 
-### Unternehmens-Designmuster
+### Enterprise-Designmuster
 
-- 🏭 **Factory Pattern**: Standardisierte Agentenerstellung mit Dependency Injection
-- 🔧 **Builder Pattern**: Fluent Agentenkonfiguration und Einrichtung
-- 🧵 **Thread-Safe Patterns**: Gleichzeitige Gesprächsverwaltung
-- 📋 **Repository Pattern**: Organisiertes Werkzeug- und Fähigkeitsmanagement
+- 🏭 **Factory-Muster**: Standardisierte Agent-Erstellung mit Dependency Injection
+- 🔧 **Builder-Muster**: Fluent-Konfiguration und Einrichtung von Agents
+- 🧵 **Thread-sichere Muster**: Gleichzeitige Verwaltung von Konversationen
+- 📋 **Repository-Muster**: Organisierte Verwaltung von Tools und Fähigkeiten
 
-## 🎯 .NET-spezifische Architekturvorteile
+## 🎯 Architektonische Vorteile speziell für .NET
 
-### Unternehmensfunktionen
+### Enterprise-Funktionen
 
-- **Starke Typisierung**: Kompilierzeit-Validierung und IntelliSense-Unterstützung
-- **Dependency Injection**: Eingebaute DI-Containerintegration
-- **Konfigurationsmanagement**: IConfiguration und Optionsmuster
-- **Async/Await**: Erstklassige asynchrone Programmierunterstützung
+- **Starke Typisierung**: Überprüfung zur Kompilierzeit und IntelliSense-Unterstützung
+- **Dependency Injection**: Integration des integrierten DI-Containers
+- **Konfigurationsverwaltung**: IConfiguration- und Options-Muster
+- **Async/Await**: Erstklassige Unterstützung für asynchrone Programmierung
 
 ### Produktionsreife Muster
 
-- **Logging-Integration**: ILogger und strukturierte Protokollierung
-- **Health Checks**: Eingebaute Überwachung und Diagnostik
-- **Konfigurationsvalidierung**: Starke Typisierung mit Datenanmerkungen
+- **Logging-Integration**: Unterstützung für ILogger und strukturiertes Logging
+- **Zustandsprüfungen**: Integrierte Überwachung und Diagnose
+- **Konfigurationsvalidierung**: Starke Typisierung mit Datenannotationen
 - **Fehlerbehandlung**: Strukturierte Ausnahmeverwaltung
 
 ## 🔧 Technische Architektur
 
-### Kern-.NET-Komponenten
+### Zentrale .NET-Komponenten
 
-- **Microsoft.Extensions.AI**: Einheitliche AI-Service-Abstraktionen
-- **Microsoft.Agents.AI**: Unternehmens-Framework zur Agenten-Orchestrierung
-- **Azure OpenAI (Responses API)**: Hochleistungsfähige API-Clientmuster
-- **Konfigurationssystem**: appsettings.json und Umgebungsintegration
+- **Microsoft.Extensions.AI**: Einheitliche Abstraktionen für KI-Dienste
+- **Microsoft.Agents.AI**: Enterprise-Framework für die Orchestrierung von Agents
+- **Microsoft Foundry (Responses API)**: Muster für leistungsstarke API-Clients
+- **Konfigurationssystem**: Integration von appsettings.json und Umgebungsvariablen
 
-### Designmuster-Implementierung
+### Implementierung von Entwurfsmustern
 
 ```mermaid
 graph LR
-    A[IServiceCollection] --> B[Agenten-Builder]
-    B --> C[Konfiguration]
-    C --> D[Werkzeug-Registrierung]
-    D --> E[KI-Agent]
+    A[IServiceCollection] --> B[Agent Builder]
+    B --> C[Configuration]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
 
-## 🏗️ Gezeigte Unternehmensmuster
+## 🏗️ Gezeigte Enterprise-Muster
 
-### 1. **Erzeugende Muster**
+### 1. **Erzeugungsmuster**
 
-- **Agent Factory**: Zentralisierte Agentenerstellung mit konsistenter Konfiguration
-- **Builder Pattern**: Fluent API für komplexe Agentenkonfiguration
-- **Singleton Pattern**: Gemeinsame Ressourcen- und Konfigurationsverwaltung
-- **Dependency Injection**: Lose Kopplung und Testbarkeit
+- **Agent-Factory**: Zentralisierte Agent-Erstellung mit einheitlicher Konfiguration
+- **Builder-Muster**: Fluent-API für komplexe Agent-Konfiguration
+- **Singleton-Muster**: Verwaltung gemeinsam genutzter Ressourcen und Konfigurationen
+- **Dependency Injection**: Geringe Kopplung und Testbarkeit
 
 ### 2. **Verhaltensmuster**
 
-- **Strategy Pattern**: Austauschbare Werkzeugaussführungsstrategien
-- **Command Pattern**: Kapselte Agentenoperationen mit Undo/Redo
-- **Observer Pattern**: Ereignisgesteuerte Agenten-Lebenszyklusverwaltung
-- **Template Method**: Standardisierte Agentenausführungs-Workflows
+- **Strategie-Muster**: Austauschbare Strategien für die Tool-Ausführung
+- **Command-Muster**: Gekapselte Agent-Operationen mit Rückgängig/Wiederholen
+- **Observer-Muster**: Ereignisgesteuerte Verwaltung des Agent-Lebenszyklus
+- **Template-Methode**: Standardisierte Workflows zur Agent-Ausführung
 
-### 3. **Strukturelle Muster**
+### 3. **Strukturmuster**
 
-- **Adapter Pattern**: Azure OpenAI (Responses API) Integrationsschicht
-- **Decorator Pattern**: Erweiterung der Agentenfähigkeiten
-- **Facade Pattern**: Vereinfachte Agenteninteraktionsschnittstellen
-- **Proxy Pattern**: Lazy Loading und Caching für Performance
+- **Adapter-Muster**: Integrationsebene für Microsoft Foundry (Responses API)
+- **Decorator-Muster**: Erweiterung der Agent-Fähigkeiten
+- **Facade-Muster**: Vereinfachte Schnittstellen für die Interaktion mit Agents
+- **Proxy-Muster**: Lazy Loading und Caching zur Leistungssteigerung
 
-## 📚 .NET-Designprinzipien
+## 📚 .NET-Entwurfsprinzipien
 
 ### SOLID-Prinzipien
 
-- **Single Responsibility**: Jede Komponente hat einen klaren Zweck
-- **Open/Closed**: Erweiterbar ohne Modifikation
-- **Liskov Substitution**: Interface-basierte Werkzeugimplementierungen
-- **Interface Segregation**: Fokussierte, kohäsive Schnittstellen
-- **Dependency Inversion**: Abhängigkeit von Abstraktionen, nicht von Konkretisierungen
+- **Einzelverantwortung**: Jede Komponente hat einen klar definierten Zweck
+- **Offen/geschlossen**: Erweiterbar ohne Änderungen
+- **Liskovsches Substitutionsprinzip**: Schnittstellenbasierte Tool-Implementierungen
+- **Schnittstellentrennung**: Fokussierte, zusammenhängende Schnittstellen
+- **Abhängigkeitsumkehr**: Abhängigkeit von Abstraktionen statt von konkreten Implementierungen
 
 ### Clean Architecture
 
-- **Domain-Schicht**: Kernagenten- und Werkzeugabstraktionen
-- **Application-Schicht**: Agentenorchestrierung und Workflows
-- **Infrastructure-Schicht**: Azure OpenAI (Responses API) Integration und externe Dienste
-- **Presentation-Schicht**: Benutzerinteraktion und Antwortformatierung
+- **Domänenschicht**: Zentrale Agent- und Tool-Abstraktionen
+- **Anwendungsschicht**: Agent-Orchestrierung und Workflows
+- **Infrastrukturschicht**: Integration von Microsoft Foundry (Responses API) und externen Diensten
+- **Präsentationsschicht**: Benutzerinteraktion und Formatierung von Antworten
 
-## 🔒 Unternehmensüberlegungen
+## 🔒 Überlegungen für den Enterprise-Einsatz
 
 ### Sicherheit
 
-- **Anmeldeinformationenverwaltung**: Sichere Handhabung von API-Schlüsseln mit IConfiguration
-- **Eingabevalidierung**: Starke Typisierung und Validierung mit Datenanmerkungen
-- **Ausgabe-Sanitärmaßnahmen**: Sichere Antwortverarbeitung und Filterung
-- **Audit-Logging**: Umfassende Betriebserfassung
+- **Anmeldedatenverwaltung**: Sicherer Umgang mit API-Schlüsseln mithilfe von IConfiguration
+- **Eingabevalidierung**: Starke Typisierung und Validierung durch Datenannotationen
+- **Ausgabebereinigung**: Sichere Verarbeitung und Filterung von Antworten
+- **Audit-Logging**: Umfassende Nachverfolgung von Vorgängen
 
 ### Leistung
 
-- **Async Muster**: Nicht-blockierende I/O-Operationen
-- **Verbindungs-Pooling**: Effizientes HTTP-Client-Management
-- **Caching**: Antwort-Caching für verbesserte Leistung
-- **Ressourcenverwaltung**: Ordnungsgemäße Freigabe- und Bereinigungsmuster
+- **Async-Muster**: Nicht blockierende E/A-Vorgänge
+- **Verbindungspooling**: Effiziente Verwaltung von HTTP-Clients
+- **Caching**: Zwischenspeicherung von Antworten für bessere Leistung
+- **Ressourcenverwaltung**: Ordnungsgemäße Freigabe und Bereinigung von Ressourcen
 
 ### Skalierbarkeit
 
-- **Thread-Sicherheit**: Unterstützung für gleichzeitige Agentenausführung
-- **Ressourcen-Pooling**: Effiziente Ressourcennutzung
-- **Lastmanagement**: Rate-Limiting und Backpressure-Handhabung
-- **Überwachung**: Leistungskennzahlen und Health Checks
+- **Threadsicherheit**: Unterstützung für die gleichzeitige Ausführung von Agents
+- **Ressourcenpooling**: Effiziente Ressourcennutzung
+- **Lastverwaltung**: Ratenbegrenzung und Umgang mit Rückstau
+- **Überwachung**: Leistungsmetriken und Zustandsprüfungen
 
 ## 🚀 Produktionsbereitstellung
 
-- **Konfigurationsmanagement**: Umgebungsabhängige Einstellungen
-- **Logging-Strategie**: Strukturierte Protokollierung mit Korrelations-IDs
-- **Fehlerbehandlung**: Globale Ausnahmebehandlung mit geeigneter Wiederherstellung
-- **Überwachung**: Application Insights und Leistungszähler
-- **Tests**: Unit-Tests, Integrationstests und Lasttestmuster
+- **Konfigurationsverwaltung**: Umgebungsspezifische Einstellungen
+- **Logging-Strategie**: Strukturiertes Logging mit Korrelations-IDs
+- **Fehlerbehandlung**: Globale Ausnahmebehandlung mit ordnungsgemäßer Wiederherstellung
+- **Überwachung**: Application Insights und Leistungsindikatoren
+- **Tests**: Muster für Unit-Tests, Integrationstests und Lasttests
 
-Bereit, unternehmensgerechte intelligente Agenten mit .NET zu bauen? Lassen Sie uns etwas Robustem entwerfen! 🏢✨
+Bereit, intelligente Agents auf Enterprise-Niveau mit .NET zu entwickeln? Entwerfen wir etwas Robustes! 🏢✨
 
 ## 🚀 Erste Schritte
+
+Die Agents in diesem Beispiel werden im Prozess ausgeführt. Sie rufen die Responses API des Projekts zur Modellinferenz auf; sie sind keine registrierten Agent-Versionen in Foundry. Bei den angehefteten SDK-Paketen sind einige Responses- und Tool-Typen als experimentell gekennzeichnet; die Beispiele aktivieren diese Diagnosen ausdrücklich.
 
 ### Voraussetzungen
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) oder höher
-- Ein [Azure-Abonnement](https://azure.microsoft.com/free/) mit einer Azure OpenAI-Ressource und einer Modell-Bereitstellung
-- Die [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — Anmeldung mit `az login`
+- Ein [Azure-Abonnement](https://azure.microsoft.com/free/) mit einem Microsoft Foundry-Projekt und einer Modellbereitstellung, die Responses unterstützt
+- Die [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — mit `az login` anmelden
 
 ### Erforderliche Umgebungsvariablen
 
 ```bash
 # zsh/bash
-export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
-export AZURE_OPENAI_DEPLOYMENT=gpt-5-mini
-# Melden Sie sich dann an, damit AzureCliCredential ein Token abrufen kann
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ```powershell
 # PowerShell
-$env:AZURE_OPENAI_ENDPOINT = "https://<your-resource>.openai.azure.com"
-$env:AZURE_OPENAI_DEPLOYMENT = "gpt-5-mini"
-# Melden Sie sich dann an, damit AzureCliCredential ein Token erhalten kann
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
 az login
 ```
 
 ### Beispielcode
 
-Um das Codebeispiel auszuführen,
+So führen Sie das Codebeispiel aus:
 
 ```bash
 # zsh/bash
@@ -155,130 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Oder mit der dotnet CLI:
+Oder mithilfe der dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Siehe [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) für den vollständigen Code.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-#:package Azure.AI.OpenAI@2.1.0
-#:package Azure.Identity@1.13.1
-
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using Azure.AI.OpenAI;
-using Azure.Identity;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Azure OpenAI with the Responses API (stable v1 endpoint). Sign in with `az login`.
-var azureEndpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
-    ?? throw new InvalidOperationException("AZURE_OPENAI_ENDPOINT is not set.");
-var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT") ?? "gpt-5-mini";
-
-var azureClient = new AzureOpenAIClient(new Uri(azureEndpoint), new AzureCliCredential());
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Get the Responses client for the deployment and create the AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = azureClient
-    .GetChatClient(deployment)
-    .AsAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Session for Context Management
-// Initialize a new conversation session to maintain context across multiple interactions
-// Sessions enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-var session = await agent.CreateSessionAsync();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the session parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation sessions and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", session))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Den vollständigen Code finden Sie unter [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
 
 ---
 
