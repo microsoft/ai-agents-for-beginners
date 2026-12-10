@@ -90,8 +90,8 @@
     "language_code": "th"
   },
   "00-course-setup/AzureSearch.md": {
-    "original_hash": "912abe2a2b1596d88ae0014cf5bde9f3",
-    "translation_date": "2026-10-21T11:33:03+00:00",
+    "original_hash": "d0b4bfd84ada3d04a28d392c34f06578",
+    "translation_date": "2026-12-09T23:33:37+00:00",
     "source_file": "00-course-setup/AzureSearch.md",
     "language_code": "th"
   },
@@ -658,19 +658,6 @@
     "translation_date": "2025-07-12T07:30:14+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "th"
-  },
-  "__translation_failures__": {
-    "00-course-setup/AzureSearch.md": {
-      "original_hash": "d0b4bfd84ada3d04a28d392c34f06578",
-      "source_file": "00-course-setup/AzureSearch.md",
-      "language_code": "th",
-      "failure_date": "2026-12-08T15:58:29+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'AzureSearch.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'AzureSearch.md' could not rebuild the protected Markdown layout: Prose fragment 21 was empty or not a string.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
   },
   "tests/README.md": {
     "original_hash": "3b6bca218c918c24561165549bb6b748",

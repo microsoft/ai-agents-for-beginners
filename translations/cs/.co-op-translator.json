@@ -612,8 +612,8 @@
     "language_code": "cs"
   },
   "AGENTS.md": {
-    "original_hash": "7152c8002857425f6fb7c3144be51e11",
-    "translation_date": "2026-10-17T13:30:04+00:00",
+    "original_hash": "34ac05393802871649fadc7f02399162",
+    "translation_date": "2026-12-09T23:25:31+00:00",
     "source_file": "AGENTS.md",
     "language_code": "cs"
   },
@@ -648,8 +648,8 @@
     "language_code": "cs"
   },
   "STUDY_GUIDE.md": {
-    "original_hash": "8d19cdca78cb8e707aee69f3d9ec5cfd",
-    "translation_date": "2026-12-03T16:08:43+00:00",
+    "original_hash": "f9e66d9d7210ca4ec85d635de82ebdf1",
+    "translation_date": "2026-12-09T23:28:10+00:00",
     "source_file": "STUDY_GUIDE.md",
     "language_code": "cs"
   },
@@ -658,30 +658,6 @@
     "translation_date": "2025-07-12T07:31:34+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "cs"
-  },
-  "__translation_failures__": {
-    "AGENTS.md": {
-      "original_hash": "34ac05393802871649fadc7f02399162",
-      "source_file": "AGENTS.md",
-      "language_code": "cs",
-      "failure_date": "2026-12-09T21:39:46+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'AGENTS.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'AGENTS.md' could not rebuild the protected Markdown layout: Response contained an ambiguous extra JSON value.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "STUDY_GUIDE.md": {
-      "original_hash": "f9e66d9d7210ca4ec85d635de82ebdf1",
-      "source_file": "STUDY_GUIDE.md",
-      "language_code": "cs",
-      "failure_date": "2026-12-09T21:44:12+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'STUDY_GUIDE.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'STUDY_GUIDE.md' could not rebuild the protected Markdown layout: Prose fragment 88 was empty or not a string.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
   },
   "tests/README.md": {
     "original_hash": "3b6bca218c918c24561165549bb6b748",
