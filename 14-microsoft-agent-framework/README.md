@@ -87,19 +87,37 @@ agent = client.as_agent(
 ```
 
 For a standalone Azure OpenAI endpoint, see the [Lesson 2 Azure OpenAI sample](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-If you also use OpenAI, set `OPENAI_API_KEY` in your environment. `OpenAIChatClient`
-uses the Responses API and `OpenAIChatCompletionClient` uses the Chat Completions API.
+
+Agent Framework also includes two OpenAI clients. The difference between them is which
+API they call:
+
+• **`OpenAIChatClient`**: Uses the Responses API, the newer API that this course uses for agents and tools.
+
+• **`OpenAIChatCompletionClient`**: Uses the Chat Completions API, the older "send messages, get a message back" API that many existing apps still use.
+
+In this course, both clients connect to a model deployment in Microsoft Foundry. You pass
+them `azure_endpoint` and `credential`, using the `AZURE_OPENAI_ENDPOINT` and
+`AZURE_OPENAI_DEPLOYMENT` values from the [course setup guide](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
+
+If you're not sure which one to pick, choose `OpenAIChatClient`. The `model` value is the
+name of your Foundry deployment, so it follows the
+[Foundry model retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+rather than OpenAI's.
 
 For an OpenAI-compatible Chat Completions endpoint, specify its base URL and model.
 This [MiniMax](https://platform.minimaxi.com/) example also requires `MINIMAX_API_KEY`.
@@ -240,57 +258,117 @@ async def logging_chat_middleware(
 
 **Agent Memory**
 
-As covered in the `Agentic Memory` lesson, memory is an important element to enabling the agent to operate over different contexts. MAF has offers several different types of memories:
+In the [Agent Memory lesson](../13-agent-memory/README.md), you saw why memory matters:
+it lets an agent remember what you told it, so you don't have to repeat yourself.
+Microsoft Agent Framework gives you three building blocks for memory, and each one
+builds on the one before. You don't need all three at once. Start with sessions and
+add the others when your agent needs them.
 
-*In-Memory Storage*
+*Short-term memory with sessions*
 
-This is the memory stored in sessions during the application runtime.
+A **session** holds the history of one conversation. Think of it as a notepad the agent
+keeps while you talk. You met sessions in the Agent Sessions section above:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*Persistent Messages*
+There's nothing extra to set up. Agent Framework keeps the messages in the session for
+you, using a built-in **history provider** (a component that loads and saves messages)
+called `InMemoryHistoryProvider`. This notepad only lasts while your program runs.
 
-This memory is used when storing conversation history across different sessions. It is defined using the `chat_message_store_factory` :
+*Saving a conversation for later*
+
+To continue a conversation after your app restarts, save the session and load it again.
+`to_dict()` turns the session, including its history, into plain data you can store as JSON:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*Dynamic Memory*
+The agent can answer "Lisbon" because the restored session still holds the earlier
+messages. A real app would usually keep one saved session per user in a database rather
+than in a local file.
 
-This memory is added to the context before agents are run. These memories can be stored in external services such as mem0:
+*Long-term memory with context providers*
+
+Sometimes an agent should remember a fact across *different* conversations, such as a
+traveler's favorite seat. A **context provider** handles this. It's a small class with
+two hooks that Agent Framework calls on every run:
+
+• **`before_run`**: Runs before the model is called. Use it to add what the agent should remember, like "This traveler prefers a window seat".
+
+• **`after_run`**: Runs after the model replies. Use it to spot new facts worth keeping.
+
+Here's a small provider that remembers one kind of preference:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
+
+To use it, pass the provider to `as_agent()` with the same `client` you created at the
+start of this lesson:
+
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+The second run starts a fresh session, so it can't see the first conversation. The
+agent still suggests a window seat, because `before_run` added the saved preference
+to its instructions. Sessions keep working as before, too: Agent Framework adds its
+built-in history provider automatically unless you supply your own.
+
+This example keeps preferences in memory for every user, which is fine for learning.
+In a real app, you'd save them per user in a database. Ready-made memory services plug
+in the same way. For example, the optional `agent-framework-mem0` package (a prerelease
+at the time of writing) provides `Mem0ContextProvider`, which stores memories in
+[Mem0](../13-agent-memory/README.md#mem0).
 
 **Agent Observability**
 
