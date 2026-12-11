@@ -20,7 +20,7 @@ Key Concepts:
 - @executor decorator for custom logic
 - Pydantic models for structured outputs
 - @tool decorator for tools
-- OpenAIChatClient integration
+- Microsoft Foundry model clients (FoundryChatClient / OpenAIChatClient)
 """
 
 import asyncio
@@ -38,6 +38,7 @@ from agent_framework import (
     executor,
     tool,
 )
+from agent_framework.foundry import FoundryChatClient
 from agent_framework.openai import OpenAIChatClient
 from azure.identity import AzureCliCredential
 from dotenv import load_dotenv
@@ -181,12 +182,13 @@ async def main() -> None:
     print("🏨 HOTEL BOOKING CONDITIONAL WORKFLOW")
     print("=" * 80)
 
-    # Provider selection: Azure OpenAI (Responses API), OpenAI, or MiniMax
+    # Provider selection: MiniMax, Azure OpenAI in Foundry, or a Microsoft Foundry project.
     # The OpenAIChatClient works with any OpenAI-compatible API, and targets the
     # Azure OpenAI Responses API when given an azure_endpoint + credential.
+    # Model names below are Foundry deployment names, not public OpenAI model IDs.
     minimax_api_key = os.getenv("MINIMAX_API_KEY")
     azure_openai_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT")
-    openai_api_key = os.getenv("OPENAI_API_KEY")
+    foundry_project_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT")
 
     if minimax_api_key:
         # MiniMax: OpenAI-compatible API with large context window (up to 204K tokens).
@@ -207,10 +209,20 @@ async def main() -> None:
             model=os.environ.get("AZURE_OPENAI_DEPLOYMENT", "gpt-5-mini"),
         )
         print("Using Azure OpenAI (Responses API) provider")
+    elif foundry_project_endpoint:
+        # Microsoft Foundry project (Responses API), as configured in the course setup.
+        chat_client = FoundryChatClient(
+            project_endpoint=foundry_project_endpoint,
+            model=os.environ.get("AZURE_AI_MODEL_DEPLOYMENT_NAME", "gpt-5-mini"),
+            credential=AzureCliCredential(),
+        )
+        print("Using Microsoft Foundry project provider")
     else:
-        # Default: OpenAI
-        chat_client = OpenAIChatClient(model="gpt-5-mini")
-        print("Using OpenAI provider")
+        raise SystemExit(
+            "No model provider configured. Set AZURE_AI_PROJECT_ENDPOINT and "
+            "AZURE_AI_MODEL_DEPLOYMENT_NAME (see 00-course-setup/README.md), "
+            "or AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_DEPLOYMENT."
+        )
 
 
 

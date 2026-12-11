@@ -87,19 +87,30 @@ agent = client.as_agent(
 ```
 
 For a standalone Azure OpenAI endpoint, see the [Lesson 2 Azure OpenAI sample](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-If you also use OpenAI, set `OPENAI_API_KEY` in your environment. `OpenAIChatClient`
-uses the Responses API and `OpenAIChatCompletionClient` uses the Chat Completions API.
+Agent Framework also provides two OpenAI clients: `OpenAIChatClient` uses the Responses API
+and `OpenAIChatCompletionClient` uses the Chat Completions API. In this course, both
+point at a model deployment in Microsoft Foundry by passing `azure_endpoint` and
+`credential`, with `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_DEPLOYMENT` set as described
+in the [course setup guide](../00-course-setup/README.md).
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
+
+Prefer `OpenAIChatClient` unless you specifically need Chat Completions. The course
+samples use the Responses API, and the model name is your Foundry deployment name, so
+it follows the [Foundry model retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule).
 
 For an OpenAI-compatible Chat Completions endpoint, specify its base URL and model.
 This [MiniMax](https://platform.minimaxi.com/) example also requires `MINIMAX_API_KEY`.
