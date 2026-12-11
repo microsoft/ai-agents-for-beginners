@@ -167,15 +167,15 @@ Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to m
 
 ## Ready to ship?
 
-You now know how to observe an agent with traces, spans and metrics, and how to evaluate it offline and online. That gives you the feedback loop an agent needs before it reaches real users. The next step is to put those pieces to work on a complete agent, from first design through to a governed production deployment.
+You now know how to observe an agent with traces, spans and metrics, and how to evaluate it offline and online. These ideas build on each other in later lessons, including Lesson 16 on deployment at scale. For a separate, end-to-end course that puts production practices together on one agent, explore:
 
-**[Building AI Agents From Zero To Production](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** comes next. It is a course you work through in order, built around one example: a **Developer Onboarding agent**. It takes that agent through the full lifecycle:
+**[Building AI Agents From Zero To Production](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** is designed to be followed in order, using one example: a **Developer Onboarding agent**. It takes that agent through the full lifecycle:
 
 - **Design**, then **build** with Microsoft Agent Framework.
 - **Evaluate** in Microsoft Foundry, applying the offline and online evaluation ideas from this lesson.
 - **Deploy** as a hosted agent and get it ready for production: governance, memory, a toolbox over MCP, and A2A.
 
-Lesson 16 of this course, [Deploying Scalable Agents](../16-deploying-scalable-agents/README.md), introduces the production concerns. Zero To Production is where you practice them end to end on one agent.
+While this course introduces production concepts across multiple lessons, Zero To Production brings them together in an end-to-end journey with one agent.
 
 ## Previous Lesson
 
