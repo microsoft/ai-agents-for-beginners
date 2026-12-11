@@ -2,91 +2,91 @@
 
 ![Implementarea agenților scalabili](../../../translated_images/ro/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Până în acest punct al cursului, ai construit agenți care rulează pe laptopul tău, într-un notebook, controlați de `az login` și de câteva variabile de mediu. Exact așa trebuie să înveți. Dar nu așa trebuie să ruleze un agent de care depind mii de clienți la 3 dimineața.
+Până acum, în curs, ați construit agenți care rulează pe laptopul dvs., într-un notebook, fiind controlați de `az login` și de câteva variabile de mediu. Aceasta este exact abordarea potrivită pentru învățare. Nu este însă abordarea potrivită pentru a rula un agent de care depind mii de clienți la ora 3 dimineața.
 
-Această lecție este despre diferența dintre „funcționează pe calculatorul meu” și „funcționează fiabil și la un cost rezonabil în producție”. Reducem această diferență folosind **Microsoft Foundry** și **Microsoft Foundry Agent Service**, construind un agent real de asistență pentru clienți, cu instrumente, recuperare de informații, memorie, evaluare și monitorizare.
+Această lecție se referă la diferența dintre „funcționează pe calculatorul meu” și „funcționează fiabil și la un cost accesibil în producție”. Eliminăm această diferență folosind **Microsoft Foundry** și **Microsoft Foundry Agent Service**, și construim un agent real de asistență pentru clienți, cu instrumente, regăsire, memorie, evaluare și monitorizare.
 
 ## Introducere
 
-Această lecție va aborda:
+În această lecție vom aborda:
 
-- Diferența dintre un **agent prototip** și un **agent implementat** și de ce tranziția ține în principal de tot ceea ce se află *în jurul* modelului.
-- **Modele de implementare** pentru agenți: găzduiți de client, găzduiți de serviciu (agenți găzduiți) și orchestrați prin fluxuri de lucru.
-- **Ciclul de viață al agentului** în Microsoft Foundry — creare, versionare, implementare, evaluare, observare, retragere.
-- **Strategii de scalare**: rutarea modelelor, memorarea în cache, concurență și proiectare fără stare.
-- **Observabilitate** cu OpenTelemetry și trasarea în Foundry.
-- **Optimizarea costurilor** prin selectarea modelelor, rutare și praguri de evaluare.
-- **Considerații pentru întreprinderi**: guvernanță, aprobare umană și rularea în siguranță a serverelor MCP în producție.
+- Diferența dintre un **agent prototip** și un **agent implementat**, și de ce tranziția ține în principal de tot ceea ce se află *în jurul* modelului.
+- **Modele de implementare** pentru agenți: găzduiți de client, găzduiți de serviciu (Agenți găzduiți), și orchestrați prin fluxuri de lucru.
+- Ciclul de viață al **agentului** în Microsoft Foundry — creare, versionare, implementare, evaluare, observare, retragere.
+- **Strategii de scalare**: rutarea modelelor, memorarea în cache, concurența și proiectarea fără stare.
+- **Observabilitate** cu OpenTelemetry și urmărirea din Foundry.
+- **Optimizarea costurilor** prin selectarea modelelor, rutare și criterii de evaluare.
+- **Aspecte de luat în considerare în mediul enterprise**: guvernanță, aprobare umană și rularea în siguranță a serverelor MCP în producție.
 
 ## Obiective de învățare
 
-După parcurgerea acestei lecții, vei ști cum să:
+După parcurgerea acestei lecții, veți ști cum să:
 
-- Alegi modelul de implementare potrivit pentru o anumită sarcină a agentului.
-- Implementezi un agent în Microsoft Foundry Agent Service, astfel încât să fie versionat, guvernat și observabil.
-- Instrumentezi un agent pentru trasare și configurezi un flux de evaluare care rulează înaintea fiecărei lansări.
-- Aplici rutarea modelelor și memorarea în cache pentru a menține latența și costurile sub control la scară largă.
-- Adaugi un prag de aprobare umană pentru acțiunile cu risc ridicat și integrezi un server MCP într-un mod sigur pentru producție.
+- Alegeți modelul de implementare potrivit pentru o anumită sarcină a agentului.
+- Implementați un agent în Microsoft Foundry Agent Service, astfel încât să fie versionat, guvernat și observabil.
+- Instrumentați un agent pentru urmărire și configurați un flux de evaluare care rulează înaintea fiecărei versiuni.
+- Aplicați rutarea modelelor și memorarea în cache pentru a controla latența și costurile la scară.
+- Adăugați o etapă de aprobare umană pentru acțiunile cu risc ridicat și integrați un server MCP în siguranță pentru producție.
 
 ## Cerințe preliminare
 
-Această lecție presupune că ai parcurs lecțiile anterioare și că te descurci cu:
+Această lecție presupune că ați parcurs lecțiile anterioare și că vă simțiți confortabil cu:
 
-- Crearea agenților cu [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lecția 14).
+- Construirea agenților cu [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lecția 14).
 - [Utilizarea instrumentelor](../04-tool-use/README.md) (Lecția 4) și [RAG agentic](../05-agentic-rag/README.md) (Lecția 5).
-- [Memoria agentului](../13-agent-memory/README.md) (Lecția 13) și [Protocoale pentru agenți / MCP](../11-agentic-protocols/README.md) (Lecția 11).
-- [Observabilitatea și evaluarea](../10-ai-agents-production/README.md) (Lecția 10) — această lecție se bazează direct pe ea.
+- [Memoria agentului](../13-agent-memory/README.md) (Lecția 13) și [Protocoale agentice / MCP](../11-agentic-protocols/README.md) (Lecția 11).
+- [Observabilitate și evaluare](../10-ai-agents-production/README.md) (Lecția 10) — această lecție se bazează direct pe ea.
 
-De asemenea, vei avea nevoie de:
+De asemenea, veți avea nevoie de:
 
 - Un **abonament Azure** și un **proiect Microsoft Foundry** cu cel puțin un model de chat implementat.
-- **Azure CLI** conectat la directorul proiectului, cu rolul **Foundry User** în proiect. Urmează [instrucțiunile de configurare a cursului și verificările de conectare](../00-course-setup/README.md#verify-your-setup).
-- Python 3.12+ și pachetele din depozitul [`requirements.txt`](../../../requirements.txt).
+- Azure **CLI** conectat la directorul proiectului, cu rolul **Foundry User** în proiect. Urmați [instrucțiunile de configurare a cursului și verificările de conectare](../00-course-setup/README.md#verify-your-setup).
+- Python 3.12+ și pachetele din depozit [`requirements.txt`](../../../requirements.txt).
 
-O singură implementare și datele de politică din memorie sunt suficiente pentru întregul notebook. Pentru a încerca două niveluri de rutare, setează `AZURE_AI_SMALL_MODEL` și `AZURE_AI_LARGE_MODEL` la numele unor implementări reale din același proiect. Pentru Azure AI Search opțional, furnizează atât `AZURE_SEARCH_SERVICE_ENDPOINT`, cât și o cheie de interogare cu acces doar pentru citire în `AZURE_SEARCH_API_KEY`. Indexul existent (`contoso-policies` sau `AZURE_SEARCH_INDEX_NAME`) trebuie să conțină text de politică ce poate fi căutat și să îl returneze într-un câmp `content` care poate fi recuperat. Notebookul interoghează indexul; nu îl creează și nu îl completează.
+O singură implementare și datele de politică din memorie sunt suficiente pentru întregul notebook. Pentru a încerca două niveluri de rutare, setați `AZURE_AI_SMALL_MODEL` și `AZURE_AI_LARGE_MODEL` la numele reale ale implementărilor din același proiect. Pentru Azure AI Search, care este opțional, furnizați ambele `AZURE_SEARCH_SERVICE_ENDPOINT` și o cheie de interogare doar pentru citire în `AZURE_SEARCH_API_KEY`. Indexul existent (`contoso-policies`, sau `AZURE_SEARCH_INDEX_NAME`) trebuie să conțină text de politică în care se poate efectua căutarea și să îl returneze într-un câmp `content` . Notebookul interoghează indexul; nu îl creează și nu îl populează.
 
-## De la prototip la producție: ce se schimbă de fapt
+## De la prototip la producție: ce se schimbă, de fapt
 
-Un agent prototip și un agent de producție au aceeași buclă de bază — raționare, apelarea instrumentelor, răspuns. Se schimbă tot ceea ce înconjoară bucla. Modelul reprezintă poate 20% dintr-un agent de producție; celelalte 80% sunt scheletul operațional.
+Un agent prototip și unul de producție au aceeași buclă de bază — raționare, apelarea instrumentelor, răspuns. Se schimbă tot ceea ce înconjoară acea buclă. Modelul reprezintă poate 20% dintr-un agent de producție; celelalte 80% sunt scheletul operațional.
 
 | Aspect | Prototip | Producție |
 | --- | --- | --- |
-| **Găzduire** | Rulează în notebookul tău | Rulează ca serviciu găzduit, versionat și lansat |
-| **Identitate** | Tokenul tău `az login` | Identitate gestionată cu RBAC cu domeniu de aplicare restrâns |
-| **Stare** | În memorie, pierdută la repornire | Externalizată (magazin de fire de conversație, serviciu de memorie) |
-| **Eșec** | Vezi traceback-ul | Reîncercări, mecanisme de rezervă, coadă de mesaje nereușite, alerte |
-| **Cost** | „Costă câțiva cenți” | Urmărit per solicitare, rutat, memorat în cache, bugetat |
-| **Calitate** | Verifici vizual rezultatul | Evaluată automat înaintea fiecărei lansări |
-| **Încredere** | Aprobi fiecare acțiune | Politică + intervenție umană pentru acțiunile riscante |
+| **Găzduire** | Rulează în notebookul dvs. | Rulează ca serviciu găzduit, versionat și lansat treptat |
+| **Identitate** | Tokenul `az login` dvs. | Identitate gestionată cu RBAC cu domeniu de aplicare limitat |
+| **Stare** | În memorie, se pierde la repornire | Stocată extern (stoc de fire de conversație, serviciu de memorie) |
+| **Defecțiune** | Vedeți traceback-ul | Reîncercări, soluții de rezervă, coadă de mesaje nereușite, alerte |
+| **Cost** | „Costă doar câțiva cenți” | Urmărit pentru fiecare solicitare, rutat, memorat în cache, bugetat |
+| **Calitate** | Verificați rezultatul cu ochiul liber | Evaluat automat înaintea fiecărei versiuni |
+| **Încredere** | Aprobați fiecare acțiune | Politici + implicarea unui om pentru acțiunile riscante |
 
-Ține minte acest tabel. Fiecare secțiune de mai jos corespunde unuia dintre aceste rânduri.
+Țineți minte acest tabel. Fiecare secțiune de mai jos corespunde unuia dintre aceste rânduri.
 
 ## Modele de implementare a agenților
 
-Există trei modele pe care le vei folosi, adesea în combinație.
+Veți folosi trei modele, adesea în combinație.
 
-Înainte să alegi un mediu de execuție pentru producție, consultă [prezentarea generală a tipurilor de agenți Microsoft din Lecția 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Alege un agent de solicitare Foundry când sunt suficiente modelul, instrucțiunile și instrumentele sau un agent găzduit când ai nevoie de propriul cadru de lucru, stare, middleware sau orchestrare cu mai mulți agenți. Un agent de solicitare cu mecanismul Microsoft Copilot (previzualizare) adaugă gestionarea mai multor pași pentru fișiere, instrumente și competențe, dar Microsoft nu recomandă această previzualizare pentru sarcinile de producție. Mecanismul este o alegere de mediu de execuție pentru un agent de solicitare, nu un tip separat de agent.
+Înainte de a alege un mediu de execuție pentru producție, comparați [Tipurile de agenți Microsoft, pe scurt, în Lecția 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Alegeți un agent prompt Foundry când sunt suficiente modelul, instrucțiunile și instrumentele sau un agent găzduit când aveți nevoie de propriul cadru de lucru, de stare, de middleware sau de orchestrare multi-agent. Un agent prompt cu mecanismul Microsoft Copilot (versiune preliminară) adaugă gestionarea automată a fișierelor, instrumentelor și competențelor în mai mulți pași, însă Microsoft nu recomandă această versiune preliminară pentru sarcini de producție. Mecanismul este o alegere de mediu de execuție pentru un agent prompt, nu un tip separat de agent.
 
 ### 1. Agenți găzduiți de client
 
-Obiectul agentului se află în procesul aplicației *tale*. Codul tău apelează direct furnizorul modelului; bucla de raționare rulează în serviciul tău. Așa au funcționat toate lecțiile anterioare.
+Obiectul agentului se află în interiorul *procesului* aplicației dvs. Codul apelează direct furnizorul modelului; bucla de raționare rulează în serviciul dvs. Așa au funcționat toate lecțiile anterioare.
 
-- **Folosește-l când** ai nevoie de control deplin asupra buclei, de middleware personalizat sau când integrezi agentul într-un backend existent.
-- **Compromis**: gestionezi singur scalarea, starea și reziliența.
+- **Folosiți-l când** aveți nevoie de control complet asupra buclei, de middleware personalizat sau când încorporați agentul într-un backend existent.
+- **Compromis**: vă ocupați singuri de scalare, stare și reziliență.
 
 ### 2. Agenți găzduiți (Foundry Agent Service)
 
-Împachetează propriul cod de agent și cadrul de lucru într-un container. Codul tău gestionează bucla de raționare și orchestrarea; Foundry rulează containerul și furnizează punctul final, identitatea, scalarea și observabilitatea. Acest model diferă de un agent de solicitare, în care Foundry gestionează și orchestrarea.
+Împachetați propriul cod și propriul cadru de lucru pentru agent într-un container. Codul dvs. gestionează bucla de raționare și orchestrarea; Foundry rulează containerul și oferă punctul final, identitatea, scalarea și observabilitatea. Acest lucru diferă de un agent prompt, pentru care Foundry gestionează și orchestrarea.
 
-- **Folosește-l când** ai nevoie de propriul cadru de lucru, stare, middleware sau de orchestrare cu mai mulți agenți, cu găzduire gestionată de Foundry.
-- **Compromis**: continui să întreții logica și dependențele agentului, chiar dacă Foundry gestionează găzduirea.
+- **Folosiți-l când** aveți nevoie de propriul cadru de lucru, de stare, de middleware sau de orchestrare multi-agent cu găzduire gestionată de Foundry.
+- **Compromis**: continuați să întrețineți logica și dependențele agentului, chiar dacă Foundry gestionează găzduirea.
 
 ### 3. Fluxuri de lucru pentru agenți
 
-Mai mulți agenți (și instrumente) sunt compuși într-un graf cu flux de control explicit — pași secvențiali, ramificare, noduri de aprobare umană și puncte de control persistente care pot suspenda și relua execuția. Aceasta este capacitatea **Workflows** din Microsoft Agent Framework, aplicată la scară de implementare.
+Mai mulți agenți (și instrumente) sunt compuse într-un graf cu un flux de control explicit — pași secvențiali, ramificare, noduri de aprobare umană și puncte de control persistente care pot întrerupe și relua execuția. Aceasta este capabilitatea Microsoft Agent Framework **Workflows** aplicată la scara implementării.
 
-- **Folosește-l când** o singură sarcină implică mai mulți agenți specializați sau necesită un pas de aprobare intermediar.
-- **Compromis**: mai multe componente; necesită observabilitate la nivel de orchestrare.
+- **Folosiți-l când** o singură sarcină implică mai mulți agenți specializați sau necesită o etapă de aprobare intermediară.
+- **Compromis**: mai multe componente; necesită observabilitate la nivelul orchestrării.
 
 ```mermaid
 flowchart TB
@@ -107,7 +107,7 @@ flowchart TB
 
 ## Ciclul de viață al agentului în Microsoft Foundry
 
-Implementarea unui agent nu este o acțiune unică `push`. Este un ciclu și seamănă mult cu un ciclu de lansare software, pentru că exact asta este.
+Implementarea unui agent nu este o acțiune unică `push`. Este un ciclu și seamănă foarte mult cu ciclul de lansare a unui software, pentru că exact asta este.
 
 ```mermaid
 flowchart LR
@@ -121,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Ideea-cheie, preluată din [Lecția 10](../10-ai-agents-production/README.md): **evaluarea offline este un prag de trecere, nu un detaliu de care să te ocupi după aceea.** O versiune nouă a agentului nu este lansată decât dacă trece pragurile de evaluare. Observabilitatea online transmite apoi eșecurile din lumea reală înapoi în setul de teste offline. Acesta este întregul ciclu.
+Ideea esențială, preluată din [Lecția 10](../10-ai-agents-production/README.md): **evaluarea offline este o etapă de validare, nu un gând de pe urmă.** O versiune nouă a agentului nu este lansată decât dacă trece pragurile de evaluare. Apoi, observabilitatea online transmite eșecurile din lumea reală înapoi în setul de teste offline. Acesta este întregul ciclu.
 
 ## Strategii de scalare
 
-Scalarea unui agent diferă de scalarea unui API web fără stare, deoarece fiecare solicitare poate declanșa mai multe apeluri costisitoare către modele și instrumente. Patru tehnici fac cea mai mare parte a muncii.
+Scalarea unui agent diferă de scalarea unui API web fără stare, deoarece fiecare solicitare poate declanșa mai multe apeluri costisitoare către modele și instrumente. Patru tehnici acoperă cea mai mare parte a nevoilor.
 
-**Gestionarea fără stare a solicitărilor.** Nu păstra starea utilizatorilor în memoria procesului. Persistă firele de conversație în magazinul de fire de conversație Foundry sau într-un serviciu de memorie, astfel încât orice instanță să poată gestiona orice solicitare. Așa poți scala pe orizontală — adaugi instanțe fără sesiuni persistente pe anumite instanțe.
+**Gestionarea solicitărilor fără stare.** Nu păstrați starea utilizatorilor în memoria procesului. Salvați firele de conversație în stocul de fire Foundry sau într-un serviciu de memorie, astfel încât orice instanță să poată gestiona orice solicitare. Astfel puteți scala orizontal — adăugați instanțe fără sesiuni persistente pe aceeași instanță.
 
-**Rutarea modelelor.** Nu toate solicitările au nevoie de cel mai capabil (și cel mai scump) model. Rutează solicitările simple — clasificarea intenției, răspunsurile factuale scurte — către un model mic și rapid și rezervă modelul mare pentru raționamentul real. **Model Router** din Foundry poate face acest lucru în locul tău sau poți implementa singur un clasificator simplu. Vei construi versiunea DIY în laborator.
+**Rutarea modelelor.** Nu toate solicitările necesită cel mai performant (și cel mai costisitor) model. Rutați solicitările simple — clasificarea intenției, răspunsurile factuale scurte — către un model mic și rapid și rezervați modelul mare pentru raționamentul propriu-zis. Funcția Foundry **Model Router** poate face acest lucru în locul dvs. sau puteți implementa singuri un clasificator simplu. Veți construi versiunea proprie în laborator.
 
-**Memorarea răspunsurilor în cache.** Multe întrebări adresate serviciului de asistență sunt aproape identice („cum îmi resetez parola?”). Memorează în cache răspunsurile la întrebările frecvente și oferă-le fără să apelezi deloc modelul. Chiar și o rată moderată de accesări din cache reduce semnificativ costul și latența.
+**Memorarea răspunsurilor în cache.** Multe solicitări de asistență sunt aproape identice („cum îmi resetez parola?”). Memorați în cache răspunsurile la întrebările frecvente și furnizați-le fără a apela deloc modelul. Chiar și o rată modestă de accesări din cache reduce semnificativ costurile și latența.
 
-**Concurență și controlul presiunii.** Furnizorii de modele au limite de rată. Limitează concurența, folosește reîncercări cu întârziere exponențială și gestionează elegant eșecurile (un răspuns „ne ocupăm de asta” pus în coadă e mai bun decât un 500).
+**Concurență și controlul presiunii.** Furnizorii de modele au limite de tarifare. Limitați concurența, folosiți reîncercări cu perioade de așteptare exponențiale și gestionați elegant eșecurile (un răspuns „am preluat solicitarea” pus în coadă e mai bun decât o eroare 500).
 
 ```mermaid
 flowchart LR
@@ -149,11 +149,11 @@ flowchart LR
 
 ## Observabilitatea în producție
 
-Nu poți opera ceea ce nu poți vedea. După cum s-a explicat în Lecția 10, Microsoft Agent Framework emite în mod nativ trasări **OpenTelemetry** — fiecare apel de model, invocare de instrument și pas de orchestrare devine un span. În producție, exporți aceste spanuri în Microsoft Foundry (sau în orice backend compatibil cu OTel), pentru a putea:
+Nu puteți gestiona ceea ce nu puteți vedea. Așa cum s-a explicat în Lecția 10, Microsoft Agent Framework emite **OpenTelemetry** nativ, ca trasee — fiecare apel de model, invocare de instrument și pas de orchestrare devine un segment. În producție, exportați aceste segmente în Microsoft Foundry (sau în orice backend compatibil cu OTel) pentru a putea:
 
-- Urmări de la un capăt la altul o reclamație individuală a unui client, prin fiecare apel de model și instrument.
-- Monitoriza în timp latența p50/p95 și costul per solicitare.
-- Primi alerte privind creșterile ratei de eroare și anomaliile de cost înainte ca utilizatorii (sau echipa financiară) să le observe.
+- Urmări cap-coadă o reclamație a unui client, pentru fiecare apel către un model sau instrument.
+- Monitoriza latența p50/și p95, precum și costul per solicitare, în timp.
+- Primi alerte pentru creșteri bruște ale ratei de erori și anomalii de cost înainte ca utilizatorii (sau echipa financiară) să le observe.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -166,25 +166,25 @@ with tracer.start_as_current_span("support_request") as span:
     # agent execution is traced automatically inside this span
 ```
 
-Atribute precum `customer.tier` și `routed.model` transformă un perete de trasări în întrebări la care se poate răspunde („clienții din segmentul enterprise sunt direcționați prea des către modelul mic?”).
+Atribute precum `customer.tier` și `routed.model` transformă o mulțime de trasee în întrebări la care se poate răspunde („clienții enterprise sunt rutați prea des către modelul mic?”).
 
 ## Optimizarea costurilor
 
 Costurile agenților în producție sunt determinate în principal de tokenuri. Trei pârghii, în ordinea impactului:
 
-1. **Alege un model de dimensiunea potrivită.** Un model mic care trece pragul de evaluare este aproape întotdeauna mai ieftin decât unul mare care trece și el. Folosește evaluarea pentru a *dovedi* că modelul mic este suficient de bun, în loc să alegi implicit cel mai mare model din precauție.
-2. **Rutează în funcție de complexitate.** După cum s-a menționat mai sus — plătește tarifele modelului mare doar pentru solicitările care necesită raționamentul acestuia.
-3. **Folosește cache-ul cât mai mult.** Cel mai ieftin apel de model este cel pe care nu îl faci niciodată.
+1. **Alegeți un model de dimensiunea potrivită.** Un model mic care trece pragul de evaluare este aproape întotdeauna mai ieftin decât unul mare care trece și el. Folosiți evaluarea pentru a *demonstra* că modelul mic este suficient de bun, în loc să alegeți automat cel mai mare model din prudență.
+2. **Rutați în funcție de complexitate.** Ca mai sus — plătiți prețul unui model mare doar pentru solicitările care necesită raționamentul acestuia.
+3. **Folosiți intens memoria cache.** Cel mai ieftin apel de model este cel pe care nu îl efectuați niciodată.
 
-Pragurile de evaluare și controlul costurilor reprezintă aceeași disciplină privită din două unghiuri: evaluarea îți indică *pragul minim de calitate*, iar rutarea și memorarea în cache mențin costul cât mai aproape de *costul* acelui prag.
+Etapele de evaluare și controlul costurilor sunt aceeași disciplină privită din două unghiuri: evaluarea vă indică pragul minim de *calitate*, iar rutarea și memorarea în cache vă ajută să mențineți costurile cât mai aproape de pragul *respectiv* posibil.
 
-## Considerații pentru implementarea în întreprinderi
+## Aspecte de luat în considerare pentru implementarea în mediul enterprise
 
-**Guvernanță.** Agenții găzduiți moștenesc RBAC-ul, siguranța conținutului și înregistrarea de audit din Foundry. Acordă fiecărui agent o identitate gestionată cu privilegiile minime necesare — acces doar pentru citire la baza de cunoștințe, acces cu domeniu de aplicare restrâns la API-ul de gestionare a tichetelor și nimic în plus.
+**Guvernanță.** Agenții găzduiți moștenesc RBAC-ul, siguranța conținutului și jurnalizarea de audit din Foundry. Atribuiți fiecărui agent o identitate gestionată cu privilegiile minime necesare — acces doar pentru citire la baza de cunoștințe, acces limitat la API-ul sistemului de tichete și nimic mai mult.
 
-**Intervenție umană.** Unele acțiuni au consecințe prea importante pentru a fi automatizate complet — emiterea unei rambursări, ștergerea unui cont, escaladarea către o echipă juridică. Microsoft Agent Framework acceptă instrumente care **necesită aprobare**: agentul propune acțiunea, execuția se suspendă, o persoană o aprobă sau o respinge, iar fluxul de lucru se reia. Ai văzut mecanismul de bază în [Lecția 6](../06-building-trustworthy-agents/README.md); aici îl implementezi.
+**Implicarea unei persoane.** Unele acțiuni au consecințe prea importante pentru a fi automatizate complet — emiterea unei rambursări, ștergerea unui cont, escaladarea către echipa juridică. Microsoft Agent Framework acceptă instrumente care necesită **aprobare** : agentul propune acțiunea, execuția se suspendă, o persoană aprobă sau respinge, iar fluxul de lucru se reia. Ați văzut componenta de bază în [Lecția 6](../06-building-trustworthy-agents/README.md); aici o implementați.
 
-**MCP în producție.** [MCP](../11-agentic-protocols/README.md) permite agentului să utilizeze instrumente externe printr-o interfață standard. În producție, tratează fiecare server MCP ca pe o limită de încredere: fixează versiunea serverului, rulează-l cu o identitate cu domeniu de aplicare restrâns, validează rezultatele și nu îi expune niciodată secrete. Un server MCP este o dependență, iar dependențele trebuie actualizate cu patch-uri, auditate și limitate ca rată.
+**MCP în producție.** [MCP](../11-agentic-protocols/README.md) permite agentului să utilizeze instrumente externe printr-o interfață standard. În producție, tratați fiecare server MCP ca pe o limită de încredere: fixați versiunea serverului, rulați-l cu o identitate cu domeniu de aplicare limitat, validați rezultatele și nu îi expuneți niciodată secrete. Un server MCP este o dependență, iar dependențele trebuie actualizate, auditate și limitate în funcție de rata de utilizare.
 
 ```mermaid
 flowchart TB
@@ -209,24 +209,24 @@ flowchart TB
     end
 ```
 
-Cele trei diagrame — dezvoltare, implementare, execuție — prezintă același agent în trei etape ale vieții sale. Laboratorul următor te ghidează prin construirea lui.
+Cele trei diagrame — dezvoltare, implementare, execuție — reprezintă același agent în trei etape ale vieții sale. Laboratorul următor vă ghidează în construirea lui.
 
 ## Laborator practic: un agent de asistență pentru clienți pregătit pentru producție
 
-Deschide [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) și parcurge-l de la un capăt la altul. Vei asambla un **agent de asistență pentru clienți Contoso** cu toate aspectele de producție configurate:
+Deschideți [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) și parcurgeți-l de la un capăt la altul. Veți asambla un **agent de asistență pentru clienți Contoso** care include toate aspectele de producție:
 
-1. **Apelarea instrumentelor** — consultarea stării comenzilor și deschiderea tichetelor de asistență.
-2. **RAG** — răspunsul la întrebări despre politici folosind o bază de cunoștințe (Azure AI Search, cu o soluție de rezervă în memorie, astfel încât notebookul să ruleze și fără o resursă Search).
-3. **Memorie** — păstrarea informațiilor despre client pe parcursul mai multor ture ale conversației.
-4. **Rutarea modelelor** — un clasificator de complexitate direcționează fiecare solicitare către un model mic sau mare.
+1. **Apelarea instrumentelor** — verificarea stării comenzilor și deschiderea tichetelor de asistență.
+2. **RAG** — răspunsuri la întrebări despre politici, pe baza unei baze de cunoștințe (Azure AI Search, cu o alternativă de rezervă în memorie, astfel încât notebookul să ruleze fără o resursă Search).
+3. **Memorie** — reținerea clientului pe parcursul schimburilor din conversație.
+4. **Rutarea modelelor** — un clasificator de complexitate rutează fiecare solicitare către un model mic sau mare.
 5. **Memorarea răspunsurilor în cache** — întrebările repetate primesc răspunsuri din cache.
-6. **Aprobare umană** — rambursările peste un prag sunt suspendate până la aprobarea unei persoane.
-7. **Flux de evaluare** — un set mic de teste offline evaluează agentul și servește drept prag pentru lansare.
-8. **Observabilitate** — trasare OpenTelemetry pentru fiecare solicitare.
+6. **Aprobare umană** — rambursările care depășesc un prag sunt suspendate până la aprobarea unei persoane.
+7. **Flux de evaluare** — un set mic de teste offline evaluează agentul și funcționează ca etapă de validare înaintea lansării.
+8. **Observabilitate** — urmărire OpenTelemetry pentru fiecare solicitare.
 
-### Ghid pas cu pas
+### Ghid de parcurgere
 
-Notebookul este organizat astfel încât fiecare aspect de producție să fie o secțiune autonomă, care poate fi rulată. Elementul central este gestionarea solicitărilor prin rutare și memorare în cache:
+Notebookul este organizat astfel încât fiecare aspect de producție să fie o secțiune autonomă și executabilă. Elementul central este gestionarul de solicitări care combină rutarea și memorarea în cache:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -249,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Pragul de evaluare care protejează o lansare arată astfel:
+Etapa de evaluare care protejează o lansare arată astfel:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -263,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Citește fiecare linie — notebookul menține intenționat primitivele simple, astfel încât nimic să nu fie ascuns în spatele unui apel de cadru de lucru.
+Citiți fiecare linie — notebookul păstrează componentele de bază intenționat simple, astfel încât nimic să nu fie ascuns în spatele unui apel de cadru de lucru.
 
 ## Validarea unui agent implementat cu teste de verificare rapidă
 
-Pragul de evaluare de mai sus rulează *offline* pentru obiectul agentului tău. După ce agentul este implementat ca agent găzduit, mai ai nevoie de o verificare, și mai ieftină: **răspunde efectiv punctul final implementat?**
+Etapa de evaluare de mai sus rulează *offline* împotriva obiectului agentului. După ce agentul este implementat ca Hosted Agent, mai aveți nevoie de o verificare, și mai ieftină: **răspunde efectiv punctul final implementat?**?**
 
-O implementare „reușită” dovedește doar că planul de control a acceptat definiția — nu și că agentul răspunde. O dependență lipsă, o rutare defectuoasă a modelului sau o conexiune expirată pot lăsa o implementare marcată cu verde, care nu returnează nimic. Un **test de fum** detectează problema în câteva secunde, la fiecare implementare, fără costul unei evaluări complete.
+Implementarea cu succes dovedește doar că planul de control a acceptat definiția — nu și că agentul răspunde. O dependență lipsă, o rutare incorectă a modelului sau o conexiune expirată pot lăsa o implementare verde care nu returnează nimic. Un **test de verificare rapidă** detectează problema în câteva secunde, la fiecare implementare, fără costul unei evaluări complete.
 
-Acest depozit include un flux gata de utilizare pentru testarea de fum, construit cu [acțiunea GitHub AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test):
+Acest depozit include o conductă de testare rapidă, gata de utilizare, construită pe baza [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
 
-- **Catalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) conține solicitări și aserțiuni pentru agentul de asistență Contoso (răspunsuri la întrebări despre politici bazate pe surse, căutarea unei comenzi, menținerea relevanței și continuitatea conversației pe mai multe schimburi). Cataloagele pentru agenții din celelalte lecții se găsesc alături de acesta — consultă [`tests/README.md`](../tests/README.md).
-- **Flux de lucru** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) se autentifică prin Azure OIDC și trimite prin POST fiecare solicitare la punctul final Responses al agentului, eșuând dacă oricare aserțiune nu este îndeplinită.
+- **Catalogul** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) conține prompturi și aserțiuni pentru agentul de asistență Contoso (răspunsuri despre politici bazate pe surse, o căutare a comenzilor, menținerea subiectului și continuitatea conversațiilor pe mai multe rânduri). Cataloagele pentru agenții altor lecții sunt disponibile alături de acesta — consultați [`tests/README.md`](../tests/README.md).
+- **Fluxul de lucru** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) se autentifică folosind Azure OIDC și trimite fiecare prompt prin POST la punctul final Responses al agentului, eșuând lucrarea dacă vreo aserțiune nu este îndeplinită.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -285,101 +285,101 @@ Acest depozit include un flux gata de utilizare pentru testarea de fum, construi
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Rulează-l din fila **Actions** după ce agentul tău este implementat, furnizând punctul final al proiectului Foundry și numele agentului. Identitatea federată apelează punctul final fără să modifice agentul: acordă-i rolul **Foundry Agent Consumer** pentru agent sau pentru proiect, dacă vrei să testezi mai mulți agenți. Gândește-te la aceste niveluri ca la o piramidă: testele de fum (este accesibil și răspunde?) se execută la fiecare implementare, evaluarea offline (este suficient de bun pentru lansare?) se execută înainte de promovare, iar evaluarea online (cum se descurcă în practică?) se execută continuu.
+Rulați-l din fila **Actions** după ce agentul este implementat, furnizând punctul final al proiectului Foundry și numele agentului. Identitatea federată apelează punctul final fără să modifice agentul: acordați-i rolul **Foundry Agent Consumer** pentru agent sau pentru proiect, dacă doriți să testați mai mulți agenți. Gândiți-vă la straturi ca la o piramidă: testele rapide verifică dacă agentul (este accesibil și răspunde?) se execută la fiecare implementare, evaluarea offline verifică dacă agentul este (suficient de bun pentru lansare?) se execută înainte de promovare, iar evaluarea online verifică (cum se comportă în utilizarea reală?) în mod continuu.
 
 ## Verificarea cunoștințelor
 
-Verifică-ți înțelegerea înainte de a trece la temă.
+Verificați-vă înțelegerea înainte de a trece la temă.
 
-**1. Aproximativ ce proporție dintr-un agent de producție reprezintă „modelul” și ce reprezintă restul?**
+**1. Aproximativ cât reprezintă „modelul” dintr-un agent de producție și ce reprezintă restul?**
 
 <details>
 <summary>Răspuns</summary>
 
-Modelul reprezintă o parte minoritară a sistemului — se estimează adesea că este în jur de 20%. Restul este scheletul operațional: găzduire și versionare, identitate și RBAC, stare externalizată, gestionarea erorilor, urmărirea costurilor, evaluare și controale cu implicarea unui om. Trecerea în producție ține în principal de construirea tuturor componentelor *din jurul* buclei de raționare.
+Modelul reprezintă o parte minoritară a sistemului — adesea se menționează aproximativ 20%. Restul este structura operațională: găzduire și gestionarea versiunilor, identitate și RBAC, stare externalizată, gestionarea erorilor, urmărirea costurilor, evaluare și mecanisme de control cu intervenție umană. Trecerea la producție ține în principal de construirea tuturor elementelor *din jurul* buclei de raționament.
 </details>
 
-**2. Când ai alege un agent găzduit în locul unui agent găzduit de client?**
+**2. Când ați alege un Hosted Agent în locul unui agent găzduit de client?**
 
 <details>
 <summary>Răspuns</summary>
 
-Alege un agent găzduit atunci când vrei să-ți păstrezi propriul cadru de lucru și propria buclă de raționare, iar Foundry să gestioneze găzduirea containerului, punctul final, scalarea, identitatea și observabilitatea. Tu continui să-ți întreții codul și dependențele. Alege găzduirea de către client atunci când codul trebuie să rămână în propriul proces al aplicației; alege un agent bazat pe prompturi atunci când vrei ca Foundry să gestioneze și orchestrarea.
+Alegeți un agent găzduit atunci când doriți să vă păstrați propriul cadru de lucru și propria buclă de raționament, în timp ce Foundry gestionează găzduirea containerului, punctul final, scalarea, identitatea și observabilitatea. Sunteți în continuare responsabil de codul și dependențele proprii. Alegeți găzduirea de către client atunci când codul trebuie să rămână în procesul propriei aplicații; alegeți un agent bazat pe prompturi atunci când doriți ca Foundry să gestioneze și orchestrarea.
 </details>
 
-**3. De ce trebuie ca un agent scalabil să nu păstreze stare în memoria propriului proces?**
+**3. De ce trebuie ca un agent scalabil să nu păstreze starea în memoria propriului proces?**
 
 <details>
 <summary>Răspuns</summary>
 
-Astfel, orice instanță poate gestiona orice solicitare, ceea ce permite scalarea orizontală fără sesiuni persistente. Starea conversației fiecărui utilizator este externalizată într-un depozit de fire de conversație sau într-un serviciu de memorie. Dacă starea ar fi păstrată în memoria procesului, ai pierde-o la repornire și nu ai putea distribui liber sarcina.
+Astfel, orice instanță poate gestiona orice solicitare, ceea ce permite scalarea orizontală fără sesiuni persistente. Starea conversației fiecărui utilizator este externalizată într-un depozit de fire de conversație sau într-un serviciu de memorie. Dacă starea ar fi păstrată în memoria procesului, ați pierde-o la repornire și nu ați putea distribui liber sarcina.
 </details>
 
-**4. Ce problemă rezolvă rutarea modelelor și cum se leagă de evaluare?**
+**4. Ce problemă rezolvă rutarea modelelor și cum se raportează aceasta la evaluare?**
 
 <details>
 <summary>Răspuns</summary>
 
-Rutarea trimite solicitările simple către un model mic, ieftin și rapid și păstrează modelul mare pentru raționamente complexe, controlând atât latența, cât și costul. Se leagă de evaluare deoarece evaluarea este cea care *dovedește* că modelul mic este suficient de bun pentru o anumită categorie de solicitări — rutarea fără evaluare înseamnă să ghicești.
+Rutarea trimite solicitările simple către un model mic, ieftin și rapid și rezervă modelul mare pentru raționamentele complexe, controlând atât latența, cât și costurile. Se raportează la evaluare deoarece evaluarea este cea care *dovedește* că modelul mic este suficient de bun pentru o anumită categorie de solicitări — rutarea fără evaluare înseamnă să ghiciți.
 </details>
 
-**5. Ce este o „poartă de evaluare” și unde se situează în ciclul de viață?**
+**5. Ce este un „punct de control al evaluării” și unde se încadrează în ciclul de viață?**
 
 <details>
 <summary>Răspuns</summary>
 
-O poartă de evaluare rulează un set de teste offline pentru o nouă versiune a agentului și blochează implementarea dacă rata de promovare nu depășește un prag. Se situează între „versionare” și „implementare” în ciclul de viață, făcând din calitate o condiție prealabilă lansării, în loc să fie ceva ce verifici după lansare.
+Un punct de control al evaluării rulează un set de teste offline pe o versiune nouă a agentului și blochează implementarea dacă rata de promovare nu depășește un prag. Se află între „versiune” și „implementare” în ciclul de viață, făcând din calitate o condiție prealabilă lansării, în loc să fie verificată după lansare.
 </details>
 
-**6. De ce ar trebui tratat un server MCP ca o limită de încredere în producție?**
+**6. De ce ar trebui considerat un server MCP o limită de încredere nesigură în producție?**
 
 <details>
 <summary>Răspuns</summary>
 
-Pentru că este o dependență externă pe care agentul tău o apelează. Ar trebui să-i fixezi versiunea, să-l rulezi cu o identitate cu permisiuni limitate, să-i validezi rezultatele, să-i limitezi rata de solicitări și să nu-i expui niciodată secrete — aceeași disciplină pe care o aplici oricărei dependențe terțe. Rezultatele sale intră în raționamentul agentului tău, așa că încrederea neverificată reprezintă un risc de securitate.
+Pentru că este o dependență externă pe care o apelează agentul. Ar trebui să îi fixați versiunea, să îl rulați cu o identitate cu drepturi limitate, să îi validați rezultatele, să îi limitați rata solicitărilor și să nu îi expuneți niciodată secrete — aceeași disciplină pe care o aplicați oricărei dependențe terțe. Rezultatele sale sunt folosite de raționamentul agentului, așa că încrederea fără validare reprezintă un risc de securitate.
 </details>
 
-**7. Ce modificare are de obicei cel mai mare impact asupra costului unui agent de producție și de ce?**
+**7. Care este, de obicei, singura schimbare cu cel mai mare impact asupra costurilor agentului în producție și de ce?**
 
 <details>
 <summary>Răspuns</summary>
 
-Alegerea unui model de dimensiunea potrivită — folosirea celui mai mic model care trece totuși de poarta de evaluare. Costul este determinat în principal de tokenuri, iar un model mai mic care îndeplinește standardul de calitate este aproape întotdeauna mai ieftin decât unul mai mare. Memorarea în cache și rutarea reduc apoi costul și mai mult, însă alegerea modelului de bază potrivit are cel mai mare efect de ordinul întâi.
+Alegerea modelului de dimensiunea potrivită — utilizarea celui mai mic model care trece totuși de punctul de control al evaluării. Costurile sunt determinate în principal de tokenuri, iar un model mai mic care îndeplinește criteriile de calitate este aproape întotdeauna mai ieftin decât unul mai mare. Memorarea în cache și rutarea reduc apoi costurile suplimentar, dar alegerea modelului de bază potrivit are cel mai mare efect inițial.
 </details>
 
-**8. Ce rol au atributele span-urilor precum `customer.tier` și `routed.model` în observabilitate?**
+**8. Ce rol au atributele de span precum `customer.tier` și `routed.model` în observabilitate?**
 
 <details>
 <summary>Răspuns</summary>
 
-Ele transformă urmele brute în întrebări de business la care se poate răspunde. Fără atribute, ai un perete de span-uri; cu ele, poți întreba „clienții enterprise sunt direcționați prea des către modelul mic?” sau „ce model gestionează solicitările noastre cele mai lente?”. Atributele îți permit să filtrezi telemetria după dimensiunile importante pentru operațiunile tale.
+Acestea transformă urmele brute în întrebări de business la care se poate răspunde. Fără atribute, aveți un perete de spanuri; cu ele, puteți întreba „clienții enterprise sunt direcționați prea des către modelul mic?” sau „ce model gestionează solicitările noastre cele mai lente?”. Atributele vă permit să segmentați telemetria după dimensiunile relevante pentru operațiunile dvs.
 </details>
 
 ## Temă
 
-Ia agentul de asistență pentru clienți din laborator și adaptează-l pentru un scenariu specific: **un agent de asistență pentru facturarea abonamentelor unei companii SaaS.**
+Luați agentul de asistență pentru clienți din laborator și pregătiți-l pentru un scenariu specific: **un agent de asistență pentru facturarea abonamentelor unei companii SaaS.**
 
-Lucrarea ta trebuie să:
+Livrabilul dvs. trebuie să:
 
-1. **Înlocuiască instrumentele** cu unele relevante pentru facturare: `get_subscription_status`, `get_invoice` și `issue_credit` (creditele de peste 50 $ necesită aprobarea unei persoane).
-2. **Adauge trei documente RAG** care să acopere politica de rambursare a companiei, ciclul de facturare și politica de anulare.
-3. **Extindă setul de evaluare** la cel puțin opt cazuri, incluzând cel puțin două care *ar trebui* să declanșeze fluxul de aprobare umană, și să confirme că poarta de evaluare reușește sau eșuează corect.
-4. **Adauge un raport de costuri**: după rularea a zece solicitări mixte prin agent, să afișeze câte au fost direcționate către modelul mic, câte către modelul mare și câte au fost servite din cache.
+1. **Înlocuiți instrumentele** cu unele relevante pentru facturare: `get_subscription_status`, `get_invoice`, și `issue_credit` (creditele de peste $50 necesită aprobarea unei persoane).
+2. **Adăugați trei documente RAG** care să acopere politica de rambursare, ciclul de facturare și politica de anulare ale companiei.
+3. **Extindeți setul de evaluare** la cel puțin opt cazuri, inclusiv cel puțin două care *ar trebui* să declanșeze fluxul de aprobare umană și confirmați că punctul de control al evaluării trece sau eșuează corect.
+4. **Adăugați un raport de costuri**: după ce rulați zece interogări mixte prin agent, afișați câte au fost direcționate către modelul mic, câte către modelul mare și câte au fost furnizate din cache.
 
-Scrie un scurt paragraf (într-o celulă markdown) în care să explici ce regulă de rutare a modelelor ai ales și cum ai valida-o folosind trafic real. Nu există un singur răspuns corect — evaluarea urmărește să vadă dacă preocupările legate de producție sunt integrate coerent.
+Scrieți un scurt paragraf (într-o celulă Markdown) în care să explicați ce regulă de rutare a modelelor ați ales și cum ați valida-o cu trafic real. Nu există un singur răspuns corect — evaluarea urmărește dacă preocupările legate de producție sunt integrate coerent.
 
 ## Rezumat
 
-În această lecție ai dus un agent de la stadiul de prototip la cel de producție cu Microsoft Foundry:
+În această lecție, ați trecut un agent de la prototip la producție cu Microsoft Foundry:
 
-- Saltul către producție ține în principal de **scheletul operațional** din jurul modelului — găzduire, identitate, stare, gestionarea erorilor, costuri, calitate și încredere.
-- Ai învățat cele trei **modele de implementare** — găzduire de către client, Hosted Agents și Agent Workflows — și când se potrivește fiecare.
-- Ai parcurs **ciclul de viață al agentului**, în care **evaluarea offline funcționează ca poartă de lansare**, iar observabilitatea online introduce din nou erorile în setul de teste.
-- Ai aplicat **strategii de scalare** — proiectare fără stare, rutarea modelelor, memorarea în cache și concurență limitată — și le-ai asociat cu **optimizarea costurilor**.
-- Ai integrat **controale pentru mediul enterprise**: RBAC, aprobare cu implicarea unui om și integrare MCP sigură pentru producție.
-- Ai creat un **agent de asistență pentru clienți gata de producție**, care reunește toate aceste aspecte în cod executabil.
+- Trecerea la producție ține în principal de **structura operațională** din jurul modelului — găzduire, identitate, stare, gestionarea erorilor, costuri, calitate și încredere.
+- Ați învățat cele trei **modele de implementare** — găzduire de către client, Hosted Agents și Agent Workflows — și când se potrivește fiecare.
+- Ați parcurs **ciclul de viață al agentului**, în care evaluarea offline **acționează ca punct de control pentru lansare** iar observabilitatea online introduce erorile înapoi în setul de teste.
+- Ați aplicat **strategii de scalare** — proiectare fără stare, rutarea modelelor, memorarea în cache și concurență limitată — și le-ați corelat cu **optimizarea costurilor**.
+- Ați integrat **controale enterprise**: RBAC, aprobarea cu intervenție umană și integrarea MCP sigură pentru producție.
+- Ați construit un **agent de asistență pentru clienți pregătit pentru producție** care reunește toate aceste preocupări într-un cod executabil.
 
-Lecția următoare parcurge drumul în direcția opusă: în loc să scalezi agenții în cloud, îi vei aduce *în jos*, pe o singură mașină de dezvoltare, și îi vei rula în întregime local.
+Următoarea lecție parcurge drumul invers: în loc să scalați agenții în cloud, îi veți aduce *înapoi* pe o singură mașină de dezvoltare și îi veți rula integral local.
 
 ## Resurse suplimentare
 
@@ -389,12 +389,24 @@ Lecția următoare parcurge drumul în direcția opusă: în loc să scalezi age
 - <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router în Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
-- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">Acțiunea GitHub AI Smoke Test</a>
+- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
+
+## Gata de lansare?
+
+Ați văzut structura operațională din jurul unui agent de producție: modele de implementare, puncte de control ale evaluării, observabilitate, controale ale costurilor și măsuri de protecție enterprise. Lecțiile 17 și 18 continuă acest curs cu agenți locali și securitatea agenților. Pentru un parcurs de producție separat, de la un capăt la altul, care reunește aceste practici într-un singur agent, explorați:
+
+**[Crearea agenților AI de la zero până la producție](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** este conceput să fie parcurs în ordine, folosind un singur exemplu: un agent pentru **integrarea dezvoltatorilor**. Acesta parcurge întregul ciclu de viață al agentului:
+
+- **Proiectați**, apoi **construiți** cu Microsoft Agent Framework.
+- **Evaluați-l** în Microsoft Foundry, folosind aceeași idee de punct de control pentru lansare pe care ați folosit-o în această lecție.
+- **Implementați-l** ca agent găzduit și pregătiți-l pentru producție: guvernanță, memorie, o suită de instrumente prin MCP și A2A.
+
+Cursul reunește preocupările legate de producție abordate aici în ciclul de viață complet al unui singur agent.
 
 ## Lecția anterioară
 
-[Crearea agenților pentru utilizarea computerului (CUA)](../15-browser-use/README.md)
+[Crearea agenților cu utilizare a computerului (CUA)](../15-browser-use/README.md)
 
 ## Lecția următoare
 

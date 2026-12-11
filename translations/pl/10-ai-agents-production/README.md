@@ -1,72 +1,72 @@
-# Agenci AI na produkcji: obserwowalność i ewaluacja
+# Agenci AI w środowisku produkcyjnym: obserwowalność i ewaluacja
 
-[![Agenci AI na produkcji](../../../translated_images/pl/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![Agenci AI w środowisku produkcyjnym](../../../translated_images/pl/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Gdy agenci AI przechodzą od eksperymentalnych prototypów do zastosowań w rzeczywistym świecie, ważna staje się możliwość zrozumienia ich zachowania, monitorowania ich wydajności i systematycznej ewaluacji ich wyników.
+W miarę jak agenci AI przechodzą od eksperymentalnych prototypów do zastosowań w rzeczywistym świecie, coraz ważniejsza staje się możliwość zrozumienia ich zachowania, monitorowania wydajności i systematycznej oceny wyników.
 
 ## Cele nauki
 
-Po ukończeniu tej lekcji będziesz wiedzieć, jak i rozumieć:
+Po ukończeniu tej lekcji dowiesz się, jak/rozumieć:
 - Podstawowe pojęcia związane z obserwowalnością i ewaluacją agentów
-- Techniki poprawiania wydajności, kosztów i skuteczności agentów
-- Co i jak systematycznie oceniać w przypadku agentów AI
-- Jak kontrolować koszty wdrażania agentów AI na produkcję
-- Jak instrumentować agentów utworzonych za pomocą Microsoft Agent Framework
+- Techniki poprawy wydajności, kosztów i skuteczności agentów
+- Co i jak systematycznie oceniać w agentach AI
+- Jak kontrolować koszty wdrażania agentów AI w środowisku produkcyjnym
+- Jak instrumentować agentów utworzonych przy użyciu Microsoft Agent Framework
 
 Celem jest wyposażenie Cię w wiedzę potrzebną do przekształcenia agentów typu „czarna skrzynka” w przejrzyste, łatwe w zarządzaniu i niezawodne systemy.
 
-_**Uwaga:** Ważne jest wdrażanie bezpiecznych i godnych zaufania agentów AI. Zapoznaj się również z lekcją [Tworzenie godnych zaufania agentów AI](../06-building-trustworthy-agents/README.md)._
+_**Uwaga:** Ważne jest wdrażanie bezpiecznych i godnych zaufania agentów AI. Zapoznaj się również z lekcją [Tworzenie godnych zaufania agentów AI](../06-building-trustworthy-agents/README.md) .._
 
-## Ślady i zakresy
+## Ślady i spany
 
-Narzędzia do obserwowalności, takie jak [Langfuse](https://langfuse.com/) lub [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry), zazwyczaj przedstawiają przebiegi agentów jako ślady i zakresy.
+Narzędzia do obserwowalności, takie jak [Langfuse](https://langfuse.com/) lub [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) zwykle przedstawiają przebiegi agentów jako ślady i spany.
 
-- **Ślad** przedstawia kompletne zadanie agenta od początku do końca (na przykład obsługę zapytania użytkownika).
-- **Zakresy** to poszczególne kroki w obrębie śladu (na przykład wywołanie modelu językowego lub pobieranie danych).
+- **Ślad** przedstawia pełne zadanie agenta, od początku do końca (na przykład obsługę zapytania użytkownika).
+- **Spany** to poszczególne kroki w ramach śladu (na przykład wywołanie modelu językowego lub pobranie danych).
 
-![Drzewo śladów w Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Drzewo śladu w Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Bez obserwowalności agent AI może przypominać „czarną skrzynkę” — jego stan wewnętrzny i proces rozumowania są nieprzejrzyste, co utrudnia diagnozowanie problemów i optymalizację wydajności. Dzięki obserwowalności agenci stają się „szklanymi skrzynkami”, zapewniając przejrzystość niezbędną do budowania zaufania i zagwarantowania, że działają zgodnie z założeniami.
+Bez obserwowalności agent AI może sprawiać wrażenie „czarnej skrzynki” — jego stan wewnętrzny i sposób rozumowania są nieprzejrzyste, co utrudnia diagnozowanie problemów i optymalizację wydajności. Dzięki obserwowalności agenci stają się „szklanymi skrzynkami”, zapewniając przejrzystość niezbędną do budowania zaufania i dbania o to, by działały zgodnie z założeniami. 
 
-## Dlaczego obserwowalność ma znaczenie w środowiskach produkcyjnych
+## Dlaczego obserwowalność ma znaczenie w środowisku produkcyjnym
 
-Przeniesienie agentów AI do środowisk produkcyjnych wiąże się z nowymi wyzwaniami i wymaganiami. Obserwowalność nie jest już „miłym dodatkiem”, lecz kluczową funkcją:
+Wdrożenie agentów AI w środowisku produkcyjnym wiąże się z nowymi wyzwaniami i wymaganiami. Obserwowalność nie jest już tylko „miłym dodatkiem”, lecz kluczową funkcjonalnością:
 
-*   **Debugowanie i analiza przyczyn źródłowych**: Gdy agent zawiedzie lub wygeneruje nieoczekiwany wynik, narzędzia do obserwowalności udostępniają ślady potrzebne do wskazania źródła błędu. Jest to szczególnie ważne w przypadku złożonych agentów, które mogą wykonywać wiele wywołań LLM, korzystać z narzędzi i stosować logikę warunkową.
-*   **Zarządzanie opóźnieniami i kosztami**: Agenci AI często korzystają z LLM i innych zewnętrznych interfejsów API, za które opłaty naliczane są za token lub wywołanie. Obserwowalność umożliwia precyzyjne śledzenie tych wywołań, pomagając identyfikować operacje, które są nadmiernie powolne lub kosztowne. Dzięki temu zespoły mogą optymalizować prompty, wybierać wydajniejsze modele lub przeprojektowywać przepływy pracy, aby zarządzać kosztami operacyjnymi i zapewnić użytkownikom dobre doświadczenia.
-*   **Zaufanie, bezpieczeństwo i zgodność**: W wielu zastosowaniach ważne jest, aby agenci działali bezpiecznie i etycznie. Obserwowalność zapewnia ścieżkę audytu działań i decyzji agenta. Można jej użyć do wykrywania i ograniczania problemów, takich jak wstrzykiwanie promptów, generowanie szkodliwych treści lub niewłaściwe przetwarzanie danych osobowych (PII). Możesz na przykład przejrzeć ślady, aby zrozumieć, dlaczego agent udzielił określonej odpowiedzi lub użył konkretnego narzędzia.
-*   **Ciągłe cykle doskonalenia**: Dane dotyczące obserwowalności stanowią podstawę iteracyjnego procesu tworzenia. Monitorując działanie agentów w rzeczywistym świecie, zespoły mogą identyfikować obszary wymagające poprawy, gromadzić dane do dostrajania modeli i weryfikować wpływ wprowadzonych zmian. Tworzy to pętlę informacji zwrotnej, w której wnioski z produkcyjnej ewaluacji online pomagają w eksperymentach i udoskonaleniach offline, prowadząc do stopniowej poprawy wydajności agentów.
+*   **Debugowanie i analiza przyczyn źródłowych**: Gdy agent zawiedzie lub wygeneruje nieoczekiwany wynik, narzędzia do obserwowalności dostarczają śladów, które pomagają wskazać źródło błędu. Jest to szczególnie ważne w przypadku złożonych agentów, które mogą wykonywać wiele wywołań LLM, korzystać z narzędzi i stosować logikę warunkową.
+*   **Zarządzanie opóźnieniami i kosztami**: Agenci AI często korzystają z LLM-ów i innych zewnętrznych interfejsów API, za które naliczane są opłaty za token lub wywołanie. Obserwowalność pozwala dokładnie śledzić te wywołania i wskazywać operacje, które są zbyt wolne lub kosztowne. Dzięki temu zespoły mogą optymalizować prompty, wybierać wydajniejsze modele lub przeprojektowywać przepływy pracy, aby zarządzać kosztami operacyjnymi i zapewnić użytkownikom dobre doświadczenia.
+*   **Zaufanie, bezpieczeństwo i zgodność**: W wielu zastosowaniach ważne jest zapewnienie, że agenci zachowują się bezpiecznie i etycznie. Obserwowalność zapewnia ścieżkę audytu działań i decyzji agenta. Można jej użyć do wykrywania i ograniczania problemów, takich jak wstrzykiwanie promptów, generowanie szkodliwych treści czy niewłaściwe przetwarzanie danych umożliwiających identyfikację osoby (PII). Możesz na przykład przejrzeć ślady, aby zrozumieć, dlaczego agent udzielił określonej odpowiedzi lub użył konkretnego narzędzia.
+*   **Ciągłe doskonalenie**: Dane z obserwowalności stanowią podstawę iteracyjnego procesu tworzenia oprogramowania. Monitorując działanie agentów w rzeczywistych warunkach, zespoły mogą wskazywać obszary wymagające poprawy, gromadzić dane do dostrajania modeli i weryfikować wpływ wprowadzonych zmian. Tworzy to pętlę sprzężenia zwrotnego, w której wnioski z ewaluacji online w środowisku produkcyjnym wspierają eksperymenty i udoskonalenia offline, co stopniowo poprawia działanie agentów.
 
 ## Kluczowe metryki do śledzenia
 
-Aby monitorować i rozumieć zachowanie agentów, należy śledzić szereg metryk i sygnałów. Konkretne metryki mogą się różnić w zależności od przeznaczenia agenta, ale niektóre z nich są istotne w każdym przypadku.
+Aby monitorować i rozumieć zachowanie agentów, należy śledzić różne metryki i sygnały. Konkretne metryki mogą się różnić w zależności od przeznaczenia agenta, ale niektóre z nich mają uniwersalne znaczenie.
 
 Oto niektóre z najczęściej monitorowanych przez narzędzia do obserwowalności metryk:
 
-**Opóźnienie:** Jak szybko agent odpowiada? Długi czas oczekiwania negatywnie wpływa na doświadczenia użytkowników. Należy mierzyć opóźnienia zadań i poszczególnych kroków, śledząc przebiegi agenta. Na przykład agenta, który wykonuje wszystkie wywołania modelu w ciągu 20 sekund, można przyspieszyć, używając szybszego modelu lub uruchamiając wywołania modelu równolegle.
+**Opóźnienie:** Jak szybko agent odpowiada? Długi czas oczekiwania negatywnie wpływa na doświadczenia użytkowników. Mierz opóźnienia zadań i poszczególnych kroków, śledząc przebiegi agenta. Na przykład agenta, który potrzebuje 20 sekund na wszystkie wywołania modelu, można przyspieszyć, korzystając z szybszego modelu lub uruchamiając wywołania modelu równolegle.
 
-**Koszty:** Ile kosztuje jeden przebieg agenta? Agenci AI korzystają z wywołań LLM rozliczanych za token lub z zewnętrznych interfejsów API. Częste używanie narzędzi lub wiele promptów może szybko zwiększyć koszty. Jeśli na przykład agent pięć razy wywołuje LLM, aby nieznacznie poprawić jakość, musisz ocenić, czy koszt jest uzasadniony, czy można ograniczyć liczbę wywołań lub użyć tańszego modelu. Monitorowanie w czasie rzeczywistym może również pomóc w wykrywaniu nieoczekiwanych skoków (np. błędów powodujących nadmierną liczbę wywołań interfejsu API w pętli).
+**Koszty:** Jaki jest koszt jednego przebiegu agenta? Korzystanie z LLM-ów wiąże się z opłatami za token, podobnie jak zewnętrzne interfejsy API — za wywołanie. Częste używanie narzędzi lub wiele promptów może szybko zwiększyć koszty. Jeśli na przykład agent wywołuje LLM pięć razy, aby nieznacznie poprawić jakość, trzeba ocenić, czy uzasadnia to poniesiony koszt, czy też można ograniczyć liczbę wywołań lub użyć tańszego modelu. Monitorowanie w czasie rzeczywistym może również pomóc wykrywać nieoczekiwane skoki kosztów (np. błędy powodujące nadmierną liczbę wywołań API).
 
-**Błędy żądań:** Ile żądań obsłużonych przez agenta zakończyło się niepowodzeniem? Mogą to być błędy interfejsu API lub nieudane wywołania narzędzi. Aby agent był odporniejszy na takie problemy w środowisku produkcyjnym, możesz skonfigurować mechanizmy awaryjne lub ponawianie prób. Np. jeśli dostawca LLM A nie działa, możesz przełączyć się na dostawcę LLM B jako rozwiązanie zapasowe.
+**Błędy żądań:** Ile żądań zakończyło się niepowodzeniem? Mogą to być błędy API lub nieudane wywołania narzędzi. Aby zwiększyć odporność agenta na takie problemy w środowisku produkcyjnym, możesz skonfigurować mechanizmy awaryjne lub ponawianie prób. Na przykład, jeśli dostawca LLM A nie działa, przełączasz się na dostawcę LLM B jako zapasowego.
 
-**Opinie użytkowników:** Zbieranie bezpośrednich ocen użytkowników dostarcza cennych informacji. Mogą to być jawne oceny (👍kciuk w górę/👎w dół, ⭐1–5 gwiazdek) lub komentarze tekstowe. Powtarzające się negatywne opinie powinny zwrócić Twoją uwagę, ponieważ świadczą o tym, że agent nie działa zgodnie z oczekiwaniami.
+**Opinie użytkowników:** Bezpośrednia ocena przez użytkowników dostarcza cennych informacji. Może obejmować wyraźne oceny (👍pozytywna/👎negatywna, ⭐od 1 do 5 gwiazdek) lub komentarze tekstowe. Powtarzające się negatywne opinie powinny zwrócić Twoją uwagę, ponieważ wskazują, że agent nie działa zgodnie z oczekiwaniami. 
 
-**Pośrednie opinie użytkowników:** Zachowania użytkowników dostarczają pośrednich informacji zwrotnych, nawet bez jawnych ocen. Mogą to być natychmiastowe przeformułowania pytania, powtarzane zapytania lub kliknięcie przycisku ponowienia. Np. jeśli zauważysz, że użytkownicy wielokrotnie zadają to samo pytanie, świadczy to o tym, że agent nie działa zgodnie z oczekiwaniami.
+**Pośrednie opinie użytkowników:** Zachowania użytkowników dostarczają pośrednich informacji zwrotnych nawet bez wyraźnych ocen. Mogą obejmować natychmiastowe przeformułowanie pytania, ponawianie zapytań lub kliknięcie przycisku ponowienia. Jeśli na przykład użytkownicy wielokrotnie zadają to samo pytanie, oznacza to, że agent nie działa zgodnie z oczekiwaniami.
 
-**Dokładność:** Jak często agent generuje poprawne lub pożądane wyniki? Definicje dokładności są różne (np. poprawność rozwiązywania problemów, dokładność wyszukiwania informacji, zadowolenie użytkowników). Pierwszym krokiem jest określenie, jak wygląda sukces w przypadku Twojego agenta. Dokładność możesz śledzić za pomocą automatycznych kontroli, wyników ewaluacji lub etykiet ukończenia zadań. Możesz na przykład oznaczać ślady jako „zakończone powodzeniem” lub „niepowodzenie”.
+**Dokładność:** Jak często agent generuje poprawne lub pożądane wyniki? Definicje dokładności są różne (np. poprawność rozwiązywania problemów, dokładność wyszukiwania informacji, zadowolenie użytkowników). Pierwszym krokiem jest określenie, na czym polega sukces agenta. Dokładność można śledzić za pomocą automatycznych kontroli, wyników ewaluacji lub etykiet realizacji zadań. Można na przykład oznaczać ślady jako „zakończone powodzeniem” lub „niepowodzenie”. 
 
-**Automatyczne metryki ewaluacyjne:** Możesz również skonfigurować automatyczne ewaluacje. Możesz na przykład użyć LLM do oceny wyniku agenta, np. pod kątem tego, czy jest pomocny, dokładny lub nie. Istnieje także kilka bibliotek open source, które pomagają oceniać różne aspekty agenta. Np. [RAGAS](https://docs.ragas.io/) dla agentów RAG lub [LLM Guard](https://github.com/protectai/llm-guard) do wykrywania szkodliwego języka lub wstrzykiwania promptów.
+**Automatyczne metryki ewaluacyjne:** Możesz też skonfigurować automatyczne ewaluacje. Możesz na przykład użyć LLM-u do oceny wyników agenta, np. pod kątem ich przydatności i dokładności. Dostępnych jest też kilka bibliotek open source, które pomagają oceniać różne aspekty działania agenta. Na przykład [RAGAS](https://docs.ragas.io/) w przypadku agentów RAG lub [LLM Guard](https://github.com/protectai/llm-guard) do wykrywania szkodliwego języka lub wstrzykiwania promptów. 
 
-W praktyce połączenie tych metryk zapewnia najlepszy obraz kondycji agenta AI. W [przykładowym notatniku](./code_samples/10-expense_claim-demo.ipynb) do tego rozdziału pokażemy Ci, jak te metryki wyglądają w rzeczywistych przykładach, ale najpierw dowiemy się, jak wygląda typowy przepływ pracy związany z ewaluacją.
+W praktyce połączenie tych metryk zapewnia najlepszy wgląd w kondycję agenta AI. W tym rozdziale [notatnik z przykładem](./code_samples/10-expense_claim-demo.ipynb)pokażemy, jak te metryki sprawdzają się w praktyce, ale najpierw omówimy typowy przepływ ewaluacji.
 
 ## Instrumentowanie agenta
 
-Aby gromadzić dane śledzenia, musisz instrumentować swój kod. Celem jest instrumentowanie kodu agenta w taki sposób, aby generował ślady i metryki, które platforma do obserwowalności może przechwytywać, przetwarzać i wizualizować.
+Aby gromadzić dane śledzenia, musisz instrumentować swój kod. Celem jest instrumentacja kodu agenta, aby generował ślady i metryki, które platforma do obserwowalności może przechwytywać, przetwarzać i wizualizować.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) stało się branżowym standardem obserwowalności LLM. Udostępnia zestaw interfejsów API, zestawów SDK i narzędzi do generowania, gromadzenia i eksportowania danych telemetrycznych.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) stało się branżowym standardem obserwowalności LLM-ów. Zapewnia zestaw interfejsów API, SDK i narzędzi do generowania, gromadzenia i eksportowania danych telemetrycznych. 
 
-Istnieje wiele bibliotek instrumentacyjnych, które integrują się z istniejącymi platformami agentów i ułatwiają eksportowanie zakresów OpenTelemetry do narzędzia do obserwowalności. Microsoft Agent Framework natywnie integruje się z OpenTelemetry. Poniżej znajduje się przykład instrumentowania agenta MAF:
+Istnieje wiele bibliotek do instrumentacji, które opakowują istniejące frameworki agentów i ułatwiają eksportowanie spanów OpenTelemetry do narzędzia do obserwowalności. Microsoft Agent Framework natywnie integruje się z OpenTelemetry. Poniżej przedstawiono przykład instrumentacji agenta MAF:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -79,11 +79,11 @@ with tracer.start_as_current_span("agent_run"):
     pass
 ```
 
-[Przykładowy notatnik](./code_samples/10-expense_claim-demo.ipynb) w tym rozdziale pokaże, jak instrumentować agenta MAF.
+Ten [notatnik z przykładem](./code_samples/10-expense_claim-demo.ipynb) w tym rozdziale pokaże, jak instrumentować agenta MAF.
 
-**Ręczne tworzenie zakresów:** Biblioteki instrumentacyjne zapewniają dobrą podstawę, ale często potrzebne są bardziej szczegółowe lub niestandardowe informacje. Możesz ręcznie tworzyć zakresy, aby dodać niestandardową logikę aplikacji. Co ważniejsze, możesz wzbogacać automatycznie lub ręcznie utworzone zakresy o niestandardowe atrybuty (nazywane również tagami lub metadanymi). Atrybuty te mogą obejmować dane specyficzne dla danej dziedziny, obliczenia pośrednie lub dowolny kontekst przydatny do debugowania lub analizy, taki jak `user_id`, `session_id` lub `model_version`.
+**Ręczne tworzenie spanów:** Biblioteki do instrumentacji zapewniają dobrą podstawę, ale często potrzebne są bardziej szczegółowe lub niestandardowe informacje. Możesz ręcznie tworzyć spany, aby dodać własną logikę aplikacji. Co ważniejsze, można wzbogacać automatycznie lub ręcznie utworzone spany o niestandardowe atrybuty (znane również jako tagi lub metadane). Atrybuty te mogą obejmować dane specyficzne dla danej firmy, obliczenia pośrednie lub dowolny kontekst przydatny podczas debugowania lub analizy, taki jak `user_id`, `session_id`, lub `model_version`.
 
-Przykład ręcznego tworzenia śladów i zakresów za pomocą [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3):
+Przykład ręcznego tworzenia śladów i spanów przy użyciu [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
 ```python
 from langfuse import get_client
@@ -97,73 +97,85 @@ span.end()
 
 ## Ewaluacja agentów
 
-Obserwowalność dostarcza nam metryk, ale ewaluacja to proces analizowania tych danych (i przeprowadzania testów), aby określić, jak dobrze działa agent AI i jak można go ulepszyć. Innymi słowy, gdy masz już te ślady i metryki, jak wykorzystać je do oceny agenta i podejmowania decyzji?
+Obserwowalność dostarcza nam metryki, ale ewaluacja polega na analizie tych danych (i przeprowadzaniu testów) w celu określenia, jak dobrze działa agent AI i jak można go ulepszyć. Innymi słowy, gdy masz już ślady i metryki, jak wykorzystać je do oceny agenta i podejmowania decyzji? 
 
-Regularna ewaluacja jest ważna, ponieważ agenci AI często są niedeterministyczni i mogą ewoluować (w wyniku aktualizacji lub zmian w zachowaniu modelu) — bez ewaluacji nie będziesz wiedzieć, czy Twój „inteligentny agent” rzeczywiście dobrze wykonuje swoje zadanie, czy też jego działanie uległo pogorszeniu.
+Regularna ewaluacja jest ważna, ponieważ agenci AI często działają niedeterministycznie i mogą się zmieniać (w wyniku aktualizacji lub zmian w zachowaniu modelu) — bez ewaluacji nie będziesz wiedzieć, czy Twój „inteligentny agent” rzeczywiście dobrze wykonuje swoje zadania, czy jego działanie uległo pogorszeniu.
 
-Istnieją dwie kategorie ewaluacji agentów AI: **ewaluacja online** i **ewaluacja offline**. Obie są wartościowe i wzajemnie się uzupełniają. Zazwyczaj zaczynamy od ewaluacji offline, ponieważ jest to minimalny niezbędny krok przed wdrożeniem dowolnego agenta.
+Ewaluacje agentów AI dzielą się na dwie kategorie: **ewaluację online** oraz **ewaluację offline**. Obie są wartościowe i wzajemnie się uzupełniają. Zwykle zaczynamy od ewaluacji offline, ponieważ jest to minimalny wymagany krok przed wdrożeniem dowolnego agenta.
 
 ### Ewaluacja offline
 
-![Elementy zestawu danych w Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Elementy zbioru danych w Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Polega ona na ewaluacji agenta w kontrolowanych warunkach, zazwyczaj z użyciem zestawów danych testowych, a nie zapytań od użytkowników na żywo. Korzystasz z wyselekcjonowanych zestawów danych, w których znasz oczekiwany wynik lub prawidłowe zachowanie, a następnie uruchamiasz na nich agenta.
+Polega ona na ewaluacji agenta w kontrolowanych warunkach, zwykle z użyciem testowych zbiorów danych, a nie rzeczywistych zapytań użytkowników. Korzystasz z wyselekcjonowanych zbiorów danych, dla których znasz oczekiwane wyniki lub poprawne zachowanie, a następnie uruchamiasz na nich agenta. 
 
-Jeśli na przykład utworzyłeś agenta rozwiązującego tekstowe zadania matematyczne, możesz mieć [zestaw danych testowych](https://huggingface.co/datasets/openai/gsm8k) zawierający 100 problemów ze znanymi odpowiedziami. Ewaluację offline często przeprowadza się w trakcie tworzenia (i może ona stanowić część potoków CI/CD), aby sprawdzać ulepszenia lub zapobiegać regresjom. Jej zaletą jest **powtarzalność oraz możliwość uzyskania jasnych metryk dokładności, ponieważ dysponujesz prawdziwymi odpowiedziami**. Możesz również symulować zapytania użytkowników i porównywać odpowiedzi agenta z idealnymi odpowiedziami albo używać opisanych powyżej metryk automatycznych.
+Jeśli na przykład tworzysz agenta rozwiązującego tekstowe zadania matematyczne, możesz przygotować [testowy zbiór danych](https://huggingface.co/datasets/openai/gsm8k) zawierający 100 zadań ze znanymi odpowiedziami. Ewaluację offline często przeprowadza się podczas tworzenia oprogramowania (i może ona być częścią potoków CI/CD) służących do sprawdzania ulepszeń lub zapobiegania regresjom. Jej zaletą jest to, że jest **powtarzalna i pozwala uzyskać jasne metryki dokładności, ponieważ dysponujesz danymi referencyjnymi**. Możesz także symulować zapytania użytkowników i porównywać odpowiedzi agenta z odpowiedziami wzorcowymi albo korzystać z opisanych wcześniej automatycznych metryk. 
 
-Głównym wyzwaniem związanym z ewaluacją offline jest zapewnienie, że zestaw danych testowych jest kompleksowy i pozostaje aktualny — agent może dobrze działać na stałym zestawie testowym, ale w środowisku produkcyjnym napotkać zupełnie inne zapytania. Dlatego należy aktualizować zestawy testowe o nowe przypadki brzegowe i przykłady odzwierciedlające rzeczywiste scenariusze​. Przydatne jest połączenie niewielkich przypadków „testów dymnych” z większymi zestawami ewaluacyjnymi: małe zestawy służą do szybkich kontroli, a większe do uzyskiwania szerszych metryk wydajności​.
+Kluczowym wyzwaniem ewaluacji offline jest zapewnienie, że testowy zbiór danych jest kompleksowy i pozostaje aktualny — agent może dobrze działać na stałym zbiorze testowym, ale w środowisku produkcyjnym napotkać zupełnie inne zapytania. Dlatego należy aktualizować zbiory testowe o nowe przypadki brzegowe i przykłady odzwierciedlające rzeczywiste scenariusze. Przydatne jest połączenie niewielkich zestawów „testów dymnych” z większymi zestawami ewaluacyjnymi: małe zestawy pozwalają szybko przeprowadzać kontrole, a większe zapewniają szerszy obraz wydajności.
 
-### Ewaluacja online
+### Ewaluacja online 
 
 ![Przegląd metryk obserwowalności](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Odnosi się ona do ewaluacji agenta w rzeczywistym środowisku, czyli podczas faktycznego użytkowania na produkcji. Ewaluacja online obejmuje monitorowanie wydajności agenta w interakcjach z rzeczywistymi użytkownikami i ciągłą analizę wyników.
+Polega ona na ewaluacji agenta w rzeczywistym środowisku, czyli podczas faktycznego użycia w środowisku produkcyjnym. Ewaluacja online obejmuje monitorowanie działania agenta podczas rzeczywistych interakcji z użytkownikami i ciągłą analizę rezultatów. 
 
-Możesz na przykład śledzić współczynniki powodzenia, oceny zadowolenia użytkowników lub inne metryki dotyczące ruchu na żywo. Zaletą ewaluacji online jest to, że **wychwytuje rzeczy, których możesz nie przewidzieć w warunkach laboratoryjnych** — możesz obserwować zmiany zachowania modelu w czasie (jeśli skuteczność agenta spada w miarę zmiany wzorców danych wejściowych) oraz wykrywać nieoczekiwane zapytania lub sytuacje, których nie uwzględniono w danych testowych​. Zapewnia ona prawdziwy obraz tego, jak agent zachowuje się w rzeczywistym świecie.
+Możesz na przykład śledzić współczynniki powodzenia, poziom zadowolenia użytkowników lub inne metryki dotyczące rzeczywistego ruchu. Zaletą ewaluacji online jest to, że **uwzględnia sytuacje, których możesz nie przewidzieć w warunkach testowych** — pozwala obserwować zmiany zachowania modelu w czasie (jeśli skuteczność agenta spada wraz ze zmianą wzorców danych wejściowych) oraz wykrywać nieoczekiwane zapytania lub sytuacje, których nie uwzględniono w danych testowych. Zapewnia ona rzeczywisty obraz zachowania agenta w praktyce. 
 
-Ewaluacja online często obejmuje gromadzenie pośrednich i jawnych opinii użytkowników, o których była mowa, a także ewentualne przeprowadzanie testów w trybie cienia lub testów A/B (w których nowa wersja agenta działa równolegle, aby można ją było porównać ze starą). Wyzwaniem jest to, że uzyskanie wiarygodnych etykiet lub ocen dla interakcji na żywo może być trudne — można polegać na opiniach użytkowników lub metrykach dalszych etapów (np. na tym, czy użytkownik kliknął wynik).
+Ewaluacja online często obejmuje gromadzenie pośrednich i bezpośrednich opinii użytkowników, jak omówiono wcześniej, a także ewentualne przeprowadzanie testów w trybie shadow lub testów/A/B (w których nowa wersja agenta działa równolegle ze starą, aby umożliwić ich porównanie). Wyzwaniem jest uzyskanie wiarygodnych etykiet lub ocen dla rzeczywistych interakcji — można polegać na opiniach użytkowników lub metrykach dalszych etapów (takich jak kliknięcie wyniku przez użytkownika). 
 
 ### Łączenie obu podejść
 
-Ewaluacje online i offline nie wykluczają się wzajemnie; w dużym stopniu się uzupełniają. Wnioski z monitorowania online (np. nowe typy zapytań użytkowników, w przypadku których agent działa słabo) można wykorzystać do rozszerzenia i ulepszenia offline’owych zestawów danych testowych. Z kolei agentów, którzy dobrze wypadają w testach offline, można z większą pewnością wdrażać i monitorować online.
+Ewaluacje online i offline nie wykluczają się wzajemnie — doskonale się uzupełniają. Wnioski z monitorowania online (np. nowe typy zapytań użytkowników, z którymi agent radzi sobie słabo) można wykorzystać do rozszerzania i ulepszania offline'owych zbiorów testowych. Z kolei agentów osiągających dobre wyniki w testach offline można wdrażać z większą pewnością i monitorować online. 
 
-Wiele zespołów stosuje pętlę:
+Wiele zespołów stosuje następujący cykl: 
 
-_ewaluacja offline -> wdrożenie -> monitorowanie online -> gromadzenie nowych przypadków niepowodzeń -> dodawanie ich do zestawu danych offline -> udoskonalanie agenta -> powtarzanie_.
+_ewaluacja offline —> wdrożenie —> monitorowanie online —> gromadzenie nowych przypadków niepowodzeń —> dodawanie ich do offline'owego zbioru danych —> udoskonalanie agenta —> powtórzenie cyklu_.
 
 ## Typowe problemy
 
-Podczas wdrażania agentów AI na produkcję możesz napotkać różne wyzwania. Oto kilka typowych problemów i ich potencjalne rozwiązania:
+Podczas wdrażania agentów AI w środowisku produkcyjnym możesz napotkać różne wyzwania. Oto kilka typowych problemów i możliwych rozwiązań:
 
-| **Problem**    | **Potencjalne rozwiązanie**   |
+| **Problem**    | **Możliwe rozwiązanie**   |
 | ------------- | ------------------ |
-| Agent AI nie wykonuje zadań w sposób spójny | - Udoskonal prompt przekazany agentowi AI; jasno określ cele.<br>- Zidentyfikuj zadania, które można podzielić na podzadania i powierzyć wielu agentom. |
-| Agent AI wpada w ciągłe pętle  | - Upewnij się, że określono jasne warunki zakończenia, aby agent wiedział, kiedy przerwać proces.<br>- W przypadku złożonych zadań wymagających rozumowania i planowania użyj większego modelu wyspecjalizowanego w zadaniach wymagających rozumowania. |
-| Wywołania narzędzi przez agenta AI nie działają dobrze   | - Przetestuj i zweryfikuj wynik narzędzia poza systemem agenta.<br>- Udoskonal zdefiniowane parametry, prompty i nazwy narzędzi.  |
-| System wielu agentów nie działa w sposób spójny | - Udoskonal prompty przekazywane poszczególnym agentom, aby były konkretne i różniły się od siebie.<br>- Zbuduj system hierarchiczny z agentem „kierującym” lub kontrolerem, który będzie określał, który agent jest właściwy. |
+| Agent AI nie wykonuje zadań w sposób spójny | - Udoskonal prompt przekazywany agentowi AI; jasno określ cele.<br>- Sprawdź, czy podział zadań na podzadania i powierzenie ich kilku agentom może pomóc. |
+| Agent AI wpada w niekończące się pętle  | - Określ jasne warunki i kryteria zakończenia, aby agent wiedział, kiedy przerwać proces.<br>- W przypadku złożonych zadań wymagających rozumowania i planowania użyj większego modelu wyspecjalizowanego w zadaniach związanych z rozumowaniem. |
+| Wywołania narzędzi przez agenta AI nie działają prawidłowo   | - Przetestuj i sprawdź wyniki działania narzędzia poza systemem agenta.<br>- Udoskonal zdefiniowane parametry, prompty i nazwy narzędzi.  |
+| System wieloagentowy nie działa w sposób spójny | - Udoskonal prompty przekazywane poszczególnym agentom, aby były konkretne i różniły się od siebie.<br>- Zbuduj system hierarchiczny, w którym agent „routingowy” lub kontroler określa, który agent jest odpowiedni. |
 
-Wiele z tych problemów można skuteczniej identyfikować dzięki zastosowaniu obserwowalności. Omówione wcześniej ślady i metryki pomagają dokładnie wskazać miejsce występowania problemów w przepływie pracy agenta, znacznie usprawniając debugowanie i optymalizację.
+Wiele z tych problemów można skuteczniej identyfikować dzięki obserwowalności. Omówione wcześniej ślady i metryki pomagają dokładnie wskazać, w którym miejscu przepływu pracy agenta pojawiają się problemy, dzięki czemu debugowanie i optymalizacja są znacznie wydajniejsze.
 
 ## Zarządzanie kosztami
 
-Oto kilka strategii zarządzania kosztami wdrażania agentów AI na produkcję:
+Oto kilka strategii zarządzania kosztami wdrażania agentów AI w środowisku produkcyjnym:
 
-**Korzystanie z mniejszych modeli:** Małe modele językowe (SLM) mogą dobrze sprawdzać się w niektórych agentowych przypadkach użycia i znacząco obniżyć koszty. Jak wspomniano wcześniej, zbudowanie systemu ewaluacji pozwalającego określić i porównać wydajność z większymi modelami to najlepszy sposób na zrozumienie, jak dobrze SLM sprawdzi się w danym przypadku użycia. Rozważ użycie SLM do prostszych zadań, takich jak klasyfikacja intencji lub wyodrębnianie parametrów, a większe modele zachowaj do złożonego rozumowania.
+**Korzystanie z mniejszych modeli:** małe modele językowe (SLM) mogą dobrze sprawdzać się w niektórych zastosowaniach agentowych i znacznie obniżyć koszty. Jak wspomniano wcześniej, najlepszym sposobem na sprawdzenie, jak dobrze SLM sprawdzi się w danym przypadku użycia, jest zbudowanie systemu ewaluacji pozwalającego określić i porównać jego wydajność z większymi modelami. Warto używać SLM-ów do prostszych zadań, takich jak klasyfikacja intencji czy ekstrakcja parametrów, a większe modele pozostawić do złożonego wnioskowania.
 
-**Korzystanie z modelu routera:** Podobną strategią jest korzystanie z różnych modeli o różnych rozmiarach. Możesz użyć LLM/SLM lub funkcji bezserwerowej do kierowania żądań na podstawie ich złożoności do najlepiej dopasowanych modeli. Pomoże to również obniżyć koszty, a zarazem zapewnić odpowiednią wydajność przy właściwych zadaniach. Na przykład kieruj proste zapytania do mniejszych, szybszych modeli, a kosztownych, dużych modeli używaj tylko do złożonych zadań wymagających rozumowania.
+**Korzystanie z modelu routera:** Podobną strategią jest korzystanie z różnych modeli o różnych rozmiarach. Możesz użyć LLM-a,/SLM-a lub funkcji bezserwerowej do kierowania żądań na podstawie ich złożoności do najlepiej dopasowanych modeli. Pomoże to również obniżyć koszty, a zarazem zapewnić odpowiednią wydajność przy właściwych zadaniach. Na przykład proste zapytania można kierować do mniejszych, szybszych modeli, a kosztownych, dużych modeli używać wyłącznie do złożonych zadań wymagających wnioskowania.
 
-**Buforowanie odpowiedzi:** Rozpoznawanie często powtarzających się żądań i zadań oraz udostępnianie odpowiedzi, zanim trafią do systemu agentowego, to dobry sposób na ograniczenie liczby podobnych żądań. Możesz nawet wdrożyć przepływ, który za pomocą prostszych modeli AI określi, jak bardzo żądanie jest podobne do żądań zapisanych w pamięci podręcznej. Ta strategia może znacząco obniżyć koszty w przypadku często zadawanych pytań lub typowych przepływów pracy.
+**Buforowanie odpowiedzi:** Dobrym sposobem na ograniczenie liczby podobnych żądań jest identyfikowanie typowych próśb i zadań oraz udzielanie odpowiedzi, zanim trafią do systemu agentowego. Możesz nawet wdrożyć przepływ, który za pomocą prostszych modeli AI określi podobieństwo danego żądania do żądań zapisanych w pamięci podręcznej. Ta strategia może znacznie obniżyć koszty w przypadku często zadawanych pytań lub typowych przepływów pracy.
 
 ## Zobaczmy, jak to działa w praktyce
 
-Aby uruchomić [notatnik ewaluacyjny Foundry](./code_samples/10-python-agent-framework.ipynb), wykonaj [konfigurację kursu](../00-course-setup/README.md#verify-your-setup). Jego ewaluator korzysta z tego samego wdrożenia modelu i nie wymaga zewnętrznej usługi telemetrycznej.
+Aby uruchomić [notatnik ewaluacyjny Foundry](./code_samples/10-python-agent-framework.ipynb), wykonaj [konfigurację kursu](../00-course-setup/README.md#verify-your-setup). Ewaluator korzysta z tego samego wdrożenia modelu i nie wymaga zewnętrznej usługi telemetrycznej.
 
-W [przykładowym notatniku z tej sekcji](./code_samples/10-expense_claim-demo.ipynb) zobaczymy przykłady wykorzystania narzędzi obserwowalności do monitorowania i ewaluacji naszego agenta.
+W [przykładowym notatniku w tej sekcji](./code_samples/10-expense_claim-demo.ipynb)zobaczymy przykłady wykorzystania narzędzi obserwowalności do monitorowania i ewaluacji naszego agenta.
 
 
 ### Masz więcej pytań o agentów AI w środowisku produkcyjnym?
 
-Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), aby poznać innych uczestników kursu, wziąć udział w konsultacjach i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) aby spotkać innych uczestników, wziąć udział w konsultacjach i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+
+## Gotowi do wdrożenia?
+
+Wiesz już, jak obserwować agenta za pomocą śladów, spanów i metryk oraz jak przeprowadzać jego ewaluację offline i online. Te zagadnienia będą rozwijane w kolejnych lekcjach, w tym w lekcji 16 poświęconej wdrażaniu na dużą skalę. Jeśli szukasz osobnego, kompleksowego kursu, który łączy praktyki produkcyjne w pracy nad jednym agentem, zapoznaj się z:
+
+**[Tworzenie agentów AI od podstaw do wdrożenia produkcyjnego](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** to kurs, który należy realizować po kolei, pracując na jednym przykładzie: agencie do **wdrażania programistów**. . Przeprowadza on tego agenta przez cały cykl życia:
+
+- **Projektowanie**, a następnie **budowanie** z użyciem Microsoft Agent Framework.
+- **Ewaluacja** w Microsoft Foundry z zastosowaniem omówionych w tej lekcji metod ewaluacji offline i online.
+- **Wdrożenie** jako hostowany agent oraz przygotowanie go do środowiska produkcyjnego: zarządzanie, pamięć, zestaw narzędzi oparty na MCP i A2A.
+
+Ten kurs omawia zagadnienia związane ze środowiskiem produkcyjnym w wielu lekcjach, natomiast kurs „Od podstaw do wdrożenia produkcyjnego” łączy je w kompleksową ścieżkę pracy nad jednym agentem.
 
 ## Poprzednia lekcja
 
