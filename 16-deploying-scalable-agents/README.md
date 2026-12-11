@@ -220,7 +220,7 @@ Open [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-a
 3. **Memory** — remember the customer across turns of the conversation.
 4. **Model routing** — a complexity classifier routes each request to a small or large model.
 5. **Response caching** — repeated questions are served from cache.
-6. **Human approval** — refunds above a threshold pause for human sign-off.
+6. **Human approval** — every refund pauses for a decision, and refunds above a threshold go to a person to sign off.
 7. **Evaluation pipeline** — a small offline test set scores the agent and acts as a release gate.
 8. **Observability** — OpenTelemetry tracing around every request.
 
