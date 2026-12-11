@@ -392,6 +392,18 @@ The next lesson takes the opposite journey: instead of scaling agents up into th
 - <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 
+## Ready to ship?
+
+You have seen the operational skeleton around a production agent: deployment patterns, evaluation gates, observability, cost controls, and enterprise safeguards. If you want to practice those steps on a single agent from start to finish, there is a dedicated follow-on course.
+
+**[Building AI Agents From Zero To Production](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** comes next. It is a course you work through in order, built around one example: a **Developer Onboarding agent**. It takes that agent through the full lifecycle:
+
+- **Design**, then **build** with Microsoft Agent Framework.
+- **Evaluate** in Microsoft Foundry, the same release-gate idea you used in this lesson.
+- **Deploy** as a hosted agent and get it ready for production: governance, memory, a toolbox over MCP, and A2A.
+
+Lessons 17 and 18 cover running agents locally and securing them. When you are ready to take one agent all the way to production, continue with Zero To Production.
+
 ## Previous Lesson
 
 [Building Computer Use Agents (CUA)](../15-browser-use/README.md)
