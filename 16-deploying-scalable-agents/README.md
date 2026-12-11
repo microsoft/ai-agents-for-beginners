@@ -43,7 +43,7 @@ You will also need:
 - The **Azure CLI** signed in to the project's directory, with **Foundry User** on the project. Follow the [course setup and sign-in checks](../00-course-setup/README.md#verify-your-setup).
 - Python 3.12+ and the packages in the repository [`requirements.txt`](../requirements.txt).
 
-One deployment and the in-memory policy data are enough for the whole notebook. To try two routing tiers, set `AZURE_AI_SMALL_MODEL` and `AZURE_AI_LARGE_MODEL` to actual deployment names in the same project. For optional Azure AI Search, supply both `AZURE_SEARCH_SERVICE_ENDPOINT` and a read-only query key in `AZURE_SEARCH_API_KEY`. The existing index (`contoso-policies`, or `AZURE_SEARCH_INDEX_NAME`) must contain searchable policy text and return it in a retrievable `content` field. The notebook queries the index; it does not create or populate it.
+One deployment and the in-memory policy data are enough for the whole notebook. To try two routing tiers, set `AZURE_AI_SMALL_MODEL` and `AZURE_AI_LARGE_MODEL` to actual deployment names in the same project, for example `gpt-6-luna` for the small tier and `gpt-5-mini` for the large tier. Check the [Foundry model retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) before you choose. For optional Azure AI Search, supply both `AZURE_SEARCH_SERVICE_ENDPOINT` and a read-only query key in `AZURE_SEARCH_API_KEY`. The existing index (`contoso-policies`, or `AZURE_SEARCH_INDEX_NAME`) must contain searchable policy text and return it in a retrievable `content` field. The notebook queries the index; it does not create or populate it.
 
 ## From Prototype to Production: What Actually Changes
 
@@ -162,7 +162,7 @@ tracer = get_tracer()
 
 with tracer.start_as_current_span("support_request") as span:
     span.set_attribute("customer.tier", "enterprise")
-    span.set_attribute("routed.model", "gpt-5-nano")
+    span.set_attribute("routed.model", "gpt-6-luna")
     # agent execution is traced automatically inside this span
 ```
 
@@ -220,7 +220,7 @@ Open [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-a
 3. **Memory** — remember the customer across turns of the conversation.
 4. **Model routing** — a complexity classifier routes each request to a small or large model.
 5. **Response caching** — repeated questions are served from cache.
-6. **Human approval** — refunds above a threshold pause for human sign-off.
+6. **Human approval** — every refund pauses for a decision, and refunds above a threshold go to a person to sign off.
 7. **Evaluation pipeline** — a small offline test set scores the agent and acts as a release gate.
 8. **Observability** — OpenTelemetry tracing around every request.
 
@@ -236,7 +236,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
         return cached
 
     # 2. Route by complexity to control cost.
-    model = "gpt-5-nano" if is_simple(query) else "gpt-5-mini"
+    model = "gpt-6-luna" if is_simple(query) else "gpt-5-mini"
 
     # 3. Run the agent inside a trace span for observability.
     with tracer.start_as_current_span("support_request") as span:
@@ -391,6 +391,18 @@ The next lesson takes the opposite journey: instead of scaling agents up into th
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
 - <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
+
+## Ready to ship?
+
+You have seen the operational skeleton around a production agent: deployment patterns, evaluation gates, observability, cost controls, and enterprise safeguards. Lessons 17 and 18 continue this course with local agents and agent security. For a separate, end-to-end production journey that brings these practices together on one agent, explore:
+
+**[Building AI Agents From Zero To Production](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** is designed to be followed in order, using one example: a **Developer Onboarding agent**. It takes that agent through the full lifecycle:
+
+- **Design**, then **build** with Microsoft Agent Framework.
+- **Evaluate** in Microsoft Foundry, the same release-gate idea you used in this lesson.
+- **Deploy** as a hosted agent and get it ready for production: governance, memory, a toolbox over MCP, and A2A.
+
+The course links the production concerns covered here through one agent's full lifecycle.
 
 ## Previous Lesson
 
