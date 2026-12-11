@@ -1,72 +1,72 @@
-# Mga AI Agent sa Produksyon: Pagmamasid at Pagsusuri
+# Mga AI Agent sa Produksyon: Observability at Pagsusuri
 
 [![Mga AI Agent sa Produksyon](../../../translated_images/tl/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Habang lumilipat ang mga AI agent mula sa mga eksperimental na prototype tungo sa mga aplikasyon sa totoong mundo, nagiging mahalaga ang kakayahang unawain ang kanilang pag-uugali, subaybayan ang kanilang performance, at sistematikong suriin ang kanilang mga output.
+Habang nagbabago ang mga AI agent mula sa mga eksperimental na prototype tungo sa mga totoong application, nagiging mahalaga ang kakayahang unawain ang kanilang gawi, subaybayan ang kanilang performance, at sistematikong suriin ang kanilang mga output.
 
 ## Mga Layunin sa Pagkatuto
 
-Pagkatapos makumpleto ang araling ito, malalaman/mo mauunawaan mo ang:
-- Mga pangunahing konsepto ng pagmamasid at pagsusuri sa agent
-- Mga teknik sa pagpapahusay ng performance, gastos, at pagiging epektibo ng mga agent
-- Kung ano at paano sistematikong susuriin ang iyong mga AI agent
-- Paano kontrolin ang mga gastos kapag nagde-deploy ng mga AI agent sa produksyon
-- Paano lagyan ng instrumentation ang mga agent na binuo gamit ang Microsoft Agent Framework
+Pagkatapos makumpleto ang araling ito, malalaman mo kung paano/unawain ang:
+- Mga pangunahing konsepto ng observability at pagsusuri ng agent
+- Mga teknik para mapahusay ang performance, gastos, at pagiging epektibo ng mga agent
+- Ano at paano sistematikong susuriin ang iyong mga AI agent
+- Paano kontrolin ang mga gastos sa pag-deploy ng mga AI agent sa produksyon
+- Paano lagyan ng instrumentation ang mga agent na ginawa gamit ang Microsoft Agent Framework
 
-Layunin nitong bigyan ka ng kaalaman para gawing mga sistemang transparent, napapamahalaan, at maaasahan ang iyong mga agent na "black box."
+Layunin ng araling ito na bigyan ka ng kaalamang kailangan para gawing transparent, napapamahalaan, at maaasahang mga sistema ang iyong mga agent na tila “black box.”
 
-_**Tandaan:** Mahalagang mag-deploy ng mga AI Agent na ligtas at mapagkakatiwalaan. Tingnan din ang araling [Pagbuo ng mga Mapagkakatiwalaang AI Agent](../06-building-trustworthy-agents/README.md)._
+_**Tandaan:** Mahalagang mag-deploy ng mga AI Agent na ligtas at mapagkakatiwalaan. Tingnan din ang araling [Pagbuo ng mga Mapagkakatiwalaang AI Agent](../06-building-trustworthy-agents/README.md) .._
 
 ## Mga Trace at Span
 
-Karaniwang kinakatawan ng mga tool sa pagmamasid gaya ng [Langfuse](https://langfuse.com/) o [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) ang mga pagtakbo ng agent bilang mga trace at span.
+Karaniwang ipinapakita ng mga tool sa observability gaya ng [Langfuse](https://langfuse.com/) o [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) ang mga pagtakbo ng agent bilang mga trace at span.
 
-- Ang **Trace** ay kumakatawan sa kumpletong gawain ng isang agent mula simula hanggang katapusan (gaya ng pag-asikaso sa query ng user).
-- Ang mga **Span** ay mga indibidwal na hakbang sa loob ng trace (gaya ng pagtawag sa isang language model o pagkuha ng data).
+- **Trace** kumakatawan sa isang buong gawain ng agent mula simula hanggang katapusan (gaya ng pagsagot sa tanong ng user).
+- **Mga span** ang mga indibidwal na hakbang sa loob ng trace (gaya ng pagtawag sa language model o pagkuha ng data).
 
-![Punongkahoy ng trace sa Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Puno ng trace sa Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Kung walang pagmamasid, maaaring magmukhang "black box" ang isang AI agent—malabo ang panloob na estado at pangangatwiran nito, kaya mahirap tukuyin ang mga isyu o i-optimize ang performance. Sa pagmamasid, nagiging "glass box" ang mga agent, na nagbibigay ng transparency na mahalaga sa pagbuo ng tiwala at pagtiyak na gumagana ang mga ito ayon sa nilalayon. 
+Kung walang observability, maaaring magmukhang “black box” ang isang AI agent—hindi nakikita ang panloob nitong estado at pangangatwiran, kaya mahirap matukoy ang mga problema o i-optimize ang performance. Sa pamamagitan ng observability, nagiging “glass box” ang mga agent at nagiging transparent ang mga ito, na mahalaga para makabuo ng tiwala at matiyak na gumagana ang mga ito ayon sa inaasahan. 
 
-## Bakit Mahalaga ang Pagmamasid sa mga Kapaligiran ng Produksyon
+## Bakit Mahalaga ang Observability sa mga Production Environment
 
-Nagdudulot ang paglipat ng mga AI agent sa mga kapaligiran ng produksyon ng bagong hanay ng mga hamon at kinakailangan. Hindi na lamang "magandang mayroon" ang pagmamasid kundi isang kritikal na kakayahan:
+Nagdadala ng bagong hanay ng mga hamon at pangangailangan ang paglipat ng mga AI agent sa mga production environment. Hindi na lamang “magandang idagdag” ang observability, kundi isang mahalagang kakayahan:
 
-*   **Pag-debug at Pagsusuri sa Pinagmulan ng Problema**: Kapag pumalya ang isang agent o naglabas ito ng hindi inaasahang output, nagbibigay ang mga tool sa pagmamasid ng mga trace na kailangan upang matukoy ang pinagmulan ng error. Lalo itong mahalaga sa mga kumplikadong agent na maaaring may maraming tawag sa LLM, interaksiyon sa mga tool, at kondisyunal na lohika.
-*   **Pamamahala sa Latency at Gastos**: Madalas umasa ang mga AI agent sa mga LLM at iba pang panlabas na API na sinisingil kada token o kada tawag. Nagbibigay-daan ang pagmamasid sa tumpak na pagsubaybay sa mga tawag na ito, na tumutulong sa pagtukoy sa mga operasyong napakabagal o napakamahal. Dahil dito, maaaring i-optimize ng mga team ang mga prompt, pumili ng mas episyenteng mga modelo, o muling magdisenyo ng mga workflow upang pamahalaan ang mga gastos sa pagpapatakbo at matiyak ang magandang karanasan ng user.
-*   **Tiwala, Kaligtasan, at Pagsunod**: Sa maraming aplikasyon, mahalagang matiyak na ligtas at etikal ang pag-uugali ng mga agent. Nagbibigay ang pagmamasid ng talaan ng mga pagkilos at desisyon ng agent para sa pag-audit. Magagamit ito upang matukoy at mapigilan ang mga isyung gaya ng prompt injection, pagbuo ng mapaminsalang content, o maling pangangasiwa sa personal na impormasyong makapagpapakilala sa isang tao (PII). Halimbawa, maaari mong suriin ang mga trace upang maunawaan kung bakit nagbigay ng partikular na tugon o gumamit ng partikular na tool ang isang agent.
-*   **Mga Siklo ng Tuloy-tuloy na Pagpapahusay**: Ang data mula sa pagmamasid ang pundasyon ng isang paulit-ulit na proseso ng pagbuo. Sa pamamagitan ng pagsubaybay sa performance ng mga agent sa totoong mundo, matutukoy ng mga team ang mga bahaging dapat pagbutihin, makakalap ng data para sa fine-tuning ng mga modelo, at mapapatunayan ang epekto ng mga pagbabago. Lumilikha ito ng feedback loop kung saan nagbibigay-alam ang mga insight mula sa online na pagsusuri sa produksyon sa offline na pag-eeksperimento at pagpino, na nagreresulta sa unti-unting pagbuti ng performance ng agent.
+*   **Pag-debug at Pagsusuri sa Ugat ng Problema**: Kapag nagkaproblema ang isang agent o naglabas ito ng hindi inaasahang output, nagbibigay ang mga tool sa observability ng mga trace na kailangan para matukoy ang pinagmulan ng error. Lalo itong mahalaga sa mga komplikadong agent na maaaring gumamit ng maraming LLM call, pakikipag-ugnayan sa mga tool, at kondisyunal na lohika.
+*   **Pamamahala sa Latency at Gastos**: Madalas umasa ang mga AI agent sa mga LLM at iba pang panlabas na API na sinisingil kada token o kada tawag. Nagbibigay-daan ang observability sa tumpak na pagsubaybay sa mga tawag na ito at tumutulong matukoy ang mga operasyong sobrang bagal o magastos. Dahil dito, maaaring i-optimize ng mga team ang mga prompt, pumili ng mas episyenteng mga modelo, o muling magdisenyo ng mga workflow para mapamahalaan ang mga gastusing pang-operasyon at matiyak ang magandang karanasan ng user.
+*   **Tiwala, Kaligtasan, at Pagsunod sa mga Patakaran**: Sa maraming application, mahalagang matiyak na ligtas at etikal ang pagkilos ng mga agent. Nagbibigay ang observability ng talaan ng mga aksyon at desisyon ng agent na maaaring i-audit. Magagamit ito para matukoy at mabawasan ang mga problema gaya ng prompt injection, paglikha ng mapaminsalang content, o maling paghawak sa impormasyong nagbibigay-tukoy sa isang tao (PII). Halimbawa, maaari mong suriin ang mga trace para maunawaan kung bakit nagbigay ng partikular na sagot o gumamit ng partikular na tool ang isang agent.
+*   **Mga Tuloy-tuloy na Siklo ng Pagpapahusay**: Ang data mula sa observability ang pundasyon ng paulit-ulit na proseso ng pagbuo. Sa pagsubaybay sa performance ng mga agent sa totoong mundo, matutukoy ng mga team ang mga bahaging dapat pagbutihin, makakalap ng data para sa fine-tuning ng mga modelo, at mapapatunayan ang epekto ng mga pagbabago. Lumilikha ito ng siklo ng feedback kung saan ginagamit ang mga insight mula sa online evaluation sa produksyon para gabayan ang offline na pag-eeksperimento at pagpino, na unti-unting nagpapahusay sa performance ng agent.
 
-## Mga Pangunahing Sukatan na Dapat Subaybayan
+## Mahahalagang Metric na Dapat Subaybayan
 
-Upang masubaybayan at maunawaan ang pag-uugali ng agent, dapat subaybayan ang iba’t ibang sukatan at signal. Bagama't maaaring mag-iba ang mga partikular na sukatan batay sa layunin ng agent, may ilang sukatan na mahalaga sa lahat.
+Para masubaybayan at maunawaan ang gawi ng agent, dapat subaybayan ang iba’t ibang metric at signal. Maaaring mag-iba ang mga partikular na metric batay sa layunin ng agent, pero may ilang metric na mahalaga sa lahat.
 
-Narito ang ilan sa mga pinakakaraniwang sukatan na sinusubaybayan ng mga tool sa pagmamasid:
+Narito ang ilan sa mga pinakakaraniwang metric na sinusubaybayan ng mga tool sa observability:
 
-**Latency:** Gaano kabilis tumutugon ang agent? Negatibong nakaaapekto sa karanasan ng user ang mahabang paghihintay. Dapat mong sukatin ang latency ng mga gawain at indibidwal na hakbang sa pamamagitan ng pagsubaybay sa mga pagtakbo ng agent. Halimbawa, maaaring pabilisin ang isang agent na tumatagal ng 20 segundo sa lahat ng tawag sa modelo sa pamamagitan ng paggamit ng mas mabilis na modelo o pagpapatakbo ng mga tawag sa modelo nang sabay-sabay.
+**Latency:** Gaano kabilis sumagot ang agent? Nakaaapekto nang negatibo sa karanasan ng user ang matagal na paghihintay. Dapat mong sukatin ang latency ng mga gawain at indibidwal na hakbang sa pamamagitan ng pagsubaybay sa mga pagtakbo ng agent. Halimbawa, maaaring pabilisin ang agent na tumatagal nang 20 segundo sa lahat ng model call nito sa pamamagitan ng paggamit ng mas mabilis na modelo o pagpapatakbo nang sabay-sabay sa mga model call.
 
-**Mga Gastos:** Magkano ang gastos sa bawat pagtakbo ng agent? Umaasa ang mga AI agent sa mga tawag sa LLM na sinisingil kada token o sa mga panlabas na API. Mabilis na mapapataas ng madalas na paggamit ng tool o maraming prompt ang mga gastos. Halimbawa, kung limang beses tumatawag ang isang agent sa LLM para sa bahagyang pagbuti ng kalidad, dapat mong tasahin kung makatwiran ang gastos o kung maaari mong bawasan ang bilang ng mga tawag o gumamit ng mas murang modelo. Makakatulong din ang real-time na pagsubaybay sa pagtukoy ng mga hindi inaasahang biglang pagtaas (hal., mga bug na nagdudulot ng labis-labis na pag-uulit ng mga API call).
+**Mga Gastos:** Magkano ang gastos sa bawat pagtakbo ng agent? Umaasa ang mga AI agent sa mga LLM call na sinisingil kada token o sa mga panlabas na API. Mabilis na mapapataas ng madalas na paggamit ng tool o maraming prompt ang mga gastos. Halimbawa, kung limang beses tumawag ang isang agent sa LLM para sa kaunting pagbuti sa kalidad, dapat mong suriin kung makatwiran ang gastos o kung maaari mong bawasan ang bilang ng mga tawag o gumamit ng mas murang modelo. Makakatulong din ang real-time na pagsubaybay na matukoy ang mga hindi inaasahang pagtaas (hal., mga bug na nagdudulot ng labis na pag-uulit ng mga API call).
 
-**Mga Error sa Kahilingan:** Ilang kahilingan ang hindi nagawang tuparin ng agent? Maaaring kabilang dito ang mga error sa API o mga pumalyang tawag sa tool. Para mas maging matatag ang iyong agent laban sa mga ito sa produksyon, maaari kang magtakda ng mga fallback o muling pagsubok. Halimbawa, kung hindi gumagana ang provider A ng LLM, lilipat ka sa provider B ng LLM bilang reserba.
+**Mga Error sa Kahilingan:** Ilang kahilingan ang hindi nagawa ng agent? Maaaring kabilang dito ang mga error sa API o mga bigong pagtawag sa tool. Para mas maging matatag ang agent mo laban sa mga ito sa produksyon, maaari kang magtakda ng mga fallback o retry. Halimbawa, kung hindi gumagana ang LLM provider A, lilipat ka sa LLM provider B bilang pamalit.
 
-**Feedback ng User:** Nagbibigay ng mahahalagang insight ang pagpapatupad ng direktang pagsusuri ng user. Maaaring kabilang dito ang mga tahasang rating (👍thumbs-up/👎down, ⭐1-5 bituin) o mga nakasulat na komento. Dapat kang mabigyan ng babala ng tuloy-tuloy na negatibong feedback dahil palatandaan ito na hindi gumagana ang agent ayon sa inaasahan. 
+**Feedback ng User:** Nagbibigay ng mahahalagang insight ang direktang pagsusuri ng user. Maaaring kabilang dito ang mga tahasang rating (👍 thumbs-up/👎 thumbs-down, ⭐ 1–5 bituin) o mga komento. Dapat kang magbigay-pansin sa tuloy-tuloy na negatibong feedback dahil senyales ito na hindi gumagana ang agent ayon sa inaasahan. 
 
-**Di-tuwirang Feedback ng User:** Nagbibigay ng di-tuwirang feedback ang mga kilos ng user kahit walang tahasang rating. Maaaring kabilang dito ang agarang pagbabago ng pagkakabuo ng tanong, paulit-ulit na query o pag-click sa button na muling sumubok. Halimbawa, kung mapansin mong paulit-ulit na itinatanong ng mga user ang parehong tanong, palatandaan ito na hindi gumagana ang agent ayon sa inaasahan.
+**Di-tuwirang Feedback ng User:** Nagbibigay ng di-tuwirang feedback ang gawi ng mga user kahit walang tahasang rating. Maaaring kabilang dito ang agarang pagbabago ng pagkakatanong, paulit-ulit na mga tanong, o pag-click sa button na retry. Halimbawa, kung paulit-ulit na itinatanong ng mga user ang iisang tanong, senyales ito na hindi gumagana ang agent ayon sa inaasahan.
 
-**Katumpakan:** Gaano kadalas gumagawa ang agent ng tama o kanais-nais na mga output? Nag-iiba ang mga depinisyon ng katumpakan (hal., kawastuhan sa paglutas ng problema, katumpakan sa pagkuha ng impormasyon, kasiyahan ng user). Ang unang hakbang ay tukuyin kung ano ang maituturing na tagumpay para sa iyong agent. Maaari mong subaybayan ang katumpakan sa pamamagitan ng mga awtomatikong pagsusuri, mga marka ng pagsusuri, o mga label ng pagkumpleto ng gawain. Halimbawa, markahan ang mga trace bilang "nagtagumpay" o "pumalya". 
+**Katumpakan:** Gaano kadalas gumagawa ang agent ng tama o kanais-nais na mga output? Nag-iiba ang mga kahulugan ng katumpakan (hal., kawastuhan sa paglutas ng problema, katumpakan sa pagkuha ng impormasyon, kasiyahan ng user). Ang unang hakbang ay tukuyin kung ano ang maituturing na tagumpay para sa iyong agent. Masusubaybayan mo ang katumpakan sa pamamagitan ng mga awtomatikong pagsusuri, score ng pagsusuri, o mga label ng pagkumpleto ng gawain. Halimbawa, markahan ang mga trace bilang “nagtagumpay” o “nabigo.” 
 
-**Mga Sukatan ng Awtomatikong Pagsusuri:** Maaari ka ring mag-set up ng mga awtomatikong pagsusuri. Halimbawa, maaari kang gumamit ng LLM upang markahan ang output ng agent, gaya ng kung nakatutulong, tumpak, o hindi ito. Mayroon ding ilang open source na library na tumutulong sa pagmamarka ng iba’t ibang aspekto ng agent. Halimbawa, ang [RAGAS](https://docs.ragas.io/) para sa mga RAG agent o ang [LLM Guard](https://github.com/protectai/llm-guard) upang matukoy ang mapaminsalang pananalita o prompt injection. 
+**Mga Awtomatikong Metric sa Pagsusuri:** Maaari ka ring mag-set up ng mga awtomatikong pagsusuri. Halimbawa, maaari kang gumamit ng LLM para bigyan ng score ang output ng agent, gaya ng kung kapaki-pakinabang at tumpak ito o hindi. Mayroon ding ilang open-source na library na tumutulong magbigay ng score sa iba’t ibang aspekto ng agent. Hal., [RAGAS](https://docs.ragas.io/) para sa mga RAG agent o [LLM Guard](https://github.com/protectai/llm-guard) para tumukoy ng mapaminsalang wika o prompt injection. 
 
-Sa praktika, nagbibigay ang pagsasama-sama ng mga sukatan na ito ng pinakamahusay na saklaw sa kalagayan ng isang AI agent. Sa [halimbawang notebook](./code_samples/10-expense_claim-demo.ipynb) sa kabanatang ito, ipapakita namin sa iyo kung ano ang hitsura ng mga sukatan na ito sa mga totoong halimbawa, pero aalamin muna natin ang karaniwang daloy ng pagsusuri.
+Sa aktuwal na paggamit, pinakamalawak ang nasasaklaw kapag pinagsama ang mga metric na ito para masuri ang kalagayan ng AI agent. Sa [halimbawang notebook](./code_samples/10-expense_claim-demo.ipynb)sa kabanatang ito, ipapakita namin kung ano ang hitsura ng mga metric na ito sa mga totoong halimbawa. Pero una, aalamin natin ang karaniwang workflow ng pagsusuri.
 
 ## Lagyan ng Instrumentation ang Iyong Agent
 
-Para makakalap ng data ng tracing, kakailanganin mong lagyan ng instrumentation ang iyong code. Layunin nitong lagyan ng instrumentation ang code ng agent upang makapaglabas ito ng mga trace at sukatan na makukuha, mapoproseso, at mailalarawan ng isang plataporma ng pagmamasid.
+Para makakalap ng tracing data, kailangan mong lagyan ng instrumentation ang iyong code. Layunin nitong maglabas ang code ng agent ng mga trace at metric na maaaring makuha, maproseso, at mailarawan ng isang observability platform.
 
-**OpenTelemetry (OTel):** Naging pamantayan sa industriya para sa pagmamasid sa LLM ang [OpenTelemetry](https://opentelemetry.io/). Nagbibigay ito ng hanay ng mga API, SDK, at tool para sa pagbuo, pagkolekta, at pag-export ng data ng telemetry. 
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) ay naging pamantayan sa industriya para sa observability ng LLM. Nagbibigay ito ng hanay ng mga API, SDK, at tool para gumawa, mangalap, at mag-export ng telemetry data. 
 
-Maraming library para sa instrumentation ang bumabalot sa mga umiiral na framework ng agent at nagpapadali sa pag-export ng mga span ng OpenTelemetry papunta sa isang tool sa pagmamasid. May native na integrasyon sa OpenTelemetry ang Microsoft Agent Framework. Nasa ibaba ang halimbawa ng paglalagay ng instrumentation sa isang MAF agent:
+Maraming instrumentation library ang bumabalot sa mga kasalukuyang agent framework at nagpapadali sa pag-export ng mga OpenTelemetry span papunta sa isang observability tool. Likas na isinasama ng Microsoft Agent Framework ang OpenTelemetry. Nasa ibaba ang isang halimbawa ng paglalagay ng instrumentation sa isang MAF agent:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -79,9 +79,9 @@ with tracer.start_as_current_span("agent_run"):
     pass
 ```
 
-Ipapakita ng [halimbawang notebook](./code_samples/10-expense_claim-demo.ipynb) sa kabanatang ito kung paano lagyan ng instrumentation ang iyong MAF agent.
+Ang [halimbawang notebook](./code_samples/10-expense_claim-demo.ipynb) sa kabanatang ito ay magpapakita kung paano lagyan ng instrumentation ang iyong MAF agent.
 
-**Manu-manong Paglikha ng Span:** Bagama't nagbibigay ng magandang panimulang batayan ang mga library para sa instrumentation, madalas may mga pagkakataong kailangan ng mas detalyado o custom na impormasyon. Maaari kang manu-manong gumawa ng mga span upang magdagdag ng custom na lohika ng aplikasyon. Higit sa lahat, mapapayaman ng mga ito ang mga awtomatiko o manu-manong ginawang span gamit ang mga custom na attribute (na kilala rin bilang mga tag o metadata). Maaaring kabilang sa mga attribute na ito ang data na partikular sa negosyo, mga intermediate na pagkalkula, o anumang kontekstong maaaring makatulong sa pag-debug o pagsusuri, gaya ng `user_id`, `session_id`, o `model_version`.
+**Manu-manong Paglikha ng Span:** Bagama’t nagbibigay ng magandang panimulang batayan ang mga instrumentation library, madalas may mga pagkakataong kailangan ng mas detalyado o iniangkop na impormasyon. Maaari kang manu-manong gumawa ng mga span para magdagdag ng iniangkop na lohika ng application. Higit sa lahat, maaari nilang dagdagan ng mga iniangkop na attribute ang mga span na awtomatiko o manu-manong ginawa (na kilala rin bilang mga tag o metadata). Maaaring kabilang sa mga attribute na ito ang data na partikular sa negosyo, mga intermediate computation, o anumang kontekstong makatutulong sa pag-debug o pagsusuri, gaya ng `user_id`, `session_id`, o `model_version`.
 
 Halimbawa ng manu-manong paggawa ng mga trace at span gamit ang [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
@@ -95,79 +95,91 @@ span = langfuse.start_span(name="my-span")
 span.end()
 ```
 
-## Pagsusuri sa Agent
+## Pagsusuri ng Agent
 
-Nagbibigay sa atin ng mga sukatan ang pagmamasid, ngunit ang pagsusuri ang proseso ng pag-aanalisa sa data na iyon (at pagsasagawa ng mga pagsubok) upang matukoy kung gaano kahusay ang performance ng isang AI agent at kung paano ito mapahuhusay. Sa madaling salita, kapag mayroon ka na ng mga trace at sukatan, paano mo gagamitin ang mga ito upang hatulan ang agent at magpasya? 
+Nagbibigay sa atin ng mga metric ang observability, ngunit ang pagsusuri ay proseso ng pag-aanalisa sa data na iyon (at pagsasagawa ng mga pagsubok) upang matukoy kung gaano kahusay ang performance ng AI agent at kung paano ito mapapahusay. Sa madaling salita, kapag mayroon ka na ng mga trace at metric, paano mo gagamitin ang mga ito para husgahan ang agent at magpasya? 
 
-Mahalaga ang regular na pagsusuri dahil madalas na hindi tiyak ang kilos ng mga AI agent at maaari silang magbago (dahil sa mga update o pagbabago sa pag-uugali ng modelo)—kung walang pagsusuri, hindi mo malalaman kung mahusay nga bang ginagawa ng iyong “matalinong agent” ang trabaho nito o kung bumaba ang performance nito.
+Mahalaga ang regular na pagsusuri dahil kadalasang hindi deterministiko ang mga AI agent at maaaring magbago ang mga ito (dahil sa mga update o pagbabago sa gawi ng modelo) — kung walang pagsusuri, hindi mo malalaman kung mahusay nga bang ginagawa ng iyong “matalinong agent” ang trabaho nito o kung bumaba ang performance nito.
 
-May dalawang kategorya ng pagsusuri para sa mga AI agent: **online na pagsusuri** at **offline na pagsusuri**. Parehong mahalaga ang mga ito at pinupunan nila ang isa’t isa. Karaniwan kaming nagsisimula sa offline na pagsusuri dahil ito ang pinakamababang kinakailangang hakbang bago mag-deploy ng anumang agent.
+May dalawang kategorya ng pagsusuri para sa mga AI agent: **online na pagsusuri** at **offline na pagsusuri**. Parehong mahalaga ang mga ito at kapwa nakatutulong. Karaniwan kaming nagsisimula sa offline na pagsusuri dahil ito ang pinakamababang kailangang hakbang bago mag-deploy ng anumang agent.
 
 ### Offline na Pagsusuri
 
-![Mga item ng dataset sa Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Mga item sa dataset sa Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Kabilang dito ang pagsusuri sa agent sa isang kontroladong kapaligiran, karaniwang gamit ang mga dataset ng pagsubok sa halip na mga live na query ng user. Gumagamit ka ng mga piniling dataset kung saan alam mo kung ano ang inaasahang output o tamang pag-uugali, at pagkatapos ay pinatatakbo mo ang agent sa mga iyon. 
+Kabilang dito ang pagsusuri sa agent sa isang kontroladong kapaligiran, karaniwan gamit ang mga test dataset sa halip na mga totoong tanong ng user. Gumagamit ka ng mga piniling dataset kung saan alam mo ang inaasahang output o tamang gawi, at pagkatapos ay pinapatakbo roon ang agent mo. 
 
-Halimbawa, kung bumuo ka ng agent para sa mga suliraning matematikal na inilalahad sa salita, maaari kang magkaroon ng [dataset ng pagsubok](https://huggingface.co/datasets/openai/gsm8k) na may 100 suliraning alam na ang mga sagot. Madalas isinasagawa ang offline na pagsusuri habang nagde-develop (at maaari itong maging bahagi ng mga pipeline ng CI/CD) upang tingnan ang mga pagpapahusay o maiwasan ang pagbabalik ng mga dati nang problema. Ang pakinabang nito ay **nauulit ito at makakakuha ka ng malinaw na mga sukatan ng katumpakan dahil mayroon kang ground truth**. Maaari mo ring gayahin ang mga query ng user at sukatin ang mga tugon ng agent batay sa mga huwarang sagot o gumamit ng mga awtomatikong sukatan gaya ng inilarawan sa itaas. 
+Halimbawa, kung gumawa ka ng agent para sa mga word problem sa matematika, maaari kang magkaroon ng [test dataset](https://huggingface.co/datasets/openai/gsm8k) na may 100 problemang alam ang mga sagot. Madalas isinasagawa ang offline na pagsusuri habang ginagawa ang agent (at maaari itong maging bahagi ng mga/CI/CD pipeline) para suriin ang mga pagpapabuti o maiwasan ang pag-urong ng performance. Ang pakinabang nito ay **nauulit ito at nakakakuha ka ng malinaw na mga metric ng katumpakan dahil alam mo ang tamang sagot**. Maaari ka ring gumaya ng mga tanong ng user at sukatin ang mga sagot ng agent batay sa mga mainam na sagot, o gumamit ng mga awtomatikong metric gaya ng mga inilarawan sa itaas. 
 
-Ang pangunahing hamon sa offline na pagsusuri ay tiyaking komprehensibo at nananatiling napapanahon ang iyong dataset ng pagsubok—maaaring mahusay ang performance ng agent sa isang nakapirming set ng pagsubok ngunit makatagpo ito ng ibang-ibang mga query sa produksyon. Kaya dapat mong panatilihing napapanahon ang mga set ng pagsubok gamit ang mga bagong edge case at halimbawang sumasalamin sa mga sitwasyon sa totoong mundo​. Kapaki-pakinabang ang pagsasama ng maliliit na kasong “smoke test” at mas malalaking set ng pagsusuri: maliliit na set para sa mabilisang pagsusuri at mas malalaking set para sa mas malawak na mga sukatan ng performance​.
+Ang pangunahing hamon sa offline na pagsusuri ay tiyaking komprehensibo at nananatiling angkop ang iyong test dataset—maaaring mahusay ang performance ng agent sa isang nakapirming test set, pero makatagpo ito ng ibang-ibang mga tanong sa produksyon. Kaya dapat mong panatilihing updated ang mga test set gamit ang mga bagong edge case at halimbawang sumasalamin sa mga totoong sitwasyon. Kapaki-pakinabang ang pagsasama ng maliliit na “smoke test” case at mas malalaking evaluation set: maliliit na set para sa mabilis na pagsusuri at malalaking set para sa mas malawak na mga metric ng performance.
 
 ### Online na Pagsusuri 
 
-![Pangkalahatang-ideya ng mga sukatan ng pagmamasid](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Pangkalahatang-ideya ng mga metric ng observability](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Tumutukoy ito sa pagsusuri sa agent sa isang live at totoong kapaligiran, ibig sabihin, habang aktuwal itong ginagamit sa produksyon. Kabilang sa online na pagsusuri ang pagsubaybay sa performance ng agent sa mga totoong interaksiyon ng user at patuloy na pagsusuri sa mga kinalabasan. 
+Tumutukoy ito sa pagsusuri sa agent sa isang aktuwal at totoong kapaligiran, ibig sabihin, habang ginagamit ito sa produksyon. Kabilang sa online na pagsusuri ang pagsubaybay sa performance ng agent sa mga tunay na pakikipag-ugnayan sa user at tuloy-tuloy na pagsusuri sa mga resulta. 
 
-Halimbawa, maaari mong subaybayan ang mga rate ng tagumpay, mga marka ng kasiyahan ng user, o iba pang sukatan sa live na trapiko. Ang pakinabang ng online na pagsusuri ay **nasasaklaw nito ang mga bagay na maaaring hindi mo inaasahan sa isang kapaligiran ng laboratoryo**—maaari mong obserbahan ang paglihis ng modelo sa paglipas ng panahon (kung bumababa ang bisa ng agent habang nagbabago ang mga padron ng input) at matukoy ang mga hindi inaasahang query o sitwasyong wala sa iyong data ng pagsubok​. Nagbibigay ito ng tunay na larawan ng pag-uugali ng agent sa aktuwal na paggamit. 
+Halimbawa, maaari mong subaybayan ang mga rate ng tagumpay, score ng kasiyahan ng user, o iba pang metric sa aktuwal na traffic. Ang bentahe ng online na pagsusuri ay **nasasaklaw nito ang mga bagay na maaaring hindi mo naisip sa isang kontroladong kapaligiran** — maaari mong makita ang pagbabago ng gawi ng modelo sa paglipas ng panahon (kung bumababa ang pagiging epektibo ng agent habang nagbabago ang mga pattern ng input) at matukoy ang mga hindi inaasahang tanong o sitwasyong wala sa iyong test data. Nagbibigay ito ng tunay na larawan kung paano kumikilos ang agent sa aktuwal na paggamit. 
 
-Madalas kabilang sa online na pagsusuri ang pagkolekta ng di-tuwiran at tahasang feedback ng user, gaya ng napag-usapan, at posibleng pagpapatakbo ng mga shadow test o A/B test (kung saan sabay na tumatakbo ang bagong bersyon ng agent upang ihambing ito sa luma). Ang hamon ay maaaring maging mahirap kumuha ng maaasahang mga label o marka para sa mga live na interaksiyon—maaaring umasa ka sa feedback ng user o sa mga sukatan sa susunod na yugto (gaya ng kung nag-click ba ang user sa resulta). 
+Madalas kasama sa online na pagsusuri ang pangangalap ng di-tuwiran at tahasang feedback ng user, gaya ng nabanggit, at posibleng pagpapatakbo ng mga shadow test o/A/B test (kung saan sabay na tumatakbo ang bagong bersyon ng agent para maikumpara sa luma). Ang hamon ay maaaring mahirap makakuha ng maaasahang label o score para sa mga aktuwal na pakikipag-ugnayan—maaaring umasa ka sa feedback ng user o sa mga metric sa kasunod na bahagi ng proseso (gaya ng kung na-click ng user ang resulta). 
 
-### Pagsasama-sama ng dalawa
+### Pagsasama sa Dalawa
 
-Hindi magkabilang panig na hindi maaaring pagsamahin ang online at offline na pagsusuri; lubos nilang pinupunan ang isa’t isa. Magagamit ang mga insight mula sa online na pagsubaybay (hal., mga bagong uri ng query ng user kung saan mahina ang performance ng agent) upang dagdagan at pahusayin ang mga offline na dataset ng pagsubok. Sa kabilang banda, mas may kumpiyansang maide-deploy at masusubaybayan online ang mga agent na mahusay ang performance sa mga offline na pagsubok. 
+Hindi magkasalungat ang online at offline na pagsusuri; lubos na nagpupunan ang mga ito sa isa’t isa. Maaaring gamitin ang mga insight mula sa online na pagsubaybay (hal., mga bagong uri ng tanong ng user na hindi mahusay sagutin ng agent) para dagdagan at pagbutihin ang mga offline na test dataset. Sa kabilang banda, mas may kumpiyansang mai-deploy at masubaybayan online ang mga agent na mahusay sa mga offline na pagsusuri. 
 
 Sa katunayan, maraming team ang gumagamit ng ganitong siklo: 
 
-_suriin offline -> i-deploy -> subaybayan online -> mangolekta ng mga bagong kaso ng pagkabigo -> idagdag sa offline na dataset -> pinuhin ang agent -> ulitin_.
+_magsuri offline -> mag-deploy -> magsubaybay online -> mangalap ng mga bagong kaso ng pagkabigo -> idagdag sa offline na dataset -> pinuhin ang agent -> ulitin_.
 
-## Mga Karaniwang Isyu
+## Mga Karaniwang Problema
 
-Habang nagde-deploy ka ng mga AI agent sa produksyon, maaari kang makaranas ng iba’t ibang hamon. Narito ang ilang karaniwang isyu at ang mga posibleng solusyon sa mga ito:
+Habang nagde-deploy ka ng mga AI agent sa produksyon, maaari kang makaranas ng iba’t ibang hamon. Narito ang ilang karaniwang problema at mga posibleng solusyon:
 
-| **Isyu**    | **Posibleng Solusyon**   |
+| **Problema**    | **Posibleng Solusyon**   |
 | ------------- | ------------------ |
-| Hindi tuloy-tuloy ang pagsasagawa ng mga gawain ng AI Agent | - Pahusayin ang prompt na ibinigay sa AI Agent; linawin ang mga layunin.<br>- Tukuyin kung saan makatutulong ang paghahati-hati ng mga gawain sa mga subtask at pagpapagawa ng mga ito sa maraming agent. |
-| Paulit-ulit na napupunta sa mga loop ang AI Agent  | - Tiyaking malinaw ang mga tuntunin at kundisyon sa pagtatapos upang malaman ng Agent kung kailan ihihinto ang proseso.<br>- Para sa mga kumplikadong gawaing nangangailangan ng pangangatwiran at pagpaplano, gumamit ng mas malaking modelong dalubhasa sa mga gawaing pangangatwiran. |
-| Hindi mahusay ang performance ng mga tawag sa tool ng AI Agent   | - Subukan at patunayan ang output ng tool sa labas ng sistema ng agent.<br>- Pahusayin ang mga tinukoy na parameter, prompt, at pangalan ng mga tool.  |
-| Hindi tuloy-tuloy ang performance ng sistemang Multi-Agent | - Pahusayin ang mga prompt na ibinigay sa bawat agent upang matiyak na tiyak ang mga ito at naiiba sa isa’t isa.<br>- Bumuo ng sistemang may herarkiya gamit ang isang agent na "nag-ruruta" o kumokontrol upang matukoy kung aling agent ang tama. |
+| Hindi palaging pare-pareho ang pagsasagawa ng mga gawain ng AI Agent | - Pinuhin ang prompt na ibinigay sa AI Agent; linawin ang mga layunin.<br>- Tukuyin kung makatutulong ang paghahati ng mga gawain sa mas maliliit na gawain at pagpapagawa ng mga ito sa maraming agent. |
+| Paulit-ulit na umiikot ang AI Agent  | - Tiyaking malinaw ang mga kundisyon at tuntunin sa pagtatapos para malaman ng Agent kung kailan ihihinto ang proseso.<br>- Para sa mga komplikadong gawaing nangangailangan ng pangangatwiran at pagpaplano, gumamit ng mas malaking modelong espesyalisado sa mga gawaing ito. |
+| Hindi mahusay ang pagtawag ng AI Agent sa mga tool   | - Subukan at patunayan ang output ng tool sa labas ng sistema ng agent.<br>- Pinuhin ang mga tinukoy na parameter, prompt, at pangalan ng mga tool.  |
+| Hindi palaging pare-pareho ang performance ng multi-agent system | - Pinuhin ang mga prompt na ibinigay sa bawat agent para matiyak na tiyak ang mga ito at naiiba sa isa’t isa.<br>- Gumawa ng sistemang may herarkiya gamit ang isang “routing” o controller agent para matukoy kung aling agent ang naaangkop. |
 
-Mas mabisang matutukoy ang marami sa mga isyung ito kapag may pagmamasid. Tinutulungan tayo ng mga trace at sukatan na tinalakay kanina na matukoy kung saang bahagi mismo ng workflow ng agent nagkakaroon ng mga problema, kaya mas episyente ang pag-debug at pag-optimize.
+Mas epektibong matutukoy ang marami sa mga problemang ito kapag may observability. Tinutulungan ng mga trace at metric na tinalakay natin kanina na matukoy kung saan mismo sa workflow ng agent nagkakaroon ng mga problema, kaya mas episyente ang pag-debug at pag-optimize.
 
 ## Pamamahala sa mga Gastos
 
-Narito ang ilang estratehiya sa pamamahala ng mga gastos sa pag-deploy ng mga AI agent sa produksyon:
+Narito ang ilang estratehiya sa pamamahala sa mga gastos sa pag-deploy ng mga AI agent sa produksyon:
 
-**Paggamit ng Mas Maliliit na Modelo:** Mahusay ang performance ng Small Language Models (SLM) sa ilang partikular na agentic na gamit at malaki ang naitutulong ng mga ito sa pagbawas ng gastos. Gaya ng nabanggit kanina, ang pagbuo ng sistema ng pagsusuri para matukoy at maikumpara ang performance kumpara sa mas malalaking modelo ang pinakamahusay na paraan para malaman kung gaano kahusay ang performance ng isang SLM sa use case mo. Isaalang-alang ang paggamit ng mga SLM para sa mas simpleng gawain tulad ng pag-uuri ng layunin o pagkuha ng mga parameter, habang inilalaan ang mas malalaking modelo para sa masalimuot na pangangatwiran.
+**Paggamit ng Mas Maliliit na Modelo:** Maliliit na Modelo ng Wika (SLM) mahusay na gumanap sa ilang partikular na gamit ng agent at makababawas nang malaki sa mga gastos. Gaya ng nabanggit kanina, ang pagbuo ng sistema ng pagsusuri upang matukoy at maikumpara ang pagganap nito sa mas malalaking modelo ang pinakamainam na paraan para malaman kung gaano kahusay gagana ang isang SLM sa iyong gamit. Pag-isipang gumamit ng mga SLM para sa mas simpleng gawain gaya ng pag-uuri ng intensiyon o pagkuha ng parameter, habang inilalaan ang mas malalaking modelo para sa masalimuot na pangangatwiran.
 
-**Paggamit ng Modelo ng Router:** Ang isang katulad na estratehiya ay ang paggamit ng iba’t ibang modelo at laki ng mga modelo. Maaari kang gumamit ng LLM/SLM o serverless function para iruta ang mga kahilingan batay sa antas ng pagiging kumplikado sa mga modelong pinakaangkop. Makakatulong din ito na mabawasan ang mga gastos habang tinitiyak ang mahusay na performance sa mga tamang gawain. Halimbawa, iruta ang mga simpleng query sa mas maliliit at mas mabilis na modelo, at gumamit lamang ng mamahaling malalaking modelo para sa mga gawaing nangangailangan ng masalimuot na pangangatwiran.
+**Paggamit ng Modelo ng Router:** Ang isang katulad na estratehiya ay ang paggamit ng iba’t ibang modelo at laki. Maaari kang gumamit ng LLM/SLM o serverless function upang iruta ang mga kahilingan batay sa pagiging kumplikado ng mga ito sa mga modelong pinakaangkop. Makakatulong din ito na mabawasan ang mga gastos habang tinitiyak ang mahusay na pagganap sa mga tamang gawain. Halimbawa, iruta ang mga simpleng query sa mas maliliit at mas mabilis na modelo, at gumamit lamang ng mamahaling malalaking modelo para sa masalimuot na mga gawaing nangangailangan ng pangangatwiran.
 
-**Pag-cache ng mga Tugon:** Ang pagtukoy sa mga karaniwang kahilingan at gawain at pagbibigay ng mga tugon bago dumaan ang mga ito sa agentic system mo ay isang mahusay na paraan para mabawasan ang dami ng magkakatulad na kahilingan. Maaari ka ring magpatupad ng daloy para matukoy kung gaano kapareho ang isang kahilingan sa mga naka-cache mong kahilingan gamit ang mas payak na mga modelo ng AI. Malaki ang maitutulong ng estratehiyang ito sa pagbawas ng mga gastos para sa mga madalas itanong o karaniwang workflow.
+**Pag-cache ng mga Tugon:** Ang pagtukoy sa mga karaniwang kahilingan at gawain at pagbibigay ng mga tugon bago dumaan ang mga ito sa iyong agentic system ay isang mahusay na paraan para mabawasan ang dami ng magkakatulad na kahilingan. Maaari ka ring magpatupad ng daloy para matukoy kung gaano kapareho ang isang kahilingan sa mga naka-cache mong kahilingan gamit ang mas batayang mga modelo ng AI. Malaki ang maitutulong ng estratehiyang ito para mabawasan ang mga gastos sa mga madalas itanong o karaniwang workflow.
 
 ## Tingnan natin kung paano ito gumagana sa aktuwal
 
-Para patakbuhin ang [notebook ng pagsusuri ng Foundry](./code_samples/10-python-agent-framework.ipynb), kumpletuhin ang [pag-setup ng kurso](../00-course-setup/README.md#verify-your-setup). Gumagamit ang evaluator nito ng parehong deployment ng modelo at hindi nangangailangan ng panlabas na serbisyo ng telemetry.
+Para patakbuhin ang [notebook ng pagsusuri sa Foundry](./code_samples/10-python-agent-framework.ipynb), kumpletuhin ang [pag-setup ng kurso](../00-course-setup/README.md#verify-your-setup). Parehong deployment ng modelo ang ginagamit ng evaluator nito at hindi ito nangangailangan ng panlabas na serbisyo ng telemetry.
 
-Sa [halimbawang notebook ng seksiyong ito](./code_samples/10-expense_claim-demo.ipynb), makakakita tayo ng mga halimbawa kung paano natin magagamit ang mga tool ng observability para subaybayan at suriin ang ating agent.
+Sa [halimbawang notebook sa seksiyong ito](./code_samples/10-expense_claim-demo.ipynb), makakakita tayo ng mga halimbawa kung paano natin magagamit ang mga tool sa observability upang subaybayan at suriin ang ating agent.
 
 
-### May Iba Pa Bang Tanong Tungkol sa mga AI Agent sa Production?
+### May iba ka pa bang tanong tungkol sa mga AI Agent sa Produksyon?
 
-Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para makipagkita sa iba pang nag-aaral, dumalo sa mga oras ng konsultasyon, at masagot ang mga tanong mo tungkol sa mga AI Agent.
+Sumali sa [Discord ng Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) upang makakilala ng iba pang nag-aaral, dumalo sa mga oras ng konsultasyon, at masagot ang mga tanong mo tungkol sa mga AI Agent.
+
+## Handa na bang ilabas?
+
+Alam mo na ngayon kung paano obserbahan ang isang agent gamit ang mga trace, span, at metric, at kung paano ito suriin offline at online. Pagpapatuloy ng mga ideyang ito ang mga susunod na aralin, kabilang ang Aralin 16 tungkol sa pag-deploy nang maramihan. Para sa hiwalay at kumpletong kursong pinagsasama-sama ang mga kasanayan sa produksyon sa iisang agent, tingnan ang:
+
+**[Pagbuo ng mga AI Agent mula Simula hanggang Produksyon](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** dinisenyo upang sundan nang sunod-sunod, gamit ang iisang halimbawa: isang **agent para sa onboarding ng developer**. Dadalhin nito ang agent na iyon sa buong siklo ng buhay nito:
+
+- **Pagdidisenyo**, at pagkatapos ay **pagbuo** gamit ang Microsoft Agent Framework.
+- **Pagsusuri** sa Microsoft Foundry, gamit ang mga ideya tungkol sa offline at online na pagsusuri mula sa araling ito.
+- **Pag-deploy** bilang naka-host na agent at paghahanda rito para sa produksyon: pamamahala, memorya, toolbox gamit ang MCP, at A2A.
+
+Ipinapakilala ng kursong ito ang mga konsepto sa produksyon sa iba’t ibang aralin, samantalang pinagsasama-sama ng Zero To Production ang mga ito sa isang kumpletong paglalakbay gamit ang iisang agent.
 
 ## Nakaraang Aralin
 
-[Pattern ng Disenyo ng Metacognition](../09-metacognition/README.md)
+[Disenyo ng Pattern ng Metacognition](../09-metacognition/README.md)
 
 ## Susunod na Aralin
 
