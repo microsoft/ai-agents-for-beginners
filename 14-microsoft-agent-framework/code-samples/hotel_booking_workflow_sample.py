@@ -142,7 +142,9 @@ def no_availability_condition(message: Any) -> bool:
 
     try:
         result = BookingCheckResult.model_validate_json(message.agent_response.text)
-        print(f"❌ No availability for {result.destination}")
+        # Both conditions run for every message, so only report a real "no rooms" result.
+        if not result.has_availability:
+            print(f"❌ No availability for {result.destination}")
         return not result.has_availability
     except Exception as e:
         print(f"⚠️  Error parsing availability result: {e}")

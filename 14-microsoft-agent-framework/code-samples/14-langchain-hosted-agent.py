@@ -16,7 +16,7 @@ threading in a single API surface.
 Prerequisites
 -------------
 - An Azure subscription and a Microsoft Foundry project.
-- A deployed chat model that supports the Responses API (e.g. gpt-5-mini or gpt-5-nano).
+- A deployed chat model that supports the Responses API (e.g. gpt-5-mini or gpt-6-luna).
 - Python 3.10+ and the Azure CLI signed in (`az login`).
 - Install the hosting extra:
       pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
