@@ -10,6 +10,11 @@
     plus the first error for any failure. Results are also written to results.json
     in the output directory.
 
+    Execution requires -TrustSelectedNotebooks and either -Filter, -Only, or -All.
+    Review the runner and every selected notebook before acknowledging trust.
+    Notebooks run with your filesystem, environment, and signed-in Azure access.
+    This acknowledgment is not a sandbox and does not make untrusted code safe.
+
     Requirements:
       - Python 3.12+ with the course requirements installed (pip install -r requirements.txt)
         plus nbconvert + ipykernel:  python -m pip install nbconvert ipykernel
@@ -30,7 +35,15 @@
     Also attempt .NET notebooks (requires the .NET Interactive kernel). Off by default.
 
 .PARAMETER List
-    Only list the notebooks that would run; do not execute them.
+    Only list the notebooks that would run; do not start Python or execute them.
+
+.PARAMETER TrustSelectedNotebooks
+    Acknowledge that you reviewed and trust the runner and selected notebooks.
+    Required for execution, including when -Filter or -Only is supplied.
+
+.PARAMETER All
+    Explicitly select all discovered notebooks. Requires -TrustSelectedNotebooks.
+    Cannot be combined with -Filter or -Only.
 
 .PARAMETER Retries
     Number of times to retry a notebook that fails with a *transient* error
@@ -45,13 +58,13 @@
     Default: $env:TEMP\aiab-nbval
 
 .EXAMPLE
-    pwsh scripts/validate-notebooks.ps1
+    pwsh scripts/validate-notebooks.ps1 -List
 
 .EXAMPLE
-    pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+    pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
 .EXAMPLE
-    pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe" -List
+    pwsh scripts/validate-notebooks.ps1 -All -TrustSelectedNotebooks
 #>
 [CmdletBinding()]
 param(
@@ -61,6 +74,8 @@ param(
     [string[]]$Only,
     [switch]$IncludeDotnet,
     [switch]$List,
+    [switch]$TrustSelectedNotebooks,
+    [switch]$All,
     [int]$Retries = 2,
     [int]$RetryDelaySeconds = 20,
     [string]$OutputDir = (Join-Path $env:TEMP 'aiab-nbval')
@@ -85,6 +100,45 @@ function Resolve-Python {
     return $null
 }
 
+if ($All -and ($Filter -or $Only)) {
+    throw "Use either -All or -Filter/-Only, not both."
+}
+
+# Paths to exclude from discovery (not course samples).
+$excludePattern = '\\\.venv\\|[/\\]site-packages[/\\]|\\\.git\\|[/\\]node_modules[/\\]|\\\.agents\\|[/\\]translations[/\\]|[/\\]translated_images[/\\]'
+
+$nbs = @(Get-ChildItem -Path $RepoRoot -Recurse -Filter *.ipynb |
+    Where-Object { $_.FullName -notmatch $excludePattern } |
+    Where-Object { $IncludeDotnet -or ($_.FullName -notmatch 'dotnet|dotNET') } |
+    Sort-Object FullName)
+
+if ($Filter) {
+    $nbs = @($nbs | Where-Object { $_.FullName.Substring($RepoRoot.Length + 1) -like $Filter })
+}
+if ($Only) {
+    $nbs = @($nbs | Where-Object {
+        $rel = $_.FullName.Substring($RepoRoot.Length + 1)
+        @($Only | Where-Object { $rel -like "*$_*" }).Count -gt 0
+    })
+}
+
+Write-Host "Discovered $($nbs.Count) notebook(s) under $RepoRoot"
+if ($List) {
+    $nbs | ForEach-Object { "  " + $_.FullName.Substring($RepoRoot.Length + 1) }
+    exit 0
+}
+
+if (-not $TrustSelectedNotebooks) {
+    throw "Notebook execution is blocked. Review the runner and selected notebooks, then pass -TrustSelectedNotebooks with -Filter, -Only, or -All. Use -List to preview without starting Python."
+}
+if (-not $All -and -not $Filter -and -not $Only) {
+    throw "Select notebooks with -Filter or -Only, or explicitly select -All. Use -List to preview."
+}
+if ($nbs.Count -eq 0) {
+    throw "No notebooks matched the selection. Use -List to check the paths."
+}
+Write-Warning "Executing trusted notebooks with your user privileges, environment, and available Azure credentials. This is not a sandbox."
+
 $py = Resolve-Python -Preferred $Python
 if (-not $py) {
     Write-Error "No working Python found. Pass -Python <path> or set AIAB_PYTHON. Needs Python 3.12+ with nbconvert."
@@ -103,30 +157,6 @@ if ($LASTEXITCODE -ne 0) {
 $envFile = Join-Path $RepoRoot '.env'
 if (-not (Test-Path $envFile) -and -not $env:AZURE_AI_PROJECT_ENDPOINT) {
     Write-Warning "No .env at repo root and AZURE_AI_PROJECT_ENDPOINT is not set. Notebooks that call Azure will fail. See .env.example."
-}
-
-# Paths to exclude from discovery (not course samples).
-$excludePattern = '\\\.venv\\|[/\\]site-packages[/\\]|\\\.git\\|[/\\]node_modules[/\\]|\\\.agents\\|[/\\]translations[/\\]|[/\\]translated_images[/\\]'
-
-$nbs = Get-ChildItem -Path $RepoRoot -Recurse -Filter *.ipynb |
-    Where-Object { $_.FullName -notmatch $excludePattern } |
-    Where-Object { $IncludeDotnet -or ($_.FullName -notmatch 'dotnet|dotNET') } |
-    Sort-Object FullName
-
-if ($Filter) {
-    $nbs = $nbs | Where-Object { $_.FullName.Substring($RepoRoot.Length + 1) -like $Filter }
-}
-if ($Only) {
-    $nbs = $nbs | Where-Object {
-        $rel = $_.FullName.Substring($RepoRoot.Length + 1)
-        @($Only | Where-Object { $rel -like "*$_*" }).Count -gt 0
-    }
-}
-
-Write-Host "Discovered $($nbs.Count) notebook(s) under $RepoRoot"
-if ($List) {
-    $nbs | ForEach-Object { "  " + $_.FullName.Substring($RepoRoot.Length + 1) }
-    exit 0
 }
 
 New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
