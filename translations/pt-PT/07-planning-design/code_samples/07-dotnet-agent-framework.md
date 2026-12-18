@@ -1,18 +1,18 @@
-# 🎯 Padrões de planeamento e conceção com Microsoft Foundry (Responses API) (.NET)
+# 🎯 Planeamento e padrões de conceção com o Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Objetivos de aprendizagem
 
-Este bloco de notas demonstra padrões de planeamento e conceção de nível empresarial para criar agentes inteligentes com o Microsoft Agent Framework em .NET e o Microsoft Foundry (Responses API). Vai aprender a criar agentes capazes de decompor problemas complexos, planear soluções com várias etapas e executar fluxos de trabalho sofisticados com as funcionalidades empresariais do .NET.
+Este bloco de notas demonstra padrões de planeamento e conceção de nível empresarial para criar agentes inteligentes com o Microsoft Agent Framework em .NET e o Microsoft Foundry (Responses API). Irá aprender a criar agentes capazes de decompor problemas complexos, planear soluções com várias etapas e executar fluxos de trabalho sofisticados com as funcionalidades empresariais do .NET.
 
 ## ⚙️ Pré-requisitos e configuração
 
-Os agentes deste exemplo são executados no processo. Chamam a API Responses do projeto para inferência do modelo; não são versões de agentes registadas no Foundry. Os pacotes SDK fixados assinalam alguns tipos de Responses e ferramentas como experimentais; os exemplos ativam explicitamente esses diagnósticos.
+Os agentes deste exemplo são executados no processo. Chamam a Responses API do projeto para inferência do modelo; não são versões de agentes registadas no Foundry. Alguns tipos de Responses e de ferramentas dos pacotes SDK fixados são experimentais; os exemplos ativam explicitamente os diagnósticos correspondentes.
 
 **Ambiente de desenvolvimento:**
-- SDK .NET 10 ou superior
-- Visual Studio com suporte para .NET 10 ou VS Code com a extensão C#
+- SDK do .NET 10 ou superior
+- Visual Studio com suporte para .NET 10 ou VS Code com C# extensão
 - Uma subscrição do Azure com um projeto Microsoft Foundry e uma implementação de modelo compatível com Responses
-- O Azure CLI — inicie sessão com `az login`
+- CLI do Azure — inicie sessão com `az login`
 
 **Dependências necessárias:**
 ```xml
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Executar o código
 
-Esta lição inclui uma implementação de aplicação .NET num único ficheiro. Para a executar:
+Esta lição inclui uma implementação de aplicação .NET de ficheiro único. Para a executar:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -41,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Ou utilize o comando dotnet run:
+Em alternativa, utilize o comando dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementação do código
 
-A implementação completa está disponível em `07-dotnet-agent-framework.cs` e demonstra:
+A implementação completa está disponível em `07-dotnet-agent-framework.cs`, onde são demonstrados:
 
-- Carregamento da configuração do ambiente com DotNetEnv
-- Configuração do cliente Microsoft Foundry e criação de um agente de IA com `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Definição de modelos de dados estruturados (Plan e TravelPlan) com serialização JSON
-- Criação de um agente de IA com saída estruturada utilizando o esquema JSON
-- Execução de pedidos de planeamento com respostas seguras em termos de tipos
+- Carregar a configuração do ambiente com DotNetEnv
+- Configurar o cliente do Microsoft Foundry e criar um agente de IA com `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Definir modelos de dados estruturados (Plan e TravelPlan) com serialização JSON
+- Criar um agente de IA com saída estruturada utilizando um esquema JSON
+- Executar pedidos de planeamento com respostas seguras em termos de tipos
 
-## Conceitos principais
+## Conceitos-chave
 
 ### Planeamento estruturado com modelos seguros em termos de tipos
 
-O agente utiliza classes C# para definir a estrutura dos resultados de planeamento:
+O agente utiliza classes C# para definir a estrutura das saídas de planeamento:
 
 ```csharp
 public class Plan
@@ -83,7 +83,7 @@ public class TravelPlan
 }
 ```
 
-### Esquema JSON para resultados estruturados
+### Esquema JSON para saídas estruturadas
 
 O agente está configurado para devolver respostas que correspondam ao esquema TravelPlan:
 
@@ -109,12 +109,12 @@ ChatClientAgentOptions agentOptions = new()
 
 O planeador recebe as instruções de encaminhamento através de `ChatOptions.Instructions` e utiliza-as para atribuir subtarefas aos agentes listados abaixo.
 
-- FlightBooking: Para reservar voos e fornecer informações sobre voos
-- HotelBooking: Para reservar hotéis e fornecer informações sobre hotéis
-- CarRental: Para reservar automóveis e fornecer informações sobre aluguer de automóveis
-- ActivitiesBooking: Para reservar atividades e fornecer informações sobre atividades
-- DestinationInfo: Para fornecer informações sobre destinos
-- DefaultAgent: Para tratar pedidos gerais
+- FlightBooking: para reservar voos e fornecer informações sobre voos
+- HotelBooking: para reservar hotéis e fornecer informações sobre hotéis
+- CarRental: para reservar automóveis e fornecer informações sobre aluguer de automóveis
+- ActivitiesBooking: para reservar atividades e fornecer informações sobre atividades
+- DestinationInfo: para fornecer informações sobre destinos
+- DefaultAgent: para tratar pedidos gerais
 
 ## Resultado esperado
 
