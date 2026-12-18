@@ -2,43 +2,43 @@
 
 > _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-# Ustvarjanje zaupanja vrednih agentov umetne inteligence
+# Izdelava zaupanja vrednih agentov umetne inteligence
 
 ## Uvod
 
 V tej lekciji bomo obravnavali:
 
-- Kako ustvariti in uvesti varne in učinkovite agente umetne inteligence
+- Kako izdelati in uvesti varne in učinkovite agente umetne inteligence
 - Pomembne varnostne vidike pri razvoju agentov umetne inteligence.
-- Kako pri razvoju agentov umetne inteligence ohraniti zasebnost podatkov in uporabnikov.
+- Kako zaščititi zasebnost podatkov in uporabnikov pri razvoju agentov umetne inteligence.
 
 ## Cilji učenja
 
-Po zaključku te lekcije boste znali:
+Po koncu te lekcije boste znali:
 
 - Prepoznati in ublažiti tveganja pri ustvarjanju agentov umetne inteligence.
-- Uvesti varnostne ukrepe za zagotovitev ustreznega upravljanja podatkov in dostopa.
-- Ustvariti agente umetne inteligence, ki ohranjajo zasebnost podatkov in zagotavljajo kakovostno uporabniško izkušnjo.
+- Izvesti varnostne ukrepe za ustrezno upravljanje podatkov in dostopa.
+- Ustvariti agente umetne inteligence, ki varujejo zasebnost podatkov in zagotavljajo kakovostno uporabniško izkušnjo.
 
 ## Varnost
 
-Najprej si oglejmo ustvarjanje varnih agentnih aplikacij. Varnost pomeni, da agent umetne inteligence deluje v skladu z načrtom. Kot ustvarjalci agentnih aplikacij imamo na voljo metode in orodja za čim večjo varnost:
+Najprej si oglejmo, kako izdelati varne agentne aplikacije. Varnost pomeni, da agent umetne inteligence deluje tako, kot je zasnovan. Kot razvijalci agentnih aplikacij lahko varnost čim bolj povečamo z naslednjimi metodami in orodji:
 
-### Ustvarjanje ogrodja sistemskega sporočila
+### Izdelava ogrodja sistemskih sporočil
 
-Če ste že kdaj ustvarili aplikacijo umetne inteligence z uporabo velikih jezikovnih modelov (LLM), veste, kako pomembno je zasnovati robusten sistemski poziv oziroma sistemsko sporočilo. Ti pozivi določajo metapravila, navodila in smernice za interakcijo LLM z uporabnikom in podatki.
+Če ste že kdaj ustvarili aplikacijo umetne inteligence z uporabo velikih jezikovnih modelov (LLMs), veste, kako pomembno je zasnovati robusten sistemski poziv ali sistemsko sporočilo. Ti pozivi določajo metapravila, navodila in smernice za interakcijo jezikovnega modela LLM z uporabnikom in podatki.
 
-Pri agentih umetne inteligence je sistemski poziv še pomembnejši, saj bodo za izvedbo zanje zasnovanih nalog potrebovali zelo natančna navodila.
+Pri agentih umetne inteligence je sistemski poziv še pomembnejši, saj potrebujejo zelo natančna navodila za izvajanje nalog, ki smo jim jih namenili.
 
-Za ustvarjanje sistemskih pozivov, ki jih je mogoče razširiti, lahko uporabimo ogrodje sistemskega sporočila za ustvarjanje enega ali več agentov v naši aplikaciji:
+Za pripravo sistemskih pozivov, ki jih je mogoče preprosto prilagajati, lahko uporabimo ogrodje sistemskih sporočil za izdelavo enega ali več agentov v naši aplikaciji:
 
-![Ustvarjanje ogrodja sistemskega sporočila](../../../translated_images/sl/system-message-framework.3a97368c92d11d68.webp)
+![Izdelava ogrodja sistemskih sporočil](../../../translated_images/sl/system-message-framework.3a97368c92d11d68.webp)
 
 #### 1. korak: Ustvarite meta sistemsko sporočilo 
 
-Metapoziv bo LLM uporabil za ustvarjanje sistemskih pozivov za agente, ki jih ustvarimo. Zasnovali ga bomo kot predlogo, da bomo lahko po potrebi učinkovito ustvarili več agentov.
+Metapoziv bo jezikovni model LLM uporabil za ustvarjanje sistemskih pozivov za agente, ki jih izdelamo. Zasnovan je kot predloga, da lahko po potrebi učinkovito ustvarimo več agentov.
 
-Tukaj je primer meta sistemskega sporočila, ki bi ga posredovali LLM:
+Tukaj je primer meta sistemskega sporočila, ki bi ga posredovali jezikovnemu modelu LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -49,7 +49,7 @@ To create the system prompt, be descriptive as possible and provide a structure 
 
 #### 2. korak: Ustvarite osnovni poziv
 
-Naslednji korak je ustvariti osnovni poziv, ki opiše agenta umetne inteligence. Vključiti morate vlogo agenta, naloge, ki jih bo opravljal, in vse druge odgovornosti agenta.
+Naslednji korak je priprava osnovnega poziva, ki opiše agenta umetne inteligence. Vključite vlogo agenta, naloge, ki jih bo opravljal, in morebitne druge odgovornosti.
 
 Tukaj je primer:
 
@@ -57,11 +57,11 @@ Tukaj je primer:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### 3. korak: Posredujte LLM osnovno sistemsko sporočilo
+#### 3. korak: Posredujte jezikovnemu modelu LLM osnovno sistemsko sporočilo
 
-Zdaj lahko to sistemsko sporočilo optimiziramo tako, da meta sistemsko sporočilo uporabimo kot sistemsko sporočilo in dodamo naše osnovno sistemsko sporočilo.
+Zdaj lahko to sistemsko sporočilo optimiziramo tako, da kot sistemsko sporočilo posredujemo meta sistemsko sporočilo in naše osnovno sistemsko sporočilo.
 
-Tako bomo ustvarili sistemsko sporočilo, ki bo bolje zasnovano za usmerjanje naših agentov umetne inteligence:
+Tako bomo dobili sistemsko sporočilo, ki bo bolje usmerjalo naše agente umetne inteligence:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -115,51 +115,51 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 #### 4. korak: Ponavljajte in izboljšujte
 
-Prednost tega ogrodja sistemskega sporočila je, da omogoča lažje ustvarjanje sistemskih sporočil za več agentov ter njihovo sprotno izboljševanje. Redko se zgodi, da sistemsko sporočilo že prvič ustreza vsem vašim potrebam. Z majhnimi prilagoditvami in izboljšavami osnovnega sistemskega sporočila ter njegovo ponovno obdelavo v sistemu boste lahko primerjali in ovrednotili rezultate.
+Prednost tega ogrodja sistemskih sporočil je, da omogoča lažje prilagajanje njihovega ustvarjanja za več agentov in tudi postopno izboljševanje sistemskih sporočil. Redko se zgodi, da sistemsko sporočilo že prvič deluje za celoten primer uporabe. Z majhnimi prilagoditvami in izboljšavami osnovnega sistemskega sporočila ter njegovim ponovnim zagonom v sistemu lahko primerjate in ocenjujete rezultate.
 
 ## Razumevanje groženj
 
-Za ustvarjanje zaupanja vrednih agentov umetne inteligence je pomembno razumeti in ublažiti tveganja ter grožnje, ki jim je vaš agent izpostavljen. Oglejmo si le nekaj različnih groženj agentom umetne inteligence in načine, kako se nanje bolje pripraviti.
+Za izdelavo zaupanja vrednih agentov umetne inteligence je pomembno razumeti in ublažiti tveganja ter grožnje, ki jim je izpostavljen vaš agent. Oglejmo si le nekaj različnih groženj agentom umetne inteligence in načine, kako se lahko nanje bolje pripravite.
 
 ![Razumevanje groženj](../../../translated_images/sl/understanding-threats.89edeada8a97fc0f.webp)
 
 ### Naloge in navodila
 
-**Opis:** Napadalci poskušajo spremeniti navodila ali cilje agenta umetne inteligence s pozivanjem ali spreminjanjem vhodnih podatkov.
+**Opis:** Napadalci poskušajo s pozivi ali manipulacijo vhodnih podatkov spremeniti navodila ali cilje agenta umetne inteligence.
 
-**Ublažitev**: Izvedite preverjanja veljavnosti in uporabite filtre za vhodne podatke, da zaznate morebitne nevarne pozive, preden jih obdela agent umetne inteligence. Ker ti napadi običajno zahtevajo pogosto interakcijo z agentom, jih lahko preprečite tudi tako, da omejite število obratov v pogovoru.
+**Ublažitev**: Pred obdelavo agenta umetne inteligence izvedite preverjanja veljavnosti in filtriranje vhodnih podatkov, da zaznate morebitne nevarne pozive. Ker ti napadi običajno zahtevajo pogosto interakcijo z agentom, jih lahko preprečite tudi tako, da omejite število izmenjav v pogovoru.
 
 ### Dostop do kritičnih sistemov
 
-**Opis**: Če ima agent umetne inteligence dostop do sistemov in storitev, ki hranijo občutljive podatke, lahko napadalci ogrozijo komunikacijo med agentom in temi storitvami. To so lahko neposredni napadi ali posredni poskusi pridobivanja informacij o teh sistemih prek agenta.
+**Opis**: Če ima agent umetne inteligence dostop do sistemov in storitev, v katerih so shranjeni občutljivi podatki, lahko napadalci ogrozijo komunikacijo med agentom in temi storitvami. Napadi so lahko neposredni ali pa gre za posredne poskuse pridobivanja informacij o teh sistemih prek agenta.
 
-**Ublažitev**: Agentom umetne inteligence je treba omogočiti dostop do sistemov samo, kadar ga potrebujejo, da preprečimo tovrstne napade. Zavarovana mora biti tudi komunikacija med agentom in sistemom. Dodatno lahko te podatke zaščitimo z uvedbo preverjanja pristnosti in nadzora dostopa.
+**Ublažitev**: Da preprečite tovrstne napade, naj imajo agenti umetne inteligence dostop do sistemov le, kadar ga potrebujejo. Tudi komunikacija med agentom in sistemom mora biti varna. Za zaščito teh informacij lahko uvedete tudi preverjanje pristnosti in nadzor dostopa.
 
 ### Preobremenitev virov in storitev
 
-**Opis:** Agenti umetne inteligence lahko za dokončanje nalog dostopajo do različnih orodij in storitev. Napadalci lahko to zmožnost izkoristijo za napad na te storitve tako, da prek agenta umetne inteligence pošljejo veliko število zahtev, kar lahko povzroči izpade sistema ali visoke stroške.
+**Opis:** Agenti umetne inteligence lahko za dokončanje nalog dostopajo do različnih orodij in storitev. Napadalci lahko to zmožnost izkoristijo za napad na te storitve tako, da prek agenta umetne inteligence pošljejo veliko število zahtev, kar lahko povzroči odpovedi sistema ali visoke stroške.
 
-**Ublažitev:** Uvedite pravilnike, ki omejujejo število zahtev, ki jih lahko agent umetne inteligence pošlje storitvi. Tovrstne napade lahko preprečite tudi tako, da omejite število obratov v pogovoru in število zahtev, ki jih lahko pošlje vaš agent umetne inteligence.
+**Ublažitev:** Uvedite pravilnike, ki omejujejo število zahtev, ki jih agent umetne inteligence lahko pošlje storitvi. Tovrstne napade lahko preprečite tudi tako, da omejite število izmenjav v pogovoru in zahtev, ki jih lahko pošlje vaš agent umetne inteligence.
 
-### Zastrupitev baze znanja
+### Zastrupljanje baze znanja
 
-**Opis:** Ta vrsta napada ni usmerjena neposredno na agenta umetne inteligence, temveč na bazo znanja in druge storitve, ki jih bo agent uporabljal. To lahko vključuje poškodovanje podatkov ali informacij, ki jih bo agent uporabil za dokončanje naloge, zaradi česar lahko uporabniku posreduje pristranske ali nenamerne odgovore.
+**Opis:** Ta vrsta napada ne cilja neposredno na agenta umetne inteligence, temveč na bazo znanja in druge storitve, ki jih bo agent uporabljal. To lahko vključuje poškodovanje podatkov ali informacij, ki jih bo agent uporabil za dokončanje naloge, zaradi česar lahko uporabniku posreduje pristranske ali neželene odgovore.
 
-**Ublažitev:** Redno preverjajte podatke, ki jih bo agent umetne inteligence uporabljal v svojih delovnih tokovih. Zagotovite, da je dostop do teh podatkov varen in da jih spreminjajo samo zaupanja vredne osebe, s čimer se izognete tej vrsti napada.
+**Ublažitev:** Redno preverjajte podatke, ki jih bo agent umetne inteligence uporabljal v svojih delovnih procesih. Poskrbite, da je dostop do teh podatkov varen in da jih spreminjajo samo zaupanja vredne osebe, da preprečite tovrstne napade.
 
 ### Verižne napake
 
-**Opis:** Agenti umetne inteligence za dokončanje nalog dostopajo do različnih orodij in storitev. Napake, ki jih povzročijo napadalci, lahko povzročijo odpoved drugih sistemov, s katerimi je agent povezan, zaradi česar se napad razširi in ga je težje odpraviti.
+**Opis:** Agenti umetne inteligence za dokončanje nalog dostopajo do različnih orodij in storitev. Napake, ki jih povzročijo napadalci, lahko privedejo do odpovedi drugih sistemov, s katerimi je agent povezan, zaradi česar se napad lahko razširi in ga je težje odpraviti.
 
-**Ublažitev**: Eden od načinov za preprečevanje tega je, da agent umetne inteligence deluje v omejenem okolju, na primer tako, da naloge izvaja v vsebniku Docker, s čimer preprečimo neposredne napade na sistem. Večje izpade sistema lahko preprečimo tudi z vzpostavitvijo nadomestnih mehanizmov in logike ponovnega poskusa, kadar se nekateri sistemi odzovejo z napako.
+**Ublažitev**: Temu se lahko izognete tako, da agent umetne inteligence deluje v omejenem okolju, na primer tako, da naloge izvaja v vsebniku Docker, in s tem preprečite neposredne napade na sistem. Večje odpovedi sistema lahko preprečite tudi z vzpostavitvijo nadomestnih mehanizmov in logike ponovnih poskusov, kadar se nekateri sistemi odzovejo z napako.
 
 ## Človek v zanki
 
-Drug učinkovit način za ustvarjanje zaupanja vrednih sistemov agentov umetne inteligence je vključitev človeka v zanko. Tako ustvarimo potek, v katerem lahko uporabniki agentom med izvajanjem posredujejo povratne informacije. Uporabniki v večagentskem sistemu v bistvu prevzamejo vlogo agentov ter odobrijo ali prekinejo tekoči proces.
+Drug učinkovit način za izdelavo zaupanja vrednih sistemov agentov umetne inteligence je uporaba pristopa »človek v zanki«. Tako nastane potek, v katerem lahko uporabniki agentom med izvajanjem posredujejo povratne informacije. Uporabniki v večagentnem sistemu v bistvu prevzamejo vlogo agentov, saj lahko odobrijo izvajanje procesa ali ga prekinejo.
 
 ![Človek v zanki](../../../translated_images/sl/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Tukaj je izsek kode, ki prikazuje izvedbo tega koncepta z ogrodjem Microsoft Agent Framework:
+Tukaj je izsek kode, ki prikazuje uporabo tega pristopa z ogrodjem Microsoft Agent Framework:
 
 ```python
 import os
@@ -190,16 +190,16 @@ else:
 
 ## Zaključek
 
-Ustvarjanje zaupanja vrednih agentov umetne inteligence zahteva skrbno zasnovo, robustne varnostne ukrepe in nenehno izboljševanje. Z uvedbo strukturiranih sistemov metapozivanja, razumevanjem morebitnih groženj in uporabo strategij za njihovo ublažitev lahko razvijalci ustvarijo varne in učinkovite agente umetne inteligence. Poleg tega vključitev človeka v zanko zagotavlja, da agenti umetne inteligence ostanejo usklajeni s potrebami uporabnikov, hkrati pa zmanjšuje tveganja. Ker se umetna inteligenca še naprej razvija, bo proaktiven pristop k varnosti, zasebnosti in etičnim vidikom ključen za krepitev zaupanja v sisteme, ki temeljijo na umetni inteligenci, ter njihove zanesljivosti.
+Izdelava zaupanja vrednih agentov umetne inteligence zahteva skrbno zasnovo, zanesljive varnostne ukrepe in nenehno izboljševanje. Z uporabo strukturiranih sistemov metapozivov, razumevanjem morebitnih groženj in izvajanjem strategij za njihovo ublažitev lahko razvijalci ustvarijo varne in učinkovite agente umetne inteligence. Poleg tega pristop »človek v zanki« zagotavlja, da agenti umetne inteligence ostanejo usklajeni s potrebami uporabnikov, hkrati pa se tveganja zmanjšajo. Z nadaljnjim razvojem umetne inteligence bo proaktiven pristop k varnosti, zasebnosti in etičnim vidikom ključnega pomena za krepitev zaupanja in zanesljivosti sistemov, ki temeljijo na umetni inteligenci.
 
-## Vzorci kode
+## Primeri kode
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Prikaz ogrodja sistema metapozivov in sistemskih sporočil po korakih.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Vrata za odobritev pred dejanjem, razvrščanje tveganj in beleženje revizij za zaupanja vredne agente.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Prikaz uporabe ogrodja meta poziva in sistemskega sporočila po korakih.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Točke odobritve pred dejanjem, razvrščanje po stopnji tveganja in beleženje revizij za zaupanja vredne agente.
 
-### Imate še kakšno vprašanje o ustvarjanju zaupanja vrednih agentov umetne inteligence?
+### Imate še kakšno vprašanje o izdelavi zaupanja vrednih agentov umetne inteligence?
 
-Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), spoznajte druge udeležence, udeležite se uradnih ur in poiščite odgovore na vprašanja o agentih umetne inteligence.
+Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) in spoznajte druge udeležence, udeležite se uradnih ur ter dobite odgovore na vprašanja o agentih umetne inteligence.
 
 ## Dodatni viri
 
@@ -214,7 +214,7 @@ Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite
 
 ## Naslednja lekcija
 
-[Oblikovalski vzorec načrtovanja](../07-planning-design/README.md)
+[Načrtovalski vzorec načrtovanja](../07-planning-design/README.md)
 
 ---
 

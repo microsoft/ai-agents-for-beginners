@@ -1,16 +1,16 @@
-# Uzorci tutorijala
+# Obrasci za tutorijale
 
-Koristite ovu strukturu za podučavanje i vodiče:
+Upotrijebite ovu strukturu za poučavanje i vodiče korak po korak:
 
-- Publika, preduvjeti i ciljevi učenja: navedite za koga je namijenjeno, popišite što već trebaju znati i navedite što će moći raditi na kraju.
-- Pregled: pružite kratak numerirani pregled tako da čitatelji mogu brzo prelistati.
-- Korak-po-korak tijek: uparite kratko markdown objašnjenje s malom ćelijom koda koja se sama izvršava i kratkom interpretacijom rezultata.
-- Vježbe: uključite barem jednu vježbu koja ojačava ključni koncept i pružite okvir za odgovor u sljedećoj ćeliji.
-- Pogreške i proširenja: istaknite jednu uobičajenu pogrešku i kako je popraviti, te predložite jedno neobavezno proširenje za znatiželjne čitatelje.
+- Ciljana publika, preduvjeti i ciljevi učenja: navedite kome je sadržaj namijenjen, što bi čitatelji već trebali znati i što će moći učiniti na kraju.
+- Pregled: navedite kratak numerirani pregled kako bi čitatelji mogli brzo preletjeti sadržaj.
+- Tijek korak po korak: uparite kratko objašnjenje u Markdownu s malom ćelijom koda koja se može samostalno pokrenuti i kratkim tumačenjem rezultata.
+- Vježbe: uključite barem jednu vježbu koja učvršćuje ključni koncept i u sljedećoj ćeliji navedite predložak odgovora.
+- Zamke i proširenja: istaknite jednu čestu pogrešku i način njezina ispravljanja te predložite jedno neobavezno proširenje za znatiželjne čitatelje.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje odgovornosti**:
-Ovaj dokument je preveden pomoću AI usluge prevođenja [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, molimo imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na jeziku na kojem je napisan treba smatrati mjerodavnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod obavljen od strane ljudskog prevoditelja. Ne odgovaramo za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz upotrebe ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

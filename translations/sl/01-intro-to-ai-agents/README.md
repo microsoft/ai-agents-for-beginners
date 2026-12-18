@@ -4,21 +4,21 @@
 
 # Uvod v agente UI in primere njihove uporabe
 
-Dobrodošli v tečaju **Agenti UI za začetnike**! Ta tečaj vam ponuja temeljno znanje — in delujočo kodo — za začetek gradnje agentov UI od začetka.
+Dobrodošli v tečaju **Agenti UI za začetnike** tečaju! Ta tečaj vam ponuja temeljno znanje — in delujočo kodo — za začetek ustvarjanja agentov UI od začetka.
 
-Pridite nas pozdravit v <a href="https://discord.gg/kzRShWzttr" target="_blank">skupnosti Azure AI Discord</a> — polna je udeležencev tečaja in ustvarjalcev UI, ki z veseljem odgovarjajo na vprašanja.
+Pridite nas pozdravit v skupnosti <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord</a> — polna je učečih se in ustvarjalcev UI, ki z veseljem odgovorijo na vprašanja.
 
-Preden se lotimo gradnje, se prepričajmo, da zares razumemo, kaj *je* agent UI in kdaj ga je smiselno uporabiti.
+Preden se lotimo ustvarjanja, se prepričajmo, da res razumemo, kaj agent UI *je* in kdaj ga je smiselno uporabiti.
 
 ---
 
 ## Uvod
 
-Ta lekcija obravnava:
+V tej lekciji boste spoznali:
 
 - Kaj so agenti UI in katere različne vrste obstajajo
 - Za katere vrste opravil so agenti UI najprimernejši
-- Osnovne gradnike, ki jih boste uporabljali pri načrtovanju agentne rešitve
+- Osnovne gradnike, ki jih boste uporabljali pri načrtovanju agentske rešitve
 
 ## Cilji učenja
 
@@ -26,102 +26,102 @@ Ob koncu te lekcije boste znali:
 
 - Pojasniti, kaj je agent UI in kako se razlikuje od običajne rešitve UI
 - Vedeti, kdaj uporabiti agenta UI (in kdaj ne)
-- Pripraviti osnutek osnovne zasnove agentne rešitve za problem iz resničnega sveta
+- Zasnovati osnovno agentsko rešitev za resničen problem
 
 ---
 
-## Opredelitev agentov UI in vrste agentov UI
+## Opredelitev agentov UI in njihove vrste
 
 ### Kaj so agenti UI?
 
-Takole si lahko to preprosto predstavljate:
+Preprosto si jih lahko predstavljamo takole:
 
-> **Agenti UI so sistemi, ki velikim jezikovnim modelom (LLM) omogočajo, da dejansko *nekaj počnejo* — tako da jim dajo orodja in znanje za delovanje v svetu, namesto da zgolj odgovarjajo na pozive.**
+> **Agenti UI so sistemi, ki velikim jezikovnim modelom (VJM) dejansko omogočajo *izvajanje dejanj* — tako, da jim ponudijo orodja in znanje, s katerimi lahko delujejo v svetu, namesto da le odgovarjajo na pozive.**
 
-Razčlenimo to nekoliko podrobneje:
+Poglejmo si to podrobneje:
 
-- **Sistem** — Agent UI ni le ena stvar. Je skupek delov, ki delujejo skupaj. V svojem jedru ima vsak agent tri sestavne dele:
-  - **Okolje** — Prostor, v katerem agent deluje. Pri agentu za rezervacijo potovanj je to sama platforma za rezervacije.
-  - **Senzorji** — Način, kako agent bere trenutno stanje svojega okolja. Naš potovalni agent lahko preveri razpoložljivost hotelov ali cene letov.
-  - **Aktuatorji** — Način, kako agent izvede dejanje. Potovalni agent lahko rezervira sobo, pošlje potrditev ali prekliče rezervacijo.
+- **Sistem** — Agent UI ni le ena sama stvar. Gre za skupek delov, ki delujejo skupaj. Vsak agent ima v svojem jedru tri sestavne dele:
+  - **Okolje** — Prostor, v katerem agent deluje. Pri agentu za rezervacijo potovanj bi bila to sama platforma za rezervacije.
+  - **Senzorji** — Način, kako agent zaznava trenutno stanje svojega okolja. Naš potovalni agent bi lahko preveril razpoložljivost hotelov ali cene letov.
+  - **Aktuatorji** — Način, kako agent izvaja dejanja. Potovalni agent bi lahko rezerviral sobo, poslal potrditev ali preklical rezervacijo.
 
 ![Kaj so agenti UI?](../../../translated_images/sl/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-- **Veliki jezikovni modeli** — Agenti so obstajali že pred LLM, vendar so prav LLM tisti, zaradi katerih so sodobni agenti tako zmogljivi. Razumejo naravni jezik, sklepajo o kontekstu in nejasno uporabniško zahtevo spremenijo v konkreten akcijski načrt.
+- **Veliki jezikovni modeli** — Agenti so obstajali že pred velikimi jezikovnimi modeli, vendar so prav ti tisto, zaradi česar so sodobni agenti tako zmogljivi. Razumejo naravni jezik, sklepajo o kontekstu in nejasno uporabniško zahtevo pretvorijo v konkreten načrt dejanj.
 
-- **Izvajanje dejanj** — Brez agentnega sistema LLM zgolj ustvarja besedilo. Znotraj agentnega sistema lahko LLM dejansko *izvaja* korake — išče po zbirki podatkov, kliče API ali pošilja sporočilo.
+- **Izvajanje dejanj** — Brez agentskega sistema veliki jezikovni model zgolj ustvarja besedilo. V agentskem sistemu pa lahko dejansko *izvaja* korake — išče po zbirki podatkov, kliče API ali pošilja sporočilo.
 
-- **Dostop do orodij** — Katera orodja lahko agent uporablja, je odvisno od (1) okolja, v katerem deluje, in (2) tega, katera orodja mu je razvijalec dodelil. Potovalni agent lahko išče lete, ne more pa urejati zapisov strank — vse je odvisno od tega, kaj mu omogočite.
+- **Dostop do orodij** — Orodja, ki jih agent lahko uporablja, so odvisna od (1) okolja, v katerem deluje, in od tega, (2) kaj mu je razvijalec omogočil. Potovalni agent bi lahko iskal lete, ne pa urejal podatkov o strankah — vse je odvisno od tega, kaj mu povežete.
 
-- **Pomnilnik + znanje** — Agenti imajo lahko kratkoročni pomnilnik (trenutni pogovor) in dolgoročni pomnilnik (zbirka podatkov o strankah, pretekle interakcije). Potovalni agent si lahko »zapomni«, da imate raje sedeže ob oknu.
+- **Pomnilnik in znanje** — Agenti imajo lahko kratkoročni pomnilnik (trenutni pogovor) in dolgoročni pomnilnik (zbirko podatkov o strankah, pretekle interakcije). Potovalni agent bi se lahko »spomnil«, da imate raje sedeže ob oknu.
 
 ---
 
 ### Različne vrste agentov UI
 
-Vsi agenti niso zgrajeni enako. Tukaj je pregled glavnih vrst, pri čemer bomo za primer ves čas uporabljali agenta za rezervacijo potovanj:
+Vsi agenti niso zasnovani enako. V nadaljevanju so predstavljene glavne vrste na primeru agenta za rezervacijo potovanj:
 
 | **Vrsta agenta** | **Kaj počne** | **Primer potovalnega agenta** |
 |---|---|---|
-| **Preprosti refleksni agenti** | Sledijo trdo kodiranim pravilom — brez pomnilnika in načrtovanja. | Zaznajo e-poštno sporočilo s pritožbo → posredujejo ga službi za pomoč strankam. To je vse. |
-| **Refleksni agenti, ki temeljijo na modelu** | Ohranjajo notranji model sveta in ga posodabljajo, ko se stvari spreminjajo. | Spremljajo pretekle cene letov in označijo proge, na katerih so cene nenadoma visoke. |
-| **Ciljno usmerjeni agenti** | Imajo cilj in ugotavljajo, kako ga doseči korak za korakom. | Rezervirajo celotno potovanje (lete, avto, hotel) od vaše trenutne lokacije do cilja. |
-| **Agenti, ki temeljijo na uporabnosti** | Ne najdejo zgolj *neke* rešitve — z upoštevanjem kompromisov najdejo *najboljšo*. | Uravnotežijo stroške in priročnost ter poiščejo potovanje z najvišjo oceno glede na vaše preference. |
-| **Učeči se agenti** | Sčasoma se izboljšujejo z učenjem iz povratnih informacij. | Prilagajajo prihodnja priporočila za rezervacije na podlagi rezultatov anket po potovanju. |
-| **Hierarhični agenti** | Agent na visoki ravni razdeli delo na podopravila in jih dodeli agentom na nižji ravni. | Zahteva za »preklic potovanja« se razdeli na preklic leta, hotela in najema avtomobila — vsako opravilo obravnava podagent. |
-| **Večagentski sistemi (MAS)** | Več neodvisnih agentov deluje skupaj (ali tekmuje). | Sodelovalno: ločeni agenti obravnavajo hotele, lete in zabavo. Tekmovalno: več agentov tekmuje, da bi po najboljši ceni zapolnili hotelske sobe. |
+| **Preprosti refleksni agenti** | Upoštevajo vnaprej določena pravila — brez pomnilnika in načrtovanja. | Zazna e-poštno sporočilo s pritožbo → posreduje ga službi za pomoč strankam. In to je vse. |
+| **Modelno zasnovani refleksni agenti** | Vzdržujejo notranji model sveta in ga posodabljajo, ko se stvari spremenijo. | Spremlja pretekle cene letov in označi proge, na katerih so se cene nenadoma zvišale. |
+| **Ciljno usmerjeni agenti** | Imajo cilj in ugotovijo, kako ga korak za korakom doseči. | Rezervira celotno potovanje (lete, avto, hotel) od vaše trenutne lokacije do želenega cilja. |
+| **Agenti, ki temeljijo na uporabnosti** | Ne najdejo le *rešitve* — poiščejo *najboljšo* možnost tako, da pretehtajo kompromise. | Uravnoteži stroške in priročnost ter poišče potovanje, ki najbolje ustreza vašim željam. |
+| **Učeči se agenti** | Sčasoma se izboljšujejo z učenjem iz povratnih informacij. | Priporočila za prihodnje rezervacije prilagaja glede na rezultate anket po potovanju. |
+| **Hierarhični agenti** | Agent na višji ravni razdeli delo na podopravila in jih dodeli agentom na nižji ravni. | Zahteva »prekliči potovanje« se razdeli na preklic leta, hotela in najema avtomobila — vsako opravilo izvede podagent. |
+| **Večagentski sistemi (MAS)** | Več neodvisnih agentov, ki sodelujejo (ali tekmujejo). | Sodelovanje: ločeni agenti skrbijo za hotele, lete in zabavo. Tekmovanje: več agentov tekmuje za rezervacijo hotelskih sob po najugodnejši ceni. |
 
-Platforme Microsoft razvrščajo agente tudi glede na to, kdo izvaja orkestracijo — logiko, ki določa, kateri korak sledi. Te izbire platform so ločene od zgoraj opisanih vrst glede na vedenje: vaš potovalni pomočnik bi lahko uporabljal Microsoftovo orkestracijo ali vašo lastno kodo. Primerjajte možnosti v [Kratek pregled Microsoftovih vrst agentov v lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
-
----
-
-## Kdaj uporabljati agente UI
-
-To, da *lahko* uporabite agenta UI, še ne pomeni, da bi ga morali vedno *uporabiti*. Tukaj so situacije, v katerih se agenti zares izkažejo:
-
-![Kdaj uporabljati agente UI?](../../../translated_images/sl/when-to-use-ai-agents.54becb3bed74a479.webp)
-
-- **Odprti problemi** — Ko korakov za rešitev problema ni mogoče vnaprej sprogramirati. LLM mora dinamično določiti pot do rešitve.
-- **Večstopenjski procesi** — Opravila, pri katerih je treba v več zaporednih korakih uporabljati orodja, ne zgolj enkratno poiskati ali ustvariti nekaj.
-- **Postopno izboljševanje** — Ko želite, da sistem postaja pametnejši na podlagi uporabniških povratnih informacij ali signalov iz okolja.
-
-V lekciji **Gradnja zaupanja vrednih agentov UI** pozneje v tečaju bomo podrobneje obravnavali, kdaj (in kdaj *ne*) uporabljati agente UI.
+Microsoftove platforme razvrščajo agente tudi glede na to, kdo izvaja orkestracijo — logiko, ki določa, kateri korak sledi. Te izbire platforme so ločene od zgoraj opisanih vrst, ki temeljijo na vedenju: vaš potovalni pomočnik bi lahko uporabljal Microsoftovo orkestracijo ali vašo lastno kodo. Možnosti primerjajte v razdelku [Pregled vrst agentov Microsoft v 2. lekciji](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
 ---
 
-## Osnove agentnih rešitev
+## Kdaj uporabiti agente UI
+
+Samo zato, ker *lahko* uporabite agenta UI, še ne pomeni, da bi ga vedno *morali*. uporabiti. Agenti se zares izkažejo v teh primerih:
+
+![Kdaj uporabiti agente UI?](../../../translated_images/sl/when-to-use-ai-agents.54becb3bed74a479.webp)
+
+- **Odprti problemi** — Ko korakov za rešitev problema ni mogoče vnaprej programirati. Potrebujete veliki jezikovni model, da sproti določi pot do rešitve.
+- **Večstopenjski procesi** — Opravila, pri katerih je treba v več korakih uporabljati orodja, ne pa izvesti le enega iskanja ali ustvarjanja.
+- **Izboljševanje skozi čas** — Ko želite, da sistem postaja pametnejši na podlagi povratnih informacij uporabnikov ali signalov iz okolja.
+
+Podrobneje bomo obravnavali, kdaj (in kdaj *ne*) uporabiti agente UI, v poznejši lekciji tečaja **Ustvarjanje zaupanja vrednih agentov UI** .
+
+---
+
+## Osnove agentskih rešitev
 
 ### Razvoj agentov
 
-Pri gradnji agenta najprej določite, *kaj lahko počne* — njegova orodja, dejanja in vedenje.
+Pri ustvarjanju agenta najprej določite, *kaj lahko počne* — njegova orodja, dejanja in vedenja.
 
-V tem tečaju kot glavno platformo uporabljamo **Microsoft Foundry Agent Service**. Podpira:
+V tem tečaju kot glavno platformo uporabljamo **Microsoft Foundry Agent Service** . Podpira:
 
-- Modele ponudnikov, kot so OpenAI, Mistral in Meta (Llama)
-- Licencirane podatke ponudnikov, kot je Tripadvisor
-- Standardizirane definicije orodij OpenAPI 3.0
+- modele ponudnikov, kot so OpenAI, Mistral in Meta (Llama)
+- licencirane podatke ponudnikov, kot je Tripadvisor
+- standardizirane definicije orodij OpenAPI 3.0
 
-### Agentni vzorci
+### Agentski vzorci
 
-Z LLM komunicirate prek pozivov. Pri agentih ne morete vedno ročno sestaviti vsakega poziva — agent mora ukrepati v več korakih. Tu nastopijo **agentni vzorci**. To so strategije za ponovno uporabo pri pozivanju in orkestraciji LLM, ki omogočajo bolj razširljiv in zanesljiv pristop.
+Z velikimi jezikovnimi modeli komunicirate prek pozivov. Pri agentih ne morete vedno ročno pripraviti vsakega poziva — agent mora izvesti dejanja v več korakih. Tu pridejo prav **agentski vzorci** . Gre za strategije za večkratno uporabo, s katerimi lahko pozivanje in orkestracijo velikih jezikovnih modelov izvajate bolj razširljivo in zanesljivo.
 
-Tečaj je zasnovan na najpogostejših in najuporabnejših agentnih vzorcih.
+Ta tečaj je zasnovan okoli najpogostejših in najuporabnejših agentskih vzorcev.
 
-### Agentna ogrodja
+### Agentska ogrodja
 
-Agentna ogrodja razvijalcem ponujajo že pripravljene predloge, orodja in infrastrukturo za gradnjo agentov. Z njimi lažje:
+Agentska ogrodja razvijalcem ponujajo že pripravljene predloge, orodja in infrastrukturo za izdelavo agentov. Olajšajo:
 
-- Povežete orodja in zmogljivosti
-- Opazujete, kaj agent počne (in razhroščujete, ko gre kaj narobe)
-- Sodelujete z več agenti
+- povezovanje orodij in zmogljivosti
+- spremljanje delovanja agenta (in odpravljanje napak, kadar gre kaj narobe)
+- sodelovanje več agentov
 
-V tem tečaju se osredotočamo na **Microsoft Agent Framework (MAF)** za gradnjo agentov, pripravljenih za produkcijsko okolje.
+V tem tečaju se osredotočamo na ogrodje **Microsoft Agent Framework (MAF)** za izdelavo agentov, pripravljenih za produkcijsko uporabo.
 
 ---
 
-## Vzorci kode
+## Primeri kode
 
-Pred zagonom beležnice Python dokončajte [nastavitev tečaja in preverjanja prijave](../00-course-setup/README.md#verify-your-setup). Zadostuje osebni Microsoftov račun z dostopom do projekta Foundry.
+Pred zagonom zvezka Python opravite [pripravo tečaja in preverjanja prijave](../00-course-setup/README.md#verify-your-setup). Zadostuje osebni Microsoftov račun z dostopom do projekta Foundry.
 
 - 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
 - 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
@@ -130,14 +130,14 @@ Pred zagonom beležnice Python dokončajte [nastavitev tečaja in preverjanja pr
 
 ## Imate vprašanja?
 
-Pridružite se [strežniku Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), da se povežete z drugimi udeleženci tečaja, udeležite ur za vprašanja in odgovore ter dobite odgovore skupnosti na vprašanja o agentih UI.
+Pridružite se strežniku Discord [Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) in se povežite z drugimi udeleženci, udeležite uradnih ur ter pridobite odgovore skupnosti na vprašanja o agentih UI.
 
 
 ---
 
-## Preizkus delovanja tega agenta (izbirno)
+## Preizkus agenta (Izbirno)
 
-Ko se v [lekciji 16](../16-deploying-scalable-agents/README.md) naučite uvajati agente, lahko za `TravelAgent` v tej lekciji dodate hiter zdravstveni pregled po uvajanju s pripravljenim katalogom [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Navodila za uporabo najdete v [`tests/README.md`](../tests/README.md).
+Ko se naučite uvajati agente v [16. lekciji](../16-deploying-scalable-agents/README.md), lahko za hitro preverjanje stanja po uvedbi v tej lekciji dodate `TravelAgent` z vnaprej pripravljenim katalogom [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Oglejte si [`tests/README.md`](../tests/README.md) navodila za zagon.
 
 ---
 
@@ -147,7 +147,7 @@ Ko se v [lekciji 16](../16-deploying-scalable-agents/README.md) naučite uvajati
 
 ## Naslednja lekcija
 
-[Raziskovanje agentnih ogrodij](../02-explore-agentic-frameworks/README.md)
+[Raziskovanje agentskih ogrodij](../02-explore-agentic-frameworks/README.md)
 
 ---
 

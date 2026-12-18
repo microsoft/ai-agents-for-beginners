@@ -1,6 +1,6 @@
 # Raziskovanje ogrodja Microsoft Agent Framework
 
-![Ogrodje Agent Framework](../../../translated_images/sl/lesson-14-thumbnail.90df0065b9d234ee.webp)
+![Agent Framework](../../../translated_images/sl/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
 ### Uvod
 
@@ -12,59 +12,59 @@ V tej lekciji bomo obravnavali:
 
 ## Cilji učenja
 
-Po zaključku te lekcije boste znali:
+Po koncu te lekcije boste znali:
 
-- Graditi produkcijsko pripravljene agente umetne inteligence z ogrodjem Microsoft Agent Framework
-- Uporabljati ključne funkcije ogrodja Microsoft Agent Framework za svoje primere uporabe agentov
+- Izdelovati produkcijsko pripravljene agente UI z ogrodjem Microsoft Agent Framework
+- Uporabljati ključne funkcije ogrodja Microsoft Agent Framework za svoje primere uporabe agentske UI
 - Uporabljati napredne vzorce, vključno s poteki dela, vmesno programsko opremo in opazljivostjo
 
-## Vzorci kode 
+## Primeri kode 
 
-Vzorci kode za [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) so v tem repozitoriju, v datotekah `xx-python-agent-framework` in `xx-dotnet-agent-framework`.
+Primere kode za [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) najdete v tem repozitoriju v mapah `xx-python-agent-framework` in `xx-dotnet-agent-framework` datotekah.
 
 ## Razumevanje ogrodja Microsoft Agent Framework
 
 ![Uvod v ogrodje](../../../translated_images/sl/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) je Microsoftovo enotno ogrodje za gradnjo agentov umetne inteligence. Ponuja prilagodljivost za obravnavo najrazličnejših primerov uporabe agentov v produkcijskih in raziskovalnih okoljih, vključno z:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) je Microsoftovo poenoteno ogrodje za izdelavo agentov UI. Ponuja prilagodljivost za obravnavo najrazličnejših primerov uporabe agentske UI, ki jih srečamo v produkcijskih in raziskovalnih okoljih, med drugim:
 
-- **Orkestracijo zaporednih agentov** v primerih, ko so potrebni postopni poteki dela.
-- **Sočasno orkestracijo** v primerih, ko morajo agenti hkrati dokončati naloge.
-- **Orkestracijo skupinskega klepeta** v primerih, ko lahko agenti skupaj sodelujejo pri eni nalogi.
-- **Orkestracijo predaje** v primerih, ko si agenti predajajo nalogo, ko so podnaloge dokončane.
-- **Magnetno orkestracijo** v primerih, ko upravljalni agent ustvari in spreminja seznam nalog ter usklajuje podagente pri njihovem dokončanju.
+- **Zaporedno orkestriranje agentov** v primerih, ko so potrebni postopni poteki dela.
+- **Sočasno orkestriranje** v primerih, ko morajo agenti hkrati opravljati naloge.
+- **Orkestriranje skupinskega klepeta** v primerih, ko lahko agenti sodelujejo pri eni nalogi.
+- **Orkestriranje s predajo nalog** v primerih, ko si agenti predajajo nalogo, ko so podnaloge dokončane.
+- **Magnetno orkestriranje** v primerih, ko nadrejeni agent ustvari in spreminja seznam nalog ter usklajuje podagente pri njihovem opravljanju.
 
-Za zagotavljanje agentov umetne inteligence v produkciji MAF vključuje tudi funkcije za:
+Za uvedbo agentov UI v produkcijo MAF vključuje tudi funkcije za:
 
-- **Opazljivost** z uporabo OpenTelemetry, pri čemer nadzorne plošče Microsoft Foundry omogočajo spremljanje vsakega dejanja agenta umetne inteligence, vključno s priklici orodij, koraki orkestracije, poteki sklepanja in spremljanjem učinkovitosti.
-- **Varnost** z izvajanjem agentov neposredno v Microsoft Foundry, ki vključuje varnostne kontrolnike, kot so dostop na podlagi vlog, obravnava zasebnih podatkov in vgrajena varnost vsebine.
-- **Zanesljivost**: niti agentov in poteki dela se lahko zaustavijo, nadaljujejo in obnovijo po napakah, kar omogoča dolgotrajnejše izvajanje procesov.
-- **Nadzor**: podprti so poteki dela s človekom v zanki, pri katerih so naloge označene kot take, ki zahtevajo človeško odobritev.
+- **Opazljivost** z uporabo OpenTelemetry, ki omogoča spremljanje vsakega dejanja agenta UI, vključno s klici orodij, koraki orkestriranja, poteki sklepanja in spremljanjem zmogljivosti prek nadzornih plošč Microsoft Foundry.
+- **Varnost** z izvajanjem agentov neposredno v Microsoft Foundry, ki vključuje varnostne kontrole, kot so dostop na podlagi vlog, obravnava zasebnih podatkov in vgrajena varnost vsebine.
+- **Zanesljivost** saj je mogoče izvajanje niti agentov in potekov dela začasno ustaviti, nadaljevati in obnoviti po napakah, kar omogoča dolgotrajnejše procese.
+- **Nadzor** s podporo za poteke dela s človekom v zanki, kjer so naloge označene kot take, ki zahtevajo človeško odobritev.
 
-Microsoft Agent Framework se osredotoča tudi na interoperabilnost:
+Microsoft Agent Framework se osredotoča tudi na interoperabilnost, in sicer tako, da:
 
-- **Neodvisnost od oblaka** – agenti se lahko izvajajo v vsebnikih, lokalno in v različnih oblakih.
-- **Neodvisnost od ponudnika** – agente je mogoče ustvariti z vašim izbranim SDK-jem, vključno z Azure OpenAI in OpenAI.
-- **Vključevanje odprtih standardov** – agenti lahko uporabljajo protokole, kot sta Agent-to-Agent(A2A) in Model Context Protocol (MCP), za odkrivanje in uporabo drugih agentov in orodij.
-- **Vtičniki in povezovalniki** – vzpostaviti je mogoče povezave do podatkovnih storitev in storitev pomnilnika, kot so Microsoft Fabric, SharePoint, Pinecone in Qdrant.
+- **ni vezan na ponudnika oblaka** - Agenti se lahko izvajajo v vsebnikih, lokalno in v različnih oblakih.
+- **ni vezan na ponudnika** - Agente je mogoče ustvariti z želenim SDK-jem, vključno z Azure OpenAI in OpenAI
+- **vključuje odprte standarde** - Agenti lahko uporabljajo protokole, kot sta Agent-to-Agent(A2A) in Model Context Protocol (MCP) za odkrivanje in uporabo drugih agentov ter orodij.
+- **Vtičniki in povezovalniki** - Povezati se je mogoče s podatkovnimi storitvami in storitvami za pomnilnik, kot so Microsoft Fabric, SharePoint, Pinecone in Qdrant.
 
-Oglejmo si, kako se te funkcije uporabljajo pri nekaterih ključnih konceptih ogrodja Microsoft Agent Framework.
+Poglejmo, kako se te funkcije uporabljajo pri nekaterih ključnih konceptih ogrodja Microsoft Agent Framework.
 
-Kodo ogrodja Microsoft Agent Framework lahko izvajate lokalno, jo uvedete v Microsoft Foundry kot gostovanega agenta ali jo povežete z agentom Foundry prompt. Uporaba agenta prompt pomeni, da Foundry izvaja orkestracijo tega agenta; uvedba gostovanega agenta pa pomeni, da orkestracijo upravlja vaša koda, Foundry pa poskrbi za gostovanje. Oglejte si [pregled vrst agentov Microsoft v lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance), da boste lahko ločili izbiro ogrodja od izbire izvajalnega okolja in gostovanja.
+Kodo za Microsoft Agent Framework lahko zaženete lokalno, jo uvedete v Microsoft Foundry kot gostovanega agenta ali povežete z agentom pozivov Foundry. Pri uporabi agenta pozivov Foundry izvaja orkestriranje tega agenta; pri uvedbi gostovanega agenta pa orkestriranje upravlja vaša koda, Foundry pa skrbi za gostovanje. Oglejte si [Pregled vrst agentov Microsoft v lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) da boste izbiro ogrodja ločili od izbire izvajalnega okolja in gostovanja.
 
 ## Ključni koncepti ogrodja Microsoft Agent Framework
 
 ### Agenti
 
-![Ogrodje Agent Framework](../../../translated_images/sl/agent-components.410a06daf87b4fef.webp)
+![Agent Framework](../../../translated_images/sl/agent-components.410a06daf87b4fef.webp)
 
 **Ustvarjanje agentov**
 
-Agent se ustvari tako, da določite storitev sklepanja (ponudnika LLM),
-nabor navodil, ki naj jim agent umetne inteligence sledi, in dodeljeni `name`.
-Pred zagonom teh primerov namestite odvisnosti za tečaj in konfigurirajte projekt Microsoft Foundry
-po [navodilih za nastavitev tečaja](../00-course-setup/README.md).
-
+Agente ustvarite tako, da določite storitev sklepanja (ponudnik LLM), nabor navodil, ki naj jim agent UI sledi, in dodeljeno
+ter `name`.
+Namestite odvisnosti za tečaj in konfigurirajte projekt Microsoft Foundry
+po navodilih v [priročniku za pripravo okolja za tečaj](../00-course-setup/README.md) pred zagonom
+teh primerov.
 
 ```python
 import os
@@ -86,23 +86,41 @@ agent = client.as_agent(
 )
 ```
 
-Za samostojno končno točko Azure OpenAI si oglejte [primer Azure OpenAI iz lekcije 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-Če uporabljate tudi OpenAI, v okolju nastavite `OPENAI_API_KEY`. `OpenAIChatClient`
-uporablja API Responses, `OpenAIChatCompletionClient` pa API Chat Completions.
+Za samostojno končno točko Azure OpenAI glejte [primer Azure OpenAI iz lekcije 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+
+Agent Framework vključuje tudi dva odjemalca OpenAI. Razlikujeta se po tem, kateri
+API kličeta:
+
+• **`OpenAIChatClient`**: Uporablja API Responses, novejši API, ki ga ta tečaj uporablja za agente in orodja.
+
+• **`OpenAIChatCompletionClient`**: Uporablja API Chat Completions, starejši API v slogu »pošlji sporočila, prejmi sporočilo«, ki ga še vedno uporabljajo številne obstoječe aplikacije.
+
+V tem tečaju se oba odjemalca povežeta z uvedbo modela v Microsoft Foundry. Posredujete jima
+vrednosti `azure_endpoint` in `credential`z uporabo `AZURE_OPENAI_ENDPOINT` ter
+`AZURE_OPENAI_DEPLOYMENT` vrednosti iz [priročnika za pripravo okolja za tečaj](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Za končno točko Chat Completions, združljivo z OpenAI, določite njen osnovni URL in model.
-Ta primer z [MiniMax](https://platform.minimaxi.com/) zahteva tudi `MINIMAX_API_KEY`.
+Če niste prepričani, katerega izbrati, izberite `OpenAIChatClient`. Vrednost `model` je
+ime uvedbe v Foundryju, zato zanjo velja
+[urnik umika modelov Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+in ne urnik OpenAI.
+
+Za končno točko Chat Completions, združljivo z OpenAI, navedite njen osnovni URL in model.
+Ta [MiniMaxov](https://platform.minimaxi.com/) primer zahteva tudi `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -112,11 +130,11 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Za oddaljene agente, ki uporabljajo protokol A2A, si oglejte [primer A2A iz lekcije 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+Za oddaljene agente, ki uporabljajo protokol A2A, glejte [primer A2A iz lekcije 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
-**Izvajanje agentov**
+**Zagon agentov**
 
-Za celoten odgovor uporabite `agent.run()`. Če želite prejemati posodobitve sproti,
+Uporabite `agent.run()` za celoten odgovor. Če želite prejemati posodobitve sproti,
 iterirajte po `agent.run(..., stream=True)`.
 
 ```python
@@ -130,13 +148,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-Za vsak zagon agenta lahko določite tudi možnosti za prilagajanje parametrov, kot so `max_tokens`, ki jih uporablja agent, `tools`, ki jih agent lahko pokliče, in celo sam `model`, ki se uporablja za agenta.
+Vsak zagon agenta lahko vključuje tudi možnosti za prilagajanje parametrov, kot so `max_tokens` ki jih uporablja agent, `tools` ki jih agent lahko kliče, in celo `model` ki ga uporablja agent.
 
-To je uporabno v primerih, ko so za dokončanje uporabnikove naloge potrebni določeni modeli ali orodja.
+To je uporabno, kadar so za dokončanje uporabnikove naloge potrebni določeni modeli ali orodja.
 
 **Orodja**
 
-Orodja je mogoče določiti tako pri definiranju agenta:
+Orodja lahko določite pri določanju agenta:
 
 ```python
 from typing import Annotated
@@ -160,7 +178,7 @@ agent_with_tools = client.as_agent(
 )
 ```
 
-kot tudi pri izvajanju agenta:
+in tudi pri zagonu agenta:
 
 ```python
 result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
@@ -169,7 +187,7 @@ print(result.text)
 
 **Seje agentov**
 
-Uporabite `agent.create_session()` in isti seji posredujte vsakemu zagonu, da ohranite
+Uporabite `agent.create_session()` in isto sejo posredujte vsakemu zagonu, da ohranite
 stanje pogovora med posameznimi obrati. Zagon brez seje ne deli konteksta
 z naslednjim zagonom.
 
@@ -191,11 +209,11 @@ resumed_session = AgentSession.from_dict(saved_session)
 
 **Vmesna programska oprema za agente**
 
-Agenti za dokončanje uporabnikovih nalog sodelujejo z orodji in LLM-ji. V nekaterih primerih želimo med temi interakcijami izvajati dejanja ali jim slediti. Vmesna programska oprema za agente nam to omogoča z:
+Agenti za opravljanje uporabniških nalog sodelujejo z orodji in LLM-ji. V nekaterih primerih želimo med temi interakcijami izvajati dejanja ali jih spremljati. To omogoča vmesna programska oprema za agente, in sicer prek:
 
-*Vmesno programsko opremo za funkcije*
+*Vmesne programske opreme za funkcije*
 
-Ta vmesna programska oprema omogoča izvajanje dejanja med agentom in funkcijo/orodjem, ki ga bo poklical. Primer uporabe je beleženje klica funkcije.
+Ta vmesna programska oprema omogoča izvajanje dejanj med agentom in funkcijskim/orodjem, ki ga bo ta klical. Uporabna je na primer, kadar želite beležiti klice funkcij.
 
 V spodnji kodi `next` določa, ali naj se pokliče naslednja vmesna programska oprema ali dejanska funkcija.
 
@@ -215,11 +233,11 @@ async def logging_function_middleware(
     print(f"[Function] {context.function.name} completed")
 ```
 
-*Vmesna programska oprema za klepet*
+*Vmesne programske opreme za klepet*
 
-Ta vmesna programska oprema omogoča izvajanje dejanja ali beleženje med agentom in zahtevami, poslanimi LLM-ju.
+Ta vmesna programska oprema omogoča izvajanje dejanj ali beleženje med agentom in zahtevami, poslanimi LLM-ju.
 
-Vsebuje pomembne informacije, kot so `messages`, ki se pošiljajo storitvi umetne inteligence.
+Vsebuje pomembne informacije, kot so `messages` ki se pošiljajo storitvi UI.
 
 ```python
 async def logging_chat_middleware(
@@ -238,63 +256,123 @@ async def logging_chat_middleware(
 
 ```
 
-**Pomnilnik agentov**
+**Pomnilnik agenta**
 
-Kot je bilo obravnavano v lekciji `Agentic Memory`, je pomnilnik pomemben za delovanje agenta v različnih kontekstih. MAF ponuja več različnih vrst pomnilnika:
+V lekciji o [pomnilniku agentov](../13-agent-memory/README.md)ste spoznali, zakaj je pomnilnik pomemben:
+agentu omogoča, da si zapomni, kaj ste mu povedali, zato vam tega ni treba ponavljati.
+Microsoft Agent Framework ponuja tri gradnike za pomnilnik, vsak naslednji pa
+nadgrajuje prejšnjega. Ni vam treba uporabljati vseh treh hkrati. Začnite s sejami in
+druge dodajte, ko jih bo vaš agent potreboval.
 
-*Shramba v pomnilniku*
+*Kratkoročni pomnilnik s sejami*
 
-To je pomnilnik, shranjen v sejah med izvajanjem aplikacije.
+Seja **hrani zgodovino enega pogovora. Predstavljajte si jo kot beležko, ki jo agent** uporablja med pogovorom. Seje ste spoznali v zgornjem razdelku Seje agentov:
+Zanje ni potrebna dodatna nastavitev. Agent Framework hrani sporočila v seji
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*Trajna sporočila*
+namesto vas, pri čemer uporablja vgrajenega
+ponudnika zgodovine **komponento, ki nalaga in shranjuje sporočila** (z imenom)
+Ta beležka je na voljo samo, dokler se program izvaja. `InMemoryHistoryProvider`Shranjevanje pogovora za pozneje
 
-Ta pomnilnik se uporablja za shranjevanje zgodovine pogovorov med različnimi sejami. Določi se z uporabo `chat_message_store_factory` :
+*Če želite pogovor nadaljevati po vnovičnem zagonu aplikacije, shranite sejo in jo znova naložite.*
+
+sejo, vključno z njeno zgodovino, pretvori v navadne podatke, ki jih lahko shranite kot JSON:
+`to_dict()` Agent lahko odgovori »Lizbona«, ker obnovljena seja še vedno vsebuje prejšnja
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*Dinamični pomnilnik*
+sporočila. V resnični aplikaciji bi običajno za vsakega uporabnika hranili shranjeno sejo v zbirki podatkov
+namesto v lokalni datoteki.
+Dolgoročni pomnilnik s ponudniki konteksta
 
-Ta pomnilnik se doda v kontekst pred zagonom agentov. Shraniti ga je mogoče v zunanjih storitvah, kot je mem0:
+*Včasih si mora agent zapomniti dejstvo tudi med*
+
+različnimi *pogovori, na primer* najljubši sedež
+popotnika. Za to poskrbi **ponudnik konteksta** . Gre za majhen razred z
+dvema kavloma, ki ju Agent Framework pokliče ob vsakem zagonu:
+
+• **`before_run`**: Izvede se pred klicem modela. Uporabite ga za dodajanje informacij, ki naj si jih agent zapomni, na primer »Ta popotnik ima raje sedež ob oknu«.
+
+• **`after_run`**: Izvede se po odgovoru modela. Uporabite ga za zaznavanje novih dejstev, ki jih je vredno ohraniti.
+
+Tukaj je preprost ponudnik, ki si zapomni eno vrsto preference:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
+
+Če ga želite uporabiti, ponudnika posredujte funkciji `as_agent()` z istim `client` ki ste ga ustvarili na
+začetku te lekcije:
+
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+Drugi zagon začne novo sejo, zato ne vidi prvega pogovora. Kljub temu
+agent predlaga sedež ob oknu, ker je `before_run` shranjeno preferenco dodal
+svojim navodilom. Seje še naprej delujejo kot prej: Agent Framework samodejno doda svoj
+vgrajeni ponudnik zgodovine, razen če navedete svojega.
+
+Ta primer hrani preference vseh uporabnikov v pomnilniku, kar je za učenje povsem v redu.
+V resnični aplikaciji bi jih shranili za vsakega uporabnika posebej v zbirko podatkov. Enako se priključijo
+tudi že pripravljene storitve za pomnilnik. Izbirni paket `agent-framework-mem0` na primer (predizdajna različica
+v času pisanja) ponuja `Mem0ContextProvider`, ki shranjuje spomine v
+[Mem0](../13-agent-memory/README.md#mem0).
 
 **Opazljivost agentov**
 
-Opazljivost je pomembna za gradnjo zanesljivih sistemov agentov, ki jih je mogoče vzdrževati. MAF se povezuje z OpenTelemetry in zagotavlja sledenje ter merilne podatke za boljšo opazljivost.
+Opazljivost je pomembna za izdelavo zanesljivih sistemov agentske UI, ki jih je mogoče vzdrževati. MAF se integrira z OpenTelemetry ter zagotavlja sledenje in meritve za boljšo opazljivost.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,21 +388,21 @@ counter.add(1, {"key": "value"})
 
 ### Poteki dela
 
-MAF ponuja vnaprej določene poteke dela, sestavljene iz korakov za dokončanje naloge, v katere so agenti umetne inteligence vključeni kot komponente.
+MAF ponuja vnaprej določene korake za dokončanje naloge, ki vključujejo agente UI kot komponente teh korakov.
 
-Poteki dela so sestavljeni iz različnih komponent, ki omogočajo boljši nadzor poteka izvajanja. Omogočajo tudi **orkestracijo več agentov** in **ustvarjanje kontrolnih točk** za shranjevanje stanj poteka dela.
+Poteke dela sestavljajo različne komponente, ki omogočajo boljši nadzor nad potekom izvajanja. Poteki dela omogočajo tudi **orkestriranje več agentov** in **ustvarjanje kontrolnih točk** za shranjevanje stanj poteka dela.
 
-Osnovne komponente poteka dela so:
+Osrednje komponente poteka dela so:
 
 **Izvajalniki**
 
-Izvajalniki prejmejo vhodna sporočila, opravijo dodeljene naloge in nato ustvarijo izhodno sporočilo. Tako potek dela napreduje proti dokončanju večje naloge. Izvajalniki so lahko agenti umetne inteligence ali prilagojena logika.
+Izvajalniki prejmejo vhodna sporočila, opravijo dodeljene naloge in nato ustvarijo izhodno sporočilo. Tako potek dela napreduje proti dokončanju obsežnejše naloge. Izvajalniki so lahko agenti UI ali logika po meri.
 
 **Povezave**
 
 Povezave določajo tok sporočil v poteku dela. Lahko so:
 
-*Neposredne povezave* – preproste povezave ena-na-ena med izvajalniki:
+*Neposredne povezave* - Preproste povezave ena proti ena med izvajalniki:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -335,65 +413,65 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Pogojne povezave* – aktivirajo se, ko je izpolnjen določen pogoj. Če na primer hotelske sobe niso na voljo, lahko izvajalnik predlaga druge možnosti.
+*Pogojne povezave* - Aktivirajo se, ko je izpolnjen določen pogoj. Če na primer hotelske sobe niso na voljo, lahko izvajalnik predlaga druge možnosti.
 
-*Povezave switch-case* – sporočila usmerjajo različnim izvajalnikom na podlagi določenih pogojev. Če ima na primer potnik prednostni dostop, bodo njegove naloge obravnavane v drugem poteku dela.
+*Povezave tipa switch-case* - Usmerjajo sporočila k različnim izvajalnikom na podlagi določenih pogojev. Če ima na primer stranka, ki načrtuje potovanje, prednostni dostop, se njene naloge obravnavajo v drugem poteku dela.
 
-*Povezave fan-out* – pošljejo eno sporočilo več ciljem.
+*Povezave razpršitve* - Pošljejo eno sporočilo več ciljem.
 
-*Povezave fan-in* – zberejo več sporočil različnih izvajalnikov in jih pošljejo enemu cilju.
+*Povezave združevanja* - Zberejo več sporočil različnih izvajalnikov in jih pošljejo enemu cilju.
 
 **Dogodki**
 
-Za boljšo opazljivost potekov dela MAF ponuja vgrajene dogodke za izvajanje, vključno z:
+Za boljšo opazljivost potekov dela MAF ponuja vgrajene dogodke izvajanja, vključno z:
 
-- `WorkflowStartedEvent`  - Izvajanje poteka dela se začne
-- `WorkflowOutputEvent` - Potek dela ustvari izhod
-- `WorkflowErrorEvent` - V poteku dela pride do napake
-- `ExecutorInvokeEvent`  - Izvajalnik začne obdelavo
-- `ExecutorCompleteEvent`  - Izvajalnik konča obdelavo
-- `RequestInfoEvent` - Izdana je zahteva
+- `WorkflowStartedEvent`  - Začetkom izvajanja poteka dela
+- `WorkflowOutputEvent` - Ustvarjanjem izhoda v poteku dela
+- `WorkflowErrorEvent` - Napako v poteku dela
+- `ExecutorInvokeEvent`  - Začetkom obdelave pri izvajalniku
+- `ExecutorCompleteEvent`  - Koncem obdelave pri izvajalniku
+- `RequestInfoEvent` - Izdajo zahteve
 
 ## Napredni vzorci MAF
 
-Zgornji razdelki obravnavajo ključne koncepte ogrodja Microsoft Agent Framework. Pri gradnji kompleksnejših agentov upoštevajte naslednje napredne vzorce:
+Zgornji razdelki obravnavajo ključne koncepte ogrodja Microsoft Agent Framework. Pri izdelavi kompleksnejših agentov upoštevajte naslednje napredne vzorce:
 
-- **Sestavljanje vmesne programske opreme**: Povežite več upravljavcev vmesne programske opreme (beleženje, preverjanje pristnosti, omejevanje hitrosti) z vmesno programsko opremo za funkcije in klepet, da natančno nadzorujete vedenje agentov.
-- **Kontrolne točke potekov dela**: Uporabite dogodke poteka dela in serializacijo za shranjevanje in nadaljevanje dolgotrajnih procesov agentov.
-- **Dinamično izbiranje orodij**: Združite RAG nad opisi orodij z registracijo orodij MAF, da za vsako poizvedbo ponudite le ustrezna orodja.
-- **Predaja med več agenti**: Uporabite povezave poteka dela in pogojno usmerjanje za orkestracijo predaj med specializiranimi agenti.
+- **Sestavljanje vmesne programske opreme**: Povežite več obravnavalnikov vmesne programske opreme (beleženje, preverjanje pristnosti, omejevanje hitrosti) z uporabo vmesne programske opreme za funkcije in klepet, da natančno nadzirate vedenje agentov.
+- **Ustvarjanje kontrolnih točk poteka dela**: Uporabite dogodke poteka dela in serializacijo za shranjevanje ter nadaljevanje dolgotrajnih procesov agentov.
+- **Dinamično izbiranje orodij**: Združite RAG nad opisi orodij z registracijo orodij MAF, da za vsako poizvedbo ponudite samo ustrezna orodja.
+- **Predaja nalog med več agenti**: Uporabite povezave poteka dela in pogojno usmerjanje za orkestriranje predaj med specializiranimi agenti.
 
-## Gostovanje agentov LangChain / LangGraph v okolju Microsoft Foundry
+## Gostovanje agentov LangChain / in LangGraph v Microsoft Foundry
 
-Microsoft Agent Framework je **združljiv z različnimi ogrodji** — niste omejeni na agente, napisane z MAF. Če že imate agenta, izdelanega z **LangChain** ali **LangGraph**, ga lahko zaženete kot **gostovanega agenta Microsoft Foundry**, tako da Foundry namesto vas upravlja izvajalno okolje, seje, prilagajanje obsega, identiteto in končne točke protokolov, logika agenta pa ostane v LangGraphu.
+Microsoft Agent Framework je **združljiv z drugimi ogrodji** — niste omejeni na agente, napisane z MAF. Če že imate agenta, zgrajenega z **LangChain** ali **LangGraph**, ga lahko izvajate kot **gostovanega agenta Microsoft Foundry** tako da Foundry namesto vas upravlja izvajalno okolje, seje, skaliranje, identiteto in končne točke protokola, medtem ko logika vašega agenta ostane v LangGraphu.
 
-To omogoča paket `langchain_azure_ai.agents.hosting`, ki preveden graf LangGraph izpostavi prek istih protokolov, kot jih uporabljajo gostovani agenti Foundry.
+To naredite s paketom `langchain_azure_ai.agents.hosting` , ki izpostavi prevedeni graf LangGraph prek istih protokolov, kot jih uporabljajo gostovani agenti Foundry.
 
-**1. Namestite dodatno komponento za gostovanje:**
+**1. Namestite dodatek za gostovanje:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-Dodatna komponenta `hosting` namesti knjižnice protokolov Foundry: `azure-ai-agentserver-responses` (končno točko `/responses`, združljivo z OpenAI) in `azure-ai-agentserver-invocations` (generično končno točko `/invocations`).
+Dodatek `hosting` za gostovanje namesti knjižnice protokola Foundry: `azure-ai-agentserver-responses` (združljivo z OpenAI-jem `/responses` končno točko) in `azure-ai-agentserver-invocations` (generično `/invocations` končno točko).
 
 **2. Izberite protokol gostovanja:**
 
-| Protokol | Razred gostitelja | Končna točka | Uporabite, kadar |
+| Protokol | Gostiteljski razred | Končna točka | Uporaba |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Želite klepet, združljiv z OpenAI, pretakanje, zgodovino odgovorov in niti pogovorov — priporočena privzeta izbira za pogovorne agente. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Potrebujete obliko JSON po meri, končno točko v slogu spletnega kavlja ali ne-pogovorno obdelavo. |
+| **Responses** | `ResponsesHostServer` | `/responses` | Želite klepet, pretakanje, zgodovino odgovorov in niti pogovorov, združljive z OpenAI – priporočena privzeta izbira za pogovorne agente. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Potrebujete prilagojeno obliko JSON, končno točko v slogu webhooka ali nekonverzacijsko obdelavo. |
 
-Ker je **API Responses primarni API za razvoj agentov v okolju Foundry**, za večino agentov začnite z `ResponsesHostServer`.
+Ker je **API Responses glavni API za razvoj agentov v Foundry**, začnite z `ResponsesHostServer` za večino agentov.
 
-**3. Konfigurirajte spremenljivke okolja** (`az login` najprej, da se bo `DefaultAzureCredential` lahko avtenticiral):
+**3. Konfigurirajte spremenljivke okolja** (`az login` najprej, da se lahko `DefaultAzureCredential` avtenticira):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Ko se agent pozneje izvaja kot gostovani agent v Foundry, platforma samodejno vstavi `FOUNDRY_PROJECT_ENDPOINT`.
+Ko bo agent pozneje deloval kot gostovani agent v Foundry, bo platforma samodejno nastavila `FOUNDRY_PROJECT_ENDPOINT` samodejno.
 
 **4. Izpostavite agenta LangGraph prek protokola Responses:**
 
@@ -435,23 +513,23 @@ if __name__ == "__main__":
     main()
 ```
 
-Zaženite ga lokalno z `python main.py`, nato pa pošljite zahtevo Responses na `http://localhost:8088/responses`.
+Zaženite ga lokalno z `python main.py`, nato pošljite zahtevo Responses na `http://localhost:8088/responses`.
 
-**Ključna vedenja:**
+**Ključno delovanje:**
 
-- **Pogovori**: Odjemalci nadaljujejo pogovor tako, da posredujejo `previous_response_id` ali ID `conversation`. Če je vaš graf preveden z LangGraphovo točko preverjanja, Foundry poveže stanje pogovora s kontrolno točko (v produkciji uporabite trajno točko preverjanja; `MemorySaver` je primeren za lokalno testiranje).
-- **Človek v zanki**: Če vaš graf uporablja LangGraph `interrupt()`, `ResponsesHostServer` prikaže čakajočo prekinitev kot element Responses `function_call` / `mcp_approval_request`, odjemalci pa nadaljujejo z ustreznim `function_call_output` / `mcp_approval_response`.
-- **Uvedba v Foundry**: Ta lokalni primer `ResponsesHostServer` sam po sebi ni predloga za uvedbo v Foundry. Za dejansko uvedbo upoštevajte aktualna [kratka navodila za gostovane agente](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), izberite pot LangChain/LangGraph in uporabite vzdrževani [vzorčni projekt za gostovane agente Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Za uvedbo sta potrebna vloga **Foundry Project Manager** in izpolnjevanje dodatnih predpogojev za projekt; pred zagotavljanjem virov preglejte predlogo.
+- **Pogovori**: Odjemalci nadaljujejo pogovor tako, da posredujejo `previous_response_id` ali `conversation` ID. Če je vaš graf preveden s kontrolno točko LangGraph, Foundry stanje pogovora poveže s kontrolno točko (v produkciji uporabite trajno kontrolno točko; `MemorySaver` za lokalno testiranje zadostuje).
+- **Človek v zanki**: Če vaš graf uporablja LangGraph `interrupt()`, `ResponsesHostServer` prikaže čakajočo prekinitev kot element Responses `function_call` / `mcp_approval_request` element, odjemalci pa nadaljujejo z ustreznim `function_call_output` / `mcp_approval_response`.
+- **Namestitev v Foundry**: Ta lokalni `ResponsesHostServer` primer sam po sebi ni predloga za namestitev v Foundry. Za dejansko namestitev upoštevajte aktualna navodila za hitri začetek z [gostovanim agentom](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), izberite pot LangChain/LangGraph in uporabite vzdrževani primer [gostovanega agenta Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Za namestitev potrebujete vlogo **Upravitelj projekta Foundry** in izpolnjene dodatne zahteve projekta; pred zagotavljanjem virov preglejte predlogo.
 
-Izvedljivo lokalno različico tega primera najdete v datoteki [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Celoten vodič za gostovanje LangGraph, vključno s protokolom Invocations, shemami zahtev po meri in odpravljanjem težav, najdete v članku [Gostovanje agentov LangGraph kot gostujočih agentov Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+Izvedljiva lokalna različica tega primera je na voljo v [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Za celovit vodnik po gostovanju LangGraph, vključno s protokolom Invocations, prilagojenimi shemami zahtev in odpravljanjem težav, glejte [Gostovanje agentov LangGraph kot gostovanih agentov Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
-## Vzorci kode 
+## Vzorčne kode 
 
-Vzorci kode za Microsoft Agent Framework so v tem repozitoriju v datotekah `xx-python-agent-framework` in `xx-dotnet-agent-framework`.
+Vzorčne kode za Microsoft Agent Framework najdete v tem repozitoriju v `xx-python-agent-framework` in `xx-dotnet-agent-framework` datotekah.
 
 ## Imate še vprašanja o Microsoft Agent Framework?
 
-Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kjer boste spoznali druge udeležence, se udeležili uradnih ur in dobili odgovore na vprašanja o svojih agentih umetne inteligence.
+Pridružite se strežniku Discord [Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) in spoznajte druge, ki se učijo, udeležite se uradnih ur ter dobite odgovore na vprašanja o svojih agentih umetne inteligence.
 ## Prejšnja lekcija
 
 [Pomnilnik za agente umetne inteligence](../13-agent-memory/README.md)

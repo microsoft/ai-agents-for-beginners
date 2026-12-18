@@ -1,37 +1,37 @@
 # 🛠️ Napredna uporaba orodij z Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Cilji učenja
+## 📋 Učni cilji
 
-Ta zvezek prikazuje vzorce integracije orodij na ravni podjetij z uporabo ogrodja Microsoft Agent Framework v .NET z Microsoft Foundry (Responses API). Naučili se boste graditi napredne agente z več specializiranimi orodji ter izkoristiti močno tipizacijo jezika C# in poslovne funkcije okolja .NET.
+Ta zvezek prikazuje vzorce integracije orodij na ravni podjetij z uporabo ogrodja Microsoft Agent Framework v .NET in Microsoft Foundry (Responses API). Naučili se boste graditi napredne agente z več specializiranimi orodji ter izkoriščati#strog sistem tipov jezika C# in poslovne funkcije .NET.
 
 ### Napredne zmožnosti orodij, ki jih boste osvojili
 
-- 🔧 **Arhitektura z več orodji**: Gradnja agentov z več specializiranimi zmožnostmi
-- 🎯 **Izvajanje orodij z varnostjo tipov**: Izkoriščanje preverjanja med prevajanjem v jeziku C#
-- 📊 **Vzorci orodij za podjetja**: Zasnova orodij, pripravljena za produkcijo, in obravnava napak
-- 🔗 **Sestavljanje orodij**: Združevanje orodij za zapletene poslovne poteke dela
+- 🔧 **Arhitektura z več orodji**: Izdelava agentov z več specializiranimi zmožnostmi
+- 🎯 **Tipsko varno izvajanje orodij**: Izkoriščanje#preverjanja med prevajanjem v jeziku C#
+- 📊 **Vzorci uporabe orodij v podjetjih**: Zasnova orodij in obravnava napak, pripravljeni za produkcijo
+- 🔗 **Sestavljanje orodij**: Kombiniranje orodij za zapletene poslovne poteke dela
 
-## 🎯 Prednosti arhitekture orodij v .NET
+## 🎯 Prednosti arhitekture orodij .NET
 
-### Funkcije orodij za podjetja
+### Funkcije za podjetja
 
-- **Preverjanje med prevajanjem**: Močna tipizacija zagotavlja pravilnost parametrov orodij
+- **Preverjanje med prevajanjem**: Strogo tipiziranje zagotavlja pravilnost parametrov orodij
 - **Vstavljanje odvisnosti**: Integracija vsebnika IoC za upravljanje orodij
-- **Vzorci Async/Await**: Neblokirajoče izvajanje orodij z ustreznim upravljanjem virov
+- **Asinhroni/vzorci Await**: Neblokirno izvajanje orodij z ustreznim upravljanjem virov
 - **Strukturirano beleženje**: Vgrajena integracija beleženja za spremljanje izvajanja orodij
 
 ### Vzorci, pripravljeni za produkcijo
 
-- **Obravnava izjem**: Celovito upravljanje napak z izjema določenih tipov
+- **Obravnava izjem**: Celovito upravljanje napak s tipsko določenimi izjemami
 - **Upravljanje virov**: Ustrezni vzorci sproščanja virov in upravljanje pomnilnika
 - **Spremljanje zmogljivosti**: Vgrajene metrike in števci zmogljivosti
-- **Upravljanje konfiguracije**: Varna tipizacija konfiguracije s preverjanjem
+- **Upravljanje konfiguracije**: Tipsko varna konfiguracija s preverjanjem veljavnosti
 
 ## 🔧 Tehnična arhitektura
 
-### Osrednje komponente orodij v .NET
+### Osrednje komponente orodij .NET
 
-- **Microsoft.Extensions.AI**: Poenotena plast abstrakcije orodij
+- **Microsoft.Extensions.AI**: Poenotena abstrakcijska plast za orodja
 - **Microsoft.Agents.AI**: Orkestracija orodij na ravni podjetij
 - **Microsoft Foundry (Responses API)**: Visokozmogljiv odjemalec API-ja z združevanjem povezav
 
@@ -54,36 +54,36 @@ graph LR
 
 ### 1. **Orodja za obdelavo podatkov**
 
-- **Preverjanje vhodnih podatkov**: Močna tipizacija z opombami o podatkih
-- **Operacije pretvorbe**: Pretvarjanje in oblikovanje podatkov z varnostjo tipov
-- **Poslovna logika**: Orodja za izračune in analize, prilagojena področju
+- **Preverjanje vhodnih podatkov**: Strogo tipiziranje z opombami podatkov
+- **Operacije pretvorbe**: Tipsko varna pretvorba in oblikovanje podatkov
+- **Poslovna logika**: Orodja za izračunavanje in analizo, prilagojena domeni
 - **Oblikovanje izhodnih podatkov**: Ustvarjanje strukturiranih odgovorov
 
 ### 2. **Orodja za integracijo** 
 
-- **Povezovalniki API-jev**: Integracija storitev RESTful z HttpClient
+- **Povezovalniki API-jev**: Integracija RESTful storitev z uporabo HttpClient
 - **Orodja za podatkovne zbirke**: Integracija Entity Framework za dostop do podatkov
-- **Operacije z datotekami**: Varne operacije z datotečnim sistemom s preverjanjem
-- **Zunanje storitve**: Vzorci integracije storitev drugih ponudnikov
+- **Datotečne operacije**: Varne operacije datotečnega sistema s preverjanjem veljavnosti
+- **Zunanje storitve**: Vzorci integracije storitev tretjih oseb
 
 ### 3. **Pomožna orodja**
 
 - **Obdelava besedila**: Pripomočki za obdelavo in oblikovanje nizov
-- **Operacije z datumom in časom**: Izračuni datuma in časa, prilagojeni jezikovnim nastavitvam
+- **Datum/in časovne operacije**: Izračuni datuma in/časa, prilagojeni kulturi
 - **Matematična orodja**: Natančni izračuni in statistične operacije
 - **Orodja za preverjanje**: Preverjanje poslovnih pravil in podatkov
 
-Ste pripravljeni graditi agente na ravni podjetij z zmogljivimi orodji, ki zagotavljajo varnost tipov, v .NET? Zasnujmo nekaj profesionalnih rešitev! 🏢⚡
+Ste pripravljeni v .NET graditi agente za podjetja z zmogljivimi, tipsko varnimi orodji? Zasnujmo profesionalne rešitve! 🏢⚡
 
-## 🚀 Začetek
+## 🚀 Začnite
 
-Agenti v tem vzorcu se izvajajo znotraj procesa. Za sklepanje modela pokličejo API projekta Responses; v Foundryju niso registrirane različice agentov. V pripetih paketih SDK so nekatere vrste Responses in orodij označene kot eksperimentalne; primeri se za te diagnostike izrecno odločijo.
+Agenti v tem vzorcu se izvajajo v procesu. Za sklepanje modela kličejo projektni Responses API; v Foundryju niso registrirane različice agentov. Pripete različice paketov SDK označujejo nekatere vrste Responses in orodij kot eksperimentalne; primeri izrecno omogočijo te diagnostične možnosti.
 
-### Pogoji
+### Predpogoji
 
-- [SDK za .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) ali novejši
-- [Naročnina na Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry in uvedbo modela, združljivega z Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se z `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ali novejši
+- Naročnina [Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry in uvedbo modela, ki podpira Responses
+- Vmesnik [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se z ukazom `az login`
 
 ### Zahtevane spremenljivke okolja
 
@@ -105,7 +105,7 @@ az login
 
 ### Vzorčna koda
 
-Za zagon primera kode,
+Če želite zagnati primer kode,
 
 ```bash
 # zsh/bash
@@ -113,13 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Ali z uporabo ukazne vrstice dotnet:
+Ali pa uporabite dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Za celotno kodo glejte [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
+Oglejte si [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) za celotno kodo.
 
 ---
 

@@ -4,19 +4,19 @@ Ta izmišljena polica je učno gradivo za vzorčni tečaj. Ne opisuje resničneg
 
 ## Nujni zdravstveni stroški
 
-Upravičeni nujni zdravstveni stroški so kriti do višine 50.000 £ na potnika. Shranite razčlenjene račune in se čim prej, ko bo varno, obrnite na ekipo za pomoč.
+Upravičeni nujni zdravstveni stroški so kriti do višine 50.000 £ na potnika. Shranite razčlenjene račune in se čim prej, ko bo to varno, obrnite na ekipo za pomoč.
 
 ## Odpoved potovanja
 
-Odpoved je krita do višine 2.000 £ na potnika, kadar navedeni nepričakovani dogodek prepreči potovanje. Sprememba načrtov ali odpoved zaradi znanega dogodka ni krita.
+Odpoved je krita do višine 2.000 £ na potnika, kadar navedeni nepredvideni dogodek prepreči potovanje. Sprememba načrtov ali odpoved zaradi znanega dogodka nista kriti.
 
 ## Izključitve
 
-Polica ne krije rutinske zdravstvene oskrbe, prtljage brez nadzora ali stroškov, ki presegajo tukaj navedene omejitve.
+Polica ne krije običajne zdravstvene oskrbe, prtljage brez nadzora ali stroškov, ki presegajo tukaj navedene omejitve.
 
-## Primer dokumentov za zahtevek
+## Primer dokumentov za uveljavljanje zahtevka
 
-Ob zahtevku predložite dokazilo o kritem dogodku, račune in potovalne dokumente. Ta primer ne vsebuje nobene resnične številke police ali osebnih podatkov.
+Ob vložitvi zahtevka predložite dokazilo o kritem dogodku, račune in potovalne dokumente. Ta primer ne vsebuje prave številke police ali osebnih podatkov.
 
 ---
 

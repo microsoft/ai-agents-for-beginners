@@ -1,171 +1,171 @@
 # Memorija za AI agente 
-[![Agent Memory](../../../translated_images/hr/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+[![Memorija agenta](../../../translated_images/hr/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Kada govorimo o jedinstvenim prednostima stvaranja AI agenata, uglavnom su dvije stvari u fokusu: sposobnost pozivanja alata za izvršavanje zadataka i sposobnost poboljšavanja tijekom vremena. Memorija je temelj za stvaranje samopoboljšavajućeg agenta koji može stvarati bolje korisničke doživljaje.
+Kad se govori o jedinstvenim prednostima stvaranja AI agenata, najčešće se spominju dvije stvari: mogućnost pozivanja alata za izvršavanje zadataka i mogućnost poboljšavanja tijekom vremena. Memorija je temelj stvaranja agenata koji se sami poboljšavaju i mogu našim korisnicima pružiti bolje iskustvo.
 
-U ovoj lekciji istražit ćemo što je memorija za AI agente i kako je možemo upravljati i koristiti za dobrobit naših aplikacija.
+U ovoj ćemo lekciji razmotriti što memorija znači za AI agente, kako njome upravljati i kako je iskoristiti u svojim aplikacijama.
 
 ## Uvod
 
-Ova lekcija će obuhvatiti:
+U ovoj ćemo lekciji obraditi sljedeće:
 
-• **Razumijevanje memorije AI agenata**: Što je memorija i zašto je važna za agente.
+• **Razumijevanje memorije AI agenata**: Što je memorija i zašto je ključna za agente.
 
-• **Implementacija i spremanje memorije**: Praktične metode dodavanja memorijskih sposobnosti vašim AI agentima, fokusirajući se na kratkotrajnu i dugotrajnu memoriju.
+• **Implementacija i pohrana memorije**: Praktične metode dodavanja memorijskih mogućnosti AI agentima, s naglaskom na kratkoročnu i dugoročnu memoriju.
 
-• **Kako AI agenti postaju samopoboljšavajući**: Kako memorija omogućuje agentima učenje iz prošlih interakcija i napredovanje tijekom vremena.
+• **Stvaranje AI agenata koji se sami poboljšavaju**: Kako memorija agentima omogućuje učenje iz prošlih interakcija i poboljšavanje tijekom vremena.
 
 ## Dostupne implementacije
 
-Ova lekcija uključuje dva sveobuhvatna tutoriala u bilježnici:
+Ova lekcija obuhvaća dva sveobuhvatna vodiča u obliku bilježnica:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementira memoriju koristeći Mem0 i Azure AI Search s Microsoft Agent Frameworkom
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementira memoriju pomoću alata Mem0 i Azure AI Search s Microsoft Agent Frameworkom
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementira strukturiranu memoriju koristeći Cognee, automatski gradeći graf znanja podržan embeddingima, vizualizirajući graf i inteligentno dohvaćanje
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementira strukturiranu memoriju pomoću alata Cognee, automatski izrađuje graf znanja potkrijepljen ugradnjama, vizualizira graf i omogućuje inteligentno dohvaćanje
 
 ## Ciljevi učenja
 
-Nakon završetka ove lekcije znat ćete kako:
+Nakon završetka ove lekcije znat ćete:
 
-• **Razlikovati različite vrste memorije AI agenata**, uključujući radnu, kratkotrajnu i dugotrajnu memoriju, kao i specijalizirane oblike poput memorije ličnosti i epizodne memorije.
+• **Razlikovati različite vrste memorije AI agenata**, uključujući radnu, kratkoročnu i dugoročnu memoriju te specijalizirane oblike poput memorije persone i epizodne memorije.
 
-• **Implementirati i upravljati kratkoročnom i dugoročnom memorijom za AI agente** koristeći Microsoft Agent Framework, koristeći alate poput Mem0, Cognee, memoriju bijele ploče i integraciju s Azure AI Searchom.
+• **Implementirati kratkoročnu i dugoročnu memoriju za AI agente te njima upravljati** pomoću Microsoft Agent Frameworka, uz alate kao što su Mem0, Cognee i Whiteboard memory te integraciju s Azure AI Searchom.
 
-• **Razumjeti principe iza samopoboljšavajućih AI agenata** i kako robusni sustavi upravljanja memorijom doprinose kontinuiranom učenju i prilagodbi.
+• **Razumjeti načela na kojima se temelje AI agenti koji se sami poboljšavaju** i način na koji robusni sustavi za upravljanje memorijom omogućuju kontinuirano učenje i prilagodbu.
 
 ## Razumijevanje memorije AI agenata
 
-U svojoj biti, **memorija za AI agente odnosi se na mehanizme koji im omogućuju zadržavanje i prisjećanje informacija**. Te informacije mogu biti specifični detalji o razgovoru, korisničke preferencije, prošle radnje ili čak naučeni obrasci.
+U svojoj osnovi, **memorija AI agenata odnosi se na mehanizme koji im omogućuju zadržavanje i prisjećanje informacija**. Te informacije mogu biti konkretni detalji razgovora, korisničke postavke, prošle radnje ili čak naučeni obrasci.
 
-Bez memorije, AI aplikacije često su bezstanja, što znači da svaka interakcija započinje od nule. To dovodi do ponavljajućeg i frustrirajućeg korisničkog iskustva gdje agent "zaboravlja" prethodni kontekst ili preferencije.
+Bez memorije, AI aplikacije često nemaju trajno stanje, što znači da svaka interakcija počinje iznova. Zbog toga je korisničko iskustvo ponavljajuće i frustrirajuće jer agent „zaboravlja” prethodni kontekst ili postavke.
 
 ### Zašto je memorija važna?
 
-Inteligencija agenta duboko je povezana s njegovom sposobnošću prisjećanja i korištenja prošlih informacija. Memorija omogućuje agentima da budu:
+inteligencija agenta uvelike ovisi o njegovoj sposobnosti prisjećanja i korištenja prošlih informacija. Memorija agentima omogućuje da budu:
 
-• **Refleksivni**: Učenje iz prošlih radnji i ishoda.
+• **Promišljeni**: Uče iz prošlih radnji i njihovih ishoda.
 
-• **Interaktivni**: Održavanje konteksta tijekom tekućeg razgovora.
+• **Interaktivni**: Održavaju kontekst tijekom razgovora.
 
-• **Proaktivni i reaktivni**: Predviđanje potreba ili odgovaranje prikladno temeljem povijesnih podataka.
+• **Proaktivni i reaktivni**: Predviđaju potrebe ili primjereno reagiraju na temelju povijesnih podataka.
 
-• **Autonomni**: Samostalnije djelovanje crpeći iz pohranjena znanja.
+• **Autonomni**: Djeluju samostalnije oslanjajući se na pohranjeno znanje.
 
-Cilj implementacije memorije je učiniti agente pouzdanijima i sposobnijima.
+Cilj je implementacije memorije učiniti agente **pouzdanijima i sposobnijima**.
 
 ### Vrste memorije
 
 #### Radna memorija
 
-Zamislite je kao komad papira za bilješke kojeg agent koristi tijekom jedne, tekuće zadaće ili misaonog procesa. Drži neposredne informacije potrebne za izračun sljedećeg koraka.
+Zamislite je kao komad papira za bilješke kojim se agent služi tijekom pojedinačnog zadatka ili misaonog procesa koji je u tijeku. U njoj se čuvaju neposredne informacije potrebne za izračun sljedećeg koraka.
 
-Za AI agente, radna memorija često bilježi najrelevantnije informacije iz razgovora, čak i ako je cijela povijest chata dugačka ili skraćena. Fokusira se na izdvajanje ključnih elemenata poput zahtjeva, prijedloga, odluka i radnji.
+Kod AI agenata radna memorija često bilježi najvažnije informacije iz razgovora, čak i ako je cijela povijest razgovora duga ili skraćena. Usredotočuje se na izdvajanje ključnih elemenata kao što su zahtjevi, prijedlozi, odluke i radnje.
 
 **Primjer radne memorije**
 
-U agentu za rezervaciju putovanja, radna memorija može bilježiti trenutni zahtjev korisnika, poput "Želim rezervirati putovanje u Pariz". Taj specifični zahtjev se drži u neposrednom kontekstu agenta kako bi vodio trenutnu interakciju.
+Kod agenta za rezervaciju putovanja radna memorija može zabilježiti trenutačni korisnikov zahtjev, primjerice: „Želim rezervirati putovanje u Pariz.” Taj se konkretni zahtjev čuva u neposrednom kontekstu agenta kako bi usmjeravao trenutačnu interakciju.
 
 #### Kratkoročna memorija
 
-Ova vrsta memorije zadržava informacije tijekom trajanja pojedinačnog razgovora ili sesije. To je kontekst trenutnog chata, što omogućuje agentu da se pozove na prethodne dijelove dijaloga.
+Ova vrsta memorije zadržava informacije tijekom jednog razgovora ili sesije. Ona predstavlja kontekst trenutačnog razgovora i agentu omogućuje da se poziva na prethodne dijelove dijaloga.
 
-U primjerima [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK-a, to se mapira na `AgentSession`, koji se kreira s `agent.create_session()`. Sesija je ugrađena kratkoročna memorija frameworka: čuva kontekst razgovora dostupan dok se ista sesija ponovno koristi, ali taj kontekst se ne pohranjuje kada sesija završi ili se aplikacija ponovno pokrene. Za činjenice i preferencije koje trebaju preživjeti više sesija, koristite dugoročnu memoriju, obično putem baze podataka, vektorskog indeksa ili drugog trajnog spremišta.
+U [Microsoft Agent Frameworku](https://github.com/microsoft/agent-framework) uzorci za Python SDK odgovaraju objektu `AgentSession`, izrađenom pomoću `agent.create_session()`. Sesija je ugrađena kratkoročna memorija okvira: kontekst razgovora ostaje dostupan dok se ista sesija ponovno upotrebljava, no ne zadržava se nakon završetka sesije ili ponovnog pokretanja aplikacije. Za činjenice i postavke koje treba sačuvati između sesija upotrijebite dugoročnu memoriju, obično putem baze podataka, vektorskog indeksa ili druge trajne pohrane.
 
 **Primjer kratkoročne memorije**
 
-Ako korisnik pita, "Koliko bi koštao let za Pariz?" i potom nastavi s "A što je s smještajem tamo?", kratkoročna memorija osigurava da agent zna da se "tamo" odnosi na "Pariz" unutar istog razgovora.
+Ako korisnik pita: „Koliko bi koštao let do Pariza?”, a zatim nastavi s: „A koliko bi ondje koštao smještaj?”, kratkoročna memorija agentu omogućuje da zna kako se „ondje” odnosi na „Pariz” u okviru istog razgovora.
 
 #### Dugoročna memorija
 
-Ovo su informacije koje traju kroz više razgovora ili sesija. Omogućuje agentima da pamte korisničke preferencije, povijesne interakcije ili općenito znanje tijekom dužeg vremena. Važno je za personalizaciju.
+To su informacije koje se zadržavaju tijekom više razgovora ili sesija. Agentima omogućuje pamćenje korisničkih postavki, povijesti interakcija ili općeg znanja tijekom duljeg razdoblja. To je važno za personalizaciju.
 
 **Primjer dugoročne memorije**
 
-Dugoročna memorija može pohraniti da "Ben uživa u skijanju i aktivnostima na otvorenom, voli kavu s pogledom na planinu i želi izbjegavati napredne skijaške staze zbog prošle ozljede". Te informacije, naučene iz prethodnih interakcija, utječu na preporuke u budućim sesijama planiranja putovanja čineći ih izrazito personaliziranima.
+Dugoročna memorija može pohraniti da „Ben voli skijanje i aktivnosti na otvorenom, voli piti kavu s pogledom na planine i želi izbjegavati zahtjevne skijaške staze zbog prijašnje ozljede”. Te informacije, naučene iz prethodnih interakcija, utječu na preporuke u budućim sesijama planiranja putovanja i čine ih izrazito personaliziranima.
 
-#### Memorija ličnosti (Persona)
+#### Memorija persone
 
-Ova specijalizirana vrsta memorije pomaže agentu razviti dosljednu "osobnost" ili "personu". Omogućuje agentu da pamti detalje o sebi ili svojoj namijenjenoj ulozi, čineći interakcije fluidnijima i usmjerenijima.
+Ova specijalizirana vrsta memorije pomaže agentu razviti dosljednu „osobnost” ili „personu”. Agentu omogućuje pamćenje pojedinosti o sebi ili svojoj namijenjenoj ulozi, čime interakcije postaju prirodnije i usmjerenije.
 
-**Primjer memorije ličnosti**
-Ako je agent za putovanja dizajniran kao "stručni planer za skijanje", memorija ličnosti može pojačati ovu ulogu, utječući na njegove odgovore da budu u skladu s tonom i znanjem stručnjaka.
+**Primjer memorije persone**
+Ako je agent za putovanja osmišljen kao „stručnjak za planiranje skijanja”, memorija persone može učvrstiti tu ulogu i usmjeravati njegove odgovore tako da odgovaraju tonu i znanju stručnjaka.
 
-#### Radni tok/Epizodna memorija
+#### Tijek rada// epizodna memorija
 
-Ova memorija pohranjuje niz koraka koje agent poduzima tijekom složenog zadatka, uključujući uspjehe i neuspjehe. To je kao sjećanje na određene "epizode" ili prošla iskustva kako bi se iz njih učilo.
+Ova memorija pohranjuje slijed koraka koje agent poduzima tijekom složenog zadatka, uključujući uspjehe i neuspjehe. Slično je pamćenju konkretnih „epizoda” ili prošlih iskustava iz kojih agent može učiti.
 
 **Primjer epizodne memorije**
 
-Ako je agent pokušao rezervirati određeni let, ali je to propalo zbog nedostupnosti, epizodna memorija može zabilježiti ovaj neuspjeh, dopuštajući agentu da pokuša alternativne letove ili obavijesti korisnika o problemu na informiraniji način pri sljedećem pokušaju.
+Ako je agent pokušao rezervirati određeni let, ali nije uspio jer nije bilo mjesta, epizodna memorija može zabilježiti taj neuspjeh. Pri sljedećem pokušaju agent tako može odabrati drugi let ili korisniku bolje objasniti problem.
 
 #### Memorija entiteta
 
-Ovo uključuje izdvajanje i pamćenje specifičnih entiteta (poput ljudi, mjesta ili stvari) i događaja iz razgovora. Omogućuje agentu da izgradi strukturirano razumijevanje ključnih elemenata o kojima se raspravljalo.
+To obuhvaća izdvajanje i pamćenje konkretnih entiteta (kao što su ljudi, mjesta ili stvari) i događaja iz razgovora. Agentu omogućuje stvaranje strukturiranog razumijevanja ključnih elemenata o kojima se govorilo.
 
 **Primjer memorije entiteta**
 
-Iz razgovora o prošlom putovanju, agent može izdvojiti "Pariz," "Eiffelov toranj" i "večera u restoranu Le Chat Noir" kao entitete. U budućoj interakciji, agent može zapamtiti "Le Chat Noir" i ponuditi da napravi novu rezervaciju tamo.
+Iz razgovora o prošlom putovanju agent može izdvojiti „Pariz”, „Eiffelov toranj” i „večeru u restoranu Le Chat Noir” kao entitete. U budućoj interakciji agent se može prisjetiti restorana „Le Chat Noir” i ponuditi novu rezervaciju ondje.
 
-#### Strukturirani RAG (Retrieval Augmented Generation)
+#### Strukturirani RAG (Generiranje prošireno dohvaćanjem)
 
-Iako je RAG šira tehnika, "Strukturirani RAG" je istaknut kao moćna memorijska tehnologija. Izvlači gusto, strukturirano znanje iz raznih izvora (razgovora, e-pošte, slika) i koristi ga za poboljšanje preciznosti, prisjećanja i brzine u odgovorima. Za razliku od klasičnog RAG-a koji se oslanja isključivo na semantičku sličnost, Strukturirani RAG radi s unutarnjom strukturom informacija.
+Iako je RAG šira tehnika, „strukturirani RAG” ističe se kao moćna tehnologija za memoriju. Izdvaja guste, strukturirane informacije iz različitih izvora (poput razgovora, e-poruka i slika) te ih koristi za povećanje preciznosti, odziva i brzine odgovora. Za razliku od klasičnog RAG-a, koji se oslanja isključivo na semantičku sličnost, strukturirani RAG koristi inherentnu strukturu informacija.
 
 **Primjer strukturiranog RAG-a**
 
-Umjesto samo podudaranja ključnih riječi, Strukturirani RAG može rastaviti detalje leta (odredište, datum, vrijeme, aviokompanija) iz e-pošte i pohraniti ih na strukturiran način. To omogućava precizna upite poput "Koji let sam rezervirao za Pariz u utorak?"
+Umjesto da samo podudara ključne riječi, strukturirani RAG može izdvojiti pojedinosti o letu (odredište, datum, vrijeme, zrakoplovnu tvrtku) iz e-poruke i pohraniti ih na strukturiran način. To omogućuje precizne upite poput: „Koji sam let za Pariz rezervirao u utorak?”
 
 ## Implementacija i pohrana memorije
 
-Implementacija memorije za AI agente uključuje sustavni proces **upravljanja memorijom**, koji uključuje generiranje, pohranu, dohvaćanje, integraciju, ažuriranje i čak "zaboravljanje" (ili brisanje) informacija. Dohvaćanje je osobito važan aspekt.
+Implementacija memorije za AI agente obuhvaća sustavan proces **upravljanja memorijom**, koji uključuje generiranje, pohranu, dohvaćanje, integraciju, ažuriranje, pa čak i „zaboravljanje” (odnosno brisanje) informacija. Dohvaćanje je osobito važan aspekt.
 
-### Specijalizirani memorijski alati
+### Specijalizirani alati za memoriju
 
 #### Mem0
 
-Jedan od načina za pohranu i upravljanje memorijom agenta je korištenje specijaliziranih alata poput Mem0. Mem0 funkcionira kao sloj trajne memorije, omogućujući agentima da se prisjete relevantnih interakcija, pohranjuju korisničke preferencije i činjenice, te uče iz uspjeha i neuspjeha tijekom vremena. Ideja je pretvoriti agente bez stanja u one sa stanjem.
+Jedan od načina pohrane memorije agenta i upravljanja njome jest korištenje specijaliziranih alata kao što je Mem0. Mem0 funkcionira kao trajni memorijski sloj koji agentima omogućuje prisjećanje relevantnih interakcija, pohranu korisničkih postavki i činjeničnog konteksta te učenje iz uspjeha i neuspjeha tijekom vremena. Ideja je da agenti bez trajnog stanja postanu agenti s trajnim stanjem.
 
-Radi kroz **dvofazni memorijski proces: ekstrakciju i ažuriranje**. Prvo, poruke dodane u nit agenta šalju se Mem0 servisu, koji koristi Veliki jezični model (LLM) za sažimanje povijesti razgovora i izdvajanje novih memorija. Nakon toga, faza ažuriranja vođena LLM-om odlučuje hoće li se te memorije dodati, izmijeniti ili izbrisati, pohranjujući ih u hibridni podatkovni spremnik koji može uključivati vektorske, grafičke i baze s ključem-vrijednošću. Ovaj sustav također podržava različite vrste memorije i može uključiti graf memoriju za upravljanje odnosima između entiteta.
+Funkcionira putem **memorijskog procesa u dvije faze: izdvajanja i ažuriranja**. Najprije se poruke dodane u nit agenta šalju usluzi Mem0, koja koristi veliki jezični model (LLM) za sažimanje povijesti razgovora i izdvajanje novih memorija. Zatim faza ažuriranja koju vodi LLM određuje treba li te memorije dodati, izmijeniti ili izbrisati te ih pohranjuje u hibridnu pohranu podataka koja može obuhvaćati vektorske baze podataka, baze grafova i baze ključ-vrijednost. Ovaj sustav podržava i različite vrste memorije te može uključivati memoriju grafova za upravljanje odnosima među entitetima.
 
 #### Cognee
 
-Drugi moćan pristup je korištenje **Cognee**, otvorenog izvora semantičke memorije za AI agente koji pretvara strukturirane i nestrukturirane podatke u upitne grafove znanja podržane embeddingima. Cognee pruža **dvoslojnu arhitekturu** koja kombinira pretraživanje vektorske sličnosti s grafičkim odnosima, omogućujući agentima da razumiju ne samo koje su informacije slične, već i kako su koncepti povezani.
+Drugi moćan pristup jest korištenje alata **Cognee**, — otvorenog semantičkog memorijskog sustava za AI agente koji strukturirane i nestrukturirane podatke pretvara u grafe znanja koji se mogu pretraživati i koji su potkrijepljeni ugradnjama. Cognee nudi **arhitekturu s dvostrukom pohranom** koja objedinjuje vektorsko pretraživanje sličnosti i odnose u grafu te agentima omogućuje razumijevanje ne samo toga koje su informacije slične nego i načina na koji su pojmovi međusobno povezani.
 
-Izvrsno je u **hibridnom dohvaćanju** koje kombinira vektorsku sličnost, grafičku strukturu i LLM rezoniranje – od sirovog pretraživanja fragmenta do odgovaranja na pitanja svjesnog grafa. Sustav održava **živu memoriju** koja se razvija i raste dok ostaje upitna kao jedan povezani graf, podupirući kako kratkoročni kontekst sesije, tako i dugoročnu trajnu memoriju.
+Posebno je dobar u **hibridnom dohvaćanju** koje objedinjuje vektorsku sličnost, strukturu grafa i zaključivanje LLM-a — od izravnog dohvaćanja sirovih segmenata do odgovaranja na pitanja uz uvažavanje grafa. Sustav održava **živu memoriju** koja se razvija i raste, a pritom ostaje pretraživa kao jedan povezani graf te podržava i kratkoročni kontekst sesije i dugoročnu trajnu memoriju.
 
-Tutorijal u bilježnici Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) demonstrira izgradnju ovog jedinstvenog sloja memorije, s praktičnim primjerima unos različitih izvora podataka, vizualizacije grafa znanja i upita s različitim strategijama pretraživanja prilagođenima potrebama agenta.
+Vodič za bilježnicu Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) prikazuje izradu ovog objedinjenog memorijskog sloja i donosi praktične primjere unosa različitih izvora podataka, vizualizacije grafa znanja i slanja upita pomoću različitih strategija pretraživanja prilagođenih potrebama pojedinih agenata.
 
-### Pohrana memorije s RAG-om
+### Pohrana memorije pomoću RAG-a
 
-Osim specijaliziranih memorijskih alata poput Mem0, možete iskoristiti robusne usluge pretraživanja poput **Azure AI Search kao pozadinu za pohranu i dohvat memorija**, osobito za strukturirani RAG.
+Osim specijaliziranih alata za memoriju poput Mem0, možete iskoristiti robusne usluge pretraživanja kao što je **Azure AI Search kao pozadinski sustav za pohranu i dohvaćanje memorija**, osobito za strukturirani RAG.
 
-To vam omogućuje da ukorijenite odgovore svog agenta u vlastite podatke, osiguravajući relevantnije i točnije odgovore. Azure AI Search može se koristiti za pohranu korisničkih memorija o putovanjima, kataloge proizvoda ili bilo koje drugo domensko znanje.
+Tako možete utemeljiti odgovore agenta na vlastitim podacima te osigurati relevantnije i točnije odgovore. Azure AI Search može se koristiti za pohranu memorija o putovanjima pojedinih korisnika, kataloga proizvoda ili bilo kojeg drugog znanja specifičnog za određenu domenu.
 
-Azure AI Search podržava mogućnosti poput **Strukturiranog RAG-a**, koji izvrsno izvlači i dohvaća gusto, strukturirano znanje iz velikih skupova podataka kao što su povijesti razgovora, e-pošte ili čak slike. To pruža "superljudsku preciznost i prisjećanje" u usporedbi s tradicionalnim pristupima razlaganju teksta i embeddingom.
+Azure AI Search podržava mogućnosti kao što je **strukturirani RAG**, koji je iznimno učinkovit u izdvajanju i dohvaćanju gustih, strukturiranih informacija iz velikih skupova podataka, kao što su povijesti razgovora, e-poruke ili čak slike. U usporedbi s tradicionalnim pristupima dijeljenja teksta na segmente i izrade ugradnji, omogućuje „nadljudsku preciznost i odziv”.
 
-## Kako AI agenti postaju samopoboljšavajući
+## Stvaranje AI agenata koji se sami poboljšavaju
 
-Uobičajeni obrazac za samopoboljšavajuće agente uključuje uvođenje **"agenta znanja"**. Ovaj zasebni agent promatra glavni razgovor između korisnika i primarnog agenta. Njegova uloga je:
+Uobičajeni obrazac za agente koji se sami poboljšavaju uključuje uvođenje **"agenta znanja"**. Taj zasebni agent nadzire glavni razgovor između korisnika i primarnog agenta. Njegova je uloga:
 
-1. **Identificirati vrijedne informacije**: Odlučiti je li dio razgovora vrijedan spremanja kao opće znanje ili specifična korisnička preferencija.
+1. **Prepoznati vrijedne informacije**: Odrediti vrijedi li neki dio razgovora pohraniti kao opće znanje ili određenu korisničku postavku.
 
-2. **Izvlačenje i sažimanje**: Destilirati bitno učenje ili preferenciju iz razgovora.
+2. **Izdvojiti i sažeti**: Izdvojiti najvažnije naučene informacije ili postavke iz razgovora.
 
-3. **Spremanje u bazu znanja**: Trajno pohraniti izdvojene informacije, često u vektorsku bazu podataka, kako bi se mogle kasnije dohvatiti.
+3. **Pohraniti u bazu znanja**: Trajno pohraniti izdvojene informacije, često u vektorsku bazu podataka, kako bi se poslije mogle dohvatiti.
 
-4. **Nadopuna budućih upita**: Kada korisnik pokrene novi upit, agent znanja dohvaća relevantne pohranjene informacije i dodaje ih u korisnički upit, pružajući ključni kontekst primarnom agentu (slično RAG-u).
+4. **Proširiti buduće upite**: Kad korisnik pokrene novi upit, agent znanja dohvaća relevantne pohranjene informacije i dodaje ih korisničkom upitu, pružajući primarnom agentu ključan kontekst (slično kao kod RAG-a).
 
-### Optimizacije za memoriju
+### Optimizacija memorije
 
-• **Upravljanje latencijom**: Kako ne bi usporavali korisničke interakcije, može se koristiti jeftiniji, brži model za početnu brzu provjeru je li informacija vrijedna za spremanje ili dohvat, pri čemu se složeniji proces ekstrakcije/dohvata aktivira samo po potrebi.
+• **Upravljanje latencijom**: Kako se interakcije s korisnicima ne bi usporavale, isprva se može upotrijebiti jeftiniji i brži model za brzu procjenu isplati li se neku informaciju pohraniti ili dohvatiti, a složeniji postupak izdvajanja pozvati tek/kad je potrebno dohvaćanje.
 
-• **Održavanje baze znanja**: Za rastuću bazu znanja, rjeđe korištene informacije mogu se premjestiti u "hladnu pohranu" radi upravljanja troškovima.
+• **Održavanje baze znanja**: Kako bi se upravljalo troškovima baze znanja koja raste, rjeđe korištene informacije mogu se premjestiti u „hladnu pohranu”.
 
-## Imate li dodatnih pitanja o memoriji agenata?
+## Imate još pitanja o memoriji agenata?
 
-Pridružite se [Microsoft Foundry Discordu](https://discord.com/invite/ATgtXmAS5D) da se povežete s drugim učenicima, sudjelujete na radnim satima i dobijete odgovore na svoja pitanja o AI agentima.
+Pridružite se poslužitelju [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kako biste upoznali druge polaznike, sudjelovali u terminima za konzultacije i dobili odgovore na pitanja o AI agentima.
 ## Prethodna lekcija
 
-[Inženjering konteksta za AI agente](../12-context-engineering/README.md)
+[Inženjerstvo konteksta za AI agente](../12-context-engineering/README.md)
 
 ## Sljedeća lekcija
 

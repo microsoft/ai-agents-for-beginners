@@ -1,39 +1,39 @@
-# 🎨 Obrasci agentskog dizajna uz Microsoft Foundry (Responses API) (.NET)
+# 🎨 Obrasci dizajna agentskih sustava uz Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Ciljevi učenja
 
-Ovaj primjer prikazuje obrasce dizajna za poslovnu upotrebu za izradu inteligentnih agenata pomoću okvira Microsoft Agent Framework u .NET-u, uz integraciju s Microsoft Foundryjem (Responses API). Naučit ćete profesionalne obrasce i arhitekturne pristupe koji agente čine spremnima za produkciju, održivima i skalabilnima.
+Ovaj primjer prikazuje obrasce dizajna poslovne razine za izradu inteligentnih agenata pomoću okvira Microsoft Agent Framework u .NET-u uz (Responses API) integraciju. Naučit ćete profesionalne obrasce i arhitekturne pristupe koji agente čine spremnima za produkciju, jednostavnima za održavanje i skalabilnima.
 
-### Obrasci dizajna za poslovnu upotrebu
+### Obrasci dizajna za poduzeća
 
 - 🏭 **Tvornički obrazac**: Standardizirano stvaranje agenata uz ubrizgavanje ovisnosti
-- 🔧 **Obrazac graditelja**: Fluent konfiguracija i postavljanje agenata
-- 🧵 **Obrasci sigurni za niti**: Upravljanje istodobnim razgovorima
+- 🔧 **Obrazac graditelja**: Deklarativno konfiguriranje i postavljanje agenata
+- 🧵 **Obrasci sigurne uporabe s dretvama**: Istodobno upravljanje razgovorima
 - 📋 **Obrazac repozitorija**: Organizirano upravljanje alatima i mogućnostima
 
-## 🎯 Arhitekturne prednosti specifične za .NET
+## 🎯 Arhitektonske prednosti specifične za .NET
 
-### Značajke za poslovnu upotrebu
+### Značajke za poduzeća
 
-- **Snažno tipiziranje**: Provjera valjanosti tijekom prevođenja i podrška za IntelliSense
+- **Snažno tipiziranje**: Provjera tijekom prevođenja i podrška za IntelliSense
 - **Ubrizgavanje ovisnosti**: Integracija s ugrađenim spremnikom DI
 - **Upravljanje konfiguracijom**: Obrasci IConfiguration i Options
-- **Async/Await**: Prvoklasna podrška za asinkrono programiranje
+- **Async/Await**: Izvorna podrška za asinkrono programiranje
 
 ### Obrasci spremni za produkciju
 
 - **Integracija zapisivanja**: Podrška za ILogger i strukturirano zapisivanje
-- **Provjere stanja**: Ugrađeno praćenje i dijagnostika
-- **Provjera valjanosti konfiguracije**: Snažno tipiziranje s atributima podataka
+- **Provjere ispravnosti**: Ugrađeno praćenje i dijagnostika
+- **Provjera valjanosti konfiguracije**: Snažno tipiziranje uz atribute za provjeru valjanosti podataka
 - **Obrada pogrešaka**: Strukturirano upravljanje iznimkama
 
 ## 🔧 Tehnička arhitektura
 
 ### Temeljne komponente .NET-a
 
-- **Microsoft.Extensions.AI**: Objedinjene apstrakcije usluga umjetne inteligencije
-- **Microsoft.Agents.AI**: Okvir za orkestraciju agenata za poslovnu upotrebu
-- **Microsoft Foundry (Responses API)**: Obrasci klijenta API-ja visokih performansi
+- **Microsoft.Extensions.AI**: Ujedinjene apstrakcije usluga umjetne inteligencije
+- **Microsoft.Agents.AI**: Okvir za orkestraciju agenata za poduzeća
+- **Microsoft Foundry (Responses API)**: Obrasci klijenata API-ja visokih performansi
 - **Konfiguracijski sustav**: Integracija s appsettings.json i okruženjem
 
 ### Implementacija obrazaca dizajna
@@ -46,88 +46,88 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Prikazani obrasci za poslovnu upotrebu
+## 🏗️ Prikazani obrasci za poduzeća
 
-### 1. **Obrasci stvaranja**
+### 1. **Kreacijski obrasci**
 
-- **Tvornica agenata**: Centralizirano stvaranje agenata s dosljednom konfiguracijom
-- **Obrazac graditelja**: Fluent API za složenu konfiguraciju agenata
-- **Obrazac singletona**: Dijeljeni resursi i upravljanje konfiguracijom
+- **Tvornički obrazac agenata**: Centralizirano stvaranje agenata uz dosljednu konfiguraciju
+- **Obrazac graditelja**: Fluent API za složeno konfiguriranje agenata
+- **Obrazac jedinstvene instance**: Zajednički resursi i upravljanje konfiguracijom
 - **Ubrizgavanje ovisnosti**: Labava povezanost i mogućnost testiranja
 
-### 2. **Ponašajni obrasci**
+### 2. **Obrasci ponašanja**
 
-- **Obrazac strategije**: Zamjenjive strategije izvođenja alata
-- **Obrazac naredbe**: Enkapsulirane operacije agenata s poništavanjem i ponovnim izvođenjem
-- **Obrazac promatrača**: Upravljanje životnim ciklusom agenata vođeno događajima
-- **Metoda predloška**: Standardizirani tijekovi rada za izvođenje agenata
+- **Strategijski obrazac**: Izmjenjive strategije izvršavanja alata
+- **Naredbeni obrazac**: Enkapsulirane operacije agenata s poništavanjem/ponovnim izvođenjem
+- **Promatrački obrazac**: Upravljanje životnim ciklusom agenata vođeno događajima
+- **Predložak-metoda**: Standardizirani tijekovi izvršavanja agenata
 
 ### 3. **Strukturni obrasci**
 
-- **Obrazac prilagodnika**: Integracijski sloj za Microsoft Foundry (Responses API)
-- **Obrazac dekoratora**: Proširenje mogućnosti agenata
-- **Obrazac fasade**: Pojednostavljena sučelja za interakciju s agentima
-- **Obrazac posrednika**: Lijeno učitavanje i predmemoriranje za bolje performanse
+- **Adapterski obrazac**: Microsoft Foundry (Responses API) integracijski sloj
+- **Dekoratorski obrazac**: Proširenje mogućnosti agenata
+- **Fasadni obrazac**: Pojednostavljena sučelja za interakciju s agentima
+- **Proxijevski obrazac**: Lijeno učitavanje i predmemoriranje radi boljih performansi
 
 ## 📚 Načela dizajna za .NET
 
-### Načela SOLID
+### SOLID načela
 
 - **Jedna odgovornost**: Svaka komponenta ima jednu jasnu svrhu
-- **Otvorenost/zatvorenost**: Proširivo bez izmjena
-- **Liskovljeva zamjena**: Implementacije alata utemeljene na sučeljima
+- **Otvoreno/zatvoreno**: Proširivo bez izmjena
+- **Liskovljeva zamjena**: Implementacije alata temeljene na sučeljima
 - **Razdvajanje sučelja**: Usmjerena, kohezivna sučelja
-- **Inverzija ovisnosti**: Ovisite o apstrakcijama, a ne konkretnim implementacijama
+- **Inverzija ovisnosti**: Ovisite o apstrakcijama, a ne o konkretnim implementacijama
 
 ### Čista arhitektura
 
-- **Domenski sloj**: Temeljne apstrakcije agenata i alata
-- **Aplikacijski sloj**: Orkestracija agenata i tijekovi rada
-- **Infrastrukturni sloj**: Integracija s Microsoft Foundryjem (Responses API) i vanjskim uslugama
-- **Prezentacijski sloj**: Interakcija s korisnikom i oblikovanje odgovora
+- **Domenska razina**: Temeljne apstrakcije agenata i alata
+- **Aplikacijska razina**: Orkestracija agenata i tijekovi rada
+- **Infrastrukturna razina**: Microsoft Foundry (Responses API) integracija i vanjske usluge
+- **Prezentacijska razina**: Interakcija s korisnikom i oblikovanje odgovora
 
-## 🔒 Razmatranja za poslovnu upotrebu
+## 🔒 Razmatranja za poduzeća
 
 ### Sigurnost
 
 - **Upravljanje vjerodajnicama**: Sigurno rukovanje API ključevima pomoću IConfiguration
-- **Provjera valjanosti ulaza**: Snažno tipiziranje i provjera valjanosti atributima podataka
-- **Sanitizacija izlaza**: Sigurna obrada i filtriranje odgovora
-- **Zapisivanje revizijskog traga**: Sveobuhvatno praćenje operacija
+- **Provjera valjanosti unosa**: Snažno tipiziranje i provjera valjanosti atributima za podatke
+- **Čišćenje izlaznih podataka**: Sigurna obrada i filtriranje odgovora
+- **Zapisivanje revizijskih događaja**: Sveobuhvatno praćenje operacija
 
 ### Performanse
 
 - **Asinkroni obrasci**: Neblokirajuće I/O operacije
 - **Udruživanje veza**: Učinkovito upravljanje HTTP klijentima
-- **Predmemoriranje**: Predmemoriranje odgovora za bolje performanse
-- **Upravljanje resursima**: Ispravno oslobađanje i čišćenje resursa
+- **Predmemoriranje**: Predmemoriranje odgovora radi boljih performansi
+- **Upravljanje resursima**: Pravilni obrasci oslobađanja resursa i čišćenja
 
 ### Skalabilnost
 
-- **Sigurnost niti**: Podrška za istodobno izvođenje agenata
+- **Sigurnost pri radu s dretvama**: Podrška za istodobno izvršavanje agenata
 - **Udruživanje resursa**: Učinkovito iskorištavanje resursa
 - **Upravljanje opterećenjem**: Ograničavanje brzine i upravljanje povratnim pritiskom
-- **Nadzor**: Mjerne vrijednosti performansi i provjere stanja
+- **Praćenje**: Pokazatelji performansi i provjere ispravnosti
 
 ## 🚀 Uvođenje u produkciju
 
 - **Upravljanje konfiguracijom**: Postavke specifične za okruženje
 - **Strategija zapisivanja**: Strukturirano zapisivanje s ID-ovima korelacije
-- **Obrada pogrešaka**: Globalna obrada iznimaka uz odgovarajući oporavak
-- **Nadzor**: Uvidi u aplikaciju i brojači performansi
-- **Testiranje**: Jedinični testovi, integracijski testovi i obrasci testiranja opterećenja
+- **Obrada pogrešaka**: Globalna obrada iznimki uz odgovarajući oporavak
+- **Praćenje**: Uvidi u aplikaciju i brojači performansi
+- **Testiranje**: Obrasci jediničnih, integracijskih i testova opterećenja
 
-Jeste li spremni izraditi inteligentne agente za poslovnu upotrebu u .NET-u? Osmislimo robusno rješenje! 🏢✨
+Spremni ste izraditi inteligentne agente poslovne razine u .NET-u? Osmislimo robusno rješenje! 🏢✨
 
 ## 🚀 Početak rada
 
-Agenti u ovom primjeru izvode se unutar procesa. Pozivaju API projekta Responses za zaključivanje modela; nisu registrirane verzije agenata u Foundryju. U prikvačenim SDK paketima neke su vrste za Responses i alate označene kao eksperimentalne; primjeri izričito omogućuju te dijagnostičke poruke.
+Agenti u ovom primjeru izvode se unutar procesa. Za zaključivanje modela pozivaju projektni Responses API; nisu registrirane verzije agenata u Foundryju. Verzije SDK paketa koje su ovdje fiksirane označavaju neke vrste Responses i alata kao eksperimentalne; primjeri izričito prihvaćaju te dijagnostičke poruke.
 
 ### Preduvjeti
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ili noviji
-- [Pretplata na Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry i implementacijom modela koja podržava Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se pomoću `az login`
+- Pretplata na [Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry i implementacijom modela koja podržava Responses
+- Azure CLI [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se pomoću `az login`
 
 ### Obavezne varijable okruženja
 
@@ -157,7 +157,7 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Ili pomoću dotnet CLI-ja:
+Ili putem dotnet CLI-ja:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs

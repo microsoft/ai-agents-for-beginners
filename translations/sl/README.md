@@ -1,25 +1,25 @@
-# Agenti umetne inteligence za začetnike – tečaj
+# Umetna inteligenca: agentski sistemi za začetnike – tečaj
 
-![Agenti umetne inteligence za začetnike](../../translated_images/sl/repo-thumbnailv3.917487e234b90100.webp)
+![Agentski sistemi umetne inteligence za začetnike](../../translated_images/sl/repo-thumbnailv3.917487e234b90100.webp)
 
-## Tečaj, ki uči vsega, kar morate vedeti za začetek ustvarjanja agentov umetne inteligence
+## Tečaj, ki vas nauči vsega, kar morate vedeti za začetek razvoja agentov umetne inteligence
 
 [![Licenca GitHub](https://img.shields.io/github/license/microsoft/ai-agents-for-beginners.svg)](https://github.com/microsoft/ai-agents-for-beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
-[![Sodelavci GitHub](https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
-[![Težave GitHub](https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst)
-[![Zahtevki za združitev GitHub](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
-[![Prispevki dobrodošli](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
+[![Sodelavci na GitHubu](https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
+[![Težave na GitHubu](https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst)
+[![Zahteve za združitev na GitHubu](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
+[![Prispevki so dobrodošli](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
 ### 🌐 Podpora za več jezikov
 
-#### Prevodi, vzdrževani s pomočjo [Co-op Translator](https://github.com/Azure/co-op-translator)
+#### Prevode vzdržuje [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabščina](../ar/README.md) | [Bengalščina](../bn/README.md) | [Bolgarščina](../bg/README.md) | [Burmanščina (Mjanmar)](../my/README.md) | [Kitajščina (poenostavljena)](../zh-CN/README.md) | [Kitajščina (tradicionalna, Hongkong)](../zh-HK/README.md) | [Kitajščina (tradicionalna, Macao)](../zh-MO/README.md) | [Kitajščina (tradicionalna, Tajvan)](../zh-TW/README.md) | [Hrvaščina](../hr/README.md) | [Češčina](../cs/README.md) | [Danščina](../da/README.md) | [Nizozemščina](../nl/README.md) | [Estonščina](../et/README.md) | [Finščina](../fi/README.md) | [Francoščina](../fr/README.md) | [Nemščina](../de/README.md) | [Grščina](../el/README.md) | [Hebrejščina](../he/README.md) | [Hindijščina](../hi/README.md) | [Madžarščina](../hu/README.md) | [Indonezijščina](../id/README.md) | [Italijanščina](../it/README.md) | [Japonščina](../ja/README.md) | [Kanadščina](../kn/README.md) | [Kmerščina](../km/README.md) | [Korejščina](../ko/README.md) | [Litovščina](../lt/README.md) | [Malajščina](../ms/README.md) | [Malajalamščina](../ml/README.md) | [Maratščina](../mr/README.md) | [Nepalščina](../ne/README.md) | [Nigerijska pidžinščina](../pcm/README.md) | [Norveščina](../no/README.md) | [Perzijščina (farsi)](../fa/README.md) | [Poljščina](../pl/README.md) | [Portugalščina (Brazilija)](../pt-BR/README.md) | [Portugalščina (Portugalska)](../pt-PT/README.md) | [Pandžabščina (gurmuki)](../pa/README.md) | [Romunščina](../ro/README.md) | [Ruščina](../ru/README.md) | [Srbščina (cirilica)](../sr/README.md) | [Slovaščina](../sk/README.md) | [Slovenščina](./README.md) | [Španščina](../es/README.md) | [Svahilščina](../sw/README.md) | [Švedščina](../sv/README.md) | [Tagalogščina (filipinščina)](../tl/README.md) | [Tamilščina](../ta/README.md) | [Teluguščina](../te/README.md) | [Tajščina](../th/README.md) | [Turščina](../tr/README.md) | [Ukrajinščina](../uk/README.md) | [Urdujščina](../ur/README.md) | [Vietnamščina](../vi/README.md)
+[arabščina](../ar/README.md) | [bengalščina](../bn/README.md) | [bolgarščina](../bg/README.md) | [burmanščina (Mjanmar)](../my/README.md) | [kitajščina (poenostavljena)](../zh-CN/README.md) | [kitajščina (tradicionalna, Hongkong)](../zh-HK/README.md) | [kitajščina (tradicionalna, Makav)](../zh-MO/README.md) | [kitajščina (tradicionalna, Tajvan)](../zh-TW/README.md) | [hrvaščina](../hr/README.md) | [češčina](../cs/README.md) | [danščina](../da/README.md) | [nizozemščina](../nl/README.md) | [estonščina](../et/README.md) | [finščina](../fi/README.md) | [francoščina](../fr/README.md) | [nemščina](../de/README.md) | [grščina](../el/README.md) | [hebrejščina](../he/README.md) | [hindijščina](../hi/README.md) | [madžarščina](../hu/README.md) | [indonezijščina](../id/README.md) | [italijanščina](../it/README.md) | [japonščina](../ja/README.md) | [kanada](../kn/README.md) | [kmerščina](../km/README.md) | [korejščina](../ko/README.md) | [litovščina](../lt/README.md) | [malajščina](../ms/README.md) | [malajalamščina](../ml/README.md) | [maratščina](../mr/README.md) | [nepalščina](../ne/README.md) | [nigerijski pidžin](../pcm/README.md) | [norveščina](../no/README.md) | [perzijščina (farsi)](../fa/README.md) | [poljščina](../pl/README.md) | [portugalščina (Brazilija)](../pt-BR/README.md) | [portugalščina (Portugalska)](../pt-PT/README.md) | [pandžabščina (gurmukhi)](../pa/README.md) | [romunščina](../ro/README.md) | [ruščina](../ru/README.md) | [srbščina (cirilica)](../sr/README.md) | [slovaščina](../sk/README.md) | [slovenščina](./README.md) | [španščina](../es/README.md) | [svahilščina](../sw/README.md) | [švedščina](../sv/README.md) | [tagalogščina (filipinščina)](../tl/README.md) | [tamilščina](../ta/README.md) | [telugščina](../te/README.md) | [tajščina](../th/README.md) | [turščina](../tr/README.md) | [ukrajinščina](../uk/README.md) | [urdujščina](../ur/README.md) | [vietnamščina](../vi/README.md)
 
-> **Raje klonirate lokalno?**
+> **Raje klonirate lokalno??**
 >
-> To skladišče vključuje prevode v več kot 50 jezikov, kar znatno poveča velikost prenosa. Če želite klonirati brez prevodov, uporabite delno prevzemanje:
+> Ta repozitorij vključuje prevode v več kot 50 jezikov, kar znatno poveča velikost prenosa. Če želite klonirati repozitorij brez prevodov, uporabite delni prevzem:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -35,83 +35,83 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Tako boste dobili vse, kar potrebujete za dokončanje tečaja, prenos pa bo precej hitrejši.
+> Tako boste dobili vse, kar potrebujete za dokončanje tečaja, prenos pa bo veliko hitrejši.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Dodatne jezikovne možnosti najdete v [podprtih jezikih Co-op Translator](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
+**Za dodatne jezikovne možnosti glejte [jezike, ki jih podpira Co-op Translator](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
 
-[![Opazovalci GitHub](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
-[![Razcepi GitHub](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
-[![Zvezdice GitHub](https://img.shields.io/github/stars/microsoft/ai-agents-for-beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/ai-agents-for-beginners/stargazers/?WT.mc_id=academic-105485-koreyst)
+[![Opazovalci na GitHubu](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
+[![Razcepi na GitHubu](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
+[![Zvezdice na GitHubu](https://img.shields.io/github/stars/microsoft/ai-agents-for-beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/ai-agents-for-beginners/stargazers/?WT.mc_id=academic-105485-koreyst)
 
 [![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/ATgtXmAS5D)](https://discord.com/invite/ATgtXmAS5D)
 
 
 ## 🌱 Začetek
 
-Ta tečaj vključuje lekcije o osnovah ustvarjanja agentov umetne inteligence. Vsaka lekcija obravnava svojo temo, zato lahko začnete kjer koli želite!
+Ta tečaj vključuje lekcije, ki obravnavajo osnove razvoja agentov umetne inteligence. Vsaka lekcija obravnava svojo temo, zato lahko začnete kjer koli želite!
 
-Ta tečaj je na voljo v več jezikih. Oglejte si [razpoložljive jezike tukaj](#-multi-language-support). 
+Tečaj je na voljo v več jezikih. Obiščite našo stran z [razpoložljivimi jeziki](#-multi-language-support). 
 
-Če želite predlagano učno pot in pozive za pregled posameznih lekcij, si oglejte [študijski vodnik](./STUDY_GUIDE.md).
+Če želite predlagano učno pot in vprašanja za ponovitev po posameznih lekcijah, si oglejte [študijski vodnik](./STUDY_GUIDE.md).
 
-Če prvič ustvarjate z modeli generativne umetne inteligence, si oglejte naš tečaj [Generativna umetna inteligenca za začetnike](https://aka.ms/genai-beginners), ki vključuje 21 lekcij o ustvarjanju z GenAI.
+Če boste generativne modele umetne inteligence uporabljali prvič, si oglejte naš tečaj [Generativna umetna inteligenca za začetnike](https://aka.ms/genai-beginners) ki vključuje 21 lekcij o razvoju z GenAI.
 
-Ne pozabite [dodati zvezdice (🌟) temu skladišču](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) in [razcepiti to skladišče](https://github.com/microsoft/ai-agents-for-beginners/fork), da boste lahko zagnali kodo.
+Ne pozabite [dodati zvezdice (🌟) temu repozitoriju](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) in [razcepiti ta repozitorij](https://github.com/microsoft/ai-agents-for-beginners/fork) za zagon kode.
 
-### Spoznajte druge udeležence in dobite odgovore na vprašanja
+### Spoznajte druge udeležence in dobite odgovore na svoja vprašanja
 
-Če se vam zatakne ali imate kakršna koli vprašanja o ustvarjanju agentov umetne inteligence, se pridružite našemu namenskem kanalu Discord v strežniku [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord).
+Če se vam zatakne ali imate vprašanja o razvoju agentov umetne inteligence, se pridružite našemu posebnemu kanalu Discord v [Discordu Microsoft Foundry](https://aka.ms/ai-agents/discord).
 
 ### Kaj potrebujete 
 
-Vsaka lekcija v tem tečaju vključuje primere kode, ki jih najdete v mapi code_samples. [Razcep tega skladišča](https://github.com/microsoft/ai-agents-for-beginners/fork) vam omogoča, da ustvarite svojo kopijo.  
+Vsaka lekcija v tem tečaju vključuje primere kode, ki jih najdete v mapi code_samples Lahko [razcepiti ta repozitorij](https://github.com/microsoft/ai-agents-for-beginners/fork) in ustvariti svojo kopijo.  
 
-Glavni zvezki Python zaženejo agente Microsoft Agent Framework v vašem jedru Jupyter in kličejo Responses API v projektu Microsoft Foundry. Zagon zvezka ne uvede agenta. Poznejše lekcije obravnavajo upravljane agente s pozivi in uvedbo lastne kode kot gostovanega agenta.
+Glavni zvezki Jupyter s Pythonom poganjajo agente Microsoft Agent Framework v vašem jedru Jupyter in kličejo API Responses v projektu Microsoft Foundry. Zagon zvezka ne uvede agenta. Poznejše lekcije obravnavajo upravljane agente s pozivi in uvedbo vaše kode kot gostovanega agenta.
 
-- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — za primere v oblaku je potrebna naročnina Azure. Uporabite lahko osebni Microsoftov račun; službeni ali šolski račun in nov najemnik nista potrebna. Za prijavo in dostop do projekta glejte [Nastavitev tečaja](./00-course-setup/README.md).
+- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — za primere v oblaku je potrebna naročnina Azure. Uporabite lahko osebni Microsoftov račun; službeni ali šolski račun in nov najemnik nista potrebna. Glejte [Nastavitev tečaja](./00-course-setup/README.md) za prijavo in dostop do projekta.
 
-Ta tečaj uporablja naslednja ogrodja in storitve za agente umetne inteligence podjetja Microsoft:
+Ta tečaj uporablja naslednje Microsoftove ogrodja in storitve za agente umetne inteligence:
 
 - [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/agent-framework/overview/)
 - [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 
-Nekateri vzorci kode podpirajo tudi alternativne ponudnike, združljive z OpenAI, kot je [MiniMax](https://platform.minimaxi.com/), ki ponuja modele z velikim kontekstom (do 204K žetonov). Za podrobnosti o konfiguraciji glejte [Nastavitev tečaja](./00-course-setup/README.md).
+Nekateri vzorci kode podpirajo tudi alternativne ponudnike, združljive z OpenAI, kot je [MiniMax](https://platform.minimaxi.com/), ki ponuja modele z velikim kontekstnim oknom (do 204K žetonov)Glejte [Nastavitev tečaja](./00-course-setup/README.md) za podrobnosti o konfiguraciji.
 
-Za več informacij o zagonu kode za ta tečaj obiščite [Nastavitev tečaja](./00-course-setup/README.md).
+Za več informacij o izvajanju kode v tem tečaju obiščite [Nastavitev tečaja](./00-course-setup/README.md).
 
 ## 🙏 Želite pomagati?
 
-Imate predloge ali ste našli pravopisne napake oziroma napake v kodi? [Prijavite težavo](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) ali [ustvarite zahtevek za združitev](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
+Imate predloge ali ste našli pravopisne napake oziroma napake v kodi? [Odprite prijavo](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) ali [ustvarite zahtevo za združitev](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 
 
 ## 📂 Vsaka lekcija vključuje
 
-- Pisno lekcijo v datoteki README, po možnosti tudi z videoposnetkom
-- Vzorčne kode Python in/ali .NET; večina primerov Python v oblaku uporablja Microsoft Agent Framework z Microsoft Foundry
-- Povezave do dodatnih virov za nadaljevanje učenja
+- pisno lekcijo v datoteki README in, kjer je na voljo, tudi videoposnetek
+- Pythonove/in/ali vzorčne kode za .NET; večina vzorcev za Python v oblaku uporablja Microsoft Agent Framework z Microsoft Foundry
+- povezave do dodatnih virov za nadaljevanje učenja
 
 
 ## 🗃️ Lekcije
 
 | **Lekcija**                                   | **Besedilo in koda**                                    | **Videoposnetek**                                                  | **Dodatno učenje**                                                                     |
 |----------------------------------------------|----------------------------------------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| Uvod v agente umetne inteligence in primere njihove uporabe       | [Povezava](./01-intro-to-ai-agents/README.md)          | [Videoposnetek](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Raziskovanje ogrodij za agente umetne inteligence              | [Povezava](./02-explore-agentic-frameworks/README.md)  | [Videoposnetek](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Razumevanje vzorcev zasnove agentov umetne inteligence     | [Povezava](./03-agentic-design-patterns/README.md)     | [Videoposnetek](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Vzorec zasnove uporabe orodij                      | [Povezava](./04-tool-use/README.md)                    | [Videoposnetek](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Uvod v agente umetne inteligence in njihove primere uporabe       | [Povezava](./01-intro-to-ai-agents/README.md)          | [Videoposnetek](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Raziskovanje ogrodij za agentsko umetno inteligenco              | [Povezava](./02-explore-agentic-frameworks/README.md)  | [Videoposnetek](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Razumevanje vzorcev načrtovanja agentske umetne inteligence     | [Povezava](./03-agentic-design-patterns/README.md)     | [Videoposnetek](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Vzorec načrtovanja uporabe orodij                      | [Povezava](./04-tool-use/README.md)                    | [Videoposnetek](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Agentski RAG                                  | [Povezava](./05-agentic-rag/README.md)                 | [Videoposnetek](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Ustvarjanje zaupanja vrednih agentov umetne inteligence               | [Povezava](./06-building-trustworthy-agents/README.md) | [Videoposnetek](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Vzorec zasnove načrtovanja                      | [Povezava](./07-planning-design/README.md)             | [Videoposnetek](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Vzorec zasnove več agentov                   | [Povezava](./08-multi-agent/README.md)                 | [Videoposnetek](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Vzorec zasnove metakognicije                 | [Povezava](./09-metacognition/README.md)               | [Videoposnetek](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Razvoj zaupanja vrednih agentov umetne inteligence               | [Povezava](./06-building-trustworthy-agents/README.md) | [Videoposnetek](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Vzorec načrtovanja                      | [Povezava](./07-planning-design/README.md)             | [Videoposnetek](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Vzorec načrtovanja večagentnih sistemov                   | [Povezava](./08-multi-agent/README.md)                 | [Videoposnetek](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Vzorec načrtovanja metakognicije                 | [Povezava](./09-metacognition/README.md)               | [Videoposnetek](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Agenti umetne inteligence v produkciji                      | [Povezava](./10-ai-agents-production/README.md)        | [Videoposnetek](https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl)  | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Uporaba agentskih protokolov (MCP, A2A in NLWeb) | [Povezava](./11-agentic-protocols/README.md)           | [Videoposnetek](https://youtu.be/X-Dh9R3Opn8)                                 | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Inženiring konteksta za agente umetne inteligence            | [Povezava](./12-context-engineering/README.md)         | [Videoposnetek](https://youtu.be/F5zqRV7gEag)                                 | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Upravljanje agentskega pomnilnika                      | [Povezava](./13-agent-memory/README.md)     |      [Videoposnetek](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
 | Raziskovanje ogrodja Microsoft Agent Framework                         | [Povezava](./14-microsoft-agent-framework/README.md)                            |                                                            |                                                                                        |
-| Ustvarjanje agentov za upravljanje računalnika (CUA)           | [Povezava](./15-browser-use/README.md)     |                                                            | [Povezava](https://docs.browser-use.com/examples/templates/playwright-integration)         |
+| Razvoj agentov za upravljanje računalnika (CUA)           | [Povezava](./15-browser-use/README.md)     |                                                            | [Povezava](https://docs.browser-use.com/examples/templates/playwright-integration)         |
 | Uvajanje razširljivih agentov                    | [Povezava](./16-deploying-scalable-agents/README.md) |                                                    | [Povezava](https://learn.microsoft.com/azure/foundry/agents/overview)                      |
 | Ustvarjanje lokalnih agentov umetne inteligence                     | [Povezava](./17-creating-local-ai-agents/README.md)  |                                                    | [Povezava](https://learn.microsoft.com/azure/foundry-local/get-started)                   |
 | Zaščita agentov umetne inteligence                           | [Povezava](./18-securing-ai-agents/README.md)  |                                                            | [Povezava](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
@@ -127,11 +127,11 @@ Naša ekipa pripravlja tudi druge tečaje! Oglejte si:
 [![LangChain za začetnike](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / agenti
+### Azure / Edge / MCP / Agenti
 [![AZD za začetnike](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Robna umetna inteligenca za začetnike](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP za začetnike](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Agenti umetne inteligence za začetnike](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Agenti UI za začetnike](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
@@ -143,7 +143,7 @@ Naša ekipa pripravlja tudi druge tečaje! Oglejte si:
 
 ---
  
-### Temeljno učenje
+### Osnovno učenje
 [![Strojno učenje za začetnike](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Podatkovna znanost za začetnike](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![Umetna inteligenca za začetnike](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
@@ -155,47 +155,47 @@ Naša ekipa pripravlja tudi druge tečaje! Oglejte si:
 ---
  
 ### Serija Copilot
-[![Copilot za programiranje v paru z umetno inteligenco](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot za programiranje v paru z UI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot za C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilotova pustolovščina](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Pustolovščina Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## 🌟 Zahvale skupnosti
+## 🌟 Zahvala skupnosti
 
-Zahvaljujemo se [Shivamu Goyalu](https://www.linkedin.com/in/shivam2003/) za prispevane pomembne vzorce kode, ki prikazujejo agentni RAG. 
+Zahvaljujemo se [Shivamu Goyalu](https://www.linkedin.com/in/shivam2003/) za prispevek pomembnih vzorcev kode, ki prikazujejo agentni RAG. 
 
 ## Prispevanje
 
-Ta projekt pozdravlja prispevke in predloge.  Za večino prispevkov se morate strinjati z
-pogodbo Contributor License Agreement (CLA), ki potrjuje, da imate pravico podeliti in nam dejansko podeljujete
-pravice za uporabo vašega prispevka. Podrobnosti najdete na <https://cla.opensource.microsoft.com>.
+Projekt sprejema prispevke in predloge. Za večino prispevkov se morate strinjati z
+pogodbo o licenci za prispevke (CLA) ki potrjuje, da imate pravico in da nam dejansko podeljujete
+pravice do uporabe vašega prispevka. Podrobnosti najdete na <https://cla.opensource.microsoft.com>.
 
-Ko oddate zahtevo za združitev (pull request), bo bot CLA samodejno ugotovil, ali morate predložiti
-CLA, in ustrezno označil PR (npr. s preverjanjem stanja ali komentarjem). Preprosto sledite navodilom,
-ki jih poda bot. To boste morali storiti samo enkrat za vse repozitorije, ki uporabljajo naš CLA.
+Ko oddate zahtevo za združitev, bo bot CLA samodejno ugotovil, ali morate predložiti
+CLA in ustrezno označil zahtevo za združitev (npr. preverjanje stanja, komentar). Preprosto sledite navodilom
+bota. To boste morali storiti samo enkrat za vse repozitorije, ki uporabljajo našo CLA.
 
-Ta projekt je sprejel [Microsoftov kodeks ravnanja za odprtokodne projekte](https://opensource.microsoft.com/codeofconduct/).
-Za več informacij si oglejte [pogosta vprašanja o kodeksu ravnanja](https://opensource.microsoft.com/codeofconduct/faq/) ali
-se z dodatnimi vprašanji ali komentarji obrnite na [opencode@microsoft.com](mailto:opencode@microsoft.com).
+Ta projekt je sprejel [Microsoftov kodeks ravnanja za odprtokodno skupnost](https://opensource.microsoft.com/codeofconduct/).
+Več informacij najdete v [pogostih vprašanjih o kodeksu ravnanja](https://opensource.microsoft.com/codeofconduct/faq/) ali
+se obrnite na [opencode@microsoft.com](mailto:opencode@microsoft.com) z morebitnimi dodatnimi vprašanji ali komentarji.
 
 ## Blagovne znamke
 
-Ta projekt lahko vsebuje blagovne znamke ali logotipe projektov, izdelkov ali storitev. Dovoljena uporaba Microsoftovih
-blagovnih znamk ali logotipov je pogojena z upoštevanjem
-[Microsoftovih smernic za blagovne znamke in znamčenje](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
-Uporaba Microsoftovih blagovnih znamk ali logotipov v spremenjenih različicah tega projekta ne sme povzročiti zmede ali namigovati na Microsoftovo sponzorstvo.
-Za uporabo blagovnih znamk ali logotipov tretjih oseb veljajo njihove politike.
+Ta projekt lahko vsebuje blagovne znamke ali logotipe projektov, izdelkov ali storitev. Pooblaščena uporaba Microsoftovih
+blagovnih znamk ali logotipov mora biti v skladu z
+[Microsoftovimi smernicami za blagovne znamke in identiteto znamke](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
+Uporaba Microsoftovih blagovnih znamk ali logotipov v spremenjenih različicah tega projekta ne sme povzročati zmede ali namigovati na Microsoftovo sponzorstvo.
+Za uporabo blagovnih znamk ali logotipov tretjih oseb veljajo pravilniki teh tretjih oseb.
 
 ## Pomoč
 
 
-Če naletite na težave ali imate vprašanja o izdelavi aplikacij z umetno inteligenco, se pridružite:
+Če se zataknete ali imate vprašanja glede izdelave aplikacij z umetno inteligenco, se pridružite:
 
-[![Discord Microsoft Foundry](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
+[![strežniku Discord za Microsoft Foundry](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
 
-Če želite posredovati povratne informacije o izdelku ali prijaviti napake med izdelavo, obiščite:
+Če želite poslati povratne informacije o izdelku ali prijaviti napake pri razvoju, obiščite:
 
-[![Forum za razvijalce Microsoft Foundry](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![forum za razvijalce Microsoft Foundry](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 

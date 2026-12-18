@@ -1,12 +1,12 @@
-# Odgovori za preverjanje znanja
+# Odgovori na preverjanje znanja
 
 ## Vprašanje 1
 
-**Odgovor: A2.** Več agentov je koristnih, ko ima naloga različne specializirane vloge, ločena orodja ali dovoljenja ter jasne predaje, ki zahtevajo usklajevanje. Preprost podporni bot je navadno lahko en agent. Veliko število enakih zahtev je predvsem vprašanje skalabilnosti in samo po sebi ne zahteva zasnove z več agenti.
+**Odgovor: A2.** Več agentov je uporabnih, kadar ima naloga različne specializirane vloge, ločena orodja ali dovoljenja ter jasno določene predaje, ki jih je treba usklajevati. Preprost podporni bot lahko običajno ostane en sam agent. Veliko število enakih zahtevkov je predvsem vprašanje skaliranja in samo po sebi ne zahteva zasnove z več agenti.
 
 ## Vprašanje 2
 
-**Odgovor: A1.** Z enim agentom je navadno lažje testirati, opazovati in upravljati, kadar lahko en nabor navodil in orodij opravi nalogo. Dostop do več orodij ne zahteva samodejno več agentov. Ločene vloge z različnimi dovoljenji in zahtevami po reviziji lahko upravičijo zasnovo z več agenti.
+**Odgovor: A1.** En sam agent je običajno lažje preizkušati, opazovati in upravljati, kadar lahko nalogo opravi z enim naborom navodil in orodij. Dostop do več orodij samodejno ne zahteva več agentov. Ločene vloge z različnimi dovoljenji in zahtevami glede revizijske sledi lahko upravičijo zasnovo z več agenti.
 
 ---
 

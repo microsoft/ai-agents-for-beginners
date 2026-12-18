@@ -3,40 +3,40 @@ name: jupyter-notebook
 ---
 # Vještina za Jupyter Notebook
 
-Kreirajte čiste, reproducibilne Jupyter bilježnice za dva primarna načina:
+Izradite čiste Jupyter bilježnice koje se mogu reproducirati za dva glavna načina rada:
 
 - Eksperimenti i istraživačka analiza
-- Vodiči i nastavne radionice usmjerene na podučavanje
+- Vodiči i upute namijenjene poučavanju
 
-Dajte prednost uključenim predlošcima i pomoćnoj skripti za dosljednu strukturu i manje pogrešaka u JSON-u.
+Dajte prednost priloženim predlošcima i pomoćnoj skripti kako biste dobili dosljednu strukturu i izbjegli pogreške u JSON-u.
 
 ## Kada koristiti
-- Kreirajte novu `.ipynb` bilježnicu iz početka.
-- Pretvorite grube bilješke ili skripte u strukturiranu bilježnicu.
-- Refaktorirajte postojeću bilježnicu kako bi bila reproduktivnija i lakša za pregled.
-- Izradite eksperimente ili vodiče koji će ih čitati ili ponovo pokretati druge osobe.
+- Izradite novu `.ipynb` bilježnicu od nule.
+- Pretvorite nesređene bilješke ili skripte u strukturiranu bilježnicu.
+- Refaktorirajte postojeću bilježnicu kako bi se mogla bolje reproducirati i lakše pregledavati.
+- Izradite eksperimente ili vodiče koje će čitati ili ponovno pokretati drugi ljudi.
 
 ## Stablo odluke
-- Ako je zahtjev istraživački, analitički ili vođen hipotezom, odaberite `experiment`.
-- Ako je zahtjev instruktivan, korak-po-korak ili namijenjen određenoj publici, odaberite `tutorial`.
-- Ako uređujete postojeću bilježnicu, tretirajte je kao refaktor: sačuvajte namjeru i poboljšajte strukturu.
+- Ako je zahtjev istraživački, analitički ili usmjeren na provjeru hipoteze, odaberite `experiment`.
+- Ako je zahtjev poučan, sastoji se od koraka ili je namijenjen određenoj publici, odaberite `tutorial`.
+- Ako uređujete postojeću bilježnicu, pristupite tome kao refaktoriranju: sačuvajte namjeru i poboljšajte strukturu.
 
-## Put vještine (postavite jednom)
+## Putanja vještine (postavlja se jednom)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+Vještine ograničene na korisnika instaliraju se u `$CODEX_HOME/skills` (zadano: `~/.codex/skills`).
 
-## Radni tijek
-1. Lock the intent.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+## Tijek rada
+1. Jasno odredite namjeru.
+Odredite vrstu bilježnice: `experiment` ili `tutorial`.
+Zabilježite cilj, publiku i kako izgleda dovršen rezultat.
 
-2. Scaffold from the template.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. Započnite s predloškom.
+Upotrijebite pomoćnu skriptu kako biste izbjegli ručno pisanje sirovog JSON-a bilježnice.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -52,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fill the notebook with small, runnable steps.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-Avoid large, noisy outputs when a short summary works.
+3. Ispunite bilježnicu kratkim koracima koji se mogu pokrenuti.
+Svaka ćelija koda neka bude usmjerena na jedan korak.
+Dodajte kratke Markdown ćelije koje objašnjavaju svrhu i očekivani rezultat.
+Izbjegavajte velike i nepregledne izlaze kada je dovoljan kratak sažetak.
 
-4. Apply the right pattern.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. Primijenite odgovarajući obrazac.
+Za eksperimente slijedite `references/experiment-patterns.md`.
+Za vodiče slijedite `references/tutorial-patterns.md`.
 
-5. Edit safely when working with existing notebooks.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. Sigurno uređujte postojeće bilježnice.
+Sačuvajte strukturu bilježnice; izbjegavajte promjenu redoslijeda ćelija, osim ako to poboljšava priču koja se razvija od početka do kraja.
+Dajte prednost ciljanim izmjenama umjesto potpunom prepisivanju.
+Ako morate uređivati sirovi JSON, najprije pregledajte `references/notebook-structure.md` .
 
-6. Validate the result.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+6. Provjerite rezultat.
+Pokrenite bilježnicu od početka do kraja kada to okruženje dopušta.
+Ako izvršavanje nije moguće, to izričito navedite i objasnite kako lokalno provjeriti bilježnicu.
+Upotrijebite kontrolni popis za završnu provjeru u `references/quality-checklist.md`.
 
 ## Predlošci i pomoćna skripta
-- Templates live in `assets/experiment-template.ipynb` and `assets/tutorial-template.ipynb`.
-- The helper script loads a template, updates the title cell, and writes a notebook.
+- Predlošci se nalaze u `assets/experiment-template.ipynb` i `assets/tutorial-template.ipynb`.
+- Pomoćna skripta učitava predložak, ažurira ćeliju naslova i zapisuje bilježnicu.
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+Putanja skripte:
+- `$JUPYTER_NOTEBOOK_CLI` (zadano instalirano: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Privremene i izlazne konvencije
-- Use `tmp/jupyter-notebook/` for intermediate files; delete when done.
-- Write final artifacts under `output/jupyter-notebook/` when working in this repo.
-- Use stable, descriptive filenames (for example, `ablation-temperature.ipynb`).
+## Pravila za privremene i izlazne datoteke
+- Upotrijebite `tmp/jupyter-notebook/` za privremene datoteke; izbrišite ih kada završite.
+- Završne datoteke spremite u `output/jupyter-notebook/` kada radite u ovom repozitoriju.
+- Upotrijebite stabilne i opisne nazive datoteka (primjerice, `ablation-temperature.ipynb`).
 
-## Ovisnosti (instalirajte samo kad je potrebno)
-Prefer `uv` for dependency management.
+## Ovisnosti (instalirajte samo kada je potrebno)
+Dajte prednost alatu `uv` za upravljanje ovisnostima.
 
-Optional Python packages for local notebook execution:
+Neobavezni Python paketi za lokalno izvršavanje bilježnica:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+Priložena skripta za izradu kostura upotrebljava samo standardnu Pythonovu biblioteku i ne zahtijeva dodatne ovisnosti.
 
 ## Okruženje
-No required environment variables.
+Nema obaveznih varijabli okruženja.
 
-## Karta referenci
-- `references/experiment-patterns.md`: experiment structure and heuristics.
-- `references/tutorial-patterns.md`: tutorial structure and teaching flow.
-- `references/notebook-structure.md`: notebook JSON shape and safe editing rules.
-- `references/quality-checklist.md`: final validation checklist.
+## Pregled referenci
+- `references/experiment-patterns.md`: struktura eksperimenata i heuristike.
+- `references/tutorial-patterns.md`: struktura vodiča i tijek poučavanja.
+- `references/notebook-structure.md`: oblik JSON-a bilježnice i pravila sigurnog uređivanja.
+- `references/quality-checklist.md`: kontrolni popis za završnu provjeru.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Odricanje odgovornosti:
-Ovaj je dokument preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo postići točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba se smatrati mjerodavnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod koji obavlja ljudski prevoditelj. Ne snosimo odgovornost za bilo kakve nesporazume ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

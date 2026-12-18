@@ -1,23 +1,23 @@
-# 🤝 Sistemi potekov dela z več agenti za podjetja (.NET)
+# 🤝 Sistemi potekov dela za večagentne poslovne rešitve (.NET)
 
-## 📋 Učni cilji
+## 📋 Cilji učenja
 
-Ta zvezek prikazuje, kako z Microsoft Agent Framework v .NET in Microsoft Foundry (Responses API) zgraditi dovršene sisteme z več agenti za podjetja. Naučili se boste orkestrirati več specializiranih agentov, ki sodelujejo v strukturiranih potekih dela, ter izkoristiti funkcije .NET za podjetja za rešitve, pripravljene za produkcijsko okolje.
+Ta zvezek prikazuje, kako z ogrodjem Microsoft Agent Framework v .NET in Microsoft Foundry (Responses API)zgraditi napredne večagentne sisteme za poslovno rabo. Naučili se boste usklajevati več specializiranih agentov, ki sodelujejo v strukturiranih potekih dela, pri tem pa izkoristiti poslovne funkcije .NET za pripravo rešitev, primernih za produkcijsko okolje.
 
-**Zgradili boste sisteme z več agenti za podjetja, ki omogočajo:**
-- 👥 **Sodelovanje agentov**: tipsko varno usklajevanje agentov s preverjanjem med prevajanjem
-- 🔄 **Orkestracija potekov dela**: deklarativna opredelitev poteka dela z asinhronimi vzorci .NET
-- 🎭 **Specializacija vlog**: osebnosti agentov in področja strokovnega znanja z močno določenimi tipi
-- 🏢 **Integracija v podjetniška okolja**: vzorci, pripravljeni za produkcijsko okolje, z nadzorom in obravnavo napak
+**Poslovne zmogljivosti večagentnih sistemov, ki jih boste zgradili:**
+- 👥 **Sodelovanje agentov**: Koordinacija agentov s preverjanjem tipov in validacijo med prevajanjem
+- 🔄 **Usklajevanje poteka dela**: Deklarativna opredelitev poteka dela z asinhronimi vzorci .NET
+- 🎭 **Specializacija vlog**: Močno tipizirane osebnosti agentov in področja strokovnega znanja
+- 🏢 **Poslovna integracija**: Vzorci za produkcijsko okolje s spremljanjem in obravnavo napak
 
 ## ⚙️ Predpogoji in nastavitev
 
-Agenti v tem vzorcu se izvajajo v procesu. Za sklepanje modela kličejo projektni Responses API; v Foundryju niso registrirane različice agentov. Pripete različice paketov SDK označujejo nekatere tipe Responses in orodij kot eksperimentalne; primeri se tem opozorilom izrecno odpovejo.
+Agenti v tem vzorcu se izvajajo znotraj procesa. Za sklepanje modela kličejo Responses API projekta; v Foundryju niso registrirane različice agentov. Nekateri tipi Responses in orodij v zaklenjenih paketih SDK so označeni kot eksperimentalni; v primerih so ta opozorila izrecno dovoljena.
 
 **Razvojno okolje:**
 - .NET 10 SDK ali novejši
-- Visual Studio s podporo za .NET 10 ali VS Code z razširitvijo C#
-- Projekt Microsoft Foundry z uvedbo modela, ki podpira Responses; prijavite se z `az login`
+- Visual Studio s podporo za .NET 10 ali VS Code s C# razširitev
+- projekt Microsoft Foundry z uvedbo modela, ki podpira Responses; prijavite se z `az login`
 
 **Zahtevani paketi NuGet:**
 ```xml
@@ -28,16 +28,16 @@ Agenti v tem vzorcu se izvajajo v procesu. Za sklepanje modela kličejo projektn
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Konfiguracija okolja** (spremenljivke lupine ali datoteka `.env`, ki ni sledena):
+**Konfiguracija okolja** (spremenljivkami lupine ali nesledeno datoteko `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Vzorec kode
+## Primer kode
 
-Celotna delujoča koda za to lekcijo je na voljo v priloženi datoteki C#: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Celotna delujoča koda za to lekcijo je na voljo v priloženi datoteki C# datoteka: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Za zagon vzorca:
 
@@ -57,30 +57,30 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Kaj prikazuje ta vzorec
 
-Ta sistem poteka dela z več agenti ustvari storitev za priporočila hotelov in potovanj z dvema specializiranima agentoma:
+Ta večagentni sistem poteka dela ustvari storitev za priporočila za hotelska potovanja z dvema specializiranima agentoma:
 
 1. **Agent FrontDesk**: Potovalni agent, ki priporoča dejavnosti in lokacije
-2. **Agent Concierge**: Pregleduje priporočila in skrbi, da ponujajo pristna doživetja, ki niso turistična
+2. **Agent Concierge**: Pregleda priporočila in zagotavlja, da gre za pristna doživetja, ki niso namenjena turistom
 
 Agenta sodelujeta v poteku dela, v katerem:
-- Agent FrontDesk prejme začetno potovalno zahtevo
+- Agent FrontDesk prejme začetno zahtevo za potovanje
 - Agent Concierge pregleda in izboljša priporočilo
-- Potek dela sproti pretaka odgovore
+- Potek dela sproti prenaša odgovore
 
-## Ključni pojmi
+## Ključni koncepti
 
-### Usklajevanje agentov
-Vzorec prikazuje tipsko varno usklajevanje agentov z Microsoft Agent Framework s preverjanjem med prevajanjem.
+### Koordinacija agentov
+Vzorec prikazuje koordinacijo agentov s preverjanjem tipov in validacijo med prevajanjem z ogrodjem Microsoft Agent Framework.
 
-### Orkestracija potekov dela
-Za povezovanje več agentov v cevovod uporablja deklarativno opredelitev poteka dela z asinhronimi vzorci .NET.
+### Usklajevanje poteka dela
+Za povezovanje več agentov v cevovodu uporablja deklarativno opredelitev poteka dela z asinhronimi vzorci .NET.
 
-### Pretočno podajanje odgovorov
-Uporablja asinhrone enumerabilne zbirke in arhitekturo, ki temelji na dogodkih, za sprotno pretočno podajanje odgovorov agentov.
+### Pretakanje odgovorov
+Uvede sprotno pretakanje odgovorov agentov z asinhronimi enumeratorji in arhitekturo, ki jo vodijo dogodki.
 
-### Integracija v podjetniška okolja
-Prikazuje vzorce, pripravljene za produkcijsko okolje, vključno z:
-- Konfiguracija spremenljivk okolja
+### Poslovna integracija
+Prikazuje vzorce za produkcijsko okolje, med drugim:
+- Konfiguracija s spremenljivkami okolja
 - Varno upravljanje poverilnic
 - Obravnava napak
 - Asinhrona obdelava dogodkov

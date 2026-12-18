@@ -1,19 +1,21 @@
 # Dobrodošli v Chainlit! 🚀🤖
 
-Pozdravljeni, razvijalec! 👋 Veseli smo, da ste se nam pridružili. Chainlit je zmogljivo orodje, zasnovano za prototipiranje, odpravljanje napak in deljenje aplikacij, zgrajenih na osnovi LLM-jev.
+Živjo, razvijalec! 👋 Veseli smo, da ste se nam pridružili. Chainlit je zmogljivo orodje, zasnovano za pomoč pri izdelavi prototipov, odpravljanju napak in deljenju aplikacij, zgrajenih na podlagi LLM-jev.
 
 ## Uporabne povezave 🔗
 
 - **Dokumentacija:** Začnite z našo obsežno [dokumentacijo Chainlit](https://docs.chainlit.io) 📚
-- **Discord skupnost:** Pridružite se naši prijazni [Discord skupnosti Chainlit](https://discord.gg/k73SQ3FyUh), kjer lahko zastavite vprašanja, delite svoje projekte in se povežete z drugimi razvijalci! 💬
+- **Skupnost Discord:** Pridružite se naši prijazni skupnosti [Chainlit Discord](https://discord.gg/k73SQ3FyUh) in postavljajte vprašanja, delite svoje projekte ter se povezujte z drugimi razvijalci! 💬
 
-Komaj čakamo, da vidimo, kaj boste ustvarili s Chainlitom! Srečno kodiranje! 💻😊
+Komaj čakamo, da vidimo, kaj boste ustvarili s Chainlit! Uspešno programiranje! 💻😊
 
-## Začetni zaslon
+## Pozdravni zaslon
 
-Za urejanje začetnega zaslona uredite datoteko `chainlit.md` v korenskem imeniku vašega projekta. Če ne želite začetnega zaslona, preprosto pustite to datoteko prazno.
+Če želite spremeniti pozdravni zaslon, uredite datoteko `chainlit.md` v korenu projekta. Če ne želite pozdravnega zaslona, pustite to datoteko prazno.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
