@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: ഉപയോക്താവ് പരീക്ഷണങ്ങൾ, അന്വേഷണങ്ങൾ, അല്ലെങ്കിൽ ട്യൂട്ടോറിയലുകൾക്കുള്ള
-  Jupyter നോട്ട്ബുക്കുകൾ (`.ipynb`) സൃഷ്ടിക്കാൻ, സ്‌കാഫോൾഡ് ചെയ്യാൻ, അല്ലെങ്കിൽ തിരുത്താൻ
-  ആവശ്യപ്പെടുമ്പോൾ ഉപയോഗിക്കുക; ബണ്ടിൽ ചെയ്ത ടെംപ്ലേറ്റുകൾ പ്രാഥമ്യം നൽകുക, കൂടാതെ
-  ശുദ്ധമായ ആരംഭ നോട്ട്ബുക്ക് സൃഷ്ടിക്കാൻ സഹായി സ്ക്രിപ്റ്റ് `new_notebook.py` ഓടിക്കുക.
 ---
-# Jupyter Notebook കഴിവ്
+# Jupyter Notebook സ്കിൽ
 
-രണ്ട് പ്രധാന രീതികൾക്കായി ശുദ്ധവും പുനരുത്പാദനയോഗ്യവുമായ Jupyter നോട്ട്‌ബുക്കുകൾ സൃഷ്ടിക്കുക:
+രണ്ട് പ്രധാന ഉപയോഗരീതികൾക്കായി വൃത്തിയുള്ളതും പുനരുത്പാദിപ്പിക്കാവുന്നതുമായ Jupyter നോട്ട്ബുക്കുകൾ സൃഷ്ടിക്കുക:
 
-- പരീക്ഷണങ്ങളും പര്യവേക്ഷണ വിശകലനവും
-- ട്യൂട്ടോറിയലുകളും അധ്യയനമാധ്യമമായ വഴി-നടപടികളും
+- പരീക്ഷണങ്ങളും പര്യവേക്ഷണാത്മക വിശകലനവും
+- ട്യൂട്ടോറിയലുകളും അധ്യാപനോദ്ദേശ്യമുള്ള മാർഗനിർദേശങ്ങളും
 
-സ്ഥിരമായ ഘടനക്കും JSON പിശകുകൾ കുറയ്ക്കുന്നതിനും ബണ്ടിൽ ചെയ്ത ടെംപ്ലേറ്റുകളും സഹായകരമായ സ്ക്രിപ്റ്റും മുൻഗണന നൽകുക.
+സ്ഥിരമായ ഘടനയും കുറച്ച് JSON പിശകുകളും ഉറപ്പാക്കാൻ ഉൾപ്പെടുത്തിയ ടെംപ്ലേറ്റുകളും സഹായക സ്ക്രിപ്റ്റും ഉപയോഗിക്കുക.
 
-## ഉപയോഗിക്കേണ്ടപ്പോൾ
-- നിലംതുറന്നുതന്നെ ഒരു പുതിയ `.ipynb` നോട്ട്‌ബുക്ക് സൃഷ്ടിക്കുക.
-- സൂക്ഷ്മമല്ലാത്ത കുറിപ്പുകൾ അല്ലെങ്കിൽ സ്ക്രിപ്റ്റുകൾ ഘടനയുള്ള നോട്ട്‌ബുക്കായി പരിവർത്തനം ചെയ്യുക.
-- നിലവിലുള്ള നോട്ട്‌ബുക്ക് പുനർരൂപപ്പെടുത്തുകയും അത് കൂടുതൽ പുനരുത്പാദനയോഗ്യവും സരളമായി പരിശോധിക്കാവുന്നതുമായതും ചെയ്യുക.
-- മറ്റുള്ളവർ വായിക്കുകയോ വീണ്ടും പ്രവർത്തിപ്പിക്കുകയോ ചെയ്യാൻ ഉദ്ദേശിച്ച പരീക്ഷണങ്ങൾ അല്ലെങ്കിൽ ട്യൂട്ടോറിയലുകൾ നിർമിക്കുക.
+## എപ്പോൾ ഉപയോഗിക്കണം
+- പുതിയ `.ipynb` നോട്ട്ബുക്ക് ആദ്യം മുതൽ സൃഷ്ടിക്കുക.
+- അസംസ്കൃത കുറിപ്പുകളെയോ സ്ക്രിപ്റ്റുകളെയോ ഘടനാപരമായ നോട്ട്ബുക്കാക്കി മാറ്റുക.
+- നിലവിലുള്ള നോട്ട്ബുക്ക് കൂടുതൽ പുനരുത്പാദിപ്പിക്കാവുന്നതും വേഗത്തിൽ വായിച്ചുമനസ്സിലാക്കാവുന്നതുമാക്കാൻ പുനഃക്രമീകരിക്കുക.
+- മറ്റുള്ളവർ വായിക്കുകയോ വീണ്ടും പ്രവർത്തിപ്പിക്കുകയോ ചെയ്യുന്ന പരീക്ഷണങ്ങളോ ട്യൂട്ടോറിയലുകളോ നിർമ്മിക്കുക.
 
-## തീരുമാനം വൃക്ഷം
-- അഭ്യർത്ഥന പര്യവേക്ഷണാത്മകമോ വിശകലനപരമോ ഹൈപ്പോത്തസിസ്-ചാലിതമോ ആയാൽ, `experiment` തിരഞ്ഞെടുക്കുക.
-- അഭ്യർത്ഥന നിർദ്ദേശപരമോ ഘട്ടം-വഴികാട്ടിയോ അല്ലെങ്കിൽ പ്രത്യേക പ്രേക്ഷകരെ ലക്ഷ്യമാക്കിയതായെങ്കിൽ, `tutorial` തിരഞ്ഞെടുക്കുക.
-- നിലവിലുള്ള നോട്ട്‌ബുക്ക് എഡിറ്റ് ചെയ്യുകയാണെങ്കിൽ, അത് റിഫാക്ടർ ആയി കാണുക: ഉദ്ദേശം നിലനിർത്തുകയും ഘടന മെച്ചപ്പെടുത്തുകയും ചെയ്യുക.
+## തീരുമാന വൃക്ഷം
+- അഭ്യർത്ഥന പര്യവേക്ഷണാത്മകമോ വിശകലനാത്മകമോ അനുമാനാധിഷ്ഠിതമോ ആണെങ്കിൽ, തിരഞ്ഞെടുക്കുക `experiment`.
+- അഭ്യർത്ഥന നിർദേശാത്മകമോ ഘട്ടംഘട്ടമായുള്ളതോ പ്രത്യേക പ്രേക്ഷകരെ ലക്ഷ്യമിട്ടുള്ളതോ ആണെങ്കിൽ, തിരഞ്ഞെടുക്കുക `tutorial`.
+- നിലവിലുള്ള നോട്ട്ബുക്ക് തിരുത്തുകയാണെങ്കിൽ, അതിനെ പുനഃക്രമീകരണമായി കണക്കാക്കുക: ഉദ്ദേശ്യം നിലനിർത്തി ഘടന മെച്ചപ്പെടുത്തുക.
 
-## സ്കിൽ പാത്ത് (ഒരു പ്രാവശ്യം ക്രമീകരിക്കുക)
+## സ്കിൽ പാത (ഒരിക്കൽ സജ്ജമാക്കുക)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+ഉപയോക്താവിന്റെ പരിധിയിലുള്ള സ്കിലുകൾ ഇൻസ്റ്റാൾ ചെയ്യുന്നത് ഇവിടെ: `$CODEX_HOME/skills` (സ്ഥിരസ്ഥിതി: `~/.codex/skills`).
 
-## Workflow
-1. Lock the intent.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+## പ്രവർത്തനക്രമം
+1. ഉദ്ദേശ്യം ഉറപ്പാക്കുക.
+നോട്ട്ബുക്കിന്റെ തരം തിരിച്ചറിയുക: `experiment` അല്ലെങ്കിൽ `tutorial`.
+ലക്ഷ്യം, പ്രേക്ഷകർ, “പൂർത്തിയായി” എന്ന് പറയാനുള്ള മാനദണ്ഡം എന്നിവ രേഖപ്പെടുത്തുക.
 
-2. Scaffold from the template.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. ടെംപ്ലേറ്റിൽ നിന്ന് അടിസ്ഥാന ഘടന സൃഷ്ടിക്കുക.
+നോട്ട്ബുക്ക് JSON കൈകൊണ്ട് എഴുതുന്നത് ഒഴിവാക്കാൻ സഹായക സ്ക്രിപ്റ്റ് ഉപയോഗിക്കുക.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fill the notebook with small, runnable steps.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-Avoid large, noisy outputs when a short summary works.
+3. ചെറുതും പ്രവർത്തിപ്പിക്കാവുന്നതുമായ ഘട്ടങ്ങളായി നോട്ട്ബുക്ക് പൂരിപ്പിക്കുക.
+ഓരോ കോഡ് സെല്ലും ഒരു ഘട്ടത്തിൽ മാത്രം കേന്ദ്രീകരിക്കുക.
+ഉദ്ദേശ്യവും പ്രതീക്ഷിക്കുന്ന ഫലവും വിശദീകരിക്കുന്ന ചെറിയ Markdown സെല്ലുകൾ ചേർക്കുക.
+ചെറിയ സംഗ്രഹം മതിയാകുന്നിടത്ത് വലുതും അനാവശ്യമായി ശബ്ദമുണ്ടാക്കുന്നതുമായ ഔട്ട്പുട്ടുകൾ ഒഴിവാക്കുക.
 
-4. Apply the right pattern.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. ശരിയായ മാതൃക പ്രയോഗിക്കുക.
+പരീക്ഷണങ്ങൾക്കായി, പിന്തുടരുക `references/experiment-patterns.md`.
+ട്യൂട്ടോറിയലുകൾക്കായി, പിന്തുടരുക `references/tutorial-patterns.md`.
 
-5. Edit safely when working with existing notebooks.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. നിലവിലുള്ള നോട്ട്ബുക്കുകളിൽ പ്രവർത്തിക്കുമ്പോൾ സുരക്ഷിതമായി തിരുത്തുക.
+നോട്ട്ബുക്കിന്റെ ഘടന നിലനിർത്തുക; തുടക്കം മുതൽ അവസാനംവരെയുള്ള വിവരണം മെച്ചപ്പെടുന്നില്ലെങ്കിൽ സെല്ലുകളുടെ ക്രമം മാറ്റുന്നത് ഒഴിവാക്കുക.
+പൂർണ്ണമായി വീണ്ടും എഴുതുന്നതിനുപകരം ലക്ഷ്യബദ്ധമായ തിരുത്തലുകൾക്ക് മുൻഗണന നൽകുക.
+അസംസ്കൃത JSON തിരുത്തേണ്ടിവന്നാൽ, ആദ്യം അവലോകനം ചെയ്യുക `references/notebook-structure.md` ആദ്യം.
 
-6. Validate the result.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+6. ഫലം സാധൂകരിക്കുക.
+പരിസ്ഥിതി അനുവദിക്കുന്നുവെങ്കിൽ നോട്ട്ബുക്ക് തുടക്കം മുതൽ അവസാനംവരെ പ്രവർത്തിപ്പിക്കുക.
+പ്രവർത്തിപ്പിക്കാൻ സാധ്യമല്ലെങ്കിൽ, അത് വ്യക്തമായി പറയുകയും പ്രാദേശികമായി എങ്ങനെ സാധൂകരിക്കാമെന്ന് ചൂണ്ടിക്കാണിക്കുകയും ചെയ്യുക.
+അവസാന പരിശോധനാ പട്ടിക ഉപയോഗിക്കുക `references/quality-checklist.md`.
 
-## Templates and helper script
-- Templates live in `assets/experiment-template.ipynb` and `assets/tutorial-template.ipynb`.
-- The helper script loads a template, updates the title cell, and writes a notebook.
+## ടെംപ്ലേറ്റുകളും സഹായക സ്ക്രിപ്റ്റും
+- ടെംപ്ലേറ്റുകൾ ഇവിടെയുണ്ട് `assets/experiment-template.ipynb` കൂടാതെ `assets/tutorial-template.ipynb`.
+- സഹായക സ്ക്രിപ്റ്റ് ഒരു ടെംപ്ലേറ്റ് ലോഡ് ചെയ്യുകയും, തലക്കെട്ട് സെൽ പുതുക്കുകയും, ഒരു നോട്ട്ബുക്ക് എഴുതുകയും ചെയ്യുന്നു.
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (ഇൻസ്റ്റാൾ ചെയ്ത ഡീഫോൾട്ട്: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+സ്ക്രിപ്റ്റ് പാത:
+- `$JUPYTER_NOTEBOOK_CLI` (ഇൻസ്റ്റാൾ ചെയ്തതിനുശേഷമുള്ള സ്ഥിരസ്ഥിതി: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Temp and output conventions
-- Use `tmp/jupyter-notebook/` for intermediate files; delete when done.
-- Write final artifacts under `output/jupyter-notebook/` when working in this repo.
-- Use stable, descriptive filenames (for example, `ablation-temperature.ipynb`).
+## താൽക്കാലികവും ഔട്ട്പുട്ടുമായ ഫയലുകൾക്കുള്ള കീഴ്വഴക്കങ്ങൾ
+- ഉപയോഗിക്കുക `tmp/jupyter-notebook/` ഇടക്കാല ഫയലുകൾക്കായി; പൂർത്തിയായാൽ ഇല്ലാതാക്കുക.
+- അന്തിമ ഫയലുകൾ ഇവിടെ എഴുതുക `output/jupyter-notebook/` ഈ റിപ്പോസിറ്ററിയിൽ പ്രവർത്തിക്കുമ്പോൾ.
+- സ്ഥിരതയുള്ളതും വിവരണാത്മകവുമായ ഫയൽനാമങ്ങൾ ഉപയോഗിക്കുക (ഉദാഹരണത്തിന്, `ablation-temperature.ipynb`).
 
-## Dependencies (install only when needed)
-Prefer `uv` for dependency management.
+## ഡിപൻഡൻസികൾ (ആവശ്യമുള്ളപ്പോൾ മാത്രം ഇൻസ്റ്റാൾ ചെയ്യുക)
+മുൻഗണന നൽകുക `uv` ഡിപൻഡൻസികൾ കൈകാര്യം ചെയ്യാൻ.
 
-Optional Python packages for local notebook execution:
+പ്രാദേശികമായി നോട്ട്ബുക്കുകൾ പ്രവർത്തിപ്പിക്കാൻ ഐച്ഛികമായ Python പാക്കേജുകൾ:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+ഉൾപ്പെടുത്തിയ അടിസ്ഥാന ഘടന സൃഷ്ടിക്കുന്ന സ്ക്രിപ്റ്റ് Python-ന്റെ സ്റ്റാൻഡേർഡ് ലൈബ്രറി മാത്രം ഉപയോഗിക്കുന്നു; അധിക ഡിപൻഡൻസികൾ ആവശ്യമില്ല.
 
-## Environment
-No required environment variables.
+## പരിസ്ഥിതി
+ആവശ്യമായ പരിസ്ഥിതി വേരിയബിളുകളൊന്നുമില്ല.
 
-## Reference map
-- `references/experiment-patterns.md`: പരീക്ഷണ ഘടനയും നയങ്ങളും.
-- `references/tutorial-patterns.md`: ട്യൂട്ടോറിയൽ ഘടനയും പഠന പ്രവാഹവും.
-- `references/notebook-structure.md`: നോട്ട്‌ബുക്ക് JSON ശൈലിയും സുരക്ഷിത എഡിറ്റിംഗ് നിയമങ്ങളും.
-- `references/quality-checklist.md`: അവസാന പരിശോധനം നടത്താനുളള ചെക്ലിസ്റ്റ്.
+## റഫറൻസ് മാപ്പ്
+- `references/experiment-patterns.md`: പരീക്ഷണങ്ങളുടെ ഘടനയും പ്രായോഗിക മാർഗനിർദേശങ്ങളും.
+- `references/tutorial-patterns.md`: ട്യൂട്ടോറിയലുകളുടെ ഘടനയും അധ്യാപന പ്രവാഹവും.
+- `references/notebook-structure.md`: നോട്ട്ബുക്ക് JSON-ന്റെ രൂപവും സുരക്ഷിതമായ തിരുത്തൽ നിയമങ്ങളും.
+- `references/quality-checklist.md`: അന്തിമ സാധൂകരണ പരിശോധനാ പട്ടിക.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-ഉത്തരവാദിത്വ മോചനം:
-ഈ പ്രമാണം AI പരിഭാഷാ സേവനമായ [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. നാം കൃത്യതയിലേക്ക് ശ്രമിച്ചിരിക്കുകയും ചെയ്തതായിരുന്നാലും, യന്ത്രപരിഭാഷകളിൽ പിശകുകൾക്കും അസത്യതകൾക്കും വഴിവെക്കാനുള്ള സാധ്യതയുണ്ടെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അടിസ്ഥാന ഭാഷയിലുള്ള മൂല പ്രമാണം പ്രാമാണികമായ ഉറവിടമായാണ് കണക്കാക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക് പ്രൊഫഷണൽ മാനവ പരിഭാഷおすすめ (സുചിപ്പിക്കുന്നു). ഈ പരിഭാഷ ഉപയോഗിച്ചതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകളോ തെറ്റായ വ്യാഖ്യാനങ്ങളോ സംബന്ധിച്ചുള്ള ഉത്തരവാദിത്തം ഞങ്ങളിലില്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

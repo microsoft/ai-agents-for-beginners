@@ -4,55 +4,55 @@
 
 ### పరిచయం
 
-ఈ పాఠంలో చర్చించేవి:
+ఈ పాఠంలో ఇవి తెలుసుకుంటారు:
 
-- Microsoft Agent Framework‌ను అర్థం చేసుకోవడం: ముఖ్య లక్షణాలు మరియు ప్రయోజనాలు  
-- Microsoft Agent Framework యొక్క ముఖ్య భావనలను అన్వేషించడం
+- Microsoft Agent Framework: ముఖ్య లక్షణాలు మరియు ప్రయోజనాలు  
+- Microsoft Agent Framework‌లోని కీలక భావనలను అన్వేషించడం
 - అధునాతన MAF నమూనాలు: వర్క్‌ఫ్లోలు, మిడిల్‌వేర్ మరియు మెమరీ
 
-## అభ్యాస లక్ష్యాలు
+## అభ్యసన లక్ష్యాలు
 
 ఈ పాఠాన్ని పూర్తి చేసిన తర్వాత, మీరు వీటిని చేయగలరు:
 
-- Microsoft Agent Framework‌ను ఉపయోగించి ఉత్పత్తి వినియోగానికి సిద్ధమైన AI ఏజెంట్‌లను రూపొందించడం
-- మీ ఏజెంటిక్ వినియోగ సందర్భాలకు Microsoft Agent Framework యొక్క ప్రధాన లక్షణాలను వర్తింపజేయడం
-- వర్క్‌ఫ్లోలు, మిడిల్‌వేర్ మరియు పరిశీలనీయతతో సహా అధునాతన నమూనాలను ఉపయోగించడం
+- Microsoft Agent Framework‌ను ఉపయోగించి ఉత్పత్తి-సిద్ధమైన AI ఏజెంట్‌లను రూపొందించడం
+- మీ Agentic వినియోగ సందర్భాలకు Microsoft Agent Framework‌లోని ప్రధాన లక్షణాలను వర్తింపజేయడం
+- వర్క్‌ఫ్లోలు, మిడిల్‌వేర్ మరియు పరిశీలనీయత వంటి అధునాతన నమూనాలను ఉపయోగించడం
 
-## కోడ్ ఉదాహరణలు 
+## కోడ్ నమూనాలు 
 
-కోడ్ ఉదాహరణలను [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) కోసం ఈ రిపాజిటరీలోని `xx-python-agent-framework` మరియు `xx-dotnet-agent-framework` ఫైళ్లలో చూడవచ్చు.
+కోడ్ నమూనాలు [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) ఈ రిపాజిటరీలో `xx-python-agent-framework` మరియు `xx-dotnet-agent-framework` ఫైళ్ల కింద కనిపిస్తాయి.
 
 ## Microsoft Agent Framework‌ను అర్థం చేసుకోవడం
 
 ![Framework పరిచయం](../../../translated_images/te/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) AI ఏజెంట్‌లను రూపొందించడానికి Microsoft అందించే ఏకీకృత ఫ్రేమ్‌వర్క్. ఉత్పత్తి మరియు పరిశోధనా పరిసరాల్లో కనిపించే అనేక రకాల ఏజెంటిక్ వినియోగ సందర్భాలను పరిష్కరించడానికి ఇది సౌలభ్యాన్ని అందిస్తుంది. వాటిలో ఇవి ఉన్నాయి:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) AI ఏజెంట్‌లను రూపొందించడానికి Microsoft అందించే ఏకీకృత ఫ్రేమ్‌వర్క్. ఉత్పత్తి మరియు పరిశోధన పరిసరాల్లో కనిపించే విభిన్న agentic వినియోగ సందర్భాలకు ఇది అనువైన పరిష్కారాలను అందిస్తుంది. ఉదాహరణకు:
 
 - **క్రమానుగత ఏజెంట్ ఆర్కెస్ట్రేషన్** దశలవారీ వర్క్‌ఫ్లోలు అవసరమైన సందర్భాల్లో.
-- **సమకాలీన ఆర్కెస్ట్రేషన్** ఏజెంట్‌లు ఒకే సమయంలో పనులను పూర్తి చేయాల్సిన సందర్భాల్లో.
+- **సమాంతర ఆర్కెస్ట్రేషన్** ఏజెంట్‌లు ఒకే సమయంలో పనులను పూర్తి చేయాల్సిన సందర్భాల్లో.
 - **గ్రూప్ చాట్ ఆర్కెస్ట్రేషన్** ఏజెంట్‌లు ఒక పనిపై కలిసి పనిచేయగల సందర్భాల్లో.
-- **హ్యాండ్ఆఫ్ ఆర్కెస్ట్రేషన్** ఉపపనులు పూర్తవుతున్న కొద్దీ ఏజెంట్‌లు పనిని ఒకరి నుంచి మరొకరికి అప్పగించే సందర్భాల్లో.
-- **మాగ్నెటిక్ ఆర్కెస్ట్రేషన్** మేనేజర్ ఏజెంట్ పనుల జాబితాను రూపొందించి, సవరించి, పనిని పూర్తి చేయడానికి సబ్‌ఏజెంట్‌ల సమన్వయాన్ని నిర్వహించే సందర్భాల్లో.
+- **హ్యాండ్ఆఫ్ ఆర్కెస్ట్రేషన్** ఉపపనులు పూర్తయ్యే కొద్దీ ఏజెంట్‌లు పనిని ఒకరి నుంచి మరొకరికి అప్పగించే సందర్భాల్లో.
+- **మాగ్నెటిక్ ఆర్కెస్ట్రేషన్** మేనేజర్ ఏజెంట్ ఒక పనుల జాబితాను రూపొందించి సవరించడంతోపాటు, పనిని పూర్తి చేయడానికి ఉపఏజెంట్‌ల సమన్వయాన్ని నిర్వహించే సందర్భాల్లో.
 
-AI ఏజెంట్‌లను ఉత్పత్తి వినియోగానికి అందించడానికి, MAF ఈ లక్షణాలను కూడా కలిగి ఉంది:
+ఉత్పత్తి పరిసరాల్లో AI ఏజెంట్‌లను అందించడానికి MAF ఈ క్రింది లక్షణాలను కూడా కలిగి ఉంది:
 
-- **పరిశీలనీయత** OpenTelemetry ద్వారా, AI ఏజెంట్ చేసే ప్రతి చర్యను పర్యవేక్షించవచ్చు. ఇందులో టూల్ వినియోగం, ఆర్కెస్ట్రేషన్ దశలు, రీజనింగ్ ప్రవాహాలు, Microsoft Foundry డ్యాష్‌బోర్డ్‌ల ద్వారా పనితీరు పర్యవేక్షణ ఉంటాయి.
-- **భద్రత** ఏజెంట్‌లను Microsoft Foundryలో నేరుగా హోస్ట్ చేయడం ద్వారా; ఇందులో పాత్ర-ఆధారిత యాక్సెస్, ప్రైవేట్ డేటా నిర్వహణ, అంతర్నిర్మిత కంటెంట్ భద్రత వంటి భద్రతా నియంత్రణలు ఉంటాయి.
-- **మన్నిక** ఏజెంట్ థ్రెడ్‌లు మరియు వర్క్‌ఫ్లోలు ఆగి, తిరిగి ప్రారంభమై, లోపాల నుంచి కోలుకోగలవు; ఇది ఎక్కువసేపు నడిచే ప్రక్రియలకు వీలు కల్పిస్తుంది.
-- **నియంత్రణ** మానవ ఆమోదం అవసరమని పనులను గుర్తించే హ్యూమన్-ఇన్-ది-లూప్ వర్క్‌ఫ్లోలకు మద్దతు ఉంది.
+- **పరిశీలనీయత** OpenTelemetryను ఉపయోగించడం ద్వారా, AI ఏజెంట్ చేసే ప్రతి చర్యను—టూల్ వినియోగం, ఆర్కెస్ట్రేషన్ దశలు, రీజనింగ్ ప్రవాహాలు సహా—ట్రేస్ చేయవచ్చు; Microsoft Foundry డాష్‌బోర్డ్‌ల ద్వారా పనితీరును పర్యవేక్షించవచ్చు.
+- **భద్రత** ఏజెంట్‌లను Microsoft Foundryలో నేరుగా హోస్ట్ చేయడం ద్వారా ఇది సాధ్యమవుతుంది. ఇందులో పాత్ర-ఆధారిత యాక్సెస్, ప్రైవేట్ డేటా నిర్వహణ, అంతర్నిర్మిత కంటెంట్ భద్రత వంటి నియంత్రణలు ఉంటాయి.
+- **పునరుద్ధరణ సామర్థ్యం** Agent threadలు, వర్క్‌ఫ్లోలు నిలిపివేయబడవచ్చు, తిరిగి ప్రారంభించబడవచ్చు, లోపాల నుంచి కోలుకోవచ్చు; దీనివల్ల దీర్ఘకాలం నడిచే ప్రక్రియలు సాధ్యమవుతాయి.
+- **నియంత్రణ** మానవ ఆమోదం అవసరమైన పనులను గుర్తించే విధంగా, మానవుల భాగస్వామ్యంతో సాగే వర్క్‌ఫ్లోలకు మద్దతు ఉంది.
 
-Microsoft Agent Framework పరస్పర అనుకూలతపై కూడా దృష్టి పెడుతుంది:
+Microsoft Agent Framework పరస్పర అనుకూలతపైనా దృష్టి సారిస్తుంది:
 
-- **క్లౌడ్-నిరపేక్షంగా ఉండటం** - ఏజెంట్‌లు కంటైనర్‌లలో, ఆన్-ప్రెమైసెస్‌లో, అలాగే పలు విభిన్న క్లౌడ్‌లలో నడుస్తాయి.
-- **ప్రొవైడర్-నిరపేక్షంగా ఉండటం** - Azure OpenAI, OpenAI సహా మీకు నచ్చిన SDK ద్వారా ఏజెంట్‌లను రూపొందించవచ్చు
-- **ఓపెన్ ప్రమాణాలను సమగ్రపరచడం** - ఏజెంట్‌లు Agent-to-Agent వంటి ప్రోటోకాల్‌లను(A2A) మరియు Model Context Protocol (MCP) ఉపయోగించి ఇతర ఏజెంట్‌లు, టూల్‌లను కనుగొని ఉపయోగించగలవు.
-- **ప్లగిన్‌లు మరియు కనెక్టర్‌లు** - Microsoft Fabric, SharePoint, Pinecone, Qdrant వంటి డేటా మరియు మెమరీ సేవలకు కనెక్షన్‌లను ఏర్పాటు చేయవచ్చు.
+- **క్లౌడ్-నిరపేక్షంగా ఉండటం** - ఏజెంట్‌లు కంటైనర్‌లలో, ఆన్-ప్రెమైస్‌లో, అలాగే విభిన్న క్లౌడ్‌లలో నడుస్తాయి.
+- **ప్రొవైడర్-నిరపేక్షంగా ఉండటం** - Azure OpenAI, OpenAI సహా మీకు నచ్చిన SDK ద్వారా ఏజెంట్‌లను సృష్టించవచ్చు.
+- **ఓపెన్ ప్రమాణాలను సమగ్రపరచడం** - ఏజెంట్‌లు Agent-to-Agent వంటి ప్రోటోకాల్‌లను(A2A) మరియు Model Context Protocol వంటి ప్రోటోకాల్‌లను (MCP) ఇతర ఏజెంట్‌లు, టూల్‌లను కనుగొని ఉపయోగించడానికి వినియోగించవచ్చు.
+- **ప్లగిన్‌లు మరియు కనెక్టర్‌లు** Microsoft Fabric, SharePoint, Pinecone, Qdrant వంటి డేటా మరియు మెమరీ సేవలకు కనెక్షన్‌లను ఏర్పాటు చేయవచ్చు.
 
-Microsoft Agent Framework యొక్క కొన్ని ప్రధాన భావనలకు ఈ లక్షణాలు ఎలా వర్తిస్తాయో చూద్దాం.
+Microsoft Agent Framework‌లోని కొన్ని ప్రధాన భావనలకు ఈ లక్షణాలు ఎలా వర్తిస్తాయో చూద్దాం.
 
-మీ Microsoft Agent Framework కోడ్‌ను స్థానికంగా నడపండి, హోస్ట్ చేసిన ఏజెంట్‌గా Microsoft Foundryకు డిప్లాయ్ చేయండి లేదా Foundry prompt agent‌కు కనెక్ట్ చేయండి. Prompt agent‌ను ఉపయోగిస్తే దాని ఆర్కెస్ట్రేషన్‌ను Foundry నిర్వహిస్తుంది; హోస్ట్ చేసిన ఏజెంట్‌ను డిప్లాయ్ చేస్తే, హోస్టింగ్‌ను Foundry నిర్వహిస్తుండగా ఆర్కెస్ట్రేషన్‌ను మీ కోడ్ నియంత్రిస్తుంది. మీ ఫ్రేమ్‌వర్క్ ఎంపికను రన్‌టైమ్ మరియు హోస్టింగ్ ఎంపికల నుంచి వేరుగా గుర్తించడానికి [పాఠం 02లోని Microsoft ఏజెంట్ రకాల సంక్షిప్త పరిచయం](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) చూడండి.
+మీ Microsoft Agent Framework కోడ్‌ను స్థానికంగా నడపండి, Microsoft Foundryలో హోస్ట్ చేసిన ఏజెంట్‌గా అమలు చేయండి లేదా Foundry prompt agent‌కు కనెక్ట్ చేయండి. Prompt agent‌ను ఉపయోగిస్తే Foundry ఆ ఏజెంట్ ఆర్కెస్ట్రేషన్‌ను నడుపుతుంది; హోస్ట్ చేసిన ఏజెంట్‌ను అమలు చేస్తే, Foundry హోస్టింగ్‌ను నిర్వహిస్తుండగా ఆర్కెస్ట్రేషన్ మీ కోడ్ ఆధీనంలో ఉంటుంది. వీటిని సమీక్షించండి: [పాఠం 02లో Microsoft ఏజెంట్ రకాల సంక్షిప్త అవలోకనం](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) మీ ఫ్రేమ్‌వర్క్ ఎంపికను మీ రన్‌టైమ్, హోస్టింగ్ ఎంపికల నుంచి వేరుగా పరిగణించడానికి.
 
-## Microsoft Agent Framework యొక్క ముఖ్య భావనలు
+## Microsoft Agent Framework‌లోని కీలక భావనలు
 
 ### ఏజెంట్‌లు
 
@@ -60,11 +60,11 @@ Microsoft Agent Framework యొక్క కొన్ని ప్రధాన 
 
 **ఏజెంట్‌లను సృష్టించడం**
 
-ఇన్‌ఫరెన్స్ సేవను నిర్వచించడం ద్వారా ఏజెంట్‌ను సృష్టిస్తారు (LLM ప్రొవైడర్),
-AI ఏజెంట్ అనుసరించాల్సిన సూచనల సమితి మరియు కేటాయించిన `name`.
-కోర్సు ఆధారాలను ఇన్‌స్టాల్ చేసి, మీ Microsoft Foundry ప్రాజెక్ట్‌ను కాన్ఫిగర్ చేయండి
-ఉపయోగించి [కోర్సు సెటప్ మార్గదర్శిని](../00-course-setup/README.md) నడిపే ముందు
-ఈ ఉదాహరణలను.
+ఇన్‌ఫరెన్స్ సేవను నిర్వచించడం ద్వారా ఏజెంట్‌ను సృష్టిస్తారు (LLM ప్రొవైడర్), AI ఏజెంట్ అనుసరించాల్సిన సూచనల
+సమూహం, అలాగే కేటాయించిన `name`.
+కోర్సు డిపెండెన్సీలను ఇన్‌స్టాల్ చేసి, మీ Microsoft Foundry ప్రాజెక్ట్‌ను కాన్ఫిగర్ చేయండి
+దీని ద్వారా [కోర్సు సెటప్ మార్గదర్శిని](../00-course-setup/README.md) వీటిని అమలు చేయడానికి
+ఈ ఉదాహరణలు.
 
 ```python
 import os
@@ -86,23 +86,41 @@ agent = client.as_agent(
 )
 ```
 
-స్వతంత్ర Azure OpenAI ఎండ్‌పాయింట్ కోసం, చూడండి [పాఠం 2 Azure OpenAI ఉదాహరణ](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-మీరు OpenAIని కూడా ఉపయోగిస్తే, మీ ఎన్విరాన్‌మెంట్‌లో `OPENAI_API_KEY` ని సెట్ చేయండి. `OpenAIChatClient`
-Responses APIని ఉపయోగిస్తుంది; `OpenAIChatCompletionClient` Chat Completions APIని ఉపయోగిస్తుంది.
+స్వతంత్ర Azure OpenAI ఎండ్‌పాయింట్ కోసం, చూడండి: [పాఠం 2 Azure OpenAI నమూనా](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+
+Agent Frameworkలో రెండు OpenAI క్లయింట్‌లు కూడా ఉన్నాయి. వాటి మధ్య తేడా అవి పిలిచే
+APIలో ఉంటుంది:
+
+• **`OpenAIChatClient`**: Responses APIని ఉపయోగిస్తుంది; ఏజెంట్‌లు, టూల్‌ల కోసం ఈ కోర్సు ఉపయోగించే కొత్త API ఇది.
+
+• **`OpenAIChatCompletionClient`**: Chat Completions APIని ఉపయోగిస్తుంది; “సందేశాలు పంపి, ప్రతిస్పందన పొందే” పాత API ఇది. ఇప్పటికే ఉన్న అనేక యాప్‌లు ఇప్పటికీ దీన్నే ఉపయోగిస్తాయి.
+
+ఈ కోర్సులో, రెండు క్లయింట్‌లూ Microsoft Foundryలోని మోడల్ డిప్లాయ్‌మెంట్‌కు కనెక్ట్ అవుతాయి. వీటికి అందించండి:
+వాటికి `azure_endpoint` మరియు `credential`, వీటిని ఉపయోగించి `AZURE_OPENAI_ENDPOINT` మరియు
+`AZURE_OPENAI_DEPLOYMENT` కోర్సు సెటప్ మార్గదర్శినిలోని విలువలు [కోర్సు సెటప్ మార్గదర్శిని](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-OpenAI-అనుకూల Chat Completions ఎండ్‌పాయింట్ కోసం, దాని బేస్ URL మరియు మోడల్‌ను పేర్కొనండి.
-ఈ [MiniMax](https://platform.minimaxi.com/) ఉదాహరణకు కూడా ఇది అవసరం `MINIMAX_API_KEY`.
+ఏది ఎంచుకోవాలో తెలియకపోతే, దీన్ని ఎంచుకోండి `OpenAIChatClient`. `model` విలువ మీ Foundry డిప్లాయ్‌మెంట్
+పేరు, కాబట్టి అది OpenAIది కాకుండా
+[Foundry మోడల్ రిటైర్మెంట్ షెడ్యూల్‌ను](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+అనుసరిస్తుంది.
+
+OpenAI-అనుకూల Chat Completions ఎండ్‌పాయింట్ కోసం, దాని base URL, మోడల్‌ను పేర్కొనండి.
+ఈ [MiniMax](https://platform.minimaxi.com/) ఉదాహరణకు ఇది కూడా అవసరం `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -112,12 +130,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-A2A ప్రోటోకాల్‌ను ఉపయోగించే రిమోట్ ఏజెంట్‌ల కోసం, చూడండి [పాఠం 11 A2A ఉదాహరణ](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+A2A ప్రోటోకాల్‌ను ఉపయోగించే రిమోట్ ఏజెంట్‌ల కోసం, చూడండి: [పాఠం 11 A2A నమూనా](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **ఏజెంట్‌లను నడపడం**
 
-పూర్తి ప్రతిస్పందన కోసం `agent.run()` ఉపయోగించండి. అప్‌డేట్‌లు వచ్చిన వెంటనే స్వీకరించడానికి,
-పై పునరావృతం చేయండి `agent.run(..., stream=True)`.
+ఉపయోగించండి `agent.run()` పూర్తి ప్రతిస్పందన కోసం. నవీకరణలు వచ్చినప్పుడే అందుకోవడానికి,
+పైగా పునరావృతం చేయండి `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,13 +148,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-ప్రతి ఏజెంట్ రన్‌లో, ఇలాంటి పరామితులను అనుకూలీకరించే ఎంపికలు కూడా ఉండవచ్చు: `max_tokens` ఏజెంట్ ఉపయోగించే `tools` ఆ ఏజెంట్ పిలవగల `model` ఏజెంట్ కోసం ఉపయోగించే
+ప్రతి ఏజెంట్ రన్‌లో, ఈ వంటి పారామీటర్‌లను అనుకూలీకరించే ఎంపికలు కూడా ఉండవచ్చు: `max_tokens` ఏజెంట్ ఉపయోగించే `tools` ఆ ఏజెంట్ పిలవగల టూల్‌లు, అలాగే ఏజెంట్ కోసం ఉపయోగించే `model` మోడల్
 
-వినియోగదారు పనిని పూర్తి చేయడానికి నిర్దిష్ట మోడల్‌లు లేదా టూల్‌లు అవసరమైనప్పుడు ఇది ఉపయోగపడుతుంది.
+వినియోగదారు పనిని పూర్తి చేయడానికి నిర్దిష్ట మోడల్‌లు లేదా టూల్‌లు అవసరమైనప్పుడు ఇది ఉపయోగకరంగా ఉంటుంది.
 
 **టూల్‌లు**
 
-ఏజెంట్‌ను నిర్వచించేటప్పుడు టూల్‌లను నిర్వచించవచ్చు:
+ఏజెంట్‌ను నిర్వచించేటప్పుడే టూల్‌లను నిర్వచించవచ్చు:
 
 ```python
 from typing import Annotated
@@ -160,7 +178,7 @@ agent_with_tools = client.as_agent(
 )
 ```
 
-అలాగే ఏజెంట్‌ను నడిపేటప్పుడు కూడా:
+అలాగే ఏజెంట్‌ను నడిపేటప్పుడూ నిర్వచించవచ్చు:
 
 ```python
 result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
@@ -169,9 +187,9 @@ print(result.text)
 
 **ఏజెంట్ సెషన్‌లు**
 
-ని ఉపయోగించి `agent.create_session()` ప్రతి రన్‌కు అదే సెషన్‌ను పంపండి; తద్వారా
-వివిధ టర్న్‌లలో సంభాషణ స్థితి కొనసాగుతుంది. సెషన్ లేకుండా జరిగే రన్,
-తర్వాతి రన్‌తో సందర్భాన్ని పంచుకోదు.
+ఉపయోగించండి `agent.create_session()` ప్రతి రన్‌కు అదే సెషన్‌ను అందించి
+వివిధ టర్న్‌లలో సంభాషణ స్థితిని కొనసాగించండి. సెషన్ లేని రన్ సందర్భాన్ని పంచుకోదు
+తర్వాతి రన్‌తో.
 
 ```python
 session = agent.create_session()
@@ -180,7 +198,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-తర్వాత ఉపయోగించడానికి సెషన్‌ను సీరియలైజ్ చేసి నిల్వ చేయవచ్చు:
+ఆ తర్వాత, సెషన్‌ను తర్వాత ఉపయోగించేందుకు సీరియలైజ్ చేసి నిల్వ చేయవచ్చు:
 
 ```python
 from agent_framework import AgentSession
@@ -191,13 +209,13 @@ resumed_session = AgentSession.from_dict(saved_session)
 
 **ఏజెంట్ మిడిల్‌వేర్**
 
-వినియోగదారుల పనులను పూర్తి చేయడానికి ఏజెంట్‌లు టూల్‌లు, LLMలతో పరస్పరం పనిచేస్తాయి. కొన్ని సందర్భాల్లో, ఈ పరస్పర చర్యల మధ్యలో ఏదైనా అమలు చేయాలని లేదా ట్రాక్ చేయాలని మనం కోరుకుంటాం. ఏజెంట్ మిడిల్‌వేర్ ద్వారా ఇలా చేయవచ్చు:
+వినియోగదారుల పనులను పూర్తి చేయడానికి ఏజెంట్‌లు టూల్‌లు, LLMలతో పరస్పర చర్య చేస్తాయి. కొన్ని సందర్భాల్లో, ఈ పరస్పర చర్యల మధ్యలో చర్యలను అమలు చేయడం లేదా ట్రాక్ చేయడం మనకు అవసరం. ఏజెంట్ మిడిల్‌వేర్ ద్వారా ఇలా చేయవచ్చు:
 
 *ఫంక్షన్ మిడిల్‌వేర్*
 
-ఏజెంట్ మరియు అది పిలిచే ఫంక్షన్/టూల్ మధ్య చర్యను అమలు చేయడానికి ఈ మిడిల్‌వేర్ అనుమతిస్తుంది. ఫంక్షన్ కాల్‌ను లాగ్ చేయాలనుకున్నప్పుడు దీన్ని ఉపయోగించవచ్చు.
+ఈ మిడిల్‌వేర్, ఏజెంట్ పిలవబోయే ఫంక్షన్ టూల్‌కు మరియు ఏజెంట్‌కు మధ్యలో ఒక చర్యను అమలు చేయడానికి వీలు కల్పిస్తుంది./ఉదాహరణకు, ఫంక్షన్ కాల్‌ను లాగ్ చేయాలనుకున్నప్పుడు దీన్ని ఉపయోగించవచ్చు.
 
-కింది కోడ్‌లో, `next` తదుపరి మిడిల్‌వేర్‌ను పిలవాలో లేదా అసలు ఫంక్షన్‌ను పిలవాలో నిర్వచిస్తుంది.
+కింది కోడ్‌లో `next` తర్వాతి మిడిల్‌వేర్‌ను లేదా అసలు ఫంక్షన్‌ను పిలవాలో నిర్ణయిస్తుంది.
 
 ```python
 async def logging_function_middleware(
@@ -217,9 +235,9 @@ async def logging_function_middleware(
 
 *చాట్ మిడిల్‌వేర్*
 
-ఏజెంట్ మరియు LLMకు పంపే అభ్యర్థనల మధ్య చర్యను అమలు చేయడానికి లేదా లాగ్ చేయడానికి ఈ మిడిల్‌వేర్ అనుమతిస్తుంది.
+ఈ మిడిల్‌వేర్, ఏజెంట్‌కు మరియు LLMకు పంపే అభ్యర్థనలకు మధ్యలో చర్యను అమలు చేయడానికి లేదా లాగ్ చేయడానికి వీలు కల్పిస్తుంది.
 
-ఇందులో, AI సేవకు పంపబడుతున్న `messages` వంటి ముఖ్యమైన సమాచారం ఉంటుంది.
+ఇందులో `messages` AI సేవకు పంపబడే సమాచారం వంటి ముఖ్యమైన వివరాలు ఉంటాయి.
 
 ```python
 async def logging_chat_middleware(
@@ -240,61 +258,121 @@ async def logging_chat_middleware(
 
 **ఏజెంట్ మెమరీ**
 
-లో చర్చించినట్లుగా, `Agentic Memory` వివిధ సందర్భాల్లో ఏజెంట్ పనిచేయడానికి మెమరీ ఒక ముఖ్యమైన అంశం. MAF అనేక రకాల మెమరీలను అందిస్తుంది:
+లోని [ఏజెంట్ మెమరీ పాఠంలో](../13-agent-memory/README.md)మెమరీ ఎందుకు ముఖ్యమో మీరు చూశారు:
+మీరు చెప్పిన విషయాలను ఏజెంట్ గుర్తుంచుకుంటుంది కాబట్టి, మీరు వాటిని మళ్లీ మళ్లీ చెప్పాల్సిన అవసరం ఉండదు.
+Microsoft Agent Framework మెమరీ కోసం మూడు ప్రాథమిక భాగాలను అందిస్తుంది; ప్రతి ఒక్కటీ
+ముందున్న దానిపై ఆధారపడి ఉంటుంది. ఈ మూడింటినీ ఒకేసారి ఉపయోగించాల్సిన అవసరం లేదు. సెషన్‌లతో ప్రారంభించి,
+మీ ఏజెంట్‌కు అవసరమైనప్పుడు మిగతా వాటిని జోడించండి.
 
-*ఇన్-మెమరీ నిల్వ*
+*సెషన్‌లతో స్వల్పకాలిక మెమరీ*
 
-అప్లికేషన్ రన్‌టైమ్ సమయంలో సెషన్‌లలో నిల్వ చేసే మెమరీ ఇది.
+ఒక **సెషన్** ఒక సంభాషణ చరిత్రను నిల్వ చేస్తుంది. మీరు మాట్లాడుతున్నప్పుడు ఏజెంట్ దగ్గర
+ఉండే నోట్‌ప్యాడ్‌లా దీన్ని భావించండి. పైన ఉన్న ఏజెంట్ సెషన్‌ల విభాగంలో సెషన్‌లను చూశారు:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*స్థిర సందేశాలు*
+అదనంగా ఏమీ సెటప్ చేయాల్సిన అవసరం లేదు. Agent Framework సందేశాలను సెషన్‌లో
+అంతర్నిర్మిత **చరిత్ర ప్రొవైడర్‌ను** (ఉపయోగించి)
+నిల్వ చేస్తుంది. దాని పేరు `InMemoryHistoryProvider`. ఈ నోట్‌ప్యాడ్ మీ ప్రోగ్రామ్ నడుస్తున్నంతసేపే ఉంటుంది.
 
-వివిధ సెషన్‌ల మధ్య సంభాషణ చరిత్రను నిల్వ చేయడానికి ఈ మెమరీ ఉపయోగపడుతుంది. దీన్ని ఈ విధంగా నిర్వచిస్తారు `chat_message_store_factory` :
+*సంభాషణను తర్వాతి కోసం భద్రపరచడం*
+
+మీ యాప్ మళ్లీ ప్రారంభమైన తర్వాత సంభాషణను కొనసాగించాలంటే, సెషన్‌ను భద్రపరచి మళ్లీ లోడ్ చేయండి.
+`to_dict()` చరిత్రతో సహా సెషన్‌ను JSONగా నిల్వ చేయగల సాధారణ డేటాగా మారుస్తుంది:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*డైనమిక్ మెమరీ*
+పునరుద్ధరించిన సెషన్‌లో మునుపటి సందేశాలు ఇంకా ఉండటంతో, ఏజెంట్ “Lisbon” అని సమాధానం ఇవ్వగలదు.
+నిజమైన యాప్‌లో, సాధారణంగా స్థానిక ఫైల్‌లో కాకుండా డేటాబేస్‌లో ప్రతి వినియోగదారుకు ఒక సెషన్‌ను
+భద్రపరుస్తారు.
 
-ఏజెంట్‌లను నడిపే ముందు ఈ మెమరీని సందర్భానికి జోడిస్తారు. ఈ మెమరీలను mem0 వంటి బాహ్య సేవల్లో నిల్వ చేయవచ్చు:
+*సందర్భ ప్రొవైడర్‌లతో దీర్ఘకాలిక మెమరీ*
+
+కొన్నిసార్లు, ఒక వాస్తవాన్ని వేర్వేరు *సంభాషణల* మధ్య కూడా ఏజెంట్ గుర్తుంచుకోవాలి; ఉదాహరణకు,
+ప్రయాణికుడికి ఇష్టమైన సీటు. ఒక **సందర్భ ప్రొవైడర్** దీన్ని నిర్వహిస్తుంది. ఇది Agent Framework ప్రతి రన్‌లో పిలిచే
+రెండు హుక్‌లతో కూడిన చిన్న క్లాస్:
+
+• **`before_run`**: మోడల్‌ను పిలవడానికి ముందు నడుస్తుంది. “ఈ ప్రయాణికుడికి కిటికీ పక్కన సీటు ఇష్టం” వంటి ఏజెంట్ గుర్తుంచుకోవాల్సిన విషయాలను జోడించడానికి దీన్ని ఉపయోగించండి.
+
+• **`after_run`**: మోడల్ సమాధానం ఇచ్చిన తర్వాత నడుస్తుంది. నిల్వ చేయదగిన కొత్త వాస్తవాలను గుర్తించడానికి దీన్ని ఉపయోగించండి.
+
+ఒక రకమైన అభిరుచిని గుర్తుంచుకునే చిన్న ప్రొవైడర్ ఇక్కడ ఉంది:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
+
+దీన్ని ఉపయోగించడానికి, ప్రొవైడర్‌ను దీనికి అందించండి: `as_agent()` అదే `client` ఈ పాఠం
+ప్రారంభంలో మీరు సృష్టించిన
+
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+రెండో రన్ కొత్త సెషన్‌తో ప్రారంభమవుతుంది కాబట్టి, మొదటి సంభాషణను చూడలేదు. అయినప్పటికీ,
+ఏజెంట్ కిటికీ పక్కన సీటును సూచిస్తుంది; ఎందుకంటే `before_run` నిల్వ చేసిన అభిరుచిని దాని సూచనలకు జోడించింది
+. సెషన్‌లు మునుపటిలాగే పనిచేస్తాయి: మీరు మీ స్వంత ప్రొవైడర్‌ను అందించనంతవరకు, Agent Framework తన
+అంతర్నిర్మిత చరిత్ర ప్రొవైడర్‌ను స్వయంచాలకంగా జోడిస్తుంది.
+
+ఈ ఉదాహరణలో వినియోగదారులందరి అభిరుచులను మెమరీలో ఉంచుతుంది; నేర్చుకోవడానికి ఇది సరిపోతుంది.
+నిజమైన యాప్‌లో, వాటిని డేటాబేస్‌లో ఒక్కో వినియోగదారుకు విడిగా భద్రపరుస్తారు. సిద్ధంగా ఉన్న మెమరీ సేవలనూ ఇదే విధంగా ప్లగ్ చేయవచ్చు.
+ఉదాహరణకు, ఐచ్ఛికమైన `agent-framework-mem0` ప్యాకేజీ (ముందస్తు విడుదల
+ఈ రచన సమయానికి) అందిస్తుంది `Mem0ContextProvider`, ఇది మెమరీలను ఇక్కడ నిల్వ చేస్తుంది:
+[Mem0](../13-agent-memory/README.md#mem0).
 
 **ఏజెంట్ పరిశీలనీయత**
 
-నమ్మదగిన, నిర్వహణకు సులభమైన ఏజెంటిక్ సిస్టమ్‌లను రూపొందించడానికి పరిశీలనీయత ముఖ్యం. మెరుగైన పరిశీలనీయత కోసం ట్రేసింగ్, మీటర్‌లను అందించేందుకు MAF OpenTelemetryతో అనుసంధానమవుతుంది.
+నమ్మదగిన, నిర్వహించదగిన agentic వ్యవస్థలను నిర్మించడానికి పరిశీలనీయత ముఖ్యం. మెరుగైన పరిశీలనీయత కోసం MAF, ట్రేసింగ్ మరియు మీటర్‌లను అందించడానికి OpenTelemetryతో అనుసంధానమవుతుంది.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,21 +388,21 @@ counter.add(1, {"key": "value"})
 
 ### వర్క్‌ఫ్లోలు
 
-MAF ఒక పనిని పూర్తి చేయడానికి ముందే నిర్వచించిన దశలతో కూడిన వర్క్‌ఫ్లోలను అందిస్తుంది; ఆ దశల్లో AI ఏజెంట్‌లు భాగాలుగా ఉంటాయి.
+ఒక పనిని పూర్తి చేయడానికి ముందే నిర్వచించిన దశలతో కూడిన వర్క్‌ఫ్లోలను MAF అందిస్తుంది. ఆ దశల్లో భాగాలుగా AI ఏజెంట్‌లను కూడా చేర్చవచ్చు.
 
-మెరుగైన నియంత్రణ ప్రవాహాన్ని అందించే వివిధ భాగాలతో వర్క్‌ఫ్లోలు రూపొందుతాయి. వర్క్‌ఫ్లోలు వీటినీ సాధ్యం చేస్తాయి: **బహుళ-ఏజెంట్ ఆర్కెస్ట్రేషన్** మరియు **చెక్‌పాయింటింగ్** ద్వారా వర్క్‌ఫ్లో స్థితులను సేవ్ చేయడం.
+మెరుగైన నియంత్రణ ప్రవాహాన్ని అందించే విభిన్న భాగాలతో వర్క్‌ఫ్లోలు రూపొందుతాయి. వర్క్‌ఫ్లోలు వీటినీ సాధ్యం చేస్తాయి: **బహుళ-ఏజెంట్ ఆర్కెస్ట్రేషన్** మరియు **చెక్‌పాయింటింగ్** వర్క్‌ఫ్లో స్థితులను భద్రపరచడానికి.
 
 వర్క్‌ఫ్లోలోని ప్రధాన భాగాలు:
 
 **ఎగ్జిక్యూటర్‌లు**
 
-ఎగ్జిక్యూటర్‌లు ఇన్‌పుట్ సందేశాలను స్వీకరించి, తమకు కేటాయించిన పనులను చేసి, ఆపై అవుట్‌పుట్ సందేశాన్ని ఉత్పత్తి చేస్తాయి. ఇది పెద్ద పనిని పూర్తి చేసే దిశగా వర్క్‌ఫ్లోను ముందుకు నడిపిస్తుంది. ఎగ్జిక్యూటర్‌లు AI ఏజెంట్ కావచ్చు లేదా కస్టమ్ లాజిక్ కావచ్చు.
+ఎగ్జిక్యూటర్‌లు ఇన్‌పుట్ సందేశాలను స్వీకరించి, తమకు కేటాయించిన పనులను చేసి, ఆపై అవుట్‌పుట్ సందేశాన్ని రూపొందిస్తాయి. దీంతో పెద్ద పనిని పూర్తి చేసే దిశగా వర్క్‌ఫ్లో ముందుకు సాగుతుంది. ఎగ్జిక్యూటర్‌లు AI ఏజెంట్‌లు కావచ్చు లేదా అనుకూల లాజిక్ కావచ్చు.
 
 **ఎడ్జ్‌లు**
 
-వర్క్‌ఫ్లోలో సందేశాల ప్రవాహాన్ని నిర్వచించడానికి ఎడ్జ్‌లను ఉపయోగిస్తారు. అవి ఇలా ఉండవచ్చు:
+వర్క్‌ఫ్లోలో సందేశాల ప్రవాహాన్ని నిర్వచించడానికి ఎడ్జ్‌లను ఉపయోగిస్తారు. అవి ఈ రకాలుగా ఉండవచ్చు:
 
-*నేరుగా కలిపే ఎడ్జ్‌లు* - ఎగ్జిక్యూటర్‌ల మధ్య సరళమైన, ఒకటి నుంచి ఒకటికి ఉండే కనెక్షన్‌లు:
+*నేరుగా కలిపే ఎడ్జ్‌లు* - ఎగ్జిక్యూటర్‌ల మధ్య సరళమైన ఒకటి-నుంచి-ఒకటి కనెక్షన్‌లు:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -335,39 +413,39 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*షరతులతో కూడిన ఎడ్జ్‌లు* - నిర్దిష్ట షరతు నెరవేరిన తర్వాత సక్రియమవుతాయి. ఉదాహరణకు, హోటల్ గదులు అందుబాటులో లేనప్పుడు, ఒక ఎగ్జిక్యూటర్ ఇతర ఎంపికలను సూచించవచ్చు.
+*షరతులతో కూడిన ఎడ్జ్‌లు* - నిర్దిష్ట షరతు నెరవేరిన తర్వాత సక్రియమవుతాయి. ఉదాహరణకు, హోటల్ గదులు అందుబాటులో లేకపోతే, ఒక ఎగ్జిక్యూటర్ ఇతర ఎంపికలను సూచించవచ్చు.
 
-*Switch-case ఎడ్జ్‌లు* - నిర్వచించిన షరతుల ఆధారంగా సందేశాలను వేర్వేరు ఎగ్జిక్యూటర్‌లకు పంపుతాయి. ఉదాహరణకు, ప్రయాణ కస్టమర్‌కు ప్రాధాన్య యాక్సెస్ ఉంటే, వారి పనులు మరో వర్క్‌ఫ్లో ద్వారా నిర్వహించబడతాయి.
+*Switch-case ఎడ్జ్‌లు* - నిర్వచించిన షరతుల ఆధారంగా సందేశాలను వేర్వేరు ఎగ్జిక్యూటర్‌లకు పంపుతాయి. ఉదాహరణకు, ప్రయాణికుడికి ప్రాధాన్య యాక్సెస్ ఉంటే, వారి పనులను మరో వర్క్‌ఫ్లో ద్వారా నిర్వహించవచ్చు.
 
-*ఫ్యాన్-అవుట్ ఎడ్జ్‌లు* - ఒక సందేశాన్ని అనేక లక్ష్యాలకు పంపుతాయి.
+*Fan-out ఎడ్జ్‌లు* - ఒక సందేశాన్ని అనేక లక్ష్యాలకు పంపుతాయి.
 
-*ఫ్యాన్-ఇన్ ఎడ్జ్‌లు* - వేర్వేరు ఎగ్జిక్యూటర్‌ల నుంచి పలు సందేశాలను సేకరించి, ఒక లక్ష్యానికి పంపుతాయి.
+*Fan-in ఎడ్జ్‌లు* - వేర్వేరు ఎగ్జిక్యూటర్‌ల నుంచి వచ్చిన అనేక సందేశాలను సేకరించి, ఒక లక్ష్యానికి పంపుతాయి.
 
 **ఈవెంట్‌లు**
 
-వర్క్‌ఫ్లోల అమలుపై మెరుగైన పరిశీలనీయత కోసం, MAF అమలుకు సంబంధించిన అంతర్నిర్మిత ఈవెంట్‌లను అందిస్తుంది. వాటిలో ఇవి ఉన్నాయి:
+వర్క్‌ఫ్లోల పరిశీలనీయతను మెరుగుపరచడానికి, అమలు సమయంలో ఈవెంట్‌లను MAF అంతర్నిర్మితంగా అందిస్తుంది:
 
 - `WorkflowStartedEvent`  - వర్క్‌ఫ్లో అమలు ప్రారంభమవుతుంది
 - `WorkflowOutputEvent` - వర్క్‌ఫ్లో అవుట్‌పుట్‌ను ఉత్పత్తి చేస్తుంది
-- `WorkflowErrorEvent` - వర్క్‌ఫ్లోలో లోపం ఏర్పడుతుంది
+- `WorkflowErrorEvent` - వర్క్‌ఫ్లోలో లోపం ఎదురవుతుంది
 - `ExecutorInvokeEvent`  - ఎగ్జిక్యూటర్ ప్రాసెసింగ్ ప్రారంభిస్తుంది
 - `ExecutorCompleteEvent`  - ఎగ్జిక్యూటర్ ప్రాసెసింగ్ పూర్తి చేస్తుంది
-- `RequestInfoEvent` - ఒక అభ్యర్థన పంపబడుతుంది
+- `RequestInfoEvent` - అభ్యర్థన పంపబడుతుంది
 
 ## అధునాతన MAF నమూనాలు
 
-పైనున్న విభాగాలు Microsoft Agent Framework యొక్క ముఖ్య భావనలను వివరిస్తాయి. మరింత సంక్లిష్టమైన ఏజెంట్‌లను రూపొందించేటప్పుడు, పరిగణించదగిన కొన్ని అధునాతన నమూనాలు ఇవి:
+పై విభాగాల్లో Microsoft Agent Framework‌లోని కీలక భావనలు ఉన్నాయి. మరింత సంక్లిష్టమైన ఏజెంట్‌లను రూపొందించేటప్పుడు, ఈ అధునాతన నమూనాలను పరిగణించండి:
 
-- **మిడిల్‌వేర్ కూర్పు**: అనేక మిడిల్‌వేర్ హ్యాండ్లర్‌లను గొలుసులా అనుసంధానించండి (లాగింగ్, ఆథెంటికేషన్, రేట్-లిమిటింగ్) ఏజెంట్ ప్రవర్తనపై సూక్ష్మ నియంత్రణ కోసం ఫంక్షన్, చాట్ మిడిల్‌వేర్‌లను ఉపయోగించి.
-- **వర్క్‌ఫ్లో చెక్‌పాయింటింగ్**: ఎక్కువసేపు నడిచే ఏజెంట్ ప్రక్రియలను సేవ్ చేసి తిరిగి ప్రారంభించడానికి వర్క్‌ఫ్లో ఈవెంట్‌లు, సీరియలైజేషన్‌ను ఉపయోగించండి.
+- **మిడిల్‌వేర్ కూర్పు**: అనేక మిడిల్‌వేర్ హ్యాండ్లర్‌లను గొలుసుగా అనుసంధానించండి (లాగింగ్, ఆథెంటికేషన్, రేట్-లిమిటింగ్) ఏజెంట్ ప్రవర్తనపై సూక్ష్మ నియంత్రణ కోసం ఫంక్షన్, చాట్ మిడిల్‌వేర్‌లను ఉపయోగించి.
+- **వర్క్‌ఫ్లో చెక్‌పాయింటింగ్**: దీర్ఘకాలం నడిచే ఏజెంట్ ప్రక్రియలను భద్రపరచి, తిరిగి ప్రారంభించడానికి వర్క్‌ఫ్లో ఈవెంట్‌లు, సీరియలైజేషన్‌ను ఉపయోగించండి.
 - **డైనమిక్ టూల్ ఎంపిక**: ప్రతి ప్రశ్నకు సంబంధిత టూల్‌లను మాత్రమే చూపించడానికి, టూల్ వివరణలపై RAGను MAF టూల్ రిజిస్ట్రేషన్‌తో కలపండి.
-- **బహుళ-ఏజెంట్ హ్యాండ్ఆఫ్**: ప్రత్యేక నైపుణ్యాలున్న ఏజెంట్‌ల మధ్య హ్యాండ్ఆఫ్‌లను నిర్వహించడానికి వర్క్‌ఫ్లో ఎడ్జ్‌లు, షరతులతో కూడిన రూటింగ్‌ను ఉపయోగించండి.
+- **బహుళ-ఏజెంట్ హ్యాండ్ఆఫ్**: ప్రత్యేక నైపుణ్యం గల ఏజెంట్‌ల మధ్య హ్యాండ్ఆఫ్‌లను నిర్వహించడానికి వర్క్‌ఫ్లో ఎడ్జ్‌లు, షరతులతో కూడిన రూటింగ్‌ను ఉపయోగించండి.
 
-## LangChain‌ను హోస్ట్ చేయడం / Microsoft Foundryలో LangGraph ఏజెంట్‌లు
+## LangChainను హోస్ట్ చేయడం / Microsoft Foundryలో LangGraph ఏజెంట్‌లు
 
-Microsoft Agent Framework **ఫ్రేమ్‌వర్క్‌ల మధ్య పరస్పర అనుకూలమైనది** — MAFతో రూపొందించిన ఏజెంట్‌లకే మీరు పరిమితం కారు. మీరు ఇప్పటికే **LangChain** లేదా **LangGraph**, తో ఏజెంట్‌ను రూపొందించి ఉంటే, దాన్ని **Microsoft Foundry హోస్ట్ చేసిన ఏజెంట్‌గా** నడపవచ్చు. అప్పుడు Foundry మీ కోసం రన్‌టైమ్, సెషన్‌లు, స్కేలింగ్, ఐడెంటిటీ, ప్రోటోకాల్ ఎండ్‌పాయింట్‌లను నిర్వహిస్తుంది; మీ ఏజెంట్ లాజిక్ మాత్రం LangGraphలోనే ఉంటుంది.
+Microsoft Agent Framework అనేది **ఫ్రేమ్‌వర్క్‌ల మధ్య పరస్పర అనుకూలమైనది** — MAFతో రూపొందించిన ఏజెంట్లకే మీరు పరిమితం కావడం లేదు. ఇప్పటికే మీరు రూపొందించిన ఏజెంట్ **LangChain** లేదా **LangGraph**, దాన్ని **Microsoft Foundry హోస్ట్ చేసిన ఏజెంట్** గా అమలు చేయవచ్చు. అప్పుడు Foundry మీ కోసం రన్‌టైమ్, సెషన్‌లు, స్కేలింగ్, గుర్తింపు మరియు ప్రోటోకాల్ ఎండ్‌పాయింట్‌లను నిర్వహిస్తుంది; మీ ఏజెంట్ లాజిక్ మాత్రం LangGraphలోనే ఉంటుంది.
 
-ఇది `langchain_azure_ai.agents.hosting` ప్యాకేజీతో సాధ్యమవుతుంది. ఈ ప్యాకేజీ, Foundry హోస్ట్ చేసిన ఏజెంట్‌లు ఉపయోగించే అదే ప్రోటోకాల్‌ల ద్వారా కంపైల్ చేసిన LangGraph గ్రాఫ్‌ను అందిస్తుంది.
+ఇది `langchain_azure_ai.agents.hosting` ప్యాకేజీ ద్వారా సాధ్యమవుతుంది. ఇది కంపైల్ చేసిన LangGraph గ్రాఫ్‌ను Foundry హోస్ట్ చేసిన ఏజెంట్లు ఉపయోగించే అదే ప్రోటోకాల్‌ల ద్వారా అందుబాటులో ఉంచుతుంది.
 
 **1. హోస్టింగ్ ఎక్స్‌ట్రాను ఇన్‌స్టాల్ చేయండి:**
 
@@ -375,25 +453,25 @@ Microsoft Agent Framework **ఫ్రేమ్‌వర్క్‌ల మధ్
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-ఈ `hosting` ఎక్స్‌ట్రా Foundry ప్రోటోకాల్ లైబ్రరీలను ఇన్‌స్టాల్ చేస్తుంది: `azure-ai-agentserver-responses` (OpenAI-అనుకూల `/responses` ఎండ్‌పాయింట్) మరియు `azure-ai-agentserver-invocations` (సాధారణ `/invocations` ఎండ్‌పాయింట్).
+ఈ `hosting` ఎక్స్‌ట్రా Foundry ప్రోటోకాల్ లైబ్రరీలను ఇన్‌స్టాల్ చేస్తుంది: `azure-ai-agentserver-responses` (OpenAIకి అనుకూలమైన `/responses` ఎండ్‌పాయింట్) మరియు `azure-ai-agentserver-invocations` (సాధారణ `/invocations` ఎండ్‌పాయింట్).
 
 **2. హోస్టింగ్ ప్రోటోకాల్‌ను ఎంచుకోండి:**
 
 | ప్రోటోకాల్ | హోస్ట్ క్లాస్ | ఎండ్‌పాయింట్ | ఎప్పుడు ఉపయోగించాలి |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | OpenAI-అనుకూల చాట్, స్ట్రీమింగ్, ప్రతిస్పందన చరిత్ర, సంభాషణ థ్రెడింగ్ కావాలనుకున్నప్పుడు — సంభాషణాత్మక ఏజెంట్‌లకు సిఫార్సు చేయబడిన డిఫాల్ట్ ఎంపిక. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | కస్టమ్ JSON ఆకృతి, వెబ్‌హుక్ తరహా ఎండ్‌పాయింట్ లేదా సంభాషణేతర ప్రాసెసింగ్ అవసరమైనప్పుడు. |
+| **Responses** | `ResponsesHostServer` | `/responses` | OpenAIకి అనుకూలమైన చాట్, స్ట్రీమింగ్, ప్రతిస్పందనల చరిత్ర మరియు సంభాషణ థ్రెడింగ్ కావాలనుకుంటే — సంభాషణాత్మక ఏజెంట్లకు ఇది సిఫార్సు చేయబడిన డిఫాల్ట్ ఎంపిక. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | మీకు అనుకూల JSON ఆకృతి, వెబ్‌హుక్ తరహా ఎండ్‌పాయింట్ లేదా సంభాషణేతర ప్రాసెసింగ్ అవసరమైనప్పుడు. |
 
-ఎందుకంటే **Foundryలో ఏజెంట్‌ల అభివృద్ధికి ప్రధాన API Responses API**, కాబట్టి, చాలా ఏజెంట్‌ల కోసం `ResponsesHostServer` తో ప్రారంభించండి.
+ఎందుకంటే **Responses API అనేది Foundryలో ఏజెంట్-శైలి అభివృద్ధికి ప్రాథమిక API**, చాలా ఏజెంట్ల కోసం `ResponsesHostServer` తో ప్రారంభించండి.
 
-**3. ఎన్విరాన్‌మెంట్ వేరియబుల్‌లను కాన్ఫిగర్ చేయండి** (`az login` ముందుగా, తద్వారా `DefaultAzureCredential` ఆథెంటికేట్ చేయగలదు):
+**3. పర్యావరణ వేరియబుళ్లను కాన్ఫిగర్ చేయండి** (`az login` ముందుగా `DefaultAzureCredential` ప్రామాణీకరించగలదు):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-తర్వాత ఏజెంట్ Foundryలో హోస్ట్ చేసిన ఏజెంట్‌గా నడిచినప్పుడు, ప్లాట్‌ఫారమ్ దీన్ని `FOUNDRY_PROJECT_ENDPOINT` స్వయంచాలకంగా అందిస్తుంది.
+తర్వాత ఏజెంట్ Foundryలో హోస్ట్ చేసిన ఏజెంట్‌గా నడిచినప్పుడు, ప్లాట్‌ఫారమ్ `FOUNDRY_PROJECT_ENDPOINT` ను స్వయంచాలకంగా చొప్పిస్తుంది.
 
 **4. Responses ప్రోటోకాల్ ద్వారా LangGraph ఏజెంట్‌ను అందుబాటులో ఉంచండి:**
 
@@ -435,30 +513,30 @@ if __name__ == "__main__":
     main()
 ```
 
-దీన్ని స్థానికంగా `python main.py`తో నడిపి, ఆపై Responses అభ్యర్థనను పంపండి `http://localhost:8088/responses`.
+దీన్ని స్థానికంగా `python main.py`తో నడిపి, ఆపై `http://localhost:8088/responses`.
 
-**ముఖ్య ప్రవర్తనలు:**
+**ముఖ్యమైన ప్రవర్తనలు:**
 
-- **సంభాషణలు**: క్లయింట్‌లు దీన్ని పంపడం ద్వారా సంభాషణను కొనసాగిస్తారు `previous_response_id` లేదా ఒక `conversation` ID. మీ గ్రాఫ్‌ను LangGraph చెక్‌పాయింటర్‌తో కంపైల్ చేస్తే, Foundry సంభాషణ స్థితిని ఆ చెక్‌పాయింట్‌కు అనుసంధానిస్తుంది (ఉత్పత్తి వినియోగంలో మన్నికైన చెక్‌పాయింటర్‌ను ఉపయోగించండి; `MemorySaver` స్థానిక పరీక్షలకు సరిపోతుంది).
-- **హ్యూమన్-ఇన్-ది-లూప్**: మీ గ్రాఫ్ LangGraphను ఉపయోగిస్తే, `interrupt()`, `ResponsesHostServer` పెండింగ్‌లో ఉన్న అంతరాయాన్ని Responses `function_call` / `mcp_approval_request` ఐటమ్‌గా అందిస్తుంది; క్లయింట్‌లు సరిపోలే `function_call_output` / `mcp_approval_response`.
-- **తో తిరిగి ప్రారంభిస్తారు**: ఈ స్థానిక `ResponsesHostServer` ఉదాహరణ ఒక్కటే Foundry డిప్లాయ్‌మెంట్ టెంప్లేట్ కాదు. నిజమైన డిప్లాయ్‌మెంట్ కోసం, ప్రస్తుత [హోస్ట్ చేసిన ఏజెంట్ త్వరిత ప్రారంభ మార్గదర్శిని](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)అనుసరించి, దాని LangChain/LangGraph మార్గాన్ని ఎంచుకుని, నిర్వహణలో ఉన్న [Foundry హోస్ట్ చేసిన ఏజెంట్ ఉదాహరణ](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)ను ఉపయోగించండి. డిప్లాయ్‌మెంట్‌కు **Foundry Project Manager** పాత్రతో పాటు ప్రాజెక్ట్‌కు సంబంధించిన అదనపు ముందస్తు అవసరాలు ఉంటాయి; వనరులను ఏర్పాటు చేసే ముందు టెంప్లేట్‌ను పరిశీలించండి.
+- **సంభాషణలు**: క్లయింట్లు `previous_response_id` లేదా ఒక `conversation` IDను పంపడం ద్వారా సంభాషణను కొనసాగిస్తారు. మీ గ్రాఫ్ LangGraph చెక్‌పాయింటర్‌తో కంపైల్ చేయబడితే, Foundry సంభాషణ స్థితిని చెక్‌పాయింట్‌కు అనుసంధానిస్తుంది (ప్రొడక్షన్‌లో శాశ్వత చెక్‌పాయింటర్‌ను ఉపయోగించండి; `MemorySaver` స్థానిక పరీక్షకు సరిపోతుంది).
+- **మానవ జోక్యంతో కూడిన ప్రక్రియ**: మీ గ్రాఫ్ LangGraph `interrupt()`, `ResponsesHostServer` ను ఉపయోగిస్తే, పెండింగ్‌లో ఉన్న అంతరాయాన్ని Responses `function_call` / `mcp_approval_request` ఐటమ్‌గా అందిస్తుంది; సరిపోలే `function_call_output` / `mcp_approval_response`.
+- **Foundryలో అమలు చేయండి**: ఈ స్థానిక `ResponsesHostServer` ఉదాహరణ ఒక్కటే Foundry అమలు టెంప్లేట్ కాదు. నిజమైన అమలు కోసం, ప్రస్తుత [హోస్ట్ చేసిన ఏజెంట్ త్వరితప్రారంభ మార్గదర్శిని](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)ను అనుసరించి, దాని LangChain/LangGraph మార్గాన్ని ఎంచుకుని, నిర్వహణలో ఉన్న [Foundry హోస్ట్ చేసిన ఏజెంట్ నమూనా](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)ను ఉపయోగించండి. అమలుకు **Foundry Project Manager** పాత్రతో పాటు ప్రాజెక్ట్‌కు సంబంధించిన అదనపు ముందస్తు అవసరాలు ఉంటాయి; వనరులను సృష్టించే ముందు టెంప్లేట్‌ను పరిశీలించండి.
 
-ఈ ఉదాహరణ యొక్క స్థానికంగా అమలు చేయగల సంస్కరణ [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)లో ఉంది. Invocations ప్రోటోకాల్, అనుకూల అభ్యర్థన స్కీమాలు, సమస్యల పరిష్కారంతో సహా పూర్తి LangGraph హోస్టింగ్ మార్గదర్శకం కోసం, [LangGraph ఏజెంట్లను Foundry హోస్ట్ చేసిన ఏజెంట్లుగా హోస్ట్ చేయడం](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents) చూడండి.
+ఈ ఉదాహరణకు అమలు చేయగల స్థానిక సంస్కరణ [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)లో ఉంది. Invocations ప్రోటోకాల్, అనుకూల అభ్యర్థన స్కీమాలు మరియు సమస్య పరిష్కారంతో సహా LangGraph హోస్టింగ్‌పై పూర్తి మార్గదర్శిని కోసం, [LangGraph ఏజెంట్లను Foundry హోస్ట్ చేసిన ఏజెంట్లుగా హోస్ట్ చేయండి](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## కోడ్ నమూనాలు 
 
-Microsoft Agent Framework కోసం కోడ్ నమూనాలను ఈ రిపాజిటరీలో `xx-python-agent-framework` మరియు `xx-dotnet-agent-framework` ఫైళ్ల కింద కనుగొనవచ్చు.
+Microsoft Agent Framework కోసం కోడ్ నమూనాలు ఈ రిపాజిటరీలోని `xx-python-agent-framework` మరియు `xx-dotnet-agent-framework` ఫైళ్లలో లభిస్తాయి.
 
-## Microsoft Agent Framework గురించి ఇంకా ప్రశ్నలు ఉన్నాయా?
+## Microsoft Agent Framework గురించి మరిన్ని ప్రశ్నలు ఉన్నాయా?
 
-ఇతర అభ్యాసకులను కలుసుకోవడానికి, ఆఫీస్ అవర్స్‌లో పాల్గొనడానికి, మీ AI ఏజెంట్ల ప్రశ్నలకు సమాధానాలు పొందడానికి [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)లో చేరండి.
+ఇతర అభ్యాసకులను కలవడానికి, ఆఫీస్ అవర్స్‌లో పాల్గొనడానికి, మీ AI ఏజెంట్ల ప్రశ్నలకు సమాధానాలు పొందడానికి [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) లో చేరండి.
 ## మునుపటి పాఠం
 
 [AI ఏజెంట్ల కోసం మెమరీ](../13-agent-memory/README.md)
 
 ## తదుపరి పాఠం
 
-[కంప్యూటర్ వినియోగ ఏజెంట్లను (CUA) రూపొందించడం](../15-browser-use/README.md)
+[కంప్యూటర్ వినియోగ ఏజెంట్ల నిర్మాణం (CUA)](../15-browser-use/README.md)
 
 ---
 
