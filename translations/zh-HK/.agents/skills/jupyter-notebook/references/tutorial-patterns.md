@@ -1,16 +1,16 @@
 # 教學模式
 
-Use this structure for teaching and walkthroughs:
+教學與逐步講解請使用以下結構：
 
-- Audience, prerequisites, and learning goals: say who it is for, list what they should already know, and state what they will be able to do by the end.
-- Outline: provide a short numbered outline so readers can skim.
-- Step-by-step flow: pair a short Markdown explanation with a small code cell that runs on its own and a brief interpretation of the result.
-- Exercises: include at least one exercise that reinforces the key concept and provide an answer scaffold in the next cell.
-- Pitfalls and extensions: call out one common mistake and how to fix it, and suggest one optional extension for curious readers.
+- 目標讀者、先備知識及學習目標：說明適合哪些人閱讀，列出讀者應已掌握的知識，並說明他們完成後將能做到甚麼。
+- 大綱：提供簡短的編號大綱，方便讀者快速瀏覽。
+- 逐步流程：每個步驟配上一段簡短的 Markdown 說明、一個可獨立執行的小型程式碼儲存格，以及對結果的簡要解讀。
+- 練習：至少加入一項能鞏固核心概念的練習，並在下一個儲存格提供答案框架。
+- 常見陷阱與延伸內容：指出一個常見錯誤及其修正方法，並為好奇的讀者建議一項選做的延伸練習。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **免責聲明**：
-本文件已使用 AI 翻譯服務 Co-op Translator（https://github.com/Azure/co-op-translator）進行翻譯。儘管我們力求準確，請注意自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為具權威性的來源。對於重要資訊，建議採用專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或曲解承擔責任。
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

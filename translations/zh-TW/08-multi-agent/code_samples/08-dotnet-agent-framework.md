@@ -2,22 +2,22 @@
 
 ## 📋 學習目標
 
-本筆記本示範如何在 .NET 中使用 Microsoft Agent Framework 和 Microsoft Foundry (Responses API)打造精密的企業級多代理程式系統。您將學習如何透過結構化工作流程協調多個專業代理程式協同運作，並運用 .NET 的企業級功能，打造可用於正式環境的解決方案。
+本筆記本示範如何使用 Microsoft Agent Framework，搭配 Microsoft Foundry (Responses API)（.NET），建置精密的企業級多代理程式系統。您將學習如何透過結構化工作流程協調多個專業代理程式協同合作，並運用 .NET 的企業級功能打造可供正式環境使用的解決方案。
 
 **您將建置的企業級多代理程式功能:**
 - 👥 <strong>代理程式協作</strong>: 具備編譯時期驗證的型別安全代理程式協調
 - 🔄 <strong>工作流程協調</strong>: 使用 .NET 非同步模式以宣告式方式定義工作流程
-- 🎭 <strong>角色專精</strong>: 具備強型別的代理程式個性與專業領域
+- 🎭 <strong>角色專業化</strong>: 強型別代理程式個性與專業領域
 - 🏢 <strong>企業整合</strong>: 具備監控與錯誤處理功能的正式環境就緒模式
 
 ## ⚙️ 先決條件與設定
 
-此範例中的代理程式會在處理序內執行。它們會呼叫專案的 Responses API 進行模型推論；它們並非在 Foundry 中註冊的代理程式版本。指定版本的 SDK 套件將部分 Responses 和工具類型標示為實驗性功能；範例會明確選擇啟用這些診斷。
+此範例中的代理程式會在處理程序內執行。它們會呼叫專案的 Responses API 進行模型推論；它們並非 Foundry 中註冊的代理程式版本。指定版本的 SDK 套件將部分 Responses 和工具類型標示為實驗性功能；範例會明確選擇啟用這些診斷項目。
 
 **開發環境:**
 - .NET 10 SDK 或更新版本
-- 支援 .NET 10 的 Visual Studio，或搭配 C## 擴充功能的 VS Code
-- 具有支援 Responses 的模型部署的 Microsoft Foundry 專案；請使用 `az login`
+- 支援 .NET 10 的 Visual Studio，或搭配 C# 擴充功能的 VS Code
+- 已部署支援 Responses 的模型的 Microsoft Foundry 專案；請使用 `az login`
 
 **必要的 NuGet 套件:**
 ```xml
@@ -28,7 +28,7 @@
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-<strong>環境設定</strong> (Shell 變數或未追蹤的 `.env`):
+<strong>環境設定</strong> (shell 變數，或未納入版本控制的 `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,7 +37,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## 程式碼範例
 
-本課程的完整可執行程式碼位於隨附的 C## 檔案： [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+本課程的完整可執行程式碼位於隨附的 C# 檔案： [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 若要執行範例：
 
@@ -57,26 +57,26 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## 此範例展示的內容
 
-此多代理程式工作流程系統會建立飯店旅遊推薦服務，其中包含兩個專業代理程式：
+此多代理程式工作流程系統會建立一項飯店旅遊推薦服務，其中包含兩個專業代理程式：
 
 1. **FrontDesk 代理程式**: 提供活動與地點推薦的旅遊代理程式
-2. **Concierge 代理程式**: 審核推薦內容，確保體驗道地且不流於觀光客行程
+2. **Concierge 代理程式**: 審查推薦內容，確保體驗真實且不流於觀光客路線
 
-這些代理程式會在以下工作流程中協同運作：
+代理程式會在以下工作流程中協同合作：
 - FrontDesk 代理程式接收初始旅遊需求
-- Concierge 代理程式審核並完善推薦內容
+- Concierge 代理程式審查並完善推薦內容
 - 工作流程會即時串流回應
 
 ## 重要概念
 
 ### 代理程式協調
-此範例示範如何使用 Microsoft Agent Framework，以具備編譯時期驗證的型別安全方式協調代理程式。
+此範例展示如何使用 Microsoft Agent Framework 進行具備編譯時期驗證的型別安全代理程式協調。
 
 ### 工作流程協調
-使用 .NET 的非同步模式，以宣告式方式定義工作流程，將多個代理程式串接成管線。
+使用 .NET 非同步模式以宣告式方式定義工作流程，將多個代理程式串接成管線。
 
 ### 串流回應
-使用非同步可列舉項目與事件驅動架構，實作代理程式回應的即時串流。
+使用非同步可列舉項目與事件驅動架構，即時串流代理程式回應。
 
 ### 企業整合
 展示正式環境就緒模式，包括：

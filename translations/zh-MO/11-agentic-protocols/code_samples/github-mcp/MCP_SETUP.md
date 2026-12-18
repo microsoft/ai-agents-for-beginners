@@ -1,75 +1,77 @@
 # MCP 伺服器整合指南
 
 ## 先決條件
-- 已安裝 Node.js（版本 14 或以上）
-- npm 套件管理工具
-- 配備必要依賴的 Python 環境
+- 已安裝 Node.js (版本 14 或以上)
+- npm 套件管理員
+- 已安裝所需相依套件的 Python 環境
 
-## 設置步驟
+## 設定步驟
 
-1. **安裝 MCP 伺服器套件**  
+1. **安裝 MCP 伺服器套件**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
 
-2. **啟動 MCP 伺服器**  
+2. **啟動 MCP 伺服器**
    ```bash
    npx @modelcontextprotocol/server-github
-   ```  
-   伺服器應啟動並顯示連接 URL。
+   ```
+   伺服器應會啟動並顯示連線 URL。
 
-3. **驗證連接**  
-   - 在 Chainlit 介面中尋找插頭圖示 (🔌)  
-   - 插頭圖示旁應出現數字 (1)，表示連接成功  
-   - 主控台應顯示：「GitHub 插件設置成功完成」（以及其他狀態行）
+3. <strong>確認連線</strong>
+   - 尋找插頭圖示 (🔌) 在你的 Chainlit 介面中
+   - 一個數字 (1) 應會出現在插頭圖示旁，表示連線成功
+   - 主控台應會顯示：「GitHub 外掛程式設定成功」 (以及其他狀態訊息)
 
 ## 疑難排解
 
 ### 常見問題
 
-1. **端口衝突**  
+1. <strong>連接埠衝突</strong>
    ```bash
    Error: listen EADDRINUSE: address already in use
-   ```  
-   解決方法：使用以下指令更改端口：  
+   ```
+   解決方法：使用以下方式變更連接埠：
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
-2. **身份驗證問題**  
-   - 確保 GitHub 憑證已正確配置  
-   - 檢查 .env 文件是否包含必要的令牌  
-   - 驗證 GitHub API 訪問權限
+2. <strong>驗證問題</strong>
+   - 確保已正確設定 GitHub 認證資料
+   - 檢查 .env 檔案是否包含所需的權杖
+   - 確認可以存取 GitHub API
 
-3. **連接失敗**  
-   - 確認伺服器正在預期的端口上運行  
-   - 檢查防火牆設置  
-   - 驗證 Python 環境是否安裝了必要的套件
+3. <strong>連線失敗</strong>
+   - 確認伺服器正在預期的連接埠上執行
+   - 檢查防火牆設定
+   - 確認 Python 環境已安裝所需套件
 
-## 連接驗證
+## 連線確認
 
-當以下情況發生時，您的 MCP 伺服器已成功連接：
-1. 主控台顯示「GitHub 插件設置成功完成」
-2. 連接日誌顯示「✓ MCP 連接狀態：活躍」
-3. GitHub 指令可在聊天介面中正常運作
+符合以下條件時，即表示 MCP 伺服器已正確連線：
+1. 主控台顯示「GitHub 外掛程式設定成功」
+2. 連線記錄顯示「✓ MCP 連線狀態：啟用中」
+3. GitHub 指令可在聊天介面中正常使用
 
 ## 環境變數
 
-在您的 .env 文件中需要包含以下內容：  
+你的 .env 檔案中必須包含：
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
 ```
 
-## 測試連接
+## 測試連線
 
-在聊天中發送以下測試訊息：  
+在聊天中傳送以下測試訊息：
 ```
 Show me the repositories for username: [GitHub Username]
-```  
-成功的回應將顯示倉庫資訊。
+```
+成功的回應會顯示儲存庫資訊。
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
