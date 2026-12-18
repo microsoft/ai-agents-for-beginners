@@ -1,81 +1,101 @@
 ---
 name: testing-course-samples
-description: "Use when asked to validate, test, smoke-test, or run the course's notebook and code samples against a live Microsoft Foundry / Azure OpenAI configuration. Covers environment setup (.env, az login, packages), the scripts/validate-notebooks.ps1 runner, interpreting PASS/FAIL results, and which lessons need extra resources (Azure AI Search, GitHub MCP, Foundry Local, Playwright)."
 ---
-# Kurssinäytteiden testaaminen
+# Kurssin näytteiden testaaminen
 
-Varmista, että oppituntien muistiinpanot ja koodinäytteet toimivat live-
-Microsoft Foundry / Azure OpenAI -ympäristössä. Repossa on runner osoitteessa
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1), joka
-suorittaa kaikki Python-muistiinpanot ilman käyttöliittymää ja tulostaa PASS/FAIL-matriisin.
+Varmista, että oppituntien muistikirjat ja koodinäytteet toimivat käytössä olevan
+Microsoft Foundry / Azure OpenAI -asetuksen kanssa. Repo sisältää suorittimen osoitteessa
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) joka
+suorittaa jokaisen Python-muistikirjan ilman käyttöliittymää ja tulostaa PASS/FAIL-matriisin.
 
-## Milloin käyttää
-- "Varmista, että kaikki muistiinpanot / näytteet toimivat Azure-tilauksessani."
-- "Tee savutesti kurssille päivitysten tai mallien vaihdon jälkeen."
-- "Mitkä oppitunnit läpäisevät / epäonnistuvat livenä?"
+## Milloin tätä kannattaa käyttää
+- ”Validoi kaikki muistikirjat / näytteet Azure-tilauksessani.”
+- ”Testaa kurssi nopeasti pakettien päivityksen tai mallien muuttamisen jälkeen.”
+- ”Mitkä oppitunnit läpäisevät yhä / epäonnistuvat käytössä?”
 
-Älä käytä tätä AI Smoke Test -GitHub-toiminnossa (joka validoi *asennetut*
-isännöidyt agentit — katso [`tests/README.md`](../../../tests/README.md)). Tämä taito
-suorittaa muistiinpanot paikallisesti.
+Älä **käytä** tätä AI Smoke Test GitHub Actionia varten, (joka validoi *käyttöönotettuja*
+isännöityjä agentteja — katso [`tests/README.md`](../../../tests/README.md)). Tämä taito
+suorittaa muistikirjat paikallisesti.
 
-## Esivaatimukset (tarkista ensin)
+## Edellytykset (tarkista ensin)
+Ennen Pythonin käynnistämistä tai riippuvuuksien asentamista tarkista suoritin ja
+kaikkien suoritettavaksi suunniteltujen muistikirjojen sisältö. Käytä `-List` valinnan esikatseluun
+käynnistämättä Pythonia. Älä suorita tarkistamattomia PR-haaroja tai peukaloituja klooneja
+ympäristössä, jossa on tunnistetietoja.
+
 1. **Python 3.12+** kurssin riippuvuuksilla: `python -m pip install -r requirements.txt`
-   plus suoritin: `python -m pip install nbconvert ipykernel`.
-2. **`.env` repossa juuressa** (kopioi [`.env.example`](../../../../../.env.example)) vähintään:
+   sekä suorittimella: `python -m pip install nbconvert ipykernel`.
+2. **`.env` repon juuressa** (kopioi lähteestä [`.env.example`](../../../../../.env.example)) jossa on vähintään:
    - `AZURE_AI_PROJECT_ENDPOINT` — Foundry-projektin päätepiste
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — ei vanhentunut käyttöönotto (esim. `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — ei-vanhentunut käyttöönotto (esim. `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) ja `AZURE_OPENAI_DEPLOYMENT`
-     oppitunneille, jotka kutsuvat Azure OpenAI:ta suoraan (Oppitunti 06, 02-azure-openai, 14 handoff/human-loop).
-3. **`az login`** suoritettu — näytteet todennetaan `AzureCliCredential` (Entra ID, avaineton).
+     oppitunneille, jotka kutsuvat Azure OpenAIta suoraan (Oppitunti 06, 02-azure-openai, 14 handoff/human-loop).
+3. **`az login`** valmis — näytteet todentavat käyttäjän `AzureCliCredential` (Entra ID:llä, avaimettomasti).
 4. Varmista, että mallin käyttöönotto on olemassa:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## Vahvistuksen suorittaminen
+## Validoinnin suorittaminen
 ```powershell
-# All Python notebooks (skips .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# A single lesson, with a longer per-cell timeout
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Just list what would run (no execution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicit interpreter (if `python` is not on PATH, e.g. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Skripti kirjoittaa suoritetut kopiot, muistiinpanokohtaiset lokit ja `results.json` osoitteeseen
-`$env:TEMP\aiab-nbval` ja sulkeutuu epäonnistumisten lukumäärällä.
+Suoritus epäonnistuu turvallisesti, ellei käytössä ole `-TrustSelectedNotebooks` ja valintaa
+(`-Filter`, `-Only`, tai `-All`). `-All` ei voi yhdistää valintasuodattimiin.
+Suodattimet ovat kätevyyttä varten, eivät turvallisuusrajoja; laajat jokerimerkit voivat
+sisällyttää uusia muistikirjoja. Tarkista valittujen kohteiden sisältö, älä vain tiedostonimiä.
 
-Tilapäiset epäonnistumiset (jaetut-tilaus HTTP 429 -rajoitukset, satunnainen
-`AzureCliCredential` tokenin ongelma tai aikakatkaisu) yritetään automaattisesti uudelleen
-(`-Retries`, oletus 2, `-RetryDelaySeconds` takaisinkytkennällä, oletus 20). Jos
-mallin käyttöönotto saa usein 429-virheitä, tarkista tilauksen GlobalStandard
-TPM-quota (`az cognitiveservices usage list -l <region>`) — yhden
-käyttöönoton kapasiteetin nostaminen ei auta, jos *tilauksen* quota on loppu.
+Luottamuksen vahvistus ei ole **hiekkalaatikko,**, allekirjoituksen tarkistus tai tae siitä,
+että muistikirja on turvallinen. Muistikirjan koodi toimii käyttäjäoikeuksillasi ja voi käyttää
+luettavissa olevia tiedostoja (mukaan lukien `.env`), perityt ympäristömuuttujat, verkko-
+resursseja ja käytettävissä olevia Azure-tunnistetietoja. Se, että muistikirja on seurattu tai Git-työpuu puhdas,
+ei osoita luotettavuutta. Haitallisesti muokattu suoritin voi poistaa oman estoporttinsa.
+Käytä luotettua suoritinta ja erikseen pakotettua eristystä ilman tunnistetietoja tai
+arkaluonteisia liitoksia, jos sinun on tarkasteltava tai suoritettava aidosti epäluotettavaa koodia.
+
+Komentosarja kirjoittaa suoritetut kopiot, muistikirjakohtaiset lokit ja `results.json` tiedostoon
+`$env:TEMP\aiab-nbval` ja poistuu virheiden lukumäärää vastaavalla koodilla.
+
+Tilapäiset virheet (jaetun tilauksen HTTP 429 -nopeusrajoitukset, satunnainen
+`AzureCliCredential` tunnisteongelma tai aikakatkaisu) yritetään uudelleen automaattisesti
+(`-Retries`, oletusarvoisesti 2 kertaa, käyttäen `-RetryDelaySeconds` viivettä, oletusarvoisesti 20). Jos
+mallin käyttöönotto saa jatkuvasti 429-virheitä, tarkista tilauksen GlobalStandard-
+TPM-kiintiö (`az cognitiveservices usage list -l <region>`) — yhden
+käyttöönoton kapasiteetin kasvattaminen ei auta, kun *tilauksen* kiintiö on täynnä.
 
 ## Tulosten tulkinta
-- `PASS` — muistiinpano suoritettiin loppuun ilman solun virheitä.
+- `PASS` — muistikirja suoritettiin alusta loppuun ilman solun virhettä.
 - `FAIL` — ensimmäinen `*Error` / `*Exception` rivi näytetään; avaa vastaava
-  `log_*.txt` tulostehakemistossa täydelliseen virhejäljitykseen.
-- Yhden muistiinpanon epäonnistuminen rajataan `-Timeout` mukaan (solua kohti), joten jumissa oleva
-  human-in-the-loop -solu näkyy `StdinNotImplementedError` eikä jää jumiin.
+  `log_*.txt` tulostehakemistosta nähdäksesi koko pinon jäljityksen.
+- Yksittäisen muistikirjan epäonnistumisen enimmäiskesto on `-Timeout` (solua kohti), joten jumiutunut
+  human-in-the-loop-solu näkyy muodossa `StdinNotImplementedError` sen sijaan, että suoritus jäisi jumiin.
 
-## Oppitunnit, jotka tarvitsevat lisäresursseja (epäonnistuvat ilman niitä)
+## Oppitunnit, jotka vaativat lisäresursseja (joiden odotetaan epäonnistuvan ilman niitä)
 | Oppitunti | Lisävaatimus |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, avain) — sisältää muistissa toimivan varareitin |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, avain) — käytettävissä on muistissa toimiva varapolku |
 | 11 MCP / GitHub | GitHub MCP -palvelin + PAT |
-| 13 muisti (cognee) | `cognee` asetettu mallin tarjoajalla |
-| 15 selain-käyttö | Playwright-selaimet asennettuna (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 paikallinen agentti | Foundry Local runtime + ladattu Qwen-malli (laitteella, ei pilvessä) |
-| `*-dotnet-*` muistiinpanot | .NET Interactive kernel (pois oletuksena; käytä `-IncludeDotnet`) |
+| 13 memory (cognee) | `cognee` määritettynä mallipalveluntarjoajalla |
+| 15 browser-use | Playwright-selaimet asennettuina (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local -suoritusaika + ladattu Qwen-malli (laitteessa, ei pilvessä) |
+| `*-dotnet-*` muistikirjat | .NET Interactive -ydin (oletusarvoisesti poissuljettu; käytä `-IncludeDotnet`) |
 
 ## Raportointi
-Tee yhteenveto PASS/FAIL-taulukkona oppitunnittain ryhmiteltynä. Erittele aidot takaiskset
-(korjattavat koodi-/konfiguraatiovirheet) ympäristöpuutteista (puuttuvat Search/Foundry Local/PAT),
-ja ilmoita epäonnistuneesta `log_*.txt` jokaisessa todellisessa epäonnistumisessa.
+Tee yhteenveto PASS/FAIL-taulukkona oppitunnin mukaan ryhmiteltynä. Erota todelliset regressiot
+(koodi-/ja määritysvirheistä, jotka on korjattava) ympäristöpuutteista (puuttuva Search/Foundry Local/PAT),
+ja mainitse epäonnistuva `log_*.txt` kunkin todellisen virheen osalta.
 
 ---
 

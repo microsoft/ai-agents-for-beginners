@@ -1,22 +1,22 @@
 # Contoson matkavakuutusehdot
 
-Tämä kuvitteellinen vakuutusehto on kurssin esimerkkiaineistoa. Se ei kuvaa todellista vakuutustuotetta.
+Tämä kuvitteellinen vakuutus on koulutusmateriaalia kurssin esimerkkiä varten. Se ei kuvaa todellista vakuutustuotetta.
 
-## Kiireelliset sairaanhoitokulut
+## Hätätilanteen sairaanhoitokulut
 
-Korvattavat kiireelliset sairaanhoitokulut korvataan enintään 50 000 puntaan asti matkustajaa kohden. Säilytä eritellyt kuitit ja ota yhteyttä avustustiimiin heti, kun se on turvallista.
+Korvattavat hätätilanteen sairaanhoitokulut korvataan enintään 50 000 puntaan asti matkustajaa kohden. Säilytä eritellyt kuitit ja ota yhteyttä avustustiimiin heti, kun se on turvallista.
 
 ## Matkan peruuntuminen
 
-Peruuntuminen korvataan enintään 2 000 puntaan asti matkustajaa kohden, kun vakuutusehdoissa mainittu odottamaton tapahtuma estää matkustamisen. Suunnitelmien muuttumista tai tunnetun tapahtuman aiheuttamaa peruuntumista ei korvata.
+Peruuntuminen korvataan enintään 2 000 puntaan asti matkustajaa kohden, jos ehdoissa mainittu odottamaton tapahtuma estää matkustamisen. Suunnitelmien muuttumista tai tiedossa olevan tapahtuman aiheuttamaa peruuntumista ei korvata.
 
 ## Rajoitukset
 
-Vakuutus ei kata tavanomaista sairaanhoitoa, valvomatta jätettyjä matkatavaroita eikä tässä mainitut enimmäismäärät ylittäviä kuluja.
+Vakuutus ei kata tavanomaista sairaanhoitoa, ilman valvontaa jätettyä matkatavaraa eikä tässä ilmoitetut enimmäismäärät ylittäviä kuluja.
 
-## Esimerkkejä korvaushakemukseen tarvittavista asiakirjoista
+## Esimerkkejä korvaushakemuksen liitteistä
 
-Liitä korvaushakemukseen todiste korvattavasta tapahtumasta, kuitit ja matkustusasiakirjat. Tämä esimerkki ei sisällä todellista vakuutusnumeroa tai henkilötietoja.
+Liitä korvaushakemukseen todiste korvattavasta tapahtumasta, kuitit ja matka-asiakirjat. Tämä esimerkki ei sisällä oikeaa vakuutusnumeroa tai henkilötietoja.
 
 ---
 

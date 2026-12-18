@@ -1,41 +1,41 @@
-# 🛠️ Avansert bruk av verktøy med Microsoft Foundry (Responses API) (.NET)
+# 🛠️ Avansert verktøybruk med Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Læringsmål
 
-Denne notatblokken demonstrerer mønstre for verktøyintegrering på bedriftsnivå med Microsoft Agent Framework i .NET og Microsoft Foundry (Responses API). Du lærer å bygge avanserte agenter med flere spesialiserte verktøy, ved å utnytte C#-s sterke typing og bedriftsfunksjonene i .NET.
+Denne notatboken demonstrerer mønstre for integrering av verktøy på bedriftsnivå ved hjelp av Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer å bygge avanserte agenter med flere spesialiserte verktøy, ved å utnytte C#sine sterke typer og .NETs funksjoner for bedrifter.
 
-### Avanserte verktøyfunksjoner du vil mestre
+### Avanserte verktøyfunksjoner du lærer
 
-- 🔧 **Arkitektur med flere verktøy**: Bygge agenter med flere spesialiserte funksjoner
-- 🎯 **Typesikker verktøyutførelse**: Utnytte validering ved kompilering i C#
-- 📊 **Verktøymønstre for bedrifter**: Verktøydesign og feilhåndtering klare for produksjon
-- 🔗 **Verktøysammensetning**: Kombinere verktøy for komplekse arbeidsflyter i bedrifter
+- 🔧 **Arkitektur med flere verktøy**: Bygging av agenter med flere spesialiserte funksjoner
+- 🎯 **Typesikker verktøyutførelse**: Utnyttelse av C#s kompileringstidsvalidering
+- 📊 **Verktøymønstre for bedrifter**: Verktøyutforming og feilhåndtering klare for produksjon
+- 🔗 **Sammensetting av verktøy**: Kombinering av verktøy for komplekse arbeidsflyter i virksomheten
 
 ## 🎯 Fordeler med .NET-verktøyarkitektur
 
 ### Verktøyfunksjoner for bedrifter
 
-- **Validering ved kompilering**: Sterk typing sikrer at verktøyparametere er korrekte
+- **Validering ved kompilering**: Sterk typestøtte sikrer at verktøyparametere er korrekte
 - **Avhengighetsinjeksjon**: Integrering med IoC-beholder for verktøyadministrasjon
 - **Async/Await-mønstre**: Ikke-blokkerende verktøyutførelse med riktig ressursadministrasjon
 - **Strukturert logging**: Innebygd loggingsintegrering for overvåking av verktøyutførelse
 
 ### Mønstre klare for produksjon
 
-- **Unntakshåndtering**: Omfattende feiladministrasjon med typede unntak
-- **Ressursadministrasjon**: Riktige mønstre for frigjøring og minneadministrasjon
-- **Ytelsesovervåking**: Innebygde måleverdier og ytelsestellere
+- **Unntakshåndtering**: Omfattende feilhåndtering med typede unntak
+- **Ressursadministrasjon**: Riktig mønster for frigjøring av ressurser og minneadministrasjon
+- **Ytelsesovervåking**: Innebygde måledata og ytelsestellere
 - **Konfigurasjonsadministrasjon**: Typesikker konfigurasjon med validering
 
 ## 🔧 Teknisk arkitektur
 
-### Sentrale .NET-verktøykomponenter
+### Kjernekomponenter for .NET-verktøy
 
-- **Microsoft.Extensions.AI**: Samlet abstraksjonslag for verktøy
+- **Microsoft.Extensions.AI**: Enhetlig abstraksjonslag for verktøy
 - **Microsoft.Agents.AI**: Verktøyorkestrering på bedriftsnivå
 - **Microsoft Foundry (Responses API)**: API-klient med høy ytelse og tilkoblingspooling
 
-### Pipeline for verktøyutførelse
+### Verktøyutføringspipeline
 
 ```mermaid
 graph LR
@@ -50,11 +50,11 @@ graph LR
     G --> H[Response]
 ```
 
-## 🛠️ Verktøykategorier og -mønstre
+## 🛠️ Verktøykategorier og mønstre
 
 ### 1. **Databehandlingsverktøy**
 
-- **Validering av inndata**: Sterk typing med dataannotasjoner
+- **Validering av inndata**: Sterk typestøtte med dataannotasjoner
 - **Transformasjonsoperasjoner**: Typesikker datakonvertering og formatering
 - **Forretningslogikk**: Domenespesifikke verktøy for beregning og analyse
 - **Formatering av utdata**: Generering av strukturerte svar
@@ -66,24 +66,24 @@ graph LR
 - **Filoperasjoner**: Sikre filsystemoperasjoner med validering
 - **Eksterne tjenester**: Mønstre for integrering med tredjepartstjenester
 
-### 3. **Hjelpeverktøy**
+### 3. **Verktøy for hjelpefunksjoner**
 
 - **Tekstbehandling**: Verktøy for strengmanipulering og formatering
-- **Dato-/klokkeslettoperasjoner**: Kultursensitive dato- og klokkeslettberegninger
+- **Dato/klokkeslettoperasjoner**: kulturbevisste dato-/og klokkeslettberegninger
 - **Matematiske verktøy**: Presisjonsberegninger og statistiske operasjoner
-- **Valideringsverktøy**: Validering av forretningsregler og dataverifisering
+- **Valideringsverktøy**: Validering av forretningsregler og datakontroll
 
-Klar for å bygge agenter på bedriftsnivå med kraftige, typesikre verktøyfunksjoner i .NET? La oss utforme noen profesjonelle løsninger! 🏢⚡
+Klar til å bygge agenter på bedriftsnivå med kraftige, typesikre verktøyfunksjoner i .NET? La oss utforme profesjonelle løsninger! 🏢⚡
 
 ## 🚀 Kom i gang
 
-Agentene i dette eksemplet kjører i prosessen. De bruker prosjektets Responses API til modellinferens; de er ikke registrerte agentversjoner i Foundry. De fastlåste SDK-pakkene markerer noen Responses- og verktøytyper som eksperimentelle; eksemplene velger uttrykkelig å godta disse diagnostikkmeldingene.
+Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De fastlåste SDK-pakkene markerer enkelte Responses- og verktøytyper som eksperimentelle; eksemplene velger eksplisitt å tillate disse diagnostikkmeldingene.
 
 ### Forutsetninger
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller nyere
 - Et [Azure-abonnement](https://azure.microsoft.com/free/) med et Microsoft Foundry-prosjekt og en modelldistribusjon som støtter Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logg på med `az login`
+- Azure [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logg på med `az login`
 
 ### Nødvendige miljøvariabler
 
@@ -105,7 +105,7 @@ az login
 
 ### Eksempelkode
 
-Slik kjører du kodeeksemplet,
+Slik kjører du kodeeksemplet:
 
 ```bash
 # zsh/bash
@@ -113,13 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Eller ved hjelp av dotnet CLI:
+Eller med dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Se [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) for hele koden.
+Se [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) for den fullstendige koden.
 
 ---
 

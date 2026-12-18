@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: Käytetään, kun käyttäjä pyytää luomaan, alustamaan tai muokkaamaan Jupyter-muistikirjoja
-  (`.ipynb`) kokeita, tutkimuksia tai opetusohjelmia varten; käytä mieluummin mukana
-  olevia mallipohjia ja suorita apuohjelmaskripti `new_notebook.py` luodaksesi puhtaan
-  aloitusmuistikirjan.
 ---
 # Jupyter Notebook -taito
 
-Luo siistejä, toistettavia Jupyter-muistikirjoja kahteen pääasialliseen tilaan:
+Luo selkeitä ja toistettavia Jupyter-muistikirjoja kahteen ensisijaiseen käyttötarkoitukseen:
 
-- Kokeilut ja tutkiva analyysi
-- Opetus ja opastetut läpikäynnit
+- Kokeet ja tutkiva analyysi
+- Oppaat ja opetuskäyttöön tarkoitetut vaiheittaiset ohjeet
 
-Suosi mukana tulevia malleja ja apuskriptiä yhtenäisen rakenteen ja vähempien JSON-virheiden vuoksi.
+Suosi mukana toimitettuja malleja ja apuskriptiä, jotta rakenne pysyy yhtenäisenä ja JSON-virheitä tulee vähemmän.
 
 ## Milloin käyttää
-- Luo uusi `.ipynb`-muistikirja alusta alkaen.
-- Muunna karkeat muistiinpanot tai skriptit rakenteelliseksi muistikirjaksi.
-- Refaktoroi olemassa oleva muistikirja entistä toistettavammaksi ja helposti silmäiltäväksi.
-- Rakenna kokeiluja tai opastuksia, joita muut ihmiset lukevat tai suorittavat uudelleen.
+- Luo uusi `.ipynb` muistikirja alusta alkaen.
+- Muunna luonnosmaiset muistiinpanot tai skriptit jäsennellyksi muistikirjaksi.
+- Muokkaa olemassa oleva muistikirja uudelleen niin, että sitä on helpompi toistaa ja silmäillä.
+- Rakenna kokeita tai oppaita, joita muut lukevat tai suorittavat uudelleen.
 
 ## Päätöspuu
-- Jos pyyntö on tutkivaa, analyyttistä tai hypoteesikeskeistä, valitse `experiment`.
-- Jos pyyntö on opastava, vaiheittainen tai kohderyhmäspezifi, valitse `tutorial`.
-- Jos muokkaat olemassa olevaa muistikirjaa, käsittele sitä refaktorointina: säilytä tarkoitus ja paranna rakennetta.
+- Jos pyyntö on tutkiva, analyyttinen tai hypoteesilähtöinen, valitse `experiment`.
+- Jos pyyntö on opastava, vaiheittainen tai tietylle yleisölle suunnattu, valitse `tutorial`.
+- Jos muokkaat olemassa olevaa muistikirjaa, käsittele sitä uudelleenjärjestelynä: säilytä tarkoitus ja paranna rakennetta.
 
-## Taitopolku (määritä kerran)
+## Taitopolku (määritetään kerran)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+Käyttäjäkohtaiset taidot asennetaan hakemistoon `$CODEX_HOME/skills` (oletus: `~/.codex/skills`).
 
 ## Työnkulku
-1. Vahvista tarkoitus.
+1. Määritä tarkoitus.
 Tunnista muistikirjan tyyppi: `experiment` tai `tutorial`.
-Kirjaa tavoite, yleisö ja milloin työ on valmis.
+Kirjaa tavoite, kohdeyleisö ja se, miltä "valmis" näyttää.
 
 2. Luo runko mallista.
-Käytä apuskriptiä välttääksesi raakamuotoisen muistikirjan JSON:n käsin kirjoittamisen.
+Käytä apuskriptiä, jotta sinun ei tarvitse laatia raakaa muistikirjan JSONia käsin.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Täytä muistikirja pienillä, ajettavilla askelilla.
-Pidä kukin koodisolu keskittyneenä yhteen askelmaan.
-Lisää lyhyitä markdown-soluja, jotka selittävät tarkoituksen ja odotetun tuloksen.
-Vältä suuria, meluisia tulosteita, kun lyhyt yhteenveto riittää.
+3. Täydennä muistikirja pienillä, suoritettavilla vaiheilla.
+Pidä kunkin koodisolun sisältö rajattuna yhteen vaiheeseen.
+Lisää lyhyitä Markdown-soluja, joissa selitetään tarkoitus ja odotettu tulos.
+Vältä suuria, kohinaisia tulosteita, kun lyhyt yhteenveto riittää.
 
-4. Käytä oikeaa mallia.
-Kokeiluille seuraa `references/experiment-patterns.md`.
-Opastuksille seuraa `references/tutorial-patterns.md`.
+4. Käytä sopivaa toimintamallia.
+Kokeissa noudata `references/experiment-patterns.md`.
+Oppaissa noudata `references/tutorial-patterns.md`.
 
-5. Muokkaa turvallisesti olemassa olevia muistikirjoja käsitellessäsi.
-Säilytä muistikirjan rakenne; vältä solujen uudelleenjärjestelyä, ellei se paranna ylhäältä alas -kertomusta.
-Suosi kohdennettuja muutoksia täysien uudelleenkirjoitusten sijaan.
-Jos sinun on pakko muokata raakaa JSON:ia, tutustu ensin `references/notebook-structure.md`.
+5. Muokkaa turvallisesti, kun käsittelet olemassa olevia muistikirjoja.
+Säilytä muistikirjan rakenne; vältä solujen järjestyksen muuttamista, ellei se paranna etenemistä alusta loppuun.
+Suosi kohdennettuja muokkauksia kokonaisten uudelleenkirjoitusten sijaan.
+Jos sinun täytyy muokata raakaa JSONia, tarkista `references/notebook-structure.md` ensin.
 
-6. Varmista tulos.
-Suorita muistikirja ylhäältä alas, kun ympäristö sen sallii.
-Jos suoritusta ei voi tehdä, mainitse se selkeästi ja kerro miten validoida paikallisesti.
-Käytä lopullista tarkistuslistaa `references/quality-checklist.md`.
+6. Tarkista tulos.
+Suorita muistikirja alusta loppuun, jos ympäristö sallii.
+Jos suorittaminen ei ole mahdollista, kerro siitä selvästi ja mainitse, miten sen voi tarkistaa paikallisesti.
+Käytä kohdassa olevaa viimeisen tarkistuksen luetteloa `references/quality-checklist.md`.
 
 ## Mallit ja apuskripti
-- Mallit sijaitsevat tiedostoissa `assets/experiment-template.ipynb` ja `assets/tutorial-template.ipynb`.
+- Mallit sijaitsevat kansiossa `assets/experiment-template.ipynb` ja `assets/tutorial-template.ipynb`.
 - Apuskripti lataa mallin, päivittää otsikkosolun ja kirjoittaa muistikirjan.
 
 Skriptin polku:
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+- `$JUPYTER_NOTEBOOK_CLI` (asennuksen oletus: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Väliaikaistiedostot ja tulostuskäytännöt
-- Käytä `tmp/jupyter-notebook/` väliaikaisiin tiedostoihin; poista käytön jälkeen.
-- Kirjoita lopulliset artefaktit kansioon `output/jupyter-notebook/` työskennellessäsi tässä repossa.
-- Käytä stabiileja, kuvaavia tiedostonimiä (esimerkiksi `ablation-temperature.ipynb`).
+## Väliaikais- ja tulostekäytännöt
+- Käytä `tmp/jupyter-notebook/` väliaikaisille tiedostoille; poista ne, kun olet valmis.
+- Tallenna lopulliset artefaktit hakemistoon `output/jupyter-notebook/` kun työskentelet tässä repositoriossa.
+- Käytä vakaita, kuvaavia tiedostonimiä (esimerkiksi, `ablation-temperature.ipynb`).
 
 ## Riippuvuudet (asenna vain tarvittaessa)
-Prefer `uv` for dependency management.
+Suosi `uv` riippuvuuksien hallintaan.
 
-Optional Python packages for local notebook execution:
+Valinnaiset Python-paketit muistikirjojen paikalliseen suorittamiseen:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-Mukana oleva scaffold-skripti käyttää vain Pythonin standardikirjastoa eikä vaadi lisäriippuvuuksia.
+Mukana toimitettu rungon luontiskripti käyttää vain Pythonin vakiokirjastoa eikä vaadi lisäriippuvuuksia.
 
 ## Ympäristö
-Ei vaadittavia ympäristömuuttujia.
+Ympäristömuuttujia ei vaadita.
 
-## Viitemappi
-- `references/experiment-patterns.md`: kokeilun rakenne ja heuristiikat.
-- `references/tutorial-patterns.md`: opastusrakenne ja opetuksen kulku.
+## Viitekartta
+- `references/experiment-patterns.md`: kokeen rakenne ja heuristiikat.
+- `references/tutorial-patterns.md`: oppaan rakenne ja opetuksen kulku.
 - `references/notebook-structure.md`: muistikirjan JSON-rakenne ja turvallisen muokkauksen säännöt.
-- `references/quality-checklist.md`: lopullinen validointitarkistuslista.
+- `references/quality-checklist.md`: lopullinen tarkistuslista.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Vastuuvapauslauseke:
-Tämä asiakirja on käännetty tekoälypohjaisella käännöspalvelulla [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattisissa käännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää määräävänä lähteenä. Tärkeiden tietojen osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virhetulkinnasta.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

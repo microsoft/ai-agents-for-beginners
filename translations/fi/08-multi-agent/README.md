@@ -1,100 +1,100 @@
 [![Moniagenttisuunnittelu](../../../translated_images/fi/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Katso tämän oppitunnin video napsauttamalla yllä olevaa kuvaa)_
+> _(Katso oppitunnin video napsauttamalla yllä olevaa kuvaa)_
 
-# Moniagenttisuunnittelun mallit
+# Moniagenttisuunnittelumallit
 
-Heti kun alat työskennellä projektissa, jossa on useita agentteja, sinun on harkittava moniagenttisuunnittelun mallia. Aina ei kuitenkaan ole heti selvää, milloin kannattaa siirtyä käyttämään useita agentteja ja mitä etuja siitä on.
+Heti kun alat työskennellä projektissa, jossa on useita agentteja, sinun on otettava huomioon moniagenttisuunnittelumalli. Ei kuitenkaan välttämättä ole heti selvää, milloin kannattaa siirtyä moniagenttijärjestelmään ja mitä etuja siitä on.
 
 ## Johdanto
 
-[Moniagenttimuistikirjassa](./code_samples/08-python-agent-framework.ipynb) käytetään yhtä Foundry-käyttöönottoa kaikkien agenttien käyttöön. Suorita [kurssin määritys](../00-course-setup/README.md#verify-your-setup); tähän muistikirjaan ei tarvita Bing-yhteyttä.
+Tässä [moniagenttimuistikirjassa](./code_samples/08-python-agent-framework.ipynb) käytetään kaikille agenteille yhtä Foundry-käyttöönottoa. Suorita [kurssin määritys](../00-course-setup/README.md#verify-your-setup); tähän muistikirjaan ei tarvita Bing-yhteyttä.
 
 Tällä oppitunnilla pyrimme vastaamaan seuraaviin kysymyksiin:
 
-- Millaisiin tilanteisiin useiden agenttien käyttö sopii?
-- Mitä etuja useiden agenttien käytöstä on siihen verrattuna, että yksi agentti suorittaa useita tehtäviä?
-- Mitkä ovat moniagenttisuunnittelun mallin toteutuksen rakennuspalikat?
-- Miten voimme tarkastella, miten useat agentit ovat vuorovaikutuksessa keskenään?
+- Millaisiin tilanteisiin moniagenttijärjestelmät soveltuvat?
+- Mitä etuja moniagenttijärjestelmien käytöstä on verrattuna siihen, että yksi agentti suorittaa useita tehtäviä?
+- Mitkä ovat moniagenttisuunnittelumallin toteuttamisen rakennuspalikat?
+- Miten voimme nähdä, miten useat agentit ovat vuorovaikutuksessa keskenään?
 
 ## Oppimistavoitteet
 
-Tämän oppitunnin jälkeen sinun pitäisi osata:
+Tämän oppitunnin jälkeen osaat:
 
-- Tunnistaa tilanteet, joihin useiden agenttien käyttö sopii
-- Tunnistaa useiden agenttien käytön edut yksittäiseen agenttiin verrattuna.
-- Ymmärtää moniagenttisuunnittelun mallin toteutuksen rakennuspalikat.
+- Tunnistaa tilanteet, joihin moniagenttijärjestelmät soveltuvat
+- Tunnistaa moniagenttijärjestelmien edut yhteen agenttiin verrattuna.
+- Ymmärtää moniagenttisuunnittelumallin toteuttamisen rakennuspalikat.
 
 Mikä on kokonaiskuva?
 
-*Moniagenttisuus on suunnittelumalli, jonka avulla useat agentit voivat työskennellä yhdessä yhteisen tavoitteen saavuttamiseksi*.
+*Moniagenttijärjestelmät ovat suunnittelumalli, jonka avulla useat agentit voivat työskennellä yhdessä yhteisen tavoitteen saavuttamiseksi*.
 
-Tätä mallia käytetään laajalti eri aloilla, kuten robotiikassa, autonomisissa järjestelmissä ja hajautetussa tietojenkäsittelyssä.
+Tätä mallia käytetään laajalti monilla aloilla, kuten robotiikassa, autonomisissa järjestelmissä ja hajautetussa tietojenkäsittelyssä.
 
-## Tilanteet, joihin useiden agenttien käyttö sopii
+## Tilanteet, joihin moniagenttijärjestelmät soveltuvat
 
-Millaisissa tilanteissa useiden agenttien käyttö on siis hyödyllistä? Useiden agenttien käyttö on eduksi monissa tilanteissa, erityisesti seuraavissa tapauksissa:
+Millaisiin tilanteisiin moniagenttijärjestelmien käyttö siis sopii? Moniagenttijärjestelmistä on hyötyä monissa tilanteissa, erityisesti seuraavissa tapauksissa:
 
-- **Suuret työkuormat**: Suuret työkuormat voidaan jakaa pienempiin tehtäviin ja antaa eri agenteille, mikä mahdollistaa rinnakkaisen käsittelyn ja nopeamman valmistumisen. Esimerkiksi suuri tietojenkäsittelytehtävä sopii tällaiseen käyttöön.
-- **Monimutkaiset tehtävät**: Monimutkaiset tehtävät voidaan suurten työkuormien tavoin jakaa pienempiin osatehtäviin ja antaa eri agenteille, jotka erikoistuvat tehtävän eri osa-alueisiin. Hyvä esimerkki ovat autonomiset ajoneuvot, joissa eri agentit huolehtivat navigoinnista, esteiden tunnistamisesta ja viestinnästä muiden ajoneuvojen kanssa.
-- **Monipuolinen asiantuntemus**: Eri agenteilla voi olla monipuolista asiantuntemusta, minkä ansiosta ne voivat käsitellä tehtävän eri osa-alueita tehokkaammin kuin yksi agentti. Tästä hyvä esimerkki on terveydenhuolto, jossa agentit voivat huolehtia diagnostiikasta, hoitosuunnitelmista ja potilaiden seurannasta.
+- **Suuret työmäärät**: Suuret työmäärät voidaan jakaa pienempiin tehtäviin ja osoittaa eri agenteille, mikä mahdollistaa rinnakkaisen käsittelyn ja tehtävien nopeamman suorittamisen. Esimerkkinä on laaja tietojenkäsittelytehtävä.
+- **Monimutkaiset tehtävät**: Monimutkaiset tehtävät voidaan suurten työmäärien tavoin jakaa pienemmiksi alitehtäviksi ja osoittaa eri agenteille, joista kukin erikoistuu tiettyyn tehtävän osa-alueeseen. Hyvä esimerkki tästä ovat autonomiset ajoneuvot, joissa eri agentit vastaavat navigoinnista, esteiden tunnistamisesta ja viestinnästä muiden ajoneuvojen kanssa.
+- **Monipuolinen asiantuntemus**: Eri agenteilla voi olla monipuolista asiantuntemusta, minkä ansiosta ne pystyvät käsittelemään tehtävän eri osa-alueita tehokkaammin kuin yksi agentti. Hyvä esimerkki tästä on terveydenhuolto, jossa agentit voivat vastata diagnostiikasta, hoitosuunnitelmista ja potilaiden seurannasta.
 
-## Useiden agenttien käytön edut yksittäiseen agenttiin verrattuna
+## Moniagenttijärjestelmien edut yhteen agenttiin verrattuna
 
-Yhden agentin järjestelmä voi toimia hyvin yksinkertaisissa tehtävissä, mutta monimutkaisemmissa tehtävissä useiden agenttien käyttö voi tarjota useita etuja:
+Yhden agentin järjestelmä voi toimia hyvin yksinkertaisissa tehtävissä, mutta monimutkaisemmissa tehtävissä useiden agenttien käytöstä voi olla useita etuja:
 
-- **Erikoistuminen**: Kukin agentti voidaan erikoistaa tiettyä tehtävää varten. Jos yksittäinen agentti ei ole erikoistunut, se voi osata tehdä kaikkea, mutta hämmentyä monimutkaisen tehtävän edessä siitä, mitä sen pitäisi tehdä. Se voi esimerkiksi päätyä tekemään tehtävän, johon se ei sovellu parhaiten.
+- **Erikoistuminen**: Kukin agentti voidaan erikoistaa tiettyyn tehtävään. Jos yksi agentti ei ole erikoistunut mihinkään, se voi osata tehdä kaikkea mutta hämmentyä siitä, mitä sen pitäisi tehdä monimutkaisen tehtävän edessä. Se saattaa esimerkiksi päätyä tekemään tehtävän, johon se ei sovellu parhaiten.
 - **Skaalautuvuus**: Järjestelmiä on helpompi skaalata lisäämällä agentteja kuin kuormittamalla yhtä agenttia liikaa.
 - **Vikasietoisuus**: Jos yksi agentti vikaantuu, muut voivat jatkaa toimintaansa, mikä varmistaa järjestelmän luotettavuuden.
 
-Otetaan esimerkiksi matkan varaaminen käyttäjälle. Yhden agentin järjestelmän pitäisi hoitaa kaikki matkanvarausprosessin osa-alueet lentojen etsimisestä hotellien ja vuokra-autojen varaamiseen. Jotta yksi agentti pystyisi tähän, sillä pitäisi olla työkalut kaikkien näiden tehtävien hoitamiseen. Tuloksena voi olla monimutkainen ja monoliittinen järjestelmä, jota on vaikea ylläpitää ja skaalata. Moniagenttijärjestelmässä taas voisi olla eri agentit, jotka erikoistuvat lentojen etsimiseen, hotellien varaamiseen ja vuokra-autojen varaamiseen. Näin järjestelmä olisi modulaarisempi, helpompi ylläpitää ja skaalata.
+Otetaan esimerkiksi käyttäjän matkan varaaminen. Yhden agentin järjestelmän pitäisi hoitaa matkan varaamisen kaikki vaiheet lentojen etsimisestä hotellien ja vuokra-autojen varaamiseen. Yhden agentin pitäisi pystyä tähän, joten sillä täytyisi olla työkalut kaikkien näiden tehtävien hoitamiseen. Tuloksena voi olla monimutkainen ja monoliittinen järjestelmä, jota on vaikea ylläpitää ja skaalata. Moniagenttijärjestelmässä taas eri agentit voisivat erikoistua lentojen etsimiseen, hotellien varaamiseen ja vuokra-autojen varaamiseen. Näin järjestelmästä tulisi modulaarisempi, helpommin ylläpidettävä ja skaalattava.
 
-Vertaa tätä perheyrityksenä toimivaan matkatoimistoon ja franchising-periaatteella toimivaan matkatoimistoon. Perheyrityksessä yksi agentti hoitaisi kaikki matkanvarausprosessin osa-alueet, kun taas franchising-toimistossa eri agentit hoitaisivat prosessin eri osa-alueita.
+Vertaa tätä matkatoimistoon, jota pyörittää perheyritys, ja franchising-matkatoimistoon. Perheyrityksessä yksi agentti hoitaisi matkan varaamisen kaikki vaiheet, kun taas franchising-toimistossa eri agentit hoitaisivat matkan varaamisen eri vaiheita.
 
-## Moniagenttisuunnittelun mallin toteutuksen rakennuspalikat
+## Moniagenttisuunnittelumallin toteuttamisen rakennuspalikat
 
-Ennen kuin voit toteuttaa moniagenttisuunnittelun mallin, sinun on ymmärrettävä sen muodostavat rakennuspalikat.
+Ennen kuin voit toteuttaa moniagenttisuunnittelumallin, sinun on ymmärrettävä mallin muodostavat rakennuspalikat.
 
-Konkretisoidaan asiaa tarkastelemalla jälleen esimerkkiä, jossa käyttäjälle varataan matka. Tässä tapauksessa rakennuspalikoihin kuuluisivat:
+Havainnollistetaan asiaa konkreettisemmin palaamalla esimerkkiin, jossa käyttäjälle varataan matka. Tässä tapauksessa rakennuspalikoihin kuuluvat:
 
-- **Agenttien välinen viestintä**: Lentojen etsimiseen, hotellien varaamiseen ja vuokra-autojen varaamiseen tarkoitettujen agenttien on viestittävä keskenään ja jaettava tietoa käyttäjän mieltymyksistä ja rajoitteista. Sinun on päätettävä viestinnässä käytettävistä protokollista ja menetelmistä. Käytännössä tämä tarkoittaa, että lentoja etsivän agentin on viestittävä hotelleja varaavan agentin kanssa, jotta hotelli varataan samoille päiville kuin lento. Agenttien on siis jaettava tietoa käyttäjän matkapäivistä, joten sinun on päätettävä, *mitkä agentit jakavat tietoa ja miten ne jakavat sitä*.
-- **Koordinointimekanismit**: Agenttien on koordinoitava toimintaansa varmistaakseen, että käyttäjän mieltymykset ja rajoitteet otetaan huomioon. Käyttäjä voi esimerkiksi haluta hotellin lentokentän läheltä, kun taas rajoitteena voi olla, että vuokra-autoja on saatavilla vain lentokentällä. Hotelleja varaavan agentin on siis koordinoitava toimintaansa vuokra-autoja varaavan agentin kanssa varmistaakseen, että käyttäjän mieltymykset ja rajoitteet otetaan huomioon. Sinun on siis päätettävä, *miten agentit koordinoivat toimintaansa*.
-- **Agenttiarkkitehtuuri**: Agenttien sisäisen rakenteen on mahdollistettava päätöksenteko ja vuorovaikutuksesta oppiminen. Tämä tarkoittaa, että lentoja etsivän agentin sisäisen rakenteen on mahdollistettava päätökset siitä, mitä lentoja käyttäjälle suositellaan. Sinun on siis päätettävä, *miten agentit tekevät päätöksiä ja oppivat vuorovaikutuksesta käyttäjän kanssa*. Esimerkki agentin oppimisesta ja kehittymisestä voisi olla se, että lentoja etsivä agentti käyttää koneoppimismallia suositellakseen käyttäjälle lentoja tämän aiempien mieltymysten perusteella.
-- **Moniagenttivuorovaikutuksen näkyvyys**: Sinun on voitava tarkastella, miten useat agentit ovat vuorovaikutuksessa keskenään. Tämä tarkoittaa, että tarvitset työkaluja ja menetelmiä agenttien toiminnan ja vuorovaikutuksen seurantaan. Näitä voivat olla esimerkiksi lokien keräämis- ja valvontatyökalut, visualisointityökalut ja suorituskykymittarit.
-- **Moniagenttimallit**: Moniagenttijärjestelmien toteuttamiseen on erilaisia malleja, kuten keskitettyjä, hajautettuja ja yhdistelmäarkkitehtuureja. Sinun on valittava käyttötapaukseesi parhaiten sopiva malli.
-- **Ihminen mukana prosessissa**: Useimmissa tapauksissa prosessissa on mukana ihminen, ja sinun on ohjeistettava agentteja siitä, milloin niiden tulee pyytää ihmisen apua. Käyttäjä voi esimerkiksi pyytää tiettyä hotellia tai lentoa, jota agentit eivät ole suositelleet, tai pyytää vahvistusta ennen lennon tai hotellin varaamista.
+- **Agenttien välinen viestintä**: Lentoja etsivien agenttien sekä hotelleja ja vuokra-autoja varaavien agenttien on viestittävä keskenään ja jaettava tietoa käyttäjän mieltymyksistä ja rajoitteista. Sinun on päätettävä tämän viestinnän protokollista ja menetelmistä. Käytännössä tämä tarkoittaa sitä, että lentoja etsivän agentin on viestittävä hotelleja varaavan agentin kanssa, jotta hotelli varataan samoille päiville kuin lento. Agenttien on siis jaettava tietoa käyttäjän matkapäivistä, joten sinun on päätettävä, *mitkä agentit jakavat tietoja ja miten ne jakavat niitä*.
+- **Koordinointimekanismit**: Agenttien on koordinoitava toimintaansa, jotta käyttäjän mieltymykset ja rajoitteet täyttyvät. Käyttäjä voi esimerkiksi toivoa hotellia lentoaseman läheltä, kun taas rajoitteena voi olla, että vuokra-autoja on saatavilla vain lentoasemalla. Hotelleja varaavan agentin on siis koordinoitava toimintaansa vuokra-autoja varaavan agentin kanssa, jotta käyttäjän mieltymykset ja rajoitteet täyttyvät. Sinun on siis päätettävä, *miten agentit koordinoivat toimintaansa*.
+- **Agenttiarkkitehtuuri**: Agenttien sisäisen rakenteen on mahdollistettava päätöksenteko ja vuorovaikutuksesta käyttäjän kanssa oppiminen. Tämä tarkoittaa, että lentoja etsivällä agentilla on oltava sisäinen rakenne, joka mahdollistaa päätösten tekemisen siitä, mitä lentoja käyttäjälle suositellaan. Sinun on siis päätettävä, *miten agentit tekevät päätöksiä ja oppivat vuorovaikutuksestaan käyttäjän kanssa*. Esimerkki agentin oppimisesta ja kehittymisestä: lentoja etsivä agentti voi käyttää koneoppimismallia suositellakseen käyttäjälle lentoja tämän aiempien mieltymysten perusteella.
+- **Näkyvyys moniagenttien väliseen vuorovaikutukseen**: Sinun on voitava nähdä, miten useat agentit ovat vuorovaikutuksessa keskenään. Tämä edellyttää työkaluja ja tekniikoita agenttien toiminnan ja vuorovaikutuksen seurantaan. Näitä voivat olla esimerkiksi lokitus- ja valvontatyökalut, visualisointityökalut sekä suorituskykymittarit.
+- **Moniagenttimallit**: Moniagenttijärjestelmien toteuttamiseen on erilaisia malleja, kuten keskitettyjä, hajautettuja ja hybridiarkkitehtuureja. Sinun on valittava käyttötapaukseesi parhaiten sopiva malli.
+- **Ihminen osana prosessia**: Useimmissa tapauksissa ihminen osallistuu prosessiin, ja sinun on ohjeistettava agentteja siitä, milloin niiden tulee pyytää ihmisen apua. Käyttäjä voi esimerkiksi pyytää tiettyä hotellia tai lentoa, jota agentit eivät ole suositelleet, tai pyytää vahvistusta ennen lennon tai hotellin varaamista.
 
-## Moniagenttivuorovaikutuksen näkyvyys
+## Näkyvyys moniagenttien väliseen vuorovaikutukseen
 
-On tärkeää, että voit tarkastella, miten useat agentit ovat vuorovaikutuksessa keskenään. Tämä näkyvyys on olennaista vianmäärityksen ja optimoinnin kannalta sekä järjestelmän yleisen tehokkuuden varmistamiseksi. Tätä varten tarvitset työkaluja ja menetelmiä agenttien toiminnan ja vuorovaikutuksen seurantaan. Näitä voivat olla esimerkiksi lokien keräämis- ja valvontatyökalut, visualisointityökalut ja suorituskykymittarit.
+On tärkeää, että voit nähdä, miten useat agentit ovat vuorovaikutuksessa keskenään. Tämä näkyvyys on olennaista virheenkorjauksen ja optimoinnin kannalta sekä koko järjestelmän tehokkuuden varmistamiseksi. Tätä varten tarvitset työkaluja ja tekniikoita agenttien toiminnan ja vuorovaikutuksen seuraamiseen. Näitä voivat olla esimerkiksi lokitus- ja valvontatyökalut, visualisointityökalut sekä suorituskykymittarit.
 
-Kun käyttäjälle varataan matkaa, käytössä voisi esimerkiksi olla koontinäyttö, joka näyttää kunkin agentin tilan, käyttäjän mieltymykset ja rajoitteet sekä agenttien välisen vuorovaikutuksen. Koontinäytössä voitaisiin näyttää käyttäjän matkapäivät, lentoagentin suosittelemat lennot, hotelliagentin suosittelemat hotellit ja vuokra-autoagentin suosittelemat vuokra-autot. Näin saisit selkeän kuvan siitä, miten agentit ovat vuorovaikutuksessa keskenään ja täyttyvätkö käyttäjän mieltymykset ja rajoitteet.
+Kun käyttäjälle varataan matka, voit esimerkiksi luoda koontinäytön, jossa näkyvät kunkin agentin tila, käyttäjän mieltymykset ja rajoitteet sekä agenttien välinen vuorovaikutus. Koontinäytössä voivat näkyä käyttäjän matkapäivät, lentoagentin suosittelemat lennot, hotelliagentin suosittelemat hotellit sekä vuokra-autoagentin suosittelemat vuokra-autot. Näin saat selkeän kuvan siitä, miten agentit toimivat vuorovaikutuksessa keskenään ja täyttyvätkö käyttäjän mieltymykset ja rajoitteet.
 
-Tarkastellaan näitä osa-alueita tarkemmin.
+Tarkastellaan kutakin näistä osa-alueista tarkemmin.
 
-- **Lokien keräämis- ja valvontatyökalut**: Jokaisesta agentin suorittamasta toiminnosta kannattaa kerätä lokitietoja. Lokimerkintään voidaan tallentaa tieto toiminnon suorittaneesta agentista, suoritetusta toiminnosta, sen suoritusajasta ja tuloksesta. Näitä tietoja voidaan sitten käyttää vianmääritykseen, optimointiin ja muuhun.
+- **Lokitus- ja valvontatyökalut**: Jokaisesta agentin suorittamasta toiminnosta kannattaa luoda lokimerkintä. Lokimerkintään voidaan tallentaa tiedot toiminnon suorittaneesta agentista, suoritetusta toiminnosta, sen suoritusajasta ja lopputuloksesta. Näitä tietoja voidaan sitten käyttää virheenkorjaukseen, optimointiin ja muuhun.
 
-- **Visualisointityökalut**: Visualisointityökalujen avulla agenttien välistä vuorovaikutusta voi tarkastella havainnollisemmin. Voit esimerkiksi käyttää kaaviota, joka näyttää tiedonkulun agenttien välillä. Sen avulla voit tunnistaa järjestelmän pullonkauloja, tehottomuuksia ja muita ongelmia.
+- **Visualisointityökalut**: Visualisointityökalujen avulla voit tarkastella agenttien välistä vuorovaikutusta havainnollisemmin. Voit esimerkiksi laatia kaavion, joka näyttää tiedonkulun agenttien välillä. Sen avulla voit tunnistaa järjestelmän pullonkauloja, tehottomuutta ja muita ongelmia.
 
 - **Suorituskykymittarit**: Suorituskykymittareiden avulla voit seurata moniagenttijärjestelmän tehokkuutta. Voit esimerkiksi seurata tehtävän suorittamiseen kuluvaa aikaa, aikayksikössä suoritettujen tehtävien määrää ja agenttien antamien suositusten tarkkuutta. Näiden tietojen avulla voit tunnistaa kehityskohteita ja optimoida järjestelmää.
 
 ## Moniagenttimallit
 
-Tutustutaan konkreettisiin malleihin, joiden avulla voimme luoda moniagenttisovelluksia. Tässä on muutamia kiinnostavia malleja:
+Tutustutaan konkreettisiin malleihin, joita voimme käyttää moniagenttisovellusten luomiseen. Tässä on joitakin kiinnostavia malleja:
 
 ### Ryhmäkeskustelu
 
-Tämä malli sopii ryhmäkeskustelusovellukseen, jossa useat agentit voivat viestiä keskenään. Mallin tyypillisiä käyttökohteita ovat tiimityö, asiakastuki ja sosiaalinen verkostoituminen.
+Tämä malli sopii ryhmäkeskustelusovelluksen luomiseen, jossa useat agentit voivat viestiä keskenään. Mallin tyypillisiä käyttökohteita ovat tiimityö, asiakastuki ja sosiaalinen verkostoituminen.
 
-Tässä mallissa kukin agentti edustaa ryhmäkeskustelun käyttäjää, ja agentit vaihtavat viestejä viestintäprotokollan avulla. Agentit voivat lähettää viestejä ryhmäkeskusteluun, vastaanottaa viestejä siitä ja vastata muiden agenttien viesteihin.
+Tässä mallissa kukin agentti edustaa ryhmäkeskustelun käyttäjää, ja agentit vaihtavat viestejä viestintäprotokollan avulla. Agentit voivat lähettää viestejä ryhmäkeskusteluun, vastaanottaa niitä ryhmäkeskustelusta ja vastata muiden agenttien viesteihin.
 
-Tämä malli voidaan toteuttaa käyttämällä keskitettyä arkkitehtuuria, jossa kaikki viestit kulkevat keskitetyn palvelimen kautta, tai hajautettua arkkitehtuuria, jossa viestit vaihdetaan suoraan.
+Tämä malli voidaan toteuttaa keskitetyllä arkkitehtuurilla, jossa kaikki viestit kulkevat keskitetyn palvelimen kautta, tai hajautetulla arkkitehtuurilla, jossa viestit vaihdetaan suoraan.
 
 ![Ryhmäkeskustelu](../../../translated_images/fi/multi-agent-group-chat.ec10f4cde556babd.webp)
 
 ### Tehtävän siirto
 
-Tämä malli sopii sovellukseen, jossa useat agentit voivat siirtää tehtäviä toisilleen.
+Tämä malli sopii sovelluksen luomiseen, jossa useat agentit voivat siirtää tehtäviä toisilleen.
 
 Mallin tyypillisiä käyttökohteita ovat asiakastuki, tehtävienhallinta ja työnkulkujen automatisointi.
 
@@ -104,93 +104,93 @@ Tässä mallissa kukin agentti edustaa tehtävää tai työnkulun vaihetta, ja a
 
 ### Yhteistoiminnallinen suodatus
 
-Tämä malli sopii sovellukseen, jossa useat agentit voivat tehdä yhteistyötä suositusten antamiseksi käyttäjille.
+Tämä malli sopii sovelluksen luomiseen, jossa useat agentit voivat tehdä yhteistyötä suositusten antamiseksi käyttäjille.
 
-Useiden agenttien yhteistyö on hyödyllistä, koska kullakin agentilla voi olla erilaista asiantuntemusta ja ne voivat osallistua suositusten laatimiseen eri tavoin.
+Useiden agenttien kannattaa tehdä yhteistyötä, koska niillä voi olla erilaista asiantuntemusta ja ne voivat osallistua suositusten laatimiseen eri tavoin.
 
-Otetaan esimerkiksi tilanne, jossa käyttäjä haluaa suosituksen parhaasta osakkeesta, jonka voisi ostaa osakemarkkinoilta.
+Otetaan esimerkiksi tilanne, jossa käyttäjä haluaa suosituksen parhaasta osakkeesta, johon sijoittaa pörssissä.
 
-- **Toimialan asiantuntija**:. Yksi agentti voisi olla tietyn toimialan asiantuntija.
-- **Tekninen analyysi**: Toinen agentti voisi olla teknisen analyysin asiantuntija.
-- **Fundamenttianalyysi**: ja toinen agentti voisi olla fundamenttianalyysin asiantuntija. Yhteistyön ansiosta nämä agentit voivat antaa käyttäjälle kattavamman suosituksen.
+- **Toimialan asiantuntija**:. Yksi agenteista voi olla tietyn toimialan asiantuntija.
+- **Tekninen analyysi**: Toinen agentti voi olla teknisen analyysin asiantuntija.
+- **Fundamenttianalyysi**: ja toinen agentti voi olla fundamenttianalyysin asiantuntija. Yhteistyössä nämä agentit voivat antaa käyttäjälle kattavamman suosituksen.
 
 ![Suositus](../../../translated_images/fi/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Skenaario: hyvitysprosessi
+## Tilanne: hyvitysprosessi
 
-Tarkastellaan tilannetta, jossa asiakas yrittää saada tuotteesta hyvitystä. Prosessiin voi osallistua useita agentteja, mutta jaetaan ne tätä prosessia varten suunniteltuihin agentteihin ja yleisiin agentteihin, joita voidaan käyttää myös muissa prosesseissa.
+Tarkastellaan tilannetta, jossa asiakas yrittää saada tuotteesta hyvitystä. Prosessiin voi osallistua useita agentteja, mutta jaetaan ne tässä prosessissa erityisesti tarvittaviin agentteihin ja yleisiin agentteihin, joita voidaan käyttää myös muissa prosesseissa.
 
-**Hyvitysprosessiin tarkoitetut agentit**:
+**Hyvitysprosessiin liittyvät agentit**:
 
-Seuraavat agentit voisivat osallistua hyvitysprosessiin:
+Seuraavat agentit voivat osallistua hyvitysprosessiin:
 
-- **Asiakasagentti**: Tämä agentti edustaa asiakasta ja vastaa hyvitysprosessin käynnistämisestä.
+- **Asiakasagentti**: Tämä agentti edustaa asiakasta ja vastaa hyvitysprosessin aloittamisesta.
 - **Myyjäagentti**: Tämä agentti edustaa myyjää ja vastaa hyvityksen käsittelystä.
-- **Maksuagentti**: Tämä agentti edustaa maksuprosessia ja vastaa asiakkaan maksun hyvittämisestä.
-- **Ratkaisuagentti**: Tämä agentti edustaa ongelmanratkaisuprosessia ja vastaa hyvitysprosessin aikana ilmenevien ongelmien ratkaisemisesta.
-- **Vaatimustenmukaisuusagentti**: Tämä agentti edustaa vaatimustenmukaisuusprosessia ja vastaa sen varmistamisesta, että hyvitysprosessi noudattaa määräyksiä ja käytäntöjä.
+- **Maksuagentti**: Tämä agentti edustaa maksuprosessia ja vastaa asiakkaan maksun palauttamisesta.
+- **Ratkaisuagentti**: Tämä agentti edustaa ongelmien ratkaisuprosessia ja vastaa hyvitysprosessin aikana ilmenevien ongelmien ratkaisemisesta.
+- **Vaatimustenmukaisuusagentti**: Tämä agentti edustaa vaatimustenmukaisuusprosessia ja vastaa siitä, että hyvitysprosessi noudattaa säädöksiä ja käytäntöjä.
 
 **Yleiset agentit**:
 
-Näitä agentteja voidaan käyttää liiketoimintasi muissa osissa.
+Näitä agentteja voidaan käyttää yrityksesi muissa osissa.
 
-- **Toimitusagentti**: Tämä agentti edustaa toimitusprosessia ja vastaa tuotteen palauttamisesta myyjälle. Tätä agenttia voidaan käyttää sekä hyvitysprosessissa että esimerkiksi ostetun tuotteen yleisessä toimittamisessa.
-- **Palautteenkeruuagentti**: Tämä agentti edustaa palautteenkeruuprosessia ja vastaa asiakkaan palautteen keräämisestä. Palautetta voidaan kerätä milloin tahansa, ei vain hyvitysprosessin aikana.
-- **Eskalointiagentti**: Tämä agentti edustaa eskalointiprosessia ja vastaa ongelmien siirtämisestä ylemmälle tukitasolle. Tämäntyyppistä agenttia voidaan käyttää kaikissa prosesseissa, joissa ongelma on eskaloitava.
+- **Toimitusagentti**: Tämä agentti edustaa toimitusprosessia ja vastaa tuotteen lähettämisestä takaisin myyjälle. Tätä agenttia voidaan käyttää sekä hyvitysprosessissa että esimerkiksi tuotteen tavallisessa toimituksessa ostotapahtuman yhteydessä.
+- **Palautetta keräävä agentti**: Tämä agentti edustaa palautteenkeruuprosessia ja vastaa asiakaspalautteen keräämisestä. Palautetta voidaan kerätä milloin tahansa, ei vain hyvitysprosessin aikana.
+- **Eskalointiagentti**: Tämä agentti edustaa eskalointiprosessia ja vastaa ongelmien siirtämisestä tuen ylemmälle tasolle. Tällaista agenttia voidaan käyttää kaikissa prosesseissa, joissa ongelma on eskaloitava.
 - **Ilmoitusagentti**: Tämä agentti edustaa ilmoitusprosessia ja vastaa ilmoitusten lähettämisestä asiakkaalle hyvitysprosessin eri vaiheissa.
 - **Analytiikka-agentti**: Tämä agentti edustaa analytiikkaprosessia ja vastaa hyvitysprosessiin liittyvien tietojen analysoinnista.
 - **Tarkastusagentti**: Tämä agentti edustaa tarkastusprosessia ja vastaa hyvitysprosessin tarkastamisesta sen varmistamiseksi, että se toteutetaan oikein.
 - **Raportointiagentti**: Tämä agentti edustaa raportointiprosessia ja vastaa hyvitysprosessia koskevien raporttien luomisesta.
-- **Tietämysagentti**: Tämä agentti edustaa tietämyksenhallintaprosessia ja vastaa hyvitysprosessiin liittyvien tietojen tietämyskannan ylläpidosta. Tämä agentti voi tuntea hyvin sekä hyvityksiin että liiketoimintasi muihin osa-alueisiin liittyvät asiat.
-- **Tietoturva-agentti**: Tämä agentti edustaa tietoturvaprosessia ja vastaa hyvitysprosessin tietoturvan varmistamisesta.
+- **Tietämysagentti**: Tämä agentti edustaa tiedonhallintaprosessia ja vastaa hyvitysprosessiin liittyviä tietoja sisältävän tietämyskannan ylläpidosta. Agentti voi tuntea sekä hyvitykset että yrityksesi muut osa-alueet.
+- **Tietoturva-agentti**: Tämä agentti edustaa tietoturvaprosessia ja vastaa hyvitysprosessin turvallisuuden varmistamisesta.
 - **Laatuagentti**: Tämä agentti edustaa laadunhallintaprosessia ja vastaa hyvitysprosessin laadun varmistamisesta.
 
-Edellä lueteltiin melko monta agenttia sekä hyvitysprosessiin että muihin liiketoimintasi osa-alueisiin käytettäviksi. Toivottavasti tämä auttaa sinua hahmottamaan, miten voit päättää, mitä agentteja moniagenttijärjestelmässäsi kannattaa käyttää.
+Edellä mainittuja agentteja on melko paljon: osa liittyy nimenomaan hyvitysprosessiin, kun taas yleisiä agentteja voidaan käyttää yrityksesi muissa osissa. Toivottavasti tämä auttaa sinua päättämään, mitä agentteja moniagenttijärjestelmässäsi kannattaa käyttää.
 
 ## Tehtävä
 
-Suunnittele moniagenttijärjestelmä asiakastukiprosessia varten. Tunnista prosessiin osallistuvat agentit, niiden roolit ja vastuut sekä se, miten ne ovat vuorovaikutuksessa keskenään. Ota huomioon sekä asiakastukiprosessiin liittyvät agentit että yleiset agentit, joita voidaan käyttää liiketoimintasi muissa osissa.
+Suunnittele asiakastukiprosessia varten moniagenttijärjestelmä. Tunnista prosessiin osallistuvat agentit, niiden roolit ja vastuut sekä se, miten ne toimivat vuorovaikutuksessa keskenään. Pohdi sekä asiakastukiprosessiin liittyviä erityisagentteja että yleiskäyttöisiä agentteja, joita voidaan käyttää myös yrityksesi muissa osissa.
 
-> Pohdi asiaa ennen kuin luet seuraavan ratkaisun; saatat tarvita enemmän agentteja kuin luulet.
+> Pohdi asiaa ennen kuin luet seuraavan ratkaisun. Saatat tarvita enemmän agentteja kuin arvaatkaan.
 
-> VINKKI: Mieti asiakastukiprosessin eri vaiheita ja pohdi myös, mitä agentteja tarvitaan missä tahansa järjestelmässä.
+> VINKKI: Mieti asiakastukiprosessin eri vaiheita ja pohdi myös, mitä agentteja järjestelmässä tarvitaan.
 
 ## Ratkaisu
 
 [Ratkaisu](./solution/solution.md)
 
-## Osaamisen tarkistukset
+## Tietotarkistukset
 
 ### Kysymys 1
 
-Mikä skenaario sopii parhaiten moniagenttijärjestelmään?
+Mikä seuraavista tilanteista soveltuu parhaiten moniagenttijärjestelmään?
 
 - [ ] A1: Tukibotti vastaa yleisiin kysymyksiin yhden tietämyskannan ja pienen työkalujoukon avulla.
-- [ ] A2: Hyvitysprosessissa tarvitaan erilliset petosten torjunnan, maksujen ja vaatimustenmukaisuuden roolit, joilla kullakin on omat työkalunsa ja joiden tulokset on koordinoitava.
+- [ ] A2: Hyvitysprosessi edellyttää erillisiä petosten torjunnan, maksujen ja vaatimustenmukaisuuden rooleja, joilla kullakin on omat työkalunsa, ja niiden tuloksia on koordinoitava.
 - [ ] A3: Sama yksinkertainen luokittelupyyntö saapuu tuhansia kertoja tunnissa.
 
 ### Kysymys 2
 
-Milloin yksittäinen agentti on yleensä parempi valinta?
+Milloin yksi agentti on yleensä parempi valinta?
 
-- [ ] A1: Tehtävä voidaan hoitaa yhdellä ohje- ja työkalujoukolla ilman asiantuntijoiden välisiä siirtoja.
+- [ ] A1: Tehtävä voidaan hoitaa yhdellä ohjeiden ja työkalujen kokonaisuudella ilman erikoistuneiden agenttien välisiä siirtoja.
 - [ ] A2: Agentilla on käytössään useampi kuin yksi työkalu.
-- [ ] A3: Työnkulku edellyttää erillisiä rooleja, joilla on erilaiset käyttöoikeudet ja itsenäiset tarkastusketjut.
+- [ ] A3: Työnkulku edellyttää erillisiä rooleja, joilla on eri käyttöoikeudet ja itsenäiset tarkastusketjut.
 
-[Tietovisan ratkaisu](./solution/solution-quiz.md)
+[Tietovisan ratkaisut](./solution/solution-quiz.md)
 
 ## Yhteenveto
 
-Tässä oppitunnissa tarkastelimme moniagenttisuunnittelumallia, mukaan lukien tilanteita, joissa moniagenttijärjestelmät soveltuvat käyttöön, moniagenttijärjestelmien etuja yksittäiseen agenttiin verrattuna, moniagenttisuunnittelumallin toteuttamisen rakennuspalikoita sekä sitä, miten useiden agenttien keskinäistä vuorovaikutusta voidaan seurata.
+Tässä oppitunnissa tarkastelimme moniagenttisuunnittelumallia, tilanteita, joissa moniagenttiratkaisuja kannattaa käyttää, niiden etuja yksittäiseen agenttiin verrattuna, moniagenttisuunnittelumallin toteutuksen rakennuspalikoita sekä sitä, miten useiden agenttien välistä vuorovaikutusta voidaan seurata.
 
-### Lisää kysymyksiä moniagenttisuunnittelumallista?
+### Onko sinulla lisää kysymyksiä moniagenttisuunnittelumallista?
 
-Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D) ja tapaa muita oppijoita, osallistu vastaanottoajoille ja saat vastauksia tekoälyagentteja koskeviin kysymyksiisi.
+Liity [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) iin tapaamaan muita oppijoita, osallistumaan vastaanottoaikoihin ja saamaan vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 
 ## Lisäresurssit
 
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Frameworkin dokumentaatio</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agenttisuunnittelumallit</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agenttisen tekoälyn suunnittelumallit</a>
 
 
 ## Edellinen oppitunti

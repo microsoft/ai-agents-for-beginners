@@ -1,95 +1,99 @@
 ---
 name: microsoft-docs
+description: Søk i offisiell Microsoft-dokumentasjon for å finne konsepter, veiledninger
+  og kodeeksempler på tvers av Azure, .NET, Agent Framework, Aspire, VS Code, GitHub
+  og mer. Bruker Microsoft Learn MCP som standard, med Context7 og Aspire MCP for
+  innhold som ligger utenfor learn.microsoft.com.
 ---
 # Microsoft Docs
 
-Forskningsevne for Microsoft teknologiekosystemet. Dekker learn.microsoft.com og dokumentasjon som ligger utenfor den (VS Code, GitHub, Aspire, Agent Framework-repos).
+Researchferdighet for Microsoft-teknologiøkosystemet. Dekker learn.microsoft.com og dokumentasjon som finnes andre steder (VS Code-, GitHub-, Aspire- og Agent Framework-repoer).
 
 ---
 
 ## Standard: Microsoft Learn MCP
 
-Bruk disse verktøyene for **alt på learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows og mer. Dette er hovedverktøyet for det store flertallet av Microsoft-dokumentasjonsspørsmål.
+Bruk disse verktøyene for **alt på learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows med mer. Dette er det primære verktøyet for de aller fleste spørsmål om Microsoft-dokumentasjon.
 
 | Verktøy | Formål |
 |------|---------|
-| `microsoft_docs_search` | Søk på learn.microsoft.com — konsepter, veiledninger, opplæringskurs, konfigurasjon |
-| `microsoft_code_sample_search` | Finn fungerende kodeeksempler fra Learn-dokumenter. Bruk `language` (`python`, `csharp`, osv.) for best resultat |
-| `microsoft_docs_fetch` | Hent fullsideinnhold fra en spesifikk URL (når søk utdrag ikke er nok) |
+| `microsoft_docs_search` | Søk på learn.microsoft.com — konsepter, veiledninger, opplæringer, konfigurasjon |
+| `microsoft_code_sample_search` | Finn fungerende kodeeksempler fra Learn-dokumentasjon. Send med `language` (`python`, `csharp`, osv.) for best resultat |
+| `microsoft_docs_fetch` | Hent hele sideinnholdet fra en bestemt URL (når søkeresultatene ikke er nok) |
 
-Bruk `microsoft_docs_fetch` etter søk når du trenger komplette opplæringskurs, alle konfigurasjonsvalg eller når søkutdrag er forkortet.
+Bruk `microsoft_docs_fetch` etter søk når du trenger komplette opplæringer, alle konfigurasjonsalternativer eller når søkeresultatene er avkortet.
 
 ---
 
-## Unntak: Når du skal bruke andre verktøy
+## Unntak: Når du bør bruke andre verktøy
 
-Følgende kategorier ligger **utenfor** learn.microsoft.com. Bruk det angitte verktøyet i stedet.
+Følgende kategorier finnes **utenfor** learn.microsoft.com. Bruk det angitte verktøyet i stedet.
 
-### Aspire — Bruk Aspire MCP Server (foretrukket) eller Context7
+### Aspire — bruk Aspire MCP Server (foretrukket) eller Context7
 
-Aspire-dokumenter ligger på **aspire.dev**, ikke Learn. Det beste verktøyet avhenger av din Aspire CLI-versjon:
+Aspire-dokumentasjonen finnes på **aspire.dev**, ikke Learn. Det beste verktøyet avhenger av Aspire CLI-versjonen din:
 
-**CLI 13.2+** (anbefalt) — Aspire MCP-serveren inkluderer innebygde dokumentasjonssøkverktøy:
+**CLI 13.2+** (anbefalt) — Aspire MCP-serveren har innebygde verktøy for dokumentsøk:
 
 | MCP-verktøy | Beskrivelse |
 |----------|-------------|
-| `list_docs` | Lister all tilgjengelig dokumentasjon fra aspire.dev |
-| `search_docs` | Vektet leksikalsøk i aspire.dev-innhold |
-| `get_doc` | Henter et spesifikt dokument etter slug |
+| `list_docs` | Viser all tilgjengelig dokumentasjon fra aspire.dev |
+| `search_docs` | Vektet leksikalsk søk på tvers av innholdet på aspire.dev |
+| `get_doc` | Henter et bestemt dokument etter slug |
 
-Disse leveres med Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). For å oppdatere: `aspire update --self --channel daily`.
+Disse følger med Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Slik oppdaterer du: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP-serveren tilbyr integrasjonsoppslag (`list_integrations`, `get_integration_docs`) men **ikke** dokumentasjonssøk. Bruk Context7 som fallback:
+**CLI 13.1** — MCP-serveren tilbyr integrasjonsoppslag (`list_integrations`, `get_integration_docs`) men **ikke** dokumentsøk. Bruk Context7 i stedet:
 
-| Bibliotek-ID | Bruk for |
+| Bibliotek-ID | Brukes til |
 |---|---|
-| `/microsoft/aspire.dev` | Primær — veiledninger, integrasjoner, CLI-referanse, distribusjon |
-| `/microsoft/aspire` | Kjøretidskilde — API-internals, implementasjonsdetaljer |
-| `/communitytoolkit/aspire` | Fellesskapsintegrasjoner — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | Primært — veiledninger, integrasjoner, CLI-referanse, utrulling |
+| `/microsoft/aspire` | Kildekoden for kjøretiden — API-interner, implementasjonsdetaljer |
+| `/communitytoolkit/aspire` | Integrasjoner fra fellesskapet — Go, Java, Node.js, Ollama |
 
-### VS Code — Bruk Context7
+### VS Code — bruk Context7
 
-VS Code-dokumentasjon ligger på **code.visualstudio.com**, ikke Learn.
+VS Code-dokumentasjonen finnes på **code.visualstudio.com**, ikke Learn.
 
-| Bibliotek-ID | Bruk for |
+| Bibliotek-ID | Brukes til |
 |---|---|
-| `/websites/code_visualstudio` | Brukerdokumentasjon — innstillinger, funksjoner, feilsøking, fjernutvikling |
-| `/websites/code_visualstudio_api` | Extension API — webvisninger, TreeViews, kommandoer, bidragspunkter |
+| `/websites/code_visualstudio` | Brukerdokumentasjon — innstillinger, funksjoner, feilsøking, ekstern utvikling |
+| `/websites/code_visualstudio_api` | Utvidelses-API — webvisninger, TreeViews, kommandoer, utvidelsespunkter |
 
-### GitHub — Bruk Context7
+### GitHub — bruk Context7
 
-GitHub-dokumentasjon ligger på **docs.github.com** og **cli.github.com**.
+GitHub-dokumentasjonen finnes på **docs.github.com** og **cli.github.com**.
 
-| Bibliotek-ID | Bruk for |
+| Bibliotek-ID | Brukes til |
 |---|---|
-| `/websites/github_en` | Actions, API, repos, sikkerhet, administrasjon, Copilot |
+| `/websites/github_en` | Actions, API, repoer, sikkerhet, administrasjon, Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) kommandoer og flagg |
 
-### Agent Framework — Bruk Learn MCP + Context7
+### Agent Framework — bruk Learn MCP + Context7
 
-Agent Framework-opplæringskurs er på learn.microsoft.com (bruk `microsoft_docs_search`), men **GitHub-repoet** har API-nivå detaljer som ofte er foran publiserte dokumenter — særlig DevUI REST API-referanse, CLI-valg og .NET-integrasjon.
+Opplæringene for Agent Framework finnes på learn.microsoft.com (bruk `microsoft_docs_search`), men **GitHub-repoet** har API-detaljer som ofte er mer oppdaterte enn den publiserte dokumentasjonen — særlig referansen for DevUI REST API, CLI-alternativer og .NET-integrasjon.
 
-| Bibliotek-ID | Bruk for |
+| Bibliotek-ID | Brukes til |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Opplæringskurs — DevUI-veiledninger, sporing, arbeidsflytorkestrering |
+| `/websites/learn_microsoft_en-us_agent-framework` | Opplæringer — DevUI-veiledninger, sporing, arbeidsflytorkestrering |
 | `/microsoft/agent-framework` | API-detaljer — DevUI REST-endepunkter, CLI-flagg, autentisering, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI-tips:** Spørr Learn-nettstedets kilde for hvordan-veiledninger, deretter repo-kilden for API-nivå spesifikasjoner (endepunktskjemaer, proxy-konfigurasjon, autentiseringstokener).
+**Tips om DevUI:** Spør i Learn-nettkildekoden om veiledninger, og deretter i repoets kildekode om API-detaljer (endepunktskjemaer, proxykonfigurasjon, autentiseringstokener).
 
 ---
 
-## Context7-oppsett
+## Konfigurering av Context7
 
-For alle Context7-spørringer, finn først bibliotek-ID (én gang per økt):
+For alle Context7-spørsmål må du først slå opp bibliotek-ID-en (én gang per økt):
 
-1. Kall `mcp_context7_resolve-library-id` med teknologienavnet
-2. Kall `mcp_context7_query-docs` med den returnerte bibliotek-ID-en og en spesifikk forespørsel
+1. Kall `mcp_context7_resolve-library-id` med teknologinavnet
+2. Kall `mcp_context7_query-docs` med den returnerte bibliotek-ID-en og et konkret spørsmål
 
 ---
 
-## Skrive effektive forespørsler
+## Slik skriver du effektive spørsmål
 
-Vær spesifikk — inkluder versjon, hensikt og språk:
+Vær konkret — ta med versjon, formål og språk:
 
 ```
 # ❌ Too broad
@@ -105,10 +109,10 @@ Vær spesifikk — inkluder versjon, hensikt og språk:
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-Inkluder kontekst:
-- **Versjon** når relevant (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Oppgavehensikt** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Språk** for flerspråklig dokumentasjon (`Python`, `TypeScript`, `C#`)
+Ta med kontekst:
+- **Versjon** når det er relevant (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **Oppgaveformål** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Språk** for dokumentasjon på flere språk (`Python`, `TypeScript`, `C#`)
 
 ---
 

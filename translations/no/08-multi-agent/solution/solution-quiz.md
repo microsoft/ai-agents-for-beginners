@@ -1,12 +1,12 @@
-# Kunnskapssjekk Svar
+# Svar på kunnskapstesten
 
 ## Spørsmål 1
 
-**Svar: A2.** Flere agenter er nyttige når en oppgave har distinkte spesialistroller, separate verktøy eller tillatelser, og klare overleveringer som trenger koordinering. En enkel støttebot kan vanligvis forbli en enkelt agent. Et høyt volum av identiske forespørsler er først og fremst et skaleringsproblem og krever ikke i seg selv et multi-agent design.
+**Svar: A2.** Flere agenter er nyttige når en oppgave har tydelig adskilte spesialistroller, separate verktøy eller tillatelser og klare overleveringer som må koordineres. En enkel støttebot kan vanligvis være én enkelt agent. Et stort volum av identiske forespørsler handler først og fremst om skalering og krever ikke i seg selv et design med flere agenter.
 
 ## Spørsmål 2
 
-**Svar: A1.** En enkelt agent er vanligvis enklere å teste, observere og drifte når ett sett med instruksjoner og verktøy kan håndtere oppgaven. Tilgang til flere verktøy krever ikke automatisk flere agenter. Separate roller med forskjellige tillatelser og revisjonskrav kan rettferdiggjøre et multi-agent design.
+**Svar: A1.** Én enkelt agent er vanligvis enklere å teste, observere og drifte når ett sett med instruksjoner og verktøy kan håndtere oppgaven. Tilgang til flere verktøy krever ikke automatisk flere agenter. Separate roller med ulike tillatelser og krav til revisjon kan begrunne et design med flere agenter.
 
 ---
 

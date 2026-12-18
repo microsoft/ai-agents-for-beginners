@@ -1,38 +1,38 @@
-# 🎨 Agentbaserte designmønstre med Microsoft Foundry (Responses API) (.NET)
+# 🎨 Agentiske designmønstre med Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Læringsmål
 
-Dette eksemplet viser designmønstre på bedriftsnivå for å bygge intelligente agenter ved hjelp av Microsoft Agent Framework i .NET med integrasjon av Microsoft Foundry (Responses API). Du lærer profesjonelle mønstre og arkitektoniske tilnærminger som gjør agenter klare for produksjon, vedlikeholdbare og skalerbare.
+Dette eksemplet demonstrerer designmønstre på bedriftsnivå for å bygge intelligente agenter med Microsoft Agent Framework i .NET og Microsoft Foundry (Responses API) -integrasjon. Du lærer profesjonelle mønstre og arkitektoniske tilnærminger som gjør agenter klare for produksjon, vedlikeholdbare og skalerbare.
 
 ### Designmønstre for bedrifter
 
-- 🏭 **Factory-mønsteret**: Standardisert opprettelse av agenter med avhengighetsinjeksjon
-- 🔧 **Builder-mønsteret**: Smidig konfigurasjon og oppsett av agenter
-- 🧵 **Trådsikre mønstre**: Samtidig håndtering av samtaler
-- 📋 **Repository-mønsteret**: Organisert administrasjon av verktøy og funksjoner
+- 🏭 **Fabrikkmønster**: Standardisert opprettelse av agenter med avhengighetsinjeksjon
+- 🔧 **Byggermønster**: Flytende konfigurasjon og oppsett av agenter
+- 🧵 **Trådsikre mønstre**: Samtalehåndtering for samtidige forespørsler
+- 📋 **Repository-mønster**: Organisert håndtering av verktøy og funksjoner
 
-## 🎯 Arkitektoniske fordeler som er spesifikke for .NET
+## 🎯 Arkitektoniske fordeler spesifikke for .NET
 
 ### Funksjoner for bedrifter
 
-- **Sterk typede**: Validering ved kompilering og støtte for IntelliSense
-- **Avhengighetsinjeksjon**: Innebygd integrasjon med DI-container
-- **Konfigurasjonsadministrasjon**: Mønstrene IConfiguration og Options
+- **Sterk typing**: Validering ved kompilering og støtte for IntelliSense
+- **Avhengighetsinjeksjon**: Integrasjon med innebygd DI-container
+- **Konfigurasjonsadministrasjon**: IConfiguration- og Options-mønstre
 - **Async/Await**: Førsteklasses støtte for asynkron programmering
 
 ### Mønstre klare for produksjon
 
 - **Loggingsintegrasjon**: Støtte for ILogger og strukturert logging
-- **Helsesjekker**: Innebygd overvåking og diagnostikk
+- **Tilstandskontroller**: Innebygd overvåking og diagnostikk
 - **Konfigurasjonsvalidering**: Sterk typing med dataannotasjoner
-- **Feilhåndtering**: Strukturert administrasjon av unntak
+- **Feilhåndtering**: Strukturert håndtering av unntak
 
 ## 🔧 Teknisk arkitektur
 
-### Sentrale .NET-komponenter
+### Kjernekomponenter i .NET
 
-- **Microsoft.Extensions.AI**: Samlede abstraksjoner for AI-tjenester
-- **Microsoft.Agents.AI**: Rammeverk for orkestrering av agenter for bedrifter
+- **Microsoft.Extensions.AI**: Enhetlige abstraksjoner for AI-tjenester
+- **Microsoft.Agents.AI**: Orkestreringsrammeverk for agenter på bedriftsnivå
 - **Microsoft Foundry (Responses API)**: Mønstre for API-klienter med høy ytelse
 - **Konfigurasjonssystem**: Integrasjon med appsettings.json og miljøvariabler
 
@@ -50,41 +50,41 @@ graph LR
 
 ### 1. **Opprettelsesmønstre**
 
-- **Agent Factory**: Sentralisert opprettelse av agenter med konsekvent konfigurasjon
-- **Builder-mønsteret**: Smidig API for kompleks konfigurering av agenter
-- **Singleton-mønsteret**: Delte ressurser og konfigurasjonsadministrasjon
+- **Agentfabrikk**: Sentralisert opprettelse av agenter med konsekvent konfigurasjon
+- **Byggermønster**: Flytende API for kompleks konfigurasjon av agenter
+- **Singleton-mønster**: Delte ressurser og konfigurasjonsadministrasjon
 - **Avhengighetsinjeksjon**: Løs kobling og testbarhet
 
 ### 2. **Atferdsmønstre**
 
-- **Strategy-mønsteret**: Utskiftbare strategier for verktøyutførelse
-- **Command-mønsteret**: Innkapslede agentoperasjoner med angre/gjenta
-- **Observer-mønsteret**: Hendelsesdrevet administrasjon av agentens livssyklus
-- **Template Method**: Standardiserte arbeidsflyter for agentutførelse
+- **Strategimønster**: Utskiftbare strategier for verktøyutførelse
+- **Kommandomønster**: Innlemmede agentoperasjoner med angrefunksjon/gjør om
+- **Observatørmønster**: Hendelsesdrevet administrasjon av agentens livssyklus
+- **Malmetode**: Standardiserte arbeidsflyter for agentutførelse
 
 ### 3. **Strukturelle mønstre**
 
-- **Adapter-mønsteret**: Integrasjonslag for Microsoft Foundry (Responses API)
-- **Decorator-mønsteret**: Utvidelse av agentens funksjoner
-- **Facade-mønsteret**: Forenklede grensesnitt for samhandling med agenter
-- **Proxy-mønsteret**: Lazy loading og bufring for bedre ytelse
+- **Adaptermønster**: Microsoft Foundry (Responses API) integrasjonslag
+- **Dekoratørmønster**: Utvidelse av agentfunksjoner
+- **Fasademønster**: Forenklede grensesnitt for samhandling med agenter
+- **Proxy-mønster**: Lazy lasting og bufring for bedre ytelse
 
-## 📚 .NET-designprinsipper
+## 📚 Designprinsipper for .NET
 
 ### SOLID-prinsippene
 
-- **Ett ansvar**: Hver komponent har ett tydelig formål
-- **Åpen/lukket**: Kan utvides uten endringer
-- **Liskov-substitusjon**: Verktøyimplementeringer basert på grensesnitt
+- **Enkeltansvar**: Hver komponent har ett tydelig formål
+- **Åpen/Lukket**: Kan utvides uten endringer
+- **Liskov-substitusjon**: Grensesnittbaserte implementeringer av verktøy
 - **Grensesnittsegregering**: Fokuserte, sammenhengende grensesnitt
 - **Avhengighetsinversjon**: Avheng av abstraksjoner, ikke konkrete implementasjoner
 
 ### Ren arkitektur
 
-- **Domenelag**: Sentrale abstraksjoner for agenter og verktøy
-- **Applikasjonslag**: Orkestrering og arbeidsflyter for agenter
-- **Infrastrukturlag**: Integrasjon med Microsoft Foundry (Responses API) og eksterne tjenester
-- **Presentasjonslag**: Brukerinteraksjon og formatering av svar
+- **Domenelag**: Kjerneabstraksjoner for agenter og verktøy
+- **Applikasjonslag**: Orkestrering av agenter og arbeidsflyter
+- **Infrastrukturlag**: Microsoft Foundry (Responses API) integrasjon og eksterne tjenester
+- **Presentasjonslag**: Brukersamhandling og formatering av svar
 
 ## 🔒 Hensyn for bedrifter
 
@@ -92,7 +92,7 @@ graph LR
 
 - **Legitimasjonsadministrasjon**: Sikker håndtering av API-nøkler med IConfiguration
 - **Validering av inndata**: Sterk typing og validering av dataannotasjoner
-- **Sanitering av utdata**: Sikker behandling og filtrering av svar
+- **Sanering av utdata**: Sikker behandling og filtrering av svar
 - **Revisjonslogging**: Omfattende sporing av operasjoner
 
 ### Ytelse
@@ -100,34 +100,34 @@ graph LR
 - **Asynkrone mønstre**: Ikke-blokkerende I/O-operasjoner
 - **Tilkoblingspooling**: Effektiv administrasjon av HTTP-klienter
 - **Bufring**: Bufring av svar for bedre ytelse
-- **Ressursadministrasjon**: Riktig frigjøring og opprydding av ressurser
+- **Ressursadministrasjon**: Mønstre for korrekt frigjøring og opprydding
 
 ### Skalerbarhet
 
 - **Trådsikkerhet**: Støtte for samtidig kjøring av agenter
-- **Ressurspooling**: Effektiv utnyttelse av ressurser
-- **Lastadministrasjon**: Hastighetsbegrensning og håndtering av mottrykk
-- **Overvåking**: Ytelsesmålinger og helsesjekker
+- **Ressurspooling**: Effektiv ressursutnyttelse
+- **Lastadministrasjon**: Håndtering av hastighetsbegrensning og mottrykk
+- **Overvåking**: Ytelsesmålinger og tilstandskontroller
 
-## 🚀 Produksjonsutrulling
+## 🚀 Produksjonsdistribusjon
 
 - **Konfigurasjonsadministrasjon**: Miljøspesifikke innstillinger
 - **Loggingsstrategi**: Strukturert logging med korrelasjons-ID-er
-- **Feilhåndtering**: Global håndtering av unntak med riktig gjenoppretting
-- **Overvåking**: Application Insights og ytelsestellere
-- **Testing**: Enhetstester, integrasjonstester og mønstre for belastningstesting
+- **Feilhåndtering**: Global håndtering av unntak med korrekt gjenoppretting
+- **Overvåking**: Programinnsikt og ytelsestellere
+- **Testing**: Mønstre for enhetstester, integrasjonstester og belastningstesting
 
-Klar for å bygge intelligente agenter på bedriftsnivå med .NET? La oss utforme noe robust! 🏢✨
+Klar til å bygge intelligente agenter på bedriftsnivå med .NET? La oss utforme en robust løsning! 🏢✨
 
 ## 🚀 Kom i gang
 
-Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De fastlåste SDK-pakkene markerer enkelte Responses- og verktøytyper som eksperimentelle; eksemplene velger uttrykkelig å aktivere disse diagnostikkmeldingene.
+Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De låste SDK-pakkene merker enkelte Responses- og verktøytyper som eksperimentelle; eksemplene aktiverer eksplisitt disse diagnostikkmeldingene.
 
 ### Forutsetninger
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller nyere
-- Et [Azure-abonnement](https://azure.microsoft.com/free/) med et Microsoft Foundry-prosjekt og en modellutrulling som støtter Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logg på med `az login`
+- Et [Azure-abonnement](https://azure.microsoft.com/free/) med et Microsoft Foundry-prosjekt og en modelldistribusjon som støtter Responses
+- Azure CLI [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) – logg på med `az login`
 
 ### Nødvendige miljøvariabler
 

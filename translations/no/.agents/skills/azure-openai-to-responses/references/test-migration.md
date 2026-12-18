@@ -1,12 +1,12 @@
 # Migrering av testinfrastruktur
 
-Når du migrerer en kodebase fra Chat Completions til Responses API, **brytes tester på forutsigbare måter**. Denne referansen dekker hva som må fikses.
+Når du migrerer en kodebase fra Chat Completions til Responses API, **går tester i stykker på forutsigbare måter**. Denne referansen beskriver hva du må rette.
 
 ---
 
 ## Mocking av strømmede svar (Python pytest)
 
-### Kjerne mock-klasser
+### Sentrale mock-klasser
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Behold hvite mellomrom: legg til mellomrom foran alle ord unntatt det første
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Ruteføring av mock-svar basert på meldingens innhold
+### Ruting av mocksvar etter meldingsinnhold
 
-Ekte apper leverer forskjellige svar basert på prompten. Rutefør etter `input` (ikke `messages`):
+Ekte apper gir ulike svar basert på ledeteksten. Rute etter `input` (ikke `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Responses API bruker 'input' ikke 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -64,12 +64,12 @@ async def mock_acreate(*args, **kwargs):
 > **Før** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Etter** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Fullt eksempel på fixture
+### Fullstendig fixture-eksempel
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent og AsyncResponseIterator klasser her ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -85,73 +85,73 @@ def mock_openai_responses(monkeypatch):
 
 ## 1. Oppdater mock-fixtures
 
-Erstatt `ChatCompletionChunk`-baserte mocks med `MockResponseEvent` / `AsyncResponseIterator`-mønsteret over. Viktige endringer:
+Erstatt `ChatCompletionChunk`-baserte mocker med `MockResponseEvent` / `AsyncResponseIterator` mønsteret ovenfor. Viktige endringer:
 
-| Før (Chat Completions mock) | Etter (Responses mock) |
+| Før (Chat Completions-mock) | Etter (Responses-mock) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
 | `finish_reason="stop"` i chunk | `event.type == "response.completed"` |
-| Azure-spesifikk `prompt_filter_results` chunk | Fjern helt |
-| Azure-spesifikk `content_filter_results` per valg | Fjern helt |
-| `kwargs.get("messages")` i mock | `kwargs.get("input")` i mock |
+| Azure-spesifikt `prompt_filter_results` chunk | Fjern helt |
+| Azure-spesifikt `content_filter_results` per valg | Fjern helt |
+| `kwargs.get("messages")` i mocken | `kwargs.get("input")` i mocken |
 
 ---
 
-## 2. Oppdater snapshot / golden-filer
+## 2. Oppdater snapshot- / golden-filer
 
-Hvis testsuiten bruker snapshot-testing (f.eks. `pytest-snapshot`, syrupy, eller egendefinerte JSONL snapshots), endres den forventede utdataformen:
+Hvis testpakken bruker snapshot-testing (f.eks. `pytest-snapshot`, syrupy eller håndlagde JSONL-snapshots), endres formen på det forventede resultatet:
 
-**Før** (Chat Completions strømmet JSONL):
+**Før** (JSONL for strømming i Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Etter** (Responses API strømmet JSONL):
+**Etter** (JSONL for strømming i Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Den nye formen er dramatisk enklere — ingen `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, eller `content_filter_results` felter. Oppdater eller regenerer alle snapshot-filer.
+Den nye formen er mye enklere – ingen `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, eller `content_filter_results` -felter. Oppdater eller generer alle snapshot-filene på nytt.
 
-> **Tips**: Kjør tester med `--snapshot-update` (pytest-snapshot) eller `--update-snapshots` (syrupy) etter migrering for automatisk regenerering.
+> **Tips**: Kjør tester med `--snapshot-update` (pytest-snapshot) eller `--update-snapshots` (syrupy) etter migreringen for å regenerere automatisk.
 
 ---
 
-## 3. Oppdater testassertasjoner
+## 3. Oppdater testpåstander
 
-Vanlige brudd i assertasjoner:
+Vanlige problemer med testpåstander:
 
-| Gammel assertasjon | Problem | Ny assertasjon |
+| Gammel påstand | Problem | Ny påstand |
 |--------------|---------|---------------|
 | `client._azure_ad_token_provider is not None` | `AsyncOpenAI` har ikke `_azure_ad_token_provider` attributt | `isinstance(client, AsyncOpenAI)` og `"/openai/v1/" in str(client.base_url)` |
 | `client.api_version == "2024-..."` | Ingen `api_version` på `OpenAI`/`AsyncOpenAI` | Fjern helt |
-| `isinstance(client, AsyncAzureOpenAI)` | Klienttypen endret | `isinstance(client, AsyncOpenAI)` |
+| `isinstance(client, AsyncAzureOpenAI)` | Klienttypen er endret | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
 ## 4. Oppdater miljøvariabler i test-fixtures
 
-Tester setter ofte miljøvariabler via `monkeypatch.setenv`. Oppdater disse:
+Tester angir ofte miljøvariabler via `monkeypatch.setenv`. Oppdater disse:
 
-| Gammel miljøvariabel | Ny miljøvariabel | Notater |
+| Gammel miljøvariabel | Ny miljøvariabel | Merknader |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standard Azure Identity SDK-konvensjon |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standardkonvensjon for Azure Identity SDK |
 | `AZURE_OPENAI_VERSION` | Fjern | Ingen `api_version` nødvendig |
 | `AZURE_OPENAI_API_VERSION` | Fjern | Ingen `api_version` nødvendig |
 | `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Behold (fortsatt nødvendig for `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Behold (distribusjonsnavn for `model`-parameteren) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Behold (distribusjonsnavn for `model` parameter) |
 
 ---
 
-## 5. Søk etter testkode som trenger migrering
+## 5. Søk etter testkode som må migreres
 
 ```bash
-# Testspesifikke eldre mønstre
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

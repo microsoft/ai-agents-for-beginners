@@ -1,28 +1,28 @@
 # Osallistuminen
 
-Tämä projekti vastaanottaa mielellään osallistumisia ja ehdotuksia. Useimmat osallistumiset edellyttävät, että hyväksyt osallistujan lisenssisopimuksen (Contributor License Agreement, CLA), jossa vakuutat omaavasi oikeuden ja todella lupaavasi meille oikeudet käyttää osallistumistasi. Lisätietoja löytyy osoitteesta <https://cla.opensource.microsoft.com>.
+Tämä projekti toivottaa tervetulleiksi kontribuutiot ja ehdotukset. Useimmat kontribuutiot edellyttävät, että hyväksyt Contributor License Agreement -sopimuksen (CLA) ja vakuutat, että sinulla on oikeus myöntää meille oikeudet kontribuutiosi käyttöön ja että todella myönnät nämä oikeudet. Lisätietoja saat osoitteesta <https://cla.opensource.microsoft.com>.
 
-Kun teet vetopyynnön (pull request), CLA-botti tarkistaa automaattisesti, tarvitseeko sinun toimittaa CLA, ja merkitsee vetopyynnön asianmukaisesti. Noudata botin antamia ohjeita. Tämä tarvitaan vain kerran Microsoftin CLA:ta käyttävissä arkistoissa.
+Kun lähetät pull requestin, CLA-botti selvittää automaattisesti, tarvitseeko sinun toimittaa CLA, ja merkitsee pull requestin sen mukaisesti. Noudata botin antamia ohjeita. Tämä tarvitsee tehdä vain kerran kaikissa Microsoftin CLA-sopimusta käyttävissä repositorioissa.
 
-## Käyttäytymissäännöt
+## Käytännesäännöt
 
-Tämä projekti on ottanut käyttöön [Microsoft Open Source Code of Conductin](https://opensource.microsoft.com/codeofconduct/). Lisätietoja saat [käyttäytymissääntöjen UKK:sta](https://opensource.microsoft.com/codeofconduct/faq/) tai ottamalla yhteyttä osoitteeseen [opencode@microsoft.com](mailto:opencode@microsoft.com) lisäkysymyksiä tai kommentteja varten.
+Tässä projektissa noudatetaan [Microsoftin avoimen lähdekoodin käytännesääntöjä](https://opensource.microsoft.com/codeofconduct/). Lisätietoja on [käytännesääntöjen usein kysytyissä kysymyksissä](https://opensource.microsoft.com/codeofconduct/faq/) tai ota yhteyttä osoitteeseen [opencode@microsoft.com](mailto:opencode@microsoft.com) jos sinulla on lisäkysymyksiä tai kommentteja.
 
-## Vetopyyntöohjeet
+## Pull request -ohjeet
 
-- Keskity jokaisella vetopyynnöllä yhteen loogiseen muutokseen.
-- Testaa vaikuttavat muistikirjat ja koodiesimerkit ennen lähettämistä.
-- Päivitä asiaankuuluva oppituntidokumentaatio lisätessäsi tai muuttaessasi esimerkkiä.
-- Muokkaa vain englanninkielistä alkuperäistä sisältöä. Käännöksistä huolehtii automaattinen käännösprosessi.
-- Älä lähetä tunnistetietoja, `.env`-tiedostoja, väliaikaisia tiedostoja tai luotuja kehitystuotteita.
+- Rajaa kukin pull request yhteen loogiseen muutokseen.
+- Testaa muutosten kohteena olevat muistikirjat ja koodiesimerkit ennen lähettämistä.
+- Päivitä asiaankuuluvat oppituntien dokumentaatiot, kun lisäät esimerkin tai muutat sitä.
+- Muokkaa vain englanninkielistä lähdesisältöä. Käännöksiä ylläpidetään automaattisella käännöstyönkululla.
+- Älä lisää versionhallintaan tunnistetietoja, `.env` tiedostoja, väliaikaisia tiedostoja tai kehitystyössä luotuja artefakteja.
 
-## Toimittajarajaus ja kolmannen osapuolen tuotteet
+## Toimituksellinen rajaus ja kolmannen osapuolen tuotteet
 
-Tämä opintokokonaisuus keskittyy Microsoftin teknologioihin ja toimittajista riippumattomiin avoimiin standardeihin. Osallistumisten tulee palvella selkeää opetuksellista tarkoitusta eivätkä saa ensisijaisesti olla tarkoitettuja kolmannen osapuolen kaupallisen tuotteen, isännöidyn palvelun, malli-reitittimen, SDK:n, MCP-palvelimen tai muun toimittajakohtaisen tarjonnan esittelyyn tai mainostamiseen.
+Tämä opetussuunnitelma keskittyy Microsoftin teknologioihin ja toimittajariippumattomiin avoimiin standardeihin. Kontribuutioiden tulee palvella selkeää opetustarkoitusta, eikä niiden ensisijaisena tarkoituksena saa olla kolmannen osapuolen kaupallisen tuotteen, isännöidyn palvelun, mallireitittimen, SDK:n, MCP-palvelimen tai muun tietyn toimittajan tarjoaman ratkaisun esittely tai mainostaminen.
 
-Avoimen lähdekoodin ohjelmistoja ja kolmansien osapuolten riippuvuuksia voidaan mainita silloin, kun ne ovat tarpeen avoimen standardin tai yhteentoimivuusskenaarion selittämiseksi, esitetty puolueettomasti eivätkä keskity toimittajan tuotteeseen tai isännöityyn päätepisteeseen. Jos ehdottamasi osallistuminen sisältää toimittajakohtaisen tuotteen tai palvelun, avaa issue ja hanki ylläpitäjän hyväksyntä ennen vetopyynnön tekemistä.
+Avoimen lähdekoodin ohjelmistoihin ja kolmannen osapuolen riippuvuuksiin voi viitata, kun ne ovat tarpeen avoimen standardin tai yhteentoimivuustilanteen selittämiseksi, ne esitetään puolueettomasti eikä esittely keskity tietyn toimittajan tuotteeseen tai isännöityyn päätepisteeseen. Jos ehdottamasi kontribuutio sisältää tietyn toimittajan tuotteen tai palvelun, avaa issue ja hanki ylläpitäjien hyväksyntä ennen pull requestin lähettämistä.
 
-Osallistujien on paljastettava kaikki olennaiset työsuhteet, omistukset, sponsoroinnit tai muut yhteydet tuotteeseen tai palveluun, johon heidän osallistumisensa viittaa. Älä sisällytä tukemattomia hinnoittelu-, suorituskyky-, turvallisuus-, yksityisyys- tai vertailuväitteitä. Suoritetettavat esimerkit eivät saa oletuksena välittää oppijan tietoja tai suorittaa julkisia toimintoja ulkoisen kolmannen osapuolen palvelun kautta.
+Kontribuution tekijöiden on ilmoitettava kaikki asiaankuuluvat työsuhteet, omistukset, sponsoroinnit tai muut sidonnaisuudet kontribuutiossa mainittuun tuotteeseen tai palveluun. Älä esitä perusteettomia väitteitä hinnoittelusta, suorituskyvystä, tietoturvasta, yksityisyydestä tai vertailuista. Suoritettavat esimerkit eivät saa oletusarvoisesti lähettää oppijoiden tietoja tai tehdä julkisia toimia ulkoisen kolmannen osapuolen palvelun kautta.
 
 ---
 

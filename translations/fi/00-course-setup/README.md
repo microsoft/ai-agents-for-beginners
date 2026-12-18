@@ -2,31 +2,31 @@
 
 ## Johdanto
 
-Tässä oppitunnissa käydään läpi, miten kurssin koodiesimerkkejä suoritetaan.
+Tässä oppitunnissa käsitellään kurssin koodiesimerkkien suorittamista.
 
 ## Liity muiden oppijoiden joukkoon ja pyydä apua
 
-Ennen kuin alat kloonata repositoriota, liity [AI Agents For Beginners -Discord-kanavalle](https://aka.ms/ai-agents/discord) jos tarvitset apua käyttöönotossa, sinulla on kurssiin liittyviä kysymyksiä tai haluat tutustua muihin oppijoihin.
+Ennen kuin kloonaat repositoriosi, liity [AI Agents For Beginners Discord -kanavalle](https://aka.ms/ai-agents/discord) saadaksesi apua käyttöönottoon, esittääksesi kurssia koskevia kysymyksiä tai ollaksesi yhteydessä muihin oppijoihin.
 
-## Kloonaa tai haarukoi tämä repositorio
+## Kloonaa tai haarauta tämä repositorio
 
-Aloita kloonaamalla tai haarukoimalla GitHub-repositorio. Näin saat kurssimateriaalista oman version, jossa voit suorittaa, testata ja muokata koodia!
+Aloita kloonaamalla tai haarauttamalla GitHub-repositorio. Näin saat kurssimateriaalista oman version, jossa voit suorittaa, testata ja muokata koodia!
 
-Tämä onnistuu napsauttamalla linkkiä, jolla voit <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">haarukoida repositorion</a>
+Tämä onnistuu napsauttamalla linkkiä <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">haarauta repositorio</a>
 
-Sinulla pitäisi nyt olla oma haarukoitu versio kurssista seuraavassa linkissä:
+Sinulla pitäisi nyt olla oma haarautettu versio tästä kurssista seuraavassa linkissä:
 
-![Haarukoitu repositorio](../../../translated_images/fi/forked-repo.33f27ca1901baa6a.webp)
+![Haarautettu repositorio](../../../translated_images/fi/forked-repo.33f27ca1901baa6a.webp)
 
-### Pintakloonaus (suositeltu työpajaan / Codespaces)
+### Pintakloonaus (suositellaan työpajaa varten / Codespaces)
 
-  >Koko repositorio voi olla suuri (~3 Gt) kun lataat koko historian ja kaikki tiedostot. Jos osallistut vain työpajaan tai tarvitset vain muutaman oppitunnin kansion, pintakloonaus (tai osittainen kloonaus) lataa huomattavasti vähemmän.
+  >Koko repositorio voi olla suuri (~3 Gt) kun lataat koko historian ja kaikki tiedostot. Jos osallistut vain työpajaan tai tarvitset vain muutaman oppituntikansion, pintakloonaus (tai osittainen kloonaus) lataa huomattavasti vähemmän.
 
 #### Nopea pintakloonaus — minimaalinen historia, kaikki tiedostot
 
-Korvaa `<your-username>` alla olevissa komennoissa oman haarukkasi URL-osoitteella (tai halutessasi alkuperäisen repositorion URL-osoitteella).
+Korvaa `<your-username>` alla olevissa komennoissa haarautetun repositoriosi URL-osoitteella (tai halutessasi alkuperäisen repositorion URL-osoitteella).
 
-Voit kloonata vain uusimman commit-historian (pieni lataus):
+Jos haluat kloonata vain uusimman commit-historian (pieni lataus):
 
 ```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
@@ -38,27 +38,27 @@ Tietyn haaran kloonaaminen:
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### Osittainen (harva) kloonaus — minimaaliset tiedostosisällöt ja vain valitut kansiot
+#### Osittainen (harva) kloonaus — minimaaliset blobit ja vain valitut kansiot
 
-Tässä käytetään osittaista kloonausta ja harvaa uloskuittausta (vaatii Git-version 2.25 tai uudemman; suosituksena on käyttää nykyaikaista Gitiä, joka tukee osittaista kloonausta):
+Tässä käytetään osittaista kloonausta ja sparse-checkout-toimintoa (vaatii Git 2.25:n tai uudemman; suosituksena on nykyaikainen Git, joka tukee osittaista kloonausta):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-Siirry repositorion kansioon:
+Siirry repositoriokansioon:
 
 ```bash
 cd ai-agents-for-beginners
 ```
 
-Määritä sitten, mitkä kansiot haluat (alla olevassa esimerkissä on kaksi kansiota):
+Määritä sitten, mitkä kansiot haluat (alla oleva esimerkki näyttää kaksi kansiota):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-Kun olet kloonannut ja tarkistanut tiedostot, voit vapauttaa levytilaa poistamalla repositorion metatiedot, jos tarvitset vain tiedostoja (ei Git-historiaa), poista repositorion metatiedot (💀 peruuttamatonta — menetät kaikki Git-toiminnot):
+Kun olet kloonannut ja varmistanut tiedostot, jos tarvitset vain tiedostot ja haluat vapauttaa levytilaa (ei Git-historiaa), poista repositorion metatiedot (💀peruuttamatonta — menetät kaikki Git-toiminnot):
 
 ```bash
 # zsh/bash
@@ -72,29 +72,29 @@ Remove-Item -Recurse -Force .git
 
 #### GitHub Codespacesin käyttäminen (suositellaan suurten paikallisten latausten välttämiseksi)
 
-- Luo tälle repositoriolle uusi Codespace seuraavan kautta: [GitHubin käyttöliittymä](https://github.com/codespaces).  
+- Luo tälle repositoriolle uusi Codespace käyttämällä [GitHub-käyttöliittymää](https://github.com/codespaces).  
 
-- Suorita luodun Codespacen päätteessä jokin yllä olevista pintakloonauksen/tai harvan kloonauksen komennoista, jotta saat Codespacen työtilaan vain tarvitsemasi oppituntien kansiot.
-- Valinnainen: kun olet kloonannut Codespacesissa, vapauta lisätilaa poistamalla .git (katso poistokomennot yllä).
-- Huomaa: jos haluat avata repositorion suoraan Codespacesissa (ilman ylimääräistä kloonausta), huomioi, että Codespaces luo kehityssäilön ympäristön ja saattaa silti varata enemmän resursseja kuin tarvitset.
+- Suorita juuri luodun Codespacen terminaalissa jokin yllä olevista pintakloonaus- tai/harvan kloonauksen komennoista, jotta saat Codespacen työtilaan vain tarvitsemasi oppituntikansiot.
+- Valinnainen: kun olet kloonannut Codespacesissa, poista .git vapauttaaksesi lisää tilaa (katso poistokomennot yllä).
+- Huomaa: jos haluat avata repositorion suoraan Codespacesissa (ilman ylimääräistä kloonausta), huomaa, että Codespaces luo kehityssäiliöympäristön ja saattaa silti ottaa käyttöön enemmän kuin tarvitset.
 
 #### Vinkkejä
 
-- Vaihda kloonaus-URL aina oman haarukkasi URL-osoitteeksi, jos haluat muokata repositoriota/ja tehdä commitin.
-- Jos tarvitset myöhemmin lisää historiaa tai tiedostoja, voit noutaa ne tai lisätä harvan uloskuittauksen asetuksiin muita kansioita.
+- Vaihda kloonaus-URL aina omaan haarautukseesi, jos haluat muokata ja/tehdä commitin.
+- Jos tarvitset myöhemmin lisää historiaa tai tiedostoja, voit noutaa niitä tai muuttaa sparse-checkout-asetuksia lisätäksesi mukaan muita kansioita.
 
 ## Koodin suorittaminen
 
-Tämä kurssi sisältää Jupyter-muistikirjoja, joiden avulla voit hankkia käytännön kokemusta tekoälyagenttien rakentamisesta.
+Tämä kurssi sisältää Jupyter-muistikirjoja, joita suorittamalla pääset käytännössä rakentamaan tekoälyagentteja.
 
-Foundry-muistikirjat käyttävät **Microsoft Agent Frameworkia (MAF)**. `FoundryChatClient` lähettää pyyntöjä **Foundry-projektisi Responses API -rajapintaan**. Agentti ja sen Python-työkalut suoritetaan kernelissä; kutsuminen `as_agent()` ei julkaise isännöityä agenttia.
+Foundry-muistikirjat käyttävät **Microsoft Agent Frameworkia (MAF)**. `FoundryChatClient` lähettää pyyntöjä **Foundry-projektisi Responses API:lle**. Agentti ja sen Python-työkalut suoritetaan ytimessä; kutsuminen `as_agent()` ei julkaise isännöityä agenttia.
 
 Alla olevat ohjeet koskevat `*-python-agent-framework.ipynb` muistikirjoja. Muilla Python-esimerkeillä, kuten erillisillä Azure OpenAI- ja paikallisen mallin muistikirjoilla, on omat edellytyksensä.
 
 ## Vaatimukset
 
-- Python 3.12 tai uudempi
-  - **HUOMAUTUS**: Jos Python 3.12 ei ole asennettuna, asenna se. Luo sitten virtuaaliympäristö komennolla python3.12, jotta requirements.txt-tiedostosta asennetaan oikeat versiot.
+- Python 3.12+
+  - **HUOMAUTUS**: Jos Python3.12 ei ole asennettuna, asenna se. Luo sitten virtuaaliympäristösi python3.12:lla, jotta requirements.txt-tiedostosta asennetaan oikeat versiot.
   
     >Esimerkki
 
@@ -116,19 +116,19 @@ Alla olevat ohjeet koskevat `*-python-agent-framework.ipynb` muistikirjoja. Muil
     venv\Scripts\activate
     ```
 
-- .NET 10 tai uudempi: Jos käytät .NET-koodiesimerkkejä, varmista, että asennat [.NET 10 SDK:n](https://dotnet.microsoft.com/download/dotnet/10.0) tai uudemman. Tarkista sitten asennetun .NET SDK:n versio:
+- .NET 10+: Jos käytät .NET-koodiesimerkkejä, varmista, että asennat [.NET 10 SDK:n](https://dotnet.microsoft.com/download/dotnet/10.0) tai uudemman version. Tarkista sitten asennetun .NET SDK:n versio:
 
     ```bash
     dotnet --list-sdks
     ```
 
-- **Azure CLI** — tarvitaan todennukseen. Asenna osoitteesta [aka.ms/installazurecli](https://aka.ms/installazurecli).
-- **Azure-tilaus** — tarvitaan Microsoft Foundryn ja Microsoft Foundry Agent Servicen käyttöön.
-- **Microsoft Foundry -projekti** — projekti, johon on otettu käyttöön malli (esim. `gpt-5-mini`). Katso [vaihe 1](#step-1-create-a-microsoft-foundry-project) alla.
+- **Azure CLI** — tarvitaan tunnistautumiseen. Asenna osoitteesta [aka.ms/installazurecli](https://aka.ms/installazurecli).
+- **Azure-tilaus** — tarvitaan Microsoft Foundryn ja Microsoft Foundry Agent Servicen käyttämiseen.
+- **Microsoft Foundry -projekti** — projekti, johon on otettu käyttöön malli (esim. `gpt-5-mini`). Katso [vaihe 1](#step-1-create-a-microsoft-foundry-project) alta.
 
-Olemme sisällyttäneet repositorion juureen `requirements.txt` tiedoston, joka sisältää kaikki koodiesimerkkien suorittamiseen tarvittavat Python-paketit.
+Olemme sisällyttäneet tämän `requirements.txt` tiedoston tämän repositorion juureen. Se sisältää kaikki koodiesimerkkien suorittamiseen tarvittavat Python-paketit.
 
-Voit asentaa paketit suorittamalla seuraavan komennon repositorion juuressa olevassa päätteessä:
+Voit asentaa ne suorittamalla seuraavan komennon repositorion juuressa olevassa terminaalissa:
 
 ```bash
 pip install -r requirements.txt
@@ -136,9 +136,9 @@ pip install -r requirements.txt
 
 Suosittelemme luomaan Pythonin virtuaaliympäristön ristiriitojen ja ongelmien välttämiseksi.
 
-## VSCode-asennus
+## VS Coden käyttöönotto
 
-Varmista, että käytät VSCodessa oikeaa Python-versiota.
+Varmista, että käytät VS Codessa oikeaa Python-versiota.
 
 ![kuva](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
@@ -146,52 +146,52 @@ Varmista, että käytät VSCodessa oikeaa Python-versiota.
 
 ### Vaihe 1: Luo Microsoft Foundry -projekti
 
-Muistikirjojen suorittamiseen tarvitaan Microsoft Foundry **-projekti** , johon on otettu käyttöön malli. Jos sinulla on jo pääsy sellaiseen, siirry vaiheeseen 2. Muussa tapauksessa luo projekti nykyisessä Microsoft Foundry -ympäristössä; hubia ei tarvita.
+Muistikirjojen suorittamiseen tarvitaan Microsoft Foundry - **projekti** , johon on otettu käyttöön malli. Jos sinulla on jo pääsy sellaiseen, siirry vaiheeseen 2. Muussa tapauksessa luo projekti nykyisessä Microsoft Foundry -ympäristössä; hubia ei tarvita.
 
 1. Siirry osoitteeseen [ai.azure.com](https://ai.azure.com) ja kirjaudu sisään Azure-tililläsi.
-2. Valitse **Luo projekti** ja luo projekti noudattamalla ohjeita.
-3. Siirry projektissa kohtaan **Koosta** → **Mallit**, valitse tuettu malli ja ota se käyttöön.
+2. Valitse **Luo projekti** ja luo projekti seuraamalla ohjeita.
+3. Siirry projektissa kohtaan **Rakenna** → **Mallit**, valitse tuettu malli ja ota se käyttöön.
 
-### Vaihe 2: Hae projektin päätepiste ja mallin käyttöönoton nimi
+### Vaihe 2: Hae projektisi päätepiste ja mallin käyttöönoton nimi
 
-Siirry Microsoft Foundry -portaalissa projektiisi:
+Microsoft Foundry -portaalin projektistasi:
 
-- **Projektin päätepiste** — Siirry **Yleiskatsaus** -sivulle ja kopioi päätepisteen URL-osoite.
+- **Projektin päätepiste** — siirry **Yleiskatsaus** -sivulle ja kopioi päätepisteen URL-osoite.
 
 ![Projektin yhteysmerkkijono](../../../translated_images/fi/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **Mallin käyttöönoton nimi** — Siirry kohtaan **Koosta** → **Mallit**, valitse käyttöön ottamasi malli ja merkitse sen käyttöönoton nimi muistiin.
+- **Mallin käyttöönoton nimi** — siirry kohtaan **Rakenna** → **Mallit**, valitse käyttöönotettu mallisi ja merkitse sen käyttöönoton nimi muistiin.
 
 ### Vaihe 3: Kirjaudu Azureen komennolla `az login`
 
-Suorita `az login` päätteessä **koneessa tai Codespacessa, jossa Jupyter-kernelisi suoritetaan**. Valitse tilaus, joka sisältää vaiheen 1 projektin.
+Suorita `az login` päätteessä **koneella tai Codespacessa, jossa Jupyter-ydin suoritetaan**. Valitse tilaus, joka sisältää vaiheen 1 projektin.
 
 #### Henkilökohtaiset Microsoft-tilit
 
-Henkilökohtaisella Microsoft-tilillä (kuten `@hotmail.com` tai `@outlook.com`) voi käyttää näitä muistikirjoja, jos siihen liittyy Azuren maksuton tilaus tai käytön mukaan laskutettava tilaus. Et **tarvitse** työ- tai koulutiliä tai uutta vuokraajaa. Tilauksesi on jo yhdistetty Microsoft Entra -vuokraajaan, jota kutsutaan usein nimellä **Oletushakemisto**. Sinulla on silti oltava käytettävissä oleva mallin käyttöönotto ja kiintiö; mallikutsut voivat aiheuttaa kustannuksia.
+Henkilökohtaisella Microsoft-tilillä (kuten `@hotmail.com` tai `@outlook.com`) voi käyttää näitä muistikirjoja, jos siihen liittyy Azure-tilaus, jonka käyttö on maksutonta tai käytön mukaan laskutettavaa. Sinun ei **tarvitse** käyttää työ- tai koulutiliä eikä luoda uutta vuokraajaa. Tilauksesi on jo liitetty Microsoft Entra -vuokraajaan, jota kutsutaan usein nimellä **Oletushakemisto**. Käytettävissä olevan mallin käyttöönoton ja kiintiön on silti oltava olemassa; mallikutsut voivat aiheuttaa kuluja.
 
-Vaihda Azure-portaalissa tilauksesi sisältävään hakemistoon ja kopioi **Microsoft Entra ID → Yleiskatsaus → Vuokraajan tunnus**. Jos CLI:ssä on jo valittuna oikea tilaus, `az account show --query tenantId -o tsv` antaa saman tunnuksen. Korvaa alla olevat paikkamerkit (myös kulmasulkeet mukaan lukien):
+Vaihda Azure-portaalissa tilaustasi sisältävään hakemistoon ja kopioi **Microsoft Entra ID → Yleiskatsaus → Vuokraajan tunnus**. Jos CLI:ssä on jo valittuna oikea tilaus, `az account show --query tenantId -o tsv` antaa saman tunnuksen. Korvaa alla olevat paikkamerkit (kulmasulkeet mukaan lukien):
 
 ```azurecli
 az login --tenant "<tenant-id>"
 az account set --subscription "<subscription-id>"
 ```
 
-> **Miksi `az login`?** Nämä muistikirjat käyttävät `AzureCliCredential` joten ne käyttävät valitsemaasi CLI-kirjautumisidentiteettiä eivätkä editoriin välimuistiin tallennettua toista tiliä. Mallin API-avainta ei tarvita. Tavallisesti et **tarvitse** välittää `--scope`: SDK pyytää palvelua varten tunnuksen. Jos CLI pyytää sinua nimenomaisesti kirjautumaan uudelleen Foundry-yleisöä varten, käytä `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. Säilytä `https://` etuliite.
+> **Miksi `az login`?** Nämä muistikirjat käyttävät `AzureCliCredential` eli ne käyttävät valitsemaasi CLI-identiteettiä eivätkä editoriin välimuistiin tallennettua toista tiliä. Mallin API-avainta ei tarvita. Tavallisesti sinun ei **tarvitse** välittää `--scope`: SDK pyytää palvelua varten tunnuksen. Jos CLI pyytää nimenomaisesti kirjautumaan uudelleen Foundry-kohdeyleisöä varten, käytä `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. Säilytä `https://` etuliite.
 
-#### Anna oppijalle projektin käyttöoikeus
+#### Anna oppijalle käyttöoikeus projektiin
 
-Jos haluat suorittaa nämä muistikirjat olemassa olevaa käyttöönottoa vasten, käytä roolia **Foundry User** (aiemmin nimeltään **Azure AI User**) -roolina **Foundry-projektissa**, tai vastaavia ylätason resurssilta perittyjä tietotason käyttöoikeuksia. Tämä rooli mahdollistaa projektin päättelyn ja agenttien rakentamisen. Azure-resurssin tarkastelu- tai hallintaoikeus ei yksinään anna tietotason käyttöoikeuksia. Projektin luominen ja mallin käyttöönotto vaiheessa 1 ovat erillisiä hallinnollisia tehtäviä.
+Jos haluat suorittaa nämä muistikirjat olemassa olevaa käyttöönottoa vasten, käytä roolia **Foundry User** (aiemmalta nimeltään **Azure AI User**) roolissa **Foundry-projektiin**, tai vastaavia ylätason resurssilta perittyjä tietotason käyttöoikeuksia. Tämä rooli mahdollistaa projektin päättelyn ja agenttien rakentamisen. Azure-resurssin tarkastelu- tai hallintaoikeus ei yksinään anna tietotason käyttöoikeutta. Projektin luominen ja mallin käyttöönotto vaiheessa 1 ovat erillisiä hallinnollisia tehtäviä.
 
-Projektin kohdassa **Käyttöoikeuksien hallinta ((IAM))**, tarkista oppijan käyttöoikeudet ennen roolin lisäämistä. Pyydä tarvittaessa henkilöä, jolla on oikeus määrittää rooleja kyseisessä laajuudessa, (esimerkiksi **Omistajaa** siinä laajuudessa) suorittamaan seuraava komento. Käytä oppijan **käyttäjäobjektin tunnusta projektin vuokraajassa**, — älä sähköpostiosoitetta, vuokraajan tunnusta tai tilauksen tunnusta. Oppija voi hakea sen sisäänkirjautumisen jälkeen komennolla `az ad signed-in-user show --query id -o tsv`. Kopioi projektin täydellinen Azure-resurssin **tunnus** (jonka lopussa on `/accounts/<account>/projects/<project>`) portaalin ominaisuuksissa; se **ei ole** HTTPS-päätepiste.
+Projektin **Käyttöoikeuksien hallinta (IAM)**, -osiossa tarkista oppijan käyttöoikeudet ennen roolin lisäämistä. Pyydä tarvittaessa henkilöä, jolla on kyseisessä laajuudessa roolien määritysoikeus (esimerkiksi **Omistajaa** kyseisessä laajuudessa) suorittamaan seuraava komento. Käytä oppijan **käyttäjäobjektin tunnusta projektin vuokraajassa**, älä sähköpostiosoitetta, vuokraajan tunnusta tai tilauksen tunnusta. Oppija voi hakea sen sisäänkirjautumisen jälkeen komennolla `az ad signed-in-user show --query id -o tsv`. Kopioi projektin täydellinen Azure- **resurssitunnus** (, joka päättyy merkkijonoon `/accounts/<account>/projects/<project>`) portaalin ominaisuuksissa; se **ei** ole HTTPS-päätepiste.
 
 ```azurecli
 az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
 ```
 
-Tämä on vakaa roolitunnus, jota suositellaan ohjeessa [Microsoft Learn: Foundryn roolipohjainen käyttöoikeuksien hallinta](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry). Uuden roolimäärittelyn voimaantuloa voi joutua odottamaan muutaman minuutin.
+Tämä on vakaa roolitunnus, jota suositellaan ohjeessa [Microsoft Learn: roolipohjainen käyttöoikeuksien hallinta Foundryssa](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry). Uuden määrityksen voimaantulo voi kestää muutaman minuutin.
 
-### Vaihe 4: Luo `.env` tiedosto
+### Vaihe 4: Luo `.env` tiedostosi
 
 Kopioi esimerkkitiedosto:
 
@@ -215,10 +215,10 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 | Muuttuja | Mistä se löytyy |
 |----------|-----------------|
 | `AZURE_AI_PROJECT_ENDPOINT` | Foundry-portaali → projektisi → **Yleiskatsaus** -sivu |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry-portaali → **Koosta** → **Mallit** → käyttöön ottamasi mallin käyttöönoton nimi |
-| `AZURE_TENANT_ID` (valinnainen) | Aseta vaiheessa 3 saatu vuokraajan tunnus, jotta tunnuspyynnöt kohdistuvat projektin hakemistoon. Jätä tyhjäksi, jos haluat käyttää aktiivista CLI-hakemistoa. |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry-portaali → **Rakenna** → **Mallit** → käyttöönotetun mallisi käyttöönoton nimi |
+| `AZURE_TENANT_ID` (valinnainen) | Aseta vaiheessa 3 saatuun vuokraajan tunnukseen, jotta tunnuspyynnöt kohdistetaan projektin hakemistoon. Jätä määrittämättä, jos haluat käyttää aktiivista CLI-hakemistoa. |
 
-Useimmille oppitunneille tässä kaikki! Muistikirjat todentavat automaattisesti `az login` istunnon kautta.
+Useimpien oppituntien käyttöönotto on nyt valmis! Muistikirjat todentautuvat automaattisesti `az login` istunnon kautta.
 
 ### Vaihe 5: Asenna Python-riippuvuudet
 
@@ -226,20 +226,20 @@ Useimmille oppitunneille tässä kaikki! Muistikirjat todentavat automaattisesti
 pip install -r requirements.txt
 ```
 
-Suorita tämä aiemmin luomassasi virtuaaliympäristössä ja valitse sitten kyseinen ympäristö muistikirjan Jupyter-kerneliksi.
+Suorita tämä aiemmin luomassasi virtuaaliympäristössä ja valitse sitten kyseinen ympäristö muistikirjan Jupyter-ytimeksi.
 
-### Tarkista käyttöönotto
+### Varmista käyttöönotto
 
-- [ ] Suorita `az account show` kernelin ympäristössä. Tarkista, että `tenantId` ja tilaus `id` vastaavat Azure-portaalissa Foundry-projektille näkyvää hakemistoa ja tilausta.
-- [ ] Suorita `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`. Aikaleima tarkoittaa, että Entra myönsi Foundry-tunnuksen; kysely ei tulosta itse tunnusta. Tämä ei **testaa** projektin käyttöoikeuksia.
-- [ ] Avaa kyseisen tilauksen Foundry-resurssi ja projekti. Vertaa niiden **Yleiskatsaus → Projektin päätepiste** -arvoa tiedostossa olevaan arvoon `AZURE_AI_PROJECT_ENDPOINT` omassa `.env`-tiedostossasi; tarkista myös tilin isäntänimi ja `/api/projects/<project-name>`. Tarkista käyttöönoton nimi samasta projektista. Pelkkä URL-osoite ei kerro tilausta tai vuokraajaa.
-- [ ] Kun olet tehnyt `az login`, `az account set` - tai `.env` muokkauksen, käynnistä Jupyter-kernel uudelleen ja suorita sitten muistikirja ensimmäisestä solusta alkaen. Esitarkistukset tarkistavat asetukset ja tunnuksen hankinnan; ensimmäinen agentin suoritus testaa palvelun käyttöoikeuden. Älä jaa tunnuksia tai suojaamattomia tilitietoja, kun pyydät apua.
+- [ ] Suorita `az account show` ytimen ympäristössä. Tarkista `tenantId` ja tilaus `id` Azure-portaalissa näkyvän Foundry-projektin hakemistoa ja tilausta vasten.
+- [ ] Suorita `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`. Aikaleima tarkoittaa, että Entra myönsi Foundry-tunnuksen; kysely välttää itse tunnuksen tulostamisen. Tämä ei **testaa** projektin käyttöoikeuksia.
+- [ ] Avaa kyseisen tilauksen Foundry-resurssi ja projekti. Vertaa sen **Yleiskatsaus → Projektin päätepiste** arvoa muuttujaan `AZURE_AI_PROJECT_ENDPOINT` tiedostossasi `.env`, mukaan lukien tilin isäntänimi ja `/api/projects/<project-name>`. Tarkista käyttöönoton nimi samasta projektista. Pelkkä URL-osoite ei yksilöi tilausta tai vuokraajaa.
+- [ ] Kun olet tehnyt `az login`, `az account set` tai `.env` muokkauksen, käynnistä Jupyter-ydin uudelleen ja suorita sitten muistikirja ensimmäisestä solusta alkaen. Esitarkistukset varmistavat määritykset ja tunnuksen saamisen; ensimmäinen agentin suoritus tarkistaa palvelun käyttöoikeuden. Älä jaa tunnuksia tai muokkaamattomia tilitulosteita apua pyytäessäsi.
 
 ## Valinnainen käyttöönotto: Foundry IQ (Azure AI Search; oppitunnit 5 ja 16)
 
-Oppitunneilla 5 ja 16 käytetään oletusarvoisesti **muistissa olevaa tietämyskantaa** . Oppitunti 5 ei ota yhteyttä Search-palveluun. Oppitunti 16 käyttää olemassa olevaa indeksiä vain, jos **molemmat** `AZURE_SEARCH_SERVICE_ENDPOINT` ja `AZURE_SEARCH_API_KEY` on asetettu. Se tekee indeksiin vain kyselyitä, joten käytä **kyselyavainta**, älä järjestelmänvalvojan avainta. Katso [oppitunnin 16 edellytykset](../16-deploying-scalable-agents/README.md#prerequisites) indeksin kenttiä varten.
+Oppitunneilla 5 ja 16 käytetään oletusarvoisesti **muistissa olevaa tietämyskanta** . Oppitunti 5 ei ota koskaan yhteyttä Search-palveluun. Oppitunti 16 käyttää olemassa olevaa indeksiä vain, kun **molemmat** `AZURE_SEARCH_SERVICE_ENDPOINT` ja `AZURE_SEARCH_API_KEY` on määritetty. Se tekee indeksiin vain kyselyjä, joten käytä **kyselyavainta**, älä järjestelmänvalvojan avainta. Katso [oppitunnin 16 edellytykset](../16-deploying-scalable-agents/README.md#prerequisites) indeksin kenttien osalta.
 
-Alla olevat RBAC-vaiheet koskevat erillistä indeksinluontiohjetta ja omaa koodiasi. Ohita ne oppituntien muistikirjoissa; ne eivät ota käyttöön avaimetonta Searchia oppitunnilla 16.
+Alla olevat RBAC-vaiheet koskevat erillistä indeksin luontiohjetta ja omaa koodiasi. Ohita ne oppituntien muistikirjoissa; ne eivät ota käyttöön avaimetonta Search-toimintoa oppitunnilla 16.
 
 1. **Ota roolipohjainen käyttöoikeuksien hallinta käyttöön** Search-palvelussasi:
 
@@ -247,7 +247,7 @@ Alla olevat RBAC-vaiheet koskevat erillistä indeksinluontiohjetta ja omaa koodi
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     ```
 
-2. **Määritä itsellesi tarvittavat roolit** (indeksien luomiseen/indeksien lataamiseen ja kyselyiden tekemiseen):
+2. **Määritä itsellesi tarvittavat roolit** (luomista/indeksien lataamista ja kyselyjen tekemistä varten):
 
     ```bash
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
@@ -258,62 +258,62 @@ Alla olevat RBAC-vaiheet koskevat erillistä indeksinluontiohjetta ja omaa koodi
 
 | Muuttuja | Mistä se löytyy |
 |----------|-----------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure-portaali → oma **Azure AI Search** -resurssi → **Yleiskatsaus** → URL-osoite |
-| `AZURE_SEARCH_API_KEY` | Valinnaista oppitunnin 16 integrointia varten: Azure-portaali → Search-palvelusi → **Asetukset** → **Avaimet** → **Kyselyavainten hallinta** |
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure-portaali → **Azure AI Search** resurssisi → **Yleiskatsaus** → URL-osoite |
+| `AZURE_SEARCH_API_KEY` | Valinnaista oppitunnin 16 integrointia varten: Azure-portaali → Search-palvelusi → **Asetukset** → **Avaimet** → **Hallitse kyselyavaimia** |
 
-> **Miksi käyttää avaimetonta yhteyttä?** Järjestelmänvalvojan avaimet antavat täydet kirjoitusoikeudet Search-palveluun, ja ne voivat vuotaa `.env` tiedostojen kautta. RBAC:n kanssa käytetään sen sijaan `az login` identiteettiäsi — samaa avaimetonta Entra ID -käytäntöä, jota kurssin muistikirjat käyttävät (käyttäen `AzureCliCredential` / `DefaultAzureCredential`). Katso [Yhdistä Azure AI Searchiin roolien avulla](https://learn.microsoft.com/azure/search/search-security-rbac).
+> **Miksi käyttää avaimetonta todennusta?** Järjestelmänvalvojan avaimet antavat täydet kirjoitusoikeudet Search-palveluusi ja voivat vuotaa `.env` tiedostojen kautta. RBAC:n avulla käytetään sen sijaan `az login` identiteettiäsi — samaa avaimetonta Entra ID -mallia, jota kurssin muistikirjat käyttävät (käyttäen `AzureCliCredential` / `DefaultAzureCredential`). Katso [Yhdistä Azure AI Searchiin rooleja käyttämällä](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-Katso [Azure AI Searchin käyttöönotto-oppaasta](./AzureSearch.md) Python- ja .NET-esimerkit indeksien täydelliseen luomiseen.
+Katso [Azure AI Searchin käyttöönotto-oppaasta](./AzureSearch.md) Python- ja .NET-esimerkit indeksien täydellistä luontia varten.
 
-## Lisäasetukset muistikirjoille, jotka kutsuvat Azure OpenAI -palvelua suoraan
+## Muistikirjojen lisäkäyttöönotto Azure OpenAI -suorakutsuja varten
 
-Oppitunnin 2 Azure OpenAI -variantti ja oppitunnin 6 järjestelmäviestimuistikirja kutsuvat **Azure OpenAI** -palvelua suoraan sen sijaan, että ne käyttäisivät Foundry-projektia. Aseta seuraavat muuttujat vain niitä käyttäville esimerkeille; niitä ei tarvita muuttujalle `*-python-agent-framework.ipynb`.
+Oppitunnin 2 Azure OpenAI -versio ja oppitunnin 6 järjestelmäviestimuistikirja kutsuvat **Azure OpenAIta** suoraan Foundry-projektin sijaan. Aseta seuraavat muuttujat vain niitä käyttäville esimerkeille; niitä ei tarvita `*-python-agent-framework.ipynb`.
 
-| Muuttuja | Mistä löydät sen |
+| Muuttuja | Mistä sen löytää |
 |----------|-----------------|
-| `AZURE_OPENAI_ENDPOINT` | Azure-portaali → oma **Azure OpenAI** -resurssi → **Keys and Endpoint** → Endpoint (esim. `https://<your-resource>.openai.azure.com`) |
-| `AZURE_OPENAI_DEPLOYMENT` | käyttöön otetun mallisi nimi (esim. `gpt-5-mini`), joka tukee Responses APIa |
-| `AZURE_OPENAI_API_KEY` | Valinnainen — vain jos käytät avainpohjaista todennusta muuttujan `az login` / Entra ID sijaan |
+| `AZURE_OPENAI_ENDPOINT` | Azure-portaali → **Azure OpenAI** -resurssi → **Avaimet ja päätepiste** → Päätepiste (esim. `https://<your-resource>.openai.azure.com`) |
+| `AZURE_OPENAI_DEPLOYMENT` | Käyttöönotetun mallin nimi (esim. `gpt-5-mini`) joka tukee Responses APIa |
+| `AZURE_OPENAI_API_KEY` | Valinnainen — vain jos käytät avainpohjaista todennusta `az login` / Entra ID:n |
 
-> Responses API käyttää vakaata `/openai/v1/`-päätepistettä, joten muuttujaa `api-version` ei tarvita. Kirjaudu sisään muuttujalla `az login` käyttääksesi avaimetonta Entra ID -todennusta.
+> Responses API käyttää vakaata `/openai/v1/` päätepistettä, joten `api-version` ei tarvita. Kirjaudu sisään käyttämällä `az login` avaimetonta Entra ID -todennusta.
 
 ## Vaihtoehtoinen palveluntarjoaja: MiniMax (OpenAI-yhteensopiva)
 
-[MiniMax](https://platform.minimaxi.com/) tarjoaa suurikontekstisia malleja (jopa 204K tokenia) OpenAI-yhteensopivan API:n kautta. Microsoft Agent Frameworkin `OpenAIChatClient` toimii minkä tahansa OpenAI-yhteensopivan päätepisteen kanssa, joten voit käyttää MiniMaxia suoraan vaihtoehtona oppitunneilla, joilla käytetään muuttujaa `OpenAIChatClient`.
+[MiniMax](https://platform.minimaxi.com/) tarjoaa suuren konteksti-ikkunan malleja (jopa 204 000 tokeniin asti) OpenAI-yhteensopivan API:n kautta. Koska Microsoft Agent Frameworkin `OpenAIChatClient` toimii minkä tahansa OpenAI-yhteensopivan päätepisteen kanssa, MiniMaxia voi käyttää suoraan vaihtoehtona oppitunneilla, joilla käytetään `OpenAIChatClient`.
 
-Lisää nämä muuttujat `.env`-tiedostoosi:
+Lisää nämä muuttujat tiedostoosi `.env` :
 
-| Muuttuja | Mistä löydät sen |
+| Muuttuja | Mistä sen löytää |
 |----------|-----------------|
-| `MINIMAX_API_KEY` | [MiniMax Platform](https://platform.minimaxi.com/) → API Keys |
-| `MINIMAX_BASE_URL` | Käytä arvoa `https://api.minimax.io/v1` (oletusarvo) |
+| `MINIMAX_API_KEY` | [MiniMax-alusta](https://platform.minimaxi.com/) → API-avaimet |
+| `MINIMAX_BASE_URL` | Käytä `https://api.minimax.io/v1` (oletusarvoa) |
 | `MINIMAX_MODEL_ID` | Käytettävän mallin nimi (esim. `MiniMax-M3`) |
 
-**Esimerkkimalleja**: `MiniMax-M3` (suositus), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (nopeammat vastaukset). Mallien nimet ja saatavuus voivat muuttua ajan myötä, ja tietyn mallin käyttöoikeus voi riippua tilistäsi.
+**Esimerkkimalleja**: `MiniMax-M3` (suositeltu), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (nopeampia vastauksia). Mallien nimet ja saatavuus voivat muuttua ajan myötä, ja tietyn mallin käyttöoikeus voi riippua tilistäsi.
 
-Muuttujaa `OpenAIChatClient` käyttävät koodiesimerkit (esim. oppitunnin 14 hotellivaraustyönkulku) tunnistavat MiniMax-määrityksesi ja käyttävät sitä automaattisesti, kun `MINIMAX_API_KEY` on asetettu.
+Koodiesimerkit, joissa käytetään `OpenAIChatClient` (esim. oppitunnin 14 hotellivaraustyönkulku) tunnistavat MiniMax-määrityksesi automaattisesti ja käyttävät sitä, kun `MINIMAX_API_KEY` on asetettu.
 
 ## Vaihtoehtoinen palveluntarjoaja: Novita AI (OpenAI-yhteensopiva)
 
-[Novita AI](https://novita.ai/llm-api) tarjoaa OpenAI-yhteensopivan API:n avoimen lähdekoodin ja huipputason LLM-malleille (DeepSeek, Llama, Qwen ja muita). Microsoft Agent Frameworkin `OpenAIChatClient` toimii minkä tahansa OpenAI-yhteensopivan päätepisteen kanssa, joten voit käyttää Novita AI:ta suoraan vaihtoehtona Azure OpenAI- tai OpenAI-palvelulle.
+[Novita AI](https://novita.ai/llm-api) tarjoaa OpenAI-yhteensopivan API:n avoimen lähdekoodin ja huipputason kielimalleille (DeepSeek, Llama, Qwen ja muita). Koska Microsoft Agent Frameworkin `OpenAIChatClient` toimii minkä tahansa OpenAI-yhteensopivan päätepisteen kanssa, Novita AI:ta voi käyttää suoraan Azure OpenAI:n tai OpenAI:n vaihtoehtona.
 
-Lisää nämä muuttujat `.env`-tiedostoosi:
+Lisää nämä muuttujat tiedostoosi `.env` :
 
-| Muuttuja | Mistä löydät sen |
+| Muuttuja | Mistä sen löytää |
 |----------|-----------------|
-| `NOVITA_API_KEY` | [Novita AI Dashboard](https://novita.ai/settings/key-management) → API Keys |
-| `NOVITA_BASE_URL` | Käytä arvoa `https://api.novita.ai/openai/v1` (oletusarvo) |
+| `NOVITA_API_KEY` | [Novita AI -hallintapaneeli](https://novita.ai/settings/key-management) → API-avaimet |
+| `NOVITA_BASE_URL` | Käytä `https://api.novita.ai/openai/v1` (oletusarvoa) |
 | `NOVITA_MODEL_ID` | Käytettävän mallin nimi (esim. `moonshotai/kimi-k3`) |
 
-**Esimerkkimalleja**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI isännöi myös monia muita avoimen lähdekoodin malliperheitä (Llama, Qwen, GLM ja muita) — tarkista [Novita AI:n mallikirjastosta](https://novita.ai/llm-api) ajantasainen luettelo saatavilla olevista malleista ja niiden mallitunnuksista.
+**Esimerkkimalleja**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI tarjoaa myös monia muita avoimen lähdekoodin malliperheitä (Llama, Qwen, GLM ja muita) — katso [Novita AI:n mallikirjastosta](https://novita.ai/llm-api) ajantasainen luettelo saatavilla olevista malleista ja niiden tunnuksista.
 
-Nykyiset esimerkit eivät käytä `NOVITA_*`-muuttujia automaattisesti. Jos haluat käyttää Novita AI:ta, välitä nämä arvot eksplisiittisesti luodessasi `OpenAIChatClient`-oliota suoritettavassa esimerkissä.
+Nykyiset esimerkit eivät käytä automaattisesti `NOVITA_*` muuttujia. Jos haluat käyttää Novita AI:ta, välitä nämä arvot eksplisiittisesti luodessasi `OpenAIChatClient` käynnissä olevan esimerkin yhteydessä.
 
-## Vaihtoehtoinen palveluntarjoaja: Foundry Local (mallien suorittaminen laitteella)
+## Vaihtoehtoinen palveluntarjoaja: Foundry Local (Suorita malleja laitteellasi)
 
-[Foundry Local](https://foundrylocal.ai) on kevyt suoritusympäristö, joka lataa, hallinnoi ja tarjoaa kielimalleja **kokonaan omalla koneellasi** OpenAI-yhteensopivan API:n kautta — pilvipalvelua ei tarvita.
+[Foundry Local](https://foundrylocal.ai) on kevyt suoritusympäristö, joka lataa, hallinnoi ja tarjoaa kielimalleja **kokonaan omalla tietokoneellasi** OpenAI-yhteensopivan API:n kautta — pilvipalvelua ei tarvita.
 
-Microsoft Agent Frameworkin `OpenAIChatClient` toimii minkä tahansa OpenAI-yhteensopivan päätepisteen kanssa, joten Foundry Local on Azure OpenAI -palvelun suoraan käytettävä paikallinen vaihtoehto.
+Koska Microsoft Agent Frameworkin `OpenAIChatClient` toimii minkä tahansa OpenAI-yhteensopivan päätepisteen kanssa, Foundry Local on paikallinen suora vaihtoehto Azure OpenAI:lle.
 
 **1. Asenna Foundry Local**
 
@@ -325,20 +325,20 @@ winget install Microsoft.FoundryLocal
 brew install foundrylocal
 ```
 
-**2. Lataa ja suorita malli** (tämä käynnistää myös paikallisen palvelun):
+**2. Lataa malli ja suorita se** (tämä käynnistää myös paikallisen palvelun):
 
 ```bash
 foundry model list          # see available models
 foundry model run phi-4-mini
 ```
 
-**3. Asenna Python SDK**, jota käytetään mallin lataamiseen ja paikallisen päätepisteen käynnistämiseen:
+**3. Asenna Python SDK** jota käytetään mallin lataamiseen ja paikallisen päätepisteen käynnistämiseen:
 
 ```bash
 pip install "foundry-local-sdk>=2.0.1,<3"
 ```
 
-**4. Osoita Microsoft Agent Framework paikalliseen malliisi:**
+**4. Määritä Microsoft Agent Framework käyttämään paikallista malliasi:**
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -366,37 +366,37 @@ agent = chat_client.as_agent(
 )
 ```
 
-> **Huomautus:** Foundry Local tarjoaa OpenAI-yhteensopivan **Chat Completions** -päätepisteen. Käytä sitä paikalliseen kehitykseen ja offline-tilanteissa. Jos haluat käyttää kaikkia **Responses API** -ominaisuuksia (tilalliset keskustelut jne.), käytä Azure OpenAI -palvelua tai Microsoft Foundry -projektia.
+> **Huomautus:** Foundry Local tarjoaa OpenAI-yhteensopivan **Chat Completions** -päätepisteen. Käytä sitä paikalliseen kehitykseen ja offline-tilanteisiin. Jos haluat käyttää kaikkia **Responses API:n** ominaisuuksia (kuten tilallisia keskusteluja), käytä Azure OpenAIta tai Microsoft Foundry -projektia.
 
-## Oppitunnin 8 lisäasetukset (Bing-pohjustustyönkulku)
+## Oppitunnin 8 lisäasetukset (Bing-tietojenhaku-työnkulku)
 
-Oppitunnin 8 ehdollisessa työnkulkuesimerkissä käytetään **Grounding with Bing Search** -toimintoa. Se edellyttää erillistä maksullista Bing-resurssia, joka on yhdistetty Foundry-projektiisi, sekä työkalua tukevan mallin käyttöönottoa. Pyydä projektin järjestelmänvalvojaa määrittämään resurssi ja yhdistämään se; muistikirjojen päivittäiseen käyttöön riittää lupa käyttää olemassa olevaa projektin yhteyttä. Katso ajantasaiset määritysohjeet kohdasta [Grounding agents with Bing Search tools](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools).
+Oppitunnin 8 ehdollisessa työnkulkuesimerkissä käytetään **Bing-haun tietojenhakua**. Se edellyttää erillistä maksullista Bing-resurssia, joka on yhdistetty Foundry-projektiisi, sekä työkalua tukevaa mallin käyttöönottoa. Pyydä projektin järjestelmänvalvojaa ottamaan resurssi käyttöön ja yhdistämään se; muistikirjoja päivittäin käyttävät tarvitsevat vain oikeuden käyttää olemassa olevaa projektin yhteyttä. Katso ohjeet kohdasta [Bing-hakutyökaluja käyttävät tietojenhakuagentit](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) ajantasaiset määritysohjeet.
 
-Aseta tämä muuttuja tiedostossa `.env`, jos aiot suorittaa esimerkin:
+Aseta tämä muuttuja tiedostossa `.env` jos aiot suorittaa esimerkin:
 
-| Muuttuja | Mistä löydät sen |
+| Muuttuja | Mistä sen löytää |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | Avaa Foundry-projektissasi **Connections**, valitse Bing Search -yhteys ja kopioi sen koko projektin yhteystunnus. Katso [Bing Searchin määritysopas](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
+| `BING_CONNECTION_ID` | Avaa Foundry-projektissasi **Yhteydet**, valitse Bing Search -yhteys ja kopioi sen koko projektin yhteystunnus. Katso [Bing Searchin määritysoppaasta](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
 
 ## Vianmääritys
 
-### ”Todennus vuokraajaa vastaan epäonnistui” tai AADSTS-virheet
+### ”Todennus vuokraajaa vasten epäonnistui” tai AADSTS-virheet
 
-Tarkista projektin hakemisto ja suorita sitten `az login --tenant "<tenant-id>"` ja valitse sen tilaus uudelleen. Jos asetat muuttujan `AZURE_TENANT_ID`, sen arvon on vastattava tätä. Suorita kaikki vuorovaikutteiset MFA- tai suostumuskehotteet loppuun. Jos virhe jatkuu, selvitä sen syy täsmällisen AADSTS-koodin perusteella; uuden hakemiston luominen ei anna käyttöoikeutta olemassa olevaan projektiin.
+Tarkista projektin hakemisto ja suorita sitten `az login --tenant "<tenant-id>"` ja valitse sen tilaus uudelleen. Jos asetat `AZURE_TENANT_ID`, sen on vastattava. Suorita mahdolliset vuorovaikutteiset MFA- tai suostumuskehotteet. Jos virhe jatkuu, selvitä syy käyttämällä täsmällistä AADSTS-koodia; uuden hakemiston luominen ei anna käyttöoikeutta olemassa olevaan projektiin.
 
-### 401- tai 403 PermissionDenied
+### 401- tai 403-käyttöoikeusvirhe
 
-**401** tarkoittaa yleensä, ettei palvelu hyväksynyt tunnusta: tarkista kirjautuminen, vuokraaja, projektin päätepiste ja tunnuksen kohde kohdasta [Tarkista määritykset](#verify-your-setup). Onnistuneen tunnuksen hankkimisen jälkeen saatu **403** tarkoittaa yleensä, ettei kirjautuneella pääkäyttäjällä ole kyseisessä projektissa **Foundry User** -roolia. Tarkista ennen uutta yritystä voimassa oleva määritys, laajuus ja määrityksen voimaantuloon kuluva aika. Azure OpenAI -mallin suora kutsu onnistuneesti ei todista, että sinulla on käyttöoikeus Foundry Agent Serviceen.
+401 **401** tarkoittaa yleensä, ettei palvelu hyväksynyt tunnusta: tarkista kirjautuminen, vuokraaja, projektin päätepiste ja tunnuksen yleisö kohdassa [Tarkista määrityksesi](#verify-your-setup). **403** 403 **Foundry User -roolia** kyseisessä projektissa. Tarkista tehokas roolimäärittely, laajuus ja määrityksen voimaantuloon kuluva aika ennen uutta yritystä. Onnistunut suora Azure OpenAI -mallikutsu ei todista, että sinulla on pääsy Foundry Agent Serviceen.
 
 ### Pääte toimii, mutta muistikirja ei
 
-Valitse VS Codessa **Select Kernel** ja valitse Python-ympäristö, johon asensit muuttujan `requirements.txt`. Tarkista muistikirjasta `import sys; print(sys.executable)`, jos olet epävarma. Paikallisella päätteellä, etäytimellä ja Codespacella voi kullakin olla eri CLI-istunto. Kirjaudu sisään ytimen suoritusympäristössä, tarkista, etteivät vanhentuneet komentotulkin muuttujat ohita muuttujaa `.env`, käynnistä ydin uudelleen ja suorita muistikirja uudelleen ensimmäisestä solusta alkaen. VS Coden Azure-tili voi olla eri kuin muuttuja `az account show`; nämä muistikirjat käyttävät tarkoituksella jälkimmäistä.
+Käytä VS Codessa toimintoa **Valitse ydin** valitaksesi Python-ympäristön, johon asensit `requirements.txt`. Jos et ole varma, tarkista `import sys; print(sys.executable)` muistikirjasta. Paikallisessa päätteessä, etäytimessä ja Codespacessa voi kussakin olla eri CLI-istunto. Kirjaudu sisään ytimen suoritusympäristössä, tarkista, etteivät vanhentuneet komentotulkin muuttujat ohita arvoa `.env`, käynnistä ydin uudelleen ja suorita solut uudelleen ensimmäisestä alkaen. VS Coden Azure-tili voi olla eri kuin `az account show`; nämä muistikirjat käyttävät tarkoituksella jälkimmäistä.
 
-Jos toisessa esimerkissä käytetään muuttujaa `DefaultAzureCredential`, [sen tunnistetietojen ketju](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) voi valita ympäristössä määritetyn palvelun pään, hallitun identiteetin tai välimuistiin tallennetun VS Code -identiteetin CLI:n sijaan. Tarkista, millä identiteetillä on projektin rooli. Paikallisessa CLI-pohjaisessa harjoituksessa käytä muuttujaa `AzureCliCredential` sen sijaan, että antaisit käyttöoikeuksia väärälle identiteetille.
+Jos toisessa esimerkissä käytetään `DefaultAzureCredential`, [sen tunnistetietojen ketju](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) voi valita CLI:tä ennen ympäristössä määritettyä palvelupääkäyttäjää, hallittua identiteettiä tai välimuistissa olevaa VS Code -identiteettiä. Tarkista, millä identiteetillä on projektin rooli. Paikallista CLI-pohjaista harjoitusta varten käytä `AzureCliCredential` sen sijaan, että antaisit käyttöoikeuksia väärälle identiteetille.
 
-### Kirjautumisikkuna ei toimi Windowsissa tai ei avaudu etäympäristössä
+### Kirjautumisikkuna ei toimi Windowsissa tai sitä ei voi avata etänä
 
-Jos saat Windows Web Account Manager (WAM) -virheen, kokeile selaimella kirjautumista: suorita `az config set core.enable_broker_on_windows=false` ja sitten `az login --tenant "<tenant-id>"`. Palauta WAM asettamalla valinnaksi `true`. Jos käytät Codespacesia, SSH:ta tai muuta selainetonta ympäristöä, suorita `az login --tenant "<tenant-id>" --use-device-code` **etäpäätteessä** ja noudata sen ohjeita. Katso [vuorovaikutteinen Azure CLI -kirjautuminen](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
+Jos Windows Web Account Managerin (WAM) kanssa ilmenee virhe, kokeile selaimella kirjautumista: suorita `az config set core.enable_broker_on_windows=false`ja sitten `az login --tenant "<tenant-id>"`. Palauta asetus arvoon `true` WAM:n ottamiseksi uudelleen käyttöön. Codespacesissa, SSH:ssa tai muussa ympäristössä, jossa ei ole selainta, suorita `az login --tenant "<tenant-id>" --use-device-code` **etäpäätteessä** ja noudata sen ohjeita. Katso [Azure CLI:n vuorovaikutteinen kirjautuminen](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
 
 ### SSL-varmenteen vahvistusvirheet macOS:ssä
 
@@ -408,35 +408,35 @@ ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verif
 
 Tämä on tunnettu Python-ongelma macOS:ssä: järjestelmän SSL-varmenteita ei luoteta automaattisesti. Kokeile seuraavia ratkaisuja annetussa järjestyksessä:
 
-**Vaihtoehto 1: Suorita Pythonin varmenteiden asennuskomentosarja (suositus)**
+**Vaihtoehto 1: Suorita Pythonin Install Certificates -komentosarja (suositeltu)**
 
 ```bash
 # Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**Vaihtoehto 2: Asenna ja käytä muuttujaa `truststore`**
+**Vaihtoehto 2: Asenna ja käytä `truststore`**
 
 ```bash
 pip install truststore
 ```
 
-Lisää sitten seuraava muistikirjasi tai komentosarjasi alkuun ennen verkkokutsujen tekemistä:
+Lisää sitten seuraava muistikirjan tai komentosarjan alkuun ennen verkkokutsujen tekemistä:
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## Jäikö jokin jumiin?
+## Jäikö jokin askarruttamaan?
 
-Jos tämän määrityksen suorittamisessa ilmenee ongelmia, liity <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> -palvelimeemme tai <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">luo ongelmaraportti</a>.
+Jos tämän määrityksen suorittamisessa ilmenee ongelmia, liity <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord -palvelimellemme</a> tai <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">ilmoita ongelmasta</a>.
 
 ## Seuraava oppitunti
 
-Nyt olet valmis suorittamaan tämän kurssin koodin. Hauskoja hetkiä tekoälyagenttien maailmaan tutustumisen parissa!
+Nyt voit suorittaa tämän kurssin koodin. Mukavia oppimishetkiä tekoälyagenttien maailmassa! 
 
-[Johdatus tekoälyagentteihin ja agenttien käyttötapauksiin](../01-intro-to-ai-agents/README.md)
+[Johdanto tekoälyagentteihin ja agenttien käyttötapauksiin](../01-intro-to-ai-agents/README.md)
 
 ---
 

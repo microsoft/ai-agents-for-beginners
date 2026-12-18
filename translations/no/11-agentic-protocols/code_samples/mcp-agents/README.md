@@ -1,48 +1,48 @@
-# Bygging av agent-til-agent-kommunikasjonssystemer med MCP
+# Bygging av kommunikasjonssystemer mellom agenter med MCP
 
-> Dette eksemplet bruker MCP Python SDK 2.3.0 for å demonstrere Streamable HTTP, framdriftsoppdateringer, innhenting av menneskelig input og et hendelseslager i minnet. Det lagrer ikke klientøkter på tvers av omstarter av prosessen. Sampling initiert av serveren brukes ikke; koble til en modelltilbyder direkte når serveren trenger modellgenerert innhold.
+> Dette eksemplet bruker MCP Python SDK 2.3.0 for å demonstrere Streamable HTTP, fremdriftsoppdateringer, menneskelig innhenting av input og et hendelseslager i minnet. Det lagrer ikke klientøkter på tvers av omstarter av prosessen. Serverinitiert sampling brukes ikke; koble til en modelltilbyder direkte når serveren trenger modellgenerert innhold.
 
-MCP tilbyr en standardisert måte for verter å koble seg til verktøy og data på. Dette eksemplet fokuserer på gjeldende SDK-mønstre for Streamable HTTP, framdriftsvarsler og innhenting av input. Se [migreringsveiledningen for MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x) for gjeldende veiledning om integrering med Agent Framework.
+MCP tilbyr en standard måte for verter å koble til verktøy og data på. Dette eksemplet fokuserer på aktuelle SDK-mønstre for Streamable HTTP, fremdriftsvarsler og innhenting av input. Du finner gjeldende veiledning om integrasjon med Agent Framework i [migreringsveiledningen for MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-Den frittstående klienten bruker `ClientSession` for å demonstrere tilbakeringinger for framdrift og innhenting av input direkte på protokollnivå. Dette er separat fra å injisere en lavnivåøkt i et MCP-verktøy i Agent Framework; for MCP-verktøy som administreres av rammeverket, bruker du livssyklusen på høyt nivå i `mcp.Client` som beskrives i migreringsveiledningen.
+Den frittstående klienten bruker `ClientSession` for å demonstrere tilbakekall for fremdrift og innhenting av input direkte på protokollnivå. Dette er noe annet enn å injisere en lavnivåøkt i et MCP-verktøy i Agent Framework; for MCP-verktøy som administreres av rammeverket, bruker du den overordnede `mcp.Client` livssyklusen som beskrives i migreringsveiledningen.
 
-## Misforståelsen om agenter og verktøy
+## Agent-/verktøy-misforståelsen
 
-Etter hvert som flere utviklere utforsker verktøy med agentisk atferd (kjører over lengre tid, kan trenge mer input under kjøringen osv.), er en vanlig misforståelse at MCP primært er uegnet fordi tidlige eksempler på verktøyprimitivet fokuserte på enkle forespørsel-svar-mønstre.
+Etter hvert som flere utviklere utforsker verktøy med agentisk atferd (som kjører over lang tid, kan kreve ytterligere input under kjøringen osv.)er en vanlig misforståelse at MCP først og fremst er uegnet fordi tidlige eksempler på verktøyprimitivet fokuserte på enkle mønstre med forespørsel og svar.
 
 MCP-verktøy kan støtte langvarig agentatferd når verten og serveren implementerer de relevante protokollfunksjonene:
 
-- **Strømming og delvise resultater**: Framdriftsoppdateringer i sanntid under kjøring
-- **Avspilling av hendelser**: En server kan tilby et hendelseslager for støttede gjenopptakingsforløp; lageret i dette eksemplet er i minnet og er ikke varig.
-- **Varighet**: Vedvarende ressurser kan oppbevare oppgavetilstand på tvers av omstarter av serveren når de støttes av varig lagring.
-- **Flere turer**: Innhenting av input lar en server be om menneskelig input. For modellgenerert innhold ringer du en tilbyder direkte i stedet for å starte nye integrasjoner for sampling initiert av serveren.
+- **Strømming og delvise resultater**: Fremdriftsoppdateringer i sanntid under kjøring
+- **Hendelsesavspilling**: En server kan tilby et hendelseslager for støttede gjenopprettingsforløp etter frakobling; lageret i dette eksemplet er i minnet og er ikke varig.
+- **Varighet**: Vedvarende ressurser kan holde på oppgavetilstanden gjennom omstarter av serveren når de støttes av varig lagring.
+- **Flere samtalerunder**: Innhenting av input lar en server be om innspill fra mennesker. For modellgenerert innhold kan du kalle en tilbyder direkte i stedet for å starte nye integrasjoner for serverinitiert sampling.
 
-Disse funksjonene kan settes sammen for å muliggjøre komplekse agentiske applikasjoner og applikasjoner med flere agenter, alle distribuert på MCP-protokollen.
+Disse funksjonene kan kombineres for å muliggjøre komplekse agentiske applikasjoner og applikasjoner med flere agenter, alt distribuert via MCP-protokollen.
 
-Som referanse vil vi omtale en agent som et «verktøy» som er tilgjengelig på en MCP-server. Dette innebærer at det finnes en vertsapplikasjon som implementerer en MCP-klient, oppretter en økt med MCP-serveren og kan kalle agenten.
+For enkelhets skyld omtaler vi en agent som et «verktøy» som er tilgjengelig på en MCP-server. Dette innebærer at det finnes en vertsapp med en MCP-klient som oppretter en økt med MCP-serveren og kan kalle agenten.
 
 ## Hva gjør et MCP-verktøy «agentisk»?
 
-Før vi går inn på implementeringen, skal vi fastslå hvilke infrastrukturfunktioner som trengs for å støtte langvarige agenter.
+Før vi går inn på implementasjonen, skal vi fastslå hvilke infrastrukturegenskaper som trengs for å støtte agenter som kjører lenge.
 
-> Vi definerer en agent som en enhet som kan operere autonomt over lengre perioder, og som er i stand til å håndtere komplekse oppgaver som kan kreve flere samhandlinger eller justeringer basert på tilbakemeldinger i sanntid.
+> Vi definerer en agent som en enhet som kan operere autonomt over lengre tid og håndtere komplekse oppgaver som kan kreve flere samhandlinger eller justeringer basert på tilbakemeldinger i sanntid.
 
 ### 1. Strømming og delvise resultater
 
-Tradisjonelle forespørsel-svar-mønstre fungerer ikke for langvarige oppgaver. Agenter må kunne gi:
+Tradisjonelle mønstre med forespørsel og svar fungerer ikke for langvarige oppgaver. Agenter må kunne gi:
 
-- Framdriftsoppdateringer i sanntid
+- Fremdriftsoppdateringer i sanntid
 - Mellomliggende resultater
 
-**MCP-støtte**: Varsler om ressursoppdateringer muliggjør strømming av delvise resultater, men dette krever nøye utforming for å unngå konflikter med JSON-RPCs 1:1-modell for forespørsel/svar.
+**MCP-støtte**: Varsler om ressursoppdateringer gjør det mulig å strømme delvise resultater, men dette krever nøye utforming for å unngå konflikter med JSON-RPCs 1:1-modell for forespørsel/og svar.
 
 | Funksjon                    | Bruksområde                                                                                                                                                                       | MCP-støtte                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Framdriftsoppdateringer i sanntid | Brukeren ber om en migreringsoppgave for en kodebase. Agenten strømmer framdriften: «10 % – Analyserer avhengigheter... 25 % – Konverterer TypeScript-filer... 50 % – Oppdaterer importer...» | ✅ Framdriftsvarsler                                                                  |
-| Delvise resultater            | En oppgave som «Generer en bok», strømmer delvise resultater, f.eks. 1) Handlingsskisse, 2) Kapittelliste, 3) Hvert kapittel etter hvert som det fullføres. Verten kan undersøke, avbryte eller omdirigere på ethvert trinn. | ✅ Varsler kan «utvides» til å inkludere delvise resultater; se forslagene i PR 383, 776 |
+| Fremdriftsoppdateringer i sanntid | En bruker ber om en migreringsoppgave for en kodebase. Agenten strømmer fremdriften: «10 % – Analyserer avhengigheter... 25 % – Konverterer TypeScript-filer... 50 % – Oppdaterer importer...»          | ✅ Fremdriftsvarsler                                                                  |
+| Delvise resultater            | Oppgaven «Generer en bok» strømmer delvise resultater, for eksempel: 1) Handlingsforløp, 2) Kapittelliste, 3) Hvert kapittel etter hvert som det blir ferdig. Verten kan inspisere, avbryte eller endre retning når som helst. | ✅ Varsler kan «utvides» til å inkludere delvise resultater; se forslagene i PR 383 og 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 1:</strong> Dette diagrammet viser hvordan en MCP-agent strømmer framdriftsoppdateringer i sanntid og delvise resultater til vertsapplikasjonen under en langvarig oppgave, slik at brukeren kan følge kjøringen i sanntid.
+<strong>Figur 1:</strong> Diagrammet viser hvordan en MCP-agent strømmer fremdriftsoppdateringer og delvise resultater i sanntid til vertsappen under en langvarig oppgave, slik at brukeren kan følge kjøringen i sanntid.
 </div>
 
 ```mermaid
@@ -63,21 +63,21 @@ sequenceDiagram
     Host-->>User: Complete
 ```
 
-### 2. Gjenopptakbarhet
+### 2. Gjenopptakelse
 
-Agenter må håndtere nettverksavbrudd på en god måte:
+Agenter må håndtere nettverksavbrudd på en smidig måte:
 
-- Koble til på nytt etter at klienten har blitt frakoblet
-- Fortsette der de slapp (meldingslevering på nytt)
+- Koble til på nytt etter at (klienten) kobles fra
+- Fortsette der de slapp (ny levering av meldinger)
 
-**MCP-støtte**: Streamable HTTP kan spille av lagrede hendelser når serveren har et hendelseslager. `SimpleEventStore` i dette repositoriet er i minnet, så innholdet går tapt når serveren stopper. Klienteksemplene med SDK 2.x her dekker aktive tilkoblinger; de lagrer ikke klientøkt-ID-er eller gjenopptar en klientprosess etter en omstart.
+**MCP-støtte**: Streamable HTTP kan spille av lagrede hendelser på nytt når serveren tilbyr et hendelseslager. Lageret i dette repositoriet `SimpleEventStore` er i minnet, så innholdet går tapt når serveren stopper. Klienteksemplene for SDK 2.x her dekker aktive tilkoblinger; de lagrer ikke klientens økt-ID-er eller gjenopptar en klientprosess etter omstart.
 
 | Funksjon      | Bruksområde                                                                                                                                                   | MCP-støtte                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Avspilling av hendelser | En klient kobler til på nytt mens serveren fortsatt kjører, og ber om hendelser etter en lagret hendelses-ID. | ✅ Streamable HTTP kan spille av hendelser når et hendelseslager er konfigurert; dette eksemplet bruker lagring i minnet. |
+| Hendelsesavspilling | En klient kobler til på nytt mens serveren fortsatt kjører, og ber om hendelser etter en lagret hendelses-ID. | ✅ Streamable HTTP kan spille av hendelser på nytt når et hendelseslager er konfigurert; dette eksemplet bruker lagring i minnet. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 2:</strong> Dette diagrammet viser mønsteret for avspilling av hendelser på serversiden. Eksemplets lager i minnet overlever ikke en omstart av serveren, og klienten lagrer ikke økttilstand.
+<strong>Figur 2:</strong> Diagrammet viser mønsteret for hendelsesavspilling på serversiden. Lageret i minnet i eksemplet overlever ikke en omstart av serveren, og klienten lagrer ikke øktstatus.
 </div>
 
 ```mermaid
@@ -101,24 +101,24 @@ sequenceDiagram
 
 ### 3. Varighet
 
-Langvarige agenter trenger vedvarende tilstand:
+Agenter som kjører lenge, trenger vedvarende tilstand:
 
 - Resultater overlever omstarter av serveren
-- Status kan hentes utenfor det opprinnelige forløpet
-- Framdrift kan spores på tvers av økter
+- Status kan hentes utenom det vanlige forløpet
+- Fremdriftssporing på tvers av økter
 
-**MCP-støtte**: MCP støtter nå en returtype med ressurslenke for verktøykall. En mulig tilnærming i dag er å utforme et verktøy som oppretter en ressurs og umiddelbart returnerer en ressurslenke. Verktøyet kan fortsette å arbeide med oppgaven i bakgrunnen og oppdatere ressursen. Klienten kan på sin side velge å hente tilstanden til denne ressursen gjentatte ganger for å få delvise eller fullstendige resultater (basert på ressursoppdateringene serveren tilbyr), eller abonnere på ressursen for å få varsler om oppdateringer.
+**MCP-støtte**: MCP støtter nå returtypen Resource link for verktøykall. Et mulig mønster i dag er å utforme et verktøy som oppretter en ressurs og umiddelbart returnerer en ressurslenke. Verktøyet kan fortsette å håndtere oppgaven i bakgrunnen og oppdatere ressursen. Klienten kan på sin side velge å spørre etter ressursens tilstand for å hente delvise eller fullstendige resultater (basert på ressursoppdateringene serveren tilbyr) eller abonnere på ressursen for å få varsler om oppdateringer.
 
-En begrensning her er at gjentatt henting av ressurser eller abonnement på oppdateringer kan forbruke ressurser, med konsekvenser ved stor skala. Det finnes et åpent forslag fra fellesskapet (inkludert #992) som undersøker muligheten for å inkludere webhooks eller utløsere som serveren kan bruke til å varsle klienten/vertsapplikasjonen om oppdateringer.
+En begrensning er at avspørring av ressurser eller abonnement på oppdateringer kan bruke ressurser, med konsekvenser når løsningen skaleres. Det finnes et åpent forslag fra fellesskapet (som blant annet #992) utforsker muligheten for å inkludere webhooks eller utløsere som serveren kan kalle for å varsle klienten/vertsappen om oppdateringer.
 
 | Funksjon    | Bruksområde                                                                                                                                        | MCP-støtte                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Varighet | Serveren krasjer under en datamigreringsoppgave. Resultater og framdrift overlever omstarten, og klienten kan sjekke status og fortsette fra en vedvarende ressurs. | ✅ Ressurslenker med vedvarende lagring og statusvarsler |
+| Varighet | Serveren krasjer under en datamigreringsoppgave. Resultater og fremdrift overlever omstarten, og klienten kan sjekke status og fortsette fra en vedvarende ressurs. | ✅ Ressurslenker med vedvarende lagring og statusvarsler |
 
-I dag er et vanlig mønster å utforme et verktøy som oppretter en ressurs og umiddelbart returnerer en ressurslenke. Verktøyet kan arbeide med oppgaven i bakgrunnen, sende ressursvarsler som fungerer som framdriftsoppdateringer eller inneholder delvise resultater, og oppdatere innholdet i ressursen etter behov.
+Et vanlig mønster i dag er å utforme et verktøy som oppretter en ressurs og umiddelbart returnerer en ressurslenke. Verktøyet kan håndtere oppgaven i bakgrunnen, sende ressursvarsler som fungerer som fremdriftsoppdateringer eller inneholder delvise resultater, og oppdatere innholdet i ressursen etter behov.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 3:</strong> Dette diagrammet viser hvordan MCP-agenter bruker vedvarende ressurser og statusvarsler for å sikre at langvarige oppgaver overlever omstarter av serveren, slik at klienter kan sjekke framdriften og hente resultater også etter feil.
+<strong>Figur 3:</strong> Diagrammet viser hvordan MCP-agenter bruker vedvarende ressurser og statusvarsler for å sikre at langvarige oppgaver overlever omstarter av serveren. Dermed kan klienter kontrollere fremdriften og hente resultater også etter feil.
 </div>
 
 ```mermaid
@@ -147,18 +147,18 @@ sequenceDiagram
 
 Agenter trenger ofte mer input under kjøringen:
 
-- Avklaringer eller godkjenning fra mennesker
-- AI-assistanse ved komplekse beslutninger
+- Avklaring eller godkjenning fra et menneske
+- KI-hjelp til komplekse avgjørelser
 - Dynamisk justering av parametere
 
-**MCP-støtte**: Innhenting av input støtter menneskelig input. Migreringsveiledningen for Agent Framework fraråder nye integrasjoner for sampling initiert av serveren; kall modelltilbyderen direkte fra serveren når AI-generert innhold er nødvendig.
+**MCP-støtte**: Innhenting av input støtter innspill fra mennesker. Migreringsveiledningen for Agent Framework fraråder nye integrasjoner for serverinitiert sampling; kall modelltilbyderen direkte fra serveren når det trengs KI-generert innhold.
 
 | Funksjon                 | Bruksområde                                                                                                                                     | MCP-støtte                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | Samhandling over flere turer | En reisebestillingsagent ber brukeren bekrefte prisen før bestillingstransaksjonen fullføres. | ✅ Innhenting av input fra mennesker |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 4:</strong> Dette diagrammet viser hvordan en MCP-server kan be om input fra et menneske under kjøringen; modellkall er fortsatt applikasjonens/tilbyderens ansvar.
+<strong>Figur 4:</strong> Diagrammet viser hvordan en MCP-server kan be om innspill fra mennesker under kjøring; modellkall forblir et ansvar for applikasjonens/tilbyder.
 </div>
 
 ```mermaid
@@ -181,24 +181,24 @@ sequenceDiagram
 
 ## Implementering av langvarige agenter på MCP – kodeoversikt
 
-Dette eksemplet bruker MCP Python SDK 2.3.0 med Streamable HTTP. Det demonstrerer framdriftsvarsler og innhenting av input; serveren har også et hendelseslager i minnet for å illustrere avspilling av hendelser. Den interaktive klienten lagrer ikke økt-ID-er eller gjenopptar etter omstart av en prosess.
+Dette eksemplet bruker MCP Python SDK 2.3.0 med Streamable HTTP. Det demonstrerer fremdriftsvarsler og innhenting av input; serveren inneholder også et hendelseslager i minnet for å illustrere hendelsesavspilling. Den interaktive klienten lagrer ikke økt-ID-er eller gjenopptar etter omstart av en prosess.
 
-Konkret implementerer vi en server med to primære agentverktøy:
+Vi implementerer konkret en server med to primære agentverktøy:
 
-- **Reiseagent** - Simulerer en reisebestillingstjeneste med prisbekreftelse via innhenting av input
-- **Forskningsagent** - Simulerer en arbeidsflyt for forskning og opplyser at den ikke slår opp i kilder eller bruker en modell
+- **Reiseagent** – Simulerer en reisebestillingstjeneste med prisbekreftelse via innhenting av input
+- **Forskningsagent** – Simulerer en arbeidsflyt for forskning og opplyser at den ikke henter data fra kilder eller en modell
 
-Begge verktøyene demonstrerer framdriftsoppdateringer. Reiseverktøyet ber også om bekreftelse fra et menneske gjennom innhenting av input. Forskningsverktøyet unngår med hensikt sampling initiert av serveren; produksjonsservere bør kalle modelltilbyderen sin direkte.
+Begge verktøyene demonstrerer fremdriftsoppdateringer. Reiseverktøyet ber også om menneskelig bekreftelse gjennom innhenting av input. Forskningsverktøyet unngår bevisst serverinitiert sampling; produksjonsservere bør kalle modelltilbyderen sin direkte.
 
-### Sentrale implementeringskonsepter
+### Viktige implementeringskonsepter
 
-De følgende avsnittene viser agentimplementering på serversiden og håndtering på vertssiden for hver funksjon:
+De følgende delene viser implementering av agenten på serversiden og håndtering på klientsiden i verten for hver funksjon:
 
-#### Strømming og framdriftsoppdateringer – oppgavestatus i sanntid
+#### Strømming og fremdriftsoppdateringer – oppgavestatus i sanntid
 
-Strømming gjør det mulig for agenter å gi framdriftsoppdateringer i sanntid under langvarige oppgaver, slik at brukerne holdes orientert om oppgavestatus og mellomliggende resultater.
+Strømming gjør det mulig for agenter å gi fremdriftsoppdateringer i sanntid under langvarige oppgaver, slik at brukerne holdes orientert om oppgavestatus og mellomliggende resultater.
 
-**Serverimplementering (agenten sender framdriftsvarsler):**
+**Serverimplementering (agenten sender fremdriftsvarsler):**
 
 ```python
 # From server/server.py - Travel agent sending progress updates
@@ -207,7 +207,7 @@ for i, step in enumerate(steps):
     await anyio.sleep(2)  # Simulate work
 ```
 
-**Klientimplementering (verten mottar framdriftsoppdateringer):**
+**Klientimplementering (verten mottar fremdriftsoppdateringer):**
 
 ```python
 async def progress_callback(progress, total, message):
@@ -219,9 +219,9 @@ result = await session.call_tool(
 )
 ```
 
-#### Innhenting av input – be om input fra brukeren
+#### Innhenting av input – be om innspill fra brukeren
 
-Innhenting av input gjør det mulig for agenter å be om input fra brukeren under kjøringen. Dette er avgjørende for bekreftelser, avklaringer eller godkjenninger under langvarige oppgaver.
+Innhenting av input gjør det mulig for agenter å be om innspill fra brukeren under kjøringen. Dette er viktig for bekreftelser, avklaringer eller godkjenninger under langvarige oppgaver.
 
 **Serverimplementering (agenten ber om bekreftelse):**
 
@@ -240,7 +240,7 @@ elif elicit_result.action == "decline":
     booking_cancelled = True
 ```
 
-**Klientimplementering (verten oppgir en tilbakeringing for innhenting av input):**
+**Klientimplementering (verten tilbyr en tilbakeringingsfunksjon for innhenting av input):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -267,13 +267,13 @@ async with ClientSession(
 
 #### Modellkall
 
-Forskningsverktøyet i dette eksemplet er en protokolldemonstrasjon, ikke en AI-forsker: det simulerer framdrift og opplyser uttrykkelig at det ikke slo opp i kilder eller brukte en modell. Når en server trenger modellgenerert innhold, kaller den den konfigurerte tilbyderen sin direkte. Den gjeldende migreringsveiledningen for Agent Framework fraråder nye integrasjoner for MCP-sampling initiert av serveren.
+Forskningsverktøyet i dette eksemplet er en protokolldemonstrasjon, ikke en KI-forsker: Det simulerer fremdrift og opplyser uttrykkelig at det ikke hentet data fra kilder eller en modell. Når en server trenger modellgenerert innhold, kaller den den konfigurerte tilbyderen sin direkte. Den gjeldende migreringsveiledningen for Agent Framework fraråder nye integrasjoner for serverinitiert MCP-sampling.
 
-#### Avspilling av hendelser med et hendelseslager
+#### Hendelsesavspilling med et hendelseslager
 
-Serveren sender et `EventStore` til `MCPServer.streamable_http_app` slik at transporten kan spille av lagrede hendelser. `SimpleEventStore` er i minnet og varer bare så lenge serverprosessen kjører. SDK 2.x-klientene i dette eksemplet lagrer ikke økt-ID-er eller gjenopptar etter omstart av en klientprosess.
+Serveren sender et `EventStore` til `MCPServer.streamable_http_app` slik at transportlaget kan spille av lagrede hendelser på nytt. `SimpleEventStore` er i minnet og varer bare så lenge serverprosessen kjører. SDK 2.x-klientene i dette eksemplet lagrer ikke økt-ID-er eller gjenopptar etter omstart av en klientprosess.
 
-**Implementering av hendelseslager (serveren oppbevarer økttilstand):**
+**Implementering av hendelseslager (serveren holder på økttilstanden):**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
@@ -324,12 +324,12 @@ event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-Vertsapplikasjonen kan koble til på nytt og be om avspilling når den beholder den nødvendige transporttilstanden. Dette eksemplet implementerer med hensikt ikke vedvarende tilstand på klientsiden; produksjonsapplikasjoner bør bruke den gjeldende SDK-livssyklusen og et varig oppgavelager i stedet for å kopiere et eldre mønster med tokenfiler.
+Vertsappen kan koble til på nytt og be om avspilling hvis den beholder den nødvendige transporttilstanden. Dette eksemplet implementerer bevisst ikke lagring av tilstand på klientsiden; produksjonsapplikasjoner bør bruke den gjeldende SDK-livssyklusen og et varig oppgavelager i stedet for å kopiere et eldre mønster med tokenfiler.
 
 ### Kodeorganisering
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 5:</strong> Agent-systemarkitektur basert på MCP
+<strong>Figur 5:</strong> Arkitektur for et agentbasert system med MCP
 </div>
 
 ```mermaid
@@ -350,30 +350,30 @@ graph LR
 
 **Viktige filer:**
 
-- **`server/server.py`** - MCP-server med reisekontroll, simulert forskning, framdriftsoppdateringer og valgfri hendelseslagring
-- **`client/client.py`** - Interaktiv MCP SDK 2.x-klient med gjeldende API-er for Streamable HTTP, framdrift og innhenting av input
-- **`client/long_running_client.py`** - Demonstrasjon av framdriftsvarsler uten interaksjon
-- **`server/event_store.py`** - Implementeringer av hendelseslager i minnet og SQLite
+- **`server/server.py`** – MCP-server med reisebekreftelse, simulert forskning, fremdriftsoppdateringer og valgfri hendelseslagring
+- **`client/client.py`** – Interaktiv MCP SDK 2.x-klient med gjeldende API-er for Streamable HTTP, fremdrift og innhenting av input
+- **`client/long_running_client.py`** – Ikke-interaktiv demonstrasjon av fremdriftsvarsler
+- **`server/event_store.py`** – Implementasjoner av hendelseslager i minnet og med SQLite
 
-## Utvidelse til kommunikasjon mellom flere agenter på MCP
+## Utvidelse til kommunikasjon mellom flere agenter med MCP
 
-Implementeringen ovenfor kan utvides til systemer med flere agenter ved å forbedre vertsapplikasjonens intelligens og omfang:
+Implementasjonen ovenfor kan utvides til systemer med flere agenter ved å gjøre vertsappens intelligens og virkeområde større:
 
-- **Intelligent oppgavenedbryting**: Verten analyserer komplekse brukerforespørsler og deler dem opp i deloppgaver for ulike spesialiserte agenter
-- **Koordinering på tvers av servere**: Verten opprettholder tilkoblinger til flere MCP-servere, som hver tilbyr ulike agentfunksjoner
-- **Håndtering av oppgavetilstand**: Verten sporer framdrift på tvers av flere samtidige agentoppgaver og håndterer avhengigheter og rekkefølge
+- **Intelligent oppdeling av oppgaver**: Verten analyserer komplekse brukerforespørsler og deler dem opp i deloppgaver for ulike spesialiserte agenter
+- **Koordinering mellom flere servere**: Verten opprettholder tilkoblinger til flere MCP-servere, som hver tilbyr ulike agentfunksjoner
+- **Håndtering av oppgavetilstand**: Verten sporer fremdrift på tvers av flere samtidige agentoppgaver og håndterer avhengigheter og rekkefølge
 - **Robusthet og nye forsøk**: Verten håndterer feil, implementerer logikk for nye forsøk og omdirigerer oppgaver når agenter blir utilgjengelige
-- **Sammenstilling av resultater**: Verten kombinerer resultater fra flere agenter til sammenhengende sluttresultater
+- **Sammenstilling av resultater**: Verten kombinerer resultatene fra flere agenter til helhetlige sluttresultater
 
 Verten utvikler seg fra en enkel klient til en intelligent orkestrator som koordinerer distribuerte agentfunksjoner, samtidig som det samme MCP-protokollgrunnlaget beholdes.
 
 ## Konklusjon
 
-MCP-verktøy kan vise framdrift og be om input fra brukeren uten å overta vertens ansvar for modelltilbyderen. Gjør klient-/servertilstanden eksplisitt, og bruk varig lagring når en oppgave må overleve omstarter av prosesser.
+MCP-verktøy kan vise fremdrift og be om innspill fra brukeren uten å overta vertens ansvar for modelltilbyderen. Sørg for at tilstanden på klienten/og serveren er tydelig definert, og bruk varig lagring når en oppgave må overleve omstarter av prosesser.
 
 ## Kom i gang
 
-Klar til å bygge ditt eget agent2agent-system? Følg disse trinnene:
+Klar til å bygge ditt eget agent-til-agent-system? Følg disse trinnene:
 
 ### 1. Kjør demonstrasjonen
 
@@ -387,29 +387,29 @@ python -m client.client --url http://127.0.0.1:8006/mcp
 
 **Tilgjengelige kommandoer i interaktiv modus:**
 
-- `travel_agent` - Bestill reise med prisbekreftelse via innhenting av input
-- `research_agent` - Simuler en arbeidsflyt for forskning (ingen kilder eller modeller blir brukt)
-- `list` - Vis alle tilgjengelige verktøy
-- `help` - Vis detaljert kommandohjelp
-- `quit` - Avslutt klienten
+- `travel_agent` – Bestill reise med prisbekreftelse via innhenting av input
+- `research_agent` – Simuler en arbeidsflyt for forskning (ingen kilder eller modeller forespørres)
+- `list` – Vis alle tilgjengelige verktøy
+- `help` – Vis detaljert kommandohjelp
+- `quit` – Avslutt klienten
 
-Kjør den korte framdriftsdemonstrasjonen i en annen terminal med:
+Kjør den korte fremdriftsdemonstrasjonen i en annen terminal med:
 
 ```bash
 python -m client.long_running_client --url http://127.0.0.1:8006/mcp
 ```
 
-Hendelseslageret i minnet går tapt når serveren stopper. Eksemplet gjenopptar ikke en klient etter omstart av en prosess.
+Hendelseslageret i minnet går tapt når serveren stopper. Eksemplet gjenopptar ikke klienten etter omstart av en prosess.
 
 ### 2. Utforsk og utvid
 
-- **Utforsk eksemplene**: Ta en titt på denne [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Bli med i fellesskapet**: Delta i diskusjoner om MCP på GitHub
-- **Eksperimenter**: Start med et enkelt verktøy og legg til framdriftsvarsler, innhenting av input og koordinering mellom flere agenter
+- **Utforsk eksemplene**: Ta en titt på [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Bli med i fellesskapet**: Delta i MCP-diskusjoner på GitHub
+- **Eksperimenter**: Start med et enkelt verktøy, og legg til fremdriftsvarsler, innhenting av input og koordinering mellom flere agenter
 
-Dette demonstrerer hvordan MCP muliggjør intelligent agentatferd samtidig som enkelheten ved verktøybasert bruk opprettholdes.
+Dette demonstrerer hvordan MCP muliggjør intelligent agentatferd samtidig som verktøybasert enkelhet opprettholdes.
 
-Samlet sett utvikler MCP-protokollspesifikasjonen seg raskt; leseren oppfordres til å se gjennom det offisielle dokumentasjonsnettstedet for de nyeste oppdateringene - https://modelcontextprotocol.io/introduction
+Alt i alt utvikler MCP-protokollspesifikasjonen seg raskt; leseren oppfordres til å se gjennom det offisielle dokumentasjonsnettstedet for de nyeste oppdateringene - https://modelcontextprotocol.io/introduction
 
 ---
 

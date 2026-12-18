@@ -1,24 +1,24 @@
-# Eksempel på kvitterings-fixtures
+# Eksempelfiler med kvitteringer
 
-Fire forudgenererede kvitteringsfiler til inspektion uden at køre notebooken.
+Fire færdiggenererede kvitteringsfiler, som kan inspiceres uden at køre notesbogen.
 
-| Fil | Hvad det er |
+| Fil | Hvad den er |
 |---|---|
-| `01_valid_receipt.json` | En gyldig underskrevet kvittering for et `lookup_flights` værktøjsopkald. Verifikation returnerer Sandt. |
-| `02_tampered_receipt.json` | Samme kvittering med ét felt ændret efter underskrivelse. Verifikation returnerer Falsk. |
-| `03_chain_three_receipts.json` | En kæde af tre gyldige kvitteringer (search, hold, book) med `previous_receipt_hash`, der forbinder hver til den foregående. |
-| `04_resigned_receipt.json` | Samme kvittering manipuleret og derefter genunderskrevet af en angriber, med angriberens egen offentlige nøgle indlejret. Verificeres mod nøglen inde i den. Fejler mod udstederens nøgle. |
+| `01_valid_receipt.json` | En gyldig signeret kvittering for et `lookup_flights` værktøjskald. Verifikationen returnerer True. |
+| `02_tampered_receipt.json` | Den samme kvittering med ét felt ændret efter signeringen. Verifikationen returnerer False. |
+| `03_chain_three_receipts.json` | En kæde af tre gyldige kvitteringer (search, hold, book) med `previous_receipt_hash` der hver især linker til den foregående. |
+| `04_resigned_receipt.json` | Den samme kvittering manipuleret og derefter signeret igen af en angriber, med angriberens egen offentlige nøgle indlejret. Verificeres med nøglen i kvitteringen. Fejler med udstederens nøgle. |
 
-Fixtures underskriver payloadens kanoniske JCS-bytes direkte med Ed25519.
-SHA-256 anvendes fortsat til indholdsgenveje og kvitteringskædelinks, ikke som en
-ekstra for-hash før underskrivelse.
+Fixture-filerne signerer payloadens kanoniske JCS-bytes direkte med Ed25519.
+SHA-256 bruges fortsat til indholdsdigester og links i kvitteringskæden, ikke som en
+ekstra forudgående hashning før signering.
 
 ## Verificering af eksemplerne
 
-I `18-signed-receipts.ipynb`, kør Setup og sektionerne 1 til 3 først.
-Sektion 3 definerer `verify_chain`; sektionerne 1 og 2 alene er ikke nok.
-Kør derefter følgende blok i en ny celle, med notebookens arbejdsmappe
-sat til `18-securing-ai-agents/code_samples`. Fixtures-stierne nedenfor er relative
+I `18-signed-receipts.ipynb`, kør først Setup og afsnit 1 til 3.
+Afsnit 3 definerer `verify_chain`; afsnit 1 og 2 alene er ikke nok.
+Kør derefter følgende blok i en ny celle, med notesbogens arbejdsmappe
+indstillet til `18-securing-ai-agents/code_samples`. Fixture-stierne nedenfor er relative
 til den mappe.
 
 ```python
@@ -51,57 +51,57 @@ print(f"Forged, checked against issuer key:  "
       f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-### Tjek af eksemplet uden Jupyter
+### Sådan kontrollerer du eksemplet uden Jupyter
 
-Fra repositories rod, installer lektionsafhængighederne og kør:
+Installér lektionens afhængigheder fra roden af repository'et, og kør:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Disse tests eksekverer notebookens Python-eksempler og den præcise README-blok
-ovenfor. De tjekker også, at manipulation og ikke-fastlåste nøgler afvises af
-verificatorerne. Testene springer notebookens `%pip` setup-celle over, fordi afhængigheder
-installeres separat. De ændrer ikke notebook eller fixtures.
+Disse tests kører notesbogens Python-eksempler og den præcise README-blok
+ovenfor. De kontrollerer også, at verificeringsfunktionerne afviser manipulation og nøgler, der ikke er fastlåst.
+Testene springer notesbogens `%pip` opsætningscelle over, fordi afhængighederne
+installeres separat. De ændrer ikke notesbogen eller fixture-filerne.
 
-## Hvordan disse blev genereret
+## Sådan blev de genereret
 
-Fixtures bruger samme kodevej som notebooken, med én fast underskriftsnøgle
-og faste tidsstempler for byte-reproducerbarhed. For at regenerere:
+Fixture-filerne bruger samme kodevej som notesbogen, med én fast signeringsnøgle
+og faste tidsstempler for reproducerbarhed på byteniveau. Sådan regenereres de:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Scriptet findes i `generate_fixtures.py` i denne mappe.)
+(Scriptet findes på `generate_fixtures.py` i denne mappe.)
 
-`../test_signed_receipts.py` tjekker alt dette automatisk: den kører
-notebookens kode, verificerer disse fire fixtures med notebookens
-`verify_receipt` og `verify_chain`, og bekræfter at regenerering af
-fixtures giver identiske bytes. Fra `code_samples`:
+`../test_signed_receipts.py` kontrollerer automatisk alt dette: det kører
+notesbogens kode, verificerer disse fire fixture-filer med notesbogens
+`verify_receipt` og `verify_chain`, og bekræfter, at regenerering af
+fixture-filerne giver identiske bytes. Fra `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Hvad studerende lærer ved at inspicere rå JSON
+## Hvad de studerende lærer ved at inspicere rå JSON
 
-At læse det rå kvitteringsformat opbygger intuition, som cellerne i notebooken
-ikke altid giver. Studerende, som skimmer JSON, bemærker ofte:
+Ved at læse det rå kvitteringsformat får man en fornemmelse, som cellerne i notesbogen
+ikke altid giver. Studerende, der skimmer JSON'en, lægger ofte mærke til:
 
-1. Underskriften er en uigennemsigtig base64url-streng, men alle andre felter er almindelig
-   læsbar JSON. Underskriften krypterer ikke indholdet; den bekræfter det.
-2. `public_key` er indlejret i kvitteringen, hvilket gør filen
-   selvstændig, men ikke det, en revisor verificerer imod. Sammenlign
+1. Signaturen er en uigennemsigtig base64url-streng, men alle andre felter er almindelig
+   læsbar JSON. Signaturen krypterer ikke indholdet; den attesterer det.
+2. Den `public_key` er indlejret i kvitteringen, hvilket gør filen
+   selvstændig, men det er ikke den nøgle, en revisor verificerer mod. Sammenlign
    `02_tampered_receipt.json` med `04_resigned_receipt.json`: begge blev
-   ændret efter underskrivelse, men den anden blev genunderskrevet med angriberens
-   egen nøgle, så den verificerer mod den medfølgende nøgle. Den indlejrede nøgle
-   fortæller, at filen er internt konsistent. Kun en nøgle opnået
-   andetsteds fortæller, hvem der udstedte den.
-3. At ændre ét enkelt tegn i et hvilket som helst felt uden for `signature`, og derefter
-   sammenligne denne fil igen med `02_tampered_receipt.json`, gør
-   byte-niveauet mekanismen konkret.
+   ændret efter signeringen, men den anden blev signeret igen med angriberens
+   egen nøgle, så den verificeres med den nøgle, den indeholder. Den indlejrede nøgle
+   viser, at filen er internt konsistent. Kun en nøgle, der er indhentet
+   et andet sted, fortæller dig, hvem der har udstedt den.
+3. Hvis du ændrer et enkelt tegn i et felt uden for `signature`, og derefter
+   sammenligner denne fil igen med `02_tampered_receipt.json`, bliver mekanismen på
+   byteniveau konkret.
 
 ---
 

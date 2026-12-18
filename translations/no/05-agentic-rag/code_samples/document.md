@@ -1,22 +1,22 @@
 # Contoso reiseforsikring
 
-Denne fiktive forsikringen er opplæringsdata for kurseksempelet. Den beskriver ikke et ekte forsikringsprodukt.
+Denne fiktive forsikringen er opplæringsdata for kurseksempelet. Den beskriver ikke et reelt forsikringsprodukt.
 
 ## Akutte medisinske utgifter
 
-Kvalifiserende akutte medisinske utgifter dekkes med opptil £50,000 per reisende. Ta vare på spesifiserte kvitteringer, og kontakt assistanseteamet så snart det er trygt å gjøre det.
+Kvalifiserende akutte medisinske utgifter dekkes med opptil £50 000 per reisende. Ta vare på spesifiserte kvitteringer, og kontakt assistanseteamet så snart det er trygt å gjøre det.
 
-## Avbestilling av reise
+## Avbestilling av reisen
 
-Avbestilling dekkes med opptil £2,000 per reisende når en oppført, uventet hendelse gjør det umulig å reise. Endrede planer eller avbestilling som skyldes en kjent hendelse, dekkes ikke.
+Avbestilling dekkes med opptil £2 000 per reisende når en oppført, uventet hendelse hindrer reisen. En planendring eller avbestilling som skyldes en kjent hendelse, dekkes ikke.
 
 ## Unntak
 
-Forsikringen dekker ikke rutinemessig medisinsk behandling, bagasje som etterlates uten tilsyn eller kostnader som overstiger grensene som er angitt her.
+Forsikringen dekker ikke rutinemessig medisinsk behandling, bagasje som er uten tilsyn, eller kostnader som overstiger grensene som er angitt her.
 
-## Eksempler på skadedokumentasjon
+## Eksempel på skadedokumenter
 
-Send inn dokumentasjon på den dekningsberettigede hendelsen, kvitteringer og reisedokumenter sammen med skademeldingen. Dette eksempelet inneholder ikke noe ekte forsikringsnummer eller personopplysninger.
+Legg ved dokumentasjon på den dekkede hendelsen, kvitteringer og reisedokumenter når du melder et krav. Dette eksempelet inneholder ikke noe ekte polisenummer eller personopplysninger.
 
 ---
 

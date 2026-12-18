@@ -1,6 +1,6 @@
-[![Designmønster for planlægning](../../../translated_images/da/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Planlægningsdesignmønster](../../../translated_images/da/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Klik på billedet ovenfor for at se videoen til denne lektion)_
+> _(Klik på billedet ovenfor for at se en video af denne lektion)_
 
 # Planlægningsdesign
 
@@ -8,48 +8,48 @@
 
 Denne lektion gennemgår
 
-* At definere et klart overordnet mål og opdele en kompleks opgave i håndterbare opgaver.
-* At udnytte struktureret output for at få mere pålidelige og maskinlæsbare svar.
-* At anvende en hændelsesdrevet tilgang til at håndtere dynamiske opgaver og uventede input.
+* Hvordan man definerer et klart overordnet mål og opdeler en kompleks opgave i håndterbare delopgaver.
+* Hvordan man udnytter struktureret output til mere pålidelige og maskinlæsbare svar.
+* Hvordan man anvender en hændelsesdrevet tilgang til at håndtere dynamiske opgaver og uventede input.
 
 ## Læringsmål
 
-Når du har gennemført denne lektion, vil du have forståelse for:
+Når du har gennemført denne lektion, vil du have forståelse for, hvordan man:
 
-* At identificere og fastsætte et overordnet mål for en AI-agent og sikre, at den tydeligt ved, hvad der skal opnås.
-* At opdele en kompleks opgave i håndterbare delopgaver og organisere dem i en logisk rækkefølge.
-* At udstyre agenter med de rette værktøjer (f.eks. søgeværktøjer eller dataanalyseværktøjer), beslutte hvornår og hvordan de bruges samt håndtere uventede situationer, der opstår.
-* At evaluere resultaterne af delopgaver, måle ydeevnen og gentage handlinger for at forbedre det endelige output.
+* Identificerer og fastsætter et overordnet mål for en AI-agent, så den tydeligt ved, hvad der skal opnås.
+* Opdeler en kompleks opgave i håndterbare delopgaver og organiserer dem i en logisk rækkefølge.
+* Udstyrer agenter med de rette værktøjer (f.eks. søgeværktøjer eller dataanalyseværktøjer), beslutter, hvornår og hvordan de skal bruges, og håndterer uventede situationer, der opstår.
+* Evaluerer resultaterne af delopgaver, måler ydeevnen og gentager handlinger for at forbedre det endelige resultat.
 
 ## Definition af det overordnede mål og opdeling af en opgave
 
 ![Definition af mål og opgaver](../../../translated_images/da/defining-goals-tasks.d70439e19e37c47a.webp)
 
-De fleste opgaver fra den virkelige verden er for komplekse til at blive løst i ét trin. En AI-agent har brug for et kortfattet mål, der kan styre dens planlægning og handlinger. Overvej for eksempel målet:
+De fleste opgaver i den virkelige verden er for komplekse til at blive løst i ét trin. En AI-agent har brug for et præcist mål, der kan styre dens planlægning og handlinger. Overvej for eksempel målet:
 
     "Generate a 3-day travel itinerary."
 
-Selvom det er enkelt at formulere, skal det stadig præciseres. Jo tydeligere målet er, desto bedre kan agenten (og eventuelle menneskelige samarbejdspartnere) fokusere på at opnå det rette resultat, f.eks. ved at udarbejde en omfattende rejseplan med flymuligheder, hotelforslag og aktivitetsforslag.
+Selvom det er enkelt at formulere, skal det stadig præciseres. Jo tydeligere målet er, desto bedre kan agenten ((og eventuelle menneskelige samarbejdspartnere)) fokusere på at opnå det rette resultat, f.eks. at udarbejde en omfattende rejseplan med flymuligheder, hotelanbefalinger og forslag til aktiviteter.
 
-### Opgedecomponering
+### Opgavenedbrydning
 
-Store eller indviklede opgaver bliver mere håndterbare, når de opdeles i mindre, målorienterede delopgaver.
-For rejseplaneeksemplet kunne du opdele målet i:
+Store eller indviklede opgaver bliver mere håndterbare, når de opdeles i mindre delopgaver med konkrete mål.
+For eksemplet med rejseplanen kan du opdele målet i:
 
 * Flybestilling
-* Hotelbooking
+* Hotelreservation
 * Billeje
-* Personalisering
+* Personlig tilpasning
 
-Hver delopgave kan derefter håndteres af dedikerede agenter eller processer. Én agent kan være specialiseret i at søge efter de bedste flytilbud, en anden fokuserer på hotelbookinger osv. En koordinerende eller »nedstrøms« agent kan derefter samle disse resultater til én sammenhængende rejseplan for slutbrugeren.
+Hver delopgave kan derefter håndteres af dedikerede agenter eller processer. Én agent kan specialisere sig i at finde de bedste flytilbud, en anden kan fokusere på hotelreservationer og så videre. En koordinerende eller »nedstrøms« agent kan derefter samle resultaterne i én sammenhængende rejseplan til slutbrugeren.
 
-Denne modulære tilgang giver også mulighed for gradvise forbedringer. Du kan for eksempel tilføje specialiserede agenter til anbefalinger af mad eller forslag til lokale aktiviteter og løbende forfine rejseplanen.
+Denne modulære tilgang gør det også muligt at foretage trinvise forbedringer. Du kan f.eks. tilføje specialiserede agenter til anbefalinger af spisesteder eller forslag til lokale aktiviteter og løbende forbedre rejseplanen.
 
 ### Struktureret output
 
-Store sprogmodeller (LLM'er) kan generere struktureret output (f.eks. JSON), som er nemmere for nedstrøms agenter eller tjenester at fortolke og behandle. Dette er især nyttigt i en multi-agent-kontekst, hvor vi kan udføre disse opgaver, når planlægningsoutputtet er modtaget.
+Store sprogmodeller (LLM'er) kan generere struktureret output (f.eks. JSON) som er nemmere for efterfølgende agenter eller tjenester at fortolke og behandle. Det er især nyttigt i en kontekst med flere agenter, hvor vi kan udføre disse opgaver, når planlægningsoutputtet er modtaget.
 
-Følgende Python-kodestykke viser en enkel planlægningsagent, der opdeler et mål i delopgaver og genererer en struktureret plan:
+Det følgende Python-kodestykke viser, hvordan en enkel planlægningsagent opdeler et mål i delopgaver og genererer en struktureret plan:
 
 ```python
 from pydantic import BaseModel
@@ -111,16 +111,16 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Planlægningsagent med multi-agent-orkestrering
+### Planlægningsagent med orkestrering af flere agenter
 
-I dette eksempel modtager en Semantic Router Agent en brugerforespørgsel (f.eks. "Jeg har brug for en hotelplan til min rejse.").
+I dette eksempel modtager en Semantic Router-agent en brugerforespørgsel (f.eks. »Jeg har brug for en hotelplan til min rejse.«).
 
 Planlæggeren gør derefter følgende:
 
-* Modtager hotelplanen: Planlæggeren tager brugerens besked og genererer, baseret på en systemprompt (der indeholder oplysninger om tilgængelige agenter), en struktureret rejseplan.
-* Oplister agenter og deres værktøjer: Agentregistret indeholder en liste over agenter (f.eks. til fly, hoteller, billeje og aktiviteter) samt de funktioner eller værktøjer, de tilbyder.
-* Sender planen videre til de relevante agenter: Afhængigt af antallet af delopgaver sender planlæggeren enten beskeden direkte til en dedikeret agent (i tilfælde med én enkelt opgave) eller koordinerer via en gruppechatadministrator for at muliggøre samarbejde mellem flere agenter.
-* Opsummerer resultatet: Til sidst opsummerer planlæggeren den genererede plan for at gøre den tydelig.
+* Modtager hotelplanen: Planlæggeren tager brugerens besked og genererer på baggrund af en systemprompt (herunder oplysninger om tilgængelige agenter), en struktureret rejseplan.
+* Viser agenter og deres værktøjer: Agentregistret indeholder en liste over agenter (f.eks. til fly, hoteller, billeje og aktiviteter) samt de funktioner eller værktøjer, de tilbyder.
+* Sender planen videre til de relevante agenter: Afhængigt af antallet af delopgaver sender planlæggeren enten beskeden direkte til en dedikeret agent (i situationer med én opgave) eller koordinerer via en gruppechatmanager for at muliggøre samarbejde mellem flere agenter.
+* Opsummerer resultatet: Til sidst opsummerer planlæggeren den genererede plan, så den er tydelig.
 Følgende Python-kodeeksempel illustrerer disse trin:
 
 ```python
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-Det følgende er outputtet fra den foregående kode. Du kan derefter bruge dette strukturerede output til at dirigere til `assigned_agent` og opsummere rejseplanen for slutbrugeren.
+Her er outputtet fra den foregående kode. Du kan derefter bruge dette strukturerede output til at dirigere til `assigned_agent` og opsummere rejseplanen for slutbrugeren.
 
 ```json
 {
@@ -224,11 +224,11 @@ Fuldfør [opsætningen af Foundry-notebooken](../00-course-setup/README.md#verif
 
 ### Iterativ planlægning
 
-Nogle opgaver kræver frem og tilbage-kommunikation eller ny planlægning, hvor resultatet af én delopgave påvirker den næste. Hvis agenten for eksempel opdager et uventet dataformat under flybookingen, kan den være nødt til at tilpasse sin strategi, før den går videre til hotelbookinger.
+Nogle opgaver kræver frem og tilbage-kommunikation eller ny planlægning, hvor resultatet af én delopgave påvirker den næste. Hvis agenten f.eks. opdager et uventet dataformat under bestilling af fly, kan det være nødvendigt at tilpasse strategien, før den går videre til hotelbestillinger.
 
-Brugerfeedback (f.eks. at en person beslutter, at vedkommende foretrækker et tidligere fly) kan også udløse en delvis ny planlægning. Denne dynamiske, iterative tilgang sikrer, at den endelige løsning stemmer overens med begrænsninger i den virkelige verden og ændrede brugerpræferencer.
+Derudover kan brugerfeedback (f.eks. hvis et menneske beslutter, at det foretrækker en tidligere flyafgang) udløse en delvis omlægning af planen. Denne dynamiske, iterative tilgang sikrer, at den endelige løsning stemmer overens med begrænsninger i den virkelige verden og brugernes skiftende præferencer.
 
-f.eks. kodeeksempel
+f.eks. eksempelkode
 
 ```python
 import os
@@ -256,23 +256,23 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-Hvis du vil have mere omfattende planlægning, kan du se Magnetic Ones <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogindlæg</a> om løsning af komplekse opgaver.
+Hvis du vil have mere omfattende planlægning, kan du se nærmere på Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogindlægget</a> om løsning af komplekse opgaver.
 
-## Opsummering
+## Resumé
 
-I denne artikel har vi set på et eksempel på, hvordan vi kan oprette en planlægger, der dynamisk kan vælge mellem de definerede agenter, der er tilgængelige. Planlæggerens output opdeler opgaverne og tildeler agenter, så de kan udføres. Det antages, at agenterne har adgang til de funktioner/værktøjer, der kræves for at udføre opgaven. Ud over agenterne kan du inkludere andre mønstre, såsom refleksion, opsummering og round robin-chat, for at tilpasse yderligere.
+I denne artikel har vi set på et eksempel på, hvordan vi kan oprette en planlægger, der dynamisk kan vælge blandt de tilgængelige, definerede agenter. Planlæggerens output opdeler opgaverne og tildeler agenter, så de kan udføres. Det forudsættes, at agenterne har adgang til de/funktioner og værktøjer, der er nødvendige for at udføre opgaven. Ud over agenterne kan du inkludere andre mønstre, f.eks. refleksion, opsummering og rundbordssamtale, for at tilpasse løsningen yderligere.
 
 ## Yderligere ressourcer
 
-Magentic One – et generelt multi-agentsystem til løsning af komplekse opgaver, som har opnået imponerende resultater på flere udfordrende benchmarks for agentbaserede systemer. Reference: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. I denne implementering opretter orkestratoren opgavespecifikke planer og uddelegerer opgaverne til de tilgængelige agenter. Ud over planlægning anvender orkestratoren også en sporingsmekanisme til at overvåge opgavens fremskridt og planlægge på ny efter behov.
+Magentic One – et generalistisk multiagentsystem til løsning af komplekse opgaver, som har opnået imponerende resultater på flere udfordrende benchmarks for AI-agenter. Reference: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. I denne implementering opretter orkestratoren opgavespecifikke planer og uddelegerer opgaverne til de tilgængelige agenter. Ud over planlægningen anvender orkestratoren også en sporingsmekanisme til at overvåge opgavens fremdrift og genplanlægge efter behov.
 
-### Har du flere spørgsmål om designmønsteret for planlægning?
+### Har du flere spørgsmål om planlægningsdesignmønsteret?
 
-Deltag i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for at møde andre, der lærer, deltage i spørgetimer og få svar på dine spørgsmål om AI-agenter.
+Deltag i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) for at møde andre, der lærer om emnet, deltage i spørgetimer og få svar på dine spørgsmål om AI-agenter.
 
 ## Forrige lektion
 
-[Opbygning af pålidelige AI-agenter](../06-building-trustworthy-agents/README.md)
+[Opbygning af troværdige AI-agenter](../06-building-trustworthy-agents/README.md)
 
 ## Næste lektion
 

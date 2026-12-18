@@ -1,65 +1,65 @@
 # Moniagenttisovellusten rakentaminen Microsoft Agent Framework Workflowlla
 
-Tämä opas johdattaa sinut moniagenttisovellusten ymmärtämiseen ja rakentamiseen Microsoft Agent Frameworkin avulla. Tutustumme multiagenttijärjestelmien keskeisiin käsitteisiin, perehdymme kehyksen Workflow-komponentin arkkitehtuuriin ja käymme läpi käytännön esimerkkejä sekä Pythonilla että .NETillä eri työnkulkumalleista.
+Tässä opetusohjelmassa opit ymmärtämään ja rakentamaan moniagenttisovelluksia Microsoft Agent Frameworkin avulla. Tutustumme moniagenttijärjestelmien keskeisiin käsitteisiin, syvennymme kehyksen Workflow-komponentin arkkitehtuuriin ja käymme läpi käytännön esimerkkejä sekä Pythonissa että .NETissä erilaisista työnkulkumalleista.
 
 ### Microsoft Foundryn edellytykset ehdolliselle työnkululle
 
-Oppitunnin 8 ehdollinen työnkulku edellyttää Foundry-projektia, jossa on käyttöönotto, joka tukee Responses APIa, jäsenneltyä tulostetta ja esimerkin sisäisiä työkaluja. Lisäksi se edellyttää projektin kanssa yhdistettyä maksullista **Grounding with Bing Search** -resurssia. Sisäänkirjautuneella käyttäjätunnuksella on oltava projektissa **Foundry User** -rooli ja oikeus käyttää Bing-yhteyttä. Pyydä projektin **Foundry Project Manager** -järjestelmänvalvojaa luomaan yhteys tai muuttamaan sitä. Seuraa [Kurssin määritysohjeita](../../../00-course-setup/README.md) Azureen kirjautumista ja yhteyden määrittämistä varten.
+Oppitunnin 8 ehdollinen työnkulku edellyttää Foundry-projektia, jossa on käyttöönotto, joka tukee Responses APIa, rakenteista tulostetta ja esimerkin sisäänrakennettuja työkaluja. Se edellyttää myös maksullista **Grounding with Bing Search** resurssia, joka on yhdistetty projektiin. Sisäänkirjautuneella käyttäjätunnuksella on oltava **Foundry User** rooli projektissa sekä oikeus käyttää Bing-yhteyttä. Pyydä projektin järjestelmänvalvojaa, jolla on **Foundry Project Manager** luomaan tai muuttamaan yhteyttä. Katso [Kurssin käyttöönotto-ohjeista](../../../00-course-setup/README.md) Azureen kirjautumista ja yhteyden määrittämistä koskevat ohjeet.
 
-## 1\. Multiagenttijärjestelmien ymmärtäminen
+## 1\. Moniagenttijärjestelmien ymmärtäminen
 
-Tekoälyagentti on järjestelmä, jonka ominaisuudet ylittävät tavallisen suuren kielimallin (LLM) kyvyt. Se voi havainnoida ympäristöään, tehdä päätöksiä ja ryhtyä toimiin tiettyjen tavoitteiden saavuttamiseksi. Multiagenttijärjestelmässä useat tällaiset agentit tekevät yhteistyötä ratkaistakseen ongelman, jota yksittäisen agentin olisi vaikea tai mahdotonta ratkaista yksin.
+Tekoälyagentti on järjestelmä, jonka ominaisuudet ylittävät tavallisen suuren kielimallin (LLM:n). Se voi havainnoida ympäristöään, tehdä päätöksiä ja toimia tiettyjen tavoitteiden saavuttamiseksi. Moniagenttijärjestelmässä useat agentit tekevät yhteistyötä ratkaistakseen ongelman, jota yhden agentin olisi vaikea tai mahdoton ratkaista yksin.
 
-### Yleisiä sovellusskenaarioita
+### Yleisiä sovelluskohteita
 
-  * **Monimutkaisten ongelmien ratkaiseminen**: Suuren tehtävän (esim. koko yrityksen tapahtuman suunnittelun) jakaminen pienempiin osatehtäviin, joita hoitavat erikoistuneet agentit (esim. budjettiagentti, logistiikka-agentti ja markkinointiagentti).
-  * **Virtuaaliavustajat**: Pääavustaja-agentti delegoi aikataulutuksen, tutkimuksen ja varausten kaltaisia tehtäviä muille erikoistuneille agenteille.
-  * **Automaattinen sisällöntuotanto**: Työnkulku, jossa yksi agentti luonnostelee sisällön, toinen tarkistaa sen paikkansapitävyyden ja sävyn ja kolmas julkaisee sen.
+  * **Monimutkaisten ongelmien ratkaiseminen**: Suuren tehtävän jakaminen (esimerkiksi koko yrityksen tapahtuman suunnittelun) pienempiin osatehtäviin, joita hoitavat erikoistuneet agentit (kuten budjetti-, logistiikka- ja markkinointiagentit).
+  * **Virtuaaliavustajat**: Pääavustaja delegoi tehtäviä, kuten aikataulutusta, tutkimusta ja varausten tekemistä, muille erikoistuneille agenteille.
+  * **Automaattinen sisällöntuotanto**: Työnkulku, jossa yksi agentti laatii sisällön, toinen tarkistaa sen paikkansapitävyyden ja sävyn ja kolmas julkaisee sen.
 
-### Multiagenttimallit
+### Moniagenttimallit
 
-Multiagenttijärjestelmiä voidaan järjestää useiden mallien mukaisesti, ja malli määrittää, miten agentit ovat vuorovaikutuksessa:
+Moniagenttijärjestelmät voidaan järjestää useilla tavoilla, jotka määrittävät, miten agentit ovat vuorovaikutuksessa:
 
   * **Peräkkäinen**: Agentit toimivat ennalta määritetyssä järjestyksessä kuin kokoonpanolinjalla. Yhden agentin tulosteesta tulee seuraavan agentin syöte.
-  * **Samanaikainen**: Agentit työskentelevät rinnakkain tehtävän eri osien parissa, ja niiden tulokset yhdistetään lopuksi.
-  * **Ehdollinen**: Työnkulku etenee eri reittejä agentin tulosteen perusteella, kuten if-then-else-lausekkeessa.
+  * **Rinnakkainen**: Agentit työskentelevät rinnakkain tehtävän eri osien parissa, ja niiden tulokset yhdistetään lopuksi.
+  * **Ehdollinen**: Työnkulku etenee eri reittejä agentin tulosteen perusteella, samaan tapaan kuin if-then-else-lausekkeessa.
 
 ## 2\. Microsoft Agent Framework Workflow -arkkitehtuuri
 
-Agent Frameworkin työnkulkujärjestelmä on edistynyt orkestrointikoneisto, joka on suunniteltu hallitsemaan monimutkaisia vuorovaikutuksia useiden agenttien välillä. Se perustuu graafipohjaiseen arkkitehtuuriin, jossa käytetään [Pregel-tyylistä suoritusmallia](https://kowshik.github.io/JPregel/pregel_paper.pdf) ja käsittely tapahtuu synkronoiduissa vaiheissa, joita kutsutaan ”supervaiheiksi”.
+Agent Frameworkin työnkulkujärjestelmä on edistynyt orkestrointimoottori, joka on suunniteltu hallitsemaan useiden agenttien monimutkaisia vuorovaikutuksia. Se perustuu graafipohjaiseen arkkitehtuuriin, jossa käytetään [Pregel-tyylistä suoritusmallia](https://kowshik.github.io/JPregel/pregel_paper.pdf), jossa käsittely tapahtuu synkronoiduissa vaiheissa, joita kutsutaan superstep-vaiheiksi.
 
 ### Keskeiset komponentit
 
 Arkkitehtuuri koostuu kolmesta pääosasta:
 
-1.  **Suorittimet**: Nämä ovat käsittelyn perusyksiköitä. Esimerkeissämme `Agent` on suoritintyyppi. Kullakin suorittimella voi olla useita viestinkäsittelijöitä, jotka käynnistyvät automaattisesti vastaanotetun viestin tyypin perusteella.
-2.  **Kaaret**: Nämä määrittävät reitin, jota viestit kulkevat suorittimien välillä. Kaarilla voi olla ehtoja, jotka mahdollistavat tietojen dynaamisen reitityksen työnkulkugraafin läpi.
-3.  **Työnkulku**: Tämä komponentti orkestroi koko prosessin ja hallitsee suorittimia, kaaria sekä suorituksen yleistä kulkua. Se varmistaa, että viestit käsitellään oikeassa järjestyksessä ja lähettää tapahtumia havainnoitavuutta varten.
+1.  **Suoritusyksiköt**: Nämä ovat käsittelyn perusyksiköitä. Esimerkeissämme `Agent` on suoritusyksikön tyyppi. Jokaisella suoritusyksiköllä voi olla useita viestinkäsittelijöitä, jotka käynnistyvät automaattisesti vastaanotetun viestin tyypin perusteella.
+2.  **Yhteydet**: Nämä määrittävät, mitä reittiä viestit kulkevat suoritusyksiköiden välillä. Yhteyksille voidaan määrittää ehtoja, jotka mahdollistavat tietojen dynaamisen reitityksen työnkulkukaaviossa.
+3.  **Työnkulku**: Tämä komponentti orkestroi koko prosessin ja hallitsee suoritusyksiköitä, yhteyksiä ja suorituksen kokonaiskulkua. Se varmistaa, että viestit käsitellään oikeassa järjestyksessä, ja välittää tapahtumia havainnointia varten.
 
-*Kaavio, joka havainnollistaa työnkulkujärjestelmän keskeisiä komponentteja.*
+*Kaavio työnkulkujärjestelmän keskeisistä komponenteista.*
 
-Tämä rakenne mahdollistaa vankkojen ja skaalautuvien sovellusten rakentamisen perusmallien avulla, kuten peräkkäiset ketjut, haarautuminen ja yhdistäminen rinnakkaiskäsittelyä varten sekä switch-case-logiikka ehdollisia työnkulkuja varten.
+Tämän rakenteen avulla voidaan rakentaa vankkoja ja skaalautuvia sovelluksia käyttämällä perustason malleja, kuten peräkkäisiä ketjuja, hajautusta/ja yhdistämistä rinnakkaiskäsittelyssä sekä switch-case-logiikkaa ehdollisissa työnkuluissa.
 
-## 3\. Käytännön esimerkkejä ja koodin analysointia
+## 3\. Käytännön esimerkkejä ja koodin analysointi
 
-Tutustutaan nyt siihen, miten eri työnkulkumalleja toteutetaan kehyksen avulla. Tarkastelemme kunkin esimerkin Python- ja .NET-koodia.
+Tutustutaan nyt siihen, miten kehyksen avulla toteutetaan erilaisia työnkulkumalleja. Tarkastelemme jokaisessa esimerkissä sekä Python- että .NET-koodia.
 
 ### Tapaus 1: Peräkkäinen perustyönkulku
 
-Tämä on yksinkertaisin malli, jossa yhden agentin tuloste välitetään suoraan toiselle. Skenaariossamme hotellin `FrontDesk`-agentti tekee matkasuosituksen, jonka `Concierge`-agentti sitten tarkistaa.
+Tämä on yksinkertaisin malli, jossa yhden agentin tuloste välitetään suoraan toiselle. Esimerkissä hotellin `FrontDesk` agentti antaa matkasuosituksen, jonka sitten tarkistaa `Concierge` agentti.
 
-*Kaavio peräkkäisestä FrontDesk -\> Concierge -työnkulusta.*
+*Kaavio perusmallin FrontDesk–\> Concierge-työnkulusta.*
 
-#### Skenaarion tausta
+#### Esimerkin tausta
 
-Matkailija pyytää suositusta Pariisissa.
+Matkailija pyytää suositusta Pariisiin.
 
-1.  `FrontDesk`-agentti, joka on suunniteltu vastaamaan ytimekkäästi, ehdottaa Louvren taidemuseossa vierailua.
-2.  `Concierge`-agentti, joka painottaa aitoja elämyksiä, saa tämän ehdotuksen. Se arvioi suosituksen ja antaa palautetta ehdottaen paikallisempaa ja vähemmän turistista vaihtoehtoa.
+1.  Ensimmäinen agentti `FrontDesk` ehdottaa lyhyesti vierailua Louvren taidemuseossa.
+2.  Toinen agentti `Concierge` saa tämän ehdotuksen. Se tarkistaa suosituksen ja antaa palautetta ehdottaen paikallisempaa ja vähemmän turistien suosimaa vaihtoehtoa.
 
-#### Python-toteutuksen analysointi
+#### Python-toteutuksen analyysi
 
-Python-esimerkissä määritämme ja luomme ensin kaksi agenttia, joille kummallekin annetaan omat ohjeensa.
+Python-esimerkissä määrittelemme ensin kaksi agenttia ja luomme ne. Kummallakin on omat ohjeensa.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -87,12 +87,16 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Seuraavaksi `WorkflowBuilder`-komponenttia käytetään graafin muodostamiseen. `front_desk_agent` asetetaan aloituspisteeksi, ja sen tuloste yhdistetään kaarella `reviewer_agent`-komponenttiin.
+Seuraavaksi `WorkflowBuilder` rakennetaan graafi. `front_desk_agent` käynnistää työnkulun ja välittää vastauksensa `reviewer_agent`-agentille. Arvioijan vastaus on työnkulun tuloste.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
 Lopuksi työnkulku suoritetaan käyttäjän alkuperäisellä kehotteella.
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C\#) -toteutuksen analysointi
+#### .NET (C\#) -toteutuksen analyysi
 
-.NET-toteutus noudattaa hyvin samankaltaista logiikkaa. Ensin määritetään vakioita agenteille ja niiden ohjeille.
+.NET-toteutus noudattaa hyvin samankaltaista logiikkaa. Ensin määritetään agenttien nimien ja ohjeiden vakiot.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-.NET-agentit käyttävät samaa Microsoft Foundry -projektin mallipohjaista Responses-asiakasohjelmaa. `WorkflowBuilder` reitittää vastaanoton suosituksen tarkistajalle.
+.NET-agentit käyttävät samaa mallipohjaista Responses-asiakasohjelmaa Microsoft Foundry -projektista. `WorkflowBuilder` reitittää vastaanoton suosituksen arvioijalle.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,25 +145,25 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Työnkulku suoritetaan sitten käyttäjän viestillä, ja tulokset välitetään takaisin virtana.
+Tämän jälkeen työnkulku suoritetaan käyttäjän viestillä, ja tulokset välitetään virtana takaisin.
 
 ### Tapaus 2: Monivaiheinen peräkkäinen työnkulku
 
-Tämä malli laajentaa peräkkäistä perustyönkulkua ottamalla mukaan lisää agentteja. Se sopii erinomaisesti prosesseihin, joissa tarvitaan useita viimeistely- tai muokkausvaiheita.
+Tässä mallissa peräkkäistä työnkulkua laajennetaan lisäämällä mukaan useampia agentteja. Se sopii erinomaisesti prosesseihin, joissa tarvitaan useita vaiheita tuloksen hiomiseen tai muuntamiseen.
 
-#### Skenaarion tausta
+#### Esimerkin tausta
 
-Käyttäjä toimittaa kuvan olohuoneesta ja pyytää kalustetarjousta.
+Käyttäjä pyytää huonekalutarjousta olohuoneen kuvauksen tai kuvan perusteella.
 
-1.  **Myyntiagentti**: Tunnistaa kuvassa olevat huonekalut ja laatii niistä luettelon.
-2.  **Hinta-agentti**: Saa luettelon tuotteista ja antaa yksityiskohtaisen hinnanerittelyn, joka sisältää edulliset, keskihintaiset ja premium-vaihtoehdot.
-3.  **Tarjousagentti**: Saa hinnoitellun luettelon ja muotoilee sen viralliseksi Markdown-tarjousasiakirjaksi.
+1.  **Sales-Agent**: Tunnistaa huonekalut ja laatii niistä luettelon.
+2.  **Price-Agent**: Ottaa huonekaluluettelon ja antaa yksityiskohtaisen hintaerittelyn, joka sisältää edulliset, keskihintaiset ja premium-vaihtoehdot.
+3.  **Quote-Agent**: Saa hinnoitellun luettelon ja muotoilee siitä virallisen tarjouksen Markdown-dokumentiksi.
 
-*Kaavio Myynti -\> Hinta -\> Tarjous -työnkulusta.*
+*Kaavio Sales–\> Price–\> Quote-työnkulusta.*
 
-#### Python-toteutuksen analysointi
+#### Python-toteutuksen analyysi
 
-Kolme agenttia määritetään, ja kullakin niistä on oma erikoistunut roolinsa. Työnkulku muodostetaan käyttämällä `add_edge`-komponenttia ketjun luomiseen: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Määritellään kolme agenttia, joilla kullakin on oma erikoistunut roolinsa. Työnkulku rakennetaan käyttämällä `add_edge` ketjun luomiseen: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-Syöte on `ChatMessage`, joka sisältää sekä tekstiä että kuvan URI-osoitteen. Kehys välittää kunkin agentin tulosteen seuraavalle agentille ketjussa, kunnes lopullinen tarjous on luotu.
+Syötteenä on huoneen tekstimuotoinen kuvaus. Kukin agentti välittää vastauksensa seuraavalle. Tarjousagentin vastaus on työnkulun tuloste.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### .NET (C\#) -toteutuksen analysointi
+#### .NET (C\#) -toteutuksen analyysi
 
-.NET-esimerkki vastaa Python-versiota. Kolme agenttia (`salesAgent`, `priceAgent`, `quoteAgent`) luodaan. `WorkflowBuilder` yhdistää ne peräkkäin.
+.NET-esimerkki vastaa Python-versiota. Luodaan kolme agenttia, (`salesAgent`, `priceAgent`, `quoteAgent`) ja ne yhdistetään peräkkäin `WorkflowBuilder` -komponentilla.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-Käyttäjän viesti muodostetaan niin, että se sisältää sekä kuvatiedot (tavuina) että tekstikehotteen. `InProcessExecution.RunStreamingAsync`-metodi käynnistää työnkulun, ja lopullinen tuloste tallennetaan virrasta.
+Käyttäjän viesti luodaan sekä kuvan datasta (tavuina) että tekstikehotteesta. `InProcessExecution.RunStreamingAsync` -metodi käynnistää työnkulun, ja lopullinen tuloste poimitaan tapahtumavirrasta.
 
-### Tapaus 3: Samanaikainen työnkulku
+### Tapaus 3: Rinnakkainen työnkulku
 
-Tätä mallia käytetään silloin, kun tehtävät voidaan suorittaa samanaikaisesti ajan säästämiseksi. Siinä viesti ”haarautuu” useille agenteille, minkä jälkeen niiden tulokset ”yhdistetään”.
+Tätä mallia käytetään, kun tehtävät voidaan suorittaa samanaikaisesti ajan säästämiseksi. Siinä työ hajautetaan usealle agentille ja tulokset yhdistetään.
 
-#### Skenaarion tausta
+#### Esimerkin tausta
 
 Käyttäjä pyytää suunnittelemaan matkan Seattleen.
 
-1.  **Jakelija (haarautuminen)**: Käyttäjän pyyntö lähetetään kahdelle agentille samanaikaisesti.
-2.  **Tutkija-agentti**: Selvittää Seattlen nähtävyyksiä, säätä ja muita keskeisiä huomioitavia asioita joulukuussa tehtävää matkaa varten.
-3.  **Suunnittelija-agentti**: Laatii itsenäisesti yksityiskohtaisen päiväkohtaisen matkaohjelman.
-4.  **Kokoaja (yhdistäminen)**: Sekä tutkijan että suunnittelijan tulosteet kerätään ja esitetään yhdessä lopullisena tuloksena.
+1.  **Dispatcher (Hajautus)**: Käyttäjän pyyntö lähetetään kahdelle agentille samanaikaisesti.
+2.  **Researcher-Agent**: Tutkii Seattlen nähtävyyksiä, säätä ja joulukuiseen matkaan liittyviä keskeisiä huomioita.
+3.  **Plan-Agent**: Laatii itsenäisesti yksityiskohtaisen päiväkohtaisen matkasuunnitelman.
+4.  **Aggregator (Yhdistäminen)**: Tutkijan ja suunnittelijan tulokset kerätään yhteen ja esitetään yhdessä lopullisena tuloksena.
 
-*Kaavio tutkijan ja suunnittelijan samanaikaisesta työnkulusta.*
+*Kaavio rinnakkaisesta Researcher- ja Planner-työnkulusta.*
 
-#### Python-toteutuksen analysointi
+#### Python-toteutuksen analyysi
 
-Muistikirja käyttää `InputDispatcher`-suoritinta saman pyynnön lähettämiseen molemmille agenteille. `WorkflowBuilder` lähettää viestin molemmille ja määrittää molemmat agentit tulostesuorittimiksi:
+Muistikirjassa käytetään `InputDispatcher` suoritusyksikköä saman pyynnön lähettämiseen molemmille agenteille. `WorkflowBuilder` hajauttaa sitten kyseisen viestin ja määrittää molemmat agentit tulosteen suoritusyksiköiksi:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Molemmat agentit saavat alkuperäisen pyynnön itsenäisesti. Suunnittelija laatii matkaohjelman kyseisen pyynnön perusteella; se ei voi käyttää tutkijan vastausta tässä graafissa. Merkitse työnkulun tulostetapahtumien virrasta kunkin vastauksen `event.executor_id`; valmistumisjärjestys voi vaihdella, joten vastausten sijainnin perusteella ei pidä tehdä päätelmiä.
+Molemmat agentit saavat alkuperäisen pyynnön itsenäisesti. Suunnittelija laatii sen pohjalta matkasuunnitelman, mutta ei voi tässä graafissa hyödyntää tutkijan vastausta. Välitä työnkulun tulostetapahtumia virtana ja merkitse kumpikin vastaus sen `event.executor_id`perusteella; valmistumisjärjestys voi vaihdella, joten vastausten sijainnista ei pidä päätellä niiden merkitystä.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-Jos suunnittelijan on käytettävä tutkijan tuloksia, käytä haarautumisen sijaan peräkkäistä kaarta:
+Jos suunnittelijan täytyy hyödyntää tutkijan havaintoja, käytä hajautuksen sijaan peräkkäistä yhteyttä:
 
 ```python
 workflow = (
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-Peräkkäinen graafi välittää tutkijan tulosteen suunnittelijalle ennen suunnittelijan suorittamista. Katso malli [peräkkäisen työnkulun esimerkistä](#case-2-multi-step-sequential-workflow).
+Peräkkäisessä graafissa tutkijan tuloste välitetään suunnittelijalle ennen kuin suunnittelija suoritetaan. Katso mallia [peräkkäisen työnkulun esimerkistä](#case-2-multi-step-sequential-workflow) .
 
-#### .NET (C\#) -toteutuksen analysointi
+#### .NET (C\#) -toteutuksen analyysi
 
-.NETissä tämä malli edellyttää yksityiskohtaisempaa määrittelyä. Haarautumis- ja yhdistämislogiikan käsittelyä varten luodaan mukautetut suorittimet (`ConcurrentStartExecutor` ja `ConcurrentAggregationExecutor`).
+.NETissä tämä malli vaatii täsmällisemmän määrittelyn. Mukautetut suoritusyksiköt (`ConcurrentStartExecutor` ja `ConcurrentAggregationExecutor`) luodaan hajautus- ja yhdistämislogiikan käsittelyä varten.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` käyttää sitten `AddFanOutEdge`- ja `AddFanInBarrierEdge`-komponentteja graafin muodostamiseen näiden mukautettujen suorittimien ja agenttien avulla.
+Tämän jälkeen `WorkflowBuilder` käyttää `AddFanOutEdge` - ja `AddFanInBarrierEdge` -komponentteja graafin rakentamiseen näiden mukautettujen suoritusyksiköiden ja agenttien avulla.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -318,22 +326,22 @@ var workflow = new WorkflowBuilder(startExecutor)
 
 ### Tapaus 4: Ehdollinen työnkulku
 
-Ehdollisissa työnkuluissa käytetään haarautumislogiikkaa, jonka avulla järjestelmä voi valita eri reittejä välitulosten perusteella.
+Ehdollisissa työnkuluissa käytetään haarautumislogiikkaa, jonka avulla järjestelmä voi edetä eri reittejä välitulosten perusteella.
 
-#### Skenaarion tausta
+#### Esimerkin tausta
 
 Tämä työnkulku automatisoi teknisen opetusohjelman luomisen ja julkaisemisen.
 
-1.  **Evankelista-agentti**: Kirjoittaa opetusohjelman luonnoksen annetun rungon ja URL-osoitteiden perusteella.
-2.  **Sisällöntarkastaja-agentti**: Tarkistaa luonnoksen ja sen, ylittääkö sanamäärä 200 sanaa.
+1.  **Evangelist-Agent**: Kirjoittaa opetusohjelman luonnoksen annetun rungon ja URL-osoitteiden perusteella.
+2.  **ContentReviewer-Agent**: Tarkistaa luonnoksen ja sen, ylittääkö sanamäärä 200 sanaa.
 3.  **Ehdollinen haara**:
-      * **Jos hyväksytty (`Yes`)**: Työnkulku jatkuu kohteeseen `Publisher-Agent`.
-      * **Jos hylätty (`No`)**: Työnkulku pysähtyy ja tulostaa hylkäyksen syyn.
-4.  **Julkaisija-agentti**: Jos luonnos hyväksytään, tämä agentti tallentaa sisällön Markdown-tiedostoon.
+      * **Jos hyväksytään (`Yes`)**: Työnkulku jatkuu `Publisher-Agent`.
+      * **Jos hylätään (`No`)**: Työnkulku pysähtyy ja tulosteena annetaan hylkäyksen syy.
+4.  **Publisher-Agent**: Jos luonnos hyväksytään, tämä agentti tallentaa sisällön Markdown-tiedostoon.
 
-#### Python-toteutuksen analysointi
+#### Python-toteutuksen analyysi
 
-Tässä esimerkissä ehdollinen logiikka toteutetaan mukautetulla funktiolla, `select_targets`. Tämä funktio välitetään kohteelle `add_multi_selection_edge_group`, ja se ohjaa työnkulkua tarkastajan tulosteen `review_result`-kentän perusteella.
+Tässä esimerkissä käytetään mukautettua funktiota, `select_targets`, ehdollisen logiikan toteuttamiseen. Tämä funktio välitetään `add_multi_selection_edge_group` -komponentille, joka ohjaa työnkulkua arvioijan tulosteen `review_result` kentän perusteella.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Mukautettuja suorittimia, kuten `to_reviewer_result`, käytetään agenttien JSON-tulosteen jäsentämiseen ja muuntamiseen vahvasti tyypitetyiksi objekteiksi, joita valintafunktio voi tarkastella.
+Mukautettuja suoritusyksiköitä, kuten `to_reviewer_result` , käytetään agenttien JSON-tulosteen jäsentämiseen ja muuntamiseen vahvasti tyypitetyiksi olioiksi, joita valintafunktio voi tarkastella.
 
-#### .NET (C\#) -toteutuksen analysointi
+#### .NET (C\#) -toteutuksen analyysi
 
-.NETissä luonnostelija käyttää projektin Grounding with Bing Search -yhteyttä. Tarkastajan jäsennellystä vastauksesta muodostuu `ReviewResult`; tyypitetyt kaariehdot valitsevat Code Interpreter -julkaisijan tai tarkistusilmoituksen.
+.NETissä luonnoksen laatija käyttää projektin Grounding with Bing Search -yhteyttä. Arvioijan rakenteisesta vastauksesta tulee `ReviewResult`; tyypitetyt reunaehdot valitsevat joko Code Interpreter -julkaisijan tai muokkausilmoituksen.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Vain `Yes` siirtyy kohteeseen `publishExecutor`; `No` lähettää syyn ja luonnoksen takaisin tarkistettavaksi. Tarkistussuoritin hylkää kaikki muut arvot.
+Vain `Yes` päätyy `publishExecutor`; `No` lähettää syyn ja luonnoksen takaisin muokattavaksi. Arviointisuoritusyksikkö hylkää kaikki muut arvot.
 
 ## Yhteenveto
 
-Microsoft Agent Framework Workflow tarjoaa vankan ja joustavan perustan monimutkaisten multiagenttijärjestelmien orkestrointiin. Graafipohjaisen arkkitehtuurinsa ja keskeisten komponenttiensa ansiosta kehittäjät voivat suunnitella ja toteuttaa kehittyneitä työnkulkuja sekä Pythonilla että .NETillä. Tarvitseepa sovelluksesi yksinkertaista peräkkäistä käsittelyä, rinnakkaista suorittamista tai dynaamista ehdollista logiikkaa, kehys tarjoaa työkalut tehokkaiden, skaalautuvien ja tyypiturvallisten tekoälyratkaisujen rakentamiseen.
+Microsoft Agent Framework Workflow tarjoaa vankan ja joustavan perustan monimutkaisten moniagenttijärjestelmien orkestrointiin. Graafipohjaisen arkkitehtuurinsa ja keskeisten komponenttiensa ansiosta kehittäjät voivat suunnitella ja toteuttaa kehittyneitä työnkulkuja sekä Pythonissa että .NETissä. Tarvitsipa sovelluksesi yksinkertaista peräkkäistä käsittelyä, rinnakkaista suorittamista tai dynaamista ehdollista logiikkaa, kehys tarjoaa työkalut tehokkaiden, skaalautuvien ja tyyppiturvallisten tekoälyratkaisujen rakentamiseen.
 
 ---
 

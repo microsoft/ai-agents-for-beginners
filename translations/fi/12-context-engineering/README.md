@@ -1,60 +1,60 @@
-# Kontekstisuunnittelu tekoälyagentteja varten
+# Kontekstisuunnittelu tekoälyagenteille
 
 [![Kontekstisuunnittelu](../../../translated_images/fi/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
-> _(Klikkaa yllä olevaa kuvaa nähdäksesi tämän oppitunnin videon)_
+> _(Napsauta yllä olevaa kuvaa katsoaksesi tämän oppitunnin videon)_
 
-On tärkeää ymmärtää sen sovelluksen monimutkaisuus, jota varten tekoälyagentti rakennetaan, jotta voidaan luoda luotettava agentti. Meidän täytyy rakentaa tekoälyagentteja, jotka hallitsevat tiedon tehokkaasti ja pystyvät vastaamaan monimutkaisiin tarpeisiin, jotka menevät kehotteiden suunnittelun ulkopuolelle.
+Sen sovelluksen monimutkaisuuden ymmärtäminen, jota varten rakennat tekoälyagenttia, on tärkeää luotettavan agentin luomiseksi. Meidän on rakennettava tekoälyagentteja, jotka hallitsevat tietoa tehokkaasti vastatakseen monimutkaisiin tarpeisiin pelkkää kehotetekniikkaa laajemmin.
 
-Tässä oppitunnissa tarkastelemme, mitä kontekstisuunnittelu on ja mitä roolia se näyttelee tekoälyagenttien rakentamisessa.
+Tässä oppitunnissa tarkastelemme, mitä kontekstisuunnittelu tarkoittaa ja mikä sen rooli on tekoälyagenttien rakentamisessa.
 
 ## Johdanto
 
-Tämä oppitunti kattaa:
+Tässä oppitunnissa käsitellään seuraavia aiheita:
 
-• **Mitä kontekstisuunnittelu on** ja miksi se poikkeaa kehotteiden suunnittelusta.
+• **Mitä kontekstisuunnittelu on** ja miten se eroaa kehotetekniikasta.
 
-• **Tehokkaan kontekstisuunnittelun strategiat**, mukaan lukien miten kirjoittaa, valita, pakata ja erotella tietoa.
+• **Tehokkaan kontekstisuunnittelun strategiat**, mukaan lukien tiedon kirjoittaminen, valitseminen, tiivistäminen ja eristäminen.
 
-• **Yleiset kontekstivirheet**, jotka voivat estää tekoälyagenttisi toimintaa, ja kuinka ne korjataan.
+• **Yleiset kontekstin virhetilanteet** jotka voivat suistaa tekoälyagenttisi raiteiltaan, ja niiden korjaaminen.
 
 ## Oppimistavoitteet
 
-Oppitunnin suorittamisen jälkeen ymmärrät miten:
+Oppitunnin suoritettuasi ymmärrät, miten voit:
 
-• **Määritellään kontekstisuunnittelu** ja erotetaan se kehotteiden suunnittelusta.
+• **Määritellä kontekstisuunnittelun** ja erottaa sen kehotetekniikasta.
 
-• **Tunnistetaan kontekstin keskeiset osat** suurten kielimallien (LLM) sovelluksissa.
+• **Tunnistaa kontekstin keskeiset osat** suurissa kielimalleissa (LLM) käyttävissä sovelluksissa.
 
-• **Sovelletaan strategioita kontekstin kirjoittamiseksi, valitsemiseksi, pakkaamiseksi ja eristämiseksi** agentin suorituskyvyn parantamiseksi.
+• **Soveltaa kontekstin kirjoittamisen, valitsemisen, tiivistämisen ja eristämisen strategioita** agentin suorituskyvyn parantamiseksi.
 
-• **Tunnistetaan tavalliset kontekstivirheet** kuten myrkytys, häiriö, sekaannus ja ristiriita sekä toteutetaan niiden lieventämistekniikat.
+• **Tunnistaa yleiset kontekstin virhetilanteet** kuten myrkyttymisen, häiriintymisen, sekaannuksen ja ristiriidan, sekä toteuttaa niiden lieventämiseen tarkoitettuja tekniikoita.
 
-## Mitä on kontekstisuunnittelu?
+## Mitä kontekstisuunnittelu on?
 
-Tekoälyagenteille konteksti on se, mikä ohjaa agentin suunnittelua suorittaa tiettyjä toimia. Kontekstisuunnittelu tarkoittaa käytäntöä varmistaa, että tekoälyagentilla on oikea tieto seuraavan tehtävävaiheen suorittamiseen. Konteksti-ikkuna on kooltaan rajallinen, joten agenttien kehittäjinä meidän täytyy rakentaa järjestelmiä ja prosesseja tiedon lisäämisen, poistamisen ja tiivistämisen hallitsemiseksi konteksti-ikkunassa.
+Tekoälyagenteille konteksti ohjaa tekoälyagentin suunnittelua ja saa sen suorittamaan tiettyjä toimia. Kontekstisuunnittelussa varmistetaan, että tekoälyagentilla on tehtävän seuraavan vaiheen suorittamiseen tarvittavat tiedot. Konteksti-ikkunan koko on rajallinen, joten agenttien rakentajina meidän on kehitettävä järjestelmiä ja prosesseja, joilla konteksti-ikkunaan lisättävää tietoa hallitaan, siitä poistetaan tietoa ja sitä tiivistetään.
 
-### Kehote- ja kontekstisuunnittelu
+### Kehotetekniikka ja kontekstisuunnittelu
 
-Kehotesuunnittelu keskittyy yhteen staattiseen ohjeistukseen ohjaamaan tekoälyagentteja sääntöjen avulla. Kontekstisuunnittelu puolestaan hallitsee dynaamista tietomäärää, mukaan lukien alkuperäinen kehotus, varmistaakseen, että tekoälyagentilla on tarvittavat tiedot ajan mittaan. Kontekstisuunnittelun päätavoite on tehdä tämä prosessi toistettavaksi ja luotettavaksi.
+Kehotetekniikassa keskitytään yhteen staattiseen ohjekokonaisuuteen, jolla tekoälyagentteja ohjataan tehokkaasti sääntöjen avulla. Kontekstisuunnittelussa hallitaan dynaamista tietokokonaisuutta, johon sisältyy myös alkuperäinen kehote, jotta tekoälyagentilla on tarvitsemansa tiedot ajan mittaan. Kontekstisuunnittelun keskeisenä ajatuksena on tehdä tästä prosessista toistettava ja luotettava.
 
 ### Kontekstin tyypit
 
 [![Kontekstin tyypit](../../../translated_images/fi/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-On tärkeää muistaa, että konteksti ei ole vain yksi asia. Tekoälyagentin tarvitsema tieto voi tulla monista eri lähteistä, ja meidän tehtävämme on varmistaa agentin pääsy näihin lähteisiin:
+On tärkeää muistaa, ettei konteksti ole vain yksi asia. Tekoälyagentin tarvitsemat tiedot voivat olla peräisin monista eri lähteistä, ja meidän tehtävämme on varmistaa, että agentilla on pääsy näihin lähteisiin:
 
-Kontekstin tyypit, joita tekoälyagentin täytyy ehkä hallita, sisältävät:
+Tekoälyagentin hallinnoitaviin kontekstitietoihin voivat kuulua seuraavat:
 
-• **Ohjeet:** Nämä ovat agentin ”sääntöjä” – kehotteita, järjestelmäviestejä, muutama esimerkkitapaus (näyttää tekoälylle miten tehdä jokin asia) ja työkalujen kuvauksia, joita se voi käyttää. Tämä on alue, jossa kehotteiden suunnittelu yhdistyy kontekstisuunnitteluun.
+• **Ohjeet:** Nämä ovat kuin agentin ”säännöt” – kehotteita, järjestelmäviestejä ja muutaman esimerkin kehotteita, (jotka näyttävät tekoälylle, miten jokin asia tehdään), sekä kuvauksia työkaluista, joita se voi käyttää. Tässä kehotetekniikan painopiste yhdistyy kontekstisuunnitteluun.
 
-• **Tiedot:** Sisältää faktoja, tietokannoista haettua tietoa tai pitkäaikaismuistia, jota agentti on kertynyt. Ayhteen voi kuulua myös hakua vahvistava generointijärjestelmä (RAG), jos agentin pitää päästä eri tietovarastoihin ja tietokantoihin käsiksi.
+• **Tietämys:** Tähän sisältyvät tosiasiat, tietokannoista haetut tiedot ja agentin ajan mittaan kartuttamat pitkäaikaiset muistot. Tähän kuuluu myös Retrieval Augmented Generation -järjestelmän integrointi (RAG) jos agentin on päästävä käsiksi eri tietämysvarastoihin ja tietokantoihin.
 
-• **Työkalut:** Nämä ovat ulkoisten funktioiden, API:en ja MCP-palvelinten määritelmiä, joita agentti voi kutsua, ja niiden käytöstä saatua palautetta (tuloksia).
+• **Työkalut:** Nämä ovat ulkoisten funktioiden, API-rajapintojen ja MCP-palvelimien määrityksiä, joita agentti voi kutsua, sekä niistä saatavaa palautetta (tuloksia) niiden käytöstä.
 
-• **Keskusteluhistoria:** Käyttäjän kanssa käyty jatkuva vuoropuhelu. Ajan kuluessa nämä keskustelut pitenevät ja monimutkaistuvat, mikä vie tilaa konteksti-ikkunassa.
+• **Keskusteluhistoria:** Käyttäjän kanssa käyty jatkuva vuoropuhelu. Ajan mittaan nämä keskustelut pitenevät ja monimutkaistuvat, jolloin ne vievät tilaa konteksti-ikkunassa.
 
-• **Käyttäjän mieltymykset:** Ajan myötä opittua tietoa käyttäjän mieltymyksistä tai ei-mieltymyksistä. Näitä voidaan tallentaa ja käyttää päätöksiä tehtäessä käyttäjän avuksi.
+• **Käyttäjän mieltymykset:** Ajan mittaan opitut tiedot käyttäjän mieltymyksistä ja vastenmielisyyksistä. Ne voidaan tallentaa ja ottaa käyttöön keskeisiä päätöksiä tehtäessä käyttäjän auttamiseksi.
 
 ## Tehokkaan kontekstisuunnittelun strategiat
 
@@ -62,123 +62,122 @@ Kontekstin tyypit, joita tekoälyagentin täytyy ehkä hallita, sisältävät:
 
 [![Kontekstisuunnittelun parhaat käytännöt](../../../translated_images/fi/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-Hyvä kontekstisuunnittelu alkaa hyvällä suunnittelulla. Tässä on lähestymistapa, joka auttaa sinua aloittamaan kontekstisuunnittelun soveltamisen:
+Hyvä kontekstisuunnittelu alkaa hyvästä suunnittelusta. Seuraava lähestymistapa auttaa sinua pohtimaan, miten kontekstisuunnittelua voi soveltaa:
 
-1. **Määrittele selkeät tulokset** – Tekoälyagentille annettujen tehtävien tulokset tulee määritellä selkeästi. Vastaa kysymykseen – ”Miltä maailma näyttää, kun tekoälyagentti on suorittanut tehtävänsä?” Toisin sanoen, mitä muutosta, tietoa tai vastausta käyttäjä saa hyväksi agentin kanssa vuorovaikutuksen jälkeen.
-2. **Kartoitä konteksti** – Kun olet määritellyt agentin tehtävien tulokset, sinun täytyy vastata kysymykseen ”Mitä tietoa agentti tarvitsee tehtävän suorittamiseen?”. Tällä tavoin voit alkaa kartoittaa, mistä tämä tieto löytyy.
-3. **Luo kontekstiputket** – Kun tiedät, mistä tieto löytyy, täytyy pohtia ”Miten agentti saa tämän tiedon?”. Tämä voidaan toteuttaa esimerkiksi RAG-järjestelmillä, MCP-palvelimilla ja muilla työkaluilla.
+1. **Määritä selkeät tulokset** – Tekoälyagenteille annettavien tehtävien tulokset on määriteltävä selkeästi. Vastaa kysymykseen: ”Miltä maailma näyttää, kun tekoälyagentti on saanut tehtävänsä valmiiksi?” Toisin sanoen, mikä muutos, tieto tai vastaus käyttäjällä pitäisi olla tekoälyagentin kanssa asioinnin jälkeen?
+2. **Kartoita konteksti** – Kun olet määritellyt tekoälyagentin tulokset, sinun on vastattava kysymykseen: ”Mitä tietoja tekoälyagentti tarvitsee tämän tehtävän suorittamiseen?” Näin voit alkaa kartoittaa, mistä nämä tiedot löytyvät.
+3. **Luo kontekstiputket** – Kun nyt tiedät, mistä tiedot löytyvät, sinun on vastattava kysymykseen: ”Miten agentti saa nämä tiedot?” Tämä voidaan toteuttaa monella tavalla, kuten RAG:n, MCP-palvelimien ja muiden työkalujen avulla.
 
-### Käytännölliset strategiat
+### Käytännön strategiat
 
-Suunnittelu on tärkeää, mutta kun tieto alkaa virrata agentin konteksti-ikkunaan, tarvitsemme käytännöllisiä strategioita sen hallintaan:
+Suunnittelu on tärkeää, mutta kun tietoa alkaa virrata agentin konteksti-ikkunaan, tarvitsemme käytännön strategioita sen hallintaan:
 
 #### Kontekstin hallinta
 
-Vaikka jotkut tiedot lisätään konteksti-ikkunaan automaattisesti, kontekstisuunnittelu tarkoittaa aktiivisempaa tiedon hallintaa, joka voidaan toteuttaa muutamilla strategioilla:
+Vaikka osa tiedoista lisätään konteksti-ikkunaan automaattisesti, kontekstisuunnittelussa otetaan näiden tietojen käsittelyssä aktiivisempi rooli. Tämä voidaan toteuttaa muutamilla strategioilla:
 
- 1. **Agentin muistiinpanoalue**
- Tämä mahdollistaa tekoälyagentille muistiinpanojen tekemisen tärkeistä tiedoista kyseisen istunnon aikana. Sen tulisi sijaita konteksti-ikkunan ulkopuolella tiedostossa tai ajonaikaisessa objektissa, johon agentti voi tarvittaessa palata istunnon aikana.
+ 1. **Agentin muistiinpanotila**
+ Tämän avulla tekoälyagentti voi tehdä muistiinpanoja nykyiseen tehtävään ja käyttäjän kanssa käytävään vuorovaikutukseen liittyvistä tiedoista yhden istunnon aikana. Muistiinpanot tulee tallentaa konteksti-ikkunan ulkopuolelle tiedostoon tai suorituksenaikaiseen objektiin, josta agentti voi tarvittaessa hakea ne myöhemmin saman istunnon aikana.
 
- 2. **Muistot**
- Muistiinpanot sopivat tiedon hallintaan yksittäisen istunnon ulkopuolella. Muistot mahdollistavat agenttien tallentaa ja hakea relevanttia tietoa useiden istuntojen yli. Tämä voi sisältää yhteenvetoja, käyttäjän mieltymyksiä ja palautetta tulevia parannuksia varten.
+ 2. **Muistit**
+ Muistiinpanotila soveltuu hyvin yhden istunnon tietojen hallintaan konteksti-ikkunan ulkopuolella. Muistien avulla agentit voivat tallentaa ja hakea olennaisia tietoja useiden istuntojen välillä. Tällaisia tietoja voivat olla yhteenvedot, käyttäjän mieltymykset ja palaute, jonka avulla toimintaa voidaan parantaa tulevaisuudessa.
 
- 3. **Kontekstin pakkaaminen**
-  Kun konteksti-ikkuna kasvaa ja on lähellä rajaansa, voidaan käyttää tekniikoita kuten tiivistämistä ja karsintaa. Tämä tarkoittaa tärkeimmän tiedon säilyttämistä tai vanhempien viestien poistamista.
+ 3. **Kontekstin tiivistäminen**
+  Kun konteksti-ikkuna kasvaa ja lähestyy rajaa, voidaan käyttää esimerkiksi yhteenvetojen tekemistä ja sisällön karsimista. Tällöin säilytetään vain olennaisimmat tiedot tai poistetaan vanhempia viestejä.
   
  4. **Moniagenttijärjestelmät**
-  Moniagenttijärjestelmän kehittäminen on kontekstisuunnittelua, koska jokaisella agentilla on oma konteksti-ikkunansa. Miten tämä konteksti jaetaan ja välitetään eri agenteille on myös suunniteltava, kun rakennetaan näitä järjestelmiä.
+  Moniagenttijärjestelmän kehittäminen on yksi kontekstisuunnittelun muoto, sillä jokaisella agentilla on oma konteksti-ikkunansa. Näitä järjestelmiä rakennettaessa on myös suunniteltava, miten konteksti jaetaan ja välitetään eri agenteille.
   
  5. **Hiekkalaatikkoympäristöt**
-  Jos agentin täytyy suorittaa koodia tai prosessoida suuria tietomääriä dokumentissa, se voi vaatia paljon tokeneita tulosten käsittelyyn. Sen sijaan, että kaikki tieto olisi tallennettuna konteksti-ikkunaan, agentti voi käyttää hiekkalaatikkoympäristöä, joka suorittaa koodin ja lukee vain tulokset ja muut olennaiset tiedot.
+  Jos agentin on suoritettava koodia tai käsiteltävä asiakirjan suuria tietomääriä, tulosten käsittely voi kuluttaa paljon tokeneita. Sen sijaan, että kaikki tallennettaisiin konteksti-ikkunaan, agentti voi käyttää hiekkalaatikkoympäristöä, jossa koodi suoritetaan ja josta luetaan vain tulokset ja muut olennaiset tiedot.
   
- 6. **Ajonaikaiset tilakontit**
-   Tämä tehdään luomalla tietokontteja hallitsemaan tilanteita, joissa agentin täytyy päästä tiettyihin tietoihin käsiksi. Monimutkaisissa tehtävissä tämä mahdollistaa agentin tallentaa jokaisen alitehtävän tulokset vaihe vaiheelta ja pitää konteksti sidottuna vain kyseiseen alitehtävään.
+ 6. **Suorituksenaikaiset tilaoliot**
+   Tämä toteutetaan luomalla tietosäiliöitä tilanteisiin, joissa agentin on päästävä käsiksi tiettyihin tietoihin. Monimutkaisessa tehtävässä agentti voi tallentaa kunkin alitehtävän tulokset vaihe vaiheelta, jolloin konteksti liittyy vain kyseiseen alitehtävään.
 
 #### Kontekstin tarkastelu
 
-Kun olet käyttänyt jonkin näistä strategioista, on hyvä tarkistaa, mitä seuraava mallikutsu todellisuudessa sai. Hyvä virheenkorjauskysymys on:
+Kun olet soveltanut jotakin näistä strategioista, kannattaa tarkistaa, mitä seuraava mallikutsu todella vastaanotti. Hyödyllinen virheenjäljityskysymys on:
 
-> Latasiko agentti liikaa kontekstia, väärää kontekstia vai jäikö tarvittava konteksti puuttumaan?
+> Latasiko agentti liikaa kontekstia, vääränlaista kontekstia vai jäikö siltä puuttumaan tarvitsemansa konteksti?
 
-Et tarvitse tallentaa raakakehotteita, työkalujen tulosteita tai muistisisältöä vastataksesi tuohon kysymykseen. Tuotannossa suositaan pieniä kontekstin tarkastuslokeja, jotka tallentavat määriä, tunnuksia, hajautteita ja politiikan merkintöjä:
+Tähän kysymykseen vastaaminen ei edellytä raakamuotoisten kehotteiden, työkalujen tulosteiden tai muistisisältöjen kirjaamista lokiin. Tuotantokäytössä kannattaa tallentaa pieniä kontekstin tarkastelutietueita, joihin kirjataan määrät, tunnisteet, tiivisteet ja käytäntömerkinnät:
 
-- **Valinta:** Seuraa kuinka monta ehdokaslohkoa, työkalua tai muistia harkittiin, kuinka monta valittiin ja mikä sääntö tai pistemäärä suodatettiin muut pois.
-- **Pakkaaminen:** Tallenna lähdealue tai jäljitunnus, yhteenvetotunnus, arvioitu tokenien määrä ennen ja jälkeen pakkaamisen, ja jätettiinkö raakasisältö pois seuraavasta kutsusta.
-- **Eristäminen:** Merkitse mikä alitehtävä suoritettiin erillisellä agentilla, istunnolla tai hiekkalaatikossa, mikä rajattu yhteenveto palautettiin, ja pysyikö suuri työkalun tulostus vanhemman agentin ulkopuolella.
-- **Muisti ja RAG:** Tallenna haun dokumenttitunnukset, muistotunnukset, pistemäärät, valitut tunnukset ja sensuurin tila täydellisen haetun tekstin sijaan.
-- **Turvallisuus ja yksityisyys:** Suosi hajautteita, tunnuksia, tokenipusseja ja politiikan merkintöjä arkaluonteisen kehotetekstin, työkalujen argumenttien, tulosten tai käyttäjän muistojen sijaan.
+- **Valinta:** Seuraa, kuinka monta ehdokaspalaa, työkalua tai muistia harkittiin, kuinka monta valittiin ja mikä sääntö tai pistemäärä aiheutti muiden suodattamisen pois.
+- **Tiivistäminen:** Kirjaa lähdealue tai jäljitystunniste, yhteenvetotunniste, arvioitu tokenmäärä ennen tiivistämistä ja sen jälkeen sekä tieto siitä, jätettiinkö raakasisältö pois seuraavasta kutsusta.
+- **Eristäminen:** Merkitse, mikä alitehtävä suoritettiin erillisessä agentissa, istunnossa tai hiekkalaatikossa, millainen rajattu yhteenveto palautettiin ja pysyikö suuri työkalutuloste pääagentin kontekstin ulkopuolella.
+- **Muisti ja RAG:** Tallenna haettujen asiakirjojen tunnisteet, muistitunnisteet, pisteet, valitut tunnisteet ja tietojen peittämisen tila koko haetun tekstin sijaan.
+- **Turvallisuus ja yksityisyys:** Suosi tiivisteitä, tunnisteita, tokenmääriä ja käytäntömerkintöjä arkaluonteisten kehotetekstien, työkalujen argumenttien, työkalujen tulosten tai käyttäjän muistisisältöjen sijaan.
 
-Tavoite ei ole säilyttää enemmän kontekstia, vaan jättää riittävästi todisteita, jotta kehittäjä voi selvittää, mikä kontekstistrategia käytettiin ja muutiko se seuraavaa mallikutsua tarkoitetulla tavalla.
+Tavoitteena ei ole säilyttää enemmän kontekstia. Tarkoituksena on jättää riittävästi näyttöä, jotta kehittäjä voi selvittää, mitä kontekstistrategiaa käytettiin ja muuttiko se seuraavaa mallikutsua aiotulla tavalla.
 
 ### Esimerkki kontekstisuunnittelusta
 
-Kuvitellaan, että haluamme tekoälyagentin, joka **”Varaisi minulle matkan Pariisiin.”**
+Oletetaan, että haluamme tekoälyagentin **"varaavan minulle matkan Pariisiin."**
 
-• Yksinkertainen agentti, joka käyttää vain kehotteiden suunnittelua, voisi vain vastata: **”Selvä, milloin haluaisit mennä Pariisiin?”**. Se käsitteli kysymyksesi suoraan juuri silloin, kun käyttäjä sitä kysyi.
+• Yksinkertainen agentti, joka käyttää vain kehotetekniikkaa, saattaisi vastata vaikkapa näin: **"Selvä, milloin haluaisit matkustaa Pariisiin?**". Se käsitteli vain suoran kysymyksesi sillä hetkellä, kun käyttäjä sen esitti.
 
-• Agentti, joka käyttää tässä käsiteltyjä kontekstisuunnittelun strategioita, tekisi paljon enemmän. Ennen vastaamista järjestelmä voisi:
+• Kontekstisuunnittelustrategioita käyttävä agentti toimisi paljon laajemmin. Ennen vastaamista sen järjestelmä voisi esimerkiksi:
 
-  ◦ **Tarkistaa kalenterisi** saatavilla olevien päivämäärien osalta (hakea reaaliaikaista dataa).
+  ◦ **Tarkistaa kalenterisi** vapaiden päivien varalta (ja hakea ajantasaisia tietoja).
 
- ◦ **Muistaa aiemmat matkustusehdotuksesi** (pitkäaikaismuistista) kuten suosikkilentoyhtiösi, budjetin tai suoran lennon mieltymyksen.
+ ◦ **Palauttaa mieleen aiemmat matkustusmieltymyksesi** (pitkäaikaisesta muistista) kuten suosikkilentoyhtiösi, budjettisi ja sen, suositko suoria lentoja.
 
- ◦ **Tunnistaa käytettävissä olevat työkalut** lento- ja hotellivarausta varten.
+ ◦ **Tunnistaa käytettävissä olevat työkalut** lentojen ja hotellien varaamiseen.
 
-- Sitten esimerkkivastauksena voisi olla: ”Hei [Nimesi]! Näen, että olet vapaa lokakuun ensimmäisellä viikolla. Haluatko, että etsin suoria lentoja Pariisiin [Suosikkilentoyhtiö] ja normaalissa budjetissasi [Budjetti]?” Tämä rikkaampi, kontekstia huomioiva vastaus osoittaa kontekstisuunnittelun voimaa.
+- Esimerkkivastaus voisi sitten olla: ”Hei [Your Name]! Näen, että olet vapaa lokakuun ensimmäisellä viikolla. Etsinkö suoria lentoja Pariisiin [Preferred Airline] tavanomaisen budjettisi puitteissa [Budget]?” Tämä rikkaampi, kontekstitietoinen vastaus havainnollistaa kontekstisuunnittelun voimaa.
 
-## Yleisiä kontekstivirheitä
+## Yleiset kontekstin virhetilanteet
 
-### Kontekstin myrkytys
+### Kontekstin myrkyttyminen
 
-**Mitä se on:** Kun harhahallusinaatio (LLM:n tuottama virheellinen tieto) tai virhe pääsee kontekstiin ja siihen viitataan toistuvasti, mikä saa agentin tavoittelemään mahdottomia päämääriä tai kehittämään järjettömiä strategioita.
+**Mitä se on:** Kun hallusinaatio (LLM:n tuottama virheellinen tieto) tai virhe päätyy kontekstiin ja siihen viitataan toistuvasti, agentti voi alkaa tavoitella mahdottomia päämääriä tai kehittää järjettömiä strategioita.
 
-**Mitä tehdä:** Toteuta **kontekstin validoiminen** ja **eristäminen**. Vahvista tiedon oikeellisuus ennen sen lisäämistä pitkäaikaismuistiin. Jos mahdollinen myrkytys havaitaan, aloita uudet kontekstiketjut estämään virheellisen tiedon leviäminen.
+**Mitä tehdä:** Ota käyttöön **kontekstin validointi** ja **karanteeni**. Tarkista tiedot ennen niiden lisäämistä pitkäaikaiseen muistiin. Jos mahdollinen myrkyttyminen havaitaan, aloita uudet kontekstiketjut, jotta virheellinen tieto ei leviä.
 
-**Matkavarauksen esimerkki:** Agenttisi tuo harhaanjohtavasti esiin **suoran lennon pienen paikallislentokentän ja kaukana sijaitsevan kansainvälisen kaupungin välillä**, joka ei todellisuudessa tarjoa kansainvälisiä lentoja. Tämä olematon lentotieto tallentuu kontekstiin. Kun pyydät agenttia varaamaan matkan, se yrittää jatkuvasti etsiä lippuja tälle mahdottomalle reitille, mikä aiheuttaa toistuvia virheitä.
+**Esimerkki lentomatkan varaamisesta:** Agenttisi kuvittelee **suoran lennon pieneltä paikalliselta lentoasemalta kaukaiseen kansainväliseen kaupunkiin** vaikka lentoasemalta ei todellisuudessa ole kansainvälisiä lentoja. Tämä olematon lentoyhteys tallentuu kontekstiin. Kun myöhemmin pyydät agenttia tekemään varauksen, se yrittää jatkuvasti löytää lippuja tälle mahdottomalle reitille, mikä johtaa toistuviin virheisiin.
 
-**Ratkaisu:** Toteuta vaihe, joka **tarkistaa lennon olemassaolon ja reitit reaaliaikaisella API:lla** _ennen_ kuin lentotiedot lisätään agentin työkontekstiin. Jos tarkistus epäonnistuu, virheellinen tieto laitetaan "eristykseen" eikä sitä käytetä enää.
+**Ratkaisu:** Toteuta vaihe, joka **varmistaa lentojen olemassaolon ja reitit reaaliaikaisen API:n avulla** _ennen kuin_ lentotieto lisätään agentin työskentelykontekstiin. Jos validointi epäonnistuu, virheellinen tieto ”asetetaan karanteeniin” eikä sitä enää käytetä.
 
-### Kontekstihäiriö
+### Kontekstin aiheuttama häiriintyminen
 
-**Mitä se on:** Kun konteksti kasvaa niin suureksi, että malli keskittyy liikaa kertyneeseen historiaan eikä siihen, mitä se on oppinut koulutuksessa, mikä johtaa toistuviin tai epäavuliaisiin toimintoihin. Mallit voivat alkaa tehdä virheitä jo ennen kuin konteksti-ikkuna on täynnä.
+**Mitä se on:** Kun konteksti kasvaa niin suureksi, että malli keskittyy liikaa kertyneeseen historiaan sen sijaan, että hyödyntäisi koulutuksessa oppimaansa, seurauksena voi olla toistuvaa tai hyödytöntä toimintaa. Mallit saattavat alkaa tehdä virheitä jo ennen konteksti-ikkunan täyttymistä.
 
-**Mitä tehdä:** Käytä **kontekstin tiivistystä**. Purista ajoittain kertyneen tiedon tiiviimpiin yhteenvetoihin, säilyttäen tärkeät tiedot ja jättämällä pois epäolennaisen historian. Tämä auttaa "nollaamaan" keskittymisen.
+**Mitä tehdä:** Käytä **kontekstin tiivistämistä**. Tiivistä kertyneet tiedot ajoittain lyhyemmiksi yhteenvedoiksi, joissa tärkeät yksityiskohdat säilyvät ja toisteinen historia poistetaan. Tämä auttaa ”palauttamaan” fokuksen.
 
-**Matkavarauksen esimerkki:** Olet keskustellut pitkään monista unelmakohteista sisältäen yksityiskohtaisen kuvauksen vaelluksestasi kaksi vuotta sitten. Kun lopulta pyydät **”etsi minulle halpa lento ensi kuulle”**, agentti jumittuu vanhoihin, epäolennaisiin tietoihin ja kysyy jatkuvasti reppuvälineistäsi tai aiemmista reittisuunnitelmista, unohtaen nykyisen pyynnön.
+**Esimerkki lentomatkan varaamisesta:** Olet keskustellut pitkään monista unelmiesi matkakohteista ja kertonut yksityiskohtaisesti kahden vuoden takaisesta reppureissustasi. Kun lopulta pyydät agenttia **"etsimään minulle edullisen lennon** **ensi kuulle****,"** agentti juuttuu vanhoihin ja epäolennaisiin yksityiskohtiin ja kyselee jatkuvasti reppureissusi varusteista tai aiemmista matkasuunnitelmista nykyisen pyyntösi sijaan.
 
-**Ratkaisu:** Tietyn määrän vuorovaikutuksia jälkeen tai kontekstin kasvaessa liikaa agentin tulisi **tiivistää keskustelun viimeisimmät ja oleellisimmat osat** – keskittyen tämänhetkisiin matkapäiviin ja kohteeseen – ja käyttää tätä tiivistelmää seuraavassa LLM-kutsussa, hyläten vähemmän olennaisen historiakeskustelun.
+**Ratkaisu:** Tietyn vuoromäärän jälkeen tai kontekstin kasvaessa liian suureksi agentin pitäisi **tehdä yhteenveto keskustelun uusimmista ja olennaisimmista osista** – keskittyä nykyisiin matkapäiviisi ja määränpäähäsi – ja käyttää tiivistettyä yhteenvetoa seuraavassa LLM-kutsussa sekä hylätä vähemmän olennainen aiempi keskustelu.
 
-### Kontekstin sekaannus
+### Kontekstin aiheuttama sekaannus
 
-**Mitä se on:** Kun tarpeettoman suuri konteksti, usein liian monien käytettävissä olevien työkalujen muodossa, saa mallin tuottamaan huonoja vastauksia tai kutsumaan epäolennaisia työkaluja. Pienemmät mallit ovat tähän erityisen alttiita.
+**Mitä se on:** Kun tarpeeton konteksti, usein liian suuri määrä käytettävissä olevia työkaluja, saa mallin tuottamaan huonoja vastauksia tai kutsumaan epäolennaisia työkaluja. Pienet mallit ovat erityisen alttiita tälle.
 
-**Mitä tehdä:** Toteuta **työkalujen hallinta** RAG-tekniikoilla. Tallenna työkalujen kuvaukset vektoritietokantaan ja valitse _vain_ tehtävään relevantit työkalut. Tutkimukset osoittavat, että työkalujen määrän rajoittaminen alle 30:n on tehokasta.
+**Mitä tehdä:** Ota käyttöön **työkalujen valikoiman hallinta** RAG-tekniikoita hyödyntäen. Tallenna työkalujen kuvaukset vektoritietokantaan ja valitse _vain_ kullekin tehtävälle olennaisimmat työkalut. Tutkimusten mukaan valittavien työkalujen määrä kannattaa rajata alle 30:een.
 
-**Matkavarauksen esimerkki:** Agentilla on käytössään kymmeniä työkaluja: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations` jne. Kysyt, **"Mikä on paras tapa liikkua Pariisissa?"** Suuren työkalumäärän vuoksi agentti hämmentyy ja yrittää kutsua `book_flight` _Pariisin sisällä_ tai `rent_car` vaikka suosittelet joukkoliikennettä, koska työkalukuvausten tiedot voivat mennä päällekkäin tai agentti ei pysty valitsemaan parasta.
+**Esimerkki lentomatkan varaamisesta:** Agentillasi on käytössään kymmeniä työkaluja: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, ja niin edelleen. Kysyt: **"Mikä on paras tapa liikkua Pariisissa?"** Työkalujen suuren määrän vuoksi agentti hämmentyy ja yrittää kutsua `book_flight` _Pariisin sisällä_ tai `rent_car` vaikka suosit julkista liikennettä, sillä työkalujen kuvaukset voivat mennä päällekkäin tai agentti ei yksinkertaisesti osaa valita parasta vaihtoehtoa.
 
-**Ratkaisu:** Käytä **RAGia työkalukuvausten päällä**. Kun kysyt liikkumistavasta Pariisissa, järjestelmä hakee *vain* relevantit työkalut kuten `rent_car` tai `public_transport_info` kyselysi perusteella, esittäen fokusoidun työkalusarjan LLM:lle.
+**Ratkaisu:** Käytä **RAG:ia työkalujen kuvausten hakuun**. Kun kysyt, miten Pariisissa kannattaa liikkua, järjestelmä hakee dynaamisesti _vain_ olennaisimmat työkalut, kuten `rent_car` tai `public_transport_info` kyselysi perusteella ja esittää LLM:lle rajatun työkalukokoelman.
 
 ### Kontekstin ristiriita
 
-**Mitä se on:** Kun ristiriitaista tietoa on kontekstissa, mikä johtaa epäjohdonmukaiseen päättelyyn tai huonoihin lopullisiin vastauksiin. Tämä tapahtuu usein, kun tietoa saapuu vaiheittain ja aikaiset, väärät oletukset jäävät kontekstiin.
+**Mitä se on:** Kun konteksti sisältää ristiriitaista tietoa, mikä johtaa epäjohdonmukaiseen päättelyyn tai huonoihin lopullisiin vastauksiin. Näin käy usein, kun tietoa saapuu vaiheittain ja virheelliset alkuoletukset jäävät kontekstiin.
 
-**Mitä tehdä:** Käytä **kontekstin karsimista** ja **siirtämistä pois**. Karsiminen tarkoittaa vanhentuneen tai ristiriitaisen tiedon poistamista uusien tietojen saapuessa. Siirtäminen pois antaa mallille erillisen "muistiinpanotyötilan" tiedon käsittelyyn ilman pääkontekstin sotkemista.
+**Mitä tehdä:** Käytä **kontekstin karsimista** ja **tietojen siirtämistä sivuun**. Karsiminen tarkoittaa vanhentuneen tai ristiriitaisen tiedon poistamista uusien tietojen saapuessa. Tietojen siirtäminen sivuun antaa mallille erillisen ”muistiinpanotilan”, jossa se voi käsitellä tietoa sotkematta pääkontekstia.
 
+**Matkavarauksen esimerkki:** Kerrot aluksi agentillesi, **"Haluan lentää turistiluokassa."** Myöhemmin keskustelussa muutat mielesi ja sanot, **"Itse asiassa tällä matkalla haluan matkustaa bisnesluokassa."** Jos molemmat ohjeet jäävät kontekstiin, agentti voi saada ristiriitaisia hakutuloksia tai hämmentyä siitä, kumpaa mieltymystä sen pitäisi painottaa.
 
-**Matkavarauksen esimerkki:** Kerrot agentillesi aluksi, **"Haluan lentää economy-luokassa."** Myöhemmin keskustelun aikana muutat mieltäsi ja sanot, **"Oikeastaan, tehdään tälle matkalle business-luokka."** Jos molemmat ohjeet pysyvät kontekstissa, agentti saattaa saada ristiriitaisia hakutuloksia tai hämmentyä siitä, kumpaa mieltymystä pitää ensisijaisena.
-
-**Ratkaisu:** Toteuta **kontekstin karsinta**. Kun uusi ohje on ristiriidassa vanhan kanssa, vanhempi ohje poistetaan tai korvataan eksplisiittisesti kontekstissa. Vaihtoehtoisesti agentti voi käyttää **muistiinpanoalustaa** (scratchpad) ristiriitaisten mieltymysten sovittamiseen ennen päätöksentekoa, varmistaen, että vain lopullinen ja johdonmukainen ohje ohjaa sen toimintaa.
+**Ratkaisu:** Ota käyttöön **kontekstin karsiminen**. Kun uusi ohje on ristiriidassa vanhan kanssa, vanhempi ohje poistetaan kontekstista tai korvataan siinä nimenomaisesti. Vaihtoehtoisesti agentti voi käyttää **väliaikaista muistia** ristiriitaisten mieltymysten yhteensovittamiseen ennen päätöksentekoa, jotta sen toimintaa ohjaa vain lopullinen, johdonmukainen ohje.
 
 ## Onko sinulla lisää kysymyksiä kontekstisuunnittelusta?
 
-Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D) tavata muita oppijoita, osallistua toimistoaikoihin ja saada vastauksia AI-agenttien kysymyksiin.
+Liity [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) tavataksesi muita oppijoita, osallistuaksesi kyselytunneille ja saadaksesi vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 ## Edellinen oppitunti
 
-[Agenttien protokollat](../11-agentic-protocols/README.md)
+[Agenttiprotokollat](../11-agentic-protocols/README.md)
 
 ## Seuraava oppitunti
 
-[Muisti AI-agenteille](../13-agent-memory/README.md)
+[Tekoälyagenttien muisti](../13-agent-memory/README.md)
 
 ---
 
