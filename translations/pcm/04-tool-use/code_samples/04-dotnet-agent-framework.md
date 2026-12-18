@@ -2,38 +2,38 @@
 
 ## 📋 Wetin You Go Learn
 
-Dis notebook dey show enterprise-level tool integration patterns wey dey use Microsoft Agent Framework for .NET wit Microsoft Foundry (Responses API). You go learn how to build sophisticated agents wey get plenty specialized tools, dey use C# strong typing and .NET enterprise features.
+Dis notebook dey show enterprise-grade tool integration patterns wey dey use Microsoft Agent Framework for .NET wit Microsoft Foundry (Responses API). You go learn how to build advanced agents wit plenty specialized tools, as you dey use C#'s strong typing and .NET enterprise features.
 
-### Advanced Tool Skills Wey You Go Master
+### Advanced Tool Capabilities Wey You Go Master
 
-- 🔧 **Multi-Tool Architecture**: How to build agents wey get plenty specialized abilities
-- 🎯 **Type-Safe Tool Execution**: How to use C# compile-time validation
-- 📊 **Enterprise Tool Patterns**: Tool design and error handling wey ready for production
-- 🔗 **Tool Composition**: How to join tools together for complex business workflows
+- 🔧 **Multi-Tool Architecture**: Building agents wey get plenty specialized abilities
+- 🎯 **Type-Safe Tool Execution**: Using C#'s compile-time validation
+- 📊 **Enterprise Tool Patterns**: Tool design wey ready for production and error handling
+- 🔗 **Tool Composition**: Combining tools for complex business workflows
 
 ## 🎯 Benefits of .NET Tool Architecture
 
 ### Enterprise Tool Features
 
 - **Compile-Time Validation**: Strong typing dey make sure say tool parameters correct
-- **Dependency Injection**: IoC container integration to manage tools
-- **Async/Await Patterns**: Tool execution wey no dey block, wit proper resource management
-- **Structured Logging**: Logging integration wey dey inside to monitor tool execution
+- **Dependency Injection**: IoC container integration for managing tools
+- **Async/Await Patterns**: Tool execution wey no dey block, wit correct resource management
+- **Structured Logging**: Logging integration wey dey inside for monitoring tool execution
 
 ### Patterns Wey Ready for Production
 
-- **Exception Handling**: Complete error management wit typed exceptions
-- **Resource Management**: Proper disposal patterns and memory management
+- **Exception Handling**: Full error management wit typed exceptions
+- **Resource Management**: Correct disposal patterns and memory management
 - **Performance Monitoring**: Metrics and performance counters wey dey inside
-- **Configuration Management**: Type-safe configuration wey get validation
+- **Configuration Management**: Type-safe configuration wit validation
 
 ## 🔧 Technical Architecture
 
 ### Main .NET Tool Components
 
 - **Microsoft.Extensions.AI**: Unified tool abstraction layer
-- **Microsoft.Agents.AI**: Enterprise-level tool orchestration
-- **Microsoft Foundry (Responses API)**: High-performance API client wey get connection pooling
+- **Microsoft.Agents.AI**: Enterprise-grade tool orchestration
+- **Microsoft Foundry (Responses API)**: High-performance API client wit connection pooling
 
 ### Tool Execution Pipeline
 
@@ -54,38 +54,38 @@ graph LR
 
 ### 1. **Data Processing Tools**
 
-- **Input Validation**: Strong typing wey get data annotations
+- **Input Validation**: Strong typing wit data annotations
 - **Transform Operations**: Type-safe data conversion and formatting
-- **Business Logic**: Domain-specific calculation and analysis tools
-- **Output Formatting**: How to generate structured responses
+- **Business Logic**: Calculation and analysis tools wey dey specific to the domain
+- **Output Formatting**: Structured response generation
 
 ### 2. **Integration Tools** 
 
 - **API Connectors**: RESTful service integration wit HttpClient
 - **Database Tools**: Entity Framework integration for data access
-- **File Operations**: Secure file system operations wey get validation
+- **File Operations**: Secure file system operations wit validation
 - **External Services**: Patterns for third-party service integration
 
 ### 3. **Utility Tools**
 
 - **Text Processing**: String manipulation and formatting utilities
-- **Date/Time Operations**: Culture-aware date/time calculations
+- **Date/Time Operations**: Date calculations wey dey follow culture settings/time calculations
 - **Mathematical Tools**: Precise calculations and statistical operations
 - **Validation Tools**: Business rule validation and data verification
 
-You ready to build enterprise-level agents wey get powerful, type-safe tool abilities for .NET? Make we design some professional-level solutions! 🏢⚡
+You ready to build enterprise-grade agents wit powerful, type-safe tool abilities for .NET? Make we design some professional-grade solutions! 🏢⚡
 
 ## 🚀 How to Start
 
-The agents for dis sample dey run inside the process. Dem dey call the project Responses API for model inference; dem no be agent versions wey dem register for Foundry. The SDK packages wey get pinned versions mark some Responses and tool types as experimental; the examples opt in to those diagnostics directly.
+The agents wey dey dis sample dey run inside the process. Dem dey call the project Responses API for model inference; dem no be registered agent versions for Foundry. The pinned SDK packages mark some Responses and tool types as experimental; the examples dey opt in to those diagnostics directly.
 
-### Wetin You Need Before You Start
+### Wetin You Need First
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or higher
-- An [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and a model deployment wey fit use Responses
+- One [Azure subscription](https://azure.microsoft.com/free/) wit a Microsoft Foundry project and a Responses-capable model deployment
 - The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in wit `az login`
 
-### Environment Variables Wey You Need
+### Environment Variables Wey You Must Set
 
 ```bash
 # zsh/bash
@@ -119,7 +119,7 @@ Or use the dotnet CLI:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-See [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) for all the code.
+See [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) for the complete code.
 
 ---
 

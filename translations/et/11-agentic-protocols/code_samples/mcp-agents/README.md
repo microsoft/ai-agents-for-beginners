@@ -1,48 +1,48 @@
-# MCP-ga agentidevahelise suhtluse süsteemide loomine
+# Agentidevaheliste suhtlussüsteemide loomine MCP abil
 
-> Selles näites kasutatakse MCP Python SDK-d 2.3.0, et tutvustada Streamable HTTP-d, edenemisteavitusi, inimese sisendi küsimist ja mälusisest sündmuste salvestit. Kliendisessioone ei säilitata protsessi taaskäivitamise korral. Serveri algatatud näidiste võtmist ei kasutata; kui server vajab mudeli loodud sisu, ühendage mudelipakkuja otse.
+> Selles näites kasutatakse MCP Python SDK versiooni 2.3.0, et demonstreerida Streamable HTTP-d, edenemisteavitusi, kasutajalt lisateabe küsimist ja mälusisest sündmuste poodi. Kliendiseansse ei säilitata protsessi taaskäivitamise korral. Serveri algatatud näidispäringuid ei kasutata; kui server vajab mudeli loodud sisu, ühendage otse mudelipakkujaga.
 
-MCP pakub standardset viisi hostide ühendamiseks tööriistade ja andmetega. See näidis keskendub praegustele SDK mustritele Streamable HTTP, edenemisteavituste ja sisendi küsimise jaoks. Agent Frameworki praeguste integreerimisjuhiste kohta vaadake [MCP SDK 2.x migratsioonijuhendit](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
+MCP pakub standardset viisi, kuidas hostid saavad tööriistade ja andmetega ühenduda. See näide keskendub SDK praegustele mustritele, mis puudutavad Streamable HTTP-d, edenemisteavitusi ja kasutajalt lisateabe küsimist. Praegused juhised Agent Frameworkiga integreerimiseks leiate dokumendist [MCP SDK 2.x-i migreerimisjuhend](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-Eraldiseisev klient kasutab `ClientSession`, et tutvustada otse protokollitaseme edenemise ja sisendi küsimise tagasihelistusfunktsioone. See erineb madala taseme sessiooni sisestamisest Agent Frameworki MCP-tööriista; raamistiku hallatavate MCP-tööriistade puhul kasutage migratsioonijuhendis kirjeldatud kõrgetasemelist elutsüklit `mcp.Client`.
+Eraldiseisev klient kasutab `ClientSession` et demonstreerida protokollitaseme edenemis- ja lisateabepäringute tagasihelistusi otse. See erineb madala taseme seansi lisamisest Agent Frameworki MCP-tööriistale; raamistiku hallatavate MCP-tööriistade puhul kasutage kõrgtaseme `mcp.Client` elutsüklit, mida kirjeldatakse migreerimisjuhendis.
 
-## Väärarusaam agendi ja tööriista kohta
+## Agendi ja/tööriista väärarusaam
 
-Kui üha rohkem arendajaid uurib agentsete käitumisviisidega tööriistu (töötavad pikka aega, võivad töö käigus vajada lisasisendit jne), on levinud väärarusaam, et MCP ei sobi selleks peamiselt seetõttu, et tööriistade primitiivi varased näited keskendusid lihtsatele päringu-vastuse mustritele.
+Kuna üha rohkem arendajaid uurib agentse käitumisega tööriistu (töötavad kaua, võivad täitmise ajal vajada lisasisendit jne), on levinud väärarusaam, et MCP ei sobi selleks peamiselt seetõttu, et selle tööriistaprimitiivi varasemad näited keskendusid lihtsatele päringu-vastuse mustritele.
 
 MCP tööriistad saavad toetada pikaajalist agentset käitumist, kui host ja server rakendavad asjakohaseid protokollifunktsioone:
 
-- **Voogedastus ja osalised tulemused**: Reaalajas edenemisteavitused käivitamise ajal
-- **Sündmuste taasesitus**: Server saab toetatud taasühendumise töövoogude jaoks pakkuda sündmuste salvestit; selle näidise salvesti on mälusisene ega ole püsiv.
-- **Püsivus**: Püsivad ressursid saavad hoida ülesande olekut serveri taaskäivituste ajal, kui nende aluseks on püsisalvestus.
-- **Mitme vooruga suhtlus**: Sisendi küsimine võimaldab serveril küsida inimeselt sisendit. Mudeli loodud sisu saamiseks kutsuge otse pakkujat, selle asemel et alustada uusi serveri algatatud näidiste võtmise integratsioone.
+- **Voogedastus ja osalised tulemused**: Reaalajas edenemisteavitused täitmise ajal
+- **Sündmuste taasesitus**: Server saab toetatud taasühendumisvoogude jaoks pakkuda sündmuste poodi; selle näite pood on mälusisene ega ole püsiv.
+- **Püsivus**: Püsivad ressursid saavad vastupidava salvestusruumi toel hoida ülesande olekut üle serveri taaskäivituste.
+- **Mitu suhtlusvooru**: Lisateabepäring võimaldab serveril küsida inimeselt sisendit. Mudeli loodud sisu saamiseks kutsuge uute serveri algatatud näidispäringu integratsioonide asemel otse teenusepakkujat.
 
-Neid funktsioone saab kombineerida, et võimaldada keerukaid agentseid ja mitme agendiga rakendusi, mis kõik on juurutatud MCP-protokolli abil.
+Neid funktsioone saab kombineerida, et võimaldada keerukaid agentseid ja mitme agendiga rakendusi, mis kõik juurutatakse MCP-protokollil.
 
-Viitamise hõlbustamiseks nimetame agendiks MCP-serveris saadaolevat „tööriista“. See eeldab hostrakenduse olemasolu, mis rakendab MCP-klienti, loob MCP-serveriga seansi ja saab agenti kutsuda.
+Viitamise hõlbustamiseks nimetame agendiks „tööriista“, mis on MCP-serveris saadaval. See eeldab hostrakendust, mis rakendab MCP-klienti, loob MCP-serveriga seansi ja saab agenti kutsuda.
 
-## Mis muudab MCP tööriista „agentseks“?
+## Mis muudab MCP-tööriista „agentseks“?
 
-Enne rakendusse süvenemist selgitame välja, milliseid taristuvõimalusi on vaja pikaajaliselt töötavate agentide toetamiseks.
+Enne teostuse juurde asumist selgitame välja, milliseid taristuvõimalusi on vaja pikaajaliste agentide toetamiseks.
 
-> Defineerime agendi üksusena, mis suudab pikema aja jooksul autonoomselt tegutseda ning täita keerukaid ülesandeid, mis võivad nõuda mitut suhtlusvooru või reaalajas tagasisidel põhinevaid muudatusi.
+> Määratleme agendi üksusena, mis suudab pikema aja jooksul autonoomselt tegutseda ja tulla toime keerukate ülesannetega, mis võivad nõuda mitut suhtlusvooru või reaalajas tagasiside põhjal tehtavaid muudatusi.
 
 ### 1. Voogedastus ja osalised tulemused
 
-Traditsioonilised päringu-vastuse mustrid ei sobi pikaajaliste ülesannete jaoks. Agendid peavad pakkuma:
+Traditsioonilised päringu-vastuse mustrid ei sobi pikaajaliste ülesannete jaoks. Agendid peavad pakkuma järgmist:
 
-- Reaalajas edenemisteavitusi
-- Vahetulemusi
+- Reaalajas edenemisteavitused
+- Vahetulemused
 
-**MCP tugi**: Ressursi värskendamise teavitused võimaldavad voogedastada osalisi tulemusi, kuid see nõuab hoolikat kavandamist, et vältida konflikte JSON-RPC 1:1 päringu/vastuse mudeliga.
+**MCP tugi**: Ressursi uuendamise teavitused võimaldavad voogedastada osalisi tulemusi, kuid konfliktide vältimiseks JSON-RPC 1:1 päringu/ja vastuse mudeliga tuleb seda hoolikalt kavandada.
 
-| Funktsioon                  | Kasutusjuht                                                                                                                                                                       | MCP tugi                                                                                |
+| Funktsioon                    | Kasutusjuht                                                                                                                                                                       | MCP tugi                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Reaalajas edenemisteavitused | Kasutaja palub koodibaasi migreerida. Agent voogedastab edenemist: „10% – sõltuvuste analüüsimine... 25% – TypeScripti failide teisendamine... 50% – importide värskendamine...“ | ✅ Edenemisteavitused                                                                  |
-| Osalised tulemused            | „Raamatu loomise“ ülesanne voogedastab osalisi tulemusi, nt 1) loo kaarjoone ülevaade, 2) peatükkide loend, 3) iga valminud peatükk. Host saab igas etapis tulemusi kontrollida, tühistada või suunda muuta. | ✅ Teavitusi saab „laiendada“, et need sisaldaksid osalisi tulemusi; vaadake PR-ide 383 ja 776 ettepanekuid |
+| Reaalajas edenemisteavitused | Kasutaja palub koodibaasi migreerida. Agent voogedastab edenemise: „10% – sõltuvuste analüüsimine... 25% – TypeScripti failide teisendamine... 50% – importide uuendamine...“          | ✅ Edenemisteavitused                                                                  |
+| Osalised tulemused            | „Raamatu loomise“ ülesanne voogedastab osalisi tulemusi, näiteks 1) Süžee ülevaade, 2) peatükkide loend, 3) iga valminud peatükk. Host saab igas etapis tulemust kontrollida, tühistada või suunda muuta. | ✅ Teavitusi saab „laiendada“, et lisada osalisi tulemusi; vaadake ettepanekuid PR-ides 383 ja 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Joonis 1:</strong> Diagramm näitab, kuidas MCP-agent voogedastab pikaajalise ülesande ajal hostrakendusele reaalajas edenemisteavitusi ja osalisi tulemusi, võimaldades kasutajal käivitamist reaalajas jälgida.
+<strong>Joonis 1:</strong> Joonisel on kujutatud, kuidas MCP-agent voogedastab pikaajalise ülesande ajal hostrakendusele reaalajas edenemisteavitusi ja osalisi tulemusi, võimaldades kasutajal täitmist reaalajas jälgida.
 </div>
 
 ```mermaid
@@ -65,19 +65,19 @@ sequenceDiagram
 
 ### 2. Jätkatavus
 
-Agendid peavad võrgukatkestustega toime tulema:
+Agendid peavad võrgukatkestustega sujuvalt toime tulema:
 
-- Taasühendumine pärast (kliendi) ühenduse katkemist
-- Jätkamine sealt, kus pooleli jäädi (sõnumite uuesti edastamine)
+- Ühendu uuesti pärast (kliendi) ühenduse katkemist
+- Jätka sealt, kus pooleli jäi (sõnumi uuesti edastamine)
 
-**MCP tugi**: Streamable HTTP saab salvestatud sündmusi taasesitada, kui server pakub sündmuste salvestit. Selle hoidla `SimpleEventStore` on mälusisene, seega lähevad selle andmed serveri seiskamisel kaotsi. Siinsed SDK 2.x kliendinäited käsitlevad aktiivseid ühendusi; need ei säilita kliendi seansi ID-sid ega jätka kliendiprotsessi tööd pärast taaskäivitamist.
+**MCP tugi**: Streamable HTTP saab salvestatud sündmusi taasesitada, kui server pakub sündmuste poodi. Selle hoidla `SimpleEventStore` on mälusisene, seega kaob selle sisu serveri seiskamisel. Siinsed SDK 2.x-i klientide näited käsitlevad aktiivseid ühendusi; neis ei säilitata kliendi seansi ID-sid ega jätkata kliendi protsessi pärast taaskäivitamist.
 
 | Funktsioon      | Kasutusjuht                                                                                                                                                   | MCP tugi                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Sündmuste taasesitus | Klient loob ühenduse uuesti ajal, mil server veel töötab, ja küsib sündmusi pärast salvestatud sündmuse ID-d. | ✅ Streamable HTTP saab sündmusi taasesitada, kui sündmuste salvesti on seadistatud; selles näidises kasutatakse mälusisest salvestust. |
+| Sündmuste taasesitus | Klient loob ühenduse uuesti ajal, mil server töötab, ja küsib sündmusi pärast salvestatud sündmuse ID-d. | ✅ Streamable HTTP saab sündmusi taasesitada, kui sündmuste pood on seadistatud; selles näites kasutatakse mälusisest salvestust. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Joonis 2:</strong> Diagramm näitab serveripoolset sündmuste taasesituse mustrit. Näidise mälusisene salvesti ei säili serveri taaskäivitamisel ning selle klient ei säilita seansi olekut.
+<strong>Joonis 2:</strong> Joonisel on kujutatud serveripoolset sündmuste taasesituse mustrit. Näite mälusisene pood ei säili serveri taaskäivitamisel ning klient ei säilita seansi olekut.
 </div>
 
 ```mermaid
@@ -101,24 +101,24 @@ sequenceDiagram
 
 ### 3. Püsivus
 
-Pikaajaliselt töötavad agendid vajavad püsivat olekut:
+Pikaajalised agendid vajavad püsivat olekut:
 
 - Tulemused säilivad serveri taaskäivitamisel
-- Oleku saab hankida kõrvalkanali kaudu
-- Edenemise jälgimine seansside üleselt
+- Olekut saab hankida kõrvalt
+- Edenemise jälgimine seansside vahel
 
-**MCP tugi**: MCP toetab nüüd tööriistakutsete jaoks ressursilingi tagastustüüpi. Praegu on üheks võimalikuks mustriks kavandada tööriist, mis loob ressursi ja tagastab kohe ressursilingi. Tööriist saab taustal ülesandega jätkata ja ressurssi värskendada. Klient saab omakorda valida, kas küsida selle ressursi olekut osaliste või täielike tulemuste saamiseks (olenevalt sellest, milliseid ressursivärskendusi server pakub) või tellida ressursi värskendamise teavitused.
+**MCP tugi**: MCP toetab nüüd tööriistakutsete tagastustüübina ressursilinki. Praegu on üks võimalik muster kavandada tööriist, mis loob ressursi ja tagastab kohe ressursilingi. Tööriist saab taustal ülesandega edasi tegeleda ja ressurssi uuendada. Klient võib omakorda ressursi olekut küsitleda, et saada osalisi või täielikke tulemusi (serveri pakutavate ressursiuuenduste põhjal) või tellida ressursi uuendamise teavitusi.
 
-Üks piirang on see, et ressursside küsitlemine või värskenduste tellimine võib kulutada ressursse, mis võib suure koormuse korral probleeme tekitada. Kogukonnas on pooleli ettepanek (sealhulgas #992), milles uuritakse võimalust lisada veebikonksud või päästikud, mida server saab kasutada kliendi/hostrakenduse värskendustest teavitamiseks.
+Üks piirang on see, et ressursside küsitlemine või uuenduste tellimine võib kulutada ressursse ning suure koormuse korral tagajärgi põhjustada. Kogukonnas on avatud ettepanek, (sealhulgas #992) võimaluse uurimine lisada veebikonksud või päästikud, mille abil server saab klienti teavitada/hostrakendust uuendustest.
 
 | Funktsioon    | Kasutusjuht                                                                                                                                        | MCP tugi                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Püsivus | Server jookseb andmete migreerimise ajal kokku. Tulemused ja edenemine säilivad taaskäivitamisel, klient saab olekut kontrollida ja jätkata püsiva ressursi abil. | ✅ Püsiva salvestuse ja olekuteavitustega ressursilingid |
+| Püsivus | Server jookseb andmete migreerimise ajal kokku. Tulemused ja edenemine säilivad taaskäivitamisel; klient saab olekut kontrollida ja püsivast ressursist jätkata. | ✅ Püsiva salvestusruumi ja olekuteavitustega ressursilingid |
 
-Tänapäeval on levinud muster kavandada tööriist, mis loob ressursi ja tagastab kohe ressursilingi. Tööriist saab ülesandega taustal tegeleda, saata ressursiteavitusi, mis annavad edenemisest teada või sisaldavad osalisi tulemusi, ning vajaduse korral ressursi sisu värskendada.
+Praegu on levinud muster kavandada tööriist, mis loob ressursi ja tagastab kohe ressursilingi. Tööriist saab ülesandega taustal tegeleda, saata edenemisena toimivaid ressursiteavitusi või lisada osalisi tulemusi ning vajaduse korral ressursi sisu uuendada.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Joonis 3:</strong> Diagramm näitab, kuidas MCP-agendid kasutavad püsivaid ressursse ja olekuteavitusi, et pikaajalised ülesanded säiliksid serveri taaskäivitamisel. Nii saavad kliendid edenemist kontrollida ja tulemusi hankida ka pärast tõrkeid.
+<strong>Joonis 3:</strong> Joonisel on näidatud, kuidas MCP-agendid kasutavad püsivaid ressursse ja olekuteavitusi, et tagada pikaajaliste ülesannete säilimine serveri taaskäivitamisel ning võimaldada klientidel edenemist kontrollida ja tulemusi hankida ka pärast tõrkeid.
 </div>
 
 ```mermaid
@@ -143,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. Mitme vooruga suhtlus
+### 4. Mitmevooruline suhtlus
 
-Agendid vajavad töö käigus sageli lisasisendit:
+Agendid vajavad sageli täitmise ajal lisasisendit:
 
 - Inimese täpsustus või heakskiit
 - Tehisintellekti abi keerukate otsuste tegemisel
 - Parameetrite dünaamiline kohandamine
 
-**MCP tugi**: Sisendi küsimine võimaldab küsida inimeselt sisendit. Agent Frameworki migratsioonijuhend ei soovita uusi serveri algatatud näidiste võtmise integratsioone; kui tehisintellekti loodud sisu on vajalik, kutsuge mudelipakkujat otse serverist.
+**MCP tugi**: Lisateabepäring toetab inimese sisendit. Agent Frameworki migreerimisjuhendis ei soovitata enam uusi serveri algatatud näidispäringu integratsioone; tehisintellekti loodud sisu vajaduse korral kutsuge serverist otse mudelipakkujat.
 
 | Funktsioon                 | Kasutusjuht                                                                                                                                     | MCP tugi                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Mitme vooruga suhtlus | Reisibroneeringu agent küsib kasutajalt hinna kinnitust enne broneeringutehingu lõpuleviimist. | ✅ Inimeselt sisendi küsimine |
+| Mitmevooruline suhtlus | Reisi broneerimise agent küsib enne broneeringu sooritamist kasutajalt hinna kinnitust. | ✅ Lisateabepäring inimese sisendi saamiseks |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Joonis 4:</strong> Diagramm kujutab, kuidas MCP-server saab töö käigus inimeselt sisendit küsida; mudelikutsed jäävad rakenduse/pakkuja vastutusalasse.
+<strong>Joonis 4:</strong> Joonisel on kujutatud, kuidas MCP-server saab täitmise ajal inimeselt sisendit küsida; mudeli väljakutsete eest vastutab rakenduse/pakkuja.
 </div>
 
 ```mermaid
@@ -179,24 +179,24 @@ sequenceDiagram
     Server->>Host: ✅ Flight booked
 ```
 
-## MCP pikaajaliselt töötavate agentide rakendamine – koodi ülevaade
+## Pikaajaliste agentide rakendamine MCP-s – koodi ülevaade
 
-Selles näidises kasutatakse MCP Python SDK-d 2.3.0 ja Streamable HTTP-d. See tutvustab edenemisteavitusi ja sisendi küsimist; server sisaldab ka mälusisest sündmuste salvestit sündmuste taasesituse näitlikustamiseks. Interaktiivne klient ei säilita seansi ID-sid ega jätka tööd pärast protsessi taaskäivitamist.
+Selles näites kasutatakse MCP Python SDK versiooni 2.3.0 koos Streamable HTTP-ga. Näide demonstreerib edenemisteavitusi ja lisateabepäringuid; server sisaldab sündmuste taasesituse illustreerimiseks ka mälusisest sündmuste poodi. Interaktiivne klient ei säilita seansi ID-sid ega jätka pärast protsessi taaskäivitamist.
 
-Täpsemalt rakendame serveri kahe peamise agenditööriistaga:
+Täpsemalt rakendame serveri, millel on kaks peamist agenditööriista:
 
-- **Reisiagent** – simuleerib reisibroneerimisteenust ja küsib sisendi kaudu hinna kinnitust
-- **Uurimisagent** – simuleerib uurimistöövoogu ja teatab, et ei päri andmeallikaid ega mudelit
+- **Reisiagent** - Simuleerib reiside broneerimise teenust, mis küsib lisateabepäringu kaudu hinna kinnitust
+- **Uurimisagent** - Simuleerib uurimistöövoogu ja annab teada, et ei päri allikaid ega mudelit
 
-Mõlemad tööriistad näitavad edenemisteavitusi. Reisitööriist küsib sisendi kaudu ka inimeselt kinnitust. Uurimistööriist väldib tahtlikult serveri algatatud näidiste võtmist; tootmiskeskkonna serverid peaksid otse oma mudelipakkujat kutsuma.
+Mõlemad tööriistad demonstreerivad edenemisteavitusi. Reisitööriist küsib lisaks lisateabepäringu kaudu inimeselt kinnitust. Uurimistööriist väldib teadlikult serveri algatatud näidispäringuid; päriskeskkonna serverid peaksid kutsuma otse oma mudelipakkujat.
 
-### Peamised rakenduskontseptsioonid
+### Rakenduse põhimõisted
 
-Järgmistes jaotistes käsitletakse serveripoolset agendi rakendust ja kliendipoolset hosti käsitlust iga võimaluse jaoks:
+Järgmistes jaotistes tutvustatakse serveripoolset agendi rakendust ja kliendipoolset hosti käsitlust iga võimaluse korral:
 
-#### Voogedastus ja edenemisteavitused – reaalajas ülesande olek
+#### Voogedastus ja edenemisteavitused – ülesande olek reaalajas
 
-Voogedastus võimaldab agentidel pikaajaliste ülesannete ajal reaalajas edenemisteavitusi saata, hoides kasutajaid kursis ülesande oleku ja vahetulemustega.
+Voogedastus võimaldab agentidel pikaajaliste ülesannete ajal reaalajas edenemisteavitusi pakkuda, hoides kasutajaid kursis ülesande oleku ja vahetulemustega.
 
 **Serveri rakendus (agent saadab edenemisteavitusi):**
 
@@ -207,7 +207,7 @@ for i, step in enumerate(steps):
     await anyio.sleep(2)  # Simulate work
 ```
 
-**Kliendi rakendus (host võtab edenemisteavitused vastu):**
+**Kliendi rakendus (host võtab edenemisteavitusi vastu):**
 
 ```python
 async def progress_callback(progress, total, message):
@@ -219,9 +219,9 @@ result = await session.call_tool(
 )
 ```
 
-#### Sisendi küsimine – kasutajalt sisendi küsimine
+#### Lisateabepäring – kasutajalt sisendi küsimine
 
-Sisendi küsimine võimaldab agentidel töö käigus kasutajalt sisendit küsida. See on pikaajaliste ülesannete ajal hädavajalik kinnituste, täpsustuste või heakskiitude saamiseks.
+Lisateabepäring võimaldab agentidel täitmise ajal kasutajalt sisendit küsida. See on pikaajaliste ülesannete korral oluline kinnituste, täpsustuste ja heakskiitude saamiseks.
 
 **Serveri rakendus (agent küsib kinnitust):**
 
@@ -240,7 +240,7 @@ elif elicit_result.action == "decline":
     booking_cancelled = True
 ```
 
-**Kliendi rakendus (host pakub sisendi küsimise tagasihelistusfunktsiooni):**
+**Kliendi rakendus (host pakub lisateabepäringu tagasihelistusfunktsiooni):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -265,15 +265,15 @@ async with ClientSession(
 ) as session:
 ```
 
-#### Mudelikutsed
+#### Mudeli väljakutsed
 
-Selle näidise uurimistööriist on protokolli tutvustav näidis, mitte tehisintellektiga uurija: see simuleerib edenemist ja teatab sõnaselgelt, et ei pärinud andmeallikaid ega mudelit. Kui server vajab mudeli loodud sisu, kutsuge otse selle seadistatud pakkujat. Agent Frameworki praegune migratsioonijuhend ei soovita uusi serveri algatatud MCP näidiste võtmise integratsioone.
+Selle näite uurimistööriist on protokolli demonstratsioon, mitte tehisintellekti kasutav uurija: see simuleerib edenemist ja annab selgesõnaliselt teada, et ei pärinud allikaid ega mudelit. Kui server vajab mudeli loodud sisu, kutsuge otse selle seadistatud teenusepakkujat. Praegune Agent Frameworki migreerimisjuhend ei soovita enam uusi serveri algatatud MCP näidispäringu integratsioone.
 
-#### Sündmuste taasesitus sündmuste salvesti abil
+#### Sündmuste taasesitus sündmuste poe abil
 
-Server edastab `EventStore` funktsioonile `MCPServer.streamable_http_app`, et transport saaks salvestatud sündmusi taasesitada. `SimpleEventStore` on mälusisene ja säilib ainult serveriprotsessi eluea jooksul. Selle näidise SDK 2.x kliendid ei säilita seansi ID-sid ega jätka tööd pärast kliendiprotsessi taaskäivitamist.
+Server edastab `EventStore` objekti `MCPServer.streamable_http_app` et transport saaks salvestatud sündmusi taasesitada. `SimpleEventStore` on mälusisene ja säilib ainult serveriprotsessi tööaja jooksul. Selle näite SDK 2.x-i kliendid ei säilita seansi ID-sid ega jätka pärast kliendiprotsessi taaskäivitamist.
 
-**Sündmuste salvesti rakendus (server hoiab seansi olekut):**
+**Sündmuste poe rakendus (server hoiab seansi olekut):**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
@@ -324,9 +324,9 @@ event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-Hostrakendus saab uuesti ühenduda ja taasesitust küsida, kui säilitab vajaliku transpordi oleku. See näidis ei rakenda tahtlikult kliendipoolset oleku säilitamist; tootmisrakendused peaksid kasutama praegust SDK elutsüklit ja püsivat ülesannete salvestit, mitte kopeerima pärandina kasutatavat loa-faili mustrit.
+Hostrakendus saab uuesti ühenduse luua ja taasesitust küsida, kui tal on vajalik transpordiolek alles. See näide ei rakenda teadlikult kliendipoolse oleku püsivat salvestamist; pärisrakendused peaksid kasutama praegust SDK elutsüklit ja püsivat ülesannete salvestusruumi, mitte kopeerima aegunud tokenifaili mustrit.
 
-### Koodi korraldus
+### Koodi ülesehitus
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
 <strong>Joonis 5:</strong> MCP-põhise agendisüsteemi arhitektuur
@@ -350,32 +350,32 @@ graph LR
 
 **Põhifailid:**
 
-- **`server/server.py`** – MCP-server reisi kinnitamise, simuleeritud uurimise, edenemisteavituste ja valikulise sündmuste salvestusega
-- **`client/client.py`** – interaktiivne MCP SDK 2.x klient praeguste Streamable HTTP, edenemise ja sisendi küsimise API-dega
-- **`client/long_running_client.py`** – mitteinteraktiivne edenemisteavituste näidis
-- **`server/event_store.py`** – mälusisese ja SQLite’i sündmuste salvesti teostused
+- **`server/server.py`** - MCP-server reisi kinnitamise, simuleeritud uurimistöö, edenemisteavituste ja valikulise sündmuste salvestamisega
+- **`client/client.py`** - Interaktiivne MCP SDK 2.x-i klient praeguste Streamable HTTP, edenemise ja lisateabepäringu API-dega
+- **`client/long_running_client.py`** - Mitteinteraktiivne edenemisteavituste demo
+- **`server/event_store.py`** - Mälusisese ja SQLite'i sündmuste poe teostused
 
-## MCP-põhise mitme agendiga suhtluse laiendamine
+## MCP mitme agendiga suhtluse laiendamine
 
-Eespool kirjeldatud rakendust saab laiendada mitme agendiga süsteemideks, täiustades hostrakenduse nutikust ja ulatust:
+Ülaltoodud teostust saab laiendada mitme agendiga süsteemideks, suurendades hostrakenduse nutikust ja ulatust:
 
-- **Arukas ülesannete jaotamine**: Host analüüsib keerukaid kasutajapäringuid ja jagab need eri spetsialiseeritud agentide vahel alamülesanneteks
-- **Mitme serveri koordineerimine**: Host hoiab ühendusi mitme MCP-serveriga, millest igaüks pakub eri agendivõimalusi
-- **Ülesande oleku haldamine**: Host jälgib edenemist mitme samaaegse agendiülesande puhul ning käsitleb sõltuvusi ja järjestamist
-- **Tõrketaluvus ja korduskatsed**: Host haldab tõrkeid, rakendab korduskatsete loogikat ja suunab ülesandeid ümber, kui agendid pole saadaval
+- **Nutikas ülesannete jaotamine**: Host analüüsib keerukaid kasutajapäringuid ja jagab need eri spetsialiseerunud agentide alamülesanneteks
+- **Mitme serveri koordineerimine**: Host hoiab ühendusi mitme MCP-serveriga, millest igaüks pakub erinevaid agendivõimalusi
+- **Ülesannete oleku haldamine**: Host jälgib mitme samaaegse agendiülesande edenemist ning haldab sõltuvusi ja järjestust
+- **Tõrketaluvus ja korduskatsed**: Host haldab tõrkeid, rakendab korduskatsete loogikat ja suunab ülesanded ümber, kui agendid pole saadaval
 - **Tulemuste süntees**: Host ühendab mitme agendi väljundid sidusateks lõpptulemusteks
 
-Host areneb lihtsast kliendist arukaks orkestreerijaks, koordineerides hajutatud agendivõimalusi, säilitades samal ajal sama MCP-protokolli aluse.
+Host areneb lihtsast kliendist intelligentseks orkestreerijaks, kes koordineerib hajutatud agentide võimalusi, säilitades samal ajal sama MCP-protokolli aluse.
 
 ## Kokkuvõte
 
-MCP tööriistad saavad edenemisest teada anda ja kasutajalt sisendit küsida, võtmata üle hosti vastutust mudelipakkuja eest. Hoidke kliendi/serveri olek selgesõnalisena ning kasutage püsisalvestust, kui ülesanne peab protsessi taaskäivitamise üle elama.
+MCP-tööriistad saavad kuvada edenemist ja küsida kasutajalt sisendit, võtmata üle hosti vastutust mudelipakkuja eest. Hoidke kliendi/ja serveri olek selgesõnalisena ning kasutage püsivat salvestusruumi, kui ülesanne peab protsessi taaskäivitamise üle elama.
 
 ## Alustamine
 
 Kas olete valmis looma oma agentidevahelise süsteemi? Järgige neid samme:
 
-### 1. Käivitage näidis
+### 1. Käivitage demo
 
 ```bash
 # Start the server with an in-memory event store
@@ -387,29 +387,29 @@ python -m client.client --url http://127.0.0.1:8006/mcp
 
 **Interaktiivses režiimis saadaolevad käsud:**
 
-- `travel_agent` – broneeri reis ja küsi sisendi kaudu hinna kinnitust
-- `research_agent` – simuleeri uurimistöövoogu (andmeallikaid ega mudelit ei pärita)
-- `list` – kuva kõik saadaolevad tööriistad
-- `help` – kuva üksikasjalik käskude abi
-- `quit` – välju kliendist
+- `travel_agent` - Broneerige reis, kinnitades hinna lisateabepäringu kaudu
+- `research_agent` - Simuleerige uurimistöövoogu (allikaid ega mudelit ei pärita)
+- `list` - Kuvage kõik saadaolevad tööriistad
+- `help` - Kuvage üksikasjalik käsuabi
+- `quit` - Sulgege klient
 
-Käivitage lühike edenemise näidis teises terminalis käsuga:
+Käivitage lühike edenemisdemo teises terminalis järgmise käsuga:
 
 ```bash
 python -m client.long_running_client --url http://127.0.0.1:8006/mcp
 ```
 
-Mälusisene sündmuste salvesti läheb serveri seiskamisel kaotsi. Näidis ei jätka kliendi tööd pärast protsessi taaskäivitamist.
+Mälusisene sündmuste pood läheb serveri seiskamisel kaotsi. Näide ei jätka kliendi tööd pärast protsessi taaskäivitamist.
 
 ### 2. Uurige ja laiendage
 
-- **Tutvuge näidetega**: Vaadake seda [mcp-agentsi](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Liituge kogukonnaga**: Osalege GitHubis MCP-aruteludes
-- **Katsetage**: Alustage lihtsa tööriistaga ja lisage edenemisteavitused, sisendi küsimine ning mitme agendi koordineerimine
+- **Tutvuge näidetega**: Vaadake seda [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Liituge kogukonnaga**: Osalege GitHubis MCP-teemalistes aruteludes
+- **Katsetage**: Alustage lihtsast tööriistast ning lisage edenemisteavitused, lisateabepäring ja mitme agendi koordineerimine
 
-See näitab, kuidas MCP võimaldab intelligentsete agentide käitumist, säilitades samal ajal tööriistapõhise lihtsuse.
+See näitab, kuidas MCP võimaldab intelligentsetel agentidel toimida, säilitades samal ajal tööriistapõhise lihtsuse.
 
-Üldiselt areneb MCP protokolli spetsifikatsioon kiiresti; lugejal soovitatakse kõige uuemate uuenduste saamiseks vaadata ametlikku dokumentatsiooni veebisaiti - https://modelcontextprotocol.io/introduction
+Üldiselt areneb MCP-protokolli spetsifikatsioon kiiresti; lugejal soovitatakse kõige värskemate uuenduste saamiseks tutvuda ametliku dokumentatsiooni veebisaidiga - https://modelcontextprotocol.io/introduction
 
 ---
 

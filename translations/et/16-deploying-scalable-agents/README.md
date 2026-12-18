@@ -1,92 +1,92 @@
-# Skaleeritavate agentide juurutamine Microsoft Foundry abil
+# Skaleeritavate agentide juurutamine Microsoft Foundrys
 
 ![Skaleeritavate agentide juurutamine](../../../translated_images/et/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Seni oled kursusel loonud agente, mis töötavad sinu sülearvutis, märkmikus ja mille käivitamiseks kasutatakse `az login` ja mõnda keskkonnamuutujat. Nii ongi õige õppida. Kuid nii ei ole õige käitada agenti, kellest sõltuvad tuhanded kliendid kell kolm öösel.
+Selle kursuse senises osas olete loonud agente, mis töötavad teie sülearvutis, märkmikus ja mida juhivad `az login` ja käputäis keskkonnamuutujaid. Nii ongi õige õppida. Kuid nii ei tohiks käitada agenti, kellest sõltuvad tuhanded kliendid kell kolm öösel.
 
-Selles õppetunnis käsitleme lõhet „minu masinas töötab“ ja „tootmiskeskkonnas töötab töökindlalt ja taskukohaselt“ vahel. Selle lõhe ületamiseks kasutame **Microsoft Foundry** ja **Microsoft Foundry Agent Service’i**, ning ehitame selleks päris klienditoeagendi, millel on tööriistad, otsingupõhine teabeotsing, mälu, hindamine ja seire.
+See õppetund käsitleb lõhet „minu arvutis see töötab“ ja „tootmiskeskkonnas töötab see töökindlalt ja taskukohaselt“ vahel. Sulgeme selle lõhe, kasutades **Microsoft Foundryt** ja **Microsoft Foundry Agent Service'it**, ning ehitame selleks päris klienditoeagendi, millel on tööriistad, otsing, mälu, hindamine ja seire.
 
 ## Sissejuhatus
 
 Selles õppetunnis käsitleme järgmist:
 
-- erinevus **prototüüp-agendi** ja **juurutatud agendi**, vahel ning miks seisneb üleminek peamiselt kõiges selles, mis on *mudeli* ümber.
-- **Agentide juurutusmustrid** kliendi hostitud ja teenuse hostitud agendid (hostitud agendid)ning töövoo kaudu orkestreeritud agendid.
-- Agendi **elutsükkel** Microsoft Foundry keskkonnas — loomine, versioonimine, juurutamine, hindamine, jälgimine ja kasutuselt kõrvaldamine.
+- Erinevus **prototüübagendi** ja **juurutatud agendi**, vahel ning miks üleminek puudutab peamiselt kõike, mis on *ümber* mudeli.
+- **Agentide juurutusmustrid** — kliendi poolel majutatud, teenuse poolel majutatud (majutatud agendid)ja töövooga juhitud agendid.
+- Agendi **elutsükkel** Microsoft Foundrys — loomine, versioonimine, juurutamine, hindamine, jälgimine ja kasutuselt kõrvaldamine.
 - **Skaleerimisstrateegiad**: mudelite suunamine, vahemällu salvestamine, samaaegsus ja olekuta disain.
 - **Vaadeldavus** OpenTelemetry ja Foundry jälituse abil.
-- **Kulude optimeerimine** mudelivaliku, suunamise ja hindamisväravate abil.
-- **Ettevõttekaalutlused**: juhtimine, inimeste heakskiit ja MCP-serverite turvaline käitamine tootmiskeskkonnas.
+- **Kulude optimeerimine** mudeli valiku, suunamise ja hindamisväravate kaudu.
+- **Ettevõttekeskkonna kaalutlused**: juhtimine, inimese heakskiit ja MCP-serverite turvaline käitamine tootmiskeskkonnas.
 
 ## Õpieesmärgid
 
-Pärast selle õppetunni läbimist oskad:
+Pärast selle õppetunni läbimist oskate:
 
-- valida konkreetse agendi töökoormuse jaoks sobiva juurutusmustrit.
-- juurutada agendi Microsoft Foundry Agent Service’i nii, et sellel oleksid versioonihaldus, juhtimine ja vaadeldavus.
-- lisada agendile jälituse ning seadistada hindamisprotsessi, mis käivitub enne iga väljalaset.
-- kasutada mudelite suunamist ja vahemällu salvestamist, et hoida latentsus ja kulud suures mahus kontrolli all.
-- lisada suure riskiga toimingute jaoks inimliku heakskiidu etapi ja lõimida MCP-server tootmiskeskkonna jaoks turvalisel viisil.
+- Valida konkreetse agenditöökoormuse jaoks sobiva juurutusmustrit.
+- Juurutada agent Microsoft Foundry Agent Service'i nii, et sellel oleksid versioonid, juhtimine ja vaadeldavus.
+- Lisada agendile jälituse mõõteriistad ja ühendada hindamistorustik, mis käivitub enne iga väljalaset.
+- Rakendada mudelite suunamist ja vahemällu salvestamist, et hoida latentsus ja kulud skaleerimisel kontrolli all.
+- Lisada suure riskiga toimingutele inimese heakskiiduvärav ja integreerida MCP-server tootmiskeskkonnas turvalisel viisil.
 
-## Eeltingimused
+## Eeldused
 
-See õppetund eeldab, et oled varasemad õppetunnid läbinud ja tunned end kindlalt järgmistes teemades:
+See õppetund eeldab, et olete varasemad õppetunnid läbinud ja tunnete end kindlalt järgmiste teemadega:
 
-- agentide loomine [Microsoft Agent Frameworki abil](../14-microsoft-agent-framework/README.md) (14. õppetund).
-- [Tööriistade kasutamine](../04-tool-use/README.md) (4. õppetund) ja [agentne RAG](../05-agentic-rag/README.md) (5. õppetund).
-- [Agendi mälu](../13-agent-memory/README.md) (13. õppetund) ja [agendiprotokollid / MCP](../11-agentic-protocols/README.md) (11. õppetund).
-- [Vaadeldavus ja hindamine](../10-ai-agents-production/README.md) (10. õppetund) — see õppetund tugineb otseselt neile teemadele.
+- Agentide loomine [Microsoft Agent Frameworkiga](../14-microsoft-agent-framework/README.md) (14. õppetund).
+- [Tööriistade kasutamine](../04-tool-use/README.md) (4. õppetund) ja [Agentic RAG](../05-agentic-rag/README.md) (5. õppetund).
+- [Agendi mälu](../13-agent-memory/README.md) (13. õppetund) ja [Agentiprotokollid / MCP](../11-agentic-protocols/README.md) (11. õppetund).
+- [Vaadeldavus ja hindamine](../10-ai-agents-production/README.md) (10. õppetund) — see õppetund tugineb otseselt sellele.
 
 Vaja läheb ka järgmist:
 
-- üks **Azure’i tellimus** ja üks **Microsoft Foundry projekt** milles on juurutatud vähemalt üks vestlusmudel.
-- Azure’i **CLI** peab olema sisse logitud projekti kataloogi ning projektile peab olema määratud roll **Foundry User** Järgi [kursuse seadistus- ja sisselogimiskontrolle](../00-course-setup/README.md#verify-your-setup).
-- Python 3.12+ ja hoidlas olevad paketid [`requirements.txt`](../../../requirements.txt).
+- Ühte **Azure'i tellimust** ja ühte **Microsoft Foundry projekti** milles on juurutatud vähemalt üks vestlusmudel.
+- Azure CLI-d **Azure CLI** sisselogituna projekti kataloogi ja **Foundry Useri** rolliga projektis. Järgige [kursuse seadistamise ja sisselogimise kontrolltoiminguid](../00-course-setup/README.md#verify-your-setup).
+- Python 3.12+ ja hoidlas olevaid pakette [`requirements.txt`](../../../requirements.txt).
 
-Kogu märkmiku jaoks piisab ühest juurutusest ja mälus hoitavatest poliitikaandmetest. Kahe suunamistaseme proovimiseks määra `AZURE_AI_SMALL_MODEL` ja `AZURE_AI_LARGE_MODEL` samas projektis tegelike juurutuste nimed. Azure AI Searchi valikuliseks kasutamiseks lisa mõlemad `AZURE_SEARCH_SERVICE_ENDPOINT` ning kirjutuskaitstud päringuvõti faili `AZURE_SEARCH_API_KEY`. Olemasolev indeks (`contoso-policies`või `AZURE_SEARCH_INDEX_NAME`) peab sisaldama otsitavat poliitikateksti ning tagastama selle päritavas `content` väljas. Märkmik teeb indeksist päringuid, kuid ei loo ega täida seda.
+Kogu märkmiku jaoks piisab ühest juurutusest ja mälus hoitavatest poliitikaandmetest. Kahe suunamistaseme proovimiseks määrake `AZURE_AI_SMALL_MODEL` ja `AZURE_AI_LARGE_MODEL` sama projekti tegelike juurutusnimedega, näiteks `gpt-6-luna` väiksema taseme jaoks ja `gpt-5-mini` suurema taseme jaoks. Kontrollige enne valimist [Foundry mudelite kasutuselt kõrvaldamise ajakava](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) . Valikulise Azure AI Searchi kasutamiseks sisestage mõlemad: `AZURE_SEARCH_SERVICE_ENDPOINT` ja kirjutuskaitstud päringuvõti asukohas `AZURE_SEARCH_API_KEY`. Olemasolev indeks (`contoso-policies`või `AZURE_SEARCH_INDEX_NAME`) peab sisaldama otsitavat poliitikateksti ja tagastama selle päringuga hangitavas `content` väljas. Märkmik teeb indeksist päringuid; see ei loo ega täida seda.
 
-## Prototüübist tootmiskeskkonnani: mis tegelikult muutub
+## Prototüübist tootmiskeskkonda: mis tegelikult muutub
 
-Prototüüp-agent ja tootmisagent kasutavad sama põhitsüklit — arutlevad, kutsuvad tööriistu ja vastavad. Muutub kõik, mis seda tsüklit ümbritseb. Tootmisagendi puhul moodustab mudel ehk 20% tervikust; ülejäänud 80% on töös hoidmise taristu.
+Prototüübagendil ja tootmisagendil on sama põhitsükkel — arutle, kutsu tööriistu, vasta. Muutub kõik, mis seda tsüklit ümbritseb. Mudel moodustab tootmisagendist võib-olla 20%; ülejäänud 80% on töökorralduslik karkass.
 
-| Valdkond | Prototüüp | Tootmiskeskkond |
+| Aspekt | Prototüüp | Tootmiskeskkond |
 | --- | --- | --- |
-| **Hostimine** | Töötab sinu märkmikus | Töötab hostitud teenusena, versioonituna ja järk-järgult kasutusele võetuna |
-| **Identiteet** | Sinu `az login` token | Hallatav identiteet piiratud ulatusega RBAC-iga |
-| **Olek** | Mälus, taaskäivitamisel kaob | Välisesse teenusesse salvestatud (vestluslõimede hoidla, mäluteenus) |
-| **Tõrked** | Näed virnajälitust | Korduskatsed, varuvariandid, surnud kirjade järjekord, hoiatused |
-| **Kulu** | „See maksab vaid mõne sendi“ | Jälgitakse päringupõhiselt, suunatakse, salvestatakse vahemällu ja piiratakse eelarvega |
-| **Kvaliteet** | Vaatad väljundi ise üle | Hinnatakse automaatselt enne iga väljalaset |
-| **Usaldus** | Kiidad iga toimingu heaks | Poliitika + inimene protsessis riskantsete toimingute jaoks |
+| **Majutus** | Töötab teie märkmikus | Töötab majutatud teenusena, versioonitud ja järk-järgult kasutusele võetuna |
+| **Identiteet** | Teie `az login` token | Hallatav identiteet piiratud ulatusega RBAC-iga |
+| **Olek** | Mälus, taaskäivitamisel kaob | Välisesse asukohta viidud (vestluste salvestus, mäluteenus) |
+| **Tõrge** | Näete virnajälge | Uuesti proovimised, varuvariandid, nurjunud sõnumite järjekord, hoiatused |
+| **Kulu** | „See maksab vaid mõne sendi“ | Jälgitakse iga päringu kaupa, suunatakse, salvestatakse vahemällu ja eelarvestatakse |
+| **Kvaliteet** | Vaatate tulemuse ise üle | Hinnatakse automaatselt enne iga väljalaset |
+| **Usaldus** | Kinnitate iga toimingu ise | Poliitika ja inimese osalus riskantsete toimingute puhul |
 
-Pea seda tabelit meeles. Iga järgnev jaotis vastab ühele neist ridadest.
+Pidage seda tabelit meeles. Iga allolev jaotis vastab ühele selle reale.
 
 ## Agentide juurutusmustrid
 
-Kasutad kolme mustrit, sageli ka kombinatsioonis.
+Kasutate kolme mustrit, sageli kombineeritult.
 
-Enne tootmiskäituskeskkonna valimist võrdle [Microsofti agenditüüpe lühidalt 2. õppetunnis](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Vali Foundry prompt-agent, kui piisab mudelist, juhistest ja tööriistadest, või hostitud agent, kui vajad oma raamistikku, olekut, vahekihti või mitme agendi orkestreerimist. Microsoft Copiloti käituskeskkonnaga prompt-agent (eelvaates) lisab hallatud mitmeetapilised faili-, tööriista- ja oskustegevused, kuid Microsoft ei soovita seda eelvaadet tootmiskoormuste jaoks. Käituskeskkond on prompt-agendi valik, mitte eraldi agenditüüp.
+Enne tootmiskeskkonna käituskeskkonna valimist võrrelge [Microsofti agenditüüpe 02. õppetunni ülevaates](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Valige Foundry prompt-agent, kui piisab mudelist, juhistest ja tööriistadest, või majutatud agent, kui vajate oma raamistikku, olekut, vahevara või mitme agendi orkestreerimist. Microsoft Copiloti käituskeskkonnaga prompt-agent (eelversioon) lisab hallatavad mitmeetapilised faili-, tööriista- ja oskustepõhised toimingud, kuid Microsoft ei soovita seda eelversiooni tootmiskoormuste jaoks. Käituskeskkond on prompt-agendi valik, mitte eraldi agenditüüp.
 
-### 1. Kliendi hostitud agendid
+### 1. Kliendi poolel majutatud agendid
 
-Agendiobjekt asub sinu *rakenduse* protsessis. Sinu kood kutsub otse mudelipakkujat; arutlusahel töötab sinu teenuses. Nii toimisid kõik varasemad õppetunnid.
+Agendiobjekt paikneb *teie* rakenduse protsessis. Teie kood kutsub mudelipakkujat otse; arutlusahel käivitub teie teenuses. Nii on toiminud kõik eelmised õppetunnid.
 
-- **Kasuta seda siis, kui** vajad tsükli üle täielikku kontrolli, kohandatud vahekihti või manustad agendi olemasolevasse taustateenusesse.
-- **Kompromiss**: pead skaleerimise, oleku ja töökindluse ise korraldama.
+- **Kasutage seda, kui** vajate ahela täielikku juhtimist, kohandatud vahevara või põimite agendi olemasolevasse taustateenusesse.
+- **Kompromiss**: vastutate ise skaleerimise, oleku ja tõrketaluvuse eest.
 
-### 2. Hostitud agendid (Foundry Agent Service)
+### 2. Majutatud agendid (Foundry Agent Service)
 
-Paki oma agendikood ja raamistik konteinerisse. Sinu kood juhib arutlusahelat ja orkestreerimist; Foundry käitab konteinerit ning pakub lõpp-punkti, identiteeti, skaleerimist ja vaadeldavust. See erineb prompt-agendist, mille orkestreerimise eest vastutab samuti Foundry.
+Pakkige oma agendikood ja raamistik konteinerisse. Teie kood juhib arutlusahelat ja orkestreerimist; Foundry käitab konteinerit ning pakub lõpp-punkti, identiteeti, skaleerimist ja vaadeldavust. See erineb prompt-agendist, mille puhul juhib Foundry ka orkestreerimist.
 
-- **Kasuta seda siis, kui** vajad oma raamistikku, olekut, vahekihti või mitme agendi orkestreerimist Foundry hallatava hostimisega.
-- **Kompromiss**: pead endiselt haldama agendi loogikat ja sõltuvusi, kuigi Foundry haldab hostimist.
+- **Kasutage seda, kui** vajate oma raamistikku, olekut, vahevara või mitme agendi orkestreerimist koos Foundry hallatava majutusega.
+- **Kompromiss**: hooldate endiselt ise agendi loogikat ja sõltuvusi, kuigi Foundry haldab majutust.
 
 ### 3. Agendi töövood
 
-Mitu agenti (ja tööriista) koondatakse selgesõnalise juhtvooga graafiks — järjestikused etapid, hargnemine, inimliku heakskiidu sõlmed ja püsivad kontrollpunktid, kus saab töö peatada ja seda hiljem jätkata. See on Microsoft Agent Frameworki **Workflowsi** võimekus, mida rakendatakse juurutuse mastaabis.
+Mitu agenti (ja tööriistad) ühendatakse selgesõnalise juhtvooga graafiks — järjestikused etapid, hargnemised, inimese heakskiidu sõlmed ning püsivad kontrollpunktid, millelt saab peatada ja jätkata. See on Microsoft Agent Frameworki **Workflowsi** võimekus, mida rakendatakse juurutuse ulatuses.
 
-- **Kasuta seda siis, kui** üks ülesanne hõlmab mitut eri valdkondadele spetsialiseerunud agenti või nõuab vahepeal heakskiiduetappi.
-- **Kompromiss**: rohkem liikuvaid osi; vajab orkestreerimistasandi vaadeldavust.
+- **Kasutage seda, kui** üks ülesanne hõlmab mitut spetsialiseeritud agenti või nõuab vahepeal heakskiiduetappi.
+- **Kompromiss**: rohkem liikuvaid osi; vajab orkestreerimistaseme vaadeldavust.
 
 ```mermaid
 flowchart TB
@@ -105,7 +105,7 @@ flowchart TB
     end
 ```
 
-## Agendi elutsükkel Microsoft Foundry keskkonnas
+## Agendi elutsükkel Microsoft Foundrys
 
 Agendi juurutamine ei ole ühekordne `push`. See on tsükkel ja näeb välja nagu tarkvara väljalasketsükkel, sest just see see ongi.
 
@@ -121,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Põhiidee, mis pärineb [10. õppetunnist](../10-ai-agents-production/README.md): **on see, et võrguühenduseta hindamine on värav, mitte tagantjärele mõeldud lisand.** Agendi uut versiooni ei avaldata enne, kui see läbib sinu hindamislävendid. Veebipõhine vaadeldavus suunab seejärel tegelikud tõrked tagasi võrguühenduseta testikomplekti. See ongi kogu tsükkel.
+Põhiidee, mis pärineb [10. õppetunnist](../10-ai-agents-production/README.md): **võrguühenduseta hindamine on kontrollvärav, mitte järelmõte.** Agendi uus versioon võetakse kasutusele ainult siis, kui see läbib teie hindamislävendid. Veebipõhine vaadeldavus suunab seejärel pärismaailma tõrked tagasi võrguühenduseta testikomplekti. Selline ongi kogu tsükkel.
 
 ## Skaleerimisstrateegiad
 
-Agendi skaleerimine erineb olekuta veebirakenduse programmeerimisliidese skaleerimisest, sest iga päring võib käivitada mitu kulukat mudeli- ja tööriistakutset. Neli tehnikat teevad suurema osa tööst ära.
+Agendi skaleerimine erineb olekuta veebiliidese skaleerimisest, sest iga päring võib käivitada mitu kulukat mudeli- ja tööriistakutset. Suurema osa koormusest kannavad neli tehnikat.
 
-**Olekuta päringute käsitlemine.** Ära hoia protsessi mälus kasutajapõhist olekut. Salvesta vestluslõimed Foundry lõimede hoidlasse või mäluteenusesse, et iga eksemplar saaks käsitleda mis tahes päringut. See võimaldab horisontaalselt skaleerida — lisada eksemplare ilma kleepuvate seanssideta.
+**Olekuta päringute töötlemine.** Ärge hoidke protsessi mälus kasutajapõhist olekut. Salvestage vestluslõimed Foundry lõimede salvestusruumi või mäluteenusesse, et iga eksemplar saaks käsitleda iga päringut. Nii saate horisontaalselt skaleerida — lisada eksemplare ilma seansipõhise suunamiseta.
 
-**Mudelite suunamine.** Iga päring ei vaja sinu kõige võimekamat (ja kõige kallimat) mudelit. Suuna lihtsad päringud — kavatsuse klassifitseerimine, lühikesed faktipõhised vastused — väikesele ja kiirele mudelile ning jäta suur mudel tõeliseks arutluseks. Foundry **Model Router** saab seda sinu eest teha või võid ise rakendada lihtsa klassifikaatori. Laboris ehitad ise tehtud versiooni.
+**Mudelite suunamine.** Mitte iga päring ei vaja teie kõige võimekamat (ja kallimat) mudelit. Suunake lihtsad päringud — kavatsuse klassifitseerimine, lühikesed faktivastused — väikesele ja kiirele mudelile ning jätke suur mudel tõeliseks arutluseks. Foundry **Model Router** saab seda teie eest teha, või võite ise luua lihtsa klassifikaatori. Laboris ehitate isetegemise versiooni.
 
-**Vastuste vahemällu salvestamine.** Paljud klienditoe päringud on peaaegu identsed („Kuidas parooli lähtestada?“). Salvesta vastused levinud küsimustele vahemällu ja esita need ilma mudelit üldse kasutamata. Isegi mõõdukas vahemälutabamuste määr vähendab märgatavalt kulusid ja latentsust.
+**Vastuste vahemällu salvestamine.** Paljud tugipäringud on peaaegu identsed („kuidas saan parooli lähtestada?“). Salvestage levinud küsimuste vastused vahemällu ja esitage need mudelit üldse kasutamata. Isegi tagasihoidlik tabamismäär vähendab märgatavalt kulusid ja latentsust.
 
-**Samaaegsus ja koormuse tagasisurve.** Mudelipakkujatel on päringumäärade piirangud. Piira samaaegsete päringute arvu, kasuta korduskatseid koos eksponentsiaalse viivitusega ja taandu tõrke korral sujuvalt (järjekorras olev vastus „tegeleme sellega“ on parem kui viga 500).
+**Samaaegsus ja koormuse piiramine.** Mudelipakkujatel on kiiruspiirangud. Piirake samaaegsust, proovige päringuid eksponentsiaalse viivitusega uuesti ning käsitlege tõrkeid viisakalt (järjekorda pandud vastus „tegeleme sellega“ on parem kui 500).
 
 ```mermaid
 flowchart LR
@@ -147,13 +147,13 @@ flowchart LR
     Out --> Store[Cache + trace]
 ```
 
-## Vaadeldavus tootmiskeskkonnas
+## Tootmiskeskkonna vaadeldavus
 
-Sa ei saa hallata seda, mida sa ei näe. Nagu 10. õppetunnis käsitleti, väljastab Microsoft Agent Framework loomupäraselt **OpenTelemetry** jälgi — iga mudelikutse, tööriistakutse ja orkestreerimisetapp muutub ulatuseks. Tootmiskeskkonnas ekspordid need ulatused Microsoft Foundrysse (või mis tahes OTel-ühilduvasse taustsüsteemi) et saaksid teha järgmist:
+Te ei saa hallata seda, mida te ei näe. Nagu 10. õppetunnis käsitleti, väljastab Microsoft Agent Framework natiivselt **OpenTelemetry** jälitusi — iga mudelikutse, tööriista käivitus ja orkestreerimisetapp muutub lõiguks. Tootmiskeskkonnas ekspordite need lõigud Microsoft Foundrysse (või mis tahes OTel-ühilduvasse taustsüsteemi) et saaksite:
 
-- Jälgida üht kliendikaebust algusest lõpuni kõigi mudeli- ja tööriistakutsete lõikes.
+- Jälgida üht kliendikaebust algusest lõpuni kõigi mudeli- ja tööriistakutsete kaudu.
 - Jälgida p50- ja/p95-latentsust ning päringupõhist kulu aja jooksul.
-- Saada märguanne veamäära hüpete ja kulude anomaaliate kohta enne, kui sinu kasutajad (või finantsmeeskond) neid märkavad.
+- Saada hoiatusi veamäära hüpete ja ebatavaliste kulude kohta enne, kui teie kasutajad (või finantsmeeskond) neid märkavad.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -162,29 +162,29 @@ tracer = get_tracer()
 
 with tracer.start_as_current_span("support_request") as span:
     span.set_attribute("customer.tier", "enterprise")
-    span.set_attribute("routed.model", "gpt-5-nano")
+    span.set_attribute("routed.model", "gpt-6-luna")
     # agent execution is traced automatically inside this span
 ```
 
-Atribuudid, näiteks `customer.tier` ja `routed.model` muudavad jälgede tulva küsimustele vastatavaks („Kas ettevõttekliente suunatakse liiga sageli väikesele mudelile?“).
+Atribuudid, näiteks `customer.tier` ja `routed.model` muudavad jälitusandmete hulga küsimusteks, millele saab vastata („kas ettevõttekliendid suunatakse liiga sageli väikesele mudelile?“).
 
 ## Kulude optimeerimine
 
-Tootmisagentide kuludes domineerivad tokenid. Kolm võimalust, mõju järjekorras:
+Tootmisagentide kuludes domineerivad tokenid. Kolm mõjutusvahendit, olulisuse järjekorras:
 
-1. **Vali mudelile sobiv suurus.** Väike mudel, mis läbib sinu hindamisvärava, on peaaegu alati odavam kui suur mudel, mis samuti selle läbib. Kasuta hindamist, et *tõestada* väikese mudeli piisavust, selle asemel et ettevaatusest vaikimisi kõige suurem mudel valida.
-2. **Suuna keerukuse järgi.** Nagu eespool mainitud — maksa suure mudeli hinda ainult päringute eest, mis vajavad suure mudeli arutlusvõimet.
-3. **Kasuta vahemällu salvestamist ulatuslikult.** Kõige odavam mudelikutse on see, mida sa ei tee.
+1. **Valige mudelile sobiv suurus.** Väike mudel, mis läbib hindamisvärava, on peaaegu alati odavam kui suur mudel, mis samuti selle läbib. Kasutage hindamist, et *tõestada* väikese mudeli piisavust, selle asemel et ettevaatusest vaikimisi suurim mudel valida.
+2. **Suunake keerukuse järgi.** Nagu eespool — makske suure mudeli hinda ainult nende päringute eest, mis vajavad suure mudeli arutlusvõimet.
+3. **Salvestage vastuseid aktiivselt vahemällu.** Kõige odavam mudelikutse on see, mida te ei tee.
 
-Hindamisväravad ja kulude kontroll on sama valdkonna kaks vaatenurka: hindamine määrab *kvaliteedi alampiiri*, suunamine ja vahemällu salvestamine aitavad hoida sinu *kulud* sellele alampiirile võimalikult lähedal.
+Hindamisväravad ja kulude kontrollimine on sama põhimõte kahest vaatenurgast: hindamine määrab *kvaliteedi alampiiri*, ning suunamine ja vahemällu salvestamine hoiavad teid sellele alampiirile võimalikult lähedal, *kulude* osas.
 
-## Ettevõttekeskkonna juurutamise kaalutlused
+## Ettevõttekeskkonnas juurutamise kaalutlused
 
-**Juhtimine.** Hostitud agendid pärivad Foundry RBAC-i, sisuturvalisuse ja auditilogimise. Anna igale agendile hallatav identiteet ja ainult vajalikud õigused — teadmistebaasile kirjutuskaitstud ligipääs, piletisüsteemi API-le piiratud ligipääs, mitte midagi enamat.
+**Juhtimine.** Majutatud agendid pärivad Foundry RBAC-i, sisuturvalisuse ja auditilogimise. Andke igale agendile hallatav identiteet, millel on vähim vajalik õigus — teadmusbaasile ainult lugemisõigus, piletisüsteemi API-le piiratud juurdepääs ja mitte midagi enamat.
 
-**Inimene protsessis.** Mõned toimingud on liiga olulised, et neid täielikult automatiseerida — tagasimakse väljastamine, konto kustutamine või juhtumi õigusosakonnale edastamine. Microsoft Agent Framework toetab **heakskiitu nõudvaid** tööriistu: agent teeb toiminguettepaneku, täitmine peatub, inimene kiidab toimingu heaks või lükkab selle tagasi ning töövoog jätkub. Tutvusid selle põhivõttega [6. õppetunnis](../06-building-trustworthy-agents/README.md); siin juurutad selle.
+**Inimese osalus.** Mõned toimingud on liiga olulised, et neid täielikult automatiseerida — tagasimakse tegemine, konto kustutamine või juhtumi edastamine õigusmeeskonnale. Microsoft Agent Framework toetab **heakskiitu nõudvaid** tööriistu: agent teeb toimingu ettepaneku, käivitamine peatub, inimene kiidab selle heaks või lükkab tagasi ning töövoog jätkub. Nägite seda põhielementi [6. õppetunnis](../06-building-trustworthy-agents/README.md); siin juurutate selle.
 
-**MCP tootmiskeskkonnas.** [MCP](../11-agentic-protocols/README.md) võimaldab agendil kasutada väliseid tööriistu standardse liidese kaudu. Tootmiskeskkonnas käsitle iga MCP-serverit usaldamata piirina: fikseeri serveri versioon, käivita see piiratud õigustega identiteediga, valideeri selle väljundid ja ära kunagi avalda sellele saladusi. MCP-server on sõltuvus ning sõltuvusi tuleb paigata, auditeerida ja päringumääradega piirata.
+**MCP tootmiskeskkonnas.** [MCP](../11-agentic-protocols/README.md) võimaldab agendil kasutada väliseid tööriistu standardse liidese kaudu. Tootmiskeskkonnas käsitlege iga MCP-serverit ebausaldusväärse piirina: fikseerige serveri versioon, käitage seda piiratud õigustega identiteediga, kontrollige selle väljundeid ja ärge kunagi avaldage sellele saladusi. MCP-server on sõltuvus ning sõltuvusi tuleb paigata, auditeerida ja kiiruspiiranguga kaitsta.
 
 ```mermaid
 flowchart TB
@@ -209,24 +209,24 @@ flowchart TB
     end
 ```
 
-Need kolm diagrammi — arendus, juurutamine ja käitusaeg — kujutavad sama agenti tema elutsükli kolmes etapis. Järgnev labor juhendab sind selle loomisel.
+Need kolm diagrammi — arendus, juurutus, käitusaeg — kujutavad sama agenti selle elutsükli kolmes etapis. Järgnev labor juhendab teid selle ehitamisel.
 
-## Praktiline labor: tootmiskeskkonnaks valmis klienditoeagent
+## Praktiline labor: tootmisvalmis klienditoeagent
 
-Ava [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) ja tööta see algusest lõpuni läbi. Paned kokku **Contoso klienditoeagendi** ning lisad sellele kõik tootmiskeskkonna jaoks olulised osad:
+Avage [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) ja töötage see algusest lõpuni läbi. Panete kokku **Contoso klienditoeagendi** ning ühendate sellega kõik tootmiskeskkonna vajadused:
 
-1. **Tööriistakutsed** — tellimuse oleku kontrollimine ja tugipiletite avamine.
-2. **RAG** — poliitikaküsimustele vastamine teadmistebaasi põhjal (Azure AI Search, mälusisese varulahendusega, et märkmik töötaks ka Searchi ressursita).
-3. **Mälu** — kliendi meelespidamine vestluse eri voorude jooksul.
-4. **Mudelite suunamine** — keerukusklassifikaator suunab iga päringu väikesele või suurele mudelile.
+1. **Tööriistade kutsumine** — tellimuse oleku otsimine ja tugipiletite avamine.
+2. **RAG** — poliitikaküsimustele vastamine teadmusbaasist (Azure AI Search, koos mälus oleva varuvariandiga, et märkmik töötaks ilma Searchi ressursita).
+3. **Mälu** — kliendi meelespidamine vestluse käigus.
+4. **Mudelite suunamine** — keerukuse klassifikaator suunab iga päringu väikesele või suurele mudelile.
 5. **Vastuste vahemällu salvestamine** — korduvatele küsimustele vastatakse vahemälust.
-6. **Inimlik heakskiit** — teatud piirmäära ületavad tagasimaksed peatatakse inimese heakskiidu ootamiseks.
-7. **Hindamisprotsess** — väike võrguühenduseta testikomplekt hindab agenti ja toimib väljalaskeväravana.
-8. **Vaadeldavus** — iga päringu ümber kasutatakse OpenTelemetry jälitust.
+6. **Inimese heakskiit** — iga tagasimakse peatatakse otsuse ootamiseks ning üle lävendi olevad tagasimaksed saadetakse inimesele kinnitamiseks.
+7. **Hindamistorustik** — väike võrguühenduseta testikomplekt hindab agenti ja toimib väljalaske kontrollväravana.
+8. **Vaadeldavus** — OpenTelemetry jälitus iga päringu ümber.
 
-### Läbivaade
+### Läbikäik
 
-Märkmik on korraldatud nii, et iga tootmiskeskkonna aspekt on eraldiseisev ja käivitatav jaotis. Selle keskmes on suunamist ja vahemällu salvestamist ühendav päringutöötleja:
+Märkmik on korraldatud nii, et iga tootmiskeskkonna vajadust käsitlev jaotis on iseseisev ja käivitatav. Selle tuumaks on suunamist ja vahemällu salvestamist ühendav päringukäsitleja:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -236,7 +236,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
         return cached
 
     # 2. Route by complexity to control cost.
-    model = "gpt-5-nano" if is_simple(query) else "gpt-5-mini"
+    model = "gpt-6-luna" if is_simple(query) else "gpt-5-mini"
 
     # 3. Run the agent inside a trace span for observability.
     with tracer.start_as_current_span("support_request") as span:
@@ -249,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Väljalaset valvav hindamisvärav näeb välja nii:
+Väljalaset kaitsev hindamisvärav näeb välja nii:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -263,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Loe iga rida — märkmik hoiab põhivõtted teadlikult lihtsana, et miski ei peituks raamistikukutse taha.
+Lugege läbi iga rida — märkmik hoiab põhielemendid teadlikult lihtsatena, nii et miski ei peitu raamistiku kutse taha.
 
 ## Juurutatud agendi valideerimine suitsutestidega
 
-Eespool kirjeldatud hindamisvärav töötab *võrguühenduseta* sinu agendiobjekti vastu. Kui agent on hostitud agendina juurutatud, vajad veel üht, veelgi odavamat kontrolli: **kas juurutatud lõpp-punkt tegelikult vastab?**
+Ülaltoodud hindamisvärav käivitab *võrguühenduseta* teie agendiobjekti suhtes. Kui agent on juurutatud Hosted Agentina, vajate veel üht, veelgi odavamat kontrolli: **kas juurutatud lõpp-punkt tegelikult vastab?**
 
-Edukas juurutus tõestab üksnes seda, et juhtimistasand võttis definitsiooni vastu — see ei tõesta, et agent vastab. Puuduv sõltuvus, vale mudeli suunamine või aegunud ühendus võib jätta juurutuse roheliseks, kuid vastuseid ei tule. A **suitsutest** avastab selle mõne sekundiga iga juurutuse korral, ilma täieliku hindamise kuluta.
+Edukas juurutamine tõestab ainult seda, et juhtimistasand võttis definitsiooni vastu — see ei tõesta, et agent vastab. Puuduv sõltuvus, vigane mudeli marsruutimine või aegunud ühendus võib jätta juurutuse roheliseks, kuigi see ei tagasta midagi. Üks **suitsutest** tuvastab selle mõne sekundiga iga juurutuse korral, ilma täieliku hindamise kuluta.
 
-Selles hoidlas on kohe kasutamiseks valmis suitsutestimise konveier, mis põhineb [AI suitsutestimise](https://github.com/marketplace/actions/ai-smoke-test) GitHubi toimingul:
+Selles hoidlas on kasutusvalmis suitsutestide töövoog, mis põhineb [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Actionil:
 
-- **Kataloog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) sisaldab Contoso tugiagendi jaoks viipasid ja väiteid, mida kontrollida (poliitikapõhised vastused, tellimuse otsing, teemasse jäämine ja mitme vooruga vestluse järjepidevus). Teiste õppetundide agentide kataloogid asuvad samuti siin — vaata [`tests/README.md`](../tests/README.md).
-- **Töövoog** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) logib sisse Azure OIDCi abil ja saadab iga viiba POST-päringuga agendi Responses-lõpp-punkti; töö ebaõnnestub, kui mõni kontrollitav väide ei pea paika.
+- **Catalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) sisaldab viipasid ja väiteid Contoso klienditoe agendi jaoks (poliitika kohta põhjendatud vastused, tellimuse otsing, teemakohasus ja mitme vooruga vestluslõime järjepidevus). Teiste õppetundide agentide kataloogid asuvad samas kohas — vaadake faili [`tests/README.md`](../tests/README.md).
+- **Workflow** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) logib sisse Azure OIDC abil ja saadab iga viiba POST-päringuga agendi Responses-lõpp-punkti; töö ebaõnnestub, kui mõni väide ei pea paika.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -285,26 +285,26 @@ Selles hoidlas on kohe kasutamiseks valmis suitsutestimise konveier, mis põhine
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Käivita see **Toimingute** vahekaardilt, kui agent on juurutatud, sisestades Foundry projekti lõpp-punkti ja agendi nime. Föderatiivne identiteet kutsub lõpp-punkti ilma agenti muutmata: määra sellele **Foundry Agent Consumeri** roll agendile või projektile, et testida mitut agenti. Kihte võib kujutada püramiidina: suitsutestid (kas teenus on kättesaadav ja vastab?) käivitatakse iga juurutuse korral, võrguühenduseta hindamine kontrollib, kas see on (väljalaskmiseks piisavalt hea,) käivitatakse enne järgmisse etappi edutamist ja võrguhindamine vastab küsimusele (kuidas see päriselus toimib?) ning käivitatakse pidevalt.
+Käivitage see **Actions** vahekaardilt pärast agendi juurutamist, määrates Foundry projekti lõpp-punkti ja agendi nime. Liitidentiteet kutsub lõpp-punkti agenti muutmata: andke sellele **Foundry Agent Consumer** agendi või projekti tasemel, kui soovite testida mitut agenti. Mõelge kihtidest kui püramiidist: suitsutestid kontrollivad, kas agent on (kättesaadav ja vastab?) käivitatakse iga juurutuse korral, võrguühenduseta hindamine kontrollib, kas tulemus on (piisavalt hea väljalaskmiseks?) käivitatakse enne juurutamist ning võrgupõhine hindamine küsib: (kuidas see päriselus toimib?) seda tehakse pidevalt.
 
 ## Teadmiste kontroll
 
 Enne ülesande juurde asumist kontrolli oma arusaamist.
 
-**1. Kui suure osa tootmiskeskkonna agendist moodustab ligikaudu „mudel” ja millest koosneb ülejäänu?**
+**1. Kui suure osa tootmiskõlblikust agendist moodustab ligikaudu „mudel” ja millest koosneb ülejäänu?**
 
 <details>
 <summary>Vastus</summary>
 
-Mudel moodustab süsteemist väiksema osa — sageli öeldakse, et umbes 20%. Ülejäänu on operatiivne karkass: majutus ja versioonihaldus, identiteet ja RBAC, välisesse keskkonda paigutatud olek, tõrgete käsitlemine, kulude jälgimine, hindamine ning inimese kaasamise juhtelemendid. Tootmiskeskkonda viimine tähendab peamiselt kõige selle ehitamist, mis jääb *väljapoole* arutlusahelat.
+Mudel moodustab süsteemist väikese osa — sageli hinnatakse selle suuruseks umbes 20%. Ülejäänu on töökorralduslik karkass: majutus ja versioonihaldus, identiteet ja RBAC, välisesse salvestusse viidud olek, tõrgete käsitlemine, kulude jälgimine, hindamine ja inimese kaasamise kontrollid. Tootmiskeskkonda viimine tähendab peamiselt kõige selle ülesehitamist, mis jääb *väljapoole* arutlusahelat.
 </details>
 
-**2. Millal valida enda hallatava agendi asemel Hosted Agent?**
+**2. Millal eelistada Hosted Agenti kliendi majutatavale agendile?**
 
 <details>
 <summary>Vastus</summary>
 
-Vali Hosted Agent, kui soovid kasutada enda raamistikku ja arutlusahelat, lastes Foundryl hallata konteinerite majutust, lõpp-punkti, skaleerimist, identiteeti ja jälgitavust. Oma koodi ja sõltuvusi haldad endiselt ise. Vali enda hallatav agent, kui kood peab jääma sinu rakenduse protsessi; vali viibaagent, kui soovid, et Foundry haldaks ka orkestreerimist.
+Vali Hosted Agent, kui soovid säilitada oma raamistiku ja arutlusahela, jättes Foundry hallata konteinerimajutuse, lõpp-punkti, skaleerimise, identiteedi ja vaadeldavuse. Oma koodi ja sõltuvuste eest vastutad endiselt sina. Vali kliendi majutatav agent, kui kood peab jääma sinu rakenduse protsessi; vali viibaagent, kui soovid, et Foundry haldaks ka orkestreerimist.
 </details>
 
 **3. Miks peab skaleeritav agent olema oma protsessimälus olekuvaba?**
@@ -312,15 +312,15 @@ Vali Hosted Agent, kui soovid kasutada enda raamistikku ja arutlusahelat, lastes
 <details>
 <summary>Vastus</summary>
 
-Nii saab iga eksemplar käsitleda iga päringut, mis võimaldab horisontaalset skaleerimist ilma seansse kindlale eksemplarile kleepimata. Kasutajapõhine vestluse olek paigutatakse välisesse lõimede salvestuskohta või mäluteenusesse. Kui olek asuks protsessimälus, kaotaksid selle taaskäivitamisel ega saaks koormust vabalt jaotada.
+Nii saab iga eksemplar käsitleda mis tahes päringut, mis võimaldab horisontaalset skaleerimist kleepuvate seanssideta. Kasutajapõhine vestluse olek salvestatakse väliselt lõimede hoidlasse või mäluteenusesse. Kui olek oleks protsessimälus, kaoks see taaskäivitamisel ja koormust ei saaks vabalt jaotada.
 </details>
 
-**4. Millise probleemi lahendab mudeli suunamine ja kuidas on see seotud hindamisega?**
+**4. Millise probleemi lahendab mudeli marsruutimine ja kuidas see hindamisega seostub?**
 
 <details>
 <summary>Vastus</summary>
 
-Suunamine saadab lihtsad päringud väikesele, odavale ja kiirele mudelile ning jätab suure mudeli tegelikku arutlust nõudvate ülesannete jaoks, aidates ohjata nii viivitust kui ka kulu. See on hindamisega seotud, sest hindamine *tõestab,* et väike mudel sobib teatud tüüpi päringute jaoks — hindamiseta suunamine on oletamine.
+Marsruutimine suunab lihtsad päringud väikesele, odavale ja kiirele mudelile ning jätab suure mudeli päriselt arutlemist nõudvate päringute jaoks, ohjates nii viivitust kui ka kulusid. See seostub hindamisega, sest hindamine *tõestab* et väike mudel sobib teatud tüüpi päringute jaoks — hindamiseta marsruutimine on oletamine.
 </details>
 
 **5. Mis on „hindamisvärav” ja kus see elutsüklis paikneb?**
@@ -328,81 +328,81 @@ Suunamine saadab lihtsad päringud väikesele, odavale ja kiirele mudelile ning 
 <details>
 <summary>Vastus</summary>
 
-Hindamisvärav käivitab uue agendiversiooni vastu võrguühenduseta testkomplekti ning takistab juurutamist, kui läbimise määr ei ületa lävendit. See paikneb elutsüklis „versiooni” ja „juurutamise” vahel, seades kvaliteedi väljalaske eeltingimuseks, mitte millekski, mida kontrollitakse alles pärast väljalaskmist.
+Hindamisvärav käivitab uue agendiversiooni suhtes võrguühenduseta testikomplekti ja blokeerib juurutamise, kui läbimismäär ei ületa lävendit. Elutsüklis paikneb see „versiooni” ja „juurutamise” vahel, muutes kvaliteedi väljalaske eeltingimuseks, mitte millekski, mida kontrollitakse pärast väljalaset.
 </details>
 
-**6. Miks tuleks MCP-serverit tootmiskeskkonnas käsitleda usaldamatu piirina?**
+**6. Miks tuleb MCP-serverit tootmiskeskkonnas käsitleda ebausaldusväärse piirina?**
 
 <details>
 <summary>Vastus</summary>
 
-Sest see on väline sõltuvus, mida sinu agent kasutab. Peaksid selle versiooni fikseerima, käivitama piiratud õigustega identiteediga, väljundeid valideerima, päringute sagedust piirama ega tohi kunagi sellele saladusi avaldada — järgi sama ranget korda nagu mis tahes kolmanda osapoole sõltuvuse puhul. Selle väljundid jõuavad agendi arutlusse, seega on valideerimata usaldus turvarisk.
+Sest see on väline sõltuvus, mida sinu agent kasutab. Selle versioon tuleb fikseerida, seda tuleb käitada piiratud õigustega identiteediga, selle väljundeid tuleb valideerida ja päringuid piirata ning sellele ei tohi kunagi saladusi avaldada — nii nagu iga kolmanda osapoole sõltuvuse puhul. Selle väljundid jõuavad sinu agendi arutlusse, mistõttu valideerimata usaldamine kujutab endast turvariski.
 </details>
 
-**7. Millisel üksikul muudatusel on tavaliselt suurim mõju tootmiskeskkonna agendi kuludele ja miks?**
+**7. Milline üks muudatus mõjutab tavaliselt tootmisagendi kulusid kõige rohkem ja miks?**
 
 <details>
 <summary>Vastus</summary>
 
-Vali mudelile sobiv suurus — kasuta väikseimat mudelit, mis läbib sinu hindamisvärava. Kulu määrab peamiselt tokenite hulk ning kvaliteedinõude täitev väiksem mudel on peaaegu alati odavam kui suurem mudel. Vahemällu salvestamine ja suunamine vähendavad kulu veelgi, kuid õige baasmudeli valikul on kõige suurem esmane mõju.
+Mudeli sobiva suuruse valimine — kasuta väikseimat mudelit, mis läbib siiski sinu hindamisvärava. Kulusid määravad peamiselt tokenid ning kvaliteedilävendile vastav väiksem mudel on peaaegu alati suuremast odavam. Vahemällu salvestamine ja marsruutimine vähendavad kulusid veelgi, kuid sobiva baasmudeli valikul on kõige suurem esmane mõju.
 </details>
 
-**8. Millist rolli mängivad jälgitavuses spanni atribuudid, näiteks `customer.tier` ja `routed.model` ??**
+**8. Millist rolli täidavad span'i atribuudid, nagu `customer.tier` ja `routed.model` vaadeldavuses?**
 
 <details>
 <summary>Vastus</summary>
 
-Need muudavad toorjäljed ärilistele küsimustele vastatavaks. Ilma atribuutideta näed vaid spanne täis seina; nende abil saad küsida näiteks „kas ettevõttekliente suunatakse liiga sageli väikesele mudelile?” või „milline mudel käsitleb meie kõige aeglasemaid päringuid?”. Atribuudid võimaldavad telemeetriat sinu töö jaoks oluliste mõõtmete järgi segmenteerida.
+Need muudavad algsed jäljed äriküsimusteks, millele saab vastata. Ilma atribuutideta on sul ees jälgede sein; nende abil saad küsida näiteks „kas ettevõttekliendid suunatakse liiga sageli väikesele mudelile?” või „milline mudel töötleb meie kõige aeglasemaid päringuid?”. Atribuudid võimaldavad telemeetriat jaotada sinu tegevuse jaoks oluliste mõõtmete alusel.
 </details>
 
 ## Ülesanne
 
-Võta laboritöö klienditoe agent ja muuda see konkreetseks kasutusjuhuks töökindlaks: **SaaS-ettevõtte tellimuste arveldamise tugiagent.**
+Võta laboritöö klienditoe agent ja muuda see konkreetseks kasutusjuhuks sobivaks: **SaaS-ettevõtte tellimuste arvelduse klienditoe agent.**
 
-Sinu esitus peab sisaldama järgmist:
+Sinu töö peab sisaldama järgmist:
 
-1. **Asenda tööriistad** arveldamisega seotud tööriistadega: `get_subscription_status`, `get_invoice`, ja `issue_credit` (üle 50 suurused krediidid $vajavad inimese kinnitust).
-2. **Lisa kolm RAG-dokumenti,** mis käsitlevad ettevõtte tagasimaksepoliitikat, arveldustsüklit ja tühistamispoliitikat.
-3. **Laienda hindamiskomplekti** vähemalt kaheksale juhule, sealhulgas vähemalt kahele juhule, mis *peaksid* käivitama inimese kinnituse voo, ning kontrolli, et sinu hindamisvärav läbib või nurjub õigesti.
-4. **Lisa üks kuluaruanne,**: mis prindib pärast agendi kaudu kümne eri päringu käivitamist, mitu päringut suunati väikesele mudelile, mitu suurele ja mitu teenindati vahemälust.
+1. **Asenda tööriistad** arvelduse jaoks asjakohastega: `get_subscription_status`, `get_invoice`, ja `issue_credit` (krediidid üle $50 vajavad inimese kinnitust).
+2. **Lisa kolm RAG-dokumenti** mis käsitlevad ettevõtte tagasimaksepoliitikat, arveldustsüklit ja tühistamispoliitikat.
+3. **Laienda hindamiskomplekti** vähemalt kaheksale juhtumile; nende seas peab olema vähemalt kaks juhtumit, mis *peaksid* käivitama inimese kinnituse nõudmise tee, ning kinnita, et sinu hindamisvärav lubab õigesti läbi või blokeerib.
+4. **Lisa üks kuluaruanne**: pärast seda, kui oled käivitanud agendi kaudu kümme eri tüüpi päringut; väljasta, mitu päringut suunati väikesele mudelile, mitu suurele mudelile ning mitu lahendati vahemälust.
 
-Kirjuta lühike lõik (Markdowni lahtrisse,) selgitades, millise mudeli suunamise reegli valisid ja kuidas seda päris liikluse abil valideeriksid. Üht ainuõiget vastust pole — hinnatakse seda, kas oled tootmiskeskkonna aspektid sidusalt kokku ühendanud.
+Kirjuta lühike lõik (Markdowni lahtrisse) ja selgita, millise mudeli marsruutimise reegli valisid ning kuidas seda päris liiklusega valideeriksid. Ainsat õiget vastust pole — hinnatakse seda, kas tootmiskeskkonna kaalutlused on omavahel sidusalt seotud.
 
 ## Kokkuvõte
 
 Selles õppetunnis viisid agendi prototüübist tootmiskeskkonda Microsoft Foundry abil:
 
-- Tootmiskeskkonda jõudmisel on peamine **operatiivne karkass** mudeli ümber — majutus, identiteet, olek, tõrgete käsitlemine, kulu, kvaliteet ja usaldus.
-- Õppisid tundma kolme **juurutusmustrit** — kliendi hallatavad agendid, Hosted Agents ja Agent Workflows — ning seda, millal igaüks neist sobib.
-- Käisid läbi agendi **elutsükli,**, kus võrguühenduseta **hindamine toimib väljalaskeväravana** ja võrgupõhine jälgitavus suunab tõrked tagasi testkomplekti.
-- Rakendasid **skaleerimisstrateegiaid** — olekuvaba disain, mudeli suunamine, vahemällu salvestamine ja piiratud samaaegsus — ning sidusid need **kulude optimeerimisega.**.
-- Lisasid **ettevõttekeskkonna juhtelemendid:**: RBAC-i, inimese kinnituse voo ja tootmiskeskkonna jaoks turvalise MCP-integratsiooni.
-- Ehitasid **tootmiskeskkonna jaoks valmis klienditoe agendi,** mis seob kõik need aspektid käivitatavaks koodiks.
+- Tootmiskeskkonda viimine tähendab peamiselt **töökorraldusliku karkassi** ülesehitamist mudeli ümber — majutus, identiteet, olek, tõrgete käsitlemine, kulud, kvaliteet ja usaldus.
+- Õppisid tundma kolme **juurutusmustrit** — kliendi majutatavad agendid, Hosted Agents ja Agent Workflows — ning seda, millal igaüks neist sobib.
+- Läbisid **agendi elutsükli**, kus võrguühenduseta **hindamine toimib väljalaskeväravana** ning võrgupõhine vaadeldavus toob tõrked tagasi testikomplekti.
+- Rakendasid **skaleerimisstrateegiaid** — olekuvaba disain, mudeli marsruutimine, vahemällu salvestamine ja piiratud samaaegsus — ning sidusid need **kulude optimeerimisega**.
+- Lülitasid sisse **ettevõtte taseme kontrollid**: RBAC-i, inimese kaasamisega kinnitamise ja MCP turvalise tootmiskeskkonda integreerimise.
+- Ehitasid **tootmiskõlbliku klienditoe agendi** mis seob kõik need kaalutlused käivitatavaks koodiks.
 
-Järgmises õppetunnis liigud vastupidises suunas: agentide pilves skaleerimise asemel tood need *alla* ühe arendaja arvutisse ja käivitad need täielikult kohapeal.
+Järgmine õppetund viib sind vastupidises suunas: agentide pilves skaleerimise asemel tood need *tagasi* ühe arendaja arvutisse ja käivitad need täielikult kohalikus keskkonnas.
 
 ## Lisamaterjalid
 
 - <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry dokumentatsioon</a>
-- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Microsoft Foundry agenditeenuse ülevaade</a>
+- <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service'i ülevaade</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
 - <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router Microsoft Foundrys</a>
 - <a href="https://learn.microsoft.com/azure/search/search-what-is-azure-search" target="_blank">Azure AI Search</a>
 - <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>
-- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Testi GitHubi toiming</a>
+- <a href="https://github.com/marketplace/actions/ai-smoke-test" target="_blank">AI Smoke Test GitHub Action</a>
 - <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
 
-## Valmis väljalaskmiseks?
+## Valmis väljalaskeks?
 
-Oled tutvunud tootmiskeskkonna agendi operatiivse karkassiga: juurutusmustrid, hindamisväravad, jälgitavus, kulude ohjamine ja ettevõttetaseme kaitsemeetmed. Õppetunnid 17 ja 18 jätkavad kursust kohalike agentide ja agentide turvalisuse teemal. Kui soovid läbida eraldi tervikliku teekonna, mis rakendab neid tavasid ühe agendi juures, tutvu järgmise materjaliga:
+Oled tutvunud tootmisagendi töökorraldusliku karkassiga: juurutusmustrid, hindamisväravad, vaadeldavus, kulukontrollid ja ettevõtte taseme kaitsemeetmed. Selle kursuse 17. ja 18. õppetund käsitlevad kohalikke agente ja agentide turvalisust. Kui soovid läbida eraldi tervikliku tootmiskeskkonda viimise teekonna, mis ühendab need praktikad ühe agendi puhul, tutvu järgmisega:
 
-**[Tehisintellekti agentide loomine nullist tootmiskeskkonnani](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** on üles ehitatud järjest läbimiseks, kasutades üht näidet: **arendajate sisseelamise agent**. See viib agendi läbi kogu elutsükli:
+**[Tehisintellekti agentide loomine nullist tootmiskeskkonnani](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** on mõeldud läbimiseks järjekorras, kasutades üht näidet: **arendajate sisseelamisagent**. See juhatab agendi läbi kogu elutsükli:
 
-- **kavanda**, ja seejärel **ehita** Microsoft Agent Frameworki abil.
-- **Hinda** Microsoft Foundrys, rakendades sama väljalaskevärava ideed, mida selles õppetunnis kasutasid.
-- **Juuruta** majutatud agendina ja valmista see ette tootmiskeskkonnaks: haldus, mälu, MCP-põhine tööriistakast ja A2A.
+- **Kavanda**, ja seejärel **ehita** Microsoft Agent Frameworkiga.
+- **Hinda** Microsoft Foundrys, kasutades sama väljalaskevärava põhimõtet, mida rakendasid selles õppetunnis.
+- **Juuruta** hostitud agendina ja valmista see tootmiskeskkonnaks ette: haldus, mälu, MCP-põhine tööriistakomplekt ja A2A.
 
-Kursus seob siin käsitletud tootmiskeskkonna aspektid ühe agendi täieliku elutsükli kaudu.
+Kursus seob siin käsitletud tootmiskeskkonna kaalutlused ühe agendi kogu elutsükli kaudu tervikuks.
 
 ## Eelmine õppetund
 

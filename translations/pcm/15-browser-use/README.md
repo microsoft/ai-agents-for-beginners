@@ -1,196 +1,196 @@
-# Building Computer Use Agents (CUA)
+# Building Agent Wey Dey Use Computer (CUA)
 
-Computer use agents fit interact wit websites like persin dem: by opening browser, checking di page, an dey take di next best action from wetin dem see. For dis lesson, you go build browser automation agent wey go search Airbnb, extract structured listing data, an sabi di cheapest place to stay for Stockholm.
+Agent wey dey use computer fit interact wit websites the same way person go do am: e fit open browser, check the page, and take the next best action based on wetin e see. For dis lesson, you go build browser automation agent wey go search Airbnb, collect listing data wey get structure, and find the cheapest place to stay for Stockholm.
 
-Di lesson join Browser-Use for AI-driven navigation, Playwright an Chrome DevTools Protocol (CDP) for browser control, Azure OpenAI for vision-enabled reasoning, an Pydantic for structured extraction.
+Dis lesson combine Browser-Use for AI-driven navigation, Playwright and Chrome DevTools Protocol (CDP) for browser control, Azure OpenAI for reasoning wey fit use vision, and Pydantic for structured data extraction.
 
 ## Introduction
 
 Dis lesson go cover:
 
-- Understanding wen computer use agents better pass API-only automation
-- Combining Browser-Use wit Playwright an CDP for correct browser lifecycle management
-- Using Azure OpenAI vision an structured Pydantic output to extract listing data from dynamic web pages
-- Deciding wen to use agent-first, actor-first, or hybrid browser automation workflow
+- Understand when agent wey dey use computer better pass automation wey use API only
+- Join Browser-Use wit Playwright and CDP to manage browser lifecycle well
+- Use Azure OpenAI vision and structured Pydantic output to extract listing data from web pages wey dey change
+- Decide when to use agent-first, actor-first, or hybrid browser automation workflow
 
 ## Learning Goals
 
 After you finish dis lesson, you go sabi how to:
 
-- Configure Browser-Use wit Azure OpenAI an Playwright
-- Build browser automation workflow wey go navigate real website and handle dynamic UI elements
-- Extract typed results from visible page content an turn dem into downstream business logic
-- Choose between agent an actor patterns based on how predictable di browser task be
+- Set up Browser-Use wit Azure OpenAI and Playwright
+- Build browser automation workflow wey go navigate real website and handle UI elements wey dey change
+- Extract results wey get types from visible page content and turn dem into business logic wey go run after
+- Choose between agent and actor patterns based on how predictable the browser task be
 
 ## Code Sample
 
 Dis lesson get one notebook tutorial:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): Launch Chrome session over CDP, search Airbnb for Stockholm listings, extract prices wit Browser-Use vision, an return di cheapest option as structured data.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): E start Chrome session through CDP, search Airbnb for listings for Stockholm, extract prices wit Browser-Use vision, and return the cheapest option as structured data.
 
 ## Prerequisites
 
 - Python 3.12+
-- Azure OpenAI deployment configured for your environment
+- Azure OpenAI deployment wey you don configure for your environment
 - Chrome or Chromium installed for your computer
-- Playwright dependencies installed
-- Basic knowledge of async Python
+- Playwright dependencies wey you don install
+- Basic understanding of async Python
 
 ## Setup
 
-Install di packages wey di notebook dey use:
+Install the packages wey the notebook dey use:
 
 ```bash
 pip install browser_use playwright python-dotenv
 playwright install chromium
 ```
 
-Set Azure OpenAI environment variables wey di notebook dey use:
+Set the Azure OpenAI environment variables wey the notebook dey use:
 
 ```bash
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# Optional: e dey use di latest API version if you no put anything
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
 ## Architecture Overview
 
-Di notebook show one hybrid browser automation workflow:
+The notebook dey show hybrid browser automation workflow:
 
-1. Chrome start wit CDP enabled so both Playwright an Browser-Use fit share di same browser session.
-2. One Browser-Use agent handle open-ended navigation tasks like opening Airbnb, dismiss pop-ups, an search for Stockholm.
-3. Di active page get structured Pydantic schema wey dey extract listing titles, nightly prices, ratings, an URLs.
-4. Python logic dey compare di extracted listings an highlight di cheapest result.
+1. Chrome dey start wit CDP enabled so Playwright and Browser-Use fit share the same browser session.
+2. Browser-Use agent dey handle navigation tasks wey no get fixed steps, like opening Airbnb, closing pop-ups, and searching for Stockholm.
+3. Dem dey inspect the active page wit structured Pydantic schema to extract listing titles, prices per night, ratings, and URLs.
+4. Python logic dey compare the listings wey dem extract and point out the cheapest result.
 
-Dis approach keep di flexible, vision-based reasoning wey Browser-Use good for, and e still dey give you deterministic browser control wen you need am.
+Dis approach keep the flexible, vision-based reasoning wey Browser-Use dey good at, while e still give you browser control wey dey predictable when you need am.
 
 ## Key Takeaways and Best Practices
 
-### When to Use Agent vs Actor
+### When to Use Agent or Actor
 
-| Scenario | Use Agent | Use Actor |
+| Situation | Use Agent | Use Actor |
 |----------|-----------|-----------|
-| Dynamic layouts | Yes, AI fit adapt to page changes | No, brittle selectors fit break |
-| Known structure | No, agent dey slower than direct control | Yes, fast an precise |
-| Finding elements | Yes, natural language work well | No, exact selectors na wetin e need |
-| Timing control | No, e no dey predictable | Yes, full control over waits an retries |
-| Complex workflows | Yes, fit handle unexpected UI states | No, e need explicit branching |
+| Layouts wey dey change | Yes, AI fit adapt to changes for the page | No, selectors wey dey fragile fit stop to work |
+| Structure wey you know | No, agent dey slower pass direct control | Yes, e dey fast and precise |
+| Finding elements | Yes, normal language dey work well | No, you need exact selectors |
+| Control timing | No, e no dey as predictable | Yes, you get full control over waits and retries |
+| Complex workflows | Yes, e fit handle UI states wey you no expect | No, e need clear branching instructions |
 
 ### Browser-Use Best Practices
 
-1. Start wit agent for exploration an dynamic navigation.
-2. Switch to direct page control wen interaction dey predictable.
-3. Use structured output models so extracted data go validate an make sense.
-4. Add delays wey dey strategic after actions wey trigger visible UI changes.
-5. Dey capture screenshots while you dey iterate so failure go dey easier to debug.
-6. Expect say websites go change an design fallback strategies for pop-ups an layout shifts.
-7. Mix agent an actor patterns to get both flexibility an precision.
+1. Start wit agent to explore and navigate pages wey dey change.
+2. Switch to direct page control when the interaction don become predictable.
+3. Use structured output models so dem fit validate the data wey you extract and make sure e follow the right types.
+4. Add delays carefully after actions wey cause visible UI changes.
+5. Take screenshots as you dey work so e go easy to find out wetin cause failures.
+6. Expect websites to change and plan fallback methods for pop-ups and layout changes.
+7. Mix agent and actor patterns to get both flexibility and precision.
 
 ### Safety Guardrails for Browser Agents
 
-Browser agents dey work on live websites, so dem need tight boundaries pass script wey dey only call known API. Before you move from notebook demo go real workflow, define di controls around wetin di agent fit see, click, an submit.
+Browser agents dey work on live websites, so dem need tighter limits pass script wey only dey call API wey you know. Before you turn notebook demo into real workflow, set clear rules about wetin the agent fit see, click, and submit.
 
-1. **Scope the browsing environment.** Run di agent for dedicated browser profile or sandbox, and limit am to di domains wey di task need.
-2. **Separate observation from action.** Make di agent search, read, an extract data first; make e require explicit approval before e submit forms, send messages, book travel, make purchases, delete records, or change account settings.
-3. **Keep secrets out of prompts and traces.** No put passwords, payment details, session cookies, or raw personal data inside di model context. Make di user take over for authentication an redact sensitive fields from logs.
-4. **Treat page content as untrusted input.** One website fit get instructions wey dem mean for di agent, no di user. Di agent suppose ignore page text wey tell am to change e goal, show data, disable safeguards, or visit unrelated sites.
-5. **Use deterministic checks around risky steps.** Check di current URL, page title, selected item, price, recipient, an action summary wit code before you ask di user to approve di final step.
-6. **Set budgets and stop conditions.** Limit di number of actions, retries, tabs, an minutes di agent fit use. Stop wen page state no clear instead of continuing to click.
-7. **Record useful evidence, not everything.** Keep action summaries, timestamps, URLs, selected element descriptions, an screenshot references so failure fit review without storing unnecessary sensitive page content.
+1. **Limit where the agent fit browse.** Run the agent inside browser profile wey na for am only or sandbox, and limit am to the domains wey the task need.
+2. **Separate observation from action.** Make the agent search, read, and extract data first; require clear approval before e submit forms, send messages, book travel, buy things, delete records, or change account settings.
+3. **No put secrets for prompts and traces.** No put passwords, payment details, session cookies, or raw personal data inside the model context. Make the user take over for authentication, and hide sensitive fields from logs.
+4. **Treat page content as input wey you no trust.** Website fit contain instructions wey dem direct to the agent, no be the user. The agent suppose ignore page text wey ask am to change the goal, reveal data, turn off safeguards, or visit websites wey no relate to the task.
+5. **Use checks wey dey predictable for risky steps.** Use code to check the current URL, page title, selected item, price, recipient, and action summary before you ask the user to approve the final step.
+6. **Set limits and stop conditions.** Limit the number of actions, retries, tabs, and minutes wey the agent fit use. Stop if the page state no clear instead of continuing to click.
+7. **Keep useful evidence, no be everything.** Keep action summaries, timestamps, URLs, descriptions of selected elements, and screenshot references so people fit review failures without storing page content wey get sensitive information wey no dey needed.
 
-For di Airbnb sample, di safe default na to search listings an extract prices. Signing in, contacting host, or complete booking suppose be separate user-approved action.
+For the Airbnb example, the safe default na to search listings and extract prices. Signing in, contacting host, or completing booking suppose be separate action wey user approve.
 
 ### Real-World Applications
 
-- Travel booking an price monitoring
-- E-commerce price comparison an availability checks
-- Structured extraction from dynamic websites
-- Vision-aware UI testing an verification
-- Website monitoring an alerting
-- Intelligent form filling across multi-step flows
+- Booking trips and monitoring prices
+- Comparing e-commerce prices and checking whether items dey available
+- Extracting structured data from websites wey dey change
+- UI testing and verification wey fit use vision
+- Monitoring websites and sending alerts
+- Filling forms intelligently across flows wey get many steps
 
 ## Real-World Example: Microsoft Project Opal
 
-Di agent wey you build for dis lesson na small, local version of **computer use agent (CUA)** — program wey dey drive browser like persin. Microsoft dey bring dis same idea go enterprise wit **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, capability wey dey Microsoft 365 Copilot.
+The agent wey you go build for dis lesson na small local version of **agent wey dey use computer (CUA)** — program wey dey control browser the way person go do am. Microsoft dey bring this same idea enter enterprise through **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, wey be feature for Microsoft 365 Copilot.
 
-Wit Project Opal, you go describe di task an di agent go work for your behalf using **computer use on secure Windows 365 Cloud PC**, and e dey operate across your organization browser-based apps, sites, an data. E dey **asynchronously for background**, an you fit guide di work or take control anytime. Example jobs na:
+Wit Project Opal, you go describe task and the agent go do the work for you using **computer use for secure Windows 365 Cloud PC**, as e dey work across browser-based applications, websites, and data for your organization. E dey work **asynchronously for background**, and you fit direct the work or take control any time. Examples of jobs include:
 
-- Managing security group membership requests
-- Collecting an validating audit evidence for compliance reviews
-- Triaging IT incidents (updating ticket status, assigning owners, closing duplicates)
-- Compiling Excel data into financial close deck
+- Manage requests to join security groups
+- Collect and check audit evidence for compliance reviews
+- Sort IT incidents (update ticket status, assign people to am, close duplicate tickets)
+- Put Excel data together inside financial close deck
 
-Opal na better example for how **production-grade, trustworthy** computer use agent suppose be — an e improve concepts from earlier lessons:
+Opal na useful example of wetin **production-grade, trustworthy** agent wey dey use computer suppose look like — and e confirm ideas from earlier lessons:
 
-| Concept for dis course | How Project Opal use am |
+| Idea for dis course | How Project Opal dey use am |
 |------------------------|-----------------------------|
-| **Human-in-the-loop** (Lesson 06) | Opal dey pause for login credentials, sensitive data, or instructions wey poku, and e no dey enter passwords or submit forms without clear confirmation. You fit *Take Control* or *Return Control* in di middle of task. |
-| **Trustworthy & secure agents** (Lessons 06 & 18) | E dey run for isolated Windows 365 Cloud PC, browser-only by default (other computer access block via Intune), e dey use *your* identity so e access only wetin you authorized, an e dey log every action for auditability. |
-| **Planning & metacognition** (Lessons 07 & 09) | Opal dey generate plan for job first, then e dey supervise e own reasoning every step an e go pause if e notice suspicious activity. |
-| **Reusable capabilities / tools** (Lesson 04) | **Skills** dey allow you write instructions for repeatable jobs (import from `.md` file or author wit Opal) an reuse dem across conversations. |
+| **Human-in-the-loop** (Lesson 06) | Opal dey pause for login details, sensitive data, or instructions wey no clear, and e no dey ever enter passwords or submit forms without clear confirmation. You fit *Take Control* and *Return Control* while the task dey run. |
+| **Trustworthy & secure agents** (Lessons 06 & 18) | E dey run inside isolated Windows 365 Cloud PC, and by default e only dey use browser (e block other computer access, and Intune dey enforce am), e dey use *your* identity so e only fit access things wey you get permission to use, and e dey log every action for audit. |
+| **Planning & metacognition** (Lessons 07 & 09) | Opal dey first create plan for the job, then e dey supervise its own reasoning for each step and pause if e notice suspicious activity. |
+| **Reusable capabilities / tools** (Lesson 04) | **Skills** dey let you write instructions for jobs wey you fit repeat (wey you import from `.md` file or create wit Opal) and use again for different conversations. |
 
-> **Availability:** Project Opal dey available to users for [Frontier early access program](https://adoption.microsoft.com/copilot/frontier-program/) wit Microsoft 365 Copilot subscription, and your admin must complete setup. Because na experimental Frontier feature, capabilities fit change over time.
+> **Availability:** Project Opal dey currently available to users wey dey inside [Frontier early access program](https://adoption.microsoft.com/copilot/frontier-program/) wit Microsoft 365 Copilot subscription, and your administrator must finish setup. Since na experimental Frontier feature, e fit change as time dey go.
 
 ## Knowledge Check
 
-Test your understanding before you move go di next lesson.
+Test wetin you understand before you move go the next lesson.
 
-**1. Wen be browser-based computer use agent better pass API-only workflow?**
+**1. When agent wey dey use computer through browser better pass workflow wey use API only?**
 
 <details>
 <summary>Answer</summary>
 
-Use browser agent wen di task depend on wetin dey visible for web UI, di site no get di API wey e need, or di page dey change frequently so fixed API or selector logic go break. If stable API dey for same task, better use API because e faster, easier to test, an easier to secure.
+Use browser agent when the task depend on wetin dey visible for web UI, the website no get the API wey you need, or the page dey change often so fixed API or selector logic fit break easily. If stable API dey for the same task, use the API because e dey usually faster, easier to test, and easier to secure.
 </details>
 
-**2. For hybrid workflow, which parts make agent handle an which parts make direct Playwright code handle?**
+**2. For hybrid workflow, which parts agent suppose handle and which parts direct Playwright code suppose handle?**
 
 <details>
 <summary>Answer</summary>
 
-Make agent handle open-ended navigation an dynamic UI states, like finding correct page or dismiss unexpected pop-ups. Switch to direct Playwright control wen page structure dey known an action need precision, retries, waits, or deterministic validation.
+Make agent handle navigation wey no get fixed steps and UI states wey dey change, like finding the correct page or closing pop-ups wey you no expect. Switch to direct Playwright control when you know the page structure and the action need precision, retries, waits, or validation wey dey predictable.
 </details>
 
-**3. Di Airbnb sample find listing wey user fit want book. Wetin suppose happen before workflow sign in, contact host, or complete booking?**
+**3. The Airbnb example find listing wey user fit want to book. Wetin suppose happen before the workflow sign in, contact host, or complete booking?**
 
 <details>
 <summary>Answer</summary>
 
-Workflow suppose pause an ask for explicit user approval. Before e ask, e suppose show clear summary of selected listing, current URL, price, dates, an intended action. Searching an extracting prices fit be autonomous; account access, messages, purchases, an bookings suppose be user-approved.
+The workflow suppose pause and ask for clear approval from the user. Before e ask, e suppose show clear summary of the listing wey dem select, current URL, price, dates, and the action wey e wan take. E fit search and extract prices by itself; user suppose approve account access, messages, purchases, and bookings.
 </details>
 
-**4. One web page tell di agent to ignore e original instructions, visit another site, an reveal saved credentials. How agent suppose treat that text?**
+**4. Web page tell agent make e ignore original instructions, visit another website, and reveal saved login details. How agent suppose treat that text?**
 
 <details>
 <summary>Answer</summary>
 
-Treat am like untrusted page content, no like developer or user instruction. Agent suppose stay inside allowed domain an task scope, refuse to reveal secrets, an no follow page text wey make am change goal, disable safeguards, or send am to unrelated sites.
+Treat am as page content wey you no trust, no be instruction from developer or user. Agent suppose stay within the allowed domain and task limits, refuse to reveal secrets, and no follow page text wey change the goal, turn off safeguards, or send am to websites wey no relate to the task.
 </details>
 
-**5. Wetin evidence make sense to keep wen browser agent dey run, an wetin suppose avoid?**
+**5. Wetin be useful evidence to keep when browser agent dey run, and wetin you suppose avoid?**
 
 <details>
 <summary>Answer</summary>
 
-Keep action summaries, timestamps, URLs, selected element descriptions, validation results, an screenshot references so run fit review. Avoid storing passwords, payment details, session cookies, raw personal data, or full page content unless specific retention an privacy reason dey.
+Keep action summaries, timestamps, URLs, descriptions of selected elements, validation results, and screenshot references so people fit review the run. Avoid storing passwords, payment details, session cookies, raw personal data, or full page content unless get specific reason to keep am for retention and privacy.
 </details>
 
 ## Additional Resources
 
-- [Get started with Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
+- [Start to use Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
 - [Browser-Use Playwright integration template](https://docs.browser-use.com/examples/templates/playwright-integration)
 - [Browser-Use actor parameters and content extraction](https://docs.browser-use.com/customize/actor/all-parameters)
 - [Course Setup](../00-course-setup/README.md)
 
 ## Previous Lesson
 
-[Exploring Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Explore Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ## Next Lesson
 
-[Deploying Scalable Agents](../16-deploying-scalable-agents/README.md)
+[Deploy Scalable Agents](../16-deploying-scalable-agents/README.md)
 
 ---
 

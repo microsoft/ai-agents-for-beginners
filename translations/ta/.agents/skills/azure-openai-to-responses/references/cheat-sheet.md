@@ -1,6 +1,6 @@
-# பதில்கள் API கூட்டு பட்டியல் (Python + Azure OpenAI)
+# Responses API விரைவு வழிகாட்டி (Python + Azure OpenAI)
 
-> கீழ்காணும் அனைத்து உதாரணங்களும் `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` மற்றும் `client` முன்னதாகவே தொடங்கப்பட்டிருப்பதாக கருதுகின்றன (client அமைப்பு பார்க்கவும்).
+> கீழே உள்ள அனைத்து குறியீட்டுத் துணுக்குகளும் `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` மற்றும் `client` ஏற்கனவே தொடக்கநிலைப்படுத்தப்பட்டுள்ளன எனக் கருதுகின்றன (கிளையண்ட் அமைப்பைப் பார்க்கவும்).
 
 ## அடிப்படை கோரிக்கை
 ```python
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Client அமைப்பு — EntraID (பரிந்துரைக்கப்பட்டது)
+## கிளையண்ட் அமைப்பு — EntraID (பரிந்துரைக்கப்படுகிறது)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Client அமைப்பு — API விசை
+## கிளையண்ட் அமைப்பு — API விசை
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Async client அமைப்பு — EntraID
+## ஒத்திசைவற்ற கிளையண்ட் அமைப்பு — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Async client அமைப்பு — தெளிவான tenant உடன் EntraID (பன்மை-வாடிக்கை)
+## வெளிப்படையான tenant உடனான ஒத்திசைவற்ற கிளையண்ட் அமைப்பு — EntraID (பல tenant-கள் கொண்ட)
 
-Azure OpenAI ஆதாரம் **வேறுபட்ட tenant** இல் இருந்தால், விடுவிக்கப்பட்ட tenant இல்லை என்றால், `tenant_id`-ஐ தெளிவாக கடவுச் சான்று அளிக்கும் போது அனுப்பவும். இது வளர்ச்சி/சோதனை சூழல்களில் பொதுவாக, உருவாக்குனரின் முகப்பு tenant ஆதாரம் tenant-இல் வேறுபடும்போது உண்டு.
+Azure OpenAI வளம் இயல்புநிலை tenant-ஐ விட **வேறுபட்ட tenant-இல்** இருக்கும்போது, நற்சான்றிதழுக்கு இதை வெளிப்படையாக அனுப்பவும் `tenant_id` இது பொதுவாக dev/சோதனைச் சூழல்களில் நிகழும்; அப்போது டெவலப்பரின் முகப்பு tenant, வளத்தின் tenant-இலிருந்து வேறுபடும்.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# தயாரிப்பிற்கான ManagedIdentityCredential (Azure Container Apps, App Service, மற்றும் பிற)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # பயனர்-ஒதுக்கப்பட்ட மேலாண்மை அடையாளம்
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# உள்ளூர் டெவலப்பிற்கான AzureDeveloperCliCredential — தெளிவான tenant_id முக்கியம்
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# சங்கிலி: முதலில் மேலாண்மை அடையாளத்தை முயற்சிக்கவும், பின்னர் azd CLI-க்கு மறு முயற்சி செய்யவும்
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Async client மாற்றம் — முன்/பின்
+## ஒத்திசைவற்ற கிளையண்ட் இடம்பெயர்வு — முன்பு/பிறகு
 
-முன்பு (பழையது):
+முன்பு (நீக்கப்படவுள்ள):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -114,7 +114,7 @@ resp = await client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-பின்னர்:
+பிறகு:
 ```python
 from openai import AsyncOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## முழு முரணான மாற்றம் — முன்னும்/பின்னும்
+## முழுமையான ஒத்திசைவு இடம்பெயர்வு — முன்பு/பிறகு
 
-முன்பு (பழையது — Azure OpenAI உரையாடல் கூடுதல்):
+முன்பு (மரபு — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-பின்னர் (பதில்கள் API — Azure OpenAI v1 முகவரி):
+பிறகு (Responses API — Azure OpenAI v1 endpoint):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## ஒளிபரப்பல் (சுமூகமானSynchronuous)
+## ஸ்ட்ரீமிங் (ஒத்திசைவு)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # கடைசியில் புதிய வரி
+        print()  # newline at end
 ```
 
-## ஒளிபரப்பல் (அசிங்க்Asynchronous)
+## ஸ்ட்ரீமிங் (ஒத்திசைவற்ற)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## இணைய பயன்பாடு ஒளிபரப்பு — பின்புறம்-முன்புறம் வடிவம்
+## வலைப் பயன்பாட்டு ஸ்ட்ரீமிங் — பின்புறத்திலிருந்து முன்புறத்திற்கான வடிவம்
 
-SSE/JSONL ஒளிபரப்பை முன்புறத்துக்கு மாற்றும்போது, **பின்புற தொடர் வடிவம்** மாறுகிறது. புதிய பின்புற வெளியீட்டை உருவாக்கி முன்னிலை முன்புற அணுகல் வழிகளை காக்கவும், இதனால் முன்புறத்தில் மாற்றங்கள் தேவையில்லை.
+SSE JSONL-ஐ முன்புறத்திற்கு ஸ்ட்ரீம் செய்யும் வலைப் பயன்பாட்டை இடம்பெயர்க்கும்போது/முன்புறத்திற்கு **பின்புறத் தொடர் வடிவம்** மாறுகிறது. முன்புறத்தில் மாற்றங்கள் தேவையில்லாதவாறு, அதன் தற்போதைய அணுகல் முறைகளைப் பாதுகாக்கும் வகையில் புதிய பின்புற வெளியீட்டை வடிவமைக்கவும்.
 
-**முன்பாக** — உரையாடல் கூடுதல் பின்புறம் பொதுவாக ஒவ்வொரு துண்டின் `choices[0]` அகராதியை தொடர் வடிவில் சேமித்தது:
+**முன்பு** — Chat Completions பின்புறம் பொதுவாக ஒவ்வொரு துண்டின் `choices[0]` அகராதியையும் தொடராக்கியது:
 ```python
-# பழையது: பகுதி ஒன்றுக்கு பொருந்தும் முழு தேர்வு dict சீரமைக்கப்பட்டது
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-முன்புற வாசிப்பு: `response.delta.content` (ஆழமான பாதை).
+முன்புறம் படித்தது: `response.delta.content` (choice பொருளுக்குள் உள்ள ஆழமான பாதையை).
 
-**பின்னர்** — பதில்கள் API பின்புறம் அதே முன்புற அணுகல் பாதையை பாதுகாத்த சுருக்கமான வடிவத்தை அளிக்கிறது:
+**பிறகு** — Responses API பின்புறம், அதே முன்புற அணுகல் பாதையைப் பாதுகாக்கும் குறைந்தபட்ச வடிவத்தை வெளியிடுகிறது:
 ```python
-# புதியது: முன் முனையில் தேவையானவை மட்டுமே வெளியிடவும்
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-முன்புறம் இன்னும் `response.delta.content`-ஐ வாசிக்கிறது — **எந்த முன்புற மாற்றமும் தேவையில்லை**.
+முன்புறம் இன்னும் இதையே படிக்கிறது `response.delta.content` — **முன்புறத்தில் மாற்றங்கள் தேவையில்லை**.
 
-> **முக்கிய தகவல்**: பதில்கள் API ஒளிபரப்பு வடிவம் (`event.type` + `event.delta`) உரையாடல் கூடுதலுடன் (`chunk.choices[0].delta.content`) அடிப்படையாகவே வேறுபட்டவை. ஆனால் உங்கள் பின்புறம்-முன்புற ஒப்பந்தம் உங்கள் விருப்பப்படி உருவாக்கலாம். பின்புற வெளியீட்டை முன்புறம் எதிர்பார்க்கும் வடிவத்திற்கு அமைக்கவும்.
+> **முக்கியக் கருத்து**: Responses API ஸ்ட்ரீமிங் வடிவம் (`event.type` + `event.delta`) Chat Completions-இலிருந்து அடிப்படையிலேயே வேறுபட்டது (`chunk.choices[0].delta.content`). ஆனால் பின்புறத்திலிருந்து முன்புறத்திற்கான ஒப்பந்தத்தை நீங்கள் வரையறுக்கலாம். முன்புறம் ஏற்கனவே எதிர்பார்ப்பதற்கு ஏற்றவாறு பின்புற வெளியீட்டை வடிவமைக்கவும்.
 
-## ஒளிபரப்பு நிகழ்ச்சி தொடர்வு
+## ஸ்ட்ரீமிங் நிகழ்வுகளின் வரிசை
 
-`stream: true` என இருந்தால், API நிகழ்வுகளை கீழ்காணும் முறையில் அனுப்பும்:
-1. `response.created` – பதில் பொருள் துவக்கம்
-2. `response.in_progress` – உருவாக்கம் தொடக்கம்
-3. `response.output_item.added` – வெளியீடு பொருள் உருவாக்கம்
-4. `response.content_part.added` – உள்ளடக்க பகுதி தொடக்கம்
-5. `response.output_text.delta` – உரை துண்டுகள் (பல, ஒவ்வொன்றும் `delta: string` கொண்டது)
+போது `stream: true`, API நிகழ்வுகளை இந்த வரிசையில் வெளியிடுகிறது:
+1. `response.created` – response பொருள் தொடக்கநிலைப்படுத்தப்பட்டது
+2. `response.in_progress` – உருவாக்கம் தொடங்கியது
+3. `response.output_item.added` – வெளியீட்டுப் பொருள் உருவாக்கப்பட்டது
+4. `response.content_part.added` – உள்ளடக்கப் பகுதி தொடங்கியது
+5. `response.output_text.delta` – உரைத் துணுக்குகள் (பல துணுக்குகள்; ஒவ்வொன்றிலும் `delta: string`)
 6. `response.output_text.done` – உரை உருவாக்கம் முடிந்தது
-7. `response.content_part.done` – உள்ளடக்க பகுதி முடிந்தது
-8. `response.output_item.done` – வெளியீடு பொருள் முடிந்தது
-9. `response.completed` – முழுமையான பதில் முடிந்தது
+7. `response.content_part.done` – உள்ளடக்கப் பகுதி முடிந்தது
+8. `response.output_item.done` – வெளியீட்டுப் பொருள் முடிந்தது
+9. `response.completed` – முழு response நிறைவடைந்தது
 
-அடிப்படை உரை ஒளிபரப்புக்கு, `response.output_text.delta` (உரை துண்டுகளுக்காக) மற்றும் `response.completed` (முடிவுக்கு) மட்டுமே கையாளவும்.
+அடிப்படை உரை ஸ்ட்ரீமிங்கிற்கு, இவற்றை மட்டும் கையாளவும் `response.output_text.delta` (உரைத் துணுக்குகளுக்கு) மற்றும் `response.completed` (நிறைவுக்காக).
 
-## இணைய பயன்பாடுகளில் ஒளிபரப்பு பிழை கையாளல்
+## வலைப் பயன்பாடுகளில் ஸ்ட்ரீமிங் பிழைகளைக் கையாளுதல்
 
-இணைய பயன்பாட்டில் ஒளிபரப்பில் `try/except` மூலம் அசிங்க் இடைமுகத்தை சுற்றவும் மற்றும் பிழைகளை JSON வடிவில் வெளியிடவும், இதனால் முன்புறம் அவற்றை சுட்டிக்காட்டியுடன் காட்டலாம் (உதாரணத்திற்கு, வரம்பு மீறல்கள், தற்காலிக தோல்விகள்):
+வலைப் பயன்பாட்டில் ஸ்ட்ரீமிங் செய்யும்போது, ஒத்திசைவற்ற மறு செய்கையை இதனுள் சுற்றி `try/except` பிழைகளை JSON ஆக வழங்கவும்; இதனால் முன்புறம் அவற்றை நேர்த்தியாகக் காட்ட முடியும் (எ.கா., கோரிக்கை வரம்பு மீறல்கள், தற்காலிகத் தோல்விகள்):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **ஏன் இது முக்கியம்?**: Azure OpenAI வரம்பு மீறும்போது `429 Too Many Requests` தெரிவிக்கிறது. `try/except` இல்லாமல் ஒளிபரப்பு பதில் மௌனமாக முடிவடைகிறது. இதன் மூலம் முன்புறம் `{"error": "Too Many Requests"}` பெறுவதால் மீண்டும் முயற்சிக்கவும் கூறலாம்.
+> **இது ஏன் முக்கியம்**: Azure OpenAI, வரம்பு கட்டுப்பாட்டின்போது `429 Too Many Requests` ஐத் திருப்பி அனுப்புகிறது. இது இல்லாமல் `try/except`ஸ்ட்ரீமிங் பதில் அமைதியாக நின்றுவிடும். இதனுடன், முன்புறம் `{"error": "Too Many Requests"}` ஐப் பெற்று மீண்டும் முயற்சிப்பதற்கான அறிவுறுத்தலைக் காட்டும்.
 
-## ஒளிபரப்பு நிகழ்ச்சித் வகைகள் (Python SDK)
+## ஸ்ட்ரீமிங் நிகழ்வு வகைகள் (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## உரையாடல் வடிவம்
 ```python
-# பதில்கள் API உள்ளீட்டு வரிசையின் மூலம் உரையாடல் வடிவமைப்பை ஆதரிக்கிறது
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,11 +293,11 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## உள்ளடக்க வடிகட்டி பிழை கையாளல்
+## உள்ளடக்க வடிகட்டி பிழைகளைக் கையாளுதல்
 
-பிழை உடல் வடிவமைப்பு உரையாடல் கூடுதல் என் பதில்கள் API இடையே மாறியது.
+பிழை உடல் அமைப்பு Chat Completions-இலிருந்து Responses API-க்கு மாறியுள்ளது.
 
-முன் (உரையாடல் கூடுதல்):
+முன்பு (Chat Completions):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-பின்னர் (பதில்கள் API):
+பிறகு (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 முக்கிய வேறுபாடுகள்:
-- `innererror` பொருத்தி **இன்று இல்லை** — உள்ளடக்க வடிகட்டு விவரங்கள் தற்போது `error.body`-ன் மேல்நிலை பகுதியில் உள்ளன.
-- `content_filter_result` (ஒற்றை) → `content_filters` (பலவகை வரிசை) உட்பட `content_filter_results` (பலவகை) உள்ளன.
-- `content_filters`-ல் ஒவ்வொரு நுழைவுக்கும் `blocked`, `source_type`, மற்றும் `content_filter_results` உள்ளன, ஒவ்வொன்றும் பிரிவு விவரங்கள் கொண்டவை (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` சுற்றுப்பெட்டி **நீக்கப்பட்டுள்ளது** — உள்ளடக்க வடிகட்டி விவரங்கள் இப்போது `error.body`.
+- `content_filter_result` (ஒற்றை) → `content_filters` (பன்மை வரிசையில்) உள்ளடங்கியுள்ளன `content_filter_results` (பன்மை) ஒவ்வொரு உள்ளீட்டினுள்ளும்.
+- இதிலுள்ள ஒவ்வொரு உள்ளீடும் `content_filters` கொண்டுள்ளது `blocked`, `source_type`, மேலும் `content_filter_results` ஒவ்வொரு வகைக்குமான விவரங்களுடன் (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-முழு பதில்கள் API உள்ளடக்க வடிகட்டி பிழை உடல் வடிவம்:
+முழுமையான Responses API உள்ளடக்க வடிகட்டி பிழை உடல் அமைப்பு:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,11 +341,11 @@ except openai.APIError as error:
 }
 ```
 
-## Raw HTTP மாற்றம் (requests/httpx)
+## மூல HTTP இடம்பெயர்வு (requests/httpx)
 
-பயன்பாடு Azure OpenAI REST நேரடியாக அழைத்தால் SDK பயன்படுத்தாமலும்:
+SDK-ஐப் பயன்படுத்தாமல், பயன்பாடு Azure OpenAI REST-ஐ நேரடியாக அழைத்தால்:
 
-முன் (உரையாடல் கூடுதல்):
+முன்பு (Chat Completions):
 ```python
 endpoint = f"{azure_endpoint}/openai/deployments/{deployment}/chat/completions?api-version=2024-03-01-preview"
 data = {
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-பின்னர் (பதில்கள் API):
+பிறகு (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **குறிப்பு**: `output_text` என்பது Python SDK இன் `Response` பொருளில் வசதிக்கான பண்பு ஆகும். மூல REST JSON பதிலில் மேல்நிலை `output_text` களம் இல்லை — உரை `output[0].content[0].text` இல் உள்ளது.
+> **குறிப்பு**: `output_text` என்பது Python SDK-இன் `Response` பொருளில் உள்ள வசதிப் பண்பு. மூல REST JSON பதிலில் உயர்மட்ட `output_text` புலம் இல்லை — உரை இங்கு உள்ளது `output[0].content[0].text`.
 
-## பன்முறை உரையாடல்
+## பல-சுற்று உரையாடல்
 ```python
-# பதில்கள் API உடன் உரையாடலை கட்டிக்கொள்ளுங்கள்
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# உதவியாளரின் பதிலை உரையாட்டில் சேர்க்கவும்
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# உரையாட்டை தொடரவும்
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-உள்ளடக்க வகை பெற்ற பன்முறை (தெளிவான `input_text`/`output_text`):
+உள்ளடக்க வகை கொண்ட பல-சுற்று (வெளிப்படையான `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### பன்முறை `previous_response_id` மூலம் (மாற்று வழி)
+### மூலம் பல-சுற்று `previous_response_id` (மாற்று)
 
-உரையாடல் வரிசையை நீங்களே நிர்வகிப்பதற்குப் பதிலாக, பதில்களை
-சேவையகப் பக்கம் `previous_response_id` கொண்டு சங்கிலி செய்யலாம். API ஒவ்வொரு பதிலையும் சேமித்து
-முன்பு உள்ள முறுகலை தானாக முன்னிட்டு சேர்க்கிறது.
+உரையாடல் வரிசையை நீங்களே நிர்வகிப்பதற்குப் பதிலாக, பதில்களை ஒன்றோடொன்று இணைக்கலாம்
+சேவையகப் பக்கத்தில் `previous_response_id`. API ஒவ்வொரு பதிலையும் சேமித்து
+முந்தைய சுற்றுகளைத் தானாகவே முன்சேர்க்கிறது.
 
 ```python
-# முதல் சுழற்சி
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# அடுத்த சுழற்சிகள் — புதிய பயனர் செய்தியையும் முந்தைய பதில் ஐடியையும் அனுப்பவும்
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**ஏதேனும் எப்போது பயன்படுத்துவது:**
+**எதை எப்போது பயன்படுத்துவது:**
 
-| அணுகல் | நன்மைகள் | குறைபாடுகள் |
+| அணுகுமுறை | நன்மைகள் | குறைபாடுகள் |
 |---|---|---|
-| `input` வரிசை (கையால்) | வரலாறில் முழு கட்டுப்பாடு; சுருக்கம்/சுருக்கம் செய்யலாம்; சேவையக பக்க சேமிப்பு தேவை இல்லை (`store=False`) | அதிகக் குறியீடு; வரிசையை நீங்கள் நிர்வகிக்க வேண்டும் |
-| `previous_response_id` | குறைந்த குறியீடு; தானாக சங்கிலி | `store=True` தேவை (இயல்பானது); உரையாடலை சேவையகத்தில் வைத்திருக்கும்; முறுகலை மாற்ற முடியாது |
+| `input` வரிசை (கைமுறை) | வரலாற்றின் மீது முழுக் கட்டுப்பாடு; சுருக்கலாம்/; சேவையகப் பக்கச் சேமிப்பு தேவையில்லை (`store=False`) | அதிகக் குறியீடு; வரிசையை நீங்களே நிர்வகிக்க வேண்டும் |
+| `previous_response_id` | எளிய குறியீடு; தானியங்கித் தொடர் இணைப்பு | தேவை `store=True` (இயல்புநிலை); உரையாடல் சேவையகத்தில் சேமிக்கப்படும்; சுற்றுகளுக்கு இடையில் வரலாற்றை மாற்ற முடியாது |
 
-> **மாற்று குறிப்பு:** பெரும்பாலான உரையாடல் கூடுதல் பயன்பாடுகள் தங்களது சொந்த செய்தி வரிசையை முகாமை செய்கின்றன, ஆகவே `input` வரிசைக்குப் பரிமாற்றம் நேரடியான 1:1 மாற்றம். புதிய குறியீடு அல்லது உரையாடல் வரலாறை மாற்ற வேண்டாமெனில் `previous_response_id` பயன்படுத்தவும்.
+> **இடம்பெயர்வு குறிப்பு:** பெரும்பாலான Chat Completions பயன்பாடுகள் ஏற்கனவே தங்கள் சொந்த செய்தி வரிசையை நிர்வகிக்கின்றன; ஆகவே இதற்கு மாற்றுவது `input` வரிசை என்பது நேரடியான 1:1 இடம்பெயர்வாகும். புதிய குறியீட்டில் அல்லது உரையாடல் வரலாற்றைக் கையாளத் தேவையில்லாதபோது இதைப் பயன்படுத்தவும் `previous_response_id` .
 
-## O-வரிசை கோட்பாடுகள் (o1, o3-mini, o3, o4-mini)
+## O-series பகுத்தறிவு மாதிரிகள் (o1, o3-mini, o3, o4-mini)
 
-O-வரிசை மாதிரிகள் பதில்கள் APIக்கு மாற்றும் போது தனித்துவமான அளவுரு கட்டுப்பாடுகள் கொண்டவை.
+Responses API-க்கு இடம்பெயரும்போது, O-series மாதிரிகளுக்குத் தனித்துவமான அளவுருக் கட்டுப்பாடுகள் உள்ளன.
 
-### o-வரிசைக்கான அளவுரு மேப்பிங்
+### o-series-க்கான அளவுரு வரைபடம்
 
-| உரையாடல் கூடுதல் (o-வரிசை) | பதில்கள் API | குறிப்புக்கள் |
+| Chat Completions (o-series) | Responses API | குறிப்புகள் |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | உயர்ந்த அளவு (4096+)-க்கு அமைக்கவும் — கொள்கை குறியடிகள் வரம்புக்கு பிணைக்கப்படுகின்றன |
-| `reasoning_effort` | `reasoning.effort` | உள்ளது என்றால் அதன் போலவே வைக்கவும் (குறைந்த/நடுத்தர/உயர்ந்த) |
-| `temperature` | நீக்கவும் அல்லது `1` ஆக அமைக்கவும் | O-வரிசை மட்டும் `1` ஐ ஏற்கிறது |
-| `top_p` | நீக்கவும் | O-வரிசைக்கு ஆதரவு இல்லை |
-| `seed` | நீக்கவும் | பதில்கள் APIக்கு ஆதரவு இல்லை |
+| `max_completion_tokens` | `max_output_tokens` | அதிகமாக அமைக்கவும் (4096+) — பகுத்தறிவு token-களும் வரம்பில் கணக்கிடப்படும் |
+| `reasoning_effort` | `reasoning.effort` | இருந்தால் அப்படியே வைத்திருக்கவும் (குறைவு/நடுத்தரம்/அதிகம்) |
+| `temperature` | நீக்கவும் அல்லது இதற்கு அமைக்கவும் `1` | O-series ஏற்றுக்கொள்வது `1` |
+| `top_p` | நீக்கவும் | O-series-இல் ஆதரிக்கப்படாது |
+| `seed` | நீக்கவும் | Responses API-இல் ஆதரிக்கப்படாது |
 
-### O-வரிசை முன்/பின்
+### O-series முன்பு/பிறகு
 
-முன் (உரையாடல் கூடுதல் உடன் o-வரிசை):
+முன்பு (O-series உடனான Chat Completions):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -471,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-பின்னர் (பதில்கள் API):
+பிறகு (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **குறிப்பு**: O-வரிசை மாதிரிகள் காரணமாய் உரையை வெளிப்படுத்தும் முன் வெளியீட்டை துப்புரவு செய்யலாம். ஒளிபரப்பு இன்னும் செயல்படும், ஆனால் முதலாவது `response.output_text.delta` நிகழ்வு GPT மாதிரிகளைவிட அதிக நேரம் எடுக்கலாம்.
+> **குறிப்பு**: உரை வேறுபாடுகளை வெளியிடுவதற்கு முன், O-series மாதிரிகள் பகுத்தறிவின்போது வெளியீட்டைத் தற்காலிகமாகச் சேமிக்கலாம். ஸ்ட்ரீமிங் தொடர்ந்து இயங்கும்; ஆனால் முதல் `response.output_text.delta` நிகழ்வு, GPT மாதிரிகளைவிட அதிகத் தாமதத்திற்குப் பிறகே வரக்கூடும்.
 
-## காரணமிடும் குறியடிகள் அணுகல்
+## பகுத்தறிவு token-களை அணுகுதல்
 ```python
-# கருதுக் கூறும் மாதிரிகள் அடிப்படைக் காரணிப்பை பயன்படுத்துகின்றன — எத்தனை காரணிப்பு குறிச்சொற்கள் பயன்படுத்தப்பட்டன என்பதை நீங்கள் பார்க்க முடியும்
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **முக்கியம்**: காரணமிடும் மாதிரிகளின் உள்ளக நிகழ்வுகளை கணக்கில் கொள்வதற்கு `max_output_tokens=1000` (50–200 அல்ல) பயன்படுத்தவும். மாதிரி காரணமிடும் குறியடிகள் உள்ளகமாகப் பயன்படுத்தி இறுதி வெளியீட்டை உருவாக்குகிறது.
+> **முக்கியம்**: பயன்படுத்தவும் `max_output_tokens=1000` (50–200 அல்ல) பகுத்தறிவு மாதிரிகளின் உள் பகுத்தறிவு செயல்முறையைக் கணக்கில் கொள்ள. இறுதி வெளியீட்டை உருவாக்குவதற்கு முன், மாதிரி உள்முறையில் பகுத்தறிவு token-களைப் பயன்படுத்துகிறது.
 
-## கட்டமைக்கப்பட்ட வெளியீடு — JSON ஸ்கீமா
+## கட்டமைக்கப்பட்ட வெளியீடு — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -527,25 +527,25 @@ data = json.loads(resp.output_text)
 print(data["answer"])
 ```
 
-## கருவி பயன்பாடு
+## கருவிப் பயன்பாடு
 
-- `tools` இல் செயல்பாடுகளை flat பதில்கள் API வடிவில் வரையறுக்கவும் — `name`, `description`, மற்றும் `parameters` மேல்நிலை விசைகளாக (function-இல் இல்லை).
-- மாதிரி கருவியை அழைக்கும்போது உங்கள் பயன்பாட்டில் அதைச் செயல்படுத்தவும் மற்றும் அடுத்த கோரிக்கையில் `function_call_output` உருப்படியை இணைக்கவும்.
-- ஸ்கீமாவை மிகக் குறைவாக வைக்கவும்; செயல்படுத்தும் முன் உள்ளீடுகளை சரிபார்க்கவும்.
-- `strict: true` பயன்படுத்தும்போது, அனைத்து பண்புகளும் வழமையாக `required`-ல் பட்டியலிடப்பட்டிருக்க வேண்டும், மற்றும் `additionalProperties: false` கட்டாயம்.
+- செயல்பாடுகளை இங்கு வரையறுக்கவும் `tools` உடன் **தட்டையான Responses API வடிவத்தில்** — `name`, `description`, மேலும் `parameters` உயர்மட்டத்தில் (இதன் கீழ் உள்ளமைக்காமல் `function`).
+- மாதிரி ஒரு கருவியை அழைக்கக் கோரும்போது, அதை உங்கள் பயன்பாட்டில் செயல்படுத்தி, அடுத்த கோரிக்கையில் கருவியின் முடிவை ஒரு `function_call_output` உருப்படியாகச் சேர்க்கவும் `input`.
+- Schema-களை எளிமையாக வைத்திருங்கள்; செயல்படுத்துவதற்கு முன் உள்ளீடுகளைச் சரிபார்க்கவும்.
+- பயன்படுத்தும்போது `strict: true`, எல்லா பண்புகளும் `required` இல் பட்டியலிடப்பட வேண்டும்; மேலும் `additionalProperties: false` கட்டாயமானது.
 
-> **⚠️ `pydantic_function_tool()` பொருந்தாது**: `openai.pydantic_function_tool()` உதவியாளர் இன்னும் பழைய உரையாடல் கூடுதல் அடுக்கான வடிவத்தை உருவாக்குகிறது (`{"type": "function", "function": {"name": ...}}`). `responses.create()` உடன் இதைப் பயன்படுத்த வேண்டாம். கருவி ஸ்கீமாவை கையால் வரையறுக்கவும் அல்லது வெளியீட்டை சுருக்க ஒரு மூடியை எழுதவும்.
+> **⚠️ `pydantic_function_tool()` ஒத்துப்போகாது**: இந்த `openai.pydantic_function_tool()` உதவிச் செயல்பாடு இன்னும் பழைய Chat Completions உள்ளமைக்கப்பட்ட வடிவத்தையே உருவாக்குகிறது (`{"type": "function", "function": {"name": ...}}`). இதை `responses.create()`உடன் பயன்படுத்த வேண்டாம். கருவி Schema-களை கைமுறையாக வரையறுக்கவும் அல்லது வெளியீட்டைத் தட்டையாக்கும் wrapper ஒன்றை எழுதவும்.
 
 ### கருவி வரையறை வடிவம்
 
-பதில்கள் API **flat** கருவி வடிவத்தை பயன்படுத்துகிறது — `name`, `description`, `parameters` மேல்நிலை விசைகளாக (function-இல் இல்லை).
+Responses API பயன்படுத்துவது **தட்டையான** கருவி வடிவம் — `name`, `description`, `parameters` உயர்மட்ட விசைகள் (இதன் கீழ் உள்ளமைக்கப்படவில்லை `function`).
 
-**முன்பு (உரையாடல் கூடுதல் — அடுக்குகள்):**
+**முன்பு (Chat Completions — உள்ளமைக்கப்பட்டது):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**பின்னர் (பதில்கள் API — flat):**
+**பிறகு (Responses API — தட்டையானது):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-`strict: true` உடன் (ஸ்கீமா கட்டாயம்):
+உடன் `strict: true` (Schema செயலாக்கம்):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # அனைத்து பண்புகளும் பட்டியலிடப்பட வேண்டும்
-            "additionalProperties": False,   # கடுமையான முறைக்கு அவசியம்
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### கருவி அழைப்பு சுற்று பயணம் (செயல்படுத்தி முடிவுகளை திருப்பி அனுப்புதல்)
+### கருவி அழைப்பு — சுற்றுப்பயணம் (செயல்படுத்தி முடிவுகளைத் திருப்பி அனுப்புதல்)
 
-மாதிரி கருவி அழைப்பை கோரும்போது, `response.output` உருப்படிகள் + `function_call_output` பயன்படுத்தவும் — உரையாடல் கூடுதல் `role: assistant` + `role: tool` படிவம் **இல்லை**.
+மாதிரி கருவி அழைப்பைக் கோரும்போது, இதைப் பயன்படுத்தவும் `response.output` உருப்படிகள் + `function_call_output` — **அல்ல** Chat Completions `role: assistant` + `role: tool` முறையைப்
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # மொடல் function_call உருப்படிகளை உரையாடலில் சேர்க்கவும்
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # ஒவ்வொரு கருவியையும் இயக்கு மற்றும் முடிவுகளை சேர்க்கவும்
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # கருவி முடிவுகளுடன் இறுதி பதிலைப் பெற வேண்டும்
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### சில-தாள்கள் கருவி அழைப்புச் சான்றுகள்
+### சில-எடுத்துக்காட்டு கருவி அழைப்பு எடுத்துக்காட்டுகள்
 
-`input` இல் கருவி அழைப்புகளின் சில-தாள்கள் எடுத்துக்காட்டுகளை அளிக்கும் போது `function_call` மற்றும் `function_call_output` உருப்படிகளைப் பயன்படுத்தவும். அடையாளங்கள் `fc_`-ஆல் தொடங்க வேண்டும்.
+கருவி அழைப்புகளின் சில-எடுத்துக்காட்டு உதாரணங்களை வழங்கும்போது `input`, இதைப் பயன்படுத்தவும் `function_call` மற்றும் `function_call_output` உருப்படிகள். ID-கள் இதிலிருந்து தொடங்க வேண்டும் `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# உள்ளமைவான வலைத் தேடல் உதாரணம்
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -672,11 +672,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## படம் உள்ளீடு
+## பட உள்ளீடு
 
-பட உள்ளடக்க உருப்படிகள் வகை `image_url` இருந்து `input_image` ஆக மாறுகிறது, மற்றும் URL அட்டவணை அடுக்கில் இருந்து நேரடியான சரமாக மாறுகிறது.
+பட உள்ளடக்க உருப்படிகளின் வகை `image_url` என்பதிலிருந்து `input_image`என மாறுகிறது; URL-மும் உள்ளமைக்கப்பட்ட பொருளிலிருந்து தட்டையான சரமாக மாறுகிறது.
 
-### படம் உள்ளீடு — முன்பு (உரையாடல் கூடுதல்)
+### பட உள்ளீடு — முன்பு (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### படம் உள்ளீடு — பின்னர் (பதில்கள் API, URL)
+### பட உள்ளீடு — பிறகு (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### படம் உள்ளீடு — பின்னர் (பதில்கள் API, base64)
+### பட உள்ளீடு — பிறகு (Responses API, base64)
 ```python
 import base64
 
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **முக்கிய மாற்றங்கள்**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (அடுக்கு பொருள்) → `"image_url": "..."` (நேரடியான சரம் — HTTPS URL அல்லது `data:image/...;base64,...` URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **முக்கிய மாற்றங்கள்**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (உள்ளமைக்கப்பட்ட பொருள்) → `"image_url": "..."` (தட்டையான சரம் — HTTPS URL அல்லது `data:image/...;base64,...` தரவு URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Microsoft Agent Framework (MAF) மாற்றம்
+## Microsoft Agent Framework (MAF) இடம்பெயர்வு
 
-**முதலில் உங்கள் MAF பதிப்பைக் காண்க** — மாற்றம் MAF 1.0.0+ அல்லது 1.0.0க்கு முன் beta/rc ஆக இருக்கின்றதா என்பதை சார்ந்தது.
+**முதலில் உங்கள் MAF பதிப்பைச் சரிபார்க்கவும்** — நீங்கள் MAF 1.0.0+ பதிப்பிலா அல்லது 1.0.0-க்கு முந்தைய beta பதிப்பிலா என்பதைப் பொறுத்து இடம்பெயர்வு அமையும்/rc.
 
 சரிபார்க்க: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-MAF 1.0.0+ இல், `OpenAIChatClient` **இப்போது பதில்கள் API-ஐப் பயன்படுத்துகிறது** — மாற்றம் தேவையில்லை.
+MAF 1.0.0+ இல், `OpenAIChatClient` **ஏற்கனவே Responses API-ஐப் பயன்படுத்துகிறது** — இடம்பெயர்வு தேவையில்லை.
 
-பழைய `OpenAIChatCompletionClient` (`chat.completions.create` பயன்படுத்தும்) பயன்பாட்டில் இருந்தால், இதை `OpenAIChatClient` ஆக மாற்றவும்:
+குறியீட்டுத் தளம் மரபுவழி `OpenAIChatCompletionClient` (ஐப் பயன்படுத்தினால்; அது `chat.completions.create`)ஐப் பயன்படுத்துகிறது; அதற்குப் பதிலாக `OpenAIChatClient`:
 
 முன்பு:
 ```python
@@ -778,7 +778,7 @@ client = OpenAIChatCompletionClient(
 )
 ```
 
-பின்னர்:
+பிறகு:
 ```python
 from agent_framework.openai import OpenAIChatClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF 1.0.0க்கு முன் (beta/rc வெளியீடுகள்)
+### MAF 1.0.0-க்கு முந்தையது (beta/rc வெளியீடுகள்)
 
-MAF 1.0.0க்கு முன், `OpenAIChatClient` உரையாடல் கூடுதலை பயன்படுத்தியது. `agent-framework-openai>=1.0.0`க்கு மேம்படுத்தவும், இப்போது `OpenAIChatClient` இயல்பாக பதில்கள் API-ஐ பயன்படுத்தும்.
+1.0.0-க்கு முந்தைய MAF-இல், `OpenAIChatClient` Chat Completions-ஐப் பயன்படுத்தியது. இதற்கு மேம்படுத்தவும் `agent-framework-openai>=1.0.0` இதில் `OpenAIChatClient` இயல்பாகவே Responses API-ஐப் பயன்படுத்துகிறது.
 
-> **குறிப்பு**: `Agent`, `MCPStreamableHTTPTool`, மற்றும் மற்ற MAF API-கள் மாற்றமற்றவை — சா்லண்டையை தவிர க்ளையண்ட் வகுப்பு இறக்கம் மற்றும் உருவாக்கம் மட்டுமே மாறுகிறது.
+> **குறிப்பு**: இந்த `Agent`, `MCPStreamableHTTPTool`, மற்ற MAF API-களும் மாறாமல் இருக்கும் — கிளையண்ட் வகுப்பின் இறக்குமதி மற்றும் உருவாக்கம் மட்டுமே மாறும்.
 
-## LangChain (`langchain-openai`) மாற்றம்
+## LangChain (`langchain-openai`) இடம்பெயர்வு
 
-`ChatOpenAI()` க்கு `use_responses_api=True` சேர்க்கவும். மேலும் செய்தி உள்ளடக்க அணுகலை `.content` இருந்து `.text` ஆக மாற்றவும்.
+சேர்க்கவும் `use_responses_api=True` ஐ `ChatOpenAI()`. மேலும் செய்தி உள்ளடக்க அணுகலை இதிலிருந்து மாற்றவும் `.content` என `.text`.
 
 முன்பு:
 ```python
@@ -819,12 +819,12 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... முகவர் அழைப்பு ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
 
-பின்னர்:
+பிறகு:
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... முகவர் அழைப்பு ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **முக்கிய மாற்றங்கள்**: (1) கட்டுமானத்தில் `use_responses_api=True`, (2) பதில் செய்திகள் `.content` → `.text`.
+> **முக்கிய மாற்றங்கள்**: (1) `use_responses_api=True` கட்டமைப்பாளரில், (2) `.content` → `.text` பதில் செய்திகளில்.
 
 ---
 

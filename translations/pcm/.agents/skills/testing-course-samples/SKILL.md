@@ -1,85 +1,106 @@
 ---
 name: testing-course-samples
-description: Use wen dem ask you to validate, test, smoke-test, or run di course notebook
-  and code samples against live Microsoft Foundry / Azure OpenAI configuration. E
-  cover environment setup (.env, az login, packages), di scripts/validate-notebooks.ps1
+description: Use am when dem ask to validate, test, smoke-test, or run the course
+  notebook and code samples against live Microsoft Foundry / Azure OpenAI configuration.
+  E cover environment setup (.env, az login, packages), the scripts/validate-notebooks.ps1
   runner, how to understand PASS/FAIL results, and which lessons need extra resources
   (Azure AI Search, GitHub MCP, Foundry Local, Playwright).
 ---
-# Testing di Course Samples
+# Testim the Course Samples
 
-Make sure say di lesson notebooks and code samples dey run well well for one live
-Microsoft Foundry / Azure OpenAI setup. Di repo get one runner wey dey for
+Check say di lesson notebooks and code samples dey run against one live
+Microsoft Foundry / Azure OpenAI setup. Di repo get one runner for
 [`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) wey
-dey run every Python notebook without display and e go show PASS/FAIL matrix.
+dey run every Python notebook without interface and print one PASS/FAIL matrix.
 
-## Wen you go use am
-- "Make sure say all di notebooks / samples dey work for my Azure subscription."
-- "Quick check di course after you upgrade packages or change models."
-- "Which lessons still dey pass / fail for live?"
+## When to use am
+- "Check all di notebooks / samples against my Azure subscription."
+- "Smoke-test di course after you upgrade packages or change models."
+- "Which lessons still dey pass / fail live?"
 
-No use am for di AI Smoke Test GitHub Action (wey dey check *deployed*
+No **use** dis for di AI Smoke Test GitHub Action (wey dey validate *deployed*
 hosted agents — see [`tests/README.md`](../../../tests/README.md)). Dis skill
-dey run di notebooks for local machine.
+dey run di notebooks for your computer.
 
-## Wetin you go need (check first)
-1. **Python 3.12+** with all di course dependencies: `python -m pip install -r requirements.txt`
+## Prerequisites (check first)
+Before you start Python or install dependencies, check di runner and di
+contents of every notebook wey you plan to run. Use `-List` to preview wetin you select
+without starting Python. No run PR branches wey person never review or clones wey dem don tamper with
+for environment wey get credentials.
+
+1. **Python 3.12+** wey get course deps: `python -m pip install -r requirements.txt`
    plus di executor: `python -m pip install nbconvert ipykernel`.
-2. **`.env` for di root of di repo** (copy am from [`.env.example`](../../../../../.env.example)) with at least:
+2. **`.env` for repo root** (copy am from [`.env.example`](../../../../../.env.example)) wey get at least:
    - `AZURE_AI_PROJECT_ENDPOINT` — Foundry project endpoint
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — one deployment wey no old (e.g. `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — one deployment wey dem never deprecate (for example, `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) and `AZURE_OPENAI_DEPLOYMENT`
-     for di lessons wey dey call Azure OpenAI directly (Lesson 06, 02-azure-openai, 14 handoff/human-loop).
-3. **You don do `az login` finish** — di samples dey use `AzureCliCredential` (Entra ID, no need key).
-4. Make sure say di model deployment dey:
+     for lessons wey dey call Azure OpenAI directly (Lesson 06, 02-azure-openai, 14 handoff/human-loop).
+3. **`az login`** wey don complete — samples dey authenticate with `AzureCliCredential` (Entra ID, without key).
+4. Check say di model deployment dey exist:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## How to run the validation
+## Running di validation
 ```powershell
-# All Python notebooks (no go include .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# One lesson, wit longer time wey e fit run per cell
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Only show wetin go run (no dey run anything)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Clear interpreter (if `python` no dey for PATH, like Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Di script dey write di runs copy, per-notebook logs, and `results.json` go
-`$env:TEMP\aiab-nbval` and e go exit with di number of failures.
+Di execution go stop if e no get `-TrustSelectedNotebooks` and one selection
+(`-Filter`, `-Only`, or `-All`). `-All` no fit combine with selection filters.
+Filters na just selectors wey make things easy, dem no be security boundaries; broad wildcards fit
+include new notebooks wey dem add. Check wetin dem select, no be just filenames.
 
-Temporary failures (shared-subscription HTTP 429 rate limits, one-time
-`AzureCliCredential` token wahala, or timeout) e go try again automatically
-(`-Retries`, default 2, plus `-RetryDelaySeconds` backoff, default 20). If
-one model deployment dey always 429, check di subscription's GlobalStandard
-TPM quota (`az cognitiveservices usage list -l <region>`) — even if you raise one
-deployment capacity e no go help if di *subscription* quota don finish.
+Di trust acknowledgment **no be sandbox,**, signature check, or guarantee say
+notebook safe. Notebook code dey run with your user permissions and fit access
+files wey you fit read (including `.env`), environment variables wey e inherit, network
+resources, and Azure credentials wey dey available. Notebook wey dey tracked or clean Git tree
+no prove say e safe. Runner wey person don modify maliciously fit remove its own gate.
+Use runner wey you trust and separate isolation wey dem enforce, without credentials or
+sensitive mounts, if you need inspect or run code wey you no truly trust.
 
-## How to understand di results
-- `PASS` — di notebook run finish without any cell error.
-- `FAIL` — di first `*Error` / `*Exception` line dey appear; open di right
-  `log_*.txt` for di output folder to see di full problem.
-- One single notebook failure dey controlled by `-Timeout` (per cell), so if one
-  human-in-the-loop cell jam, e go show `StdinNotImplementedError` instead of hang.
+Di script dey write copies wey e don run, logs for each notebook, and `results.json` to
+`$env:TEMP\aiab-nbval` then e dey exit with di number of failures.
 
-## Lessons wey need extra things (dem go fail if no get dem)
+Temporary failures (HTTP 429 rate limits for shared subscriptions, one occasional
+`AzureCliCredential` token hiccup, or timeout) dem dey retry automatically
+(`-Retries`, default na 2, with `-RetryDelaySeconds` backoff, default na 20). If one
+model deployment dey get 429 errors often, check di subscription GlobalStandard
+TPM quota (`az cognitiveservices usage list -l <region>`) — to increase capacity for one
+deployment no go help if di *subscription* quota don finish.
+
+## How to understand results
+- `PASS` — di notebook run from start to finish without cell error.
+- `FAIL` — di first `*Error` / `*Exception` line dey show; open di matching
+  `log_*.txt` for di output dir to see di full traceback.
+- One notebook failure no fit pass `-Timeout` (per cell), so if one cell hang
+  human-in-the-loop cell go show as `StdinNotImplementedError` instead of making everything hang.
+
+## Lessons wey need extra resources (dem expect say dem go fail if those resources no dey)
 | Lesson | Extra requirement |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, key) — get fallback way wey dey memory |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, key) — e get in-memory fallback path |
 | 11 MCP / GitHub | GitHub MCP server + PAT |
-| 13 memory (cognee) | `cognee` setup with one model provider |
-| 15 browser-use | Playwright browsers installed (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry Local runtime + Qwen model wey you don download (on-device, no cloud) |
-| `*-dotnet-*` notebooks | .NET Interactive kernel (no include by default; use `-IncludeDotnet`) |
+| 13 memory (cognee) | `cognee` wey dem configure with one model provider |
+| 15 browser-use | Playwright browsers wey dem install (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local runtime + one Qwen model wey dem don download (on-device, no cloud) |
+| `*-dotnet-*` notebooks | .NET Interactive kernel (dem dey exclude am by default; use `-IncludeDotnet`) |
 
-## How to report back
-Summarize am as PASS/FAIL table grouped by lesson. Separate real regressions
-(code/config bugs wey need fix) from environment problems (missing Search/Foundry Local/PAT),
-and talk about di failing `log_*.txt` for each real failure.
+## Report back
+Summarise am as one PASS/FAIL table wey dem group by lesson. Separate real regressions
+(code/config bugs wey dem need fix) from environment gaps (Search missing/Foundry Local/PAT),
+and cite di one wey fail `log_*.txt` for every real failure.
 
 ---
 

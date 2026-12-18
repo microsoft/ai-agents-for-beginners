@@ -3,93 +3,93 @@ name: microsoft-docs
 ---
 # Microsoft Docs
 
-Uurimisoskus Microsofti tehnoloogiliste ökosüsteemide jaoks. Katab learn.microsoft.com-i ja dokumentatsiooni, mis asub väljaspool seda (VS Code, GitHub, Aspire, Agent Frameworki hoidlad).
+Uurimisoskus Microsofti tehnoloogiaökosüsteemi jaoks. Hõlmab learn.microsoft.com-i ja väljaspool seda asuvat dokumentatsiooni (VS Code'i, GitHubi, Aspire'i ja Agent Frameworki repositooriumid).
 
 ---
 
 ## Vaikimisi: Microsoft Learn MCP
 
-Kasuta neid tööriistu **kõike otsimiseks learn.microsoft.com-is** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows ja palju muud. See on peamine tööriist enamiku Microsofti dokumentatsiooni päringute jaoks.
+Kasuta neid tööriistu **kõigeks aadressil learn.microsoft.com** — Azure'i, .NET-i, M365, Power Platformi, Agent Frameworki, Semantic Kerneli, Windowsi ja muu jaoks. See on enamiku Microsofti dokumentatsiooni puudutavate päringute puhul peamine tööriist.
 
 | Tööriist | Eesmärk |
 |------|---------|
-| `microsoft_docs_search` | otsi learn.microsoft.com — kontseptsioonid, juhendid, õpetused, seadistused |
-| `microsoft_code_sample_search` | leia töötavad koodinäited Learn dokumentidest. Parimate tulemuste jaoks kasuta `language` (`python`, `csharp` jne) |
-| `microsoft_docs_fetch` | saa kogu lehe sisu konkreetsest URL-ist (kui otsingu lõiked ei piisa) |
+| `microsoft_docs_search` | Otsi learn.microsoft.com-ist — mõisted, juhendid, õpetused, seadistamine |
+| `microsoft_code_sample_search` | Leia Learn'i dokumentatsioonist töötavaid koodinäiteid. Edasta `language` (`python`, `csharp`, jne.) parimate tulemuste saamiseks |
+| `microsoft_docs_fetch` | Hangi konkreetse URL-i täielik lehesisu (kui otsingukatkenditest ei piisa) |
 
-Kasuta `microsoft_docs_fetch` pärast otsingut, kui vajad täielikke õpetusi, kõiki seadistusvõimalusi või kui otsingu lõiked on lühendatud.
+Kasuta `microsoft_docs_fetch` pärast otsingut, kui vajad täielikke õpetusi, kõiki seadistusvalikuid või kui otsingukatkendid on kärbitud.
 
 ---
 
-## Erandid: millal kasutada teisi tööriistu
+## Erandid: millal kasutada muid tööriistu
 
-Järgmised kategooriad asuvad **väljaspool** learn.microsoft.com-i. Kasuta kindlasti määratud tööriista.
+Järgmised kategooriad asuvad **väljaspool** learn.microsoft.com-i. Kasuta selle asemel määratud tööriista.
 
-### Aspire — kasuta Aspire MCP serverit (eelistatuim) või Context7
+### Aspire — kasuta Aspire MCP Serverit (eelistatult) või Context7-t
 
-Aspire dokumentatsioon asub **aspire.dev** lehel, mitte Learnis. Parim tööriist sõltub sinu Aspire CLI versioonist:
+Aspire'i dokumentatsioon asub aadressil **aspire.dev**, mitte Learnis. Parim tööriist sõltub sinu Aspire CLI versioonist:
 
-**CLI 13.2+** (soovitatav) — Aspire MCP server sisaldab sisseehitatud dokumentatsiooni otsingutööriistu:
+**CLI 13.2+** (soovitatav) — Aspire MCP server sisaldab sisseehitatud dokumentatsiooniotsingu tööriistu:
 
-| MCP tööriist | Kirjeldus |
+| MCP-tööriist | Kirjeldus |
 |----------|-------------|
-| `list_docs` | Loetleb kogu saadaval oleva dokumentatsiooni aspire.dev lehelt |
-| `search_docs` | Kaalutud leksikaalne otsing aspire.dev sisu ulatuses |
-| `get_doc` | Toob konkreetse dokumenti slugi alusel |
+| `list_docs` | Loetleb kogu aspire.dev-is saadaoleva dokumentatsiooni |
+| `search_docs` | Kaalutud leksikaalne otsing aspire.dev-i sisu seast |
+| `get_doc` | Toob slug'i järgi konkreetse dokumendi |
 
-Need kaasati Aspire CLI 13.2-sse ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Uuendamiseks: `aspire update --self --channel daily`.
+Need kuuluvad Aspire CLI 13.2 juurde ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Värskendamiseks: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP server toetab integreerimisotsingut (`list_integrations`, `get_integration_docs`), kuid **ei toeta** dokumentatsiooni otsingut. Seda tööriista asenduseks kasuta Context7:
+**CLI 13.1** — MCP-server pakub integratsiooniotsingut (`list_integrations`, `get_integration_docs`) kuid **mitte** dokumentatsiooniotsingut. Kasuta selle asemel Context7-t:
 
-| Raamatu ID | Kasutusala |
+| Teegi ID | Kasutus |
 |---|---|
-| `/microsoft/aspire.dev` | Peamine — juhendid, integratsioonid, CLI viited, juurutamine |
-| `/microsoft/aspire` | Käitusallikas — API sisemine toimimine, rakenduse üksikasjad |
+| `/microsoft/aspire.dev` | Peamine — juhendid, integratsioonid, CLI viide, juurutamine |
+| `/microsoft/aspire` | Käitusaja lähtekood — API sisemised üksikasjad, teostus |
 | `/communitytoolkit/aspire` | Kogukonna integratsioonid — Go, Java, Node.js, Ollama |
 
-### VS Code — kasuta Context7
+### VS Code — kasuta Context7-t
 
-VS Code dokumentatsioon asub **code.visualstudio.com** lehel, mitte Learnis.
+VS Code'i dokumentatsioon asub aadressil **code.visualstudio.com**, mitte Learnis.
 
-| Raamatu ID | Kasutusala |
+| Teegi ID | Kasutus |
 |---|---|
-| `/websites/code_visualstudio` | Kasutaja dokumentatsioon — seaded, funktsioonid, silumine, kaug-arendus |
-| `/websites/code_visualstudio_api` | Laienduse API — veebivaated, TreeViews, käsud, panusetipmid |
+| `/websites/code_visualstudio` | Kasutaja dokumentatsioon — sätted, funktsioonid, silumine, kaugseadistus |
+| `/websites/code_visualstudio_api` | Laienduse API — veebivaated, TreeView'd, käsud, laienduste arenduspunktid |
 
-### GitHub — kasuta Context7
+### GitHub — kasuta Context7-t
 
-GitHub dokumentatsioon asub aadressidel **docs.github.com** ja **cli.github.com**.
+GitHubi dokumentatsioon asub aadressil **docs.github.com** ja **cli.github.com**.
 
-| Raamatu ID | Kasutusala |
+| Teegi ID | Kasutus |
 |---|---|
-| `/websites/github_en` | Actions, API, repos, turvalisus, administreerimine, Copilot |
+| `/websites/github_en` | Actions, API, repositooriumid, turvalisus, haldus, Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) käsud ja lipud |
 
-### Agent Framework — kasuta Learn MCP + Context7
+### Agent Framework — kasuta Learn MCP-d + Context7-t
 
-Agent Frameworki õpetused asuvad learn.microsoft.com-il (kasuta `microsoft_docs_search`), kuid **GitHubi hoidlas** on API tasandi üksikasjad, mis sageli on välja antud dokumentatsioonist ees — eriti DevUI REST API viited, CLI valikud ja .NET integratsioon.
+Agent Frameworki õpetused on aadressil learn.microsoft.com (kasuta `microsoft_docs_search`), kuid **GitHubi repositoorium** sisaldab API-taseme üksikasju, mis on sageli avaldatud dokumentatsioonist ees — eriti DevUI REST API viidet, CLI valikuid ja .NET-i integratsiooni.
 
-| Raamatu ID | Kasutusala |
+| Teegi ID | Kasutus |
 |---|---|
 | `/websites/learn_microsoft_en-us_agent-framework` | Õpetused — DevUI juhendid, jälgimine, töövoo orkestreerimine |
-| `/microsoft/agent-framework` | API üksikasjad — DevUI REST lõpp-punktid, CLI lipud, autentimine, .NET `AddDevUI`/`MapDevUI` |
+| `/microsoft/agent-framework` | API üksikasjad — DevUI REST-i lõpp-punktid, CLI lipud, autentimine, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI nõuanne:** Küsi Learn veebisaidi allikat, et saada kuidas-juhtuda juhendite jaoks, seejärel repo allikat API tasandi detailsuste saamiseks (lõpp-punkti skeemid, proxy konfiguratsioon, autentimismärgid).
-
----
-
-## Context7 seadistus
-
-Iga Context7 päringu puhul järgi kõigepealt raamatu ID saamist (üks kord sessiooni jooksul):
-
-1. Kutse `mcp_context7_resolve-library-id` tehnoloogia nimega
-2. Kutse `mcp_context7_query-docs` koos tagastatud raamatu ID ja konkreetse päringuga
+**DevUI nipp:** Küsi Learn'i veebisaidi lähtekoodist juhiseid, seejärel repositooriumi lähtekoodist API-taseme üksikasju (lõpp-punktide skeemid, puhverserveri seadistus, autentimistõendid).
 
 ---
 
-## Tõhusate päringute kirjutamine
+## Context7 seadistamine
 
-Ole konkreetne — lisa versioon, eesmärk ja keel:
+Mis tahes Context7 päringu puhul lahenda esmalt teegi ID (üks kord seansi jooksul):
+
+1. Kutsu `mcp_context7_resolve-library-id` koos tehnoloogia nimega
+2. Kutsu `mcp_context7_query-docs` tagastatud teegi ID ja konkreetse päringuga
+
+---
+
+## Tõhusate päringute koostamine
+
+Ole konkreetne — lisa versioon, eesmärk ja programmeerimiskeel:
 
 ```
 # ❌ Too broad
@@ -106,9 +106,9 @@ Ole konkreetne — lisa versioon, eesmärk ja keel:
 ```
 
 Lisa kontekst:
-- **Versioon** kui asjakohane (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Tööülesande eesmärk** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Keel** polüglott dokumentide puhul (`Python`, `TypeScript`, `C#`)
+- **Versioon** kui see on asjakohane (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **Ülesande eesmärk** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Keel** mitmekeelse dokumentatsiooni puhul (`Python`, `TypeScript`, `C#`)
 
 ---
 

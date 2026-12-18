@@ -1,29 +1,29 @@
 # AGENTS.md
 
-## Wetin Dis Project Be About
+## Overview of di Project
 
-Dis repository get "AI Agents for Beginners" - one complete educational course wey dey teach everything wey person need to build AI Agents. Di course get 18 lessons (number dem from 00-18) wey cover fundamentals, design patterns, frameworks, how to deploy for production, local/on-device agents, and AI agents security.
+Dis repository get "AI Agents for Beginners" - one complete educational course wey dey teach everything wey person need to build AI Agents. Di course get 18 lessons (wey dem number 00-18) wey cover fundamentals, design patterns, frameworks, production deployment, local/agents for device, and security of AI agents.
 
-**Main Technologies:**
+**Key Technologies:**
 - Python 3.12+
 - Jupyter Notebooks for interactive learning
 - AI Frameworks: Microsoft Agent Framework (MAF)
 - Cloud platform: Microsoft Foundry and Microsoft Foundry Agent Service
 
 **Architecture:**
-- Lesson-based structure (00-18 directories)
+- Structure based on lessons (directories 00-18)
 - Each lesson get: README documentation, code samples (Jupyter notebooks), and images
-- Support plenty languages through automated translation system
-- Python notebooks dey across di lessons, mainly dey use Microsoft Agent Framework for cloud examples, with exceptions for some provider-specific and local-runtime examples
+- Support for many languages through automated translation system
+- Python notebooks across di lessons, wey mostly dey use Microsoft Agent Framework for cloud examples, with exceptions wey depend on provider and local runtime
 
 ## Setup Commands
 
 ### Wetin You Need Before You Start
 - Python 3.12 or higher
 - Azure subscription (for Microsoft Foundry)
-- Azure CLI don install and authenticate (`az login`)
+- Azure CLI installed and you don sign in (`az login`)
 
-### First Setup
+### Initial Setup
 
 1. **Clone or fork di repository:**
    ```bash
@@ -53,19 +53,19 @@ Dis repository get "AI Agents for Beginners" - one complete educational course w
 
 ### Environment Variables Wey You Need
 
-For **Microsoft Foundry** (You Must Get Am):
+For **Microsoft Foundry** (Wey You Need):
 - `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundry project endpoint
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Model deployment name (e.g., gpt-5-mini)
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Model deployment name (for example, gpt-5-mini)
 
 For di **optional search integration for Lesson 16**:
 - `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) service endpoint
-- `AZURE_SEARCH_API_KEY` - Query key for an existing index. Di Lesson 05 Python notebook dey use in-memory data.
+- `AZURE_SEARCH_API_KEY` - Query key for existing index. Di Lesson 05 Python notebook dey use data wey dey memory.
 
-Authentication: Run `az login` before you run notebooks (e dey use `AzureCliCredential`).
+Authentication: Run `az login` before you run notebooks (dey use `AzureCliCredential`).
 
-## How to Work for Development
+## Development Workflow
 
-### How to Run Jupyter Notebooks
+### Run Jupyter Notebooks
 
 Each lesson get plenty Jupyter notebooks for different frameworks:
 
@@ -77,20 +77,20 @@ Each lesson get plenty Jupyter notebooks for different frameworks:
 2. **Go to one lesson directory** (for example, `01-intro-to-ai-agents/code_samples/`)
 
 3. **Open and run notebooks:**
-   - `*-python-agent-framework.ipynb` - E dey use Microsoft Agent Framework (Python)
-   - `*-dotnet-agent-framework.ipynb` - E dey use Microsoft Agent Framework (.NET)
+   - `*-python-agent-framework.ipynb` - Wey dey use Microsoft Agent Framework (Python)
+   - `*-dotnet-agent-framework.ipynb` - Wey dey use Microsoft Agent Framework (.NET)
 
-### How to Work with Microsoft Agent Framework
+### Work with Microsoft Agent Framework
 
 **Microsoft Agent Framework + Microsoft Foundry:**
 - E need Azure subscription
-- E dey use `FoundryChatClient` for di project Responses API; `as_agent()` dey create agent wey dey run inside di process, e no be portal resource.
-- E ready for production, with observability wey don already dey inside
+- E dey use `FoundryChatClient` for di project Responses API; `as_agent()` e dey create agent wey dey run inside di process, no be portal resource.
+- E ready for production, with observability wey dey inside
 - File pattern: `*-python-agent-framework.ipynb`
 
-## How to Test
+## Testing Instructions
 
-Dis na educational repository wey get example code, no be production code wey get automated tests. To check say your setup and changes dey okay:
+Dis na educational repository wey get example code, no be production code wey get automated tests. To check say your setup and changes dey work:
 
 ### Manual Testing
 
@@ -100,7 +100,7 @@ Dis na educational repository wey get example code, no be production code wey ge
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Test how notebook dey run:**
+2. **Test notebook execution:**
    ```bash
    # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
@@ -111,9 +111,9 @@ Dis na educational repository wey get example code, no be production code wey ge
    python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### How to Run Individual Notebooks
+### Run Individual Notebooks
 
-Open notebooks for Jupyter and run di cells one by one in order. Each notebook fit stand on im own and e get:
+Open notebooks for Jupyter and run di cells one after di other. Each notebook fit stand by itself and e get:
 - Import statements
 - Configuration loading
 - Example agent implementations
@@ -121,25 +121,25 @@ Open notebooks for Jupyter and run di cells one by one in order. Each notebook f
 
 ### Smoke-Test Agents Wey Don Deploy
 
-For lessons wey deploy agent as Microsoft Foundry hosted agent (01, 04, 05, 16), di repo get smoke-test catalogs inside `tests/` wey di `.github/workflows/smoke-test.yml` workflow dey run through di [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) action. Dis na quick check after deployment (agent fit respond and follow basic prompt expectations?), wey add to di evaluation pipeline for Lessons 10 and 16. See [tests/README.md](./tests/README.md) for how catalog, lesson, and agent match. Lesson 17 dey run locally with Foundry Local and e no get hosted endpoint, so you check am by running im notebook directly.
+For lessons wey dem deploy agent as Microsoft Foundry hosted agent (01, 04, 05, 16), di repo get smoke-test catalogs for `tests/` wey di `.github/workflows/smoke-test.yml` workflow dey run through di [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) action. Dis na small check after deployment (whether di agent dey reachable and dey follow basic prompt expectations?), wey dey complement di evaluation pipeline for Lessons 10 and 16. See [tests/README.md](./tests/README.md) to see how catalog, lesson, and agent dey match. Lesson 17 dey run locally with Foundry Local and e no get hosted endpoint, so run di notebook directly to validate am.
 
 ## Code Style
 
 ### Python Conventions
 
 - **Python Version**: 3.12+
-- **Code Style**: Follow normal Python PEP 8 conventions
-- **Notebooks**: Use clear markdown cells to explain ideas
-- **Imports**: Group am by standard library, third-party, and local imports
+- **Code Style**: Follow standard Python PEP 8 conventions
+- **Notebooks**: Use clear markdown cells to explain concepts
+- **Imports**: Group by standard library, third-party, and local imports
 
 ### Jupyter Notebook Conventions
 
-- Put clear markdown cells before code cells
+- Put descriptive markdown cells before code cells
 - Add output examples inside notebooks for reference
-- Use clear variable names wey match lesson ideas
-- Keep notebook execution order straight (cell 1 → 2 → 3...)
+- Use clear variable names wey match lesson concepts
+- Make notebook execution order dey one straight line (cell 1 → 2 → 3...)
 
-### How to Arrange Files
+### File Organization
 
 ```
 <lesson-number>-<lesson-name>/
@@ -151,12 +151,12 @@ For lessons wey deploy agent as Microsoft Foundry hosted agent (01, 04, 05, 16),
     └── *.png
 ```
 
-## How to Build and Deploy
+## Build and Deployment
 
-### How to Build Documentation
+### Build Documentation
 
 Dis repository dey use Markdown for documentation:
-- README.md files inside each lesson folder
+- README.md files for each lesson folder
 - Main README.md for repository root
 - Automated translation system through GitHub Actions
 
@@ -165,64 +165,64 @@ Dis repository dey use Markdown for documentation:
 E dey inside `.github/workflows/`:
 
 1. **co-op-translator.yml** - Automatic translation to more than 50 languages
-2. **welcome-issue.yml** - E dey welcome people wey open new issues
-3. **welcome-pr.yml** - E dey welcome people wey contribute new pull requests
+2. **welcome-issue.yml** - E dey welcome people wey create new issue
+3. **welcome-pr.yml** - E dey welcome people wey contribute new pull request
 
 ### Deployment
 
-Dis na educational repository - e no get deployment process. Users go:
+Dis na educational repository - no deployment process dey. Users fit:
 1. Fork or clone di repository
-2. Run notebooks for their computer or inside GitHub Codespaces
-3. Learn by changing and testing examples
+2. Run notebooks for your computer or for GitHub Codespaces
+3. Learn by changing and trying di examples
 
-## Guidelines for Pull Request
+## Pull Request Guidelines
 
 ### Before You Submit
 
 1. **Test your changes:**
-   - Run all notebooks wey your changes affect
+   - Run affected notebooks finish
    - Check say all cells run without errors
    - Check say di outputs make sense
 
-2. **Update documentation:**
-   - Update README.md if you add new ideas
-   - Add comments inside notebooks for code wey hard to understand
-   - Make sure markdown cells explain wetin dem dey do
+2. **Documentation updates:**
+   - Update README.md if you add new concepts
+   - Add comments for notebooks to explain complex code
+   - Make sure markdown cells explain di purpose
 
-3. **Changes to files:**
+3. **File changes:**
    - No commit `.env` files (use `.env.example`)
    - No commit `venv/` or `__pycache__/` directories
-   - Keep notebook outputs when dem dey show important ideas
+   - Keep notebook outputs when dem dey show concepts
    - Remove temporary files and backup notebooks (`*-backup.ipynb`)
 
 ### PR Title Format
 
-Use titles wey explain wetin di change be:
+Use titles wey explain di change:
 - `[Lesson-XX] Add new example for <concept>`
 - `[Fix] Correct typo in lesson-XX README`
 - `[Update] Improve code sample in lesson-XX`
 - `[Docs] Update setup instructions`
 
-### Checks Wey Dem Need
+### Checks Wey You Need
 
-- Make sure notebooks run without errors
-- README files suppose clear and correct
-- Follow code patterns wey don already dey for di repository
-- Make sure things dey consistent with other lessons
+- Notebooks suppose run without errors
+- README files suppose dey clear and correct
+- Follow code patterns wey already dey for di repository
+- Keep things consistent with other lessons
 
 ## Extra Notes
 
-### Common Things Wey Fit Cause Problem
+### Common Problems
 
 1. **Python version no match:**
    - Make sure say na Python 3.12+ you dey use
    - Some packages fit no work with older versions
-   - Use `python3 -m venv` to specify Python version directly
+   - Use `python3 -m venv` to set Python version clearly
 
 2. **Environment variables:**
    - Always create `.env` from `.env.example`
    - No commit `.env` file (e dey inside `.gitignore`)
-   - Sign in with `az login` to authenticate with Entra ID without key
+   - Sign in with `az login` for keyless Entra ID authentication
 
 3. **Package conflicts:**
    - Use fresh virtual environment
@@ -236,68 +236,68 @@ Use titles wey explain wetin di change be:
 
 ### Learning Path
 
-Di order we recommend to follow for lessons:
+Recommended order to go through di lessons:
 1. **00-course-setup** - Start here to set up your environment
-2. **01-intro-to-ai-agents** - Understand di basics of AI agents
+2. **01-intro-to-ai-agents** - Understand di fundamentals of AI agents
 3. **02-explore-agentic-frameworks** - Learn about different frameworks
 4. **03-agentic-design-patterns** - Main design patterns
-5. Continue with lessons wey get numbers, in order
+5. Continue through numbered lessons one after di other
 
-### How to Choose Framework
+### Choose Framework
 
 Choose framework and runtime based on wetin you wan do:
 - **Most cloud Python examples**: Microsoft Agent Framework (MAF) with `FoundryChatClient`; `as_agent()` dey create agent wey dey run inside di process.
-- **Exceptions**: Some samples dey call Azure OpenAI directly, and Lesson 17 dey use Foundry Local. Check lesson README to see wetin you need before you start.
-- **Server-side prompt agents** need you to call agent-version creation directly. Hosting framework code na separate deployment step; see Lessons 02 and 16.
+- **Exceptions**: Some samples dey call Azure OpenAI directly, and Lesson 17 dey use Foundry Local. Check di lesson README for wetin you need before you start.
+- **Server-side prompt agents** need one clear agent-version creation call. Hosting framework code na separate deployment step; see Lessons 02 and 16.
 
-### How to Get Help
+### Get Help
 
 - Join di [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Read lesson README files to get advice for specific lessons
-- Check di main [README.md](./README.md) to understand di course
+- Check lesson README files for specific guidance
+- Check di main [README.md](./README.md) for course overview
 - Check [Course Setup](./00-course-setup/README.md) for detailed setup instructions
 
-### How to Contribute
+### Contributing
 
 Dis na open educational project. We welcome contributions:
-- Make code examples better
-- Correct typos or mistakes
-- Add comments wey go make things clear
+- Improve code examples
+- Fix typos or errors
+- Add comments to make things clearer
 - Suggest new lesson topics
-- Translate am to more languages
+- Translate to more languages
 
-See [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) to find out wetin people need now.
+See [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) to see wetin people need now.
 
-## Information About Dis Project
+## Context Wey Special to Dis Project
 
-### Support for Plenty Languages
+### Support for Many Languages
 
 Dis repository dey use automated translation system:
-- E support more than 50 languages
+- More than 50 languages dey supported
 - Translations dey inside `/translations/<lang-code>/` directories
 - GitHub Actions workflow dey handle translation updates
 - Source files dey for English for repository root
 
-### How Lessons Be Arranged
+### Lesson Structure
 
-Each lesson dey follow di same pattern:
+Each lesson follow one consistent pattern:
 1. Video thumbnail with link
 2. Written lesson content (README.md)
-3. Code samples for different frameworks
+3. Code samples for plenty frameworks
 4. Learning objectives and wetin you need before you start
 5. Extra learning resources wey get links
 
-### How to Name Code Samples
+### Code Sample Naming
 
 Format: `<lesson-number>-python-agent-framework.ipynb`
 - `01-python-agent-framework.ipynb` - Lesson 1, MAF Python
-- `14-sequential.ipynb` - Lesson 14, advanced MAF patterns
+- `14-sequential.ipynb` - Lesson 14, MAF advanced patterns
 - `16-python-agent-framework.ipynb` - Lesson 16, production customer-support agent
 - `17-local-agent-foundry-local.ipynb` - Lesson 17, local agent with Foundry Local + Qwen
 
 ### Special Directories
 
-- `translated_images/` - Images wey translations dey use
+- `translated_images/` - Images wey don localize for translations
 - `images/` - Original images for English content
 - `.devcontainer/` - VS Code development container configuration
 - `.github/` - GitHub Actions workflows and templates
@@ -305,13 +305,13 @@ Format: `<lesson-number>-python-agent-framework.ipynb`
 ### Dependencies
 
 Main packages from `requirements.txt`:
-- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework and integrations for di course
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework and course integrations
 - `azure-ai-projects` - Microsoft Foundry projects and agent versions
 - `azure-identity` - Azure authentication (AzureCliCredential)
 - `azure-search-documents` - Azure AI Search integration
 - `mcp[cli]` - Model Context Protocol support
 
-Optional remote A2A clients dey use `agent-framework-a2a` and `a2a-sdk`, and dem pin am separately inside `11-agentic-protocols/code_samples/requirements-a2a.txt`.
+Optional remote A2A clients dey use `agent-framework-a2a` and `a2a-sdk`, wey dem pin separately inside `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 

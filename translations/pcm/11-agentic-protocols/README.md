@@ -1,191 +1,191 @@
-# How to Use Agentic Protocols (MCP, A2A and NLWeb)
+# Protocols wey AI Agents dey use (MCP, A2A and NLWeb)
 
-[![Agentic Protocols](../../../translated_images/pcm/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Protocols wey AI Agents dey use](../../../translated_images/pcm/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Click di image wey dey up to watch video of dis lesson)_
+> _(Click di image wey dey top make you watch video of dis lesson)_
 
-As people dey use AI agents more, need for protocols wey go make sure say dem dey follow standard, dey secure, and support open innovation dey increase too. For dis lesson, we go cover 3 protocols wey dey try meet dis need - Model Context Protocol (MCP), Agent to Agent (A2A) and Natural Language Web (NLWeb).
+As AI agents dey increase, need for protocols wey go make things follow standard, secure, and support open innovation dey increase too. For dis lesson, we go talk about 3 protocols wey dey try meet dis need - Model Context Protocol (MCP), Agent to Agent (A2A) and Natural Language Web (NLWeb).
 
 ## Introduction
 
-For dis lesson, we go cover:
+For dis lesson, we go talk about:
 
 • How **MCP** dey allow AI Agents access external tools and data to complete wetin users ask dem to do.
 
-•  How **A2A** dey make different AI agents fit communicate and work together.
+• How **A2A** dey make different AI agents fit communicate and work together.
 
-• How **NLWeb** dey bring natural language interfaces come any website, so AI Agents fit find and interact with the content.
+• How **NLWeb** dey bring natural language interfaces come any website, so AI Agents fit find and interact with di content.
 
 ## Wetin You Go Learn
 
-• **Identify** the main purpose and benefits of MCP, A2A, and NLWeb when dem dey work with AI agents.
+• **Identify** di main purpose and benefits of MCP, A2A, and NLWeb when e come to AI agents.
 
-• **Explain** how each protocol dey make LLMs, tools, and other agents fit communicate and interact.
+• **Explain** how each protocol dey make LLMs, tools, and other agents communicate and interact.
 
-• **Recognize** the different roles wey each protocol dey play for building complex agentic systems.
+• **Recognize** di different roles wey each protocol dey play for building complex agentic systems.
 
 ## Model Context Protocol
 
-The **Model Context Protocol (MCP)** na open standard wey dey provide standard way for applications to give LLMs context and tools. Dis one dey make am possible to get one "universal adaptor" wey fit connect to different data sources and tools wey AI Agents fit use for the same consistent way.
+Di **Model Context Protocol (MCP)** na open standard wey dey provide standard way for applications to give LLMs context and tools. Dis one dey make am possible for one "universal adaptor" to connect AI Agents to different data sources and tools in one consistent way.
 
-Make we look the components of MCP, the benefits wey e get compared to using API directly, and one example of how AI agents fit use MCP server.
+Make we look di parts of MCP, di benefits wey e get compared with direct API use, and one example of how AI agents fit use MCP server.
 
-### Main Components of MCP
+### Main Parts of MCP
 
-MCP dey work with **client-server architecture**, and the main components na:
+MCP dey work wit **client-server architecture** and di main parts na:
 
-• **Hosts** na LLM applications (for example, code editor like VSCode) wey dey start the connection to MCP Server.
+• **Hosts** na LLM applications (for example, code editor like VSCode) wey dey start di connections to MCP Server.
 
-• **Clients** na components inside the host application wey dey maintain one-to-one connections with servers.
+• **Clients** na parts inside di host application wey dey maintain one-to-one connections wit servers.
 
 • **Servers** na small programs wey dey provide specific abilities.
 
-The protocol get three main primitives wey be the abilities of MCP Server:
+Di protocol get three main primitives, wey be di abilities of MCP Server:
 
-• **Tools**: Na separate actions or functions wey AI agent fit call to do something. For example, weather service fit provide "check weather" tool, or e-commerce server fit provide "buy product" tool. MCP servers dey list each tool's name, description, and input/output schema as part of the list of wetin dem fit do.
+• **Tools**: Na separate actions or functions wey AI agent fit call to do something. For example, weather service fit provide "get weather" tool, or e-commerce server fit provide "purchase product" tool. MCP servers dey announce each tool name, description, and input/and output schema for dia abilities list.
 
-• **Resources**: Na data items or documents wey MCP server fit provide for reading only, and clients fit collect dem anytime wey dem need am. Examples include file contents, database records, or log files. Resources fit be text (like code or JSON) or binary (like images or PDFs).
+• **Resources**: Na read-only data items or documents wey MCP server fit provide, and clients fit collect dem anytime dem need am. Examples include file contents, database records, or log files. Resources fit be text (like code or JSON) or binary (like images or PDFs).
 
-• **Prompts**: Na templates wey dem prepare before, wey dey suggest prompts and make more complex workflows possible.
+• **Prompts**: Na templates wey don already dey, wey dey suggest prompts and allow more complex workflows.
 
 ### Benefits of MCP
 
 MCP get plenty benefits for AI Agents:
 
-• **Finding Tools Anytime**: Agents fit collect list of tools wey server get anytime, together with description of wetin dem dey do. Dis one different from traditional APIs, wey plenty times need person to write fixed code for integrations, meaning say any API change go need code updates. MCP dey use "integrate once" approach, wey make am fit adapt better.
+• **Find Tools as E Dey Available**: Agents fit get list of tools wey server get as dem dey become available, together wit description of wetin dem dey do. Dis one different from traditional APIs, wey often need static coding for integrations, meaning say any API change go need code update. MCP dey use "integrate once" approach, wey make am fit adapt better.
 
-• **Works Across Different LLMs**: MCP dey work across different LLMs, so person fit change the main models and test which one dey perform better.
+• **LLMs Fit Work Together**: MCP dey work wit different LLMs, so you fit change main models to check which one dey perform better.
 
-• **Standard Security**: MCP get standard authentication method, wey dey make am easier to grow when dem dey add access to more MCP servers. E simpler pass to manage different keys and authentication types for different traditional APIs.
+• **Standard Security**: MCP get standard authentication method, wey dey make am easier to scale when you dey add access to more MCP servers. Dis one easier pass to manage different keys and authentication types for different traditional APIs.
 
 ### MCP Example
 
 ![MCP Diagram](../../../translated_images/pcm/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Imagine say user wan book flight with AI assistant wey MCP dey power.
+Imagine say user wan book flight wit AI assistant wey MCP dey power.
 
-1. **Connection**: The AI assistant (the MCP client) connect to MCP server wey airline provide.
+1. **Connection**: Di AI assistant (di MCP client) dey connect to MCP server wey airline provide.
 
-2. **Finding Tools**: The client ask the airline's MCP server, "Wetin be the tools wey una get?" The server reply with tools like "search flights" and "book flights".
+2. **Find Tools**: Di client ask di airline MCP server, "Which tools una get?" Di server answer wit tools like "search flights" and "book flights".
 
-3. **Calling Tool**: You come ask the AI assistant, "Abeg find flight from Portland go Honolulu." The AI assistant, as e dey use im LLM, understand say e need call the "search flights" tool and send the correct parameters (where flight dey start, where e dey go) to the MCP server.
+3. **Call Tool**: You come ask di AI assistant, "Abeg find flight from Portland go Honolulu." Di AI assistant use im LLM identify say e need call di "search flights" tool, then e send di correct parameters (place wey flight go start and where e go reach) go di MCP server.
 
-4. **Doing the Work and Replying**: The MCP server, as e dey act like wrapper, make the real call to the airline's internal booking API. E come receive the flight information (for example, JSON data) and send am back to the AI assistant.
+4. **Run Am and Send Answer**: Di MCP server, wey dey act like wrapper, make di real call to di airline internal booking API. E come receive di flight information (for example, JSON data) and send am back to di AI assistant.
 
-5. **Continue the Interaction**: The AI assistant show the flight options. Once you choose flight, the assistant fit call the "book flight" tool for the same MCP server to complete the booking.
+5. **Continue Interaction**: Di AI assistant show di flight options. Once you choose flight, di assistant fit call di "book flight" tool for di same MCP server to complete di booking.
 
 ## Agent-to-Agent Protocol (A2A)
 
-While MCP dey focus on connecting LLMs to tools, the **Agent-to-Agent (A2A) protocol** dey carry am go further by making different AI agents fit communicate and work together.  A2A dey connect AI agents across different organizations, environments and tech stacks to complete one task wey dem share.
+As MCP dey focus on connecting LLMs to tools, di **Agent-to-Agent (A2A) protocol** dey take am one step further by making different AI agents fit communicate and work together. A2A dey connect AI agents across different organizations, environments and tech stacks to complete one task wey dem share.
 
-We go check the components and benefits of A2A, together with one example of how person fit use am for our travel application.
+We go check di parts and benefits of A2A, plus one example of how we fit use am for our travel application.
 
-The [travel-agent notebook](./code_samples/11-a2a-agent-framework.ipynb) dey pass messages between agents inside one Python process. E dey use the [standard course setup](../00-course-setup/README.md), no be A2A client or server.
+Di [travel-agent notebook](./code_samples/11-a2a-agent-framework.ipynb) dey pass messages between agents inside one Python process. E dey use di [standard course setup](../00-course-setup/README.md), no be A2A client or server.
 
-To connect to remote A2A agent instead, install the [optional A2A requirements](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) for the same environment. From the repository root, run `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Dis one dey install Microsoft's preview `agent-framework-a2a` adapter and the compatible `a2a-sdk` protocol library. Check [Connect to an A2A agent](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) for client example.
+To connect to remote A2A agent instead, install di [optional A2A requirements](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) for di same environment. From di repository root, run `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Dis one dey install Microsoft preview `agent-framework-a2a` adapter and di compatible `a2a-sdk` protocol library. See [Connect to an A2A agent](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) for one client example.
 
-### Main Components of A2A
+### Main Parts of A2A
 
-A2A dey focus on making agents fit communicate and work together to complete part of user's task. Each component of the protocol dey help make dis one happen:
+A2A dey help agents communicate and work together to complete part of user task. Each part of di protocol dey contribute to dis:
 
 #### Agent Card
 
-Just as MCP server dey share list of tools, Agent Card get:
-- The Agent name .
-- **Description of the general tasks** wey e dey complete.
-- **List of specific skills** with descriptions to help other agents (or even human users) understand when and why dem fit want to call dat agent.
-- The agent's **current Endpoint URL**
-- The agent's **version** and **capabilities**, like streaming responses and push notifications.
+Just like how MCP server dey share list of tools, Agent Card get:
+- Di Agent Name.
+- One **description of di general tasks** wey e dey complete.
+- One **list of specific skills** wit descriptions to help other agents (or even human users) understand when and why dem go wan call dat agent.
+- Di **current Endpoint URL** of di agent
+- Di **version** and **capabilities** of di agent, like streaming responses and push notifications.
 
 #### Agent Executor
 
-Agent Executor dey responsible for **passing the context of the user's chat to the remote agent**. The remote agent need am to understand the task wey e need complete. For A2A server, agent dey use im own Large Language Model (LLM) to understand incoming requests and do tasks with im own internal tools.
+Agent Executor na im responsibility to **pass di user chat context go di remote agent**, di remote agent need dis one to understand di task wey e suppose complete. For A2A server, agent dey use im own Large Language Model (LLM) to understand incoming requests and do tasks wit im own internal tools.
 
 #### Artifact
 
-Once remote agent don complete the task wey person ask am to do, e go create artifact from the work wey e do.  Artifact **get the result of the agent's work**, **description of wetin e complete**, and the **text context** wey dem send through the protocol. After dem send the artifact, dem go close the connection with the remote agent until dem need am again.
+Once remote agent don complete di task wey dem request, e go create di result of im work as artifact. Artifact **get di result of wetin di agent do**, one **description of wetin e complete**, and di **text context** wey dem send through di protocol. After dem don send di artifact, dem go close di connection wit di remote agent until dem need am again.
 
 #### Event Queue
 
-Dem dey use dis component to **handle updates and pass messages**. E dey especially important for production agentic systems to stop the connection between agents from closing before dem complete task, especially when e fit take long time to complete am.
+Dem dey use dis part to **handle updates and pass messages**. E dey important well-well for production agentic systems so dem no go close connection between agents before dem complete task, especially when task fit take long time to complete.
 
 ### Benefits of A2A
 
-• **Better Collaboration**: E dey allow agents from different vendors and platforms to interact, share context, and work together, so dem fit automate things easily across systems wey before no dey connect.
+• **Better Collaboration**: E dey allow agents from different vendors and platforms to interact, share context, and work together, so dem fit automate things smoothly across systems wey no dey connected before.
 
-• **Flexibility to Choose Model**: Each A2A agent fit decide which LLM e go use to handle im requests. Dis one dey allow dem choose model wey don optimize or fine-tune for each agent, unlike one LLM connection for some MCP situations.
+• **Flexibility to Choose Model**: Each A2A agent fit decide which LLM e go use to handle im requests, so each agent fit get model wey dem don optimize or fine-tune for am. Dis one different from one LLM connection for some MCP situations.
 
-• **Authentication Weh Don Already Dey Inside**: Authentication dey inside the A2A protocol itself, and e dey provide strong security framework for how agents dey interact.
+• **Authentication Wey Dey Inside**: Authentication dey inside A2A protocol itself, wey dey provide strong security framework for how agents dey interact.
 
 ### A2A Example
 
 ![A2A Diagram](../../../translated_images/pcm/A2A-Diagram.8666928d648acc26.webp)
 
-Make we add more details to our travel booking example, but dis time make we use A2A.
+Make we add more details to our travel booking example, but dis time we go use A2A.
 
-1. **User Request to Multi-Agent**: User dey interact with "Travel Agent" A2A client/agent, maybe by saying, "Abeg book complete trip to Honolulu for next week, including flights, hotel, and rental car".
+1. **User Request to More Than One Agent**: User dey interact wit "Travel Agent" A2A client/agent, maybe by saying, "Abeg book full trip go Honolulu for next week, including flights, hotel, and rental car."
 
-2. **Travel Agent Dey Organize the Work**: Travel Agent receive dis complex request. E use im LLM to think about the task and decide say e need interact with other agents wey sabi special things.
+2. **Travel Agent Dey Arrange Am**: Travel Agent receive dis complex request. E use im LLM think through di task and decide say e need interact wit other agents wey sabi specific things.
 
-3. **Communication Between Agents**: Travel Agent come use A2A protocol to connect to other agents, like "Airline Agent," "Hotel Agent," and "Car Rental Agent" wey different companies create.
+3. **Communication Between Agents**: Travel Agent come use A2A protocol connect to downstream agents, like "Airline Agent," "Hotel Agent," and "Car Rental Agent," wey different companies create.
 
-4. **Give Agents Tasks to Do**: Travel Agent send specific tasks to these agents wey sabi special things (for example, "Find flights to Honolulu," "Book hotel," "Rent car"). Each of these agents, as dem dey use their own LLMs and their own tools (wey fit even be MCP servers themselves), dey do their own part of the booking.
+4. **Agents Dey Do Di Tasks Dem Assign Dem**: Travel Agent dey send specific tasks go these agents wey sabi dem (for example, "Find flights to Honolulu," "Book a hotel," "Rent a car"). Each of these agents wey sabi specific things dey run dia own LLMs and dey use dia own tools (wey fit even be MCP servers demself), to do dia own part of di booking.
 
-5. **One Full Reply**: Once all the other agents don complete their tasks, Travel Agent gather the results (flight details, hotel confirmation, car rental booking) and send full chat-style reply back to the user.
+5. **Put All Answers Together**: Once all downstream agents don complete dia tasks, Travel Agent dey gather di results (flight details, hotel confirmation, car rental booking) and send complete answer wey look like chat back to di user.
 
 ## Natural Language Web (NLWeb)
 
-For long time, websites na the main way wey users dey use to access information and data across the internet.
+For long time, websites don be di main way wey users dey use to access information and data across di internet.
 
-Make we look the different components of NLWeb, the benefits of NLWeb and one example of how our NLWeb dey work by checking our travel application.
+Make we look di different parts of NLWeb, di benefits of NLWeb and one example of how our NLWeb dey work by looking at our travel application.
 
-### Components of NLWeb
+### Parts of NLWeb
 
-- **NLWeb Application (Core Service Code)**: Na the system wey dey process questions wey people ask with natural language. E dey connect the different parts of the platform to create replies. You fit think of am as the **engine wey dey power the natural language features** of website.
+- **NLWeb Application (Main Service Code)**: Di system wey dey process questions for natural language. E dey connect di different parts of di platform to create answers. You fit think of am as di **engine wey dey power di natural language features** of website.
 
-- **NLWeb Protocol**: Na **basic set of rules for natural language interaction** with website. E dey send replies back in JSON format (wey dey often use Schema.org). The purpose na to create simple foundation for the “AI Web,” just as HTML make am possible to share documents online.
+- **NLWeb Protocol**: Dis na **basic set of rules for natural language interaction** wit website. E dey send answers back for JSON format (often using Schema.org). E dey provide simple foundation for di “AI Web,” just as HTML make am possible to share documents online.
 
-- **MCP Server (Model Context Protocol Endpoint)**: Every NLWeb setup dey also work as **MCP server**. Dis one mean say e fit **share tools (like “ask” method) and data** with other AI systems. For real life, dis one dey make website content and abilities useful to AI agents, so the website fit become part of the bigger “agent ecosystem.”
+- **MCP Server (Model Context Protocol Endpoint)**: Each NLWeb setup dey also work as **MCP server**. Dis mean say e fit **share tools (like “ask” method) and data** wit other AI systems. For real use, dis one dey make website content and abilities usable by AI agents, so di site fit become part of di wider “agent ecosystem.”
 
-- **Embedding Models**: Dem dey use these models to **change website content to number-based representations wey dem dey call vectors** (embeddings). These vectors dey hold meaning for way wey computers fit compare and search. Dem dey store dem for special database, and users fit choose which embedding model dem wan use.
+- **Embedding Models**: Dem dey use these models to **change website content into number-based representations wey dem call vectors** (embeddings). These vectors capture meaning in a way wey computers fit compare and search. Dem dey store dem for special database, and users fit choose which embedding model dem wan use.
 
-- **Vector Database (Retrieval Mechanism)**: Dis database **dey store the embeddings of the website content**. When person ask question, NLWeb check the vector database to quickly find the information wey relate pass. E dey provide quick list of possible answers, arranged by how similar dem be. NLWeb dey work with different vector storage systems like Qdrant, Snowflake, Milvus, Azure AI Search, and Elasticsearch.
+- **Vector Database (Retrieval Mechanism)**: Dis database **dey store di embeddings of website content**. When person ask question, NLWeb dey check di vector database to quickly find di information wey relate pass. E dey provide quick list of possible answers, arrange dem by how similar dem be. NLWeb dey work wit different vector storage systems like Qdrant, Snowflake, Milvus, Azure AI Search, and Elasticsearch.
 
 ### NLWeb Example
 
 ![NLWeb](../../../translated_images/pcm/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Make we look our travel booking website again, but dis time, make NLWeb dey power am.
+Make we look our travel booking website again, but dis time, NLWeb dey power am.
 
-1. **Put Data Inside**: The travel website's product lists wey don already dey there (for example, flight lists, hotel descriptions, tour packages) dey use Schema.org format or dem load am through RSS feeds. NLWeb's tools dey bring in dis organized data, create embeddings, and store dem for local or remote vector database.
+1. **Put Data Inside**: Di travel website existing product catalogs (for example, flight listings, hotel descriptions, tour packages) dem dey format wit Schema.org or load dem through RSS feeds. NLWeb tools dey collect dis organized data, create embeddings, and store dem for local or remote vector database.
 
-2. **Natural Language Question (Human)**: User visit the website and, instead of moving through menus, type inside chat interface: "Find family-friendly hotel in Honolulu with swimming pool for next week".
+2. **Natural Language Question (Human)**: User visit di website and, instead of moving through menus, type dis for chat interface: "Find me family-friendly hotel for Honolulu wey get swimming pool for next week."
 
-3. **NLWeb Dey Process Am**: NLWeb application receive dis question. E send the question to LLM to understand am and at the same time search im vector database for hotel listings wey fit relate.
+3. **NLWeb Processing**: NLWeb application receive dis question. E send di question go LLM to understand am, and at di same time e search im vector database for hotel listings wey fit match.
 
-4. **Correct Results**: LLM dey help understand the search results from the database, find the best matches based on "family-friendly," "pool," and "Honolulu" criteria, and then put the answer in natural language. The important thing be say the reply dey refer to real hotels wey dey the website's catalog, so e no go make up information.
+4. **Correct Results**: LLM dey help understand di search results from di database, find di best ones based on "family-friendly," "pool," and "Honolulu" criteria, then format natural language answer. Di important thing be say, di answer dey talk about real hotels from di website catalog, so e no go make up information.
 
-5. **AI Agent Interaction**: Because NLWeb dey work as MCP server, outside AI travel agent fit also connect to this website's NLWeb instance. The AI agent fit then use the `ask` MCP method to ask the website directly: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. The NLWeb instance go process am, use im restaurant information database (if dem don load am), and return organized JSON reply.
+5. **AI Agent Interaction**: Because NLWeb dey work as MCP server, external AI travel agent fit also connect to di NLWeb instance of dis website. Di AI agent fit then use di `ask` MCP method to ask di website directly: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Di NLWeb instance go process dis request, using im database of restaurant information (if dem don load am), and return organized JSON response.
 
 ### You Get More Questions About MCP/A2A/NLWeb?
 
-Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, join office hours and get answers to your AI Agents questions.
+Join di [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, join office hours and get answers to your AI Agents questions.
 
 ## Resources
 
 - [MCP for Beginners](https://aka.ms/mcp-for-beginners)  
-- [MCP tools wey Agent Framework dey use](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
-- [Move go MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [Agent Framework MCP tools](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Migrate go MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
 - [NLWeb Repo](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
-## Lesson Wey Come Before
+## Lesson wey come before
 
 [AI Agents wey dey Production](../10-ai-agents-production/README.md)
 
-## Lesson Wey Follow
+## Lesson wey follow
 
-[Context Engineering wey AI Agents Need](../12-context-engineering/README.md)
+[Context Engineering for AI Agents](../12-context-engineering/README.md)
 
 ---
 

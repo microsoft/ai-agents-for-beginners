@@ -2,32 +2,32 @@
 name: azure-openai-to-responses
 license: MIT
 ---
-# Pythoni rakenduste migreerimine Azure OpenAI Chat Completions-ist Responses API-le
+# Migreeri Pythoni rakendused Azure OpenAI Chat Completionsilt Responses API-le
 
-> **AUTORITEETNE JUHEND — JÄLGI TÄPSELT**
+> **AUTORITEETSED JUHISED — JÄRGI TÄPSELT**
 >
-> See oskus migreerib Pythoni koodibaasid, mis kasutavad Azure OpenAI Chat Completions-i,
-> ühtsesse Responses API-sse. Järgi neid juhiseid täpselt.
-> Ära improviseeri parameetrite sobitamist ega leiuta API-kujusid.
+> See oskus migreerib Pythoni koodibaase, mis kasutavad Azure OpenAI Chat Completionsi
+> ühtsele Responses API-le. Järgi neid juhiseid täpselt.
+> Ära improviseeri parameetrite vastendamisel ega mõtle välja API kuju.
 
 ---
 
-## Tõuked
+## Käivitajad
 
 Aktiveeri see oskus, kui kasutaja soovib:
-- Migreerida Python-rakendust Azure OpenAI Chat Completions-ist Responses API-le
-- Uuendada Python OpenAI SDK kasutust uusimale API kujule Azure OpenAI vastu
-- Valmistada Python-koodi ette GPT-5 või uuemate mudelite jaoks, mis vajavad Responses Azure’is
-- Lülituda `AzureOpenAI`/`AsyncAzureOpenAI` kliendilt standardsele `OpenAI`/`AsyncOpenAI` kliendile v1 endpoint’iga
-- Parandada aegunud hoiatusi, mis on seotud `AzureOpenAI` konstruktori või `api_version`-iga
+- Migreerida Pythoni rakenduse Azure OpenAI Chat Completionsilt Responses API-le
+- Uuendada Pythoni OpenAI SDK kasutust uusima API kujuga Azure OpenAI jaoks
+- Valmistada Pythoni kood ette GPT-5 või uuemate mudelite jaoks, mis nõuavad Azure'is Responses API-t
+- Vahetada välja `AzureOpenAI`/`AsyncAzureOpenAI` tavalise `OpenAI`/`AsyncOpenAI` kliendi vastu, kasutades v1 lõpp-punkti
+- Parandada aegumise hoiatusi, mis on seotud `AzureOpenAI` konstruktorite või `api_version`
 
 ---
 
-## ⚠️ Mudeli ühilduvus — KONTROLLI ENNE
+## ⚠️ Mudelite ühilduvus — KONTROLLI ESMALT
 
-> **Enne migreerimist veendu, et sinu Azure OpenAI juurutus toetab Responses API-d.**
+> **Enne migreerimist kontrolli, kas sinu Azure OpenAI juurutus toetab Responses API-t.**
 
-### 1. Tee kiire test (kõige kiirem)
+### 1. Testi juurutust kiirelt (kiireim)
 
 ```python
 import os
@@ -50,77 +50,77 @@ except Exception as e:
     print(f"❌ Deployment does NOT support Responses API: {e}")
 ```
 
-> **Märkus**: Azure OpenAI-s on `max_output_tokens` vähim väärtus **16**. Väärtused alla 16 annavad 400 vea. Kasuta suitsutestide jaoks 50+ väärtust.
+> **Märkus**: `max_output_tokens` on Azure OpenAI-s vähemalt väärtusega **16** Alla 16 väärtused annavad 400 vea. Kiirtestide jaoks kasuta vähemalt 50 väärtust.
 
-Kui see tagastab 404, siis juurutuse mudel ei toeta Responses veel — vaata allpool viidet või juuruta uuesti toetatud mudeliga.
+Kui tagastatakse 404, ei toeta juurutuse mudel veel Responses API-t — vaata allolevat viidet või juuruta toetatud mudel uuesti.
 
-### 2. Kontrolli piirkonnas saadaolevaid mudeleid (soovitatav)
+### 2. Kontrolli sinu piirkonnas saadaolevaid mudeleid (soovitatav)
 
-Käivita sisseehitatud mudeli ühilduvuse tööriist, et näha, mis on saadaval vastava piirkonna Responses API toe osas:
+Käivita sisseehitatud mudelite ühilduvustööriist, et näha, millised mudelid toetavad Responses API-t sinu konkreetses piirkonnas:
 
 ```bash
 python migrate.py models --subscription YOUR_SUB_ID --location YOUR_REGION
 ```
 
-See päring küsib Azure ARM-i otse ja kuvab ühilduvusmatriisi — millised mudelid toetavad Responses, struktureeritud väljundit, tööriistu jms. Kasuta `--filter gpt-5.1,gpt-5.2`, et tulemusi kitsendada või `--json` skriptimiseks.
+See pärib Azure ARM-ilt reaalajas andmeid ja kuvab ühilduvusmaatriksi — millised mudelid toetavad Responses API-t, struktureeritud väljundit, tööriistu jne. Kasuta `--filter gpt-5.1,gpt-5.2` tulemuste kitsendamiseks või `--json` skriptimiseks.
 
-### 3. Täielik mudelitugi viide
+### 3. Mudelite täielik toeviide
 
-- **Otsepäring**: `python migrate.py models` (vt ülal — piirkonnapõhine, alati ajakohane)
-- **Sirvi saadavust**: [Mudelite kokkuvõtte tabel ja piirkonna saadavus](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
-- **Kiirkäivitus & juhised**: **https://aka.ms/openai/start**
+- **Reaalajas päring**: `python migrate.py models` (vt ülal — piirkonnapõhine ja alati ajakohane)
+- **Sirvi saadavust**: [Mudelite kokkuvõtlik tabel ja saadavus piirkonniti](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
+- **Kiirjuhend ja juhised**: **https://aka.ms/openai/start**
 
 ### ⚠️ Vanemate mudelite piirangud
 
-> **HOIATUS**: Vanemad mudelid (enne `gpt-4.1`) ei pruugi kõiki Responses API funktsioone täielikult toetada.
+> **HOIATUS**: Vanemad mudelid (need, mis on varasemad kui `gpt-4.1`) ei pruugi kõiki Responses API funktsioone täielikult toetada.
 >
-> Tuntud piirangud vanematel mudelitel:
-> - **`reasoning` parameeter**: Paljude mitte-loogikapõhiste mudelite puhul ei toetata. Migreeri `reasoning` ainult siis, kui see oli originaalkoodis juba olemas.
-> - **`seed` parameeter**: Responses API-s üldse mitte toetatud — eemalda kõikidest päringutest.
-> - **Struktureeritud väljund `text.format` kaudu**: Vanemad mudelid ei pruugi usaldusväärselt sundida `strict: true` JSON skeeme.
-> - **Tööriistade orkestreerimine**: GPT-5+ orkestrib tööriistakõnesid kui sisemist loogikat. Vanemad mudelid Responses API-s töötavad jätkuvalt, kuid ilma sügava integreerimiseta.
-> - **Temperatuuri piirangud**: Migreerides `gpt-5` peale, tuleb temperatuur jätta välja või seada väärtuseks `1`. Vanematel mudelitel sellist piirangut ei ole.
+> Teadaolevad piirangud vanemate mudelite puhul:
+> - **`reasoning` parameeter**: Paljud mittearutlevad mudelid seda ei toeta. Migreeri `reasoning` ainult juhul, kui see oli algses koodis juba olemas.
+> - **`seed` parameeter**: Responses API ei toeta seda üldse — eemalda see kõigist päringutest.
+> - **Struktureeritud väljund funktsiooniga `text.format`**: Vanemad mudelid ei pruugi `strict: true` JSON-skeeme usaldusväärselt jõustada.
+> - **Tööriistade orkestreerimine**: GPT-5+ orkestreerib tööriistakutseid sisemise arutluse osana. Vanemad Responses API-ga töötavad mudelid toimivad samuti, kuid neil puudub see sügav integratsioon.
+> - **Temperatuuri piirangud**: Migreerimisel mudelile `gpt-5`jäta temperatuur määramata või määra selle väärtuseks `1`. Vanematel mudelitel sellist piirangut pole.
 
-### O-seeria loogikamudelid (o1, o3-mini, o3, o4-mini)
+### O-seeria arutlusmudelid (o1, o3-mini, o3, o4-mini)
 
-O-seeria mudelitel on spetsiifilised parameetrite piirangud. Migreerides rakendusi, mis kasutavad o-seeria mudeleid:
+O-seeria mudelitel on parameetritele omased piirangud. O-seeria mudeleid kasutavate rakenduste migreerimisel:
 
-- **`temperature`**: Peab olema `1` (või ära jätetud). O-seeria mudelid ei aktsepteeri teisi väärtusi.
-- **`max_completion_tokens` → `max_output_tokens`**: Rakendused, mis kasutavad Azure-spetsiifilist `max_completion_tokens` tuleb üle viia `max_output_tokens` kasutamiseks. Seadista kõrged väärtused (4096+), sest loogikatokendid arvestatakse limiidi sees.
-- **`reasoning_effort`**: Kui rakendus kasutab `reasoning_effort` (low/medium/high), siis säilita see — Responses API toetab seda o-seeria mudelite puhul.
-- **Streaming käitumine**: O-seeria mudelid võivad koondada väljundit kuni loogika lõpuni, enne kui teksti delta sündmusi väljastavad. Streaming töötab endiselt, kuid esimene `response.output_text.delta` võib saabuda hiljem kui GPT mudelite puhul.
-- **`top_p`**: O-seeria mudelitel pole toetust — eemalda, kui esineb.
-- **Tööriistade kasutus**: O-seeria mudelid toetavad tööriistu Response API kaudu samamoodi nagu GPT mudelid, kuid tööriistade kõne orkestreerimise kvaliteet varieerub mudelite lõikes.
+- **`temperature`**: Peab olema `1` (või määramata). O-seeria mudelid muid väärtusi ei aktsepteeri.
+- **`max_completion_tokens` → `max_output_tokens`**: Azure'ile omast `max_completion_tokens` kasutavad rakendused peavad vahetama selle `max_output_tokens`vastu. Määra suured väärtused, (4096+) sest arutlustokenid arvestatakse limiidi sisse.
+- **`reasoning_effort`**: Kui rakendus kasutab `reasoning_effort` (madalat/keskmist/kõrget)väärtust, jäta see nii — Responses API toetab seda parameetrit O-seeria mudelite puhul.
+- **Voogedastuse käitumine**: O-seeria mudelid võivad väljundit puhverdada, kuni arutlus on lõpetatud, enne kui väljastavad teksti delta-sündmusi. Voogedastus töötab endiselt, kuid esimene `response.output_text.delta` võib saabuda hiljem kui GPT-mudelite puhul.
+- **`top_p`**: O-seeria mudelid seda ei toeta — eemalda see, kui see on olemas.
+- **Tööriistade kasutamine**: O-seeria mudelid toetavad tööriistu Responses API kaudu samamoodi nagu GPT-mudelid, kuid tööriistakutsete orkestreerimise kvaliteet on mudeliti erinev.
 
-**Tegevus — ennetav mudelinõuanne**: Skaneerimise faasis kontrolli, millist mudelit rakendus kasutab (juurutuse nimed, keskkonnamuutujad, konfiguratsioon). Kui mudel on vanem kui `gpt-4.1` (st mitte gpt-4.1+), anna kasutajale teada:
-- Migreerimine töötab nende olemasoleval mudelil põhiteksti, chati, voogedastuse ja tööriistade puhul.
-- Uuemad mudelid (`gpt-5.1`, `gpt-5.2`) pakuvad paremat tööriistade orkestreerimist, struktureeritud väljundi jõustamist, loogikat ja piirkondadevahelist saadavust.
-- Võiksid kaaluda juurutuse uuendamist, kui valmis ollakse — see ei blokeeri migreerimist.
+**Tegevus — anna mudeli kohta ennetavalt nõu**: Kontrolli skannimise käigus, millist mudelit rakendus kasutab (juurutuste nimed, keskkonnamuutujad, konfiguratsioon). Kui mudel on vanem kui `gpt-4.1` (mitte gpt-4.1 või uuem), teavita kasutajat ennetavalt:
+- Migreerimine toimib praeguse mudeliga tavateksti, vestluse, voogedastuse ja tööriistade puhul.
+- Uuemad mudelid (`gpt-5.1`, `gpt-5.2`) pakuvad paremat tööriistade orkestreerimist, struktureeritud väljundi jõustamist, arutlusvõimet ja kättesaadavust eri piirkondades.
+- Kasutaja võiks kaaluda juurutuse uuendamist, kui selleks on sobiv aeg — see ei takista migreerimist.
 
-Ära takista ega keela migreerimist mudeliversiooni alusel. Nõuanne on informatiivne.
+Ära takista ega keeldu migreerimisest mudeli versiooni põhjal. See teavitus on üksnes informatiivne.
 
-### GitHub Models ei toeta Responses API-d
+### GitHub Models EI toeta Responses API-t
 
-> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) ei toeta Responses API-d.**
+> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) ei toeta Responses API-t.**
 
-Kui koodibaasis on GitHub Models koodirada (otsi `base_url`, mis osutab `models.github.ai` või `models.inference.ai.azure.com` peale), **eemalda see täielikult** migreerimise ajal. Responses API nõuab Azure OpenAI, OpenAI või ühilduvat lokaalset endpoint’i (nt Ollama Responses toe korral).
+Kui koodibaasis on GitHub Modelsi koodirada (otsi `base_url` viitavat `models.github.ai` või `models.inference.ai.azure.com`), **eemalda see migreerimise käigus täielikult** Responses API nõuab Azure OpenAI-t, OpenAI-t või ühilduvat kohalikku lõpp-punkti (nt Ollama, mis toetab Responses API-t).
 
-Tegevus skaneerimise ajal:
-- Märgi kõik GitHub Models koodirajad eemaldamiseks.
+Skannimise käigus:
+- Märgi eemaldamiseks kõik GitHub Modelsi koodirajad.
 
 ---
 
-## Raamistiku migreerimine
+## Raamistike migreerimine
 
-Paljud rakendused kasutavad OpenAI peal kõrgema taseme raamistikke. Migreerides neid, muutub ka raamistiku enda API, mitte ainult OpenAI-põhised päringud.
+Paljud rakendused kasutavad OpenAI peal kõrgema taseme raamistikke. Nende migreerimisel muutub raamistiku enda API, mitte ainult aluseks olevad OpenAI kutsed.
 
 ### Microsoft Agent Framework (MAF)
 
-**Kontrolli esmalt oma MAF versiooni** — migreerimine sõltub sellest, kas oled MAF 1.0.0+ või varasema 1.0.0 beta/rc versiooniga.
+**Kontrolli esmalt oma MAF-i versiooni** — migreerimine sõltub sellest, kas kasutusel on MAF 1.0.0+ või varasem 1.0.0 beetaversioon/või väljalaskekandidaat.
 
 #### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-`OpenAIChatClient` **kasutab juba Responses API-d** — migreerimine pole vajalik. Kui kood kasutab vananenud `OpenAIChatCompletionClient` (kasutab `chat.completions.create`), asenda see `OpenAIChatClient`-iga.
+`OpenAIChatClient` **kasutab juba Responses API-t** — migreerimine pole vajalik. Kui koodibaas kasutab pärandvarianti `OpenAIChatCompletionClient` (mis kasutab `chat.completions.create`), asenda see variandiga `OpenAIChatClient`.
 
 | Enne | Pärast |
 |--------|-------|
@@ -129,76 +129,76 @@ Paljud rakendused kasutavad OpenAI peal kõrgema taseme raamistikke. Migreerides
 
 Versiooni kontrollimiseks: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-#### MAF enne 1.0.0 (beta/rc versioonid)
+#### MAF enne versiooni 1.0.0 (beeta-/ja väljalaskekandidaadi versioonides)
 
-Enne 1.0.0 MAF-is kasutas `OpenAIChatClient` Chat Completions-it. Uuenda `agent-framework-openai>=1.0.0`-le, kus `OpenAIChatClient` kasutab vaikimisi Responses API-d.
+kasutas MAF enne versiooni 1.0.0 `OpenAIChatClient` Chat Completionsi. Uuenda versioonile `agent-framework-openai>=1.0.0` kus `OpenAIChatClient` kasutab vaikimisi Responses API-t.
 
 Muid muudatusi pole vaja — `Agent` ja tööriistade API-d jäävad samaks.
 
 ### LangChain (`langchain-openai`)
 
-Lisa `use_responses_api=True` `ChatOpenAI()` konstruktori parameetrite hulka. Uuenda ka vastuse kasutamine `.content` asemel `.text`.
+Lisa `use_responses_api=True` -sse `ChatOpenAI()`. Uuenda ka vastuse lugemist alates `.content` kuni `.text`.
 
 | Enne | Pärast |
 |--------|-------|
 | `ChatOpenAI(model=..., base_url=..., api_key=...)` | `ChatOpenAI(model=..., base_url=..., api_key=..., use_responses_api=True)` |
 | `result['messages'][-1].content` | `result['messages'][-1].text` |
 
-Täielike enne/pärast koodinäidete jaoks vt [cheat-sheet.md](./references/cheat-sheet.md).
+Täielikke enne ja pärast koodinäiteid/vaata failist [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Frontendi migreerimise juhised
+## Juhised kasutajaliidese migreerimiseks
 
-> **Responses API on serveripoolne teema.** Migreeri oma Python backend; frontendi HTTP leping peaks jääma muutumatuks, välja arvatud juhul, kui backend on lihtsalt õhuke läbipääs — sel juhul kaalu Responses päringu kuju kasutamist, et tõlkekihist vabaneda. Kui frontend kutsub OpenAI otse kliendipoolse võtmega, vii need kõned backend’i.
+> **Responses API puudutab serveripoolset osa.** Migreeri Pythoni tagarakendus; kasutajaliidese HTTP-leping peaks jääma muutumatuks, välja arvatud juhul, kui tagarakendus on pelgalt vahendaja — sel juhul kaalu Responses API päringu kuju kasutuselevõttu, et eemaldada tõlkekiht. Kui kasutajaliides kutsub OpenAI-t otse kliendipoolse võtmega, vii need kutsed esmalt tagarakendusse.
 
-### `@microsoft/ai-chat-protocol` aegumine
+### `@microsoft/ai-chat-protocol` aegumisega seotud
 
-`@microsoft/ai-chat-protocol` npm pakett on aegunud ja tuleks asendada [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream) paketiga. Kui kohtad seda frontendis:
+Pakett `@microsoft/ai-chat-protocol` npm on aegunud ja see tuleks asendada paketiga [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Kui kohtad seda kasutajaliideses:
 
-1. Asenda CDN skripti silt:
+1. Asenda CDN-i skriptisilt:
    ```html
    <!-- Before -->
    <script src="https://cdn.jsdelivr.net/npm/@microsoft/ai-chat-protocol@.../dist/iife/index.js"></script>
    <!-- After -->
    <script src="https://cdn.jsdelivr.net/npm/ndjson-readablestream@1.0.7/dist/ndjson-readablestream.umd.js"></script>
    ```
-2. Eemalda `AIChatProtocolClient` loomine (`new ChatProtocol.AIChatProtocolClient("/chat")`).
-3. Asenda `client.getStreamedCompletion(messages)` otsese `fetch()` kõnega backend’i voogedastus endpoint’ile.
-4. Asenda `for await (const response of result)` tsükkel `for await (const chunk of readNDJSONStream(response.body))` tsükliga.
-5. Uuenda omaduste ligipääsu `response.delta.content` / `response.error` → `chunk.delta.content` / `chunk.error`.
+2. Eemalda `AIChatProtocolClient` instantsimine (`new ChatProtocol.AIChatProtocolClient("/chat")`).
+3. Asenda `client.getStreamedCompletion(messages)` otse `fetch()` kutsega tagarakenduse voogedastuse lõpp-punktile.
+4. Asenda `for await (const response of result)` funktsiooniga `for await (const chunk of readNDJSONStream(response.body))`.
+5. Uuenda atribuudi lugemine alates `response.delta.content` / `response.error` kuni `chunk.delta.content` / `chunk.error`.
 
 ---
 
 ## Eesmärgid
 
-- Loetle kõik Pythoni kõnekohad, mis kasutavad Chat Completions või vananenud Completions-i Azure OpenAI vastu.
-- Paku migreerimisplaani ja järjekorda Pythoni koodibaasi jaoks.
-- Rakenda turvalisi ja minimaalseid muudatusi Responses API-le üleminekuks.
-- Uuenda kutsujaid kasutama Responses väljundi skeemi; tagurpidi ühilduvuse abiühendid puuduvad.
-- Käivita testid/lintimine; paranda kergeid rikkeid, mis migreerimisest tekkisid.
-- Valmista väiksed, ülevaadatavad muudatuste kogumid ja anna lõplik kokkuvõte erinevustega (ära commiti).
+- Loetle kõik Pythoni koodikohad, mis kasutavad Azure OpenAI puhul Chat Completionsi või pärandfunktsiooni Completions.
+- Paku välja Pythoni koodibaasi migreerimisplaan ja tööde järjekord.
+- Tee turvalised ja minimaalsed muudatused, et minna üle Responses API-le.
+- Uuenda kutsujaid, et nad kasutaksid Responses väljundskeemi; tagasiühilduvuse ümbriskihte ei lisata.
+- Käivita testid/ja linterid; paranda migreerimise käigus tekkinud lihtsad rikked.
+- Valmista ette väikesed, hõlpsasti ülevaadatavad muudatuste kogumid ja esita lõpus kokkuvõte koos diffidega (ära tee commit'i).
 
 ---
 
-## Kaitsemeetmed
+## Kaitsepiirded
 
-- Muuda ainult faile git töökohas sees. Ära kirjuta väljaspool.
-- Ära säilita tagurpidi ühilduvuse sileerimisi; migreeri kood uuele API kujule.
-- Ära jäta maha lõpueide kommentaare ega varukoopiafaile.
-- Säilita voogedastuse semantika, kui see oli varem kasutusel; muidu kasuta mitte-voogedastust.
-- Küsi heakskiitu enne käskude või võrgukõnede käivitamist, kui olete heakskiitmise režiimis.
-- Ära käivita `git add`/`git commit`/`git push`; tee ainult töölaua muutusi.
+- Muuda ainult faile git-tööruumis. Ära kirjuta kunagi sellest väljapoole.
+- Ära säilita tagasiühilduvuse ühilduvuskihte; vii kood üle uuele API kujule.
+- Ära jäta maha tühje/ülemineku kommentaare ega varukoopiafaile.
+- Säilita senine voogedastuse semantika, kui seda varem kasutati; vastasel juhul kasuta voogedastuseta režiimi.
+- Küsi enne käskude käivitamist või võrgupäringute tegemist heakskiitu, kui heakskiidurežiim on sisse lülitatud.
+- Ära käivita `git add`/`git commit`/`git push`; tee muudatusi ainult tööpuus.
 
 ---
 
-## Samm 0: Azure OpenAI kliendi migreerimine (eeldus)
+## 0. samm: Azure OpenAI kliendi migreerimine (Eeltingimus)
 
-Kui koodibaas kasutab `AzureOpenAI` või `AsyncAzureOpenAI` konstruktoreid, migreeri esmalt standardsetele `OpenAI` / `AsyncOpenAI` konstruktoritele. Azure-spetsiifilised konstruktorid on `openai>=1.108.1` versioonis aegunud.
+Kui koodibaas kasutab `AzureOpenAI` või `AsyncAzureOpenAI` konstruktoreid, vii need esmalt üle tavalistele `OpenAI` / `AsyncOpenAI` konstruktoritele. Azure'i-spetsiifilised konstruktorid on aegunud alates `openai>=1.108.1`.
 
-### Miks v1 API tee?
+### Miks kasutada v1 API rada?
 
-Uus `/openai/v1` endpoint kasutab standardset `OpenAI()` klienti `AzureOpenAI()` asemel, ei nõua `api_version` parameetrit ja töötab nii OpenAI kui Azure OpenAI keskkondades identse käitumisega. Sama kliendikood on tulevikukindel — versioonihaldust pole vaja.
+Uus `/openai/v1` lõpp-punkt kasutab tavalist `OpenAI()` klienti, mitte `AzureOpenAI()`ega nõua `api_version` parameetrit; see töötab OpenAI ja Azure OpenAI puhul ühtemoodi. Sama kliendikood on tulevikukindel — versioone pole vaja hallata.
 
 ### Peamised muudatused
 
@@ -208,218 +208,217 @@ Uus `/openai/v1` endpoint kasutab standardset `OpenAI()` klienti `AzureOpenAI()`
 | `AsyncAzureOpenAI` | `AsyncOpenAI` |
 | `azure_endpoint` | `base_url` |
 | `azure_ad_token_provider` | `api_key` |
-| `api_version=...` | Kogu ulatuses eemaldada |
+| `api_version=...` | Eemalda täielikult |
 
-### Puhastamise kontrollnimekiri
+### Puhastamise kontroll-loend
 
-- Eemalda kliendi konstruktorist `api_version` argument.
-- Eemalda `.env` failist, rakenduse seadistustest ja Bicep/infra failidest `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` keskkonnamuutujad.
-- Nimeta `.env`, rakenduse seadistustes, Bicep/infra ja testimismeetodites `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` (tavapärane Azure Identity SDK konventsioon).
-- Kontrolli, et `openai>=1.108.1` oleks kirjas `requirements.txt` või `pyproject.toml`.
+- Eemalda `api_version` argument kliendi loomisel.
+- Eemalda `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` keskkonnamuutujad failidest `.env`, rakenduse sätetest ja Bicepi/taristufailidest.
+- Nimeta ümber `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` failis `.env`, rakenduse sätetes, Bicepi/taristus ja testandmetes (Azure Identity SDK tavapärase kokkuleppe järgi).
+- Veendu, et `openai>=1.108.1` failis `requirements.txt` või `pyproject.toml`.
 
-### Keskkonnamuutjate migreerimine
+### Keskkonnamuutujate migreerimine
 
 | Vana keskkonnamuutuja | Tegevus | Märkused |
 |-------------|--------|-------|
-| `AZURE_OPENAI_VERSION` | **Eemalda** | V1 endpoint’iga `api_version` pole vaja |
-| `AZURE_OPENAI_API_VERSION` | **Eemalda** | Sama mis üleval |
-| `AZURE_OPENAI_CLIENT_ID` | **Nimeta ümber** → `AZURE_CLIENT_ID` | Tavapärane Azure Identity SDK konventsioon `ManagedIdentityCredential(client_id=...)` kasutamiseks |
-| `AZURE_OPENAI_ENDPOINT` | **Säilita** | Endiselt vajalik `base_url` ehitamiseks |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Säilita** | Kasutatakse `model` parameetrina `responses.create` päringus |
-| `AZURE_OPENAI_API_KEY` | **Säilita** | Kasutatakse võtme põhise autentimise jaoks `api_key`-na |
+| `AZURE_OPENAI_VERSION` | **Eemalda** | Pole `api_version` v1 lõpp-punkti puhul vajalik |
+| `AZURE_OPENAI_API_VERSION` | **Eemalda** | Sama mis eespool |
+| `AZURE_OPENAI_CLIENT_ID` | **Nimeta ümber** → `AZURE_CLIENT_ID` | Azure Identity SDK tavapärane kokkulepe `ManagedIdentityCredential(client_id=...)` |
+| `AZURE_OPENAI_ENDPOINT` | **Jäta alles** | on endiselt vajalik `base_url` loomisel |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Jäta alles** | Kasutatakse kui `model` parameetrit funktsioonis `responses.create` |
+| `AZURE_OPENAI_API_KEY` | **Jäta alles** | Kasutatakse kui `api_key` võtmega autentimise jaoks |
 
-Näited kliendi seadistamiseks (sünkroonne, asünkroonne, EntraID, API võti, mitme üürniku tugi) vt [cheat-sheet.md](./references/cheat-sheet.md).
+Kliendi seadistamise koodinäiteid (sünkroonne, asünkroonne, EntraID, API-võti, mitme rentnikuga)vaata failist [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Samm 1: Legacy kõnekohad tuvastamine
+## 1. samm: tuvastage pärandkoodi kasutuskohad
 
-Käivita [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) skript, et leida kõik kõnekohad, mis vajavad migreerimist:
+Käivita [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) skript, et leida kõik migreerimist vajavad koodikohad:
 
 ```bash
 python skills/azure-openai-to-responses/scripts/detect_legacy.py .
 ```
 
-Või otsi need käsitsi — iga vaste on migreerimise sihtmärk:
+Või käivita need otsingud käsitsi — iga vaste on migreerimise sihtkoht:
 
 ```bash
-# Pärand API kõned (peab ümber kirjutama)
+# Legacy API calls (must rewrite)
 rg "chat\.completions\.create"
 rg "ChatCompletion\.create"
 rg "Completion\.create"
 
-# Aegunud Azure kliendi konstruktorid (peab asendama)
+# Deprecated Azure client constructors (must replace)
 rg "AzureOpenAI\("
 rg "AsyncAzureOpenAI\("
 
-# Vastuse kuju juurdepääsu mustrid (peab uuendama)
+# Response shape access patterns (must update)
 rg "choices\[0\]\.message\.content"
 rg "choices\[0\]\.delta\.content"
 rg "choices\[0\]\.message\.function_call"
 rg "choices\[0\]\.message\.tool_calls"
 
-# Tööriistade definitsioonid vanas pesastatud formaadis (peab lamedamaks tegema)
+# Tool definitions in old nested format (must flatten)
 rg '"function":\s*{\s*"name"'
 rg "pydantic_function_tool"
 
-# Tööriista tulemused vanas formaadis (peab teisendama function_call_output'iks)
+# Tool results in old format (must convert to function_call_output)
 rg '"role":\s*"tool"'
 rg '"tool_call_id"'
 
-# Aegunud parameetrid (peab eemaldama või ümber nimetama)
+# Deprecated parameters (must remove or rename)
 rg "response_format"
-rg "max_tokens\b"        # ümber nimetama max_output_tokens-ks
+rg "max_tokens\b"        # rename to max_output_tokens
 rg "['\"]seed['\"]"      # remove entirely
 
-# Aegunud keskkonnamuutujad (korista üles)
+# Deprecated env vars (clean up)
 rg "AZURE_OPENAI_API_VERSION|AZURE_OPENAI_VERSION"
-rg "AZURE_OPENAI_CLIENT_ID"  # peaks olema AZURE_CLIENT_ID
+rg "AZURE_OPENAI_CLIENT_ID"  # should be AZURE_CLIENT_ID
 
-# GitHub mudelite otsapunktid (peab eemaldama — Vastuste API ei toetata)
+# GitHub Models endpoints (must remove — Responses API not supported)
 rg "models\.github\.ai|models\.inference\.ai\.azure"
 
-# Raamistiku tasandi pärandmustid (peab uuendama)
-rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: asenda OpenAIChatClient'iga
-rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: vajab use_responses_api=True
+# Framework-level legacy patterns (must update)
+rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: replace with OpenAIChatClient
+rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: needs use_responses_api=True
 
-# Testimise infrastruktuur (peab uuendama)
+# Test infrastructure (must update)
 rg "ChatCompletionChunk|AsyncCompletions\.create" tests/
 rg "_azure_ad_token_provider" tests/
 rg "prompt_filter_results|content_filter_results" tests/
 rg "choices\[0\]" tests/
 
-# Sisu filtri vea keha juurdepääs (peab uuendama — struktuur muutunud)
+# Content filter error body access (must update — structure changed)
 rg 'innererror.*content_filter_result|error\.body\["innererror"\]'
-rg "content_filter_result\[" # vana ainsuse vorm — nüüd content_filter_results (mitmus) content_filters massiivi sees
+rg "content_filter_result\[" # old singular form — now content_filter_results (plural) inside content_filters array
 
-# Toored HTTP-kõned Chat Completions otsapunkti (peab uuendama URL-i)
+# Raw HTTP calls to Chat Completions endpoint (must update URL)
 rg "/openai/deployments/.*/chat/completions"
 rg "api-version="
 ```
 
-### Heuristika (tuvasta ja ümberehita)
+### Heuristikad (tuvasta ja kirjuta ümber)
 
-- **Chat Completions klient**: `client.chat.completions.create` → `client.responses.create(...)`.
-
-- **Azure kliendi konstruktorid**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
-- **Tööriistad**: teisenda funktsioonikõnete tööriistade definitsioonid süvitatud vormingust (`{"type": "function", "function": {"name": ...}}`) lamedasse Responses vormingusse (`{"type": "function", "name": ...}`); kasuta `tool_choice`; tagasta tööriista tulemused kui `{"type": "function_call_output", "call_id": ..., "output": ...}` üksused (mitte `{"role": "tool", ...}`).
-- **Tööriistakõnede ringkäigud**: kui mudel tagastab funktsioonikõnesid, lisa `response.output` üksused vestlusele (mitte käsitsi `{"role": "assistant", "tool_calls": [...]}` sõnastik), seejärel lisa iga tulemuse kohta `function_call_output` üksused.
-- **Mõned näited tööriistade kasutamisest**: kui vestlus sisaldab kõvasti kodeeritud tööriistakõnede näiteid, teisenda need `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` üksusteks. ID-d peavad algama `fc_`.
-- **`pydantic_function_tool()`**: see abimees genereerib endiselt vana süvitatud vormingut ja ei ole **ühilduv** `responses.create()`-ga. Asenda see käsitsi tehtud tööriistade definitsioonidega või lamedaks muutuva wrapperiga.
-- **Mitme sammuga**: säilita vestluse ajalugu rakenduses; edasta eelnevad sammud `input` üksustena.
-- **Vormindamine**: asenda Chati ülataseme `response_format` Responsesi `text.format`-iga. Kanoniline kuju: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
-- **Sisuüksused**: asenda Chati `content[].type: "text"` Responsesi `content[].type: "input_text"`-iga kasutaja/süsteemi pöörete puhul.
-- **Pildisisuüksused**: asenda Chati `content[].type: "image_url"` Responsesi `content[].type: "input_image"`-ga. Väli `image_url` muutub süvitatud objektist `{"url": "..."}` lamedaks stringiks. Vaata mälestuslehte enne/pärast näidete jaoks.
-- **Põhjendustöö (reasoning)**: **migreeri `reasoning` ainult kui see juba originaalkoodis eksisteerib**.
-- **Sisufiltri veakäsitlus**: vea keha struktuur muutus. Chat Completions kasutas `error.body["innererror"]["content_filter_result"]` (ainsus); Responses API kasutab `error.body["content_filters"][0]["content_filter_results"]` (mitmus, massiivi sees). Kood, mis kasutab `innererror` põhjustab `KeyError`. Kirjuta ümber uue tee kasutamiseks.
-- **Puhaste HTTP päringute kutsed**: kui rakendus kutsub Azure OpenAI REST API otse (kasutades `requests`, `httpx` jne.) ja URL on `/openai/deployments/{name}/chat/completions?api-version=...`, kirjuta see ümber kui `/openai/v1/responses`. Päringu keha muutub: `messages` → `input`, lisa `max_output_tokens` ja `store: false`, eemalda `api-version` päringus. Vastuse keha muutub: `choices[0].message.content` → `output[0].content[0].text` (märkus: `output_text` on SDK mugavusomadus, mis puudub puhases REST JSONis).
+- **Chat Completionsi klient**: `client.chat.completions.create` → `client.responses.create(...)`.
+- **Azure'i kliendi konstruktorid**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
+- **Tööriistad**: teisenda funktsioonikutsumise tööriistade määratlused pesastatud vormingust (`{"type": "function", "function": {"name": ...}}`) Responses API tasasesse vormingusse (`{"type": "function", "name": ...}`); kasuta `tool_choice`; tagasta tööriista tulemused kui `{"type": "function_call_output", "call_id": ..., "output": ...}` üksused (mitte `{"role": "tool", ...}`).
+- **Tööriistakutsete edasi-tagasi tsüklid**: kui mudel tagastab funktsioonikutsed, lisa `response.output` üksused vestlusele (mitte käsitsi `{"role": "assistant", "tool_calls": [...]}` sõnastik), seejärel lisa `function_call_output` üksused iga tulemuse jaoks.
+- **Väheste näidetega tööriistakutsed**: kui vestlus sisaldab kõvakodeeritud tööriistakutsete näiteid, teisenda need `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` üksusteks. ID-d peavad algama väärtusega `fc_`.
+- **`pydantic_function_tool()`**: see abifunktsioon loob endiselt vana pesastatud vormingu ega ole **ühilduv** paketiga `responses.create()`. Asenda käsitsi määratletud tööriistade või lamedaks teisendava ümbrisega.
+- **Mitme vooruga vestlus**: säilita rakenduses vestluse ajalugu; edasta varasemad voorud üksustena `input` .
+- **Vormindamine**: asenda Chat-i ülataseme `response_format` väljaga `text.format` Responses-is. Kanooniline kuju: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
+- **Sisuüksused**: asenda Chat `content[].type: "text"` Responses-iga `content[].type: "input_text"` kasutaja- ja/süsteemivoorude puhul.
+- **Pildi sisuüksused**: asenda Chat `content[].type: "image_url"` Responses-iga `content[].type: "input_image"`. Väli `image_url` muutub pesastatud objektist `{"url": "..."}` lamedaks stringiks. Vaata petulehelt enne/ja pärast näiteid.
+- **Arutluse pingutus**: **migreeri ainult `reasoning` kui see on algses koodis juba olemas**.
+- **Sisufiltri vea käsitlemine**: vea sisu struktuur muutus. Chat Completions kasutas `error.body["innererror"]["content_filter_result"]` (ainsust); Responses API kasutab `error.body["content_filters"][0]["content_filter_results"]` (mitmust massiivi sees). Kood, mis kasutab välja `innererror` tekitab vea `KeyError`. Muuda kood uue tee kasutamiseks.
+- **Toored HTTP-päringud**: kui rakendus kutsub Azure OpenAI REST API-t otse (näiteks `requests`, `httpx`, jne) kasutades `/openai/deployments/{name}/chat/completions?api-version=...`, kirjuta ümber, et kasutada `/openai/v1/responses`. Päringu sisu muutub: `messages` → `input`, lisa `max_output_tokens` ja `store: false`, eemalda `api-version` päringuparameeter. Vastuse sisu muutub: `choices[0].message.content` → `output[0].content[0].text` (märkus: `output_text` on SDK mugavusomadus, mida toore REST JSON-i puhul pole).
 
 ---
 
-## Samm 2: Rakenda migratsioon
+## 2. samm: rakenda migratsioon
 
-### Migratsiooni märkmed (Chat Completions → Responses)
+### Migratsioonimärkused (Chat Completions → Responses)
 
-- **Miks migreerida**: Responses on ühtne API tekstile, tööriistadele ja voogesitusele; Chat Completions on pärand. GPT-5 puhul on Responses vajalik parima jõudluse jaoks.
-- **HTTP**: Azure lõpp-punkt muutub `/openai/deployments/{name}/chat/completions`-lt `/openai/v1/responses`-le.
+- **Miks migreerida**: Responses on ühtne API teksti, tööriistade ja voogedastuse jaoks; Chat Completions on pärandlahendus. GPT-5 puhul on parima jõudluse saavutamiseks vajalik Responses.
+- **HTTP**: Azure'i lõpp-punkt muutub väärtusest `/openai/deployments/{name}/chat/completions` väärtuseks `/openai/v1/responses`.
 - **Väljad**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` jääb samaks.
-- **Vormindamine**: `response_format` → `text.format` sobiva objektiga.
-- **Sisuüksused**: asenda Chati `content[].type: "text"` Responsesi `content[].type: "input_text"`-ga süsteemi/kasutaja pöörete puhul.
-- **Pildisisuüksused**: asenda Chati `content[].type: "image_url"` Responsesi `content[].type: "input_image"`-ga. Lameda `image_url` väljaga `{"image_url": {"url": "..."}}` → `{"image_url": "..."}` (lihtne string — kas HTTPS URL või `data:image/...;base64,...` andmete URI).
+- **Vormindamine**: `response_format` → `text.format` korrektse objektiga.
+- **Sisuüksused**: Asenda Chat `content[].type: "text"` Responses-iga `content[].type: "input_text"` süsteemi- ja/kasutajavoorude puhul.
+- **Pildi sisuüksused**: Asenda Chat `content[].type: "image_url"` Responses-iga `content[].type: "input_image"`. Teisenda väli `image_url` pesastatud objektist `{"image_url": {"url": "..."}}` väärtuseks `{"image_url": "..."}` (lihttekststring — kas HTTPS-i URL või `data:image/...;base64,...` andme-URI).
 
-### Parameetrite võrdlustabel
+### Parameetrite vastenduse juhend
 
 | Chat Completions | Responses API |
 |-----------------|---------------|
 | `prompt` | `input` |
-| `messages` | `input` (üksuste Massiiv) |
+| `messages` | `input` (üksuste massiiv) |
 | `max_tokens` | `max_output_tokens` |
 | `response_format` | `text.format` (objekt) |
 | `temperature` | `temperature` (muutmata) |
 | `stop` | `stop` (muutmata) |
 | `frequency_penalty` | `frequency_penalty` (muutmata) |
 | `presence_penalty` | `presence_penalty` (muutmata) |
-| `tools` / funktsioonikõned | `tools` (muutmata) |
-| `seed` | **Eemalda** (ei toetata) |
-| `store` | `store` (määra `false`) |
+| `tools` / funktsioonikutsed | `tools` (muutmata) |
+| `seed` | **Eemalda** (pole toetatud) |
+| `store` | `store` (määratud väärtusele `false`) |
 | `content[].type: "text"` | `content[].type: "input_text"` |
 | `content[].type: "image_url"` | `content[].type: "input_image"` |
-| `"image_url": {"url": "..."}` | `"image_url": "..."` (lamed string) |
+| `"image_url": {"url": "..."}` | `"image_url": "..."` (lihttekststring) |
 
-Täielike enne/järel koodinäidete jaoks vaata [cheat-sheet.md](./references/cheat-sheet.md).
+Täielike enne-/ja pärast-koodi näidete jaoks vaata faili [cheat-sheet.md](./references/cheat-sheet.md).
 
-Testimise infrastruktuuri migratsiooniks (mockid, hetktõmmised, kinnitused) vaata [test-migration.md](./references/test-migration.md).
+Testitaristu migreerimise kohta (mockid, hetktõmmised, väited), vaata faili [test-migration.md](./references/test-migration.md).
 
-Tõrgete ja raskuste korral vaata [troubleshooting.md](./references/troubleshooting.md).
+Vigade ja probleemide tõrkeotsingu kohta vaata faili [troubleshooting.md](./references/troubleshooting.md).
 
 ---
 
 ## Andmete säilitamine ja olek
 
-- Sea kõigile Responses päringutele `store: false`.
-- Ära sõltu eelmiste sõnumite ID-dest ega serveris hoitavast kontekstist; hoia olek kliendipoolne ja minimiseer metaandmed.
+- Määra `store: false` kõigi Responses-päringute puhul.
+- Ära sõltu varasematest sõnumi-ID-dest ega serverisse salvestatud kontekstist; halda olekut kliendis ja vähenda metaandmete hulka.
 
 ---
 
-## Aktsepteerimise kriteeriumid
+## Vastuvõtukriteeriumid
 
-### Kooditasandi nõuded (kõik peavad olema läbitud)
+### Kooditaseme kontrollid (kõik peavad läbima)
 
-- [ ] Pole leitud vasteid `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` migreeritud failides.
-- [ ] Pole leitud vasteid `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — kõik konstruktorid kasutavad `OpenAI`/`AsyncOpenAI` v1 lõpp-punkti.
-- [ ] Pole leitud vasteid `rg "models\.github\.ai|models\.inference\.ai\.azure"` — GitHub mudelite kooditeed eemaldatud.
-- [ ] Pole leitud vasteid `rg "OpenAIChatCompletionClient"` — MAF 1.0.0+ kood kasutab `OpenAIChatClient` (kasutab Responses API). Enne 1.0.0 värskenda `agent-framework-openai>=1.0.0`-ks.
-- [ ] Kõik `ChatOpenAI(...)` kutseid sisaldavad `use_responses_api=True`.
-- [ ] Pole leitud vasteid `rg "choices\[0\]"` — kõik vastuse ligipääsud kasutavad `resp.output_text` või Responses väljundiskeemi.
-- [ ] Puudub ülataseme `response_format`; kogu struktureeritud väljund kasutab `text={"format": {...}}`.
-- [ ] `openai>=1.108.1` ja `azure-identity` on `requirements.txt` või `pyproject.toml` failides; sõltuvused uuesti paigaldatud.
-- [ ] Kõigil `responses.create` kutsedel on `store=False`.
-- [ ] Ei ole `api_version` kliendi konstrueerimisel; `AZURE_OPENAI_API_VERSION` eemaldatud keskkonnafailidest ja infrastruktuurist.
+- [ ] Tulemusteta otsing: `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` migreeritud failides.
+- [ ] Tulemusteta otsing: `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — kõik konstruktorid kasutavad `OpenAI`/`AsyncOpenAI` v1 lõpp-punktiga.
+- [ ] Tulemusteta otsing: `rg "models\.github\.ai|models\.inference\.ai\.azure"` — GitHub Modelsi kooditeed on eemaldatud.
+- [ ] Tulemusteta otsing: `rg "OpenAIChatCompletionClient"` — MAF 1.0.0+ kood kasutab `OpenAIChatClient` (mis kasutab Responses API-t). Enne versiooni 1.0.0 uuenda versioonile `agent-framework-openai>=1.0.0`.
+- [ ] Kõik `ChatOpenAI(...)` kutsed sisaldavad `use_responses_api=True`.
+- [ ] Tulemusteta otsing: `rg "choices\[0\]"` — kogu vastuse lugemine kasutab `resp.output_text` või Responses-i väljundiskeemi.
+- [ ] Ülatasemel pole `response_format` ; kogu struktureeritud väljund kasutab `text={"format": {...}}`.
+- [ ] `openai>=1.108.1` ja `azure-identity` väljas `requirements.txt` või `pyproject.toml`; sõltuvused on uuesti installitud.
+- [ ] `store=False` määratud iga `responses.create` kutse puhul.
+- [ ] Kliendi loomisel pole `api_version` ; eemaldatud keskkonnafailidest ja taristust. `AZURE_OPENAI_API_VERSION` eemaldatud
 
-### Testimise infrastruktuuri nõuded (kõik peavad läbi minema)
+### Testitaristu kontrollid (kõik peavad läbima)
 
-- [ ] Pole leitud vasteid `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
-- [ ] Pole leitud vasteid `rg "_azure_ad_token_provider" tests/` — veendumiseks uuendatud, et kontrollida `isinstance(client, AsyncOpenAI)` või `base_url`.
-- [ ] Pole leitud vasteid `rg "prompt_filter_results|content_filter_results" tests/` — Azure spetsiifilised filtrimockid eemaldatud.
-- [ ] Mock-fikstuurid kasutavad `kwargs.get("input")` mitte `kwargs.get("messages")`.
-- [ ] Hetktõmmised / kuldfailid uuendatud Responses voogedastuse kujule (ilma `choices[0]`, `function_call`, `logprobs` jne.).
-- [ ] `pytest` läbib kõik testid ilma vigadeta pärast kõigi testide uuendamist.
+- [ ] Tulemusteta otsing: `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
+- [ ] Tulemusteta otsing: `rg "_azure_ad_token_provider" tests/` — väited on uuendatud kontrollima `isinstance(client, AsyncOpenAI)` või `base_url`.
+- [ ] Tulemusteta otsing: `rg "prompt_filter_results|content_filter_results" tests/` — Azure'i-spetsiifilised filtrimockid on eemaldatud.
+- [ ] Mock-andmestikud kasutavad `kwargs.get("input")` mitte `kwargs.get("messages")`.
+- [ ] Hetktõmmiste / võrdlusfailid on uuendatud Responses-i voogedastuse kujule (pole `choices[0]`, `function_call`, `logprobs`, jne).
+- [ ] `pytest` läbib pärast kõiki testi uuendusi veatult.
 
-### Käitumuslikud nõuded (kinnita käsitsi või testimise abil)
+### Käitumise kontrollid (kontrolli käsitsi või testkeskkonna abil)
 
-- [ ] **Põhikõne**: mittevoogesitav `responses.create` tagastab mitte-tühi `output_text`.
-- [ ] **Voogesituse vastavus**: kui algne kood kasutas voogesitust, siis migreeritud kood voogesitab ja väljastab `response.output_text.delta` sündmusi mitte-tühjade deltas.
-- [ ] **Struktureeritud väljund**: kui kasutatakse `text.format` koos `json_schema`-ga, siis `json.loads(resp.output_text)` õnnestub ja vastab skeemile.
-- [ ] **Tööriistakutseloop**: kui kasutatakse tööriistu, siis mudel esitab tööriistakutsed, rakendus täidab need ja järgneva päringu tagastab lõpliku `output_text` (puudub lõputu tsükkel).
-- [ ] **Asünkroonne vastavus**: kui kasutati `AsyncAzureOpenAI`-d, siis `AsyncOpenAI` ekvivalent töötab koos `await`-iga.
-- [ ] **Vigade määr**: võrreldes eelmise olekuga ei esine uusi 400/401/404 vigu.
+- [ ] **Lihtne päring**: voogedastuseta `responses.create` tagastab mittetühja `output_text`.
+- [ ] **Voo samaväärsus**: kui algne kood kasutas voogedastust, siis migreeritud kood voogedastab ja väljastab `response.output_text.delta` sündmused mittetühjade deltega.
+- [ ] **Struktureeritud väljund**: kui kasutatakse `text.format` koos `json_schema`, `json.loads(resp.output_text)` toimib ja vastab skeemile.
+- [ ] **Tööriistakutse tsükkel**: kui kasutatakse tööriistu, väljastab mudel tööriistakutseid, rakendus täidab need ja järelpäring tagastab lõpliku `output_text` (lõputu tsüklita).
+- [ ] **Asünkroonne samaväärsus**: kui kasutati `AsyncAzureOpenAI` , siis `AsyncOpenAI` töötab samaväärselt koos `await`.
+- [ ] **Veamäär**: uusi 400-/401/ega 404-vigu ei lisandu võrreldes migratsioonieelse baastasemega.
 
-### Tarnitavad tulemused
+### Tulemid
 
-- Kokkuvõte sisaldab muudetud faile, enne/pärast loendust pärandkõne kohtadest ja järgmisi samme.
-- Muudatused on üksnes tööpuu muudatused (ilma commit'ideta).
+- Kokkuvõte sisaldab muudetud faile, pärandkoodis olevate päringukohtade arvu enne/ja pärast ning järgmisi samme.
+- Muudatused on ainult tööpuu muudatused (kohustusi pole).
 
 ---
 
-## SDK versiooninõuded
+## SDK versiooni nõuded
 
-| Pakett | Minimaalne versioon |
+| Pakett | Miinimumversioon |
 |---------|----------------|
 | `openai` | `>=1.108.1` |
-| `azure-identity` | Viimane (EntraID autentimiseks) |
+| `azure-identity` | Viimane (EntraID autentimise jaoks) |
 
 ---
 
 ## Viited
 
-- [Vihik — kõik koodinäited](./references/cheat-sheet.md)
-- [Testimise migratsioon — mockid, hetktõmmised, kinnitused](./references/test-migration.md)
-- [Tõrkeotsing — vead, riskitabel, lõksud](./references/troubleshooting.md)
+- [Petuleht — kõik koodinäited](./references/cheat-sheet.md)
+- [Testide migratsioon — mockid, hetktõmmised, väited](./references/test-migration.md)
+- [Tõrkeotsing — vead, riskitabel, probleemkohad](./references/troubleshooting.md)
 - [detect_legacy.py — automaatne skanner](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
-- [Azure OpenAI Käivituspakett](https://aka.ms/openai/start)
+- [Azure OpenAI Starter Kit](https://aka.ms/openai/start)
 - [Azure OpenAI Responses API dokumentatsioon](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
-- [Azure OpenAI API versiooni elutsükkel](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
-- [OpenAI Responses API viide](https://platform.openai.com/docs/api-reference/responses)
+- [Azure OpenAI API versioonide elutsükkel](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
+- [OpenAI Responses API viitedokument](https://platform.openai.com/docs/api-reference/responses)
 
 ---
 

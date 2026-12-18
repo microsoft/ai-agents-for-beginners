@@ -1,22 +1,22 @@
-# Github MCP Serveri näide
+# GitHubi MCP-serveri näide
 
 ## Kirjeldus
 
-See demo loodi Microsoft Reactori korraldatud AI-agentide häkatoni jaoks.
+See demo loodi Microsoft Reactori korraldatud AI-agentide häkatoniks.
 
-Tööriistu kasutatakse häkatoniprojektide soovitamiseks kasutaja Githubi repositooriumide põhjal.
-Seda tehakse järgmiselt:
+Tööriistu kasutatakse häkatoniprojektide soovitamiseks kasutaja GitHubi repositooriumide põhjal.
+See toimub järgmiselt:
 
-1. **Githubi agent** - Kasutab Github MCP Serverit repositooriumide ja nende kohta käiva teabe hankimiseks.
-2. **Häkatoni agent** - Võtab Githubi agendilt saadud andmed ning pakub välja loovaid häkatoniprojektide ideid, mis põhinevad projektidel, kasutaja kasutatavatel programmeerimiskeeltel ja AI-agentide häkatoni projektiradadel.
-3. **Ürituste agent** - Häkatoni agentide soovituse põhjal soovitab ürituste agent asjakohaseid üritusi AI-agentide häkatoni sarjast.
+1. **GitHubi agent** - Kasutab GitHubi MCP-serverit repositooriumide ja nende kohta käiva teabe hankimiseks.
+2. **Häkatoni agent** - Võtab andmed GitHubi agendilt ning pakub nende põhjal loovaid häkatoniprojekti ideid, arvestades kasutaja projekte, kasutatud programmeerimiskeeli ja AI-agentide häkatoni projektisuundi.
+3. **Ürituste agent** - Häkatoni agendi ettepaneku põhjal soovitab ürituste agent asjakohaseid üritusi AI-agentide häkatoni sarjast.
 ## Koodi käivitamine 
 
 ### Sõltuvuste installimine
 
 See valikuline Chainliti kasutajaliides kasutab Chainliti sisseehitatud MCP-integratsiooni. Chainlit
-2.12.0 nõuab praegu `mcp<2`, samas kui kursuse teised MCP näited kasutavad
-MCP SDK versiooni 2.3.0. Hoidke seda demot omaette virtuaalkeskkonnas:
+2.12.0 nõuab praegu `mcp<2`, samas kui kursuse teised MCP-näited kasutavad
+MCP SDK versiooni 2.3.0. Hoidke seda demot eraldi virtuaalkeskkonnas:
 
 ```bash
 python -m venv .venv
@@ -27,9 +27,9 @@ python -m pip install -r requirements.txt
 
 ### Keskkonnamuutujad
 
-See demo kasutab Microsoft Agent Frameworki, Azure OpenAI Service'i, Github MCP Serverit ja Azure AI Searchi.
+See demo kasutab Microsoft Agent Frameworki, Azure OpenAI Service'i, GitHubi MCP-serverit ja Azure AI Searchi.
 
-Veenduge, et nende tööriistade kasutamiseks oleksid vajalikud keskkonnamuutujad määratud:
+Veenduge, et nende tööriistade kasutamiseks vajalikud keskkonnamuutujad oleksid seadistatud:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -48,31 +48,31 @@ Serveri käivitamiseks kasutage terminalis järgmist käsku:
 chainlit run app.py -w
 ```
 
-See peaks käivitama Chainliti serveri aadressil `localhost:8000` ning täitma Azure AI Searchi indeksi sisuga `event-descriptions.md`. 
+See peaks käivitama Chainliti serveri aadressil `localhost:8000` ning täitma ka teie Azure AI Searchi indeksi `event-descriptions.md` sisuga. 
 
-## MCP-serveriga ühenduse loomine
+## Ühenduse loomine MCP-serveriga
 
-Github MCP Serveriga ühenduse loomiseks valige vestluskasti „Type your message here..” all olev „plug”-ikoon:
+GitHubi MCP-serveriga ühenduse loomiseks valige vestluskasti „Sisestage sõnum siia..” all olev pistikuikoon:
 
-![MCP-ühendus](../../../../../translated_images/et/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![MCP-ga ühendamine](../../../../../translated_images/et/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Seejärel saate klõpsata valikul „Connect an MCP”, et lisada Github MCP Serveriga ühenduse loomise käsk:
+Seejärel saate klõpsata valikul „Ühenda MCP-ga”, et lisada GitHubi MCP-serveriga ühenduse loomise käsk:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Asendage „[YOUR PERSONAL ACCESS TOKEN]” oma tegeliku isikliku juurdepääsutokeniga. 
+Asendage „[YOUR PERSONAL ACCESS TOKEN]” oma tegeliku isikliku juurdepääsuloaga. 
 
-Pärast ühenduse loomist peaksite plug-ikooni kõrval nägema märget (1), mis kinnitab ühenduse olemasolu. Kui seda pole, proovige Chainliti server taaskäivitada käsuga `chainlit run app.py -w`.
+Pärast ühenduse loomist peaksite nägema märki (1) pistikuikooni kõrval, mis kinnitab, et ühendus on loodud. Kui seda pole, proovige Chainliti server käsuga taaskäivitada `chainlit run app.py -w`.
 
 ## Demo kasutamine 
 
-Häkatoniprojektide soovitamise agentide töövoo käivitamiseks võite sisestada näiteks järgmise sõnumi: 
+Häkatoniprojektide soovitamise agenditöövoo käivitamiseks võite sisestada näiteks järgmise sõnumi: 
 
-„Soovita häkatoniprojekte Githubi kasutajale koreyspace”
+„Soovita häkatoniprojekte GitHubi kasutajale koreyspace”
 
-Suunamisagent analüüsib teie päringut ja määrab, milline agentide kombinatsioon (GitHub, häkaton ja üritused) sobib päringu lahendamiseks kõige paremini. Agendid teevad koostööd, et anda põhjalikke soovitusi, mis põhinevad GitHubi repositooriumide analüüsil, projektiideede väljatöötamisel ja asjakohastel tehnoloogiaüritustel.
+Marsruutimisagent analüüsib teie päringut ja otsustab, milline agentide kombinatsioon (GitHubi, häkatoni ja ürituste agendid) sobib teie päringu lahendamiseks kõige paremini. Agendid teevad koostööd, et anda põhjalikke soovitusi, mis põhinevad GitHubi repositooriumide analüüsil, projektiideede väljatöötamisel ja asjakohastel tehnoloogiaüritustel.
 
 ---
 

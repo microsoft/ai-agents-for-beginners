@@ -1,12 +1,12 @@
-# Test Infrastructure Migration
+# Migration of Test Infrastructure
 
-Wen you dey move code from Chat Completions go Responses API, **tests go break for way we fit predict**. Dis reference go show wetin to fix.
+When you dey migrate one codebase from Chat Completions to Responses API, **tests dey break for ways we fit predict**. Dis reference cover wetin you need fix.
 
 ---
 
 ## Mocking Streaming Responses (Python pytest)
 
-### Core mock classes
+### Main mock classes
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Make whitespace dey: put space before all di words except di first one
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Routing mock responses by message content
+### How to route mock responses by message content
 
-Real apps dey serve different answers based on di prompt. Make you route by `input` (no be `messages`):
+Real apps dey give different answers based on di prompt. Route am by `input` (no be `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Responses API dey use 'input' no be 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -69,7 +69,7 @@ async def mock_acreate(*args, **kwargs):
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent and AsyncResponseIterator klas dem deya ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -85,13 +85,13 @@ def mock_openai_responses(monkeypatch):
 
 ## 1. Update mock fixtures
 
-Commot `ChatCompletionChunk`-based mocks put for ground come use `MockResponseEvent` / `AsyncResponseIterator` style wey dey above. Di main changes na:
+Replace `ChatCompletionChunk`-based mocks wit di `MockResponseEvent` / `AsyncResponseIterator` pattern wey dey above. Main changes:
 
 | Before (Chat Completions mock) | After (Responses mock) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` in chunk | `event.type == "response.completed"` |
+| `finish_reason="stop"` for chunk | `event.type == "response.completed"` |
 | Azure-specific `prompt_filter_results` chunk | Remove am completely |
 | Azure-specific `content_filter_results` per choice | Remove am completely |
 | `kwargs.get("messages")` for mock | `kwargs.get("input")` for mock |
@@ -100,7 +100,7 @@ Commot `ChatCompletionChunk`-based mocks put for ground come use `MockResponseEv
 
 ## 2. Update snapshot / golden files
 
-If your test suite dey use snapshot testing (like `pytest-snapshot`, syrupy, or hand-made JSONL snapshots), di shape wey you expect don change:
+If di test suite dey use snapshot testing (for example, `pytest-snapshot`, syrupy, or JSONL snapshots wey dem create by hand), di expected output shape go change:
 
 **Before** (Chat Completions streaming JSONL):
 ```jsonl
@@ -116,42 +116,42 @@ If your test suite dey use snapshot testing (like `pytest-snapshot`, syrupy, or 
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Di new shape na much more easier — no `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, or `content_filter_results` fields again. Update or regenerate all your snapshot files.
+Di new shape dey much simpler — e no get `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, or `content_filter_results` fields. Update or regenerate all snapshot files.
 
-> **Tip**: Run your tests with `--snapshot-update` (pytest-snapshot) or `--update-snapshots` (syrupy) after you migrate make e auto-regenerate.
+> **Tip**: Run tests wit `--snapshot-update` (pytest-snapshot) or `--update-snapshots` (syrupy) after you migrate, make dem regenerate am automatically.
 
 ---
 
 ## 3. Update test assertions
 
-Common assertion breakages:
+Common assertion wahala:
 
-| Old assertion | Wahala | New assertion |
+| Old assertion | Problem | New assertion |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` no get `_azure_ad_token_provider` attribute | `isinstance(client, AsyncOpenAI)` and `"/openai/v1/" for inside str(client.base_url)` |
-| `client.api_version == "2024-..."` | `OpenAI`/`AsyncOpenAI` no get `api_version` | Remove am complete |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` no get `_azure_ad_token_provider` attribute | `isinstance(client, AsyncOpenAI)` and `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | E no get `api_version` for `OpenAI`/`AsyncOpenAI` | Remove am completely |
 | `isinstance(client, AsyncAzureOpenAI)` | Client type don change | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Update environment variables in test fixtures
+## 4. Update environment variables for test fixtures
 
-Tests dey usually set env vars with `monkeypatch.setenv`. Make you update dem:
+Tests dey often set env vars through `monkeypatch.setenv`. Update dis ones:
 
 | Old env var | New env var | Notes |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Na the normal Azure Identity SDK way |
-| `AZURE_OPENAI_VERSION` | Remove am | No need `api_version` again |
-| `AZURE_OPENAI_API_VERSION` | Remove am | No need `api_version` again |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Keep am (you still need am for `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Keep am (na deployment name for `model` param) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standard Azure Identity SDK convention |
+| `AZURE_OPENAI_VERSION` | Remove | No `api_version` need |
+| `AZURE_OPENAI_API_VERSION` | Remove | No `api_version` need |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Keep (still dey necessary for `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Keep (deployment name for `model` param) |
 
 ---
 
 ## 5. Search for test code wey need migration
 
 ```bash
-# Test spesifik old-old patterns
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

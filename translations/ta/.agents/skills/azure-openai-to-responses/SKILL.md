@@ -2,32 +2,32 @@
 name: azure-openai-to-responses
 license: MIT
 ---
-# Azure OpenAI Chat Completions–இல் இருந்து Responses APIக்கு Python செயலிகளை மாற்றவும்
+# Azure OpenAI Chat Completions-இலிருந்து Responses API-க்கு Python செயலிகளை இடம்பெயர்த்தல்
 
-> **அதிகாரப்பூர்வ வழிகாட்டல் — துல்லியமாக பின்பற்றவும்**
+> **அதிகாரப்பூர்வ வழிகாட்டுதல் — துல்லியமாகப் பின்பற்றவும்**
 >
-> இந்த திறன் Azure OpenAI Chat Completions பயன்படுத்தும் Python குறியீட்டு அடிப்படைகளை
-> ஒருங்கிணைந்த Responses APIக்கு மாற்றுகிறது. இந்த அறிவுரைகளை துல்லியமாக பின்பற்றவும்.
-> பரிமாறல் வரைபடங்களை கற்பனை செய்யக் கூடாது அல்லது API வடிவங்களை உருவாக்கக் கூடாது.
+> Azure OpenAI Chat Completions-ஐப் பயன்படுத்தும் Python கோட்பேஸ்களை
+> ஒருங்கிணைந்த Responses API-க்கு இந்தத் திறன் இடம்பெயர்க்கிறது. இந்த வழிமுறைகளைத் துல்லியமாகப் பின்பற்றவும்.
+> அளவுரு வரைபடங்களைத் தன்னிச்சையாக உருவாக்கவோ, API வடிவங்களைப் புனையவோ வேண்டாம்.
 
 ---
 
-## தொடக்கிகள்
+## தொடக்கத் தூண்டுதல்கள்
 
-பயனர் பின்வருவன செய்ய விரும்பும் போது இந்த திறனை செயற்படுத்தவும்:
-- Azure OpenAI Chat Completions-இல் இருந்து Responses APIக்கு Python செயலியை மாற்றவும்
-- Azure OpenAIக்கு எதிரான Python OpenAI SDK பயன்பாட்டை சமீபத்திய API வடிவத்திற்கு மேம்படுத்தவும்
-- Azure Responses தேவையுள்ள GPT-5 அல்லது புதிய மாதிரிகள் இயக்க Python குறியீட்டை தயாரிக்கவும்
-- `AzureOpenAI`/`AsyncAzureOpenAI` இல் இருந்து பொதுவான `OpenAI`/`AsyncOpenAI` கிளையன்ட் v1 endpoint உடன் மாறவும்
-- `AzureOpenAI` கட்டமைப்புகள் அல்லது `api_version` உடன் தொடர்புடைய விலக்கம் எச்சரிக்கைகளை சரிசெய்யவும்
+பயனர் பின்வருவனவற்றை விரும்பும்போது இந்தத் திறனைச் செயல்படுத்தவும்:
+- Azure OpenAI-இல் Python செயலியை Chat Completions-இலிருந்து Responses API-க்கு இடம்பெயர்த்தல்
+- Azure OpenAI-க்கு எதிரான Python OpenAI SDK பயன்பாட்டைச் சமீபத்திய API வடிவத்துக்கு மேம்படுத்தல்
+- Azure-இல் Responses தேவைப்படும் GPT-5 அல்லது அதற்குப் பிந்தைய மாடல்களுக்கான Python குறியீட்டைத் தயாரித்தல்
+- இதிலிருந்து மாறுதல் `AzureOpenAI`/`AsyncAzureOpenAI` நிலையான `OpenAI`/`AsyncOpenAI` v1 endpoint கொண்ட client-க்கு
+- இதனுடன் தொடர்புடைய நீக்க அறிவிப்புகளைச் சரிசெய்தல் `AzureOpenAI` constructors அல்லது `api_version`
 
 ---
 
-## ⚠️ மாதிரி பொருத்தத்தன்மை — முதலில் சரிபார்க்கவும்
+## ⚠️ மாடல் இணக்கத்தன்மை — முதலில் சரிபார்க்கவும்
 
-> **மாற்றுவதற்கு முன், உங்கள் Azure OpenAI உட்பொருத்தம் Responses API ஆதரிக்கிறதா என்பதை சரிபார்க்கவும்.**
+> **இடம்பெயர்ப்பதற்கு முன், உங்கள் Azure OpenAI deployment Responses API-ஐ ஆதரிக்கிறதா என்பதைச் சரிபார்க்கவும்.**
 
-### 1. உங்கள் உட்பொருத்தத்தை எளிதாகக் கசிவு செய்யவும் (மிக வேகமாக)
+### 1. உங்கள் deployment-ஐ விரைவாகச் சோதிக்கவும் (மிக விரைவானது)
 
 ```python
 import os
@@ -50,159 +50,159 @@ except Exception as e:
     print(f"❌ Deployment does NOT support Responses API: {e}")
 ```
 
-> **குறிப்பு**: Azure OpenAI இல் `max_output_tokens`க்கு குறைந்த பட்சம் **16** உள்ளது. 16 கீழ் மதிப்புகள் 400 பிழையை உண்டாக்கும். கசிவு சோதனைகளுக்கு 50+ பயன்படுத்தவும்.
+> **குறிப்பு**: `max_output_tokens` இதற்கு **குறைந்தபட்சம் 16** என்ற மதிப்பு தேவைப்படுகிறது. Azure OpenAI-இல் 16-க்குக் குறைவான மதிப்புகள் 400 பிழையைத் தரும். விரைவுச் சோதனைகளுக்கு 50+ பயன்படுத்தவும்.
 
-இது 404-ஐத் திருப்பினால், உட்பொருத்தத்தின் மாடல் இன்னும் Responses ஆதரிக்கவில்லை — கீழுள்ள குறிப்பு பார்க்கவும் அல்லது ஆதரவுள்ள மாடல் கொண்டு மறுசேர்க்கவும்.
+இது 404 பிழையைத் திருப்பினால், deployment-இன் மாடல் இன்னும் Responses-ஐ ஆதரிக்கவில்லை — கீழே உள்ள குறிப்பைப் பார்க்கவும் அல்லது ஆதரிக்கப்படும் மாடலுடன் மீண்டும் deploy செய்யவும்.
 
-### 2. உங்கள் பகுதியிலுள்ள கிடைக்கும் மாதிரிகளை சரிபார்க்கவும் (பரிந்துரைக்கப்படுகிறது)
+### 2. உங்கள் பிராந்தியத்தில் கிடைக்கும் மாடல்களைச் சரிபார்க்கவும் (பரிந்துரைக்கப்படுகிறது)
 
-Responses API ஆதரவு உடன் உங்கள் குறிப்பிட்ட பகுதியில் கிடைக்கும் விவரங்களுக்கான உள்ளமைக்கப்பட்ட மாதிரி பொருத்தம் கருவியை இயக்கவும்:
+உங்கள் குறிப்பிட்ட பிராந்தியத்தில் Responses API ஆதரவுடன் கிடைப்பவற்றைக் காண, உள்ளமைந்த மாடல் இணக்கத்தன்மைக் கருவியை இயக்கவும்:
 
 ```bash
 python migrate.py models --subscription YOUR_SUB_ID --location YOUR_REGION
 ```
 
-இது Azure ARM நேரலைக்கு கேட்கிறது மற்றும் ஒரு பொருத்த மட்ரிக்ஸ் காட்டுகிறது — எது Responses, கட்டமைந்த வெளி, கருவிகள் ஆதரிக்கின்றன; `--filter gpt-5.1,gpt-5.2` மூலம் முடிவுகளை குறைக்கவும் அல்லது ஸ்கிரிப்டிங்கிற்கு `--json` பயன்படுத்தவும்.
+இது Azure ARM-ஐ நேரடியாக வினவி, இணக்கத்தன்மை அட்டவணையைக் காட்டுகிறது — எந்த மாடல்கள் Responses, கட்டமைக்கப்பட்ட வெளியீடு, கருவிகள் போன்றவற்றை ஆதரிக்கின்றன என்பதை. முடிவுகளைக் குறுக்க `--filter gpt-5.1,gpt-5.2` பயன்படுத்தவும் அல்லது `--json` ஸ்கிரிப்டிங் செய்யவும்.
 
-### 3. முழுமையான மாடல் ஆதரவு குறிப்பு
+### 3. முழுமையான மாடல் ஆதரவுக் குறிப்பு
 
-- **நேரடி கேள்வி**: `python migrate.py models` (மேலே காணவும் — பகுதி-சார்ந்தது, எப்போதும் புதுப்பிக்கப்பட்டது)
-- **கிடைக்கும் விவரம்**: [Model summary table and region availability](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
-- **துவக்க மற்றும் வழிகாட்டல்**: **https://aka.ms/openai/start**
+- **நேரடி வினவு**: `python migrate.py models` (மேலே பார்க்கவும் — பிராந்தியத்துக்கேற்ப மாறும், எப்போதும் புதுப்பித்த நிலையில் இருக்கும்)
+- **கிடைப்பதை உலாவவும்**: [மாடல் சுருக்க அட்டவணை மற்றும் பிராந்தியக் கிடைப்புத்தன்மை](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
+- **விரைவு தொடக்கம் மற்றும் வழிகாட்டுதல்**: **https://aka.ms/openai/start**
 
-### ⚠️ பழைய மாடல் வரம்புகள்
+### ⚠️ பழைய மாடல்களின் வரம்புகள்
 
-> **எச்சரிக்கை**: பழைய மாதிரிகள் (`gpt-4.1` முன் உள்ளவை) Responses API அனைத்து அம்சங்களையும் முழுமையாக ஆதரிக்காமல் இருக்கலாம்.
+> **எச்சரிக்கை**: பழைய மாடல்கள் (இதற்கு முந்தையவை `gpt-4.1`) Responses API அம்சங்கள் அனைத்தையும் முழுமையாக ஆதரிக்காமல் இருக்கலாம்.
 >
-> பழைய மாதிரிகளுடன் உள்ள அறிவிக்கப்பட்ட வரம்புகள்:
-> - **`reasoning` பரிமாறல்**: பல நிலை-தல்லாக்கல் மாதிரிகள் ஆதரிக்கவில்லை. தொடக்கக் குறியீட்டில் இருந்தால் மட்டுமே `reasoning`-ஐ மாற்றவும்.
-> - **`seed` பரிமாறல்**: Responses API இல் முழுமையாக ஆதரிக்கப்படவில்லை — அனைத்து கோரிக்கைகளிலும் அகற்றவும்.
-> - **`text.format` மூலம் கட்டமைந்த வெளியீடு**: பழைய மாதிரிகள் `strict: true` JSON வடிவங்களை நம்பகமாக அமுல்படுத்தாமலும் இருக்கலாம்.
-> - **கருவி ஒருங்கிணைப்பு**: GPT-5+ கருவி அழைப்புகளை உள்ளார்ந்த காரணியலுக்கு இணையாக ஒழுங்குபடுத்தும். Responses இல் பழைய மாதிரிகள் வேலை செய்யும் ஆனால் இந்த ஆழமான ஒருங்கிணைப்பு இல்லை.
-> - **வெப்பநிலை கட்டுப்பாடுகள்**: `gpt-5`க்கு மாற்றும்போது வெப்பநிலை தவிர்க்கப்படவேண்டும் அல்லது `1` ஆக அமைக்கவேண்டும். பழைய மாதிரிகளுக்கு இவ்விதமான கட்டுப்பாடு இல்லை.
+> பழைய மாடல்களில் அறியப்பட்ட வரம்புகள்:
+> - **`reasoning` அளவுரு**: பல reasoning அல்லாத மாடல்களில் ஆதரிக்கப்படாது. இது ஏற்கெனவே அசல் குறியீட்டில் இருந்தால் மட்டுமே `reasoning` இடம்பெயர்க்கவும்.
+> - **`seed` அளவுரு**: Responses API-இல் ஆதரிக்கப்படாது — எல்லா கோரிக்கைகளிலிருந்தும் நீக்கவும்.
+> - **இதன் வழியாக கட்டமைக்கப்பட்ட வெளியீடு `text.format`**: பழைய மாடல்கள் `strict: true` JSON schema-களை நம்பகமாகச் செயல்படுத்தாமல் இருக்கலாம்.
+> - **கருவி ஒருங்கிணைப்பு**: GPT-5+ கருவி அழைப்புகளை உள்ளக reasoning-இன் ஒரு பகுதியாக ஒருங்கிணைக்கிறது. Responses-இல் உள்ள பழைய மாடல்களும் செயல்படும்; ஆனால் இந்த ஆழமான ஒருங்கிணைப்பு அவற்றில் இல்லை.
+> - **வெப்பநிலை வரம்புகள்**: இதற்கு இடம்பெயர்க்கும்போது `gpt-5`, temperature விடப்பட வேண்டும் அல்லது `1`ஆக அமைக்கப்பட வேண்டும். பழைய மாடல்களுக்கு இத்தகைய வரம்பு இல்லை.
 
-### O-தொடர் காரணியலாக்கல் மாதிரிகள் (o1, o3-mini, o3, o4-mini)
+### O-series reasoning மாடல்கள் (o1, o3-mini, o3, o4-mini)
 
-O-தொகுப்பின் மாதிரிகளுக்கு தனித்துவமான பரிமாறல் கட்டுப்பாடுகள் உள்ளன. o-தொகுதி மாதிரிகளுக்கான செயலிகளை மாற்றும் போது:
+O-series மாடல்களுக்கு தனித்துவமான அளவுரு வரம்புகள் உள்ளன. O-series மாடல்களை இலக்காகக் கொண்ட செயலிகளை இடம்பெயர்க்கும்போது:
 
-- **`temperature`**: `1` ஆகவேண்டும் (அல்லது தவிர்க்கப்படவேண்டும்). O-தொகுதி மாதிரிகள் மற்ற மதிப்புகளை ஏற்கவில்லை.
-- **`max_completion_tokens` → `max_output_tokens`**: Azure-விசேட `max_completion_tokens` பயன்பாட்டை `max_output_tokens`-க்கு மாற்ற வேண்டும். 4096+ மாதிரிகளைப் பயன்படுத்தவும் ஏனெனில் காரணல் டோக்கன்கள் வரம்புக்கு எதிராக கணக்கிடப்படும்.
-- **`reasoning_effort`**: பயன்பாடு `reasoning_effort` (குறைவு/நடுத்தரம்/மிக அதிகம்) பயன்படுத்தினால் அதனை வைத்திருக்கவும் — o-தொகுதி மாதிரிகளுக்கு Responses API இந்த பரிமாறலை ஆதரிக்கிறது.
-- **ஒளிபரப்பு நடத்தை**: O-தொகுதி மாதிரிகள் காரணல் முடியும் வரை வெளியீட்டை காலதாமதமாக தள்ளி வைக்கலாம் பிறகு டெல்டா நிகழ்வுகளை விடுவிக்கும். ஒளிபரப்பு வேலை செய்கிறது, ஆனால் முதலாவது `response.output_text.delta` GPT மாதிரிகளைவிட அதிக கால தாமதத்துடன் வரும்.
-- **`top_p`**: O-தொகுதி மாதிரிகளில் ஆதரிக்கப்படவில்லை — இருந்தால் அகற்றவும்.
-- **கருவி பயன்பாடு**: O-தொகுதி மாதிரிகள் Responses API மூலம் கருவிகளுக்கு ஆதரவு GPT மாதிரிகளுக்கு இசையாக உள்ளது, ஆனால் கருவி அழைப்பு ஒருங்கிணைப்பு தரம் மாதிரிக்கு வித்தியாசம் காட்டுகிறது.
+- **`temperature`**: இது `1` (ஆக இருக்க வேண்டும் அல்லது விடப்பட வேண்டும்). O-series மாடல்கள் வேறு மதிப்புகளை ஏற்காது.
+- **`max_completion_tokens` → `max_output_tokens`**: Azure-க்கே உரிய `max_completion_tokens` இதற்கு மாற வேண்டும் `max_output_tokens`. அதிக மதிப்புகளை அமைக்கவும் (4096+) ஏனெனில் reasoning token-களும் வரம்பில் கணக்கிடப்படுகின்றன.
+- **`reasoning_effort`**: செயலி இதைப் பயன்படுத்தினால் `reasoning_effort` (குறைவு/நடுத்தரம்/அதிகம்), அதை அப்படியே வைத்திருக்கவும் — Responses API, O-series மாடல்களுக்கு இந்த அளவுருவை ஆதரிக்கிறது.
+- **ஸ்ட்ரீமிங் நடத்தை**: O-series மாடல்கள், உரை delta நிகழ்வுகளை வெளியிடுவதற்கு முன் reasoning முடியும் வரை வெளியீட்டைத் தேக்கி வைக்கலாம். ஸ்ட்ரீமிங் தொடர்ந்து செயல்படும்; ஆனால் முதல் `response.output_text.delta` GPT மாடல்களுடன் ஒப்பிடுகையில் அதிக தாமதத்துடன் வரக்கூடும்.
+- **`top_p`**: O-series-இல் ஆதரிக்கப்படாது — இருந்தால் நீக்கவும்.
+- **கருவிப் பயன்பாடு**: O-series மாடல்கள் Responses API வழியாக GPT மாடல்களைப் போலவே கருவிகளை ஆதரிக்கின்றன; ஆனால் கருவி அழைப்பு ஒருங்கிணைப்பின் தரம் மாடலுக்கு மாடல் மாறுபடும்.
 
-**செயல் — முன்கூட்டிய மாதிரி அறிவுரை**: ஸ்கேன் கட்டத்தின்போது, செயலி எது மாதிரியை குறிவைக்கிறது (உட்பொருத்த பெயர்கள், சூழல் மாறிகள், கட்டமைப்பு) என்று காணவும். மாதிரிகள் `gpt-4.1` க்கு முன் வருமானால் (gpt-4.1+ அல்ல), பயனருக்கு முன்கூட்டியே தெரிவிக்கவும்:
-- அவர்களின் தற்போதைய மாதிரியில் அடிப்படைக் கருவிகள், உரை, ஒளிபரப்பு மற்றும் கருவிகளுக்கு மாற்றம் வேலை செய்யும்.
-- புதிய மாதிரிகள் (`gpt-5.1`, `gpt-5.2`) சிறந்த கருவி ஒருங்கிணைப்பு, கட்டமைந்த வெளியீடு, காரணல் மற்றும் பகுதி வெளிப்படும் வசதிகளை வழங்குகின்றன.
-- தயார் நிலையில் இருந்தால், உட்பொருத்தத்தை மேம்படுத்த பரிந்துரைக்க வேண்டும் — இது மாற்றத்தை தடுக்கும் இல்லை.
+**செயல் — முன்கூட்டிய மாடல் ஆலோசனை**: ஸ்கேன் கட்டத்தில், செயலி எந்த மாடலை இலக்காகக் கொண்டுள்ளது என்பதைச் சரிபார்க்கவும் (deployment பெயர்கள், env vars, உள்ளமைவு). அந்த மாடல் `gpt-4.1` (gpt-4.1+ அல்ல)என்பதற்கு முந்தையதாக இருந்தால், பயனரிடம் முன்கூட்டியே தெரிவிக்கவும்:
+- அவர்களின் தற்போதைய மாடலில் அடிப்படை உரை, அரட்டை, ஸ்ட்ரீமிங் மற்றும் கருவிகளுக்கு இடம்பெயர்வு செயல்படும்.
+- புதிய மாடல்கள் (`gpt-5.1`, `gpt-5.2`) மேம்பட்ட கருவி ஒருங்கிணைப்பு, கட்டமைக்கப்பட்ட வெளியீட்டைச் செயல்படுத்துதல், reasoning மற்றும் பல பிராந்தியக் கிடைப்புத்தன்மை ஆகியவற்றை வழங்குகின்றன.
+- தயாரானதும் deployment-ஐ மேம்படுத்துவது குறித்து அவர்கள் பரிசீலிக்கலாம் — இது இடம்பெயர்வைத் தடுக்காது.
 
-மாதிரி பதிப்பின் அடிப்படையில் மாற்றத்தை தடையிட வேண்டாம் அல்லது மறுத்துவிட வேண்டாம். அறிவிப்பு தகவல் சார்ந்தது.
+மாடல் பதிப்பின் அடிப்படையில் இடம்பெயர்வைத் தடுக்கவோ மறுக்கவோ வேண்டாம். இந்த ஆலோசனை தகவலுக்காக மட்டுமே.
 
-### GitHub Models Responses APIக்கு ஆதரவு தரவில்லை
+### GitHub Models, Responses API-ஐ ஆதரிக்காது
 
-> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) Responses APIக்கு ஆதரவு அளிக்காது.**
+> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) Responses API-ஐ ஆதரிக்காது.**
 
-குறியீட்டு அடிப்படையில் GitHub Models குறியீட்டு பாதை இருந்தால் (`base_url` `models.github.ai` அல்லது `models.inference.ai.azure.com` திசைக்காட்டுமானால்), **மாற்றத்தின்போது முழுமையாக நீக்கவும்**. Responses APIக்கு Azure OpenAI, OpenAI அல்லது இசைவான உள்ளூர் எண்ட்பாயிண்ட் (எ.கா., Responses ஆதரவு உடன் Ollama) தேவை.
+கோட்பேஸில் GitHub Models-க்கான குறியீட்டுப் பாதை இருந்தால் (சுட்டிக்காட்டும் `base_url` எனத் தேடவும் `models.github.ai` அல்லது `models.inference.ai.azure.com`), **முழுமையாக நீக்கவும்** இடம்பெயர்வின்போது. Responses API-க்கு Azure OpenAI, OpenAI அல்லது இணக்கமான உள்ளூர் endpoint தேவை (எ.கா., Responses ஆதரவுள்ள Ollama).
 
-ஸ்கேன் செய்யும் போது செயல்:
-- GitHub Models குறியீட்டு பாதைகளை நீக்குவதற்கான குறியீட்டை கொடுங்கள்.
+ஸ்கேனின்போது செய்ய வேண்டிய செயல்:
+- நீக்க வேண்டிய GitHub Models குறியீட்டுப் பாதைகள் ஏதேனும் இருந்தால் அவற்றைக் குறிக்கவும்.
 
 ---
 
-## கட்டமைப்பு மாற்றம்
+## கட்டமைப்புச் சட்டக இடம்பெயர்வு
 
-பல செயலிகள் OpenAI மேல் உள்ள உயர்நிலை கட்டமைப்புகளைப் பயன்படுத்துகின்றன. இன்னும், அவற்றை மாற்றும் போது, கட்டமைப்பின் சொந்த API மாற்றம் — அடிப்படை OpenAI அழைப்புகள் மட்டுமல்ல.
+பல செயலிகள் OpenAI-க்கு மேலாக உயர்நிலை கட்டமைப்புச் சட்டகங்களைப் பயன்படுத்துகின்றன. அவற்றை இடம்பெயர்க்கும்போது, அடிப்படை OpenAI அழைப்புகள் மட்டுமல்ல, கட்டமைப்புச் சட்டகத்தின் சொந்த API-யும் மாறும்.
 
 ### Microsoft Agent Framework (MAF)
 
-**முதலில் உங்கள் MAF பதிப்பை சரிபார்க்கவும்** — மாற்றம் MAF 1.0.0+ அல்லது முன்னணி 1.0.0 முன் பீட்டா/ஆர்.சி. மீது பொறுத்தது.
+**முதலில் உங்கள் MAF பதிப்பைச் சரிபார்க்கவும்** — நீங்கள் MAF 1.0.0+ பதிப்பிலா அல்லது 1.0.0-க்கு முந்தைய beta/rc பதிப்பிலா என்பதைப் பொறுத்தே இடம்பெயர்வு அமையும்.
 
 #### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-`OpenAIChatClient` **ஏற்கனவே Responses API பயன்படுத்துகிறது** — மாற்றம் தேவையில்லை. குறியீட்டு அடிப்படையில் பழைய `OpenAIChatCompletionClient` (`chat.completions.create` பயன்படுத்தியது) இருந்தால், அதை `OpenAIChatClient`-ஆக மாற்றவும்.
+`OpenAIChatClient` **ஏற்கெனவே Responses API-ஐப் பயன்படுத்துகிறது** — இடம்பெயர்வு தேவையில்லை. கோட்பேஸ் மரபுவழி `OpenAIChatCompletionClient` (ஐப் பயன்படுத்தினால், அது `chat.completions.create`)ஐப் பயன்படுத்துவதால், அதை மாற்றவும் `OpenAIChatClient`.
 
-| முந்தையது | பின் |
+| முன்பு | பிறகு |
 |--------|-------|
 | `from agent_framework.openai import OpenAIChatCompletionClient` | `from agent_framework.openai import OpenAIChatClient` |
 | `OpenAIChatCompletionClient(...)` | `OpenAIChatClient(...)` |
 
-உங்கள் பதிப்பை பார்க்க: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+உங்கள் பதிப்பைச் சரிபார்க்க: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-#### MAF pre-1.0.0 (பீட்டா/ஆர்.சி வெளியீடுகள்)
+#### MAF 1.0.0-க்கு முந்தையது (beta/rc வெளியீடுகள்)
 
-முந்தைய 1.0.0 MAF இல், `OpenAIChatClient` Chat Completions பயன்படுத்தியது. `agent-framework-openai>=1.0.0`க்கு மேம்படுத்து, அங்கே `OpenAIChatClient` Responses API-ஐ இயல்பாக பயன்படுத்தும்.
+MAF 1.0.0-க்கு முந்தைய பதிப்புகளில், `OpenAIChatClient` Chat Completions-ஐப் பயன்படுத்தியது. இதற்கு மேம்படுத்தவும் `agent-framework-openai>=1.0.0` இங்கு `OpenAIChatClient` இயல்பாகவே Responses API-ஐப் பயன்படுத்துகிறது.
 
-வேறு மாற்றங்கள் தேவையில்லை — `Agent` மற்றும் கருவி APIகள் அதே நிலை.
+வேறு மாற்றங்கள் தேவையில்லை — `Agent` மற்றும் கருவி API-கள் மாறாமல் இருக்கும்.
 
 ### LangChain (`langchain-openai`)
 
-`ChatOpenAI()`க்கு `use_responses_api=True` சேர்க்கவும். பதிலின் அணுகலை `.content` இலிருந்து `.text` ஆகவும் மாற்றவும்.
+சேர்க்கவும் `use_responses_api=True` இதற்கு `ChatOpenAI()`. பதில் அணுகலையும் இதிலிருந்து மாற்றவும் `.content` இதற்கு `.text`.
 
-| முந்தையது | பின் |
+| முன்பு | பிறகு |
 |--------|-------|
 | `ChatOpenAI(model=..., base_url=..., api_key=...)` | `ChatOpenAI(model=..., base_url=..., api_key=..., use_responses_api=True)` |
 | `result['messages'][-1].content` | `result['messages'][-1].text` |
 
-முழு முன்/பின் குறியீடு உதாரணங்களுக்கு, [cheat-sheet.md](./references/cheat-sheet.md) பார்க்கவும்.
+முழுமையான முன்/பின் குறியீட்டு எடுத்துக்காட்டுகளுக்கு, பார்க்கவும் [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## முன்னணி மாற்ற வழிகாட்டி
+## முன்பக்க இடம்பெயர்வு வழிகாட்டுதல்
 
-> **Responses API என்பது சர்வர்-பக்கம் கவலை.** உங்கள் Python பின்னணி மாற்றவும்; முன்னணியின் HTTP ஒப்பந்தம் மாற்றப்படக்கூடாது, உங்கள் பின்னணி பாதி வழியாகவிருந்தால் — மாற்ற அடிக்கடி Responses கோரிக்கை வடிவத்தை பின்பற்றலாம். முன்னணி நேரடியாக கிளையன்ட்-சைட் விசையுடன் OpenAI அழைக்கின், முதலில் பின்னணிக்கு அழைப்புகளை மாற்றவும்.
+> **Responses API என்பது சேவையகப் பக்கப் பொறுப்பு.** உங்கள் Python பின்புறச் சேவையை இடம்பெயர்க்கவும்; உங்கள் பின்புறச் சேவை மெல்லிய இடைநிலை மட்டுமே என்றால் தவிர, முன்பக்கத்தின் HTTP ஒப்பந்தம் மாறாமல் இருக்க வேண்டும் — அப்படியானால், மொழிபெயர்ப்பு அடுக்கை நீக்க Responses கோரிக்கை வடிவத்தைப் பின்பற்றுவது குறித்து பரிசீலிக்கவும். முன்பக்கம் client-side key மூலம் OpenAI-ஐ நேரடியாக அழைத்தால், முதலில் அந்த அழைப்புகளைப் பின்புறச் சேவைக்கு மாற்றவும்.
 
-### `@microsoft/ai-chat-protocol` பாவனை நிறுத்தப்பட்டது
+### `@microsoft/ai-chat-protocol` நீக்க அறிவிப்பு
 
-`@microsoft/ai-chat-protocol` npm தொகுப்பு நிறுத்தப்பட்டது, பதிலாக [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream) பயன்படுத்தவேண்டும். முன்னணியில் கண்டுபிடித்தால்:
+இந்த `@microsoft/ai-chat-protocol` npm தொகுப்பு நீக்கப்பட்டுள்ளது; இதற்குப் பதிலாக [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream)ஐப் பயன்படுத்த வேண்டும். முன்பக்கத்தில் இதைச் சந்தித்தால்:
 
-1. CDN ஸ்கிரிப்ட் குறிச்சொல்லை மாற்றவும்:
+1. CDN script tag-ஐ மாற்றவும்:
    ```html
    <!-- Before -->
    <script src="https://cdn.jsdelivr.net/npm/@microsoft/ai-chat-protocol@.../dist/iife/index.js"></script>
    <!-- After -->
    <script src="https://cdn.jsdelivr.net/npm/ndjson-readablestream@1.0.7/dist/ndjson-readablestream.umd.js"></script>
    ```
-2. `AIChatProtocolClient` உருவாக்கத்தை நீக்கவும் (`new ChatProtocol.AIChatProtocolClient("/chat")`).
-3. `client.getStreamedCompletion(messages)`-ஐ நேரடி `fetch()` backend ஒளிபரப்பு endpointக்கு மாற்றவும்.
-4. `for await (const response of result)`-ஐ `for await (const chunk of readNDJSONStream(response.body))` ஆக மாற்றவும்.
-5. சொத்து அணுகலை `response.delta.content` / `response.error` இலிருந்து `chunk.delta.content` / `chunk.error` ஆக மாற்றவும்.
+2. இதை நீக்கவும் `AIChatProtocolClient` உருவாக்கத்தை (`new ChatProtocol.AIChatProtocolClient("/chat")`).
+3. இதற்குப் பதிலாக `client.getStreamedCompletion(messages)` நேரடி `fetch()` பின்புறச் சேவையின் ஸ்ட்ரீமிங் endpoint-க்கான அழைப்பைப் பயன்படுத்தவும்.
+4. இதற்குப் பதிலாக `for await (const response of result)` ஐப் பயன்படுத்தவும் `for await (const chunk of readNDJSONStream(response.body))`.
+5. பண்பு அணுகலை இதிலிருந்து மாற்றவும் `response.delta.content` / `response.error` இதற்கு `chunk.delta.content` / `chunk.error`.
 
 ---
 
 ## இலக்குகள்
 
-- Azure OpenAIவுக்கு எதிரான Chat Completions அல்லது பழைய Completions பயன்பாட்டைக் காணவும்.
-- Python குறியீட்டு அடிப்படைக்கான மாற்ற திட்டம் மற்றும் வரிசை பரிந்துறவும்.
-- Responses APIக்கு மாற்றுவதற்கு பாதுகாப்பான, குறைந்த முறையில் திருத்தங்களை செய்யவும்.
-- Responses வெளியீட்டு வடிவத்தை பயன்படுத்த அழைப்பாளர்களை புதுப்பிக்கவும்; பின்வட்ட இணைப்பு சட்டைகள் இல்லாமல்.
-- சோதனைகள்/தடை செக்கள்களை இயக்கவும்; மாற்றத்தின் மூலம் வந்த சிறிய பிழைகளை சரி செய்யவும்.
-- சிறிய, மதிப்பாய்வு செய்யக்கூடிய மாற்ற தொகுதிகளை தயாரித்து இறுதி சுருக்கத்துடன் வழங்கவும் (கமைட் செய்யவேண்டாம்).
+- Azure OpenAI-க்கு எதிராக Chat Completions அல்லது மரபுவழி Completions-ஐப் பயன்படுத்தும் அனைத்து Python அழைப்பிடங்களையும் பட்டியலிடவும்.
+- Python கோட்பேஸுக்கான இடம்பெயர்வுத் திட்டத்தையும் செயல்முறை வரிசையையும் முன்மொழியவும்.
+- Responses API-க்கு மாற பாதுகாப்பான, குறைந்தபட்சத் திருத்தங்களைச் செய்யவும்.
+- Responses வெளியீட்டுத் திட்டவடிவத்தைப் பயன்படுத்துமாறு அழைப்பாளர்களைப் புதுப்பிக்கவும்; பின்னோக்கிப் பொருந்தும் wrapper-கள் வேண்டாம்.
+- சோதனைகளை இயக்கவும்/lint-களை இயக்கவும்; இடம்பெயர்வால் ஏற்பட்ட எளிய முறிவுகளைச் சரிசெய்யவும்.
+- சிறிய, மதிப்பாய்வு செய்ய எளிதான மாற்றத் தொகுப்புகளைத் தயாரித்து, வேறுபாடுகளுடன் இறுதிச் சுருக்கத்தை வழங்கவும் (commit செய்ய வேண்டாம்).
 
 ---
 
-## பாதுகாப்பு வழிமுறைகள்
+## பாதுகாப்பு வரம்புகள்
 
-- Git பணிச்சூழலைப் பிறத்திலும் கோப்புகளை திருத்தக்கூடாது. வெளியே எழுத கூடாது.
-- பின்வட்ட இணைப்பு சட்டைகளை காக்காமல் புதிய API வடிவத்திற்கு குறியீட்டை மாற்றவும்.
-- மரணச்சின்னங்கள்/மாற்றுச் குறிப்புகள் அல்லது கோப்புப் போக்குகளை எப்படியுமேன்று விட்டு விட வேண்டாம்.
-- முன்பு ஒளிபரப்பு இருந்தால் அதனை காக்கவும்; இல்லையெனில் ஒளிபரப்பில்லாத முறையைப் பயன்படுத்தவும்.
-- அங்கீகார முறை இருந்தால் கட்டளைகள் அல்லது பிணைய அழைப்புகள் முன் அனுமதி கேளுங்கள்.
-- `git add`/`git commit`/`git push` இயக்க வேண்டாம்; வேலை செய்யும் கோப்புநிலை மாற்றங்கள் மட்டும் வழங்கவும்.
+- git பணியிடத்திற்குள் உள்ள கோப்புகளை மட்டுமே மாற்றவும். அதற்கு வெளியே ஒருபோதும் எழுத வேண்டாம்.
+- பின்னோக்கிப் பொருந்தக்கூடிய இடைநிலைத் தீர்வுகளைப் பாதுகாக்க வேண்டாம்; குறியீட்டை புதிய API வடிவத்துக்கு இடம்பெயர்க்கவும்.
+- நீக்கப்பட்டவற்றின் நினைவுச் சின்னமாக/மாற்றக் கருத்துகளையோ காப்புக் கோப்புகளையோ விட்டுவிட வேண்டாம்.
+- முன்பு ஸ்ட்ரீமிங் பயன்படுத்தப்பட்டிருந்தால் அதன் செயல்முறையைப் பாதுகாக்கவும்; இல்லையெனில் ஸ்ட்ரீமிங் அல்லாத முறையைப் பயன்படுத்தவும்.
+- ஒப்புதல் முறை இயக்கப்பட்டிருந்தால், கட்டளைகள் அல்லது பிணைய அழைப்புகளை இயக்குவதற்கு முன் அனுமதி கேட்கவும்.
+- இயக்க வேண்டாம் `git add`/`git commit`/`git push`; பணியிடத்தில் மட்டும் திருத்தங்களைச் செய்யவும்.
 
 ---
 
-## படி 0: Azure OpenAI கிளையன்ட் மாற்றம் (முன்னிலை)
+## படி 0: Azure OpenAI Client இடம்பெயர்வு (முன்தேவை)
 
-குறியீட்டு அடிப்படையில் `AzureOpenAI` அல்லது `AsyncAzureOpenAI` கட்டமைப்புகளை பயன்படுத்தினால், முதலில் பொதுவான `OpenAI` / `AsyncOpenAI` கட்டமைப்புக்களுக்கு மாற்றவும். Azure-விசேட கட்டமைப்புகள் `openai>=1.108.1` இல் நிறுத்தப்படுகின்றன.
+கோட்பேஸ் இதைப் பயன்படுத்தினால் `AzureOpenAI` அல்லது `AsyncAzureOpenAI` constructors, முதலில் நிலையான `OpenAI` / `AsyncOpenAI` constructors-க்கு மாற்றவும். Azure-க்கே உரிய constructors நீக்கப்படுகின்றன `openai>=1.108.1`.
 
 ### ஏன் v1 API பாதை?
 
-புதிய `/openai/v1` endpoint பொதுவான `OpenAI()` கிளையன்டை `AzureOpenAI()` பதிலாக பயன்படுத்துகிறது, `api_version` பரிமாறல் தேவையில்லை, OpenAI மற்றும் Azure OpenAIக்கு ஒத்த செயல்பாடு உள்ளது. அதே கிளையன்ட் குறியீடு எதிர்காலத்திற்கும் பொருந்தும் — பதிப்பு மேலாண்மை தேவையில்லை.
+புதிய `/openai/v1` endpoint, இதற்குப் பதிலாக நிலையான `OpenAI()` client-ஐப் பயன்படுத்துகிறது `AzureOpenAI()`, இதற்கு `api_version` அளவுரு தேவையில்லை; OpenAI மற்றும் Azure OpenAI இரண்டிலும் ஒரேபோல் செயல்படுகிறது. ஒரே client குறியீடு எதிர்காலத்துக்கும் உகந்தது — பதிப்பு நிர்வாகம் தேவையில்லை.
 
 ### முக்கிய மாற்றங்கள்
 
-| முந்தையது | பின் |
+| முன்பு | பிறகு |
 |--------|-------|
 | `AzureOpenAI` | `OpenAI` |
 | `AsyncAzureOpenAI` | `AsyncOpenAI` |
@@ -210,194 +210,193 @@ O-தொகுப்பின் மாதிரிகளுக்கு தன�
 | `azure_ad_token_provider` | `api_key` |
 | `api_version=...` | முழுமையாக நீக்கவும் |
 
-### சுத்தம்செய்யும் பட்டியல்
+### துப்புரவுப் பட்டியல்
 
-- கிளையன்ட் கட்டமைப்பிலிருந்து `api_version` பரிமாறலை அகற்றவும்.
-- `.env`, செயலி அமைப்புகள் மற்றும் Bicep/இன்ஃப்ரா கோப்புகளிலிருந்து `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` சுற்றுச்சூழல் மாறிகளை அகற்றவும்.
-- `.env`, செயலி அமைப்புகள், Bicep/இன்ஃப்ரா மற்றும் சோதனை அமைப்பில் `AZURE_OPENAI_CLIENT_ID` ஐ `AZURE_CLIENT_ID` ஆக மறுபெயர்க்கவும் (பொது Azure அடையாள SDK நடைமுறை).
-- `requirements.txt` அல்லது `pyproject.toml` இல் `openai>=1.108.1` இருக்கும் என்பதை உறுதிசெய்க.
+- நீக்கவும் `api_version` client உருவாக்கத்திலிருந்து argument-ஐ.
+- நீக்கவும் `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` சூழல் மாறிகளை `.env`, app settings மற்றும் Bicep/உள்கட்டமைப்புக் கோப்புகளிலிருந்து.
+- மறுபெயரிடவும் `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` இல் `.env`, app settings, Bicep/உள்கட்டமைப்பு மற்றும் சோதனை fixture-களில் (நிலையான Azure Identity SDK மரபு).
+- உறுதிசெய்யவும் `openai>=1.108.1` இல் `requirements.txt` அல்லது `pyproject.toml`.
 
-### சுற்றுச்சூழல் மாறி மாற்றம்
+### சூழல் மாறி இடம்பெயர்வு
 
-| பழைய சுற்றுச்சூழல் மாறி | செயல் | குறிப்பு |
+| பழைய env var | செயல் | குறிப்புகள் |
 |-------------|--------|-------|
-| `AZURE_OPENAI_VERSION` | **அகற்றவும்** | v1 endpoint இல் `api_version` தேவையில்லை |
-| `AZURE_OPENAI_API_VERSION` | **அகற்றவும்** | மேலேவிட மேல் |
-| `AZURE_OPENAI_CLIENT_ID` | **மறுபெயர்** → `AZURE_CLIENT_ID` | `ManagedIdentityCredential(client_id=...)` க்கான பொதுவான Azure அடையாள SDK நடைமுறை |
-| `AZURE_OPENAI_ENDPOINT` | **காக்கவும்** | இன்னும் `base_url` கட்டமைப்புக்கு தேவை |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **காக்கவும்** | `responses.create` இல் `model` பரிமாறலாக உபயோகிக்கப்படுகிறது |
-| `AZURE_OPENAI_API_KEY` | **காக்கவும்** | விசை அடிப்படை அங்கீகாரத்திற்கு பயன்படும் |
+| `AZURE_OPENAI_VERSION` | **நீக்கவும்** | v1 endpoint-இல் `api_version` தேவையில்லை |
+| `AZURE_OPENAI_API_VERSION` | **நீக்கவும்** | மேலே உள்ளதைப் போன்றதே |
+| `AZURE_OPENAI_CLIENT_ID` | **மறுபெயரிடவும்** → `AZURE_CLIENT_ID` | இதற்கான நிலையான Azure Identity SDK மரபு `ManagedIdentityCredential(client_id=...)` |
+| `AZURE_OPENAI_ENDPOINT` | **வைத்திருக்கவும்** | உருவாக்கத்துக்கு இன்னும் தேவை `base_url` கட்டமைப்பு |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **வைத்திருக்கவும்** | இவ்வாறு பயன்படுத்தப்படுகிறது `model` param ஆக `responses.create` |
+| `AZURE_OPENAI_API_KEY` | **வைத்திருக்கவும்** | இவ்வாறு பயன்படுத்தப்படுகிறது `api_key` key அடிப்படையிலான அங்கீகாரத்துக்கு |
 
-கிளையன்ட் அமைப்பு குறியீடு உதாரணங்கள் (சமகால, ஏசிங்க், EntraID, API விசை, பன்முக வாடிக்கையாளர்கள்) க்கான விவரங்களுக்கு [cheat-sheet.md](./references/cheat-sheet.md) பார்க்கவும்.
+client அமைப்புக் குறியீட்டு எடுத்துக்காட்டுகளுக்கு (ஒத்திசைவு, ஒத்திசைவற்றது, EntraID, API key, பல-வாடிக்கையாளர்), பார்க்கவும் [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## படி 1: பழைய அழைப்பு இடங்களை கண்டறிதல்
+## படி 1: மரபுவழி அழைப்பிடங்களைக் கண்டறிதல்
 
-மாற்றம் தேவையான அனைத்து அழைப்புகளை கண்டறிய [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) ஸ்கிரிப்டை இயக்கவும்:
+இயக்கவும் [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) இடம்பெயர்க்க வேண்டிய அனைத்து அழைப்பிடங்களையும் கண்டறிய script-ஐ:
 
 ```bash
 python skills/azure-openai-to-responses/scripts/detect_legacy.py .
 ```
 
-அல்லது அந்தக் தேடல்களை கையேடு முறையில் இயக்கவும் — ஒவ்வொரு பொருத்தமும் மாற்ற இலக்காகும்:
+அல்லது இந்தத் தேடல்களை கைமுறையாக இயக்கவும் — ஒவ்வொரு பொருத்தமும் இடம்பெயர்வு இலக்காகும்:
 
 ```bash
-# பரம்பரை API அழைப்புகள் (மறுபிரதியாக எழுத வேண்டும்)
+# Legacy API calls (must rewrite)
 rg "chat\.completions\.create"
 rg "ChatCompletion\.create"
 rg "Completion\.create"
 
-# பழைய Azure கிளையாண்ட் கட்டுமானிகள் (மாற்ற வேண்டும்)
+# Deprecated Azure client constructors (must replace)
 rg "AzureOpenAI\("
 rg "AsyncAzureOpenAI\("
 
-# பதிலின் வடிவத்தின் அணுகல் முறைமைகள் (புதுப்பிக்க வேண்டும்)
+# Response shape access patterns (must update)
 rg "choices\[0\]\.message\.content"
 rg "choices\[0\]\.delta\.content"
 rg "choices\[0\]\.message\.function_call"
 rg "choices\[0\]\.message\.tool_calls"
 
-# கருவி வரையறைகள் பழைய நெஸ்ட்டட் வடிவிலானவை (சமமம் செய்)
+# Tool definitions in old nested format (must flatten)
 rg '"function":\s*{\s*"name"'
 rg "pydantic_function_tool"
 
-# கருவி முடிவுகள் பழைய வடிவில் (function_call_output க்கு மாற்ற வேண்டும்)
+# Tool results in old format (must convert to function_call_output)
 rg '"role":\s*"tool"'
 rg '"tool_call_id"'
 
-# பழைய அளவுருக்கள் (நீக்க அல்லது மறுபெயர் செய்ய வேண்டும்)
+# Deprecated parameters (must remove or rename)
 rg "response_format"
-rg "max_tokens\b"        # max_output_tokens ஆக மறுபெயர் செய்யவும்
+rg "max_tokens\b"        # rename to max_output_tokens
 rg "['\"]seed['\"]"      # remove entirely
 
-# பழைய சூழல் மாறிகள் (தூய்மைப்படுத்தவும்)
+# Deprecated env vars (clean up)
 rg "AZURE_OPENAI_API_VERSION|AZURE_OPENAI_VERSION"
-rg "AZURE_OPENAI_CLIENT_ID"  # AZURE_CLIENT_ID ஆக இருக்க வேண்டும்
+rg "AZURE_OPENAI_CLIENT_ID"  # should be AZURE_CLIENT_ID
 
-# GitHub மாதிரி முடிவுகள் (அநுமதிக்கப்படவில்லை - Responses API ஆதரிக்கப்படவில்லை)
+# GitHub Models endpoints (must remove — Responses API not supported)
 rg "models\.github\.ai|models\.inference\.ai\.azure"
 
-# கட்டமைப்பு நிலை பரம்பரை முறைமைகள் (புதுப்பிக்க வேண்டும்)
-rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: OpenAIChatClient க்கு மாற்றவும்
-rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: use_responses_api=True தேவை
+# Framework-level legacy patterns (must update)
+rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: replace with OpenAIChatClient
+rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: needs use_responses_api=True
 
-# சோதனை அடிப்படை அமைப்பு (புதுப்பிக்க வேண்டும்)
+# Test infrastructure (must update)
 rg "ChatCompletionChunk|AsyncCompletions\.create" tests/
 rg "_azure_ad_token_provider" tests/
 rg "prompt_filter_results|content_filter_results" tests/
 rg "choices\[0\]" tests/
 
-# உள்ளடக்க வடிகாட்டி பிழை உடல் அணுகல் (புதுப்பிக்க வேண்டும் - அமைப்பு மாறியுள்ளது)
+# Content filter error body access (must update — structure changed)
 rg 'innererror.*content_filter_result|error\.body\["innererror"\]'
-rg "content_filter_result\[" # பழைய ஒருமைப் படை - இப்போது content_filter_results (பலபடை) content_filters வரிசையில் உள்ளன
+rg "content_filter_result\[" # old singular form — now content_filter_results (plural) inside content_filters array
 
-# Chat Completions முடிவுக்கான நேரடி HTTP அழைப்புகள் (URL புதுப்பிக்க வேண்டும்)
+# Raw HTTP calls to Chat Completions endpoint (must update URL)
 rg "/openai/deployments/.*/chat/completions"
 rg "api-version="
 ```
 
-### heuristic (கண்டறிதல் மற்றும் மறுஐழைப்பு)
+### கண்டறிதல் விதிகள் (கண்டறிந்து மீண்டும் எழுதுதல்)
 
-- **Chat Completions கிளையன்ட்**: `client.chat.completions.create` → `client.responses.create(...)`.
-
-- **ஏசூர் கிளையன்ட் கட்டமைப்பாளர்கள்**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
-- **கருவிகள்**: பண்பல வடிவிலிருந்து (`{"type": "function", "function": {"name": ...}}`) செயல்பாடு-கால் கருவி வரையறைகளை Responses சமநிலை வடிவிற்கு மாற்றவும் (`{"type": "function", "name": ...}`); `tool_choice` ஐப் பயன்படுத்துங்கள்; கருவி முடிவுகளை `{"type": "function_call_output", "call_id": ..., "output": ...}` பொருட்களாக திருப்பவும் (`{"role": "tool", ...}` அல்ல).
-- **கருவி சுற்றுப்பயணங்கள்**: மாதிரி செயல்பாட்டு அழைப்புகளை மீட்டமைக்கும் போது, குரல் (conversation)க்கு `response.output` பொருட்களை சேர்க்கவும் (கையால் `{"role": "assistant", "tool_calls": [...]}` அகராதி அல்ல), பின்னர் ஒவ்வொரு முடிவிற்கும் `function_call_output` பொருட்களைச் சேர்க்கவும்.
-- **சிறிய-துடிப்பான கருவி எடுத்துக்காட்டுகள்**: உரையாடல் கடினமாக நிரலிடப்பட்ட கருவி கால் எடுத்துக்காட்டுகளை உள்ளடக்கியால், அவைகளை `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` பொருட்களாக மாற்றவும். IDs `fc_` கொண்டு துவங்க வேண்டும்.
-- **`pydantic_function_tool()`**: இந்த உதவியாளர் இன்னும் பழைய பண்பல வடிவை உருவாக்குகிறது மற்றும் `responses.create()` உடன் **பொருந்தாது**. அதை கையால் கருவி வரையறைகள் அல்லது flattening வாய்ப்பாட்டுடன் மாற்றவும்.
-- **பல-திருப்பங்கள்**: செயலியில் உரையாடல் வரலாற்றை பராமரிக்கவும்; முன் திருப்பங்களை `input` பொருட்களின் மூலம் வழங்கவும்.
-- **வடிவமைப்பு**: Chat இன் மேல்நிலை `response_format` ஐ Responses இல் `text.format` ஆக மாற்றவும். ஒழுங்கான வடிவம்: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
-- **உள்ளடக்கப் பொருட்கள்**: Chat இல் `content[].type: "text"` ஐ Responses இல் `content[].type: "input_text"` ஆக மாற்றவும் இவை பயனர்/கணினி திருப்பங்களுக்கு.
-- **பட உள்ளடக்கப் பொருட்கள்**: Chat இல் `content[].type: "image_url"` ஐ Responses இல் `content[].type: "input_image"` ஆக மாற்றவும். `image_url` களம் ஒரு பண்பல பொருள் `{"url": "..."}` இருந்து ஒரு நேரான ஸ்ட்ரிங்காக மாறுகிறது. முன்பும் பின்னாலும் எடுத்துக்காட்டுகளுக்கு கட்டளை அட்டவணையை பார்க்கவும்.
-- **காரணம் முனைப்புக் கௌரவம்**: **மூலக் குறியீட்டில் ஏற்கனவே இருந்தால் மட்டுமே `reasoning`ஐ மாற்றவும்**.
-- **உள்ளடக்க வடிகட்டும் பிழை கையாளுதல்**: பிழை உடல் அமைப்பு மாற்றப்பட்டது. Chat Completions `error.body["innererror"]["content_filter_result"]` (ஒற்றை) பயன்படுத்தியது; Responses API `error.body["content_filters"][0]["content_filter_results"]` (பன்மை, ஒரு வரிசையில்) பயன்படுத்துகிறது. `innererror` அணுகும் குறியீடு `KeyError` எழுப்பும். புதிய பாதையை பயன்படுத்துவதற்காக மறுஆகச் செய்யவும்.
-- **நிரலாக்க HTTP அழைப்புகள்**: செயலி நேரடியாக ஏசூர் OpenAI REST API ஐ (`requests`, `httpx` போன்றவை மூலம்) `/openai/deployments/{name}/chat/completions?api-version=...` அழைக்கும் போது, அதை `/openai/v1/responses` ஆக மறுஆகச் செய்யவும். கோரிக்கை உடல் மாற்றங்கள்: `messages` → `input`, `max_output_tokens` மற்றும் `store: false` சேர்க்கவும், `api-version` கேள்விப் பராமரிப்பை நீக்கவும். பதில் உடல் மாற்றங்கள்: `choices[0].message.content` → `output[0].content[0].text` (குறிப்பு: `output_text` என்பது SDK வசதியின்மை அம்சம், நெருக்கடியான REST JSON இல் இல்லை).
+- **Chat Completions client**: `client.chat.completions.create` → `client.responses.create(...)`.
+- **Azure client constructors**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
+- **கருவிகள்**: உள்ளமைக்கப்பட்ட வடிவிலுள்ள function-calling கருவி வரையறைகளை (`{"type": "function", "function": {"name": ...}}`) தட்டையான Responses வடிவத்துக்கு மாற்றவும் (`{"type": "function", "name": ...}`); பயன்படுத்தவும் `tool_choice`; கருவி முடிவுகளை `{"type": "function_call_output", "call_id": ..., "output": ...}` உருப்படிகளாகத் திருப்பவும் (அல்ல `{"role": "tool", ...}`).
+- **கருவி அழைப்பு-திரும்புச் சுற்றுகள்**: மாதிரி செயல்பாட்டு அழைப்புகளைத் திருப்பி அளிக்கும்போது, சேர்க்கவும் `response.output` உரையாடலுக்கான உருப்படிகளை (கைமுறையான `{"role": "assistant", "tool_calls": [...]}` அகராதியை)பின்னர் ஒவ்வொரு முடிவுக்கும் உருப்படிகளைச் சேர்க்கவும். `function_call_output` உருப்படிகள்
+- **சில எடுத்துக்காட்டு கருவிகள்**: உரையாடலில் முன்கூட்டியே எழுதப்பட்ட கருவி அழைப்பு எடுத்துக்காட்டுகள் இருந்தால், அவற்றை இவ்வாறு மாற்றவும் `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` உருப்படிகள். ID-கள் இதிலிருந்து தொடங்க வேண்டும் `fc_`.
+- **`pydantic_function_tool()`**: இந்த உதவி நிரல் இன்னும் பழைய உள்ளமைக்கப்பட்ட வடிவத்தை உருவாக்குகிறது; இது **இணக்கமற்றது** உடன் `responses.create()`. கைமுறை கருவி வரையறைகள் அல்லது தட்டையாக்கும் wrapper-ஐப் பயன்படுத்தவும்.
+- **பல-சுற்று**: பயன்பாட்டில் உரையாடல் வரலாற்றைப் பராமரிக்கவும்; முந்தைய சுற்றுகளை இதன் வழியாக அனுப்பவும் `input` உருப்படிகள்.
+- **வடிவமைப்பு**: Chat-இன் உயர்நிலை `response_format` ஐ `text.format` ஆக Responses-இல் மாற்றவும். நிலையான வடிவம்: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
+- **உள்ளடக்க உருப்படிகள்**: Chat-ஐ `content[].type: "text"` Responses-ஆக மாற்றவும் `content[].type: "input_text"` பயனர்/அமைப்பு சுற்றுகளுக்கு.
+- **பட உள்ளடக்க உருப்படிகள்**: Chat-ஐ `content[].type: "image_url"` Responses-ஆக மாற்றவும் `content[].type: "input_image"`. `image_url` புலம் உள்ளமைக்கப்பட்ட பொருளிலிருந்து `{"url": "..."}` எளிய உரையாக மாறுகிறது. முன்/பின் எடுத்துக்காட்டுகளுக்கு ஏமாற்றுத் தாளைப் பார்க்கவும்.
+- **காரணமறிதல் முயற்சி**: **ஏற்கெனவே இருந்தால் மட்டுமே இடமாற்றம் செய்யவும் `reasoning` அசல் குறியீட்டில்**.
+- **உள்ளடக்க வடிகட்டி பிழைக் கையாளல்**: பிழை உடலின் கட்டமைப்பு மாறியுள்ளது. Chat Completions பயன்படுத்தியது `error.body["innererror"]["content_filter_result"]` (ஒருமை); Responses API பயன்படுத்துவது `error.body["content_filters"][0]["content_filter_results"]` (ஒரு வரிசைக்குள் பன்மை)அணுகும் குறியீடு `innererror` ஏற்படுத்தும் `KeyError`. புதிய பாதையைப் பயன்படுத்துமாறு மாற்றவும்.
+- **நேரடி HTTP அழைப்புகள்**: பயன்பாடு Azure OpenAI REST API-ஐ நேரடியாக அழைத்தால் (இதன் வழியாக `requests`, `httpx`போன்றவை.) பயன்படுத்தி `/openai/deployments/{name}/chat/completions?api-version=...`ஆக மாற்றவும் `/openai/v1/responses`. கோரிக்கை உடல் மாறுகிறது: `messages` → `input`சேர்க்கவும் `max_output_tokens` மற்றும் `store: false`நீக்கவும் `api-version` வினவல் அளவுரு. பதில் உடல் மாறுகிறது: `choices[0].message.content` → `output[0].content[0].text` (குறிப்பு: `output_text` இது SDK வசதிக்கான பண்பு; நேரடி REST JSON-இல் இல்லை).
 
 ---
 
-## படி 2: மாற்றத்தைக் கடைபிடிக்கவும்
+## படி 2: இடமாற்றத்தைச் செயல்படுத்தவும்
 
-### மாற்ற குறிப்புகள் (Chat Completions → Responses)
+### இடமாற்றக் குறிப்புகள் (Chat Completions → Responses)
 
-- **ஏன் மாற்ற வேண்டும்**: Responses என்பது உரை, கருவிகள் மற்றும் ஸ்ட்ரீமிங்கிற்கான ஒருங்கிணைந்த API ஆகும்; Chat Completions පැරණிய செயல்தளம். GPT-5 உடன் Responses சிறந்த செயல்திறனை வழங்க தேவை.
-- **HTTP**: ஏசூர் இறுதி புள்ளி `/openai/deployments/{name}/chat/completions` இருந்து `/openai/v1/responses` ஆக மாறுகிறது.
-- **புலங்கள்**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` மாறாது.
-- **வடிவமைப்பு**: `response_format` → `text.format` ஒரு பொருளாக.
-- **உள்ளடக்கப் பொருட்கள்**: Chat இல் `content[].type: "text"` ஐ Responses இல் `content[].type: "input_text"` ஆக மாற்றவும் கணினி/பயனர் திருப்பங்களுக்கு.
-- **பட உள்ளடக்கப் பொருட்கள்**: Chat `content[].type: "image_url"` ஐ Responses `content[].type: "input_image"` ஆக மாற்றவும். `image_url` களத்தை `{"image_url": {"url": "..."}}` இருந்து `{"image_url": "..."}` என்ற நேரான ஸ்ட்ரிங்காக விடவும் (HTTPS URL அல்லது `data:image/...;base64,...` தரவு URI ஆக).
+- **ஏன் இடமாற்றம் செய்ய வேண்டும்**: Responses என்பது உரை, கருவிகள், ஸ்ட்ரீமிங் ஆகியவற்றுக்கான ஒருங்கிணைந்த API; Chat Completions பழையது. GPT-5 உடன் சிறந்த செயல்திறனுக்கு Responses அவசியம்.
+- **HTTP**: Azure endpoint இதிலிருந்து மாறுகிறது `/openai/deployments/{name}/chat/completions` ஆக `/openai/v1/responses`.
+- **புலங்கள்**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` மாறாமல் இருக்கும்.
+- **வடிவமைப்பு**: `response_format` → `text.format` சரியான பொருளுடன்.
+- **உள்ளடக்க உருப்படிகள்**: Chat-ஐ `content[].type: "text"` Responses-ஆக மாற்றவும் `content[].type: "input_text"` அமைப்பு/பயனர் சுற்றுகளுக்கு.
+- **பட உள்ளடக்க உருப்படிகள்**: Chat-ஐ `content[].type: "image_url"` Responses-ஆக மாற்றவும் `content[].type: "input_image"`. இதைத் தட்டையாக்கவும் `image_url` புலத்தை `{"image_url": {"url": "..."}}` ஆக `{"image_url": "..."}` (எளிய உரை — HTTPS URL அல்லது `data:image/...;base64,...` data URI).
 
-### அளவுரு பொருத்தம் குறிப்பு
+### அளவுரு வரைபடக் குறிப்பு
 
 | Chat Completions | Responses API |
 |-----------------|---------------|
 | `prompt` | `input` |
-| `messages` | `input` (பொருட்களின் வரிசை) |
+| `messages` | `input` (உருப்படிகளின் வரிசை) |
 | `max_tokens` | `max_output_tokens` |
 | `response_format` | `text.format` (பொருள்) |
-| `temperature` | `temperature` (மாற்றமில்லாமல்) |
-| `stop` | `stop` (மாற்றமில்லாமல்) |
-| `frequency_penalty` | `frequency_penalty` (மாற்றமில்லாமல்) |
-| `presence_penalty` | `presence_penalty` (மாற்றமில்லாமல்) |
-| `tools` / function-calling | `tools` (மாற்றமில்லாமல்) |
-| `seed` | **நீக்கு** (ஆதரவு இல்லை) |
-| `store` | `store` (`false` ஆக அமைக்கவும்) |
+| `temperature` | `temperature` (மாற்றமில்லை) |
+| `stop` | `stop` (மாற்றமில்லை) |
+| `frequency_penalty` | `frequency_penalty` (மாற்றமில்லை) |
+| `presence_penalty` | `presence_penalty` (மாற்றமில்லை) |
+| `tools` / செயல்பாட்டு அழைப்பு | `tools` (மாற்றமில்லை) |
+| `seed` | **நீக்கவும்** (ஆதரிக்கப்படாது) |
+| `store` | `store` (இதற்கு அமைக்கவும் `false`) |
 | `content[].type: "text"` | `content[].type: "input_text"` |
 | `content[].type: "image_url"` | `content[].type: "input_image"` |
-| `"image_url": {"url": "..."}` | `"image_url": "..."` (நேரான ஸ்ட்ரிங்) |
+| `"image_url": {"url": "..."}` | `"image_url": "..."` (தட்டையான உரை) |
 
-முழுமையான முன்பும் பின்னரும் குறியீடு எடுத்துக்காட்டுகளுக்கு [cheat-sheet.md](./references/cheat-sheet.md) பார்க்கவும்.
+முழுமையான முன்/பின் குறியீட்டு எடுத்துக்காட்டுகளுக்கு, பார்க்கவும் [cheat-sheet.md](./references/cheat-sheet.md).
 
-சோதனை கட்டமைப்பு மாற்றங்களுக்கு (மோகிகள், ஸ்நாப்ப்ஷாட்கள், உறுதிப்படுத்தல்கள்) [test-migration.md](./references/test-migration.md) பார்க்கவும்.
+சோதனை உள்கட்டமைப்பு இடமாற்றத்திற்கு (mocks, snapshots, assertions)பார்க்கவும் [test-migration.md](./references/test-migration.md).
 
-பிழைகள் மற்றும் கெட்டதனங்கள் சந்திக்கும் போது [troubleshooting.md](./references/troubleshooting.md) பார்க்கவும்.
-
----
-
-## தரவு வைத்தல் & நிலைமை
-
-- அனைத்து Responses கோரிக்கைகளிலும் `store: false` ஐ அமைக்கவும்.
-- முந்தய செய்தி ஐடியை மற்றும் சர்வர்-பாரம்பரியக் காணொளியை நம்ப வேண்டாம்; நிலையை கிளையன்ட் நிர்வகிக்கவும் மற்றும் எ Metadata ஐ குறைக்கவும்.
+சிக்கல்களைத் தீர்க்கும் தகவல்கள் மற்றும் எதிர்பாராத நிலைகளுக்கு, பார்க்கவும் [troubleshooting.md](./references/troubleshooting.md).
 
 ---
 
-## ஏற்றுக்கொள்ளும் நிபந்தனைகள்
+## தரவு தக்கவைப்பு மற்றும் நிலை
 
-### குறியீட்டு நிலை வாவிகள் (எல்லாம் கடந்து செல்ல வேண்டும்)
+- அமைக்கவும் `store: false` அனைத்து Responses கோரிக்கைகளிலும்.
+- முந்தைய செய்தி ID-கள் அல்லது சேவையகத்தில் சேமிக்கப்பட்ட சூழலை நம்ப வேண்டாம்; நிலையை கிளையன்ட் நிர்வகிக்கட்டும், மேலும் metadata-ஐக் குறைக்கவும்.
 
-- [ ] மாற்றப்பட்ட கோப்புகளில் `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` எனும் பொருந்தல்கள் எதுவும் இல்லை.
-- [ ] அனைத்து கட்டமைப்பாளர்களும் v1 இறுதி புள்ளியுடன் `OpenAI`/`AsyncOpenAI` பயன்படுத்துகின்றன; `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` பொருந்தல்கள் இல்லை.
-- [ ] GitHub மாதிரிகள் குறியீட்டு பாதைகள் அகற்றப்பட்டுள்ளன; `rg "models\.github\.ai|models\.inference\.ai\.azure"` பொருந்தல்கள் இல்லை.
-- [ ] `rg "OpenAIChatCompletionClient"` பொருந்தல்கள் இல்லை — MAF 1.0.0+ குறியீடு `OpenAIChatClient` (Responses API பயன்படுத்துவது) ஐப் பயன்படுத்துகிறது. முந்தைய 1.0.0 முனையை `agent-framework-openai>=1.0.0` இல் மேம்படுத்தவும்.
-- [ ] அனைத்து `ChatOpenAI(...)` அழைப்புகளும் `use_responses_api=True` அடங்கும்.
-- [ ] அனைத்து பதில் அணுகலும் `resp.output_text` அல்லது Responses வெளியீட்டு விளக்கக் கோவை பயன்படுத்துகிறது; `rg "choices\[0\]"` பொருந்தல்கள் இல்லை.
-- [ ] மேல் நிலை `response_format` இல்லை; அனைத்து அமைந்த வெளியீடுகள் `text={"format": {...}}` ஐப் பயன்படுத்தும்.
-- [ ] `openai>=1.108.1` மற்றும் `azure-identity` `requirements.txt` அல்லது `pyproject.toml` இல்; சார்புகள் மீண்டும் நிறுவப்பட்டுள்ளன.
-- [ ] அனைத்து `responses.create` அழைப்புகளிலும் `store=False` அமைக்கப்பட்டுள்ளது.
-- [ ] எந்த கிளையன்ட் கட்டமைப்பிலும் `api_version` இல்லை; `AZURE_OPENAI_API_VERSION` சுற்றுச்சூழல் கோப்புகளிலிருந்து மற்றும் கட்டமைப்பிலிருந்து அகற்றப்பட்டது.
+---
 
-### சோதனை கட்டமைப்பு வாவிகள் (எல்லாம் கடந்து செல்ல வேண்டும்)
+## ஏற்பு அளவுகோல்கள்
 
-- [ ] `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/` பொருந்தல்கள் இல்லை.
-- [ ] `rg "_azure_ad_token_provider" tests/` பொருந்தல்கள் இல்லை — உறுதிப்படுத்தல்கள் `isinstance(client, AsyncOpenAI)` அல்லது `base_url` சரிபார்க்கும்.
-- [ ] `rg "prompt_filter_results|content_filter_results" tests/` பொருந்தல்கள் இல்லை — Azure-சர்வரை சார்ந்த வடிகட் மோகிகள் நீக்கப்பட்டுள்ளன.
-- [ ] மோகி அம்சங்கள் `kwargs.get("input")` ஐப் பயன்படுத்தும்; `kwargs.get("messages")` அல்ல.
-- [ ] ஸ்நாப்ப்ஷாட் / தங்கக் கோப்புகள் Responses ஸ்ட்ரீமிங் வடிவத்திற்கு அப்டேட் செய்யப்பட்டுள்ளன (`choices[0]`, `function_call`, `logprobs` இல்லை).
-- [ ] அனைத்து சோதனைகள் `pytest` மூலம் தோல்வியின்றி வெற்றியடைகின்றன.
+### குறியீட்டு நிலை நுழைவாயில்கள் (அனைத்தும் தேர்ச்சி பெற வேண்டும்)
 
-### நடத்தும் விதி வாவிகள் (கைமுறைமையாக அல்லது சோதனை கருவி மூலம் சரிபார்க்கவும்)
+- [ ] இதற்கான பொருத்தங்கள் பூஜ்ஜியம் `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` இடமாற்றிய கோப்புகளில்.
+- [ ] இதற்கான பொருத்தங்கள் பூஜ்ஜியம் `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — அனைத்து கட்டமைப்பாளர்களும் இதைப் பயன்படுத்த வேண்டும் `OpenAI`/`AsyncOpenAI` v1 endpoint உடன்.
+- [ ] இதற்கான பொருத்தங்கள் பூஜ்ஜியம் `rg "models\.github\.ai|models\.inference\.ai\.azure"` — GitHub Models குறியீட்டுப் பாதைகள் அகற்றப்பட்டன.
+- [ ] இதற்கான பொருத்தங்கள் பூஜ்ஜியம் `rg "OpenAIChatCompletionClient"` — MAF 1.0.0+ குறியீடு இதைப் பயன்படுத்துகிறது `OpenAIChatClient` (இது Responses API-ஐப் பயன்படுத்துகிறது). 1.0.0-க்கு முந்தைய பதிப்பில் இருந்தால், மேம்படுத்தவும் `agent-framework-openai>=1.0.0`.
+- [ ] அனைத்து `ChatOpenAI(...)` அழைப்புகளிலும் இடம்பெற வேண்டும் `use_responses_api=True`.
+- [ ] இதற்கான பொருத்தங்கள் பூஜ்ஜியம் `rg "choices\[0\]"` — அனைத்து பதில் அணுகலும் இதைப் பயன்படுத்துகிறது `resp.output_text` அல்லது Responses வெளியீட்டுத் திட்டத்தை.
+- [ ] உயர்நிலையில் `response_format` இல்லை; அனைத்து கட்டமைக்கப்பட்ட வெளியீடும் இதைப் பயன்படுத்துகிறது `text={"format": {...}}`.
+- [ ] `openai>=1.108.1` மற்றும் `azure-identity` இதில் `requirements.txt` அல்லது `pyproject.toml`; சார்புகள் மீண்டும் நிறுவப்பட்டன.
+- [ ] `store=False` ஒவ்வொரு `responses.create` அழைப்பிலும் அமைக்கவும்.
+- [ ] இல்லை `api_version` கிளையன்ட் உருவாக்கத்தில்; `AZURE_OPENAI_API_VERSION` சூழல் கோப்புகள் மற்றும் உள்கட்டமைப்பிலிருந்து அகற்றப்பட்டது.
 
-- [ ] **அடிப்படை முடிவு**: ஸ்ட்ரீமிங் இல்லாத `responses.create` வெறுமையான அல்லாத `output_text` ஐ திருப்புகிறது.
-- [ ] **ஸ்ட்ரீம் சமம்**: மூலக் குறியீடு ஸ்ட்ரீமிங் பயன்படுத்தியிருந்தால், மாற்றப்பட்ட குறியீடும் ஸ்ட்ரீம் பண்ணி `response.output_text.delta` நிகழ்வுகளை வெறுமை அல்லாத டெல்டாக்கள் உடன் வழங்கும்.
-- [ ] **சீரமைக்கப்பட்ட வெளியீடு**: `text.format` `json_schema` உடன் பயன்படுத்தப்படும் போது, `json.loads(resp.output_text)` வெற்றிகரமாக நிறைவேற்று மற்றும் அட்டவணையை பொருந்தும்.
-- [ ] **கருவி-கால் சுற்று**: கருவிகள் பயன்படுத்தப்பட்டால், மாதிரி கருவி அழைப்புகளை விடுக்கும், செயலி அவற்றைச் செயல்படுத்தும், பின்னர் தொடரும் கோரிக்கை இறுதி `output_text` ஐ வழங்கும் ( முடிவற்ற சுற்று இல்லை).
-- [ ] **சர்வதேச சமம்**: `AsyncAzureOpenAI` பயன்படுத்தியிருந்தால், `AsyncOpenAI` நீட்டிப்பு await உடன் வேலை செய்வதை உறுதிப்படுத்தவும்.
-- [ ] **பிழை விகிதம்**: முந்தைய நிலைமையைவிட 400/401/404 பிழைகள் கூடாது.
+### சோதனை உள்கட்டமைப்பு நுழைவாயில்கள் (அனைத்தும் தேர்ச்சி பெற வேண்டும்)
 
-### வழங்கவேண்டியவை
+- [ ] இதற்கான பொருத்தங்கள் பூஜ்ஜியம் `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
+- [ ] இதற்கான பொருத்தங்கள் பூஜ்ஜியம் `rg "_azure_ad_token_provider" tests/` — உறுதிப்படுத்தல்கள் இதைச் சரிபார்க்குமாறு புதுப்பிக்கப்பட்டன `isinstance(client, AsyncOpenAI)` அல்லது `base_url`.
+- [ ] இதற்கான பொருத்தங்கள் பூஜ்ஜியம் `rg "prompt_filter_results|content_filter_results" tests/` — Azure-க்கே உரிய filter mocks அகற்றப்பட்டன.
+- [ ] Mock fixtures இதைப் பயன்படுத்துகின்றன `kwargs.get("input")` அல்ல `kwargs.get("messages")`.
+- [ ] Snapshot / கோல்டன் கோப்புகள் Responses streaming வடிவத்துக்கு புதுப்பிக்கப்பட்டன (இல்லை `choices[0]`, `function_call`, `logprobs`போன்றவை.).
+- [ ] `pytest` அனைத்து சோதனைப் புதுப்பிப்புகளுக்குப் பிறகு, பூஜ்ஜிய தோல்விகளுடன் தேர்ச்சி பெறுகிறது.
 
-- தொகுப்பு மாற்றப்பட்ட கோப்புகளை, பழைய அழைப்புகளின் எண்ணிக்கையை முன்பும் பின்னரும், அடுத்து எடுக்கும் படிகளை உள்ளடக்கும்.
-- மாற்றங்கள் வேலைநாட் திருத்தங்கள் மட்டுமே (கமிட் இல்லை).
+### நடத்தை நுழைவாயில்கள் (கைமுறையாகவோ சோதனை harness மூலமாகவோ சரிபார்க்கவும்)
+
+- [ ] **அடிப்படை நிறைவு**: ஸ்ட்ரீமிங் அல்லாதது `responses.create` வெறுமையல்லாததைத் திருப்பி அளிக்கிறது `output_text`.
+- [ ] **ஸ்ட்ரீம் ஒத்திசைவு**: அசல் குறியீடு ஸ்ட்ரீமிங்கைப் பயன்படுத்தியிருந்தால், இடமாற்றிய குறியீடும் ஸ்ட்ரீம் செய்து, `response.output_text.delta` வெறுமையல்லாத delta-களுடன் நிகழ்வுகளை வழங்கும்.
+- [ ] **கட்டமைக்கப்பட்ட வெளியீடு**: பயன்படுத்தினால் `text.format` உடன் `json_schema`, `json.loads(resp.output_text)` வெற்றிகரமாக முடிந்து, திட்டத்துடன் பொருந்துகிறது.
+- [ ] **கருவி அழைப்பு சுழற்சி**: கருவிகள் பயன்படுத்தப்பட்டால், மாதிரி கருவி அழைப்புகளை வழங்குகிறது, பயன்பாடு அவற்றைச் செயல்படுத்துகிறது, மேலும் தொடர்க் கோரிக்கை இறுதி பதிலைத் திருப்பி அளிக்கிறது `output_text` (முடிவற்ற சுழற்சி இல்லை).
+- [ ] **ஒத்திசைவற்ற செயல்பாட்டு ஒத்திசைவு**: என்றால் `AsyncAzureOpenAI` பயன்படுத்தப்பட்டது, `AsyncOpenAI` இதனுடன் இணையானது செயல்படுகிறது `await`.
+- [ ] **பிழை விகிதம்**: புதிய 400 பிழைகள் இல்லை/401/இடமாற்றத்திற்கு முந்தைய அடிப்படை அளவுடன் ஒப்பிடும்போது 404 பிழைகள் இல்லை.
+
+### வழங்க வேண்டியவை
+
+- சுருக்கத்தில் திருத்தப்பட்ட கோப்புகள், பழைய அழைப்பு இடங்களின் முன்/பின் எண்ணிக்கைகள், அடுத்த படிகள் ஆகியவை அடங்கும்.
+- மாற்றங்கள் செயல்பாட்டு மரத்தில் செய்யப்பட்ட திருத்தங்கள் மட்டுமே (commit-கள் இல்லை).
 
 ---
 
@@ -406,19 +405,19 @@ rg "api-version="
 | தொகுப்பு | குறைந்தபட்ச பதிப்பு |
 |---------|----------------|
 | `openai` | `>=1.108.1` |
-| `azure-identity` | EntraID அங்கீகாரத்திற்கான நடுத்தர பதிப்பு |
+| `azure-identity` | சமீபத்தியது (EntraID அங்கீகாரத்திற்காக) |
 
 ---
 
-## குறிப்பு வழிகாட்டிகள்
+## மேற்கோள்கள்
 
-- [மாயாவியாக உள்ளடக்கக் குறியீடுகள் — எல்லா குறியீட்டும்](./references/cheat-sheet.md)
-- [சோதனை மாற்றம் — மோகிகள், ஸ்நாப்ப்ஷாட்கள், உறுதிப்படுத்தல்கள்](./references/test-migration.md)
-- [பிழை தீர்வு — பிழைகள், ஆபத்து அட்டவணை, கெட்டதனங்கள்](./references/troubleshooting.md)
-- [detect_legacy.py — தானியங்கி ஸ்கானர்](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
-- [ஏசூர் OpenAI தொடக்க தொகுப்பு](https://aka.ms/openai/start)
-- [ஏசூர் OpenAI Responses API ஆவணங்கள்](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
-- [ஏசூர் OpenAI API பதிப்பு ஆயுள்](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
+- [ஏமாற்றுத் தாள் — அனைத்து குறியீட்டு துணுக்குகளும்](./references/cheat-sheet.md)
+- [சோதனை இடமாற்றம் — mocks, snapshots, assertions](./references/test-migration.md)
+- [சிக்கல் தீர்த்தல் — பிழைகள், அபாய அட்டவணை, எதிர்பாராத நிலைகள்](./references/troubleshooting.md)
+- [detect_legacy.py — தானியங்கி ஸ்கேனர்](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
+- [Azure OpenAI Starter Kit](https://aka.ms/openai/start)
+- [Azure OpenAI Responses API ஆவணங்கள்](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
+- [Azure OpenAI API பதிப்பு வாழ்க்கைச்சுழற்சி](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
 - [OpenAI Responses API குறிப்பு](https://platform.openai.com/docs/api-reference/responses)
 
 ---

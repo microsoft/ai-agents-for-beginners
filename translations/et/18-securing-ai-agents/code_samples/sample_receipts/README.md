@@ -1,24 +1,24 @@
-# Näidisarvete fikstuurid
+# Näidiskviitungite failid
 
-Neli eelnevalt genereeritud arvefaili, mida saab uurida ilma märkmikku käivitamata.
+Neli eelgenereeritud kviitungifaili, mida saab uurida märkmikku käivitamata.
 
-| Fail | Mis see on |
+| Fail | Sisu |
 |---|---|
-| `01_valid_receipt.json` | Kehtiv allkirjastatud arve `lookup_flights` tööriista kutse jaoks. Kontroll tagastab True. |
-| `02_tampered_receipt.json` | Sama arve, mille ühte välja on pärast allkirjastamist muudetud. Kontroll tagastab False. |
-| `03_chain_three_receipts.json` | Kolme kehtiva arve ahel (otsi, hoia, broneeri), kus igaüks on eelnevaga seotud `previous_receipt_hash` abil. |
-| `04_resigned_receipt.json` | Sama arve on rikutud ja seejärel ründaja poolt uuesti allkirjastatud, millel on ründaja enda avalik võti manustatud. Kontrollib selle sees oleva võtmega. Ebaõnnestub väljaandja võtme vastu. |
+| `01_valid_receipt.json` | Kehtiv allkirjastatud kviitung ühe `lookup_flights` tööriistakutse jaoks. Kontrollimine tagastab True. |
+| `02_tampered_receipt.json` | Sama kviitung, mille üht välja muudeti pärast allkirjastamist. Kontrollimine tagastab False. |
+| `03_chain_three_receipts.json` | Kolmest kehtivast kviitungist koosnev ahel (otsing, hoidmine, broneerimine) koos `previous_receipt_hash` igaüks viitab eelmisele. |
+| `04_resigned_receipt.json` | Sama kviitung, mida muudeti ja seejärel ründaja poolt uuesti allkirjastati ning millesse lisati ründaja enda avalik võti. Kontrollimine õnnestub selles sisalduva võtmega, kuid ebaõnnestub väljastaja võtmega. |
 
-Fikstuurid allkirjastavad kandeotstarbelised kanonilised JCS-baidid otse Ed25519-ga.
-SHA-256 jääb kasutusse sisusegmentide ja arve-ahelate linkide jaoks, mitte
-täiendava eel-tiheduse jaoks enne allkirjastamist.
+Fixture-failid allkirjastavad koormuse kanoonilised JCS-baidid otse Ed25519-ga.
+SHA-256 kasutatakse endiselt sisu räside ja kviitungiahela viidete jaoks, mitte
+täiendava eelräsi arvutamiseks enne allkirjastamist.
 
 ## Näidiste kontrollimine
 
-Käivitage `18-signed-receipts.ipynb` juures esmalt Setup ja sektsioonid 1 kuni 3.
-Sektsioon 3 määratleb `verify_chain`; üksnes sektsioonid 1 ja 2 ei ole piisavad.
-Seejärel käivitage järgmine plokk uues lahtris, kasutades sülearvuti töökaustana
-`18-securing-ai-agents/code_samples`. Allpool olevad fikstuuride teed on suhtelised
+Märkmikus `18-signed-receipts.ipynb`, käivita esmalt Setup ja jaotised 1 kuni 3.
+Jaotises 3 määratletakse `verify_chain`; ainult jaotistest 1 ja 2 ei piisa.
+Seejärel käivita järgmine plokk uues lahtris, nii et märkmiku töökataloog oleks
+määratud väärtuseks `18-securing-ai-agents/code_samples`. Allolevad fixture-failide teed on suhtelised
 selle kataloogi suhtes.
 
 ```python
@@ -51,57 +51,57 @@ print(f"Forged, checked against issuer key:  "
       f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-### Näite kontrollimine ilma Jupyteri kasutamata
+### Näite kontrollimine Jupyterita
 
-Hoidla juurkataloogist installige tunni sõltuvused ja käivitage:
+Käivita hoidla juurkataloogist õppetunni sõltuvuste installimine ja käivita:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Need testid käivitavad märkmiku Pythoni näited ja eespool oleva täpse README ploki.
-Samuti kontrollivad nad, et kontrollijad lükkavad tagasi manipuleeritud ja kinnitamata võtmed.
-Testid vahele jätavad märkmiku `%pip` häälestuslähtri, kuna sõltuvused
-paigaldatakse eraldi. Need ei muuda märkmikku ega fikatuure.
+Need testid käivitavad märkmiku Pythoni näited ja täpselt ülaltoodud README-ploki.
+Samuti kontrollivad need, et kontrollijad lükkavad võltsimise ja kinnitamata võtmed tagasi.
+Testid jätavad märkmiku `%pip` seadistuslahtri vahele, sest sõltuvused
+installitakse eraldi. Need ei muuda märkmikku ega fixture-faile.
 
 ## Kuidas need genereeriti
 
-Fiksatuurid kasutavad sama koodirada kui märkmik, kus on üks fikseeritud allkirjastamise võti
-ja fikseeritud ajatemplid baitide kordustootmise tagamiseks. Genereerimiseks:
+Fixture-failid kasutavad märkmikuga sama kooditeed, üht kindlat allkirjastamisvõtit
+ja fikseeritud ajatempleid baitide tasemel reprodutseeritavuse tagamiseks. Uuesti genereerimiseks:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Skript on selles kataloogis aadressil `generate_fixtures.py`.)
+(Skript asub `generate_fixtures.py` selles kataloogis.)
 
-`../test_signed_receipts.py` kontrollib kõike seda automaatselt: see käivitab
-märkmiku koodi, kinnitab neid nelja fiksatuuri märkmiku
-`verify_receipt` ja `verify_chain` abil ning kinnitab, et fiksatuuride
-uuesti genereerimine annab täpselt samad baidid. Alates `code_samples`:
+`../test_signed_receipts.py` kontrollib seda kõike automaatselt: käivitab
+märkmiku koodi, kontrollib neid nelja fixture-faili märkmiku
+`verify_receipt` ja `verify_chain`abil ning kinnitab, et fixture-failide uuesti genereerimine annab identsed baidid.
+Asukohast `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Mida õpilased õpivad, kui uurivad toorest JSON-i
+## Mida õpilased toor-JSON-i uurides õpivad
 
-Toore kviitungiformaadi lugemine arendab intuitsiooni, mida märkmiku lahtrid
-alati ei avalda. Õpilased, kes sirvivad JSON-i, märkavad sageli:
+Toorkviitungi vormingu lugemine aitab kujundada arusaama, mida märkmiku lahtrid
+alati ei paku. Õpilased, kes JSON-i põgusalt sirvivad, märkavad sageli järgmist:
 
-1. Allkiri on opakne base64url-string, kuid kõik teised väljad on lihtsad
-   loetavad JSON-id. Allkiri ei krüpteeri sisu; see tunnistab selle õigsust.
-2. `public_key` on kviitungisse manustatud, mis teeb faili
-   iseseisvaks, kuid see ei ole, mille vastu audiitor kontrollib. Võrrelge
-   `02_tampered_receipt.json` ja `04_resigned_receipt.json`: mõlemad muudeti pärast allkirjastamist,
-   kuid teist allkirjastati ründaja omavõtmega uuesti,
-   nii et see kinnitab enda kanda oleva võtme vastu. Manustatud võti
-   näitab, et fail on sisemiselt kooskõlas. Ainult teistelt
-   saadud võti ütleb, kes selle välja andis.
-3. Ühe tähemärgi muutmine mistahes väljal väljaspool `signature` ja selle faili uuesti
-   võrdlemine `02_tampered_receipt.json`-ga teeb
-   bait-tasandi mehhanismi käegakatsutavaks.
+1. Allkiri on läbipaistmatu base64url-string, kuid kõik muud väljad on lihtloetav
+   JSON. Allkiri ei krüpti sisu, vaid tõendab selle autentsust.
+2. Võti `public_key` on kviitungisse manustatud, mis muudab faili
+   iseseisvaks, kuid audiitor ei kontrolli selle alusel. Võrdle
+   `02_tampered_receipt.json` failiga `04_resigned_receipt.json`: mõlemat
+   muudeti pärast allkirjastamist, kuid teine allkirjastati uuesti ründaja
+   enda võtmega, seega saab seda kontrollida võtmega, mida see sisaldab. Manustatud võti
+   näitab, et fail on sisemiselt kooskõlaline. Ainult mujalt hangitud võti
+   ütleb, kes selle väljastas.
+3. Üheainsa märgi muutmine mis tahes väljal väljaspool `signature`, seejärel
+   selle faili uuesti võrdlemine failiga `02_tampered_receipt.json`, muudab
+   baiditaseme mehhanismi käegakatsutavaks.
 
 ---
 

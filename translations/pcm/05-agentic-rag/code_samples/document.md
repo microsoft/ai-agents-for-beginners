@@ -1,22 +1,22 @@
-# Polisi insurance wey Contoso make for travel
+# Contoso travel insurance policy
 
-Dis polisi wey no real na training data for course sample. E no describe any real insurance product.
+Dis policy na fictional training data for di course sample. E no describe any real insurance product.
 
 ## Emergency medical expenses
 
-Dem go cover emergency medical expenses wey qualify reach £50,000 for each traveller. Keep receipts wey show each item, and contact assistance team as soon as e safe to do am.
+Dem go cover eligible emergency medical expenses up to £50,000 for each traveller. Keep receipts wey show each item, and contact di assistance team as soon as e safe to do so.
 
 ## Trip cancellation
 
-Dem go cover cancellation reach £2,000 for each traveller when event wey dey for list, and wey nobody expect, stop travel. Dem no go cover change of plan or cancellation wey event wey person don know cause.
+Dem go cover cancellation up to £2,000 for each traveller if an event wey dem list, and wey nobody expect, stop travel. Change of plans or cancellation wey happen because of an event wey person don know about no dey covered.
 
-## Wetin dem no cover
+## Wetin no dey covered
 
-Di polisi no cover normal medical care, baggage wey person leave without watching, or cost wey pass di limits wey dem talk here.
+Di policy no cover routine medical care, baggage wey person leave unattended, or costs wey pass di limits wey dey here.
 
-## Example documents for claim
+## Example claim documents
 
-When you make claim, submit proof of di event wey dem cover, receipts, and travel documents. Dis example no get any real polisi number or personal information.
+Submit proof of di event wey dey covered, receipts, and travel documents with your claim. Dis example no get any real policy number or personal information.
 
 ---
 

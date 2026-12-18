@@ -1,40 +1,40 @@
-# 🎨 Agentpõhised disainimustrid Microsoft Foundryga (Responses API) (.NET)
+# 🎨 Agentipõhise disaini mustrid Microsoft Foundrys (Responses API) (.NET)
 
 ## 📋 Õpieesmärgid
 
-See näide tutvustab ettevõttekasutuseks sobivaid disainimustreid intelligentsete agentide loomiseks Microsoft Agent Frameworkiga .NET-is ja Microsoft Foundry (Responses API) integratsiooniga. Õpid tundma professionaalseid mustreid ja arhitektuurseid lähenemisi, mis aitavad luua tootmiskõlblikke, hooldatavaid ja skaleeritavaid agente.
+See näide tutvustab ettevõttekasutuseks sobivaid disainimustreid intelligentsete agentide loomiseks, kasutades .NET-is Microsoft Agent Frameworki koos Microsoft Foundry (Responses API) integratsiooniga. Õpid professionaalseid mustreid ja arhitektuurilisi lähenemisviise, mille abil muuta agendid tootmiskeskkonna jaoks valmis, hooldatavaks ja skaleeritavaks.
 
-### Ettevõttekasutuseks sobivad disainimustrid
+### Ettevõttekasutuseks mõeldud disainimustrid
 
-- 🏭 **Tehase muster**: Agentide standardiseeritud loomine sõltuvussüstimisega
-- 🔧 **Ehitaja muster**: Agendi sujuv konfigureerimine ja seadistamine
-- 🧵 **Lõimekindlad mustrid**: Samaaegsete vestluste haldamine
+- 🏭 **Tehase muster**: Standardiseeritud agentide loomine sõltuvussüstimise abil
+- 🔧 **Koostaja muster**: Agendi sujuv konfiguratsioon ja seadistamine
+- 🧵 **Lõimede ohutud mustrid**: Samaaegsete vestluste haldamine
 - 📋 **Hoidla muster**: Tööriistade ja võimaluste korraldatud haldamine
 
-## 🎯 .NET-i arhitektuurilised eelised
+## 🎯 .NET-i arhitektuuri eelised
 
-### Ettevõttekasutuseks mõeldud funktsioonid
+### Ettevõttefunktsioonid
 
-- **Tugev tüübistus**: Kompileerimisaegne valideerimine ja IntelliSense'i tugi
+- **Tugev tüübikontroll**: Kompileerimisaegne valideerimine ja IntelliSense'i tugi
 - **Sõltuvussüstimine**: Sisseehitatud DI-konteineri integratsioon
-- **Konfiguratsiooni haldamine**: IConfiguration ja Optionsi mustrid
-- **Async/Await**: Esmaklassiline asünkroonse programmeerimise tugi
+- **Konfiguratsiooni haldamine**: IConfigurationi ja Optionsi mustrid
+- **Async/Await**: Esmajärguline asünkroonse programmeerimise tugi
 
-### Tootmiskõlblikud mustrid
+### Tootmiskeskkonnaks valmis mustrid
 
 - **Logimise integratsioon**: ILoggeri ja struktureeritud logimise tugi
 - **Tervisekontrollid**: Sisseehitatud seire ja diagnostika
-- **Konfiguratsiooni valideerimine**: Tugev tüübistus andmemärkustega
-- **Vigade käsitlemine**: Struktureeritud erindite haldamine
+- **Konfiguratsiooni valideerimine**: Tugev tüübikontroll koos andmemärkustega
+- **Vigade käsitlemine**: Struktureeritud erandihaldus
 
 ## 🔧 Tehniline arhitektuur
 
-### .NET-i põhikomponendid
+### Peamised .NET-i komponendid
 
-- **Microsoft.Extensions.AI**: Ühtsed tehisintellektiteenuste abstraktsioonid
+- **Microsoft.Extensions.AI**: Ühtsed tehisintellekti teenuste abstraktsioonid
 - **Microsoft.Agents.AI**: Ettevõttekasutuseks mõeldud agentide orkestreerimise raamistik
 - **Microsoft Foundry (Responses API)**: Suure jõudlusega API-kliendi mustrid
-- **Konfiguratsioonisüsteem**: appsettings.jsoni ja keskkonna integratsioon
+- **Konfiguratsioonisüsteem**: appsettings.json-i ja keskkonna integratsioon
 
 ### Disainimustrite rakendamine
 
@@ -50,84 +50,84 @@ graph LR
 
 ### 1. **Loomismustrid**
 
-- **Agenditehas**: Agentide tsentraliseeritud loomine ühtse konfiguratsiooniga
-- **Ehitaja muster**: Sujuv API keerukaks agendi konfigureerimiseks
+- **Agenditehas**: Agentide keskne loomine ühtse konfiguratsiooniga
+- **Koostaja muster**: Sujuv API keerukate agentide seadistamiseks
 - **Singletoni muster**: Jagatud ressursside ja konfiguratsiooni haldamine
-- **Sõltuvussüstimine**: Lõtv sidestus ja testitavus
+- **Sõltuvussüstimine**: Lõtv sidusus ja testitavus
 
 ### 2. **Käitumismustrid**
 
-- **Strateegiamuster**: Vahetatavad tööriistade käitamise strateegiad
-- **Käsu muster**: Kapseldatud agenditoimingud tagasivõtmise ja uuestitegemise võimalusega
-- **Vaatlejamuster**: Sündmustepõhine agentide elutsükli haldamine
-- **Mallimeetod**: Standardiseeritud agendi käitamise töövood
+- **Strateegiamuster**: Vahetatavad tööriistade käivitamise strateegiad
+- **Käsu muster**: Kapseldatud agenditoimingud tagasivõtmise/ja uuesti tegemise võimalusega
+- **Vaatleja muster**: Sündmuspõhine agendi elutsükli haldamine
+- **Mallimeetod**: Standardiseeritud agendi käivitamise töövood
 
 ### 3. **Struktuurimustrid**
 
 - **Adapteri muster**: Microsoft Foundry (Responses API) integratsioonikiht
-- **Dekoraatori muster**: Agendi võimaluste täiustamine
-- **Fassaadi muster**: Lihtsustatud agendiga suhtlemise liidesed
-- **Proksimuster**: Laisk laadimine ja jõudluse parandamiseks vahemällu salvestamine
+- **Dekoraatori muster**: Agendi võimaluste laiendamine
+- **Fassaadimuster**: Lihtsustatud agendiga suhtlemise liidesed
+- **Proksimuster**: Laisk laadimine ja vahemällu salvestamine jõudluse parandamiseks
 
 ## 📚 .NET-i disainipõhimõtted
 
 ### SOLID-põhimõtted
 
 - **Üks vastutus**: Igal komponendil on üks selge eesmärk
-- **Avatus/suletus**: Laiendatav ilma muutmiseta
-- **Liskovi asendusprintsiip**: Liidestel põhinevad tööriistarakendused
-- **Liideste eraldamine**: Fokuseeritud ja sidusad liidesed
-- **Sõltuvuste ümberpööramine**: Sõltu abstraktsioonidest, mitte konkreetsetest teostustest
+- **Avatud/suletud**: Laiendatav ilma muutmata
+- **Liskovi asenduspõhimõte**: Liidesepõhised tööriistateostused
+- **Liideste eraldamise põhimõte**: Keskendunud ja sidusad liidesed
+- **Sõltuvuste pööramise põhimõte**: Sõltu abstraktsioonidest, mitte konkreetsetest teostustest
 
 ### Puhas arhitektuur
 
-- **Domeenikiht**: Agendi ja tööriistade põhialased abstraktsioonid
+- **Domeenikiht**: Agendi ja tööriistade põhialused
 - **Rakenduskiht**: Agentide orkestreerimine ja töövood
 - **Taristukiht**: Microsoft Foundry (Responses API) integratsioon ja välisteenused
 - **Esitluskiht**: Kasutajaga suhtlemine ja vastuste vormindamine
 
-## 🔒 Ettevõttelahenduste kaalutlused
+## 🔒 Ettevõttekasutuse kaalutlused
 
 ### Turvalisus
 
-- **Mandaatide haldamine**: API-võtmete turvaline käsitlemine IConfigurationiga
-- **Sisendi valideerimine**: Tugev tüübistus ja andmemärkustega valideerimine
+- **Mandaatide haldamine**: API-võtmete turvaline käsitlemine IConfigurationi abil
+- **Sisendi valideerimine**: Tugev tüübikontroll ja andmemärkustega valideerimine
 - **Väljundi puhastamine**: Vastuste turvaline töötlemine ja filtreerimine
-- **Auditilogimine**: Põhjalik toimingute jälgimine
+- **Auditilogimine**: Toimingute põhjalik jälgimine
 
 ### Jõudlus
 
 - **Asünkroonsusmustrid**: Mitteblokeerivad I/O-toimingud
-- **Ühenduste ühendkogum**: Tõhus HTTP-kliendi haldamine
+- **Ühenduste ühiskasutus**: Tõhus HTTP-kliendi haldamine
 - **Vahemällu salvestamine**: Vastuste vahemällu salvestamine jõudluse parandamiseks
-- **Ressursside haldamine**: Nõuetekohase vabastamise ja puhastamise mustrid
+- **Ressursside haldamine**: Õiged vabastamis- ja puhastamismustrid
 
 ### Skaleeritavus
 
-- **Lõimekindlus**: Agentide samaaegse käivitamise tugi
-- **Ressursside ühendkogum**: Ressursside tõhus kasutamine
-- **Koormuse haldamine**: Päringusageduse piiramine ja tagasisurve käsitlemine
+- **Lõimede ohutus**: Samaaegse agentide käivitamise tugi
+- **Ressursside ühiskasutus**: Ressursside tõhus kasutamine
+- **Koormuse haldamine**: Päringumäära piiramine ja tagasisurve käsitlemine
 - **Seire**: Jõudlusmõõdikud ja tervisekontrollid
 
 ## 🚀 Tootmiskeskkonda juurutamine
 
 - **Konfiguratsiooni haldamine**: Keskkonnapõhised sätted
 - **Logimisstrateegia**: Struktureeritud logimine korrelatsiooni-ID-dega
-- **Vigade käsitlemine**: Globaalne erindite käsitlemine koos nõuetekohase taastamisega
-- **Seire**: Application Insights ja jõudlusloendurid
+- **Vigade käsitlemine**: Globaalne erandite käsitlemine koos asjakohase taastamisega
+- **Seire**: Rakenduse ülevaated ja jõudlusloendurid
 - **Testimine**: Ühiktestid, integratsioonitestid ja koormustestimise mustrid
 
-Kas oled valmis .NET-iga ettevõttekasutuseks sobivaid intelligentseid agente looma? Kavandame midagi töökindlat! 🏢✨
+Kas oled valmis looma .NET-iga ettevõttekasutuseks sobivaid intelligentseid agente? Kavandame midagi töökindlat! 🏢✨
 
 ## 🚀 Alustamine
 
-Selle näite agendid töötavad protsessisiseselt. Mudeli järelduste tegemiseks kasutavad nad projekti Responses API-t; need ei ole Foundrys registreeritud agendiversioonid. Kinnitatud SDK-paketid märgivad mõned Responsesi ja tööriistade tüübid eksperimentaalseteks; näited lubavad need diagnostikateated selgesõnaliselt.
+Selle näite agendid töötavad protsessi sees. Järelduste tegemiseks kutsuvad nad projekti Responses API-t; need ei ole Foundrys registreeritud agendiversioonid. SDK fikseeritud paketiversioonid märgivad mõned Responses API ja tööriistade tüübid eksperimentaalseteks; näidetes lubatakse need diagnostikateated selgesõnaliselt.
 
 ### Eeltingimused
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) või uuem
-- [Azure'i tellimus](https://azure.microsoft.com/free/), millel on Microsoft Foundry projekt ja Responsesi toega mudelijuurutus
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logige sisse käsuga `az login`
+- Azure'i [tellimus](https://azure.microsoft.com/free/) koos Microsoft Foundry projektiga ja Responses API-d toetava mudeli juurutusega
+- Azure'i [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logi sisse käsuga `az login`
 
 ### Nõutavad keskkonnamuutujad
 
@@ -157,13 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Või kasutades dotnet CLI-d:
+Või dotnet CLI abil:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Täieliku koodi leiate siit: [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
+Vaata [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) täielikku koodi.
 
 ---
 

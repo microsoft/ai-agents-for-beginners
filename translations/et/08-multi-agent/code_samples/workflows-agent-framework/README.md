@@ -1,65 +1,65 @@
 # Mitme agendiga rakenduste loomine Microsoft Agent Framework Workflow abil
 
-See õpetus juhendab teid Microsoft Agent Frameworki abil mitme agendiga rakenduste mõistmisel ja loomisel. Uurime mitme agendiga süsteemide põhimõisteid, süveneme raamistiku Workflow-komponendi arhitektuuri ning vaatame läbi praktilisi näiteid nii Pythonis kui ka .NET-is eri töövoomustrite kohta.
+See õpetus juhendab teid Microsoft Agent Frameworki abil mitme agendiga rakenduste mõistmisel ja loomisel&#46; Tutvume multiagendisüsteemide põhimõistetega, süveneme raamistiku Workflow&#45;komponendi arhitektuuri ning vaatame praktilisi näiteid eri töövoomustrite kohta nii Pythonis kui ka &#46;NET&#45;is&#46;
 
 ### Microsoft Foundry eeltingimused tingimusliku töövoo jaoks
 
-8. õppetüki tingimuslik töövoog nõuab Foundry projekti ja juurutust, mis toetab Responses API-t, struktureeritud väljundit ning näidise sisseehitatud tööriistu. Samuti on vaja projektiga ühendatud tasulist **Grounding with Bing Search** ressurssi. Sisseloginud identiteedil peab projektis olema roll **Foundry User** ja luba Bingi ühendust kasutada. Paluge **Foundry Project Manageri** rolliga projekti administraatoril ühendus luua või seda muuta. Azure'isse sisselogimise ja ühenduse seadistamise kohta lugege juhendit [Course Setup](../../../00-course-setup/README.md).
+8&#46; õppetunni tingimuslik töövoog nõuab Foundry projekti ja juurutust, mis toetab Responses API&#45;t, struktureeritud väljundit ning näite sisseehitatud tööriistu&#46; Samuti on vaja tasulist **Bing Searchiga maandamist** projektiga ühendatud ressurssi&#46; Sisselogitud identiteedil peab olema projektis **Foundry kasutaja** roll ning õigus Bing&#45;ühendust kasutada&#46; Paluge projekti administraatoril, kellel on **Foundry projektihalduri** roll, ühendus luua või seda muuta&#46; Järgige juhiseid [Kursuse seadistamine](../../../00-course-setup/README.md) Azure&#39;isse sisselogimiseks ja ühenduse seadistamiseks&#46;
 
-## 1\. Mitme agendiga süsteemide mõistmine
+## 1\. Multiagendisüsteemide mõistmine
 
-Tehisintellekti agent on süsteem, mille võimekus ületab tavalise suure keelemudeli (LLM) oma. See suudab tajuda ümbritsevat keskkonda, otsuseid langetada ja konkreetsete eesmärkide saavutamiseks tegutseda. Mitme agendiga süsteem hõlmab mitme sellise agendi koostööd probleemi lahendamiseks, millega ühel agendil oleks üksi raske või võimatu toime tulla.
+Tehisintellekti agent on süsteem, mille võimalused ulatuvad tavalisest suurest keelemudelist (LLM&#45;ist)kaugemale&#46; See suudab tajuda oma keskkonda, teha otsuseid ja tegutseda konkreetsete eesmärkide saavutamiseks&#46; Multiagendisüsteemis teevad mitu sellist agenti koostööd, et lahendada probleem, millega üks agent üksi toime ei tuleks või mille lahendamine oleks talle keeruline&#46;
 
 ### Levinud rakendusstsenaariumid
 
-  * **Keerukate probleemide lahendamine**: Suure ülesande (nt kogu ettevõtet hõlmava ürituse kavandamise) jagamine väiksemateks alamülesanneteks, mida täidavad spetsialiseerunud agendid (nt eelarveagent, logistikaagent ja turundusagent).
-  * **Virtuaalsed assistendid**: Peamine assistentagent delegeerib sellised ülesanded nagu ajakava koostamine, uurimistöö ja broneerimine teistele spetsialiseerunud agentidele.
-  * **Automatiseeritud sisu loomine**: Töövoog, milles üks agent koostab sisu mustandi, teine kontrollib selle täpsust ja tooni ning kolmas avaldab selle.
+  * **Keerukate probleemide lahendamine**: Suure ülesande jagamine (nt ettevõtteülese ürituse kavandamine) väiksemateks alamülesanneteks, mida täidavad spetsialiseerunud agendid (nt eelarveagent, logistikaagent ja turundusagent).
+  * **Virtuaalsed assistendid**: Peamine assistentagent delegeerib sellised ülesanded nagu ajakava koostamine, uurimistöö ja broneerimine teistele spetsialiseerunud agentidele&#46;
+  * **Sisu automaatne loomine**: Töövoog, kus üks agent koostab sisu mustandi, teine kontrollib selle täpsust ja tooni ning kolmas avaldab selle&#46;
 
-### Mitme agendiga mustrid
+### Mitme agendi mustrid
 
-Mitme agendiga süsteeme saab korraldada mitme mustri järgi, mis määravad nendevahelise suhtluse:
+Multiagendisüsteeme saab korraldada mitme mustri järgi, mis määravad, kuidas agendid omavahel suhtlevad&#58;
 
-  * **Järjestikune**: Agendid töötavad etteantud järjekorras nagu koosteliinil. Ühe agendi väljundist saab järgmise agendi sisend.
-  * **Samaaegne**: Agendid töötavad ülesande eri osadega paralleelselt ja nende tulemused koondatakse lõpus.
-  * **Tingimuslik**: Töövoog järgib eri radu olenevalt agendi väljundist, sarnaselt if-then-else-lausele.
+  * **Järjestikune**: Agendid töötavad etteantud järjekorras nagu koosteliinil&#46; Ühe agendi väljundist saab järgmise agendi sisend&#46;
+  * **Samaaegne**: Agendid töötavad ülesande eri osadega paralleelselt ning nende tulemused koondatakse lõpus&#46;
+  * **Tingimuslik**: Töövoog liigub eri harudes vastavalt agendi väljundile, sarnaselt if&#45;then&#45;else&#45;lausega&#46;
 
 ## 2\. Microsoft Agent Framework Workflow arhitektuur
 
-Agent Frameworki töövoosüsteem on täiustatud orkestreerimismootor, mis on loodud mitme agendi keerukate vastasmõjude haldamiseks. See põhineb graafiarhitektuuril ja kasutab [Pregeli-laadset täitmismudelit](https://kowshik.github.io/JPregel/pregel_paper.pdf), milles töötlemine toimub sünkroonitud sammudena, mida nimetatakse „ülemsammudeks”.
+Agent Frameworki töövoosüsteem on täiustatud orkestreerimismootor, mis on loodud mitme agendi keerukate interaktsioonide haldamiseks&#46; See põhineb graafiarhitektuuril, mis kasutab [Pregeli&#45;laadset täitmismudelit](https://kowshik.github.io/JPregel/pregel_paper.pdf), kus töötlemine toimub sünkroniseeritud sammudena, mida nimetatakse „ülemsammudeks“&#46;
 
 ### Põhikomponendid
 
-Arhitektuur koosneb kolmest põhiosast:
+Arhitektuur koosneb kolmest põhiosast&#58;
 
-1.  **Täiturid**: Need on põhilised töötlusüksused. Meie näidetes on `Agent` üks täituri tüüp. Igal täituril võib olla mitu sõnumikäsitlejat, mis kutsutakse automaatselt välja vastuvõetud sõnumi tüübi põhjal.
-2.  **Servad**: Need määravad sõnumite liikumistee täiturite vahel. Servadel võivad olla tingimused, mis võimaldavad teavet töövoograafis dünaamiliselt suunata.
-3.  **Töövoog**: See komponent orkestreerib kogu protsessi, hallates täitureid, servi ja täitmise üldist kulgu. See tagab, et sõnumeid töödeldakse õiges järjekorras, ning saadab jälgitavuse tagamiseks sündmusi.
+1.  **Täiturid**: Need on põhilised töötlemisüksused&#46; Meie näidetes on `Agent` täituri tüüp&#46; Igal täituril võib olla mitu sõnumikäsitlejat, mis käivitatakse automaatselt vastuvõetud sõnumi tüübi põhjal&#46;
+2.  **Servad**: Need määravad, millist teed mööda sõnumid täiturite vahel liiguvad&#46; Servadel võivad olla tingimused, mis võimaldavad teavet töövoograafis dünaamiliselt suunata&#46;
+3.  **Töövoog**: See komponent orkestreerib kogu protsessi, hallates täitureid, servi ja täitmise üldist kulgu&#46; See tagab sõnumite töötlemise õiges järjekorras ning väljastab jälgitavuse tagamiseks sündmusi&#46;
 
-*Töövoosüsteemi põhikomponentide skeem.*
+*Töövoosüsteemi põhikomponente kujutav diagramm.*
 
-See struktuur võimaldab luua töökindlaid ja skaleeritavaid rakendusi, kasutades põhimustreid, nagu järjestikused ahelad, paralleelseks töötlemiseks mõeldud hargnemine ja koondamine ning tingimusvoogude jaoks mõeldud switch-case-loogika.
+See struktuur võimaldab luua töökindlaid ja skaleeritavaid rakendusi, kasutades selliseid põhimustreid nagu järjestikused ahelad, paralleelne hargnemine/ja tulemuste koondamine paralleeltöötluses ning switch&#45;case&#45;loogika tingimuslike voogude jaoks&#46;
 
 ## 3\. Praktilised näited ja koodi analüüs
 
-Vaatame nüüd, kuidas raamistiku abil eri töövoomustreid rakendada. Uurime iga näite puhul nii Pythoni kui ka .NET-i koodi.
+Vaatame nüüd, kuidas raamistiku abil eri töövoomustreid rakendada&#46; Iga näite puhul uurime nii Pythoni kui ka &#46;NET&#45;i koodi&#46;
 
-### Juhtum 1: Lihtne järjestikune töövoog
+### Näide 1&#58; lihtne järjestikune töövoog
 
-See on kõige lihtsam muster, kus ühe agendi väljund edastatakse otse teisele. Meie stsenaariumis annab hotelli `FrontDesk` agent reisisoovituse, mille vaatab seejärel üle `Concierge` agent.
+See on kõige lihtsam muster, kus ühe agendi väljund edastatakse otse teisele&#46; Meie stsenaariumis annab hotelli `FrontDesk` agent reisisoovituse, mille vaatab seejärel üle `Concierge` agent.
 
-*Lihtsa FrontDesk -\> Concierge töövoo skeem.*
+*Lihtsa FrontDesk –\> Concierge&#39;i töövoo diagramm.*
 
 #### Stsenaariumi taust
 
-Reisija küsib Pariisi kohta soovitust.
+Reisija küsib Pariisi kohta soovitust&#46;
 
-1.  `FrontDesk` agent, mis on loodud lühidalt vastama, soovitab külastada Louvre'i muuseumi.
-2.  `Concierge` agent, kes peab oluliseks autentseid elamusi, saab selle soovituse. Ta vaatab soovituse üle ja annab tagasisidet, pakkudes välja kohalikuma ja vähem turistliku alternatiivi.
+1.  Agent `FrontDesk` pakub lühidusele keskendudes välja Louvre&#39;i muuseumi külastamise&#46;
+2.  Agent `Concierge` eelistab autentseid elamusi ja saab selle soovituse&#46; Ta vaatab soovituse üle ning annab tagasisidet, pakkudes välja kohalikuma ja vähem turistliku alternatiivi&#46;
 
 #### Pythoni teostuse analüüs
 
-Pythoni näites määratleme ja loome kõigepealt kaks agenti, kummalegi konkreetsed juhised.
+Pythoni näites määratleme ja loome kõigepealt kaks agenti, kummalegi konkreetsed juhised&#46;
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Järgmisena kasutatakse graafi koostamiseks `WorkflowBuilder`. Alguspunktiks määratakse `front_desk_agent` ning selle väljundi ühendamiseks `reviewer_agent`-ga luuakse serv.
+Seejärel kasutatakse `WorkflowBuilder` graafi koostamiseks&#46; `front_desk_agent` käivitab töövoo ja edastab oma vastuse `reviewer_agent`le&#46; Ülevaataja vastus on töövoo väljund&#46;
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-Lõpuks käivitatakse töövoog kasutaja esialgse viibaga.
+Lõpuks käivitatakse töövoog kasutaja algse viibaga&#46;
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### .NET-i (C\#) teostuse analüüs
+#### .NET (C\#) teostuse analüüs
 
-.NET-i teostus järgib väga sarnast loogikat. Kõigepealt määratletakse konstantidena agentide nimed ja juhised.
+&#46;NET&#45;i teostus järgib väga sarnast loogikat&#46; Kõigepealt määratletakse agentide nimede ja juhiste konstandid&#46;
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-.NET-i agendid kasutavad ühiselt Microsoft Foundry projektist pärit mudelipõhist Responses-klienti. `WorkflowBuilder` suunab vastuvõtuleti soovituse ülevaatajale.
+&#46;NET&#45;i agendid kasutavad Microsoft Foundry projektist pärinevat mudeliga ühendatud Responses&#45;klienti&#46; `WorkflowBuilder` suunab vastuvõtulaua soovituse ülevaatajale&#46;
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,25 +145,25 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Seejärel käivitatakse töövoog kasutaja sõnumiga ja tulemused voogedastatakse tagasi.
+Seejärel käivitatakse töövoog kasutaja sõnumiga ning tulemused edastatakse voona tagasi&#46;
 
-### Juhtum 2: Mitmeastmeline järjestikune töövoog
+### Näide 2&#58; mitmeastmeline järjestikune töövoog
 
-See muster laiendab lihtsat järjestust, lisades sellesse rohkem agente. See sobib ideaalselt protsessidele, mis nõuavad mitut täpsustamise või teisendamise etappi.
+See muster laiendab lihtsat järjestust, lisades sellesse rohkem agente&#46; See sobib ideaalselt protsessidele, mis nõuavad mitut täiustamise või teisendamise etappi&#46;
 
 #### Stsenaariumi taust
 
-Kasutaja esitab elutoa pildi ja küsib mööbli hinnapakkumist.
+Kasutaja küsib elutoa kirjelduse või pildi põhjal mööblipakkumist&#46;
 
-1.  **Sales-Agent**: Tuvastab pildil olevad mööbliesemed ja koostab neist loendi.
-2.  **Price-Agent**: Võtab esemete loendi ning esitab üksikasjaliku hinnajaotuse, sealhulgas soodsad, keskmise hinnaklassi ja esmaklassilised valikud.
-3.  **Quote-Agent**: Saab hinnastatud loendi ja vormistab selle Markdownis ametlikuks hinnapakkumise dokumendiks.
+1.  **Müügiagent**: Tuvastab mööbliesemed ja koostab loendi&#46;
+2.  **Hinnaagent**: Võtab esemete loendi ning esitab üksikasjaliku hinnajaotuse, mis sisaldab soodsaid, keskmise hinnaklassi ja esmaklassilisi valikuid&#46;
+3.  **Pakkumise agent**: Saab hinnastatud loendi ja vormistab selle Markdown&#45;vormingus ametlikuks pakkumisdokumendiks&#46;
 
-*Sales -\> Price -\> Quote töövoo skeem.*
+*Müügi –\> hinna –\> pakkumise töövoo diagramm.*
 
 #### Pythoni teostuse analüüs
 
-Määratletakse kolm erirolliga agenti. Töövoog koostatakse `add_edge` abil ahelana: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Määratletakse kolm eri rolliga agenti&#46; Töövoog koostatakse, kasutades `add_edge` ahela loomiseks&#58; `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-Sisend on `ChatMessage`, mis sisaldab nii teksti kui ka pildi URI-d. Raamistik edastab iga agendi väljundi järjestuses järgmisele agendile, kuni luuakse lõplik hinnapakkumine.
+Sisendiks on ruumi tekstiline kirjeldus&#46; Iga agent edastab oma vastuse järgmisele agendile&#46; Pakkumisagendi vastus on töövoo väljund&#46;
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### .NET-i (C\#) teostuse analüüs
+#### .NET (C\#) teostuse analüüs
 
-.NET-i näide peegeldab Pythoni versiooni. Luuakse kolm agenti (`salesAgent`, `priceAgent`, `quoteAgent`). `WorkflowBuilder` seob need järjestikku.
+&#46;NET&#45;i näide järgib Pythoni versiooni&#46; Luuakse kolm agenti (`salesAgent`, `priceAgent`, `quoteAgent`) &#46; `WorkflowBuilder` ühendab need järjestikku&#46;
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-Kasutaja sõnum koostatakse nii pildiandmetest (baitidena) kui ka tekstiviibast. Meetod `InProcessExecution.RunStreamingAsync` käivitab töövoo ja lõplik väljund kogutakse voost.
+Kasutaja sõnum koostatakse nii pildiandmete (baitidena) kui ka tekstiviiba põhjal&#46; Meetod `InProcessExecution.RunStreamingAsync` käivitab töövoo ning lõplik väljund saadakse voost&#46;
 
-### Juhtum 3: Samaaegne töövoog
+### Näide 3&#58; samaaegne töövoog
 
-Seda mustrit kasutatakse siis, kui ülesandeid saab aja säästmiseks täita samaaegselt. See hõlmab mitmele agendile suunatud „hargnemist” ja tulemuste koondamiseks „koondamist”.
+Seda mustrit kasutatakse siis, kui ülesandeid saab aja säästmiseks täita samaaegselt&#46; Mitu agenti saavad sisendi paralleelselt ning nende tulemused koondatakse&#46;
 
 #### Stsenaariumi taust
 
-Kasutaja palub kavandada reisi Seattle'isse.
+Kasutaja palub kavandada reisi Seattle&#39;isse&#46;
 
-1.  **Dispetšer (hargnemine)**: Kasutaja päring saadetakse korraga kahele agendile.
-2.  **Researcher-Agent**: Uurib Seattle'i vaatamisväärsusi, ilma ja olulisi asjaolusid detsembrikuise reisi jaoks.
-3.  **Plan-Agent**: Koostab iseseisvalt üksikasjaliku päevade kaupa reisikava.
-4.  **Koondaja (koondamine)**: Nii uurija kui ka planeerija väljundid kogutakse ja esitatakse koos lõpptulemusena.
+1.  **Suunaagent (Paralleelne hargnemine)**: Kasutaja päring saadetakse korraga kahele agendile&#46;
+2.  **Uurimisagent**: Uurib Seattle&#39;i detsembrikuu reisi jaoks vaatamisväärsusi, ilmaolusid ja olulisi asjaolusid&#46;
+3.  **Planeerimisagent**: Koostab iseseisvalt üksikasjaliku päevade kaupa reisikava&#46;
+4.  **Koondaja (Tulemuste koondamine)**: Nii uurija kui ka planeerija väljundid kogutakse kokku ja esitatakse koos lõpptulemusena&#46;
 
-*Samaaegse Researcher- ja Planner-töövoo skeem.*
+*Uurija ja planeerija samaaegse töövoo diagramm.*
 
 #### Pythoni teostuse analüüs
 
-Märkmikus kasutatakse `InputDispatcher` täiturit sama päringu saatmiseks mõlemale agendile. Seejärel suunab `WorkflowBuilder` sõnumi mõlemale agendile ja määrab need väljundtäituriteks:
+Märkmik kasutab `InputDispatcher` täiturit, et saata sama päring mõlemale agendile&#46; `WorkflowBuilder` seejärel saadab selle sõnumi paralleelselt edasi ja määrab mõlemad agendid väljundtäituriteks&#58;
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Mõlemad agendid saavad algse päringu eraldi. Planeerija koostab selle päringu põhjal reisikava; selles graafis ei saa ta kasutada uurija vastust. Voogedastage töövoo väljundsündmusi, et märkida iga vastus selle `event.executor_id`-iga; valmimise järjekord võib varieeruda, seega ärge omistage vastuse asukohale erilist tähendust.
+Mõlemad agendid saavad algse päringu iseseisvalt&#46; Planeerija koostab selle põhjal reisikava; selles graafis ei saa ta kasutada uurija vastust&#46; Märgista iga vastus töövoo väljundsündmuste voogedastamisel selle `event.executor_id`ga; valmimise järjekord võib varieeruda, seega ära omista vastusele tähendust selle asukoha põhjal&#46;
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-Kui planeerija peab kasutama uurija leide, kasutage hargnemise asemel järjestikust serva:
+Kui planeerija peab kasutama uurija leide, kasuta paralleelse hargnemise asemel järjestikust serva&#58;
 
 ```python
 workflow = (
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-Järjestikune graaf edastab uurija väljundi planeerijale enne, kui planeerija käivitub. Selle mustri kohta vaadake [järjestikuse töövoo näidet](#case-2-multi-step-sequential-workflow).
+Järjestikuses graafis edastatakse uurija väljund planeerijale enne planeerija käivitamist&#46; Vaata mustri kohta [järjestikuse töövoo näidet](#case-2-multi-step-sequential-workflow) &#46;
 
-#### .NET-i (C\#) teostuse analüüs
+#### .NET (C\#) teostuse analüüs
 
-.NET-is nõuab see muster selgemat määratlust. Hargnemise ja koondamise loogika haldamiseks luuakse kohandatud täiturid (`ConcurrentStartExecutor` ja `ConcurrentAggregationExecutor`).
+&#46;NET&#45;is nõuab see muster selgemat määratlust&#46; Luuakse kohandatud täiturid (`ConcurrentStartExecutor` ja `ConcurrentAggregationExecutor`) hargnemise ning tulemuste koondamise loogika haldamiseks&#46;
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-Seejärel kasutab `WorkflowBuilder` graafi koostamiseks kohandatud täitureid ja agente ning meetodeid `AddFanOutEdge` ja `AddFanInBarrierEdge`.
+Seejärel kasutab `WorkflowBuilder` ning `AddFanOutEdge` ja `AddFanInBarrierEdge` graafi koostamiseks nende kohandatud täiturite ja agentidega&#46;
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -316,24 +324,24 @@ var workflow = new WorkflowBuilder(startExecutor)
             .Build();
 ```
 
-### Juhtum 4: Tingimuslik töövoog
+### Näide 4&#58; tingimuslik töövoog
 
-Tingimuslikud töövood lisavad hargnemisloogika, mis võimaldab süsteemil vahetulemuste põhjal eri radu valida.
+Tingimuslikud töövood lisavad hargnemisloogika, mis võimaldab süsteemil vahetulemuste põhjal eri teid valida&#46;
 
 #### Stsenaariumi taust
 
-See töövoog automatiseerib tehnilise õpetuse loomise ja avaldamise.
+See töövoog automatiseerib tehnilise õpetuse loomise ja avaldamise&#46;
 
-1.  **Evangelist-Agent**: Kirjutab etteantud struktuuri ja URL-ide põhjal õpetuse mustandi.
-2.  **ContentReviewer-Agent**: Vaatab mustandi üle. Kontrollib, kas sõnade arv ületab 200.
+1.  **Tehnikaevangelisti agent**: Kirjutab antud kava ja URL&#45;ide põhjal õpetuse mustandi&#46;
+2.  **Sisutoimetaja agent**: Vaatab mustandi üle&#46; Kontrollib, kas selle sõnade arv ületab 200 sõna&#46;
 3.  **Tingimuslik haru**:
-      * **Heakskiidu korral (`Yes`)**: Töövoog jätkub komponendiga `Publisher-Agent`.
-      * **Tagasilükkamise korral (`No`)**: Töövoog peatub ja väljastab tagasilükkamise põhjuse.
-4.  **Publisher-Agent**: Kui mustand kiidetakse heaks, salvestab see agent sisu Markdown-faili.
+      * **Kui kiidetakse heaks (`Yes`)**: Töövoog jätkub jaotisse `Publisher-Agent`.
+      * **Kui lükatakse tagasi (`No`)**: Töövoog peatub ja väljastab tagasilükkamise põhjuse&#46;
+4.  **Avaldamisagent**: Kui mustand kiidetakse heaks, salvestab see agent sisu Markdown&#45;faili&#46;
 
 #### Pythoni teostuse analüüs
 
-Selles näites kasutatakse tingimusloogika rakendamiseks kohandatud funktsiooni `select_targets`. See funktsioon antakse edasi funktsioonile `add_multi_selection_edge_group` ja suunab töövoogu ülevaataja väljundi välja `review_result` põhjal.
+Selles näites kasutatakse kohandatud funktsiooni `select_targets`tingimusloogika rakendamiseks&#46; See funktsioon edastatakse `add_multi_selection_edge_group` ning suunab töövoogu vastavalt `review_result` väljale ülevaataja väljundis&#46;
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Kohandatud täitureid, näiteks `to_reviewer_result`, kasutatakse agentide JSON-väljundi parsimiseks ja selle teisendamiseks tugevalt tüübitud objektideks, mida valikufunktsioon saab uurida.
+Kohandatud täiturid, nagu `to_reviewer_result` kasutatakse agentide JSON&#45;väljundi parsimiseks ja selle teisendamiseks tüübikindlateks objektideks, mida valikufunktsioon saab kontrollida&#46;
 
-#### .NET-i (C\#) teostuse analüüs
+#### .NET (C\#) teostuse analüüs
 
-.NET-is kasutab mustandi koostaja projekti Grounding with Bing Search ühendust. Ülevaataja struktureeritud vastusest saab `ReviewResult`; tüübistatud servatingimused valivad kooditõlgendaja avaldaja või parandusteatise.
+&#46;NET&#45;is kasutab mustandi koostaja projekti Grounding with Bing Search ühendust&#46; Ülevaataja struktureeritud vastusest saab `ReviewResult`; tüübistatud servatingimused valivad kooditõlgendaja abil avaldaja või muudatusteate&#46;
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Ainult `Yes` jõuab täiturini `publishExecutor`; `No` saadab põhjuse ja mustandi parandamiseks tagasi. Ülevaatustäitur lükkab tagasi kõik muud väärtused.
+Ainult `Yes` jõuab `publishExecutor`; `No` saadab põhjuse ja mustandi muutmiseks tagasi&#46; Ülevaatustäitur lükkab tagasi kõik muud väärtused&#46;
 
 ## Kokkuvõte
 
-Microsoft Agent Framework Workflow pakub töökindlat ja paindlikku alust keerukate, mitme agendiga süsteemide orkestreerimiseks. Graafipõhist arhitektuuri ja põhikomponente kasutades saavad arendajad kavandada ja rakendada keerukaid töövooge nii Pythonis kui ka .NET-is. Olenemata sellest, kas teie rakendus vajab lihtsat järjestikust töötlemist, paralleelset täitmist või dünaamilist tingimusloogikat, pakub raamistik tööriistu võimsate, skaleeritavate ja tüübikindlate tehisintellektil põhinevate lahenduste loomiseks.
+Microsoft Agent Framework Workflow pakub tugevat ja paindlikku alust keerukate multiagendisüsteemide orkestreerimiseks&#46; Selle graafipõhise arhitektuuri ja põhikomponentide abil saavad arendajad kujundada ja rakendada keerukaid töövooge nii Pythonis kui ka &#46;NET&#45;is&#46; Olenemata sellest, kas teie rakendus vajab lihtsat järjestikust töötlemist, paralleelset täitmist või dünaamilist tingimusloogikat, pakub raamistik tööriistu võimsate, skaleeritavate ja tüübikindlate tehisintellektil põhinevate lahenduste loomiseks&#46;
 
 ---
 

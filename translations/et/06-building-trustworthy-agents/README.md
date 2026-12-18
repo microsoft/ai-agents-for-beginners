@@ -1,6 +1,6 @@
 [![Usaldusväärsed tehisintellekti agendid](../../../translated_images/et/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
+> _(Klõpsake ülaloleval pildil, et vaadata selle õppetunni videot)_
 
 # Usaldusväärsete tehisintellekti agentide loomine
 
@@ -8,9 +8,9 @@
 
 Selles õppetunnis käsitletakse järgmist:
 
-- Kuidas luua ja juurutada turvalisi ning tõhusaid tehisintellekti agente
+- Kuidas luua ja juurutada ohutuid ning tõhusaid tehisintellekti agente
 - Olulised turvalisusega seotud kaalutlused tehisintellekti agentide arendamisel.
-- Kuidas kaitsta andmeid ja kasutajate privaatsust tehisintellekti agentide arendamisel.
+- Kuidas tagada tehisintellekti agentide arendamisel andmete ja kasutajate privaatsus.
 
 ## Õpieesmärgid
 
@@ -20,23 +20,23 @@ Pärast selle õppetunni läbimist oskate:
 - Rakendada turvameetmeid, et tagada andmete ja juurdepääsu nõuetekohane haldamine.
 - Luua tehisintellekti agente, mis kaitsevad andmete privaatsust ja pakuvad kvaliteetset kasutuskogemust.
 
-## Turvalisus
+## Ohutus
 
-Vaatame esmalt, kuidas luua turvalisi agentseid rakendusi. Turvalisus tähendab, et tehisintellekti agent toimib kavandatud viisil. Agentsete rakenduste loojatena on meil turvalisuse maksimeerimiseks olemas meetodid ja tööriistad:
+Vaatame kõigepealt, kuidas luua ohutuid agendipõhiseid rakendusi. Ohutus tähendab, et tehisintellekti agent toimib nii, nagu kavandatud. Agendipõhiste rakenduste loojatena saame ohutuse maksimeerimiseks kasutada mitmesuguseid meetodeid ja tööriistu:
 
 ### Süsteemisõnumi raamistiku loomine
 
-Kui olete kunagi loonud tehisintellekti rakenduse, kasutades suuri keelemudeleid (LLM-e), siis teate, kui oluline on kavandada kindel süsteemiviip või süsteemisõnum. Need viibad kehtestavad metamäärangud, juhised ja suunised selle kohta, kuidas LLM kasutaja ja andmetega suhtleb.
+Kui olete kunagi loonud tehisintellekti rakenduse, kasutades suuri keelemudeleid (LLM-e), siis teate, kui oluline on kujundada töökindel süsteemiviip või süsteemisõnum. Need viibad määratlevad metareeglid, juhised ja põhimõtted, mille järgi LLM kasutaja ja andmetega suhtleb.
 
-Tehisintellekti agentide puhul on süsteemiviip veelgi olulisem, sest agendid vajavad väga täpseid juhiseid nende jaoks kavandatud ülesannete täitmiseks.
+Tehisintellekti agentide puhul on süsteemiviip veelgi olulisem, sest agentidele tuleb anda väga konkreetsed juhised nende jaoks kavandatud ülesannete täitmiseks.
 
-Skaleeritavate süsteemiviipade loomiseks saame rakenduses ühe või mitme agendi loomisel kasutada süsteemisõnumi raamistikku:
+Skaleeritavate süsteemiviipade loomiseks saame oma rakenduses ühe või mitme agendi jaoks kasutada süsteemisõnumi raamistikku:
 
 ![Süsteemisõnumi raamistiku loomine](../../../translated_images/et/system-message-framework.3a97368c92d11d68.webp)
 
 #### 1. samm: metasüsteemisõnumi loomine 
 
-Metaviipa kasutab LLM meie loodavatele agentidele süsteemiviipade genereerimiseks. Kavandame selle mallina, et saaksime vajaduse korral tõhusalt luua mitu agenti.
+Metaviipa kasutab LLM agentidele loodavate süsteemiviipade genereerimiseks. Kujundame selle mallina, et saaksime vajaduse korral hõlpsalt luua mitu agenti.
 
 Siin on näide metasüsteemisõnumist, mille annaksime LLM-ile:
 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### 2. samm: põhiviiba loomine
+#### 2. samm: lihtsa viiba loomine
 
-Järgmisena tuleb luua põhiviip, mis kirjeldab tehisintellekti agenti. Lisage agendi roll, ülesanded, mida agent täidab, ning muud agendi kohustused.
+Järgmisena tuleb luua lihtne viip, mis kirjeldab tehisintellekti agenti. Lisage agendi roll, ülesanded, mida agent täidab, ja muud kohustused.
 
 Siin on näide:
 
@@ -57,11 +57,11 @@ Siin on näide:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### 3. samm: põhisüsteemisõnumi edastamine LLM-ile
+#### 3. samm: lihtsa süsteemisõnumi andmine LLM-ile
 
-Nüüd saame seda süsteemisõnumit täiustada, andes metasüsteemisõnumi süsteemisõnumina ja lisades sellele oma põhisüsteemisõnumi.
+Nüüd saame seda süsteemisõnumit täiustada, määrates metasüsteemisõnumi süsteemisõnumiks ning lisades oma lihtsa süsteemisõnumi.
 
-Selle tulemusel saadakse süsteemisõnum, mis on meie tehisintellekti agentide suunamiseks paremini kavandatud:
+Nii saame süsteemisõnumi, mis juhendab meie tehisintellekti agente paremini:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -115,51 +115,51 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 #### 4. samm: kordamine ja täiustamine
 
-Selle süsteemisõnumi raamistiku eelis on see, et mitme agendi süsteemisõnumite loomist saab hõlpsamini laiendada ja sõnumeid aja jooksul täiustada. Harva juhtub, et süsteemisõnum töötab teie kogu kasutusjuhu puhul esimesel korral. Väikeste muudatuste ja täiustuste tegemine põhisüsteemisõnumis ning selle käivitamine süsteemi kaudu võimaldab tulemusi võrrelda ja hinnata.
+Selle süsteemisõnumi raamistiku eelis on see, et nii on lihtsam luua süsteemisõnumeid mitmele agendile ning neid aja jooksul täiustada. Harva juhtub, et süsteemisõnum töötab esimesel korral kõigi teie kasutusjuhtude puhul. Võimalus teha väikseid muudatusi ja täiustusi, muutes lihtsat süsteemisõnumit ja lastes selle süsteemist läbi, võimaldab teil tulemusi võrrelda ja hinnata.
 
 ## Ohtude mõistmine
 
-Usaldusväärsete tehisintellekti agentide loomiseks on oluline mõista ja maandada teie agenti ähvardavaid riske ja ohte. Vaatame vaid mõningaid tehisintellekti agentidega seotud ohte ning seda, kuidas saate nendeks paremini valmistuda ja plaane teha.
+Usaldusväärsete tehisintellekti agentide loomiseks on oluline mõista ja maandada nendega seotud riske ja ohte. Vaatleme vaid mõnda tehisintellekti agente ähvardavat ohtu ning seda, kuidas nende jaoks paremini plaane teha ja valmistuda.
 
 ![Ohtude mõistmine](../../../translated_images/et/understanding-threats.89edeada8a97fc0f.webp)
 
 ### Ülesanded ja juhised
 
-**Kirjeldus:** Ründajad püüavad viipade või sisenditega manipuleerimise kaudu muuta tehisintellekti agendi juhiseid või eesmärke.
+**Kirjeldus:** Ründajad püüavad viipade või sisendite manipuleerimise kaudu muuta tehisintellekti agendi juhiseid või eesmärke.
 
-**Maandamine**: Tehke valideerimiskontrolle ja filtreerige sisendeid, et tuvastada potentsiaalselt ohtlikud viibad enne, kui tehisintellekti agent neid töötleb. Kuna sellised ründed nõuavad tavaliselt korduvat agendiga suhtlemist, on nende vältimiseks üks võimalus piirata vestluse voorude arvu.
+**Maandamine**: Kasutage valideerimiskontrolle ja sisendfiltreid, et tuvastada potentsiaalselt ohtlikud viibad enne, kui tehisintellekti agent neid töötleb. Kuna sellised ründed nõuavad tavaliselt agendiga sagedast suhtlust, aitab nende ärahoidmisele kaasa ka vestlusvoorude arvu piiramine.
 
 ### Juurdepääs kriitilistele süsteemidele
 
-**Kirjeldus**: Kui tehisintellekti agendil on juurdepääs tundlikke andmeid talletavatele süsteemidele ja teenustele, võivad ründajad kahjustada agendi ja nende teenuste vahelist suhtlust. Need võivad olla otsesed ründed või kaudsed katsed saada agendi kaudu nende süsteemide kohta teavet.
+**Kirjeldus**: Kui tehisintellekti agendil on juurdepääs tundlikke andmeid talletavatele süsteemidele ja teenustele, saavad ründajad ohustada agendi ja nende teenuste vahelist sidet. Ründed võivad olla otsesed või kaudsed katsed hankida agendi kaudu teavet nende süsteemide kohta.
 
-**Maandamine**: Selliste rünnete vältimiseks peaks tehisintellekti agentidel olema juurdepääs ainult neile süsteemidele, mida nad oma ülesannete täitmiseks vajavad. Samuti peaks agendi ja süsteemi vaheline suhtlus olema turvaline. Selle teabe kaitsmiseks saab rakendada ka autentimist ja juurdepääsu reguleerimist.
+**Maandamine**: Seda tüüpi rünnete vältimiseks peaks tehisintellekti agent pääsema süsteemidele ligi ainult vajaduse korral. Samuti peab agendi ja süsteemi vaheline side olema turvaline. Teabe kaitsmiseks saab rakendada ka autentimist ja juurdepääsu kontrolli.
 
 ### Ressursside ja teenuste ülekoormamine
 
-**Kirjeldus:** Tehisintellekti agendid saavad ülesannete täitmiseks kasutada erinevaid tööriistu ja teenuseid. Ründajad võivad seda võimekust ära kasutada, saates tehisintellekti agendi kaudu teenustele suure hulga päringuid, mis võib põhjustada süsteemirikkeid või suuri kulusid.
+**Kirjeldus:** Tehisintellekti agendid saavad ülesannete täitmiseks kasutada mitmesuguseid tööriistu ja teenuseid. Ründajad võivad neid teenuseid ära kasutada, saates tehisintellekti agendi kaudu hulgaliselt päringuid, mis võib põhjustada süsteemitõrkeid või suuri kulusid.
 
-**Maandamine:** Rakendage eeskirju, mis piiravad tehisintellekti agendi teenusele tehtavate päringute arvu. Selliste rünnete vältimiseks saab piirata ka vestlusvoorude ja tehisintellekti agendile esitatavate päringute arvu.
+**Maandamine:** Rakendage eeskirju, mis piiravad tehisintellekti agendi teenusele tehtavate päringute arvu. Seda tüüpi rünnete ärahoidmiseks saab piirata ka vestlusvoorude ja tehisintellekti agendile esitatavate päringute arvu.
 
 ### Teadmistebaasi mürgitamine
 
-**Kirjeldus:** Seda tüüpi rünne ei ole suunatud otse tehisintellekti agendi vastu, vaid teadmistebaasi ja muude teenuste vastu, mida agent kasutab. Ründaja võib rikkuda andmeid või teavet, mida agent ülesande täitmiseks kasutab, mille tagajärjel saab kasutaja kallutatud või soovimatuid vastuseid.
+**Kirjeldus:** Seda tüüpi rünne ei sihi otseselt tehisintellekti agenti, vaid selle teadmistebaasi ja muid teenuseid, mida agent kasutab. Rünne võib hõlmata andmete või teabe rikkumist, mida tehisintellekti agent ülesande täitmiseks kasutab, ning põhjustada kasutajale kallutatud või soovimatuid vastuseid.
 
-**Maandamine:** Kontrollige regulaarselt andmeid, mida tehisintellekti agent oma töövoogudes kasutab. Veenduge, et juurdepääs nendele andmetele oleks turvaline ning neid saaks muuta ainult usaldusväärne isik, et seda tüüpi rünnet vältida.
+**Maandamine:** Kontrollige regulaarselt andmeid, mida tehisintellekti agent oma töövoogudes kasutab. Veenduge, et juurdepääs neile andmetele oleks turvaline ja et neid saaks muuta ainult usaldusväärne isik, et seda tüüpi rünnet vältida.
 
 ### Ahelvead
 
-**Kirjeldus:** Tehisintellekti agendid kasutavad ülesannete täitmiseks mitmesuguseid tööriistu ja teenuseid. Ründajate põhjustatud vead võivad häirida ka teisi süsteeme, millega tehisintellekti agent on ühendatud, muutes ründe ulatuslikumaks ja selle tõrkeotsingu keerulisemaks.
+**Kirjeldus:** Tehisintellekti agendid kasutavad ülesannete täitmiseks mitmesuguseid tööriistu ja teenuseid. Ründajate põhjustatud vead võivad tõrkeid tekitada ka teistes süsteemides, millega tehisintellekti agent on ühendatud, mistõttu rünne võib levida laiemalt ja selle põhjust on raskem välja selgitada.
 
-**Maandamine**: Üks võimalus selle vältimiseks on lasta tehisintellekti agendil töötada piiratud keskkonnas, näiteks täita ülesandeid Dockeri konteineris, et vältida otseseid süsteemiründeid. Suuremate süsteemirikete vältimiseks saab luua ka varumehhanisme ja korduskatsete loogika olukordadeks, kus teatud süsteemid tagastavad vea.
+**Maandamine**: Üks võimalus selle vältimiseks on piirata tehisintellekti agendi töökeskkonda, näiteks lasta tal ülesandeid täita Dockeri konteineris, et vältida otseseid ründeid süsteemidele. Suuremate süsteemitõrgete vältimiseks võib luua ka varumehhanismid ja korduskatsete loogika olukordadeks, kus teatud süsteemid annavad veateate.
 
-## Inimene protsessis
+## Inimese kaasamine töövoogu
 
-Veel üks tõhus viis usaldusväärsete tehisintellekti agentide süsteemide loomiseks on kaasata protsessi inimene. See loob töövoo, kus kasutajad saavad agendi töö ajal tagasisidet anda. Kasutajad toimivad mitme agendiga süsteemis sisuliselt agentidena, andes töötavale protsessile heakskiidu või selle lõpetades.
+Veel üks tõhus viis usaldusväärsete tehisintellekti agendisüsteemide loomiseks on inimese kaasamine töövoogu. Nii saavad kasutajad agentidele töö käigus tagasisidet anda. Kasutajad tegutsevad sisuliselt mitmeagendilises süsteemis agentidena, andes käimasolevale protsessile heakskiidu või selle peatades.
 
-![Inimene protsessis](../../../translated_images/et/human-in-the-loop.5f0068a678f62f4f.webp)
+![Inimese kaasamine töövoogu](../../../translated_images/et/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Järgmine koodilõik näitab, kuidas seda kontseptsiooni Microsoft Agent Frameworki abil rakendatakse:
+Siin on koodinäide, mis näitab, kuidas seda põhimõtet Microsoft Agent Frameworki abil rakendada:
 
 ```python
 import os
@@ -190,27 +190,27 @@ else:
 
 ## Kokkuvõte
 
-Usaldusväärsete tehisintellekti agentide loomine nõuab hoolikat kavandamist, tugevaid turvameetmeid ja pidevat täiustamist. Struktureeritud metaviipade süsteemide rakendamise, võimalike ohtude mõistmise ja maandamisstrateegiate kasutamise abil saavad arendajad luua turvalisi ja tõhusaid tehisintellekti agente. Lisaks tagab inimese kaasamine protsessi, et tehisintellekti agendid vastavad kasutajate vajadustele ja riskid püsivad minimaalsed. Tehisintellekti edasi arenedes on usalduse ja töökindluse edendamiseks tehisintellektil põhinevates süsteemides oluline ennetav suhtumine turvalisusse, privaatsusse ja eetikaküsimustesse.
+Usaldusväärsete tehisintellekti agentide loomine nõuab hoolikat kavandamist, tugevaid turvameetmeid ja pidevat täiustamist. Struktureeritud metaviipade süsteemide rakendamise, võimalike ohtude mõistmise ja maandamisstrateegiate kasutamise abil saavad arendajad luua tehisintellekti agente, mis on nii ohutud kui ka tõhusad. Lisaks aitab inimese kaasamine töövoogu tagada, et tehisintellekti agendid vastavad kasutajate vajadustele ja riskid on minimeeritud. Tehisintellekti arenedes on turvalisusele, privaatsusele ja eetilistele kaalutlustele ennetavalt tähelepanu pööramine tehisintellektil põhinevate süsteemide usaldusväärsuse ja töökindluse tagamisel võtmetähtsusega.
 
 ## Koodinäited
 
 - [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Metaviiba ja süsteemisõnumi raamistiku samm-sammuline tutvustus.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Usaldusväärsete agentide tegevuseelsed heakskiiduväravad, riskitasemed ja auditeerimislogimine.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Tegevuseelsed heakskiiduväravad, riskitasemed ja auditilogimine usaldusväärsete agentide jaoks.
 
 ### Kas teil on usaldusväärsete tehisintellekti agentide loomise kohta veel küsimusi?
 
-Liituge [Microsoft Foundry Discordi kanaliga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsiooniaegadel ja saada vastused tehisintellekti agentide kohta tekkinud küsimustele.
+Liituge [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D) et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agente puudutavatele küsimustele.
 
 ## Lisaressursid
 
 - <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Microsoft Foundry vastutustundlik tehisintellekt</a>
 - <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Hindamine ja jälgitavus Microsoft Foundrys</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Turvalisuse süsteemisõnumid</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Ohutuse süsteemisõnumid</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Riskihindamise mall</a>
 
 ## Eelmine õppetund
 
-[Agentne RAG](../05-agentic-rag/README.md)
+[Agendipõhine RAG](../05-agentic-rag/README.md)
 
 ## Järgmine õppetund
 

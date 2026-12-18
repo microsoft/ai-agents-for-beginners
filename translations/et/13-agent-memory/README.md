@@ -1,55 +1,55 @@
 # Mälu tehisintellekti agentidele 
-[![Agent Mälu](../../../translated_images/et/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+[![Agendi mälu](../../../translated_images/et/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Kui räägitakse unikaalsetest eelistest AI agentide loomisel, arutatakse peamiselt kaht asja: tööriistade kutsumise võime ülesannete täitmiseks ja võime aja jooksul pareneda. Mälu on eneseparaneva agendi loomise alus, mis suudab meie kasutajatele luua paremaid kogemusi.
+Tehisintellekti agentide loomise ainulaadsetest eelistest rääkides mainitakse peamiselt kahte asja: võimalust kutsuda ülesannete täitmiseks tööriistu ja võimet aja jooksul täiustuda. Mälu on aluseks ennast täiustavate agentide loomisele, et pakkuda kasutajatele paremaid kogemusi.
 
-Selles õppetükis vaatleme, mis on mälu AI agentide jaoks ja kuidas saame seda hallata ning kasutada oma rakenduste hüvanguks.
+Selles õppetunnis vaatleme, mida mälu tehisintellekti agentide jaoks tähendab ning kuidas seda hallata ja rakenduste hüvanguks kasutada.
 
 ## Sissejuhatus
 
-See õppetükk hõlmab:
+Selles õppetunnis käsitleme järgmist:
 
-• **AI agendi mälu mõistmine**: mis on mälu ja miks see on agentide jaoks oluline.
+• **Tehisintellekti agendi mälu mõistmine**: Mis on mälu ja miks see on agentide jaoks hädavajalik.
 
-• **Mälu rakendamine ja salvestamine**: praktilised meetodid mälu võimete lisamiseks oma AI agentidele, keskendudes lühiajalisele ja pikaajalisele mälule.
+• **Mälu rakendamine ja salvestamine**: Praktilised viisid tehisintellekti agentidele mälufunktsioonide lisamiseks, keskendudes lühi- ja pikaajalisele mälule.
 
-• **AI agentide eneseparandamine**: kuidas mälu võimaldab agentidel õppida varasematest interaktsioonidest ja aja jooksul paremaks saada.
+• **Tehisintellekti agentide ennast täiustama panemine**: Kuidas mälu võimaldab agentidel varasematest suhtlustest õppida ja aja jooksul täiustuda.
 
-## Saadaval olevad rakendused
+## Saadaolevad teostused
 
-See õppetükk sisaldab kahte põhjalikku sülearvuti juhendit:
+See õppetund sisaldab kahte põhjalikku märkmikuõpetust:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: rakendab mälu Mem0 ja Azure AI Search abil Microsoft Agent Frameworkiga
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Rakendab mälu, kasutades Mem0 ja Azure AI Searchi koos Microsoft Agent Frameworkiga
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: rakendab struktureeritud mälu kasutades Cognee'd, automaatselt ehitades teadmiste graafi, mida toetavad embed'd, graafi visualiseerimine ja intelligentne otsing
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Rakendab struktureeritud mälu Cognee abil, luues automaatselt manustel põhineva teadmistegraafi, visualiseerides graafi ja võimaldades nutikat teabeotsingut
 
 ## Õpieesmärgid
 
-Pärast selle õppetüki läbimist oskad:
+Pärast selle õppetunni läbimist oskate:
 
-• **Eraldada erinevaid AI agendi mälutüüpe**, sealhulgas töömälu, lühiajalist ja pikaajalist mälu, samuti spetsialiseeritud vorme nagu persona ja episoodiline mälu.
+• **eristada tehisintellekti agendi mälu eri tüüpe**, sealhulgas töömälu, lühi- ja pikaajalist mälu ning erivorme, näiteks persooni- ja episoodilist mälu.
 
-• **Rakendada ja hallata lühiajalist ja pikaajalist mälu AI agentidele** kasutades Microsoft Agent Frameworki, rakendades tööriistu nagu Mem0, Cognee, Whiteboard mäluga ja integreerides Azure AI Searchiga.
+• **rakendada ja hallata tehisintellekti agentide lühi- ja pikaajalist mälu** Microsoft Agent Frameworki abil, kasutades selliseid tööriistu nagu Mem0, Cognee ja Whiteboardi mälu ning integreerides need Azure AI Searchiga.
 
-• **Mõista eneseparandavate AI agentide põhimõtteid** ja kuidas robustsed mäluhaldussüsteemid toetavad pidevat õppimist ja kohanemist.
+• **mõista ennast täiustavate tehisintellekti agentide aluseks olevaid põhimõtteid** ning seda, kuidas töökindlad mäluhaldussüsteemid toetavad pidevat õppimist ja kohanemist.
 
-## AI Agendi Mälu Mõistmine
+## Tehisintellekti agendi mälu mõistmine
 
-Põhimõtteliselt tähendab **mälu AI agentide jaoks mehhanisme, mis võimaldavad neil säilitada ja meenutada informatsiooni**. See info võib olla konkreetseid detaile vestlusest, kasutaja eelistusi, varasemaid tegevusi või isegi õpitud mustreid.
+Põhimõtteliselt **tähendab tehisintellekti agentide mälu mehhanisme, mis võimaldavad neil teavet säilitada ja meelde tuletada**. See teave võib hõlmata vestluse üksikasju, kasutaja eelistusi, varasemaid toiminguid või isegi õpitud mustreid.
 
-Ilma mäluta on AI rakendused sageli olukorrast sõltumatud, mis tähendab, et iga interaktsioon algab nullist. See tekitab korduva ja frustreeriva kasutajakogemuse, kus agent "unustab" eelneva konteksti või eelistused.
+Ilma mäluta on tehisintellekti rakendused sageli olekuta, mis tähendab, et iga suhtlus algab nullist. Tulemuseks on korduv ja frustreeriv kasutajakogemus, kus agent „unustab” varasema konteksti või eelistused.
 
 ### Miks on mälu oluline?
 
-Agendi intelligentsus on tihedalt seotud võimega meenutada ja kasutada varasemat infot. Mälu võimaldab agentidel olla:
+agendi nutikus sõltub suuresti tema võimest varasemat teavet meelde tuletada ja kasutada. Mälu muudab agendid järgmiseks:
 
-• **Peegelduvad**: õpivad varasematest tegudest ja tulemustest.
+• **Analüütilised**: Õpivad varasematest toimingutest ja tulemustest.
 
-• **Interaktiivsed**: hoiavad vestluse konteksti jooksvalt.
+• **Interaktiivsed**: Säilitavad käimasoleva vestluse konteksti.
 
-• **Etteteadlikud ja reageerivad**: ennustavad vajadusi või vastavad sobivalt ajaloolistele andmetele.
+• **Ennetavad ja reageerivad**: Ennetavad vajadusi või reageerivad ajalooliste andmete põhjal asjakohaselt.
 
-• **Autonoomsed**: tegutsevad sõltumatumalt, tuginedes salvestatud teadmistele.
+• **Autonoomsed**: Tegutsevad iseseisvamalt, kasutades talletatud teadmisi.
 
 Mälu rakendamise eesmärk on muuta agendid **usaldusväärsemaks ja võimekamaks**.
 
@@ -57,117 +57,117 @@ Mälu rakendamise eesmärk on muuta agendid **usaldusväärsemaks ja võimekamak
 
 #### Töömälu
 
-Mõtle sellele kui märkmele, mida agent kasutab ühes, jooksvas ülesandes või mõtlemisprotsessis. See sisaldab kohest informatsiooni järgmise sammu arvutamiseks.
+Mõelge sellest kui märkmepaberist, mida agent kasutab ühe käimasoleva ülesande või mõtteprotsessi käigus. See sisaldab vahetut teavet, mida on vaja järgmise sammu arvutamiseks.
 
-AI agentide puhul hõlmab töömälu tavaliselt kõige olulisemat infot vestlusest, isegi kui kogu vestluse ajalugu on pikk või lühendatud. Keskendutakse võtmeelementide nagu nõudmised, ettepanekud, otsused ja tegevused eraldamisele.
+Tehisintellekti agentide töömälu talletab sageli vestlusest kõige asjakohasema teabe, isegi kui kogu vestlusajalugu on pikk või kärbitud. See keskendub oluliste elementide, näiteks nõuete, ettepanekute, otsuste ja toimingute eraldamisele.
 
 **Töömälu näide**
 
-Reisibroneerimise agendi puhul võib töömälu haarata kasutaja praeguse soovinõude, näiteks "Ma tahan broneerida reisi Pariisi". See konkreetne soov hoitakse agendi vahetus kontekstis, et juhendada praegust suhtlust.
+Reisi broneeriv agent võib töömälu abil talletada kasutaja praeguse soovi, näiteks „Soovin broneerida reisi Pariisi”. See konkreetne nõue hoitakse agendi vahetus kontekstis, et suunata käimasolevat suhtlust.
 
 #### Lühiajaline mälu
 
-See mälu tüüp hoiab infot ühe vestluse või seansi jooksul. See on praeguse vestluse kontekst, mis võimaldab agendil viidata eelnevatele dialoogi vahetustele.
+Seda tüüpi mälu säilitab teavet ühe vestluse või seansi vältel. See on praeguse vestluse kontekst, mis võimaldab agendil dialoogi varasematele voorudele viidata.
 
-[Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK näidetes vastab see töösessioonile `AgentSession`, mis luuakse `agent.create_session()` abil. See sessioon on raamistikus sisseehitatud lühiajaline mälu: hoiab vestluse konteksti alles seni, kuni sama seanssi kasutatakse, kuid konteksti ei säilitata pärast sessiooni lõppu või rakenduse taaskäivitust. Kasuta pikaajalist mälu faktide ja eelistuste salvestamiseks, mis peavad seansside vahel püsima, tavaliselt läbi andmebaasi, vektoriindeksi või muu püsiva salvestuse.
+Näidetes, mis on mõeldud [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Pythoni SDK jaoks, vastab see `AgentSession`-le, mis luuakse `agent.create_session()`-ga. Seanss on raamistiku sisseehitatud lühiajaline mälu: sama seansi taaskasutamisel hoiab see vestluse konteksti kättesaadavana, kuid seansi lõppedes või rakenduse taaskäivitamisel seda konteksti ei säilitata. Kasutage pikaajalist mälu faktide ja eelistuste jaoks, mis peavad seansside vahel alles jääma; tavaliselt talletatakse need andmebaasis, vektorindeksis või muus püsivas andmehoidlas.
 
 **Lühiajalise mälu näide**
 
-Kui kasutaja küsib "Kui palju maksab lend Pariisi?" ja järgneb küsimus "Ent majutus seal?", tagab lühiajaline mälu, et agent teab, et "seal" viitab sama vestluse raames "Pariisile".
+Kui kasutaja küsib „Kui palju maksaks lend Pariisi?” ja jätkab seejärel küsimusega „Aga majutus seal?”, tagab lühiajaline mälu, et agent mõistab, et „seal” viitab samas vestluses Pariisile.
 
 #### Pikaajaline mälu
 
-See on info, mis säilib mitmete vestluste või seansside jooksul. Võimaldab agentidel meeles pidada kasutaja eelistusi, ajaloolisi interaktsioone või üldteadmisi pika aja jooksul. See on oluline personaliseerimiseks.
+See on teave, mis säilib mitme vestluse või seansi jooksul. See võimaldab agentidel pikema aja jooksul kasutajate eelistusi, varasemat suhtlust või üldteadmisi meeles pidada. See on isikupärastamise jaoks oluline.
 
 **Pikaajalise mälu näide**
 
-Pikaajaline mälu võib salvestada, et "Ben naudib suusatamist ja välitegevusi, eelistab kohvi mägivaatega ja soovib vältida keerukaid suusaradu varasema vigastuse tõttu". See info, mis on õpitud varasematest interaktsioonidest, mõjutab soovitusi tulevastes reisiplaneerimise seanssides, muutes need väga personaalseks.
+Pikaajaline mälu võib talletada, et „Benile meeldib suusatamine ja vabas õhus tegutsemine, ta eelistab mäevaatega kohvi juua ning soovib varasema vigastuse tõttu vältida edasijõudnutele mõeldud suusaradu”. Varasemast suhtlusest õpitud teave mõjutab tulevaste reiside planeerimisel antavaid soovitusi ja muudab need väga isikupäraseks.
 
-#### Persona mälu
+#### Persoonimälu
 
-See spetsialiseerunud mälu tüüp aitab agendil arendada järjepidevat "isiksust" või "persona". Võimaldab agendil meeles pidada detailid iseendast või oma kavandatud rollist, muutes suhtlused sujuvamaks ja keskendunumaks.
+See eriline mälutüüp aitab agendil kujundada järjepidevat „isiksust” või „persoonat”. See võimaldab agendil iseenda või talle määratud rolli kohta üksikasju meeles pidada ning muudab suhtluse sujuvamaks ja sihipärasemaks.
 
-**Persona mälu näide**
-Kui reisibüroo agent on loodud olema "ekspert suusareiside planeerija," võib persona mälu seda rolli tugevdada, mõjutades vastuseid, et need vastaksid eksperdi toonile ja teadmistele.
+**Persoonimälu näide**
+Kui reisiagent on loodud „suusatamise eksperdist planeerijaks”, võib persoonimälu seda rolli tugevdada ning suunata vastuseid nii, et need vastaksid eksperdi toonile ja teadmistele.
 
-#### Töövoo/Episoodiline mälu
+#### Töövoo/episoodiline mälu
 
-See mälu salvestab agenti kompleksse ülesande käigus tehtud sammude järjekorra, sealhulgas edukuse ja ebaõnnestumised. See on nagu konkreetsete "episoodide" või varasemate kogemuste meenutamine, et neist õppida.
+See mälu talletab keeruka ülesande täitmisel agendi läbitud sammude jada, sealhulgas õnnestumised ja ebaõnnestumised. See sarnaneb konkreetsete „episoodide” või varasemate kogemuste meelespidamisega, et neist õppida.
 
 **Episoodilise mälu näide**
 
-Kui agent üritas broneerida kindlat lendu, kuid see ebaõnnestus selle kättesaamatuse tõttu, võiks episoodiline mälu sellise ebaõnnestumise salvestada, võimaldades agendil proovida alternatiivseid lende või teavitada kasutajat probleemist paremini järgmisel katsel.
+Kui agent üritas broneerida kindlat lendu, kuid see ei õnnestunud kohtade puudumise tõttu, võib episoodiline mälu selle ebaõnnestumise talletada. Järgmisel katsel saab agent proovida teisi lende või teavitada kasutajat probleemist teadlikumalt.
 
-#### Objektimälu
+#### Olemimälu
 
-See hõlmab konkreetsete objektide (nagu inimesed, kohad või asjad) ja sündmuste väljavõtmist ning meeldejätmist vestlustest. Võimaldab agendil luua struktuurset arusaama arutatud võtmeelementidest.
+See hõlmab konkreetsete olemite eraldamist ja meelespidamist (näiteks inimeste, kohtade või asjade) ning vestlustes mainitud sündmuste puhul. See võimaldab agendil kujundada käsitletud põhielementidest struktureeritud arusaama.
 
-**Objektimälu näide**
+**Olemimälu näide**
 
-Vestlusest möödunud reisist võib agent välja võtta "Pariisi", "Eiffeli torni" ja "õhtu Le Chat Noir restoranis" objektidena. Järgmises suhtluses võiks agent meenutada "Le Chat Noir" ja pakkuda seal uue broneeringu tegemist.
+Varasemat reisi käsitlevast vestlusest võib agent eraldada olemid „Pariis”, „Eiffeli torn” ja „õhtusöök restoranis Le Chat Noir”. Tulevases vestluses võib agent „Le Chat Noiri” meelde tuletada ja pakkuda sinna uut broneeringut.
 
-#### Struktureeritud RAG (Retrieval Augmented Generation)
+#### Struktureeritud RAG (otsinguga täiendatud genereerimine)
 
-Kuigi RAG on laiem tehnika, siis "Struktureeritud RAG" on esile toodud kui võimas mälutehnoloogia. See võtab tiheda, struktureeritud info eri allikatest (vestlustest, e-kirjadest, piltidest) ja kasutab seda vastuste täpsuse, meeldejätmise ja kiiruse parandamiseks. Erinevalt klassikalisest RAGist, mis tugineb ainult semantilisele sarnasusele, töötab Struktureeritud RAG info omadusest lähtuvalt.
+Kuigi RAG on laiem tehnika, tuuakse „struktureeritud RAG” esile võimsa mälutehnoloogiana. See eraldab eri allikatest tihedat struktureeritud teavet (vestlustest, e-kirjadest ja piltidelt) ning kasutab seda vastuste täpsuse, teabe leidmise ja kiiruse parandamiseks. Erinevalt klassikalisest RAG-ist, mis toetub ainult semantilisele sarnasusele, kasutab struktureeritud RAG teabe sisemist struktuuri.
 
-**Struktureeritud RAG näide**
+**Struktureeritud RAG-i näide**
 
-Selle asemel, et ainult märksõnu sobitada, võiks Struktureeritud RAG parsida lennuandmed (sihtkoht, kuupäev, kellaaeg, lennufirma) e-kirjast ja salvestada need struktureeritud vormis. See võimaldaks täpseid päringuid nagu "Millise lennu ma broneerisin teisipäeval Pariisi?"
+Selle asemel et sobitada ainult märksõnu, võib struktureeritud RAG eraldada lennu üksikasjad (sihtkoha, kuupäeva, kellaaja ja lennufirma) e-kirjast ning salvestada need struktureeritud kujul. Nii saab esitada täpseid päringuid, näiteks „Millise lennu ma teisipäeval Pariisi broneerisin?”
 
 ## Mälu rakendamine ja salvestamine
 
-Mälu rakendamine AI agentidele hõlmab süsteemset protsessi nimega **mälu haldamine**, mis sisaldab info genereerimist, salvestamist, otsimist, integreerimist, uuendamist ja isegi unustamist (või kustutamist). Otsing on eriti oluline aspekt.
+Mälu rakendamine tehisintellekti agentide jaoks hõlmab süstemaatilist protsessi, mille käigus toimub **mälu haldamine**, sealhulgas teabe loomine, salvestamine, hankimine, integreerimine, uuendamine ja isegi „unustamine” (või kustutamine) Teave. Eriti oluline osa sellest on teabe hankimine.
 
-### Spetsialiseeritud mälutööriistad
+### Spetsiaalsed mälutööriistad
 
 #### Mem0
 
-Üks viis agendi mälu talletamiseks ja haldamiseks on kasutada spetsialiseeritud tööriistu nagu Mem0. Mem0 töötab püsiva mälukihina, võimaldades agentidel meenutada olulisi suhtlusi, salvestada kasutaja eelistusi ja faktipõhist konteksti ning õppida õnnestumistest ja ebaõnnestumistest aja jooksul. Idee on muuta olukorrast sõltumatud agendid olekupiirangutega agentideks.
+Üks viis agendi mälu salvestamiseks ja haldamiseks on kasutada spetsiaalseid tööriistu, näiteks Mem0. Mem0 toimib püsiva mälukihina, võimaldades agentidel asjakohaseid suhtlusi meelde tuletada, kasutajate eelistusi ja faktipõhist konteksti salvestada ning aja jooksul õnnestumistest ja ebaõnnestumistest õppida. Eesmärk on muuta olekuta agendid olekuga agentideks.
 
-See toimib **kahefaasilise mälu torujuhtme kaudu: väljavõtmine ja uuendamine**. Esiteks saadetakse agendi lõimesse lisatud sõnumid Mem0 teenusele, mis kasutab suurt keelemudelit (LLM) vestluse ajaloo kokkusurumiseks ja uute mälestuste väljavõtmiseks. Seejärel määrab LLM-põhine uuendusfaas, kas neid mälestusi lisada, muuta või kustutada, salvestades need hübriidandmehoidlasse, mis võib sisaldada vektori-, graafi- ja võtme-väärtuse andmebaase. See süsteem toetab ka erinevaid mälutüüpe ning võib kaasata graafimälu objektidevaheliste suhete haldamiseks.
+See toimib **kaheetapilise mälutöövoo abil: eraldamine ja uuendamine**. Kõigepealt saadetakse agendi vestluslõime lisatud sõnumid Mem0 teenusele, mis kasutab suurt keelemudelit (LLM) vestlusajaloo kokkuvõtte tegemiseks ja uute mälestuste eraldamiseks. Seejärel otsustab LLM-il põhinev uuendusetapp, kas need mälestused lisada, muuta või kustutada, ning salvestab need hübriidsesse andmehoidlasse, mis võib sisaldada vektor-, graafi- ja võtme-väärtuse andmebaase. Süsteem toetab ka eri tüüpi mälu ning saab olemitevaheliste seoste haldamiseks kasutada graafimälu.
 
 #### Cognee
 
-Teine võimas lähenemine on kasutada **Cogneed**, avatud lähtekoodiga semantilist mälu AI agentidele, mis muudab struktureeritud ja struktureerimata andmed päritavaks teadmiste graafile, mida toetavad embed'd. Cognee pakub **kahesalvestuse arhitektuuri**, ühendades vektori sarnasusotsingu graafisuhetega, mis võimaldab agentidel mõista mitte ainult seda, milline info on sarnane, vaid ka kuidas mõisted omavahel seotud on.
+Teine võimas lähenemisviis on kasutada **Cogneed**, avatud lähtekoodiga semantilist mälu tehisintellekti agentidele, mis teisendab struktureeritud ja struktureerimata andmed manustel põhinevateks päringutega kasutatavateks teadmistegraafideks. Cognee kasutab **kahe andmehoidlaga arhitektuuri** mis ühendab vektorite sarnasuse otsingu graafiseostega. Nii saavad agendid mõista mitte ainult seda, milline teave on sarnane, vaid ka seda, kuidas mõisted omavahel seotud on.
 
-See paistab silma **hübriidotsingus**, mis ühendab vektori sarnasuse, graafistruktuuri ja LLM-põhise mõtlemise - alates toorest lõiguotsingust kuni graafitundliku küsimustele vastamiseni. Süsteem säilitab **elava mälu**, mis areneb ja kasvab jäädes samaaegselt päritavaks kui üks ühendatud graafik, toetades nii lühiajalise seansi konteksti kui ka pikaajalist püsivat mälu.
+See paistab silma **hübriidse teabeotsingu** poolest, mis ühendab vektorite sarnasuse, graafi struktuuri ja LLM-i arutlusvõime, alates toorete andmelõikude otsimisest kuni graafiteadliku küsimustele vastamiseni. Süsteem säilitab **arenevat mälu** mis kasvab ja areneb, jäädes samal ajal ühe ühendatud graafina päringutega kasutatavaks ning toetades nii seansi lühiajalist konteksti kui ka püsivat pikaajalist mälu.
 
-Cognee sülearvutijuhend ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) demonstreerib selle ühtse mälukihi ehitamist, praktiliste näidetega erinevate andmeallikate süstimiseks, teadmiste graafi visualiseerimiseks ja erinevate otsingustrateegiate kasutamiseks spetsiifiliste agentide vajaduste rahuldamiseks.
+Cognee märkmikuõpetus ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) näitab selle ühtse mälukihi loomist ning sisaldab praktilisi näiteid eri andmeallikate sissetoomise, teadmistegraafi visualiseerimise ja konkreetsetele agendivajadustele kohandatud eri otsingustrateegiatega päringute tegemise kohta.
 
-### Mälu salvestamine RAG abil
+### Mälu salvestamine RAG-i abil
 
-Lisaks spetsialiseeritud mälutööriistadele nagu Mem0 saad kasutada tugevaid otsinguteenuseid nagu **Azure AI Search mälu salvestamiseks ja pärimiseks**, eriti struktureeritud RAGi jaoks.
+Lisaks spetsiaalsetele mälutööriistadele, nagu Mem0, saate kasutada töökindlaid otsinguteenuseid, näiteks **Azure AI Searchi mälestuste salvestamise ja hankimise taustsüsteemina**, eriti struktureeritud RAG-i jaoks.
 
-See võimaldab põhjalikult toetada agendi vastuseid omaenda andmetega, tagades asjakohasemaid ja täpsemaid vastuseid. Azure AI Search saab kasutada kasutajaspetsiifiliste reisimälestuste, tooteloendite või muude domeenispetsiifiliste teadmiste salvestamiseks.
+See võimaldab siduda agendi vastused teie enda andmetega ning tagada asjakohasemad ja täpsemad vastused. Azure AI Searchi abil saab salvestada kasutajapõhiseid reisimälestusi, tootekatalooge või muid valdkonnapõhiseid teadmisi.
 
-Azure AI Search toetab võimalusi nagu **Struktureeritud RAG**, mis paistab silma tiheda, struktureeritud info väljavõtmisel ja pärimisel suurtest andmekogumitest, nagu vestluste ajaloost, e-kirjadest või isegi piltidest. See pakub võrreldes traditsioonilise tekstilõikude ja embed'imise lähenemisega "ülimuslikku täpsust ja meeldejätmist".
+Azure AI Search toetab selliseid võimalusi nagu **struktureeritud RAG**, mis paistab silma tiheda struktureeritud teabe eraldamise ja hankimisega suurtest andmekogumitest, näiteks vestlusajaloost, e-kirjadest või isegi piltidelt. Võrreldes tavapäraste teksti tükeldamise ja manustamise meetoditega tagab see „üliinimliku täpsuse ja teabe leidmise võime”.
 
-## AI Agentide eneseparandamine
+## Tehisintellekti agentide ennast täiustama panemine
 
-Eneseparanduvate agentide üldine muster hõlmab **"teadmusagendi"** sisseviimist. See eraldi agent jälgib peamist vestlust kasutaja ja põhiagendi vahel. Selle ülesanne on:
+Ennast täiustavate agentide levinud lahenduses lisatakse süsteemi **"teadmisteagent"**. See eraldi agent jälgib peamist vestlust kasutaja ja põhiagendi vahel. Selle ülesanded on järgmised:
 
-1. **Tuvastada väärtuslikku infot**: otsustada, kas mõni vestluse osa väärib salvestamist üldise teadmisena või konkreetse kasutaja eelistusena.
+1. **Väärtusliku teabe tuvastamine**: Otsustada, kas mõni vestluse osa tasub salvestada üldteadmisena või konkreetse kasutaja eelistusena.
 
-2. **Väljavõtte tegemine ja kokkuvõtete koostamine**: ekstraktida vestlusest oluline õppetund või eelistus.
+2. **Eraldamine ja kokkuvõtte tegemine**: Vestlusest olulise õpitu või eelistuse kokkuvõtlik sõnastamine.
 
-3. **Teadmistebaasi salvestamine**: säilitada see väljavõetud info tihti vektorandmebaasis, et seda hiljem pärida.
+3. **Teadmistebaasi salvestamine**: Eraldatud teabe püsiv salvestamine, sageli vektorandmebaasi, et seda saaks hiljem hankida.
 
-4. **Tulevaste päringute rikastamine**: kui kasutaja esitab uue päringu, pärib teadmusagent vastava salvestatud info ja lisab selle kasutaja küsimusele, pakkudes põhiagendile olulist konteksti (sarnaselt RAGile).
+4. **Tulevaste päringute täiendamine**: Kui kasutaja esitab uue päringu, hangib teadmisteagent asjakohase talletatud teabe ja lisab selle kasutaja viibale, pakkudes põhiagendile olulist konteksti (sarnaselt RAG-iga).
 
-### Mälu optimeerimised
+### Mälu optimeerimine
 
-• **Latentsuse juhtimine**: et vältida kasutajaliidese aeglustamist, võib alguses kasutada odavamat ja kiirem mudelit, mis kiiresti kontrollib, kas info on salvestamist või taasalvestamist väärt, kutsudes keerukama ekstraktsiooni/otsingu protsessi sisse vaid vajadusel.
+• **Viivituse haldamine**: Kasutajasuhtluse aeglustamise vältimiseks saab esmalt kasutada odavamat ja kiiremat mudelit, et kiiresti kontrollida, kas teave tasub salvestada või hankida, ning keerukama eraldamise/ja hankimise käivitada ainult vajaduse korral.
 
-• **Teadmistebaasi hooldus**: kasvava teadmistebaasi puhul saab vähem kasutatava info viia "külma hoiustamise" ehk odavama arhiveerimise alla kulude haldamiseks.
+• **Teadmistebaasi hooldus**: Kasvava teadmistebaasi puhul saab kulude haldamiseks harvemini kasutatava teabe viia „külmsalvestusse”.
 
-## Kas sul on veel küsimusi agendi mälu kohta?
+## Kas teil on agendi mälu kohta veel küsimusi?
 
-Liitu [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda õppetundides ja saada vastused oma AI agentide küsimustele.
-## Eelmine õppetükk
+Liituge [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D) et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agentide küsimustele.
+## Eelmine õppetund
 
-[Konteksti inseneritöö AI agentide jaoks](../12-context-engineering/README.md)
+[Konteksti kujundamine tehisintellekti agentidele](../12-context-engineering/README.md)
 
-## Järgmine õppetükk
+## Järgmine õppetund
 
 [Microsoft Agent Frameworki uurimine](../14-microsoft-agent-framework/README.md)
 
